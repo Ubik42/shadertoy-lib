@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-003
-- 状态：36 / 663
+- 批次：top-liked representative batches 001-004
+- 状态：48 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -51,3 +51,15 @@
 | GLSL 2D Tutorials | `shaders/Md23DV-GLSL_2D_Tutorials.md` |
 | Paint streams | `shaders/WtfyDj-Paint_streams.md` |
 | [SH17C] Physically Based Shading | `shaders/4sSfzK-_SH17C_Physically_Based_Shading.md` |
+| Sirenian Dawn | `shaders/XsyGWV-Sirenian_Dawn.md` |
+| Simplicity Galaxy | `shaders/MslGWN-Simplicity_Galaxy.md` |
+| Perspex Web Lattice | `shaders/Mld3Rn-Perspex_Web_Lattice.md` |
+| Coastal Landscape | `shaders/fstyD4-Coastal_Landscape.md` |
+| Warping - procedural 2 | `shaders/lsl3RH-Warping_-_procedural_2.md` |
+| Cloud Ten | `shaders/XtS3DD-Cloud_Ten.md` |
+| Palettes | `shaders/ll2GD3-Palettes.md` |
+| Hex Glitch | `shaders/lfscD7-Hex_Glitch.md` |
+| notebook drawings | `shaders/XtVGD1-notebook_drawings.md` |
+| Volumetric explosion | `shaders/lsySzd-Volumetric_explosion.md` |
+| VolumetricIntegration | `shaders/XlBSRz-VolumetricIntegration.md` |
+| up in the cloud sea | `shaders/Ndc3zl-up_in_the_cloud_sea.md` |
