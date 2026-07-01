@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-004
-- 状态：48 / 663
+- 批次：top-liked representative batches 001-005
+- 状态：60 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -63,3 +63,15 @@
 | Volumetric explosion | `shaders/lsySzd-Volumetric_explosion.md` |
 | VolumetricIntegration | `shaders/XlBSRz-VolumetricIntegration.md` |
 | up in the cloud sea | `shaders/Ndc3zl-up_in_the_cloud_sea.md` |
+| 20221105_inercia intended one | `shaders/cs2GWD-20221105_inercia_intended_one.md` |
+| Music - Pirates | `shaders/ldXXDj-Music_-_Pirates.md` |
+| Goo | `shaders/lllBDM-Goo.md` |
+| [SIG15] Mario World 1-1 | `shaders/XtlSD7-_SIG15_Mario_World_1-1.md` |
+| Octagrams | `shaders/tlVGDt-Octagrams.md` |
+| Lover 2 | `shaders/ssjyWc-Lover_2.md` |
+| Volcanic | `shaders/XsX3RB-Volcanic.md` |
+| Tileable Water Caustic | `shaders/MdlXz8-Tileable_Water_Caustic.md` |
+| Hell | `shaders/MdfGRX-Hell.md` |
+| Cubescape | `shaders/Msl3Rr-Cubescape.md` |
+| Gargantua With HDR Bloom | `shaders/lstSRS-Gargantua_With_HDR_Bloom.md` |
+| Chimera's Breath | `shaders/4tGfDW-Chimera_s_Breath.md` |
