@@ -1,0 +1,38 @@
+# Atmospheric Scattering Sample
+
+```yaml
+id: lslXDr
+name: Atmospheric Scattering Sample
+author: gltracy
+source_url: https://www.shadertoy.com/view/lslXDr
+local_folder: assets/love-top-1000/000349-lslXDr-Atmospheric_Scattering_Sample
+render_sample: artifacts/render-samples/lslXDr-Atmospheric_Scattering_Sample.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是黑色行星盘面外的一圈大气辉光。内侧靠近地平线是橙红色，外层逐渐过渡到蓝灰色，像日食或从太空看行星大气边缘。
+
+## 代码理解
+
+单 Image pass，是 GPU Gems 2 大气散射公式的教学实现。`ray_vs_sphere` 求视线和内外两个球壳的交点；`density` 用高度指数衰减表示大气密度；`optic` 沿一段路径积分光学厚度。
+
+`in_scatter` 是主积分：沿相机视线采样 80 次，分别累积 Rayleigh 和 Mie 密度，并对每个采样点再沿太阳方向做 8 次 `optic` 估计外散射遮挡。`phase_ray` 和 `phase_mie` 决定不同散射相函数，`k_ray`、`k_mie`、`k_mie_ex` 控制波长依赖和消光。最后相机绕行星旋转，射线只在外层大气球和内层行星球之间积分。
+
+## 重写简介
+
+一个大气散射教学样本。它把行星和大气建成同心球壳，沿视线积分 Rayleigh/Mie 密度，并沿太阳方向估算光学厚度，从而得到行星边缘的蓝色外晕和红橙色地平线辉光。
+
+## 可复用技巧
+
+- 行星大气可以拆成内球遮挡和外球采样范围。
+- 视线积分加太阳方向二次积分，是体积散射的标准简化框架。
+- Rayleigh/Mie 相函数分开累积，便于调蓝天、霞光和前向散射。
+
+## 局限
+
+- 这是公式样本，没有地表、云层、阴影地形或真实单位标定。
+- 步数固定，近地平线区域可能有采样带或精度限制。
+- 只表现外太空视角的大气环，不是完整天空渲染器。
+

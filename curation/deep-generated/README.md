@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-010
-- 状态：120 / 663
+- 批次：top-liked representative batches 001-011
+- 状态：132 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -135,3 +135,15 @@
 | Oblivion radar | `shaders/4s2SRt-Oblivion_radar.md` |
 | English Lane | `shaders/fsXXzX-English_Lane.md` |
 | Neural Stanford Bunny (5 kb) | `shaders/wtVyWK-Neural_Stanford_Bunny_5_kb_.md` |
+| Atmospheric Scattering Sample | `shaders/lslXDr-Atmospheric_Scattering_Sample.md` |
+| isovalues 3 | `shaders/ldfczS-isovalues_3.md` |
+| oilArt | `shaders/lsKGDW-oilArt.md` |
+| Noise Contour | `shaders/MscSzf-Noise_Contour.md` |
+| Wythoff explorer | `shaders/Md3yRB-Wythoff_explorer.md` |
+| Voronoise | `shaders/Xd23Dh-Voronoise.md` |
+| Brush Experiment 3 | `shaders/ltj3Wc-Brush_Experiment_3.md` |
+| Orbital Megastructure | `shaders/WlKXzm-Orbital_Megastructure.md` |
+| sound - acid jam | `shaders/ldfSW2-sound_-_acid_jam.md` |
+| STELLAR CLOUDS | `shaders/DtdSz7-STELLAR_CLOUDS.md` |
+| Trailing the Twinkling Tunnel .. | `shaders/WfcGWj-Trailing_the_Twinkling_Tunnel_...md` |
+| Mandelbrot Pattern Decoration | `shaders/ttscWn-Mandelbrot_Pattern_Decoration.md` |

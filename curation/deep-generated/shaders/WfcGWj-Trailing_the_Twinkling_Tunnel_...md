@@ -1,0 +1,39 @@
+# Trailing the Twinkling Tunnel ..
+
+```yaml
+id: WfcGWj
+name: Trailing the Twinkling Tunnel ..
+author: mrange
+source_url: https://www.shadertoy.com/view/WfcGWj
+local_folder: assets/love-top-1000/000335-WfcGWj-Trailing_the_Twinkling_Tunnel_..
+render_sample: artifacts/render-samples/WfcGWj-Trailing_the_Twinkling_Tunnel_...png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图像从发光洞穴或隧道中向深处看：两侧是奶白、橙金、红褐色的连续软曲面，中间远处有一个小亮点，底部有类似湿地反射的暗面。它不是传统硬表面洞穴，更像 gyroid 曲面被扭曲、镜像和体积感着色后的抽象隧道。
+
+## 代码理解
+
+Image + Sound。描述里标明 CC0。Image pass 很短，是一种代码高尔夫式 raymarch：核心 `g`/gyroid 距离函数用三角函数组合出周期性孔洞曲面，主循环沿视线前进，把坐标随深度扭转、重复、缩放，并在 y 方向做镜像来得到地面/反射感。
+
+画面色彩来自距离场、步进累积、深度雾和几组暖色/冷色混合，亮点和高光主要由接近曲面时的距离响应产生。Sound pass 同样很短，用紧凑的 harmonic/节拍表达式生成伴随音轨，因此这个作品本质上是一个完整的 audiovis shader。
+
+## 重写简介
+
+一个极简 gyroid 隧道 audiovis shader。Image pass 用紧凑的距离函数 raymarch 周期性曲面，并通过深度扭转、镜像反射、暖色调光照和雾化做出发光洞穴隧道；Sound pass 用短小表达式补上同步音轨。
+
+## 可复用技巧
+
+- Gyroid 距离函数可以用很少代码生成丰富的洞穴/隧道截面。
+- 沿深度旋转或扭曲采样坐标，可以让静态周期结构产生前进感。
+- 将 y 方向镜像为“反射地面”，是低成本增强空间感的办法。
+- CC0 描述让它更适合作为可公开复用的技法样本。
+
+## 局限
+
+- 代码极度压缩，可读性弱，适合学习效果构造，不适合直接当工程模块。
+- 几何是抽象 gyroid 曲面，不对应真实洞穴模型。
+- Sound pass 在当前报告中只做代码级理解，没有生成音频文件验证。
+
