@@ -119,6 +119,8 @@ npm run scrape:supervise
 
 本地预览与截图验证见 `docs/local-rendering-validation.md`。元数据分类报告见 `docs/shader-database-analysis.md`。
 
+Shader 理解型整理流程见 `docs/shader-curation-workflow.md`，已整理样例在 `curation/shaders/`。
+
 ## 前端渲染建议
 
 优先使用 [`@reindernijhoff/shadertoy`](https://github.com/reindernijhoff/shadertoy-package) 渲染本爬虫输出的 `shader.json`。它直接读取 `renderpass`，支持 common/buffer/texture/cubemap，并提供 React 组件。

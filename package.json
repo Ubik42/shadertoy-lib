@@ -13,6 +13,7 @@
     "assets:backfill": "tsx scripts/backfill-assets.ts",
     "chrome:launch": "powershell -ExecutionPolicy Bypass -File scripts/launch-chrome.ps1",
     "corpus:analyze": "tsx scripts/analyze-shader-corpus.ts",
+    "curation:prepare": "tsx scripts/prepare-shader-curation.ts",
     "preview:dev": "vite --host 127.0.0.1 --port 5177",
     "preview:render-samples": "tsx scripts/render-samples.ts",
     "scrape": "tsx src/index.ts",
