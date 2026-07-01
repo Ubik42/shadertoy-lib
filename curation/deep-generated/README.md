@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-025
-- 状态：300 / 663
+- 批次：top-liked representative batches 001-026
+- 状态：312 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -315,3 +315,15 @@
 | Miracle Snowflakes | `shaders/Xsd3zf-Miracle_Snowflakes.md` |
 | Chain Spell | `shaders/Ms2BRz-Chain_Spell.md` |
 | starDust | `shaders/4sSSWz-starDust.md` |
+| Colored lines | `shaders/tsBSWD-Colored_lines.md` |
+| Palette Dithering Test | `shaders/MtjGRd-Palette_Dithering_Test.md` |
+| Outrun The Rain | `shaders/ltccRl-Outrun_The_Rain.md` |
+| Wave Propagation Effect | `shaders/Xsd3DB-Wave_Propagation_Effect.md` |
+| Input - Sound | `shaders/Xds3Rr-Input_-_Sound.md` |
+| Circle pattern | `shaders/lss3Df-Circle_pattern.md` |
+| [SH18] The Eye | `shaders/MsKBDG-_SH18_The_Eye.md` |
+| Giant Ventifacts Of Calientis V | `shaders/7dGfWW-Giant_Ventifacts_Of_Calientis_V.md` |
+| Transparent Cube Field | `shaders/ll2SRy-Transparent_Cube_Field.md` |
+| Basic Montecarlo | `shaders/MsdGzl-Basic_Montecarlo.md` |
+| 1D, 2D & 3D Value Noise | `shaders/4dS3Wd-_1D_2D_3D_Value_Noise.md` |
+| Neptune Racing | `shaders/XtX3Rr-Neptune_Racing.md` |
