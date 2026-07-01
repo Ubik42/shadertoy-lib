@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batch 001
-- 状态：24 / 663
+- 批次：top-liked representative batches 001-003
+- 状态：36 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -39,3 +39,15 @@
 | Hash without Sine | `shaders/4djSRW-Hash_without_Sine.md` |
 | Rhodium liquid carbon | `shaders/llK3Dy-Rhodium_liquid_carbon.md` |
 | Auroras | `shaders/XtGGRt-Auroras.md` |
+| 2D Clouds | `shaders/4tdSWr-2D_Clouds.md` |
+| Multiscale MIP Fluid | `shaders/tsKXR3-Multiscale_MIP_Fluid.md` |
+| Very fast procedural ocean | `shaders/MdXyzX-Very_fast_procedural_ocean.md` |
+| fractal pyramid | `shaders/tsXBzS-fractal_pyramid.md` |
+| Selfie Girl | `shaders/WsSBzh-Selfie_Girl.md` |
+| The Universe Within | `shaders/lscczl-The_Universe_Within.md` |
+| [NV15] Space Curvature | `shaders/llj3Rz-_NV15_Space_Curvature.md` |
+| Zippy Zaps [394 Chars] | `shaders/XXyGzh-Zippy_Zaps_394_Chars_.md` |
+| spilled | `shaders/MsGSRd-spilled.md` |
+| GLSL 2D Tutorials | `shaders/Md23DV-GLSL_2D_Tutorials.md` |
+| Paint streams | `shaders/WtfyDj-Paint_streams.md` |
+| [SH17C] Physically Based Shading | `shaders/4sSfzK-_SH17C_Physically_Based_Shading.md` |
