@@ -143,7 +143,7 @@ async function main(): Promise<void> {
 
       let browseFailures = 0;
       let stoppedByBrowseFailure = false;
-      while (baseSaved + saved < cfg.limit) {
+      while (catalog.size < cfg.limit) {
         let ids: string[];
         try {
           ids = await withChallengeRecovery(
@@ -175,7 +175,7 @@ async function main(): Promise<void> {
 
         let processedInPage = 0;
         for (const id of ids) {
-          if (baseSaved + saved >= cfg.limit) break;
+          if (catalog.size >= cfg.limit) break;
           processedInPage++;
           if (await withChallengeRecovery(
             page,
@@ -195,7 +195,7 @@ async function main(): Promise<void> {
         }
         await saveState(cfg.outDir, cfg.sort, {
           from,
-          saved: baseSaved + saved,
+          saved: catalog.size,
           updatedAt: '',
         });
       }
