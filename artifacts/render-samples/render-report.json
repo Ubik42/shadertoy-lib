@@ -1,90 +1,174 @@
 {
-  "generatedAt": "2026-07-01T15:47:39.508Z",
+  "generatedAt": "2026-07-01T16:24:23.292Z",
   "dataDir": "D:\\cs\\ubik_playground\\shadertoy-crawler\\assets\\love-top-1000",
   "samples": [
     {
-      "id": "Ms2SD1",
-      "folder": "002218-Ms2SD1-Seascape",
-      "name": "Seascape",
-      "reason": "procedural water / no external input",
-      "file": "Ms2SD1-Seascape.png",
+      "id": "3lsSzf",
+      "folder": "000911-3lsSzf-Happy_Jumping",
+      "name": "Happy Jumping",
+      "reason": "requested",
+      "file": "3lsSzf-Happy_Jumping.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 649618,
-      "url": "http://127.0.0.1:5177/preview/?id=Ms2SD1"
+      "screenshotBytes": 365516,
+      "url": "http://127.0.0.1:5177/preview/?id=3lsSzf"
     },
     {
-      "id": "Xds3zN",
-      "folder": "001671-Xds3zN-Raymarching_-_Primitives",
-      "name": "Raymarching - Primitives",
-      "reason": "raymarching / SDF geometry",
-      "file": "Xds3zN-Raymarching_-_Primitives.png",
+      "id": "MdX3zr",
+      "folder": "000868-MdX3zr-Flame",
+      "name": "Flame",
+      "reason": "requested",
+      "file": "MdX3zr-Flame.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 255005,
-      "url": "http://127.0.0.1:5177/preview/?id=Xds3zN"
+      "screenshotBytes": 67652,
+      "url": "http://127.0.0.1:5177/preview/?id=MdX3zr"
     },
     {
-      "id": "4ttSWf",
-      "folder": "001336-4ttSWf-Rainforest",
-      "name": "Rainforest",
-      "reason": "multi-pass buffer workflow",
-      "file": "4ttSWf-Rainforest.png",
+      "id": "ld3Gz2",
+      "folder": "000798-ld3Gz2-Snail",
+      "name": "Snail",
+      "reason": "requested",
+      "file": "ld3Gz2-Snail.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 737062,
-      "url": "http://127.0.0.1:5177/preview/?id=4ttSWf"
+      "screenshotBytes": 444776,
+      "url": "http://127.0.0.1:5177/preview/?id=ld3Gz2"
     },
     {
-      "id": "4dcGW2",
-      "folder": "000954-4dcGW2-_expansive_reaction-diffusion",
-      "name": " expansive reaction-diffusion",
-      "reason": "local texture/media input",
-      "file": "4dcGW2-_expansive_reaction-diffusion.png",
+      "id": "MtX3Ws",
+      "folder": "000794-MtX3Ws-Playing_marble",
+      "name": "Playing marble",
+      "reason": "requested",
+      "file": "MtX3Ws-Playing_marble.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 472636,
-      "url": "http://127.0.0.1:5177/preview/?id=4dcGW2"
+      "screenshotBytes": 593004,
+      "url": "http://127.0.0.1:5177/preview/?id=MtX3Ws"
     },
     {
-      "id": "XlfGRj",
-      "folder": "001172-XlfGRj-Star_Nest",
-      "name": "Star Nest",
-      "reason": "fractal or iterative structure",
-      "file": "XlfGRj-Star_Nest.png",
+      "id": "MdfBRX",
+      "folder": "000789-MdfBRX-The_Drive_Home",
+      "name": "The Drive Home",
+      "reason": "requested",
+      "file": "MdfBRX-The_Drive_Home.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 528787,
-      "url": "http://127.0.0.1:5177/preview/?id=XlfGRj"
+      "screenshotBytes": 247934,
+      "url": "http://127.0.0.1:5177/preview/?id=MdfBRX"
     },
     {
-      "id": "3l23Rh",
-      "folder": "001578-3l23Rh-Protean_clouds",
-      "name": "Protean clouds",
-      "reason": "cloud / atmosphere",
-      "file": "3l23Rh-Protean_clouds.png",
+      "id": "MdX3Rr",
+      "folder": "000787-MdX3Rr-Elevated",
+      "name": "Elevated",
+      "reason": "requested",
+      "file": "MdX3Rr-Elevated.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 208119,
-      "url": "http://127.0.0.1:5177/preview/?id=3l23Rh"
+      "screenshotBytes": 626904,
+      "url": "http://127.0.0.1:5177/preview/?id=MdX3Rr"
+    },
+    {
+      "id": "ldlcRf",
+      "folder": "000773-ldlcRf-Tribute_-_Journey_",
+      "name": "Tribute - Journey!",
+      "reason": "requested",
+      "file": "ldlcRf-Tribute_-_Journey_.png",
+      "canvas": {
+        "canvas": true,
+        "width": 904,
+        "height": 509
+      },
+      "screenshotBytes": 452292,
+      "url": "http://127.0.0.1:5177/preview/?id=ldlcRf"
+    },
+    {
+      "id": "4dfGzs",
+      "folder": "000772-4dfGzs-Voxel_Edges",
+      "name": "Voxel Edges",
+      "reason": "requested",
+      "file": "4dfGzs-Voxel_Edges.png",
+      "canvas": {
+        "canvas": true,
+        "width": 904,
+        "height": 509
+      },
+      "screenshotBytes": 644607,
+      "url": "http://127.0.0.1:5177/preview/?id=4dfGzs"
+    },
+    {
+      "id": "XsjXRm",
+      "folder": "000765-XsjXRm-Plasma_Globe",
+      "name": "Plasma Globe",
+      "reason": "requested",
+      "file": "XsjXRm-Plasma_Globe.png",
+      "canvas": {
+        "canvas": true,
+        "width": 904,
+        "height": 509
+      },
+      "screenshotBytes": 141725,
+      "url": "http://127.0.0.1:5177/preview/?id=XsjXRm"
+    },
+    {
+      "id": "4djSRW",
+      "folder": "000746-4djSRW-Hash_without_Sine",
+      "name": "Hash without Sine",
+      "reason": "requested",
+      "file": "4djSRW-Hash_without_Sine.png",
+      "canvas": {
+        "canvas": true,
+        "width": 904,
+        "height": 509
+      },
+      "screenshotBytes": 665536,
+      "url": "http://127.0.0.1:5177/preview/?id=4djSRW"
+    },
+    {
+      "id": "llK3Dy",
+      "folder": "000729-llK3Dy-Rhodium_liquid_carbon",
+      "name": "Rhodium liquid carbon",
+      "reason": "requested",
+      "file": "llK3Dy-Rhodium_liquid_carbon.png",
+      "canvas": {
+        "canvas": true,
+        "width": 904,
+        "height": 509
+      },
+      "screenshotBytes": 364397,
+      "url": "http://127.0.0.1:5177/preview/?id=llK3Dy"
+    },
+    {
+      "id": "XtGGRt",
+      "folder": "000723-XtGGRt-Auroras",
+      "name": "Auroras",
+      "reason": "requested",
+      "file": "XtGGRt-Auroras.png",
+      "canvas": {
+        "canvas": true,
+        "width": 904,
+        "height": 509
+      },
+      "screenshotBytes": 284708,
+      "url": "http://127.0.0.1:5177/preview/?id=XtGGRt"
     }
   ]
 }

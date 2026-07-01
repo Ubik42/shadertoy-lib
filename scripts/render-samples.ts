@@ -28,10 +28,22 @@ interface Sample {
   reason: string;
 }
 
-const dataDir = resolve(process.cwd(), process.argv[2] ?? 'assets/love-top-1000');
+const args = process.argv.slice(2);
+const dataDirArg = args.find((arg) => !arg.startsWith('--'));
+const dataDir = resolve(process.cwd(), dataDirArg ?? 'assets/love-top-1000');
 const outputDir = resolve(process.cwd(), 'artifacts', 'render-samples');
 const port = Number.parseInt(process.env.PREVIEW_PORT ?? '5177', 10);
 const chromePath = process.env.CHROME_PATH ?? 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const getArgValue = (name: string): string | undefined => {
+  const prefix = `${name}=`;
+  const found = args.find((arg) => arg.startsWith(prefix));
+  return found ? found.slice(prefix.length) : undefined;
+};
+const requestedIds = (getArgValue('--ids') ?? '')
+  .split(',')
+  .map((id) => id.trim())
+  .filter(Boolean);
+const settleMs = Number.parseInt(getArgValue('--settle-ms') ?? process.env.RENDER_SETTLE_MS ?? '2500', 10);
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -75,6 +87,19 @@ function onlyPreviewable(items: Awaited<ReturnType<typeof loadMetas>>): Awaited<
 }
 
 function pickSamples(items: Awaited<ReturnType<typeof loadMetas>>): Sample[] {
+  if (requestedIds.length > 0) {
+    return requestedIds.map((id) => {
+      const found = items.find((item) => item.entry.id === id || item.entry.folder === id);
+      if (!found) throw new Error(`Requested shader not found: ${id}`);
+      return {
+        id: found.entry.id,
+        folder: found.entry.folder,
+        name: found.entry.name,
+        reason: 'requested',
+      };
+    });
+  }
+
   const previewable = onlyPreviewable(items);
   const picks: Sample[] = [];
   const add = (reason: string, predicate: (item: (typeof previewable)[number]) => boolean) => {
@@ -171,7 +196,7 @@ async function main(): Promise<void> {
         sample.id,
         { timeout: 20_000 },
       ).catch(() => undefined);
-      await page.waitForTimeout(2500);
+      await page.waitForTimeout(settleMs);
 
       const canvas = await readCanvasInfo(page);
       const file = `${slug(`${sample.id}-${sample.name}`)}.png`;
