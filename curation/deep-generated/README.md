@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-026
-- 状态：312 / 663
+- 批次：top-liked representative batches 001-027
+- 状态：324 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -327,3 +327,15 @@
 | Basic Montecarlo | `shaders/MsdGzl-Basic_Montecarlo.md` |
 | 1D, 2D & 3D Value Noise | `shaders/4dS3Wd-_1D_2D_3D_Value_Noise.md` |
 | Neptune Racing | `shaders/XtX3Rr-Neptune_Racing.md` |
+| Image Based PBR Material | `shaders/ld3SRr-Image_Based_PBR_Material.md` |
+| Ray Tracing - Primitives | `shaders/tl23Rm-Ray_Tracing_-_Primitives.md` |
+| Structured Vol Sampling | `shaders/Mt3GWs-Structured_Vol_Sampling.md` |
+| Physically-based SDF | `shaders/XlKSDR-Physically-based_SDF.md` |
+| Cloudy Shapes | `shaders/WdXGRj-Cloudy_Shapes.md` |
+| Monster | `shaders/4sX3R2-Monster.md` |
+| pixelScreen | `shaders/XdG3Wc-pixelScreen.md` |
+| sincos 3d | `shaders/XfXGz4-sincos_3d.md` |
+| Fast Thin-Film Interference | `shaders/ld3SDl-Fast_Thin-Film_Interference.md` |
+| Julia - Quaternion 1 | `shaders/MsfGRr-Julia_-_Quaternion_1.md` |
+| [SH2014] Cellular | `shaders/Xs2GDd-_SH2014_Cellular.md` |
+| noise distributions | `shaders/4ssXRX-noise_distributions.md` |

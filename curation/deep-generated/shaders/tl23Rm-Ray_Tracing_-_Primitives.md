@@ -1,0 +1,36 @@
+# Ray Tracing - Primitives
+
+```yaml
+id: tl23Rm
+name: Ray Tracing - Primitives
+author: reinder
+source_url: https://www.shadertoy.com/view/tl23Rm
+local_folder: assets/love-top-1000/000218-tl23Rm-Ray_Tracing_-_Primitives
+render_sample: artifacts/render-samples/tl23Rm-Ray_Tracing_-_Primitives.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是一张路径追踪式的 primitive 陈列场：棋盘地面上放着球、盒子、圆柱、圆锥、胶囊、环面、透明形体、四面体和若干高阶曲面。景深、反射、折射和逐帧噪点说明它不是简单 raster 展示，而是用 ray tracer 去验证这些相交函数。
+
+## 代码理解
+
+Common tab 是核心资产，收集了 ray-primitive intersection 例程：plane、sphere、box、capped cylinder、torus、capsule、capped cone、ellipsoid、rounded cone、triangle、sphere4、Goursat、rounded box 等。每个函数接收 ray origin/direction、距离范围和 normal 输出，返回区间内最近命中距离，未命中返回 `MAX_DIST`。
+
+Buffer A 用这些函数搭场景。`worldhit` 逐个调用 intersection 并用 `opU` 保留最近物体，同时写 material id。`render` 最多追踪 12 段路径，按 Lambertian、metal、dielectric 三类材质选择漫反射、粗糙反射或折射，并使用随机采样、Fresnel、DOF 和逐帧累积。Image pass 只是把 buffer 的累计颜色除以样本数并做 tone mapping。
+
+## 重写简介
+
+一个 ray-primitive intersection 函数库加可视化 path tracer。Common tab 汇总多种解析相交例程，Buffer A 用它们搭出 primitive 展台，并通过反射、折射、景深和帧累积展示这些函数在真实 ray tracing 流程中的用法。
+
+## 可复用技巧
+
+- 这种条目应当归为“几何相交参考库”，训练价值在函数签名和边界处理。
+- 解析相交和 SDF march 是两条不同路线，前者能给出精确距离和法线。
+- 用 path tracer 可视化基础函数，比单独画法线/距离更容易暴露错误。
+
+## 局限
+
+- 源码标注 MIT License，并注明大量例程来自 Inigo Quilez 的 intersectors 文章。
+- 截图只是一帧累计结果，长时间运行会更干净。
