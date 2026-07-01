@@ -1,174 +1,174 @@
 {
-  "generatedAt": "2026-07-01T18:47:13.551Z",
+  "generatedAt": "2026-07-01T18:57:36.070Z",
   "dataDir": "D:\\cs\\ubik_playground\\shadertoy-crawler\\assets\\love-top-1000",
   "samples": [
     {
-      "id": "4td3zj",
-      "folder": "000332-4td3zj-Raymarched_Hexagonal_Truchet",
-      "name": "Raymarched Hexagonal Truchet",
+      "id": "4sVczV",
+      "folder": "000313-4sVczV-h_e_e_e_l_i_x",
+      "name": "h e e e l i x",
       "reason": "requested",
-      "file": "4td3zj-Raymarched_Hexagonal_Truchet.png",
+      "file": "4sVczV-h_e_e_e_l_i_x.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 1082678,
-      "url": "http://127.0.0.1:5177/preview/?id=4td3zj"
+      "screenshotBytes": 321481,
+      "url": "http://127.0.0.1:5177/preview/?id=4sVczV"
     },
     {
-      "id": "mtScRc",
-      "folder": "000330-mtScRc-Inside_the_mandelbulb_II",
-      "name": "Inside the mandelbulb II",
+      "id": "MdBGzG",
+      "folder": "000308-MdBGzG-Canyon",
+      "name": "Canyon",
       "reason": "requested",
-      "file": "mtScRc-Inside_the_mandelbulb_II.png",
+      "file": "MdBGzG-Canyon.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 502573,
-      "url": "http://127.0.0.1:5177/preview/?id=mtScRc"
+      "screenshotBytes": 790013,
+      "url": "http://127.0.0.1:5177/preview/?id=MdBGzG"
     },
     {
-      "id": "WdB3Dw",
-      "folder": "000328-WdB3Dw-Bubble_rings",
-      "name": "Bubble rings",
+      "id": "MdSGDm",
+      "folder": "000307-MdSGDm-Analytic_Motionblur_2D",
+      "name": "Analytic Motionblur 2D",
       "reason": "requested",
-      "file": "WdB3Dw-Bubble_rings.png",
+      "file": "MdSGDm-Analytic_Motionblur_2D.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 169297,
-      "url": "http://127.0.0.1:5177/preview/?id=WdB3Dw"
+      "screenshotBytes": 278182,
+      "url": "http://127.0.0.1:5177/preview/?id=MdSGDm"
     },
     {
-      "id": "4lf3Rj",
-      "folder": "000328-4lf3Rj-Hot_Shower",
-      "name": "Hot Shower",
+      "id": "MfjyWK",
+      "folder": "000307-MfjyWK-Starry_planes",
+      "name": "Starry planes",
       "reason": "requested",
-      "file": "4lf3Rj-Hot_Shower.png",
+      "file": "MfjyWK-Starry_planes.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 535491,
-      "url": "http://127.0.0.1:5177/preview/?id=4lf3Rj"
+      "screenshotBytes": 513688,
+      "url": "http://127.0.0.1:5177/preview/?id=MfjyWK"
     },
     {
-      "id": "Ms3XWN",
-      "folder": "000327-Ms3XWN-Pacman_Game",
-      "name": "Pacman Game",
+      "id": "lsXGzH",
+      "folder": "000305-lsXGzH-Spout",
+      "name": "Spout",
       "reason": "requested",
-      "file": "Ms3XWN-Pacman_Game.png",
+      "file": "lsXGzH-Spout.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 465451,
-      "url": "http://127.0.0.1:5177/preview/?id=Ms3XWN"
+      "screenshotBytes": 584826,
+      "url": "http://127.0.0.1:5177/preview/?id=lsXGzH"
     },
     {
-      "id": "MsVfz1",
-      "folder": "000325-MsVfz1-Neon_Lit_Hexagons",
-      "name": "Neon Lit Hexagons",
+      "id": "4slGD4",
+      "folder": "000304-4slGD4-Mountains",
+      "name": "Mountains",
       "reason": "requested",
-      "file": "MsVfz1-Neon_Lit_Hexagons.png",
+      "file": "4slGD4-Mountains.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 643131,
-      "url": "http://127.0.0.1:5177/preview/?id=MsVfz1"
+      "screenshotBytes": 517080,
+      "url": "http://127.0.0.1:5177/preview/?id=4slGD4"
     },
     {
-      "id": "4sXGRM",
-      "folder": "000324-4sXGRM-Oceanic",
-      "name": "Oceanic",
+      "id": "4sGSDw",
+      "folder": "000304-4sGSDw-Sinuous",
+      "name": "Sinuous",
       "reason": "requested",
-      "file": "4sXGRM-Oceanic.png",
+      "file": "4sGSDw-Sinuous.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 710133,
-      "url": "http://127.0.0.1:5177/preview/?id=4sXGRM"
+      "screenshotBytes": 203754,
+      "url": "http://127.0.0.1:5177/preview/?id=4sGSDw"
     },
     {
-      "id": "MldXWX",
-      "folder": "000324-MldXWX-curtain_and_ball",
-      "name": "curtain and ball",
+      "id": "wlSGWy",
+      "folder": "000304-wlSGWy-Raymarching_in_Raymarching",
+      "name": "Raymarching in Raymarching",
       "reason": "requested",
-      "file": "MldXWX-curtain_and_ball.png",
+      "file": "wlSGWy-Raymarching_in_Raymarching.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 251059,
-      "url": "http://127.0.0.1:5177/preview/?id=MldXWX"
+      "screenshotBytes": 244835,
+      "url": "http://127.0.0.1:5177/preview/?id=wlSGWy"
     },
     {
-      "id": "DtXfDr",
-      "folder": "000324-DtXfDr-Discoteq_2",
-      "name": "Discoteq 2",
+      "id": "4tXSzM",
+      "folder": "000303-4tXSzM-square_wave",
+      "name": "square wave",
       "reason": "requested",
-      "file": "DtXfDr-Discoteq_2.png",
+      "file": "4tXSzM-square_wave.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 86222,
-      "url": "http://127.0.0.1:5177/preview/?id=DtXfDr"
+      "screenshotBytes": 39763,
+      "url": "http://127.0.0.1:5177/preview/?id=4tXSzM"
     },
     {
-      "id": "wsByWV",
-      "folder": "000323-wsByWV-Voxel_game_Evolution",
-      "name": "Voxel game Evolution",
+      "id": "Xt3SR4",
+      "folder": "000302-Xt3SR4-Interactive_thinks",
+      "name": "Interactive thinks",
       "reason": "requested",
-      "file": "wsByWV-Voxel_game_Evolution.png",
+      "file": "Xt3SR4-Interactive_thinks.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 8881,
-      "url": "http://127.0.0.1:5177/preview/?id=wsByWV"
+      "screenshotBytes": 632192,
+      "url": "http://127.0.0.1:5177/preview/?id=Xt3SR4"
     },
     {
-      "id": "XllGW4",
-      "folder": "000317-XllGW4-HOWTO_Ray_Marching",
-      "name": "HOWTO: Ray Marching",
+      "id": "4tByz3",
+      "folder": "000298-4tByz3-Ladybug",
+      "name": "Ladybug",
       "reason": "requested",
-      "file": "XllGW4-HOWTO_Ray_Marching.png",
+      "file": "4tByz3-Ladybug.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 338783,
-      "url": "http://127.0.0.1:5177/preview/?id=XllGW4"
+      "screenshotBytes": 527877,
+      "url": "http://127.0.0.1:5177/preview/?id=4tByz3"
     },
     {
-      "id": "lsKfWd",
-      "folder": "000314-lsKfWd-Quake_Introduction",
-      "name": "Quake / Introduction",
+      "id": "MdG3Dd",
+      "folder": "000298-MdG3Dd-Synaptic",
+      "name": "Synaptic",
       "reason": "requested",
-      "file": "lsKfWd-Quake_Introduction.png",
+      "file": "MdG3Dd-Synaptic.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 712102,
-      "url": "http://127.0.0.1:5177/preview/?id=lsKfWd"
+      "screenshotBytes": 409952,
+      "url": "http://127.0.0.1:5177/preview/?id=MdG3Dd"
     }
   ]
 }

@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-012
-- 状态：144 / 663
+- 批次：top-liked representative batches 001-013
+- 状态：156 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -159,3 +159,15 @@
 | Voxel game Evolution | `shaders/wsByWV-Voxel_game_Evolution.md` |
 | HOWTO: Ray Marching | `shaders/XllGW4-HOWTO_Ray_Marching.md` |
 | Quake / Introduction | `shaders/lsKfWd-Quake_Introduction.md` |
+| h e e e l i x | `shaders/4sVczV-h_e_e_e_l_i_x.md` |
+| Canyon | `shaders/MdBGzG-Canyon.md` |
+| Analytic Motionblur 2D | `shaders/MdSGDm-Analytic_Motionblur_2D.md` |
+| Starry planes | `shaders/MfjyWK-Starry_planes.md` |
+| Spout | `shaders/lsXGzH-Spout.md` |
+| Mountains | `shaders/4slGD4-Mountains.md` |
+| Sinuous | `shaders/4sGSDw-Sinuous.md` |
+| Raymarching in Raymarching | `shaders/wlSGWy-Raymarching_in_Raymarching.md` |
+| square wave | `shaders/4tXSzM-square_wave.md` |
+| Interactive thinks | `shaders/Xt3SR4-Interactive_thinks.md` |
+| Ladybug | `shaders/4tByz3-Ladybug.md` |
+| Synaptic | `shaders/MdG3Dd-Synaptic.md` |
