@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-008
-- 状态：96 / 663
+- 批次：top-liked representative batches 001-009
+- 状态：108 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -111,3 +111,15 @@
 | Base warp fBM | `shaders/tdG3Rd-Base_warp_fBM.md` |
 | Meta CRT | `shaders/4dlyWX-Meta_CRT.md` |
 | Where the River Goes | `shaders/Xl2XRW-Where_the_River_Goes.md` |
+| Fires | `shaders/XsXSWS-Fires.md` |
+| Luminescence | `shaders/4sXBRn-Luminescence.md` |
+| Rock-Paper-Scissor-4D | `shaders/4sK3RD-Rock-Paper-Scissor-4D.md` |
+| Interstellar | `shaders/Xdl3D2-Interstellar.md` |
+| Tree in the wind | `shaders/tdjyzz-Tree_in_the_wind.md` |
+| Buoy | `shaders/XdsGDB-Buoy.md` |
+| Generators | `shaders/Xtf3Rn-Generators.md` |
+| Warped Extruded Skewed Grid | `shaders/wtfBDf-Warped_Extruded_Skewed_Grid.md` |
+| Singularity [381] | `shaders/3csSWB-Singularity_381_.md` |
+| Digital Brain | `shaders/4sl3Dr-Digital_Brain.md` |
+| Frozen wasteland | `shaders/Xls3D2-Frozen_wasteland.md` |
+| Suture Fluid | `shaders/XddSRX-Suture_Fluid.md` |
