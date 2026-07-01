@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-005
-- 状态：60 / 663
+- 批次：top-liked representative batches 001-006
+- 状态：72 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -75,3 +75,15 @@
 | Cubescape | `shaders/Msl3Rr-Cubescape.md` |
 | Gargantua With HDR Bloom | `shaders/lstSRS-Gargantua_With_HDR_Bloom.md` |
 | Chimera's Breath | `shaders/4tGfDW-Chimera_s_Breath.md` |
+| Main Sequence Star | `shaders/4dXGR4-Main_Sequence_Star.md` |
+| Ether | `shaders/MsjSW3-Ether.md` |
+| Planet Shadertoy | `shaders/4tjGRh-Planet_Shadertoy.md` |
+| Geodesic tiling | `shaders/llVXRd-Geodesic_tiling.md` |
+| Dry ice 2 | `shaders/WlVyRV-Dry_ice_2.md` |
+| Taste of Noise 7 | `shaders/NddSWs-Taste_of_Noise_7.md` |
+| molten bismuth | `shaders/WdVXWy-molten_bismuth.md` |
+| Noise animation - Electric | `shaders/ldlXRS-Noise_animation_-_Electric.md` |
+| Sparks drifting | `shaders/MlKSWm-Sparks_drifting.md` |
+| Let's self reflect | `shaders/XfyXRV-Let_s_self_reflect.md` |
+| Bricks Game | `shaders/MddGzf-Bricks_Game.md` |
+| Cyber Fuji 2020 | `shaders/Wt33Wf-Cyber_Fuji_2020.md` |
