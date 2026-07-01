@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-028
-- 状态：336 / 663
+- 批次：top-liked representative batches 001-029
+- 状态：348 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -351,3 +351,15 @@
 | Worms | `shaders/XsjXR1-Worms.md` |
 | quadtree 3 | `shaders/lljSDy-quadtree_3.md` |
 | Sand Rain | `shaders/wdGSzw-Sand_Rain.md` |
+| Lonely Waters | `shaders/NlKGWK-Lonely_Waters.md` |
+| Cheap Cloud Flythrough | `shaders/Xsc3R4-Cheap_Cloud_Flythrough.md` |
+| Cook-Torrance | `shaders/XsXXDB-Cook-Torrance.md` |
+| Bender | `shaders/4slSWf-Bender.md` |
+| Overly satisfying | `shaders/Mts3zM-Overly_satisfying.md` |
+| Truchet Tentacles | `shaders/ldfGWn-Truchet_Tentacles.md` |
+| Abstract Plane | `shaders/4sGSRV-Abstract_Plane.md` |
+| Isoline triangle | `shaders/Xt3yDS-Isoline_triangle.md` |
+| [SH18] Woman | `shaders/4tdcWS-_SH18_Woman.md` |
+| Sunrise on saturn | `shaders/DldXDX-Sunrise_on_saturn.md` |
+| physics engine | `shaders/MdXBD8-physics_engine.md` |
+| Emergence of life | `shaders/Wt2BR1-Emergence_of_life.md` |

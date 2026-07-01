@@ -1,0 +1,36 @@
+# Bender
+
+```yaml
+id: 4slSWf
+name: Bender
+author: iq
+source_url: https://www.shadertoy.com/view/4slSWf
+local_folder: assets/love-top-1000/000208-4slSWf-Bender
+render_sample: artifacts/render-samples/4slSWf-Bender.png
+deep_status: reviewed_visual_and_code_restricted
+```
+
+## 视觉判断
+
+截图是一个从背后/侧后方看的卡通 Bender 角色。主体是灰蓝色金属圆筒和底座，远景是简单天空云层，边缘有明显黑色轮廓线，整体像 cel-shaded 角色模型。
+
+## 代码理解
+
+这是单 Image pass 的 SDF 角色建模。源码用 `sdSegment`、`sdCone`、`sdCylinder`、`sdSphere`、`udRoundBox` 和 quadratic Bezier distance 拼出头身、底座、眼睛/嘴、手臂和手指。`map` 返回距离、材质 id 和局部参数；因为作者只建了当前相机能看到的部分，所以它不是完整可旋转模型。
+
+渲染阶段先 raymarch，再按材质 id 着色。牙齿、眼睛边缘和身体缝隙不是单独模型，而是在材质阶段用额外的 box/cylinder mask 乘出来。光照很简洁：定向光、软阴影、Fresnel 边缘光。卡通轮廓通过对相邻几个像素重新发射 ray，比对材质/部件 id 差异，把边界处颜色压暗。
+
+## 重写简介
+
+一个教育用途的 SDF 卡通角色建模示例。它用圆柱、圆锥、球、圆角盒和 Bezier tube 拼出 Bender 的可见部分，再通过材质 id、软阴影和邻像素 raycast 差分生成 cel-shading 黑色轮廓。
+
+## 可复用技巧
+
+- 卡通角色不一定要完整建模，固定镜头作品可只做可见区域。
+- SDF 返回材质 id/局部参数，后续可画牙齿、缝线、眼眶等细节 mask。
+- 邻像素 raycast 比对 id 是生成 shader 卡通描边的直接方法。
+
+## 局限
+
+- 源码明确说明仅供教育用途，禁止把作品或修改版用于商业/非商业产品、网站或项目，不能作为可训练语料。
+- 角色来自现有 IP，本文档仅作为本地个人理解和技术索引。
