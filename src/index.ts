@@ -97,6 +97,12 @@ async function withChallengeRecovery<T>(
   }
 }
 
+function inferResumeOffset(indexedCount: number): number {
+  if (indexedCount <= 0) return 0;
+  const nearestPage = Math.floor(indexedCount / BROWSE_PAGE_SIZE) * BROWSE_PAGE_SIZE;
+  return Math.max(0, nearestPage - BROWSE_PAGE_SIZE);
+}
+
 async function main(): Promise<void> {
   const cfg = loadConfig();
   console.log(
@@ -136,6 +142,14 @@ async function main(): Promise<void> {
       const state = await loadState(cfg.outDir, cfg.sort);
       let from = state.from;
       const baseSaved = Math.max(state.saved, catalog.size);
+      const inferredFrom = inferResumeOffset(catalog.size);
+      if (inferredFrom > from) {
+        console.log(
+          `[state] advancing stale offset ${from} -> ${inferredFrom} ` +
+            `from catalog size ${catalog.size}`,
+        );
+        from = inferredFrom;
+      }
       console.log(
         `[state] "${cfg.sort}" resuming from page offset ${from} ` +
           `(prev saved ${baseSaved}, target ${cfg.limit})`,

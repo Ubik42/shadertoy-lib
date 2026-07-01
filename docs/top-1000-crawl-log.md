@@ -1,0 +1,117 @@
+# Top 1000 抓取记录
+
+## 目标
+
+抓取 Shadertoy `love` 排序下点赞数最高的 1000 个 shader，并保存：
+
+- `shader.json`
+- 拆分后的 GLSL pass 文件
+- `meta.json`
+- `thumbnail.jpg/png`
+- Shadertoy 托管的 texture、cubemap、video、music、volume 等媒体镜像
+
+输出目录：
+
+```text
+assets/love-top-1000
+```
+
+## 当前进度
+
+截至本次暂停时，已落盘：
+
+- shader：383
+- 缩略图：383
+- 媒体文件：68
+- 媒体体积：约 53.6 MB
+- 断点：`love.from = 384`
+
+断点文件：
+
+```json
+{
+  "love": {
+    "from": 384,
+    "saved": 383
+  }
+}
+```
+
+## 过程中发现的问题
+
+### Windows 监督器启动失败
+
+第一次执行 `npm run scrape:supervise` 时，Windows 下子进程启动出现 `spawn EINVAL`。
+
+处理：
+
+- 将监督器的 Windows 子进程启动方式改为 `cmd.exe /d /s /c "npm run scrape"`。
+- 避免依赖带 `shell: true` 的参数拼接。
+
+### `SCRAPE_LIMIT` 语义容易导致重启后超抓
+
+旧逻辑把 `SCRAPE_LIMIT=1000` 更接近理解成“本轮保存 1000 个”。如果中途重启，可能继续额外保存。
+
+处理：
+
+- 改为以 catalog 实时数量作为目标。
+- `SCRAPE_LIMIT=1000` 表示输出目录最终目标是 1000 个唯一 shader。
+
+### HTTP 429 被误当成人工验证
+
+在约 180 个 shader 后，`/shadertoy` 接口开始出现 HTTP 429。它不是可见 Cloudflare 验证页，而是接口限流。
+
+处理：
+
+- 增加 429 专用退避逻辑。
+- 遇到 429 后按 `RATE_LIMIT_BACKOFF_MS` 等待，再重试当前 shader。
+- 可见 Cloudflare 页面仍走 `MANUAL_LOGIN=true` 的人工等待路径。
+
+### 速度过快会触发限流
+
+`DELAY_MS=1200` 时出现连续 429。
+
+处理：
+
+- 将 Top 1000 任务推荐节奏改为 `DELAY_MS=4000`。
+- 调慢后暂未再次观察到连续 429。
+
+### 重启时出现 Cloudflare 等待页
+
+某次重启进入 `/signin` 时出现 `Just a moment...`。真实 Chrome 自己完成了等待页，爬虫检测到可用会话后继续。
+
+结论：
+
+- 普通 Cloudflare JS 等待页有机会由真实 Chrome 自然通过。
+- 明确的人机验证仍需要人工处理。
+
+### 断点状态可能落后于 catalog
+
+强制停止时，目录和 catalog 可能已经多保存了几个 shader，而 `.crawl-state.json` 只在整页处理完成后推进。
+
+处理：
+
+- 启动时 catalog 会扫描磁盘自愈。
+- 新增根据 catalog 数量推断续跑 offset 的逻辑。
+- 如果 state offset 落后，会从接近 catalog 位置、带一页重叠的 offset 继续，不会从 0 重扫前几百个。
+
+## 继续抓取
+
+推荐使用专用脚本：
+
+```powershell
+.\scripts\scrape-love-top-1000.ps1
+```
+
+脚本会设置：
+
+- `SHADERTOY_SORT=love`
+- `SCRAPE_LIMIT=1000`
+- `OUT_DIR=assets/love-top-1000`
+- `FETCH_THUMBNAILS=true`
+- `FETCH_MEDIA=true`
+- `MANUAL_LOGIN=true`
+- `DELAY_MS=4000`
+- `RATE_LIMIT_BACKOFF_MS=60000`
+
+继续执行时不会重新抓前 300 多个 shader。它会读取 `index.json`、扫描已有目录、加载 `.crawl-state.json`，然后从断点附近继续；重复 id 会被 catalog 跳过。

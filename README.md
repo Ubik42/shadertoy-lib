@@ -77,6 +77,8 @@ npm run build
 npm run shader-json:backfill -- assets/sample-shaders
 npm run assets:backfill -- assets/sample-shaders
 npm run catalog:rebuild -- assets/sample-shaders
+npm run scrape:love-top-1000
+.\scripts\scrape-love-top-1000.ps1
 ```
 
 `shader-json:backfill` 用于把旧版只含 `meta.json` + `.glsl` 的目录补齐成可渲染的 `shader.json`。
@@ -112,6 +114,8 @@ npm run scrape:supervise
 如果中途遇到 Cloudflare，爬虫不会自动破解验证。开启 `MANUAL_LOGIN=true` 时，它会把当前页面/shader 标记为验证阻塞，暂停等待你在浏览器里完成验证，然后重试当前操作。单个操作的人工恢复次数由 `CHALLENGE_MAX_RECOVERIES` 控制；关闭 `MANUAL_LOGIN` 时，验证阻塞会直接退出，让监督脚本稍后重启。
 
 更完整的判断和 Top 1000 抓取配置见 `docs/cloudflare-and-crawl-strategy.md`。
+
+本次 Top 1000 实测记录、问题和处理见 `docs/top-1000-crawl-log.md`。
 
 ## 前端渲染建议
 

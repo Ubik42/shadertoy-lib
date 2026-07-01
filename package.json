@@ -13,6 +13,7 @@
     "assets:backfill": "tsx scripts/backfill-assets.ts",
     "chrome:launch": "powershell -ExecutionPolicy Bypass -File scripts/launch-chrome.ps1",
     "scrape": "tsx src/index.ts",
+    "scrape:love-top-1000": "powershell -ExecutionPolicy Bypass -File scripts/scrape-love-top-1000.ps1",
     "scrape:supervise": "tsx scripts/supervise-scrape.ts",
     "start": "node dist/index.js"
   },
