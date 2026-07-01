@@ -12,10 +12,13 @@ export interface CatalogEntry {
   /** Publish date, ISO yyyy-mm-dd. */
   published: string;
   tags: string[];
+  url?: string;
+  shaderFile?: string;
 }
 
 const INDEX_FILE = 'index.md';
-const cell = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' ').trim();
+const INDEX_JSON_FILE = 'index.json';
+const cell = (s: string) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ').trim();
 
 /**
  * Maintains `index.md` — the single human-readable catalog of every scraped
@@ -73,6 +76,7 @@ export class Catalog {
           author: '',
           published: '',
           tags: [],
+          shaderFile: 'shader.json',
         });
       }
     }
@@ -102,6 +106,8 @@ export class Catalog {
           author: meta.author ?? meta.username ?? '',
           published: (meta.publishedAt ?? meta.createdAt ?? '').slice(0, 10),
           tags: meta.tags ?? [],
+          url: meta.url,
+          shaderFile: meta.shaderFile ?? 'shader.json',
         });
       } catch {
         /* folder without a valid meta.json — skip */
@@ -112,11 +118,12 @@ export class Catalog {
   private async write(): Promise<void> {
     await mkdir(this.dir, { recursive: true });
     const rows = [...this.map.values()].sort((a, b) => b.likes - a.likes);
+    const updatedAt = new Date().toISOString();
 
     const header =
       `# Shader Index\n\n` +
       `> Auto-generated catalog of scraped Shadertoy shaders.\n` +
-      `> Total: **${rows.length}** shaders. Updated: ${new Date().toISOString()}\n\n` +
+      `> Total: **${rows.length}** shaders. Updated: ${updatedAt}\n\n` +
       `| # | Folder | Name | Author | Views | Likes | Published | Tags |\n` +
       `|---|--------|------|--------|------:|------:|-----------|------|\n`;
 
@@ -128,5 +135,10 @@ export class Catalog {
       .join('\n');
 
     await writeFile(join(this.dir, INDEX_FILE), header + body + '\n', 'utf8');
+    await writeFile(
+      join(this.dir, INDEX_JSON_FILE),
+      JSON.stringify({ updatedAt, total: rows.length, shaders: rows }, null, 2),
+      'utf8',
+    );
   }
 }

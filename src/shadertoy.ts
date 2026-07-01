@@ -7,6 +7,20 @@ import type { CatalogEntry } from './catalog.js';
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+async function detectChallengePage(page: Page): Promise<string | null> {
+  const url = page.url();
+  const title = await page.title().catch(() => '');
+  const body = await page
+    .locator('body')
+    .innerText({ timeout: 2000 })
+    .catch(() => '');
+  const haystack = `${url}\n${title}\n${body}`;
+  if (/cloudflare|checking your browser|just a moment|attention required|verify you are human/i.test(haystack)) {
+    return `title="${title}" url=${url}`;
+  }
+  return null;
+}
+
 /**
  * page.goto with retries — the network/proxy here can drop connections
  * (ERR_CONNECTION_CLOSED) or Cloudflare can briefly 5xx. Retries with backoff.
@@ -68,6 +82,11 @@ export async function ensureSignedIn(
   console.log('[login] navigating to signin page…');
   await gotoWithRetry(page, `${SHADERTOY_BASE}/signin`);
 
+  const challenge = await detectChallengePage(page);
+  if (challenge && manualLogin) {
+    console.log(`[login] challenge detected; waiting for manual completion (${challenge})`);
+  }
+
   if (await isSignedIn(page)) {
     console.log('[login] existing authenticated session detected');
     return;
@@ -104,10 +123,10 @@ export async function browsePage(
   const url = `${SHADERTOY_BASE}/results?sort=${sort}&from=${from}&num=${num}`;
   console.log(`[browse] ${url}`);
   await gotoWithRetry(page, url);
-  // Thumbnails are injected via AJAX after DOMContentLoaded — wait for them.
+  // Thumbnails are injected via AJAX after DOMContentLoaded; wait for them.
   await page.waitForSelector('a[href*="/view/"]', { timeout: 15_000 }).catch(() => {});
 
-  return page.evaluate(() => {
+  const ids = await page.evaluate(() => {
     const ordered: string[] = [];
     const seen = new Set<string>();
     document.querySelectorAll('a[href*="/view/"]').forEach((a) => {
@@ -121,6 +140,15 @@ export async function browsePage(
     });
     return ordered;
   });
+
+  if (ids.length === 0) {
+    const challenge = await detectChallengePage(page);
+    if (challenge) {
+      throw new Error(`Cloudflare or browser challenge detected on browse page: ${challenge}`);
+    }
+  }
+
+  return ids;
 }
 
 /**
@@ -185,7 +213,12 @@ export async function fetchShader(
           },
           body,
         });
-        if (!res.ok) return { error: `HTTP ${res.status}`, retry: res.status >= 500 || res.status === 429 };
+        if (!res.ok) {
+          return {
+            error: `HTTP ${res.status}`,
+            retry: res.status >= 500 || res.status === 429,
+          };
+        }
         const json = await res.json();
         return { data: json };
       } catch (e) {
@@ -205,7 +238,7 @@ export async function fetchShader(
 
     const canRetry = (result as { retry?: boolean }).retry && attempt < retries;
     console.warn(
-      `[fetch] ${id}: ${result.error}${canRetry ? ` — retry ${attempt}/${retries - 1}` : ''}`,
+      `[fetch] ${id}: ${result.error}${canRetry ? ` - retry ${attempt}/${retries - 1}` : ''}`,
     );
     if (!canRetry) return null;
     await sleep(1500 * attempt); // linear backoff
@@ -246,6 +279,7 @@ function passFileName(pass: ShaderRenderPass, bufferSeq: { n: number }): string 
 
 /**
  * Persist a shader as its own folder `<likes>-<id>-<name>/` containing:
+ *   - shader.json : original Shadertoy-shaped JSON for frontend renderers
  *   - meta.json : full metadata (title, dates, views, likes, comments, author,
  *                 tags, description) + per-pass inputs/outputs referencing files
  *   - one .glsl per render pass (common / image / buffer_a… / sound / cubemap)
@@ -280,7 +314,7 @@ export async function saveShader(
     used.add(file);
 
     const header =
-      `// ${pass.name} (${pass.type}) — ${info.name} by ${info.username}\n` +
+      `// ${pass.name} (${pass.type}) - ${info.name} by ${info.username}\n` +
       `// https://www.shadertoy.com/view/${id}\n\n`;
     await writeFile(join(dir, file), header + pass.code, 'utf8');
 
@@ -311,11 +345,13 @@ export async function saveShader(
     flags: info.flags,
     ver: shader.ver,
     url: `${SHADERTOY_BASE}/view/${id}`,
+    shaderFile: 'shader.json',
     passes,
   };
+  await writeFile(join(dir, 'shader.json'), JSON.stringify(shader, null, 2), 'utf8');
   await writeFile(join(dir, 'meta.json'), JSON.stringify(meta, null, 2), 'utf8');
 
-  console.log(`[save] ${folder}/ (${passes.length} pass, ${likes}♥)`);
+  console.log(`[save] ${folder}/ (${passes.length} pass, ${likes} likes)`);
 
   return {
     id,
@@ -326,6 +362,8 @@ export async function saveShader(
     author: info.username,
     published: publishedAt.slice(0, 10),
     tags: info.tags ?? [],
+    url: `${SHADERTOY_BASE}/view/${id}`,
+    shaderFile: 'shader.json',
   };
 }
 

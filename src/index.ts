@@ -100,21 +100,19 @@ async function main(): Promise<void> {
           break;
         }
 
-        let reachedLimit = false;
+        let processedInPage = 0;
         for (const id of ids) {
+          if (saved >= cfg.limit) break;
+          processedInPage++;
           if (await scrapeOne(page, cfg.outDir, catalog, id, cfg.delayMs, cfg.fetchComments)) {
             saved++;
-          }
-          if (saved >= cfg.limit) {
-            reachedLimit = true;
-            break;
           }
         }
 
         // Only advance past a page once it's fully processed; if we stopped
         // mid-page at the limit, keep `from` so resume re-checks it (dedup
         // skips the already-saved ones).
-        if (!reachedLimit) {
+        if (processedInPage === ids.length) {
           from += BROWSE_PAGE_SIZE;
         }
         await saveState(cfg.outDir, cfg.sort, {

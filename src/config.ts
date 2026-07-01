@@ -1,5 +1,5 @@
 import dotenv from 'dotenv';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 
@@ -22,13 +22,34 @@ function findProjectRoot(startDir: string): string {
 const projectRoot = findProjectRoot(__dirname);
 const envPath = resolve(projectRoot, '.env');
 
-dotenv.config({ path: envPath, override: true });
+function parseBoolRaw(raw: string | undefined, fallback = false): boolean {
+  const value = raw?.trim().toLowerCase();
+  if (!value) return fallback;
+  if (['1', 'true', 'yes', 'y'].includes(value)) return true;
+  if (['0', 'false', 'no', 'n'].includes(value)) return false;
+  return fallback;
+}
+
+function shouldEnvOverride(): boolean {
+  if (process.env.ENV_OVERRIDE) {
+    return parseBoolRaw(process.env.ENV_OVERRIDE);
+  }
+  if (!existsSync(envPath)) return false;
+  const parsed = dotenv.parse(readFileSync(envPath));
+  return parseBoolRaw(parsed.ENV_OVERRIDE);
+}
+
+dotenv.config({ path: envPath, override: shouldEnvOverride() });
 
 function parseIntEnv(name: string, fallback: number): number {
   const raw = process.env[name];
   if (!raw) return fallback;
   const n = Number.parseInt(raw, 10);
-  return Number.isFinite(n) ? n : fallback;
+  return Number.isFinite(n) && n >= 0 ? n : fallback;
+}
+
+function parseBoolEnv(name: string, fallback = false): boolean {
+  return parseBoolRaw(process.env[name], fallback);
 }
 
 export interface Config {
@@ -53,7 +74,14 @@ export interface Config {
 }
 
 export function loadConfig(): Config {
-  const sort = (process.env.SHADERTOY_SORT ?? 'love') as Config['sort'];
+  const allowedSorts = new Set<Config['sort']>(['popular', 'newest', 'love', 'hot']);
+  const sortRaw = (process.env.SHADERTOY_SORT ?? 'love').trim();
+  if (!allowedSorts.has(sortRaw as Config['sort'])) {
+    throw new Error(
+      `Invalid SHADERTOY_SORT="${sortRaw}". Use popular, newest, love, or hot.`,
+    );
+  }
+  const sort = sortRaw as Config['sort'];
   const browserCdpUrl = process.env.BROWSER_CDP_URL ?? 'http://127.0.0.1:9222';
 
   return {
@@ -68,11 +96,11 @@ export function loadConfig(): Config {
       .split(',')
       .map((s) => s.trim())
       .filter(Boolean),
-    reset: process.env.CRAWL_RESET === 'true',
-    // Off by default — Shadertoy's /comment endpoint is Cloudflare-rate-limited.
+    reset: parseBoolEnv('CRAWL_RESET'),
+    // Off by default; Shadertoy's /comment endpoint is Cloudflare-rate-limited.
     // Opt in with FETCH_COMMENTS=true to revisit later.
-    fetchComments: process.env.FETCH_COMMENTS === 'true',
-    manualLogin: process.env.MANUAL_LOGIN === 'true',
+    fetchComments: parseBoolEnv('FETCH_COMMENTS'),
+    manualLogin: parseBoolEnv('MANUAL_LOGIN'),
   };
 }
 

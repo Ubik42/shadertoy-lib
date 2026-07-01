@@ -1,7 +1,7 @@
 # Shader Index
 
 > Auto-generated catalog of scraped Shadertoy shaders.
-> Total: **120** shaders. Updated: 2026-07-01T13:32:56.353Z
+> Total: **120** shaders. Updated: 2026-07-01T13:57:24.211Z
 
 | # | Folder | Name | Author | Views | Likes | Published | Tags |
 |---|--------|------|--------|------:|------:|-----------|------|

@@ -8,6 +8,8 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
+    "catalog:rebuild": "tsx scripts/rebuild-catalog.ts",
+    "shader-json:backfill": "tsx scripts/backfill-shader-json.ts",
     "scrape": "tsx src/index.ts",
     "start": "node dist/index.js"
   },

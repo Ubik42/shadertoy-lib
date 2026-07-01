@@ -4,12 +4,34 @@
  * shape loose and only assert what we rely on.
  */
 export interface ShaderRenderPass {
-  inputs: unknown[];
-  outputs: unknown[];
+  inputs: ShaderInput[];
+  outputs: ShaderOutput[];
   code: string;
   name: string;
   description: string;
   type: string; // "image" | "buffer" | "common" | "sound" | "cubemap"
+}
+
+export interface ShaderSampler {
+  filter?: string;
+  wrap?: string;
+  vflip?: string;
+  srgb?: string;
+  internal?: string;
+}
+
+export interface ShaderInput {
+  id: string;
+  filepath?: string;
+  type: string;
+  channel: number;
+  sampler?: ShaderSampler;
+  published?: number;
+}
+
+export interface ShaderOutput {
+  id: string;
+  channel: number;
 }
 
 export interface ShaderInfo {
