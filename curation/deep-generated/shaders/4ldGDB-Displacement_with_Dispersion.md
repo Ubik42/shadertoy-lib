@@ -1,0 +1,38 @@
+# Displacement with Dispersion
+
+```yaml
+id: 4ldGDB
+name: Displacement with Dispersion
+author: cornusammonis
+source_url: https://www.shadertoy.com/view/4ldGDB
+local_folder: assets/love-top-1000/000252-4ldGDB-Displacement_with_Dispersion
+render_sample: artifacts/render-samples/4ldGDB-Displacement_with_Dispersion.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是一片强烈的液态彩虹扭曲：颜色像被玻璃、水波或显微镜流体折射过，红绿蓝通道彼此拉开，形成明显的色散和流动纹理。画面更像动态介质的结果，而不是静态滤镜。
+
+## 代码理解
+
+Buffer A 和 Buffer B 都在生成随时间演化的向量/状态场。Buffer A 中有非线性函数、Gaussian 邻域、对角方向采样和 advection，像一个会断裂、聚合的动力系统；Buffer B 再做类似流体的反馈推进。鼠标可以向系统注入扰动。
+
+Image pass 读取这些 buffer 得到位移方向和局部导数，再做色散采样。`sampleWeights(wl)` 给不同波长分配 RGB 权重，`sampleDisp` 沿位移方向做 64 次带波长偏移的采样并加权合成，于是红绿蓝分量不会落在同一点，产生玻璃折射/色散感。
+
+## 重写简介
+
+一个由反馈动力系统驱动的色散位移 shader。它先在 buffer 中生成流动向量场，再在最终 pass 里沿位移方向进行多波长采样，把图像扭成带红绿蓝分离的液态玻璃效果。
+
+## 可复用技巧
+
+- 把“生成位移场”和“用位移场做折射/色散”拆成不同 pass，能获得更复杂的时间演化。
+- 用多次采样模拟不同波长偏移，是做 chromatic dispersion 的直接办法。
+- 鼠标向反馈系统注入扰动，比单纯修改最终图像更有生命感。
+- 局部导数可用来决定采样方向和法线感，使位移不只是平移纹理。
+
+## 局限
+
+- 多 buffer 反馈和 64 次色散采样成本都不低。
+- 效果依赖历史帧，截图只能代表某一时刻的系统状态。
+- 这种算法更像动态滤镜/介质，不直接生成具名物体。

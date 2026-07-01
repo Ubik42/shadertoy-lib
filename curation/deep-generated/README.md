@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-018
-- 状态：216 / 663
+- 批次：top-liked representative batches 001-019
+- 状态：228 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -231,3 +231,15 @@
 | Tissue | `shaders/XdBSzd-Tissue.md` |
 | Multistep Fluid Simulation | `shaders/MdSczK-Multistep_Fluid_Simulation.md` |
 | NEON LOVE | `shaders/WdK3Dz-NEON_LOVE.md` |
+| Power (Chainsaw Man) | `shaders/cljGR3-Power_Chainsaw_Man_.md` |
+| Lens Flare Example | `shaders/4sX3Rs-Lens_Flare_Example.md` |
+| Storm | `shaders/Xd23zh-Storm.md` |
+| Radiance Cascades 3D | `shaders/X3XfRM-Radiance_Cascades_3D.md` |
+| Hex marching | `shaders/NdKyDw-Hex_marching.md` |
+| Robin | `shaders/4tl3RM-Robin_.md` |
+| Will it blend | `shaders/lsdGzN-Will_it_blend.md` |
+| Displacement with Dispersion | `shaders/4ldGDB-Displacement_with_Dispersion.md` |
+| Just another cube | `shaders/3XdXRr-Just_another_cube.md` |
+| Texture - Better Filtering | `shaders/XsfGDn-Texture_-_Better_Filtering.md` |
+| Smiley Tutorial | `shaders/lsXcWn-Smiley_Tutorial.md` |
+| Spiraled Layers | `shaders/Ns3XWf-Spiraled_Layers.md` |

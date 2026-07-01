@@ -1,174 +1,174 @@
 {
-  "generatedAt": "2026-07-01T20:31:21.928Z",
+  "generatedAt": "2026-07-01T20:50:28.867Z",
   "dataDir": "D:\\cs\\ubik_playground\\shadertoy-crawler\\assets\\love-top-1000",
   "samples": [
     {
-      "id": "4ds3zn",
-      "folder": "000263-4ds3zn-Apollonian",
-      "name": "Apollonian",
+      "id": "cljGR3",
+      "folder": "000257-cljGR3-Power_Chainsaw_Man_",
+      "name": "Power (Chainsaw Man)",
       "reason": "requested",
-      "file": "4ds3zn-Apollonian.png",
+      "file": "cljGR3-Power_Chainsaw_Man_.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 743881,
-      "url": "http://127.0.0.1:5177/preview/?id=4ds3zn"
+      "screenshotBytes": 405641,
+      "url": "http://127.0.0.1:5177/preview/?id=cljGR3"
     },
     {
-      "id": "4dlGDN",
-      "folder": "000263-4dlGDN-Noise_blur",
-      "name": "Noise blur",
+      "id": "4sX3Rs",
+      "folder": "000255-4sX3Rs-Lens_Flare_Example",
+      "name": "Lens Flare Example",
       "reason": "requested",
-      "file": "4dlGDN-Noise_blur.png",
+      "file": "4sX3Rs-Lens_Flare_Example.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 517137,
-      "url": "http://127.0.0.1:5177/preview/?id=4dlGDN"
+      "screenshotBytes": 374141,
+      "url": "http://127.0.0.1:5177/preview/?id=4sX3Rs"
     },
     {
-      "id": "3sXyRN",
-      "folder": "000262-3sXyRN-Corridor_Travel",
-      "name": "Corridor Travel",
+      "id": "Xd23zh",
+      "folder": "000255-Xd23zh-Storm",
+      "name": "Storm",
       "reason": "requested",
-      "file": "3sXyRN-Corridor_Travel.png",
+      "file": "Xd23zh-Storm.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 768185,
-      "url": "http://127.0.0.1:5177/preview/?id=3sXyRN"
+      "screenshotBytes": 479852,
+      "url": "http://127.0.0.1:5177/preview/?id=Xd23zh"
     },
     {
-      "id": "Xtf3zn",
-      "folder": "000261-Xtf3zn-Tokyo",
-      "name": "Tokyo",
+      "id": "X3XfRM",
+      "folder": "000255-X3XfRM-Radiance_Cascades_3D",
+      "name": "Radiance Cascades 3D",
       "reason": "requested",
-      "file": "Xtf3zn-Tokyo.png",
+      "file": "X3XfRM-Radiance_Cascades_3D.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 326947,
-      "url": "http://127.0.0.1:5177/preview/?id=Xtf3zn"
+      "screenshotBytes": 34052,
+      "url": "http://127.0.0.1:5177/preview/?id=X3XfRM"
     },
     {
-      "id": "4l2XWK",
-      "folder": "000261-4l2XWK-Bumped_Sinusoidal_Warp",
-      "name": "Bumped Sinusoidal Warp",
+      "id": "NdKyDw",
+      "folder": "000254-NdKyDw-Hex_marching",
+      "name": "Hex marching",
       "reason": "requested",
-      "file": "4l2XWK-Bumped_Sinusoidal_Warp.png",
+      "file": "NdKyDw-Hex_marching.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 873249,
-      "url": "http://127.0.0.1:5177/preview/?id=4l2XWK"
+      "screenshotBytes": 547937,
+      "url": "http://127.0.0.1:5177/preview/?id=NdKyDw"
     },
     {
-      "id": "XlGcRh",
-      "folder": "000260-XlGcRh-Hash_Functions_for_GPU_Rendering",
-      "name": "Hash Functions for GPU Rendering",
+      "id": "4tl3RM",
+      "folder": "000254-4tl3RM-Robin_",
+      "name": "Robin ",
       "reason": "requested",
-      "file": "XlGcRh-Hash_Functions_for_GPU_Rendering.png",
+      "file": "4tl3RM-Robin_.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 1330753,
-      "url": "http://127.0.0.1:5177/preview/?id=XlGcRh"
+      "screenshotBytes": 245047,
+      "url": "http://127.0.0.1:5177/preview/?id=4tl3RM"
     },
     {
-      "id": "4d2Xzw",
-      "folder": "000260-4d2Xzw-Bokeh_disc",
-      "name": "Bokeh disc",
+      "id": "lsdGzN",
+      "folder": "000253-lsdGzN-Will_it_blend",
+      "name": "Will it blend",
       "reason": "requested",
-      "file": "4d2Xzw-Bokeh_disc.png",
+      "file": "lsdGzN-Will_it_blend.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 849536,
-      "url": "http://127.0.0.1:5177/preview/?id=4d2Xzw"
+      "screenshotBytes": 89324,
+      "url": "http://127.0.0.1:5177/preview/?id=lsdGzN"
     },
     {
-      "id": "XtdGR7",
-      "folder": "000259-XtdGR7-_SH16B_WIP_Warp_Tunnel",
-      "name": "[SH16B] WIP: Warp Tunnel",
+      "id": "4ldGDB",
+      "folder": "000252-4ldGDB-Displacement_with_Dispersion",
+      "name": "Displacement with Dispersion",
       "reason": "requested",
-      "file": "XtdGR7-_SH16B_WIP_Warp_Tunnel.png",
+      "file": "4ldGDB-Displacement_with_Dispersion.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 569860,
-      "url": "http://127.0.0.1:5177/preview/?id=XtdGR7"
+      "screenshotBytes": 752269,
+      "url": "http://127.0.0.1:5177/preview/?id=4ldGDB"
     },
     {
-      "id": "XdcGWS",
-      "folder": "000258-XdcGWS-Shader_Rally",
-      "name": "Shader Rally",
+      "id": "3XdXRr",
+      "folder": "000252-3XdXRr-Just_another_cube",
+      "name": "Just another cube",
       "reason": "requested",
-      "file": "XdcGWS-Shader_Rally.png",
+      "file": "3XdXRr-Just_another_cube.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 563451,
-      "url": "http://127.0.0.1:5177/preview/?id=XdcGWS"
+      "screenshotBytes": 178967,
+      "url": "http://127.0.0.1:5177/preview/?id=3XdXRr"
     },
     {
-      "id": "XdBSzd",
-      "folder": "000257-XdBSzd-Tissue",
-      "name": "Tissue",
+      "id": "XsfGDn",
+      "folder": "000251-XsfGDn-Texture_-_Better_Filtering",
+      "name": "Texture - Better Filtering",
       "reason": "requested",
-      "file": "XdBSzd-Tissue.png",
+      "file": "XsfGDn-Texture_-_Better_Filtering.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 567530,
-      "url": "http://127.0.0.1:5177/preview/?id=XdBSzd"
+      "screenshotBytes": 275533,
+      "url": "http://127.0.0.1:5177/preview/?id=XsfGDn"
     },
     {
-      "id": "MdSczK",
-      "folder": "000257-MdSczK-Multistep_Fluid_Simulation",
-      "name": "Multistep Fluid Simulation",
+      "id": "lsXcWn",
+      "folder": "000251-lsXcWn-Smiley_Tutorial",
+      "name": "Smiley Tutorial",
       "reason": "requested",
-      "file": "MdSczK-Multistep_Fluid_Simulation.png",
+      "file": "lsXcWn-Smiley_Tutorial.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 82365,
-      "url": "http://127.0.0.1:5177/preview/?id=MdSczK"
+      "screenshotBytes": 143781,
+      "url": "http://127.0.0.1:5177/preview/?id=lsXcWn"
     },
     {
-      "id": "WdK3Dz",
-      "folder": "000257-WdK3Dz-NEON_LOVE",
-      "name": "NEON LOVE",
+      "id": "Ns3XWf",
+      "folder": "000250-Ns3XWf-Spiraled_Layers",
+      "name": "Spiraled Layers",
       "reason": "requested",
-      "file": "WdK3Dz-NEON_LOVE.png",
+      "file": "Ns3XWf-Spiraled_Layers.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 141088,
-      "url": "http://127.0.0.1:5177/preview/?id=WdK3Dz"
+      "screenshotBytes": 359366,
+      "url": "http://127.0.0.1:5177/preview/?id=Ns3XWf"
     }
   ]
 }
