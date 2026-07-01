@@ -1,174 +1,174 @@
 {
-  "generatedAt": "2026-07-01T22:10:56.121Z",
+  "generatedAt": "2026-07-01T22:29:38.545Z",
   "dataDir": "D:\\cs\\ubik_playground\\shadertoy-crawler\\assets\\love-top-1000",
   "samples": [
     {
-      "id": "NdS3zK",
-      "folder": "000229-NdS3zK-OCEAN_ELEMENTAL",
-      "name": "OCEAN ELEMENTAL",
+      "id": "XsfGzH",
+      "folder": "000224-XsfGzH-Star_Nursery",
+      "name": "Star Nursery",
       "reason": "requested",
-      "file": "NdS3zK-OCEAN_ELEMENTAL.png",
+      "file": "XsfGzH-Star_Nursery.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 6363,
-      "url": "http://127.0.0.1:5177/preview/?id=NdS3zK"
+      "screenshotBytes": 536874,
+      "url": "http://127.0.0.1:5177/preview/?id=XsfGzH"
     },
     {
-      "id": "mds3DX",
-      "folder": "000229-mds3DX-generative_art_deco_4",
-      "name": "generative art deco 4",
+      "id": "MscXzn",
+      "folder": "000224-MscXzn-IcePrimitives",
+      "name": "IcePrimitives",
       "reason": "requested",
-      "file": "mds3DX-generative_art_deco_4.png",
+      "file": "MscXzn-IcePrimitives.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 628201,
-      "url": "http://127.0.0.1:5177/preview/?id=mds3DX"
+      "screenshotBytes": 767966,
+      "url": "http://127.0.0.1:5177/preview/?id=MscXzn"
     },
     {
-      "id": "lslXRS",
-      "folder": "000228-lslXRS-Noise_animation_-_Lava",
-      "name": "Noise animation - Lava",
+      "id": "XsVcDy",
+      "folder": "000224-XsVcDy-glyphspinner",
+      "name": "glyphspinner",
       "reason": "requested",
-      "file": "lslXRS-Noise_animation_-_Lava.png",
+      "file": "XsVcDy-glyphspinner.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 511735,
-      "url": "http://127.0.0.1:5177/preview/?id=lslXRS"
+      "screenshotBytes": 86289,
+      "url": "http://127.0.0.1:5177/preview/?id=XsVcDy"
     },
     {
-      "id": "4ldGz4",
-      "folder": "000228-4ldGz4-_SH16B_Speed_Drive_80",
-      "name": "[SH16B] Speed Drive 80",
+      "id": "Ms3SzB",
+      "folder": "000223-Ms3SzB-rosace_3c",
+      "name": "rosace 3c",
       "reason": "requested",
-      "file": "4ldGz4-_SH16B_Speed_Drive_80.png",
+      "file": "Ms3SzB-rosace_3c.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 808183,
-      "url": "http://127.0.0.1:5177/preview/?id=4ldGz4"
+      "screenshotBytes": 263262,
+      "url": "http://127.0.0.1:5177/preview/?id=Ms3SzB"
     },
     {
-      "id": "tlGfzd",
-      "folder": "000228-tlGfzd-Liberation_of_the_True_Self",
-      "name": "Liberation of the True Self",
+      "id": "llt3R4",
+      "folder": "000223-llt3R4-Ray_Marching_Part_1",
+      "name": "Ray Marching: Part 1",
       "reason": "requested",
-      "file": "tlGfzd-Liberation_of_the_True_Self.png",
+      "file": "llt3R4-Ray_Marching_Part_1.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 809550,
-      "url": "http://127.0.0.1:5177/preview/?id=tlGfzd"
+      "screenshotBytes": 11878,
+      "url": "http://127.0.0.1:5177/preview/?id=llt3R4"
     },
     {
-      "id": "4dsGD7",
-      "folder": "000227-4dsGD7-The_Inversion_Machine",
-      "name": "The Inversion Machine",
+      "id": "XdcGW2",
+      "folder": "000223-XdcGW2-strange_fluid",
+      "name": "strange fluid",
       "reason": "requested",
-      "file": "4dsGD7-The_Inversion_Machine.png",
+      "file": "XdcGW2-strange_fluid.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 473222,
-      "url": "http://127.0.0.1:5177/preview/?id=4dsGD7"
+      "screenshotBytes": 601695,
+      "url": "http://127.0.0.1:5177/preview/?id=XdcGW2"
     },
     {
-      "id": "4sfGzS",
-      "folder": "000227-4sfGzS-Noise_-_value_-_3D",
-      "name": "Noise - value - 3D",
+      "id": "ldlSzX",
+      "folder": "000223-ldlSzX-synthetic_aperture",
+      "name": "synthetic aperture",
       "reason": "requested",
-      "file": "4sfGzS-Noise_-_value_-_3D.png",
+      "file": "ldlSzX-synthetic_aperture.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 207212,
-      "url": "http://127.0.0.1:5177/preview/?id=4sfGzS"
+      "screenshotBytes": 880207,
+      "url": "http://127.0.0.1:5177/preview/?id=ldlSzX"
     },
     {
-      "id": "lsBfDz",
-      "folder": "000227-lsBfDz-_SH17A_Tiny_Clouds",
-      "name": "[SH17A] Tiny Clouds",
+      "id": "WljSWz",
+      "folder": "000223-WljSWz-Copper_Flesh",
+      "name": "Copper / Flesh",
       "reason": "requested",
-      "file": "lsBfDz-_SH17A_Tiny_Clouds.png",
+      "file": "WljSWz-Copper_Flesh.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 328725,
-      "url": "http://127.0.0.1:5177/preview/?id=lsBfDz"
+      "screenshotBytes": 397279,
+      "url": "http://127.0.0.1:5177/preview/?id=WljSWz"
     },
     {
-      "id": "4t2SWW",
-      "folder": "000225-4t2SWW-Ray_Marching_Experiment_n_35",
-      "name": "Ray Marching Experiment n°35",
+      "id": "fdSGWw",
+      "folder": "000222-fdSGWw-Reclaim_the_streets",
+      "name": "Reclaim the streets",
       "reason": "requested",
-      "file": "4t2SWW-Ray_Marching_Experiment_n_35.png",
+      "file": "fdSGWw-Reclaim_the_streets.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 166282,
-      "url": "http://127.0.0.1:5177/preview/?id=4t2SWW"
+      "screenshotBytes": 868984,
+      "url": "http://127.0.0.1:5177/preview/?id=fdSGWw"
     },
     {
-      "id": "MdlXRS",
-      "folder": "000225-MdlXRS-Noise_animation_-_Flow",
-      "name": "Noise animation - Flow",
+      "id": "Xsd3zf",
+      "folder": "000222-Xsd3zf-Miracle_Snowflakes",
+      "name": "Miracle Snowflakes",
       "reason": "requested",
-      "file": "MdlXRS-Noise_animation_-_Flow.png",
+      "file": "Xsd3zf-Miracle_Snowflakes.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 520878,
-      "url": "http://127.0.0.1:5177/preview/?id=MdlXRS"
+      "screenshotBytes": 735902,
+      "url": "http://127.0.0.1:5177/preview/?id=Xsd3zf"
     },
     {
-      "id": "Wl3fzM",
-      "folder": "000225-Wl3fzM-Apollian_with_a_twist",
-      "name": "Apollian with a twist",
+      "id": "Ms2BRz",
+      "folder": "000221-Ms2BRz-Chain_Spell",
+      "name": "Chain Spell",
       "reason": "requested",
-      "file": "Wl3fzM-Apollian_with_a_twist.png",
+      "file": "Ms2BRz-Chain_Spell.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 279557,
-      "url": "http://127.0.0.1:5177/preview/?id=Wl3fzM"
+      "screenshotBytes": 211942,
+      "url": "http://127.0.0.1:5177/preview/?id=Ms2BRz"
     },
     {
-      "id": "3XXSWS",
-      "folder": "000224-3XXSWS-3D_Fire_340_",
-      "name": "3D Fire [340]",
+      "id": "4sSSWz",
+      "folder": "000221-4sSSWz-starDust",
+      "name": "starDust",
       "reason": "requested",
-      "file": "3XXSWS-3D_Fire_340_.png",
+      "file": "4sSSWz-starDust.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 174710,
-      "url": "http://127.0.0.1:5177/preview/?id=3XXSWS"
+      "screenshotBytes": 67229,
+      "url": "http://127.0.0.1:5177/preview/?id=4sSSWz"
     }
   ]
 }

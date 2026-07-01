@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-024
-- 状态：288 / 663
+- 批次：top-liked representative batches 001-025
+- 状态：300 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -303,3 +303,15 @@
 | Noise animation - Flow | `shaders/MdlXRS-Noise_animation_-_Flow.md` |
 | Apollian with a twist | `shaders/Wl3fzM-Apollian_with_a_twist.md` |
 | 3D Fire [340] | `shaders/3XXSWS-3D_Fire_340_.md` |
+| Star Nursery | `shaders/XsfGzH-Star_Nursery.md` |
+| IcePrimitives | `shaders/MscXzn-IcePrimitives.md` |
+| glyphspinner | `shaders/XsVcDy-glyphspinner.md` |
+| rosace 3c | `shaders/Ms3SzB-rosace_3c.md` |
+| Ray Marching: Part 1 | `shaders/llt3R4-Ray_Marching_Part_1.md` |
+| strange fluid | `shaders/XdcGW2-strange_fluid.md` |
+| synthetic aperture | `shaders/ldlSzX-synthetic_aperture.md` |
+| Copper / Flesh | `shaders/WljSWz-Copper_Flesh.md` |
+| Reclaim the streets | `shaders/fdSGWw-Reclaim_the_streets.md` |
+| Miracle Snowflakes | `shaders/Xsd3zf-Miracle_Snowflakes.md` |
+| Chain Spell | `shaders/Ms2BRz-Chain_Spell.md` |
+| starDust | `shaders/4sSSWz-starDust.md` |
