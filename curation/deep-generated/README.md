@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-016
-- 状态：192 / 663
+- 批次：top-liked representative batches 001-017
+- 状态：204 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -207,3 +207,15 @@
 | Interactive Shoal of fish | `shaders/ldd3DB-Interactive_Shoal_of_fish.md` |
 | fractal trees gif | `shaders/llXfRr-fractal_trees_gif.md` |
 | Lattice Boltzmann | `shaders/WdyGzy-Lattice_Boltzmann_.md` |
+| Traced Tunnel | `shaders/tdjfDR-Traced_Tunnel.md` |
+| Hexagonal Grid Traversal - 3D | `shaders/WtSfWK-Hexagonal_Grid_Traversal_-_3D.md` |
+| ED-209 | `shaders/wsGczG-ED-209.md` |
+| Menger Journey | `shaders/Mdf3z7-Menger_Journey.md` |
+| Fractured Orb | `shaders/ttycWW-Fractured_Orb.md` |
+| Screen Space Horizon GI | `shaders/dsGBzW-Screen_Space_Horizon_GI.md` |
+| Dusty nebula 4 | `shaders/MsVXWW-Dusty_nebula_4.md` |
+| Circuits | `shaders/XlX3Rj-Circuits.md` |
+| Clickable Starfield | `shaders/XlcSDr-Clickable_Starfield.md` |
+| Viscous Fingering | `shaders/Xst3Dj-Viscous_Fingering.md` |
+| Undulating Urchin | `shaders/332XWd-Undulating_Urchin.md` |
+| Hexagonal Maze Flow | `shaders/llSyDh-Hexagonal_Maze_Flow.md` |
