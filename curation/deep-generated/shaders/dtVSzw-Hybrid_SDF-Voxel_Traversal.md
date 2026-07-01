@@ -1,0 +1,43 @@
+# Hybrid SDF-Voxel Traversal
+
+```yaml
+id: dtVSzw
+name: Hybrid SDF-Voxel Traversal
+author: gelami
+source_url: https://www.shadertoy.com/view/dtVSzw
+local_folder: assets/love-top-1000/000297-dtVSzw-Hybrid_SDF-Voxel_Traversal
+render_sample: artifacts/render-samples/dtVSzw-Hybrid_SDF-Voxel_Traversal.png
+deep_status: reviewed_code_preview_failed
+```
+
+## 视觉判断
+
+本地截图没有渲染出真实画面，只显示预览器的黑色画布和通道提示。渲染日志里报错集中在 `texture(iChannel1, q)` 的重载匹配上，而这个 shader 的 `iChannel1` 是 `volume` 资源，本地预览链路很可能把它当成 2D sampler 或未正确映射 3D 纹理。
+
+因此这篇的视觉判断主要来自源码和元数据：它不是一个单纯的风景 shader，而是一个“在体素网格中遍历 SDF 地形”的技术演示，场景包含体积噪声地形、隧道、水面、雾、三平面贴图和生物群落着色。
+
+## 代码理解
+
+Image + Common 两个 pass。`map` 用体积噪声 `iChannel1` 生成基础距离场，再用 `smax` 限制高度并挖出沿相机路径前进的圆形隧道。水面、地貌纹理、生物群落和雾是在命中后叠加的 shading，不是独立几何。
+
+核心是 `trace`：在普通模式下，它先用 sphere tracing 快速向前跳步；当距离小于一个体素包围半径 `VOXEL_SIZE * sqrt(3)` 时，切换到 voxel traversal。进入体素模式后，代码在网格中心 `vpos` 上采样 SDF，用 DDA 的 `t2` 比较找出下一条穿出的体素面；如果 `d < 0` 就命中体素，如果远离表面超过包围半径并且已经走过几个体素，就退出体素模式回到 sphere tracing。
+
+这个设计的重点不是“把 SDF 变成方块”，而是用 SDF 给 DDA 提供接近表面的进入点。远处走大步，近处走格子，因此可以得到体素感的命中法线和更稳定的遍历，同时避免纯体素从相机一路扫格子的高成本。
+
+## 重写简介
+
+一个混合 SDF 与体素 DDA 的遍历实验：远离表面时用 sphere tracing 快速推进，接近表面后切换到体素格遍历，并在命中后用三平面贴图、生物群落混合、水面反射和雾完成地形着色。本地预览目前缺少对其 volume 通道的兼容，截图不能代表真实效果。
+
+## 可复用技巧
+
+- 用 SDF 的距离值判断何时从连续 raymarch 切换到离散体素遍历。
+- 在 DDA 中用 `min(t2.x,t2.y,t2.z)` 选择下一次跨越的体素面，并把跨面方向直接作为体素法线。
+- 远距离走 SDF、近距离走 voxel，可以给“程序地形 + 方块化细节”提供一个中间方案。
+- 三平面贴图、biome mask、水面法线和雾可以作为命中后的独立材质层，和遍历算法解耦。
+
+## 局限
+
+- 本地渲染失败，原因大概率是 volume texture 与本地预览器的 sampler 类型不匹配。
+- 技术重点在 traversal，视觉数据暂时不能作为可靠截图样本。
+- 依赖 volume 通道和多张贴图，迁移时要先保证资源类型、采样器和 WebGL 版本一致。
+

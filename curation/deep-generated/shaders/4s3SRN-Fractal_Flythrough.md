@@ -1,0 +1,41 @@
+# Fractal Flythrough
+
+```yaml
+id: 4s3SRN
+name: Fractal Flythrough
+author: Shane
+source_url: https://www.shadertoy.com/view/4s3SRN
+local_folder: assets/love-top-1000/000293-4s3SRN-Fractal_Flythrough
+render_sample: artifacts/render-samples/4s3SRN-Fractal_Flythrough.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是一个向下延伸的金属分形隧道或机械城市井道。大量矩形梁、面板和管状结构按网格重复，材质有木色、铜色、灰金属和暗色反射，透视中心很深，像相机正在穿过一个程序生成的巨大构造体。
+
+## 代码理解
+
+单 Image pass。`map` 是核心：它把空间反复 `fract` 到不同尺度的格子里，构造两个交织的对象族。灰色部分像 Menger/tube lattice，用 `min(max(...))` 形成三轴管网；金色和木色面板则用重复的 panel 距离、strip 区域和第二层小结构组合。`objID` 用 `step` 根据 tube/panel/strip 的相对距离决定材质类型。
+
+`trace` 走 92 步，步长乘以 `.8`，并且命中阈值随距离增大：`0.001*(t*.25+1.)`。这牺牲远处精度来换速度和画面稳定。反射只用 `refTrace` 16 步，因为反射在画面中是辅助信息。后续用 normal、AO、texture bump 和 cubemap/reflection 做金属/木材质。
+
+相机路径不是直线，而是通过 `camPath`、Catmull 等函数在分形空间中穿行，因此视觉上有飞越巨大结构内部的感觉。
+
+## 重写简介
+
+一个程序分形建筑飞行 shader：它用多尺度 `fract` 折叠空间，在网格中生成管网、面板和金属条，再用对象 ID 选择不同材质。raymarch 命中阈值随距离放宽，反射单独低步数追踪，最终形成高速穿越金属/木质分形隧道的画面。
+
+## 可复用技巧
+
+- 多个 `fract(q / scale) * scale` 层可以组合出不同尺度的建筑重复结构。
+- 对象 ID 不一定要用分支，`step` 比较距离场也能得到材质分类。
+- 远处命中阈值随距离放宽，是飞行类复杂场景常见的速度换质量策略。
+- 反射 raymarch 可以显著少于主 raymarch，只要反射不是主要观察对象。
+
+## 局限
+
+- `map` 为性能做了融合，逻辑可读性不如拆开的建模函数。
+- 材质分类依赖全局 `objID`，并不适合直接改成纯函数式距离场。
+- 重复结构美感强，但缺少可解释的真实建筑语义。
+

@@ -1,0 +1,39 @@
+# Dust [417 Chars]
+
+```yaml
+id: cdG3Wd
+name: Dust [417 Chars]
+author: Xor
+source_url: https://www.shadertoy.com/view/cdG3Wd
+local_folder: assets/love-top-1000/000294-cdG3Wd-Dust_417_Chars_
+render_sample: artifacts/render-samples/cdG3Wd-Dust_417_Chars_.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是高反差、带强噪点和色散的黑白场景，像从阴影里看一片废墟、室内空间或低清摄影。画面左侧过曝，右侧压黑，细小彩色像素和抖动让它有“尘埃/胶片/体积光”的粗粝质感。
+
+## 代码理解
+
+这个 shader 的重点是极限压缩。Common 定义了旋转矩阵宏 `R`、缩写版 `mainImage` 宏 `M` 和贴图读取宏 `T`。Image pass 只负责把 Buffer A 的结果输出出来，真正的体积效果在 Buffer A。
+
+Buffer A 用很短的代码做 raymarch。它从相机位置和方向出发，外层循环约 100 步；内层用逐级缩小的尺度 `i *= .4` 和 `mod`/`abs` 构造重复盒子距离场。第一次循环时会从 `iChannel1` 的噪声里取一个随机值，把采样点拉向相机，用来制造尘埃分布；后续每步累加距离/亮度。最后还把通道错位，形成轻微色差。
+
+## 重写简介
+
+一个把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 shader。Buffer A 负责在重复盒距离场中 raymarch 并累积尘埃亮度，Image pass 只是显示反馈结果，因此画面像一张高噪点的体积光废墟照片。
+
+## 可复用技巧
+
+- 在极简 shader 里，宏可以把 `mainImage`、resolution、texture sample 全部缩成短符号。
+- 用 `mod` 和 `abs` 重复折叠空间，可以用很少代码生成复杂建筑/盒体结构。
+- 第一次 march 中用随机贴图把点拉回相机方向，是一种低成本的尘埃体积分布技巧。
+- 反馈 buffer 可以承接主要渲染结果，Image pass 只做显示和轻量后处理。
+
+## 局限
+
+- 为了字符数牺牲了可读性，很多变量语义只能靠执行路径和注释反推。
+- 画面是高度风格化的噪声/体积光，不适合需要稳定几何语义的场景。
+- 本地截图有强烈低清颗粒感，这是作品风格的一部分，不是渲染错误。
+

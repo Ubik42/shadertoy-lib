@@ -1,0 +1,39 @@
+# [SIG2014] - Total Noob
+
+```yaml
+id: XdlSDs
+name: "[SIG2014] - Total Noob"
+author: dynamite
+source_url: https://www.shadertoy.com/view/XdlSDs
+local_folder: assets/love-top-1000/000291-XdlSDs-_SIG2014_-_Total_Noob
+render_sample: artifacts/render-samples/XdlSDs-_SIG2014_-_Total_Noob.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是一个黑背景上的彩色光环，环上颜色按角度从红、黄、绿、青、蓝、紫过渡，外侧有柔和的发光 halo。它是很直接的 polar-coordinate 练习，但视觉干净，适合作为入门 shader 样本。
+
+## 代码理解
+
+单 Image pass，只有几十行。像素坐标先转成中心化坐标 `p`，再用 `atan` 和 `length` 转成极坐标。`uv.x` 表示角度，`uv.y` 表示半径；颜色通过 `xCol = mod((uv.x - iTime/3.0)*3.0, 3.0)` 在 RGB 三段之间循环插值。
+
+光环不是 SDF 圆环，而是一个按半径反比衰减的 beam：`beamWidth` 里有 `1 / (30 * uv.y)`，因此靠近目标环附近更亮；再乘以角向变化的颜色，得到彩色环形光束。
+
+## 重写简介
+
+一个极坐标入门 shader：把屏幕点转为角度和半径，用角度控制循环 RGB 颜色，用径向反比衰减画出发光圆环。代码简单但完整展示了 polar mapping、时间变色和基础 glow 的组合。
+
+## 可复用技巧
+
+- `atan` + `length` 是做环形 UI、雷达、色相环的基本模板。
+- 角度归一化后再 `mod`，可以做沿圆周循环的颜色带。
+- 简单的 `1/r` 型衰减就能得到可用的光束感。
+- 入门 shader 可以保留清晰变量名，便于教学和二次修改。
+
+## 局限
+
+- 没有抗锯齿、物理光照或复杂形体。
+- 视觉深度有限，更适合作为教程/入门案例。
+- `beamWidth` 对半径接近零较敏感，中心区域主要靠画面构图规避。
+

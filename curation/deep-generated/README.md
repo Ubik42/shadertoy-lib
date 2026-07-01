@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-013
-- 状态：156 / 663
+- 批次：top-liked representative batches 001-014
+- 状态：168 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -171,3 +171,15 @@
 | Interactive thinks | `shaders/Xt3SR4-Interactive_thinks.md` |
 | Ladybug | `shaders/4tByz3-Ladybug.md` |
 | Synaptic | `shaders/MdG3Dd-Synaptic.md` |
+| Hybrid SDF-Voxel Traversal | `shaders/dtVSzw-Hybrid_SDF-Voxel_Traversal.md` |
+| Tiny Planet Clouds | `shaders/ldyXRw-Tiny_Planet_Clouds.md` |
+| Sphere Gears | `shaders/tt2XzG-Sphere_Gears.md` |
+| Galaxy of Universes | `shaders/MdXSzS-Galaxy_of_Universes.md` |
+| Dust [417 Chars] | `shaders/cdG3Wd-Dust_417_Chars_.md` |
+| Fractal Flythrough | `shaders/4s3SRN-Fractal_Flythrough.md` |
+| Desert Canyon | `shaders/Xs33Df-Desert_Canyon.md` |
+| jetstream | `shaders/XlsGRs-jetstream.md` |
+| [SIG2014] - Total Noob | `shaders/XdlSDs-_SIG2014_-_Total_Noob.md` |
+| UI noise halo | `shaders/3tBGRm-UI_noise_halo.md` |
+| Rainier mood | `shaders/ldfyzl-Rainier_mood.md` |
+| [SH16C] Voxel Game | `shaders/MtcGDH-_SH16C_Voxel_Game.md` |
