@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-014
-- 状态：168 / 663
+- 批次：top-liked representative batches 001-015
+- 状态：180 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -183,3 +183,15 @@
 | UI noise halo | `shaders/3tBGRm-UI_noise_halo.md` |
 | Rainier mood | `shaders/ldfyzl-Rainier_mood.md` |
 | [SH16C] Voxel Game | `shaders/MtcGDH-_SH16C_Voxel_Game.md` |
+| Hand-drawn Sketch | `shaders/MsSGD1-Hand-drawn_Sketch.md` |
+| Fish swimming | `shaders/ldj3Dm-Fish_swimming.md` |
+| Trippy Triangle | `shaders/fslcDS-Trippy_Triangle.md` |
+| Full Spectrum Cyber | `shaders/XcXXzS-Full_Spectrum_Cyber.md` |
+| Hexagons - distance | `shaders/Xd2GR3-Hexagons_-_distance.md` |
+| Old watch (IBL) | `shaders/lscBW4-Old_watch_IBL_.md` |
+| Exit the Matrix | `shaders/NlsXDH-Exit_the_Matrix.md` |
+| Sun surface | `shaders/XlSSzK-Sun_surface.md` |
+| Misty Lake | `shaders/MsB3WR-Misty_Lake.md` |
+| mandelbulb_ | `shaders/MdXSWn-mandelbulb_.md` |
+| Fovea detector | `shaders/4dsXzM-Fovea_detector.md` |
+| Tribute to Marc-Antoine Mathieu | `shaders/XlfBR7-Tribute_to_Marc-Antoine_Mathieu.md` |
