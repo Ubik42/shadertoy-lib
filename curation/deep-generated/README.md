@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-021
-- 状态：252 / 663
+- 批次：top-liked representative batches 001-022
+- 状态：264 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -267,3 +267,15 @@
 | Path traced GI | `shaders/Wt3XRX-Path_traced_GI.md` |
 | Sea Creature | `shaders/csB3zy-Sea_Creature.md` |
 | Cosmic [256 Chars] | `shaders/msjXRK-Cosmic_256_Chars_.md` |
+| Mouse-Paint Eroded Mountains | `shaders/sf23W1-Mouse-Paint_Eroded_Mountains.md` |
+| Protophore | `shaders/XljGDz-Protophore.md` |
+| [SH17B] Pixel Shader Dungeon | `shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md` |
+| Turn n' Burn | `shaders/MlscWX-Turn_n_Burn.md` |
+| Homeward | `shaders/Xllfzl-Homeward.md` |
+| DVD Bounce | `shaders/wtcSzN-DVD_Bounce.md` |
+| Clearly a bug | `shaders/33cGDj-Clearly_a_bug.md` |
+| Origami [318] | `shaders/ctGyWK-Origami_318_.md` |
+| Danger Noodle | `shaders/wlVSDK-Danger_Noodle.md` |
+| another synthwave sunset thing | `shaders/tsScRK-another_synthwave_sunset_thing.md` |
+| Soft Shadow Variation | `shaders/lsKcDD-Soft_Shadow_Variation.md` |
+| Fluid Mosaic | `shaders/MlVfDR-Fluid_Mosaic.md` |

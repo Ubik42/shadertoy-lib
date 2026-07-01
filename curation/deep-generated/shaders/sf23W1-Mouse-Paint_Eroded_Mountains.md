@@ -1,0 +1,38 @@
+# Mouse-Paint Eroded Mountains
+
+```yaml
+id: sf23W1
+name: Mouse-Paint Eroded Mountains
+author: runevision
+source_url: https://www.shadertoy.com/view/sf23W1
+local_folder: assets/love-top-1000/000237-sf23W1-Mouse-Paint_Eroded_Mountains
+render_sample: artifacts/render-samples/sf23W1-Mouse-Paint_Eroded_Mountains.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是一块方形海面托起的孤岛地形。山体从海岸快速抬升到中心雪线，坡面有深色沟壑、灰白岩面和少量绿色植被带，海岸边缘还能看到浅水浪线。整体不像静态贴图，而像一个可以被鼠标塑形后再经侵蚀滤镜加工出来的高度场。
+
+## 代码理解
+
+这是一个交互式高度场系统，而不是单纯的 raymarch 风景。Buffer A 存原始鼠标绘制高度：`GetBrushDelta` 根据鼠标射线和地形交点计算笔刷，拖拽抬高，按 Shift 反向降低，并支持 Backspace 复位。Buffer B 在原始高度上叠加 `ErosionFilter`，把山体转换成带沟壑、脊线和植被权重的侵蚀地形。Buffer C 生成细节纹理，Common 放相机、天空、PBR 着色、pack/unpack 等共用函数。
+
+Image pass 渲染时先用较便宜的 `mapHeight` 做地形求交，命中后才调用完整的 `map` 取材质、法线和植被/雪线信息。这样既保留了侵蚀地形的细节，又避免每一步 raymarch 都执行完整材质逻辑。画面中的海水、反射、天空和大气也在 Image/Common 中完成，所以最终看起来像一个微型地理沙盘。
+
+## 重写简介
+
+一个可鼠标绘制的实时侵蚀山地 shader。用户先用笔刷塑造高度场，缓冲区再通过堆叠沟壑式侵蚀滤镜生成山脊、排水沟、雪线和植被分布，最后用地形 raymarch、海水反射和大气光照渲染成孤岛山脉。
+
+## 可复用技巧
+
+- 把“可编辑原始高度”和“侵蚀后高度”分成两个 buffer，方便交互和后处理解耦。
+- raymarch 阶段先用简化高度函数求交，命中后再计算完整材质。
+- 侵蚀滤镜可以只作为视觉滤镜存在，不一定要做昂贵的真实水流模拟。
+- 在高度场里同时输出雪、树、岩石等权重，后续材质会更稳定。
+
+## 局限
+
+- 依赖鼠标和键盘交互，本地批量截图只能捕获默认山体。
+- 源码里没有看到明确许可声明。
+- 这类数据更适合归入“可交互地形生成/侵蚀滤镜”，不能只按截图归为普通山景。
