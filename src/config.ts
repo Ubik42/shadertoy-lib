@@ -83,6 +83,10 @@ export interface Config {
   maxAssetBytes: number;
   /** Manual Cloudflare recovery attempts per current browse/shader operation. */
   challengeMaxRecoveries: number;
+  /** HTTP 429 recovery attempts per current browse/shader operation. */
+  rateLimitMaxRecoveries: number;
+  /** Base delay before retrying after HTTP 429. */
+  rateLimitBackoffMs: number;
 }
 
 export function loadConfig(): Config {
@@ -119,6 +123,8 @@ export function loadConfig(): Config {
     mediaDir: process.env.MEDIA_DIR ?? '_media',
     maxAssetBytes: parseIntEnv('MAX_ASSET_BYTES', 50 * 1024 * 1024),
     challengeMaxRecoveries: parseIntEnv('CHALLENGE_MAX_RECOVERIES', 3),
+    rateLimitMaxRecoveries: parseIntEnv('RATE_LIMIT_MAX_RECOVERIES', 10),
+    rateLimitBackoffMs: parseIntEnv('RATE_LIMIT_BACKOFF_MS', 60_000),
   };
 }
 

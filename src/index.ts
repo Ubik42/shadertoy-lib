@@ -59,21 +59,40 @@ async function withChallengeRecovery<T>(
   label: string,
   task: () => Promise<T>,
 ): Promise<T> {
-  let recoveries = 0;
+  let challengeRecoveries = 0;
+  let rateLimitRecoveries = 0;
 
   while (true) {
     try {
       return await task();
     } catch (err) {
       if (!isChallengeDetectedError(err)) throw err;
-      if (!cfg.manualLogin || recoveries >= cfg.challengeMaxRecoveries) throw err;
 
-      recoveries++;
+      if (err.message.includes('HTTP 429')) {
+        if (rateLimitRecoveries >= cfg.rateLimitMaxRecoveries) throw err;
+
+        rateLimitRecoveries++;
+        const waitMs = Math.min(
+          cfg.rateLimitBackoffMs * rateLimitRecoveries,
+          5 * 60_000,
+        );
+        console.warn(
+          `[rate-limit] ${label}: HTTP 429; waiting ${Math.round(waitMs / 1000)}s ` +
+            `before retry ${rateLimitRecoveries}/${cfg.rateLimitMaxRecoveries}`,
+        );
+        await politeDelay(waitMs);
+        continue;
+      }
+
+      if (!cfg.manualLogin || challengeRecoveries >= cfg.challengeMaxRecoveries) throw err;
+
+      challengeRecoveries++;
       await waitForManualClearance(
         page,
-        `${label}: ${err.message} (manual recovery ${recoveries}/${cfg.challengeMaxRecoveries})`,
+        `${label}: ${err.message} ` +
+          `(manual recovery ${challengeRecoveries}/${cfg.challengeMaxRecoveries})`,
       );
-      await politeDelay(1000 * recoveries);
+      await politeDelay(1000 * challengeRecoveries);
     }
   }
 }

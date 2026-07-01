@@ -43,8 +43,10 @@ Cloudflare 验证分两类：
 - 检测到 Cloudflare 或 403/429 验证阻塞时，不会无限卡住。
 - `MANUAL_LOGIN=true` 时，暂停等待人工在浏览器里完成验证，然后重试当前页面或当前 shader。
 - `MANUAL_LOGIN=false` 时，明确以非零状态退出，交给 `scrape:supervise` 后续重启。
+- HTTP 429 会按限流处理，先等待再重试，不会立刻当成人工验证。
 - shader JSON、缩略图和媒体资源请求都有超时，避免浏览器内请求无限挂起。
 - 单个页面或 shader 的人工恢复次数由 `CHALLENGE_MAX_RECOVERIES` 控制。
+- 429 的退避次数和基础等待时间由 `RATE_LIMIT_MAX_RECOVERIES`、`RATE_LIMIT_BACKOFF_MS` 控制。
 
 ## 抓取 Top 1000 的建议配置
 
@@ -59,6 +61,8 @@ $env:FETCH_MEDIA='true'
 $env:FETCH_COMMENTS='false'
 $env:MANUAL_LOGIN='true'
 $env:CHALLENGE_MAX_RECOVERIES='3'
+$env:RATE_LIMIT_MAX_RECOVERIES='10'
+$env:RATE_LIMIT_BACKOFF_MS='60000'
 $env:MAX_ASSET_BYTES='52428800'
 npm run scrape:supervise
 ```
