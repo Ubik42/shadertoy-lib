@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-007
-- 状态：84 / 663
+- 批次：top-liked representative batches 001-008
+- 状态：96 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -99,3 +99,15 @@
 | Himalayas | `shaders/MdGfzh-Himalayas.md` |
 | Enscape Cube | `shaders/4dSBDt-Enscape_Cube.md` |
 | CineShader Lava | `shaders/3sySRK-CineShader_Lava.md` |
+| Skyline | `shaders/XtsSWs-Skyline.md` |
+| Tiny Planet: Earth | `shaders/lt3XDM-Tiny_Planet_Earth.md` |
+| Volumetric lighting | `shaders/tdjBR1-Volumetric_lighting.md` |
+| Abstract Corridor | `shaders/MlXSWX-Abstract_Corridor.md` |
+| Starship [320] | `shaders/l3cfW4-Starship_320_.md` |
+| Demo - Volumetric Lines | `shaders/4slGz4-Demo_-_Volumetric_Lines.md` |
+| [SH17C] Raymarching tutorial | `shaders/4dSfRc-_SH17C_Raymarching_tutorial.md` |
+| furball | `shaders/XsfGWN-furball.md` |
+| Cloudy Terrain | `shaders/MdlGW7-Cloudy_Terrain.md` |
+| Base warp fBM | `shaders/tdG3Rd-Base_warp_fBM.md` |
+| Meta CRT | `shaders/4dlyWX-Meta_CRT.md` |
+| Where the River Goes | `shaders/Xl2XRW-Where_the_River_Goes.md` |

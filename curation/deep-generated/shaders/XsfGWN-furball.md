@@ -1,0 +1,38 @@
+# furball
+
+```yaml
+id: XsfGWN
+name: furball
+author: simesgreen
+source_url: https://www.shadertoy.com/view/XsfGWN
+local_folder: assets/love-top-1000/000401-XsfGWN-furball
+render_sample: artifacts/render-samples/XsfGWN-furball.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是黑背景中的彩色毛球，表面由密集细长毛发组成，毛发随球面方向向外延伸并轻微下垂。彩虹色来自纹理采样，不是单色皮毛。
+
+## 代码理解
+
+单 Image pass。先用球相交找到毛层入口，然后沿射线在球体体积内分层采样。`furDensity` 把三维位置转球面 UV，读取毛发纹理，用 `furThreshold` 决定哪里有毛，并按半径位置 `t` 让毛发沿长度衰减。
+
+`furNormal` 对密度场做差分当作法线，`furShade` 使用 Kajiya-Kay 风格的发丝高光近似：基色来自第二张纹理，深度越靠外越亮，并叠加 specular。前向 alpha 合成让毛层逐步累积，透明度到 0.95 就提前停止。
+
+## 重写简介
+
+一个 raymarched 毛球。它把球体外壳当作体积毛层，沿视线分层采样由球面纹理控制的毛发密度，再用密度梯度估算法线、纹理上色和发丝高光合成出蓬松彩色毛发。
+
+## 可复用技巧
+
+- 毛发可以建模为壳层体积密度，而不是单根曲线。
+- 球面 UV + density texture 能控制毛发分布和长度。
+- 前向 alpha 合成适合半透明毛层/草丛/绒毛。
+
+## 局限
+
+- 毛发方向主要受球面和纹理控制，不是真实发丝动力学。
+- 只适合近似球体毛发，泛化到任意模型需要 UV/法线支持。
+- 依赖两张纹理输入。
+
