@@ -10,6 +10,8 @@ import {
   saveShader,
   politeDelay,
   BROWSE_PAGE_SIZE,
+  isChallengeDetectedError,
+  waitForManualClearance,
 } from './shadertoy.js';
 import { enrichShaderAssets } from './assets.js';
 import type { Page } from 'playwright-core';
@@ -44,9 +46,35 @@ async function scrapeOne(
     await politeDelay(cfg.delayMs);
     return true;
   } catch (err) {
+    if (isChallengeDetectedError(err)) throw err;
     // Never let one bad shader kill the whole crawl — log and move on.
     console.warn(`[error] ${id}: ${err instanceof Error ? err.message : err}`);
     return false;
+  }
+}
+
+async function withChallengeRecovery<T>(
+  page: Page,
+  cfg: Config,
+  label: string,
+  task: () => Promise<T>,
+): Promise<T> {
+  let recoveries = 0;
+
+  while (true) {
+    try {
+      return await task();
+    } catch (err) {
+      if (!isChallengeDetectedError(err)) throw err;
+      if (!cfg.manualLogin || recoveries >= cfg.challengeMaxRecoveries) throw err;
+
+      recoveries++;
+      await waitForManualClearance(
+        page,
+        `${label}: ${err.message} (manual recovery ${recoveries}/${cfg.challengeMaxRecoveries})`,
+      );
+      await politeDelay(1000 * recoveries);
+    }
   }
 }
 
@@ -71,7 +99,12 @@ async function main(): Promise<void> {
       // Explicit-ID mode: scrape exactly these, dedup via catalog.
       console.log(`[scrape] ${cfg.shaderIds.length} explicit shader id(s)`);
       for (const id of cfg.shaderIds) {
-        if (await scrapeOne(page, cfg.outDir, catalog, id, cfg)) {
+        if (await withChallengeRecovery(
+          page,
+          cfg,
+          `shader ${id}`,
+          () => scrapeOne(page, cfg.outDir, catalog, id, cfg),
+        )) {
           saved++;
         }
       }
@@ -93,8 +126,18 @@ async function main(): Promise<void> {
       while (saved < cfg.limit) {
         let ids: string[];
         try {
-          ids = await browsePage(page, cfg.sort, from);
+          ids = await withChallengeRecovery(
+            page,
+            cfg,
+            `browse page offset ${from}`,
+            () => browsePage(page, cfg.sort, from),
+          );
         } catch (err) {
+          if (isChallengeDetectedError(err)) {
+            console.warn('[browse] blocked by Cloudflare/challenge:', err.message);
+            stoppedByBrowseFailure = true;
+            break;
+          }
           if (++browseFailures > 3) {
             console.warn('[browse] repeated failures, stopping:', err);
             stoppedByBrowseFailure = true;
@@ -114,7 +157,12 @@ async function main(): Promise<void> {
         for (const id of ids) {
           if (saved >= cfg.limit) break;
           processedInPage++;
-          if (await scrapeOne(page, cfg.outDir, catalog, id, cfg)) {
+          if (await withChallengeRecovery(
+            page,
+            cfg,
+            `shader ${id}`,
+            () => scrapeOne(page, cfg.outDir, catalog, id, cfg),
+          )) {
             saved++;
           }
         }
@@ -144,6 +192,10 @@ async function main(): Promise<void> {
 }
 
 main().catch((err) => {
+  if (isChallengeDetectedError(err)) {
+    console.error('[challenge:fatal]', err.message);
+    process.exit(2);
+  }
   console.error('[fatal]', err);
   process.exit(1);
 });

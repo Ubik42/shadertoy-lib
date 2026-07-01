@@ -5,6 +5,7 @@ import type { Page } from 'playwright-core';
 import { SHADERTOY_BASE } from './config.js';
 import type { CatalogEntry } from './catalog.js';
 import type { Shader, ShaderInput } from './types.js';
+import { ChallengeDetectedError, detectChallengePage } from './shadertoy.js';
 
 export interface AssetConfig {
   thumbnails: boolean;
@@ -37,6 +38,7 @@ interface MediaMapFile {
 }
 
 const DOWNLOADABLE_INPUT_TYPES = new Set(['texture', 'cubemap', 'video', 'music', 'volume']);
+const BINARY_FETCH_TIMEOUT_MS = 30_000;
 
 function unique<T>(items: T[]): T[] {
   return [...new Set(items)];
@@ -104,9 +106,11 @@ async function fetchBinary(
 ): Promise<BinaryFetchResult> {
   const url = toAbsoluteUrl(source);
   return page.evaluate(
-    async ({ url, maxBytes }) => {
+    async ({ url, maxBytes, timeoutMs }) => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
-        const res = await fetch(url);
+        const res = await fetch(url, { signal: controller.signal });
         const length = Number(res.headers.get('content-length') || 0);
         if (!res.ok) {
           return {
@@ -155,9 +159,11 @@ async function fetchBinary(
           contentType: '',
           error: String(err),
         };
+      } finally {
+        clearTimeout(timer);
       }
     },
-    { url, maxBytes },
+    { url, maxBytes, timeoutMs: BINARY_FETCH_TIMEOUT_MS },
   );
 }
 
@@ -174,6 +180,9 @@ async function saveBinary(
   }
 
   const result = await fetchBinary(page, source, maxBytes);
+  if (result.status === 403 || result.status === 429) {
+    throw new ChallengeDetectedError(`[asset] ${source}: HTTP ${result.status}`);
+  }
   if (!result.ok || !result.bytesBase64) {
     return {
       source,
@@ -225,6 +234,9 @@ export async function downloadThumbnail(
 
   for (const source of candidates) {
     const result = await fetchBinary(page, source, maxBytes);
+    if (result.status === 403 || result.status === 429) {
+      throw new ChallengeDetectedError(`[thumbnail] ${entry.id}: HTTP ${result.status}`);
+    }
     if (!result.ok || !result.bytesBase64) continue;
 
     const ext = contentTypeExt(result.contentType, source.endsWith('.png') ? '.png' : '.jpg');
@@ -240,12 +252,17 @@ export async function downloadThumbnail(
 
   try {
     await page.goto(`${SHADERTOY_BASE}/view/${entry.id}`, { waitUntil: 'domcontentloaded' });
+    const challenge = await detectChallengePage(page);
+    if (challenge) {
+      throw new ChallengeDetectedError(`[thumbnail] ${entry.id}: ${challenge}`);
+    }
     const canvas = page.locator('canvas#demogl');
     await canvas.waitFor({ timeout: 15_000 });
     await page.waitForTimeout(3000);
     await canvas.screenshot({ path: join(outDir, entry.folder, 'thumbnail.png') });
     return 'thumbnail.png';
   } catch (err) {
+    if (err instanceof ChallengeDetectedError) throw err;
     console.warn(
       `[thumbnail] ${entry.id}: fallback screenshot failed: ${
         err instanceof Error ? err.message.split('\n')[0] : err

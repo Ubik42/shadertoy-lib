@@ -6,8 +6,20 @@ import type { Shader, ShaderRenderPass } from './types.js';
 import type { CatalogEntry } from './catalog.js';
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const BROWSER_FETCH_TIMEOUT_MS = 30_000;
 
-async function detectChallengePage(page: Page): Promise<string | null> {
+export class ChallengeDetectedError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'ChallengeDetectedError';
+  }
+}
+
+export function isChallengeDetectedError(err: unknown): err is ChallengeDetectedError {
+  return err instanceof ChallengeDetectedError;
+}
+
+export async function detectChallengePage(page: Page): Promise<string | null> {
   const url = page.url();
   const title = await page.title().catch(() => '');
   const body = await page
@@ -19,6 +31,29 @@ async function detectChallengePage(page: Page): Promise<string | null> {
     return `title="${title}" url=${url}`;
   }
   return null;
+}
+
+export async function waitForManualClearance(
+  page: Page,
+  reason: string,
+  timeoutMs = 10 * 60_000,
+): Promise<void> {
+  console.log(`[challenge] ${reason}`);
+  console.log('[challenge] waiting for manual Cloudflare/sign-in completion in the browser...');
+
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const challenge = await detectChallengePage(page);
+    if (!challenge && await isSignedIn(page)) {
+      console.log('[challenge] browser session looks usable again');
+      return;
+    }
+    await sleep(1000);
+  }
+
+  throw new Error(
+    'Timed out waiting for manual Cloudflare/sign-in completion in the browser window.',
+  );
 }
 
 /**
@@ -60,21 +95,6 @@ async function isSignedIn(page: Page): Promise<boolean> {
   return signedIn > 0;
 }
 
-async function waitForManualSignin(
-  page: Page,
-  timeoutMs = 10 * 60_000,
-): Promise<void> {
-  const deadline = Date.now() + timeoutMs;
-  while (Date.now() < deadline) {
-    if (await isSignedIn(page)) return;
-    await sleep(1000);
-  }
-
-  throw new Error(
-    'Timed out waiting for manual signin/challenge completion in the browser window.',
-  );
-}
-
 export async function ensureSignedIn(
   page: Page,
   manualLogin = false,
@@ -84,7 +104,9 @@ export async function ensureSignedIn(
 
   const challenge = await detectChallengePage(page);
   if (challenge && manualLogin) {
-    console.log(`[login] challenge detected; waiting for manual completion (${challenge})`);
+    await waitForManualClearance(page, `login challenge detected (${challenge})`);
+  } else if (challenge) {
+    throw new ChallengeDetectedError(`login challenge detected (${challenge})`);
   }
 
   if (await isSignedIn(page)) {
@@ -93,10 +115,7 @@ export async function ensureSignedIn(
   }
 
   if (manualLogin) {
-    console.log(
-      '[login] waiting for manual Cloudflare/sign-in completion in the opened browser…',
-    );
-    await waitForManualSignin(page);
+    await waitForManualClearance(page, 'login required');
     console.log('[login] manual sign-in confirmed');
     return;
   }
@@ -126,6 +145,11 @@ export async function browsePage(
   // Thumbnails are injected via AJAX after DOMContentLoaded; wait for them.
   await page.waitForSelector('a[href*="/view/"]', { timeout: 15_000 }).catch(() => {});
 
+  const challenge = await detectChallengePage(page);
+  if (challenge) {
+    throw new ChallengeDetectedError(`Cloudflare or browser challenge detected on browse page: ${challenge}`);
+  }
+
   const ids = await page.evaluate(() => {
     const ordered: string[] = [];
     const seen = new Set<string>();
@@ -142,9 +166,11 @@ export async function browsePage(
   });
 
   if (ids.length === 0) {
-    const challenge = await detectChallengePage(page);
-    if (challenge) {
-      throw new Error(`Cloudflare or browser challenge detected on browse page: ${challenge}`);
+    const emptyChallenge = await detectChallengePage(page);
+    if (emptyChallenge) {
+      throw new ChallengeDetectedError(
+        `Cloudflare or browser challenge detected on browse page: ${emptyChallenge}`,
+      );
     }
   }
 
@@ -198,12 +224,18 @@ export async function fetchShader(
   id: string,
   retries = 3,
 ): Promise<Shader | null> {
+  type FetchShaderResult =
+    | { data: unknown }
+    | { error: string; retry: boolean; challenge?: boolean };
+
   for (let attempt = 1; attempt <= retries; attempt++) {
-    const result = await page.evaluate(async (shaderId: string) => {
+    const result = await page.evaluate(async ({ shaderId, timeoutMs }) => {
       const body =
         's=' +
         encodeURIComponent(JSON.stringify({ shaders: [shaderId] })) +
         '&nt=1&nl=1&np=1';
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
         const res = await fetch('/shadertoy', {
           method: 'POST',
@@ -212,11 +244,13 @@ export async function fetchShader(
             Referer: `https://www.shadertoy.com/view/${shaderId}`,
           },
           body,
+          signal: controller.signal,
         });
         if (!res.ok) {
           return {
             error: `HTTP ${res.status}`,
             retry: res.status >= 500 || res.status === 429,
+            challenge: res.status === 403 || res.status === 429,
           };
         }
         const json = await res.json();
@@ -224,8 +258,10 @@ export async function fetchShader(
       } catch (e) {
         // Network failure (e.g. "Failed to fetch") — transient, worth retrying.
         return { error: String(e), retry: true };
+      } finally {
+        clearTimeout(timer);
       }
-    }, id);
+    }, { shaderId: id, timeoutMs: BROWSER_FETCH_TIMEOUT_MS }) as FetchShaderResult;
 
     if ('data' in result) {
       const arr = result.data as Shader[];
@@ -236,7 +272,11 @@ export async function fetchShader(
       return arr[0];
     }
 
-    const canRetry = (result as { retry?: boolean }).retry && attempt < retries;
+    const canRetry = result.retry && attempt < retries;
+    if (result.challenge && !canRetry) {
+      throw new ChallengeDetectedError(`[fetch] ${id}: ${result.error}`);
+    }
+
     console.warn(
       `[fetch] ${id}: ${result.error}${canRetry ? ` - retry ${attempt}/${retries - 1}` : ''}`,
     );

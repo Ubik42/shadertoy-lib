@@ -109,6 +109,8 @@ npm run scrape:supervise
 
 监督脚本会在抓取进程异常退出后等待一段时间再重新启动。断点续爬仍由 `.crawl-state.json` 和索引去重承担，所以重启后不会从头重复保存。可通过 `SUPERVISOR_MAX_RESTARTS` 和 `SUPERVISOR_RESTART_DELAY_MS` 控制重启次数和等待时间。
 
+如果中途遇到 Cloudflare，爬虫不会自动破解验证。开启 `MANUAL_LOGIN=true` 时，它会把当前页面/shader 标记为验证阻塞，暂停等待你在浏览器里完成验证，然后重试当前操作。单个操作的人工恢复次数由 `CHALLENGE_MAX_RECOVERIES` 控制；关闭 `MANUAL_LOGIN` 时，验证阻塞会直接退出，让监督脚本稍后重启。
+
 ## 前端渲染建议
 
 优先使用 [`@reindernijhoff/shadertoy`](https://github.com/reindernijhoff/shadertoy-package) 渲染本爬虫输出的 `shader.json`。它直接读取 `renderpass`，支持 common/buffer/texture/cubemap，并提供 React 组件。

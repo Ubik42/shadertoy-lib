@@ -81,6 +81,8 @@ export interface Config {
   mediaDir: string;
   /** Skip single media files larger than this size. 0 disables the check. */
   maxAssetBytes: number;
+  /** Manual Cloudflare recovery attempts per current browse/shader operation. */
+  challengeMaxRecoveries: number;
 }
 
 export function loadConfig(): Config {
@@ -116,6 +118,7 @@ export function loadConfig(): Config {
     fetchMedia: parseBoolEnv('FETCH_MEDIA'),
     mediaDir: process.env.MEDIA_DIR ?? '_media',
     maxAssetBytes: parseIntEnv('MAX_ASSET_BYTES', 50 * 1024 * 1024),
+    challengeMaxRecoveries: parseIntEnv('CHALLENGE_MAX_RECOVERIES', 3),
   };
 }
 
