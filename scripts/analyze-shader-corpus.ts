@@ -1,0 +1,319 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+
+interface CatalogFile {
+  total: number;
+  shaders: CatalogEntry[];
+}
+
+interface CatalogEntry {
+  id: string;
+  folder: string;
+  name: string;
+  views: number;
+  likes: number;
+  author: string;
+  published: string;
+  tags: string[];
+  thumbnail?: string;
+}
+
+interface MetaFile {
+  id: string;
+  name: string;
+  author: string;
+  description?: string;
+  tags?: string[];
+  views?: number;
+  likes?: number;
+  passes?: Array<{
+    type: string;
+    name: string;
+    inputs?: Array<{ type: string; filepath?: string }>;
+    outputs?: Array<{ id: string; channel: number }>;
+  }>;
+  thumbnail?: string;
+  assets?: Array<{ source: string; type: string; file?: string; status: string; error?: string }>;
+}
+
+interface ShaderRecord {
+  id: string;
+  folder: string;
+  name: string;
+  author: string;
+  likes: number;
+  views: number;
+  tags: string[];
+  categories: string[];
+  description: string;
+  passTypes: Record<string, number>;
+  inputTypes: Record<string, number>;
+  passCount: number;
+  inputCount: number;
+  hasThumbnail: boolean;
+  hasMirroredMedia: boolean;
+  renderability: 'easy' | 'medium' | 'limited';
+  promptText: string;
+  url: string;
+}
+
+const dataDir = resolve(process.cwd(), process.argv[2] ?? 'assets/love-top-1000');
+const reportsDir = resolve(process.cwd(), 'reports');
+const docsDir = resolve(process.cwd(), 'docs');
+
+const categoryRules: Array<{ name: string; terms: RegExp[] }> = [
+  { name: 'water-fluid', terms: [/water/i, /sea/i, /ocean/i, /wave/i, /fluid/i, /liquid/i, /river/i, /lake/i, /rain/i] },
+  { name: 'cloud-atmosphere', terms: [/cloud/i, /sky/i, /atmos/i, /fog/i, /mist/i, /volum/i, /smoke/i, /weather/i] },
+  { name: 'space-astronomy', terms: [/space/i, /star/i, /galax/i, /planet/i, /nebula/i, /black hole/i, /cosmic/i, /saturn/i] },
+  { name: 'terrain-nature', terms: [/terrain/i, /mountain/i, /landscape/i, /forest/i, /desert/i, /canyon/i, /tree/i, /plant/i] },
+  { name: 'fractal', terms: [/fractal/i, /mandel/i, /julia/i, /apoll/i, /menger/i, /klein/i] },
+  { name: 'raymarching-sdf', terms: [/raymarch/i, /ray marching/i, /\bsdf\b/i, /distance field/i, /distancefield/i, /sphere tracing/i] },
+  { name: 'procedural-noise', terms: [/procedural/i, /noise/i, /\bfbm\b/i, /hash/i, /voronoi/i, /simplex/i, /perlin/i] },
+  { name: 'geometry-pattern', terms: [/truchet/i, /tiling/i, /tile/i, /pattern/i, /grid/i, /lattice/i, /hex/i, /spiral/i, /kaleidoscope/i] },
+  { name: 'fire-energy', terms: [/fire/i, /flame/i, /lava/i, /plasma/i, /glow/i, /laser/i, /lightning/i, /electric/i] },
+  { name: 'lighting-pbr-pathtracing', terms: [/path trac/i, /ray trac/i, /\bpbr\b/i, /lighting/i, /shadow/i, /reflection/i, /refraction/i, /global illumination/i] },
+  { name: 'postprocess-filter', terms: [/blur/i, /bloom/i, /filter/i, /bokeh/i, /edge/i, /dither/i, /antialias/i, /post/i] },
+  { name: 'game-interactive', terms: [/game/i, /keyboard/i, /mouse/i, /interactive/i, /input/i, /click/i] },
+  { name: 'audio-sound', terms: [/sound/i, /music/i, /audio/i, /synth/i, /song/i] },
+  { name: 'text-ui', terms: [/\btext\b/i, /ascii/i, /font/i, /\bui\b/i, /\bgui\b/i, /terminal/i] },
+  { name: 'tutorial-educational', terms: [/tutorial/i, /howto/i, /how to/i, /introduction/i, /basic/i, /example/i, /sample/i, /explained/i] },
+];
+
+const unsupportedForPreview = new Set(['video', 'music', 'musicstream', 'mic', 'webcam', 'sound', 'volume']);
+
+function countBy<T extends string>(items: T[]): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const item of items) out[item] = (out[item] ?? 0) + 1;
+  return out;
+}
+
+function topEntries(counts: Record<string, number>, limit = 20): Array<{ key: string; count: number }> {
+  return Object.entries(counts)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, limit)
+    .map(([key, count]) => ({ key, count }));
+}
+
+function cleanText(value: unknown): string {
+  return String(value ?? '').replace(/\s+/g, ' ').trim();
+}
+
+function deriveCategories(meta: MetaFile, passTypes: Record<string, number>, inputTypes: Record<string, number>): string[] {
+  const haystack = [
+    meta.name,
+    meta.description,
+    ...(meta.tags ?? []),
+    ...Object.keys(passTypes),
+    ...Object.keys(inputTypes),
+  ].join(' ');
+
+  const categories = categoryRules
+    .filter((rule) => rule.terms.some((term) => term.test(haystack)))
+    .map((rule) => rule.name);
+
+  if ((passTypes.buffer ?? 0) > 0) categories.push('multi-pass-buffer');
+  if ((passTypes.sound ?? 0) > 0 || (inputTypes.music ?? 0) > 0) categories.push('audio-sound');
+  if ((inputTypes.texture ?? 0) > 0 || (inputTypes.cubemap ?? 0) > 0) categories.push('media-texture');
+  if (categories.length === 0) categories.push('uncategorized');
+
+  return [...new Set(categories)].sort();
+}
+
+function deriveRenderability(passTypes: Record<string, number>, inputTypes: Record<string, number>): ShaderRecord['renderability'] {
+  if (!passTypes.image) return 'limited';
+  if (Object.keys(inputTypes).some((type) => unsupportedForPreview.has(type))) return 'limited';
+  if ((passTypes.buffer ?? 0) > 0 || (inputTypes.texture ?? 0) > 0 || (inputTypes.cubemap ?? 0) > 0) return 'medium';
+  return 'easy';
+}
+
+async function readJson<T>(file: string): Promise<T> {
+  return JSON.parse(await readFile(file, 'utf8')) as T;
+}
+
+async function main(): Promise<void> {
+  const catalog = await readJson<CatalogFile>(join(dataDir, 'index.json'));
+  const records: ShaderRecord[] = [];
+
+  for (const entry of catalog.shaders) {
+    const metaFile = join(dataDir, entry.folder, 'meta.json');
+    if (!existsSync(metaFile)) continue;
+
+    const meta = await readJson<MetaFile>(metaFile);
+    const passes = meta.passes ?? [];
+    const inputs = passes.flatMap((pass) => pass.inputs ?? []);
+    const passTypes = countBy(passes.map((pass) => pass.type));
+    const inputTypes = countBy(inputs.map((input) => input.type));
+    const categories = deriveCategories(meta, passTypes, inputTypes);
+    const description = cleanText(meta.description);
+    const tags = meta.tags ?? entry.tags ?? [];
+
+    records.push({
+      id: meta.id,
+      folder: entry.folder,
+      name: meta.name,
+      author: meta.author,
+      likes: meta.likes ?? entry.likes,
+      views: meta.views ?? entry.views,
+      tags,
+      categories,
+      description,
+      passTypes,
+      inputTypes,
+      passCount: passes.length,
+      inputCount: inputs.length,
+      hasThumbnail: Boolean(meta.thumbnail ?? entry.thumbnail),
+      hasMirroredMedia: (meta.assets ?? []).some((asset) => asset.status === 'saved' || asset.status === 'exists'),
+      renderability: deriveRenderability(passTypes, inputTypes),
+      promptText: cleanText([
+        meta.name,
+        description,
+        tags.join(', '),
+        categories.join(', '),
+        `passes:${Object.keys(passTypes).join(',')}`,
+        `inputs:${Object.keys(inputTypes).join(',')}`,
+      ].join(' | ')),
+      url: `https://www.shadertoy.com/view/${meta.id}`,
+    });
+  }
+
+  const allTags = records.flatMap((record) => record.tags);
+  const allCategories = records.flatMap((record) => record.categories);
+  const allPassTypes = records.flatMap((record) => Object.entries(record.passTypes).flatMap(([type, count]) => Array(count).fill(type)));
+  const allInputTypes = records.flatMap((record) => Object.entries(record.inputTypes).flatMap(([type, count]) => Array(count).fill(type)));
+  const descriptions = records.filter((record) => record.description.length > 0);
+
+  const summary = {
+    generatedAt: new Date().toISOString(),
+    dataDir,
+    total: records.length,
+    descriptionCoverage: {
+      withDescription: descriptions.length,
+      withoutDescription: records.length - descriptions.length,
+      percent: records.length ? Number(((descriptions.length / records.length) * 100).toFixed(1)) : 0,
+    },
+    topTags: topEntries(countBy(allTags), 30),
+    topCategories: topEntries(countBy(allCategories), 30),
+    passTypes: topEntries(countBy(allPassTypes), 20),
+    inputTypes: topEntries(countBy(allInputTypes), 20),
+    renderability: topEntries(countBy(records.map((record) => record.renderability)), 10),
+    topAuthors: topEntries(countBy(records.map((record) => record.author || 'unknown')), 20),
+    representativeSamples: pickRepresentativeSamples(records),
+  };
+
+  await mkdir(reportsDir, { recursive: true });
+  await mkdir(docsDir, { recursive: true });
+  await writeFile(join(reportsDir, 'shader-corpus-summary.json'), JSON.stringify(summary, null, 2), 'utf8');
+  await writeFile(
+    join(reportsDir, 'shader-records.jsonl'),
+    records.map((record) => JSON.stringify(record)).join('\n') + '\n',
+    'utf8',
+  );
+  await writeFile(join(docsDir, 'shader-database-analysis.md'), renderMarkdown(summary, records), 'utf8');
+
+  console.log(`[analysis] records=${records.length}`);
+  console.log(`[analysis] wrote reports/shader-corpus-summary.json`);
+  console.log(`[analysis] wrote reports/shader-records.jsonl`);
+  console.log(`[analysis] wrote docs/shader-database-analysis.md`);
+}
+
+function pickRepresentativeSamples(records: ShaderRecord[]): ShaderRecord[] {
+  const picks: ShaderRecord[] = [];
+  const add = (record: ShaderRecord | undefined) => {
+    if (record && !picks.some((pick) => pick.id === record.id)) picks.push(record);
+  };
+
+  add(records.find((record) => record.renderability === 'easy' && record.categories.includes('water-fluid')));
+  add(records.find((record) => record.renderability === 'easy' && record.categories.includes('raymarching-sdf')));
+  add(records.find((record) => record.renderability !== 'limited' && record.categories.includes('multi-pass-buffer')));
+  add(records.find((record) => record.renderability !== 'limited' && record.categories.includes('media-texture')));
+  add(records.find((record) => record.renderability === 'easy' && record.categories.includes('fractal')));
+  add(records.find((record) => record.renderability === 'easy' && record.categories.includes('cloud-atmosphere')));
+
+  return picks.slice(0, 6);
+}
+
+function renderMarkdown(summary: ReturnType<typeof makeSummaryShape>, records: ShaderRecord[]): string {
+  const samples = summary.representativeSamples as ShaderRecord[];
+  return [
+    '# Shader 数据库分析',
+    '',
+    `数据目录：\`${summary.dataDir}\``,
+    '',
+    `当前可用 shader：**${summary.total}**`,
+    '',
+    '## 元数据质量',
+    '',
+    `- 有描述：${summary.descriptionCoverage.withDescription}`,
+    `- 无描述：${summary.descriptionCoverage.withoutDescription}`,
+    `- 描述覆盖率：${summary.descriptionCoverage.percent}%`,
+    '',
+    '## 分类概览',
+    '',
+    '| 分类 | 数量 |',
+    '|---|---:|',
+    ...summary.topCategories.slice(0, 18).map((item) => `| ${item.key} | ${item.count} |`),
+    '',
+    '## 高频标签',
+    '',
+    '| 标签 | 数量 |',
+    '|---|---:|',
+    ...summary.topTags.slice(0, 20).map((item) => `| ${item.key} | ${item.count} |`),
+    '',
+    '## 技术结构',
+    '',
+    'Pass 类型：',
+    '',
+    ...summary.passTypes.map((item) => `- ${item.key}: ${item.count}`),
+    '',
+    '输入资源类型：',
+    '',
+    ...summary.inputTypes.map((item) => `- ${item.key}: ${item.count}`),
+    '',
+    '本地预览可渲染性：',
+    '',
+    ...summary.renderability.map((item) => `- ${item.key}: ${item.count}`),
+    '',
+    '## 代表样本',
+    '',
+    '| 名称 | ID | 分类 | 结构 | 本地预览 |',
+    '|---|---|---|---|---|',
+    ...samples.map((record) => {
+      const structure = `${record.passCount} pass / ${record.inputCount} input`;
+      return `| ${escapeCell(record.name)} | ${record.id} | ${escapeCell(record.categories.join(', '))} | ${structure} | ${record.renderability} |`;
+    }),
+    '',
+    '## 面向 AI 检索的结论',
+    '',
+    '- 现有元数据足够支撑第一版 Shader 数据库：标题、作者、点赞、浏览量、标签、描述、pass 结构、输入资源类型、缩略图都已经具备。',
+    '- 原始 tags 很有用，但不够统一；建议在入库时保存派生分类 `categories`，便于用户用自然语言检索。',
+    '- `reports/shader-records.jsonl` 已经把每个 shader 转成一行检索记录，里面包含 `promptText` 字段，可直接用于向量化或关键词检索。',
+    '- 生成式 AI 后续可以先检索相似 shader，再读取对应 `shader.json` 和 `.glsl`，用“参考结构 + 用户描述”生成新 shader。',
+    '',
+  ].join('\n');
+}
+
+function escapeCell(text: string): string {
+  return text.replace(/\|/g, '\\|');
+}
+
+function makeSummaryShape() {
+  return {
+    generatedAt: '',
+    dataDir: '',
+    total: 0,
+    descriptionCoverage: { withDescription: 0, withoutDescription: 0, percent: 0 },
+    topTags: [] as Array<{ key: string; count: number }>,
+    topCategories: [] as Array<{ key: string; count: number }>,
+    passTypes: [] as Array<{ key: string; count: number }>,
+    inputTypes: [] as Array<{ key: string; count: number }>,
+    renderability: [] as Array<{ key: string; count: number }>,
+    topAuthors: [] as Array<{ key: string; count: number }>,
+    representativeSamples: [] as ShaderRecord[],
+  };
+}
+
+main().catch((err) => {
+  console.error('[analysis:fatal]', err);
+  process.exit(1);
+});

@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-07-01T15:47:39.508Z",
+  "dataDir": "D:\\cs\\ubik_playground\\shadertoy-crawler\\assets\\love-top-1000",
+  "samples": [
+    {
+      "id": "Ms2SD1",
+      "folder": "002218-Ms2SD1-Seascape",
+      "name": "Seascape",
+      "reason": "procedural water / no external input",
+      "file": "Ms2SD1-Seascape.png",
+      "canvas": {
+        "canvas": true,
+        "width": 904,
+        "height": 509
+      },
+      "screenshotBytes": 649618,
+      "url": "http://127.0.0.1:5177/preview/?id=Ms2SD1"
+    },
+    {
+      "id": "Xds3zN",
+      "folder": "001671-Xds3zN-Raymarching_-_Primitives",
+      "name": "Raymarching - Primitives",
+      "reason": "raymarching / SDF geometry",
+      "file": "Xds3zN-Raymarching_-_Primitives.png",
+      "canvas": {
+        "canvas": true,
+        "width": 904,
+        "height": 509
+      },
+      "screenshotBytes": 255005,
+      "url": "http://127.0.0.1:5177/preview/?id=Xds3zN"
+    },
+    {
+      "id": "4ttSWf",
+      "folder": "001336-4ttSWf-Rainforest",
+      "name": "Rainforest",
+      "reason": "multi-pass buffer workflow",
+      "file": "4ttSWf-Rainforest.png",
+      "canvas": {
+        "canvas": true,
+        "width": 904,
+        "height": 509
+      },
+      "screenshotBytes": 737062,
+      "url": "http://127.0.0.1:5177/preview/?id=4ttSWf"
+    },
+    {
+      "id": "4dcGW2",
+      "folder": "000954-4dcGW2-_expansive_reaction-diffusion",
+      "name": " expansive reaction-diffusion",
+      "reason": "local texture/media input",
+      "file": "4dcGW2-_expansive_reaction-diffusion.png",
+      "canvas": {
+        "canvas": true,
+        "width": 904,
+        "height": 509
+      },
+      "screenshotBytes": 472636,
+      "url": "http://127.0.0.1:5177/preview/?id=4dcGW2"
+    },
+    {
+      "id": "XlfGRj",
+      "folder": "001172-XlfGRj-Star_Nest",
+      "name": "Star Nest",
+      "reason": "fractal or iterative structure",
+      "file": "XlfGRj-Star_Nest.png",
+      "canvas": {
+        "canvas": true,
+        "width": 904,
+        "height": 509
+      },
+      "screenshotBytes": 528787,
+      "url": "http://127.0.0.1:5177/preview/?id=XlfGRj"
+    },
+    {
+      "id": "3l23Rh",
+      "folder": "001578-3l23Rh-Protean_clouds",
+      "name": "Protean clouds",
+      "reason": "cloud / atmosphere",
+      "file": "3l23Rh-Protean_clouds.png",
+      "canvas": {
+        "canvas": true,
+        "width": 904,
+        "height": 509
+      },
+      "screenshotBytes": 208119,
+      "url": "http://127.0.0.1:5177/preview/?id=3l23Rh"
+    }
+  ]
+}

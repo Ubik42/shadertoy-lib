@@ -117,6 +117,8 @@ npm run scrape:supervise
 
 本次 Top 1000 实测记录、问题和处理见 `docs/top-1000-crawl-log.md`。
 
+本地预览与截图验证见 `docs/local-rendering-validation.md`。元数据分类报告见 `docs/shader-database-analysis.md`。
+
 ## 前端渲染建议
 
 优先使用 [`@reindernijhoff/shadertoy`](https://github.com/reindernijhoff/shadertoy-package) 渲染本爬虫输出的 `shader.json`。它直接读取 `renderpass`，支持 common/buffer/texture/cubemap，并提供 React 组件。

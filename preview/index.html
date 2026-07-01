@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shader Corpus Preview</title>
+    <link rel="stylesheet" href="/preview/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h1>Shader Corpus</h1>
+          <p id="corpus-summary">Loading...</p>
+        </div>
+        <input id="search" type="search" placeholder="Search tags, names, descriptions" />
+        <select id="shader-select" size="18" aria-label="Shader list"></select>
+      </aside>
+
+      <section class="stage-wrap">
+        <div class="toolbar">
+          <div>
+            <h2 id="shader-title">Loading shader</h2>
+            <p id="shader-meta"></p>
+          </div>
+          <a id="shader-link" target="_blank" rel="noreferrer">Open on Shadertoy</a>
+        </div>
+        <div id="stage" class="stage">
+          <div id="canvas-container" class="canvas-container"></div>
+          <pre id="status" class="status">Preparing renderer...</pre>
+        </div>
+        <div id="description" class="description"></div>
+      </section>
+    </main>
+    <script type="module" src="/preview/main.ts"></script>
+  </body>
+</html>

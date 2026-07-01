@@ -1,0 +1,557 @@
+{
+  "generatedAt": "2026-07-01T15:48:55.752Z",
+  "dataDir": "D:\\cs\\ubik_playground\\shadertoy-crawler\\assets\\love-top-1000",
+  "total": 663,
+  "descriptionCoverage": {
+    "withDescription": 663,
+    "withoutDescription": 0,
+    "percent": 100
+  },
+  "topTags": [
+    {
+      "key": "raymarching",
+      "count": 136
+    },
+    {
+      "key": "3d",
+      "count": 128
+    },
+    {
+      "key": "2d",
+      "count": 102
+    },
+    {
+      "key": "procedural",
+      "count": 82
+    },
+    {
+      "key": "noise",
+      "count": 56
+    },
+    {
+      "key": "fractal",
+      "count": 36
+    },
+    {
+      "key": "volumetric",
+      "count": 35
+    },
+    {
+      "key": "raymarch",
+      "count": 34
+    },
+    {
+      "key": "distancefield",
+      "count": 33
+    },
+    {
+      "key": "sdf",
+      "count": 33
+    },
+    {
+      "key": "clouds",
+      "count": 27
+    },
+    {
+      "key": "water",
+      "count": 25
+    },
+    {
+      "key": "cineshader",
+      "count": 23
+    },
+    {
+      "key": "glow",
+      "count": 20
+    },
+    {
+      "key": "voronoi",
+      "count": 20
+    },
+    {
+      "key": "space",
+      "count": 19
+    },
+    {
+      "key": "terrain",
+      "count": 19
+    },
+    {
+      "key": "cloud",
+      "count": 18
+    },
+    {
+      "key": "tunnel",
+      "count": 16
+    },
+    {
+      "key": "particles",
+      "count": 15
+    },
+    {
+      "key": "perlin",
+      "count": 15
+    },
+    {
+      "key": "refraction",
+      "count": 15
+    },
+    {
+      "key": "sound",
+      "count": 15
+    },
+    {
+      "key": "golf",
+      "count": 14
+    },
+    {
+      "key": "raytracing",
+      "count": 14
+    },
+    {
+      "key": "scattering",
+      "count": 14
+    },
+    {
+      "key": "sky",
+      "count": 14
+    },
+    {
+      "key": "fbm",
+      "count": 13
+    },
+    {
+      "key": "fluid",
+      "count": 13
+    },
+    {
+      "key": "game",
+      "count": 13
+    }
+  ],
+  "topCategories": [
+    {
+      "key": "media-texture",
+      "count": 286
+    },
+    {
+      "key": "raymarching-sdf",
+      "count": 211
+    },
+    {
+      "key": "multi-pass-buffer",
+      "count": 185
+    },
+    {
+      "key": "procedural-noise",
+      "count": 177
+    },
+    {
+      "key": "game-interactive",
+      "count": 164
+    },
+    {
+      "key": "cloud-atmosphere",
+      "count": 129
+    },
+    {
+      "key": "water-fluid",
+      "count": 121
+    },
+    {
+      "key": "audio-sound",
+      "count": 103
+    },
+    {
+      "key": "space-astronomy",
+      "count": 96
+    },
+    {
+      "key": "postprocess-filter",
+      "count": 91
+    },
+    {
+      "key": "geometry-pattern",
+      "count": 90
+    },
+    {
+      "key": "lighting-pbr-pathtracing",
+      "count": 77
+    },
+    {
+      "key": "tutorial-educational",
+      "count": 68
+    },
+    {
+      "key": "fire-energy",
+      "count": 58
+    },
+    {
+      "key": "fractal",
+      "count": 57
+    },
+    {
+      "key": "terrain-nature",
+      "count": 48
+    },
+    {
+      "key": "uncategorized",
+      "count": 21
+    },
+    {
+      "key": "text-ui",
+      "count": 18
+    }
+  ],
+  "passTypes": [
+    {
+      "key": "image",
+      "count": 663
+    },
+    {
+      "key": "buffer",
+      "count": 390
+    },
+    {
+      "key": "common",
+      "count": 109
+    },
+    {
+      "key": "sound",
+      "count": 30
+    },
+    {
+      "key": "cubemap",
+      "count": 9
+    }
+  ],
+  "inputTypes": [
+    {
+      "key": "buffer",
+      "count": 789
+    },
+    {
+      "key": "texture",
+      "count": 439
+    },
+    {
+      "key": "keyboard",
+      "count": 72
+    },
+    {
+      "key": "cubemap",
+      "count": 65
+    },
+    {
+      "key": "musicstream",
+      "count": 60
+    },
+    {
+      "key": "volume",
+      "count": 17
+    },
+    {
+      "key": "music",
+      "count": 14
+    },
+    {
+      "key": "video",
+      "count": 8
+    }
+  ],
+  "renderability": [
+    {
+      "key": "medium",
+      "count": 302
+    },
+    {
+      "key": "easy",
+      "count": 271
+    },
+    {
+      "key": "limited",
+      "count": 90
+    }
+  ],
+  "topAuthors": [
+    {
+      "key": "iq",
+      "count": 84
+    },
+    {
+      "key": "Shane",
+      "count": 47
+    },
+    {
+      "key": "nimitz",
+      "count": 24
+    },
+    {
+      "key": "mrange",
+      "count": 19
+    },
+    {
+      "key": "Dave_Hoskins",
+      "count": 18
+    },
+    {
+      "key": "reinder",
+      "count": 17
+    },
+    {
+      "key": "FabriceNeyret2",
+      "count": 15
+    },
+    {
+      "key": "tdhooper",
+      "count": 15
+    },
+    {
+      "key": "BigWIngs",
+      "count": 13
+    },
+    {
+      "key": "P_Malin",
+      "count": 13
+    },
+    {
+      "key": "Xor",
+      "count": 13
+    },
+    {
+      "key": "Kali",
+      "count": 12
+    },
+    {
+      "key": "knarkowicz",
+      "count": 10
+    },
+    {
+      "key": "cornusammonis",
+      "count": 7
+    },
+    {
+      "key": "Duke",
+      "count": 7
+    },
+    {
+      "key": "XT95",
+      "count": 7
+    },
+    {
+      "key": "alro",
+      "count": 6
+    },
+    {
+      "key": "flockaroo",
+      "count": 6
+    },
+    {
+      "key": "iapafoto",
+      "count": 6
+    },
+    {
+      "key": "otaviogood",
+      "count": 6
+    }
+  ],
+  "representativeSamples": [
+    {
+      "id": "Ms2SD1",
+      "folder": "002218-Ms2SD1-Seascape",
+      "name": "Seascape",
+      "author": "TDM",
+      "likes": 2218,
+      "views": 868300,
+      "tags": [
+        "procedural",
+        "noise",
+        "waves",
+        "sea",
+        "water",
+        "subsurface"
+      ],
+      "categories": [
+        "procedural-noise",
+        "water-fluid"
+      ],
+      "description": "fully-procedural sea surface computing. without textures. Android version: https://play.google.com/store/apps/details?id=com.nature.seascape Insta: https://www.instagram.com/seascapebenchmark/",
+      "passTypes": {
+        "image": 1
+      },
+      "inputTypes": {},
+      "passCount": 1,
+      "inputCount": 0,
+      "hasThumbnail": true,
+      "hasMirroredMedia": false,
+      "renderability": "easy",
+      "promptText": "Seascape | fully-procedural sea surface computing. without textures. Android version: https://play.google.com/store/apps/details?id=com.nature.seascape Insta: https://www.instagram.com/seascapebenchmark/ | procedural, noise, waves, sea, water, subsurface | procedural-noise, water-fluid | passes:image | inputs:",
+      "url": "https://www.shadertoy.com/view/Ms2SD1"
+    },
+    {
+      "id": "Xds3zN",
+      "folder": "001671-Xds3zN-Raymarching_-_Primitives",
+      "name": "Raymarching - Primitives",
+      "author": "iq",
+      "likes": 1671,
+      "views": 1155899,
+      "tags": [
+        "procedural",
+        "3d",
+        "raymarching",
+        "distancefields",
+        "primitives"
+      ],
+      "categories": [
+        "procedural-noise",
+        "raymarching-sdf"
+      ],
+      "description": "A set of raw primitives. All except the ellipsoid are exact euclidean distances. More info here: [url=https://iquilezles.org/articles/distfunctions]https://iquilezles.org/articles/distfunctions[/url]",
+      "passTypes": {
+        "image": 1
+      },
+      "inputTypes": {},
+      "passCount": 1,
+      "inputCount": 0,
+      "hasThumbnail": true,
+      "hasMirroredMedia": false,
+      "renderability": "easy",
+      "promptText": "Raymarching - Primitives | A set of raw primitives. All except the ellipsoid are exact euclidean distances. More info here: [url=https://iquilezles.org/articles/distfunctions]https://iquilezles.org/articles/distfunctions[/url] | procedural, 3d, raymarching, distancefields, primitives | procedural-noise, raymarching-sdf | passes:image | inputs:",
+      "url": "https://www.shadertoy.com/view/Xds3zN"
+    },
+    {
+      "id": "4ttSWf",
+      "folder": "001336-4ttSWf-Rainforest",
+      "name": "Rainforest",
+      "author": "iq",
+      "likes": 1336,
+      "views": 444782,
+      "tags": [
+        "procedural",
+        "3d",
+        "raymarching",
+        "reprojection"
+      ],
+      "categories": [
+        "cloud-atmosphere",
+        "multi-pass-buffer",
+        "procedural-noise",
+        "raymarching-sdf",
+        "terrain-nature",
+        "tutorial-educational",
+        "water-fluid"
+      ],
+      "description": "Another terrain, with cheap trees made of ellipsoids and noise. It computes analytic normals for the terrain and clouds. The art composed to camera as usual. Making-of Tutorial: [url]https://www.youtube.com/watch?v=BFld4EBO2RE[/url]",
+      "passTypes": {
+        "image": 1,
+        "buffer": 1
+      },
+      "inputTypes": {
+        "buffer": 2
+      },
+      "passCount": 2,
+      "inputCount": 2,
+      "hasThumbnail": true,
+      "hasMirroredMedia": false,
+      "renderability": "medium",
+      "promptText": "Rainforest | Another terrain, with cheap trees made of ellipsoids and noise. It computes analytic normals for the terrain and clouds. The art composed to camera as usual. Making-of Tutorial: [url]https://www.youtube.com/watch?v=BFld4EBO2RE[/url] | procedural, 3d, raymarching, reprojection | cloud-atmosphere, multi-pass-buffer, procedural-noise, raymarching-sdf, terrain-nature, tutorial-educational, water-fluid | passes:image,buffer | inputs:buffer",
+      "url": "https://www.shadertoy.com/view/4ttSWf"
+    },
+    {
+      "id": "4dcGW2",
+      "folder": "000954-4dcGW2-_expansive_reaction-diffusion",
+      "name": " expansive reaction-diffusion",
+      "author": "Flexi",
+      "likes": 954,
+      "views": 79053,
+      "tags": [
+        "gaussianblur",
+        "reactiondiffusion"
+      ],
+      "categories": [
+        "geometry-pattern",
+        "media-texture",
+        "multi-pass-buffer",
+        "postprocess-filter"
+      ],
+      "description": "featuring a two-pass 9x9 Gaussian Blur pipeline for the diffusion, gradient lookup for morphological expansion, and a simple differential \"Turing Pattern\" reaction. Lookout, there are 3 more diffused channels",
+      "passTypes": {
+        "image": 1,
+        "buffer": 4
+      },
+      "inputTypes": {
+        "texture": 2,
+        "buffer": 8
+      },
+      "passCount": 5,
+      "inputCount": 10,
+      "hasThumbnail": true,
+      "hasMirroredMedia": true,
+      "renderability": "medium",
+      "promptText": "expansive reaction-diffusion | featuring a two-pass 9x9 Gaussian Blur pipeline for the diffusion, gradient lookup for morphological expansion, and a simple differential \"Turing Pattern\" reaction. Lookout, there are 3 more diffused channels | gaussianblur, reactiondiffusion | geometry-pattern, media-texture, multi-pass-buffer, postprocess-filter | passes:image,buffer | inputs:texture,buffer",
+      "url": "https://www.shadertoy.com/view/4dcGW2"
+    },
+    {
+      "id": "XlfGRj",
+      "folder": "001172-XlfGRj-Star_Nest",
+      "name": "Star Nest",
+      "author": "Kali",
+      "likes": 1172,
+      "views": 129659,
+      "tags": [
+        "fractal",
+        "space",
+        "stars"
+      ],
+      "categories": [
+        "cloud-atmosphere",
+        "fractal",
+        "game-interactive",
+        "space-astronomy"
+      ],
+      "description": "3D kaliset fractal - volumetric rendering and some tricks. I put the params on top to play with. Mouse enabled to explore different regions.",
+      "passTypes": {
+        "image": 1
+      },
+      "inputTypes": {},
+      "passCount": 1,
+      "inputCount": 0,
+      "hasThumbnail": true,
+      "hasMirroredMedia": false,
+      "renderability": "easy",
+      "promptText": "Star Nest | 3D kaliset fractal - volumetric rendering and some tricks. I put the params on top to play with. Mouse enabled to explore different regions. | fractal, space, stars | cloud-atmosphere, fractal, game-interactive, space-astronomy | passes:image | inputs:",
+      "url": "https://www.shadertoy.com/view/XlfGRj"
+    },
+    {
+      "id": "3l23Rh",
+      "folder": "001578-3l23Rh-Protean_clouds",
+      "name": "Protean clouds",
+      "author": "nimitz",
+      "likes": 1578,
+      "views": 160213,
+      "tags": [
+        "procedural",
+        "3d",
+        "fast",
+        "volumetric"
+      ],
+      "categories": [
+        "cloud-atmosphere",
+        "game-interactive",
+        "procedural-noise"
+      ],
+      "description": "Fully procedural 3D animated volume with three evaluations per step (for shading) running fast enough for 1080p rendering. Featuring simple mouse interaction.",
+      "passTypes": {
+        "image": 1
+      },
+      "inputTypes": {},
+      "passCount": 1,
+      "inputCount": 0,
+      "hasThumbnail": true,
+      "hasMirroredMedia": false,
+      "renderability": "easy",
+      "promptText": "Protean clouds | Fully procedural 3D animated volume with three evaluations per step (for shading) running fast enough for 1080p rendering. Featuring simple mouse interaction. | procedural, 3d, fast, volumetric | cloud-atmosphere, game-interactive, procedural-noise | passes:image | inputs:",
+      "url": "https://www.shadertoy.com/view/3l23Rh"
+    }
+  ]
+}
