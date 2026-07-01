@@ -1,0 +1,39 @@
+# Bubble rings
+
+```yaml
+id: WdB3Dw
+name: Bubble rings
+author: tdhooper
+source_url: https://www.shadertoy.com/view/WdB3Dw
+local_folder: assets/love-top-1000/000328-WdB3Dw-Bubble_rings
+render_sample: artifacts/render-samples/WdB3Dw-Bubble_rings.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是一个彩虹色透明泡泡环。中心像扭转的环面，外侧有球形外壳和亮黄色边缘，颜色在紫、青、绿、粉之间平滑变化，背景干净，重点是 4D 几何投影带来的不寻常拓扑形状。
+
+## 代码理解
+
+单 Image pass，核心是“Clifford torus intersected with a sphere”。`inverseStereographic` 把 3D 点映射到 4D 超球坐标，并返回缩放因子 `k`。`fTorus` 在 4D 中比较 `xy` 与 `zw` 两组长度，得到 Clifford torus 的距离感；`fixDistance` 用 stereographic 缩放因子修正距离，使 4D 投影后的 raymarch 步长更可用。
+
+`map` 先把 3D 点投影到 4D，随时间旋转 `p4.zy` 与 `p4.xw` 两个 4D 平面，再对 torus 距离取绝对值变成厚壁结构，最后用 smooth max 与 3D 球相交/裁切。主循环故意用较低步数穿过模型并累积 glow，形成透明、雾化、泡泡般的视觉。
+
+## 重写简介
+
+一个用 stereographic projection 渲染 4D Clifford torus 的泡泡环 shader。它把 3D raymarch 点反投影到 4D，旋转后计算 Clifford torus 距离，再与球形边界平滑相交，配合光谱调色和 glow 形成彩虹透明环面。
+
+## 可复用技巧
+
+- 4D 几何可以通过 inverse stereographic projection 映射到 3D raymarch 空间。
+- 投影后的距离要用投影缩放因子修正，否则步长和厚度会失真。
+- 厚壁 torus + 球形裁切能做出非常“泡泡”的拓扑形状。
+- 低步数累积雾/光晕有时比精确命中更适合透明抽象物体。
+
+## 局限
+
+- 数学结构比较强，普通 SDF 学习者需要先理解 stereographic projection 和 4D torus。
+- 视觉是抽象拓扑泡泡，不对应真实液体泡环模拟。
+- 代码没有多 pass 降噪，边缘和内部 glow 的平衡依赖固定参数。
+

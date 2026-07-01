@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-011
-- 状态：132 / 663
+- 批次：top-liked representative batches 001-012
+- 状态：144 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -147,3 +147,15 @@
 | STELLAR CLOUDS | `shaders/DtdSz7-STELLAR_CLOUDS.md` |
 | Trailing the Twinkling Tunnel .. | `shaders/WfcGWj-Trailing_the_Twinkling_Tunnel_...md` |
 | Mandelbrot Pattern Decoration | `shaders/ttscWn-Mandelbrot_Pattern_Decoration.md` |
+| Raymarched Hexagonal Truchet | `shaders/4td3zj-Raymarched_Hexagonal_Truchet.md` |
+| Inside the mandelbulb II | `shaders/mtScRc-Inside_the_mandelbulb_II.md` |
+| Bubble rings | `shaders/WdB3Dw-Bubble_rings.md` |
+| Hot Shower | `shaders/4lf3Rj-Hot_Shower.md` |
+| Pacman Game | `shaders/Ms3XWN-Pacman_Game.md` |
+| Neon Lit Hexagons | `shaders/MsVfz1-Neon_Lit_Hexagons.md` |
+| Oceanic | `shaders/4sXGRM-Oceanic.md` |
+| curtain and ball | `shaders/MldXWX-curtain_and_ball.md` |
+| Discoteq 2 | `shaders/DtXfDr-Discoteq_2.md` |
+| Voxel game Evolution | `shaders/wsByWV-Voxel_game_Evolution.md` |
+| HOWTO: Ray Marching | `shaders/XllGW4-HOWTO_Ray_Marching.md` |
+| Quake / Introduction | `shaders/lsKfWd-Quake_Introduction.md` |

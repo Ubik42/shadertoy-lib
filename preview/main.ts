@@ -23,6 +23,11 @@ interface MetaFile {
 }
 
 type MediaMap = Record<string, string | string[]>;
+type PreviewShader = ShadertoyShader & {
+  renderpass?: Array<{
+    code?: string;
+  }>;
+};
 
 const dataRoot = '/assets/love-top-1000';
 const select = document.getElementById('shader-select') as HTMLSelectElement;
@@ -73,6 +78,15 @@ function matches(entry: CatalogEntry, query: string): boolean {
   return haystack.includes(query.toLowerCase());
 }
 
+function patchShaderForPreview(shader: ShadertoyShader): ShadertoyShader {
+  const patched = JSON.parse(JSON.stringify(shader)) as PreviewShader;
+  for (const pass of patched.renderpass ?? []) {
+    if (!pass.code?.includes('iFrameRate') || pass.code.includes('#define iFrameRate')) continue;
+    pass.code = '#define iFrameRate 60.0\n' + pass.code;
+  }
+  return patched;
+}
+
 function renderOptions(): void {
   select.innerHTML = '';
   filtered.forEach((entry) => {
@@ -109,7 +123,7 @@ async function loadShader(entry: CatalogEntry): Promise<void> {
       loadJson<MetaFile>(`${dataRoot}/${entry.folder}/meta.json`),
     ]);
 
-    currentRenderer = new ShadertoyRenderer(container, shader, {
+    currentRenderer = new ShadertoyRenderer(container, patchShaderForPreview(shader), {
       loop: true,
       pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
       mediaMapping: mapMedia,

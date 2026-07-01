@@ -1,0 +1,39 @@
+# Voxel game Evolution
+
+```yaml
+id: wsByWV
+name: Voxel game Evolution
+author: kastorp
+source_url: https://www.shadertoy.com/view/wsByWV
+local_folder: assets/love-top-1000/000323-wsByWV-Voxel_game_Evolution
+render_sample: artifacts/render-samples/wsByWV-Voxel_game_Evolution.png
+deep_status: reviewed_code_render_limited
+```
+
+## 视觉判断
+
+本地截图仍然几乎全黑，说明当前预览链路没有成功跑出这个体素游戏的可视画面。这个判断不能反推 shader 没内容；源码体量很大，包含完整 Minecraft-like 体素世界、输入、缓存、光照和 UI。
+
+## 代码理解
+
+这是一个多 pass 体素游戏工程，基于 `[SH16C] Voxel Game`。Common 里定义大量配置、体素坐标和纹理地址转换、voxel 编码、噪声、世界生成、结构生成、材质和工具函数。Buffer A 是动作和持久状态层：读取键盘、鼠标、飞行/奔跑/视角、选择框、背包、破坏/放置/旋转方块，并生成/更新程序纹理。
+
+Buffer B 是近区体素缓存与光扩散，负责玩家附近方块数据、放置/破坏后的 voxel 更新、火把/透明/水/沙等机制和光照传播。Buffer C 是 surface cache/heightmap，用更宽范围缓存表面块以支持地图或远景。Buffer D 是主渲染器：包含 box/triangle intersection、可选 marching cubes、AO、lightmap、草、水、天空、雾、shadow ray 和 `render`/`rayCast` 主流程。Image pass 负责背包、选择框、调试/地图等 UI 叠加。
+
+## 重写简介
+
+一个把 Minecraft-like 体素游戏塞进 Shadertoy 多 pass 的工程型 shader。它用 Common 定义体素编码和世界生成，用 Buffer A 维护输入与玩家状态，用 Buffer B/C 缓存附近体素和表面高度，用 Buffer D 做体素 raycast、光照、草水天空和阴影，Image pass 再绘制背包与选择 UI。
+
+## 可复用技巧
+
+- 复杂游戏可把“控制状态、世界缓存、表面缓存、渲染、UI”拆到多个 buffer。
+- 体素世界的 near cache 和 surface cache 分离，可以兼顾近处交互和远处地图/渲染。
+- 程序纹理、背包、方块机制都能在 Buffer A 中以像素状态持久化。
+- 对 AI 技能库来说，它应作为“Shadertoy 游戏/体素引擎架构”样本，而不是单一视觉效果样本。
+
+## 局限
+
+- 本地截图黑屏，视觉效果尚未由当前 renderer 验证，报告主要基于源码结构。
+- pass 数量、历史 buffer、键盘输入和初始化顺序都很复杂，自动截图需要专门适配。
+- 原描述说明它基于另一个体素游戏 shader，后续研究应追溯原始 `[SH16C] Voxel Game` 的结构差异。
+
