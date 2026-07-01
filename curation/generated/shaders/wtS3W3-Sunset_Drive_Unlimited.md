@@ -1,0 +1,128 @@
+# Sunset Drive Unlimited
+
+```yaml
+id: wtS3W3
+name: "Sunset Drive Unlimited"
+author: "spolsh"
+source_url: https://www.shadertoy.com/view/wtS3W3
+local_folder: assets/love-top-1000/000212-wtS3W3-Sunset_Drive_Unlimited
+thumbnail: assets/love-top-1000/000212-wtS3W3-Sunset_Drive_Unlimited/thumbnail.jpg
+likes: 212
+views: 9008
+pass_pattern: "multi-buffer feedback renderer"
+complexity: high
+cluster_key: "water-ocean / raymarching / buffered"
+code_hash: d7268250829714ff
+needs_deep_dive: true
+```
+
+## 重写简介
+
+Sunset Drive Unlimited 是一个程序化水体或海面效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它还会采样 keyboard、musicstream、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+
+## 视觉分类
+
+- water-ocean: 水体 / 海面
+- cloud-sky-atmosphere: 云 / 天空 / 大气
+- space-astronomy: 太空 / 星云 / 行星
+- geometry-sdf-demo: 程序几何 / SDF 示例
+- abstract-pattern: 抽象图案 / 程序纹理
+- ui-text-game: 文字 / UI / 游戏
+- postprocess-image: 后处理 / 图像滤镜
+
+## 技术分类
+
+- raymarching: raymarching / sphere tracing
+- sdf-distance-field: SDF / distance field
+- procedural-noise-fbm: procedural noise / fbm
+- volumetric-rendering: volumetric rendering
+- lighting-materials: lighting / material shading
+- path-ray-tracing: path tracing / ray tracing
+- temporal-feedback: temporal feedback / accumulation
+- postprocess: postprocess / screen filter
+- audio-reactive: audio / sound reactive
+- texture-sampling: texture / media sampling
+
+## Pass 与资源
+
+| Pass | Type | File | Inputs | Outputs |
+|---|---|---|---|---|
+| Image | image | `image.glsl` | 0:buffer /media/previz/buffer03.png<br>3:musicstream https://soundcloud.com/rombo_rama/lifelike-so-electric | 0:4dfGRr |
+| Buffer A | buffer | `buffer_a.glsl` | 1:keyboard /presets/tex00.jpg<br>0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
+| Common | common | `common.glsl` | - | - |
+| Buffer B | buffer | `buffer_b.glsl` | 1:texture /media/a/3083c722c0c738cad0f468383167a0d246f91af2bfa373e9c5c094fb8c8413e0.png<br>2:texture /media/a/ad56fba948dfba9ae698198c109e71f118a54d209c0ea50d77ea546abad89c57.png<br>0:buffer /media/previz/buffer00.png | 0:XsXGR8 |
+| Buffer C | buffer | `buffer_c.glsl` | 3:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b9097488b31560.png<br>1:buffer /media/previz/buffer00.png<br>0:buffer /media/previz/buffer01.png | 0:4sXGR8 |
+| Buffer D | buffer | `buffer_d.glsl` | 0:buffer /media/previz/buffer02.png | 0:XdfGR8 |
+
+- Pass 数：6
+- Pass 类型：buffer x4, common x1, image x1
+- 输入类型：buffer x6, keyboard x1, musicstream x1, texture x3
+
+## 代码阅读摘要
+
+- GLSL 行数：2082
+- GLSL 字节数：65822
+- 主要函数名：`Bloom`, `barrelDistortion`, `box`, `ca`, `calcAO`, `calcNormal`, `car`, `carFront`, `carLights`, `carRefl`, `circle`, `cylinder`, `densityNoise`, `drawCoin`, `drawGame3D`, `drawGameFlat`, `drawUI`, `fxaa`, `getBent`, `getSkyColor`, `hash`, `hash11`, `hash21`, `hash22`, `highscoreText`, `iBox`, `impulse`, `loadState`, `loadValue`, `mainImage`, `menuText`, `name`, `noise`, `opIntersect`, `opRotate`, `opSubstract`, `opSubstractChamfer`, `opU`, `opUnion`, `plane`, `printInt`, `rbg`, `render`, `rot`, `sampleDigit`, `saturate`, `saveState`, `sdBox`
+
+- bufferReads: 4
+- textureSamples: 18
+- loops: 10
+- noiseMentions: 22
+- raymarchMentions: 4
+- sdfMentions: 27
+- lightingMentions: 0
+- derivativeMentions: 2
+
+## 可复用模式
+
+- 用距离场或 raymarching 把几何体直接写在片元着色器里。
+- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 用密度场积分塑造云、雾、烟或体积光。
+- 用上一帧 buffer 做时间积累、反馈或稳定采样。
+- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 把外部纹理/音频/视频等输入当作可替换资源层。
+
+## 渲染与复查备注
+
+- thumbnail: assets/love-top-1000/000212-wtS3W3-Sunset_Drive_Unlimited/thumbnail.jpg
+- preview support limited by musicstream input
+- large shader; manual follow-up recommended
+
+## 权利与用途标记
+
+- commercial-use-restricted
+- copyright-noted
+- creative-commons-mentioned
+
+这些标记只用于后续训练、公开数据集、再分发或商业派生流程过滤；本项目当前阶段仍可做本地 AI 辅助阅读、归纳和个人理解笔记。
+
+## 原始描述
+
+Retro futuristic game and animation. Started at jam and polished during couple of spare evening. Details in shader code headers. Please post your high scores :) Enjoy!
+
+## 原始标签
+
+- 3d
+- raymarching
+- game
+- retro
+- text
+- keyboard
+- ui
+- 80
+- multipass
+- synthwave
+- klos
+
+## 代码文件
+
+| Pass | Type | File | Lines | Bytes | Read status |
+|---|---|---|---:|---:|---|
+| Image | image | `assets/love-top-1000/000212-wtS3W3-Sunset_Drive_Unlimited/image.glsl` | 100 | 3361 | ok |
+| Buffer A | buffer | `assets/love-top-1000/000212-wtS3W3-Sunset_Drive_Unlimited/buffer_a.glsl` | 242 | 8033 | ok |
+| Common | common | `assets/love-top-1000/000212-wtS3W3-Sunset_Drive_Unlimited/common.glsl` | 290 | 8874 | ok |
+| Buffer B | buffer | `assets/love-top-1000/000212-wtS3W3-Sunset_Drive_Unlimited/buffer_b.glsl` | 1118 | 35720 | ok |
+| Buffer C | buffer | `assets/love-top-1000/000212-wtS3W3-Sunset_Drive_Unlimited/buffer_c.glsl` | 225 | 6885 | ok |
+| Buffer D | buffer | `assets/love-top-1000/000212-wtS3W3-Sunset_Drive_Unlimited/buffer_d.glsl` | 107 | 2949 | ok |
+
+<!-- generated by scripts/curate-shader-corpus.ts -->

@@ -1,0 +1,115 @@
+# [SH16C] Doom
+
+```yaml
+id: lldGDr
+name: "[SH16C] Doom"
+author: "P_Malin"
+source_url: https://www.shadertoy.com/view/lldGDr
+local_folder: assets/love-top-1000/000160-lldGDr-_SH16C_Doom
+thumbnail: assets/love-top-1000/000160-lldGDr-_SH16C_Doom/thumbnail.jpg
+likes: 160
+views: 24593
+pass_pattern: "multi-buffer feedback renderer"
+complexity: high
+cluster_key: "terrain-nature / raymarching / buffered"
+code_hash: 740a99c9e61bd07d
+needs_deep_dive: true
+```
+
+## 重写简介
+
+[SH16C] Doom 是一个程序化自然地形或植被场景。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它还会采样 keyboard、musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+
+## 视觉分类
+
+- terrain-nature: 地形 / 自然景观
+- space-astronomy: 太空 / 星云 / 行星
+- abstract-pattern: 抽象图案 / 程序纹理
+- fire-energy: 火焰 / 能量 / 发光体
+- ui-text-game: 文字 / UI / 游戏
+
+## 技术分类
+
+- raymarching: raymarching / sphere tracing
+- sdf-distance-field: SDF / distance field
+- procedural-noise-fbm: procedural noise / fbm
+- fractal-iteration: fractal iteration / folding
+- lighting-materials: lighting / material shading
+- path-ray-tracing: path tracing / ray tracing
+- temporal-feedback: temporal feedback / accumulation
+- simulation: simulation / iterative state
+- audio-reactive: audio / sound reactive
+- texture-sampling: texture / media sampling
+
+## Pass 与资源
+
+| Pass | Type | File | Inputs | Outputs |
+|---|---|---|---|---|
+| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png<br>2:buffer /media/previz/buffer01.png<br>1:buffer /media/previz/buffer02.png<br>3:buffer /media/previz/buffer03.png | 0:4dfGRr |
+| Buffer A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer02.png<br>3:musicstream https://soundcloud.com/plasma3/doom-remix-at-dooms-gate-level-1-theme-e1m1 | 0:4dXGR8 |
+| Buffer B | buffer | `buffer_b.glsl` | 1:buffer /media/previz/buffer00.png<br>0:buffer /media/previz/buffer01.png | 0:XsXGR8 |
+| Buffer C | buffer | `buffer_c.glsl` | 3:keyboard /presets/tex00.jpg<br>0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer02.png | 0:4sXGR8 |
+| Buffer D | buffer | `buffer_d.glsl` | 0:buffer /media/previz/buffer00.png<br>2:buffer /media/previz/buffer01.png<br>1:buffer /media/previz/buffer02.png | 0:XdfGR8 |
+| Common | common | `common.glsl` | - | - |
+
+- Pass 数：6
+- Pass 类型：buffer x4, common x1, image x1
+- 输入类型：buffer x13, keyboard x1, musicstream x1
+
+## 代码阅读摘要
+
+- GLSL 行数：11911
+- GLSL 字节数：405216
+- 主要函数名：`AddGlow`, `AddMountain`, `ArmDist`, `AtAddress`, `BigDoorIndent`, `BigDoorYellowStripes`, `BodyCombine`, `BodyCombine3`, `BytePack2`, `BytePack3`, `ByteUnpack2`, `ByteUnpack3`, `CanBePushed`, `Chain`, `CharDef_Default`, `CharDef_Imp`, `CharDef_Sergeant`, `CharDef_Trooper`, `CosApprox`, `Cross2d`, `DebugValueSprite`, `DigitBin`, `DrawMap`, `DrawScreen`, `Enemy_CanSee`, `Enemy_GetState`, `Enemy_SetRandomHostileState`, `Enemy_SetState`, `Enemy_UpdateState`, `Entity_ApplyDamage`, `Entity_CanHear`, `Entity_CanReceiveDamage`, `Entity_CanSee`, `Entity_Clear`, `Entity_Collide`, `Entity_Fall`, `Entity_GetOutputId`, `Entity_GetSpawnQueueSlotType`, `Entity_GetWeaponType`, `Entity_IdValid`, `Entity_Interact`, `Entity_IsAlivePlayer`, `Entity_IsPlayerTarget`, `Entity_MapSpawn`, `Entity_Move`, `Entity_SpawnOther`, `Entity_Store`, `Entity_Think`
+
+- bufferReads: 20
+- textureSamples: 11
+- loops: 37
+- noiseMentions: 35
+- raymarchMentions: 0
+- sdfMentions: 12
+- lightingMentions: 3
+- derivativeMentions: 0
+
+## 可复用模式
+
+- 用距离场或 raymarching 把几何体直接写在片元着色器里。
+- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 用上一帧 buffer 做时间积累、反馈或稳定采样。
+- 把外部纹理/音频/视频等输入当作可替换资源层。
+
+## 渲染与复查备注
+
+- thumbnail: assets/love-top-1000/000160-lldGDr-_SH16C_Doom/thumbnail.jpg
+- preview support limited by musicstream input
+- large shader; manual follow-up recommended
+
+## 权利与用途标记
+
+- creative-commons-mentioned
+
+这些标记只用于后续训练、公开数据集、再分发或商业派生流程过滤；本项目当前阶段仍可做本地 AI 辅助阅读、归纳和个人理解笔记。
+
+## 原始描述
+
+I had to change the controls as pressing Ctrl + W closes the window. Cursors - Turn WASD - Move Space - Fire Enter/F - Open Door Shift - Run Alt - Strafe L - Mouse look I - Invert Y Tab - Map (see ReadControls() in buffer C)
+
+## 原始标签
+
+- game
+- doom
+- competition
+- sh16c
+
+## 代码文件
+
+| Pass | Type | File | Lines | Bytes | Read status |
+|---|---|---|---:|---:|---|
+| Image | image | `assets/love-top-1000/000160-lldGDr-_SH16C_Doom/image.glsl` | 1503 | 43154 | ok |
+| Buffer A | buffer | `assets/love-top-1000/000160-lldGDr-_SH16C_Doom/buffer_a.glsl` | 2470 | 136377 | ok |
+| Buffer B | buffer | `assets/love-top-1000/000160-lldGDr-_SH16C_Doom/buffer_b.glsl` | 2588 | 70522 | ok |
+| Buffer C | buffer | `assets/love-top-1000/000160-lldGDr-_SH16C_Doom/buffer_c.glsl` | 2163 | 65269 | ok |
+| Buffer D | buffer | `assets/love-top-1000/000160-lldGDr-_SH16C_Doom/buffer_d.glsl` | 2386 | 69332 | ok |
+| Common | common | `assets/love-top-1000/000160-lldGDr-_SH16C_Doom/common.glsl` | 801 | 20562 | ok |
+
+<!-- generated by scripts/curate-shader-corpus.ts -->

@@ -119,7 +119,7 @@ npm run scrape:supervise
 
 本地预览与截图验证见 `docs/local-rendering-validation.md`。元数据分类报告见 `docs/shader-database-analysis.md`。
 
-Shader 理解型整理流程见 `docs/shader-curation-workflow.md`，已整理样例在 `curation/shaders/`。
+Shader 理解型整理流程见 `docs/shader-curation-workflow.md`，已整理样例在 `curation/shaders/`，批量生成报告在 `curation/generated/`。
 
 ## 前端渲染建议
 
