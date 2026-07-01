@@ -116,14 +116,15 @@ async function main(): Promise<void> {
       }
       const state = await loadState(cfg.outDir, cfg.sort);
       let from = state.from;
+      const baseSaved = Math.max(state.saved, catalog.size);
       console.log(
         `[state] "${cfg.sort}" resuming from page offset ${from} ` +
-          `(prev saved ${state.saved})`,
+          `(prev saved ${baseSaved}, target ${cfg.limit})`,
       );
 
       let browseFailures = 0;
       let stoppedByBrowseFailure = false;
-      while (saved < cfg.limit) {
+      while (baseSaved + saved < cfg.limit) {
         let ids: string[];
         try {
           ids = await withChallengeRecovery(
@@ -155,7 +156,7 @@ async function main(): Promise<void> {
 
         let processedInPage = 0;
         for (const id of ids) {
-          if (saved >= cfg.limit) break;
+          if (baseSaved + saved >= cfg.limit) break;
           processedInPage++;
           if (await withChallengeRecovery(
             page,
@@ -175,7 +176,7 @@ async function main(): Promise<void> {
         }
         await saveState(cfg.outDir, cfg.sort, {
           from,
-          saved: state.saved + saved,
+          saved: baseSaved + saved,
           updatedAt: '',
         });
       }
