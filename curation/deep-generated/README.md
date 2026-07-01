@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-023
-- 状态：276 / 663
+- 批次：top-liked representative batches 001-024
+- 状态：288 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -291,3 +291,15 @@
 | Reprojection | `shaders/XdlGzH-Reprojection.md` |
 | The sun, the sky and the clouds | `shaders/tdSXzD-The_sun_the_sky_and_the_clouds.md` |
 | Swiss Alps | `shaders/ttcSD8-Swiss_Alps.md` |
+| OCEAN ELEMENTAL | `shaders/NdS3zK-OCEAN_ELEMENTAL.md` |
+| generative art deco 4 | `shaders/mds3DX-generative_art_deco_4.md` |
+| Noise animation - Lava | `shaders/lslXRS-Noise_animation_-_Lava.md` |
+| [SH16B] Speed Drive 80 | `shaders/4ldGz4-_SH16B_Speed_Drive_80.md` |
+| Liberation of the True Self | `shaders/tlGfzd-Liberation_of_the_True_Self.md` |
+| The Inversion Machine | `shaders/4dsGD7-The_Inversion_Machine.md` |
+| Noise - value - 3D | `shaders/4sfGzS-Noise_-_value_-_3D.md` |
+| [SH17A] Tiny Clouds | `shaders/lsBfDz-_SH17A_Tiny_Clouds.md` |
+| Ray Marching Experiment n°35 | `shaders/4t2SWW-Ray_Marching_Experiment_n_35.md` |
+| Noise animation - Flow | `shaders/MdlXRS-Noise_animation_-_Flow.md` |
+| Apollian with a twist | `shaders/Wl3fzM-Apollian_with_a_twist.md` |
+| 3D Fire [340] | `shaders/3XXSWS-3D_Fire_340_.md` |

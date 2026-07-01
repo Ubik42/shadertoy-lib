@@ -1,174 +1,174 @@
 {
-  "generatedAt": "2026-07-01T21:55:56.206Z",
+  "generatedAt": "2026-07-01T22:10:56.121Z",
   "dataDir": "D:\\cs\\ubik_playground\\shadertoy-crawler\\assets\\love-top-1000",
   "samples": [
     {
-      "id": "wdfGW4",
-      "folder": "000232-wdfGW4-Descent_3D",
-      "name": "Descent 3D",
+      "id": "NdS3zK",
+      "folder": "000229-NdS3zK-OCEAN_ELEMENTAL",
+      "name": "OCEAN ELEMENTAL",
       "reason": "requested",
-      "file": "wdfGW4-Descent_3D.png",
+      "file": "NdS3zK-OCEAN_ELEMENTAL.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 450103,
-      "url": "http://127.0.0.1:5177/preview/?id=wdfGW4"
+      "screenshotBytes": 6363,
+      "url": "http://127.0.0.1:5177/preview/?id=NdS3zK"
     },
     {
-      "id": "4tlSzl",
-      "folder": "000231-4tlSzl-Combustible_Voronoi",
-      "name": "Combustible Voronoi",
+      "id": "mds3DX",
+      "folder": "000229-mds3DX-generative_art_deco_4",
+      "name": "generative art deco 4",
       "reason": "requested",
-      "file": "4tlSzl-Combustible_Voronoi.png",
+      "file": "mds3DX-generative_art_deco_4.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 635787,
-      "url": "http://127.0.0.1:5177/preview/?id=4tlSzl"
+      "screenshotBytes": 628201,
+      "url": "http://127.0.0.1:5177/preview/?id=mds3DX"
     },
     {
-      "id": "ldcSDB",
-      "folder": "000231-ldcSDB-Anisotropic_Blur_Image_Warp",
-      "name": "Anisotropic Blur Image Warp",
+      "id": "lslXRS",
+      "folder": "000228-lslXRS-Noise_animation_-_Lava",
+      "name": "Noise animation - Lava",
       "reason": "requested",
-      "file": "ldcSDB-Anisotropic_Blur_Image_Warp.png",
+      "file": "lslXRS-Noise_animation_-_Lava.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 490501,
-      "url": "http://127.0.0.1:5177/preview/?id=ldcSDB"
+      "screenshotBytes": 511735,
+      "url": "http://127.0.0.1:5177/preview/?id=lslXRS"
     },
     {
-      "id": "ldS3Wm",
-      "folder": "000231-ldS3Wm-doski_canady",
-      "name": "doski canady",
+      "id": "4ldGz4",
+      "folder": "000228-4ldGz4-_SH16B_Speed_Drive_80",
+      "name": "[SH16B] Speed Drive 80",
       "reason": "requested",
-      "file": "ldS3Wm-doski_canady.png",
+      "file": "4ldGz4-_SH16B_Speed_Drive_80.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 425918,
-      "url": "http://127.0.0.1:5177/preview/?id=ldS3Wm"
+      "screenshotBytes": 808183,
+      "url": "http://127.0.0.1:5177/preview/?id=4ldGz4"
     },
     {
-      "id": "7tjSDh",
-      "folder": "000231-7tjSDh-Bidirectional_Laser_Tracer",
-      "name": "Bidirectional Laser Tracer",
+      "id": "tlGfzd",
+      "folder": "000228-tlGfzd-Liberation_of_the_True_Self",
+      "name": "Liberation of the True Self",
       "reason": "requested",
-      "file": "7tjSDh-Bidirectional_Laser_Tracer.png",
+      "file": "tlGfzd-Liberation_of_the_True_Self.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 742396,
-      "url": "http://127.0.0.1:5177/preview/?id=7tjSDh"
+      "screenshotBytes": 809550,
+      "url": "http://127.0.0.1:5177/preview/?id=tlGfzd"
     },
     {
-      "id": "ttlXRf",
-      "folder": "000231-ttlXRf-in_my_crawl_space",
-      "name": "in my crawl space",
+      "id": "4dsGD7",
+      "folder": "000227-4dsGD7-The_Inversion_Machine",
+      "name": "The Inversion Machine",
       "reason": "requested",
-      "file": "ttlXRf-in_my_crawl_space.png",
+      "file": "4dsGD7-The_Inversion_Machine.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 246681,
-      "url": "http://127.0.0.1:5177/preview/?id=ttlXRf"
+      "screenshotBytes": 473222,
+      "url": "http://127.0.0.1:5177/preview/?id=4dsGD7"
     },
     {
-      "id": "MsXGRf",
-      "folder": "000230-MsXGRf-Flames",
-      "name": "Flames",
+      "id": "4sfGzS",
+      "folder": "000227-4sfGzS-Noise_-_value_-_3D",
+      "name": "Noise - value - 3D",
       "reason": "requested",
-      "file": "MsXGRf-Flames.png",
+      "file": "4sfGzS-Noise_-_value_-_3D.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 417104,
-      "url": "http://127.0.0.1:5177/preview/?id=MsXGRf"
+      "screenshotBytes": 207212,
+      "url": "http://127.0.0.1:5177/preview/?id=4sfGzS"
     },
     {
-      "id": "XltGRX",
-      "folder": "000230-XltGRX-Frozen_Barrens",
-      "name": "Frozen Barrens",
+      "id": "lsBfDz",
+      "folder": "000227-lsBfDz-_SH17A_Tiny_Clouds",
+      "name": "[SH17A] Tiny Clouds",
       "reason": "requested",
-      "file": "XltGRX-Frozen_Barrens.png",
+      "file": "lsBfDz-_SH17A_Tiny_Clouds.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 608599,
-      "url": "http://127.0.0.1:5177/preview/?id=XltGRX"
+      "screenshotBytes": 328725,
+      "url": "http://127.0.0.1:5177/preview/?id=lsBfDz"
     },
     {
-      "id": "MlscDj",
-      "folder": "000230-MlscDj-Neon_World",
-      "name": "Neon World",
+      "id": "4t2SWW",
+      "folder": "000225-4t2SWW-Ray_Marching_Experiment_n_35",
+      "name": "Ray Marching Experiment n°35",
       "reason": "requested",
-      "file": "MlscDj-Neon_World.png",
+      "file": "4t2SWW-Ray_Marching_Experiment_n_35.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 827664,
-      "url": "http://127.0.0.1:5177/preview/?id=MlscDj"
+      "screenshotBytes": 166282,
+      "url": "http://127.0.0.1:5177/preview/?id=4t2SWW"
     },
     {
-      "id": "XdlGzH",
-      "folder": "000229-XdlGzH-Reprojection",
-      "name": "Reprojection",
+      "id": "MdlXRS",
+      "folder": "000225-MdlXRS-Noise_animation_-_Flow",
+      "name": "Noise animation - Flow",
       "reason": "requested",
-      "file": "XdlGzH-Reprojection.png",
+      "file": "MdlXRS-Noise_animation_-_Flow.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 574008,
-      "url": "http://127.0.0.1:5177/preview/?id=XdlGzH"
+      "screenshotBytes": 520878,
+      "url": "http://127.0.0.1:5177/preview/?id=MdlXRS"
     },
     {
-      "id": "tdSXzD",
-      "folder": "000229-tdSXzD-The_sun_the_sky_and_the_clouds",
-      "name": "The sun, the sky and the clouds",
+      "id": "Wl3fzM",
+      "folder": "000225-Wl3fzM-Apollian_with_a_twist",
+      "name": "Apollian with a twist",
       "reason": "requested",
-      "file": "tdSXzD-The_sun_the_sky_and_the_clouds.png",
+      "file": "Wl3fzM-Apollian_with_a_twist.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 322571,
-      "url": "http://127.0.0.1:5177/preview/?id=tdSXzD"
+      "screenshotBytes": 279557,
+      "url": "http://127.0.0.1:5177/preview/?id=Wl3fzM"
     },
     {
-      "id": "ttcSD8",
-      "folder": "000229-ttcSD8-Swiss_Alps",
-      "name": "Swiss Alps",
+      "id": "3XXSWS",
+      "folder": "000224-3XXSWS-3D_Fire_340_",
+      "name": "3D Fire [340]",
       "reason": "requested",
-      "file": "ttcSD8-Swiss_Alps.png",
+      "file": "3XXSWS-3D_Fire_340_.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 348965,
-      "url": "http://127.0.0.1:5177/preview/?id=ttcSD8"
+      "screenshotBytes": 174710,
+      "url": "http://127.0.0.1:5177/preview/?id=3XXSWS"
     }
   ]
 }

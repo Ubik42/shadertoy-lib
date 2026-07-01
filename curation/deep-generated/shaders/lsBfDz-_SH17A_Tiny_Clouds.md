@@ -1,0 +1,38 @@
+# [SH17A] Tiny Clouds
+
+```yaml
+id: lsBfDz
+name: [SH17A] Tiny Clouds
+author: stubbe
+source_url: https://www.shadertoy.com/view/lsBfDz
+local_folder: assets/love-top-1000/000227-lsBfDz-_SH17A_Tiny_Clouds
+render_sample: artifacts/render-samples/lsBfDz-_SH17A_Tiny_Clouds.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是非常柔和的白色云层，视线像在云海内部或云顶附近穿过，顶部露出一点蓝天。细节不多，但体积感和天空渐变都成立。
+
+## 代码理解
+
+这是对 IQ 经典 clouds shader 的 280 字符级再解释。代码只有一个宏 `T` 和一个极短 `mainImage`。`T` 从 noise texture 中采样，并在每次调用时把尺度 `s` 翻倍；主循环最多约 200 步，用 `p=.05*t*d` 得到当前采样点，`p.xz+=iTime` 推动云层漂移，`f=p.w+1.-T-T-T-T` 相当于用多层噪声估计密度。
+
+当 `f<0` 时，代码把颜色按 `f` 累加到输出，形成白云体积；否则跳过。短代码里把 sky color、ray direction、噪声 fBm、march 和颜色累积压在几行中完成。
+
+## 重写简介
+
+一个极短体积云 shader。它用宏反复采样同一噪声纹理的不同尺度，在约 200 次步进中估计云密度，并把负密度区域累积成柔和白色云海。
+
+## 可复用技巧
+
+- 宏副作用如 `s+=s` 可以在短代码里隐藏 fBm octave 递增。
+- 体积云不一定需要复杂光照，正确的密度阈值和天空底色已能成立。
+- `p.xz += iTime` 是最便宜的云层平移动画。
+- 这类短代码适合学习思路，不适合直接做可维护工程模板。
+
+## 局限
+
+- 源码中未看到明确许可声明。
+- 它是 IQ clouds 的短代码再解释，需保留来源语境。
+- 视觉很依赖 noise texture，且缺少完整光照/阴影模型。
