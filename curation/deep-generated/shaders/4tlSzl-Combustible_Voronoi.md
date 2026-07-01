@@ -1,0 +1,38 @@
+# Combustible Voronoi
+
+```yaml
+id: 4tlSzl
+name: Combustible Voronoi
+author: Shane
+source_url: https://www.shadertoy.com/view/4tlSzl
+local_folder: assets/love-top-1000/000231-4tlSzl-Combustible_Voronoi
+render_sample: artifacts/render-samples/4tlSzl-Combustible_Voronoi.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是一团从中心向外扩散的燃烧云。中心偏暗红和黑，周围有橙黄高温边缘，再往外过渡到灰紫烟雾。纹理呈 Voronoi 蜂窝/细胞状层叠，但被雾化后更像爆燃烟团，而不是清晰几何图案。
+
+## 代码理解
+
+作者在描述里说效果本身是 moving 3D Voronoi layering，真正可复用的是火焰调色。`voronoi` 是 3D Voronoi 距离函数，`noiseLayers` 以 fBm 的方式叠加多层 Voronoi，但每层的空间频率和时间频率变化不同，所以细胞结构不会只是同步缩放，而会产生燃烧烟雾那种内外错动。
+
+`firePalette` 用温度范围和 RGB 波长近似黑体火焰颜色，来自 Hugo Elias 火焰文章的思路。主函数把屏幕射线方向送入 `noiseLayers` 得到标量场，再加一点 hash dust，最后用火焰 palette 与 vignette 做成中心燃烧、外圈冷烟的色彩。
+
+## 重写简介
+
+一个用多层 3D Voronoi 噪声生成的燃烧烟云 shader。它把不同频率和时间偏移的 Voronoi 层叠成细胞状湍流，再用近似黑体温度的火焰调色板映射出橙黄火芯、暗红烟团和灰紫外缘。
+
+## 可复用技巧
+
+- Voronoi 不只适合做晶格，也能通过多层时间错动表现燃烧细胞。
+- 火焰 palette 可以用温度和 RGB 波长公式近似，少量代码得到可信热色。
+- 对方向向量做噪声采样可生成全屏空间感纹理，无需真正体积 march。
+- 轻微随机 dust 能打散过于干净的噪声层。
+
+## 局限
+
+- 源码中未看到明确许可声明。
+- 这是视觉化燃烧纹理，不是物理火焰模拟。
+- 分类时应标为 Voronoi fire palette / procedural smoke，而不是一般云雾。

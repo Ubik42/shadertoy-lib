@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-022
-- 状态：264 / 663
+- 批次：top-liked representative batches 001-023
+- 状态：276 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -279,3 +279,15 @@
 | another synthwave sunset thing | `shaders/tsScRK-another_synthwave_sunset_thing.md` |
 | Soft Shadow Variation | `shaders/lsKcDD-Soft_Shadow_Variation.md` |
 | Fluid Mosaic | `shaders/MlVfDR-Fluid_Mosaic.md` |
+| Descent 3D | `shaders/wdfGW4-Descent_3D.md` |
+| Combustible Voronoi | `shaders/4tlSzl-Combustible_Voronoi.md` |
+| Anisotropic Blur Image Warp | `shaders/ldcSDB-Anisotropic_Blur_Image_Warp.md` |
+| doski canady | `shaders/ldS3Wm-doski_canady.md` |
+| Bidirectional Laser Tracer | `shaders/7tjSDh-Bidirectional_Laser_Tracer.md` |
+| in my crawl space | `shaders/ttlXRf-in_my_crawl_space.md` |
+| Flames | `shaders/MsXGRf-Flames.md` |
+| Frozen Barrens | `shaders/XltGRX-Frozen_Barrens.md` |
+| Neon World | `shaders/MlscDj-Neon_World.md` |
+| Reprojection | `shaders/XdlGzH-Reprojection.md` |
+| The sun, the sky and the clouds | `shaders/tdSXzD-The_sun_the_sky_and_the_clouds.md` |
+| Swiss Alps | `shaders/ttcSD8-Swiss_Alps.md` |
