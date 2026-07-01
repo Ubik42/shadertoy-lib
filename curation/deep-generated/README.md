@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-015
-- 状态：180 / 663
+- 批次：top-liked representative batches 001-016
+- 状态：192 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -195,3 +195,15 @@
 | mandelbulb_ | `shaders/MdXSWn-mandelbulb_.md` |
 | Fovea detector | `shaders/4dsXzM-Fovea_detector.md` |
 | Tribute to Marc-Antoine Mathieu | `shaders/XlfBR7-Tribute_to_Marc-Antoine_Mathieu.md` |
+| Campfire at night | `shaders/Wtc3W2-Campfire_at_night.md` |
+| Red Crash - Procedural GFX | `shaders/ssBGRG-Red_Crash_-_Procedural_GFX.md` |
+| Handwritten Digit Recognizer CNN | `shaders/msVXWD-Handwritten_Digit_Recognizer_CNN.md` |
+| Then and Before - PC4k by Altair | `shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md` |
+| Dolphin | `shaders/4sS3zG-Dolphin.md` |
+| [SH18] Human Document | `shaders/XtcyW4-_SH18_Human_Document.md` |
+| vt220 coding at night edition | `shaders/XdtfzX-vt220_coding_at_night_edition.md` |
+| Truchet + Kaleidoscope FTW | `shaders/7lKSWW-Truchet_Kaleidoscope_FTW.md` |
+| Refractive Polyhedron | `shaders/DtjSWh-Refractive_Polyhedron.md` |
+| Interactive Shoal of fish | `shaders/ldd3DB-Interactive_Shoal_of_fish.md` |
+| fractal trees gif | `shaders/llXfRr-fractal_trees_gif.md` |
+| Lattice Boltzmann | `shaders/WdyGzy-Lattice_Boltzmann_.md` |

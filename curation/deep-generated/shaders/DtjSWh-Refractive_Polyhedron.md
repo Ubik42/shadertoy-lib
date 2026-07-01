@@ -1,0 +1,39 @@
+# Refractive Polyhedron
+
+```yaml
+id: DtjSWh
+name: Refractive Polyhedron
+author: Shane
+source_url: https://www.shadertoy.com/view/DtjSWh
+local_folder: assets/love-top-1000/000272-DtjSWh-Refractive_Polyhedron
+render_sample: artifacts/render-samples/DtjSWh-Refractive_Polyhedron.png
+deep_status: reviewed_code_preview_failed
+```
+
+## 视觉判断
+
+本地截图为黑屏/近黑，渲染报告没有给出明显编译错误，因此更像是预览时间点、反馈缓冲或初始化状态导致的失败。缩略图显示目标效果是一枚暗场中的折射多面体，周围有散景、高光和玻璃/双面镜般的折反射。
+
+## 代码理解
+
+Buffer A 是主要三维渲染 pass，包含 `opIcosahedron`、`map`、`trace`、`softShadow`、`calcAO`、`getNormal`、`texBump` 等函数。几何核心是多面体 SDF，`map` 里叠加表面扰动、纹理 bump 和环境结构，`trace` 负责 raymarch 命中。
+
+Image pass 更偏后期摄影效果，包含 `DpthFld`、`bloomBlur`、`bokeh` 等流程，把 Buffer A 的深度/颜色再加工为景深散景和泛光。也就是说它的目标不是普通硬边 polyhedron，而是“暗环境里被镜面和折射材质包裹的多面体摄影”。
+
+## 重写简介
+
+一个以折射多面体为主体的玻璃感 shader。它在 Buffer A 中用 SDF/raymarch 构造多面体和环境反射，再在 Image pass 做景深、bokeh 和 bloom，形成暗场摄影式的折射物体。当前本地预览失败，视觉结论需结合缩略图与源码。
+
+## 可复用技巧
+
+- 折射/镜面物体适合把主渲染和摄影后期拆成两个 pass。
+- 多面体可由解析 SDF 构造，再用 bump/环境采样增加表面复杂度。
+- bokeh 和景深能显著提升玻璃物体的摄影感。
+- 预览失败时仍可从 pass 分工和函数命名判断作品意图，但应显式标注风险。
+
+## 局限
+
+- 本地截图未成功显示主体，后续需要重新尝试不同时间、分辨率或缓冲初始化策略。
+- 文档当前对视觉效果依赖缩略图和源码推断。
+- 玻璃/折射效果通常对采样和后期参数敏感，迁移时容易变黑或过曝。
+
