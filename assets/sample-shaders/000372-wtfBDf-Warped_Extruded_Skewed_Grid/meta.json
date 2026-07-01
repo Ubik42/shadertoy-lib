@@ -1,0 +1,54 @@
+{
+  "id": "wtfBDf",
+  "name": "Warped Extruded Skewed Grid",
+  "author": "Shane",
+  "description": "A warped extruded skewed dual tile grid, rendered in an early 2000s demoscene style. :)",
+  "tags": [
+    "grid",
+    "demo",
+    "square",
+    "quad",
+    "extruded",
+    "dystopian",
+    "skewed"
+  ],
+  "publishedAt": "2020-08-20T13:14:09.000Z",
+  "publishedTimestamp": 1597929249,
+  "views": 22781,
+  "likes": 372,
+  "comments": null,
+  "publishStatus": 3,
+  "flags": 0,
+  "ver": "0.1",
+  "url": "https://www.shadertoy.com/view/wtfBDf",
+  "passes": [
+    {
+      "type": "image",
+      "name": "Image",
+      "file": "image.glsl",
+      "inputs": [
+        {
+          "id": "XsX3Rn",
+          "filepath": "/media/a/92d7758c402f0927011ca8d0a7e40251439fba3a1dac26f5b8b62026323501aa.jpg",
+          "previewfilepath": "/media/ap/92d7758c402f0927011ca8d0a7e40251439fba3a1dac26f5b8b62026323501aa.jpg",
+          "type": "texture",
+          "channel": 0,
+          "sampler": {
+            "filter": "linear",
+            "wrap": "repeat",
+            "vflip": "true",
+            "srgb": "false",
+            "internal": "byte"
+          },
+          "published": 1
+        }
+      ],
+      "outputs": [
+        {
+          "id": "4dfGRr",
+          "channel": 0
+        }
+      ]
+    }
+  ]
+}

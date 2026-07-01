@@ -1,0 +1,51 @@
+{
+  "id": "Mld3Rn",
+  "name": "Perspex Web Lattice",
+  "author": "Shane",
+  "description": "Yet another Voronoi variation.",
+  "tags": [
+    "voronoi",
+    "raymarch",
+    "lattice",
+    "web"
+  ],
+  "publishedAt": "2016-07-06T04:50:48.000Z",
+  "publishedTimestamp": 1467780648,
+  "views": 48561,
+  "likes": 602,
+  "comments": null,
+  "publishStatus": 3,
+  "flags": 0,
+  "ver": "0.1",
+  "url": "https://www.shadertoy.com/view/Mld3Rn",
+  "passes": [
+    {
+      "type": "image",
+      "name": "Image",
+      "file": "image.glsl",
+      "inputs": [
+        {
+          "id": "4dfGRn",
+          "filepath": "/media/a/8de3a3924cb95bd0e95a443fff0326c869f9d4979cd1d5b6e94e2a01f5be53e9.jpg",
+          "previewfilepath": "/media/ap/8de3a3924cb95bd0e95a443fff0326c869f9d4979cd1d5b6e94e2a01f5be53e9.jpg",
+          "type": "texture",
+          "channel": 0,
+          "sampler": {
+            "filter": "mipmap",
+            "wrap": "repeat",
+            "vflip": "true",
+            "srgb": "false",
+            "internal": "byte"
+          },
+          "published": 1
+        }
+      ],
+      "outputs": [
+        {
+          "id": "4dfGRr",
+          "channel": 0
+        }
+      ]
+    }
+  ]
+}

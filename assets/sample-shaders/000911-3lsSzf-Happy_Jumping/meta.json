@@ -1,0 +1,36 @@
+{
+  "id": "3lsSzf",
+  "name": "Happy Jumping",
+  "author": "iq",
+  "description": "A happy and blobby creature jumping. Making of and related math/shader/art explanations (6 hours long): [url=https://www.youtube.com/watch?v=Cfe5UQ-1L9Q&list=PL0EpikNmjs2CYUMePMGh3IjjP4tQlYqji]https://www.youtube.com/watch?v=Cfe5UQ-1L9Q[/url]. ",
+  "tags": [
+    "procedural",
+    "3d",
+    "raymarching",
+    "sdf",
+    "animation"
+  ],
+  "publishedAt": "2019-07-24T23:49:38.000Z",
+  "publishedTimestamp": 1564012178,
+  "views": 270967,
+  "likes": 911,
+  "comments": null,
+  "publishStatus": 1,
+  "flags": 0,
+  "ver": "0.1",
+  "url": "https://www.shadertoy.com/view/3lsSzf",
+  "passes": [
+    {
+      "type": "image",
+      "name": "Image",
+      "file": "image.glsl",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "4dfGRr",
+          "channel": 0
+        }
+      ]
+    }
+  ]
+}

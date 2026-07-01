@@ -1,0 +1,36 @@
+{
+  "id": "ldSSzV",
+  "name": "Wet stone",
+  "author": "TDM",
+  "description": "stone generation",
+  "tags": [
+    "procedural",
+    "noise",
+    "rock",
+    "wet",
+    "stone"
+  ],
+  "publishedAt": "2014-10-20T08:36:35.000Z",
+  "publishedTimestamp": 1413794195,
+  "views": 46316,
+  "likes": 450,
+  "comments": null,
+  "publishStatus": 3,
+  "flags": 0,
+  "ver": "0.1",
+  "url": "https://www.shadertoy.com/view/ldSSzV",
+  "passes": [
+    {
+      "type": "image",
+      "name": "Image",
+      "file": "image.glsl",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "4dfGRr",
+          "channel": 0
+        }
+      ]
+    }
+  ]
+}

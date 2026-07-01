@@ -1,0 +1,50 @@
+{
+  "id": "XlBSRz",
+  "name": "VolumetricIntegration",
+  "author": "SebH",
+  "description": "A volumetric rendering demo.\nThis shader also presents the advantage of integrating analytically the scattered light within participating media having high scattering value.",
+  "tags": [
+    "volumetric",
+    "integration",
+    "participatingmedia"
+  ],
+  "publishedAt": "2015-08-29T13:14:38.000Z",
+  "publishedTimestamp": 1440854078,
+  "views": 71766,
+  "likes": 564,
+  "comments": null,
+  "publishStatus": 3,
+  "flags": 0,
+  "ver": "0.1",
+  "url": "https://www.shadertoy.com/view/XlBSRz",
+  "passes": [
+    {
+      "type": "image",
+      "name": "Image",
+      "file": "image.glsl",
+      "inputs": [
+        {
+          "id": "4sf3Rn",
+          "filepath": "/media/a/0a40562379b63dfb89227e6d172f39fdce9022cba76623f1054a2c83d6c0ba5d.png",
+          "previewfilepath": "/media/ap/0a40562379b63dfb89227e6d172f39fdce9022cba76623f1054a2c83d6c0ba5d.png",
+          "type": "texture",
+          "channel": 0,
+          "sampler": {
+            "filter": "mipmap",
+            "wrap": "repeat",
+            "vflip": "false",
+            "srgb": "false",
+            "internal": "byte"
+          },
+          "published": 1
+        }
+      ],
+      "outputs": [
+        {
+          "id": "4dfGRr",
+          "channel": 0
+        }
+      ]
+    }
+  ]
+}
