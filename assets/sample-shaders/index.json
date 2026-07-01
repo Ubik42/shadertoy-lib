@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-07-01T13:57:24.211Z",
+  "updatedAt": "2026-07-01T14:24:04.525Z",
   "total": 120,
   "shaders": [
     {
@@ -19,7 +19,8 @@
         "subsurface"
       ],
       "url": "https://www.shadertoy.com/view/Ms2SD1",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "Xds3zN",
@@ -37,7 +38,8 @@
         "primitives"
       ],
       "url": "https://www.shadertoy.com/view/Xds3zN",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "XslGRr",
@@ -56,7 +58,8 @@
         "vr"
       ],
       "url": "https://www.shadertoy.com/view/XslGRr",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "3l23Rh",
@@ -73,7 +76,8 @@
         "volumetric"
       ],
       "url": "https://www.shadertoy.com/view/3l23Rh",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "XsXXDn",
@@ -90,7 +94,8 @@
         "demojs"
       ],
       "url": "https://www.shadertoy.com/view/XsXXDn",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "4ttSWf",
@@ -107,7 +112,8 @@
         "reprojection"
       ],
       "url": "https://www.shadertoy.com/view/4ttSWf",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "XlfGRj",
@@ -123,7 +129,8 @@
         "stars"
       ],
       "url": "https://www.shadertoy.com/view/XlfGRj",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "ltffzl",
@@ -146,7 +153,8 @@
         "rainonwindow"
       ],
       "url": "https://www.shadertoy.com/view/ltffzl",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "mtyGWy",
@@ -168,7 +176,8 @@
         "creative"
       ],
       "url": "https://www.shadertoy.com/view/mtyGWy",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "XsBXWt",
@@ -183,7 +192,8 @@
         "cartoon"
       ],
       "url": "https://www.shadertoy.com/view/XsBXWt",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "4dcGW2",
@@ -198,7 +208,8 @@
         "reactiondiffusion"
       ],
       "url": "https://www.shadertoy.com/view/4dcGW2",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "NslGRN",
@@ -219,7 +230,8 @@
         "cineshader"
       ],
       "url": "https://www.shadertoy.com/view/NslGRN",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "3lsSzf",
@@ -237,7 +249,8 @@
         "animation"
       ],
       "url": "https://www.shadertoy.com/view/3lsSzf",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "MdX3zr",
@@ -253,7 +266,8 @@
         "transparency"
       ],
       "url": "https://www.shadertoy.com/view/MdX3zr",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "ld3Gz2",
@@ -272,7 +286,8 @@
         "snail"
       ],
       "url": "https://www.shadertoy.com/view/ld3Gz2",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "MtX3Ws",
@@ -288,7 +303,8 @@
         "volumetric"
       ],
       "url": "https://www.shadertoy.com/view/MtX3Ws",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "MdfBRX",
@@ -306,7 +322,8 @@
         "nightdrive"
       ],
       "url": "https://www.shadertoy.com/view/MdfBRX",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "MdX3Rr",
@@ -326,7 +343,8 @@
         "vr"
       ],
       "url": "https://www.shadertoy.com/view/MdX3Rr",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "ldlcRf",
@@ -349,7 +367,8 @@
         "tomb"
       ],
       "url": "https://www.shadertoy.com/view/ldlcRf",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "4dfGzs",
@@ -368,7 +387,8 @@
         "dda"
       ],
       "url": "https://www.shadertoy.com/view/4dfGzs",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "XsjXRm",
@@ -386,7 +406,8 @@
         "volumetric"
       ],
       "url": "https://www.shadertoy.com/view/XsjXRm",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "4djSRW",
@@ -406,7 +427,8 @@
         "rand"
       ],
       "url": "https://www.shadertoy.com/view/4djSRW",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "llK3Dy",
@@ -426,7 +448,8 @@
         "liquid"
       ],
       "url": "https://www.shadertoy.com/view/llK3Dy",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "XtGGRt",
@@ -443,7 +466,8 @@
         "weather"
       ],
       "url": "https://www.shadertoy.com/view/XtGGRt",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "4tdSWr",
@@ -460,7 +484,8 @@
         "fbm"
       ],
       "url": "https://www.shadertoy.com/view/4tdSWr",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "tsKXR3",
@@ -484,7 +509,8 @@
         "eddy"
       ],
       "url": "https://www.shadertoy.com/view/tsKXR3",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "MdXyzX",
@@ -503,7 +529,8 @@
         "scape"
       ],
       "url": "https://www.shadertoy.com/view/MdXyzX",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "tsXBzS",
@@ -517,7 +544,8 @@
         "fractalcineshader"
       ],
       "url": "https://www.shadertoy.com/view/tsXBzS",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "WsSBzh",
@@ -534,7 +562,8 @@
         "sdf"
       ],
       "url": "https://www.shadertoy.com/view/WsSBzh",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "lscczl",
@@ -559,7 +588,8 @@
         "multiverse"
       ],
       "url": "https://www.shadertoy.com/view/lscczl",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "llj3Rz",
@@ -578,7 +608,8 @@
         "nv15"
       ],
       "url": "https://www.shadertoy.com/view/llj3Rz",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "XXyGzh",
@@ -597,7 +628,8 @@
         "thunder"
       ],
       "url": "https://www.shadertoy.com/view/XXyGzh",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "MsGSRd",
@@ -614,7 +646,8 @@
         "fluiddynamics"
       ],
       "url": "https://www.shadertoy.com/view/MsGSRd",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "Md23DV",
@@ -628,7 +661,8 @@
         "tutorial"
       ],
       "url": "https://www.shadertoy.com/view/Md23DV",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "WtfyDj",
@@ -643,7 +677,8 @@
         "ca"
       ],
       "url": "https://www.shadertoy.com/view/WtfyDj",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "4sSfzK",
@@ -662,7 +697,8 @@
         "sh17c"
       ],
       "url": "https://www.shadertoy.com/view/4sSfzK",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "XsyGWV",
@@ -680,7 +716,8 @@
         "dawn"
       ],
       "url": "https://www.shadertoy.com/view/XsyGWV",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "MslGWN",
@@ -694,7 +731,8 @@
         "fractal"
       ],
       "url": "https://www.shadertoy.com/view/MslGWN",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "Mld3Rn",
@@ -711,7 +749,8 @@
         "web"
       ],
       "url": "https://www.shadertoy.com/view/Mld3Rn",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "fstyD4",
@@ -727,7 +766,8 @@
         "vangogh"
       ],
       "url": "https://www.shadertoy.com/view/fstyD4",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "lsl3RH",
@@ -743,7 +783,8 @@
         "fbm"
       ],
       "url": "https://www.shadertoy.com/view/lsl3RH",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "XtS3DD",
@@ -761,7 +802,8 @@
         "happylittleclouds"
       ],
       "url": "https://www.shadertoy.com/view/XtS3DD",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "ll2GD3",
@@ -777,7 +819,8 @@
         "palettes"
       ],
       "url": "https://www.shadertoy.com/view/ll2GD3",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "lfscD7",
@@ -791,7 +834,8 @@
         "glitch"
       ],
       "url": "https://www.shadertoy.com/view/lfscD7",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "XtVGD1",
@@ -808,7 +852,8 @@
         "hand"
       ],
       "url": "https://www.shadertoy.com/view/XtVGD1",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "lsySzd",
@@ -826,7 +871,8 @@
         "supernova"
       ],
       "url": "https://www.shadertoy.com/view/lsySzd",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "XlBSRz",
@@ -842,7 +888,8 @@
         "participatingmedia"
       ],
       "url": "https://www.shadertoy.com/view/XlBSRz",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "Ndc3zl",
@@ -861,7 +908,8 @@
         "stylised"
       ],
       "url": "https://www.shadertoy.com/view/Ndc3zl",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "cs2GWD",
@@ -879,7 +927,8 @@
         "dubstep2"
       ],
       "url": "https://www.shadertoy.com/view/cs2GWD",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "ldXXDj",
@@ -896,7 +945,8 @@
         "music"
       ],
       "url": "https://www.shadertoy.com/view/ldXXDj",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "lllBDM",
@@ -917,7 +967,8 @@
         "ggx"
       ],
       "url": "https://www.shadertoy.com/view/lllBDM",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "XtlSD7",
@@ -938,7 +989,8 @@
         "sig15"
       ],
       "url": "https://www.shadertoy.com/view/XtlSD7",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "tlVGDt",
@@ -953,7 +1005,8 @@
         "cineshader"
       ],
       "url": "https://www.shadertoy.com/view/tlVGDt",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "ssjyWc",
@@ -969,7 +1022,8 @@
         "dondeti"
       ],
       "url": "https://www.shadertoy.com/view/ssjyWc",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "XsX3RB",
@@ -987,7 +1041,8 @@
         "distancefield"
       ],
       "url": "https://www.shadertoy.com/view/XsX3RB",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "MdlXz8",
@@ -1002,7 +1057,8 @@
         "caustic"
       ],
       "url": "https://www.shadertoy.com/view/MdlXz8",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "MdfGRX",
@@ -1020,7 +1076,8 @@
         "volumetric"
       ],
       "url": "https://www.shadertoy.com/view/MdfGRX",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "Msl3Rr",
@@ -1041,7 +1098,8 @@
         "vr"
       ],
       "url": "https://www.shadertoy.com/view/Msl3Rr",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "lstSRS",
@@ -1059,7 +1117,8 @@
         "gargantua"
       ],
       "url": "https://www.shadertoy.com/view/lstSRS",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "4tGfDW",
@@ -1079,7 +1138,8 @@
         "vorticity"
       ],
       "url": "https://www.shadertoy.com/view/4tGfDW",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "4dXGR4",
@@ -1096,7 +1156,8 @@
         "corona"
       ],
       "url": "https://www.shadertoy.com/view/4dXGR4",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "MsjSW3",
@@ -1113,7 +1174,8 @@
         "short"
       ],
       "url": "https://www.shadertoy.com/view/MsjSW3",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "4tjGRh",
@@ -1134,7 +1196,8 @@
         "asteroids"
       ],
       "url": "https://www.shadertoy.com/view/4tjGRh",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "llVXRd",
@@ -1151,7 +1214,8 @@
         "geodesic"
       ],
       "url": "https://www.shadertoy.com/view/llVXRd",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "WlVyRV",
@@ -1175,7 +1239,8 @@
         "stam"
       ],
       "url": "https://www.shadertoy.com/view/WlVyRV",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "NddSWs",
@@ -1189,7 +1254,8 @@
         "weird"
       ],
       "url": "https://www.shadertoy.com/view/NddSWs",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "WdVXWy",
@@ -1207,7 +1273,8 @@
         "cfd"
       ],
       "url": "https://www.shadertoy.com/view/WdVXWy",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "ldlXRS",
@@ -1223,7 +1290,8 @@
         "noise"
       ],
       "url": "https://www.shadertoy.com/view/ldlXRS",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "MlKSWm",
@@ -1240,7 +1308,8 @@
         "sparks"
       ],
       "url": "https://www.shadertoy.com/view/MlKSWm",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "XfyXRV",
@@ -1254,7 +1323,8 @@
         "refraction"
       ],
       "url": "https://www.shadertoy.com/view/XfyXRV",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "MddGzf",
@@ -1274,7 +1344,8 @@
         "arkanoid"
       ],
       "url": "https://www.shadertoy.com/view/MddGzf",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "Wt33Wf",
@@ -1292,7 +1363,8 @@
         "cineshader"
       ],
       "url": "https://www.shadertoy.com/view/Wt33Wf",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "llsGW7",
@@ -1311,7 +1383,8 @@
         "mystery"
       ],
       "url": "https://www.shadertoy.com/view/llsGW7",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "4ts3z2",
@@ -1332,7 +1405,8 @@
         "dust"
       ],
       "url": "https://www.shadertoy.com/view/4ts3z2",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "ldSSzV",
@@ -1350,7 +1424,8 @@
         "stone"
       ],
       "url": "https://www.shadertoy.com/view/ldSSzV",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "fljBWc",
@@ -1370,7 +1445,8 @@
         "paint"
       ],
       "url": "https://www.shadertoy.com/view/fljBWc",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "ldl3W8",
@@ -1386,7 +1462,8 @@
         "worley"
       ],
       "url": "https://www.shadertoy.com/view/ldl3W8",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "4dfXDn",
@@ -1407,7 +1484,8 @@
         "signed"
       ],
       "url": "https://www.shadertoy.com/view/4dfXDn",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "ttKGDt",
@@ -1423,7 +1501,8 @@
         "phantommode"
       ],
       "url": "https://www.shadertoy.com/view/ttKGDt",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "4sjSW1",
@@ -1442,7 +1521,8 @@
         "remnant"
       ],
       "url": "https://www.shadertoy.com/view/4sjSW1",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "Xsl3zX",
@@ -1460,7 +1540,8 @@
         "perception"
       ],
       "url": "https://www.shadertoy.com/view/Xsl3zX",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "MdGfzh",
@@ -1483,7 +1564,8 @@
         "himalayas"
       ],
       "url": "https://www.shadertoy.com/view/MdGfzh",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "4dSBDt",
@@ -1507,7 +1589,8 @@
         "henyey"
       ],
       "url": "https://www.shadertoy.com/view/4dSBDt",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "3sySRK",
@@ -1521,7 +1604,8 @@
         "cineshader"
       ],
       "url": "https://www.shadertoy.com/view/3sySRK",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "XtsSWs",
@@ -1538,7 +1622,8 @@
         "skyline"
       ],
       "url": "https://www.shadertoy.com/view/XtsSWs",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "lt3XDM",
@@ -1555,7 +1640,8 @@
         "implicitsurface"
       ],
       "url": "https://www.shadertoy.com/view/lt3XDM",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "tdjBR1",
@@ -1574,7 +1660,8 @@
         "smoke"
       ],
       "url": "https://www.shadertoy.com/view/tdjBR1",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "MlXSWX",
@@ -1591,7 +1678,8 @@
         "abstract"
       ],
       "url": "https://www.shadertoy.com/view/MlXSWX",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "l3cfW4",
@@ -1609,7 +1697,8 @@
         "512"
       ],
       "url": "https://www.shadertoy.com/view/l3cfW4",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "4slGz4",
@@ -1629,7 +1718,8 @@
         "demo"
       ],
       "url": "https://www.shadertoy.com/view/4slGz4",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "4dSfRc",
@@ -1647,7 +1737,8 @@
         "sh17c"
       ],
       "url": "https://www.shadertoy.com/view/4dSfRc",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "XsfGWN",
@@ -1664,7 +1755,8 @@
         "fluffy"
       ],
       "url": "https://www.shadertoy.com/view/XsfGWN",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "MdlGW7",
@@ -1683,7 +1775,8 @@
         "volumetric"
       ],
       "url": "https://www.shadertoy.com/view/MdlGW7",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "tdG3Rd",
@@ -1700,7 +1793,8 @@
         "cineshader"
       ],
       "url": "https://www.shadertoy.com/view/tdG3Rd",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "4dlyWX",
@@ -1719,7 +1813,8 @@
         "taa"
       ],
       "url": "https://www.shadertoy.com/view/4dlyWX",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "Xl2XRW",
@@ -1735,7 +1830,8 @@
         "advection"
       ],
       "url": "https://www.shadertoy.com/view/Xl2XRW",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "XsXSWS",
@@ -1751,7 +1847,8 @@
         "fire"
       ],
       "url": "https://www.shadertoy.com/view/XsXSWS",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.png"
     },
     {
       "id": "4sXBRn",
@@ -1769,7 +1866,8 @@
         "deepsea"
       ],
       "url": "https://www.shadertoy.com/view/4sXBRn",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "4sK3RD",
@@ -1784,7 +1882,8 @@
         "reactiondiffusion"
       ],
       "url": "https://www.shadertoy.com/view/4sK3RD",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "Xdl3D2",
@@ -1798,7 +1897,8 @@
         "starfield"
       ],
       "url": "https://www.shadertoy.com/view/Xdl3D2",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "tdjyzz",
@@ -1814,7 +1914,8 @@
         "leaf"
       ],
       "url": "https://www.shadertoy.com/view/tdjyzz",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "XdsGDB",
@@ -1832,7 +1933,8 @@
         "refraction"
       ],
       "url": "https://www.shadertoy.com/view/XdsGDB",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "Xtf3Rn",
@@ -1847,7 +1949,8 @@
         "effects"
       ],
       "url": "https://www.shadertoy.com/view/Xtf3Rn",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "wtfBDf",
@@ -1867,7 +1970,8 @@
         "skewed"
       ],
       "url": "https://www.shadertoy.com/view/wtfBDf",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "3csSWB",
@@ -1882,7 +1986,8 @@
         "golf"
       ],
       "url": "https://www.shadertoy.com/view/3csSWB",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "4sl3Dr",
@@ -1900,7 +2005,8 @@
         "rectangular"
       ],
       "url": "https://www.shadertoy.com/view/4sl3Dr",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "Xls3D2",
@@ -1918,7 +2024,8 @@
         "frozenwasteland"
       ],
       "url": "https://www.shadertoy.com/view/Xls3D2",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "XddSRX",
@@ -1935,7 +2042,8 @@
         "viscousfingering"
       ],
       "url": "https://www.shadertoy.com/view/XddSRX",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "XtyXzW",
@@ -1954,7 +2062,8 @@
         "twist"
       ],
       "url": "https://www.shadertoy.com/view/XtyXzW",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "WtfGDX",
@@ -1971,7 +2080,8 @@
         "contour"
       ],
       "url": "https://www.shadertoy.com/view/WtfGDX",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "4dl3zn",
@@ -1985,7 +2095,8 @@
         "2d"
       ],
       "url": "https://www.shadertoy.com/view/4dl3zn",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "XlB3zV",
@@ -2002,7 +2113,8 @@
         "animated"
       ],
       "url": "https://www.shadertoy.com/view/XlB3zV",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "MdKXzc",
@@ -2023,7 +2135,8 @@
         "filament"
       ],
       "url": "https://www.shadertoy.com/view/MdKXzc",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "4ttGDH",
@@ -2043,7 +2156,8 @@
         "hot"
       ],
       "url": "https://www.shadertoy.com/view/4ttGDH",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "ldScDh",
@@ -2061,7 +2175,8 @@
         "sdf"
       ],
       "url": "https://www.shadertoy.com/view/ldScDh",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "llySRh",
@@ -2090,7 +2205,8 @@
         "resolution"
       ],
       "url": "https://www.shadertoy.com/view/llySRh",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "4s23zz",
@@ -2106,7 +2222,8 @@
         "fbm"
       ],
       "url": "https://www.shadertoy.com/view/4s23zz",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "4s2SRt",
@@ -2121,7 +2238,8 @@
         "radar"
       ],
       "url": "https://www.shadertoy.com/view/4s2SRt",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "fsXXzX",
@@ -2141,7 +2259,8 @@
         "devon"
       ],
       "url": "https://www.shadertoy.com/view/fsXXzX",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     },
     {
       "id": "wtVyWK",
@@ -2155,7 +2274,8 @@
         "bunny"
       ],
       "url": "https://www.shadertoy.com/view/wtVyWK",
-      "shaderFile": "shader.json"
+      "shaderFile": "shader.json",
+      "thumbnail": "thumbnail.jpg"
     }
   ]
 }

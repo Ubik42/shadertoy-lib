@@ -1,4 +1,4 @@
-import type { BrowserContext, Page } from 'playwright-core';
+import type { Browser, Page } from 'playwright-core';
 
 export interface BrowserSession {
   page: Page;
@@ -27,8 +27,17 @@ async function launchCdpSession(cdpUrl: string): Promise<BrowserSession> {
       } catch {
         /* page may already be closed */
       }
+      await closeBrowserConnection(browser);
     },
   };
+}
+
+async function closeBrowserConnection(browser: Browser): Promise<void> {
+  try {
+    await browser.close();
+  } catch {
+    /* keep the external browser alive if the CDP close is refused */
+  }
 }
 
 export async function createSession(cdpUrl: string): Promise<BrowserSession> {

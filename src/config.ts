@@ -71,6 +71,16 @@ export interface Config {
   fetchComments: boolean;
   /** Let the user finish Cloudflare + signin manually in the opened browser window. */
   manualLogin: boolean;
+  /** Fetch `/media/shaders/<id>` preview images into each shader folder. */
+  fetchThumbnails: boolean;
+  /** Capture the Shadertoy canvas when no static thumbnail exists. */
+  thumbnailFallback: boolean;
+  /** Mirror Shadertoy-hosted texture/audio/video/volume inputs into `_media`. */
+  fetchMedia: boolean;
+  /** Directory below `outDir` for mirrored media files. */
+  mediaDir: string;
+  /** Skip single media files larger than this size. 0 disables the check. */
+  maxAssetBytes: number;
 }
 
 export function loadConfig(): Config {
@@ -101,6 +111,11 @@ export function loadConfig(): Config {
     // Opt in with FETCH_COMMENTS=true to revisit later.
     fetchComments: parseBoolEnv('FETCH_COMMENTS'),
     manualLogin: parseBoolEnv('MANUAL_LOGIN'),
+    fetchThumbnails: parseBoolEnv('FETCH_THUMBNAILS', true),
+    thumbnailFallback: parseBoolEnv('THUMBNAIL_FALLBACK_SCREENSHOT', true),
+    fetchMedia: parseBoolEnv('FETCH_MEDIA'),
+    mediaDir: process.env.MEDIA_DIR ?? '_media',
+    maxAssetBytes: parseIntEnv('MAX_ASSET_BYTES', 50 * 1024 * 1024),
   };
 }
 

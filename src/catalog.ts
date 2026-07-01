@@ -14,6 +14,7 @@ export interface CatalogEntry {
   tags: string[];
   url?: string;
   shaderFile?: string;
+  thumbnail?: string;
 }
 
 const INDEX_FILE = 'index.md';
@@ -108,6 +109,7 @@ export class Catalog {
           tags: meta.tags ?? [],
           url: meta.url,
           shaderFile: meta.shaderFile ?? 'shader.json',
+          thumbnail: meta.thumbnail,
         });
       } catch {
         /* folder without a valid meta.json — skip */

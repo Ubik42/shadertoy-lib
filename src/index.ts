@@ -11,7 +11,9 @@ import {
   politeDelay,
   BROWSE_PAGE_SIZE,
 } from './shadertoy.js';
+import { enrichShaderAssets } from './assets.js';
 import type { Page } from 'playwright-core';
+import type { Config } from './config.js';
 
 /** Fetch a single shader (+ comment count) and persist it. Returns true if saved. */
 async function scrapeOne(
@@ -19,8 +21,7 @@ async function scrapeOne(
   outDir: string,
   catalog: Catalog,
   id: string,
-  delayMs: number,
-  withComments: boolean,
+  cfg: Config,
 ): Promise<boolean> {
   if (catalog.has(id)) {
     console.log(`[skip] ${id} already indexed`);
@@ -30,10 +31,17 @@ async function scrapeOne(
     const shader = await fetchShader(page, id);
     if (!shader) return false;
 
-    const comments = withComments ? await fetchCommentCount(page, id) : null;
+    const comments = cfg.fetchComments ? await fetchCommentCount(page, id) : null;
     const entry = await saveShader(outDir, shader, comments);
-    await catalog.add(entry);
-    await politeDelay(delayMs);
+    const enriched = await enrichShaderAssets(page, outDir, entry, shader, {
+      thumbnails: cfg.fetchThumbnails,
+      thumbnailFallback: cfg.thumbnailFallback,
+      media: cfg.fetchMedia,
+      mediaDir: cfg.mediaDir,
+      maxBytes: cfg.maxAssetBytes,
+    });
+    await catalog.add(enriched);
+    await politeDelay(cfg.delayMs);
     return true;
   } catch (err) {
     // Never let one bad shader kill the whole crawl — log and move on.
@@ -63,7 +71,7 @@ async function main(): Promise<void> {
       // Explicit-ID mode: scrape exactly these, dedup via catalog.
       console.log(`[scrape] ${cfg.shaderIds.length} explicit shader id(s)`);
       for (const id of cfg.shaderIds) {
-        if (await scrapeOne(page, cfg.outDir, catalog, id, cfg.delayMs, cfg.fetchComments)) {
+        if (await scrapeOne(page, cfg.outDir, catalog, id, cfg)) {
           saved++;
         }
       }
@@ -81,6 +89,7 @@ async function main(): Promise<void> {
       );
 
       let browseFailures = 0;
+      let stoppedByBrowseFailure = false;
       while (saved < cfg.limit) {
         let ids: string[];
         try {
@@ -88,6 +97,7 @@ async function main(): Promise<void> {
         } catch (err) {
           if (++browseFailures > 3) {
             console.warn('[browse] repeated failures, stopping:', err);
+            stoppedByBrowseFailure = true;
             break;
           }
           console.warn(`[browse] page ${from} failed, retrying…`);
@@ -104,7 +114,7 @@ async function main(): Promise<void> {
         for (const id of ids) {
           if (saved >= cfg.limit) break;
           processedInPage++;
-          if (await scrapeOne(page, cfg.outDir, catalog, id, cfg.delayMs, cfg.fetchComments)) {
+          if (await scrapeOne(page, cfg.outDir, catalog, id, cfg)) {
             saved++;
           }
         }
@@ -121,6 +131,7 @@ async function main(): Promise<void> {
           updatedAt: '',
         });
       }
+      if (stoppedByBrowseFailure) process.exitCode = 2;
     }
   } finally {
     await session.close();
@@ -129,7 +140,7 @@ async function main(): Promise<void> {
   console.log(
     `[done] saved=${saved} this run | catalog total=${catalog.size} -> ${cfg.outDir}`,
   );
-  if (saved === 0 && cfg.shaderIds.length === 0) process.exitCode = 1;
+  if (saved === 0 && cfg.shaderIds.length === 0 && process.exitCode === undefined) process.exitCode = 1;
 }
 
 main().catch((err) => {

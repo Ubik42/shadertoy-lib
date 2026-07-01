@@ -18,6 +18,20 @@ npm install
 - **第一个路径修改成你自己系统中chrome浏览器真实路径（新版本chrome）**
 - **第二个路径修改成你的项目绝对路径**
 
+也可以用项目脚本启动：
+
+```powershell
+npm run chrome:launch
+```
+
+如果要复用主 Chrome 的登录态，先关闭正在运行的普通 Chrome，再用默认 profile 启动带 CDP 的 Chrome：
+
+```powershell
+.\scripts\launch-chrome.ps1 -UseDefaultProfile
+```
+
+注意：如果主 Chrome 已经在运行，再执行带 `--remote-debugging-port` 的命令，Chrome 可能只会打开一个普通新标签页，不一定会开启 9222 调试端口。
+
 ### 3.修改 .env 
 主要两个参数
 - 分类 支持 #popular,newest,love,hot
@@ -45,12 +59,15 @@ ENV_OVERRIDE=true
 
 - `shader.json`：接近 Shadertoy 原始导出格式，可直接给前端渲染器使用
 - `meta.json`：标准化后的标题、作者、标签、点赞、浏览量、pass 列表等信息
+- `thumbnail.jpg/png`：shader 缩略图，开启 `FETCH_THUMBNAILS=true` 时保存
 - `image.glsl` / `buffer_a.glsl` / `common.glsl` 等：拆分后的可读源码
 
 总目录会生成：
 
 - `index.md`：人工浏览用索引
 - `index.json`：前端页面/本地 gallery 使用的机器可读索引
+- `media-map.json`：真实媒体资源镜像映射，开启 `FETCH_MEDIA=true` 时生成
+- `_media/`：texture/video/music/volume 等 Shadertoy 托管资源的本地镜像
 
 ## 维护命令
 
@@ -58,10 +75,39 @@ ENV_OVERRIDE=true
 npm run typecheck
 npm run build
 npm run shader-json:backfill -- assets/sample-shaders
+npm run assets:backfill -- assets/sample-shaders
 npm run catalog:rebuild -- assets/sample-shaders
 ```
 
 `shader-json:backfill` 用于把旧版只含 `meta.json` + `.glsl` 的目录补齐成可渲染的 `shader.json`。
+
+`assets:backfill` 用于给已有数据补缩略图和真实媒体资源。常用测试方式：
+
+```powershell
+$env:OUT_DIR='assets/sample-shaders'
+$env:FETCH_MEDIA='true'
+$env:ASSET_BACKFILL_LIMIT='5'
+$env:MAX_ASSET_BYTES='2097152'
+npm run assets:backfill -- assets/sample-shaders
+```
+
+缩略图优先走 Shadertoy 静态地址 `/media/shaders/<id>.jpg`。如果静态图不存在，默认会打开 shader 页面并截取 `canvas#demogl`，由 `THUMBNAIL_FALLBACK_SCREENSHOT=true` 控制。
+
+## 长任务运行
+
+普通抓取：
+
+```shell
+npm run scrape
+```
+
+带监督重启的抓取：
+
+```shell
+npm run scrape:supervise
+```
+
+监督脚本会在抓取进程异常退出后等待一段时间再重新启动。断点续爬仍由 `.crawl-state.json` 和索引去重承担，所以重启后不会从头重复保存。可通过 `SUPERVISOR_MAX_RESTARTS` 和 `SUPERVISOR_RESTART_DELAY_MS` 控制重启次数和等待时间。
 
 ## 前端渲染建议
 
