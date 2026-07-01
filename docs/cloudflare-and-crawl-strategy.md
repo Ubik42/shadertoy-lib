@@ -1,0 +1,72 @@
+# Cloudflare 与长任务抓取策略
+
+## 当前结论
+
+这个爬虫没有破解 Cloudflare，也不会自动完成 Turnstile、人机验证、勾选或其他交互验证。它的稳定性来自另一条路径：使用已经通过验证的真实 Chrome 会话，并尽量减少网页端高噪音操作。
+
+截至目前，本地样例目录已经按 `love` 排序断点抓取到 120 个 shader：
+
+```json
+{
+  "love": {
+    "from": 120,
+    "saved": 120
+  }
+}
+```
+
+这 120 个 shader 本体抓取过程中没有留下 Cloudflare 阻塞记录。后续给这 120 个 shader 补缩略图时，也没有遇到验证阻塞，最终补齐了 120/120 个缩略图。
+
+## 为什么这条链路可能更稳
+
+相比手动逐个打开网页端 shader，当前爬虫链路更轻：
+
+- 只打开少量 `/results` 列表页获取 shader id。
+- 不逐个打开 1000 个 shader 详情页来解析源码。
+- shader 本体通过页面内 `fetch('/shadertoy')` 获取，天然携带真实 Chrome 的 cookie、Referer 和登录态。
+- 评论接口默认关闭，因为它更容易触发限制。
+- 抓取之间有 `DELAY_MS` 间隔。
+- 有断点和索引去重，重启后不会重复高频访问已保存内容。
+- 缩略图优先走 `/media/shaders/<id>.jpg` 这种静态资源；静态图缺失时才打开 shader 页面截 canvas。
+
+所以它不是在正面对抗 Cloudflare，而是尽量走一个低噪音、同源、真实会话的访问路径。这个路径有可能比人手在网页端连续浏览更不容易触发验证。
+
+## 遇到 Cloudflare 时怎么处理
+
+Cloudflare 验证分两类：
+
+- 普通等待页或 JS 检查：真实 Chrome 有时可以自然通过。
+- 明确的人机验证：爬虫不会自动处理，需要人工在 Chrome 中完成。
+
+当前程序的行为是：
+
+- 检测到 Cloudflare 或 403/429 验证阻塞时，不会无限卡住。
+- `MANUAL_LOGIN=true` 时，暂停等待人工在浏览器里完成验证，然后重试当前页面或当前 shader。
+- `MANUAL_LOGIN=false` 时，明确以非零状态退出，交给 `scrape:supervise` 后续重启。
+- shader JSON、缩略图和媒体资源请求都有超时，避免浏览器内请求无限挂起。
+- 单个页面或 shader 的人工恢复次数由 `CHALLENGE_MAX_RECOVERIES` 控制。
+
+## 抓取 Top 1000 的建议配置
+
+推荐为点赞前 1000 单独使用一个输出目录：
+
+```powershell
+$env:SHADERTOY_SORT='love'
+$env:SCRAPE_LIMIT='1000'
+$env:OUT_DIR='assets/love-top-1000'
+$env:FETCH_THUMBNAILS='true'
+$env:FETCH_MEDIA='true'
+$env:FETCH_COMMENTS='false'
+$env:MANUAL_LOGIN='true'
+$env:CHALLENGE_MAX_RECOVERIES='3'
+$env:MAX_ASSET_BYTES='52428800'
+npm run scrape:supervise
+```
+
+这会抓取 shader JSON、拆分 GLSL、缩略图，并尽量镜像 Shadertoy 托管的 texture、cubemap、video、music、volume 等媒体文件。
+
+## 风险边界
+
+这条链路不能保证永远不弹 Cloudflare。是否触发仍取决于 IP、频率、会话状态、cookie 年龄、Shadertoy/Cloudflare 当时策略等因素。
+
+更准确的目标是：降低触发概率；触发后不装死；处理后能续跑。

@@ -111,6 +111,8 @@ npm run scrape:supervise
 
 如果中途遇到 Cloudflare，爬虫不会自动破解验证。开启 `MANUAL_LOGIN=true` 时，它会把当前页面/shader 标记为验证阻塞，暂停等待你在浏览器里完成验证，然后重试当前操作。单个操作的人工恢复次数由 `CHALLENGE_MAX_RECOVERIES` 控制；关闭 `MANUAL_LOGIN` 时，验证阻塞会直接退出，让监督脚本稍后重启。
 
+更完整的判断和 Top 1000 抓取配置见 `docs/cloudflare-and-crawl-strategy.md`。
+
 ## 前端渲染建议
 
 优先使用 [`@reindernijhoff/shadertoy`](https://github.com/reindernijhoff/shadertoy-package) 渲染本爬虫输出的 `shader.json`。它直接读取 `renderpass`，支持 common/buffer/texture/cubemap，并提供 React 组件。
