@@ -1,0 +1,36 @@
+# Worms
+
+```yaml
+id: XsjXR1
+name: Worms
+author: iq
+source_url: https://www.shadertoy.com/view/XsjXR1
+local_folder: assets/love-top-1000/000209-XsjXR1-Worms
+render_sample: artifacts/render-samples/XsjXR1-Worms.png
+deep_status: reviewed_visual_and_code_restricted
+```
+
+## 视觉判断
+
+截图是大量红、橙、米白、绿色的软管状物体交织在一起。每根管子有轻微条纹和高光，整体像近距离观察一束不断摆动的程序化虫状管线。
+
+## 代码理解
+
+这是单 Image pass 的 SDF raymarch。`map` 把 xz 平面每 2 个单位重复成 cell，用 hash 为每个 cell 生成相位和速度。每个 cell 内放三根沿 y 方向延伸的 cylinder，它们的 xz 坐标随 y 和时间做 cos/sincos 摆动，半径还叠加高频 `sin(200*h.y)` 形成环纹。返回值同时带距离、颜色 seed 和纵向参数。
+
+`intersect` 做 sphere tracing，`render` 命中后计算 normal、ambient occlusion 和基于 seed 的余弦调色。管子颜色随法线、视线角和纵向条纹变化，另有一条沿管身移动的亮带，让画面像有脉冲沿着 worm 流动。相机固定在近距离俯视，AA 根据硬件性能开关，源码还包含 VR 入口。
+
+## 重写简介
+
+一个程序化 SDF 蠕虫/软管场景。shader 在重复 cell 中生成三根随时间扭动的细圆柱，用 hash 控制每格相位与配色，再用 raymarch、AO、法线高光和沿管身移动的亮带形成密集有机管线。
+
+## 可复用技巧
+
+- 对长条有机物，沿 y 方向的 cylinder 加 xz 随 y/time 摆动，比建复杂曲线更便宜。
+- 返回距离的同时返回 seed 和纵向坐标，可把几何命中信息直接用于颜色条纹。
+- 细管密集场景的读图性依赖 AO、法线朝向增亮和雾化衰减。
+
+## 局限
+
+- 源码明确标注 Inigo Quilez 保留版权，禁止托管/分发/商用/非商用项目使用，并明确不能用于训练 AI 模型。
+- 本文档仅作为本地个人理解和技术索引，不把该作品归入可训练语料。

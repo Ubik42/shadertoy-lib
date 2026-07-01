@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-027
-- 状态：324 / 663
+- 批次：top-liked representative batches 001-028
+- 状态：336 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -339,3 +339,15 @@
 | Julia - Quaternion 1 | `shaders/MsfGRr-Julia_-_Quaternion_1.md` |
 | [SH2014] Cellular | `shaders/Xs2GDd-_SH2014_Cellular.md` |
 | noise distributions | `shaders/4ssXRX-noise_distributions.md` |
+| Weird Truchet \| New Keyboard | `shaders/4ccfRn-Weird_Truchet_New_Keyboard.md` |
+| Sunset Drive Unlimited | `shaders/wtS3W3-Sunset_Drive_Unlimited.md` |
+| Morning Commute | `shaders/wdKBz1-Morning_Commute.md` |
+| 20210930_CLUB-CAVE-09 | `shaders/ss3SD8-20210930_CLUB-CAVE-09.md` |
+| Supah frosted glass | `shaders/7tyyDy-Supah_frosted_glass.md` |
+| Ball Of Fire | `shaders/lsf3RH-Ball_Of_Fire.md` |
+| Lightsaber Duel | `shaders/lsVXRh-Lightsaber_Duel.md` |
+| Columns and Lights | `shaders/lsf3zr-Columns_and_Lights.md` |
+| FixingPixelArt | `shaders/XsjSzR-FixingPixelArt.md` |
+| Worms | `shaders/XsjXR1-Worms.md` |
+| quadtree 3 | `shaders/lljSDy-quadtree_3.md` |
+| Sand Rain | `shaders/wdGSzw-Sand_Rain.md` |
