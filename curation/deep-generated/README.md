@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-029
-- 状态：348 / 663
+- 批次：top-liked representative batches 001-030
+- 状态：360 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -363,3 +363,15 @@
 | Sunrise on saturn | `shaders/DldXDX-Sunrise_on_saturn.md` |
 | physics engine | `shaders/MdXBD8-physics_engine.md` |
 | Emergence of life | `shaders/Wt2BR1-Emergence_of_life.md` |
+| Echeveria II | `shaders/WtGXWm-Echeveria_II.md` |
+| Hologram Boxes | `shaders/3tX3R4-Hologram_Boxes.md` |
+| Dual 3D Truchet Tiles | `shaders/4l2cD3-Dual_3D_Truchet_Tiles.md` |
+| Blueprint of the Architekt | `shaders/4tySDW-Blueprint_of_the_Architekt.md` |
+| Surfer Boy | `shaders/ldd3DX-Surfer_Boy.md` |
+| Weather | `shaders/4dsXWn-Weather.md` |
+| Biomine | `shaders/4lyGzR-Biomine.md` |
+| Branching Paths | `shaders/ts33DS-Branching_Paths.md` |
+| mandelbrot orbit trap periods | `shaders/Wl2Gz1-mandelbrot_orbit_trap_periods.md` |
+| Alien corridor | `shaders/4slyRs-Alien_corridor.md` |
+| Super Shader GUI 98 | `shaders/Xs2cR1-Super_Shader_GUI_98.md` |
+| 2D Cloth | `shaders/4dG3R1-2D_Cloth.md` |

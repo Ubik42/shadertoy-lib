@@ -1,0 +1,36 @@
+# Super Shader GUI 98
+
+```yaml
+id: Xs2cR1
+name: Super Shader GUI 98
+author: P_Malin
+source_url: https://www.shadertoy.com/view/Xs2cR1
+local_folder: assets/love-top-1000/000200-Xs2cR1-Super_Shader_GUI_98
+render_sample: artifacts/render-samples/Xs2cR1-Super_Shader_GUI_98.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是一套 Windows 98 风格的 shader 内 UI：青绿色桌面背景，上面有多个带蓝色标题栏的窗口、滑块、复选框、颜色选择器、图片窗口和滚动区域。它不是展示某个自然场景，而是在 Shadertoy 的 fragment shader 里搭了一个可交互 GUI 框架。
+
+## 代码理解
+
+Common 定义 UI 数据地址和控件 ID。Buffer A 是整个 UI 系统的核心，既负责状态存储，也负责绘制控件。它把 bool、float、color、window rect、active control、mouse state 等写进 iChannelUI 的特定像素地址，使用 `StoreVec4`/`LoadVec4` 做持久化。每一帧从 mouse 和上一帧 UI buffer 读状态，再根据控件交互更新数据。
+
+Buffer A 内部实现了大量 UI 基础设施：矩形和边框绘制、位图字体排版、窗口拖动/关闭/最小化/缩放、按钮、复选框、横纵滑块、滚动条、scroll panel、HSV 颜色选择器、窗口层合成和 shadow。Image pass 读 UI buffer，把背景色或背景图片作为底，再用 `UI_Compose` 合成窗口像素。如果像素属于图像窗口，则按窗口内坐标采样外部图片或纹理，并受亮度/颜色控件影响。
+
+## 重写简介
+
+一个在 Shadertoy 内实现的 Win98 风格 GUI 框架。它用 buffer 像素地址保存 UI 状态和窗口数据，在 shader 中处理鼠标、窗口拖拽、按钮、复选框、滑块、滚动区域与 HSV 色盘，最终由 Image pass 合成背景、图片窗口和控件界面。
+
+## 可复用技巧
+
+- Shadertoy buffer 可以当作小型状态数据库，用固定像素地址保存 UI 状态。
+- 交互控件要拆成数据层、事件处理、绘制层和最终合成层，否则复杂 UI 很快失控。
+- 窗口像素可用负 alpha 编码额外语义，如窗口 ID、窗口内坐标和 shadow 值。
+
+## 局限
+
+- 这是工程演示型 shader，代码量大且高度专用，复用前需要先抽出 UI 子系统。
+- 未见明确授权条款，先作为个人理解和技术索引资料保留。
