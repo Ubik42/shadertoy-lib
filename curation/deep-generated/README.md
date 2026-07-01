@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-019
-- 状态：228 / 663
+- 批次：top-liked representative batches 001-020
+- 状态：240 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -243,3 +243,15 @@
 | Texture - Better Filtering | `shaders/XsfGDn-Texture_-_Better_Filtering.md` |
 | Smiley Tutorial | `shaders/lsXcWn-Smiley_Tutorial.md` |
 | Spiraled Layers | `shaders/Ns3XWf-Spiraled_Layers.md` |
+| UI Test 5 | `shaders/Dsf3WH-UI_Test_5.md` |
+| Abstract Terrain Objects | `shaders/ttXGWH-Abstract_Terrain_Objects.md` |
+| Alien Core | `shaders/4tcXRr-Alien_Core.md` |
+| Global Wind Circulation | `shaders/MdGBWG-Global_Wind_Circulation.md` |
+| glow shader test 2 | `shaders/4dSfDK-glow_shader_test_2.md` |
+| Pegasus Galaxy | `shaders/lty3Rt-Pegasus_Galaxy.md` |
+| Dynamism | `shaders/MtKSWW-Dynamism.md` |
+| Tentacle Object | `shaders/3tXXRn-Tentacle_Object.md` |
+| Flux Core | `shaders/ltlSWf-Flux_Core.md` |
+| Grid of Cylinders | `shaders/4dSGW1-Grid_of_Cylinders.md` |
+| prism liquid | `shaders/WtSBzh-prism_liquid.md` |
+| Kerr Newman Black Hole | `shaders/wXdfzj-Kerr_Newman_Black_Hole.md` |
