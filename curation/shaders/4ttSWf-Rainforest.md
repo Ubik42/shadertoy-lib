@@ -7,7 +7,8 @@ author: iq
 source_url: https://www.shadertoy.com/view/4ttSWf
 local_folder: assets/love-top-1000/001336-4ttSWf-Rainforest
 render_sample: artifacts/render-samples/4ttSWf-Rainforest.png
-rights_notes: Source comment contains strict reuse and AI training restrictions; keep as reference-only unless permission is obtained.
+deep_dive: curation/deep-dives/4ttSWf-Rainforest.md
+rights_notes: Source comment contains strict reuse and AI training restrictions. Local AI-assisted reading and personal understanding notes are still in scope; exclude from model-training, public dataset, redistribution or commercial derivative pipelines unless permission is obtained.
 needs_deep_dive: true
 ```
 
@@ -49,7 +50,7 @@ The buffer feedback is part of the visual quality. Instead of relying only on on
 
 ## Generation Guidance
 
-This is a reference for AI-generated terrain shaders that need to look composed rather than purely mathematical. A new shader can borrow the architecture: buffer renders terrain and atmosphere, image pass handles final tone/vignette. Because of explicit source restrictions, do not treat this code as training data or copyable template.
+This is a reference for understanding how composed terrain shaders are built rather than a training sample. A new shader can borrow the high-level architecture: buffer renders terrain and atmosphere, image pass handles final tone/vignette. Because of explicit source restrictions, keep it out of model-training, public dataset, redistribution and commercial derivative workflows unless permission is obtained.
 
 ## Render Validation
 
