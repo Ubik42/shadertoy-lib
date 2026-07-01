@@ -2,7 +2,8 @@ import { spawn } from 'node:child_process';
 
 const maxRestarts = Number.parseInt(process.env.SUPERVISOR_MAX_RESTARTS ?? '20', 10);
 const restartDelayMs = Number.parseInt(process.env.SUPERVISOR_RESTART_DELAY_MS ?? '30000', 10);
-const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+const isWindows = process.platform === 'win32';
+const npmCmd = isWindows ? 'npm' : 'npm';
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -12,6 +13,7 @@ function runScrapeOnce(run: number): Promise<number | null> {
     const child = spawn(npmCmd, ['run', 'scrape'], {
       cwd: process.cwd(),
       env: process.env,
+      shell: isWindows,
       stdio: 'inherit',
     });
 
