@@ -1,0 +1,38 @@
+# [2TC 15] Mystery Mountains
+
+```yaml
+id: llsGW7
+name: "[2TC 15] Mystery Mountains"
+author: Dave_Hoskins
+source_url: https://www.shadertoy.com/view/llsGW7
+local_folder: assets/love-top-1000/000458-llsGW7-_2TC_15_Mystery_Mountains
+render_sample: artifacts/render-samples/llsGW7-_2TC_15_Mystery_Mountains.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是层层叠叠的山脉剪影，前景深蓝黑，中远景逐渐变成青蓝和浅灰，右侧强光把远山冲成雾白。画面没有细小材质，但空间层次很强，像中国山水/雾中高山的程序化版本。
+
+## 代码理解
+
+这是 259 字符挑战风格的极短 shader。核心宏 `F` 对同一张纹理做不同频率/幅度采样，循环里不断推进 `p += d`，把纹理高度层当作山体高度。`t = F F F F F F` 把 6 层频率叠起来，`if(t.x > p.y*.007+1.3) break` 相当于沿视线撞到高度场。
+
+颜色也被压缩在循环中：`c = 1. + d.x - t*i; c.z -= .1`，随着步进深度 `i` 变化得到远近层次和蓝色通道差异。
+
+## 重写简介
+
+一个极限压缩的程序化山脉 shader。它用多频纹理采样近似高度场，在单个循环中同时完成视线推进、山体命中和颜色层次，最终得到雾化的多层山脉剪影。
+
+## 可复用技巧
+
+- 多频纹理高度可以快速伪造连绵山脊。
+- 步进深度天然可转成雾化和远近明暗。
+- 极短 shader 适合学习“最小可行视觉结构”，不适合直接扩展维护。
+
+## 局限
+
+- 几乎没有可读命名，真正理解要把宏展开看。
+- 依赖纹理输入，不是纯数学山体。
+- 没有地表材质、相机控制或真实光照。
+

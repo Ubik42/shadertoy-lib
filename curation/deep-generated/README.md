@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-006
-- 状态：72 / 663
+- 批次：top-liked representative batches 001-007
+- 状态：84 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -87,3 +87,15 @@
 | Let's self reflect | `shaders/XfyXRV-Let_s_self_reflect.md` |
 | Bricks Game | `shaders/MddGzf-Bricks_Game.md` |
 | Cyber Fuji 2020 | `shaders/Wt33Wf-Cyber_Fuji_2020.md` |
+| [2TC 15] Mystery Mountains | `shaders/llsGW7-_2TC_15_Mystery_Mountains.md` |
+| Xyptonjtroz | `shaders/4ts3z2-Xyptonjtroz.md` |
+| Wet stone | `shaders/ldSSzV-Wet_stone.md` |
+| Liquid Toy | `shaders/fljBWc-Liquid_Toy.md` |
+| Voronoi - distances | `shaders/ldl3W8-Voronoi_-_distances.md` |
+| 2d signed distance functions | `shaders/4dfXDn-2d_signed_distance_functions.md` |
+| Phantom Star for CineShader | `shaders/ttKGDt-Phantom_Star_for_CineShader.md` |
+| Remnant X | `shaders/4sjSW1-Remnant_X.md` |
+| galaxy3 | `shaders/Xsl3zX-galaxy3.md` |
+| Himalayas | `shaders/MdGfzh-Himalayas.md` |
+| Enscape Cube | `shaders/4dSBDt-Enscape_Cube.md` |
+| CineShader Lava | `shaders/3sySRK-CineShader_Lava.md` |
