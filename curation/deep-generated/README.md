@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-020
-- 状态：240 / 663
+- 批次：top-liked representative batches 001-021
+- 状态：252 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -255,3 +255,15 @@
 | Grid of Cylinders | `shaders/4dSGW1-Grid_of_Cylinders.md` |
 | prism liquid | `shaders/WtSBzh-prism_liquid.md` |
 | Kerr Newman Black Hole | `shaders/wXdfzj-Kerr_Newman_Black_Hole.md` |
+| Simplicity | `shaders/lslGWr-Simplicity.md` |
+| ballpoint sketch | `shaders/ldtcWS-ballpoint_sketch.md` |
+| attic | `shaders/Mdl3Rr-attic.md` |
+| Wolfenstein 3D | `shaders/4sfGWX-Wolfenstein_3D.md` |
+| textured ellipsoids | `shaders/XsfXW8-textured_ellipsoids.md` |
+| Sunset [280] | `shaders/wXjSRt-Sunset_280_.md` |
+| Kirby Jump | `shaders/lt2fD3-Kirby_Jump.md` |
+| Precalculated Voronoi Heightmap | `shaders/ldtGWj-Precalculated_Voronoi_Heightmap.md` |
+| Accretion [312] | `shaders/WcKXDV-Accretion_312_.md` |
+| Path traced GI | `shaders/Wt3XRX-Path_traced_GI.md` |
+| Sea Creature | `shaders/csB3zy-Sea_Creature.md` |
+| Cosmic [256 Chars] | `shaders/msjXRK-Cosmic_256_Chars_.md` |
