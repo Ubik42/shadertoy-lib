@@ -1,0 +1,38 @@
+# Glitch transform
+
+```yaml
+id: XtyXzW
+name: Glitch transform
+author: tdhooper
+source_url: https://www.shadertoy.com/view/XtyXzW
+local_folder: assets/love-top-1000/000363-XtyXzW-Glitch_transform
+render_sample: artifacts/render-samples/XtyXzW-Glitch_transform.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是灰色背景中的低多边形白色立体体块，上方有黑白水平条和灰色矩形错位块。glitch 不是全屏随机噪声，而是贴着模型附近出现，像模型自身的空间/屏幕变换被打断。
+
+## 代码理解
+
+单 Image pass。几何部分用 generalized distance field 写了 `fDodecahedron` 和 `fIcosahedron`，`mainModel` 根据 `Progress` 在十二面体和二十面体之间形变，并沿 y 方向做渐进的 `ShapeBlend` 与 `SpinBlend`，所以模型会像分层翻转/扭转一样变形。
+
+glitch 部分不是简单后处理。`glitchSeed` 会对当前屏幕坐标重新调用 `raymarchPixel`，如果打到模型，就用模型材质亮度提高 glitch 概率。因此块状交换、冻结时间、静态噪声和条纹颜色更容易出现在模型区域，看起来像 glitch 附着在物体上。`glitchSwap` 做多尺度块交换，`glitchTime` 局部冻结时间，`glitchColor` 在小条带里放大/截断颜色。
+
+## 重写简介
+
+一个物体驱动的 glitch 变形 shader。它用 SDF 在十二面体和二十面体之间分层 morph，并把 glitch 概率绑定到模型命中结果，让块状位移、局部时间冻结和条纹高亮随模型一起运动。
+
+## 可复用技巧
+
+- glitch 不必全屏均匀应用，可以通过二次 raymarch 做对象遮罩。
+- 多面体 SDF 之间的纵向 blend 能产生“从一端开始变形”的过渡。
+- 位置交换、时间冻结和颜色条带是三种可以叠加的 glitch 维度。
+
+## 局限
+
+- glitch 仍发生在屏幕坐标层，物体遮罩只是提高概率，不是真几何破碎。
+- 模型是两个规则多面体之间的 morph，语义结构较简单。
+- 代码长且后处理和几何耦合，复用时应拆成 SDF morph 与 glitch mask 两部分。
+

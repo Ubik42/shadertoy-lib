@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-009
-- 状态：108 / 663
+- 批次：top-liked representative batches 001-010
+- 状态：120 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -123,3 +123,15 @@
 | Digital Brain | `shaders/4sl3Dr-Digital_Brain.md` |
 | Frozen wasteland | `shaders/Xls3D2-Frozen_wasteland.md` |
 | Suture Fluid | `shaders/XddSRX-Suture_Fluid.md` |
+| Glitch transform | `shaders/XtyXzW-Glitch_transform.md` |
+| Triangle Grid Contouring | `shaders/WtfGDX-Triangle_Grid_Contouring.md` |
+| Bubbles | `shaders/4dl3zn-Bubbles.md` |
+| Magnetismic | `shaders/XlB3zV-Magnetismic.md` |
+| Supernova remnant | `shaders/MdKXzc-Supernova_remnant.md` |
+| Abstract Glassy Field | `shaders/4ttGDH-Abstract_Glassy_Field.md` |
+| Greek Temple | `shaders/ldScDh-Greek_Temple.md` |
+| iResolution, iMouse, iDate, etc | `shaders/llySRh-iResolution_iMouse_iDate_etc.md` |
+| Warping - procedural 1 | `shaders/4s23zz-Warping_-_procedural_1.md` |
+| Oblivion radar | `shaders/4s2SRt-Oblivion_radar.md` |
+| English Lane | `shaders/fsXXzX-English_Lane.md` |
+| Neural Stanford Bunny (5 kb) | `shaders/wtVyWK-Neural_Stanford_Bunny_5_kb_.md` |
