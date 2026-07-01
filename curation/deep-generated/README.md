@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-017
-- 状态：204 / 663
+- 批次：top-liked representative batches 001-018
+- 状态：216 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -219,3 +219,15 @@
 | Viscous Fingering | `shaders/Xst3Dj-Viscous_Fingering.md` |
 | Undulating Urchin | `shaders/332XWd-Undulating_Urchin.md` |
 | Hexagonal Maze Flow | `shaders/llSyDh-Hexagonal_Maze_Flow.md` |
+| Apollonian | `shaders/4ds3zn-Apollonian.md` |
+| Noise blur | `shaders/4dlGDN-Noise_blur.md` |
+| Corridor Travel | `shaders/3sXyRN-Corridor_Travel.md` |
+| Tokyo | `shaders/Xtf3zn-Tokyo.md` |
+| Bumped Sinusoidal Warp | `shaders/4l2XWK-Bumped_Sinusoidal_Warp.md` |
+| Hash Functions for GPU Rendering | `shaders/XlGcRh-Hash_Functions_for_GPU_Rendering.md` |
+| Bokeh disc | `shaders/4d2Xzw-Bokeh_disc.md` |
+| [SH16B] WIP: Warp Tunnel | `shaders/XtdGR7-_SH16B_WIP_Warp_Tunnel.md` |
+| Shader Rally | `shaders/XdcGWS-Shader_Rally.md` |
+| Tissue | `shaders/XdBSzd-Tissue.md` |
+| Multistep Fluid Simulation | `shaders/MdSczK-Multistep_Fluid_Simulation.md` |
+| NEON LOVE | `shaders/WdK3Dz-NEON_LOVE.md` |
