@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-031
-- 状态：372 / 663
+- 批次：top-liked representative batches 001-032
+- 状态：384 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -387,3 +387,15 @@
 | Insect | `shaders/Mss3zM-Insect.md` |
 | [NV15] Impact | `shaders/ltj3zR-_NV15_Impact.md` |
 | Shaderdough fairy | `shaders/4lGyW1-Shaderdough_fairy.md` |
+| Stars and galaxy | `shaders/stBcW1-Stars_and_galaxy.md` |
+| E1M1 - Hangar | `shaders/lsSXzD-E1M1_-_Hangar.md` |
+| Marble Marcher: SE | `shaders/3lKyDR-Marble_Marcher_SE.md` |
+| Reprojection II | `shaders/Msf3z4-Reprojection_II.md` |
+| Sculpture III | `shaders/XtjSDK-Sculpture_III.md` |
+| Twisted Columns | `shaders/Xl2GRc-Twisted_Columns.md` |
+| [TWITCH] Mandelbox Sweeper | `shaders/3lyXDm-_TWITCH_Mandelbox_Sweeper.md` |
+| Bokeh blur | `shaders/ldf3RN-Bokeh_blur.md` |
+| Crowdy waves 2 | `shaders/3ty3Dy-Crowdy_waves_2.md` |
+| Da Rasterizer | `shaders/MsjSzz-Da_Rasterizer.md` |
+| single pass CFD | `shaders/MdKXRy-single_pass_CFD.md` |
+| 301's Fire Shader - Remix 3 | `shaders/4ttGWM-301_s_Fire_Shader_-_Remix_3.md` |
