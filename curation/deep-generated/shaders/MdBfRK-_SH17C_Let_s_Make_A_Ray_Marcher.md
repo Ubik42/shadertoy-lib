@@ -7,39 +7,31 @@ author: TekF
 source_url: https://www.shadertoy.com/view/MdBfRK
 local_folder: assets/love-top-1000/000148-MdBfRK-_SH17C_Let_s_Make_A_Ray_Marcher
 thumbnail: assets/love-top-1000/000148-MdBfRK-_SH17C_Let_s_Make_A_Ray_Marcher/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/MdBfRK-_SH17C_Let_s_Make_A_Ray_Marcher.png
+deep_status: reviewed_visual_and_code_tutorial
 draft_source: curation/generated/shaders/MdBfRK-_SH17C_Let_s_Make_A_Ray_Marcher.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：[SH17C] Let's Make A Ray Marcher 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例；ui-text-game: 文字 / UI / 游戏。
+本地截图显示一个交互式教程界面：灰色文本面板说明如何从默认 Shadertoy shader 写出 3D ray marcher，右上角是用户 shader 的预览窗口，当前为蓝紫粉渐变。左下有能力 badge，右下有翻页按钮。绿色/黄色文字提示新增代码和改动代码，整体像把教程文档、代码练习和预览框都放进 Shadertoy canvas。
 
-原始标签包括：raymarching, tutorial, text。
-
-原始描述线索：A guide to writing a ray marcher. Aimed at people who have done a little programming, and want to learn how to draw 3D scenes in Shadertoy. You interact with the tutorial by writing code in ShaderToy's editor.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述说明它面向有少量编程经验、想学习在 Shadertoy 里画 3D 场景的人；用户需要在 Shadertoy editor 中跟着教程改 Image 代码。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
+这是 buffer + image 的教程容器。Image pass 中用户可编辑的 `_mainImage()` 初始只输出渐变；真正教程 UI、文字、按钮、示意图和状态记录在 Buffer A 中。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；texture-sampling: texture / media sampling。
+关键路径：
 
-- GLSL 行数：765
-- GLSL 字节数：40110
-- 主要函数名：`Button`, `Circle`, `Hash`, `Line`, `PrintCharacterInternal`, `RayLaunchDiagram`, `Rotate`, `Scene`, `ShadowMarch`, `Sphere`, `SphereMarchDiagram`, `Superellipsoid`, `WallOfText`, `_mainImage`, `mainImage`
+- `image.glsl` 只有一个 `_mainImage()` 和不可改 wrapper。wrapper 从 `iChannel3` 读取教程 frame，把用户 shader 输出嵌入教程预览框，再混合 Buffer A 输出的 UI 覆盖层。
+- Buffer A 顶部用注释保存最终 ray marcher 示例，包括 `Sphere()`、`Scene()`、`Rotate()`、ray marching loop、normal 差分和 lighting。
+- `text[]`、`lines[]`、`pages[]` 把整篇英文教程压成 `uint` 数组，`WallOfText()` 用字体纹理绘制页面文字。
+- `Button()` 负责上一页、下一页、缩放按钮，并把点击状态写回 buffer 的前几个像素。
+- `SphereMarchDiagram()` 和 `RayLaunchDiagram()` 用 2D 图形绘制 sphere tracing 过程和 ray launch 示意图。
+- Buffer A 末尾把 frame、mouse、page、button timing 写入 buffer，下一帧继续读取，实现纯 shader UI 状态。
 
-- bufferReads: 6
-- textureSamples: 2
-- loops: 4
-- noiseMentions: 3
-- raymarchMentions: 0
-- sdfMentions: 5
-- lightingMentions: 10
-- derivativeMentions: 2
+这个样本的价值是“教学 shader 的包装方式”：它不仅展示 raymarching，还把教程文案、演示图、练习窗口和 UI 状态都内嵌进 Shadertoy。
 
 Pass 结构如下：
 
@@ -50,26 +42,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-[SH17C] Let's Make A Ray Marcher 是一个文字、UI 或交互游戏类 shader。代码结构属于 self-feedback buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+交互式 raymarching 教程 shader。它用 Buffer A 绘制教程文字、按钮、示意图和预览框状态，Image pass 保留用户可编辑的 `_mainImage()`，让学习者逐步实现 SDF、sphere tracing、法线和光照，是 shader 教学界面设计的优秀参考。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 把教程 UI 做成 buffer overlay，Image pass 只保留可编辑练习代码，可以降低学习者认知负担。
+- 用 `uint` 数组编码文本页和行索引，适合在 shader 内嵌长文档。
+- 示例代码、最终答案和扩展建议可以放在注释中，运行时只绘制必要引导。
+- 纯 shader 按钮状态可以存到 buffer 前几个像素，下一帧读取处理 click timing。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000148-MdBfRK-_SH17C_Let_s_Make_A_Ray_Marcher/thumbnail.jpg
+- 真实交互依赖 Shadertoy editor 和鼠标点击，本地 viewer 只能预览教程默认页面。
+- 文本和页面数据高度压缩，不适合手工维护。
+- 字体依赖外部纹理，迁移时需要一起带上字体 atlas。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 把它作为“shader 教程/交互文档”专题样本，不只归到 raymarching。
+- 记录 Buffer UI overlay 的通用框架，未来可用于本地知识库内嵌教学卡。
+- 对照最终示例代码，整理最小 ray marcher 教学路线。
 
 ## 结构化初稿来源
 

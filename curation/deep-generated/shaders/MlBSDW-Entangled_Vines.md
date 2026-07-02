@@ -7,68 +7,60 @@ author: Shane
 source_url: https://www.shadertoy.com/view/MlBSDW
 local_folder: assets/love-top-1000/000148-MlBSDW-Entangled_Vines
 thumbnail: assets/love-top-1000/000148-MlBSDW-Entangled_Vines/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/MlBSDW-Entangled_Vines.png
+deep_status: reviewed_visual_and_code_texture_input_cc_by_nc_sa_component
 draft_source: curation/generated/shaders/MlBSDW-Entangled_Vines.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Entangled Vines 主要归入 cloud-sky-atmosphere: 云 / 天空 / 大气；abstract-pattern: 抽象图案 / 程序纹理；fire-energy: 火焰 / 能量 / 发光体。
+本地截图是昏暗暖色调的藤蔓/洞穴穿行场景：粗大的有机管线从近景两侧穿过，中景有交错的暗红棕色枝条，表面有高频凹凸纹理和橙色高光，远处有薄雾。它不像植物叶片，而更像被重复晶格扭曲后的有机管网。
 
-原始标签包括：raymarching, bisection, lattice, log, vine。
-
-原始描述线索：Flying through an entangled vine structure at dusk.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述是 Flying through an entangled vine structure at dusk。源码注释说明它本质上是 mutated lattice traversal，并使用 Nimitz 的 log-bisection 方法来提升慢机器上的性能。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是 single image pass，输入 1 张纹理。核心由三部分构成：重复扭曲管线的 SDF、log-bisection tracing、纹理 bump + 雾化后处理。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；texture-sampling: texture / media sampling。
+关键路径：
 
-- GLSL 行数：489
-- GLSL 字节数：19703
-- 主要函数名：`calculateAO`, `doBumpMap`, `firePalette`, `getGrey`, `getMist`, `getNormal`, `hash31`, `hash33`, `logBisectTrace`, `mainImage`, `map`, `rot`, `sminP`, `softShadow`, `tex3D`, `trig3`, `trigNoise3D`
+- `map(vec3 p)` 生成藤蔓结构：分别在 `xy`、`yz`、`xz` 平面用 `mod()` 构造重复圆柱，再用 sin/cos perturb 扭曲位置，用 `sminP()` 平滑合并三组管线，并用 `p.x*p.y*p.z` 加一点整体 bump。
+- `logBisectTrace()` 来自 Nimitz 思路：先用带 log 的步进靠近零点，如果跨过符号再用二分法收敛。它适合这种薄管线/交错结构，能减少普通 sphere tracing 的低效小步。
+- `tex3D()` 对输入纹理做 tri-planar 采样；`doBumpMap()` 用 12 次纹理采样估计灰度梯度，给无 UV 管线增加细节法线。
+- `softShadow()`、`calculateAO()`、`getNormal()` 提供局部阴影、AO 和四点法线估计。
+- `trigNoise3D()` / `getMist()` 用三角噪声在视线方向采样 4 层假薄雾。
+- `firePalette()` 把灰度映射到黑体/火焰式暖色，最终和 fog/mist 混合出 dusk 气氛。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 5
-- noiseMentions: 7
-- raymarchMentions: 0
-- sdfMentions: 11
-- lightingMentions: 13
-- derivativeMentions: 0
+这个样本适合学习“重复 SDF 管线 + 特殊 tracing + tri-planar 纹理 bump”的组合。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-|  | image | `image.glsl` | 0:texture /media/a/cd4c518bc6ef165c39d4405b347b51ba40f8d7a065ab0e8d2e4f422cbc1e8a43.jpg | - |
+| Image | image | `image.glsl` | 0:texture /media/a/cd4c518bc6ef165c39d4405b347b51ba40f8d7a065ab0e8d2e4f422cbc1e8a43.jpg | 0:4dfGRr |
 
 ## 重写简介
 
-Entangled Vines 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、volumetric rendering、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Log-bisection 藤蔓穿行 shader。它用三组重复圆柱 SDF 和 smooth min 生成交错藤蔓，再用 Nimitz 风格 log-bisection tracing 寻找命中点，结合 tri-planar 纹理 bump、软阴影、AO、暖色调色和假薄雾渲染出昏暗有机隧道。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 对交错细管结构，普通 sphere tracing 容易慢；log-bisection 可以作为薄结构命中优化参考。
+- 三个正交平面的重复圆柱相互 smooth min，可以快速搭出藤蔓、血管、管网或晶格隧道。
+- 无 UV 的 SDF 管线可用 tri-planar 纹理 + 灰度梯度 bump 获得强表面细节。
+- 少量视线方向噪声采样就能做出可接受的 mist overlay，不必完整体积积分。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000148-MlBSDW-Entangled_Vines/thumbnail.jpg
+- 源码中 log-bisection tracing 段落标注为 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 来源组件，复用时要按限制处理。
+- 依赖外部纹理，移植时需要替换材质输入。
+- 画面质量依赖暖色后处理和纹理 bump；只抽出 `map()` 会显得单薄。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 把 `logBisectTrace()` 与普通 raymarch 做性能/稳定性对比。
+- 抽出“重复圆柱藤蔓 SDF”最小版，去掉纹理后看几何本体是否仍成立。
+- 将它和其他 Shane lattice/truchet 样本关联成程序管网专题。
 
 ## 结构化初稿来源
 

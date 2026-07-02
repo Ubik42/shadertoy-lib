@@ -7,39 +7,30 @@ author: morimea
 source_url: https://www.shadertoy.com/view/3dlSzs
 local_folder: assets/love-top-1000/000149-3dlSzs-GLSL_Auto_Tetris
 thumbnail: assets/love-top-1000/000149-3dlSzs-GLSL_Auto_Tetris/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/3dlSzs-GLSL_Auto_Tetris.png
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_keyboard_slow_preview
 draft_source: curation/generated/shaders/3dlSzs-GLSL_Auto_Tetris.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：GLSL Auto Tetris 主要归入 ui-text-game: 文字 / UI / 游戏。
+本地截图在 7 秒 settle 时曾是黑屏；单独延长到 22 秒后正常显示。画面是浅蓝底的 Auto Tetris 群体实验：中央是当前主棋盘，左右密集排列几十个小棋盘，每个棋盘顶部有红色编号，棋盘内有黑色方块状态。顶部黄色数字显示运行数量/状态，底部 UI badge 显示它依赖 buffer feedback、keyboard 和 common pass。
 
-原始标签包括：2d, game, tetris, ai。
-
-原始描述线索：[b]AI/BOTS DISABLED[/b] to enable edit Common no_AI. boards playable [b]Control:[/b] player arrows [b]left/right/top/down[/b] click [b]red square[/b] for reset click on visible board to display it scroll up/down(white scroll on sides or click on table)
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述说明 AI/BOTS 默认 disabled，需要在 Common 里删除 `no_AI` 才能启用；棋盘可玩，方向键控制，点击红色方块重置，点击小棋盘切换主显示，边缘滚动查看。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 high。
+这是一个把 Tetris 逻辑和 UI 都写进 GLSL 的多 buffer 工程，结构为 Common + Buffer A + Buffer B + Image。
 
-主要技术归类为：sdf-distance-field: SDF / distance field；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+关键路径：
 
-- GLSL 行数：1527
-- GLSL 字节数：41453
-- 主要函数名：`AI_pos_gen`, `PrintInt`, `after_ac`, `apply_move`, `bits2Int`, `block`, `block_byid`, `block_z`, `board_box`, `board_box_vz`, `check_block_at`, `data_action`, `debug_draw`, `decodeval16`, `delete_block_at`, `delete_line_at`, `draw_block_at`, `encodeval16`, `gai`, `gaio`, `get_map_global`, `global_st`, `index_idx`, `init_global_st`, `init_globals`, `init_tablepx`, `isend`, `key_control`, `key_press`, `key_state`, `lgs`, `lgs2`, `lines`, `lll`, `load_mapbits`, `loadat`, `loadlogic`, `loadval`, `loadval2`, `ltoe_action`, `mainImage`, `main_c`, `map_id`, `maptmp`, `maptmpAA`, `player_AI_logic`, `postmove`, `precision`
+- `common.glsl` 定义棋盘大小 `msize=10x22`、动作编码、AI 数量、速度、方块形状数组、bit packing 和数字字体。
+- 2022 版默认启用 `use_uint_map`，用 7 个 `uint` 保存 220 bit 棋盘，而不是老版本 int array。
+- Buffer A 是核心游戏状态更新：`load_mapbits()` 解包棋盘，`block_byid()` 装载当前方块，`check_block_at()` 判断碰撞，`delete_line_at()` 清行，`player_AI_logic()` / `data_action()` 执行玩家或 AI 动作。
+- Buffer B 是 UI 和输入控制层：从 keyboard texture 读取方向键，生成 `left_l/right_l/down_l/rotate_l`，同时处理鼠标滚动、选中棋盘和 reset。
+- Image pass 读取两个 buffer，把中央大棋盘和左右小棋盘画出来；`board_box()`、`lines()`、`PrintInt()` 负责棋盘格、方块和编号。
 
-- bufferReads: 7
-- textureSamples: 1
-- loops: 27
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 9
-- lightingMentions: 0
-- derivativeMentions: 0
+这个 shader 的价值不在视觉特效，而在“把大量小状态机并行塞进 framebuffer”的工程方法。它适合归入 interaction-game-ui、multi-pass-feedback 和 shader-as-compute 参考。
 
 Pass 结构如下：
 
@@ -52,27 +43,27 @@ Pass 结构如下：
 
 ## 重写简介
 
-GLSL Auto Tetris 是一个文字、UI 或交互游戏类 shader。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、temporal feedback / accumulation、postprocess / screen filter、texture / media sampling。它还会采样 keyboard 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+GPU framebuffer Tetris 状态机 shader。它把每个 Tetris 棋盘压成 bit-packed buffer 数据，用 Buffer A 更新游戏逻辑、Buffer B 处理键盘/鼠标输入，Image pass 同时显示主棋盘和大量小棋盘，是学习多 pass feedback、键盘输入和 shader 状态编码的工程样本。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 小型离散状态可用 bit packing 写进 `uint` 或 RGBA 像素，减少 framebuffer 占用。
+- 把逻辑动作和执行动作分层编码，能避免不同 pass 同时读写同一部分状态时互相污染。
+- 复杂交互 shader 要给初始化留足帧数；本地截图需要约 20 秒才稳定显示。
+- 游戏 UI 可以完全由 SDF box、bitmap font 和 buffer 状态绘制，不依赖 DOM。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000149-3dlSzs-GLSL_Auto_Tetris/thumbnail.jpg
-- large shader; manual follow-up recommended
+- 源码声明 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，复用到项目时要按限制处理。
+- 默认 `#define no_AI`，完整 AI/BOTS 运行需要改 Common 宏并承受更长编译时间。
+- 依赖 keyboard 和 mouse，自动截图只能验证默认运行状态，不能代表真实可玩性。
+- 首次预览初始化较慢，短 settle 会误判为黑屏。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 做一个专门的多 buffer 状态机知识条目，记录它的 220 bit 棋盘压缩方式。
+- 给 render:samples 支持 per-shader settle 时间，避免这类慢初始化样本被误判。
+- 如果后续要做游戏类 shader 改写，优先抽出 Buffer A/B 的状态分层方式。
 
 ## 结构化初稿来源
 

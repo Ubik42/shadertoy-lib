@@ -1,76 +1,20 @@
 {
-  "generatedAt": "2026-07-02T11:27:25.245Z",
+  "generatedAt": "2026-07-02T11:33:56.896Z",
   "dataDir": "D:\\cs\\ubik_playground\\shadertoy-lib\\assets\\love-top-1000",
   "samples": [
     {
-      "id": "4lSBzm",
-      "folder": "000149-4lSBzm-Weaved_3D_Truchet",
-      "name": "Weaved 3D Truchet",
+      "id": "3dlSzs",
+      "folder": "000149-3dlSzs-GLSL_Auto_Tetris",
+      "name": "GLSL Auto Tetris",
       "reason": "requested",
-      "file": "4lSBzm-Weaved_3D_Truchet.png",
+      "file": "3dlSzs-GLSL_Auto_Tetris.png",
       "canvas": {
         "canvas": true,
         "width": 804,
         "height": 452
       },
-      "screenshotBytes": 769300,
-      "url": "http://127.0.0.1:5180/preview/?id=4lSBzm"
-    },
-    {
-      "id": "MssXDn",
-      "folder": "000149-MssXDn-Camera_Obsession_1",
-      "name": "Camera Obsession #1",
-      "reason": "requested",
-      "file": "MssXDn-Camera_Obsession_1.png",
-      "canvas": {
-        "canvas": true,
-        "width": 804,
-        "height": 452
-      },
-      "screenshotBytes": 192718,
-      "url": "http://127.0.0.1:5180/preview/?id=MssXDn"
-    },
-    {
-      "id": "4lfcDr",
-      "folder": "000149-4lfcDr-Path_tracing_cornellbox_with_MIS",
-      "name": "Path tracing cornellbox with MIS",
-      "reason": "requested",
-      "file": "4lfcDr-Path_tracing_cornellbox_with_MIS.png",
-      "canvas": {
-        "canvas": true,
-        "width": 804,
-        "height": 452
-      },
-      "screenshotBytes": 297435,
-      "url": "http://127.0.0.1:5180/preview/?id=4lfcDr"
-    },
-    {
-      "id": "fldXWS",
-      "folder": "000149-fldXWS-Cubic_Dispersal",
-      "name": "Cubic Dispersal",
-      "reason": "requested",
-      "file": "fldXWS-Cubic_Dispersal.png",
-      "canvas": {
-        "canvas": true,
-        "width": 804,
-        "height": 452
-      },
-      "screenshotBytes": 438007,
-      "url": "http://127.0.0.1:5180/preview/?id=fldXWS"
-    },
-    {
-      "id": "W3VXWc",
-      "folder": "000149-W3VXWc-Random_Subdivision_Traversal",
-      "name": "Random Subdivision Traversal",
-      "reason": "requested",
-      "file": "W3VXWc-Random_Subdivision_Traversal.png",
-      "canvas": {
-        "canvas": true,
-        "width": 804,
-        "height": 452
-      },
-      "screenshotBytes": 410649,
-      "url": "http://127.0.0.1:5180/preview/?id=W3VXWc"
+      "screenshotBytes": 487925,
+      "url": "http://127.0.0.1:5180/preview/?id=3dlSzs"
     }
   ]
 }

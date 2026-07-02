@@ -7,39 +7,31 @@ author: NuSan
 source_url: https://www.shadertoy.com/view/7lcczj
 local_folder: assets/love-top-1000/000148-7lcczj-_4k_Fantasy_Escape
 thumbnail: assets/love-top-1000/000148-7lcczj-_4k_Fantasy_Escape/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/7lcczj-_4k_Fantasy_Escape.png
+deep_status: reviewed_visual_and_code_musicstream_limited
 draft_source: curation/generated/shaders/7lcczj-_4k_Fantasy_Escape.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：[4k] Fantasy Escape 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例。
+本地截图处于 intro 阶段：黑底上显示 PICO-8 风格像素字，内容包括 `PICO-8 FANTASY CONSOLE`、作者 `BY NUSAN - JEENIO`、`TYPE RUN TO RUN` 和命令提示符 `> RUN`。这个 shader 是时间轴型 4k intro，截图只覆盖前几秒文本阶段；后续代码会切到 palette 限制解除、SDF 几何、glitch、outro 等段落。
 
-原始标签包括：intro, 4k, evoke。
-
-原始描述线索："Fantasy Escape" by nusan and jeenio, PC 4k intro made for Evoke 2022 (3rd place)
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述说明它是 nusan 和 jeenio 的 PC 4k intro，Evoke 2022 第三名。输入里有 SoundCloud musicstream，但源码实际用 `iTime` 作为 `musictime`，注释说 `iChannelTime[0]` 同步不稳定。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是 single image pass 的 demoscene 时间轴 shader，外部 `musicstream` 主要用于原始 Shadertoy/音乐同步环境，本地缺少 SoundCloud 可解码音频时只能使用 synthetic fallback。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；audio-reactive: audio / sound reactive。
+关键路径：
 
-- GLSL 行数：307
-- GLSL 字节数：8324
-- 主要函数名：`String6`, `box`, `cam`, `mainImage`, `map`, `prompt`, `rnd1`, `rot`
+- `Letters[]` 和 `String6()` 用整数 bit mask 编码 3x5 像素字体，最多一次打印 6 个字符。
+- `Pal[16]` 是 Pico-8 调色板，intro、outro 和 palette quantization 都围绕它组织。
+- `time/beat/beatid/mesureid` 把整段 intro 拆成音乐小节和节拍状态，控制文本、wave、glitch、几何转场。
+- `map()` 是压缩的 SDF 几何：前段是 start box，后段用 KIFS 风格的 `abs(p)-...` 迭代盒子和少量圆环。
+- `cam()` 用时间和小节随机数旋转相机。
+- `mainImage()` 先构造低分辨率 `fuv` 像素空间，再进行 raymarch、背景、palette quantization、intro/outro 字幕和 letterbox。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 6
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 4
-- lightingMentions: 0
-- derivativeMentions: 0
+这个样本更适合归为 4k intro / timeline composition：它不是单一静态效果，而是把文本模式、Pico-8 调色、SDF 几何和音乐节拍组织成完整演出。
 
 Pass 结构如下：
 
@@ -49,25 +41,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-[4k] Fantasy Escape 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、audio / sound reactive。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Pico-8 风格 4k intro 时间轴 shader。它用整数编码像素字体和 16 色调色板做 intro/outro，用节拍变量驱动 glitch、wave、palette 量化和 KIFS/SDF 盒子场景，是学习 demoscene 时间轴编排与极简代码压缩的参考。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 字体可压成整数 bit mask，适合小体积 shader 或 intro 风格 UI。
+- 先在低分辨率 `fuv` 空间构图，再按需要切回连续 `uv`，可以快速获得复古像素控制感。
+- 用 `beatid` / `mesureid` 分段比到处写裸 `iTime` 更容易维护演出时间轴。
+- Palette quantization 可以把任意连续颜色压回固定调色板，形成统一风格。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000148-7lcczj-_4k_Fantasy_Escape/thumbnail.jpg
-- preview support limited by musicstream input
+- SoundCloud musicstream 没有本地音频镜像，当前预览只能用时间推进和 synthetic fallback，不能验证原曲同步。
+- 截图只覆盖 intro 文本阶段，未抽取中后段几何和 outro 画面。
+- 4k intro 代码为压缩/竞赛导向，可读性不适合直接作为普通工程模板。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 增加按固定 time offset 截图能力，抽取 10s、40s、70s 等关键段落。
+- 如果能镜像音乐流，再验证音乐同步与画面节拍是否一致。
+- 把 `String6()` 和 Pico-8 palette 作为 retro UI/intro 技巧条目。
 
 ## 结构化初稿来源
 
