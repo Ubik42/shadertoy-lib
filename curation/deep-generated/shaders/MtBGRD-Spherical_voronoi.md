@@ -1,0 +1,38 @@
+# Spherical voronoi
+
+```yaml
+id: MtBGRD
+name: Spherical voronoi
+author: mattz
+source_url: https://www.shadertoy.com/view/MtBGRD
+local_folder: assets/love-top-1000/000180-MtBGRD-Spherical_voronoi
+render_sample: artifacts/render-samples/MtBGRD-Spherical_voronoi.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+本地截图比较淡，几乎是白底上一个浅灰/白色的 cube-to-sphere 对象，细节不如源码描述丰富。它仍能确认是一个围绕球/立方体表面展开的可视化 demo，但颜色、点和边界可能受默认键盘状态或演示时间影响。
+
+## 代码理解
+
+单 Image pass，目标是在球面上生成均匀 Voronoi。核心思路不是在 3D lattice 上直接取点，而是先在立方体六个面上均匀放点，再通过 tangent warp 投影到球面。`getPT` 根据当前位置选择最大轴，建立当前 cube face 的局部基；`warp`/`unwarp` 用 `tan(warp_theta*x)` 在 cube face 和 sphere 之间转换，`MAGIC_ANGLE` 用来让 projected square area 更均匀。
+
+`gcolor` 是 Voronoi 着色核心。它把命中点转回 cube face UV，搜索附近 4x4 cell；`wrapCube` 处理跨 cube face 的邻居，`hash33` 给每个 cell 生成随机点和颜色，`sphereDist2` 用近似 great-circle distance 找最近/次近点，`bisectorDistance` 画 Voronoi 边界。场景几何本身只是一个 cube/sphere 混合 SDF，`castRay` 命中后调用 `gcolor`。键盘可切换 demo、sphere/cube、warp、randomization、points、grid、Voronoi edge、color scheme、texture 和点数量。
+
+## 重写简介
+
+一个球面 Voronoi 分布算法可视化。它把均匀点先放在 cube faces 上，再用 tangent warp 映射到球面，并在每个命中点附近跨面搜索候选 cell，用球面距离和二等分线画出比普通 3D lattice 更均匀的 spherical Voronoi。
+
+## 可复用技巧
+
+- 球面采样可借 cube map face 做局部二维索引，再处理 face wrap。
+- `getPT`/`wrapCube` 是 cube-face 数据结构的关键，可复用于 cube-map procedural texture。
+- Voronoi 边界不一定要保存 cell mesh，最近点/次近点加 spherical bisector 即可着色。
+- 交互演示里把 sphere/cube、warp、randomization 都做成可切换项，有助于解释算法贡献。
+
+## 局限
+
+- 当前本地截图细节较少，学习主要基于源码。
+- `gcolor` 每点搜索 4x4 邻域，作为实时材质需要按目标 N 优化。
+- `sphereDist2` 使用近似距离，适合视觉噪声，不是精确球面几何库。

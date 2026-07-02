@@ -1,0 +1,38 @@
+# Warp speed
+
+```yaml
+id: Msl3WH
+name: Warp speed
+author: Dave_Hoskins
+source_url: https://www.shadertoy.com/view/Msl3WH
+local_folder: assets/love-top-1000/000179-Msl3WH-Warp_speed
+render_sample: artifacts/render-samples/Msl3WH-Warp_speed.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是一个高速星际穿越效果：大量白色星点和青紫色 streak 从中心向外拉伸，背景有隧道状层次和微弱旋转。它不是真实星体模拟，而是 fractal/Kali 风格的空间折叠 ray accumulation。
+
+## 代码理解
+
+单 Image pass，代码很短。`uv` 是以屏幕中心归一化的视线，时间驱动横向偏移和一个二维旋转矩阵。外层循环 `r < 100` 沿着 `s` 从近到远累计样本，点位置为 `init + s * vec3(uv, 0.143)`，其中 `init.z` 随时间推进并对 `p.z` 做 `mod(p.z, 2.0)`，制造穿越重复体积的感觉。
+
+内层循环 10 次执行 Kali-style fold：`p = abs(p * 2.04) / dot(p, p) - 0.75`。每个距离样本用 `length(p*p)` 贡献到亮度 `v`，并乘以 `smoothstep(0.0, 0.5, 0.9 - s)` 控制远处衰减。颜色累积时对 RGB 加不同偏置，得到紫色和青色的 warp streak。
+
+## 重写简介
+
+一个极简的 warp speed shader。它沿屏幕射线采样重复空间，在每个采样点运行多次 Kali fractal fold，把折叠后的长度当作星云密度累积，再用 RGB 偏置和时间旋转制造高速穿越星场的错觉。
+
+## 可复用技巧
+
+- Kali fold 可以用很少代码生成高密度星云/隧道纹理。
+- `p.z = mod(p.z, period)` 是制作无限前进感的简单方法。
+- 外层 ray accumulation 加内层 fractal fold，适合做 space tunnel 但代码量很小。
+- 颜色偏置可以直接放在累积项里，不必先生成灰度再调色。
+
+## 局限
+
+- 没有真实相机速度、星体尺度或物理运动模糊。
+- 内层 10 次折叠乘外层 100 次采样，短代码不等于低成本。
+- 视觉高度依赖固定参数 `2.04`、`0.75` 和 RGB 偏置，改动容易失去结构。

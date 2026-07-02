@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-037
-- 状态：444 / 663
+- 批次：top-liked representative batches 001-038
+- 状态：456 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -459,3 +459,15 @@
 | Winding Menger Tunnel | `shaders/4scXzn-Winding_Menger_Tunnel.md` |
 | Protoplanetary disk | `shaders/MdtGRl-Protoplanetary_disk.md` |
 | Hyperbolic Group Limit Set | `shaders/NstSDs-Hyperbolic_Group_Limit_Set.md` |
+| Photoreal Clouds | `shaders/tlcSzs-Photoreal_Clouds.md` |
+| Ring Twister | `shaders/Xt23z3-Ring_Twister.md` |
+| Tileable Perlin-Worley 3D | `shaders/3dVXDc-Tileable_Perlin-Worley_3D.md` |
+| Crossy Penguin [MIGJRV] | `shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md` |
+| DULL SKULL - Prometheus | `shaders/DlyyWR-DULL_SKULL_-_Prometheus.md` |
+| Flaring | `shaders/lsSGzy-Flaring.md` |
+| dithering: Color Banding Removal | `shaders/MslGR8-dithering_Color_Banding_Removal.md` |
+| Spherical voronoi | `shaders/MtBGRD-Spherical_voronoi.md` |
+| Waterfall - Procedural GFX | `shaders/ts2cWD-Waterfall_-_Procedural_GFX.md` |
+| Liquid in glass | `shaders/3tfcRS-Liquid_in_glass.md` |
+| Fractal Explorer DOF | `shaders/MdyGRW-Fractal_Explorer_DOF.md` |
+| Warp speed | `shaders/Msl3WH-Warp_speed.md` |
