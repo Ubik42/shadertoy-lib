@@ -1,0 +1,38 @@
+# Woods
+
+```yaml
+id: XsfGD4
+name: Woods
+author: iq
+source_url: https://www.shadertoy.com/view/XsfGD4
+local_folder: assets/love-top-1000/000175-XsfGD4-Woods
+render_sample: artifacts/render-samples/XsfGD4-Woods.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是一条低机位森林小径，两侧是高树、苔藓地面和红白蘑菇，远处有暖色逆光。整体不是写实照片，而是 SDF 场景通过纹理、雾和点状萤火光补出的童话森林。
+
+## 代码理解
+
+单 Image pass，使用四张纹理做噪声、树皮、地面石子和颜色变化。`terrain` 用 3D/2D `fbm` 生成地形高度，并通过 `treeBase` 在规则网格上抬高树根区域。`map` 返回距离，同时把材质和辅助量打进 `suvw`：地面、树干、蘑菇分别用不同 `matID`，树和蘑菇都在 cell 中基于 hash/fbm 做尺寸和遮挡变化。
+
+`raycast` 最多 128 步，命中后 `shade` 按材质分支：地面混合 dirt/grass/flowers，树干用三向纹理和 green moss，蘑菇用程序化白点。光照由 sun、sky、indirect、soft shadow、specular 和 7 个移动点光组成。`moveLights` 让点光沿地形附近运动并避开树，`doFirefly` 用到相机深度 `t`，只在不被前景挡住时增加 glow。
+
+## 重写简介
+
+一个程序化森林 SDF 场景。它用同一套地形和网格函数统一摆放树、草、蘑菇和萤火虫，再通过多纹理材质、雾、软阴影和移动点光做出低机位林地氛围。
+
+## 可复用技巧
+
+- `map` 返回距离的同时携带材质和局部参数，可以减少后续重复定位。
+- 树木这类自然重复物适合用低频网格定位，再用噪声破坏规则感。
+- 小发光物可以用 analytic glow 加深度判断，不必真的 raymarch 几何。
+- 森林远景靠雾和逆光遮挡重复纹理，比堆更多几何更划算。
+
+## 局限
+
+- 依赖多张纹理和固定构图，资产缺失时观感会明显下降。
+- 地形、树、蘑菇、萤火虫都挤在单 pass，性能和调参耦合较强。
+- 原作者版权说明较严格，知识库中适合作学习拆解，不适合直接复用发布。

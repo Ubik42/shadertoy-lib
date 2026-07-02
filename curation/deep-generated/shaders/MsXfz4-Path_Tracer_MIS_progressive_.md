@@ -1,0 +1,40 @@
+# Path Tracer MIS (progressive)
+
+```yaml
+id: MsXfz4
+name: Path Tracer MIS (progressive)
+author: koiava
+source_url: https://www.shadertoy.com/view/MsXfz4
+local_folder: assets/love-top-1000/000174-MsXfz4-Path_Tracer_MIS_progressive_
+render_sample: artifacts/render-samples/MsXfz4-Path_Tracer_MIS_progressive_.png
+deep_status: reviewed_code_local_preview_issue
+```
+
+## 视觉判断
+
+本地截图是黑屏，只显示画布边框和 preview overlay。脚本没有报告编译错误，但 progressive Buffer A 没有在本地 renderer 中产出可见累积结果；因此这张预览不能作为视觉判断依据。
+
+从源码看，原作应是带球光、纹理平面、圆柱、球体和盒子的 progressive path tracer，用来展示 next event estimation、multiple importance sampling、GGX microfacet 和法线贴图。
+
+## 代码理解
+
+三 pass：Common 放 Ray、Camera、SurfaceHitInfo、PDF 转换、MIS 权重和采样工具；Buffer A 做路径追踪和自反馈累积；Image pass 读取 Buffer A 做 gamma/色调和底部 slider UI。Buffer A 开头定义 `PIXEL_SAMPLES=1`、`DL_SAMPLES=1`、`MAX_DEPTH=4`、`LENS_SIZE=0.3`，并把累积起始帧、相机位置、相机方向塞进 buffer 的前三个像素。
+
+`initScene` 创建一个球光、两块平面、一个圆柱、两个球和一个 AABB；`createMaterial` 支持 diffuse texture、specular texture、roughness、normal map 和 tex scale。BRDF 部分实现 GGX 的 `eval/sample/pdf`、Schlick Fresnel、diffuse/specular 混合。每次 bounce 中，直接光由 light sampling 与 BSDF sampling 两条路径估计，再用 Common 的 `misWeight` 加权。`Radiance` 迭代 `MAX_DEPTH`，更新 `pathWeight` 并沿 BSDF 采样方向继续追踪。
+
+## 重写简介
+
+一个 progressive MIS path tracer。它在 Buffer A 中维护相机状态和累积颜色，使用 sphere/plane/cylinder/AABB 场景、纹理材质、GGX BRDF、球光采样和 BSDF 采样的 MIS 组合来计算直接光与多次反弹。
+
+## 可复用技巧
+
+- Shadertoy buffer 的前几个像素可以保存相机状态、累积起点等小型持久状态。
+- MIS 结构要把 light sampling PDF 和 BSDF PDF 都写清楚，后续 debug 才有抓手。
+- 材质贴图、roughness 贴图和 normal map 最好在 `fixMtl` 这类函数中统一展开。
+- Progressive path tracer 的 Image pass 应尽量只做显示和 UI，不混进采样逻辑。
+
+## 局限
+
+- 当前本地 renderer 下 progressive buffer 没有有效出图，预览为黑屏。
+- 代码规模大且包含大量 path tracing 基础设施，单个参数改动可能影响 MIS 能量守恒。
+- `PIXEL_SAMPLES=1` 依赖长时间累积，短时间截图难以代表最终质量。

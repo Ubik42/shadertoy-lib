@@ -1,0 +1,38 @@
+# Fractal Tiling
+
+```yaml
+id: Ml2GWy
+name: Fractal Tiling
+author: iq
+source_url: https://www.shadertoy.com/view/Ml2GWy
+local_folder: assets/love-top-1000/000174-Ml2GWy-Fractal_Tiling
+render_sample: artifacts/render-samples/Ml2GWy-Fractal_Tiling.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是一张粉紫、橙白、深色小块组成的分形马赛克。块状结构在多尺度上重复，但边缘不是硬棋盘，而是每个 cell 中间发亮、边缘渐暗，像叠了多层随机瓷砖。
+
+## 代码理解
+
+单 Image pass，无外部输入，代码很短。`pos = 256.0*fragCoord.xy/iResolution.x + iTime` 把屏幕映射到像素无关的平铺坐标。循环 6 层，每层取 `a=floor(pos)` 和 `b=fract(pos)`，再用 `sin(a.x*7 + 31*a.y + 0.01*iTime)` 生成 `w` 作为 cell 颜色和开关。
+
+颜色累积项由三部分相乘：`w.xyz` 提供随机色，`smoothstep(0.45,0.55,w.w)` 决定 cell 是否亮，`sqrt(16*b.x*b.y*(1-b.x)*(1-b.y))` 生成单元中心高、边缘低的窗函数。每层之后 `pos /= 2.0` 降低频率、`col /= 2.0` 衰减高频，最后用非均匀 `pow` 调整色彩对比。
+
+## 重写简介
+
+一个六层随机 cell tiling。每层用 sin hash 给格子分配颜色和亮度，再用平滑窗函数让格子中心发光，通过逐层降频和衰减生成分形拼贴纹理。
+
+## 可复用技巧
+
+- `sqrt(16*x*y*(1-x)*(1-y))` 是便宜的方形 cell 中心窗函数。
+- 先累积颜色，再同步缩小坐标和颜色，可以快速得到多尺度 tiling。
+- 用 `iResolution.x` 而不是 `iResolution.y` 做尺度，能让横向纹理密度更稳定。
+- 极短 2D shader 适合作为“hash + 多 octave + palette shaping”的教学条目。
+
+## 局限
+
+- 只有色块纹理，没有几何、光照或交互结构。
+- 随机来自简单 sin hash，长时间或大范围下可能出现周期痕迹。
+- 原作者版权限制严格，适合作学习分析和链接引用，不适合直接复制到项目中发布。

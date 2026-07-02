@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-039
-- 状态：468 / 663
+- 批次：top-liked representative batches 001-040
+- 状态：480 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -483,3 +483,15 @@
 | Futuristic 3D circle | `shaders/WsG3D3-Futuristic_3D_circle.md` |
 | Kelp Forest | `shaders/llcSz8-Kelp_Forest.md` |
 | Cloud raymarching | `shaders/WslGWl-Cloud_raymarching.md` |
+| Volumetric Stanford Bunny | `shaders/MdlyDs-Volumetric_Stanford_Bunny.md` |
+| Woods | `shaders/XsfGD4-Woods.md` |
+| [SIG15] Oblivion | `shaders/XtfXDN-_SIG15_Oblivion.md` |
+| Nebula Explained | `shaders/DlySDD-Nebula_Explained.md` |
+| Saturday weirdness | `shaders/43jXWt-Saturday_weirdness.md` |
+| Fractal Tiling | `shaders/Ml2GWy-Fractal_Tiling.md` |
+| stochastic path tracer v1 | `shaders/4ddcRn-stochastic_path_tracer_v1.md` |
+| Underground Passageway | `shaders/XdcfDf-Underground_Passageway.md` |
+| Path Tracer MIS (progressive) | `shaders/MsXfz4-Path_Tracer_MIS_progressive_.md` |
+| ice and fire | `shaders/MdfBzl-ice_and_fire.md` |
+| Smooth Voronoi Contours | `shaders/4sdXDX-Smooth_Voronoi_Contours.md` |
+| Abandoned base | `shaders/XsSSRW-Abandoned_base.md` |
