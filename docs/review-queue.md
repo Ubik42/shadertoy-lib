@@ -5,18 +5,18 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 663
-- Queued records: 345
-- P0: 19
+- Queued records: 344
+- P0: 14
 - P1: 164
-- P2: 162
+- P2: 166
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
-| P0 | 19 |
+| P0 | 14 |
 | P1 | 164 |
-| P2 | 162 |
+| P2 | 166 |
 
 ## Category Counts
 
@@ -24,12 +24,12 @@ Source index: `curation/knowledge/generated/shader-index.json`
 |---|---:|
 | complex-technique | 230 |
 | top-200-audit | 200 |
-| multi-pass-feedback | 169 |
+| multi-pass-feedback | 168 |
 | preview-capability-gap | 105 |
-| media-runtime-audit | 99 |
-| second-pass-reviewed | 74 |
-| preview-or-render-issue | 59 |
+| media-runtime-audit | 98 |
+| second-pass-reviewed | 78 |
 | interaction-audit | 58 |
+| preview-or-render-issue | 58 |
 | missing-media | 56 |
 | rights-risk-review | 20 |
 
@@ -37,11 +37,6 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 | Priority | Score | Shader | ID | Categories | Reasons |
 |---|---:|---|---|---|---|
-| P0 | 55 | [edge glow<br>视频后处理边缘发光 shader](../curation/deep-generated/shaders/Mdf3zr-edge_glow.md) | Mdf3zr | media-runtime-audit, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Multi-pass feedback or two-plus buffer passes.<br>Uses video input. |
-| P0 | 55 | [STARRY NIGHT<br>月光星空体积云 shader](../curation/deep-generated/shaders/3dlfWs-STARRY_NIGHT.md) | 3dlfWs | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| P0 | 55 | [LIGHTNING<br>雷暴体积云 shader](../curation/deep-generated/shaders/WscyWB-LIGHTNING.md) | WscyWB | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| P0 | 55 | [Production Sky Rendering<br>Hillaire 2020 风格生产天空 LUT shader](../curation/deep-generated/shaders/slSXRW-Production_Sky_Rendering.md) | slSXRW | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue_production_sky.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| P0 | 53 | [Lightsaber Duel<br>程序动画光剑对决 shader](../curation/deep-generated/shaders/lsVXRh-Lightsaber_Duel.md) | lsVXRh | complex-technique, media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_failed.<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Uses volume input. |
 | P0 | 53 | [Subsurface lattice<br>体积纹理驱动的 SDF lattice 材质实验](../curation/deep-generated/shaders/wljSz1-Subsurface_lattice.md) | wljSz1 | complex-technique, media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Uses volume input. |
 | P0 | 53 | [Elephant<br>复杂的 procedural SDF 象群场景](../curation/deep-generated/shaders/4dKGWm-Elephant.md) | 4dKGWm | multi-pass-feedback, preview-or-render-issue, rights-risk-review | Deep status needs follow-up: reviewed_code_local_preview_issue_restricted_source.<br>Multi-pass feedback or two-plus buffer passes.<br>Rights/status flags require reuse caution. |
 | P0 | 53 | [One Sample Blur<br>利用硬件双线性过滤做 2x2 box blur 的教学 shader](../curation/deep-generated/shaders/MsdGD2-One_Sample_Blur.md) | MsdGD2 | multi-pass-feedback, preview-or-render-issue, rights-risk-review | Deep status needs follow-up: reviewed_code_local_preview_issue_cc_by_nc_sa_3.<br>Multi-pass feedback or two-plus buffer passes.<br>Rights/status flags require reuse caution. |
@@ -117,5 +112,10 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 52 | [Castaway<br>海滩与浅海完整场景 shader](../curation/deep-generated/shaders/wt3XDj-Castaway.md) | wt3XDj | complex-technique, interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs second-pass explanation. |
 | P1 | 51 | [[4k] Fantasy Escape<br>Pico-8 风格 4k intro 时间轴 shader](../curation/deep-generated/shaders/7lcczj-_4k_Fantasy_Escape.md) | 7lcczj | media-runtime-audit, missing-media, preview-capability-gap, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_visual_and_code_musicstream_limited.<br>Preview capability is missing-media.<br>1 missing media input(s). |
 | P1 | 50 | [Simplicity Galaxy<br>音乐响应的分形星云 shader](../curation/deep-generated/shaders/MslGWN-Simplicity_Galaxy.md) | MslGWN | complex-technique, media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 38).<br>Simulation / fluid topic needs second-pass explanation.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| ... | ... | ... | ... | ... | 265 more in JSON report |
+| P1 | 50 | [galaxy3<br>二维程序化旋涡星系](../curation/deep-generated/shaders/Xsl3zX-galaxy3.md) | Xsl3zX | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 81).<br>Preview capability is visual-only.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P1 | 50 | [Supernova remnant<br>超新星残骸体积云渲染器](../curation/deep-generated/shaders/MdKXzc-Supernova_remnant.md) | MdKXzc | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 113).<br>Preview capability is visual-only.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P1 | 50 | [Orbital Megastructure<br>用单个 GLSL shader 程序化建模的轨道环形城市](../curation/deep-generated/shaders/WlKXzm-Orbital_Megastructure.md) | WlKXzm | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 128).<br>Preview capability is visual-only.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P1 | 50 | [Dusty nebula 4<br>体积星云 shader](../curation/deep-generated/shaders/MsVXWW-Dusty_nebula_4.md) | MsVXWW | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 199).<br>Preview capability is visual-only.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P1 | 50 | [Homeward<br>多 pass 峡谷飞行短片 shader](../curation/deep-generated/shaders/Xllfzl-Homeward.md) | Xllfzl | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
+| ... | ... | ... | ... | ... | 264 more in JSON report |
 

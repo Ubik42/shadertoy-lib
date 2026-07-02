@@ -73,3 +73,12 @@ Hillaire 2020 风格生产天空 LUT shader。它把大气渲染拆成 transmitt
 - Generated card: `curation/generated/shaders/slSXRW-Production_Sky_Rendering.md`
 - Local folder: `assets/love-top-1000/000147-slSXRW-Production_Sky_Rendering`
 - Thumbnail: `assets/love-top-1000/000147-slSXRW-Production_Sky_Rendering/thumbnail.jpg`
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 production-sky 特殊 preview issue、multi-pass LUT 管线和 volumetric/atmosphere 主题；需要把黑屏拆到 A/B/C 三个 LUT。
+- Pass / 状态结构：Common 定义 `tLUTRes=256x64`、`msLUTRes=32x32`、`skyLUTRes=200x200`、Rayleigh/Mie/ozone 系数和 LUT 查询函数。Buffer A 生成 Transmittance LUT，`getSunTransmittance` 40 步积分 extinction；Buffer B 生成 multiple-scattering LUT，半球方向 8x8 采样并使用 `psi = lum/(1-f_ms)` 近似多重散射；Buffer C 生成 sky-view LUT，`raymarchScattering` 查 A/B 积分天空视图。Image 查询 sky LUT、叠 sun bloom、transmittance、Jodie Reinhard tonemap 和 gamma。
+- 资源判断：没有模型或媒体资源；核心依赖多 buffer LUT 尺寸、pass 顺序和 `iChannelResolution`。静态 capability 认为 buffer 支持，但本条仍需要中间 LUT 可视化验证。
+- 当前预览问题：最终黑屏应先定位哪个 LUT 为空或尺寸映射错误；直接调 Image pass 没意义。
+- 后续排查动作：分别导出 Buffer A/B/C 热力图和 Image；知识库拆“production sky LUT decomposition”“multi-scattering LUT approximation”“sky-view LUT debug checklist”三个条目。

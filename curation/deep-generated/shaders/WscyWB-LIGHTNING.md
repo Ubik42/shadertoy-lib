@@ -40,3 +40,12 @@ Image pass 由两部分组成：雷电 SDF/glow 和体积云。雷电部分把�
 
 - 本地预览过曝/白屏，当前样本不能证明最终视觉。
 - 雷击是强时间窗口事件，截图时刻和 buffer 初始化都会显著影响能否看到主体。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 preview issue、multi-pass feedback、volumetric cloud/lightning 主题和时间窗口事件；需要记录雷击触发、相机状态和体积云链路。
+- Pass / 状态结构：Buffer A 在前四个像素保存 mouse、camera position、resolution changed 和 mouse-down，默认相机围绕 `(0,20,0)` 云层。Image 用 `getSDF` 生成最多 3 条噪声扭曲 capped-cylinder bolt，`progress` 控制从云层向下推进，`distanceToScene` 32 步保守 march 并累积 glow。云层用 AABB、anvil cloud density、Perlin noise、`lightRay`、Beer-Lambert、powder term 和 Henyey-Greenstein；`mainRay` 把太阳散射、内部随机闪光、bolt exit point 光源和背景天空合成。
+- 资源判断：没有模型资源；依赖 Buffer A 相机状态和 blue-noise texture。没有外部媒体缺口。
+- 当前预览问题：白屏/过曝可能来自雷击时间窗口、曝光、Buffer A 状态或 blue-noise 初始化；需要按固定时间点导出多帧。
+- 后续排查动作：导出雷击前/推进中/接触瞬间三帧，另导出禁用 glow 和禁用云层对照；知识库拆“noise-warped cylinder lightning SDF”“volumetric cloud internal lightning lighting”“time-window event preview strategy”三个条目。

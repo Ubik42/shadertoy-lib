@@ -5,263 +5,29 @@
   },
   "totals": {
     "shader_count": 663,
-    "queued_count": 345,
-    "p0": 19,
+    "queued_count": 344,
+    "p0": 14,
     "p1": 164,
-    "p2": 162
+    "p2": 166
   },
   "counts_by_category": {
     "complex-technique": 230,
     "top-200-audit": 200,
-    "multi-pass-feedback": 169,
+    "multi-pass-feedback": 168,
     "preview-capability-gap": 105,
-    "media-runtime-audit": 99,
-    "second-pass-reviewed": 74,
-    "preview-or-render-issue": 59,
+    "media-runtime-audit": 98,
+    "second-pass-reviewed": 78,
     "interaction-audit": 58,
+    "preview-or-render-issue": 58,
     "missing-media": 56,
     "rights-risk-review": 20
   },
   "counts_by_priority": {
-    "P0": 19,
+    "P0": 14,
     "P1": 164,
-    "P2": 162
+    "P2": 166
   },
   "queue": [
-    {
-      "id": "Mdf3zr",
-      "name": "edge glow",
-      "zh_subtitle": "视频后处理边缘发光 shader",
-      "author": "jmk",
-      "likes": 165,
-      "sequence": 513,
-      "priority": "P0",
-      "score": 55,
-      "categories": [
-        "media-runtime-audit",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses video input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Mdf3zr",
-      "document_path": "curation/deep-generated/shaders/Mdf3zr-edge_glow.md",
-      "local_folder": "assets/love-top-1000/000165-Mdf3zr-edge_glow",
-      "render_sample": "artifacts/render-samples/Mdf3zr-edge_glow.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "video": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "3dlfWs",
-      "name": "STARRY NIGHT",
-      "zh_subtitle": "月光星空体积云 shader",
-      "author": "alro",
-      "likes": 163,
-      "sequence": 532,
-      "priority": "P0",
-      "score": 55,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3dlfWs",
-      "document_path": "curation/deep-generated/shaders/3dlfWs-STARRY_NIGHT.md",
-      "local_folder": "assets/love-top-1000/000163-3dlfWs-STARRY_NIGHT",
-      "render_sample": "artifacts/render-samples/3dlfWs-STARRY_NIGHT.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "WscyWB",
-      "name": "LIGHTNING",
-      "zh_subtitle": "雷暴体积云 shader",
-      "author": "alro",
-      "likes": 162,
-      "sequence": 538,
-      "priority": "P0",
-      "score": 55,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WscyWB",
-      "document_path": "curation/deep-generated/shaders/WscyWB-LIGHTNING.md",
-      "local_folder": "assets/love-top-1000/000162-WscyWB-LIGHTNING",
-      "render_sample": "artifacts/render-samples/WscyWB-LIGHTNING.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "slSXRW",
-      "name": "Production Sky Rendering",
-      "zh_subtitle": "Hillaire 2020 风格生产天空 LUT shader",
-      "author": "AndrewHelmer",
-      "likes": 147,
-      "sequence": 662,
-      "priority": "P0",
-      "score": 55,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue_production_sky.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/slSXRW",
-      "document_path": "curation/deep-generated/shaders/slSXRW-Production_Sky_Rendering.md",
-      "local_folder": "assets/love-top-1000/000147-slSXRW-Production_Sky_Rendering",
-      "render_sample": "artifacts/render-samples/slSXRW-Production_Sky_Rendering.png",
-      "deep_status": "reviewed_code_local_preview_issue_production_sky",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "lsVXRh",
-      "name": "Lightsaber Duel",
-      "zh_subtitle": "程序动画光剑对决 shader",
-      "author": "Maurogik",
-      "likes": 210,
-      "sequence": 331,
-      "priority": "P0",
-      "score": 53,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_failed.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses volume input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lsVXRh",
-      "document_path": "curation/deep-generated/shaders/lsVXRh-Lightsaber_Duel.md",
-      "local_folder": "assets/love-top-1000/000210-lsVXRh-Lightsaber_Duel",
-      "render_sample": "artifacts/render-samples/lsVXRh-Lightsaber_Duel.png",
-      "deep_status": "reviewed_code_preview_failed",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "patterns-geometry",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1,
-        "volume": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
     {
       "id": "wljSz1",
       "name": "Subsurface lattice",
@@ -11902,6 +11668,159 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "3dlfWs",
+      "name": "STARRY NIGHT",
+      "zh_subtitle": "月光星空体积云 shader",
+      "author": "alro",
+      "likes": 163,
+      "sequence": 532,
+      "priority": "P2",
+      "score": 31,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/3dlfWs",
+      "document_path": "curation/deep-generated/shaders/3dlfWs-STARRY_NIGHT.md",
+      "local_folder": "assets/love-top-1000/000163-3dlfWs-STARRY_NIGHT",
+      "render_sample": "artifacts/render-samples/3dlfWs-STARRY_NIGHT.png",
+      "deep_status": "reviewed_code_local_preview_issue",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "WscyWB",
+      "name": "LIGHTNING",
+      "zh_subtitle": "雷暴体积云 shader",
+      "author": "alro",
+      "likes": 162,
+      "sequence": 538,
+      "priority": "P2",
+      "score": 31,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/WscyWB",
+      "document_path": "curation/deep-generated/shaders/WscyWB-LIGHTNING.md",
+      "local_folder": "assets/love-top-1000/000162-WscyWB-LIGHTNING",
+      "render_sample": "artifacts/render-samples/WscyWB-LIGHTNING.png",
+      "deep_status": "reviewed_code_local_preview_issue",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "slSXRW",
+      "name": "Production Sky Rendering",
+      "zh_subtitle": "Hillaire 2020 风格生产天空 LUT shader",
+      "author": "AndrewHelmer",
+      "likes": 147,
+      "sequence": 662,
+      "priority": "P2",
+      "score": 31,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue_production_sky.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/slSXRW",
+      "document_path": "curation/deep-generated/shaders/slSXRW-Production_Sky_Rendering.md",
+      "local_folder": "assets/love-top-1000/000147-slSXRW-Production_Sky_Rendering",
+      "render_sample": "artifacts/render-samples/slSXRW-Production_Sky_Rendering.png",
+      "deep_status": "reviewed_code_local_preview_issue_production_sky",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "postprocessing",
+        "multi-pass-feedback",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 3,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "Msl3Rr",
       "name": "Cubescape",
       "zh_subtitle": "音乐响应的圆角方块地景 shader",
@@ -12222,6 +12141,53 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "lsVXRh",
+      "name": "Lightsaber Duel",
+      "zh_subtitle": "程序动画光剑对决 shader",
+      "author": "Maurogik",
+      "likes": 210,
+      "sequence": 331,
+      "priority": "P2",
+      "score": 29,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_failed.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses volume input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lsVXRh",
+      "document_path": "curation/deep-generated/shaders/lsVXRh-Lightsaber_Duel.md",
+      "local_folder": "assets/love-top-1000/000210-lsVXRh-Lightsaber_Duel",
+      "render_sample": "artifacts/render-samples/lsVXRh-Lightsaber_Duel.png",
+      "deep_status": "reviewed_code_preview_failed",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "patterns-geometry",
+        "space-energy",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1,
+        "volume": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
     },
     {
       "id": "3l23Rh",

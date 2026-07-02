@@ -110,7 +110,7 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 322
+        "count": 323
       },
       {
         "id": "fractal-folding",
@@ -145,7 +145,7 @@
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 198
+        "count": 197
       },
       {
         "id": "simulation-fluid",
@@ -185,7 +185,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 411
+        "count": 412
       }
     ],
     "pass_types": [

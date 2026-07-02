@@ -12,7 +12,7 @@ deep_status: reviewed_code_preview_failed
 
 ## 视觉判断
 
-本地截图是黑屏；渲染日志里出现 `textureLod` overload/volume texture 相关编译失败。因此这张截图不能代表 shader 原始效果。metadata 和源码显示它应是两个简化角色进行光剑对决，包含绿色/红色光剑、夜景、体积雾和发光散射。
+本地历史截图是黑屏；旧渲染日志里出现 `textureLod` overload/volume texture 相关编译失败。因此这张截图不能代表 shader 原始效果。当前 capability 报告已把 volume 标为可支持，但这个条目还需要在当前 viewer 下重新渲染验证。metadata 和源码显示它应是两个简化角色进行光剑对决，包含绿色/红色光剑、夜景、体积雾和发光散射。
 
 ## 代码理解
 
@@ -32,5 +32,14 @@ deep_status: reviewed_code_preview_failed
 
 ## 局限
 
-- 本地 preview 对 volume texture/`textureLod` 支持不足，当前截图为失败样本。
+- 历史 preview 对 volume texture/`textureLod` 支持不足，当前截图为失败样本；需在现有 volume 支持下重跑。
 - 作品包含 Star Wars/lightsaber 语境和外部 IP 指涉；适合作个人学习理解，不应进入训练素材池。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 volume input、preview failed、复杂 SDF 角色动画、体积雾和外部 IP 风险；需要把技术价值和复用边界分开。
+- Pass / 状态结构：单 Image pass。源码定义 `StickmanData/FieldData`、egg/sphere/capsule/hex prism 等 SDF primitive、`animateJedi/animateSith` 时间轴、pose/hit/parry/whirling/forward 动作和简化 IK；`fStickman/fSaber/fHandle` 生成角色与光剑距离场，`colorDistanceField` 合并角色、地面和重复柱体。`rmAtmosphere` 同时 sphere trace 表面并沿 ray 积分雾，采样两把光剑到当前点的距离作为红/绿散射，光剑接近时 `contactLightPower` 增强碰撞闪光。
+- 资源判断：没有模型资源；依赖 noise texture ch0 和 volume ch1。当前 capability 已支持 volume，但历史 compile failure 仍要求重跑截图和 `textureLod` 路径验证。
+- 当前预览问题：黑屏不能评价动画；需要固定 9.5 秒循环中的关键动作帧，并检查 volume 采样是否非空。
+- 后续排查动作：导出 entrance/parry/contact/whirling 四帧，另导出禁用 volume fog 版；知识库拆“SDF stickman animation with pose macros”“lightsaber capsule as geometry and volumetric light”“IP/reference-only shader tagging”三个条目。

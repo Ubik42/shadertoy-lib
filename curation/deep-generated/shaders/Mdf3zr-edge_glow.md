@@ -12,7 +12,7 @@ deep_status: reviewed_code_local_preview_issue
 
 ## 视觉判断
 
-本地截图是黑底，只有播放器或画面边缘的少量 UI 亮度，不能代表原作。源码依赖 `iChannel0` 视频输入，当前本地视频纹理没有正常供给。
+本地历史截图是黑底，只有播放器或画面边缘的少量 UI 亮度，不能代表原作。源码依赖 `iChannel0` 视频输入；当前 capability 报告已显示 video texture 可支持，但这个条目还需要用有效视频帧重新导出代表性样张。
 
 ## 代码理解
 
@@ -34,5 +34,14 @@ deep_status: reviewed_code_local_preview_issue
 
 ## 局限
 
-- 当前本地视频输入不可用，视觉效果只能按源码判断。
-- 只基于 luma 梯度，没有做阈值、方向色彩或 temporal smoothing，适合轻量 demo。
+- 历史截图缺少有效视频内容，视觉效果仍需用当前 video 支持能力重跑。
+- 只基于 luma 梯度，没有做阈值、方向色彩或时间滤波，适合轻量 demo。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 video input 和历史 preview issue；原队列还把它误归到 multi-pass，需要确认 pass 结构和主题分类。
+- Pass / 状态结构：单 Image pass，无 buffer。`lookup` 对 video ch0 做偏移采样并转 luma；`gx/gy` 是标准 3x3 Sobel 卷积，`d = sin(iTime*5)*.5+1.5` 让采样核轻微呼吸；`g = gx*gx + gy*gy` 抑制弱视频噪声，`g2` 做动态第二层强度，最终把绿色/青色 edge glow 加回原视频。
+- 资源判断：没有模型或外部贴图，唯一核心输入是 video ch0。当前工程支持 video texture，历史黑屏应重跑验证。
+- 当前预览问题：需要选高对比视频帧导出 before/after；没有有效视频时只能看到背景黑或播放器边缘。
+- 后续排查动作：导出静态帧、运动帧和低对比帧三组结果；知识库拆“Sobel luma edge glow”“squared gradient noise suppression”“single-pass video postprocess classification”三个条目。

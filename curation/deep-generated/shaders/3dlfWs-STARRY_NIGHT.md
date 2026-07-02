@@ -42,3 +42,12 @@ Image pass 先从 Buffer A 取相机方向，再计算月亮方向。星空由 `
 
 - 本地预览黑屏，当前样本不能作为视觉质量证明。
 - 依赖 self-feedback 和 atlas 首帧初始化，本地 renderer 若 pass 顺序或通道绑定不完全兼容，会直接影响最终画面。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 preview issue、multi-pass feedback、volumetric/cloud/scattering 主题和 Buffer atlas 初始化；需要把黑屏归因到中间 buffer，而不是最终 Image 代码。
+- Pass / 状态结构：Buffer A 在固定像素保存 mouse、view direction、resolution changed 和 mouse-down。Buffer B 首帧生成 6x6 tile、每 tile 32x32 且带 halo 的 3D Perlin-Worley atlas，并把云图写入 blue、月面纹理写入 alpha；分辨率变化时复用旧数据并局部更新。Image 从 Buffer A 取相机方向，从 Buffer B 取星空/月面/云噪声，`mainRay` 做 64 步体积云，`lightRay` 朝月亮做 10 步透射，使用 Henyey-Greenstein、Beer-Lambert、blue-noise offset、ACES/gamma。
+- 资源判断：没有模型资源；依赖 Buffer A 状态、Buffer B atlas 和 blue-noise texture。历史黑屏通常要先看 Buffer B 是否成功初始化。
+- 当前预览问题：需要导出 Buffer A 状态像素、Buffer B atlas 和 Image；单看最终黑屏无法判断云层或星空算法。
+- 后续排查动作：保存首帧/settle 后 atlas、月面 alpha、Image 最终图；知识库拆“2D atlas for 3D Perlin-Worley clouds”“moonlit volumetric cloud scattering”“buffer state pixels for interactive sky camera”三个条目。
