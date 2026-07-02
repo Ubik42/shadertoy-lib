@@ -150,6 +150,12 @@ const capabilitiesUrl = '/curation/knowledge/generated/preview-capabilities.json
 const relatedIndexUrl = '/curation/knowledge/generated/related-index.json';
 const search = document.getElementById('search') as HTMLInputElement;
 const capabilityFilter = document.getElementById('capability-filter') as HTMLSelectElement;
+const topicFilter = document.getElementById('topic-filter') as HTMLSelectElement;
+const passFilter = document.getElementById('pass-filter') as HTMLSelectElement;
+const inputFilter = document.getElementById('input-filter') as HTMLSelectElement;
+const docFilter = document.getElementById('doc-filter') as HTMLSelectElement;
+const sourceFilter = document.getElementById('source-filter') as HTMLSelectElement;
+const resetFilters = document.getElementById('reset-filters') as HTMLButtonElement;
 const shaderList = document.getElementById('shader-list') as HTMLElement;
 const summary = document.getElementById('corpus-summary') as HTMLElement;
 const title = document.getElementById('shader-title') as HTMLElement;
@@ -237,6 +243,27 @@ const previewStatusLabels: Record<string, string> = {
   'unsupported-volume': 'Volume 受限',
 };
 
+const passLabels: Record<string, string> = {
+  image: 'Image',
+  buffer: 'Buffer',
+  common: 'Common',
+  sound: 'Sound',
+  cubemap: 'Cubemap',
+};
+
+const inputLabels: Record<string, string> = {
+  texture: 'Texture',
+  buffer: 'Buffer',
+  cubemap: 'Cubemap',
+  keyboard: 'Keyboard',
+  music: 'Music',
+  musicstream: 'Musicstream',
+  mic: 'Mic',
+  video: 'Video',
+  webcam: 'Webcam',
+  volume: 'Volume',
+};
+
 const fallbackCapability: PreviewCapabilityRecord = {
   id: '',
   name: '',
@@ -286,6 +313,79 @@ function badgeClass(status: PreviewCapabilityStatus | 'unknown'): string {
 function countsText(counts: Record<PreviewCapabilityStatus, number> | undefined): string {
   if (!counts) return '';
   return `完整 ${counts.complete} | 视觉 ${counts['visual-only']} | 媒体缺失 ${counts['missing-media']} | 音频受限 ${counts['unsupported-audio']} | 视频受限 ${counts['unsupported-video']} | Volume 受限 ${counts['unsupported-volume']}`;
+}
+
+function countKeys(records: KnowledgeRecord[], read: (record: KnowledgeRecord) => string[]): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const record of records) {
+    for (const key of new Set(read(record).filter(Boolean))) {
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+  }
+  return counts;
+}
+
+function populateCountSelect(
+  select: HTMLSelectElement,
+  allLabel: string,
+  counts: Map<string, number>,
+  labels: Record<string, string>,
+  preferredOrder: string[],
+): void {
+  const previous = select.value;
+  select.innerHTML = '';
+
+  const allOption = document.createElement('option');
+  allOption.value = 'all';
+  allOption.textContent = allLabel;
+  select.appendChild(allOption);
+
+  const ordered = [
+    ...preferredOrder.filter((key) => counts.has(key)),
+    ...Array.from(counts.keys())
+      .filter((key) => !preferredOrder.includes(key))
+      .sort((a, b) => (labels[a] ?? a).localeCompare(labels[b] ?? b)),
+  ];
+
+  for (const key of ordered) {
+    const option = document.createElement('option');
+    option.value = key;
+    option.textContent = `${labels[key] ?? key} (${counts.get(key)})`;
+    select.appendChild(option);
+  }
+
+  select.value = Array.from(select.options).some((option) => option.value === previous) ? previous : 'all';
+}
+
+function setupFilterOptions(records: KnowledgeRecord[], capabilities: PreviewCapabilityFile): void {
+  populateCountSelect(
+    capabilityFilter,
+    '全部能力',
+    new Map(Object.entries(capabilities.counts ?? {}).filter(([, count]) => count > 0)),
+    previewStatusLabels,
+    Object.keys(previewStatusLabels),
+  );
+  populateCountSelect(
+    topicFilter,
+    '全部主题',
+    countKeys(records, (record) => record.topics ?? []),
+    topicLabels,
+    Object.keys(topicLabels),
+  );
+  populateCountSelect(
+    passFilter,
+    '全部 Pass',
+    countKeys(records, (record) => Object.keys(record.pass_types ?? {})),
+    passLabels,
+    Object.keys(passLabels),
+  );
+  populateCountSelect(
+    inputFilter,
+    '全部输入',
+    countKeys(records, (record) => Object.keys(record.input_types ?? {})),
+    inputLabels,
+    Object.keys(inputLabels),
+  );
 }
 
 function selectDetailTab(tab: DetailTab): void {
@@ -465,6 +565,49 @@ function capabilityMatches(entry: CatalogEntry): boolean {
   const selected = capabilityFilter.value;
   if (selected === 'all') return true;
   return capabilityFor(entry).status === selected;
+}
+
+function topicMatches(entry: CatalogEntry): boolean {
+  const selected = topicFilter.value;
+  if (selected === 'all') return true;
+  return Boolean(knowledgeFor(entry)?.topics.includes(selected));
+}
+
+function passMatches(entry: CatalogEntry): boolean {
+  const selected = passFilter.value;
+  if (selected === 'all') return true;
+  const record = knowledgeFor(entry);
+  const capability = capabilityFor(entry);
+  return Boolean(record?.pass_types[selected] || capability.pass_types[selected]);
+}
+
+function inputMatches(entry: CatalogEntry): boolean {
+  const selected = inputFilter.value;
+  if (selected === 'all') return true;
+  const record = knowledgeFor(entry);
+  const capability = capabilityFor(entry);
+  return Boolean(record?.input_types[selected] || capability.input_types[selected]);
+}
+
+function docMatches(entry: CatalogEntry): boolean {
+  const selected = docFilter.value;
+  if (selected === 'all') return true;
+  const record = knowledgeFor(entry);
+  if (selected === 'missing') return !record;
+  if (!record) return false;
+  if (selected === 'draft') return record.deep_status === 'structured_draft_from_generated_card';
+  if (selected === 'limited') return /(limited|failed|inconclusive|restricted|issue)/.test(record.deep_status);
+  if (selected === 'reviewed') return record.deep_status !== 'structured_draft_from_generated_card';
+  return true;
+}
+
+function sourceMatches(entry: CatalogEntry): boolean {
+  const selected = sourceFilter.value;
+  if (selected === 'all') return true;
+  const hasSource = Boolean(knowledgeFor(entry)?.source_files.length);
+  if (selected === 'has-source') return hasSource;
+  if (selected === 'missing-source') return !hasSource;
+  return true;
 }
 
 function patchShaderForPreview(shader: ShadertoyShader): ShadertoyShader {
@@ -1107,11 +1250,30 @@ function selectEntryById(id: string | null): CatalogEntry | undefined {
 
 function updateFilter(): void {
   const query = search.value;
-  filtered = catalog.filter((entry) => capabilityMatches(entry) && matches(entry, query));
+  filtered = catalog.filter((entry) =>
+    capabilityMatches(entry) &&
+    topicMatches(entry) &&
+    passMatches(entry) &&
+    inputMatches(entry) &&
+    docMatches(entry) &&
+    sourceMatches(entry) &&
+    matches(entry, query)
+  );
   if (query.trim()) {
     filtered.sort((a, b) => matchScore(b, query) - matchScore(a, query) || b.likes - a.likes);
   }
   renderShaderList();
+}
+
+function resetAllFilters(): void {
+  search.value = '';
+  capabilityFilter.value = 'all';
+  topicFilter.value = 'all';
+  passFilter.value = 'all';
+  inputFilter.value = 'all';
+  docFilter.value = 'all';
+  sourceFilter.value = 'all';
+  updateFilter();
 }
 
 async function main(): Promise<void> {
@@ -1148,14 +1310,20 @@ async function main(): Promise<void> {
   subtitleById = new Map(subtitles.subtitles.map((record) => [record.id, record]));
   capabilityById = new Map(capabilities.capabilities.map((record) => [record.id, record]));
   relatedById = new Map(relatedIndex.entries.map((record) => [record.id, record]));
+  setupFilterOptions(knowledgeRecords, capabilities);
   summary.textContent = `${index.total} 个 shader | ${subtitleById.size} 条中文副标题 | ${knowledgeById.size} 篇中文深读 | ${relatedById.size} 组相似索引 | ${countsText(capabilities.counts)}`;
   renderShaderList();
 
   search.addEventListener('input', () => {
     updateFilter();
   });
-  capabilityFilter.addEventListener('change', () => {
-    updateFilter();
+  for (const select of [capabilityFilter, topicFilter, passFilter, inputFilter, docFilter, sourceFilter]) {
+    select.addEventListener('change', () => {
+      updateFilter();
+    });
+  }
+  resetFilters.addEventListener('click', () => {
+    resetAllFilters();
   });
   audioPlay.addEventListener('click', () => {
     void playCurrentSound();

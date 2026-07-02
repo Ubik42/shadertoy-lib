@@ -14,6 +14,7 @@
 - Web 查看器已支持本地渲染、中文分析、GLSL 源码、深读原文和原始信息查看。
 - Web 查看器已接入静态相似关系索引，详情页可查看同类 shader、匹配依据、Shadertoy URL 和深读跳转。
 - Web 查看器已支持预览能力 badge、能力筛选和详情说明。
+- Web 查看器已支持主题、Pass 类型、输入类型、深读状态和本地源码状态的结构化筛选。
 - Web 查看器已支持 `sound` pass：离屏生成 30 秒 stereo 音频 buffer，并通过 WebAudio 播放。
 - Web 查看器已支持 `music` / `musicstream` FFT/waveform 纹理、`mic`、`video`、`webcam` 和 Shadertoy BIN `volume` atlas 采样。
 - 运行时仍需要对外部音乐流、浏览器授权输入和复杂 volume shader 做样本抽检。
@@ -175,10 +176,11 @@ RenderDoc 源码已拉取到 `D:\_reference\github\baldurk\renderdoc`，适合�
 - 详情页新增“相似参考”tab，读取 `curation/knowledge/generated/related-index.json`。
 - 每条相似参考展示中文副标题、主题、预览能力、相似分数、匹配词、Shadertoy URL，并可直接切换到对应 shader 或打开深读原文。
 - 侧栏 corpus summary 展示相似索引覆盖数量，便于确认静态索引是否已加载。
+- 侧栏新增结构化筛选器：预览能力、主题、Pass、输入、深读状态、本地源码状态，并提供一键重置。
+- 主题、Pass、输入和预览能力筛选项按当前知识索引动态生成计数。
 
 待做：
 
-- 过滤器：主题、pass 类型、输入类型、是否有深读、是否有源码、是否完整可预览。
 - 列表虚拟滚动，避免数据扩到 1000+ 后性能下降。
 - 源码搜索和 pass 快速跳转。
 - 同屏显示截图、实时渲染和中文分析。
@@ -210,7 +212,7 @@ RenderDoc 源码已拉取到 `D:\_reference\github\baldurk\renderdoc`，适合�
 3. 将 51 条结构化草稿逐步升级为人工深读文档。
 4. 拆分 `build-knowledge-index.ts`，避免知识库逻辑继续膨胀。
 5. 继续拆分 `preview/main.ts`，把 data loading、search/filter、renderer lifecycle、source/markdown/related panels 拆成模块。
-6. 给 Web 查看器补主题、pass 类型、输入类型、深读/源码/预览能力过滤器。
+6. 给 Web 查看器补列表虚拟滚动、源码搜索、pass 快速跳转和截图/实时渲染/中文分析同屏视图。
 7. 增加向量索引或更强的中文语义检索，用于弥补纯关键词搜索。
 8. 按 capability 类别扩展 `render:samples` 抽样验证。
 9. RenderDoc 证据包保持为后续可选增强，先不进入当前主线。

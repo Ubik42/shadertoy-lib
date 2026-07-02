@@ -74,9 +74,15 @@ input {
 }
 
 #search:focus,
-.filter-control select:focus {
+.filter-control select:focus,
+.filter-reset:focus-visible {
   border-color: #5fb8a6;
   box-shadow: 0 0 0 2px rgba(95, 184, 166, 0.18);
+}
+
+.filter-grid {
+  display: grid;
+  gap: 8px;
 }
 
 .filter-control {
@@ -95,6 +101,23 @@ input {
   border: 1px solid #383a35;
   border-radius: 6px;
   background: #10110f;
+  color: #f3f0e8;
+  outline: none;
+}
+
+.filter-reset {
+  width: 100%;
+  min-height: 32px;
+  border: 1px solid #383a35;
+  border-radius: 6px;
+  background: #191a17;
+  color: #d4cec0;
+  cursor: pointer;
+}
+
+.filter-reset:hover,
+.filter-reset:focus-visible {
+  border-color: #5fb8a6;
   color: #f3f0e8;
   outline: none;
 }
