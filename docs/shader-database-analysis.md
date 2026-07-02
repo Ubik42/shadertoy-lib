@@ -118,4 +118,5 @@ Pass 类型：
 - `reports/shader-records.jsonl` 已经把每个 shader 转成一行检索记录，里面包含 `promptText` 字段，可直接用于向量化或关键词检索。
 - 当前主知识库入口是 `curation/knowledge/generated/shader-index.json/jsonl` 和 `search-index.json`；CLI 用 `npm run knowledge:query`，本地 AI 调用服务用 `npm run knowledge:serve`。
 - `knowledge:serve` 提供 `/search`、`/shader/<id>`、`/topics` 和 `/context`，可以直接返回 compact context 或按任务组合多个 shader 的上下文包。
+- `npm run knowledge:validate` 和 `npm run knowledge:smoke` 已作为当前知识库质量门禁，分别验证索引一致性和 HTTP 服务关键端点。
 - 生成式 AI 后续可以先检索相似 shader，再读取对应 `shader.json` 和 `.glsl`，用“参考结构 + 用户描述”生成新 shader。

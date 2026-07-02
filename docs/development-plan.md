@@ -91,10 +91,11 @@
 - POST `/context` 支持传入 `q`、`topic`、`ids`、`filters`、`task` 和 `max_chars`，返回结构化结果和 AI 上下文包。
 - 支持 `topic`、`has_render`、`has_source`、`audio`、`preview`、`rights` 等过滤条件。
 - `knowledge:query` 增加 `--context`、`--has-source`、`--has-render`、`--audio`、`--preview` 和 `--rights`。
+- 增加 `npm run knowledge:validate`，检查索引 schema、路径、倒排索引、topic、preview capability 和 manifest 一致性。
+- 增加 `npm run knowledge:smoke`，随机端口启动服务并测试 `/health`、`/search`、`/shader`、`/topics`、GET/POST `/context`。
 
 待做：
 
-- 增加 schema 校验和服务端 smoke test，避免索引字段变更时接口静默退化。
 - 增加向量索引或更强的中文语义检索，用于弥补纯关键词搜索。
 
 ## P1：架构与维护

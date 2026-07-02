@@ -1,0 +1,166 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import type { KnowledgeRecord, SearchIndex } from '../src/knowledge/search.js';
+
+interface ManifestFile {
+  stats?: {
+    shader_count?: number;
+    render_available?: number;
+    source_available?: number;
+  };
+  outputs?: Record<string, string>;
+}
+
+interface PreviewCapabilityFile {
+  total: number;
+  capabilities: Array<{ id: string; status: string; label: string }>;
+}
+
+interface TopicFile {
+  id: string;
+  count: number;
+  records: Array<{ id: string; document_path: string; render_sample: string }>;
+}
+
+const repoRoot = resolve(process.cwd());
+const generatedDir = 'curation/knowledge/generated';
+const errors: string[] = [];
+const warnings: string[] = [];
+
+function readJson<T>(path: string): T {
+  return JSON.parse(readFileSync(resolve(repoRoot, path), 'utf8')) as T;
+}
+
+function existsRepo(path: string | undefined): boolean {
+  return Boolean(path && existsSync(resolve(repoRoot, path)));
+}
+
+function requireCondition(condition: boolean, message: string): void {
+  if (!condition) errors.push(message);
+}
+
+function warnCondition(condition: boolean, message: string): void {
+  if (!condition) warnings.push(message);
+}
+
+function validateRecords(records: KnowledgeRecord[]): Set<string> {
+  const seen = new Set<string>();
+
+  records.forEach((record, index) => {
+    const prefix = `${record.id || `record#${index}`}`;
+    requireCondition(/^[A-Za-z0-9]{6}$/.test(record.id), `${prefix}: invalid shader id`);
+    requireCondition(!seen.has(record.id), `${prefix}: duplicate id`);
+    seen.add(record.id);
+
+    requireCondition(typeof record.name === 'string' && record.name.length > 0, `${prefix}: missing name`);
+    requireCondition(typeof record.author === 'string' && record.author.length > 0, `${prefix}: missing author`);
+    requireCondition(record.source_url === `https://www.shadertoy.com/view/${record.id}`, `${prefix}: bad source_url`);
+    requireCondition(Array.isArray(record.topics) && record.topics.length > 0, `${prefix}: missing topics`);
+    requireCondition(Array.isArray(record.shadertoy_tags), `${prefix}: bad shadertoy_tags`);
+    requireCondition(Boolean(record.zh_subtitle), `${prefix}: missing zh_subtitle`);
+    requireCondition(Boolean(record.rewritten_summary || record.visual_summary || record.original_description), `${prefix}: missing summary text`);
+    requireCondition(Boolean(record.ai_context), `${prefix}: missing ai_context`);
+    requireCondition(existsRepo(record.document_path), `${prefix}: document_path missing on disk`);
+    requireCondition(existsRepo(record.local_folder), `${prefix}: local_folder missing on disk`);
+
+    if (record.source_available !== false) {
+      requireCondition((record.source_files?.length ?? 0) > 0, `${prefix}: source_available but no source_files`);
+      for (const sourceFile of record.source_files ?? []) {
+        requireCondition(existsRepo(sourceFile), `${prefix}: source file missing ${sourceFile}`);
+      }
+    }
+
+    if (record.render_available) {
+      requireCondition(existsRepo(record.render_sample), `${prefix}: render_sample missing on disk`);
+    } else {
+      warnCondition(!record.render_sample || existsRepo(record.render_sample), `${prefix}: render_sample path does not exist`);
+    }
+  });
+
+  return seen;
+}
+
+function validateSearchIndex(index: SearchIndex, recordIds: Set<string>, recordCount: number): void {
+  requireCondition(index.schema_version === 1, 'search-index: unsupported schema_version');
+  requireCondition(index.records.length === recordCount, `search-index: records length ${index.records.length} != ${recordCount}`);
+
+  for (const record of index.records) {
+    requireCondition(recordIds.has(record.id), `search-index: unknown record id ${record.id}`);
+    requireCondition(Boolean(record.summary), `search-index: ${record.id} missing summary`);
+  }
+
+  for (const [term, postings] of Object.entries(index.terms)) {
+    requireCondition(term.length > 0, 'search-index: empty term');
+    requireCondition(Array.isArray(postings), `search-index: postings for ${term} is not an array`);
+    for (const posting of postings) {
+      requireCondition(recordIds.has(posting.id), `search-index: term ${term} points to unknown id ${posting.id}`);
+      requireCondition(Number.isFinite(posting.weight) && posting.weight > 0, `search-index: bad weight for ${term}/${posting.id}`);
+    }
+  }
+}
+
+function validatePreviewCapabilities(file: PreviewCapabilityFile, recordIds: Set<string>, recordCount: number): void {
+  requireCondition(file.total === recordCount, `preview-capabilities: total ${file.total} != ${recordCount}`);
+  requireCondition(file.capabilities.length === recordCount, `preview-capabilities: length ${file.capabilities.length} != ${recordCount}`);
+  for (const capability of file.capabilities) {
+    requireCondition(recordIds.has(capability.id), `preview-capabilities: unknown id ${capability.id}`);
+    requireCondition(Boolean(capability.status), `preview-capabilities: ${capability.id} missing status`);
+    requireCondition(Boolean(capability.label), `preview-capabilities: ${capability.id} missing label`);
+  }
+}
+
+function validateTopics(topics: TopicFile[], recordIds: Set<string>): void {
+  requireCondition(topics.length > 0, 'topics: no topic records');
+  for (const topic of topics) {
+    requireCondition(Boolean(topic.id), 'topics: missing topic id');
+    requireCondition(topic.count === topic.records.length, `topics: ${topic.id} count ${topic.count} != records ${topic.records.length}`);
+    for (const record of topic.records) {
+      requireCondition(recordIds.has(record.id), `topics: ${topic.id} points to unknown id ${record.id}`);
+      requireCondition(existsRepo(record.document_path), `topics: ${topic.id}/${record.id} missing document`);
+      warnCondition(!record.render_sample || existsRepo(record.render_sample), `topics: ${topic.id}/${record.id} render sample missing`);
+    }
+  }
+}
+
+function validateManifest(manifest: ManifestFile, records: KnowledgeRecord[]): void {
+  const renderAvailable = records.filter((record) => record.render_available).length;
+  const sourceAvailable = records.filter((record) => record.source_available !== false).length;
+
+  requireCondition(manifest.stats?.shader_count === records.length, `manifest: shader_count ${manifest.stats?.shader_count} != ${records.length}`);
+  requireCondition(manifest.stats?.render_available === renderAvailable, `manifest: render_available ${manifest.stats?.render_available} != ${renderAvailable}`);
+  requireCondition(manifest.stats?.source_available === sourceAvailable, `manifest: source_available ${manifest.stats?.source_available} != ${sourceAvailable}`);
+
+  for (const [key, path] of Object.entries(manifest.outputs ?? {})) {
+    if (path.includes('*')) continue;
+    requireCondition(existsRepo(path), `manifest: output ${key} missing at ${path}`);
+  }
+}
+
+function main(): void {
+  const records = readJson<KnowledgeRecord[]>(`${generatedDir}/shader-index.json`);
+  const searchIndex = readJson<SearchIndex>(`${generatedDir}/search-index.json`);
+  const previewCapabilities = readJson<PreviewCapabilityFile>(`${generatedDir}/preview-capabilities.json`);
+  const topics = readJson<TopicFile[]>(`${generatedDir}/topics.json`);
+  const manifest = readJson<ManifestFile>(`${generatedDir}/manifest.json`);
+
+  const recordIds = validateRecords(records);
+  validateSearchIndex(searchIndex, recordIds, records.length);
+  validatePreviewCapabilities(previewCapabilities, recordIds, records.length);
+  validateTopics(topics, recordIds);
+  validateManifest(manifest, records);
+
+  console.log(`[knowledge:validate] records=${records.length} topics=${topics.length} warnings=${warnings.length}`);
+  for (const warning of warnings.slice(0, 20)) console.warn(`[knowledge:validate:warn] ${warning}`);
+  if (warnings.length > 20) console.warn(`[knowledge:validate:warn] ... ${warnings.length - 20} more`);
+
+  if (errors.length > 0) {
+    for (const error of errors.slice(0, 80)) console.error(`[knowledge:validate:error] ${error}`);
+    if (errors.length > 80) console.error(`[knowledge:validate:error] ... ${errors.length - 80} more`);
+    process.exitCode = 1;
+    return;
+  }
+
+  console.log('[knowledge:validate] ok');
+}
+
+main();

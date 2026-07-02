@@ -166,6 +166,15 @@ npm run knowledge:serve -- --port=8765
 - `GET /context?q=...&limit=...`：直接返回适合塞给 AI 的纯文本上下文包。
 - `POST /context`：传入 `q`、`topic`、`ids`、`filters`、`task`、`max_chars`，返回结构化结果和 `context_pack`。
 
+知识库门禁：
+
+```powershell
+npm run knowledge:validate
+npm run knowledge:smoke
+```
+
+`knowledge:validate` 检查索引 schema、路径、倒排索引、topic、preview capability 和 manifest 一致性；`knowledge:smoke` 会启动随机端口服务并测试 `/health`、`/search`、`/shader`、`/topics`、GET/POST `/context`。
+
 ## Web 查看器
 
 启动本地查看器：
@@ -199,6 +208,8 @@ http://127.0.0.1:5177/preview/
 ```powershell
 npm run typecheck
 npm run build
+npm run knowledge:validate
+npm run knowledge:smoke
 npm run ingest:shader-json-backfill -- assets/sample-shaders
 npm run ingest:assets-backfill -- assets/sample-shaders
 npm run ingest:catalog-rebuild -- assets/sample-shaders
