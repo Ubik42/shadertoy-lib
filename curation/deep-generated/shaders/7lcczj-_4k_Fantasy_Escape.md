@@ -62,6 +62,15 @@ Pico-8 风格 4k intro 时间轴 shader。它用整数编码像素字体和 16 �
 - 如果能镜像音乐流，再验证音乐同步与画面节拍是否一致。
 - 把 `String6()` 和 Pico-8 palette 作为 retro UI/intro 技巧条目。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 `musicstream` 缺口、预览只覆盖 intro 文本阶段和 4k intro 时间轴复杂度；需要明确缺音乐对画面的实际影响。
+- Pass / 状态结构：单 Image pass。`Letters[]` 和 `String6()` 用整数 bit mask 打 3x5 字体，`Pal[16]` 固定 Pico-8 调色板；`musictime=iTime`，`beat/beatid/mesureid` 按时间切分演出段落；`map` 用盒子/KIFS 折叠和少量圆环生成中段 SDF 几何；`cam` 随小节随机旋转；`mainImage` 串联低分辨率像素空间、glitch、palette quantization、intro/outro 字幕和 letterbox。
+- 资源判断：没有模型资源，也没有贴图资源；SoundCloud musicstream 在 metadata 里存在，但当前源码没有采样 `iChannel0`，并明确用 `iTime` 替代 `iChannelTime[0]`。缺音乐会影响原始演出同步验证，不阻止画面按时间推进。
+- 当前预览问题：截图停在前几秒 PICO-8 文本阶段，不能代表后续 SDF 几何、palette 解锁、glitch 和 outro。
+- 后续排查动作：为 renderer 增加固定 time offset 批量截图，至少抽 5s/25s/45s/70s/95s；知识库拆“整数字体压缩”“Pico-8 palette quantization”“beatid 时间轴编排”条目。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/7lcczj-_4k_Fantasy_Escape.md`

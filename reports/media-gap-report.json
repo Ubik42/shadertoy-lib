@@ -553,6 +553,7 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "fractal-folding",
         "volumetric-clouds",
         "water-terrain-nature",
         "postprocessing",

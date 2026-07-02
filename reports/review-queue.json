@@ -6,8 +6,8 @@
   "totals": {
     "shader_count": 663,
     "queued_count": 361,
-    "p0": 88,
-    "p1": 137,
+    "p0": 84,
+    "p1": 141,
     "p2": 136
   },
   "counts_by_category": {
@@ -20,229 +20,14 @@
     "interaction-audit": 58,
     "missing-media": 57,
     "rights-risk-review": 26,
-    "second-pass-reviewed": 22
+    "second-pass-reviewed": 26
   },
   "counts_by_priority": {
-    "P0": 88,
-    "P1": 137,
+    "P0": 84,
+    "P1": 141,
     "P2": 136
   },
   "queue": [
-    {
-      "id": "XsfGzH",
-      "name": "Star Nursery",
-      "zh_subtitle": "基于 IQ Clouds 的星云育星区 shader",
-      "author": "Dave_Hoskins",
-      "likes": 224,
-      "sequence": 289,
-      "priority": "P0",
-      "score": 86,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Uses volume input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XsfGzH",
-      "document_path": "curation/deep-generated/shaders/XsfGzH-Star_Nursery.md",
-      "local_folder": "assets/love-top-1000/000224-XsfGzH-Star_Nursery",
-      "render_sample": "artifacts/render-samples/XsfGzH-Star_Nursery.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "simulation-fluid",
-        "space-energy",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1,
-        "texture": 2,
-        "volume": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/bumani/berlin-cocktail-bar-transit"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "WsSBzh",
-      "name": "Selfie Girl",
-      "zh_subtitle": "复杂的程序化角色 SDF shader",
-      "author": "iq",
-      "likes": 649,
-      "sequence": 29,
-      "priority": "P0",
-      "score": 85,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 29).",
-        "Deep status needs follow-up: reviewed_code_render_failed.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses volume input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WsSBzh",
-      "document_path": "curation/deep-generated/shaders/WsSBzh-Selfie_Girl.md",
-      "local_folder": "assets/love-top-1000/000649-WsSBzh-Selfie_Girl",
-      "render_sample": "artifacts/render-samples/WsSBzh-Selfie_Girl.png",
-      "deep_status": "reviewed_code_render_failed",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 3,
-        "texture": 4,
-        "volume": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "7lcczj",
-      "name": "[4k] Fantasy Escape",
-      "zh_subtitle": "Pico-8 风格 4k intro 时间轴 shader",
-      "author": "NuSan",
-      "likes": 148,
-      "sequence": 645,
-      "priority": "P0",
-      "score": 83,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_visual_and_code_musicstream_limited.",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/7lcczj",
-      "document_path": "curation/deep-generated/shaders/7lcczj-_4k_Fantasy_Escape.md",
-      "local_folder": "assets/love-top-1000/000148-7lcczj-_4k_Fantasy_Escape",
-      "render_sample": "artifacts/render-samples/7lcczj-_4k_Fantasy_Escape.png",
-      "deep_status": "reviewed_visual_and_code_musicstream_limited",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "postprocessing",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/nusan_fx/fantasy-escape"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MdKXRy",
-      "name": "single pass CFD",
-      "zh_subtitle": "单 buffer 自反馈的流体/CFD 实验",
-      "author": "flockaroo",
-      "likes": 194,
-      "sequence": 383,
-      "priority": "P0",
-      "score": 81,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdKXRy",
-      "document_path": "curation/deep-generated/shaders/MdKXRy-single_pass_CFD.md",
-      "local_folder": "assets/love-top-1000/000194-MdKXRy-single_pass_CFD",
-      "render_sample": "artifacts/render-samples/MdKXRy-single_pass_CFD.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "visual-only",
-      "topics": [
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
     {
       "id": "ltffzl",
       "name": "Heartfelt",
@@ -5923,6 +5708,181 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "XsfGzH",
+      "name": "Star Nursery",
+      "zh_subtitle": "基于 IQ Clouds 的星云育星区 shader",
+      "author": "Dave_Hoskins",
+      "likes": 224,
+      "sequence": 289,
+      "priority": "P1",
+      "score": 62,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Uses volume input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XsfGzH",
+      "document_path": "curation/deep-generated/shaders/XsfGzH-Star_Nursery.md",
+      "local_folder": "assets/love-top-1000/000224-XsfGzH-Star_Nursery",
+      "render_sample": "artifacts/render-samples/XsfGzH-Star_Nursery.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1,
+        "texture": 2,
+        "volume": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch1:https://soundcloud.com/bumani/berlin-cocktail-bar-transit"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "WsSBzh",
+      "name": "Selfie Girl",
+      "zh_subtitle": "复杂的程序化角色 SDF shader",
+      "author": "iq",
+      "likes": 649,
+      "sequence": 29,
+      "priority": "P1",
+      "score": 61,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 29).",
+        "Deep status needs follow-up: reviewed_code_render_failed.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses volume input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/WsSBzh",
+      "document_path": "curation/deep-generated/shaders/WsSBzh-Selfie_Girl.md",
+      "local_folder": "assets/love-top-1000/000649-WsSBzh-Selfie_Girl",
+      "render_sample": "artifacts/render-samples/WsSBzh-Selfie_Girl.png",
+      "deep_status": "reviewed_code_render_failed",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 3,
+        "texture": 4,
+        "volume": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "7lcczj",
+      "name": "[4k] Fantasy Escape",
+      "zh_subtitle": "Pico-8 风格 4k intro 时间轴 shader",
+      "author": "NuSan",
+      "likes": 148,
+      "sequence": 645,
+      "priority": "P1",
+      "score": 59,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_visual_and_code_musicstream_limited.",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/7lcczj",
+      "document_path": "curation/deep-generated/shaders/7lcczj-_4k_Fantasy_Escape.md",
+      "local_folder": "assets/love-top-1000/000148-7lcczj-_4k_Fantasy_Escape",
+      "render_sample": "artifacts/render-samples/7lcczj-_4k_Fantasy_Escape.png",
+      "deep_status": "reviewed_visual_and_code_musicstream_limited",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "postprocessing",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/nusan_fx/fantasy-escape"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "MlscWX",
       "name": "Turn n' Burn",
       "zh_subtitle": "多 pass 飞行演示 shader",
@@ -6140,6 +6100,56 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "MdKXRy",
+      "name": "single pass CFD",
+      "zh_subtitle": "单 buffer 自反馈的流体/CFD 实验",
+      "author": "flockaroo",
+      "likes": 194,
+      "sequence": 383,
+      "priority": "P1",
+      "score": 57,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_limited.",
+        "Preview capability is visual-only.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MdKXRy",
+      "document_path": "curation/deep-generated/shaders/MdKXRy-single_pass_CFD.md",
+      "local_folder": "assets/love-top-1000/000194-MdKXRy-single_pass_CFD",
+      "render_sample": "artifacts/render-samples/MdKXRy-single_pass_CFD.png",
+      "deep_status": "reviewed_code_preview_limited",
+      "preview_capability": "visual-only",
+      "topics": [
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "keyboard": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
     },
     {
       "id": "ldScDh",

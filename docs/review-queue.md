@@ -6,16 +6,16 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 - Shader records: 663
 - Queued records: 361
-- P0: 88
-- P1: 137
+- P0: 84
+- P1: 141
 - P2: 136
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
-| P0 | 88 |
-| P1 | 137 |
+| P0 | 84 |
+| P1 | 141 |
 | P2 | 136 |
 
 ## Category Counts
@@ -31,16 +31,12 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | interaction-audit | 58 |
 | missing-media | 57 |
 | rights-risk-review | 26 |
-| second-pass-reviewed | 22 |
+| second-pass-reviewed | 26 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Categories | Reasons |
 |---|---:|---|---|---|---|
-| P0 | 86 | [Star Nursery<br>基于 IQ Clouds 的星云育星区 shader](../curation/deep-generated/shaders/XsfGzH-Star_Nursery.md) | XsfGzH | complex-technique, media-runtime-audit, missing-media, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Path tracing / ray tracing topic needs second-pass explanation. |
-| P0 | 85 | [Selfie Girl<br>复杂的程序化角色 SDF shader](../curation/deep-generated/shaders/WsSBzh-Selfie_Girl.md) | WsSBzh | complex-technique, media-runtime-audit, multi-pass-feedback, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 29).<br>Deep status needs follow-up: reviewed_code_render_failed.<br>Multi-pass feedback or two-plus buffer passes. |
-| P0 | 83 | [[4k] Fantasy Escape<br>Pico-8 风格 4k intro 时间轴 shader](../curation/deep-generated/shaders/7lcczj-_4k_Fantasy_Escape.md) | 7lcczj | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_visual_and_code_musicstream_limited.<br>Preview capability is missing-media.<br>1 missing media input(s). |
-| P0 | 81 | [single pass CFD<br>单 buffer 自反馈的流体/CFD 实验](../curation/deep-generated/shaders/MdKXRy-single_pass_CFD.md) | MdKXRy | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation. |
 | P0 | 80 | [Heartfelt<br>屏幕空间雨窗 shader](../curation/deep-generated/shaders/ltffzl-Heartfelt.md) | ltffzl | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 8).<br>Preview capability is missing-media.<br>2 missing media input(s). |
 | P0 | 80 | [Luminescence<br>程序深海水母群渲染器](../curation/deep-generated/shaders/4sXBRn-Luminescence.md) | 4sXBRn | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 98).<br>Preview capability is missing-media.<br>1 missing media input(s). |
 | P0 | 80 | [Dust [417 Chars]<br>把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...](../curation/deep-generated/shaders/cdG3Wd-Dust_417_Chars_.md) | cdG3Wd | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 161).<br>Preview capability is missing-media.<br>1 missing media input(s). |
@@ -117,5 +113,9 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P0 | 53 | [Tentacle Object<br>基于 spherical Fibonacci 点分布的有机触须...](../curation/deep-generated/shaders/3tXXRn-Tentacle_Object.md) | 3tXXRn | complex-technique, media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_failed.<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Uses volume input. |
 | P0 | 53 | [Lightsaber Duel<br>程序动画光剑对决 shader](../curation/deep-generated/shaders/lsVXRh-Lightsaber_Duel.md) | lsVXRh | complex-technique, media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_failed.<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Uses volume input. |
 | P0 | 53 | [Whack-A-Mole Pistons<br>CC0 的程序化活塞阵列](../curation/deep-generated/shaders/WtXcWB-Whack-A-Mole_Pistons.md) | WtXcWB | complex-technique, media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_failed_cc0.<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Uses volume input. |
+| P0 | 53 | [Elephant<br>复杂的 procedural SDF 象群场景](../curation/deep-generated/shaders/4dKGWm-Elephant.md) | 4dKGWm | multi-pass-feedback, preview-or-render-issue, rights-risk-review | Deep status needs follow-up: reviewed_code_local_preview_issue_restricted_source.<br>Multi-pass feedback or two-plus buffer passes.<br>Rights/status flags require reuse caution. |
+| P0 | 53 | [One Sample Blur<br>利用硬件双线性过滤做 2x2 box blur 的教学 shader](../curation/deep-generated/shaders/MsdGD2-One_Sample_Blur.md) | MsdGD2 | multi-pass-feedback, preview-or-render-issue, rights-risk-review | Deep status needs follow-up: reviewed_code_local_preview_issue_cc_by_nc_sa_3.<br>Multi-pass feedback or two-plus buffer passes.<br>Rights/status flags require reuse caution. |
+| P0 | 49 | [Techno Song (sound)<br>GPU techno song + 可视化界面](../curation/deep-generated/shaders/sls3WM-Techno_Song_sound_.md) | sls3WM | media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_visual_and_code_sound_limited.<br>Contains sound pass; needs audio render/listening sample. |
+| P0 | 47 | [tardigrade<br>多 pass 的程序化水熊虫模型](../curation/deep-generated/shaders/ldcyW4-tardigrade.md) | ldcyW4 | multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Multi-pass feedback or two-plus buffer passes. |
 | ... | ... | ... | ... | ... | 281 more in JSON report |
 

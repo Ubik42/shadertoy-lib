@@ -36,3 +36,12 @@ deep_status: reviewed_visual_and_code
 - 源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。
 - 明确基于 IQ 的 Clouds，需要保留派生来源。
 - 物理上不是真实恒星形成模拟，主要是艺术化体积云。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 Top 复杂体积样本、`musicstream` 缺口和 volume 资源审计；已有有效截图，但需要澄清声音和 3D 噪声输入的真实角色。
+- Pass / 状态结构：单 Image pass 完成全部画面。`noise(vec3)` 从 `iChannel2` 的 volume 纹理采样 3D 噪声，`fbm` 叠加多层云密度；`map` 用 `0.01-p.y` 和 fBm 生成红紫星云密度/颜色，并用 `pow(abs(.95-f),26.0)` 提取稀疏发光点；`raymarch` 最多 130 步累积体积 alpha，主函数再叠加太阳高光和射线方向空间的背景星点。
+- 资源判断：没有模型资源；volume 是 3D 噪声资源，ch0/ch3 是 2D 噪声/蓝噪声类辅助纹理。metadata 中的 SoundCloud musicstream 没有被当前 GLSL 读取，属于页面音乐/氛围资源，不是视觉核心输入。
+- 当前预览问题：视觉样本可信，但缺音乐不影响核心画面；后续更重要的是把 volume texture 与 fBm 用法标清，避免误判为外部星云模型。
+- 后续排查动作：拆成“IQ Clouds 改星云配色”“volume fBm 密度场”“噪声阈值提亮星点”三个学习条目；资源索引里把 musicstream 标为非核心依赖。

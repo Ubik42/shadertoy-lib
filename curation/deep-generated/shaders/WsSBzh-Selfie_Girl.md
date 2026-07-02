@@ -41,3 +41,12 @@ deep_status: reviewed_code_render_failed
 - 代码体量大，依赖 3D volume texture 和精确 pass 输入，本地复现成本高。
 - 单个作品的结构高度定制，不适合直接当通用角色引擎。
 - 当前没有可信本地截图，需要后续渲染链路修好后补视觉复核。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 `reviewed_code_render_failed`、volume/sampler3D 编译问题、多 pass 景深和 Top 200 复杂 SDF 角色价值；需要在无截图条件下固化架构事实。
+- Pass / 状态结构：Common 是 SDF/Bezier/noise/camera 库，包含 `sampler3D` 版 `noise1/fbm1` 和 2D fBm 重载。Buffer A 渲染背景，`sdBridge`、`sdForest`、地面材质和 `renderBackground` 输出颜色/深度，并带少量历史相机状态；Buffer B 根据 Buffer A 深度做景深 gather；Image 渲染人物，`sdHair`、`sdHoodie`、`map`、Bezier 细节和 `animTurn/animBlink/animHead` 共同控制头发、脸、衣物、手和自拍设备，再与模糊背景合成。
+- 资源判断：没有模型资源；角色、森林和桥都是程序 SDF。volume 是噪声纹理，2D texture 用于噪声/材质细节，Buffer A/B 是渲染中间结果，不是外部模型或图片人像。
+- 当前预览问题：本地黑屏与 `sampler3D` 精度、`fbm1` 重载和 volume 采样兼容有关；修复 renderer 的 3D texture GLSL 声明后才能补可靠截图。
+- 后续排查动作：拆“Bezier SDF 头发/五官”“程序角色表情动画”“背景深度 + DOF gather”三个专题；预览器要增加 sampler3D 精度声明和 volume overload 回归样例。
