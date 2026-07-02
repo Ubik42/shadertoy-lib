@@ -31,14 +31,41 @@
           <pre id="status" class="status">Preparing renderer...</pre>
         </div>
         <section class="details">
-          <article class="analysis-panel">
+          <div class="detail-tabs" role="tablist" aria-label="Shader 详情">
+            <button class="detail-tab is-active" type="button" data-tab="analysis" role="tab" aria-selected="true">中文分析</button>
+            <button class="detail-tab" type="button" data-tab="source" role="tab" aria-selected="false">GLSL 源码</button>
+            <button class="detail-tab" type="button" data-tab="markdown" role="tab" aria-selected="false">深读原文</button>
+            <button class="detail-tab" type="button" data-tab="meta" role="tab" aria-selected="false">原始信息</button>
+          </div>
+
+          <article id="panel-analysis" class="detail-panel analysis-panel is-active" data-panel="analysis" role="tabpanel">
             <div class="section-title">
               <h3>中文分析</h3>
-              <a id="analysis-doc-link" target="_blank" rel="noreferrer">Markdown 文档</a>
+              <button id="analysis-doc-link" class="text-action" type="button">查看深读原文</button>
             </div>
             <div id="analysis" class="analysis"></div>
           </article>
-          <article class="source-panel">
+
+          <article id="panel-source" class="detail-panel source-code-panel" data-panel="source" role="tabpanel" hidden>
+            <div class="section-title">
+              <h3>GLSL 源码</h3>
+              <a id="source-raw-link" target="_blank" rel="noreferrer" hidden>打开原始文件</a>
+            </div>
+            <div class="source-code-layout">
+              <div id="source-file-list" class="source-file-list" aria-label="源码文件列表"></div>
+              <pre id="source-code" class="source-code">选择一个源码文件。</pre>
+            </div>
+          </article>
+
+          <article id="panel-markdown" class="detail-panel markdown-panel" data-panel="markdown" role="tabpanel" hidden>
+            <div class="section-title">
+              <h3>深读原文</h3>
+              <span id="markdown-path" class="path-label"></span>
+            </div>
+            <pre id="markdown-doc" class="markdown-doc">选择带中文深读的 shader 后查看。</pre>
+          </article>
+
+          <article id="panel-meta" class="detail-panel source-panel" data-panel="meta" role="tabpanel" hidden>
             <h3>原始描述与本地信息</h3>
             <div id="description" class="description"></div>
           </article>

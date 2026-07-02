@@ -49,8 +49,16 @@ type MediaMap = Record<string, string | string[]>;
 type PreviewShader = ShadertoyShader & {
   renderpass?: Array<{
     code?: string;
+    name?: string;
+    type?: string;
   }>;
 };
+type DetailTab = 'analysis' | 'source' | 'markdown' | 'meta';
+interface SourceEntry {
+  label: string;
+  path?: string;
+  code?: string;
+}
 
 const dataRoot = '/assets/love-top-1000';
 const knowledgeUrl = '/curation/knowledge/generated/shader-index.json';
@@ -64,7 +72,14 @@ const description = document.getElementById('description') as HTMLElement;
 const status = document.getElementById('status') as HTMLElement;
 const container = document.getElementById('canvas-container') as HTMLElement;
 const analysis = document.getElementById('analysis') as HTMLElement;
-const analysisDocLink = document.getElementById('analysis-doc-link') as HTMLAnchorElement;
+const analysisDocLink = document.getElementById('analysis-doc-link') as HTMLButtonElement;
+const tabButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tab]'));
+const detailPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-panel]'));
+const sourceFileList = document.getElementById('source-file-list') as HTMLElement;
+const sourceCode = document.getElementById('source-code') as HTMLElement;
+const sourceRawLink = document.getElementById('source-raw-link') as HTMLAnchorElement;
+const markdownDoc = document.getElementById('markdown-doc') as HTMLElement;
+const markdownPath = document.getElementById('markdown-path') as HTMLElement;
 
 let catalog: CatalogEntry[] = [];
 let filtered: CatalogEntry[] = [];
@@ -72,6 +87,9 @@ let currentRenderer: ShadertoyRenderer | null = null;
 let mediaMap: MediaMap = {};
 let knowledgeById = new Map<string, KnowledgeRecord>();
 let selectedId = '';
+let currentSourceEntries: SourceEntry[] = [];
+let currentMarkdownPath = '';
+const textCache = new Map<string, string>();
 
 declare global {
   interface Window {
@@ -99,6 +117,41 @@ const topicLabels: Record<string, string> = {
   'optimization-code-golf': '短代码',
   'visual-composition': '构图风格',
 };
+
+function selectDetailTab(tab: DetailTab): void {
+  for (const button of tabButtons) {
+    const active = button.dataset.tab === tab;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-selected', active ? 'true' : 'false');
+  }
+
+  for (const panel of detailPanels) {
+    const active = panel.dataset.panel === tab;
+    panel.classList.toggle('is-active', active);
+    panel.hidden = !active;
+  }
+}
+
+function basename(path: string): string {
+  return path.split(/[\\/]/).pop() ?? path;
+}
+
+function passName(index: number, pass: { name?: string; type?: string }): string {
+  const rawName = pass.name?.trim() || pass.type?.trim() || `pass_${index + 1}`;
+  return rawName.toLowerCase().endsWith('.glsl') ? rawName : `${rawName}.glsl`;
+}
+
+async function loadText(path: string): Promise<string> {
+  const url = path.startsWith('/') ? path : `/${path}`;
+  const cached = textCache.get(url);
+  if (cached !== undefined) return cached;
+
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+  const text = await res.text();
+  textCache.set(url, text);
+  return text;
+}
 
 function mediaUrl(value: string | string[]): string | string[] {
   if (Array.isArray(value)) return value.map((item) => `${dataRoot}/${item}`);
@@ -279,12 +332,97 @@ function addPills(parent: HTMLElement, values: string[], className = 'pill'): vo
   parent.appendChild(wrap);
 }
 
+async function renderMarkdownDocument(record: KnowledgeRecord | undefined): Promise<void> {
+  if (!record) {
+    currentMarkdownPath = '';
+    markdownPath.textContent = '';
+    markdownDoc.textContent = '这个 shader 还没有中文深读 Markdown 原文。';
+    return;
+  }
+
+  currentMarkdownPath = record.document_path;
+  markdownPath.textContent = record.document_path;
+  markdownDoc.textContent = '正在加载深读原文...';
+
+  try {
+    markdownDoc.textContent = await loadText(record.document_path);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    markdownDoc.textContent = `深读原文加载失败: ${message}`;
+  }
+}
+
+async function selectSourceEntry(index: number): Promise<void> {
+  const entry = currentSourceEntries[index];
+  if (!entry) return;
+
+  const buttons = Array.from(sourceFileList.querySelectorAll<HTMLButtonElement>('.source-file-button'));
+  buttons.forEach((button, buttonIndex) => {
+    button.classList.toggle('is-active', buttonIndex === index);
+  });
+
+  sourceCode.textContent = '正在加载源码...';
+  if (entry.path) {
+    sourceRawLink.hidden = false;
+    sourceRawLink.href = `/${entry.path}`;
+  } else {
+    sourceRawLink.hidden = true;
+    sourceRawLink.removeAttribute('href');
+  }
+
+  try {
+    sourceCode.textContent = entry.code ?? (await loadText(entry.path ?? ''));
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    sourceCode.textContent = `源码加载失败: ${message}`;
+  }
+}
+
+function renderSourceFiles(entry: CatalogEntry, shader?: PreviewShader): void {
+  const record = knowledgeFor(entry);
+  const fromFiles = record?.source_files.map((path) => ({
+    label: basename(path),
+    path,
+  })) ?? [];
+
+  const fromShader = (shader?.renderpass ?? [])
+    .filter((pass) => pass.code)
+    .map((pass, index) => ({
+      label: passName(index, pass),
+      code: pass.code,
+    }));
+
+  currentSourceEntries = fromFiles.length > 0 ? fromFiles : fromShader;
+  sourceFileList.innerHTML = '';
+  sourceRawLink.hidden = true;
+  sourceRawLink.removeAttribute('href');
+
+  if (currentSourceEntries.length === 0) {
+    sourceCode.textContent = '没有找到本地 GLSL 源码。';
+    return;
+  }
+
+  currentSourceEntries.forEach((sourceEntry, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'source-file-button';
+    button.textContent = sourceEntry.label;
+    button.addEventListener('click', () => {
+      void selectSourceEntry(index);
+    });
+    sourceFileList.appendChild(button);
+  });
+
+  void selectSourceEntry(0);
+}
+
 function renderAnalysis(entry: CatalogEntry): void {
   const record = knowledgeFor(entry);
   analysis.innerHTML = '';
 
   if (!record) {
     analysisDocLink.hidden = true;
+    analysisDocLink.onclick = null;
     const empty = document.createElement('div');
     empty.className = 'empty-analysis';
     setText(empty, '这个 shader 还没有接入中文深读文档。当前可以看本地渲染和原始 metadata，后续 deep-generated 批次补完后会自动出现在这里。');
@@ -293,7 +431,12 @@ function renderAnalysis(entry: CatalogEntry): void {
   }
 
   analysisDocLink.hidden = false;
-  analysisDocLink.href = `/${record.document_path}`;
+  analysisDocLink.onclick = () => {
+    selectDetailTab('markdown');
+    if (currentMarkdownPath !== record.document_path) {
+      void renderMarkdownDocument(record);
+    }
+  };
 
   addPills(analysis, record.topics.map((topic) => topicLabels[topic] ?? topic));
   addSection(analysis, '重写简介', record.rewritten_summary);
@@ -429,6 +572,8 @@ async function loadShader(entry: CatalogEntry, updateUrl = false): Promise<void>
   renderShaderList();
   renderAnalysis(entry);
   renderDescription(entry);
+  renderSourceFiles(entry);
+  void renderMarkdownDocument(knowledgeFor(entry));
 
   if (updateUrl) {
     const params = new URLSearchParams(window.location.search);
@@ -455,6 +600,7 @@ async function loadShader(entry: CatalogEntry, updateUrl = false): Promise<void>
       loadJson<MetaFile>(`${dataRoot}/${entry.folder}/meta.json`),
     ]);
 
+    renderSourceFiles(entry, shader as PreviewShader);
     currentRenderer = new ShadertoyRenderer(container, patchShaderForPreview(shader), {
       loop: true,
       pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
@@ -508,6 +654,12 @@ async function main(): Promise<void> {
   search.addEventListener('input', () => {
     updateFilter();
   });
+
+  for (const button of tabButtons) {
+    button.addEventListener('click', () => {
+      selectDetailTab((button.dataset.tab ?? 'analysis') as DetailTab);
+    });
+  }
 
   const params = new URLSearchParams(window.location.search);
   const initial = selectEntryById(params.get('id') ?? params.get('folder')) ?? filtered[0];
