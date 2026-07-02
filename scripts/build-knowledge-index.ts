@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
-import { basename, join, relative, resolve } from 'node:path';
+import { basename, dirname, join, relative, resolve } from 'node:path';
 
 interface PassInfo {
   type: string;
@@ -23,11 +23,27 @@ interface LocalMetaFile {
   url?: string;
 }
 
+interface CatalogFile {
+  shaders: CatalogEntry[];
+}
+
+interface CatalogEntry {
+  id: string;
+  folder: string;
+  name: string;
+  author: string;
+  likes: number;
+  views: number;
+  tags: string[];
+  url?: string;
+}
+
 interface KnowledgeRecord {
   schema_version: 1;
   sequence: number;
   id: string;
   name: string;
+  zh_subtitle: string;
   author: string;
   source_url: string;
   document_path: string;
@@ -71,6 +87,7 @@ interface TopicRecord {
   records: Array<{
     id: string;
     name: string;
+    zh_subtitle: string;
     author: string;
     document_path: string;
     render_sample: string;
@@ -82,6 +99,7 @@ interface TopicRecord {
 interface SearchRecord {
   id: string;
   name: string;
+  zh_subtitle: string;
   document_path: string;
   topics: string[];
   shadertoy_tags: string[];
@@ -93,6 +111,19 @@ interface SearchPosting {
   weight: number;
 }
 
+interface SubtitleRecord {
+  id: string;
+  name: string;
+  zh_subtitle: string;
+  source: 'deep-summary' | 'metadata-rules';
+  author: string;
+  likes: number | null;
+  tags: string[];
+  topics: string[];
+  document_path?: string;
+  local_folder: string;
+}
+
 const repoRoot = resolve(process.cwd());
 const getArgValue = (name: string): string | undefined => {
   const prefix = `${name}=`;
@@ -102,6 +133,7 @@ const getArgValue = (name: string): string | undefined => {
 
 const sourceDir = resolve(repoRoot, getArgValue('--source-dir') ?? 'curation/deep-generated/shaders');
 const sourceReadme = resolve(repoRoot, getArgValue('--source-readme') ?? 'curation/deep-generated/README.md');
+const catalogFile = resolve(repoRoot, getArgValue('--catalog') ?? 'assets/love-top-1000/index.json');
 const knowledgeDir = resolve(repoRoot, getArgValue('--knowledge-dir') ?? 'curation/knowledge');
 const generatedDir = join(knowledgeDir, 'generated');
 const topicsDir = join(knowledgeDir, 'topics');
@@ -392,6 +424,102 @@ function truncate(value: string, max = 170): string {
   return `${value.slice(0, max - 3).trim()}...`;
 }
 
+function compactSubtitle(value: string, max = 34): string {
+  let subtitle = cleanText(value)
+    .replace(/^本地截图可信[。；;]?\s*/, '')
+    .replace(/^截图(是|显示|中)?\s*/, '')
+    .replace(/^画面(是|显示)?\s*/, '')
+    .replace(/^这个\s*shader\s*(是|看起来|主要是)?\s*/i, '')
+    .replace(/^一个|^一种|^一款|^一组|^一套/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  subtitle = subtitle.split(/[。！？!?；;]/)[0]?.trim() ?? subtitle;
+  if (subtitle.length > max) {
+    const firstClause = subtitle.split(/[，,：:]/)[0]?.trim();
+    if (firstClause && firstClause.length >= 8 && firstClause.length <= max) return firstClause;
+  }
+  if (subtitle.length <= max) return subtitle;
+  return `${subtitle.slice(0, max - 3).trim()}...`;
+}
+
+function subtitleFromChineseText(...values: string[]): string | undefined {
+  for (const value of values) {
+    if (!/[\u4e00-\u9fff]/.test(value)) continue;
+    const subtitle = compactSubtitle(value);
+    if (subtitle.length >= 4 && /[\u4e00-\u9fff]/.test(subtitle)) return subtitle;
+  }
+  return undefined;
+}
+
+function metadataSubtitle(entry: Pick<CatalogEntry, 'name' | 'tags'>, meta?: LocalMetaFile): string {
+  const title = entry.name.toLowerCase();
+  const tags = [...new Set([...(entry.tags ?? []), ...(meta?.tags ?? [])])].join(' ').toLowerCase();
+  const text = [
+    entry.name,
+    ...(entry.tags ?? []),
+    ...(meta?.tags ?? []),
+    meta?.description ?? '',
+    ...(meta?.passes ?? []).map((pass) => pass.type),
+    ...(meta?.passes ?? []).flatMap((pass) => pass.inputs ?? []).map((input) => input.type),
+  ].join(' ').toLowerCase();
+
+  const titleRules: Array<[RegExp, string]> = [
+    [/water|\blake\b|ocean|\bsea\b|wave|castaway|shipping/, '程序水体与波浪效果'],
+    [/noise|simplex|perlin|hash/, '噪声函数与程序纹理'],
+    [/cloud|smoke|sky|scattering|volumetric/, '云雾体积与大气光效'],
+    [/camera|blur|photoshop|bokeh/, '屏幕空间后处理效果'],
+    [/tile|tiles|truchet|grid|pattern|flagstone/, '二维程序图案与几何'],
+    [/gear|gears|mechanical/, '机械结构与程序几何'],
+    [/path.?trac|ray.?trac|cornell|bsdf/, '路径追踪与真实感渲染'],
+    [/ray.?march|\bsdf\b|distance.?field/, 'Raymarching 三维程序场景'],
+    [/vector|graphics/, '二维矢量图形与绘制库'],
+    [/projection|sphere/, '几何投影与解析形体'],
+    [/plasma|electro|lightning/, '火焰能量与发光效果'],
+  ];
+  const titleMatch = titleRules.find(([pattern]) => pattern.test(title));
+  if (titleMatch) return titleMatch[1];
+
+  if (/musicvisualizer|music|sound|audio|\bfft\b|spectrum/.test(tags)) return '音频生成或音画同步';
+
+  const rules: Array<[RegExp, string]> = [
+    [/noise|hash|\bfbm\b|perlin|simplex|random/, '噪声函数与程序纹理'],
+    [/path.?trac|ray.?trac|cornell|bsdf|\bmis\b|global illumination/, '路径追踪与真实感渲染'],
+    [/vector|graphics library|2d graphics|draw|shape/, '二维矢量图形与绘制库'],
+    [/water|ocean|\bsea\b|wave|river|lake|rain(?!bow)|drop|caustic/, '程序水体与波浪效果'],
+    [/cloud|fog|smoke|\bmist\b|volum|atmos|aurora|weather|sky rendering/, '云雾体积与大气光效'],
+    [/\bgear\b|gears|mechanical/, '机械结构与程序几何'],
+    [/fractal|mandel|julia|menger|\bifs\b|fold|kali/, '分形迭代与空间折叠'],
+    [/fluid|reaction.?diffusion|simulation|particle|advection|velocity|pressure/, '反馈模拟与动态流场'],
+    [/glass|refract|transparent|reflection|material|\bpbr\b|brdf|fresnel|\bsss\b|subsurface|translucency/, '材质光照与反射折射'],
+    [/bloom|blur|post|filter|crt|glitch|edge|tonemap|bokeh/, '屏幕空间后处理效果'],
+    [/space|star|galax|nebula|planet|black.?hole/, '太空星云与发光场景'],
+    [/fire|flame|lava|plasma|energy|laser|neon|glow/, '火焰能量与发光效果'],
+    [/terrain|mountain|landscape|forest|tree|grass|desert/, '程序地形与自然景观'],
+    [/game|keyboard|mouse|interactive|ascii|\bfont\b|\btext\b|\bui\b/, '交互、文字或游戏 shader'],
+    [/sound|music|audio|\bfft\b|spectrum/, '音频生成或音画同步'],
+    [/pattern|tiling|tile|voronoi|truchet|grid|hex|geometry|kaleidoscope/, '二维程序图案与几何'],
+    [/raymarch|\bsdf\b|distance.?field|sphere.?trac|\b3d\b/, 'Raymarching 三维程序场景'],
+  ];
+
+  return rules.find(([pattern]) => pattern.test(text))?.[1] ?? '程序视觉效果与 shader 技法';
+}
+
+function buildChineseSubtitle(input: {
+  name: string;
+  tags: string[];
+  rewrittenSummary?: string;
+  visualSummary?: string;
+  originalDescription?: string;
+  meta?: LocalMetaFile;
+}): string {
+  return subtitleFromChineseText(
+    input.rewrittenSummary ?? '',
+    input.visualSummary ?? '',
+    input.originalDescription ?? '',
+  ) ?? metadataSubtitle({ name: input.name, tags: input.tags }, input.meta);
+}
+
 async function readJson<T>(file: string): Promise<T | undefined> {
   if (!existsSync(file)) return undefined;
   return JSON.parse(await readFile(file, 'utf8')) as T;
@@ -472,8 +600,17 @@ async function buildRecord(file: string, sequence: number): Promise<KnowledgeRec
     Object.keys(inputTypes).join(' '),
   ].join('\n');
   const topics = inferTopics(haystack, passTypes, inputTypes);
+  const zhSubtitle = buildChineseSubtitle({
+    name,
+    tags: localMeta?.tags ?? [],
+    rewrittenSummary,
+    visualSummary,
+    originalDescription,
+    meta: localMeta,
+  });
   const aiContext = cleanText([
     `${name} (${id}) by ${author}`,
+    `subtitle: ${zhSubtitle}`,
     `topics: ${topics.join(', ')}`,
     originalDescription ? `original: ${originalDescription}` : '',
     rewrittenSummary ? `summary: ${rewrittenSummary}` : '',
@@ -488,6 +625,7 @@ async function buildRecord(file: string, sequence: number): Promise<KnowledgeRec
     sequence,
     id,
     name,
+    zh_subtitle: zhSubtitle,
     author,
     source_url: sourceUrl,
     document_path: repoPath(file),
@@ -529,6 +667,7 @@ function buildTopicRecords(records: KnowledgeRecord[]): TopicRecord[] {
       records: matches.map((record) => ({
         id: record.id,
         name: record.name,
+        zh_subtitle: record.zh_subtitle,
         author: record.author,
         document_path: record.document_path,
         render_sample: record.render_sample,
@@ -545,6 +684,7 @@ function buildSearchIndex(records: KnowledgeRecord[]): { records: SearchRecord[]
 
   for (const record of records) {
     addWeightedTerms(termMap, record.id, record.name, 10);
+    addWeightedTerms(termMap, record.id, record.zh_subtitle, 9);
     addWeightedTerms(termMap, record.id, record.topics.join(' '), 8);
     addWeightedTerms(termMap, record.id, record.shadertoy_tags.join(' '), 6);
     addWeightedTerms(termMap, record.id, record.rewritten_summary, 5);
@@ -556,6 +696,7 @@ function buildSearchIndex(records: KnowledgeRecord[]): { records: SearchRecord[]
     searchRecords.push({
       id: record.id,
       name: record.name,
+      zh_subtitle: record.zh_subtitle,
       document_path: record.document_path,
       topics: record.topics,
       shadertoy_tags: record.shadertoy_tags,
@@ -573,6 +714,68 @@ function buildSearchIndex(records: KnowledgeRecord[]): { records: SearchRecord[]
   return { records: searchRecords, terms };
 }
 
+async function buildSubtitleRecords(records: KnowledgeRecord[]): Promise<SubtitleRecord[]> {
+  const byId = new Map(records.map((record) => [record.id, record]));
+  const catalog = await readJson<CatalogFile>(catalogFile);
+
+  if (!catalog?.shaders?.length) {
+    return records.map((record) => ({
+      id: record.id,
+      name: record.name,
+      zh_subtitle: record.zh_subtitle,
+      source: 'deep-summary',
+      author: record.author,
+      likes: record.likes,
+      tags: record.shadertoy_tags,
+      topics: record.topics,
+      document_path: record.document_path,
+      local_folder: record.local_folder,
+    }));
+  }
+
+  const catalogDir = dirname(catalogFile);
+  const subtitles: SubtitleRecord[] = [];
+  for (const entry of catalog.shaders) {
+    const record = byId.get(entry.id);
+    if (record) {
+      subtitles.push({
+        id: entry.id,
+        name: entry.name,
+        zh_subtitle: record.zh_subtitle,
+        source: 'deep-summary',
+        author: entry.author,
+        likes: entry.likes,
+        tags: record.shadertoy_tags,
+        topics: record.topics,
+        document_path: record.document_path,
+        local_folder: record.local_folder,
+      });
+      continue;
+    }
+
+    const localFolder = normalizeRepoPath(join(relative(repoRoot, catalogDir), entry.folder));
+    const meta = await readJson<LocalMetaFile>(resolve(repoRoot, localFolder, 'meta.json'));
+    subtitles.push({
+      id: entry.id,
+      name: entry.name,
+      zh_subtitle: buildChineseSubtitle({
+        name: entry.name,
+        tags: [...new Set([...(entry.tags ?? []), ...(meta?.tags ?? [])])],
+        originalDescription: cleanText(meta?.description ?? ''),
+        meta,
+      }),
+      source: 'metadata-rules',
+      author: entry.author,
+      likes: entry.likes,
+      tags: [...new Set([...(entry.tags ?? []), ...(meta?.tags ?? [])])].sort(),
+      topics: [],
+      local_folder: localFolder,
+    });
+  }
+
+  return subtitles;
+}
+
 function deepDocLink(label: string, file: string, from: 'knowledge-root' | 'topic-page'): string {
   const pathFromCuration = file.replace(/\\/g, '/').replace(/^curation\//, '');
   const prefix = from === 'topic-page' ? '../../' : '../';
@@ -583,9 +786,9 @@ function renderRecordTable(records: KnowledgeRecord[], limit: number): string {
   const rows = records.slice(0, limit).map((record) => {
     const likes = record.likes === null ? '' : String(record.likes);
     const summary = truncate(record.rewritten_summary || record.visual_summary, 130).replace(/\|/g, '/');
-    return `| ${record.name.replace(/\|/g, '/')} | \`${record.id}\` | ${record.author.replace(/\|/g, '/')} | ${likes} | ${deepDocLink('doc', record.document_path, 'knowledge-root')} | ${summary} |`;
+    return `| ${record.name.replace(/\|/g, '/')} | ${record.zh_subtitle.replace(/\|/g, '/')} | \`${record.id}\` | ${record.author.replace(/\|/g, '/')} | ${likes} | ${deepDocLink('doc', record.document_path, 'knowledge-root')} | ${summary} |`;
   });
-  return ['| Shader | ID | Author | Likes | Doc | Why read |', '|---|---|---|---:|---|---|', ...rows].join('\n');
+  return ['| Shader | 中文副标题 | ID | Author | Likes | Doc | Why read |', '|---|---|---|---|---:|---|---|', ...rows].join('\n');
 }
 
 function stageRecords(records: KnowledgeRecord[], topicIds: string[], limit: number): KnowledgeRecord[] {
@@ -677,14 +880,14 @@ function renderTopicPage(topic: TopicRecord): string {
     '',
     '## Recommended Entries',
     '',
-    '| Shader | ID | Author | Likes | Doc | Summary |',
-    '|---|---|---|---:|---|---|',
+    '| Shader | 中文副标题 | ID | Author | Likes | Doc | Summary |',
+    '|---|---|---|---|---:|---|---|',
   ];
 
   for (const record of topic.records.slice(0, 50)) {
     const likes = record.likes === null ? '' : String(record.likes);
     const summary = truncate(record.summary, 150).replace(/\|/g, '/');
-    lines.push(`| ${record.name.replace(/\|/g, '/')} | \`${record.id}\` | ${record.author.replace(/\|/g, '/')} | ${likes} | ${deepDocLink('doc', record.document_path, 'topic-page')} | ${summary} |`);
+    lines.push(`| ${record.name.replace(/\|/g, '/')} | ${record.zh_subtitle.replace(/\|/g, '/')} | \`${record.id}\` | ${record.author.replace(/\|/g, '/')} | ${likes} | ${deepDocLink('doc', record.document_path, 'topic-page')} | ${summary} |`);
   }
   lines.push('');
   return lines.join('\n');
@@ -707,6 +910,7 @@ function renderReadme(records: KnowledgeRecord[], topics: TopicRecord[]): string
     '        |',
     '        +--> generated/shader-index.json      # structured records',
     '        +--> generated/shader-index.jsonl     # AI/RAG ingestion',
+    '        +--> generated/shader-subtitles.json  # all catalog Chinese subtitles',
     '        +--> generated/search-index.json      # local weighted term index',
     '        +--> generated/topics.json            # topic graph',
     '        +--> learning-map.md                  # human study route',
@@ -724,6 +928,7 @@ function renderReadme(records: KnowledgeRecord[], topics: TopicRecord[]): string
     '',
     '- `generated/manifest.json`: schema, counts and output locations.',
     '- `generated/shader-index.jsonl`: one shader per line, suitable for RAG ingestion or agent batch reading.',
+    '- `generated/shader-subtitles.json`: Chinese subtitles for every shader in the local catalog.',
     '- `generated/search-index.json`: weighted term index used by the local query command.',
     '- `npm run knowledge:query -- --q="raymarching tunnel" --limit=8`: retrieve compact context.',
     '- `npm run knowledge:query -- --topic=raymarching-sdf --limit=12 --json`: machine-readable topic slice.',
@@ -771,6 +976,7 @@ function renderAiContextPack(records: KnowledgeRecord[], topics: TopicRecord[]):
     '## Record Fields',
     '',
     '- `id`, `name`, `author`, `source_url`: Shadertoy identity.',
+    '- `zh_subtitle`: short Chinese subtitle for list UI and compact retrieval.',
     '- `document_path`: deep analysis Markdown.',
     '- `render_sample`: local screenshot path.',
     '- `source_files`: local GLSL files under `local_folder`.',
@@ -814,16 +1020,19 @@ async function main(): Promise<void> {
 
   const topics = buildTopicRecords(records);
   const searchIndex = buildSearchIndex(records);
+  const subtitleRecords = await buildSubtitleRecords(records);
   const manifest = {
     schema_version: 1,
     source: {
       deep_generated_readme: repoPath(sourceReadme),
       deep_generated_dir: repoPath(sourceDir),
+      catalog: repoPath(catalogFile),
     },
     outputs: {
       manifest: 'curation/knowledge/generated/manifest.json',
       shader_index_json: 'curation/knowledge/generated/shader-index.json',
       shader_index_jsonl: 'curation/knowledge/generated/shader-index.jsonl',
+      shader_subtitles_json: 'curation/knowledge/generated/shader-subtitles.json',
       search_index_json: 'curation/knowledge/generated/search-index.json',
       topics_json: 'curation/knowledge/generated/topics.json',
       learning_map: 'curation/knowledge/learning-map.md',
@@ -832,6 +1041,8 @@ async function main(): Promise<void> {
     },
     stats: {
       shader_count: records.length,
+      catalog_subtitle_count: subtitleRecords.length,
+      catalog_subtitle_sources: countBy(subtitleRecords.map((record) => record.source)),
       render_available: records.filter((record) => record.render_available).length,
       source_available: records.filter((record) => record.source_available).length,
       status_counts: countBy(records.map((record) => record.deep_status)),
@@ -845,6 +1056,12 @@ async function main(): Promise<void> {
   await writeFile(join(generatedDir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
   await writeFile(join(generatedDir, 'shader-index.json'), `${JSON.stringify(records)}\n`, 'utf8');
   await writeFile(join(generatedDir, 'shader-index.jsonl'), `${records.map((record) => JSON.stringify(record)).join('\n')}\n`, 'utf8');
+  await writeFile(join(generatedDir, 'shader-subtitles.json'), `${JSON.stringify({
+    schema_version: 1,
+    generated_at: new Date().toISOString(),
+    total: subtitleRecords.length,
+    subtitles: subtitleRecords,
+  })}\n`, 'utf8');
   await writeFile(join(generatedDir, 'topics.json'), `${JSON.stringify(topics)}\n`, 'utf8');
   await writeFile(join(generatedDir, 'search-index.json'), `${JSON.stringify({ schema_version: 1, ...searchIndex })}\n`, 'utf8');
 
@@ -857,6 +1074,7 @@ async function main(): Promise<void> {
   }
 
   console.log(`Indexed ${records.length} shader notes into ${repoPath(knowledgeDir)}`);
+  console.log(`Generated ${subtitleRecords.length} Chinese shader subtitles`);
   console.log(`Generated ${topics.filter((topic) => topic.count > 0).length} topic pages`);
 }
 

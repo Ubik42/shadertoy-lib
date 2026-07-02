@@ -25,6 +25,7 @@ interface MetaFile {
 interface KnowledgeRecord {
   id: string;
   name: string;
+  zh_subtitle?: string;
   author: string;
   document_path: string;
   local_folder: string;
@@ -45,6 +46,24 @@ interface KnowledgeRecord {
   limitations: string[];
 }
 
+interface SubtitleFile {
+  total: number;
+  subtitles: SubtitleRecord[];
+}
+
+interface SubtitleRecord {
+  id: string;
+  name: string;
+  zh_subtitle: string;
+  source: 'deep-summary' | 'metadata-rules';
+  author: string;
+  likes: number | null;
+  tags: string[];
+  topics: string[];
+  document_path?: string;
+  local_folder: string;
+}
+
 type MediaMap = Record<string, string | string[]>;
 type PreviewShader = ShadertoyShader & {
   renderpass?: Array<{
@@ -62,10 +81,12 @@ interface SourceEntry {
 
 const dataRoot = '/assets/love-top-1000';
 const knowledgeUrl = '/curation/knowledge/generated/shader-index.json';
+const subtitlesUrl = '/curation/knowledge/generated/shader-subtitles.json';
 const search = document.getElementById('search') as HTMLInputElement;
 const shaderList = document.getElementById('shader-list') as HTMLElement;
 const summary = document.getElementById('corpus-summary') as HTMLElement;
 const title = document.getElementById('shader-title') as HTMLElement;
+const subtitleText = document.getElementById('shader-subtitle') as HTMLElement;
 const metaText = document.getElementById('shader-meta') as HTMLElement;
 const link = document.getElementById('shader-link') as HTMLAnchorElement;
 const description = document.getElementById('description') as HTMLElement;
@@ -86,6 +107,7 @@ let filtered: CatalogEntry[] = [];
 let currentRenderer: ShadertoyRenderer | null = null;
 let mediaMap: MediaMap = {};
 let knowledgeById = new Map<string, KnowledgeRecord>();
+let subtitleById = new Map<string, SubtitleRecord>();
 let selectedId = '';
 let currentSourceEntries: SourceEntry[] = [];
 let currentMarkdownPath = '';
@@ -173,6 +195,12 @@ function knowledgeFor(entry: CatalogEntry): KnowledgeRecord | undefined {
   return knowledgeById.get(entry.id);
 }
 
+function subtitleFor(entry: CatalogEntry): string {
+  return knowledgeById.get(entry.id)?.zh_subtitle ||
+    subtitleById.get(entry.id)?.zh_subtitle ||
+    '程序视觉效果与 shader 技法';
+}
+
 function normalizedTopics(record: KnowledgeRecord | undefined): string {
   if (!record) return '待深读';
   return record.topics.slice(0, 4).map((topic) => topicLabels[topic] ?? topic).join(' / ');
@@ -204,6 +232,8 @@ function matches(entry: CatalogEntry, query: string): boolean {
     entry.id,
     ...(entry.tags ?? []),
     record?.name,
+    record?.zh_subtitle,
+    subtitleById.get(entry.id)?.zh_subtitle,
     record?.rewritten_summary,
     record?.visual_summary,
     record?.code_understanding,
@@ -238,6 +268,8 @@ function matchScore(entry: CatalogEntry, query: string): number {
   const name = entry.name.toLowerCase();
   const summary = [
     record?.rewritten_summary,
+    record?.zh_subtitle,
+    subtitleById.get(entry.id)?.zh_subtitle,
     record?.visual_summary,
     record?.code_understanding,
     record?.original_description,
@@ -452,6 +484,7 @@ function renderAnalysis(entry: CatalogEntry): void {
   meta.appendChild(titleElement);
 
   const rows = [
+    ['中文副标题', record.zh_subtitle || subtitleFor(entry)],
     ['深读状态', record.deep_status],
     ['Pass', Object.entries(record.pass_types).map(([key, count]) => `${key} x${count}`).join(', ') || 'image'],
     ['输入', Object.entries(record.input_types).map(([key, count]) => `${key} x${count}`).join(', ') || '无'],
@@ -487,6 +520,7 @@ function renderDescription(entry: CatalogEntry, meta?: MetaFile): void {
 
   const rows = [
     ['Shader ID', entry.id],
+    ['中文副标题', record?.zh_subtitle || subtitleFor(entry)],
     ['作者', entry.author],
     ['点赞 / 浏览', `${entry.likes} / ${entry.views}`],
     ['资源目录', record?.local_folder ?? `${dataRoot}/${entry.folder}`],
@@ -527,6 +561,10 @@ function renderShaderList(): void {
     badge.textContent = record ? '中文深读' : '待补';
     header.append(name, badge);
 
+    const subtitle = document.createElement('div');
+    subtitle.className = 'shader-item-subtitle';
+    subtitle.textContent = subtitleFor(entry);
+
     const meta = document.createElement('div');
     meta.className = 'shader-item-meta';
     meta.textContent = `${entry.likes} 赞 · ${entry.author} · ${normalizedTopics(record)}`;
@@ -535,7 +573,7 @@ function renderShaderList(): void {
     const summaryElement = document.createElement('p');
     summaryElement.textContent = summaryText;
 
-    item.append(header, meta, summaryElement);
+    item.append(header, subtitle, meta, summaryElement);
     item.addEventListener('click', () => {
       void loadShader(entry, true);
     });
@@ -584,6 +622,7 @@ async function loadShader(entry: CatalogEntry, updateUrl = false): Promise<void>
   window.__shaderPreviewReady = { id: entry.id, ok: false, message: 'loading' };
   status.textContent = '正在加载 shader...';
   title.textContent = entry.name;
+  subtitleText.textContent = subtitleFor(entry);
   metaText.textContent = `${entry.author} | ${entry.likes} 赞 | ${entry.views} 浏览 | ${entry.tags.join(', ')}`;
   link.href = entry.url ?? `https://www.shadertoy.com/view/${entry.id}`;
   link.textContent = entry.id;
@@ -638,17 +677,19 @@ function updateFilter(): void {
 }
 
 async function main(): Promise<void> {
-  const [index, map, knowledgeRecords] = await Promise.all([
+  const [index, map, knowledgeRecords, subtitles] = await Promise.all([
     loadJson<CatalogFile>(`${dataRoot}/index.json`),
     loadJson<{ assets?: MediaMap }>(`${dataRoot}/media-map.json`).catch(() => ({ assets: {} })),
     loadJson<KnowledgeRecord[]>(knowledgeUrl).catch(() => []),
+    loadJson<SubtitleFile>(subtitlesUrl).catch(() => ({ total: 0, subtitles: [] })),
   ]);
 
   catalog = index.shaders;
   filtered = catalog;
   mediaMap = map.assets ?? {};
   knowledgeById = new Map(knowledgeRecords.map((record) => [record.id, record]));
-  summary.textContent = `${index.total} 个 shader | ${knowledgeById.size} 篇中文深读 | ${Object.keys(mediaMap).length} 个本地媒体映射`;
+  subtitleById = new Map(subtitles.subtitles.map((record) => [record.id, record]));
+  summary.textContent = `${index.total} 个 shader | ${subtitleById.size} 条中文副标题 | ${knowledgeById.size} 篇中文深读`;
   renderShaderList();
 
   search.addEventListener('input', () => {

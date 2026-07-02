@@ -12,6 +12,7 @@ npm run knowledge:build
         |
         +--> generated/shader-index.json      # structured records
         +--> generated/shader-index.jsonl     # AI/RAG ingestion
+        +--> generated/shader-subtitles.json  # all catalog Chinese subtitles
         +--> generated/search-index.json      # local weighted term index
         +--> generated/topics.json            # topic graph
         +--> learning-map.md                  # human study route
@@ -29,6 +30,7 @@ npm run knowledge:build
 
 - `generated/manifest.json`: schema, counts and output locations.
 - `generated/shader-index.jsonl`: one shader per line, suitable for RAG ingestion or agent batch reading.
+- `generated/shader-subtitles.json`: Chinese subtitles for every shader in the local catalog.
 - `generated/search-index.json`: weighted term index used by the local query command.
 - `npm run knowledge:query -- --q="raymarching tunnel" --limit=8`: retrieve compact context.
 - `npm run knowledge:query -- --topic=raymarching-sdf --limit=12 --json`: machine-readable topic slice.

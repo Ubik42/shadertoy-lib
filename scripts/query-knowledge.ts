@@ -5,6 +5,7 @@ interface KnowledgeRecord {
   sequence: number;
   id: string;
   name: string;
+  zh_subtitle?: string;
   author: string;
   source_url: string;
   document_path: string;
@@ -26,6 +27,7 @@ interface KnowledgeRecord {
 interface SearchRecord {
   id: string;
   name: string;
+  zh_subtitle?: string;
   document_path: string;
   topics: string[];
   shadertoy_tags: string[];
@@ -152,6 +154,7 @@ function recordSearchText(record: KnowledgeRecord): string {
   return normalizeText([
     record.id,
     record.name,
+    record.zh_subtitle ?? '',
     record.author,
     record.topics.join(' '),
     record.shadertoy_tags.join(' '),
@@ -250,6 +253,7 @@ function formatResult(result: ScoredRecord, index: number): string {
   const limits = record.limitations.slice(0, 1).map((limit) => `      - ${limit}`).join('\n');
   return [
     `${index + 1}. ${record.name} [${record.id}] score=${result.score.toFixed(1)} likes=${likes}`,
+    record.zh_subtitle ? `   subtitle: ${record.zh_subtitle}` : '',
     `   author: ${record.author}`,
     `   topics: ${record.topics.join(', ')}`,
     `   tags: ${record.shadertoy_tags.join(', ') || 'n/a'}`,

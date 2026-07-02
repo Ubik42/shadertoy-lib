@@ -2,12 +2,14 @@
   "schema_version": 1,
   "source": {
     "deep_generated_readme": "curation/deep-generated/README.md",
-    "deep_generated_dir": "curation/deep-generated/shaders"
+    "deep_generated_dir": "curation/deep-generated/shaders",
+    "catalog": "assets/love-top-1000/index.json"
   },
   "outputs": {
     "manifest": "curation/knowledge/generated/manifest.json",
     "shader_index_json": "curation/knowledge/generated/shader-index.json",
     "shader_index_jsonl": "curation/knowledge/generated/shader-index.jsonl",
+    "shader_subtitles_json": "curation/knowledge/generated/shader-subtitles.json",
     "search_index_json": "curation/knowledge/generated/search-index.json",
     "topics_json": "curation/knowledge/generated/topics.json",
     "learning_map": "curation/knowledge/learning-map.md",
@@ -16,6 +18,11 @@
   },
   "stats": {
     "shader_count": 612,
+    "catalog_subtitle_count": 663,
+    "catalog_subtitle_sources": {
+      "deep-summary": 612,
+      "metadata-rules": 51
+    },
     "render_available": 612,
     "source_available": 612,
     "status_counts": {

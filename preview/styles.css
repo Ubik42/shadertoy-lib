@@ -56,6 +56,12 @@ input {
   line-height: 1.55;
 }
 
+.shader-subtitle {
+  color: #d8d0bf;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
 #search {
   width: 100%;
   height: 38px;
@@ -83,7 +89,7 @@ input {
 
 .shader-item {
   width: 100%;
-  min-height: 112px;
+  min-height: 128px;
   padding: 10px;
   display: grid;
   gap: 6px;
@@ -146,6 +152,15 @@ input {
   color: #9f988b;
   font-size: 12px;
   line-height: 1.35;
+}
+
+.shader-item-subtitle {
+  overflow: hidden;
+  color: #dfbf7a;
+  font-size: 12px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .shader-item p {

@@ -12,6 +12,7 @@ Use this file as the compact operating guide for agents that need to retrieve sh
 ## Record Fields
 
 - `id`, `name`, `author`, `source_url`: Shadertoy identity.
+- `zh_subtitle`: short Chinese subtitle for list UI and compact retrieval.
 - `document_path`: deep analysis Markdown.
 - `render_sample`: local screenshot path.
 - `source_files`: local GLSL files under `local_folder`.
