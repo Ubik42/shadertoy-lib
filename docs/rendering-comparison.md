@@ -1,19 +1,19 @@
 # Rendering Comparison
 
-Reference repos checked locally:
+Reference renderers checked locally:
 
 - `mvilledieu/shadertoy-react` at `d92d3e3`
-- `reindernijhoff/shadertoy-package` at `53c4596`, archived at `D:\_reference\github\reindernijhoff\shadertoy-package` and linked from `source/shadertoy-package`
+- Local renderer package linked from `source/shadertoy-package`
 
 ## What We Save
 
-Each crawled shader folder now contains:
+Each ingested shader folder now contains:
 
 - `shader.json`: Shadertoy-shaped JSON with `info` and `renderpass`.
 - `meta.json`: normalized metadata for catalog/list UI.
 - `*.glsl`: one readable GLSL file per render pass.
 
-The crawler output can also rebuild:
+The local dataset can also rebuild:
 
 - `index.md`: human-readable table.
 - `index.json`: frontend-friendly catalog.
@@ -22,7 +22,7 @@ The crawler output can also rebuild:
 
 This package is a small React canvas component. It accepts one fragment shader string through `fs`, injects common Shadertoy uniforms such as `iTime`, `iResolution`, `iMouse`, `iDate`, and supports an array of image/video textures.
 
-It is useful for simple single-pass shaders. It does not directly consume Shadertoy export JSON, and its own README lists multi-pass support as future work. To use it with our crawled data, a frontend would need an adapter that picks the `image` pass from `shader.json`, passes `pass.code` as `fs`, and maps simple texture inputs into the `textures` prop.
+It is useful for simple single-pass shaders. It does not directly consume Shadertoy export JSON, and its own README lists multi-pass support as future work. To use it with our local data, a frontend would need an adapter that picks the `image` pass from `shader.json`, passes `pass.code` as `fs`, and maps simple texture inputs into the `textures` prop.
 
 Limitations for mimicking Shadertoy:
 
@@ -49,7 +49,7 @@ It also exposes React bindings:
 <ShadertoyRendererComponent shader={shader} loop pixelRatio={2} />
 ```
 
-This is a much closer fit for our crawler output because it reads `shader.renderpass`, detects `common`, creates buffer passes, maps buffer inputs, and can load textures/cubemaps through `mediaMapping`.
+This is a much closer fit for our local dataset because it reads `shader.renderpass`, detects `common`, creates buffer passes, maps buffer inputs, and can load textures/cubemaps through `mediaMapping`.
 
 Limitations for mimicking Shadertoy:
 
@@ -61,7 +61,7 @@ Limitations for mimicking Shadertoy:
 
 Use the local `@reindernijhoff/shadertoy` package from `source/shadertoy-package` as the main renderer for a Shadertoy-like frontend. Keep `shadertoy-react` as an optional lightweight renderer for single-pass preview cards or simple decorative previews.
 
-The crawler's `shader.json` plus `index.json` is enough to build a local gallery:
+The dataset's `shader.json` plus `index.json` is enough to build a local gallery:
 
 1. Load `assets/sample-shaders/index.json`.
 2. Show cards from `name`, `author`, `likes`, `views`, `tags`, and `folder`.

@@ -1,11 +1,11 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import { loadConfig } from '../src/config.js';
-import { createSession } from '../src/browser.js';
-import { ensureSignedIn } from '../src/shadertoy.js';
-import { enrichShaderAssets } from '../src/assets.js';
-import type { CatalogEntry } from '../src/catalog.js';
-import type { Shader } from '../src/types.js';
+import { loadConfig } from '../src/ingest/config.js';
+import { createSession } from '../src/ingest/browser.js';
+import { ensureSignedIn } from '../src/ingest/shadertoy.js';
+import { enrichShaderAssets } from '../src/ingest/assets.js';
+import type { CatalogEntry } from '../src/ingest/catalog.js';
+import type { Shader } from '../src/ingest/types.js';
 
 async function main(): Promise<void> {
   const cfg = loadConfig();

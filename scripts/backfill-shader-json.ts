@@ -1,6 +1,6 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import type { Shader, ShaderRenderPass } from '../src/types.js';
+import type { Shader, ShaderRenderPass } from '../src/ingest/types.js';
 
 interface SavedPass {
   type: string;

@@ -1,5 +1,5 @@
 import { resolve } from 'node:path';
-import { Catalog } from '../src/catalog.js';
+import { Catalog } from '../src/ingest/catalog.js';
 
 const targetDir = resolve(process.cwd(), process.argv[2] ?? 'assets/sample-shaders');
 const catalog = new Catalog(targetDir);
