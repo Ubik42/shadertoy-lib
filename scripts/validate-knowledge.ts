@@ -22,6 +22,21 @@ interface TopicFile {
   records: Array<{ id: string; document_path: string; render_sample: string }>;
 }
 
+interface RelatedIndexFile {
+  schema_version: 1;
+  total: number;
+  related_per_shader: number;
+  entries: Array<{
+    id: string;
+    related: Array<{
+      id: string;
+      score: number;
+      matched_terms: string[];
+      document_path: string;
+    }>;
+  }>;
+}
+
 const repoRoot = resolve(process.cwd());
 const generatedDir = 'curation/knowledge/generated';
 const errors: string[] = [];
@@ -122,6 +137,30 @@ function validateTopics(topics: TopicFile[], recordIds: Set<string>): void {
   }
 }
 
+function validateRelatedIndex(file: RelatedIndexFile | undefined, recordIds: Set<string>, recordCount: number): void {
+  if (!file) {
+    warnings.push('related-index: file not found; run npm run knowledge:related-build');
+    return;
+  }
+
+  requireCondition(file.schema_version === 1, 'related-index: unsupported schema_version');
+  requireCondition(file.total === recordCount, `related-index: total ${file.total} != ${recordCount}`);
+  requireCondition(file.entries.length === recordCount, `related-index: entries length ${file.entries.length} != ${recordCount}`);
+  requireCondition(file.related_per_shader > 0, 'related-index: related_per_shader must be positive');
+
+  for (const entry of file.entries) {
+    requireCondition(recordIds.has(entry.id), `related-index: unknown source id ${entry.id}`);
+    requireCondition(entry.related.length <= file.related_per_shader, `related-index: ${entry.id} has too many related records`);
+    for (const related of entry.related) {
+      requireCondition(related.id !== entry.id, `related-index: ${entry.id} relates to itself`);
+      requireCondition(recordIds.has(related.id), `related-index: ${entry.id} points to unknown id ${related.id}`);
+      requireCondition(Number.isFinite(related.score) && related.score > 0, `related-index: ${entry.id}/${related.id} has bad score`);
+      requireCondition(Array.isArray(related.matched_terms) && related.matched_terms.length > 0, `related-index: ${entry.id}/${related.id} missing matched_terms`);
+      requireCondition(existsRepo(related.document_path), `related-index: ${entry.id}/${related.id} missing document`);
+    }
+  }
+}
+
 function validateManifest(manifest: ManifestFile, records: KnowledgeRecord[]): void {
   const renderAvailable = records.filter((record) => record.render_available).length;
   const sourceAvailable = records.filter((record) => record.source_available !== false).length;
@@ -142,11 +181,15 @@ function main(): void {
   const previewCapabilities = readJson<PreviewCapabilityFile>(`${generatedDir}/preview-capabilities.json`);
   const topics = readJson<TopicFile[]>(`${generatedDir}/topics.json`);
   const manifest = readJson<ManifestFile>(`${generatedDir}/manifest.json`);
+  const relatedIndex = existsRepo(`${generatedDir}/related-index.json`)
+    ? readJson<RelatedIndexFile>(`${generatedDir}/related-index.json`)
+    : undefined;
 
   const recordIds = validateRecords(records);
   validateSearchIndex(searchIndex, recordIds, records.length);
   validatePreviewCapabilities(previewCapabilities, recordIds, records.length);
   validateTopics(topics, recordIds);
+  validateRelatedIndex(relatedIndex, recordIds, records.length);
   validateManifest(manifest, records);
 
   console.log(`[knowledge:validate] records=${records.length} topics=${topics.length} warnings=${warnings.length}`);

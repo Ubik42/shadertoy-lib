@@ -130,6 +130,7 @@ npm run ingest:supervise
 npm run curation:prepare
 npm run curation:batch
 npm run knowledge:build
+npm run knowledge:related-build
 npm run knowledge:query -- --q="liquid glass refraction" --limit=8
 npm run knowledge:serve
 ```
@@ -139,6 +140,7 @@ npm run knowledge:serve
 - `curation/knowledge/generated/shader-index.json`
 - `curation/knowledge/generated/shader-index.jsonl`
 - `curation/knowledge/generated/search-index.json`
+- `curation/knowledge/generated/related-index.json`
 - `curation/knowledge/generated/preview-capabilities.json`
 - `curation/knowledge/generated/topics.json`
 - `curation/knowledge/learning-map.md`
@@ -212,6 +214,7 @@ http://127.0.0.1:5177/preview/
 ```powershell
 npm run typecheck
 npm run build
+npm run knowledge:related-build
 npm run knowledge:validate
 npm run knowledge:smoke
 npm run ingest:shader-json-backfill -- assets/sample-shaders

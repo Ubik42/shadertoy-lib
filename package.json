@@ -26,6 +26,7 @@
     "curation:prepare": "tsx scripts/prepare-shader-curation.ts",
     "curation:deep-draft-backfill": "tsx scripts/backfill-deep-generated-drafts.ts",
     "knowledge:build": "tsx scripts/build-knowledge-index.ts",
+    "knowledge:related-build": "tsx scripts/build-related-index.ts",
     "knowledge:query": "tsx scripts/query-knowledge.ts",
     "knowledge:serve": "tsx scripts/serve-knowledge.ts",
     "knowledge:validate": "tsx scripts/validate-knowledge.ts",

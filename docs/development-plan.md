@@ -10,6 +10,7 @@
 - 中文深读知识库当前覆盖 663 个 shader：612 条人工深读，51 条 `structured_draft_from_generated_card` 结构化草稿。
 - 已生成 663 条中文副标题：`curation/knowledge/generated/shader-subtitles.json`。
 - 已生成 663 条本地预览能力矩阵：`curation/knowledge/generated/preview-capabilities.json`。
+- 已生成 663 条静态相似关系索引：`curation/knowledge/generated/related-index.json`。
 - Web 查看器已支持本地渲染、中文分析、GLSL 源码、深读原文和原始信息查看。
 - Web 查看器已支持预览能力 badge、能力筛选和详情说明。
 - Web 查看器已支持 `sound` pass：离屏生成 30 秒 stereo 音频 buffer，并通过 WebAudio 播放。
@@ -90,6 +91,7 @@
 - `/search` 支持 compact context 返回，包含标题、副标题、主题、摘要、技巧、限制、Shadertoy URL、文档路径、源码路径和截图路径。
 - 检索支持 shader 领域中英术语扩展，覆盖液态玻璃、体积光、云海、散射、卡通角色、水体、地形、反馈、音频等常见自然语言入口。
 - 增加 `--related=<shaderId>` 和 `GET /related/<id>`，可从一个 seed shader 找相似参考样本，并输出 AI 上下文包。
+- 增加 `npm run knowledge:related-build`，为每个 shader 预计算 8 个相似参考，输出静态 `related-index.json`。
 - POST `/context` 支持传入 `q`、`topic`、`ids`、`filters`、`task` 和 `max_chars`，返回结构化结果和 AI 上下文包。
 - 支持 `topic`、`has_render`、`has_source`、`audio`、`preview`、`rights` 等过滤条件。
 - `knowledge:query` 增加 `--context`、`--has-source`、`--has-render`、`--audio`、`--preview` 和 `--rights`。
