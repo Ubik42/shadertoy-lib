@@ -1,0 +1,40 @@
+# Enter The Matrix [399 chars]
+
+```yaml
+id: cl3XRX
+name: Enter The Matrix [399 chars]
+author: kishimisu
+source_url: https://www.shadertoy.com/view/cl3XRX
+local_folder: assets/love-top-1000/000164-cl3XRX-Enter_The_Matrix_399_chars_
+render_sample: artifacts/render-samples/cl3XRX-Enter_The_Matrix_399_chars_.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是绿色 Matrix 风格字符隧道。画面中心形成透视消失点，周围像发光的代码雨被折进一个管状空间，整体亮度靠近中心和字符边缘处增强。
+
+## 代码理解
+
+单 Image pass，核心是极短代码压缩。片元坐标先经旋转矩阵和时间驱动的正弦角度变换成射线方向，`p.z += T` 让采样空间持续向前推进，`p.y = abs(abs(p.y)-1.)` 把空间折叠成上下对称的通道。
+
+主循环 `R++ < 66.` 负责沿射线累积颜色。每一步用 `ceil(p*4.)` 取得离散格点，再通过 `fract(dot(..., sin(...)) + X)` 构造伪随机值。`X.g += 4.` 把颜色压到绿色字符主题上。
+
+字符形状来自纹理 alpha：`texture(iChannel0, (p.xz+ceil(T+X.x))/4.).a` 被 `smoothstep` 和高次幂放大成 glyph mask。变量 `M` 同时影响距离步进和亮度分母；当采样点靠近字符笔画时，`I += ... / M/M / exp(A*.1)` 会产生强烈的荧光累积。
+
+原作注释里还保留了 499 字符的展开版，方便看出它是随机格点、纹理字符、指数雾化和短 raymarch 的组合，而不是复杂场景建模。
+
+## 重写简介
+
+一个 399 字符 Matrix 隧道。它把 3D 空间折叠成推进中的离散字符网格，用纹理 alpha 作为字形遮罩，再沿射线累积绿色发光字符。
+
+## 可复用技巧
+
+- 短代码 shader 可以用 `ceil` 离散空间，再用 hash 为每个格点分配字符和颜色。
+- 字体或符号类视觉可以直接复用纹理 alpha，不必在 shader 中手写字形。
+- 把步进距离、遮罩和亮度绑定在同一个变量上，可以用很少代码得到“越靠近字符越亮”的体积感。
+
+## 局限
+
+- 可读性为压缩让路，变量复用较重，不适合作为工程代码模板。
+- 字符细节依赖输入纹理，本地渲染如果缺少对应纹理会退化成抽象网格光效。

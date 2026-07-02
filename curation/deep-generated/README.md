@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-044
-- 状态：528 / 663
+- 批次：top-liked representative batches 001-045
+- 状态：540 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -543,3 +543,15 @@
 | Terminator | `shaders/MdSXzG-Terminator.md` |
 | Cartoon Galaxy | `shaders/4lGGRG-Cartoon_Galaxy.md` |
 | Gaussian Splatting 3 | `shaders/dtSfDD-Gaussian_Splatting_3.md` |
+| Enter The Matrix [399 chars] | `shaders/cl3XRX-Enter_The_Matrix_399_chars_.md` |
+| For the neon style enjoyers | `shaders/ddcGW8-For_the_neon_style_enjoyers.md` |
+| Rocaille [200] | `shaders/WXyczK-Rocaille_200_.md` |
+| STARRY NIGHT | `shaders/3dlfWs-STARRY_NIGHT.md` |
+| Echeveria | `shaders/wlVGRz-Echeveria.md` |
+| Unreal Intro | `shaders/ls2SDD-Unreal_Intro.md` |
+| Rounded Voronoi Borders | `shaders/ll3GRM-Rounded_Voronoi_Borders.md` |
+| Sphere - antialias | `shaders/MsSSWV-Sphere_-_antialias.md` |
+| Industrial Complex | `shaders/MtdSWS-Industrial_Complex.md` |
+| LIGHTNING | `shaders/WscyWB-LIGHTNING.md` |
+| Face Generator | `shaders/WtXfDs-Face_Generator_.md` |
+| sin_wave | `shaders/tsKSzR-sin_wave.md` |

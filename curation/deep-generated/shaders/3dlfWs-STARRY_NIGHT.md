@@ -1,0 +1,44 @@
+# STARRY NIGHT
+
+```yaml
+id: 3dlfWs
+name: STARRY NIGHT
+author: alro
+source_url: https://www.shadertoy.com/view/3dlfWs
+local_folder: assets/love-top-1000/000163-3dlfWs-STARRY_NIGHT
+render_sample: artifacts/render-samples/3dlfWs-STARRY_NIGHT.png
+deep_status: reviewed_code_local_preview_issue
+```
+
+## 视觉判断
+
+本地截图接近黑屏，只能看到极弱的亮度变化；这和源码描述的星空、月亮、月光云层不一致。当前判断为本地多 buffer/反馈纹理初始化或通道绑定问题，源码仍按完整多 pass 结构整理。
+
+## 代码理解
+
+三 pass：Common 放常量和 `saturate/remap`，Buffer A 存交互相机状态，Buffer B 生成噪声 atlas，Image 做最终星空和体积云。
+
+Buffer A 把鼠标方向、相机位置、分辨率变化和鼠标按下状态写进前几个像素。没有鼠标输入时使用默认方向 `(0.1, 0.07)`，让 Image pass 可以从 feedback buffer 恢复视角。
+
+Buffer B 是关键预计算。它在首帧生成一个 6x6 tile 的 3D 纹理 atlas，每个 tile 约 32x32，并带 1 像素 halo。红绿通道保存相邻层级的 Perlin-Worley 噪声，蓝通道保存云图，alpha 通道保存月面纹理。之后帧从 `iChannel1` 读取旧数据；如果分辨率变化，则只更新云图和月面相关内容。
+
+Image pass 先从 Buffer A 取相机方向，再计算月亮方向。星空由 `getStars` 构造：它按纬度层分配随机星点，用 `getGlow` 做闪烁和软光。天空背景在月亮方向附近叠加蓝色 haze；当射线击中月亮球面时，`getMoon` 从 atlas alpha 采样月面斑驳纹理。
+
+云层是盒体体积。`getCloudMap` 从 atlas 蓝通道控制大尺度分布，`getPerlinWorleyNoise` 从红绿通道取 3D 噪声并插值。`clouds` 先按云层高度和 AABB 过滤，再用云图、形状噪声、细节噪声逐步削减密度。
+
+最终渲染用 `mainRay` 沿相机射线采样 64 步体积，`lightRay` 朝月亮方向采样 10 步估计透射。散射项使用 Henyey-Greenstein 相位函数、Beer-Lambert 衰减和能量守恒式 alpha 累积。最后把背景星空按剩余 transmittance 混入，并做 ACES 和 gamma。
+
+## 重写简介
+
+一个月光星空体积云 shader。它先在 Buffer B 生成 Perlin-Worley 3D 噪声 atlas、云图和月面纹理，再在 Image pass 中用月亮方向做体积云散射、星点和月面合成。
+
+## 可复用技巧
+
+- 复杂 3D 噪声可以预烘到 2D atlas buffer，Image pass 只负责采样和插值。
+- 多 buffer shader 可以把交互相机状态写进固定像素，避免每个 pass 重算状态。
+- 月光云层适合用低分辨率云图控制覆盖，再用 Perlin-Worley 和细节噪声雕刻边界。
+
+## 局限
+
+- 本地预览黑屏，当前样本不能作为视觉质量证明。
+- 依赖 self-feedback 和 atlas 首帧初始化，本地 renderer 若 pass 顺序或通道绑定不完全兼容，会直接影响最终画面。
