@@ -100,6 +100,32 @@ interface PreviewCapabilityFile {
   capabilities: PreviewCapabilityRecord[];
 }
 
+interface RelatedShaderRecord {
+  id: string;
+  name: string;
+  zh_subtitle?: string;
+  score: number;
+  matched_terms: string[];
+  topics: string[];
+  source_url: string;
+  document_path: string;
+}
+
+interface RelatedIndexEntry {
+  id: string;
+  name: string;
+  zh_subtitle?: string;
+  related: RelatedShaderRecord[];
+}
+
+interface RelatedIndexFile {
+  schema_version: 1;
+  generated_at: string;
+  total: number;
+  related_per_shader: number;
+  entries: RelatedIndexEntry[];
+}
+
 type MediaMap = Record<string, string | string[]>;
 type RuntimeMediaInputType = 'music' | 'musicstream' | 'mic' | 'video' | 'webcam' | 'volume';
 type PreviewShader = ShadertoyShader & {
@@ -110,7 +136,7 @@ type PreviewShader = ShadertoyShader & {
     type?: string;
   }>;
 };
-type DetailTab = 'analysis' | 'source' | 'markdown' | 'meta';
+type DetailTab = 'analysis' | 'related' | 'source' | 'markdown' | 'meta';
 interface SourceEntry {
   label: string;
   path?: string;
@@ -121,6 +147,7 @@ const dataRoot = '/assets/love-top-1000';
 const knowledgeUrl = '/curation/knowledge/generated/shader-index.json';
 const subtitlesUrl = '/curation/knowledge/generated/shader-subtitles.json';
 const capabilitiesUrl = '/curation/knowledge/generated/preview-capabilities.json';
+const relatedIndexUrl = '/curation/knowledge/generated/related-index.json';
 const search = document.getElementById('search') as HTMLInputElement;
 const capabilityFilter = document.getElementById('capability-filter') as HTMLSelectElement;
 const shaderList = document.getElementById('shader-list') as HTMLElement;
@@ -150,6 +177,8 @@ const sourceCode = document.getElementById('source-code') as HTMLElement;
 const sourceRawLink = document.getElementById('source-raw-link') as HTMLAnchorElement;
 const markdownDoc = document.getElementById('markdown-doc') as HTMLElement;
 const markdownPath = document.getElementById('markdown-path') as HTMLElement;
+const relatedList = document.getElementById('related-list') as HTMLElement;
+const relatedSummary = document.getElementById('related-summary') as HTMLElement;
 
 let catalog: CatalogEntry[] = [];
 let filtered: CatalogEntry[] = [];
@@ -158,6 +187,7 @@ let mediaMap: MediaMap = {};
 let knowledgeById = new Map<string, KnowledgeRecord>();
 let subtitleById = new Map<string, SubtitleRecord>();
 let capabilityById = new Map<string, PreviewCapabilityRecord>();
+let relatedById = new Map<string, RelatedIndexEntry>();
 let selectedId = '';
 let currentSourceEntries: SourceEntry[] = [];
 let currentMarkdownPath = '';
@@ -196,6 +226,15 @@ const topicLabels: Record<string, string> = {
   'texture-media': '纹理媒体',
   'optimization-code-golf': '短代码',
   'visual-composition': '构图风格',
+};
+
+const previewStatusLabels: Record<string, string> = {
+  complete: '完整可预览',
+  'visual-only': '视觉可预览',
+  'missing-media': '媒体缺失',
+  'unsupported-audio': '音频受限',
+  'unsupported-video': '视频受限',
+  'unsupported-volume': 'Volume 受限',
 };
 
 const fallbackCapability: PreviewCapabilityRecord = {
@@ -489,6 +528,34 @@ function addPills(parent: HTMLElement, values: string[], className = 'pill'): vo
   parent.appendChild(wrap);
 }
 
+function formatMatchedTerm(term: string): string {
+  const separator = term.indexOf(':');
+  if (separator < 0) return term;
+
+  const prefix = term.slice(0, separator);
+  const value = term.slice(separator + 1);
+  if (prefix === 'topic') return topicLabels[value] ?? value;
+  if (prefix === 'preview') return previewStatusLabels[value] ?? value;
+  if (prefix === 'pass') return `Pass ${value}`;
+  if (prefix === 'tag') return `#${value}`;
+  if (prefix === 'term') return value;
+  if (prefix === 'status') return value.replaceAll('_', ' ');
+  return value;
+}
+
+function compactMatchedTerms(terms: string[], max = 10): string[] {
+  const seen = new Set<string>();
+  const formatted: string[] = [];
+  for (const term of terms) {
+    const value = formatMatchedTerm(term).trim();
+    if (!value || seen.has(value)) continue;
+    seen.add(value);
+    formatted.push(value);
+    if (formatted.length >= max) break;
+  }
+  return formatted;
+}
+
 function renderCapabilityPills(parent: HTMLElement, capability: PreviewCapabilityRecord): void {
   const badge = document.createElement('span');
   badge.className = badgeClass(capability.status);
@@ -763,6 +830,96 @@ function renderAnalysis(entry: CatalogEntry): void {
   analysis.appendChild(meta);
 }
 
+function renderRelated(entry: CatalogEntry): void {
+  const relatedEntry = relatedById.get(entry.id);
+  const related = relatedEntry?.related ?? [];
+  relatedList.innerHTML = '';
+  relatedSummary.textContent = related.length ? `${related.length} 条静态相似索引` : '';
+
+  if (related.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-analysis';
+    empty.textContent = '这个 shader 还没有生成相似参考索引。运行 npm run knowledge:related-build 后会自动补齐。';
+    relatedList.appendChild(empty);
+    return;
+  }
+
+  for (const item of related) {
+    const target = selectEntryById(item.id);
+    const targetRecord = knowledgeById.get(item.id);
+    const targetCapability = target ? capabilityFor(target) : undefined;
+    const section = document.createElement('section');
+    section.className = 'related-item';
+
+    const header = document.createElement('div');
+    header.className = 'related-item-header';
+
+    const titleButton = document.createElement('button');
+    titleButton.type = 'button';
+    titleButton.className = 'related-title-button';
+    titleButton.textContent = `${item.name} (${item.id})`;
+    titleButton.disabled = !target;
+    titleButton.addEventListener('click', () => {
+      if (!target) return;
+      void loadShader(target, true);
+    });
+
+    const score = document.createElement('span');
+    score.className = 'related-score';
+    score.textContent = `score ${item.score.toFixed(1)}`;
+    header.append(titleButton, score);
+
+    const subtitle = document.createElement('p');
+    subtitle.className = 'related-subtitle';
+    subtitle.textContent = item.zh_subtitle || targetRecord?.zh_subtitle || '程序视觉效果与 shader 技法';
+
+    const meta = document.createElement('div');
+    meta.className = 'related-meta';
+    const topicText = item.topics.slice(0, 4).map((topic) => topicLabels[topic] ?? topic).join(' / ');
+    meta.textContent = [
+      target?.author,
+      target ? `${target.likes} 赞` : undefined,
+      topicText,
+      targetCapability?.label,
+    ].filter(Boolean).join(' · ');
+
+    const url = document.createElement('a');
+    url.className = 'related-url';
+    url.href = item.source_url;
+    url.target = '_blank';
+    url.rel = 'noreferrer';
+    url.textContent = item.source_url;
+
+    const actions = document.createElement('div');
+    actions.className = 'related-actions';
+    const openShader = document.createElement('a');
+    openShader.href = item.source_url;
+    openShader.target = '_blank';
+    openShader.rel = 'noreferrer';
+    openShader.textContent = '打开 Shadertoy';
+    actions.appendChild(openShader);
+
+    if (target) {
+      const openDoc = document.createElement('button');
+      openDoc.type = 'button';
+      openDoc.className = 'text-action';
+      openDoc.textContent = '查看深读';
+      openDoc.addEventListener('click', () => {
+        void loadShader(target, true).then(() => {
+          selectDetailTab('markdown');
+          void renderMarkdownDocument(knowledgeById.get(target.id));
+        });
+      });
+      actions.appendChild(openDoc);
+    }
+
+    const terms = compactMatchedTerms(item.matched_terms);
+    section.append(header, subtitle, meta, url, actions);
+    if (terms.length > 0) addPills(section, terms, 'pill term-pill');
+    relatedList.appendChild(section);
+  }
+}
+
 function renderDescription(entry: CatalogEntry, meta?: MetaFile): void {
   const record = knowledgeFor(entry);
   const capability = capabilityFor(entry);
@@ -881,6 +1038,7 @@ async function loadShader(entry: CatalogEntry, updateUrl = false): Promise<void>
   updateMediaControls(null);
   renderShaderList();
   renderAnalysis(entry);
+  renderRelated(entry);
   renderDescription(entry);
   renderSourceFiles(entry);
   void renderMarkdownDocument(knowledgeFor(entry));
@@ -957,7 +1115,7 @@ function updateFilter(): void {
 }
 
 async function main(): Promise<void> {
-  const [index, map, knowledgeRecords, subtitles, capabilities] = await Promise.all([
+  const [index, map, knowledgeRecords, subtitles, capabilities, relatedIndex] = await Promise.all([
     loadJson<CatalogFile>(`${dataRoot}/index.json`),
     loadJson<{ assets?: MediaMap }>(`${dataRoot}/media-map.json`).catch(() => ({ assets: {} })),
     loadJson<KnowledgeRecord[]>(knowledgeUrl).catch(() => []),
@@ -974,6 +1132,13 @@ async function main(): Promise<void> {
       },
       capabilities: [],
     })),
+    loadJson<RelatedIndexFile>(relatedIndexUrl).catch(() => ({
+      schema_version: 1,
+      generated_at: '',
+      total: 0,
+      related_per_shader: 0,
+      entries: [],
+    })),
   ]);
 
   catalog = index.shaders;
@@ -982,7 +1147,8 @@ async function main(): Promise<void> {
   knowledgeById = new Map(knowledgeRecords.map((record) => [record.id, record]));
   subtitleById = new Map(subtitles.subtitles.map((record) => [record.id, record]));
   capabilityById = new Map(capabilities.capabilities.map((record) => [record.id, record]));
-  summary.textContent = `${index.total} 个 shader | ${subtitleById.size} 条中文副标题 | ${knowledgeById.size} 篇中文深读 | ${countsText(capabilities.counts)}`;
+  relatedById = new Map(relatedIndex.entries.map((record) => [record.id, record]));
+  summary.textContent = `${index.total} 个 shader | ${subtitleById.size} 条中文副标题 | ${knowledgeById.size} 篇中文深读 | ${relatedById.size} 组相似索引 | ${countsText(capabilities.counts)}`;
   renderShaderList();
 
   search.addEventListener('input', () => {

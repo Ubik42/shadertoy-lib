@@ -12,6 +12,7 @@
 - 已生成 663 条本地预览能力矩阵：`curation/knowledge/generated/preview-capabilities.json`。
 - 已生成 663 条静态相似关系索引：`curation/knowledge/generated/related-index.json`。
 - Web 查看器已支持本地渲染、中文分析、GLSL 源码、深读原文和原始信息查看。
+- Web 查看器已接入静态相似关系索引，详情页可查看同类 shader、匹配依据、Shadertoy URL 和深读跳转。
 - Web 查看器已支持预览能力 badge、能力筛选和详情说明。
 - Web 查看器已支持 `sound` pass：离屏生成 30 秒 stereo 音频 buffer，并通过 WebAudio 播放。
 - Web 查看器已支持 `music` / `musicstream` FFT/waveform 纹理、`mic`、`video`、`webcam` 和 Shadertoy BIN `volume` atlas 采样。
@@ -24,6 +25,7 @@
 当前限制：
 
 - 2026-07-02 继续从 663 条恢复抓取时，Chrome CDP 可用，但 Shadertoy 会话探测返回 `/shadertoy` HTTP 403。
+- 2026-07-02 本轮复查 `npm run shadertoy:session-check` 仍返回 HTTP 403，暂不能继续拉取新增 shader。
 - 短跑验证使用 `SCRAPE_LIMIT=664` 和 `MANUAL_LOGIN=false`，结果为新增 0 条，catalog 仍为 663。
 - 爬虫没有写入半截数据；下一次在 Chrome 里完成人工验证后可以继续从断点恢复。
 
@@ -168,6 +170,12 @@ RenderDoc 源码已拉取到 `D:\_reference\github\baldurk\renderdoc`，适合�
 
 ### 9. Web 查看器增强
 
+已完成：
+
+- 详情页新增“相似参考”tab，读取 `curation/knowledge/generated/related-index.json`。
+- 每条相似参考展示中文副标题、主题、预览能力、相似分数、匹配词、Shadertoy URL，并可直接切换到对应 shader 或打开深读原文。
+- 侧栏 corpus summary 展示相似索引覆盖数量，便于确认静态索引是否已加载。
+
 待做：
 
 - 过滤器：主题、pass 类型、输入类型、是否有深读、是否有源码、是否完整可预览。
@@ -201,6 +209,8 @@ RenderDoc 源码已拉取到 `D:\_reference\github\baldurk\renderdoc`，适合�
 2. 每批新增 shader 后跑 `curation:batch`、`curation:deep-draft-backfill` 和 `knowledge:build`。
 3. 将 51 条结构化草稿逐步升级为人工深读文档。
 4. 拆分 `build-knowledge-index.ts`，避免知识库逻辑继续膨胀。
-5. 做 `knowledge:serve`，把当前知识库变成稳定的本地 AI 调用入口。
-6. 按 capability 类别扩展 `render:samples` 抽样验证。
-7. RenderDoc 证据包保持为后续可选增强，先不进入当前主线。
+5. 继续拆分 `preview/main.ts`，把 data loading、search/filter、renderer lifecycle、source/markdown/related panels 拆成模块。
+6. 给 Web 查看器补主题、pass 类型、输入类型、深读/源码/预览能力过滤器。
+7. 增加向量索引或更强的中文语义检索，用于弥补纯关键词搜索。
+8. 按 capability 类别扩展 `render:samples` 抽样验证。
+9. RenderDoc 证据包保持为后续可选增强，先不进入当前主线。

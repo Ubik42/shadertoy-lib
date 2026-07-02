@@ -505,6 +505,118 @@ input {
   line-height: 1.45;
 }
 
+.related-list {
+  display: grid;
+  gap: 10px;
+}
+
+.related-item {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #2f312d;
+  border-radius: 7px;
+  background: #191a17;
+}
+
+.related-item-header {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.related-title-button {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f3f0e8;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+.related-title-button:hover,
+.related-title-button:focus-visible {
+  color: #7ac7b8;
+  outline: none;
+  text-decoration: underline;
+}
+
+.related-title-button:disabled {
+  color: #9f988b;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+.related-score {
+  flex: 0 0 auto;
+  color: #9f988b;
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.related-subtitle,
+.related-meta {
+  margin: 6px 0 0;
+  color: #d4cec0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.related-meta {
+  color: #a9a295;
+  font-size: 12px;
+}
+
+.related-url {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 6px;
+  overflow: hidden;
+  color: #7ac7b8;
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.related-url:hover,
+.related-url:focus-visible {
+  outline: none;
+  text-decoration: underline;
+}
+
+.related-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.related-actions a {
+  color: #7ac7b8;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.related-actions a:hover,
+.related-actions a:focus-visible {
+  outline: none;
+  text-decoration: underline;
+}
+
+.term-pill {
+  background: rgba(215, 168, 76, 0.13);
+  color: #dfbf7a;
+}
+
 .source-code-layout {
   min-height: 0;
   height: 100%;

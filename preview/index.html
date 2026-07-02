@@ -57,6 +57,7 @@
         <section class="details">
           <div class="detail-tabs" role="tablist" aria-label="Shader 详情">
             <button class="detail-tab is-active" type="button" data-tab="analysis" role="tab" aria-selected="true">中文分析</button>
+            <button class="detail-tab" type="button" data-tab="related" role="tab" aria-selected="false">相似参考</button>
             <button class="detail-tab" type="button" data-tab="source" role="tab" aria-selected="false">GLSL 源码</button>
             <button class="detail-tab" type="button" data-tab="markdown" role="tab" aria-selected="false">深读原文</button>
             <button class="detail-tab" type="button" data-tab="meta" role="tab" aria-selected="false">原始信息</button>
@@ -68,6 +69,14 @@
               <button id="analysis-doc-link" class="text-action" type="button">查看深读原文</button>
             </div>
             <div id="analysis" class="analysis"></div>
+          </article>
+
+          <article id="panel-related" class="detail-panel related-panel" data-panel="related" role="tabpanel" hidden>
+            <div class="section-title">
+              <h3>相似参考</h3>
+              <span id="related-summary" class="path-label"></span>
+            </div>
+            <div id="related-list" class="related-list"></div>
           </article>
 
           <article id="panel-source" class="detail-panel source-code-panel" data-panel="source" role="tabpanel" hidden>
