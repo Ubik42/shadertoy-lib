@@ -1,0 +1,2709 @@
+{
+  "schema_version": 1,
+  "source": {
+    "knowledge_index": "curation/knowledge/generated/shader-index.json",
+    "data_dir": "assets/love-top-1000",
+    "media_map": "assets/love-top-1000/media-map.json"
+  },
+  "totals": {
+    "shader_count": 663,
+    "missing_media_shader_count": 57,
+    "missing_media_input_count": 60,
+    "asset_failure_count": 85,
+    "mapped_media_source_count": 42
+  },
+  "missing_by_input_type": {
+    "musicstream": 60
+  },
+  "missing_by_host": {
+    "soundcloud.com": 60
+  },
+  "asset_status_counts": {
+    "exists:cubemap": 268,
+    "exists:music": 7,
+    "exists:texture": 417,
+    "exists:video": 4,
+    "exists:volume": 15,
+    "failed:cubemap": 85,
+    "saved:cubemap": 37,
+    "saved:music": 7,
+    "saved:texture": 22,
+    "saved:video": 4,
+    "saved:volume": 2
+  },
+  "missing_shaders": [
+    {
+      "id": "lsKGDW",
+      "name": "oilArt",
+      "zh_subtitle": "把图像藏进音频再在 shader 中解码的实验",
+      "source_url": "https://www.shadertoy.com/view/lsKGDW",
+      "document_path": "curation/deep-generated/shaders/lsKGDW-oilArt.md",
+      "local_folder": "assets/love-top-1000/000349-lsKGDW-oilArt",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 7,
+        "musicstream": 2,
+        "texture": 2
+      },
+      "topics": [
+        "volumetric-clouds",
+        "multi-pass-feedback",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/user-470401467/st-image-2e",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/user-470401467/st-image-2e",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        },
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/user-470401467/st-image-2e-3",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/user-470401467/st-image-2e-3",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "ltffzl",
+      "name": "Heartfelt",
+      "zh_subtitle": "屏幕空间雨窗 shader",
+      "source_url": "https://www.shadertoy.com/view/ltffzl",
+      "document_path": "curation/deep-generated/shaders/ltffzl-Heartfelt.md",
+      "local_folder": "assets/love-top-1000/001086-ltffzl-Heartfelt",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 2,
+        "texture": 1
+      },
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "simulation-fluid",
+        "patterns-geometry",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch1:https://soundcloud.com/daklakwarriors/sleeping-sound-rain-and-thunder-1-hours",
+          "type": "musicstream",
+          "channel": "ch1",
+          "source": "https://soundcloud.com/daklakwarriors/sleeping-sound-rain-and-thunder-1-hours",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        },
+        {
+          "raw": "musicstream:ch2:https://soundcloud.com/ahmed-gado-1/sad-piano-alone-in-the-dark",
+          "type": "musicstream",
+          "channel": "ch2",
+          "source": "https://soundcloud.com/ahmed-gado-1/sad-piano-alone-in-the-dark",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "wlVSDK",
+      "name": "Danger Noodle",
+      "zh_subtitle": "纯 SDF 建模的近景蛇头 shader",
+      "source_url": "https://www.shadertoy.com/view/wlVSDK",
+      "document_path": "curation/deep-generated/shaders/wlVSDK-Danger_Noodle.md",
+      "local_folder": "assets/love-top-1000/000233-wlVSDK-Danger_Noodle",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "cubemap": 2,
+        "musicstream": 2
+      },
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "water-terrain-nature",
+        "lighting-materials",
+        "patterns-geometry",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch2:https://soundcloud.com/extasis_demencial/jungle-sounds",
+          "type": "musicstream",
+          "channel": "ch2",
+          "source": "https://soundcloud.com/extasis_demencial/jungle-sounds",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        },
+        {
+          "raw": "musicstream:ch3:https://soundcloud.com/liam-seagrave/pandemic-prologue-slow-strings-suspense-music-original-horror-piano-composition",
+          "type": "musicstream",
+          "channel": "ch3",
+          "source": "https://soundcloud.com/liam-seagrave/pandemic-prologue-slow-strings-suspense-music-original-horror-piano-composition",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "3ddGzn",
+      "name": "Then and Before - PC4k by Altair",
+      "zh_subtitle": "PC 4k intro 式的程序化废墟城市 shader",
+      "source_url": "https://www.shadertoy.com/view/3ddGzn",
+      "document_path": "curation/deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md",
+      "local_folder": "assets/love-top-1000/000275-3ddGzn-Then_and_Before_-_PC4k_by_Altair",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 2,
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "audio-sound",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch1:https://soundcloud.com/lesnik-altair/there-and-before",
+          "type": "musicstream",
+          "channel": "ch1",
+          "source": "https://soundcloud.com/lesnik-altair/there-and-before",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "4d2cWd",
+      "name": "Splitting DNA",
+      "zh_subtitle": "原子级 DNA 双螺旋 SDF shader",
+      "source_url": "https://www.shadertoy.com/view/4d2cWd",
+      "document_path": "curation/deep-generated/shaders/4d2cWd-Splitting_DNA.md",
+      "local_folder": "assets/love-top-1000/000158-4d2cWd-Splitting_DNA",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "patterns-geometry",
+        "audio-sound",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/free-tracks-downloads/gus-gus-selfoss-deepfunks",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/free-tracks-downloads/gus-gus-selfoss-deepfunks",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "4dKXDG",
+      "name": "Crossy Penguin [MIGJRV]",
+      "zh_subtitle": "把 Crossy Road 简化成 Shadertoy 多 p...",
+      "source_url": "https://www.shadertoy.com/view/4dKXDG",
+      "document_path": "curation/deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md",
+      "local_folder": "assets/love-top-1000/000180-4dKXDG-Crossy_Penguin_MIGJRV_",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 4,
+        "keyboard": 1,
+        "musicstream": 1,
+        "texture": 2
+      },
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch3:https://soundcloud.com/kade-kalka/the-oyster-groove",
+          "type": "musicstream",
+          "channel": "ch3",
+          "source": "https://soundcloud.com/kade-kalka/the-oyster-groove",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "4dsXWn",
+      "name": "Weather",
+      "zh_subtitle": "快速海上天气 shader",
+      "source_url": "https://www.shadertoy.com/view/4dsXWn",
+      "document_path": "curation/deep-generated/shaders/4dsXWn-Weather.md",
+      "local_folder": "assets/love-top-1000/000204-4dsXWn-Weather",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1,
+        "texture": 1
+      },
+      "topics": [
+        "procedural-noise",
+        "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "simulation-fluid",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch1:https://soundcloud.com/chill/finding-hope-wonder-premiere",
+          "type": "musicstream",
+          "channel": "ch1",
+          "source": "https://soundcloud.com/chill/finding-hope-wonder-premiere",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "4ldGz4",
+      "name": "[SH16B] Speed Drive 80",
+      "zh_subtitle": "复古未来高速驾驶 demo shader",
+      "source_url": "https://www.shadertoy.com/view/4ldGz4",
+      "document_path": "curation/deep-generated/shaders/4ldGz4-_SH16B_Speed_Drive_80.md",
+      "local_folder": "assets/love-top-1000/000228-4ldGz4-_SH16B_Speed_Drive_80",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 2,
+        "musicstream": 1,
+        "texture": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch3:https://soundcloud.com/daawatcha-1/blood-dragon-theme",
+          "type": "musicstream",
+          "channel": "ch3",
+          "source": "https://soundcloud.com/daawatcha-1/blood-dragon-theme",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "4s33zf",
+      "name": "Over the Moon",
+      "zh_subtitle": "纯 2D 月夜冬林 shader",
+      "source_url": "https://www.shadertoy.com/view/4s33zf",
+      "document_path": "curation/deep-generated/shaders/4s33zf-Over_the_Moon.md",
+      "local_folder": "assets/love-top-1000/000152-4s33zf-Over_the_Moon",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/shyprince/a-miserable-heart-piano",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/shyprince/a-miserable-heart-piano",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "4slGD4",
+      "name": "Mountains",
+      "zh_subtitle": "程序山脉/森林海岸地形 shader",
+      "source_url": "https://www.shadertoy.com/view/4slGD4",
+      "document_path": "curation/deep-generated/shaders/4slGD4-Mountains.md",
+      "local_folder": "assets/love-top-1000/000304-4slGD4-Mountains",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1,
+        "texture": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/zzzzra/zzzzra-conclusion-wip",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/zzzzra/zzzzra-conclusion-wip",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "4sXBRn",
+      "name": "Luminescence",
+      "zh_subtitle": "程序深海水母群渲染器",
+      "source_url": "https://www.shadertoy.com/view/4sXBRn",
+      "document_path": "curation/deep-generated/shaders/4sXBRn-Luminescence.md",
+      "local_folder": "assets/love-top-1000/000385-4sXBRn-Luminescence",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "simulation-fluid",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/klauslunde/zebra-tribute",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/klauslunde/zebra-tribute",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "4t2cR1",
+      "name": "♫ Sailing Beyond - Hyper Tunnel",
+      "zh_subtitle": "demoscene 风格的音乐隧道 shader",
+      "source_url": "https://www.shadertoy.com/view/4t2cR1",
+      "document_path": "curation/deep-generated/shaders/4t2cR1-_Sailing_Beyond_-_Hyper_Tunnel.md",
+      "local_folder": "assets/love-top-1000/000182-4t2cR1-_Sailing_Beyond_-_Hyper_Tunnel",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "multi-pass-feedback",
+        "audio-sound",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/neurofunksocietyofpoland/effect-xara-clip",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/neurofunksocietyofpoland/effect-xara-clip",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "4tySDW",
+      "name": "Blueprint of the Architekt",
+      "zh_subtitle": "音乐驱动的蓝图风 raymarch",
+      "source_url": "https://www.shadertoy.com/view/4tySDW",
+      "document_path": "curation/deep-generated/shaders/4tySDW-Blueprint_of_the_Architekt.md",
+      "local_folder": "assets/love-top-1000/000205-4tySDW-Blueprint_of_the_Architekt",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 2,
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/fakechapter/the-architekt",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/fakechapter/the-architekt",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "7dGfWW",
+      "name": "Giant Ventifacts Of Calientis V",
+      "zh_subtitle": "一幅程序化科幻沙漠插画",
+      "source_url": "https://www.shadertoy.com/view/7dGfWW",
+      "document_path": "curation/deep-generated/shaders/7dGfWW-Giant_Ventifacts_Of_Calientis_V.md",
+      "local_folder": "assets/love-top-1000/000219-7dGfWW-Giant_Ventifacts_Of_Calientis_V",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1,
+        "texture": 3
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch3:https://soundcloud.com/skaven252/a-defender-rises",
+          "type": "musicstream",
+          "channel": "ch3",
+          "source": "https://soundcloud.com/skaven252/a-defender-rises",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "7lcczj",
+      "name": "[4k] Fantasy Escape",
+      "zh_subtitle": "Pico-8 风格 4k intro 时间轴 shader",
+      "source_url": "https://www.shadertoy.com/view/7lcczj",
+      "document_path": "curation/deep-generated/shaders/7lcczj-_4k_Fantasy_Escape.md",
+      "local_folder": "assets/love-top-1000/000148-7lcczj-_4k_Fantasy_Escape",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "postprocessing",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/nusan_fx/fantasy-escape",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/nusan_fx/fantasy-escape",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "cdG3Wd",
+      "name": "Dust [417 Chars]",
+      "zh_subtitle": "把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...",
+      "source_url": "https://www.shadertoy.com/view/cdG3Wd",
+      "document_path": "curation/deep-generated/shaders/cdG3Wd-Dust_417_Chars_.md",
+      "local_folder": "assets/love-top-1000/000294-cdG3Wd-Dust_417_Chars_",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 2,
+        "musicstream": 1,
+        "texture": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "audio-sound",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch1:https://soundcloud.com/nyanara/for-a-moment-i-was-there-1?in=spacelady87/sets/various-ambient-chill-lt-dub&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
+          "type": "musicstream",
+          "channel": "ch1",
+          "source": "https://soundcloud.com/nyanara/for-a-moment-i-was-there-1?in=spacelady87/sets/various-ambient-chill-lt-dub&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "cljGR3",
+      "name": "Power (Chainsaw Man)",
+      "zh_subtitle": "用 2D SDF 分层绘制的 Power 角色肖像 shader",
+      "source_url": "https://www.shadertoy.com/view/cljGR3",
+      "document_path": "curation/deep-generated/shaders/cljGR3-Power_Chainsaw_Man_.md",
+      "local_folder": "assets/love-top-1000/000257-cljGR3-Power_Chainsaw_Man_",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch3:https://soundcloud.com/streetwise-rhapsody/kick-back-chainsaw-man-opening-instrumental-cover?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
+          "type": "musicstream",
+          "channel": "ch3",
+          "source": "https://soundcloud.com/streetwise-rhapsody/kick-back-chainsaw-man-opening-instrumental-cover?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "cs2GWD",
+      "name": "20221105_inercia intended one",
+      "zh_subtitle": "livecoding/音乐主题的程序化电子控制台 shader",
+      "source_url": "https://www.shadertoy.com/view/cs2GWD",
+      "document_path": "curation/deep-generated/shaders/cs2GWD-20221105_inercia_intended_one.md",
+      "local_folder": "assets/love-top-1000/000559-cs2GWD-20221105_inercia_intended_one",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "patterns-geometry",
+        "audio-sound",
+        "interaction-game-ui"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/artbyform/dubstep-2-emotional-clap",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/artbyform/dubstep-2-emotional-clap",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "ddcGW8",
+      "name": "For the neon style enjoyers",
+      "zh_subtitle": "程序化 synthwave 霓虹场景",
+      "source_url": "https://www.shadertoy.com/view/ddcGW8",
+      "document_path": "curation/deep-generated/shaders/ddcGW8-For_the_neon_style_enjoyers.md",
+      "local_folder": "assets/love-top-1000/000164-ddcGW8-For_the_neon_style_enjoyers",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "water-terrain-nature",
+        "lighting-materials",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/lotekstyle/lotek-style-she-danced-to-tainted-love-distracted-globe-prom-night-mix?si=3d284d8939304a2db4af73bfa86ae6c2&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/lotekstyle/lotek-style-she-danced-to-tainted-love-distracted-globe-prom-night-mix?si=3d284d8939304a2db4af73bfa86ae6c2&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "ldlcRf",
+      "name": "Tribute - Journey!",
+      "zh_subtitle": "Journey 风格的程序化沙漠场景",
+      "source_url": "https://www.shadertoy.com/view/ldlcRf",
+      "document_path": "curation/deep-generated/shaders/ldlcRf-Tribute_-_Journey_.md",
+      "local_folder": "assets/love-top-1000/000773-ldlcRf-Tribute_-_Journey_",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1,
+        "texture": 2
+      },
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch2:https://soundcloud.com/awintory/journey-i-was-born-for-this?in=awintory/sets/journey",
+          "type": "musicstream",
+          "channel": "ch2",
+          "source": "https://soundcloud.com/awintory/journey-i-was-born-for-this?in=awintory/sets/journey",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "llcSz8",
+      "name": "Kelp Forest",
+      "zh_subtitle": "程序化水下生态 raymarch 场景",
+      "source_url": "https://www.shadertoy.com/view/llcSz8",
+      "document_path": "curation/deep-generated/shaders/llcSz8-Kelp_Forest.md",
+      "local_folder": "assets/love-top-1000/000176-llcSz8-Kelp_Forest",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "audio-sound",
+        "interaction-game-ui"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/etheredm/hollywood-principle-breathing-underwater-ether-remix",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/etheredm/hollywood-principle-breathing-underwater-ether-remix",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "lldGDr",
+      "name": "[SH16C] Doom",
+      "zh_subtitle": "把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...",
+      "source_url": "https://www.shadertoy.com/view/lldGDr",
+      "document_path": "curation/deep-generated/shaders/lldGDr-_SH16C_Doom.md",
+      "local_folder": "assets/love-top-1000/000160-lldGDr-_SH16C_Doom",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 13,
+        "keyboard": 1,
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "multi-pass-feedback",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch3:https://soundcloud.com/plasma3/doom-remix-at-dooms-gate-level-1-theme-e1m1",
+          "type": "musicstream",
+          "channel": "ch3",
+          "source": "https://soundcloud.com/plasma3/doom-remix-at-dooms-gate-level-1-theme-e1m1",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "lldyWn",
+      "name": "[SH18] BabyToy",
+      "zh_subtitle": "胎儿羊膜 SDF 有机体 shader",
+      "source_url": "https://www.shadertoy.com/view/lldyWn",
+      "document_path": "curation/deep-generated/shaders/lldyWn-_SH18_BabyToy.md",
+      "local_folder": "assets/love-top-1000/000151-lldyWn-_SH18_BabyToy",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 2,
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch2:https://soundcloud.com/thyveils/mountain-and-cloud",
+          "type": "musicstream",
+          "channel": "ch2",
+          "source": "https://soundcloud.com/thyveils/mountain-and-cloud",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "llK3Dy",
+      "name": "Rhodium liquid carbon",
+      "zh_subtitle": "demoscene 风格的液态碳/熔融金属 shader",
+      "source_url": "https://www.shadertoy.com/view/llK3Dy",
+      "document_path": "curation/deep-generated/shaders/llK3Dy-Rhodium_liquid_carbon.md",
+      "local_folder": "assets/love-top-1000/000729-llK3Dy-Rhodium_liquid_carbon",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 1,
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch1:https://soundcloud.com/virgill/4klang-rhodium",
+          "type": "musicstream",
+          "channel": "ch1",
+          "source": "https://soundcloud.com/virgill/4klang-rhodium",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "llsGW7",
+      "name": "[2TC 15] Mystery Mountains",
+      "zh_subtitle": "极限压缩的程序化山脉 shader",
+      "source_url": "https://www.shadertoy.com/view/llsGW7",
+      "document_path": "curation/deep-generated/shaders/llsGW7-_2TC_15_Mystery_Mountains.md",
+      "local_folder": "assets/love-top-1000/000458-llsGW7-_2TC_15_Mystery_Mountains",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1,
+        "texture": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "audio-sound",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch1:https://soundcloud.com/shadowfaxdub/shadowfax-only-me?in=gomakeart/sets/windham-hill",
+          "type": "musicstream",
+          "channel": "ch1",
+          "source": "https://soundcloud.com/shadowfaxdub/shadowfax-only-me?in=gomakeart/sets/windham-hill",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "lsBfDz",
+      "name": "[SH17A] Tiny Clouds",
+      "zh_subtitle": "极短体积云 shader",
+      "source_url": "https://www.shadertoy.com/view/lsBfDz",
+      "document_path": "curation/deep-generated/shaders/lsBfDz-_SH17A_Tiny_Clouds.md",
+      "local_folder": "assets/love-top-1000/000227-lsBfDz-_SH17A_Tiny_Clouds",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1,
+        "texture": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "audio-sound",
+        "texture-media",
+        "optimization-code-golf"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch3:https://soundcloud.com/gloom/electric-bullet",
+          "type": "musicstream",
+          "channel": "ch3",
+          "source": "https://soundcloud.com/gloom/electric-bullet",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "lscczl",
+      "name": "The Universe Within",
+      "zh_subtitle": "音乐响应的抽象网络飞行 shader",
+      "source_url": "https://www.shadertoy.com/view/lscczl",
+      "document_path": "curation/deep-generated/shaders/lscczl-The_Universe_Within.md",
+      "local_folder": "assets/love-top-1000/000645-lscczl-The_Universe_Within",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/jason-burruss-remixes/terrence-mckenna-mashup",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/jason-burruss-remixes/terrence-mckenna-mashup",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "ltdyDl",
+      "name": "Puffy",
+      "zh_subtitle": "SDF 河豚角色 shader",
+      "source_url": "https://www.shadertoy.com/view/ltdyDl",
+      "document_path": "curation/deep-generated/shaders/ltdyDl-Puffy.md",
+      "local_folder": "assets/love-top-1000/000161-ltdyDl-Puffy",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "space-energy",
+        "audio-sound"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/digitalluc/underwater",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/digitalluc/underwater",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "lttBzN",
+      "name": "a study of glass",
+      "zh_subtitle": "多阶段玻璃折射研究 shader",
+      "source_url": "https://www.shadertoy.com/view/lttBzN",
+      "document_path": "curation/deep-generated/shaders/lttBzN-a_study_of_glass.md",
+      "local_folder": "assets/love-top-1000/000170-lttBzN-a_study_of_glass",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "lighting-materials",
+        "path-tracing",
+        "audio-sound"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/levipatel/as-she-passes",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/levipatel/as-she-passes",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "lty3Rt",
+      "name": "Pegasus Galaxy",
+      "zh_subtitle": "4k intro 风格的银河生成 shader",
+      "source_url": "https://www.shadertoy.com/view/lty3Rt",
+      "document_path": "curation/deep-generated/shaders/lty3Rt-Pegasus_Galaxy.md",
+      "local_folder": "assets/love-top-1000/000244-lty3Rt-Pegasus_Galaxy",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "procedural-noise",
+        "volumetric-clouds",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch1:https://soundcloud.com/virgill/4k-galaxy-pegasus-soundtrack",
+          "type": "musicstream",
+          "channel": "ch1",
+          "source": "https://soundcloud.com/virgill/4k-galaxy-pegasus-soundtrack",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "lX2GzD",
+      "name": "MountainBytes: PPPP 4KiB Windows",
+      "zh_subtitle": "4KiB intro 风格的紫色霓虹山脉飞行 shader",
+      "source_url": "https://www.shadertoy.com/view/lX2GzD",
+      "document_path": "curation/deep-generated/shaders/lX2GzD-MountainBytes_PPPP_4KiB_Windows.md",
+      "local_folder": "assets/love-top-1000/000160-lX2GzD-MountainBytes_PPPP_4KiB_Windows",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 2,
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch2:https://soundcloud.com/virgill/sointu-phosphorescent-purple-pixel-peaks",
+          "type": "musicstream",
+          "channel": "ch2",
+          "source": "https://soundcloud.com/virgill/sointu-phosphorescent-purple-pixel-peaks",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "MddGzf",
+      "name": "Bricks Game",
+      "zh_subtitle": "完整的 Shadertoy 打砖块游戏",
+      "source_url": "https://www.shadertoy.com/view/MddGzf",
+      "document_path": "curation/deep-generated/shaders/MddGzf-Bricks_Game.md",
+      "local_folder": "assets/love-top-1000/000460-MddGzf-Bricks_Game",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 2,
+        "keyboard": 1,
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "multi-pass-feedback",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch1:https://soundcloud.com/algoritmos666/tron-legacy-soundtrack-ost-03",
+          "type": "musicstream",
+          "channel": "ch1",
+          "source": "https://soundcloud.com/algoritmos666/tron-legacy-soundtrack-ost-03",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "MdfBRX",
+      "name": "The Drive Home",
+      "zh_subtitle": "雨夜驾驶镜头 shader",
+      "source_url": "https://www.shadertoy.com/view/MdfBRX",
+      "document_path": "curation/deep-generated/shaders/MdfBRX-The_Drive_Home.md",
+      "local_folder": "assets/love-top-1000/000789-MdfBRX-The_Drive_Home",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "shader-fundamentals",
+        "water-terrain-nature",
+        "postprocessing",
+        "simulation-fluid",
+        "audio-sound",
+        "interaction-game-ui",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/zefora/cheyah",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/zefora/cheyah",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "MdV3Wz",
+      "name": "Fractal Explorer Multi-res.",
+      "zh_subtitle": "可交互的 Mandalay 分形浏览器",
+      "source_url": "https://www.shadertoy.com/view/MdV3Wz",
+      "document_path": "curation/deep-generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md",
+      "local_folder": "assets/love-top-1000/000165-MdV3Wz-Fractal_Explorer_Multi-res_",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 4,
+        "keyboard": 1,
+        "musicstream": 1,
+        "texture": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch3:https://soundcloud.com/nitenichiryu/dubtechnoblogshowmixlr-2016-01-24",
+          "type": "musicstream",
+          "channel": "ch3",
+          "source": "https://soundcloud.com/nitenichiryu/dubtechnoblogshowmixlr-2016-01-24",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "MdXSzS",
+      "name": "Galaxy of Universes",
+      "zh_subtitle": "极简的分形星系 shader",
+      "source_url": "https://www.shadertoy.com/view/MdXSzS",
+      "document_path": "curation/deep-generated/shaders/MdXSzS-Galaxy_of_Universes.md",
+      "local_folder": "assets/love-top-1000/000294-MdXSzS-Galaxy_of_Universes",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "shader-fundamentals",
+        "fractal-folding",
+        "volumetric-clouds",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "texture-media"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/paper-bag-records/young-galaxy-new-summer",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/paper-bag-records/young-galaxy-new-summer",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "MllSDX",
+      "name": "Dying Universe",
+      "zh_subtitle": "解析星点和反射地面的宇宙粒子 shader",
+      "source_url": "https://www.shadertoy.com/view/MllSDX",
+      "document_path": "curation/deep-generated/shaders/MllSDX-Dying_Universe.md",
+      "local_folder": "assets/love-top-1000/000157-MllSDX-Dying_Universe",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "lighting-materials",
+        "path-tracing",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/cubicolor/fictionalise-lindstrom-prins-thomas-remix",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/cubicolor/fictionalise-lindstrom-prins-thomas-remix",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "MlVfDR",
+      "name": "Fluid Mosaic",
+      "zh_subtitle": "流体驱动的自修复 Voronoi 粒子 shader",
+      "source_url": "https://www.shadertoy.com/view/MlVfDR",
+      "document_path": "curation/deep-generated/shaders/MlVfDR-Fluid_Mosaic.md",
+      "local_folder": "assets/love-top-1000/000232-MlVfDR-Fluid_Mosaic",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 12,
+        "musicstream": 1
+      },
+      "topics": [
+        "volumetric-clouds",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch2:https://soundcloud.com/symphonicsamples/cornfield-chase-hans-zimmer-midi-mockup",
+          "type": "musicstream",
+          "channel": "ch2",
+          "source": "https://soundcloud.com/symphonicsamples/cornfield-chase-hans-zimmer-midi-mockup",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "Ms2fWW",
+      "name": "[SH17B] HellCarting",
+      "zh_subtitle": "4k/比赛风格的地狱隧道飞行 shader",
+      "source_url": "https://www.shadertoy.com/view/Ms2fWW",
+      "document_path": "curation/deep-generated/shaders/Ms2fWW-_SH17B_HellCarting.md",
+      "local_folder": "assets/love-top-1000/000167-Ms2fWW-_SH17B_HellCarting",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "cubemap": 1,
+        "musicstream": 1,
+        "texture": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "lighting-materials",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch1:https://soundcloud.com/outlooks/subwaytrainsoundeffect2",
+          "type": "musicstream",
+          "channel": "ch1",
+          "source": "https://soundcloud.com/outlooks/subwaytrainsoundeffect2",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "MsdGz2",
+      "name": "Alien cocoons",
+      "zh_subtitle": "外星生物茧 raymarch shader",
+      "source_url": "https://www.shadertoy.com/view/MsdGz2",
+      "document_path": "curation/deep-generated/shaders/MsdGz2-Alien_cocoons.md",
+      "local_folder": "assets/love-top-1000/000149-MsdGz2-Alien_cocoons",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1,
+        "texture": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "audio-sound",
+        "texture-media",
+        "optimization-code-golf"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch1:https://soundcloud.com/pandadubarchives/2007-2008-panda-dub-02",
+          "type": "musicstream",
+          "channel": "ch1",
+          "source": "https://soundcloud.com/pandadubarchives/2007-2008-panda-dub-02",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "Msl3WH",
+      "name": "Warp speed",
+      "zh_subtitle": "极简的 warp speed shader",
+      "source_url": "https://www.shadertoy.com/view/Msl3WH",
+      "document_path": "curation/deep-generated/shaders/Msl3WH-Warp_speed.md",
+      "local_folder": "assets/love-top-1000/000179-Msl3WH-Warp_speed",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "shader-fundamentals",
+        "fractal-folding",
+        "volumetric-clouds",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/reveal-sound/j-m-jarre-oxygene-2",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/reveal-sound/j-m-jarre-oxygene-2",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "MtcGDH",
+      "name": "[SH16C] Voxel Game",
+      "zh_subtitle": "完全在 Shadertoy 多 pass 中运行的体素游戏原型",
+      "source_url": "https://www.shadertoy.com/view/MtcGDH",
+      "document_path": "curation/deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md",
+      "local_folder": "assets/love-top-1000/000289-MtcGDH-_SH16C_Voxel_Game",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 14,
+        "keyboard": 2,
+        "musicstream": 1,
+        "texture": 1
+      },
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch3:https://soundcloud.com/bitesizekid/minecraft-background-music",
+          "type": "musicstream",
+          "channel": "ch3",
+          "source": "https://soundcloud.com/bitesizekid/minecraft-background-music",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "tdjyzz",
+      "name": "Tree in the wind",
+      "zh_subtitle": "全程序的风中树场景",
+      "source_url": "https://www.shadertoy.com/view/tdjyzz",
+      "document_path": "curation/deep-generated/shaders/tdjyzz-Tree_in_the_wind.md",
+      "local_folder": "assets/love-top-1000/000378-tdjyzz-Tree_in_the_wind",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 5,
+        "musicstream": 1,
+        "texture": 2,
+        "volume": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch2:https://soundcloud.com/musa-muh-nur/nature-sounds-beautiful",
+          "type": "musicstream",
+          "channel": "ch2",
+          "source": "https://soundcloud.com/musa-muh-nur/nature-sounds-beautiful",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "ttlXRf",
+      "name": "in my crawl space",
+      "zh_subtitle": "4k intro 移植的灰度通道 raymarch shader",
+      "source_url": "https://www.shadertoy.com/view/ttlXRf",
+      "document_path": "curation/deep-generated/shaders/ttlXRf-in_my_crawl_space.md",
+      "local_folder": "assets/love-top-1000/000231-ttlXRf-in_my_crawl_space",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 2,
+        "musicstream": 1
+      },
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch1:https://soundcloud.com/virgill/4klang-in-my-crawl-space",
+          "type": "musicstream",
+          "channel": "ch1",
+          "source": "https://soundcloud.com/virgill/4klang-in-my-crawl-space",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "wdBGWD",
+      "name": "Mist by Ohno! - part2",
+      "zh_subtitle": "4KB demo 风格的时间编排 raymarch shader",
+      "source_url": "https://www.shadertoy.com/view/wdBGWD",
+      "document_path": "curation/deep-generated/shaders/wdBGWD-Mist_by_Ohno_-_part2.md",
+      "local_folder": "assets/love-top-1000/000157-wdBGWD-Mist_by_Ohno_-_part2",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "postprocessing",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/deejay-arvy/mist-4k-intro-by-ohno",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/deejay-arvy/mist-4k-intro-by-ohno",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "wdGXzK",
+      "name": "Wait.. what? CyberTruck!",
+      "zh_subtitle": "手工 SDF 建模的 Cybertruck 霓虹展示",
+      "source_url": "https://www.shadertoy.com/view/wdGXzK",
+      "document_path": "curation/deep-generated/shaders/wdGXzK-Wait.._what_CyberTruck_.md",
+      "local_folder": "assets/love-top-1000/000198-wdGXzK-Wait.._what_CyberTruck_",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "space-energy",
+        "audio-sound"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/weareallsynners/cyberpunk",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/weareallsynners/cyberpunk",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "wdKBz1",
+      "name": "Morning Commute",
+      "zh_subtitle": "清晨列车通勤场景",
+      "source_url": "https://www.shadertoy.com/view/wdKBz1",
+      "document_path": "curation/deep-generated/shaders/wdKBz1-Morning_Commute.md",
+      "local_folder": "assets/love-top-1000/000212-wdKBz1-Morning_Commute",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 5,
+        "musicstream": 1,
+        "texture": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch2:https://soundcloud.com/parmesanpiment/thylacine-train",
+          "type": "musicstream",
+          "channel": "ch2",
+          "source": "https://soundcloud.com/parmesanpiment/thylacine-train",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "Ws2cDD",
+      "name": "[4k] Sync Cord - Revision 2020",
+      "zh_subtitle": "音乐同步的 4k intro 风格 buffered rayt...",
+      "source_url": "https://www.shadertoy.com/view/Ws2cDD",
+      "document_path": "curation/deep-generated/shaders/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md",
+      "local_folder": "assets/love-top-1000/000189-Ws2cDD-_4k_Sync_Cord_-_Revision_2020",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 1,
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "lighting-materials",
+        "path-tracing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "audio-sound",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch1:https://soundcloud.com/valden_music/awakening",
+          "type": "musicstream",
+          "channel": "ch1",
+          "source": "https://soundcloud.com/valden_music/awakening",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "wsl3WB",
+      "name": "Hexagone",
+      "zh_subtitle": "音频反应的六角线网 shader",
+      "source_url": "https://www.shadertoy.com/view/wsl3WB",
+      "document_path": "curation/deep-generated/shaders/wsl3WB-Hexagone.md",
+      "local_folder": "assets/love-top-1000/000192-wsl3WB-Hexagone",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "patterns-geometry",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/buku/front-to-back",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/buku/front-to-back",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "wt3XDj",
+      "name": "Castaway",
+      "zh_subtitle": "海滩与浅海完整场景 shader",
+      "source_url": "https://www.shadertoy.com/view/wt3XDj",
+      "document_path": "curation/deep-generated/shaders/wt3XDj-Castaway.md",
+      "local_folder": "assets/love-top-1000/000150-wt3XDj-Castaway",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 5,
+        "keyboard": 1,
+        "musicstream": 1,
+        "texture": 2
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch2:https://soundcloud.com/soundsofnaturewhitenoisesoundeffects/waves-tropical-ocean-waves",
+          "type": "musicstream",
+          "channel": "ch2",
+          "source": "https://soundcloud.com/soundsofnaturewhitenoisesoundeffects/waves-tropical-ocean-waves",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "wtS3W3",
+      "name": "Sunset Drive Unlimited",
+      "zh_subtitle": "Shadertoy 内的可玩 synthwave endles...",
+      "source_url": "https://www.shadertoy.com/view/wtS3W3",
+      "document_path": "curation/deep-generated/shaders/wtS3W3-Sunset_Drive_Unlimited.md",
+      "local_folder": "assets/love-top-1000/000212-wtS3W3-Sunset_Drive_Unlimited",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 6,
+        "keyboard": 1,
+        "musicstream": 1,
+        "texture": 3
+      },
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "postprocessing",
+        "multi-pass-feedback",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch3:https://soundcloud.com/rombo_rama/lifelike-so-electric",
+          "type": "musicstream",
+          "channel": "ch3",
+          "source": "https://soundcloud.com/rombo_rama/lifelike-so-electric",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "XdtSDH",
+      "name": "Candy Crush",
+      "zh_subtitle": "把完整消除游戏塞进 Shadertoy 多 pass 的例子",
+      "source_url": "https://www.shadertoy.com/view/XdtSDH",
+      "document_path": "curation/deep-generated/shaders/XdtSDH-Candy_Crush.md",
+      "local_folder": "assets/love-top-1000/000166-XdtSDH-Candy_Crush",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 9,
+        "cubemap": 1,
+        "musicstream": 1,
+        "texture": 1
+      },
+      "topics": [
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "path-tracing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch3:https://soundcloud.com/vol-11/candy-crush-soda-saga-long-loop-two",
+          "type": "musicstream",
+          "channel": "ch3",
+          "source": "https://soundcloud.com/vol-11/candy-crush-soda-saga-long-loop-two",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "XdVGWt",
+      "name": "Homecomputer",
+      "zh_subtitle": "SoundCloud 音乐可视化 shader",
+      "source_url": "https://www.shadertoy.com/view/XdVGWt",
+      "document_path": "curation/deep-generated/shaders/XdVGWt-Homecomputer.md",
+      "local_folder": "assets/love-top-1000/000151-XdVGWt-Homecomputer",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 7,
+        "musicstream": 1,
+        "texture": 1
+      },
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch1:https://soundcloud.com/dubmood/kraftwerk-heimcomputer-dubmood-gem-tos-remix",
+          "type": "musicstream",
+          "channel": "ch1",
+          "source": "https://soundcloud.com/dubmood/kraftwerk-heimcomputer-dubmood-gem-tos-remix",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "Xllfzl",
+      "name": "Homeward",
+      "zh_subtitle": "多 pass 峡谷飞行短片 shader",
+      "source_url": "https://www.shadertoy.com/view/Xllfzl",
+      "document_path": "curation/deep-generated/shaders/Xllfzl-Homeward.md",
+      "local_folder": "assets/love-top-1000/000235-Xllfzl-Homeward",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 4,
+        "musicstream": 1,
+        "texture": 4
+      },
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch2:https://soundcloud.com/made-in-the-hutch/albatross-peter-green-fleetwood-mac-tribute-ed?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
+          "type": "musicstream",
+          "channel": "ch2",
+          "source": "https://soundcloud.com/made-in-the-hutch/albatross-peter-green-fleetwood-mac-tribute-ed?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "XltGDr",
+      "name": "[SH16C] Contra",
+      "zh_subtitle": "多 buffer 的完整 2D 横版游戏 shader",
+      "source_url": "https://www.shadertoy.com/view/XltGDr",
+      "document_path": "curation/deep-generated/shaders/XltGDr-_SH16C_Contra.md",
+      "local_folder": "assets/love-top-1000/000189-XltGDr-_SH16C_Contra",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 7,
+        "keyboard": 1,
+        "musicstream": 1
+      },
+      "topics": [
+        "postprocessing",
+        "multi-pass-feedback",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch3:https://soundcloud.com/somari_musics/nes_contra_jungle-stage",
+          "type": "musicstream",
+          "channel": "ch3",
+          "source": "https://soundcloud.com/somari_musics/nes_contra_jungle-stage",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "Xs2fWD",
+      "name": "[SH17B] Pixel Shader Dungeon",
+      "zh_subtitle": "在 shader buffer 里实现的回合制像素地牢",
+      "source_url": "https://www.shadertoy.com/view/Xs2fWD",
+      "document_path": "curation/deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md",
+      "local_folder": "assets/love-top-1000/000236-Xs2fWD-_SH17B_Pixel_Shader_Dungeon",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 12,
+        "keyboard": 1,
+        "musicstream": 1,
+        "texture": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "water-terrain-nature",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch3:https://soundcloud.com/space_lion/diablo-ost-matt-uelmen-into-town",
+          "type": "musicstream",
+          "channel": "ch3",
+          "source": "https://soundcloud.com/space_lion/diablo-ost-matt-uelmen-into-town",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "XsfGzH",
+      "name": "Star Nursery",
+      "zh_subtitle": "基于 IQ Clouds 的星云育星区 shader",
+      "source_url": "https://www.shadertoy.com/view/XsfGzH",
+      "document_path": "curation/deep-generated/shaders/XsfGzH-Star_Nursery.md",
+      "local_folder": "assets/love-top-1000/000224-XsfGzH-Star_Nursery",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1,
+        "texture": 2,
+        "volume": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch1:https://soundcloud.com/bumani/berlin-cocktail-bar-transit",
+          "type": "musicstream",
+          "channel": "ch1",
+          "source": "https://soundcloud.com/bumani/berlin-cocktail-bar-transit",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "XtdGR7",
+      "name": "[SH16B] WIP: Warp Tunnel",
+      "zh_subtitle": "音乐驱动的太空 warp tunnel shader",
+      "source_url": "https://www.shadertoy.com/view/XtdGR7",
+      "document_path": "curation/deep-generated/shaders/XtdGR7-_SH16B_WIP_Warp_Tunnel.md",
+      "local_folder": "assets/love-top-1000/000259-XtdGR7-_SH16B_WIP_Warp_Tunnel",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1,
+        "texture": 3
+      },
+      "topics": [
+        "shader-fundamentals",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch3:https://soundcloud.com/rrlewis2/ott-hello-my-name-is",
+          "type": "musicstream",
+          "channel": "ch3",
+          "source": "https://soundcloud.com/rrlewis2/ott-hello-my-name-is",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    }
+  ],
+  "asset_failures": [
+    {
+      "id": "4dlyWX",
+      "name": "Meta CRT",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "4dlyWX",
+      "name": "Meta CRT",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "4dlyWX",
+      "name": "Meta CRT",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "4dlyWX",
+      "name": "Meta CRT",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "4dlyWX",
+      "name": "Meta CRT",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "M3sXDS",
+      "name": "Fidget Cube",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "M3sXDS",
+      "name": "Fidget Cube",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "M3sXDS",
+      "name": "Fidget Cube",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "M3sXDS",
+      "name": "Fidget Cube",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "M3sXDS",
+      "name": "Fidget Cube",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "M3sXDS",
+      "name": "Fidget Cube",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "M3sXDS",
+      "name": "Fidget Cube",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "M3sXDS",
+      "name": "Fidget Cube",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "M3sXDS",
+      "name": "Fidget Cube",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "M3sXDS",
+      "name": "Fidget Cube",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "msG3zG",
+      "name": "LEGO Denoising",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "msG3zG",
+      "name": "LEGO Denoising",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "msG3zG",
+      "name": "LEGO Denoising",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "msG3zG",
+      "name": "LEGO Denoising",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "msG3zG",
+      "name": "LEGO Denoising",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "msG3zG",
+      "name": "LEGO Denoising",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "msG3zG",
+      "name": "LEGO Denoising",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "msG3zG",
+      "name": "LEGO Denoising",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "msG3zG",
+      "name": "LEGO Denoising",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "msG3zG",
+      "name": "LEGO Denoising",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "msG3zG",
+      "name": "LEGO Denoising",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "msG3zG",
+      "name": "LEGO Denoising",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "msG3zG",
+      "name": "LEGO Denoising",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "msG3zG",
+      "name": "LEGO Denoising",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "msG3zG",
+      "name": "LEGO Denoising",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "msG3zG",
+      "name": "LEGO Denoising",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "msG3zG",
+      "name": "LEGO Denoising",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "msG3zG",
+      "name": "LEGO Denoising",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "msG3zG",
+      "name": "LEGO Denoising",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "msG3zG",
+      "name": "LEGO Denoising",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "mtlBzX",
+      "name": "Radiance Cascades",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "mtlBzX",
+      "name": "Radiance Cascades",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "mtlBzX",
+      "name": "Radiance Cascades",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "mtlBzX",
+      "name": "Radiance Cascades",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "mtlBzX",
+      "name": "Radiance Cascades",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "mtlBzX",
+      "name": "Radiance Cascades",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "mtlBzX",
+      "name": "Radiance Cascades",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "mtlBzX",
+      "name": "Radiance Cascades",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "mtlBzX",
+      "name": "Radiance Cascades",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "mtlBzX",
+      "name": "Radiance Cascades",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tdjBR1",
+      "name": "Volumetric lighting",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tdjBR1",
+      "name": "Volumetric lighting",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tdjBR1",
+      "name": "Volumetric lighting",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tdjBR1",
+      "name": "Volumetric lighting",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tdjBR1",
+      "name": "Volumetric lighting",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tdjBR1",
+      "name": "Volumetric lighting",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tdjBR1",
+      "name": "Volumetric lighting",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tdjBR1",
+      "name": "Volumetric lighting",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tdjBR1",
+      "name": "Volumetric lighting",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tdjBR1",
+      "name": "Volumetric lighting",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tdtyDs",
+      "name": "Asymmetric Hexagon Landscape",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tdtyDs",
+      "name": "Asymmetric Hexagon Landscape",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tdtyDs",
+      "name": "Asymmetric Hexagon Landscape",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tdtyDs",
+      "name": "Asymmetric Hexagon Landscape",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tdtyDs",
+      "name": "Asymmetric Hexagon Landscape",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tdtyDs",
+      "name": "Asymmetric Hexagon Landscape",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tdtyDs",
+      "name": "Asymmetric Hexagon Landscape",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tdtyDs",
+      "name": "Asymmetric Hexagon Landscape",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tdtyDs",
+      "name": "Asymmetric Hexagon Landscape",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tdtyDs",
+      "name": "Asymmetric Hexagon Landscape",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WljSWz",
+      "name": "Copper / Flesh",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WljSWz",
+      "name": "Copper / Flesh",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WljSWz",
+      "name": "Copper / Flesh",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WljSWz",
+      "name": "Copper / Flesh",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WljSWz",
+      "name": "Copper / Flesh",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WljSWz",
+      "name": "Copper / Flesh",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WljSWz",
+      "name": "Copper / Flesh",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WljSWz",
+      "name": "Copper / Flesh",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WljSWz",
+      "name": "Copper / Flesh",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WljSWz",
+      "name": "Copper / Flesh",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "X3XfRM",
+      "name": "Radiance Cascades 3D",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "X3XfRM",
+      "name": "Radiance Cascades 3D",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "X3XfRM",
+      "name": "Radiance Cascades 3D",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "X3XfRM",
+      "name": "Radiance Cascades 3D",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "X3XfRM",
+      "name": "Radiance Cascades 3D",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "X3XfRM",
+      "name": "Radiance Cascades 3D",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "X3XfRM",
+      "name": "Radiance Cascades 3D",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "X3XfRM",
+      "name": "Radiance Cascades 3D",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "X3XfRM",
+      "name": "Radiance Cascades 3D",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "X3XfRM",
+      "name": "Radiance Cascades 3D",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    }
+  ],
+  "backfill_queue": [
+    {
+      "key": "external-stream:musicstream:soundcloud.com",
+      "count": 60,
+      "shader_count": 57,
+      "action": "External musicstream: mirror only with a dedicated downloader or keep synthetic FFT fallback.",
+      "sources": [
+        "https://soundcloud.com/ahmed-gado-1/sad-piano-alone-in-the-dark",
+        "https://soundcloud.com/algoritmos666/tron-legacy-soundtrack-ost-03",
+        "https://soundcloud.com/artbyform/dubstep-2-emotional-clap",
+        "https://soundcloud.com/awintory/journey-i-was-born-for-this?in=awintory/sets/journey",
+        "https://soundcloud.com/bitesizekid/minecraft-background-music",
+        "https://soundcloud.com/buku/front-to-back",
+        "https://soundcloud.com/bumani/berlin-cocktail-bar-transit",
+        "https://soundcloud.com/chill/finding-hope-wonder-premiere",
+        "https://soundcloud.com/cubicolor/fictionalise-lindstrom-prins-thomas-remix",
+        "https://soundcloud.com/daawatcha-1/blood-dragon-theme",
+        "https://soundcloud.com/daklakwarriors/sleeping-sound-rain-and-thunder-1-hours",
+        "https://soundcloud.com/deejay-arvy/mist-4k-intro-by-ohno"
+      ]
+    },
+    {
+      "key": "failed-asset:cubemap",
+      "count": 5,
+      "shader_count": 8,
+      "action": "Failed asset entry: retry asset backfill after Shadertoy session is available, then rebuild knowledge index.",
+      "sources": [
+        "/media/previz/cubemap00_1.png",
+        "/media/previz/cubemap00_2.png",
+        "/media/previz/cubemap00_3.png",
+        "/media/previz/cubemap00_4.png",
+        "/media/previz/cubemap00_5.png"
+      ]
+    }
+  ]
+}

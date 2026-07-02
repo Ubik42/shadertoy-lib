@@ -1,5 +1,6 @@
 {
-  "generatedAt": "2026-07-02T10:17:59.067Z",
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-02T12:11:41.957Z",
   "dataDir": "D:\\cs\\ubik_playground\\shadertoy-lib\\assets\\love-top-1000",
   "total": 663,
   "descriptionCoverage": {
@@ -297,9 +298,9 @@
   ],
   "knowledgeCoverage": {
     "indexed": 663,
-    "renderAvailable": 612,
+    "renderAvailable": 663,
     "sourceAvailable": 663,
-    "structuredDrafts": 51,
+    "structuredDrafts": 0,
     "previewCapabilityCounts": {
       "complete": 555,
       "visual-only": 51,

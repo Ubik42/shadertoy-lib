@@ -12,6 +12,7 @@ $GeneratedShaderDir = "curation/generated/shaders"
 $DeepDir = "curation/deep-generated/shaders"
 $ManifestFile = "curation/knowledge/generated/manifest.json"
 $RelatedFile = "curation/knowledge/generated/related-index.json"
+$CorpusReportFile = "reports/shader-corpus-summary.json"
 
 function Invoke-Step {
   param(
@@ -100,6 +101,58 @@ function Get-RelatedCount {
   return Get-ArrayCount $Related.entries
 }
 
+function Get-ManifestStats {
+  $Manifest = Read-JsonFile $ManifestFile
+  if ($null -eq $Manifest -or $null -eq $Manifest.stats) {
+    return $null
+  }
+
+  return $Manifest.stats
+}
+
+function Get-StructuredDraftCount {
+  $Stats = Get-ManifestStats
+  if ($null -eq $Stats -or $null -eq $Stats.status_counts) {
+    return 0
+  }
+  if ($null -eq $Stats.status_counts.structured_draft_from_generated_card) {
+    return 0
+  }
+
+  return [int]$Stats.status_counts.structured_draft_from_generated_card
+}
+
+function Test-CorpusReportFresh {
+  param([hashtable]$Counts)
+
+  $Report = Read-JsonFile $CorpusReportFile
+  $Stats = Get-ManifestStats
+  if ($null -eq $Report -or $null -eq $Stats -or $null -eq $Report.knowledgeCoverage) {
+    return $false
+  }
+
+  if ([int]$Report.schemaVersion -ne 2) {
+    return $false
+  }
+  if ([int]$Report.total -ne [int]$Counts.Catalog) {
+    return $false
+  }
+  if ([int]$Report.knowledgeCoverage.indexed -ne [int]$Counts.Knowledge) {
+    return $false
+  }
+  if ([int]$Report.knowledgeCoverage.renderAvailable -ne [int]$Stats.render_available) {
+    return $false
+  }
+  if ([int]$Report.knowledgeCoverage.sourceAvailable -ne [int]$Stats.source_available) {
+    return $false
+  }
+  if ([int]$Report.knowledgeCoverage.structuredDrafts -ne (Get-StructuredDraftCount)) {
+    return $false
+  }
+
+  return $true
+}
+
 function Get-CorpusCounts {
   return [ordered]@{
     Catalog = Get-CatalogCount
@@ -134,7 +187,7 @@ try {
   $NeedsDeep = $ForceRefresh -or ($Counts.Deep -ne $Counts.Catalog)
   $NeedsKnowledge = $ForceRefresh -or $NeedsCuration -or $NeedsDeep -or ($Counts.Knowledge -ne $Counts.Catalog)
   $NeedsRelated = $ForceRefresh -or $NeedsKnowledge -or ($Counts.Related -ne $Counts.Catalog)
-  $NeedsReport = $ForceRefresh -or $NeedsKnowledge
+  $NeedsReport = $ForceRefresh -or $NeedsKnowledge -or -not (Test-CorpusReportFresh $Counts)
 
   if ($NeedsCuration) {
     Invoke-Step "curation cards" @("npm", "run", "curation:batch")
@@ -165,6 +218,8 @@ try {
   } else {
     Write-Host "[refresh] corpus report up to date"
   }
+
+  Invoke-Step "media gap report" @("npm", "run", "media:gaps")
 
   $FinalCounts = Get-CorpusCounts
   Write-CorpusCounts $FinalCounts

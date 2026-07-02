@@ -17,6 +17,7 @@
 - Web 查看器已支持主题、Pass 类型、输入类型、深读状态和本地源码状态的结构化筛选。
 - Web 查看器已支持 `sound` pass：离屏生成 30 秒 stereo 音频 buffer，并通过 WebAudio 播放。
 - Web 查看器已支持 `music` / `musicstream` FFT/waveform 纹理、`mic`、`video`、`webcam` 和 Shadertoy BIN `volume` atlas 采样。
+- 已生成媒体缺口报告：57 个 shader、60 个缺失输入，当前缺失输入全部是 SoundCloud `musicstream`；另有 85 条历史 cubemap 镜像失败记录，主要集中在 5 个 `/media/previz/cubemap00_*.png` 面。
 - 运行时仍需要对外部音乐流、浏览器授权输入和复杂 volume shader 做样本抽检。
 
 ## P0：当前明确未完成
@@ -63,11 +64,12 @@
 - 为 `video` / `webcam` 提供动态视频纹理。
 - 为 `volume` 提供 Shadertoy BIN atlas 加载和 `texture(iChannel, vec3)` 采样 helper。
 - 在 shader 详情里细化能力提示，区分 shader 合成声音、外部音乐 FFT、麦克风、视频、webcam 和 volume。
+- 增加 `npm run media:gaps`，输出 `reports/media-gap-report.json` 和 `docs/media-gap-report.md`，用于追踪缺失媒体、失败镜像资产和补资源优先队列。
 
 待做：
 
 - 补一组音频、音乐流、视频、webcam、mic 和 volume shader 的人工验证样本。
-- 继续补外部音乐流镜像资源，减少 synthetic fallback。
+- 继续评估外部 SoundCloud `musicstream` 的可替代镜像方案，减少 synthetic fallback；Shadertoy 静态媒体可在会话恢复后重跑 asset backfill。
 
 ### 3. 中文深读质量抽检与二次深读
 

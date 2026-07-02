@@ -106,6 +106,17 @@ npm run corpus:refresh-love-top-1000
 
 这个入口会先重建 `assets/love-top-1000` 的 catalog，再按数量差异决定是否刷新批量整理卡、中文深读草稿、知识索引、相似索引和语料报告，最后执行知识库校验、检索回归、服务 smoke test 和 TypeScript 构建。
 
+查看媒体资源缺口：
+
+```powershell
+npm run media:gaps
+```
+
+输出：
+
+- `reports/media-gap-report.json`：机器可读的缺失输入、镜像失败和补资源队列。
+- `docs/media-gap-report.md`：人工阅读的缺口清单。
+
 带监督重启的长任务：
 
 ```powershell
@@ -223,6 +234,7 @@ http://127.0.0.1:5177/preview/
 ```powershell
 npm run typecheck
 npm run build
+npm run media:gaps
 npm run knowledge:related-build
 npm run knowledge:validate
 npm run knowledge:smoke
