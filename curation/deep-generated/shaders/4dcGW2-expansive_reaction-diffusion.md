@@ -45,3 +45,11 @@ Buffer A 读取模糊后的通道，计算梯度 `dx/dy`，用梯度偏移采样
 - 需要检查 Shadertoy buffer 执行顺序、初始帧、纹理 noise 和等待帧数。
 - 这是后续 renderer 验证的重点样本。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 `reviewed_code_visual_inconclusive`、多 pass feedback、Top 200 复杂模拟价值和蓝屏预览；需要把失败归因落到渲染流程，而不是视觉内容。
+- Pass / 状态结构：Buffer B 是水平 9-tap Gaussian blur，Buffer C 是垂直 9-tap Gaussian blur；Buffer A 读取自身、Buffer C 和噪声纹理，基于模糊场 `dx/dy` 做梯度偏移 `uv_red`，再执行带随机扰动的 reaction-diffusion 更新；Buffer D 当前基本是布局占位；Image 读取状态和模糊梯度，做位移、高光和最终着色。
+- 资源判断：没有模型资源，也没有音频资源；唯一外部输入是噪声 2D 纹理。核心资产是跨帧 feedback 状态和可分离 blur 链。
+- 当前预览问题：单帧或短 settle 很容易只显示初始蓝场；需要确认 Buffer B/C 在每帧读取的是上一阶段正确结果，并等待反应扩散图案生长。
+- 后续排查动作：增加 simulation settle 帧数和中间 pass 导出，分别保存 Buffer A 状态、Buffer B/C blur 和 Image；知识库拆“separable blur 扩散”“梯度驱动形态扩张”“多通道 Turing 更新”三个条目。

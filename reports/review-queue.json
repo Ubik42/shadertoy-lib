@@ -6,8 +6,8 @@
   "totals": {
     "shader_count": 663,
     "queued_count": 361,
-    "p0": 80,
-    "p1": 145,
+    "p0": 76,
+    "p1": 149,
     "p2": 136
   },
   "counts_by_category": {
@@ -19,225 +19,15 @@
     "preview-or-render-issue": 60,
     "interaction-audit": 58,
     "missing-media": 57,
-    "second-pass-reviewed": 30,
+    "second-pass-reviewed": 34,
     "rights-risk-review": 26
   },
   "counts_by_priority": {
-    "P0": 80,
-    "P1": 145,
+    "P0": 76,
+    "P1": 149,
     "P2": 136
   },
   "queue": [
-    {
-      "id": "4dcGW2",
-      "name": "expansive reaction-diffusion",
-      "zh_subtitle": "多 buffer 反应扩散系统",
-      "author": "Flexi",
-      "likes": 954,
-      "sequence": 11,
-      "priority": "P0",
-      "score": 79,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 11).",
-        "Deep status needs follow-up: reviewed_code_visual_inconclusive.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dcGW2",
-      "document_path": "curation/deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md",
-      "local_folder": "assets/love-top-1000/000954-4dcGW2-_expansive_reaction-diffusion",
-      "render_sample": "artifacts/render-samples/4dcGW2-_expansive_reaction-diffusion.png",
-      "deep_status": "reviewed_code_visual_inconclusive",
-      "preview_capability": "complete",
-      "topics": [
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 8,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "tsKXR3",
-      "name": "Multiscale MIP Fluid",
-      "zh_subtitle": "实验性多尺度流体模拟 shader",
-      "author": "cornusammonis",
-      "likes": 698,
-      "sequence": 26,
-      "priority": "P0",
-      "score": 79,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 26).",
-        "Deep status needs follow-up: reviewed_code_render_inconclusive.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tsKXR3",
-      "document_path": "curation/deep-generated/shaders/tsKXR3-Multiscale_MIP_Fluid.md",
-      "local_folder": "assets/love-top-1000/000698-tsKXR3-Multiscale_MIP_Fluid",
-      "render_sample": "artifacts/render-samples/tsKXR3-Multiscale_MIP_Fluid.png",
-      "deep_status": "reviewed_code_render_inconclusive",
-      "preview_capability": "complete",
-      "topics": [
-        "water-terrain-nature",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 12
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XdtfzX",
-      "name": "vt220 coding at night edition",
-      "zh_subtitle": "复古 VT220 夜间编码 shader",
-      "author": "sprash3",
-      "likes": 273,
-      "sequence": 187,
-      "priority": "P0",
-      "score": 79,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 187).",
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XdtfzX",
-      "document_path": "curation/deep-generated/shaders/XdtfzX-vt220_coding_at_night_edition.md",
-      "local_folder": "assets/love-top-1000/000273-XdtfzX-vt220_coding_at_night_edition",
-      "render_sample": "artifacts/render-samples/XdtfzX-vt220_coding_at_night_edition.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "lldyWn",
-      "name": "[SH18] BabyToy",
-      "zh_subtitle": "胎儿羊膜 SDF 有机体 shader",
-      "author": "BigWIngs",
-      "likes": 151,
-      "sequence": 615,
-      "priority": "P0",
-      "score": 78,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lldyWn",
-      "document_path": "curation/deep-generated/shaders/lldyWn-_SH18_BabyToy.md",
-      "local_folder": "assets/love-top-1000/000151-lldyWn-_SH18_BabyToy",
-      "render_sample": "artifacts/render-samples/lldyWn-_SH18_BabyToy.png",
-      "deep_status": "reviewed_visual_and_code_cc_by_nc_sa_3",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch2:https://soundcloud.com/thyveils/mountain-and-cloud"
-      ],
-      "rights_flags": [
-        "cc_by_nc_sa",
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
     {
       "id": "XdVGWt",
       "name": "Homecomputer",
@@ -6316,6 +6106,158 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "4dcGW2",
+      "name": "expansive reaction-diffusion",
+      "zh_subtitle": "多 buffer 反应扩散系统",
+      "author": "Flexi",
+      "likes": 954,
+      "sequence": 11,
+      "priority": "P1",
+      "score": 55,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 11).",
+        "Deep status needs follow-up: reviewed_code_visual_inconclusive.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4dcGW2",
+      "document_path": "curation/deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md",
+      "local_folder": "assets/love-top-1000/000954-4dcGW2-_expansive_reaction-diffusion",
+      "render_sample": "artifacts/render-samples/4dcGW2-_expansive_reaction-diffusion.png",
+      "deep_status": "reviewed_code_visual_inconclusive",
+      "preview_capability": "complete",
+      "topics": [
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 8,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "tsKXR3",
+      "name": "Multiscale MIP Fluid",
+      "zh_subtitle": "实验性多尺度流体模拟 shader",
+      "author": "cornusammonis",
+      "likes": 698,
+      "sequence": 26,
+      "priority": "P1",
+      "score": 55,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 26).",
+        "Deep status needs follow-up: reviewed_code_render_inconclusive.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/tsKXR3",
+      "document_path": "curation/deep-generated/shaders/tsKXR3-Multiscale_MIP_Fluid.md",
+      "local_folder": "assets/love-top-1000/000698-tsKXR3-Multiscale_MIP_Fluid",
+      "render_sample": "artifacts/render-samples/tsKXR3-Multiscale_MIP_Fluid.png",
+      "deep_status": "reviewed_code_render_inconclusive",
+      "preview_capability": "complete",
+      "topics": [
+        "water-terrain-nature",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 12
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XdtfzX",
+      "name": "vt220 coding at night edition",
+      "zh_subtitle": "复古 VT220 夜间编码 shader",
+      "author": "sprash3",
+      "likes": 273,
+      "sequence": 187,
+      "priority": "P1",
+      "score": 55,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 187).",
+        "Deep status needs follow-up: reviewed_code_preview_limited.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XdtfzX",
+      "document_path": "curation/deep-generated/shaders/XdtfzX-vt220_coding_at_night_edition.md",
+      "local_folder": "assets/love-top-1000/000273-XdtfzX-vt220_coding_at_night_edition",
+      "render_sample": "artifacts/render-samples/XdtfzX-vt220_coding_at_night_edition.png",
+      "deep_status": "reviewed_code_preview_limited",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "4sSfzK",
       "name": "[SH17C] Physically Based Shading",
       "zh_subtitle": "完整的 PBR 教学 shader/课件",
@@ -6635,6 +6577,72 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "lldyWn",
+      "name": "[SH18] BabyToy",
+      "zh_subtitle": "胎儿羊膜 SDF 有机体 shader",
+      "author": "BigWIngs",
+      "likes": 151,
+      "sequence": 615,
+      "priority": "P1",
+      "score": 54,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "rights-risk-review",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Rights/status flags require reuse caution.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lldyWn",
+      "document_path": "curation/deep-generated/shaders/lldyWn-_SH18_BabyToy.md",
+      "local_folder": "assets/love-top-1000/000151-lldyWn-_SH18_BabyToy",
+      "render_sample": "artifacts/render-samples/lldyWn-_SH18_BabyToy.png",
+      "deep_status": "reviewed_visual_and_code_cc_by_nc_sa_3",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch2:https://soundcloud.com/thyveils/mountain-and-cloud"
+      ],
+      "rights_flags": [
+        "cc_by_nc_sa",
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "csdfD2",

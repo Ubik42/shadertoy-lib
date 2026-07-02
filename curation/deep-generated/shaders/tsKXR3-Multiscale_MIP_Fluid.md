@@ -43,3 +43,12 @@ deep_status: reviewed_code_render_inconclusive
 - 强依赖 Shadertoy 的多 buffer/mipmap 行为，本地渲染器兼容性要求高。
 - 参数很多，稳定性和视觉效果都对调参敏感。
 - 当前本地截图不可用于判断最终视觉质量，需要后续改进预览器再复测。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 `reviewed_code_render_inconclusive`、多 buffer/mipmap feedback、交互流体技术价值和灰屏预览；需要明确它不是普通 blur，而是 mipmap scale-space 流体近似。
+- Pass / 状态结构：Common 定义 `TURBULENCE_SCALES/VORTICITY_SCALES/POISSON_SCALES=11`、advection、damping、pump、mouse 参数。Buffer B 用 `textureLod` 计算多尺度 turbulence 和 curl；Buffer C 从 curl 生成 vorticity confinement；Buffer D 读取 vorticity 与自身压力，做多尺度 Poisson/laplacian 压力近似；Buffer A 汇总 turbulence、confinement、pressure gradient、velocity laplacian 和 pump，执行 advection 与速度更新；Image 从 pressure/height 梯度做 bump、occlusion 和高光。
+- 资源判断：没有模型、贴图或音频资源；全部输入是 buffer feedback。核心依赖是 mipmap 生成、`textureLod` 和多 pass 顺序。
+- 当前预览问题：灰屏说明本地链路没有正确形成多尺度状态，常见原因是 buffer mipmap 没生成、反馈尺寸/过滤不一致、settle 帧数不足或初始 pump 未积累。
+- 后续排查动作：为 renderer 增加 buffer mipmap 生成检查，导出 Buffer B curl、Buffer C confinement、Buffer D pressure、Buffer A velocity；知识库拆“mipmap turbulence”“vorticity confinement”“近似 Poisson 压力梯度”三个学习页。

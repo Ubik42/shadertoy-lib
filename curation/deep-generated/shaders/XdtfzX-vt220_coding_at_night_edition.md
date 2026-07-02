@@ -37,3 +37,11 @@ Image 里 `CurvedSurface` 和 `crtCurve` 负责屏幕弯曲，后续分层处理
 - 作品围绕固定终端构图，不是通用终端模拟器。
 - 字体和文本布局硬编码，扩展内容需要改 GLSL。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 `reviewed_code_preview_limited`、多 pass feedback 和 Top 200 复古终端/CRT 技术价值；预览偏暗，需要补足屏幕内容层和外壳层关系。
+- Pass / 状态结构：Common 只提供少量常量；Buffer B 生成屏幕内容，`somePlasma` 做背景动态，`textLines` 决定行内容，`vt220Font` 把字符渲染成 phosphor 颜色；Image 读取 Buffer B，`CurvedSurface`/`crtCurve` 分别处理 content、screen 和 enclosure 三层 UV，再叠加玻璃反射、外壳、屏幕 glow、mip blur 和最终终端实体感。
+- 资源判断：没有模型、图片或音频资源；终端外壳、曲面屏幕、字体和代码文本全部由程序生成。唯一外部状态是 Buffer B 作为屏幕内容贴图。
+- 当前预览问题：截图偏暗不是空画面；文字和 glow 可能需要不同时间点、曝光或更高分辨率才能清楚。
+- 后续排查动作：增加固定时间抽帧和局部裁切，分别导出 Buffer B 终端内容、Image CRT 曲面合成；知识库拆“bitmap font 屏幕 pass”“CRT 曲面 UV”“暗场玻璃反射/磷光 glow”条目。

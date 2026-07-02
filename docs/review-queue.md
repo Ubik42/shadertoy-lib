@@ -6,16 +6,16 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 - Shader records: 663
 - Queued records: 361
-- P0: 80
-- P1: 145
+- P0: 76
+- P1: 149
 - P2: 136
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
-| P0 | 80 |
-| P1 | 145 |
+| P0 | 76 |
+| P1 | 149 |
 | P2 | 136 |
 
 ## Category Counts
@@ -30,17 +30,13 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | preview-or-render-issue | 60 |
 | interaction-audit | 58 |
 | missing-media | 57 |
-| second-pass-reviewed | 30 |
+| second-pass-reviewed | 34 |
 | rights-risk-review | 26 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Categories | Reasons |
 |---|---:|---|---|---|---|
-| P0 | 79 | [expansive reaction-diffusion<br>多 buffer 反应扩散系统](../curation/deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md) | 4dcGW2 | complex-technique, multi-pass-feedback, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 11).<br>Deep status needs follow-up: reviewed_code_visual_inconclusive.<br>Simulation / fluid topic needs second-pass explanation. |
-| P0 | 79 | [Multiscale MIP Fluid<br>实验性多尺度流体模拟 shader](../curation/deep-generated/shaders/tsKXR3-Multiscale_MIP_Fluid.md) | tsKXR3 | complex-technique, multi-pass-feedback, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 26).<br>Deep status needs follow-up: reviewed_code_render_inconclusive.<br>Simulation / fluid topic needs second-pass explanation. |
-| P0 | 79 | [vt220 coding at night edition<br>复古 VT220 夜间编码 shader](../curation/deep-generated/shaders/XdtfzX-vt220_coding_at_night_edition.md) | XdtfzX | complex-technique, multi-pass-feedback, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 187).<br>Deep status needs follow-up: reviewed_code_preview_limited.<br>Simulation / fluid topic needs second-pass explanation. |
-| P0 | 78 | [[SH18] BabyToy<br>胎儿羊膜 SDF 有机体 shader](../curation/deep-generated/shaders/lldyWn-_SH18_BabyToy.md) | lldyWn | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, rights-risk-review | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs second-pass explanation. |
 | P0 | 78 | [Homecomputer<br>SoundCloud 音乐可视化 shader](../curation/deep-generated/shaders/XdVGWt-Homecomputer.md) | XdVGWt | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, rights-risk-review | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs second-pass explanation. |
 | P0 | 77 | [Clickable Starfield<br>可点击的程序化星场/宇宙浏览 shader](../curation/deep-generated/shaders/XlcSDr-Clickable_Starfield.md) | XlcSDr | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
 | P0 | 77 | [Fire!Fire!<br>三 buffer 假流体火焰 shader](../curation/deep-generated/shaders/sdGBzt-Fire_Fire_.md) | sdGBzt | complex-technique, media-runtime-audit, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
@@ -117,5 +113,9 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P0 | 43 | [Load Custom Textures<br>自定义纹理加载示例和地球渲染 demo](../curation/deep-generated/shaders/lsGGDd-Load_Custom_Textures.md) | lsGGDd | complex-technique, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P0 | 43 | [Extruded Video Image<br>把视频亮度转成 3D 挤出像素柱的 raymarch shader](../curation/deep-generated/shaders/tsdXDB-Extruded_Video_Image.md) | tsdXDB | media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Uses video input. |
 | P0 | 43 | [Ascii Art<br>经典 bitmap-to-ASCII shader](../curation/deep-generated/shaders/lssGDj-Ascii_Art.md) | lssGDj | media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Uses video input. |
+| P1 | 113 | [Tree in the wind<br>全程序的风中树场景](../curation/deep-generated/shaders/tdjyzz-Tree_in_the_wind.md) | tdjyzz | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 101).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Preview capability is missing-media. |
+| P1 | 107 | [Then and Before - PC4k by Altair<br>PC 4k intro 式的程序化废墟城市 shader](../curation/deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md) | 3ddGzn | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 184).<br>Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is missing-media. |
+| P1 | 99 | [Candy Crush<br>把完整消除游戏塞进 Shadertoy 多 pass 的例子](../curation/deep-generated/shaders/XdtSDH-Candy_Crush.md) | XdtSDH | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Preview capability is missing-media.<br>1 missing media input(s). |
+| P1 | 91 | [oilArt<br>把图像藏进音频再在 shader 中解码的实验](../curation/deep-generated/shaders/lsKGDW-oilArt.md) | lsKGDW | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 123).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Preview capability is missing-media. |
 | ... | ... | ... | ... | ... | 281 more in JSON report |
 

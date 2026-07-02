@@ -51,3 +51,12 @@ Image pass 是主体。`Map` 用多个 SDF 组合胎儿：`dHead` 建头、耳�
 - 本地截图：`artifacts/render-samples/lldyWn-_SH18_BabyToy.png`
 - 本地源码：`assets/love-top-1000/000151-lldyWn-_SH18_BabyToy/common.glsl`、`buffer_a.glsl`、`image.glsl`
 - 输入资源：`buffer` feedback x2，metadata 声明 `musicstream` x1；当前主体源码未读取 musicstream。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 musicstream 缺口、rights-risk-review、复杂 SDF 角色和多 pass 背景 buffer；已有有效截图，但需要把授权、音频和程序建模边界标清。
+- Pass / 状态结构：Common 提供 hash 与 2D/3D 噪声；Buffer A 只在前几帧/分辨率变化时生成背景噪声，并用 alpha 存宽度做重建检测；Image 是主体，`Map` 组合 `dHead/dBody/dCord/dHand/dFoot`，开启 `USE_BOUNDING_VOLUMES` 和 `USE_SSS`，先 `RaySphere` 进入羊膜球，再弯曲 ray direction 做折射感，`CastRay` 命中胎儿 SDF，最后用 AO、Fresnel、light 和近似 SSS 上色。
+- 资源判断：没有模型资源；胎儿、脐带、四肢和羊膜都由 SDF/胶囊/球体程序建模。SoundCloud musicstream 只在 metadata/注释里，当前 GLSL 没有采样 `iChannel2`，不是视觉核心输入。
+- 当前预览问题：本地截图可信；缺音乐只影响氛围，不影响主体。主要风险是 CC BY-NC-SA 3.0 授权和题材敏感性，知识库应保留用途限制。
+- 后续排查动作：拆“复杂有机体 SDF 分件”“包围体优化”“羊膜折射 + 近似 SSS”三个学习条目；Web 查看器给 rights-risk 样本增加明显授权标签。
