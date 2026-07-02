@@ -37,7 +37,7 @@ npm run knowledge:query -- --id=XtyGWD --json
 - `fractal-folding` (113): Fractal / Folding
 - `volumetric-clouds` (342): Volumetric / Clouds / Atmosphere
 - `water-terrain-nature` (266): Water / Terrain / Nature
-- `lighting-materials` (445): Lighting / Materials
+- `lighting-materials` (446): Lighting / Materials
 - `path-tracing` (80): Path Tracing / Ray Tracing
 - `postprocessing` (244): Postprocess / Image Filter
 - `multi-pass-feedback` (198): Multi-pass / Feedback

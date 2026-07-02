@@ -6,16 +6,16 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 - Shader records: 663
 - Queued records: 361
-- P0: 104
-- P1: 121
+- P0: 101
+- P1: 124
 - P2: 136
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
-| P0 | 104 |
-| P1 | 121 |
+| P0 | 101 |
+| P1 | 124 |
 | P2 | 136 |
 
 ## Category Counts
@@ -31,15 +31,12 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | interaction-audit | 58 |
 | missing-media | 57 |
 | rights-risk-review | 26 |
-| second-pass-reviewed | 6 |
+| second-pass-reviewed | 9 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Categories | Reasons |
 |---|---:|---|---|---|---|
-| P0 | 101 | [spilled<br>快速反馈式流体 shader](../curation/deep-generated/shaders/MsGSRd-spilled.md) | MsGSRd | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 33).<br>Deep status needs follow-up: reviewed_code_render_inconclusive.<br>Preview capability is visual-only. |
-| P0 | 97 | [Liquid Toy<br>反馈式假液体高度场](../curation/deep-generated/shaders/fljBWc-Liquid_Toy.md) | fljBWc | complex-technique, media-runtime-audit, multi-pass-feedback, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 76).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Simulation / fluid topic needs second-pass explanation. |
-| P0 | 97 | [Enscape Cube<br>海面体积云与漂浮立方体的综合渲染器](../curation/deep-generated/shaders/4dSBDt-Enscape_Cube.md) | 4dSBDt | complex-technique, media-runtime-audit, multi-pass-feedback, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 83).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Simulation / fluid topic needs second-pass explanation. |
 | P0 | 97 | [Volumetric lighting<br>体积数据光照实验](../curation/deep-generated/shaders/tdjBR1-Volumetric_lighting.md) | tdjBR1 | complex-technique, interaction-audit, preview-capability-gap, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 87).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Preview capability is visual-only. |
 | P0 | 97 | [Voxel game Evolution<br>把 Minecraft-like 体素游戏塞进 Shadert...](../curation/deep-generated/shaders/wsByWV-Voxel_game_Evolution.md) | wsByWV | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 142).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Preview capability is visual-only. |
 | P0 | 93 | [LEGO Denoising<br>大型 LEGO 场景 denoising pipeline](../curation/deep-generated/shaders/msG3zG-LEGO_Denoising.md) | msG3zG | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation. |
@@ -117,5 +114,8 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P0 | 62 | [galaxy3<br>二维程序化旋涡星系](../curation/deep-generated/shaders/Xsl3zX-galaxy3.md) | Xsl3zX | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 81).<br>Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation. |
 | P0 | 62 | [Supernova remnant<br>超新星残骸体积云渲染器](../curation/deep-generated/shaders/MdKXzc-Supernova_remnant.md) | MdKXzc | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 113).<br>Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation. |
 | P0 | 62 | [Dusty nebula 4<br>体积星云 shader](../curation/deep-generated/shaders/MsVXWW-Dusty_nebula_4.md) | MsVXWW | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 199).<br>Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation. |
+| P0 | 60 | [Pegasus Galaxy<br>4k intro 风格的银河生成 shader](../curation/deep-generated/shaders/lty3Rt-Pegasus_Galaxy.md) | lty3Rt | complex-technique, media-runtime-audit, missing-media, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs second-pass explanation. |
+| P0 | 60 | [[SH16B] Speed Drive 80<br>复古未来高速驾驶 demo shader](../curation/deep-generated/shaders/4ldGz4-_SH16B_Speed_Drive_80.md) | 4ldGz4 | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
+| P0 | 60 | [Morning Commute<br>清晨列车通勤场景](../curation/deep-generated/shaders/wdKBz1-Morning_Commute.md) | wdKBz1 | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
 | ... | ... | ... | ... | ... | 281 more in JSON report |
 

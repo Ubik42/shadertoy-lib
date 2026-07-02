@@ -6,8 +6,8 @@
   "totals": {
     "shader_count": 663,
     "queued_count": 361,
-    "p0": 104,
-    "p1": 121,
+    "p0": 101,
+    "p1": 124,
     "p2": 136
   },
   "counts_by_category": {
@@ -20,175 +20,14 @@
     "interaction-audit": 58,
     "missing-media": 57,
     "rights-risk-review": 26,
-    "second-pass-reviewed": 6
+    "second-pass-reviewed": 9
   },
   "counts_by_priority": {
-    "P0": 104,
-    "P1": 121,
+    "P0": 101,
+    "P1": 124,
     "P2": 136
   },
   "queue": [
-    {
-      "id": "MsGSRd",
-      "name": "spilled",
-      "zh_subtitle": "快速反馈式流体 shader",
-      "author": "flockaroo",
-      "likes": 623,
-      "sequence": 33,
-      "priority": "P0",
-      "score": 101,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 33).",
-        "Deep status needs follow-up: reviewed_code_render_inconclusive.",
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MsGSRd",
-      "document_path": "curation/deep-generated/shaders/MsGSRd-spilled.md",
-      "local_folder": "assets/love-top-1000/000623-MsGSRd-spilled",
-      "render_sample": "artifacts/render-samples/MsGSRd-spilled.png",
-      "deep_status": "reviewed_code_render_inconclusive",
-      "preview_capability": "visual-only",
-      "topics": [
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "fljBWc",
-      "name": "Liquid Toy",
-      "zh_subtitle": "反馈式假液体高度场",
-      "author": "leon",
-      "likes": 449,
-      "sequence": 76,
-      "priority": "P0",
-      "score": 97,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 76).",
-        "Deep status needs follow-up: reviewed_code_render_limited.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses volume input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/fljBWc",
-      "document_path": "curation/deep-generated/shaders/fljBWc-Liquid_Toy.md",
-      "local_folder": "assets/love-top-1000/000449-fljBWc-Liquid_Toy",
-      "render_sample": "artifacts/render-samples/fljBWc-Liquid_Toy.png",
-      "deep_status": "reviewed_code_render_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "volumetric-clouds",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 1,
-        "volume": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4dSBDt",
-      "name": "Enscape Cube",
-      "zh_subtitle": "海面体积云与漂浮立方体的综合渲染器",
-      "author": "ThomasSchander",
-      "likes": 432,
-      "sequence": 83,
-      "priority": "P0",
-      "score": 97,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 83).",
-        "Deep status needs follow-up: reviewed_code_render_limited.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses volume input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dSBDt",
-      "document_path": "curation/deep-generated/shaders/4dSBDt-Enscape_Cube.md",
-      "local_folder": "assets/love-top-1000/000432-4dSBDt-Enscape_Cube",
-      "render_sample": "artifacts/render-samples/4dSBDt-Enscape_Cube.png",
-      "deep_status": "reviewed_code_render_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "texture": 3,
-        "volume": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
     {
       "id": "tdjBR1",
       "name": "Volumetric lighting",
@@ -5862,6 +5701,174 @@
         "cubemap": 2,
         "keyboard": 2,
         "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MsGSRd",
+      "name": "spilled",
+      "zh_subtitle": "快速反馈式流体 shader",
+      "author": "flockaroo",
+      "likes": 623,
+      "sequence": 33,
+      "priority": "P1",
+      "score": 77,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 33).",
+        "Deep status needs follow-up: reviewed_code_render_inconclusive.",
+        "Preview capability is visual-only.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MsGSRd",
+      "document_path": "curation/deep-generated/shaders/MsGSRd-spilled.md",
+      "local_folder": "assets/love-top-1000/000623-MsGSRd-spilled",
+      "render_sample": "artifacts/render-samples/MsGSRd-spilled.png",
+      "deep_status": "reviewed_code_render_inconclusive",
+      "preview_capability": "visual-only",
+      "topics": [
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "keyboard": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "fljBWc",
+      "name": "Liquid Toy",
+      "zh_subtitle": "反馈式假液体高度场",
+      "author": "leon",
+      "likes": 449,
+      "sequence": 76,
+      "priority": "P1",
+      "score": 73,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 76).",
+        "Deep status needs follow-up: reviewed_code_render_limited.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses volume input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/fljBWc",
+      "document_path": "curation/deep-generated/shaders/fljBWc-Liquid_Toy.md",
+      "local_folder": "assets/love-top-1000/000449-fljBWc-Liquid_Toy",
+      "render_sample": "artifacts/render-samples/fljBWc-Liquid_Toy.png",
+      "deep_status": "reviewed_code_render_limited",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "texture": 1,
+        "volume": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4dSBDt",
+      "name": "Enscape Cube",
+      "zh_subtitle": "海面体积云与漂浮立方体的综合渲染器",
+      "author": "ThomasSchander",
+      "likes": 432,
+      "sequence": 83,
+      "priority": "P1",
+      "score": 73,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 83).",
+        "Deep status needs follow-up: reviewed_code_render_limited.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses volume input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4dSBDt",
+      "document_path": "curation/deep-generated/shaders/4dSBDt-Enscape_Cube.md",
+      "local_folder": "assets/love-top-1000/000432-4dSBDt-Enscape_Cube",
+      "render_sample": "artifacts/render-samples/4dSBDt-Enscape_Cube.png",
+      "deep_status": "reviewed_code_render_limited",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 3,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 4,
+        "texture": 3,
+        "volume": 1
       },
       "missing_media_inputs": [],
       "rights_flags": [],

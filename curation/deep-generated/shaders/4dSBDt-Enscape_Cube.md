@@ -36,3 +36,11 @@ deep_status: reviewed_code_render_limited
 - 代码量大且混用多来源技术，适合拆分成云、水、反射、TAA 子文档。
 - 作者注释也提到某些 Chrome 环境有编译问题。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：Top 200 复查候选；`deep_status=reviewed_code_render_limited`；体积云、海面、TAA、bloom 和 `textureLod`/volume 输入都让本地单帧容易失败。
+- Pass / 状态结构：Buffer A 是主渲染器，包含 `clouds`/`skyRay`/`lightRay` 体积云、`sea_octave`/`mapWater`/`heightMapTracing` 海面、`renderCube` 漂浮立方体和水面反射；Buffer B 做 bloom、ACES 和自动曝光；Buffer C 做 YCoCg clamp TAA；Image 做色差和 vignette。
+- 资源判断：没有传统模型资源；Enscape cube 是 SDF 组合立方体，外部依赖主要是 weather/noise 纹理和 volume 噪声。
+- 当前预览问题：黑屏与源码注释里的 Chrome 编译问题一致，优先看 `textureLod` 重载、volume texture 和 Buffer A 是否能独立出图。
+- 后续排查动作：先禁用后处理只渲染 Buffer A，再分别输出云层、海面、cube 反射路径；后续拆成“体积云散射”“TDM 海面移植”“TAA/bloom 后处理”三页。

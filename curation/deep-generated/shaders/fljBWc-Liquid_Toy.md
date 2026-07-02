@@ -36,3 +36,11 @@ Image pass 读取 Buffer A 的灰度，把 `TEX(uv +/- unit)` 差分成法线。
 - 效果依赖反馈时间，单帧初始状态意义不大。
 - 不是物理流体，适合交互玩具和纹理生成。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：Top 200 复查候选；`deep_status=reviewed_code_render_limited`；Buffer A 依赖 `volume` 噪声、鼠标/自动轨迹注入和反馈历史，本地编译还触发 `texture` 重载兼容问题。
+- Pass / 状态结构：Common 提供 `TEX`/`trace` 宏；Buffer A 用 `fbm` 采样 volume 噪声，注入圆形 paint，并根据上一帧高度梯度推挤 UV；Image 把灰度高度场差分成 normal，再做背光、specular、rainbow tint 和 dither。
+- 资源判断：没有外部模型资源；volume 噪声是流场扰动来源，背景纹理用于 dither/细节。
+- 当前预览问题：黑屏主要来自本地 WebGL/采样兼容和反馈未稳定，不能说明视觉效果缺失。
+- 后续排查动作：先修正 volume texture 与 `texture` overload，再用自动圆周注入跑 120 帧；输出 height、normal、final 三张调试图，作为 fake liquid heightmap 的范例。
