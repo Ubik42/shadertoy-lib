@@ -1,0 +1,38 @@
+# Hyperbolic Group Limit Set
+
+```yaml
+id: NstSDs
+name: Hyperbolic Group Limit Set
+author: neozhaoliang
+source_url: https://www.shadertoy.com/view/NstSDs
+local_folder: assets/love-top-1000/000181-NstSDs-Hyperbolic_Group_Limit_Set
+render_sample: artifacts/render-samples/NstSDs-Hyperbolic_Group_Limit_Set.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是一个发光红色圆盘与球体，上面覆盖密集的双曲圆孔/三角铺砌图案，背景和球顶有深蓝灰几何纹理。画面像把 hyperbolic tiling / Coxeter group limit set 投影到球和地面上，再用金属高光照亮。
+
+## 代码理解
+
+单 Image pass。开头注释说明目标是 rank 4 hyperbolic Coxeter group 的 limit set。`A`、`B`、`D` 是平面镜面，`C` 是与单位球正交的反演球；它们由 `PQR` 对应的二面角余弦 `dihedral` 初始化。
+
+`iterateSpherePoint` 对单位球上的点反复尝试四个反射：平面镜面用 `try_reflect(p, n)`，球面镜面用 inversion 版本 `try_reflect(p, C)`，并累计反射次数和 `orb` 缩放。若在 `MAX_REFLECTIONS` 内进入基本域，则用于 checker/fundamental color；若失败则近似认为接近 limit set，用 `MATERIAL` 和高亮因子强调。场景几何本身只有单位球和 y=-1 平面，`planeToSphere` 把平面点反投影到球面后也参与同一套反射着色。
+
+## 重写简介
+
+一个把 hyperbolic Coxeter group limit set 可视化到球面和平面上的 shader。它 raymarch 简单球/平面几何，再把命中点映射到单位球，通过反复平面反射和球面反演判断所属基本域或 limit set，最后用金属材质和暗弧线显示群结构。
+
+## 可复用技巧
+
+- 数学可视化可以把复杂图案放在 shading 阶段，几何保持简单球/平面。
+- 反射次数 `count` 是很好的可视化变量，可用于 checker、亮度和 limit set 强调。
+- 平面图案可通过 inverse stereographic projection 复用球面上的同一套群作用。
+- 复杂数学 shader 文档应先解释数据对象：镜面、反演球、基本域、limit set。
+
+## 局限
+
+- Limit set 判断是有限迭代近似，阈值和 `MAX_REFLECTIONS` 会影响可见细节。
+- 代码面向特定 `PQR` 和 Coxeter group，可参数化但不是通用双曲几何库。
+- 图案高度依赖数学背景，普通视觉复用需要先抽象出 tiling/reflect 模块。

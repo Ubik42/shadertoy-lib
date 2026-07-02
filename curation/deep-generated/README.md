@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-036
-- 状态：432 / 663
+- 批次：top-liked representative batches 001-037
+- 状态：444 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -447,3 +447,15 @@
 | Motion Blur Visualization | `shaders/XdXXz4-Motion_Blur_Visualization.md` |
 | Heart - 2D | `shaders/XsfGRn-Heart_-_2D.md` |
 | Analytic Normals 3D | `shaders/XttSz2-Analytic_Normals_3D.md` |
+| Topologica | `shaders/4djXzz-Topologica.md` |
+| Green Field Diorama | `shaders/7dSGW1-Green_Field_Diorama.md` |
+| Plants growing from nowhere | `shaders/cdVXDK-Plants_growing_from_nowhere.md` |
+| Playing around shader | `shaders/NdscDf-Playing_around_shader.md` |
+| ♫ Sailing Beyond - Hyper Tunnel | `shaders/4t2cR1-_Sailing_Beyond_-_Hyper_Tunnel.md` |
+| MetaHexaBalls | `shaders/Mss3WN-MetaHexaBalls.md` |
+| Portal 1 | `shaders/tl3GW2-Portal_1.md` |
+| Sparks from fire | `shaders/wl2Gzc-Sparks_from_fire.md` |
+| Quasi Infinite Zoom Voronoi | `shaders/XlBXWw-Quasi_Infinite_Zoom_Voronoi_.md` |
+| Winding Menger Tunnel | `shaders/4scXzn-Winding_Menger_Tunnel.md` |
+| Protoplanetary disk | `shaders/MdtGRl-Protoplanetary_disk.md` |
+| Hyperbolic Group Limit Set | `shaders/NstSDs-Hyperbolic_Group_Limit_Set.md` |

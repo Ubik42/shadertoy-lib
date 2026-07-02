@@ -1,0 +1,38 @@
+# Sparks from fire
+
+```yaml
+id: wl2Gzc
+name: Sparks from fire
+author: jaszunio15
+source_url: https://www.shadertoy.com/view/wl2Gzc
+local_folder: assets/love-top-1000/000182-wl2Gzc-Sparks_from_fire
+render_sample: artifacts/render-samples/wl2Gzc-Sparks_from_fire.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是黑色背景上的橙色火星和暗烟。小粒子从底部区域向上飘散，带椭圆形拉伸和 glow，底部有低对比度棕橙烟雾，整体像真实火堆上升的火星素材。
+
+## 代码理解
+
+Image + Common。Common 提供 `hash1_2`、`hash2_2`、`noise1_2`、`noise2_2`，都是 2D hash/noise 基础函数。Image pass 定义了粒子尺寸、颜色、运动方向和层数。
+
+`fireParticles` 在当前 Voronoi cell 中取一个旋转随机点作为火星中心，用两个椭圆 SDF 分别生成核心 spark 和 bloom，并用上下两条随机 smoothstep 曲线控制出现/消失。`layeredParticles` 叠加 15 层不同 scale/alpha/offset 的粒子，模拟景深和空间厚度。烟雾由 `layeredNoise1_2` 叠多层噪声，并再用一层噪声挖洞，最后与火星和 vignette 合成。
+
+## 重写简介
+
+一个纯 2D 火星素材生成 shader。它用多层 Voronoi cell 粒子模拟上升火星，用分层噪声生成烟雾和遮挡，再通过暖色 bloom 与 vignette 得到接近视频素材的火堆火星画面。
+
+## 可复用技巧
+
+- 真实火星可以按 Voronoi cell 放置，避免每帧维护粒子状态 buffer。
+- 核心 spark 与 bloom 分开算两个椭圆 SDF，形状更可控。
+- 多层 scale/alpha/offset 叠加能模拟 2D 粒子的空间深度。
+- 烟雾噪声再乘一层噪声挖洞，会比单层雾更自然。
+
+## 局限
+
+- 没有粒子状态反馈，火星轨迹是程序场近似，不是物理粒子模拟。
+- 视角固定为素材式 2D 平面，不能直接放进 3D 场景。
+- 原作声明 CC BY 3.0，公开复用需要署名。

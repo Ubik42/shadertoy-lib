@@ -1,0 +1,38 @@
+# Green Field Diorama
+
+```yaml
+id: 7dSGW1
+name: Green Field Diorama
+author: Gallo
+source_url: https://www.shadertoy.com/view/7dSGW1
+local_folder: assets/love-top-1000/000183-7dSGW1-Green_Field_Diorama
+render_sample: artifacts/render-samples/7dSGW1-Green_Field_Diorama.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是一个低多边形/黏土质感的绿色地块 diorama：方形土块上有草地、圆冠树、石头和一小块蓝色水体，背景是干净的灰蓝色。材质柔和、边缘圆润，整体像玩具模型或 stylized clay render。
+
+## 代码理解
+
+三类 pass：Common 放 SDF、材质、raymarch 与水体逻辑；Buffer A 是主渲染；Buffer B 生成金字塔 bloom；Image pass 读取主图和 bloom 后做 ACES tonemap。
+
+Common 中 `map` 用材质 id 组合地块、挖出的水坑、草层、树干、树叶、石头等。树干由 cone、ellipsoid root 和噪声位移构成；树叶用 polar repetition 生成三个圆冠；地块和水坑用 rounded boolean 操作。`mapWaterVolume` 单独描述可动画水体，`applyWaterVolume` 沿视线检查水体并混入蓝色吸收、高光和 fresnel。主 shading 由 `calcAO`、`calcSoftshadow`、`calcColor` 和 sky color 组成。
+
+## 重写简介
+
+一个多 pass 的 stylized SDF diorama。它把树、草、土块、水坑和石头都写成距离场，并通过独立水体 marching、材质 id 着色、bloom 与 ACES tonemap 得到玩具模型感的绿色小场景。
+
+## 可复用技巧
+
+- 小型场景可以用材质 id 贯穿 `map -> shade`，避免每个物体单独渲染。
+- Diorama 地块适合用 box 减去 ellipsoid 水坑，再用 rounded difference 做软边。
+- 水体可独立于主 SDF marching，作为体积/透明层后混合。
+- Bloom 单独放 Buffer B，Image pass 只负责合成和 tonemap，结构清晰。
+
+## 局限
+
+- 代码量较大，树、草、水和后期强耦合在同一 Common 文件里。
+- stylized 材质依赖手调颜色，不是可复用 PBR 材质库。
+- 自动截图只覆盖一个相机时刻，不能展示水面动画和鼠标视角控制。
