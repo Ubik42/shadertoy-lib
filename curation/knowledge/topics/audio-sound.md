@@ -1,7 +1,7 @@
 # Audio / Sound
 
 - Topic ID: `audio-sound`
-- Indexed shaders: 117
+- Indexed shaders: 125
 - Query: `npm run knowledge:query -- --topic=audio-sound --limit=12`
 
 ## Learning Use
@@ -57,6 +57,7 @@ Sound pass、GPU 合成音乐、频谱输入和音画同步。
 | Power (Chainsaw Man) | 用 2D SDF 分层绘制的 Power 角色肖像 shader | `cljGR3` | panna_pudi | 257 | [doc](../../deep-generated/shaders/cljGR3-Power_Chainsaw_Man_.md) | 一个用 2D SDF 分层绘制的 Power 角色肖像 shader。它把动漫头像拆成头发、脸、嘴、牙齿、身体和液滴等矢量层，通过 Bezier 距离场、遮罩和 alpha 合成还原粗黑描边的手绘插画效果。 |
 | Robin | 用 SDF 建模、raymarch 渲染并带合成声音的知更鸟场景 | `4tl3RM` | Dave_Hoskins | 254 | [doc](../../deep-generated/shaders/4tl3RM-Robin_.md) | 一个用 SDF 建模、raymarch 渲染并带合成声音的知更鸟场景。它把鸟的身体、翅膀、鸟嘴、腿和木桩拆成距离场部件，用环境光、太阳光、阴影和后期调色做出柔和的冬日角色画面。 |
 | Pegasus Galaxy | 4k intro 风格的银河生成 shader | `lty3Rt` | frankenburgh | 244 | [doc](../../deep-generated/shaders/lty3Rt-Pegasus_Galaxy.md) | 一个 4k intro 风格的银河生成 shader。它用多层 fbm、星点高次阈值、螺旋盘密度和后期噪声合成出明亮星系核心、灰蓝旋臂和紫红宇宙背景，适合学习 procedural galaxy 背景的分层方法。 |
+| Tentacle Object | 基于 spherical Fibonacci 点分布的有机触须... | `3tXXRn` | fizzer | 244 | [doc](../../deep-generated/shaders/3tXXRn-Tentacle_Object.md) | 一个基于 spherical Fibonacci 点分布的有机触须物体 shader。它把球面方向映射到均匀采样点，沿这些方向长出交替长度的触须和末端球体，再用扭转、bump 法线和假次表面背光塑造旋转的生物状形体。 |
 | prism liquid | 透明棱镜与液滴的 raymarch 小品 | `WtSBzh` | louis_C | 241 | [doc](../../deep-generated/shaders/WtSBzh-prism_liquid.md) | 一个透明棱镜与液滴的 raymarch 小品。它用角向重复、球/胶囊 smooth min 生成液态玻璃形体，再在命中时翻转内外侧并折射射线，配合天空反射、景深感和声音 pass，形成柔和的 prism liquid 画面。 |
 | [SH17B] Pixel Shader Dungeon | 在 shader buffer 里实现的回合制像素地牢 | `Xs2fWD` | knarkowicz | 236 | [doc](../../deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md) | 一个在 shader buffer 里实现的回合制像素地牢。它把游戏状态编码进纹理像素，用多个 pass 分别处理地图生成、角色/物件 sprite、敌人回合和 UI 合成，支持方向键移动、撞敌攻击、踩陷阱和日志反馈。 |
 | Homeward | 多 pass 峡谷飞行短片 shader | `Xllfzl` | Dave_Hoskins | 235 | [doc](../../deep-generated/shaders/Xllfzl-Homeward.md) | 一个多 pass 峡谷飞行短片 shader。它把相机路径和飞鸟动画缓存到状态 buffer，单独渲染岩壁峡谷与天空，再用 SDF 羽毛盒子构建飞鸟剪影，并配有程序化风声和鸟叫。 |
@@ -65,4 +66,3 @@ Sound pass、GPU 合成音乐、频谱输入和音画同步。
 | another synthwave sunset thing | 程序化 synthwave 日落 shader | `tsScRK` | stduhpf | 232 | [doc](../../deep-generated/shaders/tsScRK-another_synthwave_sunset_thing.md) | 一个程序化 synthwave 日落 shader。它用三角剖分感噪声生成线框山脉，用 raymarch/高度查询绘制远景地形，再叠加透视霓虹网格、星空和条纹太阳，并可接入音频幅度做音乐可视化。 |
 | Fluid Mosaic | 流体驱动的自修复 Voronoi 粒子 shader | `MlVfDR` | wyatt | 232 | [doc](../../deep-generated/shaders/MlVfDR-Fluid_Mosaic.md) | 一个流体驱动的自修复 Voronoi 粒子 shader。双流体 buffer 维护速度场，粒子 buffer 通过邻域竞争和概率复制保持 Voronoi 分区连续，再由喷口、鼠标和音频调色生成彩虹色流线马赛克。 |
 | in my crawl space | 4k intro 移植的灰度通道 raymarch shader | `ttlXRf` | Virgill | 231 | [doc](../../deep-generated/shaders/ttlXRf-in_my_crawl_space.md) | 一个 4k intro 移植的灰度通道 raymarch shader。它用时间驱动的距离场组合走廊、灯箱、圆角盒、栅格和墙面纹理，并通过雾化与后期模糊形成阴暗 crawl-space 镜头。 |
-| [SH16B] Speed Drive 80 | 复古未来高速驾驶 demo shader | `4ldGz4` | knarkowicz | 228 | [doc](../../deep-generated/shaders/4ldGz4-_SH16B_Speed_Drive_80.md) | 一个复古未来高速驾驶 demo shader。它用大量 SDF 函数组合汽车、道路、隧道、灯杆、建筑和仪表盘，以时间驱动场景段落，再通过体积雾、bloom、径向模糊和色散合成 80 年代霓虹高速感。 |

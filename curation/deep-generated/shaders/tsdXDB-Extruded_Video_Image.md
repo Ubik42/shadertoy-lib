@@ -12,7 +12,7 @@ deep_status: reviewed_code_local_preview_issue
 
 ## 视觉判断
 
-本地截图几乎全黑，未能得到原本应有的 extruded video/image 画面。源码明确依赖 `iChannel0` 视频/图像输入，当前本地样本更像是输入资源缺失或视频帧不可用时的输出。
+历史本地截图几乎全黑，未能得到原本应有的 extruded video/image 画面。源码明确依赖 `iChannel0` 视频/图像输入；当前索引层已识别 video 输入，旧截图更像是输入资源缺失或视频帧不可用时的输出。
 
 ## 代码理解
 
@@ -37,6 +37,15 @@ deep_status: reviewed_code_local_preview_issue
 
 ## 局限
 
-- 本地自动预览未拿到有效视频输入，当前记录以源码阅读为准。
+- 历史本地自动预览未拿到有效视频输入，当前记录以源码阅读为主；需要重跑 video frame 上传路径。
 - 单 pass raymarch 大量柱体，复杂输入下性能压力较高。
 - 高度来自亮度，暗色但重要的图像区域会被压低。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自旧 local preview issue 和 video 输入；静态 capability 为 `complete`。
+- Pass / 输入：单 Image pass；`iChannel0` 是 `.webm` video。没有 texture 辅助、sound、volume 或 mesh/model 资源。
+- 源码确认：`getTex()` 从 video 采样并做画面适配，`hm()` 转灰度高度；`blocks()` 以 1/16 网格生成 box extrusion，`SUBDIVIDE` 分支检查四角高度差并拆成四个小块；`map()` 合并地面和柱体，`trace()` 64 步 raymarch；表面再用 soft shadow、AO、sparkles 和灰度/原色模式着色。
+- 当前预览判断：黑屏优先检查 video frame；如果 frame 有效但仍黑，下一步看相机和 `fract(p/2.-.5)` 的采样范围是否在本地视频纹理尺寸下取到黑边。
+- 后续动作：视频输入稳定后补一张有效输出图；知识库可拆“video brightness extrusion”“adaptive block subdivision”“single-pass raymarched image relief”。

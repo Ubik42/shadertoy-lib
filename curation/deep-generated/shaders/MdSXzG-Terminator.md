@@ -38,3 +38,12 @@ Sound pass 则是完整 FM 合成。它定义 rhythm/lead/pad pattern，`note2Fr
 
 - Web 查看器可生成并播放 sound pass；当前深读仍主要记录源码结构，没有做完整听感校验。
 - 压缩数据与原图纹理强绑定，更适合作为 sizecoding 技巧而不是通用图像管线。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 sound pass 媒体运行时审计和旧 `sound_limited` 状态；静态 capability 为 `complete`，但仍缺实际听感样本。
+- Pass / 输入：Image + Sound。Image 使用两张 2D texture；Sound pass 纯代码合成，没有外部 music/musicstream/mic、video、volume 或 mesh/model 资源。
+- 源码确认：Image 用 `decodeBlock` / `decodeImage` 把 20x20 压缩块表重构为肖像，再叠加 `DO_DEBLOCKING`、磁带横向扰动、红眼、CRT flicker 和 `rhythm_pat` 音乐同步亮度。Sound 用 `rhythm_pat`、`lead_pat`、`pad_pat`、`synthWave` 和 `mainSound` 组织 FM pad/bass/lead/drum/snare/bell，并用 3 step delay 与 60 秒 fade。
+- 当前预览判断：视觉截图可信；音频需要导出或播放检查，尤其是 0-10 秒主题进入、delay 是否过载、60 秒 fade out 是否截断。
+- 后续动作：音频验证队列应记录一个 WAV/WebAudio 样本和听感备注；知识库可拆“sample-block image compression”“music-synced image shader”“FM sound pass pattern”。

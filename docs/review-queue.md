@@ -5,47 +5,38 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 663
-- Queued records: 344
-- P0: 9
+- Queued records: 337
+- P0: 0
 - P1: 164
-- P2: 171
+- P2: 173
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
-| P0 | 9 |
+| P0 | 0 |
 | P1 | 164 |
-| P2 | 171 |
+| P2 | 173 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| complex-technique | 230 |
+| complex-technique | 229 |
 | top-200-audit | 200 |
-| multi-pass-feedback | 168 |
+| multi-pass-feedback | 167 |
 | preview-capability-gap | 105 |
-| media-runtime-audit | 98 |
-| second-pass-reviewed | 83 |
+| media-runtime-audit | 94 |
+| second-pass-reviewed | 85 |
 | interaction-audit | 58 |
-| preview-or-render-issue | 58 |
 | missing-media | 56 |
+| preview-or-render-issue | 51 |
 | rights-risk-review | 20 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Categories | Reasons |
 |---|---:|---|---|---|---|
-| P0 | 49 | [Terminator<br>图像压缩和 FM 音乐合成组合 shader](../curation/deep-generated/shaders/MdSXzG-Terminator.md) | MdSXzG | media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_visual_and_code_sound_limited.<br>Contains sound pass; needs audio render/listening sample. |
-| P0 | 47 | [tardigrade<br>多 pass 的程序化水熊虫模型](../curation/deep-generated/shaders/ldcyW4-tardigrade.md) | ldcyW4 | multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Multi-pass feedback or two-plus buffer passes. |
-| P0 | 45 | [Tentacle Object<br>基于 spherical Fibonacci 点分布的有机触须...](../curation/deep-generated/shaders/3tXXRn-Tentacle_Object.md) | 3tXXRn | media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_failed.<br>Uses volume input. |
-| P0 | 45 | [Whack-A-Mole Pistons<br>CC0 的程序化活塞阵列](../curation/deep-generated/shaders/WtXcWB-Whack-A-Mole_Pistons.md) | WtXcWB | media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_failed_cc0.<br>Uses volume input. |
-| P0 | 43 | [DULL SKULL - Prometheus<br>以人体骨骼和骷髅为主题的 SDF 雕刻 shader](../curation/deep-generated/shaders/DlyyWR-DULL_SKULL_-_Prometheus.md) | DlyyWR | complex-technique, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| P0 | 43 | [Load Custom Textures<br>自定义纹理加载示例和地球渲染 demo](../curation/deep-generated/shaders/lsGGDd-Load_Custom_Textures.md) | lsGGDd | complex-technique, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| P0 | 43 | [mpeg artifacts<br>视频故障后处理 shader](../curation/deep-generated/shaders/Md2GDw-mpeg_artifacts.md) | Md2GDw | media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Uses video input. |
-| P0 | 43 | [Extruded Video Image<br>把视频亮度转成 3D 挤出像素柱的 raymarch shader](../curation/deep-generated/shaders/tsdXDB-Extruded_Video_Image.md) | tsdXDB | media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Uses video input. |
-| P0 | 43 | [Ascii Art<br>经典 bitmap-to-ASCII shader](../curation/deep-generated/shaders/lssGDj-Ascii_Art.md) | lssGDj | media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Uses video input. |
 | P1 | 107 | [Then and Before - PC4k by Altair<br>PC 4k intro 式的程序化废墟城市 shader](../curation/deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md) | 3ddGzn | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 184).<br>Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is missing-media. |
 | P1 | 101 | [Tree in the wind<br>全程序的风中树场景](../curation/deep-generated/shaders/tdjyzz-Tree_in_the_wind.md) | tdjyzz | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 101).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Preview capability is missing-media. |
 | P1 | 99 | [Candy Crush<br>把完整消除游戏塞进 Shadertoy 多 pass 的例子](../curation/deep-generated/shaders/XdtSDH-Candy_Crush.md) | XdtSDH | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Preview capability is missing-media.<br>1 missing media input(s). |
@@ -117,5 +108,14 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 50 | [Path Tracing (Disney BSDF)<br>Disney BSDF 茶具 path tracing shader](../curation/deep-generated/shaders/Dtl3WS-Path_Tracing_Disney_BSDF_.md) | Dtl3WS | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 48 | [The Universe Within<br>音乐响应的抽象网络飞行 shader](../curation/deep-generated/shaders/lscczl-The_Universe_Within.md) | lscczl | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 30).<br>Preview capability is missing-media.<br>1 missing media input(s). |
 | P1 | 48 | [Greek Temple<br>程序希腊神庙场景](../curation/deep-generated/shaders/ldScDh-Greek_Temple.md) | ldScDh | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 115).<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
-| ... | ... | ... | ... | ... | 264 more in JSON report |
+| P1 | 48 | [iResolution, iMouse, iDate, etc<br>Shadertoy 调试与工具面板](../curation/deep-generated/shaders/llySRh-iResolution_iMouse_iDate_etc.md) | llySRh | interaction-audit, media-runtime-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 116).<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
+| P1 | 48 | [Inside the mandelbulb II<br>CC0 的玻璃 Mandelbulb 内外边界渲染](../curation/deep-generated/shaders/mtScRc-Inside_the_mandelbulb_II.md) | mtScRc | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 134).<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
+| P1 | 48 | [Fractured Orb<br>碎裂透明球体 shader](../curation/deep-generated/shaders/ttycWW-Fractured_Orb.md) | ttycWW | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 197).<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
+| P1 | 48 | [[SH16B] WIP: Warp Tunnel<br>音乐驱动的太空 warp tunnel shader](../curation/deep-generated/shaders/XtdGR7-_SH16B_WIP_Warp_Tunnel.md) | XtdGR7 | complex-technique, media-runtime-audit, missing-media, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P1 | 48 | [Pegasus Galaxy<br>4k intro 风格的银河生成 shader](../curation/deep-generated/shaders/lty3Rt-Pegasus_Galaxy.md) | lty3Rt | complex-technique, media-runtime-audit, missing-media, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P1 | 48 | [Fluid Mosaic<br>流体驱动的自修复 Voronoi 粒子 shader](../curation/deep-generated/shaders/MlVfDR-Fluid_Mosaic.md) | MlVfDR | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs second-pass explanation. |
+| P1 | 48 | [[SH17A] Tiny Clouds<br>极短体积云 shader](../curation/deep-generated/shaders/lsBfDz-_SH17A_Tiny_Clouds.md) | lsBfDz | complex-technique, media-runtime-audit, missing-media, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P1 | 48 | [♫ Sailing Beyond - Hyper Tunnel<br>demoscene 风格的音乐隧道 shader](../curation/deep-generated/shaders/4t2cR1-_Sailing_Beyond_-_Hyper_Tunnel.md) | 4t2cR1 | complex-technique, media-runtime-audit, missing-media, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P1 | 48 | [Kelp Forest<br>程序化水下生态 raymarch 场景](../curation/deep-generated/shaders/llcSz8-Kelp_Forest.md) | llcSz8 | complex-technique, media-runtime-audit, missing-media, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| ... | ... | ... | ... | ... | 257 more in JSON report |
 

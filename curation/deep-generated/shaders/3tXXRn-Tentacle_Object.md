@@ -12,7 +12,7 @@ deep_status: reviewed_code_preview_failed
 
 ## 视觉判断
 
-本地截图是纯黑，并且渲染时报 `textureLod` 重载不匹配，说明当前预览链路没有成功编译这个 shader。不能把这张图当成作品视觉。根据源码，它应当是一个带多根旋转触须、末端球体和蓝绿/黄高光的有机球状物体。
+历史本地截图是纯黑，并且渲染时报 `textureLod` 重载不匹配，说明旧预览链路没有成功编译这个 shader。当前索引层已经能识别 volume/texture 输入，但仍需重新跑实际渲染确认。根据源码，它应当是一个带多根旋转触须、末端球体和蓝绿/黄高光的有机球状物体。
 
 ## 代码理解
 
@@ -33,6 +33,15 @@ Common pass 实现了 `inverseSF`，来自 spherical Fibonacci mapping 论文，
 
 ## 局限
 
-- 本地预览失败，原因是当前渲染链路对 `textureLod(iChannel0, vec3, lod)` 这类采样不兼容；后续需要针对 3D/volume texture 修补预览器。
+- 历史本地预览失败，原因是旧渲染链路对 `textureLod(iChannel0, vec3, lod)` 这类 volume 采样不兼容；当前需要重渲染验证。
 - 源码没有提供当前截图可验证的视觉结果，本报告主要基于代码理解。
 - 未在源码中看到明确许可声明。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自旧 preview failed 和 volume 输入；静态 capability 为 `complete`，运行时需验证 3D texture overload。
+- Pass / 输入：Common + Image。Image 的 `iChannel0` 是 volume texture，`iChannel1` 是噪声 texture；没有 video、sound 或 mesh/model 资源。
+- 源码确认：Common 的 `inverseSF()` 把球面方向映射到 spherical Fibonacci 近邻点；Image 的 `dist()` 按半径旋转空间，用 `inverseSF(normalize(p), 35.0, q)` 决定触须方向和长度；`bump()` 只在法线估计中做 3 层 volume fbm；`render()` 先做包围球求交，再 80 步 raymarch。
+- 当前预览判断：如果重渲染仍报错，优先修本地 GLSL 对 `sampler3D textureLod` 的声明/宏替换；如果能编译但黑屏，再看包围球求交和 volume 纹理采样是否全 0。
+- 后续动作：知识库可拆“spherical Fibonacci placement”“normal-only volume bump”“bounding sphere clipped raymarch”。

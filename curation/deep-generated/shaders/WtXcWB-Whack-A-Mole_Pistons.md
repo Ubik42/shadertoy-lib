@@ -12,7 +12,7 @@ deep_status: reviewed_code_preview_failed_cc0
 
 ## 视觉判断
 
-本地截图是黑屏，渲染日志显示 `texture(...)` 重载不匹配。结合源码和输入结构看，它使用 volume/texture 通道，本地预览器对此支持不完整，所以这次截图不能代表原作效果。
+历史本地截图是黑屏，渲染日志显示 `texture(...)` 重载不匹配。结合源码和输入结构看，它使用 volume/texture 通道；当前索引层已识别这些输入，但仍需重新跑实际渲染确认，所以这次旧截图不能代表原作效果。
 
 ## 代码理解
 
@@ -32,5 +32,14 @@ deep_status: reviewed_code_preview_failed_cc0
 
 ## 局限
 
-- 本地预览失败，原因是当前渲染器对它的 volume/texture 组合支持不完整。
+- 历史本地预览失败，原因是旧渲染器对 volume/texture 组合支持不完整；当前需要重渲染确认。
 - CC0 允许复用，但仍建议保留作者和来源以便追溯。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自旧 preview failed、volume 输入和 CC0 可复用样本价值；静态 capability 为 `complete`。
+- Pass / 输入：单 Image pass；`iChannel0` 是 volume texture，`iChannel1` 是 8x8 Bayer/噪声 texture。没有 video、sound 或 mesh/model 资源。
+- 源码确认：`grid()` 返回 rhombic dodecahedron tessellation 的当前圆、相邻圆和 cell ID；`scene()` 通过 `ds1` 改变 3D 切片高度，让 2D 圆洞大小变化；`spring()` 控制每个活塞弹出；`smpl()` 沿法线/反射方向近似 AO 和反射遮蔽；粗糙度多次采样 volume texture。
+- 当前预览判断：这条是很适合入库复用的 CC0 机械阵列样本；若重渲染失败，问题大概率仍是 volume sampler 或 `floatBitsToInt`/GLSL 版本兼容。
+- 后续动作：重渲染后补一张有效截图；知识库可拆“rhombic dodecahedron slice grid”“spring impulse animation”“procedural piston metal shading”。

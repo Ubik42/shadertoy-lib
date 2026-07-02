@@ -36,3 +36,12 @@ deep_status: reviewed_code_local_preview_issue
 - 当前本地数据没有记录三张自定义贴图输入，预览缺失地球表面细节。
 - 原注释中的 Dropbox 链接可能随时间失效，长期归档应把贴图落到本地 assets。
 - 代码里的 `d2r(a)` 名称实际是角度/弧度换算方向混乱，但当前常量用法已经手调可用。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自旧 local preview issue 和“自定义贴图未入 metadata”的复现问题；静态 capability 为 `complete`，但 capability 只能说明 pass 类型可跑，不代表手动贴图已归档。
+- Pass / 输入：单 Image pass；`shader.json` 没有正式 inputs。源码注释要求通过 `gShaderToy.SetTexture(0/1/2, ...)` 手动加载 Earth、cloud、night-light 三张 texture。没有 video、volume、sound 或 mesh/model 资源。
+- 源码确认：`Render()` 做解析地球圆盘，`iChannel0` 采 `Ground`，`iChannel1` 采 `Cloud/Cloud2/KsMap` 和太阳扰动，`iChannel2` 采 `Night`；再组合云阴影、海面高光、夜侧灯光、大气 `Scatter` 和太阳 halo。
+- 当前预览判断：本地只有暗蓝球体是符合“缺自定义贴图”的失败形态，不是 shader 几何或光照逻辑坏了。
+- 后续动作：把三张外部贴图下载/归档到 `assets` 并写入标准 metadata；若 Dropbox 链接失效，用 NASA Visible Earth 替代源重新标注来源。

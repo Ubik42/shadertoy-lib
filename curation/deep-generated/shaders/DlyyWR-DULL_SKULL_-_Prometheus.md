@@ -12,7 +12,7 @@ deep_status: reviewed_code_preview_limited
 
 ## 视觉判断
 
-本地截图几乎全白，左上只有一个很小的异常标记，和源码描述的骷髅/骨架场景不一致。该 shader 依赖 cubemap，当前本地预览可视结果受限，因此按源码整理。
+历史本地截图几乎全白，左上只有一个很小的异常标记，和源码描述的骷髅/骨架场景不一致。该 shader 依赖 cubemap；当前索引层能识别 cubemap 输入，但旧截图仍不可用，因此按源码整理并需要重渲染验证。
 
 ## 代码理解
 
@@ -33,6 +33,15 @@ Common 收集基础 SDF：smooth min/max、sphere、ellipsoid、rounded box、ca
 
 ## 局限
 
-- 当前本地截图不可用，无法验证最终金色反射外观。
+- 历史本地截图不可用，无法验证最终金色反射外观；当前需要重跑 cubemap 路径。
 - `map` 几百行手工雕刻，参数与角色强绑定，复用需要先拆模块。
 - 复杂 CSG 加动画会让 normal、AO 和 soft shadow 对小参数变化很敏感。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自旧 preview limited 和 volumetric/fog/scattering 主题；实际输入是 cubemap，静态 capability 为 `complete`。
+- Pass / 输入：Common + Image。Image 的 `iChannel0` 是 cubemap，用于 `SHADE==4` 的 golden reflection；没有 video、sound、volume 或 mesh/model 资源。
+- 源码确认：`map()` 用 capsule、ellipsoid、rounded box、hollow sphere、polar repetition 和 `sMin/sMax` 手工雕刻脊柱、手臂、手指、颅骨、眼窝、鼻孔、上下颌和牙齿；`RotSin()` 驱动颈部、手臂、手指和下颌微动画；`March()` 64 步；`CalcNormal/CalcAO/CalcSoftshadow` 是 iq 风格辅助。
+- 当前预览判断：全白更像 cubemap 路径、gamma/fog 或 shader 初始化问题，不像 SDF 本体完全缺失。排查应先把 `SHADE` 临时切到 diffuse/normal 分支确认 geometry。
+- 后续动作：重渲染时导出 `SHADE==0/1/4` 三个分支对比；知识库可拆“SDF skull sculpting checklist”“animated CSG character”“cubemap golden reflection material”。

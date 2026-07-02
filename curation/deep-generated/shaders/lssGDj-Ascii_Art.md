@@ -12,7 +12,7 @@ deep_status: reviewed_code_local_preview_issue
 
 ## 视觉判断
 
-本地截图几乎全黑。shader.json 显示 Image pass 的 `iChannel0` 是一个 webm 视频输入；当前本地 sample 没有可用视频帧，所以视觉预览缺失。源码逻辑本身是视频/图片转 ASCII。
+历史本地截图几乎全黑。shader.json 显示 Image pass 的 `iChannel0` 是一个 webm 视频输入；旧 sample 没有可用视频帧，所以视觉预览缺失。当前索引层已识别 video 输入，仍需重新跑实际渲染确认。源码逻辑本身是视频/图片转 ASCII。
 
 ## 代码理解
 
@@ -34,6 +34,15 @@ deep_status: reviewed_code_local_preview_issue
 
 ## 局限
 
-- 本地预览依赖视频输入，缺失时会接近黑屏。
+- 历史本地预览依赖视频输入，缺失时会接近黑屏；当前需要重跑 video frame 上传路径。
 - 字符块大小和灰度阈值都是固定值，不同分辨率或字体需要重调。
 - 有限字符集会保留强风格，但亮度层级比完整字符集少。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自旧 local preview issue 和 video 输入；静态 capability 为 `complete`。
+- Pass / 输入：单 Image pass；`iChannel0` 是 `.webm` video。没有 sound、volume、buffer 或 mesh/model 资源；鼠标按下会切到黑白字符模式。
+- 源码确认：`character(int n, vec2 p)` 用 5x5 bitmask 渲染字形；主函数按 `floor(pix/8.0)*8.0` 对源视频降采样，按 `0.3R+0.59G+0.11B` 选 `: * o & 8 @ #` 等有限字符，再用 `mod(pix/4.0, 2.0)-1.0` 定位字符内部像素。
+- 当前预览判断：黑屏优先归因于 video frame 为空；该 shader 的核心算法很短，若视频帧正常，输出应立即可见。
+- 后续动作：视频支持验证时可把它作为轻量 smoke case；知识库可拆“integer bitmask font”“block-sampled ASCII video”“mouse toggled monochrome mode”。

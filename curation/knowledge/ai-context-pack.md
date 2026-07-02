@@ -35,16 +35,16 @@ npm run knowledge:query -- --id=XtyGWD --json
 - `raymarching-sdf` (468): Raymarching / SDF
 - `procedural-noise` (323): Procedural Noise / fBM
 - `fractal-folding` (114): Fractal / Folding
-- `volumetric-clouds` (254): Volumetric / Clouds / Atmosphere
+- `volumetric-clouds` (255): Volumetric / Clouds / Atmosphere
 - `water-terrain-nature` (151): Water / Terrain / Nature
 - `lighting-materials` (449): Lighting / Materials
 - `path-tracing` (55): Path Tracing / Ray Tracing
-- `postprocessing` (231): Postprocess / Image Filter
+- `postprocessing` (232): Postprocess / Image Filter
 - `multi-pass-feedback` (197): Multi-pass / Feedback
 - `simulation-fluid` (128): Simulation / Fluid State
-- `patterns-geometry` (250): Patterns / Geometry / Tiling
+- `patterns-geometry` (251): Patterns / Geometry / Tiling
 - `space-energy` (218): Space / Fire / Energy
-- `audio-sound` (117): Audio / Sound
+- `audio-sound` (125): Audio / Sound
 - `interaction-game-ui` (220): Interaction / Game / UI
 - `texture-media` (467): Texture / Media Sampling
 - `optimization-code-golf` (80): Optimization / Code Golf

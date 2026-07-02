@@ -12,7 +12,7 @@ deep_status: reviewed_code_local_preview_issue
 
 ## 视觉判断
 
-本地截图同样是黑底，原因是原作依赖视频输入 `iChannel0` 和噪声纹理 `iChannel1`，当前视频纹理没有正常渲染。源码实际是视频 glitch/mpeg artifact 后处理。
+历史本地截图同样是黑底，原因是原作依赖视频输入 `iChannel0` 和噪声纹理 `iChannel1`，旧预览没有正常拿到视频帧。当前索引层已识别 video 输入，仍需重新跑实际渲染确认。源码实际是视频 glitch/mpeg artifact 后处理。
 
 ## 代码理解
 
@@ -34,5 +34,14 @@ deep_status: reviewed_code_local_preview_issue
 
 ## 局限
 
-- 当前本地视频输入不可用，截图无法验证最终视觉。
+- 历史本地视频输入未正常出图，截图无法验证最终视觉；当前需要重渲染确认 video frame 上传。
 - 这是风格化故障，不模拟真实 MPEG 编码流程、运动补偿或量化误差。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自旧 local preview issue 和 video 输入；静态 capability 为 `complete`。
+- Pass / 输入：单 Image pass；`iChannel0` 是 `.ogv` video，`iChannel1` 是噪声/随机 texture。没有 sound、volume 或 mesh/model 资源。
+- 源码确认：按 16x16 block 取 `uv_noise`，用 `fract(iTime*1236.0453)` 和 `fract(iTime*2236.0453)` 生成块/线故障阈值；触发后分别偏移 `uv_r/uv_g/uv_b`，再做灰度丢失、绿色线污染和 RGB scanline mask。
+- 当前预览判断：黑屏说明视频帧没有上传或初始帧为空；shader 本身没有复杂依赖，重渲染时先确认 `iChannel0` 的 video frame 是否非黑。
+- 后续动作：视频类样本需要保存一帧输入预览和一张处理后输出，方便前端区分“视频资源缺失”和“后处理效果失败”。

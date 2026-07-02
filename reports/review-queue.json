@@ -5,405 +5,29 @@
   },
   "totals": {
     "shader_count": 663,
-    "queued_count": 344,
-    "p0": 9,
+    "queued_count": 337,
+    "p0": 0,
     "p1": 164,
-    "p2": 171
+    "p2": 173
   },
   "counts_by_category": {
-    "complex-technique": 230,
+    "complex-technique": 229,
     "top-200-audit": 200,
-    "multi-pass-feedback": 168,
+    "multi-pass-feedback": 167,
     "preview-capability-gap": 105,
-    "media-runtime-audit": 98,
-    "second-pass-reviewed": 83,
+    "media-runtime-audit": 94,
+    "second-pass-reviewed": 85,
     "interaction-audit": 58,
-    "preview-or-render-issue": 58,
     "missing-media": 56,
+    "preview-or-render-issue": 51,
     "rights-risk-review": 20
   },
   "counts_by_priority": {
-    "P0": 9,
+    "P0": 0,
     "P1": 164,
-    "P2": 171
+    "P2": 173
   },
   "queue": [
-    {
-      "id": "MdSXzG",
-      "name": "Terminator",
-      "zh_subtitle": "图像压缩和 FM 音乐合成组合 shader",
-      "author": "and",
-      "likes": 164,
-      "sequence": 526,
-      "priority": "P0",
-      "score": 49,
-      "categories": [
-        "media-runtime-audit",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_visual_and_code_sound_limited.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdSXzG",
-      "document_path": "curation/deep-generated/shaders/MdSXzG-Terminator.md",
-      "local_folder": "assets/love-top-1000/000164-MdSXzG-Terminator",
-      "render_sample": "artifacts/render-samples/MdSXzG-Terminator.png",
-      "deep_status": "reviewed_visual_and_code_sound_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "postprocessing",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ldcyW4",
-      "name": "tardigrade",
-      "zh_subtitle": "多 pass 的程序化水熊虫模型",
-      "author": "zguerrero",
-      "likes": 172,
-      "sequence": 484,
-      "priority": "P0",
-      "score": 47,
-      "categories": [
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ldcyW4",
-      "document_path": "curation/deep-generated/shaders/ldcyW4-tardigrade.md",
-      "local_folder": "assets/love-top-1000/000172-ldcyW4-tardigrade",
-      "render_sample": "artifacts/render-samples/ldcyW4-tardigrade.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "3tXXRn",
-      "name": "Tentacle Object",
-      "zh_subtitle": "基于 spherical Fibonacci 点分布的有机触须...",
-      "author": "fizzer",
-      "likes": 244,
-      "sequence": 236,
-      "priority": "P0",
-      "score": 45,
-      "categories": [
-        "media-runtime-audit",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_failed.",
-        "Uses volume input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3tXXRn",
-      "document_path": "curation/deep-generated/shaders/3tXXRn-Tentacle_Object.md",
-      "local_folder": "assets/love-top-1000/000244-3tXXRn-Tentacle_Object",
-      "render_sample": "artifacts/render-samples/3tXXRn-Tentacle_Object.png",
-      "deep_status": "reviewed_code_preview_failed",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "texture-media"
-      ],
-      "pass_types": {
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1,
-        "volume": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "WtXcWB",
-      "name": "Whack-A-Mole Pistons",
-      "zh_subtitle": "CC0 的程序化活塞阵列",
-      "author": "blackle",
-      "likes": 198,
-      "sequence": 368,
-      "priority": "P0",
-      "score": 45,
-      "categories": [
-        "media-runtime-audit",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_failed_cc0.",
-        "Uses volume input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WtXcWB",
-      "document_path": "curation/deep-generated/shaders/WtXcWB-Whack-A-Mole_Pistons.md",
-      "local_folder": "assets/love-top-1000/000198-WtXcWB-Whack-A-Mole_Pistons",
-      "render_sample": "artifacts/render-samples/WtXcWB-Whack-A-Mole_Pistons.png",
-      "deep_status": "reviewed_code_preview_failed_cc0",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1,
-        "volume": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "DlyyWR",
-      "name": "DULL SKULL - Prometheus",
-      "zh_subtitle": "以人体骨骼和骷髅为主题的 SDF 雕刻 shader",
-      "author": "Katur",
-      "likes": 180,
-      "sequence": 451,
-      "priority": "P0",
-      "score": 43,
-      "categories": [
-        "complex-technique",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/DlyyWR",
-      "document_path": "curation/deep-generated/shaders/DlyyWR-DULL_SKULL_-_Prometheus.md",
-      "local_folder": "assets/love-top-1000/000180-DlyyWR-DULL_SKULL_-_Prometheus",
-      "render_sample": "artifacts/render-samples/DlyyWR-DULL_SKULL_-_Prometheus.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "cubemap": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "lsGGDd",
-      "name": "Load Custom Textures",
-      "zh_subtitle": "自定义纹理加载示例和地球渲染 demo",
-      "author": "AntoineC",
-      "likes": 168,
-      "sequence": 504,
-      "priority": "P0",
-      "score": 43,
-      "categories": [
-        "complex-technique",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lsGGDd",
-      "document_path": "curation/deep-generated/shaders/lsGGDd-Load_Custom_Textures.md",
-      "local_folder": "assets/love-top-1000/000168-lsGGDd-Load_Custom_Textures",
-      "render_sample": "artifacts/render-samples/lsGGDd-Load_Custom_Textures.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Md2GDw",
-      "name": "mpeg artifacts",
-      "zh_subtitle": "视频故障后处理 shader",
-      "author": "kusma",
-      "likes": 165,
-      "sequence": 514,
-      "priority": "P0",
-      "score": 43,
-      "categories": [
-        "media-runtime-audit",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Uses video input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Md2GDw",
-      "document_path": "curation/deep-generated/shaders/Md2GDw-mpeg_artifacts.md",
-      "local_folder": "assets/love-top-1000/000165-Md2GDw-mpeg_artifacts",
-      "render_sample": "artifacts/render-samples/Md2GDw-mpeg_artifacts.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "postprocessing",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1,
-        "video": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "tsdXDB",
-      "name": "Extruded Video Image",
-      "zh_subtitle": "把视频亮度转成 3D 挤出像素柱的 raymarch shader",
-      "author": "Shane",
-      "likes": 159,
-      "sequence": 563,
-      "priority": "P0",
-      "score": 43,
-      "categories": [
-        "media-runtime-audit",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Uses video input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tsdXDB",
-      "document_path": "curation/deep-generated/shaders/tsdXDB-Extruded_Video_Image.md",
-      "local_folder": "assets/love-top-1000/000159-tsdXDB-Extruded_Video_Image",
-      "render_sample": "artifacts/render-samples/tsdXDB-Extruded_Video_Image.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "video": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "lssGDj",
-      "name": "Ascii Art",
-      "zh_subtitle": "经典 bitmap-to-ASCII shader",
-      "author": "movAX13h",
-      "likes": 153,
-      "sequence": 597,
-      "priority": "P0",
-      "score": 43,
-      "categories": [
-        "media-runtime-audit",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Uses video input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lssGDj",
-      "document_path": "curation/deep-generated/shaders/lssGDj-Ascii_Art.md",
-      "local_folder": "assets/love-top-1000/000153-lssGDj-Ascii_Art",
-      "render_sample": "artifacts/render-samples/lssGDj-Ascii_Art.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "video": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
     {
       "id": "3ddGzn",
       "name": "Then and Before - PC4k by Altair",
@@ -13805,6 +13429,51 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "lssGDj",
+      "name": "Ascii Art",
+      "zh_subtitle": "经典 bitmap-to-ASCII shader",
+      "author": "movAX13h",
+      "likes": 153,
+      "sequence": 597,
+      "priority": "P2",
+      "score": 27,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses video input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lssGDj",
+      "document_path": "curation/deep-generated/shaders/lssGDj-Ascii_Art.md",
+      "local_folder": "assets/love-top-1000/000153-lssGDj-Ascii_Art",
+      "render_sample": "artifacts/render-samples/lssGDj-Ascii_Art.png",
+      "deep_status": "reviewed_code_local_preview_issue",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "volumetric-clouds",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "video": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "WtSBzh",
       "name": "prism liquid",
       "zh_subtitle": "透明棱镜与液滴的 raymarch 小品",
@@ -13928,6 +13597,54 @@
         "sound": 1
       },
       "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MdSXzG",
+      "name": "Terminator",
+      "zh_subtitle": "图像压缩和 FM 音乐合成组合 shader",
+      "author": "and",
+      "likes": 164,
+      "sequence": 526,
+      "priority": "P2",
+      "score": 25,
+      "categories": [
+        "media-runtime-audit",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_visual_and_code_sound_limited.",
+        "Contains sound pass; needs audio render/listening sample.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MdSXzG",
+      "document_path": "curation/deep-generated/shaders/MdSXzG-Terminator.md",
+      "local_folder": "assets/love-top-1000/000164-MdSXzG-Terminator",
+      "render_sample": "artifacts/render-samples/MdSXzG-Terminator.png",
+      "deep_status": "reviewed_visual_and_code_sound_limited",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "postprocessing",
+        "patterns-geometry",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1,
+        "sound": 1
+      },
+      "input_types": {
+        "texture": 2
+      },
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
