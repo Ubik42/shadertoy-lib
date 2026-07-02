@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-030
-- 状态：360 / 663
+- 批次：top-liked representative batches 001-031
+- 状态：372 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -375,3 +375,15 @@
 | Alien corridor | `shaders/4slyRs-Alien_corridor.md` |
 | Super Shader GUI 98 | `shaders/Xs2cR1-Super_Shader_GUI_98.md` |
 | 2D Cloth | `shaders/4dG3R1-2D_Cloth.md` |
+| electron | `shaders/MslGRn-electron.md` |
+| Rolling hills | `shaders/Xsf3zX-Rolling_hills.md` |
+| Filtering procedurals | `shaders/MdjGR1-Filtering_procedurals.md` |
+| Pretty Hip | `shaders/XsBfRW-Pretty_Hip.md` |
+| Jupiter and Io | `shaders/XXjSRc-Jupiter_and_Io.md` |
+| Raymarched Reflections | `shaders/4dt3zn-Raymarched_Reflections.md` |
+| Wait.. what? CyberTruck! | `shaders/wdGXzK-Wait.._what_CyberTruck_.md` |
+| Whack-A-Mole Pistons | `shaders/WtXcWB-Whack-A-Mole_Pistons.md` |
+| Smooth HSV | `shaders/MsS3Wc-Smooth_HSV.md` |
+| Insect | `shaders/Mss3zM-Insect.md` |
+| [NV15] Impact | `shaders/ltj3zR-_NV15_Impact.md` |
+| Shaderdough fairy | `shaders/4lGyW1-Shaderdough_fairy.md` |

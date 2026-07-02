@@ -1,0 +1,36 @@
+# Wait.. what? CyberTruck!
+
+```yaml
+id: wdGXzK
+name: Wait.. what? CyberTruck!
+author: BigWIngs
+source_url: https://www.shadertoy.com/view/wdGXzK
+local_folder: assets/love-top-1000/000198-wdGXzK-Wait.._what_CyberTruck_
+render_sample: artifacts/render-samples/wdGXzK-Wait.._what_CyberTruck_.png
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_3
+```
+
+## 视觉判断
+
+截图是一辆粉紫色霓虹灯下的 Cybertruck，车身低多边形、轮胎和玻璃都清晰可见，地面有粗糙反射，天空有强烈激光束/灯管。整体是音乐驱动的赛博舞台展示，不是写实汽车广告。
+
+## 代码理解
+
+代码声明为 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，并带一个 SoundCloud musicstream。Common 放基础 SDF、噪声、线段距离、ACES tone mapping 等工具。Image 是主要内容：`sdCar` 用大量平面半空间和 smooth boolean 手工切出 Cybertruck 的楔形车身、玻璃、车斗百叶、灯、门缝、把手和轮拱；`sdWheel` 单独建模轮胎、胎纹和 7 辐轮毂。
+
+`GetDist` 在车身、轮子和地面之间取最近距离，并可用多层 smooth noise 给地面做位移。玻璃材质比较特殊：命中玻璃后 `RenderCab` 会再次 raymarch 车舱内部，包含座椅、中控、屏幕等简化 SDF。霓虹光束由 `beamStart/beamEnd` 两点线段构成，颜色和位置按时间/音乐节奏跳变；材质里通过 `TubeInfo` 计算表面对光束和反射光束的距离，得到霓虹高光。最后加头灯、尾灯、体积线束、ACES 和暗角。
+
+## 重写简介
+
+一个手工 SDF 建模的 Cybertruck 霓虹展示。车身由大量平面裁切和材质 ID 组成，轮胎与内饰单独建模，玻璃命中后再追踪车舱；音乐驱动的霓虹线段作为移动光源和反射源，在粉紫色地面与车身上制造赛博舞台效果。
+
+## 可复用技巧
+
+- 低多边形硬表面物体适合用半空间平面组合，尤其是 Cybertruck 这种棱角车身。
+- 对玻璃/窗口可以二次 raymarch 内部空间，比一次性把内外全部合并更容易调。
+- 移动霓虹线段可同时作为可见光束、表面高光和反射源。
+
+## 局限
+
+- 许可证是 CC BY-NC-SA 3.0，不能当作自由商用素材。
+- 手工半空间参数很多，形体复用成本高，但作为复杂 SDF 建模案例很有价值。
