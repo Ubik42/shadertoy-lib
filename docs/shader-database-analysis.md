@@ -81,9 +81,24 @@ Pass 类型：
 
 本地预览可渲染性：
 
-- medium: 302
-- easy: 271
-- limited: 90
+- medium: 411
+- easy: 252
+
+预览能力矩阵：
+
+- complete: 555
+- missing-media: 57
+- visual-only: 51
+- unsupported-audio: 0
+- unsupported-video: 0
+- unsupported-volume: 0
+
+## 知识库覆盖
+
+- 知识索引记录：663
+- 有本地源码目录：663
+- 有渲染截图引用：612
+- 结构化草稿待人工复核：51
 
 ## 代表样本
 
@@ -92,7 +107,7 @@ Pass 类型：
 | Seascape | Ms2SD1 | procedural-noise, water-fluid | 1 pass / 0 input | easy |
 | Raymarching - Primitives | Xds3zN | procedural-noise, raymarching-sdf | 1 pass / 0 input | easy |
 | Rainforest | 4ttSWf | cloud-atmosphere, multi-pass-buffer, procedural-noise, raymarching-sdf, terrain-nature, tutorial-educational, water-fluid | 2 pass / 2 input | medium |
-|  expansive reaction-diffusion | 4dcGW2 | geometry-pattern, media-texture, multi-pass-buffer, postprocess-filter | 5 pass / 10 input | medium |
+| Clouds | XslGRr | cloud-atmosphere, game-interactive, media-texture, procedural-noise, raymarching-sdf | 1 pass / 3 input | medium |
 | Star Nest | XlfGRj | cloud-atmosphere, fractal, game-interactive, space-astronomy | 1 pass / 0 input | easy |
 | Protean clouds | 3l23Rh | cloud-atmosphere, game-interactive, procedural-noise | 1 pass / 0 input | easy |
 

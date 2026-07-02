@@ -58,9 +58,25 @@ interface ShaderRecord {
   url: string;
 }
 
+interface PreviewCapabilityFile {
+  counts: Record<string, number>;
+}
+
+interface KnowledgeManifest {
+  stats?: {
+    shader_count?: number;
+    render_available?: number;
+    source_available?: number;
+    status_counts?: Record<string, number>;
+    preview_capability_counts?: Record<string, number>;
+  };
+}
+
 const dataDir = resolve(process.cwd(), process.argv[2] ?? 'assets/love-top-1000');
 const reportsDir = resolve(process.cwd(), 'reports');
 const docsDir = resolve(process.cwd(), 'docs');
+const previewCapabilitiesFile = resolve(process.cwd(), 'curation/knowledge/generated/preview-capabilities.json');
+const knowledgeManifestFile = resolve(process.cwd(), 'curation/knowledge/generated/manifest.json');
 
 const categoryRules: Array<{ name: string; terms: RegExp[] }> = [
   { name: 'water-fluid', terms: [/water/i, /sea/i, /ocean/i, /wave/i, /fluid/i, /liquid/i, /river/i, /lake/i, /rain/i] },
@@ -80,7 +96,7 @@ const categoryRules: Array<{ name: string; terms: RegExp[] }> = [
   { name: 'tutorial-educational', terms: [/tutorial/i, /howto/i, /how to/i, /introduction/i, /basic/i, /example/i, /sample/i, /explained/i] },
 ];
 
-const unsupportedForPreview = new Set(['video', 'music', 'musicstream', 'mic', 'webcam', 'sound', 'volume']);
+const browserPermissionInputs = new Set(['mic', 'webcam']);
 
 function countBy<T extends string>(items: T[]): Record<string, number> {
   const out: Record<string, number> = {};
@@ -122,13 +138,18 @@ function deriveCategories(meta: MetaFile, passTypes: Record<string, number>, inp
 
 function deriveRenderability(passTypes: Record<string, number>, inputTypes: Record<string, number>): ShaderRecord['renderability'] {
   if (!passTypes.image) return 'limited';
-  if (Object.keys(inputTypes).some((type) => unsupportedForPreview.has(type))) return 'limited';
-  if ((passTypes.buffer ?? 0) > 0 || (inputTypes.texture ?? 0) > 0 || (inputTypes.cubemap ?? 0) > 0) return 'medium';
+  if (Object.keys(inputTypes).some((type) => browserPermissionInputs.has(type))) return 'limited';
+  if ((passTypes.buffer ?? 0) > 0 || Object.keys(inputTypes).length > 0 || (passTypes.sound ?? 0) > 0) return 'medium';
   return 'easy';
 }
 
 async function readJson<T>(file: string): Promise<T> {
   return JSON.parse(await readFile(file, 'utf8')) as T;
+}
+
+async function readJsonOptional<T>(file: string): Promise<T | undefined> {
+  if (!existsSync(file)) return undefined;
+  return readJson<T>(file);
 }
 
 async function main(): Promise<void> {
@@ -182,6 +203,8 @@ async function main(): Promise<void> {
   const allPassTypes = records.flatMap((record) => Object.entries(record.passTypes).flatMap(([type, count]) => Array(count).fill(type)));
   const allInputTypes = records.flatMap((record) => Object.entries(record.inputTypes).flatMap(([type, count]) => Array(count).fill(type)));
   const descriptions = records.filter((record) => record.description.length > 0);
+  const previewCapabilities = await readJsonOptional<PreviewCapabilityFile>(previewCapabilitiesFile);
+  const knowledgeManifest = await readJsonOptional<KnowledgeManifest>(knowledgeManifestFile);
 
   const summary = {
     generatedAt: new Date().toISOString(),
@@ -197,13 +220,21 @@ async function main(): Promise<void> {
     passTypes: topEntries(countBy(allPassTypes), 20),
     inputTypes: topEntries(countBy(allInputTypes), 20),
     renderability: topEntries(countBy(records.map((record) => record.renderability)), 10),
+    previewCapabilities: topEntries(previewCapabilities?.counts ?? {}, 10),
+    knowledgeCoverage: {
+      indexed: knowledgeManifest?.stats?.shader_count ?? 0,
+      renderAvailable: knowledgeManifest?.stats?.render_available ?? 0,
+      sourceAvailable: knowledgeManifest?.stats?.source_available ?? 0,
+      structuredDrafts: knowledgeManifest?.stats?.status_counts?.structured_draft_from_generated_card ?? 0,
+      previewCapabilityCounts: knowledgeManifest?.stats?.preview_capability_counts ?? previewCapabilities?.counts ?? {},
+    },
     topAuthors: topEntries(countBy(records.map((record) => record.author || 'unknown')), 20),
     representativeSamples: pickRepresentativeSamples(records),
   };
 
   await mkdir(reportsDir, { recursive: true });
   await mkdir(docsDir, { recursive: true });
-  await writeFile(join(reportsDir, 'shader-corpus-summary.json'), JSON.stringify(summary, null, 2), 'utf8');
+  await writeFile(join(reportsDir, 'shader-corpus-summary.json'), `${JSON.stringify(summary, null, 2)}\n`, 'utf8');
   await writeFile(
     join(reportsDir, 'shader-records.jsonl'),
     records.map((record) => JSON.stringify(record)).join('\n') + '\n',
@@ -274,6 +305,17 @@ function renderMarkdown(summary: ReturnType<typeof makeSummaryShape>, records: S
     '',
     ...summary.renderability.map((item) => `- ${item.key}: ${item.count}`),
     '',
+    '预览能力矩阵：',
+    '',
+    ...summary.previewCapabilities.map((item) => `- ${item.key}: ${item.count}`),
+    '',
+    '## 知识库覆盖',
+    '',
+    `- 知识索引记录：${summary.knowledgeCoverage.indexed}`,
+    `- 有本地源码目录：${summary.knowledgeCoverage.sourceAvailable}`,
+    `- 有渲染截图引用：${summary.knowledgeCoverage.renderAvailable}`,
+    `- 结构化草稿待人工复核：${summary.knowledgeCoverage.structuredDrafts}`,
+    '',
     '## 代表样本',
     '',
     '| 名称 | ID | 分类 | 结构 | 本地预览 |',
@@ -308,6 +350,14 @@ function makeSummaryShape() {
     passTypes: [] as Array<{ key: string; count: number }>,
     inputTypes: [] as Array<{ key: string; count: number }>,
     renderability: [] as Array<{ key: string; count: number }>,
+    previewCapabilities: [] as Array<{ key: string; count: number }>,
+    knowledgeCoverage: {
+      indexed: 0,
+      renderAvailable: 0,
+      sourceAvailable: 0,
+      structuredDrafts: 0,
+      previewCapabilityCounts: {} as Record<string, number>,
+    },
     topAuthors: [] as Array<{ key: string; count: number }>,
     representativeSamples: [] as ShaderRecord[],
   };

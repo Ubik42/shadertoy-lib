@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-01T15:48:55.752Z",
+  "generatedAt": "2026-07-02T10:17:59.067Z",
   "dataDir": "D:\\cs\\ubik_playground\\shadertoy-lib\\assets\\love-top-1000",
   "total": 663,
   "descriptionCoverage": {
@@ -262,17 +262,53 @@
   "renderability": [
     {
       "key": "medium",
-      "count": 302
+      "count": 411
     },
     {
       "key": "easy",
-      "count": 271
-    },
-    {
-      "key": "limited",
-      "count": 90
+      "count": 252
     }
   ],
+  "previewCapabilities": [
+    {
+      "key": "complete",
+      "count": 555
+    },
+    {
+      "key": "missing-media",
+      "count": 57
+    },
+    {
+      "key": "visual-only",
+      "count": 51
+    },
+    {
+      "key": "unsupported-audio",
+      "count": 0
+    },
+    {
+      "key": "unsupported-video",
+      "count": 0
+    },
+    {
+      "key": "unsupported-volume",
+      "count": 0
+    }
+  ],
+  "knowledgeCoverage": {
+    "indexed": 663,
+    "renderAvailable": 612,
+    "sourceAvailable": 663,
+    "structuredDrafts": 51,
+    "previewCapabilityCounts": {
+      "complete": 555,
+      "visual-only": 51,
+      "missing-media": 57,
+      "unsupported-audio": 0,
+      "unsupported-video": 0,
+      "unsupported-volume": 0
+    }
+  },
   "topAuthors": [
     {
       "key": "iq",
@@ -458,38 +494,42 @@
       "url": "https://www.shadertoy.com/view/4ttSWf"
     },
     {
-      "id": "4dcGW2",
-      "folder": "000954-4dcGW2-_expansive_reaction-diffusion",
-      "name": " expansive reaction-diffusion",
-      "author": "Flexi",
-      "likes": 954,
-      "views": 79053,
+      "id": "XslGRr",
+      "folder": "001613-XslGRr-Clouds",
+      "name": "Clouds",
+      "author": "iq",
+      "likes": 1613,
+      "views": 391310,
       "tags": [
-        "gaussianblur",
-        "reactiondiffusion"
+        "procedural",
+        "3d",
+        "raymarching",
+        "volumetric",
+        "lod",
+        "vr"
       ],
       "categories": [
-        "geometry-pattern",
+        "cloud-atmosphere",
+        "game-interactive",
         "media-texture",
-        "multi-pass-buffer",
-        "postprocess-filter"
+        "procedural-noise",
+        "raymarching-sdf"
       ],
-      "description": "featuring a two-pass 9x9 Gaussian Blur pipeline for the diffusion, gradient lookup for morphological expansion, and a simple differential \"Turing Pattern\" reaction. Lookout, there are 3 more diffused channels",
+      "description": "Raymarching some fbm (you can move the mouse around). This is my first shader in the \"one shader a week for a year\" challenge that I have committed to. Some related info: [url]https://iquilezles.org/articles/derivative[/url]",
       "passTypes": {
-        "image": 1,
-        "buffer": 4
+        "image": 1
       },
       "inputTypes": {
         "texture": 2,
-        "buffer": 8
+        "volume": 1
       },
-      "passCount": 5,
-      "inputCount": 10,
+      "passCount": 1,
+      "inputCount": 3,
       "hasThumbnail": true,
       "hasMirroredMedia": true,
       "renderability": "medium",
-      "promptText": "expansive reaction-diffusion | featuring a two-pass 9x9 Gaussian Blur pipeline for the diffusion, gradient lookup for morphological expansion, and a simple differential \"Turing Pattern\" reaction. Lookout, there are 3 more diffused channels | gaussianblur, reactiondiffusion | geometry-pattern, media-texture, multi-pass-buffer, postprocess-filter | passes:image,buffer | inputs:texture,buffer",
-      "url": "https://www.shadertoy.com/view/4dcGW2"
+      "promptText": "Clouds | Raymarching some fbm (you can move the mouse around). This is my first shader in the \"one shader a week for a year\" challenge that I have committed to. Some related info: [url]https://iquilezles.org/articles/derivative[/url] | procedural, 3d, raymarching, volumetric, lod, vr | cloud-atmosphere, game-interactive, media-texture, procedural-noise, raymarching-sdf | passes:image | inputs:texture,volume",
+      "url": "https://www.shadertoy.com/view/XslGRr"
     },
     {
       "id": "XlfGRj",

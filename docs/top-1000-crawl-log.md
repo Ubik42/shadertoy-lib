@@ -93,11 +93,13 @@ assets/love-top-1000
 - 当前 catalog：663
 - 新增写入：0
 - Git 工作区：无半截抓取产物
+- 后续自动 continuation 再次短跑到 670，仍停在同一 Cloudflare 等待页；已停止测试进程，断点未变化。
 
 处理：
 
 - 结束等待中的 `ingest:scrape` 进程，保留断点。
 - 先推进本地分析链路，把剩余 51 条缺失深读转成 `structured_draft_from_generated_card` 草稿，并刷新知识库到 663 条。
+- 同步刷新 `corpus:analyze` 报告，使其使用当前媒体运行时和预览能力矩阵口径。
 - 下一次需要先在项目专用 Chrome 里完成 Shadertoy/Cloudflare 登录验证，再继续跑抓取脚本。
 
 ### 断点状态可能落后于 catalog
