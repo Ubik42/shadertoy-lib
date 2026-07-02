@@ -3,7 +3,7 @@
 Reference repos checked locally:
 
 - `mvilledieu/shadertoy-react` at `d92d3e3`
-- `reindernijhoff/shadertoy-package` at `53c4596`
+- `reindernijhoff/shadertoy-package` at `53c4596`, archived at `D:\_reference\github\reindernijhoff\shadertoy-package` and linked from `source/shadertoy-package`
 
 ## What We Save
 
@@ -59,7 +59,7 @@ Limitations for mimicking Shadertoy:
 
 ## Recommendation
 
-Use `@reindernijhoff/shadertoy` as the main renderer for a Shadertoy-like frontend. Keep `shadertoy-react` as an optional lightweight renderer for single-pass preview cards or simple decorative previews.
+Use the local `@reindernijhoff/shadertoy` package from `source/shadertoy-package` as the main renderer for a Shadertoy-like frontend. Keep `shadertoy-react` as an optional lightweight renderer for single-pass preview cards or simple decorative previews.
 
 The crawler's `shader.json` plus `index.json` is enough to build a local gallery:
 

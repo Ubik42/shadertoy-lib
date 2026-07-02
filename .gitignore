@@ -4,6 +4,10 @@ dist/
 .env.local
 .chrome-profile/
 assets/love-top-1000/
+source/*
+!source/README.md
+data/*
+!data/README.md
 
 npm-debug.log*
 pnpm-debug.log*

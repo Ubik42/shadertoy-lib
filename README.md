@@ -1,22 +1,38 @@
 
 
 # ShaderToy 爬虫
+
+## 本机标准化路径
+
+- 项目根目录：`D:\cs\ubik_playground\shadertoy-crawler`
+- 上游渲染器源码：`D:\_reference\github\reindernijhoff\shadertoy-package`
+- 项目内引用：`source\shadertoy-package` 是指向上游渲染器源码的 junction
+- 当前前端渲染依赖：`@reindernijhoff/shadertoy` 通过 `file:source/shadertoy-package` 使用本机构建产物
+
 ## 使用
 准备好 node 环境 20 + 
 
 ### 1.安装依赖
-```shell
+```powershell
+npm run renderer:build
 npm install
 ```
+
+如果需要同步上游渲染器源码并重新安装本项目依赖：
+
+```powershell
+npm run renderer:update
+```
+
 ### 2.CDP模式 手动启动浏览器
 ```powershell
 & "C:\Program Files\Google\Chrome\Application\chrome.exe" `      
-  --remote-debugging-port=9222 `
-  --user-data-dir="D:\xxxxx\shader-crawler-src\.chrome-profile"
+  --remote-debugging-port=9222 `      
+  --user-data-dir="D:\cs\ubik_playground\shadertoy-crawler\.chrome-profile"
 ```
 
 - **第一个路径修改成你自己系统中chrome浏览器真实路径（新版本chrome）**
-- **第二个路径修改成你的项目绝对路径**
+- **第二个路径是当前项目的本地 Chrome profile 路径**
 
 也可以用项目脚本启动：
 
@@ -123,7 +139,7 @@ Shader 理解型整理流程见 `docs/shader-curation-workflow.md`，已整理�
 
 ## 前端渲染建议
 
-优先使用 [`@reindernijhoff/shadertoy`](https://github.com/reindernijhoff/shadertoy-package) 渲染本爬虫输出的 `shader.json`。它直接读取 `renderpass`，支持 common/buffer/texture/cubemap，并提供 React 组件。
+优先使用 [`@reindernijhoff/shadertoy`](https://github.com/reindernijhoff/shadertoy-package) 渲染本爬虫输出的 `shader.json`。本机已将源码归档到 `D:\_reference\github\reindernijhoff\shadertoy-package`，项目通过 `source\shadertoy-package` 引用它。它直接读取 `renderpass`，支持 common/buffer/texture/cubemap，并提供 React 组件。
 
 [`shadertoy-react`](https://github.com/mvilledieu/shadertoy-react) 更适合单 pass shader，不能直接消费完整 Shadertoy JSON。可以作为简单预览卡使用，但要模仿 Shadertoy 网页端效果，推荐用 `@reindernijhoff/shadertoy` 做核心渲染器。
 
