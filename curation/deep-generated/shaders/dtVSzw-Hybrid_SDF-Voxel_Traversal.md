@@ -41,3 +41,11 @@ Image + Common 两个 pass。`map` 用体积噪声 `iChannel1` 生成基础距�
 - 技术重点在 traversal，视觉数据暂时不能作为可靠截图样本。
 - 依赖 volume 通道和多张贴图，迁移时要先保证资源类型、采样器和 WebGL 版本一致。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 `reviewed_code_preview_failed`、volume runtime 和 Top 200 traversal 技术价值；截图失败但源码算法很明确。
+- Pass / 状态结构：Common 定义 `VOXEL_SIZE`、camera matrix、`smax` 等基础工具；Image pass 直接完成 `map`、`trace`、triplanar material、biome、水面、反射和雾。`map` 从 `iChannel1` 的 volume 噪声采样三层 fbm，叠加高度限制和沿相机路径挖出的隧道。`trace` 远离表面时按 SDF 距离推进，进入 `VOXEL_SIZE * sqrt(3)` 包围半径后切换到 voxel DDA，并用跨面方向作为体素法线。
+- 资源判断：没有模型资源；`volume` 是程序噪声体数据，ch0/ch2/ch3 是 2D 贴图用于 biome/triplanar 材质。它的核心学习价值在遍历算法，不在外部资产。
+- 当前预览问题：本地 renderer 把 volume sampler 映射成不兼容类型时，`texture(iChannel1, q)` 会编译失败；需要 WebGL2/3D texture 资源路径正确后才能产出样本。
+- 后续排查动作：先补 renderer 的 volume sampler 支持，再导出三张调试图：纯 SDF trace、voxel 模式命中格、最终材质；知识库里拆“混合 SDF-DDA 切换条件”和“体素法线来自跨面方向”两个公式卡片。

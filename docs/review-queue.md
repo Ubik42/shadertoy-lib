@@ -6,16 +6,16 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 - Shader records: 663
 - Queued records: 361
-- P0: 91
-- P1: 134
+- P0: 88
+- P1: 137
 - P2: 136
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
-| P0 | 91 |
-| P1 | 134 |
+| P0 | 88 |
+| P1 | 137 |
 | P2 | 136 |
 
 ## Category Counts
@@ -31,15 +31,12 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | interaction-audit | 58 |
 | missing-media | 57 |
 | rights-risk-review | 26 |
-| second-pass-reviewed | 19 |
+| second-pass-reviewed | 22 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Categories | Reasons |
 |---|---:|---|---|---|---|
-| P0 | 90 | [Quake / Introduction<br>在 Shadertoy 中重建 Quake 起始区的完整 We...](../curation/deep-generated/shaders/lsKfWd-Quake_Introduction.md) | lsKfWd | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 144).<br>Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation. |
-| P0 | 89 | [Hybrid SDF-Voxel Traversal<br>混合 SDF 与体素 DDA 的遍历实验](../curation/deep-generated/shaders/dtVSzw-Hybrid_SDF-Voxel_Traversal.md) | dtVSzw | complex-technique, media-runtime-audit, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 157).<br>Deep status needs follow-up: reviewed_code_preview_failed.<br>Path tracing / ray tracing topic needs second-pass explanation. |
-| P0 | 87 | [STELLAR CLOUDS<br>多 buffer 体积星云渲染器](../curation/deep-generated/shaders/DtdSz7-STELLAR_CLOUDS.md) | DtdSz7 | complex-technique, multi-pass-feedback, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 130).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Simulation / fluid topic needs second-pass explanation. |
 | P0 | 86 | [Star Nursery<br>基于 IQ Clouds 的星云育星区 shader](../curation/deep-generated/shaders/XsfGzH-Star_Nursery.md) | XsfGzH | complex-technique, media-runtime-audit, missing-media, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Path tracing / ray tracing topic needs second-pass explanation. |
 | P0 | 85 | [Selfie Girl<br>复杂的程序化角色 SDF shader](../curation/deep-generated/shaders/WsSBzh-Selfie_Girl.md) | WsSBzh | complex-technique, media-runtime-audit, multi-pass-feedback, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 29).<br>Deep status needs follow-up: reviewed_code_render_failed.<br>Multi-pass feedback or two-plus buffer passes. |
 | P0 | 83 | [[4k] Fantasy Escape<br>Pico-8 风格 4k intro 时间轴 shader](../curation/deep-generated/shaders/7lcczj-_4k_Fantasy_Escape.md) | 7lcczj | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_visual_and_code_musicstream_limited.<br>Preview capability is missing-media.<br>1 missing media input(s). |
@@ -117,5 +114,8 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P0 | 55 | [STARRY NIGHT<br>月光星空体积云 shader](../curation/deep-generated/shaders/3dlfWs-STARRY_NIGHT.md) | 3dlfWs | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P0 | 55 | [LIGHTNING<br>雷暴体积云 shader](../curation/deep-generated/shaders/WscyWB-LIGHTNING.md) | WscyWB | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P0 | 55 | [Production Sky Rendering<br>Hillaire 2020 风格生产天空 LUT shader](../curation/deep-generated/shaders/slSXRW-Production_Sky_Rendering.md) | slSXRW | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue_production_sky.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P0 | 53 | [Tentacle Object<br>基于 spherical Fibonacci 点分布的有机触须...](../curation/deep-generated/shaders/3tXXRn-Tentacle_Object.md) | 3tXXRn | complex-technique, media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_failed.<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Uses volume input. |
+| P0 | 53 | [Lightsaber Duel<br>程序动画光剑对决 shader](../curation/deep-generated/shaders/lsVXRh-Lightsaber_Duel.md) | lsVXRh | complex-technique, media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_failed.<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Uses volume input. |
+| P0 | 53 | [Whack-A-Mole Pistons<br>CC0 的程序化活塞阵列](../curation/deep-generated/shaders/WtXcWB-Whack-A-Mole_Pistons.md) | WtXcWB | complex-technique, media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_failed_cc0.<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Uses volume input. |
 | ... | ... | ... | ... | ... | 281 more in JSON report |
 

@@ -37,3 +37,11 @@ Buffer B 负责地图和 lightmap 渲染：用 brush plane 数据重建世界几
 - 代码规模非常大，单篇报告只能概括架构，后续应拆出“brush ray tracing”“lightmap baking”“程序纹理/字体”“Quake 物理”独立文档。
 - 自动截图仍只是启动区静态帧，不能覆盖菜单、战斗、不同 skill hall 和调试视图。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：Top 200 复杂技术样本；虽然 `deep_status=reviewed_visual_and_code` 已有有效截图，但它同时包含 keyboard、五个 pass、lightmap/atlas 历史状态和大型程序资源生成，需要作为旗舰案例二次标注。
+- Pass / 状态结构：Common 定义 atlas、GBuffer、lightmap sample、投影和编码工具；Buffer A 负责程序纹理/atlas mipmap、collision brush、`slide_move`、玩家状态、选项和性能统计；Buffer B 用轴对齐/非轴 brush 数据做 ray tracing 并输出 GBuffer/lightmap；Buffer C 累积 lightmap 和生成 UI texture/font；Buffer D 做 UV/texture mapping、粒子、传送门、动态效果和 GBuffer debug；Image 合成 console、HUD、motion blur、CRT 和最终 present。
+- 资源判断：没有模型资源，也没有传统 Quake 贴图包；地图 brush、材质 atlas、UI 和字体大多编码/生成在 shader 中。唯一外部纹理是蓝噪声类 2D 辅助纹理，不是模型或美术贴图资产。
+- 当前预览问题：截图已能显示启动区，但只是 introduction 起始阶段；战斗、菜单、不同 skill、传送门和 lightmap 收敛质量需要多帧/交互录制。
+- 后续排查动作：拆成“Quake brush ray tracing”“程序 atlas/mipmap”“shader lightmap baking”“Quake 式碰撞和 `slide_move`”四个专题，并为 Web 查看器增加 Buffer B/C/D 调试视图入口。

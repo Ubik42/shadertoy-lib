@@ -6,8 +6,8 @@
   "totals": {
     "shader_count": 663,
     "queued_count": 361,
-    "p0": 91,
-    "p1": 134,
+    "p0": 88,
+    "p1": 137,
     "p2": 136
   },
   "counts_by_category": {
@@ -20,179 +20,14 @@
     "interaction-audit": 58,
     "missing-media": 57,
     "rights-risk-review": 26,
-    "second-pass-reviewed": 19
+    "second-pass-reviewed": 22
   },
   "counts_by_priority": {
-    "P0": 91,
-    "P1": 134,
+    "P0": 88,
+    "P1": 137,
     "P2": 136
   },
   "queue": [
-    {
-      "id": "lsKfWd",
-      "name": "Quake / Introduction",
-      "zh_subtitle": "在 Shadertoy 中重建 Quake 起始区的完整 We...",
-      "author": "adx",
-      "likes": 314,
-      "sequence": 144,
-      "priority": "P0",
-      "score": 90,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 144).",
-        "Preview capability is visual-only.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lsKfWd",
-      "document_path": "curation/deep-generated/shaders/lsKfWd-Quake_Introduction.md",
-      "local_folder": "assets/love-top-1000/000314-lsKfWd-Quake_Introduction",
-      "render_sample": "artifacts/render-samples/lsKfWd-Quake_Introduction.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 12,
-        "keyboard": 1,
-        "texture": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "dtVSzw",
-      "name": "Hybrid SDF-Voxel Traversal",
-      "zh_subtitle": "混合 SDF 与体素 DDA 的遍历实验",
-      "author": "gelami",
-      "likes": 297,
-      "sequence": 157,
-      "priority": "P0",
-      "score": 89,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "preview-or-render-issue",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 157).",
-        "Deep status needs follow-up: reviewed_code_preview_failed.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses volume input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/dtVSzw",
-      "document_path": "curation/deep-generated/shaders/dtVSzw-Hybrid_SDF-Voxel_Traversal.md",
-      "local_folder": "assets/love-top-1000/000297-dtVSzw-Hybrid_SDF-Voxel_Traversal",
-      "render_sample": "artifacts/render-samples/dtVSzw-Hybrid_SDF-Voxel_Traversal.png",
-      "deep_status": "reviewed_code_preview_failed",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "texture": 3,
-        "volume": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "DtdSz7",
-      "name": "STELLAR CLOUDS",
-      "zh_subtitle": "多 buffer 体积星云渲染器",
-      "author": "alro",
-      "likes": 336,
-      "sequence": 130,
-      "priority": "P0",
-      "score": 87,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 130).",
-        "Deep status needs follow-up: reviewed_code_render_limited.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/DtdSz7",
-      "document_path": "curation/deep-generated/shaders/DtdSz7-STELLAR_CLOUDS.md",
-      "local_folder": "assets/love-top-1000/000336-DtdSz7-STELLAR_CLOUDS",
-      "render_sample": "artifacts/render-samples/DtdSz7-STELLAR_CLOUDS.png",
-      "deep_status": "reviewed_code_render_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
     {
       "id": "XsfGzH",
       "name": "Star Nursery",
@@ -5912,6 +5747,179 @@
       "rights_flags": [
         "reviewed_visual_and_code"
       ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "lsKfWd",
+      "name": "Quake / Introduction",
+      "zh_subtitle": "在 Shadertoy 中重建 Quake 起始区的完整 We...",
+      "author": "adx",
+      "likes": 314,
+      "sequence": 144,
+      "priority": "P1",
+      "score": 66,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 144).",
+        "Preview capability is visual-only.",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lsKfWd",
+      "document_path": "curation/deep-generated/shaders/lsKfWd-Quake_Introduction.md",
+      "local_folder": "assets/love-top-1000/000314-lsKfWd-Quake_Introduction",
+      "render_sample": "artifacts/render-samples/lsKfWd-Quake_Introduction.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 12,
+        "keyboard": 1,
+        "texture": 3
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "dtVSzw",
+      "name": "Hybrid SDF-Voxel Traversal",
+      "zh_subtitle": "混合 SDF 与体素 DDA 的遍历实验",
+      "author": "gelami",
+      "likes": 297,
+      "sequence": 157,
+      "priority": "P1",
+      "score": 65,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "preview-or-render-issue",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 157).",
+        "Deep status needs follow-up: reviewed_code_preview_failed.",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses volume input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/dtVSzw",
+      "document_path": "curation/deep-generated/shaders/dtVSzw-Hybrid_SDF-Voxel_Traversal.md",
+      "local_folder": "assets/love-top-1000/000297-dtVSzw-Hybrid_SDF-Voxel_Traversal",
+      "render_sample": "artifacts/render-samples/dtVSzw-Hybrid_SDF-Voxel_Traversal.png",
+      "deep_status": "reviewed_code_preview_failed",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "path-tracing",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "texture": 3,
+        "volume": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "DtdSz7",
+      "name": "STELLAR CLOUDS",
+      "zh_subtitle": "多 buffer 体积星云渲染器",
+      "author": "alro",
+      "likes": 336,
+      "sequence": 130,
+      "priority": "P1",
+      "score": 63,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 130).",
+        "Deep status needs follow-up: reviewed_code_render_limited.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/DtdSz7",
+      "document_path": "curation/deep-generated/shaders/DtdSz7-STELLAR_CLOUDS.md",
+      "local_folder": "assets/love-top-1000/000336-DtdSz7-STELLAR_CLOUDS",
+      "render_sample": "artifacts/render-samples/DtdSz7-STELLAR_CLOUDS.png",
+      "deep_status": "reviewed_code_render_limited",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
       "second_pass_reviewed": true
     },
     {

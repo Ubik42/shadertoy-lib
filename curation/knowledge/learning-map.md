@@ -120,7 +120,7 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 |---|---:|---|
 | Shader 基础与坐标系统 | 344 | [open](topics/shader-fundamentals.md) |
 | Raymarching / SDF | 468 | [open](topics/raymarching-sdf.md) |
-| Procedural Noise / fBM | 316 | [open](topics/procedural-noise.md) |
+| Procedural Noise / fBM | 317 | [open](topics/procedural-noise.md) |
 | Fractal / Folding | 113 | [open](topics/fractal-folding.md) |
 | Volumetric / Clouds / Atmosphere | 346 | [open](topics/volumetric-clouds.md) |
 | Water / Terrain / Nature | 266 | [open](topics/water-terrain-nature.md) |
@@ -135,4 +135,4 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Interaction / Game / UI | 219 | [open](topics/interaction-game-ui.md) |
 | Texture / Media Sampling | 458 | [open](topics/texture-media.md) |
 | Optimization / Code Golf | 80 | [open](topics/optimization-code-golf.md) |
-| Visual Composition / Style | 406 | [open](topics/visual-composition.md) |
+| Visual Composition / Style | 407 | [open](topics/visual-composition.md) |

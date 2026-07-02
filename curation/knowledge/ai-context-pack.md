@@ -33,7 +33,7 @@ npm run knowledge:query -- --id=XtyGWD --json
 
 - `shader-fundamentals` (344): Shader 基础与坐标系统
 - `raymarching-sdf` (468): Raymarching / SDF
-- `procedural-noise` (316): Procedural Noise / fBM
+- `procedural-noise` (317): Procedural Noise / fBM
 - `fractal-folding` (113): Fractal / Folding
 - `volumetric-clouds` (346): Volumetric / Clouds / Atmosphere
 - `water-terrain-nature` (266): Water / Terrain / Nature
@@ -48,6 +48,6 @@ npm run knowledge:query -- --id=XtyGWD --json
 - `interaction-game-ui` (219): Interaction / Game / UI
 - `texture-media` (458): Texture / Media Sampling
 - `optimization-code-golf` (80): Optimization / Code Golf
-- `visual-composition` (406): Visual Composition / Style
+- `visual-composition` (407): Visual Composition / Style
 
 Indexed shader count: 663

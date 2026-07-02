@@ -110,7 +110,7 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 316
+        "count": 317
       },
       {
         "id": "fractal-folding",
@@ -185,7 +185,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 406
+        "count": 407
       }
     ],
     "pass_types": [
