@@ -1,174 +1,174 @@
 {
-  "generatedAt": "2026-07-02T03:54:40.665Z",
+  "generatedAt": "2026-07-02T04:00:49.451Z",
   "dataDir": "D:\\cs\\ubik_playground\\shadertoy-crawler\\assets\\love-top-1000",
   "samples": [
     {
-      "id": "7lcyz8",
-      "folder": "000157-7lcyz8-KITTIES_",
-      "name": "KITTIES!!",
+      "id": "fldSRB",
+      "folder": "000154-fldSRB-Malmousque",
+      "name": "Malmousque",
       "reason": "requested",
-      "file": "7lcyz8-KITTIES_.png",
+      "file": "fldSRB-Malmousque.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 116058,
-      "url": "http://127.0.0.1:5187/preview/?id=7lcyz8"
+      "screenshotBytes": 710710,
+      "url": "http://127.0.0.1:5187/preview/?id=fldSRB"
     },
     {
-      "id": "mds3R4",
-      "folder": "000157-mds3R4-Fractal_Texturing",
-      "name": "Fractal Texturing",
+      "id": "3s3GDn",
+      "folder": "000154-3s3GDn-GLOW_TUTORIAL",
+      "name": "GLOW TUTORIAL",
       "reason": "requested",
-      "file": "mds3R4-Fractal_Texturing.png",
+      "file": "3s3GDn-GLOW_TUTORIAL.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 515511,
-      "url": "http://127.0.0.1:5187/preview/?id=mds3R4"
+      "screenshotBytes": 105132,
+      "url": "http://127.0.0.1:5187/preview/?id=3s3GDn"
     },
     {
-      "id": "ctd3Rl",
-      "folder": "000156-ctd3Rl-AI_not_included",
-      "name": "AI not included",
+      "id": "lsBfRc",
+      "folder": "000154-lsBfRc-Buffer_pass_bloom",
+      "name": "Buffer pass bloom",
       "reason": "requested",
-      "file": "ctd3Rl-AI_not_included.png",
+      "file": "lsBfRc-Buffer_pass_bloom.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 342663,
-      "url": "http://127.0.0.1:5187/preview/?id=ctd3Rl"
+      "screenshotBytes": 161738,
+      "url": "http://127.0.0.1:5187/preview/?id=lsBfRc"
     },
     {
-      "id": "ldXGW4",
-      "folder": "000156-ldXGW4-Distorted_TV",
-      "name": "Distorted TV",
+      "id": "4ljSRR",
+      "folder": "000154-4ljSRR-Gabor_2",
+      "name": "Gabor^2",
       "reason": "requested",
-      "file": "ldXGW4-Distorted_TV.png",
+      "file": "4ljSRR-Gabor_2.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 90094,
-      "url": "http://127.0.0.1:5187/preview/?id=ldXGW4"
+      "screenshotBytes": 441331,
+      "url": "http://127.0.0.1:5187/preview/?id=4ljSRR"
     },
     {
-      "id": "ltScRG",
-      "folder": "000156-ltScRG-Single-pass_gaussian_blur_-_fast",
-      "name": "Single-pass gaussian blur - fast",
+      "id": "XlBGz3",
+      "folder": "000153-XlBGz3-SHTOY128",
+      "name": "SHTOY128",
       "reason": "requested",
-      "file": "ltScRG-Single-pass_gaussian_blur_-_fast.png",
+      "file": "XlBGz3-SHTOY128.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 245859,
-      "url": "http://127.0.0.1:5187/preview/?id=ltScRG"
+      "screenshotBytes": 358174,
+      "url": "http://127.0.0.1:5187/preview/?id=XlBGz3"
     },
     {
-      "id": "XldSDs",
-      "folder": "000156-XldSDs-Mobius_Object",
-      "name": "Mobius Object",
+      "id": "4l2XWh",
+      "folder": "000153-4l2XWh-Cross-Galactic_Ocean",
+      "name": "Cross-Galactic Ocean",
       "reason": "requested",
-      "file": "XldSDs-Mobius_Object.png",
+      "file": "4l2XWh-Cross-Galactic_Ocean.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 555224,
-      "url": "http://127.0.0.1:5187/preview/?id=XldSDs"
+      "screenshotBytes": 388127,
+      "url": "http://127.0.0.1:5187/preview/?id=4l2XWh"
     },
     {
-      "id": "XtBXDw",
-      "folder": "000156-XtBXDw-Horizon_Clouds",
-      "name": "Horizon Clouds",
+      "id": "4dKGWm",
+      "folder": "000153-4dKGWm-Elephant",
+      "name": "Elephant",
       "reason": "requested",
-      "file": "XtBXDw-Horizon_Clouds.png",
+      "file": "4dKGWm-Elephant.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 310421,
-      "url": "http://127.0.0.1:5187/preview/?id=XtBXDw"
+      "screenshotBytes": 7232,
+      "url": "http://127.0.0.1:5187/preview/?id=4dKGWm"
     },
     {
-      "id": "WtscW4",
-      "folder": "000156-WtscW4-_Party_Concert_Visuals_2020",
-      "name": "@Party Concert Visuals 2020",
+      "id": "4df3DS",
+      "folder": "000153-4df3DS-Infinite_City",
+      "name": "Infinite City",
       "reason": "requested",
-      "file": "WtscW4-_Party_Concert_Visuals_2020.png",
+      "file": "4df3DS-Infinite_City.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 596790,
-      "url": "http://127.0.0.1:5187/preview/?id=WtscW4"
+      "screenshotBytes": 528887,
+      "url": "http://127.0.0.1:5187/preview/?id=4df3DS"
     },
     {
-      "id": "ttB3Rt",
-      "folder": "000156-ttB3Rt-Waving_particle_surface",
-      "name": "Waving particle surface",
+      "id": "lssGDj",
+      "folder": "000153-lssGDj-Ascii_Art",
+      "name": "Ascii Art",
       "reason": "requested",
-      "file": "ttB3Rt-Waving_particle_surface.png",
+      "file": "lssGDj-Ascii_Art.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 281629,
-      "url": "http://127.0.0.1:5187/preview/?id=ttB3Rt"
+      "screenshotBytes": 5210,
+      "url": "http://127.0.0.1:5187/preview/?id=lssGDj"
     },
     {
-      "id": "Md2yWR",
-      "folder": "000155-Md2yWR-A_Spiral_of_Circles",
-      "name": "A Spiral of Circles",
+      "id": "XsSGzG",
+      "folder": "000153-XsSGzG-AsciiArt_Teapot_-_1117ch",
+      "name": "AsciiArt Teapot -  1117ch",
       "reason": "requested",
-      "file": "Md2yWR-A_Spiral_of_Circles.png",
+      "file": "XsSGzG-AsciiArt_Teapot_-_1117ch.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 79014,
-      "url": "http://127.0.0.1:5187/preview/?id=Md2yWR"
+      "screenshotBytes": 104839,
+      "url": "http://127.0.0.1:5187/preview/?id=XsSGzG"
     },
     {
-      "id": "mdBSRt",
-      "folder": "000155-mdBSRt-tiles_interesting_patterns",
-      "name": "tiles, interesting patterns",
+      "id": "4s2XRd",
+      "folder": "000153-4s2XRd-Fast_edge_detection",
+      "name": "Fast edge detection",
       "reason": "requested",
-      "file": "mdBSRt-tiles_interesting_patterns.png",
+      "file": "4s2XRd-Fast_edge_detection.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 237384,
-      "url": "http://127.0.0.1:5187/preview/?id=mdBSRt"
+      "screenshotBytes": 277418,
+      "url": "http://127.0.0.1:5187/preview/?id=4s2XRd"
     },
     {
-      "id": "tXtyW8",
-      "folder": "000155-tXtyW8-tm_gyroid_2",
-      "name": "tm gyroid 2",
+      "id": "4t3BWl",
+      "folder": "000153-4t3BWl-Inside_the_Matrix",
+      "name": "Inside the Matrix",
       "reason": "requested",
-      "file": "tXtyW8-tm_gyroid_2.png",
+      "file": "4t3BWl-Inside_the_Matrix.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 716336,
-      "url": "http://127.0.0.1:5187/preview/?id=tXtyW8"
+      "screenshotBytes": 586993,
+      "url": "http://127.0.0.1:5187/preview/?id=4t3BWl"
     }
   ]
 }

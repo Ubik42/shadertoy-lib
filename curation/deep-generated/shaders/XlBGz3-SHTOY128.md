@@ -1,0 +1,42 @@
+# SHTOY128
+
+```yaml
+id: XlBGz3
+name: SHTOY128
+author: and
+source_url: https://www.shadertoy.com/view/XlBGz3
+local_folder: assets/love-top-1000/000153-XlBGz3-SHTOY128
+render_sample: artifacts/render-samples/XlBGz3-SHTOY128.png
+deep_status: reviewed_visual_and_code_cc_by_nc_sa
+```
+
+## 视觉判断
+
+截图是 ZX Spectrum 风格 loading intro。中央有彩色块状文字、底部有蓝绿网格波形和大号 `YEE` 字样，整体带 CRT 扫描、发光和旧显示器色彩。
+
+## 代码理解
+
+Image pass 是完整的 256x192 ZX Spectrum 屏幕模拟。顶部大量 `fnt*` 常量存系统字体位图，`ch*` 常量压缩滚动文字。`fetchChrBitmap`、`fetchRunningChar` 和 `fetchBit` 负责从浮点常量里解码字符，再按 8x8 像素格画到 Spectrum 坐标系。
+
+主函数按时间切阶段：开头做 memory check，1 到 59 秒显示 loader，59.3 秒后切到 editor。loader 阶段分别画 `ANDSOFT`、`PRESENTS`、`SHADERTOY`、`128K`、地区/loader 文本和滚动消息；中间还用噪声生成蓝色装载波形。editor 阶段切成类似 BASIC 编辑器的界面和彩虹条。
+
+颜色使用 Spectrum 的 16 色属性模型：`getColor` 根据 ink/paper index 返回暗/亮颜色。后处理部分再加 CRT 子像素 mask、轻微波动、暗角和 gamma，使像素文字不像裸色块。
+
+Sound pass 是 AY-3-8910/AY-3-8912/YM2149 芯片模拟。三个通道分别用 pattern/subpattern 宏写音符序列，`ornament` 做琶音/装饰音，`synthAY` 做带 bandlimit 的方波/噪声混合，最后按左右声道权重混出 chiptune。
+
+## 重写简介
+
+一个音画同步的 ZX Spectrum loader 模拟器。Image pass 用压缩字体和字符流重建装载画面、滚动文字、编辑器和 CRT 后处理；Sound pass 用三通道 AY 芯片模型合成复古音乐。
+
+## 可复用技巧
+
+- 字体和短文本可以压成浮点常量，再在 shader 中位解码，适合无纹理文本。
+- 把 demo 明确拆成时间阶段，可以用一个 pass 复刻完整启动/装载流程。
+- 低分辨率坐标系先渲染，再做 CRT mask 和暗角，比直接高清绘制更像旧设备。
+- Sound pass 里的 pattern 宏适合表达 tracker 风格的短音乐结构。
+
+## 局限
+
+- 大量画面内容由常量表驱动，修改文字或字体需要重新编码。
+- 静态截图只能看到某个时间点，无法体现完整 loader/editor 流程和音频。
+- 源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，复用需遵守授权限制。

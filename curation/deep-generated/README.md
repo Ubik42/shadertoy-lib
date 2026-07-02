@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-049
-- 状态：588 / 663
+- 批次：top-liked representative batches 001-050
+- 状态：600 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -603,3 +603,15 @@
 | A Spiral of Circles | `shaders/Md2yWR-A_Spiral_of_Circles.md` |
 | tiles, interesting patterns | `shaders/mdBSRt-tiles_interesting_patterns.md` |
 | tm gyroid 2 | `shaders/tXtyW8-tm_gyroid_2.md` |
+| Malmousque | `shaders/fldSRB-Malmousque.md` |
+| GLOW TUTORIAL | `shaders/3s3GDn-GLOW_TUTORIAL.md` |
+| Buffer pass bloom | `shaders/lsBfRc-Buffer_pass_bloom.md` |
+| Gabor^2 | `shaders/4ljSRR-Gabor_2.md` |
+| SHTOY128 | `shaders/XlBGz3-SHTOY128.md` |
+| Cross-Galactic Ocean | `shaders/4l2XWh-Cross-Galactic_Ocean.md` |
+| Elephant | `shaders/4dKGWm-Elephant.md` |
+| Infinite City | `shaders/4df3DS-Infinite_City.md` |
+| Ascii Art | `shaders/lssGDj-Ascii_Art.md` |
+| AsciiArt Teapot -  1117ch | `shaders/XsSGzG-AsciiArt_Teapot_-_1117ch.md` |
+| Fast edge detection | `shaders/4s2XRd-Fast_edge_detection.md` |
+| Inside the Matrix | `shaders/4t3BWl-Inside_the_Matrix.md` |

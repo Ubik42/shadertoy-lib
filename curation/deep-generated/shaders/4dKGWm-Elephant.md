@@ -1,0 +1,42 @@
+# Elephant
+
+```yaml
+id: 4dKGWm
+name: Elephant
+author: iq
+source_url: https://www.shadertoy.com/view/4dKGWm
+local_folder: assets/love-top-1000/000153-4dKGWm-Elephant
+render_sample: artifacts/render-samples/4dKGWm-Elephant.png
+deep_status: reviewed_code_local_preview_issue_restricted_source
+```
+
+## 视觉判断
+
+本地截图几乎全黑，只在底部能看到渲染标签，不适合作为视觉成功样本。源码和 metadata 指向的是一组 procedural elephant：前景精细大象、背景/地形/植被、景深和重投影累积。此条按源码深读整理，并标记本地预览问题。
+
+## 代码理解
+
+这是四 pass 作品。Common 提供 IQ 常见 SDF 工具：smooth min/max、segment、ellipsoid、Bezier 距离、三平面采样、hash、球面采样、camera basis 等。Common 顶部是 MIT 工具代码，但 Buffer A、Buffer B 和 Image 顶部都有更严格的教育展示/不可分发限制，Image 还明确禁止用于训练 AI 模型。
+
+Buffer A 是背景和预累积 pass。它用简化大象 SDF 参与阴影/AO，同时渲染地面、灌木、树、远山和天空。`USE_REPROJECTION` 开启后，Buffer A 在左下角几个像素写入上一帧相机矩阵，再把当前帧世界点重投影到上一帧做 temporal averaging。
+
+Image pass 负责高细节前景象。`mapElephant` 和 `mapSmallElephant` 用 ellipsoid、Bezier trunk/tusk、segment legs、ear cut、eye cut 和 smooth union 组合象体。`matInfo` 同时记录鼻子位置、耳朵位置和材质局部参数。着色时按材质 id 分 body、teeth、eyeball，用三平面纹理、ray differentials、AO、软阴影、树叶 dapples、Fresnel/SSS/specular 做近景材质。
+
+Buffer B 是景深 gather。它从 Buffer A/Image 合成结果读取颜色和深度，围绕当前像素采样 11x11 邻域，根据与 `focus=7.0` 的深度差计算 circle of confusion，只累积落在半径内的样本。
+
+## 重写简介
+
+一个复杂的 procedural SDF 象群场景。它把作品拆成背景/重投影、前景大象细节和景深 gather 三层，用大量 ellipsoid/Bezier/segment 组合动物形体，再用材质 id、ray differentials 和多种光照项完成写实渲染。
+
+## 可复用技巧
+
+- 复杂角色 SDF 可以按解剖部件拆成 ellipsoid、Bezier 管、segment limb 和 thin shell，再用 smooth boolean 统一。
+- `matInfo` 在 distance 函数中顺手输出局部坐标，可用于鼻纹、耳朵渐变、牙齿渐变等材质。
+- 前景高细节和背景简化体分 pass 渲染，能控制编译压力和局部质量。
+- 在 buffer 角落写相机矩阵是 Shadertoy 中做重投影累积的实用技巧。
+
+## 局限
+
+- 本地 renderer 对这个受限多 pass/纹理/景深链路的预览不完整，当前截图不能反映原始作品。
+- 源码授权限制很强，只适合作为教育阅读和链接引用，不能纳入训练素材或复用代码。
+- 场景是按固定相机构图优化的，换视角会暴露简化 bounding 和层级拆分假设。
