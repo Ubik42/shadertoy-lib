@@ -182,6 +182,7 @@ npm run render:samples
 - `docs/cloudflare-and-crawl-strategy.md`
 - `docs/top-1000-crawl-log.md`
 - `docs/local-rendering-validation.md`
+- `docs/development-plan.md`
 - `docs/shader-database-analysis.md`
 - `docs/shader-curation-workflow.md`
 - `docs/rendering-comparison.md`
