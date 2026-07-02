@@ -11,6 +11,7 @@
 - 已生成 663 条中文副标题：`curation/knowledge/generated/shader-subtitles.json`。
 - 已生成 663 条本地预览能力矩阵：`curation/knowledge/generated/preview-capabilities.json`。
 - 已生成 663 条静态相似关系索引：`curation/knowledge/generated/related-index.json`。
+- 已生成二次深读/排查队列：361 条进入队列，其中 P0 110、P1 115、P2 136，完整覆盖 Top 200 抽检池。
 - Web 查看器已支持本地渲染、中文分析、GLSL 源码、深读原文和原始信息查看。
 - Web 查看器已接入静态相似关系索引，详情页可查看同类 shader、匹配依据、Shadertoy URL 和深读跳转。
 - Web 查看器已支持预览能力 badge、能力筛选和详情说明。
@@ -36,6 +37,7 @@
 - `scripts/scrape-love-top-1000.ps1` 已配置 `love` 排序、目标 1000、媒体镜像和监督重启。
 - 增加 `npm run corpus:refresh-love-top-1000`，用于新增 shader 落盘后统一刷新 catalog、批量整理卡、中文深读草稿、知识索引、相似索引、语料报告和质量门禁。
 - `corpus:refresh-love-top-1000` 已接入 `knowledge:validate`、`knowledge:regression`、`knowledge:smoke` 和 `build`，新增数据后可一键验证 AI 检索链路。
+- `corpus:refresh-love-top-1000` 已接入 `media:gaps` 和 `curation:review-queue`，新增数据后可一键刷新资源缺口和二次复查队列。
 - 断点恢复文件保留当前进度，避免重复抓取已有 663 条。
 - 爬虫启动时先探测现有浏览器会话和 `/shadertoy` 接口；接口可用时直接继续抓取，接口不可用时再进入人工验证路径。
 - 人工验证等待逻辑支持用接口可访问性作为恢复条件。
@@ -100,11 +102,11 @@
 - 为新增复核样本补充本地渲染截图，写入 `artifacts/render-samples/` 并回填 `render_sample`。
 - 刷新 `curation/deep-generated/README.md`，状态更新为 663 / 663。
 - 重新生成 AI 知识索引，`shader-index.json/jsonl` 已包含 663 条记录。
+- 增加 `npm run curation:review-queue`，按 Top 200、预览异常、path tracing/fluid/multi-pass/audio/volume 等复杂特征生成二次深读和排查队列。
 
 待做：
 
-- 对 Top 200 深读做一次人工抽检，统一术语、分类和可复用技巧写法。
-- 对复杂 shader 标记二次深读需求，例如 path tracing、fluid、reaction diffusion、多 pass feedback、音频生成。
+- 按 `docs/review-queue.md` 的 P0/P1/P2 队列推进 Top 200 抽检、术语统一和复杂样本二次深读。
 - 单独排查本地预览异常样本，优先看 `slSXRW`、`MsdGD2` 等 buffer/LUT/feedback 案例。
 
 ### 4. AI 调用入口
@@ -238,7 +240,7 @@ RenderDoc 源码已拉取到 `D:\_reference\github\baldurk\renderdoc`，适合�
 
 1. 完成 Shadertoy/Cloudflare 人工验证后继续补抓到 1000。
 2. 每批新增 shader 后跑 `curation:batch`、`curation:deep-draft-backfill` 和 `knowledge:build`。
-3. 对 Top 200 深读做一次人工抽检，统一术语、分类和可复用技巧写法。
+3. 按 `docs/review-queue.md` 对 Top 200 和复杂/异常样本做分批人工抽检，统一术语、分类和可复用技巧写法。
 4. 拆分 `build-knowledge-index.ts`，避免知识库逻辑继续膨胀。
 5. 继续拆分 `preview/main.ts`，把 data loading、search/filter、renderer lifecycle、source/markdown/related panels 拆成模块。
 6. 给 Web 查看器补列表虚拟滚动、源码搜索、pass 快速跳转和截图/实时渲染/中文分析同屏视图。

@@ -207,7 +207,7 @@ async function main(): Promise<void> {
   const knowledgeManifest = await readJsonOptional<KnowledgeManifest>(knowledgeManifestFile);
 
   const summary = {
-    schemaVersion: 2,
+    schemaVersion: 3,
     generatedAt: new Date().toISOString(),
     dataDir,
     total: records.length,
@@ -334,6 +334,7 @@ function renderMarkdown(summary: ReturnType<typeof makeSummaryShape>, records: S
     '- 当前主知识库入口是 `curation/knowledge/generated/shader-index.json/jsonl`、`search-index.json` 和 `related-index.json`；CLI 用 `npm run knowledge:query`，本地 AI 调用服务用 `npm run knowledge:serve`。',
     '- `npm run knowledge:validate`、`npm run knowledge:regression` 和 `npm run knowledge:smoke` 是当前知识库质量门禁，分别验证索引一致性、检索回归和 HTTP 服务关键端点。',
     '- `npm run media:gaps` 会生成 `reports/media-gap-report.json` 和 `docs/media-gap-report.md`，用于追踪缺失媒体、镜像失败和后续补资源队列。',
+    '- `npm run curation:review-queue` 会生成 `reports/review-queue.json` 和 `docs/review-queue.md`，用于推进 Top 200 抽检、复杂技术二次深读和预览异常排查。',
     '- 生成式 AI 后续可以先检索相似 shader，再读取对应 `shader.json` 和 `.glsl`，用“参考结构 + 用户描述”生成新 shader。',
     '',
   ].join('\n');
@@ -346,7 +347,7 @@ function escapeCell(text: string): string {
 function makeSummaryShape() {
   return {
     generatedAt: '',
-    schemaVersion: 2,
+    schemaVersion: 3,
     dataDir: '',
     total: 0,
     descriptionCoverage: { withDescription: 0, withoutDescription: 0, percent: 0 },

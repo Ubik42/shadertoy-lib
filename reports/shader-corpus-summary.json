@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "generatedAt": "2026-07-02T12:11:41.957Z",
+  "schemaVersion": 3,
+  "generatedAt": "2026-07-02T12:15:45.462Z",
   "dataDir": "D:\\cs\\ubik_playground\\shadertoy-lib\\assets\\love-top-1000",
   "total": 663,
   "descriptionCoverage": {

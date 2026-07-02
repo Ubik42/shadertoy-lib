@@ -1,0 +1,276 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import type { KnowledgeRecord } from '../src/knowledge/search.js';
+
+interface ReviewQueueItem {
+  id: string;
+  name: string;
+  zh_subtitle?: string;
+  author: string;
+  likes: number | null;
+  sequence: number;
+  priority: 'P0' | 'P1' | 'P2';
+  score: number;
+  categories: string[];
+  reasons: string[];
+  source_url: string;
+  document_path: string;
+  local_folder: string;
+  render_sample: string;
+  deep_status?: string;
+  preview_capability?: string;
+  topics: string[];
+  pass_types?: Record<string, number>;
+  input_types?: Record<string, number>;
+  missing_media_inputs?: string[];
+  rights_flags: string[];
+}
+
+interface ReviewQueueReport {
+  schema_version: 1;
+  source: {
+    knowledge_index: string;
+  };
+  totals: {
+    shader_count: number;
+    queued_count: number;
+    p0: number;
+    p1: number;
+    p2: number;
+  };
+  counts_by_category: Record<string, number>;
+  counts_by_priority: Record<string, number>;
+  queue: ReviewQueueItem[];
+}
+
+const repoRoot = process.cwd();
+const knowledgeIndexPath = 'curation/knowledge/generated/shader-index.json';
+const outJson = 'reports/review-queue.json';
+const outMarkdown = 'docs/review-queue.md';
+
+const issueStatusPattern = /(issue|failed|limited|inconclusive)/i;
+const rightsRiskPattern = /(restricted|cc_by_nc_sa|restricted_source)/i;
+
+async function readJson<T>(path: string): Promise<T> {
+  return JSON.parse(await readFile(resolve(repoRoot, path), 'utf8')) as T;
+}
+
+function countBy(items: string[]): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const item of items) counts[item] = (counts[item] ?? 0) + 1;
+  return Object.fromEntries(Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])));
+}
+
+function markdownDocPath(path: string): string {
+  return path.replace(/^curation\/deep-generated\//, '../curation/deep-generated/');
+}
+
+function hasTopic(record: KnowledgeRecord, topic: string): boolean {
+  return record.topics.includes(topic);
+}
+
+function inputCount(record: KnowledgeRecord, type: string): number {
+  return record.input_types?.[type] ?? 0;
+}
+
+function passCount(record: KnowledgeRecord, type: string): number {
+  return record.pass_types?.[type] ?? 0;
+}
+
+function addReason(
+  state: { score: number; categories: Set<string>; reasons: string[] },
+  category: string,
+  score: number,
+  reason: string,
+): void {
+  state.score += score;
+  state.categories.add(category);
+  state.reasons.push(reason);
+}
+
+function classify(record: KnowledgeRecord): ReviewQueueItem | undefined {
+  const state = { score: 0, categories: new Set<string>(), reasons: [] as string[] };
+  const status = record.deep_status ?? '';
+
+  if (record.sequence <= 200) {
+    addReason(state, 'top-200-audit', 20, `Top 200 liked corpus audit candidate (sequence ${record.sequence}).`);
+  }
+
+  if (issueStatusPattern.test(status)) {
+    addReason(state, 'preview-or-render-issue', 35, `Deep status needs follow-up: ${status}.`);
+  }
+
+  if (record.preview_capability && record.preview_capability !== 'complete') {
+    addReason(state, 'preview-capability-gap', 18, `Preview capability is ${record.preview_capability}.`);
+  }
+
+  if ((record.missing_media_inputs ?? []).length > 0) {
+    addReason(state, 'missing-media', 12, `${record.missing_media_inputs?.length ?? 0} missing media input(s).`);
+  }
+
+  if (hasTopic(record, 'path-tracing')) {
+    addReason(state, 'complex-technique', 16, 'Path tracing / ray tracing topic needs second-pass explanation.');
+  }
+  if (hasTopic(record, 'simulation-fluid')) {
+    addReason(state, 'complex-technique', 12, 'Simulation / fluid topic needs second-pass explanation.');
+  }
+  if (hasTopic(record, 'multi-pass-feedback') || passCount(record, 'buffer') >= 2) {
+    addReason(state, 'multi-pass-feedback', 12, 'Multi-pass feedback or two-plus buffer passes.');
+  }
+  if (hasTopic(record, 'volumetric-clouds')) {
+    addReason(state, 'complex-technique', 8, 'Volumetric/cloud/scattering topic benefits from technique audit.');
+  }
+
+  if (passCount(record, 'sound') > 0) {
+    addReason(state, 'media-runtime-audit', 14, 'Contains sound pass; needs audio render/listening sample.');
+  }
+  if (inputCount(record, 'musicstream') > 0 || inputCount(record, 'music') > 0) {
+    addReason(state, 'media-runtime-audit', 10, 'Uses music/musicstream FFT input.');
+  }
+  if (inputCount(record, 'video') > 0) {
+    addReason(state, 'media-runtime-audit', 8, 'Uses video input.');
+  }
+  if (inputCount(record, 'volume') > 0) {
+    addReason(state, 'media-runtime-audit', 10, 'Uses volume input.');
+  }
+  if (inputCount(record, 'keyboard') > 0) {
+    addReason(state, 'interaction-audit', 4, 'Uses keyboard interaction; default screenshot may not cover full behavior.');
+  }
+
+  if (rightsRiskPattern.test(status) || record.rights_flags.some((flag) => rightsRiskPattern.test(flag))) {
+    addReason(state, 'rights-risk-review', 6, 'Rights/status flags require reuse caution.');
+  }
+
+  if (state.categories.size === 0) return undefined;
+  if (state.score < 24 && !state.categories.has('top-200-audit')) return undefined;
+
+  const priority: ReviewQueueItem['priority'] = state.score >= 60 || state.categories.has('preview-or-render-issue')
+    ? 'P0'
+    : state.score >= 38
+      ? 'P1'
+      : 'P2';
+
+  return {
+    id: record.id,
+    name: record.name,
+    zh_subtitle: record.zh_subtitle,
+    author: record.author,
+    likes: record.likes,
+    sequence: record.sequence,
+    priority,
+    score: state.score,
+    categories: [...state.categories].sort(),
+    reasons: state.reasons,
+    source_url: record.source_url,
+    document_path: record.document_path,
+    local_folder: record.local_folder,
+    render_sample: record.render_sample,
+    deep_status: record.deep_status,
+    preview_capability: record.preview_capability,
+    topics: record.topics,
+    pass_types: record.pass_types,
+    input_types: record.input_types,
+    missing_media_inputs: record.missing_media_inputs,
+    rights_flags: record.rights_flags,
+  };
+}
+
+function renderMarkdown(report: ReviewQueueReport): string {
+  const priorityRows = Object.entries(report.counts_by_priority)
+    .map(([priority, count]) => `| ${priority} | ${count} |`);
+  const categoryRows = Object.entries(report.counts_by_category)
+    .map(([category, count]) => `| ${category} | ${count} |`);
+  const topRows = report.queue.slice(0, 80).map((item) => {
+    const title = item.zh_subtitle ? `${item.name}<br>${item.zh_subtitle}` : item.name;
+    const reasons = item.reasons.slice(0, 3).join('<br>');
+    return `| ${item.priority} | ${item.score} | [${title}](${markdownDocPath(item.document_path)}) | ${item.id} | ${item.categories.join(', ')} | ${reasons} |`;
+  });
+
+  return [
+    '# Review Queue',
+    '',
+    `Source index: \`${report.source.knowledge_index}\``,
+    '',
+    '## Summary',
+    '',
+    `- Shader records: ${report.totals.shader_count}`,
+    `- Queued records: ${report.totals.queued_count}`,
+    `- P0: ${report.totals.p0}`,
+    `- P1: ${report.totals.p1}`,
+    `- P2: ${report.totals.p2}`,
+    '',
+    '## Priority Counts',
+    '',
+    '| Priority | Count |',
+    '|---|---:|',
+    ...priorityRows,
+    '',
+    '## Category Counts',
+    '',
+    '| Category | Count |',
+    '|---|---:|',
+    ...categoryRows,
+    '',
+    '## Top Queue',
+    '',
+    '| Priority | Score | Shader | ID | Categories | Reasons |',
+    '|---|---:|---|---|---|---|',
+    ...topRows,
+    report.queue.length > topRows.length ? `| ... | ... | ... | ... | ... | ${report.queue.length - topRows.length} more in JSON report |` : '',
+    '',
+  ].join('\n') + '\n';
+}
+
+async function main(): Promise<void> {
+  const records = await readJson<KnowledgeRecord[]>(knowledgeIndexPath);
+  const queue = records
+    .map(classify)
+    .filter((item): item is ReviewQueueItem => Boolean(item))
+    .sort((a, b) =>
+      b.score - a.score ||
+      priorityRank(a.priority) - priorityRank(b.priority) ||
+      a.sequence - b.sequence ||
+      a.id.localeCompare(b.id),
+    );
+
+  const report: ReviewQueueReport = {
+    schema_version: 1,
+    source: {
+      knowledge_index: knowledgeIndexPath,
+    },
+    totals: {
+      shader_count: records.length,
+      queued_count: queue.length,
+      p0: queue.filter((item) => item.priority === 'P0').length,
+      p1: queue.filter((item) => item.priority === 'P1').length,
+      p2: queue.filter((item) => item.priority === 'P2').length,
+    },
+    counts_by_category: countBy(queue.flatMap((item) => item.categories)),
+    counts_by_priority: {
+      P0: queue.filter((item) => item.priority === 'P0').length,
+      P1: queue.filter((item) => item.priority === 'P1').length,
+      P2: queue.filter((item) => item.priority === 'P2').length,
+    },
+    queue,
+  };
+
+  await mkdir(resolve(repoRoot, 'reports'), { recursive: true });
+  await mkdir(resolve(repoRoot, 'docs'), { recursive: true });
+  await writeFile(resolve(repoRoot, outJson), `${JSON.stringify(report, null, 2)}\n`, 'utf8');
+  await writeFile(resolve(repoRoot, outMarkdown), renderMarkdown(report), 'utf8');
+
+  console.log(`[review:queue] queued=${report.totals.queued_count} p0=${report.totals.p0} p1=${report.totals.p1} p2=${report.totals.p2}`);
+  console.log(`[review:queue] wrote ${outJson}`);
+  console.log(`[review:queue] wrote ${outMarkdown}`);
+}
+
+function priorityRank(priority: ReviewQueueItem['priority']): number {
+  if (priority === 'P0') return 0;
+  if (priority === 'P1') return 1;
+  return 2;
+}
+
+main().catch((error: unknown) => {
+  console.error('[review:queue:fatal]', error);
+  process.exitCode = 1;
+});

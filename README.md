@@ -104,7 +104,7 @@ npm run ingest:scrape-love-top-1000
 npm run corpus:refresh-love-top-1000
 ```
 
-这个入口会先重建 `assets/love-top-1000` 的 catalog，再按数量差异决定是否刷新批量整理卡、中文深读草稿、知识索引、相似索引和语料报告，最后执行知识库校验、检索回归、服务 smoke test 和 TypeScript 构建。
+这个入口会先重建 `assets/love-top-1000` 的 catalog，再按数量差异决定是否刷新批量整理卡、中文深读草稿、知识索引、相似索引、语料报告、媒体缺口报告和二次复查队列，最后执行知识库校验、检索回归、服务 smoke test 和 TypeScript 构建。
 
 查看媒体资源缺口：
 
@@ -116,6 +116,17 @@ npm run media:gaps
 
 - `reports/media-gap-report.json`：机器可读的缺失输入、镜像失败和补资源队列。
 - `docs/media-gap-report.md`：人工阅读的缺口清单。
+
+生成二次深读/排查队列：
+
+```powershell
+npm run curation:review-queue
+```
+
+输出：
+
+- `reports/review-queue.json`：机器可读的复查优先级、分类和原因。
+- `docs/review-queue.md`：人工阅读的 P0/P1/P2 队列。
 
 带监督重启的长任务：
 
@@ -235,6 +246,7 @@ http://127.0.0.1:5177/preview/
 npm run typecheck
 npm run build
 npm run media:gaps
+npm run curation:review-queue
 npm run knowledge:related-build
 npm run knowledge:validate
 npm run knowledge:smoke

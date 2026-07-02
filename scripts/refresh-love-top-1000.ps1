@@ -131,7 +131,7 @@ function Test-CorpusReportFresh {
     return $false
   }
 
-  if ([int]$Report.schemaVersion -ne 2) {
+  if ([int]$Report.schemaVersion -ne 3) {
     return $false
   }
   if ([int]$Report.total -ne [int]$Counts.Catalog) {
@@ -220,6 +220,7 @@ try {
   }
 
   Invoke-Step "media gap report" @("npm", "run", "media:gaps")
+  Invoke-Step "review queue" @("npm", "run", "curation:review-queue")
 
   $FinalCounts = Get-CorpusCounts
   Write-CorpusCounts $FinalCounts

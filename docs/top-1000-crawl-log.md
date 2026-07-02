@@ -43,6 +43,7 @@ assets/love-top-1000
 - 663 条知识索引、相似索引和本地预览能力记录已生成。
 - 当前无 `structured_draft_from_generated_card` 草稿遗留。
 - 当前媒体缺口报告已生成：57 个 shader 缺少 60 个 `musicstream` 外部流；历史静态资源镜像失败集中在 5 个 previz cubemap 面。
+- 当前二次深读/排查队列已生成：361 条进入队列，P0 110、P1 115、P2 136，覆盖 Top 200 抽检池。
 
 ## 过程中发现的问题
 
@@ -163,4 +164,4 @@ npm run corpus:refresh-love-top-1000
 
 继续执行时不会重新抓前 300 多个 shader。它会读取 `index.json`、扫描已有目录、加载 `.crawl-state.json`，然后从断点附近继续；重复 id 会被 catalog 跳过。
 
-`npm run corpus:refresh-love-top-1000` 会在新增 shader 落盘后统一刷新 catalog、批量整理卡、中文深读草稿、知识索引、相似索引、语料报告和媒体缺口报告，并执行知识库校验、检索回归、服务 smoke test 和 TypeScript 构建。当前数量已经一致时，它只跑 catalog 重建与质量门禁。
+`npm run corpus:refresh-love-top-1000` 会在新增 shader 落盘后统一刷新 catalog、批量整理卡、中文深读草稿、知识索引、相似索引、语料报告、媒体缺口报告和二次复查队列，并执行知识库校验、检索回归、服务 smoke test 和 TypeScript 构建。当前数量已经一致时，它只跑 catalog 重建与质量门禁。
