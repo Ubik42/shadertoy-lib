@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-042
-- 状态：504 / 663
+- 批次：top-liked representative batches 001-043
+- 状态：516 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -519,3 +519,15 @@
 | Texture Repetition V | `shaders/Xtl3zf-Texture_Repetition_V.md` |
 | Rainbow Laser Beam | `shaders/XtBXW3-Rainbow_Laser_Beam.md` |
 | Load Custom Textures | `shaders/lsGGDd-Load_Custom_Textures.md` |
+| [SH16B]Escape | `shaders/4lcGWr-_SH16B_Escape.md` |
+| Shaderdough | `shaders/4tc3WB-Shaderdough.md` |
+| Structures | `shaders/Ms2SDc-Structures.md` |
+| [SH17B] HellCarting | `shaders/Ms2fWW-_SH17B_HellCarting.md` |
+| Waterworld | `shaders/lsBSWm-Waterworld.md` |
+| Candy Crush | `shaders/XdtSDH-Candy_Crush.md` |
+| Bezier - Signed Distance | `shaders/ltXSDB-Bezier_-_Signed_Distance.md` |
+| Refraction + post proc | `shaders/flGyDd-Refraction_post_proc.md` |
+| edge glow | `shaders/Mdf3zr-edge_glow.md` |
+| mpeg artifacts | `shaders/Md2GDw-mpeg_artifacts.md` |
+| Spectral Path Tracer Test | `shaders/4s3cRr-Spectral_Path_Tracer_Test.md` |
+| Desert Sand | `shaders/ld3BzM-Desert_Sand.md` |

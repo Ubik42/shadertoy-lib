@@ -1,0 +1,38 @@
+# Shaderdough
+
+```yaml
+id: 4tc3WB
+name: Shaderdough
+author: tdhooper
+source_url: https://www.shadertoy.com/view/4tc3WB
+local_folder: assets/love-top-1000/000167-4tc3WB-Shaderdough
+render_sample: artifacts/render-samples/4tc3WB-Shaderdough.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是一个彩色扭转的柔软多面体，像糖果面团或充气 icosahedron。背景干净，主体有明显的折叠面色带、软阴影和高光，视觉重点是规则多面体折叠后的有机扭曲。
+
+## 代码理解
+
+单 Image pass。代码以 HG_SDF 的多面体距离函数为基础，重点使用 knighty 风格 icosahedron folding。`pModIcosahedron` 和 `pModIcosahedronIndexed` 把空间折叠到二十面体的基本域，同时记录面片索引，后续用 `spectrum` 调色板给不同区域上色。
+
+`fInflatedIcosahedron` 在标准二十面体距离上做膨胀和面片调色，`SEAMLESS_LOOP` 选项通过径向重复让动画首尾连续。`pTwistIcosahedron` 先找最近的二十面体顶点方向，再围绕该方向扭转局部坐标，所以形体不是普通轴向 twist，而是贴合多面体拓扑的扭曲。
+
+`model` 负责全局旋转和扭曲，`map` 返回包含距离、颜色和 id 的 `Model`。渲染流程是常规 SDF raymarch：`calcIntersection` 找交点，有限差分求法线，AO 和 soft shadow 增加接触感，最后用 directional light、ambient、back light、Fresnel 和 gamma 输出柔软高饱和材质。
+
+## 重写简介
+
+一个展示 icosahedron folding 和拓扑扭曲的 SDF 作品。它把几何折叠、面片索引、调色板和方向相关 twist 结合起来，把硬质多面体做成柔软的彩色面团。
+
+## 可复用技巧
+
+- 多面体折叠函数不仅能生成距离场，也可以返回区域索引作为程序化配色依据。
+- 围绕最近顶点方向做 twist，比绕固定轴旋转更适合多面体有机变形。
+- 颜色可以作为 `map` 的返回值随距离场一起传递，避免命中后重新推导材质区域。
+
+## 局限
+
+- 几何构造高度绑定二十面体折叠，迁移到其他拓扑时需要重写对称群和索引逻辑。
+- 视觉上主要依赖单一主体形变，场景叙事和环境层次较少。

@@ -1,0 +1,41 @@
+# Desert Sand
+
+```yaml
+id: ld3BzM
+name: Desert Sand
+author: Shane
+source_url: https://www.shadertoy.com/view/ld3BzM
+local_folder: assets/love-top-1000/000165-ld3BzM-Desert_Sand
+render_sample: artifacts/render-samples/ld3BzM-Desert_Sand.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是明亮沙漠沙丘，远处有蓝色天空和尘雾，近处沙面有细密波纹。画面没有物体叙事，重点是低成本高度场、沙纹 bump 和空气透视共同产生的“无尽沙丘”质感。
+
+## 代码理解
+
+单 Image pass。地形不是物理沙丘模拟，而是 heightmap。`surfFunc` 把采样点缩放后叠加三层 2D noise：低频层给大起伏，中频层用三角函数制造 dune edge，小高频层补细节。`map` 返回 `p.y + (.5-sf)*2.`，相当于把 XZ 平面按高度场上下扰动。`trace` 是 96 步高度场 raymarch，远处命中阈值随 `t` 放宽。
+
+沙纹由 `sand` 和 `sandL` 负责。`sandL` 先生成两组轻微旋转的重复 gradient lines，用 gradient noise 扰动线条，再用三角/平滑波形形成圆润条纹。两层条纹通过近似 screen blend 和底层函数混合。`sand` 再旋转 45 度、叠第二层更高频沙纹，并用全局 `gT` 按距离降低 bump 强度，减少远处 Moire。
+
+`bumpSurf3D` 用 `surfFunc` 的局部梯度扰动沙纹 uv，让细纹跟随大地形；`doBumpMap` 对函数式 bump 做四 tap 梯度，修正到切平面后叠到法线上。光照包括 soft shadow、AO、diffuse、低指数 specular、Fresnel/Schlick、砂岩色 fBm、颗粒 hash 和天空反射。`getSky` 生成渐变天空、太阳和高空云层，`getMist` 沿视线采样 3D noise 生成尘雾，最终按距离混合天空并做 vignette 和 gamma。
+
+相机沿 z 轴前进，`path(z)` 让路线左右摆动；`camSurfFunc` 估算地形高度和坡度，让相机随沙丘上下起伏并轻微 pitch。
+
+## 重写简介
+
+一个程序化沙漠地形 shader。它用噪声高度场生成大沙丘，用重复渐变线生成近景沙纹，再通过函数式 bump、尘雾和天空混合补足尺度感。
+
+## 可复用技巧
+
+- 远处 bump 强度按射线距离衰减，可以显著减轻细密周期纹理的 Moire。
+- 沙纹可以由两组轻微交叉的 repeat gradient lines 混合得到，不一定需要昂贵 erosion。
+- 相机高度用简化版地形函数跟随地面，能让飞行镜头更贴近地形运动。
+- 函数式 bump 可先投影到切平面再叠加法线，避免直接扰动破坏整体地形法线方向。
+
+## 局限
+
+- 沙丘形态是视觉近似，没有风向、颗粒搬运或真实 dune physics。
+- 近处沙纹成本不低，作者也在注释中提到可继续优化但会牺牲可读性。

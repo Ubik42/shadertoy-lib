@@ -1,0 +1,40 @@
+# Spectral Path Tracer Test
+
+```yaml
+id: 4s3cRr
+name: Spectral Path Tracer Test
+author: P_Malin
+source_url: https://www.shadertoy.com/view/4s3cRr
+local_folder: assets/love-top-1000/000165-4s3cRr-Spectral_Path_Tracer_Test
+render_sample: artifacts/render-samples/4s3cRr-Spectral_Path_Tracer_Test.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是一个带玻璃球、发光体和地面的室内测试场景，画面噪声明显但内容完整。它是渐进式 Monte Carlo path tracer，本地单次采样/短等待下未充分收敛，噪声属于预期现象。
+
+## 代码理解
+
+四段结构：Common 提供随机数、相机、色彩科学和光谱表；Buffer A 管理可交互飞行相机和每帧路径数量；Buffer B 执行路径追踪并累积；Image 读取累积结果做曝光、色调和显示。
+
+Common 中内置 CIE 1931 380-780nm 标准观察者表、`WavelengthToXYZ`、XYZ/sRGB 转换、色适应、Rec709/Rec2020/P3 色度和黑体辐射。Buffer A 把相机位置、角度、鼠标状态和 path count 存到固定像素，支持 WASD/QE/Shift 和鼠标视角；相机静止时提升累积路径数，分辨率变化时重置。
+
+Buffer B 默认开启 `SPECTRAL=1`，也支持 RGB 分支。每条路径随机选择一个波长，使用波长到 XYZ/sRGB 的转换把标量光谱强度转回显示颜色。场景 distance function 默认走 test scene，包含透明/有色/磨砂玻璃、纹理地面、发光体、金属、酒液、支架等材质。
+
+`Scene_GetMedium` 用 Cauchy 和 Sellmeier 方程给 wine 和 glass 计算折射率，透明材质还带吸收和散射密度。`TraceScene` 最多 10 次 bounce，处理球追踪命中、体积散射寿命、吸收、环境、Fresnel、GGX 采样、反射、折射、漫反射、透明和 inside object 状态。Buffer B 把当前帧结果和上一帧累积相加，alpha 记录已追踪路径数。Image 再除以 alpha、调色、tonemap。
+
+## 重写简介
+
+一个 Shadertoy 上的光谱路径追踪实验。它把波长采样、CIE/XYZ/sRGB 转换、色散折射、吸收散射、景深、bloom 和飞行相机都塞进多 pass 渐进渲染流程。
+
+## 可复用技巧
+
+- 光谱渲染可先按波长追踪标量能量，再通过 CIE observer 转回 XYZ/sRGB。
+- 交互相机和累积计数适合放到独立 Buffer，渲染 pass 只读取状态。
+- 玻璃色散可以用波长相关折射率方程驱动，而不是固定 IOR。
+
+## 局限
+
+- 收敛慢，本地短时间截图噪声较重，适合作为算法研究而不是即时预览素材。
+- 代码体量大且宏分支多，学习时需要先分清 Common、状态、追踪和显示四层职责。

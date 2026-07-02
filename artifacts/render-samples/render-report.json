@@ -1,174 +1,174 @@
 {
-  "generatedAt": "2026-07-02T03:01:25.822Z",
+  "generatedAt": "2026-07-02T03:08:24.897Z",
   "dataDir": "D:\\cs\\ubik_playground\\shadertoy-crawler\\assets\\love-top-1000",
   "samples": [
     {
-      "id": "Xs2cRD",
-      "folder": "000170-Xs2cRD-maze_worms_graffitis_3c",
-      "name": "maze worms / graffitis 3c",
+      "id": "4lcGWr",
+      "folder": "000168-4lcGWr-_SH16B_Escape",
+      "name": "[SH16B]Escape",
       "reason": "requested",
-      "file": "Xs2cRD-maze_worms_graffitis_3c.png",
+      "file": "4lcGWr-_SH16B_Escape.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 173469,
-      "url": "http://127.0.0.1:5182/preview/?id=Xs2cRD"
+      "screenshotBytes": 6643,
+      "url": "http://127.0.0.1:5183/preview/?id=4lcGWr"
     },
     {
-      "id": "llj3zV",
-      "folder": "000170-llj3zV-Gas_Giant_",
-      "name": "Gas Giant!",
+      "id": "4tc3WB",
+      "folder": "000167-4tc3WB-Shaderdough",
+      "name": "Shaderdough",
       "reason": "requested",
-      "file": "llj3zV-Gas_Giant_.png",
+      "file": "4tc3WB-Shaderdough.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 158112,
-      "url": "http://127.0.0.1:5182/preview/?id=llj3zV"
+      "screenshotBytes": 162188,
+      "url": "http://127.0.0.1:5183/preview/?id=4tc3WB"
     },
     {
-      "id": "ll2SWd",
-      "folder": "000170-ll2SWd-Above_the_clouds",
-      "name": "Above the clouds",
+      "id": "Ms2SDc",
+      "folder": "000167-Ms2SDc-Structures",
+      "name": "Structures",
       "reason": "requested",
-      "file": "ll2SWd-Above_the_clouds.png",
+      "file": "Ms2SDc-Structures.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 459546,
-      "url": "http://127.0.0.1:5182/preview/?id=ll2SWd"
+      "screenshotBytes": 528233,
+      "url": "http://127.0.0.1:5183/preview/?id=Ms2SDc"
     },
     {
-      "id": "cdlyWr",
-      "folder": "000170-cdlyWr-Imposter_Syndrome",
-      "name": "Imposter Syndrome",
+      "id": "Ms2fWW",
+      "folder": "000167-Ms2fWW-_SH17B_HellCarting",
+      "name": "[SH17B] HellCarting",
       "reason": "requested",
-      "file": "cdlyWr-Imposter_Syndrome.png",
+      "file": "Ms2fWW-_SH17B_HellCarting.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 378731,
-      "url": "http://127.0.0.1:5182/preview/?id=cdlyWr"
+      "screenshotBytes": 395480,
+      "url": "http://127.0.0.1:5183/preview/?id=Ms2fWW"
     },
     {
-      "id": "WcdczB",
-      "folder": "000169-WcdczB-Dark_Transit",
-      "name": "Dark Transit",
+      "id": "lsBSWm",
+      "folder": "000166-lsBSWm-Waterworld",
+      "name": "Waterworld",
       "reason": "requested",
-      "file": "WcdczB-Dark_Transit.png",
+      "file": "lsBSWm-Waterworld.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 578976,
-      "url": "http://127.0.0.1:5182/preview/?id=WcdczB"
+      "screenshotBytes": 894852,
+      "url": "http://127.0.0.1:5183/preview/?id=lsBSWm"
     },
     {
-      "id": "lcV3Dt",
-      "folder": "000169-lcV3Dt-Ishigami_Kouko",
-      "name": "Ishigami Kouko",
+      "id": "XdtSDH",
+      "folder": "000166-XdtSDH-Candy_Crush",
+      "name": "Candy Crush",
       "reason": "requested",
-      "file": "lcV3Dt-Ishigami_Kouko.png",
+      "file": "XdtSDH-Candy_Crush.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 6297,
-      "url": "http://127.0.0.1:5182/preview/?id=lcV3Dt"
+      "screenshotBytes": 8712,
+      "url": "http://127.0.0.1:5183/preview/?id=XdtSDH"
     },
     {
-      "id": "4t23RR",
-      "folder": "000169-4t23RR-Toon_Cloud",
-      "name": "Toon Cloud",
+      "id": "ltXSDB",
+      "folder": "000166-ltXSDB-Bezier_-_Signed_Distance",
+      "name": "Bezier - Signed Distance",
       "reason": "requested",
-      "file": "4t23RR-Toon_Cloud.png",
+      "file": "ltXSDB-Bezier_-_Signed_Distance.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 56594,
-      "url": "http://127.0.0.1:5182/preview/?id=4t23RR"
+      "screenshotBytes": 512852,
+      "url": "http://127.0.0.1:5183/preview/?id=ltXSDB"
     },
     {
-      "id": "MdXGW2",
-      "folder": "000169-MdXGW2-Venice",
-      "name": "Venice",
+      "id": "flGyDd",
+      "folder": "000166-flGyDd-Refraction_post_proc",
+      "name": "Refraction + post proc",
       "reason": "requested",
-      "file": "MdXGW2-Venice.png",
+      "file": "flGyDd-Refraction_post_proc.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 662662,
-      "url": "http://127.0.0.1:5182/preview/?id=MdXGW2"
+      "screenshotBytes": 202906,
+      "url": "http://127.0.0.1:5183/preview/?id=flGyDd"
     },
     {
-      "id": "XsfGDS",
-      "folder": "000168-XsfGDS-I_O",
-      "name": "I/O",
+      "id": "Mdf3zr",
+      "folder": "000165-Mdf3zr-edge_glow",
+      "name": "edge glow",
       "reason": "requested",
-      "file": "XsfGDS-I_O.png",
+      "file": "Mdf3zr-edge_glow.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 170844,
-      "url": "http://127.0.0.1:5182/preview/?id=XsfGDS"
+      "screenshotBytes": 5279,
+      "url": "http://127.0.0.1:5183/preview/?id=Mdf3zr"
     },
     {
-      "id": "Xtl3zf",
-      "folder": "000168-Xtl3zf-Texture_Repetition_V",
-      "name": "Texture Repetition V",
+      "id": "Md2GDw",
+      "folder": "000165-Md2GDw-mpeg_artifacts",
+      "name": "mpeg artifacts",
       "reason": "requested",
-      "file": "Xtl3zf-Texture_Repetition_V.png",
+      "file": "Md2GDw-mpeg_artifacts.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 469089,
-      "url": "http://127.0.0.1:5182/preview/?id=Xtl3zf"
+      "screenshotBytes": 5612,
+      "url": "http://127.0.0.1:5183/preview/?id=Md2GDw"
     },
     {
-      "id": "XtBXW3",
-      "folder": "000168-XtBXW3-Rainbow_Laser_Beam",
-      "name": "Rainbow Laser Beam",
+      "id": "4s3cRr",
+      "folder": "000165-4s3cRr-Spectral_Path_Tracer_Test",
+      "name": "Spectral Path Tracer Test",
       "reason": "requested",
-      "file": "XtBXW3-Rainbow_Laser_Beam.png",
+      "file": "4s3cRr-Spectral_Path_Tracer_Test.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 91473,
-      "url": "http://127.0.0.1:5182/preview/?id=XtBXW3"
+      "screenshotBytes": 1149001,
+      "url": "http://127.0.0.1:5183/preview/?id=4s3cRr"
     },
     {
-      "id": "lsGGDd",
-      "folder": "000168-lsGGDd-Load_Custom_Textures",
-      "name": "Load Custom Textures",
+      "id": "ld3BzM",
+      "folder": "000165-ld3BzM-Desert_Sand",
+      "name": "Desert Sand",
       "reason": "requested",
-      "file": "lsGGDd-Load_Custom_Textures.png",
+      "file": "ld3BzM-Desert_Sand.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 62386,
-      "url": "http://127.0.0.1:5182/preview/?id=lsGGDd"
+      "screenshotBytes": 557453,
+      "url": "http://127.0.0.1:5183/preview/?id=ld3BzM"
     }
   ]
 }
