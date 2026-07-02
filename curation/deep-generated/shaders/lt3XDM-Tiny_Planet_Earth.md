@@ -36,3 +36,12 @@ Buffer B 在云壳上低分辨率 raymarch，云密度来自 Common 的 `cloudDe
 - 多 pass 合成需要稳定 buffer；单帧早期可能云层不足。
 - 适合归入“程序行星/球面高度场/云壳合成”。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 top-200 audit、复杂程序行星和 multi-pass feedback；截图完整，但需要把地表、云层和历史合成拆开。
+- Pass / 状态结构：Buffer A 是主行星 raymarch，读取 cubemap；Buffer B 是低分辨率云壳 raymarch，读取 Buffer A；Buffer C 合成地表、云、历史帧和 bloom 相关状态；Image pass 从 Buffer C 输出最终图像。Common 提供 hash/noise/fbm、球相交、云密度和大气颜色辅助函数。
+- 核心算法：Buffer A 的 `scene()`/`distanceEstimator()` 把球面高度场当作隐式表面，材质区分岩石、森林、沙地、冰雪、浅水和深水，并在 `renderPlanet()` 中加入直射光、云影、大气 tint 与环境反射。Buffer B 的 `renderClouds()` 在云层壳上约 80 步积分，使用 `cloudDensity` 与方向导数做云体明暗。Buffer C 使用历史帧做时间稳定和合成。
+- 资源判断：没有模型、视频、音乐、声音或 volume；外部资源主要是 cubemap 和 buffer 链路。地形、海水、云和星空都是程序生成。
+- 当前预览状态：本地预览可作为完整视觉样本；但它仍是多 pass temporal 合成，首帧和稳定帧质量会不同。
+- 知识库用途：适合作为“球面高度场行星 SDF”“低分辨率云壳合成”“玩具星球式夸张地貌”“小型行星大气/云影”的学习条目。

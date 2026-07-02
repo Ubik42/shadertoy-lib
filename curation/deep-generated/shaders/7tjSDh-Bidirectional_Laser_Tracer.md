@@ -36,3 +36,13 @@ deep_status: reviewed_visual_and_code
 - 源码中未看到明确许可声明。
 - 结果依赖多帧累积，单张截图仍有明显噪声。
 - 分类时应优先标为 bidirectional path tracing / laser caustics / volumetric scattering，而不是普通光束效果。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自复杂路径追踪、交互控制、multi-pass feedback 和 preview-capability-gap；需要确认它不是普通单向 path tracer。
+- Pass / 状态结构：Buffer A 是控制器，读取 keyboard，并把相机位置、四元数姿态、速度、发射光线起点和方向写入固定像素。Buffer B 是核心渲染器，读取 cubemap、keyboard、控制状态和自身累积 buffer；Image pass 只读取累积结果，做 `XYZtosRGB`、color grade 和显示。
+- 核心算法：`traceLaser()` 先生成一条 laser light path，随机波长约 420-750nm，并通过 `DispersionLaw`、`Blackbody`、`WavelengthToXYZLinear` 驱动光谱颜色。`importanceSamplePath()` 按激光路径段长度和到相机路径的距离采样路径段，`connectPath()` 在相机路径的表面或体积散射点连接激光段，属于 bidirectional/next-event-estimation 的激光专用写法。
+- 资源判断：没有模型、视频、音乐或 Shadertoy volume 资源；源码里的 `iVolume` 是程序化体积散射事件。实际外部资源是 cubemap、keyboard 和反馈 buffer。
+- 当前预览问题：本地静态截图能确认画面方向，但键盘移动、N 发射/切换光线、R 重置累积等交互没有被前端自动演示；短时间截图也不会充分收敛。
+- 知识库用途：适合作为“细光源/激光 caustics 难采样”“光源路径缓存”“光谱色散路径追踪”“交互相机状态 buffer”的高价值案例。

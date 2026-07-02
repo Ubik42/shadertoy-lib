@@ -34,3 +34,13 @@ deep_status: reviewed_visual_and_code
 
 - 依赖键盘、反馈 buffer、三张纹理和 SoundCloud musicstream；静态截图只能验证标题态。
 - 源码/metadata 显示 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，并包含音乐来源信息，不能简单当成无约束训练素材。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 missing-media、media-runtime-audit、交互游戏、multi-pass feedback 和 preview-capability-gap；需要区分“音乐缺失”和“shader 资源缺失”。
+- Pass / 状态结构：Buffer A 读取 keyboard 和自身历史 buffer，维护 `GS_SPLASH`/`GS_GAME`、左右移动、加速、分数、高分、coin 位置/是否拾取和碰撞重置。Buffer B 读取纹理与状态 buffer，渲染道路、车辆、coin、网格地形、雾和 bloom。Buffer C 读取字体纹理、状态和场景 buffer，输出标题、press space、score/highscore 等 UI。Buffer D 做 barrel distortion、chromatic aberration、ACES 和最终后期。Image 读取 Buffer D，并声明 musicstream 输入。
+- 核心算法：这是在 Shadertoy buffer 中实现的小型 endless racer，不只是风格动画。Buffer A 把键盘和游戏状态写成固定像素内存；Buffer B 的 `car`、`carFront`、`carLights`、`drawCoin`、`drawGame3D` 等函数组织 3D 游戏画面；Buffer C 负责字体 UI，Buffer D 负责 retro/synthwave 后期。
+- 资源判断：没有模型、视频、volume 或本地 sound pass；缺口集中在 SoundCloud `musicstream`（`https://soundcloud.com/rombo_rama/lifelike-so-electric`）。纹理和字体通道已作为普通 image/media 资源进入本地资产链路，视觉游戏主体可分析。
+- 当前预览问题：前端静态截图只能看到 splash/title 态；需要 keyboard 事件、持久 buffer 和 musicstream fallback 才能完整体验游戏。音乐缺失不代表爬虫没拉到 shader 源码。
+- 知识库用途：适合作为“Shadertoy 内游戏状态机”“keyboard + feedback buffer”“synthwave raymarch racer”“字体 UI + 后期分 pass”的交互案例；复用时注意 CC BY-NC-SA 3.0 和音乐来源。

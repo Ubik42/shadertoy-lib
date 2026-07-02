@@ -38,3 +38,13 @@ Buffer B 默认开启 `SPECTRAL=1`，也支持 RGB 分支。每条路径随机�
 
 - 收敛慢，本地短时间截图噪声较重，适合作为算法研究而不是即时预览素材。
 - 代码体量大且宏分支多，学习时需要先分清 Common、状态、追踪和显示四层职责。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 spectral path tracing、交互相机、multi-pass feedback 和 preview-capability-gap；需要把色彩科学、介质模型和累积分层说清楚。
+- Pass / 状态结构：Image 读取 Buffer B 的累积图；Buffer A 读取 keyboard 和自身状态 buffer，保存飞行相机、鼠标状态、stationary 标记和 path count。Common 保存 CIE 1931 380-780nm 表、XYZ/sRGB 转换、Rec709/Rec2020/P3 色度、色适应和黑体函数。Buffer B 读取纹理、cubemap、状态 buffer 和自身历史帧。
+- 核心算法：源码默认 `SPECTRAL=1`，每条路径随机采样一个波长，把标量能量经 `WavelengthToXYZLinear`/sRGB 转为显示颜色。`Scene_GetMedium()` 对 wine/glass 使用 Cauchy 与 Sellmeier 方程得到波长相关 IOR，并叠加吸收、散射和透明介质状态；`TraceScene()` 最多 10 次 bounce，处理 Fresnel、GGX、反射、折射、漫反射、环境和体积散射寿命。
+- 资源判断：没有模型、视频、声音、volume 或 musicstream；依赖 cubemap、纹理、keyboard 和反馈 buffer。它是算法/色彩科学样本，不是媒体资源驱动样本。
+- 当前预览问题：静态截图噪声来自短时间 Monte Carlo 收敛不足；交互相机和累积 path count 无法在单张预览里完整体现。
+- 知识库用途：适合作为“光谱渲染入门到 GLSL 实现”“玻璃/酒液色散介质”“CIE/XYZ/sRGB 转换表”“路径追踪状态 buffer”的重点案例。

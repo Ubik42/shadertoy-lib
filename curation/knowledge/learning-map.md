@@ -27,8 +27,8 @@ Topics: `shader-fundamentals`, `procedural-noise`, `postprocessing`
 | Greek Temple | 程序希腊神庙场景 | `ldScDh` | iq | 357 | [doc](../deep-generated/shaders/ldScDh-Greek_Temple.md) | 一个程序希腊神庙场景。它用 SDF 重复柱廊、台阶、屋顶和石块，用纹理地形和 false perspective 构造远处海岛，再通过手工调制的太阳、AO、反弹光、阴影和天空雾把建筑合成到暖色山海景观中。 |
 | Noise Contour | 多 pass 非真实感轮廓渲染 | `MscSzf` | candycat | 348 | [doc](../deep-generated/shaders/MscSzf-Noise_Contour.md) | 一个多 pass 非真实感轮廓渲染。它先 raymarch SDF 场景并输出法线、深度和漫反射，再用法线/深度差做边缘检测，最后通过噪声和三角波扰动采样轮廓，生成卡通铅笔线和块面阴影。 |
 | Quake / Introduction | 在 Shadertoy 中重建 Quake 起始区的完整 We... | `lsKfWd` | adx | 314 | [doc](../deep-generated/shaders/lsKfWd-Quake_Introduction.md) | 一个在 Shadertoy 中重建 Quake 起始区的完整 WebGL2 shader 工程。它没有传统贴图资源，而是在多个 buffer 中生成纹理、序列化地图、处理输入/碰撞、烘焙 lightmap、ray trace brush 几何、ray m... |
+| Red Crash - Procedural GFX | 程序化科幻坠毁场景 | `ssBGRG` | NuSan | 278 | [doc](../deep-generated/shaders/ssBGRG-Red_Crash_-_Procedural_GFX.md) | 一个程序化科幻坠毁场景。它用噪声地形、SDF 飞船残骸、烟尘和红色夕阳组合出“飞船坠落后燃烧”的画面，核心价值在于用极少资产生成完整叙事图像，而不是依赖模型或贴图。 |
 | Dusty nebula 4 | 体积星云 shader | `MsVXWW` | Duke | 265 | [doc](../deep-generated/shaders/MsVXWW-Dusty_nebula_4.md) | 一个体积星云 shader。它用多层 spiral noise 和 ridged noise 生成尘埃丝状密度场，在球形体积内沿射线积分发光和吸收，并用橙红色调、中心高亮、黑色裂隙和星空背景模拟天文照片里的 dusty nebula。 |
-| Noise blur | 沿噪声方向场做积分模糊的 2D shader | `4dlGDN` | iq | 263 | [doc](../deep-generated/shaders/4dlGDN-Noise_blur.md) | 一个沿噪声方向场做积分模糊的 2D shader。它把 value noise 转成局部方向，在每个像素上沿该方向反复移动并采样纹理，最终把普通纹理拖成像油画纤维或流体笔触一样的曲线模糊。 |
 
 ## 2. 进入程序几何：Raymarching 与 SDF
 
@@ -83,15 +83,15 @@ Topics: `lighting-materials`, `path-tracing`, `postprocessing`, `texture-media`
 | Tiny Planet: Earth | 小型地球隐式表面渲染器 | `lt3XDM` | morgan3d | 422 | [doc](../deep-generated/shaders/lt3XDM-Tiny_Planet_Earth.md) | 一个小型地球隐式表面渲染器。它用 fbm 球面高度场生成夸张大陆、山脉、水体和极冠，用低分辨率云壳 raymarch 生成云影，再通过大气散射、星场和 bloom 输出一个玩具感但层次完整的 Earth-like tiny planet。 |
 | Greek Temple | 程序希腊神庙场景 | `ldScDh` | iq | 357 | [doc](../deep-generated/shaders/ldScDh-Greek_Temple.md) | 一个程序希腊神庙场景。它用 SDF 重复柱廊、台阶、屋顶和石块，用纹理地形和 false perspective 构造远处海岛，再通过手工调制的太阳、AO、反弹光、阴影和天空雾把建筑合成到暖色山海景观中。 |
 | Quake / Introduction | 在 Shadertoy 中重建 Quake 起始区的完整 We... | `lsKfWd` | adx | 314 | [doc](../deep-generated/shaders/lsKfWd-Quake_Introduction.md) | 一个在 Shadertoy 中重建 Quake 起始区的完整 WebGL2 shader 工程。它没有传统贴图资源，而是在多个 buffer 中生成纹理、序列化地图、处理输入/碰撞、烘焙 lightmap、ray trace brush 几何、ray m... |
+| Red Crash - Procedural GFX | 程序化科幻坠毁场景 | `ssBGRG` | NuSan | 278 | [doc](../deep-generated/shaders/ssBGRG-Red_Crash_-_Procedural_GFX.md) | 一个程序化科幻坠毁场景。它用噪声地形、SDF 飞船残骸、烟尘和红色夕阳组合出“飞船坠落后燃烧”的画面，核心价值在于用极少资产生成完整叙事图像，而不是依赖模型或贴图。 |
 | Traced Tunnel | 粗糙反射方形隧道 shader | `tdjfDR` | Shane | 271 | [doc](../deep-generated/shaders/tdjfDR-Traced_Tunnel.md) | 一个粗糙反射方形隧道 shader。它用四个平面构成无限方管，给墙面做方形极坐标纹理和发光格子，再用多次反射 bounce、随机散射、运动模糊和景深制造出类似 path tracing 的玻璃砖隧道。 |
 | Fractured Orb | 碎裂透明球体 shader | `ttycWW` | tdhooper | 268 | [doc](../deep-generated/shaders/ttycWW-Fractured_Orb.md) | 一个碎裂透明球体 shader。它用二十面体/十二面体顶点关系生成 buckyball 式碎片壳，再对不同波长做多次反射折射追踪，最后用景深和 tonemap 放大玻璃色散与摄影感。 |
 | Screen Space Horizon GI | 基于屏幕空间 horizon integral 的多反弹 GI... | `dsGBzW` | Mathis | 268 | [doc](../deep-generated/shaders/dsGBzW-Screen_Space_Horizon_GI.md) | 一个基于屏幕空间 horizon integral 的多反弹 GI shader。它先生成 G-buffer，再沿屏幕方向用 bitmask 累积可见 horizon 角度贡献，最后通过时域累积降噪，在动态室内场景中展示彩色间接光。 |
 | Path traced GI | 多 buffer path traced GI 实验 | `Wt3XRX` | loicvdb | 237 | [doc](../deep-generated/shaders/Wt3XRX-Path_traced_GI.md) | 一个多 buffer path traced GI 实验。它把命中位置、间接光重投影、直接光/体积雾合成和最终 bloom 分成不同 pass，只对 GI 部分做历史累积，以获得更锐利的实时全局光照结果。 |
+| Bidirectional Laser Tracer | 带相机控制的双向激光路径追踪 shader | `7tjSDh` | michael0884 | 231 | [doc](../deep-generated/shaders/7tjSDh-Bidirectional_Laser_Tracer.md) | 一个带相机控制的双向激光路径追踪 shader。它先追踪并缓存激光路径，再在相机路径的表面或体积散射点上重要性采样这些光路段做 next event estimation，从而渲染折射体、散射介质和光谱分离的彩色激光实验。 |
 | in my crawl space | 4k intro 移植的灰度通道 raymarch shader | `ttlXRf` | Virgill | 231 | [doc](../deep-generated/shaders/ttlXRf-in_my_crawl_space.md) | 一个 4k intro 移植的灰度通道 raymarch shader。它用时间驱动的距离场组合走廊、灯箱、圆角盒、栅格和墙面纹理，并通过雾化与后期模糊形成阴暗 crawl-space 镜头。 |
 | Image Based PBR Material | Shadertoy 版 image based PBR 材质实验 | `ld3SRr` | Bers | 218 | [doc](../deep-generated/shaders/ld3SRr-Image_Based_PBR_Material.md) | 一个 Shadertoy 版 image based PBR 材质实验。它用滑杆控制材质参数，用 buffer 生成 roughness/scratch 贴图，再通过 cubemap HDR 重映射、GGX/Schlick Fresnel 和 impor... |
 | Surfer Boy | 为固定镜头精心建模的多 pass SDF 卡通人物场景 | `ldd3DX` | iq | 205 | [doc](../deep-generated/shaders/ldd3DX-Surfer_Boy.md) | 一个为固定镜头精心建模的多 pass SDF 卡通人物场景。背景、模糊、人物主体、手和冲浪板被拆成多个 pass 以降低编译与渲染压力，材质上用皮肤/板/指甲的定制 SDF、软阴影、AO 和暖冷补光做出动画电影式海滩肖像。 |
-| [4k] Sync Cord - Revision 2020 | 音乐同步的 4k intro 风格 buffered rayt... | `Ws2cDD` | NuSan | 189 | [doc](../deep-generated/shaders/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md) | 一个音乐同步的 4k intro 风格 buffered raytracing shader。Buffer A 负责随机相机、线缆/盒体求交、DOF 和多反射采样，Image pass 做屏幕空间扩散，最终得到蓝色粒噪隧道和节奏化灯光。 |
-| LEGO Denoising | 大型 LEGO 场景 denoising pipeline | `msG3zG` | Mathis | 188 | [doc](../deep-generated/shaders/msG3zG-LEGO_Denoising.md) | 一个大型 LEGO 场景 denoising pipeline。它用 SDF volume 表达积木几何，主 buffer 生成 noisy path tracing/GI/反射/阴影数据，再通过 SVGF 和专门的反射、软阴影滤波 pass 逐步清理，... |
 
 ## 5. 状态系统：多 pass、反馈、模拟和音频
 
@@ -118,7 +118,7 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 
 | Topic | Count | Page |
 |---|---:|---|
-| Shader 基础与坐标系统 | 345 | [open](topics/shader-fundamentals.md) |
+| Shader 基础与坐标系统 | 346 | [open](topics/shader-fundamentals.md) |
 | Raymarching / SDF | 468 | [open](topics/raymarching-sdf.md) |
 | Procedural Noise / fBM | 323 | [open](topics/procedural-noise.md) |
 | Fractal / Folding | 114 | [open](topics/fractal-folding.md) |
@@ -126,12 +126,12 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Water / Terrain / Nature | 151 | [open](topics/water-terrain-nature.md) |
 | Lighting / Materials | 449 | [open](topics/lighting-materials.md) |
 | Path Tracing / Ray Tracing | 55 | [open](topics/path-tracing.md) |
-| Postprocess / Image Filter | 232 | [open](topics/postprocessing.md) |
+| Postprocess / Image Filter | 234 | [open](topics/postprocessing.md) |
 | Multi-pass / Feedback | 197 | [open](topics/multi-pass-feedback.md) |
 | Simulation / Fluid State | 128 | [open](topics/simulation-fluid.md) |
 | Patterns / Geometry / Tiling | 251 | [open](topics/patterns-geometry.md) |
 | Space / Fire / Energy | 218 | [open](topics/space-energy.md) |
-| Audio / Sound | 125 | [open](topics/audio-sound.md) |
+| Audio / Sound | 129 | [open](topics/audio-sound.md) |
 | Interaction / Game / UI | 220 | [open](topics/interaction-game-ui.md) |
 | Texture / Media Sampling | 467 | [open](topics/texture-media.md) |
 | Optimization / Code Golf | 80 | [open](topics/optimization-code-golf.md) |

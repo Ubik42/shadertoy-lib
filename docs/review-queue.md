@@ -7,16 +7,16 @@ Source index: `curation/knowledge/generated/shader-index.json`
 - Shader records: 663
 - Queued records: 337
 - P0: 0
-- P1: 164
-- P2: 173
+- P1: 159
+- P2: 178
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 164 |
-| P2 | 173 |
+| P1 | 159 |
+| P2 | 178 |
 
 ## Category Counts
 
@@ -27,7 +27,7 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | multi-pass-feedback | 167 |
 | preview-capability-gap | 105 |
 | media-runtime-audit | 94 |
-| second-pass-reviewed | 85 |
+| second-pass-reviewed | 90 |
 | interaction-audit | 58 |
 | missing-media | 56 |
 | preview-or-render-issue | 51 |
@@ -57,16 +57,11 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 61 | [LEGO Denoising<br>大型 LEGO 场景 denoising pipeline](../curation/deep-generated/shaders/msG3zG-LEGO_Denoising.md) | msG3zG | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation. |
 | P1 | 61 | [Radiance Cascades<br>把 Radiance Cascades 论文思路塞进 Shad...](../curation/deep-generated/shaders/mtlBzX-Radiance_Cascades.md) | mtlBzX | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation. |
 | P1 | 58 | [Quake / Introduction<br>在 Shadertoy 中重建 Quake 起始区的完整 We...](../curation/deep-generated/shaders/lsKfWd-Quake_Introduction.md) | lsKfWd | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 144).<br>Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation. |
-| P1 | 58 | [Bidirectional Laser Tracer<br>带相机控制的双向激光路径追踪 shader](../curation/deep-generated/shaders/7tjSDh-Bidirectional_Laser_Tracer.md) | 7tjSDh | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
-| P1 | 58 | [Spectral Path Tracer Test<br>Shadertoy 上的光谱路径追踪实验](../curation/deep-generated/shaders/4s3cRr-Spectral_Path_Tracer_Test.md) | 4s3cRr | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 57 | [single pass CFD<br>单 buffer 自反馈的流体/CFD 实验](../curation/deep-generated/shaders/MdKXRy-single_pass_CFD.md) | MdKXRy | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation. |
 | P1 | 56 | [Rhodium liquid carbon<br>demoscene 风格的液态碳/熔融金属 shader](../curation/deep-generated/shaders/llK3Dy-Rhodium_liquid_carbon.md) | llK3Dy | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 23).<br>Preview capability is missing-media.<br>1 missing media input(s). |
-| P1 | 56 | [Tiny Planet: Earth<br>小型地球隐式表面渲染器](../curation/deep-generated/shaders/lt3XDM-Tiny_Planet_Earth.md) | lt3XDM | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 86).<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 56 | [Luminescence<br>程序深海水母群渲染器](../curation/deep-generated/shaders/4sXBRn-Luminescence.md) | 4sXBRn | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 98).<br>Preview capability is missing-media.<br>1 missing media input(s). |
 | P1 | 56 | [Galaxy of Universes<br>极简的分形星系 shader](../curation/deep-generated/shaders/MdXSzS-Galaxy_of_Universes.md) | MdXSzS | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 160).<br>Preview capability is missing-media.<br>1 missing media input(s). |
 | P1 | 56 | [Dust [417 Chars]<br>把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...](../curation/deep-generated/shaders/cdG3Wd-Dust_417_Chars_.md) | cdG3Wd | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 161).<br>Preview capability is missing-media.<br>1 missing media input(s). |
-| P1 | 56 | [Red Crash - Procedural GFX<br>程序化科幻坠毁场景](../curation/deep-generated/shaders/ssBGRG-Red_Crash_-_Procedural_GFX.md) | ssBGRG | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 182).<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
-| P1 | 56 | [Sunset Drive Unlimited<br>Shadertoy 内的可玩 synthwave endles...](../curation/deep-generated/shaders/wtS3W3-Sunset_Drive_Unlimited.md) | wtS3W3 | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 56 | [[4k] Sync Cord - Revision 2020<br>音乐同步的 4k intro 风格 buffered rayt...](../curation/deep-generated/shaders/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md) | Ws2cDD | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Path tracing / ray tracing topic needs second-pass explanation. |
 | P1 | 56 | [a study of glass<br>多阶段玻璃折射研究 shader](../curation/deep-generated/shaders/lttBzN-a_study_of_glass.md) | lttBzN | complex-technique, media-runtime-audit, missing-media, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Path tracing / ray tracing topic needs second-pass explanation. |
 | P1 | 55 | [expansive reaction-diffusion<br>多 buffer 反应扩散系统](../curation/deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md) | 4dcGW2 | complex-technique, multi-pass-feedback, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 11).<br>Deep status needs follow-up: reviewed_code_visual_inconclusive.<br>Simulation / fluid topic needs second-pass explanation. |
@@ -117,5 +112,10 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 48 | [[SH17A] Tiny Clouds<br>极短体积云 shader](../curation/deep-generated/shaders/lsBfDz-_SH17A_Tiny_Clouds.md) | lsBfDz | complex-technique, media-runtime-audit, missing-media, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P1 | 48 | [♫ Sailing Beyond - Hyper Tunnel<br>demoscene 风格的音乐隧道 shader](../curation/deep-generated/shaders/4t2cR1-_Sailing_Beyond_-_Hyper_Tunnel.md) | 4t2cR1 | complex-technique, media-runtime-audit, missing-media, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P1 | 48 | [Kelp Forest<br>程序化水下生态 raymarch 场景](../curation/deep-generated/shaders/llcSz8-Kelp_Forest.md) | llcSz8 | complex-technique, media-runtime-audit, missing-media, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P1 | 48 | [Puffy<br>SDF 河豚角色 shader](../curation/deep-generated/shaders/ltdyDl-Puffy.md) | ltdyDl | complex-technique, media-runtime-audit, missing-media, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P1 | 47 | [Path traced GI<br>多 buffer path traced GI 实验](../curation/deep-generated/shaders/Wt3XRX-Path_traced_GI.md) | Wt3XRX | complex-technique, multi-pass-feedback, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_code_preview_limited.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
+| P1 | 46 | [Music - Pirates<br>以程序音乐为核心的 shader](../curation/deep-generated/shaders/ldXXDj-Music_-_Pirates.md) | ldXXDj | complex-technique, media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 50).<br>Simulation / fluid topic needs second-pass explanation.<br>Contains sound pass; needs audio render/listening sample. |
+| P1 | 46 | [Screen Space Horizon GI<br>基于屏幕空间 horizon integral 的多反弹 GI...](../curation/deep-generated/shaders/dsGBzW-Screen_Space_Horizon_GI.md) | dsGBzW | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 198).<br>Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation. |
+| P1 | 46 | [Viscous Fingering<br>流体感连续元胞自动机 shader](../curation/deep-generated/shaders/Xst3Dj-Viscous_Fingering.md) | Xst3Dj | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | ... | ... | ... | ... | ... | 257 more in JSON report |
 

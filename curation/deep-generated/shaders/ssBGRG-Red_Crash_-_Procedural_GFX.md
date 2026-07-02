@@ -37,3 +37,12 @@ deep_status: reviewed_visual_and_code
 - 飞船细节是程序化“看起来像机械”的结构，不是可拆解的真实设计。
 - 大量视觉效果依赖调色和雾化，换光照环境后需要重新平衡。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 top-200 audit、复杂程序叙事图像和 multi-pass feedback；需要确认它没有外部资产依赖，并解释 progressive tiled 渲染。
+- Pass / 状态结构：Buffer A 是主渲染与累积 pass，读取自身历史 buffer；Image pass 读取 Buffer A，把累积色除以 alpha 后 tonemap。没有 Common，也没有外部输入通道。
+- 核心算法：源码注释说明它是 Revision 2021 4k executable graphics competition 程序图像。`vessel()` 用镜像坐标、box、hex 截面、`gribble` 随机小盒、反应堆和翼片拼装飞船残骸；`map()` 同时生成噪声地形、层状岩面、路径、飞船、小人和烟雾距离场，并把 `vesd`、`smoke2`、`humd` 等全局量留给光照合成。`mainImage` 用 `tilecount=20` 分块逐帧更新，避免一次性 4k 路径渲染卡死。
+- 资源判断：没有模型、贴图、视频、音乐、声音或 volume；科幻残骸、地形、烟雾和天空全部由 GLSL 程序生成。
+- 当前预览状态：本地预览完整，但要理解它的最佳状态应等待 progressive tile 累积；早期帧会比最终图更粗糙。
+- 知识库用途：适合作为“4k executable graphics 叙事图像”“程序飞船残骸 SDF”“分块渐进渲染”“无资产电影感场景”的案例。
