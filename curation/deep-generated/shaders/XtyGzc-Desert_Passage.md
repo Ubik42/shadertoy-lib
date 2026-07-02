@@ -1,0 +1,38 @@
+# Desert Passage
+
+```yaml
+id: XtyGzc
+name: Desert Passage
+author: Shane
+source_url: https://www.shadertoy.com/view/XtyGzc
+local_folder: assets/love-top-1000/000178-XtyGzc-Desert_Passage
+render_sample: artifacts/render-samples/XtyGzc-Desert_Passage.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是一条暖色沙岩洞穴通道，镜头沿着弯曲峡谷/洞道向前，地面和墙面都有粉砂岩质感。远处高亮像洞口天光，近处有雾气和细碎 bump，让画面介于洞穴、沙漠峡谷和程序化岩壁之间。
+
+## 代码理解
+
+单 Image pass，输入一张岩石纹理。`path(z)` 用正弦曲线定义通道中心，camera 和 `lookAt` 都沿同一条路径前进，所以镜头始终顺着通道走。`map` 先用 gyroid-like `dot(cos(p), sin(p.yzx))` 做洞穴基底，再把 `p.xy` 减去路径偏移，叠加椭圆隧道、地面、屋顶截断和 `surfFunc` 的 cellular 纹理扰动。
+
+`cellTile` 是一个低成本 3D cellular pattern：在同一 tile 中放四个球形对象并做旋转/最小值，不使用循环和 hash。这个 cellular 层直接扰动 SDF，另外还有 texture bump 和函数 bump。渲染上用 128 步 sphere tracing、四面体法线、soft shadow、AO、三向纹理采样、mist 积分和暖色天空反射。
+
+## 重写简介
+
+一个沿正弦路径前进的沙漠洞穴 raymarch 场景。它用 gyroid 生成洞体，用快速 cellular tile 破坏洞壁规则性，再通过路径同步相机、岩石纹理 bump、雾和暖色光照做出沙岩通道的深度感。
+
+## 可复用技巧
+
+- 通道类场景要让 camera path 和 SDF path 使用同一函数，转弯才自然。
+- 直接 raymarch 高成本 Voronoi 前，可用固定多对象 tile 近似 cellular 岩壁。
+- 地形/洞穴适合把 SDF 大形、函数 bump、纹理 bump 分成三层处理。
+- 雾和天光反射能掩盖远处 marching 误差，并增强尺度感。
+
+## 局限
+
+- 场景强依赖固定 forward camera，换视角后构图不一定成立。
+- cellular tile 是视觉近似，不是真实 Voronoi，局部重复可能可见。
+- 单 pass 中包含 SDF、纹理、bump、雾和光照，调参耦合较重。

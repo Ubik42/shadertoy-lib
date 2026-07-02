@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-038
-- 状态：456 / 663
+- 批次：top-liked representative batches 001-039
+- 状态：468 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -471,3 +471,15 @@
 | Liquid in glass | `shaders/3tfcRS-Liquid_in_glass.md` |
 | Fractal Explorer DOF | `shaders/MdyGRW-Fractal_Explorer_DOF.md` |
 | Warp speed | `shaders/Msl3WH-Warp_speed.md` |
+| Desert Passage | `shaders/XtyGzc-Desert_Passage.md` |
+| SmoothLife(L) | `shaders/XtdSDn-SmoothLife_L_.md` |
+| Shuffle box | `shaders/7t3SW8-Shuffle_box.md` |
+| DULL SKULL - Prologue | `shaders/4XsfDs-DULL_SKULL_-_Prologue.md` |
+| Raymarching Basic | `shaders/Ml2XRD-Raymarching_Basic.md` |
+| Full Scene Radial Blur | `shaders/XsKGRW-Full_Scene_Radial_Blur.md` |
+| Lover | `shaders/fsjyR3-Lover.md` |
+| Desire Crystal | `shaders/flfyRS-Desire_Crystal.md` |
+| Painting with Code Demo | `shaders/dtSfzR-Painting_with_Code_Demo.md` |
+| Futuristic 3D circle | `shaders/WsG3D3-Futuristic_3D_circle.md` |
+| Kelp Forest | `shaders/llcSz8-Kelp_Forest.md` |
+| Cloud raymarching | `shaders/WslGWl-Cloud_raymarching.md` |

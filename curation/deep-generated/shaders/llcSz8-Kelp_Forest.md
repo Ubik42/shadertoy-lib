@@ -1,0 +1,38 @@
+# Kelp Forest
+
+```yaml
+id: llcSz8
+name: Kelp Forest
+author: BigWIngs
+source_url: https://www.shadertoy.com/view/llcSz8
+local_folder: assets/love-top-1000/000176-llcSz8-Kelp_Forest
+render_sample: artifacts/render-samples/llcSz8-Kelp_Forest.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是水下海带森林，蓝色水体中有一条大鱼居中游过，后方有多条小鱼、竖直海带和气泡。画面有水下散射、caustics 和柔和背景光，整体偏插画化但空间感完整。
+
+## 代码理解
+
+单 Image pass，带 musicstream 输入但本地截图仍能渲染画面。代码可开关 `FISH_ONLY`、`KELP`、`BUBBLES`。场景对象用 SDF/距离估计组合：`Fish` 用 scale sphere、round box、fin/tail/eye 等局部距离塑形；`Kelp` 用重复 cell 和 twist/sway 做海带；`SmallBubbles` 用重复格和带噪球体生成气泡。
+
+`map(p, rd)` 是重点：对鱼、海带、气泡分别用 `Repeat` 空间分块，并根据 hash 决定当前 cell 是否真正有对象；如果没有对象，用 `SkipCell` 直接跳到下一个 cell，避免在空格中细 march。`castRay` 最多 `MAX_STEPS`，`render` 根据 material id 选择 `FishMaterial`、`BubbleMaterial`、`KelpMaterial`。背景由 `background` 给出水下渐变和 god rays，`WaterSurface` 做水面扰动，`Caustics` 给鱼和海带补光，最后加 fog 混向蓝色水体。
+
+## 重写简介
+
+一个程序化水下生态 raymarch 场景。它用重复 cell 随机放置鱼、海带和气泡，并通过 `SkipCell` 跳过空 cell 降低成本，再用水下背景、caustics、SSS/fresnel 和 fog 塑造海带森林的蓝色体积感。
+
+## 可复用技巧
+
+- 大量重复对象不要逐步 march 空区域，cell 为空时直接 `SkipCell`。
+- 水下场景的可信度很大程度来自背景梯度、god rays、caustics 和 fog。
+- 鱼类材质可以把 body/fin/eye 的距离辅助量保存在自定义 `de` 结构里。
+- 用宏开关拆鱼、海带、气泡，方便性能调试和素材学习。
+
+## 局限
+
+- 作者说明完整效果很重，全屏会压垮高端老显卡。
+- musicstream 输入没有成为当前截图重点，本地预览可能缺少原始音频响应。
+- 角色和海带建模参数多，改造成通用海洋生态系统需要模块化重写。

@@ -1,0 +1,38 @@
+# Full Scene Radial Blur
+
+```yaml
+id: XsKGRW
+name: Full Scene Radial Blur
+author: Shane
+source_url: https://www.shadertoy.com/view/XsKGRW
+local_folder: assets/love-top-1000/000177-XsKGRW-Full_Scene_Radial_Blur
+render_sample: artifacts/render-samples/XsKGRW-Full_Scene_Radial_Blur.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是一个被强烈径向拖曳的抽象场景，中心偏右形成黑色焦点，橙色和灰色结构向外放射，效果接近 god rays / radial blur。它把一个简单 raymarched lattice 场景处理成早期 demo 风格的强光拖影。
+
+## 代码理解
+
+两 pass。Buffer A 生成底图场景：`map` 是正弦 lattice 表面，带小 bump 和三平面纹理；`logBisectTrace` 用 Nimitz 风格 log-bisection 追踪难命中的超越函数表面；命中后使用四面体法线、tri-planar bump、AO、soft shadow、fresnel 和暖色背景。相机沿 `camPath(iTime)` 前进，并把 ray 随时间旋转。
+
+Image pass 才是作品重点。它从当前像素 `uv` 出发，计算指向伪光源焦点的 `dTuv`，先取原图 0.25，再用 `SAMPLES = 24` 沿径向方向逐步采样 `iChannel0`，每次乘以衰减中的 `weight`。采样前用 hash jitter 打散 banding，最后乘一个以焦点为中心的 spotlight，再 smoothstep 和 sqrt。
+
+## 重写简介
+
+一个展示全场景径向模糊/god rays 后处理的 shader。Buffer A 只负责提供高对比 raymarched lattice，Image pass 沿屏幕焦点方向重复采样并衰减累积，让整个场景像被强光从焦点向外拉伸。
+
+## 可复用技巧
+
+- 径向 blur 最好拆成独立 Image pass，输入可以是任意场景 buffer。
+- 每个像素沿 `uv - focus` 方向多次回采样即可得到 god rays 基础形态。
+- 少样本 radial blur 必须加 jitter，否则会出现明显条带。
+- blur 场景底图应保持简单高对比，复杂材质会被拖影吞掉。
+
+## 局限
+
+- 焦点跟随的是伪光源屏幕偏移，不是真实投影出来的灯位。
+- 后处理不会考虑遮挡体积，只是屏幕空间拖影。
+- 24 次采样对全屏后处理仍有成本，移动端需要降样本或分辨率。
