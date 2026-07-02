@@ -7,39 +7,33 @@ author: XT95
 source_url: https://www.shadertoy.com/view/Dtl3WS
 local_folder: assets/love-top-1000/000147-Dtl3WS-Path_Tracing_Disney_BSDF_
 thumbnail: assets/love-top-1000/000147-Dtl3WS-Path_Tracing_Disney_BSDF_/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/Dtl3WS-Path_Tracing_Disney_BSDF_.png
+deep_status: reviewed_visual_and_code_path_tracing_visual_only
 draft_source: curation/generated/shaders/Dtl3WS-Path_Tracing_Disney_BSDF_.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Path Tracing (Disney BSDF) 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例。
+本地截图是室内茶具 path tracing 场景：木纹桌面上有白色茶壶、透明玻璃茶杯和深色茶水，右上角有明亮矩形面光，桌面上可以看到噪声尚未完全收敛的采样颗粒。玻璃杯边缘、茶水吸收、白瓷茶壶高光和木纹 bump 都可读，说明本地 renderer 已能跑出主要视觉；但由于依赖 keyboard/cubemap/buffer 反馈，当前仍标为 visual-only。
 
-原始标签包括：pathtracing, pbr, ggx, disney, bsdf。
-
-原始描述线索：Tea time!
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述 Tea time!，源码注释说明这是为清晰度而写的 Disney BSDF path tracer，包含 diffuse、specular 和 transmittance 三部分。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 high。
+这是 Common + Buffer A + Buffer B + Image 的多 pass path tracer。
 
-主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+关键路径：
 
-- GLSL 行数：1022
-- GLSL 字节数：26956
-- 主要函数名：`ACES`, `D_GTR`, `F_Schlick`, `Fresnel`, `GGXVNDFPdf`, `GeometryTerm`, `RGBToYCoCg`, `SampleGGXVNDF`, `SmithG`, `YCoCgToRGB`, `basis`, `bowl`, `box`, `boxLight`, `bumpMapping`, `cosineSampleHemisphere`, `evalDisneyDiffuse`, `evalDisneySpecularReflection`, `evalDisneySpecularRefraction`, `frand`, `frand2`, `frand3`, `hash3`, `lookat`, `luma`, `mainImage`, `map`, `normal`, `pathtrace`, `rand`, `readData1`, `readData3`, `readData4`, `rot`, `sampleDisneyBSDF`, `smax`, `smin`, `srand`, `tea`, `teapot`, `teapot2`, `tex3D`, `toLocal`, `toWorld`, `trace`, `writeData`
+- Common 定义随机数、采样、Fresnel、Schlick、GTR/GGX、Smith geometry、GGX VNDF sampling、tri-planar bump、camera data IO 和 SDF scene。
+- 场景几何由 `teapot()` / `teapot2()`、`bowl()`、`tea()`、`boxLight()` 和地面 `p.y` 组成，`map()` 返回最近距离。
+- `tex3D()` / `bumpMapping()` 用木纹 texture 做桌面 tri-planar bump，`getMaterial()` 根据 `map()` 命中的对象分配白瓷、玻璃杯、茶水、面光和金属/粗糙地面材质。
+- `sampleDisneyBSDF()` 根据 diffuse、specular reflection、specular refraction 的权重选择 lobe：diffuse 用 cosine hemisphere，反射/折射用 GGX VNDF 微表面法线。
+- `pathtrace()` 最多 8 bounce，遇到天空时采样 cubemap，遇到 emissive box light 时累积面光；透明介质用 `State` 记录是否处于 refraction 内部，并做 Beer-style absorption。
+- Buffer A 生成 raw path traced frame，同时写入 first depth。
+- Buffer B 默认 `MODE 1` 做累积平均；也保留 MODE 2 temporal reprojection。它还读取 mouse/keyboard，W/S 控制缩放，space 或相机变化时刷新累积。
+- Image pass 从 Buffer B 读取累积结果，做 ACES tonemapping、暗角和 gamma。
 
-- bufferReads: 3
-- textureSamples: 8
-- loops: 6
-- noiseMentions: 1
-- raymarchMentions: 0
-- sdfMentions: 9
-- lightingMentions: 9
-- derivativeMentions: 0
+这个样本适合学习“在 Shadertoy buffer 体系内组织一个清晰的 PBR path tracer”：SDF 场景、BSDF 采样、介质吸收、相机状态、累积 buffer 和 tone mapping 都放在可拆分的位置。
 
 Pass 结构如下：
 
@@ -52,28 +46,28 @@ Pass 结构如下：
 
 ## 重写简介
 
-Path Tracing (Disney BSDF) 是一个以程序几何为核心的三维 shader。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、procedural noise / fbm、lighting / material shading、path tracing / ray tracing。它还会采样 cubemap、keyboard、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Disney BSDF 茶具 path tracing shader。它用 SDF 建模茶壶、玻璃杯、茶水和面光，在 Buffer A 中按 diffuse/specular/refraction lobe 采样 Disney 风格 BSDF，Buffer B 做帧累积和相机状态，Image pass 做 ACES 输出。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 把 BSDF 公式、SDF 场景、pathtrace loop、累积 buffer 和 tonemapping 分 pass/模块管理，复杂度会低很多。
+- 透明材质需要维护 refracted state 和 last IOR，否则玻璃/液体内外切换很容易错。
+- 用 first depth 写进 alpha，可为 temporal reprojection 或深度 rejection 留接口。
+- path tracer 场景适合先做小 SDF 物体，茶壶/茶杯比大场景更容易观察材质差异。
+- 自动截图要给累积 buffer 足够时间，否则会保留明显 Monte Carlo 噪声。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000147-Dtl3WS-Path_Tracing_Disney_BSDF_/thumbnail.jpg
-- large shader; manual follow-up recommended
+- 本地源码没有明显许可声明，复用前需要回到原始页面确认授权。
+- 当前 viewer 只做 visual-only 验证：cubemap、keyboard、mouse 和累积交互路径没有完整人工操作测试。
+- 源码注释说明 BSDF 目前只覆盖 diffuse、specular 和 transmittance，不是完整 Disney principled model。
+- 多 pass 累积依赖帧历史，相机或输入变化后需要刷新，否则会混入旧样本。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 和 `GLSL smallpt`、`Path Tracer MIS (progressive)`、`Path tracing cornellbox with MIS` 做 path tracing 主题页。
+- 把 `sampleDisneyBSDF()` 拆成 lobe 权重、采样方向、pdf 和 throughput 四段解释。
+- 给 viewer 增加“累积帧数/重置累积”显示，便于这类 shader 学习。
 
 ## 结构化初稿来源
 

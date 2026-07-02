@@ -7,67 +7,61 @@ author: Polytonic
 source_url: https://www.shadertoy.com/view/4ljGRd
 local_folder: assets/love-top-1000/000147-4ljGRd-Annotated_Ray_Tracing
 thumbnail: assets/love-top-1000/000147-4ljGRd-Annotated_Ray_Tracing/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/4ljGRd-Annotated_Ray_Tracing.png
+deep_status: reviewed_visual_and_code_ray_tracing_tutorial
 draft_source: curation/generated/shaders/4ljGRd-Annotated_Ray_Tracing.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Annotated Ray Tracing 主要归入 uncategorized: 未归类视觉效果。
+本地截图是一个基础 ray tracing 教学场景：灰色地面上有三个球体，分别是洋红小球、蓝色大球和白色小球；地面有镜面反射，球体投下硬阴影，背景是浅灰蓝色。画面构成简单，但反射、阴影、specular 和 diffuse 的差异很清楚，适合做入门教学。
 
-原始标签包括：raytracing, spheres。
-
-原始描述线索：See https://www.tinycranes.com/blog/2015/05/annotated-realtime-raytracing/
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述指向一篇 annotated realtime raytracing 博文，源码本身也包含大量英文讲解注释。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是 single image pass 的基础 ray tracer，不是 Monte Carlo path tracer。代码用显式 `struct` 定义 ray、light、material、intersection、sphere 和 plane，然后手写 sphere/plane intersection 与多次镜面反射。
 
-主要技术归类为：fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive。
+关键路径：
 
-- GLSL 行数：280
-- GLSL 字节数：14051
-- 主要函数名：`mainImage`, `radiance`
+- `struct Ray`、`Light`、`Material`、`Intersect`、`Sphere`、`Plane` 把教学概念拆得很清楚，适合初学者阅读。
+- `intersect(Ray, Sphere)` 使用 ray-sphere 求交，返回距离、法线和材质；`intersect(Ray, Plane)` 使用 ray-plane 求交。
+- `trace(ray)` 构造 3 个球和 1 个平面，按距离选择最近命中。球体位置会随 `iTime` 轻微运动。
+- `radiance(ray)` 最多循环 `max_bounces` 次；每次命中后先计算 shadow ray，如果到光源方向无遮挡就加 diffuse 光照。
+- 材质的 `specular` 决定 `mask` 保留多少反射能量，之后用 `reflect(ray.direction, hit.normal)` 生成下一条镜面反射 ray。
+- miss 时返回 ambient 和一个硬编码 spotlight 高光，最后在 `mainImage()` 里做曝光和 gamma。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 2
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 42
-- derivativeMentions: 0
+这个样本适合学习“ray tracing 基础数据结构与控制流”，比复杂 path tracer 更适合解释 intersection、shadow ray、reflection bounce 和 self-intersection epsilon。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-|  | image | `image.glsl` | - | - |
+| Image | image | `image.glsl` | - | - |
 
 ## 重写简介
 
-Annotated Ray Tracing 是一个Annotated Ray Tracing 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding、lighting / material shading、path tracing / ray tracing、temporal feedback / accumulation。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+带大量注释的基础 ray tracing 教学 shader。它用 sphere/plane intersection、shadow ray、镜面反射 bounce、diffuse/specular 材质和 epsilon 偏移构建三球一地面的教学场景，适合作为实时 ray tracer 入门代码。
 
 ## 可复用技巧
 
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 把 `Ray`、`Material`、`Intersect`、primitive 分成结构体，有助于把 ray tracing 教程写清楚。
+- shadow ray 是最小直接光照遮挡模型：从命中点沿光源方向再 trace 一次即可。
+- 镜面反射可先用固定 bounce 循环实现，再逐步扩展到随机采样 path tracing。
+- 每次生成新 ray 时用 epsilon 沿方向挪开，能避免 self-intersection 黑斑。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000147-4ljGRd-Annotated_Ray_Tracing/thumbnail.jpg
-- no external media dependency detected
+- 本地源码没有明显许可声明，复用前需要回到原始页面或博文确认授权。
+- 这是确定性 ray tracing，不含真实全局光、随机积分、BRDF 采样或降噪。
+- 几何只覆盖 sphere 和 plane，材质也只有简单 diffuse/specular 混合。
+- 画面反射和阴影适合教学，不适合作为高质量渲染参考。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 把它和 `Basic Montecarlo`、`GLSL smallpt`、`Path Tracing (Disney BSDF)` 组成 ray tracing 学习阶梯。
+- 抽出最小 “sphere + plane + shadow ray + reflection” 教程模板。
+- 在知识库里给它标注为“教学结构优先”。
 
 ## 结构化初稿来源
 

@@ -1,76 +1,76 @@
 {
-  "generatedAt": "2026-07-02T11:40:11.747Z",
+  "generatedAt": "2026-07-02T11:46:03.000Z",
   "dataDir": "D:\\cs\\ubik_playground\\shadertoy-lib\\assets\\love-top-1000",
   "samples": [
     {
-      "id": "Md3GR4",
-      "folder": "000148-Md3GR4-Meditation_for_dummies",
-      "name": "Meditation for dummies",
+      "id": "4s23WK",
+      "folder": "000147-4s23WK-Swirly_Thing",
+      "name": "Swirly Thing",
       "reason": "requested",
-      "file": "Md3GR4-Meditation_for_dummies.png",
+      "file": "4s23WK-Swirly_Thing.png",
       "canvas": {
         "canvas": true,
         "width": 804,
         "height": 452
       },
-      "screenshotBytes": 83097,
-      "url": "http://127.0.0.1:5180/preview/?id=Md3GR4"
+      "screenshotBytes": 263350,
+      "url": "http://127.0.0.1:5180/preview/?id=4s23WK"
     },
     {
-      "id": "Mst3Wr",
-      "folder": "000148-Mst3Wr-La_calanque",
-      "name": "La calanque",
+      "id": "4ljGRd",
+      "folder": "000147-4ljGRd-Annotated_Ray_Tracing",
+      "name": "Annotated Ray Tracing",
       "reason": "requested",
-      "file": "Mst3Wr-La_calanque.png",
+      "file": "4ljGRd-Annotated_Ray_Tracing.png",
       "canvas": {
         "canvas": true,
         "width": 804,
         "height": 452
       },
-      "screenshotBytes": 396466,
-      "url": "http://127.0.0.1:5180/preview/?id=Mst3Wr"
+      "screenshotBytes": 84489,
+      "url": "http://127.0.0.1:5180/preview/?id=4ljGRd"
     },
     {
-      "id": "lss3WS",
-      "folder": "000148-lss3WS-Relentless",
-      "name": "Relentless",
+      "id": "4sdGzs",
+      "folder": "000147-4sdGzs-Radiolarian_3",
+      "name": "Radiolarian #3",
       "reason": "requested",
-      "file": "lss3WS-Relentless.png",
+      "file": "4sdGzs-Radiolarian_3.png",
       "canvas": {
         "canvas": true,
         "width": 804,
         "height": 452
       },
-      "screenshotBytes": 322364,
-      "url": "http://127.0.0.1:5180/preview/?id=lss3WS"
+      "screenshotBytes": 117634,
+      "url": "http://127.0.0.1:5180/preview/?id=4sdGzs"
     },
     {
-      "id": "MdjGWc",
-      "folder": "000148-MdjGWc-smoke_columns",
-      "name": "smoke columns",
+      "id": "Dtl3WS",
+      "folder": "000147-Dtl3WS-Path_Tracing_Disney_BSDF_",
+      "name": "Path Tracing (Disney BSDF)",
       "reason": "requested",
-      "file": "MdjGWc-smoke_columns.png",
+      "file": "Dtl3WS-Path_Tracing_Disney_BSDF_.png",
       "canvas": {
         "canvas": true,
         "width": 804,
         "height": 452
       },
-      "screenshotBytes": 503150,
-      "url": "http://127.0.0.1:5180/preview/?id=MdjGWc"
+      "screenshotBytes": 545632,
+      "url": "http://127.0.0.1:5180/preview/?id=Dtl3WS"
     },
     {
-      "id": "XsX3zB",
-      "folder": "000147-XsX3zB-3d_simplex_noise",
-      "name": "3d simplex noise",
+      "id": "7tKGRc",
+      "folder": "000147-7tKGRc-Straight_Flagstone_Tiles",
+      "name": "Straight Flagstone Tiles",
       "reason": "requested",
-      "file": "XsX3zB-3d_simplex_noise.png",
+      "file": "7tKGRc-Straight_Flagstone_Tiles.png",
       "canvas": {
         "canvas": true,
         "width": 804,
         "height": 452
       },
-      "screenshotBytes": 183692,
-      "url": "http://127.0.0.1:5180/preview/?id=XsX3zB"
+      "screenshotBytes": 543717,
+      "url": "http://127.0.0.1:5180/preview/?id=7tKGRc"
     }
   ]
 }

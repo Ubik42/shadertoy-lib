@@ -7,66 +7,60 @@ author: Antonalog
 source_url: https://www.shadertoy.com/view/4s23WK
 local_folder: assets/love-top-1000/000147-4s23WK-Swirly_Thing
 thumbnail: assets/love-top-1000/000147-4s23WK-Swirly_Thing/thumbnail.png
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/4s23WK-Swirly_Thing.png
+deep_status: reviewed_visual_and_code_texture_input_cc_by_nc_sa_component
 draft_source: curation/generated/shaders/4s23WK-Swirly_Thing.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Swirly Thing 主要归入 abstract-pattern: 抽象图案 / 程序纹理；fluid-smoke-particles: 流体 / 烟雾 / 粒子。
+本地截图是绿色、灰白和深黑混合的流体旋涡纹理：画面没有明确物体边界，像一层油墨或烟雾在二维平面上被旋转流场拖拽，局部出现小涡旋和丝状拉伸。视觉目标不是模拟真实 Navier-Stokes 流体，而是用 curl/noise field 把纹理坐标反复 advect 出“流动感”。
 
-原始标签包括：noise, curl, simplex, flow。
-
-原始描述线索：Trying to make a flowy looking fluid out of various curl noise functions (courtesy of nikat and iq, thanks!)
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述说明它尝试用多种 curl noise 函数做 flowy fluid，并引用 nikat 和 iq 的 noise 代码。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是 single image pass，metadata 声明两张 texture 输入；当前核心采样主要发生在 `iChannel0`。算法结构是：用程序噪声构造二维速度场，再在一段固定步数循环里不断扭曲 UV、采样纹理并累积颜色。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；simulation: simulation / iterative state；texture-sampling: texture / media sampling。
+关键路径：
 
-- GLSL 行数：209
-- GLSL 字节数：4538
-- 主要函数名：`Rot`, `RotCS`, `field`, `hash`, `mainImage`, `noise`, `pot`, `random3`
+- `pot(pos)` 把 `pos` 与 `iTime` 组成 3D 坐标，叠加 3D simplex noise、二倍频 noise 和低频 2D noise，形成标量势函数。
+- `field(pos)` 对 `pot()` 做有限差分：分别采样 x/y 邻域，用 `vec2(-(ny-n), nx-n)/e` 得到近似旋度方向。这是画面旋涡感的核心。
+- `mainImage()` 在 25 次循环中反复采样 `iChannel0`，同时用 `field(uv)` 推进 UV，并根据推进长度增加 `lod`，让强变形区域更糊、更像流体拉伸。
+- `d` 和 `e` 是两组不同方向/尺度的纹理累积：一组直接采样 `uv+iTime*0.05`，另一组采样 `-uv.yx*3.+iTime*0.0125`，最后按累积亮度混合回主颜色。
+- 下半段包含 nikat 的 3D simplex noise 和 iq 风格 2D simplex noise；其中梯度向量又随时间旋转，进一步增强流场变化。
 
-- bufferReads: 0
-- textureSamples: 3
-- loops: 1
-- noiseMentions: 16
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 1
+这个样本适合学习“不用 buffer feedback 也能做流体感纹理”的方法：速度场来自 curl noise，历史感来自多步 UV 扭曲和纹理重采样，而不是上一帧状态。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-|  | image | `image.glsl` | 0:texture /media/a/52d2a8f514c4fd2d9866587f4d7b2a5bfa1a11a0e772077d7682deb8b3b517e5.jpg<br>1:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | - |
+| Image | image | `image.glsl` | 0:texture /media/a/52d2a8f514c4fd2d9866587f4d7b2a5bfa1a11a0e772077d7682deb8b3b517e5.jpg<br>1:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | - |
 
 ## 重写简介
 
-Swirly Thing 是一个流体、烟雾或粒子类动态效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、simulation / iterative state、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Curl noise 纹理流动 shader。它用 simplex noise 构造势函数，通过有限差分得到旋转速度场，在 25 次 UV 扭曲和纹理累积中生成绿色油墨式旋涡，是低成本流体感材质的可复用参考。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 用标量势函数的有限差分构造 `vec2(-dy, dx)`，可以快速得到近似无散度旋转流场。
+- 在一个 pass 内多次推进 UV 并累积纹理，能模拟 advect 后的拖影和拉丝感。
+- 根据 UV 推进长度增加 LOD，可以压掉强扭曲区域的 aliasing，让流体更柔和。
+- 旋转 noise 梯度向量比单纯平移 noise 更容易形成活的涡旋。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000147-4s23WK-Swirly_Thing/thumbnail.png
+- 源码包含 Nikita Miropolskiy simplex noise 的 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 组件，复用时要按该组件限制处理。
+- 它不是物理流体模拟，没有速度/压力状态，也不会和边界或物体交互。
+- 视觉强依赖输入纹理色彩；换纹理后流体观感会明显变化。
+- 第二张 texture 在本地 metadata 中存在，但当前源码关键路径主要采样 `iChannel0`，移植时要确认通道是否真的需要。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 和 `Paint streams`、`strange fluid`、`Suture Fluid` 做“流体感：UV advection vs feedback simulation”对照。
+- 抽出 `pot()` / `field()` 成 curl-noise 工具函数，供后续液体玻璃、烟雾和能量流效果复用。
+- 检查多步循环里 LOD 递增对移动端性能和模糊感的影响。
 
 ## 结构化初稿来源
 
