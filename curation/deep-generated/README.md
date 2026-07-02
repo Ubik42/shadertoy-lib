@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-040
-- 状态：480 / 663
+- 批次：top-liked representative batches 001-041
+- 状态：492 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -495,3 +495,15 @@
 | ice and fire | `shaders/MdfBzl-ice_and_fire.md` |
 | Smooth Voronoi Contours | `shaders/4sdXDX-Smooth_Voronoi_Contours.md` |
 | Abandoned base | `shaders/XsSSRW-Abandoned_base.md` |
+| Angels | `shaders/lssGRM-Angels.md` |
+| Ray Marching: Part 6 | `shaders/4tcGDr-Ray_Marching_Part_6.md` |
+| It's a Question of Time | `shaders/lljfRD-It_s_a_Question_of_Time.md` |
+| tardigrade | `shaders/ldcyW4-tardigrade.md` |
+| Shield [284] | `shaders/cltfRf-Shield_284_.md` |
+| cube wave 3 | `shaders/lcSGDD-cube_wave_3.md` |
+| Jeweled Vortex | `shaders/fdjfDc-Jeweled_Vortex.md` |
+| Asymmetric Hexagon Landscape | `shaders/tdtyDs-Asymmetric_Hexagon_Landscape.md` |
+| Frozen Lake | `shaders/MsXyzN-Frozen_Lake.md` |
+| Metaballs - Quintic | `shaders/ld2GRz-Metaballs_-_Quintic.md` |
+| Voronoi - basic | `shaders/MslGD8-Voronoi_-_basic.md` |
+| a study of glass | `shaders/lttBzN-a_study_of_glass.md` |

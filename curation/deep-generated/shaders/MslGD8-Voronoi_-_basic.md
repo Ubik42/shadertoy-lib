@@ -1,0 +1,38 @@
+# Voronoi - basic
+
+```yaml
+id: MslGD8
+name: Voronoi - basic
+author: iq
+source_url: https://www.shadertoy.com/view/MslGD8
+local_folder: assets/love-top-1000/000170-MslGD8-Voronoi_-_basic
+render_sample: artifacts/render-samples/MslGD8-Voronoi_-_basic.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是彩色 2D Voronoi 图案，cell 以蓝、黄、红、青等颜色区分，内部有从 feature point 向边界渐暗的阴影，每个 cell 中心有黑点。
+
+## 代码理解
+
+单 Image pass，无外部输入。`hash(vec2)` 把 cell ID 映射成二维随机点。`voronoi` 对当前坐标 `x` 取 `floor/fract`，遍历 3x3 邻域，计算每个 feature point 到当前点的平方距离。feature point 不是静态 `o`，而是 `0.5+0.5*sin(iTime+TAU*o)`，所以点会在 cell 内周期运动。
+
+函数返回两个值：最近距离 `sqrt(m.x)` 和 cell id 的简单编码 `m.y+m.z`。主函数用 `(14+6*sin(.2*time))*p` 控制整体频率，再用 cell id 走 cosine palette。颜色乘 `1-.4*d^2` 做中心到边界的衰减，并在 `c.x<.09` 附近减色，画出 feature point 黑点。
+
+## 重写简介
+
+一个最小 2D Voronoi/Worley 教学 shader。它遍历 3x3 邻域找最近 feature point，返回距离和 cell ID，并用动画 feature point、palette 和距离衰减生成彩色细胞图案。
+
+## 可复用技巧
+
+- 基础 Voronoi 只需当前 cell 周围 3x3 feature points。
+- 返回距离和 cell ID，可以同时做边界/中心效果和随机配色。
+- 让 feature point 在 cell 内用 sin 动起来，可以保持拓扑变化但不需要重新生成数据。
+- 用距离直接调暗 cell 边缘，是最便宜的体积感处理。
+
+## 局限
+
+- 只计算最近点距离，没有第二近距离，所以不能直接画准确 cell border。
+- cell id 用 `o.x+o.y` 编码，可能有颜色碰撞。
+- 作为基础教程很清晰，但复杂纹理需要增加 F2、边界距离或多层噪声。

@@ -1,174 +1,174 @@
 {
-  "generatedAt": "2026-07-02T02:45:12.943Z",
+  "generatedAt": "2026-07-02T02:53:30.024Z",
   "dataDir": "D:\\cs\\ubik_playground\\shadertoy-crawler\\assets\\love-top-1000",
   "samples": [
     {
-      "id": "MdlyDs",
-      "folder": "000175-MdlyDs-Volumetric_Stanford_Bunny",
-      "name": "Volumetric Stanford Bunny",
+      "id": "lssGRM",
+      "folder": "000172-lssGRM-Angels",
+      "name": "Angels",
       "reason": "requested",
-      "file": "MdlyDs-Volumetric_Stanford_Bunny.png",
+      "file": "lssGRM-Angels.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 449192,
-      "url": "http://127.0.0.1:5181/preview/?id=MdlyDs"
+      "screenshotBytes": 376948,
+      "url": "http://127.0.0.1:5181/preview/?id=lssGRM"
     },
     {
-      "id": "XsfGD4",
-      "folder": "000175-XsfGD4-Woods",
-      "name": "Woods",
+      "id": "4tcGDr",
+      "folder": "000172-4tcGDr-Ray_Marching_Part_6",
+      "name": "Ray Marching: Part 6",
       "reason": "requested",
-      "file": "XsfGD4-Woods.png",
+      "file": "4tcGDr-Ray_Marching_Part_6.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 696858,
-      "url": "http://127.0.0.1:5181/preview/?id=XsfGD4"
+      "screenshotBytes": 43447,
+      "url": "http://127.0.0.1:5181/preview/?id=4tcGDr"
     },
     {
-      "id": "XtfXDN",
-      "folder": "000175-XtfXDN-_SIG15_Oblivion",
-      "name": " [SIG15] Oblivion",
+      "id": "lljfRD",
+      "folder": "000172-lljfRD-It_s_a_Question_of_Time",
+      "name": "It's a Question of Time",
       "reason": "requested",
-      "file": "XtfXDN-_SIG15_Oblivion.png",
+      "file": "lljfRD-It_s_a_Question_of_Time.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 332722,
-      "url": "http://127.0.0.1:5181/preview/?id=XtfXDN"
+      "screenshotBytes": 283976,
+      "url": "http://127.0.0.1:5181/preview/?id=lljfRD"
     },
     {
-      "id": "DlySDD",
-      "folder": "000175-DlySDD-Nebula_Explained",
-      "name": "Nebula Explained",
+      "id": "ldcyW4",
+      "folder": "000172-ldcyW4-tardigrade",
+      "name": "tardigrade",
       "reason": "requested",
-      "file": "DlySDD-Nebula_Explained.png",
+      "file": "ldcyW4-tardigrade.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 6218,
-      "url": "http://127.0.0.1:5181/preview/?id=DlySDD"
+      "screenshotBytes": 6750,
+      "url": "http://127.0.0.1:5181/preview/?id=ldcyW4"
     },
     {
-      "id": "43jXWt",
-      "folder": "000175-43jXWt-Saturday_weirdness",
-      "name": "Saturday weirdness",
+      "id": "cltfRf",
+      "folder": "000172-cltfRf-Shield_284_",
+      "name": "Shield [284]",
       "reason": "requested",
-      "file": "43jXWt-Saturday_weirdness.png",
+      "file": "cltfRf-Shield_284_.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 190644,
-      "url": "http://127.0.0.1:5181/preview/?id=43jXWt"
+      "screenshotBytes": 350419,
+      "url": "http://127.0.0.1:5181/preview/?id=cltfRf"
     },
     {
-      "id": "Ml2GWy",
-      "folder": "000174-Ml2GWy-Fractal_Tiling",
-      "name": "Fractal Tiling",
+      "id": "lcSGDD",
+      "folder": "000172-lcSGDD-cube_wave_3",
+      "name": "cube wave 3",
       "reason": "requested",
-      "file": "Ml2GWy-Fractal_Tiling.png",
+      "file": "lcSGDD-cube_wave_3.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 517198,
-      "url": "http://127.0.0.1:5181/preview/?id=Ml2GWy"
+      "screenshotBytes": 245853,
+      "url": "http://127.0.0.1:5181/preview/?id=lcSGDD"
     },
     {
-      "id": "4ddcRn",
-      "folder": "000174-4ddcRn-stochastic_path_tracer_v1",
-      "name": "stochastic path tracer v1",
+      "id": "fdjfDc",
+      "folder": "000172-fdjfDc-Jeweled_Vortex",
+      "name": "Jeweled Vortex",
       "reason": "requested",
-      "file": "4ddcRn-stochastic_path_tracer_v1.png",
+      "file": "fdjfDc-Jeweled_Vortex.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 625602,
-      "url": "http://127.0.0.1:5181/preview/?id=4ddcRn"
+      "screenshotBytes": 414732,
+      "url": "http://127.0.0.1:5181/preview/?id=fdjfDc"
     },
     {
-      "id": "XdcfDf",
-      "folder": "000174-XdcfDf-Underground_Passageway",
-      "name": "Underground Passageway",
+      "id": "tdtyDs",
+      "folder": "000172-tdtyDs-Asymmetric_Hexagon_Landscape",
+      "name": "Asymmetric Hexagon Landscape",
       "reason": "requested",
-      "file": "XdcfDf-Underground_Passageway.png",
+      "file": "tdtyDs-Asymmetric_Hexagon_Landscape.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 658284,
-      "url": "http://127.0.0.1:5181/preview/?id=XdcfDf"
+      "screenshotBytes": 320341,
+      "url": "http://127.0.0.1:5181/preview/?id=tdtyDs"
     },
     {
-      "id": "MsXfz4",
-      "folder": "000174-MsXfz4-Path_Tracer_MIS_progressive_",
-      "name": "Path Tracer MIS (progressive)",
+      "id": "MsXyzN",
+      "folder": "000171-MsXyzN-Frozen_Lake",
+      "name": "Frozen Lake",
       "reason": "requested",
-      "file": "MsXfz4-Path_Tracer_MIS_progressive_.png",
+      "file": "MsXyzN-Frozen_Lake.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 6600,
-      "url": "http://127.0.0.1:5181/preview/?id=MsXfz4"
+      "screenshotBytes": 619895,
+      "url": "http://127.0.0.1:5181/preview/?id=MsXyzN"
     },
     {
-      "id": "MdfBzl",
-      "folder": "000174-MdfBzl-ice_and_fire",
-      "name": "ice and fire",
+      "id": "ld2GRz",
+      "folder": "000171-ld2GRz-Metaballs_-_Quintic",
+      "name": "Metaballs - Quintic",
       "reason": "requested",
-      "file": "MdfBzl-ice_and_fire.png",
+      "file": "ld2GRz-Metaballs_-_Quintic.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 260351,
-      "url": "http://127.0.0.1:5181/preview/?id=MdfBzl"
+      "screenshotBytes": 317922,
+      "url": "http://127.0.0.1:5181/preview/?id=ld2GRz"
     },
     {
-      "id": "4sdXDX",
-      "folder": "000173-4sdXDX-Smooth_Voronoi_Contours",
-      "name": "Smooth Voronoi Contours",
+      "id": "MslGD8",
+      "folder": "000170-MslGD8-Voronoi_-_basic",
+      "name": "Voronoi - basic",
       "reason": "requested",
-      "file": "4sdXDX-Smooth_Voronoi_Contours.png",
+      "file": "MslGD8-Voronoi_-_basic.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 283626,
-      "url": "http://127.0.0.1:5181/preview/?id=4sdXDX"
+      "screenshotBytes": 364452,
+      "url": "http://127.0.0.1:5181/preview/?id=MslGD8"
     },
     {
-      "id": "XsSSRW",
-      "folder": "000173-XsSSRW-Abandoned_base",
-      "name": "Abandoned base",
+      "id": "lttBzN",
+      "folder": "000170-lttBzN-a_study_of_glass",
+      "name": "a study of glass",
       "reason": "requested",
-      "file": "XsSSRW-Abandoned_base.png",
+      "file": "lttBzN-a_study_of_glass.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 196266,
-      "url": "http://127.0.0.1:5181/preview/?id=XsSSRW"
+      "screenshotBytes": 25288,
+      "url": "http://127.0.0.1:5181/preview/?id=lttBzN"
     }
   ]
 }
