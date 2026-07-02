@@ -44,10 +44,10 @@ npm run knowledge:query -- --id=XtyGWD --json
 - `simulation-fluid` (128): Simulation / Fluid State
 - `patterns-geometry` (251): Patterns / Geometry / Tiling
 - `space-energy` (218): Space / Fire / Energy
-- `audio-sound` (140): Audio / Sound
+- `audio-sound` (142): Audio / Sound
 - `interaction-game-ui` (224): Interaction / Game / UI
 - `texture-media` (472): Texture / Media Sampling
 - `optimization-code-golf` (80): Optimization / Code Golf
-- `visual-composition` (412): Visual Composition / Style
+- `visual-composition` (413): Visual Composition / Style
 
 Indexed shader count: 663

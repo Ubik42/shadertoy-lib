@@ -40,3 +40,13 @@ Image 中有明确音乐/part 时间结构：`ibpm`、`per`、`g_part`、`g_beat
 - 画面强依赖作者调好的时间线和配色，拆出来单独复用需要重调。
 - 高度场渲染适合山脉，不适合任意封闭几何。
 - 本地预览没有音乐同步，只验证了视觉帧和源码结构。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 missing-media、media-runtime-audit、multi-pass feedback 和 preview-capability-gap；需要把 4KiB intro 时间线、fbm 缓存和 musicstream 缺口明确标注。
+- Pass / 状态结构：Common 提供 hash、旋转、fbm 和工具函数。Buffer A 输出高分辨率 fbm 缓存；Buffer B 输出低分辨率 fbm 缓存；Image 读取两张噪声缓存和 SoundCloud musicstream，按 intro 时间线渲染山脉飞行、天空、地面、行星和内发光山体。
+- 核心算法：`ibpm`、`per`、`g_part`、`g_beat` 管理音乐段落；`cam_path()`/导数控制飞行相机和倾斜。`hf()` 从高/低 fbm texture 采样高度，`rayMarch()` 对高度场前进；`skyRender()` 生成太阳、城市、行星和火箭段落，`groundRender()` 生成霓虹网格/道路，`sceneRender()` 混合山体反射、内发光和 `exp(absorbCol)` 式透射。
+- 资源判断：缺口是 Virgill SoundCloud musicstream；没有模型、视频、sound pass 或 volume。视觉主体和 CC0/MIT 注释链路已在源码中，适合作为可学习 demo 架构。
+- 当前预览问题：没有音乐同步时只能验证视觉帧，不能还原 part/beat 对 flash 和段落变化的完整驱动；前端应允许按时间点采样。
+- 知识库用途：适合作为“4KiB intro shader 架构”“高低 fbm buffer 缓存”“音乐时间线驱动画面段落”“synthwave 高度场山脉飞行”的案例。

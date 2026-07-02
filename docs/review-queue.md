@@ -7,16 +7,16 @@ Source index: `curation/knowledge/generated/shader-index.json`
 - Shader records: 663
 - Queued records: 337
 - P0: 0
-- P1: 144
-- P2: 193
+- P1: 139
+- P2: 198
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 144 |
-| P2 | 193 |
+| P1 | 139 |
+| P2 | 198 |
 
 ## Category Counts
 
@@ -25,8 +25,8 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | complex-technique | 229 |
 | top-200-audit | 200 |
 | multi-pass-feedback | 167 |
+| second-pass-reviewed | 110 |
 | preview-capability-gap | 105 |
-| second-pass-reviewed | 105 |
 | media-runtime-audit | 94 |
 | interaction-audit | 58 |
 | missing-media | 56 |
@@ -69,15 +69,10 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 53 | [Selfie Girl<br>复杂的程序化角色 SDF shader](../curation/deep-generated/shaders/WsSBzh-Selfie_Girl.md) | WsSBzh | media-runtime-audit, multi-pass-feedback, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 29).<br>Deep status needs follow-up: reviewed_code_render_failed.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 53 | [Clickable Starfield<br>可点击的程序化星场/宇宙浏览 shader](../curation/deep-generated/shaders/XlcSDr-Clickable_Starfield.md) | XlcSDr | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 52 | [Bricks Game<br>完整的 Shadertoy 打砖块游戏](../curation/deep-generated/shaders/MddGzf-Bricks_Game.md) | MddGzf | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 71).<br>Preview capability is missing-media.<br>1 missing media input(s). |
-| P1 | 52 | [Campfire at night<br>高完成度的夜间篝火 shader](../curation/deep-generated/shaders/Wtc3W2-Campfire_at_night.md) | Wtc3W2 | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 181).<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
-| P1 | 52 | [Lattice Boltzmann<br>基于格子 Boltzmann 思路的二维流体 shader](../curation/deep-generated/shaders/WdyGzy-Lattice_Boltzmann_.md) | WdyGzy | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 192).<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 52 | [in my crawl space<br>4k intro 移植的灰度通道 raymarch shader](../curation/deep-generated/shaders/ttlXRf-in_my_crawl_space.md) | ttlXRf | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Path tracing / ray tracing topic needs second-pass explanation. |
-| P1 | 52 | [Morning Commute<br>清晨列车通勤场景](../curation/deep-generated/shaders/wdKBz1-Morning_Commute.md) | wdKBz1 | media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 52 | [Fractal Explorer Multi-res.<br>可交互的 Mandalay 分形浏览器](../curation/deep-generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md) | MdV3Wz | complex-technique, interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs second-pass explanation. |
-| P1 | 52 | [MountainBytes: PPPP 4KiB Windows<br>4KiB intro 风格的紫色霓虹山脉飞行 shader](../curation/deep-generated/shaders/lX2GzD-MountainBytes_PPPP_4KiB_Windows.md) | lX2GzD | media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 52 | [Castaway<br>海滩与浅海完整场景 shader](../curation/deep-generated/shaders/wt3XDj-Castaway.md) | wt3XDj | complex-technique, interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs second-pass explanation. |
 | P1 | 51 | [[4k] Fantasy Escape<br>Pico-8 风格 4k intro 时间轴 shader](../curation/deep-generated/shaders/7lcczj-_4k_Fantasy_Escape.md) | 7lcczj | media-runtime-audit, missing-media, preview-capability-gap, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_visual_and_code_musicstream_limited.<br>Preview capability is missing-media.<br>1 missing media input(s). |
-| P1 | 50 | [Simplicity Galaxy<br>音乐响应的分形星云 shader](../curation/deep-generated/shaders/MslGWN-Simplicity_Galaxy.md) | MslGWN | complex-technique, media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 38).<br>Simulation / fluid topic needs second-pass explanation.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P1 | 50 | [galaxy3<br>二维程序化旋涡星系](../curation/deep-generated/shaders/Xsl3zX-galaxy3.md) | Xsl3zX | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 81).<br>Preview capability is visual-only.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P1 | 50 | [Supernova remnant<br>超新星残骸体积云渲染器](../curation/deep-generated/shaders/MdKXzc-Supernova_remnant.md) | MdKXzc | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 113).<br>Preview capability is visual-only.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P1 | 50 | [Orbital Megastructure<br>用单个 GLSL shader 程序化建模的轨道环形城市](../curation/deep-generated/shaders/WlKXzm-Orbital_Megastructure.md) | WlKXzm | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 128).<br>Preview capability is visual-only.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
@@ -117,5 +112,10 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 45 | [[SIG15] Fight Club End Scene<br>Fight Club 结尾音画场景 shader](../curation/deep-generated/shaders/ltlXzl-_SIG15_Fight_Club_End_Scene.md) | ltlXzl | complex-technique, media-runtime-audit, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_visual_and_code_sound_limited.<br>Simulation / fluid topic needs second-pass explanation.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P1 | 44 | [Heartfelt<br>屏幕空间雨窗 shader](../curation/deep-generated/shaders/ltffzl-Heartfelt.md) | ltffzl | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 8).<br>Preview capability is missing-media.<br>2 missing media input(s). |
 | P1 | 44 | [Fractal Land<br>卡通化分形飞行场景](../curation/deep-generated/shaders/XsBXWt-Fractal_Land.md) | XsBXWt | media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 10).<br>Contains sound pass; needs audio render/listening sample.<br>Uses music/musicstream FFT input. |
+| P1 | 44 | [Tribute - Journey!<br>Journey 风格的程序化沙漠场景](../curation/deep-generated/shaders/ldlcRf-Tribute_-_Journey_.md) | ldlcRf | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 19).<br>Preview capability is missing-media.<br>1 missing media input(s). |
+| P1 | 44 | [Paint streams<br>像素粒子追踪的保守流体/颜料流 shader](../curation/deep-generated/shaders/WtfyDj-Paint_streams.md) | WtfyDj | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 35).<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
+| P1 | 44 | [[2TC 15] Mystery Mountains<br>极限压缩的程序化山脉 shader](../curation/deep-generated/shaders/llsGW7-_2TC_15_Mystery_Mountains.md) | llsGW7 | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 73).<br>Preview capability is missing-media.<br>1 missing media input(s). |
+| P1 | 44 | [Rock-Paper-Scissor-4D<br>四通道循环反应扩散反馈系统](../curation/deep-generated/shaders/4sK3RD-Rock-Paper-Scissor-4D.md) | 4sK3RD | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 99).<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
+| P1 | 44 | [Analytic Motionblur 2D<br>解析 2D 运动模糊示例](../curation/deep-generated/shaders/MdSGDm-Analytic_Motionblur_2D.md) | MdSGDm | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 147).<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | ... | ... | ... | ... | ... | 257 more in JSON report |
 

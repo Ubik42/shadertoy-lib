@@ -36,3 +36,13 @@ deep_status: reviewed_visual_and_code
 - 没有真实天体数据、星系旋臂动力学或体积遮挡。
 - 颜色主题偏单一，当前截图主要是绿色星云。
 - 结构可控性弱，适合作背景而非具体星系设计。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 complex-technique、media-runtime-audit 和 top-200 audit；需要把本地 music 输入与分形星云主体分开说明。
+- Pass / 状态结构：单 Image pass，输入本地 music mp3 `/media/a/3c33c415862bb7964d256f4749408247da6596f2167dca2c86cc38f83c244aa6.mp3`。没有 buffer、模型、视频、musicstream、sound pass 或 volume。
+- 核心算法：`field()` 和 `field2()` 分别迭代 26/18 次 `p = abs(p)/dot(p,p) + offset`，生成两层不同尺度的 fractal inversion 星云；`freqs[0..3]` 从 `iChannel0` 采样音乐频段，调制密度、颜色和亮度；`nrand3()` 在屏幕格点上生成稀疏星点，配合边缘衰减 `v` 形成中心暗区和视差层。
+- 资源判断：这是本地 music 资源，不是 SoundCloud musicstream；如果 mp3 已落地，前端可做频谱 fallback/播放策略。视觉主体仍是程序分形，不依赖外部星云图。
+- 当前预览状态：静态截图可信，但只代表某个音频频谱状态；无音频或静态频谱时颜色/亮度会弱化。
+- 知识库用途：适合作为“fractal inversion galaxy”“音乐频谱调色”“双层视差星云”“hash 星点背景”的轻量宇宙背景案例。

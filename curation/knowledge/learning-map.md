@@ -107,12 +107,12 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Meta CRT | 把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader... | `4dlyWX` | P_Malin | 400 | [doc](../deep-generated/shaders/4dlyWX-Meta_CRT.md) | 一个把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shadertoy 里的工程样本。它先模拟文本屏幕和 BASIC 状态，再把屏幕贴到三维 CRT 电视上，通过 scanline、RGB 子像素、干扰噪声、景深、运动模糊和 TAA 表现真实老式显示器质感。 |
 | curtain and ball | 多 buffer 布料物理实验 | `MldXWX` | archee | 324 | [doc](../deep-generated/shaders/MldXWX-curtain_and_ball.md) | 一个多 buffer 布料物理实验。它在纹理中保存 128x64 布点的位置和速度，通过弹簧/阻尼/重力/风和球体碰撞逐帧更新，再用过采样体素式 raycast 把布点云渲染成一张被红球挤压的悬挂帘布。 |
 | Sinuous | 用粒子和反馈伪装流体的多 pass shader | `4sGSDw` | nimitz | 304 | [doc](../deep-generated/shaders/4sGSDw-Sinuous.md) | 一个用粒子和反馈伪装流体的多 pass shader。Buffer A 在平滑噪声角度场中更新粒子速度和位置；Buffer B 遍历粒子绘制亮点，并把上一帧结果衰减反馈成拖尾；Image pass 做最终反相调色，形成浅底青绿色的丝状流线。 |
+| Campfire at night | 高完成度的夜间篝火 shader | `Wtc3W2` | Maurogik | 280 | [doc](../deep-generated/shaders/Wtc3W2-Campfire_at_night.md) | 一个高完成度的夜间篝火 shader。它用 SDF 生成木柴、火坑石块和煤炭，用重复空间与噪声扰动塑造火焰体积，再在 raymarch 中同时积分实体表面和发光介质，配合 TAA、bloom 和区域光形成真实的夜间火光。 |
+| Lattice Boltzmann | 基于格子 Boltzmann 思路的二维流体 shader | `WdyGzy` | wyatt | 271 | [doc](../deep-generated/shaders/WdyGzy-Lattice_Boltzmann_.md) | 一个基于格子 Boltzmann 思路的二维流体 shader。它用四通道存储上下左右方向的分布，通过压力梯度、速度回溯、边界交换和粘性混合推进流场，再让坐标场随流体变形输入图像，最后用法线高光和 glow 可视化。 |
 | Outrun The Rain | 雨中 synthwave 驾驶场景 | `ltccRl` | irwatts | 220 | [doc](../deep-generated/shaders/ltccRl-Outrun_The_Rain.md) | 一个雨中 synthwave 驾驶场景。Buffer A 用少量 texel 维护 64 个风吹雨滴和屏幕水痕反馈，Image pass 渲染霓虹网格地面与条纹太阳，再用水痕法线折射画面，得到挡风玻璃上雨线拖曳的效果。 |
 | Candy Crush | 把完整消除游戏塞进 Shadertoy 多 pass 的例子 | `XdtSDH` | ciberxtrem | 166 | [doc](../deep-generated/shaders/XdtSDH-Candy_Crush.md) | 一个把完整消除游戏塞进 Shadertoy 多 pass 的例子。它展示了如何用 buffer 像素当内存，保存棋盘状态、鼠标输入、动画和匹配检测，再由 Image pass 画出游戏界面。 |
 | Fractal Explorer Multi-res. | 可交互的 Mandalay 分形浏览器 | `MdV3Wz` | Dave_Hoskins | 165 | [doc](../deep-generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md) | 一个可交互的 Mandalay 分形浏览器。它把相机状态、低分辨率距离预计算和全分辨率着色拆成多 pass，用粗距离作为起点加速复杂分形 raymarch。 |
 | Anisotropic surface reconstruct | SPH 粒子各向异性液体重建 shader | `csdfD2` | michael0884 | 151 | [doc](../deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md) | SPH 粒子各向异性液体重建 shader。它用多 buffer 保存粒子、密度、力和协方差，把每个粒子重建成沿局部协方差拉伸的椭球，再通过密度法线、折射、吸收和 cubemap 反射得到透明液体表面。 |
-| Moana Water Shader | 可交互的体积水体 shader | `wlsyzH` | suyoku | 150 | [doc](../deep-generated/shaders/wlsyzH-Moana_Water_Shader.md) | Moana Water Shader 是一个可交互的体积水体 shader。它用 SDF 水面入口、折射路径、Beer-Lambert 吸收、白浪泡沫、湿沙反射和云层天空组合出浅海泻湖效果，适合学习透明水体的完整渲染链路。 |
-| Castaway | 海滩与浅海完整场景 shader | `wt3XDj` | P_Malin | 150 | [doc](../deep-generated/shaders/wt3XDj-Castaway.md) | Castaway 是一个海滩与浅海完整场景 shader。它把相机状态、程序地形、岸线波、透明海水、泡沫、湿沙、云层天空和景深后处理拆到多个 pass 中，形成可游走的海岸线演示。适合学习自然场景组织、海水折射和互动相机 buffer 状态。 |
 
 ## Topic Counts
 
@@ -131,8 +131,8 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Simulation / Fluid State | 128 | [open](topics/simulation-fluid.md) |
 | Patterns / Geometry / Tiling | 251 | [open](topics/patterns-geometry.md) |
 | Space / Fire / Energy | 218 | [open](topics/space-energy.md) |
-| Audio / Sound | 140 | [open](topics/audio-sound.md) |
+| Audio / Sound | 142 | [open](topics/audio-sound.md) |
 | Interaction / Game / UI | 224 | [open](topics/interaction-game-ui.md) |
 | Texture / Media Sampling | 472 | [open](topics/texture-media.md) |
 | Optimization / Code Golf | 80 | [open](topics/optimization-code-golf.md) |
-| Visual Composition / Style | 412 | [open](topics/visual-composition.md) |
+| Visual Composition / Style | 413 | [open](topics/visual-composition.md) |

@@ -34,3 +34,13 @@ deep_status: reviewed_visual_and_code
 
 - 依赖反馈 buffer、噪声纹理和 musicstream；声音输入没有在本地截图中验证。
 - 未见明确授权条款，先作为个人理解和技术索引资料保留。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 missing-media、media-runtime-audit、multi-pass feedback 和 preview-capability-gap；需要区分列车场景视觉主体与 SoundCloud musicstream 缺口。
+- Pass / 状态结构：Common 定义 `train()`、`catenary()`、`city()`、`map()`、`shadow()`、AO 和蓝噪声。Buffer A 读取自身历史和噪声 texture，主 raymarch 车厢、窗外城市、电车线，并输出颜色/深度。Buffer B 读取 Buffer A，使用 `phaseFunction()` 和 shadow loop 生成半分辨率 godray。Buffer C 读取 Buffer A 做 depth-aware blur。Image 读取 Buffer C、Buffer B 和 musicstream，叠色差、光束、调色和 vignette。
+- 核心算法：视觉中心是“窗外低角度太阳 + 室内重复结构”。Buffer B 按视线方向累积 `godray += shadow(p,SUNDIR)*phase`，再在 Image 中模糊叠回主画面。Buffer A 的 alpha/depth 同时服务于光束遮挡、远景 blur 和最终合成。
+- 资源判断：缺口是 SoundCloud `https://soundcloud.com/parmesanpiment/thylacine-train`；没有模型、视频、sound pass 或 volume 资源。视觉主体是程序 SDF/体积光，可继续分析。
+- 当前预览问题：静态截图能展示车厢和 godrays，但不能验证音乐输入，也不能覆盖反馈稳定后的完整光束历史。
+- 知识库用途：适合作为“列车车厢 SDF 室内场景”“半分辨率 godrays”“深度驱动 blur/合成”“musicstream 缺失但视觉可分析”的案例。

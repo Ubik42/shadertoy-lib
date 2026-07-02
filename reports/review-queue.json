@@ -7,15 +7,15 @@
     "shader_count": 663,
     "queued_count": 337,
     "p0": 0,
-    "p1": 144,
-    "p2": 193
+    "p1": 139,
+    "p2": 198
   },
   "counts_by_category": {
     "complex-technique": 229,
     "top-200-audit": 200,
     "multi-pass-feedback": 167,
+    "second-pass-reviewed": 110,
     "preview-capability-gap": 105,
-    "second-pass-reviewed": 105,
     "media-runtime-audit": 94,
     "interaction-audit": 58,
     "missing-media": 56,
@@ -24,8 +24,8 @@
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 144,
-    "P2": 193
+    "P1": 139,
+    "P2": 198
   },
   "queue": [
     {
@@ -1868,112 +1868,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "Wtc3W2",
-      "name": "Campfire at night",
-      "zh_subtitle": "高完成度的夜间篝火 shader",
-      "author": "Maurogik",
-      "likes": 280,
-      "sequence": 181,
-      "priority": "P1",
-      "score": 52,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 181).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Wtc3W2",
-      "document_path": "curation/deep-generated/shaders/Wtc3W2-Campfire_at_night.md",
-      "local_folder": "assets/love-top-1000/000280-Wtc3W2-Campfire_at_night",
-      "render_sample": "artifacts/render-samples/Wtc3W2-Campfire_at_night.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "cubemap": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "WdyGzy",
-      "name": "Lattice Boltzmann",
-      "zh_subtitle": "基于格子 Boltzmann 思路的二维流体 shader",
-      "author": "wyatt",
-      "likes": 271,
-      "sequence": 192,
-      "priority": "P1",
-      "score": 52,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 192).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WdyGzy",
-      "document_path": "curation/deep-generated/shaders/WdyGzy-Lattice_Boltzmann_.md",
-      "local_folder": "assets/love-top-1000/000271-WdyGzy-Lattice_Boltzmann_",
-      "render_sample": "artifacts/render-samples/WdyGzy-Lattice_Boltzmann_.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 8,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "ttlXRf",
       "name": "in my crawl space",
       "zh_subtitle": "4k intro 移植的灰度通道 raymarch shader",
@@ -2036,61 +1930,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "wdKBz1",
-      "name": "Morning Commute",
-      "zh_subtitle": "清晨列车通勤场景",
-      "author": "XT95",
-      "likes": 212,
-      "sequence": 327,
-      "priority": "P1",
-      "score": 52,
-      "categories": [
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wdKBz1",
-      "document_path": "curation/deep-generated/shaders/wdKBz1-Morning_Commute.md",
-      "local_folder": "assets/love-top-1000/000212-wdKBz1-Morning_Commute",
-      "render_sample": "artifacts/render-samples/wdKBz1-Morning_Commute.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "musicstream": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch2:https://soundcloud.com/parmesanpiment/thylacine-train"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "MdV3Wz",
@@ -2159,62 +1998,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "lX2GzD",
-      "name": "MountainBytes: PPPP 4KiB Windows",
-      "zh_subtitle": "4KiB intro 风格的紫色霓虹山脉飞行 shader",
-      "author": "mrange",
-      "likes": 160,
-      "sequence": 557,
-      "priority": "P1",
-      "score": 52,
-      "categories": [
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lX2GzD",
-      "document_path": "curation/deep-generated/shaders/lX2GzD-MountainBytes_PPPP_4KiB_Windows.md",
-      "local_folder": "assets/love-top-1000/000160-lX2GzD-MountainBytes_PPPP_4KiB_Windows",
-      "render_sample": "artifacts/render-samples/lX2GzD-MountainBytes_PPPP_4KiB_Windows.png",
-      "deep_status": "reviewed_visual_and_code_cc0",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch2:https://soundcloud.com/virgill/sointu-phosphorescent-purple-pixel-peaks"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "wt3XDj",
@@ -2338,53 +2121,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "MslGWN",
-      "name": "Simplicity Galaxy",
-      "zh_subtitle": "音乐响应的分形星云 shader",
-      "author": "CBS",
-      "likes": 603,
-      "sequence": 38,
-      "priority": "P1",
-      "score": 50,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 38).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MslGWN",
-      "document_path": "curation/deep-generated/shaders/MslGWN-Simplicity_Galaxy.md",
-      "local_folder": "assets/love-top-1000/000603-MslGWN-Simplicity_Galaxy",
-      "render_sample": "artifacts/render-samples/MslGWN-Simplicity_Galaxy.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "simulation-fluid",
-        "space-energy",
-        "audio-sound",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "music": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "Xsl3zX",
@@ -12915,6 +12651,63 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "Wtc3W2",
+      "name": "Campfire at night",
+      "zh_subtitle": "高完成度的夜间篝火 shader",
+      "author": "Maurogik",
+      "likes": 280,
+      "sequence": 181,
+      "priority": "P2",
+      "score": 28,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 181).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Wtc3W2",
+      "document_path": "curation/deep-generated/shaders/Wtc3W2-Campfire_at_night.md",
+      "local_folder": "assets/love-top-1000/000280-Wtc3W2-Campfire_at_night",
+      "render_sample": "artifacts/render-samples/Wtc3W2-Campfire_at_night.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "cubemap": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "llXfRr",
       "name": "fractal trees gif",
       "zh_subtitle": "绿色有机分形树 shader",
@@ -12956,6 +12749,61 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "WdyGzy",
+      "name": "Lattice Boltzmann",
+      "zh_subtitle": "基于格子 Boltzmann 思路的二维流体 shader",
+      "author": "wyatt",
+      "likes": 271,
+      "sequence": 192,
+      "priority": "P2",
+      "score": 28,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 192).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/WdyGzy",
+      "document_path": "curation/deep-generated/shaders/WdyGzy-Lattice_Boltzmann_.md",
+      "local_folder": "assets/love-top-1000/000271-WdyGzy-Lattice_Boltzmann_",
+      "render_sample": "artifacts/render-samples/WdyGzy-Lattice_Boltzmann_.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 8,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "WtSfWK",
@@ -13136,6 +12984,63 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "wdKBz1",
+      "name": "Morning Commute",
+      "zh_subtitle": "清晨列车通勤场景",
+      "author": "XT95",
+      "likes": 212,
+      "sequence": 327,
+      "priority": "P2",
+      "score": 28,
+      "categories": [
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/wdKBz1",
+      "document_path": "curation/deep-generated/shaders/wdKBz1-Morning_Commute.md",
+      "local_folder": "assets/love-top-1000/000212-wdKBz1-Morning_Commute",
+      "render_sample": "artifacts/render-samples/wdKBz1-Morning_Commute.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 3,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5,
+        "musicstream": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch2:https://soundcloud.com/parmesanpiment/thylacine-train"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "ss3SD8",
       "name": "20210930_CLUB-CAVE-09",
       "zh_subtitle": "现场 live-coded 的反馈路径追踪洞穴",
@@ -13313,6 +13218,64 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "lX2GzD",
+      "name": "MountainBytes: PPPP 4KiB Windows",
+      "zh_subtitle": "4KiB intro 风格的紫色霓虹山脉飞行 shader",
+      "author": "mrange",
+      "likes": 160,
+      "sequence": 557,
+      "priority": "P2",
+      "score": 28,
+      "categories": [
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lX2GzD",
+      "document_path": "curation/deep-generated/shaders/lX2GzD-MountainBytes_PPPP_4KiB_Windows.md",
+      "local_folder": "assets/love-top-1000/000160-lX2GzD-MountainBytes_PPPP_4KiB_Windows",
+      "render_sample": "artifacts/render-samples/lX2GzD-MountainBytes_PPPP_4KiB_Windows.png",
+      "deep_status": "reviewed_visual_and_code_cc0",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch2:https://soundcloud.com/virgill/sointu-phosphorescent-purple-pixel-peaks"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "XtyGWD",
@@ -13541,6 +13504,56 @@
       },
       "missing_media_inputs": [],
       "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MslGWN",
+      "name": "Simplicity Galaxy",
+      "zh_subtitle": "音乐响应的分形星云 shader",
+      "author": "CBS",
+      "likes": 603,
+      "sequence": 38,
+      "priority": "P2",
+      "score": 26,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 38).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MslGWN",
+      "document_path": "curation/deep-generated/shaders/MslGWN-Simplicity_Galaxy.md",
+      "local_folder": "assets/love-top-1000/000603-MslGWN-Simplicity_Galaxy",
+      "render_sample": "artifacts/render-samples/MslGWN-Simplicity_Galaxy.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "procedural-noise",
+        "fractal-folding",
+        "volumetric-clouds",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "music": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {

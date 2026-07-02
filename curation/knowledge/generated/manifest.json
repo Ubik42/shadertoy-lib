@@ -165,7 +165,7 @@
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 140
+        "count": 142
       },
       {
         "id": "interaction-game-ui",
@@ -185,7 +185,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 412
+        "count": 413
       }
     ],
     "pass_types": [

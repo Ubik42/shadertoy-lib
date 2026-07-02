@@ -37,3 +37,12 @@ Buffer D 保存随流体移动的坐标场，初始值为屏幕坐标，之后�
 - 参数和边界条件偏艺术调试，稳定性依赖分辨率与时间步。
 - 当前输出偏抽象，需要额外配色/材质设计才能变成具体水、烟或墨水。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 top-200 audit、complex-technique 和 multi-pass feedback；需要把格子 Boltzmann 分布场、坐标场和材质可视化分层记录。
+- Pass / 状态结构：Buffer A 维护四方向分布/能量场，读取自身、坐标场和渲染结果；Buffer D 推进随流体移动的坐标场；Buffer B 用坐标场去采样输入 texture，得到被流体扭曲的图像；Buffer C 对 Buffer B 做邻域差分法线和高光；Image 读取 Buffer C 做最终 glow/显示。
+- 核心算法：Buffer A 的 `vec4` 存上下左右方向分布，`A(U)` 先根据速度回溯，再从上下左右邻居取样，使用压力平均、方向差分、粘性混合和边界条件更新分布。Buffer D 连续两次 `U -= .5*v(A(U))` 回溯位置，让纹理坐标随流体运动。Buffer C 根据亮度差分构造 `vec3(e-w,n-s,1)` 法线并打高光。
+- 资源判断：没有模型、视频、musicstream、sound、volume 或 keyboard；外部 texture 只是被流场扭曲的图案源。
+- 当前预览状态：静态截图能表现抽象流体，但稳定性和图案会受分辨率、初始化和反馈历史影响；不应把它当严格 CFD 教程。
+- 知识库用途：适合作为“vec4 四方向 LBM 近似”“坐标场 advection 纹理扭曲”“流体场差分法线高光”“艺术化 Lattice Boltzmann”的案例。
