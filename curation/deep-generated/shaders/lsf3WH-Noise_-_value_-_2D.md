@@ -7,69 +7,46 @@ author: iq
 source_url: https://www.shadertoy.com/view/lsf3WH
 local_folder: assets/love-top-1000/000151-lsf3WH-Noise_-_value_-_2D
 thumbnail: assets/love-top-1000/000151-lsf3WH-Noise_-_value_-_2D/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/lsf3WH-Noise_-_value_-_2D.png
+deep_status: reviewed_visual_and_code_mit
 draft_source: curation/generated/shaders/lsf3WH-Noise_-_value_-_2D.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Noise - value - 2D 主要归入 fractal-form: 分形形体；abstract-pattern: 抽象图案 / 程序纹理。
+本地截图确认这是一个教学型 2D value noise 对比 shader，而不是复杂分形场景。画面被竖线分成左右两块：左侧直接显示高频 value noise，能看到明显的块状晶格插值痕迹；右侧把同一个 `noise` 函数做 4 octave fBM 叠加，块状感被多尺度信号遮住，变成更自然的灰度云状纹理。
 
-原始标签包括：procedural, 2d, noise, perlin。
-
-原始描述线索：Value Noise . It's cheap compared to Gradient Noise ([url]https://www.shadertoy.com/view/XdXGW8[/urk]) and produces blocky patterns (left), but it's good enough to generate fractal noise in most cases (right).
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它适合放在 Procedural Noise / fBM、Shader 基础与坐标系统两个主题下，用来解释 hash、晶格随机值、平滑插值和 octave 叠加之间的关系。原始标签是 procedural、2d、noise、perlin，但它演示的是 value noise，文档里需要避免误写成 Perlin/gradient noise。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+单 Image pass，无外部媒体输入。核心函数只有 `hash`、`noise` 和 `mainImage`。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding。
+`hash` 把整数格点坐标映射到 -1 到 1 的伪随机值；`noise` 对 `floor(p)` 周围四个格点采样，并用 `fract(p)` 得到的局部坐标做 cubic 或 quintic 平滑插值。`METHOD` 宏可在整数 hash 和旧式 float hash 之间切换，`INTERPOLANT` 宏可在 cubic 与 quintic 插值之间切换。
 
-- GLSL 行数：119
-- GLSL 字节数：4500
-- 主要函数名：`hash`, `mainImage`, `noise`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 0
-- noiseMentions: 34
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 2
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+`mainImage` 先把像素坐标归一化并做宽高比校正，再加上 `iTime*0.25` 让纹理缓慢平移。`p.x < 0.6` 的区域直接采样 `noise(32.0*uv)`，右侧则把 `uv` 放大后用旋转缩放矩阵连续变换，按 0.5、0.25、0.125、0.0625 权重累加 4 层噪声。中间竖线用 `smoothstep` 压暗，作为可视化分隔。
 
 ## 重写简介
 
-Noise - value - 2D 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+这是一个 2D value noise 教学 shader：左边展示单层 value noise 的块状插值结果，右边展示相同噪声函数经过 4 层 fBM 后的自然纹理效果。代码短、依赖少，特别适合学习程序噪声从格点 hash 到平滑插值再到多尺度叠加的完整路径。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 用 `floor` / `fract` 把连续 UV 分解成格点坐标和单元内局部坐标。
+- 对四个格点 hash 值做双线性混合，再用 cubic/quintic 曲线平滑插值权重。
+- fBM 不一定需要高质量 gradient noise，value noise 多层叠加后也能快速得到可用的自然纹理。
+- 对 octave 坐标使用旋转缩放矩阵，能减少重复方向感和格子纹理感。
+- 教学型 shader 可以用左右分屏直接展示“基础信号”和“组合结果”的差异。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000151-lsf3WH-Noise_-_value_-_2D/thumbnail.jpg
-- no external media dependency detected
+- 这是灰度噪声教学，不包含材质、法线、光照或完整场景构图。
+- 左侧单层 value noise 有明显块状感，直接用于自然材质时通常需要 fBM、domain warp 或后续滤波。
+- `hash` 注释里也提示它不是生产级随机函数，移植到严肃内容时应换成更稳定的 hash。
+- 本条目已完成源码与本地截图复核；动态行为只是整体平移，不需要复杂时序分析。
 
-## 后续复查重点
+## 复核证据
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/lsf3WH-Noise_-_value_-_2D.md`
-- Local folder: `assets/love-top-1000/000151-lsf3WH-Noise_-_value_-_2D`
-- Thumbnail: `assets/love-top-1000/000151-lsf3WH-Noise_-_value_-_2D/thumbnail.jpg`
+- 本地截图：`artifacts/render-samples/lsf3WH-Noise_-_value_-_2D.png`
+- 本地源码：`assets/love-top-1000/000151-lsf3WH-Noise_-_value_-_2D/image.glsl`
+- Pass：single image pass，无外部输入。

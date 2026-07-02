@@ -7,7 +7,7 @@
 - 本地工程已重命名为 `shadertoy-lib`。
 - 主数据集 `assets/love-top-1000` 当前 catalog 为 663 个 shader，长期目标仍是补到 Shadertoy love 排序前 1000。
 - 当前 crawl 断点为 `assets/love-top-1000/.crawl-state.json` 中的 `love.from = 660`。
-- 中文深读知识库当前覆盖 663 个 shader：612 条人工深读，51 条 `structured_draft_from_generated_card` 结构化草稿。
+- 中文深读知识库当前覆盖 663 个 shader：617 条人工深读，46 条 `structured_draft_from_generated_card` 结构化草稿。
 - 已生成 663 条中文副标题：`curation/knowledge/generated/shader-subtitles.json`。
 - 已生成 663 条本地预览能力矩阵：`curation/knowledge/generated/preview-capabilities.json`。
 - 已生成 663 条静态相似关系索引：`curation/knowledge/generated/related-index.json`。
@@ -69,17 +69,19 @@
 
 ### 3. 剩余中文深读
 
-当前 663 个 shader 已全部有 `curation/deep-generated/shaders/*.md` 文档。其中 51 个是由 `curation/generated` 转入的结构化草稿，状态为 `structured_draft_from_generated_card`，可检索但还需要截图和源码人工复核。
+当前 663 个 shader 已全部有 `curation/deep-generated/shaders/*.md` 文档。其中 46 个是由 `curation/generated` 转入的结构化草稿，状态为 `structured_draft_from_generated_card`，可检索但还需要截图和源码人工复核。
 
 已完成：
 
 - 为尾部缺失的 51 个 shader 生成结构化中文草稿。
+- 2026-07-02 本轮将 5 条结构化草稿升级为人工复核深读：`lsf3WH`、`WfS3Dd`、`XdS3RW`、`XdBGzd`、`MsGczV`。
+- 为这 5 条补充本地渲染截图，写入 `artifacts/render-samples/` 并回填 `render_sample`。
 - 刷新 `curation/deep-generated/README.md`，状态更新为 663 / 663。
 - 重新生成 AI 知识索引，`shader-index.json/jsonl` 已包含 663 条记录。
 
 待做：
 
-- 将 51 条结构化草稿逐步升级为人工深读文档。
+- 将剩余 46 条结构化草稿逐步升级为人工深读文档。
 - 对 Top 200 深读做一次人工抽检，统一术语、分类和可复用技巧写法。
 - 对复杂 shader 标记二次深读需求，例如 path tracing、fluid、reaction diffusion、多 pass feedback、音频生成。
 

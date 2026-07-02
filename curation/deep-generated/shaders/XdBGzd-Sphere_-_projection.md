@@ -7,69 +7,46 @@ author: iq
 source_url: https://www.shadertoy.com/view/XdBGzd
 local_folder: assets/love-top-1000/000150-XdBGzd-Sphere_-_projection
 thumbnail: assets/love-top-1000/000150-XdBGzd-Sphere_-_projection/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/XdBGzd-Sphere_-_projection.png
+deep_status: reviewed_visual_and_code_mit
 draft_source: curation/generated/shaders/XdBGzd-Sphere_-_projection.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Sphere - projection 主要归入 space-astronomy: 太空 / 星云 / 行星；geometry-sdf-demo: 程序几何 / SDF 示例。
+本地截图确认它是屏幕空间球体投影的解析几何教学 shader，不是天体视觉。画面中有地面网格、几个 3D 球体、红色投影椭圆、黄色椭圆轴线和白色像素面积数字。红色曲线展示世界空间球体投影到屏幕后得到的椭圆边界。
 
-原始标签包括：3d, sphere, projection, analytic。
-
-原始描述线索：Analytic projection of a sphere to screen pixels. Spheres in world space become ellipses in clip space. The ellipses can be analytically determined from the camera and sphere geometry. This shader computes their center, axis and area in raster pixels.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+这个条目的学习价值在几何投影、LOD 估算和调试可视化。它适合归入 shader-fundamentals、patterns-geometry、lighting-materials，也可辅助理解“屏幕空间覆盖面积”如何用于对象简化、粒子/植被 LOD 或可见性估算。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+单 Image pass，无外部输入。核心是 `projectSphere`，输入球体 `vec4(center,radius)`、相机矩阵和焦距，输出投影面积、中心、两条轴向量，以及隐式椭圆方程的 6 个系数。它先把球心变到 camera space，再根据球心位置、半径、焦距推导出屏幕椭圆的面积、中心和轴。
 
-主要技术归类为：sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading。
+`iSphere` 做真实 ray-sphere intersection，用来绘制 3D 球体；`ssSphere` 做简化软阴影；`gridTextureGradBox` 用 `dFdx/dFdy` 生成抗锯齿地面网格；`SampleDigit` / `PrintInt` 在屏幕上画像素面积数字。
 
-- GLSL 行数：267
-- GLSL 字节数：9837
-- 主要函数名：`PrintInt`, `SampleDigit`, `gridTextureGradBox`, `iSphere`, `mainImage`, `sdSegment`, `ssSphere`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 3
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 3
-- lightingMentions: 0
-- derivativeMentions: 2
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+`mainImage` 构造绕原点旋转的相机和 view ray，先渲染地面/球体/光照，再对 3 个球体调用 `projectSphere`。随后用隐式椭圆方程 `a*x*x + b*x*y + c*y*y + d*x + e*y + f` 计算当前像素到投影边界的近似距离，叠加红色椭圆、黄色主轴/副轴、红色中心点和面积数字。`showMaths` 随时间淡入淡出，控制解析覆盖层显示强度。
 
 ## 重写简介
 
-Sphere - projection 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Sphere - projection 是一个解析投影教学 shader：它同时渲染 3D 球体和该球体在屏幕上的椭圆投影，并给出屏幕像素覆盖面积。它适合作为 LOD、屏幕空间估算和几何调试可视化参考，而不是作为自然天体或 SDF 场景参考。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
+- 用 camera-space 球心和半径直接推导屏幕椭圆，比对物体采样或包围盒估算更精确。
+- 把解析结果转成隐式椭圆方程，片元里可直接画出投影边界。
+- 同时画中心点、两条轴和面积数字，能让数学推导变成可检查的 debug overlay。
+- `dFdx/dFdy` 可用于程序网格抗锯齿，不需要贴图。
+- 在完整场景上叠加解析可视化，有助于检查投影公式和真实 ray hit 是否一致。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000150-XdBGzd-Sphere_-_projection/thumbnail.jpg
-- no external media dependency detected
+- 这是球体投影专用公式，不能直接套到任意 mesh 或非均匀缩放物体。
+- 代码包含不少调试绘制函数，移植时要把“计算投影”和“可视化 overlay”拆开。
+- 当球体接近相机或穿过近裁剪面时，公式边界需要额外工程保护。
+- 本条目已完成源码和本地截图复核，源码声明 MIT 许可证。
 
-## 后续复查重点
+## 复核证据
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/XdBGzd-Sphere_-_projection.md`
-- Local folder: `assets/love-top-1000/000150-XdBGzd-Sphere_-_projection`
-- Thumbnail: `assets/love-top-1000/000150-XdBGzd-Sphere_-_projection/thumbnail.jpg`
+- 本地截图：`artifacts/render-samples/XdBGzd-Sphere_-_projection.png`
+- 本地源码：`assets/love-top-1000/000150-XdBGzd-Sphere_-_projection/image.glsl`
+- Pass：single image pass，无外部输入。

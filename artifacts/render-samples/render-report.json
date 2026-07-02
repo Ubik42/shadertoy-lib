@@ -1,48 +1,76 @@
 {
-  "generatedAt": "2026-07-02T09:41:03.745Z",
+  "generatedAt": "2026-07-02T10:54:23.245Z",
   "dataDir": "D:\\cs\\ubik_playground\\shadertoy-lib\\assets\\love-top-1000",
   "samples": [
     {
-      "id": "XslGRr",
-      "folder": "001613-XslGRr-Clouds",
-      "name": "Clouds",
+      "id": "lsf3WH",
+      "folder": "000151-lsf3WH-Noise_-_value_-_2D",
+      "name": "Noise - value - 2D",
       "reason": "requested",
-      "file": "XslGRr-Clouds.png",
+      "file": "lsf3WH-Noise_-_value_-_2D.png",
       "canvas": {
         "canvas": true,
         "width": 804,
         "height": 452
       },
-      "screenshotBytes": 261154,
-      "url": "http://127.0.0.1:5179/preview/?id=XslGRr"
+      "screenshotBytes": 180461,
+      "url": "http://127.0.0.1:5180/preview/?id=lsf3WH"
     },
     {
-      "id": "XtVGD1",
-      "folder": "000572-XtVGD1-notebook_drawings",
-      "name": "notebook drawings",
+      "id": "WfS3Dd",
+      "folder": "000150-WfS3Dd-Plasma_238_",
+      "name": "Plasma [238]",
       "reason": "requested",
-      "file": "XtVGD1-notebook_drawings.png",
+      "file": "WfS3Dd-Plasma_238_.png",
       "canvas": {
         "canvas": true,
         "width": 804,
         "height": 452
       },
-      "screenshotBytes": 661523,
-      "url": "http://127.0.0.1:5179/preview/?id=XtVGD1"
+      "screenshotBytes": 182445,
+      "url": "http://127.0.0.1:5180/preview/?id=WfS3Dd"
     },
     {
-      "id": "MslGWN",
-      "folder": "000603-MslGWN-Simplicity_Galaxy",
-      "name": "Simplicity Galaxy",
+      "id": "XdS3RW",
+      "folder": "000150-XdS3RW-Photoshop_blends",
+      "name": "Photoshop blends",
       "reason": "requested",
-      "file": "MslGWN-Simplicity_Galaxy.png",
+      "file": "XdS3RW-Photoshop_blends.png",
       "canvas": {
         "canvas": true,
         "width": 804,
         "height": 452
       },
-      "screenshotBytes": 297443,
-      "url": "http://127.0.0.1:5179/preview/?id=MslGWN"
+      "screenshotBytes": 524142,
+      "url": "http://127.0.0.1:5180/preview/?id=XdS3RW"
+    },
+    {
+      "id": "XdBGzd",
+      "folder": "000150-XdBGzd-Sphere_-_projection",
+      "name": "Sphere - projection",
+      "reason": "requested",
+      "file": "XdBGzd-Sphere_-_projection.png",
+      "canvas": {
+        "canvas": true,
+        "width": 804,
+        "height": 452
+      },
+      "screenshotBytes": 122892,
+      "url": "http://127.0.0.1:5180/preview/?id=XdBGzd"
+    },
+    {
+      "id": "MsGczV",
+      "folder": "000150-MsGczV-Planetary_gears",
+      "name": "Planetary gears",
+      "reason": "requested",
+      "file": "MsGczV-Planetary_gears.png",
+      "canvas": {
+        "canvas": true,
+        "width": 804,
+        "height": 452
+      },
+      "screenshotBytes": 113663,
+      "url": "http://127.0.0.1:5180/preview/?id=MsGczV"
     }
   ]
 }

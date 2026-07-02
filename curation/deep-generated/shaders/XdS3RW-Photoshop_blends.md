@@ -7,68 +7,46 @@ author: ben
 source_url: https://www.shadertoy.com/view/XdS3RW
 local_folder: assets/love-top-1000/000150-XdS3RW-Photoshop_blends
 thumbnail: assets/love-top-1000/000150-XdS3RW-Photoshop_blends/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/XdS3RW-Photoshop_blends.png
+deep_status: reviewed_visual_and_code_cc0
 draft_source: curation/generated/shaders/XdS3RW-Photoshop_blends.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Photoshop blends 主要归入 uncategorized: 未归类视觉效果。
+本地截图确认这是一个 5x5 的 Photoshop blending mode 对照表。每个格子使用同一组 source / destination 纹理，但套用不同混合公式，因此会出现变暗、变亮、对比增强、差值、色相/饱和度/明度替换等效果。两张 texture 都已经本地镜像，预览状态可用。
 
-原始标签包括：2d, blending, photoshop。
-
-原始描述线索：Photoshop layer blending modes.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它不是程序图案生成，而是图像合成公式库。知识库主题应侧重 texture-media、postprocessing、shader-fundamentals 和 visual-composition，可作为 WebGL/GLSL 中复刻设计软件图层混合模式的参考。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+单 Image pass，采样 `iChannel0` 作为上层 source，采样 `iChannel1` 作为下层 destination。`uv` 被映射为 5x5 网格，`id = floor(uv.x*5) + floor(uv.y*5)*5` 决定当前像素使用哪一个 blending mode。
 
-主要技术归类为：texture-sampling: texture / media sampling。
+源码实现了 25 种混合模式：darken、multiply、colorBurn、linearBurn、darkerColor、lighten、screen、colorDodge、linearDodge、lighterColor、overlay、softLight、hardLight、vividLight、linearLight、pinLight、hardMix、difference、exclusion、subtract、divide、hue、color、saturation、luminosity。
 
-- GLSL 行数：269
-- GLSL 字节数：5445
-- 主要函数名：`blend`, `color`, `colorBurn`, `colorDodge`, `darken`, `darkerColor`, `difference`, `divide`, `exclusion`, `hardLight`, `hardMix`, `hsv2rgb`, `hue`, `lighten`, `lighterColor`, `linearBurn`, `linearDodge`, `linearLight`, `luminosity`, `mainImage`, `multiply`, `overlay`, `pinLight`, `rgb2hsv`, `saturation`, `screen`, `softLight`, `subtract`, `vividLight`
-
-- bufferReads: 0
-- textureSamples: 2
-- loops: 0
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 1:texture /media/a/52d2a8f514c4fd2d9866587f4d7b2a5bfa1a11a0e772077d7682deb8b3b517e5.jpg<br>0:texture /media/a/92d7758c402f0927011ca8d0a7e40251439fba3a1dac26f5b8b62026323501aa.jpg | 0:4dfGRr |
+暗/亮类公式大多是 RGB 分量级操作；overlay、softLight、hardLight 这类对比模式会根据 source 或 destination 的亮度分段；hue/color/saturation/luminosity 先用 `rgb2hsv` / `hsv2rgb` 或亮度估计拆分颜色属性，再把某一属性从 source 迁移到 destination。
 
 ## 重写简介
 
-Photoshop blends 是一个Photoshop blends 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按 25 种 Photoshop 类混合模式组合，并用 5x5 网格一次性展示差异。它适合在后处理、纹理合成、UI 特效和工具型 shader 中复用，重点学习每种混合模式的数学表达，而不是学习场景建模。
 
 ## 可复用技巧
 
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 把 source / destination 语义固定下来，所有 blend 函数都用同一签名，便于切换模式。
+- 用网格 id 驱动 `blend(s,d,id)`，可以在一个 shader 中做公式对照和调试。
+- 对颜色属性类混合，先转换到 HSV 或显式计算 luminance，再替换目标属性。
+- `screen = s + d - s*d`、`multiply = s*d`、`difference = abs(d-s)` 这类公式可直接作为后处理工具函数保存。
+- 本地纹理镜像让它成为可离线复查的 texture-media 样本。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000150-XdS3RW-Photoshop_blends/thumbnail.jpg
+- 没有抗除零保护，`colorBurn`、`colorDodge`、`divide` 等公式在极端输入下可能溢出或产生过曝。
+- 预览图没有标注每个格子的模式名称，学习时需要结合源码中的 id 顺序。
+- 只展示 RGB 纹理合成，不处理 alpha、预乘 alpha 或线性/伽马空间差异。
+- 本条目已完成源码、纹理输入和本地截图复核。
 
-## 后续复查重点
+## 复核证据
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/XdS3RW-Photoshop_blends.md`
-- Local folder: `assets/love-top-1000/000150-XdS3RW-Photoshop_blends`
-- Thumbnail: `assets/love-top-1000/000150-XdS3RW-Photoshop_blends/thumbnail.jpg`
+- 本地截图：`artifacts/render-samples/XdS3RW-Photoshop_blends.png`
+- 本地源码：`assets/love-top-1000/000150-XdS3RW-Photoshop_blends/image.glsl`
+- 输入资源：`texture` x2，均已在 `assets/love-top-1000/_media/` 镜像。
