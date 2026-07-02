@@ -14,6 +14,11 @@ interface KnowledgeRecord {
   likes: number | null;
   shadertoy_tags: string[];
   topics: string[];
+  preview_capability?: string;
+  preview_capability_label?: string;
+  preview_capability_notes?: string[];
+  missing_media_inputs?: string[];
+  unsupported_inputs?: string[];
   rights_flags: string[];
   original_description: string;
   visual_summary: string;
@@ -31,6 +36,7 @@ interface SearchRecord {
   document_path: string;
   topics: string[];
   shadertoy_tags: string[];
+  preview_capability?: string;
   summary: string;
 }
 
@@ -158,6 +164,11 @@ function recordSearchText(record: KnowledgeRecord): string {
     record.author,
     record.topics.join(' '),
     record.shadertoy_tags.join(' '),
+    record.preview_capability ?? '',
+    record.preview_capability_label ?? '',
+    (record.preview_capability_notes ?? []).join(' '),
+    (record.missing_media_inputs ?? []).join(' '),
+    (record.unsupported_inputs ?? []).join(' '),
     record.original_description,
     record.rewritten_summary,
     record.visual_summary,
@@ -257,6 +268,7 @@ function formatResult(result: ScoredRecord, index: number): string {
     `   author: ${record.author}`,
     `   topics: ${record.topics.join(', ')}`,
     `   tags: ${record.shadertoy_tags.join(', ') || 'n/a'}`,
+    record.preview_capability_label ? `   preview: ${record.preview_capability_label}` : '',
     `   doc: ${record.document_path}`,
     `   render: ${record.render_sample || 'n/a'}`,
     `   source: ${record.local_folder}`,

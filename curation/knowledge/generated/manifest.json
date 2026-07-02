@@ -3,13 +3,15 @@
   "source": {
     "deep_generated_readme": "curation/deep-generated/README.md",
     "deep_generated_dir": "curation/deep-generated/shaders",
-    "catalog": "assets/love-top-1000/index.json"
+    "catalog": "assets/love-top-1000/index.json",
+    "media_map": "assets/love-top-1000/media-map.json"
   },
   "outputs": {
     "manifest": "curation/knowledge/generated/manifest.json",
     "shader_index_json": "curation/knowledge/generated/shader-index.json",
     "shader_index_jsonl": "curation/knowledge/generated/shader-index.jsonl",
     "shader_subtitles_json": "curation/knowledge/generated/shader-subtitles.json",
+    "preview_capabilities_json": "curation/knowledge/generated/preview-capabilities.json",
     "search_index_json": "curation/knowledge/generated/search-index.json",
     "topics_json": "curation/knowledge/generated/topics.json",
     "learning_map": "curation/knowledge/learning-map.md",
@@ -25,6 +27,14 @@
     },
     "render_available": 612,
     "source_available": 612,
+    "preview_capability_counts": {
+      "complete": 496,
+      "visual-only": 50,
+      "missing-media": 0,
+      "unsupported-audio": 98,
+      "unsupported-video": 7,
+      "unsupported-volume": 12
+    },
     "status_counts": {
       "reviewed_code_local_preview_issue": 14,
       "reviewed_code_local_preview_issue_restricted_source": 1,

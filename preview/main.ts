@@ -36,6 +36,11 @@ interface KnowledgeRecord {
   pass_types: Record<string, number>;
   input_types: Record<string, number>;
   pass_names: string[];
+  preview_capability?: PreviewCapabilityStatus;
+  preview_capability_label?: string;
+  preview_capability_notes?: string[];
+  missing_media_inputs?: string[];
+  unsupported_inputs?: string[];
   deep_status: string;
   rights_flags: string[];
   original_description: string;
@@ -64,6 +69,35 @@ interface SubtitleRecord {
   local_folder: string;
 }
 
+type PreviewCapabilityStatus =
+  | 'complete'
+  | 'visual-only'
+  | 'missing-media'
+  | 'unsupported-audio'
+  | 'unsupported-video'
+  | 'unsupported-volume';
+
+interface PreviewCapabilityRecord {
+  id: string;
+  name: string;
+  local_folder: string;
+  status: PreviewCapabilityStatus;
+  label: string;
+  severity: 'ok' | 'warning' | 'blocked';
+  pass_types: Record<string, number>;
+  input_types: Record<string, number>;
+  supported_inputs: string[];
+  unsupported_inputs: string[];
+  missing_media_inputs: string[];
+  notes: string[];
+}
+
+interface PreviewCapabilityFile {
+  total: number;
+  counts: Record<PreviewCapabilityStatus, number>;
+  capabilities: PreviewCapabilityRecord[];
+}
+
 type MediaMap = Record<string, string | string[]>;
 type PreviewShader = ShadertoyShader & {
   renderpass?: Array<{
@@ -82,12 +116,15 @@ interface SourceEntry {
 const dataRoot = '/assets/love-top-1000';
 const knowledgeUrl = '/curation/knowledge/generated/shader-index.json';
 const subtitlesUrl = '/curation/knowledge/generated/shader-subtitles.json';
+const capabilitiesUrl = '/curation/knowledge/generated/preview-capabilities.json';
 const search = document.getElementById('search') as HTMLInputElement;
+const capabilityFilter = document.getElementById('capability-filter') as HTMLSelectElement;
 const shaderList = document.getElementById('shader-list') as HTMLElement;
 const summary = document.getElementById('corpus-summary') as HTMLElement;
 const title = document.getElementById('shader-title') as HTMLElement;
 const subtitleText = document.getElementById('shader-subtitle') as HTMLElement;
 const metaText = document.getElementById('shader-meta') as HTMLElement;
+const capabilityRow = document.getElementById('shader-capability-row') as HTMLElement;
 const link = document.getElementById('shader-link') as HTMLAnchorElement;
 const description = document.getElementById('description') as HTMLElement;
 const status = document.getElementById('status') as HTMLElement;
@@ -108,6 +145,7 @@ let currentRenderer: ShadertoyRenderer | null = null;
 let mediaMap: MediaMap = {};
 let knowledgeById = new Map<string, KnowledgeRecord>();
 let subtitleById = new Map<string, SubtitleRecord>();
+let capabilityById = new Map<string, PreviewCapabilityRecord>();
 let selectedId = '';
 let currentSourceEntries: SourceEntry[] = [];
 let currentMarkdownPath = '';
@@ -139,6 +177,55 @@ const topicLabels: Record<string, string> = {
   'optimization-code-golf': '短代码',
   'visual-composition': '构图风格',
 };
+
+const fallbackCapability: PreviewCapabilityRecord = {
+  id: '',
+  name: '',
+  local_folder: '',
+  status: 'missing-media',
+  label: '能力未知',
+  severity: 'warning',
+  pass_types: {},
+  input_types: {},
+  supported_inputs: [],
+  unsupported_inputs: [],
+  missing_media_inputs: [],
+  notes: ['没有找到本地预览能力记录。'],
+};
+
+function capabilityFor(entry: CatalogEntry): PreviewCapabilityRecord {
+  const fromMatrix = capabilityById.get(entry.id);
+  if (fromMatrix) return fromMatrix;
+
+  const record = knowledgeFor(entry);
+  if (record?.preview_capability) {
+    return {
+      id: entry.id,
+      name: entry.name,
+      local_folder: record.local_folder,
+      status: record.preview_capability,
+      label: record.preview_capability_label ?? record.preview_capability,
+      severity: record.preview_capability === 'complete' ? 'ok' : 'warning',
+      pass_types: record.pass_types,
+      input_types: record.input_types,
+      supported_inputs: Object.keys(record.input_types),
+      unsupported_inputs: record.unsupported_inputs ?? [],
+      missing_media_inputs: record.missing_media_inputs ?? [],
+      notes: record.preview_capability_notes ?? [],
+    };
+  }
+
+  return fallbackCapability;
+}
+
+function badgeClass(status: PreviewCapabilityStatus | 'unknown'): string {
+  return `badge ${status}`;
+}
+
+function countsText(counts: Record<PreviewCapabilityStatus, number> | undefined): string {
+  if (!counts) return '';
+  return `完整 ${counts.complete} | 视觉 ${counts['visual-only']} | 媒体缺失 ${counts['missing-media']} | 音频 ${counts['unsupported-audio']} | 视频 ${counts['unsupported-video']} | Volume ${counts['unsupported-volume']}`;
+}
 
 function selectDetailTab(tab: DetailTab): void {
   for (const button of tabButtons) {
@@ -226,6 +313,7 @@ function matches(entry: CatalogEntry, query: string): boolean {
   if (!normalized) return true;
 
   const record = knowledgeFor(entry);
+  const capability = capabilityFor(entry);
   const haystack = [
     entry.name,
     entry.author,
@@ -242,6 +330,11 @@ function matches(entry: CatalogEntry, query: string): boolean {
     ...(record?.shadertoy_tags ?? []),
     ...(record?.reusable_tips ?? []),
     ...(record?.limitations ?? []),
+    capability.status,
+    capability.label,
+    ...capability.notes,
+    ...capability.unsupported_inputs,
+    ...capability.missing_media_inputs,
   ].join(' ').toLowerCase();
 
   if (haystack.includes(normalized)) return true;
@@ -265,6 +358,7 @@ function matchScore(entry: CatalogEntry, query: string): number {
   if (!normalized) return entry.likes;
 
   const record = knowledgeFor(entry);
+  const capability = capabilityFor(entry);
   const name = entry.name.toLowerCase();
   const summary = [
     record?.rewritten_summary,
@@ -273,6 +367,9 @@ function matchScore(entry: CatalogEntry, query: string): number {
     record?.visual_summary,
     record?.code_understanding,
     record?.original_description,
+    capability.status,
+    capability.label,
+    ...capability.notes,
     ...(record?.reusable_tips ?? []),
     ...(entry.tags ?? []),
   ].join(' ').toLowerCase();
@@ -301,6 +398,12 @@ function matchScore(entry: CatalogEntry, query: string): number {
   }
 
   return score + Math.min(entry.likes, 1000) / 1000;
+}
+
+function capabilityMatches(entry: CatalogEntry): boolean {
+  const selected = capabilityFilter.value;
+  if (selected === 'all') return true;
+  return capabilityFor(entry).status === selected;
 }
 
 function patchShaderForPreview(shader: ShadertoyShader): ShadertoyShader {
@@ -362,6 +465,54 @@ function addPills(parent: HTMLElement, values: string[], className = 'pill'): vo
     wrap.appendChild(pill);
   }
   parent.appendChild(wrap);
+}
+
+function renderCapabilityPills(parent: HTMLElement, capability: PreviewCapabilityRecord): void {
+  const badge = document.createElement('span');
+  badge.className = badgeClass(capability.status);
+  badge.textContent = capability.label;
+  parent.appendChild(badge);
+
+  const passSummary = Object.entries(capability.pass_types)
+    .map(([type, count]) => `${type} x${count}`)
+    .join(', ');
+  const inputSummary = Object.entries(capability.input_types)
+    .map(([type, count]) => `${type} x${count}`)
+    .join(', ');
+  const note = document.createElement('span');
+  note.className = 'capability-note';
+  note.textContent = [passSummary || 'image x1', inputSummary ? `输入 ${inputSummary}` : '无外部输入'].join(' · ');
+  parent.appendChild(note);
+}
+
+function addCapabilitySection(parent: HTMLElement, capability: PreviewCapabilityRecord): void {
+  const section = document.createElement('section');
+  section.className = 'analysis-section meta-grid';
+
+  const titleElement = document.createElement('h4');
+  titleElement.textContent = '本地预览能力';
+  section.appendChild(titleElement);
+
+  const rows: Array<[string, string]> = [
+    ['能力', capability.label],
+    ['Pass', Object.entries(capability.pass_types).map(([key, count]) => `${key} x${count}`).join(', ') || 'image x1'],
+    ['输入', Object.entries(capability.input_types).map(([key, count]) => `${key} x${count}`).join(', ') || '无'],
+    ['不支持项', capability.unsupported_inputs.join(', ') || '无'],
+    ['缺失媒体', capability.missing_media_inputs.join(' | ') || '无'],
+    ['说明', capability.notes.join(' ')],
+  ];
+
+  for (const [label, value] of rows) {
+    const row = document.createElement('div');
+    const key = document.createElement('strong');
+    key.textContent = label;
+    const val = document.createElement('span');
+    val.textContent = value;
+    row.append(key, val);
+    section.appendChild(row);
+  }
+
+  parent.appendChild(section);
 }
 
 async function renderMarkdownDocument(record: KnowledgeRecord | undefined): Promise<void> {
@@ -450,6 +601,7 @@ function renderSourceFiles(entry: CatalogEntry, shader?: PreviewShader): void {
 
 function renderAnalysis(entry: CatalogEntry): void {
   const record = knowledgeFor(entry);
+  const capability = capabilityFor(entry);
   analysis.innerHTML = '';
 
   if (!record) {
@@ -459,6 +611,7 @@ function renderAnalysis(entry: CatalogEntry): void {
     empty.className = 'empty-analysis';
     setText(empty, '这个 shader 还没有接入中文深读文档。当前可以看本地渲染和原始 metadata，后续 deep-generated 批次补完后会自动出现在这里。');
     analysis.appendChild(empty);
+    addCapabilitySection(analysis, capability);
     return;
   }
 
@@ -471,6 +624,7 @@ function renderAnalysis(entry: CatalogEntry): void {
   };
 
   addPills(analysis, record.topics.map((topic) => topicLabels[topic] ?? topic));
+  addCapabilitySection(analysis, capability);
   addSection(analysis, '重写简介', record.rewritten_summary);
   addSection(analysis, '视觉判断', record.visual_summary);
   addSection(analysis, '代码理解', record.code_understanding);
@@ -488,6 +642,7 @@ function renderAnalysis(entry: CatalogEntry): void {
     ['深读状态', record.deep_status],
     ['Pass', Object.entries(record.pass_types).map(([key, count]) => `${key} x${count}`).join(', ') || 'image'],
     ['输入', Object.entries(record.input_types).map(([key, count]) => `${key} x${count}`).join(', ') || '无'],
+    ['预览能力', capability.label],
     ['权限标记', record.rights_flags.join(', ') || '无'],
     ['本地源码', record.source_files.join(' | ') || record.local_folder],
     ['渲染样本', record.render_sample],
@@ -507,6 +662,7 @@ function renderAnalysis(entry: CatalogEntry): void {
 
 function renderDescription(entry: CatalogEntry, meta?: MetaFile): void {
   const record = knowledgeFor(entry);
+  const capability = capabilityFor(entry);
   description.innerHTML = '';
 
   const original = meta?.description?.trim() || record?.original_description || 'No original description.';
@@ -523,6 +679,7 @@ function renderDescription(entry: CatalogEntry, meta?: MetaFile): void {
     ['中文副标题', record?.zh_subtitle || subtitleFor(entry)],
     ['作者', entry.author],
     ['点赞 / 浏览', `${entry.likes} / ${entry.views}`],
+    ['本地预览', capability.label],
     ['资源目录', record?.local_folder ?? `${dataRoot}/${entry.folder}`],
     ['标签', [...new Set([...(entry.tags ?? []), ...(record?.shadertoy_tags ?? [])])].join(', ') || '无'],
   ];
@@ -544,6 +701,7 @@ function renderShaderList(): void {
 
   for (const entry of filtered) {
     const record = knowledgeFor(entry);
+    const capability = capabilityFor(entry);
     const item = document.createElement('button');
     item.type = 'button';
     item.className = `shader-item${entry.id === selectedId ? ' is-active' : ''}`;
@@ -556,10 +714,16 @@ function renderShaderList(): void {
 
     const name = document.createElement('strong');
     name.textContent = entry.name;
+    const badges = document.createElement('div');
+    badges.className = 'shader-item-badges';
     const badge = document.createElement('span');
     badge.className = record ? 'badge analyzed' : 'badge pending';
     badge.textContent = record ? '中文深读' : '待补';
-    header.append(name, badge);
+    const capabilityBadge = document.createElement('span');
+    capabilityBadge.className = badgeClass(capability.status);
+    capabilityBadge.textContent = capability.label;
+    badges.append(badge, capabilityBadge);
+    header.append(name, badges);
 
     const subtitle = document.createElement('div');
     subtitle.className = 'shader-item-subtitle';
@@ -567,7 +731,7 @@ function renderShaderList(): void {
 
     const meta = document.createElement('div');
     meta.className = 'shader-item-meta';
-    meta.textContent = `${entry.likes} 赞 · ${entry.author} · ${normalizedTopics(record)}`;
+    meta.textContent = `${entry.likes} 赞 · ${entry.author} · ${normalizedTopics(record)} · ${capability.label}`;
 
     const summaryText = record?.rewritten_summary || '暂无中文分析文档，后续补完 deep-generated 批次后会自动出现在这里。';
     const summaryElement = document.createElement('p');
@@ -607,6 +771,7 @@ async function loadJson<T>(url: string): Promise<T> {
 
 async function loadShader(entry: CatalogEntry, updateUrl = false): Promise<void> {
   selectedId = entry.id;
+  const capability = capabilityFor(entry);
   renderShaderList();
   renderAnalysis(entry);
   renderDescription(entry);
@@ -624,6 +789,8 @@ async function loadShader(entry: CatalogEntry, updateUrl = false): Promise<void>
   title.textContent = entry.name;
   subtitleText.textContent = subtitleFor(entry);
   metaText.textContent = `${entry.author} | ${entry.likes} 赞 | ${entry.views} 浏览 | ${entry.tags.join(', ')}`;
+  capabilityRow.innerHTML = '';
+  renderCapabilityPills(capabilityRow, capability);
   link.href = entry.url ?? `https://www.shadertoy.com/view/${entry.id}`;
   link.textContent = entry.id;
 
@@ -669,7 +836,7 @@ function selectEntryById(id: string | null): CatalogEntry | undefined {
 
 function updateFilter(): void {
   const query = search.value;
-  filtered = catalog.filter((entry) => matches(entry, query));
+  filtered = catalog.filter((entry) => capabilityMatches(entry) && matches(entry, query));
   if (query.trim()) {
     filtered.sort((a, b) => matchScore(b, query) - matchScore(a, query) || b.likes - a.likes);
   }
@@ -677,11 +844,23 @@ function updateFilter(): void {
 }
 
 async function main(): Promise<void> {
-  const [index, map, knowledgeRecords, subtitles] = await Promise.all([
+  const [index, map, knowledgeRecords, subtitles, capabilities] = await Promise.all([
     loadJson<CatalogFile>(`${dataRoot}/index.json`),
     loadJson<{ assets?: MediaMap }>(`${dataRoot}/media-map.json`).catch(() => ({ assets: {} })),
     loadJson<KnowledgeRecord[]>(knowledgeUrl).catch(() => []),
     loadJson<SubtitleFile>(subtitlesUrl).catch(() => ({ total: 0, subtitles: [] })),
+    loadJson<PreviewCapabilityFile>(capabilitiesUrl).catch(() => ({
+      total: 0,
+      counts: {
+        complete: 0,
+        'visual-only': 0,
+        'missing-media': 0,
+        'unsupported-audio': 0,
+        'unsupported-video': 0,
+        'unsupported-volume': 0,
+      },
+      capabilities: [],
+    })),
   ]);
 
   catalog = index.shaders;
@@ -689,10 +868,14 @@ async function main(): Promise<void> {
   mediaMap = map.assets ?? {};
   knowledgeById = new Map(knowledgeRecords.map((record) => [record.id, record]));
   subtitleById = new Map(subtitles.subtitles.map((record) => [record.id, record]));
-  summary.textContent = `${index.total} 个 shader | ${subtitleById.size} 条中文副标题 | ${knowledgeById.size} 篇中文深读`;
+  capabilityById = new Map(capabilities.capabilities.map((record) => [record.id, record]));
+  summary.textContent = `${index.total} 个 shader | ${subtitleById.size} 条中文副标题 | ${knowledgeById.size} 篇中文深读 | ${countsText(capabilities.counts)}`;
   renderShaderList();
 
   search.addEventListener('input', () => {
+    updateFilter();
+  });
+  capabilityFilter.addEventListener('change', () => {
     updateFilter();
   });
 

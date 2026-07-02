@@ -17,6 +17,7 @@ Use this file as the compact operating guide for agents that need to retrieve sh
 - `render_sample`: local screenshot path.
 - `source_files`: local GLSL files under `local_folder`.
 - `topics`: normalized learning/search topics.
+- `preview_capability`, `preview_capability_label`, `preview_capability_notes`: current local preview support state.
 - `rewritten_summary`, `visual_summary`, `code_understanding`, `reusable_tips`, `limitations`: curated analysis sections.
 - `rights_flags`: local reuse and attribution flags extracted from deep status.
 

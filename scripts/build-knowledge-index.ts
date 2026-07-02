@@ -6,7 +6,7 @@ interface PassInfo {
   type: string;
   name?: string;
   file?: string;
-  inputs?: Array<{ id?: string; type: string; channel?: number; filepath?: string }>;
+  inputs?: Array<{ id?: string; type: string; channel?: number; filepath?: string; previewfilepath?: string }>;
   outputs?: Array<{ id?: string; channel?: number }>;
 }
 
@@ -38,6 +38,43 @@ interface CatalogEntry {
   url?: string;
 }
 
+type MediaMap = Record<string, string | string[]>;
+
+interface MediaMapFile {
+  assets?: MediaMap;
+}
+
+type PreviewCapabilityStatus =
+  | 'complete'
+  | 'visual-only'
+  | 'missing-media'
+  | 'unsupported-audio'
+  | 'unsupported-video'
+  | 'unsupported-volume';
+
+interface PreviewCapabilityRecord {
+  id: string;
+  name: string;
+  local_folder: string;
+  status: PreviewCapabilityStatus;
+  label: string;
+  severity: 'ok' | 'warning' | 'blocked';
+  pass_types: Record<string, number>;
+  input_types: Record<string, number>;
+  supported_inputs: string[];
+  unsupported_inputs: string[];
+  missing_media_inputs: string[];
+  notes: string[];
+}
+
+interface PreviewCapabilityFile {
+  schema_version: 1;
+  generated_at: string;
+  total: number;
+  counts: Record<PreviewCapabilityStatus, number>;
+  capabilities: PreviewCapabilityRecord[];
+}
+
 interface KnowledgeRecord {
   schema_version: 1;
   sequence: number;
@@ -59,6 +96,11 @@ interface KnowledgeRecord {
   pass_types: Record<string, number>;
   input_types: Record<string, number>;
   pass_names: string[];
+  preview_capability: PreviewCapabilityStatus;
+  preview_capability_label: string;
+  preview_capability_notes: string[];
+  missing_media_inputs: string[];
+  unsupported_inputs: string[];
   deep_status: string;
   rights_flags: string[];
   original_description: string;
@@ -103,6 +145,7 @@ interface SearchRecord {
   document_path: string;
   topics: string[];
   shadertoy_tags: string[];
+  preview_capability: PreviewCapabilityStatus;
   summary: string;
 }
 
@@ -134,6 +177,7 @@ const getArgValue = (name: string): string | undefined => {
 const sourceDir = resolve(repoRoot, getArgValue('--source-dir') ?? 'curation/deep-generated/shaders');
 const sourceReadme = resolve(repoRoot, getArgValue('--source-readme') ?? 'curation/deep-generated/README.md');
 const catalogFile = resolve(repoRoot, getArgValue('--catalog') ?? 'assets/love-top-1000/index.json');
+const mediaMapFile = resolve(dirname(catalogFile), 'media-map.json');
 const knowledgeDir = resolve(repoRoot, getArgValue('--knowledge-dir') ?? 'curation/knowledge');
 const generatedDir = join(knowledgeDir, 'generated');
 const topicsDir = join(knowledgeDir, 'topics');
@@ -353,6 +397,128 @@ function topCounts(items: string[], limit: number): Array<{ id: string; count: n
     .map(([id, count]) => ({ id, count }));
 }
 
+function expandCounts(counts: Record<string, number>): string[] {
+  return Object.entries(counts).flatMap(([type, count]) => Array(count).fill(type) as string[]);
+}
+
+function capabilityLabel(status: PreviewCapabilityStatus): string {
+  const labels: Record<PreviewCapabilityStatus, string> = {
+    complete: '完整可预览',
+    'visual-only': '视觉可预览',
+    'missing-media': '媒体缺失',
+    'unsupported-audio': '音频未支持',
+    'unsupported-video': '视频未支持',
+    'unsupported-volume': 'Volume 未支持',
+  };
+  return labels[status];
+}
+
+function capabilitySeverity(status: PreviewCapabilityStatus): PreviewCapabilityRecord['severity'] {
+  if (status === 'complete') return 'ok';
+  if (status === 'visual-only') return 'warning';
+  return 'blocked';
+}
+
+function normalizeMediaSource(source: string): string {
+  return source.startsWith('/media/a//media/')
+    ? source.replace('/media/a//media/', '/media/')
+    : source;
+}
+
+function mappedMedia(mediaMap: MediaMap, source: string): string | string[] | undefined {
+  return mediaMap[source] ?? mediaMap[normalizeMediaSource(source)];
+}
+
+function inputLabel(input: NonNullable<PassInfo['inputs']>[number]): string {
+  const channel = typeof input.channel === 'number' ? `ch${input.channel}` : 'ch?';
+  return `${input.type}:${channel}:${input.filepath ?? input.id ?? 'unknown'}`;
+}
+
+function mediaInputMissing(input: NonNullable<PassInfo['inputs']>[number], mediaMap: MediaMap): boolean {
+  if (!input.filepath) return false;
+  if (input.type === 'buffer' || input.type === 'keyboard' || input.type === 'mic' || input.type === 'webcam') return false;
+  return !mappedMedia(mediaMap, input.filepath);
+}
+
+function derivePreviewCapability(input: {
+  id: string;
+  name: string;
+  localFolder: string;
+  passes: PassInfo[];
+  passTypes: Record<string, number>;
+  inputTypes: Record<string, number>;
+  mediaMap: MediaMap;
+}): PreviewCapabilityRecord {
+  const allInputs = input.passes.flatMap((pass) => pass.inputs ?? []);
+  const missingMediaInputs = allInputs
+    .filter((item) => mediaInputMissing(item, input.mediaMap))
+    .map(inputLabel)
+    .sort();
+  const unsupportedInputs = new Set<string>();
+  const notes: string[] = [];
+
+  if ((input.passTypes.sound ?? 0) > 0) {
+    unsupportedInputs.add('sound-pass');
+    notes.push('包含 sound pass，当前查看器只验证画面，不播放 shader 合成声音。');
+  }
+  if ((input.inputTypes.music ?? 0) > 0 || (input.inputTypes.musicstream ?? 0) > 0) {
+    unsupportedInputs.add('music');
+    notes.push('依赖 music/musicstream，当前没有 WebAudio/FFT 输入纹理管线。');
+  }
+  if ((input.inputTypes.mic ?? 0) > 0) {
+    unsupportedInputs.add('mic');
+    notes.push('依赖麦克风输入，当前没有实时音频采集管线。');
+  }
+  if ((input.inputTypes.video ?? 0) > 0 || (input.inputTypes.webcam ?? 0) > 0) {
+    unsupportedInputs.add('video');
+    notes.push('依赖 video/webcam，当前没有完整视频帧输入运行时。');
+  }
+  if ((input.inputTypes.volume ?? 0) > 0) {
+    unsupportedInputs.add('volume');
+    notes.push('依赖 volume 资源，当前本地查看器只能有限记录，不能保证完整预览。');
+  }
+  if ((input.inputTypes.keyboard ?? 0) > 0) {
+    notes.push('依赖 keyboard 输入，默认预览只能显示非交互或初始状态。');
+  }
+  if (missingMediaInputs.length > 0) {
+    notes.push(`有 ${missingMediaInputs.length} 个媒体输入没有映射到本地文件。`);
+  }
+
+  let status: PreviewCapabilityStatus = 'complete';
+  if (unsupportedInputs.has('sound-pass') || unsupportedInputs.has('music') || unsupportedInputs.has('mic')) {
+    status = 'unsupported-audio';
+  } else if (unsupportedInputs.has('video')) {
+    status = 'unsupported-video';
+  } else if (unsupportedInputs.has('volume')) {
+    status = 'unsupported-volume';
+  } else if (missingMediaInputs.length > 0) {
+    status = 'missing-media';
+  } else if ((input.inputTypes.keyboard ?? 0) > 0) {
+    status = 'visual-only';
+  }
+
+  if (notes.length === 0) {
+    notes.push('当前 pass 和输入类型都落在查看器支持范围内。');
+  }
+
+  return {
+    id: input.id,
+    name: input.name,
+    local_folder: input.localFolder,
+    status,
+    label: capabilityLabel(status),
+    severity: capabilitySeverity(status),
+    pass_types: input.passTypes,
+    input_types: input.inputTypes,
+    supported_inputs: Object.keys(input.inputTypes)
+      .filter((type) => !['music', 'musicstream', 'mic', 'video', 'webcam', 'volume'].includes(type))
+      .sort(),
+    unsupported_inputs: [...unsupportedInputs].sort(),
+    missing_media_inputs: missingMediaInputs,
+    notes,
+  };
+}
+
 function rightsFlags(status: string): string[] {
   const flags: string[] = [];
   if (/restricted_source/i.test(status)) flags.push('restricted_source');
@@ -554,7 +720,7 @@ async function listSourceFiles(localFolder: string): Promise<string[]> {
     .map((file) => normalizeRepoPath(join(localFolder, file)));
 }
 
-async function buildRecord(file: string, sequence: number): Promise<KnowledgeRecord> {
+async function buildRecord(file: string, sequence: number, mediaMap: MediaMap): Promise<KnowledgeRecord> {
   const markdown = await readFile(file, 'utf8');
   const title = /^#\s+(.+?)\s*$/m.exec(markdown)?.[1] ?? basename(file, '.md');
   const yamlBlock = /```yaml\s+([\s\S]*?)```/m.exec(markdown)?.[1] ?? '';
@@ -584,6 +750,15 @@ async function buildRecord(file: string, sequence: number): Promise<KnowledgeRec
   const reusableTips = parseList(sections['可复用技巧'] ?? '');
   const limitations = parseList(sections['局限'] ?? '');
   const sourceFiles = await listSourceFiles(localFolder);
+  const capability = derivePreviewCapability({
+    id,
+    name,
+    localFolder,
+    passes,
+    passTypes,
+    inputTypes,
+    mediaMap,
+  });
 
   const haystack = [
     name,
@@ -641,6 +816,11 @@ async function buildRecord(file: string, sequence: number): Promise<KnowledgeRec
     pass_types: passTypes,
     input_types: inputTypes,
     pass_names: passNames,
+    preview_capability: capability.status,
+    preview_capability_label: capability.label,
+    preview_capability_notes: capability.notes,
+    missing_media_inputs: capability.missing_media_inputs,
+    unsupported_inputs: capability.unsupported_inputs,
     deep_status: deepStatus,
     rights_flags: rightsFlags(deepStatus),
     original_description: originalDescription,
@@ -685,9 +865,11 @@ function buildSearchIndex(records: KnowledgeRecord[]): { records: SearchRecord[]
   for (const record of records) {
     addWeightedTerms(termMap, record.id, record.name, 10);
     addWeightedTerms(termMap, record.id, record.zh_subtitle, 9);
+    addWeightedTerms(termMap, record.id, record.preview_capability_label, 9);
     addWeightedTerms(termMap, record.id, record.topics.join(' '), 8);
     addWeightedTerms(termMap, record.id, record.shadertoy_tags.join(' '), 6);
     addWeightedTerms(termMap, record.id, record.rewritten_summary, 5);
+    addWeightedTerms(termMap, record.id, record.preview_capability_notes.join(' '), 4);
     addWeightedTerms(termMap, record.id, record.reusable_tips.join(' '), 4);
     addWeightedTerms(termMap, record.id, record.code_understanding, 2);
     addWeightedTerms(termMap, record.id, record.visual_summary, 1);
@@ -700,6 +882,7 @@ function buildSearchIndex(records: KnowledgeRecord[]): { records: SearchRecord[]
       document_path: record.document_path,
       topics: record.topics,
       shadertoy_tags: record.shadertoy_tags,
+      preview_capability: record.preview_capability,
       summary: record.rewritten_summary,
     });
   }
@@ -774,6 +957,44 @@ async function buildSubtitleRecords(records: KnowledgeRecord[]): Promise<Subtitl
   }
 
   return subtitles;
+}
+
+async function buildPreviewCapabilities(mediaMap: MediaMap): Promise<PreviewCapabilityFile> {
+  const catalog = await readJson<CatalogFile>(catalogFile);
+  const catalogDir = dirname(catalogFile);
+  const capabilities: PreviewCapabilityRecord[] = [];
+
+  for (const entry of catalog?.shaders ?? []) {
+    const localFolder = normalizeRepoPath(join(relative(repoRoot, catalogDir), entry.folder));
+    const meta = await readJson<LocalMetaFile>(resolve(repoRoot, localFolder, 'meta.json'));
+    const passes = meta?.passes ?? [];
+    const passTypes = countBy(passes.map((pass) => pass.type).filter(Boolean));
+    const inputTypes = countBy(passes.flatMap((pass) => pass.inputs ?? []).map((input) => input.type).filter(Boolean));
+    capabilities.push(derivePreviewCapability({
+      id: entry.id,
+      name: entry.name,
+      localFolder,
+      passes,
+      passTypes,
+      inputTypes,
+      mediaMap,
+    }));
+  }
+
+  return {
+    schema_version: 1,
+    generated_at: new Date().toISOString(),
+    total: capabilities.length,
+    counts: {
+      complete: capabilities.filter((item) => item.status === 'complete').length,
+      'visual-only': capabilities.filter((item) => item.status === 'visual-only').length,
+      'missing-media': capabilities.filter((item) => item.status === 'missing-media').length,
+      'unsupported-audio': capabilities.filter((item) => item.status === 'unsupported-audio').length,
+      'unsupported-video': capabilities.filter((item) => item.status === 'unsupported-video').length,
+      'unsupported-volume': capabilities.filter((item) => item.status === 'unsupported-volume').length,
+    },
+    capabilities,
+  };
 }
 
 function deepDocLink(label: string, file: string, from: 'knowledge-root' | 'topic-page'): string {
@@ -911,6 +1132,7 @@ function renderReadme(records: KnowledgeRecord[], topics: TopicRecord[]): string
     '        +--> generated/shader-index.json      # structured records',
     '        +--> generated/shader-index.jsonl     # AI/RAG ingestion',
     '        +--> generated/shader-subtitles.json  # all catalog Chinese subtitles',
+    '        +--> generated/preview-capabilities.json # local preview capability matrix',
     '        +--> generated/search-index.json      # local weighted term index',
     '        +--> generated/topics.json            # topic graph',
     '        +--> learning-map.md                  # human study route',
@@ -923,12 +1145,14 @@ function renderReadme(records: KnowledgeRecord[], topics: TopicRecord[]): string
     `- Active topics: ${topicCount}`,
     `- With render samples: ${records.filter((record) => record.render_available).length}`,
     `- With local source folders: ${records.filter((record) => record.source_available).length}`,
+    `- Complete preview records: ${records.filter((record) => record.preview_capability === 'complete').length}`,
     '',
     '## AI Entry Points',
     '',
     '- `generated/manifest.json`: schema, counts and output locations.',
     '- `generated/shader-index.jsonl`: one shader per line, suitable for RAG ingestion or agent batch reading.',
     '- `generated/shader-subtitles.json`: Chinese subtitles for every shader in the local catalog.',
+    '- `generated/preview-capabilities.json`: per-shader local preview capability matrix.',
     '- `generated/search-index.json`: weighted term index used by the local query command.',
     '- `npm run knowledge:query -- --q="raymarching tunnel" --limit=8`: retrieve compact context.',
     '- `npm run knowledge:query -- --topic=raymarching-sdf --limit=12 --json`: machine-readable topic slice.',
@@ -981,6 +1205,7 @@ function renderAiContextPack(records: KnowledgeRecord[], topics: TopicRecord[]):
     '- `render_sample`: local screenshot path.',
     '- `source_files`: local GLSL files under `local_folder`.',
     '- `topics`: normalized learning/search topics.',
+    '- `preview_capability`, `preview_capability_label`, `preview_capability_notes`: current local preview support state.',
     '- `rewritten_summary`, `visual_summary`, `code_understanding`, `reusable_tips`, `limitations`: curated analysis sections.',
     '- `rights_flags`: local reuse and attribution flags extracted from deep status.',
     '',
@@ -1012,12 +1237,14 @@ async function main(): Promise<void> {
   await mkdir(generatedDir, { recursive: true });
   await mkdir(topicsDir, { recursive: true });
 
+  const mediaMap = (await readJson<MediaMapFile>(mediaMapFile))?.assets ?? {};
   const markdownFiles = await listMarkdownFiles();
   const records: KnowledgeRecord[] = [];
   for (const [index, file] of markdownFiles.entries()) {
-    records.push(await buildRecord(file, index + 1));
+    records.push(await buildRecord(file, index + 1, mediaMap));
   }
 
+  const previewCapabilities = await buildPreviewCapabilities(mediaMap);
   const topics = buildTopicRecords(records);
   const searchIndex = buildSearchIndex(records);
   const subtitleRecords = await buildSubtitleRecords(records);
@@ -1027,12 +1254,14 @@ async function main(): Promise<void> {
       deep_generated_readme: repoPath(sourceReadme),
       deep_generated_dir: repoPath(sourceDir),
       catalog: repoPath(catalogFile),
+      media_map: repoPath(mediaMapFile),
     },
     outputs: {
       manifest: 'curation/knowledge/generated/manifest.json',
       shader_index_json: 'curation/knowledge/generated/shader-index.json',
       shader_index_jsonl: 'curation/knowledge/generated/shader-index.jsonl',
       shader_subtitles_json: 'curation/knowledge/generated/shader-subtitles.json',
+      preview_capabilities_json: 'curation/knowledge/generated/preview-capabilities.json',
       search_index_json: 'curation/knowledge/generated/search-index.json',
       topics_json: 'curation/knowledge/generated/topics.json',
       learning_map: 'curation/knowledge/learning-map.md',
@@ -1045,17 +1274,19 @@ async function main(): Promise<void> {
       catalog_subtitle_sources: countBy(subtitleRecords.map((record) => record.source)),
       render_available: records.filter((record) => record.render_available).length,
       source_available: records.filter((record) => record.source_available).length,
+      preview_capability_counts: previewCapabilities.counts,
       status_counts: countBy(records.map((record) => record.deep_status)),
       rights_flags: topCounts(records.flatMap((record) => record.rights_flags), 20),
       topics: topics.map((topic) => ({ id: topic.id, title: topic.title, count: topic.count })),
-      pass_types: topCounts(records.flatMap((record) => Object.entries(record.pass_types).flatMap(([type, count]) => Array(count).fill(type))), 20),
-      input_types: topCounts(records.flatMap((record) => Object.entries(record.input_types).flatMap(([type, count]) => Array(count).fill(type))), 20),
+      pass_types: topCounts(records.flatMap((record) => expandCounts(record.pass_types)), 20),
+      input_types: topCounts(records.flatMap((record) => expandCounts(record.input_types)), 20),
     },
   };
 
   await writeFile(join(generatedDir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
   await writeFile(join(generatedDir, 'shader-index.json'), `${JSON.stringify(records)}\n`, 'utf8');
   await writeFile(join(generatedDir, 'shader-index.jsonl'), `${records.map((record) => JSON.stringify(record)).join('\n')}\n`, 'utf8');
+  await writeFile(join(generatedDir, 'preview-capabilities.json'), `${JSON.stringify(previewCapabilities)}\n`, 'utf8');
   await writeFile(join(generatedDir, 'shader-subtitles.json'), `${JSON.stringify({
     schema_version: 1,
     generated_at: new Date().toISOString(),
@@ -1075,6 +1306,7 @@ async function main(): Promise<void> {
 
   console.log(`Indexed ${records.length} shader notes into ${repoPath(knowledgeDir)}`);
   console.log(`Generated ${subtitleRecords.length} Chinese shader subtitles`);
+  console.log(`Generated ${previewCapabilities.total} preview capability records`);
   console.log(`Generated ${topics.filter((topic) => topic.count > 0).length} topic pages`);
 }
 

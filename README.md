@@ -138,6 +138,7 @@ npm run knowledge:query -- --q="liquid glass refraction" --limit=8
 - `curation/knowledge/generated/shader-index.json`
 - `curation/knowledge/generated/shader-index.jsonl`
 - `curation/knowledge/generated/search-index.json`
+- `curation/knowledge/generated/preview-capabilities.json`
 - `curation/knowledge/generated/topics.json`
 - `curation/knowledge/learning-map.md`
 - `curation/knowledge/topics/*.md`
@@ -164,6 +165,7 @@ http://127.0.0.1:5177/preview/
 - 查看 GLSL 源码。
 - 查看深读 Markdown 原文。
 - 查看原始 metadata。
+- 按本地预览能力筛选，并显示完整可预览、视觉可预览、音频/视频/Volume 未支持等状态。
 
 ## 维护命令
 

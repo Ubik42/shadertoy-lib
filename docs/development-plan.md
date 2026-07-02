@@ -8,7 +8,9 @@
 - 主数据集 `assets/love-top-1000` 当前 catalog 为 663 个 shader。
 - 中文深读知识库当前覆盖 612 个 shader。
 - 已生成 663 条中文副标题：`curation/knowledge/generated/shader-subtitles.json`。
+- 已生成 663 条本地预览能力矩阵：`curation/knowledge/generated/preview-capabilities.json`。
 - Web 查看器已支持本地渲染、中文分析、GLSL 源码、深读原文和原始信息查看。
+- Web 查看器已支持预览能力 badge、能力筛选和详情说明。
 - 当前查看器是视觉预览器，还没有声音播放、音频输入、视频输入、麦克风或 webcam 运行时。
 
 ## P0：当前明确未完成
@@ -74,14 +76,19 @@
 
 ### 5. 渲染能力矩阵
 
-当前只有文档说明边界，还没有机器可读的 capability matrix。
+当前已经有机器可读 capability matrix，并已接入 Web 查看器。
+
+已完成：
+
+- 为 663 个 shader 生成 `preview_capability` 类别。
+- 输出 `complete`、`visual-only`、`missing-media`、`unsupported-audio`、`unsupported-video`、`unsupported-volume`。
+- 在列表、详情页和筛选器中显示 capability badge。
+- 在 `shader-index.json/jsonl` 中写入深读记录的预览能力字段。
 
 待做：
 
-- 为每个 shader 生成 `preview_capability` 字段。
-- 标记 `complete`、`visual-only`、`missing-media`、`unsupported-audio`、`unsupported-video`、`unsupported-volume`。
-- 在列表和详情页显示 capability badge。
 - `render:samples` 按能力类别抽样验证。
+- 对音频、视频、volume 样本做人工抽检，继续校正规则。
 
 ### 6. 自动化测试
 
@@ -140,9 +147,9 @@ RenderDoc 源码已拉取到 `D:\_reference\github\baldurk\renderdoc`，适合�
 
 ## 建议执行顺序
 
-1. 先做 capability matrix 和 UI badge，让用户知道“能不能完整预览”。
-2. 做 3 个 RenderDoc 手动证据包样本，验证 GPU 证据对学习和排障的价值。
-3. 补齐剩余 51 个中文深读，保证知识库全量可读。
-4. 拆分 `build-knowledge-index.ts`，避免知识库逻辑继续膨胀。
-5. 做 `knowledge:serve`，把当前知识库变成稳定的本地 AI 调用入口。
-6. 再做声音/音乐运行时，因为这块涉及 WebAudio、浏览器自动播放策略、音频纹理和 shader pass 适配，风险最大。
+1. 补齐剩余 51 个中文深读，保证知识库全量可读。
+2. 拆分 `build-knowledge-index.ts`，避免知识库逻辑继续膨胀。
+3. 做 `knowledge:serve`，把当前知识库变成稳定的本地 AI 调用入口。
+4. 按 capability 类别扩展 `render:samples` 抽样验证。
+5. 再做声音/音乐运行时，因为这块涉及 WebAudio、浏览器自动播放策略、音频纹理和 shader pass 适配，风险最大。
+6. RenderDoc 证据包保持为后续可选增强，先不进入当前主线。

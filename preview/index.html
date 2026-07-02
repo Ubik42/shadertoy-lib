@@ -15,6 +15,18 @@
           <p id="corpus-summary">Loading...</p>
         </div>
         <input id="search" type="search" placeholder="搜索中文分析、效果、标签、作者、ID" />
+        <label class="filter-control">
+          <span>预览能力</span>
+          <select id="capability-filter" aria-label="按本地预览能力筛选">
+            <option value="all">全部</option>
+            <option value="complete">完整可预览</option>
+            <option value="visual-only">视觉可预览</option>
+            <option value="missing-media">媒体缺失</option>
+            <option value="unsupported-audio">音频未支持</option>
+            <option value="unsupported-video">视频未支持</option>
+            <option value="unsupported-volume">Volume 未支持</option>
+          </select>
+        </label>
         <div id="shader-list" class="shader-list" role="listbox" aria-label="Shader 列表"></div>
       </aside>
 
@@ -24,6 +36,7 @@
             <h2 id="shader-title">Loading shader</h2>
             <p id="shader-subtitle" class="shader-subtitle"></p>
             <p id="shader-meta"></p>
+            <div id="shader-capability-row" class="capability-row" aria-label="本地预览能力"></div>
           </div>
           <a id="shader-link" target="_blank" rel="noreferrer">打开 Shadertoy</a>
         </div>
