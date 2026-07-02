@@ -40,3 +40,13 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa
 - 画面强依赖时间段，单帧可能非常暗。
 - 全局 glow 在距离函数中累加，理解和调参都比纯 SDF 更绕。
 - 这是 demo part 移植，缺少原始音乐同步时节奏感会弱很多。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 complex-technique、musicstream missing-media、preview-capability-gap 和 rights-risk-review；需要说明它是 4k demo part 移植，不是完整独立音乐同步演示。
+- Pass / 状态结构：单 Image pass，输入 SoundCloud musicstream `https://soundcloud.com/deejay-arvy/mist-4k-intro-by-ohno`。没有模型、贴图、视频、volume 或反馈 buffer。
+- 核心算法：`time = mod(iTime, 43. + 10.4) + 45` 把普通时间映射到 demo 内部段落，多个 `glitch()` 时间窗做像素化和 splitter 转场。`de()` 用极坐标重复、镜像、cube-cross 差集和扭转管道生成抽象结构，并在距离估计中累积 `g += constant/(epsilon+d*d)` glow；`raymarch_lsdlive()` 约 50 步，带 dither 和 `max(abs(d), .002)` phantom mode。
+- 资源判断：缺口是原 SoundCloud 音轨/频谱；视觉主体是程序 demoscene raymarch。作为 4KB demo port 与 CC BY-NC-SA 类条目，应保留来源和授权风险。
+- 当前预览问题：单帧可能接近黑色，必须按内部时间段采样多帧；没有音乐同步时，glitch 和几何变化的节奏理解会打折。
+- 知识库用途：适合作为“时间线驱动 shader”“距离函数内 glow 累积”“phantom mode 雾状 raymarch”“demoscene port 媒体缺口”的案例。

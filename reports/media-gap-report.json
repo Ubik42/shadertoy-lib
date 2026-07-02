@@ -271,6 +271,7 @@
         "texture": 1
       },
       "topics": [
+        "raymarching-sdf",
         "procedural-noise",
         "fractal-folding",
         "volumetric-clouds",
@@ -1518,6 +1519,7 @@
         "postprocessing",
         "space-energy",
         "audio-sound",
+        "texture-media",
         "visual-composition"
       ],
       "missing_inputs": [

@@ -32,7 +32,7 @@ npm run knowledge:query -- --id=XtyGWD --json
 ## Available Topics
 
 - `shader-fundamentals` (346): Shader 基础与坐标系统
-- `raymarching-sdf` (468): Raymarching / SDF
+- `raymarching-sdf` (470): Raymarching / SDF
 - `procedural-noise` (323): Procedural Noise / fBM
 - `fractal-folding` (114): Fractal / Folding
 - `volumetric-clouds` (255): Volumetric / Clouds / Atmosphere
@@ -44,9 +44,9 @@ npm run knowledge:query -- --id=XtyGWD --json
 - `simulation-fluid` (128): Simulation / Fluid State
 - `patterns-geometry` (251): Patterns / Geometry / Tiling
 - `space-energy` (218): Space / Fire / Energy
-- `audio-sound` (133): Audio / Sound
+- `audio-sound` (135): Audio / Sound
 - `interaction-game-ui` (220): Interaction / Game / UI
-- `texture-media` (468): Texture / Media Sampling
+- `texture-media` (470): Texture / Media Sampling
 - `optimization-code-golf` (80): Optimization / Code Golf
 - `visual-composition` (412): Visual Composition / Style
 

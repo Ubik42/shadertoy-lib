@@ -36,3 +36,13 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa_3
 
 - 许可证是 CC BY-NC-SA 3.0，不能当作自由商用素材。
 - 云层采样方式不能真正穿入云内部视角，更适合从云下看大范围天气。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 complex-technique、musicstream missing-media、preview-capability-gap 和 rights-risk-review；需要把天气渲染主体、音频输入和授权风险拆开。
+- Pass / 状态结构：单 Image pass，输入一张噪声 texture 和 SoundCloud musicstream `https://soundcloud.com/chill/finding-hope-wonder-premiere`。没有模型、视频、volume 或反馈 buffer。
+- 核心算法：`GetSky()` 在 `CLOUD_LOWER=2800` 到 `CLOUD_UPPER=3800` 的云层区间固定采样，`GetLighting()` 沿太阳方向估计云体受光；`SeaFBM()`/`SeaNormal()` 生成海面细波，`GetSea()` 通过反射方向复用 `GetSky()` 得到一致的海面反射。`cloudy` 同步驱动雨线、闪电 flash、太阳 glare 和雾化。
+- 资源判断：缺口是 musicstream 音频；视觉主体依赖噪声 texture 和程序天气系统，仍可完整分析。授权为 CC BY-NC-SA 3.0，应标注 rights risk。
+- 当前预览问题：静态预览可看天气画面，但无法还原音乐驱动段落，也不能覆盖鼠标 X 调时间、闪电随机窗口和多天气状态。
+- 知识库用途：适合作为“云层高度壳 raymarch”“海面反射复用天空函数”“天气参数统一驱动雨/闪电/雾/flare”“CC BY-NC-SA 风险标注”的案例。

@@ -51,3 +51,13 @@ Moana Water Shader 是一个可交互的体积水体 shader。它用 SDF 水面�
 - 本地截图：`artifacts/render-samples/wlsyzH-Moana_Water_Shader.png`
 - 本地源码：`assets/love-top-1000/000150-wlsyzH-Moana_Water_Shader/buffer_a.glsl`、`image.glsl`
 - 输入资源：`buffer` x2、`keyboard` x1；本地预览标记为 visual-only。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 complex-technique、interaction-audit、multi-pass feedback 和 preview-capability-gap；需要把可交互水体参数与体积折射流程写入索引。
+- Pass / 状态结构：Buffer A 是主渲染和状态 pass，读取 keyboard 与自身历史 buffer。第 0 行固定像素保存 `WaterIor`、`WaterTurbulence`、`WaterAbsorption` 和编码后的 `WaterColor`；Image pass 只拷贝 Buffer A 到屏幕。
+- 核心算法：`QueryOceanDistanceField()` 用大波、fbm 湍流和平面水位定义 SDF 水面；`IntersectVolumetric()` 先 sphere trace 找入口，再二分细化边界。进入水体后根据 Fresnel、refract/reflect、Beer-Lambert 吸收、shadow march、white water、湿沙反射和云层天空累积浅海泻湖效果。键盘 W/S、E/D、Q/A、Y/H、U/J、I/K 等修改 IOR、湍流、吸收和颜色。
+- 资源判断：没有模型、贴图、视频、musicstream、sound 或 volume；视觉主体是纯程序水体和反馈状态。标题借 Moana 灵感，复用时应保留来源语境并避免当作官方资产。
+- 当前预览问题：默认截图能显示完整水体，但 visual-only 不覆盖参数调节；前端若想教学展示，应录制几组固定参数状态，而不是只给首帧。
+- 知识库用途：适合作为“体积水体 SDF 入口/出口”“Beer-Lambert 浅海吸收”“湿沙反射与 white water”“buffer 像素保存材质参数”的案例。

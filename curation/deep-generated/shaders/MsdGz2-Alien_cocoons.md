@@ -50,3 +50,13 @@ Alien cocoons 是一个外星生物茧 raymarch shader。它用重复 SDF、smoo
 - 本地截图：`artifacts/render-samples/MsdGz2-Alien_cocoons.png`
 - 本地源码：`assets/love-top-1000/000149-MsdGz2-Alien_cocoons/image.glsl`
 - 输入资源：`texture` x1，`musicstream` x1（本地合成频谱 fallback）。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 complex-technique、musicstream missing-media、preview-capability-gap 和 rights-risk-review；需要把音频驱动光源与低成本 SSS 分开归档。
+- Pass / 状态结构：单 Image pass，输入一张 texture noise 和 SoundCloud musicstream `https://soundcloud.com/pandadubarchives/2007-2008-panda-dub-02`。没有模型、视频、volume 或反馈 buffer。
+- 核心算法：`map()` 用重复空间、smooth min、球形 cocoon 和枝状结构生成外星有机 SDF，并用 texture noise 扰动表面。`shade()` 采样 `iChannel1` 频谱控制三个动态光源衰减，`thickness()` 沿反法线方向探测内部距离近似厚度，`ambientOcclusion()` 提供遮蔽，`trans1/2/3` 结合视线/光线/法线得到橙色近似次表面透光。
+- 资源判断：缺口是 musicstream 频谱；当前本地 fallback 只能说明“有音频驱动结构”，不能复现原曲节奏。纹理噪声是视觉辅助，主要形体与 SSS 都在源码中。
+- 当前预览问题：画面低照度且受音乐频谱影响，单张截图容易低估内部透光变化；应按时间点和 fallback/静态频谱分别采样。
+- 知识库用途：适合作为“cheap subsurface scattering”“SDF organic cocoons”“musicstream 驱动光源”“missing audio 但视觉主体可分析”的案例；授权按 CC BY-NC-SA 3.0 管理。

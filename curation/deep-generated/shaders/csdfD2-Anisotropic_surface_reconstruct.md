@@ -51,3 +51,13 @@ SPH 粒子各向异性液体重建 shader。它用多 buffer 保存粒子、密�
 - 本地截图：`artifacts/render-samples/csdfD2-Anisotropic_surface_reconstruct.png`
 - 本地源码：`assets/love-top-1000/000151-csdfD2-Anisotropic_surface_reconstruct/common.glsl`、`buffer_a.glsl`、`buffer_b.glsl`、`buffer_c.glsl`、`buffer_d.glsl`、`image.glsl`
 - 输入资源：`buffer` x8、`cubemap` x1、`keyboard` x1；本地预览标记为 visual-only。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 complex-technique、interaction-audit、multi-pass feedback 和 preview-capability-gap；需要把 SPH 模拟、各向异性重建和透明材质链路作为高阶样本固定下来。
+- Pass / 状态结构：Common 管理 3D 体素到 2D buffer 的编码、`Particle`、`Covariance`、pack/unpack、pressure、viscosity 和 boundary force。Buffer A advect/clusterize 粒子；Buffer B 计算 SPH 密度；Buffer C 计算压力、黏性、emitter/void 和速度积分，并读取 keyboard；Buffer D 对邻域做协方差、SVD/polar 分解；Image 读取粒子、密度、协方差和 cubemap 做透明表面渲染。
+- 核心算法：每个 cell 聚合最多两个粒子，稀疏时 split，密集时 clusterize。渲染端 `TraceCell()` 把协方差椭球作为可求交几何，`TraceDensityMedium()` 用密度等值面影响折射路径，再结合 GGX/Fresnel、Beer-Lambert 吸收和 cubemap 反射得到液体表面。
+- 资源判断：没有模型、视频、musicstream、sound 或 volume；唯一外部视觉资源是 cubemap。核心难点在多 buffer 状态稳定、分辨率依赖和 keyboard 交互。
+- 当前预览问题：本地 visual-only 可看默认状态，但没有覆盖 keyboard emitter/void/扰动，也不能代表长时间模拟稳定性；性能也明显高于普通 SDF。
+- 知识库用途：适合作为“SPH in shader buffers”“3D 网格切片存储”“各向异性粒子表面重建”“SVD/polar 分解进 GLSL”“透明液体材质”的高价值技术案例。
