@@ -7,14 +7,14 @@
     "shader_count": 663,
     "queued_count": 337,
     "p0": 0,
-    "p1": 139,
-    "p2": 198
+    "p1": 134,
+    "p2": 203
   },
   "counts_by_category": {
     "complex-technique": 229,
     "top-200-audit": 200,
     "multi-pass-feedback": 167,
-    "second-pass-reviewed": 110,
+    "second-pass-reviewed": 115,
     "preview-capability-gap": 105,
     "media-runtime-audit": 94,
     "interaction-audit": 58,
@@ -24,8 +24,8 @@
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 139,
-    "P2": 198
+    "P1": 134,
+    "P2": 203
   },
   "queue": [
     {
@@ -2123,211 +2123,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "Xsl3zX",
-      "name": "galaxy3",
-      "zh_subtitle": "二维程序化旋涡星系",
-      "author": "FabriceNeyret2",
-      "likes": 437,
-      "sequence": 81,
-      "priority": "P1",
-      "score": 50,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 81).",
-        "Preview capability is visual-only.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xsl3zX",
-      "document_path": "curation/deep-generated/shaders/Xsl3zX-galaxy3.md",
-      "local_folder": "assets/love-top-1000/000437-Xsl3zX-galaxy3",
-      "render_sample": "artifacts/render-samples/Xsl3zX-galaxy3.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "volumetric-clouds",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MdKXzc",
-      "name": "Supernova remnant",
-      "zh_subtitle": "超新星残骸体积云渲染器",
-      "author": "Duke",
-      "likes": 358,
-      "sequence": 113,
-      "priority": "P1",
-      "score": 50,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 113).",
-        "Preview capability is visual-only.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdKXzc",
-      "document_path": "curation/deep-generated/shaders/MdKXzc-Supernova_remnant.md",
-      "local_folder": "assets/love-top-1000/000358-MdKXzc-Supernova_remnant",
-      "render_sample": "artifacts/render-samples/MdKXzc-Supernova_remnant.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "postprocessing",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "WlKXzm",
-      "name": "Orbital Megastructure",
-      "zh_subtitle": "用单个 GLSL shader 程序化建模的轨道环形城市",
-      "author": "otaviogood",
-      "likes": 337,
-      "sequence": 128,
-      "priority": "P1",
-      "score": 50,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 128).",
-        "Preview capability is visual-only.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WlKXzm",
-      "document_path": "curation/deep-generated/shaders/WlKXzm-Orbital_Megastructure.md",
-      "local_folder": "assets/love-top-1000/000337-WlKXzm-Orbital_Megastructure",
-      "render_sample": "artifacts/render-samples/WlKXzm-Orbital_Megastructure.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "keyboard": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MsVXWW",
-      "name": "Dusty nebula 4",
-      "zh_subtitle": "体积星云 shader",
-      "author": "Duke",
-      "likes": 265,
-      "sequence": 199,
-      "priority": "P1",
-      "score": 50,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 199).",
-        "Preview capability is visual-only.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MsVXWW",
-      "document_path": "curation/deep-generated/shaders/MsVXWW-Dusty_nebula_4.md",
-      "local_folder": "assets/love-top-1000/000265-MsVXWW-Dusty_nebula_4",
-      "render_sample": "artifacts/render-samples/MsVXWW-Dusty_nebula_4.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "volumetric-clouds",
-        "postprocessing",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "keyboard": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "Xllfzl",
       "name": "Homeward",
       "zh_subtitle": "多 pass 峡谷飞行短片 shader",
@@ -2387,59 +2182,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "3lKyDR",
-      "name": "Marble Marcher: SE",
-      "zh_subtitle": "把 Marble Marcher 移植到 Shadertoy...",
-      "author": "michael0884",
-      "likes": 195,
-      "sequence": 378,
-      "priority": "P1",
-      "score": 50,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3lKyDR",
-      "document_path": "curation/deep-generated/shaders/3lKyDR-Marble_Marcher_SE.md",
-      "local_folder": "assets/love-top-1000/000195-3lKyDR-Marble_Marcher_SE",
-      "render_sample": "artifacts/render-samples/3lKyDR-Marble_Marcher_SE.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "lighting-materials",
-        "path-tracing",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 7,
-        "cubemap": 1,
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "MllSDX",
@@ -13557,6 +13299,225 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "Xsl3zX",
+      "name": "galaxy3",
+      "zh_subtitle": "二维程序化旋涡星系",
+      "author": "FabriceNeyret2",
+      "likes": 437,
+      "sequence": 81,
+      "priority": "P2",
+      "score": 26,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 81).",
+        "Preview capability is visual-only.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Xsl3zX",
+      "document_path": "curation/deep-generated/shaders/Xsl3zX-galaxy3.md",
+      "local_folder": "assets/love-top-1000/000437-Xsl3zX-galaxy3",
+      "render_sample": "artifacts/render-samples/Xsl3zX-galaxy3.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "volumetric-clouds",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "keyboard": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MdKXzc",
+      "name": "Supernova remnant",
+      "zh_subtitle": "超新星残骸体积云渲染器",
+      "author": "Duke",
+      "likes": 358,
+      "sequence": 113,
+      "priority": "P2",
+      "score": 26,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 113).",
+        "Preview capability is visual-only.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MdKXzc",
+      "document_path": "curation/deep-generated/shaders/MdKXzc-Supernova_remnant.md",
+      "local_folder": "assets/love-top-1000/000358-MdKXzc-Supernova_remnant",
+      "render_sample": "artifacts/render-samples/MdKXzc-Supernova_remnant.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "postprocessing",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "keyboard": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "WlKXzm",
+      "name": "Orbital Megastructure",
+      "zh_subtitle": "用单个 GLSL shader 程序化建模的轨道环形城市",
+      "author": "otaviogood",
+      "likes": 337,
+      "sequence": 128,
+      "priority": "P2",
+      "score": 26,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 128).",
+        "Preview capability is visual-only.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/WlKXzm",
+      "document_path": "curation/deep-generated/shaders/WlKXzm-Orbital_Megastructure.md",
+      "local_folder": "assets/love-top-1000/000337-WlKXzm-Orbital_Megastructure",
+      "render_sample": "artifacts/render-samples/WlKXzm-Orbital_Megastructure.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "keyboard": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MsVXWW",
+      "name": "Dusty nebula 4",
+      "zh_subtitle": "体积星云 shader",
+      "author": "Duke",
+      "likes": 265,
+      "sequence": 199,
+      "priority": "P2",
+      "score": 26,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 199).",
+        "Preview capability is visual-only.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MsVXWW",
+      "document_path": "curation/deep-generated/shaders/MsVXWW-Dusty_nebula_4.md",
+      "local_folder": "assets/love-top-1000/000265-MsVXWW-Dusty_nebula_4",
+      "render_sample": "artifacts/render-samples/MsVXWW-Dusty_nebula_4.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "postprocessing",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "keyboard": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "WtSBzh",
       "name": "prism liquid",
       "zh_subtitle": "透明棱镜与液滴的 raymarch 小品",
@@ -13644,6 +13605,62 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "3lKyDR",
+      "name": "Marble Marcher: SE",
+      "zh_subtitle": "把 Marble Marcher 移植到 Shadertoy...",
+      "author": "michael0884",
+      "likes": 195,
+      "sequence": 378,
+      "priority": "P2",
+      "score": 26,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/3lKyDR",
+      "document_path": "curation/deep-generated/shaders/3lKyDR-Marble_Marcher_SE.md",
+      "local_folder": "assets/love-top-1000/000195-3lKyDR-Marble_Marcher_SE",
+      "render_sample": "artifacts/render-samples/3lKyDR-Marble_Marcher_SE.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "fractal-folding",
+        "lighting-materials",
+        "path-tracing",
+        "multi-pass-feedback",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 3,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 7,
+        "cubemap": 1,
+        "keyboard": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "sls3WM",

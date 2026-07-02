@@ -36,3 +36,13 @@ Buffer A 更像输入和物理状态层，包含 `PhysicsIteration`、`KeyPressE
 - 当前截图只覆盖菜单态，真正关卡玩法还需要交互录制或多帧验证。
 - 多 buffer 状态依赖键盘和历史帧，静态文档无法完整证明稳定性。
 - 代码体量大，适合做深度案例，不适合作为普通生成模板直接复制。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 complex-technique、interaction-audit、multi-pass feedback 和 preview-capability-gap；需要把它从“菜单截图”提升为完整 Shadertoy 游戏/渲染工程案例。
+- Pass / 状态结构：Common 定义分形关卡、球体、材质、PBR 与编码工具。Buffer A 读取 keyboard 和状态 buffer，处理 `KeyPressEvent()`、菜单点击、`LoadLevel()`、`PhysicsIteration()`、计时器、关卡与 marble 物理。Buffer B 读取 cubemap、噪声和状态，执行 `pathtrace()`/`ggxSample()` 等渲染采样。Buffer C 读取 B、历史帧和状态做 temporal/adaptive 合成。Image 读取渲染 buffer、状态和字体 texture，绘制菜单/文字与最终图。
+- 核心算法：`de_fractal()`/`de_marble()` 同时服务渲染距离估计和游戏碰撞，`PhysicsIteration()` 用距离场法线、摩擦和按键力推进 marble。渲染侧包含 cubemap 环境、GGX 采样、Henyey-Greenstein 介质项和多帧合成；UI 侧用 shader 字体和 buffer 状态实现 Play/Levels 菜单。
+- 资源判断：没有模型、视频、musicstream、sound 或 volume；依赖 keyboard、cubemap、texture 和多 buffer 状态。它是完整交互应用，不是单帧视觉 demo。
+- 当前预览问题：静态截图只验证标题菜单；完整能力需要键盘/鼠标进入关卡、等待路径追踪收敛，并采样游戏过程。
+- 知识库用途：适合作为“Shadertoy 游戏状态机”“SDF 分形用于碰撞和渲染”“path-traced PBR game shader”“菜单/UI/物理/渲染多 buffer 分层”的深度案例。

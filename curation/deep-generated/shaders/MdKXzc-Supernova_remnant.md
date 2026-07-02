@@ -36,3 +36,12 @@ deep_status: reviewed_visual_and_code
 - 基于其他 nebula shader 改造，后续应在数据库里标注衍生来源。
 - 动画较弱，作者描述也提到还在思考如何 animate。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 top-200 audit、complex-technique、interaction-audit 和 preview-capability-gap；需要标注它与 Dusty nebula 4 的衍生关系和键盘预览边界。
+- Pass / 状态结构：单 Image pass，输入两张 texture 和 keyboard。没有 buffer、模型、视频、musicstream、sound 或 volume。
+- 核心算法：`RaySphereIntersect()` 限定球形采样区间；`NebulaNoise()` 组合 texture/fbm 与 `SpiralNoiseC()` 生成丝状残骸密度；`map()` 返回体积密度，主循环沿射线累积颜色/alpha；`computeColor(density,radius)` 给中心白橙亮核、外缘红尘和 filament emission 分配颜色，最后走 Hable filmic curve。键盘 1/2/3 改变相机距离/缩放。
+- 资源判断：texture 是噪声/细节源；keyboard 只用于视距控制。视觉主体是程序体积星云，不依赖真实天文数据。
+- 当前预览问题：静态截图没有覆盖键盘缩放状态，也不能展示作者提到的未来动画方向；它是艺术化 remnant，不是物理冲击波模拟。
+- 知识库用途：适合作为“sphere-bounded nebula raymarch”“spiral noise filaments”“emissive supernova remnant coloring”“衍生 shader 标注”的案例。

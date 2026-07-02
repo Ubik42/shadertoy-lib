@@ -36,3 +36,12 @@ deep_status: reviewed_visual_and_code
 - 是 2D 天体图像，不支持相机绕飞。
 - 依赖纹理噪声和键盘切换层，批量截图只展示默认模式。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 top-200 audit、complex-technique、interaction-audit 和 preview-capability-gap；需要把键盘层切换和二维星系模型边界写清楚。
+- Pass / 状态结构：单 Image pass，输入两张 texture 和 keyboard。没有 buffer、模型、视频、musicstream、sound 或 volume。
+- 核心算法：坐标转极坐标后用 `shear = 2.*log(rho)` 构造对数螺旋；`phase = NB_ARMS*(ang-shear)` 生成旋臂密度波，再通过 `ang = ang - COMPR*cos(phase)` 模拟星臂压缩。`noise()` 从 texture 多层旋转采样，沿 `spires`/旋臂拉伸尘埃；`keyToggle()` 读取数字键切换不同中间层显示。
+- 资源判断：外部 texture 是噪声/调色辅助，视觉主体是程序二维星系。keyboard 只影响调试/层显示，默认图仍可独立分析。
+- 当前预览问题：静态截图只能显示默认合成层，不能展示数字键切换的密度、尘埃、旋臂分解视图；旋转效果是感知错觉，不是真实 3D 星系运动。
+- 知识库用途：适合作为“2D logarithmic spiral galaxy”“density wave arms”“沿旋臂拉伸 dust noise”“keyboard debug layers”的星系构图案例。

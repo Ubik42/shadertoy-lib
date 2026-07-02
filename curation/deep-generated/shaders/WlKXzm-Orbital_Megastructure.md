@@ -37,3 +37,12 @@ Image + Common。Common 里放旋转、随机哈希、面板/太阳能板/六边
 - 单 pass raymarch 细节密度很高，低端设备或高分辨率下成本较大。
 - 它是程序化几何，没有真实模型数据；优点是完全自包含，缺点是不能直接导出可编辑网格。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 top-200 audit、complex-technique、interaction-audit 和 preview-capability-gap；需要明确它是无模型程序巨构，并记录键盘/抗锯齿预览边界。
+- Pass / 状态结构：Image + Common。Common 保存 panel 程序纹理、hash 和基础工具；Image 单 pass 读取 texture 与 keyboard，完成相机、SDF raymarch、地球环境、材质和最终合成。没有模型、视频、musicstream、sound、volume 或反馈 buffer。
+- 核心算法：`DistanceToObject()` 是主 SDF，先把坐标变换到环/圆柱空间，再用重复、对称和局部坐标构造城市块、中心舱、桁架、天线和面板。`CityBlock()` 用 block id 随机建筑高度，`Truss()` 生成长跨度桁架，`Dish()` 生成盘状天线；`GetEnvMapSpace()`/`GetEnvMapSpaceGlossy()` 程序生成地球、云、大气和太空环境，`RayTrace()` 负责 march、法线、软阴影、材质反射和地球反光。
+- 资源判断：没有真实模型资产；唯一 texture 主要作为程序纹理/地球细节种子。keyboard 用于运行时开关或参数，默认预览已可分析主体。
+- 当前预览问题：单帧能证明尺度和构图，但无法覆盖键盘开关、AA 开关和不同镜头路径；高细节 raymarch 成本较高。
+- 知识库用途：适合作为“环形巨构 SDF 建模”“程序城市块层级细节”“地球/大气环境参照尺度”“无模型电影感太空场景”的案例。

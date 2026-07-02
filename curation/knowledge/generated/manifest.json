@@ -105,7 +105,7 @@
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 470
+        "count": 471
       },
       {
         "id": "procedural-noise",
@@ -165,7 +165,7 @@
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 142
+        "count": 147
       },
       {
         "id": "interaction-game-ui",
@@ -185,7 +185,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 413
+        "count": 414
       }
     ],
     "pass_types": [

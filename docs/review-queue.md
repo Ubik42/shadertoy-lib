@@ -7,16 +7,16 @@ Source index: `curation/knowledge/generated/shader-index.json`
 - Shader records: 663
 - Queued records: 337
 - P0: 0
-- P1: 139
-- P2: 198
+- P1: 134
+- P2: 203
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 139 |
-| P2 | 198 |
+| P1 | 134 |
+| P2 | 203 |
 
 ## Category Counts
 
@@ -25,7 +25,7 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | complex-technique | 229 |
 | top-200-audit | 200 |
 | multi-pass-feedback | 167 |
-| second-pass-reviewed | 110 |
+| second-pass-reviewed | 115 |
 | preview-capability-gap | 105 |
 | media-runtime-audit | 94 |
 | interaction-audit | 58 |
@@ -73,12 +73,7 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 52 | [Fractal Explorer Multi-res.<br>可交互的 Mandalay 分形浏览器](../curation/deep-generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md) | MdV3Wz | complex-technique, interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs second-pass explanation. |
 | P1 | 52 | [Castaway<br>海滩与浅海完整场景 shader](../curation/deep-generated/shaders/wt3XDj-Castaway.md) | wt3XDj | complex-technique, interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs second-pass explanation. |
 | P1 | 51 | [[4k] Fantasy Escape<br>Pico-8 风格 4k intro 时间轴 shader](../curation/deep-generated/shaders/7lcczj-_4k_Fantasy_Escape.md) | 7lcczj | media-runtime-audit, missing-media, preview-capability-gap, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_visual_and_code_musicstream_limited.<br>Preview capability is missing-media.<br>1 missing media input(s). |
-| P1 | 50 | [galaxy3<br>二维程序化旋涡星系](../curation/deep-generated/shaders/Xsl3zX-galaxy3.md) | Xsl3zX | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 81).<br>Preview capability is visual-only.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| P1 | 50 | [Supernova remnant<br>超新星残骸体积云渲染器](../curation/deep-generated/shaders/MdKXzc-Supernova_remnant.md) | MdKXzc | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 113).<br>Preview capability is visual-only.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| P1 | 50 | [Orbital Megastructure<br>用单个 GLSL shader 程序化建模的轨道环形城市](../curation/deep-generated/shaders/WlKXzm-Orbital_Megastructure.md) | WlKXzm | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 128).<br>Preview capability is visual-only.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| P1 | 50 | [Dusty nebula 4<br>体积星云 shader](../curation/deep-generated/shaders/MsVXWW-Dusty_nebula_4.md) | MsVXWW | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 199).<br>Preview capability is visual-only.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P1 | 50 | [Homeward<br>多 pass 峡谷飞行短片 shader](../curation/deep-generated/shaders/Xllfzl-Homeward.md) | Xllfzl | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
-| P1 | 50 | [Marble Marcher: SE<br>把 Marble Marcher 移植到 Shadertoy...](../curation/deep-generated/shaders/3lKyDR-Marble_Marcher_SE.md) | 3lKyDR | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 50 | [Dying Universe<br>解析星点和反射地面的宇宙粒子 shader](../curation/deep-generated/shaders/MllSDX-Dying_Universe.md) | MllSDX | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, rights-risk-review, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Path tracing / ray tracing topic needs second-pass explanation. |
 | P1 | 50 | [Path Tracing (Disney BSDF)<br>Disney BSDF 茶具 path tracing shader](../curation/deep-generated/shaders/Dtl3WS-Path_Tracing_Disney_BSDF_.md) | Dtl3WS | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 48 | [The Universe Within<br>音乐响应的抽象网络飞行 shader](../curation/deep-generated/shaders/lscczl-The_Universe_Within.md) | lscczl | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 30).<br>Preview capability is missing-media.<br>1 missing media input(s). |
@@ -117,5 +112,10 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 44 | [[2TC 15] Mystery Mountains<br>极限压缩的程序化山脉 shader](../curation/deep-generated/shaders/llsGW7-_2TC_15_Mystery_Mountains.md) | llsGW7 | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 73).<br>Preview capability is missing-media.<br>1 missing media input(s). |
 | P1 | 44 | [Rock-Paper-Scissor-4D<br>四通道循环反应扩散反馈系统](../curation/deep-generated/shaders/4sK3RD-Rock-Paper-Scissor-4D.md) | 4sK3RD | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 99).<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 44 | [Analytic Motionblur 2D<br>解析 2D 运动模糊示例](../curation/deep-generated/shaders/MdSGDm-Analytic_Motionblur_2D.md) | MdSGDm | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 147).<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
+| P1 | 44 | [Mountains<br>程序山脉/森林海岸地形 shader](../curation/deep-generated/shaders/4slGD4-Mountains.md) | 4slGD4 | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 150).<br>Preview capability is missing-media.<br>1 missing media input(s). |
+| P1 | 44 | [Synaptic<br>3D 粒子反馈光轨 shader](../curation/deep-generated/shaders/MdG3Dd-Synaptic.md) | MdG3Dd | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 156).<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
+| P1 | 44 | [Handwritten Digit Recognizer CNN<br>把手写数字识别 CNN 搬进 Shadertoy 的交互 sh...](../curation/deep-generated/shaders/msVXWD-Handwritten_Digit_Recognizer_CNN.md) | msVXWD | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 183).<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
+| P1 | 44 | [Interactive Shoal of fish<br>交互式二维鱼群 shader](../curation/deep-generated/shaders/ldd3DB-Interactive_Shoal_of_fish.md) | ldd3DB | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 190).<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
+| P1 | 44 | [Traced Tunnel<br>粗糙反射方形隧道 shader](../curation/deep-generated/shaders/tdjfDR-Traced_Tunnel.md) | tdjfDR | complex-technique, top-200-audit | Top 200 liked corpus audit candidate (sequence 193).<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | ... | ... | ... | ... | ... | 257 more in JSON report |
 

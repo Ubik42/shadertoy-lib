@@ -37,3 +37,12 @@ deep_status: reviewed_visual_and_code
 - 它是艺术化星云，不是物理天体模拟。
 - 体积步进和高亮 tonemap 参数强相关，换色调容易过曝或变灰。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 top-200 audit、complex-technique、interaction-audit 和 preview-capability-gap；需要记录 Dusty nebula 系列的核心 spiral-noise 体积方法和键盘缩放边界。
+- Pass / 状态结构：单 Image pass，输入一张 texture 和 keyboard。没有 buffer、模型、视频、musicstream、sound 或 volume。
+- 核心算法：`SpiralNoiseC()` 通过旋转 sin/cos、`abs` 和多尺度叠加产生 ridged filament；`NebulaNoise()` 把中尺度和大尺度 spiral noise 混合成密度；`RaySphereIntersect()` 限定球形体积；主循环采样 `map()`，用 `computeColor(density,radius)` 混合中心亮区、红橙尘埃和暗裂隙，再通过 Hable filmic curve 控曝光。键盘 1/2/3 调整视距/缩放。
+- 资源判断：texture 主要作为噪声种子，主体为程序体积星云；keyboard 只影响观察距离。无真实天文或模型资产。
+- 当前预览问题：默认截图不能覆盖键盘缩放和不同曝光/密度调参；授权标注为 CC BY-NC-SA 3.0，复用要保留限制。
+- 知识库用途：适合作为“spiral noise nebula filaments”“sphere-bounded volume march”“density/radius color mapping”“Dusty nebula 系列源头”的案例。
