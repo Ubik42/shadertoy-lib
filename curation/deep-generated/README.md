@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-048
-- 状态：576 / 663
+- 批次：top-liked representative batches 001-049
+- 状态：588 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -591,3 +591,15 @@
 | Linear To Hilbert | `shaders/llGcDm-Linear_To_Hilbert.md` |
 | Mist by Ohno! - part2 | `shaders/wdBGWD-Mist_by_Ohno_-_part2.md` |
 | Tilings | `shaders/4sf3zX-Tilings.md` |
+| KITTIES!! | `shaders/7lcyz8-KITTIES_.md` |
+| Fractal Texturing | `shaders/mds3R4-Fractal_Texturing.md` |
+| AI not included | `shaders/ctd3Rl-AI_not_included.md` |
+| Distorted TV | `shaders/ldXGW4-Distorted_TV.md` |
+| Single-pass gaussian blur - fast | `shaders/ltScRG-Single-pass_gaussian_blur_-_fast.md` |
+| Mobius Object | `shaders/XldSDs-Mobius_Object.md` |
+| Horizon Clouds | `shaders/XtBXDw-Horizon_Clouds.md` |
+| @Party Concert Visuals 2020 | `shaders/WtscW4-_Party_Concert_Visuals_2020.md` |
+| Waving particle surface | `shaders/ttB3Rt-Waving_particle_surface.md` |
+| A Spiral of Circles | `shaders/Md2yWR-A_Spiral_of_Circles.md` |
+| tiles, interesting patterns | `shaders/mdBSRt-tiles_interesting_patterns.md` |
+| tm gyroid 2 | `shaders/tXtyW8-tm_gyroid_2.md` |

@@ -1,174 +1,174 @@
 {
-  "generatedAt": "2026-07-02T03:47:54.962Z",
+  "generatedAt": "2026-07-02T03:54:40.665Z",
   "dataDir": "D:\\cs\\ubik_playground\\shadertoy-crawler\\assets\\love-top-1000",
   "samples": [
     {
-      "id": "3tsyzl",
-      "folder": "000158-3tsyzl-Julia_-_Quaternion_3",
-      "name": "Julia - Quaternion 3",
+      "id": "7lcyz8",
+      "folder": "000157-7lcyz8-KITTIES_",
+      "name": "KITTIES!!",
       "reason": "requested",
-      "file": "3tsyzl-Julia_-_Quaternion_3.png",
+      "file": "7lcyz8-KITTIES_.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 389488,
-      "url": "http://127.0.0.1:5187/preview/?id=3tsyzl"
+      "screenshotBytes": 116058,
+      "url": "http://127.0.0.1:5187/preview/?id=7lcyz8"
     },
     {
-      "id": "4d2cWd",
-      "folder": "000158-4d2cWd-Splitting_DNA",
-      "name": "Splitting DNA",
+      "id": "mds3R4",
+      "folder": "000157-mds3R4-Fractal_Texturing",
+      "name": "Fractal Texturing",
       "reason": "requested",
-      "file": "4d2cWd-Splitting_DNA.png",
+      "file": "mds3R4-Fractal_Texturing.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 478111,
-      "url": "http://127.0.0.1:5187/preview/?id=4d2cWd"
+      "screenshotBytes": 515511,
+      "url": "http://127.0.0.1:5187/preview/?id=mds3R4"
     },
     {
-      "id": "Mdf3zM",
-      "folder": "000158-Mdf3zM-Escher_s_prentententoonstelling",
-      "name": "Escher's prentententoonstelling",
+      "id": "ctd3Rl",
+      "folder": "000156-ctd3Rl-AI_not_included",
+      "name": "AI not included",
       "reason": "requested",
-      "file": "Mdf3zM-Escher_s_prentententoonstelling.png",
+      "file": "ctd3Rl-AI_not_included.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 114912,
-      "url": "http://127.0.0.1:5187/preview/?id=Mdf3zM"
+      "screenshotBytes": 342663,
+      "url": "http://127.0.0.1:5187/preview/?id=ctd3Rl"
     },
     {
-      "id": "4djGWR",
-      "folder": "000158-4djGWR-Rounded_Voxels",
-      "name": "Rounded Voxels",
+      "id": "ldXGW4",
+      "folder": "000156-ldXGW4-Distorted_TV",
+      "name": "Distorted TV",
       "reason": "requested",
-      "file": "4djGWR-Rounded_Voxels.png",
+      "file": "ldXGW4-Distorted_TV.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 643853,
-      "url": "http://127.0.0.1:5187/preview/?id=4djGWR"
+      "screenshotBytes": 90094,
+      "url": "http://127.0.0.1:5187/preview/?id=ldXGW4"
     },
     {
-      "id": "4ljGD1",
-      "folder": "000158-4ljGD1-Waves_Remix",
-      "name": "Waves Remix",
+      "id": "ltScRG",
+      "folder": "000156-ltScRG-Single-pass_gaussian_blur_-_fast",
+      "name": "Single-pass gaussian blur - fast",
       "reason": "requested",
-      "file": "4ljGD1-Waves_Remix.png",
+      "file": "ltScRG-Single-pass_gaussian_blur_-_fast.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 146979,
-      "url": "http://127.0.0.1:5187/preview/?id=4ljGD1"
+      "screenshotBytes": 245859,
+      "url": "http://127.0.0.1:5187/preview/?id=ltScRG"
     },
     {
-      "id": "XsffWj",
-      "folder": "000158-XsffWj-Simplex_Truchet_Tubing",
-      "name": "Simplex Truchet Tubing",
+      "id": "XldSDs",
+      "folder": "000156-XldSDs-Mobius_Object",
+      "name": "Mobius Object",
       "reason": "requested",
-      "file": "XsffWj-Simplex_Truchet_Tubing.png",
+      "file": "XldSDs-Mobius_Object.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 844138,
-      "url": "http://127.0.0.1:5187/preview/?id=XsffWj"
+      "screenshotBytes": 555224,
+      "url": "http://127.0.0.1:5187/preview/?id=XldSDs"
     },
     {
-      "id": "MlSBDt",
-      "folder": "000157-MlSBDt-RME4_-_Crater",
-      "name": "RME4 - Crater",
+      "id": "XtBXDw",
+      "folder": "000156-XtBXDw-Horizon_Clouds",
+      "name": "Horizon Clouds",
       "reason": "requested",
-      "file": "MlSBDt-RME4_-_Crater.png",
+      "file": "XtBXDw-Horizon_Clouds.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 264594,
-      "url": "http://127.0.0.1:5187/preview/?id=MlSBDt"
+      "screenshotBytes": 310421,
+      "url": "http://127.0.0.1:5187/preview/?id=XtBXDw"
     },
     {
-      "id": "MllSDX",
-      "folder": "000157-MllSDX-Dying_Universe",
-      "name": "Dying Universe",
+      "id": "WtscW4",
+      "folder": "000156-WtscW4-_Party_Concert_Visuals_2020",
+      "name": "@Party Concert Visuals 2020",
       "reason": "requested",
-      "file": "MllSDX-Dying_Universe.png",
+      "file": "WtscW4-_Party_Concert_Visuals_2020.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 81642,
-      "url": "http://127.0.0.1:5187/preview/?id=MllSDX"
+      "screenshotBytes": 596790,
+      "url": "http://127.0.0.1:5187/preview/?id=WtscW4"
     },
     {
-      "id": "ld3GWS",
-      "folder": "000157-ld3GWS-Magic_Particles_Multi-Pass",
-      "name": "Magic Particles Multi-Pass",
+      "id": "ttB3Rt",
+      "folder": "000156-ttB3Rt-Waving_particle_surface",
+      "name": "Waving particle surface",
       "reason": "requested",
-      "file": "ld3GWS-Magic_Particles_Multi-Pass.png",
+      "file": "ttB3Rt-Waving_particle_surface.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 116837,
-      "url": "http://127.0.0.1:5187/preview/?id=ld3GWS"
+      "screenshotBytes": 281629,
+      "url": "http://127.0.0.1:5187/preview/?id=ttB3Rt"
     },
     {
-      "id": "llGcDm",
-      "folder": "000157-llGcDm-Linear_To_Hilbert",
-      "name": "Linear To Hilbert",
+      "id": "Md2yWR",
+      "folder": "000155-Md2yWR-A_Spiral_of_Circles",
+      "name": "A Spiral of Circles",
       "reason": "requested",
-      "file": "llGcDm-Linear_To_Hilbert.png",
+      "file": "Md2yWR-A_Spiral_of_Circles.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 5796,
-      "url": "http://127.0.0.1:5187/preview/?id=llGcDm"
+      "screenshotBytes": 79014,
+      "url": "http://127.0.0.1:5187/preview/?id=Md2yWR"
     },
     {
-      "id": "wdBGWD",
-      "folder": "000157-wdBGWD-Mist_by_Ohno_-_part2",
-      "name": "Mist by Ohno! - part2",
+      "id": "mdBSRt",
+      "folder": "000155-mdBSRt-tiles_interesting_patterns",
+      "name": "tiles, interesting patterns",
       "reason": "requested",
-      "file": "wdBGWD-Mist_by_Ohno_-_part2.png",
+      "file": "mdBSRt-tiles_interesting_patterns.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 103426,
-      "url": "http://127.0.0.1:5187/preview/?id=wdBGWD"
+      "screenshotBytes": 237384,
+      "url": "http://127.0.0.1:5187/preview/?id=mdBSRt"
     },
     {
-      "id": "4sf3zX",
-      "folder": "000157-4sf3zX-Tilings",
-      "name": "Tilings",
+      "id": "tXtyW8",
+      "folder": "000155-tXtyW8-tm_gyroid_2",
+      "name": "tm gyroid 2",
       "reason": "requested",
-      "file": "4sf3zX-Tilings.png",
+      "file": "tXtyW8-tm_gyroid_2.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 130159,
-      "url": "http://127.0.0.1:5187/preview/?id=4sf3zX"
+      "screenshotBytes": 716336,
+      "url": "http://127.0.0.1:5187/preview/?id=tXtyW8"
     }
   ]
 }

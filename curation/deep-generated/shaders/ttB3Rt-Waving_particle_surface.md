@@ -1,0 +1,42 @@
+# Waving particle surface
+
+```yaml
+id: ttB3Rt
+name: Waving particle surface
+author: jaszunio15
+source_url: https://www.shadertoy.com/view/ttB3Rt
+local_folder: assets/love-top-1000/000156-ttB3Rt-Waving_particle_surface
+render_sample: artifacts/render-samples/ttB3Rt-Waving_particle_surface.png
+deep_status: reviewed_visual_and_code_cc_by_3
+```
+
+## 视觉判断
+
+截图是暗色背景上的青绿色粒子波面。大量点状粒子形成起伏的曲面/网格，中心有较亮的波纹边缘，经过多次模糊后呈现柔和光雾。
+
+## 代码理解
+
+多 pass 结构：Common 提供 hash、noise 和 blur；Buffer A 生成主粒子系统；Buffer B/C/D 和 Image 连续对上一 pass 做模糊。源码注释说明 A 是 main particle system，后续 pass 是 blur 链。
+
+Buffer A 中 `surfaceParticles(uv,pixelSize)` 先取当前格 `rootUV=floor(uv)`，再遍历周围 `[-PARTICLE_ITERATIONS, PARTICLE_ITERATIONS]` 的邻近格。每个格的粒子中心由 `cellPointFromRootUV` 计算：用 `noise2_3(vec3(rootUV*.07 + iTime*.3, ...))` 得到随时间变化的 displacement，乘以迭代尺度后加回 rootUV。`len=dot(displacement,displacement)` 还用于颜色衰减，让移动强的点变暗/变亮。
+
+`particleFromUVAndPoint` 计算当前像素到粒子中心的距离，并用 `smoothstep(PARTICLE_RADIUS, PARTICLE_RADIUS2, dist)` 得到圆形软粒子。开启 `RANDOMIZED_SIZE` 后，每个 rootUV 的 hash 会扰动粒子大小。所有邻近粒子相加后乘 `PARTICLE_COLOR` 和 `BRIGHTNESS`，再用 vignette 与 smoothstep 做初步后处理。
+
+Common 的 `blur` 是 3x3 采样，blurStrength 随离屏幕中心距离增加：`pow(distance(uv,.5), BLUR_RANGE) * resolution.x/100 * BLUR_STRENGTH`。Buffer B blur A，C blur B，D blur C，Image blur D，相当于四级径向增强模糊，最终得到发光波面。
+
+## 重写简介
+
+一个多 pass 粒子波面 shader。它在 Buffer A 中用格点噪声驱动大量软圆粒子形成起伏表面，再通过 B/C/D/Image 四次 3x3 距离相关 blur，把点阵扩散成青绿色发光曲面。
+
+## 可复用技巧
+
+- 粒子表面可按网格 cell 遍历邻域生成，不需要存粒子状态。
+- 3D 噪声输入 `(rootUV,time,secondary)` 能让格点中心持续波动。
+- 多 pass 反复应用小核 blur，可近似更宽的 glow。
+- blurStrength 随离中心距离变化，能让边缘更柔、中心更清晰。
+
+## 局限
+
+- 多 pass blur 成本和延迟都高于单 pass 粒子。
+- 粒子没有持久状态，运动完全由噪声场决定。
+- 颜色和粒子参数固定，缺少交互或音频响应。
