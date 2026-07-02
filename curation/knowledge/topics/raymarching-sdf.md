@@ -1,7 +1,7 @@
 # Raymarching / SDF
 
 - Topic ID: `raymarching-sdf`
-- Indexed shaders: 480
+- Indexed shaders: 477
 - Query: `npm run knowledge:query -- --topic=raymarching-sdf --limit=12`
 
 ## Learning Use

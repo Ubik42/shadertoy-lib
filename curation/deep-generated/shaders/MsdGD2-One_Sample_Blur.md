@@ -7,71 +7,47 @@ author: iq
 source_url: https://www.shadertoy.com/view/MsdGD2
 local_folder: assets/love-top-1000/000151-MsdGD2-One_Sample_Blur
 thumbnail: assets/love-top-1000/000151-MsdGD2-One_Sample_Blur/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/MsdGD2-One_Sample_Blur.png
+deep_status: reviewed_code_local_preview_issue_cc_by_nc_sa_3
 draft_source: curation/generated/shaders/MsdGD2-One_Sample_Blur.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：One Sample Blur 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例；postprocess-image: 后处理 / 图像滤镜。
+本地预览截图当前是接近纯白的画面，不能可靠展示原 shader 预期效果。结合源码看，它本应显示一张程序生成的图像被反馈 buffer 重复做 2x2 box blur 的过程。这个条目本轮按源码复核为主，标记为 local preview issue，后续需要单独检查本地 renderer 对 self-feedback buffer、`iFrame` 和 buffer sampler 的初始化顺序。
 
-原始标签包括：2d, blur, fast, trick。
-
-原始描述线索：How to do a 2x2 box blur with a single texture sample.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+视觉分类不应是几何/SDF，而应是 postprocessing、multi-pass-feedback 和 texture-media。它是一个“采样技巧”教学 shader，不是艺术场景。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
+包含 Buffer A 和 Image 两个 pass。Buffer A 的核心技巧是只做一次 `textureLod` 采样，但采样位置放在 texel 角点附近，让 GPU 的 bilinear filtering 自动平均相邻 2x2 texel。`vec2 s = vec2(float(iFrame&1))-0.5` 在 -0.5 和 +0.5 之间交替，让每帧采样角点发生变化，从而不断扩散 blur。
 
-主要技术归类为：temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+Buffer A 在 `iFrame == 0` 时用 `createTexture` 生成初始图像。`createTexture` 本身是 Mandelbrot/Julia 风格的迭代图案生成器，用 80 次复平面迭代和多个距离最小值构造有细节的源图。后续帧则从自己的上一帧 buffer 采样，形成重复 box blur。
 
-- GLSL 行数：86
-- GLSL 字节数：2998
-- 主要函数名：`createTexture`, `mainImage`
-
-- bufferReads: 1
-- textureSamples: 1
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | - |
-| Buffer A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
+Image pass 很薄，只用 `texelFetch(iChannel0, ivec2(fragCoord), 0)` 把 Buffer A 复制到屏幕。真正的技术点全部在 Buffer A 和 buffer feedback。
 
 ## 重写简介
 
-One Sample Blur 是一个图像后处理或屏幕滤镜效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 temporal feedback / accumulation、postprocess / screen filter、texture / media sampling。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+One Sample Blur 是一个利用硬件双线性过滤做 2x2 box blur 的教学 shader。它把采样点放在 texel 角点，让一次 texture sample 等价于四个邻居的平均，并通过 feedback buffer 重复应用 blur。当前本地 viewer 截图未能正确表现预期画面，但源码路径清楚，适合学习低采样数后处理和 buffer 反馈。
 
 ## 可复用技巧
 
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 采样 texel 角点可以借助 bilinear filtering 免费得到 2x2 平均。
+- 用 feedback buffer 重复应用同一个廉价操作，可以累积出更强的 blur。
+- 初始化图像和反馈更新放在同一个 Buffer pass 里，`iFrame==0` 负责 seed。
+- Image pass 只做最终显示，便于把调试重点集中到 Buffer pass。
+- 做本地 renderer 验证时，feedback shader 要专门检查 `iFrame`、buffer 尺寸和 sampler filter。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000151-MsdGD2-One_Sample_Blur/thumbnail.jpg
-- no external media dependency detected
+- 当前本地截图是白屏状结果，说明本地渲染链路对这个反馈案例仍需排查。
+- 这个技巧依赖线性过滤和准确的 texel 坐标，移植到不同纹理尺寸或 WebGL 设置时要复核。
+- 它演示的是 box blur 思路，不是高质量可控半径的 Gaussian blur。
+- 源码声明 CC BY-NC-SA 3.0，复用时要注意非商业与同协议限制。
 
-## 后续复查重点
+## 复核证据
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/MsdGD2-One_Sample_Blur.md`
-- Local folder: `assets/love-top-1000/000151-MsdGD2-One_Sample_Blur`
-- Thumbnail: `assets/love-top-1000/000151-MsdGD2-One_Sample_Blur/thumbnail.jpg`
+- 本地截图：`artifacts/render-samples/MsdGD2-One_Sample_Blur.png`
+- 本地源码：`assets/love-top-1000/000151-MsdGD2-One_Sample_Blur/buffer_a.glsl`
+- 显示 pass：`assets/love-top-1000/000151-MsdGD2-One_Sample_Blur/image.glsl`
+- Pass：Buffer A self-feedback + Image。

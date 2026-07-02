@@ -24,7 +24,7 @@
     "catalog_subtitle_sources": {
       "deep-summary": 663
     },
-    "render_available": 617,
+    "render_available": 622,
     "source_available": 663,
     "preview_capability_counts": {
       "complete": 555,
@@ -36,6 +36,7 @@
     },
     "status_counts": {
       "reviewed_code_local_preview_issue": 14,
+      "reviewed_code_local_preview_issue_cc_by_nc_sa_3": 1,
       "reviewed_code_local_preview_issue_restricted_source": 1,
       "reviewed_code_preview_failed": 4,
       "reviewed_code_preview_failed_cc0": 1,
@@ -46,29 +47,29 @@
       "reviewed_code_render_input_limited": 1,
       "reviewed_code_render_limited": 9,
       "reviewed_code_visual_inconclusive": 1,
-      "reviewed_visual_and_code": 506,
+      "reviewed_visual_and_code": 507,
       "reviewed_visual_and_code_audio_input": 1,
       "reviewed_visual_and_code_cc_by_3": 1,
       "reviewed_visual_and_code_cc_by_nc_sa": 16,
-      "reviewed_visual_and_code_cc_by_nc_sa_3": 3,
+      "reviewed_visual_and_code_cc_by_nc_sa_3": 4,
       "reviewed_visual_and_code_cc_by_nc_sa_4": 3,
       "reviewed_visual_and_code_cc0": 5,
       "reviewed_visual_and_code_free": 1,
-      "reviewed_visual_and_code_mit": 11,
+      "reviewed_visual_and_code_mit": 13,
       "reviewed_visual_and_code_restricted": 10,
       "reviewed_visual_and_code_restricted_source": 3,
       "reviewed_visual_and_code_sound_limited": 2,
       "reviewed_visual_and_code_tutorial": 1,
-      "structured_draft_from_generated_card": 46
+      "structured_draft_from_generated_card": 41
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 563
+        "count": 567
       },
       {
         "id": "cc_by_nc_sa",
-        "count": 22
+        "count": 24
       },
       {
         "id": "restricted_source",
@@ -79,12 +80,12 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 322
+        "count": 327
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 480
+        "count": 477
       },
       {
         "id": "procedural-noise",
@@ -94,22 +95,22 @@
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 121
+        "count": 123
       },
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 339
+        "count": 341
       },
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 268
+        "count": 266
       },
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 454
+        "count": 451
       },
       {
         "id": "path-tracing",
@@ -119,7 +120,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 246
+        "count": 247
       },
       {
         "id": "multi-pass-feedback",
@@ -129,12 +130,12 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 225
+        "count": 226
       },
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 260
+        "count": 259
       },
       {
         "id": "space-energy",
@@ -144,27 +145,27 @@
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 127
+        "count": 126
       },
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 213
+        "count": 215
       },
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 467
+        "count": 466
       },
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 77
+        "count": 78
       },
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 403
+        "count": 407
       }
     ],
     "pass_types": [

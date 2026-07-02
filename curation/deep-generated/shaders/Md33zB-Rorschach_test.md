@@ -7,69 +7,46 @@ author: zifnab
 source_url: https://www.shadertoy.com/view/Md33zB
 local_folder: assets/love-top-1000/000149-Md33zB-Rorschach_test
 thumbnail: assets/love-top-1000/000149-Md33zB-Rorschach_test/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/Md33zB-Rorschach_test.png
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/Md33zB-Rorschach_test.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Rorschach test 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+本地截图显示一张米白纸面上的深蓝黑色对称墨迹。墨迹沿竖直中心线镜像，中心块状区域最深，边缘有噪声造成的羽化和小碎点，整体像心理测试用的 Rorschach inkblot。画面还有轻微暗角，让纸张边缘变暗。
 
-原始标签包括：noise, inkblot, rorschach。
-
-原始描述线索：Mirrored and thresholded noise function to generate what looks like ink blots from the Rorschach test
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+这个 shader 属于 procedural-noise、visual-composition、patterns-geometry。它不是一般抽象噪声，而是“镜像 + 阈值 + 纸面调色”的图案生成案例。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+单 Image pass，无外部输入。源码先定义 `inkColor` 和 `paperColor`，再使用 3D simplex noise 和 5 octave `fbm`。第三维使用 `iTime * speed`，让墨迹随时间缓慢变化。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm。
+`mainImage` 的关键是水平镜像：`uv.x = 1.0 - abs(1.0 - uv.x * 2.0)` 把左右两侧折叠到同一个采样空间，所以噪声自然变成对称图案。`blot = fbm(p*3.0+8.0)` 生成墨迹主体，`shade = fbm(p*2.0+16.0)` 生成纸面/墨色内部变化。
 
-- GLSL 行数：96
-- GLSL 字节数：2283
-- 主要函数名：`fbm`, `mainImage`, `random3`, `simplex3d`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 1
-- noiseMentions: 8
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-|  | image | `image.glsl` | - | - |
+阈值部分把 `sqrt(uv.x)` 和 `abs(0.5-uv.y)` 加到 noise 上，让墨迹更容易集中在画面中心并沿竖轴展开。`smoothstep(0.65, 0.71, blot)` 把连续噪声变成墨迹遮罩，再用 `shadeContrast` 调暗局部。最终在纸色和墨色之间 mix，并按屏幕中心距离加暗角。
 
 ## 重写简介
 
-Rorschach test 是一个Rorschach test 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Rorschach test 是一个镜像阈值噪声生成墨迹图案的 shader。它用 3D simplex fBM 生成动态噪声，把 x 坐标折叠成左右对称采样，再通过中心偏置和 smoothstep 阈值形成深色 inkblot。适合学习如何把基础噪声约束成具有明确构图语义的 2D 图案。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 水平坐标折叠是生成对称图案的最小技巧。
+- 连续 fBM 经过 `smoothstep` 阈值后，可以从纹理变成明确形状遮罩。
+- 加入 `sqrt(uv.x)` 和垂直中心距离偏置，可以控制墨迹集中区域。
+- 第二层低频噪声可作为墨色浓淡变化，避免纯色剪影。
+- 纸色、墨色和暗角让抽象噪声更像具体媒介。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000149-Md33zB-Rorschach_test/thumbnail.jpg
-- no external media dependency detected
+- 形状完全由噪声和阈值控制，不支持人工指定轮廓。
+- 视觉是 2D 图案，没有真实墨水扩散或纸张纤维模拟。
+- 源码未明确整体许可证；其中 simplex noise 来源需要继续保留原始 attribution。
+- 本条目已完成源码和本地截图复核。
 
-## 后续复查重点
+## 复核证据
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/Md33zB-Rorschach_test.md`
-- Local folder: `assets/love-top-1000/000149-Md33zB-Rorschach_test`
-- Thumbnail: `assets/love-top-1000/000149-Md33zB-Rorschach_test/thumbnail.jpg`
+- 本地截图：`artifacts/render-samples/Md33zB-Rorschach_test.png`
+- 本地源码：`assets/love-top-1000/000149-Md33zB-Rorschach_test/image.glsl`
+- Pass：single image pass，无外部输入。

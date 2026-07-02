@@ -7,69 +7,46 @@ author: sqrt_1
 source_url: https://www.shadertoy.com/view/4scGWj
 local_folder: assets/love-top-1000/000150-4scGWj-Electro
 thumbnail: assets/love-top-1000/000150-4scGWj-Electro/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/4scGWj-Electro.png
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_3
 draft_source: curation/generated/shaders/4scGWj-Electro.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Electro 主要归入 abstract-pattern: 抽象图案 / 程序纹理；fire-energy: 火焰 / 能量 / 发光体；architecture-city: 建筑 / 城市 / 室内。
+本地截图显示黑色背景中一条横向紫色电弧。电弧中心是高亮粉紫白线，周围有模糊的紫色辉光和烟雾状扰动，整体像横穿画面的电流束。它不是建筑/城市效果，应归入 space-energy、procedural-noise、postprocessing 和 visual-composition。
 
-原始标签包括：noise, lightning, electricity。
-
-原始描述线索：Port of Humus Electro demo http://humus.name/index.php?page=3D&ID=35
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+这个 shader 是 Humus Electro demo 的 Shadertoy 移植版，适合作为“用噪声扰动一条中心线，再用幂函数制造 glow falloff”的能量效果参考。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+单 Image pass，无外部输入。源码包含 3D simplex noise 实现和一个四层加权 `noise(vec3)`，第三维使用 `iTime*0.4` 让电弧沿时间变化。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm。
+`mainImage` 先把屏幕坐标归一化到 `uv` 和 `p`。`p3 = vec3(p, iTime*0.4)` 进入噪声，`intensity = noise(p3*12.0+12.0)` 作为电弧位移。`t = clamp((uv.x * -uv.x * 0.16) + 0.15, 0., 1.)` 给画面中心附近一个横向 envelope，`y = abs(intensity * -t + uv.y)` 计算当前像素到被噪声扰动后的电弧中心线距离。
 
-- GLSL 行数：164
-- GLSL 字节数：4543
-- 主要函数名：`mainImage`, `noise`, `random3`, `simplex3d`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 0
-- noiseMentions: 9
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 1
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-|  | image | `image.glsl` | - | - |
+`g = pow(y, 0.2)` 把距离压成很宽的 falloff，随后用紫白色 `col` 做 `col = col * -g + col`，再连续平方两次。这会让中心线变得非常亮，远处快速变暗，同时保留柔和辉光。
 
 ## 重写简介
 
-Electro 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Electro 是一个横向电弧 glow shader。它用 3D simplex fBM 生成随时间变化的线条扰动，把像素到噪声中心线的距离转成 glow falloff，再用高次颜色压缩得到紫色电流高光。适合学习闪电、电流、能量束和 UI 能量线的低成本做法。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 先定义一条基准线，再用噪声扰动线的位置，比直接画整屏噪声更可控。
+- `abs(noiseOffset + uv.y)` 可以快速得到到曲线的距离。
+- 横向 envelope 控制扰动强度，能让电弧中心更活跃、两端更平稳。
+- 对颜色连续平方能制造强中心高光和柔和 glow，但要注意过曝。
+- 旧 fixed-function/ARB fragment demo 可以翻译成现代 GLSL，保留“turbulence + glow falloff”的结构。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000150-4scGWj-Electro/thumbnail.jpg
-- no external media dependency detected
+- 电弧只有一条主线，没有分叉、打击点或场景交互。
+- 使用的 simplex noise 片段带 CC BY-NC-SA 3.0 限制，后续复用要保留 attribution 并注意非商业/同协议要求。
+- 亮度控制偏经验化，不是物理发光或 bloom pipeline。
+- 本条目已完成源码和本地截图复核。
 
-## 后续复查重点
+## 复核证据
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/4scGWj-Electro.md`
-- Local folder: `assets/love-top-1000/000150-4scGWj-Electro`
-- Thumbnail: `assets/love-top-1000/000150-4scGWj-Electro/thumbnail.jpg`
+- 本地截图：`artifacts/render-samples/4scGWj-Electro.png`
+- 本地源码：`assets/love-top-1000/000150-4scGWj-Electro/image.glsl`
+- Pass：single image pass，无外部输入。
