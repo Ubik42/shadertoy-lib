@@ -106,7 +106,7 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Candy Crush | 把完整消除游戏塞进 Shadertoy 多 pass 的例子 | `XdtSDH` | ciberxtrem | 166 | [doc](../deep-generated/shaders/XdtSDH-Candy_Crush.md) | 一个把完整消除游戏塞进 Shadertoy 多 pass 的例子。它展示了如何用 buffer 像素当内存，保存棋盘状态、鼠标输入、动画和匹配检测，再由 Image pass 画出游戏界面。 |
 | Fractal Explorer Multi-res. | 可交互的 Mandalay 分形浏览器 | `MdV3Wz` | Dave_Hoskins | 165 | [doc](../deep-generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md) | 一个可交互的 Mandalay 分形浏览器。它把相机状态、低分辨率距离预计算和全分辨率着色拆成多 pass，用粗距离作为起点加速复杂分形 raymarch。 |
 | [SH18] BabyToy | 胎儿羊膜 SDF 有机体 shader | `lldyWn` | BigWIngs | 151 | [doc](../deep-generated/shaders/lldyWn-_SH18_BabyToy.md) | 胎儿羊膜 SDF 有机体 shader。它用软并集胶囊和球体搭出胎儿、四肢、五官和脐带，再用球形边界、折射式射线弯曲、AO、Fresnel 和简化次表面散射塑造子宫中的半透明红光。适合学习复杂 SDF 角色拆件、包围体优化和廉价 SSS。 |
-| Anisotropic surface reconstruct | 流体、烟雾或粒子类动态效果 | `csdfD2` | michael0884 | 151 | [doc](../deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md) | Anisotropic surface reconstruct 是一个流体、烟雾或粒子类动态效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、fractal iteration /... |
+| Castaway | 海滩与浅海完整场景 shader | `wt3XDj` | P_Malin | 150 | [doc](../deep-generated/shaders/wt3XDj-Castaway.md) | Castaway 是一个海滩与浅海完整场景 shader。它把相机状态、程序地形、岸线波、透明海水、泡沫、湿沙、云层天空和景深后处理拆到多个 pass 中，形成可游走的海岸线演示。适合学习自然场景组织、海水折射和互动相机 buffer 状态。 |
 | Heartfelt | 屏幕空间雨窗 shader | `ltffzl` | BigWings | 1086 | [doc](../deep-generated/shaders/ltffzl-Heartfelt.md) | 一个屏幕空间雨窗 shader。它用多层 hash 驱动的水滴场模拟静态小水珠、滑落大水滴和拖尾，再用这些水滴产生的法线扰动去折射模糊背景纹理。视觉重点是玻璃上的雨滴、雾化背景和悲伤音乐氛围；技术重点是 2D 程序水滴、折射采样和后处理。 |
 | The Drive Home | 雨夜驾驶镜头 shader | `MdfBRX` | BigWings | 789 | [doc](../deep-generated/shaders/MdfBRX-The_Drive_Home.md) | 一个雨夜驾驶镜头 shader。它用点线距离函数构造道路灯、车灯和尾灯的散景层，再叠加程序化雨滴玻璃，让整个画面像隔着挡风玻璃看夜间交通。它的重点是情绪化摄影效果：bokeh、雨滴、暗部和音乐同步，而不是完整三维街景。 |
 | Rhodium liquid carbon | demoscene 风格的液态碳/熔融金属 shader | `llK3Dy` | Virgill | 729 | [doc](../deep-generated/shaders/llK3Dy-Rhodium_liquid_carbon.md) | 一个 demoscene 风格的液态碳/熔融金属 shader。它用噪声扰动的薄片状 SDF 形成起伏物质表面，结合折射、软阴影、红橙内部发光、颗粒噪声和基于深度的后处理 DOF，做出像碎裂金属液体流动的视觉。适合学习小代码材质幻觉、深度后处理和发光/折... |
@@ -118,21 +118,21 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 
 | Topic | Count | Page |
 |---|---:|---|
-| Shader 基础与坐标系统 | 331 | [open](topics/shader-fundamentals.md) |
-| Raymarching / SDF | 475 | [open](topics/raymarching-sdf.md) |
-| Procedural Noise / fBM | 319 | [open](topics/procedural-noise.md) |
-| Fractal / Folding | 122 | [open](topics/fractal-folding.md) |
+| Shader 基础与坐标系统 | 332 | [open](topics/shader-fundamentals.md) |
+| Raymarching / SDF | 474 | [open](topics/raymarching-sdf.md) |
+| Procedural Noise / fBM | 318 | [open](topics/procedural-noise.md) |
+| Fractal / Folding | 119 | [open](topics/fractal-folding.md) |
 | Volumetric / Clouds / Atmosphere | 341 | [open](topics/volumetric-clouds.md) |
-| Water / Terrain / Nature | 265 | [open](topics/water-terrain-nature.md) |
-| Lighting / Materials | 450 | [open](topics/lighting-materials.md) |
-| Path Tracing / Ray Tracing | 85 | [open](topics/path-tracing.md) |
-| Postprocess / Image Filter | 247 | [open](topics/postprocessing.md) |
+| Water / Terrain / Nature | 266 | [open](topics/water-terrain-nature.md) |
+| Lighting / Materials | 449 | [open](topics/lighting-materials.md) |
+| Path Tracing / Ray Tracing | 82 | [open](topics/path-tracing.md) |
+| Postprocess / Image Filter | 246 | [open](topics/postprocessing.md) |
 | Multi-pass / Feedback | 205 | [open](topics/multi-pass-feedback.md) |
-| Simulation / Fluid State | 231 | [open](topics/simulation-fluid.md) |
-| Patterns / Geometry / Tiling | 259 | [open](topics/patterns-geometry.md) |
-| Space / Fire / Energy | 208 | [open](topics/space-energy.md) |
-| Audio / Sound | 124 | [open](topics/audio-sound.md) |
-| Interaction / Game / UI | 215 | [open](topics/interaction-game-ui.md) |
-| Texture / Media Sampling | 465 | [open](topics/texture-media.md) |
-| Optimization / Code Golf | 80 | [open](topics/optimization-code-golf.md) |
-| Visual Composition / Style | 409 | [open](topics/visual-composition.md) |
+| Simulation / Fluid State | 234 | [open](topics/simulation-fluid.md) |
+| Patterns / Geometry / Tiling | 258 | [open](topics/patterns-geometry.md) |
+| Space / Fire / Energy | 209 | [open](topics/space-energy.md) |
+| Audio / Sound | 123 | [open](topics/audio-sound.md) |
+| Interaction / Game / UI | 216 | [open](topics/interaction-game-ui.md) |
+| Texture / Media Sampling | 464 | [open](topics/texture-media.md) |
+| Optimization / Code Golf | 78 | [open](topics/optimization-code-golf.md) |
+| Visual Composition / Style | 407 | [open](topics/visual-composition.md) |

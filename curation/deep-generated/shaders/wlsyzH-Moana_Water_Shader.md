@@ -7,76 +7,47 @@ author: suyoku
 source_url: https://www.shadertoy.com/view/wlsyzH
 local_folder: assets/love-top-1000/000150-wlsyzH-Moana_Water_Shader
 thumbnail: assets/love-top-1000/000150-wlsyzH-Moana_Water_Shader/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/wlsyzH-Moana_Water_Shader.png
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/wlsyzH-Moana_Water_Shader.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Moana Water Shader 主要归入 water-ocean: 水体 / 海面；cloud-sky-atmosphere: 云 / 天空 / 大气；geometry-sdf-demo: 程序几何 / SDF 示例；abstract-pattern: 抽象图案 / 程序纹理。
+本地截图显示浅海泻湖视角：前景沙滩和浅滩被青绿色水体覆盖，中景水面形成透明波峰，远处有岩石/珊瑚块和柔和云层天空。它是一个强调折射、吸收、泡沫和湿沙反射的水体教学 shader。
 
-原始标签包括：refraction, water, moana。
-
-原始描述线索：Water shader inspired by Moana Controls: r - Reset settings to default q/a - Lower/Raise absorption s/w - Lower/Raise the index of refraction e/d - Lower/Raise turbulence Water Color h/y - Lower/Raise red j/u - Lower/Raise green k/i - Lower/Raise blue
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+应归入 water-terrain-nature、volumetric-clouds、lighting-materials、raymarching-sdf、postprocessing 和 interaction-game-ui。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 high。
+结构是 Buffer A 渲染整幅画面，Image pass 只把 Buffer A 拷贝到屏幕。Buffer A 里同时保存可交互水体参数：折射率 `WaterIor`、湍流 `WaterTurbulence`、吸收 `WaterAbsorption` 和 `WaterColor`。第 0 行前几个像素用来持久化这些参数，键盘可实时调节并编码/解码水色。
 
-主要技术归类为：sdf-distance-field: SDF / distance field；height-field: height-field / terrain tracing；procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+水面不是单纯高度图，而是 SDF 体积。`QueryOceanDistanceField` 把正弦大波、fbm 湍流和平面水位相加；`QueryVolumetricDistanceField` 再用球形体积和地面平面做平滑差集/并集，形成大片透明水体。`IntersectVolumetric` 先 sphere trace 找入口，再用二分细化边界。
 
-- GLSL 行数：1058
-- GLSL 字节数：34283
-- 主要函数名：`BeerLambert`, `CalculateLighting`, `DecodeWaterColor`, `Diffuse`, `EncodeWaterColor`, `FresnelFactor`, `GammaCorrect`, `GetAmbientShadowColor`, `GetAmbientSkyColor`, `GetApproximateIntersect`, `GetApproximateShadowFactor`, `GetBaseSkyColor`, `GetCloudColor`, `GetCloudDenity`, `GetOpaqueNormal`, `GetRotationFactor`, `GetShadowFactor`, `GetSkyColor`, `GetSphere`, `GetSunLightColor`, `GetSunLightDirection`, `GetViewMatrix`, `GetVolumeNormal`, `GetWaterNoise`, `GetWaterWavesDisplacement`, `IntersectOpaqueScene`, `IntersectVolumetric`, `IsInputThread`, `KeyDown`, `LoadConstants`, `PlaneIntersection`, `ProcessInput`, `QueryOceanDistanceField`, `QueryOpaqueDistanceField`, `QueryVolumetricDistanceField`, `Render`, `SandHeightMap`, `SandParallaxOcclusionMapping`, `Specular`, `SphereIntersection`, `UpdateIfIntersected`, `fbm`, `fbm_4`, `hash1`, `mainImage`, `noise`, `rand`, `sdPlane`
-
-- bufferReads: 2
-- textureSamples: 1
-- loops: 14
-- noiseMentions: 11
-- raymarchMentions: 0
-- sdfMentions: 41
-- lightingMentions: 27
-- derivativeMentions: 0
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | 1:keyboard /presets/tex00.jpg<br>0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
+`Render` 先求不透明场景的沙地、岩石和水面近似上界，再处理进入水体后的路径。第一次进入时计算水面法线、Fresnel、反射和折射；靠近地面时用 Voronoi/noise 生成 white water。水中 march 时使用 Beer-Lambert 吸收，根据步长累积水色、太阳光和近似阴影；离开水体时再处理内部反射或再次折射。
 
 ## 重写简介
 
-Moana Water Shader 是一个程序化水体或海面效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、height-field / terrain tracing、procedural noise / fbm、Voronoi / cellular。它还会采样 keyboard 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Moana Water Shader 是一个可交互的体积水体 shader。它用 SDF 水面入口、折射路径、Beer-Lambert 吸收、白浪泡沫、湿沙反射和云层天空组合出浅海泻湖效果，适合学习透明水体的完整渲染链路。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用高度场求交和法线估计构造地形、水面或海面。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 把水体参数写进 buffer 像素，可以在纯 shader 环境里做持久化交互。
+- 水面入口用 sphere trace，命中后用二分细化，能减少水面边缘跳动。
+- 水体颜色主要来自路径长度上的吸收和散射，不只是表面贴色。
+- 靠近岸边的 white water 可以由高度差、Voronoi 和噪声共同驱动。
+- 湿沙可用低 roughness + Fresnel 天空反射增强真实感。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000150-wlsyzH-Moana_Water_Shader/thumbnail.jpg
-- large shader; manual follow-up recommended
+- 主要逻辑集中在一个很长的 Buffer A，阅读和改写成本较高。
+- keyboard 输入在本地 viewer 中属于 visual-only 支持，默认截图没有覆盖参数调节流程。
+- SDF 水体是视觉近似，不是真实流体模拟。
+- 源码没有明确整体许可证标记，后续复用应保留来源链接。
+- 本条目已完成源码和本地截图复核。
 
-## 后续复查重点
+## 复核证据
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/wlsyzH-Moana_Water_Shader.md`
-- Local folder: `assets/love-top-1000/000150-wlsyzH-Moana_Water_Shader`
-- Thumbnail: `assets/love-top-1000/000150-wlsyzH-Moana_Water_Shader/thumbnail.jpg`
+- 本地截图：`artifacts/render-samples/wlsyzH-Moana_Water_Shader.png`
+- 本地源码：`assets/love-top-1000/000150-wlsyzH-Moana_Water_Shader/buffer_a.glsl`、`image.glsl`
+- 输入资源：`buffer` x2、`keyboard` x1；本地预览标记为 visual-only。

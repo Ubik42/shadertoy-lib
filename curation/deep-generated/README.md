@@ -8,8 +8,8 @@
 
 - 批次：top-liked representative batches 001-051 + structured draft backfill
 - 状态：663 / 663
-- 人工复核深读：632
-- 结构化草稿待复核：31
+- 人工复核深读：637
+- 结构化草稿待复核：26
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 

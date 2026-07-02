@@ -7,79 +7,47 @@ author: P_Malin
 source_url: https://www.shadertoy.com/view/wt3XDj
 local_folder: assets/love-top-1000/000150-wt3XDj-Castaway
 thumbnail: assets/love-top-1000/000150-wt3XDj-Castaway/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/wt3XDj-Castaway.png
+deep_status: reviewed_visual_and_code_audio_input
 draft_source: curation/generated/shaders/wt3XDj-Castaway.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Castaway 主要归入 water-ocean: 水体 / 海面；cloud-sky-atmosphere: 云 / 天空 / 大气；space-astronomy: 太空 / 星云 / 行星；abstract-pattern: 抽象图案 / 程序纹理；fire-energy: 火焰 / 能量 / 发光体。
+本地截图是明亮海滩视角：前景沙滩、浅水、远处海平面和云层天空构成宽银幕画面，太阳反射在海面上形成一条亮带。它不是简单海面 shader，而是带相机状态、地形、岸线泡沫、水下折射和景深后处理的完整海滩场景。
 
-原始标签包括：raymarch, sea, water, sky, beach。
-
-原始描述线索：SPACE = Toggle Flycam WASD / click + mouse to move Shift = Move faster
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+应归入 water-terrain-nature、volumetric-clouds、lighting-materials、postprocessing、multi-pass-feedback、interaction-game-ui 和 audio-sound。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 high。
+Common 提供相机、hash/noise、天空、地形高度和岩石/沙地采样。Buffer A 是状态 pass，只写 buffer 第一行：保存 CameraState、FlyCamState 和 WanderCamState。默认 WanderCam 会沿岸边游走、坐下/起身、轻微抖动镜头；按空格可切换 FlyCam，并用 WASD、鼠标和 Shift 控制移动。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；height-field: height-field / terrain tracing；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+Buffer C 是主渲染 pass。水面高度由 `Water_GetWaves` 多 octave 波形、`GetShorelineWaves` 岸线波和 terrain 高度共同决定。`Map_Trace` 在高度场中找地面或水面命中，`Map_GetNormal` 用高度差分求法线。天空来自 `TraceSky` 的天空渐变和云层采样，地形来自岩石纹理和程序细节。
 
-- GLSL 行数：2262
-- GLSL 字节数：67584
-- 主要函数名：`AtAddress`, `Cam_DebugOverlay`, `Cam_GetCameraRay`, `Cam_GetUVFromWindowCoord`, `Cam_GetViewCoordFromUV`, `Cam_GetWorldToCameraRotMatrix`, `Cam_LoadState`, `Cam_StoreState`, `Cam_WorldToWindowCoord`, `CloudSample`, `CylinderProjectionToDir`, `DigitBin`, `FlyCam_GetAxes`, `FlyCam_Init`, `FlyCam_LoadState`, `FlyCam_StoreState`, `FlyCam_Update`, `GIV`, `GetCoC`, `GetExtinction`, `GetInscatter`, `GetRockSample`, `GetSandCol`, `GetSceneColour`, `GetShorelineWaves`, `GetSkyColour`, `GetSunGlow`, `Key_IsPressed`, `Key_IsToggled`, `LoadVec3`, `LoadVec4`, `Map_GetNormal`, `MatFromAngles`, `Mat_FromAngles`, `PostProcessColour`, `PrintValue`, `QuatFromAxisAngle`, `QuatFromVec3`, `QuatMul`, `QuatToMat3`, `RadianceChange`, `RotateX`, `RotateY`, `RotateZ`, `SampleWithDOF`, `SmoothNoise22`, `SmoothNoise32`, `StoreVec3`
-
-- bufferReads: 4
-- textureSamples: 6
-- loops: 5
-- noiseMentions: 8
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 19
-- derivativeMentions: 1
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 3:buffer /media/previz/buffer00.png<br>0:buffer /media/previz/buffer02.png<br>2:musicstream https://soundcloud.com/soundsofnaturewhitenoisesoundeffects/waves-tropical-ocean-waves | 0:4dfGRr |
-| Common | common | `common.glsl` | - | - |
-| Buffer A | buffer | `buffer_a.glsl` | 1:texture /media/a/fb918796edc3d2221218db0811e240e72e340350008338b0c07a52bd353666a6.jpg<br>3:keyboard /presets/tex00.jpg<br>0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
-| Buffer C | buffer | `buffer_c.glsl` | 1:texture /media/a/fb918796edc3d2221218db0811e240e72e340350008338b0c07a52bd353666a6.jpg<br>0:buffer /media/previz/buffer00.png<br>2:buffer /media/previz/buffer01.png | 0:4sXGR8 |
+命中水面时，代码计算水深相关的 extinction、折射到海床的位置、caustics、inscatter、foam map 和 Fresnel 反射。靠岸处泡沫会提高 roughness、降低透明度并扰动法线；命中沙地时根据水位历史和高度生成湿沙区域。Image pass 读取 Buffer C 的颜色和深度，按相机焦平面做圆形景深采样、暗角、曝光和 gamma。
 
 ## 重写简介
 
-Castaway 是一个程序化水体或海面效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 raymarching / sphere tracing、height-field / terrain tracing、procedural noise / fbm、volumetric rendering。它还会采样 keyboard、musicstream、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Castaway 是一个海滩与浅海完整场景 shader。它把相机状态、程序地形、岸线波、透明海水、泡沫、湿沙、云层天空和景深后处理拆到多个 pass 中，形成可游走的海岸线演示。适合学习自然场景组织、海水折射和互动相机 buffer 状态。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用高度场求交和法线估计构造地形、水面或海面。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 状态 buffer 只写少量像素即可保存相机、自动漫游和交互控制。
+- 岸线泡沫可以由水面高度和地形高度差驱动，比单纯噪声更稳定。
+- 水下颜色可以拆成海床漫反射、caustics、extinction 和 inscatter。
+- 湿沙反射可由上一时刻水位高度估算，做出浪退后的高光。
+- 主渲染 pass 输出深度，最终 pass 就能做景深和镜头后处理。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000150-wt3XDj-Castaway/thumbnail.jpg
-- preview support limited by musicstream input
-- large shader; manual follow-up recommended
+- SoundCloud 海浪声输入没有本地可解码镜像，当前预览使用 musicstream fallback，不能还原原始环境声。
+- 默认截图只覆盖 WanderCam，不覆盖 FlyCam 的键盘/鼠标交互。
+- 水面是高度场加折射近似，不处理真正浪花粒子或飞溅。
+- 源码整体许可证未在本地文件中明确标注，Common 中包含 CC0/MIT 来源片段，复用时需要保留来源链接并核对限制。
+- 本条目已完成源码和本地截图复核。
 
-## 后续复查重点
+## 复核证据
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/wt3XDj-Castaway.md`
-- Local folder: `assets/love-top-1000/000150-wt3XDj-Castaway`
-- Thumbnail: `assets/love-top-1000/000150-wt3XDj-Castaway/thumbnail.jpg`
+- 本地截图：`artifacts/render-samples/wt3XDj-Castaway.png`
+- 本地源码：`assets/love-top-1000/000150-wt3XDj-Castaway/common.glsl`、`buffer_a.glsl`、`buffer_c.glsl`、`image.glsl`
+- 输入资源：`buffer` x5、`texture` x2、`keyboard` x1、`musicstream` x1；musicstream 当前走 fallback。
