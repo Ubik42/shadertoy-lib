@@ -1,0 +1,42 @@
+# M-O (from Wall-E)
+
+```yaml
+id: WdVfRc
+name: M-O (from Wall-E)
+author: dean_the_coder
+source_url: https://www.shadertoy.com/view/WdVfRc
+local_folder: assets/love-top-1000/000161-WdVfRc-M-O_from_Wall-E_
+render_sample: artifacts/render-samples/WdVfRc-M-O_from_Wall-E_.png
+deep_status: reviewed_visual_and_code_cc_by_nc_sa
+```
+
+## 视觉判断
+
+截图是 Wall-E 中 M-O 机器人的致敬建模。机器人在灰白走廊地面上清洁，白色机身、红色顶灯、刷头和地面反射都能辨认，画面带强透视和柔和阴影。
+
+## 代码理解
+
+单 Image pass，无外部纹理，注释说明经过 GLSL Shader Shrinker 处理，并启用默认 AA。
+
+`map(p)` 用 SDF 组合场景。地面是 `length(p.y)`，墙面用两个平面约束，墙灯是随 z 方向 `mod(p.z-time*8.,40.)` 重复的长盒，并把距离累积到全局 glow `g`。机器人主体由球、圆角盒、taper arm、圆柱刷头、伸缩臂、头部盒体和顶部灯构成。
+
+动画主要由 `time` 和 `arms` 驱动。地面清洁轨迹 `trk(z)=sin(z*.2-time)` 会影响机器人位置、头部轻微转动和地板脏迹。手臂用 `sdArm` 和旋转矩阵摆动，刷头圆柱半径叠加高频 sin 变化。
+
+材质函数 `mat` 按 hit id 返回地面、黑色部件、白色机身、墙灯、红灯和面部颜色。地面会用 `flrN` 添加程序化法线，并在局部绘制一条清洁/污渍轨迹；面部用 uv 和 step 画黄色眼光。
+
+光照包含主光、反向 bounce light、软阴影、快速 AO 和高光。若命中地面，代码还会做一次反射 raymarch，把机器人弱混到地面反射里。主函数 2x2 AA 后做 gamma 和 vignette。
+
+## 重写简介
+
+一个无贴图 SDF 角色场景。它用圆角盒、球、圆柱和 taper 形状拼出 M-O 机器人，再通过地面程序纹理、墙灯 glow、阴影、AO 和一次反射完成 Pixar 风格的小场景。
+
+## 可复用技巧
+
+- 角色类 SDF 可以用材质 id 和局部 uv 同时服务建模与细节绘制。
+- 简单地面反射可在命中地面后再 march 一次反射 ray，低成本增强空间感。
+- 重复墙灯的距离可以累积到全局 glow，为走廊提供不参与真实光照的氛围光。
+
+## 局限
+
+- 代码经过 shrink，变量紧凑，可读性比原始工程式写法低。
+- 授权为 CC BY-NC-SA，复用时需要注意非商业和相同方式共享限制。

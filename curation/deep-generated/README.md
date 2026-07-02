@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-045
-- 状态：540 / 663
+- 批次：top-liked representative batches 001-046
+- 状态：552 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -555,3 +555,15 @@
 | LIGHTNING | `shaders/WscyWB-LIGHTNING.md` |
 | Face Generator | `shaders/WtXfDs-Face_Generator_.md` |
 | sin_wave | `shaders/tsKSzR-sin_wave.md` |
+| Curling Smoke | `shaders/cl23Wt-Curling_Smoke.md` |
+| Inside the torus | `shaders/XcS3zK-Inside_the_torus.md` |
+| Balatro Background Shaders | `shaders/XXtBRr-Balatro_Background_Shaders.md` |
+| Black hole with accretion disk | `shaders/tsBXW3-Black_hole_with_accretion_disk.md` |
+| M-O (from Wall-E) | `shaders/WdVfRc-M-O_from_Wall-E_.md` |
+| protoplasm | `shaders/lllSWr-protoplasm.md` |
+| Umbrellar | `shaders/4t2SRh-Umbrellar.md` |
+| Satin Flow | `shaders/Mstczn-Satin_Flow.md` |
+| Puffy | `shaders/ltdyDl-Puffy.md` |
+| Fake glints | `shaders/Md2Xzm-Fake_glints.md` |
+| Volume raycasting | `shaders/lss3zr-Volume_raycasting.md` |
+| Waves | `shaders/4dsGzH-Waves.md` |

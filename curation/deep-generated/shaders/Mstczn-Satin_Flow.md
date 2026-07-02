@@ -1,0 +1,44 @@
+# Satin Flow
+
+```yaml
+id: Mstczn
+name: Satin Flow
+author: cornusammonis
+source_url: https://www.shadertoy.com/view/Mstczn
+local_folder: assets/love-top-1000/000161-Mstczn-Satin_Flow
+render_sample: artifacts/render-samples/Mstczn-Satin_Flow.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是红色织物或缎面流动纹理。表面有密集细小的褶皱、旋纹和亮暗变化，整体像一张被持续搅动的红色绸缎。
+
+## 代码理解
+
+多 pass。shader 描述写明这是用 surface curvature 控制 advection 的实验。Common 提供 IQ simplex noise 和 Noby Goo 中的 GGX 高光函数。
+
+Buffer B 保存位置/状态场 `u`。它从 Buffer A 的速度场读取 `v`，做 3x3 gaussian blur 后用 `du = u_blur + TIMESTEP * v.xyz` 推进位置，并用软 clamping 防止向量长度爆掉。前 10 帧或 reset 时用 simplex noise 初始化。
+
+Buffer A 保存速度/导数场。它读取 Buffer B 的当前位置 `u` 和上一轮速度 `v`，对 12 个邻接方向计算距离非线性权重 `di_*`，同时计算围绕当前点的角度和 `gcurve = TWO_PI - sum(angles)`，近似离散高斯曲率。随后把邻居偏移加权成 `ma`，再用两次 `advect` 进行反馈式平流，得到新的 `dv`。
+
+Buffer C 计算输入场的散度/拉普拉斯相关量：`laplacian` 实际由 x/y 差分组合而成，输出 `-laplacian`，alpha 通道混合当前长度和旧 mip 值，用于后续低频信息。
+
+Buffer D 是定制 Poisson solver kernel。它用 11x11 权重数组 `a` 和 `b` 卷积 Buffer C 与旧状态，相当于对拉普拉斯场做扩散/泊松式平滑求解，生成最终供 Image 使用的高度/密度场。
+
+Image pass 把 Buffer D 的 x 通道当高度场。它读取 3x3 邻域构造多个 dx/dy 组合，对 bump normal 做抗锯齿平均，然后用 GGX 计算移动点光的缎面高光。另用 mipmap 层差做 cheap occlusion，最终混合深红底色和白金色 specular。
+
+## 重写简介
+
+一个多 buffer 曲率驱动流动纹理。它在反馈场中估计离散曲率来控制 advection，再用拉普拉斯和 Poisson 卷积生成高度场，最终以抗锯齿 bump normal 和 GGX 高光渲染成红色缎面。
+
+## 可复用技巧
+
+- 曲率可以从邻域角度亏损近似得到，并直接反馈到流动速度里。
+- 用独立 pass 解拉普拉斯/Poisson 场，能把模拟逻辑和最终材质 shading 分开。
+- 对 bump normal 的 3x3 组合做加权平均，可以减少高频高度场在 specular 中的闪烁。
+
+## 局限
+
+- 多 buffer feedback 对 pass 顺序、mipmap 和 reset 通道依赖较强。
+- 物理上更接近数值纹理实验，不是布料力学模拟。
