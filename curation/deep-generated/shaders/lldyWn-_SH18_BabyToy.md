@@ -2,80 +2,52 @@
 
 ```yaml
 id: lldyWn
-name: [SH18] BabyToy
+name: "[SH18] BabyToy"
 author: BigWIngs
 source_url: https://www.shadertoy.com/view/lldyWn
 local_folder: assets/love-top-1000/000151-lldyWn-_SH18_BabyToy
 thumbnail: assets/love-top-1000/000151-lldyWn-_SH18_BabyToy/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/lldyWn-_SH18_BabyToy.png
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_3
 draft_source: curation/generated/shaders/lldyWn-_SH18_BabyToy.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：[SH18] BabyToy 主要归入 abstract-pattern: 抽象图案 / 程序纹理；creature-character: 生物 / 角色 / 有机体。
+本地截图显示一个红橙色胎儿包裹在发光球形羊膜中，背景是深蓝噪声雾感。脚、手、头部轮廓、耳朵和脐带都能看清，画面靠半透明红光、边缘 Fresnel 和柔和背景构成“子宫内”视觉。
 
-原始标签包括：baby, human, boy, sh18, fetus, womb。
-
-原始描述线索：My entry for the 2018 ShaderToy competition. Mouse X&Y = rotate & light See comments for details.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它不是抽象图案，而是高复杂度 SDF 角色/有机体建模。应归入 raymarching-sdf、patterns-geometry、lighting-materials、procedural-noise、texture-media 和 visual-composition。metadata 声明了 musicstream，但当前 GLSL 实际没有采样 `iChannel2`，本地画面不依赖原曲频谱。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 high。
+结构是 Common + Buffer A + Image。Common 提供 hash、2D/3D 平滑噪声和分层噪声。Buffer A 只在前几帧或分辨率变化时生成背景噪声，并把屏幕宽度写入 alpha 作为重建检测，这张 buffer 后续用于背景纹理衰减。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+Image pass 是主体。`Map` 用多个 SDF 组合胎儿：`dHead` 建头、耳、眼缝、嘴和鼻；`dBody` 建躯干；`dCord` 建螺旋脐带；`dHand` 和 `dFoot` 用可变半径 capsule、toe capsule、指甲和脚趾细节构造四肢。大量 `smin` 负责把球、胶囊和细节软连接起来，`USE_BOUNDING_VOLUMES` 用粗包围体提前返回，减少远处复杂部件的计算。
 
-- GLSL 行数：650
-- GLSL 字节数：19398
-- 主要函数名：`Background`, `Capsule`, `GetNormal`, `GetRay`, `LayerNoise`, `LayerNoise3`, `Map`, `N2`, `N23`, `RaySphere`, `Render`, `SmoothNoise`, `SmoothNoise3`, `ToeCaps`, `calcAO`, `dBody`, `dCord`, `dEllipsoid`, `dFoot`, `dHand`, `dHead`, `mainImage`, `sdCapsule`, `sdCylinder`, `sdTorus`, `smin`
-
-- bufferReads: 0
-- textureSamples: 2
-- loops: 3
-- noiseMentions: 3
-- raymarchMentions: 4
-- sdfMentions: 19
-- lightingMentions: 9
-- derivativeMentions: 0
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png<br>2:musicstream https://soundcloud.com/thyveils/mountain-and-cloud | 0:4dfGRr |
-| Common | common | `common.glsl` | - | - |
-| Buffer A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
+`Render` 先用 `RaySphere` 求羊膜球交点，未进入球体时只画背景。进入球体后会轻微弯曲视线制造折射感，再用 `CastRay` 以最多 200 步 raymarch 胎儿 SDF。命中后用四点差分法线、环境遮蔽、可移动光源、Fresnel 和廉价 SSS 上色。SSS 的做法是在命中点沿视线推进一点再调用 `Map`，用穿透距离给手脚等位置补红色透光。
 
 ## 重写简介
 
-[SH18] BabyToy 是一个以程序几何为核心的三维 shader。代码结构属于 self-feedback buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+胎儿羊膜 SDF 有机体 shader。它用软并集胶囊和球体搭出胎儿、四肢、五官和脐带，再用球形边界、折射式射线弯曲、AO、Fresnel 和简化次表面散射塑造子宫中的半透明红光。适合学习复杂 SDF 角色拆件、包围体优化和廉价 SSS。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 复杂生物体可以拆成头、躯干、四肢、附属物等 SDF 模块，再用 `smin` 软连接。
+- 胶囊半径沿长度插值，比固定半径 capsule 更适合手指、脚趾和肢体。
+- 粗包围体提前返回能显著降低角色 SDF 的远距离求值成本。
+- 球壳相交后弯曲 ray direction，可以廉价模拟液体/膜内折射感。
+- 沿视线推进一点再查距离场，可以做近似次表面散射的红色透光。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000151-lldyWn-_SH18_BabyToy/thumbnail.jpg
-- preview support limited by musicstream input
+- 源码注释也说明编译和运行都比较重，低端设备帧率会吃紧。
+- 角色形态高度手工调参，复用时更适合当建模范例，而不是直接参数化生成任意角色。
+- metadata 声明了 SoundCloud musicstream，但当前源码没有实际采样该通道；本地预览使用默认/合成纹理也能呈现主体画面。
+- 源码标注为 CC BY-NC-SA 3.0，复用时需要保留署名、非商业和相同方式共享限制。
+- 本条目已完成源码和本地截图复核。
 
-## 后续复查重点
+## 复核证据
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/lldyWn-_SH18_BabyToy.md`
-- Local folder: `assets/love-top-1000/000151-lldyWn-_SH18_BabyToy`
-- Thumbnail: `assets/love-top-1000/000151-lldyWn-_SH18_BabyToy/thumbnail.jpg`
+- 本地截图：`artifacts/render-samples/lldyWn-_SH18_BabyToy.png`
+- 本地源码：`assets/love-top-1000/000151-lldyWn-_SH18_BabyToy/common.glsl`、`buffer_a.glsl`、`image.glsl`
+- 输入资源：`buffer` feedback x2，metadata 声明 `musicstream` x1；当前主体源码未读取 musicstream。

@@ -105,6 +105,7 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Outrun The Rain | 雨中 synthwave 驾驶场景 | `ltccRl` | irwatts | 220 | [doc](../deep-generated/shaders/ltccRl-Outrun_The_Rain.md) | 一个雨中 synthwave 驾驶场景。Buffer A 用少量 texel 维护 64 个风吹雨滴和屏幕水痕反馈，Image pass 渲染霓虹网格地面与条纹太阳，再用水痕法线折射画面，得到挡风玻璃上雨线拖曳的效果。 |
 | Candy Crush | 把完整消除游戏塞进 Shadertoy 多 pass 的例子 | `XdtSDH` | ciberxtrem | 166 | [doc](../deep-generated/shaders/XdtSDH-Candy_Crush.md) | 一个把完整消除游戏塞进 Shadertoy 多 pass 的例子。它展示了如何用 buffer 像素当内存，保存棋盘状态、鼠标输入、动画和匹配检测，再由 Image pass 画出游戏界面。 |
 | Fractal Explorer Multi-res. | 可交互的 Mandalay 分形浏览器 | `MdV3Wz` | Dave_Hoskins | 165 | [doc](../deep-generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md) | 一个可交互的 Mandalay 分形浏览器。它把相机状态、低分辨率距离预计算和全分辨率着色拆成多 pass，用粗距离作为起点加速复杂分形 raymarch。 |
+| [SH18] BabyToy | 胎儿羊膜 SDF 有机体 shader | `lldyWn` | BigWIngs | 151 | [doc](../deep-generated/shaders/lldyWn-_SH18_BabyToy.md) | 胎儿羊膜 SDF 有机体 shader。它用软并集胶囊和球体搭出胎儿、四肢、五官和脐带，再用球形边界、折射式射线弯曲、AO、Fresnel 和简化次表面散射塑造子宫中的半透明红光。适合学习复杂 SDF 角色拆件、包围体优化和廉价 SSS。 |
 | Anisotropic surface reconstruct | 流体、烟雾或粒子类动态效果 | `csdfD2` | michael0884 | 151 | [doc](../deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md) | Anisotropic surface reconstruct 是一个流体、烟雾或粒子类动态效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、fractal iteration /... |
 | Heartfelt | 屏幕空间雨窗 shader | `ltffzl` | BigWings | 1086 | [doc](../deep-generated/shaders/ltffzl-Heartfelt.md) | 一个屏幕空间雨窗 shader。它用多层 hash 驱动的水滴场模拟静态小水珠、滑落大水滴和拖尾，再用这些水滴产生的法线扰动去折射模糊背景纹理。视觉重点是玻璃上的雨滴、雾化背景和悲伤音乐氛围；技术重点是 2D 程序水滴、折射采样和后处理。 |
 | The Drive Home | 雨夜驾驶镜头 shader | `MdfBRX` | BigWings | 789 | [doc](../deep-generated/shaders/MdfBRX-The_Drive_Home.md) | 一个雨夜驾驶镜头 shader。它用点线距离函数构造道路灯、车灯和尾灯的散景层，再叠加程序化雨滴玻璃，让整个画面像隔着挡风玻璃看夜间交通。它的重点是情绪化摄影效果：bokeh、雨滴、暗部和音乐同步，而不是完整三维街景。 |
@@ -112,27 +113,26 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Multiscale MIP Fluid | 实验性多尺度流体模拟 shader | `tsKXR3` | cornusammonis | 698 | [doc](../deep-generated/shaders/tsKXR3-Multiscale_MIP_Fluid.md) | 一个实验性多尺度流体模拟 shader。它用 mipmap 金字塔近似不同空间尺度上的湍流、curl、vorticity confinement 和 Poisson 压力修正，再把结果反馈到主速度场中进行 advection。最终图像把压力场当作可着色的... |
 | The Universe Within | 音乐响应的抽象网络飞行 shader | `lscczl` | BigWIngs | 645 | [doc](../deep-generated/shaders/lscczl-The_Universe_Within.md) | 一个音乐响应的抽象网络飞行 shader。它在多层缩放网格中为每个 cell 生成漂移节点，连接邻近节点形成发光线网，再通过层级缩放和淡入淡出制造穿越神经网络/星际图谱的感觉。适合学习程序节点图、线段距离绘制、多层视差和音频驱动 glow。 |
 | spilled | 快速反馈式流体 shader | `MsGSRd` | flockaroo | 623 | [doc](../deep-generated/shaders/MsGSRd-spilled.md) | 一个快速反馈式流体 shader。它不求解完整 Navier-Stokes，而是通过多尺度局部旋度估计和随机采样做自旋转 advection，产生类似墨水/液体泼洒的湍流纹理；最终 Image pass 把标量场梯度当作法线做凹凸着色。适合研究轻量 CF... |
-| Lover 2 | 多 buffer 的生成式一笔画曲线 shader | `ssjyWc` | FabriceNeyret2 | 513 | [doc](../deep-generated/shaders/ssjyWc-Lover_2.md) | 一个多 buffer 的生成式一笔画曲线 shader。它用反馈 buffer 保存大量点的位置，在心形目标场、噪声梯度和邻居约束下迭代松弛，再通过最近点/距离扩散把轨迹渲成黑底白线。适合学习反馈式曲线生成、粒子链约束和程序线稿动画。 |
 
 ## Topic Counts
 
 | Topic | Count | Page |
 |---|---:|---|
-| Shader 基础与坐标系统 | 330 | [open](topics/shader-fundamentals.md) |
-| Raymarching / SDF | 476 | [open](topics/raymarching-sdf.md) |
-| Procedural Noise / fBM | 320 | [open](topics/procedural-noise.md) |
-| Fractal / Folding | 123 | [open](topics/fractal-folding.md) |
+| Shader 基础与坐标系统 | 331 | [open](topics/shader-fundamentals.md) |
+| Raymarching / SDF | 475 | [open](topics/raymarching-sdf.md) |
+| Procedural Noise / fBM | 319 | [open](topics/procedural-noise.md) |
+| Fractal / Folding | 122 | [open](topics/fractal-folding.md) |
 | Volumetric / Clouds / Atmosphere | 341 | [open](topics/volumetric-clouds.md) |
-| Water / Terrain / Nature | 266 | [open](topics/water-terrain-nature.md) |
-| Lighting / Materials | 451 | [open](topics/lighting-materials.md) |
+| Water / Terrain / Nature | 265 | [open](topics/water-terrain-nature.md) |
+| Lighting / Materials | 450 | [open](topics/lighting-materials.md) |
 | Path Tracing / Ray Tracing | 85 | [open](topics/path-tracing.md) |
-| Postprocess / Image Filter | 246 | [open](topics/postprocessing.md) |
-| Multi-pass / Feedback | 206 | [open](topics/multi-pass-feedback.md) |
-| Simulation / Fluid State | 228 | [open](topics/simulation-fluid.md) |
-| Patterns / Geometry / Tiling | 258 | [open](topics/patterns-geometry.md) |
+| Postprocess / Image Filter | 247 | [open](topics/postprocessing.md) |
+| Multi-pass / Feedback | 205 | [open](topics/multi-pass-feedback.md) |
+| Simulation / Fluid State | 231 | [open](topics/simulation-fluid.md) |
+| Patterns / Geometry / Tiling | 259 | [open](topics/patterns-geometry.md) |
 | Space / Fire / Energy | 208 | [open](topics/space-energy.md) |
-| Audio / Sound | 126 | [open](topics/audio-sound.md) |
+| Audio / Sound | 124 | [open](topics/audio-sound.md) |
 | Interaction / Game / UI | 215 | [open](topics/interaction-game-ui.md) |
-| Texture / Media Sampling | 466 | [open](topics/texture-media.md) |
-| Optimization / Code Golf | 79 | [open](topics/optimization-code-golf.md) |
-| Visual Composition / Style | 407 | [open](topics/visual-composition.md) |
+| Texture / Media Sampling | 465 | [open](topics/texture-media.md) |
+| Optimization / Code Golf | 80 | [open](topics/optimization-code-golf.md) |
+| Visual Composition / Style | 409 | [open](topics/visual-composition.md) |

@@ -7,7 +7,7 @@
 - 本地工程已重命名为 `shadertoy-lib`。
 - 主数据集 `assets/love-top-1000` 当前 catalog 为 663 个 shader，长期目标仍是补到 Shadertoy love 排序前 1000。
 - 当前 crawl 断点为 `assets/love-top-1000/.crawl-state.json` 中的 `love.from = 660`。
-- 中文深读知识库当前覆盖 663 个 shader：627 条人工深读，36 条 `structured_draft_from_generated_card` 结构化草稿。
+- 中文深读知识库当前覆盖 663 个 shader：632 条人工深读，31 条 `structured_draft_from_generated_card` 结构化草稿。
 - 已生成 663 条中文副标题：`curation/knowledge/generated/shader-subtitles.json`。
 - 已生成 663 条本地预览能力矩阵：`curation/knowledge/generated/preview-capabilities.json`。
 - 已生成 663 条静态相似关系索引：`curation/knowledge/generated/related-index.json`。
@@ -69,7 +69,7 @@
 
 ### 3. 剩余中文深读
 
-当前 663 个 shader 已全部有 `curation/deep-generated/shaders/*.md` 文档。其中 36 个是由 `curation/generated` 转入的结构化草稿，状态为 `structured_draft_from_generated_card`，可检索但还需要截图和源码人工复核。
+当前 663 个 shader 已全部有 `curation/deep-generated/shaders/*.md` 文档。其中 31 个是由 `curation/generated` 转入的结构化草稿，状态为 `structured_draft_from_generated_card`，可检索但还需要截图和源码人工复核。
 
 已完成：
 
@@ -77,15 +77,17 @@
 - 2026-07-02 本轮将 5 条结构化草稿升级为人工复核深读：`lsf3WH`、`WfS3Dd`、`XdS3RW`、`XdBGzd`、`MsGczV`。
 - 2026-07-02 继续将 5 条结构化草稿升级为复核深读：`XtyGzh`、`MsdGD2`、`XdXGW8`、`Md33zB`、`4scGWj`。
 - 2026-07-02 继续将 5 条结构化草稿升级为复核深读：`Mds3z2`、`XsfGWj`、`ltj3zW`、`MsdGz2`、`MdBSDt`。
+- 2026-07-02 继续将 5 条结构化草稿升级为复核深读：`ldB3Rz`、`lldyWn`、`XdVGWt`、`XdyyDV`、`DstcWn`。
 - `MsdGD2` 已完成源码复核，但本地截图表现为纯白，标记为 `reviewed_code_local_preview_issue_cc_by_nc_sa_3`，后续需要单独排查 feedback buffer 预览。
 - `Mds3z2` 为版权严格限制样本，标记为 `reviewed_visual_and_code_restricted`；`MsdGz2` 依赖 `musicstream`，当前以合成 FFT fallback 完成本地预览。
-- 为本轮新增复核样本补充本地渲染截图，写入 `artifacts/render-samples/` 并回填 `render_sample`。
+- `XdVGWt` 依赖 `musicstream`，当前以 synthetic FFT fallback 完成本地预览；`XdyyDV` 首帧较重，本地截图需要更长 settle 时间。
+- 为新增复核样本补充本地渲染截图，写入 `artifacts/render-samples/` 并回填 `render_sample`。
 - 刷新 `curation/deep-generated/README.md`，状态更新为 663 / 663。
 - 重新生成 AI 知识索引，`shader-index.json/jsonl` 已包含 663 条记录。
 
 待做：
 
-- 将剩余 36 条结构化草稿逐步升级为人工深读文档。
+- 将剩余 31 条结构化草稿逐步升级为人工深读文档。
 - 对 Top 200 深读做一次人工抽检，统一术语、分类和可复用技巧写法。
 - 对复杂 shader 标记二次深读需求，例如 path tracing、fluid、reaction diffusion、多 pass feedback、音频生成。
 
@@ -215,7 +217,7 @@ RenderDoc 源码已拉取到 `D:\_reference\github\baldurk\renderdoc`，适合�
 
 1. 完成 Shadertoy/Cloudflare 人工验证后继续补抓到 1000。
 2. 每批新增 shader 后跑 `curation:batch`、`curation:deep-draft-backfill` 和 `knowledge:build`。
-3. 将剩余 36 条结构化草稿逐步升级为人工深读文档。
+3. 将剩余 31 条结构化草稿逐步升级为人工深读文档。
 4. 拆分 `build-knowledge-index.ts`，避免知识库逻辑继续膨胀。
 5. 继续拆分 `preview/main.ts`，把 data loading、search/filter、renderer lifecycle、source/markdown/related panels 拆成模块。
 6. 给 Web 查看器补列表虚拟滚动、源码搜索、pass 快速跳转和截图/实时渲染/中文分析同屏视图。

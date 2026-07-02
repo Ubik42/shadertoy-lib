@@ -24,7 +24,7 @@ npm run knowledge:build
 
 - Indexed shaders: 663
 - Active topics: 18
-- With render samples: 627
+- With render samples: 632
 - With local source folders: 663
 - Complete preview records: 555
 

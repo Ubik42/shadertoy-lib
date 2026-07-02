@@ -7,74 +7,47 @@ author: Shane
 source_url: https://www.shadertoy.com/view/DstcWn
 local_folder: assets/love-top-1000/000151-DstcWn-Raytraced_Rolling_Ball
 thumbnail: assets/love-top-1000/000151-DstcWn-Raytraced_Rolling_Ball/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/DstcWn-Raytraced_Rolling_Ball.png
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/DstcWn-Raytraced_Rolling_Ball.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Raytraced Rolling Ball 主要归入 postprocess-image: 后处理 / 图像滤镜。
+本地截图显示一条黑色高反射走廊，墙面、地面和滚动球体上铺满彩色发光方块。画面有明显 Monte Carlo 噪声、景深模糊、bloom 和强反射，中心球体反射周围灯块，远处通道逐渐暗下去。
 
-原始标签包括：global, illumination, ball, tracing, realtime, path, quad, rolling, faux, emissive。
-
-原始描述线索：Using a pseudo path tracing technique to produce a simple realtime scene lit up with multiple emitters.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它不是普通后处理滤镜，而是 Buffer A 中实时伪路径追踪出带深度的场景，Image pass 再做景深和廉价 bloom。推荐归入 path-tracing、lighting-materials、multi-pass-feedback、postprocessing、patterns-geometry 和 visual-composition。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 high。
+结构是 Buffer A + Image。Buffer A 负责渲染和时间积累。场景求交由 `intersect` 在一个滚动球和盒状走廊内表面之间取最近命中，球用解析 sphere intersection，走廊用改造的 box intersection。球和墙面的图案来自 `distField` / `distField2`，用随机 cell、旋转条纹和方格生成 emissive 面板。
 
-主要技术归类为：sdf-distance-field: SDF / distance field；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+每个像素每帧做 `sampNum=12` 个采样，每条路径最多 3 次 bounce。命中表面后先把当前 emissive 乘以 throughput 累加，再把 throughput 乘以表面颜色，下一跳用 `reflect` 和 cosine hemisphere 方向按 roughness 混合。这样可以让彩色发光格子通过反射和多跳把颜色带到球体、墙面和地面上。
 
-- GLSL 行数：962
-- GLSL 字节数：32924
-- 主要函数名：`DpthFld`, `bokeh`, `boxIntersect`, `cosDir`, `cubeMap`, `distField`, `distField2`, `getNorm`, `hash11B`, `hash21`, `hash22`, `hash23`, `hash31`, `intersect`, `mainImage`, `rot`, `rot2`, `sBox`, `sBoxS`, `sphereIntersect`, `sphereNorm`
-
-- bufferReads: 1
-- textureSamples: 9
-- loops: 6
-- noiseMentions: 9
-- raymarchMentions: 0
-- sdfMentions: 6
-- lightingMentions: 9
-- derivativeMentions: 0
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png<br>1:texture /media/a/cb49c003b454385aa9975733aff4571c62182ccdda480aaba9a8d250014f00ec.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | 1:texture /media/a/0c7bf5fe9462d5bffbd11126e82908e39be3ce56220d900f633d58fb432e56f5.png<br>0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
+Buffer A 的 alpha 存第一跳距离，颜色和上一帧同像素结果混合做 temporal accumulation。源码也说明没有 camera reprojection，因此运动时会有时间模糊。Image pass 读取 Buffer A，用 `DpthFld` 按 alpha 深度做 25 taps 景深，再用 `HARDWARE_BLOOM` 从 mip/随机偏移采样亮部，最后做彩色暗角和 gamma。
 
 ## 重写简介
 
-Raytraced Rolling Ball 是一个图像后处理或屏幕滤镜效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、volumetric rendering、lighting / material shading、path tracing / ray tracing。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析球体/盒体求交、程序化 emissive 方格、多跳粗糙反射和 temporal accumulation 生成彩色全局光照，再用深度场景深和硬件 bloom 做最终镜头感。适合学习小场景 path tracing、发光材质传播和 buffer 后处理分工。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 简单场景可以用解析求交替代 SDF march，把预算留给多采样和多 bounce。
+- emissive 面板不一定要是真几何，程序化图案也能作为光源参与路径累积。
+- 通过 `throughput *= surfaceColor` 可以模拟彩色反射对后续 bounce 的染色。
+- alpha 通道存线性距离，后处理阶段就能做景深。
+- 用上一帧 buffer 混合能降低路径追踪噪声，但运动画面会产生拖影。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000151-DstcWn-Raytraced_Rolling_Ball/thumbnail.jpg
-- large shader; manual follow-up recommended
+- 这是实时伪路径追踪，采样数和 bounce 数都较低，噪声明显。
+- temporal accumulation 没有重投影，球体和相机运动时会产生模糊。
+- bloom 使用 mip/jitter 的硬件近似，便宜但不可精确控制亮部扩散。
+- 源码没有明确整体许可证标记，后续复用应保留来源链接。
+- 本条目已完成源码和本地截图复核。
 
-## 后续复查重点
+## 复核证据
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/DstcWn-Raytraced_Rolling_Ball.md`
-- Local folder: `assets/love-top-1000/000151-DstcWn-Raytraced_Rolling_Ball`
-- Thumbnail: `assets/love-top-1000/000151-DstcWn-Raytraced_Rolling_Ball/thumbnail.jpg`
+- 本地截图：`artifacts/render-samples/DstcWn-Raytraced_Rolling_Ball.png`
+- 本地源码：`assets/love-top-1000/000151-DstcWn-Raytraced_Rolling_Ball/buffer_a.glsl`、`image.glsl`
+- 输入资源：`buffer` feedback x2、`texture` x2，本地预览可加载。
