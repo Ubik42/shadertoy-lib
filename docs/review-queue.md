@@ -6,16 +6,16 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 - Shader records: 663
 - Queued records: 361
-- P0: 98
-- P1: 127
+- P0: 95
+- P1: 130
 - P2: 136
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
-| P0 | 98 |
-| P1 | 127 |
+| P0 | 95 |
+| P1 | 130 |
 | P2 | 136 |
 
 ## Category Counts
@@ -31,15 +31,12 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | interaction-audit | 58 |
 | missing-media | 57 |
 | rights-risk-review | 26 |
-| second-pass-reviewed | 12 |
+| second-pass-reviewed | 15 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Categories | Reasons |
 |---|---:|---|---|---|---|
-| P0 | 93 | [Radiance Cascades<br>把 Radiance Cascades 论文思路塞进 Shad...](../curation/deep-generated/shaders/mtlBzX-Radiance_Cascades.md) | mtlBzX | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation. |
-| P0 | 92 | [Rhodium liquid carbon<br>demoscene 风格的液态碳/熔融金属 shader](../curation/deep-generated/shaders/llK3Dy-Rhodium_liquid_carbon.md) | llK3Dy | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 23).<br>Preview capability is missing-media.<br>1 missing media input(s). |
-| P0 | 92 | [Galaxy of Universes<br>极简的分形星系 shader](../curation/deep-generated/shaders/MdXSzS-Galaxy_of_Universes.md) | MdXSzS | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 160).<br>Preview capability is missing-media.<br>1 missing media input(s). |
 | P0 | 91 | [[SH17B] Pixel Shader Dungeon<br>在 shader buffer 里实现的回合制像素地牢](../curation/deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md) | Xs2fWD | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is missing-media.<br>1 missing media input(s). |
 | P0 | 91 | [[SH16C] Contra<br>多 buffer 的完整 2D 横版游戏 shader](../curation/deep-generated/shaders/XltGDr-_SH16C_Contra.md) | XltGDr | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is missing-media.<br>1 missing media input(s). |
 | P0 | 91 | [Crossy Penguin [MIGJRV]<br>把 Crossy Road 简化成 Shadertoy 多 p...](../curation/deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md) | 4dKXDG | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is missing-media.<br>1 missing media input(s). |
@@ -117,5 +114,8 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P0 | 60 | [Blueprint of the Architekt<br>音乐驱动的蓝图风 raymarch](../curation/deep-generated/shaders/4tySDW-Blueprint_of_the_Architekt.md) | 4tySDW | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
 | P0 | 60 | [♫ Sailing Beyond - Hyper Tunnel<br>demoscene 风格的音乐隧道 shader](../curation/deep-generated/shaders/4t2cR1-_Sailing_Beyond_-_Hyper_Tunnel.md) | 4t2cR1 | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
 | P0 | 59 | [Insect<br>固定输入纹理驱动的程序化昆虫动画](../curation/deep-generated/shaders/Mss3zM-Insect.md) | Mss3zM | complex-technique, media-runtime-audit, preview-or-render-issue, rights-risk-review | Deep status needs follow-up: reviewed_code_preview_failed_restricted.<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Uses volume input. |
+| P0 | 57 | [Terminator<br>图像压缩和 FM 音乐合成组合 shader](../curation/deep-generated/shaders/MdSXzG-Terminator.md) | MdSXzG | complex-technique, media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_visual_and_code_sound_limited.<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Contains sound pass; needs audio render/listening sample. |
+| P0 | 55 | [OCEAN ELEMENTAL<br>MIT 许可的水元素实体 shader](../curation/deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md) | NdS3zK | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P0 | 55 | [edge glow<br>视频后处理边缘发光 shader](../curation/deep-generated/shaders/Mdf3zr-edge_glow.md) | Mdf3zr | media-runtime-audit, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Multi-pass feedback or two-plus buffer passes.<br>Uses video input. |
 | ... | ... | ... | ... | ... | 281 more in JSON report |
 

@@ -37,3 +37,11 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 - Buffer A 对最终画面帮助很小，可能只是历史遗留通道。
 - 代码短而依赖经验参数，想做可控星系分类需要重新暴露核心参数。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：Top 200 复查候选；`deep_status=reviewed_visual_and_code` 已有有效视觉判断，但 metadata 有 `musicstream` 缺口且 Buffer A 基本不参与最终画面，需要澄清资源依赖。
+- Pass / 状态结构：Image pass 独立生成主要画面；Buffer A 只是固定蓝色输出，当前源码里未被 Image 采样。Image 用 90 层深度采样，每层 8 次 `abs(p)/dot(p,p)-0.659` 反演折叠，累积 `v1/v2/v3` 后做径向 smoothstep 和颜色压缩。
+- 资源判断：没有模型资源，SoundCloud musicstream 没有被当前 Image 代码读取，属于伴随音乐/页面资源，不是视觉核心输入。
+- 当前预览问题：本地截图可作为视觉样本；真正需要补的是对 musicstream 非核心依赖和 Buffer A 低价值的索引标注，避免后续误判为音频驱动视觉。
+- 后续排查动作：把它归入“短代码分形星系”教学样本，抽出 90 层采样、8 次反演折叠、三通道能量累积三个公式点；资源补全优先级低于真正读取 FFT/音频数据的 shader。

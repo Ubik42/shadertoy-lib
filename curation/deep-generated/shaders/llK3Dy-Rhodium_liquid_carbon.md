@@ -33,3 +33,11 @@ Buffer A 渲染主体并把深度写入 alpha，Image pass 用 depth 做简化 D
 - 完整节奏依赖 musicstream。
 - 形体抽象，不能当真实液体模拟。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：Top 200 复查候选；`deep_status=reviewed_visual_and_code` 已有有效视觉判断，但含 `musicstream`、多 pass DOF 和 demoscene 节奏，仍需标记二次复查。
+- Pass / 状态结构：Buffer A 完成主体 sphere tracing、折射、软阴影、内部 glow/nebula 累积，并把景深半径写入 alpha；Image pass 用 Dave Hoskins 式旋转采样 `dof` 做 80 tap 景深。
+- 资源判断：没有模型资源；视觉主体是 `map` 里噪声扰动的薄盒 SDF 和程序体积发光。SoundCloud musicstream 更像 4k intro 节奏/展示依赖，不是几何或贴图输入。
+- 当前预览问题：截图可用于学习材质大方向，但无法覆盖随音乐/时间变化的 intro 节奏；需要确认无音乐时的时间段是否仍代表原作。
+- 后续排查动作：保留当前视觉样本，同时按 0/10/20 秒抽帧；单独拆“薄片 SDF + 折射 + 内部红光”和“alpha 深度 DOF”学习片段。

@@ -128,11 +128,11 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Path Tracing / Ray Tracing | 80 | [open](topics/path-tracing.md) |
 | Postprocess / Image Filter | 244 | [open](topics/postprocessing.md) |
 | Multi-pass / Feedback | 198 | [open](topics/multi-pass-feedback.md) |
-| Simulation / Fluid State | 236 | [open](topics/simulation-fluid.md) |
+| Simulation / Fluid State | 237 | [open](topics/simulation-fluid.md) |
 | Patterns / Geometry / Tiling | 248 | [open](topics/patterns-geometry.md) |
-| Space / Fire / Energy | 215 | [open](topics/space-energy.md) |
+| Space / Fire / Energy | 216 | [open](topics/space-energy.md) |
 | Audio / Sound | 116 | [open](topics/audio-sound.md) |
 | Interaction / Game / UI | 219 | [open](topics/interaction-game-ui.md) |
-| Texture / Media Sampling | 457 | [open](topics/texture-media.md) |
+| Texture / Media Sampling | 458 | [open](topics/texture-media.md) |
 | Optimization / Code Golf | 80 | [open](topics/optimization-code-golf.md) |
 | Visual Composition / Style | 406 | [open](topics/visual-composition.md) |

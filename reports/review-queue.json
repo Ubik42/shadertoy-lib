@@ -6,8 +6,8 @@
   "totals": {
     "shader_count": 663,
     "queued_count": 361,
-    "p0": 98,
-    "p1": 127,
+    "p0": 95,
+    "p1": 130,
     "p2": 136
   },
   "counts_by_category": {
@@ -20,186 +20,14 @@
     "interaction-audit": 58,
     "missing-media": 57,
     "rights-risk-review": 26,
-    "second-pass-reviewed": 12
+    "second-pass-reviewed": 15
   },
   "counts_by_priority": {
-    "P0": 98,
-    "P1": 127,
+    "P0": 95,
+    "P1": 130,
     "P2": 136
   },
   "queue": [
-    {
-      "id": "mtlBzX",
-      "name": "Radiance Cascades",
-      "zh_subtitle": "把 Radiance Cascades 论文思路塞进 Shad...",
-      "author": "fad",
-      "likes": 184,
-      "sequence": 421,
-      "priority": "P0",
-      "score": 93,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Preview capability is visual-only.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/mtlBzX",
-      "document_path": "curation/deep-generated/shaders/mtlBzX-Radiance_Cascades.md",
-      "local_folder": "assets/love-top-1000/000184-mtlBzX-Radiance_Cascades",
-      "render_sample": "artifacts/render-samples/mtlBzX-Radiance_Cascades.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "cubemap": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "cubemap": 2,
-        "keyboard": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "llK3Dy",
-      "name": "Rhodium liquid carbon",
-      "zh_subtitle": "demoscene 风格的液态碳/熔融金属 shader",
-      "author": "Virgill",
-      "likes": 729,
-      "sequence": 23,
-      "priority": "P0",
-      "score": 92,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 23).",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/llK3Dy",
-      "document_path": "curation/deep-generated/shaders/llK3Dy-Rhodium_liquid_carbon.md",
-      "local_folder": "assets/love-top-1000/000729-llK3Dy-Rhodium_liquid_carbon",
-      "render_sample": "artifacts/render-samples/llK3Dy-Rhodium_liquid_carbon.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "audio-sound",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 1,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/virgill/4klang-rhodium"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MdXSzS",
-      "name": "Galaxy of Universes",
-      "zh_subtitle": "极简的分形星系 shader",
-      "author": "Dave_Hoskins",
-      "likes": 294,
-      "sequence": 160,
-      "priority": "P0",
-      "score": 92,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 160).",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdXSzS",
-      "document_path": "curation/deep-generated/shaders/MdXSzS-Galaxy_of_Universes.md",
-      "local_folder": "assets/love-top-1000/000294-MdXSzS-Galaxy_of_Universes",
-      "render_sample": "artifacts/render-samples/MdXSzS-Galaxy_of_Universes.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "fractal-folding",
-        "volumetric-clouds",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "audio-sound",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/paper-bag-records/young-galaxy-new-summer"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
     {
       "id": "Xs2fWD",
       "name": "[SH17B] Pixel Shader Dungeon",
@@ -5597,6 +5425,66 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "mtlBzX",
+      "name": "Radiance Cascades",
+      "zh_subtitle": "把 Radiance Cascades 论文思路塞进 Shad...",
+      "author": "fad",
+      "likes": 184,
+      "sequence": 421,
+      "priority": "P1",
+      "score": 81,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_limited.",
+        "Preview capability is visual-only.",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/mtlBzX",
+      "document_path": "curation/deep-generated/shaders/mtlBzX-Radiance_Cascades.md",
+      "local_folder": "assets/love-top-1000/000184-mtlBzX-Radiance_Cascades",
+      "render_sample": "artifacts/render-samples/mtlBzX-Radiance_Cascades.png",
+      "deep_status": "reviewed_code_preview_limited",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "cubemap": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5,
+        "cubemap": 2,
+        "keyboard": 3
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "MsGSRd",
       "name": "spilled",
       "zh_subtitle": "快速反馈式流体 shader",
@@ -5880,6 +5768,128 @@
       },
       "missing_media_inputs": [],
       "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "llK3Dy",
+      "name": "Rhodium liquid carbon",
+      "zh_subtitle": "demoscene 风格的液态碳/熔融金属 shader",
+      "author": "Virgill",
+      "likes": 729,
+      "sequence": 23,
+      "priority": "P1",
+      "score": 68,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 23).",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/llK3Dy",
+      "document_path": "curation/deep-generated/shaders/llK3Dy-Rhodium_liquid_carbon.md",
+      "local_folder": "assets/love-top-1000/000729-llK3Dy-Rhodium_liquid_carbon",
+      "render_sample": "artifacts/render-samples/llK3Dy-Rhodium_liquid_carbon.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 1,
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch1:https://soundcloud.com/virgill/4klang-rhodium"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MdXSzS",
+      "name": "Galaxy of Universes",
+      "zh_subtitle": "极简的分形星系 shader",
+      "author": "Dave_Hoskins",
+      "likes": 294,
+      "sequence": 160,
+      "priority": "P1",
+      "score": 68,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 160).",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MdXSzS",
+      "document_path": "curation/deep-generated/shaders/MdXSzS-Galaxy_of_Universes.md",
+      "local_folder": "assets/love-top-1000/000294-MdXSzS-Galaxy_of_Universes",
+      "render_sample": "artifacts/render-samples/MdXSzS-Galaxy_of_Universes.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "fractal-folding",
+        "volumetric-clouds",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/paper-bag-records/young-galaxy-new-summer"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {

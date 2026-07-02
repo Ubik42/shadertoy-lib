@@ -861,6 +861,7 @@
         "simulation-fluid",
         "space-energy",
         "audio-sound",
+        "texture-media",
         "visual-composition"
       ],
       "missing_inputs": [

@@ -41,12 +41,12 @@ npm run knowledge:query -- --id=XtyGWD --json
 - `path-tracing` (80): Path Tracing / Ray Tracing
 - `postprocessing` (244): Postprocess / Image Filter
 - `multi-pass-feedback` (198): Multi-pass / Feedback
-- `simulation-fluid` (236): Simulation / Fluid State
+- `simulation-fluid` (237): Simulation / Fluid State
 - `patterns-geometry` (248): Patterns / Geometry / Tiling
-- `space-energy` (215): Space / Fire / Energy
+- `space-energy` (216): Space / Fire / Energy
 - `audio-sound` (116): Audio / Sound
 - `interaction-game-ui` (219): Interaction / Game / UI
-- `texture-media` (457): Texture / Media Sampling
+- `texture-media` (458): Texture / Media Sampling
 - `optimization-code-golf` (80): Optimization / Code Golf
 - `visual-composition` (406): Visual Composition / Style
 

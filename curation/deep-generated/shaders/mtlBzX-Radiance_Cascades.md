@@ -38,3 +38,12 @@ Buffer A 只保存平滑后的鼠标轨迹，类似 lazy brush。Buffer B 把绘
 - 当前本地渲染受限，预览黑屏；此文档主要基于源码结构。
 - 依赖 keyboard/cubemap/buffer 组合，普通离线 renderer 需要额外适配 samplerCube 与通道尺寸。
 - 作者也说明小点光会有 ringing artifact，交互 demo 不等同于生产级 GI 解法。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：`deep_status=reviewed_code_preview_limited`；依赖 keyboard、cubemap feedback、Buffer A/B 交互绘制和跨帧 cascade 合并，本地黑屏预览不能说明算法无效。
+- Pass / 状态结构：Common 定义 `c_dRes=16`、`nCascades=5`、`cubemapUsage`、`cascadeFetch`；Buffer A 是 lazy brush 鼠标平滑；Buffer B 保存 `.r=signed distance` 和 `.gba=emissivity`，用 Bezier SDF 连接笔刷轨迹；Cube A 把 cubemap texel 映射为 cascade 的空间/方向区间，`radiance` 射线查 SDF 发光并向上层 cascade 或 sky integral 合并；Image 从 cascade 0 插值 `fluence` 并叠加 SDF 边缘。
+- 资源判断：没有模型资源；核心资源是交互绘制状态和 cubemap cascade history。keyboard 的 space/1 改变发光笔刷和临时光源。
+- 当前预览问题：需要多帧 cubemap feedback 和默认/模拟鼠标轨迹；离线单帧若没有初始化 drawing/cascade，会显示黑屏。
+- 后续排查动作：固定自动 mouse fallback 跑至少 `nCascades` 轮，导出 Buffer B SDF/emissivity、Cube A cascade 0/高层切片和最终 Image；拆成“Radiance Cascades 数据布局”和“交互 SDF 光源绘制”笔记。
