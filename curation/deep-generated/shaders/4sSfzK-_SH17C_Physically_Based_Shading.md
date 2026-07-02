@@ -42,3 +42,13 @@ Image 代码分三层：
 - UI 和渲染逻辑耦合在一个大文件中，复用前需要拆分。
 - PBR 是实时近似和教学实现，不是离线路径追踪基准。
 - 本地自动截图只捕捉默认状态，未覆盖所有菜单交互分支。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 top-200 audit、交互课件、multi-pass feedback 和 preview-capability-gap；需要把它按“教学应用”而不是单个 PBR 球分类。
+- Pass / 状态结构：Buffer A 读取 keyboard/mouse preset 与自身历史 buffer，用少量 texel 保存 `menuId`、metal、roughness、baseColor、focus 和旋转。Image 读取 Buffer A、环境 cubemap/纹理和字体/噪声资源，同时绘制 UI、示意图和 3D 展示物体。
+- 核心算法：Image 中 `TextSDF`、`MenuText`、`DrawMenuControls` 和 `Diagram` 负责课件 UI；`Scene`、`CastRay`、`SceneNormal`、`SceneAO` 负责 SDF 展示模型；`VisibilityTerm`、`DistributionTerm`、`FresnelTerm` 分别对应 microfacet 的 V/D/F，`SHIrradiance` 与 `EnvBRDFApprox` 负责环境光漫反射和镜面近似。
+- 资源判断：没有模型、视频、musicstream、sound 或 volume；依赖 cubemap/纹理、keyboard/mouse 状态和反馈 buffer。外部资源用于环境和字体/UI 辅助，PBR 逻辑在源码中。
+- 当前预览问题：默认截图只能证明 Surface 页和初始参数；完整价值在菜单切换、参数调整、示意图变化和材质响应，需要前端支持交互录制或状态采样。
+- 知识库用途：适合作为“shader 内 GUI 课件”“实时 PBR D/V/F 拆解”“状态 buffer 保存控件值”“2D 图解 + 3D raymarch 联动”的重点教学案例。

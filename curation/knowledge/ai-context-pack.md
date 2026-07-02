@@ -44,9 +44,9 @@ npm run knowledge:query -- --id=XtyGWD --json
 - `simulation-fluid` (128): Simulation / Fluid State
 - `patterns-geometry` (251): Patterns / Geometry / Tiling
 - `space-energy` (218): Space / Fire / Energy
-- `audio-sound` (129): Audio / Sound
+- `audio-sound` (133): Audio / Sound
 - `interaction-game-ui` (220): Interaction / Game / UI
-- `texture-media` (467): Texture / Media Sampling
+- `texture-media` (468): Texture / Media Sampling
 - `optimization-code-golf` (80): Optimization / Code Golf
 - `visual-composition` (412): Visual Composition / Style
 

@@ -37,3 +37,12 @@ Buffer B 是较干净的 2D 渲染 pass：`drawMap` 根据 cell 类型画墙、�
 - 键盘交互和历史 buffer 对预览器支持要求高，静态截图无法展示完整可玩性。
 - 游戏规则是高度专用实现，不是通用 ECS 或游戏框架。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 top-200 audit、完整交互游戏、multi-pass feedback 和 preview-capability-gap；需要把逻辑 pass、绘制 pass 和 CRT 后期拆开。
+- Pass / 状态结构：Common 定义 Pacman、幽灵、分数、生命、模式和地图 cell 的纹理地址。Buffer A 读取 keyboard preset 与自身历史 buffer，执行游戏逻辑和持久状态写回。Buffer B 读取 Buffer A，绘制干净的迷宫、角色、幽灵、点和分数。Image 读取 Buffer A/B，再套 Timothy Lottes 风格 CRT 扫描线、mask 和 sRGB/linear 处理。
+- 核心算法：Buffer A 用 `map()` 宏编码左右对称迷宫，并通过 `loadValue`/`storeValue` 把每个变量或地图单元放到固定 texel。主循环处理 reset、方向输入、Pacman 移动、吃点、能量模式、四个幽灵移动、碰撞、生命和 game over。Buffer B/Image 的 `drawMap`、`drawPacman`、`drawGhost`、`drawScore` 用 SDF/整数 LUT 完成 2D 游戏绘制。
+- 资源判断：没有模型、视频、musicstream、sound、volume 或贴图驱动玩法；只依赖 keyboard 和反馈 buffer。CRT 滤镜来自公开 Shadertoy 风格代码，整体授权需按 CC BY-NC-SA 3.0 管理。
+- 当前预览问题：静态截图不能覆盖移动、吃点、幽灵 AI、死亡和 game over；前端需要支持键盘输入与稳定反馈 buffer，才算可玩。
+- 知识库用途：适合作为“shader 内小游戏状态机”“纹理 texel 作为 RAM”“SDF 2D 角色绘制”“CRT 后期拆分”的高价值交互案例。

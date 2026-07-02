@@ -7,16 +7,16 @@
     "shader_count": 663,
     "queued_count": 337,
     "p0": 0,
-    "p1": 159,
-    "p2": 178
+    "p1": 154,
+    "p2": 183
   },
   "counts_by_category": {
     "complex-technique": 229,
     "top-200-audit": 200,
     "multi-pass-feedback": 167,
     "preview-capability-gap": 105,
+    "second-pass-reviewed": 95,
     "media-runtime-audit": 94,
-    "second-pass-reviewed": 90,
     "interaction-audit": 58,
     "missing-media": 56,
     "preview-or-render-issue": 51,
@@ -24,8 +24,8 @@
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 159,
-    "P2": 178
+    "P1": 154,
+    "P2": 183
   },
   "queue": [
     {
@@ -1541,55 +1541,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "lttBzN",
-      "name": "a study of glass",
-      "zh_subtitle": "多阶段玻璃折射研究 shader",
-      "author": "mrange",
-      "likes": 170,
-      "sequence": 492,
-      "priority": "P1",
-      "score": 56,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lttBzN",
-      "document_path": "curation/deep-generated/shaders/lttBzN-a_study_of_glass.md",
-      "local_folder": "assets/love-top-1000/000170-lttBzN-a_study_of_glass",
-      "render_sample": "artifacts/render-samples/lttBzN-a_study_of_glass.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "lighting-materials",
-        "path-tracing",
-        "audio-sound"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/levipatel/as-she-passes"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "4dcGW2",
       "name": "expansive reaction-diffusion",
       "zh_subtitle": "多 buffer 反应扩散系统",
@@ -1687,217 +1638,6 @@
       "missing_media_inputs": [],
       "rights_flags": [],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "4sSfzK",
-      "name": "[SH17C] Physically Based Shading",
-      "zh_subtitle": "完整的 PBR 教学 shader/课件",
-      "author": "knarkowicz",
-      "likes": 618,
-      "sequence": 36,
-      "priority": "P1",
-      "score": 54,
-      "categories": [
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 36).",
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4sSfzK",
-      "document_path": "curation/deep-generated/shaders/4sSfzK-_SH17C_Physically_Based_Shading.md",
-      "local_folder": "assets/love-top-1000/000618-4sSfzK-_SH17C_Physically_Based_Shading",
-      "render_sample": "artifacts/render-samples/4sSfzK-_SH17C_Physically_Based_Shading.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "cubemap": 2,
-        "keyboard": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4dSfRc",
-      "name": "[SH17C] Raymarching tutorial",
-      "zh_subtitle": "完全用 Shadertoy 实现的 raymarching 交互教程",
-      "author": "reinder",
-      "likes": 403,
-      "sequence": 91,
-      "priority": "P1",
-      "score": 54,
-      "categories": [
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 91).",
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dSfRc",
-      "document_path": "curation/deep-generated/shaders/4dSfRc-_SH17C_Raymarching_tutorial.md",
-      "local_folder": "assets/love-top-1000/000403-4dSfRc-_SH17C_Raymarching_tutorial",
-      "render_sample": "artifacts/render-samples/4dSfRc-_SH17C_Raymarching_tutorial.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 11,
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Md3yRB",
-      "name": "Wythoff explorer",
-      "zh_subtitle": "Wythoff 构造交互探索器",
-      "author": "mattz",
-      "likes": 345,
-      "sequence": 125,
-      "priority": "P1",
-      "score": 54,
-      "categories": [
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 125).",
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Md3yRB",
-      "document_path": "curation/deep-generated/shaders/Md3yRB-Wythoff_explorer.md",
-      "local_folder": "assets/love-top-1000/000345-Md3yRB-Wythoff_explorer",
-      "render_sample": "artifacts/render-samples/Md3yRB-Wythoff_explorer.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Ms3XWN",
-      "name": "Pacman Game",
-      "zh_subtitle": "在 Shadertoy 多 pass 中实现的完整 Pacma...",
-      "author": "iq",
-      "likes": 327,
-      "sequence": 137,
-      "priority": "P1",
-      "score": 54,
-      "categories": [
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 137).",
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Ms3XWN",
-      "document_path": "curation/deep-generated/shaders/Ms3XWN-Pacman_Game.md",
-      "local_folder": "assets/love-top-1000/000327-Ms3XWN-Pacman_Game",
-      "render_sample": "artifacts/render-samples/Ms3XWN-Pacman_Game.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "4dsXWn",
@@ -10879,6 +10619,58 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "lttBzN",
+      "name": "a study of glass",
+      "zh_subtitle": "多阶段玻璃折射研究 shader",
+      "author": "mrange",
+      "likes": 170,
+      "sequence": 492,
+      "priority": "P2",
+      "score": 32,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lttBzN",
+      "document_path": "curation/deep-generated/shaders/lttBzN-a_study_of_glass.md",
+      "local_folder": "assets/love-top-1000/000170-lttBzN-a_study_of_glass",
+      "render_sample": "artifacts/render-samples/lttBzN-a_study_of_glass.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "lighting-materials",
+        "path-tracing",
+        "audio-sound",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/levipatel/as-she-passes"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "cl23Wt",
       "name": "Curling Smoke",
       "zh_subtitle": "curl noise 反馈烟雾 shader",
@@ -11232,6 +11024,63 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "4sSfzK",
+      "name": "[SH17C] Physically Based Shading",
+      "zh_subtitle": "完整的 PBR 教学 shader/课件",
+      "author": "knarkowicz",
+      "likes": 618,
+      "sequence": 36,
+      "priority": "P2",
+      "score": 30,
+      "categories": [
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 36).",
+        "Preview capability is visual-only.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4sSfzK",
+      "document_path": "curation/deep-generated/shaders/4sSfzK-_SH17C_Physically_Based_Shading.md",
+      "local_folder": "assets/love-top-1000/000618-4sSfzK-_SH17C_Physically_Based_Shading",
+      "render_sample": "artifacts/render-samples/4sSfzK-_SH17C_Physically_Based_Shading.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "cubemap": 2,
+        "keyboard": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "Msl3Rr",
       "name": "Cubescape",
       "zh_subtitle": "音乐响应的圆角方块地景 shader",
@@ -11274,6 +11123,60 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "4dSfRc",
+      "name": "[SH17C] Raymarching tutorial",
+      "zh_subtitle": "完全用 Shadertoy 实现的 raymarching 交互教程",
+      "author": "reinder",
+      "likes": 403,
+      "sequence": 91,
+      "priority": "P2",
+      "score": 30,
+      "categories": [
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 91).",
+        "Preview capability is visual-only.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4dSfRc",
+      "document_path": "curation/deep-generated/shaders/4dSfRc-_SH17C_Raymarching_tutorial.md",
+      "local_folder": "assets/love-top-1000/000403-4dSfRc-_SH17C_Raymarching_tutorial",
+      "render_sample": "artifacts/render-samples/4dSfRc-_SH17C_Raymarching_tutorial.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 11,
+        "keyboard": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "Xls3D2",
@@ -11321,6 +11224,118 @@
       },
       "input_types": {
         "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "Md3yRB",
+      "name": "Wythoff explorer",
+      "zh_subtitle": "Wythoff 构造交互探索器",
+      "author": "mattz",
+      "likes": 345,
+      "sequence": 125,
+      "priority": "P2",
+      "score": 30,
+      "categories": [
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 125).",
+        "Preview capability is visual-only.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Md3yRB",
+      "document_path": "curation/deep-generated/shaders/Md3yRB-Wythoff_explorer.md",
+      "local_folder": "assets/love-top-1000/000345-Md3yRB-Wythoff_explorer",
+      "render_sample": "artifacts/render-samples/Md3yRB-Wythoff_explorer.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "fractal-folding",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 4,
+        "keyboard": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "Ms3XWN",
+      "name": "Pacman Game",
+      "zh_subtitle": "在 Shadertoy 多 pass 中实现的完整 Pacma...",
+      "author": "iq",
+      "likes": 327,
+      "sequence": 137,
+      "priority": "P2",
+      "score": 30,
+      "categories": [
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 137).",
+        "Preview capability is visual-only.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Ms3XWN",
+      "document_path": "curation/deep-generated/shaders/Ms3XWN-Pacman_Game.md",
+      "local_folder": "assets/love-top-1000/000327-Ms3XWN-Pacman_Game",
+      "render_sample": "artifacts/render-samples/Ms3XWN-Pacman_Game.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 4,
+        "keyboard": 1
       },
       "missing_media_inputs": [],
       "rights_flags": [

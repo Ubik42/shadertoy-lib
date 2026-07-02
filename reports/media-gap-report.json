@@ -1012,7 +1012,8 @@
         "fractal-folding",
         "lighting-materials",
         "path-tracing",
-        "audio-sound"
+        "audio-sound",
+        "texture-media"
       ],
       "missing_inputs": [
         {

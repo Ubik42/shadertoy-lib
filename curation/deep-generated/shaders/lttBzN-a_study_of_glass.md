@@ -36,3 +36,13 @@ deep_status: reviewed_visual_and_code
 - 当前本地截图接近白色，单帧不易观察所有玻璃阶段。
 - 折射边界处作者也标注仍有 artifact，`mint/minstep` 需要谨慎调。
 - 代码是学习型 glass study，物理正确性和视觉稳定性仍有折中。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 complex-technique、musicstream missing-media 和 preview-capability-gap；需要区分玻璃渲染主体与音乐通道缺口。
+- Pass / 状态结构：单 Image pass，声明 SoundCloud musicstream 输入 `https://soundcloud.com/levipatel/as-she-passes`。图像渲染主体不依赖模型、贴图、视频、volume 或反馈 buffer。
+- 核心算法：`PERIODTIME=25`，`PERIOD` 在 9 个玻璃实验阶段之间切换；`distanceField()` 调用多个 impulse，距离函数同时输出 `col/ref/trans/absorb`。`render()` 最多 `MAX_BOUNCES=8`，用 `inside` 与 `dmod=-1` 处理透明物体内部 marching，并在出入介质时做 Fresnel、reflect/refract 和 Beer-Lambert `exp(-absorb*t)` 吸收。
+- 资源判断：缺失的是 musicstream 音频，不是 shader 源码或视觉资源。视觉主体是纯程序 glass/raymarching，可继续纳入知识库分析；前端应把它标成“视觉可分析，音频缺失”。
+- 当前预览问题：单帧可能处于 white fade 或透明度很高的阶段，缩略图容易误判成空白；应允许跳到多个时间点抓图，覆盖不同 impulse。
+- 知识库用途：适合作为“透明介质 inside marching”“SDF 返回材质参数”“Beer 吸收玻璃厚度”“多阶段材质实验合集”的案例。
