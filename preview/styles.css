@@ -31,7 +31,7 @@ input {
   min-height: 0;
   height: 100vh;
   display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto minmax(0, 1fr);
   gap: 12px;
   padding: 16px;
   border-right: 1px solid #2b2d31;
@@ -70,6 +70,27 @@ input {
 #search:focus {
   border-color: #5fb8a6;
   box-shadow: 0 0 0 2px rgba(95, 184, 166, 0.18);
+}
+
+.experiment-link {
+  min-height: 36px;
+  padding: 8px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #5b4a24;
+  border-radius: 6px;
+  background: #211b10;
+  color: #f0c05f;
+  font-size: 13px;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.experiment-link:hover,
+.experiment-link:focus-visible {
+  border-color: #d7a84c;
+  outline: none;
 }
 
 .shader-list {
