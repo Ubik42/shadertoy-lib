@@ -220,7 +220,7 @@ RenderDoc in-application API 支持程序主动调用 `StartFrameCapture` 和 `E
 
 - 浏览器 WebGL 捕获不应作为第一阶段核心路线。Chrome 的 GPU 进程、sandbox、ANGLE/D3D 后端和子进程注入都会带来不稳定性。
 - 更稳的路线是做一个 capture-friendly harness：OpenGL/GLFW、ANGLE 或 Electron，并在宿主内主动控制捕获时机。
-- RenderDoc 不能解决声音播放问题。`sound` pass 播放和 `music` / `musicstream` 的 WebAudio/FFT 输入仍然需要我们自己的运行时。
+- RenderDoc 不能解决声音播放、音频频谱输入或浏览器权限问题；这些已经由本地预览运行时负责，RenderDoc 只适合作为 GPU 帧证据层。
 - `.rdc` 文件可能很大，不适合直接进入 AI 上下文或 Git 常规变更。
 - 捕获可移植性依赖显卡、驱动和 API，数据库里要记录 capture 环境。
 - RenderDoc 官方讨论场景强调调试自己创建的程序；我们的本地预览宿主属于可控程序，适合使用。

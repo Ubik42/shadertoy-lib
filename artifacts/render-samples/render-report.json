@@ -1,174 +1,48 @@
 {
-  "generatedAt": "2026-07-02T04:10:13.328Z",
+  "generatedAt": "2026-07-02T09:41:03.745Z",
   "dataDir": "D:\\cs\\ubik_playground\\shadertoy-lib\\assets\\love-top-1000",
   "samples": [
     {
-      "id": "7cjGRR",
-      "folder": "000153-7cjGRR-Blue_Red_Shiny_2",
-      "name": "Blue Red Shiny 2",
+      "id": "XslGRr",
+      "folder": "001613-XslGRr-Clouds",
+      "name": "Clouds",
       "reason": "requested",
-      "file": "7cjGRR-Blue_Red_Shiny_2.png",
+      "file": "XslGRr-Clouds.png",
       "canvas": {
         "canvas": true,
-        "width": 904,
-        "height": 509
+        "width": 804,
+        "height": 452
       },
-      "screenshotBytes": 566667,
-      "url": "http://127.0.0.1:5188/preview/?id=7cjGRR"
+      "screenshotBytes": 261154,
+      "url": "http://127.0.0.1:5179/preview/?id=XslGRr"
     },
     {
-      "id": "NddSzl",
-      "folder": "000153-NddSzl-Synthwave_song_sound_",
-      "name": "Synthwave song (sound)",
+      "id": "XtVGD1",
+      "folder": "000572-XtVGD1-notebook_drawings",
+      "name": "notebook drawings",
       "reason": "requested",
-      "file": "NddSzl-Synthwave_song_sound_.png",
+      "file": "XtVGD1-notebook_drawings.png",
       "canvas": {
         "canvas": true,
-        "width": 904,
-        "height": 509
+        "width": 804,
+        "height": 452
       },
-      "screenshotBytes": 248342,
-      "url": "http://127.0.0.1:5188/preview/?id=NddSzl"
+      "screenshotBytes": 661523,
+      "url": "http://127.0.0.1:5179/preview/?id=XtVGD1"
     },
     {
-      "id": "MfVfz3",
-      "folder": "000153-MfVfz3-_-_Tunnel_Cable",
-      "name": "大龙猫 - Tunnel Cable",
+      "id": "MslGWN",
+      "folder": "000603-MslGWN-Simplicity_Galaxy",
+      "name": "Simplicity Galaxy",
       "reason": "requested",
-      "file": "MfVfz3-_-_Tunnel_Cable.png",
+      "file": "MslGWN-Simplicity_Galaxy.png",
       "canvas": {
         "canvas": true,
-        "width": 904,
-        "height": 509
+        "width": 804,
+        "height": 452
       },
-      "screenshotBytes": 316592,
-      "url": "http://127.0.0.1:5188/preview/?id=MfVfz3"
-    },
-    {
-      "id": "M3sXDS",
-      "folder": "000153-M3sXDS-Fidget_Cube",
-      "name": "Fidget Cube",
-      "reason": "requested",
-      "file": "M3sXDS-Fidget_Cube.png",
-      "canvas": {
-        "canvas": true,
-        "width": 904,
-        "height": 509
-      },
-      "screenshotBytes": 45203,
-      "url": "http://127.0.0.1:5188/preview/?id=M3sXDS"
-    },
-    {
-      "id": "mlGfzV",
-      "folder": "000152-mlGfzV-Poincare_Disc_Animation",
-      "name": "Poincare Disc Animation",
-      "reason": "requested",
-      "file": "mlGfzV-Poincare_Disc_Animation.png",
-      "canvas": {
-        "canvas": true,
-        "width": 904,
-        "height": 509
-      },
-      "screenshotBytes": 662315,
-      "url": "http://127.0.0.1:5188/preview/?id=mlGfzV"
-    },
-    {
-      "id": "Mtc3RX",
-      "folder": "000152-Mtc3RX-Icosahedron_twist",
-      "name": "Icosahedron twist",
-      "reason": "requested",
-      "file": "Mtc3RX-Icosahedron_twist.png",
-      "canvas": {
-        "canvas": true,
-        "width": 904,
-        "height": 509
-      },
-      "screenshotBytes": 116121,
-      "url": "http://127.0.0.1:5188/preview/?id=Mtc3RX"
-    },
-    {
-      "id": "XtyGWD",
-      "folder": "000152-XtyGWD-Multiple_Transparency",
-      "name": "Multiple Transparency",
-      "reason": "requested",
-      "file": "XtyGWD-Multiple_Transparency.png",
-      "canvas": {
-        "canvas": true,
-        "width": 904,
-        "height": 509
-      },
-      "screenshotBytes": 600546,
-      "url": "http://127.0.0.1:5188/preview/?id=XtyGWD"
-    },
-    {
-      "id": "XsfBRH",
-      "folder": "000152-XsfBRH-sphere_intersect_pub",
-      "name": "sphere intersect pub",
-      "reason": "requested",
-      "file": "XsfBRH-sphere_intersect_pub.png",
-      "canvas": {
-        "canvas": true,
-        "width": 904,
-        "height": 509
-      },
-      "screenshotBytes": 255658,
-      "url": "http://127.0.0.1:5188/preview/?id=XsfBRH"
-    },
-    {
-      "id": "4d3GW7",
-      "folder": "000152-4d3GW7-2015_12_12",
-      "name": "2015/12/12",
-      "reason": "requested",
-      "file": "4d3GW7-2015_12_12.png",
-      "canvas": {
-        "canvas": true,
-        "width": 904,
-        "height": 509
-      },
-      "screenshotBytes": 512585,
-      "url": "http://127.0.0.1:5188/preview/?id=4d3GW7"
-    },
-    {
-      "id": "4s33zf",
-      "folder": "000152-4s33zf-Over_the_Moon",
-      "name": "Over the Moon",
-      "reason": "requested",
-      "file": "4s33zf-Over_the_Moon.png",
-      "canvas": {
-        "canvas": true,
-        "width": 904,
-        "height": 509
-      },
-      "screenshotBytes": 152714,
-      "url": "http://127.0.0.1:5188/preview/?id=4s33zf"
-    },
-    {
-      "id": "XsX3zl",
-      "folder": "000152-XsX3zl-70s_Melt",
-      "name": "70s Melt",
-      "reason": "requested",
-      "file": "XsX3zl-70s_Melt.png",
-      "canvas": {
-        "canvas": true,
-        "width": 904,
-        "height": 509
-      },
-      "screenshotBytes": 318210,
-      "url": "http://127.0.0.1:5188/preview/?id=XsX3zl"
-    },
-    {
-      "id": "XdBSWd",
-      "folder": "000152-XdBSWd-Postcard",
-      "name": "Postcard",
-      "reason": "requested",
-      "file": "XdBSWd-Postcard.png",
-      "canvas": {
-        "canvas": true,
-        "width": 904,
-        "height": 509
-      },
-      "screenshotBytes": 284429,
-      "url": "http://127.0.0.1:5188/preview/?id=XdBSWd"
+      "screenshotBytes": 297443,
+      "url": "http://127.0.0.1:5179/preview/?id=MslGWN"
     }
   ]
 }

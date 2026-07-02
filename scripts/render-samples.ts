@@ -77,7 +77,7 @@ async function loadMetas(entries: CatalogEntry[]): Promise<Array<{ entry: Catalo
 }
 
 function onlyPreviewable(items: Awaited<ReturnType<typeof loadMetas>>): Awaited<ReturnType<typeof loadMetas>> {
-  const unsupported = new Set(['video', 'music', 'musicstream', 'mic', 'webcam', 'sound', 'volume']);
+  const unsupported = new Set(['mic', 'webcam']);
   return items.filter(({ meta }) => {
     const passTypes = new Set((meta.passes ?? []).map((pass) => pass.type));
     const inputTypes = new Set((meta.passes ?? []).flatMap((pass) => pass.inputs ?? []).map((input) => input.type));
@@ -140,15 +140,21 @@ function startVite(): ChildProcess {
   });
 }
 
+async function isPreviewServer(url: string): Promise<boolean> {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return false;
+    const html = await res.text();
+    return html.includes('Shader 知识库预览') && html.includes('id="stage"');
+  } catch {
+    return false;
+  }
+}
+
 async function waitForServer(url: string, timeoutMs = 30_000): Promise<void> {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
-    try {
-      const res = await fetch(url);
-      if (res.ok) return;
-    } catch {
-      /* server not up yet */
-    }
+    if (await isPreviewServer(url)) return;
     await sleep(500);
   }
   throw new Error(`Timed out waiting for preview server at ${url}`);
@@ -169,14 +175,19 @@ async function main(): Promise<void> {
   if (samples.length === 0) throw new Error('No previewable samples found');
 
   await mkdir(outputDir, { recursive: true });
-  const server = startVite();
-  server.stdout?.on('data', (chunk) => process.stdout.write(`[vite] ${chunk}`));
-  server.stderr?.on('data', (chunk) => process.stderr.write(`[vite] ${chunk}`));
-
   const report = [];
+  const baseUrl = `http://127.0.0.1:${port}/preview/`;
+  let server: ChildProcess | null = null;
+
   try {
-    const baseUrl = `http://127.0.0.1:${port}/preview/`;
-    await waitForServer(baseUrl);
+    if (await isPreviewServer(baseUrl)) {
+      console.log(`[render] using existing preview server at ${baseUrl}`);
+    } else {
+      server = startVite();
+      server.stdout?.on('data', (chunk) => process.stdout.write(`[vite] ${chunk}`));
+      server.stderr?.on('data', (chunk) => process.stderr.write(`[vite] ${chunk}`));
+      await waitForServer(baseUrl);
+    }
 
     const browser = await chromium.launch({
       executablePath: chromePath,
@@ -187,7 +198,8 @@ async function main(): Promise<void> {
 
     for (const sample of samples) {
       const url = `${baseUrl}?id=${encodeURIComponent(sample.id)}`;
-      await page.goto(url, { waitUntil: 'networkidle' });
+      await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 20_000 });
+      await page.waitForLoadState('networkidle', { timeout: 5_000 }).catch(() => undefined);
       await page.waitForSelector('canvas', { timeout: 20_000 });
       await page.waitForFunction(
         (id) => (window as typeof window & {
@@ -207,16 +219,18 @@ async function main(): Promise<void> {
 
     await browser.close();
   } finally {
-    server.kill('SIGTERM');
-    await sleep(500);
-    if (!server.killed) server.kill('SIGKILL');
+    if (server) {
+      server.kill('SIGTERM');
+      await sleep(500);
+      if (!server.killed) server.kill('SIGKILL');
+    }
   }
 
   await writeFile(join(outputDir, 'render-report.json'), JSON.stringify({
     generatedAt: new Date().toISOString(),
     dataDir,
     samples: report,
-  }, null, 2), 'utf8');
+  }, null, 2) + '\n', 'utf8');
   console.log(`[render] wrote ${join(outputDir, 'render-report.json')}`);
 }
 

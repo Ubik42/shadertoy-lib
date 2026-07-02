@@ -28,7 +28,7 @@ Limitations for mimicking Shadertoy:
 
 - Buffer passes are not handled as Shadertoy render passes.
 - `common` code must be manually prepended.
-- Cubemap and keyboard have preview coverage; sound passes now have a local WebAudio path. Music/FFT, webcam/video, and volume inputs still need custom runtime work.
+- Cubemap, keyboard, sound pass playback, music FFT/waveform, mic, video/webcam, and volume atlas inputs have local preview runtime coverage.
 - It is not a full Shadertoy page renderer.
 
 ## shadertoy-package
@@ -54,7 +54,7 @@ This is a much closer fit for our local dataset because it reads `shader.renderp
 Limitations for mimicking Shadertoy:
 
 - External media still needs a local/CDN mapping if Shadertoy URLs cannot be fetched directly.
-- Sound, video, music stream, webcam, mic, and some specialized inputs still require extra UI/runtime support.
+- Music streams without direct audio files use fallback FFT data; mic/webcam depend on browser permission; complex volume shaders still need per-shader validation.
 - A full Shadertoy-like page still needs our own shell: shader list, player chrome, pass tabs, code viewer, metadata, comments, and error display.
 
 ## Recommendation

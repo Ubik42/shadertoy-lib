@@ -1,5 +1,5 @@
 import { ShadertoyRenderer } from '@reindernijhoff/shadertoy';
-import type { ShadertoyShader } from '@reindernijhoff/shadertoy';
+import type { RuntimeMediaStatus, ShadertoyShader } from '@reindernijhoff/shadertoy';
 import { ShaderSoundPlayer } from './sound-player';
 
 interface CatalogFile {
@@ -101,9 +101,11 @@ interface PreviewCapabilityFile {
 }
 
 type MediaMap = Record<string, string | string[]>;
+type RuntimeMediaInputType = 'music' | 'musicstream' | 'mic' | 'video' | 'webcam' | 'volume';
 type PreviewShader = ShadertoyShader & {
   renderpass?: Array<{
     code?: string;
+    inputs?: Array<{ channel?: number; filepath?: string; type?: string }>;
     name?: string;
     type?: string;
   }>;
@@ -131,6 +133,10 @@ const audioControls = document.getElementById('audio-controls') as HTMLElement;
 const audioPlay = document.getElementById('audio-play') as HTMLButtonElement;
 const audioStop = document.getElementById('audio-stop') as HTMLButtonElement;
 const audioStatus = document.getElementById('audio-status') as HTMLElement;
+const mediaControls = document.getElementById('media-controls') as HTMLElement;
+const mediaEnable = document.getElementById('media-enable') as HTMLButtonElement;
+const mediaStop = document.getElementById('media-stop') as HTMLButtonElement;
+const mediaStatus = document.getElementById('media-status') as HTMLElement;
 const link = document.getElementById('shader-link') as HTMLAnchorElement;
 const description = document.getElementById('description') as HTMLElement;
 const status = document.getElementById('status') as HTMLElement;
@@ -207,6 +213,8 @@ const fallbackCapability: PreviewCapabilityRecord = {
   notes: ['没有找到本地预览能力记录。'],
 };
 
+const runtimeMediaTypes = new Set<string>(['music', 'musicstream', 'mic', 'video', 'webcam', 'volume']);
+
 function capabilityFor(entry: CatalogEntry): PreviewCapabilityRecord {
   const fromMatrix = capabilityById.get(entry.id);
   if (fromMatrix) return fromMatrix;
@@ -238,7 +246,7 @@ function badgeClass(status: PreviewCapabilityStatus | 'unknown'): string {
 
 function countsText(counts: Record<PreviewCapabilityStatus, number> | undefined): string {
   if (!counts) return '';
-  return `完整 ${counts.complete} | 视觉 ${counts['visual-only']} | 媒体缺失 ${counts['missing-media']} | 音频 ${counts['unsupported-audio']} | 视频 ${counts['unsupported-video']} | Volume ${counts['unsupported-volume']}`;
+  return `完整 ${counts.complete} | 视觉 ${counts['visual-only']} | 媒体缺失 ${counts['missing-media']} | 音频受限 ${counts['unsupported-audio']} | 视频受限 ${counts['unsupported-video']} | Volume 受限 ${counts['unsupported-volume']}`;
 }
 
 function selectDetailTab(tab: DetailTab): void {
@@ -537,6 +545,45 @@ function updateAudioControls(shader: PreviewShader | null): void {
   audioStatus.textContent = hasSound ? 'Sound pass 可生成' : '';
 }
 
+function runtimeMediaInputs(shader: PreviewShader | null): Array<{ channel: number; type: RuntimeMediaInputType; filepath?: string }> {
+  if (!shader) return [];
+  return (shader.renderpass ?? [])
+    .flatMap((pass) => pass.inputs ?? [])
+    .filter((input) =>
+      typeof input.channel === 'number' &&
+      typeof input.type === 'string' &&
+      runtimeMediaTypes.has(input.type),
+    )
+    .map((input) => ({
+      channel: input.channel,
+      type: input.type as RuntimeMediaInputType,
+      filepath: input.filepath,
+    }));
+}
+
+function updateMediaControls(shader: PreviewShader | null, states: RuntimeMediaStatus[] = []): void {
+  const inputs = runtimeMediaInputs(shader);
+  mediaControls.hidden = inputs.length === 0;
+  mediaEnable.disabled = inputs.length === 0;
+  mediaStop.disabled = !states.some((state) => state.state === 'active');
+
+  if (inputs.length === 0) {
+    mediaStatus.textContent = '';
+    return;
+  }
+
+  if (states.length > 0) {
+    mediaStatus.textContent = states
+      .map((state) => `ch${state.channel} ${state.type} ${state.state}`)
+      .join(' · ');
+    return;
+  }
+
+  mediaStatus.textContent = inputs
+    .map((input) => `ch${input.channel} ${input.type}`)
+    .join(' · ');
+}
+
 async function playCurrentSound(): Promise<void> {
   if (!currentShader) return;
   audioPlay.disabled = true;
@@ -553,6 +600,21 @@ async function playCurrentSound(): Promise<void> {
   }
   audioStop.disabled = !isPlaying;
   audioPlay.disabled = false;
+}
+
+async function enableCurrentMedia(): Promise<void> {
+  if (!currentRenderer || !currentShader) return;
+  mediaEnable.disabled = true;
+  mediaStatus.textContent = '正在启用媒体输入...';
+  try {
+    const states = await currentRenderer.resumeMedia();
+    updateMediaControls(currentShader, states);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    mediaStatus.textContent = `媒体启用失败: ${message}`;
+  } finally {
+    mediaEnable.disabled = false;
+  }
 }
 
 async function renderMarkdownDocument(record: KnowledgeRecord | undefined): Promise<void> {
@@ -816,6 +878,7 @@ async function loadShader(entry: CatalogEntry, updateUrl = false): Promise<void>
   soundPlayer.stop();
   currentShader = null;
   updateAudioControls(null);
+  updateMediaControls(null);
   renderShaderList();
   renderAnalysis(entry);
   renderDescription(entry);
@@ -852,11 +915,15 @@ async function loadShader(entry: CatalogEntry, updateUrl = false): Promise<void>
 
     currentShader = shader as PreviewShader;
     updateAudioControls(currentShader);
+    updateMediaControls(currentShader);
     renderSourceFiles(entry, shader as PreviewShader);
     currentRenderer = new ShadertoyRenderer(container, patchShaderForPreview(shader), {
       loop: true,
       pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
       mediaMapping: mapMedia,
+      onMediaStatus: (states) => {
+        updateMediaControls(currentShader, states);
+      },
     });
 
     const passSummary = (meta.passes ?? [])
@@ -931,6 +998,13 @@ async function main(): Promise<void> {
     soundPlayer.stop();
     audioStop.disabled = true;
     audioPlay.disabled = !currentShader || !soundPlayer.hasSoundPass(currentShader);
+  });
+  mediaEnable.addEventListener('click', () => {
+    void enableCurrentMedia();
+  });
+  mediaStop.addEventListener('click', () => {
+    currentRenderer?.stopMedia();
+    updateMediaControls(currentShader, currentRenderer?.getMediaInputStates() ?? []);
   });
 
   for (const button of tabButtons) {

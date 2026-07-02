@@ -166,7 +166,10 @@ http://127.0.0.1:5177/preview/
 - 查看深读 Markdown 原文。
 - 查看原始 metadata。
 - 对包含 `sound` pass 的 shader 生成 30 秒本地音频并播放。
-- 按本地预览能力筛选，并显示完整可预览、视觉可预览、音频/视频/Volume 未支持等状态。
+- 对 `music` / `musicstream` 生成 WebAudio FFT/waveform 纹理；外部流缺失时使用 synthetic fallback。
+- 支持 `mic` / `webcam` 授权后的实时输入纹理。
+- 支持 `video` 媒体纹理和 Shadertoy BIN `volume` 资源 atlas 采样。
+- 按本地预览能力筛选，并显示完整可预览、视觉可预览、媒体缺失和运行时受限等状态。
 
 ## 维护命令
 

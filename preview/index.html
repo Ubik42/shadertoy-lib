@@ -22,9 +22,9 @@
             <option value="complete">完整可预览</option>
             <option value="visual-only">视觉可预览</option>
             <option value="missing-media">媒体缺失</option>
-            <option value="unsupported-audio">音频未支持</option>
-            <option value="unsupported-video">视频未支持</option>
-            <option value="unsupported-volume">Volume 未支持</option>
+            <option value="unsupported-audio">音频受限</option>
+            <option value="unsupported-video">视频受限</option>
+            <option value="unsupported-volume">Volume 受限</option>
           </select>
         </label>
         <div id="shader-list" class="shader-list" role="listbox" aria-label="Shader 列表"></div>
@@ -41,6 +41,11 @@
               <button id="audio-play" class="audio-button" type="button">播放声音</button>
               <button id="audio-stop" class="audio-button secondary" type="button" disabled>停止</button>
               <span id="audio-status" class="audio-status">Sound pass 可生成</span>
+            </div>
+            <div id="media-controls" class="audio-controls" hidden>
+              <button id="media-enable" class="audio-button" type="button">启用媒体输入</button>
+              <button id="media-stop" class="audio-button secondary" type="button" disabled>停止媒体</button>
+              <span id="media-status" class="audio-status">媒体输入待启用</span>
             </div>
           </div>
           <a id="shader-link" target="_blank" rel="noreferrer">打开 Shadertoy</a>

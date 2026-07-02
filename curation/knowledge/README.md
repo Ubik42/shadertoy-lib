@@ -26,7 +26,7 @@ npm run knowledge:build
 - Active topics: 18
 - With render samples: 612
 - With local source folders: 612
-- Complete preview records: 482
+- Complete preview records: 514
 
 ## AI Entry Points
 

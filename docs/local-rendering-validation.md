@@ -38,17 +38,16 @@ artifacts/render-samples/render-report.json
 - `cubemap`
 - `keyboard`
 - `sound` pass 的本地音频生成与播放
+- `music` / `musicstream` 的 FFT/waveform 输入纹理
+- `video` / `webcam` 动态纹理
+- `mic` 实时音频输入纹理
+- Shadertoy BIN `volume` atlas 采样
 
-当前预览器有限或不完整支持：
+当前仍需注意：
 
-- `volume`
-- `video`
-- `music`
-- `musicstream`
-- `mic`
-- `webcam`
-
-这些类型的数据仍然应该入库，但本地预览需要单独补运行时能力。比如 `volume` 需要 3D texture 支持，`musicstream` 需要外部音频流处理，`mic` 需要实时采集授权。
+- `musicstream` 如果没有镜像到可直接解码的音频文件，会使用 synthetic FFT fallback。
+- `mic` 和 `webcam` 需要浏览器授权。
+- `volume` 当前用 2D atlas 模拟 3D 采样，常见写法可预览，特殊宏或采样封装仍要按样本验证。
 
 ## 数据库用途
 

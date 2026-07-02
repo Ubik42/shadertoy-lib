@@ -406,9 +406,9 @@ function capabilityLabel(status: PreviewCapabilityStatus): string {
     complete: '完整可预览',
     'visual-only': '视觉可预览',
     'missing-media': '媒体缺失',
-    'unsupported-audio': '音频未支持',
-    'unsupported-video': '视频未支持',
-    'unsupported-volume': 'Volume 未支持',
+    'unsupported-audio': '音频受限',
+    'unsupported-video': '视频受限',
+    'unsupported-volume': 'Volume 受限',
   };
   return labels[status];
 }
@@ -461,20 +461,16 @@ function derivePreviewCapability(input: {
     notes.push('包含 sound pass，查看器可生成并播放 shader 合成声音。');
   }
   if ((input.inputTypes.music ?? 0) > 0 || (input.inputTypes.musicstream ?? 0) > 0) {
-    unsupportedInputs.add('music');
-    notes.push('依赖 music/musicstream，当前没有 WebAudio/FFT 输入纹理管线。');
+    notes.push('依赖 music/musicstream，查看器可生成 WebAudio FFT/waveform 纹理；缺失外部流时使用 synthetic fallback。');
   }
   if ((input.inputTypes.mic ?? 0) > 0) {
-    unsupportedInputs.add('mic');
-    notes.push('依赖麦克风输入，当前没有实时音频采集管线。');
+    notes.push('依赖麦克风输入，查看器可在浏览器授权后生成实时 FFT/waveform 纹理。');
   }
   if ((input.inputTypes.video ?? 0) > 0 || (input.inputTypes.webcam ?? 0) > 0) {
-    unsupportedInputs.add('video');
-    notes.push('依赖 video/webcam，当前没有完整视频帧输入运行时。');
+    notes.push('依赖 video/webcam，查看器可把本地视频或授权摄像头作为动态 texture。');
   }
   if ((input.inputTypes.volume ?? 0) > 0) {
-    unsupportedInputs.add('volume');
-    notes.push('依赖 volume 资源，当前本地查看器只能有限记录，不能保证完整预览。');
+    notes.push('依赖 volume 资源，查看器可加载 Shadertoy BIN volume 并展开为 atlas texture。');
   }
   if ((input.inputTypes.keyboard ?? 0) > 0) {
     notes.push('依赖 keyboard 输入，默认预览只能显示非交互或初始状态。');
@@ -510,7 +506,7 @@ function derivePreviewCapability(input: {
     pass_types: input.passTypes,
     input_types: input.inputTypes,
     supported_inputs: Object.keys(input.inputTypes)
-      .filter((type) => !['music', 'musicstream', 'mic', 'video', 'webcam', 'volume'].includes(type))
+      .filter((type) => !unsupportedInputs.has(type))
       .sort(),
     unsupported_inputs: [...unsupportedInputs].sort(),
     missing_media_inputs: missingMediaInputs,

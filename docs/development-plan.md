@@ -12,7 +12,8 @@
 - Web 查看器已支持本地渲染、中文分析、GLSL 源码、深读原文和原始信息查看。
 - Web 查看器已支持预览能力 badge、能力筛选和详情说明。
 - Web 查看器已支持 `sound` pass：离屏生成 30 秒 stereo 音频 buffer，并通过 WebAudio 播放。
-- 当前还没有 `music` / `musicstream` FFT 输入、麦克风、视频、webcam 或 volume 完整运行时。
+- Web 查看器已支持 `music` / `musicstream` FFT/waveform 纹理、`mic`、`video`、`webcam` 和 Shadertoy BIN `volume` atlas 采样。
+- 运行时仍需要对外部音乐流、浏览器授权输入和复杂 volume shader 做样本抽检。
 
 ## P0：当前明确未完成
 
@@ -21,19 +22,24 @@
 当前限制：
 
 - `sound` pass 已能入库、分析、生成音频并播放；浏览器可能要求用户点击授权后才会真正发声。
-- `music` / `musicstream` 可以被记录为输入类型，但查看器没有 WebAudio/FFT 管线。
-- `video`、`mic`、`webcam`、`volume` 仍属于有限或未完整支持输入。
+- `musicstream` 如果只有 SoundCloud 等页面 URL、没有可直接解码的音频文件，会使用 synthetic FFT fallback，不能还原原曲频谱。
+- `mic` 和 `webcam` 依赖浏览器权限授权。
+- `volume` 走 BIN -> 2D atlas + GLSL helper，常见 `texture(iChannel, vec3)` 能预览，特别复杂写法仍需按样本校正。
 
 已完成：
 
 - 给 preview 增加音频状态栏和播放/静音控制。
 - 为 `sound` pass 设计 WebAudio 输出管线。
+- 为 `music` / `musicstream` 提供 WebAudio analyser FFT/waveform texture。
+- 为 `mic` 提供授权后的实时 FFT/waveform texture。
+- 为 `video` / `webcam` 提供动态视频纹理。
+- 为 `volume` 提供 Shadertoy BIN atlas 加载和 `texture(iChannel, vec3)` 采样 helper。
+- 在 shader 详情里细化能力提示，区分 shader 合成声音、外部音乐 FFT、麦克风、视频、webcam 和 volume。
 
 待做：
 
-- 为 `music` / `musicstream` 提供本地音频资源映射和 FFT texture。
-- 在 shader 详情里继续细化能力提示：区分 shader 合成声音、外部音乐 FFT、麦克风、视频和 volume。
-- 补一组音频/音乐类 shader 的验证样本。
+- 补一组音频、音乐流、视频、webcam、mic 和 volume shader 的人工验证样本。
+- 继续补外部音乐流镜像资源，减少 synthetic fallback。
 
 ### 2. 剩余中文深读
 
@@ -85,7 +91,7 @@
 已完成：
 
 - 为 663 个 shader 生成 `preview_capability` 类别。
-- 输出 `complete`、`visual-only`、`missing-media`、`unsupported-audio`、`unsupported-video`、`unsupported-volume`。
+- 输出 `complete`、`visual-only`、`missing-media`、`unsupported-audio`、`unsupported-video`、`unsupported-volume`，UI 展示为完整、视觉、媒体缺失和音频/视频/Volume 受限。
 - 在列表、详情页和筛选器中显示 capability badge。
 - 在 `shader-index.json/jsonl` 中写入深读记录的预览能力字段。
 
@@ -155,5 +161,5 @@ RenderDoc 源码已拉取到 `D:\_reference\github\baldurk\renderdoc`，适合�
 2. 拆分 `build-knowledge-index.ts`，避免知识库逻辑继续膨胀。
 3. 做 `knowledge:serve`，把当前知识库变成稳定的本地 AI 调用入口。
 4. 按 capability 类别扩展 `render:samples` 抽样验证。
-5. 继续做音乐/媒体运行时：`music` / `musicstream` FFT、mic、video/webcam 和 volume。
+5. 按 capability 类别继续做音频、视频、webcam、mic 和 volume 人工抽检。
 6. RenderDoc 证据包保持为后续可选增强，先不进入当前主线。
