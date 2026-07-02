@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-043
-- 状态：516 / 663
+- 批次：top-liked representative batches 001-044
+- 状态：528 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -531,3 +531,15 @@
 | mpeg artifacts | `shaders/Md2GDw-mpeg_artifacts.md` |
 | Spectral Path Tracer Test | `shaders/4s3cRr-Spectral_Path_Tracer_Test.md` |
 | Desert Sand | `shaders/ld3BzM-Desert_Sand.md` |
+| Plasma Waves | `shaders/ltXczj-Plasma_Waves.md` |
+| Fractal Explorer Multi-res. | `shaders/MdV3Wz-Fractal_Explorer_Multi-res.md` |
+| Maze Lattice | `shaders/llGGzh-Maze_Lattice.md` |
+| A quine | `shaders/llcyD2-A_quine.md` |
+| Path to the colorful infinity | `shaders/WtjyzR-Path_to_the_colorful_infinity.md` |
+| Isometric City 2.5D | `shaders/MljXzz-Isometric_City_2.5D.md` |
+| TextCandy | `shaders/4sfGRH-TextCandy.md` |
+| The Popular Shader | `shaders/XdB3Dw-The_Popular_Shader.md` |
+| Spherical polyhedra | `shaders/4dBXWD-Spherical_polyhedra.md` |
+| Terminator | `shaders/MdSXzG-Terminator.md` |
+| Cartoon Galaxy | `shaders/4lGGRG-Cartoon_Galaxy.md` |
+| Gaussian Splatting 3 | `shaders/dtSfDD-Gaussian_Splatting_3.md` |

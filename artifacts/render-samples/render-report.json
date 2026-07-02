@@ -1,174 +1,174 @@
 {
-  "generatedAt": "2026-07-02T03:08:24.897Z",
+  "generatedAt": "2026-07-02T03:17:37.133Z",
   "dataDir": "D:\\cs\\ubik_playground\\shadertoy-crawler\\assets\\love-top-1000",
   "samples": [
     {
-      "id": "4lcGWr",
-      "folder": "000168-4lcGWr-_SH16B_Escape",
-      "name": "[SH16B]Escape",
+      "id": "ltXczj",
+      "folder": "000165-ltXczj-Plasma_Waves",
+      "name": "Plasma Waves",
       "reason": "requested",
-      "file": "4lcGWr-_SH16B_Escape.png",
+      "file": "ltXczj-Plasma_Waves.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 6643,
-      "url": "http://127.0.0.1:5183/preview/?id=4lcGWr"
+      "screenshotBytes": 227398,
+      "url": "http://127.0.0.1:5184/preview/?id=ltXczj"
     },
     {
-      "id": "4tc3WB",
-      "folder": "000167-4tc3WB-Shaderdough",
-      "name": "Shaderdough",
+      "id": "MdV3Wz",
+      "folder": "000165-MdV3Wz-Fractal_Explorer_Multi-res_",
+      "name": "Fractal Explorer Multi-res.",
       "reason": "requested",
-      "file": "4tc3WB-Shaderdough.png",
+      "file": "MdV3Wz-Fractal_Explorer_Multi-res..png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 162188,
-      "url": "http://127.0.0.1:5183/preview/?id=4tc3WB"
+      "screenshotBytes": 695532,
+      "url": "http://127.0.0.1:5184/preview/?id=MdV3Wz"
     },
     {
-      "id": "Ms2SDc",
-      "folder": "000167-Ms2SDc-Structures",
-      "name": "Structures",
+      "id": "llGGzh",
+      "folder": "000165-llGGzh-Maze_Lattice",
+      "name": "Maze Lattice",
       "reason": "requested",
-      "file": "Ms2SDc-Structures.png",
+      "file": "llGGzh-Maze_Lattice.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 528233,
-      "url": "http://127.0.0.1:5183/preview/?id=Ms2SDc"
+      "screenshotBytes": 820492,
+      "url": "http://127.0.0.1:5184/preview/?id=llGGzh"
     },
     {
-      "id": "Ms2fWW",
-      "folder": "000167-Ms2fWW-_SH17B_HellCarting",
-      "name": "[SH17B] HellCarting",
+      "id": "llcyD2",
+      "folder": "000165-llcyD2-A_quine",
+      "name": "A quine",
       "reason": "requested",
-      "file": "Ms2fWW-_SH17B_HellCarting.png",
+      "file": "llcyD2-A_quine.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 395480,
-      "url": "http://127.0.0.1:5183/preview/?id=Ms2fWW"
+      "screenshotBytes": 129438,
+      "url": "http://127.0.0.1:5184/preview/?id=llcyD2"
     },
     {
-      "id": "lsBSWm",
-      "folder": "000166-lsBSWm-Waterworld",
-      "name": "Waterworld",
+      "id": "WtjyzR",
+      "folder": "000165-WtjyzR-Path_to_the_colorful_infinity",
+      "name": "Path to the colorful infinity",
       "reason": "requested",
-      "file": "lsBSWm-Waterworld.png",
+      "file": "WtjyzR-Path_to_the_colorful_infinity.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 894852,
-      "url": "http://127.0.0.1:5183/preview/?id=lsBSWm"
+      "screenshotBytes": 375231,
+      "url": "http://127.0.0.1:5184/preview/?id=WtjyzR"
     },
     {
-      "id": "XdtSDH",
-      "folder": "000166-XdtSDH-Candy_Crush",
-      "name": "Candy Crush",
+      "id": "MljXzz",
+      "folder": "000164-MljXzz-Isometric_City_2.5D",
+      "name": "Isometric City 2.5D",
       "reason": "requested",
-      "file": "XdtSDH-Candy_Crush.png",
+      "file": "MljXzz-Isometric_City_2.5D.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 8712,
-      "url": "http://127.0.0.1:5183/preview/?id=XdtSDH"
+      "screenshotBytes": 147707,
+      "url": "http://127.0.0.1:5184/preview/?id=MljXzz"
     },
     {
-      "id": "ltXSDB",
-      "folder": "000166-ltXSDB-Bezier_-_Signed_Distance",
-      "name": "Bezier - Signed Distance",
+      "id": "4sfGRH",
+      "folder": "000164-4sfGRH-TextCandy",
+      "name": "TextCandy",
       "reason": "requested",
-      "file": "ltXSDB-Bezier_-_Signed_Distance.png",
+      "file": "4sfGRH-TextCandy.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 512852,
-      "url": "http://127.0.0.1:5183/preview/?id=ltXSDB"
+      "screenshotBytes": 52208,
+      "url": "http://127.0.0.1:5184/preview/?id=4sfGRH"
     },
     {
-      "id": "flGyDd",
-      "folder": "000166-flGyDd-Refraction_post_proc",
-      "name": "Refraction + post proc",
+      "id": "XdB3Dw",
+      "folder": "000164-XdB3Dw-The_Popular_Shader",
+      "name": "The Popular Shader",
       "reason": "requested",
-      "file": "flGyDd-Refraction_post_proc.png",
+      "file": "XdB3Dw-The_Popular_Shader.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 202906,
-      "url": "http://127.0.0.1:5183/preview/?id=flGyDd"
+      "screenshotBytes": 457509,
+      "url": "http://127.0.0.1:5184/preview/?id=XdB3Dw"
     },
     {
-      "id": "Mdf3zr",
-      "folder": "000165-Mdf3zr-edge_glow",
-      "name": "edge glow",
+      "id": "4dBXWD",
+      "folder": "000164-4dBXWD-Spherical_polyhedra",
+      "name": "Spherical polyhedra",
       "reason": "requested",
-      "file": "Mdf3zr-edge_glow.png",
+      "file": "4dBXWD-Spherical_polyhedra.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 5279,
-      "url": "http://127.0.0.1:5183/preview/?id=Mdf3zr"
+      "screenshotBytes": 192745,
+      "url": "http://127.0.0.1:5184/preview/?id=4dBXWD"
     },
     {
-      "id": "Md2GDw",
-      "folder": "000165-Md2GDw-mpeg_artifacts",
-      "name": "mpeg artifacts",
+      "id": "MdSXzG",
+      "folder": "000164-MdSXzG-Terminator",
+      "name": "Terminator",
       "reason": "requested",
-      "file": "Md2GDw-mpeg_artifacts.png",
+      "file": "MdSXzG-Terminator.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 5612,
-      "url": "http://127.0.0.1:5183/preview/?id=Md2GDw"
+      "screenshotBytes": 247312,
+      "url": "http://127.0.0.1:5184/preview/?id=MdSXzG"
     },
     {
-      "id": "4s3cRr",
-      "folder": "000165-4s3cRr-Spectral_Path_Tracer_Test",
-      "name": "Spectral Path Tracer Test",
+      "id": "4lGGRG",
+      "folder": "000164-4lGGRG-Cartoon_Galaxy",
+      "name": "Cartoon Galaxy",
       "reason": "requested",
-      "file": "4s3cRr-Spectral_Path_Tracer_Test.png",
+      "file": "4lGGRG-Cartoon_Galaxy.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 1149001,
-      "url": "http://127.0.0.1:5183/preview/?id=4s3cRr"
+      "screenshotBytes": 237324,
+      "url": "http://127.0.0.1:5184/preview/?id=4lGGRG"
     },
     {
-      "id": "ld3BzM",
-      "folder": "000165-ld3BzM-Desert_Sand",
-      "name": "Desert Sand",
+      "id": "dtSfDD",
+      "folder": "000164-dtSfDD-Gaussian_Splatting_3",
+      "name": "Gaussian Splatting 3",
       "reason": "requested",
-      "file": "ld3BzM-Desert_Sand.png",
+      "file": "dtSfDD-Gaussian_Splatting_3.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 557453,
-      "url": "http://127.0.0.1:5183/preview/?id=ld3BzM"
+      "screenshotBytes": 230836,
+      "url": "http://127.0.0.1:5184/preview/?id=dtSfDD"
     }
   ]
 }

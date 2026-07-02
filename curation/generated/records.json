@@ -42323,11 +42323,11 @@
   },
   {
     "id": "MdV3Wz",
-    "folder": "000165-MdV3Wz-Fractal_Explorer_Multi-res.",
+    "folder": "000165-MdV3Wz-Fractal_Explorer_Multi-res_",
     "name": "Fractal Explorer Multi-res.",
     "author": "Dave_Hoskins",
     "sourceUrl": "https://www.shadertoy.com/view/MdV3Wz",
-    "localFolder": "assets/love-top-1000/000165-MdV3Wz-Fractal_Explorer_Multi-res.",
+    "localFolder": "assets/love-top-1000/000165-MdV3Wz-Fractal_Explorer_Multi-res_",
     "likes": 165,
     "views": 12317,
     "tags": [
@@ -42408,14 +42408,14 @@
       "creative-commons-mentioned"
     ],
     "renderNotes": [
-      "thumbnail: assets/love-top-1000/000165-MdV3Wz-Fractal_Explorer_Multi-res./thumbnail.jpg",
+      "thumbnail: assets/love-top-1000/000165-MdV3Wz-Fractal_Explorer_Multi-res_/thumbnail.jpg",
       "preview support limited by musicstream input"
     ],
     "complexity": "high",
     "needsDeepDive": true,
     "clusterKey": "fractal-form / raymarching / buffered",
     "reportFile": "curation/generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md",
-    "thumbnail": "assets/love-top-1000/000165-MdV3Wz-Fractal_Explorer_Multi-res./thumbnail.jpg",
+    "thumbnail": "assets/love-top-1000/000165-MdV3Wz-Fractal_Explorer_Multi-res_/thumbnail.jpg",
     "generatedAt": "2026-07-01T16:06:35.299Z"
   },
   {
