@@ -53,3 +53,12 @@ Fight Club 结尾音画场景 shader。它把室内 SDF、窗外 2D 城市、程
 - 本地截图：`artifacts/render-samples/ltlXzl-_SIG15_Fight_Club_End_Scene.png`
 - 本地源码：`assets/love-top-1000/000150-ltlXzl-_SIG15_Fight_Club_End_Scene/image.glsl`、`sound.glsl`
 - 输入资源：Image `texture` x4，Sound `texture` x1；本地 viewer 支持 sound pass，但本批未做听感抽检。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 sound-limited、电影级时间轴、室内 SDF + 城市爆炸 + 程序音轨综合样本；需要补 sound pass 的验证任务和版权/致敬边界。
+- Pass / 状态结构：Image 通过宏模块分层：ROOM 用 SDF raymarch 画室内、CITY/EXPLOSIONS/PARTICLES 用屏幕空间 2D 函数画窗外城市和爆炸、SILHOUETTES/TEXT/POST 叠人物剪影、字幕、抖动和调色；时间常量 `eStart/wtcStart` 统一控制爆炸、闪光、字幕和相机震动。Sound pass 独立生成爆炸、riff、sub bass、echo 和随机 variation，服务同一时间轴。
+- 资源判断：没有模型资源；Image 依赖本地 texture 噪声/辅助图，Sound pass 是内置程序音频，不需要外部流。由于电影场景致敬和源码许可不清，知识库应标为 restricted/reference-only。
+- 当前预览问题：视觉静帧可信，但 sound pass 只做源码复核，缺少本地 WAV/听感/波形验证。
+- 后续排查动作：导出 2-3 个爆炸时间点和 sound WAV；知识库拆“cinematic timeline orchestration”“2D city explosion layer over SDF room”“procedural soundtrack synchronization”三个条目。

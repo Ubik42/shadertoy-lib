@@ -40,3 +40,12 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa
 - 原子坐标来自作者手工整理，源码也提示化学结构可能存在误差。
 - SDF 原子数量多，仍然偏慢；画面规模依赖多重优化。
 - 材质是视觉化分子球，不是化学键半径和真实光学模型。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 missing musicstream、rights-risk-review、Top 技术复杂度、原子级 SDF 分子建模和路径/体积类主题；需要确认外部音频是否参与画面，以及复用边界。
+- Pass / 状态结构：单 Image pass。A/T/C/G 和 Backbone 都由大量原子 `sdSphere` 组合，bounding sphere 先做粗排除，命中附近才展开原子集合；`map(p,id,spread,getColor)` 用 cell hash 决定碱基对、翻转方向和两条链的 spread，`STRANDS` 模式把空间按 grid 重复并在远离 strand 时跳到 cell boundary；命中后 `GetSurfaceProps` 再走一次带颜色查询，`AtomMat` 用材质色、Fresnel、背景反射和远雾做分子球材质。
+- 资源判断：`shader.json` 声明外部 musicstream ch0，但源码没有采样 `iChannel0`；音乐是观看语境，不是视觉依赖。没有模型或贴图资源。
+- 当前预览问题：截图可信，但外部音频缺口和 CC BY-NC-SA 权限需要在知识库中标为 restricted-learning，不进入可直接复用代码库。
+- 后续排查动作：导出 spread 强弱、不同 cell/base-pair 的截图；知识库拆“atom sphere molecule SDF”“repeated strand cell skip acceleration”“material query separated from distance query”三个条目。

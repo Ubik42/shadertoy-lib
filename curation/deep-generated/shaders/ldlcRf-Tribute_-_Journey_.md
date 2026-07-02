@@ -42,3 +42,11 @@ deep_status: reviewed_visual_and_code
 - 代码规模大，局部参数多，难以自动复用。
 - 有音乐和纹理输入，也有明确游戏致敬元素，后续数据用途要保守标注。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 Top 200 审计、missing musicstream、Journey 致敬内容、复杂单 pass SDF 场景和云/沙丘/角色综合样本；需要明确资源缺口和版权/风格边界。
+- Pass / 状态结构：单 Image pass。场景由 `sdCharacter/sdMainCloak/sdScarf/sdHead` 等角色模块、`sdTerrain/sdLargeWaves/sdSmallWaves` 沙丘模块、`sdCloud/sdClouds` 天空模块、`sdFlyingHelpers` 风筝/布片和远山/墓碑模块组成；`map` 统一返回距离与材质 ID，shading 用逆光、rim light、阴影、雾化、bloom/tonemap 形成 Journey 式金色构图。
+- 资源判断：没有模型资源；两张 texture 是噪声/材质辅助。`shader.json` 声明外部 musicstream ch2，但源码没有采样 `iChannel2`；音乐是观看语境，不参与主体几何、构图或着色。
+- 当前预览问题：静帧可信，但外部音乐缺口和游戏致敬元素要求保守标注，不能作为可直接复用风格资产。
+- 后续排查动作：导出角色/沙丘/云/风筝分层截图；知识库拆“large single-pass scene material IDs”“stylized desert rim lighting”“tribute/reference-only tagging”三个条目。
