@@ -12,7 +12,7 @@ deep_status: reviewed_code_preview_limited
 
 ## 视觉判断
 
-本地截图是黑屏。作者原描述也提到如果结果只是蓝色，可能是 Shadertoy volume texture bug；当前本地 renderer 对 volume/texture 输入的支持明显不足，所以视觉判断以源码为主。
+历史本地截图是黑屏。作者原描述也提到如果结果只是蓝色，可能是 Shadertoy volume texture bug；当前索引层已经能识别它的 texture/volume 输入，但这张旧截图仍不能代表预期效果，所以视觉判断以源码为主，后续需要重新跑实际渲染确认。
 
 源码目标是一个带伪有机材质的距离场 lattice：重复单元里有中心球和连接柱，通过半 Lambert、GGX 高光和 fake subsurface scattering 做半透明/次表面质感。
 
@@ -35,6 +35,14 @@ deep_status: reviewed_code_preview_limited
 
 ## 局限
 
-- 当前本地预览失败，需补 volume texture 兼容后再做视觉复核。
+- 历史本地预览失败，需用当前 viewer 重新渲染并复核 volume 采样、mipmap 和 vflip。
 - 次表面散射是经验项，不是物理可校准的 BSSRDF。
 - 单 pass 同时做 raymarch、AA、motion blur 和材质，参数耦合较重。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自旧 `reviewed_code_preview_limited` 状态、volume 输入和 volumetric/scattering 主题；静态 capability 为 `complete`，实际需要重渲染确认。
+- Pass / 输入：单 Image pass；`iChannel0` 是随机/噪声 texture，`iChannel1` 是 2D texture 细节，`iChannel2` 是 volume texture。未发现 mesh/model 资源。
+- 源码确认：`map()` 用重复 cell、中心 sphere、三组 cylinder 和 `smin` 生成 lattice；`BUMPY` 分支采样 volume 扰动表面；`march()` 最多 100 步；`subsurface()` 反向 7 步估算内部路径，配合 half-Lambert、GGX 和 volume 颜色形成伪 SSS。
+- 后续动作：重渲染时优先检查 volume mipmap/三维采样坐标是否有效；若仍黑屏，导出 `texture(iChannel2, p*0.1)` 的灰度调试图，再排查 raymarch 命中。

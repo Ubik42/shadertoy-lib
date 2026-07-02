@@ -51,3 +51,12 @@ One Sample Blur 是一个利用硬件双线性过滤做 2x2 box blur 的教学 s
 - 本地源码：`assets/love-top-1000/000151-MsdGD2-One_Sample_Blur/buffer_a.glsl`
 - 显示 pass：`assets/love-top-1000/000151-MsdGD2-One_Sample_Blur/image.glsl`
 - Pass：Buffer A self-feedback + Image。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自旧 local preview issue、self-feedback buffer 和 CC BY-NC-SA 3.0 复用约束；静态 capability 为 `complete`，问题集中在运行时反馈初始化。
+- Pass / 输入：Buffer A 的 `iChannel0` 指向自身上一帧；Image 的 `iChannel0` 指向 Buffer A。没有外部 texture、volume、video、sound 或 mesh/model 资源。
+- 源码确认：`textureLod(iChannel0, (fragCoord+s)/iResolution.xy, 0.0)` 只采一次，靠 linear filtering 在 texel 角点自动平均 2x2；`iFrame&1` 让采样点在 -0.5/+0.5 之间交替；`iFrame==0` 用 `createTexture()` 生成初始 Mandelbrot/Julia 风格图案。
+- 当前预览判断：白屏更像 Buffer A 没有正确 seed、self-feedback 读写顺序不对，或 sampler filter 没按 linear 生效。Image pass 本身只是 `texelFetch` 拷贝，不是问题核心。
+- 后续动作：给本地 renderer 增加 self-feedback 用例时，应分别检查第 0 帧 seed、第 1 帧采样结果、`iChannelResolution[0]` 和 Buffer A 的 filter/wrap。

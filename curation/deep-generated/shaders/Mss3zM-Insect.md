@@ -12,7 +12,7 @@ deep_status: reviewed_code_preview_failed_restricted
 
 ## 视觉判断
 
-本地截图是黑屏，渲染日志显示 `texture(...)` 重载不匹配。源码使用多个 texture/volume 输入，本地预览器对该组合支持不完整，因此不能用这张截图判断原作视觉。源码说明它是一个“活物动画”练习，应该表现一只在地形上移动的昆虫/怪物。
+历史本地截图是黑屏，渲染日志显示 `texture(...)` 重载不匹配。源码使用多个 texture/volume 输入；当前索引层已经能识别这些输入类型，但这张旧截图不能判断原作视觉，仍需要重新跑实际渲染确认。源码说明它是一个“活物动画”练习，应该表现一只在地形上移动的昆虫/怪物。
 
 ## 代码理解
 
@@ -34,5 +34,14 @@ deep_status: reviewed_code_preview_failed_restricted
 
 ## 局限
 
-- 本地预览失败，原因是当前渲染器对它的 volume/texture 组合支持不完整。
+- 历史本地预览失败，需要用当前 viewer 重新验证 texture、textureGrad、textureLod 与 volume 采样组合。
 - 版权限制极强，不能作为训练数据或可复用素材；这里只记录个人学习理解。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自旧 preview failed、volume 输入和 restricted 权限风险；静态 capability 为 `complete`，但运行时仍需重渲染确认。
+- Pass / 输入：单 Image pass；`iChannel0`、`iChannel1`、`iChannel2` 是 2D texture，`iChannel3` 是 volume texture。未发现 mesh/model 资源。
+- 源码确认：`path()` 给身体中心轨迹；每帧按时间相位更新 6 个脚点，`solve()` 做两段腿 IK；`sdMonster()` 用 ellipsoid 身体、负形状眼部、两段 `sdSegmentH` 腿和 smooth union 组成生物 SDF；地形使用纹理高度场，材质用 `textureGrad` 做过滤采样。
+- 复用边界：这条只记录“无状态生物动画 + IK + SDF 角色”的方法论；受限源码不进入训练或可复用代码库。
+- 后续动作：如果重渲染仍失败，先定位是哪一个 `texture*` overload 没被本地 transpile/GLSL 版本支持，再临时关闭 volume 采样验证 SDF 生物本体。

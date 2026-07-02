@@ -6,9 +6,9 @@
   "totals": {
     "shader_count": 663,
     "queued_count": 344,
-    "p0": 14,
+    "p0": 9,
     "p1": 164,
-    "p2": 166
+    "p2": 171
   },
   "counts_by_category": {
     "complex-technique": 230,
@@ -16,248 +16,18 @@
     "multi-pass-feedback": 168,
     "preview-capability-gap": 105,
     "media-runtime-audit": 98,
-    "second-pass-reviewed": 78,
+    "second-pass-reviewed": 83,
     "interaction-audit": 58,
     "preview-or-render-issue": 58,
     "missing-media": 56,
     "rights-risk-review": 20
   },
   "counts_by_priority": {
-    "P0": 14,
+    "P0": 9,
     "P1": 164,
-    "P2": 166
+    "P2": 171
   },
   "queue": [
-    {
-      "id": "wljSz1",
-      "name": "Subsurface lattice",
-      "zh_subtitle": "体积纹理驱动的 SDF lattice 材质实验",
-      "author": "noby",
-      "likes": 184,
-      "sequence": 422,
-      "priority": "P0",
-      "score": 53,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses volume input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wljSz1",
-      "document_path": "curation/deep-generated/shaders/wljSz1-Subsurface_lattice.md",
-      "local_folder": "assets/love-top-1000/000184-wljSz1-Subsurface_lattice",
-      "render_sample": "artifacts/render-samples/wljSz1-Subsurface_lattice.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "patterns-geometry",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 2,
-        "volume": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4dKGWm",
-      "name": "Elephant",
-      "zh_subtitle": "复杂的 procedural SDF 象群场景",
-      "author": "iq",
-      "likes": 153,
-      "sequence": 595,
-      "priority": "P0",
-      "score": 53,
-      "categories": [
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue_restricted_source.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dKGWm",
-      "document_path": "curation/deep-generated/shaders/4dKGWm-Elephant.md",
-      "local_folder": "assets/love-top-1000/000153-4dKGWm-Elephant",
-      "render_sample": "artifacts/render-samples/4dKGWm-Elephant.png",
-      "deep_status": "reviewed_code_local_preview_issue_restricted_source",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 3,
-        "texture": 6
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "restricted_source"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MsdGD2",
-      "name": "One Sample Blur",
-      "zh_subtitle": "利用硬件双线性过滤做 2x2 box blur 的教学 shader",
-      "author": "iq",
-      "likes": 151,
-      "sequence": 618,
-      "priority": "P0",
-      "score": 53,
-      "categories": [
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue_cc_by_nc_sa_3.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MsdGD2",
-      "document_path": "curation/deep-generated/shaders/MsdGD2-One_Sample_Blur.md",
-      "local_folder": "assets/love-top-1000/000151-MsdGD2-One_Sample_Blur",
-      "render_sample": "artifacts/render-samples/MsdGD2-One_Sample_Blur.png",
-      "deep_status": "reviewed_code_local_preview_issue_cc_by_nc_sa_3",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "cc_by_nc_sa"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Mss3zM",
-      "name": "Insect",
-      "zh_subtitle": "固定输入纹理驱动的程序化昆虫动画",
-      "author": "iq",
-      "likes": 196,
-      "sequence": 370,
-      "priority": "P0",
-      "score": 51,
-      "categories": [
-        "media-runtime-audit",
-        "preview-or-render-issue",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_failed_restricted.",
-        "Uses volume input.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Mss3zM",
-      "document_path": "curation/deep-generated/shaders/Mss3zM-Insect.md",
-      "local_folder": "assets/love-top-1000/000196-Mss3zM-Insect",
-      "render_sample": "artifacts/render-samples/Mss3zM-Insect.png",
-      "deep_status": "reviewed_code_preview_failed_restricted",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 3,
-        "volume": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "sls3WM",
-      "name": "Techno Song (sound)",
-      "zh_subtitle": "GPU techno song + 可视化界面",
-      "author": "athibaul",
-      "likes": 185,
-      "sequence": 417,
-      "priority": "P0",
-      "score": 49,
-      "categories": [
-        "media-runtime-audit",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_visual_and_code_sound_limited.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/sls3WM",
-      "document_path": "curation/deep-generated/shaders/sls3WM-Techno_Song_sound_.md",
-      "local_folder": "assets/love-top-1000/000185-sls3WM-Techno_Song_sound_",
-      "render_sample": "artifacts/render-samples/sls3WM-Techno_Song_sound_.png",
-      "deep_status": "reviewed_visual_and_code_sound_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "audio-sound",
-        "interaction-game-ui"
-      ],
-      "pass_types": {
-        "common": 1,
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
     {
       "id": "MdSXzG",
       "name": "Terminator",
@@ -12190,6 +11960,159 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "wljSz1",
+      "name": "Subsurface lattice",
+      "zh_subtitle": "体积纹理驱动的 SDF lattice 材质实验",
+      "author": "noby",
+      "likes": 184,
+      "sequence": 422,
+      "priority": "P2",
+      "score": 29,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_limited.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses volume input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/wljSz1",
+      "document_path": "curation/deep-generated/shaders/wljSz1-Subsurface_lattice.md",
+      "local_folder": "assets/love-top-1000/000184-wljSz1-Subsurface_lattice",
+      "render_sample": "artifacts/render-samples/wljSz1-Subsurface_lattice.png",
+      "deep_status": "reviewed_code_preview_limited",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "patterns-geometry",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 2,
+        "volume": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4dKGWm",
+      "name": "Elephant",
+      "zh_subtitle": "复杂的 procedural SDF 象群场景",
+      "author": "iq",
+      "likes": 153,
+      "sequence": 595,
+      "priority": "P2",
+      "score": 29,
+      "categories": [
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "rights-risk-review",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue_restricted_source.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Rights/status flags require reuse caution.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4dKGWm",
+      "document_path": "curation/deep-generated/shaders/4dKGWm-Elephant.md",
+      "local_folder": "assets/love-top-1000/000153-4dKGWm-Elephant",
+      "render_sample": "artifacts/render-samples/4dKGWm-Elephant.png",
+      "deep_status": "reviewed_code_local_preview_issue_restricted_source",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 3,
+        "texture": 6
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "restricted_source"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MsdGD2",
+      "name": "One Sample Blur",
+      "zh_subtitle": "利用硬件双线性过滤做 2x2 box blur 的教学 shader",
+      "author": "iq",
+      "likes": 151,
+      "sequence": 618,
+      "priority": "P2",
+      "score": 29,
+      "categories": [
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "rights-risk-review",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue_cc_by_nc_sa_3.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Rights/status flags require reuse caution.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MsdGD2",
+      "document_path": "curation/deep-generated/shaders/MsdGD2-One_Sample_Blur.md",
+      "local_folder": "assets/love-top-1000/000151-MsdGD2-One_Sample_Blur",
+      "render_sample": "artifacts/render-samples/MsdGD2-One_Sample_Blur.png",
+      "deep_status": "reviewed_code_local_preview_issue_cc_by_nc_sa_3",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "audio-sound",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "cc_by_nc_sa"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "3l23Rh",
       "name": "Protean clouds",
       "zh_subtitle": "完全程序化的三维体积云/星云 shader",
@@ -13835,6 +13758,53 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "Mss3zM",
+      "name": "Insect",
+      "zh_subtitle": "固定输入纹理驱动的程序化昆虫动画",
+      "author": "iq",
+      "likes": 196,
+      "sequence": 370,
+      "priority": "P2",
+      "score": 27,
+      "categories": [
+        "media-runtime-audit",
+        "preview-or-render-issue",
+        "rights-risk-review",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_failed_restricted.",
+        "Uses volume input.",
+        "Rights/status flags require reuse caution.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Mss3zM",
+      "document_path": "curation/deep-generated/shaders/Mss3zM-Insect.md",
+      "local_folder": "assets/love-top-1000/000196-Mss3zM-Insect",
+      "render_sample": "artifacts/render-samples/Mss3zM-Insect.png",
+      "deep_status": "reviewed_code_preview_failed_restricted",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 3,
+        "volume": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "WtSBzh",
       "name": "prism liquid",
       "zh_subtitle": "透明棱镜与液滴的 raymarch 小品",
@@ -13922,6 +13892,47 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "sls3WM",
+      "name": "Techno Song (sound)",
+      "zh_subtitle": "GPU techno song + 可视化界面",
+      "author": "athibaul",
+      "likes": 185,
+      "sequence": 417,
+      "priority": "P2",
+      "score": 25,
+      "categories": [
+        "media-runtime-audit",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_visual_and_code_sound_limited.",
+        "Contains sound pass; needs audio render/listening sample.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/sls3WM",
+      "document_path": "curation/deep-generated/shaders/sls3WM-Techno_Song_sound_.md",
+      "local_folder": "assets/love-top-1000/000185-sls3WM-Techno_Song_sound_",
+      "render_sample": "artifacts/render-samples/sls3WM-Techno_Song_sound_.png",
+      "deep_status": "reviewed_visual_and_code_sound_limited",
+      "preview_capability": "complete",
+      "topics": [
+        "audio-sound",
+        "interaction-game-ui"
+      ],
+      "pass_types": {
+        "common": 1,
+        "image": 1,
+        "sound": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "4dSGW1",

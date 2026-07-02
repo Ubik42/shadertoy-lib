@@ -40,3 +40,12 @@ Buffer B 是景深 gather。它从 Buffer A/Image 合成结果读取颜色和深
 - 本地 renderer 对这个受限多 pass/纹理/景深链路的预览不完整，当前截图不能反映原始作品。
 - 源码授权限制很强，只适合作为教育阅读和链接引用，不能纳入训练素材或复用代码。
 - 场景是按固定相机构图优化的，换视角会暴露简化 bounding 和层级拆分假设。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自旧 local preview issue、multi-pass feedback、top-200 审核和 restricted source 风险；静态 capability 为 `complete`，但历史截图黑屏仍需要重跑。
+- Pass / 输入：Common + Buffer A + Buffer B + Image。Image 读三张 texture 和 Buffer A；Buffer A 读三张 texture 并 self-feedback；Buffer B 读 Buffer A 做景深 gather。未发现 mesh/model 资源。
+- 源码确认：Buffer A 用简化象、地形、树、远山和天空构成背景，并在左下角写相机矩阵做重投影累积；Image 用 `mapElephant` / `mapSmallElephant` 组合 ellipsoid、Bezier trunk/tusk、segment legs、耳朵薄壳和眼部 cut；Buffer B 以 `focus=7.0` 和 11x11 gather 计算景深。
+- 复用边界：这条只作为教育阅读、链接引用和结构分析；知识库可以记录“复杂角色 SDF 拆层、重投影、DOF gather”这些架构经验，但不抽取原源码作为训练或可复用片段。
+- 后续动作：重渲染时分别查看 Buffer A、Image、Buffer B，先确认 Buffer A 是否有背景/深度，再看 Image 前景象是否命中，最后看景深 pass 是否把画面冲黑。
