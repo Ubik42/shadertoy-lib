@@ -6,16 +6,16 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 - Shader records: 663
 - Queued records: 361
-- P0: 76
-- P1: 149
+- P0: 72
+- P1: 153
 - P2: 136
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
-| P0 | 76 |
-| P1 | 149 |
+| P0 | 72 |
+| P1 | 153 |
 | P2 | 136 |
 
 ## Category Counts
@@ -30,17 +30,13 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | preview-or-render-issue | 60 |
 | interaction-audit | 58 |
 | missing-media | 57 |
-| second-pass-reviewed | 34 |
+| second-pass-reviewed | 38 |
 | rights-risk-review | 26 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Categories | Reasons |
 |---|---:|---|---|---|---|
-| P0 | 78 | [Homecomputer<br>SoundCloud 音乐可视化 shader](../curation/deep-generated/shaders/XdVGWt-Homecomputer.md) | XdVGWt | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, rights-risk-review | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs second-pass explanation. |
-| P0 | 77 | [Clickable Starfield<br>可点击的程序化星场/宇宙浏览 shader](../curation/deep-generated/shaders/XlcSDr-Clickable_Starfield.md) | XlcSDr | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
-| P0 | 77 | [Fire!Fire!<br>三 buffer 假流体火焰 shader](../curation/deep-generated/shaders/sdGBzt-Fire_Fire_.md) | sdGBzt | complex-technique, media-runtime-audit, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
-| P0 | 77 | [Ishigami Kouko<br>大型程序化漫画角色 shader](../curation/deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md) | lcV3Dt | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
 | P0 | 76 | [Bricks Game<br>完整的 Shadertoy 打砖块游戏](../curation/deep-generated/shaders/MddGzf-Bricks_Game.md) | MddGzf | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 71).<br>Preview capability is missing-media.<br>1 missing media input(s). |
 | P0 | 76 | [in my crawl space<br>4k intro 移植的灰度通道 raymarch shader](../curation/deep-generated/shaders/ttlXRf-in_my_crawl_space.md) | ttlXRf | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Path tracing / ray tracing topic needs second-pass explanation. |
 | P0 | 76 | [Fractal Explorer Multi-res.<br>可交互的 Mandalay 分形浏览器](../curation/deep-generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md) | MdV3Wz | complex-technique, interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs second-pass explanation. |
@@ -117,5 +113,9 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 107 | [Then and Before - PC4k by Altair<br>PC 4k intro 式的程序化废墟城市 shader](../curation/deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md) | 3ddGzn | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 184).<br>Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is missing-media. |
 | P1 | 99 | [Candy Crush<br>把完整消除游戏塞进 Shadertoy 多 pass 的例子](../curation/deep-generated/shaders/XdtSDH-Candy_Crush.md) | XdtSDH | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Preview capability is missing-media.<br>1 missing media input(s). |
 | P1 | 91 | [oilArt<br>把图像藏进音频再在 shader 中解码的实验](../curation/deep-generated/shaders/lsKGDW-oilArt.md) | lsKGDW | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 123).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Preview capability is missing-media. |
+| P1 | 87 | [[SH16C] Voxel Game<br>完全在 Shadertoy 多 pass 中运行的体素游戏原型](../curation/deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md) | MtcGDH | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 168).<br>Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is missing-media. |
+| P1 | 85 | [Meta CRT<br>把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader...](../curation/deep-generated/shaders/4dlyWX-Meta_CRT.md) | 4dlyWX | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 95).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Preview capability is visual-only. |
+| P1 | 85 | [Voxel game Evolution<br>把 Minecraft-like 体素游戏塞进 Shadert...](../curation/deep-generated/shaders/wsByWV-Voxel_game_Evolution.md) | wsByWV | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 142).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Preview capability is visual-only. |
+| P1 | 81 | [Radiance Cascades<br>把 Radiance Cascades 论文思路塞进 Shad...](../curation/deep-generated/shaders/mtlBzX-Radiance_Cascades.md) | mtlBzX | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation. |
 | ... | ... | ... | ... | ... | 281 more in JSON report |
 

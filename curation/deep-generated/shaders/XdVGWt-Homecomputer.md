@@ -53,3 +53,12 @@ Homecomputer 是一个 SoundCloud 音乐可视化 shader。它把音频频谱先
 - 本地截图：`artifacts/render-samples/XdVGWt-Homecomputer.png`
 - 本地源码：`assets/love-top-1000/000151-XdVGWt-Homecomputer/buffer_a.glsl`、`buffer_b.glsl`、`buffer_c.glsl`、`image.glsl`
 - 输入资源：`buffer` x7、`texture` x1、`musicstream` x1；musicstream 当前走合成 FFT fallback。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 musicstream 缺口、rights-risk-review、多 buffer feedback 和音频可视化价值；已有有效截图，但需要明确真实音频与合成 fallback 的差异。
+- Pass / 状态结构：Buffer C 是音频预处理层，采样 SoundCloud FFT/waveform，输出 `x=fft`、`y=waveform`、`z=filtered waveform`、`w=filtered fft sum`，并用上一帧做低通；Buffer A 用前 30 行存 velocity、后续行存 position，读取 Buffer C 的滤波音频驱动 hypotrochoid 粒子；Buffer B 对 100 个粒子做每帧 9 个子步绘制，并和上一帧 trail 混合；Image 只做 scanline、暗角和最终屏幕合成。
+- 资源判断：没有模型资源；唯一真正缺口是 SoundCloud musicstream。噪声纹理是扰动辅助，主体视觉来自 GPU 粒子状态和 feedback trail。
+- 当前预览问题：本地 synthetic FFT fallback 能验证粒子和拖尾结构，但不能还原 Dubmood remix 的频段响应和节拍。
+- 后续排查动作：如果能镜像音频，导出真实音频版和 synthetic fallback 对比；知识库拆“音频低通控制信号”“buffer 粒子状态表”“feedback trail + CRT 输出”三个条目。

@@ -6,8 +6,8 @@
   "totals": {
     "shader_count": 663,
     "queued_count": 361,
-    "p0": 76,
-    "p1": 149,
+    "p0": 72,
+    "p1": 153,
     "p2": 136
   },
   "counts_by_category": {
@@ -19,230 +19,15 @@
     "preview-or-render-issue": 60,
     "interaction-audit": 58,
     "missing-media": 57,
-    "second-pass-reviewed": 34,
+    "second-pass-reviewed": 38,
     "rights-risk-review": 26
   },
   "counts_by_priority": {
-    "P0": 76,
-    "P1": 149,
+    "P0": 72,
+    "P1": 153,
     "P2": 136
   },
   "queue": [
-    {
-      "id": "XdVGWt",
-      "name": "Homecomputer",
-      "zh_subtitle": "SoundCloud 音乐可视化 shader",
-      "author": "nimitz",
-      "likes": 151,
-      "sequence": 616,
-      "priority": "P0",
-      "score": 78,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XdVGWt",
-      "document_path": "curation/deep-generated/shaders/XdVGWt-Homecomputer.md",
-      "local_folder": "assets/love-top-1000/000151-XdVGWt-Homecomputer",
-      "render_sample": "artifacts/render-samples/XdVGWt-Homecomputer.png",
-      "deep_status": "reviewed_visual_and_code_audio_input_cc_by_nc_sa_3",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 7,
-        "musicstream": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/dubmood/kraftwerk-heimcomputer-dubmood-gem-tos-remix"
-      ],
-      "rights_flags": [
-        "cc_by_nc_sa",
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XlcSDr",
-      "name": "Clickable Starfield",
-      "zh_subtitle": "可点击的程序化星场/宇宙浏览 shader",
-      "author": "iapafoto",
-      "likes": 264,
-      "sequence": 201,
-      "priority": "P0",
-      "score": 77,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XlcSDr",
-      "document_path": "curation/deep-generated/shaders/XlcSDr-Clickable_Starfield.md",
-      "local_folder": "assets/love-top-1000/000264-XlcSDr-Clickable_Starfield",
-      "render_sample": "artifacts/render-samples/XlcSDr-Clickable_Starfield.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "volumetric-clouds",
-        "multi-pass-feedback",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "sdGBzt",
-      "name": "Fire!Fire!",
-      "zh_subtitle": "三 buffer 假流体火焰 shader",
-      "author": "zguerrero",
-      "likes": 184,
-      "sequence": 420,
-      "priority": "P0",
-      "score": 77,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses volume input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/sdGBzt",
-      "document_path": "curation/deep-generated/shaders/sdGBzt-Fire_Fire_.md",
-      "local_folder": "assets/love-top-1000/000184-sdGBzt-Fire_Fire_",
-      "render_sample": "artifacts/render-samples/sdGBzt-Fire_Fire_.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 6,
-        "volume": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "lcV3Dt",
-      "name": "Ishigami Kouko",
-      "zh_subtitle": "大型程序化漫画角色 shader",
-      "author": "SL0ANE",
-      "likes": 169,
-      "sequence": 498,
-      "priority": "P0",
-      "score": 77,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lcV3Dt",
-      "document_path": "curation/deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md",
-      "local_folder": "assets/love-top-1000/000169-lcV3Dt-Ishigami_Kouko",
-      "render_sample": "artifacts/render-samples/lcV3Dt-Ishigami_Kouko.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
     {
       "id": "MddGzf",
       "name": "Bricks Game",
@@ -6645,6 +6430,70 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "XdVGWt",
+      "name": "Homecomputer",
+      "zh_subtitle": "SoundCloud 音乐可视化 shader",
+      "author": "nimitz",
+      "likes": 151,
+      "sequence": 616,
+      "priority": "P1",
+      "score": 54,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "rights-risk-review",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Rights/status flags require reuse caution.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XdVGWt",
+      "document_path": "curation/deep-generated/shaders/XdVGWt-Homecomputer.md",
+      "local_folder": "assets/love-top-1000/000151-XdVGWt-Homecomputer",
+      "render_sample": "artifacts/render-samples/XdVGWt-Homecomputer.png",
+      "deep_status": "reviewed_visual_and_code_audio_input_cc_by_nc_sa_3",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 3,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 7,
+        "musicstream": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch1:https://soundcloud.com/dubmood/kraftwerk-heimcomputer-dubmood-gem-tos-remix"
+      ],
+      "rights_flags": [
+        "cc_by_nc_sa",
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "csdfD2",
       "name": "Anisotropic surface reconstruct",
       "zh_subtitle": "SPH 粒子各向异性液体重建 shader",
@@ -6807,6 +6656,166 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "XlcSDr",
+      "name": "Clickable Starfield",
+      "zh_subtitle": "可点击的程序化星场/宇宙浏览 shader",
+      "author": "iapafoto",
+      "likes": 264,
+      "sequence": 201,
+      "priority": "P1",
+      "score": 53,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_limited.",
+        "Preview capability is visual-only.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XlcSDr",
+      "document_path": "curation/deep-generated/shaders/XlcSDr-Clickable_Starfield.md",
+      "local_folder": "assets/love-top-1000/000264-XlcSDr-Clickable_Starfield",
+      "render_sample": "artifacts/render-samples/XlcSDr-Clickable_Starfield.png",
+      "deep_status": "reviewed_code_preview_limited",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "volumetric-clouds",
+        "multi-pass-feedback",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "keyboard": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "sdGBzt",
+      "name": "Fire!Fire!",
+      "zh_subtitle": "三 buffer 假流体火焰 shader",
+      "author": "zguerrero",
+      "likes": 184,
+      "sequence": 420,
+      "priority": "P1",
+      "score": 53,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_limited.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses volume input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/sdGBzt",
+      "document_path": "curation/deep-generated/shaders/sdGBzt-Fire_Fire_.md",
+      "local_folder": "assets/love-top-1000/000184-sdGBzt-Fire_Fire_",
+      "render_sample": "artifacts/render-samples/sdGBzt-Fire_Fire_.png",
+      "deep_status": "reviewed_code_preview_limited",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 3,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 6,
+        "volume": 3
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "lcV3Dt",
+      "name": "Ishigami Kouko",
+      "zh_subtitle": "大型程序化漫画角色 shader",
+      "author": "SL0ANE",
+      "likes": 169,
+      "sequence": 498,
+      "priority": "P1",
+      "score": 53,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
+        "Preview capability is visual-only.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lcV3Dt",
+      "document_path": "curation/deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md",
+      "local_folder": "assets/love-top-1000/000169-lcV3Dt-Ishigami_Kouko",
+      "render_sample": "artifacts/render-samples/lcV3Dt-Ishigami_Kouko.png",
+      "deep_status": "reviewed_code_local_preview_issue",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "keyboard": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
     },
     {
       "id": "XsyGWV",

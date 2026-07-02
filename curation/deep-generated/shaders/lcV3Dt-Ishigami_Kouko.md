@@ -38,3 +38,12 @@ Image pass 的基础身体由 `animeHead`、`neck`、`body` 组成。头部用�
 - 当前本地 renderer 没有成功跑出 Image/Buffer B 的有效结果，预览为黑屏。
 - 代码体量大且大量参数手调，换角色或表情需要理解局部坐标和 Bezier 线稿。
 - 黑白漫画风主要靠程序线条和二值混合，抗锯齿依赖 `pixelSize`，分辨率变化需复查。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自交互审计、多 pass feedback、黑屏预览和复杂程序漫画角色技术价值；需要保留状态 buffer 与角色线稿结构。
+- Pass / 状态结构：Common 定义 `POINTER_ROT/TIME/PRESS/MOUSE` 等 texel 内存和 quaternion/Bezier 工具；Buffer B 读取 mouse/keyboard，把拖动转换成 pointer quaternion，释放后用 `quaternionLerp` 在 `RECOVER_TIME=2` 秒内回正；Image 用 `animeHead`、neck/body、`animeHair` 建 3D 头身和头发，再用 `getEyeTexture/getNoseTexture/getLipTexture/getHairTexture` 等 2D SDF/Bezier 函数在局部 UV 上画漫画线稿，并用两次 `marchHair` 处理前后头发遮挡。
+- 资源判断：没有模型、贴图或音频资源；角色、五官、头发和漫画线条全部由程序 SDF/Bezier 生成。keyboard/mouse/buffer 只用于交互旋转状态。
+- 当前预览问题：本地黑屏可能来自 Buffer B 状态初始化、Image pass 高复杂度或分辨率/AA 条件；需要导出 Buffer B 指针状态和 Image 分阶段结果。
+- 后续排查动作：拆“quaternion pointer state buffer”“3D SDF 头身 + 2D 局部线稿”“双向 hair marching”三个条目；预览器应支持默认 pointer state 注入和较长编译/settle。

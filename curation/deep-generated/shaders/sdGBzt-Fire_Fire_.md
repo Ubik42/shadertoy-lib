@@ -38,3 +38,12 @@ Buffer B 是移动阶段：读取 source 和上一帧 force，加入 gravity 后
 - 当前本地预览黑屏，需修复 volume texture 适配后再补视觉截图。
 - 这是 fake fluid，缺少压力投影、不可压缩约束和真实密度传输。
 - 效果依赖 Shadertoy volume noise 输入，离线运行要先补齐相同资源。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 volume texture 编译/预览问题、多 pass fake-fluid 管线和火焰力场样本价值；当前黑屏应归因到 volume sampler 兼容和 feedback 初始化。
+- Pass / 状态结构：Common 提供 `EncodeForce/DecodeForce`；Buffer A 从 volume noise 和鼠标/自动圆形 mask 生成径向 force、随机扰动、向上浮力和 source mask；Buffer B 读取 source 与上一帧 force，加入 gravity 后用 `uv-force` 回采样，形成简化 advection；Buffer C 在 5x5 邻域按 force magnitude 加权平均、damping，并用 volume noise 旋转力场制造 turbulence；Image 根据 force magnitude 做 fire gradient，叠加 source glow，用 force 构造伪 normal 光照。
+- 资源判断：没有模型资源；唯一外部资源是 volume noise `.bin`，不是几何资产。火焰是 buffer force field 与 source mask 的反馈视觉。
+- 当前预览问题：本地黑屏/编译问题集中在 volume texture 和 texture overload；修好 volume sampler 后还需要等待 feedback 稳定。
+- 后续排查动作：补 renderer 的 volume texture 回归样例，导出 Buffer A source/force、Buffer B advection、Buffer C turbulence 和 Image；知识库拆“有符号 force 编码”“fake-fluid fire advection”“force-as-normal 着色”条目。

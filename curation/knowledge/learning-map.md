@@ -133,6 +133,6 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Space / Fire / Energy | 217 | [open](topics/space-energy.md) |
 | Audio / Sound | 116 | [open](topics/audio-sound.md) |
 | Interaction / Game / UI | 219 | [open](topics/interaction-game-ui.md) |
-| Texture / Media Sampling | 459 | [open](topics/texture-media.md) |
+| Texture / Media Sampling | 460 | [open](topics/texture-media.md) |
 | Optimization / Code Golf | 80 | [open](topics/optimization-code-golf.md) |
 | Visual Composition / Style | 408 | [open](topics/visual-composition.md) |

@@ -37,3 +37,11 @@ Image pass 负责真正绘制。它先读取配置，判断当前是在 universe
 - 源码标注 CC BY-NC-SA 3.0，后续公开使用需要保留许可和非商业限制。
 - 代码量大且状态机复杂，作为训练/学习样本应拆成“状态缓冲”“星系渲染”“点击导航”几类单独笔记。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自交互审计、多 pass feedback、暗屏预览和 Top 复杂宇宙浏览器样本；需要记录状态机和点击导航，而不是只按截图判断。
+- Pass / 状态结构：Buffer A 是低分辨率状态内存，`saveConfig` 在前几个 texel 保存移动模式、目标类型、坐标系、相机起止位置/方向、目标位置和 galaxy position；点击时复用 `renderGalaxyField`、`renderStarField`、`renderPlanetField` 做命中检测，并在 `TRAVEL_DELAY=4` 秒内插值飞向目标。Image 读取 config 后按 universe/galaxy/solar system 坐标系渲染星系、恒星、行星、超新星和云。
+- 资源判断：没有模型资源；星系/恒星/行星都是程序场。ch1 纹理是噪声/随机辅助，keyboard 和 buffer 只服务交互状态。
+- 当前预览问题：无点击的自动截图可能停在暗的 universe 初始视角；需要注入点击或设置初始目标才能看到亮星系/恒星层级。
+- 后续排查动作：为预览器增加初始 Config 注入或 scripted click，导出 universe、galaxy、star/planet 三个层级；知识库拆“低 texel 状态机”“坐标系缩放切换”“点击复用 traversal 命中”条目。
