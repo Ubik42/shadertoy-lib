@@ -186,6 +186,7 @@ try {
   }
 
   Invoke-Step "knowledge validate" @("npm", "run", "knowledge:validate")
+  Invoke-Step "knowledge regression" @("npm", "run", "knowledge:regression")
 
   if (-not $SkipSmoke) {
     Invoke-Step "knowledge smoke" @("npm", "run", "knowledge:smoke")

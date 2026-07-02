@@ -34,6 +34,7 @@
 
 - `scripts/scrape-love-top-1000.ps1` 已配置 `love` 排序、目标 1000、媒体镜像和监督重启。
 - 增加 `npm run corpus:refresh-love-top-1000`，用于新增 shader 落盘后统一刷新 catalog、批量整理卡、中文深读草稿、知识索引、相似索引、语料报告和质量门禁。
+- `corpus:refresh-love-top-1000` 已接入 `knowledge:validate`、`knowledge:regression`、`knowledge:smoke` 和 `build`，新增数据后可一键验证 AI 检索链路。
 - 断点恢复文件保留当前进度，避免重复抓取已有 663 条。
 - 爬虫启动时先探测现有浏览器会话和 `/shadertoy` 接口；接口可用时直接继续抓取，接口不可用时再进入人工验证路径。
 - 人工验证等待逻辑支持用接口可访问性作为恢复条件。
@@ -166,7 +167,12 @@
 
 ### 7. 自动化测试
 
-当前主要靠 `typecheck`、`build` 和手工 Playwright 验证。
+当前主要靠 `typecheck`、`build`、知识库 schema 校验、检索回归测试、服务 smoke test 和手工 Playwright 验证。
+
+已完成：
+
+- 增加 `npm run knowledge:regression`，覆盖中文查询扩展、topic/filter、相似参考、Shadertoy URL、context pack 和副标题索引一致性。
+- 将 `knowledge:regression` 接入 `npm run corpus:refresh-love-top-1000`，作为新增 shader 后的固定质量门禁。
 
 待做：
 

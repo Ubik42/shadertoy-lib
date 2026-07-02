@@ -104,7 +104,7 @@ npm run ingest:scrape-love-top-1000
 npm run corpus:refresh-love-top-1000
 ```
 
-这个入口会先重建 `assets/love-top-1000` 的 catalog，再按数量差异决定是否刷新批量整理卡、中文深读草稿、知识索引、相似索引和语料报告，最后执行知识库校验、服务 smoke test 和 TypeScript 构建。
+这个入口会先重建 `assets/love-top-1000` 的 catalog，再按数量差异决定是否刷新批量整理卡、中文深读草稿、知识索引、相似索引和语料报告，最后执行知识库校验、检索回归、服务 smoke test 和 TypeScript 构建。
 
 带监督重启的长任务：
 
@@ -184,10 +184,11 @@ npm run knowledge:serve -- --port=8765
 
 ```powershell
 npm run knowledge:validate
+npm run knowledge:regression
 npm run knowledge:smoke
 ```
 
-`knowledge:validate` 检查索引 schema、路径、倒排索引、topic、preview capability 和 manifest 一致性；`knowledge:smoke` 会启动随机端口服务并测试 `/health`、`/search`、`/shader`、`/topics`、GET/POST `/context`。
+`knowledge:validate` 检查索引 schema、路径、倒排索引、topic、preview capability 和 manifest 一致性；`knowledge:regression` 检查中文查询扩展、topic/filter、相似参考、Shadertoy URL、context pack 和副标题索引；`knowledge:smoke` 会启动随机端口服务并测试 `/health`、`/search`、`/shader`、`/topics`、GET/POST `/context`。
 
 ## Web 查看器
 
