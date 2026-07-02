@@ -7,39 +7,30 @@ author: WAHa_06x36
 source_url: https://www.shadertoy.com/view/MssXDn
 local_folder: assets/love-top-1000/000149-MssXDn-Camera_Obsession_1
 thumbnail: assets/love-top-1000/000149-MssXDn-Camera_Obsession_1/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/MssXDn-Camera_Obsession_1.png
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/MssXDn-Camera_Obsession_1.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Camera Obsession #1 主要归入 space-astronomy: 太空 / 星云 / 行星；fluid-smoke-particles: 流体 / 烟雾 / 粒子；postprocess-image: 后处理 / 图像滤镜。
+本地截图是黑底上的彩色光点轨迹：64 个粒子形成类似 Lissajous / 螺旋的环形路径，不同深度的粒子被渲染成不同大小的半透明 bokeh 圆斑，靠近焦点的点会出现六向衍射星芒。背景有多层横向和斜向光线，整体像在演示镜头焦距、散景圆和星芒伪影。
 
-原始标签包括：bokeh, camera, particles, stars, rainbow。
-
-原始描述线索：Playing around with camera calculations of varying levels of accuracy. Circles of confusion and totally fake diffraction stars for point lights.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：bokeh、camera、particles、stars、rainbow。原始描述提到 varying levels of camera accuracy、circles of confusion 和 fake diffraction stars。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+这是 single image pass，没有外部输入。代码很短，但主题明确：不做真实 3D 渲染，而是直接模拟相机成像几何。
 
-主要技术归类为：basic-fragment-shader: 基础片元着色。
+关键路径：
 
-- GLSL 行数：76
-- GLSL 字节数：2045
-- 主要函数名：`mainImage`, `palette`, `star`, `starline`
+- `palette()` 用三相正弦生成沿粒子序号变化的彩虹色。
+- `starline()` 根据相对 film 坐标、circle of confusion 半径和 film size 生成一条长衍射线。
+- `star()` 把 `starline()` 旋转成三组方向，叠出六角星芒。
+- `mainImage()` 对 `NumberOfParticles = 64` 个点做循环，粒子位置由三角函数曲线给出，然后通过薄透镜公式计算 `filmdistance`。
+- 每个粒子根据 `focaldistance`、`focallength`、`lensradius` 计算 `confradius`，也就是散景圆半径；片元落在圆内时叠加漫散景，另外叠加星芒贡献。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+它适合归为 camera effect / bokeh 教学样本：大部分效果来自“点光源投到胶片平面后的 blur kernel”，不是后处理模糊。
 
 Pass 结构如下：
 
@@ -49,24 +40,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-Camera Obsession #1 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+相机景深与衍射星芒粒子 shader。它用薄透镜近似计算粒子在胶片平面的 circle of confusion，再把点光源绘制成彩色散景圆和六向星芒，适合作为 bokeh、焦距、film size、点光源镜头伪影的短代码教学样本。
 
 ## 可复用技巧
 
-- 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。
+- 直接在屏幕空间绘制点光源散景时，用 `confradius` 控制圆斑大小，比整屏 blur 更便宜。
+- 把星芒写成可旋转的 1D line kernel，再叠加多个方向形成镜头衍射感。
+- 用物理量命名变量，例如 `focallength`、`filmsize`、`focaldistance`，能让短 shader 更容易解释。
+- 彩虹色粒子可以用相位错开的 sin palette，不需要纹理。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000149-MssXDn-Camera_Obsession_1/thumbnail.jpg
-- no external media dependency detected
+- 粒子数固定为 64，属于视觉演示而不是通用粒子系统。
+- 相机模型是简化版，没有真实光圈形状、遮挡、HDR bloom 或真实衍射。
+- 背景光线来自星芒函数累积，不适合直接作为真实摄影模拟结论。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 抽出 `confradius` 公式，写成相机/景深知识条目。
+- 增加一个可交互版，调整焦距、光圈半径和 film size。
+- 与已有 bloom / DOF shader 对比，区分“几何散景绘制”和“图像后处理模糊”。
 
 ## 结构化初稿来源
 

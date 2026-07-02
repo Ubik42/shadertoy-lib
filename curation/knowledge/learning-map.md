@@ -118,21 +118,21 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 
 | Topic | Count | Page |
 |---|---:|---|
-| Shader 基础与坐标系统 | 332 | [open](topics/shader-fundamentals.md) |
-| Raymarching / SDF | 474 | [open](topics/raymarching-sdf.md) |
-| Procedural Noise / fBM | 318 | [open](topics/procedural-noise.md) |
-| Fractal / Folding | 119 | [open](topics/fractal-folding.md) |
+| Shader 基础与坐标系统 | 335 | [open](topics/shader-fundamentals.md) |
+| Raymarching / SDF | 472 | [open](topics/raymarching-sdf.md) |
+| Procedural Noise / fBM | 320 | [open](topics/procedural-noise.md) |
+| Fractal / Folding | 117 | [open](topics/fractal-folding.md) |
 | Volumetric / Clouds / Atmosphere | 341 | [open](topics/volumetric-clouds.md) |
 | Water / Terrain / Nature | 266 | [open](topics/water-terrain-nature.md) |
-| Lighting / Materials | 449 | [open](topics/lighting-materials.md) |
+| Lighting / Materials | 448 | [open](topics/lighting-materials.md) |
 | Path Tracing / Ray Tracing | 82 | [open](topics/path-tracing.md) |
 | Postprocess / Image Filter | 246 | [open](topics/postprocessing.md) |
-| Multi-pass / Feedback | 205 | [open](topics/multi-pass-feedback.md) |
+| Multi-pass / Feedback | 204 | [open](topics/multi-pass-feedback.md) |
 | Simulation / Fluid State | 234 | [open](topics/simulation-fluid.md) |
-| Patterns / Geometry / Tiling | 258 | [open](topics/patterns-geometry.md) |
+| Patterns / Geometry / Tiling | 257 | [open](topics/patterns-geometry.md) |
 | Space / Fire / Energy | 209 | [open](topics/space-energy.md) |
-| Audio / Sound | 123 | [open](topics/audio-sound.md) |
+| Audio / Sound | 121 | [open](topics/audio-sound.md) |
 | Interaction / Game / UI | 216 | [open](topics/interaction-game-ui.md) |
-| Texture / Media Sampling | 464 | [open](topics/texture-media.md) |
-| Optimization / Code Golf | 78 | [open](topics/optimization-code-golf.md) |
+| Texture / Media Sampling | 462 | [open](topics/texture-media.md) |
+| Optimization / Code Golf | 79 | [open](topics/optimization-code-golf.md) |
 | Visual Composition / Style | 407 | [open](topics/visual-composition.md) |

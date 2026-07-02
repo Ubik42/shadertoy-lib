@@ -7,39 +7,31 @@ author: Tater
 source_url: https://www.shadertoy.com/view/fldXWS
 local_folder: assets/love-top-1000/000149-fldXWS-Cubic_Dispersal
 thumbnail: assets/love-top-1000/000149-fldXWS-Cubic_Dispersal/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/fldXWS-Cubic_Dispersal.png
+deep_status: reviewed_visual_and_code_interactive_note
 draft_source: curation/generated/shaders/fldXWS-Cubic_Dispersal.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Cubic Dispersal 主要归入 uncategorized: 未归类视觉效果。
+本地截图是一大片青色、蓝紫色、洋红色的小立方块阵列，像被递归切分后的城市地表或像素积木地形。每个矩形 cell 的高度和颜色不同，边缘有圆角和高光，远处逐渐密集。原始说明提到按住鼠标可以 reveal perspective，本地截图使用默认视角，预览为完整视觉但没有做交互视角抽检。
 
-原始标签包括：3d, raymarching, subdivision。
-
-原始描述线索：3d version of [url]https://www.shadertoy.com/view/stdGz4[/url]. I finally got around to finishing it. use mouse to reveal perspective.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：3d、raymarching、subdivision。描述说明它是 2D 版本的 3D extension，并引用了多个 subdivision / octree traversal 灵感来源。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+这是 single image pass。核心不是传统网格细分，而是在 shader 内递归切分 2D 区域，然后把切分结果挤出成 3D box SDF 进行 raymarch。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading。
+关键路径：
 
-- GLSL 行数：223
-- GLSL 字节数：6579
-- 主要函数名：`dibox`, `ebox`, `h11`, `mainImage`, `map`, `norm`, `pal`, `tanha`
+- `subdiv(vec2 p, float seed)` 从一个大矩形范围开始，按时间变化的 hash/sin 分割线递归切分区域，返回当前点所在 cell 的 center、dim、id 和面积。
+- `ebox()` 是 IQ 风格 box SDF，用于圆角立方块距离。
+- `map(vec3 p)` 调用 `subdiv(p.xz, seed)` 找到当前横截面 cell，再把 cell 的尺寸、id、时间扰动转成一组 box 距离和材质 id。
+- `dibox()` 根据 ray direction 估计当前 box cell 的可跳步距离，是减少细分阵列 marching 成本的关键。
+- `norm()` 对 `map()` 做中心差分获取法线。
+- `mainImage()` 建相机、处理 `iMouse` 交互旋转、执行最多 `STEPS = 164` 次 raymarch，然后用 palette、diffuse、specular、AO 和简化 SSS 进行上色。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 3
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 13
-- lightingMentions: 0
-- derivativeMentions: 0
+这个 shader 的学习重点是“对每个查询点动态算它属于哪个递归 cell”，而不是保存 subdivision 结果。它非常适合作为 procedural city / voxel field / recursive layout 的形态参考。
 
 Pass 结构如下：
 
@@ -49,24 +41,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-Cubic Dispersal 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+动态递归细分立方阵列 shader。它在片元中用 `subdiv()` 递归切分平面区域，再把每个 cell 挤出成不同高度和颜色的 box SDF，用 raymarch、AO、specular 与简化次表面散射渲染出彩色积木地表。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
+- 不需要保存 subdivision 树；对每个采样点重新遍历 split 规则，就能得到稳定 cell id 和尺寸。
+- 用 cell 体积、id 或 hash 控制颜色和高度，可以快速生成程序城市、方块地形或抽象数据地貌。
+- 对规则 box 阵列可加入 `dibox()` 这类 ray-to-cell-boundary 跳步估计，减少无效小步 raymarch。
+- 鼠标交互只控制相机，不影响核心生成逻辑，便于把效果改成固定视角展示。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000149-fldXWS-Cubic_Dispersal/thumbnail.jpg
-- no external media dependency detected
+- 代码注释中说明优化不多，`STEPS = 164` 对较弱设备可能偏重。
+- 交互视角依赖 `iMouse`，本批只验证默认视角截图。
+- 递归切分靠时间驱动，若用于静态设计资产，需要固定 `iTime` 或抽出 seed。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 与 `W3VXWc` 对照，整理 Tater / Shane 两种 subdivision traversal 写法差异。
+- 尝试固定时间和相机，导出为可复用 procedural block landscape 模板。
+- 把 `subdiv()` 抽成二维布局生成条目，供 UI/城市/镶嵌图案复用。
 
 ## 结构化初稿来源
 

@@ -1,76 +1,76 @@
 {
-  "generatedAt": "2026-07-02T11:18:53.697Z",
+  "generatedAt": "2026-07-02T11:27:25.245Z",
   "dataDir": "D:\\cs\\ubik_playground\\shadertoy-lib\\assets\\love-top-1000",
   "samples": [
     {
-      "id": "csdfD2",
-      "folder": "000151-csdfD2-Anisotropic_surface_reconstruct",
-      "name": "Anisotropic surface reconstruct",
+      "id": "4lSBzm",
+      "folder": "000149-4lSBzm-Weaved_3D_Truchet",
+      "name": "Weaved 3D Truchet",
       "reason": "requested",
-      "file": "csdfD2-Anisotropic_surface_reconstruct.png",
+      "file": "4lSBzm-Weaved_3D_Truchet.png",
       "canvas": {
         "canvas": true,
         "width": 804,
         "height": 452
       },
-      "screenshotBytes": 329581,
-      "url": "http://127.0.0.1:5180/preview/?id=csdfD2"
+      "screenshotBytes": 769300,
+      "url": "http://127.0.0.1:5180/preview/?id=4lSBzm"
     },
     {
-      "id": "wlsyzH",
-      "folder": "000150-wlsyzH-Moana_Water_Shader",
-      "name": "Moana Water Shader",
+      "id": "MssXDn",
+      "folder": "000149-MssXDn-Camera_Obsession_1",
+      "name": "Camera Obsession #1",
       "reason": "requested",
-      "file": "wlsyzH-Moana_Water_Shader.png",
+      "file": "MssXDn-Camera_Obsession_1.png",
       "canvas": {
         "canvas": true,
         "width": 804,
         "height": 452
       },
-      "screenshotBytes": 343726,
-      "url": "http://127.0.0.1:5180/preview/?id=wlsyzH"
+      "screenshotBytes": 192718,
+      "url": "http://127.0.0.1:5180/preview/?id=MssXDn"
     },
     {
-      "id": "wt3XDj",
-      "folder": "000150-wt3XDj-Castaway",
-      "name": "Castaway",
+      "id": "4lfcDr",
+      "folder": "000149-4lfcDr-Path_tracing_cornellbox_with_MIS",
+      "name": "Path tracing cornellbox with MIS",
       "reason": "requested",
-      "file": "wt3XDj-Castaway.png",
+      "file": "4lfcDr-Path_tracing_cornellbox_with_MIS.png",
       "canvas": {
         "canvas": true,
         "width": 804,
         "height": 452
       },
-      "screenshotBytes": 270628,
-      "url": "http://127.0.0.1:5180/preview/?id=wt3XDj"
+      "screenshotBytes": 297435,
+      "url": "http://127.0.0.1:5180/preview/?id=4lfcDr"
     },
     {
-      "id": "lslXW8",
-      "folder": "000150-lslXW8-2D_Vector_Graphics_Library",
-      "name": "2D Vector Graphics Library",
+      "id": "fldXWS",
+      "folder": "000149-fldXWS-Cubic_Dispersal",
+      "name": "Cubic Dispersal",
       "reason": "requested",
-      "file": "lslXW8-2D_Vector_Graphics_Library.png",
+      "file": "fldXWS-Cubic_Dispersal.png",
       "canvas": {
         "canvas": true,
         "width": 804,
         "height": 452
       },
-      "screenshotBytes": 163665,
-      "url": "http://127.0.0.1:5180/preview/?id=lslXW8"
+      "screenshotBytes": 438007,
+      "url": "http://127.0.0.1:5180/preview/?id=fldXWS"
     },
     {
-      "id": "ltlXzl",
-      "folder": "000150-ltlXzl-_SIG15_Fight_Club_End_Scene",
-      "name": "[SIG15] Fight Club End Scene",
+      "id": "W3VXWc",
+      "folder": "000149-W3VXWc-Random_Subdivision_Traversal",
+      "name": "Random Subdivision Traversal",
       "reason": "requested",
-      "file": "ltlXzl-_SIG15_Fight_Club_End_Scene.png",
+      "file": "W3VXWc-Random_Subdivision_Traversal.png",
       "canvas": {
         "canvas": true,
         "width": 804,
         "height": 452
       },
-      "screenshotBytes": 181095,
-      "url": "http://127.0.0.1:5180/preview/?id=ltlXzl"
+      "screenshotBytes": 410649,
+      "url": "http://127.0.0.1:5180/preview/?id=W3VXWc"
     }
   ]
 }

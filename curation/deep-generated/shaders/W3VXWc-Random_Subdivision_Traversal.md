@@ -7,39 +7,31 @@ author: Shane
 source_url: https://www.shadertoy.com/view/W3VXWc
 local_folder: assets/love-top-1000/000149-W3VXWc-Random_Subdivision_Traversal
 thumbnail: assets/love-top-1000/000149-W3VXWc-Random_Subdivision_Traversal/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/W3VXWc-Random_Subdivision_Traversal.png
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/W3VXWc-Random_Subdivision_Traversal.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Random Subdivision Traversal 主要归入 water-ocean: 水体 / 海面；cloud-sky-atmosphere: 云 / 天空 / 大气。
+本地截图是一片带鱼眼透视的彩色立方体街区，橙色、粉色、紫色方块在曲面般的地表上密集排列，部分方块顶部有凹槽。远处有高亮天空和柔和雾化，材质表面有塑料/糖果质感，边缘透出类似次表面散射的暖色。
 
-原始标签包括：raymarching, sss, random, scattering, subsurface, brdf, tessellation, subdivision, traversal。
-
-原始描述线索：Traversing an offset grid of randomly subdivided squares, then applying some BRDF and faux subsurface scattering.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：raymarching、sss、random、scattering、subsurface、brdf、tessellation、subdivision、traversal。描述说明它是在随机细分方格上 traversal，然后叠加 BRDF 和 faux subsurface scattering。
 
 ## 代码理解
 
-代码结构初判为 image + common，复杂度为 medium。
+这是 image + common 双 pass。`common.glsl` 放 BRDF 辅助函数，`image.glsl` 放随机细分 traversal、SDF、raymarch 和 shading。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；height-field: height-field / terrain tracing；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive。
+关键路径：
 
-- GLSL 行数：873
-- GLSL 字节数：27144
-- 主要函数名：`GGX_Schlick`, `G_Smith`, `cao`, `getDiff`, `getSpec`, `hash21`, `hash22`, `hash31`, `hash33`, `hf`, `mainImage`, `map`, `nr`, `opExtrusion`, `path`, `r2`, `rayLine`, `sBox`, `sky`, `smax`, `softShadow`, `subsurface`, `trace`
+- `common.glsl` 的 `GGX_Schlick()`、`G_Smith()`、`getSpec()`、`getDiff()` 实现简化 microfacet BRDF，用 Fresnel-Schlick、GGX NDF 和 Smith geometry term 组织高光。
+- `map(vec3 p)` 是核心：先把 `p.xz` 放进 offset grid，然后在每个 grid cell 内做多轮随机 split，维护 `left/right/dim/idd`，求出当前点对应的 subdivision cell。
+- `sBox()`、`opExtrusion()` 把当前 subdivision cell 变成挤出的 rounded box，并支持 `DISPLAY_HOLES` 在顶部挖槽。
+- `trace()` 不是只用普通 sphere tracing；它保存 `gDir/gCD/gP/gDim/gVal` 等全局状态，把 ray 到 cell wall 的距离纳入步进，减少穿越大量 cell 时的浪费。
+- `softShadow()`、`cao()`、`subsurface()` 通过二次采样距离场估算阴影、环境遮蔽和假次表面散射。
+- `mainImage()` 沿路径移动相机，命中后用 cell id 生成颜色，再组合 sky、sun diffuse、soft reflection、BRDF specular、bounce 和 SSS。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 7
-- noiseMentions: 4
-- raymarchMentions: 4
-- sdfMentions: 18
-- lightingMentions: 23
-- derivativeMentions: 0
+这个 shader 和 `fldXWS` 是互相呼应的 subdivision 样本：`fldXWS` 更像动态平面细分挤出，`W3VXWc` 更强调 traversal、材质和光照整合。
 
 Pass 结构如下：
 
@@ -50,28 +42,27 @@ Pass 结构如下：
 
 ## 重写简介
 
-Random Subdivision Traversal 是一个程序化水体或海面效果。代码结构属于 image + common，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、height-field / terrain tracing、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+随机细分透光方块 traversal shader。它把 offset grid 中的随机 subdivision cell 挤出成圆角方块，并在 raymarch 时记录 cell 边界、局部尺寸和 id，再叠加 GGX 风格 BRDF、软阴影、AO、假次表面散射和软反射，形成糖果色程序街区。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用高度场求交和法线估计构造地形、水面或海面。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 对随机细分结构，raymarch 时可保存 cell wall distance 和 cell-local 信息，避免每步都当作完全未知 SDF 场。
+- 把 BRDF 函数放在 `common.glsl`，能让主图像 pass 更集中在几何 traversal。
+- 顶部挖槽不需要布尔网格，直接在当前 cell 局部坐标里叠加另一个 `sBox()` 差集即可。
+- 假 SSS 可以通过沿光线/法线/视线方向采样少量距离场获得“半透明”错觉。
+- 与 `Cubic Dispersal` 一起看，能学习同一类 subdivision idea 在形态生成和材质表现上的两种侧重点。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000149-W3VXWc-Random_Subdivision_Traversal/thumbnail.jpg
-- no external media dependency detected
+- 代码体量大，含多套 hash、SSS 和反射开关，直接复用前需要先固定宏配置。
+- 假 SSS 只是视觉近似，不能代表真实体积散射。
+- 当前预览完整，但没有对宏 `DISPLAY_HOLES`、`SOFT_RELECTIONS`、`SUB` 的不同组合做截图对比。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 提炼 `map()` 中随机 split traversal 的伪代码，写入 subdivision 知识页。
+- 把 `fldXWS` 和本条建立成互相关联的学习路径。
+- 检查 soft reflections 对性能和视觉的具体影响。
 
 ## 结构化初稿来源
 

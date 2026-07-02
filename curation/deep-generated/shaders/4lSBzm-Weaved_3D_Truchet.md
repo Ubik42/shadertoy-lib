@@ -7,39 +7,31 @@ author: Shane
 source_url: https://www.shadertoy.com/view/4lSBzm
 local_folder: assets/love-top-1000/000149-4lSBzm-Weaved_3D_Truchet
 thumbnail: assets/love-top-1000/000149-4lSBzm-Weaved_3D_Truchet/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/4lSBzm-Weaved_3D_Truchet.png
+deep_status: reviewed_visual_and_code_texture_input
 draft_source: curation/generated/shaders/4lSBzm-Weaved_3D_Truchet.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Weaved 3D Truchet 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+本地截图是一片近距离三维编织体：大量粗管状 Truchet 弧线在地面上互相穿插，表面有棕金色、蓝灰色、白色环纹和凹凸纹理，强高光让它看起来像抛光陶瓷或蛇纹有机结构。画面不是平面图案，而是把六边形 Truchet/weave 拓扑映射成可 raymarch 的三维物体。
 
-原始标签包括：3d, raymarching, truchet, bump, weave。
-
-原始描述线索：Mapping a square Truchet pattern onto an overlapping, interwoven hexagonal Truchet object.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：3d、raymarching、truchet、bump、weave。原始描述明确说明核心是把 square Truchet pattern 映射到 overlapping / interwoven hexagonal Truchet object。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 high。
+这是 single image pass，输入 1 张纹理。主 pass 通过 `Truchet()` 在六边形格子中生成三条交织弧线及其高度关系，`m()` / `m2()` 把交织图案转成距离场，`mainImage()` 负责 raymarch、法线、光照、雾化和后处理。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+关键路径：
 
-- GLSL 行数：940
-- GLSL 字节数：31765
-- 主要函数名：`Truchet`, `bumpFunc`, `cAO`, `doBumpMap`, `eMap`, `getHex`, `hash`, `hash21`, `hash22`, `m`, `m2`, `mainImage`, `n3D`, `nr`, `path`, `polDist`, `r2`, `rotHue`, `sTruchet`, `shad`, `smax`, `tex3D`, `torDist`
+- `getHex()` 取得六边形格子的局部坐标和 cell id，后续所有随机旋转、弧线选择和高度变化都以它为基础。
+- `sTruchet()`、`polDist()`、`torDist()` 和 `Truchet()` 组合出六边形内三段弧线，并用 hash 控制每格的转向、层级和遮挡。
+- `m()` 是 raymarch 用的距离函数，返回地面与 Truchet 管线的最小距离；`m2()` 保留更多表面图案信息，用于 bump。
+- `bumpFunc()` / `doBumpMap()` 把原本昂贵的表面 Truchet 细节移出 raymarch loop，用梯度采样做 bump normal。
+- `tex3D()` 对 `iChannel0` 做 tri-planar 纹理投影，用法线权重混合三个轴向采样，避免普通 UV 展开。
+- `shad()`、`cAO()`、`eMap()`、`rotHue()` 提供软阴影、环境遮蔽、假环境反射和色相变化。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 3
-- noiseMentions: 13
-- raymarchMentions: 2
-- sdfMentions: 5
-- lightingMentions: 14
-- derivativeMentions: 3
+这个 shader 的工程价值在于把“2D 程序 pattern -> 3D 距离场主体 -> 表面 bump 细节”拆开处理，既保留复杂图案，又避免把全部装饰逻辑放进主 raymarch 循环。
 
 Pass 结构如下：
 
@@ -49,29 +41,27 @@ Pass 结构如下：
 
 ## 重写简介
 
-Weaved 3D Truchet 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+三维交织 Truchet 管线 shader。它用六边形 cell 坐标和随机弧线组合生成一组互相穿插的管状路径，再用 raymarch 渲染主体、tri-planar 纹理和程序 bump 强化表面细节，适合作为“二维图案立体化”和“复杂表面细节移出距离场主循环”的参考。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 先用 2D cell pattern 生成稳定拓扑，再把 pattern 作为 3D SDF 的横截面或高度控制。
+- 对昂贵装饰细节采用 bump mapping，不把所有微结构都塞进 raymarch distance function。
+- 用 tri-planar projection 给无 UV 的 SDF 物体贴材质，法线权重可以自然隐藏接缝。
+- 为 raymarch 物体保存 `objID` 或类似全局命中类型，便于地面、主体、边缘和材质走不同 shading 分支。
+- Shane 类 shader 常把注释写成小教程，适合人类学习时顺着函数层级读。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000149-4lSBzm-Weaved_3D_Truchet/thumbnail.jpg
-- large shader; manual follow-up recommended
+- 依赖一张外部纹理，本地已镜像并能正常预览，但移植时需要替换为等价纹理或改成全程序材质。
+- 代码体量较大，包含多套可切换实现和历史注释；复用时建议先抽出 `getHex()` + `Truchet()` + `m()` 的最小闭环。
+- 当前截图只验证了静态视觉，未做长时间性能统计。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 对比关闭 `NO_WEAVE`、`SHOW_GRID` 等宏后的结构差异。
+- 抽取一个最小 2D Truchet 到 3D bump 的教学版。
+- 检查纹理替换后材质是否仍能保持陶瓷/蛇纹质感。
 
 ## 结构化初稿来源
 
