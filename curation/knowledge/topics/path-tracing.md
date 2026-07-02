@@ -1,7 +1,7 @@
 # Path Tracing / Ray Tracing
 
 - Topic ID: `path-tracing`
-- Indexed shaders: 69
+- Indexed shaders: 84
 - Query: `npm run knowledge:query -- --topic=path-tracing --limit=12`
 
 ## Learning Use
@@ -54,15 +54,15 @@
 | Cook-Torrance | Cook-Torrance 材质教学 ray tracer | `XsXXDB` | xbe | 208 | [doc](../../deep-generated/shaders/XsXXDB-Cook-Torrance.md) | 一个 Cook-Torrance 材质教学 ray tracer。它在棋盘房间中摆放多组球体，用 Beckmann 分布、几何衰减、Fresnel、硬阴影、4 层反射和折射展示粗糙度、密度、反射与透明材质的差异。 |
 | Surfer Boy | 为固定镜头精心建模的多 pass SDF 卡通人物场景 | `ldd3DX` | iq | 205 | [doc](../../deep-generated/shaders/ldd3DX-Surfer_Boy.md) | 一个为固定镜头精心建模的多 pass SDF 卡通人物场景。背景、模糊、人物主体、手和冲浪板被拆成多个 pass 以降低编译与渲染压力，材质上用皮肤/板/指甲的定制 SDF、软阴影、AO 和暖冷补光做出动画电影式海滩肖像。 |
 | Filtering procedurals | 程序纹理抗锯齿教学 shader | `MdjGR1` | iq | 199 | [doc](../../deep-generated/shaders/MdjGR1-Filtering_procedurals.md) | 一个程序纹理抗锯齿教学 shader。它用 ray differentials 估计每个像素在命中表面的纹理覆盖范围，并只对程序纹理做自适应 supersampling，而不是对整个渲染和光照做高倍采样，从而以更低成本降低远处纹理闪烁。 |
-| Marble Marcher: SE | 把 Marble Marcher 移植到 Shadertoy... | `3lKyDR` | michael0884 | 195 | [doc](../../deep-generated/shaders/3lKyDR-Marble_Marcher_SE.md) | 一个把 Marble Marcher 移植到 Shadertoy 的多 buffer 游戏 shader。它用 SDF 分形做关卡和碰撞，用 buffer 保存键盘输入、物理与渲染状态，再用路径追踪/PBR 和文字菜单包装成可玩的互动作品。 |
 | Reprojection II | cubemap 重投影实验 | `Msf3z4` | P_Malin | 195 | [doc](../../deep-generated/shaders/Msf3z4-Reprojection_II.md) | 一个 cubemap 重投影实验。它用解析几何搭出室内庭院的柱子、楼层和地面，再把 cubemap 投射回这些表面，并用模糊环境图做反射，让一张环境图获得近似 3D 视差。 |
+| Marble Marcher: SE | 把 Marble Marcher 移植到 Shadertoy... | `3lKyDR` | michael0884 | 195 | [doc](../../deep-generated/shaders/3lKyDR-Marble_Marcher_SE.md) | 一个把 Marble Marcher 移植到 Shadertoy 的多 buffer 游戏 shader。它用 SDF 分形做关卡和碰撞，用 buffer 保存键盘输入、物理与渲染状态，再用路径追踪/PBR 和文字菜单包装成可玩的互动作品。 |
 | Ethereal | 短代码的体积分形渲染 | `ltB3DG` | Kali | 192 | [doc](../../deep-generated/shaders/ltB3DG-Ethereal.md) | 一个短代码的体积分形渲染。它用 kaliset 迭代生成密度，把许多球形切片沿视线累积，并通过时间/鼠标旋转获得柔和漂浮的星云质感。 |
 | [4k] Sync Cord - Revision 2020 | 音乐同步的 4k intro 风格 buffered rayt... | `Ws2cDD` | NuSan | 189 | [doc](../../deep-generated/shaders/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md) | 一个音乐同步的 4k intro 风格 buffered raytracing shader。Buffer A 负责随机相机、线缆/盒体求交、DOF 和多反射采样，Image pass 做屏幕空间扩散，最终得到蓝色粒噪隧道和节奏化灯光。 |
 | LEGO Denoising | 大型 LEGO 场景 denoising pipeline | `msG3zG` | Mathis | 188 | [doc](../../deep-generated/shaders/msG3zG-LEGO_Denoising.md) | 一个大型 LEGO 场景 denoising pipeline。它用 SDF volume 表达积木几何，主 buffer 生成 noisy path tracing/GI/反射/阴影数据，再通过 SVGF 和专门的反射、软阴影滤波 pass 逐步清理，最终做 ACES 输出；当前本地预览未成... |
 | More spheres | 简单但完整的彩球 path tracer | `lsX3DH` | reinder | 187 | [doc](../../deep-generated/shaders/lsX3DH-More_spheres.md) | 一个简单但完整的彩球 path tracer。它用解析球/平面求交生成大量随机球体，结合 DOF、motion blur、余弦半球采样和多次反弹，展示 path tracing 基础效果。 |
-| GLSL smallpt | GLSL 版 smallpt path tracer | `4sfGDB` | Zavie | 184 | [doc](../../deep-generated/shaders/4sfGDB-GLSL_smallpt.md) | 一个 GLSL 版 smallpt path tracer。它用解析 sphere 场景构造 Cornell box，在 buffer 中进行多材质路径追踪并跨帧累积样本，Image pass 只负责 gamma 校正显示。 |
-| Shiny sphere lights | 解析几何灯光 demo | `ltjGDd` | shaderology | 184 | [doc](../../deep-generated/shaders/ltjGDd-Shiny_sphere_lights.md) | 一个解析几何灯光 demo。它用 27 个球构成阵列，每秒选一个球作为发光球，结合解析相交、面积阴影、环境遮蔽和一次反射，展示球面光源在简单几何场景中的柔和阴影与高光。 |
 | Radiance Cascades | 把 Radiance Cascades 论文思路塞进 Shad... | `mtlBzX` | fad | 184 | [doc](../../deep-generated/shaders/mtlBzX-Radiance_Cascades.md) | 一个把 Radiance Cascades 论文思路塞进 Shadertoy 的交互式 2D GI demo。它用 buffer 存储用户绘制的 SDF/发光信息，用 cubemap 当作 cascade 数据纹理，在多个 cascade 层之间传播方向辐射，最后把 cascade 0 的 f... |
 | Light Propagation Volume | Shadertoy 版 32^3 Light Propagat... | `XdtSRn` | paniq | 184 | [doc](../../deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md) | 一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为遮蔽和反照率，再逐帧在体素邻居之间传播球谐表示的光通量，最终 raymarch 场景时从 LPV 中采样间接光。 |
+| GLSL smallpt | GLSL 版 smallpt path tracer | `4sfGDB` | Zavie | 184 | [doc](../../deep-generated/shaders/4sfGDB-GLSL_smallpt.md) | 一个 GLSL 版 smallpt path tracer。它用解析 sphere 场景构造 Cornell box，在 buffer 中进行多材质路径追踪并跨帧累积样本，Image pass 只负责 gamma 校正显示。 |
+| Shiny sphere lights | 解析几何灯光 demo | `ltjGDd` | shaderology | 184 | [doc](../../deep-generated/shaders/ltjGDd-Shiny_sphere_lights.md) | 一个解析几何灯光 demo。它用 27 个球构成阵列，每秒选一个球作为发光球，结合解析相交、面积阴影、环境遮蔽和一次反射，展示球面光源在简单几何场景中的柔和阴影与高光。 |
 | Photoreal Clouds | 用随机路径追踪思路渲染云体多次散射的 shader | `tlcSzs` | TekF | 181 | [doc](../../deep-generated/shaders/tlcSzs-Photoreal_Clouds.md) | 一个用随机路径追踪思路渲染云体多次散射的 shader。它没有为 bounce 单独写嵌套循环，而是在 marching 过程中按局部介质密度随机改变 ray 方向，让云、空气、地面和固体都参与同一套吸收、散射和发射模型，再通过自反馈 buffer 逐帧收敛。 |
 | Waterfall - Procedural GFX | 用 SDF 和渐进采样重现 Escher《Waterfall》... | `ts2cWD` | NuSan | 180 | [doc](../../deep-generated/shaders/ts2cWD-Waterfall_-_Procedural_GFX.md) | 一个用 SDF 和渐进采样重现 Escher《Waterfall》的 procedural graphics shader。它把不可能几何拆成水渠、房屋、水车、瀑布、阶梯等 SDF 模块，利用固定正交构图和重复/旋转制造视觉悖论，再通过自反馈采样、阴影和噪声 stroke 做出 4k intr... |

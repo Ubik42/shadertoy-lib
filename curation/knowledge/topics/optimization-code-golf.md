@@ -1,7 +1,7 @@
 # Optimization / Code Golf
 
 - Topic ID: `optimization-code-golf`
-- Indexed shaders: 68
+- Indexed shaders: 76
 - Query: `npm run knowledge:query -- --topic=optimization-code-golf --limit=12`
 
 ## Learning Use
@@ -59,9 +59,9 @@
 | Branchless Voxel Raycasting | branchless DDA 体素 raycaster | `4dX3zl` | fb39ca4 | 188 | [doc](../../deep-generated/shaders/4dX3zl-Branchless_Voxel_Raycasting.md) | 一个 branchless DDA 体素 raycaster。它把体素遍历中的“选择下一个轴”改写成向量 mask 运算，减少 GPU 上的分支分歧，并用程序体素场渲染灰白方块通道。 |
 | LEGO Denoising | 大型 LEGO 场景 denoising pipeline | `msG3zG` | Mathis | 188 | [doc](../../deep-generated/shaders/msG3zG-LEGO_Denoising.md) | 一个大型 LEGO 场景 denoising pipeline。它用 SDF volume 表达积木几何，主 buffer 生成 noisy path tracing/GI/反射/阴影数据，再通过 SVGF 和专门的反射、软阴影滤波 pass 逐步清理，最终做 ACES 输出；当前本地预览未成... |
 | More spheres | 简单但完整的彩球 path tracer | `lsX3DH` | reinder | 187 | [doc](../../deep-generated/shaders/lsX3DH-More_spheres.md) | 一个简单但完整的彩球 path tracer。它用解析球/平面求交生成大量随机球体，结合 DOF、motion blur、余弦半球采样和多次反弹，展示 path tracing 基础效果。 |
+| Motion Blur Visualization | 极简 motion blur 教学 shader | `XdXXz4` | HLorenzi | 184 | [doc](../../deep-generated/shaders/XdXXz4-Motion_Blur_Visualization.md) | 一个极简 motion blur 教学 shader。它把同一个运动圆盘分成六列，分别展示不同帧率下的离散采样和时间积分结果，用 32 次历史采样近似曝光时间内的模糊。 |
 | Noise Lab (3D) | 3D noise lab 教学 shader | `4sc3z2` | candycat | 184 | [doc](../../deep-generated/shaders/4sc3z2-Noise_Lab_3D_.md) | 一个 3D noise lab 教学 shader。它在同一场景中实现 value/perlin/simplex noise，并展示普通累加、绝对值累加、sin 变体等组合如何生成云、火、大理石和球体纹理。 |
 | Planet Fall | 基于球面 Fibonacci 分布的有机星球 raymarch... | `lltBWB` | iq | 184 | [doc](../../deep-generated/shaders/lltBWB-Planet_Fall.md) | 一个基于球面 Fibonacci 分布的有机星球 raymarch shader。它把球面方向映射到最近的 Fibonacci 采样点，在局部坐标中重复 capsule 形状，形成类似秋季树冠/纤维簇的球形结构，再用软阴影和环境遮蔽强化厚度。 |
-| Motion Blur Visualization | 极简 motion blur 教学 shader | `XdXXz4` | HLorenzi | 184 | [doc](../../deep-generated/shaders/XdXXz4-Motion_Blur_Visualization.md) | 一个极简 motion blur 教学 shader。它把同一个运动圆盘分成六列，分别展示不同帧率下的离散采样和时间积分结果，用 32 次历史采样近似曝光时间内的模糊。 |
 | ♫ Sailing Beyond - Hyper Tunnel | demoscene 风格的音乐隧道 shader | `4t2cR1` | patu | 182 | [doc](../../deep-generated/shaders/4t2cR1-_Sailing_Beyond_-_Hyper_Tunnel.md) | 一个 demoscene 风格的音乐隧道 shader。它用弯曲路径驱动相机和隧道轴线，用噪声扰动双圆柱形成体积壁面，再通过音乐流调节亮度和雾色，产生高速穿越彩色云隧道的效果。 |
 | Spherical voronoi | 球面 Voronoi 分布算法可视化 | `MtBGRD` | mattz | 180 | [doc](../../deep-generated/shaders/MtBGRD-Spherical_voronoi.md) | 一个球面 Voronoi 分布算法可视化。它把均匀点先放在 cube faces 上，再用 tangent warp 映射到球面，并在每个命中点附近跨面搜索候选 cell，用球面距离和二等分线画出比普通 3D lattice 更均匀的 spherical Voronoi。 |
 | Cloud raymarching | 教学型体积云 marcher | `WslGWl` | edo_m18 | 176 | [doc](../../deep-generated/shaders/WslGWl-Cloud_raymarching.md) | 一个教学型体积云 marcher。它用 FBM 密度函数定义球状云团，沿视线固定步长积分密度和透射率，必要时再沿太阳方向做短距离 light marching，展示云体渲染中 density、absorption、transmittance 和 opacity 的基本关系。 |

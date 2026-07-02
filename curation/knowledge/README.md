@@ -22,11 +22,11 @@ npm run knowledge:build
 
 ## Current State
 
-- Indexed shaders: 612
+- Indexed shaders: 663
 - Active topics: 18
 - With render samples: 612
-- With local source folders: 612
-- Complete preview records: 514
+- With local source folders: 663
+- Complete preview records: 555
 
 ## AI Entry Points
 

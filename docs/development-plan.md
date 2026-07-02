@@ -5,8 +5,9 @@
 ## 当前基线
 
 - 本地工程已重命名为 `shadertoy-lib`。
-- 主数据集 `assets/love-top-1000` 当前 catalog 为 663 个 shader。
-- 中文深读知识库当前覆盖 612 个 shader。
+- 主数据集 `assets/love-top-1000` 当前 catalog 为 663 个 shader，长期目标仍是补到 Shadertoy love 排序前 1000。
+- 当前 crawl 断点为 `assets/love-top-1000/.crawl-state.json` 中的 `love.from = 660`。
+- 中文深读知识库当前覆盖 663 个 shader：612 条人工深读，51 条 `structured_draft_from_generated_card` 结构化草稿。
 - 已生成 663 条中文副标题：`curation/knowledge/generated/shader-subtitles.json`。
 - 已生成 663 条本地预览能力矩阵：`curation/knowledge/generated/preview-capabilities.json`。
 - Web 查看器已支持本地渲染、中文分析、GLSL 源码、深读原文和原始信息查看。
@@ -17,7 +18,24 @@
 
 ## P0：当前明确未完成
 
-### 1. 声音与媒体运行时
+### 1. Top 1000 补抓
+
+当前限制：
+
+- 2026-07-02 继续从 663 条恢复抓取时，Chrome CDP 可用，但 Shadertoy `/signin` 进入 Cloudflare `Just a moment...` 等待页。
+- 爬虫没有写入半截数据，Git 工作区保持干净；下一次在 Chrome 里完成人工验证后可以继续从断点恢复。
+
+已完成：
+
+- `scripts/scrape-love-top-1000.ps1` 已配置 `love` 排序、目标 1000、媒体镜像和监督重启。
+- 断点恢复文件保留当前进度，避免重复抓取已有 663 条。
+
+待做：
+
+- 在项目专用 Chrome 中完成 Shadertoy/Cloudflare 登录验证后，继续执行 `.\scripts\scrape-love-top-1000.ps1 -Target 1000 -DelayMs 5000`。
+- 新增 shader 后运行 `npm run ingest:catalog-rebuild -- assets/love-top-1000`、`npm run curation:batch`、`npm run curation:deep-draft-backfill`、`npm run knowledge:build`。
+
+### 2. 声音与媒体运行时
 
 当前限制：
 
@@ -41,17 +59,23 @@
 - 补一组音频、音乐流、视频、webcam、mic 和 volume shader 的人工验证样本。
 - 继续补外部音乐流镜像资源，减少 synthetic fallback。
 
-### 2. 剩余中文深读
+### 3. 剩余中文深读
 
-当前 663 个 shader 中还有 51 个没有深读 Markdown，只能靠 metadata 规则生成副标题。
+当前 663 个 shader 已全部有 `curation/deep-generated/shaders/*.md` 文档。其中 51 个是由 `curation/generated` 转入的结构化草稿，状态为 `structured_draft_from_generated_card`，可检索但还需要截图和源码人工复核。
+
+已完成：
+
+- 为尾部缺失的 51 个 shader 生成结构化中文草稿。
+- 刷新 `curation/deep-generated/README.md`，状态更新为 663 / 663。
+- 重新生成 AI 知识索引，`shader-index.json/jsonl` 已包含 663 条记录。
 
 待做：
 
-- 为剩余 51 个 shader 生成 `curation/deep-generated/shaders/*.md`。
+- 将 51 条结构化草稿逐步升级为人工深读文档。
 - 对 Top 200 深读做一次人工抽检，统一术语、分类和可复用技巧写法。
 - 对复杂 shader 标记二次深读需求，例如 path tracing、fluid、reaction diffusion、多 pass feedback、音频生成。
 
-### 3. AI 调用入口
+### 4. AI 调用入口
 
 当前已经有 JSON/JSONL 和 `knowledge:query`，但还不是完整的“AI 可调用服务”。
 
@@ -64,7 +88,7 @@
 
 ## P1：架构与维护
 
-### 4. 脚本模块化
+### 5. 脚本模块化
 
 当前 `scripts/build-knowledge-index.ts` 和 `preview/main.ts` 已经偏大，后续功能继续堆进去会难维护。
 
@@ -84,7 +108,7 @@
   - capability badges
 - 将 `scripts/` 进一步按 `ingest/`、`knowledge/`、`curation/`、`render/` 分目录。
 
-### 5. 渲染能力矩阵
+### 6. 渲染能力矩阵
 
 当前已经有机器可读 capability matrix，并已接入 Web 查看器。
 
@@ -100,7 +124,7 @@
 - `render:samples` 按能力类别抽样验证。
 - 对音频、视频、volume 样本做人工抽检，继续校正规则。
 
-### 6. 自动化测试
+### 7. 自动化测试
 
 当前主要靠 `typecheck`、`build` 和手工 Playwright 验证。
 
@@ -111,7 +135,7 @@
 - 给典型 shader 增加 canvas 非空检查。
 - 给知识库生成增加 schema 校验。
 
-### 7. RenderDoc GPU 证据包
+### 8. RenderDoc GPU 证据包
 
 RenderDoc 源码已拉取到 `D:\_reference\github\baldurk\renderdoc`，适合作为本地 shader 数据库的可选 GPU 证据层。它不替代本地渲染器，而是给重点 shader 增加 `.rdc` 捕获、最终输出、中间 render target、drawcall、pipeline state 和 resource table。
 
@@ -126,7 +150,7 @@ RenderDoc 源码已拉取到 `D:\_reference\github\baldurk\renderdoc`，适合�
 
 ## P2：体验增强
 
-### 8. Web 查看器增强
+### 9. Web 查看器增强
 
 待做：
 
@@ -136,7 +160,7 @@ RenderDoc 源码已拉取到 `D:\_reference\github\baldurk\renderdoc`，适合�
 - 同屏显示截图、实时渲染和中文分析。
 - 对未支持媒体的 shader 给出清晰的缺失资源列表。
 
-### 9. Shader 改写与实验管理
+### 10. Shader 改写与实验管理
 
 当前自定义实验已清掉，没有正式的实验管理结构。
 
@@ -147,7 +171,7 @@ RenderDoc 源码已拉取到 `D:\_reference\github\baldurk\renderdoc`，适合�
 - 支持从现有 shader 复制出 variant，再用本地 viewer 打开。
 - 对生成/改写结果做版本记录，避免临时文件散落在 preview 目录。
 
-### 10. 数据与报告刷新
+### 11. 数据与报告刷新
 
 待做：
 
@@ -157,9 +181,10 @@ RenderDoc 源码已拉取到 `D:\_reference\github\baldurk\renderdoc`，适合�
 
 ## 建议执行顺序
 
-1. 补齐剩余 51 个中文深读，保证知识库全量可读。
-2. 拆分 `build-knowledge-index.ts`，避免知识库逻辑继续膨胀。
-3. 做 `knowledge:serve`，把当前知识库变成稳定的本地 AI 调用入口。
-4. 按 capability 类别扩展 `render:samples` 抽样验证。
-5. 按 capability 类别继续做音频、视频、webcam、mic 和 volume 人工抽检。
-6. RenderDoc 证据包保持为后续可选增强，先不进入当前主线。
+1. 完成 Shadertoy/Cloudflare 人工验证后继续补抓到 1000。
+2. 每批新增 shader 后跑 `curation:batch`、`curation:deep-draft-backfill` 和 `knowledge:build`。
+3. 将 51 条结构化草稿逐步升级为人工深读文档。
+4. 拆分 `build-knowledge-index.ts`，避免知识库逻辑继续膨胀。
+5. 做 `knowledge:serve`，把当前知识库变成稳定的本地 AI 调用入口。
+6. 按 capability 类别扩展 `render:samples` 抽样验证。
+7. RenderDoc 证据包保持为后续可选增强，先不进入当前主线。

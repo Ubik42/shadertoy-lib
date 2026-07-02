@@ -18,21 +18,21 @@ assets/love-top-1000
 
 ## 当前进度
 
-截至本次暂停时，已落盘：
+截至 2026-07-02 本轮恢复尝试后，已落盘：
 
-- shader：383
-- 缩略图：383
-- 媒体文件：68
-- 媒体体积：约 53.6 MB
-- 断点：`love.from = 384`
+- shader：663
+- 中文深读/结构化草稿：663
+- 知识索引记录：663
+- 本地预览能力记录：663
+- 断点：`love.from = 660`
 
 断点文件：
 
 ```json
 {
   "love": {
-    "from": 384,
-    "saved": 383
+    "from": 660,
+    "saved": 659
   }
 }
 ```
@@ -84,6 +84,21 @@ assets/love-top-1000
 
 - 普通 Cloudflare JS 等待页有机会由真实 Chrome 自然通过。
 - 明确的人机验证仍需要人工处理。
+
+### 2026-07-02 再次恢复时卡在 Cloudflare
+
+本轮继续执行时，Chrome CDP 正常可用，爬虫能连接 `http://127.0.0.1:9222`，但访问 `/signin` 后停在 Cloudflare `Just a moment...`：
+
+- 短跑测试目标：`SCRAPE_LIMIT=670`
+- 当前 catalog：663
+- 新增写入：0
+- Git 工作区：无半截抓取产物
+
+处理：
+
+- 结束等待中的 `ingest:scrape` 进程，保留断点。
+- 先推进本地分析链路，把剩余 51 条缺失深读转成 `structured_draft_from_generated_card` 草稿，并刷新知识库到 663 条。
+- 下一次需要先在项目专用 Chrome 里完成 Shadertoy/Cloudflare 登录验证，再继续跑抓取脚本。
 
 ### 断点状态可能落后于 catalog
 
