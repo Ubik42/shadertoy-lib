@@ -7,39 +7,32 @@ author: nimitz
 source_url: https://www.shadertoy.com/view/wl3czN
 local_folder: assets/love-top-1000/000147-wl3czN-Day_at_the_Lake
 thumbnail: assets/love-top-1000/000147-wl3czN-Day_at_the_Lake/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/wl3czN-Day_at_the_Lake.png
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_lake
 draft_source: curation/generated/shaders/wl3czN-Day_at_the_Lake.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Day at the Lake 主要归入 water-ocean: 水体 / 海面；cloud-sky-atmosphere: 云 / 天空 / 大气；terrain-nature: 地形 / 自然景观；space-astronomy: 太空 / 星云 / 行星；abstract-pattern: 抽象图案 / 程序纹理。
+本地截图是日落/傍晚湖景：远处有低山和树线，中景是平静湖面反射天空，左侧太阳接近地平线，天空有粉橙色体积云。画面不像单纯 sky shader，而是地形、云层、湖面反射和 tone mapping 的综合自然场景。
 
-原始标签包括：volumetric, ao, screenspace, technique, curvature, cyclicnoise。
-
-原始描述线索：Terrain, volumetric clouds and lake with reflections without the use of textures or hash functions for noise.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述强调：不使用纹理或 hash noise，而是用 cyclic noise 生成 terrain、volumetric clouds 和 lake reflections。
 
 ## 代码理解
 
-代码结构初判为 buffer + image，复杂度为 high。
+这是 Common + Buffer A + Buffer B + Image。Common 放相机、cyclic noise、地形、云、水面和天空函数；Buffer A 渲染 sky/terrain，Buffer B 做水面反射用的预模糊；Image 合成湖面反射、曝光、gamma 和暗角。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+关键路径：
 
-- GLSL 行数：749
-- GLSL 字节数：24216
-- 主要函数名：`Hammersley`, `basis`, `cloudMap`, `curvM`, `cyclic3D`, `cyclic3DSimp`, `cyclicOctave`, `getClouds`, `getRay`, `getSky`, `getSun`, `getThickness`, `importanceSampleGGX`, `intcPlane`, `linstep`, `mainImage`, `map`, `mapSimp`, `march`, `marchSimp`, `normal`, `radicalInverse_VdC`, `render`, `rot2`, `rot_x`, `rot_y`, `rot_z`, `shade`, `shadow`, `sunPos`, `waterDsp`, `waterMap`, `water_normal`
+- `cyclicOctave()`、`cyclic3D()`、`cyclic3DSimp()` 是 nimitz 的 cyclic noise 核心，用周期三角/正弦函数递归变形坐标，代替传统 hash noise。
+- `map()` / `mapSimp()` 用 cyclic noise 生成山地高度场，`march()` / `marchSimp()` 分别用于主地形和水面反射的简化求交。
+- `cloudMap()` 生成云密度和近似导数，`getClouds()` 用 85 步体积采样合成云，并根据太阳方向、天空颜色和云内差分估计光照。
+- `getSky()` 是简化大气散射/天空模型，结合 ozone、Rayleigh、Mie 和 sun coefficient。
+- `curvM()` 以 9 次 terrain fetch 估计多尺度曲率/环境遮蔽，用于地形明暗变化。
+- `waterDsp()` / `water_normal()` 用 cyclic noise 和动态间距差分生成水面法线。
+- Image pass 在湖面命中时用 GGX importance sampling 从模糊后的 Buffer B 读取屏幕空间反射，再和水下/天空色按 Fresnel 混合。
 
-- bufferReads: 0
-- textureSamples: 3
-- loops: 11
-- noiseMentions: 11
-- raymarchMentions: 2
-- sdfMentions: 16
-- lightingMentions: 10
-- derivativeMentions: 4
+这个样本适合学习“自然景观一体化 shader”：同一种 cyclic noise 同时支撑地形、云和水面，多个 pass 则解决水面反射和后处理。
 
 Pass 结构如下：
 
@@ -52,26 +45,27 @@ Pass 结构如下：
 
 ## 重写简介
 
-Day at the Lake 是一个程序化水体或海面效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、volumetric rendering、lighting / material shading、path tracing / ray tracing。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Nimitz 风格 cyclic noise 湖景 shader。它用无 hash 的 cyclic noise 同时生成地形、体积云和水面扰动，通过 Buffer A 渲染天空/山地，Buffer B 预模糊反射，Image pass 用 GGX 屏幕空间采样合成湖面 Fresnel 反射。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 同一套 noise 思路贯穿地形、云和水面，能让自然场景的纹理语言统一。
+- 水面反射可以先把主场景模糊，再用 GGX 采样屏幕空间反射，成本比真实二次场景渲染低。
+- 体积云可用密度导数参与光照，避免只靠密度造成的平涂感。
+- 多尺度 curvature/ao 能让程序山地在无贴图情况下获得地形层次。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000147-wl3czN-Day_at_the_Lake/thumbnail.jpg
-- no external media dependency detected
+- 源码声明 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，复用到产品或素材库时要按限制处理。
+- 该 shader 编译和运行成本较高，云采样、水面反射和地形 marching 都比较重。
+- 屏幕空间反射无法反射屏幕外内容，水面角度变化时会有近似误差。
+- 自动截图只验证默认相机和时间点，没有抽检鼠标视角。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 把 cyclic noise 单独整理成自然景观专题，和传统 fbm/hash noise 对比。
+- 和 `Misty Lake`、`Where the River Goes`、`Himalayas` 建立湖景/山地学习路线。
+- 评估 viewer 是否要给高成本 multi-pass shader 标记首帧等待时间。
 
 ## 结构化初稿来源
 

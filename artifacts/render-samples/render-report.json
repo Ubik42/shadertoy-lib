@@ -1,76 +1,20 @@
 {
-  "generatedAt": "2026-07-02T11:46:03.000Z",
+  "generatedAt": "2026-07-02T11:52:15.565Z",
   "dataDir": "D:\\cs\\ubik_playground\\shadertoy-lib\\assets\\love-top-1000",
   "samples": [
     {
-      "id": "4s23WK",
-      "folder": "000147-4s23WK-Swirly_Thing",
-      "name": "Swirly Thing",
+      "id": "slSXRW",
+      "folder": "000147-slSXRW-Production_Sky_Rendering",
+      "name": "Production Sky Rendering",
       "reason": "requested",
-      "file": "4s23WK-Swirly_Thing.png",
+      "file": "slSXRW-Production_Sky_Rendering.png",
       "canvas": {
         "canvas": true,
         "width": 804,
         "height": 452
       },
-      "screenshotBytes": 263350,
-      "url": "http://127.0.0.1:5180/preview/?id=4s23WK"
-    },
-    {
-      "id": "4ljGRd",
-      "folder": "000147-4ljGRd-Annotated_Ray_Tracing",
-      "name": "Annotated Ray Tracing",
-      "reason": "requested",
-      "file": "4ljGRd-Annotated_Ray_Tracing.png",
-      "canvas": {
-        "canvas": true,
-        "width": 804,
-        "height": 452
-      },
-      "screenshotBytes": 84489,
-      "url": "http://127.0.0.1:5180/preview/?id=4ljGRd"
-    },
-    {
-      "id": "4sdGzs",
-      "folder": "000147-4sdGzs-Radiolarian_3",
-      "name": "Radiolarian #3",
-      "reason": "requested",
-      "file": "4sdGzs-Radiolarian_3.png",
-      "canvas": {
-        "canvas": true,
-        "width": 804,
-        "height": 452
-      },
-      "screenshotBytes": 117634,
-      "url": "http://127.0.0.1:5180/preview/?id=4sdGzs"
-    },
-    {
-      "id": "Dtl3WS",
-      "folder": "000147-Dtl3WS-Path_Tracing_Disney_BSDF_",
-      "name": "Path Tracing (Disney BSDF)",
-      "reason": "requested",
-      "file": "Dtl3WS-Path_Tracing_Disney_BSDF_.png",
-      "canvas": {
-        "canvas": true,
-        "width": 804,
-        "height": 452
-      },
-      "screenshotBytes": 545632,
-      "url": "http://127.0.0.1:5180/preview/?id=Dtl3WS"
-    },
-    {
-      "id": "7tKGRc",
-      "folder": "000147-7tKGRc-Straight_Flagstone_Tiles",
-      "name": "Straight Flagstone Tiles",
-      "reason": "requested",
-      "file": "7tKGRc-Straight_Flagstone_Tiles.png",
-      "canvas": {
-        "canvas": true,
-        "width": 804,
-        "height": 452
-      },
-      "screenshotBytes": 543717,
-      "url": "http://127.0.0.1:5180/preview/?id=7tKGRc"
+      "screenshotBytes": 4784,
+      "url": "http://127.0.0.1:5180/preview/?id=slSXRW"
     }
   ]
 }

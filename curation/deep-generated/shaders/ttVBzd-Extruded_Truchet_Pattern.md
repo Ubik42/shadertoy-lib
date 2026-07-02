@@ -7,39 +7,32 @@ author: Shane
 source_url: https://www.shadertoy.com/view/ttVBzd
 local_folder: assets/love-top-1000/000147-ttVBzd-Extruded_Truchet_Pattern
 thumbnail: assets/love-top-1000/000147-ttVBzd-Extruded_Truchet_Pattern/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/ttVBzd-Extruded_Truchet_Pattern.png
+deep_status: reviewed_visual_and_code_sdf_truchet
 draft_source: curation/generated/shaders/ttVBzd-Extruded_Truchet_Pattern.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Extruded Truchet Pattern 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+本地截图是一个斜视角的挤出 Truchet 瓷砖图案：蓝色网格地板上铺着白色圆润管线、金色岛状块和圆形标记点，黑色描边强化了卡通/插画感。它看起来像 2D Truchet 图案被压出厚度后再做 raymarch 光照，而不是普通平面贴图。
 
-原始标签包括：grid, raymarch, blob, truchet, pattern, extrude。
-
-原始描述线索：A basic extruded square grid-based blobby Truchet pattern.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述是 basic extruded square grid-based blobby Truchet pattern，源码注释也强调它从几行 2D blobby Truchet 扩展到真实 3D visual。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是 single image pass。核心是先定义 2D Truchet SDF，再用 extrusion 转成 3D SDF，最后用 raymarch、AO、soft shadow 和 toon-like coloring 渲染。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive。
+关键路径：
 
-- GLSL 行数：425
-- GLSL 字节数：14065
-- 主要函数名：`calcAO`, `dist`, `hash21`, `m`, `mainImage`, `nr`, `opExtrusion`, `rot2`, `softShadow`, `tr`
+- `hash21()` 根据格子坐标随机决定 tile 方向和偏移。
+- `dist(vec2 p)` 和 `tr(vec2 p)` 生成 2D blobby Truchet 距离场：圆弧、圆点和边界都在这里组织。
+- `opExtrusion(sdf, pz, h, sf)` 把 2D 距离场沿 z 方向挤出，并给侧边/顶面保留一定圆润过渡。
+- `m(vec3 p)` 是场景 map：对网格坐标做旋转/偏移，计算挤出 Truchet、背板、圆形 beacon 等对象。
+- 主循环里用 `m(o+r*t)` 做 sphere tracing，并累积一点 glow。
+- 命中后 `nr()` 做法线，`calcAO()` 和 `softShadow()` 给厚度和接触阴影。
+- 末端根据对象 id/距离场分层给蓝色地板、金色 face、白色边缘和黑描边上色。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 3
-- noiseMentions: 1
-- raymarchMentions: 1
-- sdfMentions: 2
-- lightingMentions: 10
-- derivativeMentions: 0
+这个样本适合学习“2D 图案如何挤出成可光照 3D 物体”：先保证 2D SDF 清晰，再用 extrusion 和对象 id 处理厚度、顶面、侧面和底面边缘。
 
 Pass 结构如下：
 
@@ -49,26 +42,27 @@ Pass 结构如下：
 
 ## 重写简介
 
-Extruded Truchet Pattern 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+挤出式 Truchet SDF shader。它把 square-grid blobby Truchet 的 2D 距离场通过 `opExtrusion` 转成有厚度的 3D 结构，再用 raymarch、AO、软阴影、描边和分层配色渲染成插画式瓷砖图案。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 复杂 3D 装饰图案可以从 2D SDF 开始，先得到稳定局部距离，再统一挤出。
+- `opExtrusion` 是把 logo、花纹、tile、字形转成 3D relief 的常用桥接函数。
+- 对象 id 或距离分层对 Truchet 很重要，否则顶面、侧边、地板和标记点会混在一起。
+- toon-like 描边可用距离场边缘和光照边界叠加实现，不必单独做后处理 pass。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000147-ttVBzd-Extruded_Truchet_Pattern/thumbnail.jpg
-- no external media dependency detected
+- 本地源码没有明显许可声明，复用前需要回到原始页面确认授权。
+- 它是特定 square-grid Truchet，不是通用 SVG/字体挤出器。
+- 圆润厚度、描边和配色大量依赖 magic numbers，换图案后需要重新调。
+- 自动截图只验证默认视角，未检查动画周期中的旋转变化。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 和 `Truchet + Kaleidoscope FTW`、`Dual 3D Truchet Tiles`、`Weaved 3D Truchet` 做 Truchet 专题。
+- 抽出 2D-SDF-to-extrusion 最小模板，用于 UI 图标、装饰纹样和 logo relief。
+- 对比平面 Truchet 与挤出 Truchet 的可读性差异。
 
 ## 结构化初稿来源
 

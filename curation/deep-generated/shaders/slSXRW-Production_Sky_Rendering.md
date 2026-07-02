@@ -7,39 +7,32 @@ author: AndrewHelmer
 source_url: https://www.shadertoy.com/view/slSXRW
 local_folder: assets/love-top-1000/000147-slSXRW-Production_Sky_Rendering
 thumbnail: assets/love-top-1000/000147-slSXRW-Production_Sky_Rendering/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/slSXRW-Production_Sky_Rendering.png
+deep_status: reviewed_code_local_preview_issue_production_sky
 draft_source: curation/generated/shaders/slSXRW-Production_Sky_Rendering.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Production Sky Rendering 主要归入 cloud-sky-atmosphere: 云 / 天空 / 大气。
+本地截图在 12 秒和单独 30 秒 settle 后仍是黑屏，只显示 viewer pass badge，因此当前不能可靠展示预期天空效果。源码和原始描述表明它应实现 Hillaire 2020 “A Scalable and Production Ready Sky and Atmosphere Rendering Technique” 的 sky-view LUT 版本，包含 transmittance LUT、多重散射近似 LUT、sky-view LUT 和最终 sun/bloom/tonemap 输出。
 
-原始标签包括：sun, sky, atmosphere, physical。
-
-原始描述线索：Sky implementation of "A Scalable and Production Ready Sky and Atmosphere Rendering Technique", Hillaire (2020), with multiple scattering approximation. Doesn't implement aerial perspective froxels.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+本条按源码复核为主，标记为 local preview issue。静态 capability 规则认为 buffer 输入可支持，但实际本地运行可能在 LUT 尺寸、buffer 通道初始化、pass 顺序或 iChannelResolution 处理上仍有问题。
 
 ## 代码理解
 
-代码结构初判为 multi-buffer renderer，复杂度为 high。
+这是 Common + Buffer A + Buffer B + Buffer C + Image 的生产级天空近似结构。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+关键路径：
 
-- GLSL 行数：485
-- GLSL 字节数：18533
-- 主要函数名：`getMiePhase`, `getMulScattValues`, `getRayleighPhase`, `getScatteringValues`, `getSphericalDir`, `getSunAltitude`, `getSunDir`, `getSunTransmittance`, `getValFromMultiScattLUT`, `getValFromSkyLUT`, `getValFromTLUT`, `jodieReinhardTonemap`, `mainImage`, `rayIntersectSphere`, `raymarchScattering`, `safeacos`, `sunWithBloom`
+- Common 定义地球/大气半径、view position、`tLUTRes`、`msLUTRes`、`skyLUTRes`、Rayleigh/Mie/ozone 系数、太阳高度动画和查表函数。
+- `getScatteringValues()` 根据海拔高度计算 Rayleigh scattering、Mie scattering 和 extinction，臭氧吸收在 25km 附近加权。
+- Buffer A 生成 Transmittance LUT：`getSunTransmittance()` 从任意高度/太阳天顶角向太阳方向积分 extinction。
+- Buffer B 生成 multiple-scattering LUT：`getMulScattValues()` 对半球方向做 8x8 采样，并用论文 Eq. 10 风格的 `psi = lum / (1 - f_ms)` 得到多重散射近似。
+- Buffer C 生成 sky-view LUT：`raymarchScattering()` 从 viewPos 沿 altitude/azimuth 映射的 ray 积分散射，并查 Buffer A/B。
+- Image pass 用 `getValFromSkyLUT()` 根据当前相机 ray 查询 sky LUT，再叠加 `sunWithBloom()`、transmittance、Jodie Reinhard tonemap 和 gamma。
+- 源码明确说明它不实现 aerial perspective froxels，也只处理大气内部视角。
 
-- bufferReads: 0
-- textureSamples: 1
-- loops: 5
-- noiseMentions: 0
-- raymarchMentions: 1
-- sdfMentions: 1
-- lightingMentions: 0
-- derivativeMentions: 0
+这个样本适合学习“生产级天空的 LUT 拆分思路”，价值在架构而不是当前本地截图。
 
 Pass 结构如下：
 
@@ -53,26 +46,27 @@ Pass 结构如下：
 
 ## 重写简介
 
-Production Sky Rendering 是一个以程序几何为核心的三维 shader。代码结构属于 multi-buffer renderer，主要技术线索包括 raymarching / sphere tracing、volumetric rendering、lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Hillaire 2020 风格生产天空 LUT shader。它把大气渲染拆成 transmittance LUT、multiple-scattering LUT、sky-view LUT 和最终 tonemap 输出，适合学习 Rayleigh/Mie/ozone 参数化与 LUT 化天空架构；当前本地 viewer 预览为黑屏，需要单独排查。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 生产级天空不要每个像素都完整积分，可以先预计算 transmittance、多重散射和 sky-view LUT。
+- altitude/azimuth 的非线性映射能给地平线更多 LUT 分辨率。
+- Rayleigh、Mie、ozone 分开建模，能让物理参数和视觉调参更清楚。
+- sky-view LUT 与最终 sun bloom/tonemap 分离，便于替换后处理或接入地表渲染。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000147-slSXRW-Production_Sky_Rendering/thumbnail.jpg
-- no external media dependency detected
+- 当前本地预览黑屏，截图不能代表 shader 预期效果；需要排查多 buffer LUT 初始化、尺寸映射和 `iChannelResolution`。
+- 本地源码没有明显许可声明，且实现参考 Hillaire 2020 和 Unreal SkyAtmosphere 代码，复用前需要确认许可链路。
+- 不包含 aerial perspective froxels，不适合作为完整引擎大气系统直接搬用。
+- 只假设相机在大气内部，行星外视角需要额外处理。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 单独建立 sky LUT 调试任务，逐个查看 Buffer A/B/C 的中间贴图是否非空。
+- 和 `Atmospheric scattering explained` 对比教学积分版与生产 LUT 版的架构差异。
+- 在 viewer 增加 buffer 输出选择器，方便排查这类多 LUT shader。
 
 ## 结构化初稿来源
 

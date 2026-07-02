@@ -24,7 +24,7 @@
     "catalog_subtitle_sources": {
       "deep-summary": 663
     },
-    "render_available": 657,
+    "render_available": 663,
     "source_available": 663,
     "preview_capability_counts": {
       "complete": 555,
@@ -37,6 +37,7 @@
     "status_counts": {
       "reviewed_code_local_preview_issue": 14,
       "reviewed_code_local_preview_issue_cc_by_nc_sa_3": 1,
+      "reviewed_code_local_preview_issue_production_sky": 1,
       "reviewed_code_local_preview_issue_restricted_source": 1,
       "reviewed_code_preview_failed": 4,
       "reviewed_code_preview_failed_cc0": 1,
@@ -55,9 +56,12 @@
       "reviewed_visual_and_code_cc_by_nc_sa_3": 7,
       "reviewed_visual_and_code_cc_by_nc_sa_4": 3,
       "reviewed_visual_and_code_cc_by_nc_sa_keyboard_slow_preview": 1,
+      "reviewed_visual_and_code_cc_by_nc_sa_lake": 1,
       "reviewed_visual_and_code_cc_by_nc_sa_sdf_character": 1,
       "reviewed_visual_and_code_cc_by_nc_sa_seascape": 1,
       "reviewed_visual_and_code_cc0": 5,
+      "reviewed_visual_and_code_cc0_crystal": 1,
+      "reviewed_visual_and_code_cc0_water_heightmap": 1,
       "reviewed_visual_and_code_free": 1,
       "reviewed_visual_and_code_interactive_note": 1,
       "reviewed_visual_and_code_mit": 14,
@@ -70,21 +74,22 @@
       "reviewed_visual_and_code_restricted": 11,
       "reviewed_visual_and_code_restricted_source": 3,
       "reviewed_visual_and_code_sdf_geodesic": 1,
+      "reviewed_visual_and_code_sdf_truchet": 1,
       "reviewed_visual_and_code_sound_limited": 3,
       "reviewed_visual_and_code_texture_input": 2,
       "reviewed_visual_and_code_texture_input_cc_by_nc_sa_component": 2,
       "reviewed_visual_and_code_texture_input_mit_component": 1,
       "reviewed_visual_and_code_tutorial": 2,
-      "structured_draft_from_generated_card": 6
+      "reviewed_visual_and_code_volumetric_raymarch": 1
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 602
+        "count": 607
       },
       {
         "id": "cc_by_nc_sa",
-        "count": 34
+        "count": 35
       },
       {
         "id": "restricted_source",
@@ -95,7 +100,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 342
+        "count": 344
       },
       {
         "id": "raymarching-sdf",
@@ -105,12 +110,12 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 316
+        "count": 315
       },
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 115
+        "count": 113
       },
       {
         "id": "volumetric-clouds",
@@ -120,27 +125,27 @@
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 264
+        "count": 265
       },
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 445
+        "count": 444
       },
       {
         "id": "path-tracing",
         "title": "Path Tracing / Ray Tracing",
-        "count": 81
+        "count": 80
       },
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 245
+        "count": 244
       },
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 200
+        "count": 198
       },
       {
         "id": "simulation-fluid",
@@ -150,17 +155,17 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 250
+        "count": 248
       },
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 213
+        "count": 215
       },
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 118
+        "count": 116
       },
       {
         "id": "interaction-game-ui",
@@ -170,12 +175,12 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 459
+        "count": 457
       },
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 81
+        "count": 80
       },
       {
         "id": "visual-composition",

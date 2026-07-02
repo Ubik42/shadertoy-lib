@@ -7,39 +7,32 @@ author: suyoku
 source_url: https://www.shadertoy.com/view/tsScDG
 local_folder: assets/love-top-1000/000147-tsScDG-Volumetric_Raymarching_Sample
 thumbnail: assets/love-top-1000/000147-tsScDG-Volumetric_Raymarching_Sample/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/tsScDG-Volumetric_Raymarching_Sample.png
+deep_status: reviewed_visual_and_code_volumetric_raymarch
 draft_source: curation/generated/shaders/tsScDG-Volumetric_Raymarching_Sample.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Volumetric Raymarching Sample 主要归入 cloud-sky-atmosphere: 云 / 天空 / 大气；geometry-sdf-demo: 程序几何 / SDF 示例；abstract-pattern: 抽象图案 / 程序纹理。
+本地截图是一个教学式体积烟/雾场景：深色棋盘地面上有一团绿色到紫色的半透明体积雾，右侧品红点光、左侧绿色点光和上方蓝色点光照亮烟团。烟体内部有 fbm 颗粒和层次，底部贴近地面，顶部向上卷起。画面明确用于展示体积 raymarch + 多点光照，而不是完整自然云景。
 
-原始标签包括：volume。
-
-原始描述线索：Simple-ish volume raymeracher. Use the mouse to move the camera around. Set PERFORMANCE_MODE 1 if you want to run this on slower hardware (laptop or phone)
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述说明这是 simple-ish volume raymarcher，鼠标可移动相机，并提供 `PERFORMANCE_MODE` 供慢设备降低质量。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是 single image pass，核心分成 opaque scene、volumetric SDF、体积积分和局部光源可见性。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter。
+关键路径：
 
-- GLSL 行数：587
-- GLSL 字节数：17493
-- 主要函数名：`BeerLambert`, `CalculateLighting`, `Diffuse`, `GammaCorrect`, `GetAmbientLight`, `GetCameraPositionYOffset`, `GetFogDensity`, `GetLightAttenuation`, `GetLightColor`, `GetLightVisiblity`, `GetRotationFactor`, `GetViewMatrix`, `IntersectOpaqueScene`, `IntersectVolumetric`, `IsColorInsignificant`, `IsLightSource`, `Luminance`, `PlaneIntersection`, `QueryVolumetricDistanceField`, `Render`, `SphereIntersection`, `Translate`, `UpdateIfIntersected`, `fbm_4`, `hash1`, `mainImage`, `noise`, `opU`, `sdPlane`, `sdSmoothUnion`, `sdSphere`
+- `IntersectOpaqueScene()` 先处理地面、球形灯等不透明物体，得到普通几何深度、材质和法线。
+- `QueryVolumetricDistanceField()` 用多个随时间运动的 `sdSphere()` 平滑合并成烟团体积，再叠加 `fbm_4()` 扰动边界。
+- `IntersectVolumetric()` 在视线方向寻找进入体积的深度，最大深度受 opaque depth 限制，避免烟雾穿过前景几何。
+- `GetFogDensity(position, sdfDistance)` 把 SDF 距离转成密度，内部区域密度高，边界柔和。
+- `BeerLambert()` 做吸收衰减；`GetLightVisiblity()` 从体积采样点朝灯光方向二次 marching，估计光在雾内被遮挡的程度。
+- `CalculateLighting()` 负责不透明物体直接光照，体积部分则在 `Render()` 的 raymarch loop 中累积散射和吸收。
+- `IsColorInsignificant()` 这类早退判断帮助减少无贡献采样。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 8
-- noiseMentions: 5
-- raymarchMentions: 0
-- sdfMentions: 24
-- lightingMentions: 19
-- derivativeMentions: 0
+这个样本适合学习“体积雾如何和普通几何共存”：先求 opaque depth，再在其前方积分体积，并为每个体积采样点估计灯光可见性。
 
 Pass 结构如下：
 
@@ -49,28 +42,27 @@ Pass 结构如下：
 
 ## 重写简介
 
-Volumetric Raymarching Sample 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+多点光体积 raymarch 教学 shader。它用 SDF 球体和平滑并集定义烟雾体积，用 fbm 扰动密度边界，在 opaque scene 深度前方做 Beer-Lambert 积分，并为每个采样点朝彩色点光二次 marching 估计体积遮挡。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 体积和不透明物体混合时，先求不透明深度，再把体积积分截断在该深度之前。
+- SDF 不只用于表面，也可以作为体积密度场的骨架，负值/近零区域转成 fog density。
+- 点光照体积要估计 light visibility；否则彩色灯只会染色，不会有烟雾遮挡层次。
+- `PERFORMANCE_MODE` 这类宏适合给体积 shader 保留低端设备路径。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000147-tsScDG-Volumetric_Raymarching_Sample/thumbnail.jpg
-- no external media dependency detected
+- 本地源码没有明显许可声明，复用前需要回到原始页面确认授权。
+- 这是教学体积，不含真实相函数、多次散射、阴影缓存或时间稳定性优化。
+- 多点光二次 marching 成本较高，移动端需要降低步数和灯光数量。
+- 鼠标相机未在自动截图中抽检。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 和 `Volume raycasting`、`VolumetricIntegration`、`Chill Smoke Orb` 建立体积渲染学习路线。
+- 抽出 opaque-depth-clamped volume marching 模板。
+- 给 viewer 加一个体积类 shader 的步数/性能标记。
 
 ## 结构化初稿来源
 

@@ -7,39 +7,34 @@ author: blackle
 source_url: https://www.shadertoy.com/view/tlXyzr
 local_folder: assets/love-top-1000/000147-tlXyzr-International_Shipping
 thumbnail: assets/love-top-1000/000147-tlXyzr-International_Shipping/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/tlXyzr-International_Shipping.png
+deep_status: reviewed_visual_and_code_cc0_water_heightmap
 draft_source: curation/generated/shaders/tlXyzr-International_Shipping.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：International Shipping 主要归入 water-ocean: 水体 / 海面。
+本地截图是写实风格水面上的折纸小船：近景一只棕橙色纸船漂在有波纹的水面上，背后有柔和反光和浅景深/多采样噪声，船体在水面投下暗色倒影。画面重心不是大海场景，而是水面 heightmap、反射和纸船 SDF 的组合。
 
-原始标签包括：boat, origami, revision2019。
-
-原始描述线索：International shipping, ported to shadertoy! complete with the correct water heightmap and multisampling. Takes about 2 seconds at 60 fps for the water heightmap to finish computing and multisampling to begin. watch the loading bar.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述说明它从 International Shipping 移植到 Shadertoy，包含正确 water heightmap 和 multisampling；水面 heightmap 需要约 2 秒在前 128 帧内算完。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 high。
+这是 Common + Buffer A + Buffer B + Image。Buffer A 逐帧生成波浪 heightmap，Buffer B 做 ray casting / recursive reflections / multisampling，Image pass 做 grading 和 loading bar。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；height-field: height-field / terrain tracing；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+关键路径：
 
-- GLSL 行数：377
-- GLSL 字节数：13067
-- 主要函数名：`addToQueue`, `castRay`, `dot2`, `erot`, `feed`, `getFloat`, `getVec3`, `hash`, `heightmap`, `heightmapNormal`, `mainImage`, `phillips_spectrum`, `rand_float`, `rand_gauss`, `recursivelyRender`, `scene`, `sceneGrad`, `shadeBoat`, `skyDomeShade`, `stepState`, `udTriangle`, `wake`
+- Common 只定义 `WAVE_DEPTH 128`，表示 wave heightmap 会分 128 帧完成。
+- Buffer A 用 `phillips_spectrum()` 和随机高斯数生成水面频谱贡献。为了让 GPU 分摊计算，每帧只处理一个 `i = iFrame` 切片，写入累积 heightmap。
+- `heightmap(uv)` 从 Buffer A 采样水高，再加多个 `wake()` 扰动，模拟船尾/船体周围波纹。
+- `heightmapNormal()` 对 heightmap 做差分得到水面法线。
+- `scene(p)` 用多个 `udTriangle()` 定义折纸船面片距离场，`sceneGrad()` 估计船法线。
+- `castRay()` 同时检查水面 heightmap 和纸船 scene，命中后标记 `m_intersected` 为水或船。
+- `recursivelyRender()` 维护一个固定长度 ray queue，遇到水面加入反射 ray，遇到船体走 `shadeBoat()`，形成有限深度反射。
+- Buffer B 在 `iFrame < WAVE_DEPTH` 时跳过 multisampling，等待 heightmap 完成。
+- Image pass 从 Buffer B 读取累积颜色，做噪声、暗角、log grading，并在前 128 帧显示加载条。
 
-- bufferReads: 3
-- textureSamples: 1
-- loops: 5
-- noiseMentions: 4
-- raymarchMentions: 2
-- sdfMentions: 0
-- lightingMentions: 12
-- derivativeMentions: 0
+这个样本适合学习“把预计算/渐进计算放进 framebuffer”的工程方式：水面先用多帧生成 heightmap，再启用更贵的多采样和反射。
 
 Pass 结构如下：
 
@@ -52,27 +47,27 @@ Pass 结构如下：
 
 ## 重写简介
 
-International Shipping 是一个程序化水体或海面效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 raymarching / sphere tracing、height-field / terrain tracing、procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+CC0 折纸船水面 heightmap shader。它用 Buffer A 在 128 帧内渐进生成 Phillips spectrum 波浪高度图，Buffer B 在该 heightmap 上 raycast 水面和折纸船 SDF，并用固定队列做有限反射，Image pass 做加载条、grading 和暗角。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用高度场求交和法线估计构造地形、水面或海面。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
+- 昂贵预计算可以拆到多帧 buffer 里完成，前几帧显示 loading bar，后续再启用高质量渲染。
+- 水面 heightmap 和局部 wake 可叠加：全局波浪来自频谱，船体附近波纹来自解析函数。
+- 用小型 ray queue 管理反射，比递归函数更适合 GLSL/WebGL。
+- 折纸类物体可以用若干三角面距离场拼出，适合低多边形纸艺视觉。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000147-tlXyzr-International_Shipping/thumbnail.jpg
-- no external media dependency detected
+- 源码声明 CC0，可宽松复用，但仍建议保留来源说明方便追溯。
+- 前 128 帧是预计算期，自动截图需要等待足够时间，否则只能看到 loading 或未收敛水面。
+- 水面反射和船体 shading 是风格化近似，不是物理严格海洋渲染。
+- 代码自身注释承认部分 boat shading 比较 spaghetti，二次开发前应先重构。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 与 `Very fast procedural ocean`、`Moana Water Shader`、`Seascape` 对比水面建模路径。
+- 把 “multi-frame precompute buffer” 整理成工程模式页。
+- 为 render:samples 增加按 shader id 配置 settle 时间，避免预计算样本误判。
 
 ## 结构化初稿来源
 

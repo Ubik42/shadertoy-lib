@@ -7,39 +7,32 @@ author: mrange
 source_url: https://www.shadertoy.com/view/fdlSDl
 local_folder: assets/love-top-1000/000146-fdlSDl-Cloudy_crystal
 thumbnail: assets/love-top-1000/000146-fdlSDl-Cloudy_crystal/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/fdlSDl-Cloudy_crystal.png
+deep_status: reviewed_visual_and_code_cc0_crystal
 draft_source: curation/generated/shaders/fdlSDl-Cloudy_crystal.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Cloudy crystal 主要归入 cloud-sky-atmosphere: 云 / 天空 / 大气；postprocess-image: 后处理 / 图像滤镜。
+本地截图是一个圆角立方晶体，内部充满青蓝和洋红色的云状分形结构。晶体外壳像黑色玻璃/高折射材质，边缘有高光和反射，内部彩色云团像被封在透明固体中的星云或烟雾。地面是浅灰网格平面，整体是“透明晶体 + 内部体积云/分形”的视觉。
 
-原始标签包括：raytracing, crystal。
-
-原始描述线索：License CC0: Cloudy crystal Late to the party I discovered: https://www.shadertoy.com/view/MtX3Ws Played around with it for a bit and thought it looked quite nice so I shared
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述明确写 License CC0，并说明它受到 `Playing marble` 启发。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是 single image pass。核心是一个四次超球体/rounded crystal 的解析求交，加上内部 marble fractal 的体积 marching。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing。
+关键路径：
 
-- GLSL 行数：255
-- GLSL 字节数：7259
-- 主要函数名：`cmul`, `csqr`, `effect`, `hsv2rgb`, `iraySphere4`, `mainImage`, `marble_df`, `marble_march`, `postProcess`, `rayPlane`, `raySphere4`, `render`, `render1`, `skyColor`, `sphere4Normal`, `tanh_approx`
+- `raySphere4()` 解析求四次球体外表面交点；`iraySphere4()` 通过反向外交点求内部离开点。
+- `sphere4Normal(pos)` 用 `pos^3` 得到四次球体法线，使外形呈圆角立方而非普通球。
+- `skyColor()` 提供天空、太阳高光、地面网格和假软阴影，是反射/折射的环境来源。
+- `marble_df(p)` 来自 marble fractal 思路：反复做 `scale*abs(p)/dot(p,p)-scale`、复数平方和轴轮换，积累内部密度。
+- `marble_march(ro,rd,tminmax)` 在晶体内部区间积分 `marble_df`，把密度转成青蓝/洋红/亮点颜色。
+- `render()` 先求外壳交点，计算法线、折射 ray 和反射 ray；内部颜色来自 `render1(pos,refr)`，外壳高光来自 Fresnel、sky reflection 和 specular。
+- `postProcess()` 做 gamma、对比度、轻微去饱和反向混合和暗角。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 2
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 1
-- derivativeMentions: 0
+这个样本适合学习“解析壳体 + 内部体积/分形”的组合：外表面负责玻璃形状和 Fresnel，内部 marching 负责云状内容。
 
 Pass 结构如下：
 
@@ -49,24 +42,27 @@ Pass 结构如下：
 
 ## 重写简介
 
-Cloudy crystal 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、path tracing / ray tracing。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+CC0 云晶体 shader。它用四次球体解析求交生成圆角玻璃晶体外壳，用折射 ray 在内部 marble fractal 密度场中 marching 出青蓝/洋红云团，再叠加 sky reflection、Fresnel、高光和后处理。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
+- 四次球体/超椭球能快速得到“圆角立方玻璃”外形，比 SDF marching 外壳更便宜。
+- 外壳解析求交和内部体积 marching 可以分开写，结构清楚且易于替换内部内容。
+- 透明晶体的观感来自 Fresnel reflection、内部发光密度、地面/天空环境三者叠加。
+- CC0 样本适合提炼成内部知识库的基础代码参考。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000146-fdlSDl-Cloudy_crystal/thumbnail.jpg
-- no external media dependency detected
+- 虽然源码声明 CC0，内部 marble fractal 灵感来自另一个 shader，复用时仍建议保留来源说明。
+- 这是风格化折射，`refrIndex` 小于 1 的设定服务视觉，不是物理玻璃参数。
+- 内部体积没有真实光传输或阴影，只是沿折射 ray 累积彩色密度。
+- 解析四次球体求交公式较特殊，修改外形时要重新验证交点稳定性。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 和 `Playing marble`、`Desire Crystal`、`a study of glass` 做玻璃/晶体专题。
+- 抽出“解析外壳 + 内部 marching”模板，用于液态玻璃、宝石、能量核心。
+- 给 CC0/宽松授权样本建立可优先复用清单。
 
 ## 结构化初稿来源
 
