@@ -7,72 +7,46 @@ author: iq
 source_url: https://www.shadertoy.com/view/Mds3z2
 local_folder: assets/love-top-1000/000150-Mds3z2-Bridge
 thumbnail: assets/love-top-1000/000150-Mds3z2-Bridge/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/Mds3z2-Bridge.png
+deep_status: reviewed_visual_and_code_restricted
 draft_source: curation/generated/shaders/Mds3z2-Bridge.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Bridge 主要归入 cloud-sky-atmosphere: 云 / 天空 / 大气；terrain-nature: 地形 / 自然景观；geometry-sdf-demo: 程序几何 / SDF 示例；abstract-pattern: 抽象图案 / 程序纹理。
+本地截图显示一个冬季雪地桥梁场景：石桥横跨冰雪地面，远处有雪山、树林和浅蓝天空，桥面和栏杆带有脏污石材纹理，地面有细小雪点和阴影。它是完整自然环境中的程序桥模型，不是单纯抽象/SDF 示例。
 
-原始标签包括：3d, raymarching, distancefield, procedueal。
-
-原始描述线索：Reused an old bridge model I had and made an environment for it ("first snot of the season" sort of environment). As usual, it's all pretty rushed and certainly very hacked.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+视觉主题应归入 water-terrain-nature、raymarching-sdf、lighting-materials、texture-media 和 visual-composition。源码头部有严格版权限制，只能作为本地学习和链接式教育引用，不能作为训练或改写素材直接复用。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+单 Image pass，使用 3 个 texture 输入：石材/噪声/法线或扰动纹理。`bridge` 用 SDF 组合出桥体、拱、栏杆、柱子和球形装饰，桥面拱形由 `cos(pi*z/20)` 控制。`terrain` 从纹理噪声生成雪地高度，并为桥下河道/低洼区做形状修正。`trees` 在远处网格中按纹理随机种树，用 cone-like SDF 形成林线。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+`map` 按 terrain、bridge、水面、trees 组合距离和材质 id。`raycast` 是标准 sphere tracing；`calcNormal` 用四面体采样估算法线；`softshadow` 和 `calcOcc` 提供软阴影与 AO。`shade` 根据材质 id 分配雪地、石桥、水面等材质，并用 `texturize` 做 biplanar / triplanar 风格采样，减少 UV 展开需求。
 
-- GLSL 行数：476
-- GLSL 字节数：12979
-- 主要函数名：`bridge`, `calcNormal`, `calcOcc`, `cloudShadow`, `mainImage`, `map`, `noise`, `raycast`, `sdBox`, `sdCone`, `sdSphere`, `shade`, `smin`, `softshadow`, `terrain`, `texturize`, `trees`
-
-- bufferReads: 2
-- textureSamples: 12
-- loops: 5
-- noiseMentions: 2
-- raymarchMentions: 1
-- sdfMentions: 13
-- lightingMentions: 0
-- derivativeMentions: 0
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/10eb4fe0ac8a7dc348a2cc282ca5df1759ab8bf680117e4047728100969e7b43.jpg<br>1:texture /media/a/92d7758c402f0927011ca8d0a7e40251439fba3a1dac26f5b8b62026323501aa.jpg<br>2:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | 0:4dfGRr |
+天空与云影也来自 texture noise：背景先生成蓝天和太阳光，再用 `iChannel1` 做云层混合；地表光照会乘以 `cloudShadow`，让云影影响桥和雪面。
 
 ## 重写简介
 
-Bridge 是一个自然景观场景，包含地形、天空或云层。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Bridge 是一个单 pass raymarch 雪地桥梁场景。它用 SDF 组合桥梁结构，用噪声纹理生成雪地高度和树林分布，再通过软阴影、AO、云影、雾化和后处理塑造完整冬季环境。适合学习 SDF 场景组织、程序地形与三平面纹理采样，但受源码版权限制，只应作为本地分析案例。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 用材质 id 随距离一起返回，能让 `map` 同时服务 raymarch 和 shading。
+- 桥梁这类硬表面可用 box、sphere、cone 与重复 `mod` 组合出栏杆细节。
+- Terrain、主体模型、水面和树木分层进入 `map`，便于逐项加 bounding volume 优化。
+- 三平面纹理采样适合给 SDF 模型贴石材/雪地，不需要显式 UV。
+- 云影可以通过把世界点投射到高空纹理坐标来近似，成本比真实云体阴影低。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000150-Mds3z2-Bridge/thumbnail.jpg
+- 源码明确禁止复制、分发、商用、NFT 和 AI 训练；知识库只保留分析摘要和本地复核路径。
+- 纹理输入强绑定，换资源会显著改变桥面和雪面质感。
+- 场景是手调构图，桥模型和地形比例耦合紧密，复用时需要重建尺度。
+- 本条目已完成源码和本地截图复核。
 
-## 后续复查重点
+## 复核证据
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/Mds3z2-Bridge.md`
-- Local folder: `assets/love-top-1000/000150-Mds3z2-Bridge`
-- Thumbnail: `assets/love-top-1000/000150-Mds3z2-Bridge/thumbnail.jpg`
+- 本地截图：`artifacts/render-samples/Mds3z2-Bridge.png`
+- 本地源码：`assets/love-top-1000/000150-Mds3z2-Bridge/image.glsl`
+- 输入资源：`texture` x3，本地预览可加载。

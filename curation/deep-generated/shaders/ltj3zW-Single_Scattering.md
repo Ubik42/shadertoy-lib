@@ -7,71 +7,46 @@ author: koiava
 source_url: https://www.shadertoy.com/view/ltj3zW
 local_folder: assets/love-top-1000/000149-ltj3zW-Single_Scattering
 thumbnail: assets/love-top-1000/000149-ltj3zW-Single_Scattering/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/ltj3zW-Single_Scattering.png
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/ltj3zW-Single_Scattering.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Single Scattering 主要归入 fluid-smoke-particles: 流体 / 烟雾 / 粒子；postprocess-image: 后处理 / 图像滤镜。
+本地截图显示一个均匀雾介质中的简单场景：地面、中心球体、两个发光球形光源，整体带明显景深和颗粒噪声。黄色光和蓝白光在雾中形成可见散射，球体和地面材质比较朴素。它不是一般烟雾粒子，而是单次散射采样技术展示。
 
-原始标签包括：volumetric, scattering, equangular。
-
-原始描述线索：Example shows equiangular sampling technique for multiple spherical lights. features: Single scattering, Torrance-Sparrow illumination model for surfaces, Homogeneous Media, Depth of Field, camera and object Motion Blur.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+该条目应归入 volumetric-clouds、lighting-materials、path-tracing、postprocessing 和 texture-media。重点是 equiangular sampling、球形光源直接采样、均匀介质单次散射、DoF 和 motion blur。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+单 Image pass，使用两张 texture 作为地面和球体材质。`PIXEL_SAMPLES` 默认为 8，每个像素循环多次，随机更新 camera、场景和采样点，从而同时模拟抗锯齿、景深和运动模糊。
 
-主要技术归类为：volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+场景由两个 sphere light、一个普通球体和一个 ground plane 组成。`raySceneIntersection` 负责求光源、球和地面的最近交点。表面着色通过 `calcLightOnSurface` 完成：对每个球形光源做 solid angle 采样，再用 `evalBRDF` 中的 Torrance-Sparrow / GGX 风格项计算直接光。
 
-- GLSL 行数：597
-- GLSL 字节数：19072
-- 主要函数名：`Radiance`, `UpdateMaterial`, `brdfEvalBrdfDiffuse`, `brdfEvalBrdfPhong`, `calcDirectLight`, `calcLightOnParticle`, `calcLightOnSurface`, `evalBRDF`, `ggx_eval`, `ggx_g1`, `ggx_sample`, `initCamera`, `initMaterialLibrary`, `initScene`, `localToWorld`, `mainImage`, `rayPlaneIntersection`, `raySceneIntersection`, `raySphereIntersection`, `rnd`, `sampleEquiAngular`, `sampleHemisphere`, `sampleHemisphereCosWeighted`, `sphericalToCartesian`, `uniformDirectionWithinCone`, `uniformPointWithinCircle`, `updateCamera`, `updateScene`
-
-- bufferReads: 0
-- textureSamples: 3
-- loops: 4
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 25
-- derivativeMentions: 0
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 1:texture /media/a/95b90082f799f48677b4f206d856ad572f1d178c676269eac6347631d4447258.jpg<br>0:texture /media/a/1f7dca9c22f324751f2a5a59c9b181dfe3b5564a04b724c657732d0bf09c99db.jpg | 0:4dfGRr |
+体积部分在 `Radiance` 内完成。对每个球形光源，`sampleEquiAngular` 根据 ray 和 light position 选择一个更适合点光/小球光附近散射的采样距离，随后在该粒子点调用 `calcLightOnParticle`，乘以 `VOLUME_SCAATTERING / particlePdf` 加入结果。它没有做多次散射或真实参与介质积分，而是示范单次散射估计。
 
 ## 重写简介
 
-Single Scattering 是一个流体、烟雾或粒子类动态效果。代码结构属于 single image pass，主要技术线索包括 volumetric rendering、lighting / material shading、temporal feedback / accumulation、postprocess / screen filter。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Single Scattering 是一个均匀介质单次散射教学 shader。它在一个含球体、地面和两个球形光源的场景中，用 equiangular sampling 估计沿视线的体积散射，同时对表面做直接光 BRDF 采样，并通过多样本累积实现景深和运动模糊。适合学习体积采样和小光源附近的散射降噪思路。
 
 ## 可复用技巧
 
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 对点光/小球光附近的体积散射，equiangular sampling 往往比均匀距离采样更有效。
+- 表面光照和体积散射可以在同一个 `Radiance` 函数里分开估计后相加。
+- 用每像素多 sample 同时承担 AA、DoF、motion blur 和随机采样。
+- 球形光源直接按 solid angle 采样，可减少小光源噪点。
+- 体积 demo 可以先从 homogeneous media 开始，再扩展到密度场。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000149-ltj3zW-Single_Scattering/thumbnail.jpg
+- 只有单次散射，没有多次散射、吸收颜色或空间变化密度。
+- 采样噪声明显，提高质量需要增加 `PIXEL_SAMPLES`。
+- 代码偏渲染方程教学，不是通用生产体积雾框架。
+- 源码未明确许可标记，作为改写参考时应保留来源并避免直接复制完整实现。
 
-## 后续复查重点
+## 复核证据
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/ltj3zW-Single_Scattering.md`
-- Local folder: `assets/love-top-1000/000149-ltj3zW-Single_Scattering`
-- Thumbnail: `assets/love-top-1000/000149-ltj3zW-Single_Scattering/thumbnail.jpg`
+- 本地截图：`artifacts/render-samples/ltj3zW-Single_Scattering.png`
+- 本地源码：`assets/love-top-1000/000149-ltj3zW-Single_Scattering/image.glsl`
+- 输入资源：`texture` x2，本地预览可加载。

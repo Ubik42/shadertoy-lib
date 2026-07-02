@@ -7,73 +7,46 @@ author: XT95
 source_url: https://www.shadertoy.com/view/MsdGz2
 local_folder: assets/love-top-1000/000149-MsdGz2-Alien_cocoons
 thumbnail: assets/love-top-1000/000149-MsdGz2-Alien_cocoons/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/MsdGz2-Alien_cocoons.png
+deep_status: reviewed_visual_and_code_audio_input_cc_by_nc_sa_3
 draft_source: curation/generated/shaders/MsdGz2-Alien_cocoons.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Alien cocoons 主要归入 water-ocean: 水体 / 海面；abstract-pattern: 抽象图案 / 程序纹理。
+本地截图显示一个暗色外星地表，前景有巨大的橙褐色半透明 cocoon 结构，远处还有类似生物茧或枝状触手的形体。画面整体低照度，部分物体内部呈现暖色透光。它不是水体效果，而是 SDF 生物结构和近似次表面散射案例。
 
-原始标签包括：sss, scattering, translucency, subsurface。
-
-原始描述线索：Trying to implement "Approximating Translucency for a Fast, Cheap and Convincing Subsurface Scattering Look" by Colin BarrÃ© Brisebois!
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+该 shader 带 texture 和 musicstream 输入。当前本地预览可以显示画面，但 musicstream 仍是合成频谱 fallback，不等价于原 SoundCloud 音乐驱动结果。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 high。
+单 Image pass。`map` 是核心 SDF：先用纹理噪声形成地表起伏，再加入几个球形/茧状局部光源或实体；随后对 `p.xz` 做 60 单位重复，生成周期分布的 cocoon 主体和 branch 结构。主体用两个球形 SDF 通过 `smin` 融合，并叠加 texture noise 形成粗糙表面。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+`raymarche` 是经典 distance field raymarch，最多 128 步；`normal` 用差分估算法线；`shade` 负责次表面/半透明近似。它定义三个动态光源位置，距离衰减受 `iChannel1` musicstream 频谱采样影响。`thickness` 沿反法线方向多次探测内部距离，近似物体厚度；`ambientOcclusion` 在法线半球随机采样，估计遮蔽。
 
-- GLSL 行数：251
-- GLSL 字节数：7398
-- 主要函数名：`ambientOcclusion`, `hash`, `lookat`, `mainImage`, `map`, `noise`, `normal`, `randomHemisphereDir`, `randomSphereDir`, `raymarche`, `rotate`, `shade`, `skyColor`, `smin`, `thickness`
-
-- bufferReads: 0
-- textureSamples: 6
-- loops: 3
-- noiseMentions: 8
-- raymarchMentions: 0
-- sdfMentions: 8
-- lightingMentions: 6
-- derivativeMentions: 0
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/ad56fba948dfba9ae698198c109e71f118a54d209c0ea50d77ea546abad89c57.png<br>1:musicstream https://soundcloud.com/pandadubarchives/2007-2008-panda-dub-02 | 0:4dfGRr |
+着色时，表面 diffuse 来自多个彩色光源，透光项 `trans1/2/3` 用视线、光线和法线方向构造，再乘以 `thickness` 形成从内部透出的橙色 SSS 效果。最后混入天空雾和 vignette。
 
 ## 重写简介
 
-Alien cocoons 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它还会采样 musicstream、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Alien cocoons 是一个外星生物茧 raymarch shader。它用重复 SDF、smooth min、纹理噪声和动态光源生成有机茧体与枝状结构，并用厚度估计近似 subsurface scattering，让物体边缘和薄处产生暖色透光。适合学习低成本 SSS、SDF 有机体和音频驱动光照。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- `thickness` 可以通过沿反法线方向探测距离场近似，不必真实体积积分。
+- smooth min 很适合把多个球体/枝条融合成有机形体。
+- 纹理噪声叠加到 SDF 距离上，可快速得到皱褶和外星表面质感。
+- musicstream 可驱动光源衰减或颜色，但本地 fallback 只能保留“有频谱输入”的结构。
+- AO 和 thickness 都是多次 map 查询，适合在重点材质处使用，不宜全场滥用。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000149-MsdGz2-Alien_cocoons/thumbnail.jpg
-- preview support limited by musicstream input
+- musicstream 不能还原原曲频谱，当前截图只能证明视觉主结构可渲染。
+- SSS 是近似透光，不是物理体积散射。
+- 画面很暗，换曝光或 gamma 后视觉判断会明显变化。
+- 源码声明 CC BY-NC-SA 3.0，复用需要保留 attribution 并遵守非商业/同协议限制。
 
-## 后续复查重点
+## 复核证据
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/MsdGz2-Alien_cocoons.md`
-- Local folder: `assets/love-top-1000/000149-MsdGz2-Alien_cocoons`
-- Thumbnail: `assets/love-top-1000/000149-MsdGz2-Alien_cocoons/thumbnail.jpg`
+- 本地截图：`artifacts/render-samples/MsdGz2-Alien_cocoons.png`
+- 本地源码：`assets/love-top-1000/000149-MsdGz2-Alien_cocoons/image.glsl`
+- 输入资源：`texture` x1，`musicstream` x1（本地合成频谱 fallback）。

@@ -7,72 +7,46 @@ author: TekF
 source_url: https://www.shadertoy.com/view/XsfGWj
 local_folder: assets/love-top-1000/000150-XsfGWj-Realistic_Eye
 thumbnail: assets/love-top-1000/000150-XsfGWj-Realistic_Eye/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/XsfGWj-Realistic_Eye.png
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/XsfGWj-Realistic_Eye.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Realistic Eye 主要归入 water-ocean: 水体 / 海面；abstract-pattern: 抽象图案 / 程序纹理；creature-character: 生物 / 角色 / 有机体。
+本地截图显示一只被眼睑裁切的蓝灰色眼球：左侧巩膜受强光照亮并带红色血丝，右侧虹膜有径向纹理和黑色瞳孔，整体放在棕色背景前。默认预览依赖 texture 和 keyboard 输入，但在无交互状态下已经能表现主要眼球材质。
 
-原始标签包括：raytracing, raymarching, subsurfacescattering, eye。
-
-原始描述线索：Eyeball R&D for Blitz Games Studios (which, sadly, closed today, hence me sharing this). Loosely based on Jorge Jimenez's Siggraph 2012 paper.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+草稿把它写成海面效果是错误的。它应归入 lighting-materials、raymarching-sdf、texture-media、interaction-game-ui 和 visual-composition，重点是眼球材质、虹膜折射、反射、巩膜次表面散射和眼睑遮蔽。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+单 Image pass，输入包含随机纹理和 keyboard 状态。`ReadKey` 从 keyboard texture 读取开关，用于控制折射、fake photon mapping、subsurface scattering、reflection、ambient occlusion、虹膜颜色和法线等调试项。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+几何部分由 `Isosurface` 定义眼球和角膜鼓包，`Trace` 做 sphere tracing，`GetNormal` 通过差分估算法线。`ComputeEyeRotation` 通过鼠标或噪声时间序列驱动眼球转动，`ApplyEyeRotation` 把世界点映射到眼球局部空间。
 
-- GLSL 行数：597
-- GLSL 字节数：17139
-- 主要函数名：`ApplyEyeRotation`, `ComputeEyeRotation`, `GetEyelidMask`, `GetIrisPattern`, `GetNormal`, `GetRay`, `Isosurface`, `Noise`, `Noise2`, `ReadKey`, `Shading`, `SkyDome`, `ToGamma`, `ToLinear`, `Trace`, `mainImage`
-
-- bufferReads: 0
-- textureSamples: 3
-- loops: 1
-- noiseMentions: 11
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 42
-- derivativeMentions: 0
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png<br>3:keyboard /presets/tex00.jpg | - |
+`Shading` 是核心：它先用 `GetEyelidMask` 裁掉眼睑区域，再对虹膜区域做折射近似，求 ray 与虹膜平面的交点。`GetIrisPattern` 用噪声生成虹膜纹理与法线扰动，fake photon mapping 尝试模拟角膜/眼球几何对虹膜照明的聚焦效果。巩膜区域混入血丝纹理，按光照方向做近似 SSS；最后叠加 sky reflection、specular、Fresnel 和眼睑反射遮蔽。
 
 ## 重写简介
 
-Realistic Eye 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、volumetric rendering、lighting / material shading。它还会采样 keyboard、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Realistic Eye 是一个眼球材质 R&D shader。它用 raymarch 生成角膜鼓包和眼球轮廓，程序化构造虹膜、瞳孔、巩膜血丝、折射、反射、Fresnel、眼睑遮蔽和近似次表面散射。适合学习复杂有机材质如何在单 pass 中拆成几何、光学和调试开关。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 复杂材质可以用 keyboard texture 开关逐项调试，让一个 shader 同时承担 demo 和实验台。
+- 虹膜可用平面交点 + 极坐标噪声构造，不必真实建模凹凸。
+- 角膜折射、Fresnel 和 sky reflection 是眼球可信度的关键组合。
+- 眼睑遮罩既参与可见性，也可以参与 AO 和反射遮蔽。
+- 对巩膜用视角、血丝噪声和近似 SSS 混合，可避免纯白塑料感。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000150-XsfGWj-Realistic_Eye/thumbnail.jpg
+- 许多光学效果是艺术近似，不是完整生理或物理眼球模型。
+- 默认预览没有交互键切换，无法覆盖源码中所有 debug 模式。
+- 源码没有明确许可标记，后续复用应保留来源并避免直接复制完整实现。
+- 本条目已完成源码和本地截图复核。
 
-## 后续复查重点
+## 复核证据
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/XsfGWj-Realistic_Eye.md`
-- Local folder: `assets/love-top-1000/000150-XsfGWj-Realistic_Eye`
-- Thumbnail: `assets/love-top-1000/000150-XsfGWj-Realistic_Eye/thumbnail.jpg`
+- 本地截图：`artifacts/render-samples/XsfGWj-Realistic_Eye.png`
+- 本地源码：`assets/love-top-1000/000150-XsfGWj-Realistic_Eye/image.glsl`
+- 输入资源：`texture` x1，`keyboard` x1。
