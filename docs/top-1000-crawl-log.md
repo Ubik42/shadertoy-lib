@@ -131,6 +131,37 @@ catalog=663
 result=/shadertoy HTTP 403, no new shader saved
 ```
 
+### 2026-07-02 P0 复查清零后再次检查会话
+
+本轮先继续推进本地知识库整理，把 review queue 中剩余 P0 条目全部补完二次复查记录：
+
+- catalog / knowledge records：663
+- review queue：337
+- P0：0
+- P1：164
+- P2：173
+- 二次复查文档：95
+
+随后执行：
+
+```powershell
+npm run shadertoy:session-check
+```
+
+结果：
+
+```text
+[login] existing session probe failed (status=403)
+[session] Shadertoy session is blocked by Cloudflare or HTTP 403/429
+```
+
+结论：
+
+- 当前不能直接续爬到 1000，正式抓取会进入人工验证等待。
+- 本轮没有新增 shader 文件，`assets/love-top-1000` 仍是 663 条。
+- `.crawl-state.json` 仍为 `love.from=660`、`love.saved=659`，catalog 会在下次续跑时用磁盘扫描结果自愈。
+- 下一步先在项目专用 Chrome 中完成 Shadertoy/Cloudflare 验证，再跑 `npm run shadertoy:session-check`；通过后执行 `.\scripts\scrape-love-top-1000.ps1` 和 `npm run corpus:refresh-love-top-1000`。
+
 ### 断点状态可能落后于 catalog
 
 强制停止时，目录和 catalog 可能已经多保存了几个 shader，而 `.crawl-state.json` 只在整页处理完成后推进。
