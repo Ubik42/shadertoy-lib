@@ -94,9 +94,22 @@
 - 给典型 shader 增加 canvas 非空检查。
 - 给知识库生成增加 schema 校验。
 
+### 7. RenderDoc GPU 证据包
+
+RenderDoc 源码已拉取到 `D:\_reference\github\baldurk\renderdoc`，适合作为本地 shader 数据库的可选 GPU 证据层。它不替代本地渲染器，而是给重点 shader 增加 `.rdc` 捕获、最终输出、中间 render target、drawcall、pipeline state 和 resource table。
+
+待做：
+
+- 先选 3 个代表样本做手动捕获：单 pass、multi-pass feedback、纹理/volume 输入。
+- 建立 `artifacts/renderdoc/<shader-id>/` 目录规范。
+- 定义轻量索引字段：`gpu_evidence_available`、`renderdoc_status`、`renderdoc_capture_path`、`renderdoc_summary`。
+- 写 RenderDoc Python replay 导出脚本，输出 `drawcalls.json`、`pipeline.json`、`resources.json` 和关键 render target 图片。
+- 在 Web 查看器增加 GPU 证据 tab，展示导出图片和结构化表格，并提供 `.rdc` 文件路径。
+- 评估 capture-friendly harness，避免直接依赖普通浏览器 WebGL 捕获。
+
 ## P2：体验增强
 
-### 7. Web 查看器增强
+### 8. Web 查看器增强
 
 待做：
 
@@ -106,7 +119,7 @@
 - 同屏显示截图、实时渲染和中文分析。
 - 对未支持媒体的 shader 给出清晰的缺失资源列表。
 
-### 8. Shader 改写与实验管理
+### 9. Shader 改写与实验管理
 
 当前自定义实验已清掉，没有正式的实验管理结构。
 
@@ -117,7 +130,7 @@
 - 支持从现有 shader 复制出 variant，再用本地 viewer 打开。
 - 对生成/改写结果做版本记录，避免临时文件散落在 preview 目录。
 
-### 9. 数据与报告刷新
+### 10. 数据与报告刷新
 
 待做：
 
@@ -128,7 +141,8 @@
 ## 建议执行顺序
 
 1. 先做 capability matrix 和 UI badge，让用户知道“能不能完整预览”。
-2. 补齐剩余 51 个中文深读，保证知识库全量可读。
-3. 拆分 `build-knowledge-index.ts`，避免知识库逻辑继续膨胀。
-4. 做 `knowledge:serve`，把当前知识库变成稳定的本地 AI 调用入口。
-5. 再做声音/音乐运行时，因为这块涉及 WebAudio、浏览器自动播放策略、音频纹理和 shader pass 适配，风险最大。
+2. 做 3 个 RenderDoc 手动证据包样本，验证 GPU 证据对学习和排障的价值。
+3. 补齐剩余 51 个中文深读，保证知识库全量可读。
+4. 拆分 `build-knowledge-index.ts`，避免知识库逻辑继续膨胀。
+5. 做 `knowledge:serve`，把当前知识库变成稳定的本地 AI 调用入口。
+6. 再做声音/音乐运行时，因为这块涉及 WebAudio、浏览器自动播放策略、音频纹理和 shader pass 适配，风险最大。

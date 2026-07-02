@@ -186,6 +186,7 @@ npm run render:samples
 - `docs/shader-database-analysis.md`
 - `docs/shader-curation-workflow.md`
 - `docs/rendering-comparison.md`
+- `docs/renderdoc-integration-analysis.md`
 
 ## License / 授权
 
