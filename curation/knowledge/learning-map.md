@@ -91,7 +91,7 @@ Topics: `lighting-materials`, `path-tracing`, `postprocessing`, `texture-media`
 | Surfer Boy | 为固定镜头精心建模的多 pass SDF 卡通人物场景 | `ldd3DX` | iq | 205 | [doc](../deep-generated/shaders/ldd3DX-Surfer_Boy.md) | 一个为固定镜头精心建模的多 pass SDF 卡通人物场景。背景、模糊、人物主体、手和冲浪板被拆成多个 pass 以降低编译与渲染压力，材质上用皮肤/板/指甲的定制 SDF、软阴影、AO 和暖冷补光做出动画电影式海滩肖像。 |
 | Filtering procedurals | 程序纹理抗锯齿教学 shader | `MdjGR1` | iq | 199 | [doc](../deep-generated/shaders/MdjGR1-Filtering_procedurals.md) | 一个程序纹理抗锯齿教学 shader。它用 ray differentials 估计每个像素在命中表面的纹理覆盖范围，并只对程序纹理做自适应 supersampling，而不是对整个渲染和光照做高倍采样，从而以更低成本降低远处纹理闪烁。 |
 | Reprojection II | cubemap 重投影实验 | `Msf3z4` | P_Malin | 195 | [doc](../deep-generated/shaders/Msf3z4-Reprojection_II.md) | 一个 cubemap 重投影实验。它用解析几何搭出室内庭院的柱子、楼层和地面，再把 cubemap 投射回这些表面，并用模糊环境图做反射，让一张环境图获得近似 3D 视差。 |
-| LEGO Denoising | 大型 LEGO 场景 denoising pipeline | `msG3zG` | Mathis | 188 | [doc](../deep-generated/shaders/msG3zG-LEGO_Denoising.md) | 一个大型 LEGO 场景 denoising pipeline。它用 SDF volume 表达积木几何，主 buffer 生成 noisy path tracing/GI/反射/阴影数据，再通过 SVGF 和专门的反射、软阴影滤波 pass 逐步清理，... |
+| [4k] Sync Cord - Revision 2020 | 音乐同步的 4k intro 风格 buffered rayt... | `Ws2cDD` | NuSan | 189 | [doc](../deep-generated/shaders/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md) | 一个音乐同步的 4k intro 风格 buffered raytracing shader。Buffer A 负责随机相机、线缆/盒体求交、DOF 和多反射采样，Image pass 做屏幕空间扩散，最终得到蓝色粒噪隧道和节奏化灯光。 |
 
 ## 5. 状态系统：多 pass、反馈、模拟和音频
 
@@ -120,19 +120,19 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 |---|---:|---|
 | Shader 基础与坐标系统 | 344 | [open](topics/shader-fundamentals.md) |
 | Raymarching / SDF | 468 | [open](topics/raymarching-sdf.md) |
-| Procedural Noise / fBM | 317 | [open](topics/procedural-noise.md) |
+| Procedural Noise / fBM | 318 | [open](topics/procedural-noise.md) |
 | Fractal / Folding | 114 | [open](topics/fractal-folding.md) |
 | Volumetric / Clouds / Atmosphere | 346 | [open](topics/volumetric-clouds.md) |
 | Water / Terrain / Nature | 266 | [open](topics/water-terrain-nature.md) |
 | Lighting / Materials | 447 | [open](topics/lighting-materials.md) |
 | Path Tracing / Ray Tracing | 80 | [open](topics/path-tracing.md) |
-| Postprocess / Image Filter | 244 | [open](topics/postprocessing.md) |
+| Postprocess / Image Filter | 245 | [open](topics/postprocessing.md) |
 | Multi-pass / Feedback | 198 | [open](topics/multi-pass-feedback.md) |
 | Simulation / Fluid State | 237 | [open](topics/simulation-fluid.md) |
 | Patterns / Geometry / Tiling | 248 | [open](topics/patterns-geometry.md) |
-| Space / Fire / Energy | 216 | [open](topics/space-energy.md) |
+| Space / Fire / Energy | 217 | [open](topics/space-energy.md) |
 | Audio / Sound | 116 | [open](topics/audio-sound.md) |
 | Interaction / Game / UI | 219 | [open](topics/interaction-game-ui.md) |
-| Texture / Media Sampling | 458 | [open](topics/texture-media.md) |
+| Texture / Media Sampling | 459 | [open](topics/texture-media.md) |
 | Optimization / Code Golf | 80 | [open](topics/optimization-code-golf.md) |
 | Visual Composition / Style | 408 | [open](topics/visual-composition.md) |

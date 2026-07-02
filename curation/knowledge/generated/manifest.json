@@ -110,7 +110,7 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 317
+        "count": 318
       },
       {
         "id": "fractal-folding",
@@ -140,7 +140,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 244
+        "count": 245
       },
       {
         "id": "multi-pass-feedback",
@@ -160,7 +160,7 @@
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 216
+        "count": 217
       },
       {
         "id": "audio-sound",
@@ -175,7 +175,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 458
+        "count": 459
       },
       {
         "id": "optimization-code-golf",

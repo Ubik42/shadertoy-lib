@@ -37,3 +37,11 @@ Buffer A 用很短的代码做 raymarch。它从相机位置和方向出发，�
 - 画面是高度风格化的噪声/体积光，不适合需要稳定几何语义的场景。
 - 本地截图有强烈低清颗粒感，这是作品风格的一部分，不是渲染错误。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 Top 200、musicstream 缺口、Buffer A feedback 和 417 字符 code-golf 技术价值；需要区分音频缺口与核心渲染资源。
+- Pass / 状态结构：Common 用宏缩短 `mainImage`、resolution 和 texture 读取；Buffer A 是主体，读取自身 feedback 和 ch1 噪声纹理，在重复盒分形场中做短代码 raymarch、尘埃采样、亮度累积和色差；Image pass 只显示 Buffer A，musicstream 挂在 Image ch1 但源码没有读取。
+- 资源判断：没有模型资源；ch1 是 2D 噪声纹理，ch0 是 feedback buffer。SoundCloud musicstream 是伴随音乐，不参与当前 GLSL 计算。
+- 当前预览问题：截图可作为风格样本；由于是 code-golf 和 feedback 结构，短 settle 下噪声/颗粒会更明显，但这不等于渲染失败。
+- 后续排查动作：拆“code-golf 宏压缩模式”“重复盒分形体积感”“噪声贴图拉回相机方向制造 dust”三个条目；预览端可增加多帧累积对比。

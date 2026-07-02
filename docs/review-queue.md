@@ -6,16 +6,16 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 - Shader records: 663
 - Queued records: 361
-- P0: 84
-- P1: 141
+- P0: 80
+- P1: 145
 - P2: 136
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
-| P0 | 84 |
-| P1 | 141 |
+| P0 | 80 |
+| P1 | 145 |
 | P2 | 136 |
 
 ## Category Counts
@@ -30,17 +30,13 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | preview-or-render-issue | 60 |
 | interaction-audit | 58 |
 | missing-media | 57 |
+| second-pass-reviewed | 30 |
 | rights-risk-review | 26 |
-| second-pass-reviewed | 26 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Categories | Reasons |
 |---|---:|---|---|---|---|
-| P0 | 80 | [Heartfelt<br>屏幕空间雨窗 shader](../curation/deep-generated/shaders/ltffzl-Heartfelt.md) | ltffzl | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 8).<br>Preview capability is missing-media.<br>2 missing media input(s). |
-| P0 | 80 | [Luminescence<br>程序深海水母群渲染器](../curation/deep-generated/shaders/4sXBRn-Luminescence.md) | 4sXBRn | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 98).<br>Preview capability is missing-media.<br>1 missing media input(s). |
-| P0 | 80 | [Dust [417 Chars]<br>把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...](../curation/deep-generated/shaders/cdG3Wd-Dust_417_Chars_.md) | cdG3Wd | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 161).<br>Preview capability is missing-media.<br>1 missing media input(s). |
-| P0 | 80 | [[4k] Sync Cord - Revision 2020<br>音乐同步的 4k intro 风格 buffered rayt...](../curation/deep-generated/shaders/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md) | Ws2cDD | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Path tracing / ray tracing topic needs second-pass explanation. |
 | P0 | 79 | [expansive reaction-diffusion<br>多 buffer 反应扩散系统](../curation/deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md) | 4dcGW2 | complex-technique, multi-pass-feedback, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 11).<br>Deep status needs follow-up: reviewed_code_visual_inconclusive.<br>Simulation / fluid topic needs second-pass explanation. |
 | P0 | 79 | [Multiscale MIP Fluid<br>实验性多尺度流体模拟 shader](../curation/deep-generated/shaders/tsKXR3-Multiscale_MIP_Fluid.md) | tsKXR3 | complex-technique, multi-pass-feedback, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 26).<br>Deep status needs follow-up: reviewed_code_render_inconclusive.<br>Simulation / fluid topic needs second-pass explanation. |
 | P0 | 79 | [vt220 coding at night edition<br>复古 VT220 夜间编码 shader](../curation/deep-generated/shaders/XdtfzX-vt220_coding_at_night_edition.md) | XdtfzX | complex-technique, multi-pass-feedback, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 187).<br>Deep status needs follow-up: reviewed_code_preview_limited.<br>Simulation / fluid topic needs second-pass explanation. |
@@ -117,5 +113,9 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P0 | 53 | [One Sample Blur<br>利用硬件双线性过滤做 2x2 box blur 的教学 shader](../curation/deep-generated/shaders/MsdGD2-One_Sample_Blur.md) | MsdGD2 | multi-pass-feedback, preview-or-render-issue, rights-risk-review | Deep status needs follow-up: reviewed_code_local_preview_issue_cc_by_nc_sa_3.<br>Multi-pass feedback or two-plus buffer passes.<br>Rights/status flags require reuse caution. |
 | P0 | 49 | [Techno Song (sound)<br>GPU techno song + 可视化界面](../curation/deep-generated/shaders/sls3WM-Techno_Song_sound_.md) | sls3WM | media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_visual_and_code_sound_limited.<br>Contains sound pass; needs audio render/listening sample. |
 | P0 | 47 | [tardigrade<br>多 pass 的程序化水熊虫模型](../curation/deep-generated/shaders/ldcyW4-tardigrade.md) | ldcyW4 | multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Multi-pass feedback or two-plus buffer passes. |
+| P0 | 43 | [DULL SKULL - Prometheus<br>以人体骨骼和骷髅为主题的 SDF 雕刻 shader](../curation/deep-generated/shaders/DlyyWR-DULL_SKULL_-_Prometheus.md) | DlyyWR | complex-technique, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P0 | 43 | [Load Custom Textures<br>自定义纹理加载示例和地球渲染 demo](../curation/deep-generated/shaders/lsGGDd-Load_Custom_Textures.md) | lsGGDd | complex-technique, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P0 | 43 | [Extruded Video Image<br>把视频亮度转成 3D 挤出像素柱的 raymarch shader](../curation/deep-generated/shaders/tsdXDB-Extruded_Video_Image.md) | tsdXDB | media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Uses video input. |
+| P0 | 43 | [Ascii Art<br>经典 bitmap-to-ASCII shader](../curation/deep-generated/shaders/lssGDj-Ascii_Art.md) | lssGDj | media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Uses video input. |
 | ... | ... | ... | ... | ... | 281 more in JSON report |
 

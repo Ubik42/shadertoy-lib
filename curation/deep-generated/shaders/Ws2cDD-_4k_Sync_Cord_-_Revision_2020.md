@@ -38,3 +38,12 @@ Image pass 从 Buffer A 读取结果，并用 25 次附近采样做后期扩散/
 - musicstream 会影响最终节奏，本地静态截图不能代表完整 demo。
 - 画面依赖采样积累，短 settle 时间下噪声偏高。
 - 4k intro 写法压缩较强，变量语义需要人工整理后才适合教学。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 musicstream 缺口、Buffer A 多采样累积、4k intro 时间轴和多 pass 后期；需要确认音乐同步机制与视觉资源关系。
+- Pass / 状态结构：Common 只定义 `StartOffset=48./17.` 和 hash；Buffer A 是主 path-tracing pass，`ttime=iTime+StartOffset`，`bpm=basetime*170./60.-8.`，再按 `section=int(bpm/16.)` 选择 scene/light/camera。`box`、`cyl`、`trace` 维护最近命中，主循环做 40 sample、motion blur、DOF、三次反射和节奏化灯光；Image 从 Buffer A 读取并做 25 次扩散/模糊。
+- 资源判断：没有模型资源；线缆、盒体、柱体和灯光全是程序 ray tracing。musicstream 是原始演出同步音轨，当前 GLSL 没有采样 `iChannel1`，而是用固定 BPM 与 `StartOffset` 对齐。
+- 当前预览问题：本地截图可显示结构，但不能覆盖完整 170 BPM 时间轴和多 section 灯光变化；短 settle 会保留采样噪声。
+- 后续排查动作：增加按 time offset 抽帧，覆盖 intro、section A/B、break、end；知识库拆“BPM section 时间轴”“程序 box/cyl ray tracer”“buffer 多采样 DOF/扩散”三个条目。

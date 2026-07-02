@@ -1626,11 +1626,15 @@
       },
       "topics": [
         "raymarching-sdf",
+        "procedural-noise",
         "lighting-materials",
         "path-tracing",
+        "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
+        "space-energy",
         "audio-sound",
+        "texture-media",
         "visual-composition"
       ],
       "missing_inputs": [

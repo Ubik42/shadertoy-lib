@@ -43,3 +43,11 @@ deep_status: reviewed_visual_and_code
 - 背景来自纹理/媒体输入，数据库里要标注资源依赖。
 - CC BY-NC-SA，后续用途需过滤。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 Top 200、双 musicstream 缺口和媒体依赖审计；已有有效视觉截图，但需要澄清音频是否参与画面生成。
+- Pass / 状态结构：单 Image pass。`StaticDrops` 生成固定小水珠，`DropLayer2` 生成滑落水滴和拖尾，`Drops` 合并多层雨；`HAS_HEART` 打开心形遮罩后，`rainAmount` 会被 heart field 控制。主函数用水滴高度差估算法线 `n`，再用 `textureLod(iChannel0, UV+n, focus)` 采样背景纹理，形成模糊玻璃折射。
+- 资源判断：没有模型资源；ch0 是背景 2D 图片，ch1/ch2 是 SoundCloud 雨声和钢琴音乐。当前 GLSL 只采样 `iChannel0`，没有读取 musicstream，因此音频是情绪/页面资源，不是视觉核心输入。
+- 当前预览问题：本地截图可用于视觉学习；缺音乐只影响氛围复现，不影响雨滴算法。真正需要补的是背景纹理来源和授权标记。
+- 后续排查动作：拆“屏幕空间雨滴高度场”“拖尾雾化玻璃”“心形遮罩控制 rainAmount”三个条目；资源索引把两路 musicstream 标为非核心音频依赖。
