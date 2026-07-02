@@ -37,6 +37,7 @@ export async function waitForManualClearance(
   page: Page,
   reason: string,
   timeoutMs = 10 * 60_000,
+  isUsable: () => Promise<boolean> = () => isSignedIn(page),
 ): Promise<void> {
   console.log(`[challenge] ${reason}`);
   console.log('[challenge] waiting for manual Cloudflare/sign-in completion in the browser...');
@@ -44,7 +45,8 @@ export async function waitForManualClearance(
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     const challenge = await detectChallengePage(page);
-    if (!challenge && await isSignedIn(page)) {
+    const usable = !challenge && await isUsable().catch(() => false);
+    if (usable) {
       console.log('[challenge] browser session looks usable again');
       return;
     }
@@ -95,10 +97,75 @@ async function isSignedIn(page: Page): Promise<boolean> {
   return signedIn > 0;
 }
 
+async function probeShaderApi(page: Page): Promise<{ ok: boolean; status: number }> {
+  return page.evaluate(async () => {
+    try {
+      const body =
+        's=' +
+        encodeURIComponent(JSON.stringify({ shaders: ['Ms2SD1'] })) +
+        '&nt=1&nl=1&np=1';
+      const res = await fetch('/shadertoy', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          Referer: 'https://www.shadertoy.com/view/Ms2SD1',
+        },
+        body,
+      });
+      if (!res.ok) return { ok: false, status: res.status };
+      const json = await res.json();
+      return { ok: Array.isArray(json), status: res.status };
+    } catch {
+      return { ok: false, status: 0 };
+    }
+  });
+}
+
+async function probeExistingSession(page: Page): Promise<'usable' | 'challenge' | 'unavailable'> {
+  const url = `${SHADERTOY_BASE}/results?sort=love&from=0&num=1`;
+  console.log('[login] probing existing Shadertoy session...');
+  await gotoWithRetry(page, url, 2);
+
+  const challenge = await detectChallengePage(page);
+  if (challenge) {
+    console.warn(`[login] existing session probe hit challenge (${challenge})`);
+    return 'challenge';
+  }
+
+  const result = await probeShaderApi(page);
+
+  if (result.ok) {
+    console.log('[login] existing browser session can access /shadertoy');
+    return 'usable';
+  }
+
+  console.warn(`[login] existing session probe failed (status=${result.status})`);
+  return result.status === 403 || result.status === 429 ? 'challenge' : 'unavailable';
+}
+
 export async function ensureSignedIn(
   page: Page,
   manualLogin = false,
 ): Promise<void> {
+  const existing = await probeExistingSession(page).catch((err) => {
+    console.warn(`[login] existing session probe failed: ${err instanceof Error ? err.message : err}`);
+    return 'unavailable' as const;
+  });
+
+  if (existing === 'usable') return;
+  if (existing === 'challenge') {
+    if (manualLogin) {
+      await waitForManualClearance(
+        page,
+        'existing session challenge detected',
+        10 * 60_000,
+        async () => await isSignedIn(page) || (await probeShaderApi(page)).ok,
+      );
+      return;
+    }
+    throw new ChallengeDetectedError('existing session challenge detected');
+  }
+
   console.log('[login] navigating to signin page…');
   await gotoWithRetry(page, `${SHADERTOY_BASE}/signin`);
 

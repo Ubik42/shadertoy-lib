@@ -4,18 +4,18 @@
 
 这个爬虫没有破解 Cloudflare，也不会自动完成 Turnstile、人机验证、勾选或其他交互验证。它的稳定性来自另一条路径：使用已经通过验证的真实 Chrome 会话，并尽量减少网页端高噪音操作。
 
-截至目前，本地样例目录已经按 `love` 排序断点抓取到 120 个 shader：
+截至 2026-07-02，本地 `assets/love-top-1000` 已经按 `love` 排序断点抓取到 663 个 shader：
 
 ```json
 {
   "love": {
-    "from": 120,
-    "saved": 120
+    "from": 660,
+    "saved": 659
   }
 }
 ```
 
-这 120 个 shader 本体抓取过程中没有留下 Cloudflare 阻塞记录。后续给这 120 个 shader 补缩略图时，也没有遇到验证阻塞，最终补齐了 120/120 个缩略图。
+当前 catalog 以磁盘扫描为准，可以容忍 `.crawl-state.json` 略落后于实际已保存数量。最新一次恢复时，浏览器 CDP 可连接，但 Shadertoy `/shadertoy` 接口返回 HTTP 403，因此没有新增写入。
 
 ## 为什么这条链路可能更稳
 
@@ -40,8 +40,9 @@ Cloudflare 验证分两类：
 
 当前程序的行为是：
 
+- 启动时先打开 love 列表页并探测 `/shadertoy` 接口；接口可用就直接续跑。
 - 检测到 Cloudflare 或 403/429 验证阻塞时，不会无限卡住。
-- `MANUAL_LOGIN=true` 时，暂停等待人工在浏览器里完成验证，然后重试当前页面或当前 shader。
+- `MANUAL_LOGIN=true` 时，暂停等待人工在浏览器里完成验证；只要接口恢复可用，就继续当前流程。
 - `MANUAL_LOGIN=false` 时，明确以非零状态退出，交给 `scrape:supervise` 后续重启。
 - HTTP 429 会按限流处理，先等待再重试，不会立刻当成人工验证。
 - shader JSON、缩略图和媒体资源请求都有超时，避免浏览器内请求无限挂起。

@@ -22,13 +22,16 @@
 
 当前限制：
 
-- 2026-07-02 继续从 663 条恢复抓取时，Chrome CDP 可用，但 Shadertoy `/signin` 进入 Cloudflare `Just a moment...` 等待页。
-- 爬虫没有写入半截数据，Git 工作区保持干净；下一次在 Chrome 里完成人工验证后可以继续从断点恢复。
+- 2026-07-02 继续从 663 条恢复抓取时，Chrome CDP 可用，但 Shadertoy 会话探测返回 `/shadertoy` HTTP 403。
+- 短跑验证使用 `SCRAPE_LIMIT=664` 和 `MANUAL_LOGIN=false`，结果为新增 0 条，catalog 仍为 663。
+- 爬虫没有写入半截数据；下一次在 Chrome 里完成人工验证后可以继续从断点恢复。
 
 已完成：
 
 - `scripts/scrape-love-top-1000.ps1` 已配置 `love` 排序、目标 1000、媒体镜像和监督重启。
 - 断点恢复文件保留当前进度，避免重复抓取已有 663 条。
+- 爬虫启动时先探测现有浏览器会话和 `/shadertoy` 接口；接口可用时直接继续抓取，接口不可用时再进入人工验证路径。
+- 人工验证等待逻辑支持用接口可访问性作为恢复条件。
 
 待做：
 

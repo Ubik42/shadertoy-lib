@@ -102,6 +102,26 @@ assets/love-top-1000
 - 同步刷新 `corpus:analyze` 报告，使其使用当前媒体运行时和预览能力矩阵口径。
 - 下一次需要先在项目专用 Chrome 里完成 Shadertoy/Cloudflare 登录验证，再继续跑抓取脚本。
 
+### 2026-07-02 会话探测优化
+
+后续复查发现，旧启动路径会先进入 `/signin`，即使当前浏览器会话可能已经能直接访问 Shadertoy 列表和 `/shadertoy` 接口，也会先暴露在登录页 Cloudflare 检查下。
+
+处理：
+
+- `ensureSignedIn` 启动时先打开 love 列表页并探测 `/shadertoy` 接口。
+- 如果接口已经可用，直接继续抓取，不再先跳 `/signin`。
+- 如果探测命中 Cloudflare/403/429，才进入人工恢复或失败退出路径。
+- `waitForManualClearance` 支持自定义可用性检查，人工验证后只要 `/shadertoy` 接口恢复可用即可继续。
+
+短跑验证：
+
+```text
+SCRAPE_LIMIT=664
+MANUAL_LOGIN=false
+catalog=663
+result=/shadertoy HTTP 403, no new shader saved
+```
+
 ### 断点状态可能落后于 catalog
 
 强制停止时，目录和 catalog 可能已经多保存了几个 shader，而 `.crawl-state.json` 只在整页处理完成后推进。
