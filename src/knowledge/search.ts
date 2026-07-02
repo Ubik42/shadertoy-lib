@@ -24,6 +24,7 @@ export interface KnowledgeRecord {
   preview_capability_notes?: string[];
   missing_media_inputs?: string[];
   unsupported_inputs?: string[];
+  deep_status?: string;
   rights_flags: string[];
   original_description: string;
   visual_summary: string;
@@ -79,6 +80,12 @@ export interface KnowledgeQuery {
   filters?: KnowledgeFilters;
 }
 
+export interface RelatedQuery {
+  id: string;
+  limit?: number;
+  filters?: KnowledgeFilters;
+}
+
 export interface KnowledgeStore {
   records: KnowledgeRecord[];
   index: SearchIndex;
@@ -129,6 +136,61 @@ const stopWords = new Set([
   'shadertoy',
   'image',
   'pass',
+]);
+
+const relatedChineseTerms = new Set([
+  '海面',
+  '水面',
+  '海洋',
+  '水体',
+  '液体',
+  '波浪',
+  '泡沫',
+  '岸线',
+  '折射',
+  '反射',
+  '玻璃',
+  '棱镜',
+  '多面体',
+  '透明',
+  '云层',
+  '体积云',
+  '体积',
+  '散射',
+  '烟雾',
+  '火焰',
+  '地形',
+  '高度场',
+  '分形',
+  '反馈',
+  '音频',
+  '噪声',
+  '法线',
+  '距离场',
+  '路径追踪',
+  '光照',
+  '材质',
+  '后期',
+  '色散',
+]);
+
+const relatedChineseStopWords = new Set([
+  '一个',
+  '这个',
+  '截图',
+  '本地',
+  '画面',
+  '适合',
+  '学习',
+  '程序',
+  '它用',
+  '再用',
+  '通过',
+  '形成',
+  '不是',
+  '没有',
+  '可信',
+  '明显',
 ]);
 
 async function readJson<T>(repoRoot: string, file: string): Promise<T> {
@@ -350,6 +412,100 @@ export function queryKnowledge(store: KnowledgeStore, options: KnowledgeQuery): 
     .sort((a, b) => (b.likes ?? 0) - (a.likes ?? 0) || a.sequence - b.sequence)
     .slice(0, limit)
     .map((record) => ({ record, score: record.likes ?? 0, matched_terms: [] }));
+}
+
+function incrementScore(
+  current: { score: number; terms: Set<string> },
+  term: string,
+  weight: number,
+): void {
+  current.score += weight;
+  current.terms.add(term);
+}
+
+function countMapOverlap(
+  seed: Record<string, number> | undefined,
+  candidate: Record<string, number> | undefined,
+  prefix: string,
+  weight: number,
+  current: { score: number; terms: Set<string> },
+): void {
+  if (!seed || !candidate) return;
+  for (const key of Object.keys(seed)) {
+    if (!candidate[key]) continue;
+    incrementScore(current, `${prefix}:${key}`, weight * Math.min(seed[key] ?? 1, candidate[key] ?? 1));
+  }
+}
+
+function semanticTokens(record: KnowledgeRecord): Set<string> {
+  const tokens = tokenize([
+    record.name,
+    record.zh_subtitle ?? '',
+    record.shadertoy_tags.join(' '),
+    record.rewritten_summary,
+    record.visual_summary,
+  ].join('\n'));
+
+  return new Set(tokens.filter((token) => {
+    if (!/^[\u4e00-\u9fff]+$/.test(token)) return token.length >= 4;
+    return !relatedChineseStopWords.has(token) && relatedChineseTerms.has(token);
+  }));
+}
+
+export function relatedShaders(store: KnowledgeStore, options: RelatedQuery): ScoredRecord[] {
+  const seed = store.recordById.get(options.id);
+  if (!seed) return [];
+
+  const limit = Math.max(1, options.limit ?? 10);
+  const filters = options.filters ?? {};
+  const scored: ScoredRecord[] = [];
+  const seedTokens = semanticTokens(seed);
+
+  for (const candidate of store.records) {
+    if (candidate.id === seed.id || !matchesFilters(candidate, filters)) continue;
+
+    const current = { score: 0, terms: new Set<string>() };
+
+    for (const topic of seed.topics) {
+      if (candidate.topics.includes(topic)) incrementScore(current, `topic:${topic}`, 8);
+    }
+
+    for (const tag of seed.shadertoy_tags) {
+      if (candidate.shadertoy_tags.includes(tag)) incrementScore(current, `tag:${tag}`, 30);
+    }
+
+    const candidateTokens = semanticTokens(candidate);
+    for (const token of seedTokens) {
+      if (!candidateTokens.has(token)) continue;
+      incrementScore(current, `term:${token}`, 2);
+    }
+
+    countMapOverlap(seed.pass_types, candidate.pass_types, 'pass', 3, current);
+    countMapOverlap(seed.input_types, candidate.input_types, 'input', 3, current);
+
+    if (seed.preview_capability && seed.preview_capability === candidate.preview_capability) {
+      incrementScore(current, `preview:${seed.preview_capability}`, 3);
+    }
+    if (seed.author && seed.author === candidate.author) {
+      incrementScore(current, `author:${seed.author}`, 6);
+    }
+    if (seed.deep_status && seed.deep_status === candidate.deep_status) {
+      incrementScore(current, `status:${seed.deep_status}`, 2);
+    }
+
+    const likesBoost = Math.log10(Math.max(1, (candidate.likes ?? 0) + 1));
+    current.score += likesBoost;
+
+    if (current.terms.size > 0) {
+      scored.push({
+        record: candidate,
+        score: current.score,
+        matched_terms: [...current.terms].sort(),
+      });
+    }
+  }
+
+  return scored.sort(sortScoredRecords).slice(0, limit);
 }
 
 function sortScoredRecords(a: ScoredRecord, b: ScoredRecord): number {

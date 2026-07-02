@@ -53,6 +53,11 @@ async function main(): Promise<void> {
     assert.equal((shader.record as { id?: string }).id, 'Ms2SD1');
     assert.equal((shader.record as { name?: string }).name, 'Seascape');
 
+    const related = await getJson(`${base}/related/Ms2SD1?limit=3&context=true`);
+    assert.equal(related.count, 3);
+    assert.notEqual(resultId((related.results as unknown[])[0]), 'Ms2SD1');
+    assert.match(String(related.context_pack), /topics:/);
+
     const topics = await getJson(`${base}/topics`);
     assert.ok(Number(topics.count) > 0);
 

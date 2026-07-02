@@ -149,6 +149,7 @@ npm run knowledge:serve
 ```powershell
 npm run knowledge:query -- --q="liquid glass refraction" --limit=3
 npm run knowledge:query -- --topic=water-terrain-nature --has-render --limit=3 --context
+npm run knowledge:query -- --related=Ms2SD1 --limit=5 --context
 ```
 
 本地 AI 调用服务：
@@ -162,6 +163,7 @@ npm run knowledge:serve -- --port=8765
 - `GET /health`：知识库记录数、topic 数和端点列表。
 - `GET /search?q=...&limit=...`：返回 compact shader context，支持 `topic`、`has_render`、`has_source`、`audio`、`preview`、`rights` 过滤。
 - `GET /shader/<id>`：按 shader id 读取 compact context，`full=true` 返回完整索引记录。
+- `GET /related/<id>?limit=...`：按 topic、标签、pass/input 类型和语义词重叠返回相似 shader，可加 `context=true`。
 - `GET /topics`：列出 topic 计数。
 - `GET /context?q=...&limit=...`：直接返回适合塞给 AI 的纯文本上下文包。
 - `POST /context`：传入 `q`、`topic`、`ids`、`filters`、`task`、`max_chars`，返回结构化结果和 `context_pack`。

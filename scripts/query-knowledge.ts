@@ -4,6 +4,7 @@ import {
   buildContextPack,
   loadKnowledgeStore,
   queryKnowledge,
+  relatedShaders,
 } from '../src/knowledge/search.js';
 
 const args = process.argv.slice(2);
@@ -52,11 +53,13 @@ function usage(): string {
     '  npm run knowledge:query -- --q="raymarching tunnel" --limit=8',
     '  npm run knowledge:query -- --topic=raymarching-sdf --limit=12',
     '  npm run knowledge:query -- --id=XtyGWD --json',
+    '  npm run knowledge:query -- --related=Ms2SD1 --limit=8 --context',
     '',
     'Options:',
     '  --q <text>          Keyword query.',
     '  --topic <id>       Filter to a normalized topic.',
     '  --id <shaderId>    Return one shader record.',
+    '  --related <id>     Return shaders similar to this shader id.',
     '  --limit <n>        Result count, default 10.',
     '  --has-source       Only records with local GLSL source.',
     '  --has-render       Only records with render sample.',
@@ -95,24 +98,28 @@ async function main(): Promise<void> {
   const query = getArgValue('--q') ?? '';
   const topic = getArgValue('--topic');
   const id = getArgValue('--id');
+  const related = getArgValue('--related');
   const limit = Math.max(1, Number(getArgValue('--limit') ?? 10));
   const asJson = hasFlag('--json');
   const asContext = hasFlag('--context');
 
-  if (!query && !topic && !id) {
+  if (!query && !topic && !id && !related) {
     console.log(usage());
     return;
   }
 
   const store = await loadKnowledgeStore();
   const filters = parseFilters(topic);
-  const results = queryKnowledge(store, { q: query, topic, id, limit, filters });
+  const results = related
+    ? relatedShaders(store, { id: related, limit, filters })
+    : queryKnowledge(store, { q: query, topic, id, limit, filters });
 
   if (asJson) {
     console.log(JSON.stringify({
       query: query || undefined,
       topic,
       id,
+      related,
       filters,
       count: results.length,
       results,
@@ -130,6 +137,7 @@ async function main(): Promise<void> {
     query ? `query="${query}"` : undefined,
     topic ? `topic="${topic}"` : undefined,
     id ? `id="${id}"` : undefined,
+    related ? `related="${related}"` : undefined,
   ].filter(Boolean).join(' ');
 
   console.log(`Knowledge results ${header} count=${results.length}`);

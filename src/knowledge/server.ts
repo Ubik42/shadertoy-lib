@@ -10,6 +10,7 @@ import {
   loadKnowledgeStore,
   matchesFilters,
   queryKnowledge,
+  relatedShaders,
   summarizeTopics,
   toCompactContext,
 } from './search.js';
@@ -195,6 +196,7 @@ export function knowledgeEndpoints(host: string, port: number): string[] {
     `${base}/search?q=liquid%20glass%20refraction&limit=8`,
     `${base}/search?topic=raymarching-sdf&has_render=true&limit=12`,
     `${base}/shader/Ms2SD1`,
+    `${base}/related/Ms2SD1?limit=8&context=true`,
     `${base}/topics`,
     `${base}/context?q=ocean%20water&limit=5`,
   ];
@@ -255,6 +257,25 @@ export function createKnowledgeRequestHandler(
         sendJson(res, 200, {
           id,
           record: full ? record : toCompactContext(record),
+        });
+        return;
+      }
+
+      if (url.pathname.startsWith('/related/')) {
+        const id = decodeURIComponent(url.pathname.slice('/related/'.length));
+        const full = parseBool(url.searchParams.get('full')) === true;
+        const includeContext = parseBool(url.searchParams.get('context')) === true;
+        const results = relatedShaders(store, {
+          id,
+          limit: parseIntParam(url.searchParams.get('limit'), 10),
+          filters: parseFilters(url),
+        });
+        sendJson(res, 200, {
+          id,
+          filters: parseFilters(url),
+          count: results.length,
+          results: results.map((result) => serializeResult(result, full)),
+          context_pack: includeContext ? buildContextPack(results) : undefined,
         });
         return;
       }
