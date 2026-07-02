@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-050
-- 状态：600 / 663
+- 批次：top-liked representative batches 001-051
+- 状态：612 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -615,3 +615,15 @@
 | AsciiArt Teapot -  1117ch | `shaders/XsSGzG-AsciiArt_Teapot_-_1117ch.md` |
 | Fast edge detection | `shaders/4s2XRd-Fast_edge_detection.md` |
 | Inside the Matrix | `shaders/4t3BWl-Inside_the_Matrix.md` |
+| Blue Red Shiny 2 | `shaders/7cjGRR-Blue_Red_Shiny_2.md` |
+| Synthwave song (sound) | `shaders/NddSzl-Synthwave_song_sound_.md` |
+| 大龙猫 - Tunnel Cable | `shaders/MfVfz3-_-_Tunnel_Cable.md` |
+| Fidget Cube | `shaders/M3sXDS-Fidget_Cube.md` |
+| Poincare Disc Animation | `shaders/mlGfzV-Poincare_Disc_Animation.md` |
+| Icosahedron twist | `shaders/Mtc3RX-Icosahedron_twist.md` |
+| Multiple Transparency | `shaders/XtyGWD-Multiple_Transparency.md` |
+| sphere intersect pub | `shaders/XsfBRH-sphere_intersect_pub.md` |
+| 2015/12/12 | `shaders/4d3GW7-2015_12_12.md` |
+| Over the Moon | `shaders/4s33zf-Over_the_Moon.md` |
+| 70s Melt | `shaders/XsX3zl-70s_Melt.md` |
+| Postcard | `shaders/XdBSWd-Postcard.md` |
