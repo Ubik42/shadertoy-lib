@@ -40,14 +40,14 @@ npm run knowledge:query -- --id=XtyGWD --json
 - `lighting-materials` (447): Lighting / Materials
 - `path-tracing` (80): Path Tracing / Ray Tracing
 - `postprocessing` (246): Postprocess / Image Filter
-- `multi-pass-feedback` (198): Multi-pass / Feedback
+- `multi-pass-feedback` (199): Multi-pass / Feedback
 - `simulation-fluid` (237): Simulation / Fluid State
 - `patterns-geometry` (248): Patterns / Geometry / Tiling
 - `space-energy` (217): Space / Fire / Energy
 - `audio-sound` (116): Audio / Sound
 - `interaction-game-ui` (219): Interaction / Game / UI
-- `texture-media` (460): Texture / Media Sampling
+- `texture-media` (461): Texture / Media Sampling
 - `optimization-code-golf` (80): Optimization / Code Golf
-- `visual-composition` (408): Visual Composition / Style
+- `visual-composition` (409): Visual Composition / Style
 
 Indexed shader count: 663

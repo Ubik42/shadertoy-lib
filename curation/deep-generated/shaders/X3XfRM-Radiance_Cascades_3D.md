@@ -36,3 +36,12 @@ Image pass 负责相机视图：先 ray trace 场景，如果命中表面，就�
 - 当前本地预览不完整，视觉结论必须以源码结构为主。
 - 方案带有 temporal merging 的滞后和 flicker，作者也在说明中承认这一点。
 - 属于复杂 GI 实验，不是可直接复制到普通单 pass shader 的小技巧。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 preview limited、复杂 GI、path/ray tracing、simulation/lighting 和 cubemap multi-pass；需要把“黑白切片截图”与真实 3D Radiance Cascades 实验分开。
+- Pass / 状态结构：Common 定义解析 quad/box/sphere/cylinder 相交、场景材质、天空光、太阳光和 `BRDF_GGX`。Cube A 是核心 probe cache，使用 cubemap pass 和上一帧 cubemap ch3，在 5 个 cascade 中按 surface probe position、方向 theta/phi、ray interval 和 `WeightedSample` 合并 radiance 与 hit distance。Image 只负责相机视图，命中表面后从 `TextureCube` 取间接光，结合太阳直射、材质和反射二次追踪。
+- 资源判断：没有模型、贴图或音频资源；几何、材质和光照探针都是程序生成。唯一特殊依赖是本地 renderer 对 cubemap pass、mipmap/lod 和 temporal merge 的支持。
+- 当前预览问题：本地截图像 cubemap/debug 切片，说明 Image 对 Cube A 的采样链路或累计状态没有完全稳定；这条不适合用单帧截图训练视觉标签。
+- 后续排查动作：导出 Cube A 各 cascade 层和 Image 对照，加入 cubemap pass 回归；知识库拆“surface probe cubemap layout”“visibility weighted radiance cascade merge”“GI 预览失败诊断”三个条目。

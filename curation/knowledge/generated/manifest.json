@@ -145,7 +145,7 @@
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 198
+        "count": 199
       },
       {
         "id": "simulation-fluid",
@@ -175,7 +175,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 460
+        "count": 461
       },
       {
         "id": "optimization-code-golf",
@@ -185,7 +185,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 408
+        "count": 409
       }
     ],
     "pass_types": [

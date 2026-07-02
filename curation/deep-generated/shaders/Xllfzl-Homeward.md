@@ -36,3 +36,12 @@ Sound pass 还用声道合成风声和鸟叫，`Tract`/`crow` 一类函数让声
 - 源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。
 - 本地只采集静帧，没有评估完整镜头路径和声音同步。
 - 由于画面主体是剪影，自动视觉分类容易漏掉 SDF 建模与动画状态设计。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 musicstream 缺口、sound pass、多 pass 峡谷/飞鸟结构、体积云/散射价值和 CC BY-NC-SA 复用风险；需要区分外部音乐、程序声音和画面主路径。
+- Pass / 状态结构：Common 提供 `cameraPath` 和全局状态地址。Buffer A 把太阳方向、相机位置/目标、crow position/heading、拍翼、头部倾斜等单像素状态写入 buffer。Buffer B 渲染峡谷高度场、天空、云、岩壁材质和飞鸟投影。Image 读取 Buffer A/B，使用 `featherBox`、`featherTailBox`、`map`、`marchScene` 绘制飞鸟 SDF 剪影并加入 lens flare。Sound pass 独立合成风声和 crow 声，`Tract`/`crow` 不依赖外部流。
+- 资源判断：没有模型资源；岩壁/噪声 texture 是材质辅助。Image ch2 声明了外部 musicstream，但源码未采样 `iChannel2`；画面真正依赖 Buffer A/B、纹理和程序动画。声音支持应优先渲染内置 Sound pass，而不是等待外部音频流。
+- 当前预览问题：静帧能说明飞鸟与峡谷构图，但无法覆盖镜头路径、拍翼节奏、地面投影变化和 sound pass。
+- 后续排查动作：导出 3 个时间点的峡谷/飞鸟/合成图，并生成 sound pass WAV；知识库拆“单像素动画状态缓存”“分 pass 主体投影融合”“SDF 飞鸟剪影 + 程序音效”三个条目。

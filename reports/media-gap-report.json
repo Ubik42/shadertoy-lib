@@ -1258,7 +1258,9 @@
         "path-tracing",
         "simulation-fluid",
         "space-energy",
-        "audio-sound"
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
       ],
       "missing_inputs": [
         {

@@ -6,230 +6,28 @@
   "totals": {
     "shader_count": 663,
     "queued_count": 361,
-    "p0": 68,
-    "p1": 157,
+    "p0": 64,
+    "p1": 161,
     "p2": 136
   },
   "counts_by_category": {
     "complex-technique": 293,
     "top-200-audit": 200,
-    "multi-pass-feedback": 176,
+    "multi-pass-feedback": 177,
     "preview-capability-gap": 106,
     "media-runtime-audit": 102,
     "preview-or-render-issue": 60,
     "interaction-audit": 58,
     "missing-media": 57,
-    "second-pass-reviewed": 42,
+    "second-pass-reviewed": 46,
     "rights-risk-review": 26
   },
   "counts_by_priority": {
-    "P0": 68,
-    "P1": 157,
+    "P0": 64,
+    "P1": 161,
     "P2": 136
   },
   "queue": [
-    {
-      "id": "X3XfRM",
-      "name": "Radiance Cascades 3D",
-      "zh_subtitle": "把 Radiance Cascades 思路扩展到 3D 的实...",
-      "author": "Mathis",
-      "likes": 255,
-      "sequence": 220,
-      "priority": "P0",
-      "score": 75,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/X3XfRM",
-      "document_path": "curation/deep-generated/shaders/X3XfRM-Radiance_Cascades_3D.md",
-      "local_folder": "assets/love-top-1000/000255-X3XfRM-Radiance_Cascades_3D",
-      "render_sample": "artifacts/render-samples/X3XfRM-Radiance_Cascades_3D.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "lighting-materials",
-        "path-tracing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "texture-media"
-      ],
-      "pass_types": {
-        "common": 1,
-        "cubemap": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 1,
-        "cubemap": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Xllfzl",
-      "name": "Homeward",
-      "zh_subtitle": "多 pass 峡谷飞行短片 shader",
-      "author": "Dave_Hoskins",
-      "likes": 235,
-      "sequence": 257,
-      "priority": "P0",
-      "score": 74,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Contains sound pass; needs audio render/listening sample.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xllfzl",
-      "document_path": "curation/deep-generated/shaders/Xllfzl-Homeward.md",
-      "local_folder": "assets/love-top-1000/000235-Xllfzl-Homeward",
-      "render_sample": "artifacts/render-samples/Xllfzl-Homeward.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "musicstream": 1,
-        "texture": 4
-      },
-      "missing_media_inputs": [
-        "musicstream:ch2:https://soundcloud.com/made-in-the-hutch/albatross-peter-green-fleetwood-mac-tribute-ed?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MllSDX",
-      "name": "Dying Universe",
-      "zh_subtitle": "解析星点和反射地面的宇宙粒子 shader",
-      "author": "BigWIngs",
-      "likes": 157,
-      "sequence": 572,
-      "priority": "P0",
-      "score": 74,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Uses music/musicstream FFT input.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MllSDX",
-      "document_path": "curation/deep-generated/shaders/MllSDX-Dying_Universe.md",
-      "local_folder": "assets/love-top-1000/000157-MllSDX-Dying_Universe",
-      "render_sample": "artifacts/render-samples/MllSDX-Dying_Universe.png",
-      "deep_status": "reviewed_visual_and_code_cc_by_nc_sa",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "path-tracing",
-        "simulation-fluid",
-        "space-energy",
-        "audio-sound"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/cubicolor/fictionalise-lindstrom-prins-thomas-remix"
-      ],
-      "rights_flags": [
-        "cc_by_nc_sa",
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4slGz4",
-      "name": "Demo - Volumetric Lines",
-      "zh_subtitle": "音乐同步的体积线 demo",
-      "author": "iq",
-      "likes": 406,
-      "sequence": 90,
-      "priority": "P0",
-      "score": 73,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "preview-or-render-issue",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 90).",
-        "Deep status needs follow-up: reviewed_code_render_limited.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4slGz4",
-      "document_path": "curation/deep-generated/shaders/4slGz4-Demo_-_Volumetric_Lines.md",
-      "local_folder": "assets/love-top-1000/000406-4slGz4-Demo_-_Volumetric_Lines",
-      "render_sample": "artifacts/render-samples/4slGz4-Demo_-_Volumetric_Lines.png",
-      "deep_status": "reviewed_code_render_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "volumetric-clouds",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "music": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
     {
       "id": "MdfBRX",
       "name": "The Drive Home",
@@ -4917,6 +4715,54 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "4slGz4",
+      "name": "Demo - Volumetric Lines",
+      "zh_subtitle": "音乐同步的体积线 demo",
+      "author": "iq",
+      "likes": 406,
+      "sequence": 90,
+      "priority": "P1",
+      "score": 61,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 90).",
+        "Deep status needs follow-up: reviewed_code_render_limited.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4slGz4",
+      "document_path": "curation/deep-generated/shaders/4slGz4-Demo_-_Volumetric_Lines.md",
+      "local_folder": "assets/love-top-1000/000406-4slGz4-Demo_-_Volumetric_Lines",
+      "render_sample": "artifacts/render-samples/4slGz4-Demo_-_Volumetric_Lines.png",
+      "deep_status": "reviewed_code_render_limited",
+      "preview_capability": "complete",
+      "topics": [
+        "volumetric-clouds",
+        "multi-pass-feedback",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "music": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "7lcczj",
       "name": "[4k] Fantasy Escape",
       "zh_subtitle": "Pico-8 风格 4k intro 时间轴 shader",
@@ -7439,6 +7285,55 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "X3XfRM",
+      "name": "Radiance Cascades 3D",
+      "zh_subtitle": "把 Radiance Cascades 思路扩展到 3D 的实...",
+      "author": "Mathis",
+      "likes": 255,
+      "sequence": 220,
+      "priority": "P1",
+      "score": 51,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_limited.",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/X3XfRM",
+      "document_path": "curation/deep-generated/shaders/X3XfRM-Radiance_Cascades_3D.md",
+      "local_folder": "assets/love-top-1000/000255-X3XfRM-Radiance_Cascades_3D",
+      "render_sample": "artifacts/render-samples/X3XfRM-Radiance_Cascades_3D.png",
+      "deep_status": "reviewed_code_preview_limited",
+      "preview_capability": "complete",
+      "topics": [
+        "lighting-materials",
+        "path-tracing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "texture-media"
+      ],
+      "pass_types": {
+        "common": 1,
+        "cubemap": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 1,
+        "cubemap": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "XslGRr",
       "name": "Clouds",
       "zh_subtitle": "基于 fbm 密度场的体积云 raymarcher",
@@ -7584,6 +7479,67 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "Xllfzl",
+      "name": "Homeward",
+      "zh_subtitle": "多 pass 峡谷飞行短片 shader",
+      "author": "Dave_Hoskins",
+      "likes": 235,
+      "sequence": 257,
+      "priority": "P1",
+      "score": 50,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Contains sound pass; needs audio render/listening sample.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Xllfzl",
+      "document_path": "curation/deep-generated/shaders/Xllfzl-Homeward.md",
+      "local_folder": "assets/love-top-1000/000235-Xllfzl-Homeward",
+      "render_sample": "artifacts/render-samples/Xllfzl-Homeward.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1,
+        "sound": 1
+      },
+      "input_types": {
+        "buffer": 4,
+        "musicstream": 1,
+        "texture": 4
+      },
+      "missing_media_inputs": [
+        "musicstream:ch2:https://soundcloud.com/made-in-the-hutch/albatross-peter-green-fleetwood-mac-tribute-ed?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "3lKyDR",
       "name": "Marble Marcher: SE",
       "zh_subtitle": "把 Marble Marcher 移植到 Shadertoy...",
@@ -7635,6 +7591,63 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "MllSDX",
+      "name": "Dying Universe",
+      "zh_subtitle": "解析星点和反射地面的宇宙粒子 shader",
+      "author": "BigWIngs",
+      "likes": 157,
+      "sequence": 572,
+      "priority": "P1",
+      "score": 50,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap",
+        "rights-risk-review",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Uses music/musicstream FFT input.",
+        "Rights/status flags require reuse caution.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MllSDX",
+      "document_path": "curation/deep-generated/shaders/MllSDX-Dying_Universe.md",
+      "local_folder": "assets/love-top-1000/000157-MllSDX-Dying_Universe",
+      "render_sample": "artifacts/render-samples/MllSDX-Dying_Universe.png",
+      "deep_status": "reviewed_visual_and_code_cc_by_nc_sa",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "lighting-materials",
+        "path-tracing",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/cubicolor/fictionalise-lindstrom-prins-thomas-remix"
+      ],
+      "rights_flags": [
+        "cc_by_nc_sa",
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "Dtl3WS",

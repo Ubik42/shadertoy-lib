@@ -36,3 +36,11 @@ deep_status: reviewed_code_render_limited
 - 当前本地截图失败，需要带真实 music timeline 复核。
 - 这类 demo 强依赖音乐段落，静态截图很难完整表达。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 Top 200 审计、render limited、真实 music 输入、体积线/节奏同步技术和严格版权限制；需要明确这是“可分析但不可复用/训练”的样本。
+- Pass / 状态结构：单 Image pass。`freqs[16]` 从 music texture 的 FFT 行读取，`usqdLineSegment` 求 ray 到 3D 线段的最小平方距离和段内参数；`castRay` 迭代 128 段噪声折线，根据频段、线段位置和指数衰减累积发光体积线。主函数用 `iChannelTime[0]` 的 22.7、35.8、61.8、78、103、140、204、218 秒等阈值切换线速度、相机速度、beat、roll、curve 和 fade。
+- 资源判断：没有模型资源；唯一核心资源是本地 mp3 music 输入，不是外部缺失流。效果严重依赖 FFT 频谱和音频时间轴，synthetic fallback 只能验证结构，不能还原节奏段落。
+- 当前预览问题：黑屏多半来自 music timeline 未推进、音频纹理未初始化或截取时间落在 fade/低能量段，而不是源码本身没有画面。
+- 后续排查动作：用真实 mp3 在 36s、62s、78s、140s、204s 固定时间截图；知识库拆“ray-line distance volumetric accumulation”“FFT 控线宽/亮度”“demo timeline switchboard”三个条目，并标记为 restricted-reference。
