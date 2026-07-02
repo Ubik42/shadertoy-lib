@@ -1496,6 +1496,7 @@
         "volumetric-clouds",
         "lighting-materials",
         "path-tracing",
+        "postprocessing",
         "multi-pass-feedback",
         "patterns-geometry",
         "space-energy",

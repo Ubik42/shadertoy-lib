@@ -38,3 +38,12 @@ Image pass 负责最终光照：用 noise texture 生成雾状 sky，`Shadow` �
 
 - 本地渲染只验证默认视角，键鼠浏览和音乐输入没有在截图里体现。
 - 这条素材在 Windows 下原索引把文件夹写成尾随点号，本批已修正为实际目录名 `_`。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 musicstream 缺口、键鼠交互、多 pass feedback、分形 raymarch 加速结构和默认视角未覆盖完整浏览行为。
+- Pass / 状态结构：Common 定义 Mandalay/Mandelbox 变体距离估计，`DBFoldParallel`、sphere fold 和 orbit trap 共同决定形体与材质。Buffer A 在前几个 texel 保存 camera position、rotation、base rotation、velocity 和时间，读取 keyboard/mouse 更新 WASD/方向键/Shift/Space 移动、鼠标旋转和碰撞回退。Buffer B 读取相机状态，在低分辨率区域预估 `Scene` 距离；Image 读取 Buffer A 与 Buffer B 的 `recDis`，从粗距离附近继续精细 raymarch，再做 orbit-trap 材质、软阴影、雾、太阳散射、gamma 和 vignette。
+- 资源判断：没有模型资源。Image ch3 声明了外部 musicstream，但源码没有采样 `iChannel3` 作为音频；Buffer A 的 ch3 是 keyboard。真正影响视觉的是噪声 texture、Buffer A 状态和 Buffer B 粗距离缓存。
+- 当前预览问题：默认截图没有验证交互相机、碰撞回退和多分辨率加速在移动中的稳定性；musicstream 缺口不应被视为视觉阻塞项。
+- 后续排查动作：加 scripted camera path，导出低分辨率距离缓存可视化和最终 Image 对比；知识库拆“shader 相机状态寄存器”“low-res distance cache 加速 raymarch”“orbit trap 3D 分形材质”三个条目。

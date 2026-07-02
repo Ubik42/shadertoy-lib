@@ -36,3 +36,12 @@ deep_status: reviewed_visual_and_code
 - 源码中未看到明确许可声明，但描述指出它是已有 4k intro 的移植，带有原作上下文。
 - 当前截图只是其中一个时间片，不能代表完整 intro 的镜头变化。
 - 代码高度压缩，后续自动分析应标为 demoscene port / procedural corridor / timeline-driven SDF。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 musicstream 缺口、demoscene 4k port、pathtracing/madtracing 标签、volumetric 走廊和 Buffer A feedback；需要确认音频是否实际驱动画面。
+- Pass / 状态结构：Buffer A 是主渲染与时间线层，`map` 用墙体、地面、灯、球体、旋转圆角盒和 vines 组成通道距离场，`pattern` 生成墙面/地面离散纹理，`normal` 做差分法线；主循环进行 150 步左右的第一段 march 和 100 步反射/散射累积，并把当前结果与上一帧 Buffer A 混合。Image pass 只把 Buffer A 拷贝到屏幕。
+- 资源判断：没有模型资源。Image ch1 声明了外部 musicstream，但 Image 代码没有采样该通道，Buffer A 也只读取自身 feedback；缺失音频不会影响当前本地画面，只影响原 Shadertoy 页面可能带的背景播放体验。
+- 当前预览问题：当前截图是完整 intro 的单一时间片，无法表达 24/32/48/64/96/128/160 秒等时间阈值触发的镜头和结构变化。
+- 后续排查动作：导出多个固定时间点的 storyboard；知识库拆“4k intro timeline-driven SDF”“反射/散射累积 + feedback blur”“压缩式 demoscene 场景复用”三个条目。

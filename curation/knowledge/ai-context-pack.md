@@ -39,7 +39,7 @@ npm run knowledge:query -- --id=XtyGWD --json
 - `water-terrain-nature` (266): Water / Terrain / Nature
 - `lighting-materials` (447): Lighting / Materials
 - `path-tracing` (80): Path Tracing / Ray Tracing
-- `postprocessing` (245): Postprocess / Image Filter
+- `postprocessing` (246): Postprocess / Image Filter
 - `multi-pass-feedback` (198): Multi-pass / Feedback
 - `simulation-fluid` (237): Simulation / Fluid State
 - `patterns-geometry` (248): Patterns / Geometry / Tiling

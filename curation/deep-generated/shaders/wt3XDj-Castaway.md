@@ -51,3 +51,12 @@ Castaway 是一个海滩与浅海完整场景 shader。它把相机状态、程�
 - 本地截图：`artifacts/render-samples/wt3XDj-Castaway.png`
 - 本地源码：`assets/love-top-1000/000150-wt3XDj-Castaway/common.glsl`、`buffer_a.glsl`、`buffer_c.glsl`、`image.glsl`
 - 输入资源：`buffer` x5、`texture` x2、`keyboard` x1、`musicstream` x1；musicstream 当前走 fallback。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 musicstream 缺口、键鼠/FlyCam 交互、多 pass 自然场景、体积云/海水/地形综合技术价值；需要确认海浪声是否参与画面。
+- Pass / 状态结构：Common 放相机、keyboard、云、环境光、地形高度和采样工具。Buffer A 保存 `CameraState`、`FlyCamState`、`WanderCamState`，空格切换 FlyCam，WASD/Shift/鼠标更新移动，默认 WanderCam 会沿岸线自动游走。Buffer C 读取相机和岩石纹理，`Water_GetWaves`、`GetShorelineWaves`、terrain height 共同决定水面/岸线，随后计算天空云、地形、浅水折射、caustics、foam、Fresnel、wet sand 和深度。Image 读取 Buffer C 颜色/深度与 Buffer A 相机状态，做 DOF、暗角、曝光和 gamma。
+- 资源判断：没有模型资源。Image ch2 声明了外部海浪 musicstream，但源码中没有实际采样该通道；海浪声缺失主要影响原页面听感，不影响本地画面。真实视觉资源是岩石/噪声 texture、状态 buffer 和程序水体地形。
+- 当前预览问题：默认截图覆盖 WanderCam 的一个时间点，未覆盖 FlyCam 输入、不同潮线位置和 DOF 焦平面变化。
+- 后续排查动作：导出 WanderCam/FlyCam 两组相机状态，补岸线泡沫、浅水折射、天空云和 DOF 的分阶段截图；知识库拆“海岸高度场组织”“岸线泡沫与湿沙”“状态 buffer 驱动相机模式”三个条目。

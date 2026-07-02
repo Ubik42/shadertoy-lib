@@ -6,8 +6,8 @@
   "totals": {
     "shader_count": 663,
     "queued_count": 361,
-    "p0": 72,
-    "p1": 153,
+    "p0": 68,
+    "p1": 157,
     "p2": 136
   },
   "counts_by_category": {
@@ -19,266 +19,15 @@
     "preview-or-render-issue": 60,
     "interaction-audit": 58,
     "missing-media": 57,
-    "second-pass-reviewed": 38,
+    "second-pass-reviewed": 42,
     "rights-risk-review": 26
   },
   "counts_by_priority": {
-    "P0": 72,
-    "P1": 153,
+    "P0": 68,
+    "P1": 157,
     "P2": 136
   },
   "queue": [
-    {
-      "id": "MddGzf",
-      "name": "Bricks Game",
-      "zh_subtitle": "完整的 Shadertoy 打砖块游戏",
-      "author": "iq",
-      "likes": 460,
-      "sequence": 71,
-      "priority": "P0",
-      "score": 76,
-      "categories": [
-        "interaction-audit",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 71).",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses music/musicstream FFT input.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MddGzf",
-      "document_path": "curation/deep-generated/shaders/MddGzf-Bricks_Game.md",
-      "local_folder": "assets/love-top-1000/000460-MddGzf-Bricks_Game",
-      "render_sample": "artifacts/render-samples/MddGzf-Bricks_Game.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "multi-pass-feedback",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/algoritmos666/tron-legacy-soundtrack-ost-03"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ttlXRf",
-      "name": "in my crawl space",
-      "zh_subtitle": "4k intro 移植的灰度通道 raymarch shader",
-      "author": "Virgill",
-      "likes": 231,
-      "sequence": 270,
-      "priority": "P0",
-      "score": 76,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ttlXRf",
-      "document_path": "curation/deep-generated/shaders/ttlXRf-in_my_crawl_space.md",
-      "local_folder": "assets/love-top-1000/000231-ttlXRf-in_my_crawl_space",
-      "render_sample": "artifacts/render-samples/ttlXRf-in_my_crawl_space.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/virgill/4klang-in-my-crawl-space"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MdV3Wz",
-      "name": "Fractal Explorer Multi-res.",
-      "zh_subtitle": "可交互的 Mandalay 分形浏览器",
-      "author": "Dave_Hoskins",
-      "likes": 165,
-      "sequence": 518,
-      "priority": "P0",
-      "score": 76,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdV3Wz",
-      "document_path": "curation/deep-generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md",
-      "local_folder": "assets/love-top-1000/000165-MdV3Wz-Fractal_Explorer_Multi-res_",
-      "render_sample": "artifacts/render-samples/MdV3Wz-Fractal_Explorer_Multi-res..png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "keyboard": 1,
-        "musicstream": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/nitenichiryu/dubtechnoblogshowmixlr-2016-01-24"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "wt3XDj",
-      "name": "Castaway",
-      "zh_subtitle": "海滩与浅海完整场景 shader",
-      "author": "P_Malin",
-      "likes": 150,
-      "sequence": 624,
-      "priority": "P0",
-      "score": 76,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wt3XDj",
-      "document_path": "curation/deep-generated/shaders/wt3XDj-Castaway.md",
-      "local_folder": "assets/love-top-1000/000150-wt3XDj-Castaway",
-      "render_sample": "artifacts/render-samples/wt3XDj-Castaway.png",
-      "deep_status": "reviewed_visual_and_code_audio_input",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "keyboard": 1,
-        "musicstream": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [
-        "musicstream:ch2:https://soundcloud.com/soundsofnaturewhitenoisesoundeffects/waves-tropical-ocean-waves"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
     {
       "id": "X3XfRM",
       "name": "Radiance Cascades 3D",
@@ -7070,6 +6819,65 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "MddGzf",
+      "name": "Bricks Game",
+      "zh_subtitle": "完整的 Shadertoy 打砖块游戏",
+      "author": "iq",
+      "likes": 460,
+      "sequence": 71,
+      "priority": "P1",
+      "score": 52,
+      "categories": [
+        "interaction-audit",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 71).",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses music/musicstream FFT input.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MddGzf",
+      "document_path": "curation/deep-generated/shaders/MddGzf-Bricks_Game.md",
+      "local_folder": "assets/love-top-1000/000460-MddGzf-Bricks_Game",
+      "render_sample": "artifacts/render-samples/MddGzf-Bricks_Game.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "multi-pass-feedback",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "keyboard": 1,
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch1:https://soundcloud.com/algoritmos666/tron-legacy-soundtrack-ost-03"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "MdGfzh",
       "name": "Himalayas",
       "zh_subtitle": "雪山与实时体积云综合场景",
@@ -7374,6 +7182,138 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "ttlXRf",
+      "name": "in my crawl space",
+      "zh_subtitle": "4k intro 移植的灰度通道 raymarch shader",
+      "author": "Virgill",
+      "likes": 231,
+      "sequence": 270,
+      "priority": "P1",
+      "score": 52,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ttlXRf",
+      "document_path": "curation/deep-generated/shaders/ttlXRf-in_my_crawl_space.md",
+      "local_folder": "assets/love-top-1000/000231-ttlXRf-in_my_crawl_space",
+      "render_sample": "artifacts/render-samples/ttlXRf-in_my_crawl_space.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch1:https://soundcloud.com/virgill/4klang-in-my-crawl-space"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MdV3Wz",
+      "name": "Fractal Explorer Multi-res.",
+      "zh_subtitle": "可交互的 Mandalay 分形浏览器",
+      "author": "Dave_Hoskins",
+      "likes": 165,
+      "sequence": 518,
+      "priority": "P1",
+      "score": 52,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MdV3Wz",
+      "document_path": "curation/deep-generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md",
+      "local_folder": "assets/love-top-1000/000165-MdV3Wz-Fractal_Explorer_Multi-res_",
+      "render_sample": "artifacts/render-samples/MdV3Wz-Fractal_Explorer_Multi-res..png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 4,
+        "keyboard": 1,
+        "musicstream": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch3:https://soundcloud.com/nitenichiryu/dubtechnoblogshowmixlr-2016-01-24"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "lX2GzD",
       "name": "MountainBytes: PPPP 4KiB Windows",
       "zh_subtitle": "4KiB intro 风格的紫色霓虹山脉飞行 shader",
@@ -7428,6 +7368,75 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "wt3XDj",
+      "name": "Castaway",
+      "zh_subtitle": "海滩与浅海完整场景 shader",
+      "author": "P_Malin",
+      "likes": 150,
+      "sequence": 624,
+      "priority": "P1",
+      "score": 52,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/wt3XDj",
+      "document_path": "curation/deep-generated/shaders/wt3XDj-Castaway.md",
+      "local_folder": "assets/love-top-1000/000150-wt3XDj-Castaway",
+      "render_sample": "artifacts/render-samples/wt3XDj-Castaway.png",
+      "deep_status": "reviewed_visual_and_code_audio_input",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5,
+        "keyboard": 1,
+        "musicstream": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [
+        "musicstream:ch2:https://soundcloud.com/soundsofnaturewhitenoisesoundeffects/waves-tropical-ocean-waves"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "XslGRr",
