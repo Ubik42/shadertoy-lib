@@ -6,17 +6,17 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 - Shader records: 663
 - Queued records: 345
-- P0: 24
-- P1: 163
-- P2: 158
+- P0: 19
+- P1: 164
+- P2: 162
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
-| P0 | 24 |
-| P1 | 163 |
-| P2 | 158 |
+| P0 | 19 |
+| P1 | 164 |
+| P2 | 162 |
 
 ## Category Counts
 
@@ -27,7 +27,7 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | multi-pass-feedback | 169 |
 | preview-capability-gap | 105 |
 | media-runtime-audit | 99 |
-| second-pass-reviewed | 69 |
+| second-pass-reviewed | 74 |
 | preview-or-render-issue | 59 |
 | interaction-audit | 58 |
 | missing-media | 56 |
@@ -37,11 +37,6 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 | Priority | Score | Shader | ID | Categories | Reasons |
 |---|---:|---|---|---|---|
-| P0 | 62 | [Volumetric explosion<br>球形体积爆炸 shader](../curation/deep-generated/shaders/lsySzd-Volumetric_explosion.md) | lsySzd | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 46).<br>Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation. |
-| P0 | 60 | [[SH16B] Speed Drive 80<br>复古未来高速驾驶 demo shader](../curation/deep-generated/shaders/4ldGz4-_SH16B_Speed_Drive_80.md) | 4ldGz4 | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
-| P0 | 60 | [Blueprint of the Architekt<br>音乐驱动的蓝图风 raymarch](../curation/deep-generated/shaders/4tySDW-Blueprint_of_the_Architekt.md) | 4tySDW | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
-| P0 | 55 | [OCEAN ELEMENTAL<br>MIT 许可的水元素实体 shader](../curation/deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md) | NdS3zK | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| P0 | 55 | [[SH16B]Escape<br>高速隧道逃离场景](../curation/deep-generated/shaders/4lcGWr-_SH16B_Escape.md) | 4lcGWr | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P0 | 55 | [edge glow<br>视频后处理边缘发光 shader](../curation/deep-generated/shaders/Mdf3zr-edge_glow.md) | Mdf3zr | media-runtime-audit, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Multi-pass feedback or two-plus buffer passes.<br>Uses video input. |
 | P0 | 55 | [STARRY NIGHT<br>月光星空体积云 shader](../curation/deep-generated/shaders/3dlfWs-STARRY_NIGHT.md) | 3dlfWs | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P0 | 55 | [LIGHTNING<br>雷暴体积云 shader](../curation/deep-generated/shaders/WscyWB-LIGHTNING.md) | WscyWB | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
@@ -117,5 +112,10 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 52 | [Lattice Boltzmann<br>基于格子 Boltzmann 思路的二维流体 shader](../curation/deep-generated/shaders/WdyGzy-Lattice_Boltzmann_.md) | WdyGzy | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 192).<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 52 | [in my crawl space<br>4k intro 移植的灰度通道 raymarch shader](../curation/deep-generated/shaders/ttlXRf-in_my_crawl_space.md) | ttlXRf | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Path tracing / ray tracing topic needs second-pass explanation. |
 | P1 | 52 | [Morning Commute<br>清晨列车通勤场景](../curation/deep-generated/shaders/wdKBz1-Morning_Commute.md) | wdKBz1 | media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
+| P1 | 52 | [Fractal Explorer Multi-res.<br>可交互的 Mandalay 分形浏览器](../curation/deep-generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md) | MdV3Wz | complex-technique, interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs second-pass explanation. |
+| P1 | 52 | [MountainBytes: PPPP 4KiB Windows<br>4KiB intro 风格的紫色霓虹山脉飞行 shader](../curation/deep-generated/shaders/lX2GzD-MountainBytes_PPPP_4KiB_Windows.md) | lX2GzD | media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
+| P1 | 52 | [Castaway<br>海滩与浅海完整场景 shader](../curation/deep-generated/shaders/wt3XDj-Castaway.md) | wt3XDj | complex-technique, interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs second-pass explanation. |
+| P1 | 51 | [[4k] Fantasy Escape<br>Pico-8 风格 4k intro 时间轴 shader](../curation/deep-generated/shaders/7lcczj-_4k_Fantasy_Escape.md) | 7lcczj | media-runtime-audit, missing-media, preview-capability-gap, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_visual_and_code_musicstream_limited.<br>Preview capability is missing-media.<br>1 missing media input(s). |
+| P1 | 50 | [Simplicity Galaxy<br>音乐响应的分形星云 shader](../curation/deep-generated/shaders/MslGWN-Simplicity_Galaxy.md) | MslGWN | complex-technique, media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 38).<br>Simulation / fluid topic needs second-pass explanation.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | ... | ... | ... | ... | ... | 265 more in JSON report |
 

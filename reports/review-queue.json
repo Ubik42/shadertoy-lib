@@ -6,9 +6,9 @@
   "totals": {
     "shader_count": 663,
     "queued_count": 345,
-    "p0": 24,
-    "p1": 163,
-    "p2": 158
+    "p0": 19,
+    "p1": 164,
+    "p2": 162
   },
   "counts_by_category": {
     "complex-technique": 230,
@@ -16,280 +16,18 @@
     "multi-pass-feedback": 169,
     "preview-capability-gap": 105,
     "media-runtime-audit": 99,
-    "second-pass-reviewed": 69,
+    "second-pass-reviewed": 74,
     "preview-or-render-issue": 59,
     "interaction-audit": 58,
     "missing-media": 56,
     "rights-risk-review": 20
   },
   "counts_by_priority": {
-    "P0": 24,
-    "P1": 163,
-    "P2": 158
+    "P0": 19,
+    "P1": 164,
+    "P2": 162
   },
   "queue": [
-    {
-      "id": "lsySzd",
-      "name": "Volumetric explosion",
-      "zh_subtitle": "球形体积爆炸 shader",
-      "author": "Duke",
-      "likes": 569,
-      "sequence": 46,
-      "priority": "P0",
-      "score": 62,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 46).",
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lsySzd",
-      "document_path": "curation/deep-generated/shaders/lsySzd-Volumetric_explosion.md",
-      "local_folder": "assets/love-top-1000/000569-lsySzd-Volumetric_explosion",
-      "render_sample": "artifacts/render-samples/lsySzd-Volumetric_explosion.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4ldGz4",
-      "name": "[SH16B] Speed Drive 80",
-      "zh_subtitle": "复古未来高速驾驶 demo shader",
-      "author": "knarkowicz",
-      "likes": 228,
-      "sequence": 280,
-      "priority": "P0",
-      "score": 60,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4ldGz4",
-      "document_path": "curation/deep-generated/shaders/4ldGz4-_SH16B_Speed_Drive_80.md",
-      "local_folder": "assets/love-top-1000/000228-4ldGz4-_SH16B_Speed_Drive_80",
-      "render_sample": "artifacts/render-samples/4ldGz4-_SH16B_Speed_Drive_80.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "musicstream": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/daawatcha-1/blood-dragon-theme"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4tySDW",
-      "name": "Blueprint of the Architekt",
-      "zh_subtitle": "音乐驱动的蓝图风 raymarch",
-      "author": "s23b",
-      "likes": 205,
-      "sequence": 352,
-      "priority": "P0",
-      "score": 60,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4tySDW",
-      "document_path": "curation/deep-generated/shaders/4tySDW-Blueprint_of_the_Architekt.md",
-      "local_folder": "assets/love-top-1000/000205-4tySDW-Blueprint_of_the_Architekt",
-      "render_sample": "artifacts/render-samples/4tySDW-Blueprint_of_the_Architekt.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/fakechapter/the-architekt"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "NdS3zK",
-      "name": "OCEAN ELEMENTAL",
-      "zh_subtitle": "MIT 许可的水元素实体 shader",
-      "author": "alro",
-      "likes": 229,
-      "sequence": 277,
-      "priority": "P0",
-      "score": 55,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/NdS3zK",
-      "document_path": "curation/deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md",
-      "local_folder": "assets/love-top-1000/000229-NdS3zK-OCEAN_ELEMENTAL",
-      "render_sample": "artifacts/render-samples/NdS3zK-OCEAN_ELEMENTAL.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "cubemap": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4lcGWr",
-      "name": "[SH16B]Escape",
-      "zh_subtitle": "高速隧道逃离场景",
-      "author": "EvilRyu",
-      "likes": 168,
-      "sequence": 505,
-      "priority": "P0",
-      "score": 55,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4lcGWr",
-      "document_path": "curation/deep-generated/shaders/4lcGWr-_SH16B_Escape.md",
-      "local_folder": "assets/love-top-1000/000168-4lcGWr-_SH16B_Escape",
-      "render_sample": "artifacts/render-samples/4lcGWr-_SH16B_Escape.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 1,
-        "texture": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
     {
       "id": "Mdf3zr",
       "name": "edge glow",
@@ -4056,7 +3794,6 @@
       "topics": [
         "raymarching-sdf",
         "volumetric-clouds",
-        "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
@@ -4578,7 +4315,6 @@
         "shader-fundamentals",
         "procedural-noise",
         "volumetric-clouds",
-        "water-terrain-nature",
         "patterns-geometry",
         "space-energy",
         "interaction-game-ui",
@@ -5271,7 +5007,6 @@
       "topics": [
         "shader-fundamentals",
         "volumetric-clouds",
-        "water-terrain-nature",
         "lighting-materials",
         "space-energy",
         "audio-sound",
@@ -5935,7 +5670,6 @@
       "deep_status": "reviewed_visual_and_code",
       "preview_capability": "visual-only",
       "topics": [
-        "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
@@ -6811,7 +6545,6 @@
       "preview_capability": "complete",
       "topics": [
         "raymarching-sdf",
-        "water-terrain-nature",
         "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
@@ -8388,7 +8121,6 @@
         "shader-fundamentals",
         "procedural-noise",
         "volumetric-clouds",
-        "water-terrain-nature",
         "simulation-fluid",
         "patterns-geometry",
         "space-energy",
@@ -8988,7 +8720,6 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
-        "water-terrain-nature",
         "lighting-materials",
         "patterns-geometry",
         "audio-sound",
@@ -9494,6 +9225,59 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "lsySzd",
+      "name": "Volumetric explosion",
+      "zh_subtitle": "球形体积爆炸 shader",
+      "author": "Duke",
+      "likes": 569,
+      "sequence": 46,
+      "priority": "P1",
+      "score": 38,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 46).",
+        "Preview capability is visual-only.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lsySzd",
+      "document_path": "curation/deep-generated/shaders/lsySzd-Volumetric_explosion.md",
+      "local_folder": "assets/love-top-1000/000569-lsySzd-Volumetric_explosion",
+      "render_sample": "artifacts/render-samples/lsySzd-Volumetric_explosion.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "keyboard": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "4dXGR4",
       "name": "Main Sequence Star",
       "zh_subtitle": "音乐响应的程序化恒星",
@@ -9673,7 +9457,6 @@
       "preview_capability": "missing-media",
       "topics": [
         "shader-fundamentals",
-        "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
         "audio-sound",
@@ -9788,6 +9571,125 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "4ldGz4",
+      "name": "[SH16B] Speed Drive 80",
+      "zh_subtitle": "复古未来高速驾驶 demo shader",
+      "author": "knarkowicz",
+      "likes": 228,
+      "sequence": 280,
+      "priority": "P2",
+      "score": 36,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4ldGz4",
+      "document_path": "curation/deep-generated/shaders/4ldGz4-_SH16B_Speed_Drive_80.md",
+      "local_folder": "assets/love-top-1000/000228-4ldGz4-_SH16B_Speed_Drive_80",
+      "render_sample": "artifacts/render-samples/4ldGz4-_SH16B_Speed_Drive_80.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "musicstream": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch3:https://soundcloud.com/daawatcha-1/blood-dragon-theme"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4tySDW",
+      "name": "Blueprint of the Architekt",
+      "zh_subtitle": "音乐驱动的蓝图风 raymarch",
+      "author": "s23b",
+      "likes": 205,
+      "sequence": 352,
+      "priority": "P2",
+      "score": 36,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4tySDW",
+      "document_path": "curation/deep-generated/shaders/4tySDW-Blueprint_of_the_Architekt.md",
+      "local_folder": "assets/love-top-1000/000205-4tySDW-Blueprint_of_the_Architekt",
+      "render_sample": "artifacts/render-samples/4tySDW-Blueprint_of_the_Architekt.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/fakechapter/the-architekt"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "tlcSzs",
@@ -10916,7 +10818,6 @@
         "raymarching-sdf",
         "procedural-noise",
         "fractal-folding",
-        "water-terrain-nature",
         "lighting-materials",
         "multi-pass-feedback",
         "patterns-geometry",
@@ -11054,7 +10955,6 @@
       "deep_status": "reviewed_visual_and_code",
       "preview_capability": "complete",
       "topics": [
-        "water-terrain-nature",
         "lighting-materials",
         "simulation-fluid"
       ],
@@ -11901,6 +11801,107 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "NdS3zK",
+      "name": "OCEAN ELEMENTAL",
+      "zh_subtitle": "MIT 许可的水元素实体 shader",
+      "author": "alro",
+      "likes": 229,
+      "sequence": 277,
+      "priority": "P2",
+      "score": 31,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_limited.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/NdS3zK",
+      "document_path": "curation/deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md",
+      "local_folder": "assets/love-top-1000/000229-NdS3zK-OCEAN_ELEMENTAL",
+      "render_sample": "artifacts/render-samples/NdS3zK-OCEAN_ELEMENTAL.png",
+      "deep_status": "reviewed_code_preview_limited",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5,
+        "cubemap": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4lcGWr",
+      "name": "[SH16B]Escape",
+      "zh_subtitle": "高速隧道逃离场景",
+      "author": "EvilRyu",
+      "likes": 168,
+      "sequence": 505,
+      "priority": "P2",
+      "score": 31,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4lcGWr",
+      "document_path": "curation/deep-generated/shaders/4lcGWr-_SH16B_Escape.md",
+      "local_folder": "assets/love-top-1000/000168-4lcGWr-_SH16B_Escape",
+      "render_sample": "artifacts/render-samples/4lcGWr-_SH16B_Escape.png",
+      "deep_status": "reviewed_code_local_preview_issue",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 1,
+        "texture": 3
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "Msl3Rr",
       "name": "Cubescape",
       "zh_subtitle": "音乐响应的圆角方块地景 shader",
@@ -12249,7 +12250,6 @@
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
-        "water-terrain-nature",
         "lighting-materials",
         "patterns-geometry",
         "space-energy",
@@ -13576,7 +13576,6 @@
       "deep_status": "reviewed_visual_and_code",
       "preview_capability": "complete",
       "topics": [
-        "water-terrain-nature",
         "lighting-materials",
         "path-tracing",
         "multi-pass-feedback",
@@ -14027,7 +14026,6 @@
       "deep_status": "reviewed_visual_and_code",
       "preview_capability": "complete",
       "topics": [
-        "water-terrain-nature",
         "multi-pass-feedback",
         "simulation-fluid",
         "texture-media",
@@ -14073,7 +14071,6 @@
       "deep_status": "reviewed_visual_and_code",
       "preview_capability": "complete",
       "topics": [
-        "water-terrain-nature",
         "multi-pass-feedback",
         "simulation-fluid",
         "patterns-geometry",
@@ -14839,7 +14836,6 @@
       "topics": [
         "raymarching-sdf",
         "fractal-folding",
-        "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
         "space-energy",
@@ -15081,7 +15077,6 @@
       "topics": [
         "raymarching-sdf",
         "procedural-noise",
-        "water-terrain-nature",
         "lighting-materials",
         "texture-media",
         "visual-composition"

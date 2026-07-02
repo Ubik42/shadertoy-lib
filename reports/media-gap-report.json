@@ -127,7 +127,6 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
-        "water-terrain-nature",
         "lighting-materials",
         "patterns-geometry",
         "audio-sound",
@@ -310,7 +309,6 @@
       "topics": [
         "raymarching-sdf",
         "volumetric-clouds",
-        "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
@@ -481,6 +479,7 @@
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
+        "patterns-geometry",
         "space-energy",
         "audio-sound",
         "interaction-game-ui",
@@ -1136,7 +1135,6 @@
       },
       "topics": [
         "shader-fundamentals",
-        "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
         "audio-sound",
@@ -1959,7 +1957,6 @@
       "topics": [
         "shader-fundamentals",
         "volumetric-clouds",
-        "water-terrain-nature",
         "lighting-materials",
         "space-energy",
         "audio-sound",

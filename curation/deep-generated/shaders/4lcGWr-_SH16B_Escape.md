@@ -36,3 +36,12 @@ Image pass 不重新渲染几何，而是读取 `iChannel2` 的 Buffer A。它�
 
 - 当前本地预览是异常白屏，知识库保留源码判断，但视觉归纳不能按截图展开。
 - 作品对 Buffer A 的 alpha 深度和 Image pass 输入顺序敏感，本地渲染器后续需要重点复查该类后处理链路。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 preview issue、multi-pass feedback、体积/高速通道主题和深度驱动后处理；需要明确白屏问题集中在 Buffer A 到 Image 的 alpha/depth 链路。
+- Pass / 状态结构：Buffer A 用 `path(z)` 定义弯曲隧道中心线，`map` 在局部路径坐标里组合隧道壁、轨道、电缆、圆柱、箱体和灯带，并通过全局 `matid` 传材质；`intersect` 进行 128 步 raymarch，命中距离写入 alpha。`texcube`、AO、漫反射、镜面和灯带构成通道材质。Image pass 读取 Buffer A 的 `fb.w` 深度，用 `1./fb.w*.1` 控制径向 motion blur 幅度，并用噪声扰动的 5 个缩放坐标采样。
+- 资源判断：没有模型资源；依赖两张纹理、Buffer A 颜色+alpha 深度和 Image pass 后处理。白屏更像 alpha/depth、buffer channel 或 post 输入顺序问题。
+- 当前预览问题：需要先看 Buffer A 原始输出是否正常，再看 Image pass 的 `fb.w` 是否接近 0 造成过曝/过强 blur。
+- 后续排查动作：导出 Buffer A RGB/alpha、Image 禁用 blur 版和原始 blur 版；知识库拆“curved path SDF tunnel”“depth alpha as motion-blur control”“post pass failure diagnosis for feedback buffers”三个条目。

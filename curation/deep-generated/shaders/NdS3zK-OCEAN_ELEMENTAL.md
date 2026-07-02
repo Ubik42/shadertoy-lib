@@ -33,6 +33,15 @@ Image pass 的渲染不只是透明水壳。它有 `getDetailNormal`、Pixar ONB
 
 ## 局限
 
-- 本地预览白屏，需在原站或更完整的 cubemap/buffer 支持下复测截图。
+- 本地历史预览白屏，需在当前 cubemap/buffer 支持下重新导出有效截图。
 - 源码是 MIT 类许可，使用时需要保留版权和许可声明。
 - 这份记录的视觉结论主要来自代码结构，不来自可靠本地截图。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 preview limited、multi-pass feedback、水体/散射/参与介质主题和复杂 PBR 材质；需要补清楚 Buffer A/B 与 Image 的职责。
+- Pass / 状态结构：Common 存相机/噪声基础；Buffer A 在前几个像素保存 mouse、camera position、resolution changed 和 mouse-down 状态；Buffer B 生成 Perlin fBM 高度图和 Worley 混合控制纹理。Image pass 的 `getSDF` 用 sphere、round cone、smooth min/sub 和 AABB test 组合水元素身体、头、胸肩、下身、手臂和拳头，再加入波浪 displacement；材质部分包含三平面 detail normal、GGX/Smith/Fresnel、折射路径、水色吸收、Henyey-Greenstein phase 和可选 `HQ_LIGHT` 光路 march。
+- 资源判断：没有模型资源；依赖 cubemap、两个 buffer 和程序噪声 buffer。源码许可友好，但需要保留 MIT 版权/许可声明。
+- 当前预览问题：历史样张白屏，视觉归纳仍主要来自源码；需要重新验证 cubemap、Buffer A 状态像素和 Buffer B 噪声是否在 viewer 中正确连通。
+- 后续排查动作：导出 Buffer A 状态像素、Buffer B 噪声、Image 主体和禁用 HQ_LIGHT 对照；知识库拆“SDF water humanoid from cones and spheres”“participating medium water absorption/scattering”“buffer-generated triplanar wave detail”三个条目。

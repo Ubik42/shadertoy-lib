@@ -36,3 +36,12 @@ deep_status: reviewed_visual_and_code
 - 爆炸不是物理流体模拟，没有压力波或真实燃烧化学。
 - 形状主要受噪声函数控制，难以精确导演烟团位置。
 - 键盘缩放在自动截图中没有覆盖。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 Top 审计、keyboard visual-only、volumetric/cloud/explosion 和 simulation/fluid 主题；需要说明它是体积噪声积分，不是严格流体求解。
+- Pass / 状态结构：单 Image pass。`VolumetricExplosion` 从 `Sphere(p,4.)` 出发，把 IQ noise、fbm 和 `SpiralNoiseC` 加到球体距离场；`RaySphereIntersect` 先求包围球进入/退出距离，主循环只在球内步进。每步用 `map` 得到局部密度，`computeColor(density,radius)` 把密度和半径映射成黑烟、红焰和黄白核心，最后用 dithering 纹理和 Filmic tone mapping 控制条带与高亮。
+- 资源判断：没有模型资源；需要两张噪声/抖动纹理和 keyboard ch1。键 1/2/3 只改变观察距离/缩放，不改变核心体积结构。
+- 当前预览问题：静帧可信，但默认截图没有覆盖键盘缩放和质量宏差异。
+- 后续排查动作：导出不同 key 缩放和 LOW_QUALITY 开关对照；知识库拆“bounded sphere volumetric integration”“spiral noise explosion density”“density-radius fire color ramp”三个条目。

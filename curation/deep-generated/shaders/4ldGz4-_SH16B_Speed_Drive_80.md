@@ -36,3 +36,12 @@ Buffer A 是超过千行的主场景 tracing。它定义了大量 SDF 基元和�
 - 源码中未看到明确许可声明。
 - 这是比赛/挑战风格 demo，代码体量大且强依赖时间轴。
 - 本地截图只代表某一段默认相机，没有覆盖完整驾驶流程。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 missing musicstream、multi-pass feedback、音乐时间轴、体积雾/驾驶 demo 复杂度和 preview capability gap；需要说明音频缺口会影响时间和仪表盘，而不只是配乐。
+- Pass / 状态结构：Buffer A 是主 SDF 场景，`Scene` 组合道路/路沿/隧道、`StreetLamps`、`Pyramids/Buildings/Obelisks`、`Car/CarInterior/Dashboard` 等模块；`gTime = iChannelTime[3]`，`gCarOffset=100*gTime` 让车与镜头跟随音乐时间推进。Dashboard 还采样 `iChannel3` FFT 生成仪表/频谱显示。Buffer A 输出颜色和 blur 强度，Buffer B 做 radial blur/vignette，Image pass 做 chromatic aberration。
+- 资源判断：没有模型资源；texture ch0 用于低频噪声/材质，外部 musicstream ch3 是关键运行时输入。缺失音频时本地 fallback 可出静帧，但完整 demo 的时间线、dashboard 和节奏不可信。
+- 当前预览问题：截图可信但只覆盖默认时间点；需要按音乐时间轴导出多个段落，尤其是内外视角切换和建筑类型变化。
+- 后续排查动作：导出 0/25/77/100 秒附近帧、Buffer A 与 Buffer B 对照；知识库拆“music-clock driven SDF demo timeline”“dashboard FFT inside raymarch scene”“radial blur speed pass”三个条目。

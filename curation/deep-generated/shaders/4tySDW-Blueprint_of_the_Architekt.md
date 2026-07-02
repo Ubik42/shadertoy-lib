@@ -16,7 +16,7 @@ deep_status: reviewed_visual_and_code
 
 ## 代码理解
 
-Buffer A 的任务很窄，只是把 SoundCloud 音频 FFT 做时间平滑。新的频谱值上升时混合较快，下降时混合较慢，所以视觉不会因为音频瞬态突然跳动。
+Buffer A 的任务很窄，只是把外部 musicstream 音频 FFT 做时间平滑。新的频谱值上升时混合较快，下降时混合较慢，所以视觉不会因为音频瞬态突然跳动。
 
 Image pass 才是主渲染。`map` 先根据时间打开/关闭 house、boat、spaceship、atmosphere 几个 SDF 小物体，然后再叠加一个 4 层 KIFS box 分形。KIFS 的旋转角和 offset 从平滑后的音频纹理读取，因此音频会改变分形构造。渲染时 `trace` 不只返回距离，也记录步数和最近距离，用来做线稿式 outline。最终颜色不是写实光照，而是蓝色网格背景、几何边缘、march 步数、AO、高光和斜向 hatch strokes 混合出的 blueprint 风格。
 
@@ -34,3 +34,12 @@ Image pass 才是主渲染。`map` 先根据时间打开/关闭 house、boat、s
 
 - 它是音乐可视化，静态截图只能看到某个时间点，无法完整体现音频驱动节奏。
 - 未见明确授权条款，先作为个人理解和技术索引资料保留。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 missing musicstream、multi-pass feedback、music FFT 驱动 KIFS、fractal/postprocess 主题和 preview capability gap；需要确认音频缺口对几何的影响。
+- Pass / 状态结构：Buffer A 是音频平滑 pass，读取 musicstream ch0 和上一帧 Buffer A；新 FFT 上升时快混合、下降时慢衰减，输出稳定频谱。Image pass 用 `_house/_boat/_spaceship/_atmosphere` 时间窗控制可识别 SDF 小物体，再叠加 4 层 KIFS box 分形；`_kifsRot` 和 `_kifsOffset` 从平滑后的 `iChannel0` 读取。`trace` 同时记录步数和最近距离，用于 outline、edge、AO、grid、hatch strokes 和 blueprint 调色。
+- 资源判断：没有模型或贴图资源；外部 musicstream 是核心视觉输入，缺失时 KIFS 的旋转/偏移和节奏会退化，不能只靠静态截图判断音乐可视化效果。
+- 当前预览问题：静帧能验证蓝图风和 SDF/KIFS 结构，但不能验证真实音频节奏；需要 synthetic/真实 FFT 对照。
+- 后续排查动作：导出无音频、synthetic FFT 和真实音频三组 KIFS 变化；知识库拆“asymmetric FFT smoothing buffer”“audio-driven KIFS architecture sketch”“raymarch distance-to-outline blueprint rendering”三个条目。
