@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-035
-- 状态：420 / 663
+- 批次：top-liked representative batches 001-036
+- 状态：432 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -435,3 +435,15 @@
 | [TWITCH] Sous l'ocean | `shaders/wsfXDS-_TWITCH_Sous_l_ocean.md` |
 | Noise Lab (3D) | `shaders/4sc3z2-Noise_Lab_3D_.md` |
 | GLSL smallpt | `shaders/4sfGDB-GLSL_smallpt.md` |
+| enlightened dark cloud | `shaders/4slGWM-enlightened_dark_cloud.md` |
+| Smooth Noise Contours | `shaders/ldscWH-Smooth_Noise_Contours.md` |
+| Planet Fall | `shaders/lltBWB-Planet_Fall.md` |
+| Shiny sphere lights | `shaders/ltjGDd-Shiny_sphere_lights.md` |
+| [Inércia 2022] Glowing Fibers | `shaders/md2GWW-_In_rcia_2022_Glowing_Fibers.md` |
+| Radiance Cascades | `shaders/mtlBzX-Radiance_Cascades.md` |
+| Fire!Fire! | `shaders/sdGBzt-Fire_Fire_.md` |
+| Subsurface lattice | `shaders/wljSz1-Subsurface_lattice.md` |
+| Light Propagation Volume | `shaders/XdtSRn-Light_Propagation_Volume.md` |
+| Motion Blur Visualization | `shaders/XdXXz4-Motion_Blur_Visualization.md` |
+| Heart - 2D | `shaders/XsfGRn-Heart_-_2D.md` |
+| Analytic Normals 3D | `shaders/XttSz2-Analytic_Normals_3D.md` |

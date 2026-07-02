@@ -1,0 +1,40 @@
+# Planet Fall
+
+```yaml
+id: lltBWB
+name: Planet Fall
+author: iq
+source_url: https://www.shadertoy.com/view/lltBWB
+local_folder: assets/love-top-1000/000184-lltBWB-Planet_Fall
+render_sample: artifacts/render-samples/lltBWB-Planet_Fall.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图中央是一个近似星球的球形团块，表面长满秋季色调的枝状/针状结构，像由很多小树冠、珊瑚或纤维簇聚合而成。背景是低饱和灰蓝色，主体带明显环境遮蔽、软阴影和暖色漫反射。
+
+这是典型 iq 风格的 SDF 构造：视觉复杂度来自几何重复和距离场层级，而不是贴图资产。
+
+## 代码理解
+
+单 Image pass。`inverseSF` 是修改过的 inverse spherical Fibonacci mapping，用来从球面方向快速找附近的 Fibonacci 点；`map` 先构造基础球体，再把球面方向吸附到多组 Fibonacci 点上，局部旋转到该点切线空间后用 `sdCapsule` 生成伸出的枝条/刺状结构。三层循环使用不同点数和缩放，让表面有多尺度簇状细节。
+
+渲染部分先用 `sphIntersect` 限定球形包围体，再由 `raycast` 做最多 512 步 SDF marching。命中后 `calcNormal` 做四点法线，`calcSoftshadow` 做软阴影，主光、天光、背光、环境遮蔽和颜色 alpha 共同塑造有机星球的体积感。`AA` 会根据 `HW_PERFORMANCE` 切换，低性能路径为 1。
+
+## 重写简介
+
+一个基于球面 Fibonacci 分布的有机星球 raymarch shader。它把球面方向映射到最近的 Fibonacci 采样点，在局部坐标中重复 capsule 形状，形成类似秋季树冠/纤维簇的球形结构，再用软阴影和环境遮蔽强化厚度。
+
+## 可复用技巧
+
+- Spherical Fibonacci 点适合在球面均匀撒布细节，比经纬网重复更少极点失真。
+- `map` 返回距离同时更新颜色/遮蔽信息，可以把几何层级和材质层级绑定。
+- 复杂球面 SDF 先做球包围相交，可减少无效 marching。
+- 多层不同密度的同类 primitive 能生成自然的分形式表面。
+
+## 局限
+
+- 原作声明教育用途限制很强，不适合纳入可再分发或模型训练素材。
+- 512 步 raycast 和软阴影成本较高，移动端或批量渲染需要降采样。
+- 结构高度依赖球面场景，复用到平面地形或任意 mesh 需要重写分布逻辑。

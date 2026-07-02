@@ -1,174 +1,174 @@
 {
-  "generatedAt": "2026-07-02T01:59:01.940Z",
+  "generatedAt": "2026-07-02T02:08:16.938Z",
   "dataDir": "D:\\cs\\ubik_playground\\shadertoy-crawler\\assets\\love-top-1000",
   "samples": [
     {
-      "id": "tfK3Dy",
-      "folder": "000187-tfK3Dy-4D_Beats",
-      "name": "4D Beats",
+      "id": "4slGWM",
+      "folder": "000184-4slGWM-enlightened_dark_cloud",
+      "name": "enlightened dark cloud",
       "reason": "requested",
-      "file": "tfK3Dy-4D_Beats.png",
+      "file": "4slGWM-enlightened_dark_cloud.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 506563,
-      "url": "http://127.0.0.1:5180/preview/?id=tfK3Dy"
+      "screenshotBytes": 43871,
+      "url": "http://127.0.0.1:5181/preview/?id=4slGWM"
     },
     {
-      "id": "WtdXR8",
-      "folder": "000187-WtdXR8-glowingMarblingBlack",
-      "name": "glowingMarblingBlack",
+      "id": "ldscWH",
+      "folder": "000184-ldscWH-Smooth_Noise_Contours",
+      "name": "Smooth Noise Contours",
       "reason": "requested",
-      "file": "WtdXR8-glowingMarblingBlack.png",
+      "file": "ldscWH-Smooth_Noise_Contours.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 174524,
-      "url": "http://127.0.0.1:5180/preview/?id=WtdXR8"
+      "screenshotBytes": 543113,
+      "url": "http://127.0.0.1:5181/preview/?id=ldscWH"
     },
     {
-      "id": "4dd3Rl",
-      "folder": "000186-4dd3Rl-Stockholms_Str_m",
-      "name": "Stockholms Ström",
+      "id": "lltBWB",
+      "folder": "000184-lltBWB-Planet_Fall",
+      "name": "Planet Fall",
       "reason": "requested",
-      "file": "4dd3Rl-Stockholms_Str_m.png",
+      "file": "lltBWB-Planet_Fall.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 115951,
-      "url": "http://127.0.0.1:5180/preview/?id=4dd3Rl"
+      "screenshotBytes": 471663,
+      "url": "http://127.0.0.1:5181/preview/?id=lltBWB"
     },
     {
-      "id": "lsX3W4",
-      "folder": "000186-lsX3W4-Mandelbrot_-_distance",
-      "name": "Mandelbrot - distance",
+      "id": "ltjGDd",
+      "folder": "000184-ltjGDd-Shiny_sphere_lights",
+      "name": "Shiny sphere lights",
       "reason": "requested",
-      "file": "lsX3W4-Mandelbrot_-_distance.png",
+      "file": "ltjGDd-Shiny_sphere_lights.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 160173,
-      "url": "http://127.0.0.1:5180/preview/?id=lsX3W4"
+      "screenshotBytes": 195259,
+      "url": "http://127.0.0.1:5181/preview/?id=ltjGDd"
     },
     {
-      "id": "WtScDt",
-      "folder": "000186-WtScDt-Bandlimited_Synthesis_1",
-      "name": "Bandlimited Synthesis 1",
+      "id": "md2GWW",
+      "folder": "000184-md2GWW-_In_rcia_2022_Glowing_Fibers",
+      "name": "[Inércia 2022] Glowing Fibers",
       "reason": "requested",
-      "file": "WtScDt-Bandlimited_Synthesis_1.png",
+      "file": "md2GWW-_In_rcia_2022_Glowing_Fibers.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 1024094,
-      "url": "http://127.0.0.1:5180/preview/?id=WtScDt"
+      "screenshotBytes": 525270,
+      "url": "http://127.0.0.1:5181/preview/?id=md2GWW"
     },
     {
-      "id": "Xs3fR4",
-      "folder": "000186-Xs3fR4-Vorocracks_marble",
-      "name": "Vorocracks marble",
+      "id": "mtlBzX",
+      "folder": "000184-mtlBzX-Radiance_Cascades",
+      "name": "Radiance Cascades",
       "reason": "requested",
-      "file": "Xs3fR4-Vorocracks_marble.png",
+      "file": "mtlBzX-Radiance_Cascades.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 383953,
-      "url": "http://127.0.0.1:5180/preview/?id=Xs3fR4"
+      "screenshotBytes": 8740,
+      "url": "http://127.0.0.1:5181/preview/?id=mtlBzX"
     },
     {
-      "id": "XsG3z1",
-      "folder": "000186-XsG3z1-Reaction_Diffusion_-_2_Pass",
-      "name": "Reaction Diffusion - 2 Pass",
+      "id": "sdGBzt",
+      "folder": "000184-sdGBzt-Fire_Fire_",
+      "name": "Fire!Fire!",
       "reason": "requested",
-      "file": "XsG3z1-Reaction_Diffusion_-_2_Pass.png",
+      "file": "sdGBzt-Fire_Fire_.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 734432,
-      "url": "http://127.0.0.1:5180/preview/?id=XsG3z1"
+      "screenshotBytes": 7737,
+      "url": "http://127.0.0.1:5181/preview/?id=sdGBzt"
     },
     {
-      "id": "ftt3R7",
-      "folder": "000185-ftt3R7-Starleidoscope",
-      "name": "Starleidoscope",
+      "id": "wljSz1",
+      "folder": "000184-wljSz1-Subsurface_lattice",
+      "name": "Subsurface lattice",
       "reason": "requested",
-      "file": "ftt3R7-Starleidoscope.png",
+      "file": "wljSz1-Subsurface_lattice.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 606107,
-      "url": "http://127.0.0.1:5180/preview/?id=ftt3R7"
+      "screenshotBytes": 5798,
+      "url": "http://127.0.0.1:5181/preview/?id=wljSz1"
     },
     {
-      "id": "sls3WM",
-      "folder": "000185-sls3WM-Techno_Song_sound_",
-      "name": "Techno Song (sound)",
+      "id": "XdtSRn",
+      "folder": "000184-XdtSRn-Light_Propagation_Volume",
+      "name": "Light Propagation Volume",
       "reason": "requested",
-      "file": "sls3WM-Techno_Song_sound_.png",
+      "file": "XdtSRn-Light_Propagation_Volume.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 231513,
-      "url": "http://127.0.0.1:5180/preview/?id=sls3WM"
+      "screenshotBytes": 6372,
+      "url": "http://127.0.0.1:5181/preview/?id=XdtSRn"
     },
     {
-      "id": "wsfXDS",
-      "folder": "000185-wsfXDS-_TWITCH_Sous_l_ocean",
-      "name": "[TWITCH] Sous l'ocean",
+      "id": "XdXXz4",
+      "folder": "000184-XdXXz4-Motion_Blur_Visualization",
+      "name": "Motion Blur Visualization",
       "reason": "requested",
-      "file": "wsfXDS-_TWITCH_Sous_l_ocean.png",
+      "file": "XdXXz4-Motion_Blur_Visualization.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 423307,
-      "url": "http://127.0.0.1:5180/preview/?id=wsfXDS"
+      "screenshotBytes": 30141,
+      "url": "http://127.0.0.1:5181/preview/?id=XdXXz4"
     },
     {
-      "id": "4sc3z2",
-      "folder": "000184-4sc3z2-Noise_Lab_3D_",
-      "name": "Noise Lab (3D)",
+      "id": "XsfGRn",
+      "folder": "000184-XsfGRn-Heart_-_2D",
+      "name": "Heart - 2D",
       "reason": "requested",
-      "file": "4sc3z2-Noise_Lab_3D_.png",
+      "file": "XsfGRn-Heart_-_2D.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 353779,
-      "url": "http://127.0.0.1:5180/preview/?id=4sc3z2"
+      "screenshotBytes": 142646,
+      "url": "http://127.0.0.1:5181/preview/?id=XsfGRn"
     },
     {
-      "id": "4sfGDB",
-      "folder": "000184-4sfGDB-GLSL_smallpt",
-      "name": "GLSL smallpt",
+      "id": "XttSz2",
+      "folder": "000184-XttSz2-Analytic_Normals_3D",
+      "name": "Analytic Normals 3D",
       "reason": "requested",
-      "file": "4sfGDB-GLSL_smallpt.png",
+      "file": "XttSz2-Analytic_Normals_3D.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 744841,
-      "url": "http://127.0.0.1:5180/preview/?id=4sfGDB"
+      "screenshotBytes": 231619,
+      "url": "http://127.0.0.1:5181/preview/?id=XttSz2"
     }
   ]
 }
