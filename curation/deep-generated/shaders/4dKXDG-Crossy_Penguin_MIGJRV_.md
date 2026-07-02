@@ -36,3 +36,12 @@ Buffer B 是低分辨率场景渲染。它用 procedural chunk/tile 生成雪地
 - 本地预览编译失败，当前文档主要基于源码结构。
 - 代码量很大且重复了大量宏/状态定义，跨 renderer 移植风险高。
 - 游戏依赖 keyboard、buffer feedback 和 musicstream，批量截图工具难以覆盖真实交互体验。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 `reviewed_code_preview_limited`、渲染编译失败、keyboard、musicstream、缺媒体和多 pass feedback；需要确认它是游戏系统案例而不是静态 raymarch 画面。
+- Pass / 状态结构：Buffer A 维护 `kTexState1` 到 `kTexState5`，保存标题/游戏/死亡/重启状态、随机种子、当前/下一格、运动计时、旋转、视觉坐标、死亡原因、分数和 framebuffer scale；它读取方向键、空格和 1-4 分辨率键。Buffer B 用 tile-aware `Raymarch` 渲染雪地、冰路、水面、树、雪橇和企鹅。Image 复用状态读取并叠加标题、分数和死亡 UI。
+- 资源判断：没有模型资源；企鹅、雪橇、树和地形都是 SDF/box 程序建模。通道里的 PNG 是哈希/噪声纹理；缺口报告只有 SoundCloud musicstream，当前知识库应把它标为声音/展示资源，而不是视觉必需模型。
+- 当前预览问题：本地日志有 vertex shader 编译失败，且游戏还要求空格开始；离线截图黑屏不代表源码无效。
+- 后续排查动作：拆“固定 texel 游戏状态”“endless lane tile 行为”“等距 SDF 低多边形渲染”三个笔记；预览端要先解决编译失败，再注入 Space 和方向键录制。

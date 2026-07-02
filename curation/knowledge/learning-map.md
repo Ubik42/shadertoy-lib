@@ -120,11 +120,11 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 |---|---:|---|
 | Shader 基础与坐标系统 | 344 | [open](topics/shader-fundamentals.md) |
 | Raymarching / SDF | 468 | [open](topics/raymarching-sdf.md) |
-| Procedural Noise / fBM | 315 | [open](topics/procedural-noise.md) |
+| Procedural Noise / fBM | 316 | [open](topics/procedural-noise.md) |
 | Fractal / Folding | 113 | [open](topics/fractal-folding.md) |
-| Volumetric / Clouds / Atmosphere | 342 | [open](topics/volumetric-clouds.md) |
+| Volumetric / Clouds / Atmosphere | 346 | [open](topics/volumetric-clouds.md) |
 | Water / Terrain / Nature | 266 | [open](topics/water-terrain-nature.md) |
-| Lighting / Materials | 446 | [open](topics/lighting-materials.md) |
+| Lighting / Materials | 447 | [open](topics/lighting-materials.md) |
 | Path Tracing / Ray Tracing | 80 | [open](topics/path-tracing.md) |
 | Postprocess / Image Filter | 244 | [open](topics/postprocessing.md) |
 | Multi-pass / Feedback | 198 | [open](topics/multi-pass-feedback.md) |

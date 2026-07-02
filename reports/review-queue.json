@@ -6,12 +6,12 @@
   "totals": {
     "shader_count": 663,
     "queued_count": 361,
-    "p0": 95,
-    "p1": 130,
+    "p0": 91,
+    "p1": 134,
     "p2": 136
   },
   "counts_by_category": {
-    "complex-technique": 289,
+    "complex-technique": 293,
     "top-200-audit": 200,
     "multi-pass-feedback": 176,
     "preview-capability-gap": 106,
@@ -20,242 +20,14 @@
     "interaction-audit": 58,
     "missing-media": 57,
     "rights-risk-review": 26,
-    "second-pass-reviewed": 15
+    "second-pass-reviewed": 19
   },
   "counts_by_priority": {
-    "P0": 95,
-    "P1": 130,
+    "P0": 91,
+    "P1": 134,
     "P2": 136
   },
   "queue": [
-    {
-      "id": "Xs2fWD",
-      "name": "[SH17B] Pixel Shader Dungeon",
-      "zh_subtitle": "在 shader buffer 里实现的回合制像素地牢",
-      "author": "knarkowicz",
-      "likes": 236,
-      "sequence": 255,
-      "priority": "P0",
-      "score": 91,
-      "categories": [
-        "interaction-audit",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses music/musicstream FFT input.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xs2fWD",
-      "document_path": "curation/deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md",
-      "local_folder": "assets/love-top-1000/000236-Xs2fWD-_SH17B_Pixel_Shader_Dungeon",
-      "render_sample": "artifacts/render-samples/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "water-terrain-nature",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 12,
-        "keyboard": 1,
-        "musicstream": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/space_lion/diablo-ost-matt-uelmen-into-town"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XltGDr",
-      "name": "[SH16C] Contra",
-      "zh_subtitle": "多 buffer 的完整 2D 横版游戏 shader",
-      "author": "knarkowicz",
-      "likes": 189,
-      "sequence": 398,
-      "priority": "P0",
-      "score": 91,
-      "categories": [
-        "interaction-audit",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses music/musicstream FFT input.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XltGDr",
-      "document_path": "curation/deep-generated/shaders/XltGDr-_SH16C_Contra.md",
-      "local_folder": "assets/love-top-1000/000189-XltGDr-_SH16C_Contra",
-      "render_sample": "artifacts/render-samples/XltGDr-_SH16C_Contra.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "missing-media",
-      "topics": [
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 7,
-        "keyboard": 1,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/somari_musics/nes_contra_jungle-stage"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4dKXDG",
-      "name": "Crossy Penguin [MIGJRV]",
-      "zh_subtitle": "把 Crossy Road 简化成 Shadertoy 多 p...",
-      "author": "RobotPenguin",
-      "likes": 180,
-      "sequence": 447,
-      "priority": "P0",
-      "score": 91,
-      "categories": [
-        "interaction-audit",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses music/musicstream FFT input.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dKXDG",
-      "document_path": "curation/deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md",
-      "local_folder": "assets/love-top-1000/000180-4dKXDG-Crossy_Penguin_MIGJRV_",
-      "render_sample": "artifacts/render-samples/4dKXDG-Crossy_Penguin_MIGJRV_.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "keyboard": 1,
-        "musicstream": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/kade-kalka/the-oyster-groove"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "lldGDr",
-      "name": "[SH16C] Doom",
-      "zh_subtitle": "把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...",
-      "author": "P_Malin",
-      "likes": 160,
-      "sequence": 556,
-      "priority": "P0",
-      "score": 91,
-      "categories": [
-        "interaction-audit",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses music/musicstream FFT input.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lldGDr",
-      "document_path": "curation/deep-generated/shaders/lldGDr-_SH16C_Doom.md",
-      "local_folder": "assets/love-top-1000/000160-lldGDr-_SH16C_Doom",
-      "render_sample": "artifacts/render-samples/lldGDr-_SH16C_Doom.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "multi-pass-feedback",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 13,
-        "keyboard": 1,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/plasma3/doom-remix-at-dooms-gate-level-1-theme-e1m1"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
     {
       "id": "lsKfWd",
       "name": "Quake / Introduction",
@@ -5536,6 +5308,256 @@
         "texture": 2
       },
       "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "Xs2fWD",
+      "name": "[SH17B] Pixel Shader Dungeon",
+      "zh_subtitle": "在 shader buffer 里实现的回合制像素地牢",
+      "author": "knarkowicz",
+      "likes": 236,
+      "sequence": 255,
+      "priority": "P1",
+      "score": 75,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_limited.",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Xs2fWD",
+      "document_path": "curation/deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md",
+      "local_folder": "assets/love-top-1000/000236-Xs2fWD-_SH17B_Pixel_Shader_Dungeon",
+      "render_sample": "artifacts/render-samples/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.png",
+      "deep_status": "reviewed_code_preview_limited",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 12,
+        "keyboard": 1,
+        "musicstream": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch3:https://soundcloud.com/space_lion/diablo-ost-matt-uelmen-into-town"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XltGDr",
+      "name": "[SH16C] Contra",
+      "zh_subtitle": "多 buffer 的完整 2D 横版游戏 shader",
+      "author": "knarkowicz",
+      "likes": 189,
+      "sequence": 398,
+      "priority": "P1",
+      "score": 75,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_limited.",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XltGDr",
+      "document_path": "curation/deep-generated/shaders/XltGDr-_SH16C_Contra.md",
+      "local_folder": "assets/love-top-1000/000189-XltGDr-_SH16C_Contra",
+      "render_sample": "artifacts/render-samples/XltGDr-_SH16C_Contra.png",
+      "deep_status": "reviewed_code_preview_limited",
+      "preview_capability": "missing-media",
+      "topics": [
+        "volumetric-clouds",
+        "postprocessing",
+        "multi-pass-feedback",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 7,
+        "keyboard": 1,
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch3:https://soundcloud.com/somari_musics/nes_contra_jungle-stage"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4dKXDG",
+      "name": "Crossy Penguin [MIGJRV]",
+      "zh_subtitle": "把 Crossy Road 简化成 Shadertoy 多 p...",
+      "author": "RobotPenguin",
+      "likes": 180,
+      "sequence": 447,
+      "priority": "P1",
+      "score": 75,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_limited.",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4dKXDG",
+      "document_path": "curation/deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md",
+      "local_folder": "assets/love-top-1000/000180-4dKXDG-Crossy_Penguin_MIGJRV_",
+      "render_sample": "artifacts/render-samples/4dKXDG-Crossy_Penguin_MIGJRV_.png",
+      "deep_status": "reviewed_code_preview_limited",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 4,
+        "keyboard": 1,
+        "musicstream": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [
+        "musicstream:ch3:https://soundcloud.com/kade-kalka/the-oyster-groove"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "lldGDr",
+      "name": "[SH16C] Doom",
+      "zh_subtitle": "把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...",
+      "author": "P_Malin",
+      "likes": 160,
+      "sequence": 556,
+      "priority": "P1",
+      "score": 75,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lldGDr",
+      "document_path": "curation/deep-generated/shaders/lldGDr-_SH16C_Doom.md",
+      "local_folder": "assets/love-top-1000/000160-lldGDr-_SH16C_Doom",
+      "render_sample": "artifacts/render-samples/lldGDr-_SH16C_Doom.png",
+      "deep_status": "reviewed_code_local_preview_issue",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 13,
+        "keyboard": 1,
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch3:https://soundcloud.com/plasma3/doom-remix-at-dooms-gate-level-1-theme-e1m1"
+      ],
       "rights_flags": [],
       "second_pass_reviewed": true
     },

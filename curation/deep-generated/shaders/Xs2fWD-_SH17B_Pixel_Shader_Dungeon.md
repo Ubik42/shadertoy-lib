@@ -36,3 +36,12 @@ Image pass 是合成/UI 层。它读取游戏状态和多个 sprite buffer，绘
 - 本地批量预览未正确显示主体地牢，需在浏览器交互环境下复测。
 - 基于 Pixel Dungeon 玩法与视觉习惯，带有原作启发来源，不宜当作完全原创游戏素材。
 - 作为训练语料时更适合分析 shader 内状态机/小游戏架构，而不是只拿截图做视觉标签。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 `reviewed_code_preview_limited`、多 pass feedback、keyboard、musicstream 和缺媒体标记；自动截图只到黑屏/状态条阶段，不能代表原作。
+- Pass / 状态结构：Buffer A 是主游戏循环，`GameState` 通过 `LoadState`/`SaveState` 存在固定 texel，包含 tick、HP、等级、XP、钥匙、玩家位置、敌人数组和日志；Buffer B 根据状态生成地图 tile；Buffer C 绘制地板、墙、水、门、道具、陷阱和尸体等背景 sprite；Buffer D 绘制玩家、敌人和前景 sprite；Image 读取 font texture、地图/前景 buffer，合成血条、XP、钥匙和伤害/经验文字。
+- 资源判断：没有模型资源；外部 PNG 是字体/文本 SDF 类 2D 纹理，缺口报告里真正缺的是 SoundCloud musicstream。音乐不构成几何或贴图资产，核心玩法来自状态纹理和手写 sprite。
+- 当前预览问题：需要 keyboard、buffer feedback 和多帧初始化；无输入的离线截图容易停在初始状态或只显示 UI。
+- 后续排查动作：做一个“shader 回合制游戏状态表”专题，把 `GameState` texel schema、敌人回合更新、地图 tile 和 UI 字体渲染拆成可检索条目；交互预览需要注入方向键并录制 10 秒。

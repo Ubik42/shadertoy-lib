@@ -38,3 +38,12 @@ Buffer B/C/D 分层绘制背景、角色/敌人和 UI/特效。源码中有大�
 - 当前 render sample 不可信，只能记录为 preview limited。
 - 需要 keyboard、音乐和多帧状态初始化，静态自动截图很容易停在黑屏。
 - 代码巨大，后续若要深入应单独拆成“状态存储、输入、精灵绘制、后期”专题。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 `reviewed_code_preview_limited`、keyboard、musicstream、多 pass feedback 和预览黑屏；它是完整游戏 shader，不能用静态 PNG 评估。
+- Pass / 状态结构：Buffer A 是横版游戏状态更新器，固定 texel 保存 `txPlayer`、`txPlayerState`、`txPlayerWeapon`、玩家/敌人子弹、士兵、狙击手、炮台、Boss、桥和 `txGameState`；Buffer B 画丛林、桥、岸线、Boss 背景；Buffer C 画角色、敌人和武器方向 sprite；Buffer D 画子弹、爆炸、道具、生命、Stage/Game Over/Victory UI；Image 只做最终 buffer 取样和 CRT 曲面/色差/暗角。
+- 资源判断：没有模型资源，也没有外部 sprite 图集；复古画面主要由大量 `Sprite*` 函数手写像素图。缺口报告里只有 SoundCloud musicstream，属于伴随音乐，不是视觉核心输入。
+- 当前预览问题：Buffer A 需要多帧初始化和按键触发，Image 又只显示最终 Buffer D；自动截图若未进入 `GAME_STATE_RUN`，会只看到黑屏或极少 UI。
+- 后续排查动作：拆成“Contra 状态 texel 表”“手写 sprite 图层”“CRT Image pass”三类知识条目；交互复测要注入方向/跳跃/射击键并从 Buffer D 抽帧。

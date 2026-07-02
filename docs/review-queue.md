@@ -6,23 +6,23 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 - Shader records: 663
 - Queued records: 361
-- P0: 95
-- P1: 130
+- P0: 91
+- P1: 134
 - P2: 136
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
-| P0 | 95 |
-| P1 | 130 |
+| P0 | 91 |
+| P1 | 134 |
 | P2 | 136 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| complex-technique | 289 |
+| complex-technique | 293 |
 | top-200-audit | 200 |
 | multi-pass-feedback | 176 |
 | preview-capability-gap | 106 |
@@ -31,16 +31,12 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | interaction-audit | 58 |
 | missing-media | 57 |
 | rights-risk-review | 26 |
-| second-pass-reviewed | 15 |
+| second-pass-reviewed | 19 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Categories | Reasons |
 |---|---:|---|---|---|---|
-| P0 | 91 | [[SH17B] Pixel Shader Dungeon<br>在 shader buffer 里实现的回合制像素地牢](../curation/deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md) | Xs2fWD | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is missing-media.<br>1 missing media input(s). |
-| P0 | 91 | [[SH16C] Contra<br>多 buffer 的完整 2D 横版游戏 shader](../curation/deep-generated/shaders/XltGDr-_SH16C_Contra.md) | XltGDr | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is missing-media.<br>1 missing media input(s). |
-| P0 | 91 | [Crossy Penguin [MIGJRV]<br>把 Crossy Road 简化成 Shadertoy 多 p...](../curation/deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md) | 4dKXDG | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is missing-media.<br>1 missing media input(s). |
-| P0 | 91 | [[SH16C] Doom<br>把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...](../curation/deep-generated/shaders/lldGDr-_SH16C_Doom.md) | lldGDr | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Preview capability is missing-media.<br>1 missing media input(s). |
 | P0 | 90 | [Quake / Introduction<br>在 Shadertoy 中重建 Quake 起始区的完整 We...](../curation/deep-generated/shaders/lsKfWd-Quake_Introduction.md) | lsKfWd | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 144).<br>Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation. |
 | P0 | 89 | [Hybrid SDF-Voxel Traversal<br>混合 SDF 与体素 DDA 的遍历实验](../curation/deep-generated/shaders/dtVSzw-Hybrid_SDF-Voxel_Traversal.md) | dtVSzw | complex-technique, media-runtime-audit, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 157).<br>Deep status needs follow-up: reviewed_code_preview_failed.<br>Path tracing / ray tracing topic needs second-pass explanation. |
 | P0 | 87 | [STELLAR CLOUDS<br>多 buffer 体积星云渲染器](../curation/deep-generated/shaders/DtdSz7-STELLAR_CLOUDS.md) | DtdSz7 | complex-technique, multi-pass-feedback, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 130).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Simulation / fluid topic needs second-pass explanation. |
@@ -117,5 +113,9 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P0 | 57 | [Terminator<br>图像压缩和 FM 音乐合成组合 shader](../curation/deep-generated/shaders/MdSXzG-Terminator.md) | MdSXzG | complex-technique, media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_visual_and_code_sound_limited.<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Contains sound pass; needs audio render/listening sample. |
 | P0 | 55 | [OCEAN ELEMENTAL<br>MIT 许可的水元素实体 shader](../curation/deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md) | NdS3zK | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P0 | 55 | [edge glow<br>视频后处理边缘发光 shader](../curation/deep-generated/shaders/Mdf3zr-edge_glow.md) | Mdf3zr | media-runtime-audit, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Multi-pass feedback or two-plus buffer passes.<br>Uses video input. |
+| P0 | 55 | [mpeg artifacts<br>视频故障后处理 shader](../curation/deep-generated/shaders/Md2GDw-mpeg_artifacts.md) | Md2GDw | complex-technique, media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Simulation / fluid topic needs second-pass explanation.<br>Uses video input. |
+| P0 | 55 | [STARRY NIGHT<br>月光星空体积云 shader](../curation/deep-generated/shaders/3dlfWs-STARRY_NIGHT.md) | 3dlfWs | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P0 | 55 | [LIGHTNING<br>雷暴体积云 shader](../curation/deep-generated/shaders/WscyWB-LIGHTNING.md) | WscyWB | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P0 | 55 | [Production Sky Rendering<br>Hillaire 2020 风格生产天空 LUT shader](../curation/deep-generated/shaders/slSXRW-Production_Sky_Rendering.md) | slSXRW | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue_production_sky.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | ... | ... | ... | ... | ... | 281 more in JSON report |
 

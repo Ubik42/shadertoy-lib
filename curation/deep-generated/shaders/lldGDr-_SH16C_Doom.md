@@ -40,3 +40,12 @@ Image pass 负责最终画面。它读取地图和状态通道，做低分辨率
 - 本地自动截图没有验证到可玩画面，当前记录以源码阅读为准。
 - 依赖键盘/鼠标交互和多 buffer 状态初始化，普通静态预览容易停在黑色或前端状态。
 - 工程复杂度极高，更适合作为 Shadertoy 状态机/游戏系统案例，而不是直接复用的小技巧。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 `reviewed_code_local_preview_issue`、keyboard、musicstream、多 pass feedback 和近黑屏预览；这是超大规模互动游戏 shader，优先记录架构事实。
+- Pass / 状态结构：Common 提供 keyboard、byte packing、`GameState_Read/Store`、entity packing、sector/sidedef 读取和 `Map_Trace`；Buffer A 写静态地图、sector、sidedef、字体、消息和实体出生表；Buffer C 是主逻辑，读取 WASD/方向键/Space/Enter/F/Shift/Alt/Tab/L/I，处理玩家、武器、门、敌人 AI、火球、桶爆炸、拾取和 HUD 事件；Buffer D 做 Doom 式 sector trace、sprite/entity 合成和程序纹理；Image 合成 320x200 风格画面、HUD、武器 viewmodel、消息和地图。
+- 资源判断：没有模型资源；Doom 地图、实体、贴图和字体都被编码进 shader 数据/程序纹理。缺口报告仅列 SoundCloud musicstream，音乐是氛围输入，不是模型或材质资产来源。
+- 当前预览问题：需要 state buffer 经过 boot、skill select、init level、game running 几个状态；静态自动截图停在黑暗前端帧是合理失败模式。
+- 后续排查动作：把它作为“非 SDF sector trace 关卡渲染”和“shader 内游戏实体系统”旗舰案例；预览侧应固定按键启动并分别导出 Map buffer、State buffer、Buffer D 和最终 Image。
