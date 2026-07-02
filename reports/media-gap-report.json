@@ -965,7 +965,8 @@
         "simulation-fluid",
         "space-energy",
         "audio-sound",
-        "interaction-game-ui"
+        "interaction-game-ui",
+        "texture-media"
       ],
       "missing_inputs": [
         {
@@ -1152,10 +1153,12 @@
       "topics": [
         "shader-fundamentals",
         "water-terrain-nature",
+        "lighting-materials",
         "postprocessing",
         "simulation-fluid",
         "audio-sound",
         "interaction-game-ui",
+        "texture-media",
         "visual-composition"
       ],
       "missing_inputs": [
@@ -1286,6 +1289,7 @@
         "musicstream": 1
       },
       "topics": [
+        "shader-fundamentals",
         "volumetric-clouds",
         "multi-pass-feedback",
         "simulation-fluid",

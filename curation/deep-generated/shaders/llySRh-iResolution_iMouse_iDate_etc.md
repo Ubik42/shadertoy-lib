@@ -32,7 +32,15 @@ deep_status: reviewed_visual_and_code
 
 ## 局限
 
-- 这是工具型 shader，不应按视觉风格或自然场景分类。
+- 这是工具型 shader，不应按视觉风格或风景画面分类。
 - 布局是手写坐标，换分辨率或字体时需要重新调。
 - 教学价值高，但对“根据描述生成艺术 shader”的训练样本价值主要在 API/调试技能。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 Top 200 审计、video/music/keyboard/cubemap 多输入、Buffer/Cube 示例和交互 API 教学价值；需要把它标为工具面板而不是艺术 shader。
+- Pass / 状态结构：Image 是主教学面板，ch0 字体 atlas，ch1 video，ch2 music，ch3 keyboard；`draw_char` 延迟字符绘制，`pInt/pFloat` 打印数值，`keyDown/keyClick/keyToggle` 读取 keyboard 三行状态，面板展示 `iResolution`、`iChannelResolution`、`iTime`、`iFrame`、FPS、`iDate`、`iMouse`、`iSampleRate`、video LOD 和 channel time。Buffer A 是 texture/texelFetch 拷贝示例，Cube A 是 cubemap 访问示例。
+- 资源判断：没有模型资源；video、music、keyboard、texture、cubemap 都是 API 教学输入。当前查看器能显示静态面板，但完整价值在动态输入状态和媒体尺寸/时间读数。
+- 当前预览问题：默认截图不能覆盖键盘按下/点击/切换、媒体加载状态、video LOD、music texture 和 cubemap 示例。
+- 后续排查动作：为预览器增加 scripted key/mouse 和媒体时间推进，导出输入矩阵截图；知识库拆“shader 内文本打印”“Shadertoy keyboard texture 语义”“channel metadata/debug HUD”三个条目。

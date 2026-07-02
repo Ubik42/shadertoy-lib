@@ -6,8 +6,8 @@
   "totals": {
     "shader_count": 663,
     "queued_count": 361,
-    "p0": 64,
-    "p1": 161,
+    "p0": 59,
+    "p1": 166,
     "p2": 136
   },
   "counts_by_category": {
@@ -19,287 +19,15 @@
     "preview-or-render-issue": 60,
     "interaction-audit": 58,
     "missing-media": 57,
-    "second-pass-reviewed": 46,
+    "second-pass-reviewed": 51,
     "rights-risk-review": 26
   },
   "counts_by_priority": {
-    "P0": 64,
-    "P1": 161,
+    "P0": 59,
+    "P1": 166,
     "P2": 136
   },
   "queue": [
-    {
-      "id": "MdfBRX",
-      "name": "The Drive Home",
-      "zh_subtitle": "雨夜驾驶镜头 shader",
-      "author": "BigWings",
-      "likes": 789,
-      "sequence": 17,
-      "priority": "P0",
-      "score": 72,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 17).",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdfBRX",
-      "document_path": "curation/deep-generated/shaders/MdfBRX-The_Drive_Home.md",
-      "local_folder": "assets/love-top-1000/000789-MdfBRX-The_Drive_Home",
-      "render_sample": "artifacts/render-samples/MdfBRX-The_Drive_Home.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "water-terrain-nature",
-        "postprocessing",
-        "simulation-fluid",
-        "audio-sound",
-        "interaction-game-ui",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/zefora/cheyah"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "lscczl",
-      "name": "The Universe Within",
-      "zh_subtitle": "音乐响应的抽象网络飞行 shader",
-      "author": "BigWIngs",
-      "likes": 645,
-      "sequence": 30,
-      "priority": "P0",
-      "score": 72,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 30).",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lscczl",
-      "document_path": "curation/deep-generated/shaders/lscczl-The_Universe_Within.md",
-      "local_folder": "assets/love-top-1000/000645-lscczl-The_Universe_Within",
-      "render_sample": "artifacts/render-samples/lscczl-The_Universe_Within.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "simulation-fluid",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/jason-burruss-remixes/terrence-mckenna-mashup"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "llySRh",
-      "name": "iResolution, iMouse, iDate, etc",
-      "zh_subtitle": "Shadertoy 调试与工具面板",
-      "author": "FabriceNeyret2",
-      "likes": 356,
-      "sequence": 116,
-      "priority": "P0",
-      "score": 72,
-      "categories": [
-        "interaction-audit",
-        "media-runtime-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 116).",
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses music/musicstream FFT input.",
-        "Uses video input.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/llySRh",
-      "document_path": "curation/deep-generated/shaders/llySRh-iResolution_iMouse_iDate_etc.md",
-      "local_folder": "assets/love-top-1000/000356-llySRh-iResolution_iMouse_iDate_etc",
-      "render_sample": "artifacts/render-samples/llySRh-iResolution_iMouse_iDate_etc.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "water-terrain-nature",
-        "multi-pass-feedback",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "cubemap": 1,
-        "image": 1
-      },
-      "input_types": {
-        "keyboard": 1,
-        "music": 1,
-        "texture": 1,
-        "video": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MlVfDR",
-      "name": "Fluid Mosaic",
-      "zh_subtitle": "流体驱动的自修复 Voronoi 粒子 shader",
-      "author": "wyatt",
-      "likes": 232,
-      "sequence": 264,
-      "priority": "P0",
-      "score": 72,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MlVfDR",
-      "document_path": "curation/deep-generated/shaders/MlVfDR-Fluid_Mosaic.md",
-      "local_folder": "assets/love-top-1000/000232-MlVfDR-Fluid_Mosaic",
-      "render_sample": "artifacts/render-samples/MlVfDR-Fluid_Mosaic.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "volumetric-clouds",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 12,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch2:https://soundcloud.com/symphonicsamples/cornfield-chase-hans-zimmer-midi-mockup"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Msl3WH",
-      "name": "Warp speed",
-      "zh_subtitle": "极简的 warp speed shader",
-      "author": "Dave_Hoskins",
-      "likes": 179,
-      "sequence": 455,
-      "priority": "P0",
-      "score": 72,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Msl3WH",
-      "document_path": "curation/deep-generated/shaders/Msl3WH-Warp_speed.md",
-      "local_folder": "assets/love-top-1000/000179-Msl3WH-Warp_speed",
-      "render_sample": "artifacts/render-samples/Msl3WH-Warp_speed.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "fractal-folding",
-        "volumetric-clouds",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/reveal-sound/j-m-jarre-oxygene-2"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
     {
       "id": "Wt3XRX",
       "name": "Path traced GI",
@@ -7707,6 +7435,117 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "MdfBRX",
+      "name": "The Drive Home",
+      "zh_subtitle": "雨夜驾驶镜头 shader",
+      "author": "BigWings",
+      "likes": 789,
+      "sequence": 17,
+      "priority": "P1",
+      "score": 48,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 17).",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MdfBRX",
+      "document_path": "curation/deep-generated/shaders/MdfBRX-The_Drive_Home.md",
+      "local_folder": "assets/love-top-1000/000789-MdfBRX-The_Drive_Home",
+      "render_sample": "artifacts/render-samples/MdfBRX-The_Drive_Home.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "simulation-fluid",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/zefora/cheyah"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "lscczl",
+      "name": "The Universe Within",
+      "zh_subtitle": "音乐响应的抽象网络飞行 shader",
+      "author": "BigWIngs",
+      "likes": 645,
+      "sequence": 30,
+      "priority": "P1",
+      "score": 48,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 30).",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lscczl",
+      "document_path": "curation/deep-generated/shaders/lscczl-The_Universe_Within.md",
+      "local_folder": "assets/love-top-1000/000645-lscczl-The_Universe_Within",
+      "render_sample": "artifacts/render-samples/lscczl-The_Universe_Within.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/jason-burruss-remixes/terrence-mckenna-mashup"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "XdsGDB",
       "name": "Buoy",
       "zh_subtitle": "浮标与程序海面的交互渲染器",
@@ -7753,6 +7592,65 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "llySRh",
+      "name": "iResolution, iMouse, iDate, etc",
+      "zh_subtitle": "Shadertoy 调试与工具面板",
+      "author": "FabriceNeyret2",
+      "likes": 356,
+      "sequence": 116,
+      "priority": "P1",
+      "score": 48,
+      "categories": [
+        "interaction-audit",
+        "media-runtime-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 116).",
+        "Preview capability is visual-only.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses music/musicstream FFT input.",
+        "Uses video input.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/llySRh",
+      "document_path": "curation/deep-generated/shaders/llySRh-iResolution_iMouse_iDate_etc.md",
+      "local_folder": "assets/love-top-1000/000356-llySRh-iResolution_iMouse_iDate_etc",
+      "render_sample": "artifacts/render-samples/llySRh-iResolution_iMouse_iDate_etc.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "multi-pass-feedback",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "cubemap": 1,
+        "image": 1
+      },
+      "input_types": {
+        "keyboard": 1,
+        "music": 1,
+        "texture": 1,
+        "video": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "mtScRc",
@@ -7903,6 +7801,64 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "MlVfDR",
+      "name": "Fluid Mosaic",
+      "zh_subtitle": "流体驱动的自修复 Voronoi 粒子 shader",
+      "author": "wyatt",
+      "likes": 232,
+      "sequence": 264,
+      "priority": "P1",
+      "score": 48,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MlVfDR",
+      "document_path": "curation/deep-generated/shaders/MlVfDR-Fluid_Mosaic.md",
+      "local_folder": "assets/love-top-1000/000232-MlVfDR-Fluid_Mosaic",
+      "render_sample": "artifacts/render-samples/MlVfDR-Fluid_Mosaic.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "volumetric-clouds",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 12,
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch2:https://soundcloud.com/symphonicsamples/cornfield-chase-hans-zimmer-midi-mockup"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "lsBfDz",
       "name": "[SH17A] Tiny Clouds",
       "zh_subtitle": "极短体积云 shader",
@@ -8004,6 +7960,63 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "Msl3WH",
+      "name": "Warp speed",
+      "zh_subtitle": "极简的 warp speed shader",
+      "author": "Dave_Hoskins",
+      "likes": 179,
+      "sequence": 455,
+      "priority": "P1",
+      "score": 48,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Msl3WH",
+      "document_path": "curation/deep-generated/shaders/Msl3WH-Warp_speed.md",
+      "local_folder": "assets/love-top-1000/000179-Msl3WH-Warp_speed",
+      "render_sample": "artifacts/render-samples/Msl3WH-Warp_speed.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "fractal-folding",
+        "volumetric-clouds",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/reveal-sound/j-m-jarre-oxygene-2"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "llcSz8",

@@ -100,7 +100,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 344
+        "count": 345
       },
       {
         "id": "raymarching-sdf",
@@ -125,12 +125,12 @@
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 266
+        "count": 265
       },
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 447
+        "count": 448
       },
       {
         "id": "path-tracing",
@@ -175,7 +175,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 461
+        "count": 463
       },
       {
         "id": "optimization-code-golf",

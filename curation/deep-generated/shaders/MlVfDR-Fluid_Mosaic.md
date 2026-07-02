@@ -36,3 +36,12 @@ Buffer B 是关键的 Voronoi particle tracking。每个像素存一个粒子位
 - 源码中未看到明确许可声明。
 - 依赖历史 buffer，静帧只代表某一时刻的流线结构。
 - 更适合归入 fluid particles / Voronoi advection / self-healing mosaic，而不是普通流体彩带。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 missing musicstream、四 buffer feedback、流体/粒子混合结构、Voronoi mosaic 和音频调色；需要记录 buffer 依赖顺序与音乐影响范围。
+- Pass / 状态结构：Buffer C 只保存当前/上一帧鼠标坐标。Buffer A 和 Buffer D 是同一套 fluid step，读取速度/压力 feedback，`X` 对四邻域做压力/速度更新，加入固定喷口和鼠标线段扰动。Buffer B 是 Voronoi particle tracking：先沿速度场回溯，从四邻域用 `swap` 竞争/概率复制更近粒子，再用喷口和鼠标写颜色身份，最后按速度推进粒子。Image 读取 Buffer A/B，用邻域粒子距离差生成 mosaic 暗边，并采样 musicstream ch2 调制颜色相位。
+- 资源判断：没有模型资源；外部 musicstream 真实参与最终颜色，但不决定流体速度场和粒子拓扑。缺音频时仍能复核 feedback/particle 结构，只是彩色相位不准确。
+- 当前预览问题：静帧无法说明自修复 Voronoi 粒子如何随时间填洞，也无法覆盖鼠标扰动；需要序列或中间 buffer 截图。
+- 后续排查动作：导出 Buffer A velocity/pressure、Buffer B particle identity、Image 三阶段；知识库拆“fluid velocity field + identity field 分离”“self-healing Voronoi tracking”“audio color-phase render”三个条目。

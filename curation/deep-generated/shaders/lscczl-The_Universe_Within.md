@@ -36,3 +36,12 @@ deep_status: reviewed_visual_and_code
 - 网络是屏幕空间程序图，不是真实图数据或物理粒子。
 - 音频影响较浅，主要是亮度氛围而不是结构同步。
 - 视觉语义抽象，适合作背景/音乐视觉化，不适合表达具体物体。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 Top 200 审计、missing musicstream、抽象网络飞行和音频响应；需要明确音频只调制 glow，不改变网络拓扑。
+- Pass / 状态结构：单 Image pass。`N21` 给 cell 生成稳定随机，`GetPos` 让 3x3 邻域节点随时间摆动，`NetLayer` 绘制中心节点到邻居和对角节点的线段，并对节点 sparkle 做高次脉冲。主函数把坐标旋转后分成 4 个 depth layer，用 `z` 控制 size/fade 和鼠标 parallax；最后从 musicstream ch0 的 FFT 取一个低频值，叠加竖向 glow。
+- 资源判断：没有模型或贴图资源；外部 musicstream 真实参与亮度气氛。如果没有真实音频，本地 synthetic fallback 只能近似亮度变化，不能还原原曲旁白/节奏氛围。
+- 当前预览问题：静帧可以复核网络拓扑和多层飞行，但不能覆盖鼠标 parallax 和音频 glow 的动态。
+- 后续排查动作：导出无音频、synthetic FFT、真实音频三组亮度对比；知识库拆“cell hash 程序网络”“多层 2D parallax flythrough”“单频 FFT 氛围增强”三个条目。
