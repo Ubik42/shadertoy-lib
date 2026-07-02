@@ -81,14 +81,21 @@
 
 ### 4. AI 调用入口
 
-当前已经有 JSON/JSONL 和 `knowledge:query`，但还不是完整的“AI 可调用服务”。
+当前已经有 JSON/JSONL、`knowledge:query` 和本地只读 HTTP 服务 `knowledge:serve`。
+
+已完成：
+
+- 增加共享检索核心 `src/knowledge/search.ts`，CLI 和 HTTP 服务共用 tokenizer、同义扩展、topic 过滤和排序逻辑。
+- 增加 `npm run knowledge:serve`，默认提供 `/health`、`/search`、`/shader/<id>`、`/topics` 和 `/context`。
+- `/search` 支持 compact context 返回，包含标题、副标题、主题、摘要、技巧、限制、Shadertoy URL、文档路径、源码路径和截图路径。
+- POST `/context` 支持传入 `q`、`topic`、`ids`、`filters`、`task` 和 `max_chars`，返回结构化结果和 AI 上下文包。
+- 支持 `topic`、`has_render`、`has_source`、`audio`、`preview`、`rights` 等过滤条件。
+- `knowledge:query` 增加 `--context`、`--has-source`、`--has-render`、`--audio`、`--preview` 和 `--rights`。
 
 待做：
 
-- 增加稳定的本地查询 API，例如 `knowledge:serve`。
-- 定义 compact context 返回格式：标题、副标题、主题、摘要、技巧、限制、源码路径、截图路径。
-- 增加按能力过滤的查询参数：`--topic`、`--has-source`、`--has-render`、`--audio`、`--rights`。
-- 增加面向 agent 的“上下文包导出”命令，用于把若干 shader 组合成一次生成任务的参考材料。
+- 增加 schema 校验和服务端 smoke test，避免索引字段变更时接口静默退化。
+- 增加向量索引或更强的中文语义检索，用于弥补纯关键词搜索。
 
 ## P1：架构与维护
 

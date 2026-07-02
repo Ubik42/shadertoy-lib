@@ -27,6 +27,7 @@
     "curation:deep-draft-backfill": "tsx scripts/backfill-deep-generated-drafts.ts",
     "knowledge:build": "tsx scripts/build-knowledge-index.ts",
     "knowledge:query": "tsx scripts/query-knowledge.ts",
+    "knowledge:serve": "tsx scripts/serve-knowledge.ts",
     "preview:dev": "vite --host 127.0.0.1 --port 5177",
     "render:samples": "tsx scripts/render-samples.ts",
     "preview:render-samples": "npm run render:samples --",
