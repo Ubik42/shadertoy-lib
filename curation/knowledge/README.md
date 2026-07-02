@@ -1,0 +1,54 @@
+# Shader Knowledge System
+
+这个目录是深读文档的派生知识层，用来同时服务 AI 检索调用和人类学习。
+
+## Architecture
+
+```text
+curation/deep-generated/shaders/*.md
+        |
+        v
+npm run knowledge:build
+        |
+        +--> generated/shader-index.json      # structured records
+        +--> generated/shader-index.jsonl     # AI/RAG ingestion
+        +--> generated/search-index.json      # local weighted term index
+        +--> generated/topics.json            # topic graph
+        +--> learning-map.md                  # human study route
+        +--> topics/*.md                      # topic entry pages
+```
+
+## Current State
+
+- Indexed shaders: 612
+- Active topics: 18
+- With render samples: 612
+- With local source folders: 612
+
+## AI Entry Points
+
+- `generated/manifest.json`: schema, counts and output locations.
+- `generated/shader-index.jsonl`: one shader per line, suitable for RAG ingestion or agent batch reading.
+- `generated/search-index.json`: weighted term index used by the local query command.
+- `npm run knowledge:query -- --q="raymarching tunnel" --limit=8`: retrieve compact context.
+- `npm run knowledge:query -- --topic=raymarching-sdf --limit=12 --json`: machine-readable topic slice.
+
+## Human Entry Points
+
+- [Learning Map](learning-map.md): staged route from shader basics to multi-pass systems.
+- [AI Context Pack](ai-context-pack.md): compact guide for agents/tools consuming this knowledge base.
+- `topics/*.md`: topic pages with recommended entries and direct links back to deep-dive Markdown.
+
+## Refresh
+
+Run this after adding or editing deep-generated shader notes:
+
+```powershell
+npm run knowledge:build
+```
+
+Run a quick local search:
+
+```powershell
+npm run knowledge:query -- --q="cloud raymarch scattering" --limit=5
+```

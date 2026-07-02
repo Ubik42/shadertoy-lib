@@ -1,0 +1,866 @@
+import { existsSync } from 'node:fs';
+import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
+import { basename, join, relative, resolve } from 'node:path';
+
+interface PassInfo {
+  type: string;
+  name?: string;
+  file?: string;
+  inputs?: Array<{ id?: string; type: string; channel?: number; filepath?: string }>;
+  outputs?: Array<{ id?: string; channel?: number }>;
+}
+
+interface LocalMetaFile {
+  id?: string;
+  name?: string;
+  author?: string;
+  description?: string;
+  tags?: string[];
+  views?: number;
+  likes?: number;
+  passes?: PassInfo[];
+  thumbnail?: string;
+  url?: string;
+}
+
+interface KnowledgeRecord {
+  schema_version: 1;
+  sequence: number;
+  id: string;
+  name: string;
+  author: string;
+  source_url: string;
+  document_path: string;
+  local_folder: string;
+  render_sample: string;
+  render_available: boolean;
+  source_available: boolean;
+  source_files: string[];
+  likes: number | null;
+  views: number | null;
+  shadertoy_tags: string[];
+  topics: string[];
+  pass_types: Record<string, number>;
+  input_types: Record<string, number>;
+  pass_names: string[];
+  deep_status: string;
+  rights_flags: string[];
+  original_description: string;
+  visual_summary: string;
+  code_understanding: string;
+  rewritten_summary: string;
+  reusable_tips: string[];
+  limitations: string[];
+  ai_context: string;
+}
+
+interface TopicRule {
+  id: string;
+  title: string;
+  description: string;
+  learning_use: string;
+  terms: RegExp[];
+}
+
+interface TopicRecord {
+  id: string;
+  title: string;
+  description: string;
+  learning_use: string;
+  count: number;
+  records: Array<{
+    id: string;
+    name: string;
+    author: string;
+    document_path: string;
+    render_sample: string;
+    summary: string;
+    likes: number | null;
+  }>;
+}
+
+interface SearchRecord {
+  id: string;
+  name: string;
+  document_path: string;
+  topics: string[];
+  shadertoy_tags: string[];
+  summary: string;
+}
+
+interface SearchPosting {
+  id: string;
+  weight: number;
+}
+
+const repoRoot = resolve(process.cwd());
+const getArgValue = (name: string): string | undefined => {
+  const prefix = `${name}=`;
+  const value = process.argv.slice(2).find((arg) => arg.startsWith(prefix));
+  return value ? value.slice(prefix.length) : undefined;
+};
+
+const sourceDir = resolve(repoRoot, getArgValue('--source-dir') ?? 'curation/deep-generated/shaders');
+const sourceReadme = resolve(repoRoot, getArgValue('--source-readme') ?? 'curation/deep-generated/README.md');
+const knowledgeDir = resolve(repoRoot, getArgValue('--knowledge-dir') ?? 'curation/knowledge');
+const generatedDir = join(knowledgeDir, 'generated');
+const topicsDir = join(knowledgeDir, 'topics');
+
+const topicRules: TopicRule[] = [
+  {
+    id: 'shader-fundamentals',
+    title: 'Shader 基础与坐标系统',
+    description: 'fragCoord、iResolution、UV、调色、基础 2D/3D 坐标变换和入门教学类条目。',
+    learning_use: '作为读懂任意 Shadertoy 作品的入口，重点看坐标归一化、时间驱动和颜色输出。',
+    terms: [/fragCoord/i, /iResolution/i, /\buv\b/i, /coordinate/i, /坐标/i, /tutorial/i, /introduction/i, /basic/i, /入门/i, /教程/i],
+  },
+  {
+    id: 'raymarching-sdf',
+    title: 'Raymarching / SDF',
+    description: '距离场建模、sphere tracing、normal 估计、布尔组合和 raymarch 主循环。',
+    learning_use: '学习程序几何的核心路径，适合从 primitive、map、normal、lighting 四件套开始拆解。',
+    terms: [/raymarch/i, /ray marching/i, /sphere.?trac/i, /\bsdf\b/i, /distance.?field/i, /distancefields/i, /\bmap\s*\(/i, /march/i, /距离场/i],
+  },
+  {
+    id: 'procedural-noise',
+    title: 'Procedural Noise / fBM',
+    description: 'hash、value/perlin/simplex noise、fBM、domain warp 和程序纹理生成。',
+    learning_use: '理解大多数自然场景和抽象纹理的底层信号来源。',
+    terms: [/procedural/i, /\bnoise\b/i, /\bfbm\b/i, /hash/i, /simplex/i, /perlin/i, /value noise/i, /domain warp/i, /程序纹理/i],
+  },
+  {
+    id: 'fractal-folding',
+    title: 'Fractal / Folding',
+    description: 'Mandelbulb、Julia、Menger、Apollonian、IFS、空间折叠和迭代构型。',
+    learning_use: '适合学习少量公式如何通过迭代和折叠生成复杂形体。',
+    terms: [/fractal/i, /mandel/i, /julia/i, /menger/i, /apoll/i, /\bifs\b/i, /fold/i, /kali/i, /分形/i, /折叠/i],
+  },
+  {
+    id: 'volumetric-clouds',
+    title: 'Volumetric / Clouds / Atmosphere',
+    description: '体积积分、云、雾、烟、大气散射、密度场和透明介质累积。',
+    learning_use: '用于学习沿射线累积颜色/透射率，以及噪声密度和光照的耦合方式。',
+    terms: [/volum/i, /cloud/i, /fog/i, /mist/i, /smoke/i, /density/i, /scattering/i, /atmos/i, /云/i, /体积/i, /烟/i, /雾/i],
+  },
+  {
+    id: 'water-terrain-nature',
+    title: 'Water / Terrain / Nature',
+    description: '海面、水体、地形、山脉、森林、草地和自然景观构图。',
+    learning_use: '按视觉对象学习 shader，把噪声、法线、反射和雾效组合成完整自然场景。',
+    terms: [/water/i, /ocean/i, /\bsea\b/i, /wave/i, /caustic/i, /terrain/i, /mountain/i, /landscape/i, /forest/i, /tree/i, /grass/i, /自然/i, /海/i, /水/i, /山/i, /森林/i],
+  },
+  {
+    id: 'lighting-materials',
+    title: 'Lighting / Materials',
+    description: '法线、阴影、AO、Fresnel、反射/折射、BRDF、PBR 和材质表现。',
+    learning_use: '把几何或噪声结果变成可信画面的关键主题。',
+    terms: [/lighting/i, /material/i, /normal/i, /shadow/i, /ambient.?occlusion/i, /\bao\b/i, /fresnel/i, /reflection/i, /refraction/i, /\bpbr\b/i, /brdf/i, /材质/i, /光照/i, /反射/i, /折射/i],
+  },
+  {
+    id: 'path-tracing',
+    title: 'Path Tracing / Ray Tracing',
+    description: '多次 bounce、Monte Carlo 采样、重要性采样、渐进累积和真实感渲染。',
+    learning_use: '用于理解 Shadertoy 里如何在极小代码里模拟离线渲染管线。',
+    terms: [/path.?trac/i, /ray.?trac/i, /monte.?carlo/i, /importance.?sampl/i, /bounce/i, /global illumination/i, /\bgi\b/i],
+  },
+  {
+    id: 'postprocessing',
+    title: 'Postprocess / Image Filter',
+    description: 'bloom、blur、bokeh、edge、tonemap、色彩校正、CRT、glitch 等屏幕空间效果。',
+    learning_use: '适合把最终画面从“能看”推进到“有风格”。',
+    terms: [/post/i, /bloom/i, /blur/i, /bokeh/i, /edge/i, /tonemap/i, /gamma/i, /color.?grade/i, /crt/i, /glitch/i, /filter/i, /后处理/i],
+  },
+  {
+    id: 'multi-pass-feedback',
+    title: 'Multi-pass / Feedback',
+    description: 'Buffer A-D、上一帧反馈、历史累积、ping-pong 状态和多 pass 管线。',
+    learning_use: '理解从单帧公式到有状态系统的升级方式。',
+    terms: [/buffer\s+[a-d]/i, /iFrame/i, /feedback/i, /previous frame/i, /texelFetch/i, /accumulat/i, /temporal/i, /多 pass/i, /上一帧/i],
+  },
+  {
+    id: 'simulation-fluid',
+    title: 'Simulation / Fluid State',
+    description: '流体、reaction-diffusion、粒子、速度场、压力场、CA 和迭代状态模拟。',
+    learning_use: '学习 shader 如何把纹理当状态缓存，做出动态系统。',
+    terms: [/simulation/i, /fluid/i, /reaction.?diffusion/i, /advection/i, /velocity/i, /pressure/i, /particle/i, /cellular automata/i, /模拟/i, /流体/i, /粒子/i],
+  },
+  {
+    id: 'patterns-geometry',
+    title: 'Patterns / Geometry / Tiling',
+    description: 'Truchet、Voronoi、tiling、lattice、grid、hex、spiral、kaleidoscope 和 2D 程序图案。',
+    learning_use: '适合学习构图、重复、局部坐标和数学图案。',
+    terms: [/truchet/i, /voronoi/i, /tiling/i, /tile/i, /pattern/i, /lattice/i, /grid/i, /hex/i, /spiral/i, /kaleidoscope/i, /geometry/i, /图案/i, /平铺/i],
+  },
+  {
+    id: 'space-energy',
+    title: 'Space / Fire / Energy',
+    description: '星云、星系、黑洞、行星、火焰、等离子、霓虹和高亮能量体。',
+    learning_use: '学习发光、叠加、色彩压缩和大尺度视觉叙事。',
+    terms: [/space/i, /star/i, /galax/i, /planet/i, /nebula/i, /black.?hole/i, /fire/i, /flame/i, /lava/i, /plasma/i, /glow/i, /laser/i, /neon/i, /太空/i, /火焰/i, /星云/i],
+  },
+  {
+    id: 'audio-sound',
+    title: 'Audio / Sound',
+    description: 'Sound pass、GPU 合成音乐、频谱输入和音画同步。',
+    learning_use: '适合研究 Shadertoy 把音频也当 shader 生成或驱动画面的方式。',
+    terms: [/sound/i, /music/i, /audio/i, /synth/i, /song/i, /\bfft\b/i, /spectrum/i, /音乐/i, /声音/i],
+  },
+  {
+    id: 'interaction-game-ui',
+    title: 'Interaction / Game / UI',
+    description: '鼠标键盘输入、小游戏、UI、文字、ASCII 和交互式 shader。',
+    learning_use: '适合学习 iMouse、键盘纹理和 shader 内状态交互。',
+    terms: [/mouse/i, /keyboard/i, /interactive/i, /\bgame\b/i, /\bui\b/i, /\bgui\b/i, /ascii/i, /\btext\b/i, /font/i, /交互/i, /游戏/i, /文字/i],
+  },
+  {
+    id: 'texture-media',
+    title: 'Texture / Media Sampling',
+    description: 'iChannel 纹理、cubemap、视频/音乐输入、采样和媒体资源依赖。',
+    learning_use: '用于区分纯程序 shader 与依赖外部资源的 shader。',
+    terms: [/iChannel/i, /texture\s*\(/i, /textureLod/i, /cubemap/i, /sampler/i, /media/i, /纹理/i, /贴图/i],
+  },
+  {
+    id: 'optimization-code-golf',
+    title: 'Optimization / Code Golf',
+    description: '短代码、分支优化、循环预算、近似公式和性能取舍。',
+    learning_use: '适合学习 Shadertoy 里常见的压缩表达和性能技巧。',
+    terms: [/code.?golf/i, /\bchars?\b/i, /optimization/i, /fast/i, /branchless/i, /approx/i, /performance/i, /优化/i],
+  },
+  {
+    id: 'visual-composition',
+    title: 'Visual Composition / Style',
+    description: '构图、风格化、镜头、调色和难以归入单一技术主题的完整作品。',
+    learning_use: '用于从成品角度学习多个小技巧如何组织成完整画面。',
+    terms: [/composition/i, /camera/i, /palette/i, /style/i, /scene/i, /构图/i, /风格/i, /镜头/i, /调色/i],
+  },
+];
+
+const topicOrder = new Map(topicRules.map((rule, index) => [rule.id, index]));
+const stopWords = new Set([
+  'the',
+  'and',
+  'for',
+  'with',
+  'this',
+  'that',
+  'from',
+  'into',
+  'using',
+  'used',
+  'shader',
+  'shadertoy',
+  'image',
+  'pass',
+]);
+
+function repoPath(file: string): string {
+  return relative(repoRoot, file).replace(/\\/g, '/');
+}
+
+function normalizeRepoPath(file: string): string {
+  return file.replace(/\\/g, '/').replace(/^\.\//, '');
+}
+
+function cleanText(value: string): string {
+  return value
+    .replace(/\r/g, '')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function parseScalarYaml(block: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const line of block.split(/\r?\n/)) {
+    const match = /^([A-Za-z0-9_]+):\s*(.*)$/.exec(line.trim());
+    if (!match) continue;
+    out[match[1]] = match[2].replace(/^["']|["']$/g, '').trim();
+  }
+  return out;
+}
+
+function parseSections(markdown: string): Record<string, string> {
+  const sections: Record<string, string[]> = {};
+  let current: string | undefined;
+
+  for (const line of markdown.split(/\r?\n/)) {
+    const heading = /^##\s+(.+?)\s*$/.exec(line);
+    if (heading) {
+      current = heading[1].trim();
+      sections[current] = [];
+      continue;
+    }
+    if (current) sections[current].push(line);
+  }
+
+  return Object.fromEntries(
+    Object.entries(sections).map(([heading, lines]) => [heading, cleanText(lines.join('\n'))]),
+  );
+}
+
+function parseList(section: string): string[] {
+  const items = section
+    .split(/(?:^|\s)-\s+/)
+    .map((item) => cleanText(item))
+    .filter((item) => item.length > 0);
+  return items.length > 0 ? items : section ? [section] : [];
+}
+
+function countBy(items: string[]): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const item of items) out[item] = (out[item] ?? 0) + 1;
+  return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
+}
+
+function topCounts(items: string[], limit: number): Array<{ id: string; count: number }> {
+  return Object.entries(countBy(items))
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, limit)
+    .map(([id, count]) => ({ id, count }));
+}
+
+function rightsFlags(status: string): string[] {
+  const flags: string[] = [];
+  if (/restricted_source/i.test(status)) flags.push('restricted_source');
+  if (/cc_by_nc_sa/i.test(status)) flags.push('cc_by_nc_sa');
+  if (/reviewed_visual_and_code/i.test(status)) flags.push('reviewed_visual_and_code');
+  return flags;
+}
+
+function sortTopics(topics: string[]): string[] {
+  return [...new Set(topics)].sort((a, b) => {
+    const ai = topicOrder.get(a) ?? Number.MAX_SAFE_INTEGER;
+    const bi = topicOrder.get(b) ?? Number.MAX_SAFE_INTEGER;
+    return ai - bi || a.localeCompare(b);
+  });
+}
+
+function inferTopics(haystack: string, passTypes: Record<string, number>, inputTypes: Record<string, number>): string[] {
+  const topics = topicRules
+    .filter((rule) => rule.terms.some((term) => term.test(haystack)))
+    .map((rule) => rule.id);
+
+  if ((passTypes.buffer ?? 0) > 0) topics.push('multi-pass-feedback');
+  if ((passTypes.sound ?? 0) > 0 || (inputTypes.music ?? 0) > 0 || (inputTypes.musicstream ?? 0) > 0) {
+    topics.push('audio-sound');
+  }
+  if ((inputTypes.texture ?? 0) > 0 || (inputTypes.cubemap ?? 0) > 0 || (inputTypes.video ?? 0) > 0) {
+    topics.push('texture-media');
+  }
+  if (topics.length === 0) topics.push('visual-composition');
+
+  return sortTopics(topics);
+}
+
+function tokenize(text: string): string[] {
+  const raw = text.toLowerCase().match(/[a-z0-9][a-z0-9_+.#-]{1,}|[\u4e00-\u9fff]+/g) ?? [];
+  const tokens: string[] = [];
+
+  for (const part of raw) {
+    if (/^[\u4e00-\u9fff]+$/.test(part)) {
+      if (part.length <= 8) tokens.push(part);
+      for (const size of [2, 3]) {
+        for (let index = 0; index <= part.length - size; index += 1) tokens.push(part.slice(index, index + size));
+      }
+      continue;
+    }
+
+    const token = part.replace(/^[._-]+|[._-]+$/g, '');
+    if (token.length >= 2 && !stopWords.has(token)) tokens.push(token);
+  }
+
+  return tokens;
+}
+
+function indexTokens(text: string): string[] {
+  return tokenize(text).filter((token) => /^[a-z0-9]/.test(token));
+}
+
+function addWeightedTerms(termMap: Map<string, Map<string, number>>, recordId: string, text: string, weight: number): void {
+  const localCounts = countBy(indexTokens(text));
+  for (const [term, count] of Object.entries(localCounts)) {
+    const postings = termMap.get(term) ?? new Map<string, number>();
+    postings.set(recordId, (postings.get(recordId) ?? 0) + count * weight);
+    termMap.set(term, postings);
+  }
+}
+
+function truncate(value: string, max = 170): string {
+  if (value.length <= max) return value;
+  return `${value.slice(0, max - 3).trim()}...`;
+}
+
+async function readJson<T>(file: string): Promise<T | undefined> {
+  if (!existsSync(file)) return undefined;
+  return JSON.parse(await readFile(file, 'utf8')) as T;
+}
+
+async function readReadmeOrder(): Promise<string[]> {
+  if (!existsSync(sourceReadme)) return [];
+  const readme = await readFile(sourceReadme, 'utf8');
+  return [...readme.matchAll(/`shaders\/([^`]+\.md)`/g)].map((match) => match[1]);
+}
+
+async function listMarkdownFiles(): Promise<string[]> {
+  const ordered = await readReadmeOrder();
+  const orderMap = new Map(ordered.map((file, index) => [file, index]));
+  const files = (await readdir(sourceDir))
+    .filter((file) => file.endsWith('.md'))
+    .sort((a, b) => {
+      const ai = orderMap.get(a) ?? Number.MAX_SAFE_INTEGER;
+      const bi = orderMap.get(b) ?? Number.MAX_SAFE_INTEGER;
+      return ai - bi || a.localeCompare(b);
+    });
+  return files.map((file) => join(sourceDir, file));
+}
+
+async function listSourceFiles(localFolder: string): Promise<string[]> {
+  const absolute = resolve(repoRoot, localFolder);
+  if (!existsSync(absolute)) return [];
+  const files = await readdir(absolute);
+  return files
+    .filter((file) => file.endsWith('.glsl'))
+    .sort()
+    .map((file) => normalizeRepoPath(join(localFolder, file)));
+}
+
+async function buildRecord(file: string, sequence: number): Promise<KnowledgeRecord> {
+  const markdown = await readFile(file, 'utf8');
+  const title = /^#\s+(.+?)\s*$/m.exec(markdown)?.[1] ?? basename(file, '.md');
+  const yamlBlock = /```yaml\s+([\s\S]*?)```/m.exec(markdown)?.[1] ?? '';
+  const header = parseScalarYaml(yamlBlock);
+  const sections = parseSections(markdown);
+
+  const localFolder = normalizeRepoPath(header.local_folder ?? '');
+  const localMeta = await readJson<LocalMetaFile>(resolve(repoRoot, localFolder, 'meta.json'));
+  const passes = localMeta?.passes ?? [];
+  const passTypes = countBy(passes.map((pass) => pass.type).filter(Boolean));
+  const inputTypes = countBy(passes.flatMap((pass) => pass.inputs ?? []).map((input) => input.type).filter(Boolean));
+  const passNames = passes
+    .map((pass) => pass.name ?? pass.file ?? pass.type)
+    .filter((name): name is string => Boolean(name))
+    .sort();
+
+  const id = header.id ?? localMeta?.id ?? basename(file).split('-')[0];
+  const name = header.name ?? localMeta?.name ?? title;
+  const author = header.author ?? localMeta?.author ?? 'unknown';
+  const sourceUrl = header.source_url ?? localMeta?.url ?? `https://www.shadertoy.com/view/${id}`;
+  const renderSample = normalizeRepoPath(header.render_sample ?? '');
+  const deepStatus = header.deep_status ?? 'unknown';
+  const visualSummary = sections['视觉判断'] ?? '';
+  const codeUnderstanding = sections['代码理解'] ?? '';
+  const rewrittenSummary = sections['重写简介'] ?? '';
+  const originalDescription = cleanText(localMeta?.description ?? '');
+  const reusableTips = parseList(sections['可复用技巧'] ?? '');
+  const limitations = parseList(sections['局限'] ?? '');
+  const sourceFiles = await listSourceFiles(localFolder);
+
+  const haystack = [
+    name,
+    author,
+    originalDescription,
+    ...(localMeta?.tags ?? []),
+    visualSummary,
+    codeUnderstanding,
+    rewrittenSummary,
+    reusableTips.join(' '),
+    limitations.join(' '),
+    passNames.join(' '),
+    Object.keys(passTypes).join(' '),
+    Object.keys(inputTypes).join(' '),
+  ].join('\n');
+  const topics = inferTopics(haystack, passTypes, inputTypes);
+  const aiContext = cleanText([
+    `${name} (${id}) by ${author}`,
+    `topics: ${topics.join(', ')}`,
+    originalDescription ? `original: ${originalDescription}` : '',
+    rewrittenSummary ? `summary: ${rewrittenSummary}` : '',
+    visualSummary ? `visual: ${visualSummary}` : '',
+    codeUnderstanding ? `code: ${codeUnderstanding}` : '',
+    reusableTips.length ? `tips: ${reusableTips.join(' | ')}` : '',
+    limitations.length ? `limits: ${limitations.join(' | ')}` : '',
+  ].join('\n'));
+
+  return {
+    schema_version: 1,
+    sequence,
+    id,
+    name,
+    author,
+    source_url: sourceUrl,
+    document_path: repoPath(file),
+    local_folder: localFolder,
+    render_sample: renderSample,
+    render_available: renderSample ? existsSync(resolve(repoRoot, renderSample)) : false,
+    source_available: localFolder ? existsSync(resolve(repoRoot, localFolder)) : false,
+    source_files: sourceFiles,
+    likes: typeof localMeta?.likes === 'number' ? localMeta.likes : null,
+    views: typeof localMeta?.views === 'number' ? localMeta.views : null,
+    shadertoy_tags: [...new Set(localMeta?.tags ?? [])].sort(),
+    topics,
+    pass_types: passTypes,
+    input_types: inputTypes,
+    pass_names: passNames,
+    deep_status: deepStatus,
+    rights_flags: rightsFlags(deepStatus),
+    original_description: originalDescription,
+    visual_summary: visualSummary,
+    code_understanding: codeUnderstanding,
+    rewritten_summary: rewrittenSummary,
+    reusable_tips: reusableTips,
+    limitations,
+    ai_context: aiContext,
+  };
+}
+
+function buildTopicRecords(records: KnowledgeRecord[]): TopicRecord[] {
+  return topicRules.map((rule) => {
+    const matches = records
+      .filter((record) => record.topics.includes(rule.id))
+      .sort((a, b) => (b.likes ?? 0) - (a.likes ?? 0) || a.sequence - b.sequence);
+    return {
+      id: rule.id,
+      title: rule.title,
+      description: rule.description,
+      learning_use: rule.learning_use,
+      count: matches.length,
+      records: matches.map((record) => ({
+        id: record.id,
+        name: record.name,
+        author: record.author,
+        document_path: record.document_path,
+        render_sample: record.render_sample,
+        summary: record.rewritten_summary,
+        likes: record.likes,
+      })),
+    };
+  });
+}
+
+function buildSearchIndex(records: KnowledgeRecord[]): { records: SearchRecord[]; terms: Record<string, SearchPosting[]> } {
+  const termMap = new Map<string, Map<string, number>>();
+  const searchRecords: SearchRecord[] = [];
+
+  for (const record of records) {
+    addWeightedTerms(termMap, record.id, record.name, 10);
+    addWeightedTerms(termMap, record.id, record.topics.join(' '), 8);
+    addWeightedTerms(termMap, record.id, record.shadertoy_tags.join(' '), 6);
+    addWeightedTerms(termMap, record.id, record.rewritten_summary, 5);
+    addWeightedTerms(termMap, record.id, record.reusable_tips.join(' '), 4);
+    addWeightedTerms(termMap, record.id, record.code_understanding, 2);
+    addWeightedTerms(termMap, record.id, record.visual_summary, 1);
+    addWeightedTerms(termMap, record.id, record.limitations.join(' '), 1);
+
+    searchRecords.push({
+      id: record.id,
+      name: record.name,
+      document_path: record.document_path,
+      topics: record.topics,
+      shadertoy_tags: record.shadertoy_tags,
+      summary: record.rewritten_summary,
+    });
+  }
+
+  const terms: Record<string, SearchPosting[]> = {};
+  for (const [term, postings] of [...termMap.entries()].sort(([a], [b]) => a.localeCompare(b))) {
+    terms[term] = [...postings.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([id, weight]) => ({ id, weight }));
+  }
+
+  return { records: searchRecords, terms };
+}
+
+function deepDocLink(label: string, file: string, from: 'knowledge-root' | 'topic-page'): string {
+  const pathFromCuration = file.replace(/\\/g, '/').replace(/^curation\//, '');
+  const prefix = from === 'topic-page' ? '../../' : '../';
+  return `[${label}](${prefix}${pathFromCuration})`;
+}
+
+function renderRecordTable(records: KnowledgeRecord[], limit: number): string {
+  const rows = records.slice(0, limit).map((record) => {
+    const likes = record.likes === null ? '' : String(record.likes);
+    const summary = truncate(record.rewritten_summary || record.visual_summary, 130).replace(/\|/g, '/');
+    return `| ${record.name.replace(/\|/g, '/')} | \`${record.id}\` | ${record.author.replace(/\|/g, '/')} | ${likes} | ${deepDocLink('doc', record.document_path, 'knowledge-root')} | ${summary} |`;
+  });
+  return ['| Shader | ID | Author | Likes | Doc | Why read |', '|---|---|---|---:|---|---|', ...rows].join('\n');
+}
+
+function stageRecords(records: KnowledgeRecord[], topicIds: string[], limit: number): KnowledgeRecord[] {
+  return records
+    .filter((record) => topicIds.some((topic) => record.topics.includes(topic)))
+    .sort((a, b) => {
+      const aScore = topicIds.filter((topic) => a.topics.includes(topic)).length * 100000 + (a.likes ?? 0);
+      const bScore = topicIds.filter((topic) => b.topics.includes(topic)).length * 100000 + (b.likes ?? 0);
+      return bScore - aScore || a.sequence - b.sequence;
+    })
+    .slice(0, limit);
+}
+
+function renderLearningMap(records: KnowledgeRecord[], topics: TopicRecord[]): string {
+  const stages = [
+    {
+      title: '1. 读懂基础 shader：坐标、颜色、噪声',
+      goal: '先掌握 fragCoord 到 UV 的转换、时间驱动、调色和最常见的噪声/fBM。',
+      topics: ['shader-fundamentals', 'procedural-noise', 'postprocessing'],
+    },
+    {
+      title: '2. 进入程序几何：Raymarching 与 SDF',
+      goal: '围绕 map、march loop、normal、lighting 拆解距离场作品。',
+      topics: ['raymarching-sdf', 'patterns-geometry', 'lighting-materials'],
+    },
+    {
+      title: '3. 自然场景：水、地形、云和大气',
+      goal: '把噪声、法线、反射、雾和体积积分组合成完整自然画面。',
+      topics: ['water-terrain-nature', 'volumetric-clouds', 'space-energy'],
+    },
+    {
+      title: '4. 真实感与风格化：材质、路径追踪、后处理',
+      goal: '学习画面可信度和完成度来自哪里，包括 Fresnel、AO、bloom、tonemap 和多次 bounce。',
+      topics: ['lighting-materials', 'path-tracing', 'postprocessing', 'texture-media'],
+    },
+    {
+      title: '5. 状态系统：多 pass、反馈、模拟和音频',
+      goal: '理解 shader 从单帧函数升级为有状态系统后的组织方式。',
+      topics: ['multi-pass-feedback', 'simulation-fluid', 'audio-sound', 'interaction-game-ui'],
+    },
+  ];
+
+  const lines: string[] = [
+    '# Shader Learning Map',
+    '',
+    '这份学习地图由 `npm run knowledge:build` 从深读文档自动生成。它按学习顺序组织主题，方便人类从基础概念逐步走到复杂系统。',
+    '',
+    '## Overview',
+    '',
+    `- Indexed shaders: ${records.length}`,
+    `- Topic pages: ${topics.filter((topic) => topic.count > 0).length}`,
+    '- Source documents: `curation/deep-generated/shaders/`',
+    '- AI index: `curation/knowledge/generated/shader-index.jsonl`',
+    '',
+  ];
+
+  for (const stage of stages) {
+    lines.push(`## ${stage.title}`, '', stage.goal, '');
+    lines.push(`Topics: ${stage.topics.map((topic) => `\`${topic}\``).join(', ')}`, '');
+    lines.push(renderRecordTable(stageRecords(records, stage.topics, 12), 12), '');
+  }
+
+  lines.push('## Topic Counts', '');
+  lines.push('| Topic | Count | Page |');
+  lines.push('|---|---:|---|');
+  for (const topic of topics.filter((item) => item.count > 0)) {
+    lines.push(`| ${topic.title} | ${topic.count} | [open](topics/${topic.id}.md) |`);
+  }
+  lines.push('');
+
+  return lines.join('\n');
+}
+
+function renderTopicPage(topic: TopicRecord): string {
+  const lines = [
+    `# ${topic.title}`,
+    '',
+    `- Topic ID: \`${topic.id}\``,
+    `- Indexed shaders: ${topic.count}`,
+    `- Query: \`npm run knowledge:query -- --topic=${topic.id} --limit=12\``,
+    '',
+    '## Learning Use',
+    '',
+    topic.learning_use,
+    '',
+    '## Scope',
+    '',
+    topic.description,
+    '',
+    '## Recommended Entries',
+    '',
+    '| Shader | ID | Author | Likes | Doc | Summary |',
+    '|---|---|---|---:|---|---|',
+  ];
+
+  for (const record of topic.records.slice(0, 50)) {
+    const likes = record.likes === null ? '' : String(record.likes);
+    const summary = truncate(record.summary, 150).replace(/\|/g, '/');
+    lines.push(`| ${record.name.replace(/\|/g, '/')} | \`${record.id}\` | ${record.author.replace(/\|/g, '/')} | ${likes} | ${deepDocLink('doc', record.document_path, 'topic-page')} | ${summary} |`);
+  }
+  lines.push('');
+  return lines.join('\n');
+}
+
+function renderReadme(records: KnowledgeRecord[], topics: TopicRecord[]): string {
+  const topicCount = topics.filter((topic) => topic.count > 0).length;
+  return [
+    '# Shader Knowledge System',
+    '',
+    '这个目录是深读文档的派生知识层，用来同时服务 AI 检索调用和人类学习。',
+    '',
+    '## Architecture',
+    '',
+    '```text',
+    'curation/deep-generated/shaders/*.md',
+    '        |',
+    '        v',
+    'npm run knowledge:build',
+    '        |',
+    '        +--> generated/shader-index.json      # structured records',
+    '        +--> generated/shader-index.jsonl     # AI/RAG ingestion',
+    '        +--> generated/search-index.json      # local weighted term index',
+    '        +--> generated/topics.json            # topic graph',
+    '        +--> learning-map.md                  # human study route',
+    '        +--> topics/*.md                      # topic entry pages',
+    '```',
+    '',
+    '## Current State',
+    '',
+    `- Indexed shaders: ${records.length}`,
+    `- Active topics: ${topicCount}`,
+    `- With render samples: ${records.filter((record) => record.render_available).length}`,
+    `- With local source folders: ${records.filter((record) => record.source_available).length}`,
+    '',
+    '## AI Entry Points',
+    '',
+    '- `generated/manifest.json`: schema, counts and output locations.',
+    '- `generated/shader-index.jsonl`: one shader per line, suitable for RAG ingestion or agent batch reading.',
+    '- `generated/search-index.json`: weighted term index used by the local query command.',
+    '- `npm run knowledge:query -- --q="raymarching tunnel" --limit=8`: retrieve compact context.',
+    '- `npm run knowledge:query -- --topic=raymarching-sdf --limit=12 --json`: machine-readable topic slice.',
+    '',
+    '## Human Entry Points',
+    '',
+    '- [Learning Map](learning-map.md): staged route from shader basics to multi-pass systems.',
+    '- [AI Context Pack](ai-context-pack.md): compact guide for agents/tools consuming this knowledge base.',
+    '- `topics/*.md`: topic pages with recommended entries and direct links back to deep-dive Markdown.',
+    '',
+    '## Refresh',
+    '',
+    'Run this after adding or editing deep-generated shader notes:',
+    '',
+    '```powershell',
+    'npm run knowledge:build',
+    '```',
+    '',
+    'Run a quick local search:',
+    '',
+    '```powershell',
+    'npm run knowledge:query -- --q="cloud raymarch scattering" --limit=5',
+    '```',
+    '',
+  ].join('\n');
+}
+
+function renderAiContextPack(records: KnowledgeRecord[], topics: TopicRecord[]): string {
+  const topicLines = topics
+    .filter((topic) => topic.count > 0)
+    .map((topic) => `- \`${topic.id}\` (${topic.count}): ${topic.title}`);
+
+  return [
+    '# AI Context Pack',
+    '',
+    'Use this file as the compact operating guide for agents that need to retrieve shader analysis from the local knowledge base.',
+    '',
+    '## Retrieval Contract',
+    '',
+    '1. Prefer `npm run knowledge:query` for ad-hoc lookup.',
+    '2. Prefer `generated/shader-index.jsonl` for ingestion into a vector store or external RAG pipeline.',
+    '3. Treat `curation/deep-generated/shaders/*.md` as the human-authored source of truth.',
+    '4. Use `render_sample` and `source_files` from each record when visual or code evidence is required.',
+    '',
+    '## Record Fields',
+    '',
+    '- `id`, `name`, `author`, `source_url`: Shadertoy identity.',
+    '- `document_path`: deep analysis Markdown.',
+    '- `render_sample`: local screenshot path.',
+    '- `source_files`: local GLSL files under `local_folder`.',
+    '- `topics`: normalized learning/search topics.',
+    '- `rewritten_summary`, `visual_summary`, `code_understanding`, `reusable_tips`, `limitations`: curated analysis sections.',
+    '- `rights_flags`: local reuse and attribution flags extracted from deep status.',
+    '',
+    '## Commands',
+    '',
+    '```powershell',
+    'npm run knowledge:query -- --q="transparent refraction" --limit=8',
+    'npm run knowledge:query -- --topic=multi-pass-feedback --limit=12',
+    'npm run knowledge:query -- --id=XtyGWD --json',
+    '```',
+    '',
+    '## Available Topics',
+    '',
+    ...topicLines,
+    '',
+    `Indexed shader count: ${records.length}`,
+    '',
+  ].join('\n');
+}
+
+async function cleanTopicPages(): Promise<void> {
+  await mkdir(topicsDir, { recursive: true });
+  for (const file of await readdir(topicsDir)) {
+    if (file.endsWith('.md')) await unlink(join(topicsDir, file));
+  }
+}
+
+async function main(): Promise<void> {
+  await mkdir(generatedDir, { recursive: true });
+  await mkdir(topicsDir, { recursive: true });
+
+  const markdownFiles = await listMarkdownFiles();
+  const records: KnowledgeRecord[] = [];
+  for (const [index, file] of markdownFiles.entries()) {
+    records.push(await buildRecord(file, index + 1));
+  }
+
+  const topics = buildTopicRecords(records);
+  const searchIndex = buildSearchIndex(records);
+  const manifest = {
+    schema_version: 1,
+    source: {
+      deep_generated_readme: repoPath(sourceReadme),
+      deep_generated_dir: repoPath(sourceDir),
+    },
+    outputs: {
+      manifest: 'curation/knowledge/generated/manifest.json',
+      shader_index_json: 'curation/knowledge/generated/shader-index.json',
+      shader_index_jsonl: 'curation/knowledge/generated/shader-index.jsonl',
+      search_index_json: 'curation/knowledge/generated/search-index.json',
+      topics_json: 'curation/knowledge/generated/topics.json',
+      learning_map: 'curation/knowledge/learning-map.md',
+      ai_context_pack: 'curation/knowledge/ai-context-pack.md',
+      topic_pages: 'curation/knowledge/topics/*.md',
+    },
+    stats: {
+      shader_count: records.length,
+      render_available: records.filter((record) => record.render_available).length,
+      source_available: records.filter((record) => record.source_available).length,
+      status_counts: countBy(records.map((record) => record.deep_status)),
+      rights_flags: topCounts(records.flatMap((record) => record.rights_flags), 20),
+      topics: topics.map((topic) => ({ id: topic.id, title: topic.title, count: topic.count })),
+      pass_types: topCounts(records.flatMap((record) => Object.entries(record.pass_types).flatMap(([type, count]) => Array(count).fill(type))), 20),
+      input_types: topCounts(records.flatMap((record) => Object.entries(record.input_types).flatMap(([type, count]) => Array(count).fill(type))), 20),
+    },
+  };
+
+  await writeFile(join(generatedDir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+  await writeFile(join(generatedDir, 'shader-index.json'), `${JSON.stringify(records)}\n`, 'utf8');
+  await writeFile(join(generatedDir, 'shader-index.jsonl'), `${records.map((record) => JSON.stringify(record)).join('\n')}\n`, 'utf8');
+  await writeFile(join(generatedDir, 'topics.json'), `${JSON.stringify(topics)}\n`, 'utf8');
+  await writeFile(join(generatedDir, 'search-index.json'), `${JSON.stringify({ schema_version: 1, ...searchIndex })}\n`, 'utf8');
+
+  await cleanTopicPages();
+  await writeFile(join(knowledgeDir, 'README.md'), renderReadme(records, topics), 'utf8');
+  await writeFile(join(knowledgeDir, 'learning-map.md'), renderLearningMap(records, topics), 'utf8');
+  await writeFile(join(knowledgeDir, 'ai-context-pack.md'), renderAiContextPack(records, topics), 'utf8');
+  for (const topic of topics.filter((item) => item.count > 0)) {
+    await writeFile(join(topicsDir, `${topic.id}.md`), renderTopicPage(topic), 'utf8');
+  }
+
+  console.log(`Indexed ${records.length} shader notes into ${repoPath(knowledgeDir)}`);
+  console.log(`Generated ${topics.filter((topic) => topic.count > 0).length} topic pages`);
+}
+
+main().catch((error: unknown) => {
+  console.error(error);
+  process.exitCode = 1;
+});

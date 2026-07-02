@@ -5,7 +5,7 @@ id: WfcGWj
 name: Trailing the Twinkling Tunnel ..
 author: mrange
 source_url: https://www.shadertoy.com/view/WfcGWj
-local_folder: assets/love-top-1000/000335-WfcGWj-Trailing_the_Twinkling_Tunnel_..
+local_folder: assets/love-top-1000/000335-WfcGWj-Trailing_the_Twinkling_Tunnel___
 render_sample: artifacts/render-samples/WfcGWj-Trailing_the_Twinkling_Tunnel_...png
 deep_status: reviewed_visual_and_code
 ```
@@ -36,4 +36,3 @@ Image + Sound。描述里标明 CC0。Image pass 很短，是一种代码高尔�
 - 代码极度压缩，可读性弱，适合学习效果构造，不适合直接当工程模块。
 - 几何是抽象 gyroid 曲面，不对应真实洞穴模型。
 - Sound pass 在当前报告中只做代码级理解，没有生成音频文件验证。
-

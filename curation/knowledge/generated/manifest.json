@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "source": {
+    "deep_generated_readme": "curation/deep-generated/README.md",
+    "deep_generated_dir": "curation/deep-generated/shaders"
+  },
+  "outputs": {
+    "manifest": "curation/knowledge/generated/manifest.json",
+    "shader_index_json": "curation/knowledge/generated/shader-index.json",
+    "shader_index_jsonl": "curation/knowledge/generated/shader-index.jsonl",
+    "search_index_json": "curation/knowledge/generated/search-index.json",
+    "topics_json": "curation/knowledge/generated/topics.json",
+    "learning_map": "curation/knowledge/learning-map.md",
+    "ai_context_pack": "curation/knowledge/ai-context-pack.md",
+    "topic_pages": "curation/knowledge/topics/*.md"
+  },
+  "stats": {
+    "shader_count": 612,
+    "render_available": 612,
+    "source_available": 612,
+    "status_counts": {
+      "reviewed_code_local_preview_issue": 14,
+      "reviewed_code_local_preview_issue_restricted_source": 1,
+      "reviewed_code_preview_failed": 4,
+      "reviewed_code_preview_failed_cc0": 1,
+      "reviewed_code_preview_failed_restricted": 1,
+      "reviewed_code_preview_limited": 19,
+      "reviewed_code_render_failed": 1,
+      "reviewed_code_render_inconclusive": 2,
+      "reviewed_code_render_input_limited": 1,
+      "reviewed_code_render_limited": 9,
+      "reviewed_code_visual_inconclusive": 1,
+      "reviewed_visual_and_code": 504,
+      "reviewed_visual_and_code_audio_input": 1,
+      "reviewed_visual_and_code_cc_by_3": 1,
+      "reviewed_visual_and_code_cc_by_nc_sa": 16,
+      "reviewed_visual_and_code_cc_by_nc_sa_3": 3,
+      "reviewed_visual_and_code_cc_by_nc_sa_4": 3,
+      "reviewed_visual_and_code_cc0": 4,
+      "reviewed_visual_and_code_free": 1,
+      "reviewed_visual_and_code_mit": 9,
+      "reviewed_visual_and_code_restricted": 10,
+      "reviewed_visual_and_code_restricted_source": 3,
+      "reviewed_visual_and_code_sound_limited": 2,
+      "reviewed_visual_and_code_tutorial": 1
+    },
+    "rights_flags": [
+      {
+        "id": "reviewed_visual_and_code",
+        "count": 558
+      },
+      {
+        "id": "cc_by_nc_sa",
+        "count": 22
+      },
+      {
+        "id": "restricted_source",
+        "count": 4
+      }
+    ],
+    "topics": [
+      {
+        "id": "shader-fundamentals",
+        "title": "Shader 基础与坐标系统",
+        "count": 314
+      },
+      {
+        "id": "raymarching-sdf",
+        "title": "Raymarching / SDF",
+        "count": 432
+      },
+      {
+        "id": "procedural-noise",
+        "title": "Procedural Noise / fBM",
+        "count": 290
+      },
+      {
+        "id": "fractal-folding",
+        "title": "Fractal / Folding",
+        "count": 104
+      },
+      {
+        "id": "volumetric-clouds",
+        "title": "Volumetric / Clouds / Atmosphere",
+        "count": 310
+      },
+      {
+        "id": "water-terrain-nature",
+        "title": "Water / Terrain / Nature",
+        "count": 242
+      },
+      {
+        "id": "lighting-materials",
+        "title": "Lighting / Materials",
+        "count": 405
+      },
+      {
+        "id": "path-tracing",
+        "title": "Path Tracing / Ray Tracing",
+        "count": 69
+      },
+      {
+        "id": "postprocessing",
+        "title": "Postprocess / Image Filter",
+        "count": 216
+      },
+      {
+        "id": "multi-pass-feedback",
+        "title": "Multi-pass / Feedback",
+        "count": 182
+      },
+      {
+        "id": "simulation-fluid",
+        "title": "Simulation / Fluid State",
+        "count": 214
+      },
+      {
+        "id": "patterns-geometry",
+        "title": "Patterns / Geometry / Tiling",
+        "count": 223
+      },
+      {
+        "id": "space-energy",
+        "title": "Space / Fire / Energy",
+        "count": 199
+      },
+      {
+        "id": "audio-sound",
+        "title": "Audio / Sound",
+        "count": 109
+      },
+      {
+        "id": "interaction-game-ui",
+        "title": "Interaction / Game / UI",
+        "count": 198
+      },
+      {
+        "id": "texture-media",
+        "title": "Texture / Media Sampling",
+        "count": 417
+      },
+      {
+        "id": "optimization-code-golf",
+        "title": "Optimization / Code Golf",
+        "count": 68
+      },
+      {
+        "id": "visual-composition",
+        "title": "Visual Composition / Style",
+        "count": 367
+      }
+    ],
+    "pass_types": [
+      {
+        "id": "image",
+        "count": 612
+      },
+      {
+        "id": "buffer",
+        "count": 364
+      },
+      {
+        "id": "common",
+        "count": 98
+      },
+      {
+        "id": "sound",
+        "count": 29
+      },
+      {
+        "id": "cubemap",
+        "count": 9
+      }
+    ],
+    "input_types": [
+      {
+        "id": "buffer",
+        "count": 737
+      },
+      {
+        "id": "texture",
+        "count": 408
+      },
+      {
+        "id": "keyboard",
+        "count": 66
+      },
+      {
+        "id": "cubemap",
+        "count": 62
+      },
+      {
+        "id": "musicstream",
+        "count": 55
+      },
+      {
+        "id": "volume",
+        "count": 17
+      },
+      {
+        "id": "music",
+        "count": 14
+      },
+      {
+        "id": "video",
+        "count": 8
+      }
+    ]
+  }
+}

@@ -17,6 +17,8 @@
     "corpus:analyze": "tsx scripts/analyze-shader-corpus.ts",
     "curation:batch": "tsx scripts/curate-shader-corpus.ts",
     "curation:prepare": "tsx scripts/prepare-shader-curation.ts",
+    "knowledge:build": "tsx scripts/build-knowledge-index.ts",
+    "knowledge:query": "tsx scripts/query-knowledge.ts",
     "preview:dev": "vite --host 127.0.0.1 --port 5177",
     "preview:render-samples": "tsx scripts/render-samples.ts",
     "scrape": "tsx src/index.ts",
