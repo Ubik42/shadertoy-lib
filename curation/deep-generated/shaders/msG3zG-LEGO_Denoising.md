@@ -38,3 +38,12 @@ Buffer A/B 负责主采样、G-buffer、SDF tracing、间接光、反射和阴�
 - 当前 render sample 不可信，需要更长时间、多帧历史或修复 cubemap 资源后复查。
 - 代码规模大，单篇只能整理架构，不能覆盖所有 denoiser 权重细节。
 - 依赖历史 buffer 与高分辨率限制，自动批量截图容易失败。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：`deep_status=reviewed_code_preview_limited`；Cube A、四个 buffer、keyboard 和跨帧 denoising 历史都未被当前自动预览完整驱动。
+- Pass / 状态结构：Common 定义 LEGO SDF primitive 和采样工具；Cube A 在 build frames 中把 brick/door/panel/stud 等 SDF 注入 cubemap volume，并存 TAA 历史；Buffer A/B 做 SDF tracing、G-buffer、直接/间接光和初始 noisy 估计；Buffer C/D 分别做 reflection、shadow、SVGF/wavelet 降噪与 composition；Image 负责最终读取、ACES/gamma 和调试说明。
+- 资源判断：没有 mesh 模型资源；几何来自 `DFBrick`、`DFStud`、`DFPanel`、`DFDoor` 等距离函数，cubemap 是加速结构和历史存储，不是传统模型贴图。
+- 当前预览问题：如果 Cube A 没有完成 `BuildFrames` 的 SDF volume 注入，后续 pass 采样 `SampleSDF` 会失效，最终只剩黑屏/标签式预览。
+- 后续排查动作：先渲染 Cube A 的 SDF volume 切片，再分别截取 Buffer A/B 的 G-buffer/noisy lighting、Buffer C/D 的 denoising 中间态和最终 Image；学习文档拆成“LEGO SDF primitive”和“SVGF/reflection/shadow denoiser pipeline”两页。

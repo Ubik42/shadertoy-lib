@@ -37,3 +37,11 @@ Buffer B 是近区体素缓存与光扩散，负责玩家附近方块数据、�
 - pass 数量、历史 buffer、键盘输入和初始化顺序都很复杂，自动截图需要专门适配。
 - 原描述说明它基于另一个体素游戏 shader，后续研究应追溯原始 `[SH16C] Voxel Game` 的结构差异。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：Top 200 复查候选；`deep_status=reviewed_code_render_limited`；依赖 keyboard、四个 feedback buffer、世界缓存初始化和渲染分辨率控制，本地默认截图黑屏。
+- Pass / 状态结构：Common 维护体素编码、chunk 坐标和工具函数；Buffer A 处理玩家状态、背包、放置/破坏和控制；Buffer B 是近区 voxel cache 与光扩散；Buffer C 是更大范围 surface/height cache；Buffer D 做 `rayCast`、subvoxel/marching-cubes、水、草、天空、阴影和 fog；Image 合成主画面、地图和 UI。
+- 资源判断：没有传统模型资源；方块、地形、草、水和 UI 都是程序生成。主要缺口是输入模拟、历史 buffer 尺寸/顺序和初始化 warm-up。
+- 当前预览问题：黑屏更像 Buffer A/B/C 尚未完成世界状态写入，或 Buffer D 的 `load(_pos)` / `load(_loadRange_B)` 等状态为空，不能代表工程内容。
+- 后续排查动作：复用 `[SH16C] Voxel Game` 的固定键鼠回放方案，先验证 Buffer B voxel cache，再验证 Buffer D `rayCast` 主视图；单独拆“near cache vs surface cache”和“体素水/草/阴影”学习页。

@@ -6,8 +6,8 @@
   "totals": {
     "shader_count": 663,
     "queued_count": 361,
-    "p0": 101,
-    "p1": 124,
+    "p0": 98,
+    "p1": 127,
     "p2": 136
   },
   "counts_by_category": {
@@ -20,183 +20,14 @@
     "interaction-audit": 58,
     "missing-media": 57,
     "rights-risk-review": 26,
-    "second-pass-reviewed": 9
+    "second-pass-reviewed": 12
   },
   "counts_by_priority": {
-    "P0": 101,
-    "P1": 124,
+    "P0": 98,
+    "P1": 127,
     "P2": 136
   },
   "queue": [
-    {
-      "id": "tdjBR1",
-      "name": "Volumetric lighting",
-      "zh_subtitle": "体积数据光照实验",
-      "author": "tmst",
-      "likes": 415,
-      "sequence": 87,
-      "priority": "P0",
-      "score": 97,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 87).",
-        "Deep status needs follow-up: reviewed_code_render_limited.",
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tdjBR1",
-      "document_path": "curation/deep-generated/shaders/tdjBR1-Volumetric_lighting.md",
-      "local_folder": "assets/love-top-1000/000415-tdjBR1-Volumetric_lighting",
-      "render_sample": "artifacts/render-samples/tdjBR1-Volumetric_lighting.png",
-      "deep_status": "reviewed_code_render_limited",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "common": 1,
-        "cubemap": 1,
-        "image": 1
-      },
-      "input_types": {
-        "cubemap": 2,
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "wsByWV",
-      "name": "Voxel game Evolution",
-      "zh_subtitle": "把 Minecraft-like 体素游戏塞进 Shadert...",
-      "author": "kastorp",
-      "likes": 323,
-      "sequence": 142,
-      "priority": "P0",
-      "score": 97,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 142).",
-        "Deep status needs follow-up: reviewed_code_render_limited.",
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wsByWV",
-      "document_path": "curation/deep-generated/shaders/wsByWV-Voxel_game_Evolution.md",
-      "local_folder": "assets/love-top-1000/000323-wsByWV-Voxel_game_Evolution",
-      "render_sample": "artifacts/render-samples/wsByWV-Voxel_game_Evolution.png",
-      "deep_status": "reviewed_code_render_limited",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 17,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "msG3zG",
-      "name": "LEGO Denoising",
-      "zh_subtitle": "大型 LEGO 场景 denoising pipeline",
-      "author": "Mathis",
-      "likes": 188,
-      "sequence": 404,
-      "priority": "P0",
-      "score": 93,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Preview capability is visual-only.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/msG3zG",
-      "document_path": "curation/deep-generated/shaders/msG3zG-LEGO_Denoising.md",
-      "local_folder": "assets/love-top-1000/000188-msG3zG-LEGO_Denoising",
-      "render_sample": "artifacts/render-samples/msG3zG-LEGO_Denoising.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "cubemap": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 14,
-        "cubemap": 4,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
     {
       "id": "mtlBzX",
       "name": "Radiance Cascades",
@@ -5707,6 +5538,65 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "wsByWV",
+      "name": "Voxel game Evolution",
+      "zh_subtitle": "把 Minecraft-like 体素游戏塞进 Shadert...",
+      "author": "kastorp",
+      "likes": 323,
+      "sequence": 142,
+      "priority": "P1",
+      "score": 85,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 142).",
+        "Deep status needs follow-up: reviewed_code_render_limited.",
+        "Preview capability is visual-only.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/wsByWV",
+      "document_path": "curation/deep-generated/shaders/wsByWV-Voxel_game_Evolution.md",
+      "local_folder": "assets/love-top-1000/000323-wsByWV-Voxel_game_Evolution",
+      "render_sample": "artifacts/render-samples/wsByWV-Voxel_game_Evolution.png",
+      "deep_status": "reviewed_code_render_limited",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 17,
+        "keyboard": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "MsGSRd",
       "name": "spilled",
       "zh_subtitle": "快速反馈式流体 shader",
@@ -5869,6 +5759,124 @@
         "buffer": 4,
         "texture": 3,
         "volume": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "tdjBR1",
+      "name": "Volumetric lighting",
+      "zh_subtitle": "体积数据光照实验",
+      "author": "tmst",
+      "likes": 415,
+      "sequence": 87,
+      "priority": "P1",
+      "score": 73,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 87).",
+        "Deep status needs follow-up: reviewed_code_render_limited.",
+        "Preview capability is visual-only.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/tdjBR1",
+      "document_path": "curation/deep-generated/shaders/tdjBR1-Volumetric_lighting.md",
+      "local_folder": "assets/love-top-1000/000415-tdjBR1-Volumetric_lighting",
+      "render_sample": "artifacts/render-samples/tdjBR1-Volumetric_lighting.png",
+      "deep_status": "reviewed_code_render_limited",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "simulation-fluid",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "common": 1,
+        "cubemap": 1,
+        "image": 1
+      },
+      "input_types": {
+        "cubemap": 2,
+        "keyboard": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "msG3zG",
+      "name": "LEGO Denoising",
+      "zh_subtitle": "大型 LEGO 场景 denoising pipeline",
+      "author": "Mathis",
+      "likes": 188,
+      "sequence": 404,
+      "priority": "P1",
+      "score": 69,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_limited.",
+        "Preview capability is visual-only.",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/msG3zG",
+      "document_path": "curation/deep-generated/shaders/msG3zG-LEGO_Denoising.md",
+      "local_folder": "assets/love-top-1000/000188-msG3zG-LEGO_Denoising",
+      "render_sample": "artifacts/render-samples/msG3zG-LEGO_Denoising.png",
+      "deep_status": "reviewed_code_preview_limited",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "cubemap": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 14,
+        "cubemap": 4,
+        "keyboard": 1
       },
       "missing_media_inputs": [],
       "rights_flags": [],
