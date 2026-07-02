@@ -1,13 +1,13 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "source": {
     "knowledge_index": "curation/knowledge/generated/shader-index.json"
   },
   "totals": {
     "shader_count": 663,
     "queued_count": 361,
-    "p0": 110,
-    "p1": 115,
+    "p0": 107,
+    "p1": 118,
     "p2": 136
   },
   "counts_by_category": {
@@ -19,195 +19,15 @@
     "preview-or-render-issue": 60,
     "interaction-audit": 58,
     "missing-media": 57,
-    "rights-risk-review": 26
+    "rights-risk-review": 26,
+    "second-pass-reviewed": 3
   },
   "counts_by_priority": {
-    "P0": 110,
-    "P1": 115,
+    "P0": 107,
+    "P1": 118,
     "P2": 136
   },
   "queue": [
-    {
-      "id": "tdjyzz",
-      "name": "Tree in the wind",
-      "zh_subtitle": "全程序的风中树场景",
-      "author": "Maurogik",
-      "likes": 378,
-      "sequence": 101,
-      "priority": "P0",
-      "score": 137,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 101).",
-        "Deep status needs follow-up: reviewed_code_render_limited.",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Uses volume input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tdjyzz",
-      "document_path": "curation/deep-generated/shaders/tdjyzz-Tree_in_the_wind.md",
-      "local_folder": "assets/love-top-1000/000378-tdjyzz-Tree_in_the_wind",
-      "render_sample": "artifacts/render-samples/tdjyzz-Tree_in_the_wind.png",
-      "deep_status": "reviewed_code_render_limited",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "audio-sound",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "musicstream": 1,
-        "texture": 2,
-        "volume": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch2:https://soundcloud.com/musa-muh-nur/nature-sounds-beautiful"
-      ],
-      "rights_flags": []
-    },
-    {
-      "id": "3ddGzn",
-      "name": "Then and Before - PC4k by Altair",
-      "zh_subtitle": "PC 4k intro 式的程序化废墟城市 shader",
-      "author": "KK",
-      "likes": 275,
-      "sequence": 184,
-      "priority": "P0",
-      "score": 131,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 184).",
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3ddGzn",
-      "document_path": "curation/deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md",
-      "local_folder": "assets/love-top-1000/000275-3ddGzn-Then_and_Before_-_PC4k_by_Altair",
-      "render_sample": "artifacts/render-samples/3ddGzn-Then_and_Before_-_PC4k_by_Altair.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/lesnik-altair/there-and-before"
-      ],
-      "rights_flags": []
-    },
-    {
-      "id": "XdtSDH",
-      "name": "Candy Crush",
-      "zh_subtitle": "把完整消除游戏塞进 Shadertoy 多 pass 的例子",
-      "author": "ciberxtrem",
-      "likes": 166,
-      "sequence": 510,
-      "priority": "P0",
-      "score": 123,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XdtSDH",
-      "document_path": "curation/deep-generated/shaders/XdtSDH-Candy_Crush.md",
-      "local_folder": "assets/love-top-1000/000166-XdtSDH-Candy_Crush",
-      "render_sample": "artifacts/render-samples/XdtSDH-Candy_Crush.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "missing-media",
-      "topics": [
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "path-tracing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 9,
-        "cubemap": 1,
-        "musicstream": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/vol-11/candy-crush-soda-saga-long-loop-two"
-      ],
-      "rights_flags": []
-    },
     {
       "id": "lsKGDW",
       "name": "oilArt",
@@ -261,7 +81,8 @@
         "musicstream:ch0:https://soundcloud.com/user-470401467/st-image-2e",
         "musicstream:ch0:https://soundcloud.com/user-470401467/st-image-2e-3"
       ],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "MtcGDH",
@@ -319,7 +140,8 @@
       "missing_media_inputs": [
         "musicstream:ch3:https://soundcloud.com/bitesizekid/minecraft-background-music"
       ],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "4dlyWX",
@@ -380,7 +202,8 @@
         "texture": 2
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "MsGSRd",
@@ -432,7 +255,8 @@
         "texture": 2
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "fljBWc",
@@ -484,7 +308,8 @@
         "volume": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "4dSBDt",
@@ -538,7 +363,8 @@
         "volume": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "tdjBR1",
@@ -593,7 +419,8 @@
         "texture": 2
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "wsByWV",
@@ -647,7 +474,8 @@
         "keyboard": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "msG3zG",
@@ -704,7 +532,8 @@
         "keyboard": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "mtlBzX",
@@ -758,7 +587,8 @@
         "keyboard": 3
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "llK3Dy",
@@ -817,7 +647,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MdXSzS",
@@ -873,7 +704,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Xs2fWD",
@@ -928,7 +760,8 @@
       "missing_media_inputs": [
         "musicstream:ch3:https://soundcloud.com/space_lion/diablo-ost-matt-uelmen-into-town"
       ],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "XltGDr",
@@ -982,7 +815,8 @@
       "missing_media_inputs": [
         "musicstream:ch3:https://soundcloud.com/somari_musics/nes_contra_jungle-stage"
       ],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "4dKXDG",
@@ -1042,7 +876,8 @@
       "missing_media_inputs": [
         "musicstream:ch3:https://soundcloud.com/kade-kalka/the-oyster-groove"
       ],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "lldGDr",
@@ -1097,7 +932,8 @@
       "missing_media_inputs": [
         "musicstream:ch3:https://soundcloud.com/plasma3/doom-remix-at-dooms-gate-level-1-theme-e1m1"
       ],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "lsKfWd",
@@ -1158,7 +994,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "dtVSzw",
@@ -1206,7 +1043,8 @@
         "volume": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "DtdSz7",
@@ -1259,7 +1097,8 @@
         "texture": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "XsfGzH",
@@ -1316,7 +1155,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "WsSBzh",
@@ -1369,7 +1209,8 @@
         "volume": 2
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "7lcczj",
@@ -1423,7 +1264,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MdKXRy",
@@ -1470,7 +1312,8 @@
         "texture": 2
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "ltffzl",
@@ -1528,7 +1371,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4sXBRn",
@@ -1583,7 +1427,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "cdG3Wd",
@@ -1643,7 +1488,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Ws2cDD",
@@ -1698,7 +1544,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4dcGW2",
@@ -1745,7 +1592,8 @@
         "texture": 2
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "tsKXR3",
@@ -1792,7 +1640,8 @@
         "buffer": 12
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "XdtfzX",
@@ -1841,7 +1690,8 @@
         "buffer": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "lldyWn",
@@ -1904,7 +1754,8 @@
       "rights_flags": [
         "cc_by_nc_sa",
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XdVGWt",
@@ -1965,7 +1816,8 @@
       "rights_flags": [
         "cc_by_nc_sa",
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XlcSDr",
@@ -2014,7 +1866,8 @@
         "texture": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "sdGBzt",
@@ -2063,7 +1916,8 @@
         "volume": 3
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "lcV3Dt",
@@ -2115,7 +1969,8 @@
         "keyboard": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "MddGzf",
@@ -2171,7 +2026,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ttlXRf",
@@ -2231,7 +2087,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MdV3Wz",
@@ -2296,7 +2153,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "wt3XDj",
@@ -2362,7 +2220,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "X3XfRM",
@@ -2408,7 +2267,8 @@
         "cubemap": 2
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "Xllfzl",
@@ -2466,7 +2326,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MllSDX",
@@ -2518,7 +2379,8 @@
       "rights_flags": [
         "cc_by_nc_sa",
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4slGz4",
@@ -2560,7 +2422,8 @@
         "music": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "MdfBRX",
@@ -2611,7 +2474,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "lscczl",
@@ -2662,7 +2526,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "llySRh",
@@ -2719,7 +2584,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MlVfDR",
@@ -2773,7 +2639,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Msl3WH",
@@ -2827,7 +2694,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Wt3XRX",
@@ -2876,7 +2744,8 @@
         "texture": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "XdtSRn",
@@ -2924,7 +2793,8 @@
         "buffer": 4
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "llj3Rz",
@@ -2975,7 +2845,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Xls3D2",
@@ -3024,7 +2895,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "dsGBzW",
@@ -3076,7 +2948,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4d2cWd",
@@ -3132,7 +3005,8 @@
       "rights_flags": [
         "cc_by_nc_sa",
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Xds3Rr",
@@ -3177,7 +3051,8 @@
         "music": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "XdG3Wc",
@@ -3228,7 +3103,8 @@
         "texture": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "ltlXzl",
@@ -3279,7 +3155,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ldlcRf",
@@ -3333,7 +3210,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "cs2GWD",
@@ -3385,7 +3263,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "llsGW7",
@@ -3439,7 +3318,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "lt3XDM",
@@ -3494,7 +3374,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MdlGW7",
@@ -3545,7 +3426,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MldXWX",
@@ -3597,7 +3479,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4slGD4",
@@ -3652,7 +3535,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ssBGRG",
@@ -3706,7 +3590,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "DtjSWh",
@@ -3750,7 +3635,8 @@
         "texture": 2
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "4lcGWr",
@@ -3799,7 +3685,8 @@
         "texture": 3
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "ssjyWc",
@@ -3850,7 +3737,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "WdVXWy",
@@ -3905,7 +3793,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4dSfRc",
@@ -3958,7 +3847,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XddSRX",
@@ -4011,7 +3901,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "WlKXzm",
@@ -4066,7 +3957,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4dsXWn",
@@ -4124,7 +4016,8 @@
       "rights_flags": [
         "cc_by_nc_sa",
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "wdBGWD",
@@ -4179,7 +4072,8 @@
       "rights_flags": [
         "cc_by_nc_sa",
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "wljSz1",
@@ -4226,7 +4120,8 @@
         "volume": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "DlySDD",
@@ -4274,7 +4169,8 @@
         "volume": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "wtS3W3",
@@ -4335,7 +4231,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XtVGD1",
@@ -4375,7 +4272,8 @@
         "video": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "MsXfz4",
@@ -4421,7 +4319,8 @@
         "texture": 3
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
     },
     {
       "id": "lsySzd",
@@ -4471,7 +4370,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Xsl3zX",
@@ -4522,7 +4422,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MdKXzc",
@@ -4575,7 +4476,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MsVXWW",
@@ -4626,7 +4528,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "lty3Rt",
@@ -4675,7 +4578,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4ldGz4",
@@ -4731,7 +4635,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "wdKBz1",
@@ -4788,7 +4693,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4tySDW",
@@ -4845,7 +4751,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4t2cR1",
@@ -4898,7 +4805,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Mss3zM",
@@ -4945,7 +4853,1013 @@
         "volume": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": []
+      "rights_flags": [],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "MdSXzG",
+      "name": "Terminator",
+      "zh_subtitle": "图像压缩和 FM 音乐合成组合 shader",
+      "author": "and",
+      "likes": 164,
+      "sequence": 526,
+      "priority": "P0",
+      "score": 57,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_visual_and_code_sound_limited.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Contains sound pass; needs audio render/listening sample."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MdSXzG",
+      "document_path": "curation/deep-generated/shaders/MdSXzG-Terminator.md",
+      "local_folder": "assets/love-top-1000/000164-MdSXzG-Terminator",
+      "render_sample": "artifacts/render-samples/MdSXzG-Terminator.png",
+      "deep_status": "reviewed_visual_and_code_sound_limited",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "postprocessing",
+        "patterns-geometry",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1,
+        "sound": 1
+      },
+      "input_types": {
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "NdS3zK",
+      "name": "OCEAN ELEMENTAL",
+      "zh_subtitle": "MIT 许可的水元素实体 shader",
+      "author": "alro",
+      "likes": 229,
+      "sequence": 277,
+      "priority": "P0",
+      "score": 55,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_limited.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit."
+      ],
+      "source_url": "https://www.shadertoy.com/view/NdS3zK",
+      "document_path": "curation/deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md",
+      "local_folder": "assets/love-top-1000/000229-NdS3zK-OCEAN_ELEMENTAL",
+      "render_sample": "artifacts/render-samples/NdS3zK-OCEAN_ELEMENTAL.png",
+      "deep_status": "reviewed_code_preview_limited",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5,
+        "cubemap": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "Mdf3zr",
+      "name": "edge glow",
+      "zh_subtitle": "视频后处理边缘发光 shader",
+      "author": "jmk",
+      "likes": 165,
+      "sequence": 513,
+      "priority": "P0",
+      "score": 55,
+      "categories": [
+        "media-runtime-audit",
+        "multi-pass-feedback",
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses video input."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Mdf3zr",
+      "document_path": "curation/deep-generated/shaders/Mdf3zr-edge_glow.md",
+      "local_folder": "assets/love-top-1000/000165-Mdf3zr-edge_glow",
+      "render_sample": "artifacts/render-samples/Mdf3zr-edge_glow.png",
+      "deep_status": "reviewed_code_local_preview_issue",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "water-terrain-nature",
+        "postprocessing",
+        "multi-pass-feedback",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "video": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "Md2GDw",
+      "name": "mpeg artifacts",
+      "zh_subtitle": "视频故障后处理 shader",
+      "author": "kusma",
+      "likes": 165,
+      "sequence": 514,
+      "priority": "P0",
+      "score": 55,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Uses video input."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Md2GDw",
+      "document_path": "curation/deep-generated/shaders/Md2GDw-mpeg_artifacts.md",
+      "local_folder": "assets/love-top-1000/000165-Md2GDw-mpeg_artifacts",
+      "render_sample": "artifacts/render-samples/Md2GDw-mpeg_artifacts.png",
+      "deep_status": "reviewed_code_local_preview_issue",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "postprocessing",
+        "simulation-fluid",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1,
+        "video": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "3dlfWs",
+      "name": "STARRY NIGHT",
+      "zh_subtitle": "月光星空体积云 shader",
+      "author": "alro",
+      "likes": 163,
+      "sequence": 532,
+      "priority": "P0",
+      "score": 55,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit."
+      ],
+      "source_url": "https://www.shadertoy.com/view/3dlfWs",
+      "document_path": "curation/deep-generated/shaders/3dlfWs-STARRY_NIGHT.md",
+      "local_folder": "assets/love-top-1000/000163-3dlfWs-STARRY_NIGHT",
+      "render_sample": "artifacts/render-samples/3dlfWs-STARRY_NIGHT.png",
+      "deep_status": "reviewed_code_local_preview_issue",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "WscyWB",
+      "name": "LIGHTNING",
+      "zh_subtitle": "雷暴体积云 shader",
+      "author": "alro",
+      "likes": 162,
+      "sequence": 538,
+      "priority": "P0",
+      "score": 55,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit."
+      ],
+      "source_url": "https://www.shadertoy.com/view/WscyWB",
+      "document_path": "curation/deep-generated/shaders/WscyWB-LIGHTNING.md",
+      "local_folder": "assets/love-top-1000/000162-WscyWB-LIGHTNING",
+      "render_sample": "artifacts/render-samples/WscyWB-LIGHTNING.png",
+      "deep_status": "reviewed_code_local_preview_issue",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "slSXRW",
+      "name": "Production Sky Rendering",
+      "zh_subtitle": "Hillaire 2020 风格生产天空 LUT shader",
+      "author": "AndrewHelmer",
+      "likes": 147,
+      "sequence": 662,
+      "priority": "P0",
+      "score": 55,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue_production_sky.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit."
+      ],
+      "source_url": "https://www.shadertoy.com/view/slSXRW",
+      "document_path": "curation/deep-generated/shaders/slSXRW-Production_Sky_Rendering.md",
+      "local_folder": "assets/love-top-1000/000147-slSXRW-Production_Sky_Rendering",
+      "render_sample": "artifacts/render-samples/slSXRW-Production_Sky_Rendering.png",
+      "deep_status": "reviewed_code_local_preview_issue_production_sky",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "postprocessing",
+        "multi-pass-feedback",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 3,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "3tXXRn",
+      "name": "Tentacle Object",
+      "zh_subtitle": "基于 spherical Fibonacci 点分布的有机触须...",
+      "author": "fizzer",
+      "likes": 244,
+      "sequence": 236,
+      "priority": "P0",
+      "score": 53,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_failed.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses volume input."
+      ],
+      "source_url": "https://www.shadertoy.com/view/3tXXRn",
+      "document_path": "curation/deep-generated/shaders/3tXXRn-Tentacle_Object.md",
+      "local_folder": "assets/love-top-1000/000244-3tXXRn-Tentacle_Object",
+      "render_sample": "artifacts/render-samples/3tXXRn-Tentacle_Object.png",
+      "deep_status": "reviewed_code_preview_failed",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "texture-media"
+      ],
+      "pass_types": {
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1,
+        "volume": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "lsVXRh",
+      "name": "Lightsaber Duel",
+      "zh_subtitle": "程序动画光剑对决 shader",
+      "author": "Maurogik",
+      "likes": 210,
+      "sequence": 331,
+      "priority": "P0",
+      "score": 53,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_failed.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses volume input."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lsVXRh",
+      "document_path": "curation/deep-generated/shaders/lsVXRh-Lightsaber_Duel.md",
+      "local_folder": "assets/love-top-1000/000210-lsVXRh-Lightsaber_Duel",
+      "render_sample": "artifacts/render-samples/lsVXRh-Lightsaber_Duel.png",
+      "deep_status": "reviewed_code_preview_failed",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "patterns-geometry",
+        "space-energy",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1,
+        "volume": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "WtXcWB",
+      "name": "Whack-A-Mole Pistons",
+      "zh_subtitle": "CC0 的程序化活塞阵列",
+      "author": "blackle",
+      "likes": 198,
+      "sequence": 368,
+      "priority": "P0",
+      "score": 53,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_failed_cc0.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses volume input."
+      ],
+      "source_url": "https://www.shadertoy.com/view/WtXcWB",
+      "document_path": "curation/deep-generated/shaders/WtXcWB-Whack-A-Mole_Pistons.md",
+      "local_folder": "assets/love-top-1000/000198-WtXcWB-Whack-A-Mole_Pistons",
+      "render_sample": "artifacts/render-samples/WtXcWB-Whack-A-Mole_Pistons.png",
+      "deep_status": "reviewed_code_preview_failed_cc0",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "patterns-geometry",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1,
+        "volume": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "4dKGWm",
+      "name": "Elephant",
+      "zh_subtitle": "复杂的 procedural SDF 象群场景",
+      "author": "iq",
+      "likes": 153,
+      "sequence": 595,
+      "priority": "P0",
+      "score": 53,
+      "categories": [
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "rights-risk-review"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue_restricted_source.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Rights/status flags require reuse caution."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4dKGWm",
+      "document_path": "curation/deep-generated/shaders/4dKGWm-Elephant.md",
+      "local_folder": "assets/love-top-1000/000153-4dKGWm-Elephant",
+      "render_sample": "artifacts/render-samples/4dKGWm-Elephant.png",
+      "deep_status": "reviewed_code_local_preview_issue_restricted_source",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 3,
+        "texture": 6
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "restricted_source"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "MsdGD2",
+      "name": "One Sample Blur",
+      "zh_subtitle": "利用硬件双线性过滤做 2x2 box blur 的教学 shader",
+      "author": "iq",
+      "likes": 151,
+      "sequence": 618,
+      "priority": "P0",
+      "score": 53,
+      "categories": [
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "rights-risk-review"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue_cc_by_nc_sa_3.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Rights/status flags require reuse caution."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MsdGD2",
+      "document_path": "curation/deep-generated/shaders/MsdGD2-One_Sample_Blur.md",
+      "local_folder": "assets/love-top-1000/000151-MsdGD2-One_Sample_Blur",
+      "render_sample": "artifacts/render-samples/MsdGD2-One_Sample_Blur.png",
+      "deep_status": "reviewed_code_local_preview_issue_cc_by_nc_sa_3",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "cc_by_nc_sa"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "sls3WM",
+      "name": "Techno Song (sound)",
+      "zh_subtitle": "GPU techno song + 可视化界面",
+      "author": "athibaul",
+      "likes": 185,
+      "sequence": 417,
+      "priority": "P0",
+      "score": 49,
+      "categories": [
+        "media-runtime-audit",
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_visual_and_code_sound_limited.",
+        "Contains sound pass; needs audio render/listening sample."
+      ],
+      "source_url": "https://www.shadertoy.com/view/sls3WM",
+      "document_path": "curation/deep-generated/shaders/sls3WM-Techno_Song_sound_.md",
+      "local_folder": "assets/love-top-1000/000185-sls3WM-Techno_Song_sound_",
+      "render_sample": "artifacts/render-samples/sls3WM-Techno_Song_sound_.png",
+      "deep_status": "reviewed_visual_and_code_sound_limited",
+      "preview_capability": "complete",
+      "topics": [
+        "water-terrain-nature",
+        "audio-sound",
+        "interaction-game-ui"
+      ],
+      "pass_types": {
+        "common": 1,
+        "image": 1,
+        "sound": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "ldcyW4",
+      "name": "tardigrade",
+      "zh_subtitle": "多 pass 的程序化水熊虫模型",
+      "author": "zguerrero",
+      "likes": 172,
+      "sequence": 484,
+      "priority": "P0",
+      "score": 47,
+      "categories": [
+        "multi-pass-feedback",
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
+        "Multi-pass feedback or two-plus buffer passes."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ldcyW4",
+      "document_path": "curation/deep-generated/shaders/ldcyW4-tardigrade.md",
+      "local_folder": "assets/love-top-1000/000172-ldcyW4-tardigrade",
+      "render_sample": "artifacts/render-samples/ldcyW4-tardigrade.png",
+      "deep_status": "reviewed_code_local_preview_issue",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 4,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "DlyyWR",
+      "name": "DULL SKULL - Prometheus",
+      "zh_subtitle": "以人体骨骼和骷髅为主题的 SDF 雕刻 shader",
+      "author": "Katur",
+      "likes": 180,
+      "sequence": 451,
+      "priority": "P0",
+      "score": 43,
+      "categories": [
+        "complex-technique",
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_limited.",
+        "Volumetric/cloud/scattering topic benefits from technique audit."
+      ],
+      "source_url": "https://www.shadertoy.com/view/DlyyWR",
+      "document_path": "curation/deep-generated/shaders/DlyyWR-DULL_SKULL_-_Prometheus.md",
+      "local_folder": "assets/love-top-1000/000180-DlyyWR-DULL_SKULL_-_Prometheus",
+      "render_sample": "artifacts/render-samples/DlyyWR-DULL_SKULL_-_Prometheus.png",
+      "deep_status": "reviewed_code_preview_limited",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "lighting-materials",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "cubemap": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "lsGGDd",
+      "name": "Load Custom Textures",
+      "zh_subtitle": "自定义纹理加载示例和地球渲染 demo",
+      "author": "AntoineC",
+      "likes": 168,
+      "sequence": 504,
+      "priority": "P0",
+      "score": 43,
+      "categories": [
+        "complex-technique",
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
+        "Volumetric/cloud/scattering topic benefits from technique audit."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lsGGDd",
+      "document_path": "curation/deep-generated/shaders/lsGGDd-Load_Custom_Textures.md",
+      "local_folder": "assets/love-top-1000/000168-lsGGDd-Load_Custom_Textures",
+      "render_sample": "artifacts/render-samples/lsGGDd-Load_Custom_Textures.png",
+      "deep_status": "reviewed_code_local_preview_issue",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "tsdXDB",
+      "name": "Extruded Video Image",
+      "zh_subtitle": "把视频亮度转成 3D 挤出像素柱的 raymarch shader",
+      "author": "Shane",
+      "likes": 159,
+      "sequence": 563,
+      "priority": "P0",
+      "score": 43,
+      "categories": [
+        "media-runtime-audit",
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
+        "Uses video input."
+      ],
+      "source_url": "https://www.shadertoy.com/view/tsdXDB",
+      "document_path": "curation/deep-generated/shaders/tsdXDB-Extruded_Video_Image.md",
+      "local_folder": "assets/love-top-1000/000159-tsdXDB-Extruded_Video_Image",
+      "render_sample": "artifacts/render-samples/tsdXDB-Extruded_Video_Image.png",
+      "deep_status": "reviewed_code_local_preview_issue",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "patterns-geometry",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "video": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "lssGDj",
+      "name": "Ascii Art",
+      "zh_subtitle": "经典 bitmap-to-ASCII shader",
+      "author": "movAX13h",
+      "likes": 153,
+      "sequence": 597,
+      "priority": "P0",
+      "score": 43,
+      "categories": [
+        "media-runtime-audit",
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
+        "Uses video input."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lssGDj",
+      "document_path": "curation/deep-generated/shaders/lssGDj-Ascii_Art.md",
+      "local_folder": "assets/love-top-1000/000153-lssGDj-Ascii_Art",
+      "render_sample": "artifacts/render-samples/lssGDj-Ascii_Art.png",
+      "deep_status": "reviewed_code_local_preview_issue",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "video": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "tdjyzz",
+      "name": "Tree in the wind",
+      "zh_subtitle": "全程序的风中树场景",
+      "author": "Maurogik",
+      "likes": 378,
+      "sequence": 101,
+      "priority": "P1",
+      "score": 113,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 101).",
+        "Deep status needs follow-up: reviewed_code_render_limited.",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Uses volume input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/tdjyzz",
+      "document_path": "curation/deep-generated/shaders/tdjyzz-Tree_in_the_wind.md",
+      "local_folder": "assets/love-top-1000/000378-tdjyzz-Tree_in_the_wind",
+      "render_sample": "artifacts/render-samples/tdjyzz-Tree_in_the_wind.png",
+      "deep_status": "reviewed_code_render_limited",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5,
+        "musicstream": 1,
+        "texture": 2,
+        "volume": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch2:https://soundcloud.com/musa-muh-nur/nature-sounds-beautiful"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "3ddGzn",
+      "name": "Then and Before - PC4k by Altair",
+      "zh_subtitle": "PC 4k intro 式的程序化废墟城市 shader",
+      "author": "KK",
+      "likes": 275,
+      "sequence": 184,
+      "priority": "P1",
+      "score": 107,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 184).",
+        "Deep status needs follow-up: reviewed_code_preview_limited.",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/3ddGzn",
+      "document_path": "curation/deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md",
+      "local_folder": "assets/love-top-1000/000275-3ddGzn-Then_and_Before_-_PC4k_by_Altair",
+      "render_sample": "artifacts/render-samples/3ddGzn-Then_and_Before_-_PC4k_by_Altair.png",
+      "deep_status": "reviewed_code_preview_limited",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "audio-sound",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch1:https://soundcloud.com/lesnik-altair/there-and-before"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XdtSDH",
+      "name": "Candy Crush",
+      "zh_subtitle": "把完整消除游戏塞进 Shadertoy 多 pass 的例子",
+      "author": "ciberxtrem",
+      "likes": 166,
+      "sequence": 510,
+      "priority": "P1",
+      "score": 99,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XdtSDH",
+      "document_path": "curation/deep-generated/shaders/XdtSDH-Candy_Crush.md",
+      "local_folder": "assets/love-top-1000/000166-XdtSDH-Candy_Crush",
+      "render_sample": "artifacts/render-samples/XdtSDH-Candy_Crush.png",
+      "deep_status": "reviewed_code_local_preview_issue",
+      "preview_capability": "missing-media",
+      "topics": [
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "path-tracing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 3,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 9,
+        "cubemap": 1,
+        "musicstream": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch3:https://soundcloud.com/vol-11/candy-crush-soda-saga-long-loop-two"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
     },
     {
       "id": "MlscWX",
@@ -4999,7 +5913,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "7tjSDh",
@@ -5053,7 +5968,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4s3cRr",
@@ -5108,7 +6024,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XsfGWj",
@@ -5160,56 +6077,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
-    },
-    {
-      "id": "MdSXzG",
-      "name": "Terminator",
-      "zh_subtitle": "图像压缩和 FM 音乐合成组合 shader",
-      "author": "and",
-      "likes": 164,
-      "sequence": 526,
-      "priority": "P0",
-      "score": 57,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "preview-or-render-issue"
       ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_visual_and_code_sound_limited.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdSXzG",
-      "document_path": "curation/deep-generated/shaders/MdSXzG-Terminator.md",
-      "local_folder": "assets/love-top-1000/000164-MdSXzG-Terminator",
-      "render_sample": "artifacts/render-samples/MdSXzG-Terminator.png",
-      "deep_status": "reviewed_visual_and_code_sound_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "postprocessing",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ]
+      "second_pass_reviewed": false
     },
     {
       "id": "ldScDh",
@@ -5262,7 +6131,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "tdjfDR",
@@ -5310,7 +6180,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "lttBzN",
@@ -5358,282 +6229,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
-    },
-    {
-      "id": "NdS3zK",
-      "name": "OCEAN ELEMENTAL",
-      "zh_subtitle": "MIT 许可的水元素实体 shader",
-      "author": "alro",
-      "likes": 229,
-      "sequence": 277,
-      "priority": "P0",
-      "score": 55,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
       ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/NdS3zK",
-      "document_path": "curation/deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md",
-      "local_folder": "assets/love-top-1000/000229-NdS3zK-OCEAN_ELEMENTAL",
-      "render_sample": "artifacts/render-samples/NdS3zK-OCEAN_ELEMENTAL.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "cubemap": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": []
-    },
-    {
-      "id": "Mdf3zr",
-      "name": "edge glow",
-      "zh_subtitle": "视频后处理边缘发光 shader",
-      "author": "jmk",
-      "likes": 165,
-      "sequence": 513,
-      "priority": "P0",
-      "score": 55,
-      "categories": [
-        "media-runtime-audit",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses video input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Mdf3zr",
-      "document_path": "curation/deep-generated/shaders/Mdf3zr-edge_glow.md",
-      "local_folder": "assets/love-top-1000/000165-Mdf3zr-edge_glow",
-      "render_sample": "artifacts/render-samples/Mdf3zr-edge_glow.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "water-terrain-nature",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "video": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": []
-    },
-    {
-      "id": "Md2GDw",
-      "name": "mpeg artifacts",
-      "zh_subtitle": "视频故障后处理 shader",
-      "author": "kusma",
-      "likes": 165,
-      "sequence": 514,
-      "priority": "P0",
-      "score": 55,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Uses video input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Md2GDw",
-      "document_path": "curation/deep-generated/shaders/Md2GDw-mpeg_artifacts.md",
-      "local_folder": "assets/love-top-1000/000165-Md2GDw-mpeg_artifacts",
-      "render_sample": "artifacts/render-samples/Md2GDw-mpeg_artifacts.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "postprocessing",
-        "simulation-fluid",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1,
-        "video": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": []
-    },
-    {
-      "id": "3dlfWs",
-      "name": "STARRY NIGHT",
-      "zh_subtitle": "月光星空体积云 shader",
-      "author": "alro",
-      "likes": 163,
-      "sequence": 532,
-      "priority": "P0",
-      "score": 55,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3dlfWs",
-      "document_path": "curation/deep-generated/shaders/3dlfWs-STARRY_NIGHT.md",
-      "local_folder": "assets/love-top-1000/000163-3dlfWs-STARRY_NIGHT",
-      "render_sample": "artifacts/render-samples/3dlfWs-STARRY_NIGHT.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": []
-    },
-    {
-      "id": "WscyWB",
-      "name": "LIGHTNING",
-      "zh_subtitle": "雷暴体积云 shader",
-      "author": "alro",
-      "likes": 162,
-      "sequence": 538,
-      "priority": "P0",
-      "score": 55,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WscyWB",
-      "document_path": "curation/deep-generated/shaders/WscyWB-LIGHTNING.md",
-      "local_folder": "assets/love-top-1000/000162-WscyWB-LIGHTNING",
-      "render_sample": "artifacts/render-samples/WscyWB-LIGHTNING.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": []
-    },
-    {
-      "id": "slSXRW",
-      "name": "Production Sky Rendering",
-      "zh_subtitle": "Hillaire 2020 风格生产天空 LUT shader",
-      "author": "AndrewHelmer",
-      "likes": 147,
-      "sequence": 662,
-      "priority": "P0",
-      "score": 55,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue_production_sky.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/slSXRW",
-      "document_path": "curation/deep-generated/shaders/slSXRW-Production_Sky_Rendering.md",
-      "local_folder": "assets/love-top-1000/000147-slSXRW-Production_Sky_Rendering",
-      "render_sample": "artifacts/render-samples/slSXRW-Production_Sky_Rendering.png",
-      "deep_status": "reviewed_code_local_preview_issue_production_sky",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5
-      },
-      "missing_media_inputs": [],
-      "rights_flags": []
+      "second_pass_reviewed": false
     },
     {
       "id": "4sSfzK",
@@ -5686,7 +6283,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Md3yRB",
@@ -5738,7 +6336,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Ms3XWN",
@@ -5790,7 +6389,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "wXdfzj",
@@ -5842,7 +6442,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "wdGXzK",
@@ -5894,7 +6495,8 @@
       "rights_flags": [
         "cc_by_nc_sa",
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4s33zf",
@@ -5948,7 +6550,8 @@
       "rights_flags": [
         "cc_by_nc_sa",
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "csdfD2",
@@ -6001,7 +6604,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "wlsyzH",
@@ -6054,7 +6658,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MsdGz2",
@@ -6109,237 +6714,8 @@
       "rights_flags": [
         "cc_by_nc_sa",
         "reviewed_visual_and_code"
-      ]
-    },
-    {
-      "id": "3tXXRn",
-      "name": "Tentacle Object",
-      "zh_subtitle": "基于 spherical Fibonacci 点分布的有机触须...",
-      "author": "fizzer",
-      "likes": 244,
-      "sequence": 236,
-      "priority": "P0",
-      "score": 53,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "preview-or-render-issue"
       ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_failed.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses volume input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3tXXRn",
-      "document_path": "curation/deep-generated/shaders/3tXXRn-Tentacle_Object.md",
-      "local_folder": "assets/love-top-1000/000244-3tXXRn-Tentacle_Object",
-      "render_sample": "artifacts/render-samples/3tXXRn-Tentacle_Object.png",
-      "deep_status": "reviewed_code_preview_failed",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "texture-media"
-      ],
-      "pass_types": {
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1,
-        "volume": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": []
-    },
-    {
-      "id": "lsVXRh",
-      "name": "Lightsaber Duel",
-      "zh_subtitle": "程序动画光剑对决 shader",
-      "author": "Maurogik",
-      "likes": 210,
-      "sequence": 331,
-      "priority": "P0",
-      "score": 53,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_failed.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses volume input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lsVXRh",
-      "document_path": "curation/deep-generated/shaders/lsVXRh-Lightsaber_Duel.md",
-      "local_folder": "assets/love-top-1000/000210-lsVXRh-Lightsaber_Duel",
-      "render_sample": "artifacts/render-samples/lsVXRh-Lightsaber_Duel.png",
-      "deep_status": "reviewed_code_preview_failed",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "patterns-geometry",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1,
-        "volume": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": []
-    },
-    {
-      "id": "WtXcWB",
-      "name": "Whack-A-Mole Pistons",
-      "zh_subtitle": "CC0 的程序化活塞阵列",
-      "author": "blackle",
-      "likes": 198,
-      "sequence": 368,
-      "priority": "P0",
-      "score": 53,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_failed_cc0.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses volume input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WtXcWB",
-      "document_path": "curation/deep-generated/shaders/WtXcWB-Whack-A-Mole_Pistons.md",
-      "local_folder": "assets/love-top-1000/000198-WtXcWB-Whack-A-Mole_Pistons",
-      "render_sample": "artifacts/render-samples/WtXcWB-Whack-A-Mole_Pistons.png",
-      "deep_status": "reviewed_code_preview_failed_cc0",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1,
-        "volume": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": []
-    },
-    {
-      "id": "4dKGWm",
-      "name": "Elephant",
-      "zh_subtitle": "复杂的 procedural SDF 象群场景",
-      "author": "iq",
-      "likes": 153,
-      "sequence": 595,
-      "priority": "P0",
-      "score": 53,
-      "categories": [
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue_restricted_source.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dKGWm",
-      "document_path": "curation/deep-generated/shaders/4dKGWm-Elephant.md",
-      "local_folder": "assets/love-top-1000/000153-4dKGWm-Elephant",
-      "render_sample": "artifacts/render-samples/4dKGWm-Elephant.png",
-      "deep_status": "reviewed_code_local_preview_issue_restricted_source",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 3,
-        "texture": 6
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "restricted_source"
-      ]
-    },
-    {
-      "id": "MsdGD2",
-      "name": "One Sample Blur",
-      "zh_subtitle": "利用硬件双线性过滤做 2x2 box blur 的教学 shader",
-      "author": "iq",
-      "likes": 151,
-      "sequence": 618,
-      "priority": "P0",
-      "score": 53,
-      "categories": [
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue_cc_by_nc_sa_3.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MsdGD2",
-      "document_path": "curation/deep-generated/shaders/MsdGD2-One_Sample_Blur.md",
-      "local_folder": "assets/love-top-1000/000151-MsdGD2-One_Sample_Blur",
-      "render_sample": "artifacts/render-samples/MsdGD2-One_Sample_Blur.png",
-      "deep_status": "reviewed_code_local_preview_issue_cc_by_nc_sa_3",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "cc_by_nc_sa"
-      ]
+      "second_pass_reviewed": false
     },
     {
       "id": "XsyGWV",
@@ -6389,7 +6765,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "lllBDM",
@@ -6436,7 +6813,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XsX3RB",
@@ -6489,7 +6867,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4tGfDW",
@@ -6537,7 +6916,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "WlVyRV",
@@ -6586,7 +6966,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MdGfzh",
@@ -6636,7 +7017,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "WdB3Dw",
@@ -6680,7 +7062,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4sGSDw",
@@ -6730,7 +7113,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MdG3Dd",
@@ -6779,7 +7163,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Wtc3W2",
@@ -6833,7 +7218,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "WdyGzy",
@@ -6884,7 +7270,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "lX2GzD",
@@ -6939,7 +7326,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XslGRr",
@@ -6987,7 +7375,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MslGWN",
@@ -7033,7 +7422,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4dXGR4",
@@ -7081,7 +7471,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "3lKyDR",
@@ -7133,7 +7524,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Dtl3WS",
@@ -7189,46 +7581,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
-    },
-    {
-      "id": "sls3WM",
-      "name": "Techno Song (sound)",
-      "zh_subtitle": "GPU techno song + 可视化界面",
-      "author": "athibaul",
-      "likes": 185,
-      "sequence": 417,
-      "priority": "P0",
-      "score": 49,
-      "categories": [
-        "media-runtime-audit",
-        "preview-or-render-issue"
       ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_visual_and_code_sound_limited.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/sls3WM",
-      "document_path": "curation/deep-generated/shaders/sls3WM-Techno_Song_sound_.md",
-      "local_folder": "assets/love-top-1000/000185-sls3WM-Techno_Song_sound_",
-      "render_sample": "artifacts/render-samples/sls3WM-Techno_Song_sound_.png",
-      "deep_status": "reviewed_visual_and_code_sound_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "water-terrain-nature",
-        "audio-sound",
-        "interaction-game-ui"
-      ],
-      "pass_types": {
-        "common": 1,
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ]
+      "second_pass_reviewed": false
     },
     {
       "id": "XdsGDB",
@@ -7275,7 +7629,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "mtScRc",
@@ -7322,7 +7677,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ttycWW",
@@ -7369,7 +7725,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XtdGR7",
@@ -7420,7 +7777,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "lsBfDz",
@@ -7471,7 +7829,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "wsl3WB",
@@ -7521,7 +7880,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "llcSz8",
@@ -7570,7 +7930,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4ddcRn",
@@ -7620,7 +7981,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Ms2fWW",
@@ -7670,7 +8032,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ltdyDl",
@@ -7720,52 +8083,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
-    },
-    {
-      "id": "ldcyW4",
-      "name": "tardigrade",
-      "zh_subtitle": "多 pass 的程序化水熊虫模型",
-      "author": "zguerrero",
-      "likes": 172,
-      "sequence": 484,
-      "priority": "P0",
-      "score": 47,
-      "categories": [
-        "multi-pass-feedback",
-        "preview-or-render-issue"
       ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ldcyW4",
-      "document_path": "curation/deep-generated/shaders/ldcyW4-tardigrade.md",
-      "local_folder": "assets/love-top-1000/000172-ldcyW4-tardigrade",
-      "render_sample": "artifacts/render-samples/ldcyW4-tardigrade.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": []
+      "second_pass_reviewed": false
     },
     {
       "id": "ldXXDj",
@@ -7811,7 +8130,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Msl3Rr",
@@ -7857,7 +8177,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Xst3Dj",
@@ -7906,7 +8227,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XdcGWS",
@@ -7959,7 +8281,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4ldGDB",
@@ -8008,7 +8331,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "sf23W1",
@@ -8061,7 +8385,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ldcSDB",
@@ -8112,7 +8437,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Wt2BR1",
@@ -8164,7 +8490,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "3ty3Dy",
@@ -8214,7 +8541,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "3tfcRS",
@@ -8264,7 +8592,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XtdSDn",
@@ -8313,7 +8642,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Mstczn",
@@ -8363,7 +8693,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XsBXWt",
@@ -8410,7 +8741,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "WtfyDj",
@@ -8452,7 +8784,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XtsSWs",
@@ -8497,7 +8830,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4sK3RD",
@@ -8543,7 +8877,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MdSGDm",
@@ -8585,7 +8920,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "msVXWD",
@@ -8631,7 +8967,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ldd3DB",
@@ -8677,164 +9014,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
-    },
-    {
-      "id": "DlyyWR",
-      "name": "DULL SKULL - Prometheus",
-      "zh_subtitle": "以人体骨骼和骷髅为主题的 SDF 雕刻 shader",
-      "author": "Katur",
-      "likes": 180,
-      "sequence": 451,
-      "priority": "P0",
-      "score": 43,
-      "categories": [
-        "complex-technique",
-        "preview-or-render-issue"
       ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/DlyyWR",
-      "document_path": "curation/deep-generated/shaders/DlyyWR-DULL_SKULL_-_Prometheus.md",
-      "local_folder": "assets/love-top-1000/000180-DlyyWR-DULL_SKULL_-_Prometheus",
-      "render_sample": "artifacts/render-samples/DlyyWR-DULL_SKULL_-_Prometheus.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "cubemap": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": []
-    },
-    {
-      "id": "lsGGDd",
-      "name": "Load Custom Textures",
-      "zh_subtitle": "自定义纹理加载示例和地球渲染 demo",
-      "author": "AntoineC",
-      "likes": 168,
-      "sequence": 504,
-      "priority": "P0",
-      "score": 43,
-      "categories": [
-        "complex-technique",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lsGGDd",
-      "document_path": "curation/deep-generated/shaders/lsGGDd-Load_Custom_Textures.md",
-      "local_folder": "assets/love-top-1000/000168-lsGGDd-Load_Custom_Textures",
-      "render_sample": "artifacts/render-samples/lsGGDd-Load_Custom_Textures.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": []
-    },
-    {
-      "id": "tsdXDB",
-      "name": "Extruded Video Image",
-      "zh_subtitle": "把视频亮度转成 3D 挤出像素柱的 raymarch shader",
-      "author": "Shane",
-      "likes": 159,
-      "sequence": 563,
-      "priority": "P0",
-      "score": 43,
-      "categories": [
-        "media-runtime-audit",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Uses video input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tsdXDB",
-      "document_path": "curation/deep-generated/shaders/tsdXDB-Extruded_Video_Image.md",
-      "local_folder": "assets/love-top-1000/000159-tsdXDB-Extruded_Video_Image",
-      "render_sample": "artifacts/render-samples/tsdXDB-Extruded_Video_Image.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "video": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": []
-    },
-    {
-      "id": "lssGDj",
-      "name": "Ascii Art",
-      "zh_subtitle": "经典 bitmap-to-ASCII shader",
-      "author": "movAX13h",
-      "likes": 153,
-      "sequence": 597,
-      "priority": "P0",
-      "score": 43,
-      "categories": [
-        "media-runtime-audit",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Uses video input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lssGDj",
-      "document_path": "curation/deep-generated/shaders/lssGDj-Ascii_Art.md",
-      "local_folder": "assets/love-top-1000/000153-lssGDj-Ascii_Art",
-      "render_sample": "artifacts/render-samples/lssGDj-Ascii_Art.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "video": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": []
+      "second_pass_reviewed": false
     },
     {
       "id": "XtlSD7",
@@ -8879,7 +9060,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4tjGRh",
@@ -8923,7 +9105,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4ts3z2",
@@ -8968,7 +9151,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "WfcGWj",
@@ -9010,7 +9194,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "tt2XzG",
@@ -9058,7 +9243,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "WljSWz",
@@ -9112,7 +9298,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MdtGRl",
@@ -9160,7 +9347,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MdyGRW",
@@ -9215,7 +9403,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4djGWR",
@@ -9261,7 +9450,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "wl3czN",
@@ -9315,7 +9505,8 @@
       "rights_flags": [
         "cc_by_nc_sa",
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Ms2SD1",
@@ -9359,7 +9550,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4ttSWf",
@@ -9407,7 +9599,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MdX3zr",
@@ -9450,7 +9643,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MdX3Rr",
@@ -9499,7 +9693,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XsjXRm",
@@ -9542,7 +9737,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XtGGRt",
@@ -9584,7 +9780,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4tdSWr",
@@ -9627,7 +9824,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MdXyzX",
@@ -9673,7 +9871,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "lsl3RH",
@@ -9714,7 +9913,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XtS3DD",
@@ -9761,7 +9961,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Ndc3zl",
@@ -9809,7 +10010,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MdfGRX",
@@ -9854,7 +10056,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "lstSRS",
@@ -9900,7 +10103,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ldlXRS",
@@ -9945,7 +10149,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MlKSWm",
@@ -9988,7 +10193,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Wt33Wf",
@@ -10033,7 +10239,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "l3cfW4",
@@ -10076,7 +10283,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Xl2XRW",
@@ -10123,7 +10331,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XsXSWS",
@@ -10165,7 +10374,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XlB3zV",
@@ -10209,7 +10419,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4s23zz",
@@ -10252,7 +10463,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "fsXXzX",
@@ -10301,7 +10513,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4lf3Rj",
@@ -10347,7 +10560,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4sXGRM",
@@ -10392,7 +10606,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "lsXGzH",
@@ -10438,7 +10653,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Xt3SR4",
@@ -10487,7 +10703,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4tByz3",
@@ -10535,7 +10752,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XlsGRs",
@@ -10580,7 +10798,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XlSSzK",
@@ -10626,7 +10845,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MsB3WR",
@@ -10672,7 +10892,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "cljGR3",
@@ -10719,7 +10940,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "wlVSDK",
@@ -10769,7 +10991,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "7dGfWW",
@@ -10818,7 +11041,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ld3SRr",
@@ -10867,7 +11091,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4sfGDB",
@@ -10911,7 +11136,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ddcGW8",
@@ -10961,7 +11187,8 @@
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XtyGWD",
@@ -11010,7 +11237,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "DstcWn",
@@ -11058,7 +11286,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "3dlSzs",
@@ -11106,7 +11335,8 @@
       "rights_flags": [
         "cc_by_nc_sa",
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "WtSBzh",
@@ -11152,7 +11382,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MsKfRw",
@@ -11203,7 +11434,8 @@
       "rights_flags": [
         "cc_by_nc_sa",
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Mst3Wr",
@@ -11254,7 +11486,8 @@
       "rights_flags": [
         "cc_by_nc_sa",
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4s23WK",
@@ -11303,7 +11536,8 @@
       "rights_flags": [
         "cc_by_nc_sa",
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XfyXRV",
@@ -11343,7 +11577,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ctGyWK",
@@ -11384,7 +11619,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "tlcSzs",
@@ -11430,7 +11666,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ltj3zW",
@@ -11473,7 +11710,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4djSRW",
@@ -11512,7 +11750,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4sjSW1",
@@ -11558,7 +11797,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ldfSW2",
@@ -11598,7 +11838,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MsdGzl",
@@ -11644,7 +11885,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ldd3DX",
@@ -11693,7 +11935,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Xs2cR1",
@@ -11742,7 +11985,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ltj3zR",
@@ -11788,7 +12032,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "3tsyzl",
@@ -11837,7 +12082,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "mtyGWy",
@@ -11879,7 +12125,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "NslGRN",
@@ -11923,7 +12170,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Md23DV",
@@ -11968,7 +12216,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ll2GD3",
@@ -12009,7 +12258,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "lfscD7",
@@ -12055,7 +12305,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MdlXz8",
@@ -12097,7 +12348,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "NddSWs",
@@ -12145,7 +12397,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "3csSWB",
@@ -12184,7 +12437,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4sl3Dr",
@@ -12227,7 +12481,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4dl3zn",
@@ -12264,7 +12519,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4ttGDH",
@@ -12307,7 +12563,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ldfczS",
@@ -12349,7 +12606,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MscSzf",
@@ -12395,7 +12653,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4tXSzM",
@@ -12434,7 +12693,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ldfyzl",
@@ -12478,7 +12738,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MsSGD1",
@@ -12522,7 +12783,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "fslcDS",
@@ -12565,7 +12827,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "lscBW4",
@@ -12612,7 +12875,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4sS3zG",
@@ -12657,7 +12921,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XtcyW4",
@@ -12704,7 +12969,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MdSczK",
@@ -12748,7 +13014,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MdGBWG",
@@ -12796,7 +13063,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ltccRl",
@@ -12843,7 +13111,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "wdGSzw",
@@ -12889,7 +13158,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "DldXDX",
@@ -12935,7 +13205,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XXjSRc",
@@ -12986,7 +13257,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "tflBDM",
@@ -13029,7 +13301,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "3dVXDc",
@@ -13078,7 +13351,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4lGGRG",
@@ -13128,7 +13402,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "cl23Wt",
@@ -13175,7 +13450,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MsVfWy",
@@ -13225,7 +13501,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ttB3Rt",
@@ -13273,7 +13550,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XlBGz3",
@@ -13319,7 +13597,8 @@
       "rights_flags": [
         "cc_by_nc_sa",
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XlX3Rj",
@@ -13362,7 +13641,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XsfXW8",
@@ -13405,7 +13685,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ltjGDd",
@@ -13444,7 +13725,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ld3GWS",
@@ -13492,7 +13774,8 @@
       "rights_flags": [
         "cc_by_nc_sa",
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XdyyDV",
@@ -13538,7 +13821,8 @@
       "rights_flags": [
         "cc_by_nc_sa",
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "3l23Rh",
@@ -13583,7 +13867,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XlfGRj",
@@ -13622,7 +13907,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "3lsSzf",
@@ -13661,7 +13947,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MtX3Ws",
@@ -13702,7 +13989,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "tsXBzS",
@@ -13744,7 +14032,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XXyGzh",
@@ -13784,7 +14073,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "fstyD4",
@@ -13825,7 +14115,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XlBSRz",
@@ -13867,7 +14158,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "tlVGDt",
@@ -13908,7 +14200,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MsjSW3",
@@ -13946,7 +14239,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ttKGDt",
@@ -13984,7 +14278,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "3sySRK",
@@ -14026,7 +14321,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XsfGWN",
@@ -14068,7 +14364,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "tdG3Rd",
@@ -14111,7 +14408,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "lslXDr",
@@ -14147,7 +14445,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ttscWn",
@@ -14188,7 +14487,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MsVfz1",
@@ -14232,7 +14532,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XllGW4",
@@ -14275,7 +14576,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MdBGzG",
@@ -14319,7 +14621,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MfjyWK",
@@ -14358,7 +14661,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ldyXRw",
@@ -14400,7 +14704,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Xs33Df",
@@ -14443,7 +14748,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ldj3Dm",
@@ -14487,7 +14793,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "NlsXDH",
@@ -14528,7 +14835,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "llXfRr",
@@ -14570,7 +14878,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "WtSfWK",
@@ -14614,7 +14923,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "wsGczG",
@@ -14653,7 +14963,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "tl23Rm",
@@ -14697,7 +15008,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ss3SD8",
@@ -14741,7 +15053,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ts2cWD",
@@ -14787,7 +15100,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "flGyDd",
@@ -14831,7 +15145,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "fldSRB",
@@ -14880,7 +15195,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4lfcDr",
@@ -14921,7 +15237,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MsXGRf",
@@ -14965,7 +15282,8 @@
       "rights_flags": [
         "restricted_source",
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ldB3Rz",
@@ -15012,7 +15330,8 @@
       "rights_flags": [
         "cc_by_nc_sa",
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4dSGW1",
@@ -15056,7 +15375,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ldtcWS",
@@ -15101,7 +15421,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XdcGW2",
@@ -15144,7 +15465,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XsXXDB",
@@ -15182,7 +15504,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MdXBD8",
@@ -15226,7 +15549,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ts33DS",
@@ -15267,7 +15591,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4dG3R1",
@@ -15308,7 +15633,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ltB3DG",
@@ -15351,7 +15677,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "7ljcRW",
@@ -15398,7 +15725,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XsG3z1",
@@ -15441,7 +15769,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "NdscDf",
@@ -15486,7 +15815,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "fsjyR3",
@@ -15530,7 +15860,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Xs2cRD",
@@ -15573,7 +15904,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "tXtyW8",
@@ -15611,7 +15943,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "lsBfRc",
@@ -15655,7 +15988,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "W3VXWc",
@@ -15697,7 +16031,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "tlXyzr",
@@ -15744,7 +16079,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "fdlSDl",
@@ -15785,7 +16121,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Xds3zN",
@@ -15821,7 +16158,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XsXXDn",
@@ -15858,7 +16196,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ld3Gz2",
@@ -15898,7 +16237,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4dfGzs",
@@ -15939,7 +16279,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Mld3Rn",
@@ -15978,7 +16319,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "llVXRd",
@@ -16017,7 +16359,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ldSSzV",
@@ -16055,7 +16398,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ldl3W8",
@@ -16093,7 +16437,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4dfXDn",
@@ -16132,7 +16477,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MlXSWX",
@@ -16171,7 +16517,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Xdl3D2",
@@ -16213,7 +16560,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Xtf3Rn",
@@ -16254,7 +16602,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "wtfBDf",
@@ -16295,7 +16644,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XtyXzW",
@@ -16332,7 +16682,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "WtfGDX",
@@ -16370,7 +16721,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4s2SRt",
@@ -16405,7 +16757,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "wtVyWK",
@@ -16442,7 +16795,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Xd23Dh",
@@ -16479,7 +16833,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ltj3Wc",
@@ -16518,7 +16873,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4td3zj",
@@ -16558,7 +16914,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "DtXfDr",
@@ -16596,7 +16953,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4sVczV",
@@ -16635,7 +16993,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "wlSGWy",
@@ -16670,7 +17029,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4s3SRN",
@@ -16711,7 +17071,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XdlSDs",
@@ -16749,7 +17110,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "3tBGRm",
@@ -16787,7 +17149,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XcXXzS",
@@ -16827,7 +17190,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Xd2GR3",
@@ -16867,7 +17231,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "MdXSWn",
@@ -16903,7 +17268,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "4dsXzM",
@@ -16939,7 +17305,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "XlfBR7",
@@ -16977,7 +17344,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "7lKSWW",
@@ -17015,7 +17383,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "Mdf3z7",
@@ -17054,7 +17423,8 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
-      ]
+      ],
+      "second_pass_reviewed": false
     }
   ]
 }

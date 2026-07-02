@@ -24,10 +24,11 @@ interface ReviewQueueItem {
   input_types?: Record<string, number>;
   missing_media_inputs?: string[];
   rights_flags: string[];
+  second_pass_reviewed?: boolean;
 }
 
 interface ReviewQueueReport {
-  schema_version: 1;
+  schema_version: 2;
   source: {
     knowledge_index: string;
   };
@@ -50,6 +51,7 @@ const outMarkdown = 'docs/review-queue.md';
 
 const issueStatusPattern = /(issue|failed|limited|inconclusive)/i;
 const rightsRiskPattern = /(restricted|cc_by_nc_sa|restricted_source)/i;
+const secondPassReviewPattern = /^##\s+二次复查记录\s*$/m;
 
 async function readJson<T>(path: string): Promise<T> {
   return JSON.parse(await readFile(resolve(repoRoot, path), 'utf8')) as T;
@@ -88,9 +90,18 @@ function addReason(
   state.reasons.push(reason);
 }
 
-function classify(record: KnowledgeRecord): ReviewQueueItem | undefined {
+async function readDocumentText(path: string): Promise<string> {
+  try {
+    return await readFile(resolve(repoRoot, path), 'utf8');
+  } catch {
+    return '';
+  }
+}
+
+function classify(record: KnowledgeRecord, documentText: string): ReviewQueueItem | undefined {
   const state = { score: 0, categories: new Set<string>(), reasons: [] as string[] };
   const status = record.deep_status ?? '';
+  const secondPassReviewed = secondPassReviewPattern.test(documentText);
 
   if (record.sequence <= 200) {
     addReason(state, 'top-200-audit', 20, `Top 200 liked corpus audit candidate (sequence ${record.sequence}).`);
@@ -141,14 +152,22 @@ function classify(record: KnowledgeRecord): ReviewQueueItem | undefined {
     addReason(state, 'rights-risk-review', 6, 'Rights/status flags require reuse caution.');
   }
 
+  if (secondPassReviewed) {
+    state.score = Math.max(0, state.score - 24);
+    state.categories.add('second-pass-reviewed');
+    state.reasons.push('Second-pass review notes already exist in deep document.');
+  }
+
   if (state.categories.size === 0) return undefined;
   if (state.score < 24 && !state.categories.has('top-200-audit')) return undefined;
 
-  const priority: ReviewQueueItem['priority'] = state.score >= 60 || state.categories.has('preview-or-render-issue')
+  const hasUnreviewedBlockingIssue = state.categories.has('preview-or-render-issue') && !secondPassReviewed;
+  let priority: ReviewQueueItem['priority'] = state.score >= 60 || hasUnreviewedBlockingIssue
     ? 'P0'
     : state.score >= 38
       ? 'P1'
       : 'P2';
+  if (secondPassReviewed && priority === 'P0') priority = 'P1';
 
   return {
     id: record.id,
@@ -172,6 +191,7 @@ function classify(record: KnowledgeRecord): ReviewQueueItem | undefined {
     input_types: record.input_types,
     missing_media_inputs: record.missing_media_inputs,
     rights_flags: record.rights_flags,
+    second_pass_reviewed: secondPassReviewed,
   };
 }
 
@@ -223,18 +243,17 @@ function renderMarkdown(report: ReviewQueueReport): string {
 
 async function main(): Promise<void> {
   const records = await readJson<KnowledgeRecord[]>(knowledgeIndexPath);
-  const queue = records
-    .map(classify)
+  const queue = (await Promise.all(records.map(async (record) => classify(record, await readDocumentText(record.document_path)))))
     .filter((item): item is ReviewQueueItem => Boolean(item))
     .sort((a, b) =>
-      b.score - a.score ||
       priorityRank(a.priority) - priorityRank(b.priority) ||
+      b.score - a.score ||
       a.sequence - b.sequence ||
       a.id.localeCompare(b.id),
     );
 
   const report: ReviewQueueReport = {
-    schema_version: 1,
+    schema_version: 2,
     source: {
       knowledge_index: knowledgeIndexPath,
     },

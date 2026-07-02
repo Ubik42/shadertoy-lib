@@ -38,3 +38,11 @@ deep_status: reviewed_code_render_limited
 - 植物形态是程序近似，缺少真实树种拓扑或物理枝叶模拟。
 - 代码体量大，后续值得单独拆“程序树 SDF”和“落叶/昼夜系统”文档。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：Top 200 复查候选；`deep_status=reviewed_code_render_limited`；Image pass 依赖 `musicstream`，Buffer B 依赖 `volume`，本地样本还不能完整代表原作。
+- Pass / 状态结构：Common 负责程序树、叶片、地形、天空和光照基础函数；Buffer A 从太阳方向生成 shadow map；Buffer B 做主 raymarch、云雾、TAA 与昼夜循环；Image 做最终 tonemap、暗角和抖动。
+- 资源判断：没有外部模型资源，视觉主体来自 `fTreeSDF`、`fCanopy`、`fFallenLeaves` 等程序几何；外部依赖主要是噪声纹理、volume 噪声和自然声 `musicstream`。
+- 当前预览问题：本地截图已有树形轮廓，但红黄过饱和和 `textureLod` / LOD 兼容问题仍会污染色彩判断。
+- 后续排查动作：优先修正 renderer 的 `textureLod` 与 volume 采样路径，再按日间、黄昏、夜间各取样一帧，单独拆出程序树 SDF、阴影图和风/落叶系统。

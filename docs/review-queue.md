@@ -6,16 +6,16 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 - Shader records: 663
 - Queued records: 361
-- P0: 110
-- P1: 115
+- P0: 107
+- P1: 118
 - P2: 136
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
-| P0 | 110 |
-| P1 | 115 |
+| P0 | 107 |
+| P1 | 118 |
 | P2 | 136 |
 
 ## Category Counts
@@ -31,14 +31,12 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | interaction-audit | 58 |
 | missing-media | 57 |
 | rights-risk-review | 26 |
+| second-pass-reviewed | 3 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Categories | Reasons |
 |---|---:|---|---|---|---|
-| P0 | 137 | [Tree in the wind<br>全程序的风中树场景](../curation/deep-generated/shaders/tdjyzz-Tree_in_the_wind.md) | tdjyzz | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 101).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Preview capability is missing-media. |
-| P0 | 131 | [Then and Before - PC4k by Altair<br>PC 4k intro 式的程序化废墟城市 shader](../curation/deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md) | 3ddGzn | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 184).<br>Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is missing-media. |
-| P0 | 123 | [Candy Crush<br>把完整消除游戏塞进 Shadertoy 多 pass 的例子](../curation/deep-generated/shaders/XdtSDH-Candy_Crush.md) | XdtSDH | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Preview capability is missing-media.<br>1 missing media input(s). |
 | P0 | 115 | [oilArt<br>把图像藏进音频再在 shader 中解码的实验](../curation/deep-generated/shaders/lsKGDW-oilArt.md) | lsKGDW | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 123).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Preview capability is missing-media. |
 | P0 | 111 | [[SH16C] Voxel Game<br>完全在 Shadertoy 多 pass 中运行的体素游戏原型](../curation/deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md) | MtcGDH | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 168).<br>Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is missing-media. |
 | P0 | 109 | [Meta CRT<br>把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader...](../curation/deep-generated/shaders/4dlyWX-Meta_CRT.md) | 4dlyWX | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 95).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Preview capability is visual-only. |
@@ -116,5 +114,8 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P0 | 65 | [Subsurface lattice<br>体积纹理驱动的 SDF lattice 材质实验](../curation/deep-generated/shaders/wljSz1-Subsurface_lattice.md) | wljSz1 | complex-technique, media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Simulation / fluid topic needs second-pass explanation.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P0 | 65 | [Nebula Explained<br>极短的反馈式体积星云 shader](../curation/deep-generated/shaders/DlySDD-Nebula_Explained.md) | DlySDD | complex-technique, media-runtime-audit, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P0 | 64 | [Sunset Drive Unlimited<br>Shadertoy 内的可玩 synthwave endles...](../curation/deep-generated/shaders/wtS3W3-Sunset_Drive_Unlimited.md) | wtS3W3 | complex-technique, interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
+| P0 | 63 | [notebook drawings<br>视频到手绘笔记本风格的后处理 shader](../curation/deep-generated/shaders/XtVGD1-notebook_drawings.md) | XtVGD1 | media-runtime-audit, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 45).<br>Deep status needs follow-up: reviewed_code_render_input_limited.<br>Uses video input. |
+| P0 | 63 | [Path Tracer MIS (progressive)<br>本地截图是黑屏，只显示画布边框和 preview overlay](../curation/deep-generated/shaders/MsXfz4-Path_Tracer_MIS_progressive_.md) | MsXfz4 | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
+| P0 | 62 | [Volumetric explosion<br>球形体积爆炸 shader](../curation/deep-generated/shaders/lsySzd-Volumetric_explosion.md) | lsySzd | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 46).<br>Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation. |
 | ... | ... | ... | ... | ... | 281 more in JSON report |
 

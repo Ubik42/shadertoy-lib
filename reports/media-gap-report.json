@@ -171,6 +171,7 @@
       "topics": [
         "raymarching-sdf",
         "volumetric-clouds",
+        "water-terrain-nature",
         "path-tracing",
         "postprocessing",
         "multi-pass-feedback",
@@ -1764,6 +1765,7 @@
       "topics": [
         "volumetric-clouds",
         "water-terrain-nature",
+        "lighting-materials",
         "path-tracing",
         "multi-pass-feedback",
         "simulation-fluid",

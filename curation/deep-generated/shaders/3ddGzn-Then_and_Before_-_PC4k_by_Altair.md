@@ -37,3 +37,11 @@ deep_status: reviewed_code_preview_limited
 - 作品与音乐/时间线强绑定，静态截图无法完整说明体验。
 - 代码为了体积极小而写得很密，后续若要复用需要先拆解命名。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：Top 200 复查候选；`deep_status=reviewed_code_preview_limited`；Buffer A 依赖 SoundCloud `musicstream`，单帧截图无法覆盖 PC 4k intro 的时间线。
+- Pass / 状态结构：Common 是压缩几何和工具函数库；Buffer A 读取音乐/时间并按 `SCENES` 位标志切换森林、城市、破坏、水面和黑色核心等片段；Image 基本是把 Buffer A 输出拷贝到屏幕。
+- 资源判断：没有外部模型资源，废墟城市、晶格、藤蔓和悬浮体都由 `map`、`lattice`、`vines`、`vcore` 等程序函数组合；缺口主要是音乐流和关键时间点采样。
+- 当前预览问题：本地静态帧停在低亮度片段，适合确认管线可跑，但不适合判断最终构图、节奏和亮度。
+- 后续排查动作：补合成音频或固定 FFT fallback，按 `SCENES` 时间段批量抽帧；把 bitmask 场景参数表、城市/森林/破坏三类 SDF 结构拆成独立学习笔记。

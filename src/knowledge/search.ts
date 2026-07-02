@@ -32,6 +32,7 @@ export interface KnowledgeRecord {
   rewritten_summary: string;
   reusable_tips: string[];
   limitations: string[];
+  second_pass_review?: string;
   ai_context: string;
 }
 
@@ -113,6 +114,7 @@ export interface CompactShaderContext {
   code_understanding: string;
   reusable_tips: string[];
   limitations: string[];
+  second_pass_review?: string;
   paths: {
     document_path: string;
     local_folder: string;
@@ -352,6 +354,7 @@ function recordSearchText(record: KnowledgeRecord): string {
     record.code_understanding,
     record.reusable_tips.join(' '),
     record.limitations.join(' '),
+    record.second_pass_review ?? '',
   ].join('\n'));
 }
 
@@ -590,6 +593,7 @@ export function toCompactContext(record: KnowledgeRecord): CompactShaderContext 
     code_understanding: record.code_understanding,
     reusable_tips: record.reusable_tips,
     limitations: record.limitations,
+    second_pass_review: record.second_pass_review,
     paths: {
       document_path: record.document_path,
       local_folder: record.local_folder,
@@ -614,6 +618,7 @@ export function buildContextPack(results: ScoredRecord[], maxChars = 16_000): st
       `summary: ${record.rewritten_summary || record.visual_summary || record.original_description}`,
       record.reusable_tips.length ? `tips: ${record.reusable_tips.join(' | ')}` : undefined,
       record.limitations.length ? `limitations: ${record.limitations.join(' | ')}` : undefined,
+      record.second_pass_review ? `second_pass_review: ${record.second_pass_review}` : undefined,
       `doc: ${record.document_path}`,
       record.source_files?.length ? `source: ${record.source_files.join(', ')}` : `source: ${record.local_folder}`,
       record.render_sample ? `render: ${record.render_sample}` : undefined,
