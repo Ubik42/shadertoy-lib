@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-032
-- 状态：384 / 663
+- 批次：top-liked representative batches 001-033
+- 状态：396 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -399,3 +399,15 @@
 | Da Rasterizer | `shaders/MsjSzz-Da_Rasterizer.md` |
 | single pass CFD | `shaders/MdKXRy-single_pass_CFD.md` |
 | 301's Fire Shader - Remix 3 | `shaders/4ttGWM-301_s_Fire_Shader_-_Remix_3.md` |
+| Chill Smoke Orb | `shaders/tflBDM-Chill_Smoke_Orb.md` |
+| Shiny Circle | `shaders/ltBXRc-Shiny_Circle.md` |
+| Cellular Tiled Tunnel | `shaders/MscSDB-Cellular_Tiled_Tunnel.md` |
+| Ethereal | `shaders/ltB3DG-Ethereal.md` |
+| Geomechanical | `shaders/MdcXzn-Geomechanical.md` |
+| Hexagone | `shaders/wsl3WB-Hexagone.md` |
+| Rasterizer - Object | `shaders/4slGzn-Rasterizer_-_Object.md` |
+| Sphere FBM | `shaders/Ws3XWl-Sphere_FBM.md` |
+| Terrain Erosion Noise | `shaders/7ljcRW-Terrain_Erosion_Noise.md` |
+| Torus_Thingy_8 | `shaders/lt2fDz-Torus_Thingy_8.md` |
+| Atmosphere system test | `shaders/XtBXDz-Atmosphere_system_test.md` |
+| SDF Tracing Visualization | `shaders/lslXD8-SDF_Tracing_Visualization.md` |

@@ -1,0 +1,40 @@
+# Rasterizer - Object
+
+```yaml
+id: 4slGzn
+name: Rasterizer - Object
+author: iq
+source_url: https://www.shadertoy.com/view/4slGzn
+local_folder: assets/love-top-1000/000192-4slGzn-Rasterizer_-_Object
+render_sample: artifacts/render-samples/4slGzn-Rasterizer_-_Object.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图显示一个由三角面拼成的金属/石质抽象对象，背景为灰色。能看到明显的多边形面、透视投影、光照和纹理采样，视觉上不像 raymarch，而是传统 mesh rasterization 的结果。
+
+这是一个“在 fragment shader 里写软件光栅器”的教学型 shader，画面主体是算法演示对象，不是 SDF 场景。
+
+## 代码理解
+
+单 Image pass，输入一张纹理。`func` 根据参数生成网格顶点/属性，`setRotation`、`setTranslation` 构造模型视图矩阵，主循环遍历 128 个三角形。每个三角形投影到屏幕后，用 `cross2d` 计算子三角面积判断当前像素是否在三角形内。
+
+通过重心坐标插值法线、遮蔽、UV 和 `1/z`，再用 `pixelShader` 做纹理与光照。它本质上在每个像素里循环所有三角形，维护最近深度，模拟常规 GPU raster pipeline 的 primitive assembly、inside test、perspective-correct interpolation 和 fragment shading。
+
+## 重写简介
+
+一个片元着色器实现的软件三角形光栅器。它把程序生成的变形 mesh 投影到屏幕，对每个像素遍历三角形并做重心插值、深度测试和纹理光照，最终渲染出一个多面体对象。
+
+## 可复用技巧
+
+- 用 cross product 的符号可以快速做 2D 三角形 inside test。
+- 透视正确插值要插值 `attr/z` 和 `1/z`，最后再相除。
+- shader 内软件光栅化适合解释传统管线，而不是追求性能。
+- 程序 mesh + 软件 rasterizer 可以作为比较 raymarch/SDF 的教学案例。
+
+## 局限
+
+- 每像素遍历 128 个三角形，复杂度随三角形数线性增长。
+- 只有单对象、简单材质和简化深度测试，不是通用渲染器。
+- 权利标记含 copyright/redistribution 限制，公开再分发需谨慎。

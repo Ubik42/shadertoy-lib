@@ -1,0 +1,40 @@
+# Sphere FBM
+
+```yaml
+id: Ws3XWl
+name: Sphere FBM
+author: iq
+source_url: https://www.shadertoy.com/view/Ws3XWl
+local_folder: assets/love-top-1000/000192-Ws3XWl-Sphere_FBM
+render_sample: artifacts/render-samples/Ws3XWl-Sphere_FBM.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是一个被大量球形孔洞侵蚀的立方体/块体，表面像多孔岩石或泡沫材料。孔洞大小跨多个尺度，边缘真实参与光照和阴影，不是贴图假细节。
+
+画面很好地展示了标题里的 Sphere FBM：多频率的小球距离场逐层“挖掉”基础体，形成有界的分形多孔 SDF。
+
+## 代码理解
+
+单 Image pass，无外部资源。`sdBox` 定义基础盒体，`sdBase` 在单元格内放置随机半径球，`sdFbm` 迭代 7 个 octave，把更高频、更小尺寸的球场通过 `smax` 平滑组合到距离场中。`map` 返回最终距离和材质信息。
+
+`raycast` 先用 `iBox` 求射线与包围盒交段，只在盒内 march，节约大量空域采样。命中后 `calcNormal` 用四面体差分估计法线，`calcSoftShadow` 再沿灯光方向二次 march，最后输出有阴影和暖色 rim 的多孔体。
+
+## 重写简介
+
+一个用 sphere fields 构造 FBM 距离场的 SDF 示例。它不是对实体表面做噪声 displacement，而是把多尺度球场作为有界距离场逐层雕刻，因此孔洞细节仍可被 raymarch 和阴影正确处理。
+
+## 可复用技巧
+
+- 用包围盒求交限制 march 区间，是封闭 SDF 物体的重要优化。
+- 多尺度球场可作为“真正有体积孔洞”的替代方案，比贴图 bump 更真实。
+- `smax`/平滑布尔决定孔洞边缘硬软，是材质风格的核心参数。
+- 先保留距离场 bound，再加细节，能降低 raymarch 穿透风险。
+
+## 局限
+
+- 高 octave 的孔洞细节很贵，远景需要 LOD 或减少步数。
+- 孔洞分布基于 hash，艺术指导能力弱于手工建模。
+- 截图展示单块体，若扩展到大场景需要空间重复和实例裁剪。
