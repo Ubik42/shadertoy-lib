@@ -110,7 +110,7 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 321
+        "count": 322
       },
       {
         "id": "fractal-folding",
@@ -125,12 +125,12 @@
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 242
+        "count": 207
       },
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 448
+        "count": 449
       },
       {
         "id": "path-tracing",
@@ -155,12 +155,12 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 248
+        "count": 249
       },
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 217
+        "count": 218
       },
       {
         "id": "audio-sound",

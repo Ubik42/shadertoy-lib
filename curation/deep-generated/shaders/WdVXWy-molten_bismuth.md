@@ -38,3 +38,11 @@ Image pass 把 Buffer A 当作高度/颜色场。`getVal` 取颜色长度，`get
 - 本质是屏幕空间高度/颜色场，不是可从侧面观察的液体。
 - 后续如果用于知识库，应归到“反馈流体材质/金属反射”，不要只按 `fluid` 标签归类。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 Top 审计、simulation/fluid、keyboard interaction、多 buffer feedback 和 preview visual-only；需要说明反馈状态、初始化键和金属材质链路。
+- Pass / 状态结构：Common 提供缩放/平滑采样和鼠标 zoom；Buffer B 记录鼠标位置与运动差。Buffer A 通过多尺度 `getRot` 从上一帧场中估计旋转，累积速度 `v` 后做反向 advection，并把速度少量写回颜色场；未移动鼠标时中心有慢速旋转流，鼠标运动注入局部流，按 `I` 可用随机纹理初始化。Image pass 把 Buffer A 的颜色长度当高度，`getGrad` 转法线，用 cubemap `myenv` 做环境反射。
+- 资源判断：没有模型资源；依赖 feedback buffer、keyboard、随机纹理和 cubemap。默认截图可看视觉，但无法覆盖按键初始化、鼠标扰动和长时间演化。
+- 当前预览问题：需要记录 settle 帧数和是否按 `I` 初始化；否则同一 shader 在不同运行时段会呈现不同流纹。
+- 后续排查动作：导出初始、按键初始化后、鼠标扰动后三组序列；知识库拆“rotational self-advection without pressure solve”“screen-field gradient to metallic normal”“keyboard initialized feedback fluid”三个条目。

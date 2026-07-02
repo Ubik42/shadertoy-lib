@@ -33,17 +33,17 @@ npm run knowledge:query -- --id=XtyGWD --json
 
 - `shader-fundamentals` (345): Shader 基础与坐标系统
 - `raymarching-sdf` (468): Raymarching / SDF
-- `procedural-noise` (321): Procedural Noise / fBM
+- `procedural-noise` (322): Procedural Noise / fBM
 - `fractal-folding` (114): Fractal / Folding
 - `volumetric-clouds` (254): Volumetric / Clouds / Atmosphere
-- `water-terrain-nature` (242): Water / Terrain / Nature
-- `lighting-materials` (448): Lighting / Materials
+- `water-terrain-nature` (207): Water / Terrain / Nature
+- `lighting-materials` (449): Lighting / Materials
 - `path-tracing` (55): Path Tracing / Ray Tracing
 - `postprocessing` (231): Postprocess / Image Filter
 - `multi-pass-feedback` (198): Multi-pass / Feedback
 - `simulation-fluid` (128): Simulation / Fluid State
-- `patterns-geometry` (248): Patterns / Geometry / Tiling
-- `space-energy` (217): Space / Fire / Energy
+- `patterns-geometry` (249): Patterns / Geometry / Tiling
+- `space-energy` (218): Space / Fire / Energy
 - `audio-sound` (116): Audio / Sound
 - `interaction-game-ui` (219): Interaction / Game / UI
 - `texture-media` (467): Texture / Media Sampling

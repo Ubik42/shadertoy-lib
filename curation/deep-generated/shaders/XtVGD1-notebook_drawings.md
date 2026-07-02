@@ -12,7 +12,7 @@ deep_status: reviewed_code_render_input_limited
 
 ## 视觉判断
 
-本地截图只显示纸张网格和轻微噪声，不足以代表作品。源码依赖 `iChannel0` video 输入，描述也提到可以用 webcam；我们当前自动预览没有真实视频源，所以只看到了 notebook/paper 质感和很弱的边缘结果。
+本地历史截图只显示纸张网格和轻微噪声，不足以代表作品。源码依赖 `iChannel0` video 输入，描述也提到可以用 webcam；当前 capability 报告显示 video/webcam 已可作为动态 texture，但这个条目还需要用真实视频帧重新导出代表性样张。
 
 ## 代码理解
 
@@ -33,6 +33,15 @@ deep_status: reviewed_code_render_input_limited
 
 ## 局限
 
-- 没有视频/摄像头输入时，自动截图几乎没有主体内容。
+- 没有有效视频/摄像头画面时，自动截图几乎没有主体内容；当前工程已有 video texture 支持，需重跑代表帧。
 - 效果质量强依赖输入对比度和分辨率。
 - 这是后处理风格化，不会理解画面语义。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 Top 审计、video input、历史 render input limited 和手绘后处理主题；需要把算法价值和旧样张缺输入的问题拆开。
+- Pass / 状态结构：单 Image pass。`getCol` 按输入视频宽高比采样并压灰，`getVal/getGrad` 取亮度与梯度；主循环用 `AngleNum=3` 个方向、每方向 `SampNum=16` 个样本，比较梯度在笔触方向与垂直方向上的投影，把视频边缘转成线条强度；`getColHT` 用随机纹理做半调/颗粒，最后乘 `karo` 方格纸纹和 vignette。
+- 资源判断：没有模型资源；核心依赖 video/webcam ch0 和随机纹理 ch1。当前 capability 报告已标记 video 可支持，但历史截图仍缺少有效主体输入。
+- 当前预览问题：需要用本地视频帧或摄像头授权重新导出样张；没有输入主体时只能验证纸张纹理，不能判断手绘转换质量。
+- 后续排查动作：选 2-3 个高对比视频帧导出 before/after；知识库拆“multi-direction gradient stroke extraction”“video aspect-ratio preserving sampler”“paper-grid compositing for sketch filter”三个条目。

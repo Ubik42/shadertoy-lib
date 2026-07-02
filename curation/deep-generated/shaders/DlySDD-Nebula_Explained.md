@@ -12,7 +12,7 @@ deep_status: reviewed_code_local_preview_issue
 
 ## 视觉判断
 
-本地截图是黑屏，只剩 preview overlay。渲染日志中出现 `texture` overload 编译错误，原因是 Buffer A 使用了 Shadertoy volume 输入 `iChannel1`，当前本地 renderer 没有正确把它映射成可采样的 volume sampler。因此这张预览不能代表原作画面。
+本地历史截图是黑屏，只剩 preview overlay。旧渲染日志中出现 `texture` overload 编译错误，原因是 Buffer A 使用了 Shadertoy volume 输入 `iChannel1`，当时本地 renderer 还没有正确把它映射成可采样的 volume sampler。当前 capability 报告已把 volume 标为可支持，但这个条目仍需要重新渲染有效样张。
 
 从源码和标题判断，它是 Xor 风格的 code-golf nebula 教学版：通过短小循环在 3D 噪声体和 gyroid 场中累积红色发光，再用反馈做颜色拖尾/色差。
 
@@ -35,6 +35,15 @@ deep_status: reviewed_code_local_preview_issue
 
 ## 局限
 
-- 当前本地 renderer 对 volume 输入不兼容，预览图为黑屏。
+- 历史预览图为黑屏；当前本地 renderer 已有 volume atlas 支持，但本条还需要重新渲染确认。
 - 代码高尔夫写法可读性低，很多构造依赖 GLSL 构造器和隐式类型细节。
 - 画面强依赖外部 3D volume 噪声，不能仅靠源码完整复现。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 preview issue、volume input、multi-pass feedback、体积星云主题和 code-golf 结构；需要区分旧渲染失败与当前 capability 状态。
+- Pass / 状态结构：Buffer A 是主体，读取上一帧 Buffer A、volume 噪声和 2D 随机纹理；开头 `vec4(0, texture(iChannel0,coord/res.xy)/.7)` 把上一帧颜色错通道反馈，随后 100 步沿 `dir` 采样，`texture(iChannel1,pos*.1).r + dot(sin(pos),cos(pos.yzx))` 作为密度/gyroid-like 场，越接近零越向红通道累积。Image pass 只显示 Buffer A。
+- 资源判断：没有模型资源；需要 Shadertoy BIN volume、随机纹理和多帧 feedback。当前 capability 报告显示 volume 可加载为 atlas texture，但旧样张仍是失败样张。
+- 当前预览问题：需要在新 viewer 能力下重新导出有效截图，并保留 Buffer A 与 Image 的对照；单看旧黑屏不能评价作品。
+- 后续排查动作：重跑 volume 样张、导出第 1/30/120 帧反馈演化；知识库拆“code-golf nebula density denominator”“volume atlas sampling requirement”“chromatic feedback via channel shift”三个条目。

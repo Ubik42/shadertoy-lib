@@ -36,3 +36,11 @@ Buffer A 的 `mainImage` 对九邻域计算 laplacian、curl 和 divergence。cu
 - 视觉依赖历史演化；短时间预览不一定出现最复杂的缝合纹理。
 - Image pass 是状态可视化，真正的效果解释必须看 Buffer A。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 Top 审计、reaction/advection/diffusion 主题、keyboard reset、多 pass feedback 和 preview visual-only；需要解释它的“假流体”状态变量。
+- Pass / 状态结构：Buffer A 保存三通道状态，`xy` 是方向/速度近似，`z` 是 divergence。`advect` 对上一帧做反向平流并用九邻域平滑；主更新计算 laplacian、curl、divergence，把 curl 转成旋转角 `sc`，再结合扩散、散度修正和自放大更新方向。鼠标可注入局部方向，前 10 帧或按空格 `reset()` 用 simplex noise 初始化。Image pass 读取状态，normalize 后用 cross product 生成蓝橙颜色，并用 `norm.z` 加亮散度。
+- 资源判断：没有模型资源；依赖 feedback buffer、keyboard reset、鼠标扰动和一张纹理。视觉核心在 Buffer A，不在最终 Image 的简单调色。
+- 当前预览问题：默认截图是某个历史状态；需要记录初始化帧数、reset 是否触发、鼠标是否参与，才能比较不同运行结果。
+- 后续排查动作：导出 reset 后 10/120/600 帧状态图，并保存 Buffer A 原始 RGB；知识库拆“custom three-channel fake fluid state”“curl-driven rotation update”“divergence colored state visualization”三个条目。

@@ -86,7 +86,6 @@
         "shader-fundamentals",
         "procedural-noise",
         "volumetric-clouds",
-        "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
         "patterns-geometry",
@@ -514,7 +513,6 @@
       "topics": [
         "raymarching-sdf",
         "procedural-noise",
-        "water-terrain-nature",
         "lighting-materials",
         "space-energy",
         "audio-sound",
@@ -1895,7 +1893,6 @@
       },
       "topics": [
         "raymarching-sdf",
-        "water-terrain-nature",
         "multi-pass-feedback",
         "patterns-geometry",
         "audio-sound",

@@ -38,3 +38,12 @@ deep_status: reviewed_code_local_preview_issue
 - 当前本地 renderer 下 progressive buffer 没有有效出图，预览为黑屏。
 - 代码规模大且包含大量 path tracing 基础设施，单个参数改动可能影响 MIS 能量守恒。
 - `PIXEL_SAMPLES=1` 依赖长时间累积，短时间截图难以代表最终质量。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 preview issue、progressive multi-pass、path tracing/MIS/GGX 主题和复杂 renderer 基础设施；需要确认黑屏是预览流程问题还是采样逻辑问题。
+- Pass / 状态结构：Common 放 MIS 权重、PDF 面积/立体角转换、采样、Ray/Camera/SurfaceHitInfo 等基础设施。Buffer A 定义 `PIXEL_SAMPLES=1`、`DL_SAMPLES=1`、`MAX_DEPTH=4`、`LENS_SIZE=0.3`，前三个像素保存 accumulation start、camera pos、camera dir；`initScene` 建球光、平面、圆柱、球体和 AABB，材质支持 diffuse/specular/roughness/normal map；`Radiance` 逐 bounce 追踪，直接光同时走 light sampling 和 BSDF sampling，并用 `misWeight` 合并。Image pass 读取 Buffer A 做显示和底部 slider UI。
+- 资源判断：没有模型资源；依赖 texture x3 和 Buffer A 自反馈累积。当前 capability 报告显示输入链路可支持，但历史预览仍是黑屏，需要重跑足够帧数。
+- 当前预览问题：`PIXEL_SAMPLES=1` 需要多帧渐进累积，截图前必须 settle；还要检查前三个状态像素是否被 viewer 当普通颜色污染或未正确保留。
+- 后续排查动作：导出 Buffer A 第 1/16/128/512 帧、状态像素和 Image pass；知识库拆“Shadertoy progressive path tracer state pixels”“direct lighting MIS light-vs-BSDF sampling”“GGX material sampling in GLSL”三个条目。

@@ -6,8 +6,8 @@
   "totals": {
     "shader_count": 663,
     "queued_count": 345,
-    "p0": 29,
-    "p1": 158,
+    "p0": 24,
+    "p1": 163,
     "p2": 158
   },
   "counts_by_category": {
@@ -16,265 +16,18 @@
     "multi-pass-feedback": 169,
     "preview-capability-gap": 105,
     "media-runtime-audit": 99,
-    "second-pass-reviewed": 64,
+    "second-pass-reviewed": 69,
     "preview-or-render-issue": 59,
     "interaction-audit": 58,
     "missing-media": 56,
     "rights-risk-review": 20
   },
   "counts_by_priority": {
-    "P0": 29,
-    "P1": 158,
+    "P0": 24,
+    "P1": 163,
     "P2": 158
   },
   "queue": [
-    {
-      "id": "WdVXWy",
-      "name": "molten bismuth",
-      "zh_subtitle": "自反馈的金属流体表面 shader",
-      "author": "flockaroo",
-      "likes": 469,
-      "sequence": 67,
-      "priority": "P0",
-      "score": 66,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 67).",
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WdVXWy",
-      "document_path": "curation/deep-generated/shaders/WdVXWy-molten_bismuth.md",
-      "local_folder": "assets/love-top-1000/000469-WdVXWy-molten_bismuth",
-      "render_sample": "artifacts/render-samples/WdVXWy-molten_bismuth.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "cubemap": 1,
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XddSRX",
-      "name": "Suture Fluid",
-      "zh_subtitle": "二维反馈状态场的假流体系统",
-      "author": "cornusammonis",
-      "likes": 363,
-      "sequence": 108,
-      "priority": "P0",
-      "score": 66,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 108).",
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XddSRX",
-      "document_path": "curation/deep-generated/shaders/XddSRX-Suture_Fluid.md",
-      "local_folder": "assets/love-top-1000/000363-XddSRX-Suture_Fluid",
-      "render_sample": "artifacts/render-samples/XddSRX-Suture_Fluid.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "DlySDD",
-      "name": "Nebula Explained",
-      "zh_subtitle": "极短的反馈式体积星云 shader",
-      "author": "Xor",
-      "likes": 175,
-      "sequence": 472,
-      "priority": "P0",
-      "score": 65,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses volume input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/DlySDD",
-      "document_path": "curation/deep-generated/shaders/DlySDD-Nebula_Explained.md",
-      "local_folder": "assets/love-top-1000/000175-DlySDD-Nebula_Explained",
-      "render_sample": "artifacts/render-samples/DlySDD-Nebula_Explained.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "multi-pass-feedback",
-        "space-energy",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 1,
-        "volume": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XtVGD1",
-      "name": "notebook drawings",
-      "zh_subtitle": "视频到手绘笔记本风格的后处理 shader",
-      "author": "flockaroo",
-      "likes": 572,
-      "sequence": 45,
-      "priority": "P0",
-      "score": 63,
-      "categories": [
-        "media-runtime-audit",
-        "preview-or-render-issue",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 45).",
-        "Deep status needs follow-up: reviewed_code_render_input_limited.",
-        "Uses video input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XtVGD1",
-      "document_path": "curation/deep-generated/shaders/XtVGD1-notebook_drawings.md",
-      "local_folder": "assets/love-top-1000/000572-XtVGD1-notebook_drawings",
-      "render_sample": "artifacts/render-samples/XtVGD1-notebook_drawings.png",
-      "deep_status": "reviewed_code_render_input_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "postprocessing",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1,
-        "video": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MsXfz4",
-      "name": "Path Tracer MIS (progressive)",
-      "zh_subtitle": "本地截图是黑屏，只显示画布边框和 preview overlay",
-      "author": "koiava",
-      "likes": 174,
-      "sequence": 477,
-      "priority": "P0",
-      "score": 63,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MsXfz4",
-      "document_path": "curation/deep-generated/shaders/MsXfz4-Path_Tracer_MIS_progressive_.md",
-      "local_folder": "assets/love-top-1000/000174-MsXfz4-Path_Tracer_MIS_progressive_",
-      "render_sample": "artifacts/render-samples/MsXfz4-Path_Tracer_MIS_progressive_.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
     {
       "id": "lsySzd",
       "name": "Volumetric explosion",
@@ -564,7 +317,6 @@
       "preview_capability": "complete",
       "topics": [
         "shader-fundamentals",
-        "water-terrain-nature",
         "postprocessing",
         "multi-pass-feedback",
         "space-energy",
@@ -1074,7 +826,6 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
-        "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
@@ -1719,7 +1470,6 @@
       "deep_status": "reviewed_code_render_inconclusive",
       "preview_capability": "visual-only",
       "topics": [
-        "water-terrain-nature",
         "lighting-materials",
         "multi-pass-feedback",
         "simulation-fluid",
@@ -1896,7 +1646,6 @@
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
-        "water-terrain-nature",
         "lighting-materials",
         "multi-pass-feedback",
         "interaction-game-ui",
@@ -1950,7 +1699,6 @@
       "preview_capability": "missing-media",
       "topics": [
         "raymarching-sdf",
-        "water-terrain-nature",
         "multi-pass-feedback",
         "patterns-geometry",
         "audio-sound",
@@ -3249,7 +2997,6 @@
       "deep_status": "reviewed_code_visual_inconclusive",
       "preview_capability": "complete",
       "topics": [
-        "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
@@ -4050,7 +3797,6 @@
       "preview_capability": "complete",
       "topics": [
         "volumetric-clouds",
-        "water-terrain-nature",
         "multi-pass-feedback",
         "simulation-fluid",
         "interaction-game-ui",
@@ -4261,7 +4007,6 @@
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
-        "water-terrain-nature",
         "multi-pass-feedback",
         "simulation-fluid",
         "space-energy",
@@ -5208,7 +4953,6 @@
       "preview_capability": "visual-only",
       "topics": [
         "raymarching-sdf",
-        "water-terrain-nature",
         "lighting-materials",
         "path-tracing",
         "postprocessing",
@@ -6042,7 +5786,6 @@
       "deep_status": "reviewed_visual_and_code",
       "preview_capability": "visual-only",
       "topics": [
-        "water-terrain-nature",
         "multi-pass-feedback",
         "simulation-fluid",
         "patterns-geometry",
@@ -6143,7 +5886,6 @@
       "preview_capability": "visual-only",
       "topics": [
         "raymarching-sdf",
-        "water-terrain-nature",
         "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
@@ -6245,7 +5987,6 @@
       "deep_status": "reviewed_visual_and_code",
       "preview_capability": "visual-only",
       "topics": [
-        "water-terrain-nature",
         "lighting-materials",
         "multi-pass-feedback",
         "simulation-fluid",
@@ -6768,7 +6509,6 @@
         "shader-fundamentals",
         "procedural-noise",
         "volumetric-clouds",
-        "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
         "patterns-geometry",
@@ -7578,6 +7318,63 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "WdVXWy",
+      "name": "molten bismuth",
+      "zh_subtitle": "自反馈的金属流体表面 shader",
+      "author": "flockaroo",
+      "likes": 469,
+      "sequence": 67,
+      "priority": "P1",
+      "score": 42,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 67).",
+        "Preview capability is visual-only.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/WdVXWy",
+      "document_path": "curation/deep-generated/shaders/WdVXWy-molten_bismuth.md",
+      "local_folder": "assets/love-top-1000/000469-WdVXWy-molten_bismuth",
+      "render_sample": "artifacts/render-samples/WdVXWy-molten_bismuth.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 4,
+        "cubemap": 1,
+        "keyboard": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "4ts3z2",
       "name": "Xyptonjtroz",
       "zh_subtitle": "外星尘雾地表场景",
@@ -7622,6 +7419,64 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "XddSRX",
+      "name": "Suture Fluid",
+      "zh_subtitle": "二维反馈状态场的假流体系统",
+      "author": "cornusammonis",
+      "likes": 363,
+      "sequence": 108,
+      "priority": "P1",
+      "score": 42,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 108).",
+        "Preview capability is visual-only.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XddSRX",
+      "document_path": "curation/deep-generated/shaders/XddSRX-Suture_Fluid.md",
+      "local_folder": "assets/love-top-1000/000363-XddSRX-Suture_Fluid",
+      "render_sample": "artifacts/render-samples/XddSRX-Suture_Fluid.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "keyboard": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "WfcGWj",
@@ -7976,6 +7831,57 @@
       },
       "input_types": {
         "texture": 3,
+        "volume": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "DlySDD",
+      "name": "Nebula Explained",
+      "zh_subtitle": "极短的反馈式体积星云 shader",
+      "author": "Xor",
+      "likes": 175,
+      "sequence": 472,
+      "priority": "P1",
+      "score": 41,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses volume input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/DlySDD",
+      "document_path": "curation/deep-generated/shaders/DlySDD-Nebula_Explained.md",
+      "local_folder": "assets/love-top-1000/000175-DlySDD-Nebula_Explained",
+      "render_sample": "artifacts/render-samples/DlySDD-Nebula_Explained.png",
+      "deep_status": "reviewed_code_local_preview_issue",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "multi-pass-feedback",
+        "space-energy",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "texture": 1,
         "volume": 1
       },
       "missing_media_inputs": [],
@@ -8989,7 +8895,6 @@
         "shader-fundamentals",
         "procedural-noise",
         "volumetric-clouds",
-        "water-terrain-nature",
         "lighting-materials",
         "simulation-fluid",
         "texture-media",
@@ -9134,7 +9039,6 @@
       "topics": [
         "raymarching-sdf",
         "procedural-noise",
-        "water-terrain-nature",
         "lighting-materials",
         "space-energy",
         "audio-sound",
@@ -9353,6 +9257,50 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "XtVGD1",
+      "name": "notebook drawings",
+      "zh_subtitle": "视频到手绘笔记本风格的后处理 shader",
+      "author": "flockaroo",
+      "likes": 572,
+      "sequence": 45,
+      "priority": "P1",
+      "score": 39,
+      "categories": [
+        "media-runtime-audit",
+        "preview-or-render-issue",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 45).",
+        "Deep status needs follow-up: reviewed_code_render_input_limited.",
+        "Uses video input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XtVGD1",
+      "document_path": "curation/deep-generated/shaders/XtVGD1-notebook_drawings.md",
+      "local_folder": "assets/love-top-1000/000572-XtVGD1-notebook_drawings",
+      "render_sample": "artifacts/render-samples/XtVGD1-notebook_drawings.png",
+      "deep_status": "reviewed_code_render_input_limited",
+      "preview_capability": "complete",
+      "topics": [
+        "postprocessing",
+        "patterns-geometry",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1,
+        "video": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "X3XfRM",
       "name": "Radiance Cascades 3D",
       "zh_subtitle": "把 Radiance Cascades 思路扩展到 3D 的实...",
@@ -9443,6 +9391,56 @@
       },
       "input_types": {
         "buffer": 4
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MsXfz4",
+      "name": "Path Tracer MIS (progressive)",
+      "zh_subtitle": "本地截图是黑屏，只显示画布边框和 preview overlay",
+      "author": "koiava",
+      "likes": 174,
+      "sequence": 477,
+      "priority": "P1",
+      "score": 39,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MsXfz4",
+      "document_path": "curation/deep-generated/shaders/MsXfz4-Path_Tracer_MIS_progressive_.md",
+      "local_folder": "assets/love-top-1000/000174-MsXfz4-Path_Tracer_MIS_progressive_",
+      "render_sample": "artifacts/render-samples/MsXfz4-Path_Tracer_MIS_progressive_.png",
+      "deep_status": "reviewed_code_local_preview_issue",
+      "preview_capability": "complete",
+      "topics": [
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "texture": 3
       },
       "missing_media_inputs": [],
       "rights_flags": [],
@@ -10826,7 +10824,6 @@
       "preview_capability": "complete",
       "topics": [
         "shader-fundamentals",
-        "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
@@ -11547,7 +11544,6 @@
       "preview_capability": "complete",
       "topics": [
         "volumetric-clouds",
-        "water-terrain-nature",
         "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
@@ -12156,7 +12152,6 @@
       "preview_capability": "complete",
       "topics": [
         "shader-fundamentals",
-        "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
@@ -15244,7 +15239,6 @@
       "topics": [
         "raymarching-sdf",
         "procedural-noise",
-        "water-terrain-nature",
         "lighting-materials",
         "texture-media"
       ],
@@ -15489,7 +15483,6 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
-        "water-terrain-nature",
         "lighting-materials",
         "postprocessing"
       ],
@@ -15679,7 +15672,6 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "fractal-folding",
-        "water-terrain-nature",
         "interaction-game-ui",
         "texture-media",
         "optimization-code-golf"
@@ -15758,7 +15750,6 @@
       "preview_capability": "complete",
       "topics": [
         "shader-fundamentals",
-        "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
         "interaction-game-ui",
