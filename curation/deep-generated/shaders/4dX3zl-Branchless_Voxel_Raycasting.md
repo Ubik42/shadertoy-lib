@@ -1,0 +1,40 @@
+# Branchless Voxel Raycasting
+
+```yaml
+id: 4dX3zl
+name: Branchless Voxel Raycasting
+author: fb39ca4
+source_url: https://www.shadertoy.com/view/4dX3zl
+local_folder: assets/love-top-1000/000188-4dX3zl-Branchless_Voxel_Raycasting
+render_sample: artifacts/render-samples/4dX3zl-Branchless_Voxel_Raycasting.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是灰白色体素房间/通道，墙面、地板和天花板由方块台阶组成。画面没有材质纹理，主要用明暗和体素边界展示 raycasting 算法。
+
+这是典型 DDA voxel traversal 的可视化示例，视觉朴素但结构清楚。
+
+## 代码理解
+
+单 Image pass，无外部资源。`mainImage` 构造相机射线，计算 `mapPos`、`deltaDist`、`rayStep` 和 `sideDist`，随后进入最多 `MAX_RAY_STEPS` 的体素遍历。`getVoxel` 用程序函数决定当前体素是否占用。
+
+关键点是分支消除：传统 DDA 用 if 判断下一步沿 x/y/z 哪个轴推进，这里用 `mask = lessThanEqual(sideDist.xyz, min(sideDist.yzx, sideDist.zxy))` 之类的向量比较选出最小轴，再用 mask 同时更新 `sideDist` 和 `mapPos`。
+
+## 重写简介
+
+一个 branchless DDA 体素 raycaster。它把体素遍历中的“选择下一个轴”改写成向量 mask 运算，减少 GPU 上的分支分歧，并用程序体素场渲染灰白方块通道。
+
+## 可复用技巧
+
+- DDA 的状态核心是当前格子、每轴步长、每轴到边界距离和步进方向。
+- 用向量 mask 代替 if，可以让三轴选择更适合 SIMD/GPU 执行。
+- 灰模体素场适合单独验证 traversal，再逐步加材质和光照。
+- 这个条目可作为 voxel raycasting 与 SDF raymarching 的对照。
+
+## 局限
+
+- 当前示例只展示占用体素，没有纹理、AO 或复杂光照。
+- branchless 写法可读性低于传统 if DDA。
+- 性能收益依赖硬件和编译器，实际项目中仍需 profiling。

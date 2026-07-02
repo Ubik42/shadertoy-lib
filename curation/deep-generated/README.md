@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-033
-- 状态：396 / 663
+- 批次：top-liked representative batches 001-034
+- 状态：408 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -411,3 +411,15 @@
 | Torus_Thingy_8 | `shaders/lt2fDz-Torus_Thingy_8.md` |
 | Atmosphere system test | `shaders/XtBXDz-Atmosphere_system_test.md` |
 | SDF Tracing Visualization | `shaders/lslXD8-SDF_Tracing_Visualization.md` |
+| Segmented spiral whirlpool | `shaders/4ctcRl-Segmented_spiral_whirlpool.md` |
+| Raymarching Antialiasing | `shaders/llXGR4-Raymarching_Antialiasing.md` |
+| [4k] Sync Cord - Revision 2020 | `shaders/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md` |
+| [SH16C] Contra | `shaders/XltGDr-_SH16C_Contra.md` |
+| Branchless Voxel Raycasting | `shaders/4dX3zl-Branchless_Voxel_Raycasting.md` |
+| Warping - procedural 4 | `shaders/MdSXzz-Warping_-_procedural_4.md` |
+| LEGO Denoising | `shaders/msG3zG-LEGO_Denoising.md` |
+| marble | `shaders/XsSGDh-marble.md` |
+| Bokeh Paralax | `shaders/4s2yW1-Bokeh_Paralax.md` |
+| Steel Lattice | `shaders/4tlSWl-Steel_Lattice.md` |
+| More spheres | `shaders/lsX3DH-More_spheres.md` |
+| Cloudy spikeball | `shaders/MljXDw-Cloudy_spikeball.md` |
