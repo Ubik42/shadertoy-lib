@@ -34,6 +34,10 @@ function resultId(result: unknown): string | undefined {
   return (record as { id?: unknown }).id as string | undefined;
 }
 
+function resultIds(results: unknown): string[] {
+  return Array.isArray(results) ? results.map(resultId).filter((id): id is string => Boolean(id)) : [];
+}
+
 async function main(): Promise<void> {
   const running = await startKnowledgeServer({ port: 0 });
   const base = `http://${running.host}:${running.port}`;
@@ -48,6 +52,12 @@ async function main(): Promise<void> {
     assert.equal(search.count, 2);
     assert.equal(resultId((search.results as unknown[])[0]), '3tfcRS');
     assert.match(String(search.context_pack), /Liquid in glass/);
+
+    const zhGlass = await getJson(`${base}/search?q=${encodeURIComponent('液态玻璃 折射')}&limit=5`);
+    assert.ok(resultIds(zhGlass.results).includes('3tfcRS'));
+
+    const character = await getJson(`${base}/search?q=toon%20character%20sdf&limit=5`);
+    assert.ok(resultIds(character.results).includes('WsSBzh'));
 
     const shader = await getJson(`${base}/shader/Ms2SD1`);
     assert.equal((shader.record as { id?: string }).id, 'Ms2SD1');

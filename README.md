@@ -148,6 +148,7 @@ npm run knowledge:serve
 
 ```powershell
 npm run knowledge:query -- --q="liquid glass refraction" --limit=3
+npm run knowledge:query -- --q="液态玻璃 折射" --limit=3
 npm run knowledge:query -- --topic=water-terrain-nature --has-render --limit=3 --context
 npm run knowledge:query -- --related=Ms2SD1 --limit=5 --context
 ```
@@ -162,6 +163,7 @@ npm run knowledge:serve -- --port=8765
 
 - `GET /health`：知识库记录数、topic 数和端点列表。
 - `GET /search?q=...&limit=...`：返回 compact shader context，支持 `topic`、`has_render`、`has_source`、`audio`、`preview`、`rights` 过滤。
+- 检索会做 shader 领域中英术语扩展，例如 `液态玻璃` -> `liquid/glass/refraction`，`体积光/云海` -> `volumetric/clouds/scattering`。
 - `GET /shader/<id>`：按 shader id 读取 compact context，`full=true` 返回完整索引记录。
 - `GET /related/<id>?limit=...`：按 topic、标签、pass/input 类型和语义词重叠返回相似 shader，可加 `context=true`。
 - `GET /topics`：列出 topic 计数。

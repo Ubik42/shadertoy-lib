@@ -193,6 +193,55 @@ const relatedChineseStopWords = new Set([
   '明显',
 ]);
 
+const domainTokenExpansions: Record<string, string[]> = {
+  '体积光': ['volumetric', 'volume', 'scattering', 'godrays', 'lighting-materials', 'volumetric-clouds'],
+  '云海': ['cloud', 'clouds', 'volumetric', 'volumetric-clouds', 'scattering'],
+  '云层': ['cloud', 'clouds', 'volumetric-clouds'],
+  '体积云': ['cloud', 'clouds', 'volumetric', 'volumetric-clouds'],
+  '散射': ['scattering', 'subsurface', 'volumetric', 'lighting-materials'],
+  '雾': ['fog', 'mist', 'volumetric'],
+  '烟': ['smoke', 'volumetric'],
+  '火': ['fire', 'flame', 'energy', 'space-energy'],
+  '火焰': ['fire', 'flame', 'smoke', 'volumetric'],
+  '海': ['sea', 'ocean', 'water'],
+  '海面': ['sea', 'ocean', 'water', 'waves', 'water-terrain-nature'],
+  '水面': ['water', 'waves', 'reflection', 'refraction'],
+  '水体': ['water', 'liquid', 'refraction', 'subsurface'],
+  '液体': ['liquid', 'water', 'fluid', 'refraction'],
+  '流体': ['fluid', 'simulation', 'simulation-fluid', 'water'],
+  '玻璃': ['glass', 'transparent', 'transparency', 'refraction', 'reflection'],
+  '液态玻璃': ['liquid', 'glass', 'refraction', 'transparent', 'dispersion'],
+  '磨砂玻璃': ['frosted', 'glass', 'blur', 'masking'],
+  '折射': ['refraction', 'refractive', 'refract', 'transparent', 'glass'],
+  '反射': ['reflection', 'reflective', 'reflect', 'mirror', 'fresnel'],
+  '色散': ['dispersion', 'chromatic', 'aberration', 'refraction'],
+  '角色': ['character', 'girl', 'human', 'face', 'body', 'creature-character'],
+  '人物': ['character', 'girl', 'human', 'face', 'body', 'creature-character'],
+  '卡通': ['cartoon', 'toon', 'stylized', 'character', 'girl'],
+  '可爱': ['cartoon', 'character', 'creature', 'girl'],
+  '地形': ['terrain', 'landscape', 'heightfield', 'height-field', 'water-terrain-nature'],
+  '山': ['mountain', 'terrain', 'landscape'],
+  '森林': ['forest', 'tree', 'terrain', 'water-terrain-nature'],
+  '分形': ['fractal', 'folding', 'fractal-folding'],
+  '反馈': ['feedback', 'buffer', 'multipass', 'multi-pass-feedback'],
+  '音频': ['audio', 'sound', 'music', 'audio-sound'],
+  toon: ['cartoon', 'stylized', 'character', 'girl', 'creature-character'],
+  cartoon: ['toon', 'stylized', 'character', 'girl', 'creature-character'],
+  character: ['girl', 'human', 'face', 'body', 'creature-character', 'cartoon'],
+  creature: ['character', 'creature-character', 'body'],
+  terrain: ['heightfield', 'height-field', 'landscape', 'mountain', 'water-terrain-nature'],
+  ocean: ['sea', 'water', 'waves', 'seascape', 'water-terrain-nature'],
+  sea: ['ocean', 'water', 'waves', 'seascape', 'water-terrain-nature'],
+  water: ['ocean', 'sea', 'waves', 'liquid', 'fluid', 'water-terrain-nature'],
+  cloud: ['clouds', 'volumetric', 'volumetric-clouds', 'scattering'],
+  clouds: ['cloud', 'volumetric', 'volumetric-clouds', 'scattering'],
+  fire: ['flame', 'smoke', 'volumetric', 'space-energy'],
+  flame: ['fire', 'smoke', 'volumetric', 'space-energy'],
+  glass: ['transparent', 'transparency', 'refraction', 'reflection', 'frosted'],
+  liquid: ['water', 'fluid', 'refraction'],
+  fluid: ['liquid', 'water', 'simulation-fluid'],
+};
+
 async function readJson<T>(repoRoot: string, file: string): Promise<T> {
   return JSON.parse(await readFile(resolve(repoRoot, file), 'utf8')) as T;
 }
@@ -237,6 +286,8 @@ export function tokenize(text: string): string[] {
 
 function expandToken(token: string): string[] {
   const variants = new Set([token]);
+
+  for (const alias of domainTokenExpansions[token] ?? []) variants.add(alias);
 
   if (/^transparen/.test(token)) {
     variants.add('transparent');

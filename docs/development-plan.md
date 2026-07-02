@@ -88,6 +88,7 @@
 - 增加共享检索核心 `src/knowledge/search.ts`，CLI 和 HTTP 服务共用 tokenizer、同义扩展、topic 过滤和排序逻辑。
 - 增加 `npm run knowledge:serve`，默认提供 `/health`、`/search`、`/shader/<id>`、`/topics` 和 `/context`。
 - `/search` 支持 compact context 返回，包含标题、副标题、主题、摘要、技巧、限制、Shadertoy URL、文档路径、源码路径和截图路径。
+- 检索支持 shader 领域中英术语扩展，覆盖液态玻璃、体积光、云海、散射、卡通角色、水体、地形、反馈、音频等常见自然语言入口。
 - 增加 `--related=<shaderId>` 和 `GET /related/<id>`，可从一个 seed shader 找相似参考样本，并输出 AI 上下文包。
 - POST `/context` 支持传入 `q`、`topic`、`ids`、`filters`、`task` 和 `max_chars`，返回结构化结果和 AI 上下文包。
 - 支持 `topic`、`has_render`、`has_source`、`audio`、`preview`、`rights` 等过滤条件。
