@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shader Corpus Preview</title>
+    <title>Shader 知识库预览</title>
     <link rel="stylesheet" href="/preview/styles.css" />
   </head>
   <body>
     <main class="shell">
       <aside class="sidebar">
         <div class="sidebar-header">
-          <h1>Shader Corpus</h1>
+          <h1>Shader 知识库</h1>
           <p id="corpus-summary">Loading...</p>
         </div>
-        <input id="search" type="search" placeholder="Search tags, names, descriptions" />
-        <select id="shader-select" size="18" aria-label="Shader list"></select>
+        <input id="search" type="search" placeholder="搜索中文分析、效果、标签、作者、ID" />
+        <div id="shader-list" class="shader-list" role="listbox" aria-label="Shader 列表"></div>
       </aside>
 
       <section class="stage-wrap">
@@ -23,13 +23,25 @@
             <h2 id="shader-title">Loading shader</h2>
             <p id="shader-meta"></p>
           </div>
-          <a id="shader-link" target="_blank" rel="noreferrer">Open on Shadertoy</a>
+          <a id="shader-link" target="_blank" rel="noreferrer">打开 Shadertoy</a>
         </div>
         <div id="stage" class="stage">
           <div id="canvas-container" class="canvas-container"></div>
           <pre id="status" class="status">Preparing renderer...</pre>
         </div>
-        <div id="description" class="description"></div>
+        <section class="details">
+          <article class="analysis-panel">
+            <div class="section-title">
+              <h3>中文分析</h3>
+              <a id="analysis-doc-link" target="_blank" rel="noreferrer">Markdown 文档</a>
+            </div>
+            <div id="analysis" class="analysis"></div>
+          </article>
+          <article class="source-panel">
+            <h3>原始描述与本地信息</h3>
+            <div id="description" class="description"></div>
+          </article>
+        </section>
       </section>
     </main>
     <script type="module" src="/preview/main.ts"></script>
