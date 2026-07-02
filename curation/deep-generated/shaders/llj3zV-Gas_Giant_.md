@@ -1,0 +1,38 @@
+# Gas Giant!
+
+```yaml
+id: llj3zV
+name: "Gas Giant!"
+author: HamzaHutchinson
+source_url: https://www.shadertoy.com/view/llj3zV
+local_folder: assets/love-top-1000/000170-llj3zV-Gas_Giant_
+render_sample: artifacts/render-samples/llj3zV-Gas_Giant_.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是星空中的暗色气态巨行星，边缘有一圈背光辉光，行星表面有横向条带和涡旋纹理。整体是低照度太空镜头，星点和 lens flare 负责补光。
+
+## 代码理解
+
+单 Image pass，输入一张纹理作为条带色源。相机由 `doCamera` 构造 look-at 矩阵，默认绕单位球缓慢旋转，也可由鼠标控制。`doCastSphere` 做解析 ray-sphere 求交，命中单位球后用法线位置生成球面 UV：`atan(pos.x,pos.z)` 和 `asin(pos.y)`。
+
+行星材质在 `doMaterial` 中完成。`map` 把球面 UV 拉成横向条带，`field` 用 3D noise 的有限差分生成类似流场的二维位移，`distort` 多次沿流场迭代扰动坐标，再采样纹理颜色并乘以 fbm，得到流动的大气带。`doLighting` 使用星光方向做 diffuse，并在背光边缘叠加类似 forward scattering 的高光。背景用方向向量投影到近似 cubemap 平面，再多轮旋转/噪声生成星点；主星和 lens flare 由屏幕空间距离函数补上。
+
+## 重写简介
+
+一个解析球体加程序化大气条带的 gas giant shader。它不用 raymarch 场景，只用球面求交、流场扰动纹理、星空背景和 lens flare 组合出太空行星镜头。
+
+## 可复用技巧
+
+- 对规则球体优先用解析求交，性能和边缘稳定性都比 SDF marching 好。
+- 用 noise 有限差分当作二维流场，可以把普通纹理扭成类似气体涡旋的条带。
+- 背光边缘项 `pow(1-ndr,10)` 很适合给行星加薄大气轮廓。
+- 背景星点可以从 ray direction 直接投影，避免额外 cubemap 资源。
+
+## 局限
+
+- 行星云带依赖输入纹理，换资源后色相和细节会显著变化。
+- 球体没有真实体积大气，边缘辉光是经验项。
+- lens flare 是屏幕空间装饰，遮挡关系只做了很粗略的判断。

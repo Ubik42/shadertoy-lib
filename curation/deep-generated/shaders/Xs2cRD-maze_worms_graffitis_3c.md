@@ -1,0 +1,38 @@
+# maze worms / graffitis 3c
+
+```yaml
+id: Xs2cRD
+name: "maze worms / graffitis 3c"
+author: FabriceNeyret2
+source_url: https://www.shadertoy.com/view/Xs2cRD
+local_folder: assets/love-top-1000/000170-Xs2cRD-maze_worms_graffitis_3c
+render_sample: artifacts/render-samples/Xs2cRD-maze_worms_graffitis_3c.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是黑底上的大量彩色小圆点和短轨迹，局部已经长成螺旋/迷宫状。画面没有传统几何场景，重点是 feedback buffer 中逐帧生长出来的“虫群涂鸦”。
+
+## 代码理解
+
+两 pass：Image 只把 Buffer A 复制到屏幕；Buffer A 是全部逻辑。`iChannel0` 读上一帧 buffer，第一行像素存储最多 `N=100` 条 worm 的头部状态：`P.xy` 是位置，`P.z` 是朝向，`P.w` 是激活/寿命标记。初始化时用 `rnd(U.x)` 把头分散到画布中间，并避开已经被占据的像素。
+
+普通像素先读取上一帧颜色，再遍历所有头部，用 `smoothstep(r,0,length(P.xy-U))` 在当前位置累加彩色圆头。第一行像素执行“头部程序”：从当前方向 `P.z-1.6` 开始扫描角度，检查 `P.xy+(r+2)*CS(a)` 是否撞到已有轨迹，找到可走方向后前进一步；如果前方已经被占据则让该头失活。`T(R).x==0` 的分支用于窗口尺寸变化时重新写边界和清空状态。
+
+## 重写简介
+
+一个极简 feedback automata shader。它把 buffer 的首行当作 worm 状态表，其余区域当作轨迹画布，每帧根据局部碰撞检测推进 100 条彩色 worm，最终形成类似迷宫、涂鸦和细胞生长的图案。
+
+## 可复用技巧
+
+- 用少量像素当作状态内存，可以在纯 shader 里维护 agent 位置、方向和生命周期。
+- 自反馈 buffer 同时承担“世界占用图”和“可视输出”，适合做生长/绘画类模拟。
+- 头部方向扫描比全局寻路便宜很多，能用很短代码做避障。
+- 用窗口边界像素初始化占用场，可以自然限制 agent 不跑出画布。
+
+## 局限
+
+- 结果强依赖上一帧 buffer，首次运行、resize 或 renderer feedback 行为不同都会改变图案。
+- 状态表写在 `U.y==.5` 这一行，移植到不同坐标/整数像素规则时要小心。
+- 这是视觉 automata，不保证 worm 分布均匀或长期稳定。

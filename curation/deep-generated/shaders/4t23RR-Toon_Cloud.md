@@ -1,0 +1,38 @@
+# Toon Cloud
+
+```yaml
+id: 4t23RR
+name: Toon Cloud
+author: AntoineC
+source_url: https://www.shadertoy.com/view/4t23RR
+local_folder: assets/love-top-1000/000169-4t23RR-Toon_Cloud
+render_sample: artifacts/render-samples/4t23RR-Toon_Cloud.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是明亮的卡通云层：蓝色背景上叠着多层圆润云朵，从远处青蓝到近处接近白色。没有体积积分，完全是 2D 图形合成。
+
+## 代码理解
+
+单 Image pass。`Func(pX)` 用三组不同频率的 sin 生成每层云的中心曲线；`FuncR(pX)` 用 `sin(mod(40*pX,TAU))` 给每个圆盘一个变化半径。`Layer(pQ,pT)` 把坐标放大并随时间平移，先用 `step(Qt.y,Func(Qt.x))` 得到基础云带，再检查当前、前一个、后一个 cell 的圆盘距离，取最小距离作为这一层云的形状。
+
+主函数循环 `J=0..1`，步长 0.2，共 6 层。每层根据 `J` 计算不同速度、垂直偏移和 blur 宽度，用 `smoothstep` 把距离场转成 alpha，再把 `CloudColor` 混到白色的层色覆盖到当前颜色上。近处层更白、形状更大，远处层更蓝。
+
+## 重写简介
+
+一个纯 2D 卡通云 shader。它用正弦曲线和重复圆盘构造云边界，再叠加多层不同速度和颜色的云带，得到平面动画云海。
+
+## 可复用技巧
+
+- 圆盘只检查当前/相邻 cell，就能保证平铺云边连续。
+- 多层云按速度和颜色分级，是简单有效的视差动画。
+- 距离场加 `smoothstep` blur 可以直接控制卡通边缘软硬。
+- 不需要 noise 也能做稳定、风格化的云。
+
+## 局限
+
+- 这是 2D 图案，没有透视、体积厚度或真实光照。
+- 云形由几组正弦控制，长时间观看会暴露周期性。
+- 层数和 blur 都是固定调参，适配不同画幅时需重看构图。

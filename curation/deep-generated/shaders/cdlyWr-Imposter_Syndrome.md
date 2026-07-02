@@ -1,0 +1,38 @@
+# Imposter Syndrome
+
+```yaml
+id: cdlyWr
+name: Imposter Syndrome
+author: stilltravelling
+source_url: https://www.shadertoy.com/view/cdlyWr
+local_folder: assets/love-top-1000/000170-cdlyWr-Imposter_Syndrome
+render_sample: artifacts/render-samples/cdlyWr-Imposter_Syndrome.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是海面上的低角度日出/日落：近处有波浪反射，远处有云层和偏暖的太阳光。源码包含的天气效果远多于当前截图，包括月亮、星空、aurora、meteor、fireworks、rain、snow、rainbow 和 lens flare。
+
+## 代码理解
+
+单 Image pass，但代码是一个组合天气系统。前半部分定义大量宏开关和参数：云密度、rain/snow/fireworks、Rayleigh/Mie 散射、海面、月亮、太阳、aurora 等。`densities` 在大气高度 `h=length(pos-C)-R0` 上返回 Rayleigh 和 Mie 密度，并在 `mincloudheight/maxcloudheight` 之间把 `cloud(pos+wind,t)` 加入 Mie；rain/high-cloud 也作为额外密度项合入。
+
+`scatter` 是天空主积分：先用 `escape` 求射线离开大气球的距离，再走 8 步视线积分，每步又用 4 步朝光源做 optical depth，累积 Rayleigh、Mie、太阳/月亮和 aurora 相关项。`stars`、`meteorstorm`、`fireworks`、`lensFlare` 等屏幕/方向空间函数随后叠加到颜色里。海面部分来自 Seascape 风格高度场：`seaMap/seaMapHigh` 叠加多 octave choppy wave，`seaheightMapTracing` 用二分式 height map tracing 找水面，`seaGetNormal` 算法线，`getSeaColor` 用 Fresnel、sky reflection、specular 和月光高光生成水色。最后主函数根据鼠标/默认太阳位置调参，混合天空和 `getPixel` 返回的海面颜色，再做 saturation、vibrance 和 hue shift。
+
+## 重写简介
+
+一个把多个 Shadertoy 天气/天空/海面技巧拼成单 pass 的环境系统。当前画面是海面日出，但代码内部实际包含大气散射、云层、海面反射、月亮、星空、极光、彩虹、雨雪和烟花等模块。
+
+## 可复用技巧
+
+- 把 Rayleigh/Mie 密度函数和云密度统一到 `densities`，后续散射积分就能同时处理天空和云。
+- 视线 8 步、光线 4 步的低步数散射可以在单 pass 中保持可用帧率。
+- 海面单独作为 height-field tracing，再和天空颜色按视线方向混合，是环境 shader 的常见拆法。
+- 用宏开关保留多个天气模块，适合作为实验合集，但需要文档化默认组合。
+
+## 局限
+
+- 代码主要是多来源 shader 的整合，参数耦合很强，维护和移植成本高。
+- 大量宏默认关闭，单帧截图不能代表全部功能。
+- 物理量和美术调参混在一起，调太阳高度会连带影响散射、海面和星空可见度。

@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-041
-- 状态：492 / 663
+- 批次：top-liked representative batches 001-042
+- 状态：504 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -507,3 +507,15 @@
 | Metaballs - Quintic | `shaders/ld2GRz-Metaballs_-_Quintic.md` |
 | Voronoi - basic | `shaders/MslGD8-Voronoi_-_basic.md` |
 | a study of glass | `shaders/lttBzN-a_study_of_glass.md` |
+| maze worms / graffitis 3c | `shaders/Xs2cRD-maze_worms_graffitis_3c.md` |
+| Gas Giant! | `shaders/llj3zV-Gas_Giant_.md` |
+| Above the clouds | `shaders/ll2SWd-Above_the_clouds.md` |
+| Imposter Syndrome | `shaders/cdlyWr-Imposter_Syndrome.md` |
+| Dark Transit | `shaders/WcdczB-Dark_Transit.md` |
+| Ishigami Kouko | `shaders/lcV3Dt-Ishigami_Kouko.md` |
+| Toon Cloud | `shaders/4t23RR-Toon_Cloud.md` |
+| Venice | `shaders/MdXGW2-Venice.md` |
+| I/O | `shaders/XsfGDS-I_O.md` |
+| Texture Repetition V | `shaders/Xtl3zf-Texture_Repetition_V.md` |
+| Rainbow Laser Beam | `shaders/XtBXW3-Rainbow_Laser_Beam.md` |
+| Load Custom Textures | `shaders/lsGGDd-Load_Custom_Textures.md` |
