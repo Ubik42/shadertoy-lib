@@ -37,6 +37,12 @@ assets/love-top-1000
 }
 ```
 
+本地整理状态：
+
+- 663 个 shader 已全部生成中文深读文档。
+- 663 条知识索引、相似索引和本地预览能力记录已生成。
+- 当前无 `structured_draft_from_generated_card` 草稿遗留。
+
 ## 过程中发现的问题
 
 ### Windows 监督器启动失败
@@ -140,6 +146,7 @@ result=/shadertoy HTTP 403, no new shader saved
 ```powershell
 npm run shadertoy:session-check
 .\scripts\scrape-love-top-1000.ps1
+npm run corpus:refresh-love-top-1000
 ```
 
 脚本会设置：
@@ -154,3 +161,5 @@ npm run shadertoy:session-check
 - `RATE_LIMIT_BACKOFF_MS=60000`
 
 继续执行时不会重新抓前 300 多个 shader。它会读取 `index.json`、扫描已有目录、加载 `.crawl-state.json`，然后从断点附近继续；重复 id 会被 catalog 跳过。
+
+`npm run corpus:refresh-love-top-1000` 会在新增 shader 落盘后统一刷新 catalog、批量整理卡、中文深读草稿、知识索引、相似索引和语料报告，并执行知识库校验、服务 smoke test 和 TypeScript 构建。当前数量已经一致时，它只跑 catalog 重建与质量门禁。

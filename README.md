@@ -98,6 +98,14 @@ npm run ingest:scrape
 npm run ingest:scrape-love-top-1000
 ```
 
+抓到新增 shader 后刷新本地整理、AI 索引和校验：
+
+```powershell
+npm run corpus:refresh-love-top-1000
+```
+
+这个入口会先重建 `assets/love-top-1000` 的 catalog，再按数量差异决定是否刷新批量整理卡、中文深读草稿、知识索引、相似索引和语料报告，最后执行知识库校验、服务 smoke test 和 TypeScript 构建。
+
 带监督重启的长任务：
 
 ```powershell

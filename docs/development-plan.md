@@ -33,6 +33,7 @@
 已完成：
 
 - `scripts/scrape-love-top-1000.ps1` 已配置 `love` 排序、目标 1000、媒体镜像和监督重启。
+- 增加 `npm run corpus:refresh-love-top-1000`，用于新增 shader 落盘后统一刷新 catalog、批量整理卡、中文深读草稿、知识索引、相似索引、语料报告和质量门禁。
 - 断点恢复文件保留当前进度，避免重复抓取已有 663 条。
 - 爬虫启动时先探测现有浏览器会话和 `/shadertoy` 接口；接口可用时直接继续抓取，接口不可用时再进入人工验证路径。
 - 人工验证等待逻辑支持用接口可访问性作为恢复条件。
@@ -41,7 +42,7 @@
 待做：
 
 - 在项目专用 Chrome 中完成 Shadertoy/Cloudflare 登录验证后，先执行 `npm run shadertoy:session-check`，通过后继续执行 `.\scripts\scrape-love-top-1000.ps1 -Target 1000 -DelayMs 5000`。
-- 新增 shader 后运行 `npm run ingest:catalog-rebuild -- assets/love-top-1000`、`npm run curation:batch`、`npm run curation:deep-draft-backfill`、`npm run knowledge:build`。
+- 新增 shader 后运行 `npm run corpus:refresh-love-top-1000`，完成整理、索引、相似关系、报告、校验和构建。
 
 ### 2. 声音与媒体运行时
 

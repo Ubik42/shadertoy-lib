@@ -22,6 +22,7 @@
     "assets:backfill": "npm run ingest:assets-backfill --",
     "chrome:launch": "powershell -ExecutionPolicy Bypass -File scripts/launch-chrome.ps1",
     "corpus:analyze": "tsx scripts/analyze-shader-corpus.ts",
+    "corpus:refresh-love-top-1000": "powershell -ExecutionPolicy Bypass -File scripts/refresh-love-top-1000.ps1",
     "curation:batch": "tsx scripts/curate-shader-corpus.ts",
     "curation:prepare": "tsx scripts/prepare-shader-curation.ts",
     "curation:deep-draft-backfill": "tsx scripts/backfill-deep-generated-drafts.ts",
