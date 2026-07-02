@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-047
-- 状态：564 / 663
+- 批次：top-liked representative batches 001-048
+- 状态：576 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -579,3 +579,15 @@
 | Sinking | `shaders/MsVfWy-Sinking.md` |
 | Extruded Video Image | `shaders/tsdXDB-Extruded_Video_Image.md` |
 | Alexander horned sphere zoom | `shaders/ttyGzW-Alexander_horned_sphere_zoom.md` |
+| Julia - Quaternion 3 | `shaders/3tsyzl-Julia_-_Quaternion_3.md` |
+| Splitting DNA | `shaders/4d2cWd-Splitting_DNA.md` |
+| Escher's prentententoonstelling | `shaders/Mdf3zM-Escher_s_prentententoonstelling.md` |
+| Rounded Voxels | `shaders/4djGWR-Rounded_Voxels.md` |
+| Waves Remix | `shaders/4ljGD1-Waves_Remix.md` |
+| Simplex Truchet Tubing | `shaders/XsffWj-Simplex_Truchet_Tubing.md` |
+| RME4 - Crater | `shaders/MlSBDt-RME4_-_Crater.md` |
+| Dying Universe | `shaders/MllSDX-Dying_Universe.md` |
+| Magic Particles Multi-Pass | `shaders/ld3GWS-Magic_Particles_Multi-Pass.md` |
+| Linear To Hilbert | `shaders/llGcDm-Linear_To_Hilbert.md` |
+| Mist by Ohno! - part2 | `shaders/wdBGWD-Mist_by_Ohno_-_part2.md` |
+| Tilings | `shaders/4sf3zX-Tilings.md` |

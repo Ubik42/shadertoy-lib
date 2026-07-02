@@ -1,0 +1,42 @@
+# Tilings
+
+```yaml
+id: 4sf3zX
+name: Tilings
+author: knighty
+source_url: https://www.shadertoy.com/view/4sf3zX
+local_folder: assets/love-top-1000/000157-4sf3zX-Tilings
+render_sample: artifacts/render-samples/4sf3zX-Tilings.png
+deep_status: reviewed_visual_and_code_free
+```
+
+## 视觉判断
+
+截图是白底黑线的圆盘 tiling。圆盘内部由三角群反射生成大量曲线边，外圈越靠近边界越密集，当前参数呈现双曲 Poincare disk 风格。
+
+## 代码理解
+
+单 Image pass，源码注释说明它是 triangle group tilings generator，基于 Coxeter group `p-q-r` 和 stereographic projection。当前参数 `p=3, q=3, r=4`，通过 `1/p+1/q+1/r` 判断嵌入空间类型：大于 1 是球面，等于 1 是欧氏平面，小于 1 是双曲平面。这个配置落在双曲情形。
+
+`init()` 根据 `p/q/r` 计算三个反射平面的法线：`na` 隐含为 `(1,0,0)`，`nb`、`nc` 由角度 `pi/p`、`pi/q`、`pi/r` 推出。随后求三角形顶点 `pA/pB/pC`，并用动画权重 `U/V/W` 组合出当前 vertex `p`。`animUVW` 让这些权重随时间变化，因此 tiling 的内部基点会缓慢漂移。
+
+`fold(pos)` 是反射群核心。它迭代 20 次，先对 x 取绝对值，再分别对 `nb`、`nc` 半空间做反射，把任意点折回基本三角域。这个折叠过程相当于重复应用 Coxeter 反射。
+
+`color(pos)` 先把 2D uv 通过 stereographic/Poincare 公式映射到三维模型坐标 `z3`。双曲情形下，圆盘外直接返回白色。圆盘内先调用 `fold` 折回基本域，再用 `dist2Segments` 计算到三条反射边的距离，并通过 `smoothstep` 做抗锯齿黑线。边界处还额外用 `(1-r)` 平滑去掉圆盘边缘锯齿。
+
+## 重写简介
+
+一个 Coxeter triangle group tiling shader。它根据 `p/q/r` 判断球面、欧氏或双曲空间，构造反射平面并反复折叠点到基本三角域，再用到三条边的距离绘制抗锯齿 tiling 线。
+
+## 可复用技巧
+
+- 三角群 tiling 可以用“反射折叠到基本域 + 画基本域边界”实现。
+- 同一套代码可根据 `1/p+1/q+1/r` 切换球面、欧氏和双曲度量。
+- Poincare disk 外圈锯齿需要单独按半径做平滑。
+- 顶点 barycentric 权重动画能让数学图案有连续变化。
+
+## 局限
+
+- 当前输出是黑白线稿，材质和填色需要另加规则。
+- 参数变化会改变空间类型，部分组合需要重新调线宽和抗锯齿。
+- 代码依赖非欧度量推导，阅读门槛高于普通 2D tiling。
