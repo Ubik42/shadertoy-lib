@@ -37,3 +37,11 @@ deep_status: reviewed_visual_and_code
 - 树林是高度/颜色近似，不是独立树模型。
 - 早期 terrain renderer 风格明显，近景细节和现代 PBR 地形仍有差距。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 Top 审计、missing musicstream、程序山地/森林/海岸综合样本和复杂 terrain renderer；需要确认音频声明、纹理依赖和许可边界。
+- Pass / 状态结构：单 Image pass。`Terrain` 用多层旋转 noise 生成低成本高度场，`Map` 把 `p.y-h` 作为地形距离并用 `Trees` 叠树线，`Terrain2` 给法线和材质更高精度；`Scene` 先按高度差粗步进，命中后 `BinarySubdivision` 二分细化地表；`GetSky/GetClouds/TerrainColour` 负责太阳、淡云、水面、树带、岩面、雾化和后期色调。
+- 资源判断：没有模型资源；`iChannel1` 纹理参与地形/水面细节采样。外部 musicstream ch0 在 `shader.json` 中声明，但源码没有采样 `iChannel0`，不影响视觉主体。
+- 当前预览问题：截图可信；音频缺口只影响资源完整性记录，复用风险主要来自 CC BY-NC-SA 3.0 和早期地形 renderer 参数耦合。
+- 后续排查动作：导出 Terrain/TreeLine/Water/Fog 分层截图；知识库拆“height-field march plus binary subdivision”“tree-line from height/noise/slope”“terrain pass precision split”三个条目。

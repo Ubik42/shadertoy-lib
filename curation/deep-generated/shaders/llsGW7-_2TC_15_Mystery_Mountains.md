@@ -36,3 +36,11 @@ deep_status: reviewed_visual_and_code
 - 依赖纹理输入，不是纯数学山体。
 - 没有地表材质、相机控制或真实光照。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 Top 审计、missing musicstream、2TC 极短代码、山脉/雾化主题和 preview capability gap；需要区分视觉依赖和观看语境。
+- Pass / 状态结构：单 Image pass，源码只有 468 字符。宏 `F` 连续对 `iChannel0` 做多频采样并累加到 `t`，循环里 `p += d` 做固定步进，`if(t.x > p.y*.007+1.3) break` 把纹理高度当山体命中条件；颜色 `c = 1. + d.x - t*i` 直接用步进深度和高度层叠出蓝灰远山。
+- 资源判断：`iChannel0` 纹理是视觉必需输入；外部 musicstream ch1 在 `shader.json` 中声明，但源码没有采样 `iChannel1`，不参与山体或色彩。
+- 当前预览问题：静帧可信；外部音频缺口不影响画面复查，真正的复现风险是极短代码可读性和纹理依赖。
+- 后续排查动作：保存宏展开版，导出不同纹理/步数下的山脊对照；知识库拆“tiny height-field raymarch”“texture octave macro compression”“depth-as-mountain-fog coloring”三个条目。

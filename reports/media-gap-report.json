@@ -46,7 +46,6 @@
         "texture": 2
       },
       "topics": [
-        "volumetric-clouds",
         "multi-pass-feedback",
         "audio-sound",
         "texture-media",
@@ -240,7 +239,6 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
-        "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
         "multi-pass-feedback",
@@ -346,7 +344,6 @@
       "topics": [
         "raymarching-sdf",
         "procedural-noise",
-        "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
         "space-energy",
@@ -550,7 +547,6 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "fractal-folding",
-        "volumetric-clouds",
         "postprocessing",
         "space-energy",
         "audio-sound",
@@ -650,11 +646,11 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
-        "volumetric-clouds",
         "lighting-materials",
         "patterns-geometry",
         "audio-sound",
-        "interaction-game-ui"
+        "interaction-game-ui",
+        "texture-media"
       ],
       "missing_inputs": [
         {
@@ -782,7 +778,6 @@
       "topics": [
         "raymarching-sdf",
         "procedural-noise",
-        "volumetric-clouds",
         "lighting-materials",
         "multi-pass-feedback",
         "space-energy",
@@ -817,7 +812,6 @@
       "topics": [
         "raymarching-sdf",
         "procedural-noise",
-        "volumetric-clouds",
         "lighting-materials",
         "multi-pass-feedback",
         "patterns-geometry",
@@ -1554,7 +1548,6 @@
       "topics": [
         "raymarching-sdf",
         "procedural-noise",
-        "volumetric-clouds",
         "lighting-materials",
         "space-energy",
         "audio-sound"
@@ -1654,7 +1647,6 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
-        "volumetric-clouds",
         "patterns-geometry",
         "audio-sound",
         "interaction-game-ui",
@@ -1729,7 +1721,6 @@
       },
       "topics": [
         "raymarching-sdf",
-        "volumetric-clouds",
         "water-terrain-nature",
         "postprocessing",
         "multi-pass-feedback",
@@ -1869,7 +1860,6 @@
         "musicstream": 1
       },
       "topics": [
-        "volumetric-clouds",
         "postprocessing",
         "multi-pass-feedback",
         "space-energy",
@@ -1905,7 +1895,6 @@
       },
       "topics": [
         "raymarching-sdf",
-        "volumetric-clouds",
         "water-terrain-nature",
         "multi-pass-feedback",
         "patterns-geometry",

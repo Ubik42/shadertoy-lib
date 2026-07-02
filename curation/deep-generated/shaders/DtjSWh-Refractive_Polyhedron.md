@@ -37,3 +37,11 @@ Image pass 更偏后期摄影效果，包含 `DpthFld`、`bloomBlur`、`bokeh` �
 - 文档当前对视觉效果依赖缩略图和源码推断。
 - 玻璃/折射效果通常对采样和后期参数敏感，迁移时容易变黑或过曝。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 Top 审计、多 pass feedback、preview failed、玻璃折射/反射主题和摄影后期；需要把黑屏归因拆到 Buffer 初始化、反馈和后期链路。
+- Pass / 状态结构：Buffer A 是主渲染 pass，`opIcosahedron/map/trace` 构造多面体 SDF，`getNormal/texBump/softShadow/calcAO` 做表面扰动、阴影和 AO；主循环根据 hit 材质计算反射、折射、环境 cubemap、纹理墙面和 ray power，并读取上一帧 buffer 做抗锯齿/历史稳定。Image pass 读取 Buffer A，叠加 bokeh、景深、bloom blur 和最终色彩。
+- 资源判断：没有模型资源；依赖本地 texture x2、cubemap x1 和 Buffer A 反馈。视觉失败更可能来自初始帧、分辨率、反馈状态或后期曝光，而不是缺少外部媒体。
+- 当前预览问题：本地样张近黑，不足以验证最终外观；源码足以确认目标是暗场折射/反射多面体摄影效果。
+- 后续排查动作：固定时间导出 Buffer A 原始图、Image 后期图和禁用反馈图；知识库拆“refractive ray state inside SDF object”“cubemap reflection with texture bump”“bokeh post pass over buffer render”三个条目。

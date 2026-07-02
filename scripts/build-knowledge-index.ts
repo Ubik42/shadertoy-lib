@@ -220,7 +220,7 @@ const topicRules: TopicRule[] = [
     terms: [
       /\bvolumetric\b/i,
       /\bvolume\s+(?:render|ray|march|trace|density|fog|cloud|media|scattering)/i,
-      /cloud/i,
+      /\bclouds?\b/i,
       /fog/i,
       /mist/i,
       /smoke/i,

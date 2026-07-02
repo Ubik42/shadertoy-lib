@@ -36,3 +36,12 @@ deep_status: reviewed_visual_and_code
 - 场景是面板集合，没有真实电子逻辑或交互。
 - 组件类型高度定制，扩展需要继续补模块。
 - 远景密度高，局部细节依赖固定视角。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 Top 审计、missing musicstream、media-runtime-audit 和复杂模块化 SDF；需要确认外部音频是否参与画面，以及是否只是氛围标签。
+- Pass / 状态结构：单 Image pass。`dogrid` 沿射线切换当前设备格子，`pcg3df` 给 cell 稳定随机，`map(p, grid)` 按格子类型生成 speaker、EQ、kaosspad、knob、fader、button、meter、jack 等 SDF 面板模块；主循环在 cell boundary 和 SDF 距离之间取较小步长，命中后用 `nmap` 做法线，用材质编号区分面板、LED、旋钮和发光。
+- 资源判断：没有模型或贴图资源；外部 musicstream ch0 被实际采样，`texture(iChannel0, vec2(march.grid.h.z,0)).x` 驱动 LED 条的点亮高度。缺音频时主体控制台仍能渲染，但部分音频响应会退化成 fallback 或静态表现。
+- 当前预览问题：静帧可信；资源缺口集中在音频流，不影响模块化 SDF 结构判断。
+- 后续排查动作：导出有 synthetic FFT 和无音频两种对照；知识库拆“grid-cell procedural device generator”“audio-driven LED material channel”“cell boundary stepping for panel fields”三个条目。

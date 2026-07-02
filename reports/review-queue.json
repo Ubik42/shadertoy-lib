@@ -6,289 +6,28 @@
   "totals": {
     "shader_count": 663,
     "queued_count": 345,
-    "p0": 35,
-    "p1": 154,
-    "p2": 156
+    "p0": 29,
+    "p1": 158,
+    "p2": 158
   },
   "counts_by_category": {
-    "complex-technique": 242,
+    "complex-technique": 230,
     "top-200-audit": 200,
     "multi-pass-feedback": 169,
     "preview-capability-gap": 105,
     "media-runtime-audit": 99,
+    "second-pass-reviewed": 64,
     "preview-or-render-issue": 59,
-    "second-pass-reviewed": 59,
     "interaction-audit": 58,
     "missing-media": 56,
     "rights-risk-review": 20
   },
   "counts_by_priority": {
-    "P0": 35,
-    "P1": 154,
-    "P2": 156
+    "P0": 29,
+    "P1": 158,
+    "P2": 158
   },
   "queue": [
-    {
-      "id": "cs2GWD",
-      "name": "20221105_inercia intended one",
-      "zh_subtitle": "livecoding/音乐主题的程序化电子控制台 shader",
-      "author": "0b5vr",
-      "likes": 559,
-      "sequence": 49,
-      "priority": "P0",
-      "score": 68,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 49).",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/cs2GWD",
-      "document_path": "curation/deep-generated/shaders/cs2GWD-20221105_inercia_intended_one.md",
-      "local_folder": "assets/love-top-1000/000559-cs2GWD-20221105_inercia_intended_one",
-      "render_sample": "artifacts/render-samples/cs2GWD-20221105_inercia_intended_one.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "patterns-geometry",
-        "audio-sound",
-        "interaction-game-ui"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/artbyform/dubstep-2-emotional-clap"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "llsGW7",
-      "name": "[2TC 15] Mystery Mountains",
-      "zh_subtitle": "极限压缩的程序化山脉 shader",
-      "author": "Dave_Hoskins",
-      "likes": 458,
-      "sequence": 73,
-      "priority": "P0",
-      "score": 68,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 73).",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/llsGW7",
-      "document_path": "curation/deep-generated/shaders/llsGW7-_2TC_15_Mystery_Mountains.md",
-      "local_folder": "assets/love-top-1000/000458-llsGW7-_2TC_15_Mystery_Mountains",
-      "render_sample": "artifacts/render-samples/llsGW7-_2TC_15_Mystery_Mountains.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "audio-sound",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/shadowfaxdub/shadowfax-only-me?in=gomakeart/sets/windham-hill"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4slGD4",
-      "name": "Mountains",
-      "zh_subtitle": "程序山脉/森林海岸地形 shader",
-      "author": "Dave_Hoskins",
-      "likes": 304,
-      "sequence": 150,
-      "priority": "P0",
-      "score": 68,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 150).",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4slGD4",
-      "document_path": "curation/deep-generated/shaders/4slGD4-Mountains.md",
-      "local_folder": "assets/love-top-1000/000304-4slGD4-Mountains",
-      "render_sample": "artifacts/render-samples/4slGD4-Mountains.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/zzzzra/zzzzra-conclusion-wip"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "DtjSWh",
-      "name": "Refractive Polyhedron",
-      "zh_subtitle": "以折射多面体为主体的玻璃感 shader",
-      "author": "Shane",
-      "likes": 272,
-      "sequence": 189,
-      "priority": "P0",
-      "score": 67,
-      "categories": [
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 189).",
-        "Deep status needs follow-up: reviewed_code_preview_failed.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/DtjSWh",
-      "document_path": "curation/deep-generated/shaders/DtjSWh-Refractive_Polyhedron.md",
-      "local_folder": "assets/love-top-1000/000272-DtjSWh-Refractive_Polyhedron",
-      "render_sample": "artifacts/render-samples/DtjSWh-Refractive_Polyhedron.png",
-      "deep_status": "reviewed_code_preview_failed",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "cubemap": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ssjyWc",
-      "name": "Lover 2",
-      "zh_subtitle": "多 buffer 的生成式一笔画曲线 shader",
-      "author": "FabriceNeyret2",
-      "likes": 513,
-      "sequence": 54,
-      "priority": "P0",
-      "score": 66,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 54).",
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ssjyWc",
-      "document_path": "curation/deep-generated/shaders/ssjyWc-Lover_2.md",
-      "local_folder": "assets/love-top-1000/000513-ssjyWc-Lover_2",
-      "render_sample": "artifacts/render-samples/ssjyWc-Lover_2.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 14,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
     {
       "id": "WdVXWy",
       "name": "molten bismuth",
@@ -446,68 +185,6 @@
       },
       "missing_media_inputs": [],
       "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "wtS3W3",
-      "name": "Sunset Drive Unlimited",
-      "zh_subtitle": "Shadertoy 内的可玩 synthwave endles...",
-      "author": "spolsh",
-      "likes": 212,
-      "sequence": 326,
-      "priority": "P0",
-      "score": 64,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wtS3W3",
-      "document_path": "curation/deep-generated/shaders/wtS3W3-Sunset_Drive_Unlimited.md",
-      "local_folder": "assets/love-top-1000/000212-wtS3W3-Sunset_Drive_Unlimited",
-      "render_sample": "artifacts/render-samples/wtS3W3-Sunset_Drive_Unlimited.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 6,
-        "keyboard": 1,
-        "musicstream": 1,
-        "texture": 3
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/rombo_rama/lifelike-so-electric"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
       "second_pass_reviewed": false
     },
     {
@@ -1893,64 +1570,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "lsKGDW",
-      "name": "oilArt",
-      "zh_subtitle": "把图像藏进音频再在 shader 中解码的实验",
-      "author": "and",
-      "likes": 349,
-      "sequence": 123,
-      "priority": "P1",
-      "score": 91,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "second-pass-reviewed",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 123).",
-        "Deep status needs follow-up: reviewed_code_render_limited.",
-        "Preview capability is missing-media.",
-        "2 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lsKGDW",
-      "document_path": "curation/deep-generated/shaders/lsKGDW-oilArt.md",
-      "local_folder": "assets/love-top-1000/000349-lsKGDW-oilArt",
-      "render_sample": "artifacts/render-samples/lsKGDW-oilArt.png",
-      "deep_status": "reviewed_code_render_limited",
-      "preview_capability": "missing-media",
-      "topics": [
-        "volumetric-clouds",
-        "multi-pass-feedback",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 7,
-        "musicstream": 2,
-        "texture": 2
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/user-470401467/st-image-2e",
-        "musicstream:ch0:https://soundcloud.com/user-470401467/st-image-2e-3"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": true
-    },
-    {
       "id": "MtcGDH",
       "name": "[SH16C] Voxel Game",
       "zh_subtitle": "完全在 Shadertoy 多 pass 中运行的体素游戏原型",
@@ -2007,6 +1626,61 @@
       },
       "missing_media_inputs": [
         "musicstream:ch3:https://soundcloud.com/bitesizekid/minecraft-background-music"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "lsKGDW",
+      "name": "oilArt",
+      "zh_subtitle": "把图像藏进音频再在 shader 中解码的实验",
+      "author": "and",
+      "likes": 349,
+      "sequence": 123,
+      "priority": "P1",
+      "score": 83,
+      "categories": [
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 123).",
+        "Deep status needs follow-up: reviewed_code_render_limited.",
+        "Preview capability is missing-media.",
+        "2 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lsKGDW",
+      "document_path": "curation/deep-generated/shaders/lsKGDW-oilArt.md",
+      "local_folder": "assets/love-top-1000/000349-lsKGDW-oilArt",
+      "render_sample": "artifacts/render-samples/lsKGDW-oilArt.png",
+      "deep_status": "reviewed_code_render_limited",
+      "preview_capability": "missing-media",
+      "topics": [
+        "multi-pass-feedback",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 3,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 7,
+        "musicstream": 2,
+        "texture": 2
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/user-470401467/st-image-2e",
+        "musicstream:ch0:https://soundcloud.com/user-470401467/st-image-2e-3"
       ],
       "rights_flags": [],
       "second_pass_reviewed": true
@@ -2129,256 +1803,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "Xs2fWD",
-      "name": "[SH17B] Pixel Shader Dungeon",
-      "zh_subtitle": "在 shader buffer 里实现的回合制像素地牢",
-      "author": "knarkowicz",
-      "likes": 236,
-      "sequence": 255,
-      "priority": "P1",
-      "score": 75,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "second-pass-reviewed"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xs2fWD",
-      "document_path": "curation/deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md",
-      "local_folder": "assets/love-top-1000/000236-Xs2fWD-_SH17B_Pixel_Shader_Dungeon",
-      "render_sample": "artifacts/render-samples/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 12,
-        "keyboard": 1,
-        "musicstream": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/space_lion/diablo-ost-matt-uelmen-into-town"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": true
-    },
-    {
-      "id": "XltGDr",
-      "name": "[SH16C] Contra",
-      "zh_subtitle": "多 buffer 的完整 2D 横版游戏 shader",
-      "author": "knarkowicz",
-      "likes": 189,
-      "sequence": 398,
-      "priority": "P1",
-      "score": 75,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "second-pass-reviewed"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XltGDr",
-      "document_path": "curation/deep-generated/shaders/XltGDr-_SH16C_Contra.md",
-      "local_folder": "assets/love-top-1000/000189-XltGDr-_SH16C_Contra",
-      "render_sample": "artifacts/render-samples/XltGDr-_SH16C_Contra.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "missing-media",
-      "topics": [
-        "volumetric-clouds",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 7,
-        "keyboard": 1,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/somari_musics/nes_contra_jungle-stage"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": true
-    },
-    {
-      "id": "4dKXDG",
-      "name": "Crossy Penguin [MIGJRV]",
-      "zh_subtitle": "把 Crossy Road 简化成 Shadertoy 多 p...",
-      "author": "RobotPenguin",
-      "likes": 180,
-      "sequence": 447,
-      "priority": "P1",
-      "score": 75,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "second-pass-reviewed"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dKXDG",
-      "document_path": "curation/deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md",
-      "local_folder": "assets/love-top-1000/000180-4dKXDG-Crossy_Penguin_MIGJRV_",
-      "render_sample": "artifacts/render-samples/4dKXDG-Crossy_Penguin_MIGJRV_.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "keyboard": 1,
-        "musicstream": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/kade-kalka/the-oyster-groove"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": true
-    },
-    {
-      "id": "lldGDr",
-      "name": "[SH16C] Doom",
-      "zh_subtitle": "把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...",
-      "author": "P_Malin",
-      "likes": 160,
-      "sequence": 556,
-      "priority": "P1",
-      "score": 75,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "second-pass-reviewed"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lldGDr",
-      "document_path": "curation/deep-generated/shaders/lldGDr-_SH16C_Doom.md",
-      "local_folder": "assets/love-top-1000/000160-lldGDr-_SH16C_Doom",
-      "render_sample": "artifacts/render-samples/lldGDr-_SH16C_Doom.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 13,
-        "keyboard": 1,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/plasma3/doom-remix-at-dooms-gate-level-1-theme-e1m1"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": true
-    },
-    {
       "id": "fljBWc",
       "name": "Liquid Toy",
       "zh_subtitle": "反馈式假液体高度场",
@@ -2488,6 +1912,244 @@
         "keyboard": 1
       },
       "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "Xs2fWD",
+      "name": "[SH17B] Pixel Shader Dungeon",
+      "zh_subtitle": "在 shader buffer 里实现的回合制像素地牢",
+      "author": "knarkowicz",
+      "likes": 236,
+      "sequence": 255,
+      "priority": "P1",
+      "score": 67,
+      "categories": [
+        "interaction-audit",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_limited.",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses music/musicstream FFT input.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Xs2fWD",
+      "document_path": "curation/deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md",
+      "local_folder": "assets/love-top-1000/000236-Xs2fWD-_SH17B_Pixel_Shader_Dungeon",
+      "render_sample": "artifacts/render-samples/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.png",
+      "deep_status": "reviewed_code_preview_limited",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "water-terrain-nature",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 12,
+        "keyboard": 1,
+        "musicstream": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch3:https://soundcloud.com/space_lion/diablo-ost-matt-uelmen-into-town"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XltGDr",
+      "name": "[SH16C] Contra",
+      "zh_subtitle": "多 buffer 的完整 2D 横版游戏 shader",
+      "author": "knarkowicz",
+      "likes": 189,
+      "sequence": 398,
+      "priority": "P1",
+      "score": 67,
+      "categories": [
+        "interaction-audit",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_limited.",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses music/musicstream FFT input.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XltGDr",
+      "document_path": "curation/deep-generated/shaders/XltGDr-_SH16C_Contra.md",
+      "local_folder": "assets/love-top-1000/000189-XltGDr-_SH16C_Contra",
+      "render_sample": "artifacts/render-samples/XltGDr-_SH16C_Contra.png",
+      "deep_status": "reviewed_code_preview_limited",
+      "preview_capability": "missing-media",
+      "topics": [
+        "postprocessing",
+        "multi-pass-feedback",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 7,
+        "keyboard": 1,
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch3:https://soundcloud.com/somari_musics/nes_contra_jungle-stage"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4dKXDG",
+      "name": "Crossy Penguin [MIGJRV]",
+      "zh_subtitle": "把 Crossy Road 简化成 Shadertoy 多 p...",
+      "author": "RobotPenguin",
+      "likes": 180,
+      "sequence": 447,
+      "priority": "P1",
+      "score": 67,
+      "categories": [
+        "interaction-audit",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_limited.",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses music/musicstream FFT input.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4dKXDG",
+      "document_path": "curation/deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md",
+      "local_folder": "assets/love-top-1000/000180-4dKXDG-Crossy_Penguin_MIGJRV_",
+      "render_sample": "artifacts/render-samples/4dKXDG-Crossy_Penguin_MIGJRV_.png",
+      "deep_status": "reviewed_code_preview_limited",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 4,
+        "keyboard": 1,
+        "musicstream": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [
+        "musicstream:ch3:https://soundcloud.com/kade-kalka/the-oyster-groove"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "lldGDr",
+      "name": "[SH16C] Doom",
+      "zh_subtitle": "把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...",
+      "author": "P_Malin",
+      "likes": 160,
+      "sequence": 556,
+      "priority": "P1",
+      "score": 67,
+      "categories": [
+        "interaction-audit",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses music/musicstream FFT input.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lldGDr",
+      "document_path": "curation/deep-generated/shaders/lldGDr-_SH16C_Doom.md",
+      "local_folder": "assets/love-top-1000/000160-lldGDr-_SH16C_Doom",
+      "render_sample": "artifacts/render-samples/lldGDr-_SH16C_Doom.png",
+      "deep_status": "reviewed_code_local_preview_issue",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 13,
+        "keyboard": 1,
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch3:https://soundcloud.com/plasma3/doom-remix-at-dooms-gate-level-1-theme-e1m1"
+      ],
       "rights_flags": [],
       "second_pass_reviewed": true
     },
@@ -2817,63 +2479,6 @@
       },
       "missing_media_inputs": [],
       "rights_flags": [],
-      "second_pass_reviewed": true
-    },
-    {
-      "id": "7lcczj",
-      "name": "[4k] Fantasy Escape",
-      "zh_subtitle": "Pico-8 风格 4k intro 时间轴 shader",
-      "author": "NuSan",
-      "likes": 148,
-      "sequence": 645,
-      "priority": "P1",
-      "score": 59,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "second-pass-reviewed"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_visual_and_code_musicstream_limited.",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/7lcczj",
-      "document_path": "curation/deep-generated/shaders/7lcczj-_4k_Fantasy_Escape.md",
-      "local_folder": "assets/love-top-1000/000148-7lcczj-_4k_Fantasy_Escape",
-      "render_sample": "artifacts/render-samples/7lcczj-_4k_Fantasy_Escape.png",
-      "deep_status": "reviewed_visual_and_code_musicstream_limited",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "volumetric-clouds",
-        "postprocessing",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/nusan_fx/fantasy-escape"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
       "second_pass_reviewed": true
     },
     {
@@ -3445,6 +3050,65 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "wtS3W3",
+      "name": "Sunset Drive Unlimited",
+      "zh_subtitle": "Shadertoy 内的可玩 synthwave endles...",
+      "author": "spolsh",
+      "likes": 212,
+      "sequence": 326,
+      "priority": "P1",
+      "score": 56,
+      "categories": [
+        "interaction-audit",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses music/musicstream FFT input.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior."
+      ],
+      "source_url": "https://www.shadertoy.com/view/wtS3W3",
+      "document_path": "curation/deep-generated/shaders/wtS3W3-Sunset_Drive_Unlimited.md",
+      "local_folder": "assets/love-top-1000/000212-wtS3W3-Sunset_Drive_Unlimited",
+      "render_sample": "artifacts/render-samples/wtS3W3-Sunset_Drive_Unlimited.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "water-terrain-nature",
+        "postprocessing",
+        "multi-pass-feedback",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 6,
+        "keyboard": 1,
+        "musicstream": 1,
+        "texture": 3
+      },
+      "missing_media_inputs": [
+        "musicstream:ch3:https://soundcloud.com/rombo_rama/lifelike-so-electric"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
       "id": "Ws2cDD",
       "name": "[4k] Sync Cord - Revision 2020",
       "zh_subtitle": "音乐同步的 4k intro 风格 buffered rayt...",
@@ -3924,59 +3588,6 @@
       "second_pass_reviewed": false
     },
     {
-      "id": "wdGXzK",
-      "name": "Wait.. what? CyberTruck!",
-      "zh_subtitle": "手工 SDF 建模的 Cybertruck 霓虹展示",
-      "author": "BigWIngs",
-      "likes": 198,
-      "sequence": 367,
-      "priority": "P1",
-      "score": 54,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wdGXzK",
-      "document_path": "curation/deep-generated/shaders/wdGXzK-Wait.._what_CyberTruck_.md",
-      "local_folder": "assets/love-top-1000/000198-wdGXzK-Wait.._what_CyberTruck_",
-      "render_sample": "artifacts/render-samples/wdGXzK-Wait.._what_CyberTruck_.png",
-      "deep_status": "reviewed_visual_and_code_cc_by_nc_sa_3",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "space-energy",
-        "audio-sound"
-      ],
-      "pass_types": {
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/weareallsynners/cyberpunk"
-      ],
-      "rights_flags": [
-        "cc_by_nc_sa",
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "wdBGWD",
       "name": "Mist by Ohno! - part2",
       "zh_subtitle": "4KB demo 风格的时间编排 raymarch shader",
@@ -4023,61 +3634,6 @@
       },
       "missing_media_inputs": [
         "musicstream:ch0:https://soundcloud.com/deejay-arvy/mist-4k-intro-by-ohno"
-      ],
-      "rights_flags": [
-        "cc_by_nc_sa",
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4s33zf",
-      "name": "Over the Moon",
-      "zh_subtitle": "纯 2D 月夜冬林 shader",
-      "author": "BigWIngs",
-      "likes": 152,
-      "sequence": 610,
-      "priority": "P1",
-      "score": 54,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4s33zf",
-      "document_path": "curation/deep-generated/shaders/4s33zf-Over_the_Moon.md",
-      "local_folder": "assets/love-top-1000/000152-4s33zf-Over_the_Moon",
-      "render_sample": "artifacts/render-samples/4s33zf-Over_the_Moon.png",
-      "deep_status": "reviewed_visual_and_code_cc_by_nc_sa",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "space-energy",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/shyprince/a-miserable-heart-piano"
       ],
       "rights_flags": [
         "cc_by_nc_sa",
@@ -5146,6 +4702,60 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "7lcczj",
+      "name": "[4k] Fantasy Escape",
+      "zh_subtitle": "Pico-8 风格 4k intro 时间轴 shader",
+      "author": "NuSan",
+      "likes": 148,
+      "sequence": 645,
+      "priority": "P1",
+      "score": 51,
+      "categories": [
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_visual_and_code_musicstream_limited.",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/7lcczj",
+      "document_path": "curation/deep-generated/shaders/7lcczj-_4k_Fantasy_Escape.md",
+      "local_folder": "assets/love-top-1000/000148-7lcczj-_4k_Fantasy_Escape",
+      "render_sample": "artifacts/render-samples/7lcczj-_4k_Fantasy_Escape.png",
+      "deep_status": "reviewed_visual_and_code_musicstream_limited",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "postprocessing",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/nusan_fx/fantasy-escape"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "MslGWN",
       "name": "Simplicity Galaxy",
       "zh_subtitle": "音乐响应的分形星云 shader",
@@ -6098,57 +5708,6 @@
       "second_pass_reviewed": false
     },
     {
-      "id": "wsl3WB",
-      "name": "Hexagone",
-      "zh_subtitle": "音频反应的六角线网 shader",
-      "author": "BigWIngs",
-      "likes": 192,
-      "sequence": 388,
-      "priority": "P1",
-      "score": 48,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wsl3WB",
-      "document_path": "curation/deep-generated/shaders/wsl3WB-Hexagone.md",
-      "local_folder": "assets/love-top-1000/000192-wsl3WB-Hexagone",
-      "render_sample": "artifacts/render-samples/wsl3WB-Hexagone.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "patterns-geometry",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/buku/front-to-back"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "4t2cR1",
       "name": "♫ Sailing Beyond - Hyper Tunnel",
       "zh_subtitle": "demoscene 风格的音乐隧道 shader",
@@ -6712,6 +6271,56 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "wdGXzK",
+      "name": "Wait.. what? CyberTruck!",
+      "zh_subtitle": "手工 SDF 建模的 Cybertruck 霓虹展示",
+      "author": "BigWIngs",
+      "likes": 198,
+      "sequence": 367,
+      "priority": "P1",
+      "score": 46,
+      "categories": [
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap",
+        "rights-risk-review"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Uses music/musicstream FFT input.",
+        "Rights/status flags require reuse caution."
+      ],
+      "source_url": "https://www.shadertoy.com/view/wdGXzK",
+      "document_path": "curation/deep-generated/shaders/wdGXzK-Wait.._what_CyberTruck_.md",
+      "local_folder": "assets/love-top-1000/000198-wdGXzK-Wait.._what_CyberTruck_",
+      "render_sample": "artifacts/render-samples/wdGXzK-Wait.._what_CyberTruck_.png",
+      "deep_status": "reviewed_visual_and_code_cc_by_nc_sa_3",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "space-energy",
+        "audio-sound"
+      ],
+      "pass_types": {
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/weareallsynners/cyberpunk"
+      ],
+      "rights_flags": [
+        "cc_by_nc_sa",
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
       "id": "3ty3Dy",
       "name": "Crowdy waves 2",
       "zh_subtitle": "多 buffer 的 Voronoi 粒子追踪 shader",
@@ -6910,6 +6519,58 @@
       },
       "missing_media_inputs": [],
       "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "4s33zf",
+      "name": "Over the Moon",
+      "zh_subtitle": "纯 2D 月夜冬林 shader",
+      "author": "BigWIngs",
+      "likes": 152,
+      "sequence": 610,
+      "priority": "P1",
+      "score": 46,
+      "categories": [
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap",
+        "rights-risk-review"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Uses music/musicstream FFT input.",
+        "Rights/status flags require reuse caution."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4s33zf",
+      "document_path": "curation/deep-generated/shaders/4s33zf-Over_the_Moon.md",
+      "local_folder": "assets/love-top-1000/000152-4s33zf-Over_the_Moon",
+      "render_sample": "artifacts/render-samples/4s33zf-Over_the_Moon.png",
+      "deep_status": "reviewed_visual_and_code_cc_by_nc_sa",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/shyprince/a-miserable-heart-piano"
+      ],
+      "rights_flags": [
+        "cc_by_nc_sa",
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
@@ -7280,6 +6941,63 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "llsGW7",
+      "name": "[2TC 15] Mystery Mountains",
+      "zh_subtitle": "极限压缩的程序化山脉 shader",
+      "author": "Dave_Hoskins",
+      "likes": 458,
+      "sequence": 73,
+      "priority": "P1",
+      "score": 44,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 73).",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/llsGW7",
+      "document_path": "curation/deep-generated/shaders/llsGW7-_2TC_15_Mystery_Mountains.md",
+      "local_folder": "assets/love-top-1000/000458-llsGW7-_2TC_15_Mystery_Mountains",
+      "render_sample": "artifacts/render-samples/llsGW7-_2TC_15_Mystery_Mountains.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "audio-sound",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch1:https://soundcloud.com/shadowfaxdub/shadowfax-only-me?in=gomakeart/sets/windham-hill"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "4sK3RD",
       "name": "Rock-Paper-Scissor-4D",
       "zh_subtitle": "四通道循环反应扩散反馈系统",
@@ -7368,6 +7086,64 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "4slGD4",
+      "name": "Mountains",
+      "zh_subtitle": "程序山脉/森林海岸地形 shader",
+      "author": "Dave_Hoskins",
+      "likes": 304,
+      "sequence": 150,
+      "priority": "P1",
+      "score": 44,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 150).",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4slGD4",
+      "document_path": "curation/deep-generated/shaders/4slGD4-Mountains.md",
+      "local_folder": "assets/love-top-1000/000304-4slGD4-Mountains",
+      "render_sample": "artifacts/render-samples/4slGD4-Mountains.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/zzzzra/zzzzra-conclusion-wip"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "MdG3Dd",
@@ -7608,6 +7384,53 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "DtjSWh",
+      "name": "Refractive Polyhedron",
+      "zh_subtitle": "以折射多面体为主体的玻璃感 shader",
+      "author": "Shane",
+      "likes": 272,
+      "sequence": 189,
+      "priority": "P1",
+      "score": 43,
+      "categories": [
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 189).",
+        "Deep status needs follow-up: reviewed_code_preview_failed.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/DtjSWh",
+      "document_path": "curation/deep-generated/shaders/DtjSWh-Refractive_Polyhedron.md",
+      "local_folder": "assets/love-top-1000/000272-DtjSWh-Refractive_Polyhedron",
+      "render_sample": "artifacts/render-samples/DtjSWh-Refractive_Polyhedron.png",
+      "deep_status": "reviewed_code_preview_failed",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "cubemap": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "XtlSD7",
       "name": "[SIG15] Mario World 1-1",
       "zh_subtitle": "完整的单 shader NES Mario 1-1 复刻",
@@ -7652,6 +7475,62 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "ssjyWc",
+      "name": "Lover 2",
+      "zh_subtitle": "多 buffer 的生成式一笔画曲线 shader",
+      "author": "FabriceNeyret2",
+      "likes": 513,
+      "sequence": 54,
+      "priority": "P1",
+      "score": 42,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 54).",
+        "Preview capability is visual-only.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ssjyWc",
+      "document_path": "curation/deep-generated/shaders/ssjyWc-Lover_2.md",
+      "local_folder": "assets/love-top-1000/000513-ssjyWc-Lover_2",
+      "render_sample": "artifacts/render-samples/ssjyWc-Lover_2.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 14,
+        "keyboard": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "4tjGRh",
@@ -7999,70 +7878,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
-    },
-    {
-      "id": "lldyWn",
-      "name": "[SH18] BabyToy",
-      "zh_subtitle": "胎儿羊膜 SDF 有机体 shader",
-      "author": "BigWIngs",
-      "likes": 151,
-      "sequence": 615,
-      "priority": "P1",
-      "score": 42,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "rights-risk-review",
-        "second-pass-reviewed"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Rights/status flags require reuse caution.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lldyWn",
-      "document_path": "curation/deep-generated/shaders/lldyWn-_SH18_BabyToy.md",
-      "local_folder": "assets/love-top-1000/000151-lldyWn-_SH18_BabyToy",
-      "render_sample": "artifacts/render-samples/lldyWn-_SH18_BabyToy.png",
-      "deep_status": "reviewed_visual_and_code_cc_by_nc_sa_3",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch2:https://soundcloud.com/thyveils/mountain-and-cloud"
-      ],
-      "rights_flags": [
-        "cc_by_nc_sa",
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true
     },
     {
       "id": "wl3czN",
@@ -9342,6 +9157,54 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "wsl3WB",
+      "name": "Hexagone",
+      "zh_subtitle": "音频反应的六角线网 shader",
+      "author": "BigWIngs",
+      "likes": 192,
+      "sequence": 388,
+      "priority": "P1",
+      "score": 40,
+      "categories": [
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Uses music/musicstream FFT input."
+      ],
+      "source_url": "https://www.shadertoy.com/view/wsl3WB",
+      "document_path": "curation/deep-generated/shaders/wsl3WB-Hexagone.md",
+      "local_folder": "assets/love-top-1000/000192-wsl3WB-Hexagone",
+      "render_sample": "artifacts/render-samples/wsl3WB-Hexagone.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "patterns-geometry",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/buku/front-to-back"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
       "id": "Ms2fWW",
       "name": "[SH17B] HellCarting",
       "zh_subtitle": "4k/比赛风格的地狱隧道飞行 shader",
@@ -9828,6 +9691,59 @@
       },
       "missing_media_inputs": [
         "musicstream:ch0:https://soundcloud.com/zefora/cheyah"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "cs2GWD",
+      "name": "20221105_inercia intended one",
+      "zh_subtitle": "livecoding/音乐主题的程序化电子控制台 shader",
+      "author": "0b5vr",
+      "likes": 559,
+      "sequence": 49,
+      "priority": "P2",
+      "score": 36,
+      "categories": [
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 49).",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/cs2GWD",
+      "document_path": "curation/deep-generated/shaders/cs2GWD-20221105_inercia_intended_one.md",
+      "local_folder": "assets/love-top-1000/000559-cs2GWD-20221105_inercia_intended_one",
+      "render_sample": "artifacts/render-samples/cs2GWD-20221105_inercia_intended_one.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "patterns-geometry",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/artbyform/dubstep-2-emotional-clap"
       ],
       "rights_flags": [
         "reviewed_visual_and_code"
@@ -10643,6 +10559,67 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "lldyWn",
+      "name": "[SH18] BabyToy",
+      "zh_subtitle": "胎儿羊膜 SDF 有机体 shader",
+      "author": "BigWIngs",
+      "likes": 151,
+      "sequence": 615,
+      "priority": "P2",
+      "score": 34,
+      "categories": [
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "rights-risk-review",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses music/musicstream FFT input.",
+        "Rights/status flags require reuse caution.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lldyWn",
+      "document_path": "curation/deep-generated/shaders/lldyWn-_SH18_BabyToy.md",
+      "local_folder": "assets/love-top-1000/000151-lldyWn-_SH18_BabyToy",
+      "render_sample": "artifacts/render-samples/lldyWn-_SH18_BabyToy.png",
+      "deep_status": "reviewed_visual_and_code_cc_by_nc_sa_3",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch2:https://soundcloud.com/thyveils/mountain-and-cloud"
+      ],
+      "rights_flags": [
+        "cc_by_nc_sa",
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "XdG3Wc",

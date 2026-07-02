@@ -36,3 +36,12 @@ Common 定义 texture 访问宏 `A/B/C/D`、高斯核 `G1/G2`、`heart` 目标�
 - 自动截图只捕捉某个迭代状态，最终形态会随时间变化。
 - 多 buffer 反馈和键盘 reset 使复现比单 pass 复杂。
 - 线条可能交叉，作者描述里也提到仍有 crossings。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 Top 审计、interaction-audit、多 buffer feedback、keyboard reset 和生成式曲线/粒子链主题；需要说明它不是静态线稿，而是状态系统。
+- Pass / 状态结构：Common 定义 `A/B/C/D` buffer 采样、`G1/G2` 高斯核、`heart` 隐式目标、noise 和 `grad`。Buffer A 保存点列位置，首帧或空格键 `keyClick(32)` reset，然后用邻居约束、目标场和 D buffer 反馈更新点位；Buffer B 搜索附近最近点/线段，把 heart 场压进 w；Buffer C/D 做横向与纵向扩散混合；Image 只显示 `B(U).z`，把状态场转成黑底白线。
+- 资源判断：没有模型、贴图或外部音频；核心依赖是多帧 feedback 和 keyboard 输入。没有按空格时也会在首帧初始化，但交互 reset 是分析复现的重要能力。
+- 当前预览问题：静帧可信但只代表某个迭代状态；需要 settle 帧数和 reset 时刻记录，否则不同运行会有形态差异。
+- 后续排查动作：导出 reset 后 1/60/300 帧演化序列；知识库拆“feedback point-chain relaxation”“nearest-point buffer line rendering”“keyboard reset for generative state shaders”三个条目。
