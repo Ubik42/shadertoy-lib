@@ -1,0 +1,42 @@
+# Extruded Video Image
+
+```yaml
+id: tsdXDB
+name: Extruded Video Image
+author: Shane
+source_url: https://www.shadertoy.com/view/tsdXDB
+local_folder: assets/love-top-1000/000159-tsdXDB-Extruded_Video_Image
+render_sample: artifacts/render-samples/tsdXDB-Extruded_Video_Image.png
+deep_status: reviewed_code_local_preview_issue
+```
+
+## 视觉判断
+
+本地截图几乎全黑，未能得到原本应有的 extruded video/image 画面。源码明确依赖 `iChannel0` 视频/图像输入，当前本地样本更像是输入资源缺失或视频帧不可用时的输出。
+
+## 代码理解
+
+单 Image pass，但逻辑并不简单。注释说明它受 flockaroo 的 voxel video 启发，用 raymarched extrusion 做单 pass 版视频图像浮雕。源码默认开启 `SUBDIVIDE`、`SPARKLES` 和 `GRAYSCALE`，目标是把视频亮度变成立体方块高度。
+
+`getTex(p)` 从 `iChannel0` 采样视频纹理，并做宽高适配和颜色平方；`hm(p)` 把采样色转成灰度高度。`blocks(q3)` 是核心建模函数：屏幕平面按 1/16 尺度分块，每个格子的高度来自对应视频像素。高度先量化到 15 级左右，再通过 IQ 风格 box SDF 和 `opExtrusion` 生成从地板向上的方形柱。
+
+如果开启 `SUBDIVIDE`，函数还会采样当前大格四个角的高度。当高度差超过阈值时，把大格拆成四个小块，各自用对应高度挤出。这样平坦区域保持大像素块，高对比边缘自动细分，减少视频轮廓过糊。
+
+`map(p)` 把地面和 blocks 合并，并记录 `gID`/`objID`。`trace` 用最多 64 步 raymarch，步长乘 0.7 稳定前进。命中后计算法线、软阴影、AO、灯光和相机光；物体颜色来自视频采样或灰度，高度块上还可用 hash 加闪烁 sparkles。
+
+## 重写简介
+
+一个把视频亮度转成 3D 挤出像素柱的 raymarch shader。它按网格采样输入视频，将亮度量化为高度，并在高对比区域自动细分小块，再用法线、阴影、AO 和 sparkle 做浮雕式视频画面。
+
+## 可复用技巧
+
+- 视频/图像的灰度可直接作为高度场或柱体 extrusion 数据。
+- 大格按局部高度差自适应细分，能在成本固定时增强边缘细节。
+- 对 box extrusion 使用 SDF raymarch，可把 2D 像素图变成立体建筑/浮雕。
+- 用原图颜色回填物体表面，能保留视频内容识别度。
+
+## 局限
+
+- 本地自动预览未拿到有效视频输入，当前记录以源码阅读为准。
+- 单 pass raymarch 大量柱体，复杂输入下性能压力较高。
+- 高度来自亮度，暗色但重要的图像区域会被压低。

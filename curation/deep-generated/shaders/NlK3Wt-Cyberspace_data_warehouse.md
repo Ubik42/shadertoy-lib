@@ -1,0 +1,42 @@
+# Cyberspace data warehouse
+
+```yaml
+id: NlK3Wt
+name: Cyberspace data warehouse
+author: bitless
+source_url: https://www.shadertoy.com/view/NlK3Wt
+local_folder: assets/love-top-1000/000160-NlK3Wt-Cyberspace_data_warehouse
+render_sample: artifacts/render-samples/NlK3Wt-Cyberspace_data_warehouse.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是蓝色赛博空间数据仓库：等距立方格铺满画面，格子上有发光球、方形孔洞和闪烁数据块。整体像俯视的无限服务器/数据栈，既有规则重复，也有局部随机动画。
+
+## 代码理解
+
+单 Image pass，核心是把 2D hex grid 变成等距立方体。`getHex` 来自 Shane 的极简六边形网格工具，返回当前 hex cell 和局部坐标。`HexToSqr` 再把 hex 局部坐标划分成 cube top/right/left 三个面，使一个六边形 tile 看起来像等距立方体。
+
+`sphere(hx, st, sm, R)` 给每个 cell 生成数据球和孔洞动画。局部时间 `T` 用 cell hash 错开相位；孔洞直径先打开、保持、再关闭，发光球的 y 高度同步升起、停留、下沉。函数同时负责孔洞内壁、孔边亮线、球体高光和颜色过渡。
+
+`pixel(hh, sm, st, s, n, R, C)` 在 cube 面上绘制 10x10 风格的数字块。每个像素块由局部 id 和 hash 决定是否亮起，颜色受面朝向影响，侧面还会混入球体反射。`tile(uv, C)` 组合当前 cell 和邻近几个 cell 的像素块，并在顶面或侧面放置球/反射。
+
+主函数先做屏幕坐标归一化、缩放脉冲、径向畸变和随时间平移，再绘制 tile。因为所有内容都基于 cell id/hash，本质上是一张无限滚动的等距数据地面。
+
+## 重写简介
+
+一个 hex grid 到等距 cube 的赛博数据仓库 shader。它把每个六边形 cell 拆成方块顶面和侧面，在格子上生成开合孔洞、升降发光球和闪烁数据像素，形成无限滚动的蓝色数据空间。
+
+## 可复用技巧
+
+- 六边形 tile 可通过局部坐标划分伪装成等距 cube。
+- 用 cell hash 偏移动画相位，可以让重复网格拥有丰富局部节奏。
+- 顶面物体与侧面反射共用同一球体函数，能低成本增加空间感。
+- 数据块这类 UI 细节适合用小网格 id/hash 绘制，不需要纹理。
+
+## 局限
+
+- 等距立体是 2D 构造，不是真实 3D camera 或 raymarch 场景。
+- 视觉依赖蓝色发光调色，换主题需要重写 face lightness 和 ramp。
+- 局部遮挡关系由绘制顺序近似，复杂物体叠加会受限制。

@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-046
-- 状态：552 / 663
+- 批次：top-liked representative batches 001-047
+- 状态：564 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -567,3 +567,15 @@
 | Fake glints | `shaders/Md2Xzm-Fake_glints.md` |
 | Volume raycasting | `shaders/lss3zr-Volume_raycasting.md` |
 | Waves | `shaders/4dsGzH-Waves.md` |
+| A lot of spheres | `shaders/lsX3WH-A_lot_of_spheres.md` |
+| Minecraft | `shaders/4ds3WS-Minecraft.md` |
+| Awesome star | `shaders/4lfSzS-Awesome_star.md` |
+| [SH16C] Doom | `shaders/lldGDr-_SH16C_Doom.md` |
+| MountainBytes: PPPP 4KiB Windows | `shaders/lX2GzD-MountainBytes_PPPP_4KiB_Windows.md` |
+| Cyberspace data warehouse | `shaders/NlK3Wt-Cyberspace_data_warehouse.md` |
+| Three Pass DOF Example | `shaders/MsG3Dz-Three_Pass_DOF_Example.md` |
+| Filtered grid (box, 2D) | `shaders/XtBfzz-Filtered_grid_box_2D_.md` |
+| when voxels wed pixels | `shaders/MsKfRw-when_voxels_wed_pixels.md` |
+| Sinking | `shaders/MsVfWy-Sinking.md` |
+| Extruded Video Image | `shaders/tsdXDB-Extruded_Video_Image.md` |
+| Alexander horned sphere zoom | `shaders/ttyGzW-Alexander_horned_sphere_zoom.md` |

@@ -1,0 +1,42 @@
+# when voxels wed pixels
+
+```yaml
+id: MsKfRw
+name: when voxels wed pixels
+author: flockaroo
+source_url: https://www.shadertoy.com/view/MsKfRw
+local_folder: assets/love-top-1000/000159-MsKfRw-when_voxels_wed_pixels
+render_sample: artifacts/render-samples/MsKfRw-when_voxels_wed_pixels.png
+deep_status: reviewed_visual_and_code_cc_by_nc_sa
+```
+
+## 视觉判断
+
+截图像一张铅笔/钢笔素描：中心是由体素块和光滑 SDF 混合出的环状雕塑，表面有交叉排线、纸张噪声和深色轮廓。既能看出 3D 体积，又故意保留像素/体素颗粒。
+
+## 代码理解
+
+两 pass 结构。Buffer A 渲染 3D 物体和基础灰度明暗，Image pass 把它变成手绘排线风格。
+
+Buffer A 的几何来自一组扭转/旋转的 torus SDF。`distTor` 使用 quaternion 辅助构造两个噪声扰动的环面，随机纹理在多个尺度上扰动距离场。场景同时提供连续 SDF march 和体素 DDA：`gridStep` 以 `GRID=.05` 穿过体素格，`checkSolid` 在体素中心采样 SDF 判断占用；`march` 则做传统连续 raymarch。
+
+`stepAny` 是标题里 voxels wed pixels 的关键。它分别跑体素版本和连续版本，并通过 `distGradX` 让两者的半径略有差异，返回背景、平滑 SDF 或体素命中中更近的结果。这样同一个物体既有连续曲面，又有局部块状截面。阴影也调用 `stepAny`，AO 可以用真实随机半球采样或简化的 fake voxel AO。
+
+Image pass 读取 Buffer A，并用随机纹理扰动采样位置。`getGrad` 从图像亮度估计边缘梯度，三层 outline 根据梯度强度逐步压暗。排线部分准备 5 个方向的 hatch pattern，根据亮度阈值逐层启用，再叠加纸张噪声和 vignette，得到铅笔素描感。
+
+## 重写简介
+
+一个把 SDF、体素 DDA 和图像排线结合的 shader。第一 pass 同时追踪光滑 torus SDF 与体素化版本，第二 pass 根据亮度和图像梯度叠加轮廓、纸张噪声和多方向 crosshatch。
+
+## 可复用技巧
+
+- 同一距离场可同时用于连续 raymarch 和体素占用测试，形成混合材质。
+- `stepAny` 这类统一命中接口可以让阴影/AO 同时兼容两种几何表达。
+- 后处理排线不必知道 3D 几何，只需要亮度、梯度和随机纹理。
+- 多层不同尺度 outline 能模拟手绘描边的不均匀感。
+
+## 局限
+
+- 真实 AO 采样较贵，复杂场景需要控制采样数。
+- 排线来自屏幕空间，物体移动时可能出现贴屏感。
+- 体素和连续 SDF 的边界关系依赖参数微调。

@@ -1,0 +1,44 @@
+# Alexander horned sphere zoom
+
+```yaml
+id: ttyGzW
+name: Alexander horned sphere zoom
+author: tmst
+source_url: https://www.shadertoy.com/view/ttyGzW
+local_folder: assets/love-top-1000/000159-ttyGzW-Alexander_horned_sphere_zoom
+render_sample: artifacts/render-samples/ttyGzW-Alexander_horned_sphere_zoom.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是递归缠绕的管状结构，像不断分叉、互相套入的角球体。主体表面有彩色渐变和高光，背景深色，边缘有雾化与描边，画面表达的是无限缩放的拓扑结构。
+
+## 代码理解
+
+两 pass 结构。Buffer A 负责追踪 Alexander horned sphere 的递归几何并输出颜色和深度 alpha；Image pass 用 alpha 深度做雾、边缘描线和 vignette。
+
+Buffer A 把递归分支编码为整数 bit stack。`pushBranch`/`popBranch` 记录当前进入左/右子球的路径，`makeT` 根据分支 bits 累积当前子空间的正/逆变换、缩放和 origin。根球半径、子球缩放 `SUBSPHERE_ZOOM=2.75`、左右子球中心和变换矩阵定义了递归几何骨架。
+
+`sdBaseUV(p)` 是局部几何 SDF。它用 `cpCirc` 求点到圆弧/管状链接的最近点，判断当前点属于左链接、右链接还是父级链接，并返回距离和 UV。父级链接会通过左子空间的逆变换回接，形成 Alexander horned sphere 的自相似套接关系。
+
+`march(p,nv)` 不做普通固定步 raymarch，而是在递归球层级间穿梭。射线先裁到根球，循环中测试当前层的局部物体命中、左右子球入口和当前球出口。进入子球时 push branch 并把射线变换到缩放后的子空间；离开时 pop 回父空间。命中后再把位置/法线变回世界空间，并返回分支深度和 UV。
+
+相机用 `camConfig` 做无限缩放路径，朝向一个极限点推进，缩放系数按 `1/SUBSPHERE_ZOOM` 的幂变化。材质颜色随递归深度平滑循环，并叠加黑色脉冲、Blinn 高光、天空反射和少量自发光。Image pass 读取 Buffer A，用 alpha 深度混雾，再比较邻域 alpha 做暗色 outline。
+
+## 重写简介
+
+一个递归拓扑几何的无限缩放 shader。它用 bit stack 表示当前递归分支，在左右子球和父空间之间变换射线，命中局部管状 SDF 后按递归深度着色，并在后处理加入雾与边缘描线。
+
+## 可复用技巧
+
+- 递归几何可用分支 bit stack 表示路径，不必真的展开所有实例。
+- 射线进入子空间时变换坐标，退出时回到父空间，是无限结构追踪的关键模式。
+- 局部 SDF + 层级 sphere entry/exit，比全局暴力 raymarch 更适合自相似几何。
+- 把 log/depth 写入 alpha，可让后处理直接做雾和轮廓。
+
+## 局限
+
+- 几何与变换关系高度特化，复用到其他递归结构需要重新推导。
+- 分支深度有限，远处无限细节仍需截断。
+- 交互鼠标路径只影响观察，不改变拓扑本身。
