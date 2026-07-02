@@ -1,7 +1,7 @@
 # Audio / Sound
 
 - Topic ID: `audio-sound`
-- Indexed shaders: 135
+- Indexed shaders: 140
 - Query: `npm run knowledge:query -- --topic=audio-sound --limit=12`
 
 ## Learning Use
@@ -28,10 +28,13 @@ Sound pass、GPU 合成音乐、频谱输入和音画同步。
 | Simplicity Galaxy | 音乐响应的分形星云 shader | `MslGWN` | CBS | 603 | [doc](../../deep-generated/shaders/MslGWN-Simplicity_Galaxy.md) | 一个音乐响应的分形星云 shader。它用反复 abs(p)/r^2 的分形迭代生成两层可视差滚动的星云密度，再用随机哈希撒星点，音频频段参与颜色和亮度。适合学习简单分形星云、视差层叠和音频驱动宇宙背景。 |
 | 20221105_inercia intended one | livecoding/音乐主题的程序化电子控制台 shader | `cs2GWD` | 0b5vr | 559 | [doc](../../deep-generated/shaders/cs2GWD-20221105_inercia_intended_one.md) | 一个 livecoding/音乐主题的程序化电子控制台 shader。它把平面切成随机格子，每格用 SDF 组合旋钮、屏幕、滑条、插孔和点阵 LED，通过量化坐标、PCG 随机和 raymarch 光照形成密集的合成器/设备景观。适合学习模块化 SDF 资产生成和程序控制台美术。 |
 | Music - Pirates | 以程序音乐为核心的 shader | `ldXXDj` | iq | 558 | [doc](../../deep-generated/shaders/ldXXDj-Music_-_Pirates.md) | 一个以程序音乐为核心的 shader。图像部分绘制月夜海面作为背景，声音部分用紧凑的 duration 宏和两个多声音轨合成 Pirates 风格旋律。适合学习 Shadertoy Sound pass、紧凑乐谱编码、多声部程序编曲和音乐可视背景搭配。 |
+| Goo | 半透明黏液材质 shader | `lllBDM` | noby | 551 | [doc](../../deep-generated/shaders/lllBDM-Goo.md) | 一个半透明黏液材质 shader。它用噪声 SDF raymarch 出软体形状，再结合 GGX 高光、次表面散射估计、后期模糊、色差和 filmic Reinhard tone mapping，得到柔软、透亮、浅绿色的 goo/slime 质感。适合学习 SSS 风格材质和软体 SDF 着色。 |
 | [SIG15] Mario World 1-1 | 完整的单 shader NES Mario 1-1 复刻 | `XtlSD7` | knarkowicz | 536 | [doc](../../deep-generated/shaders/XtlSD7-_SIG15_Mario_World_1-1.md) | 一个完整的单 shader NES Mario 1-1 复刻。它用压缩 sprite 解码、时间驱动的关卡脚本、CRT 后期和 Sound pass 合成，重建关卡画面、角色动作、主题音乐和游戏音效。适合学习 shader 内 sprite 系统、复古 CRT 后期、程序化乐谱和时间轴式场景复刻。 |
 | Cubescape | 音乐响应的圆角方块地景 shader | `Msl3Rr` | iq | 497 | [doc](../../deep-generated/shaders/Msl3Rr-Cubescape.md) | 一个音乐响应的圆角方块地景 shader。它把世界分成 2D 网格，每格根据 hash 和音频生成不同高度/材质的 rounded cube，渲染时先 DDA 穿格，再在单元内 raymarch 方块，最后加纹理、阴影和光照。适合学习 grid DDA 与 cell 内 SDF 混合、音频驱动... |
+| Chimera's Breath | 带 vorticity confinement 的实时 2D... | `4tGfDW` | nimitz | 489 | [doc](../../deep-generated/shaders/4tGfDW-Chimera_s_Breath.md) | 一个带 vorticity confinement 的实时 2D 流体烟雾 shader。它在速度场 alpha 中保存 curl，通过反馈 advection、自动力源、鼠标注入力和旋度约束维持卷曲细节，再用独立颜色 pass 生成黄橙与蓝紫两股烟雾。适合学习 GPU 流体、curl/vor... |
 | Main Sequence Star | 音乐响应的程序化恒星 | `4dXGR4` | flight404 | 482 | [doc](../../deep-generated/shaders/4dXGR4-Main_Sequence_Star.md) | 一个音乐响应的程序化恒星。它不做真实体积或球体求交，而是在屏幕空间用极坐标噪声生成日冕，用纹理扰动填充星体表面，再把音乐频段映射到亮度和半径上，形成一颗会随声音轻微呼吸的主序星。 |
 | Planet Shadertoy | 程序化行星飞行 demo | `4tjGRh` | reinder | 481 | [doc](../../deep-generated/shaders/4tjGRh-Planet_Shadertoy.md) | 一个程序化行星飞行 demo。它把球体相交、体积大气散射、程序化海面、IQ 地形高度场、环带小行星、星空和风声音效组合在一起，让相机从太空视角逐渐接近行星表面。它适合作为“复杂 shader 场景如何分模块组织”的案例。 |
+| Dry ice 2 | 完整的干冰雾模拟和渲染 demo | `WlVyRV` | xjorma | 476 | [doc](../../deep-generated/shaders/WlVyRV-Dry_ice_2.md) | 一个完整的干冰雾模拟和渲染 demo。它用多 pass buffer 维护二维不可压速度/密度场，通过散度和压力近似让流动更像烟雾，再在 Image pass 中把密度解释成贴近地面的体积雾，加入小球光源、阴影和地面相交，形成可观察的低矮冷雾效果。 |
 | Bricks Game | 完整的 Shadertoy 打砖块游戏 | `MddGzf` | iq | 460 | [doc](../../deep-generated/shaders/MddGzf-Bricks_Game.md) | 一个完整的 Shadertoy 打砖块游戏。它把游戏逻辑压缩进 14x14 buffer 纹理，用 texel 当寄存器保存球、挡板、分数和砖块状态，再用 2D SDF 和 glow 渲染成可交互的霓虹打砖块界面。 |
 | Cyber Fuji 2020 | 2D SDF 复古富士山海报 | `Wt33Wf` | kaiware007 | 460 | [doc](../../deep-generated/shaders/Wt33Wf-Cyber_Fuji_2020.md) | 一个 2D SDF 复古富士山海报。它用透视变换生成霓虹网格，用条纹圆盘画落日，用梯形、线段、盒子和平滑并集画富士山、雪顶和云线，最终组成一张干净的 synthwave 风格动态图形。 |
 | [2TC 15] Mystery Mountains | 极限压缩的程序化山脉 shader | `llsGW7` | Dave_Hoskins | 458 | [doc](../../deep-generated/shaders/llsGW7-_2TC_15_Mystery_Mountains.md) | 一个极限压缩的程序化山脉 shader。它用多频纹理采样近似高度场，在单个循环中同时完成视线推进、山体命中和颜色层次，最终得到雾化的多层山脉剪影。 |
@@ -50,7 +53,9 @@ Sound pass、GPU 合成音乐、频谱输入和音画同步。
 | sound - acid jam | Shadertoy Sound pass 的 acid tec... | `ldfSW2` | srtuss | 336 | [doc](../../deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) | 一个 Shadertoy Sound pass 的 acid techno 小合成器。Sound 端生成 303 风格低音线、909 倾向底鼓和帽声，并经过滤波、削波和重复混音；Image 端把它包装成带旋钮、发光 pad 和示波器的合成器面板。 |
 | Trailing the Twinkling Tunnel .. | 极简 gyroid 隧道 audiovis shader | `WfcGWj` | mrange | 335 | [doc](../../deep-generated/shaders/WfcGWj-Trailing_the_Twinkling_Tunnel_...md) | 一个极简 gyroid 隧道 audiovis shader。Image pass 用紧凑的距离函数 raymarch 周期性曲面，并通过深度扭转、镜像反射、暖色调光照和雾化做出发光洞穴隧道；Sound pass 用短小表达式补上同步音轨。 |
 | Pacman Game | 在 Shadertoy 多 pass 中实现的完整 Pacma... | `Ms3XWN` | iq | 327 | [doc](../../deep-generated/shaders/Ms3XWN-Pacman_Game.md) | 一个在 Shadertoy 多 pass 中实现的完整 Pacman 小游戏。Buffer A 把地图、角色、幽灵、得分和生命都编码在纹理像素状态里并逐帧更新；Buffer B 用 SDF 绘制迷宫和角色；Image pass 对游戏画面做 CRT 扫描线和荧幕滤镜。 |
+| curtain and ball | 多 buffer 布料物理实验 | `MldXWX` | archee | 324 | [doc](../../deep-generated/shaders/MldXWX-curtain_and_ball.md) | 一个多 buffer 布料物理实验。它在纹理中保存 128x64 布点的位置和速度，通过弹簧/阻尼/重力/风和球体碰撞逐帧更新，再用过采样体素式 raycast 把布点云渲染成一张被红球挤压的悬挂帘布。 |
 | Mountains | 程序山脉/森林海岸地形 shader | `4slGD4` | Dave_Hoskins | 304 | [doc](../../deep-generated/shaders/4slGD4-Mountains.md) | 一个程序山脉/森林海岸地形 shader。它用多层噪声高度场生成山体，用 tree line 和树噪声给坡面增加森林覆盖，raymarch 时先粗步进再二分细化地表，最后加入天空、云、雾、阳光和后期色调形成大尺度自然景观。 |
+| Sinuous | 用粒子和反馈伪装流体的多 pass shader | `4sGSDw` | nimitz | 304 | [doc](../../deep-generated/shaders/4sGSDw-Sinuous.md) | 一个用粒子和反馈伪装流体的多 pass shader。Buffer A 在平滑噪声角度场中更新粒子速度和位置；Buffer B 遍历粒子绘制亮点，并把上一帧结果衰减反馈成拖尾；Image pass 做最终反相调色，形成浅底青绿色的丝状流线。 |
 | Sphere Gears | 高度优化的球面齿轮 SDF shader | `tt2XzG` | iq | 295 | [doc](../../deep-generated/shaders/tt2XzG-Sphere_Gears.md) | 一个高度优化的球面齿轮 SDF shader：单个齿轮由环、齿、球壳切片、支架和轴组合而成，整个齿轮球通过对称坐标变换只评估少数代表齿轮，再用 bounding sphere、AO、soft shadow、金属高光和程序音效做成完整机械演示。 |
 | Galaxy of Universes | 极简的分形星系 shader | `MdXSzS` | Dave_Hoskins | 294 | [doc](../../deep-generated/shaders/MdXSzS-Galaxy_of_Universes.md) | 一个极简的分形星系 shader：它沿屏幕射线模拟 90 层深度，在每层反复执行绝对值折叠和球面反演式公式，把分形密度累积成星尘，并用随时间旋转的矩阵和径向透视让整个星云形成旋涡。 |
 | Dust [417 Chars] | 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh... | `cdG3Wd` | Xor | 294 | [doc](../../deep-generated/shaders/cdG3Wd-Dust_417_Chars_.md) | 一个把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 shader。Buffer A 负责在重复盒距离场中 raymarch 并累积尘埃亮度，Image pass 只是显示反馈结果，因此画面像一张高噪点的体积光废墟照片。 |
@@ -61,8 +66,3 @@ Sound pass、GPU 合成音乐、频谱输入和音画同步。
 | Circuits | 短小的 2D 分形线路 shader | `XlX3Rj` | Kali | 264 | [doc](../../deep-generated/shaders/XlX3Rj-Circuits.md) | 一个短小的 2D 分形线路 shader。它用反复的 abs/inversion 迭代生成细线网络和圆形节点，再把图案投影到弯曲视角中，并通过多重采样、纹理配色和音频响应做出电路板式发光纹样。 |
 | [SH16B] WIP: Warp Tunnel | 音乐驱动的太空 warp tunnel shader | `XtdGR7` | stubbe | 259 | [doc](../../deep-generated/shaders/XtdGR7-_SH16B_WIP_Warp_Tunnel.md) | 一个音乐驱动的太空 warp tunnel shader。它用随 z 摆动的隧道中心和音频 FFT 调制半径，把三臂角向波纹渲染成紫金色液态管壁，并叠加星云背景、行星反射和镜头 flare。 |
 | Power (Chainsaw Man) | 用 2D SDF 分层绘制的 Power 角色肖像 shader | `cljGR3` | panna_pudi | 257 | [doc](../../deep-generated/shaders/cljGR3-Power_Chainsaw_Man_.md) | 一个用 2D SDF 分层绘制的 Power 角色肖像 shader。它把动漫头像拆成头发、脸、嘴、牙齿、身体和液滴等矢量层，通过 Bezier 距离场、遮罩和 alpha 合成还原粗黑描边的手绘插画效果。 |
-| Robin | 用 SDF 建模、raymarch 渲染并带合成声音的知更鸟场景 | `4tl3RM` | Dave_Hoskins | 254 | [doc](../../deep-generated/shaders/4tl3RM-Robin_.md) | 一个用 SDF 建模、raymarch 渲染并带合成声音的知更鸟场景。它把鸟的身体、翅膀、鸟嘴、腿和木桩拆成距离场部件，用环境光、太阳光、阴影和后期调色做出柔和的冬日角色画面。 |
-| Pegasus Galaxy | 4k intro 风格的银河生成 shader | `lty3Rt` | frankenburgh | 244 | [doc](../../deep-generated/shaders/lty3Rt-Pegasus_Galaxy.md) | 一个 4k intro 风格的银河生成 shader。它用多层 fbm、星点高次阈值、螺旋盘密度和后期噪声合成出明亮星系核心、灰蓝旋臂和紫红宇宙背景，适合学习 procedural galaxy 背景的分层方法。 |
-| Tentacle Object | 基于 spherical Fibonacci 点分布的有机触须... | `3tXXRn` | fizzer | 244 | [doc](../../deep-generated/shaders/3tXXRn-Tentacle_Object.md) | 一个基于 spherical Fibonacci 点分布的有机触须物体 shader。它把球面方向映射到均匀采样点，沿这些方向长出交替长度的触须和末端球体，再用扭转、bump 法线和假次表面背光塑造旋转的生物状形体。 |
-| prism liquid | 透明棱镜与液滴的 raymarch 小品 | `WtSBzh` | louis_C | 241 | [doc](../../deep-generated/shaders/WtSBzh-prism_liquid.md) | 一个透明棱镜与液滴的 raymarch 小品。它用角向重复、球/胶囊 smooth min 生成液态玻璃形体，再在命中时翻转内外侧并折射射线，配合天空反射、景深感和声音 pass，形成柔和的 prism liquid 画面。 |
-| [SH17B] Pixel Shader Dungeon | 在 shader buffer 里实现的回合制像素地牢 | `Xs2fWD` | knarkowicz | 236 | [doc](../../deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md) | 一个在 shader buffer 里实现的回合制像素地牢。它把游戏状态编码进纹理像素，用多个 pass 分别处理地图生成、角色/物件 sprite、敌人回合和 UI 合成，支持方向键移动、撞敌攻击、踩陷阱和日志反馈。 |

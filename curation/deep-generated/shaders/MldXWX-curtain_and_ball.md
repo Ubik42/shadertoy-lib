@@ -37,3 +37,12 @@ deep_status: reviewed_visual_and_code
 - 多 buffer 串联对历史帧和线性过滤依赖强，离线截图需要足够 settle。
 - 代码实验性很强，若要做通用布料教程，建议拆出“模拟”和“点云 raycast”两篇文档。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 top-200 audit、complex-technique 和 multi-pass feedback；需要把布料模拟和点云/体素式渲染分层记录。
+- Pass / 状态结构：Buffer A-D 复制同一套布料更新逻辑并串联，相当于一帧内多次 relaxation/update。纹理中前半区域存 `getpos()` 位置，偏移 `SIZX` 后存 `getvel()` 速度；Image 读取最终 buffer 和一张 texture，做布帘、球、背景和横杆渲染。
+- 核心算法：`edge()` 对一阶/二阶邻居施加弹簧约束和阻尼，`findnormal()` 用相邻点叉乘估计法线，`ballcollis()` 把进入球半径的布点推回表面并去掉法向速度；每步还叠加 gravity、wind 和边界固定。Image 的 `raytrace_curtain_background_rail()` 用分层搜索找离射线最近的布点，把 128x64 布点渲染成 1024x512 体素感布面。
+- 资源判断：没有模型、视频、musicstream、sound、volume 或 keyboard；一张 texture 主要用于布料/背景着色。物理状态全部来自反馈 buffer。
+- 当前预览状态：需要多帧 settle 后才体现球体压布和下垂；单帧截图可看默认构型，但不能代表碰撞时间过程。
+- 知识库用途：适合作为“Shadertoy cloth GPGPU”“位置/速度打包纹理”“弹簧布料 + 球碰撞”“无网格点云 raycast 布料”的案例。

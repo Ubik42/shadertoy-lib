@@ -37,3 +37,12 @@ Buffer A 把速度存前 30 行，把位置存后 30 行，并用 `iFrame` 周�
 - 不是物理流体模拟，没有压力投影或真实不可压条件。
 - Buffer B 每像素遍历 500 粒子，粒子数增加会很快变贵。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 top-200 audit、complex-technique 和 multi-pass feedback；需要把 fake-fluid 粒子系统与真实流体区分。
+- Pass / 状态结构：Buffer A 读取噪声 texture 和自身历史 buffer，在前 30/50 行保存速度、后 30/50 行保存粒子位置，并按 `iFrame` 周期重置。Buffer B 读取粒子状态和自身历史图像，绘制粒子距离场并做反馈拖尾。Image 读取 Buffer B，做反相、调色和轻微时变混合。
+- 核心算法：Buffer A 的 `fbm()` 生成平滑角度场，`update()` 把粒子速度缓慢混向 `vec2(cos(nn), sin(nn))*1.5`，得到无显式压力投影的流线感。Buffer B 的 `drawParticles()` 遍历约 500 个粒子，按像素到粒子位置距离累积亮度，再与上一帧反相/衰减混合形成连续丝线。
+- 资源判断：没有模型、视频、musicstream、sound、volume 或 keyboard；依赖一张噪声 texture 和反馈 buffer。授权按 CC BY-NC-SA 3.0 处理。
+- 当前预览状态：静态预览能表达风格，但粒子轨迹是时间累积结果，初始化或重置窗口附近会明显不同。
+- 知识库用途：适合作为“fake fluid particle flow”“噪声角度场驱动速度”“粒子状态纹理分行存储”“历史帧反馈拖尾”的轻量流体感案例。

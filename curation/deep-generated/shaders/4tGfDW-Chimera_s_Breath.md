@@ -36,3 +36,13 @@ Buffer A/B/C 是 ping-pong/copy 结构，用于让单步模拟在多 buffer 中�
 - 是视觉 Navier-Stokes 近似，不是严格物理求解。
 - 多 buffer 反馈对初始化和渲染顺序敏感。
 - 自动截图只显示当前时间的两股 plume，交互分支未覆盖。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 top-200 audit、complex-technique 和 multi-pass feedback；需要把速度场、curl/vorticity 和颜色 advection 明确成独立知识点。
+- Pass / 状态结构：Common 定义 `solveFluid()`、自动源点 `point1/point2` 和 `USE_VORTICITY_CONFINEMENT`。Buffer A/B/C 以 ping-pong/copy 方式迭代速度场，读取上一阶段 buffer 并写入速度/curl 状态；Buffer D 读取速度场和自身历史颜色，做颜色 advection 与两路 palette 注入；Image 只显示 Buffer D。
+- 核心算法：`solveFluid()` 先从上一帧速度回采 advection，再叠加自动点源和鼠标力；邻域差分计算 curl，alpha 保存旋度；开启 vorticity confinement 后沿 curl 梯度补旋转力，保持 plume 边缘卷曲。Buffer D 用速度回溯颜色，并在 `point1/point2` 注入黄橙和蓝紫 smoke。
+- 资源判断：没有模型、贴图、视频、musicstream、sound 或 volume；完全依赖反馈 buffer 和鼠标输入。
+- 当前预览状态：默认预览能显示两团烟雾，但没有覆盖鼠标拖拽注入；模拟对帧历史和 pass 顺序敏感，首帧与稳定帧差异明显。
+- 知识库用途：适合作为“2D fluid vorticity confinement”“curl 存 alpha 通道”“速度/颜色分离 advection”“自动源点 + 鼠标交互”的流体样本。

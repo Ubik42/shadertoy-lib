@@ -7,15 +7,15 @@
     "shader_count": 663,
     "queued_count": 337,
     "p0": 0,
-    "p1": 149,
-    "p2": 188
+    "p1": 144,
+    "p2": 193
   },
   "counts_by_category": {
     "complex-technique": 229,
     "top-200-audit": 200,
     "multi-pass-feedback": 167,
     "preview-capability-gap": 105,
-    "second-pass-reviewed": 100,
+    "second-pass-reviewed": 105,
     "media-runtime-audit": 94,
     "interaction-audit": 58,
     "missing-media": 56,
@@ -24,8 +24,8 @@
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 149,
-    "P2": 188
+    "P1": 144,
+    "P2": 193
   },
   "queue": [
     {
@@ -1809,152 +1809,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "lllBDM",
-      "name": "Goo",
-      "zh_subtitle": "半透明黏液材质 shader",
-      "author": "noby",
-      "likes": 551,
-      "sequence": 51,
-      "priority": "P1",
-      "score": 52,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 51).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lllBDM",
-      "document_path": "curation/deep-generated/shaders/lllBDM-Goo.md",
-      "local_folder": "assets/love-top-1000/000551-lllBDM-Goo",
-      "render_sample": "artifacts/render-samples/lllBDM-Goo.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4tGfDW",
-      "name": "Chimera's Breath",
-      "zh_subtitle": "带 vorticity confinement 的实时 2D...",
-      "author": "nimitz",
-      "likes": 489,
-      "sequence": 60,
-      "priority": "P1",
-      "score": 52,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 60).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4tGfDW",
-      "document_path": "curation/deep-generated/shaders/4tGfDW-Chimera_s_Breath.md",
-      "local_folder": "assets/love-top-1000/000489-4tGfDW-Chimera_s_Breath",
-      "render_sample": "artifacts/render-samples/4tGfDW-Chimera_s_Breath.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "volumetric-clouds",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "interaction-game-ui",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 6
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "WlVyRV",
-      "name": "Dry ice 2",
-      "zh_subtitle": "完整的干冰雾模拟和渲染 demo",
-      "author": "xjorma",
-      "likes": 476,
-      "sequence": 65,
-      "priority": "P1",
-      "score": 52,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 65).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WlVyRV",
-      "document_path": "curation/deep-generated/shaders/WlVyRV-Dry_ice_2.md",
-      "local_folder": "assets/love-top-1000/000476-WlVyRV-Dry_ice_2",
-      "render_sample": "artifacts/render-samples/WlVyRV-Dry_ice_2.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 7
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "MddGzf",
       "name": "Bricks Game",
       "zh_subtitle": "完整的 Shadertoy 打砖块游戏",
@@ -2012,107 +1866,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "MldXWX",
-      "name": "curtain and ball",
-      "zh_subtitle": "多 buffer 布料物理实验",
-      "author": "archee",
-      "likes": 324,
-      "sequence": 140,
-      "priority": "P1",
-      "score": 52,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 140).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MldXWX",
-      "document_path": "curation/deep-generated/shaders/MldXWX-curtain_and_ball.md",
-      "local_folder": "assets/love-top-1000/000324-MldXWX-curtain_and_ball",
-      "render_sample": "artifacts/render-samples/MldXWX-curtain_and_ball.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4sGSDw",
-      "name": "Sinuous",
-      "zh_subtitle": "用粒子和反馈伪装流体的多 pass shader",
-      "author": "nimitz",
-      "likes": 304,
-      "sequence": 151,
-      "priority": "P1",
-      "score": 52,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 151).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4sGSDw",
-      "document_path": "curation/deep-generated/shaders/4sGSDw-Sinuous.md",
-      "local_folder": "assets/love-top-1000/000304-4sGSDw-Sinuous",
-      "render_sample": "artifacts/render-samples/4sGSDw-Sinuous.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "Wtc3W2",
@@ -12207,6 +11960,112 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "lllBDM",
+      "name": "Goo",
+      "zh_subtitle": "半透明黏液材质 shader",
+      "author": "noby",
+      "likes": 551,
+      "sequence": 51,
+      "priority": "P2",
+      "score": 28,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 51).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lllBDM",
+      "document_path": "curation/deep-generated/shaders/lllBDM-Goo.md",
+      "local_folder": "assets/love-top-1000/000551-lllBDM-Goo",
+      "render_sample": "artifacts/render-samples/lllBDM-Goo.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4tGfDW",
+      "name": "Chimera's Breath",
+      "zh_subtitle": "带 vorticity confinement 的实时 2D...",
+      "author": "nimitz",
+      "likes": 489,
+      "sequence": 60,
+      "priority": "P2",
+      "score": 28,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 60).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4tGfDW",
+      "document_path": "curation/deep-generated/shaders/4tGfDW-Chimera_s_Breath.md",
+      "local_folder": "assets/love-top-1000/000489-4tGfDW-Chimera_s_Breath",
+      "render_sample": "artifacts/render-samples/4tGfDW-Chimera_s_Breath.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "volumetric-clouds",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 6
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "MsjSW3",
       "name": "Ether",
       "zh_subtitle": "极简体积距离场练习",
@@ -12244,6 +12103,60 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "WlVyRV",
+      "name": "Dry ice 2",
+      "zh_subtitle": "完整的干冰雾模拟和渲染 demo",
+      "author": "xjorma",
+      "likes": 476,
+      "sequence": 65,
+      "priority": "P2",
+      "score": 28,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 65).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/WlVyRV",
+      "document_path": "curation/deep-generated/shaders/WlVyRV-Dry_ice_2.md",
+      "local_folder": "assets/love-top-1000/000476-WlVyRV-Dry_ice_2",
+      "render_sample": "artifacts/render-samples/WlVyRV-Dry_ice_2.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 7
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "ldlXRS",
@@ -12672,6 +12585,61 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "MldXWX",
+      "name": "curtain and ball",
+      "zh_subtitle": "多 buffer 布料物理实验",
+      "author": "archee",
+      "likes": 324,
+      "sequence": 140,
+      "priority": "P2",
+      "score": 28,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 140).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MldXWX",
+      "document_path": "curation/deep-generated/shaders/MldXWX-curtain_and_ball.md",
+      "local_folder": "assets/love-top-1000/000324-MldXWX-curtain_and_ball",
+      "render_sample": "artifacts/render-samples/MldXWX-curtain_and_ball.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "MdBGzG",
       "name": "Canyon",
       "zh_subtitle": "IQ 的程序峡谷地形 shader",
@@ -12714,6 +12682,60 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "4sGSDw",
+      "name": "Sinuous",
+      "zh_subtitle": "用粒子和反馈伪装流体的多 pass shader",
+      "author": "nimitz",
+      "likes": 304,
+      "sequence": 151,
+      "priority": "P2",
+      "score": 28,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 151).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4sGSDw",
+      "document_path": "curation/deep-generated/shaders/4sGSDw-Sinuous.md",
+      "local_folder": "assets/love-top-1000/000304-4sGSDw-Sinuous",
+      "render_sample": "artifacts/render-samples/4sGSDw-Sinuous.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 4,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "ldyXRw",

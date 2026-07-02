@@ -39,3 +39,12 @@ Image pass 不是直接显示密度，而是把密度场当作地面上的雾高
 - 压力求解是近似方案，不适合作为精确 CFD 教程。
 - 计算成本高，后续批量渲染需要较长 settle time。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 top-200 audit、complex-technique 和 multi-pass feedback；需要记录它把 2D 不可压流体解释为低矮 3D 干冰雾的架构。
+- Pass / 状态结构：Common 放小球轨迹、球相交和 hash。Buffer A 维护速度/密度，先从压力场减梯度，再做 advection 与小球扰动注入；Buffer B 计算 divergence；Buffer C/D 用预生成核权重近似压力求解；Image 读取 Buffer A，把密度渲染为贴地体积雾。
+- 核心算法：Buffer A 的 velocity/density feedback 和 Buffer B 的散度配合 pressure solve 让烟雾趋向不可压。Image 中 `sampleFog()` 把密度当作雾高度，`Render()` 沿视线积分雾，并从小球光源方向做 shadow integration，因此雾层既遮光又被小球照亮。
+- 资源判断：没有模型、贴图、视频、musicstream、sound、volume 或 keyboard；小球、地面和雾都是程序生成。
+- 当前预览状态：本地预览可看，但需要足够 settle time 才能形成稳定干冰纹理；批量截图应避免只取初始化阶段。
+- 知识库用途：适合作为“2D fluid density to 3D fog”“divergence/pressure split passes”“低矮体积雾 shadow integration”“运动物体作为扰动源和光源”的案例。

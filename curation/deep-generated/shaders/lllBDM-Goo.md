@@ -36,3 +36,13 @@ Image pass 的 `ca` 对 RGB 做轻微不同偏移，形成镜头色差；`filmic
 - 没有真实流体动态，形状主要来自程序噪声。
 - SSS 是经验近似，不是物理路径追踪。
 - 视觉强依赖单一材质和浅绿色配色。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P1 来自 top-200 audit、complex-technique 和 multi-pass feedback；需要把材质主体与后期链路拆开，避免只标成 slime 图片。
+- Pass / 状态结构：Buffer A 是 SDF goo 主体渲染；Buffer B 读取 Buffer A 做边缘/模糊类后期；Image 读取 Buffer B，做 RGB 色差采样 `ca()`、亮度压缩和 `filmic_reinhard` tonemap。
+- 核心算法：Buffer A 的 `map()` 用噪声距离场形成软体轮廓，`intersect()` 做 raymarch，`normal()` 差分法线，`ggx()` 提供高光，`subsurface()` 沿内部方向多次采样距离场估计半透明透光，`shade()` 合成浅绿色漫反射、specular 和 SSS。
+- 资源判断：没有模型、贴图、视频、musicstream、sound、volume 或 keyboard；视觉完全来自程序 SDF 与后期 buffer。
+- 当前预览状态：静态截图能代表默认视觉；但后期链路依赖 Buffer A/B 顺序，直接单独渲 Image pass 会丢主体。
+- 知识库用途：适合作为“cheap SSS goo material”“SDF 软体边界噪声”“GGX + subsurface 混合”“色差/filmic tone 后期”的材质案例。
