@@ -7,39 +7,33 @@ author: XT95
 source_url: https://www.shadertoy.com/view/Mst3Wr
 local_folder: assets/love-top-1000/000148-Mst3Wr-La_calanque
 thumbnail: assets/love-top-1000/000148-Mst3Wr-La_calanque/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/Mst3Wr-La_calanque.png
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_seascape
 draft_source: curation/generated/shaders/Mst3Wr-La_calanque.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：La calanque 主要归入 water-ocean: 水体 / 海面；abstract-pattern: 抽象图案 / 程序纹理。
+本地截图是地中海海湾/峡湾场景：两侧是灰褐色陡峭岩壁，中间是一条浅蓝绿色水道，远处日光贴近地平线，前景有浅沙滩和透明水面。水面反射很淡，主要靠颜色、雾和折射/反射混合表达浅海；岩壁表面来自程序噪声位移，轮廓粗糙但没有外部模型。
 
-原始标签包括：massilia, 777seas。
-
-原始描述线索：Something like &quot;Les calanques&quot; a beautiful place near Marseille, France!
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述提到 Les calanques，视觉目标就是马赛附近石灰岩海湾的浅水和岩壁。
 
 ## 代码理解
 
-代码结构初判为 buffer + image，复杂度为 medium。
+这是 buffer + image 两 pass。Buffer A 负责真正的场景 raymarching 和水面反射，Image pass 只做色散式镜头偏移、暗角和淡入。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+关键路径：
 
-- GLSL 行数：311
-- GLSL 字节数：7639
-- 主要函数名：`ambientOcclusion`, `displacement`, `ground`, `mainImage`, `map`, `noise`, `normal`, `raymarch`, `raymarchSmall`, `rock`, `rotate`, `seaHit`, `shade`, `shadeWater`, `skyColor`
+- `rock(p)` 用两个大圆柱/半空间组合出峡湾两侧岩壁，再叠加 `noise(p*.04)` 和 `displacement(p*.25)` 做岩石粗糙度。
+- `ground(p)` 做随 `z` 变化的沙地平面，`map()` 取岩壁和地面的最小距离。
+- `raymarch()` 最多 128 步寻找陆地/岩石命中点，`normal()` 通过三轴差分估法线。
+- `shade()` 根据 `rock(p.xyz) < p.y` 区分岩石和沙子，叠加 AO、方向光、天光、间接光、浅水蓝色和远雾。
+- `seaHit()` 用水平平面求水面交点；水面法线不是完整波浪几何，而是用噪声扰动 `vec3(0,1,0)`。
+- 如果水面在陆地命中前出现，代码用 `reflect(rd,n)` 再跑 `raymarchSmall()`，然后用 Fresnel 和水深把陆地色、天空色、水面反射混合。
+- `skyColor()` 用指数高度项、太阳项和 `displacement()` 云影做天空背景。
+- Image pass 对 Buffer A 做红/蓝通道不同方向偏移，形成轻微 chromatic aberration，再乘暗角和 `min(iTime*.25,1.)` 淡入。
 
-- bufferReads: 0
-- textureSamples: 3
-- loops: 3
-- noiseMentions: 11
-- raymarchMentions: 3
-- sdfMentions: 10
-- lightingMentions: 6
-- derivativeMentions: 0
+这个样本适合学习“低成本海湾场景”的结构：地形 SDF 只保留大形，水体用平面求交 + 法线扰动 + 反射二次 marching，而不是完整流体模拟。
 
 Pass 结构如下：
 
@@ -50,26 +44,27 @@ Pass 结构如下：
 
 ## 重写简介
 
-La calanque 是一个程序化水体或海面效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+峡湾浅海 raymarch shader。Buffer A 用程序噪声岩壁 SDF、沙地平面、水平水面求交、扰动法线反射和浅水雾色构成海湾场景，Image pass 再加入色差、暗角和淡入，形成地中海 calanque 风格的海岸画面。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 海面不一定要建复杂波浪几何；先用平面求交，再用噪声扰动法线做反射，能快速得到浅水观感。
+- 峡湾/峡谷大形可以由少量圆柱/平面距离场搭出，再用 fBM 位移只负责表面粗糙度。
+- 陆地和水面分两次求交，水面命中后再沿反射方向做短 raymarch，可以用较低成本得到岸壁反射。
+- 镜头色差和暗角放在独立 Image pass，能让主渲染 buffer 保持清晰，也便于开关后处理。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000148-Mst3Wr-La_calanque/thumbnail.jpg
-- no external media dependency detected
+- 源码声明 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，复用到产品或素材库时要按限制处理。
+- 水面是平面反射近似，没有真实折射、浪峰遮挡、焦散或泡沫。
+- 岩壁靠程序噪声塑形，近看会暴露重复/缺乏地质分层的问题。
+- 当前截图只验证默认自动相机，没有抽检不同时间点的入射角和云影变化。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 将它和 `Seascape`、`Malmousque`、`Cross-Galactic Ocean` 做“海面复杂度阶梯”对比。
+- 抽出平面水体反射最小模板，作为快速场景水面的入门参考。
+- 检查 Image pass 色差是否应该在 viewer 中提供开关，便于观察原始 buffer。
 
 ## 结构化初稿来源
 

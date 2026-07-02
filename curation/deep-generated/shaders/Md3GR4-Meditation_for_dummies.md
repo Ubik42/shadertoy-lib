@@ -7,39 +7,31 @@ author: iapafoto
 source_url: https://www.shadertoy.com/view/Md3GR4
 local_folder: assets/love-top-1000/000148-Md3GR4-Meditation_for_dummies
 thumbnail: assets/love-top-1000/000148-Md3GR4-Meditation_for_dummies/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/Md3GR4-Meditation_for_dummies.png
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_sdf_character
 draft_source: curation/generated/shaders/Md3GR4-Meditation_for_dummies.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Meditation for dummies 主要归入 cloud-sky-atmosphere: 云 / 天空 / 大气；abstract-pattern: 抽象图案 / 程序纹理；creature-character: 生物 / 角色 / 有机体。
+本地截图是一个近景程序化人头/半身像：浅蓝背景中，角色后脑占据画面右侧，左侧能看到凹进去的眼眶和偏卡通化的脸部轮廓，下方露出棕黄色衣领。材质是柔和的皮肤/蜡质高光，阴影里有轻微次表面散射感，整体更接近“用 SDF 建模角色头部”的技术练习，而不是写实角色渲染。
 
-原始标签包括：sss, antialiasing, animation, man。
-
-原始描述线索：Modeling human head and play with animations. Try to have a picture without artfact.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述是 Modeling human head and play with animations。源码时间轴会控制睁眼、鼻尖灯光、头部转动、夜间/彩色氛围等状态；截图只截到了其中一个默认动画片段。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是 single image pass 的 SDF 角色建模 shader，输入没有声明为外部媒体，但 `noise(vec3)` 会从 `iChannel0` 的默认噪声纹理采样。核心价值是把脸部、眼睛、耳朵、颈部和衣服全部用距离场 primitive 组合出来，再用偏角色渲染的 lighting/shading 做出皮肤观感。
 
-主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+关键路径：
 
-- GLSL 行数：857
-- GLSL 字节数：25723
-- 主要函数名：`BarrelDistortion`, `Normal`, `Ray`, `Rotate`, `Shade`, `Sky`, `SmoothMax`, `Trace`, `background`, `colorField`, `dEar`, `dEye`, `dSkinPart`, `dToga`, `dist`, `fbm`, `gradAt`, `hash`, `hash3`, `heatmapGradient`, `hsv2rgb_smooth`, `intersectPlane`, `intersectSphere`, `iris`, `isoline`, `mainImage`, `map`, `matRot`, `min2`, `noise`, `sdCapsule`, `sdCapsule2`, `sdEllipsoid`, `smax`, `smin`, `udRoundBox`
+- `dSkinPart()` 是头部建模主体，用 `sdEllipsoid` 塑造头骨和脸部体积，用 `udRoundBox` 做下颌/肩部，用 `sdCapsule` 做嘴部、脸颊和颈部，再用 `smin` 平滑合并、`smax` 做眼眶和额头裁切。
+- `dEye()` 单独定义眼球，`iris()` 用 2D fbm 生成虹膜纹理；`colorField()` 根据距离场命中的部件返回材质 id，让皮肤、眼睛、衣服分开上色。
+- `map()` 在距离场评估前应用头部旋转矩阵 `g_headRot` / `g_headRotH`，因此动画不是移动 mesh，而是让采样空间本身变换。
+- `Trace()` 先用头部和身体 bounding sphere 做裁剪，再在 `g_traceLimit=48` 内 sphere tracing，命中后由 `Normal()` 做四点梯度法线。
+- `Shade()` 包含双光源、AO、阴影、镜面、Fresnel、sky reflection 和粗略 subsurface transmission，是皮肤蜡感的主要来源。
+- `mainImage()` 是一个时间轴状态机，控制 blink、nose animation、点光源靠近鼻子、环境色切换、抗锯齿采样、桶形畸变和暗角。
 
-- bufferReads: 0
-- textureSamples: 1
-- loops: 4
-- noiseMentions: 16
-- raymarchMentions: 0
-- sdfMentions: 30
-- lightingMentions: 33
-- derivativeMentions: 1
+这个样本适合学习“复杂 SDF 角色不是只靠一个 `map()`，而是通过部件函数、材质 id、动画空间变换和 shading 分层组织”的写法。
 
 Pass 结构如下：
 
@@ -49,28 +41,28 @@ Pass 结构如下：
 
 ## 重写简介
 
-Meditation for dummies 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm、volumetric rendering、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔组合出头骨、眼眶、鼻子、嘴、耳朵、颈部和衣服，再用材质 id、虹膜 fbm、双光源、AO、Fresnel 与近似 SSS 做出柔和皮肤观感。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 复杂有机角色可以拆成 `dSkinPart`、`dEye`、`dEar`、`dToga` 这类局部距离场函数，再由 `map()` 统一组合。
+- 对称结构先 `abs(p.x)`，再给眼睛、耳朵、鼻孔等局部特征做偏移，能减少一半建模量。
+- 用 `colorField()` 这种伴随距离场的材质 id 查询，可以避免把材质判断散落在 shading 里。
+- SDF 角色动画可以通过变换采样空间实现，头部转动、眨眼、鼻部动作都不需要 mesh rig。
+- 皮肤观感主要来自 AO 减弱、透射光、低强度反射和高光压缩，几何本体只是第一步。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000148-Md3GR4-Meditation_for_dummies/thumbnail.jpg
-- no external media dependency detected
+- 源码声明 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，复用到产品或素材库时要按限制处理。
+- 角色是固定构型的程序雕刻，不是通用人脸生成器；改脸型需要直接调大量 magic numbers。
+- 当前截图只验证默认时间线中的一个视角，没有逐段抽检睁眼、夜间、彩色光和消失动画。
+- `noise(vec3)` 依赖默认噪声纹理语义，移植到非 Shadertoy 环境时要确认 `iChannel0` 是否被正确补齐。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 把 `dSkinPart()` 拆成“程序人脸 SDF primitive 组合”专题。
+- 对比 `Face Generator`、`Realistic Eye` 等样本，整理角色/眼睛/皮肤的实现谱系。
+- 抽取一个最小头部 SDF demo，去掉时间轴和后处理，验证建模核心是否清晰可复用。
 
 ## 结构化初稿来源
 

@@ -7,39 +7,31 @@ author: srtuss
 source_url: https://www.shadertoy.com/view/lss3WS
 local_folder: assets/love-top-1000/000148-lss3WS-Relentless
 thumbnail: assets/love-top-1000/000148-lss3WS-Relentless/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/lss3WS-Relentless.png
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/lss3WS-Relentless.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Relentless 主要归入 cloud-sky-atmosphere: 云 / 天空 / 大气；geometry-sdf-demo: 程序几何 / SDF 示例；abstract-pattern: 抽象图案 / 程序纹理；ui-text-game: 文字 / UI / 游戏。
+本地截图是强烈红橙色的科幻高速场景：下方是向远处延伸的 Voronoi/城市线框地面，边缘发出橙黄色光；右侧近景有巨大的白色环形/徽标状结构从画面外掠过，整体像一段游戏主菜单或高速飞行 UI 概念。画面强调运动、冲击和图形设计感，不追求真实材质。
 
-原始标签包括：rings, scifi。
-
-原始描述线索：Collecting some design ideas for a new game project. Heavily inspired by movAX13h's io shader. Thanks to iq for his ray-plane-intersection code.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述说它是在为新游戏项目收集设计想法，并明确受到 movAX13h 的 I/O shader 启发。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是 single image pass 的程序化 sci-fi visual。它不是 raymarching SDF 场景，而是大量 ray-plane intersection + 2D 图形距离函数叠出的透视地面、门形环、条带和飞行光效。
 
-主要技术归类为：voronoi-cellular: Voronoi / cellular；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；audio-reactive: audio / sound reactive。
+关键路径：
 
-- GLSL 行数：259
-- GLSL 字节数：6607
-- 主要函数名：`box`, `circles`, `fbm11`, `intersect`, `mainImage`, `noise11`, `noise31`, `rand11`, `rand12`, `rand21`, `rand22`, `rotate`, `shade1`, `sky`, `voronoi`
+- `intersect(o,d,c,u,v)` 是来自 iq 思路的 ray-plane intersection，后续所有地面层、门、飞行条带都先与不同平面求交，再在平面坐标里画图形。
+- `voronoi()` 生成地面细胞结构；main loop 对多层水平平面采样 Voronoi，远处层数叠加出红色线框网格和地面城市纹理。
+- `circles()` 使用一组 `A2V()` 方向向量和 `box()` 距离函数画出门形/圆环片段，是右侧白色巨大符号的来源。
+- `box()` 是 2D 圆角矩形距离，用来画掠过画面的光条、飞行物和界面形状。
+- `noise31()`、`fbm11()`、`shake` 给相机 forward vector 和 camera position 增加抖动，强化高速感。
+- `shade1()` 把 2D signed distance 转成亮度，再通过多处 `pow`、`smoothstep`、`clamp` 形成过曝边缘。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 5
-- noiseMentions: 4
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+这个样本适合学习“2D SDF 图形 + 透视平面求交”如何做出 3D 感游戏概念画。它的重点不是物理光照，而是把平面图形组织成高速空间。
 
 Pass 结构如下：
 
@@ -49,24 +41,27 @@ Pass 结构如下：
 
 ## 重写简介
 
-Relentless 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 Voronoi / cellular、lighting / material shading、path tracing / ray tracing、temporal feedback / accumulation。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+科幻高速 UI/场景 shader。它用 ray-plane intersection 把 Voronoi 地面、圆环门、飞行条带和 2D SDF 图形放入透视空间，再用红橙色过曝、相机抖动和远近层叠营造高速游戏概念画。
 
 ## 可复用技巧
 
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
+- 不需要完整 3D mesh 或 raymarching，也可以用多个透视平面承载 2D SDF 图形，快速做出空间感。
+- Voronoi 地面适合表现 sci-fi 城市、赛博网格、能量裂缝或高速飞行参考线。
+- 巨型图形元素可以在近景平面上过曝裁切，作为构图重心，而不是把完整物体放进画面。
+- 相机方向和位置加入很小的噪声扰动，能让静态几何获得镜头冲击感。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000148-lss3WS-Relentless/thumbnail.jpg
-- no external media dependency detected
+- 本地源码没有明显许可声明，复用前需要回到原始页面确认授权。
+- 画面高度依赖配色和构图，抽出单个函数并不能得到完整效果。
+- 大量 magic numbers 直接控制图形位置、速度和层数，参数化程度低。
+- 当前截图只验证默认时间点，未做动画节奏拆分。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 把它和 `I/O`、`Shader Rally`、`Neon World` 等样本整理成 sci-fi UI/高速视觉专题。
+- 抽出 ray-plane + 2D SDF 的通用模板，用于快速搭建游戏菜单或飞行 HUD。
+- 检查是否需要在 viewer 中标注“图形设计参考”而不是“物理渲染参考”。
 
 ## 结构化初稿来源
 

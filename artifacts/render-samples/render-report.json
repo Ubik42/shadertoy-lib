@@ -1,20 +1,76 @@
 {
-  "generatedAt": "2026-07-02T11:33:56.896Z",
+  "generatedAt": "2026-07-02T11:40:11.747Z",
   "dataDir": "D:\\cs\\ubik_playground\\shadertoy-lib\\assets\\love-top-1000",
   "samples": [
     {
-      "id": "3dlSzs",
-      "folder": "000149-3dlSzs-GLSL_Auto_Tetris",
-      "name": "GLSL Auto Tetris",
+      "id": "Md3GR4",
+      "folder": "000148-Md3GR4-Meditation_for_dummies",
+      "name": "Meditation for dummies",
       "reason": "requested",
-      "file": "3dlSzs-GLSL_Auto_Tetris.png",
+      "file": "Md3GR4-Meditation_for_dummies.png",
       "canvas": {
         "canvas": true,
         "width": 804,
         "height": 452
       },
-      "screenshotBytes": 487925,
-      "url": "http://127.0.0.1:5180/preview/?id=3dlSzs"
+      "screenshotBytes": 83097,
+      "url": "http://127.0.0.1:5180/preview/?id=Md3GR4"
+    },
+    {
+      "id": "Mst3Wr",
+      "folder": "000148-Mst3Wr-La_calanque",
+      "name": "La calanque",
+      "reason": "requested",
+      "file": "Mst3Wr-La_calanque.png",
+      "canvas": {
+        "canvas": true,
+        "width": 804,
+        "height": 452
+      },
+      "screenshotBytes": 396466,
+      "url": "http://127.0.0.1:5180/preview/?id=Mst3Wr"
+    },
+    {
+      "id": "lss3WS",
+      "folder": "000148-lss3WS-Relentless",
+      "name": "Relentless",
+      "reason": "requested",
+      "file": "lss3WS-Relentless.png",
+      "canvas": {
+        "canvas": true,
+        "width": 804,
+        "height": 452
+      },
+      "screenshotBytes": 322364,
+      "url": "http://127.0.0.1:5180/preview/?id=lss3WS"
+    },
+    {
+      "id": "MdjGWc",
+      "folder": "000148-MdjGWc-smoke_columns",
+      "name": "smoke columns",
+      "reason": "requested",
+      "file": "MdjGWc-smoke_columns.png",
+      "canvas": {
+        "canvas": true,
+        "width": 804,
+        "height": 452
+      },
+      "screenshotBytes": 503150,
+      "url": "http://127.0.0.1:5180/preview/?id=MdjGWc"
+    },
+    {
+      "id": "XsX3zB",
+      "folder": "000147-XsX3zB-3d_simplex_noise",
+      "name": "3d simplex noise",
+      "reason": "requested",
+      "file": "XsX3zB-3d_simplex_noise.png",
+      "canvas": {
+        "canvas": true,
+        "width": 804,
+        "height": 452
+      },
+      "screenshotBytes": 183692,
+      "url": "http://127.0.0.1:5180/preview/?id=XsX3zB"
     }
   ]
 }

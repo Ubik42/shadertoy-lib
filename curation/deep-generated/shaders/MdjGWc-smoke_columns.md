@@ -7,39 +7,31 @@ author: Antonalog
 source_url: https://www.shadertoy.com/view/MdjGWc
 local_folder: assets/love-top-1000/000148-MdjGWc-smoke_columns
 thumbnail: assets/love-top-1000/000148-MdjGWc-smoke_columns/thumbnail.png
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/MdjGWc-smoke_columns.png
+deep_status: reviewed_visual_and_code_texture_input
 draft_source: curation/generated/shaders/MdjGWc-smoke_columns.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：smoke columns 主要归入 abstract-pattern: 抽象图案 / 程序纹理；fluid-smoke-particles: 流体 / 烟雾 / 粒子。
+本地截图是多个白灰色烟柱从龟裂土地上升起：地面来自一张岩石/干裂纹理，烟柱呈半透明团雾状，底部更亮更密，向上逐渐扩散并被风或域扭曲拉长。画面不是完整流体模拟，更像用密度函数 raymarch 出来的 procedural smoke billboard/volume。
 
-原始标签包括：noise。
-
-原始描述线索：Following along with Texturing & Modelling: A Procedural Approach, Chapter 9. Distort domain, raymarch density. And simplify, simplify, simplify!
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述提到它跟随 Texturing & Modelling: A Procedural Approach 第 9 章，关键词是 distort domain、raymarch density 和 simplify。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是 single image pass，依赖两张纹理：`iChannel0` 用作地面颜色纹理，`iChannel1` 用作噪声/查表纹理。核心流程是地面平面求交 + 烟雾密度体 raymarch + alpha under 合成。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+关键路径：
 
-- GLSL 行数：185
-- GLSL 字节数：3891
-- 主要函数名：`BlendUnder`, `Density`, `MakeViewRay`, `March`, `Noise`, `Noise2`, `PhaseShift2`, `Turbulence2`, `mainImage`
+- `MakeViewRay()` 固定相机与视线，让画面俯看地面并穿过多个烟柱体积。
+- `Noise()` / `Noise2()` 从 `iChannel1` 采样 3D 噪声近似，`Turbulence2()` 做多 octave 累积。
+- `PhaseShift2()` 用低频 turbulence 扭曲 `p.xz`，让烟柱横向摆动、卷曲，而不是笔直上升。
+- `Density(p)` 是烟柱核心：先用噪声控制形变，再根据高度、半径和扰动计算密度，输出可以被 raymarch 积分的 scalar field。
+- `March()` 沿视线从上边界到地面采样烟雾，命中密度后构造白灰色 `vec4(c,dens)`，通过 `BlendUnder()` 做 front-to-back alpha 合成。
+- `mainImage()` 先求地面交点并采样 `iChannel0`，再将 `March()` 得到的烟雾叠到地面上。
 
-- bufferReads: 0
-- textureSamples: 4
-- loops: 2
-- noiseMentions: 2
-- raymarchMentions: 2
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 1
+这个样本适合学习“简化体积烟”的最小工程组合：纹理噪声、domain distortion、密度函数、少量 raymarch 步进和 alpha compositing。
 
 Pass 结构如下：
 
@@ -49,26 +41,27 @@ Pass 结构如下：
 
 ## 重写简介
 
-smoke columns 是一个流体、烟雾或粒子类动态效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、volumetric rendering、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+体积烟柱 raymarch shader。它用纹理噪声和 turbulence 扭曲烟柱密度场，沿视线积分半透明白灰烟雾，再用 alpha under 合成到干裂地面纹理上，是学习 domain distortion 烟雾的简洁样本。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 先写清楚 `Density(p)`，再决定 raymarch 和合成方式；烟雾观感主要由密度场决定。
+- 低频 turbulence 负责整体摆动，高频 noise 负责边缘破碎，两者分层更容易调。
+- 烟雾这类半透明体积适合用 front-to-back alpha 合成，累积 alpha 接近 1 时可提前停止。
+- 地面纹理和烟雾体积解耦，移植时可以替换地面，不影响核心烟柱算法。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000148-MdjGWc-smoke_columns/thumbnail.png
+- 本地源码没有明显许可声明，复用前需要回到原始页面确认授权。
+- 依赖两张外部纹理，尤其噪声纹理会影响烟雾颗粒和地面观感。
+- 没有真实流体速度场、阴影投射、光散射或与地形交互，属于视觉近似。
+- 当前截图只验证默认相机，不代表密度参数在所有角度都稳定。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 和 `Curling Smoke`、`Chill Smoke Orb`、`enlightened dark cloud` 对比，整理烟雾从低成本到复杂体积光的层级。
+- 抽出 `Density + March + BlendUnder` 最小模板，作为体积烟知识页。
+- 检查 `iChannel1` 噪声纹理在本地镜像缺失时的 fallback 质量。
 
 ## 结构化初稿来源
 

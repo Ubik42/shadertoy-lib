@@ -7,39 +7,32 @@ author: nikat
 source_url: https://www.shadertoy.com/view/XsX3zB
 local_folder: assets/love-top-1000/000147-XsX3zB-3d_simplex_noise
 thumbnail: assets/love-top-1000/000147-XsX3zB-3d_simplex_noise/thumbnail.jpg
-render_sample:
-deep_status: structured_draft_from_generated_card
+render_sample: artifacts/render-samples/XsX3zB-3d_simplex_noise.png
+deep_status: reviewed_visual_and_code_mit_noise_reference
 draft_source: curation/generated/shaders/XsX3zB-3d_simplex_noise.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：3d simplex noise 主要归入 fractal-form: 分形形体；abstract-pattern: 抽象图案 / 程序纹理。
+本地截图是灰度噪声教学对照图：左侧约 60% 宽度显示高频 3D simplex noise 的颗粒纹理，右侧显示多 octave fractal simplex 的云雾状低频纹理，中间有一条黑色竖线分割。画面本身不追求艺术效果，而是把基础 simplex 与 fBM 版本并排展示。
 
-原始标签包括：procedural, 2d, 3d, noise, perlin。
-
-原始描述线索：3d version of Simplex Noise with commented code. ( http://en.wikipedia.org/wiki/Simplex_noise ) This code can't be easily extended to 4d version, because it uses vec4 to store 4 surflets. In 4d version you'll need 5 surflets.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+源码顶部说明这是 3D Simplex Noise 的注释版实现，并列出多个相关噪声 shader 链接。它更适合作为“算法参考条目”，不是视觉成品条目。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+这是 single image pass 的 3D simplex noise reference，源码注释完整，已声明 MIT License。核心算法是把 3D 点 skew 到 simplex lattice，选择当前四面体的 4 个 surflet，计算梯度点积和衰减权重，最后求和。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；fractal-iteration: fractal iteration / folding。
+关键路径：
 
-- GLSL 行数：131
-- GLSL 字节数：3941
-- 主要函数名：`mainImage`, `random3`, `simplex3d`, `simplex3d_fractal`
+- `random3(c)` 用 hash 生成落在 `[-0.5,+0.5]^3` 的伪随机梯度向量。
+- 常量 `F3=1/3`、`G3=1/6` 是 3D simplex skew/unskew 参数。
+- `simplex3d(p)` 先计算 skewed cell `s` 和局部坐标 `x`，再用 `step()` 决定四面体内的 `i1` / `i2` 顶点顺序。
+- 四个 surflet 的相对坐标 `x/x1/x2/x3` 分别计算 `w=max(0.6-dot(x,x),0)`，再做四次方衰减。
+- 每个 surflet 将 `random3(vertex)` 与局部向量 dot，乘以 `w^4` 后求和，最后乘 52 归一到可用范围。
+- `simplex3d_fractal(m)` 叠加 4 个 octave，并对前三个 octave 使用不同旋转矩阵，降低方向性 artifact。
+- `mainImage()` 左侧显示 `simplex3d(p3*32.0)`，右侧显示 `simplex3d_fractal(p3*8.0+8.0)`，`iTime` 作为 z 轴推进让纹理随时间流动。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 0
-- noiseMentions: 18
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 4
+这个样本适合学习“无纹理程序噪声函数”的可移植写法，尤其适合给地形、云、烟、材质扰动和 domain warp 当基础模块。
 
 Pass 结构如下：
 
@@ -49,24 +42,27 @@ Pass 结构如下：
 
 ## 重写简介
 
-3d simplex noise 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+MIT 许可的 3D simplex noise 教学 shader。它完整实现 `random3`、skew/unskew、四面体 surflet 权重和 4 octave fractal simplex，对比展示基础 simplex 与旋转 octave fBM，是程序噪声模块的基础参考。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 3D simplex 的关键是 skew 到 simplex lattice，再只评估 4 个 surflet，比规则网格梯度噪声更适合高维扩展。
+- 每个 octave 使用不同旋转矩阵，可以降低 fBM 中的轴向条纹。
+- 将时间作为第三维输入，比直接平移 2D noise 更容易获得连续动画。
+- 教学/库函数类 shader 应保留注释和测试画面，方便在后续项目中直接验证移植是否正确。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000147-XsX3zB-3d_simplex_noise/thumbnail.jpg
-- no external media dependency detected
+- 这是算法参考，不含 band-limiting、derivative 输出、tileable 版本或 4D 扩展。
+- 原文说明该 vec4 surflet 写法不能直接扩到 4D，因为 4D simplex 需要 5 个 surflet。
+- 右侧 fBM 只是 4 octave 示例；实际地形/云需要按频率、振幅和 domain warp 重新调参。
+- 源码为 MIT License，复用时保留版权与许可说明。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 和 `Noise - value - 2D`、`Noise - gradient - 2D`、`Noise Lab (3D)` 一起整理为程序噪声索引页。
+- 增加一份“simplex vs value vs gradient vs voronoi”中文对照表。
+- 在知识库里标记为可复用算法模块，而不是只按视觉主题归类。
 
 ## 结构化初稿来源
 
