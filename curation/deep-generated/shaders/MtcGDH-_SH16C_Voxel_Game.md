@@ -41,3 +41,11 @@ Buffer C 负责程序纹理，包含 brick、wood、Worley crack、HSV 等材质
 - 对键盘、反馈 buffer、采样器尺寸和帧状态高度敏感，离开 Shadertoy 环境后需要专门适配。
 - 代码量大，作为训练式理解材料很有价值，但不能用单张截图判断最终效果。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：Top 200 复查候选；`deep_status=reviewed_code_preview_limited`；依赖 keyboard、`musicstream`、多 buffer feedback 和较大 buffer 尺寸，本地单帧只覆盖初始 UI。
+- Pass / 状态结构：Buffer A 保存玩家 `_pos`、`_angle`、`_vel`、`_pick`、`_selectedInventory` 等状态；Buffer B 维护 swizzle 后的 chunk/voxel 世界、sunlight/torchlight 和方块修改；Buffer C 生成方块材质图集；Buffer D 用 DDA `rayCast` 渲染；Image 合成热栏 GUI。
+- 资源判断：没有传统模型资源；体素世界、方块、天空、光照和 GUI 都在 GLSL 内生成。外部缺口主要是键盘输入仿真、Minecraft 背景 `musicstream` 和足够大的反馈纹理。
+- 当前预览问题：截图中的底部 UI 和选中框说明 Image pass 在跑，但世界 buffer 没有充分初始化/加载，不能代表完整体素场景。
+- 后续排查动作：增加固定键盘/鼠标回放、提高 buffer 尺寸并 warm-up 多帧；分别保存世界存储纹理、DDA 主视图和 GUI 合成图，拆出“Shadertoy 体素内存布局”学习页。

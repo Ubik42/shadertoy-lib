@@ -6,8 +6,8 @@
   "totals": {
     "shader_count": 663,
     "queued_count": 361,
-    "p0": 107,
-    "p1": 118,
+    "p0": 104,
+    "p1": 121,
     "p2": 136
   },
   "counts_by_category": {
@@ -20,191 +20,14 @@
     "interaction-audit": 58,
     "missing-media": 57,
     "rights-risk-review": 26,
-    "second-pass-reviewed": 3
+    "second-pass-reviewed": 6
   },
   "counts_by_priority": {
-    "P0": 107,
-    "P1": 118,
+    "P0": 104,
+    "P1": 121,
     "P2": 136
   },
   "queue": [
-    {
-      "id": "lsKGDW",
-      "name": "oilArt",
-      "zh_subtitle": "把图像藏进音频再在 shader 中解码的实验",
-      "author": "and",
-      "likes": 349,
-      "sequence": 123,
-      "priority": "P0",
-      "score": 115,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 123).",
-        "Deep status needs follow-up: reviewed_code_render_limited.",
-        "Preview capability is missing-media.",
-        "2 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lsKGDW",
-      "document_path": "curation/deep-generated/shaders/lsKGDW-oilArt.md",
-      "local_folder": "assets/love-top-1000/000349-lsKGDW-oilArt",
-      "render_sample": "artifacts/render-samples/lsKGDW-oilArt.png",
-      "deep_status": "reviewed_code_render_limited",
-      "preview_capability": "missing-media",
-      "topics": [
-        "volumetric-clouds",
-        "multi-pass-feedback",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 7,
-        "musicstream": 2,
-        "texture": 2
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/user-470401467/st-image-2e",
-        "musicstream:ch0:https://soundcloud.com/user-470401467/st-image-2e-3"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MtcGDH",
-      "name": "[SH16C] Voxel Game",
-      "zh_subtitle": "完全在 Shadertoy 多 pass 中运行的体素游戏原型",
-      "author": "fb39ca4",
-      "likes": 289,
-      "sequence": 168,
-      "priority": "P0",
-      "score": 111,
-      "categories": [
-        "interaction-audit",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 168).",
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses music/musicstream FFT input.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MtcGDH",
-      "document_path": "curation/deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md",
-      "local_folder": "assets/love-top-1000/000289-MtcGDH-_SH16C_Voxel_Game",
-      "render_sample": "artifacts/render-samples/MtcGDH-_SH16C_Voxel_Game.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 14,
-        "keyboard": 2,
-        "musicstream": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/bitesizekid/minecraft-background-music"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4dlyWX",
-      "name": "Meta CRT",
-      "zh_subtitle": "把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader...",
-      "author": "P_Malin",
-      "likes": 400,
-      "sequence": 95,
-      "priority": "P0",
-      "score": 109,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 95).",
-        "Deep status needs follow-up: reviewed_code_render_limited.",
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dlyWX",
-      "document_path": "curation/deep-generated/shaders/4dlyWX-Meta_CRT.md",
-      "local_folder": "assets/love-top-1000/000400-4dlyWX-Meta_CRT",
-      "render_sample": "artifacts/render-samples/4dlyWX-Meta_CRT.png",
-      "deep_status": "reviewed_code_render_limited",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "cubemap": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 6,
-        "cubemap": 2,
-        "keyboard": 2,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
     {
       "id": "MsGSRd",
       "name": "spilled",
@@ -5858,6 +5681,189 @@
       "missing_media_inputs": [
         "musicstream:ch3:https://soundcloud.com/vol-11/candy-crush-soda-saga-long-loop-two"
       ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "lsKGDW",
+      "name": "oilArt",
+      "zh_subtitle": "把图像藏进音频再在 shader 中解码的实验",
+      "author": "and",
+      "likes": 349,
+      "sequence": 123,
+      "priority": "P1",
+      "score": 91,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 123).",
+        "Deep status needs follow-up: reviewed_code_render_limited.",
+        "Preview capability is missing-media.",
+        "2 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lsKGDW",
+      "document_path": "curation/deep-generated/shaders/lsKGDW-oilArt.md",
+      "local_folder": "assets/love-top-1000/000349-lsKGDW-oilArt",
+      "render_sample": "artifacts/render-samples/lsKGDW-oilArt.png",
+      "deep_status": "reviewed_code_render_limited",
+      "preview_capability": "missing-media",
+      "topics": [
+        "volumetric-clouds",
+        "multi-pass-feedback",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 3,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 7,
+        "musicstream": 2,
+        "texture": 2
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/user-470401467/st-image-2e",
+        "musicstream:ch0:https://soundcloud.com/user-470401467/st-image-2e-3"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MtcGDH",
+      "name": "[SH16C] Voxel Game",
+      "zh_subtitle": "完全在 Shadertoy 多 pass 中运行的体素游戏原型",
+      "author": "fb39ca4",
+      "likes": 289,
+      "sequence": 168,
+      "priority": "P1",
+      "score": 87,
+      "categories": [
+        "interaction-audit",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 168).",
+        "Deep status needs follow-up: reviewed_code_preview_limited.",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses music/musicstream FFT input.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MtcGDH",
+      "document_path": "curation/deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md",
+      "local_folder": "assets/love-top-1000/000289-MtcGDH-_SH16C_Voxel_Game",
+      "render_sample": "artifacts/render-samples/MtcGDH-_SH16C_Voxel_Game.png",
+      "deep_status": "reviewed_code_preview_limited",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 14,
+        "keyboard": 2,
+        "musicstream": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch3:https://soundcloud.com/bitesizekid/minecraft-background-music"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4dlyWX",
+      "name": "Meta CRT",
+      "zh_subtitle": "把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader...",
+      "author": "P_Malin",
+      "likes": 400,
+      "sequence": 95,
+      "priority": "P1",
+      "score": 85,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "preview-or-render-issue",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 95).",
+        "Deep status needs follow-up: reviewed_code_render_limited.",
+        "Preview capability is visual-only.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4dlyWX",
+      "document_path": "curation/deep-generated/shaders/4dlyWX-Meta_CRT.md",
+      "local_folder": "assets/love-top-1000/000400-4dlyWX-Meta_CRT",
+      "render_sample": "artifacts/render-samples/4dlyWX-Meta_CRT.png",
+      "deep_status": "reviewed_code_render_limited",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "cubemap": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 6,
+        "cubemap": 2,
+        "keyboard": 2,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
       "rights_flags": [],
       "second_pass_reviewed": true
     },

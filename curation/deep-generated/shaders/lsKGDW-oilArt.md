@@ -36,3 +36,11 @@ Buffer C 把两路解码结果合并，选择更可信的一路，并对 8x8 blo
 - 描述提到原始绘画作者，媒体版权与再利用边界需要单独处理。
 - 这类 shader 的价值主要是“音频编码图像”和滤镜流程，不适合当普通视觉截图样本。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：Top 200 复查候选；`deep_status=reviewed_code_render_limited`；两个 SoundCloud `musicstream` 都是核心数据源，缺失时本地渲染只能得到黑屏或调试态。
+- Pass / 状态结构：Buffer A、Buffer B 是两路独立音频解码器，读取相位、采样率和包位置；Buffer C 对两路 block 可信度做选择，执行 JPEG-like IDCT、缺块扩散和绘画式 reveal；Image pass 做缩略图 fallback、锐化和 `oilify3` 分桶滤镜。
+- 资源判断：没有外部模型资源；图像数据被编码在音频流里，`musicstream` 不是背景音乐，而是作品的主要资产载体。
+- 当前预览问题：离线截图黑屏符合预期风险，因为没有音频波形、`iChannelTime` 推进和足够多帧 buffer 积累，DCT block 不会被恢复。
+- 后续排查动作：优先支持 `musicstream` 的本地缓存/合成波形回放，再提供长帧 warm-up；复查时同时保存 decoder debug 图、IDCT 重建图和最终 oilify 输出。

@@ -36,3 +36,11 @@ Buffer C 是三维 CRT 电视场景：SDF 电视外壳、屏幕材质、环境�
 - 代码量巨大，应拆成 CRT 材质、屏幕模拟、TAA/DOF 三类独立文档继续分析。
 - 不适合作为普通“CRT filter”简单样本，它更像完整小系统。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：Top 200 复查候选；`deep_status=reviewed_code_render_limited`；多 Pass 历史、keyboard 输入、cubemap 预处理和 TAA/DOF 状态都会影响截图是否出画。
+- Pass / 状态结构：Buffer A 是 C64/BASIC 风格屏幕内存和命令解析状态；Buffer B 生成低分辨率屏幕内容；Buffer C 把屏幕采样到三维 CRT 电视 SDF 场景，并输出颜色/深度；Buffer D 做 TAA 历史融合；Image 做景深、运动模糊、tonemap 和暗角；Cube A 把 LDR cubemap 转成 HDR 环境。
+- 资源判断：没有外部模型资源；电视机外壳、屏幕曲率、RGB 子像素、scanline、环境反射都由代码和 cubemap/纹理输入组合。当前元数据里 cubemap 路径有 `/media/a//media/previz/...` 形式，需要单独核对资源解析。
+- 当前预览问题：黑屏更像初始化/历史 buffer 或 cubemap 输入链路未就绪，不代表源码视觉目标缺失。
+- 后续排查动作：先固定 Buffer B 屏幕内容和 Cube A 输出，再单独渲染 Buffer C 的 CRT 场景，最后开启 Buffer D/Image 后处理；学习文档拆成“文本屏幕内存”“CRT 材质”“TAA/DOF 后处理”三页。

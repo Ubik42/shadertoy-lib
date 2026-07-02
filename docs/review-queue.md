@@ -6,16 +6,16 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 - Shader records: 663
 - Queued records: 361
-- P0: 107
-- P1: 118
+- P0: 104
+- P1: 121
 - P2: 136
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
-| P0 | 107 |
-| P1 | 118 |
+| P0 | 104 |
+| P1 | 121 |
 | P2 | 136 |
 
 ## Category Counts
@@ -31,15 +31,12 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | interaction-audit | 58 |
 | missing-media | 57 |
 | rights-risk-review | 26 |
-| second-pass-reviewed | 3 |
+| second-pass-reviewed | 6 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Categories | Reasons |
 |---|---:|---|---|---|---|
-| P0 | 115 | [oilArt<br>把图像藏进音频再在 shader 中解码的实验](../curation/deep-generated/shaders/lsKGDW-oilArt.md) | lsKGDW | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 123).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Preview capability is missing-media. |
-| P0 | 111 | [[SH16C] Voxel Game<br>完全在 Shadertoy 多 pass 中运行的体素游戏原型](../curation/deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md) | MtcGDH | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 168).<br>Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is missing-media. |
-| P0 | 109 | [Meta CRT<br>把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader...](../curation/deep-generated/shaders/4dlyWX-Meta_CRT.md) | 4dlyWX | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 95).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Preview capability is visual-only. |
 | P0 | 101 | [spilled<br>快速反馈式流体 shader](../curation/deep-generated/shaders/MsGSRd-spilled.md) | MsGSRd | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 33).<br>Deep status needs follow-up: reviewed_code_render_inconclusive.<br>Preview capability is visual-only. |
 | P0 | 97 | [Liquid Toy<br>反馈式假液体高度场](../curation/deep-generated/shaders/fljBWc-Liquid_Toy.md) | fljBWc | complex-technique, media-runtime-audit, multi-pass-feedback, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 76).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Simulation / fluid topic needs second-pass explanation. |
 | P0 | 97 | [Enscape Cube<br>海面体积云与漂浮立方体的综合渲染器](../curation/deep-generated/shaders/4dSBDt-Enscape_Cube.md) | 4dSBDt | complex-technique, media-runtime-audit, multi-pass-feedback, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 83).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Simulation / fluid topic needs second-pass explanation. |
@@ -117,5 +114,8 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P0 | 63 | [notebook drawings<br>视频到手绘笔记本风格的后处理 shader](../curation/deep-generated/shaders/XtVGD1-notebook_drawings.md) | XtVGD1 | media-runtime-audit, preview-or-render-issue, top-200-audit | Top 200 liked corpus audit candidate (sequence 45).<br>Deep status needs follow-up: reviewed_code_render_input_limited.<br>Uses video input. |
 | P0 | 63 | [Path Tracer MIS (progressive)<br>本地截图是黑屏，只显示画布边框和 preview overlay](../curation/deep-generated/shaders/MsXfz4-Path_Tracer_MIS_progressive_.md) | MsXfz4 | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P0 | 62 | [Volumetric explosion<br>球形体积爆炸 shader](../curation/deep-generated/shaders/lsySzd-Volumetric_explosion.md) | lsySzd | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 46).<br>Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation. |
+| P0 | 62 | [galaxy3<br>二维程序化旋涡星系](../curation/deep-generated/shaders/Xsl3zX-galaxy3.md) | Xsl3zX | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 81).<br>Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation. |
+| P0 | 62 | [Supernova remnant<br>超新星残骸体积云渲染器](../curation/deep-generated/shaders/MdKXzc-Supernova_remnant.md) | MdKXzc | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 113).<br>Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation. |
+| P0 | 62 | [Dusty nebula 4<br>体积星云 shader](../curation/deep-generated/shaders/MsVXWW-Dusty_nebula_4.md) | MsVXWW | complex-technique, interaction-audit, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 199).<br>Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation. |
 | ... | ... | ... | ... | ... | 281 more in JSON report |
 
