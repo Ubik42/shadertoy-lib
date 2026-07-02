@@ -18,7 +18,7 @@ deep_status: reviewed_visual_and_code
 
 这是一个大型单图像 pass 加 sound pass 的复刻作品。`Sector*`、`BeginSector`、`EndSector`、`DrawScene` 等函数把 Doom 地图拆成 sector/墙面/地板/物件逻辑；`BarrelSprite`、`CorpseSprite`、`Mask*` 说明部分物件以 sprite 或 mask 方式进入场景。它不是读取 Doom 资源，而是在 shader 内部用程序化几何和采样函数重建关卡。
 
-Sound pass 包含 `GetTrack*Note`、`PlayMidi`、`Instrument`、`NoteToHz` 等函数，用 shader 合成音乐。视觉 renderer 能看见关卡，但不能完整验证音频体验。代码行数超过 2000，属于复杂的“shader 作为微型游戏引擎”案例。
+Sound pass 包含 `GetTrack*Note`、`PlayMidi`、`Instrument`、`NoteToHz` 等函数，用 shader 合成音乐。Web 查看器可生成 sound pass 音频，但这份深读仍主要验证视觉关卡，完整音频体验需要单独试听。代码行数超过 2000，属于复杂的“shader 作为微型游戏引擎”案例。
 
 ## 重写简介
 
@@ -34,5 +34,5 @@ Sound pass 包含 `GetTrack*Note`、`PlayMidi`、`Instrument`、`NoteToHz` 等�
 ## 局限
 
 - 代码规模很大，复用前需要先拆成地图、材质、sprite、音频四层。
-- 本地截图只验证了视觉房间，sound pass 没有在静态文档中完整试听。
+- 本地截图只验证了视觉房间；sound pass 可在 Web 查看器生成播放，但静态文档没有完整试听记录。
 - 这种复刻依赖原游戏视觉记忆，作为通用 shader 技巧时需要处理版权和素材相似性。

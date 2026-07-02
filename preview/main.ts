@@ -1,5 +1,6 @@
 import { ShadertoyRenderer } from '@reindernijhoff/shadertoy';
 import type { ShadertoyShader } from '@reindernijhoff/shadertoy';
+import { ShaderSoundPlayer } from './sound-player';
 
 interface CatalogFile {
   total: number;
@@ -27,6 +28,7 @@ interface KnowledgeRecord {
   name: string;
   zh_subtitle?: string;
   author: string;
+  source_url: string;
   document_path: string;
   local_folder: string;
   render_sample: string;
@@ -125,6 +127,10 @@ const title = document.getElementById('shader-title') as HTMLElement;
 const subtitleText = document.getElementById('shader-subtitle') as HTMLElement;
 const metaText = document.getElementById('shader-meta') as HTMLElement;
 const capabilityRow = document.getElementById('shader-capability-row') as HTMLElement;
+const audioControls = document.getElementById('audio-controls') as HTMLElement;
+const audioPlay = document.getElementById('audio-play') as HTMLButtonElement;
+const audioStop = document.getElementById('audio-stop') as HTMLButtonElement;
+const audioStatus = document.getElementById('audio-status') as HTMLElement;
 const link = document.getElementById('shader-link') as HTMLAnchorElement;
 const description = document.getElementById('description') as HTMLElement;
 const status = document.getElementById('status') as HTMLElement;
@@ -149,7 +155,15 @@ let capabilityById = new Map<string, PreviewCapabilityRecord>();
 let selectedId = '';
 let currentSourceEntries: SourceEntry[] = [];
 let currentMarkdownPath = '';
+let currentShader: PreviewShader | null = null;
 const textCache = new Map<string, string>();
+const soundPlayer = new ShaderSoundPlayer({
+  durationSeconds: 30,
+  mediaMapping: mapMedia,
+  onStatus: (message) => {
+    audioStatus.textContent = message;
+  },
+});
 
 declare global {
   interface Window {
@@ -515,6 +529,32 @@ function addCapabilitySection(parent: HTMLElement, capability: PreviewCapability
   parent.appendChild(section);
 }
 
+function updateAudioControls(shader: PreviewShader | null): void {
+  const hasSound = Boolean(shader && soundPlayer.hasSoundPass(shader));
+  audioControls.hidden = !hasSound;
+  audioPlay.disabled = !hasSound;
+  audioStop.disabled = true;
+  audioStatus.textContent = hasSound ? 'Sound pass 可生成' : '';
+}
+
+async function playCurrentSound(): Promise<void> {
+  if (!currentShader) return;
+  audioPlay.disabled = true;
+  audioStop.disabled = false;
+  let isPlaying = false;
+  try {
+    isPlaying = await soundPlayer.play(selectedId, currentShader);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    audioStatus.textContent = `声音失败: ${message}`;
+    audioStop.disabled = true;
+    audioPlay.disabled = false;
+    return;
+  }
+  audioStop.disabled = !isPlaying;
+  audioPlay.disabled = false;
+}
+
 async function renderMarkdownDocument(record: KnowledgeRecord | undefined): Promise<void> {
   if (!record) {
     currentMarkdownPath = '';
@@ -640,6 +680,7 @@ function renderAnalysis(entry: CatalogEntry): void {
   const rows = [
     ['中文副标题', record.zh_subtitle || subtitleFor(entry)],
     ['深读状态', record.deep_status],
+    ['Shader 网址', record.source_url],
     ['Pass', Object.entries(record.pass_types).map(([key, count]) => `${key} x${count}`).join(', ') || 'image'],
     ['输入', Object.entries(record.input_types).map(([key, count]) => `${key} x${count}`).join(', ') || '无'],
     ['预览能力', capability.label],
@@ -772,6 +813,9 @@ async function loadJson<T>(url: string): Promise<T> {
 async function loadShader(entry: CatalogEntry, updateUrl = false): Promise<void> {
   selectedId = entry.id;
   const capability = capabilityFor(entry);
+  soundPlayer.stop();
+  currentShader = null;
+  updateAudioControls(null);
   renderShaderList();
   renderAnalysis(entry);
   renderDescription(entry);
@@ -806,6 +850,8 @@ async function loadShader(entry: CatalogEntry, updateUrl = false): Promise<void>
       loadJson<MetaFile>(`${dataRoot}/${entry.folder}/meta.json`),
     ]);
 
+    currentShader = shader as PreviewShader;
+    updateAudioControls(currentShader);
     renderSourceFiles(entry, shader as PreviewShader);
     currentRenderer = new ShadertoyRenderer(container, patchShaderForPreview(shader), {
       loop: true,
@@ -877,6 +923,14 @@ async function main(): Promise<void> {
   });
   capabilityFilter.addEventListener('change', () => {
     updateFilter();
+  });
+  audioPlay.addEventListener('click', () => {
+    void playCurrentSound();
+  });
+  audioStop.addEventListener('click', () => {
+    soundPlayer.stop();
+    audioStop.disabled = true;
+    audioPlay.disabled = !currentShader || !soundPlayer.hasSoundPass(currentShader);
   });
 
   for (const button of tabButtons) {

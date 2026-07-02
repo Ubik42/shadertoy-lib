@@ -210,6 +210,53 @@ input {
   line-height: 1.35;
 }
 
+.audio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.audio-controls[hidden] {
+  display: none;
+}
+
+.audio-button {
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 1px solid #4b766d;
+  border-radius: 6px;
+  background: #1a2a27;
+  color: #a4eadb;
+  cursor: pointer;
+}
+
+.audio-button.secondary {
+  border-color: #383a35;
+  background: #191a17;
+  color: #d4cec0;
+}
+
+.audio-button:hover,
+.audio-button:focus-visible {
+  border-color: #7ac7b8;
+  color: #f3f0e8;
+  outline: none;
+}
+
+.audio-button:disabled {
+  border-color: #30322e;
+  color: #746f65;
+  cursor: not-allowed;
+}
+
+.audio-status {
+  color: #a9a295;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
 .shader-item-meta {
   color: #9f988b;
   font-size: 12px;

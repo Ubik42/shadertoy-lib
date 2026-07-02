@@ -12,7 +12,7 @@ deep_status: reviewed_visual_and_code_sound_limited
 
 ## 视觉判断
 
-截图是经典 Terminator 半脸图像，右眼有红色发光点，画面有磁带/CRT 失真和冷暖分区。视觉截图完整；sound pass 已读源码，但本地样本渲染只验证 Image，不验证音频输出。
+截图是经典 Terminator 半脸图像，右眼有红色发光点，画面有磁带/CRT 失真和冷暖分区。视觉截图完整；sound pass 已读源码，Web 查看器可生成音频，但这份深读没有做完整听感评估。
 
 ## 代码理解
 
@@ -36,5 +36,5 @@ Sound pass 则是完整 FM 合成。它定义 rhythm/lead/pad pattern，`note2Fr
 
 ## 局限
 
-- 本地渲染没有实际播放/校验 sound pass，只记录源码结构。
+- Web 查看器可生成并播放 sound pass；当前深读仍主要记录源码结构，没有做完整听感校验。
 - 压缩数据与原图纹理强绑定，更适合作为 sizecoding 技巧而不是通用图像管线。

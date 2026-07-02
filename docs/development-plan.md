@@ -11,7 +11,8 @@
 - 已生成 663 条本地预览能力矩阵：`curation/knowledge/generated/preview-capabilities.json`。
 - Web 查看器已支持本地渲染、中文分析、GLSL 源码、深读原文和原始信息查看。
 - Web 查看器已支持预览能力 badge、能力筛选和详情说明。
-- 当前查看器是视觉预览器，还没有声音播放、音频输入、视频输入、麦克风或 webcam 运行时。
+- Web 查看器已支持 `sound` pass：离屏生成 30 秒 stereo 音频 buffer，并通过 WebAudio 播放。
+- 当前还没有 `music` / `musicstream` FFT 输入、麦克风、视频、webcam 或 volume 完整运行时。
 
 ## P0：当前明确未完成
 
@@ -19,16 +20,19 @@
 
 当前限制：
 
-- `sound` pass 能入库和分析，但不能播放声音。
+- `sound` pass 已能入库、分析、生成音频并播放；浏览器可能要求用户点击授权后才会真正发声。
 - `music` / `musicstream` 可以被记录为输入类型，但查看器没有 WebAudio/FFT 管线。
 - `video`、`mic`、`webcam`、`volume` 仍属于有限或未完整支持输入。
 
-待做：
+已完成：
 
 - 给 preview 增加音频状态栏和播放/静音控制。
 - 为 `sound` pass 设计 WebAudio 输出管线。
+
+待做：
+
 - 为 `music` / `musicstream` 提供本地音频资源映射和 FFT texture。
-- 在 shader 详情里显示明确的能力提示：可完整预览、视觉可预览、音频缺失、媒体缺失。
+- 在 shader 详情里继续细化能力提示：区分 shader 合成声音、外部音乐 FFT、麦克风、视频和 volume。
 - 补一组音频/音乐类 shader 的验证样本。
 
 ### 2. 剩余中文深读
@@ -151,5 +155,5 @@ RenderDoc 源码已拉取到 `D:\_reference\github\baldurk\renderdoc`，适合�
 2. 拆分 `build-knowledge-index.ts`，避免知识库逻辑继续膨胀。
 3. 做 `knowledge:serve`，把当前知识库变成稳定的本地 AI 调用入口。
 4. 按 capability 类别扩展 `render:samples` 抽样验证。
-5. 再做声音/音乐运行时，因为这块涉及 WebAudio、浏览器自动播放策略、音频纹理和 shader pass 适配，风险最大。
+5. 继续做音乐/媒体运行时：`music` / `musicstream` FFT、mic、video/webcam 和 volume。
 6. RenderDoc 证据包保持为后续可选增强，先不进入当前主线。

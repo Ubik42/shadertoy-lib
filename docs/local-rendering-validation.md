@@ -37,6 +37,7 @@ artifacts/render-samples/render-report.json
 - `texture`
 - `cubemap`
 - `keyboard`
+- `sound` pass 的本地音频生成与播放
 
 当前预览器有限或不完整支持：
 
@@ -46,9 +47,8 @@ artifacts/render-samples/render-report.json
 - `musicstream`
 - `mic`
 - `webcam`
-- `sound` pass 的音频输出
 
-这些类型的数据仍然应该入库，但本地预览需要单独补运行时能力。比如 `volume` 需要 3D texture 支持，`musicstream` 需要外部音频流处理，`sound` pass 需要音频渲染管线。
+这些类型的数据仍然应该入库，但本地预览需要单独补运行时能力。比如 `volume` 需要 3D texture 支持，`musicstream` 需要外部音频流处理，`mic` 需要实时采集授权。
 
 ## 数据库用途
 

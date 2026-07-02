@@ -28,7 +28,7 @@ Limitations for mimicking Shadertoy:
 
 - Buffer passes are not handled as Shadertoy render passes.
 - `common` code must be manually prepended.
-- Cubemap, keyboard, music, webcam, and sound passes need custom work.
+- Cubemap and keyboard have preview coverage; sound passes now have a local WebAudio path. Music/FFT, webcam/video, and volume inputs still need custom runtime work.
 - It is not a full Shadertoy page renderer.
 
 ## shadertoy-package

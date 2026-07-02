@@ -28,10 +28,10 @@
     "render_available": 612,
     "source_available": 612,
     "preview_capability_counts": {
-      "complete": 496,
+      "complete": 523,
       "visual-only": 50,
       "missing-media": 0,
-      "unsupported-audio": 98,
+      "unsupported-audio": 71,
       "unsupported-video": 7,
       "unsupported-volume": 12
     },

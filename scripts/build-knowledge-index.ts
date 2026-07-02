@@ -458,8 +458,7 @@ function derivePreviewCapability(input: {
   const notes: string[] = [];
 
   if ((input.passTypes.sound ?? 0) > 0) {
-    unsupportedInputs.add('sound-pass');
-    notes.push('包含 sound pass，当前查看器只验证画面，不播放 shader 合成声音。');
+    notes.push('包含 sound pass，查看器可生成并播放 shader 合成声音。');
   }
   if ((input.inputTypes.music ?? 0) > 0 || (input.inputTypes.musicstream ?? 0) > 0) {
     unsupportedInputs.add('music');
@@ -485,7 +484,7 @@ function derivePreviewCapability(input: {
   }
 
   let status: PreviewCapabilityStatus = 'complete';
-  if (unsupportedInputs.has('sound-pass') || unsupportedInputs.has('music') || unsupportedInputs.has('mic')) {
+  if (unsupportedInputs.has('music') || unsupportedInputs.has('mic')) {
     status = 'unsupported-audio';
   } else if (unsupportedInputs.has('video')) {
     status = 'unsupported-video';

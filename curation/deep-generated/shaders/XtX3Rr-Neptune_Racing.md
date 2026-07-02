@@ -32,5 +32,5 @@ Image pass 的核心是带 stack 的 sphere tracing。`Terrain` 从多张纹理�
 
 ## 局限
 
-- 依赖多张纹理；Sound pass 在当前视觉预览中没有完整验证。
+- 依赖多张纹理；Sound pass 可由 Web 查看器生成，但这份深读没有做完整听感验证。
 - 未见明确授权条款，先作为个人理解和技术索引资料保留。
