@@ -38,3 +38,12 @@ Image pass 加一个 Sound pass。Image 里有两套求交：球体用解析 `sh
 - 空间弯曲是视觉比喻，不是广义相对论物理模拟。
 - 背景和星球细节依赖噪声/纹理采样，不是真实天体数据。
 - 声音 pass 很小，主要是伴随氛围，不影响图像结构。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 Top 200 审计、sound pass、解析 raytrace + raymarch 混合、空间弯曲/VR 技术价值；需要补视觉与音频 pass 的边界。
+- Pass / 状态结构：Image 用 `shpIntersect/sphDistance/sphSoftShadow/sphNormal` 解析处理中央球体和大气边缘，用 `rayMarch(map)` 命中被球体压弯的网格平面；`fancyCube` 从两张 2D texture 构造背景星云、星点和星球表面/云层噪声；命中网格后按局部坐标画线格、阴影和光晕。`mainVR` 复用同一 `render` 路径。Sound pass 读取 texture ch0 合成短氛围声，不参与图像。
+- 资源判断：没有模型资源；两张纹理是噪声/背景采样源，Sound pass 也是程序合成。画面不依赖外部音乐或视频。
+- 当前预览问题：静帧可信，但没有覆盖 VR path、Sound pass 输出和网格弯曲随相机变化的效果。
+- 后续排查动作：导出普通/VR 视角和 sound WAV；知识库拆“analytic sphere + raymarched deformed plane”“texture-based fake cubemap sky”“visual metaphor physics warning”三个条目。

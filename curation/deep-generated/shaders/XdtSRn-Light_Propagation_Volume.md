@@ -38,3 +38,12 @@ Buffer A 把 SDF 场景采样进 geometry volume，存储投影后的法线/遮�
 - 当前本地样本黑屏，后续需单独调试多 buffer 历史和 32^3 打包尺寸。
 - LPV 是低频 diffuse GI，不能表达锐利阴影、镜面反射或高频间接光。
 - 源码把 SDF 场景、体素化、传播和渲染耦合在一个 Shadertoy 工程中，复用时需要拆模块。
+
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 preview limited、32^3 LPV、球谐光照、multi-pass propagation 和体素打包复杂度；需要把当前黑屏定位到体积数据链路，而不是视觉内容缺失。
+- Pass / 状态结构：Common 定义 `lpvsizei=ivec3(32)`、2D/3D pack/unpack、SDF `doModel`、`doMaterial`、SH 投影/点积/irradiance。Buffer A 把场景采进 geometry volume，存 `sh_project(normal)*opacity`；Buffer B 存 albedo volume；Buffer C 读取 geometry/albedo/上一帧 LPV，按 RGB channel 分三段写 32^3 radiance volume，`sample_neighbors` 从六方向邻居取 SH，`accum_face` 结合 solid angle、occlusion、反照率和 bounce 传播光。Image raymarch SDF 后用 `sample_lpv_trilin` 或 debug sampling 读取 LPV 给材质着色。
+- 资源判断：没有模型、贴图或音频资源；场景和体素光照全程序生成。关键运行要求是 32^3 体素到 2D buffer 的尺寸/坐标一致，以及 Buffer C 历史反馈保留。
+- 当前预览问题：黑屏最可能来自 LPV buffer 未初始化/未传播、channel 分段错位或自动 renderer 没有等待传播帧。
+- 后续排查动作：导出 geometry volume、albedo volume、LPV RGB SH 三段和 Image；知识库拆“3D volume packed into 2D texture”“SH diffuse flux propagation”“LPV debug views and settle frames”三个条目。

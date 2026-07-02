@@ -36,3 +36,11 @@ deep_status: reviewed_visual_and_code
 - 地形材质较统一，缺少岩石、冰面、积雪层的明确分层。
 - 代码基于其他模型改造，后续整理时需要把来源和改写部分分开标注。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 Top 200 审计、sound pass、体积雾/地形 raymarch 和寒冷环境样本价值；需要补音频输出和体积雾累积路径。
+- Pass / 状态结构：Image 单 pass 使用一张噪声 texture。`height/camHeight` 构建行进路径附近的大尺度地形，`vine` 生成长条冰脊/峡谷结构，`map` 把高度场、vine 和 3D noise 合成距离场；`march` 在步进时同步调用 `fogmap` 累积 drift/fog，命中后用 `normal`、`bump`、`shadow`、`Occ`、`Sky` 和远雾做冷色光照。Sound pass 独立生成环境噪声/风声氛围。
+- 资源判断：没有模型资源；唯一 texture 是噪声材质/扰动辅助。Sound pass 是内置程序音频，不需要外部音频流。
+- 当前预览问题：静帧可信，但未覆盖镜头行进、雾密度随步进变化和音频氛围；需要至少几个时间点截帧。
+- 后续排查动作：导出近景/远景/浓雾三帧和 sound WAV；知识库拆“terrain SDF + ridge structures”“march-time fog accumulation”“environment sound pass for landscape”三个条目。

@@ -110,7 +110,7 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 318
+        "count": 319
       },
       {
         "id": "fractal-folding",
@@ -145,7 +145,7 @@
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 199
+        "count": 200
       },
       {
         "id": "simulation-fluid",
@@ -175,7 +175,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 463
+        "count": 464
       },
       {
         "id": "optimization-code-golf",
@@ -185,7 +185,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 409
+        "count": 410
       }
     ],
     "pass_types": [

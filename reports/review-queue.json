@@ -6,282 +6,28 @@
   "totals": {
     "shader_count": 663,
     "queued_count": 361,
-    "p0": 59,
-    "p1": 166,
+    "p0": 54,
+    "p1": 171,
     "p2": 136
   },
   "counts_by_category": {
     "complex-technique": 293,
     "top-200-audit": 200,
-    "multi-pass-feedback": 177,
+    "multi-pass-feedback": 178,
     "preview-capability-gap": 106,
     "media-runtime-audit": 102,
     "preview-or-render-issue": 60,
     "interaction-audit": 58,
     "missing-media": 57,
-    "second-pass-reviewed": 51,
+    "second-pass-reviewed": 56,
     "rights-risk-review": 26
   },
   "counts_by_priority": {
-    "P0": 59,
-    "P1": 166,
+    "P0": 54,
+    "P1": 171,
     "P2": 136
   },
   "queue": [
-    {
-      "id": "Wt3XRX",
-      "name": "Path traced GI",
-      "zh_subtitle": "多 buffer path traced GI 实验",
-      "author": "loicvdb",
-      "likes": 237,
-      "sequence": 250,
-      "priority": "P0",
-      "score": 71,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Wt3XRX",
-      "document_path": "curation/deep-generated/shaders/Wt3XRX-Path_traced_GI.md",
-      "local_folder": "assets/love-top-1000/000237-Wt3XRX-Path_traced_GI",
-      "render_sample": "artifacts/render-samples/Wt3XRX-Path_traced_GI.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 7,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XdtSRn",
-      "name": "Light Propagation Volume",
-      "zh_subtitle": "Shadertoy 版 32^3 Light Propagat...",
-      "author": "paniq",
-      "likes": 184,
-      "sequence": 423,
-      "priority": "P0",
-      "score": 71,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XdtSRn",
-      "document_path": "curation/deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md",
-      "local_folder": "assets/love-top-1000/000184-XdtSRn-Light_Propagation_Volume",
-      "render_sample": "artifacts/render-samples/XdtSRn-Light_Propagation_Volume.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "llj3Rz",
-      "name": "[NV15] Space Curvature",
-      "zh_subtitle": "空间弯曲主题的科幻 shader",
-      "author": "iq",
-      "likes": 642,
-      "sequence": 31,
-      "priority": "P0",
-      "score": 70,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 31).",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/llj3Rz",
-      "document_path": "curation/deep-generated/shaders/llj3Rz-_NV15_Space_Curvature.md",
-      "local_folder": "assets/love-top-1000/000642-llj3Rz-_NV15_Space_Curvature",
-      "render_sample": "artifacts/render-samples/llj3Rz-_NV15_Space_Curvature.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {
-        "texture": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Xls3D2",
-      "name": "Frozen wasteland",
-      "zh_subtitle": "寒冷荒原 raymarch 场景",
-      "author": "Dave_Hoskins",
-      "likes": 365,
-      "sequence": 107,
-      "priority": "P0",
-      "score": 70,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 107).",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xls3D2",
-      "document_path": "curation/deep-generated/shaders/Xls3D2-Frozen_wasteland.md",
-      "local_folder": "assets/love-top-1000/000365-Xls3D2-Frozen_wasteland",
-      "render_sample": "artifacts/render-samples/Xls3D2-Frozen_wasteland.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "simulation-fluid",
-        "audio-sound",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "dsGBzW",
-      "name": "Screen Space Horizon GI",
-      "zh_subtitle": "基于屏幕空间 horizon integral 的多反弹 GI...",
-      "author": "Mathis",
-      "likes": 268,
-      "sequence": 198,
-      "priority": "P0",
-      "score": 70,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 198).",
-        "Preview capability is visual-only.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/dsGBzW",
-      "document_path": "curation/deep-generated/shaders/dsGBzW-Screen_Space_Horizon_GI.md",
-      "local_folder": "assets/love-top-1000/000268-dsGBzW-Screen_Space_Horizon_GI",
-      "render_sample": "artifacts/render-samples/dsGBzW-Screen_Space_Horizon_GI.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "interaction-game-ui",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 12,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
     {
       "id": "4d2cWd",
       "name": "Splitting DNA",
@@ -4549,6 +4295,63 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "Xls3D2",
+      "name": "Frozen wasteland",
+      "zh_subtitle": "寒冷荒原 raymarch 场景",
+      "author": "Dave_Hoskins",
+      "likes": 365,
+      "sequence": 107,
+      "priority": "P1",
+      "score": 58,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 107).",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Contains sound pass; needs audio render/listening sample.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Xls3D2",
+      "document_path": "curation/deep-generated/shaders/Xls3D2-Frozen_wasteland.md",
+      "local_folder": "assets/love-top-1000/000365-Xls3D2-Frozen_wasteland",
+      "render_sample": "artifacts/render-samples/Xls3D2-Frozen_wasteland.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "path-tracing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1,
+        "sound": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "MlscWX",
       "name": "Turn n' Burn",
       "zh_subtitle": "多 pass 飞行演示 shader",
@@ -8222,6 +8025,163 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "Wt3XRX",
+      "name": "Path traced GI",
+      "zh_subtitle": "多 buffer path traced GI 实验",
+      "author": "loicvdb",
+      "likes": 237,
+      "sequence": 250,
+      "priority": "P1",
+      "score": 47,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_limited.",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Wt3XRX",
+      "document_path": "curation/deep-generated/shaders/Wt3XRX-Path_traced_GI.md",
+      "local_folder": "assets/love-top-1000/000237-Wt3XRX-Path_traced_GI",
+      "render_sample": "artifacts/render-samples/Wt3XRX-Path_traced_GI.png",
+      "deep_status": "reviewed_code_preview_limited",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 7,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XdtSRn",
+      "name": "Light Propagation Volume",
+      "zh_subtitle": "Shadertoy 版 32^3 Light Propagat...",
+      "author": "paniq",
+      "likes": 184,
+      "sequence": 423,
+      "priority": "P1",
+      "score": 47,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_limited.",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XdtSRn",
+      "document_path": "curation/deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md",
+      "local_folder": "assets/love-top-1000/000184-XdtSRn-Light_Propagation_Volume",
+      "render_sample": "artifacts/render-samples/XdtSRn-Light_Propagation_Volume.png",
+      "deep_status": "reviewed_code_preview_limited",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 3,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 4
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "llj3Rz",
+      "name": "[NV15] Space Curvature",
+      "zh_subtitle": "空间弯曲主题的科幻 shader",
+      "author": "iq",
+      "likes": 642,
+      "sequence": 31,
+      "priority": "P1",
+      "score": 46,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 31).",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Contains sound pass; needs audio render/listening sample.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/llj3Rz",
+      "document_path": "curation/deep-generated/shaders/llj3Rz-_NV15_Space_Curvature.md",
+      "local_folder": "assets/love-top-1000/000642-llj3Rz-_NV15_Space_Curvature",
+      "render_sample": "artifacts/render-samples/llj3Rz-_NV15_Space_Curvature.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1,
+        "sound": 1
+      },
+      "input_types": {
+        "texture": 3
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "ldXXDj",
       "name": "Music - Pirates",
       "zh_subtitle": "以程序音乐为核心的 shader",
@@ -8314,6 +8274,62 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "dsGBzW",
+      "name": "Screen Space Horizon GI",
+      "zh_subtitle": "基于屏幕空间 horizon integral 的多反弹 GI...",
+      "author": "Mathis",
+      "likes": 268,
+      "sequence": 198,
+      "priority": "P1",
+      "score": 46,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 198).",
+        "Preview capability is visual-only.",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/dsGBzW",
+      "document_path": "curation/deep-generated/shaders/dsGBzW-Screen_Space_Horizon_GI.md",
+      "local_folder": "assets/love-top-1000/000268-dsGBzW-Screen_Space_Horizon_GI",
+      "render_sample": "artifacts/render-samples/dsGBzW-Screen_Space_Horizon_GI.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "visual-only",
+      "topics": [
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 12,
+        "keyboard": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "Xst3Dj",

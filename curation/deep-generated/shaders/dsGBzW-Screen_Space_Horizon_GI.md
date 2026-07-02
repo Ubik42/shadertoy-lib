@@ -37,3 +37,11 @@ Buffer B 是核心 horizon tracing。它在屏幕空间沿多个方向采样邻�
 - 注释也说明动态场景需要更好的 denoiser，当前只是简单时域累积。
 - 本地截图偏暗，适合作为算法验证，不适合作为最终视觉风格样本。
 
+## 二次复查记录
+
+- 复查日期：2026-07-02
+- 队列原因：P0 来自 Top 200 审计、keyboard/mouse 交互、screen-space GI、multi-pass feedback 和暗预览；需要补 G-buffer/horizon/temporal pass 的精确分工。
+- Pass / 状态结构：Common 定义解析 scene、TBN、颜色/法线/深度打包和 `Trace`。Buffer A 是 G-buffer 与相机状态，前几个 texel 存 mouse/eye/position/sun direction/angles，读取 keyboard 控制 speed 和参数，其他像素写 material、normal、depth，并做上一帧 camera state reproject。Buffer B 对 G-buffer 做 horizon tracing，沿多个屏幕方向采样，用 32-bit bitmask 表示可见 horizon 区间，只对新增可见角累加入射光。Buffer C 从 Buffer D 读取上一帧 history，按位置/法线/深度权重做 temporal accumulation 和 3x3 bilateral denoise。Buffer D 复制 G-buffer；Image 读取 GI 结果做输出。
+- 资源判断：没有模型、贴图或音频资源；所有几何和光源都是程序测试场。真实依赖是 keyboard/mouse 状态、多个 feedback buffer 和稳定的历史帧。
+- 当前预览问题：默认截图偏暗且不覆盖交互相机/参数；要看算法效果，应比较 direct-only、horizon trace、temporal accumulation 的分阶段输出。
+- 后续排查动作：导出 Buffer A/B/C/Image 对比和 keyboard 参数切换样例；知识库拆“screen-space horizon bitmask GI”“G-buffer reprojection state”“temporal denoise limits”三个条目。
