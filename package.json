@@ -13,6 +13,7 @@
     "ingest:scrape": "tsx src/index.ts",
     "ingest:scrape-love-top-1000": "powershell -ExecutionPolicy Bypass -File scripts/scrape-love-top-1000.ps1",
     "ingest:supervise": "tsx scripts/supervise-scrape.ts",
+    "shadertoy:session-check": "tsx scripts/check-shadertoy-session.ts",
     "ingest:catalog-rebuild": "tsx scripts/rebuild-catalog.ts",
     "ingest:shader-json-backfill": "tsx scripts/backfill-shader-json.ts",
     "ingest:assets-backfill": "tsx scripts/backfill-assets.ts",

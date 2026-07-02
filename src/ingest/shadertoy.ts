@@ -7,6 +7,7 @@ import type { CatalogEntry } from './catalog.js';
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const BROWSER_FETCH_TIMEOUT_MS = 30_000;
+export type SessionProbeResult = 'usable' | 'challenge' | 'unavailable';
 
 export class ChallengeDetectedError extends Error {
   constructor(message: string) {
@@ -121,7 +122,7 @@ async function probeShaderApi(page: Page): Promise<{ ok: boolean; status: number
   });
 }
 
-async function probeExistingSession(page: Page): Promise<'usable' | 'challenge' | 'unavailable'> {
+export async function probeExistingSession(page: Page): Promise<SessionProbeResult> {
   const url = `${SHADERTOY_BASE}/results?sort=love&from=0&num=1`;
   console.log('[login] probing existing Shadertoy session...');
   await gotoWithRetry(page, url, 2);

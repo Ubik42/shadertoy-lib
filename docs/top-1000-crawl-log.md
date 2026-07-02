@@ -112,6 +112,7 @@ assets/love-top-1000
 - 如果接口已经可用，直接继续抓取，不再先跳 `/signin`。
 - 如果探测命中 Cloudflare/403/429，才进入人工恢复或失败退出路径。
 - `waitForManualClearance` 支持自定义可用性检查，人工验证后只要 `/shadertoy` 接口恢复可用即可继续。
+- 增加 `npm run shadertoy:session-check`，用于在正式长跑前单独检查当前 Chrome 会话是否可用。
 
 短跑验证：
 
@@ -137,6 +138,7 @@ result=/shadertoy HTTP 403, no new shader saved
 推荐使用专用脚本：
 
 ```powershell
+npm run shadertoy:session-check
 .\scripts\scrape-love-top-1000.ps1
 ```
 

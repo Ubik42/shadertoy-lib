@@ -49,6 +49,14 @@ Cloudflare 验证分两类：
 - 单个页面或 shader 的人工恢复次数由 `CHALLENGE_MAX_RECOVERIES` 控制。
 - 429 的退避次数和基础等待时间由 `RATE_LIMIT_MAX_RECOVERIES`、`RATE_LIMIT_BACKOFF_MS` 控制。
 
+人工处理浏览器验证后，可以先运行：
+
+```powershell
+npm run shadertoy:session-check
+```
+
+它只检查当前 Chrome CDP 会话和 `/shadertoy` 接口，不会写入 shader 数据。
+
 ## 抓取 Top 1000 的建议配置
 
 推荐为点赞前 1000 单独使用一个输出目录：
