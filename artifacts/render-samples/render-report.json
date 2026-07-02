@@ -1,174 +1,174 @@
 {
-  "generatedAt": "2026-07-02T01:51:28.719Z",
+  "generatedAt": "2026-07-02T01:59:01.940Z",
   "dataDir": "D:\\cs\\ubik_playground\\shadertoy-crawler\\assets\\love-top-1000",
   "samples": [
     {
-      "id": "4ctcRl",
-      "folder": "000189-4ctcRl-Segmented_spiral_whirlpool",
-      "name": "Segmented spiral whirlpool",
+      "id": "tfK3Dy",
+      "folder": "000187-tfK3Dy-4D_Beats",
+      "name": "4D Beats",
       "reason": "requested",
-      "file": "4ctcRl-Segmented_spiral_whirlpool.png",
+      "file": "tfK3Dy-4D_Beats.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 810909,
-      "url": "http://127.0.0.1:5179/preview/?id=4ctcRl"
+      "screenshotBytes": 506563,
+      "url": "http://127.0.0.1:5180/preview/?id=tfK3Dy"
     },
     {
-      "id": "llXGR4",
-      "folder": "000189-llXGR4-Raymarching_Antialiasing",
-      "name": "Raymarching Antialiasing",
+      "id": "WtdXR8",
+      "folder": "000187-WtdXR8-glowingMarblingBlack",
+      "name": "glowingMarblingBlack",
       "reason": "requested",
-      "file": "llXGR4-Raymarching_Antialiasing.png",
+      "file": "WtdXR8-glowingMarblingBlack.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 579465,
-      "url": "http://127.0.0.1:5179/preview/?id=llXGR4"
+      "screenshotBytes": 174524,
+      "url": "http://127.0.0.1:5180/preview/?id=WtdXR8"
     },
     {
-      "id": "Ws2cDD",
-      "folder": "000189-Ws2cDD-_4k_Sync_Cord_-_Revision_2020",
-      "name": "[4k] Sync Cord - Revision 2020",
+      "id": "4dd3Rl",
+      "folder": "000186-4dd3Rl-Stockholms_Str_m",
+      "name": "Stockholms Ström",
       "reason": "requested",
-      "file": "Ws2cDD-_4k_Sync_Cord_-_Revision_2020.png",
+      "file": "4dd3Rl-Stockholms_Str_m.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 454413,
-      "url": "http://127.0.0.1:5179/preview/?id=Ws2cDD"
+      "screenshotBytes": 115951,
+      "url": "http://127.0.0.1:5180/preview/?id=4dd3Rl"
     },
     {
-      "id": "XltGDr",
-      "folder": "000189-XltGDr-_SH16C_Contra",
-      "name": "[SH16C] Contra",
+      "id": "lsX3W4",
+      "folder": "000186-lsX3W4-Mandelbrot_-_distance",
+      "name": "Mandelbrot - distance",
       "reason": "requested",
-      "file": "XltGDr-_SH16C_Contra.png",
+      "file": "lsX3W4-Mandelbrot_-_distance.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 7722,
-      "url": "http://127.0.0.1:5179/preview/?id=XltGDr"
+      "screenshotBytes": 160173,
+      "url": "http://127.0.0.1:5180/preview/?id=lsX3W4"
     },
     {
-      "id": "4dX3zl",
-      "folder": "000188-4dX3zl-Branchless_Voxel_Raycasting",
-      "name": "Branchless Voxel Raycasting",
+      "id": "WtScDt",
+      "folder": "000186-WtScDt-Bandlimited_Synthesis_1",
+      "name": "Bandlimited Synthesis 1",
       "reason": "requested",
-      "file": "4dX3zl-Branchless_Voxel_Raycasting.png",
+      "file": "WtScDt-Bandlimited_Synthesis_1.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 56636,
-      "url": "http://127.0.0.1:5179/preview/?id=4dX3zl"
+      "screenshotBytes": 1024094,
+      "url": "http://127.0.0.1:5180/preview/?id=WtScDt"
     },
     {
-      "id": "MdSXzz",
-      "folder": "000188-MdSXzz-Warping_-_procedural_4",
-      "name": "Warping - procedural 4",
+      "id": "Xs3fR4",
+      "folder": "000186-Xs3fR4-Vorocracks_marble",
+      "name": "Vorocracks marble",
       "reason": "requested",
-      "file": "MdSXzz-Warping_-_procedural_4.png",
+      "file": "Xs3fR4-Vorocracks_marble.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 830023,
-      "url": "http://127.0.0.1:5179/preview/?id=MdSXzz"
+      "screenshotBytes": 383953,
+      "url": "http://127.0.0.1:5180/preview/?id=Xs3fR4"
     },
     {
-      "id": "msG3zG",
-      "folder": "000188-msG3zG-LEGO_Denoising",
-      "name": "LEGO Denoising",
+      "id": "XsG3z1",
+      "folder": "000186-XsG3z1-Reaction_Diffusion_-_2_Pass",
+      "name": "Reaction Diffusion - 2 Pass",
       "reason": "requested",
-      "file": "msG3zG-LEGO_Denoising.png",
+      "file": "XsG3z1-Reaction_Diffusion_-_2_Pass.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 10430,
-      "url": "http://127.0.0.1:5179/preview/?id=msG3zG"
+      "screenshotBytes": 734432,
+      "url": "http://127.0.0.1:5180/preview/?id=XsG3z1"
     },
     {
-      "id": "XsSGDh",
-      "folder": "000188-XsSGDh-marble",
-      "name": "marble",
+      "id": "ftt3R7",
+      "folder": "000185-ftt3R7-Starleidoscope",
+      "name": "Starleidoscope",
       "reason": "requested",
-      "file": "XsSGDh-marble.png",
+      "file": "ftt3R7-Starleidoscope.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 293572,
-      "url": "http://127.0.0.1:5179/preview/?id=XsSGDh"
+      "screenshotBytes": 606107,
+      "url": "http://127.0.0.1:5180/preview/?id=ftt3R7"
     },
     {
-      "id": "4s2yW1",
-      "folder": "000187-4s2yW1-Bokeh_Paralax",
-      "name": "Bokeh Paralax",
+      "id": "sls3WM",
+      "folder": "000185-sls3WM-Techno_Song_sound_",
+      "name": "Techno Song (sound)",
       "reason": "requested",
-      "file": "4s2yW1-Bokeh_Paralax.png",
+      "file": "sls3WM-Techno_Song_sound_.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 298021,
-      "url": "http://127.0.0.1:5179/preview/?id=4s2yW1"
+      "screenshotBytes": 231513,
+      "url": "http://127.0.0.1:5180/preview/?id=sls3WM"
     },
     {
-      "id": "4tlSWl",
-      "folder": "000187-4tlSWl-Steel_Lattice",
-      "name": "Steel Lattice",
+      "id": "wsfXDS",
+      "folder": "000185-wsfXDS-_TWITCH_Sous_l_ocean",
+      "name": "[TWITCH] Sous l'ocean",
       "reason": "requested",
-      "file": "4tlSWl-Steel_Lattice.png",
+      "file": "wsfXDS-_TWITCH_Sous_l_ocean.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 678891,
-      "url": "http://127.0.0.1:5179/preview/?id=4tlSWl"
+      "screenshotBytes": 423307,
+      "url": "http://127.0.0.1:5180/preview/?id=wsfXDS"
     },
     {
-      "id": "lsX3DH",
-      "folder": "000187-lsX3DH-More_spheres",
-      "name": "More spheres",
+      "id": "4sc3z2",
+      "folder": "000184-4sc3z2-Noise_Lab_3D_",
+      "name": "Noise Lab (3D)",
       "reason": "requested",
-      "file": "lsX3DH-More_spheres.png",
+      "file": "4sc3z2-Noise_Lab_3D_.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 682738,
-      "url": "http://127.0.0.1:5179/preview/?id=lsX3DH"
+      "screenshotBytes": 353779,
+      "url": "http://127.0.0.1:5180/preview/?id=4sc3z2"
     },
     {
-      "id": "MljXDw",
-      "folder": "000187-MljXDw-Cloudy_spikeball",
-      "name": "Cloudy spikeball",
+      "id": "4sfGDB",
+      "folder": "000184-4sfGDB-GLSL_smallpt",
+      "name": "GLSL smallpt",
       "reason": "requested",
-      "file": "MljXDw-Cloudy_spikeball.png",
+      "file": "4sfGDB-GLSL_smallpt.png",
       "canvas": {
         "canvas": true,
         "width": 904,
         "height": 509
       },
-      "screenshotBytes": 81814,
-      "url": "http://127.0.0.1:5179/preview/?id=MljXDw"
+      "screenshotBytes": 744841,
+      "url": "http://127.0.0.1:5180/preview/?id=4sfGDB"
     }
   ]
 }

@@ -1,0 +1,40 @@
+# glowingMarblingBlack
+
+```yaml
+id: WtdXR8
+name: glowingMarblingBlack
+author: nasana
+source_url: https://www.shadertoy.com/view/WtdXR8
+local_folder: assets/love-top-1000/000187-WtdXR8-glowingMarblingBlack
+render_sample: artifacts/render-samples/WtdXR8-glowingMarblingBlack.png
+deep_status: reviewed_visual_and_code
+```
+
+## 视觉判断
+
+截图是高对比黑白流动纹理，黑色基底上有数条亮白色流线和椭圆涡旋，边缘带柔和灰阶过渡。它像黑色大理石、液态金属或油膜的极简版本。
+
+画面没有真实光照或几何体，完全靠片元坐标迭代扰动形成 marbling。
+
+## 代码理解
+
+单 Image pass，源码只有 13 行。`mainImage` 将像素坐标归一化后，在 `for(float i=1.0; i<10.0; i++)` 中反复用三角函数和时间扰动坐标/颜色。最终颜色来自迭代后的标量对比，形成黑白流线。
+
+这是典型短代码 shader：没有显式 noise 函数，但重复的 `sin/cos` 坐标反馈等价于廉价的 domain warp。
+
+## 重写简介
+
+一个极短的黑白 marbling 片元 shader。它用几轮正弦/余弦坐标扰动制造流动纹理，再以高对比灰阶输出发光大理石般的黑白涡线。
+
+## 可复用技巧
+
+- 短代码 marbling 可以不用噪声表，直接用三角函数反馈坐标。
+- 高对比黑白输出适合先验证流线结构，再替换彩色调色。
+- 用少量循环迭代能在低代码量下制造复杂感。
+- 这种条目适合作为“trig warp 最小模板”收进知识库。
+
+## 局限
+
+- 结构控制弱，难以指定具体裂纹或流向。
+- 没有抗锯齿和频率控制，细线在缩放时可能闪烁。
+- 代码过短，教学时需要额外解释每个扰动项的视觉作用。

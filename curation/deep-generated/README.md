@@ -6,8 +6,8 @@
 
 ## 当前批次
 
-- 批次：top-liked representative batches 001-034
-- 状态：408 / 663
+- 批次：top-liked representative batches 001-035
+- 状态：420 / 663
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -423,3 +423,15 @@
 | Steel Lattice | `shaders/4tlSWl-Steel_Lattice.md` |
 | More spheres | `shaders/lsX3DH-More_spheres.md` |
 | Cloudy spikeball | `shaders/MljXDw-Cloudy_spikeball.md` |
+| 4D Beats | `shaders/tfK3Dy-4D_Beats.md` |
+| glowingMarblingBlack | `shaders/WtdXR8-glowingMarblingBlack.md` |
+| Stockholms Ström | `shaders/4dd3Rl-Stockholms_Str_m.md` |
+| Mandelbrot - distance | `shaders/lsX3W4-Mandelbrot_-_distance.md` |
+| Bandlimited Synthesis 1 | `shaders/WtScDt-Bandlimited_Synthesis_1.md` |
+| Vorocracks marble | `shaders/Xs3fR4-Vorocracks_marble.md` |
+| Reaction Diffusion - 2 Pass | `shaders/XsG3z1-Reaction_Diffusion_-_2_Pass.md` |
+| Starleidoscope | `shaders/ftt3R7-Starleidoscope.md` |
+| Techno Song (sound) | `shaders/sls3WM-Techno_Song_sound_.md` |
+| [TWITCH] Sous l'ocean | `shaders/wsfXDS-_TWITCH_Sous_l_ocean.md` |
+| Noise Lab (3D) | `shaders/4sc3z2-Noise_Lab_3D_.md` |
+| GLSL smallpt | `shaders/4sfGDB-GLSL_smallpt.md` |
