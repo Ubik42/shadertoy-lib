@@ -8,29 +8,27 @@ source_url: https://www.shadertoy.com/view/4syGWK
 local_folder: assets/love-top-1000/000144-4syGWK-Jump_Flooding
 thumbnail: assets/love-top-1000/000144-4syGWK-Jump_Flooding/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_jfa_distance_transform
 draft_source: curation/generated/shaders/4syGWK-Jump_Flooding.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Jump Flooding 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例。
+Jump Flooding 是一个 Jump Flooding Algorithm 距离变换可视化。缩略图中白色像素猫轮廓作为种子/边界，外部是彩虹同心距离场，左侧还可以显示最近点方向梯度。它不是 3D 几何场景，而是一个 2D image-to-distance-field 的算法演示。
 
 原始标签包括：jump, flooding, jfa。
 
-原始描述线索：demonstrating distance transform of images using Jump Flooding as described in http://www.comp.nus.edu.sg/~tants/jfa/i3d06.pdf. also good way to look at SDF ground truth. drag mouse to see gradient / distance information.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索：作者说明它演示使用 Jump Flooding 做图像 distance transform，也适合观察 SDF ground truth；拖动鼠标可以看 gradient / distance information。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
+代码结构为 Buf A + Buf B + Image，复杂度 medium。Buf A 是核心 JFA 迭代 buffer，自读上一帧；Buf B 根据当前演示阶段保存某一步快照；Image 把最近种子坐标转换成方向或距离颜色。
 
-主要技术归类为：sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；texture-sampling: texture / media sampling。
+主要技术归类为：jump flooding algorithm、distance transform、2D SDF ground truth、self-feedback buffer、nearest seed propagation、gradient visualization、distance ring visualization。
 
 - GLSL 行数：132
 - GLSL 字节数：3693
-- 主要函数名：`load0`, `load1`, `mainImage`, `store`
+- 主要函数名：`load0`, `load1`, `store`, `mainImage`
 
 - bufferReads: 0
 - textureSamples: 6
@@ -49,27 +47,38 @@ Pass 结构如下：
 | Buf A | buffer | `buffer_a.glsl` | 1:texture /media/a/cbcbb5a6cfb55c36f8f021fbb0e3f69ac96339a39fa85cd96f2017a2192821b5.png<br>0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
 | Buf B | buffer | `buffer_b.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png | 0:XsXGR8 |
 
+核心链路：
+
+- Buf A 每 13 帧循环一次，`iter = mod(iFrame,13)`。
+- 当 `iter < 0.5` 时，Buf A 从输入 sprite atlas 取当前帧图像，亮度低于阈值的像素写入自己的 `fragCoord`，其他像素写零。这个 buffer 存的是“最近种子像素坐标”。
+- 后续 12 步中，Buf A 计算 `stepwidth = 2^(11-level)`，在当前像素周围 3x3、间距为 stepwidth 的候选点读取上一轮 nearest coordinate。
+- 每个像素选择距离自己最近的非零种子坐标写回，完成从大步长到小步长的 nearest seed propagation。
+- Buf B 的作用是演示快照：根据 `frame = mod(iTime,15)`，在指定 JFA iter 到来时复制 Buf A，否则保持上一张快照。
+- Image 从 Buf B 读取 nearest seed 坐标，计算当前像素到最近点的方向 `normalize(uv-p)` 和距离 `d`。
+- 前 12 秒/阶段显示 nearest coordinate 调试色；后续阶段用鼠标 x 作为左右分隔：一侧显示方向梯度，另一侧显示彩虹距离环和白色零距离轮廓。
+
 ## 重写简介
 
-Jump Flooding 是一个以程序几何为核心的三维 shader。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、lighting / material shading、temporal feedback / accumulation、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像素图中的轮廓点初始化为种子坐标，再通过 12 轮 3x3 大步长传播快速得到每个像素的最近种子点，最终可视化为方向场或彩虹距离场。适合学习 JFA、图像 SDF 预计算和 shader feedback buffer 的算法结构。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 距离变换 buffer 不必直接存距离，存最近种子坐标更容易后续算方向、距离和轮廓。
+- JFA 的步长从大到小指数递减，少量 pass/帧就能覆盖大分辨率。
+- 用第二个 buffer 保存某一步快照，适合做算法教学动画。
+- Image pass 只负责展示，可在同一最近点数据上切换梯度、距离环、边界等多种可视化。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- JFA 是近似最近点传播，不等同严格 EDT；对某些几何可能有局部误差。
+- 算法依赖帧序和 feedback buffer，静态截图要等迭代稳定。
+- 当前 demo 使用输入 sprite atlas，不是通用 UI 工具；换图需要改输入资源或初始化逻辑。
 - thumbnail: assets/love-top-1000/000144-4syGWK-Jump_Flooding/thumbnail.jpg
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 可作为 SDF ground truth、distance transform、multi-pass feedback 的核心算法样本。
+- AI 调用时适合提炼成“输入 mask -> seed coords -> JFA propagation -> distance visualization”流程。
 
 ## 结构化初稿来源
 

@@ -6,11 +6,11 @@
 
 - 本地工程已重命名为 `shadertoy-lib`。
 - 主数据集 `assets/love-top-1000` 当前 catalog 为 1000 个 shader，Shadertoy love 排序前 1000 的本地数据已入库。
-- 中文深读知识库当前覆盖 1000 个 shader：其中 252 条仍是 `structured_draft_from_generated_card` 结构化草稿，需要先升级为初次人工分析。
+- 中文深读知识库当前覆盖 1000 个 shader：其中 247 条仍是 `structured_draft_from_generated_card` 结构化草稿，需要先升级为初次人工分析。
 - 已生成 1000 条中文副标题：`curation/knowledge/generated/shader-subtitles.json`。
 - 已生成 1000 条本地预览能力矩阵：`curation/knowledge/generated/preview-capabilities.json`。
 - 已生成 1000 条静态相似关系索引：`curation/knowledge/generated/related-index.json`。
-- 已生成初次分析队列：252 条进入队列，其中 P0 14、P1 107、P2 131。主入口为 `docs/initial-analysis-queue.md` 和 `reports/initial-analysis-queue.json`。
+- 已生成初次分析队列：247 条进入队列，其中 P0 9、P1 107、P2 131。主入口为 `docs/initial-analysis-queue.md` 和 `reports/initial-analysis-queue.json`。
 - 已生成二次深读/排查队列：426 条进入队列，其中 P0 1、P1 134、P2 291。初次分析队列清完前，二次复查降为次要任务。
 - Web 查看器已支持本地渲染、中文分析、GLSL 源码、深读原文和原始信息查看。
 - Web 查看器已接入静态相似关系索引，详情页可查看同类 shader、匹配依据、Shadertoy URL 和深读跳转。
@@ -23,11 +23,11 @@
 
 ## P0：当前明确未完成
 
-### 1. 新增 337 条 shader 初次分析（当前剩余 252）
+### 1. 新增 337 条 shader 初次分析（当前剩余 247）
 
 当前状态：
 
-- Top 1000 已入库，新增段从 sequence 664 到 1000 仍有 252 条停留在 `structured_draft_from_generated_card`。
+- Top 1000 已入库，新增段从 sequence 664 到 1000 仍有 247 条停留在 `structured_draft_from_generated_card`。
 - 这些草稿已有机器整理卡、pass 结构、源码路径和索引字段，但还没有完成“截图/视觉判断 + 源码核心路径 + 可复用技巧 + 限制”的初次人工分析。
 - 已新增 `npm run curation:initial-analysis-queue`，输出 `docs/initial-analysis-queue.md` 和 `reports/initial-analysis-queue.json`。
 - `npm run corpus:refresh-love-top-1000` 已接入初次分析队列刷新。
@@ -40,10 +40,11 @@
 - 2026-07-03 继续完成 5 条 P0 初次分析：`mlsSWH`、`tlX3zs`、`4ssBWS`、`ldGcDh`、`Xd2GW3`。
 - 2026-07-03 继续完成 5 条 P0 初次分析：`tslfWs`、`Xl2XWt`、`fljGWV`、`tlXSzB`、`dl2fzz`。
 - 2026-07-03 继续完成 5 条 P0 初次分析：`7ds3zB`、`4sSXWt`、`3dXGWB`、`tlSSDV`、`ltfSWn`。
+- 2026-07-03 继续完成 5 条 P0 初次分析：`fsXcR8`、`ldyGWm`、`ldl3zN`、`4syGWK`、`slBXWc`。
 
 待做：
 
-- 按 `docs/initial-analysis-queue.md` 推进 P0/P1/P2，将剩余 252 条草稿逐批升级为 `reviewed_visual_and_code`、`reviewed_code_preview_limited`、`reviewed_visual_and_code_sound_limited` 等明确状态。
+- 按 `docs/initial-analysis-queue.md` 推进 P0/P1/P2，将剩余 247 条草稿逐批升级为 `reviewed_visual_and_code`、`reviewed_code_preview_limited`、`reviewed_visual_and_code_sound_limited` 等明确状态。
 - 每批完成后运行 `npm run knowledge:build`、`npm run curation:initial-analysis-queue`、`npm run corpus:refresh-love-top-1000`，确保前端、AI 检索和队列统计同步更新。
 - 初次分析队列清完前，`docs/review-queue.md` 的二次复查只处理阻塞运行时或资源能力判断的特殊问题。
 
@@ -74,7 +75,7 @@
 
 ### 3. 中文深读质量抽检与二次深读
 
-当前 1000 个 shader 都已有 `curation/deep-generated/shaders/*.md` 文档，但仍有 252 条是 `structured_draft_from_generated_card`。当前顺序应先清 `docs/initial-analysis-queue.md`，再回到 `docs/review-queue.md` 做术语统一、复杂条目二次深读和本地预览异常排查。
+当前 1000 个 shader 都已有 `curation/deep-generated/shaders/*.md` 文档，但仍有 247 条是 `structured_draft_from_generated_card`。当前顺序应先清 `docs/initial-analysis-queue.md`，再回到 `docs/review-queue.md` 做术语统一、复杂条目二次深读和本地预览异常排查。
 
 已完成：
 
@@ -112,10 +113,11 @@
 - 2026-07-03 继续完成 5 条新增段 P0 初次分析：Visualizing Curl Noise、Lattice Reaction、tripney spears、Favela、Industry II (sound)。
 - 2026-07-03 继续完成 5 条新增段 P0 初次分析：Rubik's Ball、SDF Tutorial 1 : box & balloon、Refractive Index、Triangulated Heightfield Trick 2、Extruded Bauhaus Truchet Pattern。
 - 2026-07-03 继续完成 5 条新增段 P0 初次分析：Sphere of cubes、Direct Light using MIS、Stop Motion Fox、Robotic Arm Hunting Lights、Mandelbulb - derivative。
+- 2026-07-03 继续完成 5 条新增段 P0 初次分析：On the salt lake、Menger Sponge Variation、Piano、Jump Flooding、Procedural Swords。
 
 待做：
 
-- 先按 `docs/initial-analysis-queue.md` 的 P0/P1/P2 队列推进剩余 252 条初次分析。
+- 先按 `docs/initial-analysis-queue.md` 的 P0/P1/P2 队列推进剩余 247 条初次分析。
 - 初次分析队列清完后，再按 `docs/review-queue.md` 推进 Top 200 抽检、术语统一和复杂样本二次深读。
 - 单独排查本地预览异常样本，优先看 `slSXRW`、`MsdGD2` 等 buffer/LUT/feedback 案例。
 

@@ -8,29 +8,27 @@ source_url: https://www.shadertoy.com/view/slBXWc
 local_folder: assets/love-top-1000/000140-slBXWc-Procedural_Swords
 thumbnail: assets/love-top-1000/000140-slBXWc-Procedural_Swords/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_pixelart_generator
 draft_source: curation/generated/shaders/slBXWc-Procedural_Swords.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Procedural Swords 主要归入 abstract-pattern: 抽象图案 / 程序纹理；creature-character: 生物 / 角色 / 有机体；ui-text-game: 文字 / UI / 游戏。
+Procedural Swords 是一个像素风武器生成器。缩略图中是一把居中的垂直像素剑，背景是棕色棋盘格；剑刃有白色高光和多级彩色渐变，护手和握柄有绿色/蓝色宝石感图案，整体接近 DawnBringer 调色板的像素艺术。
 
 原始标签包括：procedural, generative, sword, pixelart, cool, weapon, dawnbringer。
 
-原始描述线索：This code forks from this: https://www.shadertoy.com/view/NlSSRV Rough explanation: https://medium.com/@snoopethduckduck/procedural-sword-generation-69b8b7bc197 Interactive version: https://snoopethduckduck.itch.io/sword-maker
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索：作者说明代码 fork 自另一个 shader，并提供了粗略解释文章和交互版 sword maker。
 
 ## 代码理解
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。
+代码结构为 Common + Buffer A + Buffer B + Buffer C + Image，复杂度 high。它不是渲染已有剑贴图，而是在多个 buffer 中分别生成宝石/剑刃 mask、手柄形状、手柄纹理噪声，最后在 Image pass 中组合、配色和绘制背景。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state。
+主要技术归类为：procedural pixel art generation、multi-buffer sprite pipeline、cellular automata shape generation、symmetric handle mask、gem/blade mask generation、palette mapping、mirrored noise material、DawnBringer-like pixel palette。
 
 - GLSL 行数：520
 - GLSL 字节数：16762
-- 主要函数名：`CA`, `Cell`, `chooseN`, `darkMap`, `handleMap`, `hasWhiteNeighbour`, `hash`, `hash1`, `hexTop`, `hexagon`, `isBlackOutlined`, `isExteriorCorner`, `isInteriorCorner`, `isIsolated`, `lightMap`, `mainImage`, `noise`, `prodNeighbours`, `randIndex`, `random`, `setDimGem`, `setDimHandle`, `stepHole`, `sumNeighbours`, `wasInDiagCorner`
+- 主要函数名：`setDimGem`, `setDimHandle`, `randIndex`, `hexagon`, `hexTop`, `stepHole`, `chooseN`, `CA`, `Cell`, `sumNeighbours`, `prodNeighbours`, `hasWhiteNeighbour`, `darkMap`, `lightMap`, `handleMap`, `noise`, `mainImage`
 
 - bufferReads: 4
 - textureSamples: 0
@@ -51,27 +49,43 @@ Pass 结构如下：
 | Buffer B | buffer | `buffer_b.glsl` | 0:buffer /media/previz/buffer01.png | 0:XsXGR8 |
 | Buffer C | buffer | `buffer_c.glsl` | 0:buffer /media/previz/buffer01.png | 0:4sXGR8 |
 
+核心链路：
+
+- Common 定义全局 seed `randStart`、每个 sprite 的生命周期 `reset=120`、宝石/剑刃尺寸 `setDimGem` 和手柄尺寸 `setDimHandle`。
+- Buffer A 生成剑刃/宝石区域。`hexagon` 根据 top variant 生成点尖、斜切、方头等轮廓，输出通道含 outline、interior outline、interior。
+- Buffer A 的 `stepHole` / `chooseN` 用分段条纹给内部区域生成像素高光/暗部层次。
+- Buffer B 生成手柄 shape。初始化时用左右镜像的随机噪声，加中心 pole 和边界裁剪；随后多帧运行 cellular automata。
+- Buffer B 后半段把空白邻近实心的像素变成 outline，清理内角/外角/孤立点，最终形成像素风护手和握柄 mask：`0` 背景、`0.5` outline、`1` 实体。
+- Buffer C 生成左右镜像的 simplex/fbm 噪声，作为手柄实体内部的线条和材质变化。
+- Image pass 计算屏幕到低分辨率像素 sprite 的坐标，用 `ceil` 保持像素块边缘；分别采样 Buffer A/B/C。
+- `darkMap`、`lightMap`、`handleMap` 把 buffer 的离散值映射到蓝、红、绿、棕、灰、粉等调色板。
+- Image 还用时间和 `randIndex` 为不同周期选择颜色组合，用棋盘格绘制背景，最后让宝石/剑刃覆盖手柄和背景。
+
 ## 重写简介
 
-Procedural Swords 是一个文字、UI 或交互游戏类 shader。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、Voronoi / cellular、temporal feedback / accumulation、simulation / iterative state。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Procedural Swords 是一个完整的像素剑生成管线。它把“形状生成”和“上色”拆开：Buffer A 负责剑刃/宝石几何，Buffer B 用 cellular automata 生成手柄，Buffer C 生成对称噪声纹理，Image pass 再按调色板组合成最终像素武器。适合学习程序化 2D sprite、像素艺术 mask、CA 形状清理和多 buffer 生成器架构。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
+- 程序化 sprite 可以先生成 mask 和分区通道，再最后统一调色。
+- 对称武器/角色部件可以用 `abs(x-center)` 生成镜像随机数。
+- Cellular automata 适合把随机噪声收敛成可读的像素风手柄/护手轮廓。
+- 用 `0/0.5/1` 这类离散 mask 值区分背景、轮廓和实体，后续配色很方便。
+- Image pass 用 `ceil` 映射屏幕坐标，可保持低分辨率像素艺术边缘。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 形状生成跨 120 帧完成，依赖 feedback buffer 和帧序；直接跳帧可能看不到稳定最终剑。
+- Common 注释说明重置尺寸有 bug 倾向，当前通过大初始尺寸规避。
+- 作者明确说明这是 fork 作品，并提供外部解释/交互版本链接；公开复用要追踪上游来源。
+- 它生成的是单把垂直武器 sprite，不是通用道具系统；想扩展盾牌/法杖需要重写 mask 逻辑。
 - thumbnail: assets/love-top-1000/000140-slBXWc-Procedural_Swords/thumbnail.jpg
 - no external media dependency detected
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 可作为 procedural pixel art、multi-buffer generator、cellular automata sprite 的重点样本。
+- AI 检索时适合用来回答“生成像素武器/道具”的需求，但应返回流程和结构，不直接复制 fork 源码。
 
 ## 结构化初稿来源
 

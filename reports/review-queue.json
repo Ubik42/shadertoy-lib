@@ -18396,7 +18396,7 @@
     {
       "id": "slBXWc",
       "name": "Procedural Swords",
-      "zh_subtitle": "文字、UI 或交互游戏类 shader",
+      "zh_subtitle": "完整的像素剑生成管线",
       "author": "SnoopethDuckDuck",
       "likes": 140,
       "sequence": 723,
@@ -18414,17 +18414,20 @@
       "document_path": "curation/deep-generated/shaders/slBXWc-Procedural_Swords.md",
       "local_folder": "assets/love-top-1000/000140-slBXWc-Procedural_Swords",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code_pixelart_generator",
       "preview_capability": "complete",
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
         "multi-pass-feedback",
         "simulation-fluid",
         "patterns-geometry",
+        "space-energy",
         "interaction-game-ui",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "pass_types": {
         "buffer": 3,
@@ -18435,7 +18438,9 @@
         "buffer": 5
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": false
     },
     {

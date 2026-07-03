@@ -8,29 +8,27 @@ source_url: https://www.shadertoy.com/view/ldyGWm
 local_folder: assets/love-top-1000/000146-ldyGWm-Menger_Sponge_Variation
 thumbnail: assets/love-top-1000/000146-ldyGWm-Menger_Sponge_Variation/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_fractal_reflection
 draft_source: curation/generated/shaders/ldyGWm-Menger_Sponge_Variation.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Menger Sponge Variation 主要归入 fractal-form: 分形形体。
+Menger Sponge Variation 是一个木质分形空间/隧道。缩略图中可以看到大量棕色木纹方块构成的 Menger-like 立体孔洞，视角像在无限重复的立方结构内部向前看，中心远处有蓝白光源。表面带木材纹理、亮边、高光和微弱反射，不是纯数学线框。
 
 原始标签包括：raymarching, fractal, menger, reflections, wood, sponge。
 
-原始描述线索：Simple fractal object, constructed with mild alterations to the standard repeat Menger Sponge formula.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索：作者说明这是标准 repeat Menger Sponge 公式的轻微变体，并认为廉价反射部分值得参考。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+代码结构为单 Image pass，依赖一张木纹/噪声纹理，复杂度 medium。`map` 是四层 Menger 变体：前两层接近普通 void cube 重复，第三层用二分空间制造变化，第四层增加细小孔洞。raymarch 命中后使用 tri-planar 纹理采样和一次短反射追踪。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+主要技术归类为：Menger sponge variation、fractal SDF、sphere tracing、tri-planar wood texturing、cheap reflection raymarch、AO、soft shadow、barrel-distorted camera。
 
 - GLSL 行数：379
 - GLSL 字节数：14086
-- 主要函数名：`calculateAO`, `curve`, `hash`, `mainImage`, `map`, `normal`, `refTrace`, `sminP`, `softShadow`, `tex3D`, `trace`
+- 主要函数名：`map`, `trace`, `refTrace`, `normal`, `calculateAO`, `softShadow`, `tex3D`, `sminP`, `mainImage`
 
 - bufferReads: 0
 - textureSamples: 0
@@ -47,29 +45,42 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | 0:texture /media/a/1f7dca9c22f324751f2a5a59c9b181dfe3b5564a04b724c657732d0bf09c99db.jpg | 0:4dfGRr |
 
+核心链路：
+
+- `map(q)` 用四段 `abs(fract(...)-...)` 构建分形距离。每层把当前空间划成不同尺度的 void cube，并用 `max` 叠加成“挖洞”效果。
+- 第三层不是标准除以 3，而是 `q*2` 的二分细分，给 Menger 结构带来非标准块状变化。
+- 第四层 `q*3/.5` 增加非常小的孔洞，负责近景木块上的细密开口。
+- `trace` 最多 64 步，阈值 `0.0025*t` 随距离放大；`refTrace` 只走 16 步，用于低成本反射。
+- `normal` 用四面体采样减少 `map` 调用次数，并略增采样距离来掩盖命中误差。
+- `tex3D` 对输入纹理做 tri-planar blending，根据法线权重在 yz/zx/xy 三个平面采样，避免明显 UV 展开。
+- 表面颜色用 `tex3D(iChannel0, sp*2, sn)` 得到木纹，再根据局部 `abs(mod(sp,3)-1.5)` 给内部块面做偏蓝/偏暗调整。
+- `softShadow`、`calculateAO` 分别负责阴影和自遮挡；反射分支从命中点沿反射方向再次短 march，采样反射点木纹和光照后以 0.25 混入。
+- 相机沿 z 方向随 `iTime` 前进，射线有轻微 barrel distortion，并绕 xy/xz 旋转形成穿行感。
+
 ## 重写简介
 
-Menger Sponge Variation 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Menger Sponge Variation 是一个木纹化的 Menger 分形走廊。它用四层改造过的 void-cube 公式生成重复孔洞结构，再通过 tri-planar 木纹、AO、软阴影和一次廉价反射把抽象分形变成可读的木质空间。适合学习“分形 SDF 如何材质化”和“反射不完整但视觉足够”的取舍。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- Menger 类距离场可逐层 `max` 叠加挖洞，每层尺度不必都严格除以 3。
+- 对程序分形加贴图时，tri-planar 比手写 UV 更稳。
+- 反射可以只短步数 raymarch，并降低权重，用视觉近似换性能。
+- 远处命中阈值随距离增大能减少深处结构的过采样。
+- 内部重复结构可用 `mod` 后的局部坐标做材质分区。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 依赖本地纹理输入；没有这张 texture 时木质感会明显下降。
+- 分形结构容易 alias，尤其在远处中心孔洞区域。
+- 反射不是物理正确，只是二次短 raymarch 的视觉补光。
+- 作者注释也提醒 lighting 是即兴调出来的，不应当作严谨 PBR 示例。
 - thumbnail: assets/love-top-1000/000146-ldyGWm-Menger_Sponge_Variation/thumbnail.jpg
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 可与 Menger Journey、Fractal Cave、Mandelbulb、wood material 条目关联。
+- AI 检索时应把它归为 fractal SDF + materialized procedural structure，而不是普通木墙室内场景。
 
 ## 结构化初稿来源
 

@@ -8,29 +8,27 @@ source_url: https://www.shadertoy.com/view/fsXcR8
 local_folder: assets/love-top-1000/000146-fsXcR8-On_the_salt_lake
 thumbnail: assets/love-top-1000/000146-fsXcR8-On_the_salt_lake/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_sdf_character_walk
 draft_source: curation/generated/shaders/fsXcR8-On_the_salt_lake.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：On the salt lake 主要归入 water-ocean: 水体 / 海面；abstract-pattern: 抽象图案 / 程序纹理；creature-character: 生物 / 角色 / 有机体。
+On the salt lake 是一个风格化徒步人物走在粉灰色盐湖平面上的 SDF 角色动画。缩略图中角色戴绿色帽子、背橙绿色背包，正在侧向行走，地面有柔软噪声纹理，前景有一根白色骨头。画面不是海面水体，而是近似无边盐湖/荒地平面上的人物行走小场景。
 
 原始标签包括：animation, walk, human, bone。
 
-原始描述线索：Improve a bit my red hiker. Inspired by nguyen nhut work https://twitter.com/nguyenhut_art Teapot alone: https://www.shadertoy.com/view/XsSGzG
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索：作者说明这是改进后的 red hiker，灵感来自 Nguyen Nhut 的作品，背包里还有一个程序化 teapot。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+代码结构为单 Image pass，无外部输入，复杂度 high。它通过一组关键帧骨骼点驱动 SDF 人物：头、肩、肘、腕、髋、膝、踝、脚等数组存 8 个步态关键姿势，`getPos` 按时间插值并把人物沿 x 方向持续推进。角色、背包、帽子、茶壶、骨头和地面石块都在同一个 `map` 里组合。
 
-主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter。
+主要技术归类为：SDF character modeling、keyframed walking animation、capsule/ellipsoid body parts、procedural backpack props、Bezier teapot SDF、bone SDF、salt flat noise material、AO/SSS-like shading。
 
 - GLSL 行数：610
 - GLSL 字节数：21697
-- 主要函数名：`Ro`, `Trace`, `calcAO`, `doBumpMap`, `doColor`, `fbm`, `getPos`, `hash22`, `mainImage`, `map`, `min2`, `n2D`, `normal`, `sdBezier`, `sdBone`, `sdCap`, `sdCap2`, `sdCappedCylinder`, `sdEar`, `sdEllipsoid`, `sdMan`, `sdSpiral`, `sdTeapot`, `setCamera`, `smin`, `tex3D`, `textureInvader`, `udRoundBox`
+- 主要函数名：`getPos`, `sdMan`, `sdBone`, `sdTeapot`, `sdBezier`, `sdCap`, `sdCap2`, `map`, `Trace`, `doColor`, `doBumpMap`, `normal`, `calcAO`, `setCamera`
 
 - bufferReads: 0
 - textureSamples: 0
@@ -47,29 +45,43 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | - | 0:4dfGRr |
 
+核心链路：
+
+- 顶部 `HEAD`、`SHOULDER`、`ELBOW`、`WRIST`、`HIP`、`KNEE`、`ANKLE`、`FOOT` 存步行动画关键帧，每组 27 个整数代表 9 个三维点。
+- `gTime = iTime*6`，`it=floor(gTime)`，`kt=fract(gTime)`，`getPos` 对相邻关键帧做线性插值，并用 `floor(gTime/8.)*168.` 让人物循环步行但位置不断前移。
+- 左右腿/手臂用 `it` 和 `it+4` 相位错开，再根据当前关节向量构建 `baseArm`、`baseBag`、`baseFoot` 局部坐标系。
+- `sdMan` 用 capsule、tapered capsule、ellipsoid、round box 和 Bezier 组合皮肤、鞋、短裤、衣服、背包、水壶/睡袋、帽子和一个小茶壶。
+- `sdTeapot` 用多段二次 Bezier 描述茶壶剖面、把手和壶嘴，再作为背包附属物放入人物局部空间。
+- `map` 先生成周期性小石块，再加入 `sdBone`，最后只在离角色髋部 2 米以内计算完整 `sdMan`，这是重要的性能裁剪。
+- `Trace` 做最多 128 步 sphere tracing，命中阈值随距离 `1e-3*t` 放宽。
+- `doColor` 根据材质 id 分配皮肤、鞋、裤子、背包、衣服、红茶壶、金属/水壶、骨头/地面等颜色；地面用 `fbm` 和 tri-planar bump 做盐湖细纹。
+- 光照包含漫反射、specular、fresnel、AO、简化 SSS 和天空反射地光；最后做 gamma 和暗角。
+
 ## 重写简介
 
-On the salt lake 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm、lighting / material shading、temporal feedback / accumulation。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+On the salt lake 是一个单 pass SDF 人物步行动画。它把关键帧骨架、胶囊肢体、椭球头身、背包道具和程序盐湖地面全部写在 GLSL 中，通过关节点插值和局部坐标系完成步态与装备随动。适合学习 SDF 角色如何用少量骨骼点和基础形体搭出可读的人物动画。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 角色 SDF 可用关键帧关节点驱动，不必在 shader 内实现完整骨骼蒙皮。
+- 对手脚、背包这类随身体局部运动的部件，先构建局部 basis，再在局部空间建模。
+- 复杂角色距离场可以按包围距离裁剪，只在角色附近计算完整细节。
+- Bezier 距离适合做茶壶把手、背包绳、曲线饰件等小道具。
+- 材质 id 与距离同时返回，方便统一 raymarch 后按部件上色。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 源码标注 CC BY-NC-SA 3.0，公开复用和再分发要遵守非商业和相同方式共享限制。
+- 步行动画是手工关键帧插值，不是物理步态或 IK 系统。
+- 人物比例、装备和相机强绑定；换角色姿态需要重写大量数组和局部 basis。
+- 单 pass 角色 SDF 计算成本较高，作者用髋部包围距离做了简化裁剪。
 - thumbnail: assets/love-top-1000/000146-fsXcR8-On_the_salt_lake/thumbnail.jpg
 - no external media dependency detected
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 可归入 SDF character、procedural animation、water-terrain-nature/salt-flat material 三类检索入口。
+- 如果后续做“人物走路 shader”生成，应优先复用骨骼关键帧思路，而不是复制具体数组。
 
 ## 结构化初稿来源
 

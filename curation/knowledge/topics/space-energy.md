@@ -1,7 +1,7 @@
 # Space / Fire / Energy
 
 - Topic ID: `space-energy`
-- Indexed shaders: 302
+- Indexed shaders: 303
 - Query: `npm run knowledge:query -- --topic=space-energy --limit=12`
 
 ## Learning Use

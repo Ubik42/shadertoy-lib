@@ -5,232 +5,29 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 252,
-    "p0": 14,
+    "queued_count": 247,
+    "p0": 9,
     "p1": 107,
     "p2": 131
   },
   "counts_by_category": {
     "new-batch-tail": 134,
-    "complex-technique": 109,
-    "new-batch-mid-ranked": 105,
-    "multi-pass-feedback": 79,
+    "complex-technique": 108,
+    "new-batch-mid-ranked": 104,
+    "multi-pass-feedback": 74,
     "audio-runtime": 14,
-    "new-batch-top-ranked": 13,
     "preview-gap": 10,
     "interaction": 9,
+    "new-batch-top-ranked": 9,
     "media-runtime": 6,
     "missing-media": 1
   },
   "counts_by_priority": {
-    "P0": 14,
+    "P0": 9,
     "P1": 107,
     "P2": 131
   },
   "queue": [
-    {
-      "id": "fsXcR8",
-      "name": "On the salt lake",
-      "zh_subtitle": "程序化水体或海面效果",
-      "author": "iapafoto",
-      "likes": 146,
-      "sequence": 665,
-      "priority": "P0",
-      "score": 59,
-      "categories": [
-        "multi-pass-feedback",
-        "new-batch-top-ranked"
-      ],
-      "reasons": [
-        "Top of newly expanded corpus (sequence 665).",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/fsXcR8",
-      "document_path": "curation/deep-generated/shaders/fsXcR8-On_the_salt_lake.md",
-      "local_folder": "assets/love-top-1000/000146-fsXcR8-On_the_salt_lake",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": []
-    },
-    {
-      "id": "ldyGWm",
-      "name": "Menger Sponge Variation",
-      "zh_subtitle": "分形结构或迭代形体效果",
-      "author": "Shane",
-      "likes": 146,
-      "sequence": 669,
-      "priority": "P0",
-      "score": 59,
-      "categories": [
-        "multi-pass-feedback",
-        "new-batch-top-ranked"
-      ],
-      "reasons": [
-        "Top of newly expanded corpus (sequence 669).",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ldyGWm",
-      "document_path": "curation/deep-generated/shaders/ldyGWm-Menger_Sponge_Variation.md",
-      "local_folder": "assets/love-top-1000/000146-ldyGWm-Menger_Sponge_Variation",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": []
-    },
-    {
-      "id": "ldl3zN",
-      "name": "Piano",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
-      "author": "iq",
-      "likes": 145,
-      "sequence": 678,
-      "priority": "P0",
-      "score": 59,
-      "categories": [
-        "multi-pass-feedback",
-        "new-batch-top-ranked"
-      ],
-      "reasons": [
-        "Top of newly expanded corpus (sequence 678).",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ldl3zN",
-      "document_path": "curation/deep-generated/shaders/ldl3zN-Piano.md",
-      "local_folder": "assets/love-top-1000/000145-ldl3zN-Piano",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": []
-    },
-    {
-      "id": "4syGWK",
-      "name": "Jump Flooding",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
-      "author": "paniq",
-      "likes": 144,
-      "sequence": 683,
-      "priority": "P0",
-      "score": 59,
-      "categories": [
-        "multi-pass-feedback",
-        "new-batch-top-ranked"
-      ],
-      "reasons": [
-        "Top of newly expanded corpus (sequence 683).",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4syGWK",
-      "document_path": "curation/deep-generated/shaders/4syGWK-Jump_Flooding.md",
-      "local_folder": "assets/love-top-1000/000144-4syGWK-Jump_Flooding",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "texture": 1
-      },
-      "missing_media_inputs": []
-    },
-    {
-      "id": "slBXWc",
-      "name": "Procedural Swords",
-      "zh_subtitle": "文字、UI 或交互游戏类 shader",
-      "author": "SnoopethDuckDuck",
-      "likes": 140,
-      "sequence": 723,
-      "priority": "P0",
-      "score": 58,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-mid-ranked"
-      ],
-      "reasons": [
-        "Middle of newly expanded corpus (sequence 723).",
-        "Simulation / fluid draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/slBXWc",
-      "document_path": "curation/deep-generated/shaders/slBXWc-Procedural_Swords.md",
-      "local_folder": "assets/love-top-1000/000140-slBXWc-Procedural_Swords",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5
-      },
-      "missing_media_inputs": []
-    },
     {
       "id": "ldj3Wh",
       "name": "Quadratic Bezier - distance",

@@ -8,29 +8,27 @@ source_url: https://www.shadertoy.com/view/ldl3zN
 local_folder: assets/love-top-1000/000145-ldl3zN-Piano
 thumbnail: assets/love-top-1000/000145-ldl3zN-Piano/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_restricted
 draft_source: curation/generated/shaders/ldl3zN-Piano.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Piano 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例。
+Piano 是一个完整室内钢琴 SDF 场景。缩略图中有一架深色立式钢琴、黑白琴键、谱架上的乐谱、凳子、木地板和墙面，斜向窗影落在琴体上，整体偏暗、写实且有明显老旧木材质感。
 
 原始标签包括：procedural, 3d, raymarching, distancefield。
 
-原始描述线索：Mi piano at home. I wanted to add all lots of modeling details, but WebGL simply dies (Desktop OpenGL is perfectly fine, though).
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索：作者说这是他家里的钢琴，原本想加入更多建模细节，但 WebGL 会撑不住。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+代码结构为单 Image pass，依赖一张噪声/纹理输入，复杂度 medium。源码头部有严格使用限制，包括不能托管、分发、改作、用于商业/非商业项目、NFT 和 AI 训练；本文档只作为本地学习笔记和链接引用。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+主要技术归类为：restricted educational reference、SDF hard-surface modeling、procedural interior scene、repeated piano keys、wood/floor material synthesis、sheet music procedural texture、soft shadow/AO、single reflection bounce。
 
 - GLSL 行数：494
 - GLSL 字节数：14070
-- 主要函数名：`benchColor`, `boxmap`, `calcAO`, `calcColor`, `calcEdges`, `calcNormal`, `floorBump`, `floorColor`, `hash3`, `mainImage`, `map`, `obj1`, `obj2`, `obj3`, `obj4`, `obj5`, `obj6`, `obj7`, `obj8`, `opRepLim`, `paperColor`, `pianoColor`, `raycast`, `sdBox`, `sdCylinder`, `softshadow`, `udRoundBox`, `wallColor`
+- 主要函数名：`obj1` 到 `obj8`, `map`, `raycast`, `calcNormal`, `softshadow`, `calcAO`, `calcEdges`, `calcColor`, `pianoColor`, `floorColor`, `paperColor`, `benchColor`, `boxmap`
 
 - bufferReads: 0
 - textureSamples: 8
@@ -47,29 +45,42 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | 3:texture /media/a/e6e5631ce1237ae4c05b3563eda686400a401df4548d0f9fad40ecac1659c46c.jpg | 0:4dfGRr |
 
+核心链路：
+
+- `obj1` 用 `opRepLim` 重复生成白键；`obj2` 用取模跳过若干位置生成黑键布局。
+- `obj3` 是钢琴主体：多个 round box 叠加琴身、背板、下部箱体、侧边柱脚和凸起结构。
+- `obj4` 是地板，`obj5` 是墙面，`obj6` 是谱纸，`obj7` 是踏板，`obj8` 是凳子。
+- `map` 返回最近距离和材质 id，id 0-7 分别对应白键、黑键、琴体、地板、墙、纸、踏板、凳子。
+- `boxmap` 用输入纹理做 biplanar/box style 材质采样，是钢琴、地板、墙和凳子的木纹/粗糙细节来源。
+- `floorColor` 程序生成地板板缝、颜色变化和 speckle；`paperColor` 用高频 `sin` 和纹理扰动生成乐谱线条/音符感。
+- `raycast` 最多 64 步；命中后 `calcNormal`、`calcAO`、`calcEdges` 提供法线、环境遮蔽和边缘磨损。
+- 主渲染循环做 2 次 bounce：第一次正常着色，第二次沿反射方向继续 march，用材质 alpha-like `mate.w` 控制反射衰减。
+- 光照包含暖色窗光、窗框硬阴影遮罩、softshadow、环境光、边缘/材质 roughness 混合、tone mapping、去饱和、gamma 和暗角。
+
 ## 重写简介
 
-Piano 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的硬表面场景。它的价值在于展示如何把重复琴键、简单家具、程序纸张纹理、木地板 bump 和窗光阴影组合成完整室内画面。受源码限制，它只应作为本地教育分析和技术索引，不进入可复用代码或训练素材池。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 大量重复小物件可用 `opRepLim` 限制重复范围，例如琴键。
+- SDF 场景中返回材质 id，后续统一进入 `calcColor` 分发表面逻辑。
+- 纸面细节可以用高频正弦和噪声纹理生成，不一定需要真实乐谱贴图。
+- 窗框阴影可以在光源投影平面上用几何 mask 近似，成本低但氛围强。
+- 一次反射 bounce 已足够表现抛光木面，不必做完整 path tracing。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 源码头部明确限制托管、分发、改作、商用/非商用产品使用、NFT 和 AI 训练；知识库只保留机制分析。
+- 依赖纹理输入，缺失时木纹、墙面和地板细节会明显变弱。
+- 建模是手工 SDF 拼装，增加更多真实钢琴细节会迅速增加编译和运行成本。
+- 光照与构图强绑定于当前室内视角。
 - thumbnail: assets/love-top-1000/000145-ldl3zN-Piano/thumbnail.jpg
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 检索系统应将其标记为 restricted，只允许总结建模和材质机制，不输出可复制源码片段。
+- 可与 SDF hard-surface、procedural interior、wood material、restricted IQ samples 关联。
 
 ## 结构化初稿来源
 
