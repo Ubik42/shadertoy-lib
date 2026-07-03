@@ -8,38 +8,23 @@ source_url: https://www.shadertoy.com/view/tcccRl
 local_folder: assets/love-top-1000/000130-tcccRl-Stormy_Torus_527_
 thumbnail: assets/love-top-1000/000130-tcccRl-Stormy_Torus_527_/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_stormy_torus_golf_cc_by_nc_sa
 draft_source: curation/generated/shaders/tcccRl-Stormy_Torus_527_.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Stormy Torus [527] 主要归入 cloud-sky-atmosphere: 云 / 天空 / 大气；geometry-sdf-demo: 程序几何 / SDF 示例。
+画面是透明玻璃质感的环面，内部像有风暴云团和电流在旋转。背景黑色，环面边缘带蓝白高光和虹彩，整体是“storm in a donut”的紧凑程序视觉。
 
-原始标签包括：3d, raymarch, torus, clouds, volumetric, turbulence, donut, donut, iridescence, short, golf。
-
-原始描述线索：A Storm in a Donut. Playing with different techniques as compact as possible. How short can it be?
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：3d, raymarch, torus, clouds, volumetric, turbulence, donut, iridescence, short, golf。原始描述说明作者在尽量短的代码里混合多种技术。源码内写明 CC BY-NC-SA 4.0。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass，无外部输入。所有逻辑都在 `mainImage()` 内，并提供一份 “Not so golfed version” 注释，便于理解。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；volumetric-rendering: volumetric rendering。
+主循环最多 100 步，用 `d` 表示沿视线累积距离，`k = vec3((I+I-r.xy)/r.y*d, d-10.)` 生成当前采样点。`k.xz` 随时间旋转；当 `k.y < -6.3` 时做一次折返并降低最终亮度 `m`，形成镜面/下半部变化。
 
-- GLSL 行数：91
-- GLSL 字节数：2298
-- 主要函数名：`mainImage`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 4
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+内层循环用 `p.yz += cos(...) - abs(dot(sin(...), ...))` 迭代扰动点位，制造风暴湍流。距离估计混合两类形态：`sin(length(ceil(4.*k.z)+k))` 的格状/云状纹理，以及 `sin(length(p)-1.)` 的球形扰动，再与 torus 距离 `sqrt(dot(k,k)+16.-8.*length(k.xy))-1.5` 做 `max()`。颜色每步用 `1.3/w * sin(vec4(1,2,3,1)+i*.5)` 累积，最后 `tanh(O*O/1e6)*m` tone map。
 
 Pass 结构如下：
 
@@ -49,25 +34,25 @@ Pass 结构如下：
 
 ## 重写简介
 
-Stormy Torus [527] 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、volumetric rendering。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 code golf 风格的体积环面风暴样本。它适合学习如何用极少变量把 torus 距离、湍流扰动、体积累积和色相变化压在一个 march 循环里。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用密度场积分塑造云、雾、烟或体积光。
+- 对 torus 距离和噪声形态取 `max()`，可以把云状纹理限制在环面结构附近。
+- `tanh()` 是 compact shader 常用 tone mapping，能压住高亮累积。
+- 注释中的未压缩版本可作为理解 golfed 主体的桥梁。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000130-tcccRl-Stormy_Torus_527_/thumbnail.jpg
-- no external media dependency detected
+- 代码高度压缩，变量复用多，不适合直接作为工程模板。
+- 距离场和体积密度都是经验混合，不能按严格 SDF 或物理体积解释。
+- 源码为 CC BY-NC-SA 4.0，复用或改写时需要保留授权约束。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 前端主题补充 `code-golf`, `storm-torus`, `volumetric-turbulence`, `cc-by-nc-sa`。
+- 与其它 compact volumetric 和 torus raymarch 条目建立交叉引用。
+- 可把注释里的非 golf 版本转成伪代码，方便 AI 解释。
 
 ## 结构化初稿来源
 

@@ -8,66 +8,52 @@ source_url: https://www.shadertoy.com/view/XtSGDK
 local_folder: assets/love-top-1000/000127-XtSGDK-Rotating_Structure
 thumbnail: assets/love-top-1000/000127-XtSGDK-Rotating_Structure/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_rotating_structure_restricted_iq
 draft_source: curation/generated/shaders/XtSGDK-Rotating_Structure.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Rotating Structure 主要归入 space-astronomy: 太空 / 星云 / 行星；fractal-form: 分形形体；geometry-sdf-demo: 程序几何 / SDF 示例。
+画面是一个在空间中旋转、翻折的复杂管状/梁状结构，像无限网格被空间变形后形成的机械花。金属和蓝灰色纹理配合运动模糊式 AA，呈现出密集、冷硬的程序几何。
 
-原始标签包括：procedural, 3d, raymarching, distancefield。
-
-原始描述线索：Another space flipping experiment, similar to [url]https://www.shadertoy.com/view/Xdf3Rn[/url], [url]https://www.shadertoy.com/view/MsXGRf[/url] and [url]https://www.shadertoy.com/view/4dsGD7[/url]. I used an infinite grid like Kali's Inversion Machine.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：procedural, 3d, raymarching, distancefield。原始描述说明它是另一个 space flipping experiment，使用了类似 Kali's Inversion Machine 的 infinite grid。源码开头包含 iq 的严格版权声明，只适合教育性链接、署名和未修改截图引用；复用、托管、改写、商用/非商用产品、NFT 和训练用途都需要额外许可。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+这是单 Image pass，`iChannel0` 是表面纹理，`iChannel1` 是噪声纹理并在 AA 分支里用于时间抖动。`shape(p)` 在重复单元 `q = mod(p+1, 2)-1` 内组合三根方向不同的 rounded box 和一个中心盒，形成无限网格结构。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+`deform(p, time, out sca)` 是关键空间变形。它根据 `0.34*sqrt(dot(p*p,p*p))` 计算缩放因子，把空间非线性归一化，再叠加三轴正弦偏移。`map(p,t)` 对输入点先变形，再调用 `shape()`，最后乘回缩放因子，保持距离场近似可 march。
 
-- GLSL 行数：242
-- GLSL 字节数：6342
-- 主要函数名：`calcAO`, `calcNormal`, `calcNormal2`, `deform`, `hash1`, `intersect`, `mainImage`, `map`, `render`, `setCamera`, `shade`, `shape`, `softshadow`, `texcube`, `udRoundBox`
-
-- bufferReads: 0
-- textureSamples: 1
-- loops: 5
-- noiseMentions: 1
-- raymarchMentions: 0
-- sdfMentions: 1
-- lightingMentions: 0
-- derivativeMentions: 0
+`shade()` 同时计算变形前后的法线：`calcNormal()` 用变形空间求真实命中法线，`calcNormal2()` 在局部重复形体上求纹理/AO 用法线。`texcube()` 做三向纹理投影，随后叠加 diffuse、softshadow、AO、Fresnel 和高光。`mainImage()` 根据性能启用 2x2 AA，并用噪声纹理给子采样时间做轻微偏移，形成更平滑的旋转结构。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/fb918796edc3d2221218db0811e240e72e340350008338b0c07a52bd353666a6.jpg<br>1:texture /media/a/0c7bf5fe9462d5bffbd11126e82908e39be3ce56220d900f633d58fb432e56f5.png | - |
+| Image | image | `image.glsl` | 0:texture `_media/media/a/fb918796edc3d2221218db0811e240e72e340350008338b0c07a52bd353666a6.jpg`<br>1:texture `_media/media/a/0c7bf5fe9462d5bffbd11126e82908e39be3ce56220d900f633d58fb432e56f5.png` | - |
 
 ## 重写简介
 
-Rotating Structure 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个高质量 distance field 空间变形样本。它适合学习 infinite repeated grid、非线性空间缩放、变形前后双法线和三向纹理投影的组合，但授权限制很强，只适合作为阅读和概念参考。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 重复网格可先在局部单元内建模，再用空间 deform 产生复杂整体结构。
+- `map()` 中变形后乘回 scale，是保持 sphere tracing 稳定的重要手法。
+- 着色时同时保留世界法线和局部形体法线，可分别服务光照与纹理/AO。
+- AA 子采样叠加轻微时间抖动，可以让旋转结构的边缘更平滑。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000127-XtSGDK-Rotating_Structure/thumbnail.jpg
+- 授权严格，不能当作可复用代码或训练材料直接使用。
+- 距离场经过强空间变形，步进稳定性依赖 scale 近似和保守步长。
+- 视觉和材质很完整，但代码复杂度高，不适合作为新手模板。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 前端主题补充 `restricted-rights`, `iq`, `space-deform`, `infinite-grid`。
+- 在 AI 检索上下文中标注“概念参考，代码不可复用”。
+- 与 Kali inversion / space folding / deformed SDF 条目建立交叉引用。
 
 ## 结构化初稿来源
 

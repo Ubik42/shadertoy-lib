@@ -8,66 +8,52 @@ source_url: https://www.shadertoy.com/view/XsjGRd
 local_folder: assets/love-top-1000/000129-XsjGRd-Kepler_256o
 thumbnail: assets/love-top-1000/000129-XsjGRd-Kepler_256o/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_kepler_planet_cc0
 draft_source: curation/generated/shaders/XsjGRd-Kepler_256o.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Kepler 256o 主要归入 space-astronomy: 太空 / 星云 / 行星；abstract-pattern: 抽象图案 / 程序纹理。
+画面是一颗类地外星行星，表面有云层、陆地、水体反射、蓝色大气边缘，背景有星空和银河纹理。主题是位于双星系统宜居带的行星展示。
 
-原始标签包括：earth, alienplanet。
-
-原始描述线索：A planet in the habitable zone of a binary star system.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：earth, alienplanet。原始描述说明它是 binary star system 中宜居带的一颗 planet。源码内写明 CC0，可作为公共领域代码使用。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass，使用 4 个纹理输入：`iChannel0` 用作云/地表纹理，`iChannel1` 用作陆地/岩石遮罩，`iChannel2` 用作噪声/星点随机，`iChannel3` 用作银河或细节纹理。对应本地素材均已镜像在 `_media/media/a/...` 下。
 
-主要技术归类为：volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+几何不是 raymarch，而是解析射线球体求交。`IntersectSphereAndRay()` 返回射线与半径 1.0 的行星球、半径 1.05 的大气球的交点，并写入全局 `distFromSphere`。命中行星后，代码用法线生成 `polar` 坐标，再采样多张纹理合成云层、陆地、冰区和细节。
 
-- GLSL 行数：316
-- GLSL 字节数：12931
-- 主要函数名：`GetSunColor`, `GetSunColorReflection`, `IntersectSphereAndRay`, `LensFlare`, `Spiral`, `mainImage`, `saturate`
-
-- bufferReads: 0
-- textureSamples: 17
-- loops: 0
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 18
-- derivativeMentions: 0
+`GetSunColor()` 负责背景星空、太阳高光和银河：它用 `iChannel2` 的随机纹理生成 star cell，用 `iChannel3` 采样银河纹理。主流程中两颗恒星方向 `sunDir`、`sunDir2` 随时间绕行，并加入二元星系统的相对摆动。水面反射通过扰动 normal 后 `reflect()` 到背景方向，再采样太阳颜色。大气边缘使用外层球体路径长度、outer glow 和朝向太阳的散射项叠加。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 3:texture /media/a/e6e5631ce1237ae4c05b3563eda686400a401df4548d0f9fad40ecac1659c46c.jpg<br>0:texture /media/a/fb918796edc3d2221218db0811e240e72e340350008338b0c07a52bd353666a6.jpg<br>1:texture /media/a/52d2a8f514c4fd2d9866587f4d7b2a5bfa1a11a0e772077d7682deb8b3b517e5.jpg<br>2:texture /media/a/3083c722c0c738cad0f468383167a0d246f91af2bfa373e9c5c094fb8c8413e0.png | - |
+| Image | image | `image.glsl` | 0:texture `_media/media/a/fb918796edc3d2221218db0811e240e72e340350008338b0c07a52bd353666a6.jpg`<br>1:texture `_media/media/a/52d2a8f514c4fd2d9866587f4d7b2a5bfa1a11a0e772077d7682deb8b3b517e5.jpg`<br>2:texture `_media/media/a/3083c722c0c738cad0f468383167a0d246f91af2bfa373e9c5c094fb8c8413e0.png`<br>3:texture `_media/media/a/e6e5631ce1237ae4c05b3563eda686400a401df4548d0f9fad40ecac1659c46c.jpg` | - |
 
 ## 重写简介
 
-Kepler 256o 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 volumetric rendering、lighting / material shading、postprocess / screen filter、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个解析球体行星渲染样本。它适合学习行星纹理合成、双恒星光照、背景星空、简单大气边缘和水面反射的组合方式。
 
 ## 可复用技巧
 
-- 用密度场积分塑造云、雾、烟或体积光。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 行星类 shader 可先用解析球体求交，避免 SDF march 成本。
+- 外层大气球与内层地表球分开求交，便于做 edge glow 和散射路径长度。
+- 双恒星只需要两组随时间变化的 sun direction，就能带来明显叙事差异。
+- 背景星空、银河和水面反射可以共用 `GetSunColor()` 环境函数。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000129-XsjGRd-Kepler_256o/thumbnail.jpg
+- `polar.xy = iA.xy` 覆盖了标准球面经纬坐标，更偏视觉映射而非真实 UV。
+- 大气和散射是经验模型，不是物理大气渲染。
+- 多张纹理强依赖素材，换素材后行星地貌和云层会明显变化。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 前端主题补充 `planet`, `binary-star`, `atmosphere-glow`, `cc0`。
+- 与其它 planet / atmosphere 条目建立交叉引用。
+- 可抽出解析球体求交和外层大气球两个模板片段。
 
 ## 结构化初稿来源
 

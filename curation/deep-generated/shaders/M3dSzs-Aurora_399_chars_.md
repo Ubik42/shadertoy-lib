@@ -8,66 +8,51 @@ source_url: https://www.shadertoy.com/view/M3dSzs
 local_folder: assets/love-top-1000/000133-M3dSzs-Aurora_399_chars_
 thumbnail: assets/love-top-1000/000133-M3dSzs-Aurora_399_chars_/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_aurora_blue_noise_cc_by_nc_sa
 draft_source: curation/generated/shaders/M3dSzs-Aurora_399_chars_.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Aurora [399 chars] 主要归入 abstract-pattern: 抽象图案 / 程序纹理；fire-energy: 火焰 / 能量 / 发光体。
+画面是强中心光源向四周发散的彩色极光/棱镜光束：中心近白，外围是蓝、橙、紫等光带，带有轻微随机颗粒和体积光感。它是极短代码的视觉实验，重点是 raymarch 近似体积光和 blue noise 抖动。
 
-原始标签包括：raymarching, light, volumetric, prism, rainbow, neon, godray。
-
-原始描述线索：Playing with blue noise and raymarching to approximate volumetric lights.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：raymarching, light, volumetric, prism, rainbow, neon, godray。原始描述说明作者在尝试用 blue noise 和 raymarching 近似 volumetric lights。源码内写明 CC BY-NC-SA 4.0。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass，`iChannel3` 是 blue noise 纹理：`_media/media/a/cb49c003b454385aa9975733aff4571c62182ccdda480aaba9a8d250014f00ec.png`。源码刻意压缩成 399 字符风格，所有逻辑都在 `mainImage()` 中。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+主循环执行 44 次。每步用当前距离 `R` 生成射线点 `p = R * normalize(vec3(F+F-A.xy, A.y))`，将 `p.z` 前移并按距离归一化，再对 `p.xz` 做随时间旋转。步进量 `o` 取 `min(r - .3, texture(iChannel3, F/1024.).r*.1) + .1`，blue noise 给步进和光束边缘提供抖动。
 
-- GLSL 行数：34
-- GLSL 字节数：1151
-- 主要函数名：`mainImage`
-
-- bufferReads: 0
-- textureSamples: 1
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+颜色累积来自三部分：`1/(.4+o)` 控制近亮远暗，三角函数组合的 `smoothstep()` 形成条带状体积结构，`1. + cos(R*3. + vec4(0,1,2,0))` 生成彩虹相位。`smoothstep(5., 0., r)` 把远处渐隐，最终得到中心爆发式光束。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 3:texture /media/a/cb49c003b454385aa9975733aff4571c62182ccdda480aaba9a8d250014f00ec.png | 0:4dfGRr |
+| Image | image | `image.glsl` | 3:texture `_media/media/a/cb49c003b454385aa9975733aff4571c62182ccdda480aaba9a8d250014f00ec.png` | 0:4dfGRr |
 
 ## 重写简介
 
-Aurora [399 chars] 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、volumetric rendering、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个极短 volumetric godray 参考。它用少量 raymarch 步进、blue noise 抖动和相位色彩函数，快速制造彩色棱镜极光。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- Blue noise 可直接参与步进扰动，减少短循环体积光的条带感。
+- 彩色光束可用距离相位 `cos(R*freq + channelPhase)` 生成，不一定需要调色板纹理。
+- 代码 golf 风格适合展示紧凑思路，但改写时建议先拆出 ray setup、step、density 和 color。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000133-M3dSzs-Aurora_399_chars_/thumbnail.jpg
+- 源码高度压缩，变量语义不明显，不适合作为教学模板直接复制。
+- 体积光是视觉近似，没有真实散射、遮挡体或能量守恒。
+- 源码为 CC BY-NC-SA 4.0，复用或改写时需要保留授权约束。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 前端主题补充 `blue-noise`, `godray`, `code-golf`, `cc-by-nc-sa`。
+- 与其它 volumetric light 和 aurora 条目建立交叉引用。
+- 可补一版去 golf 的伪代码，方便 AI 生成时引用。
 
 ## 结构化初稿来源
 

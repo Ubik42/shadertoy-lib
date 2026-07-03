@@ -8,38 +8,23 @@ source_url: https://www.shadertoy.com/view/WtGXDD
 local_folder: assets/love-top-1000/000131-WtGXDD-RayMarching_starting_point
 thumbnail: assets/love-top-1000/000131-WtGXDD-RayMarching_starting_point/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_raymarch_template_mit
 draft_source: curation/generated/shaders/WtGXDD-RayMarching_starting_point.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：RayMarching starting point 主要归入 space-astronomy: 太空 / 星云 / 行星。
+画面是黑底上一个简单白色立方体，鼠标可绕物体旋转观察。它的视觉很朴素，重点是作为 raymarching 入门模板。
 
-原始标签包括：raymarching, template, artofcode。
-
-原始描述线索：Start your raymarching shader with this template
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：raymarching, template, artofcode。原始描述直接说明它是 raymarching shader 的起始模板。源码内写明 MIT License。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+这是单 Image pass，无外部输入。常量 `MAX_STEPS`、`MAX_DIST`、`SURF_DIST` 给出 raymarch 的三项基础控制。`sdBox(p, vec3(1))` 定义中心立方体，`GetDist(p)` 当前只返回这个 box SDF。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter。
+`RayMarch(ro, rd)` 是标准 sphere tracing：从 `dO=0` 开始，反复在 `ro + rd*dO` 处查询距离，累加步长，直到超过最大距离或距离小于表面阈值。`GetNormal(p)` 用三个反向偏移采样近似法线。`GetRayDir()` 根据相机位置 `p`、look-at 点 `l` 和焦距 `z` 构造屏幕射线。
 
-- GLSL 行数：97
-- GLSL 字节数：3213
-- 主要函数名：`GetDist`, `GetNormal`, `GetRayDir`, `RayMarch`, `Rot`, `mainImage`, `sdBox`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 2
-- sdfMentions: 2
-- lightingMentions: 0
-- derivativeMentions: 0
+`mainImage()` 将相机放在 `vec3(0,3,-3)`，用 `iMouse` 旋转 `ro.yz` 和 `ro.xz`，然后 raymarch。命中后只做一个半兰伯特漫反射 `dot(n, normalize(vec3(1,2,3)))*.5+.5`，最后 gamma 校正输出。
 
 Pass 结构如下：
 
@@ -49,25 +34,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-RayMarching starting point 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个结构清晰的 SDF raymarch 入门骨架。它把 shape、distance query、march、normal、camera ray 和 basic shading 都拆成独立函数，适合作为新 shader 的最小起点。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 保持 `GetDist()` 独立，后续替换几何时不用动 march 和 shading。
+- `MAX_STEPS / MAX_DIST / SURF_DIST` 是调试性能和质量的核心开关。
+- 鼠标旋转相机可在模板阶段快速检查法线和 SDF 是否正确。
+- 命中后再计算 normal，避免在空射线上浪费差分采样。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000131-WtGXDD-RayMarching_starting_point/thumbnail.jpg
-- no external media dependency detected
+- 只有单个 box，没有阴影、AO、材质、反射或复杂布尔操作。
+- `GetNormal()` 采用偏简单的差分写法，复杂场景可能需要更稳定版本。
+- 这是模板条目，知识库引用时应标为基础骨架而非完整视觉效果。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 前端主题补充 `raymarch-template`, `mit`, `art-of-code`, `sdf-basics`。
+- 与更复杂 SDF 条目建立“从模板到完整场景”的学习路径。
+- 可在知识库中作为 AI 生成 raymarch shader 的基础上下文。
 
 ## 结构化初稿来源
 

@@ -7,9 +7,9 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Initial-analysis drafts: 155
+- Initial-analysis drafts: 147
 - P0: 0
-- P1: 24
+- P1: 16
 - P2: 131
 
 ## Priority Counts
@@ -17,17 +17,17 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 24 |
+| P1 | 16 |
 | P2 | 131 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| new-batch-tail | 107 |
-| new-batch-mid-ranked | 48 |
-| complex-technique | 42 |
-| multi-pass-feedback | 23 |
+| new-batch-tail | 106 |
+| new-batch-mid-ranked | 41 |
+| complex-technique | 34 |
+| multi-pass-feedback | 22 |
 | audio-runtime | 7 |
 | media-runtime | 5 |
 | preview-gap | 4 |
@@ -38,14 +38,6 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 | Priority | Score | Sequence | Shader | ID | Categories | Reasons |
 |---|---:|---:|---|---|---|---|
-| P1 | 40 | 792 | [Aurora [399 chars]<br>火焰、能量或发光体效果](../curation/deep-generated/shaders/M3dSzs-Aurora_399_chars_.md) | M3dSzs | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 792).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
-| P1 | 40 | 795 | [kali-traps d<br>分形结构或迭代形体效果](../curation/deep-generated/shaders/4lX3RB-kali-traps_d.md) | 4lX3RB | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 795).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
-| P1 | 40 | 801 | [Light rays<br>程序化水体或海面效果](../curation/deep-generated/shaders/lljGDt-Light_rays.md) | lljGDt | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 801).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
-| P1 | 40 | 804 | [RayMarching starting point<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/WtGXDD-RayMarching_starting_point.md) | WtGXDD | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 804).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
-| P1 | 40 | 815 | [Stormy Torus [527]<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/tcccRl-Stormy_Torus_527_.md) | tcccRl | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 815).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
-| P1 | 40 | 821 | [Kepler 256o<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/XsjGRd-Kepler_256o.md) | XsjGRd | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 821).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
-| P1 | 40 | 845 | [Rotating Structure<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/XtSGDK-Rotating_Structure.md) | XtSGDK | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 845).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
-| P1 | 40 | 867 | [Geometric Cellular Surfaces<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/Wt33zH-Geometric_Cellular_Surfaces.md) | Wt33zH | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 867).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
 | P1 | 40 | 891 | [[SH18]  Humanimation<br>[SH18] Humanimation 是一个火焰、能量或发光体效果](../curation/deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) | ltdcW7 | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 891).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
 | P1 | 40 | 892 | [Creation Stone<br>程序化自然地形或植被场景](../curation/deep-generated/shaders/XdcyDM-Creation_Stone.md) | XdcyDM | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 892).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
 | P1 | 40 | 922 | [Terrian<br>程序化水体或海面效果](../curation/deep-generated/shaders/Xd3fR7-Terrian.md) | Xd3fR7 | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 922).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
@@ -158,5 +150,13 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P2 | 14 | 890 | [Shadertext proportional spacing<br>文字、UI 或交互游戏类 shader](../curation/deep-generated/shaders/4s3XDn-Shadertext_proportional_spacing.md) | 4s3XDn | new-batch-tail | Tail of newly expanded corpus (sequence 890). |
 | P2 | 14 | 897 | [Neon Tunnel<br>火焰、能量或发光体效果](../curation/deep-generated/shaders/wl2SRK-Neon_Tunnel.md) | wl2SRK | new-batch-tail | Tail of newly expanded corpus (sequence 897). |
 | P2 | 14 | 902 | [Microraymarcher (156 chars)<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/DlBcz1-Microraymarcher_156_chars_.md) | DlBcz1 | new-batch-tail | Tail of newly expanded corpus (sequence 902). |
-| ... | ... | ... | ... | ... | ... | 35 more in JSON report |
+| P2 | 14 | 903 | [Digital Rain<br>文字、UI 或交互游戏类 shader](../curation/deep-generated/shaders/ldccW4-Digital_Rain.md) | ldccW4 | new-batch-tail | Tail of newly expanded corpus (sequence 903). |
+| P2 | 14 | 905 | [Water<br>程序化水体或海面效果](../curation/deep-generated/shaders/4slGRM-Water.md) | 4slGRM | new-batch-tail | Tail of newly expanded corpus (sequence 905). |
+| P2 | 14 | 906 | [Voronoi - smooth<br>Voronoi - smooth 相关的程序视觉效果](../curation/deep-generated/shaders/ldB3zc-Voronoi_-_smooth.md) | ldB3zc | new-batch-tail | Tail of newly expanded corpus (sequence 906). |
+| P2 | 14 | 907 | [Wind Waker Ocean<br>程序化水体或海面效果](../curation/deep-generated/shaders/ltfGD7-Wind_Waker_Ocean.md) | ltfGD7 | new-batch-tail | Tail of newly expanded corpus (sequence 907). |
+| P2 | 14 | 908 | [Ancient Temple<br>分形结构或迭代形体效果](../curation/deep-generated/shaders/4lX3Rj-Ancient_Temple.md) | 4lX3Rj | new-batch-tail | Tail of newly expanded corpus (sequence 908). |
+| P2 | 14 | 909 | [Page Curl Effect on Ball<br>图像后处理或屏幕滤镜效果](../curation/deep-generated/shaders/XtX3R2-Page_Curl_Effect_on_Ball.md) | XtX3R2 | new-batch-tail | Tail of newly expanded corpus (sequence 909). |
+| P2 | 14 | 910 | [Iterations - inversion 2<br>Iterations - inversion 2 相关的程序视觉效果](../curation/deep-generated/shaders/4t3SzN-Iterations_-_inversion_2.md) | 4t3SzN | new-batch-tail | Tail of newly expanded corpus (sequence 910). |
+| P2 | 14 | 914 | [yoke 枷锁 - mouse<br>yoke 枷锁 - mouse 是一个以程序几何为核心的三维...](../curation/deep-generated/shaders/X3GGW3-yoke_-_mouse.md) | X3GGW3 | new-batch-tail | Tail of newly expanded corpus (sequence 914). |
+| ... | ... | ... | ... | ... | ... | 27 more in JSON report |
 

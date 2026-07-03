@@ -8,65 +8,51 @@ source_url: https://www.shadertoy.com/view/lljGDt
 local_folder: assets/love-top-1000/000131-lljGDt-Light_rays
 thumbnail: assets/love-top-1000/000131-lljGDt-Light_rays/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_light_rays_2d
 draft_source: curation/generated/shaders/lljGDt-Light_rays.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Light rays 主要归入 water-ocean: 水体 / 海面；cloud-sky-atmosphere: 云 / 天空 / 大气。
+画面是从上方斜射下来的蓝绿色光束，像水下焦散光柱或云层中透出的 god rays。它是纯 2D 屏幕空间效果，没有场景几何和遮挡物。
 
-原始标签包括：lighting。
-
-原始描述线索：Simulating light rays which you might see underwater or passing through a cloud. I also used this technique in my "Seasick" shader: https://www.shadertoy.com/view/MdXGW7
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：lighting。原始描述说明它模拟水下或穿过云层时可能看到的 light rays，并提到作者在 Seasick shader 中也用了类似技术。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+这是单 Image pass，无外部输入。核心函数 `rayStrength(raySource, rayRefDirection, coord, seedA, seedB, speed)` 只基于屏幕坐标计算光束强度。
 
-主要技术归类为：lighting-materials: lighting / material shading。
+函数先计算片元相对光源的方向 `sourceToCoord`，再取该方向与参考方向的夹角余弦 `cosAngle`。两组 `sin()` 和 `cos()` 使用不同 seed 与时间速度，生成沿角度变化的亮暗条纹。最后乘以距离衰减，让离光源较远处光束变弱。
 
-- GLSL 行数：54
-- GLSL 字节数：1823
-- 主要函数名：`mainImage`, `rayStrength`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 0
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+`mainImage()` 设置两组屏幕外光源：一个在右下方偏外，另一个更低更远。两组光束分别乘以 0.5 和 0.4 合成，再根据 `coord.y` 做自上而下的亮度衰减，并将 RGB 调成蓝绿色，模拟水深或雾气吸收。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-|  | image | `image.glsl` | - | - |
+| Image | image | `image.glsl` | - | - |
 
 ## 重写简介
 
-Light rays 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个非常干净的 2D light rays 函数样本。它适合用作后处理层或背景层：给定光源位置、主方向、seed 和速度，就能产生可动画的斜向光束。
 
 ## 可复用技巧
 
-- 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。
+- 用方向夹角的正弦/余弦调制可以快速生成光束条纹。
+- 两组不同 seed 的光束叠加，比单组更自然。
+- 只按屏幕 y 做蓝绿色衰减，就能获得水下或雾中深度感。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000131-lljGDt-Light_rays/thumbnail.jpg
-- no external media dependency detected
+- 没有遮挡采样，因此光束不会被物体切断。
+- 只适合背景或后处理，不能替代真实 volumetric lighting。
+- 光源和方向都是硬编码，需要外部场景时应参数化。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 前端主题补充 `2d-godray`, `screen-space-light-rays`, `water-light`。
+- 与 volumetric cloud 和后处理条目建立交叉引用。
+- 可把 `rayStrength()` 抽成可复用代码片段。
 
 ## 结构化初稿来源
 
