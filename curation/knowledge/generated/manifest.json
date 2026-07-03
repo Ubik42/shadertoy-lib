@@ -53,6 +53,7 @@
       "reviewed_visual_and_code": 559,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_industrial_voronoi": 1,
+      "reviewed_visual_and_code_abstract_vortex_restricted": 1,
       "reviewed_visual_and_code_audio_input": 2,
       "reviewed_visual_and_code_audio_input_cc_by_nc_sa_3": 2,
       "reviewed_visual_and_code_audio_motion_blur": 1,
@@ -73,8 +74,10 @@
       "reviewed_visual_and_code_cc0_tutorial": 1,
       "reviewed_visual_and_code_cc0_water_heightmap": 1,
       "reviewed_visual_and_code_codegolf_waveform": 1,
+      "reviewed_visual_and_code_crater_planet_buffer": 1,
       "reviewed_visual_and_code_cubemap_precompute": 1,
       "reviewed_visual_and_code_feedback_cellular_fluid": 1,
+      "reviewed_visual_and_code_feedback_fractal_cubes_restricted": 1,
       "reviewed_visual_and_code_feedback_refraction": 1,
       "reviewed_visual_and_code_feedback_simulation": 1,
       "reviewed_visual_and_code_feedback_water_room": 1,
@@ -91,6 +94,7 @@
       "reviewed_visual_and_code_mit_noise_reference": 1,
       "reviewed_visual_and_code_multipass_mesh_animation": 1,
       "reviewed_visual_and_code_musicstream_limited": 1,
+      "reviewed_visual_and_code_night_sea_dof": 1,
       "reviewed_visual_and_code_path_tracing": 1,
       "reviewed_visual_and_code_path_tracing_accumulation": 1,
       "reviewed_visual_and_code_path_tracing_visual_only": 1,
@@ -105,8 +109,10 @@
       "reviewed_visual_and_code_refraction_raymarch": 1,
       "reviewed_visual_and_code_restricted": 16,
       "reviewed_visual_and_code_restricted_source": 3,
+      "reviewed_visual_and_code_sdf_alien_scene_restricted": 1,
       "reviewed_visual_and_code_sdf_character_walk": 1,
       "reviewed_visual_and_code_sdf_geodesic": 1,
+      "reviewed_visual_and_code_sdf_grass_taa": 1,
       "reviewed_visual_and_code_sdf_truchet": 1,
       "reviewed_visual_and_code_simulation": 4,
       "reviewed_visual_and_code_smoke_ring_texture_noise": 1,
@@ -119,17 +125,21 @@
       "reviewed_visual_and_code_texture_input_cc_by_nc_sa_component": 2,
       "reviewed_visual_and_code_texture_input_mit_component": 1,
       "reviewed_visual_and_code_texture_input_motion_blur": 1,
+      "reviewed_visual_and_code_transparent_lattice": 1,
       "reviewed_visual_and_code_truchet_brdf": 1,
       "reviewed_visual_and_code_tutorial": 2,
+      "reviewed_visual_and_code_valley_flight_motionblur": 1,
       "reviewed_visual_and_code_vector_field_visualization": 1,
+      "reviewed_visual_and_code_volumetric_cloud_runtime": 1,
       "reviewed_visual_and_code_volumetric_clouds": 1,
       "reviewed_visual_and_code_volumetric_raymarch": 2,
-      "structured_draft_from_generated_card": 229
+      "reviewed_visual_and_code_wave_feedback_blackholes": 1,
+      "structured_draft_from_generated_card": 219
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 715
+        "count": 725
       },
       {
         "id": "cc_by_nc_sa",
@@ -144,27 +154,27 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 421
+        "count": 426
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 805
+        "count": 804
       },
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 537
+        "count": 533
       },
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 198
+        "count": 194
       },
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 387
+        "count": 384
       },
       {
         "id": "water-terrain-nature",
@@ -174,7 +184,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 783
+        "count": 782
       },
       {
         "id": "path-tracing",
@@ -184,32 +194,32 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 401
+        "count": 398
       },
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 337
+        "count": 334
       },
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 174
+        "count": 175
       },
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 441
+        "count": 436
       },
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 303
+        "count": 302
       },
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 241
+        "count": 239
       },
       {
         "id": "interaction-game-ui",
@@ -219,7 +229,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 812
+        "count": 808
       },
       {
         "id": "optimization-code-golf",
@@ -229,7 +239,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 622
+        "count": 619
       }
     ],
     "pass_types": [

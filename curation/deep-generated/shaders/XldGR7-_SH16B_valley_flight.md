@@ -8,69 +8,53 @@ source_url: https://www.shadertoy.com/view/XldGR7
 local_folder: assets/love-top-1000/000138-XldGR7-_SH16B_valley_flight
 thumbnail: assets/love-top-1000/000138-XldGR7-_SH16B_valley_flight/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_valley_flight_motionblur
 draft_source: curation/generated/shaders/XldGR7-_SH16B_valley_flight.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：[SH16B] valley flight 主要归入 cloud-sky-atmosphere: 云 / 天空 / 大气；terrain-nature: 地形 / 自然景观；abstract-pattern: 抽象图案 / 程序纹理。
+画面是高速低空穿越山谷：远处白云和蓝天，近处峡谷地形被运动模糊拉成条纹，像飞行器贴地掠过干燥山地。默认视角沿 z 轴向前飞，鼠标可改变看向。
 
-原始标签包括：terrain, clouds, motionblur, sky, canyon, sh16b, valley。
-
-原始描述线索：Here is my raymarching debut. Developed on GTX 960. Thanks for watching! Main inspiration (and optional soundtrack): https://www.youtube.com/watch?v=zLohrSf69ao Should look like this: https://twitter.com/Bananaft/status/754706898092425220
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：terrain, clouds, motionblur, sky, canyon, sh16b, valley。原始描述说明这是作者的 raymarching debut。
 
 ## 代码理解
 
-代码结构初判为 buffer + image，复杂度为 medium。
+这是 Buffer A + Image 的两 pass。Buffer A 负责真实场景渲染：`heightmap()` 和 `bump()` 从两张纹理采样出地形大形与细节，`scene(point)` 把山谷写成高度场距离，并混合 bump、heightmap 和沿 z 方向蜿蜒的 valley mask。天空的 `sky(point)` 使用 3D Voronoi 噪声构造云体 SDF。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；height-field: height-field / terrain tracing；procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+主循环分两段：先用 256 步 raymarch 地形；如果没有命中，就用 96 步 raymarch 云层。地形命中后计算差分法线、soft shadow、漫反射、高光、雾和天空色。Buffer A 的 alpha 写入 `totalDistance`，供后处理判断运动模糊强度。
 
-- GLSL 行数：391
-- GLSL 字节数：11427
-- 主要函数名：`bump`, `calcNormal`, `hash`, `hash2d`, `heightmap`, `mainImage`, `noise`, `pR`, `scene`, `sdSphere`, `setCamera`, `sky`, `softshadow`, `voronoi`
-
-- bufferReads: 0
-- textureSamples: 13
-- loops: 9
-- noiseMentions: 12
-- raymarchMentions: 0
-- sdfMentions: 4
-- lightingMentions: 10
-- derivativeMentions: 1
+Image pass 读取 Buffer A，并重新构造当前相机方向。它按视线方向估算屏幕空间 blur direction，用 alpha 距离推出 `dist`，再做 8 次采样的方向性 motion blur，最后 Reinhard tonemapping 和 gamma。`iChannel1` 的噪声纹理用于 dither 模糊采样位置。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 1:texture /media/a/85a6d68622b36995ccb98a89bbb119edf167c914660e4450d313de049320005c.png<br>0:buffer /media/previz/buffer00.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | 0:texture /media/a/0a40562379b63dfb89227e6d172f39fdce9022cba76623f1054a2c83d6c0ba5d.png<br>1:texture /media/a/ad56fba948dfba9ae698198c109e71f118a54d209c0ea50d77ea546abad89c57.png | 0:4dXGR8 |
+| Image | image | `image.glsl` | 1:texture `/media/a/85a6d68622b36995ccb98a89bbb119edf167c914660e4450d313de049320005c.png`<br>0:buffer Buffer A | 0:4dfGRr |
+| Buffer A | buffer | `buffer_a.glsl` | 0:texture `/media/a/0a40562379b63dfb89227e6d172f39fdce9022cba76623f1054a2c83d6c0ba5d.png`<br>1:texture `/media/a/ad56fba948dfba9ae698198c109e71f118a54d209c0ea50d77ea546abad89c57.png` | 0:4dXGR8 |
 
 ## 重写简介
 
-[SH16B] valley flight 是一个自然景观场景，包含地形、天空或云层。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、height-field / terrain tracing、procedural noise / fbm。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个山谷飞行 raymarch。Buffer A 用纹理高度场和 Voronoi 云生成峡谷/天空，并把距离写入 alpha；Image pass 根据相机运动方向和深度做方向性 motion blur，形成贴地高速飞行的冲击感。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用高度场求交和法线估计构造地形、水面或海面。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 地形主渲染和运动模糊后处理拆 pass，可以保留深度信息用于 blur 强度。
+- 高度纹理加程序 valley mask 是低成本峡谷生成方式。
+- 云体可用单独 SDF 逻辑在 miss terrain 时才采样，节省主路径成本。
+- blur 方向由相机 ray 估算，比固定屏幕径向模糊更贴近飞行方向。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000138-XldGR7-_SH16B_valley_flight/thumbnail.jpg
+- 依赖两张纹理资源，缺失时地形和噪声都会变味。
+- 地形和云的 raymarch 步数较高，移动端压力大。
+- 后处理 motion blur 是屏幕空间近似，不能处理真实遮挡重投影。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 做关闭 motion blur 的对比截图，便于学习地形本体。
+- 标注源码中纹理 0/1/后处理噪声各自作用。
+- 与其他 canyon/terrain flight 条目建立同类参考。
 
 ## 结构化初稿来源
 

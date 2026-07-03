@@ -8,68 +8,52 @@ source_url: https://www.shadertoy.com/view/XsGBDt
 local_folder: assets/love-top-1000/000138-XsGBDt-Protoplanet
 thumbnail: assets/love-top-1000/000138-XsGBDt-Protoplanet/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_crater_planet_buffer
 draft_source: curation/generated/shaders/XsGBDt-Protoplanet.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Protoplanet 主要归入 water-ocean: 水体 / 海面；space-astronomy: 太空 / 星云 / 行星；abstract-pattern: 抽象图案 / 程序纹理。
+画面是黑底中的早期行星，表面呈红褐和灰白色，密布撞击坑与熔融般的高亮区域。它像冷却前的原始地球或火星式天体，视觉重点在球体、凹凸 crater height 和热色发光。
 
-原始标签包括：procedural, planet, crater。
-
-原始描述线索：What the early Earth may have looked like before it cooled enough for the oceans to form. [url]https://sservi.nasa.gov/articles/new-nasa-research-shows-giant-asteroids-battered-early-earth/[/url]
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：procedural, planet, crater。原始描述引用 NASA 文章，讲的是早期地球遭受巨大小行星轰击。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
+这是 Common + Buffer A + Image 的两 pass 行星渲染。Common 提供球体求交 `iSphere()`、hash 与 FBM。Buffer A 先把球面展开成经纬度贴图，对每个 texel 转回球面坐标 `p`，再用 `craters()` 生成程序撞击坑高度。`craters()` 在 5x5x5 邻域内做 cell/hash 距离查找，并用 `sin(2*PI*sqrt(d))` 形成坑环。多尺度循环叠加 5 组 crater，再加少量 FBM，最终把高度写入 R 通道，并用 ZW 存分辨率标记避免重复生成。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；texture-sampling: texture / media sampling。
-
-- GLSL 行数：300
-- GLSL 字节数：9207
-- 主要函数名：`FBM`, `Noise`, `craters`, `hash11`, `hash12`, `hash13`, `hash21`, `hash22`, `hash23`, `hash31`, `hash32`, `hash33`, `hash41`, `hash42`, `hash43`, `hash44`, `iSphere`, `mainImage`, `map`, `normal`
-
-- bufferReads: 0
-- textureSamples: 2
-- loops: 4
-- noiseMentions: 16
-- raymarchMentions: 0
-- sdfMentions: 8
-- lightingMentions: 2
-- derivativeMentions: 0
+Image pass 只做行星显示：相机绕球旋转或由鼠标控制，经 `iSphere()` 命中单位球后，用经纬度 `map(q)` 读取 Buffer A 高度。`normal()` 通过采样高度差对球面法线做扰动，形成 crater bump。颜色按高度在灰岩和暗褐之间混合，早期几秒用 `heat = 2/pow(iTime,2)` 让坑/熔融纹理发红发亮。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
+| Image | image | `image.glsl` | 0:buffer Buffer A | 0:4dfGRr |
 | Common | common | `common.glsl` | - | - |
-| Buf A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
+| Buf A | buffer | `buffer_a.glsl` | 0:buffer self-feedback | 0:4dXGR8 |
 
 ## 重写简介
 
-Protoplanet 是一个程序化水体或海面效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 procedural noise / fbm、fractal iteration / folding、lighting / material shading、temporal feedback / accumulation。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个程序 crater 行星。Buffer A 预计算球面高度贴图，把多尺度撞击坑和 FBM 存成可复用 height map；Image pass 对球体求交、读取高度扰动法线，再用光照和早期热色项渲染原行星。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
+- 程序行星可以先把昂贵地貌预计算到 buffer，再在主 pass 中当 height map 使用。
+- 球面经纬度映射足以做静态天体表面，便于和普通 2D 纹理管线对接。
+- crater 函数可通过 cell hash + 环状距离函数生成撞击坑群。
+- 用高度差扰动球面法线，比真正 displacement 更便宜。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000138-XsGBDt-Protoplanet/thumbnail.jpg
-- no external media dependency detected
+- 行星轮廓仍是完全球体，crater 只影响 shading，不改变 silhouette。
+- 经纬度映射在极区会有采样拉伸。
+- 热色项随时间衰减，长时间运行后画面更像冷却后的坑洼岩石行星。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 给 crater generation 做单独二维 height map 预览。
+- 尝试把 height map 输出为可复用纹理，用于其他球体材质。
+- 与 Jupiter/planet 类 shader 建立交叉引用，区分 gas giant 纹理和固态 crater 地貌。
 
 ## 结构化初稿来源
 

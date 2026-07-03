@@ -5,14 +5,14 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 419,
+    "queued_count": 421,
     "p0": 1,
     "p1": 134,
-    "p2": 284
+    "p2": 286
   },
   "counts_by_category": {
-    "complex-technique": 300,
-    "multi-pass-feedback": 237,
+    "complex-technique": 302,
+    "multi-pass-feedback": 239,
     "top-200-audit": 200,
     "second-pass-reviewed": 162,
     "preview-capability-gap": 138,
@@ -20,12 +20,12 @@
     "interaction-audit": 76,
     "missing-media": 73,
     "preview-or-render-issue": 52,
-    "rights-risk-review": 24
+    "rights-risk-review": 25
   },
   "counts_by_priority": {
     "P0": 1,
     "P1": 134,
-    "P2": 284
+    "P2": 286
   },
   "queue": [
     {
@@ -11052,6 +11052,54 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "ldy3zK",
+      "name": "Gravitational waves",
+      "zh_subtitle": "把水波反馈用于引力波视觉化的 shader",
+      "author": "tomkh",
+      "likes": 135,
+      "sequence": 769,
+      "priority": "P2",
+      "score": 32,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback"
+      ],
+      "reasons": [
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ldy3zK",
+      "document_path": "curation/deep-generated/shaders/ldy3zK-Gravitational_waves.md",
+      "local_folder": "assets/love-top-1000/000135-ldy3zK-Gravitational_waves",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_wave_feedback_blackholes",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "optimization-code-golf"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
       "id": "WtBcDG",
       "name": "My virtual slime molds",
       "zh_subtitle": "二维黏菌反馈系统",
@@ -16718,6 +16766,55 @@
       "input_types": {
         "buffer": 2,
         "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "4dXSzn",
+      "name": "The cubitree",
+      "zh_subtitle": "分形方块树 raymarch",
+      "author": "XT95",
+      "likes": 134,
+      "sequence": 778,
+      "priority": "P2",
+      "score": 26,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "rights-risk-review"
+      ],
+      "reasons": [
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Rights/status flags require reuse caution."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4dXSzn",
+      "document_path": "curation/deep-generated/shaders/4dXSzn-The_cubitree.md",
+      "local_folder": "assets/love-top-1000/000134-4dXSzn-The_cubitree",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_feedback_fractal_cubes_restricted",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2
       },
       "missing_media_inputs": [],
       "rights_flags": [

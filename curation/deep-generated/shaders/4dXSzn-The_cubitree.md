@@ -8,69 +8,53 @@ source_url: https://www.shadertoy.com/view/4dXSzn
 local_folder: assets/love-top-1000/000134-4dXSzn-The_cubitree
 thumbnail: assets/love-top-1000/000134-4dXSzn-The_cubitree/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_feedback_fractal_cubes_restricted
 draft_source: curation/generated/shaders/4dXSzn-The_cubitree.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：The cubitree 主要归入 cloud-sky-atmosphere: 云 / 天空 / 大气；terrain-nature: 地形 / 自然景观；fractal-form: 分形形体；geometry-sdf-demo: 程序几何 / SDF 示例；postprocess-image: 后处理 / 图像滤镜。
+画面是强背光下的抽象方块树：由许多小立方体和球体组成的分形枝条围绕中心生长，背景有明亮黄绿色太阳光和 bloom，整体像数字树、能量雕塑或 demoscene 风格对象。
 
-原始标签包括：fractal, distancefield, sky, tree。
-
-原始描述线索：A fractal tree with 15 cubes and 1 sphere
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：fractal, distancefield, sky, tree。源码标注 CC BY-NC-SA 3.0。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
+这是 Buffer A + Image 的反馈后处理 shader。Buffer A 做主 raymarch。`map()` 先对空间反复 `abs()` 镜像，再按固定轴旋转，形成对称分形空间；随后循环 15 次，每次平移、旋转并放置一个随 `impulsTime` 脉冲变化尺寸的 box，最后再加一个 sphere。`ill` 全局变量记录当前最近 box 的发光强度，用于后续着色。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+`raymarche()` 只做 42 步距离场推进，`normal()` 差分法线，`ambiantOcclusion()` 做 6 步 AO。`shade()` 使用天空色、方向光、`ill` 发光项、AO 和雾化混合。Buffer A 在输出时还与上一帧 `texture(iChannel0,q)` 按 0.8 混合，所以主体有时间拖影/累积感，并通过 jitter 减少锯齿。
 
-- GLSL 行数：218
-- GLSL 字节数：4928
-- 主要函数名：`ambiantOcclusion`, `bloom`, `box`, `hash2`, `lookat`, `mainImage`, `map`, `normal`, `raymarche`, `rotate`, `shade`, `sky`, `sphere`
-
-- bufferReads: 0
-- textureSamples: 2
-- loops: 4
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 9
-- lightingMentions: 2
-- derivativeMentions: 0
+Image pass 读取 Buffer A，做高对比幂次调色、IQ 风格 vignette，以及基于 mipmap 的 cheap bloom：`textureLod()` 读取多个 mip level，把亮部扩散出来。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
-| Buf A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
+| Image | image | `image.glsl` | 0:buffer Buffer A | 0:4dfGRr |
+| Buf A | buffer | `buffer_a.glsl` | 0:buffer self-feedback | 0:4dXGR8 |
 
 ## 重写简介
 
-The cubitree 是一个自然景观场景，包含地形、天空或云层。代码结构属于 self-feedback buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个分形方块树 raymarch。Buffer A 用镜像、旋转和 15 次 box 迭代构造对称枝条，并与上一帧混合形成拖影；Image pass 用 mipmap bloom、暗角和幂次调色强化强背光的能量感。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- `abs()` 镜像 + 旋转 + 重复放置 box 是快速生成对称分形物体的基本套路。
+- 在 `map()` 中记录命中对象的辅助量，可用于把距离场和发光/材质绑定。
+- self-feedback 混合可以给静态 raymarch 物体增加时间残影和柔化。
+- mipmap bloom 是很便宜的亮部扩散方案，适合 Shadertoy 后处理。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000134-4dXSzn-The_cubitree/thumbnail.jpg
-- no external media dependency detected
+- 许可为 CC BY-NC-SA 3.0，不适合商业直接复用。
+- feedback 混合会让首帧和快速切视角时有历史残留。
+- 几何语义是抽象“树”，不是真实植物结构。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 做关闭 feedback 的对比，分离几何本体和时间拖影。
+- 把 15 次 box 迭代画成分形构造流程图。
+- 与其他 fractal/SDF tree 条目建立“程序树”学习集合。
 
 ## 结构化初稿来源
 

@@ -7,9 +7,9 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Initial-analysis drafts: 229
+- Initial-analysis drafts: 219
 - P0: 0
-- P1: 98
+- P1: 88
 - P2: 131
 
 ## Priority Counts
@@ -17,7 +17,7 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 98 |
+| P1 | 88 |
 | P2 | 131 |
 
 ## Category Counts
@@ -25,9 +25,9 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | Category | Count |
 |---|---:|
 | new-batch-tail | 124 |
-| new-batch-mid-ranked | 98 |
-| complex-technique | 90 |
-| multi-pass-feedback | 64 |
+| new-batch-mid-ranked | 88 |
+| complex-technique | 80 |
+| multi-pass-feedback | 54 |
 | audio-runtime | 13 |
 | preview-gap | 10 |
 | interaction | 9 |
@@ -39,16 +39,6 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 | Priority | Score | Sequence | Shader | ID | Categories | Reasons |
 |---|---:|---:|---|---|---|---|
-| P1 | 54 | 701 | [Sea the Night<br>程序化水体或海面效果](../curation/deep-generated/shaders/ssG3Wt-Sea_the_Night.md) | ssG3Wt | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 701).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 54 | 749 | [Protoplanet<br>程序化水体或海面效果](../curation/deep-generated/shaders/XsGBDt-Protoplanet.md) | XsGBDt | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 749).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 54 | 751 | [[SH16B] valley flight<br>[SH16B] valley flight 是一个自然景观场景](../curation/deep-generated/shaders/XldGR7-_SH16B_valley_flight.md) | XldGR7 | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 751).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 54 | 752 | [Transparent Lattice<br>Transparent Lattice 相关的程序视觉效果](../curation/deep-generated/shaders/Xd3SDs-Transparent_Lattice.md) | Xd3SDs | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 752).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 54 | 757 | [Alien Space Jockey<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/mdB3Rh-Alien_Space_Jockey.md) | mdB3Rh | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 757).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 54 | 769 | [Gravitational waves<br>程序化水体或海面效果](../curation/deep-generated/shaders/ldy3zK-Gravitational_waves.md) | ldy3zK | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 769).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 54 | 770 | [VOLUMETRIC CLOUD<br>火焰、能量或发光体效果](../curation/deep-generated/shaders/3sffzj-VOLUMETRIC_CLOUD.md) | 3sffzj | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 770).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 54 | 773 | [grass field with blades<br>程序化自然地形或植被场景](../curation/deep-generated/shaders/dd2cWh-grass_field_with_blades.md) | dd2cWh | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 773).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 54 | 778 | [The cubitree<br>自然景观场景，包含地形、天空或云层](../curation/deep-generated/shaders/4dXSzn-The_cubitree.md) | 4dXSzn | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 778).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 54 | 798 | [Disco Sun Vortex<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/7cfGzn-Disco_Sun_Vortex.md) | 7cfGzn | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 798).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
 | P1 | 54 | 799 | [Analytic Direct Lighting<br>文字、UI 或交互游戏类 shader](../curation/deep-generated/shaders/dlcXR4-Analytic_Direct_Lighting.md) | dlcXR4 | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 799).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
 | P1 | 54 | 812 | [Volumetric Overcast Clouds<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/Xttcz2-Volumetric_Overcast_Clouds.md) | Xttcz2 | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 812).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
 | P1 | 54 | 822 | [SH - visualizer<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/lsfXWH-SH_-_visualizer.md) | lsfXWH | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 822).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
@@ -159,5 +149,15 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P2 | 28 | 748 | [Outline #1: Voxel tunnel<br>程序视觉效果与 shader 技法](../curation/deep-generated/shaders/MscBRs-Outline_1_Voxel_tunnel.md) | MscBRs | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 748). |
 | P2 | 28 | 758 | [[Inércia 2022] Energetic Flyby<br>程序视觉效果与 shader 技法](../curation/deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md) | csjGDD | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 758). |
 | P2 | 28 | 764 | [Flower of life RGB<br>Flower of life RGB 相关的程序视觉效果](../curation/deep-generated/shaders/4dGGzc-Flower_of_life_RGB.md) | 4dGGzc | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 764). |
-| ... | ... | ... | ... | ... | ... | 109 more in JSON report |
+| P2 | 28 | 765 | [96-bit 8x12 Font<br>文字、UI 或交互游戏类 shader](../curation/deep-generated/shaders/Mt2GWD-96-bit_8x12_Font.md) | Mt2GWD | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 765). |
+| P2 | 28 | 768 | [Flame in the wind<br>火焰、能量或发光体效果](../curation/deep-generated/shaders/4tXXRn-Flame_in_the_wind.md) | 4tXXRn | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 768). |
+| P2 | 28 | 775 | [Underwater Sun Rays<br>程序化水体或海面效果](../curation/deep-generated/shaders/tdlXDM-Underwater_Sun_Rays.md) | tdlXDM | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 775). |
+| P2 | 28 | 783 | [GCLH [Commented]<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/Mt33W2-GCLH_Commented_.md) | Mt33W2 | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 783). |
+| P2 | 28 | 784 | [Brush Experiment 2<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/lt23D3-Brush_Experiment_2.md) | lt23D3 | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 784). |
+| P2 | 28 | 788 | [Endless living creature<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/tljXWy-Endless_living_creature.md) | tljXWy | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 788). |
+| P2 | 28 | 790 | [Smoothsteps<br>Smoothsteps 相关的程序视觉效果](../curation/deep-generated/shaders/st2BRd-Smoothsteps.md) | st2BRd | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 790). |
+| P2 | 28 | 797 | [Voxel Corridor<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/MdVSDh-Voxel_Corridor.md) | MdVSDh | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 797). |
+| P2 | 28 | 802 | [A faster triangle noise<br>A faster triangle noise 相关的程序视觉效果](../curation/deep-generated/shaders/4t2SDh-A_faster_triangle_noise.md) | 4t2SDh | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 802). |
+| P2 | 28 | 803 | [The road to Hell<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/Mds3Rn-The_road_to_Hell.md) | Mds3Rn | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 803). |
+| ... | ... | ... | ... | ... | ... | 99 more in JSON report |
 

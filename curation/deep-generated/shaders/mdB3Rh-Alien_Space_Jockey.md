@@ -8,68 +8,55 @@ source_url: https://www.shadertoy.com/view/mdB3Rh
 local_folder: assets/love-top-1000/000137-mdB3Rh-Alien_Space_Jockey
 thumbnail: assets/love-top-1000/000137-mdB3Rh-Alien_Space_Jockey/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_sdf_alien_scene_restricted
 draft_source: curation/generated/shaders/mdB3Rh-Alien_Space_Jockey.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Alien Space Jockey 主要归入 cloud-sky-atmosphere: 云 / 天空 / 大气；space-astronomy: 太空 / 星云 / 行星；geometry-sdf-demo: 程序几何 / SDF 示例。
+画面是 Alien 风格的阴暗驾驶舱/生物机械空间：肋骨状墙体、管线、圆形平台、座椅和大型瞄具/装置被冷蓝雾气包围，整体有电影感和恐怖科幻气氛。
 
-原始标签包括：3d, raymarching, space, fog, halloween, movie, cineshader, navigator。
-
-原始描述线索：Another Alien scene to add to my collection. :) YouTube version: https://youtu.be/6ZFq3TlvHBA
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：3d, raymarching, space, fog, halloween, movie, cineshader, navigator。源码标注 CC BY-NC-SA 3.0，公开复用需遵守非商业与署名相同方式共享限制。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass 的大型 SDF 场景建模。基础工具包括 box、cylinder、capsule、torus、smooth min、polar repetition、弯曲 `bend()` 和 repeat。场景被拆成多个高层函数：
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter。
+- `walls()`：圆筒状墙体、重复管线、侧管、骨架球状节点。
+- `dais()`：中心圆形平台、齿轮状外环、径向支架。
+- `chair()`：座椅、管道、椅背、躯干、肩部、手臂和头部等生物机械形体。
+- `scope()` / `mounts()`：前方长管瞄具和连接支架。
 
-- GLSL 行数：485
-- GLSL 字节数：12780
-- 主要函数名：`N`, `addFade`, `ao`, `ax`, `bend`, `box`, `box2`, `cap`, `capTor`, `chair`, `cyl`, `dais`, `fog`, `h21`, `h31`, `lights`, `mainImage`, `map`, `max2`, `max3`, `min2`, `mount`, `mounts`, `n21`, `n31`, `n331`, `opModPolar`, `opRep`, `rayDir`, `rot`, `scene`, `scope`, `shadow`, `smin`, `sss`, `sum2`, `tor`, `walls`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 5
-- noiseMentions: 2
-- raymarchMentions: 1
-- sdfMentions: 7
-- lightingMentions: 10
-- derivativeMentions: 0
+`map()` 把墙体、平台、座椅、瞄具和支架组合成完整 SDF。为了性能，很多部件先做 bounding distance early return，远离时不计算细节。`scene()` 最多 120 步 raymarch，命中后 `N()` 做四点法线，`lights()` 计算主光、反向光、天光、AO、shadow、subsurface scattering 近似和噪声调制，`fog()` 按空间位置混入冷蓝雾。`mainImage()` 在 30 秒周期内移动相机并加入蓝色调、暗角和颗粒。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+| Image | image | `image.glsl` | - | - |
 
 ## 重写简介
 
-Alien Space Jockey 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、volumetric rendering、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个单 pass 高复杂度 SDF 电影场景。它用大量基础距离体组合出 Alien 风格驾驶舱、座椅和机械管线，通过 bounding early return 控制成本，再用雾、AO、shadow、SSS 近似、颗粒和相机动画塑造暗色科幻氛围。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 复杂 SDF 场景适合拆成语义部件函数，而不是把所有距离逻辑堆在一个 `map()` 中。
+- 每个部件先用粗 bounding distance early return，可显著减少细节计算。
+- polar repetition、bend、smooth min 很适合生物机械和管线结构。
+- 电影感来自建模、雾、颗粒、暗角和相机运动的组合，不只是材质。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000137-mdB3Rh-Alien_Space_Jockey/thumbnail.jpg
-- no external media dependency detected
+- 源码经过 shader shrinker 处理，变量紧凑，学习时需要重新格式化和分块。
+- 许可为 CC BY-NC-SA 3.0，不适合作为商业项目直接派生。
+- 所有几何都在单 pass 中实时计算，扩展更多物体会很快触碰性能上限。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 做一张部件拆解图：walls、dais、chair、scope、mounts。
+- 标注哪些函数是可复用 SDF primitive，哪些是场景特定造型。
+- 与其他 cineshader/Alien 场景条目建立“电影级 SDF 场景”集合。
 
 ## 结构化初稿来源
 

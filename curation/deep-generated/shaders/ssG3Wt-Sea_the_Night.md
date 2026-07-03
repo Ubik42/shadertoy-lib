@@ -8,70 +8,54 @@ source_url: https://www.shadertoy.com/view/ssG3Wt
 local_folder: assets/love-top-1000/000142-ssG3Wt-Sea_the_Night
 thumbnail: assets/love-top-1000/000142-ssG3Wt-Sea_the_Night/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_night_sea_dof
 draft_source: curation/generated/shaders/ssG3Wt-Sea_the_Night.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Sea the Night 主要归入 water-ocean: 水体 / 海面；space-astronomy: 太空 / 星云 / 行星；abstract-pattern: 抽象图案 / 程序纹理。
+画面是低机位夜海：前景海浪呈蓝绿色高光，远处有明亮月光/灯点和强烈景深虚化。主体不是大尺度海面航行，而是近景波峰、暗背景和摄影感 bokeh 的组合。
 
-原始标签包括：waves, sea, moon, night, reproduction。
-
-原始描述线索：Shader inspired by some of the art by https://instagram.com/matialonsor
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：waves, sea, moon, night, reproduction。原始描述说明灵感来自 matialonsor 的艺术图像。
 
 ## 代码理解
 
-代码结构初判为 buffer + image，复杂度为 medium。
+这是 Common + Buffer A + Image 的两阶段渲染。Common 中 `wavedx()` 和 `getwaves()` 用多方向指数正弦波叠加水面高度，带有 `DRAG_MULT` 的坐标拖拽，让波形有尖峰和互相牵引的感觉。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+Buffer A 执行海面 raymarch。`map()` 把水面写成 `p.y - finalWaveHeight` 的高度场距离，`rayMarch()` 最多 200 步沿视线推进，命中后 `calcNormal()` 做四点法线。`render()` 负责背景光斑、少量噪声、月光和填充光；输出的 alpha 写入 ray distance，供后处理当深度使用。
 
-- GLSL 行数：638
-- GLSL 字节数：16492
-- 主要函数名：`ambientOcclusion`, `calcNormal`, `depthOfField`, `fbm`, `fbm_2`, `fbm_4`, `getBlurSize`, `getVisibility`, `getwaves`, `hash1`, `hash12`, `hash2`, `mainImage`, `map`, `noise`, `noised`, `noiseo`, `opSmoothIntersection`, `opSmoothSubtraction`, `opSmoothUnion`, `random`, `rayMarch`, `render`, `rot`, `sdBox`, `sdCappedCylinder`, `sdCapsule`, `sdEllipsoid`, `sdSphere`, `sdTriPrism`, `wavedx`
-
-- bufferReads: 0
-- textureSamples: 3
-- loops: 11
-- noiseMentions: 10
-- raymarchMentions: 2
-- sdfMentions: 13
-- lightingMentions: 7
-- derivativeMentions: 2
+Image pass 读取 Buffer A，`depthOfField()` 使用黄金角圆盘采样，根据 alpha 深度估算 circle of confusion，对远近处做景深虚化。最后进行简化 tone mapping 和 gamma。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
+| Image | image | `image.glsl` | 0:buffer Buffer A | 0:4dfGRr |
 | Common | common | `common.glsl` | - | - |
 | Buffer A | buffer | `buffer_a.glsl` | - | 0:4dXGR8 |
 
 ## 重写简介
 
-Sea the Night 是一个程序化水体或海面效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个夜色海面摄影感 shader。它先用多方向波函数 raymarch 出近景海浪，并把距离写入 alpha；再用单独 Image pass 做黄金角景深采样、tone mapping 和 gamma，得到月光下低机位海浪的虚化效果。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 水面高度可以先用多方向波函数生成，再用高度场 raymarch 求交。
+- 渲染 pass 把线性距离写进 alpha，后处理 pass 就能做景深。
+- 黄金角采样适合 bokeh/DOF，采样分布均匀且状态少。
+- 深色场景里背景光斑和少量噪声能显著增加夜景层次。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000142-ssG3Wt-Sea_the_Night/thumbnail.jpg
-- no external media dependency detected
+- 水面是视觉高度场，不处理真实反射环境和折射。
+- DOF 依赖固定采样上限，成本随 `MAX_BLUR_SIZE` 增大。
+- 静态缩略图能表现景深，但很难展示水波细节的时间演化。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 拆出 `getwaves()` 作为“程序海浪函数”独立案例。
+- 做一张 Buffer A 深度图和最终 DOF 对比图。
+- 与 Seascape、Foamy water 等水面条目区分：本条重点是夜景近景波峰和后处理景深。
 
 ## 结构化初稿来源
 

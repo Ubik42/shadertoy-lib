@@ -8,67 +8,52 @@ source_url: https://www.shadertoy.com/view/Xd3SDs
 local_folder: assets/love-top-1000/000137-Xd3SDs-Transparent_Lattice
 thumbnail: assets/love-top-1000/000137-Xd3SDs-Transparent_Lattice/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_transparent_lattice
 draft_source: curation/generated/shaders/Xd3SDs-Transparent_Lattice.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Transparent Lattice 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+画面是半透明晶格/玻璃迷宫，许多方管和小结构重复堆叠，边缘呈白色高光，局部带绿色/灰色体积感。视觉像透明塑料或玻璃框架内部穿行。
 
-原始标签包括：transparent, lattice。
-
-原始描述线索：Point lit, transparent lattice. Adding fake diffuse and specular lighting to the transparency formula. Kind of interesting, but not to be taken too seriously.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：transparent, lattice。原始描述说明这是 point lit transparent lattice，并强调很多 lighting 是 fake。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass 的透明体积累积。`map(p)` 构造重复 lattice：先把空间按 3 单位重复，使用 `min(max(...))` 得到三向方管状结构；再按 4/3 尺度重复第二组细小对象，最后把两组距离用 `max(abs(c.x), abs(c.y))` 与 `length(c)` 混合成透明晶格的距离场。
 
-主要技术归类为：fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter。
+渲染不是传统“命中一次表面后着色”，而是在 raymarch 中靠近表面阈值时累积颜色。循环最多 64 步，达到 31 层、亮度足够或距离过远时退出。每次 `abs(d)` 小于阈值附近，就计算近似法线、点光方向、漫反射、镜面、Fresnel 和距离衰减，并把这层透明表面的贡献加到 `col`。步进使用 `max(abs(d)*.75, thD*.25)`，不会严格收敛到表面，而是保持穿透式采样。
 
-- GLSL 行数：276
-- GLSL 字节数：10046
-- 主要函数名：`calcNormal`, `hash33`, `mainImage`, `map`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 1
-- noiseMentions: 3
-- raymarchMentions: 0
-- sdfMentions: 11
-- lightingMentions: 2
-- derivativeMentions: 0
+最后根据距离做雾化，再混入偏暖 vignette 和方向相关的颜色扰动，输出 `sqrt(clamp(col))`。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+| Image | image | `image.glsl` | - | - |
 
 ## 重写简介
 
-Transparent Lattice 是一个Transparent Lattice 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding、volumetric rendering、lighting / material shading、temporal feedback / accumulation。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个透明晶格体积累积 shader。它用重复 SDF 生成方管 lattice，但渲染时不只取最近命中，而是在沿 ray 靠近表面的多个层次上累积点光、Fresnel 和高光，形成玻璃迷宫般的半透明厚度。
 
 ## 可复用技巧
 
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 透明结构可以用“阈值附近多层累积”代替复杂排序。
+- 距离场重复和两套距离组合能快速构造复杂 lattice。
+- 点光距离衰减、Fresnel 和镜面项叠加，可以让假透明更有体积感。
+- 对 ray 起点加入少量 jitter 可缓解层状 banding。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000137-Xd3SDs-Transparent_Lattice/thumbnail.jpg
-- no external media dependency detected
+- 作者已说明物理性不强，透明度、光照和深度排序都是视觉近似。
+- 没有真实折射或多重反射，只有表面累积高光。
+- 阈值、步长和层数互相耦合，改参数容易出 banding 或过曝。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 把 `map()` 的两层重复结构画成示意图。
+- 做一版显示 layer count 的调试输出，解释透明厚度来自哪里。
+- 与透明 cube field、玻璃材质、体积 fog 类条目建立对比。
 
 ## 结构化初稿来源
 
