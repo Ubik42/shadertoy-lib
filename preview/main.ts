@@ -612,6 +612,13 @@ function manualLabelPathFromTag(tag: string): string {
     .join('/');
 }
 
+function manualNodeIdSegment(label: string): string {
+  return manualTagSegment(label)
+    .replace(/[.\s/\\]+/g, '_')
+    .replace(/_+/g, '_')
+    .replace(/^_+|_+$/g, '') || 'manual';
+}
+
 function manualTaxonomyPathFor(entry: CatalogEntry): string | undefined {
   const note = manualNoteFor(entry);
   if (!note?.visual_tag) return undefined;
@@ -671,10 +678,70 @@ function rebuildTaxonomyCounts(): void {
   taxonomyCountsByPath = counts;
 }
 
-function rebuildTaxonomyManualTagMap(): void {
-  taxonomyPathByManualTag = new Map(
-    taxonomyNodes.map((node): [string, string] => [manualTagForLabelPath(node.label_path), node.path]),
+function upsertManualTaxonomyPath(
+  nodesByPath: Map<string, TaxonomyNodeRecord>,
+  tagMap: Map<string, string>,
+  visualTag: string,
+): void {
+  const normalizedTag = normalizeManualTag(visualTag);
+  const segments = labelPathSegments(normalizedTag.replace(/^#shader\//, ''));
+  if (segments.length === 0) return;
+
+  let current = Array.from(nodesByPath.values()).find((node) => node.depth === 0 && node.label === segments[0]);
+  if (!current) return;
+
+  const labelSegments = [current.label];
+  for (const segment of segments.slice(1)) {
+    labelSegments.push(segment);
+    const existingChild = current.children
+      .map((path) => nodesByPath.get(path))
+      .find((node): node is TaxonomyNodeRecord => Boolean(node) && node.label === segment);
+    if (existingChild) {
+      current = existingChild;
+      continue;
+    }
+
+    const id = `manual-${manualNodeIdSegment(segment)}`;
+    let path = `${current.path}.${id}`;
+    let suffix = 2;
+    while (nodesByPath.has(path)) {
+      path = `${current.path}.${id}-${suffix}`;
+      suffix += 1;
+    }
+    const child: TaxonomyNodeRecord = {
+      id,
+      path,
+      label: segment,
+      label_path: labelSegments.join('/'),
+      depth: current.depth + 1,
+      parent_path: current.path,
+      children: [],
+      primary_visual_count: 0,
+      all_path_count: 0,
+    };
+    nodesByPath.set(path, child);
+    current.children.push(path);
+    current = child;
+  }
+
+  tagMap.set(normalizedTag, current.path);
+}
+
+function rebuildEffectiveTaxonomyTree(baseNodes: TaxonomyNodeRecord[], manualEntries: ObsidianShaderNoteEntry[]): void {
+  const nodesByPath = new Map(
+    baseNodes.map((node): [string, TaxonomyNodeRecord] => [node.path, { ...node, children: [...node.children] }]),
   );
+  const tagMap = new Map(
+    Array.from(nodesByPath.values()).map((node): [string, string] => [manualTagForLabelPath(node.label_path), node.path]),
+  );
+
+  for (const entry of manualEntries) {
+    if (entry.visual_tag) upsertManualTaxonomyPath(nodesByPath, tagMap, entry.visual_tag);
+  }
+
+  taxonomyNodes = Array.from(nodesByPath.values());
+  taxonomyNodeByPath = nodesByPath;
+  taxonomyPathByManualTag = tagMap;
 }
 
 function rebuildManualShaderNoteMaps(entries: ObsidianShaderNoteEntry[]): void {
@@ -1842,12 +1909,10 @@ async function main(): Promise<void> {
   subtitleById = new Map(subtitles.subtitles.map((record): [string, SubtitleRecord] => [record.id, record]));
   capabilityById = new Map(capabilities.capabilities.map((record): [string, PreviewCapabilityRecord] => [record.id, record]));
   relatedById = new Map(relatedIndex.entries.map((record): [string, RelatedIndexEntry] => [record.id, record]));
-  taxonomyNodes = taxonomyTree.nodes;
-  taxonomyNodeByPath = new Map(taxonomyNodes.map((node): [string, TaxonomyNodeRecord] => [node.path, node]));
   shaderTaxonomyById = new Map(shaderTaxonomy.records.map((record): [string, ShaderTaxonomyRecord] => [record.id, record]));
   sequenceById = new Map(shaderTaxonomy.records.map((record): [string, number] => [record.id, record.sequence]));
-  rebuildTaxonomyManualTagMap();
   rebuildManualShaderNoteMaps(obsidianShaderNotes.entries);
+  rebuildEffectiveTaxonomyTree(taxonomyTree.nodes, obsidianShaderNotes.entries);
   rebuildTaxonomyCounts();
   setupFilterOptions(capabilities);
   summary.textContent = `${index.total} 个 shader | ${subtitleById.size} 条中文副标题 | ${knowledgeById.size} 篇中文深读 | ${manualShaderNotesBySequence.size} 条手动条目 | ${countsText(capabilities.counts)}`;
