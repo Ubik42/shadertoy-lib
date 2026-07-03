@@ -31,23 +31,23 @@ npm run knowledge:query -- --id=XtyGWD --json
 
 ## Available Topics
 
-- `shader-fundamentals` (385): Shader 基础与坐标系统
+- `shader-fundamentals` (386): Shader 基础与坐标系统
 - `raymarching-sdf` (809): Raymarching / SDF
 - `procedural-noise` (541): Procedural Noise / fBM
-- `fractal-folding` (207): Fractal / Folding
-- `volumetric-clouds` (398): Volumetric / Clouds / Atmosphere
+- `fractal-folding` (205): Fractal / Folding
+- `volumetric-clouds` (397): Volumetric / Clouds / Atmosphere
 - `water-terrain-nature` (247): Water / Terrain / Nature
 - `lighting-materials` (786): Lighting / Materials
 - `path-tracing` (119): Path Tracing / Ray Tracing
-- `postprocessing` (407): Postprocess / Image Filter
-- `multi-pass-feedback` (351): Multi-pass / Feedback
+- `postprocessing` (406): Postprocess / Image Filter
+- `multi-pass-feedback` (349): Multi-pass / Feedback
 - `simulation-fluid` (180): Simulation / Fluid State
-- `patterns-geometry` (453): Patterns / Geometry / Tiling
+- `patterns-geometry` (454): Patterns / Geometry / Tiling
 - `space-energy` (300): Space / Fire / Energy
-- `audio-sound` (254): Audio / Sound
+- `audio-sound` (252): Audio / Sound
 - `interaction-game-ui` (312): Interaction / Game / UI
 - `texture-media` (813): Texture / Media Sampling
-- `optimization-code-golf` (115): Optimization / Code Golf
+- `optimization-code-golf` (117): Optimization / Code Golf
 - `visual-composition` (617): Visual Composition / Style
 
 Indexed shader count: 1000

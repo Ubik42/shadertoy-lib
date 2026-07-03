@@ -8,25 +8,23 @@ source_url: https://www.shadertoy.com/view/4dtGWM
 local_folder: assets/love-top-1000/000126-4dtGWM-Arlo
 thumbnail: assets/love-top-1000/000126-4dtGWM-Arlo/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_restricted
 draft_source: curation/generated/shaders/4dtGWM-Arlo.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Arlo 主要归入 cloud-sky-atmosphere: 云 / 天空 / 大气；terrain-nature: 地形 / 自然景观；geometry-sdf-demo: 程序几何 / SDF 示例；postprocess-image: 后处理 / 图像滤镜。
+本地缩略图是绿色卡通恐龙 Arlo 站在开阔荒原上，远景有岩石地形和蓝天云层。它的核心不是普通地形，而是用 SDF 重建一个具备头、长颈、身体、四肢、尾巴、眼睛、脚趾和材质层次的角色。
 
 原始标签包括：procedural, 3d, raymarching, distancefield, sdf。
 
-原始描述线索：Arlo, from Pixar's movie The Good Dinosaur, simplified and remade as a procedural distance field. I'm using ray differentials to do heightmap and texture filtering without edge artifacts.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索明确说明：这是 Pixar 电影 The Good Dinosaur 中 Arlo 的简化 procedural distance field fan-art，并使用 ray differentials 做 heightmap 和 texture filtering，避免边缘伪影。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+代码结构为 single image pass，复杂度为 high。一个 pass 内同时完成角色 SDF、地形高度、ray differentials、材质过滤、阴影/AO、天空云和最终调色。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；height-field: height-field / terrain tracing；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+主要技术归类应收敛为：SDF character modeling、procedural fan-art、Bezier limb/neck/tail SDF、ellipsoid body modeling、terrain height field、ray differentials texture filtering、soft shadow/AO、cartoon material shading、restricted IQ license。
 
 - GLSL 行数：882
 - GLSL 字节数：26548
@@ -47,30 +45,40 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | 2:texture /media/a/92d7758c402f0927011ca8d0a7e40251439fba3a1dac26f5b8b62026323501aa.jpg<br>1:texture /media/a/3871e838723dd6b166e490664eead8ec60aedd6b8d95bc8e2fe3f882f0fd90f0.jpg<br>0:texture /media/a/ad56fba948dfba9ae698198c109e71f118a54d209c0ea50d77ea546abad89c57.png | 0:4dfGRr |
 
+核心链路：
+
+- 文件头部声明严格许可限制，并说明这是手工 eyeballing 的 SDF fan-art，没有使用 Pixar 资产。
+- `mapArlo` 用 ellipsoid、segment、Bezier tube、smooth min/max 拼出身体、尾巴、脖子、头、嘴、眉毛、眼窝、鼻孔、四肢、脚掌和指甲；`headTransform` 单独控制头部姿态。
+- `mapArloSimple` 是简化几何，主要用于阴影等低成本查询。
+- `mapTerrain` 用纹理采样构造远景地形高度、石块扰动和草地 mask；`mapTotal` 将角色和地形组合。
+- `raycast` 先检查 Arlo 的 bounding sphere，再分别对 Arlo 和 terrain 做 raymarch，减少角色 SDF 的无效求值。
+- `shade` 根据 material id 区分 Arlo 皮肤、眼睛、地形和指甲；核心亮点是 ray differentials 计算 `dposdx/dposdy`，再用 `textureGrad`/`texcube` 做抗伪影过滤。
+- 光照由太阳、天空 dome、地面 bounce、背光、AO、软阴影、Fresnel/SSS 近似和雾共同组成。
+
 ## 重写简介
 
-Arlo 是一个自然景观场景，包含地形、天空或云层。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、height-field / terrain tracing、volumetric rendering。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景。它把角色建模、地形、纹理过滤和光照全部写在 GLSL 中，尤其适合作为“复杂 SDF 角色如何由 ellipsoid/Bezier/segment 组合出来”和“ray differentials 如何改善 raymarched texture filtering”的学习样本。由于源码许可严格受限，知识库中只作为机制学习和链接引用，不作为可复用代码素材。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用高度场求交和法线估计构造地形、水面或海面。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 角色建模可分为身体 ellipsoid、四肢 segment/ellipsoid、尾巴/脖子 Bezier tube、头部局部变换几个模块。
+- 用简化 SDF 版本服务阴影查询，可降低复杂角色的额外 raymarch 成本。
+- ray differentials 能把 raymarched 命中点的屏幕导数传入纹理采样，改善地形和皮肤纹理的边缘过滤。
+- 皮肤颜色可以用位置、法线和纹理噪声混合，形成腹部、鼻子、背部斑纹等区域差异。
+- 地形、角色、天空云可以在单 pass 内做出完整构图，但需要严格控制 bounding 和采样成本。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000126-4dtGWM-Arlo/thumbnail.jpg
+- 源码头部明确限制托管、展示、分发、改作、商用/非商用产品使用、NFT 和 AI 训练；只能作为学习笔记与链接引用。
+- 角色是固定姿态 fan-art，不是可动画骨骼模型。
+- 材质依赖三张纹理输入；本地渲染要确保资源完整。
+- 单 pass 高耦合，拆成教学材料时应按 geometry、terrain、filtering、lighting 分段讲。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 在 UI/检索结果中保留 restricted 标记，AI 调用时只总结机制，不生成可复制源码。
+- 单独整理 `mapArlo -> raycast -> shade` 的结构图。
+- 如果做角色 SDF 专题，可和 `Happy Jumping`、`Monster` 等 iq 角色样本对照。
 
 ## 结构化初稿来源
 

@@ -5,258 +5,29 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 282,
-    "p0": 44,
+    "queued_count": 277,
+    "p0": 39,
     "p1": 107,
     "p2": 131
   },
   "counts_by_category": {
-    "complex-technique": 137,
     "new-batch-tail": 134,
-    "new-batch-mid-ranked": 126,
-    "multi-pass-feedback": 106,
-    "new-batch-top-ranked": 22,
+    "complex-technique": 132,
+    "new-batch-mid-ranked": 124,
+    "multi-pass-feedback": 101,
     "audio-runtime": 19,
+    "new-batch-top-ranked": 19,
     "preview-gap": 11,
     "interaction": 9,
     "media-runtime": 7,
     "missing-media": 2
   },
   "counts_by_priority": {
-    "P0": 44,
+    "P0": 39,
     "P1": 107,
     "P2": 131
   },
   "queue": [
-    {
-      "id": "fdSGRy",
-      "name": "You Are Here",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
-      "author": "tdhooper",
-      "likes": 127,
-      "sequence": 836,
-      "priority": "P0",
-      "score": 72,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-mid-ranked"
-      ],
-      "reasons": [
-        "Middle of newly expanded corpus (sequence 836).",
-        "Path tracing / ray tracing draft needs first-pass source explanation.",
-        "Volumetric/cloud/scattering draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/fdSGRy",
-      "document_path": "curation/deep-generated/shaders/fdSGRy-You_Are_Here.md",
-      "local_folder": "assets/love-top-1000/000127-fdSGRy-You_Are_Here",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": []
-    },
-    {
-      "id": "4dtGWM",
-      "name": "Arlo",
-      "zh_subtitle": "自然景观场景，包含地形、天空或云层",
-      "author": "iq",
-      "likes": 126,
-      "sequence": 848,
-      "priority": "P0",
-      "score": 72,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-mid-ranked"
-      ],
-      "reasons": [
-        "Middle of newly expanded corpus (sequence 848).",
-        "Path tracing / ray tracing draft needs first-pass source explanation.",
-        "Volumetric/cloud/scattering draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dtGWM",
-      "document_path": "curation/deep-generated/shaders/4dtGWM-Arlo.md",
-      "local_folder": "assets/love-top-1000/000126-4dtGWM-Arlo",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 3
-      },
-      "missing_media_inputs": []
-    },
-    {
-      "id": "XlSBRW",
-      "name": "Crystal Drops",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "spolsh",
-      "likes": 146,
-      "sequence": 668,
-      "priority": "P0",
-      "score": 71,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-top-ranked"
-      ],
-      "reasons": [
-        "Top of newly expanded corpus (sequence 668).",
-        "Volumetric/cloud/scattering draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XlSBRW",
-      "document_path": "curation/deep-generated/shaders/XlSBRW-Crystal_Drops.md",
-      "local_folder": "assets/love-top-1000/000146-XlSBRW-Crystal_Drops",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "cubemap": 1
-      },
-      "missing_media_inputs": []
-    },
-    {
-      "id": "ld3Szs",
-      "name": "3D Cellular Tiling",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
-      "author": "Shane",
-      "likes": 146,
-      "sequence": 671,
-      "priority": "P0",
-      "score": 71,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-top-ranked"
-      ],
-      "reasons": [
-        "Top of newly expanded corpus (sequence 671).",
-        "Volumetric/cloud/scattering draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ld3Szs",
-      "document_path": "curation/deep-generated/shaders/ld3Szs-3D_Cellular_Tiling.md",
-      "local_folder": "assets/love-top-1000/000146-ld3Szs-3D_Cellular_Tiling",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": []
-    },
-    {
-      "id": "MtcGDf",
-      "name": "No Man's Starfield",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "marian42",
-      "likes": 144,
-      "sequence": 685,
-      "priority": "P0",
-      "score": 71,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-top-ranked"
-      ],
-      "reasons": [
-        "Top of newly expanded corpus (sequence 685).",
-        "Volumetric/cloud/scattering draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MtcGDf",
-      "document_path": "curation/deep-generated/shaders/MtcGDf-No_Man_s_Starfield.md",
-      "local_folder": "assets/love-top-1000/000144-MtcGDf-No_Man_s_Starfield",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": []
-    },
     {
       "id": "3dGSWR",
       "name": "Sphere FBM Terrain",

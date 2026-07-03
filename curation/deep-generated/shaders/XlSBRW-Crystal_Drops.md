@@ -8,25 +8,23 @@ source_url: https://www.shadertoy.com/view/XlSBRW
 local_folder: assets/love-top-1000/000146-XlSBRW-Crystal_Drops
 thumbnail: assets/love-top-1000/000146-XlSBRW-Crystal_Drops/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_texture_input
 draft_source: curation/generated/shaders/XlSBRW-Crystal_Drops.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Crystal Drops 主要归入 space-astronomy: 太空 / 星云 / 行星；fire-energy: 火焰 / 能量 / 发光体；postprocess-image: 后处理 / 图像滤镜。
+本地缩略图是电影画幅中的透明晶体液滴：前景大水滴折射出环境，远处多个小液滴被景深虚化，画面带蓝冷色调、色差、暗角和黑边。它应归入 refractive droplets、metaball raymarching、DOF/bokeh postprocess、chromatic aberration，而不是太空或火焰。
 
 原始标签包括：3d, raymarching, metaballs, dof, bokeh, chromatic, aberration, pulfrich, sharpen, multipass, tonemaper, klos。
 
-原始描述线索：Inspired by UE4 Protostar demo and Liquid Carbon by Virgill. Mouse enabled. Tested on GTX970 at 1920x1200 on Chrome, Firefox and Opera. Feel free to feedback how to improve performance and code :)
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索提到 UE4 Protostar demo、Virgill 的 Liquid Carbon、鼠标相机和 Pulfrich effect，说明它是光学/后处理导向的多 pass 演示。
 
 ## 代码理解
 
-代码结构初判为 buffer + image，复杂度为 medium。
+代码结构为 Buffer A + Buffer B + Image，复杂度为 medium。A 负责 raymarch 透明液滴并输出颜色+深度，B 根据深度做锐化和 bokeh DOF，Image 做桶形畸变、色差、胶片颗粒、gamma 和暗角。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+主要技术归类应收敛为：metaball droplets、refractive raymarching、cubemap environment refraction、depth output for DOF、bokeh blur、sharpen filter、barrel distortion、chromatic aberration、film grain、cinematic letterbox。
 
 - GLSL 行数：412
 - GLSL 字节数：11718
@@ -49,28 +47,38 @@ Pass 结构如下：
 | Buffer A | buffer | `buffer_a.glsl` | 0:cubemap /media/a/488bd40303a2e2b9a71987e48c66ef41f5e937174bf316d3ed0e86410784b919.jpg | 0:4dXGR8 |
 | Buffer B | buffer | `buffer_b.glsl` | 0:buffer /media/previz/buffer00.png | 0:XsXGR8 |
 
+核心链路：
+
+- `buffer_a.glsl` 的 `map` 从一个主球开始，再用 12 个随机偏移的小球通过 `smin` 组合成液滴/metaball 形体，并叠加细小 sine 扰动。
+- 命中后用 `calcNormal` 得到法线，计算反射 `rl` 和折射 `rr`，再沿内部步进估计吸收 mask `a`，最后用 cubemap 环境在反射/折射方向之间混合。
+- Buffer A 的 alpha/第四通道写入近似 camera-depth，给后续 DOF 使用。
+- `buffer_b.glsl` 先做邻域 sharpen，再用 `depthToMask` 生成景深 mask，`bokeh` 以 golden angle spiral 采样并取 max 形成高亮散景。
+- `image.glsl` 对 Buffer B 做 barrel distortion 和 chromatic aberration，RGB 分别偏移采样，再叠加 film grain、gamma、vignette 和可选 FPS 数字。
+- 画幅裁切通过 `cas` 判断实现，避免 DOF/色差采样污染黑边。
+
 ## 重写简介
 
-Crystal Drops 是一个太空、星云或天体视觉效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、temporal feedback / accumulation、postprocess / screen filter。它还会采样 cubemap 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Crystal Drops 是一个多 pass 透明液滴光学 shader。它用 metaball SDF raymarch 出晶体水滴，通过 cubemap 做环境折射/反射，再把深度交给后处理 pass 生成锐化、景深、bokeh、色差、畸变和胶片颗粒。知识库中适合作为“液态玻璃/透明液滴”“DOF bokeh 后处理”“cinematic optical shader”的参考。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 主形体和多个小球用 smooth min 组合，可以快速生成液滴聚合/晶体泡泡质感。
+- 透明材质不一定要完整路径追踪；用环境 cubemap + 反射/折射混合 + 内部吸收 mask 就能得到强烈光学感。
+- 第一 pass 输出 depth，第二 pass 用 depth mask 做 DOF，是 Shadertoy 多 pass 后处理的清晰模板。
+- Golden angle spiral bokeh 适合有限采样下做柔和散景。
+- 色差、桶形畸变、胶片颗粒和 letterbox 对“电影镜头”观感贡献很大，应作为整体设计的一部分。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000146-XlSBRW-Crystal_Drops/thumbnail.jpg
+- 环境折射依赖 cubemap 输入，换环境会显著改变液滴视觉。
+- DOF pass 有 80 次 bokeh 采样，分辨率高时成本不低。
+- 光学是近似方案，没有真实多次折射、焦散或厚玻璃能量守恒。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 用本地 viewer 验证鼠标控制相机和 Pulfrich/景深观感。
+- 可把 A/B/Image 三段整理成“液滴渲染 -> DOF -> 电影化后处理”的流程图。
+- 若用户要求“液态玻璃”，这条可以作为透明液滴/折射材质的重要参考。
 
 ## 结构化初稿来源
 

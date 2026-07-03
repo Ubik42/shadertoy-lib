@@ -23,7 +23,7 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | Category | Count |
 |---|---:|
 | complex-technique | 314 |
-| multi-pass-feedback | 249 |
+| multi-pass-feedback | 248 |
 | top-200-audit | 200 |
 | second-pass-reviewed | 162 |
 | preview-capability-gap | 138 |
@@ -31,7 +31,7 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | interaction-audit | 76 |
 | missing-media | 73 |
 | preview-or-render-issue | 52 |
-| rights-risk-review | 19 |
+| rights-risk-review | 20 |
 
 ## Top Queue
 

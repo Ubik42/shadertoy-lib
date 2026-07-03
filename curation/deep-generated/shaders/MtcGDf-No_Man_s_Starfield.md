@@ -8,25 +8,23 @@ source_url: https://www.shadertoy.com/view/MtcGDf
 local_folder: assets/love-top-1000/000144-MtcGDf-No_Man_s_Starfield
 thumbnail: assets/love-top-1000/000144-MtcGDf-No_Man_s_Starfield/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_mit_component
 draft_source: curation/generated/shaders/MtcGDf-No_Man_s_Starfield.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：No Man's Starfield 主要归入 cloud-sky-atmosphere: 云 / 天空 / 大气；space-astronomy: 太空 / 星云 / 行星；abstract-pattern: 抽象图案 / 程序纹理；fire-energy: 火焰 / 能量 / 发光体。
+本地缩略图是 No Man's Sky 风格的星图飞行：深蓝背景、稀疏星云噪声和大量按网格/星团分布的亮星点，其中部分星点带十字/蝶形辉光，也有概率黑洞扰动。它应归入 procedural starfield、chunk traversal、galactic map、nebula background，而不是云、火焰或抽象纹理。
 
 原始标签包括：noise, perlin, star, space, galaxy, stars, nebula, starfield。
 
-原始描述线索：Flight through a starfield inspired by the galactic map in No Man's Sky
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索：Flight through a starfield inspired by the galactic map in No Man's Sky。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
+代码结构为 buffer + image，复杂度为 medium。Buffer A 生成可平铺噪声纹理，Image 做 3D chunk traversal、星星/黑洞判定、星云背景和 alpha compositing。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+主要技术归类应收敛为：procedural starfield、3D voxel/chunk traversal、tiling simplex noise、star cluster density texture、nebula layers、black hole ray distortion、glow sprite analytic rendering、MIT noise component。
 
 - GLSL 行数：380
 - GLSL 字节数：14864
@@ -48,26 +46,38 @@ Pass 结构如下：
 | Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
 | Buffer A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
 
+核心链路：
+
+- `buffer_a.glsl` 使用 Ashima/stegu simplex noise（MIT 组件）生成可平铺 2D noise atlas；绿色通道写入分辨率作为初始化标记。
+- `hasStar` 通过两次 noise texture 采样决定某个 3D chunk 是否有星星，`hasBlackHole` 用 hash 概率决定是否有黑洞。
+- `mainImage` 从全局飞行位置出发，计算 rayDirection 后在 3D unit chunk grid 中前进：`move` 找到下一个 voxel 边界，`moveInsideBox` 更新 chunk 坐标。
+- 命中含星 chunk 后，`getStarPosition` 在 cell 内放置星点，`getStarToRayVector` 计算 ray 到星心最近距离，决定画核心还是 glow。
+- 星星颜色由 `getStarColor` 和噪声控制，远处逐渐趋白；`getStarGlowColor` 用角度产生十字/蝶形辉光。
+- 黑洞 chunk 会吸黑核心或弯曲 rayDirection；如果前景 alpha 未满，最后用 `getNebulaColor` 叠加多层彩色星云背景。
+
 ## 重写简介
 
-No Man's Starfield 是一个太空、星云或天体视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 procedural noise / fbm、lighting / material shading、texture / media sampling。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺噪声纹理，再沿视线遍历 3D chunk grid，用噪声和 hash 决定每个 chunk 是否含星星或黑洞，并以解析方式绘制星核、辉光、黑洞扭曲和星云背景。知识库中适合作为“体素格遍历式星场”“No Man's Sky 风格银河地图”“procedural nebula/star distribution”的参考。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 大规模星场不必真实生成数组；用 chunk 坐标 + hash/noise 即可按需决定是否存在星点。
+- Ray 在 unit grid 中逐格前进，比固定步长采样更适合稀疏星场。
+- 星点可以解析绘制：ray 到星心距离决定核心/辉光，避免真实 sphere raymarch。
+- 可平铺噪声 atlas 既能控制星团密度，也能生成星云层。
+- 黑洞可以作为少量特殊 chunk，直接修改 rayDirection 来制造引力透镜感。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000144-MtcGDf-No_Man_s_Starfield/thumbnail.jpg
-- no external media dependency detected
+- 星体是解析 billboard/glow 表达，不是真正的 3D 天体材质。
+- chunk traversal 上限 200 次，DRAW_DISTANCE 和阈值直接影响性能与星密度。
+- Buffer A 的 simplex noise 是 MIT 组件；整体 shader 复用时仍应保留来源说明并核对作者许可。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 录制飞行过程，确认星团密度、黑洞扭曲和星云背景在运动中稳定。
+- 画出 ray chunk traversal 的流程，作为稀疏程序星场教程。
+- 如果后续做星图生成，应把 `hasStar` 阈值、cluster scale 和 draw distance 暴露为可调参数。
 
 ## 结构化初稿来源
 
