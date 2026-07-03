@@ -7,8 +7,8 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Initial-analysis drafts: 257
-- P0: 19
+- Initial-analysis drafts: 252
+- P0: 14
 - P1: 107
 - P2: 131
 
@@ -16,7 +16,7 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 | Priority | Count |
 |---|---:|
-| P0 | 19 |
+| P0 | 14 |
 | P1 | 107 |
 | P2 | 131 |
 
@@ -25,9 +25,9 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | Category | Count |
 |---|---:|
 | new-batch-tail | 134 |
-| complex-technique | 114 |
-| new-batch-mid-ranked | 110 |
-| multi-pass-feedback | 84 |
+| complex-technique | 109 |
+| new-batch-mid-ranked | 105 |
+| multi-pass-feedback | 79 |
 | audio-runtime | 14 |
 | new-batch-top-ranked | 13 |
 | preview-gap | 10 |
@@ -39,11 +39,6 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 | Priority | Score | Sequence | Shader | ID | Categories | Reasons |
 |---|---:|---:|---|---|---|---|
-| P0 | 60 | 793 | [Sphere of cubes<br>Sphere of cubes 相关的程序视觉效果](../curation/deep-generated/shaders/7ds3zB-Sphere_of_cubes.md) | 7ds3zB | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 793).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P0 | 60 | 794 | [Direct Light using MIS<br>Direct Light using MIS 相关的程序视觉效果](../curation/deep-generated/shaders/4sSXWt-Direct_Light_using_MIS.md) | 4sSXWt | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 794).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P0 | 60 | 824 | [Stop Motion Fox<br>程序化自然地形或植被场景](../curation/deep-generated/shaders/3dXGWB-Stop_Motion_Fox.md) | 3dXGWB | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 824).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P0 | 60 | 835 | [Robotic Arm Hunting Lights<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/tlSSDV-Robotic_Arm_Hunting_Lights.md) | tlSSDV | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 835).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P0 | 60 | 846 | [Mandelbulb - derivative<br>分形结构或迭代形体效果](../curation/deep-generated/shaders/ltfSWn-Mandelbulb_-_derivative.md) | ltfSWn | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 846).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
 | P0 | 59 | 665 | [On the salt lake<br>程序化水体或海面效果](../curation/deep-generated/shaders/fsXcR8-On_the_salt_lake.md) | fsXcR8 | multi-pass-feedback, new-batch-top-ranked | Top of newly expanded corpus (sequence 665).<br>Multi-pass or feedback shader needs pass role breakdown. |
 | P0 | 59 | 669 | [Menger Sponge Variation<br>分形结构或迭代形体效果](../curation/deep-generated/shaders/ldyGWm-Menger_Sponge_Variation.md) | ldyGWm | multi-pass-feedback, new-batch-top-ranked | Top of newly expanded corpus (sequence 669).<br>Multi-pass or feedback shader needs pass role breakdown. |
 | P0 | 59 | 678 | [Piano<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/ldl3zN-Piano.md) | ldl3zN | multi-pass-feedback, new-batch-top-ranked | Top of newly expanded corpus (sequence 678).<br>Multi-pass or feedback shader needs pass role breakdown. |
@@ -159,5 +154,10 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 39 | 923 | [Towers of Life<br>文字、UI 或交互游戏类 shader](../curation/deep-generated/shaders/MsXfRH-Towers_of_Life.md) | MsXfRH | interaction, multi-pass-feedback, new-batch-tail, preview-gap | Tail of newly expanded corpus (sequence 923).<br>Multi-pass or feedback shader needs pass role breakdown.<br>Uses keyboard interaction; first analysis should note controls.<br>Preview capability is visual-only. |
 | P1 | 38 | 710 | [Gaussian Blur<br>图像后处理或屏幕滤镜效果](../curation/deep-generated/shaders/XdfGDH-Gaussian_Blur.md) | XdfGDH | media-runtime, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 710).<br>Uses dynamic media or volume input. |
 | P1 | 38 | 800 | [watercolor<br>程序化水体或海面效果](../curation/deep-generated/shaders/ltyGRV-watercolor.md) | ltyGRV | media-runtime, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 800).<br>Uses dynamic media or volume input. |
-| ... | ... | ... | ... | ... | ... | 137 more in JSON report |
+| P1 | 38 | 820 | [VCR distortion<br>VCR distortion 相关的程序视觉效果](../curation/deep-generated/shaders/ldjGzV-VCR_distortion.md) | ldjGzV | media-runtime, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 820).<br>Uses dynamic media or volume input. |
+| P1 | 38 | 840 | [Matrix Rain Shader<br>Matrix Rain Shader 相关的程序视觉效果](../curation/deep-generated/shaders/lsXSDn-Matrix_Rain_Shader.md) | lsXSDn | media-runtime, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 840).<br>Uses dynamic media or volume input. |
+| P1 | 38 | 957 | [80's raymarching<br>图像后处理或屏幕滤镜效果](../curation/deep-generated/shaders/lsVSRt-80_s_raymarching.md) | lsVSRt | audio-runtime, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 957).<br>Multi-pass or feedback shader needs pass role breakdown.<br>Uses audio input; first analysis should verify whether code actually samples it. |
+| P1 | 38 | 996 | [Inercia Royaliptic<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/md2GDD-Inercia_Royaliptic.md) | md2GDD | audio-runtime, missing-media, new-batch-tail, preview-gap | Tail of newly expanded corpus (sequence 996).<br>Uses audio input; first analysis should verify whether code actually samples it.<br>1 missing media input(s).<br>Preview capability is missing-media. |
+| P1 | 37 | 877 | [Wax (fake subsurface)<br>程序化水体或海面效果](../curation/deep-generated/shaders/lslXRj-Wax_fake_subsurface_.md) | lslXRj | complex-technique, interaction, new-batch-tail, preview-gap | Tail of newly expanded corpus (sequence 877).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Uses keyboard interaction; first analysis should note controls.<br>Preview capability is visual-only. |
+| ... | ... | ... | ... | ... | ... | 132 more in JSON report |
 

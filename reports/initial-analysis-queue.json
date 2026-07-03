@@ -5,16 +5,16 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 257,
-    "p0": 19,
+    "queued_count": 252,
+    "p0": 14,
     "p1": 107,
     "p2": 131
   },
   "counts_by_category": {
     "new-batch-tail": 134,
-    "complex-technique": 114,
-    "new-batch-mid-ranked": 110,
-    "multi-pass-feedback": 84,
+    "complex-technique": 109,
+    "new-batch-mid-ranked": 105,
+    "multi-pass-feedback": 79,
     "audio-runtime": 14,
     "new-batch-top-ranked": 13,
     "preview-gap": 10,
@@ -23,217 +23,11 @@
     "missing-media": 1
   },
   "counts_by_priority": {
-    "P0": 19,
+    "P0": 14,
     "P1": 107,
     "P2": 131
   },
   "queue": [
-    {
-      "id": "7ds3zB",
-      "name": "Sphere of cubes",
-      "zh_subtitle": "Sphere of cubes 相关的程序视觉效果",
-      "author": "henryseg",
-      "likes": 132,
-      "sequence": 793,
-      "priority": "P0",
-      "score": 60,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-mid-ranked"
-      ],
-      "reasons": [
-        "Middle of newly expanded corpus (sequence 793).",
-        "Path tracing / ray tracing draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/7ds3zB",
-      "document_path": "curation/deep-generated/shaders/7ds3zB-Sphere_of_cubes.md",
-      "local_folder": "assets/love-top-1000/000132-7ds3zB-Sphere_of_cubes",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "lighting-materials",
-        "path-tracing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": []
-    },
-    {
-      "id": "4sSXWt",
-      "name": "Direct Light using MIS",
-      "zh_subtitle": "Direct Light using MIS 相关的程序视觉效果",
-      "author": "koiava",
-      "likes": 132,
-      "sequence": 794,
-      "priority": "P0",
-      "score": 60,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-mid-ranked"
-      ],
-      "reasons": [
-        "Middle of newly expanded corpus (sequence 794).",
-        "Path tracing / ray tracing draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4sSXWt",
-      "document_path": "curation/deep-generated/shaders/4sSXWt-Direct_Light_using_MIS.md",
-      "local_folder": "assets/love-top-1000/000132-4sSXWt-Direct_Light_using_MIS",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": []
-    },
-    {
-      "id": "3dXGWB",
-      "name": "Stop Motion Fox",
-      "zh_subtitle": "程序化自然地形或植被场景",
-      "author": "iq",
-      "likes": 129,
-      "sequence": 824,
-      "priority": "P0",
-      "score": 60,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-mid-ranked"
-      ],
-      "reasons": [
-        "Middle of newly expanded corpus (sequence 824).",
-        "Path tracing / ray tracing draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3dXGWB",
-      "document_path": "curation/deep-generated/shaders/3dXGWB-Stop_Motion_Fox.md",
-      "local_folder": "assets/love-top-1000/000129-3dXGWB-Stop_Motion_Fox",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 3
-      },
-      "missing_media_inputs": []
-    },
-    {
-      "id": "tlSSDV",
-      "name": "Robotic Arm Hunting Lights",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
-      "author": "reinder",
-      "likes": 127,
-      "sequence": 835,
-      "priority": "P0",
-      "score": 60,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-mid-ranked"
-      ],
-      "reasons": [
-        "Middle of newly expanded corpus (sequence 835).",
-        "Path tracing / ray tracing draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tlSSDV",
-      "document_path": "curation/deep-generated/shaders/tlSSDV-Robotic_Arm_Hunting_Lights.md",
-      "local_folder": "assets/love-top-1000/000127-tlSSDV-Robotic_Arm_Hunting_Lights",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "path-tracing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": []
-    },
-    {
-      "id": "ltfSWn",
-      "name": "Mandelbulb - derivative",
-      "zh_subtitle": "分形结构或迭代形体效果",
-      "author": "iq",
-      "likes": 126,
-      "sequence": 846,
-      "priority": "P0",
-      "score": 60,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-mid-ranked"
-      ],
-      "reasons": [
-        "Middle of newly expanded corpus (sequence 846).",
-        "Path tracing / ray tracing draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ltfSWn",
-      "document_path": "curation/deep-generated/shaders/ltfSWn-Mandelbulb_-_derivative.md",
-      "local_folder": "assets/love-top-1000/000126-ltfSWn-Mandelbulb_-_derivative",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": []
-    },
     {
       "id": "fsXcR8",
       "name": "On the salt lake",

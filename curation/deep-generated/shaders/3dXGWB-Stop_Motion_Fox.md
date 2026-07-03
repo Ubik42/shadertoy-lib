@@ -8,29 +8,27 @@ source_url: https://www.shadertoy.com/view/3dXGWB
 local_folder: assets/love-top-1000/000129-3dXGWB-Stop_Motion_Fox
 thumbnail: assets/love-top-1000/000129-3dXGWB-Stop_Motion_Fox/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_multipass_mesh_animation
 draft_source: curation/generated/shaders/3dXGWB-Stop_Motion_Fox.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Stop Motion Fox 主要归入 terrain-nature: 地形 / 自然景观。
+Stop Motion Fox 是一个低多边形狐狸站在雪地山谷里的风格化 3D 场景。画面有明显 stop-motion 氛围：模型是硬边三角面，身体、尾巴和头部有轻微逐帧摆动；远处是蓝紫色雪山，前景雪地有颗粒感、阴影和浅景深。
 
 原始标签包括：3d。
 
-原始描述线索：For once, I decided to use other people's talent to mix something together quickly: * Terrain raytracer by Fizzer: [url]https://www.shadertoy.com/view/XlcBRX[/url] * Fox model by pixelmannen: [url]https://opengameart.org/content/fox-and-shiba[/url]
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索：作者明确说明这是组合他人资源和技术的快速作品：地形 raytracer 来自 Fizzer，狐狸模型来自 pixelmannen 的 OpenGameArt 资源。
 
 ## 代码理解
 
-代码结构初判为 buffer + image，复杂度为 high。
+代码结构为 Common + Buffer A + Buffer B + Image，复杂度 high。Common 内嵌狐狸网格的顶点和三角面索引；Buffer A 把动画后的顶点烘到一张 64x64 texture；Buffer B 做主要 ray tracing，追踪狐狸三角网格和三角地形；Image 从 Buffer B 取颜色/深度做景深、调色、暗角和胶片噪声。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+主要技术归类为：encoded mesh in shader、procedural vertex animation、buffer-baked geometry texture、brute-force triangle intersection、triangulated heightfield traversal、stylized low-poly shading、depth of field postprocess、rights-sensitive asset reuse。
 
 - GLSL 行数：679
 - GLSL 字节数：25147
-- 主要函数名：`animate`, `boxIntersect`, `getVertex`, `hash1`, `height`, `intersectMesh`, `intersectShadowMesh`, `intersectTerrain`, `mainImage`, `setCamera`, `triIntersect`
+- 主要函数名：`animate`, `getVertex`, `triIntersect`, `intersectMesh`, `intersectShadowMesh`, `height`, `intersectTerrain`, `setCamera`, `mainImage`
 
 - bufferReads: 1
 - textureSamples: 4
@@ -50,28 +48,42 @@ Pass 结构如下：
 | Buffer B | buffer | `buffer_b.glsl` | 0:texture /media/a/0c7bf5fe9462d5bffbd11126e82908e39be3ce56220d900f633d58fb432e56f5.png<br>1:buffer /media/previz/buffer00.png | 0:XsXGR8 |
 | Common | common | `common.glsl` | - | - |
 
+核心链路：
+
+- Common 定义 `numVertices=290` 和 `numFaces=576`，用 packed uint 数组存狐狸模型顶点与 face index。
+- Buffer A 的 `animate` 先把时间量化为 8 fps：`floor(time*8.0)/8.0`，这是 stop-motion 感的来源。
+- `animate` 分别对胸腔呼吸、尾巴摆动和头部点头/转动做局部形变，然后把每个三角形三个顶点写入 64x64 buffer。
+- Buffer B 的 `getVertex(faceID, vertexID)` 从 Buffer A 取动画后的顶点，`intersectMesh` 先用包围盒裁剪，再 brute force 遍历 576 个三角形。
+- `triIntersect` 使用 iq intersectors 中的三角形射线求交，返回距离和 barycentric 坐标。
+- 地形来自 Fizzer 的 triangulated heightfield tracer：`intersectTerrain` 不是高度场 raymarch，而是按三角网格逐格穿越，每步只采样新的高度顶点。
+- Buffer B 同时比较狐狸网格和雪地地形命中，给狐狸按三角面 id 分 brown/white/dark 材质，给地形按法线和 hash 做雪地斑驳。
+- 光照包含蓝色天空环境、暖色太阳、背面 bounce、fresnel 和雾；狐狸投影通过 `intersectShadowMesh` 做硬阴影。
+- Buffer B 输出 `vec4(color, depth)`，Image pass 用 alpha/depth 算 circle of confusion，做 9x9 近似 DOF gather，再进行调色、暗角和 24fps 噪声。
+
 ## 重写简介
 
-Stop Motion Fox 是一个程序化自然地形或植被场景。代码结构属于 buffer + image，主要技术线索包括 procedural noise / fbm、lighting / material shading、path tracing / ray tracing、temporal feedback / accumulation。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Stop Motion Fox 是一个“shader 内嵌低模网格 + buffer 顶点动画 + 三角地形 ray tracing + 后期景深”的完整风格化场景。它的重点不是 SDF，而是如何把小型 mesh 和地形追踪塞进 Shadertoy 多 pass 管线，并通过 8fps 动画量化、低多边形材质、雪地色调和 DOF 做出 stop-motion 质感。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 小型模型可以编码进 Common，用 buffer pass 把动画后的顶点烘成 texture，再供主渲染 pass 查询。
+- 对低面数 mesh，暴力三角形求交配合包围盒裁剪在 shader 中可行。
+- 将时间量化到 8fps 是制造 stop-motion 手感的直接方法。
+- 主渲染 pass 输出深度到 alpha，后处理 pass 可独立做景深和风格调色。
+- 地形单三角穿越算法适合雪地/山谷这类单值高度场，比固定步进更稳定。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 源码包含 CC BY-NC-SA 声明，并使用外部狐狸模型和外部地形算法；知识库中应作为本地学习和来源明确的技术分析，不当作无约束训练/复用素材。
+- 狐狸网格只有 576 个三角面，靠风格化低模成立，不适合直接扩展到高精模型。
+- `intersectMesh` 是 brute force，面数增加后成本会快速上升。
+- 景深 gather 用固定屏幕步长，分辨率变化时视觉强度可能需要重新调。
 - thumbnail: assets/love-top-1000/000129-3dXGWB-Stop_Motion_Fox/thumbnail.jpg
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 可作为“shader 内 mesh 编码”“多 pass 几何缓存”“低 FPS 风格动画”的重点样本。
+- 和 Triangulated Heightfield Trick、mesh/voxel 类样本建立关联，便于 AI 检索到非 SDF 的几何渲染路线。
 
 ## 结构化初稿来源
 

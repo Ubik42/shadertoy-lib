@@ -8,29 +8,27 @@ source_url: https://www.shadertoy.com/view/ltfSWn
 local_folder: assets/love-top-1000/000126-ltfSWn-Mandelbulb_-_derivative
 thumbnail: assets/love-top-1000/000126-ltfSWn-Mandelbulb_-_derivative/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_restricted
 draft_source: curation/generated/shaders/ltfSWn-Mandelbulb_-_derivative.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Mandelbulb - derivative 主要归入 fractal-form: 分形形体；geometry-sdf-demo: 程序几何 / SDF 示例。
+Mandelbulb - derivative 是一个写实材质感很强的 Mandelbulb 分形雕塑。缩略图里主体像棕橙色树枝/珊瑚/岩层混合形成的复杂块体，表面覆盖大量重复小“球簇”和孔洞，几何层级极密。背景简单灰蓝，光照强调分形表面上的凹凸、遮挡和高光。
 
 原始标签包括：3d, raymarching, fractal, distancefield。
 
-原始描述线索：A Mandelbulb implementation. Two tricks worth noting: [1] it doesn't use pow() functions to compute complex number powers, but it uses algebra instead. [2] the distance estimator (DE) is analytic, not based on numerically computed gradient.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索：作者强调两个技巧：一是 Mandelbulb 幂运算不用普通复数 `pow()` 路线，而是用代数/三角展开；二是 distance estimator 是 analytic，不依赖数值梯度。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+代码结构为单 Image pass，无外部输入，复杂度 medium。源码头部有非常严格的使用限制，包括不能托管、分发、改作、商用/非商用项目使用、NFT 和 AI 训练；本文档只作为本地学习笔记和链接引用。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter。
+主要技术归类为：restricted educational reference、Mandelbulb fractal、analytic distance estimator、sphere-traced fractal、orbit trap coloring、SDF normal estimation、soft shadow、multi-term lighting。
 
 - GLSL 行数：279
 - GLSL 字节数：7697
-- 主要函数名：`calcNormal`, `isphere`, `mainImage`, `map`, `raycast`, `refVector`, `render`, `softshadow`
+- 主要函数名：`isphere`, `map`, `calcNormal`, `softshadow`, `raycast`, `refVector`, `render`, `mainImage`
 
 - bufferReads: 0
 - textureSamples: 0
@@ -47,28 +45,44 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | - | 0:4dfGRr |
 
+核心链路：
+
+- `isphere(vec4(0,0,0,1.25), ro, rd)` 先和包围球求交，只在分形可能存在的区间内 march。
+- `map(p, resColor)` 是 Mandelbulb distance estimator。它维护当前迭代点 `w`、半径平方 `m`、导数尺度 `dz` 和 orbit trap `trap`。
+- 当前启用的是三角版本：`r=length(w)`，`b=8*acos(w.y/r)`，`a=8*atan(w.x,w.z)`，再计算 `w = p + pow(r,8)*...`。文件中保留了一个关闭的 polynomial version 注释。
+- `dz = 8.0*pow(m,3.5)*dz + 1.0` 跟踪幂映射导数，最终返回 `0.25*log(m)*sqrt(m)/dz`，这是基于 Hubbard-Douady potential 的距离估计。
+- `trap = min(trap, vec4(abs(w),m))` 记录迭代过程中靠近坐标轴和半径的程度，后续用于颜色混合。
+- `raycast` 在包围球内部最多 128 步，阈值 `th = 0.25*px*t` 会随像素尺寸和距离变大，减少远处过采样。
+- `calcNormal` 用四面体偏移法对 `map` 做有限差分估计法线。
+- `softshadow` 沿主光方向再次 march 分形距离场，使用 `res = min(res, k*h/t)` 近似软阴影。
+- `render` 命中后用 orbit trap 混合蓝、棕、橙色基色，再组合主光、bounce、sky、occ、fresnel-like edge 和 specular。
+- `mainImage` 让相机围绕原点缓慢旋转，并按 `AA` 做 1x 或 2x 抗锯齿。
+
 ## 重写简介
 
-Mandelbulb - derivative 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样本。它通过解析导数追踪幂迭代的距离估计，用包围球裁剪 raymarch 区间，再用 orbit trap、软阴影和多项光照把分形渲染成雕塑般的复杂有机形体。它非常适合学习 Mandelbulb DE 的结构，但受源码使用限制，只应作为教育分析条目保留。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 分形 raymarch 前先用包围球裁剪，能显著减少空背景步数。
+- distance estimator 中同步维护导数尺度 `dz`，比单纯数值梯度更适合稳定 marching。
+- orbit trap 不只用于调色，还能把迭代历史转成可解释的材质分区。
+- marching 命中阈值可随像素 footprint 和距离调整，兼顾远景速度和近景细节。
+- 四面体法线采样比简单 xyz 中心差分更均衡，适合复杂距离场。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 源码头部明确限制托管、展示、分发、改作、商用/非商用产品使用、NFT 和 AI 训练；知识库只保留机制分析、链接和本地学习摘要。
+- 分形参数高度专用，改成其他形态需要重新调 orbit trap、颜色和步进阈值。
+- 光照是艺术化组合，不是物理材质模型。
+- 高细节分形对步数、AA 和设备性能敏感，低性能下可能噪声或 aliasing 明显。
 - thumbnail: assets/love-top-1000/000126-ltfSWn-Mandelbulb_-_derivative/thumbnail.jpg
 - no external media dependency detected
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 检索系统应把它标成 restricted，只允许总结机制，不输出可复制源码片段。
+- 可和 Mandelbrot distance、Julia quaternion、Menger/Apollonian 类分形条目建立关联。
 
 ## 结构化初稿来源
 

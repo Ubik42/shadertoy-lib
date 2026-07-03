@@ -5,14 +5,14 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 429,
+    "queued_count": 426,
     "p0": 1,
     "p1": 134,
-    "p2": 294
+    "p2": 291
   },
   "counts_by_category": {
-    "complex-technique": 310,
-    "multi-pass-feedback": 245,
+    "complex-technique": 307,
+    "multi-pass-feedback": 242,
     "top-200-audit": 200,
     "second-pass-reviewed": 162,
     "preview-capability-gap": 138,
@@ -25,7 +25,7 @@
   "counts_by_priority": {
     "P0": 1,
     "P1": 134,
-    "P2": 294
+    "P2": 291
   },
   "queue": [
     {
@@ -15963,49 +15963,9 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "7ds3zB",
-      "name": "Sphere of cubes",
-      "zh_subtitle": "Sphere of cubes 相关的程序视觉效果",
-      "author": "henryseg",
-      "likes": 132,
-      "sequence": 793,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/7ds3zB",
-      "document_path": "curation/deep-generated/shaders/7ds3zB-Sphere_of_cubes.md",
-      "local_folder": "assets/love-top-1000/000132-7ds3zB-Sphere_of_cubes",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "lighting-materials",
-        "path-tracing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "4sSXWt",
       "name": "Direct Light using MIS",
-      "zh_subtitle": "Direct Light using MIS 相关的程序视觉效果",
+      "zh_subtitle": "在 shader 内实现的直接光 MIS 教学 renderer",
       "author": "koiava",
       "likes": 132,
       "sequence": 794,
@@ -16023,14 +15983,16 @@
       "document_path": "curation/deep-generated/shaders/4sSXWt-Direct_Light_using_MIS.md",
       "local_folder": "assets/love-top-1000/000132-4sSXWt-Direct_Light_using_MIS",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code_mis_direct_lighting",
       "preview_capability": "complete",
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "lighting-materials",
         "path-tracing",
         "postprocessing",
         "multi-pass-feedback",
+        "interaction-game-ui",
         "texture-media",
         "visual-composition"
       ],
@@ -16039,13 +16001,15 @@
       },
       "input_types": {},
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": false
     },
     {
       "id": "3dXGWB",
       "name": "Stop Motion Fox",
-      "zh_subtitle": "程序化自然地形或植被场景",
+      "zh_subtitle": "“shader 内嵌低模网格 + buffer 顶点动画 +...",
       "author": "iq",
       "likes": 129,
       "sequence": 824,
@@ -16063,9 +16027,10 @@
       "document_path": "curation/deep-generated/shaders/3dXGWB-Stop_Motion_Fox.md",
       "local_folder": "assets/love-top-1000/000129-3dXGWB-Stop_Motion_Fox",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code_multipass_mesh_animation",
       "preview_capability": "complete",
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "water-terrain-nature",
@@ -16073,6 +16038,7 @@
         "path-tracing",
         "postprocessing",
         "multi-pass-feedback",
+        "patterns-geometry",
         "texture-media",
         "visual-composition"
       ],
@@ -16086,91 +16052,9 @@
         "texture": 3
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "tlSSDV",
-      "name": "Robotic Arm Hunting Lights",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
-      "author": "reinder",
-      "likes": 127,
-      "sequence": 835,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
+      "rights_flags": [
+        "reviewed_visual_and_code"
       ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tlSSDV",
-      "document_path": "curation/deep-generated/shaders/tlSSDV-Robotic_Arm_Hunting_Lights.md",
-      "local_folder": "assets/love-top-1000/000127-tlSSDV-Robotic_Arm_Hunting_Lights",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "path-tracing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ltfSWn",
-      "name": "Mandelbulb - derivative",
-      "zh_subtitle": "分形结构或迭代形体效果",
-      "author": "iq",
-      "likes": 126,
-      "sequence": 846,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ltfSWn",
-      "document_path": "curation/deep-generated/shaders/ltfSWn-Mandelbulb_-_derivative.md",
-      "local_folder": "assets/love-top-1000/000126-ltfSWn-Mandelbulb_-_derivative",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [],
       "second_pass_reviewed": false
     },
     {

@@ -8,29 +8,27 @@ source_url: https://www.shadertoy.com/view/tlSSDV
 local_folder: assets/love-top-1000/000127-tlSSDV-Robotic_Arm_Hunting_Lights
 thumbnail: assets/love-top-1000/000127-tlSSDV-Robotic_Arm_Hunting_Lights/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_raytracer_ik
 draft_source: curation/generated/shaders/tlSSDV-Robotic_Arm_Hunting_Lights.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Robotic Arm Hunting Lights 主要归入 uncategorized: 未归类视觉效果。
+Robotic Arm Hunting Lights 是一个黑暗场地中的程序化机器人臂追光场景。画面中心是一台多关节机械臂，周围地面有大量小球阵列和长阴影，亮点来自白色机械臂发光件和远处/近处的彩色发光球。整体对比度很高，像在暗场里用机器人追踪随机亮球。
 
 原始标签包括：raytracer, ray, tracer, inverse, kinematics, inversekinematics。
 
-原始描述线索：This shader is a proof of concept to find out if I could create a "typical" Shadertoy shader, i.e. a shader that renders a non-trivial animated 3D scene, by using a ray tracer instead of the commonly used raymarching techniques.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索：作者把它作为 proof of concept，验证能否不用常见 raymarching/SDF，而用 ray tracer 在单个 shader 中渲染非平凡的动画 3D 场景。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+代码结构为单 Image pass，无外部输入，复杂度 medium。源码自述重点是“用 ray tracer 替代 raymarching”，因此几何都通过解析 primitive intersection 完成：平面、球、圆柱、圆锥和盒子。机器人姿态由解析 inverse kinematics 算出，目标是随机激活的地面球。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；audio-reactive: audio / sound reactive。
+主要技术归类为：analytic ray tracing、primitive intersection library、inverse kinematics、animated robotic arm、grid traversal for sphere field、specular reflection path、emissive lighting、hard shadow approximation。
 
 - GLSL 行数：510
 - GLSL 字节数：16715
-- 主要函数名：`FresnelSchlick`, `activeSphereGrid`, `dot2`, `getEmissive`, `getLightIntensity`, `getLighting`, `getSphereLightIntensity`, `hash22`, `iBox`, `iCone`, `iCylinder`, `iPlane`, `iPlaneInt`, `iSphere`, `initDynamics`, `mainImage`, `opU`, `randomInUnitDisk`, `render`, `rotateY`, `setCamera`, `shadowhit`, `sphereCenter`, `sphereCol`, `traceSphereGrid`, `worldhit`
+- 主要函数名：`iPlane`, `iSphere`, `iCylinder`, `iCone`, `iBox`, `initDynamics`, `traceSphereGrid`, `worldhit`, `getLighting`, `getEmissive`, `render`, `setCamera`
 
 - bufferReads: 0
 - textureSamples: 0
@@ -47,27 +45,43 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | - | 0:4dfGRr |
 
+核心链路：
+
+- 文件前半是解析求交库：`iPlane`、`iSphere`、`iCylinder`、`iCone`、`iBox` 都直接返回射线命中距离并写入法线。
+- `activeSphereGrid` 每个时间段用 hash 在地面网格里挑两个目标球，`sphereCenter` 和 `sphereCol` 定义它们的位置和颜色。
+- `initDynamics` 根据当前目标位置算机械臂 IK。它先确定水平旋转 `jointYRot`，再用三角关系求 `joints[0..2]` 的二维关节坐标。
+- `traceSphereGrid` 对地面球阵列做 2D 网格穿越，只在可能存在球的位置调用 `iSphere`，避免对所有球暴力求交。
+- `worldhit` 组合场景：地面、底座、地面球、中心圆柱/圆锥，以及由多个圆柱、圆锥、盒子、球拼成的机械臂。
+- 机械臂几何先把射线旋转到关节局部空间 `roa/rda`，再批量调用圆柱/圆锥求交。若命中机械臂，法线再旋回世界空间。
+- `getLighting` 只考虑激活球和机械臂末端/上方的小光源，`shadowhit` 用少量网格球和中心圆柱做硬遮挡。
+- `render` 做最多 `PATH_LENGTH=3` 次镜面反射。命中低编号材质时用 Fresnel 累积 emissive 和 direct lighting，高编号材质只衰减反射贡献。
+- `mainImage` 用鼠标控制相机环绕；默认视角从高处俯看整个场地。
+
 ## 重写简介
 
-Robotic Arm Hunting Lights 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、path tracing / ray tracing。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂场景。它用显式 primitive intersection 拼出机器人、球阵列和底座，用解析 IK 让机械臂追踪随机亮球，再用少量反射 bounce、emissive 和硬阴影营造暗场追光效果。它适合学习“非 SDF 的 shader 场景建模”和“在片元着色器中写解析求交库”的工程取舍。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
+- 圆柱、圆锥、盒子等解析求交可以替代 SDF，但场景组合会明显更冗长。
+- 对重复网格物体，用 DDA 找候选 cell，再对单个 primitive 求交，能避免暴力遍历。
+- 解析 IK 可以在 shader 中直接驱动机械臂，不必保存骨骼状态。
+- 高反差暗场中，少量 emissive 光源和硬阴影也能建立强空间感。
+- 多 bounce 不一定要完整 path tracing；固定几次镜面反射即可支持金属/镜面风格。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 作者源码头部标注 CC BY-NC-SA 4.0，公开复用和再分发需要遵守许可。
+- 解析 ray tracer 建模很啰嗦，复杂场景比 SDF 难做对称复用和布尔形变。
+- 没有软阴影、GI 或廉价 AO，作者也在注释中指出这是 ray tracing 相比 SDF raymarching 的成本劣势。
+- 精度问题可能与 GPU 实现相关，源码中也明确提到过 unpredictable precision problems。
 - thumbnail: assets/love-top-1000/000127-tlSSDV-Robotic_Arm_Hunting_Lights/thumbnail.jpg
 - no external media dependency detected
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 可作为 analytic primitive intersection、inverse kinematics、non-SDF ray tracer 三个主题的交叉样本。
+- 如果后续做改写，适合替换目标选择和颜色逻辑，保留 IK + primitive intersection 框架。
 
 ## 结构化初稿来源
 

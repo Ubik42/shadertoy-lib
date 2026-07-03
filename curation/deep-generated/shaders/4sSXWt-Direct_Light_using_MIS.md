@@ -8,29 +8,27 @@ source_url: https://www.shadertoy.com/view/4sSXWt
 local_folder: assets/love-top-1000/000132-4sSXWt-Direct_Light_using_MIS
 thumbnail: assets/love-top-1000/000132-4sSXWt-Direct_Light_using_MIS/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_mis_direct_lighting
 draft_source: curation/generated/shaders/4sSXWt-Direct_Light_using_MIS.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Direct Light using MIS 主要归入 uncategorized: 未归类视觉效果。
+Direct Light using MIS 是一个直接光采样策略对比教学 shader。画面是一个简单室内场景：几块黑色平面/挡板、多个彩色球形光源和大球体，整体带强 Monte Carlo 噪声。屏幕分成三个竖向区域：左侧 BRDF/BSDF sampling，中间 MIS，右侧 Light sampling，底部还用像素字体标出策略名称。
 
 原始标签包括：mis, rendering, realtime, directlight, unbiased。
 
-原始描述线索：Left - BSDF sampling Right - Light sampling Center - Combination those strategies using [b][url=https://graphics.stanford.edu/courses/cs348b-03/papers/veach-chapter9.pdf]MIS[/url][/b](E. Veach, and L. Guibas)
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索：左侧只用 BSDF sampling，右侧只用 light sampling，中间组合两种策略并使用 Veach/Guibas 的 multiple importance sampling。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 high。
+代码结构为单 Image pass，无外部输入，复杂度 high。它不是多 bounce path tracer，而是一个专门展示直接光估计器差异的 Monte Carlo renderer：场景中有球光源、平面和简单材质，命中表面后根据屏幕分区选择 BSDF 采样、光源采样或二者 MIS 组合。
 
-主要技术归类为：lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+主要技术归类为：Monte Carlo direct lighting、multiple importance sampling、BSDF sampling、solid-angle light sampling、PDF conversion、Blinn/Lambert BRDF、stratified sampling、motion blur、shader text overlay。
 
 - GLSL 行数：1053
 - GLSL 字节数：34172
-- 主要函数名：`PdfAtoW`, `PdfWtoA`, `Radiance`, `basis`, `chooseOneLight`, `evaluateBlinn`, `evaluateLambertian`, `getLightInfo`, `hsv2rgb`, `initCamera`, `initMaterialLibrary`, `initSamplingTechnique`, `initScene`, `is_point_on_B`, `is_point_on_BRDF`, `is_point_on_D`, `is_point_on_F`, `is_point_on_G`, `is_point_on_H`, `is_point_on_I`, `is_point_on_L`, `is_point_on_LIGHT`, `is_point_on_M`, `is_point_on_MIS`, `is_point_on_R`, `is_point_on_S`, `is_point_on_T`, `lightChoosingPdf`, `localToWorld`, `mainImage`, `misWeight`, `misWeightBalance`, `misWeightPower`, `pdfBlinn`, `pdfLambertian`, `pointInBox`, `pointInDisk`, `randomDirection`, `rayPlaneIntersection`, `raySceneIntersection`, `raySphereIntersection`, `rnd`, `sampleBSDF`, `sampleBlinn`, `sampleHemisphereCosWeighted`, `sampleLambertian`, `sampleLight`, `sampleSphericalLight`
+- 主要函数名：`initSamplingTechnique`, `misWeight`, `PdfAtoW`, `PdfWtoA`, `sampleSphericalLight`, `sphericalLightSamplingPdf`, `chooseOneLight`, `sampleBSDF`, `sampleLight`, `Radiance`, `raySceneIntersection`, `mainImage`
 
 - bufferReads: 0
 - textureSamples: 0
@@ -47,28 +45,45 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | - | 0:4dfGRr |
 
+核心链路：
+
+- `initSamplingTechnique` 根据像素 x 坐标和鼠标位置把屏幕切成三段：BSDF、MIS、Light；边界像素返回白色分隔线。
+- `misWeightBalance` / `misWeightPower` 实现 MIS 权重，当前启用 balance heuristic。
+- `PdfWtoA` 和 `PdfAtoW` 处理面积 PDF 与立体角 PDF 互转，避免光源面积采样和方向采样混用时权重错误。
+- `initScene` / `updateScene` 设置四个球形光源、墙面和平面，并随时间做轻微运动，`FRAME_TIME` 用于 motion blur。
+- `sampleSphericalLight` 可以按 solid angle 采样球光源；如果观察点在球外，采样光源张成的 cone。
+- `chooseOneLight` 按距离平方倒数构建 CDF，从多个光源中重要性采样一个光源。
+- `sampleBSDF` 先按 Lambertian 或 Blinn 分布采样方向，如果射线直接打到光源，再用光源采样 PDF 计算 MIS 权重。
+- `sampleLight` 先采样一个光源点/方向，再用 BRDF PDF 计算 MIS 权重，并通过 shadow ray 判断可见性。
+- `Radiance` 根据屏幕当前策略调用 `sampleBSDF`、`sampleLight` 或两者都调用并加权。
+- `mainImage` 每像素做 `PIXEL_SAMPLES` 次分层采样，同时抖动时间和子像素，最后 gamma 校正，并叠加 BRDF/MIS/LIGHT 字样。
+
 ## 重写简介
 
-Direct Light using MIS 是一个Direct Light using MIS 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、path tracing / ray tracing、temporal feedback / accumulation、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Direct Light using MIS 是一个在 shader 内实现的直接光 MIS 教学 renderer。它把同一场景分成三栏，直观看到“只按材质采样”“只按光源采样”和“组合二者 MIS”的噪声差异。它最适合作为学习 PDF、一致性权重、球形面积光采样和直接光估计器的样本，而不是作为追求成片画质的渲染场景。
 
 ## 可复用技巧
 
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 用屏幕分区同时渲染多个算法版本，是讲解采样策略差异的好方式。
+- 做光源采样时要明确 PDF 的测度：面积 PDF 和立体角 PDF 不能直接混用。
+- MIS 权重只在两种策略都可能生成同一条路径时使用；代码中 `sampleBSDF` 和 `sampleLight` 分别补对方 PDF。
+- 多光源可先按近似贡献构建 CDF，再在单个光源内部做几何采样。
+- 文字 overlay 可以直接用简单 SDF/像素字母函数绘制，避免外部字体资源。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 单帧噪声明显，代码没有使用历史帧 accumulation buffer。
+- 示例只处理直接光，不能代表完整全局光照 path tracing。
+- 为教学可读性写了大量 UI 字母和策略分支，作为通用渲染器较臃肿。
+- 鼠标改变分隔比例会影响三种策略的屏幕区域，截图对比需固定视口。
 - thumbnail: assets/love-top-1000/000132-4sSXWt-Direct_Light_using_MIS/thumbnail.jpg
 - no external media dependency detected
 - large shader; manual follow-up recommended
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 可作为 lighting-materials、path-tracing、shader-fundamentals 的重点教学样本。
+- 如果后续做 AI 调用，应优先抽取“直接光 MIS 的伪代码流程”，不要把整段 1000 行 shader 当作可复用模板。
 
 ## 结构化初稿来源
 
