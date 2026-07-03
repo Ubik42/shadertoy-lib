@@ -5,10 +5,10 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Queued records: 432
+- Queued records: 429
 - P0: 1
 - P1: 134
-- P2: 297
+- P2: 294
 
 ## Priority Counts
 
@@ -16,18 +16,18 @@ Source index: `curation/knowledge/generated/shader-index.json`
 |---|---:|
 | P0 | 1 |
 | P1 | 134 |
-| P2 | 297 |
+| P2 | 294 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| complex-technique | 313 |
-| multi-pass-feedback | 249 |
+| complex-technique | 310 |
+| multi-pass-feedback | 245 |
 | top-200-audit | 200 |
 | second-pass-reviewed | 162 |
 | preview-capability-gap | 138 |
-| media-runtime-audit | 122 |
+| media-runtime-audit | 121 |
 | interaction-audit | 76 |
 | missing-media | 73 |
 | preview-or-render-issue | 52 |
@@ -117,5 +117,5 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 42 | [Xyptonjtroz<br>外星尘雾地表场景](../curation/deep-generated/shaders/4ts3z2-Xyptonjtroz.md) | 4ts3z2 | complex-technique, media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 74).<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Contains sound pass; needs audio render/listening sample. |
 | P1 | 42 | [Suture Fluid<br>二维反馈状态场的假流体系统](../curation/deep-generated/shaders/XddSRX-Suture_Fluid.md) | XddSRX | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 108).<br>Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation. |
 | P1 | 42 | [Trailing the Twinkling Tunnel ..<br>极简 gyroid 隧道 audiovis shader](../curation/deep-generated/shaders/WfcGWj-Trailing_the_Twinkling_Tunnel_...md) | WfcGWj | complex-technique, media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 131).<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Contains sound pass; needs audio render/listening sample. |
-| ... | ... | ... | ... | ... | 352 more in JSON report |
+| ... | ... | ... | ... | ... | 349 more in JSON report |
 

@@ -7,8 +7,8 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Initial-analysis drafts: 262
-- P0: 24
+- Initial-analysis drafts: 257
+- P0: 19
 - P1: 107
 - P2: 131
 
@@ -16,7 +16,7 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 | Priority | Count |
 |---|---:|
-| P0 | 24 |
+| P0 | 19 |
 | P1 | 107 |
 | P2 | 131 |
 
@@ -25,11 +25,11 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | Category | Count |
 |---|---:|
 | new-batch-tail | 134 |
-| complex-technique | 119 |
-| new-batch-mid-ranked | 114 |
-| multi-pass-feedback | 88 |
-| audio-runtime | 15 |
-| new-batch-top-ranked | 14 |
+| complex-technique | 114 |
+| new-batch-mid-ranked | 110 |
+| multi-pass-feedback | 84 |
+| audio-runtime | 14 |
+| new-batch-top-ranked | 13 |
 | preview-gap | 10 |
 | interaction | 9 |
 | media-runtime | 6 |
@@ -39,11 +39,6 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 | Priority | Score | Sequence | Shader | ID | Categories | Reasons |
 |---|---:|---:|---|---|---|---|
-| P0 | 66 | 761 | [Rubik's Ball<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/tslfWs-Rubik_s_Ball.md) | tslfWs | audio-runtime, complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 761).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown.<br>Contains sound pass; first analysis should describe audio output. |
-| P0 | 63 | 693 | [SDF Tutorial 1 : box & balloon<br>Raymarching 三维程序场景](../curation/deep-generated/shaders/Xl2XWt-SDF_Tutorial_1_box_balloon.md) | Xl2XWt | complex-technique, new-batch-top-ranked | Top of newly expanded corpus (sequence 693).<br>Path tracing / ray tracing draft needs first-pass source explanation. |
-| P0 | 60 | 704 | [Refractive Index<br>火焰、能量或发光体效果](../curation/deep-generated/shaders/fljGWV-Refractive_Index.md) | fljGWV | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 704).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P0 | 60 | 743 | [Triangulated Heightfield Trick 2<br>路径追踪与真实感渲染](../curation/deep-generated/shaders/tlXSzB-Triangulated_Heightfield_Trick_2.md) | tlXSzB | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 743).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P0 | 60 | 774 | [Extruded Bauhaus Truchet Pattern<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/dl2fzz-Extruded_Bauhaus_Truchet_Pattern.md) | dl2fzz | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 774).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
 | P0 | 60 | 793 | [Sphere of cubes<br>Sphere of cubes 相关的程序视觉效果](../curation/deep-generated/shaders/7ds3zB-Sphere_of_cubes.md) | 7ds3zB | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 793).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
 | P0 | 60 | 794 | [Direct Light using MIS<br>Direct Light using MIS 相关的程序视觉效果](../curation/deep-generated/shaders/4sSXWt-Direct_Light_using_MIS.md) | 4sSXWt | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 794).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
 | P0 | 60 | 824 | [Stop Motion Fox<br>程序化自然地形或植被场景](../curation/deep-generated/shaders/3dXGWB-Stop_Motion_Fox.md) | 3dXGWB | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 824).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
@@ -159,5 +154,10 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 40 | 922 | [Terrian<br>程序化水体或海面效果](../curation/deep-generated/shaders/Xd3fR7-Terrian.md) | Xd3fR7 | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 922).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
 | P1 | 40 | 966 | [Paroi Jaune<br>自然景观场景，包含地形、天空或云层](../curation/deep-generated/shaders/XdycWG-Paroi_Jaune.md) | XdycWG | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 966).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
 | P1 | 40 | 977 | [Submerge<br>程序化水体或海面效果](../curation/deep-generated/shaders/NdBBzm-Submerge.md) | NdBBzm | audio-runtime, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 977).<br>Multi-pass or feedback shader needs pass role breakdown.<br>Contains sound pass; first analysis should describe audio output. |
-| ... | ... | ... | ... | ... | ... | 142 more in JSON report |
+| P1 | 40 | 1000 | [Nox<br>程序化水体或海面效果](../curation/deep-generated/shaders/WfKGRD-Nox.md) | WfKGRD | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 1000).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
+| P1 | 39 | 871 | [Non-Euclidean world<br>程序化自然地形或植被场景](../curation/deep-generated/shaders/WsXcWn-Non-Euclidean_world.md) | WsXcWn | interaction, multi-pass-feedback, new-batch-tail, preview-gap | Tail of newly expanded corpus (sequence 871).<br>Multi-pass or feedback shader needs pass role breakdown.<br>Uses keyboard interaction; first analysis should note controls.<br>Preview capability is visual-only. |
+| P1 | 39 | 923 | [Towers of Life<br>文字、UI 或交互游戏类 shader](../curation/deep-generated/shaders/MsXfRH-Towers_of_Life.md) | MsXfRH | interaction, multi-pass-feedback, new-batch-tail, preview-gap | Tail of newly expanded corpus (sequence 923).<br>Multi-pass or feedback shader needs pass role breakdown.<br>Uses keyboard interaction; first analysis should note controls.<br>Preview capability is visual-only. |
+| P1 | 38 | 710 | [Gaussian Blur<br>图像后处理或屏幕滤镜效果](../curation/deep-generated/shaders/XdfGDH-Gaussian_Blur.md) | XdfGDH | media-runtime, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 710).<br>Uses dynamic media or volume input. |
+| P1 | 38 | 800 | [watercolor<br>程序化水体或海面效果](../curation/deep-generated/shaders/ltyGRV-watercolor.md) | ltyGRV | media-runtime, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 800).<br>Uses dynamic media or volume input. |
+| ... | ... | ... | ... | ... | ... | 137 more in JSON report |
 

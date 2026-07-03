@@ -8,29 +8,27 @@ source_url: https://www.shadertoy.com/view/Xl2XWt
 local_folder: assets/love-top-1000/000143-Xl2XWt-SDF_Tutorial_1_box_balloon
 thumbnail: assets/love-top-1000/000143-Xl2XWt-SDF_Tutorial_1_box_balloon/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_cc0_tutorial
 draft_source: curation/generated/shaders/Xl2XWt-SDF_Tutorial_1_box_balloon.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：SDF Tutorial 1 : box & balloon 主要归入 terrain-nature: 地形 / 自然景观；geometry-sdf-demo: 程序几何 / SDF 示例；architecture-city: 建筑 / 城市 / 室内。
+SDF Tutorial 1 : box & balloon 是一个教学型 SDF / sphere tracing 入门 shader。缩略图非常直接：黑色背景中有一个红色球体和一个蓝色盒子，球体使用漫反射加环境光，盒子用法线直接映射到颜色，整体重点不是复杂画面，而是把 ray setup、SDF、march、normal、color 拆给初学者看懂。
 
 原始标签包括：sdf, tutorial, raytrace, humanreadable。
 
-原始描述线索：Building a tutorial for shader toy that is understandable by mere mortals like me :) More Tutorials coming soon to http://tree.is Please comment for questions, concerns, or improvments! Also, hit me up @cabbibo, or @vrtree to chat about anything!
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+源码头部标注 CC0 1.0。该条非常适合作为知识库里的基础教学样本。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 high。
+代码结构为单 Image pass，复杂度来自大量教学注释而不是算法难度。核心内容是：构造相机射线，定义球和盒子的 SDF，在 `checkRayHit` 中 sphere tracing，命中后用有限差分求 normal，再按对象 ID 分别着色。
 
-主要技术归类为：sdf-distance-field: SDF / distance field；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；audio-reactive: audio / sound reactive。
+主要技术归类为：SDF basics、sphere tracing、camera ray construction、object ID in distance field、finite-difference normal、simple diffuse shading、normal visualization。
 
 - GLSL 行数：937
 - GLSL 字节数：33489
-- 主要函数名：`calculateEyeRayTransformationMatrix`, `checkRayHit`, `colorTheWorld`, `doBackgroundColor`, `doBalloonColor`, `doBoxColor`, `getNormalOfSurface`, `mainImage`, `mapTheWorld`, `sdfBalloon`, `sdfBox`, `whichThingAmICloserTo`
+- 主要函数名：`calculateEyeRayTransformationMatrix`, `sdfBalloon`, `sdfBox`, `whichThingAmICloserTo`, `mapTheWorld`, `checkRayHit`, `getNormalOfSurface`, `doBalloonColor`, `doBoxColor`, `colorTheWorld`, `mainImage`
 
 - bufferReads: 0
 - textureSamples: 0
@@ -47,27 +45,45 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | - | - |
 
+核心链路：
+
+- `mainImage` 先把 `fragCoord` 转成以屏幕中心为原点的窗口坐标 `p`。
+- 相机固定为 `eyePosition=vec3(0,0,2)`，目标点为原点；`calculateEyeRayTransformationMatrix` 生成相机基向量矩阵。
+- 每个像素的 ray direction 是 `normalize(eyeTransformationMatrix * vec3(p.xy, 2.))`，最后的 `2.` 是镜头长度/视野参数。
+- `sdfBalloon` 定义红色球：位置 `vec3(.1, .1, -.1)`，半径 `.5`，距离为 `length(pos-center)-radius`，对象 ID 为 `1`。
+- `sdfBox` 定义蓝色盒子：位置 `vec3(-.8,-.4,.2)`，尺寸 `vec3(.4,.3,.2)`，使用标准 box SDF：`min(maxDistance,0)+length(max(distanceVec,0))`，对象 ID 为 `2`。
+- `mapTheWorld` 分别调用 sphere 和 box SDF，然后由 `whichThingAmICloserTo` 返回距离更小的对象和 ID。
+- `checkRayHit` 最多走 100 步，每步在当前 ray 位置查询距离，并把总距离增加 `distanceToThingsInTheWorld`。距离小于 `0.001` 判定命中，超过 `10` 判定背景。
+- `getNormalOfSurface` 对命中点在 x/y/z 三轴做中心差分，得到 SDF 梯度并 normalize 为法线。
+- `doBalloonColor` 用光源 `vec3(1,4,3)` 做 Lambert 漫反射，再加一点环境色；`doBoxColor` 直接把 normal 映射为 RGB，作为法线可视化。
+- `colorTheWorld` 根据 hit ID 分派背景、球或盒子的颜色逻辑。
+
 ## 重写简介
 
-SDF Tutorial 1 : box & balloon 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、fractal iteration / folding、lighting / material shading、path tracing / ray tracing。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+这是一个非常适合人类学习的 SDF 教程条目。它没有炫技压缩，反而把 raymarching 的每一步用长变量名和注释展开：如何生成相机射线，如何用 SDF 表示球和盒子，如何用距离作为步长前进，如何求法线和上色。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
+- SDF 返回 `vec2(distance, id)`，可以在同一个 map 中同时做几何合并和材质分派。
+- 初学教程里保留长变量名和分段注释，比追求短代码更利于 AI 和人类理解。
+- sphere tracing 的核心就是“距离是多少就前进多少”，这篇是最清晰的最小实现之一。
+- box SDF、sphere SDF、有限差分 normal 是后续所有 SDF 场景的基础积木。
+- 用 normal 直接当颜色，是调试 SDF 法线最直观的方式。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 教学代码很长，运行逻辑简单；不应按高复杂生产 shader 处理。
+- 没有 soft shadow、AO、反射、材质系统或多物体加速结构。
+- 大量注释面向初学者，作为 AI context 时要提炼核心函数，避免被叙事注释淹没。
+- 画面固定为球和盒子，主要价值是算法解释而不是视觉风格。
 - thumbnail: assets/love-top-1000/000143-Xl2XWt-SDF_Tutorial_1_box_balloon/thumbnail.jpg
 - no external media dependency detected
-- large shader; manual follow-up recommended
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 知识库中可把它列为 SDF 入门必读样本。
+- 适合作为 `knowledge:query "SDF 教程 / sphere tracing / box SDF / 法线"` 的强匹配结果。
+- 可在前端详情里突出 CC0 和 tutorial 属性。
 
 ## 结构化初稿来源
 

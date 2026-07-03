@@ -8,29 +8,29 @@ source_url: https://www.shadertoy.com/view/fljGWV
 local_folder: assets/love-top-1000/000142-fljGWV-Refractive_Index
 thumbnail: assets/love-top-1000/000142-fljGWV-Refractive_Index/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_feedback_refraction
 draft_source: curation/generated/shaders/fljGWV-Refractive_Index.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Refractive Index 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例；fire-energy: 火焰 / 能量 / 发光体。
+Refractive Index 是一个折射/色散 laser shader。缩略图中有一个旋转的透明 SDF 物体，内部穿过一条强光激光，画面呈现 RGB 分离、颗粒噪声和反馈拖尾，像玻璃晶体中被折射的彩色光束。
 
 原始标签包括：translucency, laser, live, chromab。
 
-原始描述线索：Coded live during livecode.demozoo.org Release Party on https://www.twitch.tv/psenough
+原始描述线索：现场 live coding 后整理，代码里也保留了 livecode.demozoo release party 和 Twitch 来源说明。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+画面完全程序生成，不依赖外部媒体；Buffer A 自读上一帧做降噪和残影，Image 只负责 tone/gamma 后处理。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
+代码结构为 self-feedback Buffer A + Image，复杂度为 medium。Buffer A 先追踪激光在折射几何中的碰撞点和方向，再把激光线段加入场景 SDF 并从摄像机 raymarch，最后混合上一帧；Image 做 `smoothstep` 和 gamma。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+主要技术归类为：SDF raymarching、refraction/reflection fallback、chromatic aberration by per-pixel IOR、laser path accumulation、capsule SDF light beams、temporal feedback denoising。
 
 - GLSL 行数：208
 - GLSL 字节数：5269
-- 主要函数名：`box`, `caps`, `mainImage`, `map`, `map2`, `rnd`, `rot`
+- 主要函数名：`box`, `caps`, `map`, `map2`, `rnd`, `rot`, `mainImage`
 
 - bufferReads: 0
 - textureSamples: 2
@@ -48,28 +48,45 @@ Pass 结构如下：
 | Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
 | Buffer A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
 
+核心链路：
+
+- `map(p)` 定义折射物体。`scene` 每 10 秒切换一次：场景 0 是旋转 cube 和 sphere 的组合 `max(box(p2,vec3(3)),1.2-length(p))`；另一个分支是 KIFS 风格的反复旋转、abs、平移后混合球/盒。
+- `caps(p,p1,p2,s)` 用 capsule SDF 表示激光在两个碰撞点之间的线段。
+- 第一次 raymarch 从 `s2=vec3(10,0,0)` 发射激光，方向约为 `vec3(-1,sin(time)*0.1,0)`。碰到 `map` 表面时记录 `points[pid]`，用差分估计法线，调用 `refract` 计算下一段方向；全反射时 fallback 到 `reflect`。
+- 每个像素的 `ior=(rnd(uv+fract(time*.1))-0.5)` 略有不同，`diff=1.3-vec3(1+id,0.45+abs(id),1-id)` 把折射率差异映射为 RGB 色散。
+- `points` 最多存 10 个激光碰撞点，最后追加远端点形成出射线段。
+- `map2(p)` 同时返回折射几何和激光 capsule 的距离，并在靠近激光线段时累加 `atm += 0.013/(0.05+abs(d3))*smoothstep(4,0.3,d3)`，产生体积光/辉光。
+- 第二次 raymarch 从相机 `vec3(0,0,-10)` 出发，使用 `map2` 看到折射物体和激光。命中折射几何时复用同一个 IOR 算折射方向，继续 march。
+- `mumu=mix(rnd(...),1,.9)` 是轻微 dither，用于减少 banding。
+- 最终 `col=diff*atm`，再与上一帧 `prev` 按 `mix(col, prev, 0.7)` 混合，减少噪声并形成残影。
+- Image pass 从 Buffer A 读取颜色，做 `smoothstep(0.01,0.9)` 和 `pow(...,0.4545)`。
+
 ## 重写简介
 
-Refractive Index 是一个火焰、能量或发光体效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、path tracing / ray tracing。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Refractive Index 是一个“先追激光路径，再从相机看折射场”的小型 multipass 折射样本。它用随机 IOR 近似色散，用 capsule SDF 表示激光线段，用上一帧反馈稳定噪声。适合作为折射、色散、体积光和 feedback denoise 的学习条目。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 把激光路径的碰撞点存到数组，再把相邻点变成 capsule SDF，可以把 ray path 可视化到场景里。
+- 每像素轻微扰动 IOR 并映射到 RGB，是低成本 chromatic aberration / dispersion 方法。
+- `refract` 失败时 fallback 到 `reflect`，能避免全反射导致路径中断。
+- 对 noisy raymarch 结果与上一帧混合，是 live coding 场景中很实用的稳定办法。
+- 将重计算留在 Buffer A，Image pass 只做 tone/gamma，结构简单清晰。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- IOR 按像素随机，不是物理准确的材料色散；视觉上有效但不是严格光学模型。
+- 激光最多记录 10 个点，复杂几何内的多次反射/折射会被截断。
+- 反馈混合会造成拖影，适合风格化画面，不适合精准瞬态模拟。
+- `scene` 是全局 int，在 shader 中按时间切换，作为教学时要说明两个 geometry 分支。
 - thumbnail: assets/love-top-1000/000142-fljGWV-Refractive_Index/thumbnail.jpg
 - no external media dependency detected
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地预览需确保 self-feedback buffer 生效，否则噪声和亮度会与原作差异很大。
+- 适合归入 raymarching-sdf、lighting-materials、postprocessing、multi-pass-feedback。
+- 可作为“液态玻璃/折射光束/色散”的检索参考之一。
 
 ## 结构化初稿来源
 

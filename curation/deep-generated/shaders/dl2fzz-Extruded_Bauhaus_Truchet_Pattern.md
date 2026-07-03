@@ -8,29 +8,29 @@ source_url: https://www.shadertoy.com/view/dl2fzz
 local_folder: assets/love-top-1000/000135-dl2fzz-Extruded_Bauhaus_Truchet_Pattern
 thumbnail: assets/love-top-1000/000135-dl2fzz-Extruded_Bauhaus_Truchet_Pattern/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_truchet_brdf
 draft_source: curation/generated/shaders/dl2fzz-Extruded_Bauhaus_Truchet_Pattern.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Extruded Bauhaus Truchet Pattern 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+Extruded Bauhaus Truchet Pattern 是一个挤出的 Bauhaus/Truchet 拼贴材质场景。缩略图里是密集的橙、蓝、金、黑色几何瓷砖，有三角形、圆弧、圆孔和金属铆钉，表面有明显厚度、倒角、AO、金属/陶瓷反射和景深虚化。
 
 原始标签包括：raymarch, truchet, brdf, cook, torrance, traversal, bdrf, bauhaus。
 
-原始描述线索：An extruded Bauhaus Truchet pattern with a simplistic Cook-Torrance diffuse and specular lighting scheme applied to give the vague appearance of hard ceramic and metal tiles.
+原始描述线索：作者说明这是带简化 Cook-Torrance diffuse/specular lighting 的 extruded Bauhaus Truchet pattern，用于产生硬陶瓷和金属 tile 的感觉。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它依赖两张本地纹理作为 tri-planar 材质纹理/划痕纹理，Buffer A 自读上一帧但主要用于 buffer 输出给 Image 做 DOF 后处理。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 high。
+代码结构为 Buffer A 渲染线性颜色和深度 + Image 景深/gamma，复杂度为 high。Buffer A 中 `tr` 生成每个方格内的 2D Truchet SDF，`m` 把 2D 图案 extrude 成 3D tile，raymarch 时用 cell boundary trick 限制步长，命中后用 Cook-Torrance/GGX 风格 BRDF 着色。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；height-field: height-field / terrain tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+主要技术归类为：2D Truchet SDF generation、extrusion SDF、cell boundary traversal、raymarching, tri-planar texturing、GGX/Cook-Torrance BRDF、metal/dielectric material split、soft shadow、ambient occlusion、depth of field postprocess。
 
 - GLSL 行数：962
 - GLSL 字节数：31424
-- 主要函数名：`BRDF`, `D_GGX`, `DpthFld`, `G1_GGX_Schlick`, `G_Smith`, `calcAO`, `hash21`, `hash23`, `hm3`, `m`, `mainImage`, `nr`, `opExtrusion`, `rot2`, `softShadow`, `tex3D`, `tr`
+- 主要函数名：`tr`, `m`, `opExtrusion`, `tex3D`, `softShadow`, `calcAO`, `nr`, `D_GGX`, `G_Smith`, `BRDF`, `DpthFld`, `mainImage`
 
 - bufferReads: 0
 - textureSamples: 3
@@ -48,30 +48,46 @@ Pass 结构如下：
 | Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
 | Buffer A | buffer | `buffer_a.glsl` | 1:texture /media/a/95b90082f799f48677b4f206d856ad572f1d178c676269eac6347631d4447258.jpg<br>2:texture /media/a/3083c722c0c738cad0f468383167a0d246f91af2bfa373e9c5c094fb8c8413e0.png<br>0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
 
+核心链路：
+
+- 顶部 define 控制风格：`EDGES` 画边、`HOLES` 随机加铆钉孔、`METAL_AMOUNT=.35` 控制金属比例、`COLOR_VARIETY` 控制调色复杂度。
+- `tr(oP,d,id,oID)` 是 2D 图案生成器。它先把平面分成 square cells，并让列随时间滑动；每个 cell 根据 hash 随机旋转，再按 `rnd2` 选择三类 tile：对角三角形、中央圆形方块、三段圆弧。
+- `tr` 输出最多三个 2D 距离 `d.xyz` 和对应局部 ID，用于给同一 cell 里的不同子形状赋予不同高度、颜色和材质。
+- `hm3(id)` 由 hash 返回三通道高度，`m(p)` 调用 `tr` 后用 `opExtrusion(d,p.z,h,sf)` 把 2D SDF 挤出到 z 方向，叠加一点 bevel 让边缘反光。
+- `m` 同时计算 `gCD`，也就是沿当前 ray 到下一个 cell boundary 的距离；raymarch 时步长取 `min(d*.9,gCD)`，避免在同一 cell 内重复追踪过远，也保证每个 cell 基本只处理一次。
+- `softShadow` 和主 raymarch 一样设置 `gDir/gRd`，在 shadow ray 上同样利用 cell boundary distance。
+- `tex3D` 是 tri-planar texture blending，用表面 normal 权重混合三个方向的纹理采样，避免 UV 展开。
+- `BRDF` 实现简化 Cook-Torrance：GGX normal distribution、Schlick-GGX geometry term、Fresnel-Schlick，金属材质用 base color 做 F0，非金属保留 diffuse。
+- 命中后根据 `objID` 区分背板和 tile。tile 根据 hash 选择颜色、金属/非金属、roughness、划痕纹理、边缘高光、铆钉孔和 face gradient。
+- Buffer A 输出 `vec4(linearColor, t)`，第四通道保存相机距离。
+- Image 的 `DpthFld` 读取 Buffer A 的 alpha/depth，以焦点 `focD=2.5` 和 `coc=.5` 计算 blur 半径，25 tap box 采样后做 gamma 输出。
+
 ## 重写简介
 
-Extruded Bauhaus Truchet Pattern 是一个以程序几何为核心的三维 shader。代码结构属于 self-feedback buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、height-field / terrain tracing、fractal iteration / folding。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Extruded Bauhaus Truchet Pattern 是一个完整的程序材质/几何构图样本：先在 2D cell 中生成 Bauhaus/Truchet 距离场，再挤出成有厚度的 3D tile，最后用 tri-planar texture 和简化 BRDF 打出陶瓷、金属、划痕、边缘和景深。它适合作为“2D 图案变 3D 材质墙”的高质量参考。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用高度场求交和法线估计构造地形、水面或海面。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 先设计 2D SDF pattern，再用 `opExtrusion` 变成 3D 几何，是从平面图案扩展到可打光材质的通用方法。
+- 对 grid/cell 场景用到下一 cell boundary 的距离限制步长，可以减少无效 raymarch。
+- 每个子形状保留独立 ID，可同时驱动高度、颜色、roughness、metalness 和孔洞。
+- tri-planar texture 适合程序 extruded 几何，不需要为每个 tile 设计 UV。
+- Buffer A 把深度写到 alpha，Image pass 再做 DOF，是清晰的渲染/后处理分层。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- Buffer A 非常大，教学时应按 `tr -> m -> raymarch -> material -> DOF` 分段读，不适合从头顺读。
+- Cook-Torrance 实现是作者自称的简化版本，适合视觉参考，不应当当成严格 PBR 标准库。
+- 依赖两张纹理；没有材质纹理时金属/陶瓷表面会失去细节。
+- `gCD` cell boundary trick 与方格 Truchet 结构强绑定，迁移到其他拓扑需要重新推导。
 - thumbnail: assets/love-top-1000/000135-dl2fzz-Extruded_Bauhaus_Truchet_Pattern/thumbnail.jpg
-- large shader; manual follow-up recommended
+- large shader; manual follow-up recommended for material diagrams
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 适合归入 patterns-geometry、lighting-materials、raymarching-sdf、postprocessing 和 texture-media 专题。
+- 后续若做前端学习页，可给它画一张 `2D tile SDF -> extrusion -> BRDF -> DOF` 的流程图。
+- 与 `tripney spears` 都是图案化/版画式重绘，但本篇是纯程序几何和材质，不依赖视频输入。
 
 ## 结构化初稿来源
 

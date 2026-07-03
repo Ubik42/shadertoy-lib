@@ -5,18 +5,18 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 432,
+    "queued_count": 429,
     "p0": 1,
     "p1": 134,
-    "p2": 297
+    "p2": 294
   },
   "counts_by_category": {
-    "complex-technique": 313,
-    "multi-pass-feedback": 249,
+    "complex-technique": 310,
+    "multi-pass-feedback": 245,
     "top-200-audit": 200,
     "second-pass-reviewed": 162,
     "preview-capability-gap": 138,
-    "media-runtime-audit": 122,
+    "media-runtime-audit": 121,
     "interaction-audit": 76,
     "missing-media": 73,
     "preview-or-render-issue": 52,
@@ -25,7 +25,7 @@
   "counts_by_priority": {
     "P0": 1,
     "P1": 134,
-    "P2": 297
+    "P2": 294
   },
   "queue": [
     {
@@ -9147,51 +9147,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "tslfWs",
-      "name": "Rubik's Ball",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
-      "author": "tdhooper",
-      "likes": 136,
-      "sequence": 761,
-      "priority": "P2",
-      "score": 34,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tslfWs",
-      "document_path": "curation/deep-generated/shaders/tslfWs-Rubik_s_Ball.md",
-      "local_folder": "assets/love-top-1000/000136-tslfWs-Rubik_s_Ball",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "common": 1,
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "Xs3XW4",
       "name": "Commodore 64",
       "zh_subtitle": "文字、UI 或交互游戏类 shader",
@@ -15843,97 +15798,6 @@
       "second_pass_reviewed": false
     },
     {
-      "id": "fljGWV",
-      "name": "Refractive Index",
-      "zh_subtitle": "火焰、能量或发光体效果",
-      "author": "NuSan",
-      "likes": 142,
-      "sequence": 704,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/fljGWV",
-      "document_path": "curation/deep-generated/shaders/fljGWV-Refractive_Index.md",
-      "local_folder": "assets/love-top-1000/000142-fljGWV-Refractive_Index",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "tlXSzB",
-      "name": "Triangulated Heightfield Trick 2",
-      "zh_subtitle": "路径追踪与真实感渲染",
-      "author": "fizzer",
-      "likes": 139,
-      "sequence": 743,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tlXSzB",
-      "document_path": "curation/deep-generated/shaders/tlXSzB-Triangulated_Heightfield_Trick_2.md",
-      "local_folder": "assets/love-top-1000/000139-tlXSzB-Triangulated_Heightfield_Trick_2",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "3tlBW7",
       "name": "PBR + IBL",
       "zh_subtitle": "PBR + IBL 是一个在 Shadertoy 中实现完整...",
@@ -15982,55 +15846,6 @@
       "rights_flags": [
         "reviewed_visual_and_code"
       ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "dl2fzz",
-      "name": "Extruded Bauhaus Truchet Pattern",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
-      "author": "Shane",
-      "likes": 135,
-      "sequence": 774,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/dl2fzz",
-      "document_path": "curation/deep-generated/shaders/dl2fzz-Extruded_Bauhaus_Truchet_Pattern.md",
-      "local_folder": "assets/love-top-1000/000135-dl2fzz-Extruded_Bauhaus_Truchet_Pattern",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
       "second_pass_reviewed": false
     },
     {
@@ -18792,6 +18607,54 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
+    },
+    {
+      "id": "tlXSzB",
+      "name": "Triangulated Heightfield Trick 2",
+      "zh_subtitle": "三角网格高度场 ray tracing 技巧演示",
+      "author": "fizzer",
+      "likes": 139,
+      "sequence": 743,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique"
+      ],
+      "reasons": [
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit."
+      ],
+      "source_url": "https://www.shadertoy.com/view/tlXSzB",
+      "document_path": "curation/deep-generated/shaders/tlXSzB-Triangulated_Heightfield_Trick_2.md",
+      "local_folder": "assets/love-top-1000/000139-tlXSzB-Triangulated_Heightfield_Trick_2",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_heightfield_traversal",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "patterns-geometry",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "ldj3Wh",

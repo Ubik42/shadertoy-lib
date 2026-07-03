@@ -5,249 +5,29 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 262,
-    "p0": 24,
+    "queued_count": 257,
+    "p0": 19,
     "p1": 107,
     "p2": 131
   },
   "counts_by_category": {
     "new-batch-tail": 134,
-    "complex-technique": 119,
-    "new-batch-mid-ranked": 114,
-    "multi-pass-feedback": 88,
-    "audio-runtime": 15,
-    "new-batch-top-ranked": 14,
+    "complex-technique": 114,
+    "new-batch-mid-ranked": 110,
+    "multi-pass-feedback": 84,
+    "audio-runtime": 14,
+    "new-batch-top-ranked": 13,
     "preview-gap": 10,
     "interaction": 9,
     "media-runtime": 6,
     "missing-media": 1
   },
   "counts_by_priority": {
-    "P0": 24,
+    "P0": 19,
     "P1": 107,
     "P2": 131
   },
   "queue": [
-    {
-      "id": "tslfWs",
-      "name": "Rubik's Ball",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
-      "author": "tdhooper",
-      "likes": 136,
-      "sequence": 761,
-      "priority": "P0",
-      "score": 66,
-      "categories": [
-        "audio-runtime",
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-mid-ranked"
-      ],
-      "reasons": [
-        "Middle of newly expanded corpus (sequence 761).",
-        "Volumetric/cloud/scattering draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown.",
-        "Contains sound pass; first analysis should describe audio output."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tslfWs",
-      "document_path": "curation/deep-generated/shaders/tslfWs-Rubik_s_Ball.md",
-      "local_folder": "assets/love-top-1000/000136-tslfWs-Rubik_s_Ball",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "common": 1,
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": []
-    },
-    {
-      "id": "Xl2XWt",
-      "name": "SDF Tutorial 1 : box & balloon",
-      "zh_subtitle": "Raymarching 三维程序场景",
-      "author": "cabbibo",
-      "likes": 143,
-      "sequence": 693,
-      "priority": "P0",
-      "score": 63,
-      "categories": [
-        "complex-technique",
-        "new-batch-top-ranked"
-      ],
-      "reasons": [
-        "Top of newly expanded corpus (sequence 693).",
-        "Path tracing / ray tracing draft needs first-pass source explanation."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xl2XWt",
-      "document_path": "curation/deep-generated/shaders/Xl2XWt-SDF_Tutorial_1_box_balloon.md",
-      "local_folder": "assets/love-top-1000/000143-Xl2XWt-SDF_Tutorial_1_box_balloon",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": []
-    },
-    {
-      "id": "fljGWV",
-      "name": "Refractive Index",
-      "zh_subtitle": "火焰、能量或发光体效果",
-      "author": "NuSan",
-      "likes": 142,
-      "sequence": 704,
-      "priority": "P0",
-      "score": 60,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-mid-ranked"
-      ],
-      "reasons": [
-        "Middle of newly expanded corpus (sequence 704).",
-        "Path tracing / ray tracing draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/fljGWV",
-      "document_path": "curation/deep-generated/shaders/fljGWV-Refractive_Index.md",
-      "local_folder": "assets/love-top-1000/000142-fljGWV-Refractive_Index",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": []
-    },
-    {
-      "id": "tlXSzB",
-      "name": "Triangulated Heightfield Trick 2",
-      "zh_subtitle": "路径追踪与真实感渲染",
-      "author": "fizzer",
-      "likes": 139,
-      "sequence": 743,
-      "priority": "P0",
-      "score": 60,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-mid-ranked"
-      ],
-      "reasons": [
-        "Middle of newly expanded corpus (sequence 743).",
-        "Path tracing / ray tracing draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tlXSzB",
-      "document_path": "curation/deep-generated/shaders/tlXSzB-Triangulated_Heightfield_Trick_2.md",
-      "local_folder": "assets/love-top-1000/000139-tlXSzB-Triangulated_Heightfield_Trick_2",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "texture": 2
-      },
-      "missing_media_inputs": []
-    },
-    {
-      "id": "dl2fzz",
-      "name": "Extruded Bauhaus Truchet Pattern",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
-      "author": "Shane",
-      "likes": 135,
-      "sequence": 774,
-      "priority": "P0",
-      "score": 60,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-mid-ranked"
-      ],
-      "reasons": [
-        "Middle of newly expanded corpus (sequence 774).",
-        "Path tracing / ray tracing draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/dl2fzz",
-      "document_path": "curation/deep-generated/shaders/dl2fzz-Extruded_Bauhaus_Truchet_Pattern.md",
-      "local_folder": "assets/love-top-1000/000135-dl2fzz-Extruded_Bauhaus_Truchet_Pattern",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 2
-      },
-      "missing_media_inputs": []
-    },
     {
       "id": "7ds3zB",
       "name": "Sphere of cubes",

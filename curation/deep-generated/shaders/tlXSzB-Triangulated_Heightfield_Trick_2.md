@@ -8,29 +8,29 @@ source_url: https://www.shadertoy.com/view/tlXSzB
 local_folder: assets/love-top-1000/000139-tlXSzB-Triangulated_Heightfield_Trick_2
 thumbnail: assets/love-top-1000/000139-tlXSzB-Triangulated_Heightfield_Trick_2/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_heightfield_traversal
 draft_source: curation/generated/shaders/tlXSzB-Triangulated_Heightfield_Trick_2.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Triangulated Heightfield Trick 2 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+Triangulated Heightfield Trick 2 是一个三角网格高度场 ray tracing 技巧演示。缩略图呈现低多边形山地/冰川地形，表面由等边三角形构成，边线清晰，远处有蓝色雾化。重点不是生成复杂地形，而是展示如何在三角网格高度场中高效求交。
 
 原始标签包括：raytracing, heightfield, polygonal。
 
-原始描述线索：I revisited [url=https://www.shadertoy.com/view/XlcBRX]this[/url] idea of raytracing a triangulated heightfield with only 1 heightfield sample per step. This time the logic is a lot simpler, because I've used a regular equilateral triangle tiling grid.
+原始描述线索：作者重新实现了一个“每步只采样一个 heightfield”的 triangulated heightfield tracing 方法，这次使用 regular equilateral triangle tiling grid，让逻辑更简单。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它依赖两张本地纹理作为高度场输入，不依赖音频或视频。
 
 ## 代码理解
 
-代码结构初判为 image + common，复杂度为 medium。
+代码结构为 Common + Image，复杂度为 high。Common 只有旋转矩阵和三角形面积；Image 中 `trace` 是核心，沿等边三角形网格 traversal，每跨过一条网格线只采样新顶点高度，然后用当前三角面与射线求交。
 
-主要技术归类为：height-field: height-field / terrain tracing；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+主要技术归类为：triangulated heightfield tracing、equilateral triangle grid traversal、single-sample-per-step height update、barycentric edge rendering、shadow by secondary trace、low-poly terrain shading。
 
 - GLSL 行数：280
 - GLSL 字节数：8192
-- 主要函数名：`area`, `mainImage`, `rfunc`, `rotX`, `rotY`, `rotZ`, `sampleHeightfield`, `trace`
+- 主要函数名：`area`, `sampleHeightfield`, `trace`, `rfunc`, `mainImage`
 
 - bufferReads: 0
 - textureSamples: 2
@@ -48,28 +48,44 @@ Pass 结构如下：
 | Image | image | `image.glsl` | 0:texture /media/a/52d2a8f514c4fd2d9866587f4d7b2a5bfa1a11a0e772077d7682deb8b3b517e5.jpg<br>1:texture /media/a/3871e838723dd6b166e490664eead8ec60aedd6b8d95bc8e2fe3f882f0fd90f0.jpg | 0:4dfGRr |
 | Common | common | `common.glsl` | - | - |
 
+核心链路：
+
+- `sampleHeightfield(p)` 从两张纹理读取高度：一张大尺度缓慢移动，一张较高频细节，两者相乘后 clamp 到 `[0,maxHeight)`，`maxHeight=6`。
+- 等边三角形网格由三组方向法线 `ns[3]` 定义。代码先通过矩阵 `m` 把等边三角网格变换成带对角线的 square grid，方便定位当前三角形，再用 `mt` 变回原坐标。
+- `trace(ro,rd,out triNorm,out bary)` 先把 ray 起点推进到 heightfield 的 y slab 边界，避免从场外无效 traversal。
+- 起始三角形的三个角点通过 `fu.x > fu.y` 分支确定；随后对三个角点分别调用 `sampleHeightfield` 得到初始三角面。
+- `rod` 和 `rdd` 把 ray 投影到三组三角网格线坐标中，`is` 存到下一条网格线的距离。
+- 主循环最多 200 次：每次找最近的网格线 `idx`，在当前三角平面上求 ray-plane 交点 `t`。如果 `t` 落在当前 cell 的 `[t0,t1]` 范围内，就命中这个三角面。
+- 如果没命中，就跨过最近网格线，把对侧角点沿 `triSteps[idx]` mirror 到邻接三角形，只对这个新角点重新采样高度；另外两个角点 swap 保持 winding。
+- 命中后通过三角面积算 barycentric 坐标，用于后续画三角边线。
+- `mainImage` 从移动相机 `vec3(cos(iTime/4)*4,10,-iTime)` 发射 ray，命中后用 `triNorm` 做 directional light，再从命中点沿光方向二次 `trace` 做 shadow。
+- 颜色用高度 `rp.y` 调制青绿蓝渐变，`min(bary)` 加强三角边线，最后按距离做蓝雾和 gamma。
+
 ## 重写简介
 
-Triangulated Heightfield Trick 2 是一个Triangulated Heightfield Trick 2 相关的程序视觉效果。代码结构属于 image + common，主要技术线索包括 height-field / terrain tracing、lighting / material shading、path tracing / ray tracing、temporal feedback / accumulation。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Triangulated Heightfield Trick 2 的价值在 traversal 算法：它不是普通 height raymarch，也不是逐点采样 signed distance，而是在等边三角网格上逐 cell 前进，每跨一个三角只采样一个新顶点高度。这样能以低采样成本得到严格的低多边形地形交点和法线。
 
 ## 可复用技巧
 
-- 用高度场求交和法线估计构造地形、水面或海面。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 把三角网格变换到 square grid 定位，再变回等边三角坐标，可以简化起始 cell 选择。
+- traversal 时只更新跨边对面的那个顶点高度，另外两个顶点复用，是“每步一个 height sample”的关键。
+- `barycentric min` 可直接用于绘制三角边线或 wireframe 风格。
+- 同一个 `trace` 函数可用于主可见性和阴影测试，保证几何一致。
+- 高度场纹理可以用多张纹理组合，算法并不依赖具体噪声函数。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 适用于规则三角高度场，不适用于任意 mesh 或会折叠的 overhang 几何。
+- 纹理高度需要本地资源；缺纹理时地形会塌成错误形态。
+- 单步一个采样的效率来自网格结构约束，迁移到非规则网格需要重写 traversal。
+- 二次 shadow trace 成本不低，复杂场景可能需要降低步数或简化阴影。
 - thumbnail: assets/love-top-1000/000139-tlXSzB-Triangulated_Heightfield_Trick_2/thumbnail.jpg
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 适合与 `Triangulated Heightfield Trick` 系列和 voxel traversal 样本建立相似关系。
+- 可作为 AI 生成“低多边形地形 / 三角网格高度场”时的算法参考。
+- 前端源码面板可突出 `trace` 函数和 `sampleHeightfield` 的关系。
 
 ## 结构化初稿来源
 

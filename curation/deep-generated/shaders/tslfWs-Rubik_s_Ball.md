@@ -8,29 +8,29 @@ source_url: https://www.shadertoy.com/view/tslfWs
 local_folder: assets/love-top-1000/000136-tslfWs-Rubik_s_Ball
 thumbnail: assets/love-top-1000/000136-tslfWs-Rubik_s_Ball/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_sound_animation
 draft_source: curation/generated/shaders/tslfWs-Rubik_s_Ball.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Rubik's Ball 主要归入 uncategorized: 未归类视觉效果。
+Rubik's Ball 是一个把 2x2 Rubik's cube 变成球形软壳的程序动画。缩略图里不是传统立方体，而是由彩色圆角方块拼成的球体，块之间有明显缝隙，整体做连续转动和带惯性的层旋转，材质偏软塑料/胶质。
 
 原始标签包括：sound, animation, momentum, rubiks。
 
-原始描述线索：Looping sequence of moves on a 2x2 Rubik's cube, with some follow through animation and sound. I've jumbled the parts so it looks a little more interesting. Uncomment '#define AA' if it's running slow
+原始描述线索：Looping sequence of moves on a 2x2 Rubik's cube, with some follow through animation and sound。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它包含 Sound pass。声音不是外部音频，而是每次魔方转动时生成短促噪声和高频敲击，和动画节拍共享 Common 中的 `LOOP_DURATION`、`MOVE_COUNT` 和 `moves`。
 
 ## 代码理解
 
-代码结构初判为 image + common + sound，复杂度为 high。
+代码结构为 Common + Image + Sound，复杂度为 high。Common 定义移动序列和四元数工具；Image 用 SDF raymarch 渲染球化魔方，并按 move 序列逐层旋转；Sound 根据当前 move 的 turns 强度生成点击/摩擦音。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive。
+主要技术归类为：SDF raymarching、quaternion rotation、piecewise puzzle animation、momentum/follow-through motion、rounded shell modeling、soft shadow、procedural sound synthesis。
 
 - GLSL 行数：528
 - GLSL 字节数：13119
-- 主要函数名：`almostIdentity`, `applyMomentum`, `applyMove`, `calcLookAtMatrix`, `calcNormal`, `circularOut`, `erot`, `fBox`, `iSphere`, `mainImage`, `mainSound`, `map`, `mapBox`, `momentum`, `momentumLoop`, `pR`, `pal`, `q_conj`, `q_slerp`, `qmul`, `rand`, `range`, `render`, `rotate_angle_axis`, `rotate_vector`, `smax`, `smin`, `softshadow`, `spectrum`, `srand`, `vmax`, `vmin`, `vmul`
+- 主要函数名：`applyMomentum`, `applyMove`, `mapBox`, `map`, `momentumLoop`, `qmul`, `q_slerp`, `rotate_vector`, `render`, `softshadow`, `mainSound`
 
 - bufferReads: 0
 - textureSamples: 0
@@ -49,30 +49,44 @@ Pass 结构如下：
 | Common | common | `common.glsl` | - | - |
 | Sound | sound | `sound.glsl` | - | - |
 
+核心链路：
+
+- Common 中 `moves[6]` 存 6 次移动，每项是 `axisX, axisY, axisZ, turns`。`LOOP_DURATION=5`，`MOVE_COUNT=6`，因此动画以 5 秒为一个循环。
+- Common 的 `qmul`、`rotate_vector`、`rotate_angle_axis`、`q_slerp` 负责四元数旋转和循环衔接。`q_slerp` 用于把上一轮终态反向插值回来，避免循环断点。
+- Image 的 `applyMove` 对某个 move 的参与侧进行层旋转：`animSide = vmax(p * -axis) > 0` 用位置判断哪半边不动，另一半按 easing 旋转。
+- `applyMomentum` 不直接旋转局部块，而是计算整体 follow-through 四元数。`momentumLoop` 叠加当前 loop、下一 loop 和终态补偿，让球体整体有惯性摆动。
+- `mapBox` 是核心 SDF。它先用若干 `pR` 把块位置打乱，再用最外侧 face 判断颜色；主体距离是一个偏移球壳 `length(p+offset)-.4`，再通过 `smax` 挖出 groove 和相邻块边界。
+- `map` 先处理鼠标视角，再给整体做自转，应用 `momentumLoop` 四元数，最后从后往前执行 6 个 `applyMove`，得到当前时刻的拼块位置。
+- `render` 先用 `iSphere` 求包围球入/出点，只在球内部 raymarch；命中后计算法线、主光、背光、Fresnel、specular 和 soft shadow。
+- `mainImage` 中可选 `AA` 分支同时做抗锯齿和轻微 motion blur，时间偏移来自每个 AA sample。
+- Sound 的 `mainSound` 取当前 move index 和 `turns`，用指数衰减噪声 `srand` 加一个高频正弦敲击，`volume=pow(turns/3,1.5)` 让大幅旋转更响。
+
 ## 重写简介
 
-Rubik's Ball 是一个以程序几何为核心的三维 shader。代码结构属于 image + common + sound，主要技术线索包括 raymarching / sphere tracing、volumetric rendering、lighting / material shading、temporal feedback / accumulation。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Rubik's Ball 是一个“魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本。它把 Rubik's cube 的层旋转逻辑压缩成位置判断和四元数变换，再把每个块做成球面圆角壳体，视觉上比普通 cube 更柔和。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节拍。
+- 对 SDF 空间坐标逐步应用 puzzle move，比显式管理每个 cubie 的状态更适合 shader。
+- `q_slerp` 做循环补偿，可以让复杂旋转动画无缝 loop。
+- 用包围球先裁剪 raymarch 区间，可以避免在空背景浪费大量步数。
+- 动作声不需要音频素材，短噪声加指数包络就能表达机械点击。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 这是视觉化 Rubik's 运动，不是完整可交互魔方求解器；move 序列固定。
+- 颜色和块排列被打乱用于视觉效果，不适合作为标准魔方状态教学。
+- Sound pass 只与转动节拍同步，没有真实碰撞/摩擦物理。
+- 依赖 Image/Sound 共享 Common 常量；本地查看器必须正确编译 Common 到两个 pass。
 - thumbnail: assets/love-top-1000/000136-tslfWs-Rubik_s_Ball/thumbnail.jpg
 - no external media dependency detected
-- contains sound pass; visual-only renderer will not fully validate it
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地 viewer 可作为 sound pass + procedural animation 的验证样本。
+- 如果后续做改写，可把 `moves` 替换为用户指定序列，保留四元数和 SDF 建模框架。
+- 适合归入 raymarching-sdf、patterns-geometry、audio-sound、visual-composition。
 
 ## 结构化初稿来源
 
