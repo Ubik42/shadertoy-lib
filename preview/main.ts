@@ -548,6 +548,22 @@ function shaderSequenceFor(entry: CatalogEntry): number {
   return index >= 0 ? index + 1 : 0;
 }
 
+function shaderUrlFor(entry: CatalogEntry): string {
+  return entry.url ?? `https://www.shadertoy.com/view/${entry.id}`;
+}
+
+function renderShaderTitle(entry: CatalogEntry): void {
+  title.textContent = '';
+  const titleLink = document.createElement('a');
+  titleLink.className = 'shader-title-link';
+  titleLink.href = shaderUrlFor(entry);
+  titleLink.target = '_blank';
+  titleLink.rel = 'noreferrer';
+  titleLink.textContent = entry.name;
+  titleLink.title = `打开 Shadertoy: ${entry.id}`;
+  title.appendChild(titleLink);
+}
+
 function taxonomyLabel(path: string): string {
   return taxonomyNodeByPath.get(path)?.label ?? path;
 }
@@ -1663,12 +1679,12 @@ async function loadShader(entry: CatalogEntry, updateUrl = false): Promise<void>
 
   window.__shaderPreviewReady = { id: entry.id, ok: false, message: 'loading' };
   status.textContent = '正在加载 shader...';
-  title.textContent = entry.name;
+  renderShaderTitle(entry);
   subtitleText.textContent = subtitleFor(entry);
   metaText.textContent = `#${shaderSequenceFor(entry)} | ${entry.author} | ${entry.likes} 赞 | ${entry.views} 浏览 | ${entry.tags.join(', ')}`;
   capabilityRow.innerHTML = '';
   renderCapabilityPills(capabilityRow, capability);
-  link.href = entry.url ?? `https://www.shadertoy.com/view/${entry.id}`;
+  link.href = shaderUrlFor(entry);
   link.textContent = entry.id;
 
   if (currentRenderer) {

@@ -75,6 +75,21 @@ select {
   letter-spacing: 0;
 }
 
+.toolbar .shader-title-link {
+  color: #f3f0e8;
+  font: inherit;
+  line-height: inherit;
+  text-decoration: none;
+  white-space: normal;
+}
+
+.toolbar .shader-title-link:hover,
+.toolbar .shader-title-link:focus-visible {
+  color: #7ac7b8;
+  text-decoration: underline;
+  outline: none;
+}
+
 .sidebar-header p,
 .toolbar p,
 .description,
