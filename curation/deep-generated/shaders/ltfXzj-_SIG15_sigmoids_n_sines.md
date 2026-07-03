@@ -8,66 +8,52 @@ source_url: https://www.shadertoy.com/view/ltfXzj
 local_folder: assets/love-top-1000/000130-ltfXzj-_SIG15_sigmoids_n_sines
 thumbnail: assets/love-top-1000/000130-ltfXzj-_SIG15_sigmoids_n_sines/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_sigmoids_sines_2d
 draft_source: curation/generated/shaders/ltfXzj-_SIG15_sigmoids_n_sines.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：[SIG15] sigmoids n sines 主要归入 uncategorized: 未归类视觉效果。
+画面是强烈的 2D 迷幻抽象形变：绿色、白色、红色和黑色的连续带状区域像液体/人体轮廓一样扭曲，中心有高对比边缘。它不是反馈 buffer，而是纯程序数学函数反复组合出的单 pass 图案。
 
-原始标签包括：procedural, 2d, psychedelic。
-
-原始描述线索：improvised some psychedelic nonsense... getting 2001 and enter the void vibes
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：procedural, 2d, psychedelic。原始描述说是即兴的 psychedelic nonsense，有 2001 和 Enter the Void 的感觉。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass，没有外部输入。代码很短，核心只有 `sigmoid()`、`iter()`、`scene()` 和 `mainImage()`。
 
-主要技术归类为：fractal-iteration: fractal iteration / folding；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter。
+`sigmoid(x)` 使用 `x/(1+abs(x))`，把任意值压到有限范围。`iter(p, a, wt, ws, t, m, stereo)` 构造四个 phase，使用时间频率 `wt`、空间频率 `ws`、角度 `a`、局部 zoom 和 stereo/pan 偏移生成四组 sine，再把它们求和后过 sigmoid。
 
-- GLSL 行数：118
-- GLSL 字节数：4042
-- 主要函数名：`iter`, `mainImage`, `scene`, `sigmoid`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 0
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+`scene()` 不是循环写法，而是手工串起 `p0` 到 `p13`：反复把上一次的函数值当成下一次的 `m` 或除数，形成非线性反馈感。颜色由若干 `p` 值组合成 r/g/b，并用 `canary = min(abs(p1), abs(p2), ...)` 找接近零的边界，再用很陡的 sigmoid 把边界压暗/提边。`mainImage()` 对 `scene()` 采样 9 次，既做抗锯齿也做极小时间偏移的 motion blur。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | - | - |
+| Image | image | `image.glsl` | - | 0:4dfGRr |
 
 ## 重写简介
 
-[SIG15] sigmoids n sines 是一个[SIG15] sigmoids n sines 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding、temporal feedback / accumulation、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个纯数学 2D procedural 条目。它的重点是用 sigmoid 限幅、sine 相位组、手写递归式变量依赖和多采样时间偏移，制造类似反馈/液体的迷幻结构，而不需要真正的 buffer feedback。
 
 ## 可复用技巧
 
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- `x/(1+abs(x))` 是便宜稳定的软限幅函数，适合把激烈函数压回可显示范围。
+- 多个 phase 错开的 sine 叠加，可以得到比单层 sin 更复杂的流动图案。
+- 把前一步输出作为下一步参数，能在单 pass 内模拟“递归反馈”的视觉。
+- 9 次轻微空间和时间偏移采样，可以同时处理抗锯齿和 motion blur。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000130-ltfXzj-_SIG15_sigmoids_n_sines/thumbnail.jpg
-- no external media dependency detected
+- 参数高度即兴，缺少可解释的场景语义，适合作视觉参考多于工程模板。
+- 没有明确 license，知识库中按学习分析条目处理。
+- 自动分类曾误判为 temporal feedback，需要在索引里区分“数学反馈感”和“真实 buffer feedback”。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 与真正 self-feedback shader 对比，整理“单 pass 非线性递归 vs 多 pass 历史反馈”。
+- 归到 2D procedural / psychedelic / sigmoid-shaping 主题。
+- 若做前端展示，可补充动态预览，因为静态缩略图很难表现时间流动。
 
 ## 结构化初稿来源
 

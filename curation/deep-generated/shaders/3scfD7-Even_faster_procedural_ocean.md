@@ -8,38 +8,25 @@ source_url: https://www.shadertoy.com/view/3scfD7
 local_folder: assets/love-top-1000/000122-3scfD7-Even_faster_procedural_ocean
 thumbnail: assets/love-top-1000/000122-3scfD7-Even_faster_procedural_ocean/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_fast_procedural_ocean
 draft_source: curation/generated/shaders/3scfD7-Even_faster_procedural_ocean.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Even faster procedural ocean 主要归入 water-ocean: 水体 / 海面；cloud-sky-atmosphere: 云 / 天空 / 大气。
+画面是极简程序海面：低机位看向蓝色天空和强白色太阳，海面本身在缩略图里接近蓝灰渐变。它是快速海浪/大气反射算法，不是复杂景观场景。
 
-原始标签包括：waves, sea, water, ocean, seascape, scape。
-
-原始描述线索：This is a slightly improved version of [url=https://www.shadertoy.com/view/MdXyzX]"Very fast procedural ocean"[/url]. The precision of the rendering decreases as the distance from the camera increases.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：waves, sea, water, ocean, seascape, scape。描述说明它是 Very fast procedural ocean 的改进版，远处渲染精度会降低。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass，没有外部输入。源码没有明显 license 声明。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；simulation: simulation / iterative state；postprocess: postprocess / screen filter。
+海面高度由 `getwaves(position, iterations)` 生成。它循环若干次调用 `wavedx()`，每次用不同方向、frequency、speed 和 weight 叠加 `exp(sin(x)-1.0)` 形式的波；同时用波导数 `dx` 推动 position，形成类似 choppy wave 的拖拽效果。`ITERATIONS_RAYMARCH=13` 用于交点查找，`ITERATIONS_NORMAL=48` 用于法线质量。
 
-- GLSL 行数：165
-- GLSL 字节数：5718
-- 主要函数名：`aces_tonemap`, `extra_cheap_atmosphere`, `getRay`, `getatm`, `getwaves`, `intersectPlane`, `mainImage`, `normal`, `raymarchwater`, `rotmat`, `sun`, `wavedx`
+`raymarchwater(camera, start, end, depth)` 在水面上界和水底平面之间沿射线推进。每步在当前位置计算海浪高度 `h = getwaves(pos.xz*0.1)*depth - depth`，如果高度加随距离增大的 epsilon 超过当前 y，就返回交点距离；否则沿射线按 `pos.y - h` 继续推进。这个方法不是普通 SDF，而是水面高度场的快速交点搜索。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 2
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 8
-- derivativeMentions: 0
+`normal()` 用相邻高度差生成法线。天空由 `extra_cheap_atmosphere()` 和 `sun()` 给出，海面颜色只计算 Fresnel 后的天空/太阳反射，并使用 ACES tonemap。`getRay()` 支持鼠标旋转相机，小分辨率下会跳过旋转。
 
 Pass 结构如下：
 
@@ -49,25 +36,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-Even faster procedural ocean 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、simulation / iterative state。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个追求速度的单 pass 程序海面。它用多层指数正弦波构造高度场，用快速 heightfield raymarch 找交点，再用 Fresnel 反射天空和太阳。适合作海面算法的轻量参考。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 海面高度场不一定要 SDF，可以在上/下平面之间用高度误差推进。
+- 交点搜索和法线计算可以使用不同迭代数，平衡速度和高光质量。
+- `exp(sin(x)-1)` 类型波形比普通 sin 更尖锐，适合做 choppy wave。
+- Fresnel 反射天空加 ACES tonemap，是低成本海面观感的核心。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000122-3scfD7-Even_faster_procedural_ocean/thumbnail.jpg
-- no external media dependency detected
+- 只渲染反射，没有水下散射、泡沫、岸线、折射或物体交互。
+- 远距离精度会主动下降，适合背景海面，不适合近景浪花。
+- 当前本地源码未见明确开源许可证，知识库中按学习分析条目处理。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 与 Seascape、Very fast procedural ocean 等条目对比波函数、raymarch 和 tonemap。
+- 前端索引加入 `heightfield water`, `fast ocean`, `fresnel reflection`。
+- 如果做 shader 改写，可优先暴露 sun direction、wave iterations、water depth。
 
 ## 结构化初稿来源
 

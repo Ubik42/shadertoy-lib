@@ -7,9 +7,9 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Initial-analysis drafts: 171
+- Initial-analysis drafts: 163
 - P0: 0
-- P1: 40
+- P1: 32
 - P2: 131
 
 ## Priority Counts
@@ -17,17 +17,17 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 40 |
+| P1 | 32 |
 | P2 | 131 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| new-batch-tail | 111 |
-| new-batch-mid-ranked | 60 |
-| complex-technique | 51 |
-| multi-pass-feedback | 28 |
+| new-batch-tail | 108 |
+| new-batch-mid-ranked | 55 |
+| complex-technique | 48 |
+| multi-pass-feedback | 23 |
 | audio-runtime | 9 |
 | media-runtime | 5 |
 | preview-gap | 4 |
@@ -38,14 +38,6 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 | Priority | Score | Sequence | Shader | ID | Categories | Reasons |
 |---|---:|---:|---|---|---|---|
-| P1 | 42 | 750 | [Menger Sponge<br>分形结构或迭代形体效果](../curation/deep-generated/shaders/4sX3Rn-Menger_Sponge.md) | 4sX3Rn | multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 750).<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 42 | 813 | [[SIG15] sigmoids n sines<br>[SIG15] sigmoids n sines 是一个[SI...](../curation/deep-generated/shaders/ltfXzj-_SIG15_sigmoids_n_sines.md) | ltfXzj | multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 813).<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 42 | 832 | [GM Shaders: CRT<br>GM Shaders: CRT 相关的程序视觉效果](../curation/deep-generated/shaders/DtscRf-GM_Shaders_CRT.md) | DtscRf | multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 832).<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 42 | 844 | [Fourier - interpolation<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/4lGSDw-Fourier_-_interpolation.md) | 4lGSDw | multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 844).<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 42 | 847 | [Shadering Chameleon V2.0<br>分形结构或迭代形体效果](../curation/deep-generated/shaders/Msc3z8-Shadering_Chameleon_V2.0.md) | Msc3z8 | multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 847).<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 42 | 873 | [Flying into digital tunnel<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/wsGSRz-Flying_into_digital_tunnel.md) | wsGSRz | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 873).<br>Simulation / fluid draft needs first-pass source explanation.<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
-| P1 | 42 | 898 | [Even faster procedural ocean<br>程序化水体或海面效果](../curation/deep-generated/shaders/3scfD7-Even_faster_procedural_ocean.md) | 3scfD7 | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 898).<br>Simulation / fluid draft needs first-pass source explanation.<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
-| P1 | 42 | 904 | [Re-entry<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/4dGyRh-Re-entry.md) | 4dGyRh | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 904).<br>Simulation / fluid draft needs first-pass source explanation.<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
 | P1 | 42 | 916 | [Night's Backbone<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/fdyfDm-Night_s_Backbone.md) | fdyfDm | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 916).<br>Simulation / fluid draft needs first-pass source explanation.<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
 | P1 | 40 | 731 | [Elevated coast<br>程序化水体或海面效果](../curation/deep-generated/shaders/4l23Rh-Elevated_coast.md) | 4l23Rh | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 731).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
 | P1 | 40 | 734 | [Soap bubbles 2D<br>Soap bubbles 2D 相关的程序视觉效果](../curation/deep-generated/shaders/llsSDf-Soap_bubbles_2D.md) | llsSDf | audio-runtime, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 734).<br>Contains sound pass; first analysis should describe audio output. |
@@ -158,5 +150,13 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P2 | 24 | 860 | [Video Glitch<br>Video Glitch 相关的程序视觉效果](../curation/deep-generated/shaders/XtK3W3-Video_Glitch.md) | XtK3W3 | media-runtime, new-batch-tail | Tail of newly expanded corpus (sequence 860).<br>Uses dynamic media or volume input. |
 | P2 | 24 | 884 | [Gameboy<br>文字、UI 或交互游戏类 shader](../curation/deep-generated/shaders/XdlGzr-Gameboy_.md) | XdlGzr | audio-runtime, new-batch-tail | Tail of newly expanded corpus (sequence 884).<br>Uses audio input; first analysis should verify whether code actually samples it. |
 | P2 | 24 | 973 | [Audio Eclipse<br>Audio Eclipse 相关的程序视觉效果](../curation/deep-generated/shaders/MdsXWM-Audio_Eclipse.md) | MdsXWM | audio-runtime, new-batch-tail | Tail of newly expanded corpus (sequence 973).<br>Uses audio input; first analysis should verify whether code actually samples it. |
-| ... | ... | ... | ... | ... | ... | 51 more in JSON report |
+| P2 | 24 | 993 | [Fractal Audio 01<br>分形结构或迭代形体效果](../curation/deep-generated/shaders/llB3W1-Fractal_Audio_01.md) | llB3W1 | audio-runtime, new-batch-tail | Tail of newly expanded corpus (sequence 993).<br>Uses audio input; first analysis should verify whether code actually samples it. |
+| P2 | 14 | 854 | [Hexagon X5<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/4cVfWG-Hexagon_X5.md) | 4cVfWG | new-batch-tail | Tail of newly expanded corpus (sequence 854). |
+| P2 | 14 | 857 | [Server Room<br>分形结构或迭代形体效果](../curation/deep-generated/shaders/MdySzc-Server_Room.md) | MdySzc | new-batch-tail | Tail of newly expanded corpus (sequence 857). |
+| P2 | 14 | 858 | [Beneath the Sea<br>程序化水体或海面效果](../curation/deep-generated/shaders/4ljXWh-Beneath_the_Sea.md) | 4ljXWh | new-batch-tail | Tail of newly expanded corpus (sequence 858). |
+| P2 | 14 | 861 | [Gradient Flow<br>程序化水体或海面效果](../curation/deep-generated/shaders/wdyczG-Gradient_Flow.md) | wdyczG | new-batch-tail | Tail of newly expanded corpus (sequence 861). |
+| P2 | 14 | 862 | [liquid warp<br>liquid warp 相关的程序视觉效果](../curation/deep-generated/shaders/wtXXD2-liquid_warp.md) | wtXXD2 | new-batch-tail | Tail of newly expanded corpus (sequence 862). |
+| P2 | 14 | 870 | [Crypt Roots<br>Crypt Roots 相关的程序视觉效果](../curation/deep-generated/shaders/wdXSWn-Crypt_Roots.md) | wdXSWn | new-batch-tail | Tail of newly expanded corpus (sequence 870). |
+| P2 | 14 | 876 | [Bim Boom Bam<br>Bim Boom Bam 相关的程序视觉效果](../curation/deep-generated/shaders/lcKGRc-Bim_Boom_Bam.md) | lcKGRc | new-batch-tail | Tail of newly expanded corpus (sequence 876). |
+| ... | ... | ... | ... | ... | ... | 43 more in JSON report |
 

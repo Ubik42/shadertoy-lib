@@ -8,38 +8,25 @@ source_url: https://www.shadertoy.com/view/wsGSRz
 local_folder: assets/love-top-1000/000123-wsGSRz-Flying_into_digital_tunnel
 thumbnail: assets/love-top-1000/000123-wsGSRz-Flying_into_digital_tunnel/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_digital_tunnel_cc_by_3
 draft_source: curation/generated/shaders/wsGSRz-Flying_into_digital_tunnel.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Flying into digital tunnel 主要归入 space-astronomy: 太空 / 星云 / 行星；geometry-sdf-demo: 程序几何 / SDF 示例。
+画面是高速飞入的数字隧道：橙色和青蓝色线段沿镜头方向拉伸，中心有强烈透视收束和雾化 bloom，类似 stock motion graphic 的科技穿梭通道。
 
-原始标签包括：sdf, digital, tunel, stockchallenge。
-
-原始描述线索：Shutterstock challenge! It has some bugs, but I'm happy with the result :) Coding timelapse: https://youtu.be/QPWSkuW53Qs Stock video: https://www.shutterstock.com/pl/video/clip-1026647174-motion-graphic-4k-seamless-loop-flying-into
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：sdf, digital, tunel, stockchallenge。描述说明它是 Shutterstock challenge，并给出 timelapse 和参考 stock video 链接。
 
 ## 代码理解
 
-代码结构初判为 image + common，复杂度为 medium。
+这是 Common + Image 的结构。Common 定义常量、hash 函数和 rotation helper；Image pass 完成重复盒体 SDF、圆柱边界和镜头飞行。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；simulation: simulation / iterative state；postprocess: postprocess / screen filter。
+`repeatBoxSDF(point)` 先按 `LINE_SPACE` 和 `LINE_LENGTH` 找当前所在网格 cell，再遍历附近 3x3x3 个 cell。每个 cell 使用 `hash33()` 生成偏移、长度和颜色，创建一个非常细的 box 线段；函数返回最近线段的颜色和距离。
 
-- GLSL 行数：198
-- GLSL 字节数：6010
-- 主要函数名：`boxSDF`, `castPlanePoint`, `cylinderSDF`, `hash12`, `hash22`, `hash33`, `mainImage`, `multiplyObjects`, `objectSDF`, `planeSDF`, `rayMarch`, `repeatBoxSDF`, `spaceBounding`
+`objectSDF(point)` 先用 `spaceBounding(point)` 给通道中心线增加 z 方向弯曲，再把重复线段和外部圆柱 `BOUNDING_CYLINDER`、内部空洞 `INSIDE_CYLINDER` 做 `max()` 交集，形成中间空、外圈有线段的管道。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 4
-- noiseMentions: 2
-- raymarchMentions: 2
-- sdfMentions: 12
-- lightingMentions: 3
-- derivativeMentions: 0
+`rayMarch()` 不是只找一次命中，而是在 60 步内沿 SDF 步进时持续累加近场颜色：距离越接近线段、越靠近镜头雾范围，颜色贡献越强。`mainImage()` 根据当前时间构造沿隧道中心移动的相机，并用前后两个时间点的中心差值推导飞行方向，保证相机沿弯曲通道朝前。
 
 Pass 结构如下：
 
@@ -50,25 +37,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-Flying into digital tunnel 是一个太空、星云或天体视觉效果。代码结构属于 image + common，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个清楚的程序化数字隧道。它用重复细 box 作为光线段，再通过圆柱边界裁剪成管道，最后在 raymarch 过程中累积颜色和雾，制造高速飞行的运动图形效果。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 对无限隧道，重复空间 + 附近 cell 搜索比真正存储线段数组更适合 shader。
+- 外圆柱和内圆柱可用 `max()` 与线段 SDF 相交，快速得到管道形状。
+- 相机方向可以由“当前中心到未来中心”的差分得到，适合沿弯曲路径飞行。
+- 在 march 过程中持续累积近场 glow，比只在命中点上色更适合线状光隧道。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000123-wsGSRz-Flying_into_digital_tunnel/thumbnail.jpg
-- no external media dependency detected
+- 没有真实 motion blur，速度感主要来自线段透视和雾化 bloom。
+- 颜色和线段密度完全由 hash 控制，艺术可控性有限。
+- 授权为 CC BY 3.0，复用时需要署名。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 与其它 tunnel / warp speed 条目建立交叉引用。
+- 前端索引加入 `digital tunnel`, `repeated boxes`, `cylindrical clipping`, `cc-by-3`。
+- 可补动态图或多帧截图，静态图难以体现沿路径飞行。
 
 ## 结构化初稿来源
 

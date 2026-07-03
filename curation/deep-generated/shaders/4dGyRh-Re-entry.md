@@ -8,38 +8,25 @@ source_url: https://www.shadertoy.com/view/4dGyRh
 local_folder: assets/love-top-1000/000121-4dGyRh-Re-entry
 thumbnail: assets/love-top-1000/000121-4dGyRh-Re-entry/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_reentry_volume_cc_by_nc_sa
 draft_source: curation/generated/shaders/4dGyRh-Re-entry.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Re-entry 主要归入 space-astronomy: 太空 / 星云 / 行星；abstract-pattern: 抽象图案 / 程序纹理；fluid-smoke-particles: 流体 / 烟雾 / 粒子。
+画面是太空中高速重返大气的火球/陨石：前方是紫白色核心，后方拖着橙红色体积火焰和粒子尾迹，背景有星空。它属于体积渲染、噪声火焰和几何交互结合的单 pass 场景。
 
-原始标签包括：space, particles, volumetric, stars。
-
-原始描述线索：multi-layer volumetric rendering and geometry interaction. Getting 60fps in full-screen let me know if you get less and what's your gpu.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：space, particles, volumetric, stars。原始描述说明它是 multi-layer volumetric rendering and geometry interaction，并询问全屏 60fps 的 GPU 表现。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass。源码声明 CC BY-NC-SA 3.0，内部使用了 Dave Hoskins 的 MIT hash。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading。
+实体核心由 `map()` 定义：把点送入 `objmov()` 做随时间旋转，再以球体距离 `length(p)-1` 为基础，叠加 `trids(p*1.2)*.7` 的三角格噪声凹凸，形成燃烧核心表面。`march()` 对这个几何体做最多 `ITR=35` 步的 raymarch，`normal()` 和 `curv()` 用距离场差分求法线与曲率，用于强调发热边缘。
 
-- GLSL 行数：270
-- GLSL 字节数：7025
-- 主要函数名：`curv`, `gradm`, `hash33`, `mainImage`, `map`, `map2`, `mapVol`, `mapVol2`, `march`, `marchVol`, `marchVol2`, `mm2`, `normal`, `objmov`, `stars`, `tri`, `tri2`, `tri3`, `triNoise3d`, `trids`
+体积层有两套。`mapVol()` 是主火球/尾焰体积，使用 `triNoise3d()`、`gradm()` 和 y/xz 的形状窗口控制密度；`marchVol()` 沿射线 25 步前向合成，颜色在橙红和蓝白之间根据局部梯度变化，并用几何 hit distance `mt` 做遮挡。`mapVol2()`/`marchVol2()` 是粒子/碎屑层，密度更尖、更短，增强尾部颗粒感。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 5
-- noiseMentions: 1
-- raymarchMentions: 3
-- sdfMentions: 11
-- lightingMentions: 2
-- derivativeMentions: 0
+`stars()` 用多尺度 hash 在远处生成星点。`mainImage()` 固定鼠标视角，先 march 几何，再按几何距离决定体积最大步进范围；如果击中核心，会用 normal、curvature、friction-like dot 和 triNoise 给核心着色，再叠加主火焰与粒子体积。
 
 Pass 结构如下：
 
@@ -49,25 +36,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-Re-entry 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、volumetric rendering、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个单 pass 的重返大气体积火球。它把可 raymarch 的燃烧核心、主尾焰体积、粒子体积和星空背景叠在同一条射线路径上，适合学习“几何命中距离如何限制体积合成”的写法。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用密度场积分塑造云、雾、烟或体积光。
+- 几何核心和体积尾焰可以共享同一射线，先求几何距离，再限定体积 marching 的终点。
+- 三角噪声 `triNoise3d()` 比普通 value noise 更锐利，适合火焰、等离子、碎屑尾迹。
+- 用曲率 `curv()` 调亮几何边缘，可以强化炽热外壳。
+- 多层体积可拆成主火焰和粒子层，颜色、密度和步长分别控制。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000121-4dGyRh-Re-entry/thumbnail.jpg
-- no external media dependency detected
+- 单 pass 中体积和几何都较重，低端设备可能无法稳定 60fps。
+- 视角在源码里基本固定，鼠标输入被常量覆盖，交互性有限。
+- 授权为 CC BY-NC-SA 3.0，复用时要遵守署名、非商业、相同方式共享。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 与火焰、星空和体积云条目交叉引用，标注 `tri-noise volume`。
+- 前端可截图分层说明：stars、core geometry、main volume、particle volume。
+- 如果本地 renderer 支持分帧调试，可单独打开/关闭 `marchVol` 与 `marchVol2` 对比。
 
 ## 结构化初稿来源
 

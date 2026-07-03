@@ -77,17 +77,22 @@
       "reviewed_visual_and_code_cc0_crystal": 1,
       "reviewed_visual_and_code_cc0_tutorial": 1,
       "reviewed_visual_and_code_cc0_water_heightmap": 1,
+      "reviewed_visual_and_code_chameleon_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_codegolf_waveform": 1,
       "reviewed_visual_and_code_coord_system_intersection_mit": 1,
       "reviewed_visual_and_code_crater_planet_buffer": 1,
+      "reviewed_visual_and_code_crt_multipass_tutorial": 1,
       "reviewed_visual_and_code_cubemap_precompute": 1,
+      "reviewed_visual_and_code_digital_tunnel_cc_by_3": 1,
       "reviewed_visual_and_code_eroded_terrain_noise_mit_mixed": 1,
       "reviewed_visual_and_code_escherwave_feedback": 1,
+      "reviewed_visual_and_code_fast_procedural_ocean": 1,
       "reviewed_visual_and_code_feedback_cellular_fluid": 1,
       "reviewed_visual_and_code_feedback_fractal_cubes_restricted": 1,
       "reviewed_visual_and_code_feedback_refraction": 1,
       "reviewed_visual_and_code_feedback_simulation": 1,
       "reviewed_visual_and_code_feedback_water_room": 1,
+      "reviewed_visual_and_code_fourier_interpolation_mit": 1,
       "reviewed_visual_and_code_fractal_reflection": 1,
       "reviewed_visual_and_code_free": 1,
       "reviewed_visual_and_code_glowing_offset_triangles": 1,
@@ -104,6 +109,7 @@
       "reviewed_visual_and_code_keyboard_input_demo": 1,
       "reviewed_visual_and_code_keyboard_pause_menu_restricted": 1,
       "reviewed_visual_and_code_kleinian_path_traced_feedback": 1,
+      "reviewed_visual_and_code_menger_sponge_mit": 1,
       "reviewed_visual_and_code_mike_iq_restricted": 1,
       "reviewed_visual_and_code_minkowski_tube_no_raymarch": 1,
       "reviewed_visual_and_code_mis_direct_lighting": 1,
@@ -129,6 +135,7 @@
       "reviewed_visual_and_code_raymarch_vehicle": 1,
       "reviewed_visual_and_code_raymarching_tutorial_part2": 1,
       "reviewed_visual_and_code_raytracer_ik": 1,
+      "reviewed_visual_and_code_reentry_volume_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_refraction_raymarch": 1,
       "reviewed_visual_and_code_refractive_crystal_volume": 1,
       "reviewed_visual_and_code_repelling_spheres_iq_restricted": 1,
@@ -145,6 +152,7 @@
       "reviewed_visual_and_code_sdf_texture_font_cc0": 1,
       "reviewed_visual_and_code_sdf_truchet": 1,
       "reviewed_visual_and_code_shader_sound": 1,
+      "reviewed_visual_and_code_sigmoids_sines_2d": 1,
       "reviewed_visual_and_code_simple_path_tracer_restricted": 1,
       "reviewed_visual_and_code_simulation": 4,
       "reviewed_visual_and_code_smoke_ring_texture_noise": 1,
@@ -182,16 +190,16 @@
       "reviewed_visual_and_code_voxel_pacman": 1,
       "reviewed_visual_and_code_wave_feedback_blackholes": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "structured_draft_from_generated_card": 171
+      "structured_draft_from_generated_card": 163
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 773
+        "count": 781
       },
       {
         "id": "cc_by_nc_sa",
-        "count": 42
+        "count": 44
       },
       {
         "id": "restricted_source",
@@ -202,22 +210,22 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 445
+        "count": 448
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 798
+        "count": 795
       },
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 531
+        "count": 530
       },
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 189
+        "count": 185
       },
       {
         "id": "volumetric-clouds",
@@ -232,7 +240,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 773
+        "count": 769
       },
       {
         "id": "path-tracing",
@@ -247,47 +255,47 @@
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 328
+        "count": 325
       },
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 178
+        "count": 176
       },
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 425
+        "count": 426
       },
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 305
+        "count": 307
       },
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 230
+        "count": 229
       },
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 327
+        "count": 331
       },
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 790
+        "count": 785
       },
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 122
+        "count": 123
       },
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 621
+        "count": 620
       }
     ],
     "pass_types": [

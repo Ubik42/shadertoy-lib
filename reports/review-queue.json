@@ -5,13 +5,13 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 417,
+    "queued_count": 418,
     "p0": 1,
     "p1": 136,
-    "p2": 280
+    "p2": 281
   },
   "counts_by_category": {
-    "complex-technique": 300,
+    "complex-technique": 301,
     "multi-pass-feedback": 234,
     "top-200-audit": 200,
     "second-pass-reviewed": 162,
@@ -20,12 +20,12 @@
     "interaction-audit": 75,
     "missing-media": 73,
     "preview-or-render-issue": 52,
-    "rights-risk-review": 28
+    "rights-risk-review": 29
   },
   "counts_by_priority": {
     "P0": 1,
     "P1": 136,
-    "P2": 280
+    "P2": 281
   },
   "queue": [
     {
@@ -16648,6 +16648,51 @@
       },
       "missing_media_inputs": [],
       "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "4dGyRh",
+      "name": "Re-entry",
+      "zh_subtitle": "单 pass 的重返大气体积火球",
+      "author": "nimitz",
+      "likes": 121,
+      "sequence": 904,
+      "priority": "P2",
+      "score": 26,
+      "categories": [
+        "complex-technique",
+        "rights-risk-review"
+      ],
+      "reasons": [
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Rights/status flags require reuse caution."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4dGyRh",
+      "document_path": "curation/deep-generated/shaders/4dGyRh-Re-entry.md",
+      "local_folder": "assets/love-top-1000/000121-4dGyRh-Re-entry",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_reentry_volume_cc_by_nc_sa",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "interaction-game-ui"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "cc_by_nc_sa",
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false

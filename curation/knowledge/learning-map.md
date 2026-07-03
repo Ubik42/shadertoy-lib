@@ -118,21 +118,21 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 
 | Topic | Count | Page |
 |---|---:|---|
-| Shader 基础与坐标系统 | 445 | [open](topics/shader-fundamentals.md) |
-| Raymarching / SDF | 798 | [open](topics/raymarching-sdf.md) |
-| Procedural Noise / fBM | 531 | [open](topics/procedural-noise.md) |
-| Fractal / Folding | 189 | [open](topics/fractal-folding.md) |
+| Shader 基础与坐标系统 | 448 | [open](topics/shader-fundamentals.md) |
+| Raymarching / SDF | 795 | [open](topics/raymarching-sdf.md) |
+| Procedural Noise / fBM | 530 | [open](topics/procedural-noise.md) |
+| Fractal / Folding | 185 | [open](topics/fractal-folding.md) |
 | Volumetric / Clouds / Atmosphere | 384 | [open](topics/volumetric-clouds.md) |
 | Water / Terrain / Nature | 244 | [open](topics/water-terrain-nature.md) |
-| Lighting / Materials | 773 | [open](topics/lighting-materials.md) |
+| Lighting / Materials | 769 | [open](topics/lighting-materials.md) |
 | Path Tracing / Ray Tracing | 101 | [open](topics/path-tracing.md) |
 | Postprocess / Image Filter | 392 | [open](topics/postprocessing.md) |
-| Multi-pass / Feedback | 328 | [open](topics/multi-pass-feedback.md) |
-| Simulation / Fluid State | 178 | [open](topics/simulation-fluid.md) |
-| Patterns / Geometry / Tiling | 425 | [open](topics/patterns-geometry.md) |
-| Space / Fire / Energy | 305 | [open](topics/space-energy.md) |
-| Audio / Sound | 230 | [open](topics/audio-sound.md) |
-| Interaction / Game / UI | 327 | [open](topics/interaction-game-ui.md) |
-| Texture / Media Sampling | 790 | [open](topics/texture-media.md) |
-| Optimization / Code Golf | 122 | [open](topics/optimization-code-golf.md) |
-| Visual Composition / Style | 621 | [open](topics/visual-composition.md) |
+| Multi-pass / Feedback | 325 | [open](topics/multi-pass-feedback.md) |
+| Simulation / Fluid State | 176 | [open](topics/simulation-fluid.md) |
+| Patterns / Geometry / Tiling | 426 | [open](topics/patterns-geometry.md) |
+| Space / Fire / Energy | 307 | [open](topics/space-energy.md) |
+| Audio / Sound | 229 | [open](topics/audio-sound.md) |
+| Interaction / Game / UI | 331 | [open](topics/interaction-game-ui.md) |
+| Texture / Media Sampling | 785 | [open](topics/texture-media.md) |
+| Optimization / Code Golf | 123 | [open](topics/optimization-code-golf.md) |
+| Visual Composition / Style | 620 | [open](topics/visual-composition.md) |

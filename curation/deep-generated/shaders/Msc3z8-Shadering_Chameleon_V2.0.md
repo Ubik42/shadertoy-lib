@@ -8,38 +8,25 @@ source_url: https://www.shadertoy.com/view/Msc3z8
 local_folder: assets/love-top-1000/000126-Msc3z8-Shadering_Chameleon_V2.0
 thumbnail: assets/love-top-1000/000126-Msc3z8-Shadering_Chameleon_V2.0/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_chameleon_cc_by_nc_sa
 draft_source: curation/generated/shaders/Msc3z8-Shadering_Chameleon_V2.0.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Shadering Chameleon V2.0 主要归入 fractal-form: 分形形体；abstract-pattern: 抽象图案 / 程序纹理；creature-character: 生物 / 角色 / 有机体；postprocess-image: 后处理 / 图像滤镜。
+画面是一个程序建模的变色龙趴在显示器背后，地面有棋盘网格，屏幕上显示 Mandelbrot/电视效果。变色龙身体是螺旋尾巴、弯曲躯干和头部组合，整体是带动画和边缘抗锯齿优化的 SDF 角色场景。
 
-原始标签包括：cute, mandelbrot, spiral, antialiasing, checkerboard, animation, edge, chameleon。
-
-原始描述线索：Antialiasing only on edges - use 2 technics to find inner and outter edge pixels Decomment "#define SHOW_EDGES" to see where antialiasing is applied
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：cute, mandelbrot, spiral, antialiasing, checkerboard, animation, edge, chameleon。原始描述强调只在边缘做 antialiasing，并可打开 `SHOW_EDGES` 查看抗锯齿位置。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass，没有外部输入。源码开头声明 CC BY-NC-SA 3.0。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+建模部分由 `spiralTail()`、`body()`、`head()`、`support()` 和 `map()` 组成。尾巴和身体使用极坐标/对数螺旋形状，头部用多个隐式体组合出眼睛和头型，四肢用改造过的 `sdCapsule()`。`support()` 同时生成显示器支架、背板和地面相关几何，材质 id 用负值区分屏幕、背面、地面、支架等。
 
-- GLSL 行数：492
-- GLSL 字节数：15661
-- 主要函数名：`body`, `calcAO`, `calcNormal`, `castRay`, `doBumpMap`, `hash`, `head`, `intersectSphere`, `isGridLine`, `mainImage`, `mandelbrot`, `map`, `min2`, `render`, `screen`, `sdCapsule`, `smin`, `softshadow`, `spiralTail`, `support`, `tex3D`, `udRoundBox`
+性能优化很明确：`intersectSphere()` 先检测射线是否可能碰到变色龙，只有命中包围球时才在 `map()` 中计算高成本角色 SDF；否则只计算地面和显示器。`castRay()` 最多 `RAY_STEP=48` 步，并用 `EDGE_WIDTH` 和 `hmin` 做边缘检测。`calcNormal()` 里额外计算 `Edge`，用于判断是否需要多次 AA。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 5
-- noiseMentions: 4
-- raymarchMentions: 2
-- sdfMentions: 14
-- lightingMentions: 1
-- derivativeMentions: 0
+屏幕内容由 `mandelbrot()` 和 `screen()` 生成，带 RGB shift、水平线和亮度脉冲。`render()` 按材质 id 分支 shading，包含 AO、soft shadow、rim light、glow 和距离雾。`mainImage()` 设置轨道相机，`ANTIALIASING=5` 时只在检测到边缘时继续多采样，避免整屏都做高成本 AA。
 
 Pass 结构如下：
 
@@ -49,27 +36,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-Shadering Chameleon V2.0 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个很完整的 SDF 角色小场景。它同时展示了程序角色建模、材质 id 管理、Mandelbrot 屏幕、包围球优化和边缘自适应抗锯齿，适合归入“程序角色 + 工程优化”专题。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 复杂角色可以先做包围球测试，减少未命中射线的高成本 `map()` 计算。
+- `calcNormal()` 同时估算 edge metric，可以驱动自适应 AA。
+- 场景材质 id 用正负区间划分，能把角色、地面、屏幕、支架等材质写在同一 pass。
+- 屏幕内容可以完全程序化生成，不一定需要外部纹理。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000126-Msc3z8-Shadering_Chameleon_V2.0/thumbnail.jpg
-- no external media dependency detected
+- 模型参数非常手调，不适合直接泛化到任意角色。
+- 默认 `ANTIALIASING=5`，尽管有边缘优化，移动端或低端 GPU 仍可能吃紧。
+- 授权为 CC BY-NC-SA 3.0，复用时要遵守署名、非商业、相同方式共享。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 做截图标注：包围球优化、边缘 AA、Mandelbrot 屏幕、螺旋尾巴。
+- 与 Mike、其它 SDF 角色条目交叉引用，整理角色建模策略差异。
+- 在前端索引里加入 `adaptive-aa`, `character-sdf`, `mandelbrot-screen`。
 
 ## 结构化初稿来源
 

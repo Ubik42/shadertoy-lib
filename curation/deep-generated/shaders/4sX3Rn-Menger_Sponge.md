@@ -8,38 +8,23 @@ source_url: https://www.shadertoy.com/view/4sX3Rn
 local_folder: assets/love-top-1000/000138-4sX3Rn-Menger_Sponge
 thumbnail: assets/love-top-1000/000138-4sX3Rn-Menger_Sponge/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_menger_sponge_mit
 draft_source: curation/generated/shaders/4sX3Rn-Menger_Sponge.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Menger Sponge 主要归入 fractal-form: 分形形体。
+画面是经典 Menger Sponge 分形立方体：外轮廓是大立方，内部递归挖出方形孔洞，材质上带有小色块和遮蔽细节。相机绕立方体慢速旋转，重点展示四层迭代后的孔洞结构。
 
-原始标签包括：3d, raymarching, fractal, menger, vr。
-
-原始描述线索：Four iterations of the famous fractal structure. See [url]https://iquilezles.org/articles/menger[/url] for the full explanation of how this was done.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：3d, raymarching, fractal, menger, vr。原始描述说明它实现了 4 次迭代的著名分形结构，并链接 iq 的 Menger 文章。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass，另有 `mainVR()` 入口。源码开头是 MIT License。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation。
+核心建模在 `map(p)`。它先用 `sdBox(p, vec3(1.0))` 定义外部立方，再循环 4 次做 Menger 递归：每轮把空间按 3 倍缩放，用 `mod(p*s, 2.0)-1.0` 得到重复单元，计算 `da/db/dc` 三组通道孔洞距离，然后用 `c > d` 更新当前距离场。返回的 `vec4` 不只包含距离，还把局部遮蔽/材质层级写进 y/z 通道。
 
-- GLSL 行数：203
-- GLSL 字节数：6288
-- 主要函数名：`calcNormal`, `iBox`, `intersect`, `mainImage`, `mainVR`, `map`, `maxcomp`, `render`, `sdBox`, `softshadow`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 5
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 10
-- lightingMentions: 0
-- derivativeMentions: 0
+`intersect()` 先用 `iBox()` 计算射线与外包盒的进入/离开距离，只在包围盒内部 sphere trace，最多 64 步。`softshadow()` 也先裁剪到包围盒，避免对无限空间浪费步进。`calcNormal()` 使用中心差分求 normal。`render()` 把分形层级 `tmat.z` 映射成 cosine 材质色，并用 direct light、soft shadow、sky/back light、occ 和 Fresnel-like specular 组合出立方体质感。
 
 Pass 结构如下：
 
@@ -49,25 +34,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-Menger Sponge 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个标准、清晰、可复用的 Menger Sponge raymarch 参考。它把“外包盒裁剪”“递归距离场”“材质层级返回值”“阴影二次 march”都写得比较干净，适合作为分形 SDF 的基础模板。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
+- 对有限物体先做外包盒求交，再在盒内 raymarch，可以减少空空间步进。
+- `map()` 返回 `vec4(distance, occ, layer, extra)`，能把几何、遮蔽和材质层级一起传给 shading。
+- Menger 的核心是 3 倍缩放重复和三方向十字孔洞距离的 max/min 组合。
+- `mainVR()` 单独复用 `render()`，说明渲染核心应与普通屏幕入口解耦。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000138-4sX3Rn-Menger_Sponge/thumbnail.jpg
-- no external media dependency detected
+- 只做 4 次迭代，近距离看仍是固定复杂度分形。
+- 场景是纯展示，没有交互参数和可切换迭代层数。
+- 授权为 MIT，可复用时保留版权与许可文本。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 与其它 Menger / box-folding fractal 条目建立交叉引用。
+- 在前端主题中标注 `MIT`, `menger`, `raymarching-sdf`, `vr-entry`。
+- 以后可补一张图标注外包盒、递归孔洞和材质层级通道。
 
 ## 结构化初稿来源
 
