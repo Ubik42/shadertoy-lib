@@ -157,11 +157,77 @@ interface TopicOverrideFile {
   overrides: Record<string, TopicOverride>;
 }
 
+interface TaxonomyNodeRecord {
+  id: string;
+  path: string;
+  label: string;
+  label_path: string;
+  depth: number;
+  parent_path?: string;
+  children: string[];
+  primary_visual_count: number;
+  all_path_count: number;
+}
+
+interface TaxonomyTreeFile {
+  schema_version: 1;
+  generated_at: string;
+  taxonomy_source: string;
+  node_count: number;
+  counts: {
+    primary_visual: Record<string, number>;
+    all_paths: Record<string, number>;
+  };
+  nodes: TaxonomyNodeRecord[];
+}
+
+interface ShaderTaxonomyRecord {
+  id: string;
+  name: string;
+  zh_subtitle?: string;
+  author: string;
+  likes: number | null;
+  sequence: number;
+  source_url: string;
+  document_path: string;
+  primary_visual_path: string;
+  primary_visual_label_path: string;
+  secondary_paths: string[];
+  secondary_label_paths: string[];
+  all_paths: string[];
+  confidence: number;
+  evidence: {
+    visual_score: number;
+    matched_terms: string[];
+    topics: string[];
+    shadertoy_tags: string[];
+    pass_types: Record<string, number>;
+    input_types: Record<string, number>;
+    preview_capability?: string;
+    deep_status?: string;
+  };
+}
+
+interface ShaderTaxonomyFile {
+  schema_version: 1;
+  generated_at: string;
+  taxonomy_source: string;
+  shader_index_source: string;
+  total: number;
+  counts: {
+    primary_visual: Record<string, number>;
+    all_paths: Record<string, number>;
+  };
+  records: ShaderTaxonomyRecord[];
+}
+
 const dataRoot = '/assets/love-top-1000';
 const knowledgeUrl = '/curation/knowledge/generated/shader-index.json';
 const subtitlesUrl = '/curation/knowledge/generated/shader-subtitles.json';
 const capabilitiesUrl = '/curation/knowledge/generated/preview-capabilities.json';
 const relatedIndexUrl = '/curation/knowledge/generated/related-index.json';
+const taxonomyTreeUrl = '/curation/knowledge/generated/taxonomy-tree.json';
+const shaderTaxonomyUrl = '/curation/knowledge/generated/shader-taxonomy.json';
 const topicOverridesUrl = '/curation/knowledge/generated/topic-overrides.json';
 const topicOverridesApiUrl = '/preview/api/topic-overrides';
 const topicOverridesStorageKey = 'shader-preview-topic-overrides';
@@ -220,8 +286,12 @@ let baseKnowledgeById = new Map<string, KnowledgeRecord>();
 let subtitleById = new Map<string, SubtitleRecord>();
 let capabilityById = new Map<string, PreviewCapabilityRecord>();
 let relatedById = new Map<string, RelatedIndexEntry>();
+let taxonomyNodes: TaxonomyNodeRecord[] = [];
+let taxonomyNodeByPath = new Map<string, TaxonomyNodeRecord>();
+let shaderTaxonomyById = new Map<string, ShaderTaxonomyRecord>();
+let taxonomyCountsByPath = new Map<string, number>();
 let topicOverrides: TopicOverrideFile = { schema_version: 1, updated_at: '', overrides: {} };
-let selectedTopicFilters = new Set<string>();
+let selectedTaxonomyFilters = new Set<string>();
 let selectedShaderIds = new Set<string>();
 let lastCapabilities: PreviewCapabilityFile = {
   schema_version: 1,
@@ -503,41 +573,133 @@ function populateCountSelect(
   select.value = Array.from(select.options).some((option) => option.value === previous) ? previous : 'all';
 }
 
-function allKnownTopics(counts: Map<string, number>): string[] {
-  return sortTopicIds([...Object.keys(topicLabels), ...counts.keys()]);
+function taxonomyFor(entry: CatalogEntry): ShaderTaxonomyRecord | undefined {
+  return shaderTaxonomyById.get(entry.id);
 }
 
-function renderTopicFilterOptions(counts: Map<string, number>): void {
-  const available = allKnownTopics(counts).filter((topic) => counts.has(topic));
-  selectedTopicFilters = new Set([...selectedTopicFilters].filter((topic) => counts.has(topic)));
+function taxonomyLabel(path: string): string {
+  return taxonomyNodeByPath.get(path)?.label ?? path;
+}
+
+function taxonomyLabelPath(path: string): string {
+  return taxonomyNodeByPath.get(path)?.label_path ?? taxonomyForPathFallback(path);
+}
+
+function taxonomyForPathFallback(path: string): string {
+  return path.split('.').map((part) => taxonomyNodeByPath.get(part)?.label ?? part).join(' > ');
+}
+
+function compactLabelPath(labelPath: string, keep = 2): string {
+  const parts = labelPath.split(' > ').filter(Boolean);
+  return parts.slice(Math.max(0, parts.length - keep)).join(' / ') || labelPath;
+}
+
+function categorySummaryFor(entry: CatalogEntry): string {
+  const taxonomy = taxonomyFor(entry);
+  if (!taxonomy) return topicSummaryFor(entry);
+  return compactLabelPath(taxonomy.primary_visual_label_path, 3);
+}
+
+function taxonomyPathsFor(entry: CatalogEntry): string[] {
+  const taxonomy = taxonomyFor(entry);
+  if (!taxonomy) return topicsFor(entry);
+  return [taxonomy.primary_visual_path, ...taxonomy.secondary_paths];
+}
+
+function pathMatchesFilter(path: string, selected: string): boolean {
+  return path === selected || path.startsWith(`${selected}.`);
+}
+
+function taxonomyMatches(entry: CatalogEntry): boolean {
+  if (selectedTaxonomyFilters.size === 0) return true;
+  const paths = taxonomyPathsFor(entry);
+  return [...selectedTaxonomyFilters].every((selected) => paths.some((path) => pathMatchesFilter(path, selected)));
+}
+
+function ancestors(path: string): string[] {
+  const parts = path.split('.');
+  const out: string[] = [];
+  for (let index = 1; index <= parts.length; index += 1) out.push(parts.slice(0, index).join('.'));
+  return out;
+}
+
+function rebuildTaxonomyCounts(): void {
+  const counts = new Map<string, number>();
+  for (const entry of catalog) {
+    const seen = new Set<string>();
+    for (const path of taxonomyPathsFor(entry)) {
+      for (const ancestor of ancestors(path)) seen.add(ancestor);
+    }
+    for (const path of seen) counts.set(path, (counts.get(path) ?? 0) + 1);
+  }
+  taxonomyCountsByPath = counts;
+}
+
+function renderTaxonomyNode(node: TaxonomyNodeRecord, container: HTMLElement): void {
+  const count = taxonomyCountsByPath.get(node.path) ?? 0;
+  if (count === 0 && node.depth > 0) return;
+
+  const label = document.createElement('label');
+  label.className = `taxonomy-filter-row depth-${Math.min(node.depth, 3)}`;
+
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.value = node.path;
+  input.checked = selectedTaxonomyFilters.has(node.path);
+  input.addEventListener('change', () => {
+    if (input.checked) selectedTaxonomyFilters.add(node.path);
+    else selectedTaxonomyFilters.delete(node.path);
+    renderTaxonomyFilterOptions();
+    updateFilter();
+  });
+
+  const text = document.createElement('span');
+  text.className = 'taxonomy-filter-label';
+  text.textContent = node.label;
+
+  const countElement = document.createElement('span');
+  countElement.className = 'taxonomy-filter-count';
+  countElement.textContent = String(count);
+
+  label.append(input, text, countElement);
+  container.appendChild(label);
+
+  for (const childPath of node.children) {
+    const child = taxonomyNodeByPath.get(childPath);
+    if (child) renderTaxonomyNode(child, container);
+  }
+}
+
+function renderTaxonomyFilterOptions(): void {
+  selectedTaxonomyFilters = new Set([...selectedTaxonomyFilters].filter((path) => taxonomyNodeByPath.has(path)));
   topicFilterList.innerHTML = '';
 
-  for (const topic of available) {
-    const label = document.createElement('label');
-    label.className = 'topic-filter-chip';
+  for (const root of taxonomyNodes.filter((node) => node.depth === 0)) {
+    const details = document.createElement('details');
+    details.className = 'taxonomy-filter-group';
+    details.open = root.path === 'visual' || selectedTaxonomyFilters.has(root.path) ||
+      [...selectedTaxonomyFilters].some((path) => path.startsWith(`${root.path}.`));
 
-    const input = document.createElement('input');
-    input.type = 'checkbox';
-    input.value = topic;
-    input.checked = selectedTopicFilters.has(topic);
-    input.addEventListener('change', () => {
-      if (input.checked) selectedTopicFilters.add(topic);
-      else selectedTopicFilters.delete(topic);
-      renderTopicFilterOptions(topicCountsForCatalog());
-      updateFilter();
-    });
+    const summaryElement = document.createElement('summary');
+    summaryElement.textContent = `${root.label} (${taxonomyCountsByPath.get(root.path) ?? 0})`;
+    details.appendChild(summaryElement);
 
-    const text = document.createElement('span');
-    text.textContent = `${topicLabel(topic)} (${counts.get(topic) ?? 0})`;
-    label.append(input, text);
-    topicFilterList.appendChild(label);
+    const groupBody = document.createElement('div');
+    groupBody.className = 'taxonomy-filter-group-body';
+    renderTaxonomyNode(root, groupBody);
+    details.appendChild(groupBody);
+    topicFilterList.appendChild(details);
   }
 
-  if (selectedTopicFilters.size === 0) {
-    topicFilterSummary.textContent = '全部主题';
+  if (selectedTaxonomyFilters.size === 0) {
+    topicFilterSummary.textContent = '全部分类';
   } else {
-    topicFilterSummary.textContent = `${selectedTopicFilters.size} 个主题`;
+    topicFilterSummary.textContent = `${selectedTaxonomyFilters.size} 个分类`;
   }
+}
+
+function allKnownTopics(counts: Map<string, number>): string[] {
+  return sortTopicIds([...Object.keys(topicLabels), ...counts.keys()]);
 }
 
 function renderTopicManagerOptions(counts: Map<string, number>): void {
@@ -566,7 +728,7 @@ function setupFilterOptions(records: KnowledgeRecord[], capabilities: PreviewCap
     Object.keys(previewStatusLabels),
   );
   const counts = topicCountsForCatalog();
-  renderTopicFilterOptions(counts);
+  renderTaxonomyFilterOptions();
   renderTopicManagerOptions(counts);
 }
 
@@ -763,6 +925,7 @@ function matches(entry: CatalogEntry, query: string): boolean {
 
   const record = knowledgeFor(entry);
   const capability = capabilityFor(entry);
+  const taxonomy = taxonomyFor(entry);
   const haystack = [
     entry.name,
     entry.author,
@@ -784,6 +947,11 @@ function matches(entry: CatalogEntry, query: string): boolean {
     ...capability.notes,
     ...capability.unsupported_inputs,
     ...capability.missing_media_inputs,
+    taxonomy?.primary_visual_path,
+    taxonomy?.primary_visual_label_path,
+    ...(taxonomy?.secondary_paths ?? []),
+    ...(taxonomy?.secondary_label_paths ?? []),
+    ...(taxonomy?.evidence.matched_terms ?? []),
   ].join(' ').toLowerCase();
 
   if (haystack.includes(normalized)) return true;
@@ -808,6 +976,7 @@ function matchScore(entry: CatalogEntry, query: string): number {
 
   const record = knowledgeFor(entry);
   const capability = capabilityFor(entry);
+  const taxonomy = taxonomyFor(entry);
   const name = entry.name.toLowerCase();
   const summary = [
     record?.rewritten_summary,
@@ -821,6 +990,10 @@ function matchScore(entry: CatalogEntry, query: string): number {
     ...capability.notes,
     ...(record?.reusable_tips ?? []),
     ...(entry.tags ?? []),
+    taxonomy?.primary_visual_label_path,
+    taxonomy?.primary_visual_path,
+    ...(taxonomy?.secondary_label_paths ?? []),
+    ...(taxonomy?.secondary_paths ?? []),
   ].join(' ').toLowerCase();
   const combined = `${name} ${summary}`;
   let score = 0;
@@ -853,12 +1026,6 @@ function capabilityMatches(entry: CatalogEntry): boolean {
   const selected = capabilityFilter.value;
   if (selected === 'all') return true;
   return capabilityFor(entry).status === selected;
-}
-
-function topicMatches(entry: CatalogEntry): boolean {
-  if (selectedTopicFilters.size === 0) return true;
-  const topics = topicsFor(entry);
-  return [...selectedTopicFilters].every((topic) => topics.includes(topic));
 }
 
 function patchShaderForPreview(shader: ShadertoyShader): ShadertoyShader {
@@ -983,6 +1150,37 @@ function addCapabilitySection(parent: HTMLElement, capability: PreviewCapability
     ['不支持项', capability.unsupported_inputs.join(', ') || '无'],
     ['缺失媒体', capability.missing_media_inputs.join(' | ') || '无'],
     ['说明', capability.notes.join(' ')],
+  ];
+
+  for (const [label, value] of rows) {
+    const row = document.createElement('div');
+    const key = document.createElement('strong');
+    key.textContent = label;
+    const val = document.createElement('span');
+    val.textContent = value;
+    row.append(key, val);
+    section.appendChild(row);
+  }
+
+  parent.appendChild(section);
+}
+
+function addTaxonomySection(parent: HTMLElement, entry: CatalogEntry): void {
+  const taxonomy = taxonomyFor(entry);
+  if (!taxonomy) return;
+
+  const section = document.createElement('section');
+  section.className = 'analysis-section meta-grid taxonomy-section';
+
+  const titleElement = document.createElement('h4');
+  titleElement.textContent = '树形分类';
+  section.appendChild(titleElement);
+
+  const rows: Array<[string, string]> = [
+    ['主视觉', taxonomy.primary_visual_label_path],
+    ['置信度', taxonomy.confidence.toFixed(2)],
+    ['辅助分类', taxonomy.secondary_label_paths.slice(0, 10).join(' | ') || '无'],
+    ['分类证据', compactMatchedTerms(taxonomy.evidence.matched_terms, 8).join(' | ') || '无'],
   ];
 
   for (const [label, value] of rows) {
@@ -1174,6 +1372,7 @@ function renderAnalysis(entry: CatalogEntry): void {
     empty.className = 'empty-analysis';
     setText(empty, '这个 shader 还没有接入中文深读文档。当前可以看本地渲染和原始 metadata，后续 deep-generated 批次补完后会自动出现在这里。');
     analysis.appendChild(empty);
+    addTaxonomySection(analysis, entry);
     addCapabilitySection(analysis, capability);
     return;
   }
@@ -1186,6 +1385,7 @@ function renderAnalysis(entry: CatalogEntry): void {
     }
   };
 
+  addTaxonomySection(analysis, entry);
   addPills(analysis, record.topics.map((topic) => topicLabels[topic] ?? topic));
   addCapabilitySection(analysis, capability);
   addSection(analysis, '重写简介', record.rewritten_summary);
@@ -1206,6 +1406,7 @@ function renderAnalysis(entry: CatalogEntry): void {
     ['Shader 网址', record.source_url],
     ['Pass', Object.entries(record.pass_types).map(([key, count]) => `${key} x${count}`).join(', ') || 'image'],
     ['输入', Object.entries(record.input_types).map(([key, count]) => `${key} x${count}`).join(', ') || '无'],
+    ['主视觉分类', taxonomyFor(entry)?.primary_visual_label_path ?? '无'],
     ['预览能力', capability.label],
     ['权限标记', record.rights_flags.join(', ') || '无'],
     ['本地源码', record.source_files.join(' | ') || record.local_folder],
@@ -1269,11 +1470,11 @@ function renderRelated(entry: CatalogEntry): void {
 
     const meta = document.createElement('div');
     meta.className = 'related-meta';
-    const topicText = item.topics.slice(0, 4).map((topic) => topicLabels[topic] ?? topic).join(' / ');
+    const categoryText = target ? categorySummaryFor(target) : item.topics.slice(0, 3).map((topic) => topicLabels[topic] ?? topic).join(' / ');
     meta.textContent = [
       target?.author,
       target ? `${target.likes} 赞` : undefined,
-      topicText,
+      categoryText,
       targetCapability?.label,
     ].filter(Boolean).join(' · ');
 
@@ -1334,6 +1535,7 @@ function renderDescription(entry: CatalogEntry, meta?: MetaFile): void {
     ['作者', entry.author],
     ['点赞 / 浏览', `${entry.likes} / ${entry.views}`],
     ['本地预览', capability.label],
+    ['主视觉分类', taxonomyFor(entry)?.primary_visual_label_path ?? '无'],
     ['资源目录', record?.local_folder ?? `${dataRoot}/${entry.folder}`],
     ['标签', [...new Set([...(entry.tags ?? []), ...(record?.shadertoy_tags ?? [])])].join(', ') || '无'],
   ];
@@ -1380,7 +1582,7 @@ function renderShaderList(): void {
 
     const attributes = document.createElement('span');
     attributes.className = 'shader-card-attributes';
-    attributes.textContent = `${capability.label} · ${topicSummaryFor(entry)}`;
+    attributes.textContent = `${capability.label} · ${categorySummaryFor(entry)}`;
     overlay.append(subtitle, attributes);
     button.append(image, overlay);
     button.addEventListener('click', () => {
@@ -1389,6 +1591,7 @@ function renderShaderList(): void {
 
     const selection = document.createElement('label');
     selection.className = 'shader-select';
+    selection.hidden = true;
     selection.title = '选择用于批量主题管理';
     const checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
@@ -1514,7 +1717,7 @@ function updateFilter(): void {
   const query = search.value;
   filtered = catalog.filter((entry) =>
     capabilityMatches(entry) &&
-    topicMatches(entry) &&
+    taxonomyMatches(entry) &&
     matches(entry, query)
   );
   if (query.trim()) {
@@ -1526,15 +1729,15 @@ function updateFilter(): void {
 function resetAllFilters(): void {
   search.value = '';
   capabilityFilter.value = 'all';
-  selectedTopicFilters = new Set();
-  renderTopicFilterOptions(topicCountsForCatalog());
+  selectedTaxonomyFilters = new Set();
+  renderTaxonomyFilterOptions();
   updateFilter();
 }
 
 async function main(): Promise<void> {
   setupSidebarResize();
 
-  const [index, map, knowledgeRecords, subtitles, capabilities, relatedIndex, loadedTopicOverrides] = await Promise.all([
+  const [index, map, knowledgeRecords, subtitles, capabilities, relatedIndex, taxonomyTree, shaderTaxonomy, loadedTopicOverrides] = await Promise.all([
     loadJson<CatalogFile>(`${dataRoot}/index.json`),
     loadJson<{ assets?: MediaMap }>(`${dataRoot}/media-map.json`).catch(() => ({ assets: {} })),
     loadJson<KnowledgeRecord[]>(knowledgeUrl).catch(() => []),
@@ -1558,6 +1761,23 @@ async function main(): Promise<void> {
       related_per_shader: 0,
       entries: [],
     })),
+    loadJson<TaxonomyTreeFile>(taxonomyTreeUrl).catch(() => ({
+      schema_version: 1,
+      generated_at: '',
+      taxonomy_source: '',
+      node_count: 0,
+      counts: { primary_visual: {}, all_paths: {} },
+      nodes: [],
+    })),
+    loadJson<ShaderTaxonomyFile>(shaderTaxonomyUrl).catch(() => ({
+      schema_version: 1,
+      generated_at: '',
+      taxonomy_source: '',
+      shader_index_source: '',
+      total: 0,
+      counts: { primary_visual: {}, all_paths: {} },
+      records: [],
+    })),
     loadTopicOverrides(),
   ]);
 
@@ -1571,8 +1791,12 @@ async function main(): Promise<void> {
   subtitleById = new Map(subtitles.subtitles.map((record): [string, SubtitleRecord] => [record.id, record]));
   capabilityById = new Map(capabilities.capabilities.map((record): [string, PreviewCapabilityRecord] => [record.id, record]));
   relatedById = new Map(relatedIndex.entries.map((record): [string, RelatedIndexEntry] => [record.id, record]));
+  taxonomyNodes = taxonomyTree.nodes;
+  taxonomyNodeByPath = new Map(taxonomyNodes.map((node): [string, TaxonomyNodeRecord] => [node.path, node]));
+  shaderTaxonomyById = new Map(shaderTaxonomy.records.map((record): [string, ShaderTaxonomyRecord] => [record.id, record]));
+  rebuildTaxonomyCounts();
   setupFilterOptions(effectiveKnowledgeRecords, capabilities);
-  summary.textContent = `${index.total} 个 shader | ${subtitleById.size} 条中文副标题 | ${knowledgeById.size} 篇中文深读 | ${relatedById.size} 组相似索引 | ${countsText(capabilities.counts)}`;
+  summary.textContent = `${index.total} 个 shader | ${subtitleById.size} 条中文副标题 | ${knowledgeById.size} 篇中文深读 | ${shaderTaxonomyById.size} 条树形分类 | ${countsText(capabilities.counts)}`;
   renderShaderList();
 
   search.addEventListener('input', () => {

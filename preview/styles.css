@@ -192,6 +192,92 @@ select {
   accent-color: #5fb8a6;
 }
 
+.taxonomy-filter-list {
+  max-height: 248px;
+  display: grid;
+  align-content: start;
+  gap: 7px;
+}
+
+.taxonomy-filter-group {
+  min-width: 0;
+  border: 1px solid #30322e;
+  border-radius: 7px;
+  background: #11120f;
+}
+
+.taxonomy-filter-group summary {
+  min-height: 30px;
+  padding: 6px 8px;
+  color: #f3f0e8;
+  font-size: 12px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.taxonomy-filter-group-body {
+  display: grid;
+  gap: 2px;
+  padding: 0 6px 7px;
+}
+
+.taxonomy-filter-row {
+  min-width: 0;
+  min-height: 26px;
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  color: #d4cec0;
+  font-size: 12px;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.taxonomy-filter-row.depth-1 {
+  padding-left: 14px;
+}
+
+.taxonomy-filter-row.depth-2 {
+  padding-left: 24px;
+}
+
+.taxonomy-filter-row.depth-3 {
+  padding-left: 34px;
+}
+
+.taxonomy-filter-row:hover,
+.taxonomy-filter-row:has(input:focus-visible) {
+  background: #1b1c18;
+}
+
+.taxonomy-filter-row:has(input:checked) {
+  background: #1a2a27;
+  color: #a4eadb;
+}
+
+.taxonomy-filter-row input {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  accent-color: #5fb8a6;
+}
+
+.taxonomy-filter-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.taxonomy-filter-count {
+  color: #9f988b;
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  font-size: 11px;
+}
+
 .topic-manager {
   display: grid;
   gap: 8px;
