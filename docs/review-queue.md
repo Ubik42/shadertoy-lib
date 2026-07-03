@@ -6,17 +6,17 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 - Shader records: 1000
 - Queued records: 444
-- P0: 7
-- P1: 156
-- P2: 281
+- P0: 0
+- P1: 161
+- P2: 283
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
-| P0 | 7 |
-| P1 | 156 |
-| P2 | 281 |
+| P0 | 0 |
+| P1 | 161 |
+| P2 | 283 |
 
 ## Category Counts
 
@@ -26,7 +26,7 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | multi-pass-feedback | 257 |
 | top-200-audit | 200 |
 | preview-capability-gap | 144 |
-| second-pass-reviewed | 131 |
+| second-pass-reviewed | 138 |
 | media-runtime-audit | 125 |
 | interaction-audit | 80 |
 | missing-media | 75 |
@@ -37,13 +37,6 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 | Priority | Score | Shader | ID | Categories | Reasons |
 |---|---:|---|---|---|---|
-| P0 | 72 | [Where the River Goes (+ PostFX)<br>程序水体与波浪效果](../curation/deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md) | XdG3zd | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs second-pass explanation. |
-| P0 | 70 | [Aurora Explorer [re]<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/4dtSzX-Aurora_Explorer_re_.md) | 4dtSzX | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Simulation / fluid topic needs second-pass explanation. |
-| P0 | 68 | [[4k] The vanishing of Ashlar<br>[4k] The vanishing of Ashlar 是一...](../curation/deep-generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md) | 3sBBRK | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Path tracing / ray tracing topic needs second-pass explanation. |
-| P0 | 64 | [Fractal Explorer<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/4s3GW2-Fractal_Explorer.md) | 4s3GW2 | complex-technique, interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
-| P0 | 60 | [One Way Trip<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/WlSSWV-One_Way_Trip.md) | WlSSWV | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
-| P0 | 60 | [♫ Neuron proximitors<br>♫ Neuron proximitors 是一个♫ Neuro...](../curation/deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md) | XlsBDj | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
-| P0 | 60 | [Rainy London<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/XdSGDc-Rainy_London.md) | XdSGDc | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 107 | [Then and Before - PC4k by Altair<br>PC 4k intro 式的程序化废墟城市 shader](../curation/deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md) | 3ddGzn | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 184).<br>Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is missing-media. |
 | P1 | 101 | [Tree in the wind<br>全程序的风中树场景](../curation/deep-generated/shaders/tdjyzz-Tree_in_the_wind.md) | tdjyzz | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 101).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Preview capability is missing-media. |
 | P1 | 99 | [Candy Crush<br>把完整消除游戏塞进 Shadertoy 多 pass 的例子](../curation/deep-generated/shaders/XdtSDH-Candy_Crush.md) | XdtSDH | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Preview capability is missing-media.<br>1 missing media input(s). |
@@ -109,13 +102,20 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 48 | [Paper scroll<br>文字、UI 或交互游戏类 shader](../curation/deep-generated/shaders/WtjGRc-Paper_scroll.md) | WtjGRc | complex-technique, media-runtime-audit, missing-media, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P1 | 48 | [Warp Speed 2<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/4tjSDt-Warp_Speed_2.md) | 4tjSDt | complex-technique, media-runtime-audit, missing-media, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P1 | 48 | [Everflow<br>程序化水体或海面效果](../curation/deep-generated/shaders/ttBcWm-Everflow.md) | ttBcWm | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs second-pass explanation. |
+| P1 | 48 | [♫ Neuron proximitors<br>♫ Neuron proximitors 是一个♫ Neuro...](../curation/deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md) | XlsBDj | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs second-pass explanation. |
 | P1 | 48 | [The Chaos Factory<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/XfdyRX-The_Chaos_Factory.md) | XfdyRX | complex-technique, multi-pass-feedback | Path tracing / ray tracing topic needs second-pass explanation.<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 48 | [Seigaiha Mandala<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/WdtGWf-Seigaiha_Mandala.md) | WdtGWf | complex-technique, media-runtime-audit, missing-media, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P1 | 48 | [Where the River Goes (+ PostFX)<br>程序水体与波浪效果](../curation/deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md) | XdG3zd | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs second-pass explanation. |
 | P1 | 48 | [Polar Grid Raymarch Traversal<br>图像后处理或屏幕滤镜效果](../curation/deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md) | XXscRs | complex-technique, multi-pass-feedback | Path tracing / ray tracing topic needs second-pass explanation.<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 47 | [Path traced GI<br>多 buffer path traced GI 实验](../curation/deep-generated/shaders/Wt3XRX-Path_traced_GI.md) | Wt3XRX | complex-technique, multi-pass-feedback, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_code_preview_limited.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 46 | [Screen Space Horizon GI<br>基于屏幕空间 horizon integral 的多反弹 GI...](../curation/deep-generated/shaders/dsGBzW-Screen_Space_Horizon_GI.md) | dsGBzW | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 198).<br>Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation. |
 | P1 | 46 | [Emergence of life<br>粒子-流体-黏菌混合的多 buffer 生命涌现模拟](../curation/deep-generated/shaders/Wt2BR1-Emergence_of_life.md) | Wt2BR1 | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 46 | [Wait.. what? CyberTruck!<br>手工 SDF 建模的 Cybertruck 霓虹展示](../curation/deep-generated/shaders/wdGXzK-Wait.._what_CyberTruck_.md) | wdGXzK | media-runtime-audit, missing-media, preview-capability-gap, rights-risk-review | Preview capability is missing-media.<br>1 missing media input(s).<br>Uses music/musicstream FFT input. |
 | P1 | 46 | [Crowdy waves 2<br>多 buffer 的 Voronoi 粒子追踪 shader](../curation/deep-generated/shaders/3ty3Dy-Crowdy_waves_2.md) | 3ty3Dy | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
+| P1 | 46 | [Liquid in glass<br>把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...](../curation/deep-generated/shaders/3tfcRS-Liquid_in_glass.md) | 3tfcRS | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
+| P1 | 46 | [SmoothLife(L)<br>SmoothLife 连续细胞自动机实现](../curation/deep-generated/shaders/XtdSDn-SmoothLife_L_.md) | XtdSDn | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
+| P1 | 46 | [Satin Flow<br>多 buffer 曲率驱动流动纹理](../curation/deep-generated/shaders/Mstczn-Satin_Flow.md) | Mstczn | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
+| P1 | 46 | [Over the Moon<br>纯 2D 月夜冬林 shader](../curation/deep-generated/shaders/4s33zf-Over_the_Moon.md) | 4s33zf | media-runtime-audit, missing-media, preview-capability-gap, rights-risk-review | Preview capability is missing-media.<br>1 missing media input(s).<br>Uses music/musicstream FFT input. |
+| P1 | 46 | [Vein Melter<br>Vein Melter 相关的程序视觉效果](../curation/deep-generated/shaders/Mtc3Dj-Vein_Melter.md) | Mtc3Dj | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | ... | ... | ... | ... | ... | 364 more in JSON report |
 

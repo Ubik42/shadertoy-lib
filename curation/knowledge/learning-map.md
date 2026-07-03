@@ -128,8 +128,8 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Path Tracing / Ray Tracing | 125 | [open](topics/path-tracing.md) |
 | Postprocess / Image Filter | 406 | [open](topics/postprocessing.md) |
 | Multi-pass / Feedback | 351 | [open](topics/multi-pass-feedback.md) |
-| Simulation / Fluid State | 177 | [open](topics/simulation-fluid.md) |
-| Patterns / Geometry / Tiling | 456 | [open](topics/patterns-geometry.md) |
+| Simulation / Fluid State | 178 | [open](topics/simulation-fluid.md) |
+| Patterns / Geometry / Tiling | 457 | [open](topics/patterns-geometry.md) |
 | Space / Fire / Energy | 293 | [open](topics/space-energy.md) |
 | Audio / Sound | 258 | [open](topics/audio-sound.md) |
 | Interaction / Game / UI | 310 | [open](topics/interaction-game-ui.md) |

@@ -75,6 +75,15 @@ Where the River Goes (+ PostFX) 是一个程序化水体或海面效果。代码
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+复查日期：2026-07-03
+
+- 结构确认：这是一个三段式河流场景。Buffer A 负责地形、水体、天空和景深 CoC 的主渲染；Buffer B 读取 Buffer A 做 32 taps golden-angle DOF；Image pass 再做 bloom、tonemap、暗角和最终调色。
+- 关键实现：`GetTerrainHeight` / `GetTerrainHeightSimple` 构造河谷高度场，`GetRiverMeander`、`GetFlowRate` 和 `TraceWater` 负责河道弯曲、水流速度与水面求交，`SampleFlowingNormal`、`SampleWaterFoam`、`GetWaterExtinction` 用来叠加流动法线、泡沫和水体吸收。
+- 资源与运行：Image pass metadata 里带 `musicstream`，但源码复查未看到它参与核心视觉采样；当前预览能力缺口主要来自运行时对 musicstream 通道的保守拦截，而不是这个水体效果本身强依赖音频。
+- 学习价值：适合作为“高度场地形 + 河流水面 + 多 pass 景深后处理”的组合案例。后续生成类似河流、溪谷、水体漫游效果时，优先复用它的河道 meander、flow gradient、foam mask 和 CoC 后处理拆分。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md`

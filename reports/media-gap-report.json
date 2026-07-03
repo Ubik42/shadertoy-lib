@@ -2451,6 +2451,7 @@
         "volumetric-clouds",
         "lighting-materials",
         "multi-pass-feedback",
+        "simulation-fluid",
         "audio-sound",
         "texture-media"
       ],

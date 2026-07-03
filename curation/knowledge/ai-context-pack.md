@@ -41,8 +41,8 @@ npm run knowledge:query -- --id=XtyGWD --json
 - `path-tracing` (125): Path Tracing / Ray Tracing
 - `postprocessing` (406): Postprocess / Image Filter
 - `multi-pass-feedback` (351): Multi-pass / Feedback
-- `simulation-fluid` (177): Simulation / Fluid State
-- `patterns-geometry` (456): Patterns / Geometry / Tiling
+- `simulation-fluid` (178): Simulation / Fluid State
+- `patterns-geometry` (457): Patterns / Geometry / Tiling
 - `space-energy` (293): Space / Fire / Energy
 - `audio-sound` (258): Audio / Sound
 - `interaction-game-ui` (310): Interaction / Game / UI

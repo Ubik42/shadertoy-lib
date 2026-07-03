@@ -6,16 +6,16 @@
   "totals": {
     "shader_count": 1000,
     "queued_count": 444,
-    "p0": 7,
-    "p1": 156,
-    "p2": 281
+    "p0": 0,
+    "p1": 161,
+    "p2": 283
   },
   "counts_by_category": {
     "complex-technique": 324,
     "multi-pass-feedback": 257,
     "top-200-audit": 200,
     "preview-capability-gap": 144,
-    "second-pass-reviewed": 131,
+    "second-pass-reviewed": 138,
     "media-runtime-audit": 125,
     "interaction-audit": 80,
     "missing-media": 75,
@@ -23,401 +23,11 @@
     "rights-risk-review": 20
   },
   "counts_by_priority": {
-    "P0": 7,
-    "P1": 156,
-    "P2": 281
+    "P0": 0,
+    "P1": 161,
+    "P2": 283
   },
   "queue": [
-    {
-      "id": "XdG3zd",
-      "name": "Where the River Goes (+ PostFX)",
-      "zh_subtitle": "程序水体与波浪效果",
-      "author": "P_Malin",
-      "likes": 121,
-      "sequence": 911,
-      "priority": "P0",
-      "score": 72,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XdG3zd",
-      "document_path": "curation/deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md",
-      "local_folder": "assets/love-top-1000/000121-XdG3zd-Where_the_River_Goes_PostFX_",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "musicstream": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/soundholder/subtle-river-flow-stereo-ms"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4dtSzX",
-      "name": "Aurora Explorer [re]",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "KylBlz",
-      "likes": 119,
-      "sequence": 931,
-      "priority": "P0",
-      "score": 70,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dtSzX",
-      "document_path": "curation/deep-generated/shaders/4dtSzX-Aurora_Explorer_re_.md",
-      "local_folder": "assets/love-top-1000/000119-4dtSzX-Aurora_Explorer_re_",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "3sBBRK",
-      "name": "[4k] The vanishing of Ashlar",
-      "zh_subtitle": "[4k] The vanishing of Ashlar 是一...",
-      "author": "NuSan",
-      "likes": 124,
-      "sequence": 869,
-      "priority": "P0",
-      "score": 68,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3sBBRK",
-      "document_path": "curation/deep-generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md",
-      "local_folder": "assets/love-top-1000/000124-3sBBRK-_4k_The_vanishing_of_Ashlar",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch2:https://soundcloud.com/nusan_fx/the-vanishing-of-ashlar"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4s3GW2",
-      "name": "Fractal Explorer",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "Dave_Hoskins",
-      "likes": 141,
-      "sequence": 713,
-      "priority": "P0",
-      "score": 64,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4s3GW2",
-      "document_path": "curation/deep-generated/shaders/4s3GW2-Fractal_Explorer.md",
-      "local_folder": "assets/love-top-1000/000141-4s3GW2-Fractal_Explorer",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "keyboard": 2,
-        "musicstream": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/osage69/aotb-t"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "WlSSWV",
-      "name": "One Way Trip",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "PVM",
-      "likes": 138,
-      "sequence": 746,
-      "priority": "P0",
-      "score": 60,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WlSSWV",
-      "document_path": "curation/deep-generated/shaders/WlSSWV-One_Way_Trip.md",
-      "local_folder": "assets/love-top-1000/000138-WlSSWV-One_Way_Trip",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "space-energy",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/pablo-andrioli/uctumi-alien-reefs-wip"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XlsBDj",
-      "name": "♫ Neuron proximitors",
-      "zh_subtitle": "♫ Neuron proximitors 是一个♫ Neuro...",
-      "author": "patu",
-      "likes": 128,
-      "sequence": 827,
-      "priority": "P0",
-      "score": 60,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XlsBDj",
-      "document_path": "curation/deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md",
-      "local_folder": "assets/love-top-1000/000128-XlsBDj-_Neuron_proximitors_",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "audio-sound",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/talayotiksound-recording/humanon-charade"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XdSGDc",
-      "name": "Rainy London",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "Dave_Hoskins",
-      "likes": 124,
-      "sequence": 865,
-      "priority": "P0",
-      "score": 60,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XdSGDc",
-      "document_path": "curation/deep-generated/shaders/XdSGDc-Rainy_London.md",
-      "local_folder": "assets/love-top-1000/000124-XdSGDc-Rainy_London",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/j_lofi/rainy-night-in-london"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
     {
       "id": "3ddGzn",
       "name": "Then and Before - PC4k by Altair",
@@ -4127,6 +3737,62 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "XlsBDj",
+      "name": "♫ Neuron proximitors",
+      "zh_subtitle": "♫ Neuron proximitors 是一个♫ Neuro...",
+      "author": "patu",
+      "likes": 128,
+      "sequence": 827,
+      "priority": "P1",
+      "score": 48,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XlsBDj",
+      "document_path": "curation/deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md",
+      "local_folder": "assets/love-top-1000/000128-XlsBDj-_Neuron_proximitors_",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "audio-sound",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch1:https://soundcloud.com/talayotiksound-recording/humanon-charade"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "XfdyRX",
       "name": "The Chaos Factory",
       "zh_subtitle": "太空、星云或天体视觉效果",
@@ -4230,6 +3896,67 @@
       ],
       "rights_flags": [],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "XdG3zd",
+      "name": "Where the River Goes (+ PostFX)",
+      "zh_subtitle": "程序水体与波浪效果",
+      "author": "P_Malin",
+      "likes": 121,
+      "sequence": 911,
+      "priority": "P1",
+      "score": 48,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XdG3zd",
+      "document_path": "curation/deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md",
+      "local_folder": "assets/love-top-1000/000121-XdG3zd-Where_the_River_Goes_PostFX_",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "musicstream": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [
+        "musicstream:ch1:https://soundcloud.com/soundholder/subtle-river-flow-stereo-ms"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
     },
     {
       "id": "XXscRs",
@@ -4799,6 +4526,65 @@
       "missing_media_inputs": [],
       "rights_flags": [],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "4dtSzX",
+      "name": "Aurora Explorer [re]",
+      "zh_subtitle": "太空、星云或天体视觉效果",
+      "author": "KylBlz",
+      "likes": 119,
+      "sequence": 931,
+      "priority": "P1",
+      "score": 46,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4dtSzX",
+      "document_path": "curation/deep-generated/shaders/4dtSzX-Aurora_Explorer_re_.md",
+      "local_folder": "assets/love-top-1000/000119-4dtSzX-Aurora_Explorer_re_",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "keyboard": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
     },
     {
       "id": "sdGBzt",
@@ -5556,6 +5342,63 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "3sBBRK",
+      "name": "[4k] The vanishing of Ashlar",
+      "zh_subtitle": "[4k] The vanishing of Ashlar 是一...",
+      "author": "NuSan",
+      "likes": 124,
+      "sequence": 869,
+      "priority": "P1",
+      "score": 44,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/3sBBRK",
+      "document_path": "curation/deep-generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md",
+      "local_folder": "assets/love-top-1000/000124-3sBBRK-_4k_The_vanishing_of_Ashlar",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch2:https://soundcloud.com/nusan_fx/the-vanishing-of-ashlar"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
     },
     {
       "id": "XdtfzX",
@@ -8037,6 +7880,69 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "4s3GW2",
+      "name": "Fractal Explorer",
+      "zh_subtitle": "太空、星云或天体视觉效果",
+      "author": "Dave_Hoskins",
+      "likes": 141,
+      "sequence": 713,
+      "priority": "P1",
+      "score": 40,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4s3GW2",
+      "document_path": "curation/deep-generated/shaders/4s3GW2-Fractal_Explorer.md",
+      "local_folder": "assets/love-top-1000/000141-4s3GW2-Fractal_Explorer",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 4,
+        "keyboard": 2,
+        "musicstream": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [
+        "musicstream:ch3:https://soundcloud.com/osage69/aotb-t"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "md2GDD",
       "name": "Inercia Royaliptic",
       "zh_subtitle": "以程序几何为核心的三维 shader",
@@ -9364,6 +9270,60 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "WlSSWV",
+      "name": "One Way Trip",
+      "zh_subtitle": "太空、星云或天体视觉效果",
+      "author": "PVM",
+      "likes": 138,
+      "sequence": 746,
+      "priority": "P2",
+      "score": 36,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/WlSSWV",
+      "document_path": "curation/deep-generated/shaders/WlSSWV-One_Way_Trip.md",
+      "local_folder": "assets/love-top-1000/000138-WlSSWV-One_Way_Trip",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch1:https://soundcloud.com/pablo-andrioli/uctumi-alien-reefs-wip"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "lcfSRl",
       "name": "Fast Atmosphere",
       "zh_subtitle": "自然景观场景，包含地形、天空或云层",
@@ -9702,6 +9662,63 @@
       "missing_media_inputs": [],
       "rights_flags": [],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "XdSGDc",
+      "name": "Rainy London",
+      "zh_subtitle": "太空、星云或天体视觉效果",
+      "author": "Dave_Hoskins",
+      "likes": 124,
+      "sequence": 865,
+      "priority": "P2",
+      "score": 36,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XdSGDc",
+      "document_path": "curation/deep-generated/shaders/XdSGDc-Rainy_London.md",
+      "local_folder": "assets/love-top-1000/000124-XdSGDc-Rainy_London",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [
+        "musicstream:ch1:https://soundcloud.com/j_lofi/rainy-night-in-london"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
     },
     {
       "id": "wdVGD3",

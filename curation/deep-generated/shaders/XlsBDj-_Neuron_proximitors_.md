@@ -71,6 +71,15 @@ Pass 结构如下：
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+复查日期：2026-07-03
+
+- 结构确认：这是音频驱动的 self-feedback points shader。Buffer A 在前 64 行中维护点数据，Image pass 只负责把这些点和最近邻线段画出来。
+- 关键实现：Buffer A 第 0 列保存点的位置和速度，第 1 列保存最近邻点位置和触发强度，第 2 列复制 musicstream 中的音量采样；每帧从上一帧 buffer 读回点状态并推进位置。第 1 列会遍历 64 个点，用 `distance` 找最近邻，并用音量 `vol` 改变连接阈值和触发状态。
+- 绘制方式：Image pass 遍历 64 个点，读取两列点数据和第 2 列音量，用 `SqDistancePtSegment` 把最近邻连接画成细线，同时叠加点的光斑和颜色。它不是体积渲染，而是“buffer computed points + audio reactive nearest-neighbor graph”。
+- 学习价值：适合作为“GPU buffer 存点状态、用音频控制拓扑连接”的小型案例。后续可复用到神经网络视觉、粒子关系图、节拍驱动线段生长等效果。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/XlsBDj-_Neuron_proximitors_.md`

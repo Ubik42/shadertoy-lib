@@ -70,6 +70,15 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+复查日期：2026-07-03
+
+- 结构确认：这是单 Image pass 的 4k intro / demoscene shader，视觉由时间轴驱动，没有额外 buffer 管线。
+- 关键实现：`de()` 是核心距离估计器，结合 `pitpath` 做隧道/旅程式空间路径，内部有 Mandelbox / Amazing Surface 风格的 folding 和缩放；`march()` 负责 raymarch，`normal`、`ao`、`shadow`、`shade` 负责法线、环境遮蔽、阴影和材质，`campath` 与 `logo` 控制镜头运动和片头/片尾视觉段落。
+- 资源与同步：metadata 里挂了 SoundCloud `musicstream`，用途更接近演出时间同步；源码主视觉路径没有体现典型 FFT 频谱采样。当前本地预览应优先保证固定时间轴播放，再考虑音频同步。
+- 学习价值：适合作为“单 pass 分形旅程 + demoscene 编排”的样本。后续如果要生成隧道、旅程、Logo reveal 或音乐同步 intro，可以把它拆成距离估计、镜头路径、段落调度三类知识点。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/WlSSWV-One_Way_Trip.md`
