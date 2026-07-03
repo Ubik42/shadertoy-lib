@@ -8,38 +8,21 @@ source_url: https://www.shadertoy.com/view/Msf3D7
 local_folder: assets/love-top-1000/000133-Msf3D7-Industry
 thumbnail: assets/love-top-1000/000133-Msf3D7-Industry/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_2d_industrial_voronoi
 draft_source: curation/generated/shaders/Msf3D7-Industry.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Industry 主要归入 abstract-pattern: 抽象图案 / 程序纹理；fluid-smoke-particles: 流体 / 烟雾 / 粒子。
+画面是黑白机械工厂剪影：多层横向结构、齿轮、风扇、小车和格栅以视差方式滚动，中央有高亮区域，整体像 2D 工业机械装置或抽象自动化生产线。
 
-原始标签包括：2d, voronoi, mechanic, technology。
-
-原始描述线索：Beeing creative in 2D. :)
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：2d, voronoi, mechanic, technology。原始描述是 Beeing creative in 2D。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+这是单 Image pass 的程序 2D 机械场景。`hash()` 和 `voronoi()` 用来给每一层、每一段结构生成伪随机布局。`fan()`、`gear()`、`car()` 都是纯 2D 距离/step 形状函数，输出二值遮罩。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular。
-
-- GLSL 行数：265
-- GLSL 字节数：4767
-- 主要函数名：`car`, `fan`, `gear`, `hash`, `layerA`, `layerB`, `mainImage`, `mechstep`, `rotate`, `stepfunc`, `voronoi`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 3
-- noiseMentions: 16
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+`layerA()` 主要生成风扇、支架和 Voronoi 结构；`layerB()` 生成小车、齿轮和更多横向机械层。`mechstep()` 用带衰减振荡的函数模拟低通滤波/机械弹跳，让某些齿轮旋转或小车运动有机械顿挫感。`mainImage()` 把坐标随时间向上推进，用 5 层循环叠加不同 z 值的 `layerA/layerB`，通过 `mix()` 和指数权重形成灰度深浅与视差。
 
 Pass 结构如下：
 
@@ -49,24 +32,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-Industry 是一个流体、烟雾或粒子类动态效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个纯程序 2D 工业场景。它用 hash/Voronoi 安排机械层，用齿轮、风扇、小车等距离函数生成剪影，再通过多层视差和时间推进做出复杂机器持续运转的感觉。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 复杂 2D 场景可以由许多小型 shape 函数组成，不一定需要贴图。
+- `hash(floor(row))` 适合让每条机械层有稳定但不同的配置。
+- 带阻尼振荡的 `mechstep()` 可以模拟机械启动、回弹和顿挫。
+- 多层 z/parallax 叠加能让黑白剪影场景显得很丰富。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000133-Msf3D7-Industry/thumbnail.jpg
-- no external media dependency detected
+- 视觉是二值/灰度剪影，没有材质、光照或真实遮挡。
+- 结构由随机规则生成，具体机械语义不可控。
+- 代码里有一些预留变量和注释掉的 quake 逻辑，后续整理可再瘦身。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 把 `fan/gear/car/layerA/layerB` 拆成 2D 程序图标库示例。
+- 做一张“5 层视差分解图”，帮助理解最终复杂画面的来源。
+- 与 UI/2D generative 条目交叉引用，标注它适合机械背景而不是物理模拟。
 
 ## 结构化初稿来源
 

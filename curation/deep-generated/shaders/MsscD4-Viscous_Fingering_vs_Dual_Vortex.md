@@ -8,67 +8,56 @@ source_url: https://www.shadertoy.com/view/MsscD4
 local_folder: assets/love-top-1000/000116-MsscD4-Viscous_Fingering_vs_Dual_Vortex
 thumbnail: assets/love-top-1000/000116-MsscD4-Viscous_Fingering_vs_Dual_Vortex/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_feedback_cellular_fluid
 draft_source: curation/generated/shaders/MsscD4-Viscous_Fingering_vs_Dual_Vortex.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Viscous Fingering vs Dual Vortex 主要归入 abstract-pattern: 抽象图案 / 程序纹理；fluid-smoke-particles: 流体 / 烟雾 / 粒子。
+画面是高密度彩色枝状纹理，像 viscous fingering、反应扩散和流体涡旋混合在一起。青色、橙色、红色分支互相挤压，局部呈现油墨扩散或细胞自动机的自组织结构。
 
-原始标签包括：fader, finger, smear。
-
-原始描述线索：Fluid-like continuous cellular automata, waiting for a dual vortex texture warp gesture that goes like a drag with the mouse. Fork from https://www.shadertoy.com/view/Xst3Dj including the suggested recoloring. Cornus Ammonis is so good, this is a tribute
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：fader, finger, smear。原始描述说明它是 continuous cellular automata，等待鼠标拖动触发 dual vortex texture warp gesture，并且是对 `Xst3Dj` Viscous Fingering 的 fork/致敬。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
+这是 Buffer A + Buffer D + Image 的三 pass feedback shader。Buffer D 在一个很小的区域写入当前 `iMouse.xyzw`，供下一帧读取，从而计算鼠标位移。Buffer A 是核心状态场，前三通道保存连续 CA 状态，前 10 帧用噪声纹理初始化。
 
-主要技术归类为：voronoi-cellular: Voronoi / cellular；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；texture-sampling: texture / media sampling。
+Buffer A 先通过 `mouseDelta()` 读取 Buffer D 里的上一帧鼠标。如果鼠标拖动存在，`vortex_pair_warp()` 会在鼠标位置两侧构造一对反向旋转的涡旋：`vortex_warp()` 使用复数乘法旋转局部坐标，`warpFilter()` 控制影响范围。这个 warp 会先扭曲采样坐标，再读取上一帧 Buffer A。
 
-- GLSL 行数：210
-- GLSL 字节数：7220
-- 主要函数名：`circle`, `complex_div`, `complex_mul`, `conetip`, `mainImage`, `mouseDelta`, `sigmoid`, `smoothcircle`, `spiralzoom`, `vortex_pair_warp`, `vortex_warp`, `warpFilter`
+随后 Buffer A 读取 3x3 邻域，使用中心、边、角三组权重计算 laplacian；根据邻域向量差分计算 curl 和 divergence。curl 经过 `sign(curl) * pow(abs(curl), pwr)` 变成局部旋转角，divergence 和 laplacian of divergence 影响扩散/收缩。最终把更新后的 `(a,b,div)` clamp 到 [-1,1] 存回 buffer。
 
-- bufferReads: 0
-- textureSamples: 13
-- loops: 0
-- noiseMentions: 1
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 3
-- derivativeMentions: 0
+Image pass 很轻：读取 Buffer A 的 xyz，normalize 后取 `norm.z`，再用一行调色把正负和强度映射成蓝黑到黄橙的分支纹理。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
-| Buf A | buffer | `buffer_a.glsl` | 1:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png<br>0:buffer /media/previz/buffer00.png<br>2:buffer /media/previz/buffer03.png | 0:4dXGR8 |
+| Image | image | `image.glsl` | 0:buffer Buffer A | 0:4dfGRr |
+| Buf A | buffer | `buffer_a.glsl` | 1:texture `/media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png`<br>0:buffer self-feedback<br>2:buffer Buffer D | 0:4dXGR8 |
 | Buf D | buffer | `buffer_d.glsl` | - | 0:XdfGR8 |
 
 ## 重写简介
 
-Viscous Fingering vs Dual Vortex 是一个流体、烟雾或粒子类动态效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 Voronoi / cellular、lighting / material shading、temporal feedback / accumulation、simulation / iterative state。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个带鼠标双涡旋扰动的连续元胞自动机。Buffer A 用 3x3 邻域计算 laplacian、curl 和 divergence 来演化三通道状态；Buffer D 记录上一帧鼠标；拖动时坐标场先被双涡旋 warp，再继续反馈演化，Image pass 把状态 z 分量调色成彩色 viscous fingering。
 
 ## 可复用技巧
 
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 把上一帧鼠标写入单独 buffer，是 Shadertoy 中计算 mouse delta 的常见办法。
+- 局部涡旋不必改状态值，可以先 warp 采样坐标，再读取 feedback 状态。
+- curl/divergence/laplacian 的组合能生成流体感强但成本低的连续 CA。
+- 显示 pass 保持极简，调色和状态演化解耦，方便换 palette。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000116-MsscD4-Viscous_Fingering_vs_Dual_Vortex/thumbnail.jpg
+- 这是视觉连续 CA，不是真实 Navier-Stokes，也不模拟黏度和压力求解。
+- 不拖动鼠标时，256 帧后代码会保持上一状态，动态主要依赖交互。
+- 参数耦合强，轻微改动 `cs/ls/ps/ds/pwr` 都可能改变图案稳定性。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 与原始 `Xst3Dj` Viscous Fingering 做差异对比：新增 dual vortex mouse warp 和彩色调色。
+- 给前端预览加“拖动产生涡旋”的交互说明和动态图。
+- 把 Buffer A 的 x/y/z 通道分别输出，解释状态场和最终颜色之间的关系。
 
 ## 结构化初稿来源
 

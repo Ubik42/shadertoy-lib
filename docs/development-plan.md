@@ -6,12 +6,12 @@
 
 - 本地工程已重命名为 `shadertoy-lib`。
 - 主数据集 `assets/love-top-1000` 当前 catalog 为 1000 个 shader，Shadertoy love 排序前 1000 的本地数据已入库。
-- 中文深读知识库当前覆盖 1000 个 shader：其中 238 条仍是 `structured_draft_from_generated_card` 结构化草稿，需要先升级为初次人工分析。
+- 中文深读知识库当前覆盖 1000 个 shader：其中 229 条仍是 `structured_draft_from_generated_card` 结构化草稿，需要先升级为初次人工分析。
 - 已生成 1000 条中文副标题：`curation/knowledge/generated/shader-subtitles.json`。
 - 已生成 1000 条本地预览能力矩阵：`curation/knowledge/generated/preview-capabilities.json`。
 - 已生成 1000 条静态相似关系索引：`curation/knowledge/generated/related-index.json`。
-- 已生成初次分析队列：238 条进入队列，其中 P0 0、P1 107、P2 131。主入口为 `docs/initial-analysis-queue.md` 和 `reports/initial-analysis-queue.json`。
-- 已生成二次深读/排查队列：420 条进入队列，其中 P0 1、P1 134、P2 285。初次分析队列清完前，二次复查降为次要任务。
+- 已生成初次分析队列：229 条进入队列，其中 P0 0、P1 98、P2 131。主入口为 `docs/initial-analysis-queue.md` 和 `reports/initial-analysis-queue.json`。
+- 已生成二次深读/排查队列：419 条进入队列，其中 P0 1、P1 134、P2 284。初次分析队列清完前，二次复查降为次要任务。
 - Web 查看器已支持本地渲染、中文分析、GLSL 源码、深读原文和原始信息查看。
 - Web 查看器已接入静态相似关系索引，详情页可查看同类 shader、匹配依据、Shadertoy URL 和深读跳转。
 - Web 查看器已支持预览能力 badge、能力筛选和详情说明。
@@ -23,11 +23,11 @@
 
 ## P0：当前明确未完成
 
-### 1. 新增 337 条 shader 初次分析（当前剩余 238，P0 已清零）
+### 1. 新增 337 条 shader 初次分析（当前剩余 229，P0 已清零）
 
 当前状态：
 
-- Top 1000 已入库，新增段从 sequence 664 到 1000 仍有 238 条停留在 `structured_draft_from_generated_card`。
+- Top 1000 已入库，新增段从 sequence 664 到 1000 仍有 229 条停留在 `structured_draft_from_generated_card`。
 - 这些草稿已有机器整理卡、pass 结构、源码路径和索引字段，但还没有完成“截图/视觉判断 + 源码核心路径 + 可复用技巧 + 限制”的初次人工分析。
 - 已新增 `npm run curation:initial-analysis-queue`，输出 `docs/initial-analysis-queue.md` 和 `reports/initial-analysis-queue.json`。
 - `npm run corpus:refresh-love-top-1000` 已接入初次分析队列刷新。
@@ -41,11 +41,12 @@
 - 2026-07-03 继续完成 5 条 P0 初次分析：`tslfWs`、`Xl2XWt`、`fljGWV`、`tlXSzB`、`dl2fzz`。
 - 2026-07-03 继续完成 5 条 P0 初次分析：`7ds3zB`、`4sSXWt`、`3dXGWB`、`tlSSDV`、`ltfSWn`。
 - 2026-07-03 继续完成 5 条 P0 初次分析：`fsXcR8`、`ldyGWm`、`ldl3zN`、`4syGWK`、`slBXWc`。
-- 2026-07-03 继续完成最后 9 条 P0 初次分析：`ldj3Wh`、`MlB3Wt`、`wdVGD3`、`XtfGzj`、`mltyDX`、`XsGyDh`、`dlSGWD`、`7dscD2`、`7lsGRf`。当前初次分析队列 P0 已清零，剩余 P1 107、P2 131。
+- 2026-07-03 继续完成最后 9 条 P0 初次分析：`ldj3Wh`、`MlB3Wt`、`wdVGD3`、`XtfGzj`、`mltyDX`、`XsGyDh`、`dlSGWD`、`7dscD2`、`7lsGRf`。当轮初次分析队列 P0 清零，并进入 P1/P2 阶段。
+- 2026-07-03 继续完成 9 条 P1 初次分析：`Wcc3z2`、`llSSWW`、`MstBWs`、`4s23DG`、`llcXW7`、`Msf3D7`、`4dVXDt`、`MstGWX`、`MsscD4`。当前初次分析队列剩余 P1 98、P2 131。
 
 待做：
 
-- 按 `docs/initial-analysis-queue.md` 继续推进 P1/P2，将剩余 238 条草稿逐批升级为 `reviewed_visual_and_code`、`reviewed_code_preview_limited`、`reviewed_visual_and_code_sound_limited` 等明确状态。
+- 按 `docs/initial-analysis-queue.md` 继续推进 P1/P2，将剩余 229 条草稿逐批升级为 `reviewed_visual_and_code`、`reviewed_code_preview_limited`、`reviewed_visual_and_code_sound_limited` 等明确状态。
 - 每批完成后运行 `npm run knowledge:build`、`npm run curation:initial-analysis-queue`、`npm run corpus:refresh-love-top-1000`，确保前端、AI 检索和队列统计同步更新。
 - 初次分析队列清完前，`docs/review-queue.md` 的二次复查只处理阻塞运行时或资源能力判断的特殊问题。
 
@@ -76,7 +77,7 @@
 
 ### 3. 中文深读质量抽检与二次深读
 
-当前 1000 个 shader 都已有 `curation/deep-generated/shaders/*.md` 文档，但仍有 238 条是 `structured_draft_from_generated_card`。当前顺序应先清 `docs/initial-analysis-queue.md`，再回到 `docs/review-queue.md` 做术语统一、复杂条目二次深读和本地预览异常排查。
+当前 1000 个 shader 都已有 `curation/deep-generated/shaders/*.md` 文档，但仍有 229 条是 `structured_draft_from_generated_card`。当前顺序应先清 `docs/initial-analysis-queue.md`，再回到 `docs/review-queue.md` 做术语统一、复杂条目二次深读和本地预览异常排查。
 
 已完成：
 
@@ -116,10 +117,11 @@
 - 2026-07-03 继续完成 5 条新增段 P0 初次分析：Sphere of cubes、Direct Light using MIS、Stop Motion Fox、Robotic Arm Hunting Lights、Mandelbulb - derivative。
 - 2026-07-03 继续完成 5 条新增段 P0 初次分析：On the salt lake、Menger Sponge Variation、Piano、Jump Flooding、Procedural Swords。
 - 2026-07-03 继续完成最后 9 条新增段 P0 初次分析：Quadratic Bezier - distance、hypertexture - trabeculum 2、Abandoned Construction、Space Race、2D SDF Quadtree Prisms、Raytraced Quartic Surface、RiverScape、BattleShips、Pistons with Motion Blur。
+- 2026-07-03 继续完成 9 条新增段 P1 初次分析：Waveform [315]、Cosmic Marble、Real time PBR Volumetric Clouds、2D Vector Field Flow、Foamy water、Industry、smoke rings、Drippy Room、Viscous Fingering vs Dual Vortex。
 
 待做：
 
-- 先按 `docs/initial-analysis-queue.md` 的 P1/P2 队列推进剩余 238 条初次分析。
+- 先按 `docs/initial-analysis-queue.md` 的 P1/P2 队列推进剩余 229 条初次分析。
 - 初次分析队列清完后，再按 `docs/review-queue.md` 推进 Top 200 抽检、术语统一和复杂样本二次深读。
 - 单独排查本地预览异常样本，优先看 `slSXRW`、`MsdGD2` 等 buffer/LUT/feedback 案例。
 

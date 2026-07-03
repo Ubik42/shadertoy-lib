@@ -8,68 +8,53 @@ source_url: https://www.shadertoy.com/view/MstGWX
 local_folder: assets/love-top-1000/000118-MstGWX-Drippy_Room
 thumbnail: assets/love-top-1000/000118-MstGWX-Drippy_Room/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_feedback_water_room
 draft_source: curation/generated/shaders/MstGWX-Drippy_Room.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Drippy Room 主要归入 water-ocean: 水体 / 海面；geometry-sdf-demo: 程序几何 / SDF 示例；architecture-city: 建筑 / 城市 / 室内。
+画面是木纹房间里的动态水面和旋转立方体：上方有聚光照明，水面反射/折射墙面与盒子，画面整体像一个小型水箱或潮湿房间。重点是“feedback 水面高度 + 光线折反射”的组合。
 
-原始标签包括：water, spotlight, box, feedback, wooden。
-
-原始描述线索：After finding out that multipass has finally been added to Shadertoy, I just had to use it for a 3D watery effect with an interacting object. Thank you for adding multipass to Shadertoy! Now it's even more amazing than it was before. :octopusballoon:
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：water, spotlight, box, feedback, wooden。原始描述说明这是作者看到 Shadertoy 支持 multipass 后做的 3D watery effect。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
+这是 Buffer A + Image 的两 pass shader。Buffer A 保存水面高度状态，`fragColor.rg = texture(iChannel0, fragCoord).gr` 先交换历史 R/G 通道，然后用 8 邻域平均减去上一状态的方式近似波动方程。旋转内盒投影到水面时会向高度场注入扰动，随机位置也会周期性加 drips，最后乘 `density=.9` 做衰减。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；simulation: simulation / iterative state；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+Image pass 负责房间和水面渲染。`box1()` / `box2()` 是 axis-aligned box 的 ray intersection，用于外部房间盒和内部旋转盒。`textureBox1()` 采样墙面木纹并加聚光/阴影，`textureBox2()` 给内部盒子采样另一张纹理并计算简化光照。
 
-- GLSL 行数：162
-- GLSL 字节数：5491
-- 主要函数名：`box1`, `box2`, `mainImage`, `rotation2D`, `textureBox1`, `textureBox2`
-
-- bufferReads: 0
-- textureSamples: 16
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 1
-- sdfMentions: 0
-- lightingMentions: 4
-- derivativeMentions: 0
+主渲染先设置固定相机，再随时间绕 y 轴慢慢转动。水面位于 `h0=.1` 到 `h1=-.4` 的层内，代码沿 ray 线性扫描 256 步，找到高度 buffer 与扫描深度的交点。命中水面后用邻近高度估计法线，计算 `refract()` 和 `reflect()`，分别追到房间盒或内部盒，最后用 Fresnel 混合反射/折射并乘水色。末端用简单 tone mapping 和 `sqrt()` gamma。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 3:texture /media/a/1f7dca9c22f324751f2a5a59c9b181dfe3b5564a04b724c657732d0bf09c99db.jpg<br>2:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png<br>1:texture /media/a/79520a3d3a0f4d3caa440802ef4362e99d54e12b1392973e4ea321840970a88a.jpg<br>0:buffer /media/previz/buffer00.png | 0:4dfGRr |
-| Buf A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
+| Image | image | `image.glsl` | 3:texture `/media/a/1f7dca9c22f324751f2a5a59c9b181dfe3b5564a04b724c657732d0bf09c99db.jpg`<br>2:texture `/media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png`<br>1:texture `/media/a/79520a3d3a0f4d3caa440802ef4362e99d54e12b1392973e4ea321840970a88a.jpg`<br>0:buffer Buffer A | 0:4dfGRr |
+| Buf A | buffer | `buffer_a.glsl` | 0:buffer self-feedback | 0:4dXGR8 |
 
 ## 重写简介
 
-Drippy Room 是一个程序化水体或海面效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 raymarching / sphere tracing、volumetric rendering、lighting / material shading、simulation / iterative state。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个早期 multipass 水面房间示例。Buffer A 用 self-feedback 维护水面高度波，Image pass 把高度场当作可折反射水面，在盒子房间中追踪反射和折射，组合出木纹房间、旋转内盒、滴水扰动和水面镜像。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 双通道 ping-pong 状态可在单个 buffer 中近似波动传播。
+- 高度场不必 mesh 化；沿视线扫描高度层即可做屏幕内水面求交。
+- 用 buffer 高度差估计法线，可直接接 `reflect/refract`。
+- 房间盒和物体盒都用解析 box intersection，结构简单、成本低。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000118-MstGWX-Drippy_Room/thumbnail.jpg
+- 水面求交是固定 256 步线性扫描，不是自适应 raymarch，成本和精度都固定。
+- 波动方程是视觉近似，没有真实流体边界、粘性或能量守恒。
+- 依赖木纹/噪声等外部 texture；缺资源时材质会显著退化。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 做一张 Buffer A 高度场可视化，帮助理解水面如何驱动 Image。
+- 把水面求交替换成更低步数或二分细化版本，比较性能。
+- 作为“feedback height water”案例，与纯 2D Foamy water 和大海 raymarch 条目区分。
 
 ## 结构化初稿来源
 

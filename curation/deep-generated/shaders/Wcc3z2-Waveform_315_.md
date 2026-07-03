@@ -8,38 +8,21 @@ source_url: https://www.shadertoy.com/view/Wcc3z2
 local_folder: assets/love-top-1000/000146-Wcc3z2-Waveform_315_
 thumbnail: assets/love-top-1000/000146-Wcc3z2-Waveform_315_/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_codegolf_waveform
 draft_source: curation/generated/shaders/Wcc3z2-Waveform_315_.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Waveform [315] 主要归入 water-ocean: 水体 / 海面；cloud-sky-atmosphere: 云 / 天空 / 大气；fire-energy: 火焰 / 能量 / 发光体。
+画面是黑底霓虹波形：一条黄绿到洋红的发光曲线横向穿过画面，下面有柔化的镜面倒影，整体像音频可视化、示波器或夜景中的发光水线。
 
-原始标签包括：color, abstract, glow, golf。
-
-原始描述线索：Please fix Soundcloud support!
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：color, abstract, glow, golf。原始描述在抱怨 SoundCloud 支持失效，源码里也保留了一行被注释掉的 `iChannel0` 音频采样；当前实际渲染不依赖音频输入，是“音频外观”的程序波形。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+这是一个单 Image pass 的代码高尔夫式 raymarch shader。`mainImage` 用 90 步循环沿视线前进，`p = z * normalize(...)` 构造当前采样点，随后把 `p.y` 做镜像折叠来得到倒影区域。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
-
-- GLSL 行数：36
-- GLSL 字节数：1039
-- 主要函数名：`mainImage`
-
-- bufferReads: 0
-- textureSamples: 1
-- loops: 2
-- noiseMentions: 0
-- raymarchMentions: 3
-- sdfMentions: 0
-- lightingMentions: 2
-- derivativeMentions: 0
+核心形状来自内部正弦倍频循环：`d` 从 1 开始不断翻倍，累加 `cos(p*d + 2.*iTime*cos(d) + z).x / d` 到 `p.y` 上，形成多层横向波纹。步进距离由波线附近距离、倒影柔化项和深度裁剪共同决定；颜色使用 `cos(z*.5 + iTime + vec4(...))` 生成相位错开的霓虹调色，并按 `1/d/z` 衰减。最后 `tanh(O/9e2)` 做高光压缩。
 
 Pass 结构如下：
 
@@ -49,25 +32,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-Waveform [315] 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个极短的霓虹波形 raymarch。它不读取真实音频，而是用多频正弦在三维采样点上扰动 y 坐标，再通过镜像折叠和调色衰减做出发光声波与倒影。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 用倍频正弦叠加快速生成音频波形或电流线感的曲线。
+- 镜像折叠坐标后改变步长权重，可以用很少代码做出倒影柔化。
+- `cos(vec4 phase)` 调色适合生成连续循环的多色霓虹。
+- 若要改成真音频响应，可把源码中注释的 `texture(iChannel0, ...)` 思路接到 music/musicstream 输入。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000146-Wcc3z2-Waveform_315_/thumbnail.jpg
-- no external media dependency detected
+- 当前没有实际音频输入，不能随音乐变化。
+- 代码高尔夫写法变量复用很重，可读性差，适合拆解后再复用。
+- 视觉主体只有一组波线，扩展成完整 UI 需要额外叠加网格、刻度或频谱层。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 做一个音频输入版本，对比程序波形和真实频谱驱动差异。
+- 拆出“波形函数、倒影距离、霓虹调色”三个独立片段，便于前端效果库调用。
+- 记录它与其他 audio visualizer 条目的差异：本条是 audio-like，不是 audio-reactive。
 
 ## 结构化初稿来源
 

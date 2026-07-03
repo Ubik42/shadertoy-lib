@@ -5,14 +5,14 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 420,
+    "queued_count": 419,
     "p0": 1,
     "p1": 134,
-    "p2": 285
+    "p2": 284
   },
   "counts_by_category": {
-    "complex-technique": 301,
-    "multi-pass-feedback": 238,
+    "complex-technique": 300,
+    "multi-pass-feedback": 237,
     "top-200-audit": 200,
     "second-pass-reviewed": 162,
     "preview-capability-gap": 138,
@@ -25,7 +25,7 @@
   "counts_by_priority": {
     "P0": 1,
     "P1": 134,
-    "P2": 285
+    "P2": 284
   },
   "queue": [
     {
@@ -11102,53 +11102,9 @@
       "second_pass_reviewed": false
     },
     {
-      "id": "4dVXDt",
-      "name": "smoke rings",
-      "zh_subtitle": "程序化水体或海面效果",
-      "author": "mahalis",
-      "likes": 118,
-      "sequence": 943,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dVXDt",
-      "document_path": "curation/deep-generated/shaders/4dVXDt-smoke_rings.md",
-      "local_folder": "assets/love-top-1000/000118-4dVXDt-smoke_rings",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "MstGWX",
       "name": "Drippy Room",
-      "zh_subtitle": "程序化水体或海面效果",
+      "zh_subtitle": "早期 multipass 水面房间示例",
       "author": "fizzer",
       "likes": 118,
       "sequence": 945,
@@ -11167,9 +11123,10 @@
       "document_path": "curation/deep-generated/shaders/MstGWX-Drippy_Room.md",
       "local_folder": "assets/love-top-1000/000118-MstGWX-Drippy_Room",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code_feedback_water_room",
       "preview_capability": "complete",
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "volumetric-clouds",
         "water-terrain-nature",
@@ -11177,9 +11134,7 @@
         "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
+        "texture-media"
       ],
       "pass_types": {
         "buffer": 1,
@@ -11190,54 +11145,9 @@
         "texture": 3
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MsscD4",
-      "name": "Viscous Fingering vs Dual Vortex",
-      "zh_subtitle": "流体、烟雾或粒子类动态效果",
-      "author": "Flexi",
-      "likes": 116,
-      "sequence": 964,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
+      "rights_flags": [
+        "reviewed_visual_and_code"
       ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MsscD4",
-      "document_path": "curation/deep-generated/shaders/MsscD4-Viscous_Fingering_vs_Dual_Vortex.md",
-      "local_folder": "assets/love-top-1000/000116-MsscD4-Viscous_Fingering_vs_Dual_Vortex",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 3,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
       "second_pass_reviewed": false
     },
     {
@@ -18681,6 +18591,53 @@
       "input_types": {},
       "missing_media_inputs": [],
       "rights_flags": [],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "MsscD4",
+      "name": "Viscous Fingering vs Dual Vortex",
+      "zh_subtitle": "带鼠标双涡旋扰动的连续元胞自动机",
+      "author": "Flexi",
+      "likes": 116,
+      "sequence": 964,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback"
+      ],
+      "reasons": [
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MsscD4",
+      "document_path": "curation/deep-generated/shaders/MsscD4-Viscous_Fingering_vs_Dual_Vortex.md",
+      "local_folder": "assets/love-top-1000/000116-MsscD4-Viscous_Fingering_vs_Dual_Vortex",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_feedback_cellular_fluid",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 3,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": false
     },
     {

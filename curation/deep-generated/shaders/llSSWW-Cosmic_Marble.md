@@ -8,67 +8,50 @@ source_url: https://www.shadertoy.com/view/llSSWW
 local_folder: assets/love-top-1000/000145-llSSWW-Cosmic_Marble
 thumbnail: assets/love-top-1000/000145-llSSWW-Cosmic_Marble/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_refraction_raymarch
 draft_source: curation/generated/shaders/llSSWW-Cosmic_Marble.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Cosmic Marble 主要归入 space-astronomy: 太空 / 星云 / 行星；abstract-pattern: 抽象图案 / 程序纹理。
+画面是一个半透明的乳白色宇宙弹珠/大理石球体，内部有彩色小球或斑块，外缘有折射、rim light 和柔和阴影。视觉重点不是太空背景，而是“透明材质包裹内部结构”的折射研究。
 
-原始标签包括：procedural, raymarching, refraction。
-
-原始描述线索：Marble-inspired refraction
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：procedural, raymarching, refraction。原始描述为 Marble-inspired refraction。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+这是单 Image pass 的 SDF raymarch。`map()` 定义外层主体：半径约 1.75 的球体叠加随时间变化的 3D value noise，并用 `smin()` 软并入两个小球凸起，使外壳像流动的 marble blob。`map2()` 定义内部小球和细小附着物，供折射射线进入后再次 raymarch。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive。
-
-- GLSL 行数：318
-- GLSL 字节数：8169
-- 主要函数名：`ambientOcclusion`, `calcLookAtMatrix`, `calcNormal`, `calcNormal2`, `distSphere`, `doCamera`, `hash`, `mainImage`, `map`, `map2`, `noise`, `opI`, `opS`, `opU`, `rayPlaneIntersection`, `renderColor`, `renderColor2`, `renderRayMarch`, `renderRayMarch2`, `shadow`, `smin`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 4
-- noiseMentions: 15
-- raymarchMentions: 1
-- sdfMentions: 10
-- lightingMentions: 15
-- derivativeMentions: 0
+相机由 `doCamera()` 绕原点旋转，`calcLookAtMatrix()` 生成视线。主 `renderRayMarch()` 命中外层后进入 `renderColor()`：差分法线、扰动法线、rim 项、软阴影和 ambient occlusion 一起决定外壳质感。关键效果是命中外壳后用 `refract(rd, normal, 0.85)` 发出二次射线，再调用 `renderRayMarch2()` 查找内部 `map2()` 结构；内部颜色用折射方向和法线混合，形成彩色玻璃珠感。未命中时只给地面平面做简化阴影。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-|  | image | `image.glsl` | - | - |
+| Image | image | `image.glsl` | - | - |
 
 ## 重写简介
 
-Cosmic Marble 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个透明 marble blob 的 raymarch 示例。外层 SDF 用噪声和 smooth union 生成柔软球体，命中后发出折射射线，在内部 SDF 小球上再次求交，并用 rim、AO、软阴影和暗角强化玻璃弹珠观感。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 外壳和内部物体分成 `map()` / `map2()` 两套 SDF，能清楚表达折射后的二次命中。
+- `smin()` 适合把球体融合成有机形体，避免硬边拼接。
+- 扰动法线不必改变真实几何，也能增加 marble 表面流动感。
+- 简单 `refract()` 加二次 raymarch 就能做出“透明外壳包裹内部物”的效果。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000145-llSSWW-Cosmic_Marble/thumbnail.jpg
-- no external media dependency detected
+- 折射只做一次，没有完整多次内部反弹或介质吸收。
+- 噪声直接加在距离值上，形体会有艺术化抖动，不是物理精确玻璃。
+- 地面阴影和 AO 都是近似，适合学习，不适合直接当真实渲染基准。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 画一张外层 `map()` 与内部 `map2()` 的射线路径图。
+- 尝试加入 Beer-Lambert 吸收，让厚处更深色。
+- 与 `Liquid in glass`、quartic refractive surface 等透明材质条目建立交叉引用。
 
 ## 结构化初稿来源
 

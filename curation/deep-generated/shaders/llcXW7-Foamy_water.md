@@ -8,38 +8,21 @@ source_url: https://www.shadertoy.com/view/llcXW7
 local_folder: assets/love-top-1000/000141-llcXW7-Foamy_water
 thumbnail: assets/love-top-1000/000141-llcXW7-Foamy_water/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_2d_foam
 draft_source: curation/generated/shaders/llcXW7-Foamy_water.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Foamy water 主要归入 water-ocean: 水体 / 海面；fluid-smoke-particles: 流体 / 烟雾 / 粒子。
+画面是俯视的蓝绿色水面，中间较清澈，边缘出现白色泡沫和卷曲细丝。它不是几何水面，而是纯 2D 的程序泡沫纹理，可用于水池、海岸边缘或抽象液体背景。
 
-原始标签包括：water, foam。
-
-原始描述线索：Some 2d water with foam. Try increasing MAX_ITER for a smoke-like look to it.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：water, foam。原始描述提示提高 `MAX_ITER` 后会更像烟雾。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+这是单 Image pass 的 2D 程序纹理。核心函数 `waterHighlight(p, time, foaminess)` 做 8 次迭代：每轮用 `sin/cos` 根据上一次坐标扰动 `i`，再累加一个和 `length(...)` 反比的亮度项。这个迭代会产生卷曲、细丝状的高亮纹路。
 
-主要技术归类为：basic-fragment-shader: 基础片元着色。
-
-- GLSL 行数：54
-- GLSL 字节数：1523
-- 主要函数名：`mainImage`, `waterHighlight`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+`mainImage()` 先把屏幕坐标转成保持宽高比的 `uv_square`，再按 `TAU` 做周期化。`dist_center` 控制泡沫强度：越靠边 `foaminess` 越高，中心通过 `clearness` 保持更接近纯水色。最终颜色是 `water_color` 与白色高亮的混合。
 
 Pass 结构如下：
 
@@ -49,24 +32,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-Foamy water 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个低成本 2D 水面泡沫纹理。它用多次三角函数坐标反馈生成亮色泡沫丝，再用径向 mask 让边缘更浑浊、中心更清澈，完全不依赖外部纹理或 buffer。
 
 ## 可复用技巧
 
-- 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。
+- 三角坐标反馈可以快速生成泡沫、烟雾、能量丝等有机纹理。
+- 用径向或 SDF mask 控制 `foaminess`，能把同一纹理约束到岸线、物体边缘或水池边。
+- `MAX_ITER` 是质量和性能旋钮；提高迭代会更细、更像烟。
+- 水色与泡沫高亮分层混合，比直接输出灰度纹理更容易重配色。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000141-llcXW7-Foamy_water/thumbnail.jpg
-- no external media dependency detected
+- 没有真实流速、法线、反射或折射，只是表面颜色纹理。
+- 泡沫分布由屏幕中心距离控制，默认不适合任意形状岸线。
+- 周期化坐标可能在大面积铺展时暴露重复感。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 把 `foaminess` 改成由 SDF/深度/flow map 驱动，适配真实水岸。
+- 生成几组 `MAX_ITER` 对比图，标注从水泡沫到烟雾的变化。
+- 与 3D water / ocean shader 区分：本条是 2D texture layer。
 
 ## 结构化初稿来源
 

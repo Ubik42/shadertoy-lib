@@ -8,68 +8,53 @@ source_url: https://www.shadertoy.com/view/MstBWs
 local_folder: assets/love-top-1000/000142-MstBWs-Real_time_PBR_Volumetric_Clouds
 thumbnail: assets/love-top-1000/000142-MstBWs-Real_time_PBR_Volumetric_Clouds/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_volumetric_clouds
 draft_source: curation/generated/shaders/MstBWs-Real_time_PBR_Volumetric_Clouds.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Real time PBR Volumetric Clouds 主要归入 cloud-sky-atmosphere: 云 / 天空 / 大气；space-astronomy: 太空 / 星云 / 行星；abstract-pattern: 抽象图案 / 程序纹理；fluid-smoke-particles: 流体 / 烟雾 / 粒子。
+画面是低角度云海和太阳散射：远处太阳穿过厚云层，天空有 Rayleigh/Mie 风格蓝白渐变，云体边缘有强烈体积光和大气雾化。缩略图里能看到 Bayer 抖动造成的细颗粒采样纹理。
 
-原始标签包括：volume, clouds, light, sky, volumetric, scattering, realtime, pbr, physicallybased, based, atmospheric, physically, cloudscape。
-
-原始描述线索：First ever somewhat PBR effect I decided to work on. It uses the same algorithm to calculate the worldPosition as in: https://www.shadertoy.com/view/lstfR7 Feel free to fork and edit it. (Credit me please.) Hope you enjoy! (More updates might follow)
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：volume, clouds, light, sky, volumetric, scattering, realtime, pbr, physicallybased, atmospheric, cloudscape。原始描述说明它是作者的实时 PBR 体积云实验。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass 的体积云和大气散射 shader。`gatherPositions()` 从屏幕坐标和鼠标生成视线、太阳方向和世界方向；`rsi()` 用 ray-sphere intersection 找云层上下边界，把地球半径、云底 `cloudHeight` 和云厚 `cloudThickness` 当成球壳处理。
 
-主要技术归类为：height-field: height-field / terrain tracing；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+云密度由 `getClouds()` 生成：`Get3DNoise()` 把一张 2D 噪声纹理当作 packed 3D noise 分层采样，然后叠加 1x、2x、7x、16x 四个频率，并用高度阈值让云只存在于云层中部。`calculateVolumetricClouds()` 沿视线做 16 步积分，累积 scattering，并用 transmittance 做 Beer 式衰减；`getSunVisibility()` 沿太阳方向做 12 步 shadowing，让云体内部有明暗遮挡。
 
-- GLSL 行数：512
-- GLSL 字节数：15026
-- 主要函数名：`Get3DNoise`, `absorb`, `bayer2`, `calcAtmosphericScatter`, `calcAtmosphericScatterTop`, `calcParticleThickness`, `calcParticleThicknessConst`, `calcParticleThicknessH`, `calculateScatterIntergral`, `calculateVolumetricClouds`, `calculateVolumetricLight`, `calculateWorldSpacePosition`, `gatherPositions`, `getCloudShadow`, `getClouds`, `getHeightFogOD`, `getSunVisibility`, `getVolumetricCloudsScattering`, `getVolumetricLightScattering`, `hgPhase`, `mainImage`, `miePhaseSky`, `phase2Lobes`, `powder`, `rayleighPhase`, `robobo1221Tonemap`, `rotationMatrix`, `rsi`, `scatter`, `sphereToCart`
-
-- bufferReads: 0
-- textureSamples: 2
-- loops: 4
-- noiseMentions: 8
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+大气部分由 `calcAtmosphericScatter()` 和 `calcAtmosphericScatterTop()` 计算 Rayleigh/Mie 近似，`calculateVolumetricLight()` 还会沿视线对高度雾做 8 步体积光积分，并通过 `getCloudShadow()` 让云影响光束。最后使用 `robobo1221Tonemap()` 和 gamma 输出。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/0a40562379b63dfb89227e6d172f39fdce9022cba76623f1054a2c83d6c0ba5d.png | 0:4dfGRr |
+| Image | image | `image.glsl` | 0:texture `/media/a/0a40562379b63dfb89227e6d172f39fdce9022cba76623f1054a2c83d6c0ba5d.png` | 0:4dfGRr |
 
 ## 重写简介
 
-Real time PBR Volumetric Clouds 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 height-field / terrain tracing、procedural noise / fbm、volumetric rendering、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个实时体积云学习案例。它把云层建成地球周围的球壳，在球壳内采 packed 3D noise 得到密度，再分别对视线散射、太阳可见性、体积光和大气散射做低步数积分，通过 Bayer dither 和 tone mapping 获得可实时运行的云海效果。
 
 ## 可复用技巧
 
-- 用高度场求交和法线估计构造地形、水面或海面。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 2D 噪声贴图可以按 z slice 偏移模拟 3D noise，适合 WebGL 体积效果。
+- 云层用球壳而不是平板，远景地平线更自然。
+- 主视线积分和太阳方向 shadowing 分离，成本可控且光照层次明显。
+- Bayer dither 能减少低步数体积积分的 banding。
+- Rayleigh/Mie 相位函数和 powder 项是体积云光照的核心检索关键词。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000142-MstBWs-Real_time_PBR_Volumetric_Clouds/thumbnail.jpg
+- 注释也说明物理参数并不严格，属于视觉近似的 PBR/cloudscape。
+- 步数较低，静帧可能有颗粒；提高质量会明显增加成本。
+- 云形主要由单张噪声纹理和阈值控制，缺少天气图、coverage map 或多层风场。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 拆出“球壳求交、密度函数、视线积分、太阳遮挡”四张学习图。
+- 比较它与简化 2D sky cloud shader 的成本和可控性。
+- 在前端索引中标注外部 texture 是噪声资源，不是模型或图片主体。
 
 ## 结构化初稿来源
 

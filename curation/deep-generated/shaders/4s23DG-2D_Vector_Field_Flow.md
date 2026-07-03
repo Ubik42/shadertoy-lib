@@ -8,64 +8,50 @@ source_url: https://www.shadertoy.com/view/4s23DG
 local_folder: assets/love-top-1000/000141-4s23DG-2D_Vector_Field_Flow
 thumbnail: assets/love-top-1000/000141-4s23DG-2D_Vector_Field_Flow/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_vector_field_visualization
 draft_source: curation/generated/shaders/4s23DG-2D_Vector_Field_Flow.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：2D Vector Field Flow 主要归入 water-ocean: 水体 / 海面；space-astronomy: 太空 / 星云 / 行星；abstract-pattern: 抽象图案 / 程序纹理；architecture-city: 建筑 / 城市 / 室内。
+画面是二维矢量场可视化：背景颜色编码局部向量方向/强度，上面按网格绘制黑色抗锯齿箭头，类似流场、速度 buffer、流体调试图或 quiver plot。
 
-原始标签包括：visualization, flow, vector, antialiased, velocity, arrow, quiverplot。
-
-原始描述线索：Shows vector flow, for example, of a water flow map or screen-space velocity buffer.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：visualization, flow, vector, antialiased, velocity, arrow, quiverplot。原始描述明确说它用于展示 water flow map 或 screen-space velocity buffer。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass 的 2D 调试/可视化 shader。`field(pos)` 当前用 cos 函数生成一个随时间变化的示例向量场，源码里还保留了从纹理读取 flow map / velocity buffer 的替代写法。
 
-主要技术归类为：lighting-materials: lighting / material shading；simulation: simulation / iterative state；texture-sampling: texture / media sampling。
-
-- GLSL 行数：108
-- GLSL 字节数：3749
-- 主要函数名：`arrow`, `arrowTileCenterCoord`, `field`, `mainImage`
-
-- bufferReads: 0
-- textureSamples: 2
-- loops: 0
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+箭头绘制由 `arrowTileCenterCoord()` 和 `arrow()` 完成。每个 `ARROW_TILE_SIZE` 大小的格子只采样一次中心向量，把向量长度 clamp 到可见范围，再通过 signed-distance 风格的线段和箭头头部隐式形状生成抗锯齿 mask。`ARROW_LINE_STYLE` 画出带杆箭头，另一个分支可画 V 形箭头。`mainImage()` 用 `1.0 - arrow(...)` 把箭头压成黑色，再乘以 `field(fragCoord)*0.5+0.5` 形成彩色背景。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/52d2a8f514c4fd2d9866587f4d7b2a5bfa1a11a0e772077d7682deb8b3b517e5.jpg | 0:4dfGRr |
+| Image | image | `image.glsl` | 0:texture `/media/a/52d2a8f514c4fd2d9866587f4d7b2a5bfa1a11a0e772077d7682deb8b3b517e5.jpg` | 0:4dfGRr |
 
 ## 重写简介
 
-2D Vector Field Flow 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、simulation / iterative state、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个矢量场/速度场可视化工具。它按固定 tile 采样向量，用隐式距离绘制抗锯齿箭头，同时把逐像素向量映射成背景颜色，适合调试流体、光流、速度 buffer 或 flow map。
 
 ## 可复用技巧
 
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 向量场可视化应分离“每 tile 的箭头采样”和“逐像素背景编码”。
+- 箭头可以用 SDF/implicit shape 画，不必准备贴图。
+- 对向量长度做最小值和最大值 clamp，可以避免静止区域看不见或高速区域穿格。
+- 把 `field()` 替换为纹理采样，就能接入真实 flow map。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000141-4s23DG-2D_Vector_Field_Flow/thumbnail.jpg
+- 当前示例函数是程序生成，不是实际水流或模拟结果。
+- 输入纹理在当前源码中只是备用示例，没有参与默认输出。
+- 箭头密度固定为 64px tile，缩放到移动端或高 DPI 时需要参数化。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 做一个前端调试模式：把任意 buffer 的 RG 通道用本 shader 画成箭头。
+- 增加不同 tile size 和颜色编码方式的对比截图。
+- 与流体模拟条目交叉引用，作为“如何看懂速度场”的基础工具。
 
 ## 结构化初稿来源
 

@@ -8,65 +8,50 @@ source_url: https://www.shadertoy.com/view/4dVXDt
 local_folder: assets/love-top-1000/000118-4dVXDt-smoke_rings
 thumbnail: assets/love-top-1000/000118-4dVXDt-smoke_rings/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_smoke_ring_texture_noise
 draft_source: curation/generated/shaders/4dVXDt-smoke_rings.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：smoke rings 主要归入 water-ocean: 水体 / 海面；fluid-smoke-particles: 流体 / 烟雾 / 粒子。
+画面是白底上的绿色/黑色烟环，边缘有手绘墨迹般的飘散细丝。它不是真实体积烟，而是 2D 环形 mask 叠加纹理噪声扰动后的静谧烟圈。
 
-原始标签包括：procedural, 2d, ring, smoke, wisp。
-
-原始描述线索：something a little calmer, heavily inspired by the beautiful work Anders Hoff (@inconvergent on Twitter) has been doing lately. happy Friday!
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：procedural, 2d, ring, smoke, wisp。原始描述提到受 Anders Hoff / inconvergent 作品启发。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass，但依赖一张噪声纹理。`waves()` 用两组 dot/sin/cos 生成周期扰动。`ringMultiplier()` 从 `iChannel0` 取两处噪声样本，把噪声通道映射到波形频率、相位和扭曲方向，再把当前坐标沿归一化扰动方向偏移，最后用 `smoothstep()` 和 `pow(abs(length(...) - radius), falloffPower)` 得到一个软环。
 
-主要技术归类为：lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；texture-sampling: texture / media sampling。
-
-- GLSL 行数：43
-- GLSL 字节数：2342
-- 主要函数名：`mainImage`, `ringMultiplier`, `waves`
-
-- bufferReads: 0
-- textureSamples: 2
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+`mainImage()` 从屏幕中心构造等比 uv，白色作为初始背景。循环 `RING_COUNT=30` 次，每一层用不同 `ringsFraction` 调整扭曲强度、噪声相位和 tint，在乘法累积中把白底逐渐压出绿色、深色的烟环纹理。`baseXOffset` 随时间轻微摆动，使烟环缓慢呼吸。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | 0:4dfGRr |
+| Image | image | `image.glsl` | 0:texture `/media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png` | 0:4dfGRr |
 
 ## 重写简介
 
-smoke rings 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、temporal feedback / accumulation、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 2D 程序烟环。它用噪声纹理决定每层环的波形参数和扭曲方向，重复叠加 30 个轻微错位的软环，通过乘法染色得到水墨式烟圈边缘。
 
 ## 可复用技巧
 
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 多层 ring mask 轻微错位，比单个环更容易形成烟雾厚度。
+- 噪声纹理可用于驱动波形参数，而不只是直接当颜色贴图。
+- 乘法累积适合在白底上“染出”烟雾、墨迹和腐蚀边。
+- `falloffPower < 1` 可以让环边缘更宽、更像扩散介质。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000118-4dVXDt-smoke_rings/thumbnail.jpg
+- 没有 feedback 或速度场，烟圈不会真实扩散。
+- 依赖外部噪声纹理；换纹理会明显改变边缘形态。
+- 颜色和构图固定，默认只能生成单个居中的烟环。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 增加多环位置参数，验证它能否作为程序墨迹/烟雾笔刷。
+- 与真实流体/feedback smoke 条目区分：本条是 layered 2D mask。
+- 在索引里标明外部资源为噪声 texture，不是模型或照片主体。
 
 ## 结构化初稿来源
 
