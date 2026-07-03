@@ -901,19 +901,31 @@ function expandAlias(query: string): string[] {
     .flatMap(([, terms]) => terms);
 }
 
+function sequenceQueryFor(query: string): number | undefined {
+  const match = query.trim().match(/^[#＃](\d+)$/);
+  if (!match) return undefined;
+  const sequence = Number.parseInt(match[1], 10);
+  return Number.isSafeInteger(sequence) && sequence > 0 ? sequence : undefined;
+}
+
 function matches(entry: CatalogEntry, query: string): boolean {
   const normalized = query.trim().toLowerCase();
   if (!normalized) return true;
+
+  const sequenceQuery = sequenceQueryFor(normalized);
+  if (sequenceQuery !== undefined) return shaderSequenceFor(entry) === sequenceQuery;
 
   const record = knowledgeFor(entry);
   const capability = capabilityFor(entry);
   const taxonomy = taxonomyFor(entry);
   const manualNote = manualNoteFor(entry);
+  const sequence = shaderSequenceFor(entry);
   const haystack = [
     entry.name,
     entry.author,
     entry.id,
-    String(shaderSequenceFor(entry)),
+    String(sequence),
+    `#${sequence}`,
     manualNote?.title,
     manualNote?.visual_tag,
     manualNote?.user_note,
@@ -961,13 +973,18 @@ function matchScore(entry: CatalogEntry, query: string): number {
   const normalized = query.trim().toLowerCase();
   if (!normalized) return entry.likes;
 
+  const sequenceQuery = sequenceQueryFor(normalized);
+  if (sequenceQuery !== undefined) return shaderSequenceFor(entry) === sequenceQuery ? 10_000 : 0;
+
   const record = knowledgeFor(entry);
   const capability = capabilityFor(entry);
   const taxonomy = taxonomyFor(entry);
   const manualNote = manualNoteFor(entry);
   const name = entry.name.toLowerCase();
+  const sequence = shaderSequenceFor(entry);
   const summary = [
-    String(shaderSequenceFor(entry)),
+    String(sequence),
+    `#${sequence}`,
     manualNote?.title,
     manualNote?.visual_tag,
     manualNote?.user_note,
