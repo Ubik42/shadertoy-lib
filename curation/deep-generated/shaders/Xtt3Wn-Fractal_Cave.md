@@ -8,25 +8,23 @@ source_url: https://www.shadertoy.com/view/Xtt3Wn
 local_folder: assets/love-top-1000/000133-Xtt3Wn-Fractal_Cave
 thumbnail: assets/love-top-1000/000133-Xtt3Wn-Fractal_Cave/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_restricted
 draft_source: curation/generated/shaders/Xtt3Wn-Fractal_Cave.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Fractal Cave 主要归入 fractal-form: 分形形体。
+本地缩略图是一个深色分形洞穴：Menger-like 岩壁结构形成层层孔洞，强烈光束从上方开口射入，画面带明显 Monte Carlo 噪声和间接光收敛痕迹。它应归入 fractal cave、Menger/fractal folding、Monte Carlo path tracing、indirect lighting，而不是普通体积云。
 
 原始标签包括：3d, fractal, menger, pathtracing, montecarlo。
 
-原始描述线索：A variation of [url]https://www.shadertoy.com/view/MsdGzl[/url], which is pretty much a distorted Manger fractal: [url]https://www.shadertoy.com/view/4sX3Rn[/url]. Most of the lighting is indirect, so it takes a while to converge.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索说明它是 distorted Menger fractal 的变体，且大部分照明来自间接光，所以需要时间收敛。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
+代码结构为 self-feedback buffer + image，复杂度为 medium。`Buffer A` 做 path tracing 累积，`Image` 做按帧数归一化、gamma、color grading 和 vignette。
 
-主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；texture-sampling: texture / media sampling。
+主要技术归类应收敛为：fractal SDF、Menger-like repetition、sphere tracing、Monte Carlo path tracing、cosine hemisphere sampling、multi-bounce GI、temporal accumulation、volumetric shaft approximation、restricted IQ license。
 
 - GLSL 行数：289
 - GLSL 字节数：8639
@@ -48,29 +46,38 @@ Pass 结构如下：
 | Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
 | Buffer A | buffer | `buffer_a.glsl` | 1:texture /media/a/8979352a182bde7c3c651ba2b2f4e0615de819585cc37b7175bcefbca15a6683.jpg<br>0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
 
+核心链路：
+
+- `map` 先用 `sdBox` 建立基础盒体，再循环 7 次做 `mod` 重复和 Menger-like 分形切割；中间加入正弦扰动，得到扭曲洞穴结构。
+- `intersect` 是标准 sphere tracing，`calcNormal` 用四面体差分估计法线，`shadow` 用同一个 SDF 追踪太阳可见性。
+- `calculateColor` 最多 4 次 bounce：命中后叠加直接太阳、天空采样、漫反射/粗糙反射随机方向，并把材质颜色乘进 `colorMask`。
+- `cosineDirection` 生成法线半球采样，`uniformVector` 给粗糙反射加随机扰动；每帧按像素和 frame hash 得到不同样本。
+- `Buffer A` 直接读取上一帧累积颜色并加上当前样本；`Image` 再除以 `1+iFrame`，因此画面需要多帧收敛。
+- 额外的 5 次随机体积采样用 `shadow(pos, sunDir)` 增加洞穴光束/尘雾感。
+
 ## 重写简介
 
-Fractal Cave 是一个分形结构或迭代形体效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、procedural noise / fbm、fractal iteration / folding、volumetric rendering。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like SDF 构造洞穴，再通过多 bounce Monte Carlo 采样和 temporal accumulation 得到强间接光、光束和粗糙岩壁。它适合作为学习“简单 path tracing + 分形 SDF”的源码参考，但许可严格受限，不能作为可复用素材或训练数据。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 分形洞穴可由 box SDF + `mod` 重复 + 多级 max/min 切割生成，几何密度很高但代码紧凑。
+- path tracing 累积可以很简单：buffer 保存颜色总和，display pass 用帧数归一化；适合教学 Monte Carlo 收敛。
+- 直接光、天空半球采样、漫反射随机 bounce 和粗糙反射可以在几十行内组成可理解的 GI 示例。
+- 在光照结果上叠加少量 shadow-driven volumetric samples，可以增强洞穴光柱，不必完整体积积分。
+- 最终的 color grading 和 vignette 对暗洞穴观感影响很大，不能只看 raw radiance。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000133-Xtt3Wn-Fractal_Cave/thumbnail.jpg
+- 源码头部明确限制：不能托管、展示、分发、改作、商用/非商用产品使用、NFT 或训练 AI；这里只能作为学习笔记和链接来源。
+- 收敛依赖帧积累，低帧数会有明显噪声。
+- 相机和场景是固定构图，复用思路时应重写几何和采样，而不是复制作品。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地截图应标注帧数或 settle 时间，避免把未收敛噪声误判为材质细节。
+- 在知识库 UI 中保留 restricted 标记，AI 调用时只允许总结机制，不输出可复用代码。
+- 可与 `MsdGzl-Basic_Montecarlo` 对照整理 iq 的 simple path tracing 教学链路。
 
 ## 结构化初稿来源
 

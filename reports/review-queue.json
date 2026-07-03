@@ -5,14 +5,14 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 435,
+    "queued_count": 432,
     "p0": 1,
-    "p1": 132,
-    "p2": 302
+    "p1": 134,
+    "p2": 297
   },
   "counts_by_category": {
-    "complex-technique": 317,
-    "multi-pass-feedback": 252,
+    "complex-technique": 314,
+    "multi-pass-feedback": 249,
     "top-200-audit": 200,
     "second-pass-reviewed": 162,
     "preview-capability-gap": 138,
@@ -20,12 +20,12 @@
     "interaction-audit": 76,
     "missing-media": 73,
     "preview-or-render-issue": 52,
-    "rights-risk-review": 18
+    "rights-risk-review": 19
   },
   "counts_by_priority": {
     "P0": 1,
-    "P1": 132,
-    "P2": 302
+    "P1": 134,
+    "P2": 297
   },
   "queue": [
     {
@@ -2788,6 +2788,53 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "Xdf3zB",
+      "name": "Equi-Angular Sampling",
+      "zh_subtitle": "参与介质重要性采样教学 shader",
+      "author": "sjb",
+      "likes": 130,
+      "sequence": 807,
+      "priority": "P1",
+      "score": 48,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback"
+      ],
+      "reasons": [
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Xdf3zB",
+      "document_path": "curation/deep-generated/shaders/Xdf3zB-Equi-Angular_Sampling.md",
+      "local_folder": "assets/love-top-1000/000130-Xdf3zB-Equi-Angular_Sampling",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
       "id": "XlsBDj",
       "name": "♫ Neuron proximitors",
       "zh_subtitle": "♫ Neuron proximitors 是一个♫ Neuro...",
@@ -4665,6 +4712,59 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "cc_by_nc_sa",
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "Xtt3Wn",
+      "name": "Fractal Cave",
+      "zh_subtitle": "Fractal Cave 是 iq 的分形洞穴 path tr...",
+      "author": "iq",
+      "likes": 133,
+      "sequence": 781,
+      "priority": "P1",
+      "score": 42,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "rights-risk-review"
+      ],
+      "reasons": [
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Rights/status flags require reuse caution."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Xtt3Wn",
+      "document_path": "curation/deep-generated/shaders/Xtt3Wn-Fractal_Cave.md",
+      "local_folder": "assets/love-top-1000/000133-Xtt3Wn-Fractal_Cave",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_restricted",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
@@ -7692,250 +7792,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "lcfSRl",
-      "name": "Fast Atmosphere",
-      "zh_subtitle": "自然景观场景，包含地形、天空或云层",
-      "author": "Fewes",
-      "likes": 137,
-      "sequence": 759,
-      "priority": "P2",
-      "score": 36,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lcfSRl",
-      "document_path": "curation/deep-generated/shaders/lcfSRl-Fast_Atmosphere.md",
-      "local_folder": "assets/love-top-1000/000137-lcfSRl-Fast_Atmosphere",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 11,
-        "texture": 6
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "lslfRN",
-      "name": "Dry Rocky Gorge",
-      "zh_subtitle": "自然景观场景，包含地形、天空或云层",
-      "author": "Shane",
-      "likes": 134,
-      "sequence": 779,
-      "priority": "P2",
-      "score": 36,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lslfRN",
-      "document_path": "curation/deep-generated/shaders/lslfRN-Dry_Rocky_Gorge.md",
-      "local_folder": "assets/love-top-1000/000134-lslfRN-Dry_Rocky_Gorge",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Xtt3Wn",
-      "name": "Fractal Cave",
-      "zh_subtitle": "分形结构或迭代形体效果",
-      "author": "iq",
-      "likes": 133,
-      "sequence": 781,
-      "priority": "P2",
-      "score": 36,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xtt3Wn",
-      "document_path": "curation/deep-generated/shaders/Xtt3Wn-Fractal_Cave.md",
-      "local_folder": "assets/love-top-1000/000133-Xtt3Wn-Fractal_Cave",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "multi-pass-feedback",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Xdf3zB",
-      "name": "Equi-Angular Sampling",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
-      "author": "sjb",
-      "likes": 130,
-      "sequence": 807,
-      "priority": "P2",
-      "score": 36,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xdf3zB",
-      "document_path": "curation/deep-generated/shaders/Xdf3zB-Equi-Angular_Sampling.md",
-      "local_folder": "assets/love-top-1000/000130-Xdf3zB-Equi-Angular_Sampling",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "tsGXWm",
-      "name": "Asteroid Debris",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "Shane",
-      "likes": 129,
-      "sequence": 816,
-      "priority": "P2",
-      "score": 36,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tsGXWm",
-      "document_path": "curation/deep-generated/shaders/tsGXWm-Asteroid_Debris.md",
-      "local_folder": "assets/love-top-1000/000129-tsGXWm-Asteroid_Debris",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "common": 1,
-        "cubemap": 1,
-        "image": 1
-      },
-      "input_types": {
-        "cubemap": 2,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
     },
     {
       "id": "fdSGRy",

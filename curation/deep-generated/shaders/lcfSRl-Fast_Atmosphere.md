@@ -8,25 +8,23 @@ source_url: https://www.shadertoy.com/view/lcfSRl
 local_folder: assets/love-top-1000/000137-lcfSRl-Fast_Atmosphere
 thumbnail: assets/love-top-1000/000137-lcfSRl-Fast_Atmosphere/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_mit
 draft_source: curation/generated/shaders/lcfSRl-Fast_Atmosphere.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Fast Atmosphere 主要归入 cloud-sky-atmosphere: 云 / 天空 / 大气；terrain-nature: 地形 / 自然景观；space-astronomy: 太空 / 星云 / 行星；abstract-pattern: 抽象图案 / 程序纹理。
+本地缩略图是日落/黄昏时分的行星地表视角：远处山体、湖面、地平线雾化、低角度太阳和暖色天空形成完整的大气透视。它也支持太空视角和云层，但当前缩略图更像“带地形的快速大气散射 renderer”，不是单纯云 shader。
 
 原始标签包括：clouds, sky, approximation, scattering, atmosphericscattering, atmosphere, mit, approximate, atmospheric。
 
-原始描述线索：Fast (analytic), semi-physical atmospheric scattering with planet view and aerial perspective + space view. The shader is significantly faster if extra features are disabled (clouds, terrain, etc), but should run well regardless.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索明确强调 fast analytic、semi-physical atmospheric scattering、planet view、aerial perspective 和 space view。知识库应把它归为 atmospheric scattering、aerial perspective、planet terrain、multi-pass cached renderer、MIT reference implementation。
 
 ## 代码理解
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。
+代码结构为 multi-buffer cached renderer，复杂度为 high。它不是普通反馈动画，而是把地形、遮挡、云和最终合成分到多个 buffer 中缓存/复用，再由 Image pass 做 FXAA 和抖动输出。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+主要技术归类应收敛为：analytic atmospheric scattering、Rayleigh/Mie approximation、aerial perspective、terrain depth cache、cloud layer raymarching、god rays and occlusion buffer、planet intersection、multi-pass compositing、FXAA/dither postprocess。
 
 - GLSL 行数：1487
 - GLSL 字节数：46691
@@ -52,31 +50,39 @@ Pass 结构如下：
 | Buffer C | buffer | `buffer_c.glsl` | 0:texture /media/a/0a40562379b63dfb89227e6d172f39fdce9022cba76623f1054a2c83d6c0ba5d.png<br>3:buffer /media/previz/buffer00.png<br>2:buffer /media/previz/buffer02.png<br>1:texture /media/a/cb49c003b454385aa9975733aff4571c62182ccdda480aaba9a8d250014f00ec.png | 0:4sXGR8 |
 | Buffer D | buffer | `buffer_d.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>2:buffer /media/previz/buffer02.png<br>3:buffer /media/previz/buffer03.png | 0:XdfGR8 |
 
+核心链路：
+
+- `common.glsl` 是核心库，MIT 许可，定义行星半径、大气高度、Rayleigh/Mie/ozone 系数、太阳相函数和 `GetAtmosphere`。它用解析近似和一组经验参数替代昂贵全程 ray marching，同时保留地平线变红、透射率、aerial perspective 和夜间补光。
+- `Buffer A` 首帧或分辨率变化时渲染地形缓存：`Terrain` 叠加多层 noise/curl warp，`MarchTerrain` 得到地形深度，输出深度、压缩法线和边缘/粗糙度信息。
+- `Buffer C` 单独渲染云。它在行星云层上下边界之间步进，`CloudShape` 和多层噪声控制覆盖率，`Lum` 估计单次/多次散射和环境照明，输出云颜色、透明度和深度。
+- `Buffer B` 读取地形和云缓存，沿太阳方向采样 terrain depth，生成 atmosphere occlusion、地形阴影、云阴影、月光阴影和 ambient occlusion。
+- `Buffer D` 是最终合成：读取 A/B/C，调用 `GetAtmosphere` 混合地形、云、雾、太阳/月光、雪/草/水材质、ACES tonemap 等。
+- `Image` 只读取 Buffer D，按开关做 FXAA 和蓝噪声/抖动，属于最后的显示后处理。
+
 ## 重写简介
 
-Fast Atmosphere 是一个自然景观场景，包含地形、天空或云层。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、volumetric rendering、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它把昂贵的大气积分压缩为 `GetAtmosphere` 近似函数，再用多 buffer 缓存地形、云层和遮挡，最终得到日落地表、空中透视和太空视角都可用的行星大气效果。知识库中它适合作为“快速大气散射参考实现”和“多 pass 缓存式自然场景 renderer”的重点样本。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 把大气散射封装成单个 `GetAtmosphere` 函数，调用端只传相机、ray、距离、光向、光色、fog 和 occlusion，便于迁移到游戏或 Three.js 场景。
+- 地形深度、阴影/遮挡、云层和最终合成分 pass 缓存，比在一个 shader 中重复求所有信息更容易调试和优化。
+- 用地形 depth buffer 沿光源方向重投影采样，可快速近似 god rays、地形阴影和空气遮挡。
+- 云层可以作为单独体积层输出颜色/alpha/depth，最终再由大气散射统一合成，避免云和地形光照互相纠缠。
+- Image pass 只负责 FXAA/dither，让核心 renderer 和显示后处理保持分离。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000137-lcfSRl-Fast_Atmosphere/thumbnail.jpg
-- large shader; manual follow-up recommended
+- 它是 semi-physical/analytic approximation，不是完整多重散射物理模拟；很多常量是为视觉匹配调过的经验值。
+- 云层仍有体积步进成本，关闭 clouds/terrain 等 feature 才能获得更高速度。
+- 多 pass 和大量宏开关会增加迁移成本；工程复用时建议先移植 `GetAtmosphere`，再逐步接入 terrain/cloud/occlusion。
+- License 为 MIT，可作为工程参考，但仍应保留版权和许可文本。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 用本地 viewer 分别截图地表黄昏、白天高空和太空视角，确认 `GetAtmosphere` 在不同高度的表现。
+- 把 `Buffer A/B/C/D/Image` 画成数据流图，作为 AI 调用大气效果时的上下文包。
+- 如果后续做实时引擎移植，优先验证 `GetAtmosphere` 与当前相机/世界尺度的单位匹配。
 
 ## 结构化初稿来源
 

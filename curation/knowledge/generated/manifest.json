@@ -48,7 +48,7 @@
       "reviewed_code_render_input_limited": 1,
       "reviewed_code_render_limited": 9,
       "reviewed_code_visual_inconclusive": 1,
-      "reviewed_visual_and_code": 556,
+      "reviewed_visual_and_code": 557,
       "reviewed_visual_and_code_audio_input": 2,
       "reviewed_visual_and_code_audio_input_cc_by_nc_sa_3": 2,
       "reviewed_visual_and_code_cc_by_3": 1,
@@ -64,29 +64,29 @@
       "reviewed_visual_and_code_cc0_water_heightmap": 1,
       "reviewed_visual_and_code_free": 1,
       "reviewed_visual_and_code_interactive_note": 1,
-      "reviewed_visual_and_code_mit": 16,
+      "reviewed_visual_and_code_mit": 17,
       "reviewed_visual_and_code_mit_noise_reference": 1,
       "reviewed_visual_and_code_musicstream_limited": 1,
       "reviewed_visual_and_code_path_tracing": 1,
       "reviewed_visual_and_code_path_tracing_visual_only": 1,
       "reviewed_visual_and_code_public_domain": 1,
       "reviewed_visual_and_code_ray_tracing_tutorial": 1,
-      "reviewed_visual_and_code_restricted": 11,
+      "reviewed_visual_and_code_restricted": 12,
       "reviewed_visual_and_code_restricted_source": 3,
       "reviewed_visual_and_code_sdf_geodesic": 1,
       "reviewed_visual_and_code_sdf_truchet": 1,
       "reviewed_visual_and_code_sound_limited": 4,
-      "reviewed_visual_and_code_texture_input": 7,
+      "reviewed_visual_and_code_texture_input": 9,
       "reviewed_visual_and_code_texture_input_cc_by_nc_sa_component": 2,
       "reviewed_visual_and_code_texture_input_mit_component": 1,
       "reviewed_visual_and_code_tutorial": 2,
       "reviewed_visual_and_code_volumetric_raymarch": 2,
-      "structured_draft_from_generated_card": 287
+      "structured_draft_from_generated_card": 282
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 657
+        "count": 662
       },
       {
         "id": "cc_by_nc_sa",
@@ -101,7 +101,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 383
+        "count": 385
       },
       {
         "id": "raymarching-sdf",
@@ -116,7 +116,7 @@
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 209
+        "count": 207
       },
       {
         "id": "volumetric-clouds",
@@ -136,27 +136,27 @@
       {
         "id": "path-tracing",
         "title": "Path Tracing / Ray Tracing",
-        "count": 122
+        "count": 119
       },
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 408
+        "count": 407
       },
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 352
+        "count": 351
       },
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 179
+        "count": 180
       },
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 454
+        "count": 453
       },
       {
         "id": "space-energy",
@@ -166,12 +166,12 @@
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 256
+        "count": 254
       },
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 311
+        "count": 312
       },
       {
         "id": "texture-media",
@@ -181,7 +181,7 @@
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 114
+        "count": 115
       },
       {
         "id": "visual-composition",

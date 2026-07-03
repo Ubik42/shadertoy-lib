@@ -8,25 +8,23 @@ source_url: https://www.shadertoy.com/view/tsGXWm
 local_folder: assets/love-top-1000/000129-tsGXWm-Asteroid_Debris
 thumbnail: assets/love-top-1000/000129-tsGXWm-Asteroid_Debris/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_texture_input
 draft_source: curation/generated/shaders/tsGXWm-Asteroid_Debris.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Asteroid Debris 主要归入 space-astronomy: 太空 / 星云 / 行星；geometry-sdf-demo: 程序几何 / SDF 示例；abstract-pattern: 抽象图案 / 程序纹理；creature-character: 生物 / 角色 / 有机体。
+本地缩略图是蓝紫色空间隧道中的小行星碎石带：大量岩石沿镜头方向分布，近处岩石有坑洼表面和粉红/蓝色边缘光，远处以雾化方式汇聚到亮点。它应归入 asteroid field、space tunnel、cubemap-packed distance fields、raymarched debris，而不是生物或抽象图案。
 
 原始标签包括：3d, volume, raymarch, cube, space, map, field, rock, asteroid。
 
-原始描述线索：Using one cubemap face to store a few 3D distance fields, then using them to create and raymarch an asteroid field in realtime.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索明确说明：用一个 cubemap face 存几种 3D distance field，再实时读取并 raymarch 小行星场。这个数据打包技巧是本条的核心。
 
 ## 代码理解
 
-代码结构初判为 cubemap + image，复杂度为 high。
+代码结构为 cubemap + image，复杂度为 high。`Cube A` 预计算并打包三种 3D 等值场，`Image` 用平滑 3D 读取重建距离场并 raymarch。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+主要技术归类应收敛为：cubemap data packing、3D distance field atlas、voxel field precomputation、asteroid field raymarching、Voronoi/gradient noise rocks、trilinear interpolation from cubemap face、triplanar rock texture、bump mapping、space fog/glow。
 
 - GLSL 行数：1096
 - GLSL 字节数：42100
@@ -49,31 +47,39 @@ Pass 结构如下：
 | Cube A | cubemap | `cubemap.glsl` | 0:cubemap /media/a//media/previz/cubemap00.png | 0:4dX3Rr |
 | Common | common | `common.glsl` | - | - |
 
+核心链路：
+
+- `common.glsl` 先解释 3D 坐标如何塞进 1024x1024 cubemap face：使用 100x100x100 voxel cube，Z 切片按 10x10 小方块铺在一张 face 上，RGB 三通道分别存三种等值场。
+- `convertCoord` 把 cubemap face 的 2D uv 还原成 0..1 的 3D 坐标；`tMap`/`tMapSm`/`texMapSmooth` 把场景 3D 坐标映射回 cubemap face，并做 8 邻域三线性插值。
+- `cubemap.glsl` 的 `mainCubemap` 初始化时计算三组昂贵场：梯度噪声基础场、Voronoi/gradient 混合中频场、另一组 Voronoi 结构场，并把结果写入 RGB；alpha 写分辨率作为初始化标记。
+- `image.glsl` 的 `map` 读取低频和高频 packed fields，把小行星吸附到主密度结构上，再用 `smax` 从中间切出沿 `path(z)` 的飞行隧道。
+- `trace` 对 `map` 做 raymarch，并在步进过程中用全局 `glow3` 累积蓝色发光感。
+- 命中后用 `doBumpMap` 从 packed field 取坑洼 bump，`tex3D` 对岩石纹理做三平面映射，结合 AO、伪阴影、diffuse/specular/fresnel、fog 和 glow 输出空间碎石画面。
+
 ## 重写简介
 
-Asteroid Debris 是一个太空、星云或天体视觉效果。代码结构属于 cubemap + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、Voronoi / cellular。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 raymarch 小行星碎石带的 shader。它把 100³ 体数据铺进 1024² face，RGB 三通道存三种不同场，Image pass 再通过 8 邻域插值读回并合成岩石距离场。知识库中它适合作为“GPU texture/cubemap 作为体数据缓存”“程序小行星场”“实时 raymarch 预计算距离场”的重点案例。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 用 cubemap face 当 2D atlas 存 3D voxel field，可在 Shadertoy 中绕开没有 3D texture 的限制。
+- RGB 三通道可一次 texel read 取回多个场：低频密度、坑洼/中频 Voronoi、结构 mask 等。
+- 昂贵 Voronoi/gradient noise 可在 Cube pass 初始化时预计算，Image pass 只做插值读取和组合。
+- 用路径函数切出飞行隧道，既保证相机不撞岩石，又保留周围密集碎石。
+- 体数据读取出来后仍可叠加三平面纹理和函数 bump，让低分辨率 voxel field 看起来更细。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000129-tsGXWm-Asteroid_Debris/thumbnail.jpg
-- large shader; manual follow-up recommended
+- 当前只使用一个 cubemap face 的一部分容量，作者也提到还有更高效的 packing 空间。
+- `texMapSmooth` 每次 8 次 texel read，距离函数里重复调用会有成本；扩大体分辨率或增加场数量需要重新权衡。
+- cubemap 预计算依赖初始化标记和上一帧内容，本地渲染器需要确认 cubemap feedback 行为与 Shadertoy 一致。
+- 物理和光照是视觉近似，真正值得复用的是数据打包和预计算机制。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地渲染时单独检查 Cube A 初始化后的 cubemap face 是否写入稳定。
+- 画一张 `3D coord -> 100³ atlas -> cubemap face uv -> texMapSmooth` 的示意图，方便人类学习。
+- 如果后续扩展为通用 volume cache，评估 3D texture/texture array 替代 cubemap face 的工程实现。
 
 ## 结构化初稿来源
 
