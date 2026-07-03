@@ -7,9 +7,9 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Initial-analysis drafts: 195
+- Initial-analysis drafts: 187
 - P0: 0
-- P1: 64
+- P1: 56
 - P2: 131
 
 ## Priority Counts
@@ -17,36 +17,28 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 64 |
+| P1 | 56 |
 | P2 | 131 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| new-batch-tail | 120 |
+| new-batch-tail | 116 |
 | new-batch-mid-ranked | 68 |
-| complex-technique | 61 |
-| multi-pass-feedback | 39 |
+| complex-technique | 57 |
+| multi-pass-feedback | 35 |
 | audio-runtime | 10 |
-| new-batch-top-ranked | 7 |
 | media-runtime | 5 |
 | preview-gap | 4 |
 | interaction | 3 |
+| new-batch-top-ranked | 3 |
 | missing-media | 1 |
 
 ## Top Queue
 
 | Priority | Score | Sequence | Shader | ID | Categories | Reasons |
 |---|---:|---:|---|---|---|---|
-| P1 | 46 | 875 | [Kleinian Seahorse<br>分形结构或迭代形体效果](../curation/deep-generated/shaders/Ns2fzy-Kleinian_Seahorse.md) | Ns2fzy | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 875).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 46 | 896 | [Cube Castle<br>程序化自然地形或植被场景](../curation/deep-generated/shaders/DtBGzt-Cube_Castle.md) | DtBGzt | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 896).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 46 | 979 | [Glowing Offset Triangles<br>火焰、能量或发光体效果](../curation/deep-generated/shaders/flt3zl-Glowing_Offset_Triangles.md) | flt3zl | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 979).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 46 | 999 | [Snub Polygon Raymarch Traversal<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/W3V3zR-Snub_Polygon_Raymarch_Traversal.md) | W3V3zR | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 999).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 45 | 664 | [Hyperbolic Poincare Weave<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/tljyRR-Hyperbolic_Poincare_Weave.md) | tljyRR | new-batch-top-ranked | Top of newly expanded corpus (sequence 664). |
-| P1 | 45 | 666 | [The Typist<br>图像后处理或屏幕滤镜效果](../curation/deep-generated/shaders/sd3czM-The_Typist.md) | sd3czM | new-batch-top-ranked | Top of newly expanded corpus (sequence 666). |
-| P1 | 45 | 672 | [Ray Marching: Part 2<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/lt33z7-Ray_Marching_Part_2.md) | lt33z7 | new-batch-top-ranked | Top of newly expanded corpus (sequence 672). |
-| P1 | 45 | 674 | [Root Sanctum<br>分形结构或迭代形体效果](../curation/deep-generated/shaders/3c2fz1-Root_Sanctum.md) | 3c2fz1 | new-batch-top-ranked | Top of newly expanded corpus (sequence 674). |
 | P1 | 45 | 680 | [Radial Blur<br>图像后处理或屏幕滤镜效果](../curation/deep-generated/shaders/4sfGRn-Radial_Blur.md) | 4sfGRn | new-batch-top-ranked | Top of newly expanded corpus (sequence 680). |
 | P1 | 45 | 681 | [Blocks<br>Blocks 相关的程序视觉效果](../curation/deep-generated/shaders/lsSGRc-Blocks.md) | lsSGRc | new-batch-top-ranked | Top of newly expanded corpus (sequence 681). |
 | P1 | 45 | 691 | [Impossible Ring<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/WslyzX-Impossible_Ring.md) | WslyzX | new-batch-top-ranked | Top of newly expanded corpus (sequence 691). |
@@ -159,5 +151,13 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P2 | 28 | 939 | [Mycorrhizae [294]<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/33VGzW-Mycorrhizae_294_.md) | 33VGzW | multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 939).<br>Multi-pass or feedback shader needs pass role breakdown. |
 | P2 | 28 | 942 | [Reservoir sampling<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/stVfWc-Reservoir_sampling.md) | stVfWc | multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 942).<br>Multi-pass or feedback shader needs pass role breakdown. |
 | P2 | 28 | 952 | [Hangman+Alphabet Recognizer CNN<br>程序视觉效果与 shader 技法](../curation/deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) | mtKGDw | multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 952).<br>Multi-pass or feedback shader needs pass role breakdown. |
-| ... | ... | ... | ... | ... | ... | 75 more in JSON report |
+| P2 | 28 | 961 | [Paper-cut Light Box<br>程序化自然地形或植被场景](../curation/deep-generated/shaders/tsfGW4-Paper-cut_Light_Box.md) | tsfGW4 | multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 961).<br>Multi-pass or feedback shader needs pass role breakdown. |
+| P2 | 28 | 968 | [Basic Color Picker<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/4cjBDc-Basic_Color_Picker.md) | 4cjBDc | multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 968).<br>Multi-pass or feedback shader needs pass role breakdown. |
+| P2 | 26 | 852 | [Glow City<br>火焰、能量或发光体效果](../curation/deep-generated/shaders/XlsyWB-Glow_City.md) | XlsyWB | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 852).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
+| P2 | 26 | 853 | [Starship_reentry<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/XX3fDH-Starship_reentry.md) | XX3fDH | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 853).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
+| P2 | 26 | 856 | [Bubble Buckey Balls<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/lslSRf-Bubble_Buckey_Balls.md) | lslSRf | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 856).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
+| P2 | 26 | 864 | [pyroclastic explosion<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/XdfGz8-pyroclastic_explosion.md) | XdfGz8 | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 864).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
+| P2 | 26 | 882 | [Promethean<br>火焰、能量或发光体效果](../curation/deep-generated/shaders/4tB3zV-Promethean.md) | 4tB3zV | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 882).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
+| P2 | 26 | 887 | [Fur Distance Field<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/XsfSR8-Fur_Distance_Field.md) | XsfSR8 | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 887).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
+| ... | ... | ... | ... | ... | ... | 67 more in JSON report |
 

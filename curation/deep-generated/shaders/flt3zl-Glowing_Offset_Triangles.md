@@ -8,68 +8,52 @@ source_url: https://www.shadertoy.com/view/flt3zl
 local_folder: assets/love-top-1000/000115-flt3zl-Glowing_Offset_Triangles
 thumbnail: assets/love-top-1000/000115-flt3zl-Glowing_Offset_Triangles/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_glowing_offset_triangles
 draft_source: curation/generated/shaders/flt3zl-Glowing_Offset_Triangles.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Glowing Offset Triangles 主要归入 fire-energy: 火焰 / 能量 / 发光体。
+缩略图是黑色三角板块构成的抽象表面，板块之间有橙红、粉紫色发光裂缝。整体像会开合的三角机械花，也像从内部发热的低多边形装甲。
 
-原始标签包括：grid, triangle, light, glow, skew。
-
-原始描述线索：Using an offset triangle grid to produce some randomly glowing markings on some irregular triangles.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+画面重点是三角网格的局部偏移、裂缝 glow 和伪 3D 明暗。它不是体积火焰，而是几何图案通过距离场、噪声和发光叠加做出的能量裂缝效果。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+单 Image pass。源码里有一个纹理输入，但默认 `TEXTURE` 宏是注释掉的，因此当前主要效果不依赖外部图片；画面由程序三角网格生成。
 
-主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+代码先用 `skewXY`/`unskewXY` 把屏幕坐标映射到偏斜三角网格，再通过 `sdTri`、`sdTriR`、`inCentRad` 等函数得到每个三角单元及其内心结构。核心做法是把大三角拆成围绕内心的 3 个 wedge 小三角，用 hash 和 `iTime` 控制边是否打开，以及中心点向对边偏移的程度。
 
-- GLSL 行数：560
-- GLSL 字节数：18406
-- 主要函数名：`fBm`, `hash21`, `hash22B`, `hash22C`, `inCentRad`, `mainImage`, `n2D3G`, `rot2`, `sdTri`, `sdTriR`, `skewXY`, `unskewXY`
-
-- bufferReads: 0
-- textureSamples: 2
-- loops: 2
-- noiseMentions: 11
-- raymarchMentions: 0
-- sdfMentions: 11
-- lightingMentions: 5
-- derivativeMentions: 1
+裂缝发光由 `GLOW` 分支和噪声扰动控制，板块表面用法线近似、diffuse/specular 和 face decoration 增加立体感。`OFFSET_TRIS`、`OUTER_FACE_DECO`、`ANIMATE` 等宏决定是否启用偏移三角、外圈装饰和动画。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/95b90082f799f48677b4f206d856ad572f1d178c676269eac6347631d4447258.jpg | 0:4dfGRr |
+| Image | image | `image.glsl` | 0:texture shared image texture, default code path not used | 0:4dfGRr |
 
 ## 重写简介
 
-Glowing Offset Triangles 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm、lighting / material shading、path tracing / ray tracing。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个程序化发光三角裂缝 shader。它把偏斜三角格拆成围绕内心的可开合 wedge，再用距离场边界、随机开合、噪声 glow 和伪 3D 光照做出暗色板块中的橙粉能量裂纹。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 先做 skew 坐标，再在规则三角网格里求局部单元，可稳定生成三角镶嵌。
+- 三角内心和三条边的组合很适合构造“可开合花瓣/机械板块”。
+- 裂缝 glow 可以放在板块背后，以距离场边界为遮罩，比直接给边上色更有深度。
+- 用宏开关保留 texture、face decoration、动画分支，便于同一套结构快速变体。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000115-flt3zl-Glowing_Offset_Triangles/thumbnail.jpg
+- 单 pass 代码很长，宏分支较多，阅读时需要先确定实际启用的定义。
+- 默认没有用外部纹理，但 metadata 仍记录了 texture 输入，知识库里要标注“输入存在但默认不采样”。
+- 源码中未看到明确授权，复用前需要回查页面和作者信息。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 运行时打开/关闭 `TEXTURE` 和 `FACE_DECO`，比较纹理分支对最终观感的影响。
+- 把三角网格拆分逻辑单独整理成可复用算法卡。
+- 记录哪些宏适合暴露给前端 shader 实验面板。
 
 ## 结构化初稿来源
 

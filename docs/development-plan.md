@@ -6,12 +6,12 @@
 
 - 本地工程已重命名为 `shadertoy-lib`。
 - 主数据集 `assets/love-top-1000` 当前 catalog 为 1000 个 shader，Shadertoy love 排序前 1000 的本地数据已入库。
-- 中文深读知识库当前覆盖 1000 个 shader：其中 195 条仍是 `structured_draft_from_generated_card` 结构化草稿，需要先升级为初次人工分析。
+- 中文深读知识库当前覆盖 1000 个 shader：其中 187 条仍是 `structured_draft_from_generated_card` 结构化草稿，需要先升级为初次人工分析。
 - 已生成 1000 条中文副标题：`curation/knowledge/generated/shader-subtitles.json`。
 - 已生成 1000 条本地预览能力矩阵：`curation/knowledge/generated/preview-capabilities.json`。
 - 已生成 1000 条静态相似关系索引：`curation/knowledge/generated/related-index.json`。
-- 已生成初次分析队列：195 条进入队列，其中 P0 0、P1 64、P2 131。主入口为 `docs/initial-analysis-queue.md` 和 `reports/initial-analysis-queue.json`。
-- 已生成二次深读/排查队列：421 条进入队列，其中 P0 1、P1 135、P2 285。初次分析队列清完前，二次复查降为次要任务。
+- 已生成初次分析队列：187 条进入队列，其中 P0 0、P1 56、P2 131。主入口为 `docs/initial-analysis-queue.md` 和 `reports/initial-analysis-queue.json`。
+- 已生成二次深读/排查队列：418 条进入队列，其中 P0 1、P1 135、P2 282。初次分析队列清完前，二次复查降为次要任务。
 - Web 查看器已支持本地渲染、中文分析、GLSL 源码、深读原文和原始信息查看。
 - Web 查看器已接入静态相似关系索引，详情页可查看同类 shader、匹配依据、Shadertoy URL 和深读跳转。
 - Web 查看器已支持预览能力 badge、能力筛选和详情说明。
@@ -23,11 +23,11 @@
 
 ## P0：当前明确未完成
 
-### 1. 新增 337 条 shader 初次分析（当前剩余 195，P0 已清零）
+### 1. 新增 337 条 shader 初次分析（当前剩余 187，P0 已清零）
 
 当前状态：
 
-- Top 1000 已入库，新增段从 sequence 664 到 1000 仍有 195 条停留在 `structured_draft_from_generated_card`。
+- Top 1000 已入库，新增段从 sequence 664 到 1000 仍有 187 条停留在 `structured_draft_from_generated_card`。
 - 这些草稿已有机器整理卡、pass 结构、源码路径和索引字段，但还没有完成“截图/视觉判断 + 源码核心路径 + 可复用技巧 + 限制”的初次人工分析。
 - 已新增 `npm run curation:initial-analysis-queue`，输出 `docs/initial-analysis-queue.md` 和 `reports/initial-analysis-queue.json`。
 - `npm run corpus:refresh-love-top-1000` 已接入初次分析队列刷新。
@@ -46,11 +46,12 @@
 - 2026-07-03 继续完成 10 条 P1 初次分析：`ssG3Wt`、`XsGBDt`、`XldGR7`、`Xd3SDs`、`mdB3Rh`、`ldy3zK`、`3sffzj`、`dd2cWh`、`4dXSzn`、`7cfGzn`。当轮初次分析队列剩余 P1 88、P2 131。
 - 2026-07-03 继续完成 8 条 P1 初次分析：`dlcXR4`、`Xttcz2`、`lsfXWH`、`W3fBR7`、`4fsXDj`、`slccDX`、`3dl3RH`、`Xs3XW4`。当轮初次分析队列剩余 P1 80、P2 131。
 - 2026-07-03 继续完成 8 条 P1 初次分析：`WdlyWs`、`lsXGzf`、`7t3fzs`、`lds3zr`、`DtBGWW`、`4ldGRf`、`WdjfDG`、`4tX3Rj`。当轮初次分析队列剩余 P1 72、P2 131。
-- 2026-07-03 继续完成 8 条 P1 初次分析：`4lSXzh`、`XlcBRX`、`lsfGDB`、`XlccWH`、`4tl3z4`、`NddGzH`、`4sB3D1`、`MtGcWh`。当前初次分析队列剩余 P1 64、P2 131。
+- 2026-07-03 继续完成 8 条 P1 初次分析：`4lSXzh`、`XlcBRX`、`lsfGDB`、`XlccWH`、`4tl3z4`、`NddGzH`、`4sB3D1`、`MtGcWh`。当轮初次分析队列剩余 P1 64、P2 131。
+- 2026-07-03 继续完成 8 条 P1 初次分析：`Ns2fzy`、`DtBGzt`、`flt3zl`、`W3V3zR`、`tljyRR`、`sd3czM`、`lt33z7`、`3c2fz1`。当前初次分析队列剩余 P1 56、P2 131。
 
 待做：
 
-- 按 `docs/initial-analysis-queue.md` 继续推进 P1/P2，将剩余 195 条草稿逐批升级为 `reviewed_visual_and_code`、`reviewed_code_preview_limited`、`reviewed_visual_and_code_sound_limited` 等明确状态。
+- 按 `docs/initial-analysis-queue.md` 继续推进 P1/P2，将剩余 187 条草稿逐批升级为 `reviewed_visual_and_code`、`reviewed_code_preview_limited`、`reviewed_visual_and_code_sound_limited` 等明确状态。
 - 每批完成后运行 `npm run knowledge:build`、`npm run curation:initial-analysis-queue`、`npm run corpus:refresh-love-top-1000`，确保前端、AI 检索和队列统计同步更新。
 - 初次分析队列清完前，`docs/review-queue.md` 的二次复查只处理阻塞运行时或资源能力判断的特殊问题。
 
@@ -81,7 +82,7 @@
 
 ### 3. 中文深读质量抽检与二次深读
 
-当前 1000 个 shader 都已有 `curation/deep-generated/shaders/*.md` 文档，但仍有 195 条是 `structured_draft_from_generated_card`。当前顺序应先清 `docs/initial-analysis-queue.md`，再回到 `docs/review-queue.md` 做术语统一、复杂条目二次深读和本地预览异常排查。
+当前 1000 个 shader 都已有 `curation/deep-generated/shaders/*.md` 文档，但仍有 187 条是 `structured_draft_from_generated_card`。当前顺序应先清 `docs/initial-analysis-queue.md`，再回到 `docs/review-queue.md` 做术语统一、复杂条目二次深读和本地预览异常排查。
 
 已完成：
 
@@ -126,10 +127,11 @@
 - 2026-07-03 继续完成 8 条新增段 P1 初次分析：Analytic Direct Lighting、Volumetric Overcast Clouds、SH - visualizer、Wonderland、Space Orb、CURIOUS CRYSTAL、GRIS Pause Menu、Commodore 64。
 - 2026-07-03 继续完成 8 条新增段 P1 初次分析：Voxel Cone Tracing、Input - Keyboard、UI Test 4、Ribbons、Rough Seas Porthole、Volumetric cloud、Isosurface with SSS、Britney's Spaceship。
 - 2026-07-03 继续完成 8 条新增段 P1 初次分析：Traced Minkowski Tube、Triangulated Heightfield Trick、CoordSys - intersection、[SH18] Rabbit Character、Simple path tracer、UV Mapping Truchet Tiles、Lanterns、Eroded Terrain Noise。
+- 2026-07-03 继续完成 8 条新增段 P1 初次分析：Kleinian Seahorse、Cube Castle、Glowing Offset Triangles、Snub Polygon Raymarch Traversal、Hyperbolic Poincare Weave、The Typist、Ray Marching: Part 2、Root Sanctum。
 
 待做：
 
-- 先按 `docs/initial-analysis-queue.md` 的 P1/P2 队列推进剩余 195 条初次分析。
+- 先按 `docs/initial-analysis-queue.md` 的 P1/P2 队列推进剩余 187 条初次分析。
 - 初次分析队列清完后，再按 `docs/review-queue.md` 推进 Top 200 抽检、术语统一和复杂样本二次深读。
 - 单独排查本地预览异常样本，优先看 `slSXRW`、`MsdGD2` 等 buffer/LUT/feedback 案例。
 

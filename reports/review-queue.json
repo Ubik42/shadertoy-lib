@@ -5,14 +5,14 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 421,
+    "queued_count": 418,
     "p0": 1,
     "p1": 135,
-    "p2": 285
+    "p2": 282
   },
   "counts_by_category": {
-    "complex-technique": 304,
-    "multi-pass-feedback": 236,
+    "complex-technique": 301,
+    "multi-pass-feedback": 233,
     "top-200-audit": 200,
     "second-pass-reviewed": 162,
     "preview-capability-gap": 137,
@@ -25,7 +25,7 @@
   "counts_by_priority": {
     "P0": 1,
     "P1": 135,
-    "P2": 285
+    "P2": 282
   },
   "queue": [
     {
@@ -15839,7 +15839,7 @@
     {
       "id": "Ns2fzy",
       "name": "Kleinian Seahorse",
-      "zh_subtitle": "分形结构或迭代形体效果",
+      "zh_subtitle": "带路径追踪积累的 Kleinian 分形海马",
       "author": "tdhooper",
       "likes": 123,
       "sequence": 875,
@@ -15857,18 +15857,17 @@
       "document_path": "curation/deep-generated/shaders/Ns2fzy-Kleinian_Seahorse.md",
       "local_folder": "assets/love-top-1000/000123-Ns2fzy-Kleinian_Seahorse",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code_kleinian_path_traced_feedback",
       "preview_capability": "complete",
       "topics": [
         "raymarching-sdf",
-        "procedural-noise",
         "fractal-folding",
+        "water-terrain-nature",
         "lighting-materials",
         "path-tracing",
         "postprocessing",
         "multi-pass-feedback",
         "audio-sound",
-        "texture-media",
         "visual-composition"
       ],
       "pass_types": {
@@ -15879,53 +15878,9 @@
         "buffer": 2
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "DtBGzt",
-      "name": "Cube Castle",
-      "zh_subtitle": "程序化自然地形或植被场景",
-      "author": "mhnewman",
-      "likes": 122,
-      "sequence": 896,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
+      "rights_flags": [
+        "reviewed_visual_and_code"
       ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/DtBGzt",
-      "document_path": "curation/deep-generated/shaders/DtBGzt-Cube_Castle.md",
-      "local_folder": "assets/love-top-1000/000122-DtBGzt-Cube_Castle",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 7
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
       "second_pass_reviewed": false
     },
     {
@@ -15973,98 +15928,6 @@
       "rights_flags": [
         "reviewed_visual_and_code"
       ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "flt3zl",
-      "name": "Glowing Offset Triangles",
-      "zh_subtitle": "火焰、能量或发光体效果",
-      "author": "Shane",
-      "likes": 115,
-      "sequence": 979,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/flt3zl",
-      "document_path": "curation/deep-generated/shaders/flt3zl-Glowing_Offset_Triangles.md",
-      "local_folder": "assets/love-top-1000/000115-flt3zl-Glowing_Offset_Triangles",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "W3V3zR",
-      "name": "Snub Polygon Raymarch Traversal",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
-      "author": "Shane",
-      "likes": 113,
-      "sequence": 999,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/W3V3zR",
-      "document_path": "curation/deep-generated/shaders/W3V3zR-Snub_Polygon_Raymarch_Traversal.md",
-      "local_folder": "assets/love-top-1000/000113-W3V3zR-Snub_Polygon_Raymarch_Traversal",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
       "second_pass_reviewed": false
     },
     {

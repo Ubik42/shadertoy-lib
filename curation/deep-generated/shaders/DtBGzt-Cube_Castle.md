@@ -8,72 +8,56 @@ source_url: https://www.shadertoy.com/view/DtBGzt
 local_folder: assets/love-top-1000/000122-DtBGzt-Cube_Castle
 thumbnail: assets/love-top-1000/000122-DtBGzt-Cube_Castle/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_procedural_voxel_castle_feedback
 draft_source: curation/generated/shaders/DtBGzt-Cube_Castle.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Cube Castle 主要归入 terrain-nature: 地形 / 自然景观；architecture-city: 建筑 / 城市 / 室内。
+缩略图是一个由方块体素组成的灰色城堡，蓝色屋顶、红色旗帜和绿色树木围绕主体。画面像低多边形/体素玩具城堡，但光照、AO 和景深让它有更完整的场景感。
 
-原始标签包括：procedural, cube, voxel, forest, castle, fantasy, worldbuilding。
-
-原始描述线索：CLICK FOR MORE CASTLES! Each castle is randomly generated. Click on the image!
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+视觉重点不是单个模型，而是“程序生成城堡布局 + voxel DDA 渲染 + 多帧降噪”的组合。它适合归入“程序建筑”“体素 raymarch”“多 pass 场景生成”参考。
 
 ## 代码理解
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。
+这个 shader 是典型多 Buffer 流水线：Common 放全局尺寸和 hash；Buffer A 生成并缓存城堡平面高度与交互状态；Buffer B 从高度图派生窗户、屋顶、树和旗帜信息；Buffer C 负责体素 DDA、AO、DOF、抗锯齿和历史帧积累；Image pass 只做最终 gamma/亮度输出。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+Buffer A 的 `run(pos)` 会用随机矩形块叠加城堡楼层高度，并在少量像素中记录帧计数、鼠标状态和旗帜位置。点击或分辨率变化会触发新城堡生成。Buffer B 的 `buildWindow` 和 `run` 把高度字段转成建筑语义，决定哪里是窗、蓝色屋顶、树冠、旗杆和旗面。
 
-- GLSL 行数：413
-- GLSL 字节数：14527
-- 主要函数名：`buildWindow`, `castRay`, `hash1`, `hash2`, `hash4`, `mainImage`, `pass`, `run`, `runFlag`, `scene`, `setCamera`, `voxelColor`, `voxelHit`
-
-- bufferReads: 0
-- textureSamples: 13
-- loops: 11
-- noiseMentions: 11
-- raymarchMentions: 3
-- sdfMentions: 0
-- lightingMentions: 7
-- derivativeMentions: 0
+Buffer C 的 `scene` 从 Buffer B 采样体素属性，`castRay` 用 DDA 在网格中前进，最多 600 次主光线步进，阴影用较短步数。`voxelColor` 根据体素类型给出城堡、屋顶、树、旗帜、地面和雪色；`pass` 叠加 AA jitter、DOF 镜头采样、AO 半球采样和上一帧颜色，形成较干净的成片。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer02.png | 0:4dfGRr |
 | Common | common | `common.glsl` | - | - |
-| Buffer A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
-| Buffer B | buffer | `buffer_b.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png | 0:XsXGR8 |
-| Buffer C | buffer | `buffer_c.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>2:buffer /media/previz/buffer02.png | 0:4sXGR8 |
+| Image | image | `image.glsl` | 0:buffer Buffer C | 0:4dfGRr |
+| Buffer A | buffer | `buffer_a.glsl` | 0:buffer Buffer A self-feedback | 0:4dXGR8 |
+| Buffer B | buffer | `buffer_b.glsl` | 0:buffer Buffer A; 1:buffer Buffer B | 0:4dXGR8 |
+| Buffer C | buffer | `buffer_c.glsl` | 0:buffer Buffer A; 1:buffer Buffer B; 2:buffer Buffer C | 0:4dXGR8 |
 
 ## 重写简介
 
-Cube Castle 是一个程序化自然地形或植被场景。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading、path tracing / ray tracing。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个程序化体素城堡生成器。它先在 Buffer A/B 里生成建筑、窗户、树木和旗帜语义，再在 Buffer C 中用 voxel DDA、AO、DOF 和时间积累渲染成玩具模型般的城堡场景。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 把场景生成数据写进低分辨率 Buffer，再由渲染 pass 采样，可避免每条光线重复生成复杂布局。
+- 体素场景可以把高度、窗户、屋顶、树、旗帜压进 vec4 通道，后续渲染按语义着色。
+- DDA 适合格子建筑和体素物体，比普通 SDF march 更容易得到锐利直角边。
+- 用历史帧计数控制 `mix(oldColor, color, 1.0/frame)`，能把 AO/DOF 的随机采样逐步收敛。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000122-DtBGzt-Cube_Castle/thumbnail.jpg
-- no external media dependency detected
+- 动态交互或重新生成城堡时需要重置积累，否则会出现历史帧残影。
+- 建筑语义强绑定到固定 `blockSize`、`blockHeight` 和 Buffer 编码，扩展到其它建筑类型要先抽象数据布局。
+- 源码中未看到明确授权，公开复用前需要回查页面和作者信息。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地点击测试新城堡生成，确认鼠标状态和 Buffer A 重置逻辑。
+- 把 Buffer A/B 的数据编码画成流程图，方便前端知识库展示。
+- 复查雪/随机天气分支是否在当前运行中可见。
 
 ## 结构化初稿来源
 

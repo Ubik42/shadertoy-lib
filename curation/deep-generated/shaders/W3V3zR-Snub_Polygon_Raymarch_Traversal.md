@@ -8,70 +8,53 @@ source_url: https://www.shadertoy.com/view/W3V3zR
 local_folder: assets/love-top-1000/000113-W3V3zR-Snub_Polygon_Raymarch_Traversal
 thumbnail: assets/love-top-1000/000113-W3V3zR-Snub_Polygon_Raymarch_Traversal/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_snub_polygon_raymarch_traversal
 draft_source: curation/generated/shaders/W3V3zR-Snub_Polygon_Raymarch_Traversal.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Snub Polygon Raymarch Traversal 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+缩略图像一片浅色砂岩/粉彩材质的程序化城邦，镜头从多边形建筑和塔状结构之间穿行。画面不是传统规则网格城市，而是基于 snub polygon 镶嵌的非正交块面，带有一点山城、堡垒和抽象地貌的混合感。
 
-原始标签包括：sketch, draw, geometry, polygon, traversal, flyover, snub。
-
-原始描述线索：Raymarch traversing a snub based 3,3,4,3,4 prism tessellation.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+视觉重点是多边形单元遍历、挤出高度、边线和雾化远景。它适合作为“非方格程序城市”“raymarch traversal”“多边形 tessellation 场景”的参考。
 
 ## 代码理解
 
-代码结构初判为 image + common，复杂度为 high。
+Common 提供多边形距离、八面体距离、hash 和旋转工具；Image pass 是主体。输入纹理通过 `tex3D` 做三平面采样，用来给地面和建筑表面增加颗粒材质。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+`df` 和 `map` 是核心。代码把空间点折算到 snub 3,3,4,3,4 棱柱镶嵌的局部多边形单元中，得到单元 ID、边界距离和局部多边形点集。高度来自 `hm(id)`，多边形被 `opExtrusion` 挤出成柱体；部分单元再生成塔、尖顶或屋顶。`rayLine`/`distLineS` 用于计算到单元边界的距离，并用全局 `gCD` 限制 raymarch 步长，避免穿过 cell 边界漏检。
 
-- GLSL 行数：1173
-- GLSL 字节数：34702
-- 主要函数名：`bumpSurf3D`, `calcAO`, `cosDir`, `df`, `distLineS`, `distLineSF`, `doBumpMap`, `hash21`, `hash23`, `hm`, `mainImage`, `map`, `normal`, `opExtrusion`, `path`, `rayLine`, `render`, `rot2`, `sBoxS`, `sdOctahedron`, `sdPoly`, `sinNoise`, `smax`, `softShadow`, `tex3D`, `trace`, `uTone`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 12
-- noiseMentions: 5
-- raymarchMentions: 7
-- sdfMentions: 22
-- lightingMentions: 25
-- derivativeMentions: 2
+`trace` 最多 128 步，步长使用 `min(d*.8, gCD)`。命中后 `render` 计算法线、软阴影、AO、bump、边线和 fog，最后在 `mainImage` 做 tone mapping。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/95b90082f799f48677b4f206d856ad572f1d178c676269eac6347631d4447258.jpg | 0:4dfGRr |
 | Common | common | `common.glsl` | - | - |
+| Image | image | `image.glsl` | 0:texture shared image texture | 0:4dfGRr |
 
 ## 重写简介
 
-Snub Polygon Raymarch Traversal 是一个以程序几何为核心的三维 shader。代码结构属于 image + common，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个基于 snub polygon 镶嵌的 raymarch 城市场景。它把空间划分为非正交多边形单元，每个单元按噪声高度挤出成建筑或塔，再用 cell 边界约束步长来稳定遍历复杂镶嵌结构。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 对非规则 cell raymarch，不能只依赖 SDF 距离；用 cell crossing distance 限制步长可以减少穿透错误。
+- 多边形 ID 驱动高度、塔楼概率和材质变化，是程序城市场景的核心控制点。
+- 三平面纹理采样适合给程序几何快速增加粗糙表面，不需要 UV 展开。
+- AO、边线和远雾一起用，能让复杂多边形结构更容易读。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000113-W3V3zR-Snub_Polygon_Raymarch_Traversal/thumbnail.jpg
-- large shader; manual follow-up recommended
+- `map` 同时负责 cell 归属、建筑生成、材质 ID 和步长限制，后续维护难度较高。
+- 动态路径固定在 `path(z)`，如果改成自由相机，需要重新检查 traversal 稳定性。
+- 源码中未看到明确授权，复用前需要回查页面和作者信息。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 把 snub polygon 单元构造单独画成示意图，方便人类学习。
+- 比较不使用 `gCD` 限步时的穿透问题，形成 traversal 经验卡。
+- 记录纹理输入对材质的影响，判断是否可替换成纯程序噪声。
 
 ## 结构化初稿来源
 

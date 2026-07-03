@@ -8,68 +8,53 @@ source_url: https://www.shadertoy.com/view/Ns2fzy
 local_folder: assets/love-top-1000/000123-Ns2fzy-Kleinian_Seahorse
 thumbnail: assets/love-top-1000/000123-Ns2fzy-Kleinian_Seahorse/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_kleinian_path_traced_feedback
 draft_source: curation/generated/shaders/Ns2fzy-Kleinian_Seahorse.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Kleinian Seahorse 主要归入 fractal-form: 分形形体；postprocess-image: 后处理 / 图像滤镜。
+缩略图是粉紫色调的 Kleinian 分形卷曲体，外形像海马或螺旋珊瑚，背景有柔焦光斑。画面不是普通 SDF 物体，而是分形距离估计 + 景深 + 路径追踪积累后的摄影式结果。
 
-原始标签包括：fractal, pathtrace, kleinian。
-
-原始描述线索：Path tracing the kleinian fractal from Jos Leys & Knighty [url]https://www.shadertoy.com/view/XlVXzh[/url] I've attempted 'focus stacking' to widen the focal plane, so objects near the camera stay in focus, but allowing a large blur in the background.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+视觉重点有三层：分形折叠产生的细密边界、偏粉紫的 orbit-trap 配色、以及大光圈背景虚化。它适合归入“分形形体”“路径追踪积累”“景深/后处理”参考。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
+核心渲染在 Buffer A，Image pass 只负责把累积颜色除以采样权重后做 ACES tone map 和 gamma。Buffer A 自反馈读取上一帧，所以画面质量依赖多帧积累。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive。
+`JosKleinian` 是主距离估计函数，先做平移，再用 `wrap`、`TransA`、球反演和 80 次左右的 Kleinian group 迭代得到距离与 orbit trap。`shadeModel` 用 orbit trap 的分量驱动 `spectrum` 调色，形成粉紫到橙色的分形表面色带。
 
-- GLSL 行数：412
-- GLSL 字节数：10855
-- 主要函数名：`JosKleinian`, `TransA`, `aces`, `calcNormal`, `draw`, `env`, `getConeSample`, `getSampleBiased`, `hash12`, `hash22`, `mainImage`, `ortho`, `pal`, `rndunit2`, `sampleDirect`, `spectrum`, `wrap`
-
-- bufferReads: 2
-- textureSamples: 0
-- loops: 3
-- noiseMentions: 0
-- raymarchMentions: 7
-- sdfMentions: 8
-- lightingMentions: 2
-- derivativeMentions: 0
+`draw` 是路径追踪主循环。相机固定在近距离位置，先做一次焦点命中估计，再用镜头采样扩散射线，最多 3 次 bounce。每次命中后计算法线、材质色、漫反射方向，并用 `sampleDirect` 对太阳方向做 cone sample 和阴影 march。背景来自 `env`，最终和上一帧 Buffer A 做累积。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
+| Image | image | `image.glsl` | 0:buffer Buffer A | 0:4dfGRr |
+| Buffer A | buffer | `buffer_a.glsl` | 0:buffer Buffer A self-feedback | 0:4dXGR8 |
 
 ## 重写简介
 
-Kleinian Seahorse 是一个分形结构或迭代形体效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、path tracing / ray tracing。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个带路径追踪积累的 Kleinian 分形海马。Buffer A 对分形距离场做多次采样、景深和直接光阴影，Image pass 再把累积结果 tone map 成柔焦的粉紫分形照片效果。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- Orbit trap 不只用于调色，也能让分形不同折叠区域产生稳定的材质分区。
+- 自反馈 Buffer 可以把昂贵的路径追踪采样摊到多帧，适合静态相机或低速运动镜头。
+- 先估计焦点命中点，再做镜头抖动，可以用较少代码得到明显景深。
+- 直接光 cone sample 加阴影 march，是在分形场景里提高立体感的关键。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000123-Ns2fzy-Kleinian_Seahorse/thumbnail.jpg
-- no external media dependency detected
+- 依赖历史帧积累，首帧噪声和相机变化后的收敛都需要时间。
+- 分形函数、采样函数和路径追踪结构混在一个 pass 内，改造时需要先拆清距离场、材质、采样三部分。
+- 源码中引用了多个作者的算法组件，复用到公开项目时要回查页面和注释里的原始来源。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地运行多帧预览，确认积累收敛速度和截图中的柔焦程度。
+- 分离 `JosKleinian` 的可调参数，整理出“分形形体调参表”。
+- 检查是否真的需要 audio 标签；本轮源码里没有看到音频采样路径。
 
 ## 结构化初稿来源
 

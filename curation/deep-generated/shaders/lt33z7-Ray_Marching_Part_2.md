@@ -8,38 +8,23 @@ source_url: https://www.shadertoy.com/view/lt33z7
 local_folder: assets/love-top-1000/000146-lt33z7-Ray_Marching_Part_2
 thumbnail: assets/love-top-1000/000146-lt33z7-Ray_Marching_Part_2/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_raymarching_tutorial_part2
 draft_source: curation/generated/shaders/lt33z7-Ray_Marching_Part_2.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Ray Marching: Part 2 主要归入 uncategorized: 未归类视觉效果。
+缩略图是黑色背景中的一个红棕色球体，有清晰漫反射和高光。视觉上非常基础，但它的价值在于教学：这是 ray marching、SDF 法线和 Phong 光照的最小完整例子。
 
-原始标签包括：raymarching。
-
-原始描述线索：Part 2 of a ray marching tutorial http://jamie-wong.com/2016/07/15/ray-marching-signed-distance-functions/
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+适合归入“入门 raymarch 教程”“SDF sphere”“Phong lighting”参考，不应按复杂视觉效果排序。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+单 Image pass，无外部资源。代码结构清晰，基本按教学顺序展开：定义常量、球体 SDF、场景 SDF、sphere tracing、生成相机射线、估算法线、Phong 光照，最后在 `mainImage` 输出。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading。
+`shortestDistanceToSurface` 是核心 ray marching 循环，最多 255 步，从 `MIN_DIST` 到 `MAX_DIST` 沿射线前进，每次增加当前 SDF 距离，距离小于 `EPSILON` 视为命中。`estimateNormal` 对 `sceneSDF` 做三轴有限差分得到法线。
 
-- GLSL 行数：185
-- GLSL 字节数：5874
-- 主要函数名：`estimateNormal`, `mainImage`, `phongContribForLight`, `phongIllumination`, `rayDirection`, `sceneSDF`, `shortestDistanceToSurface`, `sphereSDF`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 3
-- sdfMentions: 1
-- lightingMentions: 6
-- derivativeMentions: 1
+光照由 `phongIllumination` 汇总环境光和两个移动点光源，`phongContribForLight` 计算 diffuse/specular。相机位于 `(0,0,5)`，FOV 为 45 度，场景只有半径为 1 的球。
 
 Pass 结构如下：
 
@@ -49,24 +34,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-Ray Marching: Part 2 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 ray marching 教程 shader。它用最小 SDF 场景渲染单个球体，完整展示从相机射线、sphere tracing、有限差分法线到 Phong 光照的基础流程。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
+- `shortestDistanceToSurface` 是最标准的 SDF march 模板，适合新 shader 从这里扩展。
+- `estimateNormal` 的三轴有限差分是 SDF 法线入门必备写法。
+- 先用单球体跑通相机、命中、法线、光照，比直接写复杂场景更稳定。
+- 两个移动点光源能让初学者直观看到 diffuse/specular 的区别。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000146-lt33z7-Ray_Marching_Part_2/thumbnail.jpg
-- no external media dependency detected
+- 只有一个球，没有阴影、AO、反射、材质系统或复杂组合运算。
+- 教学代码优先可读性，不代表高性能或完整渲染框架。
+- 源码中未看到明确授权，公开复用前需要回查页面和原教程信息。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 和 Part 1、Part 3 等教程条目建立知识库链接。
+- 作为“AI 生成 raymarch 基础模板”的首选参考片段。
+- 补一张函数调用流程图，帮助人类学习。
 
 ## 结构化初稿来源
 

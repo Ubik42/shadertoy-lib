@@ -8,65 +8,52 @@ source_url: https://www.shadertoy.com/view/3c2fz1
 local_folder: assets/love-top-1000/000146-3c2fz1-Root_Sanctum
 thumbnail: assets/love-top-1000/000146-3c2fz1-Root_Sanctum/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_root_sanctum_fractal_tunnel
 draft_source: curation/generated/shaders/3c2fz1-Root_Sanctum.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Root Sanctum 主要归入 fractal-form: 分形形体。
+缩略图是绿色调的根系洞穴/圣所，镜头沿着有机隧道向前，墙面有根须、藤蔓和亮光。整体像程序化洞穴、植物根系和分形噪声混合出的飞行场景。
 
-原始标签包括：fractal, raymarch。
-
-原始描述线索：Root Sanctum
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+视觉重点是沿路径推进的 tunnel、重复根须结构、分形洞穴表面和强烈的绿色光照。适合归入“有机隧道”“分形洞穴”“程序植被/根系”参考。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+单 Image pass，使用一个外部纹理做三平面采样。代码不长，但信息密度高：`P(z)` 定义镜头沿 z 方向前进的弯曲路径，主函数用 `P(T)` 和 `P(T+1)` 建立相机方向。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+`fractal` 对点做 7 次 `abs(sin(p))-1` 和反比缩放，生成洞穴内部的碎裂有机表面。`root` 把 xy 坐标重复到小格子里，再随 z 旋转，生成细长根须管线。`map` 用 smooth min 把 fractal cave、root 和上下墙面组合起来，并通过全局 `hitRoot` 标记当前命中是否偏向根系材质。
 
-- GLSL 行数：112
-- GLSL 字节数：2747
-- 主要函数名：`AO`, `fractal`, `light`, `mainImage`, `map`, `root`, `smin`, `tex3D`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 3
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 7
-- lightingMentions: 0
-- derivativeMentions: 0
+主循环最多 march 128 步，同时做类似 glow 的累积；命中后用差分估计法线，`tex3D` 采样纹理，按 `hitRoot` 暗化根系，再叠加 AO、距离光照和 `tanh/sqrt` 压缩输出。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/79520a3d3a0f4d3caa440802ef4362e99d54e12b1392973e4ea321840970a88a.jpg | 0:4dfGRr |
+| Image | image | `image.glsl` | 0:texture shared image texture | 0:4dfGRr |
 
 ## 重写简介
 
-Root Sanctum 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个沿弯曲路径飞行的分形根系洞穴。它用重复细管生成 root，用迭代分形生成洞穴表面，再把二者 smooth blend 成绿色有机隧道，并通过 glow 累积和纹理采样增强空间感。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- `P(z)` 路径函数同时驱动相机和场景反向偏移，是飞行隧道类 shader 的常用结构。
+- 重复局部坐标 + 随 z 旋转，可以快速生成缠绕根须或管线。
+- 用全局命中标记区分 root/cave 材质，能在短代码里做基本材质分层。
+- march 过程中的亮度累积可以让隧道深处自带雾光和能量感。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000146-3c2fz1-Root_Sanctum/thumbnail.jpg
+- 根系和洞穴材质判断依赖全局变量，复杂扩展时容易出错。
+- 单纹理输入影响表面细节，本地资源缺失会降低质感。
+- 光照比较 stylized，不是物理真实的地下场景。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地动态预览，确认相机路径和根须旋转节奏。
+- 抽出 `P(z)` + tunnel march 模板，和其它飞行洞穴 shader 做对照。
+- 检查纹理输入可否替换为程序噪声，降低资源依赖。
 
 ## 结构化初稿来源
 
