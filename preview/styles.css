@@ -160,7 +160,8 @@ select {
 }
 
 .taxonomy-filter-list {
-  height: min(50vh, 440px);
+  --taxonomy-filter-list-height: min(50vh, 440px);
+  height: var(--taxonomy-filter-list-height);
   max-height: 440px;
   display: grid;
   grid-template-columns: repeat(4, minmax(210px, 1fr));
@@ -173,11 +174,12 @@ select {
 }
 
 .taxonomy-filter-group {
+  --taxonomy-group-heading-height: 42px;
   min-width: 0;
   min-height: 0;
   height: 100%;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  max-height: 100%;
+  display: block;
   overflow: hidden;
   border: 1px solid #30322e;
   border-radius: 7px;
@@ -185,7 +187,8 @@ select {
 }
 
 .taxonomy-filter-group summary {
-  min-height: 42px;
+  height: var(--taxonomy-group-heading-height);
+  min-height: var(--taxonomy-group-heading-height);
   padding: 10px 12px;
   color: #f3f0e8;
   font-size: 14px;
@@ -196,6 +199,8 @@ select {
 
 .taxonomy-filter-group-body {
   min-height: 0;
+  height: calc(var(--taxonomy-filter-list-height) - var(--taxonomy-group-heading-height) - 6px);
+  max-height: calc(var(--taxonomy-filter-list-height) - var(--taxonomy-group-heading-height) - 6px);
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-gutter: stable;
