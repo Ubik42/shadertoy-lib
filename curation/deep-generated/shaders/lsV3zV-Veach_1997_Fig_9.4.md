@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/lsV3zV
 local_folder: assets/love-top-1000/000141-lsV3zV-Veach_1997_Fig_9.4
 thumbnail: assets/love-top-1000/000141-lsV3zV-Veach_1997_Fig_9.4/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/lsV3zV-Veach_1997_Fig_9.4.md
 ```
 

@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/Xlc3D2
 local_folder: assets/love-top-1000/000133-Xlc3D2-Circle_Polygon_Lens_Flare_
 thumbnail: assets/love-top-1000/000133-Xlc3D2-Circle_Polygon_Lens_Flare_/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/Xlc3D2-Circle_Polygon_Lens_Flare_.md
 ```
 

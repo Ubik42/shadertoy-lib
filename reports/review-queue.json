@@ -6,28 +6,81 @@
   "totals": {
     "shader_count": 1000,
     "queued_count": 438,
-    "p0": 0,
-    "p1": 133,
+    "p0": 1,
+    "p1": 132,
     "p2": 305
   },
   "counts_by_category": {
     "complex-technique": 320,
-    "multi-pass-feedback": 254,
+    "multi-pass-feedback": 255,
     "top-200-audit": 200,
     "second-pass-reviewed": 162,
     "preview-capability-gap": 138,
     "media-runtime-audit": 123,
     "interaction-audit": 76,
     "missing-media": 73,
-    "preview-or-render-issue": 51,
+    "preview-or-render-issue": 52,
     "rights-risk-review": 18
   },
   "counts_by_priority": {
-    "P0": 0,
-    "P1": 133,
+    "P0": 1,
+    "P1": 132,
     "P2": 305
   },
   "queue": [
+    {
+      "id": "lctGRB",
+      "name": "20240331_Brainfiller",
+      "zh_subtitle": "20240331_Brainfiller 更适合归档为“程序化...",
+      "author": "0b5vr",
+      "likes": 143,
+      "sequence": 699,
+      "priority": "P0",
+      "score": 77,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "multi-pass-feedback",
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_visual_and_code_sound_limited.",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Contains sound pass; needs audio render/listening sample."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lctGRB",
+      "document_path": "curation/deep-generated/shaders/lctGRB-20240331_Brainfiller.md",
+      "local_folder": "assets/love-top-1000/000143-lctGRB-20240331_Brainfiller",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_sound_limited",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "path-tracing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1,
+        "sound": 1
+      },
+      "input_types": {
+        "buffer": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
     {
       "id": "3ddGzn",
       "name": "Then and Before - PC4k by Altair",
@@ -1571,7 +1624,7 @@
       "document_path": "curation/deep-generated/shaders/MdGfDG-Space_Glider_2020_VR.md",
       "local_folder": "assets/love-top-1000/000130-MdGfDG-Space_Glider_2020_VR",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "visual-only",
       "topics": [
         "raymarching-sdf",
@@ -1603,7 +1656,9 @@
         "volume": 2
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -2164,7 +2219,7 @@
       "document_path": "curation/deep-generated/shaders/ltKGzc-Rhodium_Fractalscape.md",
       "local_folder": "assets/love-top-1000/000143-ltKGzc-Rhodium_Fractalscape",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "missing-media",
       "topics": [
         "raymarching-sdf",
@@ -2191,7 +2246,9 @@
       "missing_media_inputs": [
         "musicstream:ch1:https://soundcloud.com/virgill/4klang-rhodium"
       ],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -2226,7 +2283,7 @@
       "document_path": "curation/deep-generated/shaders/XttcWn-_SH18_Humanity.md",
       "local_folder": "assets/love-top-1000/000120-XttcWn-_SH18_Humanity",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "missing-media",
       "topics": [
         "raymarching-sdf",
@@ -2258,7 +2315,9 @@
       "missing_media_inputs": [
         "musicstream:ch1:https://soundcloud.com/john-murphy-composer/adagio-in-d-minor-2014"
       ],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -2291,7 +2350,7 @@
       "document_path": "curation/deep-generated/shaders/ll3fz4-I_ve_seen.md",
       "local_folder": "assets/love-top-1000/000116-ll3fz4-I_ve_seen...",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "missing-media",
       "topics": [
         "raymarching-sdf",
@@ -2317,7 +2376,9 @@
       "missing_media_inputs": [
         "musicstream:ch0:https://soundcloud.com/analogsweden/the-escape-moment-lost?in=jack-pittorino/sets/blade-runner-1"
       ],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -2694,7 +2755,7 @@
       "document_path": "curation/deep-generated/shaders/ttBcWm-Everflow.md",
       "local_folder": "assets/love-top-1000/000133-ttBcWm-Everflow",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "missing-media",
       "topics": [
         "raymarching-sdf",
@@ -2721,7 +2782,9 @@
       "missing_media_inputs": [
         "musicstream:ch3:https://soundcloud.com/stellardrone/stellardrone-eternity"
       ],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -2754,7 +2817,7 @@
       "document_path": "curation/deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md",
       "local_folder": "assets/love-top-1000/000128-XlsBDj-_Neuron_proximitors_",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "missing-media",
       "topics": [
         "raymarching-sdf",
@@ -2777,7 +2840,9 @@
       "missing_media_inputs": [
         "musicstream:ch1:https://soundcloud.com/talayotiksound-recording/humanon-charade"
       ],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -2810,7 +2875,7 @@
       "document_path": "curation/deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md",
       "local_folder": "assets/love-top-1000/000121-XdG3zd-Where_the_River_Goes_PostFX_",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "missing-media",
       "topics": [
         "raymarching-sdf",
@@ -2838,7 +2903,9 @@
       "missing_media_inputs": [
         "musicstream:ch1:https://soundcloud.com/soundholder/subtle-river-flow-stereo-ms"
       ],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -2978,7 +3045,7 @@
       "document_path": "curation/deep-generated/shaders/4lVGRy-Orbital_Flights.md",
       "local_folder": "assets/love-top-1000/000130-4lVGRy-Orbital_Flights",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "visual-only",
       "topics": [
         "raymarching-sdf",
@@ -3005,7 +3072,9 @@
         "texture": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -3037,7 +3106,7 @@
       "document_path": "curation/deep-generated/shaders/4dtSzX-Aurora_Explorer_re_.md",
       "local_folder": "assets/love-top-1000/000119-4dtSzX-Aurora_Explorer_re_",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "visual-only",
       "topics": [
         "raymarching-sdf",
@@ -3064,7 +3133,9 @@
         "texture": 2
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -3853,7 +3924,7 @@
       "document_path": "curation/deep-generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md",
       "local_folder": "assets/love-top-1000/000124-3sBBRK-_4k_The_vanishing_of_Ashlar",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "missing-media",
       "topics": [
         "raymarching-sdf",
@@ -3878,7 +3949,9 @@
       "missing_media_inputs": [
         "musicstream:ch2:https://soundcloud.com/nusan_fx/the-vanishing-of-ashlar"
       ],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -4594,54 +4667,6 @@
         "cc_by_nc_sa",
         "reviewed_visual_and_code"
       ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "lctGRB",
-      "name": "20240331_Brainfiller",
-      "zh_subtitle": "程序化自然地形或植被场景",
-      "author": "0b5vr",
-      "likes": 143,
-      "sequence": 699,
-      "priority": "P1",
-      "score": 42,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lctGRB",
-      "document_path": "curation/deep-generated/shaders/lctGRB-20240331_Brainfiller.md",
-      "local_folder": "assets/love-top-1000/000143-lctGRB-20240331_Brainfiller",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
       "second_pass_reviewed": false
     },
     {
@@ -6264,36 +6289,33 @@
       "second_pass_reviewed": false
     },
     {
-      "id": "4sKGWw",
-      "name": "Bloody",
-      "zh_subtitle": "程序化水体或海面效果",
-      "author": "huwb",
-      "likes": 146,
-      "sequence": 670,
+      "id": "MdB3Dw",
+      "name": "Analytical Motionblur 3D",
+      "zh_subtitle": "Analytical Motionblur 3D 可作为“无需...",
+      "author": "iq",
+      "likes": 145,
+      "sequence": 679,
       "priority": "P1",
       "score": 40,
       "categories": [
         "complex-technique",
-        "media-runtime-audit",
         "multi-pass-feedback"
       ],
       "reasons": [
+        "Path tracing / ray tracing topic needs second-pass explanation.",
         "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses video input."
+        "Multi-pass feedback or two-plus buffer passes."
       ],
-      "source_url": "https://www.shadertoy.com/view/4sKGWw",
-      "document_path": "curation/deep-generated/shaders/4sKGWw-Bloody.md",
-      "local_folder": "assets/love-top-1000/000146-4sKGWw-Bloody",
+      "source_url": "https://www.shadertoy.com/view/MdB3Dw",
+      "document_path": "curation/deep-generated/shaders/MdB3Dw-Analytical_Motionblur_3D.md",
+      "local_folder": "assets/love-top-1000/000145-MdB3Dw-Analytical_Motionblur_3D",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code_mit",
       "preview_capability": "complete",
       "topics": [
         "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
         "lighting-materials",
+        "path-tracing",
         "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
@@ -6301,15 +6323,13 @@
         "visual-composition"
       ],
       "pass_types": {
-        "buffer": 2,
         "image": 1
       },
-      "input_types": {
-        "buffer": 5,
-        "video": 1
-      },
+      "input_types": {},
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": false
     },
     {
@@ -6391,7 +6411,7 @@
       "document_path": "curation/deep-generated/shaders/4s3GW2-Fractal_Explorer.md",
       "local_folder": "assets/love-top-1000/000141-4s3GW2-Fractal_Explorer",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "missing-media",
       "topics": [
         "raymarching-sdf",
@@ -6420,7 +6440,9 @@
       "missing_media_inputs": [
         "musicstream:ch3:https://soundcloud.com/osage69/aotb-t"
       ],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -7026,7 +7048,7 @@
       "document_path": "curation/deep-generated/shaders/cll3R4-Path_Tracing_Disney_BRDF_.md",
       "local_folder": "assets/love-top-1000/000114-cll3R4-Path_Tracing_Disney_BRDF_",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "visual-only",
       "topics": [
         "raymarching-sdf",
@@ -7053,7 +7075,9 @@
         "keyboard": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -7518,7 +7542,7 @@
     {
       "id": "lt3cz7",
       "name": "Polyhedral Gears",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "Polyhedral Gears 可作为“在球面拓扑上铺设机械...",
       "author": "Shane",
       "likes": 143,
       "sequence": 698,
@@ -7537,9 +7561,10 @@
       "document_path": "curation/deep-generated/shaders/lt3cz7-Polyhedral_Gears.md",
       "local_folder": "assets/love-top-1000/000143-lt3cz7-Polyhedral_Gears",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "complete",
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "fractal-folding",
@@ -7549,15 +7574,16 @@
         "postprocessing",
         "multi-pass-feedback",
         "patterns-geometry",
-        "texture-media",
-        "visual-composition"
+        "texture-media"
       ],
       "pass_types": {
         "image": 1
       },
       "input_types": {},
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": false
     },
     {
@@ -7837,7 +7863,7 @@
       "document_path": "curation/deep-generated/shaders/WlSSWV-One_Way_Trip.md",
       "local_folder": "assets/love-top-1000/000138-WlSSWV-One_Way_Trip",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "missing-media",
       "topics": [
         "raymarching-sdf",
@@ -7859,7 +7885,9 @@
       "missing_media_inputs": [
         "musicstream:ch1:https://soundcloud.com/pablo-andrioli/uctumi-alien-reefs-wip"
       ],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -8231,7 +8259,7 @@
       "document_path": "curation/deep-generated/shaders/XdSGDc-Rainy_London.md",
       "local_folder": "assets/love-top-1000/000124-XdSGDc-Rainy_London",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "missing-media",
       "topics": [
         "raymarching-sdf",
@@ -8256,7 +8284,9 @@
       "missing_media_inputs": [
         "musicstream:ch1:https://soundcloud.com/j_lofi/rainy-night-in-london"
       ],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -9340,7 +9370,7 @@
       "document_path": "curation/deep-generated/shaders/wXcfWn-Advanced_Terrain_Erosion_Filter.md",
       "local_folder": "assets/love-top-1000/000144-wXcfWn-Advanced_Terrain_Erosion_Filter",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "visual-only",
       "topics": [
         "raymarching-sdf",
@@ -9370,7 +9400,9 @@
         "keyboard": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -9445,7 +9477,7 @@
       "document_path": "curation/deep-generated/shaders/lsV3zV-Veach_1997_Fig_9.4.md",
       "local_folder": "assets/love-top-1000/000141-lsV3zV-Veach_1997_Fig_9.4",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "visual-only",
       "topics": [
         "raymarching-sdf",
@@ -9469,7 +9501,9 @@
         "keyboard": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -11350,6 +11384,56 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "4sKGWw",
+      "name": "Bloody",
+      "zh_subtitle": "Bloody 可以作为“外部媒体驱动的 2D 波动方程",
+      "author": "huwb",
+      "likes": 146,
+      "sequence": 670,
+      "priority": "P2",
+      "score": 32,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "multi-pass-feedback"
+      ],
+      "reasons": [
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses video input."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4sKGWw",
+      "document_path": "curation/deep-generated/shaders/4sKGWw-Bloody.md",
+      "local_folder": "assets/love-top-1000/000146-4sKGWw-Bloody",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5,
+        "video": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
       "id": "XlcSzM",
       "name": "Matroshka!",
       "zh_subtitle": "音频生成或音画同步",
@@ -11376,7 +11460,7 @@
       "document_path": "curation/deep-generated/shaders/XlcSzM-Matroshka_.md",
       "local_folder": "assets/love-top-1000/000146-XlcSzM-Matroshka_",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "missing-media",
       "topics": [
         "raymarching-sdf",
@@ -11398,13 +11482,15 @@
       "missing_media_inputs": [
         "musicstream:ch0:https://soundcloud.com/officialskorge/skorge-tetris-theme"
       ],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
       "id": "XtGcDK",
       "name": "Interactive Fluid Simulation",
-      "zh_subtitle": "流体、烟雾或粒子类动态效果",
+      "zh_subtitle": "Interactive Fluid Simulation 可作...",
       "author": "wyatt",
       "likes": 144,
       "sequence": 682,
@@ -11423,7 +11509,7 @@
       "document_path": "curation/deep-generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md",
       "local_folder": "assets/love-top-1000/000144-XtGcDK-Interactive_Fluid_Simulation",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "complete",
       "topics": [
         "raymarching-sdf",
@@ -11432,8 +11518,10 @@
         "lighting-materials",
         "multi-pass-feedback",
         "simulation-fluid",
+        "space-energy",
         "interaction-game-ui",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "pass_types": {
         "buffer": 4,
@@ -11443,62 +11531,15 @@
         "buffer": 6
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MstXWS",
-      "name": "Raymarched reaction-diffusion",
-      "zh_subtitle": "流体、烟雾或粒子类动态效果",
-      "author": "emh",
-      "likes": 144,
-      "sequence": 684,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
+      "rights_flags": [
+        "reviewed_visual_and_code"
       ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MstXWS",
-      "document_path": "curation/deep-generated/shaders/MstXWS-Raymarched_reaction-diffusion.md",
-      "local_folder": "assets/love-top-1000/000144-MstXWS-Raymarched_reaction-diffusion",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
       "second_pass_reviewed": false
     },
     {
       "id": "tl33Rn",
       "name": "Overcast Cloud",
-      "zh_subtitle": "程序化水体或海面效果",
+      "zh_subtitle": "Overcast Cloud 可作为“高成本大气云层镜头”的综合案例",
       "author": "blackjero",
       "likes": 144,
       "sequence": 689,
@@ -11517,9 +11558,10 @@
       "document_path": "curation/deep-generated/shaders/tl33Rn-Overcast_Cloud.md",
       "local_folder": "assets/love-top-1000/000144-tl33Rn-Overcast_Cloud",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code_volumetric_raymarch",
       "preview_capability": "complete",
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "fractal-folding",
@@ -11529,7 +11571,6 @@
         "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
-        "patterns-geometry",
         "space-energy",
         "interaction-game-ui",
         "texture-media",
@@ -11545,7 +11586,9 @@
         "buffer": 6
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": false
     },
     {
@@ -12052,7 +12095,7 @@
       "document_path": "curation/deep-generated/shaders/MttGz4-_SH16B_Mach_1.md",
       "local_folder": "assets/love-top-1000/000114-MttGz4-_SH16B_Mach_1",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "complete",
       "topics": [
         "raymarching-sdf",
@@ -12081,7 +12124,9 @@
         "texture": 9
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -13315,7 +13360,7 @@
       "document_path": "curation/deep-generated/shaders/wdBGWG-FFT_Fluid.md",
       "local_folder": "assets/love-top-1000/000145-wdBGWG-FFT_Fluid",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "visual-only",
       "topics": [
         "raymarching-sdf",
@@ -13339,7 +13384,9 @@
         "keyboard": 2
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -13370,7 +13417,7 @@
       "document_path": "curation/deep-generated/shaders/lsyXDK-Type_2_Supernova.md",
       "local_folder": "assets/love-top-1000/000143-lsyXDK-Type_2_Supernova",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "visual-only",
       "topics": [
         "raymarching-sdf",
@@ -13395,7 +13442,9 @@
         "texture": 2
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -13426,7 +13475,7 @@
       "document_path": "curation/deep-generated/shaders/wlG3RW-Volumetric_3D_fluid.md",
       "local_folder": "assets/love-top-1000/000141-wlG3RW-Volumetric_3D_fluid",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "visual-only",
       "topics": [
         "raymarching-sdf",
@@ -13448,7 +13497,9 @@
         "keyboard": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -13479,7 +13530,7 @@
       "document_path": "curation/deep-generated/shaders/WdtXzs-Lava_blaster.md",
       "local_folder": "assets/love-top-1000/000139-WdtXzs-Lava_blaster",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "visual-only",
       "topics": [
         "raymarching-sdf",
@@ -13507,7 +13558,9 @@
         "keyboard": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -13586,7 +13639,7 @@
       "document_path": "curation/deep-generated/shaders/dscfRf-3D_Water_Box.md",
       "local_folder": "assets/love-top-1000/000120-dscfRf-3D_Water_Box",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "visual-only",
       "topics": [
         "raymarching-sdf",
@@ -13614,7 +13667,9 @@
         "keyboard": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -13687,7 +13742,7 @@
       "document_path": "curation/deep-generated/shaders/lld3z8-Dynamical_Flame.md",
       "local_folder": "assets/love-top-1000/000116-lld3z8-Dynamical_Flame",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "visual-only",
       "topics": [
         "raymarching-sdf",
@@ -13712,7 +13767,9 @@
         "texture": 2
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -13743,7 +13800,7 @@
       "document_path": "curation/deep-generated/shaders/Ms3czX-galaxy_spirals_ellipmod_Perlin.md",
       "local_folder": "assets/love-top-1000/000116-Ms3czX-galaxy_spirals_ellipmod_Perlin",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "visual-only",
       "topics": [
         "shader-fundamentals",
@@ -13769,7 +13826,9 @@
         "texture": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -13800,7 +13859,7 @@
       "document_path": "curation/deep-generated/shaders/wldcW2-anime_water_splash_FX.md",
       "local_folder": "assets/love-top-1000/000115-wldcW2-anime_water_splash_FX",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "visual-only",
       "topics": [
         "shader-fundamentals",
@@ -13827,7 +13886,9 @@
         "keyboard": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -16172,49 +16233,9 @@
       "second_pass_reviewed": false
     },
     {
-      "id": "MdB3Dw",
-      "name": "Analytical Motionblur 3D",
-      "zh_subtitle": "图像后处理或屏幕滤镜效果",
-      "author": "iq",
-      "likes": 145,
-      "sequence": 679,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Simulation / fluid topic needs second-pass explanation."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdB3Dw",
-      "document_path": "curation/deep-generated/shaders/MdB3Dw-Analytical_Motionblur_3D.md",
-      "local_folder": "assets/love-top-1000/000145-MdB3Dw-Analytical_Motionblur_3D",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "simulation-fluid",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "wllczX",
       "name": "Phyllotaxes",
-      "zh_subtitle": "程序化自然地形或植被场景",
+      "zh_subtitle": "Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...",
       "author": "tdhooper",
       "likes": 143,
       "sequence": 690,
@@ -16232,9 +16253,10 @@
       "document_path": "curation/deep-generated/shaders/wllczX-Phyllotaxes.md",
       "local_folder": "assets/love-top-1000/000143-wllczX-Phyllotaxes",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "complete",
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "fractal-folding",
@@ -16256,13 +16278,15 @@
         "buffer": 3
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": false
     },
     {
       "id": "ssycDR",
       "name": "Pseudo Realtime Path Tracing",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "Pseudo Realtime Path Tracing 可作...",
       "author": "Shane",
       "likes": 143,
       "sequence": 700,
@@ -16280,7 +16304,7 @@
       "document_path": "curation/deep-generated/shaders/ssycDR-Pseudo_Realtime_Path_Tracing.md",
       "local_folder": "assets/love-top-1000/000143-ssycDR-Pseudo_Realtime_Path_Tracing",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code_texture_input",
       "preview_capability": "complete",
       "topics": [
         "raymarching-sdf",
@@ -16289,6 +16313,7 @@
         "path-tracing",
         "postprocessing",
         "multi-pass-feedback",
+        "patterns-geometry",
         "audio-sound",
         "texture-media",
         "visual-composition"
@@ -16302,7 +16327,9 @@
         "texture": 2
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": false
     },
     {
@@ -16472,7 +16499,7 @@
       "document_path": "curation/deep-generated/shaders/MddcRr-deadly_halftones.md",
       "local_folder": "assets/love-top-1000/000134-MddcRr-deadly_halftones",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "missing-media",
       "topics": [
         "raymarching-sdf",
@@ -16500,7 +16527,9 @@
       "missing_media_inputs": [
         "musicstream:ch1:https://soundcloud.com/alex-jedi/space-effect-5"
       ],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -16530,7 +16559,7 @@
       "document_path": "curation/deep-generated/shaders/Xlc3D2-Circle_Polygon_Lens_Flare_.md",
       "local_folder": "assets/love-top-1000/000133-Xlc3D2-Circle_Polygon_Lens_Flare_",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "missing-media",
       "topics": [
         "shader-fundamentals",
@@ -16552,7 +16581,9 @@
       "missing_media_inputs": [
         "musicstream:ch0:https://soundcloud.com/zongo-1/09-hitori-bocchi-1b?in=zongo-1/sets/serial-experiments-lain-bootleg"
       ],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -16839,7 +16870,7 @@
       "document_path": "curation/deep-generated/shaders/dtl3Dr-3D_Audio_Visualizer.md",
       "local_folder": "assets/love-top-1000/000125-dtl3Dr-3D_Audio_Visualizer",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "missing-media",
       "topics": [
         "raymarching-sdf",
@@ -16863,7 +16894,9 @@
       "missing_media_inputs": [
         "musicstream:ch0:https://soundcloud.com/blazerjacket/blazerjacket-x-neogarde-freedom-or-death"
       ],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -18890,6 +18923,56 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "MstXWS",
+      "name": "Raymarched reaction-diffusion",
+      "zh_subtitle": "Raymarched reaction-diffusion 可...",
+      "author": "emh",
+      "likes": 144,
+      "sequence": 684,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback"
+      ],
+      "reasons": [
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MstXWS",
+      "document_path": "curation/deep-generated/shaders/MstXWS-Raymarched_reaction-diffusion.md",
+      "local_folder": "assets/love-top-1000/000144-MstXWS-Raymarched_reaction-diffusion",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
       "id": "WtjGRc",
       "name": "Paper scroll",
       "zh_subtitle": "文字、UI 或交互游戏类 shader",
@@ -18916,7 +18999,7 @@
       "document_path": "curation/deep-generated/shaders/WtjGRc-Paper_scroll.md",
       "local_folder": "assets/love-top-1000/000141-WtjGRc-Paper_scroll",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "missing-media",
       "topics": [
         "raymarching-sdf",
@@ -18940,7 +19023,9 @@
       "missing_media_inputs": [
         "musicstream:ch1:https://soundcloud.com/jamalgreenmusic/wonderful-waltz?in=jamalgreenmusic/sets/equilinox-full-soundtrack"
       ],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -19015,7 +19100,7 @@
       "document_path": "curation/deep-generated/shaders/4tjSDt-Warp_Speed_2.md",
       "local_folder": "assets/love-top-1000/000140-4tjSDt-Warp_Speed_2",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "missing-media",
       "topics": [
         "shader-fundamentals",
@@ -19037,7 +19122,9 @@
       "missing_media_inputs": [
         "musicstream:ch0:https://soundcloud.com/jeanmicheljarre/zero-gravity-album-version-preview"
       ],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -19150,7 +19237,7 @@
       "document_path": "curation/deep-generated/shaders/XfdyRX-The_Chaos_Factory.md",
       "local_folder": "assets/love-top-1000/000125-XfdyRX-The_Chaos_Factory",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "complete",
       "topics": [
         "raymarching-sdf",
@@ -19178,7 +19265,9 @@
         "texture": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -19208,7 +19297,7 @@
       "document_path": "curation/deep-generated/shaders/WdtGWf-Seigaiha_Mandala.md",
       "local_folder": "assets/love-top-1000/000123-WdtGWf-Seigaiha_Mandala",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "missing-media",
       "topics": [
         "shader-fundamentals",
@@ -19233,7 +19322,9 @@
       "missing_media_inputs": [
         "musicstream:ch0:https://soundcloud.com/alvydasm/the-heart-of-reiki-1"
       ],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -19388,7 +19479,7 @@
       "document_path": "curation/deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md",
       "local_folder": "assets/love-top-1000/000116-XXscRs-Polar_Grid_Raymarch_Traversal",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code",
       "preview_capability": "complete",
       "topics": [
         "shader-fundamentals",
@@ -19416,7 +19507,9 @@
         "texture": 2
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {

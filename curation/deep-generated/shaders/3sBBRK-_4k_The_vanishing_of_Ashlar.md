@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/3sBBRK
 local_folder: assets/love-top-1000/000124-3sBBRK-_4k_The_vanishing_of_Ashlar
 thumbnail: assets/love-top-1000/000124-3sBBRK-_4k_The_vanishing_of_Ashlar/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md
 ```
 

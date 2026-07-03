@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/MdGfDG
 local_folder: assets/love-top-1000/000130-MdGfDG-Space_Glider_2020_VR
 thumbnail: assets/love-top-1000/000130-MdGfDG-Space_Glider_2020_VR/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/MdGfDG-Space_Glider_2020_VR.md
 ```
 

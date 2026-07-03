@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/4tjSDt
 local_folder: assets/love-top-1000/000140-4tjSDt-Warp_Speed_2
 thumbnail: assets/love-top-1000/000140-4tjSDt-Warp_Speed_2/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/4tjSDt-Warp_Speed_2.md
 ```
 

@@ -8,23 +8,23 @@ source_url: https://www.shadertoy.com/view/XtGcDK
 local_folder: assets/love-top-1000/000144-XtGcDK-Interactive_Fluid_Simulation
 thumbnail: assets/love-top-1000/000144-XtGcDK-Interactive_Fluid_Simulation/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Interactive Fluid Simulation 主要归入 fluid-smoke-particles: 流体 / 烟雾 / 粒子；ui-text-game: 文字 / UI / 游戏。
+Interactive Fluid Simulation 是一个白底紫色墨迹流体演示：鼠标拖动会向画面注入速度和 ink，形成卷曲、拉丝、涡旋和逐渐扩散的烟雾状轨迹。
 
 原始标签包括：fluid。
 
 原始描述线索：Interactive demonstration of my new fluid solving algo (shadertoy.com/view/4lyyzc). Best in full screen.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它不是 UI / 游戏条目，核心价值是作者把“粒子离散 + 压力波”直觉压进几个 buffer 的流体求解方法。静态缩略图只能看到紫色涡流，真实学习价值要看反馈 pass、鼠标 trail 和实时演化。
 
 ## 代码理解
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。
+代码结构是多 buffer 迭代反馈流体求解器，复杂度为 high。
 
 主要技术归类为：fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；texture-sampling: texture / media sampling。
 
@@ -51,26 +51,39 @@ Pass 结构如下：
 | Buffer B | buffer | `buffer_b.glsl` | 0:buffer /media/previz/buffer02.png | 0:XsXGR8 |
 | Buffer D | buffer | `buffer_d.glsl` | 0:buffer /media/previz/buffer03.png | 0:XdfGR8 |
 
+核心链路：
+
+- `Buffer A/B/C` 使用几乎相同的 solver 代码，但通过 pass 依赖串起来，相当于一帧内做多次状态推进：A 读 B 和 D，C 读 A，B 读 C。
+- 状态打包在 `vec4` 中：`xy` 是速度，`z` 是压力，`w` 是 ink / density；最终 image 主要用 `w` 做底色和纹理调制。
+- solver 对中心像素和四邻域采样，先按当前位置速度回溯 `U -= u.xy`，再用邻域距离变化估计“粒子互相挤压/拉开”的压力变化。
+- 压力梯度 `g = vec2(a.z-c.z, b.z-d.z)` 会反过来更新速度，`Q.z += sum(p)/10` 更新压力，形成 wave-like pressure 与 particle-like advection 的反馈。
+- `Buffer D` 只保存当前和上一帧鼠标位置；solver 用点到线段距离 `ln` 在鼠标路径附近注入速度和 ink。
+- `Image` pass 从最终 buffer 取状态，利用 ink 值、密度梯度和正弦调色生成紫色/粉色流线，而不是直接显示压力场。
+
 ## 重写简介
 
-Interactive Fluid Simulation 是一个流体、烟雾或粒子类动态效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 fractal iteration / folding、lighting / material shading、temporal feedback / accumulation、simulation / iterative state。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的基础案例。它不依赖外部纹理，只依赖反馈顺序和鼠标输入；复刻时优先保留状态打包、三次 solver 推进和鼠标 trail 注入，调色可以后置替换。
 
 ## 可复用技巧
 
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
+- 用 `vec4` 同时存速度、压力和密度，减少 pass 间数据搬运。
+- 一帧内串联多个同构 solver buffer，可以在不写 compute shader 的情况下增加迭代次数。
+- 鼠标输入不要只作为圆形 splat，可以用当前点到上一帧点的线段距离注入连续笔触。
+- 先求解物理状态，再单独用 image pass 做可视化，便于替换成墨水、烟雾、火焰等不同风格。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 这是作者自定义的流体算法，不是严格 Navier-Stokes 求解器；物理真实性应客观看作“视觉可用的压力/粒子反馈”。
+- 稳定性和手感依赖分辨率、反馈顺序、注入强度和边界处理；移植到 WebGL/Three.js 时要保留 ping-pong 顺序。
+- 没有鼠标输入时主要靠初始几帧中心 seed 演化，静态预览无法代表交互体验。
 - thumbnail: assets/love-top-1000/000144-XtGcDK-Interactive_Fluid_Simulation/thumbnail.jpg
 - no external media dependency detected
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地 viewer 应测试鼠标拖动路径是否正确写入 `Buffer D`。
+- 可以抽取一个“多 buffer 流体状态布局”文档，作为后续 smoke/ink/liquid 生成的基础模板。
+- 前端源码入口应优先展示 `buffer_a.glsl` 和 pass graph，而不是只展示 image pass。
 
 ## 结构化初稿来源
 

@@ -1,52 +1,43 @@
 # Shadertoy Lib 开发计划
 
-更新日期：2026-07-02
+更新日期：2026-07-03
 
 ## 当前基线
 
 - 本地工程已重命名为 `shadertoy-lib`。
-- 主数据集 `assets/love-top-1000` 当前 catalog 为 663 个 shader，长期目标仍是补到 Shadertoy love 排序前 1000。
-- 当前 crawl 断点为 `assets/love-top-1000/.crawl-state.json` 中的 `love.from = 660`。
-- 中文深读知识库当前覆盖 663 个 shader：663 条人工深读，0 条 `structured_draft_from_generated_card` 结构化草稿。
-- 已生成 663 条中文副标题：`curation/knowledge/generated/shader-subtitles.json`。
-- 已生成 663 条本地预览能力矩阵：`curation/knowledge/generated/preview-capabilities.json`。
-- 已生成 663 条静态相似关系索引：`curation/knowledge/generated/related-index.json`。
-- 已生成二次深读/排查队列：361 条进入队列，其中 P0 110、P1 115、P2 136，完整覆盖 Top 200 抽检池。
+- 主数据集 `assets/love-top-1000` 当前 catalog 为 1000 个 shader，Shadertoy love 排序前 1000 的本地数据已入库。
+- 中文深读知识库当前覆盖 1000 个 shader：其中 292 条仍是 `structured_draft_from_generated_card` 结构化草稿，需要先升级为初次人工分析。
+- 已生成 1000 条中文副标题：`curation/knowledge/generated/shader-subtitles.json`。
+- 已生成 1000 条本地预览能力矩阵：`curation/knowledge/generated/preview-capabilities.json`。
+- 已生成 1000 条静态相似关系索引：`curation/knowledge/generated/related-index.json`。
+- 已生成初次分析队列：292 条进入队列，其中 P0 54、P1 107、P2 131。主入口为 `docs/initial-analysis-queue.md` 和 `reports/initial-analysis-queue.json`。
+- 已生成二次深读/排查队列：438 条进入队列，其中 P0 1、P1 132、P2 305。初次分析队列清完前，二次复查降为次要任务。
 - Web 查看器已支持本地渲染、中文分析、GLSL 源码、深读原文和原始信息查看。
 - Web 查看器已接入静态相似关系索引，详情页可查看同类 shader、匹配依据、Shadertoy URL 和深读跳转。
 - Web 查看器已支持预览能力 badge、能力筛选和详情说明。
 - Web 查看器已支持主题、Pass 类型、输入类型、深读状态和本地源码状态的结构化筛选。
 - Web 查看器已支持 `sound` pass：离屏生成 30 秒 stereo 音频 buffer，并通过 WebAudio 播放。
 - Web 查看器已支持 `music` / `musicstream` FFT/waveform 纹理、`mic`、`video`、`webcam` 和 Shadertoy BIN `volume` atlas 采样。
-- 已生成媒体缺口报告：57 个 shader、60 个缺失输入，当前缺失输入全部是 SoundCloud `musicstream`；另有 85 条历史 cubemap 镜像失败记录，主要集中在 5 个 `/media/previz/cubemap00_*.png` 面。
+- 已生成媒体缺口报告：76 个 shader、79 个缺失输入；另有 165 条历史资产失败记录。
 - 运行时仍需要对外部音乐流、浏览器授权输入和复杂 volume shader 做样本抽检。
 
 ## P0：当前明确未完成
 
-### 1. Top 1000 补抓
+### 1. 新增 337 条 shader 初次分析（当前剩余 292）
 
-当前限制：
+当前状态：
 
-- 2026-07-02 继续从 663 条恢复抓取时，Chrome CDP 可用，但 Shadertoy 会话探测返回 `/shadertoy` HTTP 403。
-- 2026-07-02 本轮复查 `npm run shadertoy:session-check` 仍返回 HTTP 403，暂不能继续拉取新增 shader。
-- 短跑验证使用 `SCRAPE_LIMIT=664` 和 `MANUAL_LOGIN=false`，结果为新增 0 条，catalog 仍为 663。
-- 爬虫没有写入半截数据；下一次在 Chrome 里完成人工验证后可以继续从断点恢复。
-
-已完成：
-
-- `scripts/scrape-love-top-1000.ps1` 已配置 `love` 排序、目标 1000、媒体镜像和监督重启。
-- 增加 `npm run corpus:refresh-love-top-1000`，用于新增 shader 落盘后统一刷新 catalog、批量整理卡、中文深读草稿、知识索引、相似索引、语料报告和质量门禁。
-- `corpus:refresh-love-top-1000` 已接入 `knowledge:validate`、`knowledge:regression`、`knowledge:smoke` 和 `build`，新增数据后可一键验证 AI 检索链路。
-- `corpus:refresh-love-top-1000` 已接入 `media:gaps` 和 `curation:review-queue`，新增数据后可一键刷新资源缺口和二次复查队列。
-- 断点恢复文件保留当前进度，避免重复抓取已有 663 条。
-- 爬虫启动时先探测现有浏览器会话和 `/shadertoy` 接口；接口可用时直接继续抓取，接口不可用时再进入人工验证路径。
-- 人工验证等待逻辑支持用接口可访问性作为恢复条件。
-- 增加 `npm run shadertoy:session-check`，可以在正式抓取前快速确认当前 Chrome 会话是否能访问 Shadertoy 接口。
+- Top 1000 已入库，新增段从 sequence 664 到 1000 仍有 292 条停留在 `structured_draft_from_generated_card`。
+- 这些草稿已有机器整理卡、pass 结构、源码路径和索引字段，但还没有完成“截图/视觉判断 + 源码核心路径 + 可复用技巧 + 限制”的初次人工分析。
+- 已新增 `npm run curation:initial-analysis-queue`，输出 `docs/initial-analysis-queue.md` 和 `reports/initial-analysis-queue.json`。
+- `npm run corpus:refresh-love-top-1000` 已接入初次分析队列刷新。
+- 2026-07-03 本轮已同步 35 条既有复查文档状态，并完成 10 条新增 shader 初次分析：`4sKGWw`、`lt3cz7`、`lctGRB`、`XtGcDK`、`MstXWS`、`tl33Rn`、`MdB3Dw`、`wllczX`、`ssycDR`、`4ljXDy`。
 
 待做：
 
-- 在项目专用 Chrome 中完成 Shadertoy/Cloudflare 登录验证后，先执行 `npm run shadertoy:session-check`，通过后继续执行 `.\scripts\scrape-love-top-1000.ps1 -Target 1000 -DelayMs 5000`。
-- 新增 shader 后运行 `npm run corpus:refresh-love-top-1000`，完成整理、索引、相似关系、报告、校验和构建。
+- 按 `docs/initial-analysis-queue.md` 推进 P0/P1/P2，将剩余 292 条草稿逐批升级为 `reviewed_visual_and_code`、`reviewed_code_preview_limited`、`reviewed_visual_and_code_sound_limited` 等明确状态。
+- 每批完成后运行 `npm run knowledge:build`、`npm run curation:initial-analysis-queue`、`npm run corpus:refresh-love-top-1000`，确保前端、AI 检索和队列统计同步更新。
+- 初次分析队列清完前，`docs/review-queue.md` 的二次复查只处理阻塞运行时或资源能力判断的特殊问题。
 
 ### 2. 声音与媒体运行时
 
@@ -75,7 +66,7 @@
 
 ### 3. 中文深读质量抽检与二次深读
 
-当前 663 个 shader 已全部有 `curation/deep-generated/shaders/*.md` 文档，且 `structured_draft_from_generated_card` 已清零。后续重点从“补齐缺失文档”转为术语统一、复杂条目二次深读和本地预览异常排查。
+当前 1000 个 shader 都已有 `curation/deep-generated/shaders/*.md` 文档，但仍有 292 条是 `structured_draft_from_generated_card`。当前顺序应先清 `docs/initial-analysis-queue.md`，再回到 `docs/review-queue.md` 做术语统一、复杂条目二次深读和本地预览异常排查。
 
 已完成：
 
@@ -103,10 +94,13 @@
 - 刷新 `curation/deep-generated/README.md`，状态更新为 663 / 663。
 - 重新生成 AI 知识索引，`shader-index.json/jsonl` 已包含 663 条记录。
 - 增加 `npm run curation:review-queue`，按 Top 200、预览异常、path tracing/fluid/multi-pass/audio/volume 等复杂特征生成二次深读和排查队列。
+- 2026-07-03 同步 35 条已完成复查但仍标记为结构化草稿的状态，避免初次分析队列误收录。
+- 2026-07-03 完成新增段首批 10 条初次分析：Bloody、Polyhedral Gears、20240331_Brainfiller、Interactive Fluid Simulation、Raymarched reaction-diffusion、Overcast Cloud、Analytical Motionblur 3D、Phyllotaxes、Pseudo Realtime Path Tracing、Rain Screen。
 
 待做：
 
-- 按 `docs/review-queue.md` 的 P0/P1/P2 队列推进 Top 200 抽检、术语统一和复杂样本二次深读。
+- 先按 `docs/initial-analysis-queue.md` 的 P0/P1/P2 队列推进剩余 292 条初次分析。
+- 初次分析队列清完后，再按 `docs/review-queue.md` 推进 Top 200 抽检、术语统一和复杂样本二次深读。
 - 单独排查本地预览异常样本，优先看 `slSXRW`、`MsdGD2` 等 buffer/LUT/feedback 案例。
 
 ### 4. AI 调用入口

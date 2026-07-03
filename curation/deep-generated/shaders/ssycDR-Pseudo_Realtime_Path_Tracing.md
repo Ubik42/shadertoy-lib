@@ -8,23 +8,23 @@ source_url: https://www.shadertoy.com/view/ssycDR
 local_folder: assets/love-top-1000/000143-ssycDR-Pseudo_Realtime_Path_Tracing
 thumbnail: assets/love-top-1000/000143-ssycDR-Pseudo_Realtime_Path_Tracing/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_texture_input
 draft_source: curation/generated/shaders/ssycDR-Pseudo_Realtime_Path_Tracing.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Pseudo Realtime Path Tracing 主要归入 uncategorized: 未归类视觉效果。
+Pseudo Realtime Path Tracing 是一个彩色发光瓷砖房间里的伪实时路径追踪场景：中央黑色反射球、墙面/地面方块网格、随机发光色块和柔和多次反弹共同形成 demo scene 风格的全局照明。
 
 原始标签包括：global, illumination, tracing, realtime, path, quad, faux, emissive。
 
 原始描述线索：Using a pseudo path tracing technique to produce a simple realtime scene lit up with multiple emitters.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它应归类为 realtime path tracing / emissive tiled room，而不是未归类效果。外部纹理用于给发光格子取色和 bloom jitter，但几何主要由程序化球体、盒体相交和格子距离场生成。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
+代码结构是 path tracing accumulation buffer + presentation/bloom image，复杂度为 medium-high。
 
 主要技术归类为：sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
 
@@ -48,28 +48,40 @@ Pass 结构如下：
 | Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png<br>1:texture /media/a/cb49c003b454385aa9975733aff4571c62182ccdda480aaba9a8d250014f00ec.png | 0:4dfGRr |
 | Buffer A | buffer | `buffer_a.glsl` | 1:texture /media/a/92d7758c402f0927011ca8d0a7e40251439fba3a1dac26f5b8b62026323501aa.jpg<br>0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
 
+核心链路：
+
+- `Buffer A` 限制最大渲染高度为 540，再由 `Image` upsample，降低路径追踪成本。
+- 场景交点只有两类：`sphereIntersect` 命中中央球，`boxIntersect` 命中房间墙/地/顶；`intersect` 返回最近距离和对象 ID。
+- 球面和墙面都用方块 grid SDF 生成瓷砖边界，墙面通过 `distField` 做错行、随机 subdivision 和 rounded square。
+- 发光格子颜色来自 `iChannel1` 纹理采样；球面按经纬方格随机点亮，墙面按 cell ID 和高度筛选，形成多 emitter 照明。
+- 每像素每帧 `sampNum=16`，每样本最多 4 bounce。反弹方向不是完整半球随机，而是 `rd = normalize(ref + rrd*rough)`，即围绕理想反射方向的窄 cone，减少收敛噪声。
+- 结果与上一帧按 `blendNum=4` 混合，没有 reprojection，因此质量更平滑但会有 ghosting。`Image` pass 追加廉价硬件 bloom、`tanh` tone 和 gamma。
+
 ## 重写简介
 
-Pseudo Realtime Path Tracing 是一个以程序几何为核心的三维 shader。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、lighting / material shading、path tracing / ray tracing、temporal feedback / accumulation。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Pseudo Realtime Path Tracing 可作为“少样本伪路径追踪”的工程参考。它牺牲物理严谨性，用窄 cone 反射、低分辨率渲染、时间混合、随机发光 tile 和 bloom 换取实时可看的彩色 GI。
 
 ## 可复用技巧
 
 - 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 对 demo 级 GI，可以让反弹围绕镜面方向小范围随机，而不是全半球随机，以显著降低噪声。
+- 发光体不一定要真实灯具，tile pattern 的 emissive cell 可以制造丰富色彩反弹。
+- 低分辨率 path trace + presentation pass 上采样，是实时 shader 常见性能策略。
+- 时间混合能提升样本质量，但没有 reprojection 时要接受动态 ghosting。
+- 外部纹理可以作为颜色随机源，而不是最终贴图主体。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 作者明确称为 pseudo path tracing，结果不应当作物理正确参考。
+- 依赖两个本地纹理输入；素材缺失时发光格子的颜色和 bloom jitter 会变化。
+- 时间混合无 reprojection，摄像机或灯光快速变化会拖影。
 - thumbnail: assets/love-top-1000/000143-ssycDR-Pseudo_Realtime_Path_Tracing/thumbnail.jpg
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 前端源码入口应优先跳到 `buffer_a.glsl` 的 `intersect`、`distField` 和 bounce loop。
+- 可抽取“narrow-cone reflection path tracing”与“emissive tile room”两个技术点。
+- 本地预览需检查两个 texture 是否都已拉取并能被 renderer 采样。
 
 ## 结构化初稿来源
 

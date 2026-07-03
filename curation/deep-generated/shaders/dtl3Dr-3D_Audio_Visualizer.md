@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/dtl3Dr
 local_folder: assets/love-top-1000/000125-dtl3Dr-3D_Audio_Visualizer
 thumbnail: assets/love-top-1000/000125-dtl3Dr-3D_Audio_Visualizer/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/dtl3Dr-3D_Audio_Visualizer.md
 ```
 

@@ -8,23 +8,23 @@ source_url: https://www.shadertoy.com/view/MstXWS
 local_folder: assets/love-top-1000/000144-MstXWS-Raymarched_reaction-diffusion
 thumbnail: assets/love-top-1000/000144-MstXWS-Raymarched_reaction-diffusion/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/MstXWS-Raymarched_reaction-diffusion.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Raymarched reaction-diffusion 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例；abstract-pattern: 抽象图案 / 程序纹理；fluid-smoke-particles: 流体 / 烟雾 / 粒子；postprocess-image: 后处理 / 图像滤镜。
+Raymarched reaction-diffusion 是一个把 2D 反应扩散纹理包到 3D 球体上的 shader：球面被黄色、绿色、红色的细胞状斑块覆盖，表面有凹凸位移、软阴影和淡蓝天空背景。
 
 原始标签包括：procedural, raymarch。
 
 原始描述线索：Ray-marched sphere with reaction diffusion as displacement. Based on https://www.shadertoy.com/view/XsG3z1, original at https://www.shadertoy.com/view/4dcGW2 . Mouse to rotate ball.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它的亮点是“反馈纹理先长出图案，再作为 SDF 位移和材质色相使用”。因此知识库中应归为 reaction-diffusion feedback + raymarched displaced sphere，而不是单纯 raymarch 球或后处理滤镜。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
+代码结构是 self-feedback reaction-diffusion buffer + image raymarch，复杂度为 medium。
 
 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
 
@@ -48,29 +48,39 @@ Pass 结构如下：
 | Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
 | Buf A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
 
+核心链路：
+
+- `Buf A` 的 `x` 通道保存当前 reaction-diffusion 值，`y` 通道保存 `x` 的 3x3 加权 blur；前几帧用 `hash33` 噪声初始化。
+- 每帧先计算 `avgReactDiff = blur(uv)`，再从上一帧 `y` 通道取邻域差分近似 Laplacian / gradient，把 `uv` 沿梯度偏移一点。
+- `newReactDiff` 由上一帧 `x`、随机衰减项和 `dot(texture(...).xy, vec2(1,-1))*0.145` 更新，形成会持续长出斑纹的反馈纹理。
+- `Image` pass 把 sphere normal 转成经纬 UV，采样 `iChannel0.y` 作为 `y`，用 `0.4 + 0.1*y` 改变球半径，得到真正参与 raymarch 的凹凸位移。
+- `castRay` 最多 50 步，命中后用 `calcNormal`、`calcAO`、`softshadow` 和 hue mapping `hsv2rgb(vec3(iTime/10 + y, 1, 1))` 形成彩色凸起表面。
+
 ## 重写简介
 
-Raymarched reaction-diffusion 是一个流体、烟雾或粒子类动态效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Raymarched reaction-diffusion 可作为“2D 模拟纹理驱动 3D SDF”的清晰模板。复刻时可以先只做 buffer 的 `x/y` 两通道反馈，确认反应扩散图案能稳定演化，再把它映射到球、地形或角色表面做位移。
 
 ## 可复用技巧
 
 - 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 用一个 buffer 同时存“原始值”和“模糊值”，下一帧就能低成本取近似扩散项。
+- 反应扩散纹理不只可以做颜色，也可以作为 SDF 半径、法线或粗糙度的驱动源。
+- 球面 UV 映射让二维反馈纹理快速变成 3D 生物/行星表面，但要注意极点和接缝。
+- 固定相机加鼠标旋转模型，适合做材质实验的展示模式。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- Buffer 需要预热数帧，第一帧噪声状态不能代表最终图案。
+- 这里的 reaction-diffusion 是视觉化简公式，不是完整 Gray-Scott 参数系统；如果要教学严谨模型，需要另开条目。
+- 经纬 UV 会带来球体接缝和极点压缩，近距离镜头可能暴露纹理畸变。
 - thumbnail: assets/love-top-1000/000144-MstXWS-Raymarched_reaction-diffusion/thumbnail.jpg
 - no external media dependency detected
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 可抽一个“feedback texture -> SDF displacement”的示例页。
+- 本地预览时应等待 buffer 预热，再保存代表性截图。
+- 前端源码入口应同时展示 `buffer_a.glsl` 和 `image.glsl`，否则看不出 2D 纹理到 3D 球面的转换。
 
 ## 结构化初稿来源
 

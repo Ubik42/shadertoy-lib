@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/Ms3czX
 local_folder: assets/love-top-1000/000116-Ms3czX-galaxy_spirals_ellipmod_Perlin
 thumbnail: assets/love-top-1000/000116-Ms3czX-galaxy_spirals_ellipmod_Perlin/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/Ms3czX-galaxy_spirals_ellipmod_Perlin.md
 ```
 

@@ -8,23 +8,23 @@ source_url: https://www.shadertoy.com/view/4ljXDy
 local_folder: assets/love-top-1000/000144-4ljXDy-Rain_Screen
 thumbnail: assets/love-top-1000/000144-4ljXDy-Rain_Screen/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_texture_input
 draft_source: curation/generated/shaders/4ljXDy-Rain_Screen.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Rain Screen 主要归入 water-ocean: 水体 / 海面；abstract-pattern: 抽象图案 / 程序纹理；fluid-smoke-particles: 流体 / 烟雾 / 粒子。
+Rain Screen 是一个单 pass 雨窗折射效果：背景照片被密集水滴法线扰动，形成像隔着湿玻璃看城市/街景的碎裂折射；水滴沿竖直方向随时间缓慢滑动。
 
 原始标签包括：distortion, particles。
 
 原始描述线索：First try to let water-drops slide down the window.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它不是海面或流体模拟，而是 procedural droplet normal + background texture distortion。适合作为低成本“雨天玻璃 / wet screen / refraction filter”参考。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+代码结构是单 image pass 的程序化雨滴法线折射，复杂度为 low。
 
 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
 
@@ -47,26 +47,38 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | 0:texture /media/a/8de3a3924cb95bd0e95a443fff0326c869f9d4979cd1d5b6e94e2a01f5be53e9.jpg | 0:4dfGRr |
 
+核心链路：
+
+- `grid_noise` 把空间分格，遍历当前格和 8 个邻格，用 hash 生成每个格内随时间摆动的圆形 droplet center，再返回当前点到最近 droplet 的距离。
+- `blob_noise` 把距离转换成余弦凸起，`blob_noises` 叠加 3 个不同下落速度/尺度的 droplet layer。
+- `blob_noises_normal` 通过中心差分估计高度场法线，输出 `n.xy` 作为折射偏移。
+- `mainImage` 用 `25.0 * p * aspect` 控制雨滴密度，然后采样 `texture(iChannel0, p + 0.05 * n.xy)`，即背景图被雨滴法线扭曲。
+- 文件末尾保留了一个被注释掉的“10000 个粒子 droplet”慢版本，说明当前实现是用噪声场近似大量水滴，而不是逐滴模拟。
+
 ## 重写简介
 
-Rain Screen 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Rain Screen 可作为“背景纹理折射类雨窗”的最小实现。复刻时只需要一张背景图、droplet height function 和法线差分；无需 buffer、物理水流或真实粒子系统。
 
 ## 可复用技巧
 
 - 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 用邻格 hash 找最近水滴，比显式维护大量 droplet 粒子便宜很多。
+- 高度场中心差分得到法线，再偏移背景 UV，是雨窗折射最直接的做法。
+- 多层不同速度的 blob noise 能模拟大小水滴叠加和下滑感。
+- 单 pass 纹理折射适合做前端背景滤镜或 post effect 原型。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 依赖外部背景 texture；没有背景图时只剩折射采样逻辑，视觉信息会很弱。
+- 水滴没有真实合并、拖尾和表面张力，只是噪声高度场近似。
+- 只有折射，没有玻璃反射、焦散或景深；要做高级雨窗还需增加 streak、blur 和高光。
 - thumbnail: assets/love-top-1000/000144-4ljXDy-Rain_Screen/thumbnail.jpg
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 前端源码入口应标出 `grid_noise`、`blob_noises_normal`、最终 `texture(iChannel0, p + 0.05*n.xy)`。
+- 可作为“rainy glass filter”组件的简化参考。
+- 如果后续做本地实验，可替换 `iChannel0` 为任意网页/照片截图验证通用性。
 
 ## 结构化初稿来源
 

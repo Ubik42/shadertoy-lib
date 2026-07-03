@@ -220,6 +220,7 @@ try {
   }
 
   Invoke-Step "media gap report" @("npm", "run", "media:gaps")
+  Invoke-Step "initial analysis queue" @("npm", "run", "curation:initial-analysis-queue")
   Invoke-Step "review queue" @("npm", "run", "curation:review-queue")
 
   $FinalCounts = Get-CorpusCounts

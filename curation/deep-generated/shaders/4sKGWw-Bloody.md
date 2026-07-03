@@ -8,23 +8,23 @@ source_url: https://www.shadertoy.com/view/4sKGWw
 local_folder: assets/love-top-1000/000146-4sKGWw-Bloody
 thumbnail: assets/love-top-1000/000146-4sKGWw-Bloody/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/4sKGWw-Bloody.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Bloody 主要归入 water-ocean: 水体 / 海面；fluid-smoke-particles: 流体 / 烟雾 / 粒子。
+Bloody 是一个把视频扰动映射成红色液面高度场的流体效果：画面像一层厚重红色液体覆盖在摄像机画面上，人物或视频轮廓只以模糊的暗部形状浮现，右上角有非常尖锐的高光。
 
 原始标签包括：fluid, blood, waveequation, jeanclaudevandamme。
 
 原始描述线索：More of a remix of my last shader Msy3D1 than something new, but i thought the result came out pretty well and was worth sharing. Worth trying with a webcam too (change channel2, buf B).
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+视觉上最重要的不是“红色调色”，而是视频输入、鼠标扰动和波动方程共同制造的液面起伏。当前本地素材已包含 `webm` 视频，因此知识库里应归为“视频输入驱动的高度场流体 + 液面 raymarch”，而不是普通海面或静态血色滤镜。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 high。
+代码结构是双 buffer 波动模拟加最终高度场渲染，复杂度为 high。
 
 主要技术归类为：raymarching: raymarching / sphere tracing；height-field: height-field / terrain tracing；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
 
@@ -49,30 +49,40 @@ Pass 结构如下：
 | Buf A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png | 0:4dXGR8 |
 | Buf B | buffer | `buffer_b.glsl` | 2:video /media/a/35c87bcb8d7af24c54d41122dadb619dd920646a0bd0e477e7bdc6d12876df17.webm<br>1:buffer /media/previz/buffer00.png<br>0:buffer /media/previz/buffer01.png | 0:XsXGR8 |
 
+核心链路：
+
+- `Buf B` 采样视频 `iChannel2`，把亮度偏差写入 `d_vid`，并把这个值放到输出的 `y` 通道；它同时用上下左右四邻域和上一状态做 wave equation 更新。
+- `Buf A` 再走一遍近似相同的波动传播，但读取 `Buf B` 的 `y` 通道作为外部力，源码注释说明这是为了避开视频同步问题，也等于每帧做两次模拟步。
+- 鼠标输入会通过相机射线投到液面平面上，再向附近像素注入扰动，所以这个 shader 既能被视频驱动，也能交互搅动。
+- `Image` pass 把 `Buf A` 当作高度图，`h(p)` 从 `p.xz / HEIGHTMAPSCALE + 0.5` 采样高度，`DE(p)=p.y-h(p)` 形成高度场距离估计。
+- raymarch 只走 8 步，但遇到符号翻转会用 secant correction 修正表面交点；法线来自高度场有限差分，材质是红色 diffuse/subsurface 加非常高指数的 specular。
+
 ## 重写简介
 
-Bloody 是一个程序化水体或海面效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 raymarching / sphere tracing、height-field / terrain tracing、lighting / material shading、temporal feedback / accumulation。它还会采样 video 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Bloody 可以作为“外部媒体驱动的 2D 波动方程，再提升成 3D 液面”的案例。复刻时可以先做 `x=height, y=external force` 的反馈 buffer，再用固定相机 raymarch 高度图；如果不需要视频素材，可以把 `d_vid` 替换成程序噪声、鼠标笔刷或音频能量。
 
 ## 可复用技巧
 
 - 用距离场或 raymarching 把几何体直接写在片元着色器里。
 - 用高度场求交和法线估计构造地形、水面或海面。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 双 buffer 交替推进波动方程，能在 Shadertoy 这种 pass 模型里做更快的液面振荡。
+- 把视频亮度转换成力场，而不是直接贴到画面上，可以得到“素材影响动态、动态再决定视觉”的效果。
+- 高度场 raymarch 中检测 surface crossing 后用 secant 法修正，能在少量步数下维持交点稳定。
+- 固定相机、有限差分法线、强高光和暗角组合起来，可以把二维模拟包装成厚重的液体镜头。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 视觉效果依赖视频输入；没有 `channel2` 的情况下仍能跑波动方程，但“人物轮廓浸在红色液体里”的核心观感会丢失。
+- 这是高度场液面，不是完整 3D 体积血液；遮挡、翻卷、飞溅等三维流体现象都不在模型内。
+- raymarch 步数很少，靠 secant 修正和固定镜头维持效果，迁移到大范围自由镜头时需要提高步数或改成解析高度场求交。
 - thumbnail: assets/love-top-1000/000146-4sKGWw-Bloody/thumbnail.jpg
 - preview support limited by video input
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 用本地 viewer 验证视频输入路径和 `webm` 解码是否稳定。
+- 如果要给 AI 生成任务复用，优先抽取 `Buf A/B` 的 wave equation 与 `Image` 的 heightfield raymarch，而不是直接学习红色调色。
+- 可以做一个无视频版本，把 `d_vid` 改成噪声或音频能量，便于工程内无素材演示。
 
 ## 结构化初稿来源
 

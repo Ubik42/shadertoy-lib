@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/lsyXDK
 local_folder: assets/love-top-1000/000143-lsyXDK-Type_2_Supernova
 thumbnail: assets/love-top-1000/000143-lsyXDK-Type_2_Supernova/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/lsyXDK-Type_2_Supernova.md
 ```
 

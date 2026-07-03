@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/XttcWn
 local_folder: assets/love-top-1000/000120-XttcWn-_SH18_Humanity
 thumbnail: assets/love-top-1000/000120-XttcWn-_SH18_Humanity/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/XttcWn-_SH18_Humanity.md
 ```
 

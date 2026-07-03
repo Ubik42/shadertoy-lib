@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/4lVGRy
 local_folder: assets/love-top-1000/000130-4lVGRy-Orbital_Flights
 thumbnail: assets/love-top-1000/000130-4lVGRy-Orbital_Flights/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/4lVGRy-Orbital_Flights.md
 ```
 

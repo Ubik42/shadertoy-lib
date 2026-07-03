@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/XdG3zd
 local_folder: assets/love-top-1000/000121-XdG3zd-Where_the_River_Goes_PostFX_
 thumbnail: assets/love-top-1000/000121-XdG3zd-Where_the_River_Goes_PostFX_/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md
 ```
 

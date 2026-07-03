@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/XXscRs
 local_folder: assets/love-top-1000/000116-XXscRs-Polar_Grid_Raymarch_Traversal
 thumbnail: assets/love-top-1000/000116-XXscRs-Polar_Grid_Raymarch_Traversal/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md
 ```
 

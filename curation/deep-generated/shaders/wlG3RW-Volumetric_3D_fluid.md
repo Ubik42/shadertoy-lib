@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/wlG3RW
 local_folder: assets/love-top-1000/000141-wlG3RW-Volumetric_3D_fluid
 thumbnail: assets/love-top-1000/000141-wlG3RW-Volumetric_3D_fluid/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/wlG3RW-Volumetric_3D_fluid.md
 ```
 

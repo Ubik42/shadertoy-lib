@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/4dtSzX
 local_folder: assets/love-top-1000/000119-4dtSzX-Aurora_Explorer_re_
 thumbnail: assets/love-top-1000/000119-4dtSzX-Aurora_Explorer_re_/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/4dtSzX-Aurora_Explorer_re_.md
 ```
 

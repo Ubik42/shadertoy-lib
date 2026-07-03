@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/wldcW2
 local_folder: assets/love-top-1000/000115-wldcW2-anime_water_splash_FX
 thumbnail: assets/love-top-1000/000115-wldcW2-anime_water_splash_FX/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/wldcW2-anime_water_splash_FX.md
 ```
 

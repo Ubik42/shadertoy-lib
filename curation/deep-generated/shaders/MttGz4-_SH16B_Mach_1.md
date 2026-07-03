@@ -8,7 +8,7 @@ source_url: https://www.shadertoy.com/view/MttGz4
 local_folder: assets/love-top-1000/000114-MttGz4-_SH16B_Mach_1
 thumbnail: assets/love-top-1000/000114-MttGz4-_SH16B_Mach_1/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/MttGz4-_SH16B_Mach_1.md
 ```
 
