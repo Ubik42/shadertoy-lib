@@ -104,7 +104,7 @@ npm run ingest:scrape-love-top-1000
 npm run corpus:refresh-love-top-1000
 ```
 
-这个入口会先重建 `assets/love-top-1000` 的 catalog，再按数量差异决定是否刷新批量整理卡、中文深读草稿、知识索引、相似索引、语料报告、媒体缺口报告和二次复查队列，最后执行知识库校验、检索回归、服务 smoke test 和 TypeScript 构建。
+这个入口会先重建 `assets/love-top-1000` 的 catalog，再按数量差异决定是否刷新批量整理卡、中文深读草稿、知识索引、相似索引、中文树形分类、语料报告、媒体缺口报告和二次复查队列，最后执行知识库校验、检索回归、服务 smoke test 和 TypeScript 构建。
 
 查看媒体资源缺口：
 
@@ -161,6 +161,7 @@ npm run curation:prepare
 npm run curation:batch
 npm run knowledge:build
 npm run knowledge:related-build
+npm run taxonomy:build
 npm run knowledge:query -- --q="liquid glass refraction" --limit=8
 npm run knowledge:serve
 ```
@@ -175,6 +176,14 @@ npm run knowledge:serve
 - `curation/knowledge/generated/topics.json`
 - `curation/knowledge/learning-map.md`
 - `curation/knowledge/topics/*.md`
+
+`npm run taxonomy:build` 会从知识库索引生成中文树形分类：
+
+- `curation/knowledge/generated/shader-taxonomy.json`
+- `curation/knowledge/generated/taxonomy-tree.json`
+- `curation/knowledge/taxonomy-map.md`
+
+分类主轴是“视觉主体”，辅助路径覆盖“技术实现 / 运行能力 / 学习用途”，用于前端树形浏览和 AI 检索过滤。
 
 常用检索方式：
 
@@ -210,7 +219,7 @@ npm run knowledge:regression
 npm run knowledge:smoke
 ```
 
-`knowledge:validate` 检查索引 schema、路径、倒排索引、topic、preview capability 和 manifest 一致性；`knowledge:regression` 检查中文查询扩展、topic/filter、相似参考、Shadertoy URL、context pack 和副标题索引；`knowledge:smoke` 会启动随机端口服务并测试 `/health`、`/search`、`/shader`、`/topics`、GET/POST `/context`。
+`knowledge:validate` 检查索引 schema、路径、倒排索引、topic、preview capability、taxonomy 和 manifest 一致性；`knowledge:regression` 检查中文查询扩展、topic/filter、相似参考、Shadertoy URL、context pack 和副标题索引；`knowledge:smoke` 会启动随机端口服务并测试 `/health`、`/search`、`/shader`、`/topics`、GET/POST `/context`。
 
 ## Web 查看器
 

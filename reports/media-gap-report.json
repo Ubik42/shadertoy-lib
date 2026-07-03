@@ -839,7 +839,7 @@
     {
       "id": "ldGcDh",
       "name": "Favela",
-      "zh_subtitle": "Favela 相关的程序视觉效果",
+      "zh_subtitle": "“六边形网格里的等距城市生成器”",
       "source_url": "https://www.shadertoy.com/view/ldGcDh",
       "document_path": "curation/deep-generated/shaders/ldGcDh-Favela.md",
       "local_folder": "assets/love-top-1000/000143-ldGcDh-Favela",
@@ -848,6 +848,7 @@
         "musicstream": 1
       },
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
@@ -1343,7 +1344,7 @@
     {
       "id": "md2GDD",
       "name": "Inercia Royaliptic",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "依赖外部 musicstream 的抽象音频反应 raymarch",
       "source_url": "https://www.shadertoy.com/view/md2GDD",
       "document_path": "curation/deep-generated/shaders/md2GDD-Inercia_Royaliptic.md",
       "local_folder": "assets/love-top-1000/000114-md2GDD-Inercia_Royaliptic",
@@ -1352,11 +1353,14 @@
         "musicstream": 1
       },
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
+        "fractal-folding",
         "lighting-materials",
         "postprocessing",
         "patterns-geometry",
+        "space-energy",
         "audio-sound",
         "texture-media",
         "visual-composition"

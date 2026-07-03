@@ -10,8 +10,10 @@
 - 已生成 1000 条中文副标题：`curation/knowledge/generated/shader-subtitles.json`。
 - 已生成 1000 条本地预览能力矩阵：`curation/knowledge/generated/preview-capabilities.json`。
 - 已生成 1000 条静态相似关系索引：`curation/knowledge/generated/related-index.json`。
+- 已生成 1000 条中文树形分类：`curation/knowledge/generated/shader-taxonomy.json`、`curation/knowledge/generated/taxonomy-tree.json` 和 `curation/knowledge/taxonomy-map.md`。分类主轴是视觉主体，辅助路径覆盖技术实现、运行能力和学习用途。
 - 已生成初次分析队列：131 条进入队列，其中 P0 0、P1 0、P2 131。主入口为 `docs/initial-analysis-queue.md` 和 `reports/initial-analysis-queue.json`。
 - 已生成二次深读/排查队列：425 条进入队列，其中 P0 2、P1 137、P2 286。初次分析队列清完前，二次复查降为次要任务。
+- 当前 1000 个 shader 都已有知识库记录、中文副标题、来源 URL、深读文档入口和树形分类；剩余未完成项不是“缺失分析入口”，而是 131 条 P2 初次深读增强和 425 条复查/运行时抽检。
 - Web 查看器已支持本地渲染、中文分析、GLSL 源码、深读原文和原始信息查看。
 - Web 查看器已接入静态相似关系索引，详情页可查看同类 shader、匹配依据、Shadertoy URL 和深读跳转。
 - Web 查看器已支持预览能力 badge、能力筛选和详情说明。
@@ -164,7 +166,8 @@
 - POST `/context` 支持传入 `q`、`topic`、`ids`、`filters`、`task` 和 `max_chars`，返回结构化结果和 AI 上下文包。
 - 支持 `topic`、`has_render`、`has_source`、`audio`、`preview`、`rights` 等过滤条件。
 - `knowledge:query` 增加 `--context`、`--has-source`、`--has-render`、`--audio`、`--preview` 和 `--rights`。
-- 增加 `npm run knowledge:validate`，检查索引 schema、路径、倒排索引、topic、preview capability 和 manifest 一致性。
+- 增加 `npm run taxonomy:build`，输出每个 shader 的中文树形分类、带计数的分类树和人类可读分类地图。
+- 增加 `npm run knowledge:validate`，检查索引 schema、路径、倒排索引、topic、preview capability、taxonomy 和 manifest 一致性。
 - 增加 `npm run knowledge:smoke`，随机端口启动服务并测试 `/health`、`/search`、`/shader`、`/topics`、GET/POST `/context`。
 
 待做：
@@ -217,6 +220,7 @@
 
 - 增加 `npm run knowledge:regression`，覆盖中文查询扩展、topic/filter、相似参考、Shadertoy URL、context pack 和副标题索引一致性。
 - 将 `knowledge:regression` 接入 `npm run corpus:refresh-love-top-1000`，作为新增 shader 后的固定质量门禁。
+- 将 `taxonomy:build` 接入 `npm run corpus:refresh-love-top-1000`，总刷新会检查 catalog、knowledge、related 和 taxonomy 数量一致。
 
 待做：
 
@@ -281,7 +285,7 @@ RenderDoc 源码已拉取到 `D:\_reference\github\baldurk\renderdoc`，适合�
 ## 建议执行顺序
 
 1. 先按 `docs/initial-analysis-queue.md` 清理新增 shader 初次分析队列，当前 P0/P1 已清零，剩余 P2 131。
-2. 每批完成初次分析后跑 `knowledge:build`、`curation:initial-analysis-queue`、`knowledge:validate`，需要全量同步时跑 `corpus:refresh-love-top-1000`。
+2. 每批完成初次分析后跑 `knowledge:build`、`taxonomy:build`、`curation:initial-analysis-queue`、`knowledge:validate`，需要全量同步时跑 `corpus:refresh-love-top-1000`。
 3. 初次分析队列清完后，再按 `docs/review-queue.md` 对 Top 200 和复杂/异常样本做分批人工抽检，统一术语、分类和可复用技巧写法。
 4. 拆分 `build-knowledge-index.ts`，避免知识库逻辑继续膨胀。
 5. 继续拆分 `preview/main.ts`，把 data loading、search/filter、renderer lifecycle、source/markdown/related panels 拆成模块。
