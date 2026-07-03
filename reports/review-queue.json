@@ -5,27 +5,27 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 422,
-    "p0": 1,
+    "queued_count": 425,
+    "p0": 2,
     "p1": 137,
-    "p2": 284
+    "p2": 286
   },
   "counts_by_category": {
-    "complex-technique": 307,
-    "multi-pass-feedback": 236,
+    "complex-technique": 310,
+    "multi-pass-feedback": 237,
     "top-200-audit": 200,
     "second-pass-reviewed": 162,
     "preview-capability-gap": 137,
-    "media-runtime-audit": 122,
+    "media-runtime-audit": 125,
     "interaction-audit": 75,
     "missing-media": 73,
-    "preview-or-render-issue": 52,
-    "rights-risk-review": 31
+    "preview-or-render-issue": 53,
+    "rights-risk-review": 34
   },
   "counts_by_priority": {
-    "P0": 1,
+    "P0": 2,
     "P1": 137,
-    "P2": 284
+    "P2": 286
   },
   "queue": [
     {
@@ -74,6 +74,63 @@
       },
       "input_types": {
         "buffer": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "lsVSRt",
+      "name": "80's raymarching",
+      "zh_subtitle": "synthwave 网格地面和粉色落日的 raymarch 场景",
+      "author": "villedieumorgan",
+      "likes": 116,
+      "sequence": 957,
+      "priority": "P0",
+      "score": 77,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "multi-pass-feedback",
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_visual_and_code_80s_raymarch_music_limited.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lsVSRt",
+      "document_path": "curation/deep-generated/shaders/lsVSRt-80_s_raymarching.md",
+      "local_folder": "assets/love-top-1000/000116-lsVSRt-80_s_raymarching",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_80s_raymarch_music_limited",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 1,
+        "music": 1,
+        "texture": 2
       },
       "missing_media_inputs": [],
       "rights_flags": [
@@ -6700,7 +6757,7 @@
     {
       "id": "md2GDD",
       "name": "Inercia Royaliptic",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "依赖外部 musicstream 的抽象音频反应 raymarch",
       "author": "leon",
       "likes": 114,
       "sequence": 996,
@@ -6720,14 +6777,17 @@
       "document_path": "curation/deep-generated/shaders/md2GDD-Inercia_Royaliptic.md",
       "local_folder": "assets/love-top-1000/000114-md2GDD-Inercia_Royaliptic",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_code_musicstream_missing_media",
       "preview_capability": "missing-media",
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
+        "fractal-folding",
         "lighting-materials",
         "postprocessing",
         "patterns-geometry",
+        "space-energy",
         "audio-sound",
         "texture-media",
         "visual-composition"
@@ -8074,6 +8134,56 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
+    },
+    {
+      "id": "lslXRj",
+      "name": "Wax (fake subsurface)",
+      "zh_subtitle": "SDF 蜡质材质演示",
+      "author": "TekF",
+      "likes": 123,
+      "sequence": 877,
+      "priority": "P2",
+      "score": 36,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "preview-capability-gap",
+        "rights-risk-review"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Rights/status flags require reuse caution."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lslXRj",
+      "document_path": "curation/deep-generated/shaders/lslXRj-Wax_fake_subsurface_.md",
+      "local_folder": "assets/love-top-1000/000123-lslXRj-Wax_fake_subsurface_",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "keyboard": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "cc_by_nc_sa",
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "dlSGWD",
@@ -12805,54 +12915,6 @@
       "second_pass_reviewed": false
     },
     {
-      "id": "lslXRj",
-      "name": "Wax (fake subsurface)",
-      "zh_subtitle": "程序化水体或海面效果",
-      "author": "TekF",
-      "likes": 123,
-      "sequence": 877,
-      "priority": "P2",
-      "score": 30,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lslXRj",
-      "document_path": "curation/deep-generated/shaders/lslXRj-Wax_fake_subsurface_.md",
-      "local_folder": "assets/love-top-1000/000123-lslXRj-Wax_fake_subsurface_",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "4ldGRf",
       "name": "Volumetric cloud",
       "zh_subtitle": "球形包围体内的体积云 raymarch shader",
@@ -16799,6 +16861,53 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "ltyGRV",
+      "name": "watercolor",
+      "zh_subtitle": "视频水彩风格化 shader",
+      "author": "flockaroo",
+      "likes": 131,
+      "sequence": 800,
+      "priority": "P2",
+      "score": 26,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "rights-risk-review"
+      ],
+      "reasons": [
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Uses video input.",
+        "Rights/status flags require reuse caution."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ltyGRV",
+      "document_path": "curation/deep-generated/shaders/ltyGRV-watercolor.md",
+      "local_folder": "assets/love-top-1000/000131-ltyGRV-watercolor",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_watercolor_video_cc_by_nc_sa",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "water-terrain-nature",
+        "postprocessing",
+        "simulation-fluid",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 2,
+        "video": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "cc_by_nc_sa",
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
       "id": "4dGyRh",
       "name": "Re-entry",
       "zh_subtitle": "单 pass 的重返大气体积火球",
@@ -18758,6 +18867,54 @@
         "image": 1
       },
       "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "Xdl3R4",
+      "name": "Cell",
+      "zh_subtitle": "受音乐频段驱动的有机细胞管线 shader",
+      "author": "iq",
+      "likes": 119,
+      "sequence": 928,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "rights-risk-review"
+      ],
+      "reasons": [
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Rights/status flags require reuse caution."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Xdl3R4",
+      "document_path": "curation/deep-generated/shaders/Xdl3R4-Cell.md",
+      "local_folder": "assets/love-top-1000/000119-Xdl3R4-Cell",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_cell_restricted_music",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "cubemap": 1,
+        "music": 1,
+        "texture": 2
+      },
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"

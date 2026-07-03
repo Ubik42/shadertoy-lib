@@ -1,7 +1,7 @@
 # Volumetric / Clouds / Atmosphere
 
 - Topic ID: `volumetric-clouds`
-- Indexed shaders: 379
+- Indexed shaders: 380
 - Query: `npm run knowledge:query -- --topic=volumetric-clouds --limit=12`
 
 ## Learning Use

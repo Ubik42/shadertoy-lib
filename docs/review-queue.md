@@ -5,39 +5,40 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Queued records: 422
-- P0: 1
+- Queued records: 425
+- P0: 2
 - P1: 137
-- P2: 284
+- P2: 286
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
-| P0 | 1 |
+| P0 | 2 |
 | P1 | 137 |
-| P2 | 284 |
+| P2 | 286 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| complex-technique | 307 |
-| multi-pass-feedback | 236 |
+| complex-technique | 310 |
+| multi-pass-feedback | 237 |
 | top-200-audit | 200 |
 | second-pass-reviewed | 162 |
 | preview-capability-gap | 137 |
-| media-runtime-audit | 122 |
+| media-runtime-audit | 125 |
 | interaction-audit | 75 |
 | missing-media | 73 |
-| preview-or-render-issue | 52 |
-| rights-risk-review | 31 |
+| preview-or-render-issue | 53 |
+| rights-risk-review | 34 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Categories | Reasons |
 |---|---:|---|---|---|---|
 | P0 | 77 | [20240331_Brainfiller<br>20240331_Brainfiller 更适合归档为“程序化...](../curation/deep-generated/shaders/lctGRB-20240331_Brainfiller.md) | lctGRB | complex-technique, media-runtime-audit, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_visual_and_code_sound_limited.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
+| P0 | 77 | [80's raymarching<br>synthwave 网格地面和粉色落日的 raymarch 场景](../curation/deep-generated/shaders/lsVSRt-80_s_raymarching.md) | lsVSRt | complex-technique, media-runtime-audit, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_visual_and_code_80s_raymarch_music_limited.<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 107 | [Then and Before - PC4k by Altair<br>PC 4k intro 式的程序化废墟城市 shader](../curation/deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md) | 3ddGzn | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 184).<br>Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is missing-media. |
 | P1 | 101 | [Tree in the wind<br>全程序的风中树场景](../curation/deep-generated/shaders/tdjyzz-Tree_in_the_wind.md) | tdjyzz | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 101).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Preview capability is missing-media. |
 | P1 | 99 | [Candy Crush<br>把完整消除游戏塞进 Shadertoy 多 pass 的例子](../curation/deep-generated/shaders/XdtSDH-Candy_Crush.md) | XdtSDH | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Preview capability is missing-media.<br>1 missing media input(s). |
@@ -116,6 +117,5 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 42 | [Lover 2<br>多 buffer 的生成式一笔画曲线 shader](../curation/deep-generated/shaders/ssjyWc-Lover_2.md) | ssjyWc | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 54).<br>Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation. |
 | P1 | 42 | [Planet Shadertoy<br>程序化行星飞行 demo](../curation/deep-generated/shaders/4tjGRh-Planet_Shadertoy.md) | 4tjGRh | complex-technique, media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 63).<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Contains sound pass; needs audio render/listening sample. |
 | P1 | 42 | [molten bismuth<br>自反馈的金属流体表面 shader](../curation/deep-generated/shaders/WdVXWy-molten_bismuth.md) | WdVXWy | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 67).<br>Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation. |
-| P1 | 42 | [Xyptonjtroz<br>外星尘雾地表场景](../curation/deep-generated/shaders/4ts3z2-Xyptonjtroz.md) | 4ts3z2 | complex-technique, media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 74).<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Contains sound pass; needs audio render/listening sample. |
-| ... | ... | ... | ... | ... | 342 more in JSON report |
+| ... | ... | ... | ... | ... | 345 more in JSON report |
 

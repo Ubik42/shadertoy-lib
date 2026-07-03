@@ -8,66 +8,55 @@ source_url: https://www.shadertoy.com/view/XdfGDH
 local_folder: assets/love-top-1000/000141-XdfGDH-Gaussian_Blur
 thumbnail: assets/love-top-1000/000141-XdfGDH-Gaussian_Blur/thumbnail.png
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_video_gaussian_blur
 draft_source: curation/generated/shaders/XdfGDH-Gaussian_Blur.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Gaussian Blur 主要归入 postprocess-image: 后处理 / 图像滤镜。
+这是一个非常直接的视频 Gaussian blur 教学 shader。缩略图当前帧几乎是黑场，视觉信息有限；从源码看，它的交互意图是用 `iMouse.x` 做左右分屏，鼠标左侧显示原视频，右侧显示模糊结果。它适合作为“视频输入 + 单 pass 卷积滤波”的最小样本，而不是复杂画面参考。
 
-原始标签包括：gaussianblur。
+原始描述写明“Could be faster with two passes”，这正是本条的学习重点：代码为了清楚，在单个 pass 里做了 11x11 二维采样；工程上更常见的优化是拆成横向、纵向两个 separable pass。
 
-原始描述线索：Could be faster with two passes
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签：gaussianblur。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+代码只有 Image pass，输入是一个本地已镜像的 `.ogv` 视频。`normpdf(x, sigma)` 计算一维高斯权重，`mainImage()` 中设置 `mSize=11`、`kSize=5`、`sigma=7.0`，先生成对称一维 kernel，再对 kernel 求归一化系数 `Z`。
 
-主要技术归类为：lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+真正模糊时，它用两层循环遍历 `[-5,5]` 的邻域，用 `kernel[kSize+j] * kernel[kSize+i]` 作为二维权重采样 `iChannel0`。最后除以 `Z*Z` 得到归一化颜色。因为 kernel 是一维乘积，数学上可分离；这里一次性做 121 次 texture sample，写法清楚但性能不优。
 
-- GLSL 行数：55
-- GLSL 字节数：1175
-- 主要函数名：`mainImage`, `normpdf`
+鼠标逻辑很简单：`fragCoord.x < iMouse.x` 时直接输出原视频，否则输出模糊结果。默认没有鼠标时可能全屏显示模糊区域，因此缩略图如果刚好取到暗帧，会显得像黑屏。
 
-- bufferReads: 0
-- textureSamples: 2
-- loops: 4
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
-
-Pass 结构如下：
+Pass 结构：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-|  | image | `image.glsl` | 0:video /media/a/c3a071ecf273428bc72fc72b2dd972671de8da420a2d4f917b75d20e1c24b34c.ogv | - |
+| Image | image | `image.glsl` | 0: video `c3a0...34c.ogv` | - |
 
 ## 重写简介
 
-Gaussian Blur 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、postprocess / screen filter、texture / media sampling。它还会采样 video 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Gaussian Blur 是一个单 pass 视频高斯模糊示例。它对视频输入构建 11 点一维高斯核，再用二维嵌套循环做 121 次采样，并用鼠标横坐标分屏对比原图和模糊结果。适合作为“视频纹理输入”“屏幕空间卷积”“可分离模糊优化”的入门样本。
 
 ## 可复用技巧
 
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 用 `normpdf()` 生成对称 kernel，比手写权重更容易调 sigma。
+- 用 `iMouse.x` 做处理前后分屏，适合滤镜教学和调参。
+- 单 pass 二维卷积便于理解，但应在性能版本里拆成横向/纵向两 pass。
+- 对视频输入做滤镜时，先确认 sampler 的 `vflip`、`wrap` 和 frame timing。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000141-XdfGDH-Gaussian_Blur/thumbnail.png
-- preview support limited by video input
+- 当前实现每像素 121 次采样，实时性能不如 separable blur。
+- 没有边缘保护、深度保护或亮度阈值，因此只是普通图像模糊，不是 bloom。
+- 缩略图黑场来自视频帧和交互状态，不能代表算法本身坏掉。
+- Image pass 在 metadata 里没有显式 output id，但 Shadertoy 运行时仍是最终画面。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 可作为模糊滤镜教学样本，不需要二次深读。
+- 如果后续开发 preview 滤镜对照功能，可用它验证 `video` 纹理采样和鼠标分屏。
+- 优化版本建议单独生成 two-pass Gaussian blur 条目，和此条对照。
 
 ## 结构化初稿来源
 

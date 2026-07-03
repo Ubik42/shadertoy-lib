@@ -8,67 +8,55 @@ source_url: https://www.shadertoy.com/view/ldjGzV
 local_folder: assets/love-top-1000/000129-ldjGzV-VCR_distortion
 thumbnail: assets/love-top-1000/000129-ldjGzV-VCR_distortion/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_vcr_video_cc_by_nc_sa_4
 draft_source: curation/generated/shaders/ldjGzV-VCR_distortion.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：VCR distortion 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+这是一个 VHS/VCR 磁带劣化风格的视频后处理。缩略图是灰黑色视频画面，带明显噪声、横向扫描线、画面弯曲、拖影和暗角，像老录像带暂停或信号不稳时的残影。它适合做“复古监控”“损坏录像”“CRT/VHS 氛围”的基础滤镜。
 
-原始标签包括：video, crt, scanline, vhs, vcr。
+源码标注 CC BY-NC-SA 4.0。输入包括原视频和噪声纹理，所有失真都在 Image pass 内完成，没有反馈 buffer。
 
-原始描述线索：An attempt at making vcr style tape degradation.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签：video, crt, scanline, vhs, vcr。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+`noise(p)` 从噪声纹理 `iChannel1` 采样，并用 `iTime` 滚动坐标制造时变雪花。`onOff()` 用多个正弦组合生成间歇开关，驱动偶发的水平漂移和垂直跳帧。`ramp()` 与 `stripes()` 生成横向亮条，用来模拟磁带噪声带。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+`getVideo(uv)` 是核心失真函数。它先构造随时间移动的 window，让某些 y 区域产生更强的 x 偏移；再用 `vShift` 对 y 坐标做周期跳动，模拟磁带垂直同步不稳。`screenDistort()` 则对 uv 做桶形/屏幕曲率变形，让画面更像老显示器。
 
-- GLSL 行数：68
-- GLSL 字节数：1715
-- 主要函数名：`getVideo`, `mainImage`, `noise`, `onOff`, `ramp`, `screenDistort`, `stripes`
+主函数按顺序执行屏幕曲率、视频采样、条纹叠加、噪声叠加、暗角和扫描线调制。扫描线来自 `(12.+mod(uv.y*30.+iTime,1.))/13.`，是很便宜的行亮度变化。
 
-- bufferReads: 0
-- textureSamples: 2
-- loops: 0
-- noiseMentions: 3
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
-
-Pass 结构如下：
+Pass 结构：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 1:texture /media/a/0c7bf5fe9462d5bffbd11126e82908e39be3ce56220d900f633d58fb432e56f5.png<br>0:video /media/a/3405e48f74815c7baa49133bdc835142948381fbe003ad2f12f5087715731153.ogv | 0:4dfGRr |
+| Image | image | `image.glsl` | 1: texture `0c7b...6f5.png`<br>0: video `3405...153.ogv` | 0: `4dfGRr` |
 
 ## 重写简介
 
-VCR distortion 是一个VCR distortion 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、postprocess / screen filter、texture / media sampling。它还会采样 texture、video 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+VCR distortion 是一个单 pass 老录像带劣化滤镜。它对视频 uv 做屏幕曲率、水平漂移、垂直跳帧、横向噪声条、雪花噪声、暗角和扫描线调制。适合作为“VHS/CRT 风格化”“视频故障”“复古监控画面”的实现参考。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 用低频时间 window 控制局部水平偏移，可以模拟磁带拉扯。
+- 垂直坐标取 `mod()` 后整体跳动，能快速做 VCR 同步丢失感。
+- 噪声条、雪花和扫描线分开叠加，调参时更直观。
+- 桶形 uv 变形加暗角，是复古屏幕滤镜的基础组合。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000129-ldjGzV-VCR_distortion/thumbnail.jpg
-- preview support limited by video input
+- 复用受 CC BY-NC-SA 4.0 约束。
+- 这是单帧后处理，不包含真实磁带拖尾的时间反馈。
+- 风格强依赖输入视频亮度；过暗或过亮素材需要重新调噪声和暗角。
+- 没有色散/RGB 分离，若要更像 VHS 可另加 chroma shift。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 可作为 video runtime 的稳定样本，验证视频帧更新、噪声纹理和屏幕空间滤镜。
+- 二次深读优先拆 `getVideo()` 的 window/shift 逻辑。
+- 适合和 GM Shaders CRT、80's raymarching 的 old screen pass 对照。
 
 ## 结构化初稿来源
 

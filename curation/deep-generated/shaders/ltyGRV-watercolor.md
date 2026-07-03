@@ -8,66 +8,55 @@ source_url: https://www.shadertoy.com/view/ltyGRV
 local_folder: assets/love-top-1000/000131-ltyGRV-watercolor
 thumbnail: assets/love-top-1000/000131-ltyGRV-watercolor/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_watercolor_video_cc_by_nc_sa
 draft_source: curation/generated/shaders/ltyGRV-watercolor.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：watercolor 主要归入 water-ocean: 水体 / 海面；abstract-pattern: 抽象图案 / 程序纹理。
+这是一个把视频人物处理成水彩纸面效果的后处理 shader。缩略图里人物轮廓被柔化，边缘有水墨晕开和铅笔般的灰色轮廓，背景带纸张颗粒和偏暖白底。它不是简单的 blur 或 posterize，而是在梯度方向上分别处理轮廓和颜色扩散，模拟水彩颜料沿纸面扩散、边缘被吸收的感觉。
 
-原始标签包括：effect, watercolor。
+适合归入“视频风格化”“水彩滤镜”“梯度导向采样”“纸张纹理合成”。源码标注 CC BY-NC-SA 3.0，复用时需要保留许可约束。
 
-原始描述线索：watercolor effect. basic principle: blurring strokes perpendicular to gradient, colors parallel.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签：effect, watercolor。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+Image pass 输入三类资源：`iChannel0` 是视频，`iChannel1` 是随机/噪声纹理，`iChannel2` 是纸张或底纹纹理。`getCol()` 和 `getCol2()` 会对视频做绿幕式颜色替换：一个把绿色区域推向灰色，一个推向亮白，用于轮廓和 wash 的不同阶段。
 
-主要技术归类为：lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+`getGrad()`/`getGrad2()` 用中心差分估算局部亮度梯度。主循环 `SampNum=24` 分两组位置推进：`pos`/`pos2` 沿梯度法线方向移动，生成边缘轮廓；`pos3`/`pos4` 沿梯度方向和反方向加噪声漂移，生成颜色 wash。注释里明确了原则：轮廓笔触垂直于梯度，颜色扩散平行于梯度。
 
-- GLSL 行数：142
-- GLSL 字节数：3916
-- 主要函数名：`getBWDist`, `getCol`, `getCol2`, `getGrad`, `getGrad2`, `getRand`, `getVal`, `htPattern`, `mainImage`
+最后，代码把轮廓层 `col` 和颜色层 `col2` 相乘，再乘纸张色 `vec3(.93,.93,.85)`、混合纸纹理，并加随机颗粒和 vignette。整体是“边缘抽取 + 方向性采样 + 纸纹合成”的完整风格化 pipeline。
 
-- bufferReads: 0
-- textureSamples: 4
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 3
-
-Pass 结构如下：
+Pass 结构：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 2:texture /media/a/95b90082f799f48677b4f206d856ad572f1d178c676269eac6347631d4447258.jpg<br>1:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png<br>0:video /media/a/35c87bcb8d7af24c54d41122dadb619dd920646a0bd0e477e7bdc6d12876df17.webm | 0:4dfGRr |
+| Image | image | `image.glsl` | 2: texture `95b9...258.jpg`<br>1: texture `f735...cfb.png`<br>0: video `35c8...f17.webm` | 0: `4dfGRr` |
 
 ## 重写简介
 
-watercolor 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、postprocess / screen filter、texture / media sampling。它还会采样 texture、video 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+watercolor 是一个视频水彩风格化 shader。它先从视频估算亮度梯度，再让轮廓采样沿梯度法线扩散、颜色采样沿梯度方向扩散，最后叠加纸张纹理、颗粒和暗角。适合作为“水彩后处理”“梯度导向滤镜”“视频风格迁移近似”的学习样本。
 
 ## 可复用技巧
 
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 轮廓和颜色 wash 可以使用不同的梯度版本分别推进。
+- 沿梯度法线采样适合拉出水彩/素描边缘。
+- 颜色层加入随机漂移和纸纹，比单纯模糊更像真实介质。
+- 绿幕式预处理能把视频背景转成纸面或留白。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000131-ltyGRV-watercolor/thumbnail.jpg
-- preview support limited by video input
+- 复用受 CC BY-NC-SA 3.0 约束。
+- 效果依赖输入视频内容；人物/绿幕视频表现好，不代表所有视频都稳定。
+- 24 次循环包含多次视频和噪声采样，低端设备上成本不低。
+- 它是屏幕空间风格化，不理解真实水彩流体、纸张吸水或颜料沉积物理。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 可作为“视频转水彩”的代表样本加入 texture-media 和 postprocessing 检索。
+- 二次深读时可拆出“梯度方向”和“梯度法线方向”的采样图示。
+- 本地运行时要确认 video 输入正常播放，否则只会得到静态水彩帧。
 
 ## 结构化初稿来源
 

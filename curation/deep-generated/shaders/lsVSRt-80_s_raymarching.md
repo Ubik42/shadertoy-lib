@@ -8,68 +8,59 @@ source_url: https://www.shadertoy.com/view/lsVSRt
 local_folder: assets/love-top-1000/000116-lsVSRt-80_s_raymarching
 thumbnail: assets/love-top-1000/000116-lsVSRt-80_s_raymarching/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_80s_raymarch_music_limited
 draft_source: curation/generated/shaders/lsVSRt-80_s_raymarching.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：80's raymarching 主要归入 postprocess-image: 后处理 / 图像滤镜。
+这是一个 80 年代 synthwave 风格的 raymarch 场景：蓝紫色网格地面向远处延伸，地平线有粉色太阳和山脊轮廓，画面叠加旧屏幕扫描线、RGB shift 和噪声。缩略图非常明确，适合作为“复古未来主义/80s grid/synthwave sunset”的视觉参考。
 
-原始标签包括：raymarching, 80s, eighties。
+它有 music 输入，但源码里音乐纹理只被非常轻量地采样进天空颜色，并不是强音频驱动作品。知识库中应标记为“含 music 输入，音频影响有限”，避免误判成典型音频反应 shader。
 
-原始描述线索：First iteration, wanted to learn some more about raymarching. A car and some obstacle could be added in the future.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签：raymarching, 80s, eighties。
 
 ## 代码理解
 
-代码结构初判为 buffer + image，复杂度为 medium。
+结构是 Buffer A + Image。Buffer A 是主场景 raymarch，Image 是旧屏幕后处理。Buffer A 输入 ch2 是 mp3 music，ch0/ch1 是纹理；Image 只采样 Buffer A。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+Buffer A 定义了 `Scene()`、`MR()`、`Shade()` 等典型 SDF/raymarch 路径。场景主体是带 displacement 的平面和 skydome：`sdPlane()` 通过 `displace()` 让地面/山脊产生起伏，`MR()` 最多 96 步前进，命中后根据 id 选择 sky 或 floor shading。地面用 `mod(hit.position.xy, GRID_SIZE)` 生成网格线，远处用 distance fog 混入粉色雾。太阳通过 ray direction 与 `SUN_DIRECTION` 的 dot 做 smoothstep。
 
-- GLSL 行数：423
-- GLSL 字节数：10630
-- 主要函数名：`Normal`, `Rotate`, `Scene`, `Shade`, `displace`, `dither`, `mainImage`, `normpdf`, `opS`, `opU`, `rand`, `rgbShift`, `sdBox`, `sdColumn`, `sdOct`, `sdPlane`, `sdSphere`
+相机默认自动倾斜，也支持鼠标拖拽旋转。`orig.x += iTime*SPEED` 让镜头沿网格高速前进。后段 particles 逻辑按角度和半径生成向前飞的亮点，增强 80s 飞行感。
 
-- bufferReads: 0
-- textureSamples: 10
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 2
-- sdfMentions: 13
-- lightingMentions: 8
-- derivativeMentions: 1
+Image pass 用 `rgbShift()` 分别偏移 r/g/b 通道，再叠加 `oldScreenLines` 和随机噪声，最后整体放大亮度。这个 pass 是画面复古感的关键。
 
-Pass 结构如下：
+Pass 结构：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | 2:music /media/a/a6a1cf7a09adfed8c362492c88c30d74fb3d2f4f7ba180ba34b98556660fada1.mp3<br>1:texture /media/a/85a6d68622b36995ccb98a89bbb119edf167c914660e4450d313de049320005c.png<br>0:texture /media/a/ad56fba948dfba9ae698198c109e71f118a54d209c0ea50d77ea546abad89c57.png | 0:4dXGR8 |
+| Image | image | `image.glsl` | 0: buffer `4dXGR8` | 0: `4dfGRr` |
+| Buffer A | buffer | `buffer_a.glsl` | 2: music `a6a1...da1.mp3`<br>1: texture `85a6...05c.png`<br>0: texture `ad56...c57.png` | 0: `4dXGR8` |
 
 ## 重写简介
 
-80's raymarching 是一个图像后处理或屏幕滤镜效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fractal iteration / folding、lighting / material shading。它还会采样 music、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+80's raymarching 是一个 synthwave 网格地面和粉色落日的 raymarch 场景。Buffer A 用 SDF 平面、网格线、山脊 displacement、雾和粒子生成主画面，Image pass 再加 RGB shift、扫描线和噪声。它含 music 输入，但音频只轻微影响天空采样，主要价值是 80s 复古视觉和后处理组合。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 网格地面可以直接由世界坐标 `mod()` 和 `fwidth()` 抗锯齿生成。
+- 粉色太阳、雾和蓝紫网格是 synthwave 场景的核心配色结构。
+- 主场景和 CRT/旧屏幕后处理拆成两 pass，方便替换风格。
+- 鼠标相机和自动模式并存，既能展示也能交互观察。
+- 对音频输入要读源码确认采样位置，不能只看 pass 类型判断反应强度。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000116-lsVSRt-80_s_raymarching/thumbnail.jpg
-- preview support limited by music input
+- 音乐输入不是主要驱动源，不能作为强音乐可视化样本。
+- 地面和山体几何较简化，主要靠配色、雾和后处理成立。
+- Dither 宏默认未启用，色彩位深模拟只保留为可选代码。
+- 如果关闭 Image pass 的 RGB shift/scanline，风格识别度会明显下降。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 可加入“synthwave/80s/CRT 后处理”查询回归。
+- 本地预览需确认 music texture 不缺失，但即使音频 fallback，视觉主体也应可看。
+- 二次深读可把 Buffer A 的主场景和 Image 的 old screen pass 分开讲。
 
 ## 结构化初稿来源
 

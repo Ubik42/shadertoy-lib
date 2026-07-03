@@ -8,68 +8,55 @@ source_url: https://www.shadertoy.com/view/Xdl3R4
 local_folder: assets/love-top-1000/000119-Xdl3R4-Cell
 thumbnail: assets/love-top-1000/000119-Xdl3R4-Cell/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_cell_restricted_music
 draft_source: curation/generated/shaders/Xdl3R4-Cell.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Cell 主要归入 water-ocean: 水体 / 海面；geometry-sdf-demo: 程序几何 / SDF 示例；abstract-pattern: 抽象图案 / 程序纹理；creature-character: 生物 / 角色 / 有机体。
+这是 iq 的音乐反应细胞/血管状 raymarch shader。缩略图中是暖色半透明管状结构，像显微镜下的细胞纤维或神经/血管网络，前景管体有绒毛般 bump 和次表面透光，远处结构被雾化成浅色背景。它适合归入“有机管线”“音乐反应 SDF”“fake SSS”“iq 教学/限制版权样本”。
 
-原始标签包括：procedural, 3d, distancefield, sound, reactive, music, rayarching。
+源码版权声明非常严格。本地知识库里应作为学习索引和源码理解记录，不应把它当作可复制复用、训练或再分发素材。
 
-原始描述线索：Raymarched line segments, distorted and shaded to look like some sort of cells. Some (fakeish, thickness based) Subsurface Scattering happening too.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签：procedural, 3d, distancefield, sound, reactive, music, rayarching。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 high。
+这是单 Image pass，输入包括 mp3 music、cubemap、噪声纹理和材质纹理。`freqs[16]` 在 `mainImage()` 中从 `iChannel0` 的 FFT/waveform 纹理采样，每个频段经过 `pow(...,3.0)` 压缩后写入全局数组，随后驱动细胞管半径。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+`map(pos)` 是几何核心。空间先被重复到局部 cell：`qpos = mod(1000.0 + pos + 1.0, 2.0) - 1.0`，再用 `snoise3()` 生成 16 段伪随机折线。每一段通过 `sdSegment(op, p, qpos)` 计算到线段的距离，线段半径由相邻频段 `freqs[i]` 混合得到。最终距离还叠加高频 `sin(50*x)*sin(50*y)*sin(50*z)` displacement 和沿线段参数 `mint` 的动画波纹。
 
-- GLSL 行数：235
-- GLSL 字节数：6252
-- 主要函数名：`calcAO`, `calcNormal`, `calcSSS`, `doBumpMap`, `fbm`, `hash3`, `mainImage`, `map`, `raycast`, `render`, `sdSegment`, `snoise3`
+`raycast()` 最多 128 步 sphere tracing。命中后，`calcNormal()` 求法线，`doBumpMap()` 用纹理 fbm 沿法线加细小 bump，`calcAO()` 做随机方向 AO，`calcSSS()` 从内部沿视线推进估算厚度。`render()` 把棕橙色材质、SSS、AO、cubemap 反射和雾化合成，最终用非线性 `pow(col, vec3(0.6,0.9,1.0))` 调色。
 
-- bufferReads: 0
-- textureSamples: 6
-- loops: 5
-- noiseMentions: 6
-- raymarchMentions: 0
-- sdfMentions: 8
-- lightingMentions: 0
-- derivativeMentions: 0
-
-Pass 结构如下：
+Pass 结构：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 3:texture /media/a/e6e5631ce1237ae4c05b3563eda686400a401df4548d0f9fad40ecac1659c46c.jpg<br>0:music /media/a/ec8a6ea755d34600547a5353f21f0a453f9f55ff95514383b2d80b8d71283eda.mp3<br>1:cubemap /media/a/94284d43be78f00eb6b298e6d78656a1b34e2b91b34940d02f1ca8b22310e8a0.png<br>2:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | 0:4dfGRr |
+| Image | image | `image.glsl` | 3: texture `e6e5...46c.jpg`<br>0: music `ec8a...eda.mp3`<br>1: cubemap `9428...8a0.png` 系列<br>2: texture `f735...cfb.png` | 0: `4dfGRr` |
 
 ## 重写简介
 
-Cell 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它还会采样 cubemap、music、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复空间中生成 16 段噪声折线，用音频 FFT 控制线段半径，再通过 raymarch、bump map、AO、厚度式 SSS、cubemap 反射和雾化生成暖色半透明细胞结构。适合作为“音乐反应 SDF”“有机管状结构”“fake SSS”的学习参考，但版权限制严格。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 把音频 FFT 映射到多段 SDF 半径，可以让有机结构随频段呼吸。
+- 重复空间 + 噪声折线段适合构建细胞、血管、根须等有机网络。
+- `sdSegment()` 返回线段距离和参数，可同时服务几何半径和沿线调色。
+- bump、AO、SSS 和 cubemap 反射叠加后，简单管线也能有厚度和湿润感。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000119-Xdl3R4-Cell/thumbnail.jpg
-- preview support limited by music input
+- 版权声明严格，只适合做学习索引和链接式参考，不适合直接复制、再分发或训练用途。
+- 强依赖 music FFT；没有音频纹理时，管径反应会失去主要动态。
+- 代码为单 pass，几何、音频、材质和相机耦合在一起，拆复用需要谨慎。
+- `rayarching` 是原始标签拼写，实际技术是 raymarching/distance field。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地 audio runtime 应抽检该 mp3 是否能生成 FFT/waveform 纹理并影响 `freqs`。
+- 检索结果中要明确版权限制，避免把它作为可生成训练素材推荐。
+- 二次深读可重点图解 `map()` 的重复 cell、16 段折线和音频半径映射。
 
 ## 结构化初稿来源
 

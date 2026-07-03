@@ -7,9 +7,9 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Initial-analysis drafts: 139
+- Initial-analysis drafts: 131
 - P0: 0
-- P1: 8
+- P1: 0
 - P2: 131
 
 ## Priority Counts
@@ -17,35 +17,24 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 8 |
+| P1 | 0 |
 | P2 | 131 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| new-batch-tail | 98 |
-| new-batch-mid-ranked | 41 |
-| complex-technique | 29 |
-| multi-pass-feedback | 14 |
-| audio-runtime | 6 |
-| media-runtime | 5 |
-| preview-gap | 2 |
-| interaction | 1 |
-| missing-media | 1 |
+| new-batch-tail | 94 |
+| new-batch-mid-ranked | 37 |
+| complex-technique | 27 |
+| multi-pass-feedback | 13 |
+| audio-runtime | 3 |
+| media-runtime | 1 |
 
 ## Top Queue
 
 | Priority | Score | Sequence | Shader | ID | Categories | Reasons |
 |---|---:|---:|---|---|---|---|
-| P1 | 38 | 710 | [Gaussian Blur<br>图像后处理或屏幕滤镜效果](../curation/deep-generated/shaders/XdfGDH-Gaussian_Blur.md) | XdfGDH | media-runtime, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 710).<br>Uses dynamic media or volume input. |
-| P1 | 38 | 800 | [watercolor<br>程序化水体或海面效果](../curation/deep-generated/shaders/ltyGRV-watercolor.md) | ltyGRV | media-runtime, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 800).<br>Uses dynamic media or volume input. |
-| P1 | 38 | 820 | [VCR distortion<br>VCR distortion 相关的程序视觉效果](../curation/deep-generated/shaders/ldjGzV-VCR_distortion.md) | ldjGzV | media-runtime, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 820).<br>Uses dynamic media or volume input. |
-| P1 | 38 | 840 | [Matrix Rain Shader<br>Matrix Rain Shader 相关的程序视觉效果](../curation/deep-generated/shaders/lsXSDn-Matrix_Rain_Shader.md) | lsXSDn | media-runtime, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 840).<br>Uses dynamic media or volume input. |
-| P1 | 38 | 957 | [80's raymarching<br>图像后处理或屏幕滤镜效果](../curation/deep-generated/shaders/lsVSRt-80_s_raymarching.md) | lsVSRt | audio-runtime, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 957).<br>Multi-pass or feedback shader needs pass role breakdown.<br>Uses audio input; first analysis should verify whether code actually samples it. |
-| P1 | 38 | 996 | [Inercia Royaliptic<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/md2GDD-Inercia_Royaliptic.md) | md2GDD | audio-runtime, missing-media, new-batch-tail, preview-gap | Tail of newly expanded corpus (sequence 996).<br>Uses audio input; first analysis should verify whether code actually samples it.<br>1 missing media input(s).<br>Preview capability is missing-media. |
-| P1 | 37 | 877 | [Wax (fake subsurface)<br>程序化水体或海面效果](../curation/deep-generated/shaders/lslXRj-Wax_fake_subsurface_.md) | lslXRj | complex-technique, interaction, new-batch-tail, preview-gap | Tail of newly expanded corpus (sequence 877).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Uses keyboard interaction; first analysis should note controls.<br>Preview capability is visual-only. |
-| P1 | 36 | 928 | [Cell<br>程序化水体或海面效果](../curation/deep-generated/shaders/Xdl3R4-Cell.md) | Xdl3R4 | audio-runtime, complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 928).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Uses audio input; first analysis should verify whether code actually samples it. |
 | P2 | 32 | 893 | [kaleidoscopic iterative function<br>分形结构或迭代形体效果](../curation/deep-generated/shaders/MdKyRw-kaleidoscopic_iterative_function.md) | MdKyRw | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 893).<br>Path tracing / ray tracing draft needs first-pass source explanation. |
 | P2 | 32 | 913 | [desert<br>程序化自然地形或植被场景](../curation/deep-generated/shaders/ltcGDl-desert.md) | ltcGDl | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 913).<br>Path tracing / ray tracing draft needs first-pass source explanation. |
 | P2 | 32 | 918 | [Raytraced Swept BSpline Surfaces<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/wlBcWc-Raytraced_Swept_BSpline_Surfaces.md) | wlBcWc | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 918).<br>Path tracing / ray tracing draft needs first-pass source explanation. |
@@ -158,5 +147,13 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P2 | 14 | 938 | [Glossy Gradients<br>Glossy Gradients 相关的程序视觉效果](../curation/deep-generated/shaders/lX2GDR-Glossy_Gradients.md) | lX2GDR | new-batch-tail | Tail of newly expanded corpus (sequence 938). |
 | P2 | 14 | 946 | [Sparse grid marching<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/XlfGDs-Sparse_grid_marching.md) | XlfGDs | new-batch-tail | Tail of newly expanded corpus (sequence 946). |
 | P2 | 14 | 947 | [Windows 95<br>程序化水体或海面效果](../curation/deep-generated/shaders/XstXR2-Windows_95.md) | XstXR2 | new-batch-tail | Tail of newly expanded corpus (sequence 947). |
-| ... | ... | ... | ... | ... | ... | 19 more in JSON report |
+| P2 | 14 | 948 | [font morph<br>文字、UI 或交互游戏类 shader](../curation/deep-generated/shaders/ltcXzs-font_morph.md) | ltcXzs | new-batch-tail | Tail of newly expanded corpus (sequence 948). |
+| P2 | 14 | 950 | [Möbius balls<br>Möbius balls 是一个以程序几何为核心的三维 shader](../curation/deep-generated/shaders/ldl3zr-M_bius_balls.md) | ldl3zr | new-batch-tail | Tail of newly expanded corpus (sequence 950). |
+| P2 | 14 | 951 | [Sphere mappings<br>Sphere mappings 相关的程序视觉效果](../curation/deep-generated/shaders/4sjXW1-Sphere_mappings.md) | 4sjXW1 | new-batch-tail | Tail of newly expanded corpus (sequence 951). |
+| P2 | 14 | 953 | [More Fractal Ropes<br>分形结构或迭代形体效果](../curation/deep-generated/shaders/7sscW4-More_Fractal_Ropes.md) | 7sscW4 | new-batch-tail | Tail of newly expanded corpus (sequence 953). |
+| P2 | 14 | 955 | [Decodering<br>文字、UI 或交互游戏类 shader](../curation/deep-generated/shaders/cdKBWG-Decodering.md) | cdKBWG | new-batch-tail | Tail of newly expanded corpus (sequence 955). |
+| P2 | 14 | 972 | [Area lights<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/ldfGWs-Area_lights.md) | ldfGWs | new-batch-tail | Tail of newly expanded corpus (sequence 972). |
+| P2 | 14 | 974 | [Noise Holes<br>Noise Holes 相关的程序视觉效果](../curation/deep-generated/shaders/XdyXz3-Noise_Holes.md) | XdyXz3 | new-batch-tail | Tail of newly expanded corpus (sequence 974). |
+| P2 | 14 | 975 | [DragonBall<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/Mtd3DB-DragonBall_.md) | Mtd3DB | new-batch-tail | Tail of newly expanded corpus (sequence 975). |
+| ... | ... | ... | ... | ... | ... | 11 more in JSON report |
 

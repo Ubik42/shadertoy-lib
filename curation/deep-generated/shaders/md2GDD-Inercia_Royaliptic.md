@@ -8,68 +8,55 @@ source_url: https://www.shadertoy.com/view/md2GDD
 local_folder: assets/love-top-1000/000114-md2GDD-Inercia_Royaliptic
 thumbnail: assets/love-top-1000/000114-md2GDD-Inercia_Royaliptic/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_code_musicstream_missing_media
 draft_source: curation/generated/shaders/md2GDD-Inercia_Royaliptic.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Inercia Royaliptic 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例。
+这是 Inercia Shader Royale 2022 的音乐反应抽象 raymarch。缩略图中是灰色背景上的黑黄白粒状/球状结构，像一团被节奏挤压和打散的弹跳几何。画面不是写实物体，而是靠 kaleidoscope 折叠、gyroid 噪声、随机旋转和音频 FFT 形成“舞台演出中的抽象形体”。
 
-原始标签包括：inercia。
+本地输入是 SoundCloud `musicstream` URL，metadata 没有镜像成可直接解码的本地文件，并被队列标为 missing-media。因此当前应把它记录为“源码已读、外部音乐流受限”的样本；视觉缩略图可学习，实时音频还原需要另补可用音源或接受 synthetic FFT fallback。
 
-原始描述线索：Bouncing for the Inercia Shader Royale 2022
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签：inercia。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass，输入 `iChannel0` 是 `musicstream`。源码直接把 `texture(iChannel0, vec2(0.)).r` 当作低频 FFT，经过 `pow(fft,.8)` 后影响形体参数和圆环显示。它还按 `abs(atan(uv.y, uv.x))` 采样不同频段得到 `fft2`，用于画面中央的音频圆线。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+`map(p)` 是几何核心。它用 `gyroid()` 和三层 `fbm()` 产生表面微细节，再在 12 次循环里对 `p.xz`、`p.yz` 做旋转和 abs 折叠。每轮把 `p.x = abs(p.x)-r*a`，再取 `length(p)-.1*a` 作为形体距离，并用 `material` 记录命中的折叠层级。`rnd` 由时间分段随机插值，给每段动画不同旋转偏移。
 
-- GLSL 行数：139
-- GLSL 字节数：3789
-- 主要函数名：`box`, `fbm`, `gyroid`, `mainImage`, `map`, `random`, `rot`
+主函数包含 jitter、边缘 blur 和 glitch blur。raymarch 最多 100 步，行进时还会根据随机数和距离轻微扰动 ray，形成颗粒化/拖影。命中后用法线、反射和 `material` 的奇偶调色，背景则有中心 glow 和音频圆环。
 
-- bufferReads: 0
-- textureSamples: 2
-- loops: 3
-- noiseMentions: 5
-- raymarchMentions: 1
-- sdfMentions: 8
-- lightingMentions: 3
-- derivativeMentions: 0
-
-Pass 结构如下：
+Pass 结构：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:musicstream https://soundcloud.com/diffty/dj-set-dnb-footwork-eclipse-sur-la-canopee-2017-06-03 | 0:4dfGRr |
+| Image | image | `image.glsl` | 0: musicstream `https://soundcloud.com/diffty/...` | 0: `4dfGRr` |
 
 ## 重写简介
 
-Inercia Royaliptic 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading、postprocess / screen filter。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Inercia Royaliptic 是一个依赖外部 musicstream 的抽象音频反应 raymarch。它采样 FFT 控制折叠几何和圆环，`map()` 通过 12 次 kaleido/abs 折叠与 gyroid fbm 生成弹跳结构，并用 jitter、glitch blur 和随机时间段制造现场感。本地缺少可直接解码音源时，只能按缺媒体或合成 FFT 近似预览。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 音频 FFT 可同时驱动几何尺度、屏幕圆环和 glitch 强度。
+- 时间分段随机插值能让每个节拍段有不同旋转性格。
+- gyroid fbm 适合给抽象 SDF 表面增加碎粒和噪声边缘。
+- raymarch 中轻微 jitter 可以制造运动模糊/颗粒现场感。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000114-md2GDD-Inercia_Royaliptic/thumbnail.jpg
-- preview support limited by musicstream input
+- 依赖 SoundCloud `musicstream`，当前本地没有镜像音频文件，预览能力标为 missing-media。
+- 如果使用 synthetic FFT fallback，只能验证大致音频反应结构，不能还原原曲节奏。
+- 单 pass 抽象效果强，难以拆成可独立复用的物体或材质。
+- 音频采样是运行时核心，静态缩略图不能完整代表作品。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 作为 musicstream 缺媒体样本加入媒体缺口追踪。
+- 后续如果补到可解码音源，应重新抽检 FFT 圆环和几何弹跳。
+- 二次深读可重点讲 `map()` 的折叠循环和 `fft/fft2` 的使用位置。
 
 ## 结构化初稿来源
 
