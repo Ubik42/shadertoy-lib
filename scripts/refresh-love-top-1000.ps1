@@ -13,6 +13,7 @@ $DeepDir = "curation/deep-generated/shaders"
 $ManifestFile = "curation/knowledge/generated/manifest.json"
 $RelatedFile = "curation/knowledge/generated/related-index.json"
 $TaxonomyFile = "curation/knowledge/generated/shader-taxonomy.json"
+$LearningTaxonomyFile = "curation/knowledge/generated/shader-learning-taxonomy.json"
 $CorpusReportFile = "reports/shader-corpus-summary.json"
 
 function Invoke-Step {
@@ -111,6 +112,15 @@ function Get-TaxonomyCount {
   return [int]$Taxonomy.total
 }
 
+function Get-LearningTaxonomyCount {
+  $Taxonomy = Read-JsonFile $LearningTaxonomyFile
+  if ($null -eq $Taxonomy -or $null -eq $Taxonomy.total) {
+    return 0
+  }
+
+  return [int]$Taxonomy.total
+}
+
 function Get-ManifestStats {
   $Manifest = Read-JsonFile $ManifestFile
   if ($null -eq $Manifest -or $null -eq $Manifest.stats) {
@@ -171,6 +181,7 @@ function Get-CorpusCounts {
     Knowledge = Get-KnowledgeCount
     Related = Get-RelatedCount
     Taxonomy = Get-TaxonomyCount
+    LearningTaxonomy = Get-LearningTaxonomyCount
   }
 }
 
@@ -178,13 +189,14 @@ function Write-CorpusCounts {
   param([hashtable]$Counts)
 
   Write-Host (
-    "[refresh] counts catalog={0} generated={1} deep={2} knowledge={3} related={4} taxonomy={5}" -f
+    "[refresh] counts catalog={0} generated={1} deep={2} knowledge={3} related={4} taxonomy={5} learning_taxonomy={6}" -f
       $Counts.Catalog,
       $Counts.Generated,
       $Counts.Deep,
       $Counts.Knowledge,
       $Counts.Related,
-      $Counts.Taxonomy
+      $Counts.Taxonomy,
+      $Counts.LearningTaxonomy
   )
 }
 
@@ -200,6 +212,7 @@ try {
   $NeedsKnowledge = $ForceRefresh -or $NeedsCuration -or $NeedsDeep -or ($Counts.Knowledge -ne $Counts.Catalog)
   $NeedsRelated = $ForceRefresh -or $NeedsKnowledge -or ($Counts.Related -ne $Counts.Catalog)
   $NeedsTaxonomy = $ForceRefresh -or $NeedsKnowledge -or ($Counts.Taxonomy -ne $Counts.Catalog)
+  $NeedsLearningTaxonomy = $ForceRefresh -or $NeedsKnowledge -or $NeedsTaxonomy -or ($Counts.LearningTaxonomy -ne $Counts.Catalog)
   $NeedsReport = $ForceRefresh -or $NeedsKnowledge -or -not (Test-CorpusReportFresh $Counts)
 
   if ($NeedsCuration) {
@@ -232,6 +245,12 @@ try {
     Write-Host "[refresh] taxonomy index up to date"
   }
 
+  if ($NeedsLearningTaxonomy) {
+    Invoke-Step "learning taxonomy index" @("npm", "run", "learning:taxonomy-build")
+  } else {
+    Write-Host "[refresh] learning taxonomy index up to date"
+  }
+
   if ($NeedsReport) {
     Invoke-Step "corpus report" @("npm", "run", "corpus:analyze", "--", $DataDir)
   } else {
@@ -262,6 +281,9 @@ try {
   }
   if ($FinalCounts.Taxonomy -ne $FinalCounts.Catalog) {
     throw "[refresh] taxonomy count does not match catalog"
+  }
+  if ($FinalCounts.LearningTaxonomy -ne $FinalCounts.Catalog) {
+    throw "[refresh] learning taxonomy count does not match catalog"
   }
 
   Invoke-Step "knowledge validate" @("npm", "run", "knowledge:validate")

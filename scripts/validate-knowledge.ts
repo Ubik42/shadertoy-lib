@@ -67,6 +67,34 @@ interface TaxonomyTreeFile {
   }>;
 }
 
+interface ShaderLearningTaxonomyFile {
+  schema_version: 1;
+  total: number;
+  records: Array<{
+    id: string;
+    document_path: string;
+    primary_learning_path: string;
+    primary_learning_label_path: string;
+    secondary_learning_paths: string[];
+    secondary_learning_label_paths: string[];
+    all_learning_paths: string[];
+    confidence: number;
+    stage: string;
+    difficulty: string;
+  }>;
+}
+
+interface LearningTaxonomyTreeFile {
+  schema_version: 1;
+  node_count: number;
+  nodes: Array<{
+    path: string;
+    label_path: string;
+    primary_count: number;
+    all_path_count: number;
+  }>;
+}
+
 const repoRoot = resolve(process.cwd());
 const generatedDir = 'curation/knowledge/generated';
 const errors: string[] = [];
@@ -253,6 +281,64 @@ function validateTaxonomy(
   }
 }
 
+function validateLearningTaxonomy(
+  file: ShaderLearningTaxonomyFile | undefined,
+  tree: LearningTaxonomyTreeFile | undefined,
+  recordIds: Set<string>,
+  recordCount: number,
+): void {
+  if (!file) {
+    warnings.push('shader-learning-taxonomy: file not found; run npm run learning:taxonomy-build');
+    return;
+  }
+
+  requireCondition(file.schema_version === 1, 'shader-learning-taxonomy: unsupported schema_version');
+  requireCondition(file.total === recordCount, `shader-learning-taxonomy: total ${file.total} != ${recordCount}`);
+  requireCondition(file.records.length === recordCount, `shader-learning-taxonomy: records length ${file.records.length} != ${recordCount}`);
+
+  requireCondition(Boolean(tree), 'learning-taxonomy-tree: file missing while shader-learning-taxonomy exists');
+  const treePaths = new Set((tree?.nodes ?? []).map((node) => node.path));
+  if (tree) {
+    requireCondition(tree.schema_version === 1, 'learning-taxonomy-tree: unsupported schema_version');
+    requireCondition(tree.node_count === tree.nodes.length, `learning-taxonomy-tree: node_count ${tree.node_count} != nodes ${tree.nodes.length}`);
+    requireCondition(treePaths.has('learning'), 'learning-taxonomy-tree: missing learning root');
+  }
+
+  const seen = new Set<string>();
+  for (const record of file.records) {
+    requireCondition(recordIds.has(record.id), `shader-learning-taxonomy: unknown record id ${record.id}`);
+    requireCondition(!seen.has(record.id), `shader-learning-taxonomy: duplicate id ${record.id}`);
+    seen.add(record.id);
+
+    requireCondition(existsRepo(record.document_path), `shader-learning-taxonomy: ${record.id} document_path missing`);
+    requireCondition(Boolean(record.primary_learning_path), `shader-learning-taxonomy: ${record.id} missing primary_learning_path`);
+    requireCondition(Boolean(record.primary_learning_label_path), `shader-learning-taxonomy: ${record.id} missing primary_learning_label_path`);
+    requireCondition(record.primary_learning_path.startsWith('learning.'), `shader-learning-taxonomy: ${record.id} primary path is not learning.*`);
+    if (tree) requireCondition(treePaths.has(record.primary_learning_path), `shader-learning-taxonomy: ${record.id} unknown primary path ${record.primary_learning_path}`);
+
+    requireCondition(Array.isArray(record.secondary_learning_paths), `shader-learning-taxonomy: ${record.id} secondary_learning_paths is not an array`);
+    requireCondition(Array.isArray(record.secondary_learning_label_paths), `shader-learning-taxonomy: ${record.id} secondary_learning_label_paths is not an array`);
+    requireCondition(
+      record.secondary_learning_paths.length === record.secondary_learning_label_paths.length,
+      `shader-learning-taxonomy: ${record.id} secondary path/label length mismatch`,
+    );
+    requireCondition(Array.isArray(record.all_learning_paths), `shader-learning-taxonomy: ${record.id} all_learning_paths is not an array`);
+    requireCondition(record.all_learning_paths.includes(record.primary_learning_path), `shader-learning-taxonomy: ${record.id} all_learning_paths missing primary path`);
+    if (tree) {
+      for (const path of record.all_learning_paths) {
+        requireCondition(treePaths.has(path), `shader-learning-taxonomy: ${record.id} unknown taxonomy path ${path}`);
+      }
+    }
+
+    requireCondition(Boolean(record.stage), `shader-learning-taxonomy: ${record.id} missing stage`);
+    requireCondition(Boolean(record.difficulty), `shader-learning-taxonomy: ${record.id} missing difficulty`);
+    requireCondition(
+      Number.isFinite(record.confidence) && record.confidence >= 0 && record.confidence <= 1,
+      `shader-learning-taxonomy: ${record.id} bad confidence ${record.confidence}`,
+    );
+  }
+}
+
 function validateManifest(manifest: ManifestFile, records: KnowledgeRecord[]): void {
   const renderAvailable = records.filter((record) => record.render_available).length;
   const sourceAvailable = records.filter((record) => record.source_available !== false).length;
@@ -282,6 +368,12 @@ function main(): void {
   const taxonomyTree = existsRepo(`${generatedDir}/taxonomy-tree.json`)
     ? readJson<TaxonomyTreeFile>(`${generatedDir}/taxonomy-tree.json`)
     : undefined;
+  const shaderLearningTaxonomy = existsRepo(`${generatedDir}/shader-learning-taxonomy.json`)
+    ? readJson<ShaderLearningTaxonomyFile>(`${generatedDir}/shader-learning-taxonomy.json`)
+    : undefined;
+  const learningTaxonomyTree = existsRepo(`${generatedDir}/learning-taxonomy-tree.json`)
+    ? readJson<LearningTaxonomyTreeFile>(`${generatedDir}/learning-taxonomy-tree.json`)
+    : undefined;
 
   const recordIds = validateRecords(records);
   validateSearchIndex(searchIndex, recordIds, records.length);
@@ -289,6 +381,7 @@ function main(): void {
   validateTopics(topics, recordIds);
   validateRelatedIndex(relatedIndex, recordIds, records.length);
   validateTaxonomy(shaderTaxonomy, taxonomyTree, recordIds, records.length);
+  validateLearningTaxonomy(shaderLearningTaxonomy, learningTaxonomyTree, recordIds, records.length);
   validateManifest(manifest, records);
 
   console.log(`[knowledge:validate] records=${records.length} topics=${topics.length} warnings=${warnings.length}`);

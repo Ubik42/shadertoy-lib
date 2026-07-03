@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "description": "人工学习向分类覆盖表。这里的记录优先于规则生成，用于沉淀手动调整过的样本。",
+  "overrides": [
+    {
+      "id": "NslGRN",
+      "primary_learning_path": "learning.geometry-space.analytic-intersection",
+      "secondary_learning_paths": [
+        "learning.material-light.reflection-refraction-transparency",
+        "learning.foundation.noise-patterns"
+      ],
+      "note": "#12 Cube lines：学习重点是解析盒体/面片求交制造空间层次，不按 parallax mapping 归类。"
+    },
+    {
+      "id": "ld3Gz2",
+      "primary_learning_path": "learning.material-light.reflection-refraction-transparency",
+      "secondary_learning_paths": [
+        "learning.material-light.sss-organic",
+        "learning.composition-style.character-organic",
+        "learning.geometry-space.sdf-raymarching"
+      ],
+      "note": "#15 Snail：学习重点是透明水滴分层、SSS 和湿润半透明材质。"
+    }
+  ]
+}

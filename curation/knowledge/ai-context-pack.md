@@ -7,8 +7,9 @@ Use this file as the compact operating guide for agents that need to retrieve sh
 1. Prefer `npm run knowledge:query` for ad-hoc lookup.
 2. Prefer `generated/shader-index.jsonl` for ingestion into a vector store or external RAG pipeline.
 3. Use `generated/shader-taxonomy.json` when the task needs tree navigation, visual categories or front-end filters.
-4. Treat `curation/deep-generated/shaders/*.md` as the human-authored source of truth.
-5. Use `render_sample` and `source_files` from each record when visual or code evidence is required.
+4. Use `generated/shader-learning-taxonomy.json` when the task needs study planning, skill prerequisites or learning-path filters.
+5. Treat `curation/deep-generated/shaders/*.md` as the human-authored source of truth.
+6. Use `render_sample` and `source_files` from each record when visual or code evidence is required.
 
 ## Record Fields
 
@@ -27,6 +28,9 @@ Use this file as the compact operating guide for agents that need to retrieve sh
 - `generated/shader-taxonomy.json`: one record per shader with `primary_visual_path`, auxiliary paths, confidence and evidence.
 - `generated/taxonomy-tree.json`: flattened tree nodes with visual/all-path counts, suitable for front-end navigation.
 - `taxonomy-map.md`: human-readable Chinese classification map with representative samples.
+- `generated/shader-learning-taxonomy.json`: one record per shader with `primary_learning_path`, secondary learning paths, stage, difficulty and confidence.
+- `generated/learning-taxonomy-tree.json`: flattened learning tree nodes with counts, suitable for learning navigation.
+- `learning-taxonomy-map.md`: human-readable learning-first classification map and review queue summary.
 
 ## Commands
 
@@ -35,6 +39,7 @@ npm run knowledge:query -- --q="transparent refraction" --limit=8
 npm run knowledge:query -- --topic=multi-pass-feedback --limit=12
 npm run knowledge:query -- --id=XtyGWD --json
 npm run taxonomy:build
+npm run learning:taxonomy-build
 ```
 
 ## Available Topics

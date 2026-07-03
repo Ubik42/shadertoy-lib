@@ -104,7 +104,7 @@ npm run ingest:scrape-love-top-1000
 npm run corpus:refresh-love-top-1000
 ```
 
-这个入口会先重建 `assets/love-top-1000` 的 catalog，再按数量差异决定是否刷新批量整理卡、中文深读草稿、知识索引、相似索引、中文树形分类、语料报告、媒体缺口报告和二次复查队列，最后执行知识库校验、检索回归、服务 smoke test 和 TypeScript 构建。
+这个入口会先重建 `assets/love-top-1000` 的 catalog，再按数量差异决定是否刷新批量整理卡、中文深读草稿、知识索引、相似索引、视觉树形分类、学习树形分类、语料报告、媒体缺口报告和复查队列，最后执行知识库校验、检索回归、服务 smoke test 和 TypeScript 构建。
 
 查看媒体资源缺口：
 
@@ -162,6 +162,7 @@ npm run curation:batch
 npm run knowledge:build
 npm run knowledge:related-build
 npm run taxonomy:build
+npm run learning:taxonomy-build
 npm run knowledge:query -- --q="liquid glass refraction" --limit=8
 npm run knowledge:serve
 ```
@@ -184,6 +185,16 @@ npm run knowledge:serve
 - `curation/knowledge/taxonomy-map.md`
 
 分类主轴是“视觉主体”，辅助路径覆盖“技术实现 / 运行能力 / 学习用途”，用于前端树形浏览和 AI 检索过滤。
+
+`npm run learning:taxonomy-build` 会从知识库索引和人工覆盖表生成学习视角分类：
+
+- `curation/knowledge/generated/shader-learning-taxonomy.json`
+- `curation/knowledge/generated/learning-taxonomy-tree.json`
+- `curation/knowledge/learning-taxonomy-map.md`
+- `docs/learning-taxonomy-review-queue.md`
+- `reports/learning-taxonomy-review-queue.json`
+
+学习分类主轴是“先学什么、后学什么”，覆盖基础入门、几何空间、材质光照、状态系统、场景风格和工程复用。人工校准入口是 `curation/knowledge/learning-classification-overrides.json`。
 
 常用检索方式：
 
@@ -219,7 +230,7 @@ npm run knowledge:regression
 npm run knowledge:smoke
 ```
 
-`knowledge:validate` 检查索引 schema、路径、倒排索引、topic、preview capability、taxonomy 和 manifest 一致性；`knowledge:regression` 检查中文查询扩展、topic/filter、相似参考、Shadertoy URL、context pack 和副标题索引；`knowledge:smoke` 会启动随机端口服务并测试 `/health`、`/search`、`/shader`、`/topics`、GET/POST `/context`。
+`knowledge:validate` 检查索引 schema、路径、倒排索引、topic、preview capability、视觉分类、学习分类和 manifest 一致性；`knowledge:regression` 检查中文查询扩展、topic/filter、相似参考、Shadertoy URL、context pack 和副标题索引；`knowledge:smoke` 会启动随机端口服务并测试 `/health`、`/search`、`/shader`、`/topics`、GET/POST `/context`。
 
 ## Web 查看器
 

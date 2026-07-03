@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "name": "Shadertoy Lib 学习向分类 v1",
+  "description": "以学习目标为主分类：先判断这个 shader 最值得学习的知识点，再保留视觉主题、运行能力和复查队列作为辅助信息。",
+  "roots": [
+    {
+      "id": "learning",
+      "label": "学习主题",
+      "children": [
+        {
+          "id": "foundation",
+          "label": "基础入门",
+          "children": [
+            { "id": "shader-basics", "label": "坐标_时间_颜色基础" },
+            { "id": "two-d-shapes-text", "label": "2D 图形_文字_SDF" },
+            { "id": "noise-patterns", "label": "Hash_噪声_平铺图案" },
+            { "id": "reference-tutorial", "label": "教程_函数图鉴_调试工具" }
+          ]
+        },
+        {
+          "id": "geometry-space",
+          "label": "几何与空间",
+          "children": [
+            { "id": "sdf-raymarching", "label": "SDF_Raymarching 建模" },
+            { "id": "heightfield-terrain", "label": "高度场_地形_海面追踪" },
+            { "id": "analytic-intersection", "label": "解析求交_空间视差" },
+            { "id": "fractal-folding", "label": "分形_空间折叠" },
+            { "id": "voxel-grid", "label": "体素_网格遍历" },
+            { "id": "curves-skeletons", "label": "曲线_骨架_程序角色" }
+          ]
+        },
+        {
+          "id": "material-light",
+          "label": "材质与光照",
+          "children": [
+            { "id": "normal-shadow-ao", "label": "法线_阴影_AO" },
+            { "id": "reflection-refraction-transparency", "label": "反射_折射_透明材质" },
+            { "id": "pbr-brdf", "label": "PBR_BRDF_重要性采样" },
+            { "id": "sss-organic", "label": "SSS_皮肤_有机半透明" },
+            { "id": "volumetric-clouds", "label": "体积云_雾_散射" },
+            { "id": "path-tracing", "label": "路径追踪_全局光照" }
+          ]
+        },
+        {
+          "id": "state-systems",
+          "label": "状态系统",
+          "children": [
+            { "id": "multi-pass-feedback", "label": "多 Pass_反馈 Buffer" },
+            { "id": "simulation-fluid", "label": "流体_反应扩散_守恒模拟" },
+            { "id": "particles-ca", "label": "粒子_元胞自动机" },
+            { "id": "audio-visual", "label": "音频_FFT_Sound Pass" },
+            { "id": "interaction-game-ui", "label": "交互_UI_游戏系统" },
+            { "id": "media-volume-input", "label": "贴图_视频_Volume_外部输入" }
+          ]
+        },
+        {
+          "id": "composition-style",
+          "label": "场景与风格",
+          "children": [
+            { "id": "nature-environment", "label": "自然环境_水体_天空_植被" },
+            { "id": "character-organic", "label": "角色_生物_有机建模" },
+            { "id": "architecture-mechanical", "label": "建筑_机械_空间场景" },
+            { "id": "abstract-demoscene", "label": "抽象_Demoscene_发光图案" },
+            { "id": "postprocess-stylization", "label": "后处理_风格化_影像质感" }
+          ]
+        },
+        {
+          "id": "engineering",
+          "label": "工程与复用",
+          "children": [
+            { "id": "optimization-codegolf", "label": "优化_Code Golf_短代码" },
+            { "id": "large-case-study", "label": "大型完整案例拆解" },
+            { "id": "runtime-limitations", "label": "运行时_媒体缺失_权限限制" },
+            { "id": "rights-reuse", "label": "版权_复用边界" }
+          ]
+        }
+      ]
+    }
+  ]
+}
