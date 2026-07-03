@@ -2,44 +2,29 @@
 
 ```yaml
 id: XlccWH
-name: [SH18] Rabbit Character
+name: "[SH18] Rabbit Character"
 author: fizzer
 source_url: https://www.shadertoy.com/view/XlccWH
 local_folder: assets/love-top-1000/000128-XlccWH-_SH18_Rabbit_Character
 thumbnail: assets/love-top-1000/000128-XlccWH-_SH18_Rabbit_Character/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_sdf_rabbit_character
 draft_source: curation/generated/shaders/XlccWH-_SH18_Rabbit_Character.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：[SH18] Rabbit Character 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例。
+画面是橙色背景前的白色卡通兔子角色，身体由柔软圆润的球体/胶囊形状组成，眼睛、嘴巴和耳朵都很简化。缩略图呈现的是角色建模能力，而不是复杂材质。
 
-原始标签包括：sdf, cartoon, character, rabbit, sh18。
-
-原始描述线索：I tried to create some kind of character using signed distance fields, and came up with this rabbit. This wasn't originally an SH18, but I decided to put it in (actually I hadn't realised that there is a new competition happening until after I made it).
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述说明作者尝试用 signed distance fields 创建一个角色，后来放进 SH18。原始标签包括：sdf, cartoon, character, rabbit, sh18。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+单 Image pass。`rabdist(p)` 是主体 SDF：用多次 `smin()` 平滑并集组合头、身体、耳朵、脖子、腿、肚子、尾巴、眼睛、鼻子、嘴、牙齿和手臂。很多部位先做 `abs(p.x)` 获得左右对称，再通过 `rotmat(cos(time)*...)` 给耳朵、腿、身体和手臂加轻微动画。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing。
+眼睛和嘴部有状态变化：`pupdist` 保存瞳孔距离，后续用于把瞳孔渲染成深色；嘴巴在两种 SDF 形态间用时间 `gg` 混合。`floordist()` 加入地面，`f()` 取兔子和地面的最小距离。
 
-- GLSL 行数：246
-- GLSL 字节数：5715
-- 主要函数名：`ambientOcclusion`, `cylinder`, `f`, `floordist`, `mainImage`, `rabdist`, `rotmat`, `sceneDist`, `sceneNorm`, `smax`, `smin`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 2
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+主函数进行最多 100 步 sphere tracing。命中后用有限差分 `sceneNorm()` 求法线，`ambientOcclusion()` 做 18 步沿法线采样。光照很轻量：方向光差分、环境/反弹色、地面 AO、兔身 Fresnel 高光和橙色背景混合。
 
 Pass 结构如下：
 
@@ -49,24 +34,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-[SH18] Rabbit Character 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、path tracing / ray tracing。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个用 SDF 平滑布尔组合搭出来的卡通角色 shader。它展示了如何从基础球/胶囊/圆柱形状拼出有表情、有轻微动作的兔子，而不依赖模型资源。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
+- 角色 SDF 可以用左右对称和 `smin` 大幅减少形体函数数量。
+- 对耳朵、腿、嘴巴这类部位做局部坐标旋转，比整体骨骼系统轻很多。
+- 用全局变量记录特殊部位距离，例如 `pupdist`，可在命中后决定材质颜色。
+- AO + 反弹环境色足以让白色卡通角色不显得扁平。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000128-XlccWH-_SH18_Rabbit_Character/thumbnail.jpg
-- no external media dependency detected
+- 角色构造高度手写，扩展到复杂角色需要大量局部坐标和 SDF 调参。
+- 没有纹理、骨骼或物理动画，动作只是周期性形变。
+- 版权许可没有在源码中明确列出，复用前应按原作者/页面信息再次确认。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 与其他 SDF character、cartoon、smooth union 条目建立交叉引用。
+- 可提取“眼睛/嘴巴/牙齿材质分离”的角色建模技巧。
+- 前端可在详情中标注这是单 pass、无外部资产的角色样本。
 
 ## 结构化初稿来源
 

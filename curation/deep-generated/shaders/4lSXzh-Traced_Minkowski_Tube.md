@@ -8,38 +8,23 @@ source_url: https://www.shadertoy.com/view/4lSXzh
 local_folder: assets/love-top-1000/000140-4lSXzh-Traced_Minkowski_Tube
 thumbnail: assets/love-top-1000/000140-4lSXzh-Traced_Minkowski_Tube/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_minkowski_tube_no_raymarch
 draft_source: curation/generated/shaders/4lSXzh-Traced_Minkowski_Tube.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Traced Minkowski Tube 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+画面是一个向前延伸的圆角方形隧道，内壁覆盖类似 Voronoi 蜂窝的红橙色块，中心逐渐变暗。它看起来像 raymarched tunnel，但作者明确强调：这个版本不使用 ray marching，而是解析求交后做 3D 函数映射和光照。
 
-原始标签包括：raytracing, voronoi, tunnel, oldschool。
-
-原始描述线索：A point lit, rounded square tunnel, produced without the use of ray marching.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：raytracing, voronoi, tunnel, oldschool。它适合作为“老式 tunnel demo 如何提升到带 3D 法线/点光照”的教学样本。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+单 Image pass。源码开头有很长注释，说明核心思想：当相机 `ro.xy` 固定在原点、沿 z 前进时，内圆柱的交点距离可以近似写成 `1/length(rd.xy)`。本 shader 将圆柱距离换成 Minkowski 距离，用 `power=6` 和 `scale=vec2(.75,1)` 得到圆角方形截面：
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；postprocess: postprocess / screen filter。
+`sDist = 1.0 / pow(dot(pow(abs(rd.xy)*scale, power), vec2(1)), 1/power)`。
 
-- GLSL 行数：220
-- GLSL 字节数：11206
-- 主要函数名：`Voronesque`, `mainImage`, `rot`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 0
-- noiseMentions: 21
-- raymarchMentions: 0
-- sdfMentions: 9
-- lightingMentions: 6
-- derivativeMentions: 3
+交点 `sp = vec3(0,0,iTime*2) + rd*sDist`，法线由 Minkowski surface 的导数近似得到。`Voronesque()` 是一个 simplex/tetrahedron 风格的 3D Voronoi 近似函数，用同一个值同时做颜色、bump gradient 和反射环境假信息。光照使用相机前方一点光源，包含距离衰减、diffuse、specular 和假反射。
 
 Pass 结构如下：
 
@@ -49,26 +34,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-Traced Minkowski Tube 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、Voronoi / cellular。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个解析求交的圆角方形 tunnel shader。它不用循环步进，而是把 oldschool cylinder tunnel 的交点公式推广到 Minkowski 截面，再用 3D Voronesque 函数给内壁上色和 bump。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 对规则 tunnel，先找解析交点比 raymarch 更便宜。
+- 通过 Minkowski power 可以在圆形、圆角方形和更硬边界之间调形状。
+- 同一个 3D procedural function 可同时驱动 albedo、bump 和伪反射，让效果成本很低。
+- 法线来自解析 surface derivative，再叠加 bump gradient，比屏幕空间假光照更稳定。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000140-4lSXzh-Traced_Minkowski_Tube/thumbnail.jpg
-- no external media dependency detected
+- 相机假设强：`ro.xy` 固定在隧道中心，这让解析公式简单，但限制了自由飞行。
+- 只适合规则 tube/tunnel 类结构，不能直接替代通用 SDF raymarch。
+- Voronesque 是低成本近似，不是严格 Voronoi，边界质量服务于视觉而非几何精度。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 把该条和传统 cylindrical tunnel、raymarched tunnel、Voronoi bump 交叉引用。
+- 可补一张 `rd -> sDist -> sp -> uv/function` 的解析流程图。
+- 检索标签里应突出“无 raymarch / analytic tunnel intersection”。
 
 ## 结构化初稿来源
 

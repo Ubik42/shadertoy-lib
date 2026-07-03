@@ -8,38 +8,23 @@ source_url: https://www.shadertoy.com/view/4sB3D1
 local_folder: assets/love-top-1000/000127-4sB3D1-Lanterns
 thumbnail: assets/love-top-1000/000127-4sB3D1-Lanterns/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_grid_lanterns_restricted
 draft_source: curation/generated/shaders/4sB3D1-Lanterns.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Lanterns 主要归入 uncategorized: 未归类视觉效果。
+画面是一片程序化灯笼/发光球森林：大量竖杆和球形灯头在暗背景中延伸，近处橙红色灯体非常明亮，远处逐渐雾化。它像一片抽象的夜间发光装置，而不是具体自然场景。
 
-原始标签包括：procedural, 3d, raytracing, grid。
-
-原始描述线索：Another example of using a 2D grid to accelerate raytracing (of procedural content in this case). The lighting is shadowless this time, that's why it's fast. The ambient occlusion is half-procedural, half-analytical.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述说明这是用 2D grid 加速 procedural content raytracing 的例子，光照无阴影所以速度快，ambient occlusion 半程序化半解析。源码顶部含非常严格的 iq 版权声明：只允许教育用途链接和未修改截图，不可托管/分发/改作/训练 AI 等。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+单 Image pass。`makeSphere(pos)` 用 grid cell 坐标 hash 出每个灯笼的位置、高度、半径和轻微动画；同一个 cell 还通过 `makeColor()` 和 `makeEmission()` 生成材质颜色和间歇发光强度。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；audio-reactive: audio / sound reactive。
+`castRay(ro, rd)` 是性能核心：它在 xz 平面上做 2D DDA grid traversal，最多走 24 个 cell。每个 cell 只测试一个 procedural sphere 和一个竖直 cylinder/stem。命中后返回 `vec4(distance, hitType, cellX, cellZ)`，`hitType` 区分球、杆和地面。
 
-- GLSL 行数：312
-- GLSL 字节数：9443
-- 主要函数名：`calcNormal`, `cameraPath`, `castRay`, `emmSphere`, `hash1`, `hash2`, `hash3`, `hash4`, `mainImage`, `makeColor`, `makeEmission`, `makeSphere`, `occSphere`, `palette`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 2
-- noiseMentions: 0
-- raymarchMentions: 2
-- sdfMentions: 0
-- lightingMentions: 7
-- derivativeMentions: 0
+着色阶段先计算命中物体的法线和材质，再混合两类遮蔽：一类是根据高度/法线的 procedural occlusion，另一类是 `occSphere()` 对邻近 cell 球体的解析 ambient occlusion。直接光照不是 shadow ray，而是 `emmSphere()` 对周围 8 邻域和本 cell 的发光球进行解析贡献累积。主函数还根据 `HW_PERFORMANCE` 在 2 和 8 个 VIS samples 间切换，并加入 DOF/镜头路径。
 
 Pass 结构如下：
 
@@ -49,25 +34,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-Lanterns 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading、path tracing / ray tracing。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个使用 2D grid DDA 加速程序化灯笼场景的 raytracing 示例。每个格子隐式生成一盏灯，射线按格子遍历，只测试当前格子的球/杆，再用邻域解析公式近似 AO 和发光贡献。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 无限/大规模重复对象场景可以用 grid traversal，只生成当前访问 cell 的几何。
+- 将 cell id 作为随机种子，可让物体位置、大小、颜色和发光保持稳定。
+- 周围格子的球体可用解析 AO/lighting 近似，避免发射大量 shadow rays。
+- `HW_PERFORMANCE` 控制采样数，适合给复杂 shader 做质量/性能分级。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000127-4sB3D1-Lanterns/thumbnail.jpg
-- no external media dependency detected
+- 版权限制非常强，只应作为学习和引用 URL 使用；不要复制、改作、训练或直接集成。
+- 光照是 shadowless 的解析近似，真实遮挡和全局光照都被省略。
+- 每个 cell 只有一盏灯，结构规则性较强，变化主要来自 hash。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 在知识库 rights 标记中突出“强限制，仅教育引用”。
+- 与 grid traversal、procedural instancing、sphere AO 条目互链。
+- 若前端展示源码，应提示该条不可作为生成/改写素材直接复用。
 
 ## 结构化初稿来源
 

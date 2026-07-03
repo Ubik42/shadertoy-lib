@@ -7,9 +7,9 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Initial-analysis drafts: 203
+- Initial-analysis drafts: 195
 - P0: 0
-- P1: 72
+- P1: 64
 - P2: 131
 
 ## Priority Counts
@@ -17,17 +17,17 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 72 |
+| P1 | 64 |
 | P2 | 131 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| new-batch-tail | 121 |
-| new-batch-mid-ranked | 75 |
-| complex-technique | 69 |
-| multi-pass-feedback | 40 |
+| new-batch-tail | 120 |
+| new-batch-mid-ranked | 68 |
+| complex-technique | 61 |
+| multi-pass-feedback | 39 |
 | audio-runtime | 10 |
 | new-batch-top-ranked | 7 |
 | media-runtime | 5 |
@@ -39,14 +39,6 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 | Priority | Score | Sequence | Shader | ID | Categories | Reasons |
 |---|---:|---:|---|---|---|---|
-| P1 | 46 | 732 | [Traced Minkowski Tube<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/4lSXzh-Traced_Minkowski_Tube.md) | 4lSXzh | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 732).<br>Path tracing / ray tracing draft needs first-pass source explanation. |
-| P1 | 46 | 737 | [Triangulated Heightfield Trick<br>路径追踪与真实感渲染](../curation/deep-generated/shaders/XlcBRX-Triangulated_Heightfield_Trick.md) | XlcBRX | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 737).<br>Path tracing / ray tracing draft needs first-pass source explanation. |
-| P1 | 46 | 755 | [CoordSys - intersection<br>CoordSys - intersection 相关的程序视觉效果](../curation/deep-generated/shaders/lsfGDB-CoordSys_-_intersection.md) | lsfGDB | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 755).<br>Path tracing / ray tracing draft needs first-pass source explanation. |
-| P1 | 46 | 825 | [[SH18] Rabbit Character<br>[SH18] Rabbit Character 是一个以程序几...](../curation/deep-generated/shaders/XlccWH-_SH18_Rabbit_Character.md) | XlccWH | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 825).<br>Path tracing / ray tracing draft needs first-pass source explanation. |
-| P1 | 46 | 829 | [Simple path tracer<br>Simple path tracer 相关的程序视觉效果](../curation/deep-generated/shaders/4tl3z4-Simple_path_tracer.md) | 4tl3z4 | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 829).<br>Path tracing / ray tracing draft needs first-pass source explanation. |
-| P1 | 46 | 834 | [UV Mapping Truchet Tiles<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/NddGzH-UV_Mapping_Truchet_Tiles.md) | NddGzH | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 834).<br>Path tracing / ray tracing draft needs first-pass source explanation. |
-| P1 | 46 | 839 | [Lanterns<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/4sB3D1-Lanterns.md) | 4sB3D1 | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 839).<br>Path tracing / ray tracing draft needs first-pass source explanation. |
-| P1 | 46 | 859 | [Eroded Terrain Noise<br>程序化自然地形或植被场景](../curation/deep-generated/shaders/MtGcWh-Eroded_Terrain_Noise.md) | MtGcWh | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 859).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
 | P1 | 46 | 875 | [Kleinian Seahorse<br>分形结构或迭代形体效果](../curation/deep-generated/shaders/Ns2fzy-Kleinian_Seahorse.md) | Ns2fzy | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 875).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
 | P1 | 46 | 896 | [Cube Castle<br>程序化自然地形或植被场景](../curation/deep-generated/shaders/DtBGzt-Cube_Castle.md) | DtBGzt | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 896).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
 | P1 | 46 | 979 | [Glowing Offset Triangles<br>火焰、能量或发光体效果](../curation/deep-generated/shaders/flt3zl-Glowing_Offset_Triangles.md) | flt3zl | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 979).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
@@ -159,5 +151,13 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P2 | 28 | 851 | [Ohanami Stipple<br>程序化自然地形或植被场景](../curation/deep-generated/shaders/4tVcWR-Ohanami_Stipple.md) | 4tVcWR | multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 851).<br>Multi-pass or feedback shader needs pass role breakdown. |
 | P2 | 28 | 868 | [Cube Circle Sketch<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/3dtBWX-Cube_Circle_Sketch.md) | 3dtBWX | multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 868).<br>Multi-pass or feedback shader needs pass role breakdown. |
 | P2 | 28 | 874 | [Curved Surface Reflection<br>Curved Surface Reflection 相关的程序...](../curation/deep-generated/shaders/msjXDR-Curved_Surface_Reflection.md) | msjXDR | multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 874).<br>Multi-pass or feedback shader needs pass role breakdown. |
-| ... | ... | ... | ... | ... | ... | 83 more in JSON report |
+| P2 | 28 | 881 | [Stateless Fight<br>图像后处理或屏幕滤镜效果](../curation/deep-generated/shaders/tslGz7-Stateless_Fight.md) | tslGz7 | multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 881).<br>Multi-pass or feedback shader needs pass role breakdown. |
+| P2 | 28 | 899 | [Pixel Art Aesthetics<br>Pixel Art Aesthetics 相关的程序视觉效果](../curation/deep-generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md) | tt3yR2 | multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 899).<br>Multi-pass or feedback shader needs pass role breakdown. |
+| P2 | 28 | 901 | [The Exorcist<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/ftGSDV-The_Exorcist.md) | ftGSDV | multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 901).<br>Multi-pass or feedback shader needs pass role breakdown. |
+| P2 | 28 | 915 | [HardSurface Sphere [2]<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/fdGfW1-HardSurface_Sphere_2_.md) | fdGfW1 | multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 915).<br>Multi-pass or feedback shader needs pass role breakdown. |
+| P2 | 28 | 933 | [post: bokeh blur, octagon 4pass<br>屏幕空间后处理效果](../curation/deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md) | lst3Df | multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 933).<br>Multi-pass or feedback shader needs pass role breakdown. |
+| P2 | 28 | 939 | [Mycorrhizae [294]<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/33VGzW-Mycorrhizae_294_.md) | 33VGzW | multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 939).<br>Multi-pass or feedback shader needs pass role breakdown. |
+| P2 | 28 | 942 | [Reservoir sampling<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/stVfWc-Reservoir_sampling.md) | stVfWc | multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 942).<br>Multi-pass or feedback shader needs pass role breakdown. |
+| P2 | 28 | 952 | [Hangman+Alphabet Recognizer CNN<br>程序视觉效果与 shader 技法](../curation/deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) | mtKGDw | multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 952).<br>Multi-pass or feedback shader needs pass role breakdown. |
+| ... | ... | ... | ... | ... | ... | 75 more in JSON report |
 

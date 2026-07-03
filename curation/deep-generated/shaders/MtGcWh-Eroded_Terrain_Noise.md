@@ -8,68 +8,51 @@ source_url: https://www.shadertoy.com/view/MtGcWh
 local_folder: assets/love-top-1000/000125-MtGcWh-Eroded_Terrain_Noise
 thumbnail: assets/love-top-1000/000125-MtGcWh-Eroded_Terrain_Noise/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_eroded_terrain_noise_mit_mixed
 draft_source: curation/generated/shaders/MtGcWh-Eroded_Terrain_Noise.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Eroded Terrain Noise 主要归入 terrain-nature: 地形 / 自然景观；abstract-pattern: 抽象图案 / 程序纹理。
+默认画面是灰度 heightmap：中心向外放射出像水流侵蚀形成的细密沟壑，视觉上接近侵蚀地形的高度/法线图。源码注释说明注释掉 `#define HEIGHTMAP` 后可以看 3D terrain visualization，打开 `SHADED` 可做基本着色。
 
-原始标签包括：noise, raytrace, derivative, erosion。
-
-原始描述线索：This is an experiment in generating noise that looks like eroded terrain. comment "#define HEIGHTMAP" to see 3D visualization. Uncomment "#define SHADED" to apply basic lighting and colour to the heightmap
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：noise, raytrace, derivative, erosion。它更像 procedural noise 研究样本，而不是完成的景观渲染。
 
 ## 代码理解
 
-代码结构初判为 buffer + image，复杂度为 medium。
+这是 Buffer A + Image 两段结构。Buffer A 生成高度和法线数据：`noised()` 来自 iq 的 2D gradient noise with analytic derivatives，返回 value 和导数；`erosion()` 改写自 guil 的 Gavoronoise，加入方向输入并返回解析导数。`mountain()` 先用 fbm 生成基础高度和斜率，再取导数 curl 得到“沿坡下流”的方向，把这个方向传给多层 erosion noise，并让后一层方向受前一层 erosion 导数影响，形成分叉沟壑。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；height-field: height-field / terrain tracing；procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；texture-sampling: texture / media sampling。
-
-- GLSL 行数：249
-- GLSL 字节数：8816
-- 主要函数名：`erosion`, `hash`, `lerp`, `mainImage`, `map`, `march`, `mountain`, `noised`
-
-- bufferReads: 0
-- textureSamples: 5
-- loops: 5
-- noiseMentions: 25
-- raymarchMentions: 2
-- sdfMentions: 2
-- lightingMentions: 1
-- derivativeMentions: 10
+Buffer A 输出 `vec4(h.xyz,1)`，其中 x 是高度，y/z 近似法线或导数编码。Image pass 默认 `#define HEIGHTMAP`，所以直接显示 `texture(iChannel0, uv).xxxw`。如果关闭 HEIGHTMAP，`march()` 会从一个固定相机沿高度图步进，做极简 3D heightfield visualization；如果打开 `SHADED`，则按高度分层调色并用法线做简单光照。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
+| Image | image | `image.glsl` | 0:buffer Buffer A | 0:4dfGRr |
 | Buffer A | buffer | `buffer_a.glsl` | - | 0:4dXGR8 |
 
 ## 重写简介
 
-Eroded Terrain Noise 是一个程序化自然地形或植被场景。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、height-field / terrain tracing、procedural noise / fbm、Voronoi / cellular。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个用解析导数噪声模拟侵蚀沟壑的 procedural terrain noise 样本。Buffer A 负责生成高度和导数，Image 默认展示灰度 heightmap，也可切换为简单 3D terrain 或着色高度图。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用高度场求交和法线估计构造地形、水面或海面。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 先生成带解析导数的基础 terrain，再用导数方向驱动 erosion noise，可得到顺坡流动的沟壑。
+- 每一层 erosion 的导数继续影响下一层方向，可以自然产生分叉结构。
+- 高度、导数/法线一起写入 buffer，便于后续渲染 pass 做 shading 或 terrain march。
+- 用宏在 heightmap、3D visualization、shaded map 间切换，适合算法实验文档化。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000125-MtGcWh-Eroded_Terrain_Noise/thumbnail.jpg
-- no external media dependency detected
+- Buffer A 主体为 MIT，但 `erosion()` 改写自 CC BY-NC-SA 3.0 的 Gavoronoise，复用时要区分组件授权。
+- 默认输出只是 heightmap，不是完整地形场景；3D 模式也只是简单步进展示。
+- `march()` 固定 0.001 步长、最多 1400 步，主要用于调试而非高性能 terrain renderer。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 在知识库中标记“MIT + CC BY-NC-SA adapted component”的混合授权。
+- 把 analytic derivative noise、Gavoronoise、erosion direction 三者关系拆成学习笔记。
+- 可生成 heightmap/3D/shaded 三种模式截图，帮助人类理解宏开关。
 
 ## 结构化初稿来源
 

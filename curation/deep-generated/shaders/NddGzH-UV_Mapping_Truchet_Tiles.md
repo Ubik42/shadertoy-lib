@@ -8,38 +8,23 @@ source_url: https://www.shadertoy.com/view/NddGzH
 local_folder: assets/love-top-1000/000128-NddGzH-UV_Mapping_Truchet_Tiles
 thumbnail: assets/love-top-1000/000128-NddGzH-UV_Mapping_Truchet_Tiles/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_uv_truchet_tiles_restricted
 draft_source: curation/generated/shaders/NddGzH-UV_Mapping_Truchet_Tiles.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：UV Mapping Truchet Tiles 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例；abstract-pattern: 抽象图案 / 程序纹理；creature-character: 生物 / 角色 / 有机体。
+画面是复杂的三维 Truchet 管状结构：大量弧形管段互相穿插，表面有黑白纹路和彩色齿轮/圆弧图案，整体像高密度的 Lisa Frank 贴纸风格分形雕塑。视觉核心是“曲面上的图案映射”，不是单纯的几何管道。
 
-原始标签包括：raymarching, uv, truchet, tiles。
-
-原始描述线索：Thank you @Fabrice for helping me though this beast - wanted to share / Doing a UV map on a tile set made my head cave in but wow!! ( Kind of looking like a Lisa Frank sticker)
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述说明作者想分享如何给 tile set 做 UV map，并感谢 Fabrice。源码标明 CC BY-NC-SA 3.0。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+单 Image pass。`drep()` 对空间做三维重复，`truchet()` 用两个 torus SDF 组成一块 Truchet 管段，`map()` 在两个互相旋转的 repeated domain 中选最近的管段，并把命中的局部坐标 `hit`、tile id `sid`、checker 和方向 `sdir` 存到全局变量。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；texture-sampling: texture / media sampling。
+`render()` 做最多 150 步 raymarch。命中后，关键不是普通着色，而是从命中的局部 Truchet arc 反推出 UV：先比较 `hp-hlf` 和 `hp+hlf` 找最近 arc center，再用 `atan(g3.y,g3.x)` 得到管截面角，用 `atan(hp.z, length(g3.yx)-hlf)` 得到沿 Truchet 弧线的角，组成 `uv = vec2(angle, gz)`。然后在这个 UV 上生成小圆、齿轮、棋盘、旋转图案和 hue 颜色。
 
-- GLSL 行数：373
-- GLSL 字节数：9819
-- 主要函数名：`box`, `drep`, `gear`, `hash21`, `hue`, `mainImage`, `map`, `normal`, `render`, `rot`, `torus`, `truchet`
-
-- bufferReads: 0
-- textureSamples: 1
-- loops: 3
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 13
-- lightingMentions: 7
-- derivativeMentions: 0
+主函数支持鼠标旋转视角，默认镜头固定。它做两次 bounce：第一次命中会更新 `ref` 和 `FC`，第二次用于反射/雾化混合，最终 gamma 校正输出。
 
 Pass 结构如下：
 
@@ -49,24 +34,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-UV Mapping Truchet Tiles 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、path tracing / ray tracing。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个重点研究 Truchet 管段 UV mapping 的 raymarch shader。它先用重复 torus 生成曲面，再在命中点局部求最近 arc，推导出管截面角和弧线方向角，把二维图案稳定贴到曲面上。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
+- 对 Truchet arc 做贴图时，必须先确定最近的 arc center，否则 UV 会跳变。
+- `atan()` 可把管截面角和沿弧方向都转成连续 UV 轴。
+- raymarch 命中时保存全局局部坐标/方向/id，是复杂材质计算的实用技巧。
+- 两次反射 bounce 加上 fog，可以让抽象图案结构有更强空间深度。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000128-NddGzH-UV_Mapping_Truchet_Tiles/thumbnail.jpg
-- no external media dependency detected
+- CC BY-NC-SA 3.0 授权限制，复用时要保留署名、非商业和相同方式共享要求。
+- 源码大量依赖全局变量承载命中状态，可读性不如显式结构体。
+- `^^` 写法依赖 GLSL 布尔异或语义，本地编译链需要确认兼容。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 将该条纳入“procedural UV mapping on SDF surfaces”学习路径。
+- 可补图说明 nearest arc、tube angle、arc angle 三步如何组成 UV。
+- 本地 renderer 需抽检 `^^`、反射 bounce 和鼠标旋转是否正常。
 
 ## 结构化初稿来源
 

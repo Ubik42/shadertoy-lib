@@ -8,38 +8,23 @@ source_url: https://www.shadertoy.com/view/lsfGDB
 local_folder: assets/love-top-1000/000137-lsfGDB-CoordSys_-_intersection
 thumbnail: assets/love-top-1000/000137-lsfGDB-CoordSys_-_intersection/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_coord_system_intersection_mit
 draft_source: curation/generated/shaders/lsfGDB-CoordSys_-_intersection.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：CoordSys - intersection 主要归入 uncategorized: 未归类视觉效果。
+画面是黑底中一组半透明、旋转的彩色圆盘/环形光斑。多个 disk 分布在三维空间中，互相叠加出亮黄、橙、绿的光晕，看起来像抽象的 lens flare 或发光粒子系统。
 
-原始标签包括：3d, raytracing, intersection, disk。
-
-原始描述线索：Spinning disks
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：3d, raytracing, intersection, disk。源码包含 MIT License，适合作为可复用的射线-局部坐标系相交教学样本。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+单 Image pass。核心函数 `intersectCoordSys(ro, rd, dc, du, dv)` 求射线与一个由中心 `dc`、局部基向量 `du/dv` 定义的平面坐标系的相交，返回 `vec3(t, s, r)`：`t` 是射线距离，`s/r` 是落点在局部坐标系中的二维坐标。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing。
+启用版本用三重积和 3x3 线性系统直接求解：分母是 `dot(cross(dv,du), rd)`，分子分别用 `cross(du,dv)`、`cross(oc,du)`、`cross(dv,oc)` 组合。源码还保留了 plane + projection 的更快但不那么优雅版本。
 
-- GLSL 行数：113
-- GLSL 字节数：3875
-- 主要函数名：`hash3`, `intersectCoordSys`, `mainImage`, `render`, `shade`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+`render()` 循环 32 个 disk。每个 disk 的中心由 `hash3(i)` 随机生成，方向基向量由中心向量构造。若 `dot(tmp.yz,tmp.yz)<1.0 && tmp.x>0.0`，说明射线命中单位圆盘，就调用 `shade()` 根据局部半径、角度和 disk id 生成旋转环纹颜色并加到累积颜色上。
 
 Pass 结构如下：
 
@@ -49,24 +34,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-CoordSys - intersection 是一个CoordSys - intersection 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、path tracing / ray tracing。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个展示“射线与任意局部二维坐标系相交”的 iq 教学 shader。它不需要 SDF，直接把射线交点变成 disk 局部坐标，再在局部坐标中画环形纹理。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 对平面贴花、disk、portal、billboard，直接求局部坐标比三维 raymarch 更高效。
+- 返回 `t,s,r` 的 intersector 可以同时解决命中排序和局部 UV。
+- 多个透明 disk 可用简单 additive 累积实现发光光斑效果。
+- 保留“优雅线性系统版”和“plane projection 快速版”便于教学对比。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000137-lsfGDB-CoordSys_-_intersection/thumbnail.jpg
-- no external media dependency detected
+- 没有深度排序和真实透明混合，颜色只是简单加和。
+- disk 没有遮挡和阴影，适合抽象可视化而非真实场景。
+- 如果局部基向量接近平行或射线接近平面，数值稳定性需要额外保护。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 将本条加入“iq intersectors / ray-surface intersection”学习链。
+- 前端可把它作为 MIT 许可、可安全复用的几何交点样本标注。
+- 可补一张 `dc/du/dv` 局部坐标系示意图。
 
 ## 结构化初稿来源
 
