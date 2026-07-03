@@ -37,3 +37,12 @@ Buffer A 是连续元胞自动机反馈。每个像素保存三通道状态，�
 - 图案高度依赖初始噪声和参数，难以精确控制局部分支。
 - 单张截图不能表达它的时间演化过程。
 
+## 二次复查记录
+
+- 复查日期：2026-07-03
+- 队列原因：P1 来自 complex-technique、interaction-audit、multi-pass feedback 和 preview-capability-gap；需要把连续 CA 状态、reset 和视觉化输出分开记录。
+- Pass / 状态结构：Buffer A 读取噪声 texture、keyboard 和自身历史 buffer，维护三通道连续状态；Image 读取 Buffer A 并显示归一化后的 `norm.z`。没有模型、视频、musicstream、sound 或 volume。
+- 核心算法：Buffer A 读取 3x3 邻域，计算三通道 laplacian、curl 与 divergence。`curl` 经过 `pow(abs(curl), pwr)` 变成旋转角，状态向量被局部旋转；laplacian、divergence 和 laplacian of divergence 控制扩散/收缩，前 10 帧或 space reset 时用噪声重新初始化。
+- 资源判断：外部 texture 只是初始化噪声；核心图案来自反馈自动机。keyboard 只负责 reset，视觉主体不依赖媒体资源。
+- 当前预览问题：静态截图不能表现枝状图案的生成过程；前端最好支持时间序列预览或 reset 前后对比。
+- 知识库用途：适合作为“continuous cellular automata”“curl/divergence 反馈纹理”“viscous fingering visual approximation”“黑白状态场可视化”的案例。

@@ -36,3 +36,13 @@ Image pass 只有 73 行，用 fbm 生成海面反射/天空/月亮，作为音�
 - 音符序列硬编码，可编辑性弱。
 - 图像和音乐耦合较浅，视觉不随音符结构明显变化。
 - 主要价值在音乐编码，不应只按“海面 shader”分类。
+
+## 二次复查记录
+
+- 复查日期：2026-07-03
+- 队列原因：P1 来自 complex-technique、media-runtime-audit 和 top-200 audit；需要明确这是本地 Sound pass 程序音乐，不是外部 musicstream 缺口。
+- Pass / 状态结构：Image pass 读取两张 texture，绘制月夜海面、天空和月亮；Sound pass 无输入，`mainSound()` 直接合成左右声道。没有 buffer、模型、视频、musicstream 或 volume。
+- 核心算法：`instrument(freq,time)` 生成主音色；`mainSound()` 以不同左右权重混合 `doChannel1()` 与 `doChannel2()`。宏 `D(a)` 通过累加 duration 压缩乐谱时间片，同一个 channel 内允许多个音符在同一时间段叠加，形成更紧凑的 polyphony。
+- 资源判断：音频完全由 `sound.glsl` 生成，当前工程支持 sound pass 时可以本地发声；这不是爬虫没拉到音乐资源。Image 只是音乐主题背景。
+- 当前预览问题：静态截图只能证明海面背景，无法体现核心程序音乐；前端若要学习本条，应该展示 Sound pass 源码、播放/导出音频和 waveform/谱面摘要。
+- 知识库用途：适合作为“Shadertoy Sound pass 编曲”“duration 宏压缩乐谱”“polyphonic procedural music”“视觉背景与程序音乐分离”的案例。

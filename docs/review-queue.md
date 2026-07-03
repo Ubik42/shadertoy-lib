@@ -5,31 +5,31 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 663
-- Queued records: 337
+- Queued records: 333
 - P0: 0
-- P1: 124
-- P2: 213
+- P1: 119
+- P2: 214
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 124 |
-| P2 | 213 |
+| P1 | 119 |
+| P2 | 214 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| complex-technique | 229 |
+| complex-technique | 225 |
 | top-200-audit | 200 |
-| multi-pass-feedback | 167 |
-| second-pass-reviewed | 125 |
-| preview-capability-gap | 105 |
+| multi-pass-feedback | 163 |
+| second-pass-reviewed | 126 |
+| preview-capability-gap | 101 |
 | media-runtime-audit | 94 |
-| interaction-audit | 58 |
 | missing-media | 56 |
+| interaction-audit | 54 |
 | preview-or-render-issue | 51 |
 | rights-risk-review | 20 |
 
@@ -79,12 +79,7 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 48 | [iResolution, iMouse, iDate, etc<br>Shadertoy 调试与工具面板](../curation/deep-generated/shaders/llySRh-iResolution_iMouse_iDate_etc.md) | llySRh | interaction-audit, media-runtime-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 116).<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 48 | [Fluid Mosaic<br>流体驱动的自修复 Voronoi 粒子 shader](../curation/deep-generated/shaders/MlVfDR-Fluid_Mosaic.md) | MlVfDR | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs second-pass explanation. |
 | P1 | 47 | [Path traced GI<br>多 buffer path traced GI 实验](../curation/deep-generated/shaders/Wt3XRX-Path_traced_GI.md) | Wt3XRX | complex-technique, multi-pass-feedback, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_code_preview_limited.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
-| P1 | 46 | [Music - Pirates<br>以程序音乐为核心的 shader](../curation/deep-generated/shaders/ldXXDj-Music_-_Pirates.md) | ldXXDj | complex-technique, media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 50).<br>Simulation / fluid topic needs second-pass explanation.<br>Contains sound pass; needs audio render/listening sample. |
 | P1 | 46 | [Screen Space Horizon GI<br>基于屏幕空间 horizon integral 的多反弹 GI...](../curation/deep-generated/shaders/dsGBzW-Screen_Space_Horizon_GI.md) | dsGBzW | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 198).<br>Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation. |
-| P1 | 46 | [Viscous Fingering<br>流体感连续元胞自动机 shader](../curation/deep-generated/shaders/Xst3Dj-Viscous_Fingering.md) | Xst3Dj | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
-| P1 | 46 | [Displacement with Dispersion<br>由反馈动力系统驱动的色散位移 shader](../curation/deep-generated/shaders/4ldGDB-Displacement_with_Dispersion.md) | 4ldGDB | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
-| P1 | 46 | [Kerr Newman Black Hole<br>以 Kerr-Newman 时空为核心的实时黑洞渲染器](../curation/deep-generated/shaders/wXdfzj-Kerr_Newman_Black_Hole.md) | wXdfzj | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
-| P1 | 46 | [Anisotropic Blur Image Warp<br>由向量场驱动的各向异性图像模糊/扭曲 shader](../curation/deep-generated/shaders/ldcSDB-Anisotropic_Blur_Image_Warp.md) | ldcSDB | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 46 | [Emergence of life<br>粒子-流体-黏菌混合的多 buffer 生命涌现模拟](../curation/deep-generated/shaders/Wt2BR1-Emergence_of_life.md) | Wt2BR1 | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 46 | [Wait.. what? CyberTruck!<br>手工 SDF 建模的 Cybertruck 霓虹展示](../curation/deep-generated/shaders/wdGXzK-Wait.._what_CyberTruck_.md) | wdGXzK | media-runtime-audit, missing-media, preview-capability-gap, rights-risk-review | Preview capability is missing-media.<br>1 missing media input(s).<br>Uses music/musicstream FFT input. |
 | P1 | 46 | [Crowdy waves 2<br>多 buffer 的 Voronoi 粒子追踪 shader](../curation/deep-generated/shaders/3ty3Dy-Crowdy_waves_2.md) | 3ty3Dy | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
@@ -117,5 +112,10 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 42 | [Suture Fluid<br>二维反馈状态场的假流体系统](../curation/deep-generated/shaders/XddSRX-Suture_Fluid.md) | XddSRX | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 108).<br>Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation. |
 | P1 | 42 | [Trailing the Twinkling Tunnel ..<br>极简 gyroid 隧道 audiovis shader](../curation/deep-generated/shaders/WfcGWj-Trailing_the_Twinkling_Tunnel_...md) | WfcGWj | complex-technique, media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 131).<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Contains sound pass; needs audio render/listening sample. |
 | P1 | 42 | [Turn n' Burn<br>多 pass 飞行演示 shader](../curation/deep-generated/shaders/MlscWX-Turn_n_Burn.md) | MlscWX | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| ... | ... | ... | ... | ... | 257 more in JSON report |
+| P1 | 42 | [Copper / Flesh<br>用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验](../curation/deep-generated/shaders/WljSWz-Copper_Flesh.md) | WljSWz | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P1 | 42 | [Protoplanetary disk<br>圆柱包围内的体积尘埃盘 renderer](../curation/deep-generated/shaders/MdtGRl-Protoplanetary_disk.md) | MdtGRl | complex-technique, interaction-audit, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P1 | 42 | [Fractal Explorer DOF<br>交互式分形浏览器](../curation/deep-generated/shaders/MdyGRW-Fractal_Explorer_DOF.md) | MdyGRW | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P1 | 42 | [Day at the Lake<br>Nimitz 风格 cyclic noise 湖景 shader](../curation/deep-generated/shaders/wl3czN-Day_at_the_Lake.md) | wl3czN | complex-technique, multi-pass-feedback, rights-risk-review | Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P1 | 41 | [Hybrid SDF-Voxel Traversal<br>混合 SDF 与体素 DDA 的遍历实验](../curation/deep-generated/shaders/dtVSzw-Hybrid_SDF-Voxel_Traversal.md) | dtVSzw | media-runtime-audit, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 157).<br>Deep status needs follow-up: reviewed_code_preview_failed.<br>Uses volume input. |
+| ... | ... | ... | ... | ... | 253 more in JSON report |
 

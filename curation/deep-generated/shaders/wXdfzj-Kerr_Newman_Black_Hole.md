@@ -38,3 +38,13 @@ Buffer B 一方面保存相机/键盘状态，另一方面沿用 Sonic Ether 的
 - 这是超复杂物理/数值 shader，后续值得单独写一篇“黑洞渲染管线”长文，不适合只抽成简单技巧。
 - Buffer B/C/D 和 Image 注释说明改编自 Sonic Ether 的 `Gargantua With HDR Bloom`，复用需要追溯其授权。
 - 本地截图能验证视觉输出，但没有验证所有键盘控制、白洞/裸奇点/网格等模式。
+
+## 二次复查记录
+
+- 复查日期：2026-07-03
+- 队列原因：P1 来自 complex-technique、interaction-audit、multi-pass feedback 和 preview-capability-gap；需要把 GR 核心、交互状态和 bloom 后处理链路分开归档。
+- Pass / 状态结构：Buffer A 是核心 Kerr-Newman 测地线渲染，读取 keyboard/相机状态/历史 buffer；Buffer B 读取 keyboard 与 Buffer A/B，保存相机向量、位置、时间等状态，同时执行 Sonic Ether 风格 mip/bloom 预处理；Buffer C/D 做水平/垂直高斯模糊；Image 重建 HDR bloom 并合成最终画面。
+- 核心算法：Buffer A 实现 Kerr-Schild 半径、Kerr geometry scalar/gradient、指标升降、`StepGeodesicRK4_Optimized()` 测地线 RK4 积分和 `TraceRay()` 终止/宇宙符号切换。`DiskColor()` 沿光线路径采样吸积盘，结合 Kepler 角速度、黑体温度、Doppler/引力红移、光子环 boost、喷流和噪声扰动累积颜色。
+- 资源判断：没有模型、贴图、视频、musicstream、sound 或 volume；复杂度来自纯 GLSL 数值物理和多 buffer 状态。后处理代码有 Sonic Ether 来源，需要追溯授权。
+- 当前预览问题：默认截图只覆盖一个参数状态；键盘参数调整、白洞/裸奇点/网格/喷流等模式未被自动验证。它需要单独长文和多状态截图。
+- 知识库用途：适合作为“Kerr-Newman spacetime renderer”“geodesic RK4 in GLSL”“relativistic accretion disk shading”“HDR bloom pipeline with state buffer”的高阶物理渲染案例。

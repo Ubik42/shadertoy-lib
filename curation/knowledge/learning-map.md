@@ -109,10 +109,10 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Sinuous | 用粒子和反馈伪装流体的多 pass shader | `4sGSDw` | nimitz | 304 | [doc](../deep-generated/shaders/4sGSDw-Sinuous.md) | 一个用粒子和反馈伪装流体的多 pass shader。Buffer A 在平滑噪声角度场中更新粒子速度和位置；Buffer B 遍历粒子绘制亮点，并把上一帧结果衰减反馈成拖尾；Image pass 做最终反相调色，形成浅底青绿色的丝状流线。 |
 | Campfire at night | 高完成度的夜间篝火 shader | `Wtc3W2` | Maurogik | 280 | [doc](../deep-generated/shaders/Wtc3W2-Campfire_at_night.md) | 一个高完成度的夜间篝火 shader。它用 SDF 生成木柴、火坑石块和煤炭，用重复空间与噪声扰动塑造火焰体积，再在 raymarch 中同时积分实体表面和发光介质，配合 TAA、bloom 和区域光形成真实的夜间火光。 |
 | Lattice Boltzmann | 基于格子 Boltzmann 思路的二维流体 shader | `WdyGzy` | wyatt | 271 | [doc](../deep-generated/shaders/WdyGzy-Lattice_Boltzmann_.md) | 一个基于格子 Boltzmann 思路的二维流体 shader。它用四通道存储上下左右方向的分布，通过压力梯度、速度回溯、边界交换和粘性混合推进流场，再让坐标场随流体变形输入图像，最后用法线高光和 glow 可视化。 |
-| Outrun The Rain | 雨中 synthwave 驾驶场景 | `ltccRl` | irwatts | 220 | [doc](../deep-generated/shaders/ltccRl-Outrun_The_Rain.md) | 一个雨中 synthwave 驾驶场景。Buffer A 用少量 texel 维护 64 个风吹雨滴和屏幕水痕反馈，Image pass 渲染霓虹网格地面与条纹太阳，再用水痕法线折射画面，得到挡风玻璃上雨线拖曳的效果。 |
-| Candy Crush | 把完整消除游戏塞进 Shadertoy 多 pass 的例子 | `XdtSDH` | ciberxtrem | 166 | [doc](../deep-generated/shaders/XdtSDH-Candy_Crush.md) | 一个把完整消除游戏塞进 Shadertoy 多 pass 的例子。它展示了如何用 buffer 像素当内存，保存棋盘状态、鼠标输入、动画和匹配检测，再由 Image pass 画出游戏界面。 |
-| Fractal Explorer Multi-res. | 可交互的 Mandalay 分形浏览器 | `MdV3Wz` | Dave_Hoskins | 165 | [doc](../deep-generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md) | 一个可交互的 Mandalay 分形浏览器。它把相机状态、低分辨率距离预计算和全分辨率着色拆成多 pass，用粗距离作为起点加速复杂分形 raymarch。 |
-| Anisotropic surface reconstruct | SPH 粒子各向异性液体重建 shader | `csdfD2` | michael0884 | 151 | [doc](../deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md) | SPH 粒子各向异性液体重建 shader。它用多 buffer 保存粒子、密度、力和协方差，把每个粒子重建成沿局部协方差拉伸的椭球，再通过密度法线、折射、吸收和 cubemap 反射得到透明液体表面。 |
+| Viscous Fingering | 流体感连续元胞自动机 shader | `Xst3Dj` | cornusammonis | 264 | [doc](../deep-generated/shaders/Xst3Dj-Viscous_Fingering.md) | 一个流体感连续元胞自动机 shader。它在反馈缓冲中用 3x3 邻域计算 laplacian、curl 和 divergence，再把局部状态旋转和扩散，最终把状态法线的 z 分量显示成黑白 viscous fingering 图案。 |
+| Displacement with Dispersion | 由反馈动力系统驱动的色散位移 shader | `4ldGDB` | cornusammonis | 252 | [doc](../deep-generated/shaders/4ldGDB-Displacement_with_Dispersion.md) | 一个由反馈动力系统驱动的色散位移 shader。它先在 buffer 中生成流动向量场，再在最终 pass 里沿位移方向进行多波长采样，把图像扭成带红绿蓝分离的液态玻璃效果。 |
+| Kerr Newman Black Hole | 以 Kerr-Newman 时空为核心的实时黑洞渲染器 | `wXdfzj` | baopinsui | 240 | [doc](../deep-generated/shaders/wXdfzj-Kerr_Newman_Black_Hole.md) | 一个以 Kerr-Newman 时空为核心的实时黑洞渲染器。它用 RK4 积分追踪弯曲时空中的光线，结合吸积盘体积采样、Kepler 运动、温度颜色、Doppler/引力红移、光子环增强、星空背景和 HDR bloom，生成接近物理解释的旋转带电黑洞画面。 |
+| Anisotropic Blur Image Warp | 由向量场驱动的各向异性图像模糊/扭曲 shader | `ldcSDB` | cornusammonis | 231 | [doc](../deep-generated/shaders/ldcSDB-Anisotropic_Blur_Image_Warp.md) | 一个由向量场驱动的各向异性图像模糊/扭曲 shader。它先在 buffer 中演化可交互的流场，再用这个流场为每个像素构造方向性模糊核，反复把输入图像拉伸成油画般的旋涡笔触。 |
 
 ## Topic Counts
 
@@ -120,19 +120,19 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 |---|---:|---|
 | Shader 基础与坐标系统 | 346 | [open](topics/shader-fundamentals.md) |
 | Raymarching / SDF | 472 | [open](topics/raymarching-sdf.md) |
-| Procedural Noise / fBM | 324 | [open](topics/procedural-noise.md) |
+| Procedural Noise / fBM | 325 | [open](topics/procedural-noise.md) |
 | Fractal / Folding | 114 | [open](topics/fractal-folding.md) |
 | Volumetric / Clouds / Atmosphere | 255 | [open](topics/volumetric-clouds.md) |
 | Water / Terrain / Nature | 151 | [open](topics/water-terrain-nature.md) |
 | Lighting / Materials | 449 | [open](topics/lighting-materials.md) |
 | Path Tracing / Ray Tracing | 55 | [open](topics/path-tracing.md) |
-| Postprocess / Image Filter | 235 | [open](topics/postprocessing.md) |
+| Postprocess / Image Filter | 236 | [open](topics/postprocessing.md) |
 | Multi-pass / Feedback | 197 | [open](topics/multi-pass-feedback.md) |
 | Simulation / Fluid State | 128 | [open](topics/simulation-fluid.md) |
-| Patterns / Geometry / Tiling | 251 | [open](topics/patterns-geometry.md) |
-| Space / Fire / Energy | 218 | [open](topics/space-energy.md) |
-| Audio / Sound | 151 | [open](topics/audio-sound.md) |
+| Patterns / Geometry / Tiling | 252 | [open](topics/patterns-geometry.md) |
+| Space / Fire / Energy | 220 | [open](topics/space-energy.md) |
+| Audio / Sound | 155 | [open](topics/audio-sound.md) |
 | Interaction / Game / UI | 226 | [open](topics/interaction-game-ui.md) |
 | Texture / Media Sampling | 475 | [open](topics/texture-media.md) |
-| Optimization / Code Golf | 81 | [open](topics/optimization-code-golf.md) |
-| Visual Composition / Style | 414 | [open](topics/visual-composition.md) |
+| Optimization / Code Golf | 82 | [open](topics/optimization-code-golf.md) |
+| Visual Composition / Style | 415 | [open](topics/visual-composition.md) |

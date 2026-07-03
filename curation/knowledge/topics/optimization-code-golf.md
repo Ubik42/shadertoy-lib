@@ -1,7 +1,7 @@
 # Optimization / Code Golf
 
 - Topic ID: `optimization-code-golf`
-- Indexed shaders: 81
+- Indexed shaders: 82
 - Query: `npm run knowledge:query -- --topic=optimization-code-golf --limit=12`
 
 ## Learning Use
@@ -39,6 +39,7 @@
 | Sphere Gears | 高度优化的球面齿轮 SDF shader | `tt2XzG` | iq | 295 | [doc](../../deep-generated/shaders/tt2XzG-Sphere_Gears.md) | 一个高度优化的球面齿轮 SDF shader：单个齿轮由环、齿、球壳切片、支架和轴组合而成，整个齿轮球通过对称坐标变换只评估少数代表齿轮，再用 bounding sphere、AO、soft shadow、金属高光和程序音效做成完整机械演示。 |
 | Dust [417 Chars] | 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh... | `cdG3Wd` | Xor | 294 | [doc](../../deep-generated/shaders/cdG3Wd-Dust_417_Chars_.md) | 一个把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 shader。Buffer A 负责在重复盒距离场中 raymarch 并累积尘埃亮度，Image pass 只是显示反馈结果，因此画面像一张高噪点的体积光废墟照片。 |
 | Fractured Orb | 碎裂透明球体 shader | `ttycWW` | tdhooper | 268 | [doc](../../deep-generated/shaders/ttycWW-Fractured_Orb.md) | 一个碎裂透明球体 shader。它用二十面体/十二面体顶点关系生成 buckyball 式碎片壳，再对不同波长做多次反射折射追踪，最后用景深和 tonemap 放大玻璃色散与摄影感。 |
+| Viscous Fingering | 流体感连续元胞自动机 shader | `Xst3Dj` | cornusammonis | 264 | [doc](../../deep-generated/shaders/Xst3Dj-Viscous_Fingering.md) | 一个流体感连续元胞自动机 shader。它在反馈缓冲中用 3x3 邻域计算 laplacian、curl 和 divergence，再把局部状态旋转和扩散，最终把状态法线的 z 分量显示成黑白 viscous fingering 图案。 |
 | ballpoint sketch | 粒子笔尖驱动的圆珠笔速写 shader | `ldtcWS` | flockaroo | 240 | [doc](../../deep-generated/shaders/ldtcWS-ballpoint_sketch.md) | 一个粒子笔尖驱动的圆珠笔速写 shader。它让大量粒子沿源图像亮度梯度和法线方向游走，把连续位置连成短线段并在 buffer 中累积，最后叠加纸张噪声与暗角，生成手绘街景草图。 |
 | Cosmic [256 Chars] | 256 字符级别的彩色宇宙轨道 shader | `msjXRK` | Xor | 237 | [doc](../../deep-generated/shaders/msjXRK-Cosmic_256_Chars_.md) | 一个 256 字符级别的彩色宇宙轨道 shader。它用坐标矩阵变换和 30 层 ring attenuation 构造倾斜圆盘，再用角度余弦截断成发光弧段，并用相位错开的 cos 生成霓虹色。 |
 | Mouse-Paint Eroded Mountains | 可鼠标绘制的实时侵蚀山地 shader | `sf23W1` | runevision | 237 | [doc](../../deep-generated/shaders/sf23W1-Mouse-Paint_Eroded_Mountains.md) | 一个可鼠标绘制的实时侵蚀山地 shader。用户先用笔刷塑造高度场，缓冲区再通过堆叠沟壑式侵蚀滤镜生成山脊、排水沟、雪线和植被分布，最后用地形 raymarch、海水反射和大气光照渲染成孤岛山脉。 |
@@ -65,4 +66,3 @@
 | Planet Fall | 基于球面 Fibonacci 分布的有机星球 raymarch... | `lltBWB` | iq | 184 | [doc](../../deep-generated/shaders/lltBWB-Planet_Fall.md) | 一个基于球面 Fibonacci 分布的有机星球 raymarch shader。它把球面方向映射到最近的 Fibonacci 采样点，在局部坐标中重复 capsule 形状，形成类似秋季树冠/纤维簇的球形结构，再用软阴影和环境遮蔽强化厚度。 |
 | ♫ Sailing Beyond - Hyper Tunnel | demoscene 风格的音乐隧道 shader | `4t2cR1` | patu | 182 | [doc](../../deep-generated/shaders/4t2cR1-_Sailing_Beyond_-_Hyper_Tunnel.md) | 一个 demoscene 风格的音乐隧道 shader。它用弯曲路径驱动相机和隧道轴线，用噪声扰动双圆柱形成体积壁面，再通过音乐流调节亮度和雾色，产生高速穿越彩色云隧道的效果。 |
 | Spherical voronoi | 球面 Voronoi 分布算法可视化 | `MtBGRD` | mattz | 180 | [doc](../../deep-generated/shaders/MtBGRD-Spherical_voronoi.md) | 一个球面 Voronoi 分布算法可视化。它把均匀点先放在 cube faces 上，再用 tangent warp 映射到球面，并在每个命中点附近跨面搜索候选 cell，用球面距离和二等分线画出比普通 3D lattice 更均匀的 spherical Voronoi。 |
-| Cloud raymarching | 教学型体积云 marcher | `WslGWl` | edo_m18 | 176 | [doc](../../deep-generated/shaders/WslGWl-Cloud_raymarching.md) | 一个教学型体积云 marcher。它用 FBM 密度函数定义球状云团，沿视线固定步长积分密度和透射率，必要时再沿太阳方向做短距离 light marching，展示云体渲染中 density、absorption、transmittance 和 opacity 的基本关系。 |

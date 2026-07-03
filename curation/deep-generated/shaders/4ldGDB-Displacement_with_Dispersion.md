@@ -36,3 +36,13 @@ Image pass 读取这些 buffer 得到位移方向和局部导数，再做色散�
 - 多 buffer 反馈和 64 次色散采样成本都不低。
 - 效果依赖历史帧，截图只能代表某一时刻的系统状态。
 - 这种算法更像动态滤镜/介质，不直接生成具名物体。
+
+## 二次复查记录
+
+- 复查日期：2026-07-03
+- 队列原因：P1 来自 complex-technique、interaction-audit、multi-pass feedback 和 preview-capability-gap；需要把动力系统、位移场和 chromatic dispersion 采样分层记录。
+- Pass / 状态结构：Buffer A 读取初始化 texture、keyboard 和自身历史，生成基础动态状态场；Buffer B 读取 Buffer A 并做 reverse advection/邻域推进；Image 读取原始图片和 Buffer A 位移场，输出色散位移图。没有模型、视频、musicstream、sound 或 volume。
+- 核心算法：Buffer A/B 使用 3x3 邻域、反向平流、Gaussian/邻域混合和 mouse/space reset 生成会持续演化的向量/状态场。Image 中 `sampleWeights(wl)` 分配波长到 RGB 权重，`sampleDisp()` 沿归一化位移方向采样 64 次，不同 `wl` 使用不同偏移，因此产生红绿蓝分离的色散。
+- 资源判断：外部图片是被扭曲的素材，初始化 texture 是状态种子；核心是反馈位移场和最终多波长采样。
+- 当前预览问题：静态截图只代表某个历史状态，无法展示鼠标绘制扰动、reset 后演化和色散强度随时间变化。
+- 知识库用途：适合作为“feedback displacement field”“chromatic dispersion postprocess”“multi-pass image warp”“鼠标注入动态介质”的案例。

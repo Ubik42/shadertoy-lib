@@ -5,27 +5,27 @@
   },
   "totals": {
     "shader_count": 663,
-    "queued_count": 337,
+    "queued_count": 333,
     "p0": 0,
-    "p1": 124,
-    "p2": 213
+    "p1": 119,
+    "p2": 214
   },
   "counts_by_category": {
-    "complex-technique": 229,
+    "complex-technique": 225,
     "top-200-audit": 200,
-    "multi-pass-feedback": 167,
-    "second-pass-reviewed": 125,
-    "preview-capability-gap": 105,
+    "multi-pass-feedback": 163,
+    "second-pass-reviewed": 126,
+    "preview-capability-gap": 101,
     "media-runtime-audit": 94,
-    "interaction-audit": 58,
     "missing-media": 56,
+    "interaction-audit": 54,
     "preview-or-render-issue": 51,
     "rights-risk-review": 20
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 124,
-    "P2": 213
+    "P1": 119,
+    "P2": 214
   },
   "queue": [
     {
@@ -2465,53 +2465,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "ldXXDj",
-      "name": "Music - Pirates",
-      "zh_subtitle": "以程序音乐为核心的 shader",
-      "author": "iq",
-      "likes": 558,
-      "sequence": 50,
-      "priority": "P1",
-      "score": 46,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 50).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ldXXDj",
-      "document_path": "curation/deep-generated/shaders/ldXXDj-Music_-_Pirates.md",
-      "local_folder": "assets/love-top-1000/000558-ldXXDj-Music_-_Pirates",
-      "render_sample": "artifacts/render-samples/ldXXDj-Music_-_Pirates.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "simulation-fluid",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "dsGBzW",
       "name": "Screen Space Horizon GI",
       "zh_subtitle": "基于屏幕空间 horizon integral 的多反弹 GI...",
@@ -2566,206 +2519,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "Xst3Dj",
-      "name": "Viscous Fingering",
-      "zh_subtitle": "流体感连续元胞自动机 shader",
-      "author": "cornusammonis",
-      "likes": 264,
-      "sequence": 202,
-      "priority": "P1",
-      "score": 46,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xst3Dj",
-      "document_path": "curation/deep-generated/shaders/Xst3Dj-Viscous_Fingering.md",
-      "local_folder": "assets/love-top-1000/000264-Xst3Dj-Viscous_Fingering",
-      "render_sample": "artifacts/render-samples/Xst3Dj-Viscous_Fingering.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4ldGDB",
-      "name": "Displacement with Dispersion",
-      "zh_subtitle": "由反馈动力系统驱动的色散位移 shader",
-      "author": "cornusammonis",
-      "likes": 252,
-      "sequence": 224,
-      "priority": "P1",
-      "score": 46,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4ldGDB",
-      "document_path": "curation/deep-generated/shaders/4ldGDB-Displacement_with_Dispersion.md",
-      "local_folder": "assets/love-top-1000/000252-4ldGDB-Displacement_with_Dispersion",
-      "render_sample": "artifacts/render-samples/4ldGDB-Displacement_with_Dispersion.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 3,
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "wXdfzj",
-      "name": "Kerr Newman Black Hole",
-      "zh_subtitle": "以 Kerr-Newman 时空为核心的实时黑洞渲染器",
-      "author": "baopinsui",
-      "likes": 240,
-      "sequence": 240,
-      "priority": "P1",
-      "score": 46,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wXdfzj",
-      "document_path": "curation/deep-generated/shaders/wXdfzj-Kerr_Newman_Black_Hole.md",
-      "local_folder": "assets/love-top-1000/000240-wXdfzj-Kerr_Newman_Black_Hole",
-      "render_sample": "artifacts/render-samples/wXdfzj-Kerr_Newman_Black_Hole.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 10,
-        "keyboard": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ldcSDB",
-      "name": "Anisotropic Blur Image Warp",
-      "zh_subtitle": "由向量场驱动的各向异性图像模糊/扭曲 shader",
-      "author": "cornusammonis",
-      "likes": 231,
-      "sequence": 267,
-      "priority": "P1",
-      "score": 46,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ldcSDB",
-      "document_path": "curation/deep-generated/shaders/ldcSDB-Anisotropic_Blur_Image_Warp.md",
-      "local_folder": "assets/love-top-1000/000231-ldcSDB-Anisotropic_Blur_Image_Warp",
-      "render_sample": "artifacts/render-samples/ldcSDB-Anisotropic_Blur_Image_Warp.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "keyboard": 2,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "Wt2BR1",
@@ -14439,6 +14192,55 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "ldXXDj",
+      "name": "Music - Pirates",
+      "zh_subtitle": "以程序音乐为核心的 shader",
+      "author": "iq",
+      "likes": 558,
+      "sequence": 50,
+      "priority": "P2",
+      "score": 22,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 50).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Contains sound pass; needs audio render/listening sample.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ldXXDj",
+      "document_path": "curation/deep-generated/shaders/ldXXDj-Music_-_Pirates.md",
+      "local_folder": "assets/love-top-1000/000558-ldXXDj-Music_-_Pirates",
+      "render_sample": "artifacts/render-samples/ldXXDj-Music_-_Pirates.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "simulation-fluid",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1,
+        "sound": 1
+      },
+      "input_types": {
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "Ms2SD1",

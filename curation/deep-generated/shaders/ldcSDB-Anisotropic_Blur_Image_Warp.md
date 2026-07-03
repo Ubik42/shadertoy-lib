@@ -36,3 +36,13 @@ Buffer B 才处理图像。它读取原始图片、向量场和上一帧结果�
 - 源码中未看到明确许可声明。
 - 效果依赖输入图片，本地截图只代表当前 texture 样本。
 - 更适合归入 image processing / anisotropic blur / vector-field warp，而不是纯生成图像。
+
+## 二次复查记录
+
+- 复查日期：2026-07-03
+- 队列原因：P1 来自 complex-technique、interaction-audit、multi-pass feedback 和 preview-capability-gap；需要把可交互向量场与各向异性图像模糊的关系固定下来。
+- Pass / 状态结构：Buffer A 读取 noise texture、keyboard 和自身历史，维护二维向量场与 divergence；Buffer B 读取原始图片、向量场、自身历史和 keyboard，执行方向性 blur/warp；Image 只做 sigmoid contrast 和显示。没有模型、视频、musicstream、sound 或 volume。
+- 核心算法：Buffer A 使用 reverse advection、3x3 邻域、curl、divergence、laplacian 和鼠标扰动生成流场，space reset 重新初始化。Buffer B 根据向量场邻域构造 3x3 anisotropic blur kernel，源码明确 normalize blur kernel，再反复把输入图像沿局部方向拉伸成笔触。
+- 资源判断：原始图片是被处理素材，noise texture 是流场种子；核心技术是反馈向量场驱动的图像处理，不是资产生成。
+- 当前预览问题：静态截图只代表一个输入图和一个历史状态；要学习交互，需要展示鼠标扰动、reset 和不同原图。
+- 知识库用途：适合作为“vector-field image warp”“anisotropic blur kernel”“feedback painterly filter”“interactive image-processing shader”的案例。
