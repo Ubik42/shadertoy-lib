@@ -8,38 +8,23 @@ source_url: https://www.shadertoy.com/view/4scBW8
 local_folder: assets/love-top-1000/000140-4scBW8-Blurry_Spheres
 thumbnail: assets/love-top-1000/000140-4scBW8-Blurry_Spheres/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_blurry_spheres_cone_dof
 draft_source: curation/generated/shaders/4scBW8-Blurry_Spheres.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Blurry Spheres 主要归入 uncategorized: 未归类视觉效果。
+画面是一片六边形排布的球体阵列，前后景都有明显失焦，蓝色移动光源在球阵中制造高光。它是 cone tracing 景深演示，不是 temporal feedback 或多 buffer 积累。
 
-原始标签包括：3d, raymarch, dof。
-
-原始描述线索：Short exemple of depth of field with cone tracing. Click the screen to change the focal length.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：3d, raymarch, dof。原始描述说明这是一个用 cone tracing 实现 depth of field 的短示例，点击屏幕可改变焦距。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass，没有外部输入。场景由 `hexCenter()` 和 `getSphereCenter()` 生成：片元空间 xy 被映射到六边形网格，每个格子中心有一个半径约 0.3 的球，z/高度随 `sin(c.x - c.y*4.3 + iTime)` 轻微起伏。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter。
+`de(p, dir, r, out color)` 同时承担距离估计和局部颜色估计。它只检查当前 hex cell 附近的 7 个候选球，选择最近距离，并把静态方向光、移动蓝色点光、高光和局部 alpha 累到颜色中。`LIGHT_FREQ` 控制蓝色发光球在网格中跳动。
 
-- GLSL 行数：128
-- GLSL 字节数：4197
-- 主要函数名：`de`, `getSphereCenter`, `hash13`, `hexCenter`, `mainImage`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 2
-- noiseMentions: 1
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+`mainImage()` 用固定相机生成 ray，然后做最多 100 步 cone tracing。每一步根据当前距离 `totdist` 和焦平面 `focal` 计算 cone 半径 `r = max(totdist*sinPix, abs((totdist-focal)*0.1))`，再用 `smoothstep(r, -r, dist)` 把表面命中变成半透明覆盖。这样离焦处的表面会以更大的 cone 半径累积，形成景深模糊。鼠标按下时 `iMouse.y` 会把焦距从 1 到 5 之间调节。
 
 Pass 结构如下：
 
@@ -49,26 +34,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-Blurry Spheres 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、temporal feedback / accumulation、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个紧凑的单 pass 景深示例。它没有先渲染深度再做后处理，而是在 marching 过程中把像素射线扩展成 cone，根据焦距改变命中半径和 alpha，从而直接得到失焦球阵。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 对规则重复物体，只检查邻近 cell 可以把距离估计控制在小常数成本。
+- cone tracing 的核心是让步进半径跟像素角尺寸和离焦量同时增长。
+- `smoothstep(r, -r, dist)` 可以把硬表面命中转为失焦覆盖。
+- 鼠标调焦适合做景深教学 demo，能直观看到焦平面移动。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000140-4scBW8-Blurry_Spheres/thumbnail.jpg
-- no external media dependency detected
+- 这是近似景深，不处理复杂遮挡关系和真实散景形状。
+- 颜色在 `de()` 内随候选球一起混合，清晰度和 shading 耦合较强。
+- 当前本地源码未见明确开源许可证，知识库中按学习分析条目处理。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 用不同焦距截图，标注近景/焦平面/远景模糊变化。
+- 和 `Unstable Universe` 的后处理 DOF 对比：单 pass cone tracing vs depth buffer blur。
+- 在前端索引里加入 `cone tracing`, `depth of field`, `hex grid spheres`。
 
 ## 结构化初稿来源
 

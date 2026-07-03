@@ -8,67 +8,52 @@ source_url: https://www.shadertoy.com/view/llcXRl
 local_folder: assets/love-top-1000/000114-llcXRl-SDF_Texture_Font
 thumbnail: assets/love-top-1000/000114-llcXRl-SDF_Texture_Font/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_sdf_texture_font_cc0
 draft_source: curation/generated/shaders/llcXRl-SDF_Texture_Font.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：SDF Texture Font 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例；ui-text-game: 文字 / UI / 游戏。
+画面是一个 SDF 字体纹理演示：一整页字符图集先在屏幕上短暂显示，随后转成三维场景中的厚字体/符号墙，中间用黄色字拼出 `TexFont`。整体像把 UI 字体 atlas 当成可 raymarch 的实体材料来展示，而不是普通 2D 文本贴图。
 
-原始标签包括：font, texfont, fontpage。
-
-原始描述线索：This is a demo of how to use the new font texture. See the source code for details.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：font, texfont, fontpage。原始描述说明它演示新的 font texture 用法。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass。`iChannel0` 是字体纹理，`iChannel1` 是 cubemap 反射环境。源码注释明确说明字体纹理通道含义：R 是普通抗锯齿字体，G/B 是距离场梯度，A 是 distance field。
 
-主要技术归类为：sdf-distance-field: SDF / distance field；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+核心路径是 `SampleFontTex()`、`DistanceToObject()` 和 `RayTrace()`。`SampleFontTex()` 把局部字符格坐标映射到 16x16 字体 atlas，并特殊替换中间一行字符来拼出 `TexFont`。`DistanceToObject()` 读取 alpha 距离场，并与一个厚度 box 做 `matmax` 交集，形成可 raymarch 的挤出文字。`RayTrace()` 建立绕场景缓慢摆动的相机，最多 march 160 步；命中后用 SDF 差分法估 normal，但在字体边缘会改用纹理 G/B 梯度来获得更平滑的侧面法线。
 
-- GLSL 行数：240
-- GLSL 字节数：9610
-- 主要函数名：`DistanceToObject`, `GetReflection`, `RayTrace`, `SampleFontTex`, `mainImage`, `matmax`, `matmin`, `sdBox`
-
-- bufferReads: 0
-- textureSamples: 3
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 2
-- sdfMentions: 19
-- lightingMentions: 10
-- derivativeMentions: 5
+材质很直接：普通字体是偏蓝灰色，中间 `TexFont` 字样是黄色；反射来自 cubemap，最后 `sqrt()` 做近似 gamma。作者还在注释里说明，因为每个字符格之间的距离场不连续，斜视角下边缘可能有瑕疵，要彻底修复需要在字符边界暂停 raymarch。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 1:cubemap /media/a/585f9546c092f53ded45332b343144396c0b2d70d9965f585ebc172080d8aa58.jpg<br>0:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b9097488b31560.png | 0:4dfGRr |
+| Image | image | `image.glsl` | 0:texture `/media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b9097488b31560.png`<br>1:cubemap `/media/a/585f9546c092f53ded45332b343144396c0b2d70d9965f585ebc172080d8aa58.jpg` | 0:4dfGRr |
 
 ## 重写简介
 
-SDF Texture Font 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、volumetric rendering、lighting / material shading、path tracing / ray tracing。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个高价值的 SDF 字体参考。它不是只把字体贴到平面上，而是把字体 atlas 的 alpha distance field 用作三维距离函数，再把 G/B 梯度当成边缘法线修正。适合作为“字体贴图如何进入 raymarch 几何”的学习样例。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 字体 atlas 可以同时存储 coverage、distance 和梯度，分别服务 2D 显示、3D raymarch 和 normal 修正。
+- 用 SDF 与 box 求交可以快速得到有厚度的挤出文字。
+- 对字体边缘用纹理梯度替代空间差分 normal，可以减少低精度距离场带来的毛边。
+- 第一秒展示 atlas，随后展示三维效果，是很适合教学/调试的呈现节奏。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000114-llcXRl-SDF_Texture_Font/thumbnail.jpg
+- 字符格之间的距离场不连续，斜角观察时会出现边缘伪影。
+- 示例固定为 16x16 atlas 和 Latin-1/常用符号集合，换字体资源时要同步调整索引。
+- 授权为 CC0，适合复用代码思想和本地实验，但仍应保留来源记录。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 用本地 viewer 做一组截图：atlas 初始展示、三维字墙、斜角边缘伪影。
+- 把它和普通 bitmap 字体、MSDF 字体条目做对比，整理“字体在 shader 中的三种用法”。
+- 检查前端索引是否能按 `font`、`SDF`、`distance field text` 检索到该条。
 
 ## 结构化初稿来源
 

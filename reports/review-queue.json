@@ -12,7 +12,7 @@
   },
   "counts_by_category": {
     "complex-technique": 300,
-    "multi-pass-feedback": 233,
+    "multi-pass-feedback": 234,
     "top-200-audit": 200,
     "second-pass-reviewed": 162,
     "preview-capability-gap": 137,
@@ -18179,6 +18179,51 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "lsyfDV",
+      "name": "Noise Flow Lines",
+      "zh_subtitle": "二维噪声流线实时近似方案",
+      "author": "Shane",
+      "likes": 139,
+      "sequence": 741,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback"
+      ],
+      "reasons": [
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lsyfDV",
+      "document_path": "curation/deep-generated/shaders/lsyfDV-Noise_Flow_Lines.md",
+      "local_folder": "assets/love-top-1000/000139-lsyfDV-Noise_Flow_Lines",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_noise_flow_lines_feedback",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
       "id": "tlXSzB",
       "name": "Triangulated Heightfield Trick 2",
       "zh_subtitle": "三角网格高度场 ray tracing 技巧演示",
@@ -18620,51 +18665,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "llcXRl",
-      "name": "SDF Texture Font",
-      "zh_subtitle": "文字、UI 或交互游戏类 shader",
-      "author": "otaviogood",
-      "likes": 114,
-      "sequence": 985,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/llcXRl",
-      "document_path": "curation/deep-generated/shaders/llcXRl-SDF_Texture_Font.md",
-      "local_folder": "assets/love-top-1000/000114-llcXRl-SDF_Texture_Font",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "patterns-geometry",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "cubemap": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
     },
     {
       "id": "ldXXDj",

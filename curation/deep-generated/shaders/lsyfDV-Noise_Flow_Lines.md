@@ -8,68 +8,54 @@ source_url: https://www.shadertoy.com/view/lsyfDV
 local_folder: assets/love-top-1000/000139-lsyfDV-Noise_Flow_Lines
 thumbnail: assets/love-top-1000/000139-lsyfDV-Noise_Flow_Lines/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_noise_flow_lines_feedback
 draft_source: curation/generated/shaders/lsyfDV-Noise_Flow_Lines.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Noise Flow Lines 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+画面是密集的彩色噪声流线，像风场、纤维、毛发或 Perlin noise field 的线积分可视化。线条方向连续但局部有随机扰动，颜色由噪声调色产生，整体是二维程序流场条目。
 
-原始标签包括：noise, line, hair, fur, flow, field, fiber。
-
-原始描述线索：Rendering noise flow field lines in realtime.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：noise, line, hair, fur, flow, field, fiber。原始描述是 realtime 渲染 noise flow field lines。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
+这是 Common + Buffer A + Image 的结构。Common 定义 `distLine()`、`hash22()`、`hash22G()`、`gradN2D()` 和 `fBm()`；其中 `gTime` 是为了绕过 Shadertoy Common tab 不识别 `iTime` 的 workaround。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+Buffer A 预计算噪声贴图。它把 `uv` 输入到 `fBm(uv, 6., iTime/1.5)` 得到主流场噪声，把 `(c - .5) * 6.2831 * 2.` 写入 R 通道作为角度；另外用更高尺度的静态 fBm 写入 B/G 相关颜色噪声。作者注释说明某些噪声值会被访问约 300 次，所以预计算很必要。
 
-- GLSL 行数：355
-- GLSL 字节数：15322
-- 主要函数名：`distLine`, `fBm`, `gradN2D`, `hash22`, `hash22G`, `mainImage`
-
-- bufferReads: 0
-- textureSamples: 3
-- loops: 3
-- noiseMentions: 33
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 2
+Image pass 读取 Buffer A 来画线。屏幕先被映射到 `scale = 72 * pow(iResY/450, .333)` 的网格；每个像素只遍历附近 7x7 个 cell，因为每条 strand 会跨多个 cell。每个 cell 有随机偏移 `hash22(o + ip, 64.)*.25`，再连续画 6 段短线：每段从 Buffer A 采样角度，转成 `vec2(cos(a), sin(a))*rl`，用 `distLine()` 得到线段距离，并用 smoothstep 生成细线 alpha。颜色来自额外噪声和 IQ cosine palette，段内用 max blend 减少接缝，cell 间再 additive 累加。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
+| Image | image | `image.glsl` | 0:buffer `/media/previz/buffer00.png` | 0:4dfGRr |
 | Common | common | `common.glsl` | - | - |
-| Buffer A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
+| Buffer A | buffer | `buffer_a.glsl` | 0:buffer `/media/previz/buffer00.png` | 0:4dXGR8 |
 
 ## 重写简介
 
-Noise Flow Lines 是一个Noise Flow Lines 相关的程序视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 procedural noise / fbm、fractal iteration / folding、lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个二维噪声流线实时近似方案。它没有真正维护粒子数组，而是用网格 cell 局部重建短线段，并把昂贵的流场角度噪声预先写入 buffer，从而在片元 shader 中画出类似风场纤维的效果。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 如果一个噪声值会被多次访问，先做 buffer 预计算，Image pass 只采样结果。
+- 画跨 cell 的线段时，遍历邻近 cell 比遍历全局粒子便宜得多。
+- 短线段连续推进可以模拟流线积分，但成本固定且易控。
+- 对线段层使用 max blend，再对 cell 累加，可以减少连接处过亮或断裂。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000139-lsyfDV-Noise_Flow_Lines/thumbnail.jpg
-- no external media dependency detected
+- 它是网格近似，不是真正的粒子追踪或高精度 LIC，近看会有局部重复和网格感。
+- Buffer A 虽然是自输入结构，但主要用途是预计算当前噪声，不是传统时间反馈积累。
+- 当前本地源码未见明确开源许可证，知识库中按学习分析条目处理。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 生成一张“Buffer A 角度图 vs 最终流线图”的对照截图。
+- 与 2D Vector Field Flow 交叉引用：一个画箭头，一个画流线。
+- 在前端索引中加入 `flow field`, `fiber`, `line rendering`, `precomputed noise buffer`。
 
 ## 结构化初稿来源
 

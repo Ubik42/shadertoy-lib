@@ -8,67 +8,53 @@ source_url: https://www.shadertoy.com/view/wtf3RM
 local_folder: assets/love-top-1000/000142-wtf3RM-_s_
 thumbnail: assets/love-top-1000/000142-wtf3RM-_s_/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_escherwave_feedback
 draft_source: curation/generated/shaders/wtf3RM-_s_.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：ᴇ  s  ᴄ  ʜ  ᴇ  ʀ  ᴡ  ᴀ  ᴠ  ᴇ 主要归入 water-ocean: 水体 / 海面。
+画面是 vaporwave 风格的三维 SDF 场景：青紫/粉色高饱和调色、反射球阵列、人物头部或雕塑轮廓被螺旋切割，视觉上接近“Escher 式人物雕塑 + 波纹反射空间”。它不是水面效果，原自动分类到 water-ocean 是误判。
 
-原始标签包括：escher, helix, vaporwave。
-
-原始描述线索：4k exe graphics entry for Revision 2019. I was really struggling with modelling this until I had a look at [url=https://www.shadertoy.com/view/MltcDB]Ink Drawing[/url] by lnae. I also cheated a bit by 'tracing' a polygon model from Daz 3D.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：escher, helix, vaporwave。描述说明它是 Revision 2019 的 4k exe graphics entry，建模参考过 lnae 的 Ink Drawing，也从 Daz 3D 多边形模型做过视觉追踪。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
+这是 Buffer A 自反馈加 Image 输出的结构。Image pass 只读取 Buffer A 并输出，主要渲染逻辑在 `buffer_a.glsl`。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+Buffer A 里保留了 HG_SDF 风格的建模工具函数：`fBox`、`fDisc`、`fHalfCapsule`、`sdRoundCone`、`ellip`、`smin/smax` 等。主体建模由 `mHead()` 完成，里面用大量椭球、圆锥、半胶囊、平面裁剪和 smooth boolean 拼出头骨、脸颊、下颌、鼻子、嘴唇、眼睑、眼球等局部结构。`helix()` 根据极角和 z 方向生成螺旋距离场，`mce()` 把头部距离场与螺旋结构相交/裁剪，形成被螺旋切开的 Escher-wave 主体。
 
-- GLSL 行数：580
-- GLSL 字节数：13226
-- 主要函数名：`calcNormal`, `ellip`, `fBox`, `fCorner2`, `fDisc`, `fHalfCapsule`, `fMouth`, `helix`, `mBg`, `mHead`, `mainImage`, `map`, `march`, `mce`, `pR`, `pRi`, `pal`, `sdRoundCone`, `smax`, `smax2`, `smax3`, `smin`, `smin2`, `smin3`, `spectrum`, `vmax`, `vmin`
-
-- bufferReads: 0
-- textureSamples: 2
-- loops: 3
-- noiseMentions: 0
-- raymarchMentions: 2
-- sdfMentions: 7
-- lightingMentions: 0
-- derivativeMentions: 0
+`mBg()` 生成重复背景球/点阵，`map()` 在背景、远平面和主体之间选择最近距离并附带材质 id。`march()` 用最多 300 步的 sphere tracing；碰到背景外壳时可折射并翻转 `inside`，最终用 IQ cosine palette `spectrum()` 按高度/normal 生成彩色材质。`mainImage()` 使用 Buffer A 的上一帧作为缓存：如果上一帧 alpha 非 0 且 `iFrame > 2`，直接返回上一帧，避免持续重算这个昂贵模型。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
-| Buf A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
+| Image | image | `image.glsl` | 0:buffer `/media/previz/buffer00.png` | 0:4dfGRr |
+| Buf A | buffer | `buffer_a.glsl` | 0:buffer `/media/previz/buffer00.png` | 0:4dXGR8 |
 
 ## 重写简介
 
-ᴇ  s  ᴄ  ʜ  ᴇ  ʀ  ᴡ  ᴀ  ᴠ  ᴇ 是一个程序化水体或海面效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、temporal feedback / accumulation。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个重建模量的 SDF 人物/雕塑 shader。它的重点不是通用 raymarch 框架，而是如何用大量基础隐式体和 smooth boolean 雕出复杂头像，再用螺旋距离场做形式化切割，最后通过自反馈缓存降低静态高成本画面的运行压力。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
+- 复杂角色 SDF 可以拆成脸部器官级函数，逐段用 `smin/smax` 调整局部体积。
+- 用 `helix()` 一类数学距离场裁剪具象模型，可以快速得到强风格化结构。
+- 对静态或近静态昂贵画面，可以用自反馈 buffer 缓存第一批帧的结果。
+- cosine palette 适合把 normal、高度或材质 id 转成 vaporwave 色带。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000142-wtf3RM-_s_/thumbnail.jpg
-- no external media dependency detected
+- 建模参数高度手调，不适合作为可泛化角色系统直接复用。
+- 自反馈缓存对时间变化不友好，若改成动态镜头或动态模型，需要重做失效策略。
+- 当前本地源码未见明确开源许可证，知识库中按学习分析条目处理。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 截图标注主体头部、螺旋裁剪、背景重复体三层结构。
+- 归档到 “SDF 复杂角色建模” 和 “静态昂贵 pass 缓存” 两个索引主题。
+- 前端展示时避免把它和海面/水波类 shader 混在一起。
 
 ## 结构化初稿来源
 

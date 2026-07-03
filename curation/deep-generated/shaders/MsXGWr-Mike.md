@@ -8,68 +8,52 @@ source_url: https://www.shadertoy.com/view/MsXGWr
 local_folder: assets/love-top-1000/000142-MsXGWr-Mike
 thumbnail: assets/love-top-1000/000142-MsXGWr-Mike/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_mike_iq_restricted
 draft_source: curation/generated/shaders/MsXGWr-Mike.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Mike 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例；abstract-pattern: 抽象图案 / 程序纹理。
+画面是一个绿色单眼怪角色的 SDF 重建，近似 Mike Wazowski：圆润绿色身体、一个大眼、角、嘴、牙齿、四肢和地面阴影。它是程序角色建模条目，不是抽象纹理。
 
-原始标签包括：3d, raymarching, distancefield。
-
-原始描述线索：Raymarching (a simplified version of) Mike's procedural distance field. Modeling and shading are pretty arbitrary, and made after the first picture you get in google image when you type his name. You can see him in 3D if you uncomment line 9.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：3d, raymarching, distancefield。原始描述说明它是一个简化版 Mike procedural distance field，建模和 shading 都是作者根据参考图任意搭建的。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass，使用一个外部 texture 做材质噪声/纹理。源码包含 `hash/noise/fbm`、`texturize()`、`sdSegment()`、`sdEllipsoid()`、`smin()`、`opS()`、`map()`、`intersect()`、`softshadow()`、`calcNormal()` 等典型 iq SDF 工具链。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+`map()` 是核心建模函数。主体使用 ellipsoid 和局部形变生成身体；手臂、手指、腿和脚大量使用 segment capsule；角、眼睛、虹膜、嘴、牙齿通过局部坐标变换、减法和 smooth union 叠加。`map()` 同时返回材质 id，用于区分绿色身体、眼球、角、嘴腔等区域。
 
-- GLSL 行数：438
-- GLSL 字节数：12669
-- 主要函数名：`calcNormal`, `fbm`, `hash`, `intersect`, `mainImage`, `map`, `noise`, `opS`, `sdEllipsoid`, `sdSegment`, `smin`, `softshadow`, `texturize`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 3
-- noiseMentions: 16
-- raymarchMentions: 1
-- sdfMentions: 26
-- lightingMentions: 0
-- derivativeMentions: 0
+`intersect()` 负责地面和 SDF 角色的 raymarch，最多 128 步；`calcNormal()` 用四点 tetrahedral 差分求 normal；`softshadow()` 做阴影追踪。`mainImage()` 里是绕角色的轨道相机和材质系统：身体使用 triplanar 纹理/噪声扰动，眼睛用 fbm 做虹膜细节，地面和角色共同接受漫反射、环境光、shadow、gamma/postprocess。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/3083c722c0c738cad0f468383167a0d246f91af2bfa373e9c5c094fb8c8413e0.png | 0:4dfGRr |
+| Image | image | `image.glsl` | 0:texture `/media/a/3083c722c0c738cad0f468383167a0d246f91af2bfa373e9c5c094fb8c8413e0.png` | 0:4dfGRr |
 
 ## 重写简介
 
-Mike 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个高质量的 SDF 角色建模案例。它展示了如何从简单 ellipsoid、capsule、segment、smooth boolean 和局部坐标变换搭出可识别角色，并通过材质 id 把建模和 shading 解耦。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 角色身体可以先用少数大 ellipsoid 建体块，再用 segment capsule 补四肢和手指。
+- `map()` 返回距离和材质 id，可以让单 pass 内部完成复杂材质分区。
+- 眼睛、牙齿、嘴腔这类高识别度部件，比全身几何精度更影响角色辨识。
+- triplanar 纹理加 fbm 可以在没有 UV 的 SDF 模型上做皮肤/地面细节。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000142-MsXGWr-Mike/thumbnail.jpg
+- 源码声明为 iq 严格限制授权：只适合教育材料链接、归档和学习分析，不能复制用于产品、网站、项目、衍生分发或 AI 训练。
+- 角色 IP 也有额外风险，知识库里应把它作为“程序建模方法”参考，而不是可复用角色资产。
+- 单 pass 手工建模参数很多，后续维护和风格迁移成本高。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 在前端卡片上标注“教育学习 / 限制授权”。
+- 将它和其它 SDF 角色条目做横向表：身体体块、四肢、脸部、材质 id、阴影。
+- 如果做生成提示词，不输出可复刻源码，只抽象成建模策略。
 
 ## 结构化初稿来源
 

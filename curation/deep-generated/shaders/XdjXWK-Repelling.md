@@ -8,66 +8,52 @@ source_url: https://www.shadertoy.com/view/XdjXWK
 local_folder: assets/love-top-1000/000141-XdjXWK-Repelling
 thumbnail: assets/love-top-1000/000141-XdjXWK-Repelling/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_repelling_spheres_iq_restricted
 draft_source: curation/generated/shaders/XdjXWK-Repelling.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Repelling 主要归入 uncategorized: 未归类视觉效果。
+画面是一组带纹理的球体挤在一起、彼此排斥并形成接触堆叠，色调偏棕黄，近距离看像斑点石球或纹理气泡。它的主题是 analytic sphere collision/repelling 演示，而不是噪声纹理或 temporal feedback。
 
-原始标签包括：3d, spheres, repelling。
-
-原始描述线索：Testing collisions. Too slow if made this way.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：3d, spheres, repelling。原始描述说它是在测试碰撞，并提示这种做法太慢。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass。`iChannel0` 是一张外部纹理，用 `textureBox()` 做 triplanar 投射到球体表面。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；texture-sampling: texture / media sampling。
+源码没有用通用 SDF raymarch，而是用解析球体求交。球体相关函数包括 `sphIntersect()`、`sphNormal()`、`sphShadow()`、`sphDistances()`、`sphSoftShadow()` 和 `sphOcclusion()`。全局数组 `sphere[NUMSPHEREES]` 存储 15 个球的中心和半径。
 
-- GLSL 行数：302
-- GLSL 字节数：8373
-- 主要函数名：`animate`, `hash3`, `mainImage`, `mainVR`, `occlusion`, `shade`, `shadow`, `sphDistances`, `sphIntersect`, `sphNormal`, `sphOcclusion`, `sphShadow`, `sphSoftShadow`, `textureBox`, `trace`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 6
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 4
-- derivativeMentions: 0
+`animate(time)` 先用 hash 和 cos 为每个球生成随时间移动的位置/半径，然后执行 `NUMPASES` 次两两排斥：如果两个球心距离小于半径和，就沿球心方向把它们推开。`trace()` 对所有球做解析 intersection，选择最近命中体；`shade()` 结合 triplanar 纹理、漫反射、高光、球体遮挡和软阴影输出材质。`mainImage()` 构建绕场景中心的相机，支持鼠标控制，并在末尾做 contrast、gamma、vignette、dither。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/1f7dca9c22f324751f2a5a59c9b181dfe3b5564a04b724c657732d0bf09c99db.jpg | 0:4dfGRr |
+| Image | image | `image.glsl` | 0:texture `/media/a/1f7dca9c22f324751f2a5a59c9b181dfe3b5564a04b724c657732d0bf09c99db.jpg` | 0:4dfGRr |
 
 ## 重写简介
 
-Repelling 是一个Repelling 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、temporal feedback / accumulation、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个解析球体渲染和简易碰撞排斥案例。它适合学习“已知 primitive 时不必 raymarch”的思路：球体可以直接求交、求法线、求阴影，再把简单的 pairwise separation 当作视觉上的碰撞响应。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 球体、平面、盒子这类解析体可以优先用 closed-form intersection，性能和稳定性通常优于盲目 raymarch。
+- 两两排斥能快速做出“不会互相穿透”的视觉效果，适合小数量物体。
+- triplanar `textureBox()` 让没有 UV 的解析球体也能有表面纹理。
+- 单独写 sphere occlusion / soft shadow 函数，可以让解析 primitive 的光照更完整。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000141-XdjXWK-Repelling/thumbnail.jpg
+- 排斥是 O(n^2)，球数上去会很快变慢，作者原描述也指出这一点。
+- 这是视觉碰撞，不是物理模拟；没有速度、质量、稳定迭代或真实约束求解。
+- 源码声明为 iq 严格限制授权：只适合作为教育学习分析，不应复制到产品或训练管线。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 和 raymarched sphere cluster 条目对比：解析求交、SDF 求交、混合方案的差异。
+- 在知识索引里标注 analytic intersection、pairwise collision、triplanar texture。
+- 前端卡片上显示原始 URL 和限制授权提示。
 
 ## 结构化初稿来源
 

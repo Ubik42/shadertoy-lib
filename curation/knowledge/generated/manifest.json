@@ -59,6 +59,7 @@
       "reviewed_visual_and_code_audio_input_cc_by_nc_sa_3": 2,
       "reviewed_visual_and_code_audio_motion_blur": 1,
       "reviewed_visual_and_code_blobby_sdf_reflections": 1,
+      "reviewed_visual_and_code_blurry_spheres_cone_dof": 1,
       "reviewed_visual_and_code_c64_basic_keyboard": 1,
       "reviewed_visual_and_code_cc_by_3": 1,
       "reviewed_visual_and_code_cc_by_nc_sa": 17,
@@ -81,6 +82,7 @@
       "reviewed_visual_and_code_crater_planet_buffer": 1,
       "reviewed_visual_and_code_cubemap_precompute": 1,
       "reviewed_visual_and_code_eroded_terrain_noise_mit_mixed": 1,
+      "reviewed_visual_and_code_escherwave_feedback": 1,
       "reviewed_visual_and_code_feedback_cellular_fluid": 1,
       "reviewed_visual_and_code_feedback_fractal_cubes_restricted": 1,
       "reviewed_visual_and_code_feedback_refraction": 1,
@@ -92,6 +94,7 @@
       "reviewed_visual_and_code_grid_lanterns_restricted": 1,
       "reviewed_visual_and_code_grid_traversal": 1,
       "reviewed_visual_and_code_heightfield_traversal": 1,
+      "reviewed_visual_and_code_hexagold_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_hyperbolic_poincare_weave": 1,
       "reviewed_visual_and_code_impossible_ring_raymarch": 1,
       "reviewed_visual_and_code_interactive_game_buffer": 1,
@@ -101,6 +104,7 @@
       "reviewed_visual_and_code_keyboard_input_demo": 1,
       "reviewed_visual_and_code_keyboard_pause_menu_restricted": 1,
       "reviewed_visual_and_code_kleinian_path_traced_feedback": 1,
+      "reviewed_visual_and_code_mike_iq_restricted": 1,
       "reviewed_visual_and_code_minkowski_tube_no_raymarch": 1,
       "reviewed_visual_and_code_mis_direct_lighting": 1,
       "reviewed_visual_and_code_mit": 18,
@@ -110,6 +114,7 @@
       "reviewed_visual_and_code_music_ribbons": 1,
       "reviewed_visual_and_code_musicstream_limited": 1,
       "reviewed_visual_and_code_night_sea_dof": 1,
+      "reviewed_visual_and_code_noise_flow_lines_feedback": 1,
       "reviewed_visual_and_code_path_tracing": 1,
       "reviewed_visual_and_code_path_tracing_accumulation": 1,
       "reviewed_visual_and_code_path_tracing_visual_only": 1,
@@ -126,6 +131,7 @@
       "reviewed_visual_and_code_raytracer_ik": 1,
       "reviewed_visual_and_code_refraction_raymarch": 1,
       "reviewed_visual_and_code_refractive_crystal_volume": 1,
+      "reviewed_visual_and_code_repelling_spheres_iq_restricted": 1,
       "reviewed_visual_and_code_restricted": 16,
       "reviewed_visual_and_code_restricted_source": 3,
       "reviewed_visual_and_code_root_sanctum_fractal_tunnel": 1,
@@ -136,6 +142,7 @@
       "reviewed_visual_and_code_sdf_geodesic": 1,
       "reviewed_visual_and_code_sdf_grass_taa": 1,
       "reviewed_visual_and_code_sdf_rabbit_character": 1,
+      "reviewed_visual_and_code_sdf_texture_font_cc0": 1,
       "reviewed_visual_and_code_sdf_truchet": 1,
       "reviewed_visual_and_code_shader_sound": 1,
       "reviewed_visual_and_code_simple_path_tracer_restricted": 1,
@@ -161,6 +168,7 @@
       "reviewed_visual_and_code_truchet_brdf": 1,
       "reviewed_visual_and_code_tutorial": 2,
       "reviewed_visual_and_code_typist_bokeh_font_texture": 1,
+      "reviewed_visual_and_code_unstable_universe_multipass_dof": 1,
       "reviewed_visual_and_code_uv_truchet_tiles_restricted": 1,
       "reviewed_visual_and_code_valley_flight_motionblur": 1,
       "reviewed_visual_and_code_vector_field_visualization": 1,
@@ -174,16 +182,16 @@
       "reviewed_visual_and_code_voxel_pacman": 1,
       "reviewed_visual_and_code_wave_feedback_blackholes": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "structured_draft_from_generated_card": 179
+      "structured_draft_from_generated_card": 171
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 765
+        "count": 773
       },
       {
         "id": "cc_by_nc_sa",
-        "count": 41
+        "count": 42
       },
       {
         "id": "restricted_source",
@@ -194,27 +202,27 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 441
+        "count": 445
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 799
+        "count": 798
       },
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 533
+        "count": 531
       },
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 190
+        "count": 189
       },
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 385
+        "count": 384
       },
       {
         "id": "water-terrain-nature",
@@ -224,7 +232,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 775
+        "count": 773
       },
       {
         "id": "path-tracing",
@@ -239,17 +247,17 @@
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 330
+        "count": 328
       },
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 177
+        "count": 178
       },
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 428
+        "count": 425
       },
       {
         "id": "space-energy",
@@ -259,17 +267,17 @@
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 231
+        "count": 230
       },
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 325
+        "count": 327
       },
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 791
+        "count": 790
       },
       {
         "id": "optimization-code-golf",
@@ -279,7 +287,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 622
+        "count": 621
       }
     ],
     "pass_types": [

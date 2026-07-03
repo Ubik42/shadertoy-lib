@@ -8,66 +8,52 @@ source_url: https://www.shadertoy.com/view/sltSR2
 local_folder: assets/love-top-1000/000141-sltSR2-HexaGold_2
 thumbnail: assets/love-top-1000/000141-sltSR2-HexaGold_2/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_hexagold_cc_by_nc_sa
 draft_source: curation/generated/shaders/sltSR2-HexaGold_2.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：HexaGold 2 主要归入 uncategorized: 未归类视觉效果。
+画面是金色六边形蜂巢/隧道，镜头沿 z 方向向前穿行，黑色空洞和金属反射让它像一条黄金六边形管廊。它属于 SDF 重复几何和金属材质条目。
 
-原始标签包括：hexagon, hex, hexa, gold。
-
-原始描述线索：An HexaGold :-,)
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：hexagon, hex, hexa, gold。原始描述是 “An HexaGold :-)”。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass，`iChannel0` 是 cubemap，用来给金色表面提供反射。源码开头声明 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License。
 
-主要技术归类为：sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；texture-sampling: texture / media sampling。
+建模核心在 `common_map()`。它先按 `p.z * 0.05` 旋转空间，再把 y 方向镜像成上下对称的隧道壁，并用 `sin(length(p.xz)*0.25 - iTime*1.5)` 做横向波动。随后用两排错位的 `sdHexPrism()` 通过 `mod()` 在 x/z 上重复，得到蜂巢形六边柱阵列。`map()` 对波动表面和 hex pattern 做 smooth max，相当于保留两者交界形成的六边形镂空/凸起结构。
 
-- GLSL 行数：234
-- GLSL 字节数：5496
-- 主要函数名：`cam`, `common_map`, `getAmbiantOcclusion`, `getNormal`, `getShadow`, `hsv2rgb_smooth`, `mainImage`, `map`, `mat`, `rotz`, `sdHexPrism`, `smax`, `smin`
-
-- bufferReads: 0
-- textureSamples: 1
-- loops: 3
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 16
-- lightingMentions: 7
-- derivativeMentions: 0
+`mat()` 重复 `common_map()` 并根据 df0/df1 判断材质区域：六边形正面在橙金到白色之间随 `var_z` 变化，侧边是更稳定的金色。`mainImage()` 的相机沿 z 方向 `iTime * 20 + 5` 前进，raymarch 最多 200 步，步长使用 `s * 0.5`。命中后计算 normal、环境遮蔽、阴影、反射采样和距离雾。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:cubemap /media/a/793a105653fbdadabdc1325ca08675e1ce48ae5f12e37973829c87bea4be3232.png | 0:4dfGRr |
+| Image | image | `image.glsl` | 0:cubemap `/media/a/793a105653fbdadabdc1325ca08675e1ce48ae5f12e37973829c87bea4be3232.png` | 0:4dfGRr |
 
 ## 重写简介
 
-HexaGold 2 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、lighting / material shading、temporal feedback / accumulation、texture / media sampling。它还会采样 cubemap 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个结构清晰的六边形 SDF 隧道。它把“波动隧道壁”和“重复六边柱”分开计算，再用 smooth max 做交集式组合，很适合学习重复空间、hex prism SDF、金属反射和前进镜头的组合。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 两排错位 hex prism 能快速构成蜂巢/六边形网格。
+- `common_map()` 同时服务 `map()` 和 `mat()`，可以避免材质判断和几何定义分离后漂移。
+- 沿 z 方向的 `var_z` 可同时驱动几何尺度和材质色彩变化。
+- cubemap 反射乘金色基色，是低成本金属质感的有效做法。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000141-sltSR2-HexaGold_2/thumbnail.jpg
+- AO 和 shadow 都是短循环近似，近景接缝可能偏硬。
+- 路径完全沿 z 自动推进，交互和构图变化有限。
+- 授权为 CC BY-NC-SA 3.0，复用时要遵守署名、非商业、相同方式共享。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 截图标注两排错位六边形和波动隧道壁的组合关系。
+- 和其它 hex/tunnel 条目做交叉索引，整理“重复空间 + 隧道镜头”的常用写法。
+- 前端展示中补充授权标识，避免被误认为无限制素材。
 
 ## 结构化初稿来源
 

@@ -118,21 +118,21 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 
 | Topic | Count | Page |
 |---|---:|---|
-| Shader 基础与坐标系统 | 441 | [open](topics/shader-fundamentals.md) |
-| Raymarching / SDF | 799 | [open](topics/raymarching-sdf.md) |
-| Procedural Noise / fBM | 533 | [open](topics/procedural-noise.md) |
-| Fractal / Folding | 190 | [open](topics/fractal-folding.md) |
-| Volumetric / Clouds / Atmosphere | 385 | [open](topics/volumetric-clouds.md) |
+| Shader 基础与坐标系统 | 445 | [open](topics/shader-fundamentals.md) |
+| Raymarching / SDF | 798 | [open](topics/raymarching-sdf.md) |
+| Procedural Noise / fBM | 531 | [open](topics/procedural-noise.md) |
+| Fractal / Folding | 189 | [open](topics/fractal-folding.md) |
+| Volumetric / Clouds / Atmosphere | 384 | [open](topics/volumetric-clouds.md) |
 | Water / Terrain / Nature | 244 | [open](topics/water-terrain-nature.md) |
-| Lighting / Materials | 775 | [open](topics/lighting-materials.md) |
+| Lighting / Materials | 773 | [open](topics/lighting-materials.md) |
 | Path Tracing / Ray Tracing | 101 | [open](topics/path-tracing.md) |
 | Postprocess / Image Filter | 392 | [open](topics/postprocessing.md) |
-| Multi-pass / Feedback | 330 | [open](topics/multi-pass-feedback.md) |
-| Simulation / Fluid State | 177 | [open](topics/simulation-fluid.md) |
-| Patterns / Geometry / Tiling | 428 | [open](topics/patterns-geometry.md) |
+| Multi-pass / Feedback | 328 | [open](topics/multi-pass-feedback.md) |
+| Simulation / Fluid State | 178 | [open](topics/simulation-fluid.md) |
+| Patterns / Geometry / Tiling | 425 | [open](topics/patterns-geometry.md) |
 | Space / Fire / Energy | 305 | [open](topics/space-energy.md) |
-| Audio / Sound | 231 | [open](topics/audio-sound.md) |
-| Interaction / Game / UI | 325 | [open](topics/interaction-game-ui.md) |
-| Texture / Media Sampling | 791 | [open](topics/texture-media.md) |
+| Audio / Sound | 230 | [open](topics/audio-sound.md) |
+| Interaction / Game / UI | 327 | [open](topics/interaction-game-ui.md) |
+| Texture / Media Sampling | 790 | [open](topics/texture-media.md) |
 | Optimization / Code Golf | 122 | [open](topics/optimization-code-golf.md) |
-| Visual Composition / Style | 622 | [open](topics/visual-composition.md) |
+| Visual Composition / Style | 621 | [open](topics/visual-composition.md) |
