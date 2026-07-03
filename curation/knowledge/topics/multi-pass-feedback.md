@@ -1,7 +1,7 @@
 # Multi-pass / Feedback
 
 - Topic ID: `multi-pass-feedback`
-- Indexed shaders: 333
+- Indexed shaders: 330
 - Query: `npm run knowledge:query -- --topic=multi-pass-feedback --limit=12`
 
 ## Learning Use

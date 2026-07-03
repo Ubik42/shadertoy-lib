@@ -8,70 +8,53 @@ source_url: https://www.shadertoy.com/view/DtBGWW
 local_folder: assets/love-top-1000/000122-DtBGWW-Rough_Seas_Porthole
 thumbnail: assets/love-top-1000/000122-DtBGWW-Rough_Seas_Porthole/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_rough_seas_sound
 draft_source: curation/generated/shaders/DtBGWW-Rough_Seas_Porthole.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Rough Seas Porthole 主要归入 water-ocean: 水体 / 海面；cloud-sky-atmosphere: 云 / 天空 / 大气；abstract-pattern: 抽象图案 / 程序纹理。
+画面从船舱舷窗看向粗暴海面：圆形玻璃外是白色泡沫、浪花、海水遮挡和水滴扭曲，舷窗外圈是暗金属船舱结构。缩略图表现出强烈的风暴/沉浮感，亮度会随镜头是否入水而变化。
 
-原始标签包括：3d, waves, raymarch, sound, sea, water, ocean, foam, rough, spray, porthole。
-
-原始描述线索：Used my Rough Seas shader and added a cabin porthole, underwater effects, foam and distortion. Includes GPU Audio - rewind ⏪ the shader if it's not playing. The light dims when underwater, to give the impression of other portholes.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：3d, waves, raymarch, sound, sea, water, ocean, foam, rough, spray, porthole。源码注释标明 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 复用限制。
 
 ## 代码理解
 
-代码结构初判为 image + sound，复杂度为 high。
+Image pass 是主体，包含海面、舷窗和船舱三部分。`oceanFundamental()` 用多层 hash/noise 和旋转矩阵构造波高；`rayMarchSea()` 沿视线寻找海面命中；`waveDepth()`、`waterPattern()`、`surfFoam()`、`bubbles()` 负责浪尖、泡沫、水下气泡和玻璃上的水痕。`cameraLocation()` 和 `underWaterAtTime()` 模拟船体随波浪上下起伏。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+舷窗外部用 SDF 建模：`roundedBox()`、`nut()`、`sdTorusFlat()`、`mapCab()`、`marchCabin()` 负责金属舱壁、螺帽和圆形窗框。`getMaterial()` 使用唯一一张外部纹理给后墙做条纹/污渍，并叠加 bumpmap 和镜面项。
 
-- GLSL 行数：834
-- GLSL 字节数：23679
-- 主要函数名：`bubbles`, `bumpmap`, `cameraLocation`, `diffuse`, `distanceRayPoint`, `fader`, `fbm`, `getColour`, `getMaterial`, `getOffset`, `hash12i`, `hash13i`, `hash21`, `hash22i`, `hash33i`, `ihash21`, `length6`, `lightCab`, `lighting`, `mainImage`, `mainSound`, `map`, `mapCab`, `marchCabin`, `maxV2`, `minV2`, `multiFbm`, `noise`, `noise2D`, `normal`, `normalCab`, `nut`, `nutCut`, `oceanFundamental`, `rayMarchSea`, `roundedBox`, `sdTorusFlat`, `shadowCab`, `sky`, `surfFoam`, `underWaterAtTime`, `viewMat`, `waterPattern`, `waveDepth`
-
-- bufferReads: 0
-- textureSamples: 1
-- loops: 11
-- noiseMentions: 23
-- raymarchMentions: 2
-- sdfMentions: 6
-- lightingMentions: 5
-- derivativeMentions: 0
+Sound pass 是独立 GPU audio。它用多组 `noise2D()` 叠加 320、600、1300、2200、4400、7500、10000 Hz 附近的噪声层，再通过 `fader()` 做开头淡入和时长淡出，生成类似海浪/风暴的立体噪声。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/1f7dca9c22f324751f2a5a59c9b181dfe3b5564a04b724c657732d0bf09c99db.jpg | 0:4dfGRr |
+| Image | image | `image.glsl` | 0:texture cabin/backwall texture | 0:4dfGRr |
 | Sound | sound | `sound.glsl` | - | - |
 
 ## 重写简介
 
-Rough Seas Porthole 是一个程序化水体或海面效果。代码结构属于 image + sound，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、Voronoi / cellular。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个把 procedural ocean、舷窗 SDF、泡沫/水下特效和 GPU sound 合成在一起的完整场景 shader。视觉上是“船舱里看风暴海面”，工程上则是单 Image 重逻辑 + 独立 sound pass。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 只在圆形舷窗区域 raymarch 海面，舷窗外单独 march cabin SDF，可以节省不必要计算。
+- 用过去一秒的 `cameraLocation()` 判断是否刚入水，再控制玻璃水痕扭曲，能增强镜头叙事感。
+- 海面材质通过 wave depth、泡沫和 fog 混合，适合粗糙海浪而非平静水面。
+- GPU sound 可用多频段噪声合成风暴/海浪氛围，不依赖外部音频文件。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000122-DtBGWW-Rough_Seas_Porthole/thumbnail.jpg
-- contains sound pass; visual-only renderer will not fully validate it
+- 源码注释含 CC BY-NC-SA 3.0，复用时要保留署名和非商业/相同方式共享限制。
+- 单 Image 742 行且循环较多，移动端或高分辨率预览可能吃性能。
+- 作者描述提到 sound 有时需要 rewind 才播放，本地 WebAudio 也可能受浏览器用户手势限制。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 抽检 sound pass 实际听感，确认海浪噪声不是静音或爆音。
+- 记录舷窗内外两套 raymarch 的切换逻辑，归入“场景裁剪优化”技巧。
+- 与 Seascape、Rough Seas 原版和其他 ocean shader 做技术对照。
 
 ## 结构化初稿来源
 

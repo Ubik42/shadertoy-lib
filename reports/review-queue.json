@@ -5,27 +5,27 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 421,
+    "queued_count": 419,
     "p0": 1,
-    "p1": 136,
-    "p2": 284
+    "p1": 135,
+    "p2": 283
   },
   "counts_by_category": {
-    "complex-technique": 303,
-    "multi-pass-feedback": 239,
+    "complex-technique": 302,
+    "multi-pass-feedback": 236,
     "top-200-audit": 200,
     "second-pass-reviewed": 162,
-    "preview-capability-gap": 138,
-    "media-runtime-audit": 121,
-    "interaction-audit": 76,
+    "preview-capability-gap": 137,
+    "media-runtime-audit": 120,
+    "interaction-audit": 75,
     "missing-media": 73,
     "preview-or-render-issue": 52,
     "rights-risk-review": 26
   },
   "counts_by_priority": {
     "P0": 1,
-    "P1": 136,
-    "P2": 284
+    "P1": 135,
+    "P2": 283
   },
   "queue": [
     {
@@ -4876,57 +4876,9 @@
       "second_pass_reviewed": false
     },
     {
-      "id": "4ldGRf",
-      "name": "Volumetric cloud",
-      "zh_subtitle": "Volumetric cloud 相关的程序视觉效果",
-      "author": "Duke",
-      "likes": 121,
-      "sequence": 912,
-      "priority": "P1",
-      "score": 42,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4ldGRf",
-      "document_path": "curation/deep-generated/shaders/4ldGRf-Volumetric_cloud.md",
-      "local_folder": "assets/love-top-1000/000121-4ldGRf-Volumetric_cloud",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "WdjfDG",
       "name": "Isosurface with SSS",
-      "zh_subtitle": "程序化水体或海面效果",
+      "zh_subtitle": "把 128^3 密度场和光穿透结果打包进 cubemap page",
       "author": "tmst",
       "likes": 119,
       "sequence": 940,
@@ -4948,21 +4900,17 @@
       "document_path": "curation/deep-generated/shaders/WdjfDG-Isosurface_with_SSS.md",
       "local_folder": "assets/love-top-1000/000119-WdjfDG-Isosurface_with_SSS",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code_isosurface_sss_cubemap",
       "preview_capability": "visual-only",
       "topics": [
         "raymarching-sdf",
-        "procedural-noise",
         "fractal-folding",
         "volumetric-clouds",
-        "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
-        "audio-sound",
         "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
+        "texture-media"
       ],
       "pass_types": {
         "buffer": 2,
@@ -4976,7 +4924,9 @@
         "keyboard": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": false
     },
     {
@@ -8960,7 +8910,7 @@
     {
       "id": "WdlyWs",
       "name": "Voxel Cone Tracing",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "把 SDF 场景离散成体素 mipmap",
       "author": "Mathis",
       "likes": 127,
       "sequence": 837,
@@ -8980,13 +8930,13 @@
       "document_path": "curation/deep-generated/shaders/WdlyWs-Voxel_Cone_Tracing.md",
       "local_folder": "assets/love-top-1000/000127-WdlyWs-Voxel_Cone_Tracing",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code_voxel_cone_tracing",
       "preview_capability": "visual-only",
       "topics": [
         "raymarching-sdf",
+        "procedural-noise",
         "lighting-materials",
         "multi-pass-feedback",
-        "patterns-geometry",
         "interaction-game-ui",
         "texture-media"
       ],
@@ -9003,50 +8953,9 @@
         "texture": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "lsXGzf",
-      "name": "Input - Keyboard",
-      "zh_subtitle": "文字、UI 或交互游戏类 shader",
-      "author": "iq",
-      "likes": 127,
-      "sequence": 838,
-      "priority": "P2",
-      "score": 34,
-      "categories": [
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
+      "rights_flags": [
+        "reviewed_visual_and_code"
       ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lsXGzf",
-      "document_path": "curation/deep-generated/shaders/lsXGzf-Input_-_Keyboard.md",
-      "local_folder": "assets/love-top-1000/000127-lsXGzf-Input_-_Keyboard",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
       "second_pass_reviewed": false
     },
     {
@@ -9095,55 +9004,6 @@
       "input_types": {
         "buffer": 1,
         "keyboard": 2,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "DtBGWW",
-      "name": "Rough Seas Porthole",
-      "zh_subtitle": "程序化水体或海面效果",
-      "author": "Dave_Hoskins",
-      "likes": 122,
-      "sequence": 895,
-      "priority": "P2",
-      "score": 34,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/DtBGWW",
-      "document_path": "curation/deep-generated/shaders/DtBGWW-Rough_Seas_Porthole.md",
-      "local_folder": "assets/love-top-1000/000122-DtBGWW-Rough_Seas_Porthole",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {
         "texture": 1
       },
       "missing_media_inputs": [],
@@ -12798,6 +12658,55 @@
       },
       "missing_media_inputs": [],
       "rights_flags": [],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "4ldGRf",
+      "name": "Volumetric cloud",
+      "zh_subtitle": "球形包围体内的体积云 raymarch shader",
+      "author": "Duke",
+      "likes": 121,
+      "sequence": 912,
+      "priority": "P2",
+      "score": 30,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "preview-capability-gap"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4ldGRf",
+      "document_path": "curation/deep-generated/shaders/4ldGRf-Volumetric_cloud.md",
+      "local_folder": "assets/love-top-1000/000121-4ldGRf-Volumetric_cloud",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_volumetric_cloud_keyboard",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "keyboard": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": false
     },
     {

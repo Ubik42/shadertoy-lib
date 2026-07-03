@@ -8,69 +8,55 @@ source_url: https://www.shadertoy.com/view/WdlyWs
 local_folder: assets/love-top-1000/000127-WdlyWs-Voxel_Cone_Tracing
 thumbnail: assets/love-top-1000/000127-WdlyWs-Voxel_Cone_Tracing/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_voxel_cone_tracing
 draft_source: curation/generated/shaders/WdlyWs-Voxel_Cone_Tracing.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Voxel Cone Tracing 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例。
+画面是一个小型体素化室内场景：棋盘式发光墙、墙体和地面球体在房间角落里产生柔和的间接照明、阴影和镜面反射。缩略图能看到典型 voxel cone tracing 的效果：亮色墙面把绿色光泄到附近表面，球体和地面保留高光。
 
-原始标签包括：global, illumination, light, voxel, cone, tracing。
-
-原始描述线索：Voxel Cone Tracing
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：global, illumination, light, voxel, cone, tracing。它适合作为“在 Shadertoy 里用 cubemap 伪装 3D voxel volume”的工程参考。
 
 ## 代码理解
 
-代码结构初判为 cubemap + buffer + image，复杂度为 high。
+这是 Common + Buffer A + Cube A + Image 的多 pass shader。Common 定义 SDF 场景、材质编号和相机辅助函数；场景里有地面、墙、棋盘发光面、旋转发光盒、重复球体和 glossy plane。`TraceRay()` 仍然用 SDF raymarch 找第一交点。
 
-主要技术归类为：sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；texture-sampling: texture / media sampling。
+Buffer A 不是画面缓存，而是状态缓存：前几个像素存鼠标、视角向量、玩家位置和太阳方向。它读取 keyboard 纹理，`WASD` 移动，Shift 加速，`,` / `.` 调整太阳角度，鼠标拖动改视角。
 
-- GLSL 行数：504
-- GLSL 字节数：17937
-- 主要函数名：`Box`, `BoxC`, `Cone`, `Cone60`, `Gradient`, `Line`, `MIN`, `Plane`, `Repeat`, `Rotate`, `RotatedBox`, `SMIN`, `SS`, `SampleMip0`, `SampleMip1`, `SampleMip2`, `SampleMip3`, `SampleMip4`, `SampleMip5`, `TBN`, `TraceRay`, `VTrace`, `VoxelFetch`, `VoxelFetch60`, `VoxelFetch60NC`, `acesFilm`, `box`, `boxfar`, `boxfar2`, `mainCubemap`, `mainImage`, `textureCube`
-
-- bufferReads: 7
-- textureSamples: 14
-- loops: 4
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 10
-- lightingMentions: 1
-- derivativeMentions: 2
+Cube A 把 SDF 场景写成 64x40x64 体素和一组 mipmap。`mainCubemap()` 只在 cubemap 的正 z 面中打包数据：低区域是 LOD0，高区域是逐级 mip。Image pass 通过 `SampleMip0..5()` / `VoxelFetch()` 读取这个体素 mipmap，并用 `Cone()`、`Cone60()` 沿若干方向做 cone tracing，近似反射、漫反射间接光和天空补光。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 3:cubemap /media/a//media/previz/cubemap00.png<br>0:buffer /media/previz/buffer00.png<br>2:texture /media/a/cb49c003b454385aa9975733aff4571c62182ccdda480aaba9a8d250014f00ec.png | 0:4dfGRr |
+| Image | image | `image.glsl` | 3:cubemap Cube A/previz cubemap<br>0:buffer Buffer A<br>2:texture noise/blue-noise texture | 0:4dfGRr |
 | Common | common | `common.glsl` | - | - |
-| Buffer A | buffer | `buffer_a.glsl` | 1:keyboard /presets/tex00.jpg<br>0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
-| Cube A | cubemap | `cubemap.glsl` | 3:cubemap /media/a//media/previz/cubemap00.png<br>0:buffer /media/previz/buffer00.png | 0:4dX3Rr |
+| Buffer A | buffer | `buffer_a.glsl` | 1:keyboard `/presets/tex00.jpg`<br>0:buffer self-feedback | 0:4dXGR8 |
+| Cube A | cubemap | `cubemap.glsl` | 3:cubemap self-feedback/previz cubemap<br>0:buffer Buffer A | 0:4dX3Rr |
 
 ## 重写简介
 
-Voxel Cone Tracing 是一个以程序几何为核心的三维 shader。代码结构属于 cubemap + buffer + image，主要技术线索包括 SDF / distance field、lighting / material shading、temporal feedback / accumulation、texture / media sampling。它还会采样 cubemap、keyboard、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个把 SDF 场景离散成体素 mipmap，再在最终 pass 中用 cone tracing 近似全局光照的 Shadertoy 工程样本。重点不在几何复杂度，而在“如何用 cubemap pass 当作 3D voxel texture 和 temporal mipmap 存储”。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 用 cubemap 的 2D face 打包 3D 体素切片，可以绕开普通 2D buffer 不方便表达体数据的问题。
+- 先 SDF raymarch 命中表面，再按材质分支选择 emissive、glossy reflection 或 diffuse cone tracing。
+- 把相机/太阳状态写进 Buffer A 前几个像素，能让复杂 pass 共享交互状态。
+- 多级 `VoxelFetch()` 让远距离 cone 采样天然变粗，减少锯齿和采样成本。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000127-WdlyWs-Voxel_Cone_Tracing/thumbnail.jpg
+- 本地预览能力标记为 `visual-only`，因为该 shader 依赖 cubemap feedback、键盘交互和部分 previz cubemap 资源；实际质量需要专门抽检。
+- 体素分辨率固定为 64x40x64，细节和漏光都受这个离散化限制。
+- 代码和 pass 组织偏实验性，扩展场景时要同步维护 SDF、voxel packing、mip layout 和 cone sampling。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 做一次本地实时预览验证，确认 cubemap self-feedback 和 mip 区域是否按 Shadertoy 语义更新。
+- 把 cubemap face 的 voxel/mipmap 布局画成示意图，便于 AI 检索时解释。
+- 与 GI、voxelization、cone tracing、SDF scene storage 条目建立交叉引用。
 
 ## 结构化初稿来源
 

@@ -89,13 +89,16 @@
       "reviewed_visual_and_code_heightfield_traversal": 1,
       "reviewed_visual_and_code_interactive_game_buffer": 1,
       "reviewed_visual_and_code_interactive_note": 1,
+      "reviewed_visual_and_code_isosurface_sss_cubemap": 1,
       "reviewed_visual_and_code_jfa_distance_transform": 1,
+      "reviewed_visual_and_code_keyboard_input_demo": 1,
       "reviewed_visual_and_code_keyboard_pause_menu_restricted": 1,
       "reviewed_visual_and_code_mis_direct_lighting": 1,
       "reviewed_visual_and_code_mit": 18,
       "reviewed_visual_and_code_mit_component": 1,
       "reviewed_visual_and_code_mit_noise_reference": 1,
       "reviewed_visual_and_code_multipass_mesh_animation": 1,
+      "reviewed_visual_and_code_music_ribbons": 1,
       "reviewed_visual_and_code_musicstream_limited": 1,
       "reviewed_visual_and_code_night_sea_dof": 1,
       "reviewed_visual_and_code_path_tracing": 1,
@@ -113,6 +116,8 @@
       "reviewed_visual_and_code_refractive_crystal_volume": 1,
       "reviewed_visual_and_code_restricted": 16,
       "reviewed_visual_and_code_restricted_source": 3,
+      "reviewed_visual_and_code_rough_seas_sound": 1,
+      "reviewed_visual_and_code_sci_fi_ui_sound": 1,
       "reviewed_visual_and_code_sdf_alien_scene_restricted": 1,
       "reviewed_visual_and_code_sdf_character_walk": 1,
       "reviewed_visual_and_code_sdf_geodesic": 1,
@@ -137,17 +142,20 @@
       "reviewed_visual_and_code_tutorial": 2,
       "reviewed_visual_and_code_valley_flight_motionblur": 1,
       "reviewed_visual_and_code_vector_field_visualization": 1,
+      "reviewed_visual_and_code_video_fractal_spaceship": 1,
+      "reviewed_visual_and_code_volumetric_cloud_keyboard": 1,
       "reviewed_visual_and_code_volumetric_cloud_runtime": 1,
       "reviewed_visual_and_code_volumetric_clouds": 1,
       "reviewed_visual_and_code_volumetric_raymarch": 2,
+      "reviewed_visual_and_code_voxel_cone_tracing": 1,
       "reviewed_visual_and_code_wave_feedback_blackholes": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "structured_draft_from_generated_card": 211
+      "structured_draft_from_generated_card": 203
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 733
+        "count": 741
       },
       {
         "id": "cc_by_nc_sa",
@@ -162,7 +170,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 429
+        "count": 430
       },
       {
         "id": "raymarching-sdf",
@@ -177,22 +185,22 @@
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 193
+        "count": 192
       },
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 382
+        "count": 381
       },
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 243
+        "count": 242
       },
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 780
+        "count": 778
       },
       {
         "id": "path-tracing",
@@ -202,12 +210,12 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 398
+        "count": 397
       },
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 333
+        "count": 330
       },
       {
         "id": "simulation-fluid",
@@ -217,7 +225,7 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 432
+        "count": 430
       },
       {
         "id": "space-energy",
@@ -227,7 +235,7 @@
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 237
+        "count": 235
       },
       {
         "id": "interaction-game-ui",
@@ -237,17 +245,17 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 805
+        "count": 804
       },
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 121
+        "count": 122
       },
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 621
+        "count": 620
       }
     ],
     "pass_types": [

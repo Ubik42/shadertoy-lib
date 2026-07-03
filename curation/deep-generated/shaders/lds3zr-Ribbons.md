@@ -8,68 +8,53 @@ source_url: https://www.shadertoy.com/view/lds3zr
 local_folder: assets/love-top-1000/000130-lds3zr-Ribbons
 thumbnail: assets/love-top-1000/000130-lds3zr-Ribbons/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_music_ribbons
 draft_source: curation/generated/shaders/lds3zr-Ribbons.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Ribbons 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例。
+画面是黑色空间里的几条霓虹色曲线 ribbon：橙色、蓝色、紫色轨迹在地面附近发光，亮度和宽窄随音乐频段变化。缩略图能看到明显的音频可视化特征，而不是固定动画。
 
-原始标签包括：3d, distancefield, musicsync, ribbons。
-
-原始描述线索：Some colored "ribbons" who are illuminated by the sound.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述是“Some colored ribbons who are illuminated by the sound.” 原始标签包括：3d, distancefield, musicsync, ribbons。
 
 ## 代码理解
 
-代码结构初判为 buffer + image，复杂度为 medium。
+这是 Buffer A + Image 的两段式 shader。Buffer A 是主体渲染 pass，输入为本地 mp3 的 `music` 纹理。`ribbon1..4()` 用 box SDF 描述四条沿 z 方向延伸、中心随 `sin/cos` 摆动的细长 ribbon；`scene()` 取地面和四条 ribbon 的最小距离。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+`mainImage()` 在 Buffer A 中采样音乐频谱：低频 `20/256` 和 `50/256` 混成 `bass`，中频还读取 `32.4/256`、`64.8/256`、`80/256`。这些值分别控制相机高度和四条 ribbon 的发光强度。`Raymarche()` 做 64 步 SDF 前进，`getN()` 算法线，`AO()` 做简易环境遮蔽。
 
-- GLSL 行数：217
-- GLSL 字节数：6285
-- 主要函数名：`AO`, `FxaaPixelShader`, `Raymarche`, `box`, `getN`, `mainImage`, `ribbon1`, `ribbon2`, `ribbon3`, `ribbon4`, `rotateX`, `rotateY`, `rotateZ`, `scene`
-
-- bufferReads: 0
-- textureSamples: 8
-- loops: 2
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 1
-- lightingMentions: 2
-- derivativeMentions: 0
+Image pass 不改变内容，只对 Buffer A 做 FXAA。它来自 reinder/FXAA 示例，读取周围像素亮度后选择抗锯齿后的颜色。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | 0:music /media/a/a6a1cf7a09adfed8c362492c88c30d74fb3d2f4f7ba180ba34b98556660fada1.mp3 | 0:4dXGR8 |
+| Image | image | `image.glsl` | 0:buffer Buffer A | 0:4dfGRr |
+| Buffer A | buffer | `buffer_a.glsl` | 0:music mirrored mp3 | 0:4dXGR8 |
 
 ## 重写简介
 
-Ribbons 是一个以程序几何为核心的三维 shader。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、postprocess / screen filter。它还会采样 music 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个音乐 FFT 驱动的 SDF ribbon 可视化。核心在 Buffer A：音乐频段决定 ribbon 发光和相机微动；最终 Image pass 只负责 FXAA 后处理。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 音乐纹理可以按 `x=freq/256, y=0.25` 读取频谱 bin，用不同频段驱动不同物体。
+- 用窄 box SDF 叠加沿 z 的三角函数偏移，可以快速生成发光曲线/ribbon。
+- 发光强度使用 `1/(distance*k+bias)` 形式，能让细线产生类似 bloom 的亮边。
+- 把昂贵的主体渲染放在 Buffer A，再由 Image pass 做 FXAA，是可复用的后处理结构。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000130-lds3zr-Ribbons/thumbnail.jpg
-- preview support limited by music input
+- 视觉效果依赖本地 mp3 和 WebAudio analyser；如果音乐纹理回退为 synthetic FFT，节奏会和原作不同。
+- `Raymarche()` 的 `step` 参数没有实际使用，循环步数固定为 64。
+- 只有频谱驱动，没有节拍检测或长期音频状态记忆。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 用本地查看器播放该 shader，确认 mp3 解码、FFT texture 和 FXAA 链路都生效。
+- 与其他 `music` / `musicstream` 样本对比，整理音频纹理采样惯例。
+- 可以截一组有声/静音对比图，帮助说明音频输入对视觉的影响。
 
 ## 结构化初稿来源
 

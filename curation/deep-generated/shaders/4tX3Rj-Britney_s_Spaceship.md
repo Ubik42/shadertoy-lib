@@ -8,67 +8,52 @@ source_url: https://www.shadertoy.com/view/4tX3Rj
 local_folder: assets/love-top-1000/000139-4tX3Rj-Britney_s_Spaceship
 thumbnail: assets/love-top-1000/000139-4tX3Rj-Britney_s_Spaceship/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_video_fractal_spaceship
 draft_source: curation/generated/shaders/4tX3Rj-Britney_s_Spaceship.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Britney's Spaceship 主要归入 space-astronomy: 太空 / 星云 / 行星；fractal-form: 分形形体。
+画面像在一艘超现实分形飞船内部飞行：暗色金属结构、重复通道、强烈高光和局部屏幕/灯带组成狭窄空间。缩略图右上有彩色条纹和视频纹理参与，整体是 deliberately surreal 的 raymarch 场景。
 
-原始标签包括：raymarching, fractal。
-
-原始描述线索：Amazing Surface fractal in space + Britney Spears. Kind of surreal mess. Mouse enabled.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述是 “Amazing Surface fractal in space + Britney Spears. Kind of surreal mess. Mouse enabled.” 原始标签包括：raymarching, fractal。它不是模型资产场景，几何主体是程序化分形。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+单 Image pass，输入为一个 webm video。核心距离函数 `de()` 先把 z 方向做周期折叠，再对 `formula()` 进行 8 次 amazing-surface 风格迭代，得到分形船体距离；`screen()` 额外放入两块薄屏幕 SDF，并通过 `hid` 标记命中的是否是屏幕。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+`raymarch()` 最多 100 步，命中后用 `normal()`、`shadow()`、`calcAO()` 和 `light()` 做普通局部光照。`colorize()` 再跑 15 次 fractal orbit trap，为非屏幕表面提供能量线、细节和颜色控制。
 
-- GLSL 行数：238
-- GLSL 字节数：5791
-- 主要函数名：`calcAO`, `colorize`, `de`, `formula`, `light`, `mainImage`, `move`, `normal`, `path`, `raymarch`, `rot`, `screen`, `shadow`
-
-- bufferReads: 0
-- textureSamples: 2
-- loops: 7
-- noiseMentions: 0
-- raymarchMentions: 2
-- sdfMentions: 2
-- lightingMentions: 8
-- derivativeMentions: 0
+视频输入主要在 `light()` 里使用：命中屏幕时用 `texture(iChannel0, mod(1.-p.zy-vec2(.4,0.2), vec2(1.)))` 把视频映射到屏幕；非屏幕表面也会采样视频作为微弱的彩色条纹/发光纹理。`path()` 和 `move()` 提供自动飞行路径，鼠标可在默认路径基础上旋转视角。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:video /media/a/e81e818ac76a8983d746784b423178ee9f6cdcdf7f8e8d719341a6fe2d2ab303.webm | - |
+| Image | image | `image.glsl` | 0:video mirrored webm | - |
 
 ## 重写简介
 
-Britney's Spaceship 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fractal iteration / folding、lighting / material shading。它还会采样 video 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 video texture 驱动的分形飞船 raymarch shader。几何来自 Amazing Surface 类迭代和周期折叠，视频不是模型资源，而是被采样到屏幕和表面发光纹理中。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 分形通道可以用 `mod` 周期折叠 z 轴，制造无限飞船/隧道感。
+- 用 `hid` 这类命中类别标记区分屏幕和船体，方便在同一 raymarch 中走不同材质。
+- 视频纹理可作为动态屏幕内容，也可低强度混入发光条纹，增加“活的”表面细节。
+- 自动路径 `path()` + 鼠标旋转适合飞行类 fractal scene 的默认体验。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000139-4tX3Rj-Britney_s_Spaceship/thumbnail.jpg
-- preview support limited by video input
+- 视觉依赖本地 webm 视频输入；缺视频时屏幕和发光纹理会明显失真。
+- 分形结构和视频内容强绑定，复用时要注意视频素材授权和语义风险。
+- 这是风格化 surreal 场景，不能当作真实 spaceship 建模或物理材质参考。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 在本地 viewer 验证 video texture 播放、循环和采样坐标是否正常。
+- 与其他 video/media shader 统一记录“视频作为动态材质”的检索标签。
+- 可补一张屏幕命中 `hid` 分支和普通船体分支的材质流程说明。
 
 ## 结构化初稿来源
 

@@ -7,9 +7,9 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Initial-analysis drafts: 211
+- Initial-analysis drafts: 203
 - P0: 0
-- P1: 80
+- P1: 72
 - P2: 131
 
 ## Priority Counts
@@ -17,36 +17,28 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 80 |
+| P1 | 72 |
 | P2 | 131 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| new-batch-tail | 124 |
-| new-batch-mid-ranked | 80 |
-| complex-technique | 74 |
-| multi-pass-feedback | 46 |
-| audio-runtime | 13 |
-| preview-gap | 8 |
-| interaction | 7 |
+| new-batch-tail | 121 |
+| new-batch-mid-ranked | 75 |
+| complex-technique | 69 |
+| multi-pass-feedback | 40 |
+| audio-runtime | 10 |
 | new-batch-top-ranked | 7 |
-| media-runtime | 6 |
+| media-runtime | 5 |
+| preview-gap | 4 |
+| interaction | 3 |
 | missing-media | 1 |
 
 ## Top Queue
 
 | Priority | Score | Sequence | Shader | ID | Categories | Reasons |
 |---|---:|---:|---|---|---|---|
-| P1 | 53 | 837 | [Voxel Cone Tracing<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/WdlyWs-Voxel_Cone_Tracing.md) | WdlyWs | interaction, multi-pass-feedback, new-batch-mid-ranked, preview-gap | Middle of newly expanded corpus (sequence 837).<br>Multi-pass or feedback shader needs pass role breakdown.<br>Uses keyboard interaction; first analysis should note controls.<br>Preview capability is visual-only. |
-| P1 | 53 | 838 | [Input - Keyboard<br>文字、UI 或交互游戏类 shader](../curation/deep-generated/shaders/lsXGzf-Input_-_Keyboard.md) | lsXGzf | interaction, multi-pass-feedback, new-batch-mid-ranked, preview-gap | Middle of newly expanded corpus (sequence 838).<br>Multi-pass or feedback shader needs pass role breakdown.<br>Uses keyboard interaction; first analysis should note controls.<br>Preview capability is visual-only. |
-| P1 | 52 | 772 | [UI Test 4<br>程序化水体或海面效果](../curation/deep-generated/shaders/7t3fzs-UI_Test_4.md) | 7t3fzs | audio-runtime, complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 772).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Contains sound pass; first analysis should describe audio output. |
-| P1 | 52 | 806 | [Ribbons<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/lds3zr-Ribbons.md) | lds3zr | audio-runtime, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 806).<br>Multi-pass or feedback shader needs pass role breakdown.<br>Uses audio input; first analysis should verify whether code actually samples it. |
-| P1 | 52 | 895 | [Rough Seas Porthole<br>程序化水体或海面效果](../curation/deep-generated/shaders/DtBGWW-Rough_Seas_Porthole.md) | DtBGWW | audio-runtime, complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 895).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown.<br>Contains sound pass; first analysis should describe audio output. |
-| P1 | 51 | 912 | [Volumetric cloud<br>Volumetric cloud 相关的程序视觉效果](../curation/deep-generated/shaders/4ldGRf-Volumetric_cloud.md) | 4ldGRf | complex-technique, interaction, multi-pass-feedback, new-batch-tail, preview-gap | Tail of newly expanded corpus (sequence 912).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown.<br>Uses keyboard interaction; first analysis should note controls. |
-| P1 | 51 | 940 | [Isosurface with SSS<br>程序化水体或海面效果](../curation/deep-generated/shaders/WdjfDG-Isosurface_with_SSS.md) | WdjfDG | complex-technique, interaction, multi-pass-feedback, new-batch-tail, preview-gap | Tail of newly expanded corpus (sequence 940).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown.<br>Uses keyboard interaction; first analysis should note controls. |
-| P1 | 50 | 739 | [Britney's Spaceship<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/4tX3Rj-Britney_s_Spaceship.md) | 4tX3Rj | complex-technique, media-runtime, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 739).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Uses dynamic media or volume input. |
 | P1 | 46 | 732 | [Traced Minkowski Tube<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/4lSXzh-Traced_Minkowski_Tube.md) | 4lSXzh | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 732).<br>Path tracing / ray tracing draft needs first-pass source explanation. |
 | P1 | 46 | 737 | [Triangulated Heightfield Trick<br>路径追踪与真实感渲染](../curation/deep-generated/shaders/XlcBRX-Triangulated_Heightfield_Trick.md) | XlcBRX | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 737).<br>Path tracing / ray tracing draft needs first-pass source explanation. |
 | P1 | 46 | 755 | [CoordSys - intersection<br>CoordSys - intersection 相关的程序视觉效果](../curation/deep-generated/shaders/lsfGDB-CoordSys_-_intersection.md) | lsfGDB | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 755).<br>Path tracing / ray tracing draft needs first-pass source explanation. |
@@ -159,5 +151,13 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P2 | 28 | 819 | [Input - Mouse<br>Input - Mouse 相关的程序视觉效果](../curation/deep-generated/shaders/Mss3zH-Input_-_Mouse.md) | Mss3zH | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 819). |
 | P2 | 28 | 823 | [Sphere - occlusion<br>Sphere - occlusion 相关的程序视觉效果](../curation/deep-generated/shaders/4djSDy-Sphere_-_occlusion.md) | 4djSDy | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 823). |
 | P2 | 28 | 826 | [Noise 3D Fly Through<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/4ddXW4-Noise_3D_Fly_Through.md) | 4ddXW4 | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 826). |
-| ... | ... | ... | ... | ... | ... | 91 more in JSON report |
+| P2 | 28 | 828 | [String theory<br>分形结构或迭代形体效果](../curation/deep-generated/shaders/XdSSz1-String_theory.md) | XdSSz1 | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 828). |
+| P2 | 28 | 841 | [Deform - square tunnel<br>Deform - square tunnel 相关的程序视觉效果](../curation/deep-generated/shaders/Ms2SWW-Deform_-_square_tunnel.md) | Ms2SWW | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 841). |
+| P2 | 28 | 842 | [The Eye<br>图像后处理或屏幕滤镜效果](../curation/deep-generated/shaders/Xd2XDm-The_Eye.md) | Xd2XDm | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 842). |
+| P2 | 28 | 849 | [A river<br>程序化水体或海面效果](../curation/deep-generated/shaders/MsSGWK-A_river.md) | MsSGWK | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 849). |
+| P2 | 28 | 850 | [Noise animation - Watery<br>程序化水体或海面效果](../curation/deep-generated/shaders/MssSRS-Noise_animation_-_Watery.md) | MssSRS | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 850). |
+| P2 | 28 | 851 | [Ohanami Stipple<br>程序化自然地形或植被场景](../curation/deep-generated/shaders/4tVcWR-Ohanami_Stipple.md) | 4tVcWR | multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 851).<br>Multi-pass or feedback shader needs pass role breakdown. |
+| P2 | 28 | 868 | [Cube Circle Sketch<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/3dtBWX-Cube_Circle_Sketch.md) | 3dtBWX | multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 868).<br>Multi-pass or feedback shader needs pass role breakdown. |
+| P2 | 28 | 874 | [Curved Surface Reflection<br>Curved Surface Reflection 相关的程序...](../curation/deep-generated/shaders/msjXDR-Curved_Surface_Reflection.md) | msjXDR | multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 874).<br>Multi-pass or feedback shader needs pass role breakdown. |
+| ... | ... | ... | ... | ... | ... | 83 more in JSON report |
 
