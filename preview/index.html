@@ -28,46 +28,34 @@
               <option value="unsupported-volume">Volume 受限</option>
             </select>
           </label>
-          <label class="filter-control">
-            <span>主题</span>
-            <select id="topic-filter" aria-label="按知识主题筛选">
-              <option value="all">全部主题</option>
-            </select>
-          </label>
-          <label class="filter-control">
-            <span>Pass</span>
-            <select id="pass-filter" aria-label="按 Pass 类型筛选">
-              <option value="all">全部 Pass</option>
-            </select>
-          </label>
-          <label class="filter-control">
-            <span>输入</span>
-            <select id="input-filter" aria-label="按输入类型筛选">
-              <option value="all">全部输入</option>
-            </select>
-          </label>
-          <label class="filter-control">
-            <span>深读</span>
-            <select id="doc-filter" aria-label="按深读状态筛选">
-              <option value="all">全部</option>
-              <option value="reviewed">人工深读</option>
-              <option value="draft">结构草稿</option>
-              <option value="limited">受限/失败</option>
-              <option value="missing">未接入</option>
-            </select>
-          </label>
-          <label class="filter-control">
-            <span>源码</span>
-            <select id="source-filter" aria-label="按本地源码筛选">
-              <option value="all">全部</option>
-              <option value="has-source">有本地源码</option>
-              <option value="missing-source">缺源码</option>
-            </select>
-          </label>
+          <section class="topic-filter-control" aria-labelledby="topic-filter-title">
+            <div class="filter-heading">
+              <span id="topic-filter-title">主题</span>
+              <span id="topic-filter-summary">全部主题</span>
+            </div>
+            <div id="topic-filter-list" class="topic-filter-list" role="group" aria-label="按知识主题多选筛选"></div>
+          </section>
           <button id="reset-filters" class="filter-reset" type="button">重置筛选</button>
         </div>
+        <section class="topic-manager" aria-label="主题管理">
+          <div class="topic-manager-head">
+            <strong id="selection-count">已选 0</strong>
+            <button id="clear-selection" class="text-button" type="button">清空选择</button>
+          </div>
+          <label class="filter-control topic-manager-select">
+            <span>目标主题</span>
+            <select id="topic-manager-select" aria-label="选择要管理的主题"></select>
+          </label>
+          <div class="topic-manager-actions">
+            <button id="add-topic" class="topic-action" type="button">添加主题</button>
+            <button id="remove-topic" class="topic-action secondary" type="button">删除主题</button>
+          </div>
+          <p id="topic-manager-status" class="topic-manager-status" aria-live="polite"></p>
+        </section>
         <div id="shader-list" class="shader-list" role="listbox" aria-label="Shader 列表"></div>
       </aside>
+
+      <div id="sidebar-resize" class="sidebar-resize" role="separator" aria-label="调整左侧索引宽度" aria-orientation="vertical" tabindex="0"></div>
 
       <section class="stage-wrap">
         <div class="toolbar">

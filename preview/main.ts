@@ -16,6 +16,7 @@ interface CatalogEntry {
   author: string;
   tags: string[];
   url?: string;
+  thumbnail?: string;
 }
 
 interface MetaFile {
@@ -95,6 +96,8 @@ interface PreviewCapabilityRecord {
 }
 
 interface PreviewCapabilityFile {
+  schema_version?: 1;
+  generated_at?: string;
   total: number;
   counts: Record<PreviewCapabilityStatus, number>;
   capabilities: PreviewCapabilityRecord[];
@@ -143,20 +146,40 @@ interface SourceEntry {
   code?: string;
 }
 
+interface TopicOverride {
+  add?: string[];
+  remove?: string[];
+}
+
+interface TopicOverrideFile {
+  schema_version: 1;
+  updated_at: string;
+  overrides: Record<string, TopicOverride>;
+}
+
 const dataRoot = '/assets/love-top-1000';
 const knowledgeUrl = '/curation/knowledge/generated/shader-index.json';
 const subtitlesUrl = '/curation/knowledge/generated/shader-subtitles.json';
 const capabilitiesUrl = '/curation/knowledge/generated/preview-capabilities.json';
 const relatedIndexUrl = '/curation/knowledge/generated/related-index.json';
+const topicOverridesUrl = '/curation/knowledge/generated/topic-overrides.json';
+const topicOverridesApiUrl = '/preview/api/topic-overrides';
+const topicOverridesStorageKey = 'shader-preview-topic-overrides';
+const sidebarWidthStorageKey = 'shader-preview-sidebar-width';
 const search = document.getElementById('search') as HTMLInputElement;
 const capabilityFilter = document.getElementById('capability-filter') as HTMLSelectElement;
-const topicFilter = document.getElementById('topic-filter') as HTMLSelectElement;
-const passFilter = document.getElementById('pass-filter') as HTMLSelectElement;
-const inputFilter = document.getElementById('input-filter') as HTMLSelectElement;
-const docFilter = document.getElementById('doc-filter') as HTMLSelectElement;
-const sourceFilter = document.getElementById('source-filter') as HTMLSelectElement;
+const topicFilterList = document.getElementById('topic-filter-list') as HTMLElement;
+const topicFilterSummary = document.getElementById('topic-filter-summary') as HTMLElement;
 const resetFilters = document.getElementById('reset-filters') as HTMLButtonElement;
+const selectionCount = document.getElementById('selection-count') as HTMLElement;
+const clearSelection = document.getElementById('clear-selection') as HTMLButtonElement;
+const topicManagerSelect = document.getElementById('topic-manager-select') as HTMLSelectElement;
+const addTopicButton = document.getElementById('add-topic') as HTMLButtonElement;
+const removeTopicButton = document.getElementById('remove-topic') as HTMLButtonElement;
+const topicManagerStatus = document.getElementById('topic-manager-status') as HTMLElement;
 const shaderList = document.getElementById('shader-list') as HTMLElement;
+const shell = document.querySelector('.shell') as HTMLElement;
+const sidebarResize = document.getElementById('sidebar-resize') as HTMLElement;
 const summary = document.getElementById('corpus-summary') as HTMLElement;
 const title = document.getElementById('shader-title') as HTMLElement;
 const subtitleText = document.getElementById('shader-subtitle') as HTMLElement;
@@ -190,10 +213,30 @@ let catalog: CatalogEntry[] = [];
 let filtered: CatalogEntry[] = [];
 let currentRenderer: ShadertoyRenderer | null = null;
 let mediaMap: MediaMap = {};
+let baseKnowledgeRecords: KnowledgeRecord[] = [];
+let effectiveKnowledgeRecords: KnowledgeRecord[] = [];
 let knowledgeById = new Map<string, KnowledgeRecord>();
+let baseKnowledgeById = new Map<string, KnowledgeRecord>();
 let subtitleById = new Map<string, SubtitleRecord>();
 let capabilityById = new Map<string, PreviewCapabilityRecord>();
 let relatedById = new Map<string, RelatedIndexEntry>();
+let topicOverrides: TopicOverrideFile = { schema_version: 1, updated_at: '', overrides: {} };
+let selectedTopicFilters = new Set<string>();
+let selectedShaderIds = new Set<string>();
+let lastCapabilities: PreviewCapabilityFile = {
+  schema_version: 1,
+  generated_at: '',
+  total: 0,
+  counts: {
+    complete: 0,
+    'visual-only': 0,
+    'missing-media': 0,
+    'unsupported-audio': 0,
+    'unsupported-video': 0,
+    'unsupported-volume': 0,
+  },
+  capabilities: [],
+};
 let selectedId = '';
 let currentSourceEntries: SourceEntry[] = [];
 let currentMarkdownPath = '';
@@ -233,6 +276,7 @@ const topicLabels: Record<string, string> = {
   'optimization-code-golf': '短代码',
   'visual-composition': '构图风格',
 };
+const topicOrder = new Map(Object.keys(topicLabels).map((topic, index) => [topic, index]));
 
 const previewStatusLabels: Record<string, string> = {
   complete: '完整可预览',
@@ -241,27 +285,6 @@ const previewStatusLabels: Record<string, string> = {
   'unsupported-audio': '音频受限',
   'unsupported-video': '视频受限',
   'unsupported-volume': 'Volume 受限',
-};
-
-const passLabels: Record<string, string> = {
-  image: 'Image',
-  buffer: 'Buffer',
-  common: 'Common',
-  sound: 'Sound',
-  cubemap: 'Cubemap',
-};
-
-const inputLabels: Record<string, string> = {
-  texture: 'Texture',
-  buffer: 'Buffer',
-  cubemap: 'Cubemap',
-  keyboard: 'Keyboard',
-  music: 'Music',
-  musicstream: 'Musicstream',
-  mic: 'Mic',
-  video: 'Video',
-  webcam: 'Webcam',
-  volume: 'Volume',
 };
 
 const fallbackCapability: PreviewCapabilityRecord = {
@@ -325,6 +348,129 @@ function countKeys(records: KnowledgeRecord[], read: (record: KnowledgeRecord) =
   return counts;
 }
 
+function sortTopicIds(topics: string[]): string[] {
+  return [...new Set(topics)].sort((a, b) => {
+    const ai = topicOrder.get(a) ?? Number.MAX_SAFE_INTEGER;
+    const bi = topicOrder.get(b) ?? Number.MAX_SAFE_INTEGER;
+    return ai - bi || topicLabel(a).localeCompare(topicLabel(b));
+  });
+}
+
+function topicLabel(topic: string): string {
+  return topicLabels[topic] ?? topic;
+}
+
+function cleanTopicList(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return sortTopicIds(value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0));
+}
+
+function normalizeTopicOverrides(input: Partial<TopicOverrideFile> | undefined): TopicOverrideFile {
+  const overrides: Record<string, TopicOverride> = {};
+  for (const [id, override] of Object.entries(input?.overrides ?? {})) {
+    if (!id) continue;
+    const add = cleanTopicList(override?.add);
+    const remove = cleanTopicList(override?.remove);
+    if (add.length || remove.length) overrides[id] = { add, remove };
+  }
+  return {
+    schema_version: 1,
+    updated_at: typeof input?.updated_at === 'string' ? input.updated_at : '',
+    overrides,
+  };
+}
+
+function isNewerOverride(candidate: TopicOverrideFile, current: TopicOverrideFile): boolean {
+  if (!candidate.updated_at) return !current.updated_at;
+  if (!current.updated_at) return true;
+  return Date.parse(candidate.updated_at) >= Date.parse(current.updated_at);
+}
+
+function readLocalTopicOverrides(): TopicOverrideFile | undefined {
+  const raw = window.localStorage.getItem(topicOverridesStorageKey);
+  if (!raw) return undefined;
+  try {
+    return normalizeTopicOverrides(JSON.parse(raw) as Partial<TopicOverrideFile>);
+  } catch {
+    return undefined;
+  }
+}
+
+async function loadTopicOverrides(): Promise<TopicOverrideFile> {
+  let loaded = normalizeTopicOverrides(undefined);
+  try {
+    const fromFile = normalizeTopicOverrides(await loadJson<TopicOverrideFile>(topicOverridesUrl));
+    if (isNewerOverride(fromFile, loaded)) loaded = fromFile;
+  } catch {
+    // Missing override file is expected before the first manual edit.
+  }
+
+  const local = readLocalTopicOverrides();
+  if (local && isNewerOverride(local, loaded)) loaded = local;
+  return loaded;
+}
+
+function applyTopicOverride(baseTopics: string[], override: TopicOverride | undefined): string[] {
+  const topics = new Set(baseTopics);
+  for (const topic of override?.remove ?? []) topics.delete(topic);
+  for (const topic of override?.add ?? []) topics.add(topic);
+  return sortTopicIds([...topics]);
+}
+
+function baseTopicsFor(entry: CatalogEntry): string[] {
+  return baseKnowledgeById.get(entry.id)?.topics ?? [];
+}
+
+function baseTopicsForId(id: string): string[] {
+  return baseKnowledgeById.get(id)?.topics ?? [];
+}
+
+function topicsFor(entry: CatalogEntry): string[] {
+  return applyTopicOverride(baseTopicsFor(entry), topicOverrides.overrides[entry.id]);
+}
+
+function rebuildEffectiveKnowledge(): void {
+  effectiveKnowledgeRecords = baseKnowledgeRecords.map((record) => ({
+    ...record,
+    topics: applyTopicOverride(record.topics, topicOverrides.overrides[record.id]),
+  }));
+  knowledgeById = new Map(effectiveKnowledgeRecords.map((record): [string, KnowledgeRecord] => [record.id, record]));
+}
+
+function topicCountsForCatalog(): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const entry of catalog) {
+    for (const topic of topicsFor(entry)) {
+      counts.set(topic, (counts.get(topic) ?? 0) + 1);
+    }
+  }
+  return counts;
+}
+
+function setTopicManagerStatus(message: string): void {
+  topicManagerStatus.textContent = message;
+}
+
+async function saveTopicOverrides(message: string): Promise<void> {
+  topicOverrides.updated_at = new Date().toISOString();
+  window.localStorage.setItem(topicOverridesStorageKey, JSON.stringify(topicOverrides));
+  rebuildEffectiveKnowledge();
+  setupFilterOptions(effectiveKnowledgeRecords, lastCapabilities);
+  updateFilter();
+
+  try {
+    const response = await fetch(topicOverridesApiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(topicOverrides),
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    setTopicManagerStatus(`${message}，已写入 topic-overrides.json`);
+  } catch {
+    setTopicManagerStatus(`${message}，已保存到浏览器本地`);
+  }
+}
+
 function populateCountSelect(
   select: HTMLSelectElement,
   allLabel: string,
@@ -357,7 +503,61 @@ function populateCountSelect(
   select.value = Array.from(select.options).some((option) => option.value === previous) ? previous : 'all';
 }
 
+function allKnownTopics(counts: Map<string, number>): string[] {
+  return sortTopicIds([...Object.keys(topicLabels), ...counts.keys()]);
+}
+
+function renderTopicFilterOptions(counts: Map<string, number>): void {
+  const available = allKnownTopics(counts).filter((topic) => counts.has(topic));
+  selectedTopicFilters = new Set([...selectedTopicFilters].filter((topic) => counts.has(topic)));
+  topicFilterList.innerHTML = '';
+
+  for (const topic of available) {
+    const label = document.createElement('label');
+    label.className = 'topic-filter-chip';
+
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.value = topic;
+    input.checked = selectedTopicFilters.has(topic);
+    input.addEventListener('change', () => {
+      if (input.checked) selectedTopicFilters.add(topic);
+      else selectedTopicFilters.delete(topic);
+      renderTopicFilterOptions(topicCountsForCatalog());
+      updateFilter();
+    });
+
+    const text = document.createElement('span');
+    text.textContent = `${topicLabel(topic)} (${counts.get(topic) ?? 0})`;
+    label.append(input, text);
+    topicFilterList.appendChild(label);
+  }
+
+  if (selectedTopicFilters.size === 0) {
+    topicFilterSummary.textContent = '全部主题';
+  } else {
+    topicFilterSummary.textContent = `${selectedTopicFilters.size} 个主题`;
+  }
+}
+
+function renderTopicManagerOptions(counts: Map<string, number>): void {
+  const previous = topicManagerSelect.value;
+  topicManagerSelect.innerHTML = '';
+
+  for (const topic of allKnownTopics(counts)) {
+    const option = document.createElement('option');
+    option.value = topic;
+    option.textContent = `${topicLabel(topic)} (${counts.get(topic) ?? 0})`;
+    topicManagerSelect.appendChild(option);
+  }
+
+  if (Array.from(topicManagerSelect.options).some((option) => option.value === previous)) {
+    topicManagerSelect.value = previous;
+  }
+}
+
 function setupFilterOptions(records: KnowledgeRecord[], capabilities: PreviewCapabilityFile): void {
+  lastCapabilities = capabilities;
   populateCountSelect(
     capabilityFilter,
     '全部能力',
@@ -365,27 +565,9 @@ function setupFilterOptions(records: KnowledgeRecord[], capabilities: PreviewCap
     previewStatusLabels,
     Object.keys(previewStatusLabels),
   );
-  populateCountSelect(
-    topicFilter,
-    '全部主题',
-    countKeys(records, (record) => record.topics ?? []),
-    topicLabels,
-    Object.keys(topicLabels),
-  );
-  populateCountSelect(
-    passFilter,
-    '全部 Pass',
-    countKeys(records, (record) => Object.keys(record.pass_types ?? {})),
-    passLabels,
-    Object.keys(passLabels),
-  );
-  populateCountSelect(
-    inputFilter,
-    '全部输入',
-    countKeys(records, (record) => Object.keys(record.input_types ?? {})),
-    inputLabels,
-    Object.keys(inputLabels),
-  );
+  const counts = topicCountsForCatalog();
+  renderTopicFilterOptions(counts);
+  renderTopicManagerOptions(counts);
 }
 
 function selectDetailTab(tab: DetailTab): void {
@@ -449,9 +631,115 @@ function subtitleFor(entry: CatalogEntry): string {
     '程序视觉效果与 shader 技法';
 }
 
-function normalizedTopics(record: KnowledgeRecord | undefined): string {
-  if (!record) return '待深读';
-  return record.topics.slice(0, 4).map((topic) => topicLabels[topic] ?? topic).join(' / ');
+function topicSummaryFor(entry: CatalogEntry): string {
+  const topics = topicsFor(entry);
+  if (topics.length === 0) return '待主题';
+  return topics.slice(0, 3).map(topicLabel).join(' / ');
+}
+
+function thumbnailUrl(entry: CatalogEntry): string {
+  return `${dataRoot}/${entry.folder}/${entry.thumbnail ?? 'thumbnail.jpg'}`;
+}
+
+function updateSelectionUi(): void {
+  selectionCount.textContent = `已选 ${selectedShaderIds.size}`;
+  clearSelection.disabled = selectedShaderIds.size === 0;
+  addTopicButton.disabled = selectedShaderIds.size === 0 || !topicManagerSelect.value;
+  removeTopicButton.disabled = selectedShaderIds.size === 0 || !topicManagerSelect.value;
+}
+
+function setOverrideTopic(id: string, topic: string, mode: 'add' | 'remove'): void {
+  const baseTopics = new Set(baseTopicsForId(id));
+  const override = topicOverrides.overrides[id] ?? {};
+  const add = new Set(override.add ?? []);
+  const remove = new Set(override.remove ?? []);
+
+  if (mode === 'add') {
+    remove.delete(topic);
+    if (!baseTopics.has(topic)) add.add(topic);
+  } else {
+    add.delete(topic);
+    if (baseTopics.has(topic)) remove.add(topic);
+  }
+
+  const nextAdd = sortTopicIds([...add]);
+  const nextRemove = sortTopicIds([...remove]);
+  if (nextAdd.length || nextRemove.length) {
+    topicOverrides.overrides[id] = { add: nextAdd, remove: nextRemove };
+  } else {
+    delete topicOverrides.overrides[id];
+  }
+}
+
+async function applyTopicToSelection(mode: 'add' | 'remove'): Promise<void> {
+  const topic = topicManagerSelect.value;
+  if (!topic || selectedShaderIds.size === 0) return;
+
+  for (const id of selectedShaderIds) {
+    setOverrideTopic(id, topic, mode);
+  }
+
+  const action = mode === 'add' ? '添加' : '删除';
+  await saveTopicOverrides(`已为 ${selectedShaderIds.size} 个 shader ${action}“${topicLabel(topic)}”`);
+}
+
+function clampSidebarWidth(width: number): number {
+  const min = 420;
+  const max = Math.max(min, Math.min(920, window.innerWidth - 460));
+  return Math.min(Math.max(width, min), max);
+}
+
+function setSidebarWidth(width: number, persist = false): void {
+  const next = clampSidebarWidth(width);
+  shell.style.setProperty('--sidebar-width', `${next}px`);
+  sidebarResize.setAttribute('aria-valuenow', String(Math.round(next)));
+  if (persist) window.localStorage.setItem(sidebarWidthStorageKey, String(Math.round(next)));
+}
+
+function setupSidebarResize(): void {
+  const stored = Number(window.localStorage.getItem(sidebarWidthStorageKey));
+  if (Number.isFinite(stored) && stored > 0) setSidebarWidth(stored);
+
+  let dragging = false;
+  const stopDrag = () => {
+    dragging = false;
+    sidebarResize.classList.remove('is-dragging');
+    document.body.classList.remove('is-resizing-sidebar');
+  };
+
+  sidebarResize.addEventListener('pointerdown', (event) => {
+    dragging = true;
+    sidebarResize.classList.add('is-dragging');
+    document.body.classList.add('is-resizing-sidebar');
+    sidebarResize.setPointerCapture(event.pointerId);
+    setSidebarWidth(event.clientX, true);
+  });
+  sidebarResize.addEventListener('pointermove', (event) => {
+    if (!dragging) return;
+    setSidebarWidth(event.clientX, true);
+  });
+  sidebarResize.addEventListener('pointerup', stopDrag);
+  sidebarResize.addEventListener('pointercancel', stopDrag);
+  sidebarResize.addEventListener('keydown', (event) => {
+    const current = Number.parseFloat(getComputedStyle(shell).getPropertyValue('--sidebar-width')) || 560;
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      setSidebarWidth(current - 24, true);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      setSidebarWidth(current + 24, true);
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      setSidebarWidth(420, true);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      setSidebarWidth(920, true);
+    }
+  });
+  window.addEventListener('resize', () => {
+    const current = Number.parseFloat(getComputedStyle(shell).getPropertyValue('--sidebar-width')) || 560;
+    setSidebarWidth(current);
+  });
 }
 
 function expandAlias(query: string): string[] {
@@ -568,46 +856,9 @@ function capabilityMatches(entry: CatalogEntry): boolean {
 }
 
 function topicMatches(entry: CatalogEntry): boolean {
-  const selected = topicFilter.value;
-  if (selected === 'all') return true;
-  return Boolean(knowledgeFor(entry)?.topics.includes(selected));
-}
-
-function passMatches(entry: CatalogEntry): boolean {
-  const selected = passFilter.value;
-  if (selected === 'all') return true;
-  const record = knowledgeFor(entry);
-  const capability = capabilityFor(entry);
-  return Boolean(record?.pass_types[selected] || capability.pass_types[selected]);
-}
-
-function inputMatches(entry: CatalogEntry): boolean {
-  const selected = inputFilter.value;
-  if (selected === 'all') return true;
-  const record = knowledgeFor(entry);
-  const capability = capabilityFor(entry);
-  return Boolean(record?.input_types[selected] || capability.input_types[selected]);
-}
-
-function docMatches(entry: CatalogEntry): boolean {
-  const selected = docFilter.value;
-  if (selected === 'all') return true;
-  const record = knowledgeFor(entry);
-  if (selected === 'missing') return !record;
-  if (!record) return false;
-  if (selected === 'draft') return record.deep_status === 'structured_draft_from_generated_card';
-  if (selected === 'limited') return /(limited|failed|inconclusive|restricted|issue)/.test(record.deep_status);
-  if (selected === 'reviewed') return record.deep_status !== 'structured_draft_from_generated_card';
-  return true;
-}
-
-function sourceMatches(entry: CatalogEntry): boolean {
-  const selected = sourceFilter.value;
-  if (selected === 'all') return true;
-  const hasSource = Boolean(knowledgeFor(entry)?.source_files.length);
-  if (selected === 'has-source') return hasSource;
-  if (selected === 'missing-source') return !hasSource;
-  return true;
+  if (selectedTopicFilters.size === 0) return true;
+  const topics = topicsFor(entry);
+  return [...selectedTopicFilters].every((topic) => topics.includes(topic));
 }
 
 function patchShaderForPreview(shader: ShadertoyShader): ShadertoyShader {
@@ -1103,47 +1354,57 @@ function renderShaderList(): void {
   shaderList.innerHTML = '';
 
   for (const entry of filtered) {
-    const record = knowledgeFor(entry);
     const capability = capabilityFor(entry);
-    const item = document.createElement('button');
-    item.type = 'button';
+    const item = document.createElement('article');
     item.className = `shader-item${entry.id === selectedId ? ' is-active' : ''}`;
     item.dataset.id = entry.id;
     item.setAttribute('role', 'option');
     item.setAttribute('aria-selected', entry.id === selectedId ? 'true' : 'false');
 
-    const header = document.createElement('div');
-    header.className = 'shader-item-header';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'shader-card-button';
+    button.setAttribute('aria-label', `${entry.name}: ${subtitleFor(entry)}`);
 
-    const name = document.createElement('strong');
-    name.textContent = entry.name;
-    const badges = document.createElement('div');
-    badges.className = 'shader-item-badges';
-    const badge = document.createElement('span');
-    badge.className = record ? 'badge analyzed' : 'badge pending';
-    badge.textContent = record ? '中文深读' : '待补';
-    const capabilityBadge = document.createElement('span');
-    capabilityBadge.className = badgeClass(capability.status);
-    capabilityBadge.textContent = capability.label;
-    badges.append(badge, capabilityBadge);
-    header.append(name, badges);
+    const image = document.createElement('img');
+    image.src = thumbnailUrl(entry);
+    image.alt = '';
+    image.loading = 'lazy';
 
-    const subtitle = document.createElement('div');
-    subtitle.className = 'shader-item-subtitle';
+    const overlay = document.createElement('div');
+    overlay.className = 'shader-card-overlay';
+
+    const subtitle = document.createElement('strong');
+    subtitle.className = 'shader-card-subtitle';
     subtitle.textContent = subtitleFor(entry);
 
-    const meta = document.createElement('div');
-    meta.className = 'shader-item-meta';
-    meta.textContent = `${entry.likes} 赞 · ${entry.author} · ${normalizedTopics(record)} · ${capability.label}`;
-
-    const summaryText = record?.rewritten_summary || '暂无中文分析文档，后续补完 deep-generated 批次后会自动出现在这里。';
-    const summaryElement = document.createElement('p');
-    summaryElement.textContent = summaryText;
-
-    item.append(header, subtitle, meta, summaryElement);
-    item.addEventListener('click', () => {
+    const attributes = document.createElement('span');
+    attributes.className = 'shader-card-attributes';
+    attributes.textContent = `${capability.label} · ${topicSummaryFor(entry)}`;
+    overlay.append(subtitle, attributes);
+    button.append(image, overlay);
+    button.addEventListener('click', () => {
       void loadShader(entry, true);
     });
+
+    const selection = document.createElement('label');
+    selection.className = 'shader-select';
+    selection.title = '选择用于批量主题管理';
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = selectedShaderIds.has(entry.id);
+    checkbox.setAttribute('aria-label', `选择 ${entry.name}`);
+    checkbox.addEventListener('change', () => {
+      if (checkbox.checked) selectedShaderIds.add(entry.id);
+      else selectedShaderIds.delete(entry.id);
+      renderShaderList();
+      updateSelectionUi();
+    });
+    const indicator = document.createElement('span');
+    indicator.setAttribute('aria-hidden', 'true');
+    selection.append(checkbox, indicator);
+
+    item.append(button, selection);
     shaderList.appendChild(item);
   }
 
@@ -1164,6 +1425,7 @@ function renderShaderList(): void {
       }
     }
   }
+  updateSelectionUi();
 }
 
 async function loadJson<T>(url: string): Promise<T> {
@@ -1253,10 +1515,6 @@ function updateFilter(): void {
   filtered = catalog.filter((entry) =>
     capabilityMatches(entry) &&
     topicMatches(entry) &&
-    passMatches(entry) &&
-    inputMatches(entry) &&
-    docMatches(entry) &&
-    sourceMatches(entry) &&
     matches(entry, query)
   );
   if (query.trim()) {
@@ -1268,16 +1526,15 @@ function updateFilter(): void {
 function resetAllFilters(): void {
   search.value = '';
   capabilityFilter.value = 'all';
-  topicFilter.value = 'all';
-  passFilter.value = 'all';
-  inputFilter.value = 'all';
-  docFilter.value = 'all';
-  sourceFilter.value = 'all';
+  selectedTopicFilters = new Set();
+  renderTopicFilterOptions(topicCountsForCatalog());
   updateFilter();
 }
 
 async function main(): Promise<void> {
-  const [index, map, knowledgeRecords, subtitles, capabilities, relatedIndex] = await Promise.all([
+  setupSidebarResize();
+
+  const [index, map, knowledgeRecords, subtitles, capabilities, relatedIndex, loadedTopicOverrides] = await Promise.all([
     loadJson<CatalogFile>(`${dataRoot}/index.json`),
     loadJson<{ assets?: MediaMap }>(`${dataRoot}/media-map.json`).catch(() => ({ assets: {} })),
     loadJson<KnowledgeRecord[]>(knowledgeUrl).catch(() => []),
@@ -1301,29 +1558,44 @@ async function main(): Promise<void> {
       related_per_shader: 0,
       entries: [],
     })),
+    loadTopicOverrides(),
   ]);
 
   catalog = index.shaders;
   filtered = catalog;
   mediaMap = map.assets ?? {};
-  knowledgeById = new Map(knowledgeRecords.map((record) => [record.id, record]));
-  subtitleById = new Map(subtitles.subtitles.map((record) => [record.id, record]));
-  capabilityById = new Map(capabilities.capabilities.map((record) => [record.id, record]));
-  relatedById = new Map(relatedIndex.entries.map((record) => [record.id, record]));
-  setupFilterOptions(knowledgeRecords, capabilities);
+  baseKnowledgeRecords = knowledgeRecords;
+  baseKnowledgeById = new Map(baseKnowledgeRecords.map((record): [string, KnowledgeRecord] => [record.id, record]));
+  topicOverrides = loadedTopicOverrides;
+  rebuildEffectiveKnowledge();
+  subtitleById = new Map(subtitles.subtitles.map((record): [string, SubtitleRecord] => [record.id, record]));
+  capabilityById = new Map(capabilities.capabilities.map((record): [string, PreviewCapabilityRecord] => [record.id, record]));
+  relatedById = new Map(relatedIndex.entries.map((record): [string, RelatedIndexEntry] => [record.id, record]));
+  setupFilterOptions(effectiveKnowledgeRecords, capabilities);
   summary.textContent = `${index.total} 个 shader | ${subtitleById.size} 条中文副标题 | ${knowledgeById.size} 篇中文深读 | ${relatedById.size} 组相似索引 | ${countsText(capabilities.counts)}`;
   renderShaderList();
 
   search.addEventListener('input', () => {
     updateFilter();
   });
-  for (const select of [capabilityFilter, topicFilter, passFilter, inputFilter, docFilter, sourceFilter]) {
-    select.addEventListener('change', () => {
-      updateFilter();
-    });
-  }
+  capabilityFilter.addEventListener('change', () => {
+    updateFilter();
+  });
   resetFilters.addEventListener('click', () => {
     resetAllFilters();
+  });
+  clearSelection.addEventListener('click', () => {
+    selectedShaderIds = new Set();
+    renderShaderList();
+  });
+  topicManagerSelect.addEventListener('change', () => {
+    updateSelectionUi();
+  });
+  addTopicButton.addEventListener('click', () => {
+    void applyTopicToSelection('add');
+  });
+  removeTopicButton.addEventListener('click', () => {
+    void applyTopicToSelection('remove');
   });
   audioPlay.addEventListener('click', () => {
     void playCurrentSound();

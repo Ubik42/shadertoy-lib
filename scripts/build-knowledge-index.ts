@@ -139,6 +139,17 @@ interface TopicRecord {
   }>;
 }
 
+interface TopicOverride {
+  add?: string[];
+  remove?: string[];
+}
+
+interface TopicOverrideFile {
+  schema_version: 1;
+  updated_at: string;
+  overrides: Record<string, TopicOverride>;
+}
+
 interface SearchRecord {
   id: string;
   name: string;
@@ -182,6 +193,7 @@ const mediaMapFile = resolve(dirname(catalogFile), 'media-map.json');
 const knowledgeDir = resolve(repoRoot, getArgValue('--knowledge-dir') ?? 'curation/knowledge');
 const generatedDir = join(knowledgeDir, 'generated');
 const topicsDir = join(knowledgeDir, 'topics');
+const topicOverridesFile = resolve(repoRoot, getArgValue('--topic-overrides') ?? join(generatedDir, 'topic-overrides.json'));
 
 const topicRules: TopicRule[] = [
   {
@@ -585,6 +597,32 @@ function sortTopics(topics: string[]): string[] {
     const bi = topicOrder.get(b) ?? Number.MAX_SAFE_INTEGER;
     return ai - bi || a.localeCompare(b);
   });
+}
+
+function cleanTopicOverrideList(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return sortTopics(value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0));
+}
+
+function normalizeTopicOverrides(input: TopicOverrideFile | undefined): Record<string, TopicOverride> {
+  const overrides: Record<string, TopicOverride> = {};
+  for (const [id, override] of Object.entries(input?.overrides ?? {})) {
+    const add = cleanTopicOverrideList(override.add);
+    const remove = cleanTopicOverrideList(override.remove);
+    if (add.length || remove.length) overrides[id] = { add, remove };
+  }
+  return overrides;
+}
+
+function applyTopicOverrides(records: KnowledgeRecord[], overrides: Record<string, TopicOverride>): void {
+  for (const record of records) {
+    const override = overrides[record.id];
+    if (!override) continue;
+    const topics = new Set(record.topics);
+    for (const topic of override.remove ?? []) topics.delete(topic);
+    for (const topic of override.add ?? []) topics.add(topic);
+    record.topics = sortTopics([...topics]);
+  }
 }
 
 function inferTopics(haystack: string, passTypes: Record<string, number>, inputTypes: Record<string, number>): string[] {
@@ -1302,6 +1340,8 @@ async function main(): Promise<void> {
   for (const [index, file] of markdownFiles.entries()) {
     records.push(await buildRecord(file, index + 1, mediaMap));
   }
+  const topicOverrides = normalizeTopicOverrides(await readJson<TopicOverrideFile>(topicOverridesFile));
+  applyTopicOverrides(records, topicOverrides);
 
   const previewCapabilities = await buildPreviewCapabilities(mediaMap);
   const topics = buildTopicRecords(records);
@@ -1314,6 +1354,7 @@ async function main(): Promise<void> {
       deep_generated_dir: repoPath(sourceDir),
       catalog: repoPath(catalogFile),
       media_map: repoPath(mediaMapFile),
+      topic_overrides: repoPath(topicOverridesFile),
     },
     outputs: {
       manifest: 'curation/knowledge/generated/manifest.json',
@@ -1323,6 +1364,7 @@ async function main(): Promise<void> {
       preview_capabilities_json: 'curation/knowledge/generated/preview-capabilities.json',
       search_index_json: 'curation/knowledge/generated/search-index.json',
       topics_json: 'curation/knowledge/generated/topics.json',
+      topic_overrides_json: 'curation/knowledge/generated/topic-overrides.json',
       learning_map: 'curation/knowledge/learning-map.md',
       ai_context_pack: 'curation/knowledge/ai-context-pack.md',
       topic_pages: 'curation/knowledge/topics/*.md',
