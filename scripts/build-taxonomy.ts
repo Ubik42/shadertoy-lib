@@ -212,7 +212,7 @@ function flattenTaxonomy(taxonomy: TaxonomyFile): Map<string, FlatNode> {
 
   function visit(node: TaxonomyNode, parents: TaxonomyNode[]): void {
     const path = [...parents.map((item) => item.id), node.id].join('.');
-    const labelPath = [...parents.map((item) => item.label), node.label].join(' > ');
+    const labelPath = [...parents.map((item) => item.label), node.label].join('/');
     out.set(path, {
       id: node.id,
       path,

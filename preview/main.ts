@@ -573,12 +573,20 @@ function taxonomyLabelPath(path: string): string {
 }
 
 function taxonomyForPathFallback(path: string): string {
-  return path.split('.').map((part) => taxonomyNodeByPath.get(part)?.label ?? part).join(' > ');
+  return path.split('.').map((part) => taxonomyNodeByPath.get(part)?.label ?? part).join('/');
+}
+
+function labelPathSegments(labelPath: string): string[] {
+  return labelPath
+    .replace(/\s*>\s*/g, '/')
+    .split('/')
+    .map((part) => part.trim())
+    .filter(Boolean);
 }
 
 function compactLabelPath(labelPath: string, keep = 2): string {
-  const parts = labelPath.split(' > ').filter(Boolean);
-  return parts.slice(Math.max(0, parts.length - keep)).join(' / ') || labelPath;
+  const parts = labelPathSegments(labelPath);
+  return parts.slice(Math.max(0, parts.length - keep)).join('/') || labelPath;
 }
 
 function manualTagSegment(label: string): string {
@@ -593,7 +601,7 @@ function normalizeManualTag(tag: string): string {
 }
 
 function manualTagForLabelPath(labelPath: string): string {
-  return `#shader/${labelPath.split(' > ').map(manualTagSegment).filter(Boolean).join('/')}`;
+  return `#shader/${labelPathSegments(labelPath).map(manualTagSegment).filter(Boolean).join('/')}`;
 }
 
 function manualLabelPathFromTag(tag: string): string {
@@ -601,8 +609,7 @@ function manualLabelPathFromTag(tag: string): string {
     .replace(/^#shader\//, '')
     .split('/')
     .filter(Boolean)
-    .join(' > ')
-    .replace(/_/g, ' / ');
+    .join('/');
 }
 
 function manualTaxonomyPathFor(entry: CatalogEntry): string | undefined {
