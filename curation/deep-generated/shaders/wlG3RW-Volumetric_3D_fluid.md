@@ -72,6 +72,15 @@ Volumetric 3D fluid 是一个太空、星云或天体视觉效果。代码结构
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+复查日期：2026-07-03
+
+- 结构确认：这是用 cubemap 存 128x128x128 体素的 3D 流体模拟与体渲染。Cube A 是模拟 pass，Image pass 是体素 raymarch 渲染。
+- 关键实现：Common 里 `vcubeFromLMN` / `lmnFromVCube` 把 128 个切片映射到 1024x1024 cubemap face，并把数据组织成多个 page。Cube A 的 page 1 存速度和密度，page 2 存 curl；`doPage1` 做密度平滑、对流、粘性、压力修正、vorticity confinement 和源注入，`doPage2` 用中心差分计算 curl。
+- 渲染与交互：Image pass 用 `boxClip` 找体素盒入口，`march` 最多 800 步逐 voxel 前进，按速度/密度或 curl 选择 inferno colormap 并做前向 alpha 累积。Space 键清空密度，鼠标拖动改变观察角度。
+- 学习价值：适合作为“把 3D 体素场塞进 cubemap feedback”的工程案例。后续研究 3D fluid、vorticity confinement、体素页映射、体渲染步进和交互相机时优先索引。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/wlG3RW-Volumetric_3D_fluid.md`

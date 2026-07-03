@@ -72,6 +72,15 @@ Matroshka! 是一个以程序几何为核心的三维 shader。代码结构属�
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+复查日期：2026-07-03
+
+- 结构确认：这是单 Image pass 的程序 SDF 俄罗斯套娃角色 shader，metadata 挂了 SoundCloud `musicstream`，源码开头明确说明节奏要和音乐同步。
+- 关键实现：`MatroshkaDist`、`MatroshkaTop`、`MatroshkaBottom`、`SplitMatroshkaDist` 用 sphere/capped cylinder/smooth min/max 组合套娃外形、上下分离和内部小套娃；`MatroshkaTex`、`Face`、`Eyes`、`Hair`、`Scarf`、`Flower`、`RoseTex`、`Kremlin` 负责全部程序贴花和装饰纹理。
+- 演出逻辑：`render` 做 raymarch 和材质着色，`MatroshkaMat` 结合 AO、法线、表面纹理和内部遮蔽；源码里 `t = iTime*.96` 用来贴合 Tetris 主题音乐节奏，属于时间同步视觉而非频谱采样。
+- 学习价值：适合作为“复杂角色/物件完全程序建模”的案例。后续做 SDF 玩偶、瓷器、民俗角色、开合嵌套物件、程序贴花与面部图案时优先索引。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/XlcSzM-Matroshka_.md`

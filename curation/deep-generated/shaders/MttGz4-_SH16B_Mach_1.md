@@ -81,6 +81,15 @@ Pass 结构如下：
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+复查日期：2026-07-03
+
+- 结构确认：这是 Shader Showdown / demoscene 级完整工程，不是普通水体或单一场景。它包含 Cube A 环境渲染、Buffer A/B 场景渲染、Buffer C 景深/运动模糊、Buffer D bloom、Image 后处理和 Sound pass。
+- 关键实现：`GetSceneState` 和 `CarInt_Update` 维护 Thrust SSC 的分段时间轴、车辆位移、速度、喷射器、尘尾和镜头；Buffer B 用 `Scene_Trace`、`Scene_GetSurfaceInfo`、`Scene_GetSurfaceLighting` 渲染沙漠、车辆、喷气、烟尘和反射，`FX_Apply`/`FX_ColDensity` 叠加速度尘雾。Buffer C 用前后相机状态做 reprojection、motion blur 和 CoC 景深，Buffer D 做低分辨率 bloom。
+- 声音系统：Sound pass 不是简单背景音乐，而是程序化引擎声。`GetMixerValues` 根据摄像机和声源位置计算左右声道距离衰减与 Doppler offset；`GetSource0Sample` 用车辆速度调制噪声/锯齿发动机音，`GetSource1Sample` 用喷射器强度调制喷气音，`FBoom` 做音爆。
+- 学习价值：适合作为“shader 内完整短片工程”的样本。后续研究多 pass 场景状态、程序镜头、车速物理、景深/运动模糊、bloom、程序音频和音画同步时优先索引。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/MttGz4-_SH16B_Mach_1.md`

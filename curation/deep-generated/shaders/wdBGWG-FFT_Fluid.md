@@ -74,6 +74,15 @@ FFT Fluid 是一个太空、星云或天体视觉效果。代码结构属于 mul
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+复查日期：2026-07-03
+
+- 结构确认：这是多 buffer 的频域流体模拟，不是星云类视觉。A/B/C/D 四个 buffer 共同完成分解 FFT 管线，Image pass 负责在空间视图和 FFT 视图之间切换显示。
+- 关键实现：Common 里用 `FFT_DIR` 按帧在 FORWARD/BACKWARD 之间切换，`setRadix` 按分解因子设置 x/y major/minor DFT 尺寸，`cprod`、`cis`、`cexp` 负责复数乘法和旋转因子。Buffer A/B/C/D 分别处理 x 方向分块、x 方向合并、y 方向分块、y 方向合并。
+- 流体步骤：描述和源码一致，扩散和质量守恒在频域完成，平流在空间域完成；Buffer D 在 forward 阶段对频域速度做衰减、去散度/投影和可选长度保持，backward 阶段用鼠标向速度场注入扰动。Space 键切换 FFT 频谱视图。
+- 学习价值：适合作为“在 Shadertoy buffer 里实现 FFT / spectral fluid”的稀有样本。后续研究频域扩散、不可压投影、四步 FFT pipeline、shader 内复数运算时优先索引。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/wdBGWG-FFT_Fluid.md`

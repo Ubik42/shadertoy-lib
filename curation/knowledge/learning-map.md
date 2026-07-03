@@ -126,11 +126,11 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Water / Terrain / Nature | 244 | [open](topics/water-terrain-nature.md) |
 | Lighting / Materials | 786 | [open](topics/lighting-materials.md) |
 | Path Tracing / Ray Tracing | 125 | [open](topics/path-tracing.md) |
-| Postprocess / Image Filter | 406 | [open](topics/postprocessing.md) |
-| Multi-pass / Feedback | 351 | [open](topics/multi-pass-feedback.md) |
+| Postprocess / Image Filter | 407 | [open](topics/postprocessing.md) |
+| Multi-pass / Feedback | 352 | [open](topics/multi-pass-feedback.md) |
 | Simulation / Fluid State | 178 | [open](topics/simulation-fluid.md) |
 | Patterns / Geometry / Tiling | 457 | [open](topics/patterns-geometry.md) |
-| Space / Fire / Energy | 293 | [open](topics/space-energy.md) |
+| Space / Fire / Energy | 294 | [open](topics/space-energy.md) |
 | Audio / Sound | 258 | [open](topics/audio-sound.md) |
 | Interaction / Game / UI | 310 | [open](topics/interaction-game-ui.md) |
 | Texture / Media Sampling | 812 | [open](topics/texture-media.md) |

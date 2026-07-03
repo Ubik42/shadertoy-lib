@@ -72,6 +72,15 @@ Type 2 Supernova 是一个太空、星云或天体视觉效果。代码结构属
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+复查日期：2026-07-03
+
+- 结构确认：这是单 Image pass 的超新星/星云体积渲染，视觉分类以 space、volumetric、explosion、nebula、filament 为主。
+- 关键实现：`VolumetricExplosion` 把球体距离、3D noise 和 `SpiralNoiseC` 组合成爆炸密度场；`RaySphereIntersect` 先限制射线只在爆炸包围球内行进，然后主循环沿射线采样 `map(pos)`，把密度、发光、吸收和颜色逐步累积。
+- 纹理与交互：`noise` 使用 iChannel0 纹理，循环中还用 iChannel2 给碎片/尘埃边缘做扰动；iChannel1 是 keyboard，1/2/3 会修改 `key`，用于调节视角/状态强度。末尾 `ToneMapFilmicALU` 做 filmic tone mapping，并叠加星空噪声。
+- 学习价值：适合作为“球形边界内体积爆炸”的标准参考。后续做超新星、爆炸尘埃、星云 remnant、filament 亮边和 volumetric glow 时优先索引。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/lsyXDK-Type_2_Supernova.md`

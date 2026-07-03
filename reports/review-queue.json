@@ -7,15 +7,15 @@
     "shader_count": 1000,
     "queued_count": 444,
     "p0": 0,
-    "p1": 161,
-    "p2": 283
+    "p1": 152,
+    "p2": 292
   },
   "counts_by_category": {
     "complex-technique": 324,
-    "multi-pass-feedback": 257,
+    "multi-pass-feedback": 258,
     "top-200-audit": 200,
+    "second-pass-reviewed": 148,
     "preview-capability-gap": 144,
-    "second-pass-reviewed": 138,
     "media-runtime-audit": 125,
     "interaction-audit": 80,
     "missing-media": 75,
@@ -24,8 +24,8 @@
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 161,
-    "P2": 283
+    "P1": 152,
+    "P2": 292
   },
   "queue": [
     {
@@ -1190,171 +1190,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "wXcfWn",
-      "name": "Advanced Terrain Erosion Filter",
-      "zh_subtitle": "程序化水体或海面效果",
-      "author": "runevision",
-      "likes": 144,
-      "sequence": 687,
-      "priority": "P1",
-      "score": 58,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wXcfWn",
-      "document_path": "curation/deep-generated/shaders/wXcfWn-Advanced_Terrain_Erosion_Filter.md",
-      "local_folder": "assets/love-top-1000/000144-wXcfWn-Advanced_Terrain_Erosion_Filter",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "lsV3zV",
-      "name": "Veach 1997 Fig 9.4",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "mplanck",
-      "likes": 141,
-      "sequence": 714,
-      "priority": "P1",
-      "score": 58,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lsV3zV",
-      "document_path": "curation/deep-generated/shaders/lsV3zV-Veach_1997_Fig_9.4.md",
-      "local_folder": "assets/love-top-1000/000141-lsV3zV-Veach_1997_Fig_9.4",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "multi-pass-feedback",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4lVGRy",
-      "name": "Orbital Flights",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "blackjero",
-      "likes": 130,
-      "sequence": 814,
-      "priority": "P1",
-      "score": 58,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4lVGRy",
-      "document_path": "curation/deep-generated/shaders/4lVGRy-Orbital_Flights.md",
-      "local_folder": "assets/love-top-1000/000130-4lVGRy-Orbital_Flights",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "keyboard": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "MdKXRy",
       "name": "single pass CFD",
       "zh_subtitle": "单 buffer 自反馈的流体/CFD 实验",
@@ -1706,56 +1541,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "XlcSzM",
-      "name": "Matroshka!",
-      "zh_subtitle": "音频生成或音画同步",
-      "author": "BigWIngs",
-      "likes": 146,
-      "sequence": 673,
-      "priority": "P1",
-      "score": 56,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XlcSzM",
-      "document_path": "curation/deep-generated/shaders/XlcSzM-Matroshka_.md",
-      "local_folder": "assets/love-top-1000/000146-XlcSzM-Matroshka_",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/officialskorge/skorge-tetris-theme"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "MdGfDG",
       "name": "Space Glider 2020 VR",
       "zh_subtitle": "自然景观场景，包含地形、天空或云层",
@@ -1820,63 +1605,6 @@
       "missing_media_inputs": [],
       "rights_flags": [],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "MttGz4",
-      "name": "[SH16B] Mach 1",
-      "zh_subtitle": "[SH16B] Mach 1 是一个程序化水体或海面效果",
-      "author": "P_Malin",
-      "likes": 114,
-      "sequence": 992,
-      "priority": "P1",
-      "score": 56,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Contains sound pass; needs audio render/listening sample.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MttGz4",
-      "document_path": "curation/deep-generated/shaders/MttGz4-_SH16B_Mach_1.md",
-      "local_folder": "assets/love-top-1000/000114-MttGz4-_SH16B_Mach_1",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "cubemap": 1,
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {
-        "buffer": 8,
-        "cubemap": 1,
-        "music": 1,
-        "texture": 9
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
     },
     {
       "id": "4dcGW2",
@@ -2039,277 +1767,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "wdBGWG",
-      "name": "FFT Fluid",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "rory618",
-      "likes": 145,
-      "sequence": 675,
-      "priority": "P1",
-      "score": 54,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wdBGWG",
-      "document_path": "curation/deep-generated/shaders/wdBGWG-FFT_Fluid.md",
-      "local_folder": "assets/love-top-1000/000145-wdBGWG-FFT_Fluid",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 6,
-        "keyboard": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "lsyXDK",
-      "name": "Type 2 Supernova",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "Duke",
-      "likes": 143,
-      "sequence": 697,
-      "priority": "P1",
-      "score": 54,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lsyXDK",
-      "document_path": "curation/deep-generated/shaders/lsyXDK-Type_2_Supernova.md",
-      "local_folder": "assets/love-top-1000/000143-lsyXDK-Type_2_Supernova",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "wlG3RW",
-      "name": "Volumetric 3D fluid",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "tmst",
-      "likes": 141,
-      "sequence": 717,
-      "priority": "P1",
-      "score": 54,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wlG3RW",
-      "document_path": "curation/deep-generated/shaders/wlG3RW-Volumetric_3D_fluid.md",
-      "local_folder": "assets/love-top-1000/000141-wlG3RW-Volumetric_3D_fluid",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "common": 1,
-        "cubemap": 1,
-        "image": 1
-      },
-      "input_types": {
-        "cubemap": 3,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "WdtXzs",
-      "name": "Lava blaster",
-      "zh_subtitle": "流体、烟雾或粒子类动态效果",
-      "author": "michael0884",
-      "likes": 139,
-      "sequence": 742,
-      "priority": "P1",
-      "score": 54,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WdtXzs",
-      "document_path": "curation/deep-generated/shaders/WdtXzs-Lava_blaster.md",
-      "local_folder": "assets/love-top-1000/000139-WdtXzs-Lava_blaster",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 10,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "dscfRf",
-      "name": "3D Water Box",
-      "zh_subtitle": "程序化水体或海面效果",
-      "author": "michael0884",
-      "likes": 120,
-      "sequence": 917,
-      "priority": "P1",
-      "score": 54,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/dscfRf",
-      "document_path": "curation/deep-generated/shaders/dscfRf-3D_Water_Box.md",
-      "local_folder": "assets/love-top-1000/000120-dscfRf-3D_Water_Box",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 6,
-        "cubemap": 1,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
     },
     {
       "id": "lld3z8",
@@ -4526,6 +3983,65 @@
       "missing_media_inputs": [],
       "rights_flags": [],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "4lVGRy",
+      "name": "Orbital Flights",
+      "zh_subtitle": "太空、星云或天体视觉效果",
+      "author": "blackjero",
+      "likes": 130,
+      "sequence": 814,
+      "priority": "P1",
+      "score": 46,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4lVGRy",
+      "document_path": "curation/deep-generated/shaders/4lVGRy-Orbital_Flights.md",
+      "local_folder": "assets/love-top-1000/000130-4lVGRy-Orbital_Flights",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "keyboard": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
     },
     {
       "id": "4dtSzX",
@@ -10774,6 +10290,67 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "wXcfWn",
+      "name": "Advanced Terrain Erosion Filter",
+      "zh_subtitle": "程序化水体或海面效果",
+      "author": "runevision",
+      "likes": 144,
+      "sequence": 687,
+      "priority": "P2",
+      "score": 34,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/wXcfWn",
+      "document_path": "curation/deep-generated/shaders/wXcfWn-Advanced_Terrain_Erosion_Filter.md",
+      "local_folder": "assets/love-top-1000/000144-wXcfWn-Advanced_Terrain_Erosion_Filter",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "keyboard": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "3dl3RH",
       "name": "GRIS Pause Menu",
       "zh_subtitle": "文字、UI 或交互游戏类 shader",
@@ -10816,6 +10393,61 @@
       "missing_media_inputs": [],
       "rights_flags": [],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "lsV3zV",
+      "name": "Veach 1997 Fig 9.4",
+      "zh_subtitle": "太空、星云或天体视觉效果",
+      "author": "mplanck",
+      "likes": 141,
+      "sequence": 714,
+      "priority": "P2",
+      "score": 34,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lsV3zV",
+      "document_path": "curation/deep-generated/shaders/lsV3zV-Veach_1997_Fig_9.4.md",
+      "local_folder": "assets/love-top-1000/000141-lsV3zV-Veach_1997_Fig_9.4",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5,
+        "keyboard": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
     },
     {
       "id": "tslfWs",
@@ -12695,6 +12327,58 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "XlcSzM",
+      "name": "Matroshka!",
+      "zh_subtitle": "音频生成或音画同步",
+      "author": "BigWIngs",
+      "likes": 146,
+      "sequence": 673,
+      "priority": "P2",
+      "score": 32,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XlcSzM",
+      "document_path": "curation/deep-generated/shaders/XlcSzM-Matroshka_.md",
+      "local_folder": "assets/love-top-1000/000146-XlcSzM-Matroshka_",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "patterns-geometry",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/officialskorge/skorge-tetris-theme"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "XtGcDK",
       "name": "Interactive Fluid Simulation",
       "zh_subtitle": "流体、烟雾或粒子类动态效果",
@@ -13317,6 +13001,65 @@
       "missing_media_inputs": [],
       "rights_flags": [],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "MttGz4",
+      "name": "[SH16B] Mach 1",
+      "zh_subtitle": "[SH16B] Mach 1 是一个程序化水体或海面效果",
+      "author": "P_Malin",
+      "likes": 114,
+      "sequence": 992,
+      "priority": "P2",
+      "score": 32,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "multi-pass-feedback",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Contains sound pass; needs audio render/listening sample.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MttGz4",
+      "document_path": "curation/deep-generated/shaders/MttGz4-_SH16B_Mach_1.md",
+      "local_folder": "assets/love-top-1000/000114-MttGz4-_SH16B_Mach_1",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "cubemap": 1,
+        "image": 1,
+        "sound": 1
+      },
+      "input_types": {
+        "buffer": 8,
+        "cubemap": 1,
+        "music": 1,
+        "texture": 9
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
     },
     {
       "id": "NdS3zK",
@@ -14409,6 +14152,229 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "wdBGWG",
+      "name": "FFT Fluid",
+      "zh_subtitle": "太空、星云或天体视觉效果",
+      "author": "rory618",
+      "likes": 145,
+      "sequence": 675,
+      "priority": "P2",
+      "score": 30,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/wdBGWG",
+      "document_path": "curation/deep-generated/shaders/wdBGWG-FFT_Fluid.md",
+      "local_folder": "assets/love-top-1000/000145-wdBGWG-FFT_Fluid",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 6,
+        "keyboard": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "lsyXDK",
+      "name": "Type 2 Supernova",
+      "zh_subtitle": "太空、星云或天体视觉效果",
+      "author": "Duke",
+      "likes": 143,
+      "sequence": 697,
+      "priority": "P2",
+      "score": 30,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lsyXDK",
+      "document_path": "curation/deep-generated/shaders/lsyXDK-Type_2_Supernova.md",
+      "local_folder": "assets/love-top-1000/000143-lsyXDK-Type_2_Supernova",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "keyboard": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "wlG3RW",
+      "name": "Volumetric 3D fluid",
+      "zh_subtitle": "太空、星云或天体视觉效果",
+      "author": "tmst",
+      "likes": 141,
+      "sequence": 717,
+      "priority": "P2",
+      "score": 30,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/wlG3RW",
+      "document_path": "curation/deep-generated/shaders/wlG3RW-Volumetric_3D_fluid.md",
+      "local_folder": "assets/love-top-1000/000141-wlG3RW-Volumetric_3D_fluid",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "common": 1,
+        "cubemap": 1,
+        "image": 1
+      },
+      "input_types": {
+        "cubemap": 3,
+        "keyboard": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "WdtXzs",
+      "name": "Lava blaster",
+      "zh_subtitle": "流体、烟雾或粒子类动态效果",
+      "author": "michael0884",
+      "likes": 139,
+      "sequence": 742,
+      "priority": "P2",
+      "score": 30,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/WdtXzs",
+      "document_path": "curation/deep-generated/shaders/WdtXzs-Lava_blaster.md",
+      "local_folder": "assets/love-top-1000/000139-WdtXzs-Lava_blaster",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 10,
+        "keyboard": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "lslXRj",
       "name": "Wax (fake subsurface)",
       "zh_subtitle": "程序化水体或海面效果",
@@ -14455,6 +14421,65 @@
       "missing_media_inputs": [],
       "rights_flags": [],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "dscfRf",
+      "name": "3D Water Box",
+      "zh_subtitle": "程序化水体或海面效果",
+      "author": "michael0884",
+      "likes": 120,
+      "sequence": 917,
+      "priority": "P2",
+      "score": 30,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/dscfRf",
+      "document_path": "curation/deep-generated/shaders/dscfRf-3D_Water_Box.md",
+      "local_folder": "assets/love-top-1000/000120-dscfRf-3D_Water_Box",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 3,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 6,
+        "cubemap": 1,
+        "keyboard": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
     },
     {
       "id": "MtGSWc",

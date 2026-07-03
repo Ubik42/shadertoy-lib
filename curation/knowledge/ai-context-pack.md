@@ -39,11 +39,11 @@ npm run knowledge:query -- --id=XtyGWD --json
 - `water-terrain-nature` (244): Water / Terrain / Nature
 - `lighting-materials` (786): Lighting / Materials
 - `path-tracing` (125): Path Tracing / Ray Tracing
-- `postprocessing` (406): Postprocess / Image Filter
-- `multi-pass-feedback` (351): Multi-pass / Feedback
+- `postprocessing` (407): Postprocess / Image Filter
+- `multi-pass-feedback` (352): Multi-pass / Feedback
 - `simulation-fluid` (178): Simulation / Fluid State
 - `patterns-geometry` (457): Patterns / Geometry / Tiling
-- `space-energy` (293): Space / Fire / Energy
+- `space-energy` (294): Space / Fire / Energy
 - `audio-sound` (258): Audio / Sound
 - `interaction-game-ui` (310): Interaction / Game / UI
 - `texture-media` (812): Texture / Media Sampling

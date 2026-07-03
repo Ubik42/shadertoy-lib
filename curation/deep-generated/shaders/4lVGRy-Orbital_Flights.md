@@ -71,6 +71,15 @@ Orbital Flights 是一个太空、星云或天体视觉效果。代码结构属�
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+复查日期：2026-07-03
+
+- 结构确认：这是单 Image pass 的地球轨道飞行/大气渲染 shader。它主要依赖 keyboard 和一张噪声/云纹理，不需要 buffer feedback。
+- 关键实现：代码把地球半径、月球、太阳方向、大气层、云层高度和云影都放在同一套空间尺度里。`RayleighScattering`、`HenyeyGreensteinPhaseFunction`、`CornetteSingleScatteringPhaseFunction`、`calc_Iv`、`earthShader` 负责大气散射、日辉、地影/月影和云影；`cloudMap`、`cloudTrace`、`cloudTraceFlat` 负责贴图云层与云影投射。
+- 镜头系统：`get_earth_camera` 每 30 秒切换一个 camera path，共 8 条路线，包含 ISS 轨道、Kepler orbit、远近轨道、云层近景、日出起飞和月球视角；鼠标可偏移视线，右方向键通过 `key_state(KEY_RIGHT)` 做 5 倍快进。
+- 学习价值：适合作为“真实尺度行星渲染 + 轨道镜头调度”的样本。后续做地球、云层、日出边缘、轨道相机、Kepler 路线和空间 slow cinematic 时优先索引。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/4lVGRy-Orbital_Flights.md`

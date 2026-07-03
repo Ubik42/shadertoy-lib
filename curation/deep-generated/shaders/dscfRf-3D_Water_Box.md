@@ -75,6 +75,15 @@ Pass 结构如下：
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+复查日期：2026-07-03
+
+- 结构确认：这是 3D SPH/粒子水箱模拟与渲染，多 buffer 负责粒子打包、密度、受力和积分，Image pass 负责盒内水体追踪、法线、反射/折射和阴影。
+- 关键实现：Common 里定义了 `Particle`、`packParticles`、`unpackParticles`、3D-to-2D slice 映射、Gaussian / Poly6 kernel、压力、粘性、表面张力和边界力。Buffer A 把邻域粒子 advect 到当前 cell 并 `Clusterize` 成每格两个粒子；Buffer B 计算 SPH density；Buffer C 用 `ApplyForce`、`IntegrateParticle` 更新速度，并用 Space/方向键控制 emitter、void 和旋转扰动。
+- 渲染路径：Image pass 先用 `iBox` 求水箱交点，再通过 `TraceCells` 找粒子球近似命中，用 `ParticleGradient` 和 `calcNormal` 估算法线；`TraceDensity` 计算体内光学密度，用 cubemap 背景做反射和折射，并通过 Beer-like 衰减生成蓝色水体透射。
+- 学习价值：适合作为“shader 里的 3D 粒子流体 + 折射渲染”样本。后续研究 SPH kernel、粒子压缩打包、3D 数据贴图映射、水箱折射、液体阴影时优先索引。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/dscfRf-3D_Water_Box.md`

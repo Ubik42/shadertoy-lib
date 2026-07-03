@@ -75,6 +75,15 @@ Lava blaster 是一个流体、烟雾或粒子类动态效果。代码结构属�
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+复查日期：2026-07-03
+
+- 结构确认：这是 Voronoi particle tracking 驱动的 2D 熔岩/粒子流体，多 buffer feedback 结构。Buffer A 维护粒子位置和速度，Buffer B/C/D 做密度、速度、散度/模糊等中间场，Image pass 根据涡量和密度着色成 lava。
+- 关键实现：Buffer A 的 `Check` 从 8 邻域复制离当前像素最近的粒子，实现 Voronoi 粒子归属传播；当当前位置离粒子过远时生成新粒子。随后用 pressure gradient、鼠标扰动和中心 blaster 力更新 `U.zw` 速度，再推进 `U.xy`。
+- 流体与显示：`pdensity` 从粒子位置生成 Gaussian 密度，B/C/D 都用邻域平均和 divergence 累积速度/压力辅助场；Image pass 计算 vorticity，默认用红橙色涡量发光显示，按上箭头可切换到密度/速度调试色。
+- 学习价值：适合作为“Voronoi 粒子 + 低成本流体感”的案例。后续做熔岩、喷射、细胞状流体、粒子归属传播和鼠标搅动效果时优先索引。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/WdtXzs-Lava_blaster.md`
