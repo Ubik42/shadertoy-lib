@@ -747,7 +747,8 @@
         "water-terrain-nature",
         "lighting-materials",
         "audio-sound",
-        "interaction-game-ui"
+        "interaction-game-ui",
+        "texture-media"
       ],
       "missing_inputs": [
         {
@@ -983,7 +984,8 @@
         "water-terrain-nature",
         "lighting-materials",
         "space-energy",
-        "audio-sound"
+        "audio-sound",
+        "texture-media"
       ],
       "missing_inputs": [
         {
@@ -1043,6 +1045,7 @@
         "volumetric-clouds",
         "space-energy",
         "audio-sound",
+        "texture-media",
         "visual-composition"
       ],
       "missing_inputs": [

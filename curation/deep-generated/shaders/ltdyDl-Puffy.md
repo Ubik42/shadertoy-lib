@@ -40,3 +40,13 @@ deep_status: reviewed_visual_and_code
 
 - 角色细节大量依赖经验形变和全局变量，拆改成本较高。
 - 本地截图中主体偏小，细节需要较大窗口或不同时间点更容易观察。
+
+## 二次复查记录
+
+- 复查日期：2026-07-03
+- 队列原因：P1 来自 complex-technique、media-runtime-audit、missing-media 和 preview-capability-gap；需要把 SDF 角色建模和 SoundCloud 音频缺口区分。
+- Pass / 状态结构：单 Image pass，输入 SoundCloud musicstream `https://soundcloud.com/digitalluc/underwater`。没有 buffer、模型、贴图、视频、sound pass 或 volume。
+- 核心算法：`body()`、`thorns()`、`skin()`、`finn()`、`tail()`、`mouth()`、`eye()` 组成河豚角色 SDF；`de()` 用 `smin/smax` 合并身体、眼睛、嘴、鳍和尾，并设置 `heye/hmouth/hfinns/htail` 等全局命中标记，供 `color()` 分部位着色。`puff`、`ani_tail`、`ani_mouth` 驱动膨胀、摆尾和嘴部动画；`fractal()`/`march()` 混合水下雾、反射 glow 和背景。
+- 资源判断：缺口是 musicstream；角色和水下背景都是程序 SDF/分形。没有外部模型或贴图。
+- 当前预览问题：默认截图中主体偏小，音乐响应也未被验证；适合增加多时间点/近景截图来展示嘴、眼、刺和尾鳍细节。
+- 知识库用途：适合作为“SDF cartoon creature modeling”“距离函数内记录材质部件命中”“pufferfish puff animation”“underwater fractal fog”的角色案例。

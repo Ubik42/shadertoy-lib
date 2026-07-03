@@ -7,14 +7,14 @@
     "shader_count": 663,
     "queued_count": 337,
     "p0": 0,
-    "p1": 129,
-    "p2": 208
+    "p1": 124,
+    "p2": 213
   },
   "counts_by_category": {
     "complex-technique": 229,
     "top-200-audit": 200,
     "multi-pass-feedback": 167,
-    "second-pass-reviewed": 120,
+    "second-pass-reviewed": 125,
     "preview-capability-gap": 105,
     "media-runtime-audit": 94,
     "interaction-audit": 58,
@@ -24,8 +24,8 @@
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 129,
-    "P2": 208
+    "P1": 124,
+    "P2": 213
   },
   "queue": [
     {
@@ -2355,54 +2355,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "lty3Rt",
-      "name": "Pegasus Galaxy",
-      "zh_subtitle": "4k intro 风格的银河生成 shader",
-      "author": "frankenburgh",
-      "likes": 244,
-      "sequence": 234,
-      "priority": "P1",
-      "score": 48,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lty3Rt",
-      "document_path": "curation/deep-generated/shaders/lty3Rt-Pegasus_Galaxy.md",
-      "local_folder": "assets/love-top-1000/000244-lty3Rt-Pegasus_Galaxy",
-      "render_sample": "artifacts/render-samples/lty3Rt-Pegasus_Galaxy.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "procedural-noise",
-        "volumetric-clouds",
-        "space-energy",
-        "audio-sound",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/virgill/4k-galaxy-pegasus-soundtrack"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "MlVfDR",
       "name": "Fluid Mosaic",
       "zh_subtitle": "流体驱动的自修复 Voronoi 粒子 shader",
@@ -2459,210 +2411,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "lsBfDz",
-      "name": "[SH17A] Tiny Clouds",
-      "zh_subtitle": "极短体积云 shader",
-      "author": "stubbe",
-      "likes": 227,
-      "sequence": 284,
-      "priority": "P1",
-      "score": 48,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lsBfDz",
-      "document_path": "curation/deep-generated/shaders/lsBfDz-_SH17A_Tiny_Clouds.md",
-      "local_folder": "assets/love-top-1000/000227-lsBfDz-_SH17A_Tiny_Clouds",
-      "render_sample": "artifacts/render-samples/lsBfDz-_SH17A_Tiny_Clouds.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "audio-sound",
-        "texture-media",
-        "optimization-code-golf"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/gloom/electric-bullet"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4t2cR1",
-      "name": "♫ Sailing Beyond - Hyper Tunnel",
-      "zh_subtitle": "demoscene 风格的音乐隧道 shader",
-      "author": "patu",
-      "likes": 182,
-      "sequence": 440,
-      "priority": "P1",
-      "score": 48,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4t2cR1",
-      "document_path": "curation/deep-generated/shaders/4t2cR1-_Sailing_Beyond_-_Hyper_Tunnel.md",
-      "local_folder": "assets/love-top-1000/000182-4t2cR1-_Sailing_Beyond_-_Hyper_Tunnel",
-      "render_sample": "artifacts/render-samples/4t2cR1-_Sailing_Beyond_-_Hyper_Tunnel.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "audio-sound",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/neurofunksocietyofpoland/effect-xara-clip"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "llcSz8",
-      "name": "Kelp Forest",
-      "zh_subtitle": "程序化水下生态 raymarch 场景",
-      "author": "BigWIngs",
-      "likes": 176,
-      "sequence": 467,
-      "priority": "P1",
-      "score": 48,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/llcSz8",
-      "document_path": "curation/deep-generated/shaders/llcSz8-Kelp_Forest.md",
-      "local_folder": "assets/love-top-1000/000176-llcSz8-Kelp_Forest",
-      "render_sample": "artifacts/render-samples/llcSz8-Kelp_Forest.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "audio-sound",
-        "interaction-game-ui"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/etheredm/hollywood-principle-breathing-underwater-ether-remix"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ltdyDl",
-      "name": "Puffy",
-      "zh_subtitle": "SDF 河豚角色 shader",
-      "author": "Kali",
-      "likes": 161,
-      "sequence": 549,
-      "priority": "P1",
-      "score": 48,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ltdyDl",
-      "document_path": "curation/deep-generated/shaders/ltdyDl-Puffy.md",
-      "local_folder": "assets/love-top-1000/000161-ltdyDl-Puffy",
-      "render_sample": "artifacts/render-samples/ltdyDl-Puffy.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "space-energy",
-        "audio-sound"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/digitalluc/underwater"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "Wt3XRX",
@@ -13771,6 +13519,57 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "lty3Rt",
+      "name": "Pegasus Galaxy",
+      "zh_subtitle": "4k intro 风格的银河生成 shader",
+      "author": "frankenburgh",
+      "likes": 244,
+      "sequence": 234,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lty3Rt",
+      "document_path": "curation/deep-generated/shaders/lty3Rt-Pegasus_Galaxy.md",
+      "local_folder": "assets/love-top-1000/000244-lty3Rt-Pegasus_Galaxy",
+      "render_sample": "artifacts/render-samples/lty3Rt-Pegasus_Galaxy.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "procedural-noise",
+        "volumetric-clouds",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch1:https://soundcloud.com/virgill/4k-galaxy-pegasus-soundtrack"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "4dSGW1",
       "name": "Grid of Cylinders",
       "zh_subtitle": "用 2D regular grid 作为加速结构的无限圆柱地形...",
@@ -13859,6 +13658,60 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "lsBfDz",
+      "name": "[SH17A] Tiny Clouds",
+      "zh_subtitle": "极短体积云 shader",
+      "author": "stubbe",
+      "likes": 227,
+      "sequence": 284,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lsBfDz",
+      "document_path": "curation/deep-generated/shaders/lsBfDz-_SH17A_Tiny_Clouds.md",
+      "local_folder": "assets/love-top-1000/000227-lsBfDz-_SH17A_Tiny_Clouds",
+      "render_sample": "artifacts/render-samples/lsBfDz-_SH17A_Tiny_Clouds.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "audio-sound",
+        "texture-media",
+        "optimization-code-golf"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch3:https://soundcloud.com/gloom/electric-bullet"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "XdcGW2",
@@ -14255,6 +14108,59 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "4t2cR1",
+      "name": "♫ Sailing Beyond - Hyper Tunnel",
+      "zh_subtitle": "demoscene 风格的音乐隧道 shader",
+      "author": "patu",
+      "likes": 182,
+      "sequence": 440,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4t2cR1",
+      "document_path": "curation/deep-generated/shaders/4t2cR1-_Sailing_Beyond_-_Hyper_Tunnel.md",
+      "local_folder": "assets/love-top-1000/000182-4t2cR1-_Sailing_Beyond_-_Hyper_Tunnel",
+      "render_sample": "artifacts/render-samples/4t2cR1-_Sailing_Beyond_-_Hyper_Tunnel.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "audio-sound",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/neurofunksocietyofpoland/effect-xara-clip"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "fsjyR3",
       "name": "Lover",
       "zh_subtitle": "用反馈 buffer 模拟纸面曲线被心形场约束的情人节 shader",
@@ -14298,6 +14204,113 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "llcSz8",
+      "name": "Kelp Forest",
+      "zh_subtitle": "程序化水下生态 raymarch 场景",
+      "author": "BigWIngs",
+      "likes": 176,
+      "sequence": 467,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/llcSz8",
+      "document_path": "curation/deep-generated/shaders/llcSz8-Kelp_Forest.md",
+      "local_folder": "assets/love-top-1000/000176-llcSz8-Kelp_Forest",
+      "render_sample": "artifacts/render-samples/llcSz8-Kelp_Forest.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/etheredm/hollywood-principle-breathing-underwater-ether-remix"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "ltdyDl",
+      "name": "Puffy",
+      "zh_subtitle": "SDF 河豚角色 shader",
+      "author": "Kali",
+      "likes": 161,
+      "sequence": 549,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ltdyDl",
+      "document_path": "curation/deep-generated/shaders/ltdyDl-Puffy.md",
+      "local_folder": "assets/love-top-1000/000161-ltdyDl-Puffy",
+      "render_sample": "artifacts/render-samples/ltdyDl-Puffy.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "space-energy",
+        "audio-sound",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/digitalluc/underwater"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "ttB3Rt",

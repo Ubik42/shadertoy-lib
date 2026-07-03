@@ -46,7 +46,7 @@ npm run knowledge:query -- --id=XtyGWD --json
 - `space-energy` (218): Space / Fire / Energy
 - `audio-sound` (151): Audio / Sound
 - `interaction-game-ui` (226): Interaction / Game / UI
-- `texture-media` (472): Texture / Media Sampling
+- `texture-media` (475): Texture / Media Sampling
 - `optimization-code-golf` (81): Optimization / Code Golf
 - `visual-composition` (414): Visual Composition / Style
 

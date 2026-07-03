@@ -36,3 +36,13 @@ deep_status: reviewed_visual_and_code
 - 来源是 Pegasus 4k Intro 的 galaxy shader，复用前需要确认该 intro/code 的授权边界。
 - 视觉目标是艺术化星系，不是天体物理模拟。
 - `musicstream` 输入在本地截图中只是 pass 依赖，文档暂未验证音频驱动对画面的影响。
+
+## 二次复查记录
+
+- 复查日期：2026-07-03
+- 队列原因：P1 来自 complex-technique、media-runtime-audit、missing-media 和 preview-capability-gap；需要把 Pegasus 4k intro 来源、musicstream 缺口和程序星系主体分开。
+- Pass / 状态结构：单 Image pass，输入 SoundCloud musicstream `https://soundcloud.com/virgill/4k-galaxy-pegasus-soundtrack`。没有 buffer、模型、贴图、视频、sound pass 或 volume。
+- 核心算法：`noise()`、`fbmslow()` 和 `fbm()` 生成不同尺度的星点、星云背景和银河盘面；高次幂 `pow(fbmslow(...),7/8)` 生成稀疏亮星，分层 loop 沿视线累积盘面云状密度，中心 glow 与扫描线/噪声后期形成 4k intro 质感。
+- 资源判断：缺失的是 musicstream 音轨/频谱；视觉主体是纯程序星系背景。由于来源是 Pegasus 4k Intro，复用前要继续确认授权边界。
+- 当前预览问题：静态截图能代表银河构图，但不能还原音频同步、intro 时间线或原 4k demo 的完整段落感。
+- 知识库用途：适合作为“demoscene procedural galaxy”“fbm 多层星系盘”“高次幂星点生成”“musicstream 缺失但视觉主体可分析”的案例。

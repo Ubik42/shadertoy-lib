@@ -36,3 +36,13 @@ deep_status: reviewed_visual_and_code
 - 源码中未看到明确许可声明。
 - 它是 IQ clouds 的短代码再解释，需保留来源语境。
 - 视觉很依赖 noise texture，且缺少完整光照/阴影模型。
+
+## 二次复查记录
+
+- 复查日期：2026-07-03
+- 队列原因：P1 来自 complex-technique、media-runtime-audit、missing-media 和 preview-capability-gap；需要说明它是极短体积云复刻，musicstream 对视觉主体不是关键。
+- Pass / 状态结构：单 Image pass，输入 noise texture 和 SoundCloud musicstream `https://soundcloud.com/gloom/electric-bullet`。没有 buffer、模型、视频、sound pass 或 volume。
+- 核心算法：宏 `T` 通过 `texture(iChannel0, ...)` 采样噪声并副作用式翻倍尺度 `s+=s`，压缩出 fBm octave。主循环约 200 步，`p=.05*t*d` 沿 ray 采样，`p.xz+=iTime` 做云层平移，`f=p.w+1.-T-T-T-T` 判定云密度，负值区域累积白云颜色。
+- 资源判断：noise texture 是体积云必要输入；musicstream 是额外媒体通道，当前视觉主体可在无音频下分析。源码未见明确许可，需保留来源和 IQ clouds 语境。
+- 当前预览问题：静态截图能表达云海，但缺少阴影/光照结构；极短代码很适合学习压缩技巧，不适合作为可维护云渲染模板。
+- 知识库用途：适合作为“280 字符级体积云”“宏副作用 fBm”“IQ clouds reinterpretation”“noise texture driven volume”的代码高尔夫案例。

@@ -36,3 +36,13 @@ deep_status: reviewed_visual_and_code
 - 作者说明完整效果很重，全屏会压垮高端老显卡。
 - musicstream 输入没有成为当前截图重点，本地预览可能缺少原始音频响应。
 - 角色和海带建模参数多，改造成通用海洋生态系统需要模块化重写。
+
+## 二次复查记录
+
+- 复查日期：2026-07-03
+- 队列原因：P1 来自 complex-technique、media-runtime-audit、missing-media 和 preview-capability-gap；需要把水下生态 SDF、性能开关和 musicstream 缺口分开记录。
+- Pass / 状态结构：单 Image pass，输入 SoundCloud musicstream `https://soundcloud.com/etheredm/hollywood-principle-breathing-underwater-ether-remix`。没有 buffer、模型、贴图、视频、sound pass 或 volume。
+- 核心算法：宏 `FISH_ONLY`、`KELP`、`BUBBLES` 控制场景分支。`Fish()`、`Kelp()`、`SmallBubbles()` 用 SDF/距离估计建模；`map(p,rd)` 通过重复 cell 和 hash 决定当前 cell 是否放置对象，空 cell 直接 `SkipCell()`，减少无效 march。`Caustics()`、`WaterSurface()`、fog 和背景 god rays 负责水下光照氛围。
+- 资源判断：缺口是 musicstream；视觉主体完全程序生成，没有真实鱼/海带模型资产。音乐缺失不影响源码和主要视觉学习。
+- 当前预览问题：静态截图可看整体水下森林，但不能验证鼠标环视、宏开关和高负载全效果；完整效果性能压力大。
+- 知识库用途：适合作为“procedural underwater ecosystem”“SkipCell 加速重复对象”“鱼/海带/气泡 SDF”“caustics + fog 水下氛围”的案例。

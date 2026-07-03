@@ -36,3 +36,13 @@ deep_status: reviewed_visual_and_code
 - 音乐流缺失时会走 fallback，视觉节奏不等同于原 PC intro。
 - 代码关闭优化 pragma，说明兼容性/编译行为可能比较敏感。
 - 几何不是严格实体隧道，主要为高速体积观感服务。
+
+## 二次复查记录
+
+- 复查日期：2026-07-03
+- 队列原因：P1 来自 complex-technique、media-runtime-audit、missing-media 和 preview-capability-gap；需要把 PC intro 来源、musicstream 缺口和隧道算法记录清楚。
+- Pass / 状态结构：单 Image pass，输入 SoundCloud musicstream `https://soundcloud.com/neurofunksocietyofpoland/effect-xara-clip`。没有 buffer、模型、贴图、视频、sound pass 或 volume。
+- 核心算法：`noise_3()`/`fbm()` 提供体积噪声；`yC()` 定义弯曲路径，同时驱动 camera path 和 tunnel axis。`map()` 用两个反向无限圆柱 `fCylinderInf` 形成 tunnel shell，并叠加噪声半径；`trace()` 使用 over-relaxation sphere tracing，记录 candidate error。命中后按 fBm 上色，并从 musicstream FFT 采样调节亮度和 steam/fog 强度。
+- 资源判断：缺口是 musicstream；视觉主体是纯程序体积隧道。无音频时仍能出图，但不是原 Sailing Beyond aggressive tunnel 的音乐同步版本。
+- 当前预览问题：静态截图只能说明几何和色彩成立，不能验证节奏驱动；`#pragma optimize(off)` 暗示编译器行为敏感，前端/本地渲染器应保留兼容性观察。
+- 知识库用途：适合作为“demoscene hyper tunnel”“camera path 与 SDF path 绑定”“over-relaxation marching”“musicstream 调亮度/雾”的案例。
