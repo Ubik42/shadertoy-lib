@@ -245,7 +245,6 @@ const taxonomyTreeUrl = '/curation/knowledge/generated/taxonomy-tree.json';
 const shaderTaxonomyUrl = '/curation/knowledge/generated/shader-taxonomy.json';
 const obsidianShaderNotesUrl = '/preview/api/obsidian-shader-notes';
 const topicOverridesUrl = '/curation/knowledge/generated/topic-overrides.json';
-const topicOverridesApiUrl = '/preview/api/topic-overrides';
 const topicOverridesStorageKey = 'shader-preview-topic-overrides';
 const sidebarWidthStorageKey = 'shader-preview-sidebar-width';
 const search = document.getElementById('search') as HTMLInputElement;
@@ -253,12 +252,6 @@ const capabilityFilter = document.getElementById('capability-filter') as HTMLSel
 const topicFilterList = document.getElementById('topic-filter-list') as HTMLElement;
 const topicFilterSummary = document.getElementById('topic-filter-summary') as HTMLElement;
 const resetFilters = document.getElementById('reset-filters') as HTMLButtonElement;
-const selectionCount = document.getElementById('selection-count') as HTMLElement;
-const clearSelection = document.getElementById('clear-selection') as HTMLButtonElement;
-const topicManagerSelect = document.getElementById('topic-manager-select') as HTMLSelectElement;
-const addTopicButton = document.getElementById('add-topic') as HTMLButtonElement;
-const removeTopicButton = document.getElementById('remove-topic') as HTMLButtonElement;
-const topicManagerStatus = document.getElementById('topic-manager-status') as HTMLElement;
 const shaderList = document.getElementById('shader-list') as HTMLElement;
 const shell = document.querySelector('.shell') as HTMLElement;
 const sidebarResize = document.getElementById('sidebar-resize') as HTMLElement;
@@ -312,21 +305,6 @@ let manualShaderNotesById = new Map<string, ObsidianShaderNoteEntry>();
 let taxonomyPathByManualTag = new Map<string, string>();
 let topicOverrides: TopicOverrideFile = { schema_version: 1, updated_at: '', overrides: {} };
 let selectedTaxonomyFilters = new Set<string>();
-let selectedShaderIds = new Set<string>();
-let lastCapabilities: PreviewCapabilityFile = {
-  schema_version: 1,
-  generated_at: '',
-  total: 0,
-  counts: {
-    complete: 0,
-    'visual-only': 0,
-    'missing-media': 0,
-    'unsupported-audio': 0,
-    'unsupported-video': 0,
-    'unsupported-volume': 0,
-  },
-  capabilities: [],
-};
 let selectedId = '';
 let currentSourceEntries: SourceEntry[] = [];
 let currentMarkdownPath = '';
@@ -511,10 +489,6 @@ function baseTopicsFor(entry: CatalogEntry): string[] {
   return baseKnowledgeById.get(entry.id)?.topics ?? [];
 }
 
-function baseTopicsForId(id: string): string[] {
-  return baseKnowledgeById.get(id)?.topics ?? [];
-}
-
 function topicsFor(entry: CatalogEntry): string[] {
   return applyTopicOverride(baseTopicsFor(entry), topicOverrides.overrides[entry.id]);
 }
@@ -525,40 +499,6 @@ function rebuildEffectiveKnowledge(): void {
     topics: applyTopicOverride(record.topics, topicOverrides.overrides[record.id]),
   }));
   knowledgeById = new Map(effectiveKnowledgeRecords.map((record): [string, KnowledgeRecord] => [record.id, record]));
-}
-
-function topicCountsForCatalog(): Map<string, number> {
-  const counts = new Map<string, number>();
-  for (const entry of catalog) {
-    for (const topic of topicsFor(entry)) {
-      counts.set(topic, (counts.get(topic) ?? 0) + 1);
-    }
-  }
-  return counts;
-}
-
-function setTopicManagerStatus(message: string): void {
-  topicManagerStatus.textContent = message;
-}
-
-async function saveTopicOverrides(message: string): Promise<void> {
-  topicOverrides.updated_at = new Date().toISOString();
-  window.localStorage.setItem(topicOverridesStorageKey, JSON.stringify(topicOverrides));
-  rebuildEffectiveKnowledge();
-  setupFilterOptions(effectiveKnowledgeRecords, lastCapabilities);
-  updateFilter();
-
-  try {
-    const response = await fetch(topicOverridesApiUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(topicOverrides),
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    setTopicManagerStatus(`${message}，已写入 topic-overrides.json`);
-  } catch {
-    setTopicManagerStatus(`${message}，已保存到浏览器本地`);
-  }
 }
 
 function populateCountSelect(
@@ -747,7 +687,7 @@ function renderTaxonomyNode(node: TaxonomyNodeRecord, container: HTMLElement): v
 
   const text = document.createElement('span');
   text.className = 'taxonomy-filter-label';
-  text.textContent = node.label;
+  text.textContent = node.depth === 0 ? `全部${node.label}` : node.label;
 
   const countElement = document.createElement('span');
   countElement.className = 'taxonomy-filter-count';
@@ -769,8 +709,7 @@ function renderTaxonomyFilterOptions(): void {
   for (const root of taxonomyNodes.filter((node) => node.depth === 0)) {
     const details = document.createElement('details');
     details.className = 'taxonomy-filter-group';
-    details.open = root.path === 'visual' || selectedTaxonomyFilters.has(root.path) ||
-      [...selectedTaxonomyFilters].some((path) => path.startsWith(`${root.path}.`));
+    details.open = true;
 
     const summaryElement = document.createElement('summary');
     summaryElement.textContent = `${root.label} (${taxonomyCountsByPath.get(root.path) ?? 0})`;
@@ -790,28 +729,7 @@ function renderTaxonomyFilterOptions(): void {
   }
 }
 
-function allKnownTopics(counts: Map<string, number>): string[] {
-  return sortTopicIds([...Object.keys(topicLabels), ...counts.keys()]);
-}
-
-function renderTopicManagerOptions(counts: Map<string, number>): void {
-  const previous = topicManagerSelect.value;
-  topicManagerSelect.innerHTML = '';
-
-  for (const topic of allKnownTopics(counts)) {
-    const option = document.createElement('option');
-    option.value = topic;
-    option.textContent = `${topicLabel(topic)} (${counts.get(topic) ?? 0})`;
-    topicManagerSelect.appendChild(option);
-  }
-
-  if (Array.from(topicManagerSelect.options).some((option) => option.value === previous)) {
-    topicManagerSelect.value = previous;
-  }
-}
-
-function setupFilterOptions(records: KnowledgeRecord[], capabilities: PreviewCapabilityFile): void {
-  lastCapabilities = capabilities;
+function setupFilterOptions(capabilities: PreviewCapabilityFile): void {
   populateCountSelect(
     capabilityFilter,
     '全部能力',
@@ -819,9 +737,7 @@ function setupFilterOptions(records: KnowledgeRecord[], capabilities: PreviewCap
     previewStatusLabels,
     Object.keys(previewStatusLabels),
   );
-  const counts = topicCountsForCatalog();
   renderTaxonomyFilterOptions();
-  renderTopicManagerOptions(counts);
 }
 
 function selectDetailTab(tab: DetailTab): void {
@@ -893,48 +809,6 @@ function topicSummaryFor(entry: CatalogEntry): string {
 
 function thumbnailUrl(entry: CatalogEntry): string {
   return `${dataRoot}/${entry.folder}/${entry.thumbnail ?? 'thumbnail.jpg'}`;
-}
-
-function updateSelectionUi(): void {
-  selectionCount.textContent = `已选 ${selectedShaderIds.size}`;
-  clearSelection.disabled = selectedShaderIds.size === 0;
-  addTopicButton.disabled = selectedShaderIds.size === 0 || !topicManagerSelect.value;
-  removeTopicButton.disabled = selectedShaderIds.size === 0 || !topicManagerSelect.value;
-}
-
-function setOverrideTopic(id: string, topic: string, mode: 'add' | 'remove'): void {
-  const baseTopics = new Set(baseTopicsForId(id));
-  const override = topicOverrides.overrides[id] ?? {};
-  const add = new Set(override.add ?? []);
-  const remove = new Set(override.remove ?? []);
-
-  if (mode === 'add') {
-    remove.delete(topic);
-    if (!baseTopics.has(topic)) add.add(topic);
-  } else {
-    add.delete(topic);
-    if (baseTopics.has(topic)) remove.add(topic);
-  }
-
-  const nextAdd = sortTopicIds([...add]);
-  const nextRemove = sortTopicIds([...remove]);
-  if (nextAdd.length || nextRemove.length) {
-    topicOverrides.overrides[id] = { add: nextAdd, remove: nextRemove };
-  } else {
-    delete topicOverrides.overrides[id];
-  }
-}
-
-async function applyTopicToSelection(mode: 'add' | 'remove'): Promise<void> {
-  const topic = topicManagerSelect.value;
-  if (!topic || selectedShaderIds.size === 0) return;
-
-  for (const id of selectedShaderIds) {
-    setOverrideTopic(id, topic, mode);
-  }
-
-  const action = mode === 'add' ? '添加' : '删除';
-  await saveTopicOverrides(`已为 ${selectedShaderIds.size} 个 shader ${action}“${topicLabel(topic)}”`);
 }
 
 function clampSidebarWidth(width: number): number {
@@ -1738,25 +1612,7 @@ function renderShaderList(): void {
       void loadShader(entry, true);
     });
 
-    const selection = document.createElement('label');
-    selection.className = 'shader-select';
-    selection.hidden = true;
-    selection.title = '选择用于批量主题管理';
-    const checkbox = document.createElement('input');
-    checkbox.type = 'checkbox';
-    checkbox.checked = selectedShaderIds.has(entry.id);
-    checkbox.setAttribute('aria-label', `选择 ${entry.name}`);
-    checkbox.addEventListener('change', () => {
-      if (checkbox.checked) selectedShaderIds.add(entry.id);
-      else selectedShaderIds.delete(entry.id);
-      renderShaderList();
-      updateSelectionUi();
-    });
-    const indicator = document.createElement('span');
-    indicator.setAttribute('aria-hidden', 'true');
-    selection.append(checkbox, indicator);
-
-    item.append(button, selection);
+    item.appendChild(button);
     shaderList.appendChild(item);
   }
 
@@ -1777,7 +1633,6 @@ function renderShaderList(): void {
       }
     }
   }
-  updateSelectionUi();
 }
 
 async function loadJson<T>(url: string): Promise<T> {
@@ -1954,7 +1809,7 @@ async function main(): Promise<void> {
   rebuildTaxonomyManualTagMap();
   rebuildManualShaderNoteMaps(obsidianShaderNotes.entries);
   rebuildTaxonomyCounts();
-  setupFilterOptions(effectiveKnowledgeRecords, capabilities);
+  setupFilterOptions(capabilities);
   summary.textContent = `${index.total} 个 shader | ${subtitleById.size} 条中文副标题 | ${knowledgeById.size} 篇中文深读 | ${manualShaderNotesBySequence.size} 条手动条目 | ${countsText(capabilities.counts)}`;
   renderShaderList();
 
@@ -1966,19 +1821,6 @@ async function main(): Promise<void> {
   });
   resetFilters.addEventListener('click', () => {
     resetAllFilters();
-  });
-  clearSelection.addEventListener('click', () => {
-    selectedShaderIds = new Set();
-    renderShaderList();
-  });
-  topicManagerSelect.addEventListener('change', () => {
-    updateSelectionUi();
-  });
-  addTopicButton.addEventListener('click', () => {
-    void applyTopicToSelection('add');
-  });
-  removeTopicButton.addEventListener('click', () => {
-    void applyTopicToSelection('remove');
   });
   audioPlay.addEventListener('click', () => {
     void playCurrentSound();
