@@ -160,14 +160,23 @@ select {
 }
 
 .taxonomy-filter-list {
-  max-height: 420px;
+  height: min(50vh, 440px);
+  max-height: 440px;
   display: grid;
+  grid-template-columns: repeat(4, minmax(210px, 1fr));
   align-content: start;
+  align-items: stretch;
   gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .taxonomy-filter-group {
   min-width: 0;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
   border: 1px solid #30322e;
   border-radius: 7px;
   background: #11120f;
@@ -184,7 +193,10 @@ select {
 }
 
 .taxonomy-filter-group-body {
+  min-height: 0;
+  overflow: auto;
   display: grid;
+  align-content: start;
   gap: 4px;
   padding: 0 8px 10px;
 }
