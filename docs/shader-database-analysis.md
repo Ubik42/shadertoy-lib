@@ -2,11 +2,11 @@
 
 数据目录：`D:\cs\ubik_playground\shadertoy-lib\assets\love-top-1000`
 
-当前可用 shader：**663**
+当前可用 shader：**1000**
 
 ## 元数据质量
 
-- 有描述：663
+- 有描述：1000
 - 无描述：0
 - 描述覆盖率：100%
 
@@ -14,91 +14,93 @@
 
 | 分类 | 数量 |
 |---|---:|
-| media-texture | 286 |
-| raymarching-sdf | 211 |
-| multi-pass-buffer | 185 |
-| procedural-noise | 177 |
-| game-interactive | 164 |
-| cloud-atmosphere | 129 |
-| water-fluid | 121 |
-| audio-sound | 103 |
-| space-astronomy | 96 |
-| postprocess-filter | 91 |
-| geometry-pattern | 90 |
-| lighting-pbr-pathtracing | 77 |
-| tutorial-educational | 68 |
-| fire-energy | 58 |
-| fractal | 57 |
-| terrain-nature | 48 |
-| uncategorized | 21 |
-| text-ui | 18 |
+| media-texture | 427 |
+| raymarching-sdf | 306 |
+| multi-pass-buffer | 284 |
+| procedural-noise | 258 |
+| game-interactive | 249 |
+| water-fluid | 197 |
+| cloud-atmosphere | 177 |
+| audio-sound | 146 |
+| space-astronomy | 141 |
+| geometry-pattern | 131 |
+| postprocess-filter | 126 |
+| lighting-pbr-pathtracing | 114 |
+| tutorial-educational | 94 |
+| fractal | 79 |
+| terrain-nature | 79 |
+| fire-energy | 77 |
+| uncategorized | 35 |
+| text-ui | 29 |
 
 ## 高频标签
 
 | 标签 | 数量 |
 |---|---:|
-| raymarching | 136 |
-| 3d | 128 |
-| 2d | 102 |
-| procedural | 82 |
-| noise | 56 |
-| fractal | 36 |
-| volumetric | 35 |
-| raymarch | 34 |
-| distancefield | 33 |
-| sdf | 33 |
-| clouds | 27 |
-| water | 25 |
-| cineshader | 23 |
-| glow | 20 |
-| voronoi | 20 |
-| space | 19 |
-| terrain | 19 |
-| cloud | 18 |
-| tunnel | 16 |
-| particles | 15 |
+| 3d | 188 |
+| raymarching | 186 |
+| 2d | 147 |
+| procedural | 114 |
+| noise | 79 |
+| volumetric | 52 |
+| raymarch | 51 |
+| fractal | 50 |
+| distancefield | 46 |
+| sdf | 45 |
+| clouds | 39 |
+| water | 39 |
+| voronoi | 32 |
+| cineshader | 31 |
+| terrain | 31 |
+| space | 30 |
+| tunnel | 28 |
+| glow | 27 |
+| sound | 26 |
+| cloud | 23 |
 
 ## 技术结构
 
 Pass 类型：
 
-- image: 663
-- buffer: 390
-- common: 109
-- sound: 30
-- cubemap: 9
+- image: 1000
+- buffer: 579
+- common: 173
+- sound: 43
+- cubemap: 17
 
 输入资源类型：
 
-- buffer: 789
-- texture: 439
-- keyboard: 72
-- cubemap: 65
-- musicstream: 60
-- volume: 17
-- music: 14
-- video: 8
+- buffer: 1173
+- texture: 644
+- cubemap: 113
+- keyboard: 104
+- musicstream: 79
+- music: 20
+- volume: 19
+- video: 16
+- mic: 1
 
 本地预览可渲染性：
 
-- medium: 411
-- easy: 252
+- medium: 624
+- easy: 375
+- limited: 1
 
 预览能力矩阵：
 
-- complete: 555
-- missing-media: 57
-- visual-only: 51
+- complete: 849
+- missing-media: 76
+- visual-only: 75
 - unsupported-audio: 0
 - unsupported-video: 0
 - unsupported-volume: 0
 
 ## 知识库覆盖
 
-- 知识索引记录：663
-- 有本地源码目录：663
+- 知识索引记录：1000
+- 有本地源码目录：1000
 - 有渲染截图引用：663
-- 结构化草稿待人工复核：0
+- 结构化草稿待人工复核：337
 
 ## 代表样本
 

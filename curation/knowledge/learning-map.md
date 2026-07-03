@@ -4,7 +4,7 @@
 
 ## Overview
 
-- Indexed shaders: 663
+- Indexed shaders: 1000
 - Topic pages: 18
 - Source documents: `curation/deep-generated/shaders/`
 - AI index: `curation/knowledge/generated/shader-index.jsonl`
@@ -118,21 +118,21 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 
 | Topic | Count | Page |
 |---|---:|---|
-| Shader 基础与坐标系统 | 346 | [open](topics/shader-fundamentals.md) |
-| Raymarching / SDF | 472 | [open](topics/raymarching-sdf.md) |
-| Procedural Noise / fBM | 325 | [open](topics/procedural-noise.md) |
-| Fractal / Folding | 114 | [open](topics/fractal-folding.md) |
-| Volumetric / Clouds / Atmosphere | 255 | [open](topics/volumetric-clouds.md) |
-| Water / Terrain / Nature | 151 | [open](topics/water-terrain-nature.md) |
-| Lighting / Materials | 449 | [open](topics/lighting-materials.md) |
-| Path Tracing / Ray Tracing | 55 | [open](topics/path-tracing.md) |
-| Postprocess / Image Filter | 236 | [open](topics/postprocessing.md) |
-| Multi-pass / Feedback | 197 | [open](topics/multi-pass-feedback.md) |
-| Simulation / Fluid State | 128 | [open](topics/simulation-fluid.md) |
-| Patterns / Geometry / Tiling | 252 | [open](topics/patterns-geometry.md) |
-| Space / Fire / Energy | 220 | [open](topics/space-energy.md) |
-| Audio / Sound | 155 | [open](topics/audio-sound.md) |
-| Interaction / Game / UI | 226 | [open](topics/interaction-game-ui.md) |
-| Texture / Media Sampling | 475 | [open](topics/texture-media.md) |
-| Optimization / Code Golf | 82 | [open](topics/optimization-code-golf.md) |
-| Visual Composition / Style | 415 | [open](topics/visual-composition.md) |
+| Shader 基础与坐标系统 | 372 | [open](topics/shader-fundamentals.md) |
+| Raymarching / SDF | 809 | [open](topics/raymarching-sdf.md) |
+| Procedural Noise / fBM | 540 | [open](topics/procedural-noise.md) |
+| Fractal / Folding | 212 | [open](topics/fractal-folding.md) |
+| Volumetric / Clouds / Atmosphere | 401 | [open](topics/volumetric-clouds.md) |
+| Water / Terrain / Nature | 244 | [open](topics/water-terrain-nature.md) |
+| Lighting / Materials | 786 | [open](topics/lighting-materials.md) |
+| Path Tracing / Ray Tracing | 125 | [open](topics/path-tracing.md) |
+| Postprocess / Image Filter | 406 | [open](topics/postprocessing.md) |
+| Multi-pass / Feedback | 351 | [open](topics/multi-pass-feedback.md) |
+| Simulation / Fluid State | 177 | [open](topics/simulation-fluid.md) |
+| Patterns / Geometry / Tiling | 456 | [open](topics/patterns-geometry.md) |
+| Space / Fire / Energy | 293 | [open](topics/space-energy.md) |
+| Audio / Sound | 258 | [open](topics/audio-sound.md) |
+| Interaction / Game / UI | 310 | [open](topics/interaction-game-ui.md) |
+| Texture / Media Sampling | 812 | [open](topics/texture-media.md) |
+| Optimization / Code Golf | 112 | [open](topics/optimization-code-golf.md) |
+| Visual Composition / Style | 611 | [open](topics/visual-composition.md) |

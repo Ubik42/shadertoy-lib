@@ -19,17 +19,17 @@
     "topic_pages": "curation/knowledge/topics/*.md"
   },
   "stats": {
-    "shader_count": 663,
-    "catalog_subtitle_count": 663,
+    "shader_count": 1000,
+    "catalog_subtitle_count": 1000,
     "catalog_subtitle_sources": {
-      "deep-summary": 663
+      "deep-summary": 1000
     },
     "render_available": 663,
-    "source_available": 663,
+    "source_available": 1000,
     "preview_capability_counts": {
-      "complete": 555,
-      "visual-only": 51,
-      "missing-media": 57,
+      "complete": 849,
+      "visual-only": 75,
+      "missing-media": 76,
       "unsupported-audio": 0,
       "unsupported-video": 0,
       "unsupported-volume": 0
@@ -80,7 +80,8 @@
       "reviewed_visual_and_code_texture_input_cc_by_nc_sa_component": 2,
       "reviewed_visual_and_code_texture_input_mit_component": 1,
       "reviewed_visual_and_code_tutorial": 2,
-      "reviewed_visual_and_code_volumetric_raymarch": 1
+      "reviewed_visual_and_code_volumetric_raymarch": 1,
+      "structured_draft_from_generated_card": 337
     },
     "rights_flags": [
       {
@@ -100,148 +101,152 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 346
+        "count": 372
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 472
+        "count": 809
       },
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 325
+        "count": 540
       },
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 114
+        "count": 212
       },
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 255
+        "count": 401
       },
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 151
+        "count": 244
       },
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 449
+        "count": 786
       },
       {
         "id": "path-tracing",
         "title": "Path Tracing / Ray Tracing",
-        "count": 55
+        "count": 125
       },
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 236
+        "count": 406
       },
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 197
+        "count": 351
       },
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 128
+        "count": 177
       },
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 252
+        "count": 456
       },
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 220
+        "count": 293
       },
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 155
+        "count": 258
       },
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 226
+        "count": 310
       },
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 475
+        "count": 812
       },
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 82
+        "count": 112
       },
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 415
+        "count": 611
       }
     ],
     "pass_types": [
       {
         "id": "image",
-        "count": 663
+        "count": 1000
       },
       {
         "id": "buffer",
-        "count": 390
+        "count": 579
       },
       {
         "id": "common",
-        "count": 109
+        "count": 173
       },
       {
         "id": "sound",
-        "count": 30
+        "count": 43
       },
       {
         "id": "cubemap",
-        "count": 9
+        "count": 17
       }
     ],
     "input_types": [
       {
         "id": "buffer",
-        "count": 789
+        "count": 1173
       },
       {
         "id": "texture",
-        "count": 439
-      },
-      {
-        "id": "keyboard",
-        "count": 72
+        "count": 644
       },
       {
         "id": "cubemap",
-        "count": 65
+        "count": 113
+      },
+      {
+        "id": "keyboard",
+        "count": 104
       },
       {
         "id": "musicstream",
-        "count": 60
-      },
-      {
-        "id": "volume",
-        "count": 17
+        "count": 79
       },
       {
         "id": "music",
-        "count": 14
+        "count": 20
+      },
+      {
+        "id": "volume",
+        "count": 19
       },
       {
         "id": "video",
-        "count": 8
+        "count": 16
+      },
+      {
+        "id": "mic",
+        "count": 1
       }
     ]
   }

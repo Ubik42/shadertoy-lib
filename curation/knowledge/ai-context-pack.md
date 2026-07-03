@@ -31,23 +31,23 @@ npm run knowledge:query -- --id=XtyGWD --json
 
 ## Available Topics
 
-- `shader-fundamentals` (346): Shader 基础与坐标系统
-- `raymarching-sdf` (472): Raymarching / SDF
-- `procedural-noise` (325): Procedural Noise / fBM
-- `fractal-folding` (114): Fractal / Folding
-- `volumetric-clouds` (255): Volumetric / Clouds / Atmosphere
-- `water-terrain-nature` (151): Water / Terrain / Nature
-- `lighting-materials` (449): Lighting / Materials
-- `path-tracing` (55): Path Tracing / Ray Tracing
-- `postprocessing` (236): Postprocess / Image Filter
-- `multi-pass-feedback` (197): Multi-pass / Feedback
-- `simulation-fluid` (128): Simulation / Fluid State
-- `patterns-geometry` (252): Patterns / Geometry / Tiling
-- `space-energy` (220): Space / Fire / Energy
-- `audio-sound` (155): Audio / Sound
-- `interaction-game-ui` (226): Interaction / Game / UI
-- `texture-media` (475): Texture / Media Sampling
-- `optimization-code-golf` (82): Optimization / Code Golf
-- `visual-composition` (415): Visual Composition / Style
+- `shader-fundamentals` (372): Shader 基础与坐标系统
+- `raymarching-sdf` (809): Raymarching / SDF
+- `procedural-noise` (540): Procedural Noise / fBM
+- `fractal-folding` (212): Fractal / Folding
+- `volumetric-clouds` (401): Volumetric / Clouds / Atmosphere
+- `water-terrain-nature` (244): Water / Terrain / Nature
+- `lighting-materials` (786): Lighting / Materials
+- `path-tracing` (125): Path Tracing / Ray Tracing
+- `postprocessing` (406): Postprocess / Image Filter
+- `multi-pass-feedback` (351): Multi-pass / Feedback
+- `simulation-fluid` (177): Simulation / Fluid State
+- `patterns-geometry` (456): Patterns / Geometry / Tiling
+- `space-energy` (293): Space / Fire / Energy
+- `audio-sound` (258): Audio / Sound
+- `interaction-game-ui` (310): Interaction / Game / UI
+- `texture-media` (812): Texture / Media Sampling
+- `optimization-code-golf` (112): Optimization / Code Golf
+- `visual-composition` (611): Visual Composition / Style
 
-Indexed shader count: 663
+Indexed shader count: 1000

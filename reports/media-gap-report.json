@@ -6,25 +6,25 @@
     "media_map": "assets/love-top-1000/media-map.json"
   },
   "totals": {
-    "shader_count": 663,
-    "missing_media_shader_count": 57,
-    "missing_media_input_count": 60,
-    "asset_failure_count": 85,
+    "shader_count": 1000,
+    "missing_media_shader_count": 76,
+    "missing_media_input_count": 79,
+    "asset_failure_count": 165,
     "mapped_media_source_count": 42
   },
   "missing_by_input_type": {
-    "musicstream": 60
+    "musicstream": 79
   },
   "missing_by_host": {
-    "soundcloud.com": 60
+    "soundcloud.com": 79
   },
   "asset_status_counts": {
-    "exists:cubemap": 268,
-    "exists:music": 7,
-    "exists:texture": 417,
-    "exists:video": 4,
-    "exists:volume": 15,
-    "failed:cubemap": 85,
+    "exists:cubemap": 476,
+    "exists:music": 13,
+    "exists:texture": 622,
+    "exists:video": 12,
+    "exists:volume": 17,
+    "failed:cubemap": 165,
     "saved:cubemap": 37,
     "saved:music": 7,
     "saved:texture": 22,
@@ -181,6 +181,40 @@
           "type": "musicstream",
           "channel": "ch1",
           "source": "https://soundcloud.com/lesnik-altair/there-and-before",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "3sBBRK",
+      "name": "[4k] The vanishing of Ashlar",
+      "zh_subtitle": "[4k] The vanishing of Ashlar 是一...",
+      "source_url": "https://www.shadertoy.com/view/3sBBRK",
+      "document_path": "curation/deep-generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md",
+      "local_folder": "assets/love-top-1000/000124-3sBBRK-_4k_The_vanishing_of_Ashlar",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 2,
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch2:https://soundcloud.com/nusan_fx/the-vanishing-of-ashlar",
+          "type": "musicstream",
+          "channel": "ch2",
+          "source": "https://soundcloud.com/nusan_fx/the-vanishing-of-ashlar",
           "host": "soundcloud.com",
           "backfill_mode": "external-stream"
         }
@@ -361,6 +395,45 @@
       ]
     },
     {
+      "id": "4s3GW2",
+      "name": "Fractal Explorer",
+      "zh_subtitle": "太空、星云或天体视觉效果",
+      "source_url": "https://www.shadertoy.com/view/4s3GW2",
+      "document_path": "curation/deep-generated/shaders/4s3GW2-Fractal_Explorer.md",
+      "local_folder": "assets/love-top-1000/000141-4s3GW2-Fractal_Explorer",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 4,
+        "keyboard": 2,
+        "musicstream": 1,
+        "texture": 2
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch3:https://soundcloud.com/osage69/aotb-t",
+          "type": "musicstream",
+          "channel": "ch3",
+          "source": "https://soundcloud.com/osage69/aotb-t",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
       "id": "4slGD4",
       "name": "Mountains",
       "zh_subtitle": "程序山脉/森林海岸地形 shader",
@@ -456,6 +529,37 @@
           "type": "musicstream",
           "channel": "ch0",
           "source": "https://soundcloud.com/neurofunksocietyofpoland/effect-xara-clip",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "4tjSDt",
+      "name": "Warp Speed 2",
+      "zh_subtitle": "太空、星云或天体视觉效果",
+      "source_url": "https://www.shadertoy.com/view/4tjSDt",
+      "document_path": "curation/deep-generated/shaders/4tjSDt-Warp_Speed_2.md",
+      "local_folder": "assets/love-top-1000/000140-4tjSDt-Warp_Speed_2",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "space-energy",
+        "audio-sound",
+        "texture-media"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/jeanmicheljarre/zero-gravity-album-version-preview",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/jeanmicheljarre/zero-gravity-album-version-preview",
           "host": "soundcloud.com",
           "backfill_mode": "external-stream"
         }
@@ -696,6 +800,72 @@
       ]
     },
     {
+      "id": "dtl3Dr",
+      "name": "3D Audio Visualizer",
+      "zh_subtitle": "火焰、能量或发光体效果",
+      "source_url": "https://www.shadertoy.com/view/dtl3Dr",
+      "document_path": "curation/deep-generated/shaders/dtl3Dr-3D_Audio_Visualizer.md",
+      "local_folder": "assets/love-top-1000/000125-dtl3Dr-3D_Audio_Visualizer",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/blazerjacket/blazerjacket-x-neogarde-freedom-or-death",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/blazerjacket/blazerjacket-x-neogarde-freedom-or-death",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "ldGcDh",
+      "name": "Favela",
+      "zh_subtitle": "Favela 相关的程序视觉效果",
+      "source_url": "https://www.shadertoy.com/view/ldGcDh",
+      "document_path": "curation/deep-generated/shaders/ldGcDh-Favela.md",
+      "local_folder": "assets/love-top-1000/000143-ldGcDh-Favela",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "postprocessing",
+        "patterns-geometry",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/dj-schasko/dj-schasko-bossa-and-brazilian",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/dj-schasko/dj-schasko-bossa-and-brazilian",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
       "id": "ldlcRf",
       "name": "Tribute - Journey!",
       "zh_subtitle": "Journey 风格的程序化沙漠场景",
@@ -724,6 +894,41 @@
           "type": "musicstream",
           "channel": "ch2",
           "source": "https://soundcloud.com/awintory/journey-i-was-born-for-this?in=awintory/sets/journey",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "ll3fz4",
+      "name": "I've seen...",
+      "zh_subtitle": "太空、星云或天体视觉效果",
+      "source_url": "https://www.shadertoy.com/view/ll3fz4",
+      "document_path": "curation/deep-generated/shaders/ll3fz4-I_ve_seen.md",
+      "local_folder": "assets/love-top-1000/000116-ll3fz4-I_ve_seen...",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1,
+        "texture": 3
+      },
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "texture-media"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/analogsweden/the-escape-moment-lost?in=jack-pittorino/sets/blade-runner-1",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/analogsweden/the-escape-moment-lost?in=jack-pittorino/sets/blade-runner-1",
           "host": "soundcloud.com",
           "backfill_mode": "external-stream"
         }
@@ -999,6 +1204,43 @@
       ]
     },
     {
+      "id": "ltKGzc",
+      "name": "Rhodium Fractalscape",
+      "zh_subtitle": "分形结构或迭代形体效果",
+      "source_url": "https://www.shadertoy.com/view/ltKGzc",
+      "document_path": "curation/deep-generated/shaders/ltKGzc-Rhodium_Fractalscape.md",
+      "local_folder": "assets/love-top-1000/000143-ltKGzc-Rhodium_Fractalscape",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 1,
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch1:https://soundcloud.com/virgill/4klang-rhodium",
+          "type": "musicstream",
+          "channel": "ch1",
+          "source": "https://soundcloud.com/virgill/4klang-rhodium",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
       "id": "lttBzN",
       "name": "a study of glass",
       "zh_subtitle": "多阶段玻璃折射研究 shader",
@@ -1089,6 +1331,74 @@
           "type": "musicstream",
           "channel": "ch2",
           "source": "https://soundcloud.com/virgill/sointu-phosphorescent-purple-pixel-peaks",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "md2GDD",
+      "name": "Inercia Royaliptic",
+      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "source_url": "https://www.shadertoy.com/view/md2GDD",
+      "document_path": "curation/deep-generated/shaders/md2GDD-Inercia_Royaliptic.md",
+      "local_folder": "assets/love-top-1000/000114-md2GDD-Inercia_Royaliptic",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "postprocessing",
+        "patterns-geometry",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/diffty/dj-set-dnb-footwork-eclipse-sur-la-canopee-2017-06-03",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/diffty/dj-set-dnb-footwork-eclipse-sur-la-canopee-2017-06-03",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "MddcRr",
+      "name": "deadly_halftones",
+      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "source_url": "https://www.shadertoy.com/view/MddcRr",
+      "document_path": "curation/deep-generated/shaders/MddcRr-deadly_halftones.md",
+      "local_folder": "assets/love-top-1000/000134-MddcRr-deadly_halftones",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 2,
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch1:https://soundcloud.com/alex-jedi/space-effect-5",
+          "type": "musicstream",
+          "channel": "ch1",
+          "source": "https://soundcloud.com/alex-jedi/space-effect-5",
           "host": "soundcloud.com",
           "backfill_mode": "external-stream"
         }
@@ -1465,6 +1775,42 @@
       ]
     },
     {
+      "id": "ttBcWm",
+      "name": "Everflow",
+      "zh_subtitle": "程序化水体或海面效果",
+      "source_url": "https://www.shadertoy.com/view/ttBcWm",
+      "document_path": "curation/deep-generated/shaders/ttBcWm-Everflow.md",
+      "local_folder": "assets/love-top-1000/000133-ttBcWm-Everflow",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 5,
+        "cubemap": 1,
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "texture-media"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch3:https://soundcloud.com/stellardrone/stellardrone-eternity",
+          "type": "musicstream",
+          "channel": "ch3",
+          "source": "https://soundcloud.com/stellardrone/stellardrone-eternity",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
       "id": "ttlXRf",
       "name": "in my crawl space",
       "zh_subtitle": "4k intro 移植的灰度通道 raymarch shader",
@@ -1600,6 +1946,73 @@
       ]
     },
     {
+      "id": "WdtGWf",
+      "name": "Seigaiha Mandala",
+      "zh_subtitle": "太空、星云或天体视觉效果",
+      "source_url": "https://www.shadertoy.com/view/WdtGWf",
+      "document_path": "curation/deep-generated/shaders/WdtGWf-Seigaiha_Mandala.md",
+      "local_folder": "assets/love-top-1000/000123-WdtGWf-Seigaiha_Mandala",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/alvydasm/the-heart-of-reiki-1",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/alvydasm/the-heart-of-reiki-1",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "WlSSWV",
+      "name": "One Way Trip",
+      "zh_subtitle": "太空、星云或天体视觉效果",
+      "source_url": "https://www.shadertoy.com/view/WlSSWV",
+      "document_path": "curation/deep-generated/shaders/WlSSWV-One_Way_Trip.md",
+      "local_folder": "assets/love-top-1000/000138-WlSSWV-One_Way_Trip",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch1:https://soundcloud.com/pablo-andrioli/uctumi-alien-reefs-wip",
+          "type": "musicstream",
+          "channel": "ch1",
+          "source": "https://soundcloud.com/pablo-andrioli/uctumi-alien-reefs-wip",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
       "id": "Ws2cDD",
       "name": "[4k] Sync Cord - Revision 2020",
       "zh_subtitle": "音乐同步的 4k intro 风格 buffered rayt...",
@@ -1708,6 +2121,39 @@
       ]
     },
     {
+      "id": "WtjGRc",
+      "name": "Paper scroll",
+      "zh_subtitle": "文字、UI 或交互游戏类 shader",
+      "source_url": "https://www.shadertoy.com/view/WtjGRc",
+      "document_path": "curation/deep-generated/shaders/WtjGRc-Paper_scroll.md",
+      "local_folder": "assets/love-top-1000/000141-WtjGRc-Paper_scroll",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1,
+        "texture": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch1:https://soundcloud.com/jamalgreenmusic/wonderful-waltz?in=jamalgreenmusic/sets/equilinox-full-soundtrack",
+          "type": "musicstream",
+          "channel": "ch1",
+          "source": "https://soundcloud.com/jamalgreenmusic/wonderful-waltz?in=jamalgreenmusic/sets/equilinox-full-soundtrack",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
       "id": "wtS3W3",
       "name": "Sunset Drive Unlimited",
       "zh_subtitle": "Shadertoy 内的可玩 synthwave endles...",
@@ -1738,6 +2184,80 @@
           "type": "musicstream",
           "channel": "ch3",
           "source": "https://soundcloud.com/rombo_rama/lifelike-so-electric",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "XdG3zd",
+      "name": "Where the River Goes (+ PostFX)",
+      "zh_subtitle": "程序水体与波浪效果",
+      "source_url": "https://www.shadertoy.com/view/XdG3zd",
+      "document_path": "curation/deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md",
+      "local_folder": "assets/love-top-1000/000121-XdG3zd-Where_the_River_Goes_PostFX_",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 2,
+        "musicstream": 1,
+        "texture": 2
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch1:https://soundcloud.com/soundholder/subtle-river-flow-stereo-ms",
+          "type": "musicstream",
+          "channel": "ch1",
+          "source": "https://soundcloud.com/soundholder/subtle-river-flow-stereo-ms",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "XdSGDc",
+      "name": "Rainy London",
+      "zh_subtitle": "太空、星云或天体视觉效果",
+      "source_url": "https://www.shadertoy.com/view/XdSGDc",
+      "document_path": "curation/deep-generated/shaders/XdSGDc-Rainy_London.md",
+      "local_folder": "assets/love-top-1000/000124-XdSGDc-Rainy_London",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1,
+        "texture": 2
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch1:https://soundcloud.com/j_lofi/rainy-night-in-london",
+          "type": "musicstream",
+          "channel": "ch1",
+          "source": "https://soundcloud.com/j_lofi/rainy-night-in-london",
           "host": "soundcloud.com",
           "backfill_mode": "external-stream"
         }
@@ -1815,6 +2335,70 @@
       ]
     },
     {
+      "id": "Xlc3D2",
+      "name": "Circle & Polygon Lens Flare",
+      "zh_subtitle": "Circle & Polygon Lens Flare 是一个...",
+      "source_url": "https://www.shadertoy.com/view/Xlc3D2",
+      "document_path": "curation/deep-generated/shaders/Xlc3D2-Circle_Polygon_Lens_Flare_.md",
+      "local_folder": "assets/love-top-1000/000133-Xlc3D2-Circle_Polygon_Lens_Flare_",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "audio-sound",
+        "texture-media"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/zongo-1/09-hitori-bocchi-1b?in=zongo-1/sets/serial-experiments-lain-bootleg",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/zongo-1/09-hitori-bocchi-1b?in=zongo-1/sets/serial-experiments-lain-bootleg",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "XlcSzM",
+      "name": "Matroshka!",
+      "zh_subtitle": "音频生成或音画同步",
+      "source_url": "https://www.shadertoy.com/view/XlcSzM",
+      "document_path": "curation/deep-generated/shaders/XlcSzM-Matroshka_.md",
+      "local_folder": "assets/love-top-1000/000146-XlcSzM-Matroshka_",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "patterns-geometry",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch0:https://soundcloud.com/officialskorge/skorge-tetris-theme",
+          "type": "musicstream",
+          "channel": "ch0",
+          "source": "https://soundcloud.com/officialskorge/skorge-tetris-theme",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
       "id": "Xllfzl",
       "name": "Homeward",
       "zh_subtitle": "多 pass 峡谷飞行短片 shader",
@@ -1843,6 +2427,38 @@
           "type": "musicstream",
           "channel": "ch2",
           "source": "https://soundcloud.com/made-in-the-hutch/albatross-peter-green-fleetwood-mac-tribute-ed?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
+    },
+    {
+      "id": "XlsBDj",
+      "name": "♫ Neuron proximitors",
+      "zh_subtitle": "♫ Neuron proximitors 是一个♫ Neuro...",
+      "source_url": "https://www.shadertoy.com/view/XlsBDj",
+      "document_path": "curation/deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md",
+      "local_folder": "assets/love-top-1000/000128-XlsBDj-_Neuron_proximitors_",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 2,
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "audio-sound",
+        "texture-media"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch1:https://soundcloud.com/talayotiksound-recording/humanon-charade",
+          "type": "musicstream",
+          "channel": "ch1",
+          "source": "https://soundcloud.com/talayotiksound-recording/humanon-charade",
           "host": "soundcloud.com",
           "backfill_mode": "external-stream"
         }
@@ -1980,6 +2596,47 @@
           "backfill_mode": "external-stream"
         }
       ]
+    },
+    {
+      "id": "XttcWn",
+      "name": "[SH18] Humanity",
+      "zh_subtitle": "[SH18] Humanity 是一个程序化水体或海面效果",
+      "source_url": "https://www.shadertoy.com/view/XttcWn",
+      "document_path": "curation/deep-generated/shaders/XttcWn-_SH18_Humanity.md",
+      "local_folder": "assets/love-top-1000/000120-XttcWn-_SH18_Humanity",
+      "preview_capability": "missing-media",
+      "input_types": {
+        "buffer": 15,
+        "keyboard": 2,
+        "musicstream": 1
+      },
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "missing_inputs": [
+        {
+          "raw": "musicstream:ch1:https://soundcloud.com/john-murphy-composer/adagio-in-d-minor-2014",
+          "type": "musicstream",
+          "channel": "ch1",
+          "source": "https://soundcloud.com/john-murphy-composer/adagio-in-d-minor-2014",
+          "host": "soundcloud.com",
+          "backfill_mode": "external-stream"
+        }
+      ]
     }
   ],
   "asset_failures": [
@@ -2024,6 +2681,86 @@
       "error": "HTTP 404"
     },
     {
+      "id": "csscD4",
+      "name": "Voxel Terrain Minmax Traversal",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "csscD4",
+      "name": "Voxel Terrain Minmax Traversal",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "csscD4",
+      "name": "Voxel Terrain Minmax Traversal",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "csscD4",
+      "name": "Voxel Terrain Minmax Traversal",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "csscD4",
+      "name": "Voxel Terrain Minmax Traversal",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "csscD4",
+      "name": "Voxel Terrain Minmax Traversal",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "csscD4",
+      "name": "Voxel Terrain Minmax Traversal",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "csscD4",
+      "name": "Voxel Terrain Minmax Traversal",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "csscD4",
+      "name": "Voxel Terrain Minmax Traversal",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "csscD4",
+      "name": "Voxel Terrain Minmax Traversal",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
       "id": "M3sXDS",
       "name": "Fidget Cube",
       "type": "cubemap",
@@ -2344,6 +3081,46 @@
       "error": "HTTP 404"
     },
     {
+      "id": "MttGz4",
+      "name": "[SH16B] Mach 1",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "MttGz4",
+      "name": "[SH16B] Mach 1",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "MttGz4",
+      "name": "[SH16B] Mach 1",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "MttGz4",
+      "name": "[SH16B] Mach 1",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "MttGz4",
+      "name": "[SH16B] Mach 1",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
       "id": "tdjBR1",
       "name": "Volumetric lighting",
       "type": "cubemap",
@@ -2504,6 +3281,446 @@
       "error": "HTTP 404"
     },
     {
+      "id": "tsGXWm",
+      "name": "Asteroid Debris",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tsGXWm",
+      "name": "Asteroid Debris",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tsGXWm",
+      "name": "Asteroid Debris",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tsGXWm",
+      "name": "Asteroid Debris",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tsGXWm",
+      "name": "Asteroid Debris",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tsGXWm",
+      "name": "Asteroid Debris",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tsGXWm",
+      "name": "Asteroid Debris",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tsGXWm",
+      "name": "Asteroid Debris",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tsGXWm",
+      "name": "Asteroid Debris",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "tsGXWm",
+      "name": "Asteroid Debris",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdGcDt",
+      "name": "Desert Passage II",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdGcDt",
+      "name": "Desert Passage II",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdGcDt",
+      "name": "Desert Passage II",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdGcDt",
+      "name": "Desert Passage II",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdGcDt",
+      "name": "Desert Passage II",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdGcDt",
+      "name": "Desert Passage II",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdGcDt",
+      "name": "Desert Passage II",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdGcDt",
+      "name": "Desert Passage II",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdGcDt",
+      "name": "Desert Passage II",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdGcDt",
+      "name": "Desert Passage II",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdjfDG",
+      "name": "Isosurface with SSS",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdjfDG",
+      "name": "Isosurface with SSS",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdjfDG",
+      "name": "Isosurface with SSS",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdjfDG",
+      "name": "Isosurface with SSS",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdjfDG",
+      "name": "Isosurface with SSS",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdjfDG",
+      "name": "Isosurface with SSS",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdjfDG",
+      "name": "Isosurface with SSS",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdjfDG",
+      "name": "Isosurface with SSS",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdjfDG",
+      "name": "Isosurface with SSS",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdjfDG",
+      "name": "Isosurface with SSS",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdjfDG",
+      "name": "Isosurface with SSS",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdjfDG",
+      "name": "Isosurface with SSS",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdjfDG",
+      "name": "Isosurface with SSS",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdjfDG",
+      "name": "Isosurface with SSS",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdjfDG",
+      "name": "Isosurface with SSS",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdlyWs",
+      "name": "Voxel Cone Tracing",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdlyWs",
+      "name": "Voxel Cone Tracing",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdlyWs",
+      "name": "Voxel Cone Tracing",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdlyWs",
+      "name": "Voxel Cone Tracing",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdlyWs",
+      "name": "Voxel Cone Tracing",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdlyWs",
+      "name": "Voxel Cone Tracing",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdlyWs",
+      "name": "Voxel Cone Tracing",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdlyWs",
+      "name": "Voxel Cone Tracing",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdlyWs",
+      "name": "Voxel Cone Tracing",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "WdlyWs",
+      "name": "Voxel Cone Tracing",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "wlG3RW",
+      "name": "Volumetric 3D fluid",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "wlG3RW",
+      "name": "Volumetric 3D fluid",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "wlG3RW",
+      "name": "Volumetric 3D fluid",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "wlG3RW",
+      "name": "Volumetric 3D fluid",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "wlG3RW",
+      "name": "Volumetric 3D fluid",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "wlG3RW",
+      "name": "Volumetric 3D fluid",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "wlG3RW",
+      "name": "Volumetric 3D fluid",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "wlG3RW",
+      "name": "Volumetric 3D fluid",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "wlG3RW",
+      "name": "Volumetric 3D fluid",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "wlG3RW",
+      "name": "Volumetric 3D fluid",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
       "id": "WljSWz",
       "name": "Copper / Flesh",
       "type": "cubemap",
@@ -2578,6 +3795,86 @@
     {
       "id": "WljSWz",
       "name": "Copper / Flesh",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "Wt33zH",
+      "name": "Geometric Cellular Surfaces",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "Wt33zH",
+      "name": "Geometric Cellular Surfaces",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_1.png",
+      "file": "_media/media/previz/cubemap00_1.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "Wt33zH",
+      "name": "Geometric Cellular Surfaces",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "Wt33zH",
+      "name": "Geometric Cellular Surfaces",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_2.png",
+      "file": "_media/media/previz/cubemap00_2.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "Wt33zH",
+      "name": "Geometric Cellular Surfaces",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "Wt33zH",
+      "name": "Geometric Cellular Surfaces",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_3.png",
+      "file": "_media/media/previz/cubemap00_3.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "Wt33zH",
+      "name": "Geometric Cellular Surfaces",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "Wt33zH",
+      "name": "Geometric Cellular Surfaces",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_4.png",
+      "file": "_media/media/previz/cubemap00_4.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "Wt33zH",
+      "name": "Geometric Cellular Surfaces",
+      "type": "cubemap",
+      "source": "/media/previz/cubemap00_5.png",
+      "file": "_media/media/previz/cubemap00_5.png",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "Wt33zH",
+      "name": "Geometric Cellular Surfaces",
       "type": "cubemap",
       "source": "/media/previz/cubemap00_5.png",
       "file": "_media/media/previz/cubemap00_5.png",
@@ -2667,28 +3964,28 @@
   "backfill_queue": [
     {
       "key": "external-stream:musicstream:soundcloud.com",
-      "count": 60,
-      "shader_count": 57,
+      "count": 78,
+      "shader_count": 76,
       "action": "External musicstream: mirror only with a dedicated downloader or keep synthetic FFT fallback.",
       "sources": [
         "https://soundcloud.com/ahmed-gado-1/sad-piano-alone-in-the-dark",
+        "https://soundcloud.com/alex-jedi/space-effect-5",
         "https://soundcloud.com/algoritmos666/tron-legacy-soundtrack-ost-03",
+        "https://soundcloud.com/alvydasm/the-heart-of-reiki-1",
+        "https://soundcloud.com/analogsweden/the-escape-moment-lost?in=jack-pittorino/sets/blade-runner-1",
         "https://soundcloud.com/artbyform/dubstep-2-emotional-clap",
         "https://soundcloud.com/awintory/journey-i-was-born-for-this?in=awintory/sets/journey",
         "https://soundcloud.com/bitesizekid/minecraft-background-music",
+        "https://soundcloud.com/blazerjacket/blazerjacket-x-neogarde-freedom-or-death",
         "https://soundcloud.com/buku/front-to-back",
         "https://soundcloud.com/bumani/berlin-cocktail-bar-transit",
-        "https://soundcloud.com/chill/finding-hope-wonder-premiere",
-        "https://soundcloud.com/cubicolor/fictionalise-lindstrom-prins-thomas-remix",
-        "https://soundcloud.com/daawatcha-1/blood-dragon-theme",
-        "https://soundcloud.com/daklakwarriors/sleeping-sound-rain-and-thunder-1-hours",
-        "https://soundcloud.com/deejay-arvy/mist-4k-intro-by-ohno"
+        "https://soundcloud.com/chill/finding-hope-wonder-premiere"
       ]
     },
     {
       "key": "failed-asset:cubemap",
       "count": 5,
-      "shader_count": 8,
+      "shader_count": 16,
       "action": "Failed asset entry: retry asset backfill after Shadertoy session is available, then rebuild knowledge index.",
       "sources": [
         "/media/previz/cubemap00_1.png",

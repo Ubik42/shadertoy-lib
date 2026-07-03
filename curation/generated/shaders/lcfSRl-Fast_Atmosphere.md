@@ -1,0 +1,119 @@
+# Fast Atmosphere
+
+```yaml
+id: lcfSRl
+name: "Fast Atmosphere"
+author: "Fewes"
+source_url: https://www.shadertoy.com/view/lcfSRl
+local_folder: assets/love-top-1000/000137-lcfSRl-Fast_Atmosphere
+thumbnail: assets/love-top-1000/000137-lcfSRl-Fast_Atmosphere/thumbnail.jpg
+likes: 137
+views: 5091
+pass_pattern: "multi-buffer feedback renderer"
+complexity: high
+cluster_key: "cloud-sky-atmosphere / raymarching / buffered"
+code_hash: 8ecee3b0eecb4e76
+needs_deep_dive: true
+```
+
+## 重写简介
+
+Fast Atmosphere 是一个自然景观场景，包含地形、天空或云层。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、volumetric rendering、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+
+## 视觉分类
+
+- cloud-sky-atmosphere: 云 / 天空 / 大气
+- terrain-nature: 地形 / 自然景观
+- space-astronomy: 太空 / 星云 / 行星
+- abstract-pattern: 抽象图案 / 程序纹理
+
+## 技术分类
+
+- raymarching: raymarching / sphere tracing
+- procedural-noise-fbm: procedural noise / fbm
+- volumetric-rendering: volumetric rendering
+- lighting-materials: lighting / material shading
+- path-ray-tracing: path tracing / ray tracing
+- temporal-feedback: temporal feedback / accumulation
+- postprocess: postprocess / screen filter
+- texture-sampling: texture / media sampling
+
+## Pass 与资源
+
+| Pass | Type | File | Inputs | Outputs |
+|---|---|---|---|---|
+| Image | image | `image.glsl` | 0:buffer /media/previz/buffer03.png<br>1:texture /media/a/cb49c003b454385aa9975733aff4571c62182ccdda480aaba9a8d250014f00ec.png | 0:4dfGRr |
+| Common | common | `common.glsl` | - | - |
+| Buffer A | buffer | `buffer_a.glsl` | 0:texture /media/a/0c7bf5fe9462d5bffbd11126e82908e39be3ce56220d900f633d58fb432e56f5.png<br>2:buffer /media/previz/buffer00.png<br>1:texture /media/a/cb49c003b454385aa9975733aff4571c62182ccdda480aaba9a8d250014f00ec.png | 0:4dXGR8 |
+| Buffer B | buffer | `buffer_b.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>3:buffer /media/previz/buffer02.png<br>2:texture /media/a/cb49c003b454385aa9975733aff4571c62182ccdda480aaba9a8d250014f00ec.png | 0:XsXGR8 |
+| Buffer C | buffer | `buffer_c.glsl` | 0:texture /media/a/0a40562379b63dfb89227e6d172f39fdce9022cba76623f1054a2c83d6c0ba5d.png<br>3:buffer /media/previz/buffer00.png<br>2:buffer /media/previz/buffer02.png<br>1:texture /media/a/cb49c003b454385aa9975733aff4571c62182ccdda480aaba9a8d250014f00ec.png | 0:4sXGR8 |
+| Buffer D | buffer | `buffer_d.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>2:buffer /media/previz/buffer02.png<br>3:buffer /media/previz/buffer03.png | 0:XdfGR8 |
+
+- Pass 数：6
+- Pass 类型：buffer x4, common x1, image x1
+- 输入类型：buffer x11, texture x6
+
+## 代码阅读摘要
+
+- GLSL 行数：1487
+- GLSL 字节数：46691
+- 主要函数名：`Cloud`, `CloudShape`, `ExpandPackedNormal`, `GetCamera`, `GetCloudShadow`, `GetFogWeight`, `GetRayleighMie`, `GetTemporalStability`, `GetTerrain`, `GetUV`, `Height`, `Lum`, `MarchTerrain`, `Noise`, `Noised`, `PhaseM`, `PhaseR`, `Random`, `Render`, `ResolveClouds`, `Terrain`, `TerrainNormal`, `TonemapACES`, `fxaa`, `hash11`, `hash12`, `hash14`, `hash21`, `hash32`, `mainImage`, `pow4`, `pow8`, `remap01`, `saturate`, `sq`, `tex`
+
+- bufferReads: 0
+- textureSamples: 33
+- loops: 12
+- noiseMentions: 8
+- raymarchMentions: 0
+- sdfMentions: 0
+- lightingMentions: 30
+- derivativeMentions: 3
+
+## 可复用模式
+
+- 用距离场或 raymarching 把几何体直接写在片元着色器里。
+- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 用密度场积分塑造云、雾、烟或体积光。
+- 用上一帧 buffer 做时间积累、反馈或稳定采样。
+- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 把外部纹理/音频/视频等输入当作可替换资源层。
+
+## 渲染与复查备注
+
+- thumbnail: assets/love-top-1000/000137-lcfSRl-Fast_Atmosphere/thumbnail.jpg
+- large shader; manual follow-up recommended
+
+## 权利与用途标记
+
+- copyright-noted
+- mit-like
+
+这些标记只用于后续训练、公开数据集、再分发或商业派生流程过滤；本项目当前阶段仍可做本地 AI 辅助阅读、归纳和个人理解笔记。
+
+## 原始描述
+
+Fast (analytic), semi-physical atmospheric scattering with planet view and aerial perspective + space view. The shader is significantly faster if extra features are disabled (clouds, terrain, etc), but should run well regardless.
+
+## 原始标签
+
+- clouds
+- sky
+- approximation
+- scattering
+- atmosphericscattering
+- atmosphere
+- mit
+- approximate
+- atmospheric
+
+## 代码文件
+
+| Pass | Type | File | Lines | Bytes | Read status |
+|---|---|---|---:|---:|---|
+| Image | image | `assets/love-top-1000/000137-lcfSRl-Fast_Atmosphere/image.glsl` | 74 | 2224 | ok |
+| Common | common | `assets/love-top-1000/000137-lcfSRl-Fast_Atmosphere/common.glsl` | 429 | 14807 | ok |
+| Buffer A | buffer | `assets/love-top-1000/000137-lcfSRl-Fast_Atmosphere/buffer_a.glsl` | 126 | 2855 | ok |
+| Buffer B | buffer | `assets/love-top-1000/000137-lcfSRl-Fast_Atmosphere/buffer_b.glsl` | 214 | 7396 | ok |
+| Buffer C | buffer | `assets/love-top-1000/000137-lcfSRl-Fast_Atmosphere/buffer_c.glsl` | 214 | 5686 | ok |
+| Buffer D | buffer | `assets/love-top-1000/000137-lcfSRl-Fast_Atmosphere/buffer_d.glsl` | 430 | 13723 | ok |
+
+<!-- generated by scripts/curate-shader-corpus.ts -->

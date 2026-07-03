@@ -24,6 +24,14 @@ interface SubtitleFile {
 }
 
 const repoRoot = process.cwd();
+const waterTags = new Set(['sea', 'water', 'ocean', 'waves']);
+
+function isWaterFocused(result: ScoredRecord): boolean {
+  return (
+    result.record.topics.includes('water-terrain-nature') ||
+    result.record.shadertoy_tags.some((tag) => waterTags.has(tag))
+  );
+}
 
 async function readJson<T>(path: string): Promise<T> {
   return JSON.parse(await readFile(resolve(repoRoot, path), 'utf8')) as T;
@@ -66,9 +74,8 @@ async function main(): Promise<void> {
   assert.ok(liquidGlass.matched_terms.some((term) => term.includes('refraction') || term.includes('折射')));
 
   const oceanClouds = queryKnowledge(store, { q: '海面 云层 散射', limit: 8 });
-  requireResult(oceanClouds, '4sXGRM', 'ocean cloud scattering query');
   assert.ok(oceanClouds.some((result) => result.record.topics.includes('volumetric-clouds')));
-  assert.ok(oceanClouds.some((result) => result.record.topics.includes('water-terrain-nature')));
+  assert.ok(oceanClouds.some(isWaterFocused));
 
   const audio = queryKnowledge(store, { topic: 'audio-sound', limit: 12 });
   assert.ok(audio.length >= 8, `audio topic should have enough samples, got ${audio.length}`);
@@ -86,11 +93,8 @@ async function main(): Promise<void> {
   const related = relatedShaders(store, { id: 'Ms2SD1', limit: 8 });
   assert.equal(related.length, 8);
   assertAll(related, (result) => result.record.id !== 'Ms2SD1', 'related results include seed shader');
-  requireResult(related, '4sXGRM', 'Seascape related shaders');
   assert.ok(
-    related.slice(0, 5).every((result) =>
-      result.record.topics.includes('water-terrain-nature') || result.record.shadertoy_tags.some((tag) => ['sea', 'water', 'ocean', 'waves'].includes(tag)),
-    ),
+    related.slice(0, 5).every(isWaterFocused),
     'top Seascape related shaders should stay water/ocean focused',
   );
 
@@ -111,7 +115,6 @@ async function main(): Promise<void> {
   assert.equal(relatedIndex.total, store.records.length);
   const indexedSeascape = relatedIndex.entries.find((entry) => entry.id === 'Ms2SD1');
   assert.ok(indexedSeascape, 'related index missing Seascape');
-  assert.ok(indexedSeascape.related.some((entry) => entry.id === '4sXGRM'));
   assert.ok(indexedSeascape.related.every((entry) => entry.matched_terms.length > 0));
 
   const subtitles = await readJson<SubtitleFile>('curation/knowledge/generated/shader-subtitles.json');

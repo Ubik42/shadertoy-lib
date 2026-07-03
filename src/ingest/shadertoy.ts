@@ -354,7 +354,10 @@ export async function fetchShader(
   return null;
 }
 
-const safe = (s: string) => s.replace(/[^A-Za-z0-9._-]+/g, '_').slice(0, 80);
+const safe = (s: string) => {
+  const cleaned = s.replace(/[^A-Za-z0-9._-]+/g, '_').replace(/[. ]+$/g, '').slice(0, 80);
+  return cleaned || 'shader';
+};
 
 /**
  * Map a render pass to its `.glsl` filename based on its role:

@@ -7,9 +7,7 @@
 ## 当前批次
 
 - 批次：top-liked representative batches 001-051 + structured draft backfill
-- 状态：663 / 663
-- 人工复核深读：663
-- 结构化草稿待复核：0
+- 状态：1000 / 1000
 - 截图目录：`artifacts/render-samples/`
 - 文档目录：`curation/deep-generated/shaders/`
 
@@ -680,3 +678,340 @@
 | International Shipping | `shaders/tlXyzr-International_Shipping.md` |
 | Production Sky Rendering | `shaders/slSXRW-Production_Sky_Rendering.md` |
 | Cloudy crystal | `shaders/fdlSDl-Cloudy_crystal.md` |
+| Hyperbolic Poincare Weave | `shaders/tljyRR-Hyperbolic_Poincare_Weave.md` |
+| On the salt lake | `shaders/fsXcR8-On_the_salt_lake.md` |
+| The Typist | `shaders/sd3czM-The_Typist.md` |
+| Waveform [315] | `shaders/Wcc3z2-Waveform_315_.md` |
+| Crystal Drops | `shaders/XlSBRW-Crystal_Drops.md` |
+| Menger Sponge Variation | `shaders/ldyGWm-Menger_Sponge_Variation.md` |
+| Bloody | `shaders/4sKGWw-Bloody.md` |
+| 3D Cellular Tiling | `shaders/ld3Szs-3D_Cellular_Tiling.md` |
+| Ray Marching: Part 2 | `shaders/lt33z7-Ray_Marching_Part_2.md` |
+| Matroshka! | `shaders/XlcSzM-Matroshka_.md` |
+| Root Sanctum | `shaders/3c2fz1-Root_Sanctum.md` |
+| FFT Fluid | `shaders/wdBGWG-FFT_Fluid.md` |
+| Cosmic Marble | `shaders/llSSWW-Cosmic_Marble.md` |
+| tripney spears | `shaders/4ssBWS-tripney_spears.md` |
+| Piano | `shaders/ldl3zN-Piano.md` |
+| Analytical Motionblur 3D | `shaders/MdB3Dw-Analytical_Motionblur_3D.md` |
+| Radial Blur | `shaders/4sfGRn-Radial_Blur.md` |
+| Blocks | `shaders/lsSGRc-Blocks.md` |
+| Interactive Fluid Simulation | `shaders/XtGcDK-Interactive_Fluid_Simulation.md` |
+| Jump Flooding | `shaders/4syGWK-Jump_Flooding.md` |
+| Raymarched reaction-diffusion | `shaders/MstXWS-Raymarched_reaction-diffusion.md` |
+| No Man's Starfield | `shaders/MtcGDf-No_Man_s_Starfield.md` |
+| Rain Screen | `shaders/4ljXDy-Rain_Screen.md` |
+| Advanced Terrain Erosion Filter | `shaders/wXcfWn-Advanced_Terrain_Erosion_Filter.md` |
+| Sphere FBM Terrain | `shaders/3dGSWR-Sphere_FBM_Terrain.md` |
+| Overcast Cloud | `shaders/tl33Rn-Overcast_Cloud.md` |
+| Phyllotaxes | `shaders/wllczX-Phyllotaxes.md` |
+| Impossible Ring | `shaders/WslyzX-Impossible_Ring.md` |
+| Desert Passage II | `shaders/WdGcDt-Desert_Passage_II.md` |
+| SDF Tutorial 1 : box & balloon | `shaders/Xl2XWt-SDF_Tutorial_1_box_balloon.md` |
+| Favela | `shaders/ldGcDh-Favela.md` |
+| Rhodium Fractalscape | `shaders/ltKGzc-Rhodium_Fractalscape.md` |
+| Moebius Ants | `shaders/XssczX-Moebius_Ants.md` |
+| Type 2 Supernova | `shaders/lsyXDK-Type_2_Supernova.md` |
+| Polyhedral Gears | `shaders/lt3cz7-Polyhedral_Gears.md` |
+| 20240331_Brainfiller | `shaders/lctGRB-20240331_Brainfiller.md` |
+| Pseudo Realtime Path Tracing | `shaders/ssycDR-Pseudo_Realtime_Path_Tracing.md` |
+| Sea the Night | `shaders/ssG3Wt-Sea_the_Night.md` |
+| ᴇ  s  ᴄ  ʜ  ᴇ  ʀ  ᴡ  ᴀ  ᴠ  ᴇ | `shaders/wtf3RM-_s_.md` |
+| Synth waves | `shaders/Wts3DB-Synth_waves.md` |
+| Refractive Index | `shaders/fljGWV-Refractive_Index.md` |
+| GRIS Pause Menu | `shaders/3dl3RH-GRIS_Pause_Menu.md` |
+| wave greek frieze 5 (animated) | `shaders/XtSBDK-wave_greek_frieze_5_animated_.md` |
+| Real time PBR Volumetric Clouds | `shaders/MstBWs-Real_time_PBR_Volumetric_Clouds.md` |
+| Mike | `shaders/MsXGWr-Mike.md` |
+| Mandelbrot - smooth | `shaders/4df3Rn-Mandelbrot_-_smooth.md` |
+| Gaussian Blur | `shaders/XdfGDH-Gaussian_Blur.md` |
+| 2D Vector Field Flow | `shaders/4s23DG-2D_Vector_Field_Flow.md` |
+| Repelling | `shaders/XdjXWK-Repelling.md` |
+| Fractal Explorer | `shaders/4s3GW2-Fractal_Explorer.md` |
+| Veach 1997 Fig 9.4 | `shaders/lsV3zV-Veach_1997_Fig_9.4.md` |
+| Foamy water | `shaders/llcXW7-Foamy_water.md` |
+| Paper scroll | `shaders/WtjGRc-Paper_scroll.md` |
+| Volumetric 3D fluid | `shaders/wlG3RW-Volumetric_3D_fluid.md` |
+| HexaGold 2 | `shaders/sltSR2-HexaGold_2.md` |
+| Electric Eel Universe | `shaders/cdV3DW-Electric_Eel_Universe.md` |
+| Voxel Terrain Minmax Traversal | `shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md` |
+| Primitive Portrait | `shaders/ts2cWm-Primitive_Portrait.md` |
+| Biological Particles | `shaders/3tBGzh-Biological_Particles.md` |
+| Procedural Swords | `shaders/slBXWc-Procedural_Swords.md` |
+| Unstable Universe | `shaders/wtlfz8-Unstable_Universe.md` |
+| kbmarcher genuary14 2024 | `shaders/lcfXD8-kbmarcher_genuary14_2024.md` |
+| ValleyRace | `shaders/MlKGWK-ValleyRace.md` |
+| The Cave | `shaders/MsX3RH-The_Cave.md` |
+| Quadtree Truchet | `shaders/4t3BW4-Quadtree_Truchet.md` |
+| Blurry Spheres | `shaders/4scBW8-Blurry_Spheres.md` |
+| Glorious Line Algorithm | `shaders/4tc3DX-Glorious_Line_Algorithm.md` |
+| Elevated coast | `shaders/4l23Rh-Elevated_coast.md` |
+| Traced Minkowski Tube | `shaders/4lSXzh-Traced_Minkowski_Tube.md` |
+| Warp Speed 2 | `shaders/4tjSDt-Warp_Speed_2.md` |
+| Soap bubbles 2D | `shaders/llsSDf-Soap_bubbles_2D.md` |
+| Another Cloudy Tunnel 2 | `shaders/XlSSzV-Another_Cloudy_Tunnel_2.md` |
+| Snow (as shown in sweden) | `shaders/Mdt3Df-Snow_as_shown_in_sweden_.md` |
+| Triangulated Heightfield Trick | `shaders/XlcBRX-Triangulated_Heightfield_Trick.md` |
+| Time Coordinates | `shaders/Xd2XWR-Time_Coordinates.md` |
+| Britney's Spaceship | `shaders/4tX3Rj-Britney_s_Spaceship.md` |
+| Squishy balls | `shaders/ltjBzK-Squishy_balls.md` |
+| Noise Flow Lines | `shaders/lsyfDV-Noise_Flow_Lines.md` |
+| Lava blaster | `shaders/WdtXzs-Lava_blaster.md` |
+| Triangulated Heightfield Trick 2 | `shaders/tlXSzB-Triangulated_Heightfield_Trick_2.md` |
+| Flying Centipede | `shaders/ttlGR4-Flying_Centipede.md` |
+| PBR + IBL | `shaders/3tlBW7-PBR_IBL.md` |
+| One Way Trip | `shaders/WlSSWV-One_Way_Trip.md` |
+| crumpledWave | `shaders/3ttSzr-crumpledWave.md` |
+| Outline #1: Voxel tunnel | `shaders/MscBRs-Outline_1_Voxel_tunnel.md` |
+| Protoplanet | `shaders/XsGBDt-Protoplanet.md` |
+| Menger Sponge | `shaders/4sX3Rn-Menger_Sponge.md` |
+| [SH16B] valley flight | `shaders/XldGR7-_SH16B_valley_flight.md` |
+| Transparent Lattice | `shaders/Xd3SDs-Transparent_Lattice.md` |
+| Everything's A Caustic | `shaders/WdBGDm-Everything_s_A_Caustic.md` |
+| Xor - Cool Lake | `shaders/MlXGWf-Xor_-_Cool_Lake.md` |
+| CoordSys - intersection | `shaders/lsfGDB-CoordSys_-_intersection.md` |
+| Quadratic Bezier - distance | `shaders/ldj3Wh-Quadratic_Bezier_-_distance.md` |
+| Alien Space Jockey | `shaders/mdB3Rh-Alien_Space_Jockey.md` |
+| [Inércia 2022] Energetic Flyby | `shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md` |
+| Fast Atmosphere | `shaders/lcfSRl-Fast_Atmosphere.md` |
+| Music - Always With Me | `shaders/t3cfWf-Music_-_Always_With_Me.md` |
+| Rubik's Ball | `shaders/tslfWs-Rubik_s_Ball.md` |
+| Industry II (sound) | `shaders/Xd2GW3-Industry_II_sound_.md` |
+| Creepy Mountains | `shaders/Xlf3Rj-Creepy_Mountains.md` |
+| Flower of life RGB | `shaders/4dGGzc-Flower_of_life_RGB.md` |
+| 96-bit 8x12 Font | `shaders/Mt2GWD-96-bit_8x12_Font.md` |
+| The Sanctuary | `shaders/4ddfWX-The_Sanctuary.md` |
+| Fluid solver | `shaders/XlsBDf-Fluid_solver.md` |
+| Flame in the wind | `shaders/4tXXRn-Flame_in_the_wind.md` |
+| Gravitational waves | `shaders/ldy3zK-Gravitational_waves.md` |
+| VOLUMETRIC CLOUD | `shaders/3sffzj-VOLUMETRIC_CLOUD.md` |
+| Mountains & Lakes | `shaders/7tSSDD-Mountains_Lakes.md` |
+| UI Test 4 | `shaders/7t3fzs-UI_Test_4.md` |
+| grass field with blades | `shaders/dd2cWh-grass_field_with_blades.md` |
+| Extruded Bauhaus Truchet Pattern | `shaders/dl2fzz-Extruded_Bauhaus_Truchet_Pattern.md` |
+| Underwater Sun Rays | `shaders/tdlXDM-Underwater_Sun_Rays.md` |
+| Commodore 64 | `shaders/Xs3XW4-Commodore_64.md` |
+| Vein Melter | `shaders/Mtc3Dj-Vein_Melter.md` |
+| The cubitree | `shaders/4dXSzn-The_cubitree.md` |
+| Dry Rocky Gorge | `shaders/lslfRN-Dry_Rocky_Gorge.md` |
+| deadly_halftones | `shaders/MddcRr-deadly_halftones.md` |
+| Fractal Cave | `shaders/Xtt3Wn-Fractal_Cave.md` |
+| Circle & Polygon Lens Flare | `shaders/Xlc3D2-Circle_Polygon_Lens_Flare_.md` |
+| GCLH [Commented] | `shaders/Mt33W2-GCLH_Commented_.md` |
+| Brush Experiment 2 | `shaders/lt23D3-Brush_Experiment_2.md` |
+| Industry | `shaders/Msf3D7-Industry.md` |
+| Everflow | `shaders/ttBcWm-Everflow.md` |
+| My virtual slime molds | `shaders/WtBcDG-My_virtual_slime_molds.md` |
+| Endless living creature | `shaders/tljXWy-Endless_living_creature.md` |
+| Math Zoo - Alien Orb | `shaders/tlcXWX-Math_Zoo_-_Alien_Orb.md` |
+| Smoothsteps | `shaders/st2BRd-Smoothsteps.md` |
+| Visualizing Curl Noise | `shaders/mlsSWH-Visualizing_Curl_Noise.md` |
+| Aurora [399 chars] | `shaders/M3dSzs-Aurora_399_chars_.md` |
+| Sphere of cubes | `shaders/7ds3zB-Sphere_of_cubes.md` |
+| Direct Light using MIS | `shaders/4sSXWt-Direct_Light_using_MIS.md` |
+| kali-traps d | `shaders/4lX3RB-kali-traps_d.md` |
+| hypertexture - trabeculum 2 | `shaders/MlB3Wt-hypertexture_-_trabeculum_2.md` |
+| Voxel Corridor | `shaders/MdVSDh-Voxel_Corridor.md` |
+| Disco Sun Vortex | `shaders/7cfGzn-Disco_Sun_Vortex.md` |
+| Analytic Direct Lighting | `shaders/dlcXR4-Analytic_Direct_Lighting.md` |
+| watercolor | `shaders/ltyGRV-watercolor.md` |
+| Light rays | `shaders/lljGDt-Light_rays.md` |
+| A faster triangle noise | `shaders/4t2SDh-A_faster_triangle_noise.md` |
+| The road to Hell | `shaders/Mds3Rn-The_road_to_Hell.md` |
+| RayMarching starting point | `shaders/WtGXDD-RayMarching_starting_point.md` |
+| Lattice Reaction | `shaders/tlX3zs-Lattice_Reaction.md` |
+| Ribbons | `shaders/lds3zr-Ribbons.md` |
+| Equi-Angular Sampling | `shaders/Xdf3zB-Equi-Angular_Sampling.md` |
+| Voronoi - metrics | `shaders/MdSGRc-Voronoi_-_metrics.md` |
+| runes | `shaders/MsXSRn-runes.md` |
+| Terrain Tubes | `shaders/4sjXzG-Terrain_Tubes.md` |
+| Space Glider 2020 VR | `shaders/MdGfDG-Space_Glider_2020_VR.md` |
+| Volumetric Overcast Clouds | `shaders/Xttcz2-Volumetric_Overcast_Clouds.md` |
+| [SIG15] sigmoids n sines | `shaders/ltfXzj-_SIG15_sigmoids_n_sines.md` |
+| Orbital Flights | `shaders/4lVGRy-Orbital_Flights.md` |
+| Stormy Torus [527] | `shaders/tcccRl-Stormy_Torus_527_.md` |
+| Asteroid Debris | `shaders/tsGXWm-Asteroid_Debris.md` |
+| Input - Time | `shaders/lsXGz8-Input_-_Time.md` |
+| Iterations - trigonometric | `shaders/Mdl3RH-Iterations_-_trigonometric.md` |
+| Input - Mouse | `shaders/Mss3zH-Input_-_Mouse.md` |
+| VCR distortion | `shaders/ldjGzV-VCR_distortion.md` |
+| Kepler 256o | `shaders/XsjGRd-Kepler_256o.md` |
+| SH - visualizer | `shaders/lsfXWH-SH_-_visualizer.md` |
+| Sphere - occlusion | `shaders/4djSDy-Sphere_-_occlusion.md` |
+| Stop Motion Fox | `shaders/3dXGWB-Stop_Motion_Fox.md` |
+| [SH18] Rabbit Character | `shaders/XlccWH-_SH18_Rabbit_Character.md` |
+| Noise 3D Fly Through | `shaders/4ddXW4-Noise_3D_Fly_Through.md` |
+| ♫ Neuron proximitors | `shaders/XlsBDj-_Neuron_proximitors_.md` |
+| String theory | `shaders/XdSSz1-String_theory.md` |
+| Simple path tracer | `shaders/4tl3z4-Simple_path_tracer.md` |
+| Wonderland | `shaders/W3fBR7-Wonderland.md` |
+| Space Orb | `shaders/4fsXDj-Space_Orb.md` |
+| GM Shaders: CRT | `shaders/DtscRf-GM_Shaders_CRT.md` |
+| CURIOUS CRYSTAL | `shaders/slccDX-CURIOUS_CRYSTAL.md` |
+| UV Mapping Truchet Tiles | `shaders/NddGzH-UV_Mapping_Truchet_Tiles.md` |
+| Robotic Arm Hunting Lights | `shaders/tlSSDV-Robotic_Arm_Hunting_Lights.md` |
+| You Are Here | `shaders/fdSGRy-You_Are_Here.md` |
+| Voxel Cone Tracing | `shaders/WdlyWs-Voxel_Cone_Tracing.md` |
+| Input - Keyboard | `shaders/lsXGzf-Input_-_Keyboard.md` |
+| Lanterns | `shaders/4sB3D1-Lanterns.md` |
+| Matrix Rain Shader | `shaders/lsXSDn-Matrix_Rain_Shader.md` |
+| Deform - square tunnel | `shaders/Ms2SWW-Deform_-_square_tunnel.md` |
+| The Eye | `shaders/Xd2XDm-The_Eye.md` |
+| Voxel Pac-Man | `shaders/MlfGR4-Voxel_Pac-Man.md` |
+| Fourier - interpolation | `shaders/4lGSDw-Fourier_-_interpolation.md` |
+| Rotating Structure | `shaders/XtSGDK-Rotating_Structure.md` |
+| Mandelbulb - derivative | `shaders/ltfSWn-Mandelbulb_-_derivative.md` |
+| Shadering Chameleon V2.0 | `shaders/Msc3z8-Shadering_Chameleon_V2.0.md` |
+| Arlo | `shaders/4dtGWM-Arlo.md` |
+| A river | `shaders/MsSGWK-A_river.md` |
+| Noise animation - Watery | `shaders/MssSRS-Noise_animation_-_Watery.md` |
+| Ohanami Stipple | `shaders/4tVcWR-Ohanami_Stipple.md` |
+| Glow City | `shaders/XlsyWB-Glow_City.md` |
+| Starship_reentry | `shaders/XX3fDH-Starship_reentry.md` |
+| Hexagon X5 | `shaders/4cVfWG-Hexagon_X5.md` |
+| The Chaos Factory | `shaders/XfdyRX-The_Chaos_Factory.md` |
+| Bubble Buckey Balls | `shaders/lslSRf-Bubble_Buckey_Balls.md` |
+| Server Room | `shaders/MdySzc-Server_Room.md` |
+| Beneath the Sea | `shaders/4ljXWh-Beneath_the_Sea.md` |
+| Eroded Terrain Noise | `shaders/MtGcWh-Eroded_Terrain_Noise.md` |
+| Video Glitch | `shaders/XtK3W3-Video_Glitch.md` |
+| Gradient Flow | `shaders/wdyczG-Gradient_Flow.md` |
+| liquid warp | `shaders/wtXXD2-liquid_warp.md` |
+| 3D Audio Visualizer | `shaders/dtl3Dr-3D_Audio_Visualizer.md` |
+| pyroclastic explosion | `shaders/XdfGz8-pyroclastic_explosion.md` |
+| Rainy London | `shaders/XdSGDc-Rainy_London.md` |
+| Abandoned Construction | `shaders/wdVGD3-Abandoned_Construction.md` |
+| Geometric Cellular Surfaces | `shaders/Wt33zH-Geometric_Cellular_Surfaces.md` |
+| Cube Circle Sketch | `shaders/3dtBWX-Cube_Circle_Sketch.md` |
+| [4k] The vanishing of Ashlar | `shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md` |
+| Crypt Roots | `shaders/wdXSWn-Crypt_Roots.md` |
+| Non-Euclidean world | `shaders/WsXcWn-Non-Euclidean_world.md` |
+| Seigaiha Mandala | `shaders/WdtGWf-Seigaiha_Mandala.md` |
+| Flying into digital tunnel | `shaders/wsGSRz-Flying_into_digital_tunnel.md` |
+| Curved Surface Reflection | `shaders/msjXDR-Curved_Surface_Reflection.md` |
+| Kleinian Seahorse | `shaders/Ns2fzy-Kleinian_Seahorse.md` |
+| Bim Boom Bam | `shaders/lcKGRc-Bim_Boom_Bam.md` |
+| Wax (fake subsurface) | `shaders/lslXRj-Wax_fake_subsurface_.md` |
+| Morning city | `shaders/XsBSRG-Morning_city.md` |
+| Space Race | `shaders/XtfGzj-Space_Race.md` |
+| fractal pulse | `shaders/MlsfR4-fractal_pulse.md` |
+| Stateless Fight | `shaders/tslGz7-Stateless_Fight.md` |
+| Promethean | `shaders/4tB3zV-Promethean.md` |
+| [SIG15] Eve Arrives | `shaders/llsXRX-_SIG15_Eve_Arrives.md` |
+| Gameboy | `shaders/XdlGzr-Gameboy_.md` |
+| Noise - simplex - 2D | `shaders/Msf3WH-Noise_-_simplex_-_2D.md` |
+| Pangram | `shaders/XdXGRB-Pangram.md` |
+| Fur Distance Field | `shaders/XsfSR8-Fur_Distance_Field.md` |
+| Cheap curvature | `shaders/Xts3WM-Cheap_curvature.md` |
+| Sky001 | `shaders/XsVGz3-Sky001_.md` |
+| Shadertext proportional spacing | `shaders/4s3XDn-Shadertext_proportional_spacing.md` |
+| [SH18]  Humanimation | `shaders/ltdcW7-_SH18_Humanimation_.md` |
+| Creation Stone | `shaders/XdcyDM-Creation_Stone.md` |
+| kaleidoscopic iterative function | `shaders/MdKyRw-kaleidoscopic_iterative_function.md` |
+| 2D SDF Quadtree Prisms | `shaders/mltyDX-2D_SDF_Quadtree_Prisms.md` |
+| Rough Seas Porthole | `shaders/DtBGWW-Rough_Seas_Porthole.md` |
+| Cube Castle | `shaders/DtBGzt-Cube_Castle.md` |
+| Neon Tunnel | `shaders/wl2SRK-Neon_Tunnel.md` |
+| Even faster procedural ocean | `shaders/3scfD7-Even_faster_procedural_ocean.md` |
+| Pixel Art Aesthetics | `shaders/tt3yR2-Pixel_Art_Aesthetics.md` |
+| subsurface lighting model | `shaders/dltGWl-subsurface_lighting_model.md` |
+| The Exorcist | `shaders/ftGSDV-The_Exorcist.md` |
+| Microraymarcher (156 chars) | `shaders/DlBcz1-Microraymarcher_156_chars_.md` |
+| Digital Rain | `shaders/ldccW4-Digital_Rain.md` |
+| Re-entry | `shaders/4dGyRh-Re-entry.md` |
+| Water | `shaders/4slGRM-Water.md` |
+| Voronoi - smooth | `shaders/ldB3zc-Voronoi_-_smooth.md` |
+| Wind Waker Ocean | `shaders/ltfGD7-Wind_Waker_Ocean.md` |
+| Ancient Temple | `shaders/4lX3Rj-Ancient_Temple.md` |
+| Page Curl Effect on Ball | `shaders/XtX3R2-Page_Curl_Effect_on_Ball.md` |
+| Iterations - inversion 2 | `shaders/4t3SzN-Iterations_-_inversion_2.md` |
+| Where the River Goes (+ PostFX) | `shaders/XdG3zd-Where_the_River_Goes_PostFX_.md` |
+| Volumetric cloud | `shaders/4ldGRf-Volumetric_cloud.md` |
+| desert | `shaders/ltcGDl-desert.md` |
+| yoke 枷锁 - mouse | `shaders/X3GGW3-yoke_-_mouse.md` |
+| HardSurface Sphere [2] | `shaders/fdGfW1-HardSurface_Sphere_2_.md` |
+| Night's Backbone | `shaders/fdyfDm-Night_s_Backbone.md` |
+| 3D Water Box | `shaders/dscfRf-3D_Water_Box.md` |
+| Raytraced Swept BSpline Surfaces | `shaders/wlBcWc-Raytraced_Swept_BSpline_Surfaces.md` |
+| Ray Marching Experiment 43 | `shaders/lstXRl-Ray_Marching_Experiment_43.md` |
+| Foggy Mountains 2 | `shaders/Msf3zX-Foggy_Mountains_2.md` |
+| Raytraced Quartic Surface | `shaders/XsGyDh-Raytraced_Quartic_Surface.md` |
+| Terrian | `shaders/Xd3fR7-Terrian.md` |
+| Towers of Life | `shaders/MsXfRH-Towers_of_Life.md` |
+| Simple Greeble - Split4 | `shaders/4tXcRl-Simple_Greeble_-_Split4.md` |
+| [SH18] Humanity | `shaders/XttcWn-_SH18_Humanity.md` |
+| [SH18] Ink Drawing | `shaders/MltcDB-_SH18_Ink_Drawing.md` |
+| Beautypi | `shaders/lsfGRr-Beautypi.md` |
+| Cell | `shaders/Xdl3R4-Cell.md` |
+| BlackHole | `shaders/XdjXDy-BlackHole.md` |
+| 2D SDF Toy | `shaders/XsyGRW-2D_SDF_Toy.md` |
+| Aurora Explorer [re] | `shaders/4dtSzX-Aurora_Explorer_re_.md` |
+| A lonely diamond... | `shaders/ltfXDM-A_lonely_diamond.md` |
+| post: bokeh blur, octagon 4pass | `shaders/lst3Df-post_bokeh_blur_octagon_4pass.md` |
+| filtered checker (box, 2D) | `shaders/XlcSz2-filtered_checker_box_2D_.md` |
+| in space | `shaders/sldGDf-in_space.md` |
+| simple refraction test | `shaders/flcSW2-simple_refraction_test.md` |
+| RiverScape | `shaders/dlSGWD-RiverScape.md` |
+| Glossy Gradients | `shaders/lX2GDR-Glossy_Gradients.md` |
+| Mycorrhizae [294] | `shaders/33VGzW-Mycorrhizae_294_.md` |
+| Isosurface with SSS | `shaders/WdjfDG-Isosurface_with_SSS.md` |
+| oklab - optimized color mix | `shaders/ttcyRS-oklab_-_optimized_color_mix.md` |
+| Reservoir sampling | `shaders/stVfWc-Reservoir_sampling.md` |
+| smoke rings | `shaders/4dVXDt-smoke_rings.md` |
+| Snowy | `shaders/4dl3R4-Snowy.md` |
+| Drippy Room | `shaders/MstGWX-Drippy_Room.md` |
+| Sparse grid marching | `shaders/XlfGDs-Sparse_grid_marching.md` |
+| Windows 95 | `shaders/XstXR2-Windows_95.md` |
+| font morph | `shaders/ltcXzs-font_morph.md` |
+| My First Shader Sound | `shaders/MtGSWc-My_First_Shader_Sound.md` |
+| Möbius balls | `shaders/ldl3zr-M_bius_balls.md` |
+| Sphere mappings | `shaders/4sjXW1-Sphere_mappings.md` |
+| Hangman+Alphabet Recognizer CNN | `shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md` |
+| More Fractal Ropes | `shaders/7sscW4-More_Fractal_Ropes.md` |
+| BattleShips | `shaders/7dscD2-BattleShips.md` |
+| Decodering | `shaders/cdKBWG-Decodering.md` |
+| Haunted Forest | `shaders/4dl3z7-Haunted_Forest.md` |
+| 80's raymarching | `shaders/lsVSRt-80_s_raymarching.md` |
+| Dynamical Flame | `shaders/lld3z8-Dynamical_Flame.md` |
+| Light Circles | `shaders/MlyGzW-Light_Circles.md` |
+| I've seen... | `shaders/ll3fz4-I_ve_seen.md` |
+| Paper-cut Light Box | `shaders/tsfGW4-Paper-cut_Light_Box.md` |
+| Are Gee Be | `shaders/MlSXzG-Are_Gee_Be.md` |
+| Reflect Refract TIR Fresnel RayT | `shaders/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md` |
+| Viscous Fingering vs Dual Vortex | `shaders/MsscD4-Viscous_Fingering_vs_Dual_Vortex.md` |
+| galaxy spirals: ellipmod +Perlin | `shaders/Ms3czX-galaxy_spirals_ellipmod_Perlin.md` |
+| Paroi Jaune | `shaders/XdycWG-Paroi_Jaune.md` |
+| Smoothstep Integral | `shaders/sdBSWc-Smoothstep_Integral.md` |
+| Basic Color Picker | `shaders/4cjBDc-Basic_Color_Picker.md` |
+| Polar Grid Raymarch Traversal | `shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md` |
+| Phosphor 2 [318] | `shaders/WXKGRd-Phosphor_2_318_.md` |
+| Anatomy of an explosion | `shaders/Xss3DS-Anatomy_of_an_explosion.md` |
+| Area lights | `shaders/ldfGWs-Area_lights.md` |
+| Audio Eclipse | `shaders/MdsXWM-Audio_Eclipse.md` |
+| Noise Holes | `shaders/XdyXz3-Noise_Holes.md` |
+| DragonBall | `shaders/Mtd3DB-DragonBall_.md` |
+| Oldschool Tube | `shaders/Mly3WV-Oldschool_Tube.md` |
+| Submerge | `shaders/NdBBzm-Submerge.md` |
+| Torus Hive | `shaders/NsdXzf-Torus_Hive.md` |
+| Glowing Offset Triangles | `shaders/flt3zl-Glowing_Offset_Triangles.md` |
+| Pistons with Motion Blur | `shaders/7lsGRf-Pistons_with_Motion_Blur.md` |
+| Storm in a teacup | `shaders/tsVcWt-Storm_in_a_teacup.md` |
+| Decorated Christmas Spiral | `shaders/3dVfDc-Decorated_Christmas_Spiral.md` |
+| anime water splash FX | `shaders/wldcW2-anime_water_splash_FX.md` |
+| cables2 | `shaders/wlKXWc-cables2.md` |
+| SDF Texture Font | `shaders/llcXRl-SDF_Texture_Font.md` |
+| Numbers | `shaders/4sf3RN-Numbers.md` |
+| Just snow | `shaders/ldsGDn-Just_snow.md` |
+| Raymarched Surface Displacement | `shaders/4dj3Dw-Raymarched_Surface_Displacement.md` |
+| Texture Repetition I | `shaders/4tsGzf-Texture_Repetition_I.md` |
+| [twitch] Ink & Silver | `shaders/wsB3Rz-_twitch_Ink_Silver.md` |
+| Fur Space 3 | `shaders/4ddSDS-Fur_Space_3.md` |
+| [SH16B] Mach 1 | `shaders/MttGz4-_SH16B_Mach_1.md` |
+| Fractal Audio 01 | `shaders/llB3W1-Fractal_Audio_01.md` |
+| "Sprite Sheet" Text Rendering | `shaders/XtfyRS-_Sprite_Sheet_Text_Rendering.md` |
+| Simpler dither godrays | `shaders/ltsyWl-Simpler_dither_godrays.md` |
+| Inercia Royaliptic | `shaders/md2GDD-Inercia_Royaliptic.md` |
+| Path Tracing (Disney BRDF) | `shaders/cll3R4-Path_Tracing_Disney_BRDF_.md` |
+| Easy Text in Shaders | `shaders/dsGXDt-Easy_Text_in_Shaders.md` |
+| Snub Polygon Raymarch Traversal | `shaders/W3V3zR-Snub_Polygon_Raymarch_Traversal.md` |
+| Nox | `shaders/WfKGRD-Nox.md` |

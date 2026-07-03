@@ -1,287 +1,295 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-07-02T12:15:45.462Z",
+  "generatedAt": "2026-07-03T03:05:31.829Z",
   "dataDir": "D:\\cs\\ubik_playground\\shadertoy-lib\\assets\\love-top-1000",
-  "total": 663,
+  "total": 1000,
   "descriptionCoverage": {
-    "withDescription": 663,
+    "withDescription": 1000,
     "withoutDescription": 0,
     "percent": 100
   },
   "topTags": [
     {
-      "key": "raymarching",
-      "count": 136
+      "key": "3d",
+      "count": 188
     },
     {
-      "key": "3d",
-      "count": 128
+      "key": "raymarching",
+      "count": 186
     },
     {
       "key": "2d",
-      "count": 102
+      "count": 147
     },
     {
       "key": "procedural",
-      "count": 82
+      "count": 114
     },
     {
       "key": "noise",
-      "count": 56
-    },
-    {
-      "key": "fractal",
-      "count": 36
+      "count": 79
     },
     {
       "key": "volumetric",
-      "count": 35
+      "count": 52
     },
     {
       "key": "raymarch",
-      "count": 34
+      "count": 51
+    },
+    {
+      "key": "fractal",
+      "count": 50
     },
     {
       "key": "distancefield",
-      "count": 33
+      "count": 46
     },
     {
       "key": "sdf",
-      "count": 33
+      "count": 45
     },
     {
       "key": "clouds",
-      "count": 27
+      "count": 39
     },
     {
       "key": "water",
-      "count": 25
-    },
-    {
-      "key": "cineshader",
-      "count": 23
-    },
-    {
-      "key": "glow",
-      "count": 20
+      "count": 39
     },
     {
       "key": "voronoi",
-      "count": 20
+      "count": 32
     },
     {
-      "key": "space",
-      "count": 19
+      "key": "cineshader",
+      "count": 31
     },
     {
       "key": "terrain",
-      "count": 19
+      "count": 31
     },
     {
-      "key": "cloud",
-      "count": 18
+      "key": "space",
+      "count": 30
     },
     {
       "key": "tunnel",
-      "count": 16
+      "count": 28
     },
     {
-      "key": "particles",
-      "count": 15
-    },
-    {
-      "key": "perlin",
-      "count": 15
-    },
-    {
-      "key": "refraction",
-      "count": 15
+      "key": "glow",
+      "count": 27
     },
     {
       "key": "sound",
-      "count": 15
+      "count": 26
     },
     {
-      "key": "golf",
-      "count": 14
+      "key": "cloud",
+      "count": 23
     },
     {
       "key": "raytracing",
-      "count": 14
-    },
-    {
-      "key": "scattering",
-      "count": 14
-    },
-    {
-      "key": "sky",
-      "count": 14
-    },
-    {
-      "key": "fbm",
-      "count": 13
+      "count": 23
     },
     {
       "key": "fluid",
-      "count": 13
+      "count": 22
     },
     {
-      "key": "game",
-      "count": 13
+      "key": "particles",
+      "count": 21
+    },
+    {
+      "key": "perlin",
+      "count": 20
+    },
+    {
+      "key": "scattering",
+      "count": 20
+    },
+    {
+      "key": "sky",
+      "count": 20
+    },
+    {
+      "key": "golf",
+      "count": 19
+    },
+    {
+      "key": "grid",
+      "count": 19
+    },
+    {
+      "key": "refraction",
+      "count": 18
+    },
+    {
+      "key": "voxel",
+      "count": 18
     }
   ],
   "topCategories": [
     {
       "key": "media-texture",
-      "count": 286
+      "count": 427
     },
     {
       "key": "raymarching-sdf",
-      "count": 211
+      "count": 306
     },
     {
       "key": "multi-pass-buffer",
-      "count": 185
+      "count": 284
     },
     {
       "key": "procedural-noise",
-      "count": 177
+      "count": 258
     },
     {
       "key": "game-interactive",
-      "count": 164
-    },
-    {
-      "key": "cloud-atmosphere",
-      "count": 129
+      "count": 249
     },
     {
       "key": "water-fluid",
-      "count": 121
+      "count": 197
+    },
+    {
+      "key": "cloud-atmosphere",
+      "count": 177
     },
     {
       "key": "audio-sound",
-      "count": 103
+      "count": 146
     },
     {
       "key": "space-astronomy",
-      "count": 96
-    },
-    {
-      "key": "postprocess-filter",
-      "count": 91
+      "count": 141
     },
     {
       "key": "geometry-pattern",
-      "count": 90
+      "count": 131
+    },
+    {
+      "key": "postprocess-filter",
+      "count": 126
     },
     {
       "key": "lighting-pbr-pathtracing",
-      "count": 77
+      "count": 114
     },
     {
       "key": "tutorial-educational",
-      "count": 68
-    },
-    {
-      "key": "fire-energy",
-      "count": 58
+      "count": 94
     },
     {
       "key": "fractal",
-      "count": 57
+      "count": 79
     },
     {
       "key": "terrain-nature",
-      "count": 48
+      "count": 79
+    },
+    {
+      "key": "fire-energy",
+      "count": 77
     },
     {
       "key": "uncategorized",
-      "count": 21
+      "count": 35
     },
     {
       "key": "text-ui",
-      "count": 18
+      "count": 29
     }
   ],
   "passTypes": [
     {
       "key": "image",
-      "count": 663
+      "count": 1000
     },
     {
       "key": "buffer",
-      "count": 390
+      "count": 579
     },
     {
       "key": "common",
-      "count": 109
+      "count": 173
     },
     {
       "key": "sound",
-      "count": 30
+      "count": 43
     },
     {
       "key": "cubemap",
-      "count": 9
+      "count": 17
     }
   ],
   "inputTypes": [
     {
       "key": "buffer",
-      "count": 789
+      "count": 1173
     },
     {
       "key": "texture",
-      "count": 439
-    },
-    {
-      "key": "keyboard",
-      "count": 72
+      "count": 644
     },
     {
       "key": "cubemap",
-      "count": 65
+      "count": 113
+    },
+    {
+      "key": "keyboard",
+      "count": 104
     },
     {
       "key": "musicstream",
-      "count": 60
-    },
-    {
-      "key": "volume",
-      "count": 17
+      "count": 79
     },
     {
       "key": "music",
-      "count": 14
+      "count": 20
+    },
+    {
+      "key": "volume",
+      "count": 19
     },
     {
       "key": "video",
-      "count": 8
+      "count": 16
+    },
+    {
+      "key": "mic",
+      "count": 1
     }
   ],
   "renderability": [
     {
       "key": "medium",
-      "count": 411
+      "count": 624
     },
     {
       "key": "easy",
-      "count": 252
+      "count": 375
+    },
+    {
+      "key": "limited",
+      "count": 1
     }
   ],
   "previewCapabilities": [
     {
       "key": "complete",
-      "count": 555
+      "count": 849
     },
     {
       "key": "missing-media",
-      "count": 57
+      "count": 76
     },
     {
       "key": "visual-only",
-      "count": 51
+      "count": 75
     },
     {
       "key": "unsupported-audio",
@@ -297,14 +305,14 @@
     }
   ],
   "knowledgeCoverage": {
-    "indexed": 663,
+    "indexed": 1000,
     "renderAvailable": 663,
-    "sourceAvailable": 663,
-    "structuredDrafts": 0,
+    "sourceAvailable": 1000,
+    "structuredDrafts": 337,
     "previewCapabilityCounts": {
-      "complete": 555,
-      "visual-only": 51,
-      "missing-media": 57,
+      "complete": 849,
+      "visual-only": 75,
+      "missing-media": 76,
       "unsupported-audio": 0,
       "unsupported-video": 0,
       "unsupported-volume": 0
@@ -313,83 +321,83 @@
   "topAuthors": [
     {
       "key": "iq",
-      "count": 84
+      "count": 128
     },
     {
       "key": "Shane",
-      "count": 47
+      "count": 71
     },
     {
       "key": "nimitz",
-      "count": 24
-    },
-    {
-      "key": "mrange",
-      "count": 19
+      "count": 32
     },
     {
       "key": "Dave_Hoskins",
-      "count": 18
-    },
-    {
-      "key": "reinder",
-      "count": 17
-    },
-    {
-      "key": "FabriceNeyret2",
-      "count": 15
+      "count": 23
     },
     {
       "key": "tdhooper",
-      "count": 15
+      "count": 21
     },
     {
-      "key": "BigWIngs",
-      "count": 13
+      "key": "mrange",
+      "count": 20
     },
     {
-      "key": "P_Malin",
-      "count": 13
+      "key": "FabriceNeyret2",
+      "count": 19
+    },
+    {
+      "key": "reinder",
+      "count": 19
     },
     {
       "key": "Xor",
-      "count": 13
+      "count": 19
     },
     {
       "key": "Kali",
+      "count": 18
+    },
+    {
+      "key": "BigWIngs",
+      "count": 16
+    },
+    {
+      "key": "P_Malin",
+      "count": 16
+    },
+    {
+      "key": "XT95",
       "count": 12
     },
     {
       "key": "knarkowicz",
+      "count": 11
+    },
+    {
+      "key": "fizzer",
       "count": 10
     },
     {
-      "key": "cornusammonis",
-      "count": 7
-    },
-    {
-      "key": "Duke",
-      "count": 7
-    },
-    {
-      "key": "XT95",
-      "count": 7
-    },
-    {
-      "key": "alro",
-      "count": 6
-    },
-    {
-      "key": "flockaroo",
-      "count": 6
-    },
-    {
-      "key": "iapafoto",
-      "count": 6
+      "key": "leon",
+      "count": 10
     },
     {
       "key": "otaviogood",
-      "count": 6
+      "count": 10
+    },
+    {
+      "key": "alro",
+      "count": 9
+    },
+    {
+      "key": "cornusammonis",
+      "count": 9
+    },
+    {
+      "key": "Duke",
+      "count": 9
     }
   ],
   "representativeSamples": [
