@@ -42,3 +42,24 @@ Image pass 把 Buffer D 的 x 通道当高度场。它读取 3x3 邻域构造多
 
 - 多 buffer feedback 对 pass 顺序、mipmap 和 reset 通道依赖较强。
 - 物理上更接近数值纹理实验，不是布料力学模拟。
+
+## 二次复查记录
+
+复查日期：2026-07-03
+
+复查结论保持：这是曲率控制 advection 的多 buffer 数值纹理实验，最后用高度场 + GGX 高光伪装成红色缎面。它不是布料仿真，也不是普通流体烟雾。
+
+补充源码依据：
+
+- Common 提供 IQ simplex noise 和 GGX 高光函数。
+- Buffer B 保存位置/状态场，从 Buffer A 读取速度，做 3x3 gaussian blur 后用 `du = u_blur + TIMESTEP * v.xyz` 推进。
+- Buffer A 根据 12 个邻接方向的夹角亏损计算 `gcurve = TWO_PI - sum(angles)`，再把该曲率反馈到速度/导数场。
+- Buffer C 的 `laplacian()` 计算 x/y 差分组合，输出给 Poisson 求解。
+- Buffer D 用 11x11 自定义 Poisson solver kernel 卷积 Buffer C 与旧状态，生成更平滑的高度/密度场。
+- Image pass 把 Buffer D 的 x 通道当高度，3x3 读取构造抗锯齿 bump normal，并用 `ggx()` 产生缎面高光。
+
+学习价值：
+
+- 适合索引为 curvature-driven advection、Poisson smoothing、procedural satin material。
+- 这条说明“视觉材质”可以来自数值场，不一定来自真实物理模型。
+- 若后续做本地 renderer 回归，必须保证多 buffer 顺序和 mipmap 采样一致。

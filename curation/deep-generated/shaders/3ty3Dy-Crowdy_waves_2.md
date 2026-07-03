@@ -36,3 +36,24 @@ deep_status: reviewed_visual_and_code
 - 静态截图难以说明粒子运动方向，需要多帧观察。
 - buffer 状态和键盘模式强相关，复现时要记录初始帧和交互。
 - “waves” 容易被误解成水面，本质更接近粒子/人群流场。
+
+## 二次复查记录
+
+复查日期：2026-07-03
+
+源码复查确认：这是 Fabrice Neyret 注释/重构过的 Voronoi particle tracking 版本。画面像波纹，但技术本质是粒子数据库 + Voronoi 最近粒子追踪 + 轨迹淡出，并非水面高度场。
+
+补充源码依据：
+
+- Common 规定 Buffer A 存粒子 `xy: position, zw: velocity`，Buffer B 存每个像素最近的 4 个粒子 id。
+- Buffer A 在前三帧随机初始化粒子位置/速度，然后用 Buffer B 查询邻近粒子，加入排斥压力、平均速度粘性和随机力。
+- 鼠标按下时可对粒子 repulse；D/S/P 键切换 drain、swirl、push 等交互力。
+- Buffer B 的 `list_insert()` 维护最近 4 个粒子 id，并会随机重新插入可能丢失的粒子，修复 tracking 漏洞。
+- Buffer C 根据最近粒子位置画 Gaussian blobs，再和上一帧 `T2(I)` 以 0.9 混合，形成持续轨迹。
+- Image pass 用 Space 切换显示 Voronoi id/debug 或最终 trace。
+
+学习价值：
+
+- 这是“用 buffer 当粒子数据库”的好案例，特别适合补进数据布局索引。
+- 最近粒子 id 场相当于一种 GPU 侧加速结构，可用于 crowd、boids、粒子轨迹和局部交互。
+- 前端预览应提示 Space/C/D/S/P 等键盘模式，否则用户只看默认画面会漏掉调试视图。

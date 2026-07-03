@@ -38,3 +38,24 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa
 - 树和山都是平面剪影，没有真实透视或体积。
 - 音乐输入只作为作品附带素材，图像没有音频响应。
 - 源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，并引用外部音乐，复用需核对两类授权。
+
+## 二次复查记录
+
+复查日期：2026-07-03
+
+复查确认：这是纯 2D shape composition 月夜树林，不依赖音频。metadata 中的 SoundCloud `musicstream` 只是页面配乐；源码没有使用 `iChannel0`、FFT 或 `iChannelTime[0]` 控制画面。
+
+补充源码依据：
+
+- `skewbox()` 用 smoothstep 拼倾斜矩形，是松树构件的基础。
+- `pine()` 叠多段 skewbox 画树冠、树干和阴影。
+- `getheight()` 用多频正弦生成地形高度。
+- `landscape()` 按 x 分段 hash 出树的位置和高度，再把地形 silhouette 与松树 alpha 合成。
+- 主函数循环 10 层 landscape，逐层降低 `dist` 和 `height`，从远到近叠出森林纵深。
+- `moon()` 用两个圆 mask 相减做月亮缺口，`stars()` 用高次 hash 和 twinkle 生成稀疏星点。
+
+学习价值：
+
+- 这是 2D 场景构图的高性价比参考：剪影、分层、月光渐变和前景压暗都很清晰。
+- 可作为“无贴图森林/雪夜/月夜”生成的基础模板。
+- 复用时同样要保留 CC BY-NC-SA 3.0 授权注意。

@@ -34,3 +34,23 @@ Buffer B 计算动力：压力梯度来自邻近密度，速度场可算 div/cur
 
 - 参数很多，稳定性和视觉结果高度依赖分辨率、帧数和反馈初始化。
 - 未见明确授权条款，先作为个人理解和技术索引资料保留。
+
+## 二次复查记录
+
+复查日期：2026-07-03
+
+已按源码再次确认：这条是粒子搬运、SPH-like 压力项、slime mold sensor 和颜色 advection 混合的多 buffer 生命涌现模拟。它不是单纯 reaction diffusion，也不是纯 CA；知识库里应归到“流体/黏菌/粒子状态打包”的交叉案例。
+
+补充源码依据：
+
+- Common 的 `PACK/UNPACK`、`ENCODE/DECODE` 把二维 offset/velocity 打进 float，说明它在普通 RGBA buffer 里模拟结构化状态。
+- Buffer A 反向收集邻域分布落入当前像素的质量，做保守搬运和 `density_target` 归一化。
+- Buffer B 读取四邻域压力梯度、div/curl，并按 `sense_num=12` 的扇形 sensor 从 Buffer C 采样，加入 slime-mold 转向力。
+- Buffer C 平滑密度和速度；Buffer D 根据速度回溯采样颜色场，Space 会重置。
+- Image 默认用密度 `r` 的三次方进入正弦调色；源码里也保留了 heightmap/3D 展示分支。
+
+学习价值：
+
+- 很适合讲解“fragment shader 如何实现保守搬运”。
+- `PACK/UNPACK` 是本库后续做 shader 状态数据库时值得重点索引的技巧。
+- 这条的视觉结果强依赖时间演化，单帧截图只能当作状态样本。

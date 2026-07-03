@@ -69,6 +69,27 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+复查日期：2026-07-03
+
+这是一个 self-feedback dendritic / vein dynamical system。机器初稿里的 lighting、audio-reactive 判断不准确；源码没有音频输入，主要价值是 advection、curl/divergence、laplacian 和 gaussian blur 组合出的脉络状反应扩散纹理。
+
+源码关键路径：
+
+- Buf A 维护三通道状态：`xy` 是主要方向/流场，`z` 是 divergence-like 标量。
+- `advect()` 从上一帧 buffer 反向采样 3x3 邻域，同时计算 `curl`、`div`、`lapl` 和 `blur`。
+- 主循环 `STEPS=40`，每次根据 `curl` 旋转 offset，并累计模糊场 `ab`，形成长程脉络/枝晶结构。
+- `tab = amp * ab.xy + ls * lapl.xy + norm * sp + uv.xy * ds * sd` 把自放大、拉普拉斯、散度和归一化方向混在一起更新。
+- 鼠标按下会在局部注入方向扰动；Space reset 从噪声纹理重新初始化。
+- Image pass 只读取 buffer 中 `xy` 的长度，再混合底部纹理和暗红色，得到“vein melter”的染色效果。
+
+可学习点：
+
+- 适合归入 reaction/advection/dendritic feedback，不适合按普通后处理或音频 shader 索引。
+- `advect()` 一次性返回 curl/div/lapl/blur 的结构很适合拆解学习。
+- 和 `Satin Flow` 同作者、同类反馈思想，但本条更短，更适合当入门版本。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/Mtc3Dj-Vein_Melter.md`

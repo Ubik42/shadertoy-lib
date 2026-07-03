@@ -5,27 +5,27 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 444,
+    "queued_count": 438,
     "p0": 0,
-    "p1": 143,
-    "p2": 301
+    "p1": 133,
+    "p2": 305
   },
   "counts_by_category": {
-    "complex-technique": 324,
-    "multi-pass-feedback": 258,
+    "complex-technique": 320,
+    "multi-pass-feedback": 254,
     "top-200-audit": 200,
-    "second-pass-reviewed": 158,
-    "preview-capability-gap": 144,
-    "media-runtime-audit": 125,
-    "interaction-audit": 80,
-    "missing-media": 75,
+    "second-pass-reviewed": 162,
+    "preview-capability-gap": 138,
+    "media-runtime-audit": 123,
+    "interaction-audit": 76,
+    "missing-media": 73,
     "preview-or-render-issue": 51,
-    "rights-risk-review": 20
+    "rights-risk-review": 18
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 143,
-    "P2": 301
+    "P1": 133,
+    "P2": 305
   },
   "queue": [
     {
@@ -2781,57 +2781,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "WdtGWf",
-      "name": "Seigaiha Mandala",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "PixelPhil",
-      "likes": 123,
-      "sequence": 872,
-      "priority": "P1",
-      "score": 48,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WdtGWf",
-      "document_path": "curation/deep-generated/shaders/WdtGWf-Seigaiha_Mandala.md",
-      "local_folder": "assets/love-top-1000/000123-WdtGWf-Seigaiha_Mandala",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/alvydasm/the-heart-of-reiki-1"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "XdG3zd",
       "name": "Where the River Goes (+ PostFX)",
       "zh_subtitle": "程序水体与波浪效果",
@@ -2891,59 +2840,6 @@
       ],
       "rights_flags": [],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "XXscRs",
-      "name": "Polar Grid Raymarch Traversal",
-      "zh_subtitle": "图像后处理或屏幕滤镜效果",
-      "author": "Shane",
-      "likes": 116,
-      "sequence": 969,
-      "priority": "P1",
-      "score": 48,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XXscRs",
-      "document_path": "curation/deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md",
-      "local_folder": "assets/love-top-1000/000116-XXscRs-Polar_Grid_Raymarch_Traversal",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 1,
-        "cubemap": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
     },
     {
       "id": "Wt3XRX",
@@ -3052,414 +2948,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "Wt2BR1",
-      "name": "Emergence of life",
-      "zh_subtitle": "粒子-流体-黏菌混合的多 buffer 生命涌现模拟",
-      "author": "michael0884",
-      "likes": 206,
-      "sequence": 348,
-      "priority": "P1",
-      "score": 46,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Wt2BR1",
-      "document_path": "curation/deep-generated/shaders/Wt2BR1-Emergence_of_life.md",
-      "local_folder": "assets/love-top-1000/000206-Wt2BR1-Emergence_of_life",
-      "render_sample": "artifacts/render-samples/Wt2BR1-Emergence_of_life.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 9,
-        "cubemap": 1,
-        "keyboard": 2,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "wdGXzK",
-      "name": "Wait.. what? CyberTruck!",
-      "zh_subtitle": "手工 SDF 建模的 Cybertruck 霓虹展示",
-      "author": "BigWIngs",
-      "likes": 198,
-      "sequence": 367,
-      "priority": "P1",
-      "score": 46,
-      "categories": [
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Uses music/musicstream FFT input.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wdGXzK",
-      "document_path": "curation/deep-generated/shaders/wdGXzK-Wait.._what_CyberTruck_.md",
-      "local_folder": "assets/love-top-1000/000198-wdGXzK-Wait.._what_CyberTruck_",
-      "render_sample": "artifacts/render-samples/wdGXzK-Wait.._what_CyberTruck_.png",
-      "deep_status": "reviewed_visual_and_code_cc_by_nc_sa_3",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "space-energy",
-        "audio-sound"
-      ],
-      "pass_types": {
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/weareallsynners/cyberpunk"
-      ],
-      "rights_flags": [
-        "cc_by_nc_sa",
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "3ty3Dy",
-      "name": "Crowdy waves 2",
-      "zh_subtitle": "多 buffer 的 Voronoi 粒子追踪 shader",
-      "author": "FabriceNeyret2",
-      "likes": 194,
-      "sequence": 379,
-      "priority": "P1",
-      "score": 46,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3ty3Dy",
-      "document_path": "curation/deep-generated/shaders/3ty3Dy-Crowdy_waves_2.md",
-      "local_folder": "assets/love-top-1000/000194-3ty3Dy-Crowdy_waves_2",
-      "render_sample": "artifacts/render-samples/3ty3Dy-Crowdy_waves_2.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "water-terrain-nature",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 10,
-        "keyboard": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "3tfcRS",
-      "name": "Liquid in glass",
-      "zh_subtitle": "把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...",
-      "author": "tmst",
-      "likes": 179,
-      "sequence": 454,
-      "priority": "P1",
-      "score": 46,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3tfcRS",
-      "document_path": "curation/deep-generated/shaders/3tfcRS-Liquid_in_glass.md",
-      "local_folder": "assets/love-top-1000/000179-3tfcRS-Liquid_in_glass",
-      "render_sample": "artifacts/render-samples/3tfcRS-Liquid_in_glass.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "cubemap": 1,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XtdSDn",
-      "name": "SmoothLife(L)",
-      "zh_subtitle": "SmoothLife 连续细胞自动机实现",
-      "author": "chronos",
-      "likes": 178,
-      "sequence": 458,
-      "priority": "P1",
-      "score": 46,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XtdSDn",
-      "document_path": "curation/deep-generated/shaders/XtdSDn-SmoothLife_L_.md",
-      "local_folder": "assets/love-top-1000/000178-XtdSDn-SmoothLife_L_",
-      "render_sample": "artifacts/render-samples/XtdSDn-SmoothLife_L_.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "procedural-noise",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Mstczn",
-      "name": "Satin Flow",
-      "zh_subtitle": "多 buffer 曲率驱动流动纹理",
-      "author": "cornusammonis",
-      "likes": 161,
-      "sequence": 548,
-      "priority": "P1",
-      "score": 46,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Mstczn",
-      "document_path": "curation/deep-generated/shaders/Mstczn-Satin_Flow.md",
-      "local_folder": "assets/love-top-1000/000161-Mstczn-Satin_Flow",
-      "render_sample": "artifacts/render-samples/Mstczn-Satin_Flow.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "procedural-noise",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 12,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4s33zf",
-      "name": "Over the Moon",
-      "zh_subtitle": "纯 2D 月夜冬林 shader",
-      "author": "BigWIngs",
-      "likes": 152,
-      "sequence": 610,
-      "priority": "P1",
-      "score": 46,
-      "categories": [
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Uses music/musicstream FFT input.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4s33zf",
-      "document_path": "curation/deep-generated/shaders/4s33zf-Over_the_Moon.md",
-      "local_folder": "assets/love-top-1000/000152-4s33zf-Over_the_Moon",
-      "render_sample": "artifacts/render-samples/4s33zf-Over_the_Moon.png",
-      "deep_status": "reviewed_visual_and_code_cc_by_nc_sa",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "space-energy",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/shyprince/a-miserable-heart-piano"
-      ],
-      "rights_flags": [
-        "cc_by_nc_sa",
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Mtc3Dj",
-      "name": "Vein Melter",
-      "zh_subtitle": "Vein Melter 相关的程序视觉效果",
-      "author": "cornusammonis",
-      "likes": 134,
-      "sequence": 777,
-      "priority": "P1",
-      "score": 46,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Mtc3Dj",
-      "document_path": "curation/deep-generated/shaders/Mtc3Dj-Vein_Melter.md",
-      "local_folder": "assets/love-top-1000/000134-Mtc3Dj-Vein_Melter",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
     },
     {
       "id": "4lVGRy",
@@ -13259,6 +12747,64 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "Wt2BR1",
+      "name": "Emergence of life",
+      "zh_subtitle": "粒子-流体-黏菌混合的多 buffer 生命涌现模拟",
+      "author": "michael0884",
+      "likes": 206,
+      "sequence": 348,
+      "priority": "P2",
+      "score": 30,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Wt2BR1",
+      "document_path": "curation/deep-generated/shaders/Wt2BR1-Emergence_of_life.md",
+      "local_folder": "assets/love-top-1000/000206-Wt2BR1-Emergence_of_life",
+      "render_sample": "artifacts/render-samples/Wt2BR1-Emergence_of_life.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "visual-only",
+      "topics": [
+        "volumetric-clouds",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 9,
+        "cubemap": 1,
+        "keyboard": 2,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "4dsXWn",
       "name": "Weather",
       "zh_subtitle": "快速海上天气 shader",
@@ -13357,6 +12903,61 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "Mstczn",
+      "name": "Satin Flow",
+      "zh_subtitle": "多 buffer 曲率驱动流动纹理",
+      "author": "cornusammonis",
+      "likes": 161,
+      "sequence": 548,
+      "priority": "P2",
+      "score": 30,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Mstczn",
+      "document_path": "curation/deep-generated/shaders/Mstczn-Satin_Flow.md",
+      "local_folder": "assets/love-top-1000/000161-Mstczn-Satin_Flow",
+      "render_sample": "artifacts/render-samples/Mstczn-Satin_Flow.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "visual-only",
+      "topics": [
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 12,
+        "keyboard": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "ld3GWS",
@@ -19581,6 +19182,61 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "WdtGWf",
+      "name": "Seigaiha Mandala",
+      "zh_subtitle": "太空、星云或天体视觉效果",
+      "author": "PixelPhil",
+      "likes": 123,
+      "sequence": 872,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/WdtGWf",
+      "document_path": "curation/deep-generated/shaders/WdtGWf-Seigaiha_Mandala.md",
+      "local_folder": "assets/love-top-1000/000123-WdtGWf-Seigaiha_Mandala",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/alvydasm/the-heart-of-reiki-1"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "dltGWl",
       "name": "subsurface lighting model",
       "zh_subtitle": "程序化水体或海面效果",
@@ -19706,6 +19362,62 @@
       "missing_media_inputs": [],
       "rights_flags": [],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "XXscRs",
+      "name": "Polar Grid Raymarch Traversal",
+      "zh_subtitle": "图像后处理或屏幕滤镜效果",
+      "author": "Shane",
+      "likes": 116,
+      "sequence": 969,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XXscRs",
+      "document_path": "curation/deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md",
+      "local_folder": "assets/love-top-1000/000116-XXscRs-Polar_Grid_Raymarch_Traversal",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 1,
+        "cubemap": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
     },
     {
       "id": "llcXRl",

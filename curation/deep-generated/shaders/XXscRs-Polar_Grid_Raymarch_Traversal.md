@@ -75,6 +75,28 @@ Polar Grid Raymarch Traversal 是一个图像后处理或屏幕滤镜效果。�
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+复查日期：2026-07-03
+
+这是一个 raymarch 与 polar grid traversal 结合的技术演示。Buffer A 不是时间反馈模拟，而是把主渲染结果和深度写进 buffer；Image pass 再用深度通道做 bokeh / depth-of-field 后处理。应归为“polar traversal / SDF raymarch / microfacet shading / depth postprocess”。
+
+源码关键路径：
+
+- Common 实现 Cook-Torrance / GGX 风格 BRDF，供 Buffer A 的材质光照使用。
+- Buffer A 的 `getGrid()`、`rayLine()`、`rayCircle()` 负责极坐标格子的直线边界与圆形边界求交。
+- `map()` 不只是普通 SDF，它还计算当前 ray 到下一个 polar cell wall 的距离 `gCD`，让 raymarch 步长可以被格子边界裁剪。
+- `rayMarch()` 每步使用 `t += min(d*.9, gCD)`，这是“距离场推进 + cell traversal 约束”的关键。
+- 表面高度来自 `hm()` 和纹理采样，格子块被 `opExtrusion()` 拉成不同高度的径向柱块。
+- Buffer A 最终输出 `vec4(col, t)`，alpha/w 通道保存场景距离。
+- Image pass 的 `bokeh()` / `DpthFld()` 读取深度，做多样本焦外模糊。
+
+可学习点：
+
+- 这条适合学习非笛卡尔网格 traversal：极坐标 cell 有两条径向线边界和两条圆边界。
+- raymarch 与 traversal 并不是互斥关系；这里用 SDF 负责表面，用 cell boundary 控制安全步长。
+- 深度写入 buffer 再后处理，是 Shadertoy 里实现 DOF 的常见工程结构。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md`

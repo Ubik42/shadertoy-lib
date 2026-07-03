@@ -36,3 +36,23 @@ deep_status: reviewed_visual_and_code
 - 液体只是 pendulum-like 平面晃动，不是真正流体模拟。
 - 透明折射依赖 cubemap 背景，缺少真实场景物体的多次折射。
 - 所有状态写在同一个 buffer，改分辨率、清空或采样器设置错误都会影响交互连续性。
+
+## 二次复查记录
+
+复查日期：2026-07-03
+
+复查结论保持：这是“交互状态 + SDF 玻璃/液体折射”的工程型 shader，而不是真实流体。Buffer A 同时承担状态持久化、物理更新、raymarch 和最终颜色，Image pass 只是复制 Buffer A。
+
+补充源码依据：
+
+- `state` 结构把 `p/q/v/L/pr` 写在前 5 个 texel，分别表示容器位置、鼠标目标、液体法线/摆锤、角动量和容器四元数。
+- `updateState()` 用鼠标投影驱动 `q`，再用简化 torque 更新 `L` 和液面方向 `v`。
+- `sdfContainer()` 用 superellipse 外形减去内部圆柱，`sdfWater()` 用液面平面裁切容器内部，`sdfGlass()` 用 interval 生成玻璃厚度。
+- `march()` 显式维护 air/glass/water 三种介质，界面处计算 Schlick 反射、`refractFix()` 折射和厚度 opacity。
+- A/S/D/F 键分别控制 opacity、refraction、step debug、normal debug。
+
+学习价值：
+
+- 适合放进“透明介质 raymarch 状态机”主题。
+- 这种少量 texel 存交互状态的写法，适合作为固定视角/可拖拽容器类 shader 的模板。
+- 本地预览若键盘 sampler 或 self-buffer 失效，会直接破坏调试和晃动状态。

@@ -36,3 +36,24 @@ SmoothLife 规则由四个阈值 `b1/b2/d1/d2` 和两个平滑宽度 `alpha_n/al
 - 朴素卷积双循环代价随半径平方增长，分辨率高时很贵。
 - 初始纹理和随机场会显著影响短时间截图形态。
 - 规则参数很敏感，稍微改动可能从活跃图案变成全灭或全满。
+
+## 二次复查记录
+
+复查日期：2026-07-03
+
+源码复查确认：这是 Stephan Rafler SmoothLife 连续自动机的 Shadertoy 实现。它应归入 continuous cellular automata / reaction-diffusion-like simulation，而不是普通噪声纹理或粒子系统。
+
+补充源码依据：
+
+- Buffer A 的 `color.x` 是细胞状态，`color.yz` 保存 outer ring / inner disk 两个卷积统计。
+- 半径参数为 `r=vec2(10.0, 3.0)`，`convolve()` 在外半径范围内双循环，同时累积 ring 与 disk。
+- `transition_function()` 由 `sigmoid_ab()` 和 `sigmoid_mix()` 拼 birth/survival 平滑曲线，参数为 `b1/b2/d1/d2/alpha_n/alpha_m`。
+- 每帧用 `color.x += dt * (2.0 * transition_function(...) - 1.0)` 更新，再 clamp 到 `[0,1]`。
+- Space 或前 10 帧用 hash 与纹理初始化；鼠标可以画环形扰动；上下键用于 transition/debug 或清空。
+- Image pass 读取 `buffer.x/y/z` 上色，并额外用偏移采样增强边缘发光。
+
+学习价值：
+
+- 这是连续 CA 规则解释的好样本，关键是把“邻域统计”和“状态更新”分清。
+- 可用于对比离散 Conway Life：硬阈值变成 sigmoid，二值细胞变成连续密度。
+- 性能瓶颈明确在朴素卷积，可作为后续优化到 separable/filter/mipmap 的候选。

@@ -101,7 +101,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 374
+        "count": 377
       },
       {
         "id": "raymarching-sdf",
@@ -121,12 +121,12 @@
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 401
+        "count": 403
       },
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 246
+        "count": 247
       },
       {
         "id": "lighting-materials",
@@ -141,7 +141,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 407
+        "count": 408
       },
       {
         "id": "multi-pass-feedback",
@@ -161,7 +161,7 @@
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 296
+        "count": 299
       },
       {
         "id": "audio-sound",
@@ -176,17 +176,17 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 812
+        "count": 813
       },
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 112
+        "count": 113
       },
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 614
+        "count": 615
       }
     ],
     "pass_types": [

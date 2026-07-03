@@ -1902,8 +1902,10 @@
         "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
+        "postprocessing",
         "space-energy",
-        "audio-sound"
+        "audio-sound",
+        "texture-media"
       ],
       "missing_inputs": [
         {
@@ -1962,9 +1964,11 @@
         "musicstream": 1
       },
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
+        "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
         "patterns-geometry",

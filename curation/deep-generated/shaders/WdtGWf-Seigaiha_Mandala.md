@@ -69,6 +69,27 @@ Seigaiha Mandala 是一个太空、星云或天体视觉效果。代码结构属
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+复查日期：2026-07-03
+
+这是一个纯程序 Seigaiha / mandala 图案 shader，不是太空星云，也不是音频响应。metadata 里挂了 SoundCloud `musicstream`，但源码没有采样 `iChannel0`、没有 FFT 读取，也没有用 `iChannelTime[0]` 驱动画面；音乐只是页面配乐信息。
+
+源码关键路径：
+
+- `roundPattern()` 用同心圆 triangle wave 和 soft mask 生成单个青海波鳞片。
+- `ring()` 把极角切成扇区，在每个扇区中心放置圆形鳞片。
+- `dblRing()` 用两个半格错位的 ring 叠加，并让奇偶层随时间轻微上下舞动。
+- `autoRing()` 根据半径自动增加鳞片数量，越外圈越密。
+- `fullImage()` 取当前、前一、后一圈做 premultiplied alpha 混合，保证环之间覆盖关系自然。
+- `mainImage()` 对四个略有时间偏移的样本求平均，形成显式 motion blur。
+
+可学习点：
+
+- 极坐标分区 + premultiplied alpha 是做装饰纹样/mandala 的核心结构。
+- 青海波纹样可以由同心圆遮罩和重复扇区构成，不需要贴图。
+- 如果需要做“随音乐呼吸”的版本，可以额外把 ring offset 或时间速度接到音频；原始源码本身没有音频特征输入。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/WdtGWf-Seigaiha_Mandala.md`
