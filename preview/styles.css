@@ -434,6 +434,25 @@ select {
   object-fit: cover;
 }
 
+.shader-card-sequence {
+  position: absolute;
+  z-index: 2;
+  top: 7px;
+  left: 7px;
+  min-width: 34px;
+  max-width: calc(100% - 14px);
+  padding: 3px 6px;
+  border: 1px solid rgba(243, 240, 232, 0.34);
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.66);
+  color: #f3f0e8;
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+  pointer-events: none;
+}
+
 .shader-card-overlay {
   position: absolute;
   inset: auto 0 0;
@@ -791,6 +810,10 @@ select {
 
 .analysis-section p {
   margin: 0;
+}
+
+.manual-note-text.is-empty {
+  color: #9f988b;
 }
 
 .analysis-section ul {
