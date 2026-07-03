@@ -7,9 +7,9 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Initial-analysis drafts: 147
+- Initial-analysis drafts: 139
 - P0: 0
-- P1: 16
+- P1: 8
 - P2: 131
 
 ## Priority Counts
@@ -17,35 +17,27 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 16 |
+| P1 | 8 |
 | P2 | 131 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| new-batch-tail | 106 |
+| new-batch-tail | 98 |
 | new-batch-mid-ranked | 41 |
-| complex-technique | 34 |
-| multi-pass-feedback | 22 |
-| audio-runtime | 7 |
+| complex-technique | 29 |
+| multi-pass-feedback | 14 |
+| audio-runtime | 6 |
 | media-runtime | 5 |
-| preview-gap | 4 |
-| interaction | 3 |
+| preview-gap | 2 |
+| interaction | 1 |
 | missing-media | 1 |
 
 ## Top Queue
 
 | Priority | Score | Sequence | Shader | ID | Categories | Reasons |
 |---|---:|---:|---|---|---|---|
-| P1 | 40 | 891 | [[SH18]  Humanimation<br>[SH18] Humanimation 是一个火焰、能量或发光体效果](../curation/deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) | ltdcW7 | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 891).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 40 | 892 | [Creation Stone<br>程序化自然地形或植被场景](../curation/deep-generated/shaders/XdcyDM-Creation_Stone.md) | XdcyDM | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 892).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 40 | 922 | [Terrian<br>程序化水体或海面效果](../curation/deep-generated/shaders/Xd3fR7-Terrian.md) | Xd3fR7 | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 922).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 40 | 966 | [Paroi Jaune<br>自然景观场景，包含地形、天空或云层](../curation/deep-generated/shaders/XdycWG-Paroi_Jaune.md) | XdycWG | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 966).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 40 | 977 | [Submerge<br>程序化水体或海面效果](../curation/deep-generated/shaders/NdBBzm-Submerge.md) | NdBBzm | audio-runtime, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 977).<br>Multi-pass or feedback shader needs pass role breakdown.<br>Contains sound pass; first analysis should describe audio output. |
-| P1 | 40 | 1000 | [Nox<br>程序化水体或海面效果](../curation/deep-generated/shaders/WfKGRD-Nox.md) | WfKGRD | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 1000).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 39 | 871 | [Non-Euclidean world<br>程序化自然地形或植被场景](../curation/deep-generated/shaders/WsXcWn-Non-Euclidean_world.md) | WsXcWn | interaction, multi-pass-feedback, new-batch-tail, preview-gap | Tail of newly expanded corpus (sequence 871).<br>Multi-pass or feedback shader needs pass role breakdown.<br>Uses keyboard interaction; first analysis should note controls.<br>Preview capability is visual-only. |
-| P1 | 39 | 923 | [Towers of Life<br>文字、UI 或交互游戏类 shader](../curation/deep-generated/shaders/MsXfRH-Towers_of_Life.md) | MsXfRH | interaction, multi-pass-feedback, new-batch-tail, preview-gap | Tail of newly expanded corpus (sequence 923).<br>Multi-pass or feedback shader needs pass role breakdown.<br>Uses keyboard interaction; first analysis should note controls.<br>Preview capability is visual-only. |
 | P1 | 38 | 710 | [Gaussian Blur<br>图像后处理或屏幕滤镜效果](../curation/deep-generated/shaders/XdfGDH-Gaussian_Blur.md) | XdfGDH | media-runtime, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 710).<br>Uses dynamic media or volume input. |
 | P1 | 38 | 800 | [watercolor<br>程序化水体或海面效果](../curation/deep-generated/shaders/ltyGRV-watercolor.md) | ltyGRV | media-runtime, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 800).<br>Uses dynamic media or volume input. |
 | P1 | 38 | 820 | [VCR distortion<br>VCR distortion 相关的程序视觉效果](../curation/deep-generated/shaders/ldjGzV-VCR_distortion.md) | ldjGzV | media-runtime, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 820).<br>Uses dynamic media or volume input. |
@@ -158,5 +150,13 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P2 | 14 | 909 | [Page Curl Effect on Ball<br>图像后处理或屏幕滤镜效果](../curation/deep-generated/shaders/XtX3R2-Page_Curl_Effect_on_Ball.md) | XtX3R2 | new-batch-tail | Tail of newly expanded corpus (sequence 909). |
 | P2 | 14 | 910 | [Iterations - inversion 2<br>Iterations - inversion 2 相关的程序视觉效果](../curation/deep-generated/shaders/4t3SzN-Iterations_-_inversion_2.md) | 4t3SzN | new-batch-tail | Tail of newly expanded corpus (sequence 910). |
 | P2 | 14 | 914 | [yoke 枷锁 - mouse<br>yoke 枷锁 - mouse 是一个以程序几何为核心的三维...](../curation/deep-generated/shaders/X3GGW3-yoke_-_mouse.md) | X3GGW3 | new-batch-tail | Tail of newly expanded corpus (sequence 914). |
-| ... | ... | ... | ... | ... | ... | 27 more in JSON report |
+| P2 | 14 | 919 | [Ray Marching Experiment 43<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/lstXRl-Ray_Marching_Experiment_43.md) | lstXRl | new-batch-tail | Tail of newly expanded corpus (sequence 919). |
+| P2 | 14 | 926 | [[SH18] Ink Drawing<br>[SH18] Ink Drawing 是一个以程序几何为核心的...](../curation/deep-generated/shaders/MltcDB-_SH18_Ink_Drawing.md) | MltcDB | new-batch-tail | Tail of newly expanded corpus (sequence 926). |
+| P2 | 14 | 927 | [Beautypi<br>Beautypi 相关的程序视觉效果](../curation/deep-generated/shaders/lsfGRr-Beautypi.md) | lsfGRr | new-batch-tail | Tail of newly expanded corpus (sequence 927). |
+| P2 | 14 | 930 | [2D SDF Toy<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/XsyGRW-2D_SDF_Toy.md) | XsyGRW | new-batch-tail | Tail of newly expanded corpus (sequence 930). |
+| P2 | 14 | 936 | [simple refraction test<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/flcSW2-simple_refraction_test.md) | flcSW2 | new-batch-tail | Tail of newly expanded corpus (sequence 936). |
+| P2 | 14 | 938 | [Glossy Gradients<br>Glossy Gradients 相关的程序视觉效果](../curation/deep-generated/shaders/lX2GDR-Glossy_Gradients.md) | lX2GDR | new-batch-tail | Tail of newly expanded corpus (sequence 938). |
+| P2 | 14 | 946 | [Sparse grid marching<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/XlfGDs-Sparse_grid_marching.md) | XlfGDs | new-batch-tail | Tail of newly expanded corpus (sequence 946). |
+| P2 | 14 | 947 | [Windows 95<br>程序化水体或海面效果](../curation/deep-generated/shaders/XstXR2-Windows_95.md) | XstXR2 | new-batch-tail | Tail of newly expanded corpus (sequence 947). |
+| ... | ... | ... | ... | ... | ... | 19 more in JSON report |
 

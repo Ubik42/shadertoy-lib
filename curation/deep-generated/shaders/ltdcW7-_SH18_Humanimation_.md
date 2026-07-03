@@ -1,80 +1,68 @@
-# [SH18]  Humanimation 
+# [SH18] Humanimation
 
 ```yaml
 id: ltdcW7
-name: [SH18]  Humanimation 
+name: [SH18] Humanimation
 author: pellicus
 source_url: https://www.shadertoy.com/view/ltdcW7
 local_folder: assets/love-top-1000/000122-ltdcW7-_SH18_Humanimation_
 thumbnail: assets/love-top-1000/000122-ltdcW7-_SH18_Humanimation_/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_humanimation_mocap_feedback
 draft_source: curation/generated/shaders/ltdcW7-_SH18_Humanimation_.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：[SH18]  Humanimation  主要归入 abstract-pattern: 抽象图案 / 程序纹理；fire-energy: 火焰 / 能量 / 发光体；architecture-city: 建筑 / 城市 / 室内；creature-character: 生物 / 角色 / 有机体。
+这是一个把动作捕捉数据硬编码进 shader 的角色动画实验。缩略图里主体是红色舞台背景前的拟人舞者，身体不是传统蒙皮模型，而是由一组胶囊、球体、躯干体块和脚掌体块拼成。画面会在不同镜头和材质状态之间切换，能看到 disco、plasma 墙面、皮肤纹理、肥胖体型、弹簧感肢体、pompom/trail 等变体。
 
-原始标签包括：disco, human, mocap, sh18, mixamo, samba。
+它适合归入“程序角色动画”“SDF 胶囊骨架”“buffer 存姿态数据”“角色后处理合成”几类。知识库里不要只把它当抽象图案看；核心价值是展示在没有模型资源的前提下，如何用采样点序列驱动一个可读的人形。
 
-原始描述线索：Imho, the animation is what defines a human-like thing :D. a mixamo anim exported to code :D. I was in holydays during all the time of the compo... too many ideas, too few minutes per day.. but thanks to my wife and my daughters i did somehitng! :D
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签：disco, human, mocap, sh18, mixamo, samba。
 
 ## 代码理解
 
-代码结构初判为 buffer + image，复杂度为 high。
+代码结构是 Common + Buffer A + Buffer B + Image。Common 定义 ROOT、hips、knees、ankles、spine、neck、head、shoulders、elbows、hands 等 pin 索引，并在注释里说明动画来自 Samba Dance FBX 采样后导出为代码。运行时没有加载模型文件，动作数据已经变成 `buffer_a.glsl` 里的整数数组。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+Buffer A 是动画数据层。`PINS_DATA_NUM 6020` 保存采样帧，`dec()` 把 bit-packed 整数解码为坐标，`mainImage()` 只在低分辨率区域写入 pin 数据。它按 `totsecs=716./30.` 循环播放，用 `fract(time/totsecs)` 找到帧号，再在相邻采样点之间插值，最终把每个 pin 的当前位置写进 Buffer A。
 
-- GLSL 行数：1304
-- GLSL 字节数：50820
-- 主要函数名：`AO`, `BleepyBlocks`, `Circle`, `EvaluateMaterials`, `GetNormal`, `LittleBloom`, `LittleGlow`, `RadialBlur`, `Raymarcher`, `SetCamera`, `TraceScene`, `UpdateCamera`, `bituni`, `cos01`, `dec`, `faceted_normal`, `getUV`, `hash`, `hueGradient`, `lOff`, `mainImage`, `oB`, `oB2`, `oMix`, `oS`, `oU`, `pins`, `plasma`, `plasma_noise3`, `qu`, `quickblur`, `quickblur_sample`, `rAABB`, `rSphere`, `sdCap`, `sdCap2`, `sdCap2Original`, `sdFat`, `sdHuman`, `sdRoom`, `sdScene`, `sdSph`, `sdTrail`, `smin`, `softshadow`
+Buffer B 是建模和光照层。`pins(x)` 从 Buffer A 读取关节点，`sdHuman()` 用头、脊柱、手臂、腿和脚掌的胶囊 SDF 组合人形，`sdFat()` 和 `sdTrail()` 提供体型变体和尾迹装饰。`sdScene()` 把房间、地面、墙面和人形合并，`Raymarcher()` 负责 sphere tracing，后续用 `GetNormal()`、`AO()`、`softshadow()` 和 `EvaluateMaterials()` 生成材质。`macho`、`fatty`、`pompom`、`faceted`、`springs` 等全局参数由时间分段驱动，形成多种舞台状态。
 
-- bufferReads: 4
-- textureSamples: 28
-- loops: 8
-- noiseMentions: 7
-- raymarchMentions: 0
-- sdfMentions: 49
-- lightingMentions: 1
-- derivativeMentions: 1
+Image pass 是合成层。它采样 Buffer B，加入 `LittleBloom()`、`LittleGlow()` 和 `RadialBlur()`，并按场景编号切换不同后处理强度。这个分层方式很清楚：Buffer A 存姿态，Buffer B 造角色和场景，Image 做屏幕空间包装。
 
-Pass 结构如下：
+Pass 结构：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer01.png | 0:4dfGRr |
+| Image | image | `image.glsl` | 0: buffer `XsXGR8` | 0: `4dfGRr` |
 | Common | common | `common.glsl` | - | - |
-| Buffer A | buffer | `buffer_a.glsl` | - | 0:4dXGR8 |
-| Buffer B | buffer | `buffer_b.glsl` | 1:texture /media/a/85a6d68622b36995ccb98a89bbb119edf167c914660e4450d313de049320005c.png<br>2:texture /media/a/ad56fba948dfba9ae698198c109e71f118a54d209c0ea50d77ea546abad89c57.png<br>0:buffer /media/previz/buffer00.png | 0:XsXGR8 |
+| Buffer A | buffer | `buffer_a.glsl` | - | 0: `4dXGR8` |
+| Buffer B | buffer | `buffer_b.glsl` | 1: texture `85a6d...005c.png`<br>2: texture `ad56...c57.png`<br>0: buffer `4dXGR8` | 0: `XsXGR8` |
 
 ## 重写简介
 
-[SH18]  Humanimation  是一个火焰、能量或发光体效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+[SH18] Humanimation 是一个用硬编码动作采样点驱动的 SDF 人形舞蹈 shader。它通过 Buffer A 解码 mocap pin 位置，Buffer B 用胶囊和球体拼出可读角色，再由 Image pass 添加 bloom、glow 和径向模糊。适合作为“无模型资源角色动画”“姿态 buffer”“SDF 胶囊骨架”的学习样本。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 把骨骼或 mocap 关键点压缩成整数表，再在 buffer 中解码成实时姿态。
+- 用少量 SDF 胶囊连接关节点，快速得到有动态可信度的人形。
+- 把角色姿态、场景建模和后处理拆成不同 pass，方便调试和替换。
+- 用时间分段驱动材质参数，让同一套几何产生多种风格变化。
+- 用低分辨率 buffer 存结构化状态，避免每个像素重复解码整套动画。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000122-ltdcW7-_SH18_Humanimation_/thumbnail.jpg
-- large shader; manual follow-up recommended
+- 动作数据已经硬编码，适合学习“采样姿态驱动 SDF 角色”，不适合作为通用动画系统直接复用。
+- 人体由胶囊和体块近似，轮廓可读但没有真实骨骼蒙皮、衣料或面部细节。
+- Buffer A 的数组很长，代码阅读成本高；二次改动作需要回到采样/导出环节。
+- 纹理只负责材质和墙面效果，角色本体不是模型资源。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 抽检不同时间段，确认体型变体、pompom、faceted 和 radial blur 的切换节奏。
+- 如果要做“shader 角色舞蹈”参考，优先阅读 `common.glsl` 的 pin 定义、`buffer_a.glsl` 的数据解码和 `buffer_b.glsl` 的 `sdHuman()`。
+- 可以作为“无模型资源人形动画”的重要样本，但不应把硬编码动画表当作高可维护方案。
 
 ## 结构化初稿来源
 

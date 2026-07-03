@@ -8,68 +8,57 @@ source_url: https://www.shadertoy.com/view/XdcyDM
 local_folder: assets/love-top-1000/000122-XdcyDM-Creation_Stone
 thumbnail: assets/love-top-1000/000122-XdcyDM-Creation_Stone/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_creation_stone_density_feedback
 draft_source: curation/generated/shaders/XdcyDM-Creation_Stone.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Creation Stone 主要归入 terrain-nature: 地形 / 自然景观；geometry-sdf-demo: 程序几何 / SDF 示例。
+这是一个透明蓝色宝石/水晶物体，外轮廓像切割后的吊坠，内部能看到雪山、矿物沉积或云雾状密度层。视觉重点不是普通玻璃反射，而是“有厚度的透明介质”：外壳有强 Fresnel 和环境反射，内部通过 refract 后的体积采样叠出蓝色沉积、白色雪线和晶体浑浊感。
 
-原始标签包括：raymarching, terrain, snow, rock, density, crystal, jewelry。
+适合放入“液态玻璃/宝石材质”“折射介质”“内部密度场”“cubemap 反射”参考组。它对我们后续做透明材质检索很有用，因为效果同时包含外表面法线、环境反射、折射进入、内部体积积分和色调合成。
 
-原始描述线索：Reference: a jewelry piece I found online. Pretty hard to get right, unfortunately :(
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签：raymarching, terrain, snow, rock, density, crystal, jewelry。
 
 ## 代码理解
 
-代码结构初判为 buffer + image，复杂度为 medium。
+代码分成 Buffer A 和 Image 两层。Buffer A 负责容器形体 raymarching：用 hg_sdf 风格的 `GDFVectors[19]` 定义多面体/宝石切面，`sdf(p)` 对多组平面距离取最大值形成切割轮廓。`Raymarch(Camera)` 找到外表面，`sdfNormal()` 求法线，`curv()` 和 `triplanar()` 叠加微扰，最后把扰动后的法线放在 rgb，把命中距离放在 alpha。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+Image pass 读取 Buffer A 的法线和距离后，执行透明介质渲染。`FinalizeRaymarch(camera, bufA)` 用 `MEDIUM_ETA=.5757575` 把视线折射进宝石内部，在固定步数里采样 `density(p)` 和 `terrain(p)`。这些函数通过 Worley、纹理噪声和 sine shaping 构建内部晶体沉积，近似出山体、雪线和浑浊层。`Render()` 再用 Fresnel 混合 cubemap 反射、折射体积色和内部沉积色。
 
-- GLSL 行数：434
-- GLSL 字节数：10769
-- 主要函数名：`Render`, `curv`, `density`, `dot2`, `hash13`, `hash33`, `mainImage`, `sdf`, `sdfNormal`, `terrain`, `triplanar`, `worley`
+这个实现的关键是把“外壳表面”和“内部介质”拆开。Buffer A 不直接给最终颜色，而是提供外壳交点、法线和厚度入口；Image 根据这份几何缓存做二次折射和内部采样。这样的结构比单 pass 玻璃球更适合做复杂宝石。
 
-- bufferReads: 0
-- textureSamples: 8
-- loops: 5
-- noiseMentions: 0
-- raymarchMentions: 2
-- sdfMentions: 23
-- lightingMentions: 14
-- derivativeMentions: 0
-
-Pass 结构如下：
+Pass 结构：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:cubemap /media/a/0681c014f6c88c356cf9c0394ffe015acc94ec1474924855f45d22c3e70b5785.png<br>1:texture /media/a/ad56fba948dfba9ae698198c109e71f118a54d209c0ea50d77ea546abad89c57.png<br>2:buffer /media/previz/buffer00.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | 0:texture /media/a/fb918796edc3d2221218db0811e240e72e340350008338b0c07a52bd353666a6.jpg | 0:4dXGR8 |
+| Image | image | `image.glsl` | 0: cubemap `0681...785.png` 系列<br>1: texture `ad56...c57.png`<br>2: buffer `4dXGR8` | 0: `4dfGRr` |
+| Buffer A | buffer | `buffer_a.glsl` | 0: texture `fb91...66a6.jpg` | 0: `4dXGR8` |
 
 ## 重写简介
 
-Creation Stone 是一个程序化自然地形或植被场景。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、volumetric rendering、lighting / material shading。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A raymarch 多面体外壳并缓存法线与距离，再在 Image pass 中折射进入内部密度场，混合 cubemap 反射、Fresnel、蓝色体积沉积和雪山式纹理。适合作为“宝石折射”“液态玻璃”“内部体积材质”的参考。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 用 Buffer A 缓存外壳法线和距离，让 Image pass 专注折射和体积采样。
+- 用多平面 GDF 组合快速得到宝石切割形体。
+- 外部反射使用 cubemap，内部颜色用密度场积分，二者通过 Fresnel 权重合成。
+- 在内部密度里混合 Worley、纹理噪声和分层高度函数，能做出“水晶里包着景观”的感觉。
+- 法线可以带微扰后写入 buffer，使硬切面有更自然的局部纹理。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000122-XdcyDM-Creation_Stone/thumbnail.jpg
+- 本地记录里没有看到明确许可字段；复用前仍应回看原 shader 页面和源码注释。
+- 内部景观是 shader 密度场，不是可独立编辑的真实地形模型。
+- 固定步数折射积分适合静态宝石，放到大场景或大量实例里成本会明显上升。
+- 效果依赖 cubemap 和纹理输入，缺资源时会损失环境反射和内部细节。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 把它作为透明宝石、液态玻璃和内部体积材质的参考样本加入检索标签。
+- 二次深读时重点看 `FinalizeRaymarch()`、`density()`、`terrain()` 和 Fresnel 混合方式。
+- 如果要仿写，建议先保留两 pass 架构，再替换宝石外壳形状或内部密度函数。
 
 ## 结构化初稿来源
 

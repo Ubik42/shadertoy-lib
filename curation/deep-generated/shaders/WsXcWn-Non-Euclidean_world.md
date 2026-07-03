@@ -8,69 +8,60 @@ source_url: https://www.shadertoy.com/view/WsXcWn
 local_folder: assets/love-top-1000/000123-WsXcWn-Non-Euclidean_world
 thumbnail: assets/love-top-1000/000123-WsXcWn-Non-Euclidean_world/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_non_euclidean_keyboard_feedback
 draft_source: curation/generated/shaders/WsXcWn-Non-Euclidean_world.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Non-Euclidean world 主要归入 terrain-nature: 地形 / 自然景观；geometry-sdf-demo: 程序几何 / SDF 示例；fire-energy: 火焰 / 能量 / 发光体。
+这是一个非欧几里得空间走廊/遗迹场景。缩略图里能看到拱门、柱子、地面、水面或岩石材质，以及穿过空间的激光/发光路径。画面不是普通重复迷宫，而是通过“面之间的跳转”和曲率设定制造出不符合直觉的连接关系：高柱对应正曲率，拱柱对应负曲率，摄影机和激光沿闭合测地线运动。
 
-原始标签包括：portal, laser, ssao, curvature, noneuclidean, geodesic。
+它适合归入“非欧几里得空间”“portal/face traversal”“SDF 建筑”“键盘交互”“SSAO/outline 后处理”参考组。对 AI 检索尤其重要，因为用户问“空间弯曲、传送门、无限走廊、非欧式世界”时，它比普通 SDF 隧道更贴题。
 
-原始描述线索：- The layout comes from tracing a polyhedron's geodesics; pillars are at its vertices - Tall pillars: pos curvature (270° around); arch pillars: neg curvature (450° around) - The "laser" and camera path follow one closed geodesic - Inputs: Mouse, S, D, F
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签：portal, laser, ssao, curvature, noneuclidean, geodesic。交互输入包括 Mouse、S、D、F。
 
 ## 代码理解
 
-代码结构初判为 buffer + image，复杂度为 high。
+代码分 Common、Buffer A、Image。Common 定义键盘码、RGB565 打包/解包、SDF 基元、hit interval、距离函数和若干几何辅助。Buffer A 是主要渲染层，Image 做 SSAO、outline、叠加显示和 vignette。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+Buffer A 的核心不是传统 raymarch 一个连续场，而是 `castRay()` 在多个 face 之间追踪。场景被拆成 face 0..3，每个 face 有自己的柱、拱、地形和水面。射线前进时遇到边界会通过 portal/face transition 进入另一个面，从而形成非欧几里得连接。`navigate()` 用同样规则推进摄像机和测地线路径，使相机运动也遵守空间拓扑。
 
-- GLSL 行数：1628
-- GLSL 字节数：50167
-- 主要函数名：`blendOnto`, `castRay`, `colormapPhi`, `colormapTerrainGrass`, `colormapTerrainStone`, `computeLighting`, `dsq`, `dsq0Point`, `dsq0Segment`, `dsq1Point`, `dsq1Segment`, `dsq2Point`, `dsq2Segment`, `dsq3Point`, `dsq3Segment`, `dsqPointLine`, `dsqPointRay`, `dsqSegmentLine`, `dsqSegmentRay`, `floorH`, `getClipToWorld`, `glRotate`, `glowPremulFromDsq`, `hash12`, `hitBox2FromInside`, `hitBox2FromOutside`, `hitIntervalFromInside`, `isInInterval`, `mainImage`, `minLineLine`, `minPointLine`, `navigate`, `oProd`, `outline`, `outlineCheck`, `packColor`, `pal`, `paramUnitSquare`, `sdArchA`, `sdArchB`, `sdBox`, `sdFace0`, `sdFace1`, `sdFace2`, `sdFace3`, `sdPillar`, `sdSubtract`, `skyboxGlobal`
+几何上，`sdPillar()`、`sdArchA()`、`sdArchB()`、`sdFace0()` 到 `sdFace3()` 负责柱体、拱门和面内结构；`floorH()` 使用纹理生成地形/水面高度。命中后会做 POM 式地面细节、二次 cast 计算阴影/光照，并把颜色通过 `packColor()` 压进 buffer，同时把 glow 和 depth 写到额外通道。
 
-- bufferReads: 3
-- textureSamples: 6
-- loops: 7
-- noiseMentions: 0
-- raymarchMentions: 3
-- sdfMentions: 61
-- lightingMentions: 3
-- derivativeMentions: 0
+Image pass 读取 Buffer A，解包颜色、深度和 glow。`ssao()` 使用 16 个邻域采样做屏幕空间遮蔽，`outline()` 生成轮廓增强。键盘 S 会切换叠加/灰度显示，D 和 F 分别影响 glow/light 的显示状态。鼠标可用来沿测地线路径 scrub。
 
-Pass 结构如下：
+Pass 结构：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 1:keyboard /presets/tex00.jpg<br>0:buffer /media/previz/buffer00.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | 0:texture /media/a/52d2a8f514c4fd2d9866587f4d7b2a5bfa1a11a0e772077d7682deb8b3b517e5.jpg<br>1:keyboard /presets/tex00.jpg | 0:4dXGR8 |
+| Image | image | `image.glsl` | 1: keyboard<br>0: buffer `4dXGR8` | 0: `4dfGRr` |
+| Buffer A | buffer | `buffer_a.glsl` | 0: texture `52d2...17e5.jpg`<br>1: keyboard | 0: `4dXGR8` |
 | Common | common | `common.glsl` | - | - |
 
 ## 重写简介
 
-Non-Euclidean world 是一个程序化自然地形或植被场景。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、postprocess / screen filter。它还会采样 keyboard、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的非欧几里得走廊场景。Buffer A 在多个 face 之间追踪射线和相机路径，生成柱体、拱门、地形、水面、激光和光照；Image pass 再加 SSAO、outline、glow 与键盘调试层。适合作为“非欧空间”“传送门拓扑”“SDF 建筑交互”的高价值样本。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 非欧几里得效果可以通过 face graph 和 portal transition 实现，不必真的构建三维曲面。
+- `castRay()` 和 `navigate()` 共享空间跳转规则，保证渲染和相机路径一致。
+- Buffer 中打包颜色、depth、glow，再在 Image pass 做 SSAO/outline，是复杂场景的实用拆法。
+- 键盘输入可以作为调试开关，控制 glow、light、overlay 等可视化层。
+- 闭合测地线适合生成循环镜头，方便展示空间拓扑。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000123-WsXcWn-Non-Euclidean_world/thumbnail.jpg
-- large shader; manual follow-up recommended
+- 代码量大，几何、拓扑和后处理耦合较深，初学者不适合从这里入门 raymarch。
+- 本地预览若没有键盘/鼠标输入，只能看到默认自动路径，不能完整验证所有交互状态。
+- 非欧效果来自离散 face 跳转，和物理意义上的连续曲率空间不是同一层级。
+- 依赖纹理输入生成地面材质，缺失时地面细节会变弱。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 作为“非欧几里得/portal 空间”的高优先参考样本保留。
+- 二次深读应画出 face graph 和 `castRay()` 的状态转移，帮助人类学习。
+- 本地查看器后续可增加键盘提示，方便测试 S/D/F 三个开关。
 
 ## 结构化初稿来源
 

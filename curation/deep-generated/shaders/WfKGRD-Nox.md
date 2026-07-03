@@ -8,66 +8,56 @@ source_url: https://www.shadertoy.com/view/WfKGRD
 local_folder: assets/love-top-1000/000113-WfKGRD-Nox
 thumbnail: assets/love-top-1000/000113-WfKGRD-Nox/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_nox_cloud_tunnel
 draft_source: curation/generated/shaders/WfKGRD-Nox.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Nox 主要归入 water-ocean: 水体 / 海面；cloud-sky-atmosphere: 云 / 天空 / 大气；terrain-nature: 地形 / 自然景观；space-astronomy: 太空 / 星云 / 行星；abstract-pattern: 抽象图案 / 程序纹理。
+这是一个极短代码云雾/月夜隧道 shader。缩略图是灰白色月亮或亮斑位于画面中心，周围被云、山脊或管状雾场包围。视觉上像从夜色云层或山谷中看向月光，颜色控制非常克制，主要靠明暗和密度层次成立。
 
-原始标签包括：raymarch, clouds, moon, night。
+它适合归入“短代码体积云”“程序月夜”“隧道式雾场”“code golf shader 注释版”。对学习者来说，它的价值不在工程架构，而在少量表达式如何叠出有空间感的云雾。
 
-原始描述线索：Nox There's like 100 lines of comments for this <400 char shader, so check out the code if you're curious how to do these mini shaders with clouds, mountains, or water. It's all noise, turbulence, and translucency.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签：raymarch, clouds, moon, night。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass，没有外部输入。源码注释比代码本身更长，解释了每个压缩表达式的作用。基础几何是一个圆柱/隧道式距离：`s = 5. - length(p.xy)`，`p = vec3(u*d, d+t*4.)` 把屏幕射线、深度和时间组合成前进坐标。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation。
+主循环约 100 次。每次先用 `cos(p.z+t+p.yzx*.5)*.5` 给坐标加入湍动，再通过内部噪声循环叠加多尺度细节。内部循环从 `n=.06` 翻倍到 2 左右，旋转 `p.xy`，并用 `abs(dot(sin(...), vec3(.05)))/n` 从距离值里扣出条纹和云洞。march 步长写成 `d += s = .02 + abs(s)*.1`，小距离时慢慢走，大距离时快速推进。
 
-- GLSL 行数：167
-- GLSL 字节数：6506
-- 主要函数名：`mainImage`
+颜色累积 `o += 1./s`，最后用 `tanh(o/d/9e2/length(u))` 压缩动态范围。这里的 `length(u)` 会让画面中心更亮，因此形成月亮或中心光源效果。整体是“短表达式距离扰动 + 密度累积 + 中心高光”的组合。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 4
-- noiseMentions: 8
-- raymarchMentions: 2
-- sdfMentions: 1
-- lightingMentions: 0
-- derivativeMentions: 0
-
-Pass 结构如下：
+Pass 结构：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+| Image | image | `image.glsl` | - | 0: `4dfGRr` |
 
 ## 重写简介
 
-Nox 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作为基础空间，通过多尺度 sine 扰动和 `1./s` 密度累积形成隧道状云层，再用中心长度制造月亮/中心光晕。适合作为“短代码体积云”“月夜雾场”“压缩表达式教学”的参考。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
+- 单 pass 里用圆柱距离作为基础空间，可以快速得到隧道/云洞构图。
+- 噪声循环不一定要完整 fbm，旋转坐标加 sine 点积也能形成云纹。
+- `1./s` 累积适合做简化体积亮度，但需要 `tanh()` 之类压缩。
+- 通过屏幕中心长度参与归一化，可以很便宜地得到月亮或中心光晕。
+- 注释版短代码适合作为教学材料，能逐行解释压缩 shader 的意图。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000113-WfKGRD-Nox/thumbnail.jpg
-- no external media dependency detected
+- 几何和光照都是近似，没有真实云层散射、阴影或地形结构。
+- 单色灰白风格强，改成彩色场景需要重新设计色彩和密度映射。
+- 代码为短写法，表达式紧凑，二次维护时建议先展开变量。
+- 没有 buffer 或纹理输入，动态变化主要依赖时间推进。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 可放入“极短体积云/短代码教学”索引。
+- 如果要生成类似效果，先复用“基础距离 + 多尺度扰动 + 亮度累积”的结构，而不是逐字复制压缩表达式。
+- 二次深读可对照注释，把每个短变量恢复成可读版本。
 
 ## 结构化初稿来源
 

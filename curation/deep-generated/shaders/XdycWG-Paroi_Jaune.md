@@ -8,73 +8,62 @@ source_url: https://www.shadertoy.com/view/XdycWG
 local_folder: assets/love-top-1000/000116-XdycWG-Paroi_Jaune
 thumbnail: assets/love-top-1000/000116-XdycWG-Paroi_Jaune/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_paroi_jaune_multi_buffer_cc_by_nc_sa
 draft_source: curation/generated/shaders/XdycWG-Paroi_Jaune.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Paroi Jaune 主要归入 cloud-sky-atmosphere: 云 / 天空 / 大气；terrain-nature: 地形 / 自然景观；geometry-sdf-demo: 程序几何 / SDF 示例；abstract-pattern: 抽象图案 / 程序纹理。
+这是一个黄色岩壁/山体近景 shader，画面有强烈景深、bloom 和云雾遮挡。缩略图的主体是被暖黄色光照照亮的粗糙岩面，远处有云和天空，整体更像“电影感地貌特写”而不是完整可漫游地形。视觉关键词是岩壁噪声导数、粗糙 displacement、云层投影、景深和 ACES 调色。
 
-原始标签包括：raymarching, noise, terrain, sdf, clouds。
+适合放入“岩石材质”“噪声导数地形”“云影/体积云”“多 pass 后处理”参考组。对学习者来说，它的价值在于展示导数噪声如何同时服务高度形变、法线细节和材质粗糙度。
 
-原始描述线索：Noise derivates rocks !
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签：raymarching, noise, terrain, sdf, clouds。
 
 ## 代码理解
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。
+工程由 Common、Buffer A、Buffer B、Buffer C、Image 组成。源码头部标注作者 anatole duprat / XT95 2018，许可为 CC BY-NC-SA 3.0，并提示该 shader 很慢，必要时可以关闭 Buffer A 里的 clouds。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+Common 提供 `noise()`/`noised()`、hash、半球随机方向、`tex3D()`、`bumpMapping()` 和 ACES/filmic tone mapping 等基础工具。这里的重点是 `noised()` 返回噪声及导数，让后续 displacement 可以更自然地影响岩面法线。
 
-- GLSL 行数：604
-- GLSL 字节数：15179
-- 主要函数名：`acesToneMapping`, `ambientOcclusion`, `bumpMapping`, `clouds`, `displacement`, `farBlur`, `filmicToneMapping`, `hash`, `hash2Interleaved`, `mainImage`, `map`, `noise`, `noised`, `normal`, `randomHemisphereDir`, `randomSphereDir`, `raymarch`, `rotate`, `shade`, `shadow`, `shadowFast`, `skyColor`, `tex3D`
+Buffer A 是主渲染层。`displacement(p)` 使用导数 FBM 生成大尺度岩壁起伏，`map(p)` 近似为 `p.y*.5 + displacement(p*.1)*10.3` 的地形/墙面距离。`ENABLE_CLOUDS` 和 `ENABLE_CLOUDS_SHADOWING` 控制体积云和云影。主相机固定在 `ro=vec3(-1,4.5,182)` 附近，raymarch 约 128 步，在命中后计算 AO、soft shadow、bump mapping、sky color 和云层混合，并把颜色和 circle-of-confusion alpha 写出。
 
-- bufferReads: 0
-- textureSamples: 7
-- loops: 12
-- noiseMentions: 31
-- raymarchMentions: 3
-- sdfMentions: 8
-- lightingMentions: 9
-- derivativeMentions: 5
+Buffer B 和 Buffer C 分别做横向/纵向 bloom blur。Image pass 根据 Buffer A 的 alpha 做 `farBlur()` 景深，再叠加 Buffer C 的 bloom、vignette 和 ACES tone mapping。它的多 pass 并不是为了反馈模拟，而是为“主渲染 + 可控后处理”服务。
 
-Pass 结构如下：
+Pass 结构：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer02.png | 0:4dfGRr |
+| Image | image | `image.glsl` | 0: buffer `4dXGR8`<br>1: buffer `4sXGR8` | 0: `4dfGRr` |
 | Common | common | `common.glsl` | - | - |
-| Buffer A | buffer | `buffer_a.glsl` | 0:texture /media/a/1f7dca9c22f324751f2a5a59c9b181dfe3b5564a04b724c657732d0bf09c99db.jpg<br>1:buffer /media/previz/buffer00.png | 0:4dXGR8 |
-| Buffer B | buffer | `buffer_b.glsl` | 0:buffer /media/previz/buffer00.png | 0:XsXGR8 |
-| Buffer C | buffer | `buffer_c.glsl` | 0:buffer /media/previz/buffer01.png | 0:4sXGR8 |
+| Buffer A | buffer | `buffer_a.glsl` | 0: texture `1f7d...99db.jpg`<br>1: self buffer `4dXGR8` | 0: `4dXGR8` |
+| Buffer B | buffer | `buffer_b.glsl` | 0: buffer `4dXGR8` | 0: `XsXGR8` |
+| Buffer C | buffer | `buffer_c.glsl` | 0: buffer `XsXGR8` | 0: `4sXGR8` |
 
 ## 重写简介
 
-Paroi Jaune 是一个自然景观场景，包含地形、天空或云层。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Paroi Jaune 是一个黄色岩壁/地貌特写 shader。主 pass 使用噪声导数和 displacement 塑造粗糙岩面，并叠加云层、云影、AO、软阴影和 bump mapping；后续 pass 做 bloom、景深、vignette 与 ACES 调色。适合作为“导数噪声岩石”“景深地貌”“多 pass 后处理”的参考。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 用噪声导数生成 displacement，同时辅助法线和材质粗糙感。
+- 主 pass 输出 circle-of-confusion alpha，后处理 pass 可据此做景深。
+- 体积云可以在主渲染阶段混合，也可以用开关控制性能成本。
+- bloom 分成横向和纵向两层，结构简单且便于调整半径。
+- ACES/filmic tone mapping 能让暖黄色岩壁和高光更稳定。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000116-XdycWG-Paroi_Jaune/thumbnail.jpg
+- 复用受 CC BY-NC-SA 3.0 约束。
+- 性能成本偏高，云层、云影、128 步 raymarch 和后处理叠加后不适合低端设备。
+- 镜头固定，适合作为岩壁风格样本，不是完整开放地形系统。
+- 如果关闭云层，画面构图和阴影气氛会明显变化。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 二次深读时重点拆 `displacement()`、`clouds()`、`shade()` 和 Image pass 的 DOF/Bloom。
+- 可作为“黄色岩壁/火星地貌/噪声导数岩石”的参考样本。
+- 需要抽检不同分辨率下的 bloom 和景深，避免本地查看器缩放后过糊。
 
 ## 结构化初稿来源
 

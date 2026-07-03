@@ -8,69 +8,59 @@ source_url: https://www.shadertoy.com/view/Xd3fR7
 local_folder: assets/love-top-1000/000120-Xd3fR7-Terrian
 thumbnail: assets/love-top-1000/000120-Xd3fR7-Terrian/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_terrian_feedback_cc_by_nc_sa
 draft_source: curation/generated/shaders/Xd3fR7-Terrian.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Terrian 主要归入 water-ocean: 水体 / 海面；cloud-sky-atmosphere: 云 / 天空 / 大气；abstract-pattern: 抽象图案 / 程序纹理。
+这是一个雪山峡谷与水面的自然景观 shader。缩略图呈现远山、峡谷、水面反射和偏冷的天空光，整体更接近“程序地形风景”而不是单纯海面或云层。画面看起来稳定，重点在地形高度、材质分层、水面交界和远景雾化。
 
-原始标签包括：fbm, cloud, water, terrian。
+它适合归入“山地地形”“程序水面”“自然场景合成”“iq/Shane 风格景观”参考组。对人类学习来说，它是一个比较完整的中型自然场景：从高度场、求交、法线、水面、阴影、天空到 vignette 都有覆盖。
 
-原始描述线索：Nothing special, but I have to write some description.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签：fbm, cloud, water, terrian。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
+核心渲染在 Buffer A，Image pass 只采样 Buffer A 并做轻量 vignette。源码注释标注为 CC BY-NC-SA 3.0，并提到受 iq 的 Rainforest 和 Shane 的 Dry Rocky Gorge 启发。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+地形部分由 `noise()`、`cloud()`、`terrian()` 和 `terrian_normal()` 组成，`march_terrian()` 使用 Nimitz 风格的 log-bisection tracing 来找高度场交点，比简单固定步长更稳定。材质上通过高度、坡度和纹理采样混合植被、岩石和雪，`bump_mapping()`/`texcube()` 提供局部细节。
 
-- GLSL 行数：453
-- GLSL 字节数：10874
-- 主要函数名：`bump`, `bump_mapping`, `camera`, `cloud`, `hash1`, `hash2`, `intersect_water`, `mainImage`, `march_terrian`, `noise`, `render_sky`, `render_terrian`, `render_water`, `scene`, `terrian`, `terrian_material`, `terrian_normal`, `terrian_shadow`, `texcube`, `tonemap`, `water`, `water_normal`
+水面由 `water()`、`water_normal()` 和 `intersect_water()` 处理。命中水面后，代码会计算反射、折射、泡沫或水体颜色，并和地形、天空混合。`terrian_shadow()` 提供地形遮挡，天空和雾化部分继承了 iq Rainforest 一类的远景处理思路。
 
-- bufferReads: 0
-- textureSamples: 5
-- loops: 6
-- noiseMentions: 4
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+Buffer A 里还保留了可选 AA/上一帧摄像机缓存逻辑，但当前宏配置下主要表现为单帧渲染。Image pass 不改变空间结构，只负责最终屏幕调色。
 
-Pass 结构如下：
+Pass 结构：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | 1:texture /media/a/3871e838723dd6b166e490664eead8ec60aedd6b8d95bc8e2fe3f882f0fd90f0.jpg<br>0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
+| Image | image | `image.glsl` | 0: buffer `4dXGR8` | 0: `4dfGRr` |
+| Buffer A | buffer | `buffer_a.glsl` | 1: texture `3871...90f0.jpg`<br>0: self buffer `4dXGR8` | 0: `4dXGR8` |
 
 ## 重写简介
 
-Terrian 是一个程序化水体或海面效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading、temporal feedback / accumulation。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Terrian 是一个程序雪山峡谷与水面场景。Buffer A 里完成高度场地形追踪、雪线/岩石/植被材质、水面反射折射、地形阴影和天空雾化，Image pass 只做最终取样和暗角。适合作为“山地高度场”“水面交界”“自然场景材质分层”的中型学习样本。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 高度场地形可用 log-bisection tracing 提高交点稳定性。
+- 地形材质不要只看高度，也要结合坡度、法线、纹理和雪线。
+- 水面单独求交后再与地形/天空合成，结构比把水写进同一个高度场清楚。
+- 远景雾、天空光和 vignette 能显著提高程序地形的空间感。
+- 自反馈 buffer 可以为 AA 或摄像机历史状态预留位置，即使当前版本未完全启用。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000120-Xd3fR7-Terrian/thumbnail.jpg
+- 复用受 CC BY-NC-SA 3.0 约束，商业或闭源场景需要谨慎。
+- `Terrian` 标题拼写保留原作，不代表通用术语。
+- 场景是固定自然镜头，不是可自由编辑的大型地形系统。
+- 代码综合了多个经典景观 shader 思路，作为学习样本很好，直接复制需保留来源和许可判断。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 二次深读可重点拆 `march_terrian()`、水面求交和材质混合。
+- 可作为“地形 + 水面 + 雪线”的基准参考，和 Seascape、Dry Rocky Gorge、Mountains & Lakes 对照学习。
+- 如果后续本地预览出现差异，先检查自反馈 buffer 初始化和 AA 宏。
 
 ## 结构化初稿来源
 
