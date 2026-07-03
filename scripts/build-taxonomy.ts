@@ -1,0 +1,616 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
+import type { KnowledgeRecord } from '../src/knowledge/search.js';
+
+interface TaxonomyNode {
+  id: string;
+  label: string;
+  children?: TaxonomyNode[];
+}
+
+interface TaxonomyFile {
+  schema_version: number;
+  name: string;
+  description: string;
+  roots: TaxonomyNode[];
+}
+
+interface FlatNode {
+  id: string;
+  path: string;
+  label: string;
+  label_path: string;
+  depth: number;
+  parent_path?: string;
+  children: string[];
+}
+
+interface MatchSignal {
+  pattern: RegExp;
+  label: string;
+  weight?: number;
+}
+
+interface Rule {
+  path: string;
+  signals: MatchSignal[];
+  topicBoosts?: string[];
+  inputBoosts?: string[];
+  passBoosts?: string[];
+}
+
+interface RuleResult {
+  path: string;
+  score: number;
+  matched_terms: string[];
+}
+
+interface ClassifiedShader {
+  id: string;
+  name: string;
+  zh_subtitle?: string;
+  author: string;
+  likes: number | null;
+  sequence: number;
+  source_url: string;
+  document_path: string;
+  primary_visual_path: string;
+  primary_visual_label_path: string;
+  secondary_paths: string[];
+  secondary_label_paths: string[];
+  all_paths: string[];
+  confidence: number;
+  evidence: {
+    visual_score: number;
+    matched_terms: string[];
+    topics: string[];
+    shadertoy_tags: string[];
+    pass_types: Record<string, number>;
+    input_types: Record<string, number>;
+    preview_capability?: string;
+    deep_status?: string;
+  };
+}
+
+const repoRoot = resolve(process.cwd());
+const taxonomyFile = resolve(repoRoot, 'curation/knowledge/taxonomy-v2.json');
+const shaderIndexFile = resolve(repoRoot, 'curation/knowledge/generated/shader-index.json');
+const taxonomyOutFile = resolve(repoRoot, 'curation/knowledge/generated/shader-taxonomy.json');
+const treeOutFile = resolve(repoRoot, 'curation/knowledge/generated/taxonomy-tree.json');
+const markdownOutFile = resolve(repoRoot, 'curation/knowledge/taxonomy-map.md');
+
+const visualRules: Rule[] = [
+  { path: 'visual.nature.water.ocean-sea', topicBoosts: ['water-terrain-nature'], signals: terms([['海面|海浪|海洋|大海|\\bsea\\b|ocean|waves?|seascape', 26]]) },
+  { path: 'visual.nature.water.river-lake', topicBoosts: ['water-terrain-nature'], signals: terms([['河流|湖泊|湖水|river|lake|stream', 18]]) },
+  { path: 'visual.nature.water.underwater', signals: terms([['水下|潜水|underwater|submerge|submerged', 18]]) },
+  { path: 'visual.nature.water.rain-droplets', signals: terms([['雨滴|水珠|玻璃水|raindrop|rain drop|droplet|wet glass', 18]]) },
+  { path: 'visual.nature.water.caustics', signals: terms([['焦散|水光|caustic|caustics', 18]]) },
+  { path: 'visual.nature.terrain.mountain-canyon', topicBoosts: ['water-terrain-nature'], signals: terms([['山脉|山地|峡谷|岩壁|mountain|canyon|gorge|valley|rocky', 16]]) },
+  { path: 'visual.nature.terrain.desert-wasteland', signals: terms([['沙漠|荒原|desert|wasteland|dune', 18]]) },
+  { path: 'visual.nature.terrain.snow-ice', signals: terms([['雪地|冰面|冰雪|snow|snowy|ice|icy', 18]]) },
+  { path: 'visual.nature.terrain.cave-rock-wall', signals: terms([['洞穴|岩壁|石壁|cave|rock wall|paroi|cliff', 16]]) },
+  { path: 'visual.nature.sky-atmosphere.cloud-sea', topicBoosts: ['volumetric-clouds'], signals: terms([['云层|云海|云雾|cloud|clouds|cloudy', 24]]) },
+  { path: 'visual.nature.sky-atmosphere.fog-mist', topicBoosts: ['volumetric-clouds'], signals: terms([['雾|烟霾|薄雾|fog|mist|haze|smoke', 16]]) },
+  { path: 'visual.nature.sky-atmosphere.sunset', signals: terms([['日出|日落|夕阳|sunset|sunrise|dawn|dusk', 18]]) },
+  { path: 'visual.nature.sky-atmosphere.aurora', signals: terms([['极光|aurora', 28]]) },
+  { path: 'visual.nature.sky-atmosphere.atmospheric-scattering', topicBoosts: ['volumetric-clouds'], signals: terms([['大气散射|atmosphere|atmospheric|sky rendering', 16]]) },
+  { path: 'visual.nature.vegetation.forest', signals: terms([['森林|树林|forest|tree|trees', 18]]) },
+  { path: 'visual.nature.vegetation.grass', signals: terms([['草地|草|grass|blade', 18]]) },
+  { path: 'visual.nature.vegetation.plants-flowers', signals: terms([['植物|花|花朵|plant|flower|flora', 18]]) },
+  { path: 'visual.cosmic-sci-fi.stars-galaxy', topicBoosts: ['space-energy'], signals: terms([['星空|星系|银河|starfield|stars?|galax|cosmic', 24]]) },
+  { path: 'visual.cosmic-sci-fi.nebula', topicBoosts: ['space-energy'], signals: terms([['星云|nebula', 28]]) },
+  { path: 'visual.cosmic-sci-fi.planet-moon', topicBoosts: ['space-energy'], signals: terms([['行星|卫星|月亮|planet|moon|saturn', 18]]) },
+  { path: 'visual.cosmic-sci-fi.black-hole-gravity', signals: terms([['黑洞|引力|black.?hole|gravity|gravitational', 20]]) },
+  { path: 'visual.cosmic-sci-fi.spacecraft-structure', signals: terms([['飞船|太空结构|spaceship|spacecraft|starship|space station', 18]]) },
+  { path: 'visual.cosmic-sci-fi.energy-laser-plasma', topicBoosts: ['space-energy'], signals: terms([['能量|激光|等离子|闪电|火焰|energy|laser|plasma|lightning|electric|fire|flame|lava', 18]]) },
+  { path: 'visual.material-object.glass-crystal-gem', signals: terms([['玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel', 30]]) },
+  { path: 'visual.material-object.metal-pbr', topicBoosts: ['lighting-materials'], signals: terms([['金属|金属感|metal|metallic|gold|silver', 24]]) },
+  { path: 'visual.material-object.wax-skin-sss', signals: terms([['蜡质|皮肤|次表面|skin|wax', 30]]) },
+  { path: 'visual.material-object.liquid-slime-gel', signals: terms([['液体|黏液|凝胶|\\bslime\\b|\\bgel\\b|\\bliquid\\b', 24]]) },
+  { path: 'visual.material-object.mechanical-device', signals: terms([['机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device', 24]]) },
+  { path: 'visual.material-object.architecture-city-interior', signals: terms([['建筑|城市|室内|走廊|房间|拱门|柱子|architecture|\\bcity\\b|building|\\broom\\b|corridor|temple|castle|\\barch(?:es)?\\b|pillar', 30]]) },
+  { path: 'visual.organic-character.human-face', signals: terms([['人物|人脸|人头|\\bhuman\\b|\\bperson\\b|\\bface\\b|\\bhead\\b|portrait|\\bgirl\\b|\\bboy\\b', 26]]) },
+  { path: 'visual.organic-character.creature-animal', signals: terms([['动物|怪物|生物角色|猫|蜗牛|creature|animal|dragon|fish|rabbit|fox|kitty|kitties|furball|snail', 26]]) },
+  { path: 'visual.organic-character.cell-biological', signals: terms([['细胞|血管|有机结构|\\bcell\\b|biological|organic|organism|vessel|vein', 42]]) },
+  { path: 'visual.organic-character.skeleton-motion', signals: terms([['骨骼|动作|舞蹈|mocap|skeleton|bone|animation|humanimation|dance', 30]]) },
+  { path: 'visual.abstract-pattern.fractal', topicBoosts: ['fractal-folding'], signals: terms([['分形|fractal|mandel|julia|menger|apollonian|kleinian', 20]]) },
+  { path: 'visual.abstract-pattern.kaleidoscope-mirror', signals: terms([['万花筒|镜像|kaleidoscope|mirror|symmetry', 18]]) },
+  { path: 'visual.abstract-pattern.tiling-voronoi', topicBoosts: ['patterns-geometry'], signals: terms([['平铺|truchet|voronoi|tiling|tiles?|cellular|hex', 18]]) },
+  { path: 'visual.abstract-pattern.geometry-array', topicBoosts: ['patterns-geometry'], signals: terms([['几何阵列|几何|geometry|lattice|grid|array|polyhedron|primitive', 14]]) },
+  { path: 'visual.abstract-pattern.noise-texture', topicBoosts: ['procedural-noise'], signals: terms([['噪声纹理|程序纹理|noise texture|procedural texture|fbm|domain warp', 16], ['反应扩散|reaction.?diffusion', 22]]) },
+  { path: 'visual.abstract-pattern.glow-neon-abstract', topicBoosts: ['space-energy'], signals: terms([['发光抽象|霓虹|glow|neon|abstract|orb|vortex', 15]]) },
+  { path: 'visual.postprocess-media.blur-dof-bokeh', signals: terms([['模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field', 20]]) },
+  { path: 'visual.postprocess-media.bloom-glow', signals: terms([['bloom|glow|辉光|光晕', 18]]) },
+  { path: 'visual.postprocess-media.crt-vhs-glitch', signals: terms([['CRT|VHS|VCR|故障|glitch|scanline|old screen|rgb shift', 20]]) },
+  { path: 'visual.postprocess-media.watercolor-sketch-stylization', signals: terms([['水彩|素描|风格化|手绘|watercolor|sketch|stylization|paint|ink|drawing|drawings', 20]]) },
+  { path: 'visual.postprocess-media.pixel-ascii-lofi', signals: terms([['像素|ASCII|低保真|pixel|ascii|lofi|8bit|8-bit', 18]]) },
+  { path: 'visual.postprocess-media.color-tonemapping', signals: terms([['色彩校正|调色|tone.?map|tonemap|color grading|ACES|gamma', 16]]) },
+  { path: 'visual.ui-game-education.font-text', topicBoosts: ['interaction-game-ui'], signals: terms([['字体|文字|\\bfont\\b|\\btext\\b|alphabet|\\bstring\\b|matrix rain|digital rain|代码雨|字符雨', 32]]) },
+  { path: 'visual.ui-game-education.icon-interface', topicBoosts: ['interaction-game-ui'], signals: terms([['图标|界面|\\bUI\\b|\\bGUI\\b|\\binterface\\b|\\bmenu\\b|\\bbutton\\b|\\bpicker\\b', 18]]) },
+  { path: 'visual.ui-game-education.game', topicBoosts: ['interaction-game-ui'], signals: terms([['小游戏|游戏|game|pac.?man|battle|chess|pong', 20]]) },
+  { path: 'visual.ui-game-education.interaction-demo', topicBoosts: ['interaction-game-ui'], signals: terms([['交互演示|interactive|keyboard|mouse|input', 15]]) },
+  { path: 'visual.ui-game-education.tutorial-reference', signals: terms([['教程|课件|技法图鉴|函数|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library', 36]]) },
+];
+
+const techniqueRules: Rule[] = [
+  { path: 'technique.geometry.sdf-raymarching', topicBoosts: ['raymarching-sdf'], signals: terms([['raymarch|sphere.?trac|\\bsdf\\b|distance.?field|距离场|map\\s*\\(', 12]]) },
+  { path: 'technique.geometry.heightfield', signals: terms([['height.?field|height.?map|terrainMap|sea_octave|高度场|地形追踪', 16]]) },
+  { path: 'technique.geometry.analytic-intersection', signals: terms([['ray.?trac|intersect|analytic|解析求交|sphere intersection|plane intersection', 14]]) },
+  { path: 'technique.geometry.voxel-grid', signals: terms([['voxel|DDA|grid traversal|体素|网格遍历', 18]]) },
+  { path: 'technique.geometry.curve-segment', signals: terms([['segment|bezier|curve|line distance|线段距离|曲线', 16]]) },
+  { path: 'technique.geometry.two-d-sdf', signals: terms([['2D SDF|二维 SDF|sdCircle|sdBox|shape function|glyph', 16]]) },
+  { path: 'technique.procedural-signal.hash-random', topicBoosts: ['procedural-noise'], signals: terms([['hash|random|rand\\s*\\(|随机', 12]]) },
+  { path: 'technique.procedural-signal.noise', topicBoosts: ['procedural-noise'], signals: terms([['noise|simplex|perlin|value noise|噪声', 12]]) },
+  { path: 'technique.procedural-signal.fbm', topicBoosts: ['procedural-noise'], signals: terms([['\\bfbm\\b|多层噪声|octave', 16]]) },
+  { path: 'technique.procedural-signal.domain-warp', topicBoosts: ['procedural-noise'], signals: terms([['domain warp|warping|warp|域扭曲', 18]]) },
+  { path: 'technique.procedural-signal.voronoi-cellular', signals: terms([['voronoi|cellular|worley|iqnoise', 18]]) },
+  { path: 'technique.procedural-signal.fractal-folding', topicBoosts: ['fractal-folding'], signals: terms([['fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠', 18]]) },
+  { path: 'technique.rendering-material.normal-shadow-ao', topicBoosts: ['lighting-materials'], signals: terms([['normal|shadow|AO|ambient.?occlusion|法线|阴影|遮蔽', 12]]) },
+  { path: 'technique.rendering-material.reflection-refraction-fresnel', topicBoosts: ['lighting-materials'], signals: terms([['reflection|refraction|fresnel|reflect|refract|反射|折射', 16]]) },
+  { path: 'technique.rendering-material.pbr-brdf', topicBoosts: ['lighting-materials'], signals: terms([['PBR|BRDF|GGX|microfacet|roughness|metallic', 18]]) },
+  { path: 'technique.rendering-material.subsurface-scattering', signals: terms([['subsurface|SSS|translucency|次表面|透光|thickness', 18]]) },
+  { path: 'technique.rendering-material.volumetric-rendering', topicBoosts: ['volumetric-clouds'], signals: terms([['volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射', 16]]) },
+  { path: 'technique.rendering-material.path-tracing', topicBoosts: ['path-tracing'], signals: terms([['path.?trac|monte.?carlo|importance.?sampl|bounce|路径追踪', 20]]) },
+  { path: 'technique.postprocess.blur-gaussian-bokeh', topicBoosts: ['postprocessing'], signals: terms([['blur|gaussian|bokeh|dof|模糊|散景|景深', 18]]) },
+  { path: 'technique.postprocess.bloom-glow', topicBoosts: ['postprocessing'], signals: terms([['bloom|glow|辉光|光晕', 16]]) },
+  { path: 'technique.postprocess.tonemapping', topicBoosts: ['postprocessing'], signals: terms([['tonemap|tone.?map|ACES|gamma|色调映射', 16]]) },
+  { path: 'technique.postprocess.antialiasing', topicBoosts: ['postprocessing'], signals: terms([['anti.?alias|AA|FXAA|抗锯齿', 16]]) },
+  { path: 'technique.postprocess.chromatic-rgb-shift', topicBoosts: ['postprocessing'], signals: terms([['RGB shift|chromatic|色散|色差', 18]]) },
+  { path: 'technique.postprocess.crt-glitch-scanline', topicBoosts: ['postprocessing'], signals: terms([['CRT|glitch|scanline|VHS|VCR|故障|扫描线', 18]]) },
+  { path: 'technique.state-simulation.multi-pass', topicBoosts: ['multi-pass-feedback'], passBoosts: ['buffer'], signals: terms([['buffer [a-d]|multi.?pass|多 pass', 14]]) },
+  { path: 'technique.state-simulation.feedback-buffer', topicBoosts: ['multi-pass-feedback'], signals: terms([['feedback|previous frame|self buffer|上一帧|反馈|texelFetch\\s*\\(\\s*iChannel0', 18]]) },
+  { path: 'technique.state-simulation.temporal-accumulation', topicBoosts: ['multi-pass-feedback'], signals: terms([['temporal|accumulat|reproject|iFrame|时间累积', 16]]) },
+  { path: 'technique.state-simulation.fluid', topicBoosts: ['simulation-fluid'], signals: terms([['fluid|advection|velocity|pressure|navier|流体|速度场|压力场', 18]]) },
+  { path: 'technique.state-simulation.particles', topicBoosts: ['simulation-fluid'], signals: terms([['particle|particles|粒子', 16]]) },
+  { path: 'technique.state-simulation.reaction-diffusion', topicBoosts: ['simulation-fluid'], signals: terms([['reaction.?diffusion|反应扩散', 20]]) },
+  { path: 'technique.state-simulation.cellular-automata', topicBoosts: ['simulation-fluid'], signals: terms([['cellular automata|game of life|元胞自动机|life board', 20]]) },
+  { path: 'technique.media-input.texture-sampling', topicBoosts: ['texture-media'], inputBoosts: ['texture'], signals: terms([['texture\\s*\\(|textureLod|纹理采样|贴图', 10]]) },
+  { path: 'technique.media-input.cubemap', inputBoosts: ['cubemap'], signals: terms([['cubemap|环境贴图', 18]]) },
+  { path: 'technique.media-input.video', inputBoosts: ['video'], signals: terms([['video|视频', 18]]) },
+  { path: 'technique.media-input.music-fft', topicBoosts: ['audio-sound'], inputBoosts: ['music', 'musicstream'], signals: terms([['music|FFT|spectrum|音频|频谱', 18]]) },
+  { path: 'technique.media-input.sound-pass', topicBoosts: ['audio-sound'], passBoosts: ['sound'], signals: terms([['sound pass|mainSound|合成声音', 20]]) },
+  { path: 'technique.media-input.mic-webcam', inputBoosts: ['mic', 'webcam'], signals: terms([['mic|webcam|麦克风|摄像头', 20]]) },
+  { path: 'technique.media-input.keyboard', inputBoosts: ['keyboard'], signals: terms([['keyboard|键盘', 18]]) },
+  { path: 'technique.media-input.mouse', topicBoosts: ['interaction-game-ui'], signals: terms([['mouse|iMouse|鼠标', 14]]) },
+];
+
+function terms(items: Array<[string, number?]>): MatchSignal[] {
+  return items.map(([source, weight]) => ({
+    pattern: new RegExp(source, 'i'),
+    label: signalLabel(source),
+    weight,
+  }));
+}
+
+function signalLabel(source: string): string {
+  return source
+    .replace(/\\b/g, '')
+    .replace(/\\s\*/g, ' ')
+    .replace(/\\s\+/g, ' ')
+    .replace(/\\s/g, ' ')
+    .replace(/\\\(/g, '(')
+    .replace(/\\\)/g, ')')
+    .replace(/\(\?:/g, '(')
+    .replace(/\)\?/g, ')')
+    .replace(/\.\?/g, '')
+    .replace(/[?*]/g, '')
+    .replace(/\\/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function cleanText(value: unknown): string {
+  return String(value ?? '').replace(/\r/g, '').replace(/\s+/g, ' ').trim();
+}
+
+function labelFor(nodeByPath: Map<string, FlatNode>, path: string): string {
+  return nodeByPath.get(path)?.label_path ?? path;
+}
+
+function flattenTaxonomy(taxonomy: TaxonomyFile): Map<string, FlatNode> {
+  const out = new Map<string, FlatNode>();
+
+  function visit(node: TaxonomyNode, parents: TaxonomyNode[]): void {
+    const path = [...parents.map((item) => item.id), node.id].join('.');
+    const labelPath = [...parents.map((item) => item.label), node.label].join(' > ');
+    out.set(path, {
+      id: node.id,
+      path,
+      label: node.label,
+      label_path: labelPath,
+      depth: parents.length,
+      parent_path: parents.length ? parents.map((item) => item.id).join('.') : undefined,
+      children: (node.children ?? []).map((child) => `${path}.${child.id}`),
+    });
+    for (const child of node.children ?? []) visit(child, [...parents, node]);
+  }
+
+  for (const root of taxonomy.roots) visit(root, []);
+  return out;
+}
+
+function recordHaystack(record: KnowledgeRecord): string {
+  return [
+    record.name,
+    record.zh_subtitle ?? '',
+    record.author,
+    record.original_description,
+    ...(record.shadertoy_tags ?? []),
+    record.visual_summary,
+    record.code_understanding,
+    record.rewritten_summary,
+    ...(record.reusable_tips ?? []),
+    ...(record.limitations ?? []),
+    record.deep_status ?? '',
+    ...(record.rights_flags ?? []),
+    Object.keys(record.pass_types ?? {}).join(' '),
+    Object.keys(record.input_types ?? {}).join(' '),
+  ].join('\n');
+}
+
+function visualHaystack(record: KnowledgeRecord): string {
+  return [
+    record.name,
+    record.zh_subtitle ?? '',
+    ...(record.shadertoy_tags ?? []),
+    record.visual_summary,
+    record.rewritten_summary,
+  ].join('\n');
+}
+
+function scoreRule(rule: Rule, record: KnowledgeRecord, haystack: string, includeBoosts = true): RuleResult {
+  let score = 0;
+  const matched = new Set<string>();
+
+  for (const signal of rule.signals) {
+    if (!signal.pattern.test(haystack)) continue;
+    score += signal.weight ?? 10;
+    matched.add(signal.label);
+  }
+
+  if (includeBoosts) {
+    for (const topic of rule.topicBoosts ?? []) {
+      if ((record.topics ?? []).includes(topic)) {
+        score += 8;
+        matched.add(`topic:${topic}`);
+      }
+    }
+
+    for (const inputType of rule.inputBoosts ?? []) {
+      if ((record.input_types?.[inputType] ?? 0) > 0) {
+        score += 12;
+        matched.add(`input:${inputType}`);
+      }
+    }
+
+    for (const passType of rule.passBoosts ?? []) {
+      if ((record.pass_types?.[passType] ?? 0) > 0) {
+        score += 12;
+        matched.add(`pass:${passType}`);
+      }
+    }
+  }
+
+  return { path: rule.path, score, matched_terms: [...matched].sort() };
+}
+
+function scoreRules(
+  rules: Rule[],
+  record: KnowledgeRecord,
+  haystack: string,
+  minScore: number,
+  includeBoosts = true,
+): RuleResult[] {
+  return rules
+    .map((rule) => scoreRule(rule, record, haystack, includeBoosts))
+    .filter((result) => result.score >= minScore)
+    .sort((a, b) => b.score - a.score || a.path.localeCompare(b.path));
+}
+
+function runtimePaths(record: KnowledgeRecord, haystack: string): string[] {
+  const paths = new Set<string>();
+  const inputTypes = record.input_types ?? {};
+  const passTypes = record.pass_types ?? {};
+  const preview = record.preview_capability ?? '';
+
+  if (preview === 'complete') paths.add('runtime.complete-preview');
+  if (preview === 'visual-only') paths.add('runtime.visual-only');
+  if (preview === 'missing-media') paths.add('runtime.missing-media');
+  if (/preview.*issue|local_preview_issue|黑屏|白屏|预览异常/i.test(haystack)) paths.add('runtime.preview-issue');
+
+  const externalInputTypes = Object.keys(inputTypes).filter((type) => type !== 'buffer');
+  if (externalInputTypes.length > 0) paths.add('runtime.external-media');
+  if ((inputTypes.music ?? 0) > 0 || (inputTypes.musicstream ?? 0) > 0 || (passTypes.sound ?? 0) > 0) {
+    paths.add('runtime.audio-dependent');
+  }
+  if ((inputTypes.mic ?? 0) > 0 || (inputTypes.webcam ?? 0) > 0) paths.add('runtime.permission-input');
+  if ((inputTypes.keyboard ?? 0) > 0 || /iMouse|mouse|keyboard|键盘|鼠标/i.test(haystack)) paths.add('runtime.keyboard-mouse');
+  if ((inputTypes.volume ?? 0) > 0 || /volume|sampler3D|BIN|体积资源/i.test(haystack)) paths.add('runtime.volume-resource');
+
+  return [...paths].sort();
+}
+
+function learningPaths(record: KnowledgeRecord, haystack: string, secondaryPaths: string[]): string[] {
+  const paths = new Set<string>();
+  const topics = record.topics ?? [];
+  const passTypes = record.pass_types ?? {};
+
+  if (/tutorial|introduction|basic|beginner|入门|教程|基础/i.test(haystack)) paths.add('learning.beginner');
+  if (/primitive|reference|utility|library|图鉴|函数库|技法/i.test(haystack)) paths.add('learning.reference');
+  if ((record.reusable_tips?.length ?? 0) >= 3) paths.add('learning.recipe');
+  if (/reviewed_/i.test(record.deep_status ?? '') || record.rewritten_summary) paths.add('learning.case-study');
+  if (topics.length >= 8 || (passTypes.buffer ?? 0) >= 3 || topics.includes('path-tracing')) paths.add('learning.advanced');
+  if (topics.includes('optimization-code-golf') || /performance|fast|优化|性能/i.test(haystack)) paths.add('learning.optimization');
+  if (/code.?golf|chars?|字符级|短代码|<\s*\d+\s*char/i.test(haystack)) paths.add('learning.code-golf');
+  if (secondaryPaths.some((path) => path.startsWith('technique.state-simulation.')) || (passTypes.buffer ?? 0) > 0) {
+    paths.add('learning.multi-pass-architecture');
+  }
+  if (topics.includes('audio-sound') || secondaryPaths.some((path) => path.startsWith('technique.media-input.music') || path.endsWith('sound-pass'))) {
+    paths.add('learning.audio-visual');
+  }
+  if (/restricted|版权|不能|CC BY-NC-SA|noncommercial|permission|sole copyright|rights/i.test(haystack)) {
+    paths.add('learning.rights-limited');
+  }
+
+  if (paths.size === 0) paths.add('learning.case-study');
+  return [...paths].sort();
+}
+
+function classify(record: KnowledgeRecord, nodeByPath: Map<string, FlatNode>): ClassifiedShader {
+  const haystack = recordHaystack(record);
+  const visualText = visualHaystack(record);
+  const visualMatches = scoreRules(visualRules, record, visualText, 10, false);
+  const bestVisual = visualMatches[0] ?? {
+    path: 'visual.abstract-pattern.geometry-array',
+    score: 0,
+    matched_terms: ['fallback:default-visual'],
+  };
+  const techniqueMatches = scoreRules(techniqueRules, record, haystack, 12).slice(0, 12);
+  const techniquePaths = techniqueMatches.map((match) => match.path);
+  const secondaryPaths = [
+    ...new Set([
+      ...techniquePaths,
+      ...runtimePaths(record, haystack),
+      ...learningPaths(record, haystack, techniquePaths),
+    ]),
+  ].filter((path) => nodeByPath.has(path)).sort();
+
+  const allPaths = [...new Set([bestVisual.path, ...secondaryPaths])].sort();
+  const confidence = Math.max(0.35, Math.min(0.95, 0.45 + bestVisual.score / 70));
+
+  return {
+    id: record.id,
+    name: record.name,
+    zh_subtitle: record.zh_subtitle,
+    author: record.author,
+    likes: record.likes,
+    sequence: record.sequence,
+    source_url: record.source_url,
+    document_path: record.document_path,
+    primary_visual_path: bestVisual.path,
+    primary_visual_label_path: labelFor(nodeByPath, bestVisual.path),
+    secondary_paths: secondaryPaths,
+    secondary_label_paths: secondaryPaths.map((path) => labelFor(nodeByPath, path)),
+    all_paths: allPaths,
+    confidence: Number(confidence.toFixed(2)),
+    evidence: {
+      visual_score: bestVisual.score,
+      matched_terms: [
+        ...new Set([
+          ...bestVisual.matched_terms,
+          ...techniqueMatches.flatMap((match) => match.matched_terms.slice(0, 2)),
+        ]),
+      ].slice(0, 16),
+      topics: record.topics ?? [],
+      shadertoy_tags: record.shadertoy_tags ?? [],
+      pass_types: record.pass_types ?? {},
+      input_types: record.input_types ?? {},
+      preview_capability: record.preview_capability,
+      deep_status: record.deep_status,
+    },
+  };
+}
+
+function ancestors(path: string): string[] {
+  const parts = path.split('.');
+  const out: string[] = [];
+  for (let index = 1; index <= parts.length; index += 1) out.push(parts.slice(0, index).join('.'));
+  return out;
+}
+
+function increment(map: Record<string, number>, path: string, value = 1): void {
+  map[path] = (map[path] ?? 0) + value;
+}
+
+function buildCounts(records: ClassifiedShader[]): {
+  primary_visual: Record<string, number>;
+  all_paths: Record<string, number>;
+} {
+  const primaryVisual: Record<string, number> = {};
+  const allPaths: Record<string, number> = {};
+  for (const record of records) {
+    for (const path of ancestors(record.primary_visual_path)) increment(primaryVisual, path);
+    for (const path of record.all_paths) {
+      for (const ancestor of ancestors(path)) increment(allPaths, ancestor);
+    }
+  }
+  return { primary_visual: sortObject(primaryVisual), all_paths: sortObject(allPaths) };
+}
+
+function sortObject<T>(input: Record<string, T>): Record<string, T> {
+  return Object.fromEntries(Object.entries(input).sort(([a], [b]) => a.localeCompare(b)));
+}
+
+function renderNodeMarkdown(
+  node: TaxonomyNode,
+  path: string,
+  counts: Record<string, number>,
+  depth = 0,
+): string[] {
+  const current = path ? `${path}.${node.id}` : node.id;
+  const prefix = '  '.repeat(depth);
+  const count = counts[current] ?? 0;
+  const lines = [`${prefix}- ${node.label} (${count})`];
+  for (const child of node.children ?? []) lines.push(...renderNodeMarkdown(child, current, counts, depth + 1));
+  return lines;
+}
+
+function topSamplesByPath(records: ClassifiedShader[], path: string, limit: number): ClassifiedShader[] {
+  const sorted = records
+    .filter((record) => record.primary_visual_path === path || record.primary_visual_path.startsWith(`${path}.`))
+    .sort((a, b) => b.confidence - a.confidence || (b.likes ?? 0) - (a.likes ?? 0) || a.sequence - b.sequence);
+
+  const selected: ClassifiedShader[] = [];
+  const seenBranches = new Set<string>();
+  const parentDepth = path.split('.').length;
+  for (const record of sorted) {
+    const branch = record.primary_visual_path.split('.').slice(0, parentDepth + 1).join('.');
+    if (seenBranches.has(branch)) continue;
+    selected.push(record);
+    seenBranches.add(branch);
+    if (selected.length >= limit) return selected;
+  }
+
+  for (const record of sorted) {
+    if (selected.some((item) => item.id === record.id)) continue;
+    selected.push(record);
+    if (selected.length >= limit) break;
+  }
+
+  return selected;
+}
+
+function markdownDocPath(path: string): string {
+  if (path.startsWith('curation/')) return `../${path.slice('curation/'.length)}`;
+  return path;
+}
+
+function renderMarkdown(taxonomy: TaxonomyFile, records: ClassifiedShader[], counts: ReturnType<typeof buildCounts>): string {
+  const visualRoot = taxonomy.roots.find((root) => root.id === 'visual');
+  const techniqueRoot = taxonomy.roots.find((root) => root.id === 'technique');
+  const runtimeRoot = taxonomy.roots.find((root) => root.id === 'runtime');
+  const learningRoot = taxonomy.roots.find((root) => root.id === 'learning');
+  const mainVisualRows = (visualRoot?.children ?? []).map((node) => {
+    const path = `visual.${node.id}`;
+    return `| ${node.label} | ${counts.primary_visual[path] ?? 0} |`;
+  });
+
+  const sampleRows = [...(visualRoot?.children ?? [])].flatMap((node) => {
+    const path = `visual.${node.id}`;
+    const samples = topSamplesByPath(records, path, 5);
+    return [
+      `### ${node.label}`,
+      '',
+      '| Shader | ID | Likes | 主分类 | 置信度 |',
+      '|---|---|---:|---|---:|',
+      ...samples.map((sample) => `| [${sample.name}](${markdownDocPath(sample.document_path)}) | ${sample.id} | ${sample.likes ?? ''} | ${sample.primary_visual_label_path} | ${sample.confidence} |`),
+      '',
+    ];
+  });
+
+  return [
+    '# Shadertoy 中文树形分类 v2',
+    '',
+    '这份文件由 `npm run taxonomy:build` 生成，用于给 1000 个 shader 提供树形分类浏览入口。',
+    '',
+    '## 原则',
+    '',
+    '- 主分类只放一个 `视觉主体` 路径，回答“人看到的主要是什么”。',
+    '- `技术实现`、`运行能力`、`学习用途` 是多选辅助路径，用于筛选和 AI 检索。',
+    '- 主视觉分类主要来自标题、中文副标题、Shadertoy tags 和视觉摘要；辅助路径会结合原始描述、pass/input 结构和 preview 状态。',
+    '- 现有 `topics` 继续保留；本分类树用于更适合人类学习的层级浏览。',
+    '',
+    '## 总览',
+    '',
+    `- Shader 总数：${records.length}`,
+    `- 有主视觉分类：${records.filter((record) => record.primary_visual_path).length}`,
+    `- 平均辅助路径数：${(records.reduce((sum, record) => sum + record.secondary_paths.length, 0) / records.length).toFixed(1)}`,
+    '',
+    '## 视觉主体一级分类',
+    '',
+    '| 分类 | 数量 |',
+    '|---|---:|',
+    ...mainVisualRows,
+    '',
+    '## 分类树计数',
+    '',
+    '### 视觉主体',
+    '',
+    ...(visualRoot ? renderNodeMarkdown(visualRoot, '', counts.primary_visual) : []),
+    '',
+    '### 技术实现',
+    '',
+    ...(techniqueRoot ? renderNodeMarkdown(techniqueRoot, '', counts.all_paths) : []),
+    '',
+    '### 运行能力',
+    '',
+    ...(runtimeRoot ? renderNodeMarkdown(runtimeRoot, '', counts.all_paths) : []),
+    '',
+    '### 学习用途',
+    '',
+    ...(learningRoot ? renderNodeMarkdown(learningRoot, '', counts.all_paths) : []),
+    '',
+    '## 一级视觉分类代表样本',
+    '',
+    ...sampleRows,
+    '## 机器可读文件',
+    '',
+    '- `generated/shader-taxonomy.json`: 每个 shader 的主视觉路径、辅助路径、置信度和 evidence。',
+    '- `generated/taxonomy-tree.json`: 带计数的分类树，适合前端树形导航。',
+    '- `taxonomy-v2.json`: 分类树源定义。',
+    '',
+  ].join('\n');
+}
+
+async function readJson<T>(file: string): Promise<T> {
+  return JSON.parse(await readFile(file, 'utf8')) as T;
+}
+
+async function writeJson(file: string, value: unknown): Promise<void> {
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
+}
+
+async function main(): Promise<void> {
+  const taxonomy = await readJson<TaxonomyFile>(taxonomyFile);
+  const records = await readJson<KnowledgeRecord[]>(shaderIndexFile);
+  const nodeByPath = flattenTaxonomy(taxonomy);
+  const classified = records.map((record) => classify(record, nodeByPath));
+  const counts = buildCounts(classified);
+  const generatedAt = new Date().toISOString();
+
+  const tree = {
+    schema_version: 1,
+    generated_at: generatedAt,
+    taxonomy_source: 'curation/knowledge/taxonomy-v2.json',
+    node_count: nodeByPath.size,
+    counts,
+    nodes: [...nodeByPath.values()].map((node) => ({
+      ...node,
+      primary_visual_count: counts.primary_visual[node.path] ?? 0,
+      all_path_count: counts.all_paths[node.path] ?? 0,
+    })),
+  };
+
+  await writeJson(taxonomyOutFile, {
+    schema_version: 1,
+    generated_at: generatedAt,
+    taxonomy_source: 'curation/knowledge/taxonomy-v2.json',
+    shader_index_source: 'curation/knowledge/generated/shader-index.json',
+    total: classified.length,
+    counts,
+    records: classified,
+  });
+  await writeJson(treeOutFile, tree);
+  await writeFile(markdownOutFile, renderMarkdown(taxonomy, classified, counts), 'utf8');
+
+  console.log(`[taxonomy:build] classified=${classified.length}`);
+  console.log(`[taxonomy:build] wrote ${taxonomyOutFile.replace(`${repoRoot}\\`, '')}`);
+  console.log(`[taxonomy:build] wrote ${treeOutFile.replace(`${repoRoot}\\`, '')}`);
+  console.log(`[taxonomy:build] wrote ${markdownOutFile.replace(`${repoRoot}\\`, '')}`);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

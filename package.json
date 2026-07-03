@@ -36,6 +36,7 @@
     "knowledge:validate": "tsx scripts/validate-knowledge.ts",
     "knowledge:regression": "tsx scripts/regression-knowledge.ts",
     "knowledge:smoke": "tsx scripts/smoke-knowledge-service.ts",
+    "taxonomy:build": "tsx scripts/build-taxonomy.ts",
     "preview:dev": "vite --host 127.0.0.1 --port 5177",
     "render:samples": "tsx scripts/render-samples.ts",
     "preview:render-samples": "npm run render:samples --",

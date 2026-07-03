@@ -18,6 +18,13 @@ npm run knowledge:build
         +--> generated/topics.json            # topic graph
         +--> learning-map.md                  # human study route
         +--> topics/*.md                      # topic entry pages
+        |
+        v
+npm run taxonomy:build
+        |
+        +--> generated/shader-taxonomy.json   # per-shader Chinese tree classification
+        +--> generated/taxonomy-tree.json     # counted navigation tree
+        +--> taxonomy-map.md                  # human taxonomy browser
 ```
 
 ## Current State
@@ -35,12 +42,15 @@ npm run knowledge:build
 - `generated/shader-subtitles.json`: Chinese subtitles for every shader in the local catalog.
 - `generated/preview-capabilities.json`: per-shader local preview capability matrix.
 - `generated/search-index.json`: weighted term index used by the local query command.
+- `generated/shader-taxonomy.json`: Chinese tree classification for visual subject, technique, runtime and learning use.
+- `generated/taxonomy-tree.json`: counted taxonomy nodes for front-end tree navigation.
 - `npm run knowledge:query -- --q="raymarching tunnel" --limit=8`: retrieve compact context.
 - `npm run knowledge:query -- --topic=raymarching-sdf --limit=12 --json`: machine-readable topic slice.
 
 ## Human Entry Points
 
 - [Learning Map](learning-map.md): staged route from shader basics to multi-pass systems.
+- [Taxonomy Map](taxonomy-map.md): Chinese tree view for browsing the 1000 shader corpus.
 - [AI Context Pack](ai-context-pack.md): compact guide for agents/tools consuming this knowledge base.
 - `topics/*.md`: topic pages with recommended entries and direct links back to deep-dive Markdown.
 
@@ -50,6 +60,7 @@ Run this after adding or editing deep-generated shader notes:
 
 ```powershell
 npm run knowledge:build
+npm run taxonomy:build
 ```
 
 Run a quick local search:

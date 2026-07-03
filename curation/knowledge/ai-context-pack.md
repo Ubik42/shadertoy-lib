@@ -6,8 +6,9 @@ Use this file as the compact operating guide for agents that need to retrieve sh
 
 1. Prefer `npm run knowledge:query` for ad-hoc lookup.
 2. Prefer `generated/shader-index.jsonl` for ingestion into a vector store or external RAG pipeline.
-3. Treat `curation/deep-generated/shaders/*.md` as the human-authored source of truth.
-4. Use `render_sample` and `source_files` from each record when visual or code evidence is required.
+3. Use `generated/shader-taxonomy.json` when the task needs tree navigation, visual categories or front-end filters.
+4. Treat `curation/deep-generated/shaders/*.md` as the human-authored source of truth.
+5. Use `render_sample` and `source_files` from each record when visual or code evidence is required.
 
 ## Record Fields
 
@@ -21,12 +22,19 @@ Use this file as the compact operating guide for agents that need to retrieve sh
 - `rewritten_summary`, `visual_summary`, `code_understanding`, `reusable_tips`, `limitations`, `second_pass_review`: curated analysis sections.
 - `rights_flags`: local reuse and attribution flags extracted from deep status.
 
+## Taxonomy Files
+
+- `generated/shader-taxonomy.json`: one record per shader with `primary_visual_path`, auxiliary paths, confidence and evidence.
+- `generated/taxonomy-tree.json`: flattened tree nodes with visual/all-path counts, suitable for front-end navigation.
+- `taxonomy-map.md`: human-readable Chinese classification map with representative samples.
+
 ## Commands
 
 ```powershell
 npm run knowledge:query -- --q="transparent refraction" --limit=8
 npm run knowledge:query -- --topic=multi-pass-feedback --limit=12
 npm run knowledge:query -- --id=XtyGWD --json
+npm run taxonomy:build
 ```
 
 ## Available Topics
