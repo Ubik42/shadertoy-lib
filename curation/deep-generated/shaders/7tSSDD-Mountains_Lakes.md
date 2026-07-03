@@ -8,25 +8,25 @@ source_url: https://www.shadertoy.com/view/7tSSDD
 local_folder: assets/love-top-1000/000135-7tSSDD-Mountains_Lakes
 thumbnail: assets/love-top-1000/000135-7tSSDD-Mountains_Lakes/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_3_simulation
 draft_source: curation/generated/shaders/7tSSDD-Mountains_Lakes.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Mountains & Lakes 主要归入 water-ocean: 水体 / 海面；cloud-sky-atmosphere: 云 / 天空 / 大气；terrain-nature: 地形 / 自然景观；abstract-pattern: 抽象图案 / 程序纹理；fluid-smoke-particles: 流体 / 烟雾 / 粒子。
+Mountains & Lakes 是一个微缩地形盒/水流模拟 shader：画面像一块漂浮的地形切片，山峰、湖泊、河流和水面高光都在小型 diorama 中展示。缩略图中蓝色水体围绕山地流动，中心有明显旋涡或汇流痕迹。
 
 原始标签包括：terrain, simulation, water, fluid, liquid, river, lake, mountain, diorama。
 
 原始描述线索：Use the mouse to turn around! Super fast even on my slow Pixel 2! Water simulation inspired by this: https://hal.inria.fr/inria-00402079/document
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+这篇不是无限地形，而是 256x256 高度/水量格点模拟，再把结果渲染成一个可鼠标旋转观察的盒状山湖模型。
 
 ## 代码理解
 
-代码结构初判为 multi-buffer renderer，复杂度为 high。
+代码结构为 Common + 四个 buffer 模拟 + Image 渲染，复杂度为 high。Buffer A/C 存 terrain height + water depth，Buffer B/D 存四方向 outflow；Image 读取水位高度场并做盒体内的 terrain/water height tracing。
 
-主要技术归类为：height-field: height-field / terrain tracing；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+主要技术归类为：heightfield terrain、grid water simulation、outflow hydraulic model、ping-pong buffers、diorama rendering、box intersection、heightfield raymarching、mouse orbit camera、CC BY-NC-SA 3.0。
 
 - GLSL 行数：502
 - GLSL 字节数：13230
@@ -52,29 +52,41 @@ Pass 结构如下：
 | Buffer C | buffer | `buffer_c.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png | 0:4sXGR8 |
 | Buffer D | buffer | `buffer_d.glsl` | 1:buffer /media/previz/buffer01.png<br>0:buffer /media/previz/buffer02.png | 0:XdfGR8 |
 
+核心链路：
+
+- `Common` 固定模拟贴图大小为 256，并定义地形转场、水流衰减、流量强度、最小流量和初始水位。
+- Buffer A 生成随时间在不同 noise seed 间平滑转场的 terrain elevation，并根据上一组 outflow 计算新的 water depth。
+- Buffer B 读取当前 height/water，对东西南北四个方向计算 `(terrain+water)` 高差，得到四通道 outflow，并限制总流量不超过当前水量。
+- Buffer C/D 对水位和 outflow 再做一轮同类更新，相当于每帧跑两步水流传播，提高小分辨率下的动态速度。
+- Image 的 `getHeight` 从 buffer 中读 `terrain` 和 `terrain+water` 两个高度；`getNormal` 用邻近高度差估计地形或水面法线。
+- `Render` 先用 `boxIntersection` 与地形盒相交，再分别 march terrain height 和 water height；水下段用蓝色 fog 混合，水面加镜面高光。
+- `terrainColor` 用法线斜率区分草地/悬崖，按高度加雪，并叠加一张外部纹理；鼠标控制相机绕盒体旋转。
+
 ## 重写简介
 
-Mountains & Lakes 是一个程序化水体或海面效果。代码结构属于 multi-buffer renderer，主要技术线索包括 height-field / terrain tracing、procedural noise / fbm、lighting / material shading、temporal feedback / accumulation。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把水流模型压缩在 256x256 高度图上，通过四方向 outflow 做湖泊和河流传播，再把模拟结果作为 heightfield 渲染。对知识库来说，它比普通山水图更适合作为“格点水流模拟 + 高度场渲染”的案例。
 
 ## 可复用技巧
 
-- 用高度场求交和法线估计构造地形、水面或海面。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 用 RGBA 存四方向 outflow，下一步用邻格反向通道累计 inflow，是网格水流模拟的直观结构。
+- `terrain height` 和 `water depth` 分开存，渲染时再组合成 `terrain+water`，便于分别算地面和水面。
+- 在低分辨率模拟上每帧跑两轮 update，可以用较低成本获得更快的水流反馈。
+- 把模拟结果限制在一个 box diorama 中，能避免无限地形渲染成本，同时更容易展示水位剖面。
+- 鼠标 orbit camera 对教学很有用，可以从不同角度观察地形、水面和切面。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，复用时要保留非商业和相同方式共享限制。
+- 模拟分辨率固定 256，水流是简化 outflow 模型，不含真实侵蚀、蒸发或复杂边界条件。
+- 地形每 5 秒在 noise seed 间转场，会改变水流基础地貌；适合 demo，不是稳定地图。
+- Image pass 的 terrain/water marching 只针对盒体内部高度场，不能直接变成开放世界地形 renderer。
 - thumbnail: assets/love-top-1000/000135-7tSSDD-Mountains_Lakes/thumbnail.jpg
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- Web 查看器应把它标为 simulation + CC BY-NC-SA 3.0。
+- 可和 Fluid solver、Biological Particles、My virtual slime molds 对照，整理“连续流体 vs 格点水流 vs 粒子/黏菌”的差异。
+- 如果做教学图，建议画出 Buffer A/B/C/D 的 ping-pong 数据流。
 
 ## 结构化初稿来源
 

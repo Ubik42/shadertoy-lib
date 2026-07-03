@@ -8,25 +8,25 @@ source_url: https://www.shadertoy.com/view/WdBGDm
 local_folder: assets/love-top-1000/000137-WdBGDm-Everything_s_A_Caustic
 thumbnail: assets/love-top-1000/000137-WdBGDm-Everything_s_A_Caustic/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_sound_simulation
 draft_source: curation/generated/shaders/WdBGDm-Everything_s_A_Caustic.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Everything's A Caustic 主要归入 water-ocean: 水体 / 海面。
+Everything's A Caustic 是一个水面焦散/折射光纹效果：画面像从水下看见漂浮剪影，周围是随流体坡度变化的亮色网状 caustics。缩略图中的主体不是海面几何，而是由模拟场驱动的折射亮纹和中心暗影。
 
 原始标签包括：physics, caustic。
 
 原始描述线索：As I gaze upon the splendor around me, I realize that I can only see the songs of electrons as they dance in imperfect harmony.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+这篇同时包含 Sound pass。视觉和声音都完全程序生成，音频不是外部 musicstream，而是 shader 内用随机音符与调制振荡器生成的合成音乐。
 
 ## 代码理解
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。
+代码结构为四个 feedback buffer + Image + Sound，复杂度为 high。Buffer A/B 维护流体与折射坡度，Buffer C 把坡度转换成多波长焦散强度，Buffer D 记录鼠标拖动，Image 做中心辐射式合成，Sound 生成随机和弦/旋律。
 
-主要技术归类为：lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+主要技术归类为：fluid feedback、caustic approximation、slope-to-normal refraction、multi-buffer simulation、mouse force injection、temporal accumulation、radial blur composition、procedural sound synthesis。
 
 - GLSL 行数：194
 - GLSL 字节数：5383
@@ -52,27 +52,41 @@ Pass 结构如下：
 | Buffer D | buffer | `buffer_d.glsl` | 0:buffer /media/previz/buffer03.png | 0:XdfGR8 |
 | Sound | sound | `sound.glsl` | - | - |
 
+核心链路：
+
+- Buffer A 是流体状态更新。`T(U)=A(B(U).xy)` 通过 Buffer B 里的回溯坐标采样上一帧状态，然后用上下左右邻域更新速度、压力/高度和旋度类分量。
+- Buffer D 保存鼠标当前位置和上一位置；Buffer A 用线段距离 `ln(U, mo.xy, mo.zw)` 在鼠标拖动路径附近注入速度扰动。
+- Buffer B 从 Buffer A 的速度场做两步反向追踪，输出 `C.xy=U` 作为下一帧回溯坐标，同时把 `A.z` 的梯度写入 `C.zw`，供焦散法线使用。
+- Buffer C 把 `B(U).zw` 解释成折射法线坡度，对多个 `mu` 值计算从水面到观察点/光源的线段距离衰减，形成 RGB 分离的 caustic intensity；大分辨率下还会和上一帧 C 混合做积累。
+- Image 以鼠标或屏幕中心为中心，对 Buffer C 做 9 次沿径向偏移采样，叠加出“从中心向外散开的水下亮纹”。
+- Sound 里 `X` 是带包络的调制振荡器，`hash31` 决定每秒根音、细分节奏和音符，`mainSound` 循环 15 个声部生成双声道合成音。
+
 ## 重写简介
 
-Everything's A Caustic 是一个程序化水体或海面效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 lighting / material shading、temporal feedback / accumulation、simulation / iterative state、audio / sound reactive。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Everything's A Caustic 是一个“流体场驱动焦散”的多 pass shader。它没有真实追踪光线穿过水面，而是把流体梯度当作折射法线，用局部线段距离和多波长加权近似 caustic，然后通过反馈和径向合成增强水下观感。Sound pass 让它成为完整的 audiovis 样本。
 
 ## 可复用技巧
 
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
+- 用一个 buffer 存 advected coordinate，另一个 buffer 存物理状态，可以把半拉格朗日回溯和状态更新拆开。
+- 焦散可以不做真实 photon tracing，先从水面坡度估计折射方向，再用局部距离衰减近似高亮线。
+- 多个折射率参数分别映射到 RGB，可以低成本产生色散感。
+- 鼠标拖动路径可通过线段距离注入力，比只在当前鼠标点注入更连续。
+- Sound pass 可作为“纯时间函数生成音乐”的参考，不依赖外部音频资源。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 焦散是视觉近似，不是能量守恒的物理 caustics。
+- 依赖多 pass feedback；本地预览器必须正确处理 Buffer A/B/C/D 的上一帧读取。
+- Sound pass 需要 WebAudio/离线音频支持；静态截图只能验证视觉，不能验证合成音乐。
+- 参数命名极短，教学时应按 pass 状态图解释，而不是直接让人读变量名。
 - thumbnail: assets/love-top-1000/000137-WdBGDm-Everything_s_A_Caustic/thumbnail.jpg
 - no external media dependency detected
-- contains sound pass; visual-only renderer will not fully validate it
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地 viewer 可给这篇标注“sound + simulation”，并在详情中展示 Sound pass 入口。
+- 适合和水面 caustics、fluid solver、audio shader 三类专题交叉索引。
+- 如果后续录制样本，应同时输出几秒视频和音频波形，静态图不足以表达反馈演化。
 
 ## 结构化初稿来源
 

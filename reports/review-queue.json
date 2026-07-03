@@ -5,27 +5,27 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 433,
+    "queued_count": 432,
     "p0": 1,
     "p1": 134,
-    "p2": 298
+    "p2": 297
   },
   "counts_by_category": {
-    "complex-technique": 315,
-    "multi-pass-feedback": 249,
+    "complex-technique": 314,
+    "multi-pass-feedback": 248,
     "top-200-audit": 200,
     "second-pass-reviewed": 162,
     "preview-capability-gap": 138,
-    "media-runtime-audit": 123,
+    "media-runtime-audit": 122,
     "interaction-audit": 76,
     "missing-media": 73,
     "preview-or-render-issue": 52,
-    "rights-risk-review": 21
+    "rights-risk-review": 22
   },
   "counts_by_priority": {
     "P0": 1,
     "P1": 134,
-    "P2": 298
+    "P2": 297
   },
   "queue": [
     {
@@ -7034,7 +7034,7 @@
     {
       "id": "WdBGDm",
       "name": "Everything's A Caustic",
-      "zh_subtitle": "程序化水体或海面效果",
+      "zh_subtitle": "“流体场驱动焦散”的多 pass shader",
       "author": "wyatt",
       "likes": 137,
       "sequence": 753,
@@ -7054,17 +7054,22 @@
       "document_path": "curation/deep-generated/shaders/WdBGDm-Everything_s_A_Caustic.md",
       "local_folder": "assets/love-top-1000/000137-WdBGDm-Everything_s_A_Caustic",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code_sound_simulation",
       "preview_capability": "complete",
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "water-terrain-nature",
         "lighting-materials",
+        "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
         "audio-sound",
-        "texture-media"
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
       ],
       "pass_types": {
         "buffer": 4,
@@ -7075,49 +7080,65 @@
         "buffer": 12
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": false
     },
     {
-      "id": "t3cfWf",
-      "name": "Music - Always With Me",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
-      "author": "iq",
-      "likes": 137,
-      "sequence": 760,
+      "id": "7tSSDD",
+      "name": "Mountains & Lakes",
+      "zh_subtitle": "Mountains & Lakes 是一个“可看见边界的水文模...",
+      "author": "xjorma",
+      "likes": 135,
+      "sequence": 771,
       "priority": "P1",
       "score": 38,
       "categories": [
         "complex-technique",
-        "media-runtime-audit",
-        "multi-pass-feedback"
+        "multi-pass-feedback",
+        "rights-risk-review"
       ],
       "reasons": [
         "Simulation / fluid topic needs second-pass explanation.",
         "Multi-pass feedback or two-plus buffer passes.",
-        "Contains sound pass; needs audio render/listening sample."
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Rights/status flags require reuse caution."
       ],
-      "source_url": "https://www.shadertoy.com/view/t3cfWf",
-      "document_path": "curation/deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md",
-      "local_folder": "assets/love-top-1000/000137-t3cfWf-Music_-_Always_With_Me",
+      "source_url": "https://www.shadertoy.com/view/7tSSDD",
+      "document_path": "curation/deep-generated/shaders/7tSSDD-Mountains_Lakes.md",
+      "local_folder": "assets/love-top-1000/000135-7tSSDD-Mountains_Lakes",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code_cc_by_nc_sa_3_simulation",
       "preview_capability": "complete",
       "topics": [
         "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
         "lighting-materials",
         "multi-pass-feedback",
         "simulation-fluid",
-        "audio-sound",
-        "texture-media"
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
       ],
       "pass_types": {
-        "image": 1,
-        "sound": 1
+        "buffer": 4,
+        "common": 1,
+        "image": 1
       },
-      "input_types": {},
+      "input_types": {
+        "buffer": 9,
+        "texture": 1
+      },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "cc_by_nc_sa",
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": false
     },
     {
@@ -11312,7 +11333,7 @@
     {
       "id": "XlsBDf",
       "name": "Fluid solver",
-      "zh_subtitle": "流体、烟雾或粒子类动态效果",
+      "zh_subtitle": "压缩到单 buffer 的流体模拟参考",
       "author": "davidar",
       "likes": 135,
       "sequence": 767,
@@ -11331,7 +11352,7 @@
       "document_path": "curation/deep-generated/shaders/XlsBDf-Fluid_solver.md",
       "local_folder": "assets/love-top-1000/000135-XlsBDf-Fluid_solver",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code_simulation",
       "preview_capability": "complete",
       "topics": [
         "raymarching-sdf",
@@ -11340,6 +11361,7 @@
         "lighting-materials",
         "multi-pass-feedback",
         "simulation-fluid",
+        "interaction-game-ui",
         "texture-media",
         "optimization-code-golf"
       ],
@@ -11351,65 +11373,15 @@
         "buffer": 2
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "7tSSDD",
-      "name": "Mountains & Lakes",
-      "zh_subtitle": "Mountains & Lakes 是一个程序化水体或海面效果",
-      "author": "xjorma",
-      "likes": 135,
-      "sequence": 771,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
+      "rights_flags": [
+        "reviewed_visual_and_code"
       ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/7tSSDD",
-      "document_path": "curation/deep-generated/shaders/7tSSDD-Mountains_Lakes.md",
-      "local_folder": "assets/love-top-1000/000135-7tSSDD-Mountains_Lakes",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 9,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
       "second_pass_reviewed": false
     },
     {
       "id": "WtBcDG",
       "name": "My virtual slime molds",
-      "zh_subtitle": "流体、烟雾或粒子类动态效果",
+      "zh_subtitle": "二维黏菌反馈系统",
       "author": "michael0884",
       "likes": 133,
       "sequence": 787,
@@ -11428,17 +11400,19 @@
       "document_path": "curation/deep-generated/shaders/WtBcDG-My_virtual_slime_molds.md",
       "local_folder": "assets/love-top-1000/000133-WtBcDG-My_virtual_slime_molds",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code_simulation",
       "preview_capability": "complete",
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
         "lighting-materials",
         "multi-pass-feedback",
         "simulation-fluid",
-        "audio-sound",
-        "texture-media"
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
       ],
       "pass_types": {
         "buffer": 2,
@@ -11449,7 +11423,9 @@
         "buffer": 4
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": false
     },
     {

@@ -8,25 +8,25 @@ source_url: https://www.shadertoy.com/view/t3cfWf
 local_folder: assets/love-top-1000/000137-t3cfWf-Music_-_Always_With_Me
 thumbnail: assets/love-top-1000/000137-t3cfWf-Music_-_Always_With_Me/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_sound_fanart_rights_sensitive
 draft_source: curation/generated/shaders/t3cfWf-Music_-_Always_With_Me.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Music - Always With Me 主要归入 uncategorized: 未归类视觉效果。
+Music - Always With Me 是一个手工矢量化动画静帧 + 程序钢琴音乐 shader。缩略图是《千与千寻》风格的近景人物画面：两张脸、眼泪、扁平色块和清晰线稿。它不是 3D 程序几何，而是把一张图手工转换成 Bezier path 后在 fragment shader 中重绘。
 
 原始标签包括：2d, sound, music, vectors, piano, movie, svg, ghibili。
 
 原始描述线索：One of my favorite songs and films.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+代码注释说明画面来自手工 InkScape 矢量化，音乐是 “Always With Me” from “Spirited Away”，MIDI performance by Youmi Kimura 并经过作者修改。因此知识库中应把它作为“shader 内矢量图渲染 + 程序钢琴合成”的机制样本，版权层面只做学习记录。
 
 ## 代码理解
 
-代码结构初判为 image + sound，复杂度为 high。
+代码结构为 Image + Sound，复杂度为 high。Image pass 渲染压缩在整型数组中的矢量图；Sound pass 解码乐谱并用物理近似钢琴模型合成双声道声音。
 
-主要技术归类为：sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；audio-reactive: audio / sound reactive。
+主要技术归类为：procedural vector image、Bezier SDF antialiasing、winding fill、encoded SVG-like paths、procedural piano synthesis、encoded MIDI score、sound pass、fan-art rights-sensitive。
 
 - GLSL 行数：588
 - GLSL 字节数：57420
@@ -48,28 +48,41 @@ Pass 结构如下：
 | Image | image | `image.glsl` | - | 0:4dfGRr |
 | Sound | sound | `sound.glsl` | - | - |
 
+核心链路：
+
+- Image 注释写明：矢量图由 845 个 cubic Bezier、116 条 path 组成，编码在 2999 个整数中，未做复杂压缩。
+- `getNode` 从整型 path data 中用 bit 操作解出坐标；每条 path 的第一个 int 同时存 Bezier 数量和颜色。
+- `evalBezier` 计算三次 Bezier 点，`bezier` 将曲线细分成 10 段，用 `line` 同时更新最近距离和 winding number。
+- `mainImage` 对每条 path 先做 bounding box 剔除，再计算当前像素到 path 的距离/内外关系，用 `smoothstep` 做 SDF 抗锯齿填充；最后加轻微 zoom animation 和 letterbox。
+- Sound 中 `piano` 从 MIDI key 计算频率，加入钢琴 stretch tuning、Fletcher stiff string inharmonicity、1 到 24 次谐波、敲弦位置衰减、双/三弦 detune、短暂 FM 和 hammer kick。
+- `kMusic[1573]` 存编码乐谱；`play` 逐项解码 delta time、sustain、MIDI note 和力度扰动，累加所有已经发生且仍在衰减的音符；`mainSound` 输出 `0.3*play(time)`。
+
 ## 重写简介
 
-Music - Always With Me 是一个以程序几何为核心的三维 shader。代码结构属于 image + sound，主要技术线索包括 SDF / distance field、lighting / material shading、temporal feedback / accumulation、simulation / iterative state。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SVG/Bezier 图像打包成 GLSL 常量数组并用 SDF 抗锯齿重绘”；音频上展示“如何不用外部音频，仅用乐谱数组和物理近似钢琴模型生成完整音乐”。它是 audiovis shader，但不是可自由复用的素材库条目。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
+- 静态矢量插画可以编码成 path 数组，shader 端用 Bezier 距离和 winding number 实时填色。
+- 每条 path 先做 bounding box 剔除，可以避免对所有 Bezier 都计算距离。
+- SDF 距离 + winding fill 适合在 fragment shader 中做干净的线稿/扁平色块抗锯齿。
+- 乐谱可用 delta/sustain/note 的紧凑整数格式存储，在 Sound pass 中按时间流式解码。
+- 程序钢琴可从谐波、非谐性、阻尼、弦组 detune 和 hammer transient 近似，而不是只用单个 sine。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 画面和音乐都来自明确的电影/歌曲 fan-art 语境；知识库中只作为本地学习材料和机制分析，不作为可复用素材或训练语料。
+- Image pass 的 path data 是针对这张图手工生成的，换图需要重新矢量化和编码。
+- Sound pass 虽然纯程序生成，但乐谱来源和旋律本身需要单独考虑版权。
+- 作者注释也说明钢琴模拟听感仍偏木琴，缺少桥/琴体共振；音色学习价值高，但不是高保真物理钢琴。
 - thumbnail: assets/love-top-1000/000137-t3cfWf-Music_-_Always_With_Me/thumbnail.jpg
 - no external media dependency detected
-- contains sound pass; visual-only renderer will not fully validate it
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- Web 查看器应给这篇显示 sound pass 播放入口，同时标出 rights-sensitive。
+- 可拆成两个学习条目：`Bezier path SDF rendering` 和 `procedural piano from encoded score`。
+- 若后续做相似检索，应该和 SVG/vector shader、sound shader、fan-art rights-risk 分别关联。
 
 ## 结构化初稿来源
 

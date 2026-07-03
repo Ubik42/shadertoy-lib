@@ -5,17 +5,17 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 272,
-    "p0": 34,
+    "queued_count": 267,
+    "p0": 29,
     "p1": 107,
     "p2": 131
   },
   "counts_by_category": {
     "new-batch-tail": 134,
-    "complex-technique": 127,
-    "new-batch-mid-ranked": 122,
-    "multi-pass-feedback": 96,
-    "audio-runtime": 19,
+    "complex-technique": 122,
+    "new-batch-mid-ranked": 117,
+    "multi-pass-feedback": 91,
+    "audio-runtime": 17,
     "new-batch-top-ranked": 16,
     "preview-gap": 11,
     "interaction": 9,
@@ -23,238 +23,11 @@
     "missing-media": 2
   },
   "counts_by_priority": {
-    "P0": 34,
+    "P0": 29,
     "P1": 107,
     "P2": 131
   },
   "queue": [
-    {
-      "id": "WdBGDm",
-      "name": "Everything's A Caustic",
-      "zh_subtitle": "程序化水体或海面效果",
-      "author": "wyatt",
-      "likes": 137,
-      "sequence": 753,
-      "priority": "P0",
-      "score": 70,
-      "categories": [
-        "audio-runtime",
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-mid-ranked"
-      ],
-      "reasons": [
-        "Middle of newly expanded corpus (sequence 753).",
-        "Simulation / fluid draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown.",
-        "Contains sound pass; first analysis should describe audio output."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WdBGDm",
-      "document_path": "curation/deep-generated/shaders/WdBGDm-Everything_s_A_Caustic.md",
-      "local_folder": "assets/love-top-1000/000137-WdBGDm-Everything_s_A_Caustic",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "audio-sound",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {
-        "buffer": 12
-      },
-      "missing_media_inputs": []
-    },
-    {
-      "id": "t3cfWf",
-      "name": "Music - Always With Me",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
-      "author": "iq",
-      "likes": 137,
-      "sequence": 760,
-      "priority": "P0",
-      "score": 70,
-      "categories": [
-        "audio-runtime",
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-mid-ranked"
-      ],
-      "reasons": [
-        "Middle of newly expanded corpus (sequence 760).",
-        "Simulation / fluid draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown.",
-        "Contains sound pass; first analysis should describe audio output."
-      ],
-      "source_url": "https://www.shadertoy.com/view/t3cfWf",
-      "document_path": "curation/deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md",
-      "local_folder": "assets/love-top-1000/000137-t3cfWf-Music_-_Always_With_Me",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "audio-sound",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": []
-    },
-    {
-      "id": "XlsBDf",
-      "name": "Fluid solver",
-      "zh_subtitle": "流体、烟雾或粒子类动态效果",
-      "author": "davidar",
-      "likes": 135,
-      "sequence": 767,
-      "priority": "P0",
-      "score": 70,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-mid-ranked"
-      ],
-      "reasons": [
-        "Middle of newly expanded corpus (sequence 767).",
-        "Simulation / fluid draft needs first-pass source explanation.",
-        "Volumetric/cloud/scattering draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XlsBDf",
-      "document_path": "curation/deep-generated/shaders/XlsBDf-Fluid_solver.md",
-      "local_folder": "assets/love-top-1000/000135-XlsBDf-Fluid_solver",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "texture-media",
-        "optimization-code-golf"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": []
-    },
-    {
-      "id": "7tSSDD",
-      "name": "Mountains & Lakes",
-      "zh_subtitle": "Mountains & Lakes 是一个程序化水体或海面效果",
-      "author": "xjorma",
-      "likes": 135,
-      "sequence": 771,
-      "priority": "P0",
-      "score": 70,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-mid-ranked"
-      ],
-      "reasons": [
-        "Middle of newly expanded corpus (sequence 771).",
-        "Simulation / fluid draft needs first-pass source explanation.",
-        "Volumetric/cloud/scattering draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/7tSSDD",
-      "document_path": "curation/deep-generated/shaders/7tSSDD-Mountains_Lakes.md",
-      "local_folder": "assets/love-top-1000/000135-7tSSDD-Mountains_Lakes",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 9,
-        "texture": 1
-      },
-      "missing_media_inputs": []
-    },
-    {
-      "id": "WtBcDG",
-      "name": "My virtual slime molds",
-      "zh_subtitle": "流体、烟雾或粒子类动态效果",
-      "author": "michael0884",
-      "likes": 133,
-      "sequence": 787,
-      "priority": "P0",
-      "score": 70,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-mid-ranked"
-      ],
-      "reasons": [
-        "Middle of newly expanded corpus (sequence 787).",
-        "Simulation / fluid draft needs first-pass source explanation.",
-        "Volumetric/cloud/scattering draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WtBcDG",
-      "document_path": "curation/deep-generated/shaders/WtBcDG-My_virtual_slime_molds.md",
-      "local_folder": "assets/love-top-1000/000133-WtBcDG-My_virtual_slime_molds",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "audio-sound",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4
-      },
-      "missing_media_inputs": []
-    },
     {
       "id": "mlsSWH",
       "name": "Visualizing Curl Noise",

@@ -8,25 +8,25 @@ source_url: https://www.shadertoy.com/view/XlsBDf
 local_folder: assets/love-top-1000/000135-XlsBDf-Fluid_solver
 thumbnail: assets/love-top-1000/000135-XlsBDf-Fluid_solver/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_simulation
 draft_source: curation/generated/shaders/XlsBDf-Fluid_solver.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Fluid solver 主要归入 fluid-smoke-particles: 流体 / 烟雾 / 粒子。
+Fluid solver 是一个单反馈缓冲的彩色 Navier-Stokes 流体演示。缩略图显示的是黑底上大块 RGB 流动旋涡，颜色主要来自速度方向，亮度来自被注入的 ink/dye。
 
 原始标签包括：fluid。
 
 原始描述线索：Single-pass Navier-Stokes solver, from [url=https://hal.inria.fr/inria-00596050/document]Simple and Fast Fluids[/url]
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它适合作为“最小单 buffer 流体 solver”学习样本：一个 Buffer A 同时保存速度、密度/压力和染料，Image 只负责把速度方向和墨水量映射成颜色。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
+代码结构为 self-feedback Buffer A + Image，复杂度为 medium。Buffer A 是流体求解器；Image pass 不参与模拟。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；texture-sampling: texture / media sampling。
+主要技术归类为：single-buffer fluid solver、semi-Lagrangian advection、Navier-Stokes approximation、velocity/density/ink state、simplex-noise pen source、pressure-gradient divergence correction、diffusion/viscosity、color-by-velocity。
 
 - GLSL 行数：141
 - GLSL 字节数：3568
@@ -48,28 +48,42 @@ Pass 结构如下：
 | Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
 | Buf A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
 
+核心链路：
+
+- Buffer A 的状态 `c.xy` 是速度，`c.z` 用作局部流体密度/压力场，`c.w` 是 ink/dye 强度。
+- 首 10 帧初始化为 `vec4(0,0,1,0)`，给密度一个稳定基线。
+- 每帧读取上下左右邻域，计算 laplacian、x/y 差分和速度散度 `div`。
+- `c.z -= dt*(dx.z*c.x + dy.z*c.y + div*c.z)` 做质量守恒的 Euler 步进。
+- `c.xyw = T(p - dt*c.xy).xyw` 做半拉格朗日 advection，把速度和 ink 从上一帧回溯位置取回。
+- `c.xyw += dt * vec3(nu,nu,kappa) * laplacian.xyw` 加黏性/扩散，`c.xy -= K * vec2(dx.z,dy.z)` 用密度/压力梯度压低散度。
+- `pen(iTime)` 用 3D simplex noise 生成移动注入点，并根据当前和上一时刻位置差注入速度与染料。
+- Image pass 用 `atan(c.y,c.x)` 映射速度方向到彩虹色，再乘以 `c.w/5`，最后叠加 `c.z` 的密度亮度。
+
 ## 重写简介
 
-Fluid solver 是一个流体、烟雾或粒子类动态效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 procedural noise / fbm、volumetric rendering、temporal feedback / accumulation、simulation / iterative state。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Fluid solver 是一个压缩到单 buffer 的流体模拟参考。它不追求高精度压力投影，而是把 advection、扩散、密度修正、压力梯度修正和移动源都放在一个 pass 内，适合作为前端或 shader 实验中的“够用型流体彩色背景”基础。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
+- 将速度、压力/密度、染料打包进 RGBA，可以用一个 feedback texture 完成基础流体。
+- 半拉格朗日回溯 `T(p - dt*c.xy)` 是稳定流动感的核心，适合低成本实现。
+- 用移动噪声点作为持续注入源，比固定鼠标点更适合自动 demo。
+- 速度方向转 hue、染料转亮度，是快速可视化流体向量场的常用方式。
+- 单 buffer solver 适合做教学或装饰背景，但不要把它当作严格物理模拟。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 压力投影非常近似，没有多次 Jacobi/Poisson 迭代，长时间运行会有数值伪影。
+- 没有鼠标交互，源点由 simplex noise 自动驱动。
+- 状态全在一个 buffer 中，调参时速度、密度和染料容易相互影响。
 - thumbnail: assets/love-top-1000/000135-XlsBDf-Fluid_solver/thumbnail.jpg
 - no external media dependency detected
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 适合加入“fluid solver minimal forms”专题，和多 pass 流体、reaction-diffusion、slime mold 区分。
+- 如果做前端实验，可先复制状态布局和色彩映射，再决定是否升级压力求解。
+- 本地预览要观察 10 帧后状态是否开始演化，首帧附近看不到最终效果。
 
 ## 结构化初稿来源
 
