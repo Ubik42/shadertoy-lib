@@ -5,14 +5,14 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 432,
+    "queued_count": 433,
     "p0": 1,
     "p1": 134,
-    "p2": 297
+    "p2": 298
   },
   "counts_by_category": {
-    "complex-technique": 314,
-    "multi-pass-feedback": 248,
+    "complex-technique": 315,
+    "multi-pass-feedback": 249,
     "top-200-audit": 200,
     "second-pass-reviewed": 162,
     "preview-capability-gap": 138,
@@ -20,12 +20,12 @@
     "interaction-audit": 76,
     "missing-media": 73,
     "preview-or-render-issue": 52,
-    "rights-risk-review": 20
+    "rights-risk-review": 21
   },
   "counts_by_priority": {
     "P0": 1,
     "P1": 134,
-    "P2": 297
+    "P2": 298
   },
   "queue": [
     {
@@ -11207,7 +11207,7 @@
     {
       "id": "3tBGzh",
       "name": "Biological Particles",
-      "zh_subtitle": "流体、烟雾或粒子类动态效果",
+      "zh_subtitle": "高度压缩的多缓冲生态模拟",
       "author": "wyatt",
       "likes": 140,
       "sequence": 722,
@@ -11226,9 +11226,10 @@
       "document_path": "curation/deep-generated/shaders/3tBGzh-Biological_Particles.md",
       "local_folder": "assets/love-top-1000/000140-3tBGzh-Biological_Particles",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code_simulation",
       "preview_capability": "complete",
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
@@ -11237,9 +11238,8 @@
         "multi-pass-feedback",
         "simulation-fluid",
         "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
+        "interaction-game-ui",
+        "texture-media"
       ],
       "pass_types": {
         "buffer": 4,
@@ -11250,13 +11250,15 @@
         "buffer": 20
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": false
     },
     {
       "id": "MlKGWK",
       "name": "ValleyRace",
-      "zh_subtitle": "太空、星云或天体视觉效果",
+      "zh_subtitle": "面向速度感的多 pass 程序场景",
       "author": "kuvkar",
       "likes": 140,
       "sequence": 726,
@@ -11275,12 +11277,12 @@
       "document_path": "curation/deep-generated/shaders/MlKGWK-ValleyRace.md",
       "local_folder": "assets/love-top-1000/000140-MlKGWK-ValleyRace",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code_texture_input_motion_blur",
       "preview_capability": "complete",
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
-        "fractal-folding",
         "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
@@ -11288,6 +11290,7 @@
         "multi-pass-feedback",
         "simulation-fluid",
         "space-energy",
+        "interaction-game-ui",
         "texture-media",
         "visual-composition"
       ],
@@ -11301,7 +11304,9 @@
         "texture": 2
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": false
     },
     {
@@ -17359,6 +17364,57 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
+    },
+    {
+      "id": "3dGSWR",
+      "name": "Sphere FBM Terrain",
+      "zh_subtitle": "Sphere FBM Terrain 的核心不是“噪声高度地形”",
+      "author": "iq",
+      "likes": 144,
+      "sequence": 688,
+      "priority": "P2",
+      "score": 26,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "rights-risk-review"
+      ],
+      "reasons": [
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Rights/status flags require reuse caution."
+      ],
+      "source_url": "https://www.shadertoy.com/view/3dGSWR",
+      "document_path": "curation/deep-generated/shaders/3dGSWR-Sphere_FBM_Terrain.md",
+      "local_folder": "assets/love-top-1000/000144-3dGSWR-Sphere_FBM_Terrain",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_restricted",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
     },
     {
       "id": "NdBBzm",

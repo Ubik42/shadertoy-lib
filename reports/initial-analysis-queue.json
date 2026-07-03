@@ -5,261 +5,29 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 277,
-    "p0": 39,
+    "queued_count": 272,
+    "p0": 34,
     "p1": 107,
     "p2": 131
   },
   "counts_by_category": {
     "new-batch-tail": 134,
-    "complex-technique": 132,
-    "new-batch-mid-ranked": 124,
-    "multi-pass-feedback": 101,
+    "complex-technique": 127,
+    "new-batch-mid-ranked": 122,
+    "multi-pass-feedback": 96,
     "audio-runtime": 19,
-    "new-batch-top-ranked": 19,
+    "new-batch-top-ranked": 16,
     "preview-gap": 11,
     "interaction": 9,
     "media-runtime": 7,
     "missing-media": 2
   },
   "counts_by_priority": {
-    "P0": 39,
+    "P0": 34,
     "P1": 107,
     "P2": 131
   },
   "queue": [
-    {
-      "id": "3dGSWR",
-      "name": "Sphere FBM Terrain",
-      "zh_subtitle": "自然景观场景，包含地形、天空或云层",
-      "author": "iq",
-      "likes": 144,
-      "sequence": 688,
-      "priority": "P0",
-      "score": 71,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-top-ranked"
-      ],
-      "reasons": [
-        "Top of newly expanded corpus (sequence 688).",
-        "Volumetric/cloud/scattering draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3dGSWR",
-      "document_path": "curation/deep-generated/shaders/3dGSWR-Sphere_FBM_Terrain.md",
-      "local_folder": "assets/love-top-1000/000144-3dGSWR-Sphere_FBM_Terrain",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 2
-      },
-      "missing_media_inputs": []
-    },
-    {
-      "id": "WdGcDt",
-      "name": "Desert Passage II",
-      "zh_subtitle": "程序化自然地形或植被场景",
-      "author": "Shane",
-      "likes": 143,
-      "sequence": 692,
-      "priority": "P0",
-      "score": 71,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-top-ranked"
-      ],
-      "reasons": [
-        "Top of newly expanded corpus (sequence 692).",
-        "Volumetric/cloud/scattering draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WdGcDt",
-      "document_path": "curation/deep-generated/shaders/WdGcDt-Desert_Passage_II.md",
-      "local_folder": "assets/love-top-1000/000143-WdGcDt-Desert_Passage_II",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "common": 1,
-        "cubemap": 1,
-        "image": 1
-      },
-      "input_types": {
-        "cubemap": 2
-      },
-      "missing_media_inputs": []
-    },
-    {
-      "id": "XssczX",
-      "name": "Moebius Ants",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
-      "author": "Klems",
-      "likes": 143,
-      "sequence": 696,
-      "priority": "P0",
-      "score": 71,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-top-ranked"
-      ],
-      "reasons": [
-        "Top of newly expanded corpus (sequence 696).",
-        "Volumetric/cloud/scattering draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XssczX",
-      "document_path": "curation/deep-generated/shaders/XssczX-Moebius_Ants.md",
-      "local_folder": "assets/love-top-1000/000143-XssczX-Moebius_Ants",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": []
-    },
-    {
-      "id": "3tBGzh",
-      "name": "Biological Particles",
-      "zh_subtitle": "流体、烟雾或粒子类动态效果",
-      "author": "wyatt",
-      "likes": 140,
-      "sequence": 722,
-      "priority": "P0",
-      "score": 70,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-mid-ranked"
-      ],
-      "reasons": [
-        "Middle of newly expanded corpus (sequence 722).",
-        "Simulation / fluid draft needs first-pass source explanation.",
-        "Volumetric/cloud/scattering draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3tBGzh",
-      "document_path": "curation/deep-generated/shaders/3tBGzh-Biological_Particles.md",
-      "local_folder": "assets/love-top-1000/000140-3tBGzh-Biological_Particles",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 20
-      },
-      "missing_media_inputs": []
-    },
-    {
-      "id": "MlKGWK",
-      "name": "ValleyRace",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "kuvkar",
-      "likes": 140,
-      "sequence": 726,
-      "priority": "P0",
-      "score": 70,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-mid-ranked"
-      ],
-      "reasons": [
-        "Middle of newly expanded corpus (sequence 726).",
-        "Simulation / fluid draft needs first-pass source explanation.",
-        "Volumetric/cloud/scattering draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MlKGWK",
-      "document_path": "curation/deep-generated/shaders/MlKGWK-ValleyRace.md",
-      "local_folder": "assets/love-top-1000/000140-MlKGWK-ValleyRace",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "cubemap": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": []
-    },
     {
       "id": "WdBGDm",
       "name": "Everything's A Caustic",

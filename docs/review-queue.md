@@ -5,10 +5,10 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Queued records: 432
+- Queued records: 433
 - P0: 1
 - P1: 134
-- P2: 297
+- P2: 298
 
 ## Priority Counts
 
@@ -16,14 +16,14 @@ Source index: `curation/knowledge/generated/shader-index.json`
 |---|---:|
 | P0 | 1 |
 | P1 | 134 |
-| P2 | 297 |
+| P2 | 298 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| complex-technique | 314 |
-| multi-pass-feedback | 248 |
+| complex-technique | 315 |
+| multi-pass-feedback | 249 |
 | top-200-audit | 200 |
 | second-pass-reviewed | 162 |
 | preview-capability-gap | 138 |
@@ -31,7 +31,7 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | interaction-audit | 76 |
 | missing-media | 73 |
 | preview-or-render-issue | 52 |
-| rights-risk-review | 20 |
+| rights-risk-review | 21 |
 
 ## Top Queue
 
@@ -117,5 +117,5 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 42 | [Suture Fluid<br>二维反馈状态场的假流体系统](../curation/deep-generated/shaders/XddSRX-Suture_Fluid.md) | XddSRX | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 108).<br>Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation. |
 | P1 | 42 | [Trailing the Twinkling Tunnel ..<br>极简 gyroid 隧道 audiovis shader](../curation/deep-generated/shaders/WfcGWj-Trailing_the_Twinkling_Tunnel_...md) | WfcGWj | complex-technique, media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 131).<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Contains sound pass; needs audio render/listening sample. |
 | P1 | 42 | [Turn n' Burn<br>多 pass 飞行演示 shader](../curation/deep-generated/shaders/MlscWX-Turn_n_Burn.md) | MlscWX | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| ... | ... | ... | ... | ... | 352 more in JSON report |
+| ... | ... | ... | ... | ... | 353 more in JSON report |
 

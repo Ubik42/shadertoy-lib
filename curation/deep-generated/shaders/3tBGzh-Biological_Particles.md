@@ -8,25 +8,25 @@ source_url: https://www.shadertoy.com/view/3tBGzh
 local_folder: assets/love-top-1000/000140-3tBGzh-Biological_Particles
 thumbnail: assets/love-top-1000/000140-3tBGzh-Biological_Particles/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_simulation
 draft_source: curation/generated/shaders/3tBGzh-Biological_Particles.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Biological Particles 主要归入 fluid-smoke-particles: 流体 / 烟雾 / 粒子。
+Biological Particles 是一个多缓冲生物粒子/化学扩散模拟：画面像显微镜下的彩色细胞群落，许多不规则区域不断扩张、挤压、吞并，黑色空洞和紫绿蓝等颜色块形成“自然选择”式竞争。
 
 原始标签包括：fluid, particles, dynamics, naturalselection。
 
 原始描述线索：From free particles emerged all things.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它不是传统烟雾流体，也不是单纯 Voronoi 贴图，而是“粒子随流场移动 + 粒子留下克隆轨迹 + 多种 hormone 扩散 + 按自身 hormone signature 受力”的小型生态模拟。
 
 ## 代码理解
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。
+代码结构为四个 feedback buffer + Image，复杂度为 high。代码行数很短，但 pass 之间互相读取上一帧状态，实际行为来自迭代反馈。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+主要技术归类为：multi-buffer simulation、fluid velocity field、particle nearest-site propagation、trail cloning、multi-channel hormone diffusion、two-pass Gaussian blur、reaction/competition visual、mouse reset/seed、no external media。
 
 - GLSL 行数：149
 - GLSL 字节数：4227
@@ -52,28 +52,42 @@ Pass 结构如下：
 | Buffer D | buffer | `buffer_d.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>2:buffer /media/previz/buffer02.png<br>3:buffer /media/previz/buffer03.png | 0:XdfGR8 |
 | Common | common | `common.glsl` | - | - |
 
+核心链路：
+
+- `Common` 定义 `A/B/C/D(U)` 读取四张 buffer，`hash(b.w)` 把粒子 id 转成四通道 hormone signature。
+- Buffer A 是流体/速度场。`T(U)` 读取被自身速度回溯的位置，随后用邻域差分更新速度/压力/旋度，并根据 Buffer D 的 hormone 梯度给粒子施加吸引或排斥。
+- Buffer B 做空间排序/最近粒子传播。`swap` 比较 8 邻域中哪个粒子位置离当前像素更近，保留最近粒子；随后 `Q.xy += A(mix(U,Q.xy,0.7)).xy` 让粒子随流场移动并留下克隆轨迹。
+- Buffer C 是横向 blur：遍历 `[-I, I]`，把附近粒子的 `hash(b.w)` 按多尺度高斯权重累加成 hormone 场第一阶段。
+- Buffer D 是纵向 blur：继续对 C 做纵向扩散，并叠加上一帧 `0.5*D(U)`，形成带记忆的四通道 hormone 场。
+- Image pass 读取 Buffer B 的最近粒子和 hash 颜色，用粒子到当前像素的距离 `smoothstep(2.,0.,length(b.xy-U))` 显色；调试时也可直接显示 `abs(D(U))`。
+- 鼠标按下或首帧会把 Buffer B 重置为每个像素一个初始粒子，并用日期/坐标生成 id。
+
 ## 重写简介
 
-Biological Particles 是一个流体、烟雾或粒子类动态效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、Voronoi / cellular、temporal feedback / accumulation、simulation / iterative state。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 feedback buffer 把“速度场、粒子传播、激素扩散、受力反馈”串成闭环，因此视觉会从自由粒子演化出类似细胞群落的竞争边界。知识库里应把它标成 simulation，而不是普通粒子特效。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 多 buffer 不一定需要长代码；只要每个 pass 保存清晰状态，就能形成复杂迭代系统。
+- 用最近站点传播维护粒子归属区域，能自然得到 Voronoi-like 的细胞边界。
+- 将粒子 id hash 成四通道 signature，再让扩散场反向影响速度，是模拟“个体差异/群落竞争”的简洁办法。
+- 横向/纵向两 pass Gaussian blur 比单 pass 大核 blur 更适合 Shadertoy 反馈模拟。
+- 鼠标重置 seed 对调试很有用，适合本地预览器暴露为“重新播种”按钮。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 对 feedback 顺序和 buffer 精度非常敏感；如果本地渲染器 pass 顺序或 ping-pong 处理不一致，效果会完全不同。
+- 没有真实生物学模型，hormone/selection 是视觉和动力学隐喻。
+- 图像可读性依赖时间演化；单张缩略图不能体现吞并、扩散和群落竞争过程。
+- 代码极短但耦合密集，文档/前端最好按 pass 状态解释，而不是逐行阅读。
 - thumbnail: assets/love-top-1000/000140-3tBGzh-Biological_Particles/thumbnail.jpg
 - no external media dependency detected
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地 viewer 应确认四个 buffer 都按上一帧读取并正确 ping-pong。
+- 可为 AI 索引补充关键词：reaction-diffusion-like、Voronoi particles、hormone diffusion、natural selection。
+- 适合录制短视频/帧序列，因为静态图无法展示模拟核心。
 
 ## 结构化初稿来源
 

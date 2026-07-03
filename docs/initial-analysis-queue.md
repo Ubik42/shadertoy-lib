@@ -7,8 +7,8 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Initial-analysis drafts: 277
-- P0: 39
+- Initial-analysis drafts: 272
+- P0: 34
 - P1: 107
 - P2: 131
 
@@ -16,7 +16,7 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 | Priority | Count |
 |---|---:|
-| P0 | 39 |
+| P0 | 34 |
 | P1 | 107 |
 | P2 | 131 |
 
@@ -25,11 +25,11 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | Category | Count |
 |---|---:|
 | new-batch-tail | 134 |
-| complex-technique | 132 |
-| new-batch-mid-ranked | 124 |
-| multi-pass-feedback | 101 |
+| complex-technique | 127 |
+| new-batch-mid-ranked | 122 |
+| multi-pass-feedback | 96 |
 | audio-runtime | 19 |
-| new-batch-top-ranked | 19 |
+| new-batch-top-ranked | 16 |
 | preview-gap | 11 |
 | interaction | 9 |
 | media-runtime | 7 |
@@ -39,11 +39,6 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 | Priority | Score | Sequence | Shader | ID | Categories | Reasons |
 |---|---:|---:|---|---|---|---|
-| P0 | 71 | 688 | [Sphere FBM Terrain<br>自然景观场景，包含地形、天空或云层](../curation/deep-generated/shaders/3dGSWR-Sphere_FBM_Terrain.md) | 3dGSWR | complex-technique, multi-pass-feedback, new-batch-top-ranked | Top of newly expanded corpus (sequence 688).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P0 | 71 | 692 | [Desert Passage II<br>程序化自然地形或植被场景](../curation/deep-generated/shaders/WdGcDt-Desert_Passage_II.md) | WdGcDt | complex-technique, multi-pass-feedback, new-batch-top-ranked | Top of newly expanded corpus (sequence 692).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P0 | 71 | 696 | [Moebius Ants<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/XssczX-Moebius_Ants.md) | XssczX | complex-technique, multi-pass-feedback, new-batch-top-ranked | Top of newly expanded corpus (sequence 696).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P0 | 70 | 722 | [Biological Particles<br>流体、烟雾或粒子类动态效果](../curation/deep-generated/shaders/3tBGzh-Biological_Particles.md) | 3tBGzh | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 722).<br>Simulation / fluid draft needs first-pass source explanation.<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P0 | 70 | 726 | [ValleyRace<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/MlKGWK-ValleyRace.md) | MlKGWK | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 726).<br>Simulation / fluid draft needs first-pass source explanation.<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
 | P0 | 70 | 753 | [Everything's A Caustic<br>程序化水体或海面效果](../curation/deep-generated/shaders/WdBGDm-Everything_s_A_Caustic.md) | WdBGDm | audio-runtime, complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 753).<br>Simulation / fluid draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown.<br>Contains sound pass; first analysis should describe audio output. |
 | P0 | 70 | 760 | [Music - Always With Me<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md) | t3cfWf | audio-runtime, complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 760).<br>Simulation / fluid draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown.<br>Contains sound pass; first analysis should describe audio output. |
 | P0 | 70 | 767 | [Fluid solver<br>流体、烟雾或粒子类动态效果](../curation/deep-generated/shaders/XlsBDf-Fluid_solver.md) | XlsBDf | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 767).<br>Simulation / fluid draft needs first-pass source explanation.<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
@@ -159,5 +154,10 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 40 | 735 | [Another Cloudy Tunnel 2<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/XlSSzV-Another_Cloudy_Tunnel_2.md) | XlSSzV | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 735).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
 | P1 | 40 | 754 | [Xor - Cool Lake<br>程序化水体或海面效果](../curation/deep-generated/shaders/MlXGWf-Xor_-_Cool_Lake.md) | MlXGWf | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 754).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
 | P1 | 40 | 763 | [Creepy Mountains<br>程序化水体或海面效果](../curation/deep-generated/shaders/Xlf3Rj-Creepy_Mountains.md) | Xlf3Rj | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 763).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
-| ... | ... | ... | ... | ... | ... | 157 more in JSON report |
+| P1 | 40 | 766 | [The Sanctuary<br>The Sanctuary 相关的程序视觉效果](../curation/deep-generated/shaders/4ddfWX-The_Sanctuary.md) | 4ddfWX | audio-runtime, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 766).<br>Contains sound pass; first analysis should describe audio output. |
+| P1 | 40 | 789 | [Math Zoo - Alien Orb<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/tlcXWX-Math_Zoo_-_Alien_Orb.md) | tlcXWX | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 789).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
+| P1 | 40 | 792 | [Aurora [399 chars]<br>火焰、能量或发光体效果](../curation/deep-generated/shaders/M3dSzs-Aurora_399_chars_.md) | M3dSzs | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 792).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
+| P1 | 40 | 795 | [kali-traps d<br>分形结构或迭代形体效果](../curation/deep-generated/shaders/4lX3RB-kali-traps_d.md) | 4lX3RB | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 795).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
+| P1 | 40 | 801 | [Light rays<br>程序化水体或海面效果](../curation/deep-generated/shaders/lljGDt-Light_rays.md) | lljGDt | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 801).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
+| ... | ... | ... | ... | ... | ... | 152 more in JSON report |
 

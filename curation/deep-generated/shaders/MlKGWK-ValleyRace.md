@@ -8,25 +8,25 @@ source_url: https://www.shadertoy.com/view/MlKGWK
 local_folder: assets/love-top-1000/000140-MlKGWK-ValleyRace
 thumbnail: assets/love-top-1000/000140-MlKGWK-ValleyRace/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_texture_input_motion_blur
 draft_source: curation/generated/shaders/MlKGWK-ValleyRace.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：ValleyRace 主要归入 space-astronomy: 太空 / 星云 / 行星；architecture-city: 建筑 / 城市 / 室内。
+ValleyRace 是 Star Wars pod-racing 风格的峡谷高速追逐场景：低机位沿黄色沙地峡谷飞行，前方有小型 UFO/飞船，岩壁有水平层纹和运动模糊。它不是太空/建筑类，而是“程序化峡谷地形 + 飞船 SDF + 追逐镜头”的实时渲染实验。
 
 原始标签包括：ufo, valley。
 
 原始描述线索：Star-wars inspired valley racing scene. There's still some aliasing I might fix but I don't think it's too bad.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+这篇适合作为高速飞行、峡谷地形、程序飞船、相机路径和 motion blur 的组合参考。缩略图中最重要的是速度感：弯曲峡谷、贴地视角、前方飞船、柔化后处理共同完成。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
+代码结构为 Buffer A 主渲染 + Buffer B 运动模糊/稳定 + Image 调色，复杂度为 medium-high。Buffer A 负责场景几何、相机、天空和部分运动数据；Buffer B 根据上一帧/当前相机方向做多点采样；Image 做 smoothstep、噪声和 gamma。
 
-主要技术归类为：sdf-distance-field: SDF / distance field；height-field: height-field / terrain tracing；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+主要技术归类为：procedural canyon terrain、SDF spaceship、raymarching/height-field hybrid、texture-driven fbm terrain、triplanar texture、cubemap reflection、camera path choreography、motion blur buffer、postprocess grading。
 
 - GLSL 行数：886
 - GLSL 字节数：24839
@@ -49,30 +49,41 @@ Pass 结构如下：
 | Buf A | buffer | `buffer_a.glsl` | 2:texture /media/a/0a40562379b63dfb89227e6d172f39fdce9022cba76623f1054a2c83d6c0ba5d.png<br>3:cubemap /media/a/94284d43be78f00eb6b298e6d78656a1b34e2b91b34940d02f1ca8b22310e8a0.png<br>1:texture /media/a/3871e838723dd6b166e490664eead8ec60aedd6b8d95bc8e2fe3f882f0fd90f0.jpg<br>0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
 | Buf B | buffer | `buffer_b.glsl` | 0:buffer /media/previz/buffer00.png | 0:XsXGR8 |
 
+核心链路：
+
+- 飞船部分：`map` 用极坐标和 `repeatPolarAngle` 重复楔形空间，再用 box/sphere-like SDF 混合出飞碟主体；`traceBox` 先做包围盒求交，`traceShip` 再在盒内少量步进。
+- 飞船材质：`traceShip` 根据局部坐标划分玻璃、黄色条纹、底部和引擎区域，采样 `iChannel2` 做 bump/磨损，采样 cubemap `iChannel3` 做反射。
+- 峡谷部分：`getPathOffset(x)` 控制弯曲路径，`getMapHeight(x)` 控制高度起伏，`mapEnv`/`mapEnvLO` 用纹理 fbm 和 `groundDetail` 扭曲地形，再交给 `doEnv` raymarch。
+- 地面材质：`tex3D(iChannel1, closestPos * 0.15, g)` 做三平面贴图，叠加 sand tint、层纹、阴影和曲率亮化，形成峡谷岩壁/沙地层次。
+- 相机/飞船编排：`g_camT = 100 + mod(iTime,900)*10`，`getCamPos`、`getShipPos`、`getCamDirection` 让相机沿路径追随飞船；`checkCamStill` 在序列中切换固定/驾驶镜头。
+- 天空：`doSky` 在高空平面上采样噪声纹理做云，只有没有命中地形/飞船且 ray 朝上时才绘制。
+- 运动模糊：Buffer A 在底部像素存上一帧/当前帧相机方向和 look-at 矩阵；Buffer B 读取这些数据，把当前图像沿方向差做多次偏移采样；Image pass 再做最终调色、颗粒和 gamma。
+
 ## 重写简介
 
-ValleyRace 是一个太空、星云或天体视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、height-field / terrain tracing、procedural noise / fbm、fractal iteration / folding。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+ValleyRace 是一个面向速度感的多 pass 程序场景。它把峡谷地形、UFO SDF、相机追逐路径和 motion blur 拆成主渲染/模糊/后处理三层。相比“单张峡谷图”，它更值得学习的是镜头编排和后处理如何放大飞行速度。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用高度场求交和法线估计构造地形、水面或海面。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 高速飞行场景可以先写 `getPathOffset`，让地形、相机和目标物都围绕同一条路径同步。
+- 飞船这类小物体可用包围盒先裁剪，再做局部 SDF raymarch，成本比全场景高精度 SDF 低。
+- 极坐标重复适合做圆盘/UFO/涡轮等径向重复形体。
+- 用 Buffer A 的少量像素存相机方向/矩阵，再让 Buffer B 做屏幕空间采样，是 Shadertoy 风格 motion blur 的实用模式。
+- 三平面贴图 + 纹理 fbm + 层纹可以快速做出峡谷岩壁，不需要真实 mesh。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 地形高度和飞船路径是程序写死的镜头演出，不是通用飞行游戏物理。
+- 依赖纹理和 cubemap 输入；缺少这些资源时地形噪声、飞船磨损和反射都会变弱。
+- motion blur 依赖 Buffer A 底部像素存储相机数据，本地渲染器需要保留这些特殊像素，不能随意裁剪。
+- 作者也提到仍有 aliasing；高速低机位下岩壁和地面高频纹理容易闪烁。
 - thumbnail: assets/love-top-1000/000140-MlKGWK-ValleyRace/thumbnail.jpg
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 前端分类应改为 terrain/flythrough/vehicle，而不是 space 或 architecture。
+- 本地预览要确认 Buffer B 的 motion blur 是否生效；静态截图无法完全体现这篇的速度感。
+- 可和 Desert Passage II 对照：两者都是路径 flythrough，但一个重 cubemap 预计算岩洞，一个重实时峡谷+飞船+运动模糊。
 
 ## 结构化初稿来源
 

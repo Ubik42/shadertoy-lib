@@ -48,7 +48,7 @@
       "reviewed_code_render_input_limited": 1,
       "reviewed_code_render_limited": 9,
       "reviewed_code_visual_inconclusive": 1,
-      "reviewed_visual_and_code": 558,
+      "reviewed_visual_and_code": 559,
       "reviewed_visual_and_code_audio_input": 2,
       "reviewed_visual_and_code_audio_input_cc_by_nc_sa_3": 2,
       "reviewed_visual_and_code_cc_by_3": 1,
@@ -62,6 +62,7 @@
       "reviewed_visual_and_code_cc0": 5,
       "reviewed_visual_and_code_cc0_crystal": 1,
       "reviewed_visual_and_code_cc0_water_heightmap": 1,
+      "reviewed_visual_and_code_cubemap_precompute": 1,
       "reviewed_visual_and_code_free": 1,
       "reviewed_visual_and_code_interactive_note": 1,
       "reviewed_visual_and_code_mit": 17,
@@ -72,22 +73,24 @@
       "reviewed_visual_and_code_path_tracing_visual_only": 1,
       "reviewed_visual_and_code_public_domain": 1,
       "reviewed_visual_and_code_ray_tracing_tutorial": 1,
-      "reviewed_visual_and_code_restricted": 13,
+      "reviewed_visual_and_code_restricted": 14,
       "reviewed_visual_and_code_restricted_source": 3,
       "reviewed_visual_and_code_sdf_geodesic": 1,
       "reviewed_visual_and_code_sdf_truchet": 1,
+      "reviewed_visual_and_code_simulation": 1,
       "reviewed_visual_and_code_sound_limited": 4,
       "reviewed_visual_and_code_texture_input": 11,
       "reviewed_visual_and_code_texture_input_cc_by_nc_sa_component": 2,
       "reviewed_visual_and_code_texture_input_mit_component": 1,
+      "reviewed_visual_and_code_texture_input_motion_blur": 1,
       "reviewed_visual_and_code_tutorial": 2,
       "reviewed_visual_and_code_volumetric_raymarch": 2,
-      "structured_draft_from_generated_card": 277
+      "structured_draft_from_generated_card": 272
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 667
+        "count": 672
       },
       {
         "id": "cc_by_nc_sa",
@@ -102,7 +105,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 386
+        "count": 390
       },
       {
         "id": "raymarching-sdf",
@@ -117,7 +120,7 @@
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 205
+        "count": 203
       },
       {
         "id": "volumetric-clouds",
@@ -142,12 +145,12 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 406
+        "count": 405
       },
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 349
+        "count": 348
       },
       {
         "id": "simulation-fluid",
@@ -167,12 +170,12 @@
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 252
+        "count": 250
       },
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 312
+        "count": 316
       },
       {
         "id": "texture-media",
@@ -187,7 +190,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 617
+        "count": 616
       }
     ],
     "pass_types": [

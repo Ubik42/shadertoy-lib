@@ -8,25 +8,25 @@ source_url: https://www.shadertoy.com/view/XssczX
 local_folder: assets/love-top-1000/000143-XssczX-Moebius_Ants
 thumbnail: assets/love-top-1000/000143-XssczX-Moebius_Ants/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code
 draft_source: curation/generated/shaders/XssczX-Moebius_Ants.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Moebius Ants 主要归入 uncategorized: 未归类视觉效果。
+Moebius Ants 是一个 Escher 风格的程序几何小品：多只橙黑色蚂蚁沿白色莫比乌斯带爬行，带面有规则方格/孔洞，整体是 toon/sketch 风格的 SDF raymarch 场景。
 
 原始标签包括：3d, raymarch, escher, toon, insect, leg, reproduction。
 
 原始描述线索：Loosely inspired by an Escher sketch. I had a nice anti-aliasing going on at some point (see line 428) but it was too expensive for this shader. Click the screen to rotate the camera!
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+这篇不是普通抽象图案，而是“复杂小模型 SDF + 拓扑带面 + 漫画描边”的组合。适合作为 procedural insect、Moebius strip、Escher-like looping composition 的学习条目。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+代码结构为单 Image pass，复杂度为 medium。没有外部 texture/buffer，所有蚂蚁、莫比乌斯带、材质和光照都在一个片元着色器中生成。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter。
+主要技术归类为：SDF character/insect modeling、Moebius strip coordinate transform、raymarching、IK-like leg construction、toon/sketch lighting、soft shadow cone tracing、mouse camera orbit、no external media。
 
 - GLSL 行数：485
 - GLSL 字节数：16475
@@ -47,29 +47,40 @@ Pass 结构如下：
 |---|---|---|---|---|
 | Image | image | `image.glsl` | - | 0:4dfGRr |
 
+核心链路：
+
+- `deAnt` 用 ellipsoid、capsule、box、smooth min/max 组合蚂蚁头部、胸部、腹部、触角、腿和眼睛，并根据 `phase` 做轻微步行动画。
+- `deAntLeg` 先把腿转换到局部平面，再用 `intersect` 求两段腿骨的关节点位置，最后用三段 capsule 拼出腿部；这是一个简化 IK 结构。
+- `de` 先把世界坐标变换成莫比乌斯带局部坐标，`theta` 控制带面半扭转；方格带面和蚂蚁位置都在这个坐标系里计算。
+- `computeNormal` 通过后向差分求 SDF 法线，`computeSoftShadows` 用 16 步 cone trace 得到软阴影。
+- `computeColor` 混合太阳光、补光、环境光、specular、假 subsurface scattering 和素描式明暗分层，形成漫画/插画观感。
+- `mainImage` 默认相机在 `vec3(-40,0,0)`，鼠标按下时才旋转相机；raymarch 最多 100 步，并累积 `borderAcc` 生成黑色描边。
+
 ## 重写简介
 
-Moebius Ants 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、volumetric rendering、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Moebius Ants 是纯程序 SDF 场景，核心是把蚂蚁建模和莫比乌斯带坐标变换写进同一个 `de` 距离函数。它适合学习“复杂对象如何用小 SDF 原语组合”以及“如何用拓扑坐标变换把对象排布到循环曲面上”。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 把昆虫拆成腹部、胸部、头、触角、腿这些局部 SDF 模块，复杂度比一次写整体模型低很多。
+- 两圆/两段长度求交可作为腿部 IK 的轻量替代，用 capsule 连接即可形成可信腿部。
+- 莫比乌斯带不需要显式网格，可在距离函数里用 cylindrical coordinate + 半扭转局部坐标描述。
+- 黑色边线可以通过 raymarch 过程中的边界累积近似，不必做后处理边缘检测。
+- 鼠标只控制相机，不影响几何状态，适合做可交互但状态简单的预览样本。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 单 pass 内 SDF、动画、材质、描边全部耦合；改写时应先拆 `deAnt`、Moebius 坐标、lighting 三块。
+- 抗锯齿注释中提到更好的方案太贵，当前边缘仍有 sketch/toon 风格下的颗粒和硬边。
+- 蚂蚁是程序模型，不是可替换 mesh；想换成其他昆虫需要重写大量 SDF 局部结构。
 - thumbnail: assets/love-top-1000/000143-XssczX-Moebius_Ants/thumbnail.jpg
 - no external media dependency detected
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 可把它加入“程序角色/SDF 生物”专题，和 Happy Jumping、Arlo 等角色样本对照。
+- 如果前端展示源码入口，应高亮 `deAnt`、`deAntLeg`、`de`、`computeColor`。
+- 后续可补一张 Moebius 坐标变换示意图，帮助人类学习者理解带面和蚂蚁排布。
 
 ## 结构化初稿来源
 

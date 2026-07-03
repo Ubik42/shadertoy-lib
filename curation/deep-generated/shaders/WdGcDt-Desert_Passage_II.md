@@ -8,25 +8,25 @@ source_url: https://www.shadertoy.com/view/WdGcDt
 local_folder: assets/love-top-1000/000143-WdGcDt-Desert_Passage_II
 thumbnail: assets/love-top-1000/000143-WdGcDt-Desert_Passage_II/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_cubemap_precompute
 draft_source: curation/generated/shaders/WdGcDt-Desert_Passage_II.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Desert Passage II 主要归入 terrain-nature: 地形 / 自然景观；abstract-pattern: 抽象图案 / 程序纹理。
+Desert Passage II 是沙漠峡谷/岩洞穿行镜头：镜头沿弯曲路径向前推进，两侧是粗糙岩壁，中间是波纹沙地，远处有明亮天空、薄云和太阳雾化。画面不是单纯“沙丘地形”，而是“岩质隧道 + 沙地走廊”的 flythrough。
 
 原始标签包括：voronoi, tunnel, texture, rock, sand, desert。
 
 原始描述线索：Encoding precalculated functions into the cube map faces to create a rocky landscape tunnel flythrough.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它的核心价值在工程结构：昂贵的 2D/3D Voronoi、噪声和表面函数被预编码进 cubemap face，Image pass 再把 cubemap 当作函数查表使用。视觉上可作为 desert canyon/tunnel/flythrough 参考，技术上更适合作为“Shadertoy 里用 cubemap 做体素函数缓存”的案例。
 
 ## 代码理解
 
-代码结构初判为 cubemap + image，复杂度为 high。
+代码结构为 Common + Cube A 预计算 + Image raymarch，复杂度为 high。Cube A 负责把函数值打包到 cubemap，Image 负责沿通道 raymarch、取样 cubemap、做沙纹 bump、岩壁 grunge、天空和雾。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；height-field: height-field / terrain tracing；procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+主要技术归类为：cubemap precompute、packed voxel/function texture、raymarching、height/SDF hybrid tunnel、Voronoi/cellular surface、procedural sand pattern、manual interpolation、soft shadow/AO、sky/cloud/fog、texture memory tradeoff。
 
 - GLSL 行数：1741
 - GLSL 字节数：63199
@@ -49,32 +49,41 @@ Pass 结构如下：
 | Cube A | cubemap | `cubemap.glsl` | 0:cubemap /media/a//media/previz/cubemap00.png | 0:4dX3Rr |
 | Common | common | `common.glsl` | - | - |
 
+核心链路：
+
+- `Common` 定义 cubemap 分辨率、体素维度、face/uv 映射、`texMapCh`、`texMapSmoothCh` 等打包读取工具；一个 1024x1024 face 的 RGBA 通道被当作大量函数值存储槽。
+- `cubemap.glsl` 的 `mainCubemap` 根据 `CubeFaceCoords(rayDir)` 判断当前 face，face 0 用 `funcFace0(convert2DTo3D(uv))` 存 3D 表面函数，face 1 用 `funcFace1(uv)` 存 2D 切片/沙地函数。
+- `image.glsl` 中 `surfFunc3D`/`surfFunc2D` 不再现场生成完整 Voronoi，而是通过 `txFace0`/`txFace1` 从 cubemap 查回函数值，并做手动平滑插值。
+- `path(z)` 生成随 z 变化的弯曲通道中心，`map` 组合通道截面、岩壁高度、2D/3D 表面函数和沙层距离，返回用于 raymarch 的最小距离。
+- `trace` 在通道里推进最多 120 步；命中后 `normal`、`doBumpMap`、`softShadow`、`calcAO`、`GrungeTex` 和 `sand` 分别负责法线、沙纹 bump、阴影/AO、岩壁脏污和沙地细节。
+- `mainImage` 将相机 `ro.z = iTime*5` 沿路径推进，并让 lookAt 同步经过 `path`，形成穿过沙漠通道的连续飞行镜头。
+- `getSky` 生成暖色天空、太阳散射、远处云层；最终用雾和 vignette 把岩壁与天空混合。
+
 ## 重写简介
 
-Desert Passage II 是一个程序化自然地形或植被场景。代码结构属于 cubemap + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、height-field / terrain tracing、procedural noise / fbm。它还会采样 cubemap 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Desert Passage II 是一个把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 raymarch demo。它对 AI 检索的价值不只是沙漠视觉，而是展示 Shadertoy 多 pass 中如何用 cubemap face 模拟体素/函数缓存，用额外显存换 Image pass 运行速度。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用高度场求交和法线估计构造地形、水面或海面。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- Cubemap face 不只能做环境贴图，也可以当多张 2D 存储面，用来存体素函数、LUT 或预计算噪声。
+- 把相邻函数值打包进 RGBA 通道，可以把平滑插值的采样次数从多次 texture lookup 降下来。
+- `path(z)` 同时驱动相机和距离场中心线，是隧道/峡谷 flythrough 保持运动一致性的关键。
+- 沙纹可先作为高度/bump 层处理，再混进材质颜色；远处用距离衰减压低高频，避免 Moire。
+- 岩壁主形体、沙层、天空云和雾都分层写，比把所有噪声堆在一个 `map` 里更容易改写。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 代码体量大，预计算、打包、解包和渲染耦合较重；学习时应先拆出 `cubemap precompute -> surfFunc -> map -> trace`。
+- 依赖 cubemap feedback/precompute；本地渲染器必须正确支持 cubemap pass 和 cubemap 作为输入。
+- 对纹理内存和采样稳定性敏感；降低 cubemap 分辨率会直接影响岩壁细节和插值质量。
+- 视觉运动是固定前进镜头，不是可任意探索的地形系统。
 - thumbnail: assets/love-top-1000/000143-WdGcDt-Desert_Passage_II/thumbnail.jpg
-- large shader; manual follow-up recommended
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 前端文档查看器适合给这篇加一张 pass 数据流图，重点标出 Cube A face 0/face 1 分别存什么。
+- 本地预览需要确认 cubemap pass 是否与 Shadertoy 一致，否则 Image pass 会读到空函数缓存。
+- 可和 PBR + IBL 的 cubemap 用法对照：一个把 cubemap 当照明环境，一个把 cubemap 当函数数据库。
 
 ## 结构化初稿来源
 
