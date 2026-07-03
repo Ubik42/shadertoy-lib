@@ -75,6 +75,14 @@ Everflow 是一个程序化水体或海面效果。代码结构属于 multi-buff
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+- 复查日期：2026-07-03
+- 复查结论：这是一个保守粒子/流体模拟，不是普通水面 shading。它 fork 自 Paint streams，但核心更偏“粒子状态在 buffer 中重积分 + 压力/边界约束 + 密度渲染”。
+- Pass 分工：Common 定义 `particle`，用 `pack/unpack`、`encode/decode` 把位置和速度压进 float；Buffer A 执行 `Reintegration()`，把上一阶段邻域粒子的分布重新沉积到当前像素；Buffer B 执行 `Simulation()`，根据 `Pf()`、邻域压力、速度和边界 SDF 更新粒子；Buffer C 汇总邻域质量/速度生成 density buffer；Image pass 从 density 计算法线、折射感和 cubemap 高光。
+- 预览缺口：metadata 中有 musicstream，导致 missing-media；当前源码主路径没有明显依赖音乐采样，主要依赖多 buffer 迭代稳定。真正的预览风险是帧数不足、buffer 顺序错误或分辨率变化导致粒子状态无法稳定循环。
+- 可复用价值：适合作为“GLSL 中做保守 advection / SPH-like fluid”的教学案例。AI 复用时应保留 state encode/decode、reintegration/simulation/density 三阶段，而不是只拷贝最终 Image pass 的颜色混合。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/ttBcWm-Everflow.md`

@@ -921,7 +921,8 @@
         "patterns-geometry",
         "space-energy",
         "audio-sound",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "missing_inputs": [
         {

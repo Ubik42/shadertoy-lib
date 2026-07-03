@@ -78,6 +78,14 @@ Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云�
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+- 复查日期：2026-07-03
+- 复查结论：这是一个把 Shadertoy 当“小型飞行模拟器 + 行星渲染器”使用的复杂案例，不应只按云层、地形或太空背景理解。`mainVR`、`VehicleState`、`PlanetState`、`Kepler` 轨道推进、地图模式、消息队列和成就检测都在 buffer 状态中持续演化。
+- Pass 分工：Buffer A 负责游戏状态、飞行器状态、轨道/地形/输入处理与调试 buffer 显示；Buffer C/D 使用 volume noise 和大气采样缓存云层、散射、skylight、terrain/object atmosphere sample；Image 端通过 `render()`、`get_render_ray()`、`scene_raycast_terrain()`、`scene_raycast_objects()`、`ac_transmittance()` 等函数把地形、海面、天体、座舱/夜视和 VR 视角合成。
+- 预览缺口：队列标成 visual-only 是合理的。它依赖 keyboard 启动/切换、volume 噪声、多个 buffer 的固定地址编码和可选 VR 入口；单帧默认预览只能看到某个初始状态，不能代表飞行、地图、起飞点选择和 VR 体验。
+- 可复用价值：适合作为“把状态机塞进 RGBA buffer 的大型 shader 工程”样本，也适合作为行星大气散射、海面水下散射、Kepler 轨道/飞行器状态、VR ray 构造的参考。AI 生成类似效果时应拆成状态 buffer、地形/大气预计算 buffer、最终 shading 三层，不要试图压成单 pass。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/MdGfDG-Space_Glider_2020_VR.md`

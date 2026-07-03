@@ -6,8 +6,8 @@
   "totals": {
     "shader_count": 1000,
     "queued_count": 444,
-    "p0": 12,
-    "p1": 151,
+    "p0": 7,
+    "p1": 156,
     "p2": 281
   },
   "counts_by_category": {
@@ -15,7 +15,7 @@
     "multi-pass-feedback": 257,
     "top-200-audit": 200,
     "preview-capability-gap": 144,
-    "second-pass-reviewed": 126,
+    "second-pass-reviewed": 131,
     "media-runtime-audit": 125,
     "interaction-audit": 80,
     "missing-media": 75,
@@ -23,312 +23,11 @@
     "rights-risk-review": 20
   },
   "counts_by_priority": {
-    "P0": 12,
-    "P1": 151,
+    "P0": 7,
+    "P1": 156,
     "P2": 281
   },
   "queue": [
-    {
-      "id": "MdGfDG",
-      "name": "Space Glider 2020 VR",
-      "zh_subtitle": "自然景观场景，包含地形、天空或云层",
-      "author": "scholarius",
-      "likes": 130,
-      "sequence": 811,
-      "priority": "P0",
-      "score": 80,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "media-runtime-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses volume input.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdGfDG",
-      "document_path": "curation/deep-generated/shaders/MdGfDG-Space_Glider_2020_VR.md",
-      "local_folder": "assets/love-top-1000/000130-MdGfDG-Space_Glider_2020_VR",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 14,
-        "keyboard": 2,
-        "texture": 2,
-        "volume": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ltKGzc",
-      "name": "Rhodium Fractalscape",
-      "zh_subtitle": "分形结构或迭代形体效果",
-      "author": "Virgill",
-      "likes": 143,
-      "sequence": 695,
-      "priority": "P0",
-      "score": 76,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ltKGzc",
-      "document_path": "curation/deep-generated/shaders/ltKGzc-Rhodium_Fractalscape.md",
-      "local_folder": "assets/love-top-1000/000143-ltKGzc-Rhodium_Fractalscape",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 1,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/virgill/4klang-rhodium"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XttcWn",
-      "name": "[SH18] Humanity",
-      "zh_subtitle": "[SH18] Humanity 是一个程序化水体或海面效果",
-      "author": "davidar",
-      "likes": 120,
-      "sequence": 925,
-      "priority": "P0",
-      "score": 76,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XttcWn",
-      "document_path": "curation/deep-generated/shaders/XttcWn-_SH18_Humanity.md",
-      "local_folder": "assets/love-top-1000/000120-XttcWn-_SH18_Humanity",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 15,
-        "keyboard": 2,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/john-murphy-composer/adagio-in-d-minor-2014"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ll3fz4",
-      "name": "I've seen...",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "ocb",
-      "likes": 116,
-      "sequence": 960,
-      "priority": "P0",
-      "score": 76,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ll3fz4",
-      "document_path": "curation/deep-generated/shaders/ll3fz4-I_ve_seen.md",
-      "local_folder": "assets/love-top-1000/000116-ll3fz4-I_ve_seen...",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1,
-        "texture": 3
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/analogsweden/the-escape-moment-lost?in=jack-pittorino/sets/blade-runner-1"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ttBcWm",
-      "name": "Everflow",
-      "zh_subtitle": "程序化水体或海面效果",
-      "author": "michael0884",
-      "likes": 133,
-      "sequence": 786,
-      "priority": "P0",
-      "score": 72,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ttBcWm",
-      "document_path": "curation/deep-generated/shaders/ttBcWm-Everflow.md",
-      "local_folder": "assets/love-top-1000/000133-ttBcWm-Everflow",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "audio-sound",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "cubemap": 1,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/stellardrone/stellardrone-eternity"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
     {
       "id": "XdG3zd",
       "name": "Where the River Goes (+ PostFX)",
@@ -2447,6 +2146,72 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "MdGfDG",
+      "name": "Space Glider 2020 VR",
+      "zh_subtitle": "自然景观场景，包含地形、天空或云层",
+      "author": "scholarius",
+      "likes": 130,
+      "sequence": 811,
+      "priority": "P1",
+      "score": 56,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "media-runtime-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses volume input.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MdGfDG",
+      "document_path": "curation/deep-generated/shaders/MdGfDG-Space_Glider_2020_VR.md",
+      "local_folder": "assets/love-top-1000/000130-MdGfDG-Space_Glider_2020_VR",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 14,
+        "keyboard": 2,
+        "texture": 2,
+        "volume": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "MttGz4",
       "name": "[SH16B] Mach 1",
       "zh_subtitle": "[SH16B] Mach 1 是一个程序化水体或海面效果",
@@ -3467,6 +3232,66 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "ltKGzc",
+      "name": "Rhodium Fractalscape",
+      "zh_subtitle": "分形结构或迭代形体效果",
+      "author": "Virgill",
+      "likes": 143,
+      "sequence": 695,
+      "priority": "P1",
+      "score": 52,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ltKGzc",
+      "document_path": "curation/deep-generated/shaders/ltKGzc-Rhodium_Fractalscape.md",
+      "local_folder": "assets/love-top-1000/000143-ltKGzc-Rhodium_Fractalscape",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 1,
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch1:https://soundcloud.com/virgill/4klang-rhodium"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "MddcRr",
       "name": "deadly_halftones",
       "zh_subtitle": "以程序几何为核心的三维 shader",
@@ -3619,6 +3444,132 @@
       ],
       "rights_flags": [],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "XttcWn",
+      "name": "[SH18] Humanity",
+      "zh_subtitle": "[SH18] Humanity 是一个程序化水体或海面效果",
+      "author": "davidar",
+      "likes": 120,
+      "sequence": 925,
+      "priority": "P1",
+      "score": 52,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XttcWn",
+      "document_path": "curation/deep-generated/shaders/XttcWn-_SH18_Humanity.md",
+      "local_folder": "assets/love-top-1000/000120-XttcWn-_SH18_Humanity",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 15,
+        "keyboard": 2,
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch1:https://soundcloud.com/john-murphy-composer/adagio-in-d-minor-2014"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "ll3fz4",
+      "name": "I've seen...",
+      "zh_subtitle": "太空、星云或天体视觉效果",
+      "author": "ocb",
+      "likes": 116,
+      "sequence": 960,
+      "priority": "P1",
+      "score": 52,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ll3fz4",
+      "document_path": "curation/deep-generated/shaders/ll3fz4-I_ve_seen.md",
+      "local_folder": "assets/love-top-1000/000116-ll3fz4-I_ve_seen...",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1,
+        "texture": 3
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/analogsweden/the-escape-moment-lost?in=jack-pittorino/sets/blade-runner-1"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
     },
     {
       "id": "7lcczj",
@@ -4114,6 +4065,66 @@
       ],
       "rights_flags": [],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "ttBcWm",
+      "name": "Everflow",
+      "zh_subtitle": "程序化水体或海面效果",
+      "author": "michael0884",
+      "likes": 133,
+      "sequence": 786,
+      "priority": "P1",
+      "score": 48,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ttBcWm",
+      "document_path": "curation/deep-generated/shaders/ttBcWm-Everflow.md",
+      "local_folder": "assets/love-top-1000/000133-ttBcWm-Everflow",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 3,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5,
+        "cubemap": 1,
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch3:https://soundcloud.com/stellardrone/stellardrone-eternity"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
     },
     {
       "id": "XfdyRX",

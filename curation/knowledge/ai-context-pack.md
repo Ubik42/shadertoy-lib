@@ -48,6 +48,6 @@ npm run knowledge:query -- --id=XtyGWD --json
 - `interaction-game-ui` (310): Interaction / Game / UI
 - `texture-media` (812): Texture / Media Sampling
 - `optimization-code-golf` (112): Optimization / Code Golf
-- `visual-composition` (611): Visual Composition / Style
+- `visual-composition` (612): Visual Composition / Style
 
 Indexed shader count: 1000
