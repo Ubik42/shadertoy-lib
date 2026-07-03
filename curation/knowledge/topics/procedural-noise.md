@@ -1,7 +1,7 @@
 # Procedural Noise / fBM
 
 - Topic ID: `procedural-noise`
-- Indexed shaders: 323
+- Indexed shaders: 324
 - Query: `npm run knowledge:query -- --topic=procedural-noise --limit=12`
 
 ## Learning Use

@@ -36,3 +36,12 @@ deep_status: reviewed_visual_and_code
 - 光照和远景大量面向当前镜头调参，泛化成自由相机需要重做。
 - 地形是 false perspective，不是真实可漫游的大地形系统。
 
+## 二次复查记录
+
+- 复查日期：2026-07-03
+- 队列原因：P1 来自 top-200 audit、complex-technique 和 multi-pass feedback；需要把固定镜头程序插画、限制性授权和反馈抗锯齿/重投影边界写清楚。
+- Pass / 状态结构：Buffer A 读取三张 texture 和自身历史 buffer，渲染神庙、地形、天空与 temporal feedback；Image 读取 Buffer A，只加 vignette/最终显示。没有 Common pass。
+- 核心算法：`terrain()` 用 texture 和 false perspective 生成远景岛屿；`temple()` 用重复柱廊、盒体、台阶、屋顶和扰动石块构造 SDF 建筑；`map()` 在地形和神庙之间返回距离/材质。`intersect()` 256 步 raymarch，`calcShadow()`、`calcOcclusion()`、`skyColor()` 与大量手绘 bounce/AO 共同完成固定构图光照。
+- 资源判断：没有模型、视频、musicstream、sound 或 volume；外部 texture 用于噪声、地形和材质。源码限制再发布/训练，知识库里应保留 rights-risk 提示。
+- 当前预览状态：静态截图可信，但主要代表作者调好的单一镜头；自由相机、真实地形和通用 GI 都不在实现范围内。
+- 知识库用途：适合作为“程序建筑 SDF”“固定镜头手绘光照”“false perspective terrain”“限制性授权条目处理”的案例。

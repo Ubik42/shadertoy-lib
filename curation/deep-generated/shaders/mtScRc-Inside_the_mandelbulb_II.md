@@ -37,3 +37,12 @@ Buffer A 负责真正渲染，Image pass 只做 FXAA。`mandelBulb` 是 power=8 
 - 视觉成立依赖“幸运 bug”式材质和参数组合，不是严格物理玻璃。
 - 默认 `LOOPS` 很低，细节和稳定性之间做了明显取舍。
 
+## 二次复查记录
+
+- 复查日期：2026-07-03
+- 队列原因：P1 来自 top-200 audit、complex-technique 和 multi-pass feedback；需要把 Mandelbulb DE、内外壳切换和 FXAA 后期明确归入知识库。
+- Pass / 状态结构：Buffer A 是主 Mandelbulb 渲染 pass；Image 读取 Buffer A 并应用 XorDev 风格 FXAA。没有外部 texture、模型、视频、musicstream、sound、volume 或 keyboard。
+- 核心算法：`mandelBulb()` 使用 power-8 球坐标迭代并维护导数 `dr`，返回 `0.5*log(r)*r/dr` 距离估计；`rayMarch()` 接收 `dfactor`，在 inside/outside 之间切换 march 方向；`render()` 最多 5 次 bounce，用法线、Fresnel、反射/折射、吸收和背景色组合出半透明分形壳。
+- 资源判断：纯程序分形和后期，无外部媒体。源码描述 CC0，但 FXAA 注释来源独立，复用文档应保留 attribution。
+- 当前预览状态：本地预览可看，Image 的 FXAA 对高频边缘很关键；如果只看 Buffer A，锯齿会更明显。`LOOPS=2` 是性能折中，不代表最高 Mandelbulb 细节。
+- 知识库用途：适合作为“Mandelbulb distance estimator”“inside/outside shell raymarch”“多 bounce 透明分形材质”“FXAA 处理分形 aliasing”的案例。

@@ -37,3 +37,12 @@ Buffer A 负责主渲染。`map` 先把空间缩放和旋转，再用 `icosahedr
 - 几何围绕球形多面体设计，不是通用破碎系统。
 - 透明效果依赖启发式 bounce 和色散权重，不是严格物理玻璃。
 
+## 二次复查记录
+
+- 复查日期：2026-07-03
+- 队列原因：P1 来自 top-200 audit、complex-technique 和 multi-pass feedback；需要把多面体碎片、色散采样和 DOF 后期分开记录。
+- Pass / 状态结构：Buffer A 读取 blue-noise texture，执行透明碎裂球体主渲染；Image 读取 Buffer A，做 golden-angle depth of field、曝光和 filmic 输出。没有模型、视频、musicstream、sound、volume 或 keyboard。
+- 核心算法：`icosahedronVertex()` 与 `dodecahedronVertex()` 找最近顶点/面关系，`map()` 由 spherical pentakis dodecahedron / buckyball 片段关系生成碎裂壳。`march()` 命中后，对 `MAX_DISPERSE` 个 wavelength 分层采样，IOR 由 `mix(1.2,1.8,wavelength)` 变化，多次反射/折射并用 `spectrum()` 合成色散边缘。
+- 资源判断：blue-noise texture 只服务随机/抗噪；几何与材质是程序生成。没有真实破碎模型或玻璃物理仿真。
+- 当前预览状态：静态截图能表达主效果，但色散和 DOF 都有采样噪声；高质量截图需要更长 settle 或更多采样。
+- 知识库用途：适合作为“polyhedral fractured shell”“wavelength dispersion approximation”“transparent bounce heuristic”“golden-angle DOF 后期”的案例。

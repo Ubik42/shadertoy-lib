@@ -7,14 +7,14 @@
     "shader_count": 663,
     "queued_count": 337,
     "p0": 0,
-    "p1": 134,
-    "p2": 203
+    "p1": 129,
+    "p2": 208
   },
   "counts_by_category": {
     "complex-technique": 229,
     "top-200-audit": 200,
     "multi-pass-feedback": 167,
-    "second-pass-reviewed": 115,
+    "second-pass-reviewed": 120,
     "preview-capability-gap": 105,
     "media-runtime-audit": 94,
     "interaction-audit": 58,
@@ -24,8 +24,8 @@
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 134,
-    "P2": 203
+    "P1": 129,
+    "P2": 208
   },
   "queue": [
     {
@@ -2241,62 +2241,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "Dtl3WS",
-      "name": "Path Tracing (Disney BSDF)",
-      "zh_subtitle": "Disney BSDF 茶具 path tracing shader",
-      "author": "XT95",
-      "likes": 147,
-      "sequence": 656,
-      "priority": "P1",
-      "score": 50,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Dtl3WS",
-      "document_path": "curation/deep-generated/shaders/Dtl3WS-Path_Tracing_Disney_BSDF_.md",
-      "local_folder": "assets/love-top-1000/000147-Dtl3WS-Path_Tracing_Disney_BSDF_",
-      "render_sample": "artifacts/render-samples/Dtl3WS-Path_Tracing_Disney_BSDF_.png",
-      "deep_status": "reviewed_visual_and_code_path_tracing_visual_only",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "cubemap": 1,
-        "keyboard": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "lscczl",
       "name": "The Universe Within",
       "zh_subtitle": "音乐响应的抽象网络飞行 shader",
@@ -2350,58 +2294,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "ldScDh",
-      "name": "Greek Temple",
-      "zh_subtitle": "程序希腊神庙场景",
-      "author": "iq",
-      "likes": 357,
-      "sequence": 115,
-      "priority": "P1",
-      "score": 48,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 115).",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ldScDh",
-      "document_path": "curation/deep-generated/shaders/ldScDh-Greek_Temple.md",
-      "local_folder": "assets/love-top-1000/000357-ldScDh-Greek_Temple",
-      "render_sample": "artifacts/render-samples/ldScDh-Greek_Temple.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "llySRh",
@@ -2461,152 +2353,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "mtScRc",
-      "name": "Inside the mandelbulb II",
-      "zh_subtitle": "CC0 的玻璃 Mandelbulb 内外边界渲染",
-      "author": "mrange",
-      "likes": 330,
-      "sequence": 134,
-      "priority": "P1",
-      "score": 48,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 134).",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/mtScRc",
-      "document_path": "curation/deep-generated/shaders/mtScRc-Inside_the_mandelbulb_II.md",
-      "local_folder": "assets/love-top-1000/000330-mtScRc-Inside_the_mandelbulb_II",
-      "render_sample": "artifacts/render-samples/mtScRc-Inside_the_mandelbulb_II.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ttycWW",
-      "name": "Fractured Orb",
-      "zh_subtitle": "碎裂透明球体 shader",
-      "author": "tdhooper",
-      "likes": 268,
-      "sequence": 197,
-      "priority": "P1",
-      "score": 48,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 197).",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ttycWW",
-      "document_path": "curation/deep-generated/shaders/ttycWW-Fractured_Orb.md",
-      "local_folder": "assets/love-top-1000/000268-ttycWW-Fractured_Orb",
-      "render_sample": "artifacts/render-samples/ttycWW-Fractured_Orb.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XtdGR7",
-      "name": "[SH16B] WIP: Warp Tunnel",
-      "zh_subtitle": "音乐驱动的太空 warp tunnel shader",
-      "author": "stubbe",
-      "likes": 259,
-      "sequence": 212,
-      "priority": "P1",
-      "score": 48,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XtdGR7",
-      "document_path": "curation/deep-generated/shaders/XtdGR7-_SH16B_WIP_Warp_Tunnel.md",
-      "local_folder": "assets/love-top-1000/000259-XtdGR7-_SH16B_WIP_Warp_Tunnel",
-      "render_sample": "artifacts/render-samples/XtdGR7-_SH16B_WIP_Warp_Tunnel.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "volumetric-clouds",
-        "lighting-materials",
-        "space-energy",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1,
-        "texture": 3
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/rrlewis2/ott-hello-my-name-is"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "lty3Rt",
@@ -13663,6 +13409,65 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "Dtl3WS",
+      "name": "Path Tracing (Disney BSDF)",
+      "zh_subtitle": "Disney BSDF 茶具 path tracing shader",
+      "author": "XT95",
+      "likes": 147,
+      "sequence": 656,
+      "priority": "P2",
+      "score": 26,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Dtl3WS",
+      "document_path": "curation/deep-generated/shaders/Dtl3WS-Path_Tracing_Disney_BSDF_.md",
+      "local_folder": "assets/love-top-1000/000147-Dtl3WS-Path_Tracing_Disney_BSDF_",
+      "render_sample": "artifacts/render-samples/Dtl3WS-Path_Tracing_Disney_BSDF_.png",
+      "deep_status": "reviewed_visual_and_code_path_tracing_visual_only",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 4,
+        "cubemap": 1,
+        "keyboard": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "sls3WM",
       "name": "Techno Song (sound)",
       "zh_subtitle": "GPU techno song + 可视化界面",
@@ -13746,6 +13551,220 @@
         "texture": 2
       },
       "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "ldScDh",
+      "name": "Greek Temple",
+      "zh_subtitle": "程序希腊神庙场景",
+      "author": "iq",
+      "likes": 357,
+      "sequence": 115,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 115).",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ldScDh",
+      "document_path": "curation/deep-generated/shaders/ldScDh-Greek_Temple.md",
+      "local_folder": "assets/love-top-1000/000357-ldScDh-Greek_Temple",
+      "render_sample": "artifacts/render-samples/ldScDh-Greek_Temple.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "audio-sound",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "texture": 3
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "mtScRc",
+      "name": "Inside the mandelbulb II",
+      "zh_subtitle": "CC0 的玻璃 Mandelbulb 内外边界渲染",
+      "author": "mrange",
+      "likes": 330,
+      "sequence": 134,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 134).",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/mtScRc",
+      "document_path": "curation/deep-generated/shaders/mtScRc-Inside_the_mandelbulb_II.md",
+      "local_folder": "assets/love-top-1000/000330-mtScRc-Inside_the_mandelbulb_II",
+      "render_sample": "artifacts/render-samples/mtScRc-Inside_the_mandelbulb_II.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "audio-sound",
+        "interaction-game-ui",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "ttycWW",
+      "name": "Fractured Orb",
+      "zh_subtitle": "碎裂透明球体 shader",
+      "author": "tdhooper",
+      "likes": 268,
+      "sequence": 197,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 197).",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ttycWW",
+      "document_path": "curation/deep-generated/shaders/ttycWW-Fractured_Orb.md",
+      "local_folder": "assets/love-top-1000/000268-ttycWW-Fractured_Orb",
+      "render_sample": "artifacts/render-samples/ttycWW-Fractured_Orb.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XtdGR7",
+      "name": "[SH16B] WIP: Warp Tunnel",
+      "zh_subtitle": "音乐驱动的太空 warp tunnel shader",
+      "author": "stubbe",
+      "likes": 259,
+      "sequence": 212,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XtdGR7",
+      "document_path": "curation/deep-generated/shaders/XtdGR7-_SH16B_WIP_Warp_Tunnel.md",
+      "local_folder": "assets/love-top-1000/000259-XtdGR7-_SH16B_WIP_Warp_Tunnel",
+      "render_sample": "artifacts/render-samples/XtdGR7-_SH16B_WIP_Warp_Tunnel.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "lighting-materials",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1,
+        "texture": 3
+      },
+      "missing_media_inputs": [
+        "musicstream:ch3:https://soundcloud.com/rrlewis2/ott-hello-my-name-is"
+      ],
       "rights_flags": [
         "reviewed_visual_and_code"
       ],

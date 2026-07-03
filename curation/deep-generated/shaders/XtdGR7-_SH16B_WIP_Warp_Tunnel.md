@@ -37,3 +37,12 @@ deep_status: reviewed_visual_and_code
 - 代码是 SH16B WIP，部分结构偏实验性。
 - 隧道形态是固定公式，不是可编辑关卡或路径。
 
+## 二次复查记录
+
+- 复查日期：2026-07-03
+- 队列原因：P1 来自 complex-technique、media-runtime-audit、missing-media 和 preview-capability-gap；需要把 SoundCloud musicstream 缺口与视觉主体分开记录。
+- Pass / 状态结构：单 Image pass，输入三张 texture 和 SoundCloud musicstream `https://soundcloud.com/rrlewis2/ott-hello-my-name-is`。没有 buffer、模型、视频、sound pass 或 volume。
+- 核心算法：`TunnelCenter(z)` 控制隧道中心线摆动，`GetAngle()` 把角度、z 和时间变成三臂纹理坐标；`Map()` 减去 `z_offset` 后按中心线局部坐标求管壁距离，并用 `iChannel3` FFT、`Map5()` 噪声和 `sin(angle*ARMS)` 调半径。`BackgroundInner()`、`IntersectPlanets()`、`Background()` 和 `LensFlare()` 负责行星、星云、太阳和反射背景。
+- 资源判断：缺口是 SoundCloud musicstream；视觉主体仍可通过 texture 和程序公式渲染，但音频驱动半径/亮度无法被静态截图完整验证。
+- 当前预览问题：本地截图只能表示一个默认频谱/时间点，不能还原音乐节奏和 intro fade 的完整体验；作品标注 WIP，结构以演示效果为主。
+- 知识库用途：适合作为“musicstream-driven tunnel”“centerline tunnel SDF”“FFT 调制半径/材质”“行星背景与 lens flare 组合”的案例。
