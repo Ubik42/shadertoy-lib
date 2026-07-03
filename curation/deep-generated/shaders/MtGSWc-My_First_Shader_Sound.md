@@ -8,38 +8,21 @@ source_url: https://www.shadertoy.com/view/MtGSWc
 local_folder: assets/love-top-1000/000117-MtGSWc-My_First_Shader_Sound
 thumbnail: assets/love-top-1000/000117-MtGSWc-My_First_Shader_Sound/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_shader_sound
 draft_source: curation/generated/shaders/MtGSWc-My_First_Shader_Sound.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：My First Shader Sound 主要归入 uncategorized: 未归类视觉效果。
+缩略图是浅绿色背景上一圈白色小球/六边柱状物，像随节拍扩张的环形音序器或粒子矩阵。画面很克制，真正重点是它带有 Sound pass，是一个“shader 合成声音 + 同步视觉”的早期示例。
 
-原始标签包括：sound。
-
-原始描述线索：GPGPU sound test
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+视觉重点是 BPM 驱动的几何脉冲、重复 hex/box 图案、简洁 GI/AO 光照，以及与 sound pass 共用的 144 BPM 节奏。
 
 ## 代码理解
 
-代码结构初判为 image + sound，复杂度为 high。
+这个 shader 有 Image 和 Sound 两个 pass，二者都没有外部输入。Image pass 是普通 SDF/raymarch 视觉：`phase = iTime * bpm / 60 * 2pi`，`map(p)` 用 `repXZ` 重复空间并用 `fHex` 生成两组错位 hex 柱/小块，尺寸 `bs` 随 `sin(phase*.5-length(p)*.2)` 呼吸变化。`trace` 做最多 60 步 raymarch，`lighting` 用环境光、方向光、soft shadow、GI 和 AO 着色，主函数还做简单三点镜头模糊。
 
-主要技术归类为：lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive。
-
-- GLSL 行数：301
-- GLSL 字节数：7724
-- 主要函数名：`_lit`, `_mat3`, `_pos`, `_rgb`, `_sMat`, `adsr`, `bd`, `bs`, `calcNormal`, `cym`, `fBox`, `fHex`, `fPlane`, `gamma`, `gi`, `hh`, `lighting`, `mainImage`, `mainSound`, `n2f`, `noiz`, `pd`, `render`, `repXZ`, `rev`, `rr`, `sn`, `sq`, `ss`, `ssaw`, `ssin`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 3
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 8
-- lightingMentions: 3
-- derivativeMentions: 0
+Sound pass 里 `mainSound(samp, t)` 直接合成 stereo 音频，不是读取外部音乐。基础函数包括噪声、软削波 sine/saw、MIDI note 到频率 `n2f`、ADSR 和指数衰减。`bd`、`hh`、`sn`、`rev`、`cym`、`bs`、`sq`、`pd` 分别生成 kick、hi-hat、snare、reverse noise、cymbal、bass、square lead 和 pad/chord。宏 `S`、`LOOP` 负责 song arrangement：20 小节后进入 8 小节循环。
 
 Pass 结构如下：
 
@@ -50,25 +33,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-My First Shader Sound 是一个My First Shader Sound 相关的程序视觉效果。代码结构属于 image + sound，主要技术线索包括 lighting / material shading、path tracing / ray tracing、postprocess / screen filter、audio / sound reactive。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个完整的 shader sound 示例。Image pass 用 144 BPM 驱动重复 hex 几何的呼吸动画，Sound pass 用 GLSL 直接合成鼓、贝斯、lead、pad 和噪声效果，并通过宏编排成循环音乐。
 
 ## 可复用技巧
 
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 声音与视觉可共享 `bpm` 和 phase，不需要外部音频输入就能同步节奏。
+- `mainSound` 可以按乐器函数拆分，再用小型宏系统编排段落和循环。
+- 简单的噪声 + ADSR + note-to-frequency 已足够构建基本电子乐结构。
+- Image pass 的 `gi` 近似用法适合短代码 SDF 场景快速增加接触阴影和色彩回弹。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000117-MtGSWc-My_First_Shader_Sound/thumbnail.jpg
-- no external media dependency detected
-- contains sound pass; visual-only renderer will not fully validate it
+- 声音是程序合成，听感需要本地播放器/浏览器权限实际验证；本轮只完成源码初析。
+- Sound pass 没有和 Image pass 直接互采样，二者同步主要靠相同 BPM 和时间。
+- 源码中未看到明确授权，复用前需要回查页面和作者信息。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 用本地 Web 查看器播放 30 秒音频，记录听感和是否有削波/过载。
+- 把 sound pass 的乐器函数拆成“shader 合成鼓/贝斯/lead”学习页。
+- 验证前端音频 badge 和 sound 输出路径是否能定位到本条。
 
 ## 结构化初稿来源
 

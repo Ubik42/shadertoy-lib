@@ -8,38 +8,23 @@ source_url: https://www.shadertoy.com/view/MlfGR4
 local_folder: assets/love-top-1000/000127-MlfGR4-Voxel_Pac-Man
 thumbnail: assets/love-top-1000/000127-MlfGR4-Voxel_Pac-Man/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_voxel_pacman
 draft_source: curation/generated/shaders/MlfGR4-Voxel_Pac-Man.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Voxel Pac-Man 主要归入 uncategorized: 未归类视觉效果。
+缩略图是彩色体素 Pac-Man 场景：黄色 Pac-Man、绿色/青色 ghost 或 gum 物体，以及由小六边/方块感表面构成的路径。整体像电影《Pixels》风格的巨大像素游戏角色进入三维空间。
 
-原始标签包括：voxel, pacman。
-
-原始描述线索：An attempt to do something like [url=https://upload.wikimedia.org/wikipedia/en/f/f0/PixelsOfficialPoster.jpg]this[/url]... Use the mouse to rotate when in 3D :). A slightly different version is [url=https://www.shadertoy.com/view/ltGyWz]there[/url]...
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+视觉重点是 voxelized 模式和 smooth 3D 模式之间的切换、Pac-Man/ghost 的 SDF 组合、以及高饱和 HSV 着色和 glow。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+单 Image pass，无外部资源。`distScene(p, out P)` 构造场景距离和材质色相：Pac-Man 主体用球壳、眼睛和嘴部平面组合；gum 用沿 z 方向重复的球；ground 用余弦波地面；ghost 用球壳、眼睛和底部波浪裁切。返回的 `vec2(d, hue)` 同时表示距离和颜色类别。
 
-主要技术归类为：lighting-materials: lighting / material shading；simulation: simulation / iterative state；postprocess: postprocess / screen filter。
+`dist(inout p, ray, voxelized, rayLengthMax)` 是核心追踪器。它既能按普通 SDF sphere tracing 前进，也能在进入体素模式时检查当前 voxel、计算到下一个 voxel 边界的距离，并在 cell 内用 `distVoxel(fract(p+.5)-.5)` 渲染圆角小方块。这样同一套场景可以在 smooth 和 voxel 两种视觉之间切换。
 
-- GLSL 行数：298
-- GLSL 字节数：9620
-- 主要函数名：`dist`, `distScene`, `distVoxel`, `hsv2rgb`, `mainImage`, `normal`, `rand`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 22
-- derivativeMentions: 0
+`mainImage` 根据时间生成 `modeVoxel`、`mode3D` 和 `modeSwitch`，形成二维/三维、平滑/体素之间的过渡；鼠标可在 3D 模式下调整 yaw/pitch。命中后用 `normal`、diffuse/specular、阴影追踪和距离 fade 着色，并用 `glowCounter` 根据 march 次数叠加橙色 glow。
 
 Pass 结构如下：
 
@@ -49,24 +34,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-Voxel Pac-Man 是一个Voxel Pac-Man 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、simulation / iterative state、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景。代码用 SDF 拼出 Pac-Man、gum、地面和 ghost，再用特殊追踪器在靠近表面时切入 voxel cell 检查，得到像素游戏角色变成三维方块体的效果。
 
 ## 可复用技巧
 
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- `distScene` 返回距离 + hue，可以把材质类别压进一个 `vec2`，适合短代码场景。
+- 在 SDF 距离小于半个体素对角线时再进入 voxel 检查，能减少全程 DDA 的成本。
+- 时间驱动的 `modeVoxel` 和 `mode3D` 可让同一 shader 演示多种渲染模式。
+- `glowCounter` 用 march 调用次数估算 glow，简单但能增强体素能量感。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000127-MlfGR4-Voxel_Pac-Man/thumbnail.jpg
-- no external media dependency detected
+- 场景是 fan art 方向，公开复用需要额外注意角色/IP 风险。
+- 体素模式和 smooth 模式共用很多全局宏，扩展新角色前需要先理清距离函数组合。
+- `MOUSE` 交互只在本地查看器支持鼠标输入时完整可见。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地动态预览，记录模式切换时间点和鼠标旋转行为。
+- 抽出 smooth SDF -> voxelized render 的追踪器逻辑，作为体素化技巧卡。
+- 和其它 voxel shader 对照，区分纯 voxel DDA 与本例的 SDF/voxel 混合方案。
 
 ## 结构化初稿来源
 

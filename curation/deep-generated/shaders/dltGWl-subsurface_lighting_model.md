@@ -8,38 +8,23 @@ source_url: https://www.shadertoy.com/view/dltGWl
 local_folder: assets/love-top-1000/000121-dltGWl-subsurface_lighting_model
 thumbnail: assets/love-top-1000/000121-dltGWl-subsurface_lighting_model/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_subsurface_lighting_model
 draft_source: curation/generated/shaders/dltGWl-subsurface_lighting_model.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：subsurface lighting model 主要归入 water-ocean: 水体 / 海面；geometry-sdf-demo: 程序几何 / SDF 示例；creature-character: 生物 / 角色 / 有机体。
+缩略图是两排球体材质测试：上排偏皮肤/蜡质的米色球，下排偏叶片/绿色半透明材质。每排从左到右 subsurface radius 增强，球体暗部逐渐出现更明显的红/绿透光感。
 
-原始标签包括：3d, raytracing, sss, raytracer, ray, volume, sphere, volumetric, specular, scattering, subsurface, aa, brdf, skin, scatter, ggx, human, bsdf。
-
-原始描述线索：A subsurface scattering (sss) lighting model Features: lambert, preintegrated sss, blinn, ggx, roughness, schlick fresnel, ior
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+视觉重点是材质模型对比，不是复杂场景。它适合作为“SSS 近似”“材质参数演示”“GGX/Fresnel 教学”参考。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+单 Image pass，无外部输入。`intersect` 用解析 ray-sphere intersection 遍历 10 个球体，布局为 5 列 2 行；命中后根据 `id/5` 区分上排 skin material 和下排 leaf material，并用 `id%5` 控制 SSS 半径。
 
-主要技术归类为：volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive。
+`lighting(type, n, l, rd, kl, kd, ks, ksr, km, kn)` 是核心。它先计算 Lambert 的正向 `pndl` 和背向 `nndl`，再用两种可选近似产生 subsurface 项：指数式或高斯式。随后计算 half vector、GGX/Trowbridge-Reitz 近似高光，以及 Schlick Fresnel。最终返回 `pndl*(kd + kr*ggx) + kd*ks*ksr*sss` 的经验模型。
 
-- GLSL 行数：165
-- GLSL 字节数：4975
-- 主要函数名：`intersect`, `lighting`, `mainImage`, `render`, `setCamera`, `sphIntersect`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 3
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 7
-- derivativeMentions: 0
+`render` 对每个球叠加 key light 和 rim light，`mainImage` 做 3x3 AA、相机环绕、tonemapping、gamma 和 vignette。代码注释也说明这个 subsurface 不是 PBR，只是视觉近似。
 
 Pass 结构如下：
 
@@ -49,25 +34,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-subsurface lighting model 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 volumetric rendering、lighting / material shading、path tracing / ray tracing、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 SSS 近似材质测试 shader。它用 10 个解析球体对比皮肤和叶片材质，通过 Lambert、preintegrated-style SSS、GGX 高光和 Schlick Fresnel 展示不同 subsurface 半径对透光感的影响。
 
 ## 可复用技巧
 
-- 用密度场积分塑造云、雾、烟或体积光。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 用一排相同几何、不同参数的球体做材质模型对比，学习成本很低。
+- SSS 可以先用 `N dot L` 的正负两侧做经验曲线，而不是一开始就做真实随机游走。
+- 把 SSS 半径设成 RGB 向量，可以模拟红光/绿光在材质中传播距离不同的效果。
+- 解析球体求交适合作为材质教学场景，避免 raymarch 误差干扰观察。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000121-dltGWl-subsurface_lighting_model/thumbnail.jpg
-- no external media dependency detected
+- 源码明确说这个 subsurface 完全不是 PBR，应当当作视觉近似而非真实皮肤模型。
+- 只测试球体，没有厚度、背光距离或多层结构，因此不能代表生产级 SSS。
+- 源码中未看到明确授权，复用前需要回查页面和作者信息。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 把 `lighting` 函数拆成 Lambert、SSS、GGX、Fresnel 四个公式笔记。
+- 对比 type 0 指数模型和 type 1 高斯模型的视觉差异。
+- 建立“皮肤/叶片/蜡质”材质参数表。
 
 ## 结构化初稿来源
 

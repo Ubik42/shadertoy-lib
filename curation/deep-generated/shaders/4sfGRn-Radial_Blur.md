@@ -8,65 +8,49 @@ source_url: https://www.shadertoy.com/view/4sfGRn
 local_folder: assets/love-top-1000/000144-4sfGRn-Radial_Blur
 thumbnail: assets/love-top-1000/000144-4sfGRn-Radial_Blur/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_radial_blur_iq_restricted
 draft_source: curation/generated/shaders/4sfGRn-Radial_Blur.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Radial Blur 主要归入 postprocess-image: 后处理 / 图像滤镜。
+缩略图是从画面中心向外拉伸的红白灰径向 streak，像老式 demoscene / motion graphics 里的高速穿梭或爆炸式拉焦。它不是三维场景，而是对一张纹理做形变后沿中心方向多次采样的屏幕空间模糊。
 
-原始标签包括：2d, blur, radial。
-
-原始描述线索：A GLSL version of the oldschool radialblur effect
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+视觉重点是中心汇聚、纹理形变和 64 次向中心累积采样。适合归入“后处理”“径向模糊”“纹理变形”参考。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+单 Image pass，输入一张 repeat+mipmap 纹理。`deform(p)` 用 `sin(time+p)` 生成二维扰动，再按 `sqrt(1+r*r)` 拉伸 uv，最后采样 `iChannel0` 并交换通道为 `yxx`，形成偏红白的基础纹理。
 
-主要技术归类为：postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
-
-- GLSL 行数：45
-- GLSL 字节数：1482
-- 主要函数名：`deform`, `mainImage`
-
-- bufferReads: 0
-- textureSamples: 1
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+`mainImage` 把像素坐标归一化到 `[-1,1]`，计算从当前点指向中心的步进 `d=(0-p)/64`。循环 64 次从当前 uv 向中心推进，每次调用 `deform(s)` 并用逐步衰减的权重 `w*=.99` 累加。最后整体乘 `3.5/64` 做亮度归一。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/52d2a8f514c4fd2d9866587f4d7b2a5bfa1a11a0e772077d7682deb8b3b517e5.jpg | 0:4dfGRr |
+| Image | image | `image.glsl` | 0:texture `/media/a/52d2a8f514c4fd2d9866587f4d7b2a5bfa1a11a0e772077d7682deb8b3b517e5.jpg` | 0:4dfGRr |
 
 ## 重写简介
 
-Radial Blur 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 postprocess / screen filter、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个经典径向模糊 shader。它先用时间正弦扰动变形纹理采样坐标，再从当前像素沿中心方向做 64 次累积采样，得到向中心坍缩/向外拉伸的高速模糊效果。
 
 ## 可复用技巧
 
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 径向模糊可以不需要复杂卷积，只要沿 `center - uv` 方向重复采样并累加。
+- 在 blur 前先做 uv deformation，会让模糊条带更有流动感，而不是单纯线性拉伸。
+- 每次采样权重略微衰减，可以让中心附近更亮、外侧更柔和。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000144-4sfGRn-Radial_Blur/thumbnail.jpg
+- 效果依赖输入纹理，本地资源缺失时只剩算法框架。
+- 没有边界保护和色彩管理，强亮区容易过曝。
+- 源码注释写明只作教育展示，不能直接用于商业或非商业产品/项目；知识库中仅作为学习参考。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 在查看器里替换不同输入纹理，观察径向 streak 的可控范围。
+- 抽出通用 radial blur 模板，和 postprocess 类 shader 建立交叉链接。
+- 如果用于生成改写，需要改成自有纹理和自有实现。
 
 ## 结构化初稿来源
 

@@ -1,7 +1,7 @@
 # Audio / Sound
 
 - Topic ID: `audio-sound`
-- Indexed shaders: 232
+- Indexed shaders: 231
 - Query: `npm run knowledge:query -- --topic=audio-sound --limit=12`
 
 ## Learning Use

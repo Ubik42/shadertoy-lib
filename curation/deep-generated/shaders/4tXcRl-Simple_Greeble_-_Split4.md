@@ -8,38 +8,23 @@ source_url: https://www.shadertoy.com/view/4tXcRl
 local_folder: assets/love-top-1000/000120-4tXcRl-Simple_Greeble_-_Split4
 thumbnail: assets/love-top-1000/000120-4tXcRl-Simple_Greeble_-_Split4/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_split4_greeble_cc_by_nc_sa
 draft_source: curation/generated/shaders/4tXcRl-Simple_Greeble_-_Split4.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Simple Greeble - Split4 主要归入 space-astronomy: 太空 / 星云 / 行星；geometry-sdf-demo: 程序几何 / SDF 示例；abstract-pattern: 抽象图案 / 程序纹理；fire-energy: 火焰 / 能量 / 发光体。
+缩略图是灰白色科幻战壕/巨大飞船表面，密集的矩形凹凸 greeble 覆盖墙面和地面，镜头沿狭窄沟槽飞行。它明显是“死亡星战壕”方向的程序重建，重点不是单个模型，而是用 shape grammar 生成大量人造科技细节。
 
-原始标签包括：tech, tiles, greeble, split, laserbeam, deathstar, trench, shapegrammar, cineshader。
-
-原始描述线索：Manual unroll of so called shape grammar split (for "man made" tech detail) applied to a rough procedural reconstruction of the first few seconds of the death star trench sequence. Mouse to look around (2 camera paths)
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+视觉重点是 split4 矩形切分、层级 greeble、高速飞行相机、星空/太阳/激光点缀和 AO/阴影。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 high。
+单 Image pass，无外部输入，但源码约 51KB，结构较完整。开头宏定义了 `CAMERA_REPEAT`、`RAYTRACE_FIRST_MARCH_DISTANCE`、`RAYMARCH_WITH_LOD`、`AO`、`STARFIELD`、`SUN`、`SORT_OF_MOON`、`LASERS` 等功能，说明它是一个单 pass 内完成的复杂场景。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；postprocess: postprocess / screen filter。
+核心几何来自 `Split4` 和 `sd_TechTiles*`。`sd_Split_b_xxx`、`sd_Split_b_xyy`、`sd_Split_b_xyx`、`sd_Split_b_H` 等函数把一个矩形区域硬编码切成 4 个子块；`sd_TechTilesTestsSub0` 用 hash 决定切分比例、高度、旋转和是否对子块再递归一级；`sd_TechTiles` 把局部 tile 坐标映射到这些切分结果，形成“人造科技表面”的凹凸小块。
 
-- GLSL 行数：1466
-- GLSL 字节数：51434
-- 主要函数名：`D_GGX`, `D_beckmann`, `D_blinn_phong`, `F_none`, `F_schlick`, `G_implicit`, `G_kelemen`, `G_neumann`, `Tprob2`, `Tprob2_int`, `Tprob2_int_inv`, `add_light_contrib`, `all_`, `black_body`, `box`, `build_onb`, `calc_angle`, `cdf`, `cdf_inv`, `chrominance`, `contrast`, `cubicstep`, `gamma_correction`, `gamma_correction_itu`, `getDist4`, `get_camera1_movie_dive`, `get_camera2`, `get_distances`, `hash21`, `hash22`, `hash32`, `hash42`, `inside`, `intersect_plane2_nx`, `intersect_plane2_nz`, `laser_heatmap`, `lasers`, `lensqr`, `linearstep`, `look_around_mouse_control`, `lookat`, `luminance`, `mainImage`, `maxcomp`, `mincomp`, `mm3`, `mm4`, `opI`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 4
-- noiseMentions: 8
-- raymarchMentions: 1
-- sdfMentions: 0
-- lightingMentions: 42
-- derivativeMentions: 9
+`sd_DeathStarTrench` 把这些 tech tiles 应用到左右墙和底面，形成战壕。`warpTrace` 先用解析平面交点把光线跳到粗壳附近，`traceScene` 再用 raymarch 细查，`sd_SceneGrad` 求法线。着色部分包含 GGX/Schlick 光照、分析阴影、AO、fog、星空、太阳眩光和激光体积积分。
 
 Pass 结构如下：
 
@@ -49,28 +34,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-Simple Greeble - Split4 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、fractal iteration / folding、volumetric rendering。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个用 Split4 shape grammar 生成科幻 greeble 的战壕飞行 shader。它把矩形 tile 随机切成 4 个子块并局部递归，挤出为不同高度的科技细节，再用 raymarch、分析阴影、AO、星空和激光做成死亡星战壕式场景。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 矩形 shape grammar 不一定要写通用树结构，固定几种 split 模板并 hash 参数也能生成丰富 greeble。
+- 对战壕这类有明确边界的场景，先用解析平面粗跳到 shell 附近，再 raymarch 细节，可以减少迭代。
+- `RAYMARCH_WITH_LOD` 这类粗壳早退能把远处复杂细节降级，避免每步都评估全部 tile。
+- 激光可用圆柱/胶囊解析交点确定积分区间，再做少量体积步进。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000120-4tXcRl-Simple_Greeble_-_Split4/thumbnail.jpg
-- no external media dependency detected
-- large shader; manual follow-up recommended
+- 单文件非常大，宏和调试分支很多；二次开发前应先拆分 split、trench、camera、lighting、laser 模块。
+- 当前构图属于明显 fan art 方向，公开复用需考虑 IP 和许可。
+- 源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported，不能按宽松商业素材处理。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 把 Split4 四种切分模板画成图，放入人类学习页。
+- 记录 `NUM_TILE_EVALS`、`RAYTRACE_FIRST_MARCH_DISTANCE`、`RAYMARCH_WITH_LOD` 对质量/性能的影响。
+- 本地动态预览两个 camera path 和 mouse look。
 
 ## 结构化初稿来源
 

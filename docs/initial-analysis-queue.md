@@ -7,9 +7,9 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Initial-analysis drafts: 187
+- Initial-analysis drafts: 179
 - P0: 0
-- P1: 56
+- P1: 48
 - P2: 131
 
 ## Priority Counts
@@ -17,36 +17,27 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 56 |
+| P1 | 48 |
 | P2 | 131 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| new-batch-tail | 116 |
-| new-batch-mid-ranked | 68 |
-| complex-technique | 57 |
+| new-batch-tail | 112 |
+| new-batch-mid-ranked | 67 |
+| complex-technique | 52 |
 | multi-pass-feedback | 35 |
-| audio-runtime | 10 |
+| audio-runtime | 9 |
 | media-runtime | 5 |
 | preview-gap | 4 |
 | interaction | 3 |
-| new-batch-top-ranked | 3 |
 | missing-media | 1 |
 
 ## Top Queue
 
 | Priority | Score | Sequence | Shader | ID | Categories | Reasons |
 |---|---:|---:|---|---|---|---|
-| P1 | 45 | 680 | [Radial Blur<br>图像后处理或屏幕滤镜效果](../curation/deep-generated/shaders/4sfGRn-Radial_Blur.md) | 4sfGRn | new-batch-top-ranked | Top of newly expanded corpus (sequence 680). |
-| P1 | 45 | 681 | [Blocks<br>Blocks 相关的程序视觉效果](../curation/deep-generated/shaders/lsSGRc-Blocks.md) | lsSGRc | new-batch-top-ranked | Top of newly expanded corpus (sequence 681). |
-| P1 | 45 | 691 | [Impossible Ring<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/WslyzX-Impossible_Ring.md) | WslyzX | new-batch-top-ranked | Top of newly expanded corpus (sequence 691). |
-| P1 | 44 | 843 | [Voxel Pac-Man<br>Voxel Pac-Man 相关的程序视觉效果](../curation/deep-generated/shaders/MlfGR4-Voxel_Pac-Man.md) | MlfGR4 | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 843).<br>Simulation / fluid draft needs first-pass source explanation. |
-| P1 | 44 | 900 | [subsurface lighting model<br>程序化水体或海面效果](../curation/deep-generated/shaders/dltGWl-subsurface_lighting_model.md) | dltGWl | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 900).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
-| P1 | 44 | 924 | [Simple Greeble - Split4<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/4tXcRl-Simple_Greeble_-_Split4.md) | 4tXcRl | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 924).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
-| P1 | 44 | 949 | [My First Shader Sound<br>My First Shader Sound 相关的程序视觉效果](../curation/deep-generated/shaders/MtGSWc-My_First_Shader_Sound.md) | MtGSWc | audio-runtime, complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 949).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Contains sound pass; first analysis should describe audio output. |
-| P1 | 44 | 962 | [Are Gee Be<br>图像后处理或屏幕滤镜效果](../curation/deep-generated/shaders/MlSXzG-Are_Gee_Be.md) | MlSXzG | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 962).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
 | P1 | 44 | 985 | [SDF Texture Font<br>文字、UI 或交互游戏类 shader](../curation/deep-generated/shaders/llcXRl-SDF_Texture_Font.md) | llcXRl | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 985).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
 | P1 | 42 | 702 | [ᴇ  s  ᴄ  ʜ  ᴇ  ʀ  ᴡ  ᴀ  ᴠ  ᴇ<br>ᴇ s ᴄ ʜ ᴇ ʀ ᴡ ᴀ ᴠ ᴇ 是一个程序化水体或海面效果](../curation/deep-generated/shaders/wtf3RM-_s_.md) | wtf3RM | multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 702).<br>Multi-pass or feedback shader needs pass role breakdown. |
 | P1 | 42 | 708 | [Mike<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/MsXGWr-Mike.md) | MsXGWr | multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 708).<br>Multi-pass or feedback shader needs pass role breakdown. |
@@ -159,5 +150,13 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P2 | 26 | 864 | [pyroclastic explosion<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/XdfGz8-pyroclastic_explosion.md) | XdfGz8 | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 864).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
 | P2 | 26 | 882 | [Promethean<br>火焰、能量或发光体效果](../curation/deep-generated/shaders/4tB3zV-Promethean.md) | 4tB3zV | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 882).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
 | P2 | 26 | 887 | [Fur Distance Field<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/XsfSR8-Fur_Distance_Field.md) | XsfSR8 | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 887).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
-| ... | ... | ... | ... | ... | ... | 67 more in JSON report |
+| P2 | 26 | 889 | [Sky001<br>分形结构或迭代形体效果](../curation/deep-generated/shaders/XsVGz3-Sky001_.md) | XsVGz3 | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 889).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
+| P2 | 26 | 920 | [Foggy Mountains 2<br>自然景观场景，包含地形、天空或云层](../curation/deep-generated/shaders/Msf3zX-Foggy_Mountains_2.md) | Msf3zX | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 920).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
+| P2 | 26 | 929 | [BlackHole<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/XdjXDy-BlackHole.md) | XdjXDy | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 929).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
+| P2 | 26 | 935 | [in space<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/sldGDf-in_space.md) | sldGDf | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 935).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
+| P2 | 26 | 941 | [oklab - optimized color mix<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) | ttcyRS | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 941).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
+| P2 | 26 | 944 | [Snowy<br>程序化自然地形或植被场景](../curation/deep-generated/shaders/4dl3R4-Snowy.md) | 4dl3R4 | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 944).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
+| P2 | 26 | 956 | [Haunted Forest<br>自然景观场景，包含地形、天空或云层](../curation/deep-generated/shaders/4dl3z7-Haunted_Forest.md) | 4dl3z7 | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 956).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
+| P2 | 26 | 959 | [Light Circles<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/MlyGzW-Light_Circles.md) | MlyGzW | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 959).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
+| ... | ... | ... | ... | ... | ... | 59 more in JSON report |
 

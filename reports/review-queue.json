@@ -5,13 +5,13 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 418,
+    "queued_count": 417,
     "p0": 1,
-    "p1": 135,
-    "p2": 282
+    "p1": 136,
+    "p2": 280
   },
   "counts_by_category": {
-    "complex-technique": 301,
+    "complex-technique": 300,
     "multi-pass-feedback": 233,
     "top-200-audit": 200,
     "second-pass-reviewed": 162,
@@ -24,8 +24,8 @@
   },
   "counts_by_priority": {
     "P0": 1,
-    "P1": 135,
-    "P2": 282
+    "P1": 136,
+    "P2": 280
   },
   "queue": [
     {
@@ -4923,6 +4923,51 @@
         "cubemap": 5,
         "keyboard": 1
       },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "MtGSWc",
+      "name": "My First Shader Sound",
+      "zh_subtitle": "完整的 shader sound 示例",
+      "author": "keim",
+      "likes": 117,
+      "sequence": 949,
+      "priority": "P1",
+      "score": 42,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit"
+      ],
+      "reasons": [
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Contains sound pass; needs audio render/listening sample."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MtGSWc",
+      "document_path": "curation/deep-generated/shaders/MtGSWc-My_First_Shader_Sound.md",
+      "local_folder": "assets/love-top-1000/000117-MtGSWc-My_First_Shader_Sound",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_shader_sound",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "path-tracing",
+        "simulation-fluid",
+        "patterns-geometry",
+        "audio-sound",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1,
+        "sound": 1
+      },
+      "input_types": {},
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
@@ -12861,48 +12906,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "MtGSWc",
-      "name": "My First Shader Sound",
-      "zh_subtitle": "My First Shader Sound 相关的程序视觉效果",
-      "author": "keim",
-      "likes": 117,
-      "sequence": 949,
-      "priority": "P2",
-      "score": 30,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MtGSWc",
-      "document_path": "curation/deep-generated/shaders/MtGSWc-My_First_Shader_Sound.md",
-      "local_folder": "assets/love-top-1000/000117-MtGSWc-My_First_Shader_Sound",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "lld3z8",
       "name": "Dynamical Flame",
       "zh_subtitle": "太空、星云或天体视觉效果",
@@ -18435,7 +18438,7 @@
     {
       "id": "dltGWl",
       "name": "subsurface lighting model",
-      "zh_subtitle": "程序化水体或海面效果",
+      "zh_subtitle": "SSS 近似材质测试 shader",
       "author": "Poisson",
       "likes": 121,
       "sequence": 900,
@@ -18452,18 +18455,14 @@
       "document_path": "curation/deep-generated/shaders/dltGWl-subsurface_lighting_model.md",
       "local_folder": "assets/love-top-1000/000121-dltGWl-subsurface_lighting_model",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code_subsurface_lighting_model",
       "preview_capability": "complete",
       "topics": [
         "raymarching-sdf",
         "volumetric-clouds",
-        "water-terrain-nature",
         "lighting-materials",
         "path-tracing",
         "postprocessing",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
         "visual-composition"
       ],
       "pass_types": {
@@ -18471,57 +18470,15 @@
       },
       "input_types": {},
       "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4tXcRl",
-      "name": "Simple Greeble - Split4",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "blackjero",
-      "likes": 120,
-      "sequence": 924,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique"
+      "rights_flags": [
+        "reviewed_visual_and_code"
       ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4tXcRl",
-      "document_path": "curation/deep-generated/shaders/4tXcRl-Simple_Greeble_-_Split4.md",
-      "local_folder": "assets/love-top-1000/000120-4tXcRl-Simple_Greeble_-_Split4",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [],
       "second_pass_reviewed": false
     },
     {
       "id": "MlSXzG",
       "name": "Are Gee Be",
-      "zh_subtitle": "图像后处理或屏幕滤镜效果",
+      "zh_subtitle": "软融合 RGB SDF 球体的 raymarch 光照实验",
       "author": "jasminpatry",
       "likes": 116,
       "sequence": 962,
@@ -18538,7 +18495,7 @@
       "document_path": "curation/deep-generated/shaders/MlSXzG-Are_Gee_Be.md",
       "local_folder": "assets/love-top-1000/000116-MlSXzG-Are_Gee_Be",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code_blobby_sdf_reflections",
       "preview_capability": "complete",
       "topics": [
         "raymarching-sdf",
@@ -18547,8 +18504,6 @@
         "lighting-materials",
         "path-tracing",
         "postprocessing",
-        "patterns-geometry",
-        "texture-media",
         "visual-composition"
       ],
       "pass_types": {
@@ -18556,7 +18511,9 @@
       },
       "input_types": {},
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": false
     },
     {

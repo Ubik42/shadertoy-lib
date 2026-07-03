@@ -8,38 +8,23 @@ source_url: https://www.shadertoy.com/view/WslyzX
 local_folder: assets/love-top-1000/000143-WslyzX-Impossible_Ring
 thumbnail: assets/love-top-1000/000143-WslyzX-Impossible_Ring/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_impossible_ring_raymarch
 draft_source: curation/generated/shaders/WslyzX-Impossible_Ring.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Impossible Ring 主要归入 uncategorized: 未归类视觉效果。
+缩略图是紫色圆环结构，像被切成若干段的 Escher 式不可能环。画面左右两半的运动方向相反，形成“同一个环在视觉上不可能闭合”的错觉。
 
-原始标签包括：escher, impossible。
-
-原始描述线索：Just a quick doodle :) Inspired by the works of Matt Taylor https://www.instagram.com/emty01/
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+视觉重点是极简 SDF、柱坐标重复和左右屏幕 flip。它适合归入“impossible geometry”“raymarch doodle”“视觉错觉结构”参考。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+单 Image pass，无外部输入。`scene(p)` 先根据 `gl_FragCoord.x` 判断当前像素在屏幕左半还是右半，得到 `flip`，并让时间方向也随 `flip` 反转。随后把点绕 yz 平面旋转 45 度，再转成近似柱坐标：`a.x=length(p.xz)`、`a.y=p.y`、`a.z=atan(p.x,p.z)`。
 
-主要技术归类为：sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading。
+`a.z` 被映射到 8 个重复段，`a.x` 向半径 1 附近偏移，`a.xy=abs(a.xy)-.25` 折叠出截面。距离场取圆角盒 `sdBox(a, vec3(.2,.2,.4), r)` 和二维圆角矩形 `sdRect(a.xy, vec2(.15), r)` 的最小值，形成分段环体。
 
-- GLSL 行数：107
-- GLSL 字节数：2250
-- 主要函数名：`mainImage`, `rotate`, `scene`, `sdBox`, `sdRect`, `trace`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 4
-- lightingMentions: 1
-- derivativeMentions: 2
+`trace` 是基础 sphere tracing，最多 100 步；命中后做有限差分法线、简单 fake AO、wrap diffuse 和高光。未命中则输出紫色到白色的径向背景。
 
 Pass 结构如下：
 
@@ -49,24 +34,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-Impossible Ring 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个极简不可能环 raymarch shader。它把空间转成柱坐标后按角度重复 8 段，再用屏幕左右半边反向旋转制造视觉错觉，最终用基础 SDF 光照渲染成紫色分段环。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
+- 柱坐标的角度分段 `fract(angle/tau*N + time)` 很适合做环形重复结构。
+- 直接读取 `gl_FragCoord.x` 可以做左右屏幕差异化效果，适合视觉错觉和 split-screen demo。
+- 圆角盒和圆角矩形取最小值，可以用很少代码得到带厚度的机械段。
+- 极简 fake AO 可以通过沿法线外推再采样 `scene(h+n*A)` 得到。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000143-WslyzX-Impossible_Ring/thumbnail.jpg
-- no external media dependency detected
+- 几何错觉强依赖固定正交相机，换自由相机会暴露结构本身。
+- 没有阴影、材质系统或多 pass，适合学习构型，不适合作为完整场景模板。
+- 源码中未看到明确授权，复用前需要回查页面和作者信息；页面描述提到受 Matt Taylor 作品启发。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 记录左右 `flip` 反转对错觉的贡献。
+- 对比不同分段数量和截面尺寸，整理成“环形重复构型”参数笔记。
+- 本地动态预览确认运动方向和缩略图一致。
 
 ## 结构化初稿来源
 
