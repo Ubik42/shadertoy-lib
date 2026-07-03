@@ -5,257 +5,29 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 267,
-    "p0": 29,
+    "queued_count": 262,
+    "p0": 24,
     "p1": 107,
     "p2": 131
   },
   "counts_by_category": {
     "new-batch-tail": 134,
-    "complex-technique": 122,
-    "new-batch-mid-ranked": 117,
-    "multi-pass-feedback": 91,
-    "audio-runtime": 17,
-    "new-batch-top-ranked": 16,
-    "preview-gap": 11,
+    "complex-technique": 119,
+    "new-batch-mid-ranked": 114,
+    "multi-pass-feedback": 88,
+    "audio-runtime": 15,
+    "new-batch-top-ranked": 14,
+    "preview-gap": 10,
     "interaction": 9,
-    "media-runtime": 7,
-    "missing-media": 2
+    "media-runtime": 6,
+    "missing-media": 1
   },
   "counts_by_priority": {
-    "P0": 29,
+    "P0": 24,
     "P1": 107,
     "P2": 131
   },
   "queue": [
-    {
-      "id": "mlsSWH",
-      "name": "Visualizing Curl Noise",
-      "zh_subtitle": "流体、烟雾或粒子类动态效果",
-      "author": "Shane",
-      "likes": 133,
-      "sequence": 791,
-      "priority": "P0",
-      "score": 70,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-mid-ranked"
-      ],
-      "reasons": [
-        "Middle of newly expanded corpus (sequence 791).",
-        "Simulation / fluid draft needs first-pass source explanation.",
-        "Volumetric/cloud/scattering draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/mlsSWH",
-      "document_path": "curation/deep-generated/shaders/mlsSWH-Visualizing_Curl_Noise.md",
-      "local_folder": "assets/love-top-1000/000133-mlsSWH-Visualizing_Curl_Noise",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 1
-      },
-      "missing_media_inputs": []
-    },
-    {
-      "id": "tlX3zs",
-      "name": "Lattice Reaction",
-      "zh_subtitle": "流体、烟雾或粒子类动态效果",
-      "author": "wyatt",
-      "likes": 130,
-      "sequence": 805,
-      "priority": "P0",
-      "score": 70,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "new-batch-mid-ranked"
-      ],
-      "reasons": [
-        "Middle of newly expanded corpus (sequence 805).",
-        "Simulation / fluid draft needs first-pass source explanation.",
-        "Volumetric/cloud/scattering draft needs first-pass source explanation.",
-        "Multi-pass or feedback shader needs pass role breakdown."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tlX3zs",
-      "document_path": "curation/deep-generated/shaders/tlX3zs-Lattice_Reaction.md",
-      "local_folder": "assets/love-top-1000/000130-tlX3zs-Lattice_Reaction",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5
-      },
-      "missing_media_inputs": []
-    },
-    {
-      "id": "4ssBWS",
-      "name": "tripney spears",
-      "zh_subtitle": "tripney spears 相关的程序视觉效果",
-      "author": "flockaroo",
-      "likes": 145,
-      "sequence": 677,
-      "priority": "P0",
-      "score": 69,
-      "categories": [
-        "media-runtime",
-        "multi-pass-feedback",
-        "new-batch-top-ranked"
-      ],
-      "reasons": [
-        "Top of newly expanded corpus (sequence 677).",
-        "Multi-pass or feedback shader needs pass role breakdown.",
-        "Uses dynamic media or volume input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4ssBWS",
-      "document_path": "curation/deep-generated/shaders/4ssBWS-tripney_spears.md",
-      "local_folder": "assets/love-top-1000/000145-4ssBWS-tripney_spears",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 3,
-        "cubemap": 1,
-        "texture": 1,
-        "video": 1
-      },
-      "missing_media_inputs": []
-    },
-    {
-      "id": "ldGcDh",
-      "name": "Favela",
-      "zh_subtitle": "Favela 相关的程序视觉效果",
-      "author": "duvengar",
-      "likes": 143,
-      "sequence": 694,
-      "priority": "P0",
-      "score": 69,
-      "categories": [
-        "audio-runtime",
-        "missing-media",
-        "new-batch-top-ranked",
-        "preview-gap"
-      ],
-      "reasons": [
-        "Top of newly expanded corpus (sequence 694).",
-        "Uses audio input; first analysis should verify whether code actually samples it.",
-        "1 missing media input(s).",
-        "Preview capability is missing-media."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ldGcDh",
-      "document_path": "curation/deep-generated/shaders/ldGcDh-Favela.md",
-      "local_folder": "assets/love-top-1000/000143-ldGcDh-Favela",
-      "render_sample": "",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "postprocessing",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/dj-schasko/dj-schasko-bossa-and-brazilian"
-      ]
-    },
-    {
-      "id": "Xd2GW3",
-      "name": "Industry II (sound)",
-      "zh_subtitle": "流体、烟雾或粒子类动态效果",
-      "author": "srtuss",
-      "likes": 136,
-      "sequence": 762,
-      "priority": "P0",
-      "score": 68,
-      "categories": [
-        "audio-runtime",
-        "complex-technique",
-        "new-batch-mid-ranked"
-      ],
-      "reasons": [
-        "Middle of newly expanded corpus (sequence 762).",
-        "Simulation / fluid draft needs first-pass source explanation.",
-        "Volumetric/cloud/scattering draft needs first-pass source explanation.",
-        "Contains sound pass; first analysis should describe audio output."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xd2GW3",
-      "document_path": "curation/deep-generated/shaders/Xd2GW3-Industry_II_sound_.md",
-      "local_folder": "assets/love-top-1000/000136-Xd2GW3-Industry_II_sound_",
-      "render_sample": "",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "simulation-fluid",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": []
-    },
     {
       "id": "tslfWs",
       "name": "Rubik's Ball",

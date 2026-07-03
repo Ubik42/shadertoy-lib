@@ -8,29 +8,29 @@ source_url: https://www.shadertoy.com/view/4ssBWS
 local_folder: assets/love-top-1000/000145-4ssBWS-tripney_spears
 thumbnail: assets/love-top-1000/000145-4ssBWS-tripney_spears/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_3_media
 draft_source: curation/generated/shaders/4ssBWS-tripney_spears.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：tripney spears 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+tripney spears 是一个视频帧驱动的 halftone / Truchet 浮雕实验。缩略图中能看到人物肖像被分解成等高线、螺旋线、分层浮雕和金属反射边缘；它不是纯抽象图案，而是把外部视频帧当亮度高度源，再用程序纹理重绘成版画式视觉。
 
 原始标签包括：halftone, truchet, crosshatch, outlines, layers。
 
-原始描述线索：trippy halftone experiment + outlines + shading towards the edges
+原始描述线索：trippy halftone experiment + outlines + shading towards the edges。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+源码头部声明 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License。由于主题和输入素材明显带流行文化/视频肖像属性，复用时应把程序技法和具体素材分开处理。
 
 ## 代码理解
 
-代码结构初判为 buffer + image，复杂度为 medium。
+代码结构为 Video -> Buffer A 横向模糊 -> Buffer B 纵向模糊 -> Image 风格化重绘，复杂度为 medium。Image 同时使用随机纹理、cubemap reflection、两个 buffer 结果，把视频亮度量化成层级，再叠加三角 Truchet 线、伪 AO、轮廓线和反射。
 
-主要技术归类为：lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+主要技术归类为：video-driven stylization、separable blur、brightness quantization、Truchet/halftone pattern、screen-space AO approximation、normal-from-quantized-gradient、cubemap reflection、outline enhancement。
 
 - GLSL 行数：342
 - GLSL 字节数：10015
-- 主要函数名：`TC`, `dist`, `gauss`, `getCol`, `getRand`, `getRandN`, `getReflection`, `getTri`, `getVal`, `htPattern`, `mainImage`, `quantize`, `sFloor`, `sFloorOld`, `squantize`, `sstep`, `tr`, `tr_i`, `tri01`
+- 主要函数名：`TC`, `dist`, `gauss`, `getCol`, `getRand`, `getRandN`, `getReflection`, `getTri`, `getVal`, `htPattern`, `mainImage`, `quantize`, `sFloor`, `squantize`, `tr`, `tr_i`
 
 - bufferReads: 0
 - textureSamples: 7
@@ -49,27 +49,43 @@ Pass 结构如下：
 | Buf A | buffer | `buffer_a.glsl` | 0:video /media/a/e81e818ac76a8983d746784b423178ee9f6cdcdf7f8e8d719341a6fe2d2ab303.webm | 0:4dXGR8 |
 | Buf B | buffer | `buffer_b.glsl` | 0:buffer /media/previz/buffer00.png | 0:XsXGR8 |
 
+核心链路：
+
+- Buffer A 用 `TC` 把视频分辨率按屏幕尺寸居中缩放到画面里，并在 X 方向做 5 tap 平滑。像素 `(0,0)` 还写入原视频分辨率，供后续 pass 使用。
+- Buffer B 从 Buffer A 读取 `(0,0)` 得到视频尺寸，再在 Y 方向做 5 tap 平滑。A+B 组成 separable blur，用来减少视频边缘噪声。
+- Image 的 `getVal(pos)` 从模糊后的人像亮度取灰度；`quantize` / `squantize` 把亮度切成离散层，形成浮雕高度级。
+- `sFloor` 使用 `fwidth` 和幂函数做可微平滑量化边缘，这样后续根据 `bsgrad` 算 normal 时不会出现过硬断裂。
+- `getTri` / `dist` 在三角晶格中随机旋转端点，生成类似 Truchet 的螺旋距离场；`htPattern` 用亮度层级控制图案尺寸和阈值。
+- 主循环用随机纹理在 24 个方向附近采样亮度层级，统计比当前层更高的邻域，得到两组伪 ambient occlusion / side lighting。
+- `bsgrad` 生成的法线和 `htPattern` 生成的图案法线相加，再在 `REFLECTION` 分支中采样 cubemap，得到轻微 chrome 反射。
+- 最终颜色由双向彩色 AO、亮度层级、halftone pattern、diffuse、vignetting 和 `outline=exp(-s*s)` 组合，强化量化层边界。
+
 ## 重写简介
 
-tripney spears 是一个tripney spears 相关的程序视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / material shading、postprocess / screen filter、texture / media sampling。它还会采样 cubemap、texture、video 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。它的算法价值在于把动态视频帧先平滑、再量化、再用 Truchet/halftone 距离场和伪 AO 重绘；具体人像素材和作品名则应作为权利敏感内容处理。
 
 ## 可复用技巧
 
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 对视频输入先做 separable blur，可显著降低边缘噪声，让后续量化和法线估计更稳定。
+- 亮度量化不仅能做 posterize，还能当作高度层，继续派生 AO、轮廓和法线。
+- `fwidth` 参与的平滑 floor/quantize 能保留层级感，同时避免法线断裂。
+- 用程序 Truchet/halftone 填充量化层，可把照片/视频转换成可控的线稿版画风格。
+- cubemap 反射可以低成本制造金属/浮雕观感，但不必改变核心图案算法。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 依赖本地 video、随机纹理和 cubemap；缺任一项都会让画面与原作差异明显。
+- 权利上不宜复用具体视频肖像素材；推荐只复用“视频亮度 -> 量化层 -> 程序图案重绘”的流程。
+- CC BY-NC-SA 3.0 要求署名、非商用和相同方式共享。
+- Buffers 只是预处理视频，不是 simulation feedback；分类时应避免误标为物理模拟。
 - thumbnail: assets/love-top-1000/000145-4ssBWS-tripney_spears/thumbnail.jpg
-- preview support limited by video input
+- preview support depends on local video input
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地 viewer 应在详情里清楚展示 video/cubemap/texture 输入，并保留 Shadertoy URL 方便追溯。
+- 如果做 shader 改写实验，应换成自有视频素材，再复用同样的 halftone 流程。
+- 可放入 texture-media、postprocessing、visual-composition、rights-sensitive 样本集合。
 
 ## 结构化初稿来源
 

@@ -22,8 +22,8 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 | Category | Count |
 |---|---:|
-| complex-technique | 314 |
-| multi-pass-feedback | 248 |
+| complex-technique | 313 |
+| multi-pass-feedback | 249 |
 | top-200-audit | 200 |
 | second-pass-reviewed | 162 |
 | preview-capability-gap | 138 |
@@ -31,7 +31,7 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | interaction-audit | 76 |
 | missing-media | 73 |
 | preview-or-render-issue | 52 |
-| rights-risk-review | 22 |
+| rights-risk-review | 24 |
 
 ## Top Queue
 
@@ -89,6 +89,7 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 48 | [Where the River Goes (+ PostFX)<br>程序水体与波浪效果](../curation/deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md) | XdG3zd | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs second-pass explanation. |
 | P1 | 47 | [Path traced GI<br>多 buffer path traced GI 实验](../curation/deep-generated/shaders/Wt3XRX-Path_traced_GI.md) | Wt3XRX | complex-technique, multi-pass-feedback, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_code_preview_limited.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 46 | [Screen Space Horizon GI<br>基于屏幕空间 horizon integral 的多反弹 GI...](../curation/deep-generated/shaders/dsGBzW-Screen_Space_Horizon_GI.md) | dsGBzW | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 198).<br>Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation. |
+| P1 | 46 | [Favela<br>“六边形网格里的等距城市生成器”](../curation/deep-generated/shaders/ldGcDh-Favela.md) | ldGcDh | media-runtime-audit, missing-media, preview-capability-gap, rights-risk-review | Preview capability is missing-media.<br>1 missing media input(s).<br>Uses music/musicstream FFT input. |
 | P1 | 46 | [Orbital Flights<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/4lVGRy-Orbital_Flights.md) | 4lVGRy | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Simulation / fluid topic needs second-pass explanation. |
 | P1 | 46 | [Aurora Explorer [re]<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/4dtSzX-Aurora_Explorer_re_.md) | 4dtSzX | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Simulation / fluid topic needs second-pass explanation. |
 | P1 | 45 | [Fire!Fire!<br>三 buffer 假流体火焰 shader](../curation/deep-generated/shaders/sdGBzt-Fire_Fire_.md) | sdGBzt | complex-technique, media-runtime-audit, multi-pass-feedback, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_code_preview_limited.<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
@@ -116,6 +117,5 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 42 | [Xyptonjtroz<br>外星尘雾地表场景](../curation/deep-generated/shaders/4ts3z2-Xyptonjtroz.md) | 4ts3z2 | complex-technique, media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 74).<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Contains sound pass; needs audio render/listening sample. |
 | P1 | 42 | [Suture Fluid<br>二维反馈状态场的假流体系统](../curation/deep-generated/shaders/XddSRX-Suture_Fluid.md) | XddSRX | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 108).<br>Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation. |
 | P1 | 42 | [Trailing the Twinkling Tunnel ..<br>极简 gyroid 隧道 audiovis shader](../curation/deep-generated/shaders/WfcGWj-Trailing_the_Twinkling_Tunnel_...md) | WfcGWj | complex-technique, media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 131).<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Contains sound pass; needs audio render/listening sample. |
-| P1 | 42 | [Turn n' Burn<br>多 pass 飞行演示 shader](../curation/deep-generated/shaders/MlscWX-Turn_n_Burn.md) | MlscWX | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | ... | ... | ... | ... | ... | 352 more in JSON report |
 

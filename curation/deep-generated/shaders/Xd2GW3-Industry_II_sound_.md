@@ -8,29 +8,29 @@ source_url: https://www.shadertoy.com/view/Xd2GW3
 local_folder: assets/love-top-1000/000136-Xd2GW3-Industry_II_sound_
 thumbnail: assets/love-top-1000/000136-Xd2GW3-Industry_II_sound_/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_sound
 draft_source: curation/generated/shaders/Xd2GW3-Industry_II_sound_.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Industry II (sound) 主要归入 abstract-pattern: 抽象图案 / 程序纹理；fluid-smoke-particles: 流体 / 烟雾 / 粒子。
+Industry II (sound) 是一个黑白工业剪影/漫画分层场景，同时带有程序合成音。缩略图里能看到前景粗黑管道、齿轮、吊塔、行走人物/机械、远景工厂轮廓和地面透视网格；风格像 19 世纪蒸汽朋克地下基地的剪影动画。
 
 原始标签包括：tech, art, comic, industry。
 
-原始描述线索：Somewhere in Europe, 1892 - secret underground bases and steam-powered mechs! A fun idea that was going to be the followup to my shader "Industry", I made back in 2014 - It never got past the "draft"-stage.
+原始描述线索：作者设定为 1892 年欧洲某处的秘密地下基地和蒸汽动力机甲，是早期 Industry shader 的 follow-up 草稿。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+画面和声音都完全由 GLSL 生成，没有外部媒体输入。Sound pass 会生成带机械噪声、低频敲击和 echo 的工业音景。
 
 ## 代码理解
 
-代码结构初判为 image + sound，复杂度为 medium。
+代码结构为 Image + Sound，复杂度为 medium/high。Image 用多个 2D SDF/距离函数组成不同深度的平面剪影层，再用简单相机投影把这些层叠在一起；Sound 用噪声振荡器、相位包络和多 tap echo 生成机械节奏。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；lighting-materials: lighting / material shading；audio-reactive: audio / sound reactive。
+主要技术归类为：2D SDF silhouettes、parallax layer composition、inverse kinematics walk cycle、procedural pipes/gears/mech、Voronoi masking、procedural sound synthesis、noise percussion、echo delay。
 
 - GLSL 行数：654
 - GLSL 字节数：15237
-- 主要函数名：`circuit`, `echo`, `engine1`, `f1`, `gear`, `guy`, `hash`, `invk`, `layerA`, `layerB`, `layerC`, `layerD`, `mainImage`, `mainSound`, `mech`, `nse`, `phase`, `pip1`, `pip2`, `pip3`, `pipeset`, `plane`, `quan`, `rand11`, `rand22`, `res`, `rotate`, `s`, `sig`, `sig2`, `tri`, `voronoi`, `walkw`, `wf2`, `wlk`
+- 主要函数名：`circuit`, `echo`, `engine1`, `f1`, `gear`, `guy`, `hash`, `invk`, `layerA`, `layerB`, `layerC`, `layerD`, `mainImage`, `mainSound`, `mech`, `nse`, `phase`, `pip1`, `pip2`, `pip3`, `pipeset`, `plane`, `rand11`, `rand22`, `res`, `rotate`, `s`, `sig`, `tri`, `voronoi`, `walkw`, `wf2`, `wlk`
 
 - bufferReads: 0
 - textureSamples: 0
@@ -48,27 +48,45 @@ Pass 结构如下：
 | Image | image | `image.glsl` | - | - |
 | Sound | sound | `sound.glsl` | - | - |
 
+核心链路：
+
+- Image 中的 `plane(ro, rd, n, d, out its)` 不是 raymarch，而是把相机射线与若干固定深度平面求交；每个平面再调用一个 2D layer 函数返回 mask。
+- `layerD` 画最近的粗黑管道，`pipeset` 由横管、竖管、弯管和圆点组合而成。
+- `layerA` 是前景人、齿轮、桁架和平台。`guy` 用多个旋转矩形拼出行走人物；`gear` 用极坐标齿形；`circuit` / `voronoi` 用于生成工业纹理和区域裁剪。
+- `mech` 使用 `invk` 做两段腿的反向运动学，`wlk` / `walkw` 给脚步周期，构成 `layerB` 中行走机械的剪影。
+- `layerC` 重复绘制远景桥架/工厂轮廓，两个不同 z 平面混合成灰度远景。
+- 主相机 `ro` 随时间沿 x 移动，z 和方向有轻微摆动，并加入短促的随机 shake；多个平面按远近用不同灰度覆盖，得到 parallax scrolling。
+- 地面用 `circuit(r.xz*0.04).y` 的距离值做网格/线路纹理，并随距离衰减。
+- Sound 的 `nse` 是一维平滑噪声，`engine1` 以高频 fract/noise 生成发动机底噪。
+- `phase` 和 `wf2` 生成带加速/刹停的调制噪声音色；`s(t)` 混合发动机、金属噪声、周期低频 thump 和短噪声击打。
+- `echo(t)` 用一串不同 delay、左右声道交换和反馈符号累加，把单声部工业噪声扩展成双声道空间感；`mainSound` 输出 `echo(t)*0.35`。
+
 ## 重写简介
 
-Industry II (sound) 是一个流体、烟雾或粒子类动态效果。代码结构属于 image + sound，主要技术线索包括 procedural noise / fbm、Voronoi / cellular、lighting / material shading、audio / sound reactive。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Industry II (sound) 是一个“分层 2D 剪影 + 程序工业音景”的 audiovis 样本。它用简单平面求交组织远近层次，再在每层内部用 SDF 拼管道、齿轮、人物和机甲；声音侧用噪声和 echo 合成蒸汽机械感。适合作为程序动画、漫画剪影和 sound pass 的学习条目。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 多个固定深度平面加 2D SDF mask，可以低成本做出类 3D 的 parallax 场景。
+- 人物/机械步态可由旋转矩形和简单 IK 拼出，不需要骨骼系统或模型资源。
+- 灰度层级比真实光照更适合剪影漫画风格：近景黑、远景浅灰即可建立空间。
+- 程序音频中可用噪声、指数包络和周期 thump 快速塑造机械/工业质感。
+- echo 通过左右声道交替和多 tap delay 能显著增强空间感。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- Image 和 Sound 没有共享状态；画面节奏和声音只是风格一致，不是严格音画同步。
+- 所有物体都是 2D mask 叠层，无法自由改变视角或做真实遮挡排序。
+- Sound pass 需要本地 viewer 的 WebAudio/离线音频生成支持；静态截图只能验证视觉。
+- 原作是草稿性质，部分函数和层级命名偏实验，后续教学应按 layer 结构重画示意图。
 - thumbnail: assets/love-top-1000/000136-Xd2GW3-Industry_II_sound_/thumbnail.jpg
 - no external media dependency detected
-- contains sound pass; visual-only renderer will not fully validate it
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地 viewer 可把这篇作为 sound pass 支持的样本，检查音频按钮、静音控制和生成时长。
+- 适合放入 audio-sound、patterns-geometry、visual-composition 和 procedural animation 专题。
+- 如果后续录制，建议同时保存视频和音频片段，单张截图无法表达行走和工业节奏。
 
 ## 结构化初稿来源
 

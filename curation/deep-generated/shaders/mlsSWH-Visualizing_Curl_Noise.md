@@ -8,29 +8,29 @@ source_url: https://www.shadertoy.com/view/mlsSWH
 local_folder: assets/love-top-1000/000133-mlsSWH-Visualizing_Curl_Noise
 thumbnail: assets/love-top-1000/000133-mlsSWH-Visualizing_Curl_Noise/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_feedback_simulation
 draft_source: curation/generated/shaders/mlsSWH-Visualizing_Curl_Noise.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Visualizing Curl Noise 主要归入 abstract-pattern: 抽象图案 / 程序纹理；fluid-smoke-particles: 流体 / 烟雾 / 粒子。
+Visualizing Curl Noise 是一个把 curl noise 明确可视化的反馈流纹效果。缩略图里能看到大量卷曲的橙蓝色丝带、浮雕边缘和类似金属/陶土表面的高光；它看起来像流体，但作者说明重点是展示 curl warp 的视觉呈现，不应当当成严格物理流体解算。
 
 原始标签包括：noise, swirl, fluid, gradient, curl, warp, bump, flow, vortex。
 
-原始描述线索：Yet another curl noise demonstration. This one focuses more on presentation than procedural fluid flow, etc, so I wouldn't take the physics component too seriously.
+原始描述线索：这是一个偏 presentation 的 curl noise demo，重点在涡旋、bump mapped warped noise 和彩色高光。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+本地 pass 没有外部视频/音频依赖；Image 使用一张 blue-noise/随机纹理辅助采样偏移，核心动态来自 Buffer A 的上一帧反馈。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
+代码结构为 self-feedback Buffer A + Image，复杂度为 medium。Buffer A 生成并积分被 curl 场扭曲的颜色纹理，Image 把该纹理当高度图做法线、曲率和电影式红蓝补光。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；height-field: height-field / terrain tracing；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+主要技术归类为：curl noise、procedural fBm、domain warping、feedback integration、height-to-normal bump mapping、curvature shading、blue-noise jittered sampling、colored rim/highlight lighting。
 
 - GLSL 行数：387
 - GLSL 字节数：13968
-- 主要函数名：`fBm`, `flow`, `getHeight`, `hash33`, `mainImage`, `rot2`, `tetraNoise`, `tx2D`, `tx2D5`
+- 主要函数名：`fBm`, `flow`, `getHeight`, `hash33`, `mainImage`, `rot2`, `tetraNoise`, `tx2D`
 
 - bufferReads: 0
 - textureSamples: 9
@@ -48,31 +48,41 @@ Pass 结构如下：
 | Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png<br>1:texture /media/a/cb49c003b454385aa9975733aff4571c62182ccdda480aaba9a8d250014f00ec.png | 0:4dfGRr |
 | Buffer A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
 
+核心链路：
+
+- Buffer A 的 `tetraNoise` 是简化版 3D simplex-like gradient noise，`fBm` 叠 3 层噪声，`flow(p)` 把二维屏幕坐标扩展为三维切片，并随时间推进 `p.z`。
+- 在 `mainImage` 中用中心差分计算 `flow` 的梯度：`dx=df/dx`、`dy=df/dy`，再取二维 curl `vec2(dy, -dx)`。这个垂直于梯度的向量场会把坐标推向涡旋轨迹。
+- Buffer A 用 `uv += curl*.006` 回溯/推进采样上一帧自身纹理，再把当前坐标生成的三角函数色彩图样与上一帧按 `1/nFrames` 混合。默认约 16 帧积累，`LONGER` 可扩展到 32 帧，让丝带更长。
+- Buffer A 还用未被 curl 扭曲前的 `flow(p)` 调制明暗，形成像阴影一样的低频体积感。
+- Image 读取 Buffer A 的颜色并转成高度 `getHeight`，用四邻域高度差构造法线 `sn`，再计算曲率 `curv=(height*4-neighborSum)`，让卷曲边缘产生浮雕凸起感。
+- Image 的 `iChannel1` 是高频纹理，用亮度控制邻域采样距离，避免固定 offset 的机械噪声；红蓝高光来自一个方向上的高度差 `height2-height`。
+- 最终颜色经过 directional diffuse、红蓝 highlight、curvature 乘法和 sqrt gamma，形成缩略图中的橙蓝金属浮雕观感。
+
 ## 重写简介
 
-Visualizing Curl Noise 是一个流体、烟雾或粒子类动态效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 raymarching / sphere tracing、height-field / terrain tracing、procedural noise / fbm、fractal iteration / folding。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Visualizing Curl Noise 是一个“curl 场驱动坐标反馈”的视觉化样本。它不是 Navier-Stokes 流体，而是用 procedural noise 的二维 curl 推动上一帧纹理做 domain warp，再把结果当高度图打光。适合作为学习 curl noise、反馈积分、bump/curvature shading 的条目。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用高度场求交和法线估计构造地形、水面或海面。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 对标量噪声场做中心差分，再用 `vec2(dy, -dx)` 得到二维 curl，可以快速得到涡旋式流向。
+- 用 feedback buffer 积分坐标变形，比单帧 warp 更容易形成长丝带和历史轨迹。
+- 把反馈纹理当高度图二次打光，可以把平面纹理做成浮雕材质。
+- 用 blue-noise/随机纹理扰动高度采样距离，可以减少规则采样带来的条纹。
+- 曲率项 `center*4-neighborSum` 是低成本强化沟壑/脊线的办法。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 视觉上像流体，但没有速度/压力守恒，不能当物理解算参考。
+- 强依赖上一帧 feedback；静态首帧不能代表最终形态，需要运行若干帧后观察。
+- Image 的随机纹理输入只是辅助采样抖动，不是主要视觉来源。
+- 参数和光照是审美调参，迁移到别的场景时需要重新平衡 curl 步长、积累帧数和曲率强度。
 - thumbnail: assets/love-top-1000/000133-mlsSWH-Visualizing_Curl_Noise/thumbnail.jpg
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 可在本地 viewer 中和流体模拟类区分标注为“curl feedback visualizer”。
+- 适合放入 procedural-noise、multi-pass-feedback、simulation-fluid 交叉专题，但文案要说明它是视觉流而非真实 fluid solver。
+- 如后续录屏，建议展示前几秒如何从初始纹理逐步卷曲成稳定丝带。
 
 ## 结构化初稿来源
 

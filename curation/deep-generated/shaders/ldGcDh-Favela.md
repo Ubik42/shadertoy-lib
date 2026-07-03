@@ -8,29 +8,29 @@ source_url: https://www.shadertoy.com/view/ldGcDh
 local_folder: assets/love-top-1000/000143-ldGcDh-Favela
 thumbnail: assets/love-top-1000/000143-ldGcDh-Favela/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_3_musicstream_unused
 draft_source: curation/generated/shaders/ldGcDh-Favela.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Favela 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+Favela 是一个等距视角的 2D 程序城市拼贴。缩略图中大量六边形 tile 被画成堆叠的小房子，包含窗户、屋顶、水箱、树、坡地、彩色墙面和日夜灯光变化。它不是 3D raymarch，而是在六边形网格里用距离函数和条件分支逐块绘制等距建筑面。
 
 原始标签包括：2d, isometric, tiling, hexagons。
 
-原始描述线索：It's crazy how drawing into small hexagons, can be fun and obsessive! I hope you guys like it.
+原始描述线索：作者强调在小 hexagons 里绘制细节的过程很有趣。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+Shader JSON 中有一个 SoundCloud musicstream 输入，但当前 GLSL 源码没有采样 `iChannel0`，也没有使用音频频谱控制画面。因此本地缺失 musicstream 会影响能力矩阵记录，但不会阻塞默认视觉渲染。
 
 ## 代码理解
 
-代码结构初判为 image + common，复杂度为 medium。
+代码结构为 Common + Image，复杂度为 medium/high。Common 提供 hash、value noise、fBm 和调色函数；Image 负责六边形坐标、tile 分类、窗户/门/树/水箱绘制、面片阴影和日夜后处理。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter。
+主要技术归类为：hexagonal tiling、isometric 2D drawing、procedural city generation、hash-based tile variation、distance-field shapes、fBm wall texture、day-night palette/light transition。
 
 - GLSL 行数：508
 - GLSL 字节数：17754
-- 主要函数名：`dfDiamond`, `fbm`, `getHex`, `hash`, `hash2`, `hex`, `mainImage`, `noise`, `palette`, `rect`, `rem`, `someFunction`, `stripes`
+- 主要函数名：`dfDiamond`, `fbm`, `getHex`, `hash`, `hash2`, `hex`, `mainImage`, `noise`, `palette`, `rect`, `rem`, `stripes`
 
 - bufferReads: 0
 - textureSamples: 0
@@ -48,28 +48,43 @@ Pass 结构如下：
 | Image | image | `image.glsl` | 0:musicstream https://soundcloud.com/dj-schasko/dj-schasko-bossa-and-brazilian | 0:4dfGRr |
 | Common | common | `common.glsl` | - | - |
 
+核心链路：
+
+- `getHex(pos)` 把连续坐标分配到最近的六边形中心，返回局部坐标 `h.xy` 和格子 id `h.zw`；后续所有建筑随机性都来自格子 id。
+- `hex(h.xy)`、`dfDiamond`、`rect` 和 `stripes` 组成 2D SDF/距离绘图工具，用来画六边形边界、菱形屋面、窗户条纹、门和水箱。
+- `rem(iResolution)` 根据屏幕高度和 `LOWRES` 计算缩放，让图案密度随分辨率保持相对稳定。
+- 每个 tile 通过 `hash2(h.zw*...)`、`noise(h.zw)` 和 `pol.x` 判断是否翻转、是否空房、是否是坡地/树、是否有门窗。等距三面由 `pol.x <= 1/3`、`pol.x >= 2/3`、中间区域分开处理。
+- 窗户由多组不同旋转角度的 `stripes` 相交得到：右面、左面、内缩 mask、bevel 分别计算，再根据 tile 类型点亮。
+- 墙面颜色先叠加 `fbm((uv-motion)*...)` 形成噪声纹理，再用 `paint=vec3(cos(...), cos(...), noise(...))` 给房屋随机色彩。
+- 阴影/高光是纯 2D fake lighting：`fao` 来自六边形边缘距离，`shw` 来自 diamond 距离，`sun=cos(T*.3)` 控制日夜过渡和窗户点亮概率。
+- 树由 trunk 多段 `hex` 和 crown 圆形/六边形 mask 组成；屋顶可出现水箱或风扇，全部由 tile 的 `tilt` 条件控制。
+- 最终 day/night 两套颜色混合，夜景会把窗户 `lights/blights` 加亮，形成城市闪烁效果。
+
 ## 重写简介
 
-Favela 是一个Favela 相关的程序视觉效果。代码结构属于 image + common，主要技术线索包括 procedural noise / fbm、lighting / material shading、postprocess / screen filter。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Favela 是一个“六边形网格里的等距城市生成器”。它没有真实 3D 几何，而是用 hex cell 的局部坐标和大量 2D 距离函数画出房屋三面、窗户、屋顶设施和树，再用 hash/noise 让每个格子略有不同。JSON 里的 musicstream 不是当前画面的实际依赖。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 六边形最近中心坐标 `getHex` 很适合做等距 tile world，每个 cell id 可直接作为随机种子。
+- 用 `pol.x` 把一个六边形局部空间分成三个等距面，可以在纯 2D 中画出立体小方块。
+- 条纹函数相交能快速生成窗户阵列，再用偏移 mask 做内缩和 bevel。
+- 局部 hash 控制 tile 类型，能在没有数据结构的情况下生成复杂城市分布。
+- day/night 不必重算几何，只需在最终颜色层混合并对窗户 mask 加亮。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- 源码头部声明 CC BY-NC-SA 3.0，复用需署名、非商用和同方式共享。
+- JSON 中的 musicstream 缺失不会影响当前源码画面，但会让能力矩阵标记为 missing-media；后续可考虑在 preview capability 中识别“声明输入但未采样”的情况。
+- 几何完全是 2D 绘制，无法自由旋转相机或导出真实模型。
+- 代码大量使用条件分支和重复 mask，适合学习构图流程，但不适合作为简洁库函数直接复用。
 - thumbnail: assets/love-top-1000/000143-ldGcDh-Favela/thumbnail.jpg
-- preview support limited by musicstream input
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地 viewer 应在媒体提示里说明 musicstream 输入存在但源码未采样，减少“画面缺音乐就坏了”的误解。
+- 适合归入 patterns-geometry、visual-composition、texture-media 和 rights-sensitive/CC 样本。
+- 可作为“2D 伪 3D 城市/地图 tile”生成参考。
 
 ## 结构化初稿来源
 
