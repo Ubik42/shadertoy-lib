@@ -8,38 +8,23 @@ source_url: https://www.shadertoy.com/view/tlcXWX
 local_folder: assets/love-top-1000/000133-tlcXWX-Math_Zoo_-_Alien_Orb
 thumbnail: assets/love-top-1000/000133-tlcXWX-Math_Zoo_-_Alien_Orb/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_alien_orb_cc_by_nc_sa
 draft_source: curation/generated/shaders/tlcXWX-Math_Zoo_-_Alien_Orb.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Math Zoo - Alien Orb 主要归入 uncategorized: 未归类视觉效果。
+画面中心是一个黑白花纹的镂空球体，内部有红色发光核心，周围有径向光束和地面闪点。它像“外星生物/机械球”的数学雕塑展示，重点是 gyroid 结构、次表面红光和体积星芒。
 
-原始标签包括：sss, volumetric, gyroid, artofcode, mathzoo。
-
-原始描述线索：See comments
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：sss, volumetric, gyroid, artofcode, mathzoo。源码注释来自 Martijn Steinrucken / BigWings / The Art of Code，写明 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License，并用故事化文字描述这个 alien plasma tumbler。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass，无外部输入。`Gyroid(p)` 是核心形体函数：对缩放后的 `p` 做旋转，然后用 `abs(dot(sin(p2), cos(p2.zxy)))` 生成周期性 gyroid 花纹。`GetDist(p)` 把薄球壳 `abs(length(p)-1.)-.03` 与 gyroid 通过 `smin()` 组合，并把地面平面加入同一距离场；球体运动方向后方还会用 wake 参数改变地面 gyroid 痕迹。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading。
+`RayMarch(ro, rd)` 返回两个值：射线距离 `dO` 和过程中遇到的最小距离 `dM`，后者用于阴影、发光和近似体积效果。相机从 `ro = vec3(0,1,-1)*2` 出发，随鼠标和时间绕中心旋转，`AA=2` 做 2x2 supersampling。
 
-- GLSL 行数：233
-- GLSL 字节数：6415
-- 主要函数名：`GetDist`, `GetNormal`, `GlitterLayer`, `Gyroid`, `Hash21`, `R`, `RayMarch`, `RayPlane`, `Rot`, `mainImage`, `sabs`, `smin`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 3
-- noiseMentions: 0
-- raymarchMentions: 3
-- sdfMentions: 0
-- lightingMentions: 4
-- derivativeMentions: 0
+着色在 `mainImage()` 内完成。表面命中后用中心点光源、`GetNormal()`、阴影和 falloff 生成黑白结构；地面命中时叠加 `GlitterLayer()` 多尺度闪点。即使没有命中，中心 gyroid 光、`RayPlane()` 近似的 volumetric starburst，以及前侧的 SSS 红色 vein 都会继续累积，最终经 vignette 和 tone mapping 输出。
 
 Pass 结构如下：
 
@@ -49,25 +34,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-Math Zoo - Alien Orb 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、volumetric rendering、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个高质量 gyroid 形体展示样本。它把薄壳球、gyroid 花纹、中心点光、地面闪点、近似体积星芒和红色 SSS 结合在一个单 pass 中，适合学习“数学形体如何包装成强视觉对象”。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用密度场积分塑造云、雾、烟或体积光。
+- Gyroid 可作为距离扰动，也可作为发光/星芒/vein mask 多处复用。
+- Raymarch 过程中保留最小距离，能为阴影、体积近似和发光边缘提供额外信息。
+- 地面闪点用多层 hash cell 和时间相位即可获得动态 glitter。
+- 中心点光配合前侧 SSS mask，可以让镂空球体拥有内部生命感。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000133-tlcXWX-Math_Zoo_-_Alien_Orb/thumbnail.jpg
-- no external media dependency detected
+- `MAX_STEPS=300` 且 `AA=2`，视觉质量高但成本偏重。
+- 体积光和 SSS 是视觉近似，不是真实体积散射或材质传输。
+- 源码为 CC BY-NC-SA 3.0，复用或改写时需要保留授权约束。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 与 gyroid、SSS、volumetric starburst 和 Art of Code 条目建立交叉引用。
+- 前端主题补充 `gyroid`, `sss-approx`, `volumetric-starburst`, `cc-by-nc-sa`。
+- 后续可对比同作者 Math Zoo 系列，整理 gyroid 的不同视觉用法。
 
 ## 结构化初稿来源
 

@@ -5,10 +5,10 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Queued records: 418
+- Queued records: 420
 - P0: 1
 - P1: 136
-- P2: 281
+- P2: 283
 
 ## Priority Counts
 
@@ -16,18 +16,18 @@ Source index: `curation/knowledge/generated/shader-index.json`
 |---|---:|
 | P0 | 1 |
 | P1 | 136 |
-| P2 | 281 |
+| P2 | 283 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| complex-technique | 301 |
+| complex-technique | 303 |
 | multi-pass-feedback | 234 |
 | top-200-audit | 200 |
 | second-pass-reviewed | 162 |
 | preview-capability-gap | 137 |
-| media-runtime-audit | 120 |
+| media-runtime-audit | 122 |
 | interaction-audit | 75 |
 | missing-media | 73 |
 | preview-or-render-issue | 52 |
@@ -117,5 +117,5 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 42 | [molten bismuth<br>自反馈的金属流体表面 shader](../curation/deep-generated/shaders/WdVXWy-molten_bismuth.md) | WdVXWy | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 67).<br>Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation. |
 | P1 | 42 | [Xyptonjtroz<br>外星尘雾地表场景](../curation/deep-generated/shaders/4ts3z2-Xyptonjtroz.md) | 4ts3z2 | complex-technique, media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 74).<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Contains sound pass; needs audio render/listening sample. |
 | P1 | 42 | [Suture Fluid<br>二维反馈状态场的假流体系统](../curation/deep-generated/shaders/XddSRX-Suture_Fluid.md) | XddSRX | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 108).<br>Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation. |
-| ... | ... | ... | ... | ... | 338 more in JSON report |
+| ... | ... | ... | ... | ... | 340 more in JSON report |
 

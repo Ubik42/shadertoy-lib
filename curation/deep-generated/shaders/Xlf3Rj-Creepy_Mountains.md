@@ -8,66 +8,52 @@ source_url: https://www.shadertoy.com/view/Xlf3Rj
 local_folder: assets/love-top-1000/000136-Xlf3Rj-Creepy_Mountains
 thumbnail: assets/love-top-1000/000136-Xlf3Rj-Creepy_Mountains/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_creepy_mountains_2d
 draft_source: curation/generated/shaders/Xlf3Rj-Creepy_Mountains.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Creepy Mountains 主要归入 water-ocean: 水体 / 海面；cloud-sky-atmosphere: 云 / 天空 / 大气；terrain-nature: 地形 / 自然景观；abstract-pattern: 抽象图案 / 程序纹理。
+画面是黑白剪影式的阴森山景：远处太阳或月亮强逆光，前景有树和山脊剪影，天空中有小鸟或蝙蝠，整体带雾和体积光感。它是 2D 程序绘制，不是 3D 场景 raymarch。
 
-原始标签包括：2d。
-
-原始描述线索：A random tree generator, some birds (or bats... or something with wings), sine/noise waves for the terrains, a bit of fog, and finally kind of a volumetric light effect.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：2d。原始描述说明它包含随机树生成、鸟或蝙蝠、正弦/噪声地形、雾，以及类似体积光的效果。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass，`iChannel0` 是噪声纹理：`_media/media/a/0c7bf5fe9462d5bffbd11126e82908e39be3ce56220d900f633d58fb432e56f5.png`。`noise(p)` 直接从该纹理读取，`fnoise()` 做四层纹理噪声叠加。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；texture-sampling: texture / media sampling。
+`terrain(x)` 用正弦和递减振幅迭代生成山脊高度。`tree(p, tx)` 是程序树剪影：先把 x 方向按树间距重复，再用多轮 abs folding、缩放、旋转和矩形距离近似生成分叉结构。`bird(p)` 用周期性折叠和抛物线翅膀形状生成小飞鸟剪影。
 
-- GLSL 行数：109
-- GLSL 字节数：2573
-- 主要函数名：`aascene`, `bird`, `fnoise`, `mainImage`, `noise`, `scene`, `terrain`, `tree`
-
-- bufferReads: 0
-- textureSamples: 1
-- loops: 3
-- noiseMentions: 11
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+`scene(p)` 把地形、随机树和 bird 合成成 0/1 剪影；`aascene()` 用 4 次偏移采样做简单抗锯齿。`mainImage()` 的关键是 50 次循环：它用逐渐增大的 scale 对同一个 `scene(p+c)` 采样，并按中心亮斑权重累积 `v`，形成从光源向外扩散的体积光/雾感。最终再叠加云雾 `clo` 和远山层，输出单通道灰度。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/0c7bf5fe9462d5bffbd11126e82908e39be3ce56220d900f633d58fb432e56f5.png | - |
+| Image | image | `image.glsl` | 0:texture `_media/media/a/0c7bf5fe9462d5bffbd11126e82908e39be3ce56220d900f633d58fb432e56f5.png` | - |
 
 ## 重写简介
 
-Creepy Mountains 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、fractal iteration / folding、volumetric rendering、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个很适合学习 2D 氛围剪影的样本。它不用真实体积光，而是多次缩放采样剪影场，把遮挡图案积累成逆光雾效；树、鸟和山脊都由小函数程序化生成。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 2D scene mask 经过多尺度重复采样，可以模拟廉价体积光。
+- 树枝可用 abs folding、重复单元和旋转矩阵生成，不必画独立几何。
+- bird/bat 小剪影可以用时间相位和抛物线翅膀快速生成。
+- 单通道灰度加开场 fade 能强化阴森氛围，不需要复杂材质。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000136-Xlf3Rj-Creepy_Mountains/thumbnail.jpg
+- 依赖外部噪声纹理，缺纹理时山雾和树形随机性会变化。
+- 所有元素都是 2D mask，无法自由移动相机或产生真实深度遮挡。
+- 体积光是经验累积，光源位置和遮挡关系不能按物理解释。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 与 2D silhouette、cheap volumetric light 和 procedural tree 条目建立交叉引用。
+- 前端主题补充 `2d-silhouette`, `procedural-tree`, `fake-volumetric-light`, `noise-texture`。
+- 后续可抽出 `scene()` mask 与 50 次 light accumulation 的教学图。
 
 ## 结构化初稿来源
 

@@ -7,9 +7,9 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Initial-analysis drafts: 163
+- Initial-analysis drafts: 155
 - P0: 0
-- P1: 32
+- P1: 24
 - P2: 131
 
 ## Priority Counts
@@ -17,18 +17,18 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 32 |
+| P1 | 24 |
 | P2 | 131 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| new-batch-tail | 108 |
-| new-batch-mid-ranked | 55 |
-| complex-technique | 48 |
+| new-batch-tail | 107 |
+| new-batch-mid-ranked | 48 |
+| complex-technique | 42 |
 | multi-pass-feedback | 23 |
-| audio-runtime | 9 |
+| audio-runtime | 7 |
 | media-runtime | 5 |
 | preview-gap | 4 |
 | interaction | 3 |
@@ -38,14 +38,6 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 | Priority | Score | Sequence | Shader | ID | Categories | Reasons |
 |---|---:|---:|---|---|---|---|
-| P1 | 42 | 916 | [Night's Backbone<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/fdyfDm-Night_s_Backbone.md) | fdyfDm | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 916).<br>Simulation / fluid draft needs first-pass source explanation.<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
-| P1 | 40 | 731 | [Elevated coast<br>程序化水体或海面效果](../curation/deep-generated/shaders/4l23Rh-Elevated_coast.md) | 4l23Rh | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 731).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
-| P1 | 40 | 734 | [Soap bubbles 2D<br>Soap bubbles 2D 相关的程序视觉效果](../curation/deep-generated/shaders/llsSDf-Soap_bubbles_2D.md) | llsSDf | audio-runtime, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 734).<br>Contains sound pass; first analysis should describe audio output. |
-| P1 | 40 | 735 | [Another Cloudy Tunnel 2<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/XlSSzV-Another_Cloudy_Tunnel_2.md) | XlSSzV | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 735).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
-| P1 | 40 | 754 | [Xor - Cool Lake<br>程序化水体或海面效果](../curation/deep-generated/shaders/MlXGWf-Xor_-_Cool_Lake.md) | MlXGWf | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 754).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
-| P1 | 40 | 763 | [Creepy Mountains<br>程序化水体或海面效果](../curation/deep-generated/shaders/Xlf3Rj-Creepy_Mountains.md) | Xlf3Rj | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 763).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
-| P1 | 40 | 766 | [The Sanctuary<br>The Sanctuary 相关的程序视觉效果](../curation/deep-generated/shaders/4ddfWX-The_Sanctuary.md) | 4ddfWX | audio-runtime, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 766).<br>Contains sound pass; first analysis should describe audio output. |
-| P1 | 40 | 789 | [Math Zoo - Alien Orb<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/tlcXWX-Math_Zoo_-_Alien_Orb.md) | tlcXWX | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 789).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
 | P1 | 40 | 792 | [Aurora [399 chars]<br>火焰、能量或发光体效果](../curation/deep-generated/shaders/M3dSzs-Aurora_399_chars_.md) | M3dSzs | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 792).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
 | P1 | 40 | 795 | [kali-traps d<br>分形结构或迭代形体效果](../curation/deep-generated/shaders/4lX3RB-kali-traps_d.md) | 4lX3RB | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 795).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
 | P1 | 40 | 801 | [Light rays<br>程序化水体或海面效果](../curation/deep-generated/shaders/lljGDt-Light_rays.md) | lljGDt | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 801).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
@@ -158,5 +150,13 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P2 | 14 | 862 | [liquid warp<br>liquid warp 相关的程序视觉效果](../curation/deep-generated/shaders/wtXXD2-liquid_warp.md) | wtXXD2 | new-batch-tail | Tail of newly expanded corpus (sequence 862). |
 | P2 | 14 | 870 | [Crypt Roots<br>Crypt Roots 相关的程序视觉效果](../curation/deep-generated/shaders/wdXSWn-Crypt_Roots.md) | wdXSWn | new-batch-tail | Tail of newly expanded corpus (sequence 870). |
 | P2 | 14 | 876 | [Bim Boom Bam<br>Bim Boom Bam 相关的程序视觉效果](../curation/deep-generated/shaders/lcKGRc-Bim_Boom_Bam.md) | lcKGRc | new-batch-tail | Tail of newly expanded corpus (sequence 876). |
-| ... | ... | ... | ... | ... | ... | 43 more in JSON report |
+| P2 | 14 | 878 | [Morning city<br>Morning city 相关的程序视觉效果](../curation/deep-generated/shaders/XsBSRG-Morning_city.md) | XsBSRG | new-batch-tail | Tail of newly expanded corpus (sequence 878). |
+| P2 | 14 | 880 | [fractal pulse<br>分形结构或迭代形体效果](../curation/deep-generated/shaders/MlsfR4-fractal_pulse.md) | MlsfR4 | new-batch-tail | Tail of newly expanded corpus (sequence 880). |
+| P2 | 14 | 883 | [[SIG15] Eve Arrives<br>[SIG15] Eve Arrives 是一个程序化自然地形或...](../curation/deep-generated/shaders/llsXRX-_SIG15_Eve_Arrives.md) | llsXRX | new-batch-tail | Tail of newly expanded corpus (sequence 883). |
+| P2 | 14 | 885 | [Noise - simplex - 2D<br>Noise - simplex - 2D 相关的程序视觉效果](../curation/deep-generated/shaders/Msf3WH-Noise_-_simplex_-_2D.md) | Msf3WH | new-batch-tail | Tail of newly expanded corpus (sequence 885). |
+| P2 | 14 | 886 | [Pangram<br>文字、UI 或交互游戏类 shader](../curation/deep-generated/shaders/XdXGRB-Pangram.md) | XdXGRB | new-batch-tail | Tail of newly expanded corpus (sequence 886). |
+| P2 | 14 | 890 | [Shadertext proportional spacing<br>文字、UI 或交互游戏类 shader](../curation/deep-generated/shaders/4s3XDn-Shadertext_proportional_spacing.md) | 4s3XDn | new-batch-tail | Tail of newly expanded corpus (sequence 890). |
+| P2 | 14 | 897 | [Neon Tunnel<br>火焰、能量或发光体效果](../curation/deep-generated/shaders/wl2SRK-Neon_Tunnel.md) | wl2SRK | new-batch-tail | Tail of newly expanded corpus (sequence 897). |
+| P2 | 14 | 902 | [Microraymarcher (156 chars)<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/DlBcz1-Microraymarcher_156_chars_.md) | DlBcz1 | new-batch-tail | Tail of newly expanded corpus (sequence 902). |
+| ... | ... | ... | ... | ... | ... | 35 more in JSON report |
 

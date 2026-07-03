@@ -8,38 +8,23 @@ source_url: https://www.shadertoy.com/view/4l23Rh
 local_folder: assets/love-top-1000/000140-4l23Rh-Elevated_coast
 thumbnail: assets/love-top-1000/000140-4l23Rh-Elevated_coast/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_elevated_coast_cc_by_nc_sa
 draft_source: curation/generated/shaders/4l23Rh-Elevated_coast.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Elevated coast 主要归入 water-ocean: 水体 / 海面；cloud-sky-atmosphere: 云 / 天空 / 大气；terrain-nature: 地形 / 自然景观；abstract-pattern: 抽象图案 / 程序纹理。
+画面是低机位掠过海岸岩石的程序化地形：近处是粗糙暗色礁石，右侧和远处是泛蓝海面，上方有用噪声生成的浅色天空。整体更像技术 demo，重点是海岸地形、海面边界和廉价噪声导数，而不是完整自然光照。
 
-原始标签包括：3d, noise, terrain。
-
-原始描述线索：Cheap sine noise with derivatives tested with the terrain from IQ's Elevated
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：3d, noise, terrain。原始描述说明它在 iq 的 Elevated terrain 思路上测试带导数的 cheap sine noise。源码内写明 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+这是单 Image pass，无外部纹理输入。核心噪声是 `noise(p)` 和 `noised(p)`：前者用三层 sine 噪声叠加，后者同步返回噪声值和近似导数。`terrainIq(x)` 借鉴 iq Elevated 的写法，累计导数 `d` 后用 `1.0 + dot(d,d)` 抑制过陡细节。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading。
+`map(p)` 同时定义岩石和海面。`d1 = p.y - .1*p.z + .2 - rocks(p.xz)` 是倾斜地形距离，`d2 = p.y - .4*sea(p.xz)` 是海面距离，返回二者最小值。全局 `dh = d2 - d1` 记录射线命中点附近海面与地形的关系，后续用来区分岩石、浪边和水面反射。
 
-- GLSL 行数：258
-- GLSL 字节数：5362
-- 主要函数名：`fbmabs`, `jordanTurbulence`, `mainImage`, `map`, `march`, `noise`, `noised`, `normalRocks`, `normalSea`, `rocks`, `sea`, `sky`, `swissTurbulence`, `terrainIq`, `transform`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 8
-- noiseMentions: 4
-- raymarchMentions: 2
-- sdfMentions: 1
-- lightingMentions: 0
-- derivativeMentions: 5
+`march()` 最多 128 步，命中精度随距离扩大为 `h < precis * t`。着色时先用 `normalRocks()` 做岩石法线和漫反射，若 `dh < 0.02` 则切入 `normalSea()`，用反射方向采样 `sky()` 并叠加高光。天空自身来自 `fbmabs()` 的正弦颜色调制。
 
 Pass 结构如下：
 
@@ -49,25 +34,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-Elevated coast 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个适合学习“海岸线 = 地形 SDF 与海面高度场取 min”的 compact 样本。它的重点不是复杂材质，而是用噪声导数控制地形粗糙度，并通过 `dh` 在同一 raymarch 结果里拆出岩石和海水的着色分支。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- `map()` 返回 min 距离时额外保留两个场的差值，可在 shading 阶段判断过渡边界。
+- 带导数的噪声能在 fbm 累积时抑制过密坡面，减少地形破碎感。
+- 海面不一定要单独求交，可以作为另一个高度场直接并入场景距离。
+- 简单天空函数也可作为水面反射源，不必先做完整环境贴图。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000140-4l23Rh-Elevated_coast/thumbnail.jpg
-- no external media dependency detected
+- 光照和水体都是经验模型，没有折射、泡沫厚度或真实海浪动力。
+- 地形和海面共用一次 sphere trace，边界处依赖 `dh` 经验阈值，近距离可能不稳定。
+- 源码为 CC BY-NC-SA 3.0，复用或改写时需要保留授权约束。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 与 iq Elevated、海面 raymarch 和 terrain derivative 条目建立交叉引用。
+- 前端主题可补充 `terrain-derivative`, `coastline`, `sea-heightfield`, `cc-by-nc-sa`。
+- 后续可截一张 `dh` 调试图，解释海面和岩石过渡。
 
 ## 结构化初稿来源
 

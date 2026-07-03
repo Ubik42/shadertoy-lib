@@ -8,68 +8,53 @@ source_url: https://www.shadertoy.com/view/llsSDf
 local_folder: assets/love-top-1000/000139-llsSDf-Soap_bubbles_2D
 thumbnail: assets/love-top-1000/000139-llsSDf-Soap_bubbles_2D/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_soap_bubbles_sound
 draft_source: curation/generated/shaders/llsSDf-Soap_bubbles_2D.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Soap bubbles 2D 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+画面是绿色背景上的多层透明肥皂泡：大泡泡有高光、彩色膜纹和边缘折射，小泡泡按不同速度漂浮叠加。它是 2D 程序纹理效果，不做真实流体或 3D 几何。
 
-原始标签包括：procedural, 2d, noise, sound, bubble, cells。
-
-原始描述线索：It`s bubbles :)))
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：procedural, 2d, noise, sound, bubble, cells。原始描述很简短，说明主题就是泡泡。该 shader 同时包含 Image pass 和 Sound pass。
 
 ## 代码理解
 
-代码结构初判为 image + sound，复杂度为 medium。
+Image pass 的核心是 `Cells(p, move, numCells, count, blur)`。它在当前网格和邻近 3x3 单元中寻找最近的随机泡泡中心，`hash2a(rr, iTime * 0.1)` 让每个单元中心随时间平滑漂移；`count` 控制保留概率，`blur` 控制多次偏移采样形成柔化边缘。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive。
+`booble(te, pos, numCells)` 根据点到泡泡中心的距离生成泡泡膜、边缘和内部噪声颜色。它混合 `noise2` 和 `noise3`，用高次 `pow()` 压出亮点和细线，并在边缘处叠加白色高光。`mainImage()` 叠加 6 组不同密度、偏移和模糊半径的 `Cells()`，由粗到细构成多尺度泡泡层；局部命中泡泡时还会轻微扰动全局 `uv`，制造折射感。
 
-- GLSL 行数：330
-- GLSL 字节数：10143
-- 主要函数名：`Cells`, `Instr1`, `Instr2`, `Instr3`, `PathPiano1`, `PathPiano2`, `booble`, `hash2`, `hash2a`, `hash4`, `hashNull`, `mainImage`, `mainSound`, `noise2`, `noise3`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 4
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+Sound pass 是纯 GLSL 合成。`Instr1` 和 `Instr3` 是衰减钢琴类音色，`Instr2` 是低频 bass。`PathPiano1()`、`PathPiano2()` 用宏 `PI1`、`PI2`、`PI3` 编排 64 步循环乐句，`mainSound()` 叠加延迟声道和低音行，输出 stereo。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-|  | image | `image.glsl` | - | - |
-|  | sound | `sound.glsl` | - | - |
+| Image | image | `image.glsl` | - | - |
+| Sound | sound | `sound.glsl` | - | - |
 
 ## 重写简介
 
-Soap bubbles 2D 是一个Soap bubbles 2D 相关的程序视觉效果。代码结构属于 image + sound，主要技术线索包括 procedural noise / fbm、postprocess / screen filter、audio / sound reactive。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个“2D cellular bubbles + shader music”的组合样本。视觉侧适合学习用 Voronoi/Cell 查找生成泡泡群，音频侧适合学习 Shadertoy `mainSound()` 里用宏编排旋律和低音。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 多组 cell 层以不同速度、密度和 blur 叠加，可以快速获得丰富泡泡层次。
+- 最近 cell 中心查找不只可做距离场，也可返回局部坐标给泡泡材质函数。
+- 泡泡膜的高光可以用噪声高次幂和边缘距离共同控制。
+- Sound pass 可用小型乐器函数和宏，把固定小节序列写成可维护的循环乐句。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000139-llsSDf-Soap_bubbles_2D/thumbnail.jpg
-- no external media dependency detected
-- contains sound pass; visual-only renderer will not fully validate it
+- 泡泡是 2D 屏幕空间纹理，没有真实厚度、碰撞或上升流体。
+- 颜色和高光主要依赖经验噪声，真实肥皂膜干涉效果有限。
+- Sound pass 能生成音乐，但本地听感还需要在浏览器播放链路中单独抽检。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 前端主题补充 `sound-pass`, `cellular-bubbles`, `procedural-music`, `2d-refraction`。
+- 抽样验证 WebAudio 播放状态，确认音频 buffer 与画面可同时运行。
+- 与其它 cell / Voronoi 粒子类 shader 建立相似参考。
 
 ## 结构化初稿来源
 

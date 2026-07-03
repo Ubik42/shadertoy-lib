@@ -5,18 +5,18 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 418,
+    "queued_count": 420,
     "p0": 1,
     "p1": 136,
-    "p2": 281
+    "p2": 283
   },
   "counts_by_category": {
-    "complex-technique": 301,
+    "complex-technique": 303,
     "multi-pass-feedback": 234,
     "top-200-audit": 200,
     "second-pass-reviewed": 162,
     "preview-capability-gap": 137,
-    "media-runtime-audit": 120,
+    "media-runtime-audit": 122,
     "interaction-audit": 75,
     "missing-media": 73,
     "preview-or-render-issue": 52,
@@ -25,7 +25,7 @@
   "counts_by_priority": {
     "P0": 1,
     "P1": 136,
-    "P2": 281
+    "P2": 283
   },
   "queue": [
     {
@@ -16596,6 +16596,95 @@
       "input_types": {
         "buffer": 2,
         "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "llsSDf",
+      "name": "Soap bubbles 2D",
+      "zh_subtitle": "绿色背景上的多层透明肥皂泡",
+      "author": "foxes",
+      "likes": 139,
+      "sequence": 734,
+      "priority": "P2",
+      "score": 26,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit"
+      ],
+      "reasons": [
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Contains sound pass; needs audio render/listening sample."
+      ],
+      "source_url": "https://www.shadertoy.com/view/llsSDf",
+      "document_path": "curation/deep-generated/shaders/llsSDf-Soap_bubbles_2D.md",
+      "local_folder": "assets/love-top-1000/000139-llsSDf-Soap_bubbles_2D",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_soap_bubbles_sound",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "postprocessing",
+        "simulation-fluid",
+        "patterns-geometry",
+        "audio-sound",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1,
+        "sound": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "4ddfWX",
+      "name": "The Sanctuary",
+      "zh_subtitle": "“氛围音乐驱动视觉”的代表样本",
+      "author": "srtuss",
+      "likes": 136,
+      "sequence": 766,
+      "priority": "P2",
+      "score": 26,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit"
+      ],
+      "reasons": [
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Contains sound pass; needs audio render/listening sample."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4ddfWX",
+      "document_path": "curation/deep-generated/shaders/4ddfWX-The_Sanctuary.md",
+      "local_folder": "assets/love-top-1000/000136-4ddfWX-The_Sanctuary",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_sanctuary_sound_texture",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "lighting-materials",
+        "simulation-fluid",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1,
+        "sound": 1
+      },
+      "input_types": {
+        "texture": 1
       },
       "missing_media_inputs": [],
       "rights_flags": [
