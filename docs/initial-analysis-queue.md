@@ -7,8 +7,8 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Initial-analysis drafts: 247
-- P0: 9
+- Initial-analysis drafts: 238
+- P0: 0
 - P1: 107
 - P2: 131
 
@@ -16,7 +16,7 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 | Priority | Count |
 |---|---:|
-| P0 | 9 |
+| P0 | 0 |
 | P1 | 107 |
 | P2 | 131 |
 
@@ -24,11 +24,11 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 | Category | Count |
 |---|---:|
-| new-batch-tail | 134 |
-| complex-technique | 108 |
-| new-batch-mid-ranked | 104 |
-| multi-pass-feedback | 74 |
-| audio-runtime | 14 |
+| new-batch-tail | 127 |
+| new-batch-mid-ranked | 102 |
+| complex-technique | 99 |
+| multi-pass-feedback | 67 |
+| audio-runtime | 13 |
 | preview-gap | 10 |
 | interaction | 9 |
 | new-batch-top-ranked | 9 |
@@ -39,15 +39,6 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 | Priority | Score | Sequence | Shader | ID | Categories | Reasons |
 |---|---:|---:|---|---|---|---|
-| P0 | 58 | 756 | [Quadratic Bezier - distance<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/ldj3Wh-Quadratic_Bezier_-_distance.md) | ldj3Wh | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 756).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
-| P0 | 58 | 796 | [hypertexture - trabeculum 2<br>hypertexture - trabeculum 2 相关的...](../curation/deep-generated/shaders/MlB3Wt-hypertexture_-_trabeculum_2.md) | MlB3Wt | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 796).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
-| P0 | 58 | 866 | [Abandoned Construction<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/wdVGD3-Abandoned_Construction.md) | wdVGD3 | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 866).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P0 | 58 | 879 | [Space Race<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/XtfGzj-Space_Race.md) | XtfGzj | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 879).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P0 | 58 | 894 | [2D SDF Quadtree Prisms<br>程序化自然地形或植被场景](../curation/deep-generated/shaders/mltyDX-2D_SDF_Quadtree_Prisms.md) | mltyDX | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 894).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P0 | 58 | 921 | [Raytraced Quartic Surface<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/XsGyDh-Raytraced_Quartic_Surface.md) | XsGyDh | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 921).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P0 | 58 | 937 | [RiverScape<br>程序化水体或海面效果](../curation/deep-generated/shaders/dlSGWD-RiverScape.md) | dlSGWD | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 937).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P0 | 58 | 954 | [BattleShips<br>程序化水体或海面效果](../curation/deep-generated/shaders/7dscD2-BattleShips.md) | 7dscD2 | complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 954).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P0 | 58 | 980 | [Pistons with Motion Blur<br>图像后处理或屏幕滤镜效果](../curation/deep-generated/shaders/7lsGRf-Pistons_with_Motion_Blur.md) | 7lsGRf | audio-runtime, complex-technique, multi-pass-feedback, new-batch-tail | Tail of newly expanded corpus (sequence 980).<br>Path tracing / ray tracing draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown.<br>Contains sound pass; first analysis should describe audio output. |
 | P1 | 57 | 667 | [Waveform [315]<br>程序化水体或海面效果](../curation/deep-generated/shaders/Wcc3z2-Waveform_315_.md) | Wcc3z2 | complex-technique, new-batch-top-ranked | Top of newly expanded corpus (sequence 667).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
 | P1 | 57 | 676 | [Cosmic Marble<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/llSSWW-Cosmic_Marble.md) | llSSWW | complex-technique, new-batch-top-ranked | Top of newly expanded corpus (sequence 676).<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
 | P1 | 56 | 707 | [Real time PBR Volumetric Clouds<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/MstBWs-Real_time_PBR_Volumetric_Clouds.md) | MstBWs | complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 707).<br>Simulation / fluid draft needs first-pass source explanation.<br>Volumetric/cloud/scattering draft needs first-pass source explanation. |
@@ -159,5 +150,14 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P2 | 32 | 913 | [desert<br>程序化自然地形或植被场景](../curation/deep-generated/shaders/ltcGDl-desert.md) | ltcGDl | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 913).<br>Path tracing / ray tracing draft needs first-pass source explanation. |
 | P2 | 32 | 918 | [Raytraced Swept BSpline Surfaces<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/wlBcWc-Raytraced_Swept_BSpline_Surfaces.md) | wlBcWc | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 918).<br>Path tracing / ray tracing draft needs first-pass source explanation. |
 | P2 | 32 | 932 | [A lonely diamond...<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/ltfXDM-A_lonely_diamond.md) | ltfXDM | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 932).<br>Path tracing / ray tracing draft needs first-pass source explanation. |
-| ... | ... | ... | ... | ... | ... | 127 more in JSON report |
+| P2 | 32 | 934 | [filtered checker (box, 2D)<br>屏幕空间后处理效果](../curation/deep-generated/shaders/XlcSz2-filtered_checker_box_2D_.md) | XlcSz2 | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 934).<br>Path tracing / ray tracing draft needs first-pass source explanation. |
+| P2 | 32 | 963 | [Reflect Refract TIR Fresnel RayT<br>路径追踪与真实感渲染](../curation/deep-generated/shaders/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md) | 4tyXDR | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 963).<br>Path tracing / ray tracing draft needs first-pass source explanation. |
+| P2 | 30 | 888 | [Cheap curvature<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/Xts3WM-Cheap_curvature.md) | Xts3WM | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 888).<br>Simulation / fluid draft needs first-pass source explanation. |
+| P2 | 30 | 967 | [Smoothstep Integral<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/sdBSWc-Smoothstep_Integral.md) | sdBSWc | complex-technique, new-batch-tail | Tail of newly expanded corpus (sequence 967).<br>Simulation / fluid draft needs first-pass source explanation. |
+| P2 | 28 | 703 | [Synth waves<br>程序化水体或海面效果](../curation/deep-generated/shaders/Wts3DB-Synth_waves.md) | Wts3DB | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 703). |
+| P2 | 28 | 706 | [wave greek frieze 5 (animated)<br>程序化水体或海面效果](../curation/deep-generated/shaders/XtSBDK-wave_greek_frieze_5_animated_.md) | XtSBDK | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 706). |
+| P2 | 28 | 709 | [Mandelbrot - smooth<br>分形结构或迭代形体效果](../curation/deep-generated/shaders/4df3Rn-Mandelbrot_-_smooth.md) | 4df3Rn | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 709). |
+| P2 | 28 | 719 | [Electric Eel Universe<br>火焰、能量或发光体效果](../curation/deep-generated/shaders/cdV3DW-Electric_Eel_Universe.md) | cdV3DW | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 719). |
+| P2 | 28 | 725 | [kbmarcher genuary14 2024<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/lcfXD8-kbmarcher_genuary14_2024.md) | lcfXD8 | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 725). |
+| ... | ... | ... | ... | ... | ... | 118 more in JSON report |
 

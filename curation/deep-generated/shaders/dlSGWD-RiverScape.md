@@ -8,71 +8,61 @@ source_url: https://www.shadertoy.com/view/dlSGWD
 local_folder: assets/love-top-1000/000119-dlSGWD-RiverScape
 thumbnail: assets/love-top-1000/000119-dlSGWD-RiverScape/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_path_tracing_accumulation
 draft_source: curation/generated/shaders/dlSGWD-RiverScape.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：RiverScape 主要归入 water-ocean: 水体 / 海面；fractal-form: 分形形体；abstract-pattern: 抽象图案 / 程序纹理。
+缩略图是噪声明显但空间感很强的岩石峡湾/河道场景：两侧是程序岩壁，中间有水面或浅河，阳光从上方照入，水体和岩石有间接光、散射和反射。画面颗粒感来自 progressive path tracing 的单帧或低帧累积，而不是普通后处理噪声。
 
-原始标签包括：water, pathtracing, rocks, calanque。
-
-原始描述线索：Another pathtraced Calanque!
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述：Another pathtraced Calanque。原始标签包括：water, pathtracing, rocks, calanque。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
+这是 Common + Buffer A + Image 的 progressive path tracing shader。
 
-主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+关键路径：
 
-- GLSL 行数：586
-- GLSL 字节数：15271
-- 主要函数名：`ACES`, `Fresnel`, `cosineSampleHemisphere`, `displacement`, `fractal`, `frand`, `frand2`, `frand3`, `hash`, `hash3`, `mainImage`, `map`, `moisture`, `noise`, `noised`, `normal`, `pathtrace`, `phaseFunction`, `rand`, `rock`, `rock_albedo`, `rot`, `sampleRockBRDF`, `sampleWaterBSDF`, `skyColor`, `slice`, `smax`, `smin`, `srand`, `trace`, `trace2`, `water`
-
-- bufferReads: 0
-- textureSamples: 2
-- loops: 6
-- noiseMentions: 16
-- raymarchMentions: 0
-- sdfMentions: 9
-- lightingMentions: 4
-- derivativeMentions: 6
+- Common pass 提供随机数、hash/noise、`cosineSampleHemisphere()`、`Fresnel()` 等路径追踪基础工具。
+- Buffer A 的 `fractal()` 用 box-fold / sphere-fold 风格迭代生成岩体基础形状，`rock()` 再叠加切片、displacement 和地面限制形成峡湾岩壁。
+- `water(p)` 是基于 y=0 的水面距离，并在靠近表面时叠加几层噪声波纹；`map(p)` 取 `rock()` 与 `water()` 的最小值。
+- `trace()` 和 `trace2()` 分别用于主场景求交和岩石可见性测试；`normal()` 用 map 差分求法线。
+- `sampleRockBRDF()` 对岩石做余弦半球采样，并根据 `moisture()` 概率切到镜面反射；`sampleWaterBSDF()` 用 Fresnel 在反射和折射之间随机选择。
+- `pathtrace(ro, rd)` 做 3 次 bounce，遇到天空时加 `skyColor()`，命中非水面时再做一次 jittered sun visibility，水下路径用指数吸收衰减。
+- Buffer A 的 `mainImage()` 每帧按像素 seed 随机 jitter，做景深采样、路径追踪和一点 light scattering，最后把当前结果加上 `texture(iChannel0, fragCoord/iResolution.xy)`，即 self-feedback 累积。
+- Image pass 读取 Buffer A，用 `col / float(iFrame+1)` 做平均，再做 ACES tone mapping、轻微色彩曲线、暗角和 gamma。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
+| Buffer A | buffer | `buffer_a.glsl` | 0:buffer self-feedback | 0:4dfGRr |
+| Image | image | `image.glsl` | 0:buffer Buffer A | - |
 | Common | common | `common.glsl` | - | - |
-| Buffer A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
 
 ## 重写简介
 
-RiverScape 是一个程序化水体或海面效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、procedural noise / fbm、fractal iteration / folding、volumetric rendering。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个水体峡湾 progressive path tracer。它用程序 fractal 岩壁和噪声水面构造场景，在 Buffer A 中逐帧累积三跳路径追踪结果，支持岩石 BRDF、水面 Fresnel 反射/折射、吸收和简化太阳可见性，最终由 Image pass 做平均与 ACES 输出。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- Path tracing 放在 feedback buffer 中累积，Image pass 只做平均和 tone mapping，这是 Shadertoy progressive 渲染的典型结构。
+- 水面 BSDF 可以先用 Fresnel 随机选择反射/折射，再逐步扩展成更完整的水体模型。
+- 程序岩壁可以用 fractal 距离场 + slice + displacement 快速得到复杂自然形体。
+- 文档里必须标注累积逻辑，否则前几帧噪声很容易被误判为渲染失败。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000119-dlSGWD-RiverScape/thumbnail.jpg
-- no external media dependency detected
+- 需要多帧累积才好看，单帧预览会非常 noisy。
+- `map(p) == water(p)` 这种判断依赖浮点结果，逻辑上可读但不够稳健，改造时更适合显式返回材质 ID。
+- 没有 BVH 或真实几何资源，复杂场景扩展仍受 shader 内距离场成本限制。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地增加 progressive 预览帧数设置，保存 1/16/64/256 帧对比。
+- 把 `sampleWaterBSDF()` 和 `sampleRockBRDF()` 拆到水体/岩石材质专题。
+- 和海面、Seascape 类 shader 建立“水体：解析波浪 / raymarch / path tracing”对照。
 
 ## 结构化初稿来源
 

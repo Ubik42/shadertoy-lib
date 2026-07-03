@@ -5,14 +5,14 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 426,
+    "queued_count": 420,
     "p0": 1,
     "p1": 134,
-    "p2": 291
+    "p2": 285
   },
   "counts_by_category": {
-    "complex-technique": 307,
-    "multi-pass-feedback": 242,
+    "complex-technique": 301,
+    "multi-pass-feedback": 238,
     "top-200-audit": 200,
     "second-pass-reviewed": 162,
     "preview-capability-gap": 138,
@@ -25,7 +25,7 @@
   "counts_by_priority": {
     "P0": 1,
     "P1": 134,
-    "P2": 291
+    "P2": 285
   },
   "queue": [
     {
@@ -4930,7 +4930,7 @@
     {
       "id": "7lsGRf",
       "name": "Pistons with Motion Blur",
-      "zh_subtitle": "图像后处理或屏幕滤镜效果",
+      "zh_subtitle": "程序机械 SDF + 真实时间采样运动模糊 + sound p...",
       "author": "bad_dreams_",
       "likes": 115,
       "sequence": 980,
@@ -4950,16 +4950,16 @@
       "document_path": "curation/deep-generated/shaders/7lsGRf-Pistons_with_Motion_Blur.md",
       "local_folder": "assets/love-top-1000/000115-7lsGRf-Pistons_with_Motion_Blur",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code_audio_motion_blur",
       "preview_capability": "complete",
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
         "path-tracing",
         "postprocessing",
         "multi-pass-feedback",
-        "patterns-geometry",
         "audio-sound",
         "texture-media",
         "visual-composition"
@@ -4974,7 +4974,9 @@
         "texture": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": false
     },
     {
@@ -7930,205 +7932,9 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "wdVGD3",
-      "name": "Abandoned Construction",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
-      "author": "Shane",
-      "likes": 124,
-      "sequence": 866,
-      "priority": "P2",
-      "score": 36,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wdVGD3",
-      "document_path": "curation/deep-generated/shaders/wdVGD3-Abandoned_Construction.md",
-      "local_folder": "assets/love-top-1000/000124-wdVGD3-Abandoned_Construction",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XtfGzj",
-      "name": "Space Race",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "Kali",
-      "likes": 123,
-      "sequence": 879,
-      "priority": "P2",
-      "score": 36,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XtfGzj",
-      "document_path": "curation/deep-generated/shaders/XtfGzj-Space_Race.md",
-      "local_folder": "assets/love-top-1000/000123-XtfGzj-Space_Race",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "mltyDX",
-      "name": "2D SDF Quadtree Prisms",
-      "zh_subtitle": "程序化自然地形或植被场景",
-      "author": "Shane",
-      "likes": 122,
-      "sequence": 894,
-      "priority": "P2",
-      "score": 36,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/mltyDX",
-      "document_path": "curation/deep-generated/shaders/mltyDX-2D_SDF_Quadtree_Prisms.md",
-      "local_folder": "assets/love-top-1000/000122-mltyDX-2D_SDF_Quadtree_Prisms",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "cubemap": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XsGyDh",
-      "name": "Raytraced Quartic Surface",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
-      "author": "Shane",
-      "likes": 120,
-      "sequence": 921,
-      "priority": "P2",
-      "score": 36,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XsGyDh",
-      "document_path": "curation/deep-generated/shaders/XsGyDh-Raytraced_Quartic_Surface.md",
-      "local_folder": "assets/love-top-1000/000120-XsGyDh-Raytraced_Quartic_Surface",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "dlSGWD",
       "name": "RiverScape",
-      "zh_subtitle": "程序化水体或海面效果",
+      "zh_subtitle": "水体峡湾 progressive path tracer",
       "author": "XT95",
       "likes": 119,
       "sequence": 937,
@@ -8147,9 +7953,10 @@
       "document_path": "curation/deep-generated/shaders/dlSGWD-RiverScape.md",
       "local_folder": "assets/love-top-1000/000119-dlSGWD-RiverScape",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code_path_tracing_accumulation",
       "preview_capability": "complete",
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "fractal-folding",
@@ -8159,8 +7966,6 @@
         "path-tracing",
         "postprocessing",
         "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
         "texture-media",
         "visual-composition"
       ],
@@ -8173,59 +7978,9 @@
         "buffer": 2
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "7dscD2",
-      "name": "BattleShips",
-      "zh_subtitle": "程序化水体或海面效果",
-      "author": "skaplun",
-      "likes": 116,
-      "sequence": 954,
-      "priority": "P2",
-      "score": 36,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
+      "rights_flags": [
+        "reviewed_visual_and_code"
       ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/7dscD2",
-      "document_path": "curation/deep-generated/shaders/7dscD2-BattleShips.md",
-      "local_folder": "assets/love-top-1000/000116-7dscD2-BattleShips",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
       "second_pass_reviewed": false
     },
     {
@@ -16252,6 +16007,53 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "XsGyDh",
+      "name": "Raytraced Quartic Surface",
+      "zh_subtitle": "解析四次曲面 ray tracing shader",
+      "author": "Shane",
+      "likes": 120,
+      "sequence": 921,
+      "priority": "P2",
+      "score": 28,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback"
+      ],
+      "reasons": [
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XsGyDh",
+      "document_path": "curation/deep-generated/shaders/XsGyDh-Raytraced_Quartic_Surface.md",
+      "local_folder": "assets/love-top-1000/000120-XsGyDh-Raytraced_Quartic_Surface",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_quartic_raytrace",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
       "id": "flt3zl",
       "name": "Glowing Offset Triangles",
       "zh_subtitle": "火焰、能量或发光体效果",
@@ -18546,50 +18348,6 @@
       "second_pass_reviewed": false
     },
     {
-      "id": "ldj3Wh",
-      "name": "Quadratic Bezier - distance",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
-      "author": "iq",
-      "likes": 137,
-      "sequence": 756,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ldj3Wh",
-      "document_path": "curation/deep-generated/shaders/ldj3Wh-Quadratic_Bezier_-_distance.md",
-      "local_folder": "assets/love-top-1000/000137-ldj3Wh-Quadratic_Bezier_-_distance",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "mlsSWH",
       "name": "Visualizing Curl Noise",
       "zh_subtitle": "“curl 场驱动坐标反馈”的视觉化样本",
@@ -18634,47 +18392,6 @@
       "rights_flags": [
         "reviewed_visual_and_code"
       ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MlB3Wt",
-      "name": "hypertexture - trabeculum 2",
-      "zh_subtitle": "hypertexture - trabeculum 2 相关的...",
-      "author": "FabriceNeyret2",
-      "likes": 132,
-      "sequence": 796,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MlB3Wt",
-      "document_path": "curation/deep-generated/shaders/MlB3Wt-hypertexture_-_trabeculum_2.md",
-      "local_folder": "assets/love-top-1000/000132-MlB3Wt-hypertexture_-_trabeculum_2",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [],
       "second_pass_reviewed": false
     },
     {

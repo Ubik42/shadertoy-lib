@@ -8,38 +8,27 @@ source_url: https://www.shadertoy.com/view/MlB3Wt
 local_folder: assets/love-top-1000/000132-MlB3Wt-hypertexture_-_trabeculum_2
 thumbnail: assets/love-top-1000/000132-MlB3Wt-hypertexture_-_trabeculum_2/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_cc_by_nc_sa_component
 draft_source: curation/generated/shaders/MlB3Wt-hypertexture_-_trabeculum_2.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：hypertexture - trabeculum 2 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+画面是一个彩色的 trabeculum / 骨小梁式三维体积纹理：大量青绿、红橙、蓝色的纤维和孔洞交织在一个近似球形体积里。它不是实体表面 raymarch，而是沿视线累积密度得到的 hypertexture。
 
-原始标签包括：procedural, noise, perlin, hypertexture, trabeculum。
-
-原始描述线索：Trabeculum pattern. (camera follow mouse). ( a variant from https://www.shadertoy.com/view/ltj3Dc )
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：procedural, noise, perlin, hypertexture, trabeculum。源码中注明 noise 函数来自 iq 的 `XslGRr`，该片段标注为 Creative Commons Attribution-NonCommercial-ShareAlike 3.0；另外 trabeculum 公式处标有 Fabrice Neyret BSD3 说明。复用前应区分片段授权。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是 single image pass，无外部输入。核心是密度场和前向 alpha 累积。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing。
+关键路径：
 
-- GLSL 行数：180
-- GLSL 字节数：5654
-- 主要函数名：`fbm`, `hash`, `hash13`, `hash31`, `hash33`, `mainImage`, `noise`, `shadedNormal`, `tweaknoise`, `worley`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 4
-- noiseMentions: 28
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 3
-- derivativeMentions: 3
+- 顶部宏 `NOISE = 3`、`VARIANT = 2` 决定使用 trabeculum 体积，而不是 Perlin 或普通 Worley 版本。
+- `noise()` / `fbm()` 提供基础 3D Perlin-fbm；`worley()` 在 3x3x3 邻域内找最近点距离。
+- `tweaknoise(p, step)` 是密度场主函数。它先用球壳和 slab 限制采样范围，再用 Worley 距离差组合生成骨小梁状空隙结构，并随 `iTime` 推动纹理流动。
+- `shadedNormal()` 可用沿光方向的密度差近似 Lambert，但当前 `SHADED = 0`，实际颜色按采样步序和时间做彩虹相位变化。
+- `mainImage()` 用鼠标控制绕原点的相机，默认鼠标为空时居中；从 `l = .5` 起沿 ray 走 200 次，每次取 `Aloc = tweaknoise(p, true)`，以 `transp *= 1. - Aloc` 做前向透明度累积。
 
 Pass 结构如下：
 
@@ -49,25 +38,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-hypertexture - trabeculum 2 是一个hypertexture - trabeculum 2 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、volumetric rendering、lighting / material shading、path tracing / ray tracing。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个纯程序 hypertexture 体积 shader。它用 Worley 近邻距离差构造 trabeculum 密度场，再沿视线做固定步长体积采样和 alpha 累积，得到类似骨小梁、纤维网或多孔材料的彩色体积视觉。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
+- Worley 的 `w.z - w.x`、`w.a - w.x` 等距离差可以生成比普通最近点噪声更像“孔隙结构”的体积。
+- 体积 shader 可以先用简单几何 mask 限制密度区域，避免全空间采样。
+- 不做真实光照时，用采样步序驱动色相能快速展示体积层次。
+- `transp` 前向累积是最小可读的体积渲染骨架，适合改造成雾、细胞、云丝或医学风格材质。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000132-MlB3Wt-hypertexture_-_trabeculum_2/thumbnail.jpg
-- no external media dependency detected
+- 固定 200 步采样成本不低，也没有自适应步长或空域跳跃。
+- 当前关闭了 `SHADED` 和 `FOG`，更偏艺术可视化，不是物理体积散射。
+- 授权来源混合，作为知识库可学习算法结构；直接复制到商业项目需要重新确认各片段许可。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 生成一个三栏对比：`NOISE=1` Perlin、`NOISE=2` Worley、`NOISE=3` trabeculum。
+- 把 `tweaknoise()` 抽成“体积密度设计”知识卡。
+- 在前端查看器里增加“体积 / surface / path tracing”筛选标签。
 
 ## 结构化初稿来源
 

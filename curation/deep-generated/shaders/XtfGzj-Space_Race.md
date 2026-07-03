@@ -8,67 +8,58 @@ source_url: https://www.shadertoy.com/view/XtfGzj
 local_folder: assets/love-top-1000/000123-XtfGzj-Space_Race
 thumbnail: assets/love-top-1000/000123-XtfGzj-Space_Race/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_raymarch_vehicle
 draft_source: curation/generated/shaders/XtfGzj-Space_Race.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Space Race 主要归入 space-astronomy: 太空 / 星云 / 行星；geometry-sdf-demo: 程序几何 / SDF 示例。
+画面是高速科幻赛车视角：蓝色飞行车/赛车位于曲折太空赛道中，周围有发光管、分形隧道、星空和行星背景，左右还有绿色 HUD 信息窗。整体更接近 demoscene 风格的单 pass 程序场景，而不是加载模型的赛车渲染。
 
-原始标签包括：space, race。
-
-原始描述线索：A collab with effie who made the distance function for the car - Mouse enabled
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述写明这是与 eiffie 的合作，车体 distance function 来自 eiffie，鼠标可控制视角。原始标签包括：space, race。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是 single image pass。代码把车、赛道、隧道、星空、行星、HUD 都写在一个 fragment shader 中。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+关键路径：
 
-- GLSL 行数：632
-- GLSL 字节数：20927
-- 主要函数名：`Sphere`, `calcAO`, `carcarCE`, `carcarDE`, `de`, `lookat`, `mainImage`, `normal`, `path`, `raymarch`, `rot`, `shade`, `shadeplanet`, `shadow`, `showtrack`, `smin`, `tubes`, `tunnel`
-
-- bufferReads: 0
-- textureSamples: 4
-- loops: 5
-- noiseMentions: 1
-- raymarchMentions: 3
-- sdfMentions: 2
-- lightingMentions: 22
-- derivativeMentions: 1
+- `path(ti)` 生成赛道中心线，`mainImage()` 用它同时驱动车位置、车朝向和相机路径。
+- `carcarDE()` 是车体距离估计器，组合车壳、涡轮、叶片等形体；`carcarCE()` 用同一坐标系给车身和涡轮分配颜色。
+- `tunnel(z)` 负责周期性隧道段；`tubes(pos)` 是赛道两侧发光管。
+- `de(pos)` 是场景距离函数。它先把坐标移到赛道局部空间，再用 fold/fractal 构造赛道和坑道，把发光管、隧道和车体距离合并，同时用 `minT`、`minL` 记录 glow trap。
+- `raymarch(from, dir)` 最多走 `RAY_STEPS`，命中车体时会做一次反射；未命中时渲染星空、太阳方向 glow、行星和 atmosphere。
+- `shade()` 汇合直接光、管道光、车灯/涡轮 glow、AO、阴影和材质色；`showtrack()` 绘制 HUD 里的赛道曲线。
+- `mainImage()` 默认无鼠标时自动在前后镜头之间切换；鼠标按下后可调视角。`iChannel1` 被当作噪声纹理使用，用于固定机位偏移和行星表面噪声。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 1:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | 0:4dfGRr |
+| Image | image | `image.glsl` | 1:texture `/media/a/256f...jpg` | 0:4dfGRr |
 
 ## 重写简介
 
-Space Race 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fractal iteration / folding、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个大型单 pass 太空赛车 raymarch shader。它用 `path()` 驱动赛道和相机，用 SDF/DE 写出车体、分形赛道、隧道和发光管，并在 `raymarch()` 中叠加一次反射、glow trap、星空、行星和 HUD，是学习复杂实时程序场景组织方式的参考。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 同一条 `path()` 可以同时驱动镜头、主体运动、赛道坐标变换和 HUD 曲线，能让复杂场景保持同步。
+- glow trap 不需要真实体积光：在 raymarch 中记录到发光部件的最小距离，末尾按距离反推辉光即可。
+- 车体也可以是距离函数，不一定需要模型资源；但这种写法更难编辑和复用。
+- 用宏保留 `LOW_QUALITY`、`NO_HUD` 等分支，适合性能调试和本地兼容。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000123-XtfGzj-Space_Race/thumbnail.jpg
+- 代码高度手调，许多全局变量在 `de()`、`shade()` 和 `raymarch()` 之间共享，结构上不适合直接工程化拆分。
+- 赛车不是模型资产，想替换车形需要改 SDF，而不是换 mesh。
+- 阴影、反射、HUD 和背景都在一个 pass 中，局部改动容易影响整体性能和画面稳定性。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 在本地预览中验证鼠标视角、自动镜头切换和 HUD 是否与原站一致。
+- 抽出 `path()` + `raymarch()` 的赛道模板，做一个更小的教学版。
+- 和其它“程序车辆 / 程序机械”条目建立交叉索引。
 
 ## 结构化初稿来源
 

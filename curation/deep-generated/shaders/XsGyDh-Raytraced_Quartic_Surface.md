@@ -8,71 +8,58 @@ source_url: https://www.shadertoy.com/view/XsGyDh
 local_folder: assets/love-top-1000/000120-XsGyDh-Raytraced_Quartic_Surface
 thumbnail: assets/love-top-1000/000120-XsGyDh-Raytraced_Quartic_Surface/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_quartic_raytrace
 draft_source: curation/generated/shaders/XsGyDh-Raytraced_Quartic_Surface.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Raytraced Quartic Surface 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+画面是室内 tiled floor / back wall 中的透明四次曲面物体，物体有折射、反射、橙红色光束和 radial blur 后处理。视觉上像一个玻璃质感的数学曲面摆在墙角，地面/墙面有纹理和阴影。
 
-原始标签包括：raytrace, surface, quartic, tile, refract, godray。
-
-原始描述线索：A raytraced scene featuring a refracted quartic surface with hacky jittered shadows. :)
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述：A raytraced scene featuring a refracted quartic surface with hacky jittered shadows。原始标签包括：raytrace, surface, quartic, tile, refract, godray。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 high。
+这是 Buffer A + Image 的两 pass shader。重点是解析 ray tracing，不是 SDF raymarch。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+关键路径：
 
-- GLSL 行数：1417
-- GLSL 字节数：50144
-- 主要函数名：`boxDivide`, `bumpFunc`, `bumpMap`, `dist`, `getNorm`, `halley_iteration4`, `hash`, `hash21`, `intersect`, `invTransQuartic`, `lOff`, `mainImage`, `n3D`, `planeIntersect`, `planeNorm`, `quarticIntersect`, `quarticNorm`, `rot2`, `sBoxS`, `smax`, `solve_cubic`, `solve_quadric`, `solve_quartic`, `tex3D`, `transQuartic`
-
-- bufferReads: 0
-- textureSamples: 5
-- loops: 7
-- noiseMentions: 8
-- raymarchMentions: 0
-- sdfMentions: 1
-- lightingMentions: 25
-- derivativeMentions: 1
+- Buffer A 中 `solve_quadric()`、`solve_cubic()`、`solve_quartic()` 来自 Graphics Gems / NinjaKoala 修正思路，用于求一元二次、三次、四次方程实根。
+- `quarticIntersect(ro, rd)` 先设置四次曲面系数。默认 `SHAPE == 0` 是 Goursat / tangle cube-like surface，然后把 ray 的 `ro + rd*t` 代入一般四次曲面方程，展开成 `C4*t^4 + C3*t^3 + C2*t^2 + C1*t + C0 = 0`，再用 `solve_quartic()` 求交点。
+- `quarticNorm(p)` 对四次曲面方程做偏导，得到解析法线，并用 `transQuartic()` / `invTransQuartic()` 处理物体旋转。
+- `intersect()` 同时测试 quartic、后墙平面和地面平面，返回距离、内外表面标记和 object ID。
+- Buffer A 的 `mainImage()` 做最多 5 次 bounce。命中 quartic 时尝试 `refract()` 并翻转折射率，不能折射或命中墙面时改为反射；同时做 bump、纹理、Fresnel、jittered shadow 和上一帧 `iChannel1` 的轻微 temporal blur。
+- Image pass 读取 Buffer A，围绕伪光源做 32 次 radial blur，叠加暗角并输出 `sqrt()` gamma，形成 godray / blinding light 感。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | 0:texture /media/a/95b90082f799f48677b4f206d856ad572f1d178c676269eac6347631d4447258.jpg<br>1:buffer /media/previz/buffer00.png | 0:4dXGR8 |
+| Buffer A | buffer | `buffer_a.glsl` | 0:texture `/media/a/95b900...jpg`<br>1:buffer self-feedback | 0:4dfGRr |
+| Image | image | `image.glsl` | 0:buffer Buffer A | - |
 
 ## 重写简介
 
-Raytraced Quartic Surface 是一个以程序几何为核心的三维 shader。代码结构属于 self-feedback buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+解析四次曲面 ray tracing shader。它把 ray 代入一般四次曲面方程求四次根，使用解析偏导法线做透明曲面的折射/反射，再通过 buffer temporal blur 和 image radial blur 得到玻璃曲面、墙面纹理、阴影和 godray 的组合效果。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 高阶隐式曲面不一定要 raymarch：能写成多项式时，可以代入 ray 并求根得到解析交点。
+- 复杂曲面法线可直接对隐式方程求偏导，比差分法线更稳定。
+- 折射物体需要内外表面标记；即使没有完整介质 stack，也要在每次折射后翻转折射率。
+- 后处理 radial blur 可以在单独 Image pass 中读 Buffer A，避免污染主渲染逻辑。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000120-XsGyDh-Raytraced_Quartic_Surface/thumbnail.jpg
-- large shader; manual follow-up recommended
+- 四次系数展开非常长，适合作为参考，不适合手工频繁修改。
+- 作者也在注释中说明折射/反射 loop 是快速拼接版本，没有严格介质栈。
+- jittered shadows 和 temporal blur 是视觉 hack，单帧或不同帧率下可能有抖动。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 把 `quarticIntersect()` 拆成“隐式曲面 ray 代入 -> 多项式求根”的数学图解。
+- 做一个关闭 radial blur 的预览，便于检查主体四次曲面。
+- 与基础 sphere/plane ray tracer 和 Cornell path tracer 条目形成 ray tracing 学习阶梯。
 
 ## 结构化初稿来源
 

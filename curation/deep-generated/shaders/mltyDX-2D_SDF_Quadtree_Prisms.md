@@ -8,69 +8,57 @@ source_url: https://www.shadertoy.com/view/mltyDX
 local_folder: assets/love-top-1000/000122-mltyDX-2D_SDF_Quadtree_Prisms
 thumbnail: assets/love-top-1000/000122-mltyDX-2D_SDF_Quadtree_Prisms/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_quadtree_sdf
 draft_source: curation/generated/shaders/mltyDX-2D_SDF_Quadtree_Prisms.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：2D SDF Quadtree Prisms 主要归入 terrain-nature: 地形 / 自然景观；geometry-sdf-demo: 程序几何 / SDF 示例。
+画面像一个向下延伸的方形棱柱迷宫：顶部是灰色方块面，侧边有洋红/红色发光或着色面，整体由大小不一的 quadtree 方格挤出成高低不同的柱体。视觉关键词是 quadtree、网格、棱柱、程序建筑/抽象结构。
 
-原始标签包括：raymarching, grid, voxel, square, quadtree, subdivide。
-
-原始描述线索：Raymarching 2D SDF quadtree prisms using a quasi-traversal method.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述：Raymarching 2D SDF quadtree prisms using a quasi-traversal method。原始标签包括：raymarching, grid, voxel, square, quadtree, subdivide。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是 single image pass。核心不是常规 voxel traversal，而是在 raymarch 的距离函数里同时计算 quadtree cell 与 cell 边界距离，形成“准遍历”。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+关键路径：
 
-- GLSL 行数：740
-- GLSL 字节数：23064
-- 主要函数名：`calcAO`, `cosDir`, `fbm`, `getGrid`, `getTex`, `hash21`, `hash23`, `hash31`, `hm`, `mainImage`, `map`, `n2D`, `normal`, `opExtrusion`, `rayMarch`, `render`, `rot2`, `sBoxS`, `softShadow`, `tex3D`
-
-- bufferReads: 0
-- textureSamples: 1
-- loops: 5
-- noiseMentions: 10
-- raymarchMentions: 2
-- sdfMentions: 22
-- lightingMentions: 17
-- derivativeMentions: 1
+- `hm(p)` 用旋转的 2D box SDF 生成高度图，同时把结果写入全局 `gBx` 供颜色使用。
+- `getGrid(p, sc)` 从基础尺度 `GSCALE` 开始，根据 `hm(ip)` 决定是否继续细分，最多二级 quadtree，并返回局部坐标和 cell ID。
+- `map(q3)` 用 `getGrid()` 得到当前 cell，把 `sBoxS()` 的 2D 方形距离通过 `opExtrusion()` 拉成棱柱。它还计算到下一条 cell 边界的距离 `gCD`，让 raymarch 不会在跨 cell 时过冲。
+- `rayMarch()` 每步使用 `t += min(d*.9, gCD)`，结合 iq 的 edge desparkle trick，在方格边界处减少闪烁和漏步。
+- `render()` 保存命中时的 cell 尺寸、局部坐标、ID 和 `gBx`，再做顶面/侧面材质、三平面贴图、cubemap 反射、边缘线、soft shadow 和 AO。
+- `mainImage()` 相机沿 z 方向缓慢推进，`CAM_Z = 1./3.`，并用 fbm 轻微扭曲 ray 方向，让方格通道更有动态感。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/95b90082f799f48677b4f206d856ad572f1d178c676269eac6347631d4447258.jpg<br>1:cubemap /media/a/94284d43be78f00eb6b298e6d78656a1b34e2b91b34940d02f1ca8b22310e8a0.png<br>2:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | 0:4dfGRr |
+| Image | image | `image.glsl` | 0:texture `/media/a/256f...jpg`<br>1:cubemap `/media/a/793a...png`<br>2:texture `/media/a/cb49...png` | 0:4dfGRr |
 
 ## 重写简介
 
-2D SDF Quadtree Prisms 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 quadtree 方格棱柱 raymarch shader。它把二维 SDF 方块按 quadtree 规则细分，再挤出为不同高度的 3D prism，并用 cell-boundary 距离限制步进，是学习“网格结构 + SDF raymarch + 准遍历”的高价值样本。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 距离场如果跨 cell 容易出错，可以在 `map()` 里额外返回到 cell 边界的距离，raymarch 时取 `min(distance, cellBoundary)`。
+- 用全局变量缓存命中 cell 的局部坐标、尺寸和 ID，可以把几何信息带到 shading 阶段做边缘线和材质分面。
+- 顶面与侧面可以通过法线主轴判断，再套不同配色逻辑。
+- cubemap 反射可以给抽象几何增加空间感，不需要真实环境模型。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000122-mltyDX-2D_SDF_Quadtree_Prisms/thumbnail.jpg
+- `getGrid()` 只有有限层级细分，不是通用可扩展 quadtree 数据结构。
+- 几何由 shader 中的高度函数实时生成，没有持久化网格或编辑接口。
+- 全局状态较多，改 raymarch 或 shading 时要注意 `gSc/gP/gID/gCD/gBx` 的更新顺序。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 做一张图解释 `gCD` 如何阻止 raymarch 跨 cell 过冲。
+- 和 `Abandoned Construction` 建立“2D SDF 图案挤出”专题。
+- 本地实现一个可调 `GSCALE` / subdivision 层级的变体，便于学习 quadtree 视觉效果。
 
 ## 结构化初稿来源
 

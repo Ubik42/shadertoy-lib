@@ -8,71 +8,60 @@ source_url: https://www.shadertoy.com/view/7lsGRf
 local_folder: assets/love-top-1000/000115-7lsGRf-Pistons_with_Motion_Blur
 thumbnail: assets/love-top-1000/000115-7lsGRf-Pistons_with_Motion_Blur/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_audio_motion_blur
 draft_source: curation/generated/shaders/7lsGRf-Pistons_with_Motion_Blur.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Pistons with Motion Blur 主要归入 abstract-pattern: 抽象图案 / 程序纹理；postprocess-image: 后处理 / 图像滤镜。
+画面是金属活塞/曲柄机构的程序化 3D 展示，多个机械部件沿 z 方向重复排列。由于 shader 在一个 frame 的快门时间内采样多次，活塞运动形成真实三维运动模糊，而不是简单屏幕后处理拖影。背景使用 cubemap，金属表面有反射、AO 和 tone mapping。
 
-原始标签包括：sound, motionblur, piston。
-
-原始描述线索：Click and drag to rotate the scene. It's fun to pause the animation and rotate around the motion blur in 3d.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述提示可点击拖拽旋转场景，暂停后还能从不同角度观察 3D motion blur。原始标签包括：sound, motionblur, piston。
 
 ## 代码理解
 
-代码结构初判为 image + sound + common，复杂度为 high。
+这是 Common + Image + Sound 的 shader。Image pass 负责机械 SDF 和时间采样运动模糊，Sound pass 负责同步机械冲击/噪声。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+关键路径：
 
-- GLSL 行数：416
-- GLSL 字节数：14037
-- 主要函数名：`bluenoise`, `boxDistance`, `boxIntersect`, `cameraRay`, `coordToUv`, `cylinderDistance`, `erot`, `getCamAngle`, `hash11`, `hash31`, `hejl`, `mainImage`, `mainSound`, `opSmoothIntersection`, `opSmoothSubtraction`, `opSmoothUnion`, `partDistance`, `rotate`, `roundConeDistance`, `sceneColor`, `sceneDistance`, `sceneNormal`, `sceneOcclusion`, `segmentDistance`, `skyColor`, `smoothCylinderDistance`, `temporalSample`
-
-- bufferReads: 0
-- textureSamples: 2
-- loops: 5
-- noiseMentions: 5
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 9
-- derivativeMentions: 0
+- Common pass 提供 `getCamAngle()`、旋转 `erot()`、smooth CSG、box/cylinder/round cone/segment 距离函数、cubemap tone mapping 等基础工具。
+- `partDistance(point, initialAngle, worldTime)` 构造单个 piston/cam assembly：凸轮、外壳、支柱、关节、连杆、活塞头和切割孔洞都用 SDF/CSG 写出。
+- `sceneDistance(point, worldTime)` 沿 z 方向重复 piston 部件，并把它限制在一个容器盒里。
+- `intersect()` 先用 `boxIntersect()` 做包围盒裁剪，再 sphere trace 机械距离场；`sceneNormal()` 用 tetrahedral 采样求法线。
+- `sceneColor(uv, worldTime)` 根据鼠标旋转相机，做最多 `maximumBounces = 2` 次反射/命中着色，背景取 cubemap，材质用 occlusion、法线和反射组合。
+- `temporalSample(coord, worldTime)` 是运动模糊核心：`temporalSamples = 16`，每个像素在 `iTimeDelta` 快门区间内多次调用 `sceneColor()`，并结合 MSAA offsets 和 bluenoise jitter。
+- Sound pass 的 `mainSound()` 也调用 `getCamAngle()`，用 `sin(camAngle)`、hash 噪声和随时间增加的 ramp 生成左右声道一致的机械冲击噪声。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:cubemap /media/a/793a105653fbdadabdc1325ca08675e1ce48ae5f12e37973829c87bea4be3232.png<br>1:texture /media/a/cb49c003b454385aa9975733aff4571c62182ccdda480aaba9a8d250014f00ec.png | 0:4dfGRr |
+| Image | image | `image.glsl` | 0:cubemap `/media/a/793a...png`<br>1:texture `/media/a/cb49...png` | 0:4dfGRr |
 | Sound | sound | `sound.glsl` | - | - |
 | Common | common | `common.glsl` | - | - |
 
 ## 重写简介
 
-Pistons with Motion Blur 是一个图像后处理或屏幕滤镜效果。代码结构属于 image + sound + common，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading、path tracing / ray tracing。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个程序机械 SDF + 真实时间采样运动模糊 + sound pass 的 shader。它把活塞机构建成可反射的距离场，在 `temporalSample()` 中按快门时间多次渲染同一像素，从而得到可从不同视角观察的 3D motion blur，同时用 Sound pass 生成同步机械噪声。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 真实运动模糊可以用“多次重渲染同一像素的不同时间点”实现，适合强调几何在快门期间的位置变化。
+- 机械结构适合用 SDF smooth union / subtraction / intersection 组合，能快速得到圆角、关节和杆件。
+- 视觉动画与声音可以共用一个时间函数，如这里的 `getCamAngle()`，保证节奏一致。
+- 把 MSAA offsets 合并进 temporal sampling，可以在已有多时间采样成本上顺带抗锯齿。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000115-7lsGRf-Pistons_with_Motion_Blur/thumbnail.jpg
-- contains sound pass; visual-only renderer will not fully validate it
+- 16 次 temporal samples 成本较高，低端设备或高分辨率下压力明显。
+- Sound pass 只生成简单冲击/噪声，不是完整机械声学模拟。
+- 本地视觉预览如果不启用 sound pass，只能验证图像和运动模糊，不能验证声音输出。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 本地预览检查拖拽旋转、暂停观察和 motion blur 稳定性。
+- 把 `temporalSample()` 做成“快门时间运动模糊”专题示例。
+- 在前端查看器里给 sound pass 条目增加音频可播放/不可播放状态提示。
 
 ## 结构化初稿来源
 
