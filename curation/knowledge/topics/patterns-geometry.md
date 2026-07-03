@@ -1,7 +1,7 @@
 # Patterns / Geometry / Tiling
 
 - Topic ID: `patterns-geometry`
-- Indexed shaders: 457
+- Indexed shaders: 454
 - Query: `npm run knowledge:query -- --topic=patterns-geometry --limit=12`
 
 ## Learning Use

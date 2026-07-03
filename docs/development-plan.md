@@ -6,12 +6,12 @@
 
 - 本地工程已重命名为 `shadertoy-lib`。
 - 主数据集 `assets/love-top-1000` 当前 catalog 为 1000 个 shader，Shadertoy love 排序前 1000 的本地数据已入库。
-- 中文深读知识库当前覆盖 1000 个 shader：其中 292 条仍是 `structured_draft_from_generated_card` 结构化草稿，需要先升级为初次人工分析。
+- 中文深读知识库当前覆盖 1000 个 shader：其中 287 条仍是 `structured_draft_from_generated_card` 结构化草稿，需要先升级为初次人工分析。
 - 已生成 1000 条中文副标题：`curation/knowledge/generated/shader-subtitles.json`。
 - 已生成 1000 条本地预览能力矩阵：`curation/knowledge/generated/preview-capabilities.json`。
 - 已生成 1000 条静态相似关系索引：`curation/knowledge/generated/related-index.json`。
-- 已生成初次分析队列：292 条进入队列，其中 P0 54、P1 107、P2 131。主入口为 `docs/initial-analysis-queue.md` 和 `reports/initial-analysis-queue.json`。
-- 已生成二次深读/排查队列：438 条进入队列，其中 P0 1、P1 132、P2 305。初次分析队列清完前，二次复查降为次要任务。
+- 已生成初次分析队列：287 条进入队列，其中 P0 49、P1 107、P2 131。主入口为 `docs/initial-analysis-queue.md` 和 `reports/initial-analysis-queue.json`。
+- 已生成二次深读/排查队列：435 条进入队列，其中 P0 1、P1 132、P2 302。初次分析队列清完前，二次复查降为次要任务。
 - Web 查看器已支持本地渲染、中文分析、GLSL 源码、深读原文和原始信息查看。
 - Web 查看器已接入静态相似关系索引，详情页可查看同类 shader、匹配依据、Shadertoy URL 和深读跳转。
 - Web 查看器已支持预览能力 badge、能力筛选和详情说明。
@@ -23,19 +23,20 @@
 
 ## P0：当前明确未完成
 
-### 1. 新增 337 条 shader 初次分析（当前剩余 292）
+### 1. 新增 337 条 shader 初次分析（当前剩余 287）
 
 当前状态：
 
-- Top 1000 已入库，新增段从 sequence 664 到 1000 仍有 292 条停留在 `structured_draft_from_generated_card`。
+- Top 1000 已入库，新增段从 sequence 664 到 1000 仍有 287 条停留在 `structured_draft_from_generated_card`。
 - 这些草稿已有机器整理卡、pass 结构、源码路径和索引字段，但还没有完成“截图/视觉判断 + 源码核心路径 + 可复用技巧 + 限制”的初次人工分析。
 - 已新增 `npm run curation:initial-analysis-queue`，输出 `docs/initial-analysis-queue.md` 和 `reports/initial-analysis-queue.json`。
 - `npm run corpus:refresh-love-top-1000` 已接入初次分析队列刷新。
 - 2026-07-03 本轮已同步 35 条既有复查文档状态，并完成 10 条新增 shader 初次分析：`4sKGWw`、`lt3cz7`、`lctGRB`、`XtGcDK`、`MstXWS`、`tl33Rn`、`MdB3Dw`、`wllczX`、`ssycDR`、`4ljXDy`。
+- 2026-07-03 继续完成 5 条 P0 初次分析：`csscD4`、`ts2cWm`、`ltjBzK`、`ttlGR4`、`3tlBW7`。
 
 待做：
 
-- 按 `docs/initial-analysis-queue.md` 推进 P0/P1/P2，将剩余 292 条草稿逐批升级为 `reviewed_visual_and_code`、`reviewed_code_preview_limited`、`reviewed_visual_and_code_sound_limited` 等明确状态。
+- 按 `docs/initial-analysis-queue.md` 推进 P0/P1/P2，将剩余 287 条草稿逐批升级为 `reviewed_visual_and_code`、`reviewed_code_preview_limited`、`reviewed_visual_and_code_sound_limited` 等明确状态。
 - 每批完成后运行 `npm run knowledge:build`、`npm run curation:initial-analysis-queue`、`npm run corpus:refresh-love-top-1000`，确保前端、AI 检索和队列统计同步更新。
 - 初次分析队列清完前，`docs/review-queue.md` 的二次复查只处理阻塞运行时或资源能力判断的特殊问题。
 
@@ -66,7 +67,7 @@
 
 ### 3. 中文深读质量抽检与二次深读
 
-当前 1000 个 shader 都已有 `curation/deep-generated/shaders/*.md` 文档，但仍有 292 条是 `structured_draft_from_generated_card`。当前顺序应先清 `docs/initial-analysis-queue.md`，再回到 `docs/review-queue.md` 做术语统一、复杂条目二次深读和本地预览异常排查。
+当前 1000 个 shader 都已有 `curation/deep-generated/shaders/*.md` 文档，但仍有 287 条是 `structured_draft_from_generated_card`。当前顺序应先清 `docs/initial-analysis-queue.md`，再回到 `docs/review-queue.md` 做术语统一、复杂条目二次深读和本地预览异常排查。
 
 已完成：
 
@@ -92,14 +93,15 @@
 - `wl3czN` 是 Nimitz cyclic noise 湖景，含 CC BY-NC-SA 复用限制；`tlXyzr` 和 `fdlSDl` 为 CC0；`slSXRW` 已完成源码复核，但本地 12 秒和 30 秒截图均为黑屏，标记为 `reviewed_code_local_preview_issue_production_sky`。
 - 为新增复核样本补充本地渲染截图，写入 `artifacts/render-samples/` 并回填 `render_sample`。
 - 刷新 `curation/deep-generated/README.md`，状态更新为 663 / 663。
-- 重新生成 AI 知识索引，`shader-index.json/jsonl` 已包含 663 条记录。
+- 重新生成 AI 知识索引，`shader-index.json/jsonl` 已包含 1000 条记录。
 - 增加 `npm run curation:review-queue`，按 Top 200、预览异常、path tracing/fluid/multi-pass/audio/volume 等复杂特征生成二次深读和排查队列。
 - 2026-07-03 同步 35 条已完成复查但仍标记为结构化草稿的状态，避免初次分析队列误收录。
 - 2026-07-03 完成新增段首批 10 条初次分析：Bloody、Polyhedral Gears、20240331_Brainfiller、Interactive Fluid Simulation、Raymarched reaction-diffusion、Overcast Cloud、Analytical Motionblur 3D、Phyllotaxes、Pseudo Realtime Path Tracing、Rain Screen。
+- 2026-07-03 继续完成 5 条新增段 P0 初次分析：Voxel Terrain Minmax Traversal、Primitive Portrait、Squishy balls、Flying Centipede、PBR + IBL。
 
 待做：
 
-- 先按 `docs/initial-analysis-queue.md` 的 P0/P1/P2 队列推进剩余 292 条初次分析。
+- 先按 `docs/initial-analysis-queue.md` 的 P0/P1/P2 队列推进剩余 287 条初次分析。
 - 初次分析队列清完后，再按 `docs/review-queue.md` 推进 Top 200 抽检、术语统一和复杂样本二次深读。
 - 单独排查本地预览异常样本，优先看 `slSXRW`、`MsdGD2` 等 buffer/LUT/feedback 案例。
 
@@ -153,7 +155,7 @@
 
 已完成：
 
-- 为 663 个 shader 生成 `preview_capability` 类别。
+- 为 1000 个 shader 生成 `preview_capability` 类别。
 - 输出 `complete`、`visual-only`、`missing-media`、`unsupported-audio`、`unsupported-video`、`unsupported-volume`，UI 展示为完整、视觉、媒体缺失和音频/视频/Volume 受限。
 - 在列表、详情页和筛选器中显示 capability badge。
 - 在 `shader-index.json/jsonl` 中写入深读记录的预览能力字段。
@@ -232,9 +234,9 @@ RenderDoc 源码已拉取到 `D:\_reference\github\baldurk\renderdoc`，适合�
 
 ## 建议执行顺序
 
-1. 完成 Shadertoy/Cloudflare 人工验证后继续补抓到 1000。
-2. 每批新增 shader 后跑 `curation:batch`、`curation:deep-draft-backfill` 和 `knowledge:build`。
-3. 按 `docs/review-queue.md` 对 Top 200 和复杂/异常样本做分批人工抽检，统一术语、分类和可复用技巧写法。
+1. 先按 `docs/initial-analysis-queue.md` 清理新增 shader 初次分析队列，优先 P0，再推进 P1/P2。
+2. 每批完成初次分析后跑 `knowledge:build`、`curation:initial-analysis-queue`、`knowledge:validate`，需要全量同步时跑 `corpus:refresh-love-top-1000`。
+3. 初次分析队列清完后，再按 `docs/review-queue.md` 对 Top 200 和复杂/异常样本做分批人工抽检，统一术语、分类和可复用技巧写法。
 4. 拆分 `build-knowledge-index.ts`，避免知识库逻辑继续膨胀。
 5. 继续拆分 `preview/main.ts`，把 data loading、search/filter、renderer lifecycle、source/markdown/related panels 拆成模块。
 6. 给 Web 查看器补列表虚拟滚动、源码搜索、pass 快速跳转和截图/实时渲染/中文分析同屏视图。

@@ -8,25 +8,23 @@ source_url: https://www.shadertoy.com/view/csscD4
 local_folder: assets/love-top-1000/000140-csscD4-Voxel_Terrain_Minmax_Traversal
 thumbnail: assets/love-top-1000/000140-csscD4-Voxel_Terrain_Minmax_Traversal/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_texture_input
 draft_source: curation/generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Voxel Terrain Minmax Traversal 主要归入 cloud-sky-atmosphere: 云 / 天空 / 大气；terrain-nature: 地形 / 自然景观；abstract-pattern: 抽象图案 / 程序纹理。
+本地缩略图呈现的是一段体素化峡谷/台地地形：画面下方是块状岩层和草面，远处有蓝天、云层和轻微雾化，整体像 Minecraft 风格的自然地貌，但用更连续的光照、雾和纹理细节包装。它应主要归入 terrain-nature、voxel-rendering、raytraced-landscape，而不是普通云天空或抽象纹理。
 
 原始标签包括：3d, raytracing, terrain, voxel, quadtree, traversal, minmax。
 
-原始描述线索：Rendering voxel terrain using minmax mipmaps/quadtree displacement mapping Mouse drag to look around
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索明确写了“Rendering voxel terrain using minmax mipmaps/quadtree displacement mapping”，并说明鼠标可拖拽观察。这里的重点不是地形纹理本身，而是把高度场和 mip/minmax 信息塞进 cubemap 后，用 quadtree/minmax traversal 加速体素地形求交。
 
 ## 代码理解
 
-代码结构初判为 cubemap + image，复杂度为 high。
+代码结构为 cubemap + image，复杂度为 high。`Cube A` 负责把高度信息和 minmax mip 层写进 cubemap，`Image` 再用这个 cubemap 做地形穿越、体素命中和最终着色。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；height-field: height-field / terrain tracing；procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+主要技术归类应收敛为：voxel terrain、minmax mipmap traversal、quadtree traversal、height-field displacement、cubemap data storage、terrain shading、fake 2D clouds、voxel ambient occlusion、texture-driven material blending。
 
 - GLSL 行数：1102
 - GLSL 字节数：29339
@@ -49,31 +47,37 @@ Pass 结构如下：
 | Common | common | `common.glsl` | - | - |
 | Cube A | cubemap | `cubemap.glsl` | 1:texture /media/a/52d2a8f514c4fd2d9866587f4d7b2a5bfa1a11a0e772077d7682deb8b3b517e5.jpg<br>0:cubemap /media/a//media/previz/cubemap00.png<br>2:texture /media/a/8979352a182bde7c3c651ba2b2f4e0615de819585cc37b7175bcefbca15a6683.jpg | 0:4dX3Rr |
 
+核心链路：
+
+- `cubemap.glsl` 的 `mainCubemap` 按 cubemap face 写数据：face 0 存基础高度和特殊块标记，face 1 逐级从上一帧/上一层 cubemap 采样 2x2 邻域并写 max 值，形成供 traversal 使用的 minmax mip 结构。
+- `common.glsl` 提供 `cubePosToUV`、`cubeUVToPos`、`cubeIntersect`、`SampleCubemapLod`、`SampleCubemapLodNearest` 等 cubemap 数据寻址工具，把 cubemap 当作二维高度/层级数据容器使用。
+- `image.glsl` 的 `trace` 是核心：从高 LOD 开始，用 minmax 高度判断当前 ray cell 是否可能命中地形；如果可能命中就下降 LOD，越过 cell 边界后再上升，形成类似 quadtree 的步进搜索。
+- `getVoxel`、`voxelAo`、`intersectObject` 负责把高度场命中转成体素块、草等特殊交互，并在顶面/边缘加入体素 AO。
+- 最终 `shade` 和 `mainImage` 混合岩石、草地、细节纹理、阴影、雾、云层、太阳散射和 ACES/sRGB 输出。云是作者注释里说明的 2D fake cloud，不是完整体积云。
+
 ## 重写简介
 
-Voxel Terrain Minmax Traversal 是一个自然景观场景，包含地形、天空或云层。代码结构属于 cubemap + image，主要技术线索包括 raymarching / sphere tracing、height-field / terrain tracing、procedural noise / fbm、Voronoi / cellular。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minmax mipmap/quadtree traversal 加速体素地形求交的复杂地形 shader。画面上是块状峡谷、草地、蓝天和云，但知识库里更值得索引的是它的数据组织方式：cubemap 不只是环境贴图，而是承载高度、标记和层级 minmax 的查询结构。它适合作为“体素地形加速结构”“高度场转体素渲染”“cubemap 作为 GPU 数据容器”的重点案例。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用高度场求交和法线估计构造地形、水面或海面。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 把高度场和 mip/minmax 信息编码到 cubemap face 中，绕开普通 2D texture mip 结构不方便存自定义层级数据的问题。
+- 先用粗 LOD 做“可能命中”判断，再逐级细分到 voxel/cell 级别，可显著减少地形 ray traversal 的无效步进。
+- 在高度场之上叠加 `getVoxel` 和 `intersectObject`，可以把连续高度图转成块状地形、草、特殊物件等混合表达。
+- 体素 AO 可以用邻接块占用情况快速估计，比纯法线/噪声 AO 更贴合块状地形边缘。
+- 远景云层不必总上体积积分；2D 云 + 假阴影 + 雾能在地形 shader 中提供足够空间层次。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000140-csscD4-Voxel_Terrain_Minmax_Traversal/thumbnail.jpg
-- large shader; manual follow-up recommended
+- 该 shader 依赖多张地形/细节纹理和 cubemap 预览资源，本地资源完整性会影响最终画面一致性；当前历史拉取中 cubemap 部分 face 曾出现过预览路径 404，需要渲染时再核对实际可用资源。
+- 算法理解成本高，重点不在“复制视觉”，而在理解 minmax mip 层如何驱动 traversal。
+- 如果要迁移到普通 WebGL/Three.js 工程，建议把 cubemap 数据结构重做成明确的 2D texture array 或多张纹理，调试会更直观。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 用本地渲染器确认 cubemap face/mipmap 生成链路是否和 Shadertoy 一致。
+- 画一张 `Cube A -> Image.trace -> shade` 的数据流图，便于后续 AI 检索时快速定位核心算法。
+- 如果做教学文档，可单独拆出“minmax traversal 如何下降/上升 LOD”的伪代码。
 
 ## 结构化初稿来源
 

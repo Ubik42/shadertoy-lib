@@ -8,25 +8,23 @@ source_url: https://www.shadertoy.com/view/ts2cWm
 local_folder: assets/love-top-1000/000140-ts2cWm-Primitive_Portrait
 thumbnail: assets/love-top-1000/000140-ts2cWm-Primitive_Portrait/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_texture_input
 draft_source: curation/generated/shaders/ts2cWm-Primitive_Portrait.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Primitive Portrait 主要归入 cloud-sky-atmosphere: 云 / 天空 / 大气；geometry-sdf-demo: 程序几何 / SDF 示例；postprocess-image: 后处理 / 图像滤镜。
+本地缩略图是灰白墙面上的人像剪影，像用一组几何体投影出的肖像。画面不是云天空，也不是普通后处理滤镜；它更接近 Kumi Yamashita 式“物体阴影形成肖像”的程序图形实验。视觉重点是柔和阴影、灰泥墙质感、单色肖像和极简几何物体之间的关系。
 
 原始标签包括：exegfx。
 
-原始描述线索：Released in the 4k Executable Graphics compo at Revision 2020. Placed 6th of 16 entries. Download the executable version here: [url]https://www.pouet.net/prod.php?which=85265[/url] Note: All comments on how to minify the shader further will be deleted.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索说明它来自 Revision 2020 的 4k Executable Graphics compo。`common.glsl` 里还标明灵感来自 Kumi Yamashita 的 light and shadow 作品，所以知识库应把它归为 executable graphics、primitive shadow portrait、SDF path tracing、temporal accumulation。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
+代码结构为 self-feedback buffer + image，复杂度为 medium。`Buffer A` 做低样本路径追踪/时间积累，`Image` 把累积结果转为灰度肖像并叠加暗角、曝光、gamma 和小 logo。
 
-主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+主要技术归类应收敛为：SDF primitives、path traced shadows、temporal accumulation、executable graphics minified scene、procedural portrait、plaster wall texture、postprocess tonemapping。
 
 - GLSL 行数：384
 - GLSL 字节数：9100
@@ -49,29 +47,37 @@ Pass 结构如下：
 | Buffer A | buffer | `buffer_a.glsl` | 1:texture /media/a/0c7bf5fe9462d5bffbd11126e82908e39be3ce56220d900f633d58fb432e56f5.png<br>0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
 | Common | common | `common.glsl` | - | - |
 
+核心链路：
+
+- `buffer_a.glsl` 用 `sdIcosahedron`、`sdOctahedron`、`sdDodecahedron` 定义多面体 SDF；`icosa`、`dodec`、`octah` 三组硬编码数组给出每个几何体的位置、大小和旋转。
+- `scene` 同时包含灰泥墙和几何体：墙面距离是 `-p.z`，在接近墙面时采样噪声纹理做轻微凹凸；几何体只在有限边界内求 SDF，减少开销。
+- `trace5` 做 sphere tracing 命中，`trace2` 做最多 5 次反弹/采样，把直接光、天光和阴影写入颜色通道。每帧采样会叠加到上一帧 buffer，形成渐进式收敛。
+- `mainImage` 读取 Buffer A，用 alpha/sample count 归一化后把 RGB 三个“光源通道”按权重合成灰度，再做暗角、曝光、指数 tonemap、gamma 和黑位提升。
+- 鼠标点击时会重置积累，适合调试相机或采样抖动后的收敛效果。
+
 ## 重写简介
 
-Primitive Portrait 是一个图像后处理或屏幕滤镜效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、procedural noise / fbm、fractal iteration / folding、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Primitive Portrait 是一个用少量多面体和路径追踪阴影生成肖像的 executable graphics shader。它的画面看起来像灰泥墙上的人像摄影，但实现方式是把一组 icosahedron/dodecahedron/octahedron SDF 摆放到特定位置，让光照和阴影在墙面上合成肖像。知识库中应把它作为“用几何投影/阴影编码图像”的案例，而不是普通后处理或滤镜。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 用少量 SDF primitive 的位置/旋转/大小数组编码复杂视觉目标，比直接画图更适合 4k/exegfx 场景。
+- 把多个光照方向或采样类别暂存在 RGB 通道，最终 pass 再按权重合成目标单色画面。
+- Buffer feedback 可用于渐进式 path tracing：每帧只加一个有抖动的低成本样本，长时间积累后得到柔和阴影。
+- 墙面只需要非常弱的纹理扰动，就能让纯灰背景获得真实材料感。
+- 最终灰度合成、暗角和黑位提升对“墙面肖像”观感很关键，可作为类似视觉的后处理模板。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000140-ts2cWm-Primitive_Portrait/thumbnail.jpg
+- 它强依赖硬编码的 primitive 布局，换一个肖像就需要重新优化几何体参数，不能直接泛化成通用图像转换器。
+- 画面需要时间积累；低帧数或刚重置时会有采样噪声。
+- 视觉效果来自光影错觉，复用时要同时控制几何体、相机、墙面位置和光源方向。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 截取收敛前/收敛后的差异，说明 temporal accumulation 对画质的影响。
+- 把 primitive 数组和最终肖像区域对照标注，帮助人类学习“几何参数如何变成阴影肖像”。
+- 如果后续做 AI 生成参考，应提示模型优先保留“几何投影肖像”机制，而不是只模仿灰度墙面。
 
 ## 结构化初稿来源
 

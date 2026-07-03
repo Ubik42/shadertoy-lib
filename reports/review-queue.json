@@ -5,14 +5,14 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 438,
+    "queued_count": 435,
     "p0": 1,
     "p1": 132,
-    "p2": 305
+    "p2": 302
   },
   "counts_by_category": {
-    "complex-technique": 320,
-    "multi-pass-feedback": 255,
+    "complex-technique": 317,
+    "multi-pass-feedback": 252,
     "top-200-audit": 200,
     "second-pass-reviewed": 162,
     "preview-capability-gap": 138,
@@ -25,7 +25,7 @@
   "counts_by_priority": {
     "P0": 1,
     "P1": 132,
-    "P2": 305
+    "P2": 302
   },
   "queue": [
     {
@@ -7587,62 +7587,9 @@
       "second_pass_reviewed": false
     },
     {
-      "id": "csscD4",
-      "name": "Voxel Terrain Minmax Traversal",
-      "zh_subtitle": "自然景观场景，包含地形、天空或云层",
-      "author": "gelami",
-      "likes": 140,
-      "sequence": 720,
-      "priority": "P2",
-      "score": 36,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/csscD4",
-      "document_path": "curation/deep-generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md",
-      "local_folder": "assets/love-top-1000/000140-csscD4-Voxel_Terrain_Minmax_Traversal",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "common": 1,
-        "cubemap": 1,
-        "image": 1
-      },
-      "input_types": {
-        "cubemap": 2,
-        "texture": 5
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "ts2cWm",
       "name": "Primitive Portrait",
-      "zh_subtitle": "图像后处理或屏幕滤镜效果",
+      "zh_subtitle": "用少量多面体和路径追踪阴影生成肖像的 executable g...",
       "author": "yx",
       "likes": 140,
       "sequence": 721,
@@ -7661,19 +7608,18 @@
       "document_path": "curation/deep-generated/shaders/ts2cWm-Primitive_Portrait.md",
       "local_folder": "assets/love-top-1000/000140-ts2cWm-Primitive_Portrait",
       "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
+      "deep_status": "reviewed_visual_and_code_texture_input",
       "preview_capability": "complete",
       "topics": [
         "raymarching-sdf",
         "procedural-noise",
-        "fractal-folding",
         "volumetric-clouds",
         "lighting-materials",
         "path-tracing",
         "postprocessing",
         "multi-pass-feedback",
-        "patterns-geometry",
         "texture-media",
+        "optimization-code-golf",
         "visual-composition"
       ],
       "pass_types": {
@@ -7686,152 +7632,9 @@
         "texture": 1
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ltjBzK",
-      "name": "Squishy balls",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "nimitz",
-      "likes": 139,
-      "sequence": 740,
-      "priority": "P2",
-      "score": 36,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
+      "rights_flags": [
+        "reviewed_visual_and_code"
       ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ltjBzK",
-      "document_path": "curation/deep-generated/shaders/ltjBzK-Squishy_balls.md",
-      "local_folder": "assets/love-top-1000/000139-ltjBzK-Squishy_balls",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ttlGR4",
-      "name": "Flying Centipede",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
-      "author": "Klems",
-      "likes": 138,
-      "sequence": 744,
-      "priority": "P2",
-      "score": 36,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ttlGR4",
-      "document_path": "curation/deep-generated/shaders/ttlGR4-Flying_Centipede.md",
-      "local_folder": "assets/love-top-1000/000138-ttlGR4-Flying_Centipede",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "3tlBW7",
-      "name": "PBR + IBL",
-      "zh_subtitle": "PBR + IBL 是一个火焰、能量或发光体效果",
-      "author": "alro",
-      "likes": 138,
-      "sequence": 745,
-      "priority": "P2",
-      "score": 36,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3tlBW7",
-      "document_path": "curation/deep-generated/shaders/3tlBW7-PBR_IBL.md",
-      "local_folder": "assets/love-top-1000/000138-3tlBW7-PBR_IBL",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 9,
-        "cubemap": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
       "second_pass_reviewed": false
     },
     {
@@ -16421,6 +16224,57 @@
       },
       "missing_media_inputs": [],
       "rights_flags": [],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "3tlBW7",
+      "name": "PBR + IBL",
+      "zh_subtitle": "PBR + IBL 是一个在 Shadertoy 中实现完整...",
+      "author": "alro",
+      "likes": 138,
+      "sequence": 745,
+      "priority": "P2",
+      "score": 28,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback"
+      ],
+      "reasons": [
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes."
+      ],
+      "source_url": "https://www.shadertoy.com/view/3tlBW7",
+      "document_path": "curation/deep-generated/shaders/3tlBW7-PBR_IBL.md",
+      "local_folder": "assets/love-top-1000/000138-3tlBW7-PBR_IBL",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_mit",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 3,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 9,
+        "cubemap": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": false
     },
     {

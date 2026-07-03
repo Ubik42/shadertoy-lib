@@ -8,25 +8,23 @@ source_url: https://www.shadertoy.com/view/ltjBzK
 local_folder: assets/love-top-1000/000139-ltjBzK-Squishy_balls
 thumbnail: assets/love-top-1000/000139-ltjBzK-Squishy_balls/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_cc_by_nc_sa
 draft_source: curation/generated/shaders/ltjBzK-Squishy_balls.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Squishy balls 主要归入 space-astronomy: 太空 / 星云 / 行星；geometry-sdf-demo: 程序几何 / SDF 示例；abstract-pattern: 抽象图案 / 程序纹理。
+本地缩略图展示的是透明立方体容器中的几颗彩色软球，球体互相挤压、变形，并在容器边界内运动。它不是太空题材；“moon-like gravity”只是作者对物理运动的描述。更准确的分类是 deformable SDF balls、inverse metaballs、feedback physics、contained glass box、PBR material demo。
 
 原始标签包括：sdf, deformation, physics, pbr。
 
-原始描述线索：aka Inverse metaball (Featuring moon-like gravity)
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索：aka Inverse metaball (Featuring moon-like gravity)。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
+代码结构为 self-feedback buffer + image，复杂度为 medium。`Buffer A` 在前两行像小型状态纹理一样保存 5 个球的位置和速度，`Image` 读取这些状态后做 deformable SDF/raymarch 渲染。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；texture-sampling: texture / media sampling。
+主要技术归类应收敛为：SDF deformation、inverse metaballs、state stored in buffer pixels、simple physics feedback、raymarching、ambient occlusion、soft shadow、PBR-ish shading、transparent container box。
 
 - GLSL 行数：424
 - GLSL 字节数：11635
@@ -48,28 +46,37 @@ Pass 结构如下：
 | Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
 | Buffer A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
 
+核心链路：
+
+- `buffer_a.glsl` 只使用输出纹理前两行：`y=0` 保存球的位置和半径，`y=1` 保存速度；其余像素直接 discard。
+- 每隔 `iFrame % 1800 == 20` 会重置 5 个球的初始位置、半径和随机速度。
+- `map(p, sp2)` 先计算当前球到其他球和盒子的距离，`normal` 估计受力方向；速度根据 `exp(-dst*8 + 1.75)` 做排斥，加摩擦、重力和 clamp 后写回 buffer。
+- `image.glsl` 读取 5 个位置，把每个球的距离场与其他球的负距离做 `smax/mix`，形成“反向 metaball”式挤压变形。
+- `march` 对变形距离场步进，`normal`、`calcAO`、`shadow`、`shade` 提供法线、环境遮蔽、软阴影和 PBR 风格高光；`iBox` 用于渲染外层透明盒子边界。
+
 ## 重写简介
 
-Squishy balls 是一个太空、星云或天体视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Squishy balls 是一个把简化物理状态写进 feedback buffer，再用 SDF 变形渲染软球碰撞的 shader。它的价值不只是“几个球在盒子里动”，而是展示了 Shadertoy 中如何用纹理像素保存对象状态，并把状态反馈给下一帧的几何生成。视觉上适合索引为软体球、挤压变形、透明容器、程序物理；算法上适合作为 feedback simulation + raymarch rendering 的紧凑案例。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
+- 用 buffer 的少量像素保存对象状态，适合 Shadertoy 这类没有结构化 uniform 数组更新能力的环境。
+- 物理和渲染拆 pass：Buffer A 只管位置/速度，Image 只管距离场和材质，职责清楚。
+- 用 `smax(dm, -d[i])` 这类 smooth maximum 组合方式制造球体之间互相压扁/排斥的“反向 metaball”外形。
+- 简单指数排斥 + 摩擦 + 重力就能产生有生命感的软体运动，不一定需要完整刚体/软体求解器。
+- 外层玻璃盒可以用解析 box intersection 单独处理，不必并入主 SDF 造成材质逻辑混乱。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000139-ltjBzK-Squishy_balls/thumbnail.jpg
-- no external media dependency detected
+- 作者注释说明 deformable 版本会带来多项式级 SDF 计算增长；球数量扩大后会很快变慢。
+- 物理是视觉近似，不是严格体积守恒或稳定软体模拟。
+- License 为 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported，工程复用时要注意非商业和相同方式共享限制。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 录制一段本地预览，确认球体重置周期、碰撞变形和透明盒子渲染是否正常。
+- 单独整理“前两行 buffer 像素保存对象状态”的示意图，便于后续写 Shadertoy feedback simulation 教程。
+- 如果扩展为更多球，需要评估距离场组合和纹理 fetch 成本。
 
 ## 结构化初稿来源
 

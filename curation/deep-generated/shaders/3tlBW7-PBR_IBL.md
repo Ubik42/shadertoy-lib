@@ -8,25 +8,23 @@ source_url: https://www.shadertoy.com/view/3tlBW7
 local_folder: assets/love-top-1000/000138-3tlBW7-PBR_IBL
 thumbnail: assets/love-top-1000/000138-3tlBW7-PBR_IBL/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_mit
 draft_source: curation/generated/shaders/3tlBW7-PBR_IBL.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：PBR + IBL 主要归入 fire-energy: 火焰 / 能量 / 发光体。
+本地缩略图是一个 PBR/IBL 材质测试场景：多个球体排列在环境贴图照明下，不同球展示金属、介质、粗糙度、法线细节和各向异性高光。它不是火焰/能量视觉，而是 physically based rendering、image based lighting、BRDF integration、environment prefiltering 的教学型 shader。
 
 原始标签包括：lighting, triplanar, specular, convolution, normal, metal, brdf, diffuse, material, ibl, pbr, dielectric, energy, roughness。
 
-原始描述线索：Use mouse to move camera. Change cubemap in BufferB to change lighting.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索：Use mouse to move camera. Change cubemap in BufferB to change lighting. 这说明 BufferB 的 cubemap 是整个照明系统的入口。
 
 ## 代码理解
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。
+代码结构为 multi-buffer feedback renderer，复杂度为 high。它不是为了反馈动画，而是用多个 buffer 缓存相机状态、漫反射 SH、环境贴图投影、specular prefilter atlas 和 BRDF LUT。
 
-主要技术归类为：fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+主要技术归类应收敛为：PBR、image based lighting、spherical harmonics diffuse irradiance、GGX importance sampling、split-sum specular IBL、BRDF integration LUT、environment prefiltering、triplanar normal detail、SDF/raymarched sphere scene。
 
 - GLSL 行数：1433
 - GLSL 字节数：50788
@@ -51,29 +49,39 @@ Pass 结构如下：
 | Common | common | `common.glsl` | - | - |
 | Buffer C | buffer | `buffer_c.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>2:buffer /media/previz/buffer02.png | 0:4sXGR8 |
 
+核心链路：
+
+- `common.glsl` 提供 gamma/linear 转换、采样数常量、Pixar ONB、Hammersley/GGX 采样等 PBR 预计算基础。
+- `buffer_a.glsl` 保存鼠标、相机角度、相机位置和分辨率变化标记，供其他 pass 判断是否需要复用或重算。
+- `buffer_b.glsl` 从 cubemap 采样环境光，把它投影成 equirectangular map，并在少量像素中存储 RGB 三组 spherical harmonics 矩阵，用于 diffuse IBL。
+- `buffer_c.glsl` 基于 BufferB 的环境贴图生成 specular IBL atlas：不同 roughness 对应不同预滤波环境图，同时生成 split-sum IBL 需要的二通道 BRDF integration map。
+- `image.glsl` 渲染球体阵列，`getIrradiance` 同时组合直接光、SH 漫反射、prefiltered specular、BRDF LUT、Fresnel、多重散射补偿、粗糙度/金属度/各向异性和三平面法线细节。
+- 更换 BufferB 的 cubemap 会触发后续 pass 重新生成照明缓存，这也是这个 shader 的核心工程结构。
+
 ## 重写简介
 
-PBR + IBL 是一个火焰、能量或发光体效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 fractal iteration / folding、volumetric rendering、lighting / material shading、path tracing / ray tracing。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+PBR + IBL 是一个在 Shadertoy 中实现完整 PBR/image-based lighting 管线的材质实验。它用 BufferB 预计算 diffuse spherical harmonics，用 BufferC 预计算 specular prefiltered environment maps 和 BRDF integration LUT，再在 Image pass 中渲染一组不同材质球。知识库里应把它作为“如何在 shader toy 环境里拆分 PBR 预计算 pass”的高价值工程案例。
 
 ## 可复用技巧
 
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 把 diffuse IBL 和 specular IBL 预计算拆进独立 buffer，可避免 Image pass 每帧重复昂贵积分。
+- spherical harmonics 适合缓存低频漫反射环境光；prefilter atlas + BRDF LUT 适合缓存不同 roughness 下的高频镜面反射。
+- BufferB 同时保存 equirectangular environment map 和 SH 数据，BufferC 再基于它生成 specular 数据，是一个清晰的多 pass 数据依赖示例。
+- 在 Shadertoy 里可以用少量像素存全局矩阵/状态，用整张 buffer 的其他区域存 atlas 或 LUT。
+- 三平面贴图和细节法线能让简单球体具备材质层次，适合做材质教学和 debug。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000138-3tlBW7-PBR_IBL/thumbnail.jpg
-- large shader; manual follow-up recommended
+- 作者注释提到 Shadertoy cubemap 不是 HDR，漫反射 irradiance 可能偏暗，因此代码中有人工强度补偿。
+- BufferC 使用 texture atlas 存不同 roughness 的预滤波图，分辨率变化或 atlas 边界可能产生 seam artifacts。
+- 这是教学/实验型 PBR 管线，不等同于完整引擎 renderer；迁移时应优先复用算法结构，而不是逐行照搬 Shadertoy buffer 布局。
+- License 为 MIT，适合后续作为工程参考，但仍应保留作者和来源信息。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 截图保存 BufferB 的 environment/SH 输出和 BufferC 的 specular atlas/BRDF LUT，作为 PBR 预计算教学材料。
+- 用不同 cubemap 输入验证照明缓存是否正确刷新。
+- 把 `BufferB -> BufferC -> Image.getIrradiance` 的数据依赖整理成图，方便 AI 检索时理解 pass 角色。
 
 ## 结构化初稿来源
 
