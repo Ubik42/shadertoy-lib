@@ -8,38 +8,21 @@ source_url: https://www.shadertoy.com/view/lsfXWH
 local_folder: assets/love-top-1000/000129-lsfXWH-SH_-_visualizer
 thumbnail: assets/love-top-1000/000129-lsfXWH-SH_-_visualizer/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_spherical_harmonics_mit
 draft_source: curation/generated/shaders/lsfXWH-SH_-_visualizer.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：SH - visualizer 主要归入 uncategorized: 未归类视觉效果。
+画面是 16 个三维 lobes 组成的球谐函数阵列，按 l=0..3 四个 band 排列。每个小物体由黄色/蓝色两侧表示函数符号或正负瓣，背景灰色，整体像数学/物理教材中的 spherical harmonics 或 atomic orbitals 展示。
 
-原始标签包括：3d, sphericalharmonics, spherical, harmonics。
-
-原始描述线索：Four bands of Spherical Harmonics functions (or atomic orbitals if you want). For reference and fun. This shader is featured in Wikipedia: [url]https://en.wikipedia.org/wiki/Spherical_harmonics[/url]
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：3d, sphericalharmonics, spherical, harmonics。源码为 MIT 许可，适合作为可复用教学样本。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass 的球谐函数可视化。源码显式写出 `SH_0_0` 到 `SH_3_6` 共 16 个 real spherical harmonics 基函数，常量来自 Wikipedia 表格。`map(p)` 把世界空间分成 16 个中心点，每个点相对坐标归一化为方向 `n`，计算对应 SH 值 `r`，再把距离场定义为 `length(p_i) - abs(r)`，因此正负 lobes 的半径都来自函数绝对值，`sign(r)` 存到材质通道用于配色。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive。
-
-- GLSL 行数：212
-- GLSL 字节数：8447
-- 主要函数名：`SH_0_0`, `SH_1_0`, `SH_1_1`, `SH_1_2`, `SH_2_0`, `SH_2_1`, `SH_2_2`, `SH_2_3`, `SH_2_4`, `SH_3_0`, `SH_3_1`, `SH_3_2`, `SH_3_3`, `SH_3_4`, `SH_3_5`, `SH_3_6`, `calcNormal`, `iBox`, `intersect`, `mainImage`, `map`
-
-- bufferReads: 0
-- textureSamples: 0
-- loops: 3
-- noiseMentions: 0
-- raymarchMentions: 3
-- sdfMentions: 6
-- lightingMentions: 0
-- derivativeMentions: 0
+`intersect()` 先用大盒子裁剪 raymarch 范围，再最多 100 步 marching，步长乘 0.3 以稳定捕捉薄瓣。命中后 `calcNormal()` 差分法线，材质在橙黄和蓝绿之间按符号混合。光照很简洁：基于 normal.y 的环境项、背向视线的 SSS/fresnel 近似和少量 occlusion。鼠标 x 可以改变相机绕阵列旋转。
 
 Pass 结构如下：
 
@@ -49,27 +32,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-SH - visualizer 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、volumetric rendering、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 MIT 许可的 spherical harmonics 教学可视化。它把 l=0..3 的 16 个 real SH 基函数写成显式公式，用 `radius = abs(Y_lm(direction))` 构造 SDF lobes，并用正负号给材质配色。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 数学函数可直接转为 SDF：方向函数决定半径，距离为 `length(p)-radius`。
+- 将函数符号存入材质通道，便于把正负区域可视化。
+- 先用 bounding box 限制 raymarch 范围，适合展示许多小物体。
+- 这是学习 SH / atomic orbital 形状的好基准条目。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000129-lsfXWH-SH_-_visualizer/thumbnail.jpg
-- no external media dependency detected
+- 可视化只到三阶 band，没有展示高阶 SH 或系数组合。
+- 形状是函数图像，不是具体材质或场景。
+- `SHOW_SPHERES` 分支默认关闭，若要讲解函数值映射可做对比图。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 加入 SH 公式和 lobes 排列的图解页。
+- 与 PBR/IBL 中的 spherical harmonics irradiance 条目建立概念链接。
+- 生成正负色、纯球体和默认形状三种截图，帮助人类学习。
 
 ## 结构化初稿来源
 

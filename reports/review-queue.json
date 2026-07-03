@@ -7,11 +7,11 @@
     "shader_count": 1000,
     "queued_count": 421,
     "p0": 1,
-    "p1": 134,
-    "p2": 286
+    "p1": 136,
+    "p2": 284
   },
   "counts_by_category": {
-    "complex-technique": 302,
+    "complex-technique": 303,
     "multi-pass-feedback": 239,
     "top-200-audit": 200,
     "second-pass-reviewed": 162,
@@ -20,12 +20,12 @@
     "interaction-audit": 76,
     "missing-media": 73,
     "preview-or-render-issue": 52,
-    "rights-risk-review": 25
+    "rights-risk-review": 26
   },
   "counts_by_priority": {
     "P0": 1,
-    "P1": 134,
-    "P2": 286
+    "P1": 136,
+    "P2": 284
   },
   "queue": [
     {
@@ -3113,6 +3113,58 @@
       ],
       "rights_flags": [
         "cc_by_nc_sa",
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "Xs3XW4",
+      "name": "Commodore 64",
+      "zh_subtitle": "在 Shadertoy buffer 中实现的简化 Commo...",
+      "author": "hubbe",
+      "likes": 134,
+      "sequence": 776,
+      "priority": "P1",
+      "score": 46,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Xs3XW4",
+      "document_path": "curation/deep-generated/shaders/Xs3XW4-Commodore_64.md",
+      "local_folder": "assets/love-top-1000/000134-Xs3XW4-Commodore_64",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_c64_basic_keyboard",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "keyboard": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
@@ -6489,6 +6541,54 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "3dl3RH",
+      "name": "GRIS Pause Menu",
+      "zh_subtitle": "键盘驱动的极简暂停菜单",
+      "author": "glk7",
+      "likes": 142,
+      "sequence": 705,
+      "priority": "P1",
+      "score": 40,
+      "categories": [
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "rights-risk-review"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Rights/status flags require reuse caution."
+      ],
+      "source_url": "https://www.shadertoy.com/view/3dl3RH",
+      "document_path": "curation/deep-generated/shaders/3dl3RH-GRIS_Pause_Menu.md",
+      "local_folder": "assets/love-top-1000/000142-3dl3RH-GRIS_Pause_Menu",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_keyboard_pause_menu_restricted",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "multi-pass-feedback",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "keyboard": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
       "id": "4s3GW2",
       "name": "Fractal Explorer",
       "zh_subtitle": "太空、星云或天体视觉效果",
@@ -8801,50 +8901,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "3dl3RH",
-      "name": "GRIS Pause Menu",
-      "zh_subtitle": "文字、UI 或交互游戏类 shader",
-      "author": "glk7",
-      "likes": 142,
-      "sequence": 705,
-      "priority": "P2",
-      "score": 34,
-      "categories": [
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3dl3RH",
-      "document_path": "curation/deep-generated/shaders/3dl3RH-GRIS_Pause_Menu.md",
-      "local_folder": "assets/love-top-1000/000142-3dl3RH-GRIS_Pause_Menu",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "lsV3zV",
       "name": "Veach 1997 Fig 9.4",
       "zh_subtitle": "太空、星云或天体视觉效果",
@@ -8900,51 +8956,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "Xs3XW4",
-      "name": "Commodore 64",
-      "zh_subtitle": "文字、UI 或交互游戏类 shader",
-      "author": "hubbe",
-      "likes": 134,
-      "sequence": 776,
-      "priority": "P2",
-      "score": 34,
-      "categories": [
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xs3XW4",
-      "document_path": "curation/deep-generated/shaders/Xs3XW4-Commodore_64.md",
-      "local_folder": "assets/love-top-1000/000134-Xs3XW4-Commodore_64",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
     },
     {
       "id": "WdlyWs",

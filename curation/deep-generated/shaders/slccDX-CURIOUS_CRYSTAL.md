@@ -8,72 +8,55 @@ source_url: https://www.shadertoy.com/view/slccDX
 local_folder: assets/love-top-1000/000128-slccDX-CURIOUS_CRYSTAL
 thumbnail: assets/love-top-1000/000128-slccDX-CURIOUS_CRYSTAL/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_refractive_crystal_volume
 draft_source: curation/generated/shaders/slccDX-CURIOUS_CRYSTAL.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：CURIOUS CRYSTAL 主要归入 water-ocean: 水体 / 海面；abstract-pattern: 抽象图案 / 程序纹理。
+画面是透明切面晶体，内部有蓝、橙、粉色雾状结构，外表带法线细节和 cubemap 反射/折射。它像玻璃宝石里封存了彩色云雾或另一个空间。
 
-原始标签包括：3d, volumetric, glass, transparent, ice, translucent, gem, transmission, crystal。
-
-原始描述线索：Item 3071 (Pike expedition, 1832): Small gem, regular cut. Interior shows billowing shapes of many colours set in a sea of clear blue. Reports of hypnagogia and glimpses of strange places on the far side. Not to be removed from the Archive.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：3d, volumetric, glass, transparent, ice, translucent, gem, transmission, crystal。原始描述以档案物品口吻讲述 strange places on the far side。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 high。
+这是 Common + Buffer A + Buffer B + Image 的折射晶体 shader。Buffer A 在前几个像素存相机极角、上一帧鼠标、相机位置、分辨率变化和鼠标按下状态，用于鼠标旋转观察。Buffer B 在第一帧或分辨率变化时生成噪声 atlas：R/G 通道存相邻 z layer 的 3D Perlin 噪声，B 通道存 2D 噪声 normal map。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+Image pass 的外形是一个多面切割晶体。`getSDF()` 从大球开始，用 7 组旋转平面通过 `opSmoothSub()` 切出侧面、顶部和底部切面。`distanceToScene()` 先用正 SDF 找近表面，再在晶体内部用负 SDF 找远表面。`getNormal()` 算几何法线，`getDetailNormal()` 用 Buffer B 的 B 通道做 triplanar normal detail。
 
-- GLSL 行数：864
-- GLSL 字节数：27521
-- 主要函数名：`ACESFilm`, `displacement`, `distanceToScene`, `dot_c`, `fade`, `fresnel`, `get3Dfrom2D`, `getDetailExtrusion`, `getDetailNormal`, `getEnvironment`, `getInterior`, `getInternalDensity`, `getNormal`, `getPerlinNoise`, `getRotatedPoint`, `getSDF`, `getSkyColour`, `getTriplanar`, `gradientNoise`, `hash`, `lightRay`, `lookAt`, `mainImage`, `modulo`, `opDisplace`, `opSmoothSub`, `pixarONB`, `planeSDF`, `rayDirection`, `remap`, `rotate`, `rotateX`, `rotateY`, `rotateZ`, `saturate`, `shading`, `smoothMin`, `sphereSDF`
-
-- bufferReads: 7
-- textureSamples: 7
-- loops: 8
-- noiseMentions: 25
-- raymarchMentions: 2
-- sdfMentions: 12
-- lightingMentions: 29
-- derivativeMentions: 3
+材质核心在 `getEnvironment()`：进入晶体时根据 IOR=2.0 折射 ray，在远表面再次折射到 cubemap；如果发生全反射则改用 reflect。同时 `getInterior()` 沿晶体内部做 20 步体积采样，`getInternalDensity()` 读取 3D Perlin atlas 并结合中心/顶部 mask 形成内部彩色密度，`lightRay()` 做短程光线衰减。最终 `shading()` 用 Fresnel 在内部透射颜色和表面反射 cubemap 之间混合，最后 ACES 和 gamma 输出。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 1:cubemap /media/a/585f9546c092f53ded45332b343144396c0b2d70d9965f585ebc172080d8aa58.jpg<br>0:buffer /media/previz/buffer00.png<br>2:buffer /media/previz/buffer01.png | 0:4dfGRr |
+| Image | image | `image.glsl` | 1:cubemap `/media/a/585f9546c092f53ded45332b343144396c0b2d70d9965f585ebc172080d8aa58.jpg`<br>0:buffer Buffer A<br>2:buffer Buffer B | 0:4dfGRr |
 | Common | common | `common.glsl` | - | - |
-| Buffer A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
-| Buffer B | buffer | `buffer_b.glsl` | 1:texture /media/a/8979352a182bde7c3c651ba2b2f4e0615de819585cc37b7175bcefbca15a6683.jpg<br>2:buffer /media/previz/buffer00.png<br>0:buffer /media/previz/buffer01.png | 0:XsXGR8 |
+| Buffer A | buffer | `buffer_a.glsl` | 0:buffer self-feedback | 0:4dXGR8 |
+| Buffer B | buffer | `buffer_b.glsl` | 1:texture `/media/a/8979352a182bde7c3c651ba2b2f4e0615de819585cc37b7175bcefbca15a6683.jpg`<br>2:buffer Buffer A<br>0:buffer self-feedback | 0:XsXGR8 |
 
 ## 重写简介
 
-CURIOUS CRYSTAL 是一个程序化水体或海面效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个透明晶体里的体积散射案例。它用 SDF 平面切割生成 gem 外形，用 cubemap 做反射/折射环境，用 3D Perlin atlas 填充内部彩色密度，并通过近/远表面折射、Fresnel 和内部 Beer-Lambert 积分形成玻璃宝石效果。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 宝石外形可用球体减去多组旋转平面得到，参数比 mesh 更易程序化。
+- 用正/负 SDF 两次 marching 可以找入射点和出射点，估算介质厚度。
+- 3D 噪声 atlas + triplanar normal map 能同时服务内部体积和表面细节。
+- Fresnel 混合环境反射和内部透射，是透明材质的基本结构。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000128-slccDX-CURIOUS_CRYSTAL/thumbnail.jpg
+- 依赖 cubemap 和外部噪声纹理，资源缺失时效果退化明显。
+- 内部体积只有 20 步，复杂细节靠噪声和调色补足。
+- IOR 和全反射处理是视觉近似，没有完整多次折射路径。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 在前端标注 cubemap 资源和 Buffer B atlas 的作用。
+- 做外形 SDF、normal map、内部密度三张调试图。
+- 与液态玻璃/透明材质条目建立直接参考关系。
 
 ## 结构化初稿来源
 

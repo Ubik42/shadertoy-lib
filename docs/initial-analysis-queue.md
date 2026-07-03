@@ -7,9 +7,9 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Initial-analysis drafts: 219
+- Initial-analysis drafts: 211
 - P0: 0
-- P1: 88
+- P1: 80
 - P2: 131
 
 ## Priority Counts
@@ -17,7 +17,7 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 88 |
+| P1 | 80 |
 | P2 | 131 |
 
 ## Category Counts
@@ -25,12 +25,12 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | Category | Count |
 |---|---:|
 | new-batch-tail | 124 |
-| new-batch-mid-ranked | 88 |
-| complex-technique | 80 |
-| multi-pass-feedback | 54 |
+| new-batch-mid-ranked | 80 |
+| complex-technique | 74 |
+| multi-pass-feedback | 46 |
 | audio-runtime | 13 |
-| preview-gap | 10 |
-| interaction | 9 |
+| preview-gap | 8 |
+| interaction | 7 |
 | new-batch-top-ranked | 7 |
 | media-runtime | 6 |
 | missing-media | 1 |
@@ -39,14 +39,6 @@ Source index: `curation/knowledge/generated/shader-index.json`
 
 | Priority | Score | Sequence | Shader | ID | Categories | Reasons |
 |---|---:|---:|---|---|---|---|
-| P1 | 54 | 799 | [Analytic Direct Lighting<br>文字、UI 或交互游戏类 shader](../curation/deep-generated/shaders/dlcXR4-Analytic_Direct_Lighting.md) | dlcXR4 | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 799).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 54 | 812 | [Volumetric Overcast Clouds<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/Xttcz2-Volumetric_Overcast_Clouds.md) | Xttcz2 | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 812).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 54 | 822 | [SH - visualizer<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/lsfXWH-SH_-_visualizer.md) | lsfXWH | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 822).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 54 | 830 | [Wonderland<br>自然景观场景，包含地形、天空或云层](../curation/deep-generated/shaders/W3fBR7-Wonderland.md) | W3fBR7 | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 830).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 54 | 831 | [Space Orb<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/4fsXDj-Space_Orb.md) | 4fsXDj | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 831).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 54 | 833 | [CURIOUS CRYSTAL<br>程序化水体或海面效果](../curation/deep-generated/shaders/slccDX-CURIOUS_CRYSTAL.md) | slccDX | complex-technique, multi-pass-feedback, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 833).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Multi-pass or feedback shader needs pass role breakdown. |
-| P1 | 53 | 705 | [GRIS Pause Menu<br>文字、UI 或交互游戏类 shader](../curation/deep-generated/shaders/3dl3RH-GRIS_Pause_Menu.md) | 3dl3RH | interaction, multi-pass-feedback, new-batch-mid-ranked, preview-gap | Middle of newly expanded corpus (sequence 705).<br>Multi-pass or feedback shader needs pass role breakdown.<br>Uses keyboard interaction; first analysis should note controls.<br>Preview capability is visual-only. |
-| P1 | 53 | 776 | [Commodore 64<br>文字、UI 或交互游戏类 shader](../curation/deep-generated/shaders/Xs3XW4-Commodore_64.md) | Xs3XW4 | interaction, multi-pass-feedback, new-batch-mid-ranked, preview-gap | Middle of newly expanded corpus (sequence 776).<br>Multi-pass or feedback shader needs pass role breakdown.<br>Uses keyboard interaction; first analysis should note controls.<br>Preview capability is visual-only. |
 | P1 | 53 | 837 | [Voxel Cone Tracing<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/WdlyWs-Voxel_Cone_Tracing.md) | WdlyWs | interaction, multi-pass-feedback, new-batch-mid-ranked, preview-gap | Middle of newly expanded corpus (sequence 837).<br>Multi-pass or feedback shader needs pass role breakdown.<br>Uses keyboard interaction; first analysis should note controls.<br>Preview capability is visual-only. |
 | P1 | 53 | 838 | [Input - Keyboard<br>文字、UI 或交互游戏类 shader](../curation/deep-generated/shaders/lsXGzf-Input_-_Keyboard.md) | lsXGzf | interaction, multi-pass-feedback, new-batch-mid-ranked, preview-gap | Middle of newly expanded corpus (sequence 838).<br>Multi-pass or feedback shader needs pass role breakdown.<br>Uses keyboard interaction; first analysis should note controls.<br>Preview capability is visual-only. |
 | P1 | 52 | 772 | [UI Test 4<br>程序化水体或海面效果](../curation/deep-generated/shaders/7t3fzs-UI_Test_4.md) | 7t3fzs | audio-runtime, complex-technique, new-batch-mid-ranked | Middle of newly expanded corpus (sequence 772).<br>Volumetric/cloud/scattering draft needs first-pass source explanation.<br>Contains sound pass; first analysis should describe audio output. |
@@ -159,5 +151,13 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P2 | 28 | 797 | [Voxel Corridor<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/MdVSDh-Voxel_Corridor.md) | MdVSDh | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 797). |
 | P2 | 28 | 802 | [A faster triangle noise<br>A faster triangle noise 相关的程序视觉效果](../curation/deep-generated/shaders/4t2SDh-A_faster_triangle_noise.md) | 4t2SDh | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 802). |
 | P2 | 28 | 803 | [The road to Hell<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/Mds3Rn-The_road_to_Hell.md) | Mds3Rn | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 803). |
-| ... | ... | ... | ... | ... | ... | 99 more in JSON report |
+| P2 | 28 | 808 | [Voronoi - metrics<br>Voronoi - metrics 相关的程序视觉效果](../curation/deep-generated/shaders/MdSGRc-Voronoi_-_metrics.md) | MdSGRc | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 808). |
+| P2 | 28 | 809 | [runes<br>文字、UI 或交互游戏类 shader](../curation/deep-generated/shaders/MsXSRn-runes.md) | MsXSRn | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 809). |
+| P2 | 28 | 810 | [Terrain Tubes<br>程序化自然地形或植被场景](../curation/deep-generated/shaders/4sjXzG-Terrain_Tubes.md) | 4sjXzG | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 810). |
+| P2 | 28 | 817 | [Input - Time<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/lsXGz8-Input_-_Time.md) | lsXGz8 | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 817). |
+| P2 | 28 | 818 | [Iterations - trigonometric<br>Iterations - trigonometric 相关的程...](../curation/deep-generated/shaders/Mdl3RH-Iterations_-_trigonometric.md) | Mdl3RH | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 818). |
+| P2 | 28 | 819 | [Input - Mouse<br>Input - Mouse 相关的程序视觉效果](../curation/deep-generated/shaders/Mss3zH-Input_-_Mouse.md) | Mss3zH | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 819). |
+| P2 | 28 | 823 | [Sphere - occlusion<br>Sphere - occlusion 相关的程序视觉效果](../curation/deep-generated/shaders/4djSDy-Sphere_-_occlusion.md) | 4djSDy | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 823). |
+| P2 | 28 | 826 | [Noise 3D Fly Through<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/4ddXW4-Noise_3D_Fly_Through.md) | 4ddXW4 | new-batch-mid-ranked | Middle of newly expanded corpus (sequence 826). |
+| ... | ... | ... | ... | ... | ... | 91 more in JSON report |
 

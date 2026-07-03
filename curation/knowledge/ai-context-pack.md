@@ -31,23 +31,23 @@ npm run knowledge:query -- --id=XtyGWD --json
 
 ## Available Topics
 
-- `shader-fundamentals` (426): Shader 基础与坐标系统
-- `raymarching-sdf` (804): Raymarching / SDF
+- `shader-fundamentals` (429): Shader 基础与坐标系统
+- `raymarching-sdf` (803): Raymarching / SDF
 - `procedural-noise` (533): Procedural Noise / fBM
-- `fractal-folding` (194): Fractal / Folding
-- `volumetric-clouds` (384): Volumetric / Clouds / Atmosphere
-- `water-terrain-nature` (242): Water / Terrain / Nature
-- `lighting-materials` (782): Lighting / Materials
+- `fractal-folding` (193): Fractal / Folding
+- `volumetric-clouds` (382): Volumetric / Clouds / Atmosphere
+- `water-terrain-nature` (243): Water / Terrain / Nature
+- `lighting-materials` (780): Lighting / Materials
 - `path-tracing` (110): Path Tracing / Ray Tracing
 - `postprocessing` (398): Postprocess / Image Filter
-- `multi-pass-feedback` (334): Multi-pass / Feedback
-- `simulation-fluid` (175): Simulation / Fluid State
-- `patterns-geometry` (436): Patterns / Geometry / Tiling
-- `space-energy` (302): Space / Fire / Energy
-- `audio-sound` (239): Audio / Sound
+- `multi-pass-feedback` (333): Multi-pass / Feedback
+- `simulation-fluid` (176): Simulation / Fluid State
+- `patterns-geometry` (432): Patterns / Geometry / Tiling
+- `space-energy` (303): Space / Fire / Energy
+- `audio-sound` (237): Audio / Sound
 - `interaction-game-ui` (323): Interaction / Game / UI
-- `texture-media` (808): Texture / Media Sampling
+- `texture-media` (805): Texture / Media Sampling
 - `optimization-code-golf` (121): Optimization / Code Golf
-- `visual-composition` (619): Visual Composition / Style
+- `visual-composition` (621): Visual Composition / Style
 
 Indexed shader count: 1000

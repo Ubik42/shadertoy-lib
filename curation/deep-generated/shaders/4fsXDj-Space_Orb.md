@@ -8,68 +8,52 @@ source_url: https://www.shadertoy.com/view/4fsXDj
 local_folder: assets/love-top-1000/000128-4fsXDj-Space_Orb
 thumbnail: assets/love-top-1000/000128-4fsXDj-Space_Orb/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_stylized_space_orb
 draft_source: curation/generated/shaders/4fsXDj-Space_Orb.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Space Orb 主要归入 space-astronomy: 太空 / 星云 / 行星；abstract-pattern: 抽象图案 / 程序纹理；postprocess-image: 后处理 / 图像滤镜。
+画面是风格化行星：黑蓝宇宙背景中有发光蓝色大气边缘，球体表面是类似地球的大陆、海洋和白色云层，但整体偏 2D toon / posterized 风格。
 
-原始标签包括：2d, space, planet, toon, stylized。
-
-原始描述线索：Stylized planet Click and drag to rotate the planet
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：2d, space, planet, toon, stylized。原始描述提示可点击拖动旋转行星。
 
 ## 代码理解
 
-代码结构初判为 buffer + image，复杂度为 medium。
+这是 Common + Buffer A + Image 的风格化行星 shader。Common 提供 hash/voronoi、value noise、FBM、blur 和 ACES tone mapping。Buffer A 负责生成行星主体：屏幕坐标先被映射到近似 sphere coords `sp`，鼠标拖动时通过偏移 `spm` 改变采样区域。`wn()` 是 domain-warped FBM，分别生成 terrain noise、cloud noise 和 cloud shadow noise。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
-
-- GLSL 行数：275
-- GLSL 字节数：8147
-- 主要函数名：`aces_tonemap`, `blur`, `fbm`, `hash11`, `hash12`, `hash22`, `linear_map_range`, `mainImage`, `smootherstep`, `value_noise_2d`, `voronoi`, `wn`
-
-- bufferReads: 0
-- textureSamples: 2
-- loops: 6
-- noiseMentions: 11
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+地表颜色通过阈值和 smoothstep 分层：深海、浅海、陆地、植被等都是根据 posterized terrain 值混合。云层通过 coverage 阈值叠到地表上，并用略微偏移的 `cs` 做云影。球外使用 Voronoi 生成星点，球边缘叠加蓝色 atmosphere / outer glow，另一侧用距离场做阴影和高光。Image pass 读取 Buffer A，按性能等级叠加两层 blur 做 glow，加入 vignette、色彩强化、ACES tone mapping，并用 `iChannel1` 纹理添加细噪声。
 
 Pass 结构如下：
 
 | Pass | Type | File | Inputs | Outputs |
 |---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png<br>1:texture /media/a/cb49c003b454385aa9975733aff4571c62182ccdda480aaba9a8d250014f00ec.png | 0:4dfGRr |
+| Image | image | `image.glsl` | 0:buffer Buffer A<br>1:texture `/media/a/cb49c003b454385aa9975733aff4571c62182ccdda480aaba9a8d250014f00ec.png` | 0:4dfGRr |
 | Common | common | `common.glsl` | - | - |
 | Buffer A | buffer | `buffer_a.glsl` | - | 0:4dXGR8 |
 
 ## 重写简介
 
-Space Orb 是一个太空、星云或天体视觉效果。代码结构属于 buffer + image，主要技术线索包括 procedural noise / fbm、Voronoi / cellular、lighting / material shading、postprocess / screen filter。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 2D 风格化行星 renderer。Buffer A 用球面坐标、domain-warped FBM、分层阈值和云影生成 toon planet；Image pass 做 blur glow、暗角、ACES 和噪声，得到发光太空球体。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 对行星贴图做 posterize/floor，可以快速得到 toon 地貌。
+- 云层和云影用同一噪声的偏移采样，能低成本制造厚度感。
+- 2D sphere coordinate mapping 足以做风格化行星，不必完整 3D raymarch。
+- 后处理 blur + atmosphere mask 是塑造太空发光边缘的关键。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000128-4fsXDj-Space_Orb/thumbnail.jpg
+- 行星几何是屏幕空间近似，不能真实改变轮廓或支持复杂相机。
+- 鼠标旋转本质是采样偏移，不是完整球面姿态控制。
+- 噪声纹理只作为细节后处理，不提供真实星图或地貌数据。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 做 terrain/cloud/cloud shadow 三层拆分图。
+- 与 Protoplanet 对照：一个是 crater height sphere，一个是 toon 2D orb。
+- 前端交互说明中标注可拖拽改变采样/视角。
 
 ## 结构化初稿来源
 

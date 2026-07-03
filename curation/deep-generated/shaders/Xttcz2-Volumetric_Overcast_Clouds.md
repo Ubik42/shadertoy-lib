@@ -8,38 +8,23 @@ source_url: https://www.shadertoy.com/view/Xttcz2
 local_folder: assets/love-top-1000/000130-Xttcz2-Volumetric_Overcast_Clouds
 thumbnail: assets/love-top-1000/000130-Xttcz2-Volumetric_Overcast_Clouds/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_textureless_overcast_clouds
 draft_source: curation/generated/shaders/Xttcz2-Volumetric_Overcast_Clouds.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Volumetric Overcast Clouds 主要归入 cloud-sky-atmosphere: 云 / 天空 / 大气；abstract-pattern: 抽象图案 / 程序纹理。
+画面是仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区。与单朵云 demo 不同，它表现的是 overcast sky 中大面积云层的透光和遮挡。
 
-原始标签包括：clouds, sky, volumetric, atmosphere。
-
-原始描述线索：Volumetric Clouds Experiment - more info: https://github.com/valentingalea/shaderbox
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始标签包括：clouds, sky, volumetric, atmosphere。原始描述称这是 Volumetric Clouds Experiment。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass、无外部纹理的体积云 shader。源码保留了跨 GLSL/HLSL/C++ 的宏包装，但 Shadertoy 下核心路径是 `setup_camera()`、`render()`、`render_clouds()`。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；texture-sampling: texture / media sampling。
+相机固定在接近地面的点向上看。`render_sky_color()` 根据视线方向和固定太阳方向生成蓝天与太阳高光。若 ray 方向过低则直接返回天空，否则 `render_clouds()` 从云层下方开始沿 ray marcher 采样 50 步，步长来自 `cld_thick / cld_march_steps`。密度 `density_func()` 使用 textureless simplex/fbm noise，叠加 `cld_wind_dir` 做随时间漂移，并用 `cld_coverage` 阈值控制云覆盖。
 
-- GLSL 行数：702
-- GLSL 字节数：17781
-- 主要函数名：`_name`, `band`, `checkboard_pattern`, `density_func`, `faceforward`, `fast_orthonormal_basis`, `hash`, `henyey_greenstein_phase_func`, `illuminate_volume`, `integrate_volume`, `intersect_plane`, `intersect_sphere`, `isotropic_phase_func`, `linear_to_srgb`, `main`, `mainImage`, `mod289`, `noise_iq`, `permute`, `rayleigh_phase_func`, `render`, `render_clouds`, `render_sky_color`, `rotate_2d`, `rotate_around_x`, `rotate_around_y`, `rotate_around_z`, `schlick_phase_func`, `setup_camera`, `setup_scene`, `snoise`, `srgb_to_linear`, `taylorInvSqrt`
-
-- bufferReads: 0
-- textureSamples: 1
-- loops: 2
-- noiseMentions: 20
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 6
-- derivativeMentions: 0
+体积积分通过 `volume_sampler_t` 保存 transmittance、颜色和 alpha。`integrate_volume()` 使用 Beer-Lambert 衰减更新 `T`，再用 `illuminate_volume()` 给样本提供高度相关亮度。最后 cloud alpha 会乘一个 horizon cutoff，避免贴近地平线的伪影。输出用 `linear_to_srgb()` 转换。
 
 Pass 结构如下：
 
@@ -49,27 +34,26 @@ Pass 结构如下：
 
 ## 重写简介
 
-Volumetric Overcast Clouds 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、fractal iteration / folding、volumetric rendering。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 textureless overcast volumetric cloud shader。它用内置 simplex/fbm 噪声生成大面积云层密度，在单 pass 中沿视线做 50 步 Beer-Lambert 积分，再和解析天空色混合，形成厚云遮天的效果。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
+- 体积云不一定需要 noise texture；内置 simplex/fbm 可直接生成密度。
+- 用 coverage 阈值控制密度，可以快速从碎云切到阴天云层。
+- `volume_sampler_t` 把 transmittance、color、alpha 封装起来，便于复用积分逻辑。
+- horizon cutoff 可以减少低角度 raymarch 的边界问题。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000130-Xttcz2-Volumetric_Overcast_Clouds/thumbnail.jpg
-- no external media dependency detected
+- 单 pass 没有预计算 noise atlas，密度噪声每像素重复计算，成本集中在 Image pass。
+- 光照是简化高度亮度，不像多 pass 体积云那样沿太阳方向采样 shadow。
+- 相机和云层结构较固定，主要适合作为 overcast sky 背景案例。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 与 `VOLUMETRIC CLOUD` 和 `Real time PBR Volumetric Clouds` 做三者对比：textureless overcast、单朵 atlas 云、云海大气。
+- 记录 `cld_coverage`、`cld_thick`、`cld_march_steps` 对画面的影响。
+- 如果做实时应用，可评估把噪声换成 atlas 或低分辨率体积 buffer。
 
 ## 结构化初稿来源
 
