@@ -68,6 +68,27 @@ Warp Speed 2 是一个太空、星云或天体视觉效果。代码结构属于 
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+复查日期：2026-07-03
+
+这是 David Hoskins 风格的紧凑 warp/starfield shader，核心是沿视线方向累计混沌 folding 体积感。metadata 里虽然有 `musicstream`，源码没有任何音频采样，也没有使用 `iChannel0`，因此不应归为音频响应。
+
+源码关键路径：
+
+- 单 Image pass，代码非常短，没有外部纹理依赖。
+- `uv` 从屏幕坐标归一化到 `[-1,1]`，`time=(iTime-2.0)*58.0` 提供高速前进感。
+- `init` 是随时间变化的三维起点，z 分量随时间线性推进。
+- 外层循环 100 次沿 `s` 累积采样点：`p = init + s * vec3(uv, 0.05)`，再对 `p.z` 取 `fract()` 形成循环深度。
+- 内层循环 10 次执行 `p = abs(p * 2.04) / dot(p, p) - .9`，这是画面复杂星云/隧道纹理的混沌 folding 来源。
+- 每一步用 `pow(dot(p,p), .7)` 累计亮度 `v`，再按深度 `s` 混合颜色，最后 `tanh(col)` 做压缩。
+
+可学习点：
+
+- 适合学习超短代码的高速星际隧道：没有 raymarch SDF，也没有真实星点列表，而是 folding 迭代生成密度。
+- 外层“深度采样”与内层“混沌折叠”分工清晰，可作为 compact shader 结构模板。
+- 如果要做音乐版，可以后续把 `time` 或颜色增益接到音频 FFT；原始源码本身并未这样做。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/4tjSDt-Warp_Speed_2.md`

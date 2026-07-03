@@ -70,6 +70,27 @@ Paper scroll 是一个文字、UI 或交互游戏类 shader。代码结构属于
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+复查日期：2026-07-03
+
+这是一个“纸片剪贴风”的 2D 程序动画，不是音乐可视化。metadata 描述里有 SoundCloud 音乐，但源码画面只采样 `iChannel0` 纸张/噪声纹理，没有读取 musicstream 通道。知识库里应把它标为 paper cutout、2D parallax、procedural clouds。
+
+源码关键路径：
+
+- 单 Image pass，主要函数是 `ground()`、`cloud()`、`sdLine()` 和 `mainImage()`。
+- `ground()` 通过多个宏 `GRND1` 到 `GRND5` 组合椭圆/圆形距离，分层绘制草地/山丘，并用不同速度横向平移形成视差。
+- `txc(c,n,f)` 把基础颜色与 `texture(iChannel0, op*f).r` 混合，制造纸张颗粒。
+- `sdLine()` 来自 2D distance function，用来画云朵上方细线和线的阴影。
+- `cloud()` 用三个圆的最小距离组成简单云形，再分别绘制线影、云影、云体和悬挂线。
+- `mainImage()` 依次画天空渐变、地面层和多组不同速度/高度的云，实现轻量横向滚动动画。
+
+可学习点：
+
+- 适合学习“纸艺风”不是靠真实图片拼贴，而是简单距离场形状 + 纹理颗粒 + 阴影关系。
+- 视差来自不同层的时间速度差，代码短且非常直观。
+- 如果本地音乐资源缺失，不影响画面主体；音乐只是 Shadertoy 页面配乐信息。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/WtjGRc-Paper_scroll.md`

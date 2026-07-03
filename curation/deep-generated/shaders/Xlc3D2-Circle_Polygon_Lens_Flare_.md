@@ -68,6 +68,27 @@ Circle & Polygon Lens Flare  是一个图像后处理或屏幕滤镜效果。代
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+复查日期：2026-07-03
+
+这是一个纯程序 screen-space lens flare。虽然 metadata 里有 `musicstream`，源码视觉逻辑没有采样音频通道，因此应归为“程序镜头光晕 / polygon aperture / bokeh flare”，不应当作为音频响应案例。
+
+源码关键路径：
+
+- 单 Image pass，没有真实 buffer feedback。
+- `regShape(vec2 p, int N)` 根据角度分区生成正多边形遮罩，可用来模拟光圈叶片形状。
+- `circle()` 同时叠加 glow circle、ring、小亮点和 `regShape(..., 6)` 六边形鬼影。
+- `sun()` 生成中心光源的强烈径向亮部和角向 frill。
+- 主函数中如果鼠标按下就以鼠标为光源位置，否则用 sin/cos 做自动运动。
+- 循环生成约 10 个 flare ghost，并沿屏幕中心到光源的轴线分布。
+
+可学习点：
+
+- 适合学习不依赖场景几何的镜头光晕：只需要屏幕坐标、光源位置和一组沿轴线复制的形状。
+- `regShape()` 是可复用的小函数，能快速把圆形 flare 换成六边形、八边形等多边形光圈。
+- 如果要和真实 3D 场景结合，后续可以把光源屏幕位置作为输入，把这条当作后处理叠加层。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/Xlc3D2-Circle_Polygon_Lens_Flare_.md`

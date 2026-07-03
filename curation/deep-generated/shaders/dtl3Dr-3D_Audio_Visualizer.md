@@ -71,6 +71,28 @@ Pass 结构如下：
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+复查日期：2026-07-03
+
+这是一个真正的 3D 音频可视化 shader。音乐输入不是背景元数据，而是直接控制发光盒阵列的亮度、颜色和空间频段映射。当前本地如果没有可用 musicstream，会影响核心效果判断。
+
+源码关键路径：
+
+- `getLevel(x)` 从 `iChannel0` 的 FFT 纹理读取频谱 bin：`texelFetch(iChannel0, ivec2(int(x*512.),0),0).r`。
+- `logisticAmp()` 对音量做压缩，避免频谱能量直接线性爆亮。
+- `getPitch(freq, octave)` 把频率区间聚合成不同音高/八度响应。
+- `getVol(samples)` 计算多个频谱采样点的平均音量，用于整体强度控制。
+- 主渲染通过 raymarch 进入重复的 3D box grid，`sdBox` 负责盒子距离场。
+- 每个格子的 `freq` 与深度、hash id 关联，形成“远处低频、近处高频”的灯光分布。
+- `hasSound` 会依据 `iChannelTime[0]` 做保护；没有音频时画面仍可能有基础结构，但缺少真正节奏响应。
+
+可学习点：
+
+- 适合作为 Shadertoy 音频 FFT 接入模板：频谱读取、频段聚合、音量压缩、音高映射都比较集中。
+- 三维空间不是随机闪烁，而是把频率和深度绑定，这一点适合学习“音频特征 -> 空间布局”的设计。
+- 本地渲染器支持音频后，应优先用这条做回归测试。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/dtl3Dr-3D_Audio_Visualizer.md`

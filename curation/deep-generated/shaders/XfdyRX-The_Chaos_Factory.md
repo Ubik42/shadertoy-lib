@@ -76,6 +76,29 @@ The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构�
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+复查日期：2026-07-03
+
+机器初稿把它误判成太空 / ray tracing 类，源码复查后应明确改为“GPU 2D 刚体物理引擎 + 工厂玩具场景”。作者说明里也写明这是 Erin Catto Box2D-lite 思路的 GPU 实现，重点是碰撞、冲量、摩擦、关节和多缓冲迭代，不是视觉特效为主的 shader。
+
+源码关键路径：
+
+- Common 定义 `Globals`、`Body`、`Joint`、`Contact` 等结构，并把它们按地址编码进 RGBA buffer 像素。
+- `collide()`、`preStepContact()`、`applyContactImpulse()` 组成盒体碰撞和法线/切线冲量求解。
+- `preStepJoint()`、`computeJointImpulse()`、`applyJointImpulse()` 负责 revolute joint / spring-like constraint。
+- Buffer A 从上一轮 Buffer D 读取状态，初始化 globals/body/joint/contact，处理鼠标添加盒子，积分速度和力，预计算 contact/joint。
+- Buffer B、Buffer C、Buffer D 都调用 `physicsIteration()`，形成三次连续冲量迭代；源码注释也说明理论迭代越多越好，但受 Shadertoy 多 pass 限制这里用 3 次。
+- Image pass 读取最终 buffer 状态，遍历 bodies 和 joints 绘制盒体、轮廓、连杆、UI 文字和 top-left 模式选择。
+- 鼠标左上角模式可以 add / push / pull boxes，真实交互入口在物理状态更新而非最终绘制。
+
+可学习点：
+
+- 这是知识库里非常重要的“shader 作为数据并行模拟容器”的案例：buffer 不只是后处理反馈，而是结构化内存。
+- 可以学习如何在没有 CPU 侧对象数组的情况下，把 body/joint/contact 的状态压进纹理并跨 pass 传递。
+- 物理效果有客观限制：每 pass 只能基于上一轮纹理状态做并行更新，堆叠稳定性和迭代收敛不如 CPU Box2D。
+- 适合标注为 rigid body、Box2D-lite、impulse solver、multi-pass simulation、interactive physics。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/XfdyRX-The_Chaos_Factory.md`

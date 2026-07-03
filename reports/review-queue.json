@@ -7,14 +7,14 @@
     "shader_count": 1000,
     "queued_count": 444,
     "p0": 0,
-    "p1": 152,
-    "p2": 292
+    "p1": 143,
+    "p2": 301
   },
   "counts_by_category": {
     "complex-technique": 324,
     "multi-pass-feedback": 258,
     "top-200-audit": 200,
-    "second-pass-reviewed": 148,
+    "second-pass-reviewed": 158,
     "preview-capability-gap": 144,
     "media-runtime-audit": 125,
     "interaction-audit": 80,
@@ -24,8 +24,8 @@
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 152,
-    "P2": 292
+    "P1": 143,
+    "P2": 301
   },
   "queue": [
     {
@@ -1769,170 +1769,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "lld3z8",
-      "name": "Dynamical Flame",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "cornusammonis",
-      "likes": 116,
-      "sequence": 958,
-      "priority": "P1",
-      "score": 54,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lld3z8",
-      "document_path": "curation/deep-generated/shaders/lld3z8-Dynamical_Flame.md",
-      "local_folder": "assets/love-top-1000/000116-lld3z8-Dynamical_Flame",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Ms3czX",
-      "name": "galaxy spirals: ellipmod +Perlin",
-      "zh_subtitle": "噪声函数与程序纹理",
-      "author": "FabriceNeyret2",
-      "likes": 116,
-      "sequence": 965,
-      "priority": "P1",
-      "score": 54,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Ms3czX",
-      "document_path": "curation/deep-generated/shaders/Ms3czX-galaxy_spirals_ellipmod_Perlin.md",
-      "local_folder": "assets/love-top-1000/000116-Ms3czX-galaxy_spirals_ellipmod_Perlin",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "wldcW2",
-      "name": "anime water splash FX",
-      "zh_subtitle": "程序化水体或海面效果",
-      "author": "morimea",
-      "likes": 115,
-      "sequence": 983,
-      "priority": "P1",
-      "score": 54,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wldcW2",
-      "document_path": "curation/deep-generated/shaders/wldcW2-anime_water_splash_FX.md",
-      "local_folder": "assets/love-top-1000/000115-wldcW2-anime_water_splash_FX",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "WsSBzh",
       "name": "Selfie Girl",
       "zh_subtitle": "复杂的程序化角色 SDF shader",
@@ -2359,160 +2195,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "MddcRr",
-      "name": "deadly_halftones",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
-      "author": "duvengar",
-      "likes": 134,
-      "sequence": 780,
-      "priority": "P1",
-      "score": 52,
-      "categories": [
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MddcRr",
-      "document_path": "curation/deep-generated/shaders/MddcRr-deadly_halftones.md",
-      "local_folder": "assets/love-top-1000/000134-MddcRr-deadly_halftones",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/alex-jedi/space-effect-5"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Xlc3D2",
-      "name": "Circle & Polygon Lens Flare",
-      "zh_subtitle": "Circle & Polygon Lens Flare 是一个...",
-      "author": "Yusef28",
-      "likes": 133,
-      "sequence": 782,
-      "priority": "P1",
-      "score": 52,
-      "categories": [
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xlc3D2",
-      "document_path": "curation/deep-generated/shaders/Xlc3D2-Circle_Polygon_Lens_Flare_.md",
-      "local_folder": "assets/love-top-1000/000133-Xlc3D2-Circle_Polygon_Lens_Flare_",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "audio-sound",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/zongo-1/09-hitori-bocchi-1b?in=zongo-1/sets/serial-experiments-lain-bootleg"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "dtl3Dr",
-      "name": "3D Audio Visualizer",
-      "zh_subtitle": "火焰、能量或发光体效果",
-      "author": "kishimisu",
-      "likes": 125,
-      "sequence": 863,
-      "priority": "P1",
-      "score": 52,
-      "categories": [
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/dtl3Dr",
-      "document_path": "curation/deep-generated/shaders/dtl3Dr-3D_Audio_Visualizer.md",
-      "local_folder": "assets/love-top-1000/000125-dtl3Dr-3D_Audio_Visualizer",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/blazerjacket/blazerjacket-x-neogarde-freedom-or-death"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "XttcWn",
       "name": "[SH18] Humanity",
       "zh_subtitle": "[SH18] Humanity 是一个程序化水体或海面效果",
@@ -2811,59 +2493,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "cll3R4",
-      "name": "Path Tracing (Disney BRDF)",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
-      "author": "XT95",
-      "likes": 114,
-      "sequence": 997,
-      "priority": "P1",
-      "score": 50,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/cll3R4",
-      "document_path": "curation/deep-generated/shaders/cll3R4-Path_Tracing_Disney_BRDF_.md",
-      "local_folder": "assets/love-top-1000/000114-cll3R4-Path_Tracing_Disney_BRDF_",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "lscczl",
       "name": "The Universe Within",
       "zh_subtitle": "音乐响应的抽象网络飞行 shader",
@@ -3036,104 +2665,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "WtjGRc",
-      "name": "Paper scroll",
-      "zh_subtitle": "文字、UI 或交互游戏类 shader",
-      "author": "Ping2_0",
-      "likes": 141,
-      "sequence": 716,
-      "priority": "P1",
-      "score": 48,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WtjGRc",
-      "document_path": "curation/deep-generated/shaders/WtjGRc-Paper_scroll.md",
-      "local_folder": "assets/love-top-1000/000141-WtjGRc-Paper_scroll",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/jamalgreenmusic/wonderful-waltz?in=jamalgreenmusic/sets/equilinox-full-soundtrack"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4tjSDt",
-      "name": "Warp Speed 2",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "Dave_Hoskins",
-      "likes": 140,
-      "sequence": 733,
-      "priority": "P1",
-      "score": 48,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4tjSDt",
-      "document_path": "curation/deep-generated/shaders/4tjSDt-Warp_Speed_2.md",
-      "local_folder": "assets/love-top-1000/000140-4tjSDt-Warp_Speed_2",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "space-energy",
-        "audio-sound",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/jeanmicheljarre/zero-gravity-album-version-preview"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "ttBcWm",
       "name": "Everflow",
       "zh_subtitle": "程序化水体或海面效果",
@@ -3248,60 +2779,6 @@
       ],
       "rights_flags": [],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "XfdyRX",
-      "name": "The Chaos Factory",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "cmgz",
-      "likes": 125,
-      "sequence": 855,
-      "priority": "P1",
-      "score": 48,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XfdyRX",
-      "document_path": "curation/deep-generated/shaders/XfdyRX-The_Chaos_Factory.md",
-      "local_folder": "assets/love-top-1000/000125-XfdyRX-The_Chaos_Factory",
-      "render_sample": "",
-      "deep_status": "structured_draft_from_generated_card",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 6,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": false
     },
     {
       "id": "WdtGWf",
@@ -8032,6 +7509,64 @@
       "missing_media_inputs": [],
       "rights_flags": [],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "cll3R4",
+      "name": "Path Tracing (Disney BRDF)",
+      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "author": "XT95",
+      "likes": 114,
+      "sequence": 997,
+      "priority": "P1",
+      "score": 38,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/cll3R4",
+      "document_path": "curation/deep-generated/shaders/cll3R4-Path_Tracing_Disney_BRDF_.md",
+      "local_folder": "assets/love-top-1000/000114-cll3R4-Path_Tracing_Disney_BRDF_",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5,
+        "keyboard": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
     },
     {
       "id": "MdfBRX",
@@ -14524,6 +14059,177 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "lld3z8",
+      "name": "Dynamical Flame",
+      "zh_subtitle": "太空、星云或天体视觉效果",
+      "author": "cornusammonis",
+      "likes": 116,
+      "sequence": 958,
+      "priority": "P2",
+      "score": 30,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lld3z8",
+      "document_path": "curation/deep-generated/shaders/lld3z8-Dynamical_Flame.md",
+      "local_folder": "assets/love-top-1000/000116-lld3z8-Dynamical_Flame",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "keyboard": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "Ms3czX",
+      "name": "galaxy spirals: ellipmod +Perlin",
+      "zh_subtitle": "噪声函数与程序纹理",
+      "author": "FabriceNeyret2",
+      "likes": 116,
+      "sequence": 965,
+      "priority": "P2",
+      "score": 30,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Ms3czX",
+      "document_path": "curation/deep-generated/shaders/Ms3czX-galaxy_spirals_ellipmod_Perlin.md",
+      "local_folder": "assets/love-top-1000/000116-Ms3czX-galaxy_spirals_ellipmod_Perlin",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "keyboard": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "wldcW2",
+      "name": "anime water splash FX",
+      "zh_subtitle": "程序化水体或海面效果",
+      "author": "morimea",
+      "likes": 115,
+      "sequence": 983,
+      "priority": "P2",
+      "score": 30,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/wldcW2",
+      "document_path": "curation/deep-generated/shaders/wldcW2-anime_water_splash_FX.md",
+      "local_folder": "assets/love-top-1000/000115-wldcW2-anime_water_splash_FX",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "keyboard": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "lsVXRh",
       "name": "Lightsaber Duel",
       "zh_subtitle": "程序动画光剑对决 shader",
@@ -17139,6 +16845,116 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "MddcRr",
+      "name": "deadly_halftones",
+      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "author": "duvengar",
+      "likes": 134,
+      "sequence": 780,
+      "priority": "P2",
+      "score": 28,
+      "categories": [
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MddcRr",
+      "document_path": "curation/deep-generated/shaders/MddcRr-deadly_halftones.md",
+      "local_folder": "assets/love-top-1000/000134-MddcRr-deadly_halftones",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch1:https://soundcloud.com/alex-jedi/space-effect-5"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "Xlc3D2",
+      "name": "Circle & Polygon Lens Flare",
+      "zh_subtitle": "Circle & Polygon Lens Flare 是一个...",
+      "author": "Yusef28",
+      "likes": 133,
+      "sequence": 782,
+      "priority": "P2",
+      "score": 28,
+      "categories": [
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Xlc3D2",
+      "document_path": "curation/deep-generated/shaders/Xlc3D2-Circle_Polygon_Lens_Flare_.md",
+      "local_folder": "assets/love-top-1000/000133-Xlc3D2-Circle_Polygon_Lens_Flare_",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/zongo-1/09-hitori-bocchi-1b?in=zongo-1/sets/serial-experiments-lain-bootleg"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "7ds3zB",
       "name": "Sphere of cubes",
       "zh_subtitle": "Sphere of cubes 相关的程序视觉效果",
@@ -17394,6 +17210,60 @@
       "missing_media_inputs": [],
       "rights_flags": [],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "dtl3Dr",
+      "name": "3D Audio Visualizer",
+      "zh_subtitle": "火焰、能量或发光体效果",
+      "author": "kishimisu",
+      "likes": 125,
+      "sequence": 863,
+      "priority": "P2",
+      "score": 28,
+      "categories": [
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/dtl3Dr",
+      "document_path": "curation/deep-generated/shaders/dtl3Dr-3D_Audio_Visualizer.md",
+      "local_folder": "assets/love-top-1000/000125-dtl3Dr-3D_Audio_Visualizer",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/blazerjacket/blazerjacket-x-neogarde-freedom-or-death"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
     },
     {
       "id": "Ns2fzy",
@@ -19419,6 +19289,60 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "WtjGRc",
+      "name": "Paper scroll",
+      "zh_subtitle": "文字、UI 或交互游戏类 shader",
+      "author": "Ping2_0",
+      "likes": 141,
+      "sequence": 716,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/WtjGRc",
+      "document_path": "curation/deep-generated/shaders/WtjGRc-Paper_scroll.md",
+      "local_folder": "assets/love-top-1000/000141-WtjGRc-Paper_scroll",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch1:https://soundcloud.com/jamalgreenmusic/wonderful-waltz?in=jamalgreenmusic/sets/equilinox-full-soundtrack"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "slBXWc",
       "name": "Procedural Swords",
       "zh_subtitle": "文字、UI 或交互游戏类 shader",
@@ -19462,6 +19386,58 @@
       "missing_media_inputs": [],
       "rights_flags": [],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "4tjSDt",
+      "name": "Warp Speed 2",
+      "zh_subtitle": "太空、星云或天体视觉效果",
+      "author": "Dave_Hoskins",
+      "likes": 140,
+      "sequence": 733,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4tjSDt",
+      "document_path": "curation/deep-generated/shaders/4tjSDt-Warp_Speed_2.md",
+      "local_folder": "assets/love-top-1000/000140-4tjSDt-Warp_Speed_2",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch0:https://soundcloud.com/jeanmicheljarre/zero-gravity-album-version-preview"
+      ],
+      "rights_flags": [],
+      "second_pass_reviewed": true
     },
     {
       "id": "ldj3Wh",
@@ -19547,6 +19523,62 @@
       "missing_media_inputs": [],
       "rights_flags": [],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "XfdyRX",
+      "name": "The Chaos Factory",
+      "zh_subtitle": "太空、星云或天体视觉效果",
+      "author": "cmgz",
+      "likes": 125,
+      "sequence": 855,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XfdyRX",
+      "document_path": "curation/deep-generated/shaders/XfdyRX-The_Chaos_Factory.md",
+      "local_folder": "assets/love-top-1000/000125-XfdyRX-The_Chaos_Factory",
+      "render_sample": "",
+      "deep_status": "structured_draft_from_generated_card",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 6,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true
     },
     {
       "id": "dltGWl",

@@ -72,6 +72,27 @@ anime water splash FX 是一个程序化水体或海面效果。代码结构属�
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+复查日期：2026-07-03
+
+这是一个风格化动画水花场景，不是普通水面 shader。Buffer A 的职责主要是持久化相机状态；真正的视觉主体在 Image pass：地面水纹、环形水花、圆柱/球体/体积状水雾通过解析相交和程序纹理组合出来。
+
+源码关键路径：
+
+- Common 提供 `ToPolar`、`hash22`、`voronoi`、`noise2`、`noise3`、`fbm` 等基础程序纹理函数。
+- Buffer A 存 `POSITION`、`TARGET`、`VMOUSE`、`PMOUSE`、`RES_LAST` 等相机和输入状态。
+- 键盘箭头 / WASD 控制相机移动，鼠标拖动会影响观察方向，因此交互重点是视角控制。
+- Image pass 用 `get_voronoi_texture()` 和 `get_rings()` 生成偏漫画风的水面纹理、环形溅射线条和地面图案。
+- 场景几何由 `PlaneIntersect`、`SphereIntersect`、`CylinderIntersect` 等解析相交函数构成，中心水花/水团再结合 `sdf` 和 `materialCloud` 做体积感。
+- `get_color_floor`、`get_colorCylinder`、`get_colorSphere` 分别负责地面、水柱和水球/水雾的色彩风格。
+
+可学习点：
+
+- 适合学习“动漫水花”的图形语言：极简色块、Voronoi 破碎边、极坐标环线、局部阴影。
+- Buffer 不是都等于模拟；本条 Buffer A 是相机状态机，值得作为 Shadertoy 交互相机模板收藏。
+- 与真实流体相比，本条更适合做效果参考：用解析几何和纹理规律模拟水花观感，而不是做物理水解算。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/wldcW2-anime_water_splash_FX.md`

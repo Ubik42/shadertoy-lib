@@ -71,6 +71,27 @@ galaxy spirals: ellipmod +Perlin 是一个程序化水体或海面效果。代�
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+复查日期：2026-07-03
+
+这是一个程序星系密度波 shader，核心是用一组倾斜椭圆壳和噪声调制生成旋臂。它不是水体、烟雾或真实流体模拟；Buffer A 也不是画面反馈模拟，而是很小的键盘状态存储，用来切换纹理模式和噪声混合方式。
+
+源码关键路径：
+
+- Buffer A 把键盘状态写进 buffer：`O.x` 存 `TEX` 模式，`O.y` 存 `MUL` 模式。
+- Space 会循环切换四种纹理解释方式，M 键切换 additive / multiplicative 噪声组合。
+- Image pass 中的主循环从 `l=.1` 到 `l<3.` 逐层生成椭圆壳，每层都有局部旋转、半径和噪声扰动。
+- 椭圆坐标里通过 `dot(V,V)` 得到壳层距离，再用 `smoothstep()` 把密度集中在壳边附近，形成星系旋臂的亮带。
+- 噪声来自外部 noise texture，源码注释也提示它并不是真正的 Perlin，而是纹理噪声在椭圆局部坐标中的重复使用。
+- 最终用 `exp(-O/2)` 或 `exp(-O/8)` 映射密度，让累积亮度带有星云/银河的柔和衰减。
+
+可学习点：
+
+- 可以把星系理解成“多层椭圆密度场 + 局部噪声扰动”，不需要 raymarch 或粒子系统。
+- 键盘状态 buffer 是很轻量的 UI 状态保存方式，适合学习 Shadertoy 中跨帧保存模式开关。
+- multiplicative noise 会强化局部结构，additive noise 更平滑，适合对比学习程序纹理的组合方式。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/Ms3czX-galaxy_spirals_ellipmod_Perlin.md`

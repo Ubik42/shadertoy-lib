@@ -546,13 +546,15 @@
         "musicstream": 1
       },
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "fractal-folding",
         "volumetric-clouds",
         "lighting-materials",
         "space-energy",
         "audio-sound",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "missing_inputs": [
         {
@@ -816,6 +818,7 @@
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
+        "patterns-geometry",
         "space-energy",
         "audio-sound",
         "interaction-game-ui",
@@ -1385,6 +1388,7 @@
         "raymarching-sdf",
         "procedural-noise",
         "fractal-folding",
+        "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
@@ -2135,7 +2139,9 @@
       },
       "topics": [
         "raymarching-sdf",
+        "procedural-noise",
         "volumetric-clouds",
+        "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
         "audio-sound",
@@ -2352,8 +2358,10 @@
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
+        "space-energy",
         "audio-sound",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "missing_inputs": [
         {

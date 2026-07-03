@@ -74,6 +74,27 @@ deadly_halftones 是一个以程序几何为核心的三维 shader。代码结�
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+复查日期：2026-07-03
+
+这是一个“三段式”后处理案例：Buffer A 生成 SDF 骷髅，Buffer B 把画面转成 halftone 网点，Image pass 再叠加音乐驱动的 glitch、RGB split、颗粒和暗角。它确实依赖 `musicstream`，没有音频时最终的动态强度会明显不完整。
+
+源码关键路径：
+
+- Buffer A 的 `sdSkull()` 用球体、盒体、smooth min/max、噪声形变和牙齿结构拼出骷髅 SDF。
+- `map()`、`castRay()`、`calcNormal()`、`render()`、`setCamera()` 组成基本 raymarch 渲染路径。
+- Buffer B 的 `make_dot()` / `get_tex()` 按屏幕网格计算 halftone dot，依据亮度控制圆点半径，形成印刷网点风格。
+- Image pass 的 `amp` 从 musicstream FFT 纹理读取低频/中频能量，例如 `texelFetch(iChannel1, ivec2(20,0),0).x` 和 `ivec2(400,0)`。
+- 音频强度会改变采样偏移 `off`，再分别采样 Buffer B 的 RGB 通道，得到音乐响应的颜色错位和 glitch。
+- 末端还叠加 `hash2` grain、vignette、scan/cell line，让画面更像脏旧屏幕或海报印刷。
+
+可学习点：
+
+- 很适合拆成教学链路：SDF 主体 -> halftone 后处理 -> audio glitch 合成。
+- 音频输入不是装饰性 metadata，而是 Image pass 的关键控制信号；本地预览要补足 musicstream 才能正确观察动态。
+- halftone pass 可单独复用到其他 shader，尤其适合把写实/体积画面转成平面设计风。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/MddcRr-deadly_halftones.md`

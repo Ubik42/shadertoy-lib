@@ -69,6 +69,28 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 - 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
 - 判断它更适合作为视觉参考、算法参考还是工程结构参考。
 
+## 二次复查记录
+
+复查日期：2026-07-03
+
+这不是太空星云类 shader，而是一个 self-feedback 反应-扩散 / 动力系统火焰。核心状态存在 Buf A 中，Image pass 只是把这个二维位移/速度场转成纹理折射和火焰色。后续检索时应优先标记为“动态火焰”“反馈模拟”“advection/reaction”，而不是按缩略图颜色误归到 astronomy。
+
+源码关键路径：
+
+- Buf A 维护反馈场，主要函数是 `nl`、`gaussian`、`advect`、`diagH`、`diagV` 和 `mainImage`。
+- `reset()` 读取 keyboard 输入，Space 会把状态重置到初始纹理驱动的场。
+- `advect()` 从上一帧 buffer 采样，并结合邻域高斯模糊做场的迁移。
+- 主循环把相邻向量差送入 `nl()` 非线性函数，再通过 `diagH()` / `diagV()` 组合对角方向传播，形成五步左右的 advection/reaction 迭代。
+- 鼠标按下时会把鼠标位置附近的位移注入 `du`，因此画面可被交互扰动。
+- Image pass 从 buffer 读取场，用它偏移底图采样，再用红橙混合、sigmoid/contrast 之类的后处理生成火焰亮部。
+
+可学习点：
+
+- 用一个 RGBA buffer 同时存位移和速度，适合学习“图像空间状态场”如何被反馈驱动。
+- 火焰不是粒子系统，而是通过非线性场、邻域传播和纹理折射生成，适合作为程序火焰的轻量参考。
+- 交互输入没有直接绘制图形，而是修改动力系统状态，这类写法更适合做“可扰动流体/火焰/能量场”。
+- 本条不应归为音频响应；自动分类里的 audio-reactive 是误判。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/lld3z8-Dynamical_Flame.md`
