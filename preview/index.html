@@ -33,14 +33,24 @@
               <span id="topic-filter-title">分类</span>
               <span id="topic-filter-summary">全部分类</span>
             </div>
-            <div class="taxonomy-mode-switch" role="group" aria-label="分类模式">
-              <button class="taxonomy-mode-button is-active" type="button" data-taxonomy-mode="visual" aria-pressed="true">视觉主体</button>
-              <button class="taxonomy-mode-button" type="button" data-taxonomy-mode="learning" aria-pressed="false">学习路径</button>
-            </div>
             <div id="topic-filter-list" class="topic-filter-list taxonomy-filter-list" role="group" aria-label="按树形分类多选筛选"></div>
           </section>
           <button id="reset-filters" class="filter-reset" type="button">重置筛选</button>
         </div>
+        <section class="selection-panel" aria-labelledby="selection-panel-title">
+          <div class="selection-panel-header">
+            <span id="selection-panel-title">批量主分类</span>
+            <span id="selection-summary">未选择</span>
+          </div>
+          <div class="main-category-editor">
+            <input id="main-category-input" list="main-category-options" placeholder="#shader/主分类/水体/海面_海浪" aria-label="主分类标签" />
+            <datalist id="main-category-options"></datalist>
+            <button id="apply-main-category" class="editor-button primary" type="button" disabled>应用</button>
+            <button id="clear-main-category" class="editor-button" type="button" disabled>清空</button>
+            <button id="clear-selection" class="editor-button" type="button" disabled>取消选择</button>
+          </div>
+          <p id="main-category-status" class="main-category-status"></p>
+        </section>
         <div id="shader-list" class="shader-list" role="listbox" aria-label="Shader 列表"></div>
       </aside>
 

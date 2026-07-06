@@ -18,13 +18,9 @@
     "topic_overrides_json": "curation/knowledge/generated/topic-overrides.json",
     "shader_taxonomy_json": "curation/knowledge/generated/shader-taxonomy.json",
     "taxonomy_tree_json": "curation/knowledge/generated/taxonomy-tree.json",
-    "shader_learning_taxonomy_json": "curation/knowledge/generated/shader-learning-taxonomy.json",
-    "learning_taxonomy_tree_json": "curation/knowledge/generated/learning-taxonomy-tree.json",
     "learning_map": "curation/knowledge/learning-map.md",
     "taxonomy_map": "curation/knowledge/taxonomy-map.md",
-    "learning_taxonomy_map": "curation/knowledge/learning-taxonomy-map.md",
     "ai_context_pack": "curation/knowledge/ai-context-pack.md",
-    "learning_taxonomy_review_queue": "docs/learning-taxonomy-review-queue.md",
     "topic_pages": "curation/knowledge/topics/*.md"
   },
   "stats": {

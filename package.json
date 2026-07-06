@@ -37,8 +37,6 @@
     "knowledge:regression": "tsx scripts/regression-knowledge.ts",
     "knowledge:smoke": "tsx scripts/smoke-knowledge-service.ts",
     "taxonomy:build": "tsx scripts/build-taxonomy.ts",
-    "learning:taxonomy-build": "tsx scripts/build-learning-taxonomy.ts",
-    "obsidian:sync-learning-taxonomy": "tsx scripts/sync-learning-taxonomy-to-obsidian.ts",
     "preview:dev": "vite --host 127.0.0.1 --port 5177",
     "render:samples": "tsx scripts/render-samples.ts",
     "preview:render-samples": "npm run render:samples --",

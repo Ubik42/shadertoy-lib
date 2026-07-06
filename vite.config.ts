@@ -1,18 +1,16 @@
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, stat, writeFile } from 'node:fs/promises';
 import { defineConfig, type Plugin } from 'vite';
 
 interface ObsidianShaderNoteEntry {
   sequence: number;
   title: string;
-  visual_tag: string;
+  main_category_tag: string;
   user_note: string;
 }
 
-interface ObsidianShaderLearningEntry {
-  sequence: number;
-  title: string;
-  learning_tag: string;
-  user_note: string;
+interface UpdateMainCategoryRequest {
+  sequences?: number[];
+  tag?: string;
 }
 
 interface ObsidianShaderNotesFile {
@@ -21,11 +19,13 @@ interface ObsidianShaderNotesFile {
   updated_at: string;
   total: number;
   entries: ObsidianShaderNoteEntry[];
-  learning_total: number;
-  learning_entries: ObsidianShaderLearningEntry[];
 }
 
 const obsidianShaderToyFile = 'D:/Obsidian/3D/TA/渲染TA/ShaderToy.md';
+const mainCategoryMarker = {
+  start: '<!-- shadertoy-main-category-tags:start -->',
+  end: '<!-- shadertoy-main-category-tags:end -->',
+};
 
 function sendJson(res: import('node:http').ServerResponse, status: number, payload: unknown): void {
   res.statusCode = status;
@@ -33,17 +33,46 @@ function sendJson(res: import('node:http').ServerResponse, status: number, paylo
   res.end(JSON.stringify(payload));
 }
 
-function parseTaggedBlock(content: string, start: string, end: string): Array<{
+function normalizeMainCategoryTag(tag: string | undefined): string {
+  const normalized = (tag ?? '').replace(/&/g, '_').trim();
+  if (!normalized) return '';
+  if (normalized.startsWith('#shader/')) return normalized;
+
+  const parts = normalized
+    .split('/')
+    .map((part) => part.trim())
+    .filter(Boolean);
+  if (parts[0] !== '主分类') parts.unshift('主分类');
+  return `#shader/${parts.map((part) => part.replace(/\s+/g, '').replace(/[＃#\[\]|^]/g, '')).join('/')}`;
+}
+
+function findMainCategoryBlock(content: string): {
+  start: string;
+  end: string;
+  contentStart: number;
+  contentEnd: number;
+} {
+  const startIndex = content.indexOf(mainCategoryMarker.start);
+  const endIndex = content.indexOf(mainCategoryMarker.end);
+  if (startIndex >= 0 && endIndex > startIndex) {
+    return {
+      start: mainCategoryMarker.start,
+      end: mainCategoryMarker.end,
+      contentStart: startIndex + mainCategoryMarker.start.length,
+      contentEnd: endIndex,
+    };
+  }
+  throw new Error('main category block not found in ShaderToy.md');
+}
+
+function parseMainCategoryEntries(content: string): Array<{
   sequence: number;
   title: string;
   tag: string;
   user_note: string;
 }> {
-  const startIndex = content.indexOf(start);
-  const endIndex = content.indexOf(end);
-  const block = startIndex >= 0 && endIndex > startIndex
-    ? content.slice(startIndex + start.length, endIndex)
-    : '';
+  const blockRange = findMainCategoryBlock(content);
+  const block = content.slice(blockRange.contentStart, blockRange.contentEnd);
 
   const entries: Array<{
     sequence: number;
@@ -57,13 +86,13 @@ function parseTaggedBlock(content: string, start: string, end: string): Array<{
 
     const noteMatch = line.match(/\s+备注[:：]\s*(.*)$/u);
     const entryText = noteMatch?.index === undefined ? line : line.slice(0, noteMatch.index).trimEnd();
-    const match = entryText.match(/^(\d+)\.\s+(.+?)\s+(#shader\/\S+)$/u);
+    const match = entryText.match(/^(\d+)\.\s+(.+?)(?:\s+(#shader\/\S+))?$/u);
     if (!match) continue;
 
     entries.push({
       sequence: Number(match[1]),
       title: match[2].trim(),
-      tag: match[3].replace(/&/g, '_'),
+      tag: normalizeMainCategoryTag(match[3]),
       user_note: noteMatch?.[1]?.trim() ?? '',
     });
   }
@@ -72,36 +101,60 @@ function parseTaggedBlock(content: string, start: string, end: string): Array<{
 }
 
 function parseObsidianShaderNotes(content: string, updatedAt: string): ObsidianShaderNotesFile {
-  const visualEntries = parseTaggedBlock(
-    content,
-    '<!-- shadertoy-manual-visual-tags:start -->',
-    '<!-- shadertoy-manual-visual-tags:end -->',
-  );
-  const learningEntries = parseTaggedBlock(
-    content,
-    '<!-- shadertoy-manual-learning-tags:start -->',
-    '<!-- shadertoy-manual-learning-tags:end -->',
-  );
+  const entries = parseMainCategoryEntries(content);
 
   return {
     schema_version: 1,
     source: obsidianShaderToyFile,
     updated_at: updatedAt,
-    total: visualEntries.length,
-    entries: visualEntries.map((entry) => ({
+    total: entries.length,
+    entries: entries.map((entry) => ({
       sequence: entry.sequence,
       title: entry.title,
-      visual_tag: entry.tag,
-      user_note: entry.user_note,
-    })),
-    learning_total: learningEntries.length,
-    learning_entries: learningEntries.map((entry) => ({
-      sequence: entry.sequence,
-      title: entry.title,
-      learning_tag: entry.tag,
+      main_category_tag: entry.tag,
       user_note: entry.user_note,
     })),
   };
+}
+
+function readRequestJson<T>(req: import('node:http').IncomingMessage): Promise<T> {
+  return new Promise((resolveRequest, rejectRequest) => {
+    const chunks: Buffer[] = [];
+    req.on('data', (chunk) => chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)));
+    req.on('end', () => {
+      try {
+        resolveRequest(JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}') as T);
+      } catch (error) {
+        rejectRequest(error);
+      }
+    });
+    req.on('error', rejectRequest);
+  });
+}
+
+function formatMainCategoryLine(entry: { sequence: number; title: string; tag: string; user_note: string }): string {
+  const tag = normalizeMainCategoryTag(entry.tag);
+  const note = entry.user_note ? ` 备注：${entry.user_note}` : ' 备注：';
+  return `${entry.sequence}. ${entry.title}${tag ? ` ${tag}` : ''}${note}`;
+}
+
+function updateMainCategoryBlock(content: string, request: UpdateMainCategoryRequest): string {
+  const sequences = new Set((request.sequences ?? []).filter((sequence) => Number.isSafeInteger(sequence) && sequence > 0));
+  if (sequences.size === 0) throw new Error('no shader sequences provided');
+
+  const tag = normalizeMainCategoryTag(request.tag);
+  const entries = parseMainCategoryEntries(content);
+  let touched = 0;
+  for (const entry of entries) {
+    if (!sequences.has(entry.sequence)) continue;
+    entry.tag = tag;
+    touched += 1;
+  }
+  if (touched === 0) throw new Error('no matching shader entries found');
+
+  const blockRange = findMainCategoryBlock(content);
+  const nextBlock = `\n${entries.map(formatMainCategoryLine).join('\n')}\n`;
+  return `${content.slice(0, blockRange.contentStart)}${nextBlock}${content.slice(blockRange.contentEnd)}`;
 }
 
 function obsidianShaderNotesApi(): Plugin {
@@ -110,16 +163,36 @@ function obsidianShaderNotesApi(): Plugin {
     configureServer(server) {
       server.middlewares.use('/preview/api/obsidian-shader-notes', async (req, res) => {
         try {
+          const pathname = new URL(req.url ?? '/', 'http://localhost').pathname;
+          if (pathname === '/' && req.method === 'GET') {
+            const [content, fileStat] = await Promise.all([
+              readFile(obsidianShaderToyFile, 'utf8'),
+              stat(obsidianShaderToyFile),
+            ]);
+            sendJson(res, 200, parseObsidianShaderNotes(content, fileStat.mtime.toISOString()));
+            return;
+          }
+
+          if (pathname === '/main-category' && (req.method === 'PATCH' || req.method === 'POST' || req.method === 'PUT')) {
+            const request = await readRequestJson<UpdateMainCategoryRequest>(req);
+            const content = await readFile(obsidianShaderToyFile, 'utf8');
+            const nextContent = updateMainCategoryBlock(content, request);
+            await writeFile(obsidianShaderToyFile, nextContent, 'utf8');
+            const fileStat = await stat(obsidianShaderToyFile);
+            sendJson(res, 200, parseObsidianShaderNotes(nextContent, fileStat.mtime.toISOString()));
+            return;
+          }
+
+          if (pathname !== '/' && pathname !== '/main-category') {
+            sendJson(res, 404, { error: 'not_found' });
+            return;
+          }
+
           if (req.method !== 'GET') {
             sendJson(res, 405, { error: 'method_not_allowed' });
             return;
           }
-
-          const [content, fileStat] = await Promise.all([
-            readFile(obsidianShaderToyFile, 'utf8'),
-            stat(obsidianShaderToyFile),
-          ]);
-          sendJson(res, 200, parseObsidianShaderNotes(content, fileStat.mtime.toISOString()));
+          sendJson(res, 405, { error: 'method_not_allowed' });
         } catch (err) {
           const message = err instanceof Error ? err.message : String(err);
           sendJson(res, 500, { error: message, source: obsidianShaderToyFile });

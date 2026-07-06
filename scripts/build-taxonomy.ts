@@ -313,46 +313,20 @@ function runtimePaths(record: KnowledgeRecord, haystack: string): string[] {
   const passTypes = record.pass_types ?? {};
   const preview = record.preview_capability ?? '';
 
-  if (preview === 'complete') paths.add('runtime.complete-preview');
-  if (preview === 'visual-only') paths.add('runtime.visual-only');
-  if (preview === 'missing-media') paths.add('runtime.missing-media');
-  if (/preview.*issue|local_preview_issue|黑屏|白屏|预览异常/i.test(haystack)) paths.add('runtime.preview-issue');
+  if (preview === 'complete') paths.add('technique.runtime.complete-preview');
+  if (preview === 'visual-only') paths.add('technique.runtime.visual-only');
+  if (preview === 'missing-media') paths.add('technique.runtime.missing-media');
+  if (/preview.*issue|local_preview_issue|黑屏|白屏|预览异常/i.test(haystack)) paths.add('technique.runtime.preview-issue');
 
   const externalInputTypes = Object.keys(inputTypes).filter((type) => type !== 'buffer');
-  if (externalInputTypes.length > 0) paths.add('runtime.external-media');
+  if (externalInputTypes.length > 0) paths.add('technique.runtime.external-media');
   if ((inputTypes.music ?? 0) > 0 || (inputTypes.musicstream ?? 0) > 0 || (passTypes.sound ?? 0) > 0) {
-    paths.add('runtime.audio-dependent');
+    paths.add('technique.runtime.audio-dependent');
   }
-  if ((inputTypes.mic ?? 0) > 0 || (inputTypes.webcam ?? 0) > 0) paths.add('runtime.permission-input');
-  if ((inputTypes.keyboard ?? 0) > 0 || /iMouse|mouse|keyboard|键盘|鼠标/i.test(haystack)) paths.add('runtime.keyboard-mouse');
-  if ((inputTypes.volume ?? 0) > 0 || /volume|sampler3D|BIN|体积资源/i.test(haystack)) paths.add('runtime.volume-resource');
+  if ((inputTypes.mic ?? 0) > 0 || (inputTypes.webcam ?? 0) > 0) paths.add('technique.runtime.permission-input');
+  if ((inputTypes.keyboard ?? 0) > 0 || /iMouse|mouse|keyboard|键盘|鼠标/i.test(haystack)) paths.add('technique.runtime.keyboard-mouse');
+  if ((inputTypes.volume ?? 0) > 0 || /volume|sampler3D|BIN|体积资源/i.test(haystack)) paths.add('technique.runtime.volume-resource');
 
-  return [...paths].sort();
-}
-
-function learningPaths(record: KnowledgeRecord, haystack: string, secondaryPaths: string[]): string[] {
-  const paths = new Set<string>();
-  const topics = record.topics ?? [];
-  const passTypes = record.pass_types ?? {};
-
-  if (/tutorial|introduction|basic|beginner|入门|教程|基础/i.test(haystack)) paths.add('learning.beginner');
-  if (/primitive|reference|utility|library|图鉴|函数库|技法/i.test(haystack)) paths.add('learning.reference');
-  if ((record.reusable_tips?.length ?? 0) >= 3) paths.add('learning.recipe');
-  if (/reviewed_/i.test(record.deep_status ?? '') || record.rewritten_summary) paths.add('learning.case-study');
-  if (topics.length >= 8 || (passTypes.buffer ?? 0) >= 3 || topics.includes('path-tracing')) paths.add('learning.advanced');
-  if (topics.includes('optimization-code-golf') || /performance|fast|优化|性能/i.test(haystack)) paths.add('learning.optimization');
-  if (/code.?golf|chars?|字符级|短代码|<\s*\d+\s*char/i.test(haystack)) paths.add('learning.code-golf');
-  if (secondaryPaths.some((path) => path.startsWith('technique.state-simulation.')) || (passTypes.buffer ?? 0) > 0) {
-    paths.add('learning.multi-pass-architecture');
-  }
-  if (topics.includes('audio-sound') || secondaryPaths.some((path) => path.startsWith('technique.media-input.music') || path.endsWith('sound-pass'))) {
-    paths.add('learning.audio-visual');
-  }
-  if (/restricted|版权|不能|CC BY-NC-SA|noncommercial|permission|sole copyright|rights/i.test(haystack)) {
-    paths.add('learning.rights-limited');
-  }
-
-  if (paths.size === 0) paths.add('learning.case-study');
   return [...paths].sort();
 }
 
@@ -368,11 +342,10 @@ function classify(record: KnowledgeRecord, nodeByPath: Map<string, FlatNode>): C
   const techniqueMatches = scoreRules(techniqueRules, record, haystack, 12).slice(0, 12);
   const techniquePaths = techniqueMatches.map((match) => match.path);
   const secondaryPaths = [
-    ...new Set([
-      ...techniquePaths,
-      ...runtimePaths(record, haystack),
-      ...learningPaths(record, haystack, techniquePaths),
-    ]),
+      ...new Set([
+        ...techniquePaths,
+        ...runtimePaths(record, haystack),
+      ]),
   ].filter((path) => nodeByPath.has(path)).sort();
 
   const allPaths = [...new Set([bestVisual.path, ...secondaryPaths])].sort();
@@ -488,8 +461,6 @@ function markdownDocPath(path: string): string {
 function renderMarkdown(taxonomy: TaxonomyFile, records: ClassifiedShader[], counts: ReturnType<typeof buildCounts>): string {
   const visualRoot = taxonomy.roots.find((root) => root.id === 'visual');
   const techniqueRoot = taxonomy.roots.find((root) => root.id === 'technique');
-  const runtimeRoot = taxonomy.roots.find((root) => root.id === 'runtime');
-  const learningRoot = taxonomy.roots.find((root) => root.id === 'learning');
   const mainVisualRows = (visualRoot?.children ?? []).map((node) => {
     const path = `visual.${node.id}`;
     return `| ${node.label} | ${counts.primary_visual[path] ?? 0} |`;
@@ -515,18 +486,18 @@ function renderMarkdown(taxonomy: TaxonomyFile, records: ClassifiedShader[], cou
     '',
     '## 原则',
     '',
-    '- 主分类只放一个 `视觉主体` 路径，回答“人看到的主要是什么”。',
-    '- `技术实现`、`运行能力`、`学习用途` 是多选辅助路径，用于筛选和 AI 检索。',
-    '- 主视觉分类主要来自标题、中文副标题、Shadertoy tags 和视觉摘要；辅助路径会结合原始描述、pass/input 结构和 preview 状态。',
+    '- 主分类只放一个路径，回答“人看到的主要是什么”。',
+    '- `技术实现` 是多选辅助路径，运行能力归入技术实现下，用于筛选和 AI 检索。',
+    '- 主分类主要来自标题、中文副标题、Shadertoy tags 和视觉摘要；辅助路径会结合原始描述、pass/input 结构和 preview 状态。',
     '- 现有 `topics` 继续保留；本分类树用于更适合人类学习的层级浏览。',
     '',
     '## 总览',
     '',
     `- Shader 总数：${records.length}`,
-    `- 有主视觉分类：${records.filter((record) => record.primary_visual_path).length}`,
+    `- 有主分类：${records.filter((record) => record.primary_visual_path).length}`,
     `- 平均辅助路径数：${(records.reduce((sum, record) => sum + record.secondary_paths.length, 0) / records.length).toFixed(1)}`,
     '',
-    '## 视觉主体一级分类',
+    '## 主分类一级分类',
     '',
     '| 分类 | 数量 |',
     '|---|---:|',
@@ -534,7 +505,7 @@ function renderMarkdown(taxonomy: TaxonomyFile, records: ClassifiedShader[], cou
     '',
     '## 分类树计数',
     '',
-    '### 视觉主体',
+    '### 主分类',
     '',
     ...(visualRoot ? renderNodeMarkdown(visualRoot, '', counts.primary_visual) : []),
     '',
@@ -542,20 +513,12 @@ function renderMarkdown(taxonomy: TaxonomyFile, records: ClassifiedShader[], cou
     '',
     ...(techniqueRoot ? renderNodeMarkdown(techniqueRoot, '', counts.all_paths) : []),
     '',
-    '### 运行能力',
-    '',
-    ...(runtimeRoot ? renderNodeMarkdown(runtimeRoot, '', counts.all_paths) : []),
-    '',
-    '### 学习用途',
-    '',
-    ...(learningRoot ? renderNodeMarkdown(learningRoot, '', counts.all_paths) : []),
-    '',
-    '## 一级视觉分类代表样本',
+    '## 一级主分类代表样本',
     '',
     ...sampleRows,
     '## 机器可读文件',
     '',
-    '- `generated/shader-taxonomy.json`: 每个 shader 的主视觉路径、辅助路径、置信度和 evidence。',
+    '- `generated/shader-taxonomy.json`: 每个 shader 的主分类路径、辅助路径、置信度和 evidence。',
     '- `generated/taxonomy-tree.json`: 带计数的分类树，适合前端树形导航。',
     '- `taxonomy-v2.json`: 分类树源定义。',
     '',

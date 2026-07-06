@@ -10,11 +10,9 @@
 - 已生成 1000 条中文副标题：`curation/knowledge/generated/shader-subtitles.json`。
 - 已生成 1000 条本地预览能力矩阵：`curation/knowledge/generated/preview-capabilities.json`。
 - 已生成 1000 条静态相似关系索引：`curation/knowledge/generated/related-index.json`。
-- 已生成 1000 条中文树形分类：`curation/knowledge/generated/shader-taxonomy.json`、`curation/knowledge/generated/taxonomy-tree.json` 和 `curation/knowledge/taxonomy-map.md`。分类主轴是视觉主体，辅助路径覆盖技术实现、运行能力和学习用途。
-- 已生成 1000 条学习视角分类：`curation/knowledge/generated/shader-learning-taxonomy.json`、`curation/knowledge/generated/learning-taxonomy-tree.json` 和 `curation/knowledge/learning-taxonomy-map.md`。分类主轴是学习路径，覆盖基础入门、几何空间、材质光照、状态系统、场景风格和工程复用。
-- 已同步 1000 条学习路径分类到 `D:\Obsidian\3D\TA\渲染TA\ShaderToy.md` 的 `shadertoy-manual-learning-tags` 区块，Web 查看器可在“视觉主体 / 学习路径”两种树形筛选之间切换。
-- 已建立学习分类人工覆盖表：`curation/knowledge/learning-classification-overrides.json`。当前先固化了 `NslGRN` 的解析求交/空间视差判断和 `ld3Gz2` 的透明/半透明材质判断。
-- 已生成学习分类复查队列：133 条进入队列，主入口为 `docs/learning-taxonomy-review-queue.md` 和 `reports/learning-taxonomy-review-queue.json`。
+- 已生成 1000 条中文树形分类：`curation/knowledge/generated/shader-taxonomy.json`、`curation/knowledge/generated/taxonomy-tree.json` 和 `curation/knowledge/taxonomy-map.md`。分类主轴是主分类，辅助路径覆盖技术实现，运行能力归入技术实现。
+- `D:\Obsidian\3D\TA\渲染TA\ShaderToy.md` 保留 1000 条手动主分类配置，Web 查看器读取该区块作为人工主分类来源。
+- Web 查看器支持勾选多个 shader 后批量新增、修改或清空手动主分类。
 - 已生成初次分析队列：131 条进入队列，其中 P0 0、P1 0、P2 131。主入口为 `docs/initial-analysis-queue.md` 和 `reports/initial-analysis-queue.json`。
 - 已生成二次深读/排查队列：425 条进入队列，其中 P0 2、P1 137、P2 286。初次分析队列清完前，二次复查降为次要任务。
 - 当前 1000 个 shader 都已有知识库记录、中文副标题、来源 URL、深读文档入口和树形分类；剩余未完成项不是“缺失分析入口”，而是 131 条 P2 初次深读增强和 425 条复查/运行时抽检。
@@ -155,22 +153,20 @@
 - 初次分析队列清完后，再按 `docs/review-queue.md` 推进 Top 200 抽检、术语统一和复杂样本二次深读。
 - 单独排查本地预览异常样本，优先看 `slSXRW`、`MsdGD2` 等 buffer/LUT/feedback 案例。
 
-### 4. 学习分类长期校准
+### 4. 手动主分类长期校准
 
 当前状态：
 
-- 已新增 `npm run learning:taxonomy-build`，从知识索引、视觉分类和人工覆盖表生成学习视角分类。
-- 已新增 `npm run obsidian:sync-learning-taxonomy`，把学习分类同步回 `D:\Obsidian\3D\TA\渲染TA\ShaderToy.md`，并接入 `npm run corpus:refresh-love-top-1000`。
-- Web 查看器已增加“视觉主体 / 学习路径”模式切换，学习路径树从 Obsidian 同步区块和 `learning-taxonomy-tree.json` 合成。
-- 学习分类树采用“学习目标”而不是“画面主体”做主轴：基础入门、几何与空间、材质与光照、状态系统、场景与风格、工程与复用。
-- `curation/knowledge/learning-classification-overrides.json` 用于记录手动判断，适合把用户复查过的 shader 固定下来，后续规则重跑也不会覆盖。
-- `docs/learning-taxonomy-review-queue.md` 负责长期排查低置信、结构化草稿、规则命中冲突和人工样本。
+- `taxonomy-v2.json` 只保留“主分类”和“技术实现”两棵树；运行能力是技术实现下的分支。
+- Obsidian 的 `ShaderToy.md` 是手动主分类配置源，前端通过 Vite 本地 API 读取和写回。
+- Web 查看器已支持卡片多选、主分类输入、批量应用和清空手动主分类。
+- 新主分类不依赖自动切片规则，后续以人工判断为准。
 
 待做：
 
-- 先按学习价值高的条目逐批看 `docs/learning-taxonomy-review-queue.md`，把明显误分写入 `learning-classification-overrides.json`。
-- 对剩余 131 条结构化草稿，先补初次深读，再回头校准学习分类，避免用弱文档做强判断。
-- AI 检索后续把 `primary_learning_path` 和 `secondary_learning_paths` 作为上下文过滤条件。
+- 逐批检查 Top 1000 中明显误分的主分类，直接在 Web 查看器中多选修正。
+- 对用户确认过的新主分类命名保持稳定，避免同义标签并列过多。
+- AI 检索后续把手动主分类作为优先上下文过滤条件。
 
 ### 5. AI 调用入口
 
@@ -188,8 +184,7 @@
 - 支持 `topic`、`has_render`、`has_source`、`audio`、`preview`、`rights` 等过滤条件。
 - `knowledge:query` 增加 `--context`、`--has-source`、`--has-render`、`--audio`、`--preview` 和 `--rights`。
 - 增加 `npm run taxonomy:build`，输出每个 shader 的中文树形分类、带计数的分类树和人类可读分类地图。
-- 增加 `npm run learning:taxonomy-build`，输出每个 shader 的学习视角分类、带计数的学习树和长期复查队列。
-- 增加 `npm run knowledge:validate`，检查索引 schema、路径、倒排索引、topic、preview capability、视觉分类、学习分类和 manifest 一致性。
+- 增加 `npm run knowledge:validate`，检查索引 schema、路径、倒排索引、topic、preview capability、树形分类和 manifest 一致性。
 - 增加 `npm run knowledge:smoke`，随机端口启动服务并测试 `/health`、`/search`、`/shader`、`/topics`、GET/POST `/context`。
 
 待做：
@@ -242,7 +237,7 @@
 
 - 增加 `npm run knowledge:regression`，覆盖中文查询扩展、topic/filter、相似参考、Shadertoy URL、context pack 和副标题索引一致性。
 - 将 `knowledge:regression` 接入 `npm run corpus:refresh-love-top-1000`，作为新增 shader 后的固定质量门禁。
-- 将 `taxonomy:build` 和 `learning:taxonomy-build` 接入 `npm run corpus:refresh-love-top-1000`，总刷新会检查 catalog、knowledge、related、视觉分类和学习分类数量一致。
+- 将 `taxonomy:build` 接入 `npm run corpus:refresh-love-top-1000`，总刷新会检查 catalog、knowledge、related 和树形分类数量一致。
 
 待做：
 
@@ -307,8 +302,8 @@ RenderDoc 源码已拉取到 `D:\_reference\github\baldurk\renderdoc`，适合�
 ## 建议执行顺序
 
 1. 先按 `docs/initial-analysis-queue.md` 清理新增 shader 初次分析队列，当前 P0/P1 已清零，剩余 P2 131。
-2. 每批完成初次分析后跑 `knowledge:build`、`taxonomy:build`、`learning:taxonomy-build`、`curation:initial-analysis-queue`、`knowledge:validate`，需要全量同步时跑 `corpus:refresh-love-top-1000`。
-3. 穿插按 `docs/learning-taxonomy-review-queue.md` 修正学习分类，把用户确认过的判断写入 `curation/knowledge/learning-classification-overrides.json`。
+2. 每批完成初次分析后跑 `knowledge:build`、`taxonomy:build`、`curation:initial-analysis-queue`、`knowledge:validate`，需要全量刷新时跑 `corpus:refresh-love-top-1000`。
+3. 穿插使用 Web 查看器批量修正手动主分类，让用户确认过的分类沉淀到 Obsidian 配置源。
 4. 初次分析队列清完后，再按 `docs/review-queue.md` 对 Top 200 和复杂/异常样本做分批人工抽检，统一术语、分类和可复用技巧写法。
 5. 拆分 `build-knowledge-index.ts`，避免知识库逻辑继续膨胀。
 6. 继续拆分 `preview/main.ts`，把 data loading、search/filter、renderer lifecycle、source/markdown/related panels 拆成模块。

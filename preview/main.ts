@@ -131,7 +131,6 @@ interface RelatedIndexFile {
 
 type MediaMap = Record<string, string | string[]>;
 type RuntimeMediaInputType = 'music' | 'musicstream' | 'mic' | 'video' | 'webcam' | 'volume';
-type TaxonomyMode = 'visual' | 'learning';
 type PreviewShader = ShadertoyShader & {
   renderpass?: Array<{
     code?: string;
@@ -223,75 +222,10 @@ interface ShaderTaxonomyFile {
   records: ShaderTaxonomyRecord[];
 }
 
-interface LearningTaxonomyTreeFile {
-  schema_version: 1;
-  generated_at: string;
-  taxonomy_source: string;
-  shader_index_source: string;
-  visual_taxonomy_source: string;
-  node_count: number;
-  counts: Record<string, number>;
-  primary_counts: Record<string, number>;
-  nodes: TaxonomyNodeRecord[];
-}
-
-interface ShaderLearningTaxonomyRecord {
-  id: string;
-  name: string;
-  zh_subtitle?: string;
-  author: string;
-  likes: number | null;
-  sequence: number;
-  source_url: string;
-  document_path: string;
-  primary_learning_path: string;
-  primary_learning_label_path: string;
-  secondary_learning_paths: string[];
-  secondary_learning_label_paths: string[];
-  all_learning_paths: string[];
-  stage: string;
-  difficulty: string;
-  confidence: number;
-  manual_override: boolean;
-  source_visual_path?: string;
-  source_visual_label_path?: string;
-  evidence: {
-    score: number;
-    matched_terms: string[];
-    topics: string[];
-    shadertoy_tags: string[];
-    taxonomy_paths: string[];
-    pass_types: Record<string, number>;
-    input_types: Record<string, number>;
-    preview_capability?: string;
-    deep_status?: string;
-  };
-}
-
-interface ShaderLearningTaxonomyFile {
-  schema_version: 1;
-  generated_at: string;
-  taxonomy_source: string;
-  override_source: string;
-  shader_index_source: string;
-  visual_taxonomy_source: string;
-  total: number;
-  counts: Record<string, number>;
-  primary_counts: Record<string, number>;
-  records: ShaderLearningTaxonomyRecord[];
-}
-
 interface ObsidianShaderNoteEntry {
   sequence: number;
   title: string;
-  visual_tag: string;
-  user_note: string;
-}
-
-interface ObsidianShaderLearningEntry {
-  sequence: number;
-  title: string;
-  learning_tag: string;
+  main_category_tag: string;
   user_note: string;
 }
 
@@ -301,8 +235,6 @@ interface ObsidianShaderNotesFile {
   updated_at: string;
   total: number;
   entries: ObsidianShaderNoteEntry[];
-  learning_total?: number;
-  learning_entries?: ObsidianShaderLearningEntry[];
 }
 
 const dataRoot = '/assets/love-top-1000';
@@ -312,18 +244,23 @@ const capabilitiesUrl = '/curation/knowledge/generated/preview-capabilities.json
 const relatedIndexUrl = '/curation/knowledge/generated/related-index.json';
 const taxonomyTreeUrl = '/curation/knowledge/generated/taxonomy-tree.json';
 const shaderTaxonomyUrl = '/curation/knowledge/generated/shader-taxonomy.json';
-const learningTaxonomyTreeUrl = '/curation/knowledge/generated/learning-taxonomy-tree.json';
-const shaderLearningTaxonomyUrl = '/curation/knowledge/generated/shader-learning-taxonomy.json';
 const obsidianShaderNotesUrl = '/preview/api/obsidian-shader-notes';
+const mainCategoryUpdateUrl = '/preview/api/obsidian-shader-notes/main-category';
 const topicOverridesUrl = '/curation/knowledge/generated/topic-overrides.json';
 const topicOverridesStorageKey = 'shader-preview-topic-overrides';
 const sidebarWidthStorageKey = 'shader-preview-sidebar-width';
 const search = document.getElementById('search') as HTMLInputElement;
 const capabilityFilter = document.getElementById('capability-filter') as HTMLSelectElement;
-const taxonomyModeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-taxonomy-mode]'));
 const topicFilterList = document.getElementById('topic-filter-list') as HTMLElement;
 const topicFilterSummary = document.getElementById('topic-filter-summary') as HTMLElement;
 const resetFilters = document.getElementById('reset-filters') as HTMLButtonElement;
+const selectionSummary = document.getElementById('selection-summary') as HTMLElement;
+const mainCategoryInput = document.getElementById('main-category-input') as HTMLInputElement;
+const mainCategoryOptions = document.getElementById('main-category-options') as HTMLDataListElement;
+const applyMainCategory = document.getElementById('apply-main-category') as HTMLButtonElement;
+const clearMainCategory = document.getElementById('clear-main-category') as HTMLButtonElement;
+const clearSelection = document.getElementById('clear-selection') as HTMLButtonElement;
+const mainCategoryStatus = document.getElementById('main-category-status') as HTMLElement;
 const shaderList = document.getElementById('shader-list') as HTMLElement;
 const shell = document.querySelector('.shell') as HTMLElement;
 const sidebarResize = document.getElementById('sidebar-resize') as HTMLElement;
@@ -367,30 +304,21 @@ let baseKnowledgeById = new Map<string, KnowledgeRecord>();
 let subtitleById = new Map<string, SubtitleRecord>();
 let capabilityById = new Map<string, PreviewCapabilityRecord>();
 let relatedById = new Map<string, RelatedIndexEntry>();
+let baseTaxonomyNodes: TaxonomyNodeRecord[] = [];
 let taxonomyNodes: TaxonomyNodeRecord[] = [];
 let taxonomyNodeByPath = new Map<string, TaxonomyNodeRecord>();
 let shaderTaxonomyById = new Map<string, ShaderTaxonomyRecord>();
 let visualTaxonomyNodes: TaxonomyNodeRecord[] = [];
 let visualTaxonomyNodeByPath = new Map<string, TaxonomyNodeRecord>();
 let visualTaxonomyPathByManualTag = new Map<string, string>();
-let learningTaxonomyNodes: TaxonomyNodeRecord[] = [];
-let learningTaxonomyNodeByPath = new Map<string, TaxonomyNodeRecord>();
-let learningTaxonomyPathByManualTag = new Map<string, string>();
-let shaderLearningTaxonomyById = new Map<string, ShaderLearningTaxonomyRecord>();
 let taxonomyCountsByPath = new Map<string, number>();
 let sequenceById = new Map<string, number>();
 let manualShaderNotesBySequence = new Map<number, ObsidianShaderNoteEntry>();
 let manualShaderNotesById = new Map<string, ObsidianShaderNoteEntry>();
-let manualLearningNotesBySequence = new Map<number, ObsidianShaderLearningEntry>();
-let manualLearningNotesById = new Map<string, ObsidianShaderLearningEntry>();
 let taxonomyPathByManualTag = new Map<string, string>();
 let topicOverrides: TopicOverrideFile = { schema_version: 1, updated_at: '', overrides: {} };
-let taxonomyMode: TaxonomyMode = 'visual';
 let selectedTaxonomyFilters = new Set<string>();
-const selectedTaxonomyFiltersByMode: Record<TaxonomyMode, Set<string>> = {
-  visual: selectedTaxonomyFilters,
-  learning: new Set<string>(),
-};
+let selectedShaderIds = new Set<string>();
 let selectedId = '';
 let currentSourceEntries: SourceEntry[] = [];
 let currentMarkdownPath = '';
@@ -623,16 +551,8 @@ function taxonomyFor(entry: CatalogEntry): ShaderTaxonomyRecord | undefined {
   return shaderTaxonomyById.get(entry.id);
 }
 
-function learningTaxonomyFor(entry: CatalogEntry): ShaderLearningTaxonomyRecord | undefined {
-  return shaderLearningTaxonomyById.get(entry.id);
-}
-
 function manualNoteFor(entry: CatalogEntry): ObsidianShaderNoteEntry | undefined {
   return manualShaderNotesById.get(entry.id) ?? manualShaderNotesBySequence.get(shaderSequenceFor(entry));
-}
-
-function manualLearningNoteFor(entry: CatalogEntry): ObsidianShaderLearningEntry | undefined {
-  return manualLearningNotesById.get(entry.id) ?? manualLearningNotesBySequence.get(shaderSequenceFor(entry));
 }
 
 function shaderSequenceFor(entry: CatalogEntry): number {
@@ -702,12 +622,6 @@ function manualTagForLabelPath(labelPath: string): string {
   return `#shader/${labelPathSegments(labelPath).map(manualTagSegment).filter(Boolean).join('/')}`;
 }
 
-function manualLearningTagForLabelPath(labelPath: string): string {
-  const parts = labelPathSegments(labelPath);
-  if (parts[0] === '学习主题') parts[0] = '学习路径';
-  return `#shader/${parts.map(manualTagSegment).filter(Boolean).join('/')}`;
-}
-
 function manualLabelPathFromTag(tag: string): string {
   return normalizeManualTag(tag)
     .replace(/^#shader\//, '')
@@ -725,39 +639,26 @@ function manualNodeIdSegment(label: string): string {
 
 function manualTaxonomyPathFor(entry: CatalogEntry): string | undefined {
   const note = manualNoteFor(entry);
-  if (!note?.visual_tag) return undefined;
-  return visualTaxonomyPathByManualTag.get(normalizeManualTag(note.visual_tag));
-}
-
-function manualLearningPathFor(entry: CatalogEntry): string | undefined {
-  const note = manualLearningNoteFor(entry);
-  if (!note?.learning_tag) return undefined;
-  return learningTaxonomyPathByManualTag.get(normalizeManualTag(note.learning_tag));
+  const tag = note ? mainCategoryTagForNote(note) : '';
+  if (!tag) return undefined;
+  return visualTaxonomyPathByManualTag.get(tag);
 }
 
 function primaryVisualLabelPathFor(entry: CatalogEntry): string | undefined {
   const note = manualNoteFor(entry);
-  if (note?.visual_tag) {
+  const tag = note ? mainCategoryTagForNote(note) : '';
+  if (tag) {
     const manualPath = manualTaxonomyPathFor(entry);
-    return manualPath ? labelPathFromMap(manualPath, visualTaxonomyNodeByPath) : manualLabelPathFromTag(note.visual_tag);
+    return manualPath ? labelPathFromMap(manualPath, visualTaxonomyNodeByPath) : manualLabelPathFromTag(tag);
   }
   return taxonomyFor(entry)?.primary_visual_label_path;
 }
 
-function primaryLearningLabelPathFor(entry: CatalogEntry): string | undefined {
-  const note = manualLearningNoteFor(entry);
-  if (note?.learning_tag) {
-    const manualPath = manualLearningPathFor(entry);
-    return manualPath ? labelPathFromMap(manualPath, learningTaxonomyNodeByPath) : manualLabelPathFromTag(note.learning_tag);
-  }
-  return learningTaxonomyFor(entry)?.primary_learning_label_path;
+function mainCategoryTagForNote(note: ObsidianShaderNoteEntry): string {
+  return normalizeManualTag(note.main_category_tag || '');
 }
 
 function categorySummaryFor(entry: CatalogEntry): string {
-  if (taxonomyMode === 'learning') {
-    const labelPath = primaryLearningLabelPathFor(entry);
-    if (labelPath) return compactLabelPath(labelPath, 3);
-  }
   const labelPath = primaryVisualLabelPathFor(entry);
   if (!labelPath) return topicSummaryFor(entry);
   return compactLabelPath(labelPath, 3);
@@ -772,17 +673,8 @@ function visualTaxonomyPathsFor(entry: CatalogEntry): string[] {
   return [manualPath, ...paths.filter((path) => !path.startsWith('visual.'))];
 }
 
-function learningTaxonomyPathsFor(entry: CatalogEntry): string[] {
-  const learningTaxonomy = learningTaxonomyFor(entry);
-  const manualPath = manualLearningPathFor(entry);
-  if (!learningTaxonomy) return manualPath ? [manualPath] : topicsFor(entry);
-  const paths = [learningTaxonomy.primary_learning_path, ...learningTaxonomy.secondary_learning_paths];
-  if (!manualPath) return paths;
-  return [manualPath, ...paths.filter((path) => path !== learningTaxonomy.primary_learning_path)];
-}
-
 function taxonomyPathsFor(entry: CatalogEntry): string[] {
-  return taxonomyMode === 'learning' ? learningTaxonomyPathsFor(entry) : visualTaxonomyPathsFor(entry);
+  return visualTaxonomyPathsFor(entry);
 }
 
 function pathMatchesFilter(path: string, selected: string): boolean {
@@ -796,9 +688,6 @@ function taxonomyMatches(entry: CatalogEntry): boolean {
 }
 
 function primaryTaxonomyPathForActiveMode(entry: CatalogEntry): string | undefined {
-  if (taxonomyMode === 'learning') {
-    return manualLearningPathFor(entry) ?? learningTaxonomyFor(entry)?.primary_learning_path;
-  }
   return manualTaxonomyPathFor(entry) ?? taxonomyFor(entry)?.primary_visual_path;
 }
 
@@ -888,51 +777,22 @@ function rebuildEffectiveTaxonomyTree(baseNodes: TaxonomyNodeRecord[], manualEnt
   const nodesByPath = new Map(
     baseNodes.map((node): [string, TaxonomyNodeRecord] => [node.path, { ...node, children: [...node.children] }]),
   );
-  const tagMap = new Map(
-    Array.from(nodesByPath.values()).map((node): [string, string] => [manualTagForLabelPath(node.label_path), node.path]),
-  );
+  const tagMap = new Map<string, string>();
+  for (const node of nodesByPath.values()) {
+    tagMap.set(normalizeManualTag(manualTagForLabelPath(node.label_path)), node.path);
+  }
 
   for (const entry of manualEntries) {
-    if (entry.visual_tag) upsertManualTaxonomyPath(nodesByPath, tagMap, entry.visual_tag);
+    const tag = mainCategoryTagForNote(entry);
+    if (tag) upsertManualTaxonomyPath(nodesByPath, tagMap, tag);
   }
 
   visualTaxonomyNodes = Array.from(nodesByPath.values());
   visualTaxonomyNodeByPath = nodesByPath;
   visualTaxonomyPathByManualTag = tagMap;
-}
-
-function rebuildEffectiveLearningTaxonomyTree(baseNodes: TaxonomyNodeRecord[], manualEntries: ObsidianShaderLearningEntry[]): void {
-  const nodesByPath = new Map(
-    baseNodes.map((node): [string, TaxonomyNodeRecord] => [node.path, { ...node, children: [...node.children] }]),
-  );
-  const tagMap = new Map<string, string>();
-  for (const node of nodesByPath.values()) {
-    tagMap.set(manualTagForLabelPath(node.label_path), node.path);
-    tagMap.set(manualLearningTagForLabelPath(node.label_path), node.path);
-  }
-  const rootAliases = new Map([['学习路径', '学习主题']]);
-
-  for (const entry of manualEntries) {
-    if (entry.learning_tag) upsertManualTaxonomyPath(nodesByPath, tagMap, entry.learning_tag, rootAliases);
-  }
-
-  learningTaxonomyNodes = Array.from(nodesByPath.values());
-  learningTaxonomyNodeByPath = nodesByPath;
-  learningTaxonomyPathByManualTag = tagMap;
-}
-
-function activateTaxonomyMode(nextMode: TaxonomyMode): void {
-  selectedTaxonomyFiltersByMode[taxonomyMode] = selectedTaxonomyFilters;
-  taxonomyMode = nextMode;
-  taxonomyNodes = taxonomyMode === 'learning' ? learningTaxonomyNodes : visualTaxonomyNodes;
-  taxonomyNodeByPath = taxonomyMode === 'learning' ? learningTaxonomyNodeByPath : visualTaxonomyNodeByPath;
-  taxonomyPathByManualTag = taxonomyMode === 'learning' ? learningTaxonomyPathByManualTag : visualTaxonomyPathByManualTag;
-  selectedTaxonomyFilters = selectedTaxonomyFiltersByMode[taxonomyMode];
-  for (const button of taxonomyModeButtons) {
-    const active = button.dataset.taxonomyMode === taxonomyMode;
-    button.classList.toggle('is-active', active);
-    button.setAttribute('aria-pressed', String(active));
-  }
+  taxonomyNodes = visualTaxonomyNodes;
+  taxonomyNodeByPath = visualTaxonomyNodeByPath;
+  taxonomyPathByManualTag = visualTaxonomyPathByManualTag;
 }
 
 function rebuildManualShaderNoteMaps(entries: ObsidianShaderNoteEntry[]): void {
@@ -946,19 +806,6 @@ function rebuildManualShaderNoteMaps(entries: ObsidianShaderNoteEntry[]): void {
     if (id) byId.set(id, entry);
   }
   manualShaderNotesById = byId;
-}
-
-function rebuildManualLearningNoteMaps(entries: ObsidianShaderLearningEntry[]): void {
-  manualLearningNotesBySequence = new Map(entries.map((entry): [number, ObsidianShaderLearningEntry] => [entry.sequence, entry]));
-  const idBySequence = new Map<string, string>();
-  for (const [id, sequence] of sequenceById) idBySequence.set(String(sequence), id);
-
-  const byId = new Map<string, ObsidianShaderLearningEntry>();
-  for (const entry of entries) {
-    const id = idBySequence.get(String(entry.sequence));
-    if (id) byId.set(id, entry);
-  }
-  manualLearningNotesById = byId;
 }
 
 function renderTaxonomyNode(node: TaxonomyNodeRecord, container: HTMLElement): void {
@@ -998,7 +845,6 @@ function renderTaxonomyNode(node: TaxonomyNodeRecord, container: HTMLElement): v
 
 function renderTaxonomyFilterOptions(): void {
   selectedTaxonomyFilters = new Set([...selectedTaxonomyFilters].filter((path) => taxonomyNodeByPath.has(path)));
-  selectedTaxonomyFiltersByMode[taxonomyMode] = selectedTaxonomyFilters;
   topicFilterList.innerHTML = '';
 
   for (const root of taxonomyNodes.filter((node) => node.depth === 0)) {
@@ -1018,9 +864,9 @@ function renderTaxonomyFilterOptions(): void {
   }
 
   if (selectedTaxonomyFilters.size === 0) {
-    topicFilterSummary.textContent = taxonomyMode === 'learning' ? '全部学习分类' : '全部视觉分类';
+    topicFilterSummary.textContent = '全部分类';
   } else {
-    topicFilterSummary.textContent = `${selectedTaxonomyFilters.size} 个${taxonomyMode === 'learning' ? '学习' : '视觉'}分类`;
+    topicFilterSummary.textContent = `${selectedTaxonomyFilters.size} 个分类`;
   }
 }
 
@@ -1033,6 +879,104 @@ function setupFilterOptions(capabilities: PreviewCapabilityFile): void {
     Object.keys(previewStatusLabels),
   );
   renderTaxonomyFilterOptions();
+}
+
+function normalizeMainCategoryInput(value: string): string {
+  const normalized = normalizeManualTag(value.trim());
+  if (!normalized) return '';
+  if (normalized.startsWith('#shader/')) return normalized;
+
+  const parts = labelPathSegments(normalized);
+  if (parts[0] !== '主分类') parts.unshift('主分类');
+  return `#shader/${parts.map(manualTagSegment).filter(Boolean).join('/')}`;
+}
+
+function selectedEntries(): CatalogEntry[] {
+  return catalog.filter((entry) => selectedShaderIds.has(entry.id));
+}
+
+function mainCategoryOptionsForDatalist(): string[] {
+  const tags = new Set<string>();
+  for (const note of manualShaderNotesBySequence.values()) {
+    const tag = mainCategoryTagForNote(note);
+    if (tag) tags.add(tag);
+  }
+  for (const node of taxonomyNodes) {
+    if (node.path.startsWith('visual.') && node.depth > 0) tags.add(manualTagForLabelPath(node.label_path));
+  }
+  return [...tags].sort((a, b) => a.localeCompare(b, 'zh-CN'));
+}
+
+function renderMainCategoryOptions(): void {
+  mainCategoryOptions.innerHTML = '';
+  for (const value of mainCategoryOptionsForDatalist()) {
+    const option = document.createElement('option');
+    option.value = value;
+    mainCategoryOptions.appendChild(option);
+  }
+}
+
+function renderSelectionPanel(): void {
+  const entries = selectedEntries();
+  const selectedCount = entries.length;
+  selectionSummary.textContent = selectedCount === 0 ? '未选择' : `${selectedCount} 个 shader`;
+  applyMainCategory.disabled = selectedCount === 0;
+  clearMainCategory.disabled = selectedCount === 0;
+  clearSelection.disabled = selectedCount === 0;
+
+  if (selectedCount === 0) {
+    mainCategoryStatus.textContent = '在卡片右上角勾选 shader 后批量修改主分类。';
+    mainCategoryInput.value = '';
+    return;
+  }
+
+  const selectedTags = new Set(entries.map((entry) => {
+    const note = manualNoteFor(entry);
+    return note ? mainCategoryTagForNote(note) : '';
+  }));
+  mainCategoryInput.value = selectedTags.size === 1 ? [...selectedTags][0] : '';
+  mainCategoryStatus.textContent = selectedTags.size === 1 ? '当前选择的主分类一致。' : '当前选择包含多个主分类。';
+}
+
+function applyObsidianNotes(notes: ObsidianShaderNotesFile): void {
+  rebuildManualShaderNoteMaps(notes.entries);
+  rebuildEffectiveTaxonomyTree(baseTaxonomyNodes, notes.entries);
+  rebuildTaxonomyCounts();
+  renderMainCategoryOptions();
+  renderTaxonomyFilterOptions();
+}
+
+async function saveMainCategoryForSelection(tag: string): Promise<void> {
+  const sequences = selectedEntries().map(shaderSequenceFor).filter((sequence) => sequence > 0);
+  if (sequences.length === 0) return;
+
+  applyMainCategory.disabled = true;
+  clearMainCategory.disabled = true;
+  mainCategoryStatus.textContent = '正在写入 Obsidian...';
+  try {
+    const response = await fetch(mainCategoryUpdateUrl, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sequences, tag }),
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const notes = await response.json() as ObsidianShaderNotesFile;
+    applyObsidianNotes(notes);
+    mainCategoryStatus.textContent = tag ? `已更新 ${sequences.length} 个主分类。` : `已清空 ${sequences.length} 个手动主分类。`;
+    updateFilter();
+    if (selectedId) {
+      const selected = selectEntryById(selectedId);
+      if (selected) {
+        renderAnalysis(selected);
+        renderDescription(selected);
+      }
+    }
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    mainCategoryStatus.textContent = `写入失败: ${message}`;
+  } finally {
+    renderSelectionPanel();
+  }
 }
 
 function selectDetailTab(tab: DetailTab): void {
@@ -1197,9 +1141,7 @@ function matches(entry: CatalogEntry, query: string): boolean {
   const record = knowledgeFor(entry);
   const capability = capabilityFor(entry);
   const taxonomy = taxonomyFor(entry);
-  const learningTaxonomy = learningTaxonomyFor(entry);
   const manualNote = manualNoteFor(entry);
-  const manualLearningNote = manualLearningNoteFor(entry);
   const sequence = shaderSequenceFor(entry);
   const haystack = [
     entry.name,
@@ -1208,11 +1150,8 @@ function matches(entry: CatalogEntry, query: string): boolean {
     String(sequence),
     `#${sequence}`,
     manualNote?.title,
-    manualNote?.visual_tag,
+    manualNote ? mainCategoryTagForNote(manualNote) : '',
     manualNote?.user_note,
-    manualLearningNote?.title,
-    manualLearningNote?.learning_tag,
-    manualLearningNote?.user_note,
     ...(entry.tags ?? []),
     record?.name,
     record?.zh_subtitle,
@@ -1235,13 +1174,6 @@ function matches(entry: CatalogEntry, query: string): boolean {
     ...(taxonomy?.secondary_paths ?? []),
     ...(taxonomy?.secondary_label_paths ?? []),
     ...(taxonomy?.evidence.matched_terms ?? []),
-    learningTaxonomy?.primary_learning_path,
-    learningTaxonomy?.primary_learning_label_path,
-    learningTaxonomy?.stage,
-    learningTaxonomy?.difficulty,
-    ...(learningTaxonomy?.secondary_learning_paths ?? []),
-    ...(learningTaxonomy?.secondary_learning_label_paths ?? []),
-    ...(learningTaxonomy?.evidence.matched_terms ?? []),
   ].join(' ').toLowerCase();
 
   if (haystack.includes(normalized)) return true;
@@ -1270,20 +1202,15 @@ function matchScore(entry: CatalogEntry, query: string): number {
   const record = knowledgeFor(entry);
   const capability = capabilityFor(entry);
   const taxonomy = taxonomyFor(entry);
-  const learningTaxonomy = learningTaxonomyFor(entry);
   const manualNote = manualNoteFor(entry);
-  const manualLearningNote = manualLearningNoteFor(entry);
   const name = entry.name.toLowerCase();
   const sequence = shaderSequenceFor(entry);
   const summary = [
     String(sequence),
     `#${sequence}`,
     manualNote?.title,
-    manualNote?.visual_tag,
+    manualNote ? mainCategoryTagForNote(manualNote) : '',
     manualNote?.user_note,
-    manualLearningNote?.title,
-    manualLearningNote?.learning_tag,
-    manualLearningNote?.user_note,
     record?.rewritten_summary,
     record?.zh_subtitle,
     subtitleById.get(entry.id)?.zh_subtitle,
@@ -1299,12 +1226,6 @@ function matchScore(entry: CatalogEntry, query: string): number {
     taxonomy?.primary_visual_path,
     ...(taxonomy?.secondary_label_paths ?? []),
     ...(taxonomy?.secondary_paths ?? []),
-    learningTaxonomy?.primary_learning_label_path,
-    learningTaxonomy?.primary_learning_path,
-    learningTaxonomy?.stage,
-    learningTaxonomy?.difficulty,
-    ...(learningTaxonomy?.secondary_learning_label_paths ?? []),
-    ...(learningTaxonomy?.secondary_learning_paths ?? []),
   ].join(' ').toLowerCase();
   const combined = `${name} ${summary}`;
   let score = 0;
@@ -1490,8 +1411,7 @@ function appendMetaRows(section: HTMLElement, rows: Array<[string, string]>): vo
 
 function addManualNoteSection(parent: HTMLElement, entry: CatalogEntry): void {
   const manualNote = manualNoteFor(entry);
-  const manualLearningNote = manualLearningNoteFor(entry);
-  if (!manualNote && !manualLearningNote) return;
+  if (!manualNote) return;
 
   const section = document.createElement('section');
   section.className = 'analysis-section manual-note-section';
@@ -1501,12 +1421,8 @@ function addManualNoteSection(parent: HTMLElement, entry: CatalogEntry): void {
   section.appendChild(titleElement);
 
   const text = document.createElement('p');
-  const notes = [
-    manualNote?.user_note ? `视觉：${manualNote.user_note}` : '',
-    manualLearningNote?.user_note ? `学习：${manualLearningNote.user_note}` : '',
-  ].filter(Boolean);
-  text.className = notes.length > 0 ? 'manual-note-text' : 'manual-note-text is-empty';
-  text.textContent = notes.join(' ') || 'Obsidian 条目暂未填写备注。';
+  text.className = manualNote.user_note ? 'manual-note-text' : 'manual-note-text is-empty';
+  text.textContent = manualNote.user_note || 'Obsidian 条目暂未填写备注。';
   section.appendChild(text);
 
   parent.appendChild(section);
@@ -1514,12 +1430,10 @@ function addManualNoteSection(parent: HTMLElement, entry: CatalogEntry): void {
 
 function addTaxonomySection(parent: HTMLElement, entry: CatalogEntry): void {
   const taxonomy = taxonomyFor(entry);
-  const learningTaxonomy = learningTaxonomyFor(entry);
   const manualNote = manualNoteFor(entry);
-  const manualLearningNote = manualLearningNoteFor(entry);
   const primaryLabelPath = primaryVisualLabelPathFor(entry);
-  const primaryLearningLabelPath = primaryLearningLabelPathFor(entry);
-  if (!taxonomy && !manualNote && !learningTaxonomy && !manualLearningNote) return;
+  const manualTag = manualNote ? mainCategoryTagForNote(manualNote) : '';
+  if (!taxonomy && !manualNote) return;
 
   const section = document.createElement('section');
   section.className = 'analysis-section meta-grid taxonomy-section';
@@ -1529,33 +1443,19 @@ function addTaxonomySection(parent: HTMLElement, entry: CatalogEntry): void {
   section.appendChild(titleElement);
 
   const rows: Array<[string, string]> = [
-    ['主视觉', primaryLabelPath ?? '无'],
-    ['视觉来源', manualNote?.visual_tag ? 'Obsidian 手动维护' : 'AI 分类'],
-    ['主学习路径', primaryLearningLabelPath ?? '无'],
-    ['学习来源', manualLearningNote?.learning_tag ? 'Obsidian 同步配置' : 'AI 学习分类'],
+    ['主分类', primaryLabelPath ?? '无'],
+    ['主分类来源', manualTag ? 'Obsidian 手动维护' : 'AI 分类'],
   ];
 
-  if (manualNote?.visual_tag) {
-    rows.push(['手动标签', manualNote.visual_tag]);
-  }
-  if (manualLearningNote?.learning_tag) {
-    rows.push(['学习标签', manualLearningNote.learning_tag]);
+  if (manualTag) {
+    rows.push(['手动标签', manualTag]);
   }
 
   if (taxonomy) {
     rows.push(
-      ['视觉置信度', taxonomy.confidence.toFixed(2)],
-      ['视觉辅助分类', taxonomy.secondary_label_paths.slice(0, 10).join(' | ') || '无'],
-      ['视觉证据', compactMatchedTerms(taxonomy.evidence.matched_terms, 8).join(' | ') || '无'],
-    );
-  }
-  if (learningTaxonomy) {
-    rows.push(
-      ['学习阶段', learningTaxonomy.stage],
-      ['学习难度', learningTaxonomy.difficulty],
-      ['学习置信度', learningTaxonomy.confidence.toFixed(2)],
-      ['学习辅助路径', learningTaxonomy.secondary_learning_label_paths.slice(0, 10).join(' | ') || '无'],
-      ['学习证据', compactMatchedTerms(learningTaxonomy.evidence.matched_terms, 8).join(' | ') || '无'],
+      ['AI 置信度', taxonomy.confidence.toFixed(2)],
+      ['技术实现', taxonomy.secondary_label_paths.slice(0, 10).join(' | ') || '无'],
+      ['证据', compactMatchedTerms(taxonomy.evidence.matched_terms, 8).join(' | ') || '无'],
     );
   }
 
@@ -1776,11 +1676,9 @@ function renderAnalysis(entry: CatalogEntry): void {
     ['Shader 网址', record.source_url],
     ['Pass', Object.entries(record.pass_types).map(([key, count]) => `${key} x${count}`).join(', ') || 'image'],
     ['输入', Object.entries(record.input_types).map(([key, count]) => `${key} x${count}`).join(', ') || '无'],
-    ['主视觉分类', primaryVisualLabelPathFor(entry) ?? '无'],
-    ['手动视觉标签', manualNoteFor(entry)?.visual_tag ?? '无'],
-    ['主学习路径', primaryLearningLabelPathFor(entry) ?? '无'],
-    ['Obsidian 学习标签', manualLearningNoteFor(entry)?.learning_tag ?? '无'],
-    ['用户备注', [manualNoteFor(entry)?.user_note, manualLearningNoteFor(entry)?.user_note].filter(Boolean).join(' | ') || '未填写'],
+    ['主分类', primaryVisualLabelPathFor(entry) ?? '无'],
+    ['手动主分类标签', manualNoteFor(entry) ? mainCategoryTagForNote(manualNoteFor(entry)!) || '无' : '无'],
+    ['用户备注', manualNoteFor(entry)?.user_note || '未填写'],
     ['预览能力', capability.label],
     ['权限标记', record.rights_flags.join(', ') || '无'],
     ['本地源码', record.source_files.join(' | ') || record.local_folder],
@@ -1893,7 +1791,6 @@ function renderDescription(entry: CatalogEntry, meta?: MetaFile): void {
   const record = knowledgeFor(entry);
   const capability = capabilityFor(entry);
   const manualNote = manualNoteFor(entry);
-  const manualLearningNote = manualLearningNoteFor(entry);
   description.innerHTML = '';
 
   const original = meta?.description?.trim() || record?.original_description || 'No original description.';
@@ -1912,11 +1809,9 @@ function renderDescription(entry: CatalogEntry, meta?: MetaFile): void {
     ['作者', entry.author],
     ['点赞 / 浏览', `${entry.likes} / ${entry.views}`],
     ['本地预览', capability.label],
-    ['主视觉分类', primaryVisualLabelPathFor(entry) ?? '无'],
-    ['手动视觉标签', manualNote?.visual_tag ?? '无'],
-    ['主学习路径', primaryLearningLabelPathFor(entry) ?? '无'],
-    ['Obsidian 学习标签', manualLearningNote?.learning_tag ?? '无'],
-    ['用户备注', [manualNote?.user_note, manualLearningNote?.user_note].filter(Boolean).join(' | ') || '未填写'],
+    ['主分类', primaryVisualLabelPathFor(entry) ?? '无'],
+    ['手动主分类标签', manualNote ? mainCategoryTagForNote(manualNote) || '无' : '无'],
+    ['用户备注', manualNote?.user_note || '未填写'],
     ['资源目录', record?.local_folder ?? `${dataRoot}/${entry.folder}`],
     ['标签', [...new Set([...(entry.tags ?? []), ...(record?.shadertoy_tags ?? [])])].join(', ') || '无'],
   ];
@@ -1939,7 +1834,8 @@ function renderShaderList(): void {
   for (const entry of filtered) {
     const capability = capabilityFor(entry);
     const item = document.createElement('article');
-    item.className = `shader-item${entry.id === selectedId ? ' is-active' : ''}`;
+    const isSelected = selectedShaderIds.has(entry.id);
+    item.className = `shader-item${entry.id === selectedId ? ' is-active' : ''}${isSelected ? ' is-selected' : ''}`;
     item.dataset.id = entry.id;
     item.setAttribute('role', 'option');
     item.setAttribute('aria-selected', entry.id === selectedId ? 'true' : 'false');
@@ -1961,6 +1857,24 @@ function renderShaderList(): void {
     sequence.className = 'shader-card-sequence';
     sequence.textContent = `#${shaderSequenceFor(entry)}`;
 
+    const selectWrap = document.createElement('label');
+    selectWrap.className = 'shader-card-select';
+    selectWrap.title = '选择用于批量修改主分类';
+    const selectInput = document.createElement('input');
+    selectInput.type = 'checkbox';
+    selectInput.checked = isSelected;
+    selectInput.setAttribute('aria-label', `选择 ${entry.name}`);
+    selectInput.addEventListener('click', (event) => {
+      event.stopPropagation();
+    });
+    selectInput.addEventListener('change', () => {
+      if (selectInput.checked) selectedShaderIds.add(entry.id);
+      else selectedShaderIds.delete(entry.id);
+      renderSelectionPanel();
+      renderShaderList();
+    });
+    selectWrap.appendChild(selectInput);
+
     const subtitle = document.createElement('strong');
     subtitle.className = 'shader-card-subtitle';
     subtitle.textContent = subtitleFor(entry);
@@ -1974,7 +1888,7 @@ function renderShaderList(): void {
       void loadShader(entry, true);
     });
 
-    item.appendChild(button);
+    item.append(button, selectWrap);
     shaderList.appendChild(item);
   }
 
@@ -2097,9 +2011,7 @@ function updateFilter(): void {
 function resetAllFilters(): void {
   search.value = '';
   capabilityFilter.value = 'all';
-  selectedTaxonomyFiltersByMode.visual = new Set();
-  selectedTaxonomyFiltersByMode.learning = new Set();
-  selectedTaxonomyFilters = selectedTaxonomyFiltersByMode[taxonomyMode];
+  selectedTaxonomyFilters = new Set();
   renderTaxonomyFilterOptions();
   updateFilter();
 }
@@ -2107,7 +2019,7 @@ function resetAllFilters(): void {
 async function main(): Promise<void> {
   setupSidebarResize();
 
-  const [index, map, knowledgeRecords, subtitles, capabilities, relatedIndex, taxonomyTree, shaderTaxonomy, learningTaxonomyTree, shaderLearningTaxonomy, obsidianShaderNotes, loadedTopicOverrides] = await Promise.all([
+  const [index, map, knowledgeRecords, subtitles, capabilities, relatedIndex, taxonomyTree, shaderTaxonomy, obsidianShaderNotes, loadedTopicOverrides] = await Promise.all([
     loadJson<CatalogFile>(`${dataRoot}/index.json`),
     loadJson<{ assets?: MediaMap }>(`${dataRoot}/media-map.json`).catch(() => ({ assets: {} })),
     loadJson<KnowledgeRecord[]>(knowledgeUrl).catch(() => []),
@@ -2148,37 +2060,12 @@ async function main(): Promise<void> {
       counts: { primary_visual: {}, all_paths: {} },
       records: [],
     })),
-    loadJson<LearningTaxonomyTreeFile>(learningTaxonomyTreeUrl).catch(() => ({
-      schema_version: 1,
-      generated_at: '',
-      taxonomy_source: '',
-      shader_index_source: '',
-      visual_taxonomy_source: '',
-      node_count: 0,
-      counts: {},
-      primary_counts: {},
-      nodes: [],
-    })),
-    loadJson<ShaderLearningTaxonomyFile>(shaderLearningTaxonomyUrl).catch(() => ({
-      schema_version: 1,
-      generated_at: '',
-      taxonomy_source: '',
-      override_source: '',
-      shader_index_source: '',
-      visual_taxonomy_source: '',
-      total: 0,
-      counts: {},
-      primary_counts: {},
-      records: [],
-    })),
     loadJson<ObsidianShaderNotesFile>(obsidianShaderNotesUrl).catch(() => ({
       schema_version: 1,
       source: '',
       updated_at: '',
       total: 0,
       entries: [],
-      learning_total: 0,
-      learning_entries: [],
     })),
     loadTopicOverrides(),
   ]);
@@ -2193,20 +2080,16 @@ async function main(): Promise<void> {
   subtitleById = new Map(subtitles.subtitles.map((record): [string, SubtitleRecord] => [record.id, record]));
   capabilityById = new Map(capabilities.capabilities.map((record): [string, PreviewCapabilityRecord] => [record.id, record]));
   relatedById = new Map(relatedIndex.entries.map((record): [string, RelatedIndexEntry] => [record.id, record]));
+  baseTaxonomyNodes = taxonomyTree.nodes;
   shaderTaxonomyById = new Map(shaderTaxonomy.records.map((record): [string, ShaderTaxonomyRecord] => [record.id, record]));
-  shaderLearningTaxonomyById = new Map(shaderLearningTaxonomy.records.map((record): [string, ShaderLearningTaxonomyRecord] => [record.id, record]));
-  sequenceById = new Map([
-    ...shaderTaxonomy.records.map((record): [string, number] => [record.id, record.sequence]),
-    ...shaderLearningTaxonomy.records.map((record): [string, number] => [record.id, record.sequence]),
-  ]);
+  sequenceById = new Map(shaderTaxonomy.records.map((record): [string, number] => [record.id, record.sequence]));
   rebuildManualShaderNoteMaps(obsidianShaderNotes.entries);
-  rebuildManualLearningNoteMaps(obsidianShaderNotes.learning_entries ?? []);
-  rebuildEffectiveTaxonomyTree(taxonomyTree.nodes, obsidianShaderNotes.entries);
-  rebuildEffectiveLearningTaxonomyTree(learningTaxonomyTree.nodes, obsidianShaderNotes.learning_entries ?? []);
-  activateTaxonomyMode('visual');
+  rebuildEffectiveTaxonomyTree(baseTaxonomyNodes, obsidianShaderNotes.entries);
   rebuildTaxonomyCounts();
   setupFilterOptions(capabilities);
-  summary.textContent = `${index.total} 个 shader | ${subtitleById.size} 条中文副标题 | ${knowledgeById.size} 篇中文深读 | ${manualShaderNotesBySequence.size} 条视觉标注 | ${manualLearningNotesBySequence.size} 条学习标注 | ${countsText(capabilities.counts)}`;
+  renderMainCategoryOptions();
+  renderSelectionPanel();
+  summary.textContent = `${index.total} 个 shader | ${subtitleById.size} 条中文副标题 | ${knowledgeById.size} 篇中文深读 | ${manualShaderNotesBySequence.size} 条主分类标注 | ${countsText(capabilities.counts)}`;
   renderShaderList();
 
   search.addEventListener('input', () => {
@@ -2215,18 +2098,19 @@ async function main(): Promise<void> {
   capabilityFilter.addEventListener('change', () => {
     updateFilter();
   });
-  for (const button of taxonomyModeButtons) {
-    button.addEventListener('click', () => {
-      const nextMode = button.dataset.taxonomyMode === 'learning' ? 'learning' : 'visual';
-      if (nextMode === taxonomyMode) return;
-      activateTaxonomyMode(nextMode);
-      rebuildTaxonomyCounts();
-      renderTaxonomyFilterOptions();
-      updateFilter();
-    });
-  }
   resetFilters.addEventListener('click', () => {
     resetAllFilters();
+  });
+  applyMainCategory.addEventListener('click', () => {
+    void saveMainCategoryForSelection(normalizeMainCategoryInput(mainCategoryInput.value));
+  });
+  clearMainCategory.addEventListener('click', () => {
+    void saveMainCategoryForSelection('');
+  });
+  clearSelection.addEventListener('click', () => {
+    selectedShaderIds = new Set();
+    renderSelectionPanel();
+    renderShaderList();
   });
   audioPlay.addEventListener('click', () => {
     void playCurrentSound();

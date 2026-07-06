@@ -104,7 +104,7 @@ npm run ingest:scrape-love-top-1000
 npm run corpus:refresh-love-top-1000
 ```
 
-这个入口会先重建 `assets/love-top-1000` 的 catalog，再按数量差异决定是否刷新批量整理卡、中文深读草稿、知识索引、相似索引、视觉树形分类、学习树形分类、语料报告、媒体缺口报告和复查队列，最后执行知识库校验、检索回归、服务 smoke test 和 TypeScript 构建。
+这个入口会先重建 `assets/love-top-1000` 的 catalog，再按数量差异决定是否刷新批量整理卡、中文深读草稿、知识索引、相似索引、中文树形分类、语料报告、媒体缺口报告和复查队列，最后执行知识库校验、检索回归、服务 smoke test 和 TypeScript 构建。
 
 查看媒体资源缺口：
 
@@ -162,7 +162,6 @@ npm run curation:batch
 npm run knowledge:build
 npm run knowledge:related-build
 npm run taxonomy:build
-npm run learning:taxonomy-build
 npm run knowledge:query -- --q="liquid glass refraction" --limit=8
 npm run knowledge:serve
 ```
@@ -184,27 +183,9 @@ npm run knowledge:serve
 - `curation/knowledge/generated/taxonomy-tree.json`
 - `curation/knowledge/taxonomy-map.md`
 
-分类主轴是“视觉主体”，辅助路径覆盖“技术实现 / 运行能力 / 学习用途”，用于前端树形浏览和 AI 检索过滤。
+分类主轴是“主分类”，辅助路径覆盖“技术实现”，其中运行能力归入技术实现下，用于前端树形浏览和 AI 检索过滤。
 
-`npm run learning:taxonomy-build` 会从知识库索引和人工覆盖表生成学习视角分类：
-
-- `curation/knowledge/generated/shader-learning-taxonomy.json`
-- `curation/knowledge/generated/learning-taxonomy-tree.json`
-- `curation/knowledge/learning-taxonomy-map.md`
-- `docs/learning-taxonomy-review-queue.md`
-- `reports/learning-taxonomy-review-queue.json`
-
-学习分类主轴是“先学什么、后学什么”，覆盖基础入门、几何空间、材质光照、状态系统、场景风格和工程复用。人工校准入口是 `curation/knowledge/learning-classification-overrides.json`。
-
-同步到 Obsidian 和 Web 查看器配置源：
-
-```powershell
-npm run obsidian:sync-learning-taxonomy
-```
-
-这个命令会把 `shader-learning-taxonomy.json` 的 1000 条主学习路径写入 `D:\Obsidian\3D\TA\渲染TA\ShaderToy.md` 的 `shadertoy-manual-learning-tags` 区块。`preview` 的 Vite API 会同时读取 Obsidian 里的视觉主体标签和学习路径标签，前端可以在“视觉主体 / 学习路径”两种树形筛选之间切换。
-
-`npm run corpus:refresh-love-top-1000` 已接入这一步，刷新学习分类后会同步更新 Obsidian 配置区块。
+Web 查看器会读取 `D:\Obsidian\3D\TA\渲染TA\ShaderToy.md` 的手动主分类区块。前端支持勾选多个 shader 后批量写入或清空主分类，新增的主分类标签会立即进入本地树形筛选。
 
 常用检索方式：
 
@@ -240,7 +221,7 @@ npm run knowledge:regression
 npm run knowledge:smoke
 ```
 
-`knowledge:validate` 检查索引 schema、路径、倒排索引、topic、preview capability、视觉分类、学习分类和 manifest 一致性；`knowledge:regression` 检查中文查询扩展、topic/filter、相似参考、Shadertoy URL、context pack 和副标题索引；`knowledge:smoke` 会启动随机端口服务并测试 `/health`、`/search`、`/shader`、`/topics`、GET/POST `/context`。
+`knowledge:validate` 检查索引 schema、路径、倒排索引、topic、preview capability、树形分类和 manifest 一致性；`knowledge:regression` 检查中文查询扩展、topic/filter、相似参考、Shadertoy URL、context pack 和副标题索引；`knowledge:smoke` 会启动随机端口服务并测试 `/health`、`/search`、`/shader`、`/topics`、GET/POST `/context`。
 
 ## Web 查看器
 
@@ -264,6 +245,8 @@ http://127.0.0.1:5177/preview/
 - 查看 GLSL 源码。
 - 查看深读 Markdown 原文。
 - 查看原始 metadata。
+- 按树形主分类和技术实现筛选。
+- 勾选多个 shader 后批量新增、修改或清空手动主分类。
 - 对包含 `sound` pass 的 shader 生成 30 秒本地音频并播放。
 - 对 `music` / `musicstream` 生成 WebAudio FFT/waveform 纹理；外部流缺失时使用 synthetic fallback。
 - 支持 `mic` / `webcam` 授权后的实时输入纹理。
@@ -278,8 +261,7 @@ npm run build
 npm run media:gaps
 npm run curation:review-queue
 npm run knowledge:related-build
-npm run learning:taxonomy-build
-npm run obsidian:sync-learning-taxonomy
+npm run taxonomy:build
 npm run knowledge:validate
 npm run knowledge:smoke
 npm run ingest:shader-json-backfill -- assets/sample-shaders

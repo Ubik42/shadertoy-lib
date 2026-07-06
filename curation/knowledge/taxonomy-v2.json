@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "name": "Shadertoy Lib 中文树形分类 v2",
-  "description": "主导航使用视觉主体分类；技术实现、运行能力和学习用途作为辅助筛选树。",
+  "description": "主导航使用主分类；技术实现作为辅助筛选树，运行能力归入技术实现。",
   "roots": [
     {
       "id": "visual",
-      "label": "视觉主体",
+      "label": "主分类",
       "children": [
         {
           "id": "nature",
@@ -203,38 +203,22 @@
             { "id": "keyboard", "label": "键盘" },
             { "id": "mouse", "label": "鼠标" }
           ]
+        },
+        {
+          "id": "runtime",
+          "label": "运行能力",
+          "children": [
+            { "id": "complete-preview", "label": "可完整预览" },
+            { "id": "visual-only", "label": "仅视觉预览" },
+            { "id": "external-media", "label": "依赖外部媒体" },
+            { "id": "missing-media", "label": "缺失媒体资源" },
+            { "id": "audio-dependent", "label": "依赖音频" },
+            { "id": "permission-input", "label": "依赖摄像头_麦克风权限" },
+            { "id": "keyboard-mouse", "label": "依赖键盘_鼠标交互" },
+            { "id": "volume-resource", "label": "依赖 Volume 资源" },
+            { "id": "preview-issue", "label": "本地预览异常待排查" }
+          ]
         }
-      ]
-    },
-    {
-      "id": "runtime",
-      "label": "运行能力",
-      "children": [
-        { "id": "complete-preview", "label": "可完整预览" },
-        { "id": "visual-only", "label": "仅视觉预览" },
-        { "id": "external-media", "label": "依赖外部媒体" },
-        { "id": "missing-media", "label": "缺失媒体资源" },
-        { "id": "audio-dependent", "label": "依赖音频" },
-        { "id": "permission-input", "label": "依赖摄像头_麦克风权限" },
-        { "id": "keyboard-mouse", "label": "依赖键盘_鼠标交互" },
-        { "id": "volume-resource", "label": "依赖 Volume 资源" },
-        { "id": "preview-issue", "label": "本地预览异常待排查" }
-      ]
-    },
-    {
-      "id": "learning",
-      "label": "学习用途",
-      "children": [
-        { "id": "beginner", "label": "入门教学" },
-        { "id": "reference", "label": "技法图鉴" },
-        { "id": "recipe", "label": "可复用配方" },
-        { "id": "case-study", "label": "完整案例" },
-        { "id": "advanced", "label": "高级复杂样本" },
-        { "id": "optimization", "label": "性能优化样本" },
-        { "id": "code-golf", "label": "短代码_Code Golf" },
-        { "id": "multi-pass-architecture", "label": "多 Pass 工程结构" },
-        { "id": "audio-visual", "label": "音画同步样本" },
-        { "id": "rights-limited", "label": "版权受限，仅作学习索引" }
       ]
     }
   ]
