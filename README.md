@@ -196,6 +196,16 @@ npm run knowledge:serve
 
 学习分类主轴是“先学什么、后学什么”，覆盖基础入门、几何空间、材质光照、状态系统、场景风格和工程复用。人工校准入口是 `curation/knowledge/learning-classification-overrides.json`。
 
+同步到 Obsidian 和 Web 查看器配置源：
+
+```powershell
+npm run obsidian:sync-learning-taxonomy
+```
+
+这个命令会把 `shader-learning-taxonomy.json` 的 1000 条主学习路径写入 `D:\Obsidian\3D\TA\渲染TA\ShaderToy.md` 的 `shadertoy-manual-learning-tags` 区块。`preview` 的 Vite API 会同时读取 Obsidian 里的视觉主体标签和学习路径标签，前端可以在“视觉主体 / 学习路径”两种树形筛选之间切换。
+
+`npm run corpus:refresh-love-top-1000` 已接入这一步，刷新学习分类后会同步更新 Obsidian 配置区块。
+
 常用检索方式：
 
 ```powershell
@@ -268,6 +278,8 @@ npm run build
 npm run media:gaps
 npm run curation:review-queue
 npm run knowledge:related-build
+npm run learning:taxonomy-build
+npm run obsidian:sync-learning-taxonomy
 npm run knowledge:validate
 npm run knowledge:smoke
 npm run ingest:shader-json-backfill -- assets/sample-shaders

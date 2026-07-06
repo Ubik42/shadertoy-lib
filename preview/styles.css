@@ -168,6 +168,39 @@ select {
   color: #d4cec0;
 }
 
+.taxonomy-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid #30322e;
+  border-radius: 7px;
+  background: #10110f;
+}
+
+.taxonomy-mode-button {
+  min-width: 0;
+  height: 30px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #a9a295;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.taxonomy-mode-button:hover,
+.taxonomy-mode-button:focus-visible {
+  color: #f3f0e8;
+  outline: none;
+}
+
+.taxonomy-mode-button.is-active {
+  background: #1a2a27;
+  color: #a4eadb;
+}
+
 .topic-filter-list {
   max-height: 420px;
   overflow: auto;

@@ -251,6 +251,8 @@ try {
     Write-Host "[refresh] learning taxonomy index up to date"
   }
 
+  Invoke-Step "obsidian learning taxonomy sync" @("npm", "run", "obsidian:sync-learning-taxonomy")
+
   if ($NeedsReport) {
     Invoke-Step "corpus report" @("npm", "run", "corpus:analyze", "--", $DataDir)
   } else {

@@ -8,12 +8,21 @@ interface ObsidianShaderNoteEntry {
   user_note: string;
 }
 
+interface ObsidianShaderLearningEntry {
+  sequence: number;
+  title: string;
+  learning_tag: string;
+  user_note: string;
+}
+
 interface ObsidianShaderNotesFile {
   schema_version: 1;
   source: string;
   updated_at: string;
   total: number;
   entries: ObsidianShaderNoteEntry[];
+  learning_total: number;
+  learning_entries: ObsidianShaderLearningEntry[];
 }
 
 const obsidianShaderToyFile = 'D:/Obsidian/3D/TA/渲染TA/ShaderToy.md';
@@ -24,16 +33,24 @@ function sendJson(res: import('node:http').ServerResponse, status: number, paylo
   res.end(JSON.stringify(payload));
 }
 
-function parseObsidianShaderNotes(content: string, updatedAt: string): ObsidianShaderNotesFile {
-  const start = '<!-- shadertoy-manual-visual-tags:start -->';
-  const end = '<!-- shadertoy-manual-visual-tags:end -->';
+function parseTaggedBlock(content: string, start: string, end: string): Array<{
+  sequence: number;
+  title: string;
+  tag: string;
+  user_note: string;
+}> {
   const startIndex = content.indexOf(start);
   const endIndex = content.indexOf(end);
   const block = startIndex >= 0 && endIndex > startIndex
     ? content.slice(startIndex + start.length, endIndex)
-    : content;
+    : '';
 
-  const entries: ObsidianShaderNoteEntry[] = [];
+  const entries: Array<{
+    sequence: number;
+    title: string;
+    tag: string;
+    user_note: string;
+  }> = [];
   for (const rawLine of block.split(/\r?\n/)) {
     const line = rawLine.trim();
     if (!line) continue;
@@ -46,17 +63,44 @@ function parseObsidianShaderNotes(content: string, updatedAt: string): ObsidianS
     entries.push({
       sequence: Number(match[1]),
       title: match[2].trim(),
-      visual_tag: match[3].replace(/&/g, '_'),
+      tag: match[3].replace(/&/g, '_'),
       user_note: noteMatch?.[1]?.trim() ?? '',
     });
   }
+
+  return entries;
+}
+
+function parseObsidianShaderNotes(content: string, updatedAt: string): ObsidianShaderNotesFile {
+  const visualEntries = parseTaggedBlock(
+    content,
+    '<!-- shadertoy-manual-visual-tags:start -->',
+    '<!-- shadertoy-manual-visual-tags:end -->',
+  );
+  const learningEntries = parseTaggedBlock(
+    content,
+    '<!-- shadertoy-manual-learning-tags:start -->',
+    '<!-- shadertoy-manual-learning-tags:end -->',
+  );
 
   return {
     schema_version: 1,
     source: obsidianShaderToyFile,
     updated_at: updatedAt,
-    total: entries.length,
-    entries,
+    total: visualEntries.length,
+    entries: visualEntries.map((entry) => ({
+      sequence: entry.sequence,
+      title: entry.title,
+      visual_tag: entry.tag,
+      user_note: entry.user_note,
+    })),
+    learning_total: learningEntries.length,
+    learning_entries: learningEntries.map((entry) => ({
+      sequence: entry.sequence,
+      title: entry.title,
+      learning_tag: entry.tag,
+      user_note: entry.user_note,
+    })),
   };
 }
 

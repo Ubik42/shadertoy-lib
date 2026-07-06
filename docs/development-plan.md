@@ -12,6 +12,7 @@
 - 已生成 1000 条静态相似关系索引：`curation/knowledge/generated/related-index.json`。
 - 已生成 1000 条中文树形分类：`curation/knowledge/generated/shader-taxonomy.json`、`curation/knowledge/generated/taxonomy-tree.json` 和 `curation/knowledge/taxonomy-map.md`。分类主轴是视觉主体，辅助路径覆盖技术实现、运行能力和学习用途。
 - 已生成 1000 条学习视角分类：`curation/knowledge/generated/shader-learning-taxonomy.json`、`curation/knowledge/generated/learning-taxonomy-tree.json` 和 `curation/knowledge/learning-taxonomy-map.md`。分类主轴是学习路径，覆盖基础入门、几何空间、材质光照、状态系统、场景风格和工程复用。
+- 已同步 1000 条学习路径分类到 `D:\Obsidian\3D\TA\渲染TA\ShaderToy.md` 的 `shadertoy-manual-learning-tags` 区块，Web 查看器可在“视觉主体 / 学习路径”两种树形筛选之间切换。
 - 已建立学习分类人工覆盖表：`curation/knowledge/learning-classification-overrides.json`。当前先固化了 `NslGRN` 的解析求交/空间视差判断和 `ld3Gz2` 的透明/半透明材质判断。
 - 已生成学习分类复查队列：133 条进入队列，主入口为 `docs/learning-taxonomy-review-queue.md` 和 `reports/learning-taxonomy-review-queue.json`。
 - 已生成初次分析队列：131 条进入队列，其中 P0 0、P1 0、P2 131。主入口为 `docs/initial-analysis-queue.md` 和 `reports/initial-analysis-queue.json`。
@@ -159,6 +160,8 @@
 当前状态：
 
 - 已新增 `npm run learning:taxonomy-build`，从知识索引、视觉分类和人工覆盖表生成学习视角分类。
+- 已新增 `npm run obsidian:sync-learning-taxonomy`，把学习分类同步回 `D:\Obsidian\3D\TA\渲染TA\ShaderToy.md`，并接入 `npm run corpus:refresh-love-top-1000`。
+- Web 查看器已增加“视觉主体 / 学习路径”模式切换，学习路径树从 Obsidian 同步区块和 `learning-taxonomy-tree.json` 合成。
 - 学习分类树采用“学习目标”而不是“画面主体”做主轴：基础入门、几何与空间、材质与光照、状态系统、场景与风格、工程与复用。
 - `curation/knowledge/learning-classification-overrides.json` 用于记录手动判断，适合把用户复查过的 shader 固定下来，后续规则重跑也不会覆盖。
 - `docs/learning-taxonomy-review-queue.md` 负责长期排查低置信、结构化草稿、规则命中冲突和人工样本。
@@ -167,7 +170,6 @@
 
 - 先按学习价值高的条目逐批看 `docs/learning-taxonomy-review-queue.md`，把明显误分写入 `learning-classification-overrides.json`。
 - 对剩余 131 条结构化草稿，先补初次深读，再回头校准学习分类，避免用弱文档做强判断。
-- 前端后续增加学习分类树筛选，让人类可以按“我想学透明材质/体积云/流体模拟”直接浏览。
 - AI 检索后续把 `primary_learning_path` 和 `secondary_learning_paths` 作为上下文过滤条件。
 
 ### 5. AI 调用入口
