@@ -60,7 +60,6 @@
 | #471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个时间轴驱动的程序化科幻短片 shader。它用 SDF 建模无人机，用 cue 系统编排飞入、威胁、扫描和飞离镜头，并用多层 stack raymarch 处理复杂金属外壳与发光部件。 | [doc](../../../deep-generated/shaders/XtfXDN-_SIG15_Oblivion.md) |
 | #534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 ShaderToy 版 Unreal 1998 intro 复刻。它把城堡关卡 brush 转成大规模 SDF/CSG，配合程序化砖墙、旗帜、火焰、云层和手写飞行镜头，重建复古游戏开场。 | [doc](../../../deep-generated/shaders/ls2SDD-Unreal_Intro.md) |
 | #593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器 | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa） | 一个音画同步的 ZX Spectrum loader 模拟器。Image pass 用压缩字体和字符流重建装载画面、滚动文字、编辑器和 CRT 后处理；Sound pass 用三通道 AY 芯片模型合成复古音乐。 | [doc](../../../deep-generated/shaders/XlBGz3-SHTOY128.md) |
-| #52 [SIG15] Mario World 1-1 / 完整的单 shader NES Mario 1-1 复刻 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个完整的单 shader NES Mario 1-1 复刻。它用压缩 sprite 解码、时间驱动的关卡脚本、CRT 后期和 Sound pass 合成，重建关卡画面、角色动作、主题音乐和游戏音效。适合学习 shader 内 sprit… | [doc](../../../deep-generated/shaders/XtlSD7-_SIG15_Mario_World_1-1.md) |
 | #300 starDust / 很暗，画面像穿过黑色几何隧道或星尘通道，右下角有像素字体 AN... | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 Shadertoy demoscene intro。它用时间驱动的平面相交和暗色几何通道生成视觉，用 bitmap 函数绘制 AND'14 标志，并在 sound pass 中实现鼓、贝斯、lead 和滤波压缩的完整电子音乐。 | [doc](../../../deep-generated/shaders/4sSSWz-starDust.md) |
 
 本章学习目标：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
@@ -71,7 +70,7 @@
 - 难度范围：4-5
 - 角色结构：封顶 9，参考 3
 - 预览能力：完整可预览 10，媒体缺失 1，视觉可预览 1
-- 整理质量：初次深读 12，二次复查 5，二次审计候选 11
+- 整理质量：初次深读 12，二次复查 6，二次审计候选 11
 
 高频辅助技术：
 
@@ -346,7 +345,7 @@ Image pass 是完整的 256x192 ZX Spectrum 屏幕模拟。顶部大量 fnt* 常
 
 **对照阅读**
 
-#526 Terminator / 图像压缩和 FM 音乐合成组合 shader、#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#52 [SIG15] Mario World 1-1 / 完整的单 shader NES Mario 1-1 复刻、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader
+#52 [SIG15] Mario World 1-1 / 完整的单 shader NES Mario 1-1 复刻、#526 Terminator / 图像压缩和 FM 音乐合成组合 shader、#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader
 
 **边界与注意**
 
@@ -473,7 +472,7 @@ Image pass 的重点是样本块图像压缩/合成。decodeBlock(bits) 从一�
 - 深读：[doc](../../../deep-generated/shaders/XtlSD7-_SIG15_Mario_World_1-1.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、音乐 FFT、Sound Pass 合成声音、纹理采样、视频输入
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -497,7 +496,7 @@ Image pass 超过 1400 行，Sound pass 431 行。视觉部分用 SPRITE_DEC 宏
 
 **对照阅读**
 
-#593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#526 Terminator / 图像压缩和 FM 音乐合成组合 shader、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#375 E1M1 - Hangar / 用 GLSL 复刻 Doom E1M1 起始房间的 shader
+#593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#526 Terminator / 图像压缩和 FM 音乐合成组合 shader、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...
 
 **边界与注意**
 

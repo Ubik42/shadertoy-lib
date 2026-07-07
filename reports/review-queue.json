@@ -7,14 +7,14 @@
     "shader_count": 1000,
     "queued_count": 409,
     "p0": 0,
-    "p1": 88,
-    "p2": 321
+    "p1": 83,
+    "p2": 326
   },
   "counts_by_category": {
     "complex-technique": 301,
     "multi-pass-feedback": 219,
     "top-200-audit": 200,
-    "second-pass-reviewed": 186,
+    "second-pass-reviewed": 191,
     "preview-capability-gap": 125,
     "media-runtime-audit": 122,
     "missing-media": 73,
@@ -24,8 +24,8 @@
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 88,
-    "P2": 321
+    "P1": 83,
+    "P2": 326
   },
   "queue": [
     {
@@ -2214,54 +2214,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "XsBXWt",
-      "name": "Fractal Land",
-      "zh_subtitle": "卡通化分形飞行场景",
-      "author": "Kali",
-      "likes": 1067,
-      "sequence": 10,
-      "priority": "P1",
-      "score": 44,
-      "categories": [
-        "media-runtime-audit",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 10).",
-        "Contains sound pass; needs audio render/listening sample.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XsBXWt",
-      "document_path": "curation/deep-generated/shaders/XsBXWt-Fractal_Land.md",
-      "local_folder": "assets/love-top-1000/001067-XsBXWt-Fractal_Land",
-      "render_sample": "artifacts/render-samples/XsBXWt-Fractal_Land.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {
-        "music": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "ldlcRf",
       "name": "Tribute - Journey!",
       "zh_subtitle": "Journey 风格的程序化沙漠场景",
@@ -2643,52 +2595,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "XtlSD7",
-      "name": "[SIG15] Mario World 1-1",
-      "zh_subtitle": "完整的单 shader NES Mario 1-1 复刻",
-      "author": "knarkowicz",
-      "likes": 536,
-      "sequence": 52,
-      "priority": "P1",
-      "score": 42,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 52).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XtlSD7",
-      "document_path": "curation/deep-generated/shaders/XtlSD7-_SIG15_Mario_World_1-1.md",
-      "local_folder": "assets/love-top-1000/000536-XtlSD7-_SIG15_Mario_World_1-1",
-      "render_sample": "artifacts/render-samples/XtlSD7-_SIG15_Mario_World_1-1.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "postprocessing",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "ssjyWc",
       "name": "Lover 2",
       "zh_subtitle": "多 buffer 的生成式一笔画曲线 shader",
@@ -2743,51 +2649,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "4tjGRh",
-      "name": "Planet Shadertoy",
-      "zh_subtitle": "程序化行星飞行 demo",
-      "author": "reinder",
-      "likes": 481,
-      "sequence": 63,
-      "priority": "P1",
-      "score": 42,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 63).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4tjGRh",
-      "document_path": "curation/deep-generated/shaders/4tjGRh-Planet_Shadertoy.md",
-      "local_folder": "assets/love-top-1000/000481-4tjGRh-Planet_Shadertoy",
-      "render_sample": "artifacts/render-samples/4tjGRh-Planet_Shadertoy.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "space-energy",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "WdVXWy",
@@ -2845,52 +2706,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "4ts3z2",
-      "name": "Xyptonjtroz",
-      "zh_subtitle": "外星尘雾地表场景",
-      "author": "nimitz",
-      "likes": 453,
-      "sequence": 74,
-      "priority": "P1",
-      "score": 42,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 74).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4ts3z2",
-      "document_path": "curation/deep-generated/shaders/4ts3z2-Xyptonjtroz.md",
-      "local_folder": "assets/love-top-1000/000453-4ts3z2-Xyptonjtroz",
-      "render_sample": "artifacts/render-samples/4ts3z2-Xyptonjtroz.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "space-energy",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "4dlyWX",
@@ -4496,53 +4311,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "4dXGR4",
-      "name": "Main Sequence Star",
-      "zh_subtitle": "音乐响应的程序化恒星",
-      "author": "flight404",
-      "likes": 482,
-      "sequence": 61,
-      "priority": "P1",
-      "score": 38,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 61).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dXGR4",
-      "document_path": "curation/deep-generated/shaders/4dXGR4-Main_Sequence_Star.md",
-      "local_folder": "assets/love-top-1000/000482-4dXGR4-Main_Sequence_Star",
-      "render_sample": "artifacts/render-samples/4dXGR4-Main_Sequence_Star.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "space-energy",
-        "audio-sound",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "music": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "fljBWc",
@@ -17393,6 +17161,56 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "XsBXWt",
+      "name": "Fractal Land",
+      "zh_subtitle": "卡通化分形飞行场景",
+      "author": "Kali",
+      "likes": 1067,
+      "sequence": 10,
+      "priority": "P2",
+      "score": 20,
+      "categories": [
+        "media-runtime-audit",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 10).",
+        "Contains sound pass; needs audio render/listening sample.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XsBXWt",
+      "document_path": "curation/deep-generated/shaders/XsBXWt-Fractal_Land.md",
+      "local_folder": "assets/love-top-1000/001067-XsBXWt-Fractal_Land",
+      "render_sample": "artifacts/render-samples/XsBXWt-Fractal_Land.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "fractal-folding",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1,
+        "sound": 1
+      },
+      "input_types": {
+        "music": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "4dcGW2",
       "name": "expansive reaction-diffusion",
       "zh_subtitle": "这是一个“扩张式反应扩散”案例",
@@ -19589,6 +19407,152 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "XtlSD7",
+      "name": "[SIG15] Mario World 1-1",
+      "zh_subtitle": "完整的单 shader NES Mario 1-1 复刻",
+      "author": "knarkowicz",
+      "likes": 536,
+      "sequence": 52,
+      "priority": "P2",
+      "score": 18,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 52).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Contains sound pass; needs audio render/listening sample.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XtlSD7",
+      "document_path": "curation/deep-generated/shaders/XtlSD7-_SIG15_Mario_World_1-1.md",
+      "local_folder": "assets/love-top-1000/000536-XtlSD7-_SIG15_Mario_World_1-1",
+      "render_sample": "artifacts/render-samples/XtlSD7-_SIG15_Mario_World_1-1.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "postprocessing",
+        "patterns-geometry",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1,
+        "sound": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4tjGRh",
+      "name": "Planet Shadertoy",
+      "zh_subtitle": "程序化行星飞行 demo",
+      "author": "reinder",
+      "likes": 481,
+      "sequence": 63,
+      "priority": "P2",
+      "score": 18,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 63).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Contains sound pass; needs audio render/listening sample.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4tjGRh",
+      "document_path": "curation/deep-generated/shaders/4tjGRh-Planet_Shadertoy.md",
+      "local_folder": "assets/love-top-1000/000481-4tjGRh-Planet_Shadertoy",
+      "render_sample": "artifacts/render-samples/4tjGRh-Planet_Shadertoy.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "postprocessing",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1,
+        "sound": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4ts3z2",
+      "name": "Xyptonjtroz",
+      "zh_subtitle": "外星尘雾地表场景",
+      "author": "nimitz",
+      "likes": 453,
+      "sequence": 74,
+      "priority": "P2",
+      "score": 18,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 74).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Contains sound pass; needs audio render/listening sample.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4ts3z2",
+      "document_path": "curation/deep-generated/shaders/4ts3z2-Xyptonjtroz.md",
+      "local_folder": "assets/love-top-1000/000453-4ts3z2-Xyptonjtroz",
+      "render_sample": "artifacts/render-samples/4ts3z2-Xyptonjtroz.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1,
+        "sound": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "4ttSWf",
       "name": "Rainforest",
       "zh_subtitle": "程序化山地雨林渲染器",
@@ -20279,6 +20243,55 @@
       "input_types": {
         "texture": 2,
         "volume": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4dXGR4",
+      "name": "Main Sequence Star",
+      "zh_subtitle": "音乐响应的程序化恒星",
+      "author": "flight404",
+      "likes": 482,
+      "sequence": 61,
+      "priority": "P2",
+      "score": 14,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 61).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4dXGR4",
+      "document_path": "curation/deep-generated/shaders/4dXGR4-Main_Sequence_Star.md",
+      "local_folder": "assets/love-top-1000/000482-4dXGR4-Main_Sequence_Star",
+      "render_sample": "artifacts/render-samples/4dXGR4-Main_Sequence_Star.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "space-energy",
+        "audio-sound",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "music": 1,
+        "texture": 1
       },
       "missing_media_inputs": [],
       "rights_flags": [

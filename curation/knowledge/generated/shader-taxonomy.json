@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:56:37.444Z",
+  "generated_at": "2026-07-07T16:59:23.057Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -4834,6 +4834,7 @@
           "volumetric-clouds",
           "water-terrain-nature",
           "postprocessing",
+          "patterns-geometry",
           "audio-sound",
           "interaction-game-ui",
           "texture-media",
@@ -5771,9 +5772,11 @@
           "heightfield|heightmap|terrainMap|sea_octave|高度场|地形追踪"
         ],
         "topics": [
+          "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
           "water-terrain-nature",
+          "postprocessing",
           "space-energy",
           "audio-sound",
           "texture-media",

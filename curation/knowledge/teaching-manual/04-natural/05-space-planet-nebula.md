@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 28，案例 8，封顶 3，参考 1
 - 预览能力：完整可预览 26，视觉可预览 9，媒体缺失 5
-- 整理质量：初次深读 40，二次复查 18，二次审计候选 39
+- 整理质量：初次深读 40，二次复查 19，二次审计候选 39
 
 高频辅助技术：
 
@@ -1447,7 +1447,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 - 深读：[doc](../../../deep-generated/shaders/4dXGR4-Main_Sequence_Star.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 87
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、纹理采样、Value_Perlin_Simplex 噪声、体积渲染、依赖音频
 - Pass/Input：pass image 1；input music 1，texture 1；预览 完整可预览
 

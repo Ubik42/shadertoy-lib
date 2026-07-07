@@ -59,9 +59,9 @@
 | #619 Shuto Highway 83 / 单 pass 程序化城市/高速道路 shader | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3） | Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把城市拆成规则网格 DDA、建筑包围盒 raytrace、建筑内部 SDF、全局高速路 SDF、手写天空和多机位调度，最终在一个 Image pa… | [doc](../../../deep-generated/shaders/XdyyDV-Shuto_Highway_83.md) |
 | #871 Non-Euclidean world / 以 face traversal 和 portal trans... | 已深读，建议二次审计（reviewed_visual_and_code_non_euclidean_keyboard_feedback） | Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的非欧几里得走廊场景。Buffer A 在多个 face 之间追踪射线和相机路径，生成柱体、拱门、地形、水面、激光… | [doc](../../../deep-generated/shaders/WsXcWn-Non-Euclidean_world.md) |
 | #830 Wonderland / 单 pass SDF 童话 diorama | 已深读，建议二次审计（reviewed_visual_and_code_wonderland_sdf_diorama） | 一个单 pass SDF 童话 diorama。它用大量对象级 SDF 函数搭建 Alice/Wonderland 场景，通过 portal plane 在前景世界和传送门世界之间切换，并用 bounding-box bitmask、材质… | [doc](../../../deep-generated/shaders/W3fBR7-Wonderland.md) |
-| #63 Planet Shadertoy / 程序化行星飞行 demo | 已深读，建议二次审计（reviewed_visual_and_code） | 一个程序化行星飞行 demo。它把球体相交、体积大气散射、程序化海面、IQ 地形高度场、环带小行星、星空和风声音效组合在一起，让相机从太空视角逐渐接近行星表面。它适合作为“复杂 shader 场景如何分模块组织”的案例。 | [doc](../../../deep-generated/shaders/4tjGRh-Planet_Shadertoy.md) |
 | #155 Ladybug / 高度手工建模的 IQ 微距 SDF 场景 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个高度手工建模的 IQ 微距 SDF 场景。它用 ellipsoid、capsule/line、smooth boolean 和实例化草叶构建瓢虫、蘑菇、苔藓和草地，Buffer A 完成 raymarch、材质和光照，Image pa… | [doc](../../../deep-generated/shaders/4tByz3-Ladybug.md) |
 | #436 Green Field Diorama / 多 pass 的 stylized SDF diorama | 已深读，建议二次审计（reviewed_visual_and_code） | 一个多 pass 的 stylized SDF diorama。它把树、草、土块、水坑和石头都写成距离场，并通过独立水体 marching、材质 id 着色、bloom 与 ACES tonemap 得到玩具模型感的绿色小场景。 | [doc](../../../deep-generated/shaders/7dSGW1-Green_Field_Diorama.md) |
+| #496 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas... | 已深读，建议二次审计（reviewed_visual_and_code） | 一个把多个 Shadertoy 天气/天空/海面技巧拼成单 pass 的环境系统。当前画面是海面日出，但代码内部实际包含大气散射、云层、海面反射、月亮、星空、极光、彩虹、雨雪和烟花等模块。 | [doc](../../../deep-generated/shaders/cdlyWr-Imposter_Syndrome.md) |
 
 本章学习目标：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
@@ -71,7 +71,7 @@
 - 难度范围：3-5
 - 角色结构：封顶 23，参考 14，核心 9，案例 1
 - 预览能力：完整可预览 34，媒体缺失 7，视觉可预览 6
-- 整理质量：初次深读 47，二次复查 20，二次审计候选 42
+- 整理质量：初次深读 47，二次复查 21，二次审计候选 42
 
 高频辅助技术：
 
@@ -480,7 +480,7 @@ Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的�
 - 深读：[doc](../../../deep-generated/shaders/4tjGRh-Planet_Shadertoy.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：星空、星云、行星与宇宙尺度、水体与海面、地形、山谷、沙漠与自然场景、高度场追踪、体素_网格遍历、Sound Pass 合成声音、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -504,7 +504,7 @@ Image pass 超过 1400 行，Sound pass 生成风声。场景由多个成熟模�
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市、#101 Tree in the wind / 全程序的风中枫树场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景
+#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#101 Tree in the wind / 全程序的风中枫树场景、#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景
 
 **边界与注意**
 

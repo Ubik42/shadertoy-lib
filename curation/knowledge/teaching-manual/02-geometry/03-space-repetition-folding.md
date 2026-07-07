@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 5，二次审计候选 46
+- 整理质量：初次深读 92，二次复查 6，二次审计候选 46
 
 高频辅助技术：
 
@@ -3559,7 +3559,7 @@ code-golf shader 要先还原变量职责，再谈视觉。；旋转隧道可由
 - 深读：[doc](../../../deep-generated/shaders/XsBXWt-Fractal_Land.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 84
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：风格化插画、海报、笔触与非真实感渲染、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1，sound 1；input music 1，texture 1；预览 完整可预览
 

@@ -422,7 +422,7 @@
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 757
+        "count": 758
       },
       {
         "id": "procedural-noise",
@@ -457,7 +457,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 404
+        "count": 405
       },
       {
         "id": "multi-pass-feedback",
@@ -472,7 +472,7 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 411
+        "count": 412
       },
       {
         "id": "space-energy",

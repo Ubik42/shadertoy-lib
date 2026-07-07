@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 18，教程 16，参考 6，案例 4，进阶 4，封顶 1
 - 预览能力：完整可预览 44，视觉可预览 3，媒体缺失 2
-- 整理质量：初次深读 49，二次复查 10，二次审计候选 49
+- 整理质量：初次深读 49，二次复查 11，二次审计候选 49
 
 高频辅助技术：
 
@@ -1921,7 +1921,7 @@ Fur Distance Field 是一个 SDF 表面毛发壳 shader。它先 raymarch 一个
 - 深读：[doc](../../../deep-generated/shaders/4ts3z2-Xyptonjtroz.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 案例，优先级 87
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、Hash、随机、噪声与 fBM、SDF_Raymarching、Sound Pass 合成声音、Bloom_Glow、Hash_随机、Value_Perlin_Simplex 噪声、反射_折射_Fresnel
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:56:38.142Z",
+  "generated_at": "2026-07-07T16:59:23.731Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -6885,6 +6885,7 @@
         "volumetric-clouds",
         "water-terrain-nature",
         "postprocessing",
+        "patterns-geometry",
         "audio-sound",
         "interaction-game-ui",
         "texture-media",
@@ -8359,9 +8360,11 @@
       "document_path": "curation/deep-generated/shaders/4tjGRh-Planet_Shadertoy.md",
       "likes": 481,
       "topics": [
+        "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
         "water-terrain-nature",
+        "postprocessing",
         "space-energy",
         "audio-sound",
         "texture-media",
