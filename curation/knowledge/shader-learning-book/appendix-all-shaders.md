@@ -844,7 +844,7 @@
 | 838 | Input - Keyboard / Shadertoy 键盘输入纹理的最小可视化示例 | Shader 内应用、小游戏、GUI 与文字系统 | 1 | tutorial | 92 | [doc](../../deep-generated/shaders/lsXGzf-Input_-_Keyboard.md) |
 | 839 | Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr... | 体素、网格遍历与离散空间 | 4 | core | 93 | [doc](../../deep-generated/shaders/4sB3D1-Lanterns.md) |
 | 840 | Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果 | Shader 内应用、小游戏、GUI 与文字系统 | 3 | core | 91 | [doc](../../deep-generated/shaders/lsXSDn-Matrix_Rain_Shader.md) |
-| 841 | Deform - square tunnel / Deform - square tunnel 相关的程序视觉效果 | 2D 形状函数、mask 与抗锯齿 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/Ms2SWW-Deform_-_square_tunnel.md) |
+| 841 | Deform - square tunnel / 2D 方形 tunnel 平面变形 shader | 2D 形状函数、mask 与抗锯齿 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/Ms2SWW-Deform_-_square_tunnel.md) |
 | 842 | The Eye / 图像后处理或屏幕滤镜效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | case-study | 87 | [doc](../../deep-generated/shaders/Xd2XDm-The_Eye.md) |
 | 843 | Voxel Pac-Man / 可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景 | 体素、网格遍历与离散空间 | 4 | core | 93 | [doc](../../deep-generated/shaders/MlfGR4-Voxel_Pac-Man.md) |
 | 844 | Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader | 2D 形状函数、mask 与抗锯齿 | 3 | tutorial | 95 | [doc](../../deep-generated/shaders/4lGSDw-Fourier_-_interpolation.md) |
@@ -857,7 +857,7 @@
 | 851 | Ohanami Stipple / 程序化自然地形或植被场景 | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../../deep-generated/shaders/4tVcWR-Ohanami_Stipple.md) |
 | 852 | Glow City / 火焰、能量或发光体效果 | 大型场景组织、材质 ID、模块化与镜头 | 3 | core | 89 | [doc](../../deep-generated/shaders/XlsyWB-Glow_City.md) |
 | 853 | Starship_reentry / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 2 | case-study | 85 | [doc](../../deep-generated/shaders/XX3fDH-Starship_reentry.md) |
-| 854 | Hexagon X5 / 以程序几何为核心的三维 shader | 2D 形状函数、mask 与抗锯齿 | 2 | core | 88 | [doc](../../deep-generated/shaders/4cVfWG-Hexagon_X5.md) |
+| 854 | Hexagon X5 / log-polar 六边形 Truchet 图案 shader | 2D 形状函数、mask 与抗锯齿 | 2 | core | 88 | [doc](../../deep-generated/shaders/4cVfWG-Hexagon_X5.md) |
 | 855 | The Chaos Factory / 太空、星云或天体视觉效果 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 96 | [doc](../../deep-generated/shaders/XfdyRX-The_Chaos_Factory.md) |
 | 856 | Bubble Buckey Balls / 以程序几何为核心的三维 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | core | 92 | [doc](../../deep-generated/shaders/lslSRf-Bubble_Buckey_Balls.md) |
 | 857 | Server Room / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/MdySzc-Server_Room.md) |
@@ -865,7 +865,7 @@
 | 859 | Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra... | 地形、山谷、沙漠与自然场景 | 4 | tutorial | 94 | [doc](../../deep-generated/shaders/MtGcWh-Eroded_Terrain_Noise.md) |
 | 860 | Video Glitch / Video Glitch 相关的程序视觉效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | core | 91 | [doc](../../deep-generated/shaders/XtK3W3-Video_Glitch.md) |
 | 861 | Gradient Flow / 程序化水体或海面效果 | Hash、随机、噪声与 fBM | 1 | case-study | 84 | [doc](../../deep-generated/shaders/wdyczG-Gradient_Flow.md) |
-| 862 | liquid warp / liquid warp 相关的程序视觉效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | core | 88 | [doc](../../deep-generated/shaders/wtXXD2-liquid_warp.md) |
+| 862 | liquid warp / 基于多层 domain warping 的液态抽象纹理 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | core | 88 | [doc](../../deep-generated/shaders/wtXXD2-liquid_warp.md) |
 | 863 | 3D Audio Visualizer / 火焰、能量或发光体效果 | 音频、鼠标、键盘与交互控制 | 4 | core | 92 | [doc](../../deep-generated/shaders/dtl3Dr-3D_Audio_Visualizer.md) |
 | 864 | pyroclastic explosion / 以程序几何为核心的三维 shader | 火焰、极光、闪电、等离子与能量线 | 3 | core | 90 | [doc](../../deep-generated/shaders/XdfGz8-pyroclastic_explosion.md) |
 | 865 | Rainy London / 太空、星云或天体视觉效果 | 大型场景组织、材质 ID、模块化与镜头 | 4 | core | 90 | [doc](../../deep-generated/shaders/XdSGDc-Rainy_London.md) |
@@ -909,7 +909,7 @@
 | 903 | Digital Rain / 最小 Matrix 数字雨 shader | Shader 内应用、小游戏、GUI 与文字系统 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/ldccW4-Digital_Rain.md) |
 | 904 | Re-entry / 单 pass 的重返大气体积火球 | 火焰、极光、闪电、等离子与能量线 | 4 | core | 92 | [doc](../../deep-generated/shaders/4dGyRh-Re-entry.md) |
 | 905 | Water / 程序化水体或海面效果 | 水体与海面 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/4slGRM-Water.md) |
-| 906 | Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果 | Hash、随机、噪声与 fBM | 1 | tutorial | 94 | [doc](../../deep-generated/shaders/ldB3zc-Voronoi_-_smooth.md) |
+| 906 | Voronoi - smooth / smooth Voronoi 教学 shader | Hash、随机、噪声与 fBM | 1 | tutorial | 94 | [doc](../../deep-generated/shaders/ldB3zc-Voronoi_-_smooth.md) |
 | 907 | Wind Waker Ocean / Wind Waker 风格的程序海面 shader | 水体与海面 | 2 | core | 91 | [doc](../../deep-generated/shaders/ltfGD7-Wind_Waker_Ocean.md) |
 | 908 | Ancient Temple / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/4lX3Rj-Ancient_Temple.md) |
 | 909 | Page Curl Effect on Ball / 图像后处理或屏幕滤镜效果 | SDF 基元、布尔组合与 Raymarching | 3 | core | 89 | [doc](../../deep-generated/shaders/XtX3R2-Page_Curl_Effect_on_Ball.md) |

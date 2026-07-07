@@ -8,69 +8,91 @@ source_url: https://www.shadertoy.com/view/ldB3zc
 local_folder: assets/love-top-1000/000121-ldB3zc-Voronoi_-_smooth
 thumbnail: assets/love-top-1000/000121-ldB3zc-Voronoi_-_smooth/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/ldB3zc-Voronoi_-_smooth.md
+deep_status: reviewed_visual_and_code_smooth_voronoi_min_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Voronoi - smooth 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+画面被黑色分隔线划成六块，用同一套 Voronoi 细胞展示不同可视化方式。左半边细胞边界更硬，右半边更柔；上中下三行分别强调距离暗点、纯色 cell 和按距离成球状起伏的效果。它本质上是算法说明图，不是单一美术场景。
 
-原始标签包括：2d, voronoi, worley, smooth。
+这个 shader 的核心是 smooth Voronoi：普通 Voronoi 使用 `min(distance)` 选择最近点，边界处导数不连续，容易产生硬折线和 aliasing；这里把 `min` 替换为 smooth-min，让距离和颜色在 cell 边界附近平滑混合。画面中右侧模糊、柔软的细胞正是这个技术效果。
 
-原始描述线索：Smooth Voronoi - avoiding aliasing, by replacing the usual min() function, which is discontinuous, with a smooth version. That can help preventing some aliasing, and also provides with more artistic control of the final procedural textures/models.
+它适合放在“Voronoi / Worley 噪声与平滑最小值”章节。学习者可以从它理解一件很重要的事：程序纹理的质量不只由图案决定，还由聚合函数的连续性决定。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它没有外部媒体依赖。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+基础 hash 函数有两个：`hash1` 输出标量，`hash2` 输出二维随机偏移。`voronoi(vec2 x,float w)` 先把输入坐标拆成格子整数部分 `n` 和格内小数部分 `f`：
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；postprocess: postprocess / screen filter。
+```glsl
+vec2 n = floor(x);
+vec2 f = fract(x);
+```
 
-- GLSL 行数：76
-- GLSL 字节数：3247
-- 主要函数名：`hash1`, `hash2`, `mainImage`, `voronoi`
+然后遍历当前格周围 `[-2,2]` 的 25 个候选 cell。每个候选 cell 用 `hash2(n+g)` 生成特征点偏移，并随时间做正弦动画：
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 2
-- noiseMentions: 5
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+```glsl
+vec2 o = hash2(n + g);
+o = 0.5 + 0.5*sin(iTime + 6.2831*o);
+float d = length(g - f + o);
+```
 
-Pass 结构如下：
+普通 Voronoi 会把 `m.x=min(m.x,d)`，并把颜色设置为最近 cell 的颜色。这里使用平滑版本：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+```glsl
+float h = smoothstep(-1.0, 1.0, (m.x-d)/w);
+m.x   = mix(m.x, d, h) - h*(1.0-h)*w/(1.0+3.0*w);
+m.yzw = mix(m.yzw, col, h) - h*(1.0-h)*w/(1.0+3.0*w);
+```
+
+`w` 是平滑宽度。`h` 根据当前最近距离 `m.x` 和新候选距离 `d` 的差决定混合比例。后面的 `h*(1-h)*w/(1+3w)` 是 smooth-min 的修正项，让距离在过渡区产生更圆润的融合，而不是简单线性混色。颜色 `m.yzw` 也用同样逻辑平滑混合，因此 cell 边界颜色不再突变。
+
+`mainImage` 使用屏幕 x 中线比较两种 `w`：
+
+```glsl
+vec4 v = voronoi(6.0*p, p.x<c ? 0.001 : 0.3);
+```
+
+左边 `w=0.001` 近似普通 hard Voronoi，右边 `w=0.3` 是明显平滑版本。输出颜色先 `sqrt` 做 gamma，再按 y 分三行可视化：
+
+```glsl
+col *= 1.0 - 0.8*v.x*step(p.y,0.33);
+col *= mix(v.x,1.0,step(p.y,0.66));
+```
+
+下方一行更强调距离场起伏，中间一行更接近纯 cell 颜色，上方一行强调 cell 中心暗点与边界过渡。黑色分隔线由 `smoothstep(abs(p.y-...))` 和 `abs(p.x-c)` 生成。
 
 ## 重写简介
 
-Voronoi - smooth 是一个Voronoi - smooth 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 smooth Voronoi 教学 shader。它遍历周围 25 个 cell 特征点，计算到每个点的距离和 cell 颜色；不是使用不连续的 `min` 选最近点，而是用带宽度参数 `w` 的 smooth-min 同时融合距离和颜色。画面左侧使用近似 hard min，右侧使用 smooth min，并用三行展示距离、颜色和形体感的差异。
+
+在学习地图里，它是学习 Worley/Voronoi 噪声时必须读的案例之一。它把“为什么普通 Voronoi 边界硬”和“如何让 cell 边界可控地软化”讲得很清楚。
+
+## 教学拆解
+
+建议按五步读：
+
+1. 先读 `floor/fract`。Voronoi 从网格 cell 空间开始。
+2. 再读 5x5 邻域循环。每个邻近格子都有一个随机特征点。
+3. 再读 `d=length(...)`。这是到特征点的距离。
+4. 再读 smooth-min 公式。`w` 决定边界平滑范围。
+5. 最后读主函数分屏。左硬右软、上中下三种可视化帮助理解差异。
+
+练习时可以把 `w` 从 0.001 连续调到 0.8，观察细胞从硬边变成软团；把特征点动画注释掉，比较静态结构；也可以只平滑距离、不平滑颜色，观察两者对画面的不同影响。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- Voronoi 的本质是“遍历邻域特征点并聚合距离”。
+- 把 `min` 换成 smooth-min，可以改善边界连续性和 aliasing。
+- 同一 smooth-min 权重可同时用于距离和颜色，保持视觉一致。
+- 分屏对照是讲解程序纹理算法的有效方式。
+- `w` 是美术控制参数，不只是抗锯齿参数。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000121-ldB3zc-Voronoi_-_smooth/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/ldB3zc-Voronoi_-_smooth.md`
-- Local folder: `assets/love-top-1000/000121-ldB3zc-Voronoi_-_smooth`
-- Thumbnail: `assets/love-top-1000/000121-ldB3zc-Voronoi_-_smooth/thumbnail.jpg`
+- 5x5 邻域比常见 3x3 更稳但更贵。
+- smooth-min 会改变原始 Voronoi 的精确边界，不适合需要硬 cell ID 的场景。
+- 这里只展示 2D Voronoi，3D 体纹理需要更高采样成本。
+- 没有显式导数抗锯齿，主要依赖平滑聚合改善连续性。

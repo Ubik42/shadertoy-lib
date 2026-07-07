@@ -8,69 +8,97 @@ source_url: https://www.shadertoy.com/view/wtXXD2
 local_folder: assets/love-top-1000/000125-wtXXD2-liquid_warp
 thumbnail: assets/love-top-1000/000125-wtXXD2-liquid_warp/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/wtXXD2-liquid_warp.md
+deep_status: reviewed_visual_and_code_domain_warp_fbm_liquid_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：liquid warp 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+画面是一整张流动的抽象液体彩云：黄绿、红、橙、深紫和蓝绿色互相卷曲，边界像墨水、烟雾或油膜在慢慢搅动。它没有明确物体，也不是流体模拟；视觉主要来自多层噪声坐标扭曲和颜色映射。
 
-原始标签包括：noise, fbm, warping, animation, trippy, liquid。
+这个 shader 的价值在于它是 domain warping 的清晰实例。普通 fbm 会得到比较均匀的云状噪声，而这里用 fbm 结果反过来扭曲下一层 fbm 的输入坐标，连续多次后产生卷曲、拉丝、液态边缘和局部湍流。它适合拿来解释为什么“噪声加噪声”会比单层噪声更像自然/液体图案。
 
-原始描述线索：domain warping based on the master's notes at https://iquilezles.org/articles/warp/warp.htm
+它适合放在“Domain Warping 与液态抽象纹理”章节。它的结构短但层次明显：基础噪声、fbm、q/r/g 三层 warp、颜色混合、暗线和暗角。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+依赖输入：`iChannel0` 是噪声纹理，代码用纹理采样实现 value noise。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+`noise(vec2 x)` 是 value noise。它把坐标拆成整数格 `p` 和小数 `f`，用 `f*f*(3-2f)` 做平滑插值，再从 `iChannel0` 的四个邻点取值：
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+```glsl
+float a = textureLod(iChannel0,(p+vec2(0.5,0.5))/256.0,0.0).x;
+float b = textureLod(iChannel0,(p+vec2(1.5,0.5))/256.0,0.0).x;
+float c = textureLod(iChannel0,(p+vec2(0.5,1.5))/256.0,0.0).x;
+float d = textureLod(iChannel0,(p+vec2(1.5,1.5))/256.0,0.0).x;
+return mix(mix(a,b,f.x), mix(c,d,f.x), f.y);
+```
 
-- GLSL 行数：82
-- GLSL 字节数：2689
-- 主要函数名：`fbm`, `hash2`, `mainImage`, `noise`, `pattern`
+`fbm` 叠加 6 层 noise，每层用矩阵 `mtx` 旋转/缩放坐标，权重从 0.5 递减到 0.015625。旋转矩阵让噪声 octave 不都沿同一方向排列，避免网格感。
 
-- bufferReads: 0
-- textureSamples: 4
-- loops: 0
-- noiseMentions: 25
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+核心在 `pattern`：
 
-Pass 结构如下：
+```glsl
+q = vec2(fbm(p), fbm(p + vec2(10, 1.3)));
+r = vec2(fbm(p + 4.0*q + vec2(t) + vec2(1.7, 9.2)),
+         fbm(p + 4.0*q + vec2(t) + vec2(8.3, 2.8)));
+g = vec2(fbm(p + 2.0*r + vec2(t * 20.0) + vec2(2, 6)),
+         fbm(p + 2.0*r + vec2(t * 10.0) + vec2(5, 3)));
+return fbm(p + 5.5*g + vec2(-t * 7.0));
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | 0:4dfGRr |
+这是一条三层域扭曲链：
+
+| 层 | 含义 | 作用 |
+|---|---|---|
+| `q` | 第一层 fbm 向量场 | 提供大尺度流向 |
+| `r` | 用 `q` 扭曲后的 fbm | 形成二级卷曲 |
+| `g` | 用 `r` 扭曲后的 fbm | 生成更细的液态拉丝 |
+| return | 用 `g` 扭曲最终 fbm | 得到主图案标量 |
+
+时间 `t` 以不同倍率加入 r/g/最终层，因此不同尺度的纹理以不同速度流动。`fragCoord * .004` 让噪声工作在像素坐标的低频空间。
+
+颜色不是单一渐变，而是利用 `noise`、`q`、`r`、`g` 多个中间量混色。主 noise 在青绿和黄绿之间插值；`dot(q,q)` 引入暗红；`g.y` 加蓝；`r.g` 加深红；`g.x` 加绿色。这样颜色和不同尺度的扭曲场绑定，画面会有多层色彩结构。
+
+暗线来自两个窄 smoothstep 区间：
+
+```glsl
+col = mix(col, vec3(0), smoothstep(0.3,0.5,noise) * smoothstep(0.5,0.3,noise));
+col = mix(col, vec3(0), smoothstep(0.7,0.8,noise) * smoothstep(0.8,0.7,noise));
+```
+
+这些表达式只在 noise 接近某些阈值时变强，像等值线一样压出深色边界。最后 `col *= noise*2.0` 提升对比度，暗角用 `uv.x*uv.y*(1-uv.x)*(1-uv.y)` 的经典 vignette 公式完成。
 
 ## 重写简介
 
-liquid warp 是一个liquid warp 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、postprocess / screen filter、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个基于多层 domain warping 的液态抽象纹理 shader。它用纹理 value noise 构造 fbm，再用 q、r、g 三层 fbm 向量场逐级扭曲输入坐标，最终生成卷曲的主噪声；颜色由主噪声和中间 warp 场共同控制，并在特定噪声阈值处压出暗线，最后叠加对比和暗角。结果像油墨、烟雾和流体混合的动态纹理。
+
+在学习地图里，它是 domain warping 的基础范例。它能帮助学习者理解：自然的流动感不是来自单次噪声，而是来自“用噪声移动采样位置，再采样噪声”的递归结构。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `noise`。它是纹理 value noise，不是纯 hash noise。
+2. 再读 `fbm`。多 octave 和旋转矩阵决定基础云纹质量。
+3. 再读 `pattern` 的 q/r/g。每一层都是用上一层扭曲下一层坐标。
+4. 再读时间项。不同倍率让大尺度和小尺度不同步流动。
+5. 再读颜色混合。中间 warp 场也参与配色，不只是主 noise。
+6. 最后读暗线和 vignette。阈值线让液体边界更有形。
+
+练习时可以先让 `pattern` 只返回 `fbm(p)`，观察未扭曲噪声；再逐层恢复 q、r、g，看卷曲如何增加；最后调整 `5.5*g` 的系数，体会扭曲强度对“液态”和“破碎”的影响。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- domain warping 的核心是用噪声结果偏移下一次噪声采样坐标。
+- 多层 warp 场可以分别控制大尺度流向、中尺度卷曲和小尺度细节。
+- 中间场 q/r/g 不只可用于坐标，也可用于颜色。
+- 阈值 smoothstep 能把连续噪声变成类似墨线的边界。
+- 简单暗角能把满屏抽象纹理收束成更完整的画面。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000125-wtXXD2-liquid_warp/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/wtXXD2-liquid_warp.md`
-- Local folder: `assets/love-top-1000/000125-wtXXD2-liquid_warp`
-- Thumbnail: `assets/love-top-1000/000125-wtXXD2-liquid_warp/thumbnail.jpg`
+- 这不是物理流体模拟，没有速度场守恒或压力求解。
+- 纹理噪声依赖 `iChannel0`，资源不同会影响基础颗粒。
+- 颜色参数偏手调，换主题需要重新设计混色逻辑。
+- 没有抗锯齿导数处理，高对比暗线在极端缩放下可能闪烁。

@@ -8,67 +8,97 @@ source_url: https://www.shadertoy.com/view/Ms2SWW
 local_folder: assets/love-top-1000/000127-Ms2SWW-Deform_-_square_tunnel
 thumbnail: assets/love-top-1000/000127-Ms2SWW-Deform_-_square_tunnel/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/Ms2SWW-Deform_-_square_tunnel.md
+deep_status: reviewed_visual_and_code_square_tunnel_texturegrad_derivatives_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Deform - square tunnel 主要归入 uncategorized: 未归类视觉效果。
+画面是一个向中心无限延伸的方形隧道，墙面贴着灰蓝色纹理，越靠中心越暗，像镜头正对一个金属/石材通道。它并不是 3D 几何 raymarch，而是 2D 平面变形：每个屏幕像素被映射到“半径/角度”纹理坐标，看起来就像沿隧道看进去。
 
-原始标签包括：2d, planedeformation, deform, distance, metric。
+这个 shader 的重点不是隧道本身，而是纹理导数修复。使用 `atan` 做角度坐标时，角度在分支切线处会从 pi 跳到 -pi，普通 `texture` 会把这个不连续当成巨大梯度，导致左侧接缝处 mip 采样错误。代码用 `textureGrad` 手动传入修正后的导数，避免这个 artifact。
 
-原始描述线索：A 2D square tunnel. If done naively, the tunnel will have a discontinuity in the left side of the screen where the atan() function branches. Taking derivatives on the right where there's no branch and applying them on the left side fixes the problem.
+它适合放在“平面变形与显式纹理导数”章节。对学习者来说，这是一个很典型的工程问题：视觉公式看似正确，但纹理采样器的隐式导数会因为坐标不连续而出错。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+依赖输入：`iChannel0` 是 tunnel 墙面纹理。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+屏幕坐标先归一化到中心：
 
-主要技术归类为：lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+```glsl
+vec2 p = (2.0*fragCoord-iResolution.xy)/iResolution.y;
+```
 
-- GLSL 行数：53
-- GLSL 字节数：2996
-- 主要函数名：`mainImage`
+角度坐标来自：
 
-- bufferReads: 0
-- textureSamples: 1
-- loops: 0
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 2
+```glsl
+float a = atan(p.y,p.x);
+```
 
-Pass 结构如下：
+圆形 tunnel 可直接用 `length(p)` 作为半径；当前 `SHAPE=1` 使用 square-ish 半径：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/95b90082f799f48677b4f206d856ad572f1d178c676269eac6347631d4447258.jpg | 0:4dfGRr |
+```glsl
+vec2 p2 = p*p, p4 = p2*p2, p8 = p4*p4;
+float r = pow(p8.x+p8.y, 1.0/8.0);
+```
+
+这相当于 Lp norm，p 的指数很高时，等距线趋近方形。指数 8 让 tunnel 横截面比圆更接近方形，但边角仍然有一点圆润。
+
+纹理坐标：
+
+```glsl
+vec2 uv = vec2(0.3/r + 0.2*iTime, a/kPi);
+```
+
+`0.3/r` 让越靠中心的点采样越远处的纹理，相当于沿隧道深度前进；`0.2*iTime` 让隧道向前移动；`a/kPi` 是环绕墙面的角度坐标。
+
+如果直接：
+
+```glsl
+texture(iChannel0, uv)
+```
+
+在 `atan` 分支处，`uv.y` 会突然跳变，GPU 自动估算的 `dFdx/dFdy` 会认为纹理坐标变化极大，选择错误 mip 层，产生接缝。
+
+修复版构造了一个只用于导数的 `uv2`：
+
+```glsl
+vec2 uv2 = vec2(uv.x, atan(p.y,abs(p.x))/kPi);
+vec3 col = textureGrad(iChannel0, uv, dFdx(uv2), dFdy(uv2)).xyz;
+```
+
+`atan(p.y,abs(p.x))` 把左右两侧折到没有分支跳变的一侧，用它计算导数；真正采样坐标仍然是原始 `uv`。也就是说颜色位置正确，mip/过滤梯度更合理。最后 `col *= r` 让隧道中心变暗，增强深度。
 
 ## 重写简介
 
-Deform - square tunnel 是一个Deform - square tunnel 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 2D 方形 tunnel 平面变形 shader。它把屏幕像素映射到 `(depth, angle)` 纹理坐标：`1/r` 产生向中心延伸的深度，`atan` 产生环绕墙面的坐标，高阶 Lp norm 让圆形 tunnel 变成方形 tunnel。为了解决 `atan` 分支导致的纹理导数不连续，它使用 `textureGrad`，用折叠后的角度坐标计算导数、用原始坐标采样颜色，从而修复接缝 mip artifact。
+
+在学习地图里，它是“为什么 shader 需要理解导数”的案例。很多平面变形效果不是公式本身错，而是隐式纹理梯度不适合不连续坐标。
+
+## 教学拆解
+
+建议按五步读：
+
+1. 先读 `p`、`a`、`r`。它们分别是中心坐标、角度、方形半径。
+2. 再读 `uv=(0.3/r+time, a/pi)`。这就是 tunnel 变形的核心。
+3. 再把 `IMPLEMENTATION` 改成 0。观察普通采样在 `atan` 分支处的问题。
+4. 再读 `uv2`。它只用于导数，不用于实际采样位置。
+5. 最后读 `textureGrad`。显式传入梯度可以控制 mip/filter 行为。
+
+练习时可以把 `SHAPE` 改成 0 比较圆形隧道；把 Lp 指数从 8 改成 4 或 16，观察方形程度；也可以用高频棋盘纹理替换墙面，更明显地看到导数修复的重要性。
 
 ## 可复用技巧
 
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- `atan` + `1/r` 是 tunnel/极坐标变形的基本公式。
+- 高阶 Lp norm 可以把圆形距离平滑推向方形距离。
+- 纹理坐标不连续时，隐式导数会影响 mip 选择。
+- `textureGrad` 允许采样坐标和导数坐标分离。
+- 对称折叠坐标可用于构造连续导数。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000127-Ms2SWW-Deform_-_square_tunnel/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/Ms2SWW-Deform_-_square_tunnel.md`
-- Local folder: `assets/love-top-1000/000127-Ms2SWW-Deform_-_square_tunnel`
-- Thumbnail: `assets/love-top-1000/000127-Ms2SWW-Deform_-_square_tunnel/thumbnail.jpg`
+- 这不是真实 3D 隧道，不能处理几何遮挡或灯光。
+- 修复主要针对 `atan` 分支接缝，其他变形仍需单独分析导数。
+- tunnel 质感强依赖外部墙面纹理。
+- 中心深处只是 2D 映射收缩，没有真实空间终点。

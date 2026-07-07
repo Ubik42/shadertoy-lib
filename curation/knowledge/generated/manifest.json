@@ -118,6 +118,7 @@
       "reviewed_visual_and_code_cubemap_volume_lighting": 1,
       "reviewed_visual_and_code_digital_tunnel_cc_by_3": 1,
       "reviewed_visual_and_code_domain_rotated_ridged_fbm_deep": 1,
+      "reviewed_visual_and_code_domain_warp_fbm_liquid_deep": 1,
       "reviewed_visual_and_code_doom_sector_engine": 1,
       "reviewed_visual_and_code_drwho_time_coordinates_deep": 1,
       "reviewed_visual_and_code_elevated_coast_cc_by_nc_sa": 1,
@@ -151,6 +152,7 @@
       "reviewed_visual_and_code_heartfelt_rain_window_deep": 1,
       "reviewed_visual_and_code_heightfield_traversal": 1,
       "reviewed_visual_and_code_hex_rgb_flower_pattern_deep": 1,
+      "reviewed_visual_and_code_hex_truchet_log_polar_deep": 1,
       "reviewed_visual_and_code_hexagold_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_humanimation_mocap_feedback": 1,
       "reviewed_visual_and_code_hyperbolic_poincare_weave": 1,
@@ -272,6 +274,7 @@
       "reviewed_visual_and_code_simplex_noise_wave_contours_deep": 1,
       "reviewed_visual_and_code_simulation": 4,
       "reviewed_visual_and_code_smoke_ring_texture_noise": 1,
+      "reviewed_visual_and_code_smooth_voronoi_min_deep": 1,
       "reviewed_visual_and_code_smoothstep_family_mit_deep": 1,
       "reviewed_visual_and_code_smoothstep_integral_motion_deep": 1,
       "reviewed_visual_and_code_snub_polygon_raymarch_traversal": 1,
@@ -285,6 +288,7 @@
       "reviewed_visual_and_code_sphere_uv_projection_study_deep": 1,
       "reviewed_visual_and_code_spherical_harmonics_mit": 1,
       "reviewed_visual_and_code_split4_greeble_cc_by_nc_sa": 1,
+      "reviewed_visual_and_code_square_tunnel_texturegrad_derivatives_deep": 1,
       "reviewed_visual_and_code_stormy_torus_golf_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_stylized_space_orb": 1,
       "reviewed_visual_and_code_submerge_sound_feedback": 1,
@@ -334,12 +338,12 @@
       "reviewed_visual_and_code_wind_flame_texture_fbm_deep": 1,
       "reviewed_visual_and_code_wind_waker_ocean_foam_pattern_deep": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "structured_draft_from_generated_card": 64
+      "structured_draft_from_generated_card": 60
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 906
+        "count": 910
       },
       {
         "id": "cc_by_nc_sa",
@@ -354,12 +358,12 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 522
+        "count": 526
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 764
+        "count": 763
       },
       {
         "id": "procedural-noise",
@@ -369,12 +373,12 @@
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 179
+        "count": 180
       },
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 389
+        "count": 390
       },
       {
         "id": "water-terrain-nature",
@@ -384,7 +388,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 744
+        "count": 741
       },
       {
         "id": "path-tracing",
@@ -404,7 +408,7 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 191
+        "count": 192
       },
       {
         "id": "patterns-geometry",
@@ -439,7 +443,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 646
+        "count": 645
       }
     ],
     "pass_types": [

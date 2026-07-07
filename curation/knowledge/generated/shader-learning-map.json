@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T15:14:36.631Z",
+  "generated_at": "2026-07-07T15:17:43.907Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -109159,16 +109159,14 @@
         "写一个小型文字渲染",
         "用 buffer 存一个菜单状态"
       ],
-      "visual_category": "主分类/UI_游戏_教学/字体_文字",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
-        "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体"
       ],
@@ -109197,21 +109195,6 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
             "chapter": "systems.shader-app-game-ui",
             "score": 7,
             "reason": "UI/游戏 topic"
@@ -109227,6 +109210,16 @@
             "reason": "文本强调应用/UI/复刻"
           },
           {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
@@ -109235,6 +109228,11 @@
             "chapter": "systems.texture-media",
             "score": 14,
             "reason": "技术是纹理/媒体输入"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 4,
+            "reason": "输入类型 texture"
           }
         ],
         "manual_reasons": [
@@ -113523,15 +113521,17 @@
       "sequence": 841,
       "id": "Ms2SWW",
       "name": "Deform - square tunnel",
-      "zh_subtitle": "Deform - square tunnel 相关的程序视觉效果",
+      "zh_subtitle": "2D 方形 tunnel 平面变形 shader",
       "author": "iq",
       "source_url": "https://www.shadertoy.com/view/Ms2SWW",
       "document_path": "curation/deep-generated/shaders/Ms2SWW-Deform_-_square_tunnel.md",
       "likes": 127,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
-        "lighting-materials",
-        "texture-media"
+        "fractal-folding",
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
@@ -113548,12 +113548,12 @@
       "difficulty": 1,
       "role": "case-study",
       "priority": 84,
-      "why_learn": "Deform - square tunnel 是一个Deform - square tunnel 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视…",
+      "why_learn": "一个 2D 方形 tunnel 平面变形 shader。它把屏幕像素映射到 (depth, angle) 纹理坐标：1/r 产生向中心延伸的深度，atan 产生环绕墙面的坐标，高阶 Lp norm 让圆形 tunnel 变成方形 tunnel。为了解决 atan 分支导致的纹理导数不连续，它使用 textureGrad，用折叠后的角度坐标计算导数、用原始坐…",
       "key_takeaways": [
-        "把外部纹理/音频/视频等输入当作可替换资源层。",
-        "2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT"
+        "atan + 1/r 是 tunnel/极坐标变形的基本公式。",
+        "高阶 Lp norm 可以把圆形距离平滑推向方形距离。",
+        "纹理坐标不连续时，隐式导数会影响 mip 选择。",
+        "textureGrad 允许采样坐标和导数坐标分离。"
       ],
       "prerequisites": [
         "会打开 ShaderToy 代码",
@@ -113609,14 +113609,9 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
+            "chapter": "geometry.space-repetition-folding",
             "score": 18,
-            "reason": "文本强调噪声/随机"
+            "reason": "分形/折叠 topic"
           },
           {
             "chapter": "systems.audio-interaction",
@@ -113624,26 +113619,31 @@
             "reason": "技术是音频/输入交互"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 12,
-            "reason": "文本强调应用/UI/复刻"
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
           },
           {
             "chapter": "composition.large-scene-organization",
             "score": 10,
             "reason": "文本强调完整场景组织"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           }
         ],
         "manual_reasons": [
           "二维平面变形 square tunnel",
           "用距离/metric 变换纹理坐标形成方形隧道视觉，是纹理输入与屏幕空间变形的短样本"
         ],
-        "summary_excerpt": "Deform - square tunnel 是一个Deform - square tunnel 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个 2D 方形 tunnel 平面变形 shader。它把屏幕像素映射到 (depth, angle) 纹理坐标：1/r 产生向中心延伸的深度，atan 产生环绕墙面的坐标，高阶 Lp norm 让圆形 tunnel 变成方形 tunnel。为了解决 atan 分支导致的纹理导数不连续，它使用 textureGrad，用折叠后的角度坐标计算导数、用原始坐标采样颜色，从而修复接缝 mip artifact。 在学习地图里，它是“为什么 shader 需要理解导数”的案例。很多平面变形效果不是公式本身错，而是隐式纹理梯度不适合不连续坐标。"
       }
     },
     {
@@ -115264,15 +115264,17 @@
       "sequence": 854,
       "id": "4cVfWG",
       "name": "Hexagon X5",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "log-polar 六边形 Truchet 图案 shader",
       "author": "byt3_m3chanic",
       "source_url": "https://www.shadertoy.com/view/4cVfWG",
       "document_path": "curation/deep-generated/shaders/4cVfWG-Hexagon_X5.md",
       "likes": 125,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
+        "postprocessing",
         "patterns-geometry",
         "texture-media"
       ],
@@ -115291,12 +115293,12 @@
       "difficulty": 2,
       "role": "core",
       "priority": 88,
-      "why_learn": "Hexagon X5 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始…",
+      "why_learn": "一个 log-polar 六边形 Truchet 图案 shader。它先把屏幕坐标映射到对数极坐标，让普通平铺图案向中心形成螺旋递归；再用双网格最近中心法构造六边形 tile，基于 tile id 随机旋转和选择不同线段/圆弧图案；最后用统一的距离绘制函数加描边、高光、木纹底板和 gamma，形成装饰盘式的复杂图案。 在学习地图里，它是 2D patte…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "把外部纹理/音频/视频等输入当作可替换资源层。",
-        "2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。",
+        "六边形网格可用两套错位矩形网格比较最近中心实现。",
+        "tile id hash 是生成 Truchet 变化的核心。",
+        "统一的距离绘制函数便于复用描边、暗边和高光。"
       ],
       "prerequisites": [
         "会打开 ShaderToy 代码",
@@ -115374,20 +115376,20 @@
           },
           {
             "chapter": "foundation.shaping-2d",
-            "score": 8,
-            "reason": "图案几何 topic"
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
             "chapter": "foundation.shaping-2d",
-            "score": 10,
-            "reason": "主分类是图案几何"
+            "score": 8,
+            "reason": "图案几何 topic"
           }
         ],
         "manual_reasons": [
           "Hexagon X5 六边形 tile 图案",
           "hexgrid/draw/hash21 和纹理输入生成六边形/Truchet/wood 风格 pattern，适合二维铺砖学习"
         ],
-        "summary_excerpt": "Hexagon X5 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个 log-polar 六边形 Truchet 图案 shader。它先把屏幕坐标映射到对数极坐标，让普通平铺图案向中心形成螺旋递归；再用双网格最近中心法构造六边形 tile，基于 tile id 随机旋转和选择不同线段/圆弧图案；最后用统一的距离绘制函数加描边、高光、木纹底板和 gamma，形成装饰盘式的复杂图案。 在学习地图里，它是 2D pattern 的进阶案例：局部 tile 规则不复杂，但经过极坐标变换后，整体会呈现远超单个 tile 的复杂度。"
       }
     },
     {
@@ -116365,19 +116367,18 @@
       "sequence": 862,
       "id": "wtXXD2",
       "name": "liquid warp",
-      "zh_subtitle": "liquid warp 相关的程序视觉效果",
+      "zh_subtitle": "基于多层 domain warping 的液态抽象纹理 shader",
       "author": "whoadrian",
       "source_url": "https://www.shadertoy.com/view/wtXXD2",
       "document_path": "curation/deep-generated/shaders/wtXXD2-liquid_warp.md",
       "likes": 125,
       "topics": [
-        "raymarching-sdf",
+        "shader-fundamentals",
         "procedural-noise",
-        "lighting-materials",
-        "postprocessing",
+        "volumetric-clouds",
+        "simulation-fluid",
         "patterns-geometry",
-        "texture-media",
-        "visual-composition"
+        "texture-media"
       ],
       "primary_chapter": "material.postprocess-color",
       "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
@@ -116394,11 +116395,12 @@
       "difficulty": 2,
       "role": "core",
       "priority": 88,
-      "why_learn": "liquid warp 是一个liquid warp 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、postprocess / screen filter、texture / media sampling。它还会采…",
+      "why_learn": "一个基于多层 domain warping 的液态抽象纹理 shader。它用纹理 value noise 构造 fbm，再用 q、r、g 三层 fbm 向量场逐级扭曲输入坐标，最终生成卷曲的主噪声；颜色由主噪声和中间 warp 场共同控制，并在特定噪声阈值处压出暗线，最后叠加对比和暗角。结果像油墨、烟雾和流体混合的动态纹理。 在学习地图里，它是 doma…",
       "key_takeaways": [
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "把最终调色、暗角、bloom、gamma 等放在末端 pass。",
-        "把外部纹理/音频/视频等输入当作可替换资源层。"
+        "domain warping 的核心是用噪声结果偏移下一次噪声采样坐标。",
+        "多层 warp 场可以分别控制大尺度流向、中尺度卷曲和小尺度细节。",
+        "中间场 q/r/g 不只可用于坐标，也可用于颜色。",
+        "阈值 smoothstep 能把连续噪声变成类似墨线的边界。"
       ],
       "prerequisites": [
         "相机射线",
@@ -116460,26 +116462,6 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
@@ -116488,13 +116470,33 @@
             "chapter": "systems.texture-media",
             "score": 14,
             "reason": "技术是纹理/媒体输入"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 14,
+            "reason": "技术是纹理/媒体输入"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 4,
+            "reason": "输入类型 texture"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           }
         ],
         "manual_reasons": [
           "liquid warp 纹理扭曲滤镜",
           "fbm/hash2/noise/pattern 生成液态域变形，再采样纹理并调色，是流体感后期 warp 基础"
         ],
-        "summary_excerpt": "liquid warp 是一个liquid warp 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、postprocess / screen filter、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个基于多层 domain warping 的液态抽象纹理 shader。它用纹理 value noise 构造 fbm，再用 q、r、g 三层 fbm 向量场逐级扭曲输入坐标，最终生成卷曲的主噪声；颜色由主噪声和中间 warp 场共同控制，并在特定噪声阈值处压出暗线，最后叠加对比和暗角。结果像油墨、烟雾和流体混合的动态纹理。 在学习地图里，它是 domain warping 的基础范例。它能帮助学习者理解：自然的流动感不是来自单次噪声，而是来自“用噪声移动采样位置，再采样噪声”的递归结构。"
       }
     },
     {
@@ -119736,13 +119738,35 @@
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/音视频与输入/纹理采样",
+        "技术实现/后处理/Bloom_Glow",
+        "技术实现/后处理/CRT_Glitch_扫描线",
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
           {
             "chapter": "systems.shader-app-game-ui",
             "score": 7,
@@ -119782,26 +119806,6 @@
             "chapter": "foundation.shaping-2d",
             "score": 14,
             "reason": "技术是 2D SDF/线段距离"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
           }
         ],
         "manual_reasons": [
@@ -122061,12 +122065,12 @@
         "写一个小型文字渲染",
         "用 buffer 存一个菜单状态"
       ],
-      "visual_category": "主分类/UI_游戏_教学/字体_文字",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
+        "技术实现/后处理/Bloom_Glow",
+        "技术实现/后处理/Blur_Gaussian_Bokeh",
+        "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体"
@@ -122075,6 +122079,41 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
           {
             "chapter": "systems.shader-app-game-ui",
             "score": 7,
@@ -122099,41 +122138,6 @@
             "chapter": "systems.texture-media",
             "score": 14,
             "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "输入类型 texture"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 4,
-            "reason": "交互 topic"
           }
         ],
         "manual_reasons": [
@@ -122417,19 +122421,18 @@
       "sequence": 906,
       "id": "ldB3zc",
       "name": "Voronoi - smooth",
-      "zh_subtitle": "Voronoi - smooth 相关的程序视觉效果",
+      "zh_subtitle": "smooth Voronoi 教学 shader",
       "author": "iq",
       "source_url": "https://www.shadertoy.com/view/ldB3zc",
       "document_path": "curation/deep-generated/shaders/ldB3zc-Voronoi_-_smooth.md",
       "likes": 121,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
-        "lighting-materials",
         "postprocessing",
         "patterns-geometry",
-        "texture-media",
-        "visual-composition"
+        "texture-media"
       ],
       "primary_chapter": "foundation.hash-random-noise",
       "primary_chapter_title": "Hash、随机、噪声与 fBM",
@@ -122446,12 +122449,12 @@
       "difficulty": 1,
       "role": "tutorial",
       "priority": 94,
-      "why_learn": "Voronoi - smooth 是一个Voronoi - smooth 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buf…",
+      "why_learn": "一个 smooth Voronoi 教学 shader。它遍历周围 25 个 cell 特征点，计算到每个点的距离和 cell 颜色；不是使用不连续的 min 选最近点，而是用带宽度参数 w 的 smooth-min 同时融合距离和颜色。画面左侧使用近似 hard min，右侧使用 smooth min，并用三行展示距离、颜色和形体感的差异。 在学习地图里…",
       "key_takeaways": [
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "把最终调色、暗角、bloom、gamma 等放在末端 pass。",
-        "Hash、随机、噪声与 fBM：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "Voronoi 的本质是“遍历邻域特征点并聚合距离”。",
+        "把 min 换成 smooth-min，可以改善边界连续性和 aliasing。",
+        "同一 smooth-min 权重可同时用于距离和颜色，保持视觉一致。",
+        "分屏对照是讲解程序纹理算法的有效方式。"
       ],
       "prerequisites": [
         "会打开 ShaderToy 代码",
@@ -122542,7 +122545,7 @@
           "smooth Voronoi/Worley 基础",
           "hash1/hash2/voronoi 展示平滑细胞噪声结构，是 procedural pattern 章节的重要入门样本"
         ],
-        "summary_excerpt": "Voronoi - smooth 是一个Voronoi - smooth 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个 smooth Voronoi 教学 shader。它遍历周围 25 个 cell 特征点，计算到每个点的距离和 cell 颜色；不是使用不连续的 min 选最近点，而是用带宽度参数 w 的 smooth-min 同时融合距离和颜色。画面左侧使用近似 hard min，右侧使用 smooth min，并用三行展示距离、颜色和形体感的差异。 在学习地图里，它是学习 Worley/Voronoi 噪声时必须读的案例之一。它把“为什么普通 Voronoi 边界硬”和“如何让 cell 边界可控地软化”讲得很清楚。"
       }
     },
     {
@@ -129238,10 +129241,7 @@
       ],
       "visual_category": "主分类/UI_游戏_教学/字体_文字",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览",
@@ -129308,8 +129308,8 @@
           },
           {
             "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
+            "score": 4,
+            "reason": "输入类型 texture"
           }
         ],
         "manual_reasons": [

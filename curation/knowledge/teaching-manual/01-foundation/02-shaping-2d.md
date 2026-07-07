@@ -57,8 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #930 2D SDF Toy / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 2D SDF Toy 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、li… | [doc](../../../deep-generated/shaders/XsyGRW-2D_SDF_Toy.md) |
-| #854 Hexagon X5 / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Hexagon X5 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、texture / media samplin… | [doc](../../../deep-generated/shaders/4cVfWG-Hexagon_X5.md) |
-| #841 Deform - square tunnel / Deform - square tunnel 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Deform - square tunnel 是一个Deform - square tunnel 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shadin… | [doc](../../../deep-generated/shaders/Ms2SWW-Deform_-_square_tunnel.md) |
 | #959 Light Circles / 太空、星云或天体视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Light Circles 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 bu… | [doc](../../../deep-generated/shaders/MlyGzW-Light_Circles.md) |
 
 本章学习目标：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
@@ -69,7 +67,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：已深读 54，结构化草稿 4，其他生成/未知 0
+- 整理质量：已深读 56，结构化草稿 2，其他生成/未知 0
 
 高频辅助技术：
 
@@ -151,7 +149,7 @@
 | #625 Planetary gears / 2D 程序齿轮动画 | 2 | 教程 | 规则齿形可以用 sin(teethCount*angle + time) 在极坐标里生成。；logistic 压缩能把正弦齿形变成更接近机械齿轮的平顶/圆角轮廓。；对任意隐式函数… |
 | #204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader | 3 | 核心 | getHex 同时返回局部坐标和 cell ID，是做六边形图案的基础工具。；Truchet 图案可以通过比较多条候选弧距离来决定当前像素属于哪条路径。；对距离场做多个阈值层，可… |
 | #325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习 | 3 | 核心 | Truchet tile 不必只画弧线；用 SDF box/切口组合也能产生很强的图案语言。；log(length) 加 atan 可以把普通平铺图案变成螺旋隧道。；对描边和填充… |
-| #854 Hexagon X5 / 以程序几何为核心的三维 shader | 2 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；把外部纹理/音频/视频等输入当作可替换资源层。；2D 形状函数、mask 与抗锯齿：用距离、step/smoo… |
+| #854 Hexagon X5 / log-polar 六边形 Truchet 图案 shader | 2 | 核心 | log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。；六边形网格可用两套错位矩形网格比较最近中心实现。；tile id hash 是生成 Truchet 变化的… |
 | #764 Flower of life RGB / 基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader | 1 | 案例 | cube hex 坐标适合生成六边形、三角、花形和晶格类图案。；在不同距离度量之间插值，可以让图案在硬几何和柔和波纹之间变化。；RGB 通道轻微错时采样，是制造色差和光谱边缘的简… |
 
 ### 风格化插画、海报、笔触与非真实感渲染（4）
@@ -893,7 +891,7 @@ Planetary gears 是一个 2D 程序齿轮动画。它用极坐标 sine 周期函
 
 **对照阅读**
 
-#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader
+#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#854 Hexagon X5 / log-polar 六边形 Truchet 图案 shader、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡
 
 **边界与注意**
 
@@ -1424,7 +1422,7 @@ Truchet tile 不必只画弧线；用 SDF box/切口组合也能产生很强的�
 
 **对照阅读**
 
-#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#694 Favela / “六边形网格里的等距城市生成器”、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市
+#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#694 Favela / “六边形网格里的等距城市生成器”、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#854 Hexagon X5 / log-polar 六边形 Truchet 图案 shader
 
 **边界与注意**
 
@@ -1507,27 +1505,27 @@ exp(log(r)/e) 比直接 pow(r,1/e) 更便于在极端指数下控制。；ceil(r
 - 主要是 2D 函数图案，没有空间光照或真实粒子状态。
 - 字体显示依赖外部 texture channel，缺失时交互数值不可见。
 
-### #854 Hexagon X5 / 以程序几何为核心的三维 shader
+### #854 Hexagon X5 / log-polar 六边形 Truchet 图案 shader
 
 - 原站：https://www.shadertoy.com/view/4cVfWG
 - 深读：[doc](../../../deep-generated/shaders/4cVfWG-Hexagon_X5.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 核心，优先级 88
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_hex_truchet_log_polar_deep）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Hexagon X5 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 draw、hash21、hexgrid、mainImage、rot 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个 log-polar 六边形 Truchet 图案 shader。它先把屏幕坐标映射到对数极坐标，让普通平铺图案向中心形成螺旋递归；再用双网格最近中心法构造六边形 tile，基于 tile id 随机旋转和选择不同线段/圆弧图案；最后用统一的距离绘制函数加描边、高光、木纹底板和 gamma，形成装饰盘式的复杂图案。 在学习地图里，它是 2D pattern 的进阶案例：局部 tile 规则不复杂，但经过极坐标变换后，整体会呈现远超单个 tile 的复杂度。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；texture-sampling: texture / media sampling。 - GLSL 行数：158 - GLSL 字节数：3989 - 主要函数名：draw, hash21, hexgrid, mainImage, rot - bufferReads: 0 - textureSamples: 1 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/1f7dca9c22f324751f2a5a59c9b181dfe3b5564a04b724c657732d0bf09c99db.jpg | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 draw、hash21、hexgrid、mainImage、rot 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+第一步是坐标变换。屏幕坐标先归一化，然后转成 log-polar： log(length) 把径向距离变成线性坐标，越靠中心重复越密；atan 把角度变成另一维。时间推动 uv，让图案缓慢旋转/滑动。鼠标偏移直接加到极坐标空间里，可以平移图案的相位。 六边形网格在 hexgrid(vec2 uv) 中完成。它同时测试两套错位矩形网格，选择离当前点更近的中心： 返回值 H.xy 是当前 tile 内局部坐标，H.zw 是 tile id。tile id 进入 hash21，决定每个六边形里的图案类型和旋转方向。 局部图案由几组距离值构成。p0/p1/p2 是相对三个六边形关键点的局部坐标，d3=length(...) 用来判断当前点离哪个节点更近，再选择 pp 作为主图案参考。基础线宽 tk 随 uv 和时间轻微变化： 这让线条有一点呼吸感。 背景六边形边界用六边形 SDF 近似： 它在六边形内部采样木纹纹理并染成橙红色，边缘和不同方向叠加明暗，形成像压边 tile 的质感。 draw(float d,float px,inout vec3 C) 是统一画线函数。它用当前距离 d、线宽 tk、描边宽 ln 和 fwidth 反走样，依次混合暗边、主色、高光和黑色 trim： 不同 hs 分支会把 b/g/t 设置成直线、圆弧或双圆弧距离。最后三次 draw(t/g/b) 和可选的实心圆，构成每个 tile 的 Truchet 图案。
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；把外部纹理/音频/视频等输入当作可替换资源层。；2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。；技术实现/几何生成/SDF_Raymarching
+log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。；六边形网格可用两套错位矩形网格比较最近中心实现。；tile id hash 是生成 Truchet 变化的核心。；统一的距离绘制函数便于复用描边、暗边和高光。；外部纹理只用于底板材质，主图案仍保持程序化可控。
 
 **学习动作**
 
@@ -1537,17 +1535,13 @@ Hexagon X5 是一个以程序几何为核心的三维 shader。代码结构属�
 
 **对照阅读**
 
-#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#657 Straight Flagstone Tiles / 非对称矩形石板 tiling shader、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader
+#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#657 Straight Flagstone Tiles / 非对称矩形石板 tiling shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000125-4cVfWG-Hexagon_X5/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 draw、hash21、hexgrid、mainImage、rot 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 当前是 2D 图案，不是三维 raymarch 结构。
+- 图案类型由硬编码分支控制，扩展 tile 语法需要继续写距离函数。
+- log-polar 中心附近会产生极密重复，细节依赖抗锯齿和分辨率。
 
 ### #110 Triangle Grid Contouring / 三角网格等值线绘制实验
 
@@ -1844,7 +1838,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 
 **对照阅读**
 
-#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#813 [SIG15] sigmoids n sines / 纯数学 2D procedural 条目、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader
+#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#813 [SIG15] sigmoids n sines / 纯数学 2D procedural 条目、#841 Deform - square tunnel / 2D 方形 tunnel 平面变形 shader
 
 **边界与注意**
 
@@ -2266,27 +2260,27 @@ cube hex 坐标适合生成六边形、三角、花形和晶格类图案。；�
 - 这是视觉图案，不是严格的 Flower of Life 几何构造教程。
 - 色彩强烈且依赖 RGB 通道错位，复用到 UI 或低饱和场景需要重新调色。
 
-### #841 Deform - square tunnel / Deform - square tunnel 相关的程序视觉效果
+### #841 Deform - square tunnel / 2D 方形 tunnel 平面变形 shader
 
 - 原站：https://www.shadertoy.com/view/Ms2SWW
 - 深读：[doc](../../../deep-generated/shaders/Ms2SWW-Deform_-_square_tunnel.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_square_tunnel_texturegrad_derivatives_deep）
 - 技术标签：纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Deform - square tunnel 是一个Deform - square tunnel 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个 2D 方形 tunnel 平面变形 shader。它把屏幕像素映射到 (depth, angle) 纹理坐标：1/r 产生向中心延伸的深度，atan 产生环绕墙面的坐标，高阶 Lp norm 让圆形 tunnel 变成方形 tunnel。为了解决 atan 分支导致的纹理导数不连续，它使用 textureGrad，用折叠后的角度坐标计算导数、用原始坐标采样颜色，从而修复接缝 mip artifact。 在学习地图里，它是“为什么 shader 需要理解导数”的案例。很多平面变形效果不是公式本身错，而是隐式纹理梯度不适合不连续坐标。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：53 - GLSL 字节数：2996 - 主要函数名：mainImage - bufferReads: 0 - textureSamples: 1 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 2 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/95b90082f799f48677b4f206d856ad572f1d178c676269eac6347631d4447258.jpg | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+屏幕坐标先归一化到中心： 角度坐标来自： 圆形 tunnel 可直接用 length(p) 作为半径；当前 SHAPE=1 使用 square-ish 半径： 这相当于 Lp norm，p 的指数很高时，等距线趋近方形。指数 8 让 tunnel 横截面比圆更接近方形，但边角仍然有一点圆润。 纹理坐标： 0.3/r 让越靠中心的点采样越远处的纹理，相当于沿隧道深度前进；0.2*iTime 让隧道向前移动；a/kPi 是环绕墙面的角度坐标。 如果直接： 在 atan 分支处，uv.y 会突然跳变，GPU 自动估算的 dFdx/dFdy 会认为纹理坐标变化极大，选择错误 mip 层，产生接缝。 修复版构造了一个只用于导数的 uv2： atan(p.y,abs(p.x)) 把左右两侧折到没有分支跳变的一侧，用它计算导数；真正采样坐标仍然是原始 uv。也就是说颜色位置正确，mip/过滤梯度更合理。最后 col *= r 让隧道中心变暗，增强深度。
 
 **独特亮点**
 
-把外部纹理/音频/视频等输入当作可替换资源层。；2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。；技术实现/几何生成/SDF_Raymarching；技术实现/音视频与输入/音乐 FFT
+atan + 1/r 是 tunnel/极坐标变形的基本公式。；高阶 Lp norm 可以把圆形距离平滑推向方形距离。；纹理坐标不连续时，隐式导数会影响 mip 选择。；textureGrad 允许采样坐标和导数坐标分离。；对称折叠坐标可用于构造连续导数。
 
 **学习动作**
 
@@ -2296,17 +2290,13 @@ Deform - square tunnel 是一个Deform - square tunnel 相关的程序视觉效�
 
 **对照阅读**
 
-#959 Light Circles / 太空、星云或天体视觉效果、#854 Hexagon X5 / 以程序几何为核心的三维 shader、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader
+#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#854 Hexagon X5 / log-polar 六边形 Truchet 图案 shader、#552 Waves / 极简发光波形 shader、#959 Light Circles / 太空、星云或天体视觉效果
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000127-Ms2SWW-Deform_-_square_tunnel/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 这不是真实 3D 隧道，不能处理几何遮挡或灯光。
+- 修复主要针对 atan 分支接缝，其他变形仍需单独分析导数。
+- tunnel 质感强依赖外部墙面纹理。
 
 ### #179 Fovea detector / 用于观察中央凹视觉范围的感知实验 shader
 
@@ -2414,7 +2404,7 @@ Light Circles 是一个太空、星云或天体视觉效果。代码结构属于
 
 **对照阅读**
 
-#841 Deform - square tunnel / Deform - square tunnel 相关的程序视觉效果、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#429 Smooth Noise Contours / 单 pass 的抗锯齿噪声等高线 shader
+#841 Deform - square tunnel / 2D 方形 tunnel 平面变形 shader、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#429 Smooth Noise Contours / 单 pass 的抗锯齿噪声等高线 shader
 
 **边界与注意**
 

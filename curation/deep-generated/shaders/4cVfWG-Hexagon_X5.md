@@ -8,68 +8,103 @@ source_url: https://www.shadertoy.com/view/4cVfWG
 local_folder: assets/love-top-1000/000125-4cVfWG-Hexagon_X5
 thumbnail: assets/love-top-1000/000125-4cVfWG-Hexagon_X5/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/4cVfWG-Hexagon_X5.md
+deep_status: reviewed_visual_and_code_hex_truchet_log_polar_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Hexagon X5 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+画面像一张木质/金属质感的六边形装饰盘：外圈是蜂窝状橙色六边形底板，内层有奶油色线条、圆点和弧段沿着螺旋向中心收缩，整体形成强烈的万花筒/曼陀罗图案。虽然标签里有 3D/Raymarching 的想法，但当前代码本质是 2D 程序图案，不是三维 raymarch。
 
-原始标签包括：2d, hexagon, truchet, wood, pattern, tiles。
+它的亮点是把两件事组合得很漂亮：六边形 tile 系统负责局部图案，log-polar 坐标负责整体螺旋缩放。局部每个六边形里画 Truchet 式的线段、圆弧或圆点；全局用 `-vec2(log(length(uv)), atan(...))` 把平面变成向中心无限递归的极坐标图案。
 
-原始描述线索：Playing in 2D for something I want to make in 3D/Raymarching. Then got caught up in the polar coords thing, and said - that's a neat design!
+这个 shader 适合放在“平铺图案与极坐标变换”章节。它说明 2D 程序纹理的高级感往往来自“局部 tile 规则 + 全局坐标变换 + 材质纹理”三层叠加。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+依赖输入：`iChannel0` 是木纹/噪声类纹理，用于六边形底板的材质调制。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+第一步是坐标变换。屏幕坐标先归一化，然后转成 log-polar：
 
-主要技术归类为：raymarching: raymarching / sphere tracing；texture-sampling: texture / media sampling。
+```glsl
+uv = -vec2(log(length(uv)), atan(uv.y,uv.x))-((2.*M.xy-R.xy)/R.xy);
+uv /= 3.628;
+uv *= N;
+uv.y += T*.05;
+uv.x += T*.15;
+```
 
-- GLSL 行数：158
-- GLSL 字节数：3989
-- 主要函数名：`draw`, `hash21`, `hexgrid`, `mainImage`, `rot`
+`log(length)` 把径向距离变成线性坐标，越靠中心重复越密；`atan` 把角度变成另一维。时间推动 uv，让图案缓慢旋转/滑动。鼠标偏移直接加到极坐标空间里，可以平移图案的相位。
 
-- bufferReads: 0
-- textureSamples: 1
-- loops: 0
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+六边形网格在 `hexgrid(vec2 uv)` 中完成。它同时测试两套错位矩形网格，选择离当前点更近的中心：
 
-Pass 结构如下：
+```glsl
+vec2 p1 = floor(uv/vec2(1.732,1))+.5;
+vec2 p2 = floor((uv-vec2(1,.5))/vec2(1.732,1))+.5;
+...
+return dot(h1,h1) < dot(h2,h2) ? vec4(h1,p1) : vec4(h2,p2+.5);
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/1f7dca9c22f324751f2a5a59c9b181dfe3b5564a04b724c657732d0bf09c99db.jpg | 0:4dfGRr |
+返回值 `H.xy` 是当前 tile 内局部坐标，`H.zw` 是 tile id。tile id 进入 `hash21`，决定每个六边形里的图案类型和旋转方向。
+
+局部图案由几组距离值构成。`p0/p1/p2` 是相对三个六边形关键点的局部坐标，`d3=length(...)` 用来判断当前点离哪个节点更近，再选择 `pp` 作为主图案参考。基础线宽 `tk` 随 uv 和时间轻微变化：
+
+```glsl
+tk = .14 + .1*sin(uv.x*5.+T);
+```
+
+这让线条有一点呼吸感。
+
+背景六边形边界用六边形 SDF 近似：
+
+```glsl
+float d = max(abs(p.x)*.866025 + abs(p.y)/2., abs(p.y))-(.5-ln);
+```
+
+它在六边形内部采样木纹纹理并染成橙红色，边缘和不同方向叠加明暗，形成像压边 tile 的质感。
+
+`draw(float d,float px,inout vec3 C)` 是统一画线函数。它用当前距离 `d`、线宽 `tk`、描边宽 `ln` 和 `fwidth` 反走样，依次混合暗边、主色、高光和黑色 trim：
+
+```glsl
+float b = abs(d)-tk;
+C = mix(C,C*.25,smoothstep(.1+px,-px,b-.01));
+C = mix(C,clr,smoothstep(px,-px,b));
+C = mix(C,clamp(C+.2,C,vec3(.95)),smoothstep(.01+px,-px,b+.1));
+C = mix(C,trm,smoothstep(px,-px,abs(b)-ln));
+```
+
+不同 `hs` 分支会把 `b/g/t` 设置成直线、圆弧或双圆弧距离。最后三次 `draw(t/g/b)` 和可选的实心圆，构成每个 tile 的 Truchet 图案。
 
 ## 重写简介
 
-Hexagon X5 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 log-polar 六边形 Truchet 图案 shader。它先把屏幕坐标映射到对数极坐标，让普通平铺图案向中心形成螺旋递归；再用双网格最近中心法构造六边形 tile，基于 tile id 随机旋转和选择不同线段/圆弧图案；最后用统一的距离绘制函数加描边、高光、木纹底板和 gamma，形成装饰盘式的复杂图案。
+
+在学习地图里，它是 2D pattern 的进阶案例：局部 tile 规则不复杂，但经过极坐标变换后，整体会呈现远超单个 tile 的复杂度。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 log-polar 坐标。`log(length)` 和 `atan` 是螺旋中心的来源。
+2. 再读 `hexgrid`。它返回局部坐标和 tile id。
+3. 再读 `hash21(id)`。每个 tile 的随机类型和旋转来自 id。
+4. 再读六边形背景 SDF。它负责橙色木纹底板和边缘。
+5. 再读 `draw`。所有线条、圆弧和圆点共用这套描边逻辑。
+6. 最后读不同 `hs` 分支。它们定义 tile 内的 Truchet 变化。
+
+练习时可以先把 log-polar 变换注释掉，只看普通六边形平铺；再固定 `hs`，观察单一 tile 图案；最后调 `tk` 和 `ln`，学习主线宽与描边厚度对装饰感的影响。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。
+- 六边形网格可用两套错位矩形网格比较最近中心实现。
+- tile id hash 是生成 Truchet 变化的核心。
+- 统一的距离绘制函数便于复用描边、暗边和高光。
+- 外部纹理只用于底板材质，主图案仍保持程序化可控。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000125-4cVfWG-Hexagon_X5/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/4cVfWG-Hexagon_X5.md`
-- Local folder: `assets/love-top-1000/000125-4cVfWG-Hexagon_X5`
-- Thumbnail: `assets/love-top-1000/000125-4cVfWG-Hexagon_X5/thumbnail.jpg`
+- 当前是 2D 图案，不是三维 raymarch 结构。
+- 图案类型由硬编码分支控制，扩展 tile 语法需要继续写距离函数。
+- log-polar 中心附近会产生极密重复，细节依赖抗锯齿和分辨率。
+- 木纹材质依赖外部纹理，换资源会改变整体质感。

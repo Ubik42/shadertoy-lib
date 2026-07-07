@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：已深读 39，结构化草稿 4，其他生成/未知 4
+- 整理质量：已深读 40，结构化草稿 3，其他生成/未知 4
 
 高频辅助技术：
 
@@ -161,7 +161,7 @@
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #206 Noise blur / 沿噪声方向场做积分模糊的 2D shader | 3 | 核心 | 把标量噪声映射到角度即可得到连续方向场。；line integral blur 能制造流线、毛发、油画和风场痕迹。；每步更新采样坐标，而不是只沿固定方向采样，会得到弯曲轨迹。；偏… |
-| #862 liquid warp / liquid warp 相关的程序视觉效果 | 2 | 核心 | 用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。 |
+| #862 liquid warp / 基于多层 domain warping 的液态抽象纹理 shader | 2 | 核心 | domain warping 的核心是用噪声结果偏移下一次噪声采样坐标。；多层 warp 场可以分别控制大尺度流向、中尺度卷曲和小尺度细节。；中间场 q/r/g 不只可用于坐标，… |
 | #842 The Eye / 图像后处理或屏幕滤镜效果 | 2 | 案例 | 用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；Bloom、景深、运动模糊、色调映射与风格化后期… |
 
 ### 相机射线与解析几何求交（2）
@@ -223,7 +223,7 @@
 
 **对照阅读**
 
-#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#820 VCR distortion / 单 pass 老录像带劣化滤镜、#862 liquid warp / liquid warp 相关的程序视觉效果、#842 The Eye / 图像后处理或屏幕滤镜效果
+#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#820 VCR distortion / 单 pass 老录像带劣化滤镜、#842 The Eye / 图像后处理或屏幕滤镜效果、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader
 
 **边界与注意**
 
@@ -455,7 +455,7 @@ oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 R
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#862 liquid warp / liquid warp 相关的程序视觉效果、#628 Photoshop blends / GLSL 图层混合公式库
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#628 Photoshop blends / GLSL 图层混合公式库、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader
 
 **边界与注意**
 
@@ -948,7 +948,7 @@ noise(p) 从噪声纹理 iChannel1 采样，并用 iTime 滚动坐标制造时�
 
 **对照阅读**
 
-#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#580 Distorted TV / 电视故障后处理 shader、#514 mpeg artifacts / 视频故障后处理 shader、#862 liquid warp / liquid warp 相关的程序视觉效果
+#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#580 Distorted TV / 电视故障后处理 shader、#514 mpeg artifacts / 视频故障后处理 shader、#860 Video Glitch / Video Glitch 相关的程序视觉效果
 
 **边界与注意**
 
@@ -1138,7 +1138,7 @@ Buffer A 维护一个二维向量场，注释里可以看到 reverse advection�
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#862 liquid warp / liquid warp 相关的程序视觉效果
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#561 when voxels wed pixels / 把 SDF、体素 DDA 和图像排线结合的 shader
 
 **边界与注意**
 
@@ -1213,7 +1213,7 @@ Video Glitch 是一个Video Glitch 相关的程序视觉效果。代码结构属
 
 **对照阅读**
 
-#862 liquid warp / liquid warp 相关的程序视觉效果、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#820 VCR distortion / 单 pass 老录像带劣化滤镜
+#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#820 VCR distortion / 单 pass 老录像带劣化滤镜、#580 Distorted TV / 电视故障后处理 shader
 
 **边界与注意**
 
@@ -1720,7 +1720,7 @@ noise 是简单 value noise。map(vec2 p, float offset) 先用正弦扰动坐标
 
 **对照阅读**
 
-#820 VCR distortion / 单 pass 老录像带劣化滤镜、#862 liquid warp / liquid warp 相关的程序视觉效果、#860 Video Glitch / Video Glitch 相关的程序视觉效果、#580 Distorted TV / 电视故障后处理 shader
+#820 VCR distortion / 单 pass 老录像带劣化滤镜、#860 Video Glitch / Video Glitch 相关的程序视觉效果、#580 Distorted TV / 电视故障后处理 shader、#514 mpeg artifacts / 视频故障后处理 shader
 
 **边界与注意**
 
@@ -1758,7 +1758,7 @@ noise 是简单 value noise。map(vec2 p, float offset) 先用正弦扰动坐标
 
 **对照阅读**
 
-#820 VCR distortion / 单 pass 老录像带劣化滤镜、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#580 Distorted TV / 电视故障后处理 shader、#862 liquid warp / liquid warp 相关的程序视觉效果
+#820 VCR distortion / 单 pass 老录像带劣化滤镜、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#580 Distorted TV / 电视故障后处理 shader、#860 Video Glitch / Video Glitch 相关的程序视觉效果
 
 **边界与注意**
 
@@ -1807,27 +1807,27 @@ Circle & Polygon Lens Flare 是一个图像后处理或屏幕滤镜效果。代�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000133-Xlc3D2-Circle_Polygon_Lens_Flare_/thumbnail.jpg
 
-### #862 liquid warp / liquid warp 相关的程序视觉效果
+### #862 liquid warp / 基于多层 domain warping 的液态抽象纹理 shader
 
 - 原站：https://www.shadertoy.com/view/wtXXD2
 - 深读：[doc](../../../deep-generated/shaders/wtXXD2-liquid_warp.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 核心，优先级 88
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_domain_warp_fbm_liquid_deep）
 - 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Bloom_Glow、色调映射
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-liquid warp 是一个liquid warp 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、postprocess / screen filter、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 fbm、hash2、mainImage、noise、pattern 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个基于多层 domain warping 的液态抽象纹理 shader。它用纹理 value noise 构造 fbm，再用 q、r、g 三层 fbm 向量场逐级扭曲输入坐标，最终生成卷曲的主噪声；颜色由主噪声和中间 warp 场共同控制，并在特定噪声阈值处压出暗线，最后叠加对比和暗角。结果像油墨、烟雾和流体混合的动态纹理。 在学习地图里，它是 domain warping 的基础范例。它能帮助学习者理解：自然的流动感不是来自单次噪声，而是来自“用噪声移动采样位置，再采样噪声”的递归结构。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：82 - GLSL 字节数：2689 - 主要函数名：fbm, hash2, mainImage, noise, pattern - bufferReads: 0 - textureSamples: 4 - loops: 0 - noiseMentions: 25 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 fbm、hash2、mainImage、noise、pattern 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+noise(vec2 x) 是 value noise。它把坐标拆成整数格 p 和小数 f，用 f*f*(3-2f) 做平滑插值，再从 iChannel0 的四个邻点取值： fbm 叠加 6 层 noise，每层用矩阵 mtx 旋转/缩放坐标，权重从 0.5 递减到 0.015625。旋转矩阵让噪声 octave 不都沿同一方向排列，避免网格感。 核心在 pattern： 这是一条三层域扭曲链： | 层 | 含义 | 作用 | |---|---|---| | q | 第一层 fbm 向量场 | 提供大尺度流向 | | r | 用 q 扭曲后的 fbm | 形成二级卷曲 | | g | 用 r 扭曲后的 fbm | 生成更细的液态拉丝 | | return | 用 g 扭曲最终 fbm | 得到主图案标量 | 时间 t 以不同倍率加入 r/g/最终层，因此不同尺度的纹理以不同速度流动。fragCoord * .004 让噪声工作在像素坐标的低频空间。 颜色不是单一渐变，而是利用 noise、q、r、g 多个中间量混色。主 noise 在青绿和黄绿之间插值；dot(q,q) 引入暗红；g.y 加蓝；r.g 加深红；g.x 加绿色。这样颜色和不同尺度的扭曲场绑定，画面会有多层色彩结构。 暗线来自两个窄 smoothstep 区间： 这些表达式只在 noise 接近某些阈值时变强，像等值线一样压出深色边界。最后 col *= noise*2.0 提升对比度，暗角用 uv.x*uv.y*(1-uv.x)*(1-uv.y) 的经典 vignette 公式完成。
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。
+domain warping 的核心是用噪声结果偏移下一次噪声采样坐标。；多层 warp 场可以分别控制大尺度流向、中尺度卷曲和小尺度细节。；中间场 q/r/g 不只可用于坐标，也可用于颜色。；阈值 smoothstep 能把连续噪声变成类似墨线的边界。；简单暗角能把满屏抽象纹理收束成更完整的画面。
 
 **学习动作**
 
@@ -1837,17 +1837,13 @@ liquid warp 是一个liquid warp 相关的程序视觉效果。代码结构属�
 
 **对照阅读**
 
-#860 Video Glitch / Video Glitch 相关的程序视觉效果、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#820 VCR distortion / 单 pass 老录像带劣化滤镜、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...
+#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#820 VCR distortion / 单 pass 老录像带劣化滤镜、#860 Video Glitch / Video Glitch 相关的程序视觉效果、#580 Distorted TV / 电视故障后处理 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000125-wtXXD2-liquid_warp/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 fbm、hash2、mainImage、noise、pattern 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 这不是物理流体模拟，没有速度场守恒或压力求解。
+- 纹理噪声依赖 iChannel0，资源不同会影响基础颗粒。
+- 颜色参数偏手调，换主题需要重新设计混色逻辑。
 
 ### #435 Playing around shader / 实验性 buffer 光斑/分形后处理 shader
 
@@ -1917,7 +1913,7 @@ The Eye 是一个图像后处理或屏幕滤镜效果。代码结构属于 singl
 
 **对照阅读**
 
-#410 Bokeh Paralax / 程序化 2D bokeh 背景、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#862 liquid warp / liquid warp 相关的程序视觉效果、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...
+#410 Bokeh Paralax / 程序化 2D bokeh 背景、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader
 
 **边界与注意**
 

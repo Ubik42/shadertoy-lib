@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Voronoi - smooth 是一个Voronoi - smooth 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellu… | [doc](../../../deep-generated/shaders/ldB3zc-Voronoi_-_smooth.md) |
 | #974 Noise Holes / Noise Holes 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Noise Holes 是一个Noise Holes 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shadi… | [doc](../../../deep-generated/shaders/XdyXz3-Noise_Holes.md) |
 | #944 Snowy / 程序化自然地形或植被场景 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Snowy 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular。它基本依靠 GLSL 程序生成画面，没有检… | [doc](../../../deep-generated/shaders/4dl3R4-Snowy.md) |
 | #861 Gradient Flow / 程序化水体或海面效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Gradient Flow 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外… | [doc](../../../deep-generated/shaders/wdyczG-Gradient_Flow.md) |
@@ -70,7 +69,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：已深读 41，结构化草稿 5，其他生成/未知 0
+- 整理质量：已深读 42，结构化草稿 4，其他生成/未知 0
 
 高频辅助技术：
 
@@ -103,7 +102,7 @@
 | #491 Voronoi - basic / 最小 2D Voronoi/Worley 教学 shader | 1 | 教程 | 基础 Voronoi 只需当前 cell 周围 3x3 feature points。；返回距离和 cell ID，可以同时做边界/中心效果和随机配色。；让 feature po… |
 | #77 Voronoi - distances / 正确计算 Voronoi 细胞内部距离和边界的教学 shader | 2 | 教程 | 普通 Worley 最近点距离不等于 cell 边界距离，做边线要二次扫描。；特征点、边界、内部等距线可以从同一组距离数据分层着色。；这是高价值基础样本，适合进入“几何距离/程序… |
 | #403 Warping - procedural 4 / 经典 2D FBM domain warping 示例 | 3 | 教程 | 嵌套 fbm2 是生成复杂有机纹理的核心模板。；只要多采样两次邻域，就能给纯 2D 噪声加出类似法线/浮雕的方向感。；调色应独立于 warp 结构，便于把同一纹理换成岩浆、木纹、… |
-| #906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果 | 1 | 教程 | 用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；Hash、随机、噪声与 fBM：理解 shade… |
+| #906 Voronoi - smooth / smooth Voronoi 教学 shader | 1 | 教程 | Voronoi 的本质是“遍历邻域特征点并聚合距离”。；把 min 换成 smooth-min，可以改善边界连续性和 aliasing。；同一 smooth-min 权重可同时用… |
 | #808 Voronoi - metrics / 展示 Voronoi 距离度量影响的基础 shader | 1 | 教程 | 改 Voronoi metric 可以得到完全不同的图案风格。；F2-F1 是画 cell 边界、裂缝、泡沫膜的常用信号。；feature point 动画可让 cell 有流动… |
 
 ### 读 ShaderToy 工程、拆函数与调试（8）
@@ -398,7 +397,7 @@ domain warping 的关键是“用噪声坐标去采样另一个噪声”，而�
 
 **对照阅读**
 
-#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果、#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader
+#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader、#474 Fractal Tiling / 六层随机 cell tiling
 
 **边界与注意**
 
@@ -702,7 +701,7 @@ MIT 许可的 3D simplex noise 教学 shader。它完整实现 random3、skew/un
 
 **对照阅读**
 
-#126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果、#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader
+#126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader、#535 Rounded Voronoi Borders / 圆角 Voronoi 边界材质
 
 **边界与注意**
 
@@ -778,7 +777,7 @@ fbm(p + fbm(p + fbm(p))) 是生成柔软有机纹理的经典结构。；噪声�
 
 **对照阅读**
 
-#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果、#441 Quasi Infinite Zoom Voronoi / Voronoi 版 quasi infinite zoom s...、#927 Beautypi / Beautypi 相关的程序视觉效果
+#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#906 Voronoi - smooth / smooth Voronoi 教学 shader、#441 Quasi Infinite Zoom Voronoi / Voronoi 版 quasi infinite zoom s...、#927 Beautypi / Beautypi 相关的程序视觉效果
 
 **边界与注意**
 
@@ -853,7 +852,7 @@ Simplex noise 的核心是 skew lattice、选择 simplex 三角形、顶点梯�
 
 **对照阅读**
 
-#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#741 Noise Flow Lines / 二维噪声流线实时近似方案、#634 Rorschach test / 镜像阈值噪声生成墨迹图案的 shader
+#906 Voronoi - smooth / smooth Voronoi 教学 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#741 Noise Flow Lines / 二维噪声流线实时近似方案、#634 Rorschach test / 镜像阈值噪声生成墨迹图案的 shader
 
 **边界与注意**
 
@@ -975,27 +974,27 @@ nrand(n) 是基础 hash：fract(sin(dot(n,vec2(...)))*43758.5453)，输出 [0,1)
 - histogram 为了可视化每像素循环 1024 次，不应照搬到实时材质路径。
 - n2rand_faster 是否更快取决于目标平台的 RNG 和 inversesqrt 成本。
 
-### #906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果
+### #906 Voronoi - smooth / smooth Voronoi 教学 shader
 
 - 原站：https://www.shadertoy.com/view/ldB3zc
 - 深读：[doc](../../../deep-generated/shaders/ldB3zc-Voronoi_-_smooth.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 教程，优先级 94
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_smooth_voronoi_min_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Bloom_Glow、色调映射、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Voronoi - smooth 是一个Voronoi - smooth 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 hash1、hash2、mainImage、voronoi 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个 smooth Voronoi 教学 shader。它遍历周围 25 个 cell 特征点，计算到每个点的距离和 cell 颜色；不是使用不连续的 min 选最近点，而是用带宽度参数 w 的 smooth-min 同时融合距离和颜色。画面左侧使用近似 hard min，右侧使用 smooth min，并用三行展示距离、颜色和形体感的差异。 在学习地图里，它是学习 Worley/Voronoi 噪声时必须读的案例之一。它把“为什么普通 Voronoi 边界硬”和“如何让 cell 边界可控地软化”讲得很清楚。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；postprocess: postprocess / screen filter。 - GLSL 行数：76 - GLSL 字节数：3247 - 主要函数名：hash1, hash2, mainImage, voronoi - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 5 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 hash1、hash2、mainImage、voronoi 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+基础 hash 函数有两个：hash1 输出标量，hash2 输出二维随机偏移。voronoi(vec2 x,float w) 先把输入坐标拆成格子整数部分 n 和格内小数部分 f： 然后遍历当前格周围 [-2,2] 的 25 个候选 cell。每个候选 cell 用 hash2(n+g) 生成特征点偏移，并随时间做正弦动画： 普通 Voronoi 会把 m.x=min(m.x,d)，并把颜色设置为最近 cell 的颜色。这里使用平滑版本： w 是平滑宽度。h 根据当前最近距离 m.x 和新候选距离 d 的差决定混合比例。后面的 h*(1-h)*w/(1+3w) 是 smooth-min 的修正项，让距离在过渡区产生更圆润的融合，而不是简单线性混色。颜色 m.yzw 也用同样逻辑平滑混合，因此 cell 边界颜色不再突变。 mainImage 使用屏幕 x 中线比较两种 w： 左边 w=0.001 近似普通 hard Voronoi，右边 w=0.3 是明显平滑版本。输出颜色先 sqrt 做 gamma，再按 y 分三行可视化： 下方一行更强调距离场起伏，中间一行更接近纯 cell 颜色，上方一行强调 cell 中心暗点与边界过渡。黑色分隔线由 smoothstep(abs(p.y-...)) 和 abs(p.x-c) 生成。
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；Hash、随机、噪声与 fBM：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。；技术实现/几何生成/SDF_Raymarching
+Voronoi 的本质是“遍历邻域特征点并聚合距离”。；把 min 换成 smooth-min，可以改善边界连续性和 aliasing。；同一 smooth-min 权重可同时用于距离和颜色，保持视觉一致。；分屏对照是讲解程序纹理算法的有效方式。；w 是美术控制参数，不只是抗锯齿参数。
 
 **学习动作**
 
@@ -1005,17 +1004,13 @@ Voronoi - smooth 是一个Voronoi - smooth 相关的程序视觉效果。代码�
 
 **对照阅读**
 
-#927 Beautypi / Beautypi 相关的程序视觉效果、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#944 Snowy / 程序化自然地形或植被场景、#126 Voronoise / Voronoi 与噪声之间的连续泛化函数
+#927 Beautypi / Beautypi 相关的程序视觉效果、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000121-ldB3zc-Voronoi_-_smooth/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 hash1、hash2、mainImage、voronoi 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 5x5 邻域比常见 3x3 更稳但更贵。
+- smooth-min 会改变原始 Voronoi 的精确边界，不适合需要硬 cell ID 的场景。
+- 这里只展示 2D Voronoi，3D 体纹理需要更高采样成本。
 
 ### #279 Noise animation - Lava / 基于 flow noise 的二维熔岩动画
 
@@ -1161,7 +1156,7 @@ Infinite zoom 可理解为多层 fBm：频率随时间放大，振幅反向衰�
 
 **对照阅读**
 
-#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果、#474 Fractal Tiling / 六层随机 cell tiling
+#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#474 Fractal Tiling / 六层随机 cell tiling、#944 Snowy / 程序化自然地形或植被场景
 
 **边界与注意**
 
@@ -1540,7 +1535,7 @@ Image pass 的核心是 Cells(p, move, numCells, count, blur)。它在当前网�
 
 **对照阅读**
 
-#453 Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle...、#791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例
+#453 Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle...、#791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#906 Voronoi - smooth / smooth Voronoi 教学 shader、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例
 
 **边界与注意**
 
@@ -1730,7 +1725,7 @@ Noise Holes 是一个Noise Holes 相关的程序视觉效果。代码结构属�
 
 **对照阅读**
 
-#681 Blocks / 纹理化二维 Voronoi 方块 shader、#412 Vorocracks marble / Voronoi 裂纹 marble 纹理、#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡
+#681 Blocks / 纹理化二维 Voronoi 方块 shader、#412 Vorocracks marble / Voronoi 裂纹 marble 纹理、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#944 Snowy / 程序化自然地形或植被场景
 
 **边界与注意**
 
@@ -1810,7 +1805,7 @@ Snowy 是一个程序化自然地形或植被场景。代码结构属于 single 
 
 **对照阅读**
 
-#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#861 Gradient Flow / 程序化水体或海面效果、#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果
+#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#861 Gradient Flow / 程序化水体或海面效果、#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader
 
 **边界与注意**
 
@@ -1852,7 +1847,7 @@ Snowy 是一个程序化自然地形或植被场景。代码结构属于 single 
 
 **对照阅读**
 
-#944 Snowy / 程序化自然地形或植被场景、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果
+#944 Snowy / 程序化自然地形或植被场景、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#861 Gradient Flow / 程序化水体或海面效果
 
 **边界与注意**
 
@@ -1932,7 +1927,7 @@ Beautypi 是一个Beautypi 相关的程序视觉效果。代码结构属于 sing
 
 **对照阅读**
 
-#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果、#944 Snowy / 程序化自然地形或植被场景、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#861 Gradient Flow / 程序化水体或海面效果
+#906 Voronoi - smooth / smooth Voronoi 教学 shader、#944 Snowy / 程序化自然地形或植被场景、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#861 Gradient Flow / 程序化水体或海面效果
 
 **边界与注意**
 

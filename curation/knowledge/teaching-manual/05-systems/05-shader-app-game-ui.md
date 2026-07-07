@@ -76,15 +76,15 @@
 | 技术实现/运行能力/依赖外部媒体 | 39 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 38 |
 | 技术实现/运行能力/可完整预览 | 37 |
-| 技术实现/几何生成/SDF_Raymarching | 36 |
-| 技术实现/音视频与输入/纹理采样 | 35 |
+| 技术实现/音视频与输入/纹理采样 | 36 |
+| 技术实现/几何生成/SDF_Raymarching | 33 |
 | 技术实现/音视频与输入/鼠标 | 29 |
 | 技术实现/状态与模拟/多 Pass 管线 | 29 |
 | 技术实现/音视频与输入/键盘 | 23 |
 | 技术实现/状态与模拟/反馈 Buffer | 23 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 18 |
-| 技术实现/渲染与材质/法线_阴影_AO | 16 |
-| 技术实现/音视频与输入/音乐 FFT | 16 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 17 |
+| 技术实现/渲染与材质/法线_阴影_AO | 17 |
+| 技术实现/程序信号/Hash_随机 | 16 |
 
 ## 技术簇与合并阅读
 
@@ -105,7 +105,7 @@
 
 ### 2D 形状函数、mask 与抗锯齿（16）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/曲线_线段距离。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -1931,7 +1931,7 @@ abs(iMouse.zw) 才是点击位置，符号位承载状态。；交互调试时�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 教程，优先级 89
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_procedural_segment_font_pangram_deep）
-- 技术标签：2D 形状函数、mask 与抗锯齿、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：2D 形状函数、mask 与抗锯齿、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、SDF_Raymarching、纹理采样、Bloom_Glow、CRT_Glitch_扫描线、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2233,7 +2233,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 案例，优先级 88
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_procedural_rune_line_font_deep）
-- 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Bloom_Glow、色调映射
+- 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、曲线_线段距离、纹理采样、色调映射、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
 **为什么读它**
@@ -2347,7 +2347,7 @@ SDF 字体可以在字形之间插值，得到比 bitmap crossfade 更有形变�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 案例，优先级 84
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_matrix_font_atlas_rain_deep）
-- 技术标签：纹理、Cubemap、视频与外部媒体、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：纹理、Cubemap、视频与外部媒体、风格化插画、海报、笔触与非真实感渲染、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
 **为什么读它**
@@ -2385,7 +2385,7 @@ text(vec2 fragCoord) 先把屏幕像素划成 16x16 的字符格： uv 是当前
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 案例，优先级 84
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_perspective_font_atlas_code_wall_deep）
-- 技术标签：纹理、Cubemap、视频与外部媒体、Hash、随机、噪声与 fBM、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Hash_随机
+- 技术标签：纹理、Cubemap、视频与外部媒体、Hash、随机、噪声与 fBM、风格化插画、海报、笔触与非真实感渲染、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
