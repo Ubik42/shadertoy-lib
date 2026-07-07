@@ -204,7 +204,7 @@
 | 41 | Warping - procedural 2 / IQ 的 domain warping 教学型 shader | 3 | tutorial | 一个 IQ 的 domain warping 教学型 shader。它用多层 fbm 输出去扭曲下一层 fbm 的输入坐标，生成类似大理石、烟雾和流体颜料的连续纹理，再用手动导数法线做浅浮雕光照。适合学习程序纹理中“噪声驱动噪声”的域扭曲。 | [doc](../../deep-generated/shaders/lsl3RH-Warping_-_procedural_2.md) |
 | 117 | Warping - procedural 1 / 经典二维域扭曲纹理 | 3 | tutorial | 一个经典二维域扭曲纹理。它用多层 fbm 先生成低频偏移，再用偏移后的坐标生成二级位移和最终强度场，配合差分法线与调色，把纯噪声变成类似大理石、云纹或流体褶皱的程序图案。 | [doc](../../deep-generated/shaders/4s23zz-Warping_-_procedural_1.md) |
 | 453 | Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle... | 4 | reference | 一个用于体积云的 tileable 3D Perlin-Worley noise 生成器和诊断视图。它把多个三维噪声通道打包到 2D buffer 的 RGBA 中，通过鼠标切换切片，展示 Perlin-Worley 主体形状和高频 Worley 侵蚀纹理如何组合成云体密度。 | [doc](../../deep-generated/shaders/3dVXDc-Tileable_Perlin-Worley_3D.md) |
-| 885 | Noise - simplex - 2D / Noise - simplex - 2D 相关的程序视觉效果 | 1 | tutorial | Noise - simplex - 2D 是一个Noise - simplex - 2D 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖… | [doc](../../deep-generated/shaders/Msf3WH-Noise_-_simplex_-_2D.md) |
+| 885 | Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例 | 1 | tutorial | 二维 simplex noise 与四层分形噪声教学案例。它用极短 GLSL 展示 simplex lattice 的 skew/unskew、三角形顶点梯度插值和 h^4 权重衰减，并用左右分屏比较单层高频噪声与四 octave fBM 的视觉差异。适合作为程序纹理、云雾、水面和地形扰动的基础函数条目。 | [doc](../../deep-generated/shaders/Msf3WH-Noise_-_simplex_-_2D.md) |
 | 77 | Voronoi - distances / 正确计算 Voronoi 细胞内部距离和边界的教学 shader | 2 | tutorial | 一个正确计算 Voronoi 细胞内部距离和边界的教学 shader。它先找到最近特征点，再用最近点与邻居点的中垂线计算 cell 内部到边界的真实距离，从而得到不退化的灰色等距线和精确黄色边界。 | [doc](../../deep-generated/shaders/ldl3W8-Voronoi_-_distances.md) |
 | 94 | Base warp fBM / domain-warped fBM 基础纹理 | 2 | tutorial | 一个 domain-warped fBM 基础纹理。它用嵌套 fbm 反复扭曲采样坐标，让普通 value noise 变成流动的粉紫云雾/液体纹理，并用自定义 colormap 映射成高饱和色块。 | [doc](../../deep-generated/shaders/tdG3Rd-Base_warp_fBM.md) |
 | 324 | noise distributions / 随机分布教学 shader | 2 | tutorial | 一个随机分布教学 shader。它比较均匀随机、两个样本平均、四个样本平均和八个样本平均产生的纹理与直方图，展示如何从 uniform noise 构造 triangular/近似 Gaussian noise。 | [doc](../../deep-generated/shaders/4ssXRX-noise_distributions.md) |
@@ -227,7 +227,7 @@
 | 41 | Warping - procedural 2 / IQ 的 domain warping 教学型 shader | Hash、随机、噪声与 fBM | 3 | tutorial | 96 | [doc](../../deep-generated/shaders/lsl3RH-Warping_-_procedural_2.md) |
 | 117 | Warping - procedural 1 / 经典二维域扭曲纹理 | Hash、随机、噪声与 fBM | 3 | tutorial | 96 | [doc](../../deep-generated/shaders/4s23zz-Warping_-_procedural_1.md) |
 | 453 | Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle... | Hash、随机、噪声与 fBM | 4 | reference | 96 | [doc](../../deep-generated/shaders/3dVXDc-Tileable_Perlin-Worley_3D.md) |
-| 885 | Noise - simplex - 2D / Noise - simplex - 2D 相关的程序视觉效果 | Hash、随机、噪声与 fBM | 1 | tutorial | 95 | [doc](../../deep-generated/shaders/Msf3WH-Noise_-_simplex_-_2D.md) |
+| 885 | Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例 | Hash、随机、噪声与 fBM | 1 | tutorial | 95 | [doc](../../deep-generated/shaders/Msf3WH-Noise_-_simplex_-_2D.md) |
 | 77 | Voronoi - distances / 正确计算 Voronoi 细胞内部距离和边界的教学 shader | Hash、随机、噪声与 fBM | 2 | tutorial | 95 | [doc](../../deep-generated/shaders/ldl3W8-Voronoi_-_distances.md) |
 | 94 | Base warp fBM / domain-warped fBM 基础纹理 | Hash、随机、噪声与 fBM | 2 | tutorial | 95 | [doc](../../deep-generated/shaders/tdG3Rd-Base_warp_fBM.md) |
 | 324 | noise distributions / 随机分布教学 shader | Hash、随机、噪声与 fBM | 2 | tutorial | 95 | [doc](../../deep-generated/shaders/4ssXRX-noise_distributions.md) |

@@ -8,68 +8,67 @@ source_url: https://www.shadertoy.com/view/Msf3WH
 local_folder: assets/love-top-1000/000122-Msf3WH-Noise_-_simplex_-_2D
 thumbnail: assets/love-top-1000/000122-Msf3WH-Noise_-_simplex_-_2D/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_simplex_noise_2d
 draft_source: curation/generated/shaders/Msf3WH-Noise_-_simplex_-_2D.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Noise - simplex - 2D 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+缩略图是灰度噪声教学图，竖线把画面分成左右两部分。左侧是高频单层 simplex noise，可看到密集的斑驳细胞和梯度变化；右侧是更柔和的四 octave fractal noise，尺度更大，更接近云雾、烟、地形底纹这类自然纹理。
 
-原始标签包括：procedural, 2d, noise, perlin。
-
-原始描述线索：Simplex Noise. Potentially cheaper than "Value Noise" and "Gradient Noise" (especially when extrapoalted to 3D).
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+这个 shader 不是“完成作品”，而是基础函数教材。它清楚展示了 simplex noise 的单 octave 输出和 fBM 叠加后的差异，适合作为后续云、火、水面、材质扰动、地形高度等主题的前置知识。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+这是一个极小的单 Image pass，无外部资源依赖，并在源码开头标注 MIT License。核心只有 `hash`、`noise` 和 `mainImage`。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding。
+`noise` 函数实现 2D simplex noise：
 
-- GLSL 行数：74
-- GLSL 字节数：2908
-- 主要函数名：`hash`, `mainImage`, `noise`
+- `K1 = (sqrt(3)-1)/2`、`K2 = (3-sqrt(3))/6` 用于把正方格 skew 到 simplex lattice。
+- `i = floor(p + (p.x+p.y)*K1)` 找到当前 simplex cell。
+- `a`、`b`、`c` 是到三角形三个顶点的局部 offset；`step(a.y,a.x)` 决定当前点落在三角形的哪一半。
+- `hash(i+...)` 为每个顶点生成伪随机梯度方向。
+- `h = max(0.5 - distance², 0)` 是紧支撑权重，`h^4 * dot(offset, gradient)` 累加三个顶点贡献。
+- 最后乘 `70.0` 把结果归一到较可用的幅度范围。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 0
-- noiseMentions: 19
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 3
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+`mainImage` 左侧 `p.x < 0.6` 直接画 `noise(16.0*uv)`，右侧把 uv 放大后用矩阵 `mat2(1.6,1.2,-1.2,1.6)` 连续旋转/缩放，按 `0.5, 0.25, 0.125, 0.0625` 四个权重叠加成 fractal noise。`smoothstep(abs(p.x-0.6))` 只是画出中间分隔线。
 
 ## 重写简介
 
-Noise - simplex - 2D 是一个Noise - simplex - 2D 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+二维 simplex noise 与四层分形噪声教学案例。它用极短 GLSL 展示 simplex lattice 的 skew/unskew、三角形顶点梯度插值和 `h^4` 权重衰减，并用左右分屏比较单层高频噪声与四 octave fBM 的视觉差异。适合作为程序纹理、云雾、水面和地形扰动的基础函数条目。
+
+## 教学拆解
+
+建议按三步学习：
+
+1. 先只读 `hash`：它不是高质量随机库，只是把整数格点映射到二维伪随机梯度，便于最小示例运行。
+2. 再读 `noise` 的 simplex cell 划分：和 value noise / classic gradient noise 不同，2D simplex 每次只需要 3 个顶点贡献，而不是方格 4 个角。
+3. 最后读右侧 fBM：单层 noise 是基础材料，真正自然纹理通常来自多 octave 叠加、频率递增和幅度递减。
+
+这个案例也适合讲“函数库 shader”的价值：它本身画面简单，但后续大量复杂 shader 的自然细节都能追溯到类似函数。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- Simplex noise 的核心是 skew lattice、选择 simplex 三角形、顶点梯度点乘和紧支撑权重。
+- 单 octave 可用于高频粗糙度、扰动和细节；多 octave fBM 更适合云、烟、地形和材质底色。
+- fBM 每层用旋转/缩放矩阵更新坐标，可以减少明显轴向重复。
+- 基础噪声函数最好无纹理依赖，便于复制到其他 shader、离线工具或生成器中。
+- 教学时把单层和 fBM 分屏显示，比直接给最终云/火效果更容易理解贡献来源。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000122-Msf3WH-Noise_-_simplex_-_2D/thumbnail.jpg
-- no external media dependency detected
+- `hash` 注释也写了“replace this by something better”，它足够教学，但不是最高质量梯度随机。
+- 这里只输出标量噪声，没有提供解析导数、tileable 版本、周期控制或 3D/4D 扩展。
+- 没有抗锯齿或 bandlimit 处理，高频缩放过大时可能闪烁或 alias。
+- 视觉只是函数预览，不包含真实材质、光照或场景构图。
+- 源码是 MIT License，可作为函数学习参考；复用时应保留版权和许可说明。
 
-## 后续复查重点
+## 二次复查记录
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/Msf3WH-Noise_-_simplex_-_2D.md`
-- Local folder: `assets/love-top-1000/000122-Msf3WH-Noise_-_simplex_-_2D`
-- Thumbnail: `assets/love-top-1000/000122-Msf3WH-Noise_-_simplex_-_2D/thumbnail.jpg`
+- 复查日期：2026-07-07
+- 队列原因：优先级 95；这是基础程序信号章节中非常重要的 simplex noise 最小样本。
+- 视觉复查：缩略图为左右分屏灰度噪声，左侧高频单层，右侧四 octave fBM，竖线分隔。
+- Pass / 状态结构：单 Image pass，无外部输入、无 buffer feedback。
+- 源码关键点：`hash`、`noise`、`K1/K2`、三顶点 offset、`h*h*h*h` 权重、右侧四 octave fBM 是阅读主轴。
+- 资源判断：没有模型、贴图、音频或视频资源；完全由 GLSL 程序生成。
+- 后续可扩展笔记：拆成“simplex skew lattice”“gradient contribution weighting”“single octave vs fBM”“noise function licensing and reuse”四个技术卡。

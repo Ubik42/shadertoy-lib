@@ -8,69 +8,69 @@ source_url: https://www.shadertoy.com/view/wlBcWc
 local_folder: assets/love-top-1000/000120-wlBcWc-Raytraced_Swept_BSpline_Surfaces
 thumbnail: assets/love-top-1000/000120-wlBcWc-Raytraced_Swept_BSpline_Surfaces/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_bspline_quartic_surface
 draft_source: curation/generated/shaders/wlBcWc-Raytraced_Swept_BSpline_Surfaces.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Raytraced Swept BSpline Surfaces 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例。
+缩略图是一组透明/半透明的旋转体器皿：左侧玻璃壶带水面，中间红酒杯，右侧深色酒瓶，底部是木纹桌面，背景是模糊环境图。画面的亮点不在模型数量，而在这些器皿轮廓都非常“曲线化”：瓶肩、杯肚、壶颈和内外壁都有连续曲率，能清楚展示 B-spline 旋转曲面的光滑性。
 
-原始标签包括：raytrace, spline, quadratic, quartic。
-
-原始描述线索：Raytracing a surface-of-revolution defined by a 1D quadratic uniform B-spline. This involves the solving of a quartic equation. I used Shane's generalised quartic solver and added some tricks on top to improve the precision and numerical stability.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它应归入解析几何求交和透明材质渲染，而不是 SDF raymarching。作者开头明确写了“much faster than raymarching”，核心价值正是把 1D 二次 B-spline 轮廓旋转成曲面，并用四次方程直接求交。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass 的解析 ray tracer。几何主体不是 mesh，也不是距离场，而是“1D quadratic uniform B-spline profile + surface of revolution”。每个器皿由一串半径控制点定义，`traceSurface` 每次取连续三个 control points 生成一段二次多项式半径函数，再把这段曲线绕轴旋转成曲面。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+关键函数分工如下：
 
-- GLSL 行数：620
-- GLSL 字节数：19022
-- 主要函数名：`absmax`, `applyCoeffs`, `box`, `coeffsForCP`, `intersectCylinder`, `intersectSection`, `mainImage`, `render`, `rotX`, `rotY`, `rotZ`, `sampleEnv`, `solve_cubic`, `solve_quadric`, `solve_quartic`, `traceScene`, `traceSurface`
+- `coeffsForCP` 和 `applyCoeffs`：把二次 uniform B-spline 的三点局部支撑转成当前 section 的二次多项式半径 `r(z)`。
+- `intersectSection`：对某一段旋转曲面做 ray intersection。方程本质是射线到旋转轴的径向距离平方 `d^2` 等于半径函数平方 `(az^2+bz+c)^2`，展开后是四次方程。
+- `solve_quadric`、`solve_cubic`、`solve_quartic`：通用多项式求根。这里还做了 Newton-Raphson 修正，并用反转系数的技巧避免四次项系数在 `dz` 接近 0 时导致灾难性抵消。
+- `intersectCylinder` 和 `box`：提前用 capped cylinder / bounding box 做粗剔除，减少不必要的 quartic 求解。
+- `traceSurface`：按 ray 的 y 方向选择 section 遍历顺序，命中第一个有效 section 后可以 break，因为 section 沿旋转轴有序。
+- `traceScene`：组合酒杯外壁/内壁、酒面、酒瓶外壁/内壁、玻璃壶外壁/内壁和水面，给不同对象分配 `objid`。
+- `render`：用最多 16 次路径深度处理环境采样、Fresnel、折射、全内反射、液体吸收、地面反射和能量衰减。
 
-- bufferReads: 1
-- textureSamples: 5
-- loops: 4
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 28
-- derivativeMentions: 0
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 1:texture /media/a/1f7dca9c22f324751f2a5a59c9b181dfe3b5564a04b724c657732d0bf09c99db.jpg<br>0:cubemap /media/a/94284d43be78f00eb6b298e6d78656a1b34e2b91b34940d02f1ca8b22310e8a0.png<br>2:texture /media/a/cb49c003b454385aa9975733aff4571c62182ccdda480aaba9a8d250014f00ec.png | 0:4dfGRr |
+最有教学价值的部分是 `intersectSection`：它先计算当前二次曲线段的最大半径，用圆柱 bounds 找到可行 t 区间，再在这个区间内解 quartic。求出交点后，法线不是采样估计，而是由旋转方向切线 `tangent_u` 和 profile 切线 `tangent_v` 叉乘得到。
 
 ## 重写简介
 
-Raytraced Swept BSpline Surfaces 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、path tracing / ray tracing。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+解析求交的 B-spline 旋转曲面器皿案例。它用二次 B-spline 控制点定义酒杯、酒瓶和玻璃壶的侧面轮廓，把每段轮廓旋转成曲面后通过四次方程直接求交，再叠加 Fresnel、折射、液体吸收、环境贴图和桌面反射。适合学习“曲线建模如何进入 ray tracing”的完整链路。
+
+## 教学拆解
+
+建议按四步学习：
+
+1. 先读 `traceScene`，把每个 object id 对应到画面里的外壁、内壁、液面和桌面，确认它不是加载模型，而是控制点数组生成形体。
+2. 再读 `traceSurface`，理解 B-spline 的局部性：每个 section 只由三个相邻控制点贡献，沿高度方向分段求交。
+3. 再读 `intersectSection`，重点看 `d² = r(z)²` 如何变成 quartic，以及为什么要先用 bounding cylinder 缩小求解范围。
+4. 最后读 `render` 的 path loop，理解透明器皿如何通过 Fresnel、折射率切换、吸收和环境采样呈现玻璃/酒/水。
+
+这个案例能很好地区分三种程序几何：SDF raymarching 通过距离步进逼近，解析 primitive 直接求闭式交点，而这里是“曲线段旋转后解多项式”。它比普通 sphere/box 求交更难，但比任意 mesh 更容易写成紧凑 shader。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 旋转体器皿很适合用 1D 半径曲线建模；控制点数组比手调大量球/圆柱组合更自然。
+- 对每段曲线先做 bounds，再解精确方程，是复杂解析几何在 shader 里可运行的关键。
+- 当四次方程某个高阶系数接近 0 时，直接归一化会造成数值问题；反转系数并求 `1/t` 是值得记住的稳定性技巧。
+- 内壁可以复用同一套 surface 求交，只要缩小控制点半径并翻转 normal。
+- 透明材质演示需要高频环境和桌面纹理，否则曲面折射/反射的轮廓优势不明显。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000120-wlBcWc-Raytraced_Swept_BSpline_Surfaces/thumbnail.jpg
+- 这套方法适合绕轴旋转的器皿，不适合任意非旋转曲面或复杂拓扑模型。
+- Quartic 求解比 sphere/box 昂贵，数值稳定性依赖 bounds、Newton 修正和足够保守的阈值。
+- 渲染是教育向透明材质近似，没有完整 caustics、粗糙折射、多重重要性采样或真实体积散射。
+- 依赖 cubemap、桌面纹理和 blue-noise/dither 纹理；缺少这些资源时透明效果可读性会下降。
+- 未见明确整体授权条款；源码使用了外部 quartic solver 思路，知识库中按学习索引保存。
 
-## 后续复查重点
+## 二次复查记录
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/wlBcWc-Raytraced_Swept_BSpline_Surfaces.md`
-- Local folder: `assets/love-top-1000/000120-wlBcWc-Raytraced_Swept_BSpline_Surfaces`
-- Thumbnail: `assets/love-top-1000/000120-wlBcWc-Raytraced_Swept_BSpline_Surfaces/thumbnail.jpg`
+- 复查日期：2026-07-07
+- 队列原因：优先级 95；这是少见的“B-spline 曲线建模 + quartic analytic intersection”样本，能补足解析几何章节。
+- 视觉复查：缩略图为玻璃壶、红酒杯、深色酒瓶和木桌；曲面连续、反射折射明显，画面主体是旋转体器皿。
+- Pass / 状态结构：单 Image pass，输入 cubemap、桌面纹理和 blue-noise/dither 纹理。没有 buffer feedback。
+- 源码关键点：`coeffsForCP`、`intersectSection`、`solve_quartic`、`traceSurface`、`traceScene`、`render` 是阅读主轴。
+- 资源判断：没有模型资源；所有器皿由 B-spline 控制点数组程序生成。外部资源用于环境、地面和抖动。
+- 后续可扩展笔记：拆成“B-spline profile to surface of revolution”“quartic ray intersection stability”“transparent vessel material stack”“analytic geometry vs raymarching”四个技术卡。

@@ -56,12 +56,12 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #885 Noise - simplex - 2D / Noise - simplex - 2D 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Noise - simplex - 2D 是一个Noise - simplex - 2D 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、fractal… | [doc](../../../deep-generated/shaders/Msf3WH-Noise_-_simplex_-_2D.md) |
 | #802 A faster triangle noise / A faster triangle noise 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | A faster triangle noise 是一个A faster triangle noise 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shad… | [doc](../../../deep-generated/shaders/4t2SDh-A_faster_triangle_noise.md) |
 | #906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Voronoi - smooth 是一个Voronoi - smooth 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellu… | [doc](../../../deep-generated/shaders/ldB3zc-Voronoi_-_smooth.md) |
 | #808 Voronoi - metrics / Voronoi - metrics 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Voronoi - metrics 是一个Voronoi - metrics 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cel… | [doc](../../../deep-generated/shaders/MdSGRc-Voronoi_-_metrics.md) |
 | #826 Noise 3D Fly Through / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Noise 3D Fly Through 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural no… | [doc](../../../deep-generated/shaders/4ddXW4-Noise_3D_Fly_Through.md) |
 | #974 Noise Holes / Noise Holes 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Noise Holes 是一个Noise Holes 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shadi… | [doc](../../../deep-generated/shaders/XdyXz3-Noise_Holes.md) |
+| #944 Snowy / 程序化自然地形或植被场景 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Snowy 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular。它基本依靠 GLSL 程序生成画面，没有检… | [doc](../../../deep-generated/shaders/4dl3R4-Snowy.md) |
 
 本章学习目标：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：已深读 36，结构化草稿 10，其他生成/未知 0
+- 整理质量：已深读 37，结构化草稿 9，其他生成/未知 0
 
 高频辅助技术：
 
@@ -81,7 +81,7 @@
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 44 |
 | 技术实现/程序信号/Hash_随机 | 35 |
 | 技术实现/程序信号/fBM_多层噪声 | 33 |
-| 技术实现/几何生成/SDF_Raymarching | 20 |
+| 技术实现/几何生成/SDF_Raymarching | 19 |
 | 技术实现/渲染与材质/法线_阴影_AO | 17 |
 | 技术实现/程序信号/Voronoi_Cellular | 15 |
 | 技术实现/程序信号/Domain Warping | 14 |
@@ -248,7 +248,7 @@ Common 文件实现和列出大量 GPU hash/RNG：hashwithoutsine*、pcg3d/pcg4d
 
 **对照阅读**
 
-#613 Noise - value - 2D / 这是一个 2D value noise 教学 shader、#637 Noise - gradient - 2D / gradient noise 教学 shader、#652 3d simplex noise / MIT 许可的 3D simplex noise 教学 shader、#885 Noise - simplex - 2D / Noise - simplex - 2D 相关的程序视觉效果
+#613 Noise - value - 2D / 这是一个 2D value noise 教学 shader、#637 Noise - gradient - 2D / gradient noise 教学 shader、#652 3d simplex noise / MIT 许可的 3D simplex noise 教学 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
 
 **边界与注意**
 
@@ -399,7 +399,7 @@ domain warping 的关键是“用噪声坐标去采样另一个噪声”，而�
 
 **对照阅读**
 
-#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果、#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader、#474 Fractal Tiling / 六层随机 cell tiling
+#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果、#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader
 
 **边界与注意**
 
@@ -475,7 +475,7 @@ domain warping 的关键是“用噪声坐标去采样另一个噪声”，而�
 
 **对照阅读**
 
-#68 Noise animation - Electric / 二维电场噪声动画、#613 Noise - value - 2D / 这是一个 2D value noise 教学 shader、#637 Noise - gradient - 2D / gradient noise 教学 shader、#802 A faster triangle noise / A faster triangle noise 相关的程序视觉效果
+#68 Noise animation - Electric / 二维电场噪声动画、#613 Noise - value - 2D / 这是一个 2D value noise 教学 shader、#637 Noise - gradient - 2D / gradient noise 教学 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
 
 **边界与注意**
 
@@ -551,7 +551,7 @@ Common 是核心，包含 tileable 版本的 gradientNoise、worleyNoise、perli
 
 **对照阅读**
 
-#634 Rorschach test / 镜像阈值噪声生成墨迹图案的 shader、#474 Fractal Tiling / 六层随机 cell tiling、#106 Digital Brain / Voronoi 科技网络纹理、#126 Voronoise / Voronoi 与噪声之间的连续泛化函数
+#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#634 Rorschach test / 镜像阈值噪声生成墨迹图案的 shader、#474 Fractal Tiling / 六层随机 cell tiling、#106 Digital Brain / Voronoi 科技网络纹理
 
 **边界与注意**
 
@@ -589,7 +589,7 @@ Common 是核心，包含 tileable 版本的 gradientNoise、worleyNoise、perli
 
 **对照阅读**
 
-#637 Noise - gradient - 2D / gradient noise 教学 shader、#652 3d simplex noise / MIT 许可的 3D simplex noise 教学 shader、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#885 Noise - simplex - 2D / Noise - simplex - 2D 相关的程序视觉效果
+#637 Noise - gradient - 2D / gradient noise 教学 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#652 3d simplex noise / MIT 许可的 3D simplex noise 教学 shader、#431 Noise Lab (3D) / 3D noise lab 教学 shader
 
 **边界与注意**
 
@@ -627,7 +627,7 @@ Gradient noise 的核心不是随机值，而是格点随机方向与局部位�
 
 **对照阅读**
 
-#613 Noise - value - 2D / 这是一个 2D value noise 教学 shader、#652 3d simplex noise / MIT 许可的 3D simplex noise 教学 shader、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#885 Noise - simplex - 2D / Noise - simplex - 2D 相关的程序视觉效果
+#613 Noise - value - 2D / 这是一个 2D value noise 教学 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#652 3d simplex noise / MIT 许可的 3D simplex noise 教学 shader、#431 Noise Lab (3D) / 3D noise lab 教学 shader
 
 **边界与注意**
 
@@ -665,7 +665,7 @@ MIT 许可的 3D simplex noise 教学 shader。它完整实现 random3、skew/un
 
 **对照阅读**
 
-#613 Noise - value - 2D / 这是一个 2D value noise 教学 shader、#637 Noise - gradient - 2D / gradient noise 教学 shader、#885 Noise - simplex - 2D / Noise - simplex - 2D 相关的程序视觉效果、#431 Noise Lab (3D) / 3D noise lab 教学 shader
+#613 Noise - value - 2D / 这是一个 2D value noise 教学 shader、#637 Noise - gradient - 2D / gradient noise 教学 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#431 Noise Lab (3D) / 3D noise lab 教学 shader
 
 **边界与注意**
 
@@ -703,7 +703,7 @@ MIT 许可的 3D simplex noise 教学 shader。它完整实现 random3、skew/un
 
 **对照阅读**
 
-#126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#885 Noise - simplex - 2D / Noise - simplex - 2D 相关的程序视觉效果、#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果、#808 Voronoi - metrics / Voronoi - metrics 相关的程序视觉效果
+#126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果、#808 Voronoi - metrics / Voronoi - metrics 相关的程序视觉效果
 
 **边界与注意**
 
@@ -786,27 +786,27 @@ fbm(p + fbm(p + fbm(p))) 是生成柔软有机纹理的经典结构。；噪声�
 - 未见明确授权条款，先作为个人理解和技术索引资料保留。
 - 统计直方图是有限采样估计，画面会随时间/seed 有轻微变化。
 
-### #885 Noise - simplex - 2D / Noise - simplex - 2D 相关的程序视觉效果
+### #885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
 
 - 原站：https://www.shadertoy.com/view/Msf3WH
 - 深读：[doc](../../../deep-generated/shaders/Msf3WH-Noise_-_simplex_-_2D.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 教程，优先级 95
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_simplex_noise_2d）
+- 技术标签：读 ShaderToy 工程、拆函数与调试、2D 形状函数、mask 与抗锯齿、抗锯齿、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Noise - simplex - 2D 是一个Noise - simplex - 2D 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 hash、mainImage、noise 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+二维 simplex noise 与四层分形噪声教学案例。它用极短 GLSL 展示 simplex lattice 的 skew/unskew、三角形顶点梯度插值和 h^4 权重衰减，并用左右分屏比较单层高频噪声与四 octave fBM 的视觉差异。适合作为程序纹理、云雾、水面和地形扰动的基础函数条目。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding。 - GLSL 行数：74 - GLSL 字节数：2908 - 主要函数名：hash, mainImage, noise - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 19 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 3 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 hash、mainImage、noise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/分形_空间折叠 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是一个极小的单 Image pass，无外部资源依赖，并在源码开头标注 MIT License。核心只有 hash、noise 和 mainImage。 noise 函数实现 2D simplex noise： - K1 = (sqrt(3)-1)/2、K2 = (3-sqrt(3))/6 用于把正方格 skew 到 simplex lattice。 - i = floor(p + (p.x+p.y)*K1) 找到当前 simplex cell。 - a、b、c 是到三角形三个顶点的局部 offset；step(a.y,a.x) 决定当前点落在三角形的哪一半。 - hash(i+...) 为每个顶点生成伪随机梯度方向。 - h = max(0.5 - distance², 0) 是紧支撑权重，h^4 * dot(offset, gradient) 累加三个顶点贡献。 - 最后乘 70.0 把结果归一到较可用的幅度范围。 mainImage 左侧 p.x < 0.6 直接画 noise(16.0*uv)，右侧把 uv 放大后用矩阵 mat2(1.6,1.2,-1.2,1.6) 连续旋转/缩放，按 0.5, 0.25, 0.125, 0.0625 四个权重叠加成 fractal noise。smoothstep(abs(p.x-0.6)) 只是画出中间分隔线。
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；Hash、随机、噪声与 fBM：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/fBM_多层噪声
+Simplex noise 的核心是 skew lattice、选择 simplex 三角形、顶点梯度点乘和紧支撑权重。；单 octave 可用于高频粗糙度、扰动和细节；多 octave fBM 更适合云、烟、地形和材质底色。；fBM 每层用旋转/缩放矩阵更新坐标，可以减少明显轴向重复。；基础噪声函数最好无纹理依赖，便于复制到其他 shader、离线工具或生成器中。；教学时把单层和 fBM 分屏显示，比直接给最终云/火效果更容易理解贡献来源。
 
 **学习动作**
 
@@ -816,17 +816,13 @@ Noise - simplex - 2D 是一个Noise - simplex - 2D 相关的程序视觉效果�
 
 **对照阅读**
 
-#613 Noise - value - 2D / 这是一个 2D value noise 教学 shader、#637 Noise - gradient - 2D / gradient noise 教学 shader、#652 3d simplex noise / MIT 许可的 3D simplex noise 教学 shader、#802 A faster triangle noise / A faster triangle noise 相关的程序视觉效果
+#613 Noise - value - 2D / 这是一个 2D value noise 教学 shader、#637 Noise - gradient - 2D / gradient noise 教学 shader、#652 3d simplex noise / MIT 许可的 3D simplex noise 教学 shader、#474 Fractal Tiling / 六层随机 cell tiling
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000122-Msf3WH-Noise_-_simplex_-_2D/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 hash、mainImage、noise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/分形_空间折叠 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- hash 注释也写了“replace this by something better”，它足够教学，但不是最高质量梯度随机。
+- 这里只输出标量噪声，没有提供解析导数、tileable 版本、周期控制或 3D/4D 扩展。
+- 没有抗锯齿或 bandlimit 处理，高频缩放过大时可能闪烁或 alias。
 
 ### #403 Warping - procedural 4 / 经典 2D FBM domain warping 示例
 
@@ -858,7 +854,7 @@ Noise - simplex - 2D 是一个Noise - simplex - 2D 相关的程序视觉效果�
 
 **对照阅读**
 
-#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果、#741 Noise Flow Lines / 二维噪声流线实时近似方案、#634 Rorschach test / 镜像阈值噪声生成墨迹图案的 shader、#117 Warping - procedural 1 / 经典二维域扭曲纹理
+#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#741 Noise Flow Lines / 二维噪声流线实时近似方案、#634 Rorschach test / 镜像阈值噪声生成墨迹图案的 shader
 
 **边界与注意**
 
@@ -972,7 +968,7 @@ A faster triangle noise 是一个A faster triangle noise 相关的程序视觉�
 
 **对照阅读**
 
-#431 Noise Lab (3D) / 3D noise lab 教学 shader、#885 Noise - simplex - 2D / Noise - simplex - 2D 相关的程序视觉效果、#613 Noise - value - 2D / 这是一个 2D value noise 教学 shader、#637 Noise - gradient - 2D / gradient noise 教学 shader
+#431 Noise Lab (3D) / 3D noise lab 教学 shader、#613 Noise - value - 2D / 这是一个 2D value noise 教学 shader、#637 Noise - gradient - 2D / gradient noise 教学 shader、#652 3d simplex noise / MIT 许可的 3D simplex noise 教学 shader
 
 **边界与注意**
 
@@ -1014,7 +1010,7 @@ Voronoi - smooth 是一个Voronoi - smooth 相关的程序视觉效果。代码�
 
 **对照阅读**
 
-#927 Beautypi / Beautypi 相关的程序视觉效果、#944 Snowy / 程序化自然地形或植被场景、#126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#885 Noise - simplex - 2D / Noise - simplex - 2D 相关的程序视觉效果
+#927 Beautypi / Beautypi 相关的程序视觉效果、#944 Snowy / 程序化自然地形或植被场景、#126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
 
 **边界与注意**
 
@@ -1170,7 +1166,7 @@ Voronoi - metrics 是一个Voronoi - metrics 相关的程序视觉效果。代�
 
 **对照阅读**
 
-#885 Noise - simplex - 2D / Noise - simplex - 2D 相关的程序视觉效果、#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果、#974 Noise Holes / Noise Holes 相关的程序视觉效果、#944 Snowy / 程序化自然地形或植被场景
+#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果、#974 Noise Holes / Noise Holes 相关的程序视觉效果、#944 Snowy / 程序化自然地形或植被场景、#703 Synth waves / 程序化水体或海面效果
 
 **边界与注意**
 
@@ -1250,7 +1246,7 @@ Voronoi - metrics 是一个Voronoi - metrics 相关的程序视觉效果。代�
 
 **对照阅读**
 
-#681 Blocks / 纹理化二维 Voronoi 方块 shader、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#117 Warping - procedural 1 / 经典二维域扭曲纹理、#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果
+#681 Blocks / 纹理化二维 Voronoi 方块 shader、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#117 Warping - procedural 1 / 经典二维域扭曲纹理、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
 
 **边界与注意**
 
@@ -1363,7 +1359,7 @@ nearest2；nearest1 的 Voronoi 差值适合画细胞边和电路线。；高频
 
 **对照阅读**
 
-#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader、#634 Rorschach test / 镜像阈值噪声生成墨迹图案的 shader、#474 Fractal Tiling / 六层随机 cell tiling、#681 Blocks / 纹理化二维 Voronoi 方块 shader
+#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#634 Rorschach test / 镜像阈值噪声生成墨迹图案的 shader、#474 Fractal Tiling / 六层随机 cell tiling
 
 **边界与注意**
 
@@ -1629,7 +1625,7 @@ Rorschach test 是一个镜像阈值噪声生成墨迹图案的 shader。它用 
 
 **对照阅读**
 
-#474 Fractal Tiling / 六层随机 cell tiling、#106 Digital Brain / Voronoi 科技网络纹理、#491 Voronoi - basic / 最小 2D Voronoi/Worley 教学 shader、#681 Blocks / 纹理化二维 Voronoi 方块 shader
+#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#474 Fractal Tiling / 六层随机 cell tiling、#106 Digital Brain / Voronoi 科技网络纹理、#491 Voronoi - basic / 最小 2D Voronoi/Worley 教学 shader
 
 **边界与注意**
 
@@ -1709,7 +1705,7 @@ sqrt(16*x*y*(1-x)*(1-y)) 是便宜的方形 cell 中心窗函数。；先累积�
 
 **对照阅读**
 
-#634 Rorschach test / 镜像阈值噪声生成墨迹图案的 shader、#106 Digital Brain / Voronoi 科技网络纹理、#126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#491 Voronoi - basic / 最小 2D Voronoi/Worley 教学 shader
+#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#634 Rorschach test / 镜像阈值噪声生成墨迹图案的 shader、#106 Digital Brain / Voronoi 科技网络纹理、#126 Voronoise / Voronoi 与噪声之间的连续泛化函数
 
 **边界与注意**
 
@@ -1747,7 +1743,7 @@ Noise Holes 是一个Noise Holes 相关的程序视觉效果。代码结构属�
 
 **对照阅读**
 
-#681 Blocks / 纹理化二维 Voronoi 方块 shader、#412 Vorocracks marble / Voronoi 裂纹 marble 纹理、#885 Noise - simplex - 2D / Noise - simplex - 2D 相关的程序视觉效果、#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果
+#681 Blocks / 纹理化二维 Voronoi 方块 shader、#412 Vorocracks marble / Voronoi 裂纹 marble 纹理、#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果、#808 Voronoi - metrics / Voronoi - metrics 相关的程序视觉效果
 
 **边界与注意**
 
@@ -1789,7 +1785,7 @@ Noise Holes 是一个Noise Holes 相关的程序视觉效果。代码结构属�
 
 **对照阅读**
 
-#94 Base warp fBM / domain-warped fBM 基础纹理、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#117 Warping - procedural 1 / 经典二维域扭曲纹理、#613 Noise - value - 2D / 这是一个 2D value noise 教学 shader
+#94 Base warp fBM / domain-warped fBM 基础纹理、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#117 Warping - procedural 1 / 经典二维域扭曲纹理
 
 **边界与注意**
 
@@ -1827,7 +1823,7 @@ Snowy 是一个程序化自然地形或植被场景。代码结构属于 single 
 
 **对照阅读**
 
-#703 Synth waves / 程序化水体或海面效果、#861 Gradient Flow / 程序化水体或海面效果、#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果、#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader
+#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#703 Synth waves / 程序化水体或海面效果、#861 Gradient Flow / 程序化水体或海面效果、#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果
 
 **边界与注意**
 
@@ -1911,7 +1907,7 @@ Gradient Flow 是一个程序化水体或海面效果。代码结构属于 singl
 
 **对照阅读**
 
-#944 Snowy / 程序化自然地形或植被场景、#703 Synth waves / 程序化水体或海面效果、#927 Beautypi / Beautypi 相关的程序视觉效果、#885 Noise - simplex - 2D / Noise - simplex - 2D 相关的程序视觉效果
+#944 Snowy / 程序化自然地形或植被场景、#703 Synth waves / 程序化水体或海面效果、#927 Beautypi / Beautypi 相关的程序视觉效果、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
 
 **边界与注意**
 

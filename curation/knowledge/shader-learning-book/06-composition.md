@@ -31,7 +31,7 @@
 
 | 序号 | Shader | 难度 | 角色 | 为什么读 | 文档 |
 |---:|---|---:|---|---|---|
-| 961 | Paper-cut Light Box / 程序化自然地形或植被场景 | 5 | reference | Paper-cut Light Box 是一个程序化自然地形或植被场景。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material sha… | [doc](../../deep-generated/shaders/tsfGW4-Paper-cut_Light_Box.md) |
+| 961 | Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例 | 5 | reference | 多层纸雕灯箱森林的 shader 工程案例。它先在 Buffer A 缓存程序树，再在 Buffer B/C/D 生成并打包 12 层剪纸 mask，最后在 Image pass 中把这些 mask 作为一组相隔固定深度的平面放进盒体，通过 ray-parallelogram intersection、alpha 混合和暖色光照得到有视差的纸雕森林。 | [doc](../../deep-generated/shaders/tsfGW4-Paper-cut_Light_Box.md) |
 | 452 | Waterfall - Procedural GFX / 用 SDF 和渐进采样重现 Escher《Waterfall》... | 5 | capstone | 一个用 SDF 和渐进采样重现 Escher《Waterfall》的 procedural graphics shader。它把不可能几何拆成水渠、房屋、水车、瀑布、阶梯等 SDF 模块，利用固定正交构图和重复/旋转制造视觉悖论，再通过自反馈采样、阴影和噪声 stroke 做出 4k intro 式黑白插画质感。 | [doc](../../deep-generated/shaders/ts2cWD-Waterfall_-_Procedural_GFX.md) |
 | 465 | Painting with Code Demo / 纯 2D 程序绘画 demo | 3 | tutorial | 一个纯 2D 程序绘画 demo。它把插画拆成天空、云、山、田地和多层向日葵 field，用线段、极坐标花瓣、三角波山脉、重复格和噪声纹理逐层叠色，展示如何不用几何/模型也能写出完整风景图。 | [doc](../../deep-generated/shaders/dtSfzR-Painting_with_Code_Demo.md) |
 | 762 | Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本 | 4 | core | Industry II (sound) 是一个“分层 2D 剪影 + 程序工业音景”的 audiovis 样本。它用简单平面求交组织远近层次，再在每层内部用 SDF 拼管道、齿轮、人物和机甲；声音侧用噪声和 echo 合成蒸汽机械感。适合作为程序动画、漫画剪影和 sound pass 的学习条目。 | [doc](../../deep-generated/shaders/Xd2GW3-Industry_II_sound_.md) |
@@ -54,7 +54,7 @@
 
 | 序号 | Shader | 主章节 | 难度 | 角色 | 优先级 | 文档 |
 |---:|---|---|---:|---|---:|---|
-| 961 | Paper-cut Light Box / 程序化自然地形或植被场景 | 风格化插画、海报、笔触与非真实感渲染 | 5 | reference | 95 | [doc](../../deep-generated/shaders/tsfGW4-Paper-cut_Light_Box.md) |
+| 961 | Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例 | 风格化插画、海报、笔触与非真实感渲染 | 5 | reference | 95 | [doc](../../deep-generated/shaders/tsfGW4-Paper-cut_Light_Box.md) |
 | 452 | Waterfall - Procedural GFX / 用 SDF 和渐进采样重现 Escher《Waterfall》... | 风格化插画、海报、笔触与非真实感渲染 | 5 | capstone | 93 | [doc](../../deep-generated/shaders/ts2cWD-Waterfall_-_Procedural_GFX.md) |
 | 465 | Painting with Code Demo / 纯 2D 程序绘画 demo | 风格化插画、海报、笔触与非真实感渲染 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/dtSfzR-Painting_with_Code_Demo.md) |
 | 762 | Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本 | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 92 | [doc](../../deep-generated/shaders/Xd2GW3-Industry_II_sound_.md) |

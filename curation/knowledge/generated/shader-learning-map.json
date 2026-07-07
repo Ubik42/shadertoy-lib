@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T13:02:10.958Z",
+  "generated_at": "2026-07-07T13:06:38.405Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -119372,18 +119372,22 @@
       "sequence": 885,
       "id": "Msf3WH",
       "name": "Noise - simplex - 2D",
-      "zh_subtitle": "Noise - simplex - 2D 相关的程序视觉效果",
+      "zh_subtitle": "二维 simplex noise 与四层分形噪声教学案例",
       "author": "iq",
       "source_url": "https://www.shadertoy.com/view/Msf3WH",
       "document_path": "curation/deep-generated/shaders/Msf3WH-Noise_-_simplex_-_2D.md",
       "likes": 122,
       "topics": [
-        "raymarching-sdf",
+        "shader-fundamentals",
         "procedural-noise",
         "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
         "lighting-materials",
+        "multi-pass-feedback",
         "patterns-geometry",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "foundation.hash-random-noise",
       "primary_chapter_title": "Hash、随机、噪声与 fBM",
@@ -119400,12 +119404,12 @@
       "difficulty": 1,
       "role": "tutorial",
       "priority": 95,
-      "why_learn": "Noise - simplex - 2D 是一个Noise - simplex - 2D 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖…",
+      "why_learn": "二维 simplex noise 与四层分形噪声教学案例。它用极短 GLSL 展示 simplex lattice 的 skew/unskew、三角形顶点梯度插值和 h^4 权重衰减，并用左右分屏比较单层高频噪声与四 octave fBM 的视觉差异。适合作为程序纹理、云雾、水面和地形扰动的基础函数条目。",
       "key_takeaways": [
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "Hash、随机、噪声与 fBM：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/fBM_多层噪声"
+        "Simplex noise 的核心是 skew lattice、选择 simplex 三角形、顶点梯度点乘和紧支撑权重。",
+        "单 octave 可用于高频粗糙度、扰动和细节；多 octave fBM 更适合云、烟、地形和材质底色。",
+        "fBM 每层用旋转/缩放矩阵更新坐标，可以减少明显轴向重复。",
+        "基础噪声函数最好无纹理依赖，便于复制到其他 shader、离线工具或生成器中。"
       ],
       "prerequisites": [
         "会打开 ShaderToy 代码",
@@ -119416,9 +119420,9 @@
         "把单层 noise 叠成 fBM",
         "用噪声驱动颜色、法线或位移"
       ],
-      "visual_category": "主分类/抽象与图案/分形",
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/程序信号/Hash_随机",
@@ -119466,35 +119470,35 @@
           },
           {
             "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "主分类是分形"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
             "score": 20,
             "reason": "技术是分形/折叠"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
+            "chapter": "natural.clouds-fog-volume",
             "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "reason": "体积云雾 topic"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
+            "chapter": "natural.terrain-landscape",
+            "score": 10,
+            "reason": "自然场景 topic"
+          },
+          {
+            "chapter": "natural.terrain-landscape",
+            "score": 12,
+            "reason": "文本强调地形自然"
           }
         ],
         "manual_reasons": [
           "2D simplex noise 基础实现",
           "hash/noise 与导数提示集中展示二维 simplex 噪声结构，适合作为噪声章节的源码阅读入口"
         ],
-        "summary_excerpt": "Noise - simplex - 2D 是一个Noise - simplex - 2D 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "二维 simplex noise 与四层分形噪声教学案例。它用极短 GLSL 展示 simplex lattice 的 skew/unskew、三角形顶点梯度插值和 h^4 权重衰减，并用左右分屏比较单层高频噪声与四 octave fBM 的视觉差异。适合作为程序纹理、云雾、水面和地形扰动的基础函数条目。"
       }
     },
     {
@@ -123878,19 +123882,22 @@
       "sequence": 918,
       "id": "wlBcWc",
       "name": "Raytraced Swept BSpline Surfaces",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "解析求交的 B-spline 旋转曲面器皿案例",
       "author": "fizzer",
       "source_url": "https://www.shadertoy.com/view/wlBcWc",
       "document_path": "curation/deep-generated/shaders/wlBcWc-Raytraced_Swept_BSpline_Surfaces.md",
       "likes": 120,
       "topics": [
         "raymarching-sdf",
-        "fractal-folding",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
         "lighting-materials",
         "path-tracing",
-        "postprocessing",
+        "multi-pass-feedback",
         "patterns-geometry",
         "texture-media",
+        "optimization-code-golf",
         "visual-composition"
       ],
       "primary_chapter": "geometry.ray-setup-intersections",
@@ -123910,11 +123917,12 @@
       "difficulty": 5,
       "role": "reference",
       "priority": 95,
-      "why_learn": "Raytraced Swept BSpline Surfaces 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、path …",
+      "why_learn": "解析求交的 B-spline 旋转曲面器皿案例。它用二次 B-spline 控制点定义酒杯、酒瓶和玻璃壶的侧面轮廓，把每段轮廓旋转成曲面后通过四次方程直接求交，再叠加 Fresnel、折射、液体吸收、环境贴图和桌面反射。适合学习“曲线建模如何进入 ray tracing”的完整链路。",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "把最终调色、暗角、bloom、gamma 等放在末端 pass。",
-        "把外部纹理/音频/视频等输入当作可替换资源层。"
+        "旋转体器皿很适合用 1D 半径曲线建模；控制点数组比手调大量球/圆柱组合更自然。",
+        "对每段曲线先做 bounds，再解精确方程，是复杂解析几何在 shader 里可运行的关键。",
+        "当四次方程某个高阶系数接近 0 时，直接归一化会造成数值问题；反转系数并求 1/t 是值得记住的稳定性技巧。",
+        "内壁可以复用同一套 surface 求交，只要缩小控制点半径并翻转 normal。"
       ],
       "prerequisites": [
         "坐标归一化",
@@ -123926,20 +123934,19 @@
         "给解析几何加阴影",
         "把表面坐标传给程序纹理"
       ],
-      "visual_category": "主分类/抽象与图案/分形",
+      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/几何生成/体素_网格遍历",
         "技术实现/音视频与输入/Cubemap",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
-        "技术实现/后处理/抗锯齿",
-        "技术实现/后处理/Bloom_Glow",
+        "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/后处理/色调映射",
-        "技术实现/程序信号/分形_空间折叠",
-        "技术实现/渲染与材质/路径追踪",
+        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体"
       ],
@@ -123948,71 +123955,71 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "material.postprocess-color",
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 16,
+            "reason": "主分类是透明/液体材质"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
             "score": 12,
-            "reason": "后处理 topic"
+            "reason": "技术是程序信号"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
+            "chapter": "foundation.hash-random-noise",
             "score": 18,
-            "reason": "分形/折叠 topic"
+            "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 8,
-            "reason": "重复几何 topic"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
+            "chapter": "natural.clouds-fog-volume",
             "score": 18,
-            "reason": "主分类是分形"
+            "reason": "体积云雾 topic"
           },
           {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 20,
-            "reason": "技术是分形/折叠"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
           },
           {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
-          },
-          {
-            "chapter": "systems.texture-media",
+            "chapter": "natural.clouds-fog-volume",
             "score": 14,
-            "reason": "技术是纹理/媒体输入"
+            "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           }
         ],
         "manual_reasons": [
           "解析 raytrace swept B-spline 曲面",
           "solve_quadric/solve_cubic/solve_quartic、intersectSection 和 traceSurface 直接求交扫掠样条曲面，是解析几何求交高级样本"
         ],
-        "summary_excerpt": "Raytraced Swept BSpline Surfaces 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、path tracing / ray tracing。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "解析求交的 B-spline 旋转曲面器皿案例。它用二次 B-spline 控制点定义酒杯、酒瓶和玻璃壶的侧面轮廓，把每段轮廓旋转成曲面后通过四次方程直接求交，再叠加 Fresnel、折射、液体吸收、环境贴图和桌面反射。适合学习“曲线建模如何进入 ray tracing”的完整链路。"
       }
     },
     {
@@ -129838,13 +129845,12 @@
       "sequence": 961,
       "id": "tsfGW4",
       "name": "Paper-cut Light Box",
-      "zh_subtitle": "程序化自然地形或植被场景",
+      "zh_subtitle": "多层纸雕灯箱森林的 shader 工程案例",
       "author": "morimea",
       "source_url": "https://www.shadertoy.com/view/tsfGW4",
       "document_path": "curation/deep-generated/shaders/tsfGW4-Paper-cut_Light_Box.md",
       "likes": 116,
       "topics": [
-        "raymarching-sdf",
         "procedural-noise",
         "water-terrain-nature",
         "lighting-materials",
@@ -129874,12 +129880,12 @@
       "difficulty": 5,
       "role": "reference",
       "priority": 95,
-      "why_learn": "Paper-cut Light Box 是一个程序化自然地形或植被场景。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material sha…",
+      "why_learn": "多层纸雕灯箱森林的 shader 工程案例。它先在 Buffer A 缓存程序树，再在 Buffer B/C/D 生成并打包 12 层剪纸 mask，最后在 Image pass 中把这些 mask 作为一组相隔固定深度的平面放进盒体，通过 ray-parallelogram intersection、alpha 混合和暖色光照得到有视差的纸雕森林。",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "用上一帧 buffer 做时间积累、反馈或稳定采样。",
-        "把最终调色、暗角、bloom、gamma 等放在末端 pass。"
+        "昂贵但静态的程序图案可以单独放进缓存 buffer，并用哨兵像素控制是否重绘。",
+        "多个二值/灰度 layer 可以量化后打包进 RGBA，减少 pass 输入数量。",
+        "纸雕、皮影、舞台布景这类效果可以用多张 alpha plane 做真实视差，比单张后处理图更有空间感。",
+        "将 layer index 映射到不同 buffer/通道时，最好保留清晰的数据布局注释，否则后期很难维护。"
       ],
       "prerequisites": [
         "能读懂主要函数边界",
@@ -129890,22 +129896,19 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/抽象与图案/噪声纹理",
+      "visual_category": "主分类/自然与环境/植被/森林",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/几何生成/体素_网格遍历",
+        "技术实现/几何生成/解析几何求交",
+        "技术实现/几何生成/曲线_线段距离",
+        "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/后处理/抗锯齿",
-        "技术实现/后处理/Bloom_Glow",
-        "技术实现/后处理/色调映射",
-        "技术实现/程序信号/fBM_多层噪声",
-        "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -129915,16 +129918,6 @@
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -129953,30 +129946,40 @@
           },
           {
             "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 14,
+            "reason": "技术是 2D SDF/线段距离"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
+          },
+          {
+            "chapter": "natural.terrain-landscape",
+            "score": 10,
+            "reason": "自然场景 topic"
+          },
+          {
+            "chapter": "natural.terrain-landscape",
+            "score": 20,
+            "reason": "主分类是地形/植被"
           }
         ],
         "manual_reasons": [
           "Paper-cut Light Box 多层纸雕风格",
           "layer1-layer12、Tree/grass/DrawSegment 与四个 Buffer 组合纸雕自然景观和后处理，重点在风格化层次组织"
         ],
-        "summary_excerpt": "Paper-cut Light Box 是一个程序化自然地形或植被场景。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "多层纸雕灯箱森林的 shader 工程案例。它先在 Buffer A 缓存程序树，再在 Buffer B/C/D 生成并打包 12 层剪纸 mask，最后在 Image pass 中把这些 mask 作为一组相隔固定深度的平面放进盒体，通过 ray-parallelogram intersection、alpha 混合和暖色光照得到有视差的纸雕森林。"
       }
     },
     {

@@ -39,9 +39,9 @@
 | #654 Annotated Ray Tracing / 带大量注释的基础 ray tracing 教学 shader | 已深读，可直接学习（reviewed_visual_and_code_ray_tracing_tutorial） | 带大量注释的基础 ray tracing 教学 shader。它用 sphere/plane intersection、shadow ray、镜面反射 bounce、diffuse/specular 材质和 epsilon 偏移构建三球一… | [doc](../../../deep-generated/shaders/4ljGRd-Annotated_Ray_Tracing.md) |
 | #755 CoordSys - intersection / 展示“射线与任意局部二维坐标系相交”的 iq 教学 shader | 已深读，可直接学习（reviewed_visual_and_code_coord_system_intersection_mit） | 一个展示“射线与任意局部二维坐标系相交”的 iq 教学 shader。它不需要 SDF，直接把射线交点变成 disk 局部坐标，再在局部坐标中画环形纹理。 | [doc](../../../deep-generated/shaders/lsfGDB-CoordSys_-_intersection.md) |
 | #824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +... | 已深读，可直接学习（reviewed_visual_and_code_multipass_mesh_animation） | Stop Motion Fox 是一个“shader 内嵌低模网格 + buffer 顶点动画 + 三角地形 ray tracing + 后期景深”的完整风格化场景。它的重点不是 SDF，而是如何把小型 mesh 和地形追踪塞进 Shad… | [doc](../../../deep-generated/shaders/3dXGWB-Stop_Motion_Fox.md) |
+| #918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例 | 已深读，可直接学习（reviewed_visual_and_code_bspline_quartic_surface） | 解析求交的 B-spline 旋转曲面器皿案例。它用二次 B-spline 控制点定义酒杯、酒瓶和玻璃壶的侧面轮廓，把每段轮廓旋转成曲面后通过四次方程直接求交，再叠加 Fresnel、折射、液体吸收、环境贴图和桌面反射。适合学习“曲线建模… | [doc](../../../deep-generated/shaders/wlBcWc-Raytraced_Swept_BSpline_Surfaces.md) |
 | #629 Sphere - projection / 解析投影教学 shader | 已深读，可直接学习（reviewed_visual_and_code_mit） | Sphere - projection 是一个解析投影教学 shader：它同时渲染 3D 球体和该球体在屏幕上的椭圆投影，并给出屏幕像素覆盖面积。它适合作为 LOD、屏幕空间估算和几何调试可视化参考，而不是作为自然天体或 SDF 场景参… | [doc](../../../deep-generated/shaders/XdBGzd-Sphere_-_projection.md) |
 | #835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景 | 已深读，可直接学习（reviewed_visual_and_code_raytracer_ik） | Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂场景。它用显式 primitive intersection 拼出机器人、球阵列和底座，用解析 IK 让机械臂追踪随机… | [doc](../../../deep-generated/shaders/tlSSDV-Robotic_Arm_Hunting_Lights.md) |
-| #536 Sphere - antialias / 解析球体抗锯齿 demo | 已深读，可直接学习（reviewed_visual_and_code_mit） | 一个解析球体抗锯齿 demo。它对每个球估算像素覆盖率，排序后按覆盖合成，再叠加解析软阴影、遮蔽和 Fresnel，从单 ray 生成平滑球体轮廓。 | [doc](../../../deep-generated/shaders/MsSSWV-Sphere_-_antialias.md) |
 
 ### 横向比较顺序
 
@@ -55,7 +55,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #918 Raytraced Swept BSpline Surfaces / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Raytraced Swept BSpline Surfaces 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、f… | [doc](../../../deep-generated/shaders/wlBcWc-Raytraced_Swept_BSpline_Surfaces.md) |
 | #874 Curved Surface Reflection / Curved Surface Reflection 相关的程序... | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Curved Surface Reflection 是一个Curved Surface Reflection 相关的程序视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 lighting … | [doc](../../../deep-generated/shaders/msjXDR-Curved_Surface_Reflection.md) |
 | #881 Stateless Fight / 图像后处理或屏幕滤镜效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Stateless Fight 是一个图像后处理或屏幕滤镜效果。代码结构属于 buffer + image，主要技术线索包括 procedural noise / fbm、lighting / material shading、tempo… | [doc](../../../deep-generated/shaders/tslGz7-Stateless_Fight.md) |
 
@@ -67,7 +66,7 @@
 - 难度范围：2-5
 - 角色结构：教程 7，参考 6，核心 4，案例 1
 - 预览能力：完整可预览 18
-- 整理质量：已深读 15，结构化草稿 3，其他生成/未知 0
+- 整理质量：已深读 16，结构化草稿 2，其他生成/未知 0
 
 高频辅助技术：
 
@@ -76,15 +75,15 @@
 | 技术实现/运行能力/可完整预览 | 18 |
 | 技术实现/几何生成/SDF_Raymarching | 17 |
 | 技术实现/几何生成/解析几何求交 | 15 |
-| 技术实现/渲染与材质/法线_阴影_AO | 14 |
+| 技术实现/渲染与材质/法线_阴影_AO | 15 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 12 |
 | 技术实现/后处理/色调映射 | 11 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 11 |
 | 技术实现/程序信号/Hash_随机 | 9 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 8 |
 | 技术实现/音视频与输入/纹理采样 | 8 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 7 |
 | 技术实现/运行能力/依赖外部媒体 | 7 |
-| 技术实现/后处理/抗锯齿 | 6 |
-| 技术实现/渲染与材质/路径追踪 | 6 |
+| 技术实现/后处理/抗锯齿 | 5 |
+| 技术实现/后处理/Blur_Gaussian_Bokeh | 5 |
 
 ## 技术簇与合并阅读
 
@@ -320,7 +319,7 @@ Stop Motion Fox 是一个“shader 内嵌低模网格 + buffer 顶点动画 + �
 
 **对照阅读**
 
-#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#881 Stateless Fight / 图像后处理或屏幕滤镜效果、#918 Raytraced Swept BSpline Surfaces / 以程序几何为核心的三维 shader、#874 Curved Surface Reflection / Curved Surface Reflection 相关的程序...
+#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例、#881 Stateless Fight / 图像后处理或屏幕滤镜效果、#874 Curved Surface Reflection / Curved Surface Reflection 相关的程序...
 
 **边界与注意**
 
@@ -328,27 +327,27 @@ Stop Motion Fox 是一个“shader 内嵌低模网格 + buffer 顶点动画 + �
 - 狐狸网格只有 576 个三角面，靠风格化低模成立，不适合直接扩展到高精模型。
 - intersectMesh 是 brute force，面数增加后成本会快速上升。
 
-### #918 Raytraced Swept BSpline Surfaces / 以程序几何为核心的三维 shader
+### #918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例
 
 - 原站：https://www.shadertoy.com/view/wlBcWc
 - 深读：[doc](../../../deep-generated/shaders/wlBcWc-Raytraced_Swept_BSpline_Surfaces.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：PBR、BRDF、粗糙度与金属度、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、体素_网格遍历、Cubemap、音乐 FFT
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_bspline_quartic_surface）
+- 技术标签：PBR、BRDF、粗糙度与金属度、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、曲线_线段距离、SDF_Raymarching、Cubemap、纹理采样
 - Pass/Input：pass image 1；input texture 2，cubemap 1；预览 完整可预览
 
 **为什么读它**
 
-Raytraced Swept BSpline Surfaces 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、path tracing / ray tracing。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 absmax、applyCoeffs、box、coeffsForCP、intersectCylinder 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+解析求交的 B-spline 旋转曲面器皿案例。它用二次 B-spline 控制点定义酒杯、酒瓶和玻璃壶的侧面轮廓，把每段轮廓旋转成曲面后通过四次方程直接求交，再叠加 Fresnel、折射、液体吸收、环境贴图和桌面反射。适合学习“曲线建模如何进入 ray tracing”的完整链路。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：620 - GLSL 字节数：19022 - 主要函数名：absmax, applyCoeffs, box, coeffsForCP, intersectCylinder, intersectSection, mainImage, render, rotX, rotY, rotZ, sampleEnv, solve_cubic, solve_quadric, solve_quartic, traceScene, traceSurface - bufferReads: 1 - textureSamples: 5 - loops: 4 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 28 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 1:texture /medi…
+这是单 Image pass 的解析 ray tracer。几何主体不是 mesh，也不是距离场，而是“1D quadratic uniform B-spline profile + surface of revolution”。每个器皿由一串半径控制点定义，traceSurface 每次取连续三个 control points 生成一段二次多项式半径函数，再把这段曲线绕轴旋转成曲面。 关键函数分工如下： - coeffsForCP 和 applyCoeffs：把二次 uniform B-spline 的三点局部支撑转成当前 section 的二次多项式半径 r(z)。 - intersectSection：对某一段旋转曲面做 ray intersection。方程本质是射线到旋转轴的径向距离平方 d^2 等于半径函数平方 (az^2+bz+c)^2，展开后是四次方程。 - solve_quadric、solve_cubic、solve_quartic：通用多项式求根。这里还做了 Newton-Raphson 修正，并用反转系数的技巧避免四次项系数在 dz 接近 0 时导致灾难性抵消。 - intersectCylinder 和 box：提前用 capped cylinder / bounding box 做粗剔除，减少不必要的 quartic 求解。 - traceSurface：按 ray 的 y 方向选择 section 遍历顺序，命中第一个有效 section 后可以 break，因为 section 沿旋转轴有序。 - traceScene：组合酒杯外壁/内壁、酒面、酒瓶外壁/内壁、玻璃壶外壁/内壁和水面…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。
+旋转体器皿很适合用 1D 半径曲线建模；控制点数组比手调大量球/圆柱组合更自然。；对每段曲线先做 bounds，再解精确方程，是复杂解析几何在 shader 里可运行的关键。；当四次方程某个高阶系数接近 0 时，直接归一化会造成数值问题；反转系数并求 1/t 是值得记住的稳定性技巧。；内壁可以复用同一套 surface 求交，只要缩小控制点半径并翻转 normal。；透明材质演示需要高频环境和桌面纹理，否则曲面折射/反射的轮廓优势不明显。
 
 **学习动作**
 
@@ -358,17 +357,13 @@ Raytraced Swept BSpline Surfaces 是一个以程序几何为核心的三维 shad
 
 **对照阅读**
 
-#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#629 Sphere - projection / 解析投影教学 shader、#12 Cube lines / 可配置的发光线条立方体 shader
+#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景、#12 Cube lines / 可配置的发光线条立方体 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000120-wlBcWc-Raytraced_Swept_BSpline_Surfaces/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 absmax、applyCoeffs、box、coeffsForCP、intersectCylinder、intersectSection 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 这套方法适合绕轴旋转的器皿，不适合任意非旋转曲面或复杂拓扑模型。
+- Quartic 求解比 sphere/box 昂贵，数值稳定性依赖 bounds、Newton 修正和足够保守的阈值。
+- 渲染是教育向透明材质近似，没有完整 caustics、粗糙折射、多重重要性采样或真实体积散射。
 
 ### #629 Sphere - projection / 解析投影教学 shader
 
@@ -400,7 +395,7 @@ Sphere - projection 是一个解析投影教学 shader：它同时渲染 3D 球�
 
 **对照阅读**
 
-#12 Cube lines / 可配置的发光线条立方体 shader、#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#918 Raytraced Swept BSpline Surfaces / 以程序几何为核心的三维 shader
+#12 Cube lines / 可配置的发光线条立方体 shader、#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例
 
 **边界与注意**
 
@@ -438,7 +433,7 @@ Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂
 
 **对照阅读**
 
-#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#391 Rasterizer - Object / 片元着色器实现的软件三角形光栅器、#732 Traced Minkowski Tube / 解析求交的圆角方形 tunnel shader、#712 Repelling / 解析球体渲染和简易碰撞排斥案例
+#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例、#391 Rasterizer - Object / 片元着色器实现的软件三角形光栅器、#732 Traced Minkowski Tube / 解析求交的圆角方形 tunnel shader
 
 **边界与注意**
 
@@ -513,7 +508,7 @@ Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂
 
 **对照阅读**
 
-#712 Repelling / 解析球体渲染和简易碰撞排斥案例、#835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景、#918 Raytraced Swept BSpline Surfaces / 以程序几何为核心的三维 shader、#881 Stateless Fight / 图像后处理或屏幕滤镜效果
+#712 Repelling / 解析球体渲染和简易碰撞排斥案例、#835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例、#881 Stateless Fight / 图像后处理或屏幕滤镜效果
 
 **边界与注意**
 
@@ -589,7 +584,7 @@ Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂
 
 **对照阅读**
 
-#881 Stateless Fight / 图像后处理或屏幕滤镜效果、#391 Rasterizer - Object / 片元着色器实现的软件三角形光栅器、#835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景、#874 Curved Surface Reflection / Curved Surface Reflection 相关的程序...
+#881 Stateless Fight / 图像后处理或屏幕滤镜效果、#391 Rasterizer - Object / 片元着色器实现的软件三角形光栅器、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例、#835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景
 
 **边界与注意**
 

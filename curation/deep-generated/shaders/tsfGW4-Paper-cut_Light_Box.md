@@ -8,76 +8,66 @@ source_url: https://www.shadertoy.com/view/tsfGW4
 local_folder: assets/love-top-1000/000116-tsfGW4-Paper-cut_Light_Box
 thumbnail: assets/love-top-1000/000116-tsfGW4-Paper-cut_Light_Box/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_papercut_lightbox
 draft_source: curation/generated/shaders/tsfGW4-Paper-cut_Light_Box.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Paper-cut Light Box 主要归入 terrain-nature: 地形 / 自然景观；geometry-sdf-demo: 程序几何 / SDF 示例；abstract-pattern: 抽象图案 / 程序纹理。
+缩略图是一个纸雕灯箱式森林场景：前景有深色盒体边框和树干剪影，中景由多层草丛、树枝、灌木和镂空边框叠出纵深，远景是暖橙色夕光、星点和弯月。它的空间感来自一张张纸片在深度方向上的分层，而不是传统地形或真实 3D 森林。
 
-原始标签包括：intersection。
-
-原始描述线索：saw it on youtube three Buffers (B C D) to make it compile fast on Angle :) all layers in single shader 2d [url]https://www.shadertoy.com/view/3dl3Dn[/url]
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+画面最值得学习的是“二维剪纸 mask 如何被放进三维盒子里”。每一层纸片本身是 2D alpha 图案，但 Image pass 会把它们作为一组相隔固定距离的 parallelogram plane 去做 ray intersection，因此移动视角时有真实的 parallax。
 
 ## 代码理解
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。
+这是一个多 buffer 的纸雕场景工程。作者说明把原本可放在单 shader 的所有 layer 拆到三个 Buffer B/C/D，是为了在 ANGLE 上更快编译。Buffer A 又单独缓存树形图案，因为树生成函数很慢。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+Pass 结构可以这样读：
 
-- GLSL 行数：1482
-- GLSL 字节数：43282
-- 主要函数名：`AddBranch`, `CalcNumSegments`, `Cursor`, `DistToLine`, `DrawSegment`, `Factorial`, `GroundIntersectMin`, `LineTaper`, `Noise`, `ParallelogramIntersect`, `ParallelogramIntersectMin`, `PlaneIntersect`, `Push`, `Rotate`, `Sharpen`, `StepValue`, `Tree`, `anim_col`, `anim_col2`, `anim_col3`, `bborders`, `bborders2`, `bluenoise`, `calcColorg`, `calcColorg1`, `calcColorg2`, `calcColortb`, `calcColortx`, `calcFinalColor`, `gen_grass`, `getUV`, `grass`, `hash11`, `init_globals`, `layer1`, `layer10`, `layer11`, `layer12`, `layer2`, `layer3`, `layer4`, `layer5`, `layer6`, `layer7`, `layer8`, `layer9`, `mainImage`, `main_c`
+- Buffer A：生成五棵可复用的程序树 mask。它使用非递归 stack 模拟分支生长，`Tree`、`AddBranch`、`DrawSegment`、`LineTaper` 负责把 trunk/branch 画成灰度图。最后一个像素作为分辨率/重绘哨兵，避免每帧重新生成昂贵树图。
+- Buffer B：生成 layer 1-4。每层都是边框、草、地平线和树 mask 的组合，`main_c` 把多个 layer mask 按 `uvec3` 打包进 RGBA。
+- Buffer C：生成 layer 5-8，继续用树图、草和边框构成更深的剪纸层。
+- Buffer D：生成 layer 9-12，包含更远处的草、树、弯月和 blue-noise 细节。它也处理 blue-noise 缺失时的哨兵值。
+- Image：搭建 3D 灯箱。`ParallelogramIntersect` 对盒体侧壁、上下壁、后板和 12 个纸片平面求交；`calcColortx` 根据 layer index 从 B/C/D 解包对应 mask，把 alpha 和暖色光照混合；`calcFinalColor` 用一个点光/方向项给相交结果做简单明暗。
 
-- bufferReads: 14
-- textureSamples: 24
-- loops: 16
-- noiseMentions: 4
-- raymarchMentions: 2
-- sdfMentions: 28
-- lightingMentions: 1
-- derivativeMentions: 0
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 3:texture /media/a/1f7dca9c22f324751f2a5a59c9b181dfe3b5564a04b724c657732d0bf09c99db.jpg<br>0:buffer /media/previz/buffer01.png<br>1:buffer /media/previz/buffer02.png<br>2:buffer /media/previz/buffer03.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
-| Buffer B | buffer | `buffer_b.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png | 0:XsXGR8 |
-| Buffer C | buffer | `buffer_c.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer02.png | 0:4sXGR8 |
-| Buffer D | buffer | `buffer_d.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer03.png<br>3:texture /media/a/cb49c003b454385aa9975733aff4571c62182ccdda480aaba9a8d250014f00ec.png | 0:XdfGR8 |
+数据打包是这个 shader 的工程重点。因为 12 个 layer mask 太多，B/C/D 各把多个 mask 乘以 98 后用 `encodeval` 塞进 RGBA；Image 中 `decodeval` 再按 `i*3+j` 取回某一层的 alpha。这样前端只需要采样三个 buffer，就能恢复 12 张纸片。
 
 ## 重写简介
 
-Paper-cut Light Box 是一个程序化自然地形或植被场景。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+多层纸雕灯箱森林的 shader 工程案例。它先在 Buffer A 缓存程序树，再在 Buffer B/C/D 生成并打包 12 层剪纸 mask，最后在 Image pass 中把这些 mask 作为一组相隔固定深度的平面放进盒体，通过 ray-parallelogram intersection、alpha 混合和暖色光照得到有视差的纸雕森林。
+
+## 教学拆解
+
+建议按三层读：
+
+1. 先读 Buffer A：理解慢速程序树为什么要缓存，以及如何用 stack 在 GLSL 中替代递归生成枝干。
+2. 再读 B/C/D 的 `layer1..layer12`：每层只是 2D mask，靠 `bborders`、草函数、树纹理、月亮和噪声组合成剪纸图案。
+3. 最后读 Image：真正的三维感在这里产生。12 张 mask 被放在不同 x/depth 位置的平面上，camera ray 命中哪张纸，就从对应 buffer 解包 alpha 和颜色。
+
+这个案例适合讲“视觉上像 3D，结构上其实是 2.5D”。它不需要复杂体积或 mesh，只要平面层次、遮挡顺序和视角变化，就能做出灯箱式空间。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 昂贵但静态的程序图案可以单独放进缓存 buffer，并用哨兵像素控制是否重绘。
+- 多个二值/灰度 layer 可以量化后打包进 RGBA，减少 pass 输入数量。
+- 纸雕、皮影、舞台布景这类效果可以用多张 alpha plane 做真实视差，比单张后处理图更有空间感。
+- 将 layer index 映射到不同 buffer/通道时，最好保留清晰的数据布局注释，否则后期很难维护。
+- 风格化场景不一定需要真实物理光照，暖色渐变、层级 alpha 和少量点光就能表达灯箱质感。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000116-tsfGW4-Paper-cut_Light_Box/thumbnail.jpg
-- large shader; manual follow-up recommended
+- 授权注释包含 Creative Commons Attribution-NonCommercial-ShareAlike 3.0；作为学习资料可索引，商业复用需谨慎。
+- 几何本质是平面层，不是可绕行的真实树林；侧面视角过大时会暴露 2.5D 结构。
+- B/C/D 中有大量近似复制的 layer 函数，适合演示但不适合作为长期维护的工程写法。
+- 本地渲染需要正确支持多 buffer 历史、nearest/linear sampler、打包解包和默认鼠标轨迹，否则可能看到缓存未初始化或层缺失。
+- 颜色和阴影是风格化近似，没有真实全局光照、半透明纸张散射或体积尘雾。
 
-## 后续复查重点
+## 二次复查记录
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/tsfGW4-Paper-cut_Light_Box.md`
-- Local folder: `assets/love-top-1000/000116-tsfGW4-Paper-cut_Light_Box`
-- Thumbnail: `assets/love-top-1000/000116-tsfGW4-Paper-cut_Light_Box/thumbnail.jpg`
+- 复查日期：2026-07-07
+- 队列原因：优先级 95；这是风格化/纸雕/2.5D 分层空间的高价值样本，能补足“非真实感场景构成”章节。
+- 视觉复查：缩略图为木质/黑色盒体中的森林剪影、草层、月亮和暖橙背景光；主轴是多层纸片视差，不是普通地形。
+- Pass / 状态结构：Buffer A 缓存五棵程序树；Buffer B 打包 layer 1-4；Buffer C 打包 layer 5-8；Buffer D 打包 layer 9-12 与月亮/blue-noise；Image 解包 layer alpha 并把它们作为 12 个 parallelogram plane 渲染。
+- 源码关键点：`Tree`、`AddBranch`、`layer1..layer12`、`encodeval/decodeval`、`calcColortx`、`ParallelogramIntersectMin`、`minDist` 是阅读主轴。
+- 资源判断：没有模型资源；几何是盒体和纸片平面。外部纹理用于木纹/噪声辅助，树和草主要程序生成。
+- 后续可扩展笔记：拆成“paper-cut layer packing”“2.5D alpha plane parallax”“GLSL stack tree generation”“buffer sentinel caching”四个技术卡。

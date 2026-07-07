@@ -35,6 +35,7 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
+| #961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例 | 已深读，可直接学习（reviewed_visual_and_code_papercut_lightbox） | 多层纸雕灯箱森林的 shader 工程案例。它先在 Buffer A 缓存程序树，再在 Buffer B/C/D 生成并打包 12 层剪纸 mask，最后在 Image pass 中把这些 mask 作为一组相隔固定深度的平面放进盒体，通… | [doc](../../../deep-generated/shaders/tsfGW4-Paper-cut_Light_Box.md) |
 | #452 Waterfall - Procedural GFX / 用 SDF 和渐进采样重现 Escher《Waterfall》... | 已深读，可直接学习（reviewed_visual_and_code） | 一个用 SDF 和渐进采样重现 Escher《Waterfall》的 procedural graphics shader。它把不可能几何拆成水渠、房屋、水车、瀑布、阶梯等 SDF 模块，利用固定正交构图和重复/旋转制造视觉悖论，再通过自… | [doc](../../../deep-generated/shaders/ts2cWD-Waterfall_-_Procedural_GFX.md) |
 | #465 Painting with Code Demo / 纯 2D 程序绘画 demo | 已深读，可直接学习（reviewed_visual_and_code） | 一个纯 2D 程序绘画 demo。它把插画拆成天空、云、山、田地和多层向日葵 field，用线段、极坐标花瓣、三角波山脉、重复格和噪声纹理逐层叠色，展示如何不用几何/模型也能写出完整风景图。 | [doc](../../../deep-generated/shaders/dtSfzR-Painting_with_Code_Demo.md) |
 | #762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本 | 已深读，可直接学习（reviewed_visual_and_code_sound） | Industry II (sound) 是一个“分层 2D 剪影 + 程序工业音景”的 audiovis 样本。它用简单平面求交组织远近层次，再在每层内部用 SDF 拼管道、齿轮、人物和机甲；声音侧用噪声和 echo 合成蒸汽机械感。适合… | [doc](../../../deep-generated/shaders/Xd2GW3-Industry_II_sound_.md) |
@@ -42,7 +43,6 @@
 | #957 80's raymarching / synthwave 网格地面和粉色落日的 raymarch 场景 | 已深读，可直接学习（reviewed_visual_and_code_80s_raymarch_music_limited） | 80's raymarching 是一个 synthwave 网格地面和粉色落日的 raymarch 场景。Buffer A 用 SDF 平面、网格线、山脊 displacement、雾和粒子生成主画面，Image pass 再加 RGB… | [doc](../../../deep-generated/shaders/lsVSRt-80_s_raymarching.md) |
 | #48 up in the cloud sea / 分层插画云海 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个分层插画云海 shader。它用 fbm 生成多条水平云轮廓，通过阈值分层填色做出橙红云海，再用简单 box 几何画桥和列车，并以前景雾层制造视差和运动感。适合学习非写实云层、程序插画、有限形状绘制和 parallax layer c… | [doc](../../../deep-generated/shaders/Ndc3zl-up_in_the_cloud_sea.md) |
 | #72 Cyber Fuji 2020 / 2D SDF 复古富士山海报 | 已深读，可直接学习（reviewed_visual_and_code） | 一个 2D SDF 复古富士山海报。它用透视变换生成霓虹网格，用条纹圆盘画落日，用梯形、线段、盒子和平滑并集画富士山、雪顶和云线，最终组成一张干净的 synthwave 风格动态图形。 | [doc](../../../deep-generated/shaders/Wt33Wf-Cyber_Fuji_2020.md) |
-| #127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验 | 已深读，可直接学习（reviewed_visual_and_code） | 一个把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验。直线和圆弧都被映射到统一的笔画坐标，沿笔画方向用噪声纤维、鼠标可调的衰减曲线、纸面渗墨和随机污点混合颜色，生成带纸张质感的红黑水墨痕迹。 | [doc](../../../deep-generated/shaders/ltj3Wc-Brush_Experiment_3.md) |
 
 ### 横向比较顺序
 
@@ -50,18 +50,18 @@
 - 地形、山谷、沙漠与自然场景：4 个。先读 #763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#851 Ohanami Stipple / 程序化自然地形或植被场景、#308 Giant Ventifacts Of Calientis V / 一幅程序化科幻沙漠插画，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - SDF 基元、布尔组合与 Raymarching：4 个。先读 #169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#780 deadly_halftones / 以程序几何为核心的三维 shader、#926 [SH18] Ink Drawing / [SH18] Ink Drawing 是一个以程序几何为核心的...，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Bloom、景深、运动模糊、色调映射与风格化后期：3 个。先读 #957 80's raymarching / synthwave 网格地面和粉色落日的 raymarch 场景、#124 Noise Contour / 多 pass 非真实感轮廓渲染、#45 notebook drawings / 视频到手绘笔记本风格的后处理 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 多 Pass 管线、反馈 Buffer 与时间累积：2 个。先读 #961 Paper-cut Light Box / 程序化自然地形或植被场景、#452 Waterfall - Procedural GFX / 用 SDF 和渐进采样重现 Escher《Waterfall》...，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 多 Pass 管线、反馈 Buffer 与时间累积：2 个。先读 #961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例、#452 Waterfall - Procedural GFX / 用 SDF 和渐进采样重现 Escher《Waterfall》...，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
 ### 下一批补写重点
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #961 Paper-cut Light Box / 程序化自然地形或植被场景 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Paper-cut Light Box 是一个程序化自然地形或植被场景。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 raymarching / sphere tracing、SDF / d… | [doc](../../../deep-generated/shaders/tsfGW4-Paper-cut_Light_Box.md) |
 | #868 Cube Circle Sketch / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Cube Circle Sketch 是一个以程序几何为核心的三维 shader。代码结构属于 image + common，主要技术线索包括 SDF / distance field、procedural noise / fbm、fra… | [doc](../../../deep-generated/shaders/3dtBWX-Cube_Circle_Sketch.md) |
 | #851 Ohanami Stipple / 程序化自然地形或植被场景 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Ohanami Stipple 是一个程序化自然地形或植被场景。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、proced… | [doc](../../../deep-generated/shaders/4tVcWR-Ohanami_Stipple.md) |
 | #926 [SH18] Ink Drawing / [SH18] Ink Drawing 是一个以程序几何为核心的... | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | [SH18] Ink Drawing 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural nois… | [doc](../../../deep-generated/shaders/MltcDB-_SH18_Ink_Drawing.md) |
 | #45 notebook drawings / 视频到手绘笔记本风格的后处理 shader | 生成记录，待确认深度（reviewed_code_render_input_limited） | 一个视频到手绘笔记本风格的后处理 shader。它从 webcam/video 中采样颜色和亮度梯度，在多个方向上累积边缘线条，再叠加随机半调、纸张网格和暗角，让输入画面像画在方格纸上的铅笔/手绘图。当前本地样本缺少真实视频输入，只能确认… | [doc](../../../deep-generated/shaders/XtVGD1-notebook_drawings.md) |
 | #784 Brush Experiment 2 / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Brush Experiment 2 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm、… | [doc](../../../deep-generated/shaders/lt23D3-Brush_Experiment_2.md) |
+| #990 [twitch] Ink & Silver / [twitch] Ink & Silver 是一个以程序几何为... | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | [twitch] Ink & Silver 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / m… | [doc](../../../deep-generated/shaders/wsB3Rz-_twitch_Ink_Silver.md) |
 
 本章学习目标：学习如何用有限形状、线条、色板和后期构成明确风格。
 
@@ -71,24 +71,24 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：已深读 29，结构化草稿 8，其他生成/未知 1
+- 整理质量：已深读 30，结构化草稿 7，其他生成/未知 1
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
-| 技术实现/几何生成/SDF_Raymarching | 31 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 30 |
+| 技术实现/几何生成/SDF_Raymarching | 30 |
 | 技术实现/运行能力/可完整预览 | 30 |
-| 技术实现/程序信号/Hash_随机 | 23 |
+| 技术实现/程序信号/Hash_随机 | 22 |
 | 技术实现/运行能力/依赖外部媒体 | 17 |
 | 技术实现/音视频与输入/纹理采样 | 14 |
-| 技术实现/渲染与材质/法线_阴影_AO | 12 |
+| 技术实现/渲染与材质/法线_阴影_AO | 13 |
+| 技术实现/音视频与输入/鼠标 | 12 |
 | 技术实现/音视频与输入/音乐 FFT | 12 |
-| 技术实现/音视频与输入/鼠标 | 11 |
-| 技术实现/运行能力/依赖键盘_鼠标交互 | 11 |
+| 技术实现/运行能力/依赖键盘_鼠标交互 | 12 |
 | 技术实现/运行能力/依赖音频 | 11 |
-| 技术实现/程序信号/fBM_多层噪声 | 10 |
+| 技术实现/程序信号/fBM_多层噪声 | 9 |
 
 ## 技术簇与合并阅读
 
@@ -141,11 +141,11 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（2）
 
-合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习如何用有限形状、线条、色板和后期构成明确风格。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/法线_阴影_AO、技术实现/音视频与输入/鼠标。 本章目标仍然是：学习如何用有限形状、线条、色板和后期构成明确风格。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
-| #961 Paper-cut Light Box / 程序化自然地形或植被场景 | 5 | 参考 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用上一帧 buffer 做时间积累、反馈或稳定… |
+| #961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例 | 5 | 参考 | 昂贵但静态的程序图案可以单独放进缓存 buffer，并用哨兵像素控制是否重绘。；多个二值/灰度 layer 可以量化后打包进 RGBA，减少 pass 输入数量。；纸雕、皮影、舞… |
 | #452 Waterfall - Procedural GFX / 用 SDF 和渐进采样重现 Escher《Waterfall》... | 5 | 封顶 | 复杂静态插画可以用 buffer 分 tile 渐进渲染，降低单帧压力。；不可能几何依赖相机视角，SDF 模块可以在世界中“作弊”复制和裁切。；手绘/版画质感可以在照明值后加三向… |
 
 ### 音频、鼠标、键盘与交互控制（2）
@@ -159,27 +159,27 @@
 
 ## 案例详解
 
-### #961 Paper-cut Light Box / 程序化自然地形或植被场景
+### #961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例
 
 - 原站：https://www.shadertoy.com/view/tsfGW4
 - 深读：[doc](../../../deep-generated/shaders/tsfGW4-Paper-cut_Light_Box.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、体素_网格遍历、纹理采样、抗锯齿
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_papercut_lightbox）
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体、解析几何求交、曲线_线段距离、鼠标、纹理采样
 - Pass/Input：pass buffer 4，image 1；input buffer 10，texture 2；预览 完整可预览
 
 **为什么读它**
 
-Paper-cut Light Box 是一个程序化自然地形或植被场景。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 AddBranch、CalcNumSegments、Cursor、DistToLine、DrawSegment 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+多层纸雕灯箱森林的 shader 工程案例。它先在 Buffer A 缓存程序树，再在 Buffer B/C/D 生成并打包 12 层剪纸 mask，最后在 Image pass 中把这些 mask 作为一组相隔固定深度的平面放进盒体，通过 ray-parallelogram intersection、alpha 混合和暖色光照得到有视差的纸雕森林。
 
 **做法拆解**
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：1482 - GLSL 字节数：43282 - 主要函数名：AddBranch, CalcNumSegments, Cursor, DistToLine, DrawSegment, Factorial, GroundIntersectMin, LineTaper, Noise, ParallelogramIntersect, ParallelogramIntersectMin, PlaneIntersect, Push, Rotate, Sharpen, StepValue, Tree, anim_col, anim_col2, anim_col3, bborders, bborders2, bluenoise, calcColorg, calcColorg1, calcColorg2, calcColortb, calcColortx, calcFinalColor, gen_grass, getUV, grass, hash11, init_globals, …
+这是一个多 buffer 的纸雕场景工程。作者说明把原本可放在单 shader 的所有 layer 拆到三个 Buffer B/C/D，是为了在 ANGLE 上更快编译。Buffer A 又单独缓存树形图案，因为树生成函数很慢。 Pass 结构可以这样读： - Buffer A：生成五棵可复用的程序树 mask。它使用非递归 stack 模拟分支生长，Tree、AddBranch、DrawSegment、LineTaper 负责把 trunk/branch 画成灰度图。最后一个像素作为分辨率/重绘哨兵，避免每帧重新生成昂贵树图。 - Buffer B：生成 layer 1-4。每层都是边框、草、地平线和树 mask 的组合，main_c 把多个 layer mask 按 uvec3 打包进 RGBA。 - Buffer C：生成 layer 5-8，继续用树图、草和边框构成更深的剪纸层。 - Buffer D：生成 layer 9-12，包含更远处的草、树、弯月和 blue-noise 细节。它也处理 blue-noise 缺失时的哨兵值。 - Image：搭建 3D 灯箱。ParallelogramIntersect 对盒体侧壁、上下壁、后板和 12 个纸片平面求交；calcColortx 根据 layer index 从 B/C/D 解包对应 mask，把 alpha 和暖色光照混合；calcFinalColor 用一个点光/方向项给相交结果做简单明暗。 数据打包是这个 shader 的工程重点。因为 12 个 layer mask 太多，B/C/D 各把多个 mask 乘以 98 后用 encodeval 塞…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。
+昂贵但静态的程序图案可以单独放进缓存 buffer，并用哨兵像素控制是否重绘。；多个二值/灰度 layer 可以量化后打包进 RGBA，减少 pass 输入数量。；纸雕、皮影、舞台布景这类效果可以用多张 alpha plane 做真实视差，比单张后处理图更有空间感。；将 layer index 映射到不同 buffer/通道时，最好保留清晰的数据布局注释，否则后期很难维护。；风格化场景不一定需要真实物理光照，暖色渐变、层级 alpha 和少量点光就能表达灯箱质感。
 
 **学习动作**
 
@@ -193,13 +193,9 @@ Paper-cut Light Box 是一个程序化自然地形或植被场景。代码结构
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000116-tsfGW4-Paper-cut_Light_Box/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 AddBranch、CalcNumSegments、Cursor、DistToLine、DrawSegment、Factorial 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 授权注释包含 Creative Commons Attribution-NonCommercial-ShareAlike 3.0；作为学习资料可索引，商业复用需谨慎。
+- 几何本质是平面层，不是可绕行的真实树林；侧面视角过大时会暴露 2.5D 结构。
+- B/C/D 中有大量近似复制的 layer 函数，适合演示但不适合作为长期维护的工程写法。
 
 ### #452 Waterfall - Procedural GFX / 用 SDF 和渐进采样重现 Escher《Waterfall》...
 
@@ -231,7 +227,7 @@ Paper-cut Light Box 是一个程序化自然地形或植被场景。代码结构
 
 **对照阅读**
 
-#961 Paper-cut Light Box / 程序化自然地形或植被场景、#780 deadly_halftones / 以程序几何为核心的三维 shader、#124 Noise Contour / 多 pass 非真实感轮廓渲染、#868 Cube Circle Sketch / 以程序几何为核心的三维 shader
+#961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例、#780 deadly_halftones / 以程序几何为核心的三维 shader、#124 Noise Contour / 多 pass 非真实感轮廓渲染、#868 Cube Circle Sketch / 以程序几何为核心的三维 shader
 
 **边界与注意**
 
@@ -573,7 +569,7 @@ Common 定义 Particle，每个粒子存位置、速度和编号。Buffer B 是�
 
 **对照阅读**
 
-#961 Paper-cut Light Box / 程序化自然地形或植被场景、#957 80's raymarching / synthwave 网格地面和粉色落日的 raymarch 场景、#851 Ohanami Stipple / 程序化自然地形或植被场景、#124 Noise Contour / 多 pass 非真实感轮廓渲染
+#961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例、#957 80's raymarching / synthwave 网格地面和粉色落日的 raymarch 场景、#851 Ohanami Stipple / 程序化自然地形或植被场景、#124 Noise Contour / 多 pass 非真实感轮廓渲染
 
 **边界与注意**
 
@@ -761,7 +757,7 @@ deadly_halftones 是一个以程序几何为核心的三维 shader。代码结�
 
 **对照阅读**
 
-#352 Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch、#957 80's raymarching / synthwave 网格地面和粉色落日的 raymarch 场景、#868 Cube Circle Sketch / 以程序几何为核心的三维 shader、#961 Paper-cut Light Box / 程序化自然地形或植被场景
+#352 Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch、#957 80's raymarching / synthwave 网格地面和粉色落日的 raymarch 场景、#868 Cube Circle Sketch / 以程序几何为核心的三维 shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -837,7 +833,7 @@ Ohanami Stipple 是一个程序化自然地形或植被场景。代码结构属�
 
 **对照阅读**
 
-#957 80's raymarching / synthwave 网格地面和粉色落日的 raymarch 场景、#961 Paper-cut Light Box / 程序化自然地形或植被场景、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#868 Cube Circle Sketch / 以程序几何为核心的三维 shader
+#957 80's raymarching / synthwave 网格地面和粉色落日的 raymarch 场景、#961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#868 Cube Circle Sketch / 以程序几何为核心的三维 shader
 
 **边界与注意**
 
@@ -1001,7 +997,7 @@ NPR 轮廓最好从 normal/depth buffer 检测，而不是只看颜色差。；�
 
 **对照阅读**
 
-#957 80's raymarching / synthwave 网格地面和粉色落日的 raymarch 场景、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#961 Paper-cut Light Box / 程序化自然地形或植被场景、#780 deadly_halftones / 以程序几何为核心的三维 shader
+#957 80's raymarching / synthwave 网格地面和粉色落日的 raymarch 场景、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#780 deadly_halftones / 以程序几何为核心的三维 shader、#961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例
 
 **边界与注意**
 
@@ -1188,7 +1184,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 
 **对照阅读**
 
-#957 80's raymarching / synthwave 网格地面和粉色落日的 raymarch 场景、#352 Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#961 Paper-cut Light Box / 程序化自然地形或植被场景
+#957 80's raymarching / synthwave 网格地面和粉色落日的 raymarch 场景、#352 Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例
 
 **边界与注意**
 
@@ -1538,7 +1534,7 @@ Seigaiha Mandala 是一个太空、星云或天体视觉效果。代码结构属
 
 **对照阅读**
 
-#926 [SH18] Ink Drawing / [SH18] Ink Drawing 是一个以程序几何为核心的...、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#961 Paper-cut Light Box / 程序化自然地形或植被场景、#780 deadly_halftones / 以程序几何为核心的三维 shader
+#926 [SH18] Ink Drawing / [SH18] Ink Drawing 是一个以程序几何为核心的...、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#780 deadly_halftones / 以程序几何为核心的三维 shader、#868 Cube Circle Sketch / 以程序几何为核心的三维 shader
 
 **边界与注意**
 

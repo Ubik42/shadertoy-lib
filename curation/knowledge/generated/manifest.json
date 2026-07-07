@@ -73,6 +73,7 @@
       "reviewed_visual_and_code_aurora_blue_noise_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_blobby_sdf_reflections": 1,
       "reviewed_visual_and_code_blurry_spheres_cone_dof": 1,
+      "reviewed_visual_and_code_bspline_quartic_surface": 1,
       "reviewed_visual_and_code_c64_basic_keyboard": 1,
       "reviewed_visual_and_code_cc_by_3": 1,
       "reviewed_visual_and_code_cc_by_nc_sa": 17,
@@ -149,6 +150,7 @@
       "reviewed_visual_and_code_noise_flow_lines_feedback": 1,
       "reviewed_visual_and_code_non_euclidean_keyboard_feedback": 1,
       "reviewed_visual_and_code_nox_cloud_tunnel": 1,
+      "reviewed_visual_and_code_papercut_lightbox": 1,
       "reviewed_visual_and_code_paroi_jaune_multi_buffer_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_path_tracing": 1,
       "reviewed_visual_and_code_path_tracing_accumulation": 1,
@@ -191,6 +193,7 @@
       "reviewed_visual_and_code_shader_sound": 1,
       "reviewed_visual_and_code_sigmoids_sines_2d": 1,
       "reviewed_visual_and_code_simple_path_tracer_restricted": 1,
+      "reviewed_visual_and_code_simplex_noise_2d": 1,
       "reviewed_visual_and_code_simulation": 4,
       "reviewed_visual_and_code_smoke_ring_texture_noise": 1,
       "reviewed_visual_and_code_snub_polygon_raymarch_traversal": 1,
@@ -236,12 +239,12 @@
       "reviewed_visual_and_code_wave_feedback_blackholes": 1,
       "reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "structured_draft_from_generated_card": 128
+      "structured_draft_from_generated_card": 125
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 818
+        "count": 821
       },
       {
         "id": "cc_by_nc_sa",
@@ -256,32 +259,32 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 468
+        "count": 469
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 788
+        "count": 786
       },
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 522
+        "count": 523
       },
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 180
+        "count": 179
       },
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 381
+        "count": 383
       },
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 246
+        "count": 248
       },
       {
         "id": "lighting-materials",
@@ -296,12 +299,12 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 387
+        "count": 386
       },
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 325
+        "count": 327
       },
       {
         "id": "simulation-fluid",
@@ -336,12 +339,12 @@
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 123
+        "count": 124
       },
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 624
+        "count": 625
       }
     ],
     "pass_types": [
