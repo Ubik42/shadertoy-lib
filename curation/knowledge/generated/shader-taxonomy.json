@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T14:52:57.174Z",
+  "generated_at": "2026-07-07T14:57:26.691Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -15,10 +15,10 @@
       "visual.abstract-pattern.noise-texture": 16,
       "visual.abstract-pattern.tiling-voronoi": 24,
       "visual.cosmic-sci-fi": 111,
-      "visual.cosmic-sci-fi.black-hole-gravity": 3,
+      "visual.cosmic-sci-fi.black-hole-gravity": 4,
       "visual.cosmic-sci-fi.energy-laser-plasma": 33,
-      "visual.cosmic-sci-fi.nebula": 49,
-      "visual.cosmic-sci-fi.planet-moon": 3,
+      "visual.cosmic-sci-fi.nebula": 47,
+      "visual.cosmic-sci-fi.planet-moon": 4,
       "visual.cosmic-sci-fi.stars-galaxy": 23,
       "visual.material-object": 212,
       "visual.material-object.architecture-city-interior": 86,
@@ -64,45 +64,45 @@
       "visual.ui-game-education.tutorial-reference": 131
     },
     "all_paths": {
-      "technique": 9255,
-      "technique.geometry": 1256,
+      "technique": 9262,
+      "technique.geometry": 1257,
       "technique.geometry.analytic-intersection": 166,
-      "technique.geometry.curve-segment": 147,
+      "technique.geometry.curve-segment": 148,
       "technique.geometry.heightfield": 85,
       "technique.geometry.sdf-raymarching": 748,
       "technique.geometry.two-d-sdf": 59,
       "technique.geometry.voxel-grid": 51,
-      "technique.media-input": 1292,
+      "technique.media-input": 1290,
       "technique.media-input.cubemap": 96,
       "technique.media-input.keyboard": 89,
       "technique.media-input.mic-webcam": 52,
       "technique.media-input.mouse": 252,
-      "technique.media-input.music-fft": 202,
+      "technique.media-input.music-fft": 201,
       "technique.media-input.sound-pass": 43,
       "technique.media-input.texture-sampling": 469,
-      "technique.media-input.video": 89,
-      "technique.postprocess": 862,
-      "technique.postprocess.antialiasing": 154,
-      "technique.postprocess.bloom-glow": 199,
+      "technique.media-input.video": 88,
+      "technique.postprocess": 865,
+      "technique.postprocess.antialiasing": 155,
+      "technique.postprocess.bloom-glow": 201,
       "technique.postprocess.blur-gaussian-bokeh": 199,
       "technique.postprocess.chromatic-rgb-shift": 54,
       "technique.postprocess.crt-glitch-scanline": 35,
       "technique.postprocess.tonemapping": 221,
-      "technique.procedural-signal": 1404,
+      "technique.procedural-signal": 1401,
       "technique.procedural-signal.domain-warp": 42,
       "technique.procedural-signal.fbm": 200,
       "technique.procedural-signal.fractal-folding": 180,
-      "technique.procedural-signal.hash-random": 373,
-      "technique.procedural-signal.noise": 539,
+      "technique.procedural-signal.hash-random": 372,
+      "technique.procedural-signal.noise": 537,
       "technique.procedural-signal.voronoi-cellular": 70,
-      "technique.rendering-material": 1453,
-      "technique.rendering-material.normal-shadow-ao": 528,
+      "technique.rendering-material": 1458,
+      "technique.rendering-material.normal-shadow-ao": 530,
       "technique.rendering-material.path-tracing": 91,
       "technique.rendering-material.pbr-brdf": 64,
       "technique.rendering-material.reflection-refraction-fresnel": 327,
       "technique.rendering-material.subsurface-scattering": 53,
-      "technique.rendering-material.volumetric-rendering": 390,
-      "technique.runtime": 2163,
+      "technique.rendering-material.volumetric-rendering": 393,
+      "technique.runtime": 2164,
       "technique.runtime.audio-dependent": 136,
       "technique.runtime.complete-preview": 849,
       "technique.runtime.external-media": 517,
@@ -111,13 +111,13 @@
       "technique.runtime.permission-input": 1,
       "technique.runtime.preview-issue": 47,
       "technique.runtime.visual-only": 75,
-      "technique.runtime.volume-resource": 160,
-      "technique.state-simulation": 825,
+      "technique.runtime.volume-resource": 161,
+      "technique.state-simulation": 827,
       "technique.state-simulation.cellular-automata": 5,
       "technique.state-simulation.feedback-buffer": 217,
       "technique.state-simulation.fluid": 112,
       "technique.state-simulation.multi-pass": 292,
-      "technique.state-simulation.particles": 91,
+      "technique.state-simulation.particles": 93,
       "technique.state-simulation.reaction-diffusion": 10,
       "technique.state-simulation.temporal-accumulation": 98,
       "visual": 1000,
@@ -129,10 +129,10 @@
       "visual.abstract-pattern.noise-texture": 16,
       "visual.abstract-pattern.tiling-voronoi": 24,
       "visual.cosmic-sci-fi": 111,
-      "visual.cosmic-sci-fi.black-hole-gravity": 3,
+      "visual.cosmic-sci-fi.black-hole-gravity": 4,
       "visual.cosmic-sci-fi.energy-laser-plasma": 33,
-      "visual.cosmic-sci-fi.nebula": 49,
-      "visual.cosmic-sci-fi.planet-moon": 3,
+      "visual.cosmic-sci-fi.nebula": 47,
+      "visual.cosmic-sci-fi.planet-moon": 4,
       "visual.cosmic-sci-fi.stars-galaxy": 23,
       "visual.material-object": 212,
       "visual.material-object.architecture-city-interior": 86,
@@ -82086,81 +82086,76 @@
     {
       "id": "XdjXDy",
       "name": "BlackHole",
-      "zh_subtitle": "太空、星云或天体视觉效果",
+      "zh_subtitle": "朴素黑洞引力弯曲 shader",
       "author": "bloodnok",
       "likes": 119,
       "sequence": 929,
       "source_url": "https://www.shadertoy.com/view/XdjXDy",
       "document_path": "curation/deep-generated/shaders/XdjXDy-BlackHole.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.nebula",
-      "primary_visual_label_path": "主分类/宇宙与科幻/星云",
+      "primary_visual_path": "visual.cosmic-sci-fi.black-hole-gravity",
+      "primary_visual_label_path": "主分类/宇宙与科幻/黑洞_引力",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
-        "technique.media-input.video",
-        "technique.procedural-signal.fbm",
-        "technique.procedural-signal.hash-random",
-        "technique.procedural-signal.noise",
+        "technique.postprocess.bloom-glow",
+        "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "technique.runtime.keyboard-mouse"
+        "technique.runtime.keyboard-mouse",
+        "technique.state-simulation.particles"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
-        "技术实现/程序信号/fBM_多层噪声",
-        "技术实现/程序信号/Hash_随机",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/后处理/Bloom_Glow",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖键盘_鼠标交互"
+        "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/状态与模拟/粒子系统"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
-        "technique.media-input.video",
-        "technique.procedural-signal.fbm",
-        "technique.procedural-signal.hash-random",
-        "technique.procedural-signal.noise",
+        "technique.postprocess.bloom-glow",
+        "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "visual.cosmic-sci-fi.nebula"
+        "technique.state-simulation.particles",
+        "visual.cosmic-sci-fi.black-hole-gravity"
       ],
-      "confidence": 0.85,
+      "confidence": 0.74,
       "evidence": {
-        "visual_score": 28,
+        "visual_score": 20,
         "matched_terms": [
-          "星云|nebula",
-          "fbm|多层噪声|octave",
-          "topic:procedural-noise",
+          "黑洞|引力|blackhole|gravity|gravitational",
+          "input:texture",
+          "texture (|textureLod|纹理采样|贴图",
+          "particle|particles|粒子",
+          "topic:simulation-fluid",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "input:texture",
-          "topic:texture-media",
-          "hash|random|rand (|随机",
-          "noise|simplex|perlin|value noise|噪声",
-          "music|FFT|spectrum|音频|频谱",
-          "video|视频"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "topic:lighting-materials",
+          "bloom|glow|辉光|光晕"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
-          "volumetric-clouds",
           "lighting-materials",
+          "simulation-fluid",
           "space-energy",
           "interaction-game-ui",
           "texture-media",
-          "optimization-code-golf"
+          "optimization-code-golf",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "procedural",
@@ -82173,7 +82168,7 @@
           "texture": 2
         },
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_naive_gravity_bent_blackhole_deep"
       }
     },
     {
@@ -82645,60 +82640,77 @@
     {
       "id": "sldGDf",
       "name": "in space",
-      "zh_subtitle": "太空、星云或天体视觉效果",
+      "zh_subtitle": "极坐标线场与行星地平线合成的太空图形 shader",
       "author": "morimea",
       "likes": 119,
       "sequence": 935,
       "source_url": "https://www.shadertoy.com/view/sldGDf",
       "document_path": "curation/deep-generated/shaders/sldGDf-in_space.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.nebula",
-      "primary_visual_label_path": "主分类/宇宙与科幻/星云",
+      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
+      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
+        "technique.postprocess.antialiasing",
+        "technique.postprocess.bloom-glow",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
-        "technique.runtime.complete-preview"
+        "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
+        "technique.state-simulation.particles"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/后处理/抗锯齿",
+        "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/粒子系统"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
+        "technique.postprocess.antialiasing",
+        "technique.postprocess.bloom-glow",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
+        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.cosmic-sci-fi.nebula"
+        "technique.state-simulation.particles",
+        "visual.cosmic-sci-fi.planet-moon"
       ],
-      "confidence": 0.85,
+      "confidence": 0.71,
       "evidence": {
-        "visual_score": 28,
+        "visual_score": 18,
         "matched_terms": [
-          "星云|nebula",
+          "行星|卫星|月亮|planet|moon|saturn",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
+          "particle|particles|粒子",
+          "topic:simulation-fluid",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机",
           "noise|simplex|perlin|value noise|噪声",
-          "tonemap|tonemap|ACES|gamma|色调映射"
+          "antialias|AA|FXAA|抗锯齿",
+          "bloom|glow|辉光|光晕",
+          "tonemap|tonemap|ACES|gamma|色调映射",
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
-          "volumetric-clouds",
-          "lighting-materials",
+          "simulation-fluid",
           "patterns-geometry",
           "space-energy",
-          "texture-media",
+          "interaction-game-ui",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -82711,7 +82723,7 @@
         },
         "input_types": {},
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_polar_space_lines_planet_horizon_deep"
       }
     },
     {
@@ -85939,7 +85951,7 @@
     {
       "id": "WXKGRd",
       "name": "Phosphor 2 [318]",
-      "zh_subtitle": "太空、星云或天体视觉效果",
+      "zh_subtitle": "code-golf 风格的发光体积 raymarch",
       "author": "Xor",
       "likes": 115,
       "sequence": 970,
@@ -85951,24 +85963,33 @@
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.tonemapping",
+        "technique.procedural-signal.fbm",
         "technique.procedural-signal.fractal-folding",
         "technique.procedural-signal.noise",
+        "technique.rendering-material.normal-shadow-ao",
+        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/色调映射",
+        "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.tonemapping",
+        "technique.procedural-signal.fbm",
         "technique.procedural-signal.fractal-folding",
         "technique.procedural-signal.noise",
+        "technique.rendering-material.normal-shadow-ao",
+        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "visual.cosmic-sci-fi.nebula"
       ],
@@ -85979,21 +86000,27 @@
           "星云|nebula",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
-          "bloom|glow|辉光|光晕",
-          "topic:postprocessing",
-          "tonemap|tonemap|ACES|gamma|色调映射",
+          "fbm|多层噪声|octave",
+          "topic:procedural-noise",
+          "topic:volumetric-clouds",
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "noise|simplex|perlin|value noise|噪声"
+          "noise|simplex|perlin|value noise|噪声",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "topic:lighting-materials",
+          "bloom|glow|辉光|光晕",
+          "tonemap|tonemap|ACES|gamma|色调映射"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
+          "procedural-noise",
           "fractal-folding",
           "volumetric-clouds",
           "lighting-materials",
-          "postprocessing",
           "space-energy",
-          "texture-media",
+          "optimization-code-golf",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -86007,7 +86034,7 @@
         },
         "input_types": {},
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_codegolf_phosphor_ring_raymarch_deep"
       }
     },
     {
@@ -87712,7 +87739,7 @@
     {
       "id": "4ddSDS",
       "name": "Fur Space 3",
-      "zh_subtitle": "太空、星云或天体视觉效果",
+      "zh_subtitle": "用重复横截面和半透明累积构造的空间光丝 shader",
       "author": "aiekick",
       "likes": 114,
       "sequence": 991,
@@ -87721,19 +87748,25 @@
       "primary_visual_path": "visual.cosmic-sci-fi.nebula",
       "primary_visual_label_path": "主分类/宇宙与科幻/星云",
       "secondary_paths": [
+        "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
-        "technique.procedural-signal.noise",
-        "technique.runtime.complete-preview"
+        "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
+        "technique.runtime.volume-resource"
       ],
       "secondary_label_paths": [
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖 Volume 资源"
       ],
       "all_paths": [
+        "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
-        "technique.procedural-signal.noise",
+        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
+        "technique.runtime.volume-resource",
         "visual.cosmic-sci-fi.nebula"
       ],
       "confidence": 0.85,
@@ -87741,16 +87774,18 @@
         "visual_score": 28,
         "matched_terms": [
           "星云|nebula",
+          "topic:volumetric-clouds",
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "noise|simplex|perlin|value noise|噪声"
+          "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "volumetric-clouds",
-          "lighting-materials",
           "space-energy",
-          "texture-media"
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "3",
@@ -87762,7 +87797,7 @@
         },
         "input_types": {},
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_repeated_fur_space_volume_deep"
       }
     },
     {

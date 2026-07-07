@@ -1,7 +1,7 @@
 # Simulation / Fluid State
 
 - Topic ID: `simulation-fluid`
-- Indexed shaders: 188
+- Indexed shaders: 190
 - Query: `npm run knowledge:query -- --topic=simulation-fluid --limit=12`
 
 ## Learning Use

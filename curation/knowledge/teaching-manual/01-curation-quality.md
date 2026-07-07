@@ -7,8 +7,8 @@
 ## 全量质量概况
 
 - Shader 总数：1000
-- 已深读可直接学习：887
-- 结构化草稿待补写：83
+- 已深读可直接学习：891
+- 结构化草稿待补写：79
 - 其他生成/未知状态：30
 - 有本地源码：1000
 - 有本地渲染样张：663
@@ -21,9 +21,9 @@
 | 基础语言：坐标、形状、随机与读代码 | 118 | 109 | 9 | 115 | Hash、随机、噪声与 fBM；先补 #906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果 |
 | 程序几何：射线、SDF、高度场、体素与空间折叠 | 233 | 201 | 26 | 223 | SDF 基元、布尔组合与 Raymarching；先补 #946 Sparse grid marching / 以程序几何为核心的三维 shader |
 | 材质与画面可信度：光照、透明、PBR 与后处理 | 138 | 122 | 8 | 118 | Bloom、景深、运动模糊、色调映射与风格化后期；先补 #477 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和 preview overlay |
-| 自然与能量现象：水、地形、云、火焰、宇宙 | 201 | 174 | 20 | 173 | 火焰、极光、闪电、等离子与能量线；先补 #662 Production Sky Rendering / Hillaire 2020 风格生产天空 LUT shader |
+| 自然与能量现象：水、地形、云、火焰、宇宙 | 201 | 177 | 17 | 173 | 火焰、极光、闪电、等离子与能量线；先补 #662 Production Sky Rendering / Hillaire 2020 风格生产天空 LUT shader |
 | 状态系统：多 Pass、反馈、模拟、音频与交互 | 176 | 163 | 7 | 120 | Shader 内应用、小游戏、GUI 与文字系统；先补 #319 pixelScreen / LED 屏幕音频可视化与 bloom 管线 |
-| 完整作品：风格、工程组织、性能与改写 | 134 | 118 | 13 | 100 | 风格化插画、海报、笔触与非真实感渲染；先补 #595 Elephant / 复杂的 procedural SDF 象群场景 |
+| 完整作品：风格、工程组织、性能与改写 | 134 | 119 | 12 | 100 | 风格化插画、海报、笔触与非真实感渲染；先补 #595 Elephant / 复杂的 procedural SDF 象群场景 |
 
 ## 按章节看质量
 
@@ -47,7 +47,7 @@
 | 自然与能量现象：水、地形、云、火焰、宇宙/地形、山谷、沙漠与自然场景 | 34 | 30 | 4 | 31 | #810 Terrain Tubes / 程序化自然地形或植被场景 |
 | 自然与能量现象：水、地形、云、火焰、宇宙/云、雾、烟与体积积分 | 49 | 45 | 2 | 44 | #662 Production Sky Rendering / Hillaire 2020 风格生产天空 LUT shader |
 | 自然与能量现象：水、地形、云、火焰、宇宙/火焰、极光、闪电、等离子与能量线 | 39 | 31 | 5 | 38 | #538 LIGHTNING / 雷暴体积云 shader |
-| 自然与能量现象：水、地形、云、火焰、宇宙/星空、星云、行星与宇宙尺度 | 40 | 35 | 4 | 26 | #472 Nebula Explained / 极短的反馈式体积星云 shader |
+| 自然与能量现象：水、地形、云、火焰、宇宙/星空、星云、行星与宇宙尺度 | 40 | 38 | 1 | 26 | #472 Nebula Explained / 极短的反馈式体积星云 shader |
 | 状态系统：多 Pass、反馈、模拟、音频与交互/多 Pass 管线、反馈 Buffer 与时间累积 | 11 | 11 | 0 | 7 | 已无高优先草稿 |
 | 状态系统：多 Pass、反馈、模拟、音频与交互/流体、粒子、反应扩散与元胞自动机 | 60 | 60 | 0 | 39 | 已无高优先草稿 |
 | 状态系统：多 Pass、反馈、模拟、音频与交互/音频、鼠标、键盘与交互控制 | 28 | 23 | 3 | 20 | #319 pixelScreen / LED 屏幕音频可视化与 bloom 管线 |
@@ -55,7 +55,7 @@
 | 状态系统：多 Pass、反馈、模拟、音频与交互/Shader 内应用、小游戏、GUI 与文字系统 | 59 | 53 | 4 | 37 | #187 vt220 coding at night edition / 复古 VT220 夜间编码 shader |
 | 完整作品：风格、工程组织、性能与改写/风格化插画、海报、笔触与非真实感渲染 | 38 | 30 | 7 | 30 | #851 Ohanami Stipple / 程序化自然地形或植被场景 |
 | 完整作品：风格、工程组织、性能与改写/大型场景组织、材质 ID、模块化与镜头 | 47 | 43 | 2 | 34 | #595 Elephant / 复杂的 procedural SDF 象群场景 |
-| 完整作品：风格、工程组织、性能与改写/性能、压缩表达、Code Golf 与 Demoscene 技巧 | 37 | 34 | 3 | 26 | #902 Microraymarcher (156 chars) / 以程序几何为核心的三维 shader |
+| 完整作品：风格、工程组织、性能与改写/性能、压缩表达、Code Golf 与 Demoscene 技巧 | 37 | 35 | 2 | 26 | #902 Microraymarcher (156 chars) / 以程序几何为核心的三维 shader |
 | 完整作品：风格、工程组织、性能与改写/复刻、致敬、完整 demo 与工程案例 | 12 | 11 | 1 | 10 | #901 The Exorcist / 以程序几何为核心的三维 shader |
 
 ## 下一批优先补写
@@ -147,13 +147,11 @@
 | 719 | Electric Eel Universe / 火焰、能量或发光体效果 | 火焰、极光、闪电、等离子与能量线 | 87 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 aces_approx、color、dfcos、effect、hash、hsv2rgb 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/色调映射 是否… | [doc](../../deep-generated/shaders/cdV3DW-Electric_Eel_Universe.md) |
 | 842 | The Eye / 图像后处理或屏幕滤镜效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 87 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 blur、hash、hash2、mainImage、pix、pix2 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/Blur_Gaussian_Bo… | [doc](../../deep-generated/shaders/Xd2XDm-The_Eye.md) |
 | 902 | Microraymarcher (156 chars) / 以程序几何为核心的三维 shader | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 87 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/麦克风_摄像头、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预… | [doc](../../deep-generated/shaders/DlBcz1-Microraymarcher_156_chars_.md) |
-| 935 | in space / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 87 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 ACESFitted、RRTAndODTFit、ToPolar、cam、fbm、fcos 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/色调映射、技术实现/程序信号/fBM_多层噪声 是否… | [doc](../../deep-generated/shaders/sldGDf-in_space.md) |
 | 788 | Endless living creature / 以程序几何为核心的三维 shader | SDF 基元、布尔组合与 Raymarching | 86 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 camera、geometry、look、mainImage、random、raymarch 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Hash_随机、技术实现/程序信号/Value… | [doc](../../deep-generated/shaders/tljXWy-Endless_living_creature.md) |
 | 876 | Bim Boom Bam / Bim Boom Bam 相关的程序视觉效果 | 火焰、极光、闪电、等离子与能量线 | 86 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 fbm、gyroid、hash12、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地… | [doc](../../deep-generated/shaders/lcKGRc-Bim_Boom_Bam.md) |
 | 897 | Neon Tunnel / 火焰、能量或发光体效果 | SDF 基元、布尔组合与 Raymarching | 86 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 displacement、intersect、mainImage、map、opSmoothUnion、rotationX 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术… | [doc](../../deep-generated/shaders/wl2SRK-Neon_Tunnel.md) |
 | 910 | Iterations - inversion 2 / Iterations - inversion 2 相关的程序视觉效果 | 空间重复、镜像、折叠与分形距离估计 | 86 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、shape 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截… | [doc](../../deep-generated/shaders/4t3SzN-Iterations_-_inversion_2.md) |
 | 919 | Ray Marching Experiment 43 / 以程序几何为核心的三维 shader | SDF 基元、布尔组合与 Raymarching | 86 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 calcAO、calcNormal、displ、mainImage、map、march 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/鼠标 是… | [doc](../../deep-generated/shaders/lstXRl-Ray_Marching_Experiment_43.md) |
-| 929 | BlackHole / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 86 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 hash、hash13、mainImage、sdCappedCylinder、sdSphere、sdTorus 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/音视频与… | [doc](../../deep-generated/shaders/XdjXDy-BlackHole.md) |
 | 939 | Mycorrhizae [294] / 以程序几何为核心的三维 shader | 空间重复、镜像、折叠与分形距离估计 | 86 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能… | [doc](../../deep-generated/shaders/33VGzW-Mycorrhizae_294_.md) |
 | 944 | Snowy / 程序化自然地形或植被场景 | Hash、随机、噪声与 fBM | 86 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 cellular2x2、fbm、mainImage、mod289、permute、snoise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Has… | [doc](../../deep-generated/shaders/4dl3R4-Snowy.md) |
 | 975 | DragonBall / 以程序几何为核心的三维 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 86 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 calcLookAtMatrix、getNormal、mainImage、raymarch、scene 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频… | [doc](../../deep-generated/shaders/Mtd3DB-DragonBall_.md) |
@@ -162,7 +160,6 @@
 | 725 | kbmarcher genuary14 2024 / 以程序几何为核心的三维 shader | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 85 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、map、norm 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；… | [doc](../../deep-generated/shaders/lcfXD8-kbmarcher_genuary14_2024.md) |
 | 803 | The road to Hell / 以程序几何为核心的三维 shader | SDF 基元、布尔组合与 Raymarching | 85 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 draw_scene、mainImage、rotate 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否… | [doc](../../deep-generated/shaders/Mds3Rn-The_road_to_Hell.md) |
 | 853 | Starship_reentry / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 85 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 fbm、mainImage、noise、rand 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能… | [doc](../../deep-generated/shaders/XX3fDH-Starship_reentry.md) |
-| 970 | Phosphor 2 [318] / 太空、星云或天体视觉效果 | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 85 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。 | [doc](../../deep-generated/shaders/WXKGRd-Phosphor_2_318_.md) |
 | 984 | cables2 / 以程序几何为核心的三维 shader | SDF 基元、布尔组合与 Raymarching | 85 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 de、mainImage、rotate2D、trace 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否… | [doc](../../deep-generated/shaders/wlKXWc-cables2.md) |
 | 990 | [twitch] Ink & Silver / [twitch] Ink & Silver 是一个以程序几何为... | 风格化插画、海报、笔触与非真实感渲染 | 85 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 bettersign、cage、field、field2、mainImage、outershape 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/视频输入、技术实现/程序信号/Val… | [doc](../../deep-generated/shaders/wsB3Rz-_twitch_Ink_Silver.md) |
 | 828 | String theory / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 84 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 f、mainImage、mm2 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结… | [doc](../../deep-generated/shaders/XdSSz1-String_theory.md) |
@@ -176,4 +173,3 @@
 | 905 | Water / 程序化水体或海面效果 | 水体与海面 | 83 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 col、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判… | [doc](../../deep-generated/shaders/4slGRM-Water.md) |
 | 987 | Just snow / 程序化水体或海面效果 | 风格化插画、海报、笔触与非真实感渲染 | 83 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/后处理/Blur_Gaussian_Bokeh 是否真的构成画面主体；结合本地预览能力“完整可预览”… | [doc](../../deep-generated/shaders/ldsGDn-Just_snow.md) |
 | 959 | Light Circles / 太空、星云或天体视觉效果 | 2D 形状函数、mask 与抗锯齿 | 82 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预… | [doc](../../deep-generated/shaders/MlyGzW-Light_Circles.md) |
-| 991 | Fur Space 3 / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 82 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 getRotZMat、mainImage、map 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构… | [doc](../../deep-generated/shaders/4ddSDS-Fur_Space_3.md) |

@@ -57,10 +57,7 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #472 Nebula Explained / 极短的反馈式体积星云 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个极短的反馈式体积星云 shader。它把 volume 噪声与 dot(sin(pos), cos(pos.yzx)) 组合成空间密度，用 100 步沿射线累积，再把上帧颜色错通道反馈形成色差拖尾。 | [doc](../../../deep-generated/shaders/DlySDD-Nebula_Explained.md) |
-| #935 in space / 太空、星云或天体视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | in space 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本依靠 GLS… | [doc](../../../deep-generated/shaders/sldGDf-in_space.md) |
-| #929 BlackHole / 太空、星云或天体视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | BlackHole 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedura… | [doc](../../../deep-generated/shaders/XdjXDy-BlackHole.md) |
 | #853 Starship_reentry / 太空、星云或天体视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Starship_reentry 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buff… | [doc](../../../deep-generated/shaders/XX3fDH-Starship_reentry.md) |
-| #991 Fur Space 3 / 太空、星云或天体视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Fur Space 3 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buff… | [doc](../../../deep-generated/shaders/4ddSDS-Fur_Space_3.md) |
 
 本章学习目标：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
@@ -70,7 +67,7 @@
 - 难度范围：1-5
 - 角色结构：核心 28，案例 8，封顶 3，参考 1
 - 预览能力：完整可预览 26，视觉可预览 9，媒体缺失 5
-- 整理质量：已深读 35，结构化草稿 4，其他生成/未知 1
+- 整理质量：已深读 38，结构化草稿 1，其他生成/未知 1
 
 高频辅助技术：
 
@@ -117,7 +114,7 @@
 | #373 Stars and galaxy / CC0 的程序星空与银河背景 shader | 3 | 核心 | 球面坐标适合做全天空星图、圆顶投影和行星边缘。；hash 星点与 fbm 星云分层，可以同时表现清晰恒星和弥散星尘。；黑体/HSV/ACES 组合能让高亮星体不过度死白。；经纬网… |
 | #965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理 | 3 | 核心 | 用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用密度场积分塑造云、雾、烟或体积光。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把外部纹理/音频/视频… |
 | #61 Main Sequence Star / 音乐响应的程序化恒星 | 3 | 核心 | 用极坐标噪声制作火球、星云、能量盾等圆形发光体。；用音频频段驱动半径和噪声强度，可以很低成本获得“活着”的感觉。；圆盘内部的纹理加径向遮罩，比直接画纯色圆更容易读成球面。 |
-| #935 in space / 太空、星云或天体视觉效果 | 2 | 核心 | 用 hash/noise/fbm 叠加出自然纹理、形变和细节。；星空、星云、行星与宇宙尺度：学习星点、分形星云、球面行星、大气边缘和空间构图。；技术实现/几何生成/SDF_Ray… |
+| #935 in space / 极坐标线场与行星地平线合成的太空图形 shader | 2 | 核心 | 极坐标是构造轨道、雷达、星环和科幻 UI 线条的核心工具。；对高频 sine 线条使用 fwidth 可以显著减少闪烁。；多层 pow(hori,n) 能构造锐边 + 宽光晕的地… |
 
 ### 相机射线与解析几何求交（5）
 
@@ -169,8 +166,8 @@
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #86 Tiny Planet: Earth / 小型地球隐式表面渲染器 | 4 | 核心 | 球面高度场可以作为行星 SDF 的距离估计基础。；云层可以低分辨率单独 pass 渲染，再与主球体合成。；小行星/玩具星球适合夸张特征，不必追求真实比例。 |
-| #929 BlackHole / 太空、星云或天体视觉效果 | 2 | 案例 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把外部纹理/音频/视频等输入当作可替换资源层。 |
-| #991 Fur Space 3 / 太空、星云或天体视觉效果 | 1 | 案例 | 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；星空、星云、行星与宇宙尺度：学习星点、分形星云、球面行星、大气边缘和空间构图。；技术实现/几何生成/SDF_Rayma… |
+| #929 BlackHole / 朴素黑洞引力弯曲 shader | 2 | 案例 | 黑洞视觉可以先用简单方向积分近似，不必一开始实现完整 GR。；把射线方向按 1/r 拉向中心，会产生直观的引力透镜弯曲。；吸积盘可用压扁 torus 的命中测试实现。；极坐标纹理… |
+| #991 Fur Space 3 / 用重复横截面和半透明累积构造的空间光丝 shader | 1 | 案例 | 重复小截面沿深度推进，可以快速制造毛发、光纤、星云丝状结构。；半透明累积不必依赖严格 SDF，只要有稳定的距离近似即可。；layers 上限是控制透明累积亮度和性能的简单保险。；… |
 
 ### Shader 内应用、小游戏、GUI 与文字系统（2）
 
@@ -752,7 +749,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 
 **对照阅读**
 
-#821 Kepler 256o / 解析球体行星渲染样本、#544 Black hole with accretion disk / 近似黑洞透镜 shader、#443 Protoplanetary disk / 圆柱包围内的体积尘埃盘 renderer、#685 No Man's Starfield / 程序化星图飞行 shader
+#929 BlackHole / 朴素黑洞引力弯曲 shader、#821 Kepler 256o / 解析球体行星渲染样本、#544 Black hole with accretion disk / 近似黑洞透镜 shader、#443 Protoplanetary disk / 圆柱包围内的体积尘埃盘 renderer
 
 **边界与注意**
 
@@ -1482,27 +1479,27 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 - 需要纹理和音乐输入；没有音乐时仍可渲染，但动态表现会弱一些。
 - 恒星物理不精确，适合视觉素材，不适合天体物理模拟。
 
-### #935 in space / 太空、星云或天体视觉效果
+### #935 in space / 极坐标线场与行星地平线合成的太空图形 shader
 
 - 原站：https://www.shadertoy.com/view/sldGDf
 - 深读：[doc](../../../deep-generated/shaders/sldGDf-in_space.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：2 / 核心，优先级 87
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_polar_space_lines_planet_horizon_deep）
 - 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、色调映射、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-in space 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 ACESFitted、RRTAndODTFit、ToPolar、cam、fbm 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个极坐标线场与行星地平线合成的太空图形 shader。它在屏幕空间把坐标转成极坐标，用分区编号、fbm、fwidth 抗锯齿和多频 palette 生成弧形轨道线；再用视线方向构造行星地平线 glow，最后通过 ACES 风格调色把线场和行星光晕合成成科幻空间画面。 在学习地图里，它是“二维图案如何伪装成太空场景”的案例。它的空间感主要来自极坐标弧线、地平线高光和调色，而不是真实三维物理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading。 - GLSL 行数：353 - GLSL 字节数：10516 - 主要函数名：ACESFitted, RRTAndODTFit, ToPolar, cam, fbm, fcos, getColor, get_lines_color, get_noise, hash, linearstep, mainImage, noise, pal, planet, rotx, roty, rotz - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 13 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 ACESFitted、RRTAndODTFit、ToPolar、cam、fbm、fcos 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/色调映射、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+公共函数部分提供旋转矩阵、hash/noise/fbm、极坐标转换和颜色函数。fcos 是一个带导数抑制的 cosine： 当参数变化太快时，fwidth 变大，cosine 被压低，减少高频色带 aliasing。这对后面的线场和调色很重要。 get_noise 在屏幕 uv 上生成三通道噪声调制。它先把坐标偏移，再转成极坐标： idx 相当于径向/角向分区编号。后面用 fbm 生成不同层的噪声，让每条轨道带有不同亮度和粗细。 get_lines_color 是线场核心。它同样使用极坐标，把画面组织成围绕某个偏移中心的弧线。细线来自： 这相当于用 sine 画周期线，再用 fwidth 做屏幕空间抗锯齿。后续 ld、ld2 通过 fract 和 smoothstep 制造沿弧线断续变化的亮段。噪声 n 决定哪些线段更亮、哪些更暗。 颜色通过 getColor 的多频 cosine palette 生成，再和蓝色高光 col2 混合。由于 getColor 里叠了多组频率 1、3.1、5.1、17.1 等，线条会有非常丰富的彩色相位。 planet 函数负责行星边缘。它没有求真实球体交点，而是用视线方向和远距离点计算一个地平线标量 dtp，再构造多层 glow： 高指数层形成锐利白亮边缘，低指数层形成宽彩色辉光。cineshader_alpha 则根据地平线形状输出 alpha。 主函数组合线场和行星： 最后使用 ACES fitted 调色和额外平方混合，让高光更亮、更像电影感太空图形。
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；星空、星云、行星与宇宙尺度：学习星点、分形星云、球面行星、大气边缘和空间构图。；技术实现/几何生成/SDF_Raymarching；技术实现/后处理/色调映射
+极坐标是构造轨道、雷达、星环和科幻 UI 线条的核心工具。；对高频 sine 线条使用 fwidth 可以显著减少闪烁。；多层 pow(hori,n) 能构造锐边 + 宽光晕的地平线效果。；多频 cosine palette 适合做丰富但统一的科幻色彩。；ACES/tone map 放在末端能把过曝高光压得更像电影画面。
 
 **学习动作**
 
@@ -1512,17 +1509,13 @@ in space 是一个太空、星云或天体视觉效果。代码结构属于 sing
 
 **对照阅读**
 
-#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#685 No Man's Starfield / 程序化星图飞行 shader、#853 Starship_reentry / 太空、星云或天体视觉效果
+#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#929 BlackHole / 朴素黑洞引力弯曲 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000119-sldGDf-in_space/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 ACESFitted、RRTAndODTFit、ToPolar、cam、fbm、fcos 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/色调映射、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 场景主要是屏幕空间构图，不是真实轨道、星球体积或大气散射。
+- 代码较长且参数经验化，定向美术调整需要拆出模块。
+- 注释提到 AMD/Linux fwidth 相关 bug，跨平台预览要关注导数路径。
 
 ### #733 Warp Speed 2 / 太空、星云或天体视觉效果
 
@@ -1562,27 +1555,27 @@ Warp Speed 2 是一个太空、星云或天体视觉效果。代码结构属于 
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000140-4tjSDt-Warp_Speed_2/thumbnail.jpg
 
-### #929 BlackHole / 太空、星云或天体视觉效果
+### #929 BlackHole / 朴素黑洞引力弯曲 shader
 
 - 原站：https://www.shadertoy.com/view/XdjXDy
 - 深读：[doc](../../../deep-generated/shaders/XdjXDy-BlackHole.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_naive_gravity_bent_blackhole_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、鼠标、音乐 FFT、纹理采样、视频输入
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
 **为什么读它**
 
-BlackHole 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 hash、hash13、mainImage、sdCappedCylinder、sdSphere 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个朴素黑洞引力弯曲 shader。它把每条屏幕射线当作粒子路径，固定步长积分位置，并用指向黑洞中心的 1/r 项不断改变射线方向；当路径穿过被压扁的 torus 吸积盘时，根据极坐标纹理和半径衰减累积金色光，进入黑洞球体后停止贡献。结果形成中央暗盘、弯曲吸积盘和强烈引力透镜错觉。 在学习地图里，它是“用简单路径弯曲理解黑洞视觉”的案例。它不追求物理正确，而是帮助学习者把黑洞画面拆成：弯曲路径、吸积盘、事件视界、半径衰减光晕。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：116 - GLSL 字节数：3198 - 主要函数名：hash, hash13, mainImage, sdCappedCylinder, sdSphere, sdTorus - bufferReads: 0 - textureSamples: 2 - loops: 1 - noiseMentions: 3 - raymarchMentions: 0 - sdfMentions: 5 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/e6e5631ce1237ae4c05b3563eda686400a401df4548d0f9fad40ecac1659c46c.jpg<br>1:texture /media/a/0a40562379b63dfb89227e6d172f39fdce9022cba76623f1054a2c83d6c0ba5d.png | - | 补写时先打开本地 GLSL…
+相机围绕原点旋转，鼠标控制角度。ro 是摄像机位置，rd 是看向 lookAt 的射线方向。黑洞位置 bh=vec3(0)，半径 bhr=0.3，质量参数 bhmass=5.0*0.001。 核心路径积分在一个固定循环里： p 是光线当前位置，pv 是当前方向。每一步先沿当前方向前进，再根据到黑洞中心的方向 normalize(bhv) 和 1/r 强度改变方向。这就是朴素的引力弯曲：越靠近中心，方向改变越强。noncaptured 根据到黑洞球体的距离变成 0，射线进入事件视界后就不再继续贡献。 吸积盘不是通过真实几何求交，而是在每一步检查当前点是否落入一个被压扁的 torus： 把 y 方向乘 50，相当于把 torus 压成非常薄的盘。只要路径点穿过这个盘，就累积盘面颜色。由于射线路径会被黑洞弯曲，盘面采样自然会在图像上弯折到黑洞上下。 盘面纹理使用 xz 平面的极坐标： dr 是半径，da 是角度。角度被半径调制并随时间推进，形成旋转盘面纹理。texture(iChannel1, ra*vec2(0.1,0.5)).r 控制局部亮度。 盘面颜色： 越靠近黑洞半径，亮度越强；颜色从白黄到棕金渐变。循环中还不断加一层 glow： 这给黑洞边缘和盘面附近增加金色辉光。背景采样代码被注释掉，因此当前主要画面来自吸积盘和 glow。
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把外部纹理/音频/视频等输入当作可替换资源层。
+黑洞视觉可以先用简单方向积分近似，不必一开始实现完整 GR。；把射线方向按 1/r 拉向中心，会产生直观的引力透镜弯曲。；吸积盘可用压扁 torus 的命中测试实现。；极坐标纹理适合盘面旋转和环状细节。；中心附近的反平方辉光能快速增强高能天体感。
 
 **学习动作**
 
@@ -1592,17 +1585,13 @@ BlackHole 是一个太空、星云或天体视觉效果。代码结构属于 sin
 
 **对照阅读**
 
-#494 Gas Giant! / 解析球体加程序化大气条带的 gas giant shader、#443 Protoplanetary disk / 圆柱包围内的体积尘埃盘 renderer、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#853 Starship_reentry / 太空、星云或天体视觉效果
+#494 Gas Giant! / 解析球体加程序化大气条带的 gas giant shader、#443 Protoplanetary disk / 圆柱包围内的体积尘埃盘 renderer、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#365 Jupiter and Io / billboard 行星渲染示例
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000119-XdjXDy-BlackHole/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 hash、hash13、mainImage、sdCappedCylinder、sdSphere、sdTorus 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 不是物理准确黑洞：没有 GR geodesic、红移、Doppler beaming、frame dragging。
+- 固定步长欧拉积分数值粗糙，近事件视界容易依赖参数。
+- 背景弯曲采样当前被注释，画面主要靠吸积盘和 glow。
 
 ### #853 Starship_reentry / 太空、星云或天体视觉效果
 
@@ -1634,7 +1623,7 @@ Starship_reentry 是一个太空、星云或天体视觉效果。代码结构属
 
 **对照阅读**
 
-#555 Awesome star / 程序化恒星 shader、#935 in space / 太空、星云或天体视觉效果、#685 No Man's Starfield / 程序化星图飞行 shader、#697 Type 2 Supernova / 太空、星云或天体视觉效果
+#555 Awesome star / 程序化恒星 shader、#685 No Man's Starfield / 程序化星图飞行 shader、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer
 
 **边界与注意**
 
@@ -1684,27 +1673,27 @@ Starship_reentry 是一个太空、星云或天体视觉效果。代码结构属
 - 颜色主题偏单一，当前截图主要是绿色星云。
 - 结构可控性弱，适合作背景而非具体星系设计。
 
-### #991 Fur Space 3 / 太空、星云或天体视觉效果
+### #991 Fur Space 3 / 用重复横截面和半透明累积构造的空间光丝 shader
 
 - 原站：https://www.shadertoy.com/view/4ddSDS
 - 深读：[doc](../../../deep-generated/shaders/4ddSDS-Fur_Space_3.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：1 / 案例，优先级 82
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_repeated_fur_space_volume_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Fur Space 3 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 getRotZMat、mainImage、map 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个用重复横截面和半透明累积构造的空间光丝 shader。它在 xy 平面用 mod 生成密集重复线芯，再让这些线随 z 扭曲、旋转；射线前进时只要靠近线芯，就按距离和深度累积亮度。最终用射线方向驱动的调色把灰度密度转成黄绿、橙红和白色发光轨迹。 在学习地图里，它是“体积感可以来自很多细线的累积”的案例。它没有真实星云物理，但用很少代码制造了穿行于发丝状空间结构的效果。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading。 - GLSL 行数：55 - GLSL 字节数：1737 - 主要函数名：getRotZMat, mainImage, map - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 2 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 getRotZMat、mainImage、map 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+map(vec3 p) 是整个效果的形状函数。它先按 z 和 x/y 对坐标做扭曲： 这让横截面随深度不断摆动和旋转。然后： mod 把 xy 平面切成 0.3 间距的重复格，每个格子中心都有一根沿 z 方向延展的细线。前面的扭曲和旋转让这些直线看起来像在空间里弯曲缠绕。返回的 length(p.xy) 是到最近重复线中心的距离。 dstepf 是一个全局累积变量，每次调用 map 都会 dstepf += 0.003。这不是常规纯函数写法，而是让 march 步长随调用次数慢慢变大： 早期步子更小，后期逐渐放大，既能在近处捕捉细线，又能控制总步数。它是经验式调参，不是严格距离场 march。 主循环最多 250 次，但遇到 layers>15、颜色过亮或 t 超过 5.6 就退出。每次采样： aD 可以理解为距离线芯越近越大的透明度。aD*aD*(3-2aD) 是 smoothstep 形状的权重，1/(1+t*t*.25) 让远处贡献衰减。多次命中后，细线会叠成发光的空间网。 最后两段 mix 用射线方向 rd 的正弦组合做伪调色：第一次把单通道亮度变成黄绿/红白层次，第二次再偏向绿色和暗黄，形成缩略图中的多色光轨。
 
 **独特亮点**
 
-保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；星空、星云、行星与宇宙尺度：学习星点、分形星云、球面行星、大气边缘和空间构图。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/Value_Perlin_Simplex 噪声
+重复小截面沿深度推进，可以快速制造毛发、光纤、星云丝状结构。；半透明累积不必依赖严格 SDF，只要有稳定的距离近似即可。；layers 上限是控制透明累积亮度和性能的简单保险。；远距离衰减能让空间层次更清晰，避免满屏白雾。；用射线方向调色可以给抽象体积添加空间方位感。
 
 **学习动作**
 
@@ -1714,14 +1703,10 @@ Fur Space 3 是一个太空、星云或天体视觉效果。代码结构属于 s
 
 **对照阅读**
 
-#733 Warp Speed 2 / 太空、星云或天体视觉效果、#929 BlackHole / 太空、星云或天体视觉效果、#31 [NV15] Space Curvature / 空间弯曲主题的科幻 shader、#86 Tiny Planet: Earth / 小型地球隐式表面渲染器
+#733 Warp Speed 2 / 太空、星云或天体视觉效果、#929 BlackHole / 朴素黑洞引力弯曲 shader、#472 Nebula Explained / 极短的反馈式体积星云 shader、#31 [NV15] Space Curvature / 空间弯曲主题的科幻 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000114-4ddSDS-Fur_Space_3/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 getRotZMat、mainImage、map 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- map 使用全局变量修改步长，移植到更严格管线时要重构。
+- 距离函数不保守，不适合当作普通 SDF 表面 raymarch。
+- 视觉依赖经验参数，难以精确控制具体形状。

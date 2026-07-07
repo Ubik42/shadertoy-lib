@@ -932,13 +932,13 @@
 | 926 | [SH18] Ink Drawing / [SH18] Ink Drawing 是一个以程序几何为核心的... | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../../deep-generated/shaders/MltcDB-_SH18_Ink_Drawing.md) |
 | 927 | Beautypi / Beautypi 相关的程序视觉效果 | Hash、随机、噪声与 fBM | 1 | case-study | 84 | [doc](../../deep-generated/shaders/lsfGRr-Beautypi.md) |
 | 928 | Cell / 受音乐频段驱动的有机细胞管线 shader | 音频、鼠标、键盘与交互控制 | 4 | core | 94 | [doc](../../deep-generated/shaders/Xdl3R4-Cell.md) |
-| 929 | BlackHole / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/XdjXDy-BlackHole.md) |
+| 929 | BlackHole / 朴素黑洞引力弯曲 shader | 星空、星云、行星与宇宙尺度 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/XdjXDy-BlackHole.md) |
 | 930 | 2D SDF Toy / 以程序几何为核心的三维 shader | 2D 形状函数、mask 与抗锯齿 | 2 | tutorial | 93 | [doc](../../deep-generated/shaders/XsyGRW-2D_SDF_Toy.md) |
 | 931 | Aurora Explorer [re] / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 4 | core | 91 | [doc](../../deep-generated/shaders/4dtSzX-Aurora_Explorer_re_.md) |
 | 932 | A lonely diamond... / 以程序几何为核心的三维 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 3 | core | 90 | [doc](../../deep-generated/shaders/ltfXDM-A_lonely_diamond.md) |
 | 933 | post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md) |
 | 934 | filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader | 2D 形状函数、mask 与抗锯齿 | 3 | tutorial | 93 | [doc](../../deep-generated/shaders/XlcSz2-filtered_checker_box_2D_.md) |
-| 935 | in space / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 2 | core | 87 | [doc](../../deep-generated/shaders/sldGDf-in_space.md) |
+| 935 | in space / 极坐标线场与行星地平线合成的太空图形 shader | 星空、星云、行星与宇宙尺度 | 2 | core | 87 | [doc](../../deep-generated/shaders/sldGDf-in_space.md) |
 | 936 | simple refraction test / SDF 透明折射路径测试 | 反射、折射、Fresnel 与玻璃/水/晶体 | 3 | tutorial | 91 | [doc](../../deep-generated/shaders/flcSW2-simple_refraction_test.md) |
 | 937 | RiverScape / 水体峡湾 progressive path tracer | PBR、BRDF、粗糙度与金属度 | 5 | reference | 96 | [doc](../../deep-generated/shaders/dlSGWD-RiverScape.md) |
 | 938 | Glossy Gradients / 极简迭代余弦渐变 shader | 坐标系统、时间驱动与调色 | 1 | case-study | 82 | [doc](../../deep-generated/shaders/lX2GDR-Glossy_Gradients.md) |
@@ -973,7 +973,7 @@
 | 967 | Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader | 2D 形状函数、mask 与抗锯齿 | 3 | tutorial | 90 | [doc](../../deep-generated/shaders/sdBSWc-Smoothstep_Integral.md) |
 | 968 | Basic Color Picker / Shadertoy 内可复用 HSV 取色器 | Shader 内应用、小游戏、GUI 与文字系统 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/4cjBDc-Basic_Color_Picker.md) |
 | 969 | Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果 | 体素、网格遍历与离散空间 | 5 | reference | 96 | [doc](../../deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md) |
-| 970 | Phosphor 2 [318] / 太空、星云或天体视觉效果 | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 2 | case-study | 85 | [doc](../../deep-generated/shaders/WXKGRd-Phosphor_2_318_.md) |
+| 970 | Phosphor 2 [318] / code-golf 风格的发光体积 raymarch | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 2 | case-study | 85 | [doc](../../deep-generated/shaders/WXKGRd-Phosphor_2_318_.md) |
 | 971 | Anatomy of an explosion / 太空、星云或天体视觉效果 | 火焰、极光、闪电、等离子与能量线 | 3 | core | 91 | [doc](../../deep-generated/shaders/Xss3DS-Anatomy_of_an_explosion.md) |
 | 972 | Area lights / raymarched 场景中的面积光和 glossy refl... | PBR、BRDF、粗糙度与金属度 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/ldfGWs-Area_lights.md) |
 | 973 | Audio Eclipse / Audio Eclipse 相关的程序视觉效果 | 音频、鼠标、键盘与交互控制 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/MdsXWM-Audio_Eclipse.md) |
@@ -994,7 +994,7 @@
 | 988 | Raymarched Surface Displacement / raymarched 纹理位移表面示例 | 纹理、Cubemap、视频与外部媒体 | 3 | tutorial | 91 | [doc](../../deep-generated/shaders/4dj3Dw-Raymarched_Surface_Displacement.md) |
 | 989 | Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数 | 纹理、Cubemap、视频与外部媒体 | 2 | tutorial | 94 | [doc](../../deep-generated/shaders/4tsGzf-Texture_Repetition_I.md) |
 | 990 | [twitch] Ink & Silver / [twitch] Ink & Silver 是一个以程序几何为... | 风格化插画、海报、笔触与非真实感渲染 | 2 | case-study | 85 | [doc](../../deep-generated/shaders/wsB3Rz-_twitch_Ink_Silver.md) |
-| 991 | Fur Space 3 / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 1 | case-study | 82 | [doc](../../deep-generated/shaders/4ddSDS-Fur_Space_3.md) |
+| 991 | Fur Space 3 / 用重复横截面和半透明累积构造的空间光丝 shader | 星空、星云、行星与宇宙尺度 | 1 | case-study | 82 | [doc](../../deep-generated/shaders/4ddSDS-Fur_Space_3.md) |
 | 992 | [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果 | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 98 | [doc](../../deep-generated/shaders/MttGz4-_SH16B_Mach_1.md) |
 | 993 | Fractal Audio 01 / 分形结构或迭代形体效果 | 音频、鼠标、键盘与交互控制 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/llB3W1-Fractal_Audio_01.md) |
 | 994 | Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader | Shader 内应用、小游戏、GUI 与文字系统 | 1 | tutorial | 90 | [doc](../../deep-generated/shaders/XtfyRS-_Sprite_Sheet_Text_Rendering.md) |

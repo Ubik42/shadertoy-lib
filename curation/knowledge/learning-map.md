@@ -118,21 +118,21 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 
 | Topic | Count | Page |
 |---|---:|---|
-| Shader 基础与坐标系统 | 505 | [open](topics/shader-fundamentals.md) |
+| Shader 基础与坐标系统 | 509 | [open](topics/shader-fundamentals.md) |
 | Raymarching / SDF | 771 | [open](topics/raymarching-sdf.md) |
-| Procedural Noise / fBM | 526 | [open](topics/procedural-noise.md) |
+| Procedural Noise / fBM | 527 | [open](topics/procedural-noise.md) |
 | Fractal / Folding | 180 | [open](topics/fractal-folding.md) |
-| Volumetric / Clouds / Atmosphere | 390 | [open](topics/volumetric-clouds.md) |
+| Volumetric / Clouds / Atmosphere | 388 | [open](topics/volumetric-clouds.md) |
 | Water / Terrain / Nature | 252 | [open](topics/water-terrain-nature.md) |
-| Lighting / Materials | 753 | [open](topics/lighting-materials.md) |
+| Lighting / Materials | 751 | [open](topics/lighting-materials.md) |
 | Path Tracing / Ray Tracing | 99 | [open](topics/path-tracing.md) |
-| Postprocess / Image Filter | 392 | [open](topics/postprocessing.md) |
+| Postprocess / Image Filter | 391 | [open](topics/postprocessing.md) |
 | Multi-pass / Feedback | 331 | [open](topics/multi-pass-feedback.md) |
-| Simulation / Fluid State | 188 | [open](topics/simulation-fluid.md) |
+| Simulation / Fluid State | 190 | [open](topics/simulation-fluid.md) |
 | Patterns / Geometry / Tiling | 420 | [open](topics/patterns-geometry.md) |
 | Space / Fire / Energy | 319 | [open](topics/space-energy.md) |
 | Audio / Sound | 223 | [open](topics/audio-sound.md) |
-| Interaction / Game / UI | 344 | [open](topics/interaction-game-ui.md) |
-| Texture / Media Sampling | 771 | [open](topics/texture-media.md) |
-| Optimization / Code Golf | 130 | [open](topics/optimization-code-golf.md) |
-| Visual Composition / Style | 639 | [open](topics/visual-composition.md) |
+| Interaction / Game / UI | 345 | [open](topics/interaction-game-ui.md) |
+| Texture / Media Sampling | 768 | [open](topics/texture-media.md) |
+| Optimization / Code Golf | 131 | [open](topics/optimization-code-golf.md) |
+| Visual Composition / Style | 641 | [open](topics/visual-composition.md) |

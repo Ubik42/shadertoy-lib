@@ -8,68 +8,90 @@ source_url: https://www.shadertoy.com/view/4ddSDS
 local_folder: assets/love-top-1000/000114-4ddSDS-Fur_Space_3
 thumbnail: assets/love-top-1000/000114-4ddSDS-Fur_Space_3/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/4ddSDS-Fur_Space_3.md
+deep_status: reviewed_visual_and_code_repeated_fur_space_volume_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Fur Space 3 主要归入 space-astronomy: 太空 / 星云 / 行星。
+缩略图是大量细长发丝/光轨在空间中弯曲交织，颜色从黄绿到橙红再到白色高光。它不像真实天文星云，更像在三维空间中穿过一组发丝状透明曲线场，所以标题里的 `Fur Space` 很准确：fur 提供细线密度，space 提供穿行和深度感。
 
-原始标签包括：space, fur, 3。
+这个 shader 的核心不是 SDF 表面渲染，而是“距离阈值体积累积”。射线沿前方推进，`map(p)` 返回当前点到重复细线横截面的距离；只要距离足够小，就把一层半透明亮度累加到颜色里。多次穿过细线结构后，画面自然形成毛发、星云、光纤和能量轨迹的混合观感。
 
-原始描述线索：Based on shane shader : [url=https://www.shadertoy.com/view/ll2SRy]Transparent Cube Field[/url]
+它适合放在“重复空间与半透明体积累积”章节。很多空间能量类 shader 并不需要完整体积密度场，先用重复细截面构造大量可命中的曲线，再沿射线积累即可。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+源码声明为 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License。无外部资源输入。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+`map(vec3 p)` 是整个效果的形状函数。它先按 z 和 x/y 对坐标做扭曲：
 
-主要技术归类为：lighting-materials: lighting / material shading。
+```glsl
+p.x += sin(p.z*1.8);
+p.y += cos(p.z*.2) * sin(p.x*.8);
+p *= getRotZMat(p.z*0.8 + sin(p.x) + cos(p.y));
+```
 
-- GLSL 行数：55
-- GLSL 字节数：1737
-- 主要函数名：`getRotZMat`, `mainImage`, `map`
+这让横截面随深度不断摆动和旋转。然后：
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 2
-- lightingMentions: 0
-- derivativeMentions: 0
+```glsl
+p.xy = mod(p.xy, 0.3) - 0.15;
+return length(p.xy);
+```
 
-Pass 结构如下：
+`mod` 把 xy 平面切成 0.3 间距的重复格，每个格子中心都有一根沿 z 方向延展的细线。前面的扭曲和旋转让这些直线看起来像在空间里弯曲缠绕。返回的 `length(p.xy)` 是到最近重复线中心的距离。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+`dstepf` 是一个全局累积变量，每次调用 `map` 都会 `dstepf += 0.003`。这不是常规纯函数写法，而是让 march 步长随调用次数慢慢变大：
+
+```glsl
+t += max(d*.7, thD*1.5) * dstepf;
+```
+
+早期步子更小，后期逐渐放大，既能在近处捕捉细线，又能控制总步数。它是经验式调参，不是严格距离场 march。
+
+主循环最多 250 次，但遇到 `layers>15`、颜色过亮或 t 超过 5.6 就退出。每次采样：
+
+```glsl
+aD = (thD - abs(d)*15./16.) / thD;
+if(aD>0.) {
+    col += aD*aD*(3.-2.*aD)/(1.+t*t*.25)*.2;
+    layers++;
+}
+```
+
+`aD` 可以理解为距离线芯越近越大的透明度。`aD*aD*(3-2aD)` 是 smoothstep 形状的权重，`1/(1+t*t*.25)` 让远处贡献衰减。多次命中后，细线会叠成发光的空间网。
+
+最后两段 `mix` 用射线方向 `rd` 的正弦组合做伪调色：第一次把单通道亮度变成黄绿/红白层次，第二次再偏向绿色和暗黄，形成缩略图中的多色光轨。
 
 ## 重写简介
 
-Fur Space 3 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个用重复横截面和半透明累积构造的空间光丝 shader。它在 xy 平面用 `mod` 生成密集重复线芯，再让这些线随 z 扭曲、旋转；射线前进时只要靠近线芯，就按距离和深度累积亮度。最终用射线方向驱动的调色把灰度密度转成黄绿、橙红和白色发光轨迹。
+
+在学习地图里，它是“体积感可以来自很多细线的累积”的案例。它没有真实星云物理，但用很少代码制造了穿行于发丝状空间结构的效果。
+
+## 教学拆解
+
+建议按五步读：
+
+1. 先读 `mod(p.xy,0.3)-0.15`。重复线芯是图案的基础。
+2. 再读前面的坐标扭曲。直线因为随 z 旋转才变成空间光丝。
+3. 再读主循环的 `aD`。距离阈值决定何时累积透明层。
+4. 再读 `layers` 和深度衰减。它们控制亮度不会无限爆炸。
+5. 最后读两段调色。结构是灰度密度，空间感很大一部分来自颜色映射。
+
+练习时可以把 `mod` 间距改成 0.15 或 0.6，对比密度；再把坐标旋转注释掉，看曲线如何退化为规则柱阵；最后调 `thD`，体会光丝粗细和亮度的关系。
 
 ## 可复用技巧
 
-- 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。
+- 重复小截面沿深度推进，可以快速制造毛发、光纤、星云丝状结构。
+- 半透明累积不必依赖严格 SDF，只要有稳定的距离近似即可。
+- `layers` 上限是控制透明累积亮度和性能的简单保险。
+- 远距离衰减能让空间层次更清晰，避免满屏白雾。
+- 用射线方向调色可以给抽象体积添加空间方位感。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000114-4ddSDS-Fur_Space_3/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/4ddSDS-Fur_Space_3.md`
-- Local folder: `assets/love-top-1000/000114-4ddSDS-Fur_Space_3`
-- Thumbnail: `assets/love-top-1000/000114-4ddSDS-Fur_Space_3/thumbnail.jpg`
+- `map` 使用全局变量修改步长，移植到更严格管线时要重构。
+- 距离函数不保守，不适合当作普通 SDF 表面 raymarch。
+- 视觉依赖经验参数，难以精确控制具体形状。
+- 许可为 CC BY-NC-SA 3.0，商用或再发布需要按许可处理。

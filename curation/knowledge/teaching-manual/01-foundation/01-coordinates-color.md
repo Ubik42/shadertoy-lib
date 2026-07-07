@@ -67,17 +67,17 @@
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 9 |
-| 技术实现/几何生成/SDF_Raymarching | 7 |
+| 技术实现/几何生成/SDF_Raymarching | 6 |
 | 技术实现/音视频与输入/鼠标 | 4 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 4 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 3 |
 | 技术实现/后处理/Bloom_Glow | 3 |
 | 技术实现/程序信号/分形_空间折叠 | 2 |
 | 技术实现/后处理/抗锯齿 | 2 |
+| 技术实现/几何生成/曲线_线段距离 | 2 |
 | 技术实现/音视频与输入/纹理采样 | 2 |
+| 技术实现/状态与模拟/反馈 Buffer | 2 |
 | 技术实现/程序信号/fBM_多层噪声 | 1 |
-| 技术实现/程序信号/Hash_随机 | 1 |
-| 技术实现/后处理/Blur_Gaussian_Bokeh | 1 |
 
 ## 技术簇与合并阅读
 
@@ -414,7 +414,7 @@ polarMap 把屏幕 uv 转成以中心为轴的极坐标，并用鼠标控制内�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 坐标系统、时间驱动与调色
 - 难度与角色：1 / 案例，优先级 82
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_iterative_cosine_glossy_gradient_deep）
-- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、色调映射、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel、可完整预览、反馈 Buffer
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

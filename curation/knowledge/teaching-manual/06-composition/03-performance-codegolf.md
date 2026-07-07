@@ -49,7 +49,7 @@
 - SDF 基元、布尔组合与 Raymarching：7 个。先读 #721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 火焰、极光、闪电、等离子与能量线：7 个。先读 #419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#485 Shield [284] / 极短的科幻 hex shield shader、#531 Rocaille [200] / 200 字符级别的抽象光流 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 云、雾、烟与体积积分：4 个。先读 #815 Stormy Torus [527] / code golf 风格的体积环面风暴样本、#792 Aurora [399 chars] / 极短 volumetric godray 参考、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 星空、星云、行星与宇宙尺度：4 个。先读 #105 Singularity [381] / 极短公式写成的旋转黑洞视觉、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#970 Phosphor 2 [318] / 太空、星云或天体视觉效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 星空、星云、行星与宇宙尺度：4 个。先读 #105 Singularity [381] / 极短公式写成的旋转黑洞视觉、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 音频、鼠标、键盘与交互控制：3 个。先读 #645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader、#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
 ### 下一批补写重点
@@ -58,7 +58,6 @@
 |---|---|---|---|
 | #902 Microraymarcher (156 chars) / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Microraymarcher (156 chars) 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / … | [doc](../../../deep-generated/shaders/DlBcz1-Microraymarcher_156_chars_.md) |
 | #725 kbmarcher genuary14 2024 / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | kbmarcher genuary14 2024 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / dis… | [doc](../../../deep-generated/shaders/lcfXD8-kbmarcher_genuary14_2024.md) |
-| #970 Phosphor 2 [318] / 太空、星云或天体视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Phosphor 2 [318] 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / fol… | [doc](../../../deep-generated/shaders/WXKGRd-Phosphor_2_318_.md) |
 
 本章学习目标：学习短代码、高性价比近似、循环预算和视觉错觉。
 
@@ -68,7 +67,7 @@
 - 难度范围：1-5
 - 角色结构：案例 28，参考 5，封顶 4
 - 预览能力：完整可预览 26，媒体缺失 11
-- 整理质量：已深读 34，结构化草稿 3，其他生成/未知 0
+- 整理质量：已深读 35，结构化草稿 2，其他生成/未知 0
 
 高频辅助技术：
 
@@ -136,7 +135,7 @@
 |---|---:|---|---|
 | #105 Singularity [381] / 极短公式写成的旋转黑洞视觉 | 2 | 案例 | 对数半径 + 时间旋转很适合做吸积盘、旋涡和能量环。；多次正弦扰动可在很少代码里制造复杂波纹。；指数形式的色彩映射能让亮区迅速聚焦，适合 code-golf 发光效果。 |
 | #249 Accretion [312] / 312 字符短码风格的吸积盘 shader | 2 | 案例 | 极坐标变换是短码吸积盘/旋涡类效果的核心。；把 raymarch 迭代号混入扰动相位，可以制造随深度变化的折射感。；余弦向量距离场能用很少代码生成亮环和条纹。；短码 shader… |
-| #970 Phosphor 2 [318] / 太空、星云或天体视觉效果 | 2 | 案例 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；性能、压缩表达、Code Golf 与 De… |
+| #970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch | 2 | 案例 | 短 shader 可以用 for 语句尾部做颜色累加，但教学文档应拆开解释。；球壳距离加上湍流项，是生成撕裂发光云团的有效套路。；多层 sine + 通道置换可以替代显式 noi… |
 | #252 Cosmic [256 Chars] / 256 字符级别的彩色宇宙轨道 shader | 1 | 案例 | 同心环可用 abs(length(coord)*scale；index) 做便宜衰减。；角度余弦裁剪能把完整 ring 变成分段 arc。；矩阵预变换比复杂相机更适合短码制造倾斜… |
 
 ### 音频、鼠标、键盘与交互控制（3）
@@ -333,7 +332,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#970 Phosphor 2 [318] / 太空、星云或天体视觉效果
+#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...
 
 **边界与注意**
 
@@ -523,7 +522,7 @@ livecoding shader 往往用少数短函数承担多种形态，读时要按距�
 
 **对照阅读**
 
-#746 One Way Trip / 太空、星云或天体视觉效果、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#970 Phosphor 2 [318] / 太空、星云或天体视觉效果
+#746 One Way Trip / 太空、星云或天体视觉效果、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch
 
 **边界与注意**
 
@@ -711,7 +710,7 @@ Mandelbox 类折叠分形适合做无模型的宏大机械/峡谷空间。；短
 
 **对照阅读**
 
-#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#970 Phosphor 2 [318] / 太空、星云或天体视觉效果、#645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
+#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道
 
 **边界与注意**
 
@@ -787,7 +786,7 @@ Image pass 引入 music 输入，但主图像代码主要使用 iTime、BPM 修�
 
 **对照阅读**
 
-#792 Aurora [399 chars] / 极短 volumetric godray 参考、#667 Waveform [315] / 极短的霓虹波形 raymarch、#622 Plasma [238] / 短代码 plasma 能量球案例、#497 Dark Transit / 极短的低步数隧道 raymarch
+#792 Aurora [399 chars] / 极短 volumetric godray 参考、#667 Waveform [315] / 极短的霓虹波形 raymarch、#622 Plasma [238] / 短代码 plasma 能量球案例、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch
 
 **边界与注意**
 
@@ -942,7 +941,7 @@ Microraymarcher (156 chars) 是一个以程序几何为核心的三维 shader。
 
 **对照阅读**
 
-#252 Cosmic [256 Chars] / 256 字符级别的彩色宇宙轨道 shader、#89 Starship [320] / 320/512 字符风格的飞船残骸发光轨迹 shader、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#970 Phosphor 2 [318] / 太空、星云或天体视觉效果
+#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#252 Cosmic [256 Chars] / 256 字符级别的彩色宇宙轨道 shader、#89 Starship [320] / 320/512 字符风格的飞船残骸发光轨迹 shader、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader
 
 **边界与注意**
 
@@ -1018,7 +1017,7 @@ Microraymarcher (156 chars) 是一个以程序几何为核心的三维 shader。
 
 **对照阅读**
 
-#970 Phosphor 2 [318] / 太空、星云或天体视觉效果、#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#815 Stormy Torus [527] / code golf 风格的体积环面风暴样本
+#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#815 Stormy Torus [527] / code golf 风格的体积环面风暴样本、#792 Aurora [399 chars] / 极短 volumetric godray 参考
 
 **边界与注意**
 
@@ -1056,7 +1055,7 @@ mainImage 只有 20 步主循环。每步从屏幕方向得到采样点 p，再�
 
 **对照阅读**
 
-#667 Waveform [315] / 极短的霓虹波形 raymarch、#380 [TWITCH] Mandelbox Sweeper / Twitch live coding 产物的 Mandelbo...、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#792 Aurora [399 chars] / 极短 volumetric godray 参考
+#667 Waveform [315] / 极短的霓虹波形 raymarch、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#380 [TWITCH] Mandelbox Sweeper / Twitch live coding 产物的 Mandelbo...、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道
 
 **边界与注意**
 
@@ -1333,27 +1332,27 @@ kbmarcher genuary14 2024 是一个以程序几何为核心的三维 shader。代
 
 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、map、norm 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
-### #970 Phosphor 2 [318] / 太空、星云或天体视觉效果
+### #970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch
 
 - 原站：https://www.shadertoy.com/view/WXKGRd
 - 深读：[doc](../../../deep-generated/shaders/WXKGRd-Phosphor_2_318_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：2 / 案例，优先级 85
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_codegolf_phosphor_ring_raymarch_deep）
 - 技术标签：星空、星云、行星与宇宙尺度、空间重复、镜像、折叠与分形距离估计、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Bloom_Glow、色调映射、分形_空间折叠、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Phosphor 2 [318] 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个 code-golf 风格的发光体积 raymarch。它沿屏幕射线推进 z，在每个采样点用动态轴变换和多层 sine 湍流扭曲坐标，再以球壳距离和湍流 y 分量共同决定步长；颜色按距离反比累积，并用相位错开的 cosine 生成金蓝色调，最后通过 tanh 压缩成磷光高亮。 在学习地图里，它是“短代码如何压缩复杂体积视觉”的案例。读它的重点不是模仿变量命名，而是理解：球壳吸引、正弦湍流、距离反比发光和 tone map 四件事如何叠出能量体。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter。 - GLSL 行数：49 - GLSL 字节数：1114 - 主要函数名：mainImage - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 3 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+主函数只声明几个浮点变量：t 是时间，z 是沿射线的深度，d 是当前步长，s 是中间距离/标量，i 是循环计数。外层循环： 这里把清屏、循环条件和颜色累加都写在 for 语句里。O*=i 在初始时把输出清零；每次循环末尾用 cos(s+phase) 生成 RGB 色相，并除以 d、乘以 z 进行亮度累积。距离越小，贡献越强，这就是体积/边缘发光的来源。 采样点来自： I+I - iResolution.xyy 把像素坐标转成以屏幕中心为原点的射线方向，z 控制当前采样深度，p.z += 5 相当于把相机后移或把物体放到前方。 a 先是一个随时间和步长变化的旋转轴： 这不是标准完整旋转矩阵，但它把点 p 投到/绕一个动态轴进行混合变换，制造出随时间翻卷的坐标。随后内层湍流循环： 这是分形式扰动。每层用不同频率 d 的 sin 改写 a，并以 1/d 衰减。.yzx 通道置换让三个轴互相耦合，形成卷曲、粒状的能量结构。 步长更新： 它把两项相加：一项是到半径 3 球壳的距离，另一项是扰动后坐标的 y 分量绝对值。也就是说，采样会被吸引到一个球壳/环带附近，同时 a.y 的湍流把壳面撕裂成褶皱。颜色累加中的 s 也来自 a.y，所以几何扰动和颜色相位绑定在一起。 最后： 用 tanh 做压缩 tone map，把巨大累积亮度压回 0..1，同时保留高光柔和饱和的 phosphor 感。
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；性能、压缩表达、Code Golf 与 Demoscene 技巧：学习短代码、高性价比近似、循环预算和视觉错觉。；技术实现/几何生成/SDF_Raymarching
+短 shader 可以用 for 语句尾部做颜色累加，但教学文档应拆开解释。；球壳距离加上湍流项，是生成撕裂发光云团的有效套路。；多层 sine + 通道置换可以替代显式 noise/fbm。；距离反比累积会快速产生发光边缘和亮核。；tanh 是短代码里常见的柔和 tone map。
 
 **学习动作**
 
@@ -1363,17 +1362,13 @@ Phosphor 2 [318] 是一个太空、星云或天体视觉效果。代码结构属
 
 **对照阅读**
 
-#746 One Way Trip / 太空、星云或天体视觉效果、#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader
+#746 One Way Trip / 太空、星云或天体视觉效果、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000115-WXKGRd-Phosphor_2_318_/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- code-golf 写法可读性低，工程复用前应重构变量和阶段。
+- 距离估计不严格，不能当作稳定几何 SDF。
+- 没有真实光照、阴影或体积散射模型，主要是视觉公式。
 
 ### #252 Cosmic [256 Chars] / 256 字符级别的彩色宇宙轨道 shader
 
@@ -1405,7 +1400,7 @@ Phosphor 2 [318] 是一个太空、星云或天体视觉效果。代码结构属
 
 **对照阅读**
 
-#105 Singularity [381] / 极短公式写成的旋转黑洞视觉、#622 Plasma [238] / 短代码 plasma 能量球案例、#485 Shield [284] / 极短的科幻 hex shield shader、#531 Rocaille [200] / 200 字符级别的抽象光流 shader
+#105 Singularity [381] / 极短公式写成的旋转黑洞视觉、#622 Plasma [238] / 短代码 plasma 能量球案例、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#485 Shield [284] / 极短的科幻 hex shield shader
 
 **边界与注意**
 
@@ -1443,7 +1438,7 @@ Phosphor 2 [318] 是一个太空、星云或天体视觉效果。代码结构属
 
 **对照阅读**
 
-#622 Plasma [238] / 短代码 plasma 能量球案例、#667 Waveform [315] / 极短的霓虹波形 raymarch、#970 Phosphor 2 [318] / 太空、星云或天体视觉效果、#5 Creation by Silexars / 极简 demoscene 风格的抽象光学 shader
+#622 Plasma [238] / 短代码 plasma 能量球案例、#667 Waveform [315] / 极短的霓虹波形 raymarch、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#5 Creation by Silexars / 极简 demoscene 风格的抽象光学 shader
 
 **边界与注意**
 
@@ -1557,7 +1552,7 @@ Image pass 只有一个高度压缩的 mainImage，Common 只提供一个安全�
 
 **对照阅读**
 
-#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#792 Aurora [399 chars] / 极短 volumetric godray 参考、#5 Creation by Silexars / 极简 demoscene 风格的抽象光学 shader
+#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#792 Aurora [399 chars] / 极短 volumetric godray 参考
 
 **边界与注意**
 
@@ -1595,7 +1590,7 @@ Image pass 只有一个高度压缩的 mainImage，Common 只提供一个安全�
 
 **对照阅读**
 
-#406 glowingMarblingBlack / 极短的黑白 marbling 片元 shader、#622 Plasma [238] / 短代码 plasma 能量球案例、#32 Zippy Zaps [394 Chars] / 394 字符级别的压缩闪电 shader、#485 Shield [284] / 极短的科幻 hex shield shader
+#406 glowingMarblingBlack / 极短的黑白 marbling 片元 shader、#622 Plasma [238] / 短代码 plasma 能量球案例、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#32 Zippy Zaps [394 Chars] / 394 字符级别的压缩闪电 shader
 
 **边界与注意**
 

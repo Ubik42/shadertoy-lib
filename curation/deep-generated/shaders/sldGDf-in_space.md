@@ -8,68 +8,106 @@ source_url: https://www.shadertoy.com/view/sldGDf
 local_folder: assets/love-top-1000/000119-sldGDf-in_space
 thumbnail: assets/love-top-1000/000119-sldGDf-in_space/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/sldGDf-in_space.md
+deep_status: reviewed_visual_and_code_polar_space_lines_planet_horizon_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：in space 主要归入 space-astronomy: 太空 / 星云 / 行星；abstract-pattern: 抽象图案 / 程序纹理。
+缩略图是一个高度图形化的太空地平线场景：画面下方有非常亮的粉红白色行星边缘，向上延展出大量弧形轨道线和细长发光线，背景是黑色深空。它不像写实天文渲染，更像科幻 UI、空间轨迹图和行星曙光的混合。
 
-原始标签包括：space, art, cineshader。
+这个 shader 的重点是“极坐标线场 + 行星地平线 + 颜色校正”。空间线条并不是粒子轨迹，而是在屏幕平面里转成极坐标后，根据角度/半径分区和噪声生成的发光线；行星边缘也不是实际 sphere raymarch，而是根据视线方向与一个远平面/地平线关系构造的 glow。
 
-原始描述线索：simple art scene or just playing with colors Cineshader support [url]https://cineshader.com/view/sldGDf[/url]
+它适合放在“太空图形构图与极坐标图案”章节。它非常适合学习如何用 2D 程序图案做出 3D 空间错觉：弧线、地平线、视角相机、ACES 调色共同让画面像在行星轨道附近。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+源码注明整体可 CC0/use as you wish，并使用了 MIT License 代码片段；无外部资源输入。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+公共函数部分提供旋转矩阵、hash/noise/fbm、极坐标转换和颜色函数。`fcos` 是一个带导数抑制的 cosine：
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading。
+```glsl
+vec3 w = fwidth(x);
+return cos(x) * smoothstep(3.14*2.0, 0.0, w);
+```
 
-- GLSL 行数：353
-- GLSL 字节数：10516
-- 主要函数名：`ACESFitted`, `RRTAndODTFit`, `ToPolar`, `cam`, `fbm`, `fcos`, `getColor`, `get_lines_color`, `get_noise`, `hash`, `linearstep`, `mainImage`, `noise`, `pal`, `planet`, `rotx`, `roty`, `rotz`
+当参数变化太快时，`fwidth` 变大，cosine 被压低，减少高频色带 aliasing。这对后面的线场和调色很重要。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 2
-- noiseMentions: 13
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+`get_noise` 在屏幕 uv 上生成三通道噪声调制。它先把坐标偏移，再转成极坐标：
 
-Pass 结构如下：
+```glsl
+vec2 puv = ToPolar(tp);
+puv.y += atx;
+puv.x *= 0.5;
+vec2 tuv = puv * divx;
+float idx = mod(floor(tuv.y), divx) + 200.;
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+`idx` 相当于径向/角向分区编号。后面用 fbm 生成不同层的噪声，让每条轨道带有不同亮度和粗细。
+
+`get_lines_color` 是线场核心。它同样使用极坐标，把画面组织成围绕某个偏移中心的弧线。细线来自：
+
+```glsl
+float v = sin(2*pi*divx*0.5*d + 0.5*pi);
+float fv = fwidth(v);
+d = 1. - smoothstep(-1., 1., .3*abs(v)/fv);
+```
+
+这相当于用 sine 画周期线，再用 `fwidth` 做屏幕空间抗锯齿。后续 `ld`、`ld2` 通过 `fract` 和 `smoothstep` 制造沿弧线断续变化的亮段。噪声 `n` 决定哪些线段更亮、哪些更暗。
+
+颜色通过 `getColor` 的多频 cosine palette 生成，再和蓝色高光 `col2` 混合。由于 `getColor` 里叠了多组频率 1、3.1、5.1、17.1 等，线条会有非常丰富的彩色相位。
+
+`planet` 函数负责行星边缘。它没有求真实球体交点，而是用视线方向和远距离点计算一个地平线标量 `dtp`，再构造多层 glow：
+
+```glsl
+col += pow(hori, 200.) * cyan * 3.;
+col += pow(hori, 25.)  * blue * .5;
+col += pow(hori, 7.)   * palette;
+```
+
+高指数层形成锐利白亮边缘，低指数层形成宽彩色辉光。`cineshader_alpha` 则根据地平线形状输出 alpha。
+
+主函数组合线场和行星：
+
+```glsl
+vec3 noisev = get_noise(uv,timer);
+vec4 lcol = get_lines_color(uv, noisev, timer);
+vec4 planetc = planet(ro, rd, timer, cineshader_alpha);
+vec3 col = lcol.rgb*planetc.a*0.75 + ... + planetc.rgb;
+```
+
+最后使用 ACES fitted 调色和额外平方混合，让高光更亮、更像电影感太空图形。
 
 ## 重写简介
 
-in space 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个极坐标线场与行星地平线合成的太空图形 shader。它在屏幕空间把坐标转成极坐标，用分区编号、fbm、fwidth 抗锯齿和多频 palette 生成弧形轨道线；再用视线方向构造行星地平线 glow，最后通过 ACES 风格调色把线场和行星光晕合成成科幻空间画面。
+
+在学习地图里，它是“二维图案如何伪装成太空场景”的案例。它的空间感主要来自极坐标弧线、地平线高光和调色，而不是真实三维物理。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `ToPolar` 和 `divx`。空间线条其实来自极坐标分区。
+2. 再读 `fcos`。导数抑制是高频线条抗锯齿的关键。
+3. 再读 `get_noise`。它给不同轨道/区域提供亮度调制。
+4. 再读 `get_lines_color`。这里生成弧线、断续亮段和彩色线场。
+5. 再读 `planet`。行星边缘是多层 `pow(hori, n)` glow。
+6. 最后读 ACES 调色。这个场景的高级感很大一部分来自最终色彩压缩。
+
+练习时可以先只输出 `lcol`，再只输出 `planetc`，最后逐步合成；也可以把 `divx` 从 35 改成 10 或 70，观察轨道线密度变化。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 极坐标是构造轨道、雷达、星环和科幻 UI 线条的核心工具。
+- 对高频 sine 线条使用 `fwidth` 可以显著减少闪烁。
+- 多层 `pow(hori,n)` 能构造锐边 + 宽光晕的地平线效果。
+- 多频 cosine palette 适合做丰富但统一的科幻色彩。
+- ACES/tone map 放在末端能把过曝高光压得更像电影画面。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000119-sldGDf-in_space/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/sldGDf-in_space.md`
-- Local folder: `assets/love-top-1000/000119-sldGDf-in_space`
-- Thumbnail: `assets/love-top-1000/000119-sldGDf-in_space/thumbnail.jpg`
+- 场景主要是屏幕空间构图，不是真实轨道、星球体积或大气散射。
+- 代码较长且参数经验化，定向美术调整需要拆出模块。
+- 注释提到 AMD/Linux fwidth 相关 bug，跨平台预览要关注导数路径。
+- 虽然整体声明宽松，复用时仍应保留所用 MIT 片段来源说明。

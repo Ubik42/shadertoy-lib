@@ -8,69 +8,105 @@ source_url: https://www.shadertoy.com/view/XdjXDy
 local_folder: assets/love-top-1000/000119-XdjXDy-BlackHole
 thumbnail: assets/love-top-1000/000119-XdjXDy-BlackHole/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/XdjXDy-BlackHole.md
+deep_status: reviewed_visual_and_code_naive_gravity_bent_blackhole_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：BlackHole 主要归入 space-astronomy: 太空 / 星云 / 行星。
+缩略图是一个接近 Interstellar 风格的黑洞：中央是黑色事件视界，上下被明亮吸积盘穿过，盘面在黑洞引力透镜作用下绕到上方形成光环。整体是金黄色高光，周围有柔和辉光和盘面纹理。
 
-原始标签包括：procedural, raymarch。
+这个 shader 明确不是广义相对论精确渲染。作者描述里写了 naive raymarch, gravity bending the ray, 不考虑 GR、frame dragging 或 redshift。它的学习价值正在这里：用非常简单的牛顿式方向弯曲，也能抓住黑洞渲染最重要的视觉线索：光线被中心质量偏转、吸积盘被扭曲、中央球体吞掉射线、盘面在边缘强烈发光。
 
-原始描述线索：Attempting a raymarched approximation to the black hole rendering as used in Interstellar. Naive raymarch, but with gravity bending the ray. Simple model, doesn't take into account GR / frame dragging / redshift. Mouse to change angle.
+它适合放在“引力透镜与路径积分近似”章节。对学习者来说，它比完整物理黑洞更易读，可以作为理解路径弯曲和吸积盘纹理采样的入门。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它依赖两张纹理：`iChannel0` 原本用于背景但当前代码注释掉了，`iChannel1` 用于吸积盘纹理调制。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+相机围绕原点旋转，鼠标控制角度。`ro` 是摄像机位置，`rd` 是看向 `lookAt` 的射线方向。黑洞位置 `bh=vec3(0)`，半径 `bhr=0.3`，质量参数 `bhmass=5.0*0.001`。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+核心路径积分在一个固定循环里：
 
-- GLSL 行数：116
-- GLSL 字节数：3198
-- 主要函数名：`hash`, `hash13`, `mainImage`, `sdCappedCylinder`, `sdSphere`, `sdTorus`
+```glsl
+for(float t=0.0; t<1.0; t+=0.005)
+{
+    p += pv * dt * noncaptured;
+    vec3 bhv = bh - p;
+    float r = dot(bhv,bhv);
+    pv += normalize(bhv) * (bhmass / r);
+    noncaptured = smoothstep(0.0,0.01,sdSphere(p-bh,bhr));
+    ...
+}
+```
 
-- bufferReads: 0
-- textureSamples: 2
-- loops: 1
-- noiseMentions: 3
-- raymarchMentions: 0
-- sdfMentions: 5
-- lightingMentions: 0
-- derivativeMentions: 0
+`p` 是光线当前位置，`pv` 是当前方向。每一步先沿当前方向前进，再根据到黑洞中心的方向 `normalize(bhv)` 和 `1/r` 强度改变方向。这就是朴素的引力弯曲：越靠近中心，方向改变越强。`noncaptured` 根据到黑洞球体的距离变成 0，射线进入事件视界后就不再继续贡献。
 
-Pass 结构如下：
+吸积盘不是通过真实几何求交，而是在每一步检查当前点是否落入一个被压扁的 torus：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/e6e5631ce1237ae4c05b3563eda686400a401df4548d0f9fad40ecac1659c46c.jpg<br>1:texture /media/a/0a40562379b63dfb89227e6d172f39fdce9022cba76623f1054a2c83d6c0ba5d.png | - |
+```glsl
+step(0.0, -sdTorus((p*vec3(1.0,50.0,1.0))-bh, vec2(0.8,0.99)))
+```
+
+把 y 方向乘 50，相当于把 torus 压成非常薄的盘。只要路径点穿过这个盘，就累积盘面颜色。由于射线路径会被黑洞弯曲，盘面采样自然会在图像上弯折到黑洞上下。
+
+盘面纹理使用 xz 平面的极坐标：
+
+```glsl
+float dr = length(bhv.xz);
+float da = atan(bhv.x,bhv.z);
+vec2 ra = vec2(dr, da*(0.01+(dr-bhr)*0.002)+2*pi+iTime*0.02);
+ra *= vec2(10.0,20.0);
+```
+
+`dr` 是半径，`da` 是角度。角度被半径调制并随时间推进，形成旋转盘面纹理。`texture(iChannel1, ra*vec2(0.1,0.5)).r` 控制局部亮度。
+
+盘面颜色：
+
+```glsl
+vec3 dcol = mix(c2,c1,pow(length(bhv)-bhr,2.0))
+          * max(0.0, texture(...).r + 0.05)
+          * (4.0 / (0.001 + (length(bhv)-bhr)*50.0));
+```
+
+越靠近黑洞半径，亮度越强；颜色从白黄到棕金渐变。循环中还不断加一层 glow：
+
+```glsl
+col += vec3(1.0,0.9,0.7) * (1.0/dot(bhv,bhv)) * 0.003 * noncaptured;
+```
+
+这给黑洞边缘和盘面附近增加金色辉光。背景采样代码被注释掉，因此当前主要画面来自吸积盘和 glow。
 
 ## 重写简介
 
-BlackHole 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个朴素黑洞引力弯曲 shader。它把每条屏幕射线当作粒子路径，固定步长积分位置，并用指向黑洞中心的 `1/r` 项不断改变射线方向；当路径穿过被压扁的 torus 吸积盘时，根据极坐标纹理和半径衰减累积金色光，进入黑洞球体后停止贡献。结果形成中央暗盘、弯曲吸积盘和强烈引力透镜错觉。
+
+在学习地图里，它是“用简单路径弯曲理解黑洞视觉”的案例。它不追求物理正确，而是帮助学习者把黑洞画面拆成：弯曲路径、吸积盘、事件视界、半径衰减光晕。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读相机。鼠标控制观察角度，决定吸积盘上下结构。
+2. 再读路径循环。`p` 是位置，`pv` 是方向，方向每步被黑洞吸引。
+3. 再读 `noncaptured`。进入黑洞球体后贡献被压到 0。
+4. 再读压扁 torus。吸积盘来自 y 方向放大后的 torus SDF。
+5. 再读盘面极坐标纹理。半径和角度决定旋转云纹。
+6. 最后读 glow。`1/dot(bhv,bhv)` 是强烈边缘辉光的来源。
+
+练习时可以把 `bhmass` 改小或改大，观察盘面弯曲程度；再把 y 方向压缩系数 50 改成 10，看到吸积盘变厚；最后取消背景纹理注释，测试环境在弯曲路径中的作用。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 黑洞视觉可以先用简单方向积分近似，不必一开始实现完整 GR。
+- 把射线方向按 `1/r` 拉向中心，会产生直观的引力透镜弯曲。
+- 吸积盘可用压扁 torus 的命中测试实现。
+- 极坐标纹理适合盘面旋转和环状细节。
+- 中心附近的反平方辉光能快速增强高能天体感。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000119-XdjXDy-BlackHole/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/XdjXDy-BlackHole.md`
-- Local folder: `assets/love-top-1000/000119-XdjXDy-BlackHole`
-- Thumbnail: `assets/love-top-1000/000119-XdjXDy-BlackHole/thumbnail.jpg`
+- 不是物理准确黑洞：没有 GR geodesic、红移、Doppler beaming、frame dragging。
+- 固定步长欧拉积分数值粗糙，近事件视界容易依赖参数。
+- 背景弯曲采样当前被注释，画面主要靠吸积盘和 glow。
+- 依赖 `iChannel1` 纹理调制盘面，资源缺失会显著改变效果。

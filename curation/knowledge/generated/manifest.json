@@ -99,6 +99,7 @@
       "reviewed_visual_and_code_clickable_starfield_navigation": 1,
       "reviewed_visual_and_code_cloudy_tunnel_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_codegolf_dust_volume_deep": 1,
+      "reviewed_visual_and_code_codegolf_phosphor_ring_raymarch_deep": 1,
       "reviewed_visual_and_code_codegolf_waveform": 1,
       "reviewed_visual_and_code_conservative_paint_streams_deep": 1,
       "reviewed_visual_and_code_contra_sprite_game": 1,
@@ -184,6 +185,7 @@
       "reviewed_visual_and_code_multiscale_mip_fluid": 1,
       "reviewed_visual_and_code_music_ribbons": 1,
       "reviewed_visual_and_code_musicstream_limited": 1,
+      "reviewed_visual_and_code_naive_gravity_bent_blackhole_deep": 1,
       "reviewed_visual_and_code_night_sea_dof": 1,
       "reviewed_visual_and_code_noise_flow_lines_feedback": 1,
       "reviewed_visual_and_code_non_euclidean_keyboard_feedback": 1,
@@ -202,6 +204,7 @@
       "reviewed_visual_and_code_pc4k_timeline_madtracing_deep": 1,
       "reviewed_visual_and_code_pixelart_generator": 1,
       "reviewed_visual_and_code_polar_frieze_spiral_shortcode_deep": 1,
+      "reviewed_visual_and_code_polar_space_lines_planet_horizon_deep": 1,
       "reviewed_visual_and_code_procedural_grid": 1,
       "reviewed_visual_and_code_procedural_number_debug_deep": 1,
       "reviewed_visual_and_code_procedural_tree_daynight_deep": 1,
@@ -224,6 +227,7 @@
       "reviewed_visual_and_code_refraction_fresnel": 1,
       "reviewed_visual_and_code_refraction_raymarch": 1,
       "reviewed_visual_and_code_refractive_crystal_volume": 1,
+      "reviewed_visual_and_code_repeated_fur_space_volume_deep": 1,
       "reviewed_visual_and_code_repelling_spheres_iq_restricted": 1,
       "reviewed_visual_and_code_reservoir_ao": 1,
       "reviewed_visual_and_code_restricted": 16,
@@ -314,12 +318,12 @@
       "reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_wind_flame_texture_fbm_deep": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "structured_draft_from_generated_card": 83
+      "structured_draft_from_generated_card": 79
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 887
+        "count": 891
       },
       {
         "id": "cc_by_nc_sa",
@@ -334,7 +338,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 505
+        "count": 509
       },
       {
         "id": "raymarching-sdf",
@@ -344,7 +348,7 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 526
+        "count": 527
       },
       {
         "id": "fractal-folding",
@@ -354,7 +358,7 @@
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 390
+        "count": 388
       },
       {
         "id": "water-terrain-nature",
@@ -364,7 +368,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 753
+        "count": 751
       },
       {
         "id": "path-tracing",
@@ -374,7 +378,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 392
+        "count": 391
       },
       {
         "id": "multi-pass-feedback",
@@ -384,7 +388,7 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 188
+        "count": 190
       },
       {
         "id": "patterns-geometry",
@@ -404,22 +408,22 @@
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 344
+        "count": 345
       },
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 771
+        "count": 768
       },
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 130
+        "count": 131
       },
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 639
+        "count": 641
       }
     ],
     "pass_types": [

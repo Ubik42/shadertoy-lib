@@ -8,69 +8,100 @@ source_url: https://www.shadertoy.com/view/WXKGRd
 local_folder: assets/love-top-1000/000115-WXKGRd-Phosphor_2_318_
 thumbnail: assets/love-top-1000/000115-WXKGRd-Phosphor_2_318_/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/WXKGRd-Phosphor_2_318_.md
+deep_status: reviewed_visual_and_code_codegolf_phosphor_ring_raymarch_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Phosphor 2 [318] 主要归入 space-astronomy: 太空 / 星云 / 行星；fire-energy: 火焰 / 能量 / 发光体。
+缩略图是一个金黄色发光的三维能量体，像被撕开的贝壳、星云云团或磷光物质。中心是深蓝暗部，边缘有强烈金色 rim glow，外侧还有粒状散射。它看起来像复杂体积，但源码只有 50 行左右，是 code-golf 风格的高密度写法。
 
-原始标签包括：color, space, glow, golf。
+这个 shader 的重点是短代码体积发光。它并没有清晰的 SDF primitive、材质和灯光分层，而是把 raymarch、坐标旋转、湍流扰动、距离估计和颜色累加都压在一个循环里。学习它不能按传统“场景-材质-光照”拆，而要看懂每个短变量在 march 中的角色。
 
-原始描述线索：[url=https://x.com/XorDev/status/1945504914253205515]Twigl version[/url]
+它适合放在“短代码能量场与发光累积”章节。对教学手册来说，它代表一种常见 Shadertoy 风格：用极短 GLSL 表达复杂视觉，牺牲可读性换取公式密度和视觉冲击。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+无外部资源输入。源码未看到明确许可声明。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+主函数只声明几个浮点变量：`t` 是时间，`z` 是沿射线的深度，`d` 是当前步长，`s` 是中间距离/标量，`i` 是循环计数。外层循环：
 
-主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter。
+```glsl
+for(O*=i; i++<8e1; O+=(cos(s+vec4(0,1,2,0))+1.)/d*z)
+```
 
-- GLSL 行数：49
-- GLSL 字节数：1114
-- 主要函数名：`mainImage`
+这里把清屏、循环条件和颜色累加都写在 for 语句里。`O*=i` 在初始时把输出清零；每次循环末尾用 `cos(s+phase)` 生成 RGB 色相，并除以 `d`、乘以 `z` 进行亮度累积。距离越小，贡献越强，这就是体积/边缘发光的来源。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 2
-- noiseMentions: 0
-- raymarchMentions: 3
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+采样点来自：
 
-Pass 结构如下：
+```glsl
+vec3 p = z * normalize(vec3(I+I,0)-iResolution.xyy);
+p.z += 5.;
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+`I+I - iResolution.xyy` 把像素坐标转成以屏幕中心为原点的射线方向，`z` 控制当前采样深度，`p.z += 5` 相当于把相机后移或把物体放到前方。
+
+`a` 先是一个随时间和步长变化的旋转轴：
+
+```glsl
+a = normalize(cos(vec3(1,2,0)+t-d*8.));
+a = a*dot(a,p)-cross(a,p);
+```
+
+这不是标准完整旋转矩阵，但它把点 `p` 投到/绕一个动态轴进行混合变换，制造出随时间翻卷的坐标。随后内层湍流循环：
+
+```glsl
+for(d=1.; d++<9.;)
+    a += sin(a*d+t).yzx/d;
+```
+
+这是分形式扰动。每层用不同频率 `d` 的 sin 改写 `a`，并以 `1/d` 衰减。`.yzx` 通道置换让三个轴互相耦合，形成卷曲、粒状的能量结构。
+
+步长更新：
+
+```glsl
+z += d = .1*abs(length(p)-3.) + .04*abs(s=a.y);
+```
+
+它把两项相加：一项是到半径 3 球壳的距离，另一项是扰动后坐标的 y 分量绝对值。也就是说，采样会被吸引到一个球壳/环带附近，同时 `a.y` 的湍流把壳面撕裂成褶皱。颜色累加中的 `s` 也来自 `a.y`，所以几何扰动和颜色相位绑定在一起。
+
+最后：
+
+```glsl
+O = tanh(O/3e4);
+```
+
+用 `tanh` 做压缩 tone map，把巨大累积亮度压回 0..1，同时保留高光柔和饱和的 phosphor 感。
 
 ## 重写简介
 
-Phosphor 2 [318] 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 code-golf 风格的发光体积 raymarch。它沿屏幕射线推进 `z`，在每个采样点用动态轴变换和多层 sine 湍流扭曲坐标，再以球壳距离和湍流 y 分量共同决定步长；颜色按距离反比累积，并用相位错开的 cosine 生成金蓝色调，最后通过 `tanh` 压缩成磷光高亮。
+
+在学习地图里，它是“短代码如何压缩复杂体积视觉”的案例。读它的重点不是模仿变量命名，而是理解：球壳吸引、正弦湍流、距离反比发光和 tone map 四件事如何叠出能量体。
+
+## 教学拆解
+
+建议按五步读：
+
+1. 先把 for 循环拆开，分清初始化、条件、颜色累加和主体。
+2. 再读 `p = z * normalize(...)`。这是最小 raymarch 射线构造。
+3. 再读动态轴 `a`。它是空间变形，不是普通材质法线。
+4. 再读内层 `sin(a*d+t).yzx/d`。这是湍流细节来源。
+5. 最后读步长和 `tanh`。一个决定发光体位置，一个控制最终动态范围。
+
+练习时可以把内层循环从 8 层降到 1 层，看能量体如何变光滑；再把 `.1*abs(length(p)-3.)` 改成更大或更小，观察球壳厚度；最后把 `tanh` 换成 clamp，体会 tone map 对高光质感的影响。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 短 shader 可以用 for 语句尾部做颜色累加，但教学文档应拆开解释。
+- 球壳距离加上湍流项，是生成撕裂发光云团的有效套路。
+- 多层 sine + 通道置换可以替代显式 noise/fbm。
+- 距离反比累积会快速产生发光边缘和亮核。
+- `tanh` 是短代码里常见的柔和 tone map。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000115-WXKGRd-Phosphor_2_318_/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/WXKGRd-Phosphor_2_318_.md`
-- Local folder: `assets/love-top-1000/000115-WXKGRd-Phosphor_2_318_`
-- Thumbnail: `assets/love-top-1000/000115-WXKGRd-Phosphor_2_318_/thumbnail.jpg`
+- code-golf 写法可读性低，工程复用前应重构变量和阶段。
+- 距离估计不严格，不能当作稳定几何 SDF。
+- 没有真实光照、阴影或体积散射模型，主要是视觉公式。
+- 源码未看到明确许可声明，复用前需要单独审查授权。

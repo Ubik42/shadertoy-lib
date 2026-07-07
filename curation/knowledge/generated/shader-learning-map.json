@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T14:52:57.111Z",
+  "generated_at": "2026-07-07T14:57:26.614Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -125606,20 +125606,22 @@
       "sequence": 929,
       "id": "XdjXDy",
       "name": "BlackHole",
-      "zh_subtitle": "太空、星云或天体视觉效果",
+      "zh_subtitle": "朴素黑洞引力弯曲 shader",
       "author": "bloodnok",
       "source_url": "https://www.shadertoy.com/view/XdjXDy",
       "document_path": "curation/deep-generated/shaders/XdjXDy-BlackHole.md",
       "likes": 119,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
-        "volumetric-clouds",
         "lighting-materials",
+        "simulation-fluid",
         "space-energy",
         "interaction-game-ui",
         "texture-media",
-        "optimization-code-golf"
+        "optimization-code-golf",
+        "visual-composition"
       ],
       "primary_chapter": "natural.space-planet-nebula",
       "primary_chapter_title": "星空、星云、行星与宇宙尺度",
@@ -125638,11 +125640,12 @@
       "difficulty": 2,
       "role": "case-study",
       "priority": 86,
-      "why_learn": "BlackHole 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它还会采样 texture 等外部输…",
+      "why_learn": "一个朴素黑洞引力弯曲 shader。它把每条屏幕射线当作粒子路径，固定步长积分位置，并用指向黑洞中心的 1/r 项不断改变射线方向；当路径穿过被压扁的 torus 吸积盘时，根据极坐标纹理和半径衰减累积金色光，进入黑洞球体后停止贡献。结果形成中央暗盘、弯曲吸积盘和强烈引力透镜错觉。 在学习地图里，它是“用简单路径弯曲理解黑洞视觉”的案例。它不追求物理正确，…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "把外部纹理/音频/视频等输入当作可替换资源层。"
+        "黑洞视觉可以先用简单方向积分近似，不必一开始实现完整 GR。",
+        "把射线方向按 1/r 拉向中心，会产生直观的引力透镜弯曲。",
+        "吸积盘可用压扁 torus 的命中测试实现。",
+        "极坐标纹理适合盘面旋转和环状细节。"
       ],
       "prerequisites": [
         "噪声/fBM",
@@ -125693,11 +125696,6 @@
             "reason": "技术是程序信号"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
-          {
             "chapter": "natural.space-planet-nebula",
             "score": 12,
             "reason": "宇宙能量 topic"
@@ -125731,13 +125729,18 @@
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 14,
+            "reason": "技术是纹理/媒体输入"
           }
         ],
         "manual_reasons": [
           "BlackHole SDF 天体短样本",
           "sdSphere/sdTorus/sdCappedCylinder、hash 和纹理输入组织黑洞/吸积盘式太空画面"
         ],
-        "summary_excerpt": "BlackHole 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个朴素黑洞引力弯曲 shader。它把每条屏幕射线当作粒子路径，固定步长积分位置，并用指向黑洞中心的 1/r 项不断改变射线方向；当路径穿过被压扁的 torus 吸积盘时，根据极坐标纹理和半径衰减累积金色光，进入黑洞球体后停止贡献。结果形成中央暗盘、弯曲吸积盘和强烈引力透镜错觉。 在学习地图里，它是“用简单路径弯曲理解黑洞视觉”的案例。它不追求物理正确，而是帮助学习者把黑洞画面拆成：弯曲路径、吸积盘、事件视界、半径衰减光晕。"
       }
     },
     {
@@ -126214,18 +126217,13 @@
       ],
       "visual_category": "主分类/图像后处理/模糊_景深_散景",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
-        "技术实现/后处理/抗锯齿",
-        "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
-        "技术实现/后处理/色调映射",
         "技术实现/程序信号/Hash_随机",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
+        "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -126249,23 +126247,28 @@
           },
           {
             "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
             "score": 14,
             "reason": "文本强调后处理"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 10,
+            "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 16,
+            "reason": "文本强调多 pass/反馈"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 7,
+            "reason": "pass 数量 5"
           },
           {
             "chapter": "foundation.hash-random-noise",
@@ -126279,18 +126282,13 @@
           },
           {
             "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 10,
-            "reason": "多 pass/反馈 topic"
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
           }
         ],
         "manual_reasons": [
@@ -126353,16 +126351,15 @@
         "做一个分层 2D 海报",
         "对比硬边和 fwidth 抗锯齿"
       ],
-      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/后处理/Bloom_Glow",
-        "技术实现/后处理/色调映射",
+        "技术实现/音视频与输入/纹理采样",
+        "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/渲染与材质/路径追踪",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
@@ -126396,24 +126393,14 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 12,
-            "reason": "技术是路径追踪工程"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
           },
           {
             "chapter": "geometry.ray-setup-intersections",
@@ -126426,9 +126413,19 @@
             "reason": "技术是解析几何求交"
           },
           {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
+            "chapter": "systems.audio-interaction",
+            "score": 4,
+            "reason": "交互 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "composition.performance-codegolf",
+            "score": 18,
+            "reason": "性能/短代码 topic"
           }
         ],
         "manual_reasons": [
@@ -126443,19 +126440,19 @@
       "sequence": 935,
       "id": "sldGDf",
       "name": "in space",
-      "zh_subtitle": "太空、星云或天体视觉效果",
+      "zh_subtitle": "极坐标线场与行星地平线合成的太空图形 shader",
       "author": "morimea",
       "source_url": "https://www.shadertoy.com/view/sldGDf",
       "document_path": "curation/deep-generated/shaders/sldGDf-in_space.md",
       "likes": 119,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
+        "simulation-fluid",
         "patterns-geometry",
         "space-energy",
-        "texture-media",
+        "interaction-game-ui",
         "visual-composition"
       ],
       "primary_chapter": "natural.space-planet-nebula",
@@ -126475,12 +126472,12 @@
       "difficulty": 2,
       "role": "core",
       "priority": 87,
-      "why_learn": "in space 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而…",
+      "why_learn": "一个极坐标线场与行星地平线合成的太空图形 shader。它在屏幕空间把坐标转成极坐标，用分区编号、fbm、fwidth 抗锯齿和多频 palette 生成弧形轨道线；再用视线方向构造行星地平线 glow，最后通过 ACES 风格调色把线场和行星光晕合成成科幻空间画面。 在学习地图里，它是“二维图案如何伪装成太空场景”的案例。它的空间感主要来自极坐标弧线、地…",
       "key_takeaways": [
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "星空、星云、行星与宇宙尺度：学习星点、分形星云、球面行星、大气边缘和空间构图。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/后处理/色调映射"
+        "极坐标是构造轨道、雷达、星环和科幻 UI 线条的核心工具。",
+        "对高频 sine 线条使用 fwidth 可以显著减少闪烁。",
+        "多层 pow(hori,n) 能构造锐边 + 宽光晕的地平线效果。",
+        "多频 cosine palette 适合做丰富但统一的科幻色彩。"
       ],
       "prerequisites": [
         "噪声/fBM",
@@ -126546,6 +126543,16 @@
             "reason": "文本强调宇宙"
           },
           {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -126554,23 +126561,13 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 18,
             "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
           }
         ],
         "manual_reasons": [
           "程序太空插画",
           "planet/fbm/get_noise/get_lines_color/ACESFitted 用噪声、极坐标和调色组织平面化太空画面"
         ],
-        "summary_excerpt": "in space 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个极坐标线场与行星地平线合成的太空图形 shader。它在屏幕空间把坐标转成极坐标，用分区编号、fbm、fwidth 抗锯齿和多频 palette 生成弧形轨道线；再用视线方向构造行星地平线 glow，最后通过 ACES 风格调色把线场和行星光晕合成成科幻空间画面。 在学习地图里，它是“二维图案如何伪装成太空场景”的案例。它的空间感主要来自极坐标弧线、地平线高光和调色，而不是真实三维物理。"
       }
     },
     {
@@ -126908,16 +126905,60 @@
         "写一个随时间变化的调色函数",
         "把画面拆成前景/背景两层"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/几何生成/曲线_线段距离",
+        "技术实现/后处理/色调映射",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/反馈 Buffer"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 16,
+            "reason": "主分类是透明/液体材质"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 14,
+            "reason": "技术是 2D SDF/线段距离"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
+          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
@@ -126937,46 +126978,6 @@
             "chapter": "foundation.coordinates-color",
             "score": 16,
             "reason": "基础 shader topic"
-          },
-          {
-            "chapter": "foundation.coordinates-color",
-            "score": 30,
-            "reason": "文本强调调色/颜色函数"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 6,
-            "reason": "基础形状 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 8,
-            "reason": "图案几何 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 10,
-            "reason": "主分类是图案几何"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 22,
-            "reason": "文本强调 2D/形状"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
           }
         ],
         "manual_reasons": [
@@ -131315,19 +131316,20 @@
       "sequence": 970,
       "id": "WXKGRd",
       "name": "Phosphor 2 [318]",
-      "zh_subtitle": "太空、星云或天体视觉效果",
+      "zh_subtitle": "code-golf 风格的发光体积 raymarch",
       "author": "Xor",
       "source_url": "https://www.shadertoy.com/view/WXKGRd",
       "document_path": "curation/deep-generated/shaders/WXKGRd-Phosphor_2_318_.md",
       "likes": 115,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
+        "procedural-noise",
         "fractal-folding",
         "volumetric-clouds",
         "lighting-materials",
-        "postprocessing",
         "space-energy",
-        "texture-media",
+        "optimization-code-golf",
         "visual-composition"
       ],
       "primary_chapter": "composition.performance-codegolf",
@@ -131347,12 +131349,12 @@
       "difficulty": 2,
       "role": "case-study",
       "priority": 85,
-      "why_learn": "Phosphor 2 [318] 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、postprocess / screen filter…",
+      "why_learn": "一个 code-golf 风格的发光体积 raymarch。它沿屏幕射线推进 z，在每个采样点用动态轴变换和多层 sine 湍流扭曲坐标，再以球壳距离和湍流 y 分量共同决定步长；颜色按距离反比累积，并用相位错开的 cosine 生成金蓝色调，最后通过 tanh 压缩成磷光高亮。 在学习地图里，它是“短代码如何压缩复杂体积视觉”的案例。读它的重点不是模仿变…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "把最终调色、暗角、bloom、gamma 等放在末端 pass。",
-        "性能、压缩表达、Code Golf 与 Demoscene 技巧：学习短代码、高性价比近似、循环预算和视觉错觉。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "短 shader 可以用 for 语句尾部做颜色累加，但教学文档应拆开解释。",
+        "球壳距离加上湍流项，是生成撕裂发光云团的有效套路。",
+        "多层 sine + 通道置换可以替代显式 noise/fbm。",
+        "距离反比累积会快速产生发光边缘和亮核。"
       ],
       "prerequisites": [
         "能读懂主要函数边界",
@@ -131377,24 +131379,19 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "material.postprocess-color",
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
             "score": 12,
-            "reason": "后处理 topic"
+            "reason": "技术是程序信号"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
           },
           {
             "chapter": "natural.space-planet-nebula",
@@ -131432,16 +131429,21 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "natural.clouds-fog-volume",
+            "chapter": "composition.performance-codegolf",
             "score": 18,
-            "reason": "体积云雾 topic"
+            "reason": "性能/短代码 topic"
+          },
+          {
+            "chapter": "composition.performance-codegolf",
+            "score": 14,
+            "reason": "文本强调性能/短代码"
           }
         ],
         "manual_reasons": [
           "318 字符 phosphor space 短代码",
           "短 mainImage 中压缩 raymarch、折叠和 glow/调色，适合 code golf 章节观察表达式密度"
         ],
-        "summary_excerpt": "Phosphor 2 [318] 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个 code-golf 风格的发光体积 raymarch。它沿屏幕射线推进 z，在每个采样点用动态轴变换和多层 sine 湍流扭曲坐标，再以球壳距离和湍流 y 分量共同决定步长；颜色按距离反比累积，并用相位错开的 cosine 生成金蓝色调，最后通过 tanh 压缩成磷光高亮。 在学习地图里，它是“短代码如何压缩复杂体积视觉”的案例。读它的重点不是模仿变量命名，而是理解：球壳吸引、正弦湍流、距离反比发光和 tone map 四件事如何叠出能量体。"
       }
     },
     {
@@ -134175,17 +134177,17 @@
       "sequence": 991,
       "id": "4ddSDS",
       "name": "Fur Space 3",
-      "zh_subtitle": "太空、星云或天体视觉效果",
+      "zh_subtitle": "用重复横截面和半透明累积构造的空间光丝 shader",
       "author": "aiekick",
       "source_url": "https://www.shadertoy.com/view/4ddSDS",
       "document_path": "curation/deep-generated/shaders/4ddSDS-Fur_Space_3.md",
       "likes": 114,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "volumetric-clouds",
-        "lighting-materials",
         "space-energy",
-        "texture-media"
+        "visual-composition"
       ],
       "primary_chapter": "natural.space-planet-nebula",
       "primary_chapter_title": "星空、星云、行星与宇宙尺度",
@@ -134202,12 +134204,12 @@
       "difficulty": 1,
       "role": "case-study",
       "priority": 82,
-      "why_learn": "Fur Space 3 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。",
+      "why_learn": "一个用重复横截面和半透明累积构造的空间光丝 shader。它在 xy 平面用 mod 生成密集重复线芯，再让这些线随 z 扭曲、旋转；射线前进时只要靠近线芯，就按距离和深度累积亮度。最终用射线方向驱动的调色把灰度密度转成黄绿、橙红和白色发光轨迹。 在学习地图里，它是“体积感可以来自很多细线的累积”的案例。它没有真实星云物理，但用很少代码制造了穿行于发丝状空…",
       "key_takeaways": [
-        "保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。",
-        "星空、星云、行星与宇宙尺度：学习星点、分形星云、球面行星、大气边缘和空间构图。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声"
+        "重复小截面沿深度推进，可以快速制造毛发、光纤、星云丝状结构。",
+        "半透明累积不必依赖严格 SDF，只要有稳定的距离近似即可。",
+        "layers 上限是控制透明累积亮度和性能的简单保险。",
+        "远距离衰减能让空间层次更清晰，避免满屏白雾。"
       ],
       "prerequisites": [
         "噪声/fBM",
@@ -134245,6 +134247,16 @@
             "reason": "文本强调宇宙"
           },
           {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -134265,36 +134277,26 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 4,
-            "reason": "发光介质邻近 topic"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 8,
-            "reason": "能量效果 topic"
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
           }
         ],
         "manual_reasons": [
           "Fur Space 3 极短太空感形体",
           "map/getRotZMat/mainImage 用少量 SDF/旋转生成空间发丝结构，适合低成本太空抽象观察"
         ],
-        "summary_excerpt": "Fur Space 3 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个用重复横截面和半透明累积构造的空间光丝 shader。它在 xy 平面用 mod 生成密集重复线芯，再让这些线随 z 扭曲、旋转；射线前进时只要靠近线芯，就按距离和深度累积亮度。最终用射线方向驱动的调色把灰度密度转成黄绿、橙红和白色发光轨迹。 在学习地图里，它是“体积感可以来自很多细线的累积”的案例。它没有真实星云物理，但用很少代码制造了穿行于发丝状空间结构的效果。"
       }
     },
     {
@@ -134762,17 +134764,17 @@
         "用深度做景深",
         "实现一个 CRT/scanline 后期"
       ],
-      "visual_category": "主分类/抽象与图案/分形",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/后处理/Bloom_Glow",
-        "技术实现/后处理/色调映射",
-        "技术实现/程序信号/分形_空间折叠",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/几何生成/解析几何求交",
+        "技术实现/音视频与输入/鼠标",
+        "技术实现/后处理/抗锯齿",
+        "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -134794,6 +134796,21 @@
             "reason": "文本强调体积云雾"
           },
           {
+            "chapter": "systems.multipass-feedback",
+            "score": 10,
+            "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 16,
+            "reason": "文本强调多 pass/反馈"
+          },
+          {
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
@@ -134809,16 +134826,6 @@
             "reason": "技术是后处理"
           },
           {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "主分类是分形"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 20,
-            "reason": "技术是分形/折叠"
-          },
-          {
             "chapter": "foundation.shaping-2d",
             "score": 6,
             "reason": "基础形状 topic"
@@ -134832,11 +134839,6 @@
             "chapter": "natural.space-planet-nebula",
             "score": 12,
             "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
           }
         ],
         "manual_reasons": [
