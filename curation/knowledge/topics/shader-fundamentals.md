@@ -1,7 +1,7 @@
 # Shader 基础与坐标系统
 
 - Topic ID: `shader-fundamentals`
-- Indexed shaders: 473
+- Indexed shaders: 474
 - Query: `npm run knowledge:query -- --topic=shader-fundamentals --limit=12`
 
 ## Learning Use
@@ -59,10 +59,10 @@ fragCoord、iResolution、UV、调色、基础 2D/3D 坐标变换和入门教学
 | Meta CRT | 把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader... | `4dlyWX` | P_Malin | 400 | [doc](../../deep-generated/shaders/4dlyWX-Meta_CRT.md) | 一个把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shadertoy 里的工程样本。它先模拟文本屏幕和 BASIC 状态，再把屏幕贴到三维 CRT 电视上，通过 scanline、RGB 子像素、干扰噪声、景深、运动模糊和 TAA 表现真实老式显示器质感。 |
 | Luminescence | 程序深海水母群渲染器 | `4sXBRn` | BigWIngs | 385 | [doc](../../deep-generated/shaders/4sXBRn-Luminescence.md) | 一个程序深海水母群渲染器。它用距离场构造伞体、触须和重复个体，再用体积采样、表面纹理、半透明累积和蓝绿色水体背景表现水母在深海中发光漂浮的效果。 |
 | Interstellar | 高效的星场穿越效果 | `Xdl3D2` | TekF | 383 | [doc](../../deep-generated/shaders/Xdl3D2-Interstellar.md) | 一个高效的星场穿越效果。它把空间压成二维网格，每个网格单元用噪声决定一颗星在 z 方向的位置，再沿视线步进这些格子，让星点随时间向镜头滚动，形成类似穿越星际隧道的速度感。 |
+| Tree in the wind | 全程序的风中枫树场景 | `tdjyzz` | Maurogik | 378 | [doc](../../deep-generated/shaders/tdjyzz-Tree_in_the_wind.md) | 一个全程序的风中枫树场景。它用 SDF 和空间重复构造树干、枝条、枫叶树冠、飘落叶片和地面落叶，再用太阳阴影图、体积雾、昼夜循环、材质分支光照和 TAA 表现一棵被风和时间影响的树。适合学习程序植物、自然场景多 pass 组织和“几何 + 光照 + 时间”如何一起建立风景感。 |
 | Buoy | 浮标与程序海面的交互渲染器 | `XdsGDB` | TekF | 373 | [doc](../../deep-generated/shaders/XdsGDB-Buoy.md) | 一个浮标与程序海面的交互渲染器。它用噪声海浪 raymarch 水面，用球体 raytrace 浮标，并通过局部水面采样估算浮标姿态，再把海水反射、折射、泡沫和浮标材质合成为漂浮在波浪中的物体场景。 |
 | Generators | 抽象科幻发生器场景 | `Xtf3Rn` | Kali | 373 | [doc](../../deep-generated/shaders/Xtf3Rn-Generators.md) | 一个抽象科幻发生器场景。它用折叠分形距离场生成重复机械结构，用移动发光球和能量带提供主视觉焦点，再通过 raymarch 光照、AO、glow、反射和 CRT 风格后处理形成暗色、发光、带扫描线的机器空间。 |
 | Warped Extruded Skewed Grid | 扭曲的挤出网格飞行通道 | `wtfBDf` | Shane | 372 | [doc](../../deep-generated/shaders/wtfBDf-Warped_Extruded_Skewed_Grid.md) | 一个扭曲的挤出网格飞行通道。它把高度图纹理采样成大量方柱高度，在倾斜重复网格中生成大小交错的挤出块，再沿路径弯曲和扭转整个空间，配合发光块、AO、软阴影和粉紫色调做出 demoscene 式未来城市/网格隧道。 |
 | Singularity [381] | 极短公式写成的旋转黑洞视觉 | `3csSWB` | Xor | 370 | [doc](../../deep-generated/shaders/3csSWB-Singularity_381_.md) | 一个极短公式写成的旋转黑洞视觉。它用屏幕坐标扭曲、对数螺旋、正弦波累积和指数调色，在单 pass 中制造黑色中心、彩色吸积盘和透镜式亮环。 |
 | Digital Brain | Voronoi 科技网络纹理 | `4sl3Dr` | srtuss | 367 | [doc](../../deep-generated/shaders/4sl3Dr-Digital_Brain.md) | 一个 Voronoi 科技网络纹理。它用 Chebyshev Voronoi 的距离差生成矩形细胞边界，再叠加多频八度、时间移动的小尺度 Voronoi 和闪烁强度，把抽象噪声塑造成类似电子脑/神经电路的发光图案。 |
 | Suture Fluid | 二维反馈状态场的假流体系统 | `XddSRX` | cornusammonis | 363 | [doc](../../deep-generated/shaders/XddSRX-Suture_Fluid.md) | 一个二维反馈状态场的假流体系统。它在 Buffer A 中保存方向和散度，反向平流历史状态，并用 laplacian、curl、divergence、旋转和自放大规则让边界持续卷曲、分叉和缝合；最终 Image pass 将状态向量映射成蓝橙色的粘性指进图案。 |
-| Glitch transform | 物体驱动的 glitch 变形 shader | `XtyXzW` | tdhooper | 363 | [doc](../../deep-generated/shaders/XtyXzW-Glitch_transform.md) | 一个物体驱动的 glitch 变形 shader。它用 SDF 在十二面体和二十面体之间分层 morph，并把 glitch 概率绑定到模型命中结果，让块状位移、局部时间冻结和条纹高亮随模型一起运动。 |

@@ -1,7 +1,7 @@
 # Path Tracing / Ray Tracing
 
 - Topic ID: `path-tracing`
-- Indexed shaders: 102
+- Indexed shaders: 101
 - Query: `npm run knowledge:query -- --topic=path-tracing --limit=12`
 
 ## Learning Use
@@ -54,7 +54,6 @@
 | stochastic path tracer v1 | 教学型随机路径追踪器 | `4ddcRn` | otaviogood | 174 | [doc](../../deep-generated/shaders/4ddcRn-stochastic_path_tracer_v1.md) | 一个教学型随机路径追踪器。它把解析球体和 SDF 水面放在同一场景里，支持反射、折射、滤色、简单体散射和环境贴图，并通过 Buffer A progressive accumulation 降噪。 |
 | Path Tracer MIS (progressive) | 本地截图是黑屏，只显示画布边框和 preview overlay | `MsXfz4` | koiava | 174 | [doc](../../deep-generated/shaders/MsXfz4-Path_Tracer_MIS_progressive_.md) | 一个 progressive MIS path tracer。它在 Buffer A 中维护相机状态和累积颜色，使用 sphere/plane/cylinder/AABB 场景、纹理材质、GGX BRDF、球光采样和 BSDF 采样的 MIS 组合来计算直接光与多次反弹。 |
 | a study of glass | 多阶段玻璃折射研究 shader | `lttBzN` | mrange | 170 | [doc](../../deep-generated/shaders/lttBzN-a_study_of_glass.md) | 一个多阶段玻璃折射研究 shader。它把不同 SDF impulse 作为周期性实验对象，在 raymarch 循环中追踪反射、折射、Fresnel、透射和 Beer-Lambert 吸收，展示透明物体内部结构与环境折射。 |
-| Candy Crush | 把完整消除游戏塞进 Shadertoy 多 pass 的例子 | `XdtSDH` | ciberxtrem | 166 | [doc](../../deep-generated/shaders/XdtSDH-Candy_Crush.md) | 一个把完整消除游戏塞进 Shadertoy 多 pass 的例子。它展示了如何用 buffer 像素当内存，保存棋盘状态、鼠标输入、动画和匹配检测，再由 Image pass 画出游戏界面。 |
 | Refraction + post proc | 实时 SDF 折射和后处理示例 | `flGyDd` | mrange | 166 | [doc](../../deep-generated/shaders/flGyDd-Refraction_post_proc.md) | 一个实时 SDF 折射和后处理示例。它用有限 bounce、内外侧 marching、Fresnel、Beer 吸收和 bloom，把简单 torus/球体做成玻璃感强的画面。 |
 | Spectral Path Tracer Test | Shadertoy 上的光谱路径追踪实验 | `4s3cRr` | P_Malin | 165 | [doc](../../deep-generated/shaders/4s3cRr-Spectral_Path_Tracer_Test.md) | 一个 Shadertoy 上的光谱路径追踪实验。它把波长采样、CIE/XYZ/sRGB 转换、色散折射、吸收散射、景深、bloom 和飞行相机都塞进多 pass 渐进渲染流程。 |
 | M-O (from Wall-E) | 无贴图 SDF 角色场景 | `WdVfRc` | dean_the_coder | 161 | [doc](../../deep-generated/shaders/WdVfRc-M-O_from_Wall-E_.md) | 一个无贴图 SDF 角色场景。它用圆角盒、球、圆柱和 taper 形状拼出 M-O 机器人，再通过地面程序纹理、墙灯 glow、阴影、AO 和一次反射完成 Pixar 风格的小场景。 |
@@ -66,3 +65,4 @@
 | Multiple Transparency | 手动 ray stack 的多透明物体实验 | `XtyGWD` | P_Malin | 152 | [doc](../../deep-generated/shaders/XtyGWD-Multiple_Transparency.md) | 一个手动 ray stack 的多透明物体实验。它在 Buffer A 中构造反射/折射子光线栈，反向累积颜色和吸收，再由 Image pass 做景深和调色，展示多层玻璃、酒液和高光互相穿透的效果。 |
 | Raytraced Rolling Ball | 实时伪路径追踪走廊场景 | `DstcWn` | Shane | 151 | [doc](../../deep-generated/shaders/DstcWn-Raytraced_Rolling_Ball.md) | Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析球体/盒体求交、程序化 emissive 方格、多跳粗糙反射和 temporal accumulation 生成彩色全局光照，再用深度场景深和硬件 bloom 做最终镜头感。适合学习小场景 path traci... |
 | Single Scattering | 均匀介质单次散射教学 shader | `ltj3zW` | koiava | 149 | [doc](../../deep-generated/shaders/ltj3zW-Single_Scattering.md) | Single Scattering 是一个均匀介质单次散射教学 shader。它在一个含球体、地面和两个球形光源的场景中，用 equiangular sampling 估计沿视线的体积散射，同时对表面做直接光 BRDF 采样，并通过多样本累积实现景深和运动模糊。适合学习体积采样和小光源附近的散... |
+| Path tracing cornellbox with MIS | Cornell Box MIS 路径追踪 shader | `4lfcDr` | cschied | 149 | [doc](../../deep-generated/shaders/4lfcDr-Path_tracing_cornellbox_with_MIS.md) | Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求交、TEA 随机数、余弦半球采样、面积光 next event estimation 和 BRDF/light 双策略 MIS，是学习小型 GLSL path tracer 的高密度参考。 |

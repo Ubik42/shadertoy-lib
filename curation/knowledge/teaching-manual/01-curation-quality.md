@@ -7,9 +7,9 @@
 ## 全量质量概况
 
 - Shader 总数：1000
-- 已深读可直接学习：825
+- 已深读可直接学习：828
 - 结构化草稿待补写：122
-- 其他生成/未知状态：53
+- 其他生成/未知状态：50
 - 有本地源码：1000
 - 有本地渲染样张：663
 - 完整可预览：849
@@ -22,8 +22,8 @@
 | 程序几何：射线、SDF、高度场、体素与空间折叠 | 233 | 197 | 30 | 223 | SDF 基元、布尔组合与 Raymarching；先补 #946 Sparse grid marching / 以程序几何为核心的三维 shader |
 | 材质与画面可信度：光照、透明、PBR 与后处理 | 138 | 116 | 13 | 118 | Bloom、景深、运动模糊、色调映射与风格化后期；先补 #477 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和 preview overlay |
 | 自然与能量现象：水、地形、云、火焰、宇宙 | 201 | 166 | 25 | 173 | 火焰、极光、闪电、等离子与能量线；先补 #662 Production Sky Rendering / Hillaire 2020 风格生产天空 LUT shader |
-| 状态系统：多 Pass、反馈、模拟、音频与交互 | 176 | 137 | 18 | 120 | Shader 内应用、小游戏、GUI 与文字系统；先补 #556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞... |
-| 完整作品：风格、工程组织、性能与改写 | 134 | 114 | 13 | 100 | 大型场景组织、材质 ID、模块化与镜头；先补 #595 Elephant / 复杂的 procedural SDF 象群场景 |
+| 状态系统：多 Pass、反馈、模拟、音频与交互 | 176 | 139 | 18 | 120 | Shader 内应用、小游戏、GUI 与文字系统；先补 #556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞... |
+| 完整作品：风格、工程组织、性能与改写 | 134 | 115 | 13 | 100 | 风格化插画、海报、笔触与非真实感渲染；先补 #595 Elephant / 复杂的 procedural SDF 象群场景 |
 
 ## 按章节看质量
 
@@ -52,9 +52,9 @@
 | 状态系统：多 Pass、反馈、模拟、音频与交互/流体、粒子、反应扩散与元胞自动机 | 60 | 56 | 0 | 39 | #383 single pass CFD / 单 buffer 自反馈的流体/CFD 实验 |
 | 状态系统：多 Pass、反馈、模拟、音频与交互/音频、鼠标、键盘与交互控制 | 28 | 22 | 3 | 20 | #319 pixelScreen / LED 屏幕音频可视化与 bloom 管线 |
 | 状态系统：多 Pass、反馈、模拟、音频与交互/纹理、Cubemap、视频与外部媒体 | 18 | 14 | 2 | 17 | #989 Texture Repetition I / Texture Repetition I 相关的程序视觉效果 |
-| 状态系统：多 Pass、反馈、模拟、音频与交互/Shader 内应用、小游戏、GUI 与文字系统 | 59 | 36 | 13 | 37 | #556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞... |
+| 状态系统：多 Pass、反馈、模拟、音频与交互/Shader 内应用、小游戏、GUI 与文字系统 | 59 | 38 | 13 | 37 | #556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞... |
 | 完整作品：风格、工程组织、性能与改写/风格化插画、海报、笔触与非真实感渲染 | 38 | 30 | 7 | 30 | #851 Ohanami Stipple / 程序化自然地形或植被场景 |
-| 完整作品：风格、工程组织、性能与改写/大型场景组织、材质 ID、模块化与镜头 | 47 | 39 | 2 | 34 | #595 Elephant / 复杂的 procedural SDF 象群场景 |
+| 完整作品：风格、工程组织、性能与改写/大型场景组织、材质 ID、模块化与镜头 | 47 | 40 | 2 | 34 | #595 Elephant / 复杂的 procedural SDF 象群场景 |
 | 完整作品：风格、工程组织、性能与改写/性能、压缩表达、Code Golf 与 Demoscene 技巧 | 37 | 34 | 3 | 26 | #902 Microraymarcher (156 chars) / 以程序几何为核心的三维 shader |
 | 完整作品：风格、工程组织、性能与改写/复刻、致敬、完整 demo 与工程案例 | 12 | 11 | 1 | 10 | #901 The Exorcist / 以程序几何为核心的三维 shader |
 
@@ -68,11 +68,9 @@
 | 477 | Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和 preview overlay | PBR、BRDF、粗糙度与金属度 | 96 | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/麦克风_摄像头、技术实现/音视频与输入/纹理采样、技术实现/后处理/抗锯齿 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。 | [doc](../../deep-generated/shaders/MsXfz4-Path_Tracer_MIS_progressive_.md) |
 | 595 | Elephant / 复杂的 procedural SDF 象群场景 | 大型场景组织、材质 ID、模块化与镜头 | 96 | 生成记录，待确认深度（reviewed_code_local_preview_issue_restricted_source） | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判… | [doc](../../deep-generated/shaders/4dKGWm-Elephant.md) |
 | 662 | Production Sky Rendering / Hillaire 2020 风格生产天空 LUT shader | 云、雾、烟与体积积分 | 96 | 生成记录，待确认深度（reviewed_code_local_preview_issue_production_sky） | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。 | [doc](../../deep-generated/shaders/slSXRW-Production_Sky_Rendering.md) |
-| 168 | [SH16C] Voxel Game / 完全在 Shadertoy 多 pass 中运行的体素游戏原型 | Shader 内应用、小游戏、GUI 与文字系统 | 95 | 生成记录，待确认深度（reviewed_code_preview_limited） | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/键盘、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。 | [doc](../../deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md) |
 | 255 | [SH17B] Pixel Shader Dungeon / 在 shader buffer 里实现的回合制像素地牢 | Shader 内应用、小游戏、GUI 与文字系统 | 95 | 生成记录，待确认深度（reviewed_code_preview_limited） | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。 | [doc](../../deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md) |
 | 398 | [SH16C] Contra / 多 buffer 的完整 2D 横版游戏 shader | Shader 内应用、小游戏、GUI 与文字系统 | 95 | 生成记录，待确认深度（reviewed_code_preview_limited） | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/音视频与输入/键盘、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。 | [doc](../../deep-generated/shaders/XltGDr-_SH16C_Contra.md) |
 | 498 | Ishigami Kouko / 大型程序化漫画角色 shader | 大型场景组织、材质 ID、模块化与镜头 | 95 | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/2D SDF 图形 是否真的构成画面主体；结合本地预览能力“视觉可预览”补… | [doc](../../deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md) |
-| 510 | Candy Crush / 把完整消除游戏塞进 Shadertoy 多 pass 的例子 | Shader 内应用、小游戏、GUI 与文字系统 | 95 | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/鼠标、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。 | [doc](../../deep-generated/shaders/XdtSDH-Candy_Crush.md) |
 | 532 | STARRY NIGHT / 月光星空体积云 shader | 云、雾、烟与体积积分 | 95 | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。 | [doc](../../deep-generated/shaders/3dlfWs-STARRY_NIGHT.md) |
 | 618 | One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 95 | 生成记录，待确认深度（reviewed_code_local_preview_issue_cc_by_nc_sa_3） | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/后处理/Blur_Gaussian_Bokeh 是否真的构成画面主体；结合本地预览能力… | [doc](../../deep-generated/shaders/MsdGD2-One_Sample_Blur.md) |
 | 142 | Voxel game Evolution / 把 Minecraft-like 体素游戏塞进 Shadert... | Shader 内应用、小游戏、GUI 与文字系统 | 94 | 生成记录，待确认深度（reviewed_code_render_limited） | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/高度场追踪、技术实现/几何生成/体素_网格遍历 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。 | [doc](../../deep-generated/shaders/wsByWV-Voxel_game_Evolution.md) |
@@ -121,7 +119,6 @@
 | 907 | Wind Waker Ocean / 程序化水体或海面效果 | 水体与海面 | 91 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 circ、mainImage、pixtoray、quatmul、water、waterlayer 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex … | [doc](../../deep-generated/shaders/ltfGD7-Wind_Waker_Ocean.md) |
 | 998 | Easy Text in Shaders / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 91 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 _char、_decimal、func_name、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主… | [doc](../../deep-generated/shaders/dsGXDt-Easy_Text_in_Shaders.md) |
 | 29 | Selfie Girl / 复杂的程序化角色 SDF shader | 大型场景组织、材质 ID、模块化与镜头 | 90 | 生成记录，待确认深度（reviewed_code_render_failed） | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判… | [doc](../../deep-generated/shaders/WsSBzh-Selfie_Girl.md) |
-| 101 | Tree in the wind / 全程序的风中树场景 | 大型场景组织、材质 ID、模块化与镜头 | 90 | 生成记录，待确认深度（reviewed_code_render_limited） | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判… | [doc](../../deep-generated/shaders/tdjyzz-Tree_in_the_wind.md) |
 | 370 | Insect / 固定输入纹理驱动的程序化昆虫动画 | SDF 基元、布尔组合与 Raymarching | 90 | 生成记录，待确认深度（reviewed_code_preview_failed_restricted） | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/高度场追踪、技术实现/几何生成/SDF_Raymarching 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。 | [doc](../../deep-generated/shaders/Mss3zM-Insect.md) |
 | 189 | Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 90 | 生成记录，待确认深度（reviewed_code_preview_failed） | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截… | [doc](../../deep-generated/shaders/DtjSWh-Refractive_Polyhedron.md) |
 | 236 | Tentacle Object / 基于 spherical Fibonacci 点分布的有机触须... | SDF 基元、布尔组合与 Raymarching | 90 | 生成记录，待确认深度（reviewed_code_preview_failed） | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图… | [doc](../../deep-generated/shaders/3tXXRn-Tentacle_Object.md) |
@@ -184,3 +181,6 @@
 | 818 | Iterations - trigonometric / Iterations - trigonometric 相关的程... | 空间重复、镜像、折叠与分形距离估计 | 88 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 iterate、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体… | [doc](../../deep-generated/shaders/Mdl3RH-Iterations_-_trigonometric.md) |
 | 849 | A river / 程序化水体或海面效果 | 水体与海面 | 88 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 intersect、mainImage、map、norm、rand、water 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap 是否真… | [doc](../../deep-generated/shaders/MsSGWK-A_river.md) |
 | 854 | Hexagon X5 / 以程序几何为核心的三维 shader | 2D 形状函数、mask 与抗锯齿 | 88 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 draw、hash21、hexgrid、mainImage、rot 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体… | [doc](../../deep-generated/shaders/4cVfWG-Hexagon_X5.md) |
+| 862 | liquid warp / liquid warp 相关的程序视觉效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 88 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 fbm、hash2、mainImage、noise、pattern 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体… | [doc](../../deep-generated/shaders/wtXXD2-liquid_warp.md) |
+| 884 | Gameboy / 文字、UI 或交互游戏类 shader | 音频、鼠标、键盘与交互控制 | 88 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、text 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/视频输入 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图… | [doc](../../deep-generated/shaders/XdlGzr-Gameboy_.md) |
+| 913 | desert / 程序化自然地形或植被场景 | 地形、山谷、沙漠与自然场景 | 88 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 calcNormal、hash、interesct、mainImage、noise、render 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarch… | [doc](../../deep-generated/shaders/ltcGDl-desert.md) |

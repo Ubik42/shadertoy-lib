@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T13:15:56.746Z",
+  "generated_at": "2026-07-07T13:21:25.848Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -13418,13 +13418,15 @@
       "sequence": 101,
       "id": "tdjyzz",
       "name": "Tree in the wind",
-      "zh_subtitle": "全程序的风中树场景",
+      "zh_subtitle": "全程序的风中枫树场景",
       "author": "Maurogik",
       "source_url": "https://www.shadertoy.com/view/tdjyzz",
       "document_path": "curation/deep-generated/shaders/tdjyzz-Tree_in_the_wind.md",
       "likes": 378,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
+        "procedural-noise",
         "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
@@ -13451,11 +13453,12 @@
       "difficulty": 5,
       "role": "capstone",
       "priority": 90,
-      "why_learn": "一个全程序的风中树场景。它不使用外部模型，而是在距离场中构造树干、枝条、枫叶树冠、飘落叶片和地面，再用阴影 pass、主场景 pass、TAA 和后处理表现一棵随风摆动、昼夜变化中的树。",
+      "why_learn": "一个全程序的风中枫树场景。它用 SDF 和空间重复构造树干、枝条、枫叶树冠、飘落叶片和地面落叶，再用太阳阴影图、体积雾、昼夜循环、材质分支光照和 TAA 表现一棵被风和时间影响的树。适合学习程序植物、自然场景多 pass 组织和“几何 + 光照 + 时间”如何一起建立风景感。",
       "key_takeaways": [
-        "复杂植物也可以由层级 SDF 与重复叶片组合，不一定依赖 mesh。",
-        "树冠可只在枝条附近生成叶片密度，减少无效空间查询。",
-        "阴影独立 pass + 主 pass TAA，是复杂程序场景提高稳定性的常用结构。"
+        "程序植物可以拆成“骨架 SDF + 单叶形状 + 空间重复 + 风场偏移”，比硬写一整棵树更可控。",
+        "单片叶子的局部轮廓和整棵树的密度分布应分开设计，前者解决识别，后者解决体量。",
+        "自然场景中可以把快运动元素标记为更高 TAA 响应，减少拖影。",
+        "独立 shadow map pass 能把昂贵的太阳方向遮挡查询复用到主渲染中。"
       ],
       "prerequisites": [
         "能读懂主要函数边界",
@@ -13466,19 +13469,23 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/自然与环境/植被/森林",
+      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/抗锯齿",
         "技术实现/后处理/色调映射",
+        "技术实现/程序信号/Hash_随机",
+        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
+        "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "missing-media",
@@ -13486,29 +13493,14 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -13526,31 +13518,46 @@
             "reason": "pass 数量 4"
           },
           {
-            "chapter": "natural.terrain-landscape",
-            "score": 10,
-            "reason": "自然场景 topic"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
           },
           {
-            "chapter": "natural.terrain-landscape",
-            "score": 20,
-            "reason": "主分类是地形/植被"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "主分类是天空大气"
           },
           {
-            "chapter": "natural.terrain-landscape",
-            "score": 12,
-            "reason": "文本强调地形自然"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
+            "chapter": "natural.clouds-fog-volume",
             "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
           }
         ],
         "manual_reasons": [
           "全程序风中树场景",
           "层级 SDF、树冠叶片、阴影 pass、TAA 和完整镜头组织是重点"
         ],
-        "summary_excerpt": "一个全程序的风中树场景。它不使用外部模型，而是在距离场中构造树干、枝条、枫叶树冠、飘落叶片和地面，再用阴影 pass、主场景 pass、TAA 和后处理表现一棵随风摆动、昼夜变化中的树。"
+        "summary_excerpt": "一个全程序的风中枫树场景。它用 SDF 和空间重复构造树干、枝条、枫叶树冠、飘落叶片和地面落叶，再用太阳阴影图、体积雾、昼夜循环、材质分支光照和 TAA 表现一棵被风和时间影响的树。适合学习程序植物、自然场景多 pass 组织和“几何 + 光照 + 时间”如何一起建立风景感。"
       }
     },
     {
@@ -22431,20 +22438,22 @@
       "sequence": 168,
       "id": "MtcGDH",
       "name": "[SH16C] Voxel Game",
-      "zh_subtitle": "完全在 Shadertoy 多 pass 中运行的体素游戏原型",
+      "zh_subtitle": "在 Shadertoy 多 pass 中运行的微型 Minec...",
       "author": "fb39ca4",
       "source_url": "https://www.shadertoy.com/view/MtcGDH",
       "document_path": "curation/deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md",
       "likes": 289,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
         "multi-pass-feedback",
-        "patterns-geometry",
+        "space-energy",
         "audio-sound",
         "interaction-game-ui",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "systems.shader-app-game-ui",
       "primary_chapter_title": "Shader 内应用、小游戏、GUI 与文字系统",
@@ -22463,12 +22472,12 @@
       "difficulty": 5,
       "role": "capstone",
       "priority": 95,
-      "why_learn": "一个完全在 Shadertoy 多 pass 中运行的体素游戏原型：A pass 存玩家输入和物理状态，B pass 在 GPU texture 中生成和维护 voxel 世界及光照，C pass 生成方块纹理，D pass 用 DDA raycasting 渲染世界，Image pass 叠加物品栏 GUI。它更接近一个微型 Minecraft 引擎，而…",
+      "why_learn": "一个在 Shadertoy 多 pass 中运行的微型 Minecraft-like 体素引擎。Buffer A 保存玩家输入、物理和选择状态，Buffer B 在二维反馈纹理里生成和维护三维 voxel 世界与光照，Buffer C 生成方块纹理图集，Buffer D 用 DDA raycasting 渲染方块世界，Image pass 叠加物品栏 GU…",
       "key_takeaways": [
-        "GPU buffer 可以当作游戏状态表，用固定像素坐标存玩家位置、速度、选择物品和控制状态。",
-        "将 chunk 坐标 swizzle 到 2D texture，可在 Shadertoy 的 buffer 限制里维护局部体素世界。",
-        "体素渲染用 DDA 逐格推进，命中时顺便得到面法线和局部 uv。",
-        "世界生成、材质纹理、光照传播、最终渲染、GUI 合成拆成不同 pass，是复杂交互 shader 的正确组织方式。"
+        "三维体素世界可以映射到二维反馈 texture，关键是稳定的 chunk swizzle 和 voxel-to-texcoord 编码。",
+        "交互 shader 中，玩家状态、世界状态、材质生成、主渲染和 GUI 应分 pass 处理。",
+        "体素 DDA 比 SDF raymarch 更适合方块世界，因为它天然沿网格推进并返回命中面。",
+        "光照传播可以在反馈 buffer 中逐帧迭代，先做局部近似，再逐步改善稳定性。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -22482,13 +22491,15 @@
       ],
       "visual_category": "主分类/UI_游戏_教学/小游戏",
       "technique_paths": [
+        "技术实现/几何生成/曲线_线段距离",
+        "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/体素_网格遍历",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
+        "技术实现/后处理/Bloom_Glow",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/程序信号/Voronoi_Cellular",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
@@ -22567,7 +22578,7 @@
           "SH16C 体素游戏原型",
           "玩家状态、世界缓存、光照传播、DDA 渲染、程序材质和物品栏 GUI 构成微型 Minecraft 引擎"
         ],
-        "summary_excerpt": "一个完全在 Shadertoy 多 pass 中运行的体素游戏原型：A pass 存玩家输入和物理状态，B pass 在 GPU texture 中生成和维护 voxel 世界及光照，C pass 生成方块纹理，D pass 用 DDA raycasting 渲染世界，Image pass 叠加物品栏 GUI。它更接近一个微型 Minecraft 引擎，而不是普通 shader。"
+        "summary_excerpt": "一个在 Shadertoy 多 pass 中运行的微型 Minecraft-like 体素引擎。Buffer A 保存玩家输入、物理和选择状态，Buffer B 在二维反馈纹理里生成和维护三维 voxel 世界与光照，Buffer C 生成方块纹理图集，Buffer D 用 DDA raycasting 渲染方块世界，Image pass 叠加物品栏 GUI。适合学习 GPU 体素存储、反馈 buffer 游戏状态、DDA 光线步进和 shader 交互原型。"
       }
     },
     {
@@ -68161,18 +68172,17 @@
       "sequence": 510,
       "id": "XdtSDH",
       "name": "Candy Crush",
-      "zh_subtitle": "把完整消除游戏塞进 Shadertoy 多 pass 的例子",
+      "zh_subtitle": "把完整 Candy Crush 式消除游戏塞进 Shadert...",
       "author": "ciberxtrem",
       "source_url": "https://www.shadertoy.com/view/XdtSDH",
       "document_path": "curation/deep-generated/shaders/XdtSDH-Candy_Crush.md",
       "likes": 166,
       "topics": [
         "volumetric-clouds",
-        "water-terrain-nature",
         "lighting-materials",
-        "path-tracing",
         "multi-pass-feedback",
         "simulation-fluid",
+        "patterns-geometry",
         "audio-sound",
         "interaction-game-ui",
         "texture-media"
@@ -68194,11 +68204,12 @@
       "difficulty": 5,
       "role": "capstone",
       "priority": 95,
-      "why_learn": "一个把完整消除游戏塞进 Shadertoy 多 pass 的例子。它展示了如何用 buffer 像素当内存，保存棋盘状态、鼠标输入、动画和匹配检测，再由 Image pass 画出游戏界面。",
+      "why_learn": "一个把完整 Candy Crush 式消除游戏塞进 Shadertoy 多 pass 的案例。它用 Buffer A 当游戏内存和状态机，Buffer B 并行检测横纵匹配，Buffer C 聚合全局匹配结果，Image pass 绘制糖果、棋盘、背景和 UI。适合学习 Shadertoy 中如何用反馈 buffer 做交互游戏、棋盘逻辑和小型状态机。",
       "key_takeaways": [
-        "多 Buffer shader 可以把少量像素当结构化内存使用，适合状态机、游戏棋盘和粒子系统。",
-        "把“逻辑状态”和“绘制状态”拆到不同 pass，能避免 Image pass 同时承担更新和渲染。",
-        "匹配检测可以局部并行计算到 Buffer B，再由单像素聚合 Buffer C 给逻辑 pass 使用。"
+        "反馈 buffer 可以作为结构化内存，适合保存棋盘、粒子、简单实体、分数和输入历史。",
+        "复杂交互 shader 应把逻辑 pass 和绘制 pass 分开，Image pass 只负责表现会更容易维护。",
+        "局部匹配检测适合并行写入中间 buffer，全局决策再用聚合 pass 完成。",
+        "动画状态最好保存起点、终点、开始时间、持续时间，而不是每帧只保存当前位置。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -68216,12 +68227,12 @@
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/渲染与材质/路径追踪",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/缺失媒体资源",
-        "技术实现/运行能力/本地预览异常待排查",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
@@ -68277,11 +68288,6 @@
           },
           {
             "chapter": "systems.audio-interaction",
-            "score": 14,
-            "reason": "文本强调音频/交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
             "score": 6,
             "reason": "输入类型 musicstream"
           },
@@ -68289,13 +68295,18 @@
             "chapter": "systems.simulation-fluid-particles",
             "score": 10,
             "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
           }
         ],
         "manual_reasons": [
           "完整 Candy Crush 多 pass 游戏",
           "棋盘内存、鼠标状态、匹配检测、动画、补充和 UI 绘制组成 shader 游戏工程样本"
         ],
-        "summary_excerpt": "一个把完整消除游戏塞进 Shadertoy 多 pass 的例子。它展示了如何用 buffer 像素当内存，保存棋盘状态、鼠标输入、动画和匹配检测，再由 Image pass 画出游戏界面。"
+        "summary_excerpt": "一个把完整 Candy Crush 式消除游戏塞进 Shadertoy 多 pass 的案例。它用 Buffer A 当游戏内存和状态机，Buffer B 并行检测横纵匹配，Buffer C 聚合全局匹配结果，Image pass 绘制糖果、棋盘、背景和 UI。适合学习 Shadertoy 中如何用反馈 buffer 做交互游戏、棋盘逻辑和小型状态机。"
       }
     },
     {

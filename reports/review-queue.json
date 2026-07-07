@@ -19,7 +19,7 @@
     "media-runtime-audit": 123,
     "interaction-audit": 75,
     "missing-media": 73,
-    "preview-or-render-issue": 50,
+    "preview-or-render-issue": 47,
     "rights-risk-review": 34
   },
   "counts_by_priority": {
@@ -28,195 +28,6 @@
     "P2": 286
   },
   "queue": [
-    {
-      "id": "tdjyzz",
-      "name": "Tree in the wind",
-      "zh_subtitle": "全程序的风中树场景",
-      "author": "Maurogik",
-      "likes": 378,
-      "sequence": 101,
-      "priority": "P1",
-      "score": 101,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "second-pass-reviewed",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 101).",
-        "Deep status needs follow-up: reviewed_code_render_limited.",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Uses volume input.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tdjyzz",
-      "document_path": "curation/deep-generated/shaders/tdjyzz-Tree_in_the_wind.md",
-      "local_folder": "assets/love-top-1000/000378-tdjyzz-Tree_in_the_wind",
-      "render_sample": "artifacts/render-samples/tdjyzz-Tree_in_the_wind.png",
-      "deep_status": "reviewed_code_render_limited",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "audio-sound",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "musicstream": 1,
-        "texture": 2,
-        "volume": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch2:https://soundcloud.com/musa-muh-nur/nature-sounds-beautiful"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": true
-    },
-    {
-      "id": "XdtSDH",
-      "name": "Candy Crush",
-      "zh_subtitle": "把完整消除游戏塞进 Shadertoy 多 pass 的例子",
-      "author": "ciberxtrem",
-      "likes": 166,
-      "sequence": 510,
-      "priority": "P1",
-      "score": 99,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "second-pass-reviewed"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XdtSDH",
-      "document_path": "curation/deep-generated/shaders/XdtSDH-Candy_Crush.md",
-      "local_folder": "assets/love-top-1000/000166-XdtSDH-Candy_Crush",
-      "render_sample": "artifacts/render-samples/XdtSDH-Candy_Crush.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "missing-media",
-      "topics": [
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 9,
-        "cubemap": 1,
-        "musicstream": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/vol-11/candy-crush-soda-saga-long-loop-two"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": true
-    },
-    {
-      "id": "MtcGDH",
-      "name": "[SH16C] Voxel Game",
-      "zh_subtitle": "完全在 Shadertoy 多 pass 中运行的体素游戏原型",
-      "author": "fb39ca4",
-      "likes": 289,
-      "sequence": 168,
-      "priority": "P1",
-      "score": 87,
-      "categories": [
-        "interaction-audit",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "second-pass-reviewed",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 168).",
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses music/musicstream FFT input.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MtcGDH",
-      "document_path": "curation/deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md",
-      "local_folder": "assets/love-top-1000/000289-MtcGDH-_SH16C_Voxel_Game",
-      "render_sample": "artifacts/render-samples/MtcGDH-_SH16C_Voxel_Game.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 14,
-        "keyboard": 2,
-        "musicstream": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/bitesizekid/minecraft-background-music"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": true
-    },
     {
       "id": "3ddGzn",
       "name": "Then and Before - PC4k by Altair",
@@ -803,6 +614,74 @@
         "musicstream:ch3:https://soundcloud.com/plasma3/doom-remix-at-dooms-gate-level-1-theme-e1m1"
       ],
       "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "tdjyzz",
+      "name": "Tree in the wind",
+      "zh_subtitle": "全程序的风中枫树场景",
+      "author": "Maurogik",
+      "likes": 378,
+      "sequence": 101,
+      "priority": "P1",
+      "score": 66,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 101).",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Uses volume input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/tdjyzz",
+      "document_path": "curation/deep-generated/shaders/tdjyzz-Tree_in_the_wind.md",
+      "local_folder": "assets/love-top-1000/000378-tdjyzz-Tree_in_the_wind",
+      "render_sample": "artifacts/render-samples/tdjyzz-Tree_in_the_wind.png",
+      "deep_status": "reviewed_visual_and_code_procedural_tree_daynight",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5,
+        "musicstream": 1,
+        "texture": 2,
+        "volume": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch2:https://soundcloud.com/musa-muh-nur/nature-sounds-beautiful"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -1945,6 +1824,69 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "MtcGDH",
+      "name": "[SH16C] Voxel Game",
+      "zh_subtitle": "在 Shadertoy 多 pass 中运行的微型 Minec...",
+      "author": "fb39ca4",
+      "likes": 289,
+      "sequence": 168,
+      "priority": "P1",
+      "score": 52,
+      "categories": [
+        "interaction-audit",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 168).",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses music/musicstream FFT input.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MtcGDH",
+      "document_path": "curation/deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md",
+      "local_folder": "assets/love-top-1000/000289-MtcGDH-_SH16C_Voxel_Game",
+      "render_sample": "artifacts/render-samples/MtcGDH-_SH16C_Voxel_Game.png",
+      "deep_status": "reviewed_visual_and_code_voxel_game_engine",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 14,
+        "keyboard": 2,
+        "musicstream": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch3:https://soundcloud.com/bitesizekid/minecraft-background-music"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "ttlXRf",
       "name": "in my crawl space",
       "zh_subtitle": "4k intro 移植的灰度通道 raymarch shader",
@@ -2675,6 +2617,66 @@
       },
       "missing_media_inputs": [
         "musicstream:ch2:https://soundcloud.com/symphonicsamples/cornfield-chase-hans-zimmer-midi-mockup"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XdtSDH",
+      "name": "Candy Crush",
+      "zh_subtitle": "把完整 Candy Crush 式消除游戏塞进 Shadert...",
+      "author": "ciberxtrem",
+      "likes": 166,
+      "sequence": 510,
+      "priority": "P1",
+      "score": 48,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XdtSDH",
+      "document_path": "curation/deep-generated/shaders/XdtSDH-Candy_Crush.md",
+      "local_folder": "assets/love-top-1000/000166-XdtSDH-Candy_Crush",
+      "render_sample": "artifacts/render-samples/XdtSDH-Candy_Crush.png",
+      "deep_status": "reviewed_visual_and_code_match3_buffer_game",
+      "preview_capability": "missing-media",
+      "topics": [
+        "volumetric-clouds",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 3,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 9,
+        "cubemap": 1,
+        "musicstream": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch3:https://soundcloud.com/vol-11/candy-crush-soda-saga-long-loop-two"
       ],
       "rights_flags": [
         "reviewed_visual_and_code"

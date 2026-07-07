@@ -104,7 +104,7 @@
 | 98 | Luminescence / 程序深海水母群渲染器 | 半透明、次表面散射与有机材质 | 4 | case-study | 86 | [doc](../../deep-generated/shaders/4sXBRn-Luminescence.md) |
 | 99 | Rock-Paper-Scissor-4D / 四通道循环反应扩散反馈系统 | 流体、粒子、反应扩散与元胞自动机 | 5 | advanced | 90 | [doc](../../deep-generated/shaders/4sK3RD-Rock-Paper-Scissor-4D.md) |
 | 100 | Interstellar / 高效的星场穿越效果 | 星空、星云、行星与宇宙尺度 | 2 | core | 91 | [doc](../../deep-generated/shaders/Xdl3D2-Interstellar.md) |
-| 101 | Tree in the wind / 全程序的风中树场景 | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 90 | [doc](../../deep-generated/shaders/tdjyzz-Tree_in_the_wind.md) |
+| 101 | Tree in the wind / 全程序的风中枫树场景 | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 90 | [doc](../../deep-generated/shaders/tdjyzz-Tree_in_the_wind.md) |
 | 102 | Buoy / 浮标与程序海面的交互渲染器 | 水体与海面 | 4 | core | 89 | [doc](../../deep-generated/shaders/XdsGDB-Buoy.md) |
 | 103 | Generators / 抽象科幻发生器场景 | 空间重复、镜像、折叠与分形距离估计 | 4 | advanced | 87 | [doc](../../deep-generated/shaders/Xtf3Rn-Generators.md) |
 | 104 | Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道 | SDF 基元、布尔组合与 Raymarching | 3 | core | 88 | [doc](../../deep-generated/shaders/wtfBDf-Warped_Extruded_Skewed_Grid.md) |
@@ -171,7 +171,7 @@
 | 165 | [SIG2014] - Total Noob / 极坐标入门 shader | 坐标系统、时间驱动与调色 | 1 | tutorial | 92 | [doc](../../deep-generated/shaders/XdlSDs-_SIG2014_-_Total_Noob.md) |
 | 166 | UI noise halo / UI 风格的噪声发光环 | Shader 内应用、小游戏、GUI 与文字系统 | 2 | core | 88 | [doc](../../deep-generated/shaders/3tBGRm-UI_noise_halo.md) |
 | 167 | Rainier mood / 用哈希网格生成雨滴涟漪的折射 shader | 水体与海面 | 3 | core | 91 | [doc](../../deep-generated/shaders/ldfyzl-Rainier_mood.md) |
-| 168 | [SH16C] Voxel Game / 完全在 Shadertoy 多 pass 中运行的体素游戏原型 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../../deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md) |
+| 168 | [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../../deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md) |
 | 169 | Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../../deep-generated/shaders/MsSGD1-Hand-drawn_Sketch.md) |
 | 170 | Fish swimming / 用骨架式 SDF 建模的游鱼 shader | SDF 基元、布尔组合与 Raymarching | 4 | core | 90 | [doc](../../deep-generated/shaders/ldj3Dm-Fish_swimming.md) |
 | 171 | Trippy Triangle / 用 box SDF 和旋转坐标拼出的彩色 Penrose tr... | SDF 基元、布尔组合与 Raymarching | 3 | case-study | 87 | [doc](../../deep-generated/shaders/fslcDS-Trippy_Triangle.md) |
@@ -513,7 +513,7 @@
 | 507 | Structures / 极简 SDF 结构实验 | SDF 基元、布尔组合与 Raymarching | 2 | core | 88 | [doc](../../deep-generated/shaders/Ms2SDc-Structures.md) |
 | 508 | [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 4 | case-study | 89 | [doc](../../deep-generated/shaders/Ms2fWW-_SH17B_HellCarting.md) |
 | 509 | Waterworld / 完整的程序化海岸地形 shader | 水体与海面 | 5 | reference | 93 | [doc](../../deep-generated/shaders/lsBSWm-Waterworld.md) |
-| 510 | Candy Crush / 把完整消除游戏塞进 Shadertoy 多 pass 的例子 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../../deep-generated/shaders/XdtSDH-Candy_Crush.md) |
+| 510 | Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../../deep-generated/shaders/XdtSDH-Candy_Crush.md) |
 | 511 | Bezier - Signed Distance / 二次 Bezier SDF 的教学实现 | 2D 形状函数、mask 与抗锯齿 | 3 | tutorial | 96 | [doc](../../deep-generated/shaders/ltXSDB-Bezier_-_Signed_Distance.md) |
 | 512 | Refraction + post proc / 实时 SDF 折射和后处理示例 | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | core | 92 | [doc](../../deep-generated/shaders/flGyDd-Refraction_post_proc.md) |
 | 513 | edge glow / 视频后处理边缘发光 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | tutorial | 89 | [doc](../../deep-generated/shaders/Mdf3zr-edge_glow.md) |

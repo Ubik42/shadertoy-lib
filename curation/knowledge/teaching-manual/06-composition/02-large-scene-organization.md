@@ -60,8 +60,8 @@
 | #498 Ishigami Kouko / 大型程序化漫画角色 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个大型程序化漫画角色 shader。它用 SDF 生成头、脸、身体和头发体积，再在命中点的局部 UV 中用 2D SDF/Bezier 画出漫画线稿，鼠标交互通过 buffer feedback 存 quaternion 状态。 | [doc](../../../deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md) |
 | #95 Meta CRT / 把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader... | 生成记录，待确认深度（reviewed_code_render_limited） | 一个把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shadertoy 里的工程样本。它先模拟文本屏幕和 BASIC 状态，再把屏幕贴到三维 CRT 电视上，通过 scanline、RGB 子像素、干扰噪声、景深、运动模糊和 TAA 表… | [doc](../../../deep-generated/shaders/4dlyWX-Meta_CRT.md) |
 | #29 Selfie Girl / 复杂的程序化角色 SDF shader | 生成记录，待确认深度（reviewed_code_render_failed） | 一个复杂的程序化角色 SDF shader。它用大量解析距离函数和 Bezier/segment 结构建出自拍女孩、头发、帽衫、脸部细节和动画表情；背景 pass 独立 raymarch 森林、桥和地面，再用景深 buffer 模糊后与前… | [doc](../../../deep-generated/shaders/WsSBzh-Selfie_Girl.md) |
-| #101 Tree in the wind / 全程序的风中树场景 | 生成记录，待确认深度（reviewed_code_render_limited） | 一个全程序的风中树场景。它不使用外部模型，而是在距离场中构造树干、枝条、枫叶树冠、飘落叶片和地面，再用阴影 pass、主场景 pass、TAA 和后处理表现一棵随风摆动、昼夜变化中的树。 | [doc](../../../deep-generated/shaders/tdjyzz-Tree_in_the_wind.md) |
 | #878 Morning city / Morning city 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Morning city 是一个Morning city 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material sha… | [doc](../../../deep-generated/shaders/XsBSRG-Morning_city.md) |
+| #852 Glow City / 火焰、能量或发光体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Glow City 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、volumetr… | [doc](../../../deep-generated/shaders/XlsyWB-Glow_City.md) |
 
 本章学习目标：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
@@ -71,7 +71,7 @@
 - 难度范围：3-5
 - 角色结构：封顶 23，参考 14，核心 9，案例 1
 - 预览能力：完整可预览 34，媒体缺失 7，视觉可预览 6
-- 整理质量：已深读 39，结构化草稿 2，其他生成/未知 6
+- 整理质量：已深读 40，结构化草稿 2，其他生成/未知 5
 
 高频辅助技术：
 
@@ -82,11 +82,11 @@
 | 技术实现/运行能力/可完整预览 | 34 |
 | 技术实现/运行能力/依赖外部媒体 | 31 |
 | 技术实现/音视频与输入/纹理采样 | 29 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 26 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 27 |
 | 技术实现/渲染与材质/体积渲染 | 26 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 25 |
 | 技术实现/状态与模拟/多 Pass 管线 | 23 |
-| 技术实现/程序信号/Hash_随机 | 18 |
+| 技术实现/程序信号/Hash_随机 | 19 |
 | 技术实现/后处理/色调映射 | 15 |
 | 技术实现/后处理/Bloom_Glow | 15 |
 
@@ -238,7 +238,7 @@
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#119 English Lane / 无限英式乡间小路场景系统、#101 Tree in the wind / 全程序的风中树场景
+#101 Tree in the wind / 全程序的风中枫树场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#119 English Lane / 无限英式乡间小路场景系统
 
 **边界与注意**
 
@@ -356,7 +356,7 @@ Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云�
 
 **对照阅读**
 
-#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#726 ValleyRace / 面向速度感的多 pass 程序场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#95 Meta CRT / 把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader...
+#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#726 ValleyRace / 面向速度感的多 pass 程序场景、#101 Tree in the wind / 全程序的风中枫树场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景
 
 **边界与注意**
 
@@ -394,7 +394,7 @@ Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的�
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#95 Meta CRT / 把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader...、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#256 Turn n' Burn / 多 pass 飞行演示 shader
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#95 Meta CRT / 把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader...、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#101 Tree in the wind / 全程序的风中枫树场景
 
 **边界与注意**
 
@@ -512,7 +512,7 @@ Image pass 超过 1400 行，Sound pass 生成风声。场景由多个成熟模�
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#101 Tree in the wind / 全程序的风中树场景
+#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市、#101 Tree in the wind / 全程序的风中枫树场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景
 
 **边界与注意**
 
@@ -702,7 +702,7 @@ ValleyRace 是一个面向速度感的多 pass 程序场景。它把峡谷地形
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#871 Non-Euclidean world / 以 face traversal 和 portal trans...、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
+#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#101 Tree in the wind / 全程序的风中枫树场景、#871 Non-Euclidean world / 以 face traversal 和 portal trans...
 
 **边界与注意**
 
@@ -930,7 +930,7 @@ I've seen... 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#101 Tree in the wind / 全程序的风中树场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#257 Homeward / 多 pass 峡谷飞行短片 shader
+#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#101 Tree in the wind / 全程序的风中枫树场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#257 Homeward / 多 pass 峡谷飞行短片 shader
 
 **边界与注意**
 
@@ -1048,7 +1048,7 @@ Texel 可以当内存，实现命令行/文本屏幕状态机。；CRT 质感不
 
 **对照阅读**
 
-#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#595 Elephant / 复杂的 procedural SDF 象群场景、#726 ValleyRace / 面向速度感的多 pass 程序场景
+#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#595 Elephant / 复杂的 procedural SDF 象群场景、#101 Tree in the wind / 全程序的风中枫树场景
 
 **边界与注意**
 
@@ -1162,7 +1162,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#101 Tree in the wind / 全程序的风中树场景、#726 ValleyRace / 面向速度感的多 pass 程序场景
+#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#101 Tree in the wind / 全程序的风中枫树场景、#726 ValleyRace / 面向速度感的多 pass 程序场景
 
 **边界与注意**
 
@@ -1348,7 +1348,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#6 Rainforest / 程序化山地雨林渲染器、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#101 Tree in the wind / 全程序的风中树场景
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#6 Rainforest / 程序化山地雨林渲染器、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#101 Tree in the wind / 全程序的风中枫树场景
 
 **边界与注意**
 
@@ -1512,27 +1512,27 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 - 代码体量大，适合拆成“街区生成/建筑材质/车辆/雾”子主题。
 - 远景真实感来自雾化，近距离看会暴露重复模式。
 
-### #101 Tree in the wind / 全程序的风中树场景
+### #101 Tree in the wind / 全程序的风中枫树场景
 
 - 原站：https://www.shadertoy.com/view/tdjyzz
 - 深读：[doc](../../../deep-generated/shaders/tdjyzz-Tree_in_the_wind.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 90
-- 整理质量：生成记录，待确认深度（reviewed_code_render_limited）
-- 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、音乐 FFT、纹理采样、抗锯齿、色调映射、法线_阴影_AO
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_procedural_tree_daynight）
+- 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、音乐 FFT、纹理采样、抗锯齿、色调映射、Hash_随机
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，texture 2，musicstream 1，volume 1；预览 媒体缺失
 
 **为什么读它**
 
-一个全程序的风中树场景。它不使用外部模型，而是在距离场中构造树干、枝条、枫叶树冠、飘落叶片和地面，再用阴影 pass、主场景 pass、TAA 和后处理表现一棵随风摆动、昼夜变化中的树。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个全程序的风中枫树场景。它用 SDF 和空间重复构造树干、枝条、枫叶树冠、飘落叶片和地面落叶，再用太阳阴影图、体积雾、昼夜循环、材质分支光照和 TAA 表现一棵被风和时间影响的树。适合学习程序植物、自然场景多 pass 组织和“几何 + 光照 + 时间”如何一起建立风景感。
 
 **做法拆解**
 
-这是没有模型数据的多 pass 程序树场景。Common 里定义树、叶片、地面和材质逻辑；Buffer A 从太阳方向 march shadow map；Buffer B 渲染主场景并做 TAA；Image pass 做 tonemap、vignette 和 dither。 fTreeSDF 先用包围球提前剔除，再用分支函数和风向构造树干/树枝距离场。fCanopy 在枝条附近重复放置 maple leaf 形状，fFallenLeaves 则在地面生成落叶集合。它不是把山地、树木拆成传统 mesh pass，而是把树干、树冠、落叶和地面都写成程序距离/材质查询，再在主 pass 里统一 march 与光照。 computeFinalLighting 根据材质区分叶、树皮、地面等，叠加太阳、阴影、环境和大气。场景有风、落叶和完整昼夜循环，树冠和叶片位置随时间变化。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
+这是 Common + Buffer A + Buffer B + Image 的多 pass 程序自然场景。它没有使用外部模型资源，树干、枝条、枫叶、落叶、地面和远景都由 GLSL 程序几何生成；外部资源主要是噪声纹理、volume 噪声和自然声 musicstream。 - Common 是场景定义层。它定义材质 id、风场、太阳方向、相机参数、SDF primitive、枫叶形状、树冠重复、落叶集合、地面、山体、天空和基础光照工具。 - Buffer A 是 shadow map pass。它从太阳方向对场景做 march，把阴影强度和阴影距离写到 buffer，供主场景 pass 查询。 - Buffer B 是主渲染 pass。它 raymarch 场景，采样 shadow map、体积噪声和上一帧 buffer，计算叶片、树皮、草地、山体、天空、雾、眩光和 TAA。 - Image pass 做最终 tonemap、暗角和抖动，把 Buffer B 的高层次结果压成屏幕色彩。 程序树的核心在 fTreeSDF。它不是先生成 mesh 再渲染，而是在距离场查询时动态组合树干、主枝、小枝、树冠和飘落叶片。代码先用包围空间提前剔除，再按高度、距离树干的位置和风向计算枝条形变。树干和枝条使用连续 SDF 形成骨架，树冠则通过 fCanopy 在枝条附近重复放置枫叶形状。 枫叶本身不是贴图。fMapleLeaf 用局部二维形状和若干尖角/凹口构造叶片轮廓，再把叶柄、叶面厚度和随机旋转混进去。fCanopy 用 pMod3 一类空间重复，把叶片分布到树冠区域；每个重复 cell 再用 hash 改变尺寸、朝向和偏移…
 
 **独特亮点**
 
-复杂植物也可以由层级 SDF 与重复叶片组合，不一定依赖 mesh。；树冠可只在枝条附近生成叶片密度，减少无效空间查询。；阴影独立 pass + 主 pass TAA，是复杂程序场景提高稳定性的常用结构。
+程序植物可以拆成“骨架 SDF + 单叶形状 + 空间重复 + 风场偏移”，比硬写一整棵树更可控。；单片叶子的局部轮廓和整棵树的密度分布应分开设计，前者解决识别，后者解决体量。；自然场景中可以把快运动元素标记为更高 TAA 响应，减少拖影。；独立 shadow map pass 能把昂贵的太阳方向遮挡查询复用到主渲染中。；同一种程序形状可复用到树冠、飘落叶片和地面落叶，形成视觉统一。；昼夜循环不只是改天空颜色，还要联动曝光、阴影、雾、星光和材质反应。
 
 **学习动作**
 
@@ -1542,17 +1542,13 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#726 ValleyRace / 面向速度感的多 pass 程序场景、#257 Homeward / 多 pass 峡谷飞行短片 shader、#6 Rainforest / 程序化山地雨林渲染器
+#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#726 ValleyRace / 面向速度感的多 pass 程序场景、#6 Rainforest / 程序化山地雨林渲染器、#115 Greek Temple / 程序希腊神庙场景
 
 **边界与注意**
 
-- 当前本地截图色彩异常，需要修正 textureLod 兼容后复核。
-- 植物形态是程序近似，缺少真实树种拓扑或物理枝叶模拟。
-- 代码体量大，后续值得单独拆“程序树 SDF”和“落叶/昼夜系统”文档。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
+- 本地 renderer 对 textureLod、volume 和 musicstream 的兼容仍会影响截图，现阶段不能用本地样本判断最终色彩。
+- 树的拓扑是程序近似，不是植物学意义上的真实分枝模型；适合风景镜头，不适合近距离可编辑树木资产。
+- 多 pass 和 TAA 让它很适合研究，但也增加了移植成本。若要拆成教学 demo，应先做一个静态树冠版本，再逐步加入风、阴影、落叶和昼夜。
 
 ### #230 Abstract Terrain Objects / 抽象科幻地形装置 shader
 
