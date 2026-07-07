@@ -52,13 +52,6 @@
 - 体素、网格遍历与离散空间：1 个。先读 #923 Towers of Life / 把 Conway's Game of Life 历史堆叠成三维...，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 云、雾、烟与体积积分：1 个。先读 #717 Volumetric 3D fluid / 太空、星云或天体视觉效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批补写重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #26 Multiscale MIP Fluid / 实验性多尺度流体模拟 shader | 生成记录，待确认深度（reviewed_code_render_inconclusive） | 一个实验性多尺度流体模拟 shader。它用 mipmap 金字塔近似不同空间尺度上的湍流、curl、vorticity confinement 和 Poisson 压力修正，再把结果反馈到主速度场中进行 advection。最终图像把压… | [doc](../../../deep-generated/shaders/tsKXR3-Multiscale_MIP_Fluid.md) |
-| #11 expansive reaction-diffusion / 多 buffer 反应扩散系统 | 生成记录，待确认深度（reviewed_code_visual_inconclusive） | 一个多 buffer 反应扩散系统。它把扩散拆成水平和垂直两个 Gaussian blur pass，再在主反馈 pass 中读取模糊场梯度，用形态扩张和差分反应更新多个通道，最后在 Image pass 中根据梯度和状态场做着色。它的价… | [doc](../../../deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md) |
-
 本章学习目标：学习如何把状态压进纹理，在 GPU 上推进动态系统。
 
 ## 本章技术分布
@@ -67,7 +60,7 @@
 - 难度范围：3-5
 - 角色结构：进阶 18，参考 17，核心 16，教程 7，封顶 2
 - 预览能力：完整可预览 39，视觉可预览 18，媒体缺失 3
-- 整理质量：已深读 58，结构化草稿 0，其他生成/未知 2
+- 整理质量：已深读 60，结构化草稿 0，其他生成/未知 0
 
 高频辅助技术：
 
@@ -75,16 +68,16 @@
 |---|---:|
 | 技术实现/状态与模拟/多 Pass 管线 | 58 |
 | 技术实现/状态与模拟/反馈 Buffer | 54 |
-| 技术实现/运行能力/依赖键盘_鼠标交互 | 40 |
+| 技术实现/运行能力/依赖键盘_鼠标交互 | 41 |
 | 技术实现/运行能力/可完整预览 | 39 |
 | 技术实现/状态与模拟/流体模拟 | 39 |
 | 技术实现/运行能力/依赖外部媒体 | 36 |
+| 技术实现/程序信号/Hash_随机 | 29 |
 | 技术实现/音视频与输入/纹理采样 | 29 |
-| 技术实现/程序信号/Hash_随机 | 28 |
+| 技术实现/音视频与输入/鼠标 | 28 |
 | 技术实现/几何生成/SDF_Raymarching | 27 |
-| 技术实现/音视频与输入/鼠标 | 27 |
+| 技术实现/渲染与材质/体积渲染 | 27 |
 | 技术实现/状态与模拟/粒子系统 | 27 |
-| 技术实现/渲染与材质/体积渲染 | 26 |
 
 ## 技术簇与合并阅读
 
@@ -222,7 +215,7 @@ A/B ping-pong 比单 buffer 更直观，适合教学和调试波场。；波场�
 
 **对照阅读**
 
-#945 Drippy Room / 早期 multipass 水面房间示例、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#777 Vein Melter / Vein Melter 相关的程序视觉效果
+#945 Drippy Room / 早期 multipass 水面房间示例、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟
 
 **边界与注意**
 
@@ -716,7 +709,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 
 **对照阅读**
 
-#786 Everflow / 程序化水体或海面效果、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#917 3D Water Box / 程序化水体或海面效果
+#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟、#786 Everflow / 程序化水体或海面效果、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果
 
 **边界与注意**
 
@@ -1244,7 +1237,7 @@ Shadertoy 可以把每个像素当作一个粒子，利用 _12/_21 做粒子 id 
 
 **对照阅读**
 
-#54 Lover 2 / 多 buffer 的生成式一笔画曲线 shader、#855 The Chaos Factory / 太空、星云或天体视觉效果、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...
+#54 Lover 2 / 多 buffer 的生成式一笔画曲线 shader、#855 The Chaos Factory / 太空、星云或天体视觉效果、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#11 expansive reaction-diffusion / 这是一个“扩张式反应扩散”案例
 
 **边界与注意**
 
@@ -1660,7 +1653,7 @@ Bloody 可以作为“外部媒体驱动的 2D 波动方程，再提升成 3D �
 
 **对照阅读**
 
-#771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#717 Volumetric 3D fluid / 太空、星云或天体视觉效果
+#771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟
 
 **边界与注意**
 
@@ -1964,7 +1957,7 @@ Shadertoy 没有粒子数组时，可把每个粒子存在 buffer 像素里，�
 
 **对照阅读**
 
-#958 Dynamical Flame / 太空、星云或天体视觉效果、#585 Waving particle surface / 多 pass 粒子波面 shader、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本
+#958 Dynamical Flame / 太空、星云或天体视觉效果、#585 Waving particle surface / 多 pass 粒子波面 shader、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#11 expansive reaction-diffusion / 这是一个“扩张式反应扩散”案例
 
 **边界与注意**
 
@@ -2162,27 +2155,27 @@ Buffer A 是整个状态模拟。step_simulation 读取当前像素值 val，先
 - 它不应被标为物理流体模拟，更接近 feedback texture automaton。
 - 输出高度依赖历史帧，单张截图不是完整行为。
 
-### #11 expansive reaction-diffusion / 多 buffer 反应扩散系统
+### #11 expansive reaction-diffusion / 这是一个“扩张式反应扩散”案例
 
 - 原站：https://www.shadertoy.com/view/4dcGW2
 - 深读：[doc](../../../deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 86
-- 整理质量：生成记录，待确认深度（reviewed_code_visual_inconclusive）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、纹理采样、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、依赖外部媒体
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_expansive_reaction_diffusion）
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、鼠标、纹理采样、Blur_Gaussian_Bokeh、Domain Warping、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 4，image 1；input buffer 8，texture 2；预览 完整可预览
 
 **为什么读它**
 
-一个多 buffer 反应扩散系统。它把扩散拆成水平和垂直两个 Gaussian blur pass，再在主反馈 pass 中读取模糊场梯度，用形态扩张和差分反应更新多个通道，最后在 Image pass 中根据梯度和状态场做着色。它的价值在于“反馈模拟管线”，不是静态纹理生成。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+这是一个“扩张式反应扩散”案例。它用 Buffer A 保存并更新红通道状态，用 B/C 做可分离 Gaussian diffusion，再让主反馈根据模糊场梯度偏移采样位置，产生边界膨胀和细胞挤压感。Image pass 将红通道梯度转成位移、蓝紫重着色和暖色高光，最终形成类似细胞泡沫、油膜组织和湿润裂纹的图案。
 
 **做法拆解**
 
-这是多 buffer feedback shader，不是普通单 pass 图案： - Buffer A 是主 reaction-diffusion loop。 - Buffer B 是水平 9-tap Gaussian blur。 - Buffer C 是垂直 9-tap Gaussian blur。 - Buffer D 目前注释说 not used yet，但参与反馈通道布局。 - Image pass 根据 buffer 梯度做最终着色和假光照。 Buffer A 读取模糊后的通道，计算梯度 dx/dy，用梯度偏移采样位置产生 morphological expansion，再对红色等通道做类似 Turing pattern 的 reaction-diffusion 更新。噪声纹理负责持续扰动和初始化。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/纹理采样、技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+结构是一个非常清晰的多 buffer 反馈模拟： - Buffer A：主 reaction-diffusion loop，保存红通道状态并更新。 - Buffer B：水平 9-tap Gaussian blur。 - Buffer C：垂直 9-tap Gaussian blur。 - Buffer D：当前只保存鼠标历史的小区域，注释为 not used yet / 8 channel feedback。 - Image：根据状态场和模糊梯度做位移、重着色和假光照。 Buffer B/C 是扩散层。B 对 Buffer A 做水平 9-tap blur，权重为 0.05, 0.09, 0.12, 0.15, 0.16, ...；C 再对 B 做同样权重的垂直 blur。两次一维卷积合起来近似 9x9 Gaussian diffusion，但采样数从 81 次降到 18 次。这是反应扩散、模糊扩散和形态模拟里非常实用的 separable blur。 Buffer A 读取模糊后的 iChannel1，并计算红通道梯度：dx = blur(uv+d) - blur(uv-d)，dy 同理。然后它用 uv_red = uv + vec2(dx.x, dy.x) * pixelSize * 8 改变采样位置。这个步骤叫 morphological expansion 更准确：红通道不是只在原地反应，而是沿模糊场梯度被推开，让图案边界膨胀、挤压，形成细胞状边缘。 真正的反应更新很短：new_red 从上一帧红通道采样开始，加一点噪声扰动和随机衰减，再减去“模糊红通道与原红通道差值”的一部分。模糊场代表扩散后的浓度，原…
 
 **独特亮点**
 
-大半径扩散可拆成 separable blur：水平一次、垂直一次。；反应扩散状态适合放在 buffer 中跨帧保存。；梯度场不只用于法线，也能用来推开/扩张图案。；多通道状态可以同时保存几套扩散量。
+大核扩散优先拆成 separable blur，水平/垂直分 pass 方便调试。；反应扩散状态用 feedback buffer 保存，Image pass 专注材质化。；模糊场梯度可以驱动采样坐标，制造形态扩张和边界挤压。；简化 Turing pattern 不一定要完整 Gray-Scott，blur-original 差值也能形成有用的视觉反应项。；用梯度位移 + 假光照可以把平面 simulation 变成湿润、浮雕状表面。
 
 **学习动作**
 
@@ -2192,33 +2185,35 @@ Buffer A 是整个状态模拟。step_simulation 读取当前像素值 val，先
 
 **对照阅读**
 
-#805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本、#958 Dynamical Flame / 太空、星云或天体视觉效果、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#573 Magic Particles Multi-Pass / feedback motion blur 的魔法粒子 shader
+#805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#958 Dynamical Flame / 太空、星云或天体视觉效果、#573 Magic Particles Multi-Pass / feedback motion blur 的魔法粒子 shader
 
-**补写重点**
+**边界与注意**
 
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/纹理采样、技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 它是视觉反应扩散近似，不是严格化学反应或真实生物组织模拟。
+- 当前本地预览需要更长 settle 和正确 buffer 顺序；短预览容易只看到初始蓝场。
+- 主要状态只更新红通道，其他扩散通道在描述中有潜力，但当前可见主体集中在红通道。
 
-### #26 Multiscale MIP Fluid / 实验性多尺度流体模拟 shader
+### #26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟
 
 - 原站：https://www.shadertoy.com/view/tsKXR3
 - 深读：[doc](../../../deep-generated/shaders/tsKXR3-Multiscale_MIP_Fluid.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 86
-- 整理质量：生成记录，待确认深度（reviewed_code_render_inconclusive）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、高度场追踪、麦克风_摄像头、鼠标、纹理采样、Blur_Gaussian_Bokeh、Hash_随机
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_multiscale_mip_fluid）
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、麦克风_摄像头、鼠标、纹理采样、Blur_Gaussian_Bokeh、Hash_随机、法线_阴影_AO
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 12；预览 完整可预览
 
 **为什么读它**
 
-一个实验性多尺度流体模拟 shader。它用 mipmap 金字塔近似不同空间尺度上的湍流、curl、vorticity confinement 和 Poisson 压力修正，再把结果反馈到主速度场中进行 advection。最终图像把压力场当作可着色的液面高度，产生涡旋、水波和高光。适合研究实时流体近似、mipmap scale-space 和 GPU 反馈模拟；在本地复现时必须保证多 buffer、mipmap 和反馈顺序正确。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+这是一个实验性多尺度流体模拟。它把速度场的不同空间尺度交给 mipmap 表示：Buffer B 从 mip 金字塔估计 turbulence 和 curl，Buffer C 从 curl 构造 vorticity confinement，Buffer D 做近似 Poisson pressure，Buffer A 把这些力用于多步 advection 和速度更新，Image 再把压力/速度场渲染成有凹凸、高光和遮蔽的液体表面。
 
 **做法拆解**
 
-这是一个五段结构：Common、Buffer A/B/C/D、Image。它不是简单反应扩散，也不是只对上一帧做 blur 的视觉 trick，而是把流体拆成多种尺度量来近似： - Common 定义 11 层 turbulence、vorticity 和 Poisson 尺度，以及 advection、divergence、damping、pump、mouse 参数。 - Buffer B 用 mipmap 多尺度计算 turbulence 和 curl，类似 large eddy simulation 的思路。 - Buffer C 根据 Buffer B 的 curl 做 vorticity confinement，给漩涡边缘补能。 - Buffer D 做多尺度 Poisson 压力近似，用于降低速度场散度；它并不追求精确收敛，而是取梯度修正。 - Buffer A 汇总 turbulence、confinement、pressure gradient、velocity laplacian，执行多步 advection 和速度更新。 - Image 根据压力/高度场梯度做 bump、occlusion 和高光，把模拟结果显示成有起伏的液体表面。 代码最有价值的地方是把昂贵的大尺度采样转移到 mipmap 层级：不同尺度通过 textureLod 读取，不用在单 pass 里做大核随机采样。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/高度场追踪、技术实现/音视频与输入/麦克风_摄像头、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是一个以 mipmap 尺度空间近似流体动力学的多 pass shader。作者在 Image 注释里直接说明：Buffer B 计算 multiscale turbulence 和 curl，Buffer C 做 multiscale vorticity confinement，Buffer D 做 multiscale Poisson solver，Buffer A 做 subsampled advection 和 velocity update，Image 用 pressure/height 做 bump lighting。 Common 是参数中心。TURBULENCE_SCALES=11、VORTICITY_SCALES=11、POISSON_SCALES=11 表示三个子系统都读取 11 个 mip 层级。ADVECTION_STEPS=3、ADVECTION_SCALE=40 控制平流步长；VELOCITY_CONFINEMENT、VELOCITY_LAPLACIAN、DIVERGENCE_MINIMIZATION、DAMPING 控制速度更新；PUMP_SCALE 和鼠标参数提供外力。这里的核心思路是把大范围采样交给 mipmap，而不是在每个 pass 里做巨大的随机核。 Buffer B 从 Buffer A 的速度场读取多级 mip。每个尺度 degree 对应 mip = degree 和 stride = 2^degree，用 3x3 stencil 采样该 mip 的 xy 速度。它用一组矩阵核计算 turbulence 向量和 curl 标量，再按权重函数累加。由于 mip 层已经是…
 
 **独特亮点**
 
-用 mipmap 表示尺度空间，可以用较少采样读取大范围信息。；把 turbulence、confinement、pressure 分开 pass 计算，便于调试和替换。；Poisson 解不一定要精确，视觉流体里梯度修正足够有用。；用 textureLod 读压力高度差，可以直接变成法线和遮蔽感。
+textureLod + mipmap 可以把同一局部 kernel 扩展成多尺度分析。；turbulence/curl/confinement/pressure 分 pass 计算，便于调参和调试。；vorticity confinement 是恢复涡旋锐度的常用视觉流体技巧。；近似 pressure gradient 足以改善视觉稳定性，不一定要完整迭代 Poisson。；大 advection scale 应拆成 substeps，必要时每步重算 offset。；渲染液体时可把 pressure 当 height，用多 mip 梯度做 bump 和 occlusion。
 
 **学习动作**
 
@@ -2228,17 +2223,13 @@ Buffer A 是整个状态模拟。step_simulation 读取当前像素值 val，先
 
 **对照阅读**
 
-#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#670 Bloody / Bloody 可以作为“外部媒体驱动的 2D 波动方程、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#717 Volumetric 3D fluid / 太空、星云或天体视觉效果
+#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#670 Bloody / Bloody 可以作为“外部媒体驱动的 2D 波动方程、#140 curtain and ball / 多 buffer 布料物理实验
 
 **边界与注意**
 
-- 强依赖 Shadertoy 的多 buffer/mipmap 行为，本地渲染器兼容性要求高。
-- 参数很多，稳定性和视觉效果都对调参敏感。
-- 当前本地截图不可用于判断最终视觉质量，需要后续改进预览器再复测。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/高度场追踪、技术实现/音视频与输入/麦克风_摄像头、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 强依赖 buffer mipmap 生成和 textureLod，本地 renderer 兼容性要求高。
+- 它是实验性视觉流体，不是严格 Navier-Stokes 求解器。
+- mipmap 会引入插值、各向异性和 NPOT 纹理问题，源码注释也列为主要缺点。
 
 ### #33 spilled / 用反馈纹理做出的快速黏稠流体 shader
 

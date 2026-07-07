@@ -14,7 +14,7 @@
 | 8 | Heartfelt / 屏幕空间雨窗 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 3 | core | 93 | [doc](../../deep-generated/shaders/ltffzl-Heartfelt.md) |
 | 9 | Shader Art Coding Introduction / shader art 入门型发光图案 | 坐标系统、时间驱动与调色 | 1 | tutorial | 99 | [doc](../../deep-generated/shaders/mtyGWy-Shader_Art_Coding_Introduction.md) |
 | 10 | Fractal Land / 卡通化分形飞行场景 | 空间重复、镜像、折叠与分形距离估计 | 4 | advanced | 84 | [doc](../../deep-generated/shaders/XsBXWt-Fractal_Land.md) |
-| 11 | expansive reaction-diffusion / 多 buffer 反应扩散系统 | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 86 | [doc](../../deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md) |
+| 11 | expansive reaction-diffusion / 这是一个“扩张式反应扩散”案例 | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 86 | [doc](../../deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md) |
 | 12 | Cube lines / 可配置的发光线条立方体 shader | 相机射线与解析几何求交 | 3 | core | 88 | [doc](../../deep-generated/shaders/NslGRN-Cube_lines.md) |
 | 13 | Happy Jumping / 用 SDF 搭出的软体卡通角色动画 | SDF 基元、布尔组合与 Raymarching | 3 | case-study | 82 | [doc](../../deep-generated/shaders/3lsSzf-Happy_Jumping.md) |
 | 14 | Flame / 简洁的距离场火焰 shader | 火焰、极光、闪电、等离子与能量线 | 2 | core | 87 | [doc](../../deep-generated/shaders/MdX3zr-Flame.md) |
@@ -29,7 +29,7 @@
 | 23 | Rhodium liquid carbon / demoscene 风格的液态碳/熔融金属 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | case-study | 82 | [doc](../../deep-generated/shaders/llK3Dy-Rhodium_liquid_carbon.md) |
 | 24 | Auroras / 全程序极光 shader | 火焰、极光、闪电、等离子与能量线 | 3 | core | 90 | [doc](../../deep-generated/shaders/XtGGRt-Auroras.md) |
 | 25 | 2D Clouds / 轻量 2D 程序云 shader | Hash、随机、噪声与 fBM | 2 | tutorial | 87 | [doc](../../deep-generated/shaders/4tdSWr-2D_Clouds.md) |
-| 26 | Multiscale MIP Fluid / 实验性多尺度流体模拟 shader | 流体、粒子、反应扩散与元胞自动机 | 5 | advanced | 86 | [doc](../../deep-generated/shaders/tsKXR3-Multiscale_MIP_Fluid.md) |
+| 26 | Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟 | 流体、粒子、反应扩散与元胞自动机 | 5 | advanced | 86 | [doc](../../deep-generated/shaders/tsKXR3-Multiscale_MIP_Fluid.md) |
 | 27 | Very fast procedural ocean / 追求速度的程序海面 shader | 水体与海面 | 3 | core | 91 | [doc](../../deep-generated/shaders/MdXyzX-Very_fast_procedural_ocean.md) |
 | 28 | fractal pyramid / 短小的分形 raymarch shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 82 | [doc](../../deep-generated/shaders/tsXBzS-fractal_pyramid.md) |
 | 29 | Selfie Girl / 复杂的程序化角色 SDF shader | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 90 | [doc](../../deep-generated/shaders/WsSBzh-Selfie_Girl.md) |
@@ -424,7 +424,7 @@
 | 418 | Starleidoscope / 音乐驱动的星空万花筒 | 音频、鼠标、键盘与交互控制 | 3 | core | 89 | [doc](../../deep-generated/shaders/ftt3R7-Starleidoscope.md) |
 | 419 | [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting... | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 4 | case-study | 88 | [doc](../../deep-generated/shaders/md2GWW-_In_rcia_2022_Glowing_Fibers.md) |
 | 420 | Fire!Fire! / 三 buffer 假流体火焰 shader | 火焰、极光、闪电、等离子与能量线 | 4 | advanced | 92 | [doc](../../deep-generated/shaders/sdGBzt-Fire_Fire_.md) |
-| 421 | Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad... | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 96 | [doc](../../deep-generated/shaders/mtlBzX-Radiance_Cascades.md) |
+| 421 | Radiance Cascades / 这是一个把 Radiance Cascades 论文思路压进... | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 96 | [doc](../../deep-generated/shaders/mtlBzX-Radiance_Cascades.md) |
 | 422 | Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验 | 半透明、次表面散射与有机材质 | 4 | core | 91 | [doc](../../deep-generated/shaders/wljSz1-Subsurface_lattice.md) |
 | 423 | Light Propagation Volume / Shadertoy 版 32^3 Light Propagat... | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 96 | [doc](../../deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md) |
 | 424 | Heart - 2D / 极简 2D 心形公式 shader | 2D 形状函数、mask 与抗锯齿 | 1 | tutorial | 88 | [doc](../../deep-generated/shaders/XsfGRn-Heart_-_2D.md) |

@@ -55,10 +55,8 @@
       "reviewed_code_preview_failed_restricted": 1,
       "reviewed_code_preview_limited": 11,
       "reviewed_code_render_failed": 1,
-      "reviewed_code_render_inconclusive": 1,
       "reviewed_code_render_input_limited": 1,
       "reviewed_code_render_limited": 3,
-      "reviewed_code_visual_inconclusive": 1,
       "reviewed_visual_and_code": 559,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_industrial_voronoi": 1,
@@ -109,6 +107,7 @@
       "reviewed_visual_and_code_eroded_terrain_noise_mit_mixed": 1,
       "reviewed_visual_and_code_escherwave_feedback": 1,
       "reviewed_visual_and_code_eve_sdf_scene": 1,
+      "reviewed_visual_and_code_expansive_reaction_diffusion": 1,
       "reviewed_visual_and_code_fake_liquid_heightmap": 1,
       "reviewed_visual_and_code_fast_procedural_ocean": 1,
       "reviewed_visual_and_code_feedback_cellular_fluid": 1,
@@ -150,6 +149,7 @@
       "reviewed_visual_and_code_mit_component": 1,
       "reviewed_visual_and_code_mit_noise_reference": 1,
       "reviewed_visual_and_code_multipass_mesh_animation": 1,
+      "reviewed_visual_and_code_multiscale_mip_fluid": 1,
       "reviewed_visual_and_code_music_ribbons": 1,
       "reviewed_visual_and_code_musicstream_limited": 1,
       "reviewed_visual_and_code_night_sea_dof": 1,
@@ -165,7 +165,6 @@
       "reviewed_visual_and_code_pc4k_madtracing_timeline": 1,
       "reviewed_visual_and_code_pixelart_generator": 1,
       "reviewed_visual_and_code_preview_limited_lpv": 1,
-      "reviewed_visual_and_code_preview_limited_radiance_cascades": 1,
       "reviewed_visual_and_code_procedural_grid": 1,
       "reviewed_visual_and_code_procedural_tree_daynight": 1,
       "reviewed_visual_and_code_procedural_voxel_castle_feedback": 1,
@@ -173,6 +172,7 @@
       "reviewed_visual_and_code_quadtree_sdf": 1,
       "reviewed_visual_and_code_quartic_raytrace": 1,
       "reviewed_visual_and_code_radial_blur_iq_restricted": 1,
+      "reviewed_visual_and_code_radiance_cascades_gi": 1,
       "reviewed_visual_and_code_ray_tracing_tutorial": 1,
       "reviewed_visual_and_code_raymarch_template_mit": 1,
       "reviewed_visual_and_code_raymarch_vehicle": 1,
@@ -261,7 +261,7 @@
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 837
+        "count": 839
       },
       {
         "id": "cc_by_nc_sa",
@@ -276,7 +276,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 476
+        "count": 478
       },
       {
         "id": "raymarching-sdf",
@@ -306,7 +306,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 765
+        "count": 766
       },
       {
         "id": "path-tracing",
@@ -336,7 +336,7 @@
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 314
+        "count": 313
       },
       {
         "id": "audio-sound",
@@ -346,7 +346,7 @@
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 335
+        "count": 336
       },
       {
         "id": "texture-media",

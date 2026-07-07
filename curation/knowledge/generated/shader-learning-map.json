@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T13:36:44.500Z",
+  "generated_at": "2026-07-07T13:41:13.004Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -1345,17 +1345,19 @@
       "sequence": 11,
       "id": "4dcGW2",
       "name": "expansive reaction-diffusion",
-      "zh_subtitle": "多 buffer 反应扩散系统",
+      "zh_subtitle": "这是一个“扩张式反应扩散”案例",
       "author": "Flexi",
       "source_url": "https://www.shadertoy.com/view/4dcGW2",
       "document_path": "curation/deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md",
       "likes": 954,
       "topics": [
+        "shader-fundamentals",
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
         "patterns-geometry",
+        "interaction-game-ui",
         "texture-media"
       ],
       "primary_chapter": "systems.simulation-fluid-particles",
@@ -1373,12 +1375,12 @@
       "difficulty": 4,
       "role": "advanced",
       "priority": 86,
-      "why_learn": "一个多 buffer 反应扩散系统。它把扩散拆成水平和垂直两个 Gaussian blur pass，再在主反馈 pass 中读取模糊场梯度，用形态扩张和差分反应更新多个通道，最后在 Image pass 中根据梯度和状态场做着色。它的价值在于“反馈模拟管线”，不是静态纹理生成。",
+      "why_learn": "这是一个“扩张式反应扩散”案例。它用 Buffer A 保存并更新红通道状态，用 B/C 做可分离 Gaussian diffusion，再让主反馈根据模糊场梯度偏移采样位置，产生边界膨胀和细胞挤压感。Image pass 将红通道梯度转成位移、蓝紫重着色和暖色高光，最终形成类似细胞泡沫、油膜组织和湿润裂纹的图案。",
       "key_takeaways": [
-        "大半径扩散可拆成 separable blur：水平一次、垂直一次。",
-        "反应扩散状态适合放在 buffer 中跨帧保存。",
-        "梯度场不只用于法线，也能用来推开/扩张图案。",
-        "多通道状态可以同时保存几套扩散量。"
+        "大核扩散优先拆成 separable blur，水平/垂直分 pass 方便调试。",
+        "反应扩散状态用 feedback buffer 保存，Image pass 专注材质化。",
+        "模糊场梯度可以驱动采样坐标，制造形态扩张和边界挤压。",
+        "简化 Turing pattern 不一定要完整 Gray-Scott，blur-original 差值也能形成有用的视觉反应项。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -1390,14 +1392,19 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/抽象与图案/噪声纹理",
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
+        "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
+        "技术实现/程序信号/Domain Warping",
+        "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/程序信号/Voronoi_Cellular",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
+        "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/反应扩散"
@@ -1432,6 +1439,31 @@
             "reason": "pass 数量 5"
           },
           {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
+          {
             "chapter": "systems.simulation-fluid-particles",
             "score": 10,
             "reason": "模拟/流体 topic"
@@ -1440,37 +1472,12 @@
             "chapter": "systems.simulation-fluid-particles",
             "score": 22,
             "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
           }
         ],
         "manual_reasons": [
           "反应扩散状态、separable blur 和反馈更新结构完整"
         ],
-        "summary_excerpt": "一个多 buffer 反应扩散系统。它把扩散拆成水平和垂直两个 Gaussian blur pass，再在主反馈 pass 中读取模糊场梯度，用形态扩张和差分反应更新多个通道，最后在 Image pass 中根据梯度和状态场做着色。它的价值在于“反馈模拟管线”，不是静态纹理生成。"
+        "summary_excerpt": "这是一个“扩张式反应扩散”案例。它用 Buffer A 保存并更新红通道状态，用 B/C 做可分离 Gaussian diffusion，再让主反馈根据模糊场梯度偏移采样位置，产生边界膨胀和细胞挤压感。Image pass 将红通道梯度转成位移、蓝紫重着色和暖色高光，最终形成类似细胞泡沫、油膜组织和湿润裂纹的图案。"
       }
     },
     {
@@ -3332,13 +3339,15 @@
       "sequence": 26,
       "id": "tsKXR3",
       "name": "Multiscale MIP Fluid",
-      "zh_subtitle": "实验性多尺度流体模拟 shader",
+      "zh_subtitle": "这是一个实验性多尺度流体模拟",
       "author": "cornusammonis",
       "source_url": "https://www.shadertoy.com/view/tsKXR3",
       "document_path": "curation/deep-generated/shaders/tsKXR3-Multiscale_MIP_Fluid.md",
       "likes": 698,
       "topics": [
+        "shader-fundamentals",
         "water-terrain-nature",
+        "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
@@ -3361,12 +3370,12 @@
       "difficulty": 5,
       "role": "advanced",
       "priority": 86,
-      "why_learn": "一个实验性多尺度流体模拟 shader。它用 mipmap 金字塔近似不同空间尺度上的湍流、curl、vorticity confinement 和 Poisson 压力修正，再把结果反馈到主速度场中进行 advection。最终图像把压力场当作可着色的液面高度，产生涡旋、水波和高光。适合研究实时流体近似、mipmap scale-space 和 GPU …",
+      "why_learn": "这是一个实验性多尺度流体模拟。它把速度场的不同空间尺度交给 mipmap 表示：Buffer B 从 mip 金字塔估计 turbulence 和 curl，Buffer C 从 curl 构造 vorticity confinement，Buffer D 做近似 Poisson pressure，Buffer A 把这些力用于多步 advection 和…",
       "key_takeaways": [
-        "用 mipmap 表示尺度空间，可以用较少采样读取大范围信息。",
-        "把 turbulence、confinement、pressure 分开 pass 计算，便于调试和替换。",
-        "Poisson 解不一定要精确，视觉流体里梯度修正足够有用。",
-        "用 textureLod 读压力高度差，可以直接变成法线和遮蔽感。"
+        "textureLod + mipmap 可以把同一局部 kernel 扩展成多尺度分析。",
+        "turbulence/curl/confinement/pressure 分 pass 计算，便于调参和调试。",
+        "vorticity confinement 是恢复涡旋锐度的常用视觉流体技巧。",
+        "近似 pressure gradient 足以改善视觉稳定性，不一定要完整迭代 Poisson。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -3378,21 +3387,20 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
       "technique_paths": [
-        "技术实现/几何生成/高度场追踪",
         "技术实现/音视频与输入/麦克风_摄像头",
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/反应扩散"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -3435,13 +3443,18 @@
           },
           {
             "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
             "score": 18,
             "reason": "文本强调模拟系统"
+          },
+          {
+            "chapter": "material.pbr-brdf",
+            "score": 22,
+            "reason": "技术是 PBR/BRDF"
+          },
+          {
+            "chapter": "material.pbr-brdf",
+            "score": 18,
+            "reason": "文本强调 PBR/BRDF"
           },
           {
             "chapter": "systems.audio-interaction",
@@ -3452,17 +3465,12 @@
             "chapter": "systems.audio-interaction",
             "score": 18,
             "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
           }
         ],
         "manual_reasons": [
           "多尺度 mipmap 流体、湍流、压力修正和反馈顺序是高级系统主题"
         ],
-        "summary_excerpt": "一个实验性多尺度流体模拟 shader。它用 mipmap 金字塔近似不同空间尺度上的湍流、curl、vorticity confinement 和 Poisson 压力修正，再把结果反馈到主速度场中进行 advection。最终图像把压力场当作可着色的液面高度，产生涡旋、水波和高光。适合研究实时流体近似、mipmap scale-space 和 GPU 反馈模拟；在本地复现时必须保证多 buffer、mipmap 和反馈顺序正确。"
+        "summary_excerpt": "这是一个实验性多尺度流体模拟。它把速度场的不同空间尺度交给 mipmap 表示：Buffer B 从 mip 金字塔估计 turbulence 和 curl，Buffer C 从 curl 构造 vorticity confinement，Buffer D 做近似 Poisson pressure，Buffer A 把这些力用于多步 advection 和速度更新，Image 再把压力/速度场渲染成有凹凸、高光和遮蔽的液体表面。"
       }
     },
     {
@@ -56149,7 +56157,7 @@
       "sequence": 421,
       "id": "mtlBzX",
       "name": "Radiance Cascades",
-      "zh_subtitle": "把 Radiance Cascades 论文思路塞进 Shad...",
+      "zh_subtitle": "这是一个把 Radiance Cascades 论文思路压进...",
       "author": "fad",
       "source_url": "https://www.shadertoy.com/view/mtlBzX",
       "document_path": "curation/deep-generated/shaders/mtlBzX-Radiance_Cascades.md",
@@ -56161,7 +56169,6 @@
         "path-tracing",
         "postprocessing",
         "multi-pass-feedback",
-        "space-energy",
         "interaction-game-ui",
         "texture-media"
       ],
@@ -56182,12 +56189,12 @@
       "difficulty": 5,
       "role": "reference",
       "priority": 96,
-      "why_learn": "一个把 Radiance Cascades 论文思路塞进 Shadertoy 的交互式 2D GI demo。它用 Buffer A/B 保存鼠标绘制的遮挡和发光 SDF，用 cubemap pass 存储多级 cascade radiance interval，在方向和空间层级之间合并辐射，最后把 cascade 0 的 fluence 插值显示成彩色全…",
+      "why_learn": "这是一个把 Radiance Cascades 论文思路压进 Shadertoy 的交互式 2D 全局光照系统。它用 Buffer A/B 把鼠标笔刷变成 signed distance + emissivity 的可编辑场景，用 Cube A 把多层级、多方向 radiance interval 打包进 cubemap 并逐层合并，用 Image 从 c…",
       "key_takeaways": [
-        "Shadertoy 没有通用 storage buffer 时，可以把 cubemap 当作多层结构化数据存储。",
-        "交互绘制应拆成“鼠标平滑”和“SDF/材质累积”两个 buffer，方便调试。",
-        "Radiance Cascades 的文档要明确空间分辨率、方向分辨率和层级合并关系，否则很难判断 bug 是寻址错还是算法错。",
-        "SDF drawing 是非常适合 2D GI demo 的输入形式：可直接 raymarch，又能用 distance 修正最终边缘。"
+        "用 cubemap 线性化结构化数据，可以在 Shadertoy 中模拟多层 cache。",
+        "把交互输入拆为 lazy brush 和 SDF drawing，能让绘制、遮挡、发光都稳定。",
+        "Radiance Cascades 文档必须画清楚空间分辨率、方向分辨率和距离区间，否则调试会非常困难。",
+        "visibility 与 radiance 一起存储，可以表达“当前没命中，但远处仍可贡献光”。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -56199,22 +56206,24 @@
         "把场景和后期拆成两个 pass",
         "写一个简单 TAA/累积 buffer"
       ],
-      "visual_category": "主分类/UI_游戏_教学/交互演示",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
-        "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
+        "技术实现/音视频与输入/纹理采样",
+        "技术实现/后处理/Bloom_Glow",
+        "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/后处理/色调映射",
         "技术实现/渲染与材质/反射_折射_Fresnel",
-        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/多 Pass 管线"
+        "技术实现/状态与模拟/多 Pass 管线",
+        "技术实现/状态与模拟/时间累积"
       ],
       "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
@@ -56237,6 +56246,11 @@
           },
           {
             "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
             "score": 16,
             "reason": "文本强调多 pass/反馈"
           },
@@ -56246,46 +56260,41 @@
             "reason": "pass 数量 5"
           },
           {
-            "chapter": "systems.audio-interaction",
-            "score": 4,
-            "reason": "交互 topic"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 14,
-            "reason": "文本强调音频/交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 6,
-            "reason": "输入类型 keyboard"
-          },
-          {
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
           },
           {
             "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
             "score": 15,
             "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
           }
         ],
         "manual_reasons": [
           "Radiance Cascades 交互 GI",
           "把 SDF 绘制、cubemap 数据布局、cascade 合并和全局光显示拆成多 pass，是论文算法移植参考"
         ],
-        "summary_excerpt": "一个把 Radiance Cascades 论文思路塞进 Shadertoy 的交互式 2D GI demo。它用 Buffer A/B 保存鼠标绘制的遮挡和发光 SDF，用 cubemap pass 存储多级 cascade radiance interval，在方向和空间层级之间合并辐射，最后把 cascade 0 的 fluence 插值显示成彩色全局光照。"
+        "summary_excerpt": "这是一个把 Radiance Cascades 论文思路压进 Shadertoy 的交互式 2D 全局光照系统。它用 Buffer A/B 把鼠标笔刷变成 signed distance + emissivity 的可编辑场景，用 Cube A 把多层级、多方向 radiance interval 打包进 cubemap 并逐层合并，用 Image 从 cascade 0 插值得到屏幕 fluence。它的学习价值在于“算法数据结构如何映射到 Shadertoy pass 和纹理存储”，不是某个单独的光照公式。"
       }
     },
     {

@@ -7,8 +7,8 @@
     "shader_count": 1000,
     "queued_count": 423,
     "p0": 0,
-    "p1": 133,
-    "p2": 290
+    "p1": 130,
+    "p2": 293
   },
   "counts_by_category": {
     "complex-technique": 308,
@@ -19,13 +19,13 @@
     "media-runtime-audit": 123,
     "interaction-audit": 75,
     "missing-media": 73,
-    "preview-or-render-issue": 38,
+    "preview-or-render-issue": 35,
     "rights-risk-review": 34
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 133,
-    "P2": 290
+    "P1": 130,
+    "P2": 293
   },
   "queue": [
     {
@@ -504,65 +504,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "mtlBzX",
-      "name": "Radiance Cascades",
-      "zh_subtitle": "把 Radiance Cascades 论文思路塞进 Shad...",
-      "author": "fad",
-      "likes": 184,
-      "sequence": 421,
-      "priority": "P1",
-      "score": 61,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "second-pass-reviewed"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_visual_and_code_preview_limited_radiance_cascades.",
-        "Preview capability is visual-only.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/mtlBzX",
-      "document_path": "curation/deep-generated/shaders/mtlBzX-Radiance_Cascades.md",
-      "local_folder": "assets/love-top-1000/000184-mtlBzX-Radiance_Cascades",
-      "render_sample": "artifacts/render-samples/mtlBzX-Radiance_Cascades.png",
-      "deep_status": "reviewed_visual_and_code_preview_limited_radiance_cascades",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "cubemap": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "cubemap": 2,
-        "keyboard": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true
-    },
-    {
       "id": "lsKfWd",
       "name": "Quake / Introduction",
       "zh_subtitle": "在 Shadertoy 中重建 Quake 起始区的完整 We...",
@@ -991,105 +932,6 @@
       "rights_flags": [
         "reviewed_visual_and_code"
       ],
-      "second_pass_reviewed": true
-    },
-    {
-      "id": "4dcGW2",
-      "name": "expansive reaction-diffusion",
-      "zh_subtitle": "多 buffer 反应扩散系统",
-      "author": "Flexi",
-      "likes": 954,
-      "sequence": 11,
-      "priority": "P1",
-      "score": 55,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "second-pass-reviewed",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 11).",
-        "Deep status needs follow-up: reviewed_code_visual_inconclusive.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dcGW2",
-      "document_path": "curation/deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md",
-      "local_folder": "assets/love-top-1000/000954-4dcGW2-_expansive_reaction-diffusion",
-      "render_sample": "artifacts/render-samples/4dcGW2-_expansive_reaction-diffusion.png",
-      "deep_status": "reviewed_code_visual_inconclusive",
-      "preview_capability": "complete",
-      "topics": [
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 8,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true
-    },
-    {
-      "id": "tsKXR3",
-      "name": "Multiscale MIP Fluid",
-      "zh_subtitle": "实验性多尺度流体模拟 shader",
-      "author": "cornusammonis",
-      "likes": 698,
-      "sequence": 26,
-      "priority": "P1",
-      "score": 55,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "second-pass-reviewed",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 26).",
-        "Deep status needs follow-up: reviewed_code_render_inconclusive.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tsKXR3",
-      "document_path": "curation/deep-generated/shaders/tsKXR3-Multiscale_MIP_Fluid.md",
-      "local_folder": "assets/love-top-1000/000698-tsKXR3-Multiscale_MIP_Fluid",
-      "render_sample": "artifacts/render-samples/tsKXR3-Multiscale_MIP_Fluid.png",
-      "deep_status": "reviewed_code_render_inconclusive",
-      "preview_capability": "complete",
-      "topics": [
-        "water-terrain-nature",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 12
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
       "second_pass_reviewed": true
     },
     {
@@ -16479,6 +16321,62 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "mtlBzX",
+      "name": "Radiance Cascades",
+      "zh_subtitle": "这是一个把 Radiance Cascades 论文思路压进...",
+      "author": "fad",
+      "likes": 184,
+      "sequence": 421,
+      "priority": "P2",
+      "score": 26,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/mtlBzX",
+      "document_path": "curation/deep-generated/shaders/mtlBzX-Radiance_Cascades.md",
+      "local_folder": "assets/love-top-1000/000184-mtlBzX-Radiance_Cascades",
+      "render_sample": "artifacts/render-samples/mtlBzX-Radiance_Cascades.png",
+      "deep_status": "reviewed_visual_and_code_radiance_cascades_gi",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "cubemap": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5,
+        "cubemap": 2,
+        "keyboard": 3
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "Dtl3WS",
       "name": "Path Tracing (Disney BSDF)",
       "zh_subtitle": "Disney BSDF 茶具 path tracing shader",
@@ -19152,6 +19050,57 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "4dcGW2",
+      "name": "expansive reaction-diffusion",
+      "zh_subtitle": "这是一个“扩张式反应扩散”案例",
+      "author": "Flexi",
+      "likes": 954,
+      "sequence": 11,
+      "priority": "P2",
+      "score": 20,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 11).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4dcGW2",
+      "document_path": "curation/deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md",
+      "local_folder": "assets/love-top-1000/000954-4dcGW2-_expansive_reaction-diffusion",
+      "render_sample": "artifacts/render-samples/4dcGW2-_expansive_reaction-diffusion.png",
+      "deep_status": "reviewed_visual_and_code_expansive_reaction_diffusion",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 8,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "ld3Gz2",
       "name": "Snail",
       "zh_subtitle": "高度完整的程序化微距自然场景",
@@ -19233,6 +19182,58 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "tsKXR3",
+      "name": "Multiscale MIP Fluid",
+      "zh_subtitle": "这是一个实验性多尺度流体模拟",
+      "author": "cornusammonis",
+      "likes": 698,
+      "sequence": 26,
+      "priority": "P2",
+      "score": 20,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 26).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/tsKXR3",
+      "document_path": "curation/deep-generated/shaders/tsKXR3-Multiscale_MIP_Fluid.md",
+      "local_folder": "assets/love-top-1000/000698-tsKXR3-Multiscale_MIP_Fluid",
+      "render_sample": "artifacts/render-samples/tsKXR3-Multiscale_MIP_Fluid.png",
+      "deep_status": "reviewed_visual_and_code_multiscale_mip_fluid",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 12
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "tsXBzS",

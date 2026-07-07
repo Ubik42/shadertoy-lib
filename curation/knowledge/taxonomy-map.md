@@ -21,11 +21,11 @@
 |---|---:|
 | 自然与环境 | 149 |
 | 宇宙与科幻 | 112 |
-| 材质与物体 | 208 |
-| 生物与角色 | 114 |
-| 抽象与图案 | 157 |
-| 图像后处理 | 91 |
-| UI_游戏_教学 | 169 |
+| 材质与物体 | 209 |
+| 生物与角色 | 115 |
+| 抽象与图案 | 155 |
+| 图像后处理 | 92 |
+| UI_游戏_教学 | 168 |
 
 ## 分类树计数
 
@@ -61,66 +61,66 @@
     - 黑洞_引力 (3)
     - 飞船_太空结构 (0)
     - 能量场_激光_等离子 (34)
-  - 材质与物体 (208)
+  - 材质与物体 (209)
     - 玻璃_水晶_宝石 (52)
     - 金属_PBR 材质 (21)
     - 蜡质_皮肤_次表面散射 (16)
-    - 液体_黏液_凝胶 (6)
+    - 液体_黏液_凝胶 (7)
     - 机械_齿轮_装置 (27)
     - 建筑_城市_室内 (86)
-  - 生物与角色 (114)
+  - 生物与角色 (115)
     - 人物_人脸 (10)
     - 动物_怪物 (14)
-    - 细胞_血管_有机结构 (69)
+    - 细胞_血管_有机结构 (70)
     - 骨骼_动作_程序角色 (21)
-  - 抽象与图案 (157)
+  - 抽象与图案 (155)
     - 分形 (44)
     - 万花筒_镜像 (5)
     - 平铺_Truchet_Voronoi (28)
-    - 几何阵列 (56)
-    - 噪声纹理 (20)
+    - 几何阵列 (55)
+    - 噪声纹理 (19)
     - 发光抽象_霓虹 (4)
-  - 图像后处理 (91)
+  - 图像后处理 (92)
     - 模糊_景深_散景 (35)
     - Bloom_Glow (10)
     - CRT_VHS_故障艺术 (9)
-    - 水彩_素描_风格化 (14)
+    - 水彩_素描_风格化 (15)
     - 像素_ASCII_低保真 (16)
     - 色彩校正_Tone Mapping (7)
-  - UI_游戏_教学 (169)
+  - UI_游戏_教学 (168)
     - 字体_文字 (35)
     - 图标_界面 (6)
     - 小游戏 (11)
-    - 交互演示 (5)
+    - 交互演示 (4)
     - 教程_技法图鉴 (112)
 
 ### 技术实现
 
-- 技术实现 (9194)
-  - 几何生成 (1254)
+- 技术实现 (9200)
+  - 几何生成 (1252)
     - SDF_Raymarching (764)
-    - 高度场追踪 (84)
+    - 高度场追踪 (83)
     - 解析几何求交 (165)
     - 体素_网格遍历 (51)
-    - 曲线_线段距离 (135)
+    - 曲线_线段距离 (134)
     - 2D SDF 图形 (55)
-  - 程序信号 (1419)
-    - Hash_随机 (366)
+  - 程序信号 (1422)
+    - Hash_随机 (367)
     - Value_Perlin_Simplex 噪声 (559)
     - fBM_多层噪声 (204)
-    - Domain Warping (40)
-    - Voronoi_Cellular (70)
+    - Domain Warping (41)
+    - Voronoi_Cellular (71)
     - 分形_空间折叠 (180)
   - 渲染与材质 (1430)
-    - 法线_阴影_AO (522)
+    - 法线_阴影_AO (521)
     - 反射_折射_Fresnel (320)
-    - PBR_BRDF (63)
+    - PBR_BRDF (64)
     - 次表面散射 (53)
     - 体积渲染 (381)
     - 路径追踪 (91)
-  - 后处理 (847)
-    - Blur_Gaussian_Bokeh (194)
-    - Bloom_Glow (204)
+  - 后处理 (849)
+    - Blur_Gaussian_Bokeh (195)
+    - Bloom_Glow (205)
     - 色调映射 (220)
     - 抗锯齿 (144)
     - 色散_RGB Shift (51)
@@ -128,28 +128,28 @@
   - 状态与模拟 (803)
     - 多 Pass 管线 (291)
     - 反馈 Buffer (208)
-    - 时间累积 (96)
+    - 时间累积 (97)
     - 流体模拟 (106)
     - 粒子系统 (86)
-    - 反应扩散 (10)
+    - 反应扩散 (9)
     - 元胞自动机 (6)
-  - 音视频与输入 (1289)
-    - 纹理采样 (457)
+  - 音视频与输入 (1291)
+    - 纹理采样 (458)
     - Cubemap (96)
     - 视频输入 (100)
     - 音乐 FFT (210)
     - Sound Pass 合成声音 (43)
     - 麦克风_摄像头 (52)
     - 键盘 (87)
-    - 鼠标 (244)
-  - 运行能力 (2152)
+    - 鼠标 (245)
+  - 运行能力 (2153)
     - 可完整预览 (849)
     - 仅视觉预览 (75)
     - 依赖外部媒体 (517)
     - 缺失媒体资源 (76)
     - 依赖音频 (136)
     - 依赖摄像头_麦克风权限 (1)
-    - 依赖键盘_鼠标交互 (295)
+    - 依赖键盘_鼠标交互 (296)
     - 依赖 Volume 资源 (157)
     - 本地预览异常待排查 (46)
 
@@ -189,20 +189,20 @@
 
 | Shader | ID | Likes | 主分类 | 置信度 |
 |---|---|---:|---|---:|
-| [The Universe Within](../deep-generated/shaders/lscczl-The_Universe_Within.md) | lscczl | 645 | 主分类/生物与角色/细胞_血管_有机结构 | 0.95 |
+| [expansive reaction-diffusion](../deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md) | 4dcGW2 | 954 | 主分类/生物与角色/细胞_血管_有机结构 | 0.95 |
 | [Happy Jumping](../deep-generated/shaders/3lsSzf-Happy_Jumping.md) | 3lsSzf | 911 | 主分类/生物与角色/骨骼_动作_程序角色 | 0.88 |
 | [Snail](../deep-generated/shaders/ld3Gz2-Snail.md) | ld3Gz2 | 798 | 主分类/生物与角色/动物_怪物 | 0.82 |
 | [[SH18] Woman](../deep-generated/shaders/4tdcWS-_SH18_Woman.md) | 4tdcWS | 207 | 主分类/生物与角色/人物_人脸 | 0.82 |
-| [Cubescape](../deep-generated/shaders/Msl3Rr-Cubescape.md) | Msl3Rr | 497 | 主分类/生物与角色/细胞_血管_有机结构 | 0.95 |
+| [The Universe Within](../deep-generated/shaders/lscczl-The_Universe_Within.md) | lscczl | 645 | 主分类/生物与角色/细胞_血管_有机结构 | 0.95 |
 
 ### 抽象与图案
 
 | Shader | ID | Likes | 主分类 | 置信度 |
 |---|---|---:|---|---:|
-| [expansive reaction-diffusion](../deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md) | 4dcGW2 | 954 | 主分类/抽象与图案/噪声纹理 | 0.76 |
 | [Mandelbrot Pattern Decoration](../deep-generated/shaders/ttscWn-Mandelbrot_Pattern_Decoration.md) | ttscWn | 334 | 主分类/抽象与图案/分形 | 0.74 |
 | [Creation by Silexars](../deep-generated/shaders/XsXXDn-Creation_by_Silexars.md) | XsXXDn | 1351 | 主分类/抽象与图案/万花筒_镜像 | 0.71 |
 | [Geodesic tiling](../deep-generated/shaders/llVXRd-Geodesic_tiling.md) | llVXRd | 481 | 主分类/抽象与图案/平铺_Truchet_Voronoi | 0.71 |
+| [Warping - procedural 2](../deep-generated/shaders/lsl3RH-Warping_-_procedural_2.md) | lsl3RH | 585 | 主分类/抽象与图案/噪声纹理 | 0.68 |
 | [Multistep Fluid Simulation](../deep-generated/shaders/MdSczK-Multistep_Fluid_Simulation.md) | MdSczK | 257 | 主分类/抽象与图案/发光抽象_霓虹 | 0.66 |
 
 ### 图像后处理
@@ -223,7 +223,7 @@
 | [iResolution, iMouse, iDate, etc](../deep-generated/shaders/llySRh-iResolution_iMouse_iDate_etc.md) | llySRh | 356 | 主分类/UI_游戏_教学/字体_文字 | 0.91 |
 | [Chimera's Breath](../deep-generated/shaders/4tGfDW-Chimera_s_Breath.md) | 4tGfDW | 489 | 主分类/UI_游戏_教学/小游戏 | 0.74 |
 | [Oblivion radar](../deep-generated/shaders/4s2SRt-Oblivion_radar.md) | 4s2SRt | 353 | 主分类/UI_游戏_教学/图标_界面 | 0.71 |
-| [Radiance Cascades](../deep-generated/shaders/mtlBzX-Radiance_Cascades.md) | mtlBzX | 184 | 主分类/UI_游戏_教学/交互演示 | 0.66 |
+| [Input - Mouse](../deep-generated/shaders/Mss3zH-Input_-_Mouse.md) | Mss3zH | 129 | 主分类/UI_游戏_教学/交互演示 | 0.66 |
 
 ## 机器可读文件
 

@@ -6,49 +6,93 @@ name: Multiscale MIP Fluid
 author: cornusammonis
 source_url: https://www.shadertoy.com/view/tsKXR3
 local_folder: assets/love-top-1000/000698-tsKXR3-Multiscale_MIP_Fluid
+thumbnail: assets/love-top-1000/000698-tsKXR3-Multiscale_MIP_Fluid/thumbnail.jpg
 render_sample: artifacts/render-samples/tsKXR3-Multiscale_MIP_Fluid.png
-deep_status: reviewed_code_render_inconclusive
+draft_source: manual_code_visual_review
+deep_status: reviewed_visual_and_code_multiscale_mip_fluid
 ```
 
 ## 视觉判断
 
-本地截图不可信，目前只有灰屏。这个 shader 依赖多 buffer 反馈、mipmap 采样和多尺度读写；当前预览链路虽然能打开 pass，但没有正确呈现最终流体状态。因此视觉结论主要来自源码和作者注释，截图只记录“本地渲染失败/不完整”。
+缩略图是一个青绿、蓝紫、灰白混合的粘稠流体表面。中间有深蓝到紫色的竖向流束，周围是被卷入的绿色和灰色液体，表面有类似塑料/凝胶的高光和凹凸遮蔽。它不是单纯的颜色平流，也不是普通 blur；画面里的大涡、小涡、边缘卷曲和表面高度感都指向一个多尺度 feedback simulation。
+
+本地自动截图是灰屏，说明本地链路没有正确形成多 buffer + mipmap 状态。这个 shader 强依赖 buffer mipmap、`textureLod`、feedback 顺序和持续 pump / mouse 交互。没有这些，Image pass 读不到有意义的压力/速度场。
 
 ## 代码理解
 
-这是一个五段结构：Common、Buffer A/B/C/D、Image。它不是简单反应扩散，也不是只对上一帧做 blur 的视觉 trick，而是把流体拆成多种尺度量来近似：
+这是一个以 mipmap 尺度空间近似流体动力学的多 pass shader。作者在 Image 注释里直接说明：Buffer B 计算 multiscale turbulence 和 curl，Buffer C 做 multiscale vorticity confinement，Buffer D 做 multiscale Poisson solver，Buffer A 做 subsampled advection 和 velocity update，Image 用 pressure/height 做 bump lighting。
 
-- Common 定义 11 层 turbulence、vorticity 和 Poisson 尺度，以及 advection、divergence、damping、pump、mouse 参数。
-- Buffer B 用 mipmap 多尺度计算 turbulence 和 curl，类似 large eddy simulation 的思路。
-- Buffer C 根据 Buffer B 的 curl 做 vorticity confinement，给漩涡边缘补能。
-- Buffer D 做多尺度 Poisson 压力近似，用于降低速度场散度；它并不追求精确收敛，而是取梯度修正。
-- Buffer A 汇总 turbulence、confinement、pressure gradient、velocity laplacian，执行多步 advection 和速度更新。
-- Image 根据压力/高度场梯度做 bump、occlusion 和高光，把模拟结果显示成有起伏的液体表面。
+Common 是参数中心。`TURBULENCE_SCALES=11`、`VORTICITY_SCALES=11`、`POISSON_SCALES=11` 表示三个子系统都读取 11 个 mip 层级。`ADVECTION_STEPS=3`、`ADVECTION_SCALE=40` 控制平流步长；`VELOCITY_CONFINEMENT`、`VELOCITY_LAPLACIAN`、`DIVERGENCE_MINIMIZATION`、`DAMPING` 控制速度更新；`PUMP_SCALE` 和鼠标参数提供外力。这里的核心思路是把大范围采样交给 mipmap，而不是在每个 pass 里做巨大的随机核。
 
-代码最有价值的地方是把昂贵的大尺度采样转移到 mipmap 层级：不同尺度通过 `textureLod` 读取，不用在单 pass 里做大核随机采样。
+Buffer B 从 Buffer A 的速度场读取多级 mip。每个尺度 `degree` 对应 `mip = degree` 和 `stride = 2^degree`，用 3x3 stencil 采样该 mip 的 xy 速度。它用一组矩阵核计算 turbulence 向量和 curl 标量，再按权重函数累加。由于 mip 层已经是降采样的低频信息，单个 3x3 stencil 实际代表了更大尺度的流场结构。
+
+Buffer C 读取 Buffer B 的 curl。它对 `abs(curl)` 做梯度，得到涡量强度变化方向，再把方向向量乘以 curl，生成 vorticity confinement force。这个力的作用是给涡旋边缘补能，防止数值扩散把旋涡完全抹平。它同样跨 11 个 mip 级别累加，因此既能增强小涡边界，也能影响大尺度卷动。
+
+Buffer D 做压力/Poisson 近似。它读取 confinement/vorticity 相关量和自身上一帧压力，用多尺度 stencil 得到一个 pressure-like 标量。源码注释说它收敛很快但不是精确解；用于 divergence minimization 时只需要梯度，所以不追求严格 Poisson 收敛。`diff` / pressure gradient 后续在 Buffer A 中参与修正速度。
+
+Buffer A 是主状态更新。它从 turbulence、confinement、pressure、velocity 四个输入取值，在 `RECALCULATE_OFFSET` 模式下做 3 个 advection substeps。每个 substep 重新计算 offset：
+
+`offset = -ADVECTION_SCALE * (ADVECTION_VELOCITY * vel + ADVECTION_TURBULENCE * turb - ADVECTION_CONFINEMENT * confine + ADVECTION_DIVERGENCE * div)`
+
+然后它采样 advected velocity，累加 `delta_v`：速度 Laplacian 提供扩散，confinement 增强涡旋，pressure gradient / divergence minimization 降低散度，damping 抑制爆炸。最后再加 pump 或鼠标力，把新的速度和 advection offset 写回 Buffer A 的 RGBA。
+
+Image pass 把 simulation 变成可看的液面。它从 pressure/height 场的 mipmap 读梯度 `diff(uv, mip)`，跨多个 mip 累积一个更平滑的法线梯度，并用 mip 差分做 cheap occlusion。`BUMP=3200` 把很小的压力梯度放大成强烈凹凸，GGX 高光让表面像凝胶/水膜。默认 `VIEW_VELOCITY` 开启，diffuse 颜色来自速度场 xy，最终叠加 spec 和 occlusion。
 
 ## 重写简介
 
-一个实验性多尺度流体模拟 shader。它用 mipmap 金字塔近似不同空间尺度上的湍流、curl、vorticity confinement 和 Poisson 压力修正，再把结果反馈到主速度场中进行 advection。最终图像把压力场当作可着色的液面高度，产生涡旋、水波和高光。适合研究实时流体近似、mipmap scale-space 和 GPU 反馈模拟；在本地复现时必须保证多 buffer、mipmap 和反馈顺序正确。
+这是一个实验性多尺度流体模拟。它把速度场的不同空间尺度交给 mipmap 表示：Buffer B 从 mip 金字塔估计 turbulence 和 curl，Buffer C 从 curl 构造 vorticity confinement，Buffer D 做近似 Poisson pressure，Buffer A 把这些力用于多步 advection 和速度更新，Image 再把压力/速度场渲染成有凹凸、高光和遮蔽的液体表面。
+
+## 教学拆解
+
+### 1. 为什么用 mipmap 做流体尺度空间
+
+流体里的大涡和小涡同时存在。若直接在原分辨率上采很大邻域，成本很高；若只看局部 3x3，又看不到大尺度运动。mipmap 已经提供了逐级降采样的低频场，所以同样的 3x3 stencil 在 mip0 是小尺度，在 mip8 就是大尺度。这个 shader 把 mipmap 当成廉价尺度空间。
+
+### 2. Buffer B 的 turbulence/curl 学习点
+
+Buffer B 不直接更新速度，而是分析速度场。turbulence 向量来自速度二阶/混合差分核，curl 标量来自旋度核。每个 mip 层都算一次，再按权重累积。这里很适合教学“同一套局部 stencil 如何通过 textureLod 变成多尺度算子”。
+
+### 3. vorticity confinement 为什么需要
+
+数值平流和扩散会让涡旋越来越软，最后变成糊状。vorticity confinement 用涡量强度梯度找到涡旋边缘，再沿合适方向加力，把卷曲感补回来。缩略图里紫蓝流束边缘的卷曲、青绿色块被拉出舌状形，和 confinement 有直接关系。
+
+### 4. 近似 Poisson 的取舍
+
+完整不可压流体需要求解压力 Poisson 方程，把速度场投影到低散度空间。这里的 Buffer D 不做严格迭代解，而是用多尺度 stencil 快速得到 pressure-like 场，再让 Buffer A 用其梯度做 divergence minimization。视觉流体并不总需要物理精确，只要压力梯度足够抑制爆炸和整体膨胀，就能得到稳定观感。
+
+### 5. Buffer A 为什么做多步 advection
+
+`ADVECTION_SCALE=40` 很大，如果一步直接采，容易跳过细节或不稳定。Buffer A 用 3 个 substeps，并可在每步重新计算 offset。它把速度、turbulence、confinement 和 pressure gradient 混合成平流方向，再反向采样旧速度。这个结构比普通 `uv - velocity * dt` 更复杂，因为平流方向本身也被多尺度力场调制。
+
+### 6. pump 和 mouse 的作用
+
+系统需要持续能量。默认 pump 从屏幕边缘交替注入速度，形成不断卷动的流场；鼠标则在局部根据拖动方向添加速度。没有这些外力，数值扩散和 damping 会让画面趋于平静。对预览器来说，必须跑足够帧数让 pump 形成可见结构。
+
+### 7. Image pass 如何把模拟变成“液体”
+
+状态本身是速度和压力，不一定好看。Image 从压力/height mip 计算梯度，用 bump 和 GGX spec 做高光，用 mip 差分做 occlusion，再用 velocity 作为 diffuse 色。也就是说，最终液态表面感来自“模拟状态 + 材质化解释”，不是 simulation 数值直接等于颜色。
 
 ## 可复用技巧
 
-- 用 mipmap 表示尺度空间，可以用较少采样读取大范围信息。
-- 把 turbulence、confinement、pressure 分开 pass 计算，便于调试和替换。
-- Poisson 解不一定要精确，视觉流体里梯度修正足够有用。
-- 用 `textureLod` 读压力高度差，可以直接变成法线和遮蔽感。
+- `textureLod` + mipmap 可以把同一局部 kernel 扩展成多尺度分析。
+- turbulence/curl/confinement/pressure 分 pass 计算，便于调参和调试。
+- vorticity confinement 是恢复涡旋锐度的常用视觉流体技巧。
+- 近似 pressure gradient 足以改善视觉稳定性，不一定要完整迭代 Poisson。
+- 大 advection scale 应拆成 substeps，必要时每步重算 offset。
+- 渲染液体时可把 pressure 当 height，用多 mip 梯度做 bump 和 occlusion。
 
 ## 局限
 
-- 强依赖 Shadertoy 的多 buffer/mipmap 行为，本地渲染器兼容性要求高。
-- 参数很多，稳定性和视觉效果都对调参敏感。
-- 当前本地截图不可用于判断最终视觉质量，需要后续改进预览器再复测。
+- 强依赖 buffer mipmap 生成和 `textureLod`，本地 renderer 兼容性要求高。
+- 它是实验性视觉流体，不是严格 Navier-Stokes 求解器。
+- mipmap 会引入插值、各向异性和 NPOT 纹理问题，源码注释也列为主要缺点。
+- 参数很多，`ADVECTION_SCALE`、confinement、pressure 和 pump 稍有不当就会爆炸或糊掉。
 
 ## 二次复查记录
 
-- 复查日期：2026-07-02
-- 队列原因：P0 来自 `reviewed_code_render_inconclusive`、多 buffer/mipmap feedback、交互流体技术价值和灰屏预览；需要明确它不是普通 blur，而是 mipmap scale-space 流体近似。
-- Pass / 状态结构：Common 定义 `TURBULENCE_SCALES/VORTICITY_SCALES/POISSON_SCALES=11`、advection、damping、pump、mouse 参数。Buffer B 用 `textureLod` 计算多尺度 turbulence 和 curl；Buffer C 从 curl 生成 vorticity confinement；Buffer D 读取 vorticity 与自身压力，做多尺度 Poisson/laplacian 压力近似；Buffer A 汇总 turbulence、confinement、pressure gradient、velocity laplacian 和 pump，执行 advection 与速度更新；Image 从 pressure/height 梯度做 bump、occlusion 和高光。
-- 资源判断：没有模型、贴图或音频资源；全部输入是 buffer feedback。核心依赖是 mipmap 生成、`textureLod` 和多 pass 顺序。
-- 当前预览问题：灰屏说明本地链路没有正确形成多尺度状态，常见原因是 buffer mipmap 没生成、反馈尺寸/过滤不一致、settle 帧数不足或初始 pump 未积累。
-- 后续排查动作：为 renderer 增加 buffer mipmap 生成检查，导出 Buffer B curl、Buffer C confinement、Buffer D pressure、Buffer A velocity；知识库拆“mipmap turbulence”“vorticity confinement”“近似 Poisson 压力梯度”三个学习页。
+- 复查日期：2026-07-07
+- 队列原因：mipmap scale-space 流体主线样本；本地灰屏但源码和作者注释完整。
+- Pass / 状态结构：Buffer B 计算 turbulence/curl；Buffer C 计算 vorticity confinement；Buffer D 近似 Poisson pressure；Buffer A 执行 advection/velocity update；Image 做 bump/spec/occlusion。
+- 资源判断：无外部模型、贴图或音频；核心依赖是多 buffer feedback 和 mipmap。
+- 当前预览问题：需要正确生成 buffer mipmap、运行多帧 pump，并保持通道过滤/尺寸一致。
+- 教学定位：放入“多尺度流体 / mipmap 尺度空间 / vorticity confinement / 近似压力投影 / 液体材质化”章节。
