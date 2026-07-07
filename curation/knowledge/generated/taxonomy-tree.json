@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T14:12:44.408Z",
+  "generated_at": "2026-07-07T14:17:50.257Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "node_count": 118,
   "counts": {
     "primary_visual": {
       "visual": 1000,
-      "visual.abstract-pattern": 153,
+      "visual.abstract-pattern": 152,
       "visual.abstract-pattern.fractal": 44,
-      "visual.abstract-pattern.geometry-array": 54,
+      "visual.abstract-pattern.geometry-array": 53,
       "visual.abstract-pattern.glow-neon-abstract": 4,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
       "visual.abstract-pattern.noise-texture": 19,
@@ -55,50 +55,50 @@
       "visual.postprocess-media.crt-vhs-glitch": 8,
       "visual.postprocess-media.pixel-ascii-lofi": 16,
       "visual.postprocess-media.watercolor-sketch-stylization": 14,
-      "visual.ui-game-education": 171,
+      "visual.ui-game-education": 172,
       "visual.ui-game-education.font-text": 36,
       "visual.ui-game-education.game": 10,
       "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 4,
-      "visual.ui-game-education.tutorial-reference": 115
+      "visual.ui-game-education.tutorial-reference": 116
     },
     "all_paths": {
-      "technique": 9230,
-      "technique.geometry": 1257,
+      "technique": 9238,
+      "technique.geometry": 1259,
       "technique.geometry.analytic-intersection": 165,
-      "technique.geometry.curve-segment": 138,
+      "technique.geometry.curve-segment": 140,
       "technique.geometry.heightfield": 83,
-      "technique.geometry.sdf-raymarching": 764,
-      "technique.geometry.two-d-sdf": 56,
+      "technique.geometry.sdf-raymarching": 763,
+      "technique.geometry.two-d-sdf": 57,
       "technique.geometry.voxel-grid": 51,
-      "technique.media-input": 1294,
+      "technique.media-input": 1297,
       "technique.media-input.cubemap": 96,
       "technique.media-input.keyboard": 87,
       "technique.media-input.mic-webcam": 52,
       "technique.media-input.mouse": 246,
-      "technique.media-input.music-fft": 210,
+      "technique.media-input.music-fft": 211,
       "technique.media-input.sound-pass": 43,
-      "technique.media-input.texture-sampling": 460,
+      "technique.media-input.texture-sampling": 462,
       "technique.media-input.video": 100,
-      "technique.postprocess": 851,
-      "technique.postprocess.antialiasing": 145,
+      "technique.postprocess": 853,
+      "technique.postprocess.antialiasing": 146,
       "technique.postprocess.bloom-glow": 205,
       "technique.postprocess.blur-gaussian-bokeh": 195,
       "technique.postprocess.chromatic-rgb-shift": 51,
-      "technique.postprocess.crt-glitch-scanline": 34,
+      "technique.postprocess.crt-glitch-scanline": 35,
       "technique.postprocess.tonemapping": 221,
-      "technique.procedural-signal": 1427,
+      "technique.procedural-signal": 1425,
       "technique.procedural-signal.domain-warp": 41,
       "technique.procedural-signal.fbm": 204,
       "technique.procedural-signal.fractal-folding": 180,
       "technique.procedural-signal.hash-random": 372,
-      "technique.procedural-signal.noise": 559,
+      "technique.procedural-signal.noise": 557,
       "technique.procedural-signal.voronoi-cellular": 71,
-      "technique.rendering-material": 1431,
-      "technique.rendering-material.normal-shadow-ao": 520,
+      "technique.rendering-material": 1434,
+      "technique.rendering-material.normal-shadow-ao": 522,
       "technique.rendering-material.path-tracing": 91,
       "technique.rendering-material.pbr-brdf": 63,
-      "technique.rendering-material.reflection-refraction-fresnel": 321,
+      "technique.rendering-material.reflection-refraction-fresnel": 322,
       "technique.rendering-material.subsurface-scattering": 54,
       "technique.rendering-material.volumetric-rendering": 382,
       "technique.runtime": 2154,
@@ -120,9 +120,9 @@
       "technique.state-simulation.reaction-diffusion": 10,
       "technique.state-simulation.temporal-accumulation": 98,
       "visual": 1000,
-      "visual.abstract-pattern": 153,
+      "visual.abstract-pattern": 152,
       "visual.abstract-pattern.fractal": 44,
-      "visual.abstract-pattern.geometry-array": 54,
+      "visual.abstract-pattern.geometry-array": 53,
       "visual.abstract-pattern.glow-neon-abstract": 4,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
       "visual.abstract-pattern.noise-texture": 19,
@@ -169,12 +169,12 @@
       "visual.postprocess-media.crt-vhs-glitch": 8,
       "visual.postprocess-media.pixel-ascii-lofi": 16,
       "visual.postprocess-media.watercolor-sketch-stylization": 14,
-      "visual.ui-game-education": 171,
+      "visual.ui-game-education": 172,
       "visual.ui-game-education.font-text": 36,
       "visual.ui-game-education.game": 10,
       "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 4,
-      "visual.ui-game-education.tutorial-reference": 115
+      "visual.ui-game-education.tutorial-reference": 116
     }
   },
   "nodes": [
@@ -707,8 +707,8 @@
         "visual.abstract-pattern.noise-texture",
         "visual.abstract-pattern.glow-neon-abstract"
       ],
-      "primary_visual_count": 153,
-      "all_path_count": 153
+      "primary_visual_count": 152,
+      "all_path_count": 152
     },
     {
       "id": "fractal",
@@ -751,8 +751,8 @@
       "depth": 2,
       "parent_path": "visual.abstract-pattern",
       "children": [],
-      "primary_visual_count": 54,
-      "all_path_count": 54
+      "primary_visual_count": 53,
+      "all_path_count": 53
     },
     {
       "id": "noise-texture",
@@ -874,8 +874,8 @@
         "visual.ui-game-education.interaction-demo",
         "visual.ui-game-education.tutorial-reference"
       ],
-      "primary_visual_count": 171,
-      "all_path_count": 171
+      "primary_visual_count": 172,
+      "all_path_count": 172
     },
     {
       "id": "font-text",
@@ -929,8 +929,8 @@
       "depth": 2,
       "parent_path": "visual.ui-game-education",
       "children": [],
-      "primary_visual_count": 115,
-      "all_path_count": 115
+      "primary_visual_count": 116,
+      "all_path_count": 116
     },
     {
       "id": "technique",
@@ -948,7 +948,7 @@
         "technique.runtime"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 9230
+      "all_path_count": 9238
     },
     {
       "id": "geometry",
@@ -966,7 +966,7 @@
         "technique.geometry.two-d-sdf"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 1257
+      "all_path_count": 1259
     },
     {
       "id": "sdf-raymarching",
@@ -977,7 +977,7 @@
       "parent_path": "technique.geometry",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 764
+      "all_path_count": 763
     },
     {
       "id": "heightfield",
@@ -1021,7 +1021,7 @@
       "parent_path": "technique.geometry",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 138
+      "all_path_count": 140
     },
     {
       "id": "two-d-sdf",
@@ -1032,7 +1032,7 @@
       "parent_path": "technique.geometry",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 56
+      "all_path_count": 57
     },
     {
       "id": "procedural-signal",
@@ -1050,7 +1050,7 @@
         "technique.procedural-signal.fractal-folding"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 1427
+      "all_path_count": 1425
     },
     {
       "id": "hash-random",
@@ -1072,7 +1072,7 @@
       "parent_path": "technique.procedural-signal",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 559
+      "all_path_count": 557
     },
     {
       "id": "fbm",
@@ -1134,7 +1134,7 @@
         "technique.rendering-material.path-tracing"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 1431
+      "all_path_count": 1434
     },
     {
       "id": "normal-shadow-ao",
@@ -1145,7 +1145,7 @@
       "parent_path": "technique.rendering-material",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 520
+      "all_path_count": 522
     },
     {
       "id": "reflection-refraction-fresnel",
@@ -1156,7 +1156,7 @@
       "parent_path": "technique.rendering-material",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 321
+      "all_path_count": 322
     },
     {
       "id": "pbr-brdf",
@@ -1218,7 +1218,7 @@
         "technique.postprocess.crt-glitch-scanline"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 851
+      "all_path_count": 853
     },
     {
       "id": "blur-gaussian-bokeh",
@@ -1262,7 +1262,7 @@
       "parent_path": "technique.postprocess",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 145
+      "all_path_count": 146
     },
     {
       "id": "chromatic-rgb-shift",
@@ -1284,7 +1284,7 @@
       "parent_path": "technique.postprocess",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 34
+      "all_path_count": 35
     },
     {
       "id": "state-simulation",
@@ -1400,7 +1400,7 @@
         "technique.media-input.mouse"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 1294
+      "all_path_count": 1297
     },
     {
       "id": "texture-sampling",
@@ -1411,7 +1411,7 @@
       "parent_path": "technique.media-input",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 460
+      "all_path_count": 462
     },
     {
       "id": "cubemap",
@@ -1444,7 +1444,7 @@
       "parent_path": "technique.media-input",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 210
+      "all_path_count": 211
     },
     {
       "id": "sound-pass",

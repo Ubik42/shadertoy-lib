@@ -393,7 +393,7 @@
 | 838 | Input - Keyboard / Shadertoy 键盘输入纹理的最小可视化示例 | Shader 内应用、小游戏、GUI 与文字系统 | 1 | tutorial | 92 | [doc](../../deep-generated/shaders/lsXGzf-Input_-_Keyboard.md) |
 | 116 | iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板 | Shader 内应用、小游戏、GUI 与文字系统 | 3 | reference | 92 | [doc](../../deep-generated/shaders/llySRh-iResolution_iMouse_iDate_etc.md) |
 | 705 | GRIS Pause Menu / 键盘驱动的极简暂停菜单 | Shader 内应用、小游戏、GUI 与文字系统 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/3dl3RH-GRIS_Pause_Menu.md) |
-| 765 | 96-bit 8x12 Font / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/Mt2GWD-96-bit_8x12_Font.md) |
+| 765 | 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader | Shader 内应用、小游戏、GUI 与文字系统 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/Mt2GWD-96-bit_8x12_Font.md) |
 | 968 | Basic Color Picker / 以程序几何为核心的三维 shader | Shader 内应用、小游戏、GUI 与文字系统 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/4cjBDc-Basic_Color_Picker.md) |
 | 229 | UI Test 5 / 科幻 HUD 组件实验 shader | Shader 内应用、小游戏、GUI 与文字系统 | 4 | reference | 92 | [doc](../../deep-generated/shaders/Dsf3WH-UI_Test_5.md) |
 | 772 | UI Test 4 / 纯 GLSL 的科幻 HUD 组件库式 shader | Shader 内应用、小游戏、GUI 与文字系统 | 4 | core | 92 | [doc](../../deep-generated/shaders/7t3fzs-UI_Test_4.md) |

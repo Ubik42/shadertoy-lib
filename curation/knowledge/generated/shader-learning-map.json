@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T14:12:44.367Z",
+  "generated_at": "2026-07-07T14:17:50.185Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -995,42 +995,45 @@
       "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
+        "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
+        "技术实现/后处理/色调映射",
         "技术实现/程序信号/Hash_随机",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/运行能力/缺失媒体资源"
+        "技术实现/运行能力/缺失媒体资源",
+        "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "missing-media",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "程序噪声 topic"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
+            "chapter": "material.postprocess-color",
             "score": 12,
-            "reason": "技术是程序信号"
+            "reason": "后处理 topic"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
           },
           {
             "chapter": "material.reflection-refraction-fresnel",
@@ -4610,21 +4613,22 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
+      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
       "technique_paths": [
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/音视频与输入/麦克风_摄像头",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/程序信号/Hash_随机",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/程序信号/Voronoi_Cellular",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/状态与模拟/元胞自动机",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/粒子系统"
+        "技术实现/状态与模拟/粒子系统",
+        "技术实现/状态与模拟/反应扩散"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -4681,14 +4685,14 @@
             "reason": "pass 数量 5"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 16,
+            "reason": "主分类是透明/液体材质"
           }
         ],
         "manual_reasons": [
@@ -24570,6 +24574,8 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/状态与模拟/反馈 Buffer",
+        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
       ],
@@ -24581,6 +24587,11 @@
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -24609,6 +24620,11 @@
           },
           {
             "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
             "score": 18,
             "reason": "文本强调模拟系统"
           },
@@ -24626,16 +24642,6 @@
             "chapter": "systems.shader-app-game-ui",
             "score": 12,
             "reason": "文本强调应用/UI/复刻"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 4,
-            "reason": "交互 topic"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
           }
         ],
         "manual_reasons": [
@@ -94520,19 +94526,22 @@
       "sequence": 703,
       "id": "Wts3DB",
       "name": "Synth waves",
-      "zh_subtitle": "程序化水体或海面效果",
+      "zh_subtitle": "由 simplex noise 驱动的彩色波形线场 shader",
       "author": "avin",
       "source_url": "https://www.shadertoy.com/view/Wts3DB",
       "document_path": "curation/deep-generated/shaders/Wts3DB-Synth_waves.md",
       "likes": 142,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "water-terrain-nature",
         "lighting-materials",
+        "postprocessing",
         "patterns-geometry",
         "audio-sound",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "foundation.hash-random-noise",
       "primary_chapter_title": "Hash、随机、噪声与 fBM",
@@ -94547,12 +94556,12 @@
       "difficulty": 1,
       "role": "case-study",
       "priority": 84,
-      "why_learn": "Synth waves 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。",
+      "why_learn": "一个由 simplex noise 驱动的彩色波形线场 shader。它在单 Image pass 中取 3D simplex noise 的横向切片，把每个切片转成一条随时间滑动的曲线，再用两个 smoothstep 的差值画出抗锯齿窄带线条。20 条曲线按高度偏移排列，并用 mask 裁切制造层叠遮挡，最后按曲线编号映射彩虹色。 在学习地图里，它适合作…",
       "key_takeaways": [
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "Hash、随机、噪声与 fBM：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/fBM_多层噪声"
+        "用 3D noise 的第三维承载时间，可以让 2D 曲线平滑动画。",
+        "用两个 smoothstep 相减画窄带线，比直接判断距离更容易抗锯齿。",
+        "用循环编号控制基础高度和色相，可以快速生成规则但不呆板的多线图案。",
+        "对已有 mask 做裁切再叠加新线，可以制造线条互相覆盖的空间感。"
       ],
       "prerequisites": [
         "会打开 ShaderToy 代码",
@@ -94601,6 +94610,16 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
             "chapter": "natural.water-ocean",
             "score": 8,
             "reason": "水体/地形 topic"
@@ -94616,31 +94635,21 @@
             "reason": "文本强调水体"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
           }
         ],
         "manual_reasons": [
           "极简 simplex 噪声波纹",
           "65 行单 pass 展示 hash33/simplex_noise 如何生成抽象 synth wave 线性纹理"
         ],
-        "summary_excerpt": "Synth waves 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个由 simplex noise 驱动的彩色波形线场 shader。它在单 Image pass 中取 3D simplex noise 的横向切片，把每个切片转成一条随时间滑动的曲线，再用两个 smoothstep 的差值画出抗锯齿窄带线条。20 条曲线按高度偏移排列，并用 mask 裁切制造层叠遮挡，最后按曲线编号映射彩虹色。 在学习地图里，它适合作为“短小抽象 shader”样本：没有资源依赖，没有复杂 pass，几乎所有画面都能从三件事解释清楚：噪声、窄带距离、颜色相位。"
       }
     },
     {
@@ -98243,15 +98252,16 @@
       "sequence": 730,
       "id": "4tc3DX",
       "name": "Glorious Line Algorithm",
-      "zh_subtitle": "图像后处理或屏幕滤镜效果",
+      "zh_subtitle": "面向实用绘制的 2D SDF 线段库示例",
       "author": "otaviogood",
       "source_url": "https://www.shadertoy.com/view/4tc3DX",
       "document_path": "curation/deep-generated/shaders/4tc3DX-Glorious_Line_Algorithm.md",
       "likes": 140,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
-        "lighting-materials",
         "postprocessing",
+        "interaction-game-ui",
         "texture-media"
       ],
       "primary_chapter": "foundation.shaping-2d",
@@ -98267,12 +98277,12 @@
       "difficulty": 2,
       "role": "tutorial",
       "priority": 93,
-      "why_learn": "Glorious Line Algorithm 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 SDF / distance field。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。",
+      "why_learn": "一个面向实用绘制的 2D SDF 线段库示例。它用 LineDistField 将任意端点线段转换到局部坐标，统一处理线宽、长度、圆角端点和虚线切分，再通过导数 dFdy 把距离场转成抗锯齿覆盖率。包装函数分别提供像素单位线、UV 单位线、填充线、描边线和虚线，mainImage 则把这些能力摆成测试板。 在学习地图里，它适合放在“2D SDF 图形与 U…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/后处理/抗锯齿"
+        "任意方向线段可以先投影到局部坐标，再当作轴对齐矩形/胶囊处理。",
+        "把圆角半径限制在 thick.y 内，可以防止圆角超过线宽导致形状翻转。",
+        "用 dFdy 做覆盖率尺度，可以让线条在不同分辨率下保持平滑边缘。",
+        "描边、虚线、圆端点都能作为同一个 SDF 的变体，而不需要维护多套绘制函数。"
       ],
       "prerequisites": [
         "会打开 ShaderToy 代码",
@@ -98310,6 +98320,21 @@
             "reason": "文本强调后处理"
           },
           {
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 10,
+            "reason": "主分类是图案几何"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
+          },
+          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -98320,46 +98345,31 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 12,
+            "reason": "文本强调应用/UI/复刻"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
             "chapter": "foundation.hash-random-noise",
             "score": 12,
             "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 10,
-            "reason": "主分类是图案几何"
-          },
-          {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
           }
         ],
         "manual_reasons": [
           "抗锯齿线段算法工具箱",
           "LineDistField、FillLine、FillLineDash、DrawOutline 等函数集中展示线/圆/矩形/圆角形的解析距离绘制"
         ],
-        "summary_excerpt": "Glorious Line Algorithm 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 SDF / distance field。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个面向实用绘制的 2D SDF 线段库示例。它用 LineDistField 将任意端点线段转换到局部坐标，统一处理线宽、长度、圆角端点和虚线切分，再通过导数 dFdy 把距离场转成抗锯齿覆盖率。包装函数分别提供像素单位线、UV 单位线、填充线、描边线和虚线，mainImage 则把这些能力摆成测试板。 在学习地图里，它适合放在“2D SDF 图形与 UI 绘制”分支。相比复杂场景，它更像一个可以直接搬进工具、调试界面和游戏 HUD 的基础组件。"
       }
     },
     {
@@ -103029,17 +103039,20 @@
       "sequence": 765,
       "id": "Mt2GWD",
       "name": "96-bit 8x12 Font",
-      "zh_subtitle": "文字、UI 或交互游戏类 shader",
+      "zh_subtitle": "无纹理 8x12 位图字体 shader",
       "author": "Flyguy",
       "source_url": "https://www.shadertoy.com/view/Mt2GWD",
       "document_path": "curation/deep-generated/shaders/Mt2GWD-96-bit_8x12_Font.md",
       "likes": 136,
       "topics": [
-        "raymarching-sdf",
+        "shader-fundamentals",
         "lighting-materials",
+        "postprocessing",
+        "patterns-geometry",
         "interaction-game-ui",
         "texture-media",
-        "optimization-code-golf"
+        "optimization-code-golf",
+        "visual-composition"
       ],
       "primary_chapter": "systems.shader-app-game-ui",
       "primary_chapter_title": "Shader 内应用、小游戏、GUI 与文字系统",
@@ -103056,12 +103069,12 @@
       "difficulty": 3,
       "role": "tutorial",
       "priority": 92,
-      "why_learn": "96-bit 8x12 Font 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标…",
+      "why_learn": "一个无纹理 8x12 位图字体 shader。它把每个 8x12 字符的 96 个像素位拆成四个 24-bit 整数，存入 vec4 常量；渲染时通过 extract_bit 从对应 chunk 取出字符像素，再用 char、print_integer、print_number 和 text 组成字符串、日期、时间和分辨率。整个系统不依赖外部字体贴图，非常…",
       "key_takeaways": [
-        "保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。",
-        "Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声"
+        "每个 8x12 字符可压缩成四个 24-bit 数字，避免外部字体纹理。",
+        "extract_bit + sprite 是很多无纹理像素图标系统的基础模式。",
+        "把 char 设计成会推进 print_pos，可以用很少代码写顺序文本。",
+        "TEXT_MODE 这种全局模式适合快速实现反色、下划线、强调状态。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -103099,24 +103112,19 @@
             "reason": "文本强调应用/UI/复刻"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
           },
           {
             "chapter": "composition.performance-codegolf",
@@ -103124,31 +103132,36 @@
             "reason": "性能/短代码 topic"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
+            "chapter": "composition.performance-codegolf",
+            "score": 14,
+            "reason": "文本强调性能/短代码"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
+            "chapter": "composition.style-illustration",
+            "score": 8,
+            "reason": "构图风格 topic"
           },
           {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
+            "chapter": "composition.style-illustration",
+            "score": 22,
+            "reason": "文本强调风格化"
           },
           {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
           }
         ],
         "manual_reasons": [
           "96-bit 8x12 字体/数字工具",
           "char/extract_bit/sprite/text/print_number 展示无字体纹理的 bitfield 字符绘制，适合 HUD 和 shader 内终端"
         ],
-        "summary_excerpt": "96-bit 8x12 Font 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个无纹理 8x12 位图字体 shader。它把每个 8x12 字符的 96 个像素位拆成四个 24-bit 整数，存入 vec4 常量；渲染时通过 extract_bit 从对应 chunk 取出字符像素，再用 char、print_integer、print_number 和 text 组成字符串、日期、时间和分辨率。整个系统不依赖外部字体贴图，非常适合 Shadertoy 里的调试文本、HUD 和复古像素 UI。 在学习地图里，它应该作为“shader 内文字系统”基础案例。很多复杂项目会先缺一个可靠的文本层；这个 shader 说明即便没有纹理和 CPU 字体 API，也可以在 GLSL 里维护一套可复用字形表。"
       }
     },
     {

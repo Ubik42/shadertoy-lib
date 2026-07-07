@@ -8,68 +8,80 @@ source_url: https://www.shadertoy.com/view/Mt2GWD
 local_folder: assets/love-top-1000/000136-Mt2GWD-96-bit_8x12_Font
 thumbnail: assets/love-top-1000/000136-Mt2GWD-96-bit_8x12_Font/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/Mt2GWD-96-bit_8x12_Font.md
+deep_status: reviewed_visual_and_code_bitpacked_font_8x12_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：96-bit 8x12 Font 主要归入 ui-text-game: 文字 / UI / 游戏。
+缩略图是一个复古终端风格的文字界面：深灰背景，绿色像素字体，中央写着 `Hello, Shadertoy!`，左下角显示日期、时间和分辨率。字符边缘是明显的 8x12 像素字形，整体像早期显示器或调试 HUD。
 
-原始标签包括：text, font, digit, character, bits。
+这个 shader 的视觉并不追求复杂构图，重点是“如何不依赖字体纹理，在 GLSL 里直接画一套可用文字”。它适合归入 UI/文本/调试工具章节。对 shader 学习来说，这类基础设施很重要：很多复杂 shader 都需要显示 FPS、参数、调试坐标、buffer 状态、菜单或说明文字，而 Shadertoy 环境里并没有现成文本 API。
 
-原始描述线索：Testing a higher resolution font which uses 24 bits of "integer" precision for each component which seems to be the maximum without losing information.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述提到它在测试更高分辨率字体：每个 `vec4` 分量使用 24 bit 的整数精度，作者认为这是不丢信息的上限。也就是说，它的核心不是“绿色文字效果”，而是“字形数据如何被压缩进 float 常量并被逐位取出”。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+源码是单 Image pass，但包含一整套位图字体系统。开头定义 `CHAR_SIZE vec2(8, 12)` 和 `CHAR_SPACING vec2(8, 12)`，表示每个字符是 8x12 像素，共 96 bit。由于一个浮点分量可靠保存 24 bit 整数，作者把一个字符拆成四个 24-bit chunk，存进一个 `vec4`。
 
-主要技术归类为：lighting-materials: lighting / material shading。
+源码注释用 `&` 字符举例：先写出 8x12 的 0/1 图案，再每 3 行合成 24 bit，最后得到：
 
-- GLSL 行数：393
-- GLSL 字节数：12153
-- 主要函数名：`char`, `extract_bit`, `get_digit`, `mainImage`, `print_integer`, `print_number`, `sprite`, `text`
+```glsl
+vec4(0x0070D8, 0xD870FA, 0xDECCDC, 0x760000)
+```
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 2
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 5
-- derivativeMentions: 0
+后面大量 `ch_A`、`ch_B`、`ch_0`、`ch_exc` 等常量就是这样的字形表。它们来自一个 8x12 font sheet，被自动转换成 GLSL 常量。
 
-Pass 结构如下：
+核心取位函数是：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+```glsl
+extract_bit(n, b)
+```
+
+它通过 `floor(n / pow(2.0, b))` 右移，再用 `mod(..., 2.0)` 取最低位。`sprite(vec4 spr, vec2 size, vec2 uv)` 会先把当前局部像素坐标转成 bit index：`bit = (size.x-uv.x-1.0) + uv.y * size.x`，然后分别从 `spr.x/y/z/w` 中提取对应位。因为四个分量分别保存 24 bit，所以取位时使用 `bit - 72`、`bit - 48`、`bit - 24`、`bit - 0` 的偏移。
+
+`char(vec4 ch, vec2 uv)` 是字符打印函数。它读取当前 `TEXT_MODE`，支持三种模式：
+
+- `NORMAL`：直接显示字形。
+- `INVERT`：用 `pow(2.0,24.0)-1.0-ch` 反转每个 24-bit chunk。
+- `UNDERLINE`：把底部一行的 8 bit 强制设为 1。
+
+打印完一个字符后，`print_pos.x += CHAR_SPACING.x`，相当于传统文本渲染里的光标前进。
+
+`get_digit`、`print_number` 和 `print_integer` 负责数字输出。它们通过除以 10 的幂和 `mod` 取出每一位数字，并用 `get_digit` 查表得到字形。`print_integer` 还支持补零，所以日期、时间和分辨率可以用固定格式显示。
+
+`text(vec2 uv)` 是实际排版层。它先把 `print_pos` 放到画面中心，逐个 `char` 打印 `Hello, Shadertoy!`；再在左下角依次打印 `Date`、`Time` 和 `Resolution`。时间来自 `iDate.w`，分辨率来自 `iResolution.xy`。`mainImage` 中的 `text(duv)` 得到当前像素是否属于文字，然后把文字像素染成绿色，背景保持暗灰，并额外乘了一个像素内部的距离变化，制造轻微 CRT/像素高光感。
 
 ## 重写简介
 
-96-bit 8x12 Font 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个无纹理 8x12 位图字体 shader。它把每个 8x12 字符的 96 个像素位拆成四个 24-bit 整数，存入 `vec4` 常量；渲染时通过 `extract_bit` 从对应 chunk 取出字符像素，再用 `char`、`print_integer`、`print_number` 和 `text` 组成字符串、日期、时间和分辨率。整个系统不依赖外部字体贴图，非常适合 Shadertoy 里的调试文本、HUD 和复古像素 UI。
+
+在学习地图里，它应该作为“shader 内文字系统”基础案例。很多复杂项目会先缺一个可靠的文本层；这个 shader 说明即便没有纹理和 CPU 字体 API，也可以在 GLSL 里维护一套可复用字形表。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `CHAR_SIZE` 和字形注释。明确一个字符是 8x12，也就是 96 bit。
+2. 再读 `ch_A`、`ch_0` 等常量。理解 `vec4` 的四个分量各保存 3 行、24 个像素位。
+3. 再读 `extract_bit`。这是整套系统的最低层，把浮点数当整数位容器使用。
+4. 再读 `sprite`。它把当前像素坐标转换成 bit index，并从四个 chunk 中取出是否点亮。
+5. 再读 `char` 和 `TEXT_MODE`。字符绘制同时承担光标推进，并支持反色和下划线。
+6. 最后读 `text`。这里展示了实际排版：居中标题、左下角标签、日期、时间、分辨率和数字格式化。
+
+练习时可以先只打印一个 `ch_A`，确认坐标到 bit 的映射；再新增一个自定义 8x12 图标；最后把 `print_integer` 拿到其他 shader 中显示 FPS、step count 或调试参数。
 
 ## 可复用技巧
 
-- 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。
+- 每个 8x12 字符可压缩成四个 24-bit 数字，避免外部字体纹理。
+- `extract_bit` + `sprite` 是很多无纹理像素图标系统的基础模式。
+- 把 `char` 设计成会推进 `print_pos`，可以用很少代码写顺序文本。
+- `TEXT_MODE` 这种全局模式适合快速实现反色、下划线、强调状态。
+- 日期、时间和分辨率输出展示了 shader 调试 HUD 的基本组件。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000136-Mt2GWD-96-bit_8x12_Font/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/Mt2GWD-96-bit_8x12_Font.md`
-- Local folder: `assets/love-top-1000/000136-Mt2GWD-96-bit_8x12_Font`
-- Thumbnail: `assets/love-top-1000/000136-Mt2GWD-96-bit_8x12_Font/thumbnail.jpg`
+- 源码未看到明确许可声明，且字形表来源链接需要单独审查授权。
+- 字符集是固定的 8x12 ASCII 风格，不适合中文或复杂排版。
+- 字形查表使用大量 `if` 和常量，扩展字符集会让源码变长。
+- 它依赖 float 对 24-bit 整数的精确保存；跨平台移植时要保留这个约束。

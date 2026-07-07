@@ -41,14 +41,14 @@
 | #227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 2D 卡通笑脸绘制教程 shader。它把头、眼睛、眉毛、嘴和腮红拆成独立函数，用局部坐标、smoothstep mask、渐变和镜像组合出干净的表情图标，并保留鼠标驱动的简单互动。 | [doc](../../../deep-generated/shaders/lsXcWn-Smiley_Tutorial.md) |
 | #844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader | 已深读，可直接学习（reviewed_visual_and_code_fourier_interpolation_mit） | 一个很适合作教学的 DFT 曲线插值 shader。它把离散点路径拆成 Fourier 系数，再在片元里重建连续曲线，显示“有限点集如何变成平滑周期曲线”。 | [doc](../../../deep-generated/shaders/4lGSDw-Fourier_-_interpolation.md) |
 | #173 Hexagons - distance / 二维六边形距离函数演示 | 已深读，可直接学习（reviewed_visual_and_code） | 一个二维六边形距离函数演示。它把屏幕坐标映射到斜六边形网格，一次返回 cell id、边界距离和中心距离，再用这些距离画出蜂窝边、同心纹和噪声驱动的红色区域。 | [doc](../../../deep-generated/shaders/Xd2GR3-Hexagons_-_distance.md) |
+| #730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例 | 已深读，可直接学习（reviewed_visual_and_code_glorious_line_sdf_cc0_deep） | 一个面向实用绘制的 2D SDF 线段库示例。它用 LineDistField 将任意端点线段转换到局部坐标，统一处理线宽、长度、圆角端点和虚线切分，再通过导数 dFdy 把距离场转成抗锯齿覆盖率。包装函数分别提供像素单位线、UV 单位线… | [doc](../../../deep-generated/shaders/4tc3DX-Glorious_Line_Algorithm.md) |
 | #344 Isoline triangle / fwidth 等值线三角图案 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 fwidth 等值线三角图案 shader。它用可平滑重复的 simplex-ish 噪声生成连续标量场，再用取模、triangle wave 和 fwidth 转成均匀黑色等高线，最后用三角形距离场调节线宽，制造线条绕过黑色三角的… | [doc](../../../deep-generated/shaders/Xt3yDS-Isoline_triangle.md) |
-| #415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例 | 已深读，可直接学习（reviewed_visual_and_code） | 一个余弦调色函数的带限合成示例。它把 cos(x) 在像素宽度内做盒过滤，高频项随着像素覆盖宽度增大而衰减，从而减少密集程序图案中的混叠。 | [doc](../../../deep-generated/shaders/WtScDt-Bandlimited_Synthesis_1.md) |
 
 ### 横向比较顺序
 
 - 坐标系统、时间驱动与调色：12 个。先读 #415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#478 ice and fire / 抖动三角晶格着色器、#442 Ring Twister / 完全 2D 的扭转环带 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Hash、随机、噪声与 fBM：10 个。先读 #173 Hexagons - distance / 二维六边形距离函数演示、#344 Isoline triangle / fwidth 等值线三角图案 shader、#429 Smooth Noise Contours / 单 pass 的抗锯齿噪声等高线 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 读 ShaderToy 工程、拆函数与调试：5 个。先读 #78 2d signed distance functions / 2D SDF 教程型 shader、#844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader、#730 Glorious Line Algorithm / 图像后处理或屏幕滤镜效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 读 ShaderToy 工程、拆函数与调试：5 个。先读 #78 2d signed distance functions / 2D SDF 教程型 shader、#844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - SDF 基元、布尔组合与 Raymarching：5 个。先读 #511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 空间重复、镜像、折叠与分形距离估计：5 个。先读 #625 Planetary gears / 2D 程序齿轮动画、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
@@ -57,11 +57,11 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #934 filtered checker (box, 2D) / 屏幕空间后处理效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | filtered checker (box, 2D) 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、path tracing /… | [doc](../../../deep-generated/shaders/XlcSz2-filtered_checker_box_2D_.md) |
-| #730 Glorious Line Algorithm / 图像后处理或屏幕滤镜效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Glorious Line Algorithm 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 SDF / distance field。它基本依靠 GLSL 程序生成画面，没有检测到非… | [doc](../../../deep-generated/shaders/4tc3DX-Glorious_Line_Algorithm.md) |
 | #930 2D SDF Toy / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 2D SDF Toy 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、li… | [doc](../../../deep-generated/shaders/XsyGRW-2D_SDF_Toy.md) |
 | #790 Smoothsteps / Smoothsteps 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Smoothsteps 是一个Smoothsteps 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在… | [doc](../../../deep-generated/shaders/st2BRd-Smoothsteps.md) |
 | #967 Smoothstep Integral / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Smoothstep Integral 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm… | [doc](../../../deep-generated/shaders/sdBSWc-Smoothstep_Integral.md) |
 | #854 Hexagon X5 / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Hexagon X5 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、texture / media samplin… | [doc](../../../deep-generated/shaders/4cVfWG-Hexagon_X5.md) |
+| #706 wave greek frieze 5 (animated) / 程序化水体或海面效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | wave greek frieze 5 (animated) 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、texture / me… | [doc](../../../deep-generated/shaders/XtSBDK-wave_greek_frieze_5_animated_.md) |
 
 本章学习目标：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：已深读 46，结构化草稿 12，其他生成/未知 0
+- 整理质量：已深读 47，结构化草稿 11，其他生成/未知 0
 
 高频辅助技术：
 
@@ -128,7 +128,7 @@
 |---|---:|---|---|
 | #78 2d signed distance functions / 2D SDF 教程型 shader | 2 | 教程 | 2D soft shadow 可以用距离场沿光线 cone marching，不需要贴图阴影。；同一个 sceneDist 可同时服务填充、边框、AO 和阴影。；形状库和组合函数… |
 | #844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader | 3 | 教程 | 2D 点可以把 x/y 分开做 DFT，再用同一组频率反变换重建路径。；对小点集，直接在 shader 中计算 Fourier 系数可读性很高，适合教学。；用距离到线段的 sig… |
-| #730 Glorious Line Algorithm / 图像后处理或屏幕滤镜效果 | 2 | 教程 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图… |
+| #730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例 | 2 | 教程 | 任意方向线段可以先投影到局部坐标，再当作轴对齐矩形/胶囊处理。；把圆角半径限制在 thick.y 内，可以防止圆角超过线宽导致形状翻转。；用 dFdy 做覆盖率尺度，可以让线条在… |
 | #790 Smoothsteps / Smoothsteps 相关的程序视觉效果 | 1 | 教程 | 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。；技… |
 | #967 Smoothstep Integral / 以程序几何为核心的三维 shader | 3 | 教程 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；2D 形状函数、mask 与抗锯齿：用距离、s… |
 
@@ -248,7 +248,7 @@
 
 **对照阅读**
 
-#930 2D SDF Toy / 以程序几何为核心的三维 shader、#934 filtered checker (box, 2D) / 屏幕空间后处理效果、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#790 Smoothsteps / Smoothsteps 相关的程序视觉效果
+#930 2D SDF Toy / 以程序几何为核心的三维 shader、#934 filtered checker (box, 2D) / 屏幕空间后处理效果、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例
 
 **边界与注意**
 
@@ -286,7 +286,7 @@
 
 **对照阅读**
 
-#930 2D SDF Toy / 以程序几何为核心的三维 shader、#967 Smoothstep Integral / 以程序几何为核心的三维 shader、#78 2d signed distance functions / 2D SDF 教程型 shader、#730 Glorious Line Algorithm / 图像后处理或屏幕滤镜效果
+#930 2D SDF Toy / 以程序几何为核心的三维 shader、#967 Smoothstep Integral / 以程序几何为核心的三维 shader、#78 2d signed distance functions / 2D SDF 教程型 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例
 
 **边界与注意**
 
@@ -399,7 +399,7 @@
 
 **对照阅读**
 
-#78 2d signed distance functions / 2D SDF 教程型 shader、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#790 Smoothsteps / Smoothsteps 相关的程序视觉效果、#730 Glorious Line Algorithm / 图像后处理或屏幕滤镜效果
+#78 2d signed distance functions / 2D SDF 教程型 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#790 Smoothsteps / Smoothsteps 相关的程序视觉效果
 
 **边界与注意**
 
@@ -445,27 +445,27 @@
 - 代码是“dirty maths”风格，偏数学技巧展示，不是完整 UI 组件。
 - 只做二维图案，没有交互选格、寻路或语义数据绑定。
 
-### #730 Glorious Line Algorithm / 图像后处理或屏幕滤镜效果
+### #730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例
 
 - 原站：https://www.shadertoy.com/view/4tc3DX
 - 深读：[doc](../../../deep-generated/shaders/4tc3DX-Glorious_Line_Algorithm.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 93
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_glorious_line_sdf_cc0_deep）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、抗锯齿、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Glorious Line Algorithm 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 SDF / distance field。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 DrawOutline、DrawOutlinePix、DrawPoint、FillLine、FillLineDash 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个面向实用绘制的 2D SDF 线段库示例。它用 LineDistField 将任意端点线段转换到局部坐标，统一处理线宽、长度、圆角端点和虚线切分，再通过导数 dFdy 把距离场转成抗锯齿覆盖率。包装函数分别提供像素单位线、UV 单位线、填充线、描边线和虚线，mainImage 则把这些能力摆成测试板。 在学习地图里，它适合放在“2D SDF 图形与 UI 绘制”分支。相比复杂场景，它更像一个可以直接搬进工具、调试界面和游戏 HUD 的基础组件。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：sdf-distance-field: SDF / distance field。 - GLSL 行数：168 - GLSL 字节数：7905 - 主要函数名：DrawOutline, DrawOutlinePix, DrawPoint, FillLine, FillLineDash, FillLinePix, LineDistField, mainImage, repeat - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 1 - lightingMentions: 0 - derivativeMentions: 10 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 DrawOutline、DrawOutlinePix、DrawPoint、FillLine、FillLineDash、FillLinePix 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/抗锯齿、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+源码开头明确声明 CC0，并在注释里列出功能：抗锯齿、矩形/正方形/线/圆/圆角矩形、方形或圆形端点、描边、虚线动画、分辨率相关或无关单位。核心函数是 LineDistField，其余 FillLinePix、DrawOutlinePix、FillLine、FillLineDash、DrawOutline 都是围绕它的包装。 LineDistField(vec2 uv, vec2 pA, vec2 pB, vec2 thick, float rounded, float dashOn) 的思路很清楚： 1. 先根据端点 pA/pB 得到线段中点 mid、方向向量 unit、长度 lenD 和垂直方向 perp。 2. 把当前像素 uv 投影到线段局部坐标：dpx 是沿线方向距离，dpy 是垂直线段方向距离。 3. distx 描述超过线段长度端点的距离，disty 描述超过线宽的距离。 4. length(vec2(max(0, distx), max(0, disty))) - rounded 负责圆角区域，min(dist, max(distx, disty)) 则把内部矩形和圆角外部组合成统一 SDF。 5. 如果启用 dash，就用 repeat(dpx/dashScale + iTime) 生成沿线方向的三角波，并通过 max 和原线段距离场相交，切出虚线段。 抗锯齿来自导数。像素单位函数里先取 scale = abs(dFdy(uv).y)，把用户输入的像素线宽换算到当前 UV 空间；最终用 saturate(df / scale) 把 SDF 距离变成覆盖率。UV 单位函数则直接用 abs(dFdy(…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。；技术实现/几何生成/SDF_Raymarching；技术实现/后处理/抗锯齿
+任意方向线段可以先投影到局部坐标，再当作轴对齐矩形/胶囊处理。；把圆角半径限制在 thick.y 内，可以防止圆角超过线宽导致形状翻转。；用 dFdy 做覆盖率尺度，可以让线条在不同分辨率下保持平滑边缘。；描边、虚线、圆端点都能作为同一个 SDF 的变体，而不需要维护多套绘制函数。；端点调试标记对这类几何工具很有价值，能快速发现坐标和单位问题。
 
 **学习动作**
 
@@ -475,17 +475,13 @@ Glorious Line Algorithm 是一个图像后处理或屏幕滤镜效果。代码�
 
 **对照阅读**
 
-#78 2d signed distance functions / 2D SDF 教程型 shader、#790 Smoothsteps / Smoothsteps 相关的程序视觉效果、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#967 Smoothstep Integral / 以程序几何为核心的三维 shader
+#78 2d signed distance functions / 2D SDF 教程型 shader、#790 Smoothsteps / Smoothsteps 相关的程序视觉效果、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000140-4tc3DX-Glorious_Line_Algorithm/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 DrawOutline、DrawOutlinePix、DrawPoint、FillLine、FillLineDash、FillLinePix 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/抗锯齿、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 作者注释里也提示 outline 形状可能仍有小 bug，实际工程使用前要按目标场景测试。
+- dFdy(uv).y 假设局部尺度较规整，复杂非均匀变换下可能需要更稳健的 fwidth。
+- 这是 2D 屏幕图形工具，不是 3D SDF raymarching 场景。
 
 ### #790 Smoothsteps / Smoothsteps 相关的程序视觉效果
 
@@ -517,7 +513,7 @@ Smoothsteps 是一个Smoothsteps 相关的程序视觉效果。代码结构属�
 
 **对照阅读**
 
-#78 2d signed distance functions / 2D SDF 教程型 shader、#730 Glorious Line Algorithm / 图像后处理或屏幕滤镜效果、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#967 Smoothstep Integral / 以程序几何为核心的三维 shader
+#78 2d signed distance functions / 2D SDF 教程型 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#967 Smoothstep Integral / 以程序几何为核心的三维 shader
 
 **边界与注意**
 

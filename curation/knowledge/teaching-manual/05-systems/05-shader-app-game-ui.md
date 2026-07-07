@@ -56,12 +56,12 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #765 96-bit 8x12 Font / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 96-bit 8x12 Font 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面… | [doc](../../../deep-generated/shaders/Mt2GWD-96-bit_8x12_Font.md) |
 | #968 Basic Color Picker / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Basic Color Picker 是一个以程序几何为核心的三维 shader。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、lighting / m… | [doc](../../../deep-generated/shaders/4cjBDc-Basic_Color_Picker.md) |
 | #187 vt220 coding at night edition / 复古 VT220 夜间编码 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个复古 VT220 夜间编码 shader。它先在缓冲里生成字符屏幕和动态内容，再在 Image pass 中把屏幕贴到弯曲 CRT 表面，并叠加外壳、反射、边缘和暗光，形成老式终端的实体感。 | [doc](../../../deep-generated/shaders/XdtfzX-vt220_coding_at_night_edition.md) |
 | #998 Easy Text in Shaders / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Easy Text in Shaders 是一个文字、UI 或交互游戏类 shader。代码结构属于 image + common，主要技术线索包括 lighting / material shading、audio / sound re… | [doc](../../../deep-generated/shaders/dsGXDt-Easy_Text_in_Shaders.md) |
 | #890 Shadertext proportional spacing / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Shadertext proportional spacing 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedura… | [doc](../../../deep-generated/shaders/4s3XDn-Shadertext_proportional_spacing.md) |
 | #597 Ascii Art / 经典 bitmap-to-ASCII shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个经典 bitmap-to-ASCII shader。它把输入视频按 8 像素块降采样，根据灰度选择整数编码的 5x5 字符，再用字符 mask 决定输出彩色或黑白像素。 | [doc](../../../deep-generated/shaders/lssGDj-Ascii_Art.md) |
+| #986 Numbers / 程序化水体或海面效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Numbers 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 +… | [doc](../../../deep-generated/shaders/4sf3RN-Numbers.md) |
 
 本章学习目标：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：已深读 44，结构化草稿 13，其他生成/未知 2
+- 整理质量：已深读 45，结构化草稿 12，其他生成/未知 2
 
 高频辅助技术：
 
@@ -85,7 +85,7 @@
 | 技术实现/状态与模拟/多 Pass 管线 | 29 |
 | 技术实现/音视频与输入/鼠标 | 26 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 25 |
-| 技术实现/状态与模拟/反馈 Buffer | 22 |
+| 技术实现/状态与模拟/反馈 Buffer | 23 |
 | 技术实现/音视频与输入/键盘 | 21 |
 | 技术实现/音视频与输入/音乐 FFT | 17 |
 | 技术实现/程序信号/Hash_随机 | 16 |
@@ -1054,7 +1054,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 92
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_mnist_cnn_shader_deep）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、鼠标、纹理采样、可完整预览、依赖外部媒体、依赖键盘_鼠标交互、多 Pass 管线
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、鼠标、纹理采样、可完整预览、依赖外部媒体、依赖键盘_鼠标交互、反馈 Buffer
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 9，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1199,27 +1199,27 @@ HUD 可以拆成许多小型 SDF UI 函数，再由 overlay 函数统一合成�
 - 当前交互只影响一个状态量，不是完整菜单系统。
 - 本地预览如果不支持 keyboard texture，只能看到自动旋转的静态 UI。
 
-### #765 96-bit 8x12 Font / 文字、UI 或交互游戏类 shader
+### #765 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader
 
 - 原站：https://www.shadertoy.com/view/Mt2GWD
 - 深读：[doc](../../../deep-generated/shaders/Mt2GWD-96-bit_8x12_Font.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 教程，优先级 92
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_bitpacked_font_8x12_deep）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-96-bit 8x12 Font 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 char、extract_bit、get_digit、mainImage、print_integer 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个无纹理 8x12 位图字体 shader。它把每个 8x12 字符的 96 个像素位拆成四个 24-bit 整数，存入 vec4 常量；渲染时通过 extract_bit 从对应 chunk 取出字符像素，再用 char、print_integer、print_number 和 text 组成字符串、日期、时间和分辨率。整个系统不依赖外部字体贴图，非常适合 Shadertoy 里的调试文本、HUD 和复古像素 UI。 在学习地图里，它应该作为“shader 内文字系统”基础案例。很多复杂项目会先缺一个可靠的文本层；这个 shader 说明即便没有纹理和 CPU 字体 API，也可以在 GLSL 里维护一套可复用字形表。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading。 - GLSL 行数：393 - GLSL 字节数：12153 - 主要函数名：char, extract_bit, get_digit, mainImage, print_integer, print_number, sprite, text - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 5 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 char、extract_bit、get_digit、mainImage、print_integer、print_number 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+源码是单 Image pass，但包含一整套位图字体系统。开头定义 CHAR_SIZE vec2(8, 12) 和 CHAR_SPACING vec2(8, 12)，表示每个字符是 8x12 像素，共 96 bit。由于一个浮点分量可靠保存 24 bit 整数，作者把一个字符拆成四个 24-bit chunk，存进一个 vec4。 源码注释用 & 字符举例：先写出 8x12 的 0/1 图案，再每 3 行合成 24 bit，最后得到： 后面大量 ch_A、ch_B、ch_0、ch_exc 等常量就是这样的字形表。它们来自一个 8x12 font sheet，被自动转换成 GLSL 常量。 核心取位函数是： 它通过 floor(n / pow(2.0, b)) 右移，再用 mod(..., 2.0) 取最低位。sprite(vec4 spr, vec2 size, vec2 uv) 会先把当前局部像素坐标转成 bit index：bit = (size.x-uv.x-1.0) + uv.y * size.x，然后分别从 spr.x/y/z/w 中提取对应位。因为四个分量分别保存 24 bit，所以取位时使用 bit - 72、bit - 48、bit - 24、bit - 0 的偏移。 char(vec4 ch, vec2 uv) 是字符打印函数。它读取当前 TEXT_MODE，支持三种模式： - NORMAL：直接显示字形。 - INVERT：用 pow(2.0,24.0)-1.0-ch 反转每个 24-bit chunk。 - UNDERLINE：把底部一行的 8 bit 强制设为 1。 打印完一个字符后，pri…
 
 **独特亮点**
 
-保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/Value_Perlin_Simplex 噪声
+每个 8x12 字符可压缩成四个 24-bit 数字，避免外部字体纹理。；extract_bit + sprite 是很多无纹理像素图标系统的基础模式。；把 char 设计成会推进 print_pos，可以用很少代码写顺序文本。；TEXT_MODE 这种全局模式适合快速实现反色、下划线、强调状态。；日期、时间和分辨率输出展示了 shader 调试 HUD 的基本组件。
 
 **学习动作**
 
@@ -1229,17 +1229,13 @@ HUD 可以拆成许多小型 SDF UI 函数，再由 overlay 函数统一合成�
 
 **对照阅读**
 
-#998 Easy Text in Shaders / 文字、UI 或交互游戏类 shader、#986 Numbers / 程序化水体或海面效果、#886 Pangram / 文字、UI 或交互游戏类 shader、#520 A quine / 在黑底左上角显示一大块细小灰白文字
+#886 Pangram / 文字、UI 或交互游戏类 shader、#776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#998 Easy Text in Shaders / 文字、UI 或交互游戏类 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000136-Mt2GWD-96-bit_8x12_Font/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 char、extract_bit、get_digit、mainImage、print_integer、print_number 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 源码未看到明确许可声明，且字形表来源链接需要单独审查授权。
+- 字符集是固定的 8x12 ASCII 风格，不适合中文或复杂排版。
+- 字形查表使用大量 if 和常量，扩展字符集会让源码变长。
 
 ### #772 UI Test 4 / 纯 GLSL 的科幻 HUD 组件库式 shader
 
@@ -1583,7 +1579,7 @@ Easy Text in Shaders 是一个文字、UI 或交互游戏类 shader。代码结�
 
 **对照阅读**
 
-#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#765 96-bit 8x12 Font / 文字、UI 或交互游戏类 shader、#819 Input - Mouse / Input - Mouse 相关的程序视觉效果、#948 font morph / 文字、UI 或交互游戏类 shader
+#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#819 Input - Mouse / Input - Mouse 相关的程序视觉效果、#948 font morph / 文字、UI 或交互游戏类 shader、#985 SDF Texture Font / 高价值的 SDF 字体参考
 
 **边界与注意**
 
@@ -2217,7 +2213,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **对照阅读**
 
-#765 96-bit 8x12 Font / 文字、UI 或交互游戏类 shader、#986 Numbers / 程序化水体或海面效果、#886 Pangram / 文字、UI 或交互游戏类 shader、#666 The Typist / 紧凑的字符散景 shader
+#765 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#986 Numbers / 程序化水体或海面效果、#886 Pangram / 文字、UI 或交互游戏类 shader、#666 The Typist / 紧凑的字符散景 shader
 
 **边界与注意**
 

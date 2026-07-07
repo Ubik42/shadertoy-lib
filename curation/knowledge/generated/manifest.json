@@ -68,6 +68,7 @@
       "reviewed_visual_and_code_audio_motion_blur": 1,
       "reviewed_visual_and_code_audio_volumetric_lines_restricted": 1,
       "reviewed_visual_and_code_aurora_blue_noise_cc_by_nc_sa": 1,
+      "reviewed_visual_and_code_bitpacked_font_8x12_deep": 1,
       "reviewed_visual_and_code_blobby_sdf_reflections": 1,
       "reviewed_visual_and_code_blurry_spheres_cone_dof": 1,
       "reviewed_visual_and_code_bricks_game_state_sdf_deep": 1,
@@ -131,6 +132,7 @@
       "reviewed_visual_and_code_galactic_backbone_kaliset": 1,
       "reviewed_visual_and_code_geodesic_voronoi_sphere": 1,
       "reviewed_visual_and_code_geometric_cellular_cubemap": 1,
+      "reviewed_visual_and_code_glorious_line_sdf_cc0_deep": 1,
       "reviewed_visual_and_code_glowing_offset_triangles": 1,
       "reviewed_visual_and_code_grid_lanterns_restricted": 1,
       "reviewed_visual_and_code_grid_traversal": 1,
@@ -226,6 +228,7 @@
       "reviewed_visual_and_code_sigmoids_sines_2d": 1,
       "reviewed_visual_and_code_simple_path_tracer_restricted": 1,
       "reviewed_visual_and_code_simplex_noise_2d": 1,
+      "reviewed_visual_and_code_simplex_noise_wave_contours_deep": 1,
       "reviewed_visual_and_code_simulation": 4,
       "reviewed_visual_and_code_smoke_ring_texture_noise": 1,
       "reviewed_visual_and_code_snub_polygon_raymarch_traversal": 1,
@@ -275,12 +278,12 @@
       "reviewed_visual_and_code_wave_feedback_blackholes": 1,
       "reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "structured_draft_from_generated_card": 122
+      "structured_draft_from_generated_card": 119
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 848
+        "count": 851
       },
       {
         "id": "cc_by_nc_sa",
@@ -295,12 +298,12 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 481
+        "count": 484
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 787
+        "count": 786
       },
       {
         "id": "procedural-noise",
@@ -325,7 +328,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 770
+        "count": 769
       },
       {
         "id": "path-tracing",
@@ -335,7 +338,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 388
+        "count": 390
       },
       {
         "id": "multi-pass-feedback",
@@ -350,7 +353,7 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 416
+        "count": 417
       },
       {
         "id": "space-energy",
@@ -365,7 +368,7 @@
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 338
+        "count": 339
       },
       {
         "id": "texture-media",
@@ -380,7 +383,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 628
+        "count": 630
       }
     ],
     "pass_types": [

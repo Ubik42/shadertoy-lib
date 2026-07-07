@@ -8,68 +8,71 @@ source_url: https://www.shadertoy.com/view/4tc3DX
 local_folder: assets/love-top-1000/000140-4tc3DX-Glorious_Line_Algorithm
 thumbnail: assets/love-top-1000/000140-4tc3DX-Glorious_Line_Algorithm/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/4tc3DX-Glorious_Line_Algorithm.md
+deep_status: reviewed_visual_and_code_glorious_line_sdf_cc0_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Glorious Line Algorithm 主要归入 postprocess-image: 后处理 / 图像滤镜。
+缩略图像一张几何绘制测试板：白底上有浅蓝网格，中心是一条旋转的粗圆角胶囊线，内部叠着多层细描边；上方有虚线和一排旋转方块；左右有两条粗竖线；下方有一个黑色圆环。画面里还散布了红色端点标记，用来提示线段起止点。
 
-原始标签包括：line, circle, antialiasing, antialias, rectangle, algorithm, rounded。
+这个 shader 不是后处理滤镜，而是一个 2D 线段/圆角矩形/虚线/描边的距离场绘图库展示。它的目标非常工程化：把常见的线段需求尽量收进一个函数族，包括抗锯齿、像素单位线宽、UV 单位线宽、方端点、圆端点、圆角矩形、描边和动画虚线。
 
-原始描述线索：This is an attempt to solve everything anyone could want from a line in one function. See comments.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+教学价值在于它把“画线”从普通 `mix` 或贴图采样提升成了可复用的距离场 primitive。对需要在 shader 里画 UI、调试 overlay、流程图、几何标尺或游戏 HUD 的人，这类代码比华丽场景更实用。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+源码开头明确声明 CC0，并在注释里列出功能：抗锯齿、矩形/正方形/线/圆/圆角矩形、方形或圆形端点、描边、虚线动画、分辨率相关或无关单位。核心函数是 `LineDistField`，其余 `FillLinePix`、`DrawOutlinePix`、`FillLine`、`FillLineDash`、`DrawOutline` 都是围绕它的包装。
 
-主要技术归类为：sdf-distance-field: SDF / distance field。
+`LineDistField(vec2 uv, vec2 pA, vec2 pB, vec2 thick, float rounded, float dashOn)` 的思路很清楚：
 
-- GLSL 行数：168
-- GLSL 字节数：7905
-- 主要函数名：`DrawOutline`, `DrawOutlinePix`, `DrawPoint`, `FillLine`, `FillLineDash`, `FillLinePix`, `LineDistField`, `mainImage`, `repeat`
+1. 先根据端点 `pA/pB` 得到线段中点 `mid`、方向向量 `unit`、长度 `lenD` 和垂直方向 `perp`。
+2. 把当前像素 `uv` 投影到线段局部坐标：`dpx` 是沿线方向距离，`dpy` 是垂直线段方向距离。
+3. `distx` 描述超过线段长度端点的距离，`disty` 描述超过线宽的距离。
+4. `length(vec2(max(0, distx), max(0, disty))) - rounded` 负责圆角区域，`min(dist, max(distx, disty))` 则把内部矩形和圆角外部组合成统一 SDF。
+5. 如果启用 dash，就用 `repeat(dpx/dashScale + iTime)` 生成沿线方向的三角波，并通过 `max` 和原线段距离场相交，切出虚线段。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 0
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 1
-- lightingMentions: 0
-- derivativeMentions: 10
+抗锯齿来自导数。像素单位函数里先取 `scale = abs(dFdy(uv).y)`，把用户输入的像素线宽换算到当前 UV 空间；最终用 `saturate(df / scale)` 把 SDF 距离变成覆盖率。UV 单位函数则直接用 `abs(dFdy(uv).y)` 作为边缘宽度。这个设计让同一套距离场可以同时服务“1 像素线”和“0.5 UV 宽的粗线”。
 
-Pass 结构如下：
+描边的写法也值得学：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+```glsl
+saturate((abs(df + outlineThick) - outlineThick) / scale)
+```
+
+它不是重新画两条线，而是对距离场做绝对值带状选择，得到距离边界一定范围内的 outline。圆点调试函数 `DrawPoint` 用另一种距离衰减方式标出端点，方便检查端点位置和形状是否一致。
+
+`mainImage` 只是测试场。它把屏幕坐标转成方形 UV，再用旋转的端点构造各种样例：1 像素细线、1 像素圆角矩形描边、方角矩形描边、粗圆端点描边、方端虚线、圆端虚线、圆形 outline，以及若干端点标记。最后减去蓝色网格线，帮助观察抗锯齿和像素对齐。
 
 ## 重写简介
 
-Glorious Line Algorithm 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 SDF / distance field。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个面向实用绘制的 2D SDF 线段库示例。它用 `LineDistField` 将任意端点线段转换到局部坐标，统一处理线宽、长度、圆角端点和虚线切分，再通过导数 `dFdy` 把距离场转成抗锯齿覆盖率。包装函数分别提供像素单位线、UV 单位线、填充线、描边线和虚线，`mainImage` 则把这些能力摆成测试板。
+
+在学习地图里，它适合放在“2D SDF 图形与 UI 绘制”分支。相比复杂场景，它更像一个可以直接搬进工具、调试界面和游戏 HUD 的基础组件。
+
+## 教学拆解
+
+建议按五步读：
+
+1. 先读 `LineDistField` 的局部坐标变换。理解 `unit/perp` 后，任意方向线段都会变成“沿 x 的胶囊/矩形”。
+2. 再读 `distx/disty`。它们分别控制线段端点方向和线宽方向，是方端点、圆端点和圆角矩形的共同基础。
+3. 再读 dash 逻辑。虚线不是多个小线段循环画出来，而是把沿线距离送进周期函数，再与原 SDF 相交。
+4. 再读 `FillLinePix` 和 `FillLine` 的区别。前者把像素单位换算成 UV 单位，适合 UI 细线；后者直接使用 UV 尺度，适合几何图形。
+5. 最后读 `DrawOutline`。描边可以看作距离场的一条带，而不是独立几何。
+
+练习时可以先删掉 `mainImage` 中大部分测试，只保留一条 `FillLinePix`；随后改变 `rounded` 从 0 到 `thick.y`，观察方端点如何变成圆端点；最后开启 `FillLineDash`，观察 `dashScale` 与线宽的关系。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
+- 任意方向线段可以先投影到局部坐标，再当作轴对齐矩形/胶囊处理。
+- 把圆角半径限制在 `thick.y` 内，可以防止圆角超过线宽导致形状翻转。
+- 用 `dFdy` 做覆盖率尺度，可以让线条在不同分辨率下保持平滑边缘。
+- 描边、虚线、圆端点都能作为同一个 SDF 的变体，而不需要维护多套绘制函数。
+- 端点调试标记对这类几何工具很有价值，能快速发现坐标和单位问题。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000140-4tc3DX-Glorious_Line_Algorithm/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/4tc3DX-Glorious_Line_Algorithm.md`
-- Local folder: `assets/love-top-1000/000140-4tc3DX-Glorious_Line_Algorithm`
-- Thumbnail: `assets/love-top-1000/000140-4tc3DX-Glorious_Line_Algorithm/thumbnail.jpg`
+- 作者注释里也提示 outline 形状可能仍有小 bug，实际工程使用前要按目标场景测试。
+- `dFdy(uv).y` 假设局部尺度较规整，复杂非均匀变换下可能需要更稳健的 `fwidth`。
+- 这是 2D 屏幕图形工具，不是 3D SDF raymarching 场景。
+- 许可为 CC0，是当前知识库里比较适合作为可复用代码范例的条目。

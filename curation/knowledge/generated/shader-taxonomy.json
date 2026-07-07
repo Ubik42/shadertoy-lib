@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T14:12:44.408Z",
+  "generated_at": "2026-07-07T14:17:50.257Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
   "counts": {
     "primary_visual": {
       "visual": 1000,
-      "visual.abstract-pattern": 153,
+      "visual.abstract-pattern": 152,
       "visual.abstract-pattern.fractal": 44,
-      "visual.abstract-pattern.geometry-array": 54,
+      "visual.abstract-pattern.geometry-array": 53,
       "visual.abstract-pattern.glow-neon-abstract": 4,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
       "visual.abstract-pattern.noise-texture": 19,
@@ -56,50 +56,50 @@
       "visual.postprocess-media.crt-vhs-glitch": 8,
       "visual.postprocess-media.pixel-ascii-lofi": 16,
       "visual.postprocess-media.watercolor-sketch-stylization": 14,
-      "visual.ui-game-education": 171,
+      "visual.ui-game-education": 172,
       "visual.ui-game-education.font-text": 36,
       "visual.ui-game-education.game": 10,
       "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 4,
-      "visual.ui-game-education.tutorial-reference": 115
+      "visual.ui-game-education.tutorial-reference": 116
     },
     "all_paths": {
-      "technique": 9230,
-      "technique.geometry": 1257,
+      "technique": 9238,
+      "technique.geometry": 1259,
       "technique.geometry.analytic-intersection": 165,
-      "technique.geometry.curve-segment": 138,
+      "technique.geometry.curve-segment": 140,
       "technique.geometry.heightfield": 83,
-      "technique.geometry.sdf-raymarching": 764,
-      "technique.geometry.two-d-sdf": 56,
+      "technique.geometry.sdf-raymarching": 763,
+      "technique.geometry.two-d-sdf": 57,
       "technique.geometry.voxel-grid": 51,
-      "technique.media-input": 1294,
+      "technique.media-input": 1297,
       "technique.media-input.cubemap": 96,
       "technique.media-input.keyboard": 87,
       "technique.media-input.mic-webcam": 52,
       "technique.media-input.mouse": 246,
-      "technique.media-input.music-fft": 210,
+      "technique.media-input.music-fft": 211,
       "technique.media-input.sound-pass": 43,
-      "technique.media-input.texture-sampling": 460,
+      "technique.media-input.texture-sampling": 462,
       "technique.media-input.video": 100,
-      "technique.postprocess": 851,
-      "technique.postprocess.antialiasing": 145,
+      "technique.postprocess": 853,
+      "technique.postprocess.antialiasing": 146,
       "technique.postprocess.bloom-glow": 205,
       "technique.postprocess.blur-gaussian-bokeh": 195,
       "technique.postprocess.chromatic-rgb-shift": 51,
-      "technique.postprocess.crt-glitch-scanline": 34,
+      "technique.postprocess.crt-glitch-scanline": 35,
       "technique.postprocess.tonemapping": 221,
-      "technique.procedural-signal": 1427,
+      "technique.procedural-signal": 1425,
       "technique.procedural-signal.domain-warp": 41,
       "technique.procedural-signal.fbm": 204,
       "technique.procedural-signal.fractal-folding": 180,
       "technique.procedural-signal.hash-random": 372,
-      "technique.procedural-signal.noise": 559,
+      "technique.procedural-signal.noise": 557,
       "technique.procedural-signal.voronoi-cellular": 71,
-      "technique.rendering-material": 1431,
-      "technique.rendering-material.normal-shadow-ao": 520,
+      "technique.rendering-material": 1434,
+      "technique.rendering-material.normal-shadow-ao": 522,
       "technique.rendering-material.path-tracing": 91,
       "technique.rendering-material.pbr-brdf": 63,
-      "technique.rendering-material.reflection-refraction-fresnel": 321,
+      "technique.rendering-material.reflection-refraction-fresnel": 322,
       "technique.rendering-material.subsurface-scattering": 54,
       "technique.rendering-material.volumetric-rendering": 382,
       "technique.runtime": 2154,
@@ -121,9 +121,9 @@
       "technique.state-simulation.reaction-diffusion": 10,
       "technique.state-simulation.temporal-accumulation": 98,
       "visual": 1000,
-      "visual.abstract-pattern": 153,
+      "visual.abstract-pattern": 152,
       "visual.abstract-pattern.fractal": 44,
-      "visual.abstract-pattern.geometry-array": 54,
+      "visual.abstract-pattern.geometry-array": 53,
       "visual.abstract-pattern.glow-neon-abstract": 4,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
       "visual.abstract-pattern.noise-texture": 19,
@@ -170,12 +170,12 @@
       "visual.postprocess-media.crt-vhs-glitch": 8,
       "visual.postprocess-media.pixel-ascii-lofi": 16,
       "visual.postprocess-media.watercolor-sketch-stylization": 14,
-      "visual.ui-game-education": 171,
+      "visual.ui-game-education": 172,
       "visual.ui-game-education.font-text": 36,
       "visual.ui-game-education.game": 10,
       "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 4,
-      "visual.ui-game-education.tutorial-reference": 115
+      "visual.ui-game-education.tutorial-reference": 116
     }
   },
   "records": [
@@ -61365,7 +61365,7 @@
     {
       "id": "Wts3DB",
       "name": "Synth waves",
-      "zh_subtitle": "程序化水体或海面效果",
+      "zh_subtitle": "由 simplex noise 驱动的彩色波形线场 shader",
       "author": "avin",
       "likes": 142,
       "sequence": 703,
@@ -61374,24 +61374,39 @@
       "primary_visual_path": "visual.nature.water.ocean-sea",
       "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
       "secondary_paths": [
+        "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
+        "technique.media-input.music-fft",
+        "technique.postprocess.antialiasing",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
+        "technique.rendering-material.normal-shadow-ao",
+        "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview"
       ],
       "secondary_label_paths": [
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览"
       ],
       "all_paths": [
+        "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
+        "technique.media-input.music-fft",
+        "technique.postprocess.antialiasing",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
+        "technique.rendering-material.normal-shadow-ao",
+        "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "visual.nature.water.ocean-sea"
       ],
@@ -61400,21 +61415,32 @@
         "visual_score": 26,
         "matched_terms": [
           "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
+          "music|FFT|spectrum|音频|频谱",
+          "topic:audio-sound",
+          "antialias|AA|FXAA|抗锯齿",
+          "topic:postprocessing",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
+          "reflection|refraction|fresnel|reflect|refract|反射|折射",
+          "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机",
-          "noise|simplex|perlin|value noise|噪声"
+          "noise|simplex|perlin|value noise|噪声",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "water-terrain-nature",
           "lighting-materials",
+          "postprocessing",
           "patterns-geometry",
           "audio-sound",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "lines",
@@ -61428,7 +61454,7 @@
         },
         "input_types": {},
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_simplex_noise_wave_contours_deep"
       }
     },
     {
@@ -63864,48 +63890,58 @@
     {
       "id": "4tc3DX",
       "name": "Glorious Line Algorithm",
-      "zh_subtitle": "图像后处理或屏幕滤镜效果",
+      "zh_subtitle": "面向实用绘制的 2D SDF 线段库示例",
       "author": "otaviogood",
       "likes": 140,
       "sequence": 730,
       "source_url": "https://www.shadertoy.com/view/4tc3DX",
       "document_path": "curation/deep-generated/shaders/4tc3DX-Glorious_Line_Algorithm.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
+        "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
+        "technique.geometry.two-d-sdf",
+        "technique.media-input.texture-sampling",
         "technique.postprocess.antialiasing",
-        "technique.procedural-signal.noise",
         "technique.runtime.complete-preview"
       ],
       "secondary_label_paths": [
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/几何生成/2D SDF 图形",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/抗锯齿",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览"
       ],
       "all_paths": [
+        "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
+        "technique.geometry.two-d-sdf",
+        "technique.media-input.texture-sampling",
         "technique.postprocess.antialiasing",
-        "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
-        "visual.abstract-pattern.geometry-array"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.45,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 0,
+        "visual_score": 36,
         "matched_terms": [
-          "fallback:default-visual",
+          "教程|课件|技法图鉴|函数|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
           "antialias|AA|FXAA|抗锯齿",
           "topic:postprocessing",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "noise|simplex|perlin|value noise|噪声"
+          "texture (|textureLod|纹理采样|贴图",
+          "topic:texture-media",
+          "segment|bezier|curve|line distance|线段距离|曲线",
+          "2D SDF|二维 SDF|sdCircle|sdBox|shape function|glyph"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
-          "lighting-materials",
           "postprocessing",
+          "interaction-game-ui",
           "texture-media"
         ],
         "shadertoy_tags": [
@@ -63922,7 +63958,7 @@
         },
         "input_types": {},
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_glorious_line_sdf_cc0_deep"
       }
     },
     {
@@ -66956,7 +66992,7 @@
     {
       "id": "Mt2GWD",
       "name": "96-bit 8x12 Font",
-      "zh_subtitle": "文字、UI 或交互游戏类 shader",
+      "zh_subtitle": "无纹理 8x12 位图字体 shader",
       "author": "Flyguy",
       "likes": 136,
       "sequence": 765,
@@ -66965,18 +67001,21 @@
       "primary_visual_path": "visual.ui-game-education.font-text",
       "primary_visual_label_path": "主分类/UI_游戏_教学/字体_文字",
       "secondary_paths": [
-        "technique.geometry.sdf-raymarching",
-        "technique.procedural-signal.noise",
+        "technique.media-input.texture-sampling",
+        "technique.postprocess.crt-glitch-scanline",
+        "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview"
       ],
       "secondary_label_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/音视频与输入/纹理采样",
+        "技术实现/后处理/CRT_Glitch_扫描线",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/可完整预览"
       ],
       "all_paths": [
-        "technique.geometry.sdf-raymarching",
-        "technique.procedural-signal.noise",
+        "technique.media-input.texture-sampling",
+        "technique.postprocess.crt-glitch-scanline",
+        "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
         "visual.ui-game-education.font-text"
       ],
@@ -66985,16 +67024,22 @@
         "visual_score": 32,
         "matched_terms": [
           "字体|文字|font|text|alphabet|string|matrix rain|digital rain|代码雨|字符雨",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf",
-          "noise|simplex|perlin|value noise|噪声"
+          "CRT|glitch|scanline|VHS|VCR|故障|扫描线",
+          "topic:postprocessing",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "topic:lighting-materials",
+          "texture (|textureLod|纹理采样|贴图",
+          "topic:texture-media"
         ],
         "topics": [
-          "raymarching-sdf",
+          "shader-fundamentals",
           "lighting-materials",
+          "postprocessing",
+          "patterns-geometry",
           "interaction-game-ui",
           "texture-media",
-          "optimization-code-golf"
+          "optimization-code-golf",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "bits",
@@ -67008,7 +67053,7 @@
         },
         "input_types": {},
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_bitpacked_font_8x12_deep"
       }
     },
     {

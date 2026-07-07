@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：已深读 37，结构化草稿 9，其他生成/未知 0
+- 整理质量：已深读 38，结构化草稿 8，其他生成/未知 0
 
 高频辅助技术：
 
@@ -1010,7 +1010,7 @@ Voronoi - smooth 是一个Voronoi - smooth 相关的程序视觉效果。代码�
 
 **对照阅读**
 
-#927 Beautypi / Beautypi 相关的程序视觉效果、#944 Snowy / 程序化自然地形或植被场景、#126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
+#927 Beautypi / Beautypi 相关的程序视觉效果、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#944 Snowy / 程序化自然地形或植被场景、#126 Voronoise / Voronoi 与噪声之间的连续泛化函数
 
 **边界与注意**
 
@@ -1166,7 +1166,7 @@ Voronoi - metrics 是一个Voronoi - metrics 相关的程序视觉效果。代�
 
 **对照阅读**
 
-#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果、#974 Noise Holes / Noise Holes 相关的程序视觉效果、#944 Snowy / 程序化自然地形或植被场景、#703 Synth waves / 程序化水体或海面效果
+#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果、#974 Noise Holes / Noise Holes 相关的程序视觉效果、#944 Snowy / 程序化自然地形或植被场景、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader
 
 **边界与注意**
 
@@ -1246,7 +1246,7 @@ Voronoi - metrics 是一个Voronoi - metrics 相关的程序视觉效果。代�
 
 **对照阅读**
 
-#681 Blocks / 纹理化二维 Voronoi 方块 shader、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#117 Warping - procedural 1 / 经典二维域扭曲纹理、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
+#681 Blocks / 纹理化二维 Voronoi 方块 shader、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#117 Warping - procedural 1 / 经典二维域扭曲纹理、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader
 
 **边界与注意**
 
@@ -1511,7 +1511,7 @@ Image pass 的核心是 Cells(p, move, numCells, count, blur)。它在当前网�
 
 **对照阅读**
 
-#126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#535 Rounded Voronoi Borders / 圆角 Voronoi 边界材质、#681 Blocks / 纹理化二维 Voronoi 方块 shader、#412 Vorocracks marble / Voronoi 裂纹 marble 纹理
+#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#535 Rounded Voronoi Borders / 圆角 Voronoi 边界材质、#681 Blocks / 纹理化二维 Voronoi 方块 shader
 
 **边界与注意**
 
@@ -1705,7 +1705,7 @@ sqrt(16*x*y*(1-x)*(1-y)) 是便宜的方形 cell 中心窗函数。；先累积�
 
 **对照阅读**
 
-#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#634 Rorschach test / 镜像阈值噪声生成墨迹图案的 shader、#106 Digital Brain / Voronoi 科技网络纹理、#126 Voronoise / Voronoi 与噪声之间的连续泛化函数
+#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#634 Rorschach test / 镜像阈值噪声生成墨迹图案的 shader、#106 Digital Brain / Voronoi 科技网络纹理、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader
 
 **边界与注意**
 
@@ -1823,7 +1823,7 @@ Snowy 是一个程序化自然地形或植被场景。代码结构属于 single 
 
 **对照阅读**
 
-#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#703 Synth waves / 程序化水体或海面效果、#861 Gradient Flow / 程序化水体或海面效果、#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果
+#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#861 Gradient Flow / 程序化水体或海面效果、#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果
 
 **边界与注意**
 
@@ -1835,27 +1835,27 @@ Snowy 是一个程序化自然地形或植被场景。代码结构属于 single 
 
 补写时先打开本地 GLSL 和预览结果，重点 核对 cellular2x2、fbm、mainImage、mod289、permute、snoise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
-### #703 Synth waves / 程序化水体或海面效果
+### #703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader
 
 - 原站：https://www.shadertoy.com/view/Wts3DB
 - 深读：[doc](../../../deep-generated/shaders/Wts3DB-Synth_waves.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_simplex_noise_wave_contours_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Synth waves 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 hash33、mainImage、simplex_noise 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个由 simplex noise 驱动的彩色波形线场 shader。它在单 Image pass 中取 3D simplex noise 的横向切片，把每个切片转成一条随时间滑动的曲线，再用两个 smoothstep 的差值画出抗锯齿窄带线条。20 条曲线按高度偏移排列，并用 mask 裁切制造层叠遮挡，最后按曲线编号映射彩虹色。 在学习地图里，它适合作为“短小抽象 shader”样本：没有资源依赖，没有复杂 pass，几乎所有画面都能从三件事解释清楚：噪声、窄带距离、颜色相位。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm。 - GLSL 行数：65 - GLSL 字节数：1898 - 主要函数名：hash33, mainImage, simplex_noise - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 1 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 hash33、mainImage、simplex_noise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+源码只有 65 行，是一个很适合作为“短 shader 如何组织图案”的案例。开头定义了 COUNT 20.，表示要画 20 条左右的波线；COL_BLACK 定义背景色；SF 是按较短屏幕边计算的像素级抗锯齿尺度；SS(l,s) 用反向 smoothstep 生成细线边缘；hue(h) 把 0..1 的相位映射成彩虹色。 hash33 和 simplex_noise 是 3D simplex noise 实现。这里使用 3D 噪声不是为了三维空间，而是为了把时间作为噪声坐标的一部分。mainImage 中的 t = iTime * .5 会推进噪声场，让波形随时间缓慢滑动。 主循环从 COUNT 向 0 递减。每一层的曲线高度来自： 这行可以拆成三部分理解：uv.x 负责横向位置，t + i*.15 让不同曲线取噪声场里的不同切片，(.5/COUNT)*i + .25 给每条曲线一个基础高度偏移。因为 uv * vec2(2., 0.) 把 uv.y 归零，曲线形状只随 x 和时间变化，不会产生真正的二维纹理面。 细线由两个平滑阶跃相减得到： 可以把 edge 理解成曲线中心线的高度，edge + .005 是线的另一侧边界。两个 mask 相减后只留下很窄的一条带。随后： 这一段给多条线制造遮挡感。新的线加入前，已有 mask 会被当前曲线附近裁掉一点，于是线条之间不是完全透明叠加，而像层层覆盖的波形带。if(mi > 0.) col = hue(i/COUNT).rgb; 则让当前像素采用对应曲线的彩虹色。 最终 mix(COL_BLACK, col, m) 把 mask 外区域保持为深色背景，mask 内区…
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；Hash、随机、噪声与 fBM：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/fBM_多层噪声
+用 3D noise 的第三维承载时间，可以让 2D 曲线平滑动画。；用两个 smoothstep 相减画窄带线，比直接判断距离更容易抗锯齿。；用循环编号控制基础高度和色相，可以快速生成规则但不呆板的多线图案。；对已有 mask 做裁切再叠加新线，可以制造线条互相覆盖的空间感。
 
 **学习动作**
 
@@ -1865,17 +1865,13 @@ Synth waves 是一个程序化水体或海面效果。代码结构属于 single 
 
 **对照阅读**
 
-#944 Snowy / 程序化自然地形或植被场景、#861 Gradient Flow / 程序化水体或海面效果、#927 Beautypi / Beautypi 相关的程序视觉效果、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡
+#944 Snowy / 程序化自然地形或植被场景、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000142-Wts3DB-Synth_waves/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 hash33、mainImage、simplex_noise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 源码未看到明确许可声明，复用时需要按项目规则做授权过滤。
+- 画面是抽象波形，不包含真实音频输入；不要误归为音频可视化或水体模拟。
+- col 只在当前像素命中某条线时被赋值，当前写法依赖 mask 区域使用，移植时最好显式初始化颜色。
 
 ### #861 Gradient Flow / 程序化水体或海面效果
 
@@ -1907,7 +1903,7 @@ Gradient Flow 是一个程序化水体或海面效果。代码结构属于 singl
 
 **对照阅读**
 
-#944 Snowy / 程序化自然地形或植被场景、#703 Synth waves / 程序化水体或海面效果、#927 Beautypi / Beautypi 相关的程序视觉效果、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
+#944 Snowy / 程序化自然地形或植被场景、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#927 Beautypi / Beautypi 相关的程序视觉效果、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
 
 **边界与注意**
 
@@ -1949,7 +1945,7 @@ Beautypi 是一个Beautypi 相关的程序视觉效果。代码结构属于 sing
 
 **对照阅读**
 
-#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果、#944 Snowy / 程序化自然地形或植被场景、#703 Synth waves / 程序化水体或海面效果、#861 Gradient Flow / 程序化水体或海面效果
+#906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果、#944 Snowy / 程序化自然地形或植被场景、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#861 Gradient Flow / 程序化水体或海面效果
 
 **边界与注意**
 
