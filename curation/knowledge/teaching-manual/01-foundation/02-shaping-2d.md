@@ -61,7 +61,7 @@
 | #813 [SIG15] sigmoids n sines / 纯数学 2D procedural 条目 | 已深读，建议二次审计（reviewed_visual_and_code_sigmoids_sines_2d） | 一个纯数学 2D procedural 条目。它的重点是用 sigmoid 限幅、sine 相位组、手写递归式变量依赖和多采样时间偏移，制造类似反馈/液体的迷幻结构，而不需要真正的 buffer feedback。 | [doc](../../../deep-generated/shaders/ltfXzj-_SIG15_sigmoids_n_sines.md) |
 | #221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个六边形平面层叠出来的霓虹隧道 shader。它用 hex tiling 生成蜂窝单元，再沿视线穿过多层发光平面，最后用方向模糊增强速度感和 bloom，形成彩色发光的六边形 marching 效果。 | [doc](../../../deep-generated/shaders/NdKyDw-Hex_marching.md) |
 | #487 Jeweled Vortex / 以复平面/极坐标幂变换为核心的 2D 数学漩涡 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个以复平面/极坐标幂变换为核心的 2D 数学漩涡。它用指数参数控制 zoom 和螺旋密度，结合 ceil 分段、三角调制和颜色映射，生成宝石点阵般的 vortex。 | [doc](../../../deep-generated/shaders/fdjfDc-Jeweled_Vortex.md) |
-| #153 square wave / Fourier epicycle 方波/三角波构造示意 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 Fourier epicycle 方波/三角波构造示意 shader。它叠加奇次谐波圆周运动，用 1/i 半径形成方波、1/i^2 半径形成三角波，并把串联圆运动的末端轨迹延伸成右侧的波形曲线，展示方波近似与振铃。 | [doc](../../../deep-generated/shaders/4tXSzM-square_wave.md) |
+| #586 A Spiral of Circles / 极简螺旋圆点动画 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个极简螺旋圆点动画 shader。它遍历 63 个圆，根据序号和时间计算旋转角、径向偏移和半径，用最小圆 SDF 画出螺旋点阵，并按局部 x 方向给圆边加橙蓝色差。 | [doc](../../../deep-generated/shaders/Md2yWR-A_Spiral_of_Circles.md) |
 
 本章学习目标：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 2，二次审计候选 14
+- 整理质量：初次深读 58，二次复查 3，二次审计候选 14
 
 高频辅助技术：
 
@@ -1285,7 +1285,7 @@ sin(k * scalarField) 的零交叉可以快速生成等值线。；fwidth 是屏�
 - 深读：[doc](../../../deep-generated/shaders/4tXSzM-square_wave.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、音乐 FFT、Blur_Gaussian_Bokeh、可完整预览、时间累积
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1309,7 +1309,7 @@ Fourier series 可以用一串 epicycle 圆直观可视化。；奇次谐波半�
 
 **对照阅读**
 
-#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#813 [SIG15] sigmoids n sines / 纯数学 2D procedural 条目、#364 Pretty Hip / 极简 2D 菱形方格动效
+#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#364 Pretty Hip / 极简 2D 菱形方格动效、#959 Light Circles / 19 行极简日食 halo shader
 
 **边界与注意**
 
@@ -1800,7 +1800,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 
 **对照阅读**
 
-#706 wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader、#364 Pretty Hip / 极简 2D 菱形方格动效、#586 A Spiral of Circles / 极简螺旋圆点动画 shader、#141 Discoteq 2 / 18 行的极简发光线条 shader
+#706 wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader、#364 Pretty Hip / 极简 2D 菱形方格动效、#153 square wave / Fourier epicycle 方波/三角波构造示意 shader、#586 A Spiral of Circles / 极简螺旋圆点动画 shader
 
 **边界与注意**
 
@@ -2215,7 +2215,7 @@ fract 方格坐标加中心距离相位，能快速做可循环的网格波纹�
 
 **对照阅读**
 
-#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#694 Favela / “六边形网格里的等距城市生成器”、#442 Ring Twister / 完全 2D 的扭转环带 shader
+#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#153 square wave / Fourier epicycle 方波/三角波构造示意 shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#694 Favela / “六边形网格里的等距城市生成器”
 
 **边界与注意**
 
@@ -2404,7 +2404,7 @@ Light Circles 是一个 19 行极简日食 halo shader。它用 distance(normali
 
 **对照阅读**
 
-#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#552 Waves / 极简发光波形 shader、#841 Deform - square tunnel / 2D 方形 tunnel 平面变形 shader、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader
+#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#153 square wave / Fourier epicycle 方波/三角波构造示意 shader、#552 Waves / 极简发光波形 shader、#841 Deform - square tunnel / 2D 方形 tunnel 平面变形 shader
 
 **边界与注意**
 

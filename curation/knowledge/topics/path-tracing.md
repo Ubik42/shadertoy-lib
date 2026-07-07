@@ -1,7 +1,7 @@
 # Path Tracing / Ray Tracing
 
 - Topic ID: `path-tracing`
-- Indexed shaders: 105
+- Indexed shaders: 107
 - Query: `npm run knowledge:query -- --topic=path-tracing --limit=12`
 
 ## Learning Use
@@ -21,6 +21,8 @@
 | Abstract Glassy Field | 发热玻璃 blob 通道 | `4ttGDH` | Shane | 357 | [doc](../../deep-generated/shaders/4ttGDH-Abstract_Glassy_Field.md) | 一个发热玻璃 blob 通道。它用路径引导的三维正弦场构造有机团块，用 raymarch 命中表面并在接近表面时累积 glow，再以伪环境映射、反射折射、高光和红紫配色做出热熔玻璃般的抽象空间。 |
 | Greek Temple | 程序希腊神庙场景 | `ldScDh` | iq | 357 | [doc](../../deep-generated/shaders/ldScDh-Greek_Temple.md) | 一个程序希腊神庙场景。它用 SDF 重复柱廊、台阶、屋顶和石块，用纹理地形和 false perspective 构造远处海岛，再通过手工调制的太阳、AO、反弹光、阴影和天空雾把建筑合成到暖色山海景观中。 |
 | Inside the mandelbulb II | CC0 的玻璃 Mandelbulb 内外边界渲染 | `mtScRc` | mrange | 330 | [doc](../../deep-generated/shaders/mtScRc-Inside_the_mandelbulb_II.md) | 一个 CC0 的玻璃 Mandelbulb 内外边界渲染。Buffer A 用 power-8 Mandelbulb distance estimator 进行多次 bounce raymarch，结合 Fresnel、反射、吸收和 ACES/sRGB 输出生成半透明分形体；Image pas... |
+| Spout | 折射水柱 raymarch 实验 | `lsXGzH` | P_Malin | 305 | [doc](../../deep-generated/shaders/lsXGzH-Spout.md) | 一个折射水柱 raymarch 实验。它用 SDF 建出砖墙、管口、地面水槽和由运动学抛物线变形的透明水流，再用反射、双面折射、Fresnel、吸收、阴影和 AO 让水柱扭曲并反射周围环境。 |
+| Old watch (IBL) | 多 pass 的 PBR 怀表静物 shader | `lscBW4` | reinder | 283 | [doc](../../deep-generated/shaders/lscBW4-Old_watch_IBL_.md) | 一个多 pass 的 PBR 怀表静物 shader。几何由 Common 中的 SDF 怀表、表链、铅笔和桌面组成，材质由 albedo、roughness、metallic 和 AO 控制；Image pass 使用 cubemap IBL、Fresnel、BRDF LUT 和玻璃反射渲染... |
 | Red Crash - Procedural GFX | 程序化科幻坠毁场景 | `ssBGRG` | NuSan | 278 | [doc](../../deep-generated/shaders/ssBGRG-Red_Crash_-_Procedural_GFX.md) | 一个程序化科幻坠毁场景。它用噪声地形、SDF 飞船残骸、烟尘和红色夕阳组合出“飞船坠落后燃烧”的画面，核心价值在于用极少资产生成完整叙事图像，而不是依赖模型或贴图。 |
 | Then and Before - PC4k by Altair | PC 4k intro 式的灰阶多场景 madtracing... | `3ddGzn` | KK | 275 | [doc](../../deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md) | 一个 PC 4k intro 式的灰阶多场景 madtracing shader。它用 bitmask 场景表驱动森林、城市、毁灭、水面和黑色核心等片段，在同一个压缩 map 函数里复用噪声地形、lattice 建筑、vines 藤蔓和 Voronoi 破坏，再用 forward marchi... |
 | Traced Tunnel | 粗糙反射方形隧道 shader | `tdjfDR` | Shane | 271 | [doc](../../deep-generated/shaders/tdjfDR-Traced_Tunnel.md) | 一个粗糙反射方形隧道 shader。它用四个平面构成无限方管，给墙面做方形极坐标纹理和发光格子，再用多次反射 bounce、随机散射、运动模糊和景深制造出类似 path tracing 的玻璃砖隧道。 |
@@ -64,5 +66,3 @@
 | tm gyroid 2 | 双 gyroid 周期曲面 raymarch shader | `tXtyW8` | tubeman | 155 | [doc](../../deep-generated/shaders/tXtyW8-tm_gyroid_2.md) | 一个双 gyroid 周期曲面 raymarch shader。它在原点和 z+PI 两套 gyroid 中取最近层作为材质 id，叠加高频 normal bump、AO、彩色光照、一次反射和 fresnel，形成紫橙色管状空间。 |
 | Multiple Transparency | 手动 ray stack 的多透明物体实验 | `XtyGWD` | P_Malin | 152 | [doc](../../deep-generated/shaders/XtyGWD-Multiple_Transparency.md) | 一个手动 ray stack 的多透明物体实验。它在 Buffer A 中构造反射/折射子光线栈，反向累积颜色和吸收，再由 Image pass 做景深和调色，展示多层玻璃、酒液和高光互相穿透的效果。 |
 | Raytraced Rolling Ball | 实时伪路径追踪走廊场景 | `DstcWn` | Shane | 151 | [doc](../../deep-generated/shaders/DstcWn-Raytraced_Rolling_Ball.md) | Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析球体/盒体求交、程序化 emissive 方格、多跳粗糙反射和 temporal accumulation 生成彩色全局光照，再用深度场景深和硬件 bloom 做最终镜头感。适合学习小场景 path traci... |
-| Single Scattering | 均匀介质单次散射教学 shader | `ltj3zW` | koiava | 149 | [doc](../../deep-generated/shaders/ltj3zW-Single_Scattering.md) | Single Scattering 是一个均匀介质单次散射教学 shader。它在一个含球体、地面和两个球形光源的场景中，用 equiangular sampling 估计沿视线的体积散射，同时对表面做直接光 BRDF 采样，并通过多样本累积实现景深和运动模糊。适合学习体积采样和小光源附近的散... |
-| Path tracing cornellbox with MIS | Cornell Box MIS 路径追踪 shader | `4lfcDr` | cschied | 149 | [doc](../../deep-generated/shaders/4lfcDr-Path_tracing_cornellbox_with_MIS.md) | Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求交、TEA 随机数、余弦半球采样、面积光 next event estimation 和 BRDF/light 双策略 MIS，是学习小型 GLSL path tracer 的高密度参考。 |

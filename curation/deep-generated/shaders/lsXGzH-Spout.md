@@ -37,3 +37,12 @@ deep_status: reviewed_visual_and_code
 - 透明折射成本较高，低质量宏会明显影响结果。
 - 砖墙和水槽是专用 SDF 场景，不是通用材质库。
 
+## 二次复查记录
+
+这篇适合放在“透明 SDF 水体/折射物体”的章节。它很容易被误看成喷泉粒子效果，但源码完全不是粒子系统，而是把水柱作为一个会沿抛物线变形的距离场来 raymarch。这样做的优势是水体天然有连续表面，可以用法线、Fresnel、反射和双面折射来塑造透明材质。
+
+`GetDistanceScene()` 中的水柱先把世界点移到管口局部坐标 `vWaterDomain`，再用 `t=max(x/velocity,0)` 得到沿水流方向的飞行时间，`s=0.5*a*t*t` 把 y 方向下落量扣掉。扣掉抛物线后，水流又变回局部圆柱距离 `length(vWaterDomain.yz)-kPipeRadius`。随后根据速度、沟槽位置和噪声坐标加入表面扰动，并把落地后的 trench water 与喷流合并。
+
+透明渲染是第二个重点。主 ray 用 `Raymarch(..., kTransparency)` 找到透明水面；`GetTransmission()` 先折射进入水体，在 `DOUBLE_SIDED_TRANSPARENCY` 下继续用 `kInverseTransparency` 找到背面，再从背面折射出去采样场景颜色。传播距离还用于吸收，让水柱内部有轻微染色/衰减。`GetReflection()` 走反射 ray，最终用 Schlick/Fresnel 在反射、透射和局部高光之间混合。
+
+手册中可把它和 `Buoy`、`RiverScape` 区分：`Buoy` 讲水面与物体交互，`RiverScape` 讲 path traced 水面 BSDF，`Spout` 讲透明 SDF 体的进出界面追踪。复用时最该保留的是“先用运动学路径改写局部坐标，再在局部坐标里造水体 SDF”的思路；如果要真实喷泉，则还需要粒子、断裂水滴或流体模拟。

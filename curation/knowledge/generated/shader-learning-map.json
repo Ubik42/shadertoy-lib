@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:23:57.738Z",
+  "generated_at": "2026-07-07T17:26:43.638Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -19990,6 +19990,7 @@
         "raymarching-sdf",
         "water-terrain-nature",
         "lighting-materials",
+        "path-tracing",
         "simulation-fluid",
         "interaction-game-ui",
         "texture-media",
@@ -20103,9 +20104,9 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "natural.water-ocean",
-            "score": 8,
-            "reason": "水体/地形 topic"
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "路径追踪工程 topic"
           }
         ],
         "manual_reasons": [
@@ -20524,6 +20525,7 @@
       "likes": 303,
       "topics": [
         "shader-fundamentals",
+        "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
         "visual-composition"
@@ -20627,9 +20629,9 @@
             "reason": "文本强调性能/短代码"
           },
           {
-            "chapter": "composition.style-illustration",
-            "score": 8,
-            "reason": "构图风格 topic"
+            "chapter": "material.normals-shadows-ao",
+            "score": 10,
+            "reason": "光照材质 topic"
           }
         ],
         "manual_reasons": [
@@ -22440,10 +22442,12 @@
       "document_path": "curation/deep-generated/shaders/ldfyzl-Rainier_mood.md",
       "likes": 290,
       "topics": [
+        "shader-fundamentals",
         "procedural-noise",
         "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
+        "multi-pass-feedback",
         "simulation-fluid",
         "patterns-geometry",
         "interaction-game-ui",
@@ -23394,10 +23398,12 @@
       "topics": [
         "raymarching-sdf",
         "lighting-materials",
+        "path-tracing",
         "multi-pass-feedback",
         "patterns-geometry",
         "interaction-game-ui",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "material.pbr-brdf",
       "primary_chapter_title": "PBR、BRDF、粗糙度与金属度",
@@ -23491,6 +23497,11 @@
           },
           {
             "chapter": "material.pbr-brdf",
+            "score": 5,
+            "reason": "真实感渲染 topic"
+          },
+          {
+            "chapter": "material.pbr-brdf",
             "score": 22,
             "reason": "技术是 PBR/BRDF"
           },
@@ -23503,11 +23514,6 @@
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
           }
         ],
         "manual_reasons": [

@@ -11,10 +11,10 @@
     "p2": 321
   },
   "counts_by_category": {
-    "complex-technique": 279,
-    "second-pass-reviewed": 218,
+    "complex-technique": 280,
+    "second-pass-reviewed": 223,
+    "multi-pass-feedback": 200,
     "top-200-audit": 200,
-    "multi-pass-feedback": 199,
     "preview-capability-gap": 124,
     "media-runtime-audit": 119,
     "missing-media": 73,
@@ -5020,228 +5020,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "lsXGzH",
-      "name": "Spout",
-      "zh_subtitle": "折射水柱 raymarch 实验",
-      "author": "P_Malin",
-      "likes": 305,
-      "sequence": 149,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 149).",
-        "Simulation / fluid topic needs second-pass explanation."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lsXGzH",
-      "document_path": "curation/deep-generated/shaders/lsXGzH-Spout.md",
-      "local_folder": "assets/love-top-1000/000305-lsXGzH-Spout",
-      "render_sample": "artifacts/render-samples/lsXGzH-Spout.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "water-terrain-nature",
-        "lighting-materials",
-        "simulation-fluid",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4tXSzM",
-      "name": "square wave",
-      "zh_subtitle": "Fourier epicycle 方波/三角波构造示意 shader",
-      "author": "mmalex",
-      "likes": 303,
-      "sequence": 153,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 153).",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4tXSzM",
-      "document_path": "curation/deep-generated/shaders/4tXSzM-square_wave.md",
-      "local_folder": "assets/love-top-1000/000303-4tXSzM-square_wave",
-      "render_sample": "artifacts/render-samples/4tXSzM-square_wave.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "postprocessing",
-        "multi-pass-feedback",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4tByz3",
-      "name": "Ladybug",
-      "zh_subtitle": "高度手工建模的 IQ 微距 SDF 场景",
-      "author": "iq",
-      "likes": 298,
-      "sequence": 155,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 155).",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4tByz3",
-      "document_path": "curation/deep-generated/shaders/4tByz3-Ladybug.md",
-      "local_folder": "assets/love-top-1000/000298-4tByz3-Ladybug",
-      "render_sample": "artifacts/render-samples/4tByz3-Ladybug.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ldfyzl",
-      "name": "Rainier mood",
-      "zh_subtitle": "用哈希网格生成雨滴涟漪的折射 shader",
-      "author": "Zavie",
-      "likes": 290,
-      "sequence": 167,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 167).",
-        "Simulation / fluid topic needs second-pass explanation."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ldfyzl",
-      "document_path": "curation/deep-generated/shaders/ldfyzl-Rainier_mood.md",
-      "local_folder": "assets/love-top-1000/000290-ldfyzl-Rainier_mood",
-      "render_sample": "artifacts/render-samples/ldfyzl-Rainier_mood.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "simulation-fluid",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "lscBW4",
-      "name": "Old watch (IBL)",
-      "zh_subtitle": "多 pass 的 PBR 怀表静物 shader",
-      "author": "reinder",
-      "likes": 283,
-      "sequence": 174,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 174).",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lscBW4",
-      "document_path": "curation/deep-generated/shaders/lscBW4-Old_watch_IBL_.md",
-      "local_folder": "assets/love-top-1000/000283-lscBW4-Old_watch_IBL_",
-      "render_sample": "artifacts/render-samples/lscBW4-Old_watch_IBL_.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "cubemap": 1,
-        "texture": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "ssBGRG",
@@ -12612,6 +12390,108 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "lsXGzH",
+      "name": "Spout",
+      "zh_subtitle": "折射水柱 raymarch 实验",
+      "author": "P_Malin",
+      "likes": 305,
+      "sequence": 149,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 149).",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lsXGzH",
+      "document_path": "curation/deep-generated/shaders/lsXGzH-Spout.md",
+      "local_folder": "assets/love-top-1000/000305-lsXGzH-Spout",
+      "render_sample": "artifacts/render-samples/lsXGzH-Spout.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "water-terrain-nature",
+        "lighting-materials",
+        "path-tracing",
+        "simulation-fluid",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "lscBW4",
+      "name": "Old watch (IBL)",
+      "zh_subtitle": "多 pass 的 PBR 怀表静物 shader",
+      "author": "reinder",
+      "likes": 283,
+      "sequence": 174,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 174).",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lscBW4",
+      "document_path": "curation/deep-generated/shaders/lscBW4-Old_watch_IBL_.md",
+      "local_folder": "assets/love-top-1000/000283-lscBW4-Old_watch_IBL_",
+      "render_sample": "artifacts/render-samples/lscBW4-Old_watch_IBL_.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "lighting-materials",
+        "path-tracing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 4,
+        "cubemap": 1,
+        "texture": 3
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "ttycWW",
       "name": "Fractured Orb",
       "zh_subtitle": "碎裂透明球体 shader",
@@ -16576,6 +16456,57 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "ldfyzl",
+      "name": "Rainier mood",
+      "zh_subtitle": "用哈希网格生成雨滴涟漪的折射 shader",
+      "author": "Zavie",
+      "likes": 290,
+      "sequence": 167,
+      "priority": "P2",
+      "score": 20,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 167).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ldfyzl",
+      "document_path": "curation/deep-generated/shaders/ldfyzl-Rainier_mood.md",
+      "local_folder": "assets/love-top-1000/000290-ldfyzl-Rainier_mood",
+      "render_sample": "artifacts/render-samples/ldfyzl-Rainier_mood.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "MsSGD1",
       "name": "Hand-drawn Sketch",
       "zh_subtitle": "把简单 SDF 静物渲染成铅笔素描的 shader",
@@ -19061,6 +18992,96 @@
       },
       "input_types": {
         "buffer": 2,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4tXSzM",
+      "name": "square wave",
+      "zh_subtitle": "Fourier epicycle 方波/三角波构造示意 shader",
+      "author": "mmalex",
+      "likes": 303,
+      "sequence": 153,
+      "priority": "P2",
+      "score": 8,
+      "categories": [
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 153).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4tXSzM",
+      "document_path": "curation/deep-generated/shaders/4tXSzM-square_wave.md",
+      "local_folder": "assets/love-top-1000/000303-4tXSzM-square_wave",
+      "render_sample": "artifacts/render-samples/4tXSzM-square_wave.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4tByz3",
+      "name": "Ladybug",
+      "zh_subtitle": "高度手工建模的 IQ 微距 SDF 场景",
+      "author": "iq",
+      "likes": 298,
+      "sequence": 155,
+      "priority": "P2",
+      "score": 8,
+      "categories": [
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 155).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4tByz3",
+      "document_path": "curation/deep-generated/shaders/4tByz3-Ladybug.md",
+      "local_folder": "assets/love-top-1000/000298-4tByz3-Ladybug",
+      "render_sample": "artifacts/render-samples/4tByz3-Ladybug.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 1,
         "texture": 1
       },
       "missing_media_inputs": [],

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:23:57.024Z",
+  "generated_at": "2026-07-07T17:26:42.933Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -13460,6 +13460,7 @@
           "raymarching-sdf",
           "water-terrain-nature",
           "lighting-materials",
+          "path-tracing",
           "simulation-fluid",
           "interaction-game-ui",
           "texture-media",
@@ -13806,6 +13807,7 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "lighting-materials",
           "postprocessing",
           "multi-pass-feedback",
           "visual-composition"
@@ -15093,10 +15095,12 @@
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
+          "shader-fundamentals",
           "procedural-noise",
           "water-terrain-nature",
           "lighting-materials",
           "postprocessing",
+          "multi-pass-feedback",
           "simulation-fluid",
           "patterns-geometry",
           "interaction-game-ui",
@@ -15690,10 +15694,12 @@
         "topics": [
           "raymarching-sdf",
           "lighting-materials",
+          "path-tracing",
           "multi-pass-feedback",
           "patterns-geometry",
           "interaction-game-ui",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "based",

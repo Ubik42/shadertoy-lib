@@ -59,9 +59,9 @@
 | #619 Shuto Highway 83 / 单 pass 程序化城市/高速道路 shader | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3） | Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把城市拆成规则网格 DDA、建筑包围盒 raytrace、建筑内部 SDF、全局高速路 SDF、手写天空和多机位调度，最终在一个 Image pa… | [doc](../../../deep-generated/shaders/XdyyDV-Shuto_Highway_83.md) |
 | #871 Non-Euclidean world / 以 face traversal 和 portal trans... | 已深读，建议二次审计（reviewed_visual_and_code_non_euclidean_keyboard_feedback） | Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的非欧几里得走廊场景。Buffer A 在多个 face 之间追踪射线和相机路径，生成柱体、拱门、地形、水面、激光… | [doc](../../../deep-generated/shaders/WsXcWn-Non-Euclidean_world.md) |
 | #830 Wonderland / 单 pass SDF 童话 diorama | 已深读，建议二次审计（reviewed_visual_and_code_wonderland_sdf_diorama） | 一个单 pass SDF 童话 diorama。它用大量对象级 SDF 函数搭建 Alice/Wonderland 场景，通过 portal plane 在前景世界和传送门世界之间切换，并用 bounding-box bitmask、材质… | [doc](../../../deep-generated/shaders/W3fBR7-Wonderland.md) |
-| #155 Ladybug / 高度手工建模的 IQ 微距 SDF 场景 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个高度手工建模的 IQ 微距 SDF 场景。它用 ellipsoid、capsule/line、smooth boolean 和实例化草叶构建瓢虫、蘑菇、苔藓和草地，Buffer A 完成 raymarch、材质和光照，Image pa… | [doc](../../../deep-generated/shaders/4tByz3-Ladybug.md) |
 | #436 Green Field Diorama / 多 pass 的 stylized SDF diorama | 已深读，建议二次审计（reviewed_visual_and_code） | 一个多 pass 的 stylized SDF diorama。它把树、草、土块、水坑和石头都写成距离场，并通过独立水体 marching、材质 id 着色、bloom 与 ACES tonemap 得到玩具模型感的绿色小场景。 | [doc](../../../deep-generated/shaders/7dSGW1-Green_Field_Diorama.md) |
 | #496 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas... | 已深读，建议二次审计（reviewed_visual_and_code） | 一个把多个 Shadertoy 天气/天空/海面技巧拼成单 pass 的环境系统。当前画面是海面日出，但代码内部实际包含大气散射、云层、海面反射、月亮、星空、极光、彩虹、雨雪和烟花等模块。 | [doc](../../../deep-generated/shaders/cdlyWr-Imposter_Syndrome.md) |
+| #726 ValleyRace / 面向速度感的多 pass 程序场景 | 已深读，建议二次审计（reviewed_visual_and_code_texture_input_motion_blur） | ValleyRace 是一个面向速度感的多 pass 程序场景。它把峡谷地形、UFO SDF、相机追逐路径和 motion blur 拆成主渲染/模糊/后处理三层。相比“单张峡谷图”，它更值得学习的是镜头编排和后处理如何放大飞行速度。 | [doc](../../../deep-generated/shaders/MlKGWK-ValleyRace.md) |
 
 本章学习目标：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
@@ -71,7 +71,7 @@
 - 难度范围：3-5
 - 角色结构：封顶 23，参考 14，核心 9，案例 1
 - 预览能力：完整可预览 34，媒体缺失 7，视觉可预览 6
-- 整理质量：初次深读 47，二次复查 23，二次审计候选 42
+- 整理质量：初次深读 47，二次复查 24，二次审计候选 42
 
 高频辅助技术：
 
@@ -518,7 +518,7 @@ Image pass 超过 1400 行，Sound pass 生成风声。场景由多个成熟模�
 - 深读：[doc](../../../deep-generated/shaders/4tByz3-Ladybug.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、半透明、次表面散射与有机材质、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass buffer 1，image 1；input buffer 1，texture 1；预览 完整可预览
 

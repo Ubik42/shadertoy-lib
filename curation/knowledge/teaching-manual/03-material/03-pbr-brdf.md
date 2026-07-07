@@ -59,9 +59,9 @@
 | #640 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader | 已深读，建议二次审计（reviewed_visual_and_code_path_tracing） | Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求交、TEA 随机数、余弦半球采样、面积光 next event estimation 和 BRDF/light 双策略 MIS，是学习小型… | [doc](../../../deep-generated/shaders/4lfcDr-Path_tracing_cornellbox_with_MIS.md) |
 | #313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 Shadertoy 版 image based PBR 材质实验。它用滑杆控制材质参数，用 buffer 生成 roughness/scratch 贴图，再通过 cubemap HDR 重映射、GGX/Schlick Fresnel… | [doc](../../../deep-generated/shaders/ld3SRr-Image_Based_PBR_Material.md) |
 | #316 Physically-based SDF / 极简 SDF 场景上的 PBR 管线示例 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个极简 SDF 场景上的 PBR 管线示例。shader 用球和地面验证 GGX、Smith visibility、Schlick Fresnel、Burley diffuse、spherical harmonics 间接光、Karis… | [doc](../../../deep-generated/shaders/XlKSDR-Physically-based_SDF.md) |
-| #174 Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个多 pass 的 PBR 怀表静物 shader。几何由 Common 中的 SDF 怀表、表链、铅笔和桌面组成，材质由 albedo、roughness、metallic 和 AO 控制；Image pass 使用 cubemap … | [doc](../../../deep-generated/shaders/lscBW4-Old_watch_IBL_.md) |
 | #700 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作... | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Pseudo Realtime Path Tracing 可作为“少样本伪路径追踪”的工程参考。它牺牲物理严谨性，用窄 cone 反射、低分辨率渲染、时间混合、随机发光 tile 和 bloom 换取实时可看的彩色 GI。 | [doc](../../../deep-generated/shaders/ssycDR-Pseudo_Realtime_Path_Tracing.md) |
 | #339 Cook-Torrance / Cook-Torrance 材质教学 ray tracer | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 Cook-Torrance 材质教学 ray tracer。它在棋盘房间中摆放多组球体，用 Beckmann 分布、几何衰减、Fresnel、硬阴影、4 层反射和折射展示粗糙度、密度、反射与透明材质的差异。 | [doc](../../../deep-generated/shaders/XsXXDB-Cook-Torrance.md) |
+| #389 Geomechanical / 工程化的距离场六边形柱阵 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个工程化的距离场六边形柱阵。它以圆角 hex prism 为基础 primitive，组合 raymarch、DFAO/DFSS、塑料 PBR 和雾化后期，生成密集的 geomechanical 地表。 | [doc](../../../deep-generated/shaders/MdcXzn-Geomechanical.md) |
 
 本章学习目标：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
 
@@ -71,7 +71,7 @@
 - 难度范围：3-5
 - 角色结构：参考 11，教程 7，封顶 1，核心 1
 - 预览能力：完整可预览 15，视觉可预览 5
-- 整理质量：初次深读 20，二次复查 11，二次审计候选 18
+- 整理质量：初次深读 20，二次复查 12，二次审计候选 18
 
 高频辅助技术：
 
@@ -637,7 +637,7 @@ scene 只包含 plane 和 sphere，traceRay 做 sphere tracing，normal 用差�
 - 深读：[doc](../../../deep-generated/shaders/lscBW4-Old_watch_IBL_.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 封顶，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、纹理采样、法线_阴影_AO、PBR_BRDF
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，texture 3，cubemap 1；预览 完整可预览
 
@@ -661,7 +661,7 @@ scene 只包含 plane 和 sphere，traceRay 做 sphere tracing，normal 用差�
 
 **对照阅读**
 
-#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果
+#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#700 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...
 
 **边界与注意**
 
@@ -699,7 +699,7 @@ Pseudo Realtime Path Tracing 可作为“少样本伪路径追踪”的工程参
 
 **对照阅读**
 
-#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果、#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...
+#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果、#174 Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader
 
 **边界与注意**
 
@@ -849,7 +849,7 @@ Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like 
 
 **对照阅读**
 
-#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果
+#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#174 Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader
 
 **边界与注意**
 

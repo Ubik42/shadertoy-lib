@@ -37,3 +37,12 @@ deep_status: reviewed_visual_and_code
 - 依赖底图纹理，换图后情绪和可读性会明显变化。
 - 作者描述里提到 tile 间仍有 glitch 待修。
 
+## 二次复查记录
+
+这篇适合放在“屏幕空间雨滴/涟漪法线”的章节。它不像 `Outrun The Rain` 那样维护雨痕 feedback，也不像真实水面那样有连续波方程；它用哈希网格在每个局部 cell 中生成扩散圆波，然后把这些圆波的坡度累加成法线。结果是一个很轻的雨滴玻璃/水面扰动效果。
+
+主函数先用鼠标控制的 `resolution` 把屏幕坐标映射到网格空间。对当前格周围 `MAX_RADIUS=2` 的邻居逐个检查，每个格子通过 `hash22` 得到随机涟漪中心，通过 `hash12` 得到随机时间相位 `t`。半径随 `t` 扩张，距离项 `d = length(v) - (MAX_RADIUS+1)*t` 表示当前像素离这个圆波前沿的相对位置。
+
+法线估计是教学重点。代码没有用 `dFdx/dFdy`，而是在一维波形上手动做中心差分：分别计算 `d-h` 和 `d+h` 处的 `sin(31*d)` 波形值，再用 `(p2-p1)/(2h)` 得到坡度。坡度沿 `normalize(v)` 方向累加到 `circles`，最后构成 `vec3(circles, sqrt(1-dot(circles,circles)))`。这样得到的是水面法线，而不是单纯亮度环。
+
+最终颜色用 `n.xy` 偏移底图采样形成折射，再用 `pow(dot(n, light),6)` 加高光。手册中可把它和 feedback 雨痕类 shader 对比：本篇无状态、可重复、易调密度；feedback 雨痕更自然但需要历史 buffer。复用时要小心 tile glitch 和底图依赖，底图越有纹理，折射越容易看出来。

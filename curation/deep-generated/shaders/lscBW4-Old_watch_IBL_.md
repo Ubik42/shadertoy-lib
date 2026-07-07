@@ -37,3 +37,12 @@ Image pass 做 PBR/IBL。`lighting` 使用 `FresnelSchlickRoughness`、metallic/
 - 环境贴图预过滤是近似做法，作者明确说明不是严格符合 UE4 IBL 流程。
 - 几何和材质都为怀表静物定制，泛化到其他产品需要大量重建。
 
+## 二次复查记录
+
+这篇适合放在“PBR/IBL 静物渲染”的章节，是和纯 SDF 造型类 shader 区分开的材质学习样本。它的核心不是怀表几何有多复杂，而是把 SDF 场景接到相对完整的 metallic/roughness IBL 管线上：diffuse irradiance、prefiltered specular、BRDF integration map、Fresnel roughness 和玻璃层反射都在。
+
+Common 负责几何和材质 ID。`map()` 先放 table，再根据 watch/pencil bounding 判断是否进入细节求值，避免每个采样点都评估怀表、表链、铅笔的全部 SDF。表链由交替 torus 组成，怀表由圆柱、torus、表盘、指针、刻度和玻璃层组合。`getMaterialProperties()` 根据 matID 输出 albedo、AO、roughness、metallic，并对金属加入噪声粗糙度，防止表壳像完美镜面。
+
+Buffer A 预计算表盘相关信息：红通道是 dial albedo，绿通道是 glass roughness。Buffer B 预计算 BRDF integration map，代码里有 `ImportanceSampleGGX()`、`GeometryGGX_Smith()` 和 `IntegrateBRDF()`。Image pass 的 `lighting()` 才是最终 IBL：`FresnelSchlickRoughness()` 得到 F，`getSpecularLightColor(R, roughness)` 从 cubemap LOD 取近似 prefiltered specular，`texture(iChannel3, vec2(NdotV, roughness))` 查 BRDF LUT，再加 diffuse irradiance。
+
+玻璃层单独 `castRayGlass()`，如果玻璃命中比实体更近，就计算玻璃法线、玻璃 roughness、Fresnel 和 IBL specular，把它混到已有颜色上。这种“实体先渲染，透明/反射薄层后覆盖”的结构很适合产品静物。局限是 cubemap 预过滤并不严格，且所有几何都为怀表构图定制；但作为学习 PBR shader pass 分工，它很有价值。

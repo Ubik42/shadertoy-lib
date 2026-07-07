@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 595
+        "count": 596
       },
       {
         "id": "raymarching-sdf",
@@ -447,12 +447,12 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 738
+        "count": 739
       },
       {
         "id": "path-tracing",
         "title": "Path Tracing / Ray Tracing",
-        "count": 105
+        "count": 107
       },
       {
         "id": "postprocessing",
@@ -462,7 +462,7 @@
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 333
+        "count": 334
       },
       {
         "id": "simulation-fluid",
@@ -502,7 +502,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 665
+        "count": 666
       }
     ],
     "pass_types": [
