@@ -62,6 +62,7 @@
       "reviewed_visual_and_code_abstract_vortex_restricted": 1,
       "reviewed_visual_and_code_alien_orb_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_analytic_2d_lighting": 1,
+      "reviewed_visual_and_code_analytic_checker_filtering_deep": 1,
       "reviewed_visual_and_code_audio_contract": 1,
       "reviewed_visual_and_code_audio_image_codec": 1,
       "reviewed_visual_and_code_audio_input": 2,
@@ -74,6 +75,7 @@
       "reviewed_visual_and_code_blurry_spheres_cone_dof": 1,
       "reviewed_visual_and_code_bricks_game_state_sdf_deep": 1,
       "reviewed_visual_and_code_bspline_quartic_surface": 1,
+      "reviewed_visual_and_code_bufferless_dither_godrays_deep": 1,
       "reviewed_visual_and_code_c64_basic_keyboard": 1,
       "reviewed_visual_and_code_cc_by_3": 1,
       "reviewed_visual_and_code_cc_by_nc_sa": 17,
@@ -152,6 +154,7 @@
       "reviewed_visual_and_code_interactive_game_buffer": 1,
       "reviewed_visual_and_code_interactive_note": 1,
       "reviewed_visual_and_code_isosurface_sss_cubemap": 1,
+      "reviewed_visual_and_code_iterative_cosine_glossy_gradient_deep": 1,
       "reviewed_visual_and_code_iterative_sine_crumple_deep": 1,
       "reviewed_visual_and_code_jellyfish_volume_tentacles": 1,
       "reviewed_visual_and_code_jfa_distance_transform": 1,
@@ -177,6 +180,7 @@
       "reviewed_visual_and_code_mit_noise_reference": 1,
       "reviewed_visual_and_code_mnist_cnn_shader_deep": 1,
       "reviewed_visual_and_code_multipass_mesh_animation": 1,
+      "reviewed_visual_and_code_multipass_octagon_bokeh_blur_deep": 1,
       "reviewed_visual_and_code_multiscale_mip_fluid": 1,
       "reviewed_visual_and_code_music_ribbons": 1,
       "reviewed_visual_and_code_musicstream_limited": 1,
@@ -310,12 +314,12 @@
       "reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_wind_flame_texture_fbm_deep": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "structured_draft_from_generated_card": 87
+      "structured_draft_from_generated_card": 83
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 883
+        "count": 887
       },
       {
         "id": "cc_by_nc_sa",
@@ -330,12 +334,12 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 503
+        "count": 505
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 774
+        "count": 771
       },
       {
         "id": "procedural-noise",
@@ -345,7 +349,7 @@
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 181
+        "count": 180
       },
       {
         "id": "volumetric-clouds",
@@ -360,12 +364,12 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 754
+        "count": 753
       },
       {
         "id": "path-tracing",
         "title": "Path Tracing / Ray Tracing",
-        "count": 100
+        "count": 99
       },
       {
         "id": "postprocessing",
@@ -375,7 +379,7 @@
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 330
+        "count": 331
       },
       {
         "id": "simulation-fluid",
@@ -390,7 +394,7 @@
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 317
+        "count": 319
       },
       {
         "id": "audio-sound",
@@ -400,7 +404,7 @@
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 343
+        "count": 344
       },
       {
         "id": "texture-media",
@@ -415,7 +419,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 640
+        "count": 639
       }
     ],
     "pass_types": [

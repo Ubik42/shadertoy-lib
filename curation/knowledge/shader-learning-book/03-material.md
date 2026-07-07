@@ -338,7 +338,7 @@
 | 729 | Blurry Spheres / 紧凑的单 pass 景深示例 | 3 | tutorial | 一个紧凑的单 pass 景深示例。它没有先渲染深度再做后处理，而是在 marching 过程中把像素射线扩展成 cone，根据焦距改变命中半径和 alpha，从而直接得到失焦球阵。 | [doc](../../deep-generated/shaders/4scBW8-Blurry_Spheres.md) |
 | 800 | watercolor / 视频水彩风格化 shader | 3 | core | watercolor 是一个视频水彩风格化 shader。它先从视频估算亮度梯度，再让轮廓采样沿梯度法线扩散、颜色采样沿梯度方向扩散，最后叠加纸张纹理、颗粒和暗角。适合作为“水彩后处理”“梯度导向滤镜”“视频风格迁移近似”的学习样本。 | [doc](../../deep-generated/shaders/ltyGRV-watercolor.md) |
 | 820 | VCR distortion / 单 pass 老录像带劣化滤镜 | 3 | core | VCR distortion 是一个单 pass 老录像带劣化滤镜。它对视频 uv 做屏幕曲率、水平漂移、垂直跳帧、横向噪声条、雪花噪声、暗角和扫描线调制。适合作为“VHS/CRT 风格化”“视频故障”“复古监控画面”的实现参考。 | [doc](../../deep-generated/shaders/ldjGzV-VCR_distortion.md) |
-| 933 | post: bokeh blur, octagon 4pass / 屏幕空间后处理效果 | 3 | tutorial | post: bokeh blur, octagon 4pass 是一个图像后处理或屏幕滤镜效果。代码结构属于 multi-buffer renderer，主要技术线索包括 lighting / material shading、postprocess / screen filter、texture / media sampling。它还会采样 textur… | [doc](../../deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md) |
+| 933 | post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理 | 3 | tutorial | 一个四 buffer 的八边形 bokeh blur 后处理。它把复杂 aperture 分解为两组可分离线性 blur：水平/垂直一组，对角/反对角一组；每组先阈值强化亮部，再做 16 sample 线性采样；最终 Image pass 对两组二维 blur 结果取 min，得到接近八边形的光斑轮廓。 在学习地图里，它是“多 pass 后处理如何构造非圆… | [doc](../../deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md) |
 
 ### 本章完整索引
 
@@ -361,7 +361,7 @@
 | 729 | Blurry Spheres / 紧凑的单 pass 景深示例 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/4scBW8-Blurry_Spheres.md) |
 | 800 | watercolor / 视频水彩风格化 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | core | 92 | [doc](../../deep-generated/shaders/ltyGRV-watercolor.md) |
 | 820 | VCR distortion / 单 pass 老录像带劣化滤镜 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | core | 92 | [doc](../../deep-generated/shaders/ldjGzV-VCR_distortion.md) |
-| 933 | post: bokeh blur, octagon 4pass / 屏幕空间后处理效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md) |
+| 933 | post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md) |
 | 462 | Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | tutorial | 92 | [doc](../../deep-generated/shaders/XsKGRW-Full_Scene_Radial_Blur.md) |
 | 724 | Unstable Universe / 多 pass 后处理链条示例 | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | core | 92 | [doc](../../deep-generated/shaders/wtlfz8-Unstable_Universe.md) |
 | 561 | when voxels wed pixels / 把 SDF、体素 DDA 和图像排线结合的 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 5 | core | 92 | [doc](../../deep-generated/shaders/MsKfRw-when_voxels_wed_pixels.md) |
@@ -370,7 +370,7 @@
 | 302 | Palette Dithering Test / C64 调色板抖动实验 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | core | 91 | [doc](../../deep-generated/shaders/MtjGRd-Palette_Dithering_Test.md) |
 | 638 | Camera Obsession #1 / 相机景深与衍射星芒粒子 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | tutorial | 91 | [doc](../../deep-generated/shaders/MssXDn-Camera_Obsession_1.md) |
 | 860 | Video Glitch / Video Glitch 相关的程序视觉效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | core | 91 | [doc](../../deep-generated/shaders/XtK3W3-Video_Glitch.md) |
-| 995 | Simpler dither godrays / 图像后处理或屏幕滤镜效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | tutorial | 91 | [doc](../../deep-generated/shaders/ltsyWl-Simpler_dither_godrays.md) |
+| 995 | Simpler dither godrays / 单 pass、无 buffer 的屏幕空间 god rays 示例 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | tutorial | 91 | [doc](../../deep-generated/shaders/ltsyWl-Simpler_dither_godrays.md) |
 | 267 | Anisotropic Blur Image Warp / 由向量场驱动的各向异性图像模糊/扭曲 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | advanced | 91 | [doc](../../deep-generated/shaders/ldcSDB-Anisotropic_Blur_Image_Warp.md) |
 | 899 | Pixel Art Aesthetics / Pixel Art Aesthetics 相关的程序视觉效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | core | 91 | [doc](../../deep-generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md) |
 | 218 | Lens Flare Example / 可复用的程序化镜头光斑 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | reference | 90 | [doc](../../deep-generated/shaders/4sX3Rs-Lens_Flare_Example.md) |

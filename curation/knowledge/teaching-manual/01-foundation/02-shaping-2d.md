@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #934 filtered checker (box, 2D) / 屏幕空间后处理效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | filtered checker (box, 2D) 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、path tracing /… | [doc](../../../deep-generated/shaders/XlcSz2-filtered_checker_box_2D_.md) |
 | #930 2D SDF Toy / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 2D SDF Toy 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、li… | [doc](../../../deep-generated/shaders/XsyGRW-2D_SDF_Toy.md) |
 | #854 Hexagon X5 / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Hexagon X5 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、texture / media samplin… | [doc](../../../deep-generated/shaders/4cVfWG-Hexagon_X5.md) |
 | #841 Deform - square tunnel / Deform - square tunnel 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Deform - square tunnel 是一个Deform - square tunnel 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shadin… | [doc](../../../deep-generated/shaders/Ms2SWW-Deform_-_square_tunnel.md) |
@@ -70,7 +69,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：已深读 53，结构化草稿 5，其他生成/未知 0
+- 整理质量：已深读 54，结构化草稿 4，其他生成/未知 0
 
 高频辅助技术：
 
@@ -78,9 +77,9 @@
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 57 |
 | 技术实现/几何生成/SDF_Raymarching | 35 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 21 |
-| 技术实现/后处理/抗锯齿 | 21 |
-| 技术实现/几何生成/曲线_线段距离 | 16 |
+| 技术实现/后处理/抗锯齿 | 22 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 20 |
+| 技术实现/几何生成/曲线_线段距离 | 17 |
 | 技术实现/渲染与材质/法线_阴影_AO | 16 |
 | 技术实现/音视频与输入/纹理采样 | 16 |
 | 技术实现/程序信号/Hash_随机 | 15 |
@@ -121,7 +120,7 @@
 
 ### 读 ShaderToy 工程、拆函数与调试（5）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/曲线_线段距离。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -195,7 +194,7 @@
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader | 3 | 教程 | 程序化纹理也需要 footprint；raytracing/raymarching 中可手动追踪邻近像素射线来估计。；对周期性线条，解析积分通常比简单 smoothstep 更稳… |
-| #934 filtered checker (box, 2D) / 屏幕空间后处理效果 | 3 | 教程 | 把最终调色、暗角、bloom、gamma 等放在末端 pass。；2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形… |
+| #934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader | 3 | 教程 | 程序 checker、stripes、grid 等高频 pattern 都需要解析过滤。；Ray traced 表面可以通过相邻像素射线和切平面估算 UV footprint。；… |
 
 ### Shader 内应用、小游戏、GUI 与文字系统（2）
 
@@ -247,7 +246,7 @@
 
 **对照阅读**
 
-#930 2D SDF Toy / 以程序几何为核心的三维 shader、#934 filtered checker (box, 2D) / 屏幕空间后处理效果、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例
+#930 2D SDF Toy / 以程序几何为核心的三维 shader、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例
 
 **边界与注意**
 
@@ -322,7 +321,7 @@
 
 **对照阅读**
 
-#934 filtered checker (box, 2D) / 屏幕空间后处理效果、#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#429 Smooth Noise Contours / 单 pass 的抗锯齿噪声等高线 shader
+#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#429 Smooth Noise Contours / 单 pass 的抗锯齿噪声等高线 shader
 
 **边界与注意**
 
@@ -550,7 +549,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 
 **对照阅读**
 
-#78 2d signed distance functions / 2D SDF 教程型 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#934 filtered checker (box, 2D) / 屏幕空间后处理效果
+#78 2d signed distance functions / 2D SDF 教程型 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader
 
 **边界与注意**
 
@@ -562,27 +561,27 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 
 补写时先打开本地 GLSL 和预览结果，重点 核对 draw_distance、draw_line、draw_polarity、draw_solid、draw_trace、mainImage 的职责；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/2D SDF 图形 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
-### #934 filtered checker (box, 2D) / 屏幕空间后处理效果
+### #934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader
 
 - 原站：https://www.shadertoy.com/view/XlcSz2
 - 深读：[doc](../../../deep-generated/shaders/XlcSz2-filtered_checker_box_2D_.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 93
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_analytic_checker_filtering_deep）
 - 技术标签：相机射线与解析几何求交、法线、阴影、AO 与基础光照、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、鼠标、Bloom_Glow、色调映射
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-filtered checker (box, 2D) 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、path tracing / ray tracing、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 calcCamera、calcRayForPixel、checkersTexture、checkersTextureGradBox、doLighting 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个程序棋盘格解析滤波教学 shader。它在 ray traced 3D 场景中计算当前像素的 UV footprint，再用 checker 函数的 box-filter 积分近似返回平均黑白值，从而减少远处和斜视角棋盘格的摩尔纹。画面用竖直分割线对比未滤波点采样和解析滤波结果。 在学习地图里，它是“程序纹理也需要 mipmap 思维”的案例。没有贴图不等于没有采样问题，pattern 函数必须知道当前像素覆盖范围。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；postprocess: postprocess / screen filter。 - GLSL 行数：317 - GLSL 字节数：9874 - 主要函数名：calcCamera, calcRayForPixel, checkersTexture, checkersTextureGradBox, doLighting, iSphere, intersect, mainImage, occSphere, softShadowSphere, texCoords - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 2 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 calcCamera、calcRayForPixel、checkersTexture、checkersTextureGradBox、doLighting、iSphere 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠…
+未滤波版本非常简单： 它直接按整数格子做 xor，结果只有 0 或 1。问题是当一个像素覆盖多个棋盘格时，这个函数仍然只采一个点，必然 alias。 滤波版本 checkersTextureGradBox 接受 UV 和两个导数： w 是当前像素在 UV 空间里的 footprint 近似宽度。后面的公式可以理解为对周期 checker 函数做 box filter 积分，得到当前像素覆盖区域内黑白格的平均值。w 越大，结果越接近 0.5；w 越小，结果越接近锐利 checker。 这个 shader 没有只依赖 dFdx(uv)，而是演示了 ray tracing 场景里的 ray differentials。主函数先计算当前像素、右侧像素、上方像素对应的相机射线： 命中表面后，把相邻像素的射线与当前命中点切平面相交，得到 ddx_pos 和 ddy_pos。再通过同一个 texCoords 函数把这些位置转成 UV 差分： 这一步很重要：在 ray traced / raymarched 表面上，纹理 footprint 不是简单屏幕坐标导数，尤其是球面、斜面和远距离地面。显式 ray differentials 能更准确地估算当前像素覆盖多少 UV。 场景本身由解析球和地面组成。intersect 做 ray-sphere/ray-plane 求交，texCoords 对地面使用 xz，对球使用经纬坐标，doLighting 加上软阴影、环境遮蔽和基础光照。鼠标控制分割线位置，分割线左侧用未滤波 checker，右侧用解析滤波 checker。
 
 **独特亮点**
 
-把最终调色、暗角、bloom、gamma 等放在末端 pass。；2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。；技术实现/几何生成/解析几何求交；技术实现/几何生成/SDF_Raymarching
+程序 checker、stripes、grid 等高频 pattern 都需要解析过滤。；Ray traced 表面可以通过相邻像素射线和切平面估算 UV footprint。；当 footprint 很大时，checker 平均值应趋向 0.5，而不是继续黑白跳变。；用屏幕分割线对比滤波前后，是展示抗锯齿算法的有效方式。；程序纹理函数最好设计成接收导数或 footprint 参数。
 
 **学习动作**
 
@@ -592,17 +591,13 @@ filtered checker (box, 2D) 是一个图像后处理或屏幕滤镜效果。代�
 
 **对照阅读**
 
-#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#78 2d signed distance functions / 2D SDF 教程型 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...
+#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#78 2d signed distance functions / 2D SDF 教程型 shader、#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000119-XlcSz2-filtered_checker_box_2D_/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 calcCamera、calcRayForPixel、checkersTexture、checkersTextureGradBox、doLighting、iSphere 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 这是 box filter 近似，不是任意形状 footprint 的精确积分。
+- 经纬球面 UV 在极区和 seam 仍有映射问题，滤波不能解决所有畸变。
+- 只演示 checker，一般 procedural noise/图案需要各自推导滤波方式。
 
 ### #344 Isoline triangle / fwidth 等值线三角图案 shader
 
@@ -671,7 +666,7 @@ filtered checker (box, 2D) 是一个图像后处理或屏幕滤镜效果。代�
 
 **对照阅读**
 
-#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#934 filtered checker (box, 2D) / 屏幕空间后处理效果、#153 square wave / Fourier epicycle 方波/三角波构造示意 shader、#586 A Spiral of Circles / 极简螺旋圆点动画 shader
+#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#153 square wave / Fourier epicycle 方波/三角波构造示意 shader、#586 A Spiral of Circles / 极简螺旋圆点动画 shader
 
 **边界与注意**
 
@@ -709,7 +704,7 @@ fwidth 可以用来给程序化阶梯、fract、floor、grid line 做屏幕空�
 
 **对照阅读**
 
-#479 Smooth Voronoi Contours / 平滑 Voronoi 等值线示例、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#934 filtered checker (box, 2D) / 屏幕空间后处理效果、#694 Favela / “六边形网格里的等距城市生成器”
+#479 Smooth Voronoi Contours / 平滑 Voronoi 等值线示例、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#694 Favela / “六边形网格里的等距城市生成器”
 
 **边界与注意**
 
@@ -974,7 +969,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 
 **对照阅读**
 
-#934 filtered checker (box, 2D) / 屏幕空间后处理效果、#385 Shiny Circle / 低复杂度的 2D 发光圆环、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#141 Discoteq 2 / 18 行的极简发光线条 shader
+#385 Shiny Circle / 低复杂度的 2D 发光圆环、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#141 Discoteq 2 / 18 行的极简发光线条 shader、#329 Supah frosted glass / 极简 frosted glass 遮罩实验
 
 **边界与注意**
 
@@ -1065,7 +1060,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 90
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_smoothstep_integral_motion_deep）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：读 ShaderToy 工程、拆函数与调试、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、抗锯齿、Hash_随机、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1202,7 +1197,7 @@ x/(1+abs(x)) 是便宜稳定的软限幅函数，适合把激烈函数压回可�
 
 **对照阅读**
 
-#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#934 filtered checker (box, 2D) / 屏幕空间后处理效果、#110 Triangle Grid Contouring / 三角网格等值线绘制实验、#694 Favela / “六边形网格里的等距城市生成器”
+#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#110 Triangle Grid Contouring / 三角网格等值线绘制实验、#694 Favela / “六边形网格里的等距城市生成器”、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例
 
 **边界与注意**
 
@@ -1354,7 +1349,7 @@ hextile 返回局部坐标和格子 id 后，可以同时控制几何线条和�
 
 **对照阅读**
 
-#934 filtered checker (box, 2D) / 屏幕空间后处理效果、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#479 Smooth Voronoi Contours / 平滑 Voronoi 等值线示例、#813 [SIG15] sigmoids n sines / 纯数学 2D procedural 条目
+#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#479 Smooth Voronoi Contours / 平滑 Voronoi 等值线示例、#813 [SIG15] sigmoids n sines / 纯数学 2D procedural 条目
 
 **边界与注意**
 
@@ -2189,7 +2184,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 
 **对照阅读**
 
-#934 filtered checker (box, 2D) / 屏幕空间后处理效果、#227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader、#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#385 Shiny Circle / 低复杂度的 2D 发光圆环
+#227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader、#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#385 Shiny Circle / 低复杂度的 2D 发光圆环、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader
 
 **边界与注意**
 
@@ -2301,7 +2296,7 @@ Deform - square tunnel 是一个Deform - square tunnel 相关的程序视觉效�
 
 **对照阅读**
 
-#959 Light Circles / 太空、星云或天体视觉效果、#854 Hexagon X5 / 以程序几何为核心的三维 shader、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#934 filtered checker (box, 2D) / 屏幕空间后处理效果
+#959 Light Circles / 太空、星云或天体视觉效果、#854 Hexagon X5 / 以程序几何为核心的三维 shader、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader
 
 **边界与注意**
 
@@ -2419,7 +2414,7 @@ Light Circles 是一个太空、星云或天体视觉效果。代码结构属于
 
 **对照阅读**
 
-#841 Deform - square tunnel / Deform - square tunnel 相关的程序视觉效果、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#934 filtered checker (box, 2D) / 屏幕空间后处理效果、#429 Smooth Noise Contours / 单 pass 的抗锯齿噪声等高线 shader
+#841 Deform - square tunnel / Deform - square tunnel 相关的程序视觉效果、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#429 Smooth Noise Contours / 单 pass 的抗锯齿噪声等高线 shader
 
 **边界与注意**
 

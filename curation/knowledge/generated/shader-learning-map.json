@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T14:48:25.841Z",
+  "generated_at": "2026-07-07T14:52:57.111Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -126166,18 +126166,17 @@
       "sequence": 933,
       "id": "lst3Df",
       "name": "post: bokeh blur, octagon 4pass",
-      "zh_subtitle": "屏幕空间后处理效果",
+      "zh_subtitle": "四 buffer 的八边形 bokeh blur 后处理",
       "author": "hornet",
       "source_url": "https://www.shadertoy.com/view/lst3Df",
       "document_path": "curation/deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md",
       "likes": 119,
       "topics": [
-        "raymarching-sdf",
         "procedural-noise",
-        "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
         "patterns-geometry",
+        "space-energy",
         "texture-media",
         "visual-composition"
       ],
@@ -126196,12 +126195,12 @@
       "difficulty": 3,
       "role": "tutorial",
       "priority": 92,
-      "why_learn": "post: bokeh blur, octagon 4pass 是一个图像后处理或屏幕滤镜效果。代码结构属于 multi-buffer renderer，主要技术线索包括 lighting / material shading、postprocess / screen filter、texture / media sampling。它还会采样 textur…",
+      "why_learn": "一个四 buffer 的八边形 bokeh blur 后处理。它把复杂 aperture 分解为两组可分离线性 blur：水平/垂直一组，对角/反对角一组；每组先阈值强化亮部，再做 16 sample 线性采样；最终 Image pass 对两组二维 blur 结果取 min，得到接近八边形的光斑轮廓。 在学习地图里，它是“多 pass 后处理如何构造非圆…",
       "key_takeaways": [
-        "把最终调色、暗角、bloom、gamma 等放在末端 pass。",
-        "把外部纹理/音频/视频等输入当作可替换资源层。",
-        "Bloom、景深、运动模糊、色调映射与风格化后期：理解最终画面如何通过后处理获得摄影感、复古感或插画感。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "非圆形 bokeh 可以通过多方向可分离 blur 近似。",
+        "先提取/强化亮部，再 blur，更接近镜头散景观感。",
+        "两组方向 blur 取 min 可以得到 aperture 交集，取 max 会得到星形扩张。",
+        "随机化采样起点能减少低采样数 blur 的 banding。"
       ],
       "prerequisites": [
         "相机射线",
@@ -126298,7 +126297,7 @@
           "四 pass 八边形 bokeh blur",
           "Buffer A/C 取源图，Buffer B/D 与 Image 分阶段采样合成 octagon bokeh，是多 pass 后处理拆解样本"
         ],
-        "summary_excerpt": "post: bokeh blur, octagon 4pass 是一个图像后处理或屏幕滤镜效果。代码结构属于 multi-buffer renderer，主要技术线索包括 lighting / material shading、postprocess / screen filter、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个四 buffer 的八边形 bokeh blur 后处理。它把复杂 aperture 分解为两组可分离线性 blur：水平/垂直一组，对角/反对角一组；每组先阈值强化亮部，再做 16 sample 线性采样；最终 Image pass 对两组二维 blur 结果取 min，得到接近八边形的光斑轮廓。 在学习地图里，它是“多 pass 后处理如何构造非圆形滤波核”的案例。它比单 pass 采样更工程化，也更能说明 buffer pass 在后处理中的作用。"
       }
     },
     {
@@ -126306,22 +126305,20 @@
       "sequence": 934,
       "id": "XlcSz2",
       "name": "filtered checker (box, 2D)",
-      "zh_subtitle": "屏幕空间后处理效果",
+      "zh_subtitle": "程序棋盘格解析滤波教学 shader",
       "author": "iq",
       "source_url": "https://www.shadertoy.com/view/XlcSz2",
       "document_path": "curation/deep-generated/shaders/XlcSz2-filtered_checker_box_2D_.md",
       "likes": 119,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
-        "path-tracing",
-        "postprocessing",
         "patterns-geometry",
         "interaction-game-ui",
         "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
+        "optimization-code-golf"
       ],
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
@@ -126340,12 +126337,12 @@
       "difficulty": 3,
       "role": "tutorial",
       "priority": 93,
-      "why_learn": "filtered checker (box, 2D) 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、path tracing / ray tracing、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没…",
+      "why_learn": "一个程序棋盘格解析滤波教学 shader。它在 ray traced 3D 场景中计算当前像素的 UV footprint，再用 checker 函数的 box-filter 积分近似返回平均黑白值，从而减少远处和斜视角棋盘格的摩尔纹。画面用竖直分割线对比未滤波点采样和解析滤波结果。 在学习地图里，它是“程序纹理也需要 mipmap 思维”的案例。没有贴图…",
       "key_takeaways": [
-        "把最终调色、暗角、bloom、gamma 等放在末端 pass。",
-        "2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。",
-        "技术实现/几何生成/解析几何求交",
-        "技术实现/几何生成/SDF_Raymarching"
+        "程序 checker、stripes、grid 等高频 pattern 都需要解析过滤。",
+        "Ray traced 表面可以通过相邻像素射线和切平面估算 UV footprint。",
+        "当 footprint 很大时，checker 平均值应趋向 0.5，而不是继续黑白跳变。",
+        "用屏幕分割线对比滤波前后，是展示抗锯齿算法的有效方式。"
       ],
       "prerequisites": [
         "会打开 ShaderToy 代码",
@@ -126374,26 +126371,6 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
@@ -126409,14 +126386,24 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "路径追踪工程 topic"
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           },
           {
             "chapter": "composition.large-scene-organization",
@@ -126429,16 +126416,26 @@
             "reason": "文本强调完整场景组织"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "chapter": "geometry.ray-setup-intersections",
+            "score": 4,
+            "reason": "三维射线 topic"
+          },
+          {
+            "chapter": "geometry.ray-setup-intersections",
+            "score": 18,
+            "reason": "技术是解析几何求交"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
           }
         ],
         "manual_reasons": [
           "box filtered checker 解析抗锯齿",
           "checkersTextureGradBox 与导数/梯度框过滤棋盘纹理，结合 iSphere/softShadowSphere 构成纹理过滤教学场景"
         ],
-        "summary_excerpt": "filtered checker (box, 2D) 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、path tracing / ray tracing、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个程序棋盘格解析滤波教学 shader。它在 ray traced 3D 场景中计算当前像素的 UV footprint，再用 checker 函数的 box-filter 积分近似返回平均黑白值，从而减少远处和斜视角棋盘格的摩尔纹。画面用竖直分割线对比未滤波点采样和解析滤波结果。 在学习地图里，它是“程序纹理也需要 mipmap 思维”的案例。没有贴图不等于没有采样问题，pattern 函数必须知道当前像素覆盖范围。"
       }
     },
     {
@@ -126867,16 +126864,20 @@
       "sequence": 938,
       "id": "lX2GDR",
       "name": "Glossy Gradients",
-      "zh_subtitle": "Glossy Gradients 相关的程序视觉效果",
+      "zh_subtitle": "极简迭代余弦渐变 shader",
       "author": "Peace",
       "source_url": "https://www.shadertoy.com/view/lX2GDR",
       "document_path": "curation/deep-generated/shaders/lX2GDR-Glossy_Gradients.md",
       "likes": 119,
       "topics": [
         "shader-fundamentals",
-        "raymarching-sdf",
+        "procedural-noise",
         "lighting-materials",
-        "texture-media"
+        "postprocessing",
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "foundation.coordinates-color",
       "primary_chapter_title": "坐标系统、时间驱动与调色",
@@ -126891,12 +126892,12 @@
       "difficulty": 1,
       "role": "case-study",
       "priority": 82,
-      "why_learn": "Glossy Gradients 是一个Glossy Gradients 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。",
+      "why_learn": "一个极简迭代余弦渐变 shader。它用两个标量 a 和 d 在 8 次循环中互相反馈，把屏幕坐标转成弯曲的参数场；随后用两层 cosine 把参数场映射为柔和、高亮、带虹彩边缘的 glossy gradient。视觉像液态玻璃或珍珠膜，但完全由数学渐变生成。 在学习地图里，它是“少量公式如何做高级背景质感”的案例。它不教物理材质，而教如何用反馈坐标和余弦…",
       "key_takeaways": [
-        "保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。",
-        "坐标系统、时间驱动与调色：掌握 fragCoord 到 UV、屏幕比例修正、时间动画、palette、gamma 和基础颜色输出。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声"
+        "两个标量互相反馈，比单纯 sin(uv.x) 更容易产生有机曲线。",
+        "嵌套 cosine 可以快速制造柔和高光和色带。",
+        "用 vec3(vec2,float) 组织颜色时，可以让不同通道来自不同空间参数。",
+        "极简渐变适合 UI 背景、过场、液态玻璃质感和抽象动效。"
       ],
       "prerequisites": [
         "会打开 ShaderToy 代码",
@@ -126918,14 +126919,9 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
+            "chapter": "foundation.hash-random-noise",
             "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "reason": "程序噪声 topic"
           },
           {
             "chapter": "foundation.hash-random-noise",
@@ -126943,9 +126939,19 @@
             "reason": "基础 shader topic"
           },
           {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
             "chapter": "foundation.shaping-2d",
             "score": 6,
             "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
           },
           {
             "chapter": "foundation.shaping-2d",
@@ -126953,36 +126959,31 @@
             "reason": "主分类是图案几何"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
           },
           {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
           },
           {
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "geometry.ray-setup-intersections",
-            "score": 4,
-            "reason": "三维射线 topic"
           }
         ],
         "manual_reasons": [
           "Glossy Gradients 极短颜色练习",
           "18 行 mainImage 用基础片元坐标和颜色函数生成光泽渐变，适合作为颜色章节的轻量观察样本"
         ],
-        "summary_excerpt": "Glossy Gradients 是一个Glossy Gradients 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个极简迭代余弦渐变 shader。它用两个标量 a 和 d 在 8 次循环中互相反馈，把屏幕坐标转成弯曲的参数场；随后用两层 cosine 把参数场映射为柔和、高亮、带虹彩边缘的 glossy gradient。视觉像液态玻璃或珍珠膜，但完全由数学渐变生成。 在学习地图里，它是“少量公式如何做高级背景质感”的案例。它不教物理材质，而教如何用反馈坐标和余弦调色制造光泽错觉。"
       }
     },
     {
@@ -127315,10 +127316,8 @@
       ],
       "visual_category": "主分类/宇宙与科幻/星云",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/后处理/Bloom_Glow",
+        "技术实现/后处理/色散_RGB Shift",
         "技术实现/后处理/色调映射",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
@@ -130939,27 +130938,39 @@
         "做一个分层 2D 海报",
         "对比硬边和 fwidth 抗锯齿"
       ],
-      "visual_category": "主分类/抽象与图案/噪声纹理",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/fBM_多层噪声",
+        "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/Hash_随机",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖 Volume 资源",
+        "技术实现/状态与模拟/流体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
           },
           {
             "chapter": "foundation.hash-random-noise",
@@ -130972,14 +130983,19 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
+            "chapter": "foundation.shaping-2d",
+            "score": 14,
+            "reason": "技术是 2D SDF/线段距离"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
             "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "reason": "主分类是 UI/游戏/教学"
           },
           {
             "chapter": "foundation.coordinates-color",
@@ -130987,14 +131003,9 @@
             "reason": "基础 shader topic"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 6,
-            "reason": "基础形状 topic"
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           },
           {
             "chapter": "geometry.ray-setup-intersections",
@@ -131067,15 +131078,14 @@
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
+        "技术实现/音视频与输入/鼠标",
         "技术实现/后处理/抗锯齿",
-        "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/色调映射",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -131098,11 +131108,6 @@
           },
           {
             "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
             "score": 16,
             "reason": "文本强调多 pass/反馈"
           },
@@ -131110,26 +131115,6 @@
             "chapter": "systems.multipass-feedback",
             "score": 6,
             "reason": "pass 数量 3"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
           },
           {
             "chapter": "foundation.coordinates-color",
@@ -131140,6 +131125,31 @@
             "chapter": "foundation.coordinates-color",
             "score": 30,
             "reason": "文本强调调色/颜色函数"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 14,
+            "reason": "技术是 2D SDF/线段距离"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           }
         ],
         "manual_reasons": [
@@ -133952,18 +133962,15 @@
         "用 cubemap 做环境反射",
         "把纹理当状态表读取"
       ],
-      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
-        "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/程序信号/Voronoi_Cellular",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体"
+        "技术实现/运行能力/依赖外部媒体",
+        "技术实现/运行能力/依赖 Volume 资源"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -133973,11 +133980,6 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
           },
           {
             "chapter": "foundation.hash-random-noise",
@@ -134011,13 +134013,18 @@
           },
           {
             "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
             "score": 4,
             "reason": "输入类型 texture"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "主分类是有机/半透明材质"
           },
           {
             "chapter": "foundation.shaping-2d",
@@ -134709,21 +134716,19 @@
       "sequence": 995,
       "id": "ltsyWl",
       "name": "Simpler dither godrays",
-      "zh_subtitle": "图像后处理或屏幕滤镜效果",
+      "zh_subtitle": "单 pass、无 buffer 的屏幕空间 god rays 示例",
       "author": "ollj",
       "source_url": "https://www.shadertoy.com/view/ltsyWl",
       "document_path": "curation/deep-generated/shaders/ltsyWl-Simpler_dither_godrays.md",
       "likes": 114,
       "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
+        "shader-fundamentals",
         "volumetric-clouds",
         "lighting-materials",
         "postprocessing",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
+        "multi-pass-feedback",
+        "space-energy",
+        "texture-media"
       ],
       "primary_chapter": "material.postprocess-color",
       "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
@@ -134740,12 +134745,12 @@
       "difficulty": 3,
       "role": "tutorial",
       "priority": 91,
-      "why_learn": "Simpler dither godrays 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding、volumetric rendering、lighting / material shading、postprocess / screen filter。它…",
+      "why_learn": "一个单 pass、无 buffer 的屏幕空间 god rays 示例。它用 BA(uv) 程序生成光源和遮挡 mask，然后在 main pass 中沿当前像素到光源的位置做多次径向采样、衰减累加，并用 Bayer dither 打散采样条纹。画面中的光束本质是 radial blur 后的可见光 mask。 在学习地图里，它是“体积光的廉价屏幕空间近似…",
       "key_takeaways": [
-        "用密度场积分塑造云、雾、烟或体积光。",
-        "把最终调色、暗角、bloom、gamma 等放在末端 pass。",
-        "Bloom、景深、运动模糊、色调映射与风格化后期：理解最终画面如何通过后处理获得摄影感、复古感或插画感。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "Screen-space god rays 可以看成从光源方向采样 occlusion mask 的径向 blur。",
+        "不用 buffer 也能演示算法，但会重复计算 mask。",
+        "Bayer dither 适合打散低采样数 radial blur 的条纹。",
+        "把光源位置塞进临时通道是 demo 里常见的单 pass hack。"
       ],
       "prerequisites": [
         "相机射线",
@@ -134774,24 +134779,19 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "geometry.space-repetition-folding",
+            "chapter": "natural.clouds-fog-volume",
             "score": 18,
-            "reason": "分形/折叠 topic"
+            "reason": "体积云雾 topic"
           },
           {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 8,
-            "reason": "重复几何 topic"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
           },
           {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "主分类是分形"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 20,
-            "reason": "技术是分形/折叠"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           },
           {
             "chapter": "material.postprocess-color",
@@ -134809,36 +134809,41 @@
             "reason": "技术是后处理"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
+            "chapter": "geometry.space-repetition-folding",
             "score": 18,
-            "reason": "程序噪声 topic"
+            "reason": "主分类是分形"
           },
           {
-            "chapter": "foundation.hash-random-noise",
+            "chapter": "geometry.space-repetition-folding",
+            "score": 20,
+            "reason": "技术是分形/折叠"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
+          },
+          {
+            "chapter": "natural.space-planet-nebula",
             "score": 12,
-            "reason": "技术是程序信号"
+            "reason": "宇宙能量 topic"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "体积云雾 topic"
+            "chapter": "natural.space-planet-nebula",
+            "score": 14,
+            "reason": "文本强调宇宙"
           }
         ],
         "manual_reasons": [
           "Bayer dither godrays",
           "bayer2-128/GetBayerFromCoordLevel、circle/sun 和后处理式光线遮罩演示无 buffer godrays 与抖动采样"
         ],
-        "summary_excerpt": "Simpler dither godrays 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding、volumetric rendering、lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个单 pass、无 buffer 的屏幕空间 god rays 示例。它用 BA(uv) 程序生成光源和遮挡 mask，然后在 main pass 中沿当前像素到光源的位置做多次径向采样、衰减累加，并用 Bayer dither 打散采样条纹。画面中的光束本质是 radial blur 后的可见光 mask。 在学习地图里，它是“体积光的廉价屏幕空间近似”的案例。它不做真实体积散射，但非常适合理解遮挡 mask、径向采样、衰减和 dithering 的组合。"
       }
     },
     {

@@ -8,68 +8,98 @@ source_url: https://www.shadertoy.com/view/XlcSz2
 local_folder: assets/love-top-1000/000119-XlcSz2-filtered_checker_box_2D_
 thumbnail: assets/love-top-1000/000119-XlcSz2-filtered_checker_box_2D_/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/XlcSz2-filtered_checker_box_2D_.md
+deep_status: reviewed_visual_and_code_analytic_checker_filtering_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：filtered checker (box, 2D) 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例；abstract-pattern: 抽象图案 / 程序纹理；postprocess-image: 后处理 / 图像滤镜。
+缩略图是一个带棋盘格纹理的 3D 场景：地面和球体上都有高频黑白格。画面中间有一条竖直分割线，左侧和右侧对比不同 checker 采样方式。未经滤波的一侧在远处和斜视角上产生明显摩尔纹、闪烁和密集噪点；滤波一侧更平滑。
 
-原始标签包括：procedural, 2d, filter, checker。
+这个 shader 的主题是 procedural texture filtering。程序棋盘格不是贴图，所以不能直接靠硬件 mipmap 解决 aliasing。它必须根据当前像素覆盖的 UV footprint，解析地计算这个像素里黑白格子的平均值。
 
-原始描述线索：A cheap analytical approximation to a filtered checkerboard pattern. Mostly copy and pasted from [url]http://http.developer.nvidia.com/GPUGems/gpugems_ch25.html[/url]. See also [url]https://www.shadertoy.com/view/MdjGR1[/url]. Move mouse.
+它适合放在“程序纹理抗锯齿与 ray differentials”章节。学习价值非常高：很多 procedural pattern 初看很锐利，但一旦缩小、远离、斜视，就会严重闪烁；正确做法是让程序图案自己支持过滤。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+源码为 MIT License，无外部纹理输入。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+未滤波版本非常简单：
 
-主要技术归类为：lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；postprocess: postprocess / screen filter。
+```glsl
+float checkersTexture(vec2 p)
+{
+    vec2 q = floor(p);
+    return mod(q.x+q.y, 2.0);
+}
+```
 
-- GLSL 行数：317
-- GLSL 字节数：9874
-- 主要函数名：`calcCamera`, `calcRayForPixel`, `checkersTexture`, `checkersTextureGradBox`, `doLighting`, `iSphere`, `intersect`, `mainImage`, `occSphere`, `softShadowSphere`, `texCoords`
+它直接按整数格子做 xor，结果只有 0 或 1。问题是当一个像素覆盖多个棋盘格时，这个函数仍然只采一个点，必然 alias。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 0
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 2
+滤波版本 `checkersTextureGradBox` 接受 UV 和两个导数：
 
-Pass 结构如下：
+```glsl
+float checkersTextureGradBox(vec2 p, vec2 ddx, vec2 ddy)
+{
+    vec2 w = max(abs(ddx), abs(ddy)) + 0.01;
+    vec2 i = 2.0*(abs(fract((p-0.5*w)/2.0)-0.5)
+                - abs(fract((p+0.5*w)/2.0)-0.5))/w;
+    return 0.5 - 0.5*i.x*i.y;
+}
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+`w` 是当前像素在 UV 空间里的 footprint 近似宽度。后面的公式可以理解为对周期 checker 函数做 box filter 积分，得到当前像素覆盖区域内黑白格的平均值。`w` 越大，结果越接近 0.5；`w` 越小，结果越接近锐利 checker。
+
+这个 shader 没有只依赖 `dFdx(uv)`，而是演示了 ray tracing 场景里的 ray differentials。主函数先计算当前像素、右侧像素、上方像素对应的相机射线：
+
+```glsl
+calcRayForPixel(fragCoord, ro, rd);
+calcRayForPixel(fragCoord+vec2(1,0), ddx_ro, ddx_rd);
+calcRayForPixel(fragCoord+vec2(0,1), ddy_ro, ddy_rd);
+```
+
+命中表面后，把相邻像素的射线与当前命中点切平面相交，得到 `ddx_pos` 和 `ddy_pos`。再通过同一个 `texCoords` 函数把这些位置转成 UV 差分：
+
+```glsl
+vec2 uv = texCoords(pos, mid);
+vec2 ddx_uv = texCoords(ddx_pos, mid) - uv;
+vec2 ddy_uv = texCoords(ddy_pos, mid) - uv;
+```
+
+这一步很重要：在 ray traced / raymarched 表面上，纹理 footprint 不是简单屏幕坐标导数，尤其是球面、斜面和远距离地面。显式 ray differentials 能更准确地估算当前像素覆盖多少 UV。
+
+场景本身由解析球和地面组成。`intersect` 做 ray-sphere/ray-plane 求交，`texCoords` 对地面使用 xz，对球使用经纬坐标，`doLighting` 加上软阴影、环境遮蔽和基础光照。鼠标控制分割线位置，分割线左侧用未滤波 checker，右侧用解析滤波 checker。
 
 ## 重写简介
 
-filtered checker (box, 2D) 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、path tracing / ray tracing、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个程序棋盘格解析滤波教学 shader。它在 ray traced 3D 场景中计算当前像素的 UV footprint，再用 checker 函数的 box-filter 积分近似返回平均黑白值，从而减少远处和斜视角棋盘格的摩尔纹。画面用竖直分割线对比未滤波点采样和解析滤波结果。
+
+在学习地图里，它是“程序纹理也需要 mipmap 思维”的案例。没有贴图不等于没有采样问题，pattern 函数必须知道当前像素覆盖范围。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `checkersTexture`。它是会 alias 的点采样版本。
+2. 再读 `checkersTextureGradBox`。重点理解 `w` 是像素 footprint。
+3. 再读 `calcRayForPixel` 的三次调用。它为 ray differentials 做准备。
+4. 再读切平面相交。相邻像素射线被投到当前表面上，得到位置差分。
+5. 再读 `texCoords`。不同物体的 UV 映射会改变 footprint。
+6. 最后读分割线逻辑。左边未滤波，右边滤波，差异一目了然。
+
+练习时可以把 `w` 乘以 0.5 或 2.0，观察过锐和过糊；也可以直接改用 `dFdx(uv)` 分支，对比 GPU 导数和显式 ray differentials 的差异。
 
 ## 可复用技巧
 
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 程序 checker、stripes、grid 等高频 pattern 都需要解析过滤。
+- Ray traced 表面可以通过相邻像素射线和切平面估算 UV footprint。
+- 当 footprint 很大时，checker 平均值应趋向 0.5，而不是继续黑白跳变。
+- 用屏幕分割线对比滤波前后，是展示抗锯齿算法的有效方式。
+- 程序纹理函数最好设计成接收导数或 footprint 参数。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000119-XlcSz2-filtered_checker_box_2D_/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/XlcSz2-filtered_checker_box_2D_.md`
-- Local folder: `assets/love-top-1000/000119-XlcSz2-filtered_checker_box_2D_`
-- Thumbnail: `assets/love-top-1000/000119-XlcSz2-filtered_checker_box_2D_/thumbnail.jpg`
+- 这是 box filter 近似，不是任意形状 footprint 的精确积分。
+- 经纬球面 UV 在极区和 seam 仍有映射问题，滤波不能解决所有畸变。
+- 只演示 checker，一般 procedural noise/图案需要各自推导滤波方式。
+- 源码为 MIT License，但描述提到参考 GPU Gems，复用文档时应保留来源说明。

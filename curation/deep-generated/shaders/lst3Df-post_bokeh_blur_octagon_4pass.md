@@ -8,72 +8,87 @@ source_url: https://www.shadertoy.com/view/lst3Df
 local_folder: assets/love-top-1000/000119-lst3Df-post_bokeh_blur_octagon_4pass
 thumbnail: assets/love-top-1000/000119-lst3Df-post_bokeh_blur_octagon_4pass/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md
+deep_status: reviewed_visual_and_code_multipass_octagon_bokeh_blur_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：post: bokeh blur, octagon 4pass 主要归入 abstract-pattern: 抽象图案 / 程序纹理；postprocess-image: 后处理 / 图像滤镜。
+缩略图左侧是黑底上的白色八边形 bokeh 测试图案，右侧是被大半径散景模糊处理的彩色纹理。亮部被扩展成柔软的大光斑，但光斑轮廓不是圆形，而是接近八边形。左下的小测试图案用于暴露滤波伪影。
 
-原始标签包括：blur, lens, filter, dof, bokeh, hex, octa。
+这个 shader 的主题是多 pass bokeh blur。它不是简单高斯模糊，而是用四个方向的线性 blur 组合出八边形 aperture。Buffer A/B 负责水平+垂直方向，Buffer C/D 负责两条对角方向，Image pass 再把两组结果合成。
 
-原始描述线索：4-pass bokeh (implementation of http://ivizlab.sfu.ca/papers/cgf2012.pdf ) LMB to vary blursize. Bottom test-pattern on the left shows artifacts. BUF-A/BUF-B are the same as BUF-C/BUF-D with different blur-directions.
+它适合放在“多 pass 后处理与可分离滤波”章节。学习价值在于理解复杂滤波核可以拆成几次一维采样，再通过组合操作近似镜头光圈形状。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它依赖三张输入纹理作为源图，并使用四个 buffer pass。
 
 ## 代码理解
 
-代码结构初判为 multi-buffer renderer，复杂度为 medium。
+Buffer A 和 Buffer C 是第一阶段。A 的 `blurdir = vec2(1,0)`，C 的 `blurdir = vec2(1,1)`。二者都从原始纹理或左侧测试图案取样。采样线段由 `p0` 到 `p1` 定义：
 
-主要技术归类为：lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+```glsl
+vec2 p0 = uv - 0.5 * blurdist * blurvec;
+vec2 p1 = uv + 0.5 * blurdist * blurvec;
+vec2 stepvec = (p1-p0) / float(NUM_SAMPLES);
+```
 
-- GLSL 行数：274
-- GLSL 字节数：8208
-- 主要函数名：`hash12n`, `lin2srgb`, `mainImage`, `pattern`, `sampletex`, `srgb2lin`
+`NUM_SAMPLES` 为 16。起点还加了 `hash12n` 随机偏移，减少固定采样造成的 banding：
 
-- bufferReads: 0
-- textureSamples: 12
-- loops: 4
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+```glsl
+vec2 p = p0 + (hash12n(uv+fract(iTime))-0.5) * stepvec;
+```
 
-Pass 结构如下：
+右侧图像采样时先做阈值和平方：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>2:buffer /media/previz/buffer02.png<br>3:buffer /media/previz/buffer03.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | 0:texture /media/a/e6e5631ce1237ae4c05b3563eda686400a401df4548d0f9fad40ecac1659c46c.jpg<br>1:texture /media/a/fb918796edc3d2221218db0811e240e72e340350008338b0c07a52bd353666a6.jpg<br>2:texture /media/a/92d7758c402f0927011ca8d0a7e40251439fba3a1dac26f5b8b62026323501aa.jpg | 0:4dXGR8 |
-| Buffer B | buffer | `buffer_b.glsl` | 0:buffer /media/previz/buffer00.png | 0:XsXGR8 |
-| Buffer C | buffer | `buffer_c.glsl` | 0:texture /media/a/e6e5631ce1237ae4c05b3563eda686400a401df4548d0f9fad40ecac1659c46c.jpg<br>1:texture /media/a/fb918796edc3d2221218db0811e240e72e340350008338b0c07a52bd353666a6.jpg<br>2:texture /media/a/92d7758c402f0927011ca8d0a7e40251439fba3a1dac26f5b8b62026323501aa.jpg | 0:4sXGR8 |
-| Buffer D | buffer | `buffer_d.glsl` | 0:buffer /media/previz/buffer02.png | 0:XdfGR8 |
+```glsl
+vec3 smp = (sampletex(p) - THRESHOLD) / (1.0-THRESHOLD);
+sumcol += smp*smp;
+```
+
+这会突出亮部，让 bokeh 更像镜头散景的高亮扩散，而不是普通均匀 blur。`MULT` 再放大亮度。源码用 `c*c` 和 `sqrt(c)` 近似 sRGB/linear 转换。
+
+Buffer B 和 Buffer D 是第二阶段。B 从 Buffer A 读取并沿 `vec2(0,1)` 做垂直 blur；D 从 Buffer C 读取并沿 `vec2(1,-1)` 做反对角 blur。这样得到两组二维核：水平+垂直形成轴向菱/方形结构，对角+反对角形成另一组斜向结构。
+
+Image pass 同时读取四个 buffer，但最终使用：
+
+```glsl
+fragColor = vec4(lin2srgb(min(s1, s3)), 1.0);
+```
+
+`s1` 是 A->B 的结果，`s3` 是 C->D 的结果。取 `min` 会得到两组方向模糊的交集，形成八边形 aperture；注释里也写了如果取 `max` 会得到 star-like 形状。这个 min/max 组合是理解八边形 bokeh 的关键。
+
+鼠标左键可以改变 blur size；没有鼠标时，`sinblur` 让模糊半径随 x 和时间变化，方便观察不同半径下的伪影。
 
 ## 重写简介
 
-post: bokeh blur, octagon 4pass 是一个图像后处理或屏幕滤镜效果。代码结构属于 multi-buffer renderer，主要技术线索包括 lighting / material shading、postprocess / screen filter、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个四 buffer 的八边形 bokeh blur 后处理。它把复杂 aperture 分解为两组可分离线性 blur：水平/垂直一组，对角/反对角一组；每组先阈值强化亮部，再做 16 sample 线性采样；最终 Image pass 对两组二维 blur 结果取 `min`，得到接近八边形的光斑轮廓。
+
+在学习地图里，它是“多 pass 后处理如何构造非圆形滤波核”的案例。它比单 pass 采样更工程化，也更能说明 buffer pass 在后处理中的作用。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 Buffer A。理解一维线性 blur 的 p0/p1/stepvec。
+2. 再读 Buffer B。它把第一阶段结果沿正交方向再 blur，形成二维核。
+3. 再读 Buffer C/D。它们复制同样结构，但方向旋转到对角线。
+4. 再读 Image pass 的 `min(s1,s3)`。八边形来自两组核的交集。
+5. 再读 threshold 和平方。bokeh 更强调亮部，不是普通平均模糊。
+6. 最后读 hash jitter 和鼠标 blur size。它们分别处理 banding 和交互调参。
+
+练习时可以把 Image pass 的 `min` 改成 `max`，观察 star 形状；再把 `NUM_SAMPLES` 降到 4 或 8，看采样不足如何暴露；最后关闭 threshold，比较普通 blur 和 bokeh blur 的差异。
 
 ## 可复用技巧
 
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 非圆形 bokeh 可以通过多方向可分离 blur 近似。
+- 先提取/强化亮部，再 blur，更接近镜头散景观感。
+- 两组方向 blur 取 `min` 可以得到 aperture 交集，取 `max` 会得到星形扩张。
+- 随机化采样起点能减少低采样数 blur 的 banding。
+- 多 pass 后处理应明确每个 buffer 的方向和输入输出，方便调试。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000119-lst3Df-post_bokeh_blur_octagon_4pass/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md`
-- Local folder: `assets/love-top-1000/000119-lst3Df-post_bokeh_blur_octagon_4pass`
-- Thumbnail: `assets/love-top-1000/000119-lst3Df-post_bokeh_blur_octagon_4pass/thumbnail.jpg`
+- 需要四个 buffer pass，工程成本和显存带宽都高于普通 blur。
+- sRGB/linear 转换只是平方和开方近似，不是严格色彩管理。
+- 阈值和平方是经验调色，换源图后需要重调。
+- 源码未看到明确许可声明；论文实现思路和输入素材复用都应单独检查授权。

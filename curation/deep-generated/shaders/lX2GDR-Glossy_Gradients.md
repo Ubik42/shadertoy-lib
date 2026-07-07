@@ -8,68 +8,96 @@ source_url: https://www.shadertoy.com/view/lX2GDR
 local_folder: assets/love-top-1000/000119-lX2GDR-Glossy_Gradients
 thumbnail: assets/love-top-1000/000119-lX2GDR-Glossy_Gradients/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/lX2GDR-Glossy_Gradients.md
+deep_status: reviewed_visual_and_code_iterative_cosine_glossy_gradient_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Glossy Gradients 主要归入 uncategorized: 未归类视觉效果。
+缩略图是柔和的虹彩光泽渐变：青、粉、紫、白色在大面积弯曲带状区域中流动，局部有很亮的白色高光和细窄的蓝紫边线。它看起来像液态玻璃、珍珠膜、渐变塑料或 UI 背景，但源码没有光照、法线、材质或纹理。
 
-原始标签包括：gradient, glossy。
+这个 shader 的价值在于极简。18 行左右的单 pass 代码，只用一组迭代的 `sin/cos` 反馈和颜色余弦映射，就生成了有“glossy”错觉的抽象渐变。它适合放在“余弦调色与迭代渐变”章节，作为短 shader 如何产生高级背景质感的案例。
 
-原始描述线索：Glossy Gradients
+它不是真实材质渲染，也不是后处理滤镜。它更像一个 procedural gradient field：通过坐标、时间和两个累积变量的互相反馈，制造柔软边界、亮带和色相漂移。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+源码未看到明确许可声明，没有外部资源输入。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+坐标归一化使用较短屏幕边：
 
-主要技术归类为：basic-fragment-shader: 基础片元着色。
+```glsl
+float mr = min(iResolution.x, iResolution.y);
+vec2 uv = (fragCoord * 2.0 - iResolution.xy) / mr;
+```
 
-- GLSL 行数：18
-- GLSL 字节数：594
-- 主要函数名：`mainImage`
+这样图案在不同宽高比下保持相对一致的尺度。接着定义两个会互相影响的标量：
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+```glsl
+float d = -iTime * 0.5;
+float a = 0.0;
+```
 
-Pass 结构如下：
+主循环 8 次：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+```glsl
+for(float i = 0.0; i < 8.0; ++i) {
+    a += cos(i - d - a * uv.x);
+    d += sin(uv.y * i + a);
+}
+```
+
+`a` 依赖前一轮的 `d`、自身和 `uv.x`；`d` 又依赖 `uv.y`、循环编号和新的 `a`。这不是普通分层噪声，而是一个很轻的反馈系统。不同像素因为 uv 不同，会在 8 次迭代后得到不同的 `a/d`，从而形成弯曲大区域和细长边界。
+
+循环后 `d += iTime * 0.5` 把前面初始化的时间偏移抵消一部分，让图案随时间缓慢变化而不只是整体平移。
+
+颜色第一步构造三通道：
+
+```glsl
+vec3 col = vec3(
+    cos(uv * vec2(d, a)) * 0.6 + 0.4,
+    cos(a + d) * 0.5 + 0.5
+);
+```
+
+GLSL 的 `vec3(vec2,float)` 会把前两个通道来自 `cos(uv*vec2(d,a))`，第三通道来自 `cos(a+d)`。因此 R/G 与屏幕坐标相关，B 与迭代状态总和相关。
+
+第二步再套一层 cosine：
+
+```glsl
+col = cos(col * cos(vec3(d, a, 2.5)) * 0.5 + 0.5);
+```
+
+这个嵌套余弦让颜色从线性渐变变成亮暗起伏的波带。因为 `cos` 输出天然平滑，过渡区域会有柔和高光；多个通道相位不同，就形成青粉紫的虹彩效果。最终没有 gamma、tone map 或 clamp 手动处理，直接输出。
 
 ## 重写简介
 
-Glossy Gradients 是一个Glossy Gradients 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个极简迭代余弦渐变 shader。它用两个标量 `a` 和 `d` 在 8 次循环中互相反馈，把屏幕坐标转成弯曲的参数场；随后用两层 cosine 把参数场映射为柔和、高亮、带虹彩边缘的 glossy gradient。视觉像液态玻璃或珍珠膜，但完全由数学渐变生成。
+
+在学习地图里，它是“少量公式如何做高级背景质感”的案例。它不教物理材质，而教如何用反馈坐标和余弦调色制造光泽错觉。
+
+## 教学拆解
+
+建议按四步读：
+
+1. 先读 uv 归一化。较短边归一化决定图案尺度。
+2. 再读 8 次循环。`a` 和 `d` 的互相反馈是弯曲渐变的来源。
+3. 再读第一次 `vec3` 构造。R/G/B 分别来自不同参数组合。
+4. 最后读第二层 `cos`。它把普通渐变压成高光带和虹彩边缘。
+
+练习时可以把循环次数改成 1、3、8、16，观察结构复杂度；再把第二层 `cos` 注释掉，看 glossy 感如何消失；最后给输出加 `pow` 或调色矩阵，测试 UI 背景的可控性。
 
 ## 可复用技巧
 
-- 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。
+- 两个标量互相反馈，比单纯 `sin(uv.x)` 更容易产生有机曲线。
+- 嵌套 cosine 可以快速制造柔和高光和色带。
+- 用 `vec3(vec2,float)` 组织颜色时，可以让不同通道来自不同空间参数。
+- 极简渐变适合 UI 背景、过场、液态玻璃质感和抽象动效。
+- 这种 shader 可作为调色实验起点，再叠加噪声、mask 或后处理。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000119-lX2GDR-Glossy_Gradients/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/lX2GDR-Glossy_Gradients.md`
-- Local folder: `assets/love-top-1000/000119-lX2GDR-Glossy_Gradients`
-- Thumbnail: `assets/love-top-1000/000119-lX2GDR-Glossy_Gradients/thumbnail.jpg`
+- 参数语义不直观，属于经验式公式，精确美术控制较弱。
+- 没有真实法线、反射或 Fresnel，不能当作物理 glossy 材质。
+- 未做显式色彩管理和动态范围控制，接入复杂渲染管线时要重新校准。
+- 源码未看到明确许可声明，复用前需要单独审查授权。

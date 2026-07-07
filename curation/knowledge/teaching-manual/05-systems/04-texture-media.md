@@ -76,7 +76,7 @@
 | 技术实现/运行能力/可完整预览 | 17 |
 | 技术实现/音视频与输入/纹理采样 | 15 |
 | 技术实现/运行能力/依赖外部媒体 | 14 |
-| 技术实现/几何生成/SDF_Raymarching | 12 |
+| 技术实现/几何生成/SDF_Raymarching | 11 |
 | 技术实现/渲染与材质/法线_阴影_AO | 9 |
 | 技术实现/程序信号/Hash_随机 | 7 |
 | 技术实现/音视频与输入/Cubemap | 5 |
@@ -264,7 +264,7 @@ textureNice 是核心：它先根据纹理尺寸把 uv 转到 texel 空间，拆
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：2 / 教程，优先级 94
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_voronoi_texture_notile_deep）
-- 技术标签：Hash、随机、噪声与 fBM、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、fBM_多层噪声、Hash_随机
+- 技术标签：Hash、随机、噪声与 fBM、2D 形状函数、mask 与抗锯齿、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**

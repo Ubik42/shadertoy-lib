@@ -50,13 +50,7 @@
 - Shader 内应用、小游戏、GUI 与文字系统：3 个。先读 #223 Will it blend / 颜色插值方式对比 shader、#369 Smooth HSV / 平滑 HSV 转 RGB 的颜色空间演示、#233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 性能、压缩表达、Code Golf 与 Demoscene 技巧：1 个。先读 #43 Palettes / 余弦调色板公式演示 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 相机射线与解析几何求交：1 个。先读 #951 Sphere mappings / 球面 UV/投影方案对比 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- Bloom、景深、运动模糊、色调映射与风格化后期：1 个。先读 #938 Glossy Gradients / Glossy Gradients 相关的程序视觉效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
-
-### 下一批补写重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #938 Glossy Gradients / Glossy Gradients 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Glossy Gradients 是一个Glossy Gradients 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer… | [doc](../../../deep-generated/shaders/lX2GDR-Glossy_Gradients.md) |
+- Bloom、景深、运动模糊、色调映射与风格化后期：1 个。先读 #938 Glossy Gradients / 极简迭代余弦渐变 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
 本章学习目标：掌握 fragCoord 到 UV、屏幕比例修正、时间动画、palette、gamma 和基础颜色输出。
 
@@ -66,7 +60,7 @@
 - 难度范围：1-2
 - 角色结构：教程 7，案例 1，参考 1
 - 预览能力：完整可预览 9
-- 整理质量：已深读 8，结构化草稿 1，其他生成/未知 0
+- 整理质量：已深读 9，结构化草稿 0，其他生成/未知 0
 
 高频辅助技术：
 
@@ -413,27 +407,27 @@ polarMap 把屏幕 uv 转成以中心为轴的极坐标，并用鼠标控制内�
 - 中心结构很简单，复用时通常要叠到具体物体轮廓上。
 - 未在源码中看到明确许可声明。
 
-### #938 Glossy Gradients / Glossy Gradients 相关的程序视觉效果
+### #938 Glossy Gradients / 极简迭代余弦渐变 shader
 
 - 原站：https://www.shadertoy.com/view/lX2GDR
 - 深读：[doc](../../../deep-generated/shaders/lX2GDR-Glossy_Gradients.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 坐标系统、时间驱动与调色
 - 难度与角色：1 / 案例，优先级 82
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_iterative_cosine_glossy_gradient_deep）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Glossy Gradients 是一个Glossy Gradients 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个极简迭代余弦渐变 shader。它用两个标量 a 和 d 在 8 次循环中互相反馈，把屏幕坐标转成弯曲的参数场；随后用两层 cosine 把参数场映射为柔和、高亮、带虹彩边缘的 glossy gradient。视觉像液态玻璃或珍珠膜，但完全由数学渐变生成。 在学习地图里，它是“少量公式如何做高级背景质感”的案例。它不教物理材质，而教如何用反馈坐标和余弦调色制造光泽错觉。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：basic-fragment-shader: 基础片元着色。 - GLSL 行数：18 - GLSL 字节数：594 - 主要函数名：mainImage - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+坐标归一化使用较短屏幕边： 这样图案在不同宽高比下保持相对一致的尺度。接着定义两个会互相影响的标量： 主循环 8 次： a 依赖前一轮的 d、自身和 uv.x；d 又依赖 uv.y、循环编号和新的 a。这不是普通分层噪声，而是一个很轻的反馈系统。不同像素因为 uv 不同，会在 8 次迭代后得到不同的 a/d，从而形成弯曲大区域和细长边界。 循环后 d += iTime * 0.5 把前面初始化的时间偏移抵消一部分，让图案随时间缓慢变化而不只是整体平移。 颜色第一步构造三通道： GLSL 的 vec3(vec2,float) 会把前两个通道来自 cos(uv*vec2(d,a))，第三通道来自 cos(a+d)。因此 R/G 与屏幕坐标相关，B 与迭代状态总和相关。 第二步再套一层 cosine： 这个嵌套余弦让颜色从线性渐变变成亮暗起伏的波带。因为 cos 输出天然平滑，过渡区域会有柔和高光；多个通道相位不同，就形成青粉紫的虹彩效果。最终没有 gamma、tone map 或 clamp 手动处理，直接输出。
 
 **独特亮点**
 
-保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；坐标系统、时间驱动与调色：掌握 fragCoord 到 UV、屏幕比例修正、时间动画、palette、gamma 和基础颜色输出。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/Value_Perlin_Simplex 噪声
+两个标量互相反馈，比单纯 sin(uv.x) 更容易产生有机曲线。；嵌套 cosine 可以快速制造柔和高光和色带。；用 vec3(vec2,float) 组织颜色时，可以让不同通道来自不同空间参数。；极简渐变适合 UI 背景、过场、液态玻璃质感和抽象动效。；这种 shader 可作为调色实验起点，再叠加噪声、mask 或后处理。
 
 **学习动作**
 
@@ -443,14 +437,10 @@ Glossy Gradients 是一个Glossy Gradients 相关的程序视觉效果。代码�
 
 **对照阅读**
 
-#34 GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集、#951 Sphere mappings / 球面 UV/投影方案对比 shader、#9 Shader Art Coding Introduction / shader art 入门型发光图案、#165 [SIG2014] - Total Noob / 极坐标入门 shader
+#233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader、#34 GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集、#951 Sphere mappings / 球面 UV/投影方案对比 shader、#9 Shader Art Coding Introduction / shader art 入门型发光图案
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000119-lX2GDR-Glossy_Gradients/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 参数语义不直观，属于经验式公式，精确美术控制较弱。
+- 没有真实法线、反射或 Fresnel，不能当作物理 glossy 材质。
+- 未做显式色彩管理和动态范围控制，接入复杂渲染管线时要重新校准。

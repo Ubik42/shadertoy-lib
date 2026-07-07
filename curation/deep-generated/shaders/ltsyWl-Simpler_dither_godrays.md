@@ -8,69 +8,89 @@ source_url: https://www.shadertoy.com/view/ltsyWl
 local_folder: assets/love-top-1000/000114-ltsyWl-Simpler_dither_godrays
 thumbnail: assets/love-top-1000/000114-ltsyWl-Simpler_dither_godrays/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/ltsyWl-Simpler_dither_godrays.md
+deep_status: reviewed_visual_and_code_bufferless_dither_godrays_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Simpler dither godrays 主要归入 abstract-pattern: 抽象图案 / 程序纹理；postprocess-image: 后处理 / 图像滤镜。
+缩略图是黑暗背景里的屏幕空间光束：左侧强光被圆形遮挡物和鼠标十字形遮挡后，向外拉出灰白色 crepuscular rays。绿色半透明圆形是遮挡/物体 mask 的可视化层，右侧还有一个较暗的圆形遮挡物。
 
-原始标签包括：shadow, dither, godrays, halftone, eclipse, lightrays, dithering, crepuscular, bayer, differentiation, bufferlessdoubleimagebuffer。
+这个 shader 的主题是 bufferless god rays。常见做法会先把光源和遮挡物渲染到一个低分辨率 buffer，再从当前像素沿光源方向做 radial blur。这个案例把原本 buffer A 的逻辑合并成 `BA(uv)` 函数，每次需要采样 mask 时都重新计算一次，因此不需要额外 buffer，但计算会更重复。
 
-原始描述线索：click for occluding crosshair fork of multi-sampling crepuscular-ity, dithered via Bayer https://www.shadertoy.com/view/4dyXWy - no buffers (Bayer matrix bitmap is very optional) - generalize to be more parametric, maybe?
+它适合放在“屏幕空间体积光与抖动采样”章节。学习价值在于看懂 god rays 的本质并不神秘：先有一张“光源减遮挡”的屏幕 mask，再沿像素到光源的方向不断采样并衰减累加。Bayer dither 只是用来打散采样条纹。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+源码无外部媒体输入。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+`sun(uv)` 返回三个信息：`x` 是光源亮度，`yz` 是归一化后的光源屏幕位置。没有鼠标输入时，光源随时间在屏幕上移动；有鼠标输入时，光源位置跟随鼠标。亮度使用圆形距离和平方根做软边。
 
-主要技术归类为：fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+`circle(p,r)` 用 `smoothstep` 做抗锯齿圆形 mask。`BA(uv)` 相当于被内联的 buffer pass：它把 uv 转到 -1..1 空间，生成固定圆形遮挡、鼠标十字遮挡、半透明圆形遮挡，再计算：
 
-- GLSL 行数：211
-- GLSL 字节数：8779
-- 主要函数名：`B16`, `BA`, `GetBayerFromCoordLevel`, `bayer128`, `bayer16`, `bayer2`, `bayer32`, `bayer4`, `bayer64`, `bayer8`, `circle`, `iib`, `mainImage`, `populatePatternTable`, `sun`
+```glsl
+vec3 light = min(sun(uv),1.);
+float col = max(light.x - occluders, 0.);
+return vec4(col, occluders, light.yz);
+```
 
-- bufferReads: 0
-- textureSamples: 1
-- loops: 2
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 1
-- derivativeMentions: 1
+返回值的 `x` 是被遮挡后的光，`y` 是遮挡物可视化，`zw` 塞入光源位置。这个“把光源位置塞进颜色通道”的做法很 hack，但在单 pass 里很方便。
 
-Pass 结构如下：
+main pass 先取当前像素的 `BA(uv)`，拿到初始光强、遮挡物和光源位置。随后计算从当前像素指向光源的步进：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+```glsl
+vec2 dtc = (coord - lightpos) * (1.0/float(SAMPLES) * DENSITY);
+```
+
+循环 `SAMPLES` 次，每次把坐标往光源方向挪一点，重新调用 `BA` 取光照 mask，并乘上逐步衰减的 `illumdecay`：
+
+```glsl
+coord -= dtc;
+float s = BA(coord + dtc*dither).x;
+s *= illumdecay * WEIGHT;
+occ += s;
+illumdecay *= DECAY;
+```
+
+这就是 screen-space god rays 的核心。`DECAY` 控制越靠近光源的采样衰减，`WEIGHT` 控制每次采样贡献，`EXPOSURE` 控制最终亮度，`DENSITY` 控制采样跨度。
+
+抖动来自 Bayer matrix。代码提供了 bitwise iterative Bayer 和 analytic Bayer 两类写法，实际 `iib` 里使用 `dither128`。这个 dither 值不是最终显示的半色调，而是用于偏移采样位置 `coord + dtc*dither`，减少固定步进带来的条带感。
+
+最终颜色把遮挡物染成暗绿色，再加上光束累积：
+
+```glsl
+fragColor = vec4(vec3(.5,.7,.1)*obj/3. + occ*EXPOSURE, 1.0);
+```
 
 ## 重写简介
 
-Simpler dither godrays 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding、volumetric rendering、lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个单 pass、无 buffer 的屏幕空间 god rays 示例。它用 `BA(uv)` 程序生成光源和遮挡 mask，然后在 main pass 中沿当前像素到光源的位置做多次径向采样、衰减累加，并用 Bayer dither 打散采样条纹。画面中的光束本质是 radial blur 后的可见光 mask。
+
+在学习地图里，它是“体积光的廉价屏幕空间近似”的案例。它不做真实体积散射，但非常适合理解遮挡 mask、径向采样、衰减和 dithering 的组合。
+
+## 教学拆解
+
+建议按五步读：
+
+1. 先读 `BA`。确认它生成的是光源减遮挡的屏幕 mask。
+2. 再读 `sun` 和 `circle`。光源和遮挡物都是 2D mask，不是 3D 几何。
+3. 再读 main loop。god rays 来自沿光源方向反复采样和累加。
+4. 再读 Bayer dither。它用于扰动采样位置，减少 banding。
+5. 最后调 `SAMPLES`、`DECAY`、`DENSITY`、`EXPOSURE`，理解质量和性能的权衡。
+
+练习时可以先关闭 `DITHER` 看条纹；再把 `SAMPLES` 从 16 改到 64；最后把 `BA` 改成真正的 buffer 采样，对比性能和代码结构。
 
 ## 可复用技巧
 
-- 用密度场积分塑造云、雾、烟或体积光。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- Screen-space god rays 可以看成从光源方向采样 occlusion mask 的径向 blur。
+- 不用 buffer 也能演示算法，但会重复计算 mask。
+- Bayer dither 适合打散低采样数 radial blur 的条纹。
+- 把光源位置塞进临时通道是 demo 里常见的单 pass hack。
+- 参数化 `SAMPLES/DECAY/DENSITY/WEIGHT` 能快速调出不同光束质感。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000114-ltsyWl-Simpler_dither_godrays/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/ltsyWl-Simpler_dither_godrays.md`
-- Local folder: `assets/love-top-1000/000114-ltsyWl-Simpler_dither_godrays`
-- Thumbnail: `assets/love-top-1000/000114-ltsyWl-Simpler_dither_godrays/thumbnail.jpg`
+- 单 pass bufferless 写法重复调用 `BA`，性能不如预先缓存遮挡 mask。
+- 光束完全是屏幕空间效果，不具备真实体积深度、阴影体或相机空间遮挡。
+- Bayer 抖动会引入有序纹理，低分辨率或静帧中可能可见。
+- 源码未看到明确许可声明，复用前需要单独审查授权。

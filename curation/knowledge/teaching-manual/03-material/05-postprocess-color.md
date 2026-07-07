@@ -57,11 +57,11 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue_cc_by_nc_sa_3） | One Sample Blur 是一个利用硬件双线性过滤做 2x2 box blur 的教学 shader。它把采样点放在 texel 角点，让一次 texture sample 等价于四个邻居的平均，并通过 feedback buffe… | [doc](../../../deep-generated/shaders/MsdGD2-One_Sample_Blur.md) |
-| #933 post: bokeh blur, octagon 4pass / 屏幕空间后处理效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | post: bokeh blur, octagon 4pass 是一个图像后处理或屏幕滤镜效果。代码结构属于 multi-buffer renderer，主要技术线索包括 lighting / material shading、postp… | [doc](../../../deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md) |
 | #899 Pixel Art Aesthetics / Pixel Art Aesthetics 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Pixel Art Aesthetics 是一个Pixel Art Aesthetics 相关的程序视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / material shading、tempo… | [doc](../../../deep-generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md) |
 | #860 Video Glitch / Video Glitch 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Video Glitch 是一个Video Glitch 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material sha… | [doc](../../../deep-generated/shaders/XtK3W3-Video_Glitch.md) |
-| #995 Simpler dither godrays / 图像后处理或屏幕滤镜效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Simpler dither godrays 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding、volumetric renderi… | [doc](../../../deep-generated/shaders/ltsyWl-Simpler_dither_godrays.md) |
 | #505 [SH16B]Escape / 高速隧道逃离场景 | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个高速隧道逃离场景。核心是先用 raymarch 生成带深度的 SDF 通道，再在后处理里根据深度做径向拖影，模拟飞速前进的压迫感。 | [doc](../../../deep-generated/shaders/4lcGWr-_SH16B_Escape.md) |
+| #513 edge glow / 视频后处理边缘发光 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个视频后处理边缘发光 shader。它对视频 luma 做 Sobel 梯度检测，再把梯度平方后的结果叠加到绿色和青色通道，形成动态 edge glow。 | [doc](../../../deep-generated/shaders/Mdf3zr-edge_glow.md) |
+| #514 mpeg artifacts / 视频故障后处理 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个视频故障后处理 shader。它用块级随机、通道错位、灰度/绿色污染和扫描线 mask，模拟 MPEG 压缩坏块和数字视频 glitch。 | [doc](../../../deep-generated/shaders/Md2GDw-mpeg_artifacts.md) |
 
 本章学习目标：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：已深读 37，结构化草稿 6，其他生成/未知 4
+- 整理质量：已深读 39，结构化草稿 4，其他生成/未知 4
 
 高频辅助技术：
 
@@ -80,15 +80,15 @@
 | 技术实现/运行能力/可完整预览 | 44 |
 | 技术实现/运行能力/依赖外部媒体 | 28 |
 | 技术实现/后处理/Blur_Gaussian_Bokeh | 27 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 26 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 25 |
 | 技术实现/音视频与输入/纹理采样 | 24 |
-| 技术实现/几何生成/SDF_Raymarching | 23 |
+| 技术实现/几何生成/SDF_Raymarching | 22 |
 | 技术实现/程序信号/Hash_随机 | 18 |
 | 技术实现/音视频与输入/视频输入 | 15 |
 | 技术实现/状态与模拟/多 Pass 管线 | 15 |
 | 技术实现/后处理/色调映射 | 14 |
-| 技术实现/后处理/Bloom_Glow | 14 |
-| 技术实现/后处理/色散_RGB Shift | 12 |
+| 技术实现/后处理/色散_RGB Shift | 13 |
+| 技术实现/后处理/Bloom_Glow | 13 |
 
 ## 技术簇与合并阅读
 
@@ -146,7 +146,7 @@
 
 ### 坐标系统、时间驱动与调色（3）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览、技术实现/后处理/色调映射。 本章目标仍然是：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/后处理/色散_RGB Shift、技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -188,7 +188,7 @@
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
-| #995 Simpler dither godrays / 图像后处理或屏幕滤镜效果 | 3 | 教程 | 用密度场积分塑造云、雾、烟或体积光。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；Bloom、景深、运动模糊、色调映射与风格化后期：理解最终画面如何通过后处… |
+| #995 Simpler dither godrays / 单 pass、无 buffer 的屏幕空间 god rays 示例 | 3 | 教程 | Screen-space god rays 可以看成从光源方向采样 occlusion mask 的径向 blur。；不用 buffer 也能演示算法，但会重复计算 mask。；… |
 | #801 Light rays / 非常干净的 2D light rays 函数样本 | 2 | 教程 | 用方向夹角的正弦/余弦调制可以快速生成光束条纹。；两组不同 seed 的光束叠加，比单组更自然。；只按屏幕 y 做蓝绿色衰减，就能获得水下或雾中深度感。 |
 
 ## 案例详解
@@ -261,7 +261,7 @@ pow(radius / distance, intensity) 是快速做 UI 光点、法术光晕、metaba
 
 **对照阅读**
 
-#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader、#513 edge glow / 视频后处理边缘发光 shader、#427 Motion Blur Visualization / 极简 motion blur 教学 shader、#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...
+#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader、#513 edge glow / 视频后处理边缘发光 shader、#427 Motion Blur Visualization / 极简 motion blur 教学 shader、#995 Simpler dither godrays / 单 pass、无 buffer 的屏幕空间 god rays 示例
 
 **边界与注意**
 
@@ -299,7 +299,7 @@ One Sample Blur 是一个利用硬件双线性过滤做 2x2 box blur 的教学 s
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#933 post: bokeh blur, octagon 4pass / 屏幕空间后处理效果、#591 Buffer pass bloom / buffer atlas 版 bloom pipeline、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#591 Buffer pass bloom / buffer atlas 版 bloom pipeline、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理
 
 **边界与注意**
 
@@ -379,7 +379,7 @@ Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按
 
 **对照阅读**
 
-#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#933 post: bokeh blur, octagon 4pass / 屏幕空间后处理效果
+#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理
 
 **边界与注意**
 
@@ -394,7 +394,7 @@ Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：1 / 教程，优先级 94
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_optimized_oklab_color_mix_deep）
-- 技术标签：坐标系统、时间驱动与调色、SDF_Raymarching、Bloom_Glow、色调映射、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：坐标系统、时间驱动与调色、色散_RGB Shift、色调映射、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -417,7 +417,7 @@ oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 R
 
 **对照阅读**
 
-#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#599 Fast edge detection / 基于 raymarch 步进历史的快速描边技术 demo、#995 Simpler dither godrays / 图像后处理或屏幕滤镜效果
+#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#599 Fast edge detection / 基于 raymarch 步进历史的快速描边技术 demo、#995 Simpler dither godrays / 单 pass、无 buffer 的屏幕空间 god rays 示例
 
 **边界与注意**
 
@@ -455,7 +455,7 @@ oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 R
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#933 post: bokeh blur, octagon 4pass / 屏幕空间后处理效果、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#862 liquid warp / liquid warp 相关的程序视觉效果
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#862 liquid warp / liquid warp 相关的程序视觉效果、#628 Photoshop blends / GLSL 图层混合公式库
 
 **边界与注意**
 
@@ -492,7 +492,7 @@ oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 R
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#899 Pixel Art Aesthetics / Pixel Art Aesthetics 相关的程序视觉效果、#933 post: bokeh blur, octagon 4pass / 屏幕空间后处理效果
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#899 Pixel Art Aesthetics / Pixel Art Aesthetics 相关的程序视觉效果、#724 Unstable Universe / 多 pass 后处理链条示例
 
 **边界与注意**
 
@@ -606,7 +606,7 @@ Analytical Motionblur 3D 可作为“无需时间超采样的几何运动模糊�
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#933 post: bokeh blur, octagon 4pass / 屏幕空间后处理效果、#899 Pixel Art Aesthetics / Pixel Art Aesthetics 相关的程序视觉效果、#505 [SH16B]Escape / 高速隧道逃离场景
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#899 Pixel Art Aesthetics / Pixel Art Aesthetics 相关的程序视觉效果、#505 [SH16B]Escape / 高速隧道逃离场景、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...
 
 **边界与注意**
 
@@ -644,7 +644,7 @@ CRT 效果应拆成曲率、vignette、RGB mask、chromatic aberration、scan/pu
 
 **对照阅读**
 
-#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#591 Buffer pass bloom / buffer atlas 版 bloom pipeline、#933 post: bokeh blur, octagon 4pass / 屏幕空间后处理效果
+#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#591 Buffer pass bloom / buffer atlas 版 bloom pipeline、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理
 
 **边界与注意**
 
@@ -720,7 +720,7 @@ CRT 效果应拆成曲率、vignette、RGB mask、chromatic aberration、scan/pu
 
 **对照阅读**
 
-#933 post: bokeh blur, octagon 4pass / 屏幕空间后处理效果、#559 Three Pass DOF Example / 多 pass 景深示例、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#505 [SH16B]Escape / 高速隧道逃离场景
+#559 Three Pass DOF Example / 多 pass 景深示例、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理
 
 **边界与注意**
 
@@ -956,27 +956,27 @@ noise(p) 从噪声纹理 iChannel1 采样，并用 iTime 滚动坐标制造时�
 - 这是单帧后处理，不包含真实磁带拖尾的时间反馈。
 - 风格强依赖输入视频亮度；过暗或过亮素材需要重新调噪声和暗角。
 
-### #933 post: bokeh blur, octagon 4pass / 屏幕空间后处理效果
+### #933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理
 
 - 原站：https://www.shadertoy.com/view/lst3Df
 - 深读：[doc](../../../deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 92
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_multipass_octagon_bokeh_blur_deep）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、抗锯齿、Bloom_Glow
 - Pass/Input：pass buffer 4，image 1；input buffer 6，texture 6；预览 完整可预览
 
 **为什么读它**
 
-post: bokeh blur, octagon 4pass 是一个图像后处理或屏幕滤镜效果。代码结构属于 multi-buffer renderer，主要技术线索包括 lighting / material shading、postprocess / screen filter、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 hash12n、lin2srgb、mainImage、pattern、sampletex 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个四 buffer 的八边形 bokeh blur 后处理。它把复杂 aperture 分解为两组可分离线性 blur：水平/垂直一组，对角/反对角一组；每组先阈值强化亮部，再做 16 sample 线性采样；最终 Image pass 对两组二维 blur 结果取 min，得到接近八边形的光斑轮廓。 在学习地图里，它是“多 pass 后处理如何构造非圆形滤波核”的案例。它比单 pass 采样更工程化，也更能说明 buffer pass 在后处理中的作用。
 
 **做法拆解**
 
-代码结构初判为 multi-buffer renderer，复杂度为 medium。 主要技术归类为：lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：274 - GLSL 字节数：8208 - 主要函数名：hash12n, lin2srgb, mainImage, pattern, sampletex, srgb2lin - bufferReads: 0 - textureSamples: 12 - loops: 4 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>2:buffer /media/previz/buffer02.png<br>3:buffer /media/previz/buffer03.png | 0:4dfGRr | | Buffer A | buffer | buffer_a.glsl | 0:texture /media/a/e6e5631ce1237ae4c05b3563eda686400a401df4548d0f9fad40ecac…
+Buffer A 和 Buffer C 是第一阶段。A 的 blurdir = vec2(1,0)，C 的 blurdir = vec2(1,1)。二者都从原始纹理或左侧测试图案取样。采样线段由 p0 到 p1 定义： NUM_SAMPLES 为 16。起点还加了 hash12n 随机偏移，减少固定采样造成的 banding： 右侧图像采样时先做阈值和平方： 这会突出亮部，让 bokeh 更像镜头散景的高亮扩散，而不是普通均匀 blur。MULT 再放大亮度。源码用 c*c 和 sqrt(c) 近似 sRGB/linear 转换。 Buffer B 和 Buffer D 是第二阶段。B 从 Buffer A 读取并沿 vec2(0,1) 做垂直 blur；D 从 Buffer C 读取并沿 vec2(1,-1) 做反对角 blur。这样得到两组二维核：水平+垂直形成轴向菱/方形结构，对角+反对角形成另一组斜向结构。 Image pass 同时读取四个 buffer，但最终使用： s1 是 A->B 的结果，s3 是 C->D 的结果。取 min 会得到两组方向模糊的交集，形成八边形 aperture；注释里也写了如果取 max 会得到 star-like 形状。这个 min/max 组合是理解八边形 bokeh 的关键。 鼠标左键可以改变 blur size；没有鼠标时，sinblur 让模糊半径随 x 和时间变化，方便观察不同半径下的伪影。
 
 **独特亮点**
 
-把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。；Bloom、景深、运动模糊、色调映射与风格化后期：理解最终画面如何通过后处理获得摄影感、复古感或插画感。；技术实现/几何生成/SDF_Raymarching
+非圆形 bokeh 可以通过多方向可分离 blur 近似。；先提取/强化亮部，再 blur，更接近镜头散景观感。；两组方向 blur 取 min 可以得到 aperture 交集，取 max 会得到星形扩张。；随机化采样起点能减少低采样数 blur 的 banding。；多 pass 后处理应明确每个 buffer 的方向和输入输出，方便调试。
 
 **学习动作**
 
@@ -986,17 +986,13 @@ post: bokeh blur, octagon 4pass 是一个图像后处理或屏幕滤镜效果。
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#267 Anisotropic Blur Image Warp / 由向量场驱动的各向异性图像模糊/扭曲 shader
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#267 Anisotropic Blur Image Warp / 由向量场驱动的各向异性图像模糊/扭曲 shader、#591 Buffer pass bloom / buffer atlas 版 bloom pipeline
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000119-lst3Df-post_bokeh_blur_octagon_4pass/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 hash12n、lin2srgb、mainImage、pattern、sampletex、srgb2lin 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 需要四个 buffer pass，工程成本和显存带宽都高于普通 blur。
+- sRGB/linear 转换只是平方和开方近似，不是严格色彩管理。
+- 阈值和平方是经验调色，换源图后需要重调。
 
 ### #147 Analytic Motionblur 2D / 解析 2D 运动模糊示例
 
@@ -1066,7 +1062,7 @@ post: bokeh blur, octagon 4pass 是一个图像后处理或屏幕滤镜效果。
 
 **对照阅读**
 
-#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#933 post: bokeh blur, octagon 4pass / 屏幕空间后处理效果、#680 Radial Blur / 经典径向模糊 shader
+#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理、#680 Radial Blur / 经典径向模糊 shader
 
 **边界与注意**
 
@@ -1104,7 +1100,7 @@ Buffer A 维护一个二维向量场，注释里可以看到 reverse advection�
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#933 post: bokeh blur, octagon 4pass / 屏幕空间后处理效果、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader
 
 **边界与注意**
 
@@ -1179,7 +1175,7 @@ Buffer A 维护一个二维向量场，注释里可以看到 reverse advection�
 
 **对照阅读**
 
-#590 GLOW TUTORIAL / 极简 glow 教学 shader、#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...、#427 Motion Blur Visualization / 极简 motion blur 教学 shader、#513 edge glow / 视频后处理边缘发光 shader
+#590 GLOW TUTORIAL / 极简 glow 教学 shader、#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...、#427 Motion Blur Visualization / 极简 motion blur 教学 shader、#995 Simpler dither godrays / 单 pass、无 buffer 的屏幕空间 god rays 示例
 
 **边界与注意**
 
@@ -1271,27 +1267,27 @@ Pixel Art Aesthetics 是一个Pixel Art Aesthetics 相关的程序视觉效果�
 
 补写时先打开本地 GLSL 和预览结果，重点 核对 ACESFilm、IntersectCone、IntersectSphere、IntersectUnitCube、IntersectXUnitCylinder、SlotMask_PixelPerfect 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
-### #995 Simpler dither godrays / 图像后处理或屏幕滤镜效果
+### #995 Simpler dither godrays / 单 pass、无 buffer 的屏幕空间 god rays 示例
 
 - 原站：https://www.shadertoy.com/view/ltsyWl
 - 深读：[doc](../../../deep-generated/shaders/ltsyWl-Simpler_dither_godrays.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 91
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_bufferless_dither_godrays_deep）
 - 技术标签：云、雾、烟与体积积分、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、Bloom_Glow、色调映射、分形_空间折叠、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Simpler dither godrays 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding、volumetric rendering、lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 B16、BA、GetBayerFromCoordLevel、bayer128、bayer16 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个单 pass、无 buffer 的屏幕空间 god rays 示例。它用 BA(uv) 程序生成光源和遮挡 mask，然后在 main pass 中沿当前像素到光源的位置做多次径向采样、衰减累加，并用 Bayer dither 打散采样条纹。画面中的光束本质是 radial blur 后的可见光 mask。 在学习地图里，它是“体积光的廉价屏幕空间近似”的案例。它不做真实体积散射，但非常适合理解遮挡 mask、径向采样、衰减和 dithering 的组合。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：211 - GLSL 字节数：8779 - 主要函数名：B16, BA, GetBayerFromCoordLevel, bayer128, bayer16, bayer2, bayer32, bayer4, bayer64, bayer8, circle, iib, mainImage, populatePatternTable, sun - bufferReads: 0 - textureSamples: 1 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 1 - derivativeMentions: 1 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 B16、BA、GetBayerFromCoordLevel、bayer128、bayer16、bayer2 的职责；确认 技术实现/几何…
+sun(uv) 返回三个信息：x 是光源亮度，yz 是归一化后的光源屏幕位置。没有鼠标输入时，光源随时间在屏幕上移动；有鼠标输入时，光源位置跟随鼠标。亮度使用圆形距离和平方根做软边。 circle(p,r) 用 smoothstep 做抗锯齿圆形 mask。BA(uv) 相当于被内联的 buffer pass：它把 uv 转到 -1..1 空间，生成固定圆形遮挡、鼠标十字遮挡、半透明圆形遮挡，再计算： 返回值的 x 是被遮挡后的光，y 是遮挡物可视化，zw 塞入光源位置。这个“把光源位置塞进颜色通道”的做法很 hack，但在单 pass 里很方便。 main pass 先取当前像素的 BA(uv)，拿到初始光强、遮挡物和光源位置。随后计算从当前像素指向光源的步进： 循环 SAMPLES 次，每次把坐标往光源方向挪一点，重新调用 BA 取光照 mask，并乘上逐步衰减的 illumdecay： 这就是 screen-space god rays 的核心。DECAY 控制越靠近光源的采样衰减，WEIGHT 控制每次采样贡献，EXPOSURE 控制最终亮度，DENSITY 控制采样跨度。 抖动来自 Bayer matrix。代码提供了 bitwise iterative Bayer 和 analytic Bayer 两类写法，实际 iib 里使用 dither128。这个 dither 值不是最终显示的半色调，而是用于偏移采样位置 coord + dtc*dither，减少固定步进带来的条带感。 最终颜色把遮挡物染成暗绿色，再加上光束累积：
 
 **独特亮点**
 
-用密度场积分塑造云、雾、烟或体积光。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；Bloom、景深、运动模糊、色调映射与风格化后期：理解最终画面如何通过后处理获得摄影感、复古感或插画感。；技术实现/几何生成/SDF_Raymarching
+Screen-space god rays 可以看成从光源方向采样 occlusion mask 的径向 blur。；不用 buffer 也能演示算法，但会重复计算 mask。；Bayer dither 适合打散低采样数 radial blur 的条纹。；把光源位置塞进临时通道是 demo 里常见的单 pass hack。；参数化 SAMPLES/DECAY/DENSITY/WEIGHT 能快速调出不同光束质感。
 
 **学习动作**
 
@@ -1301,17 +1297,13 @@ Simpler dither godrays 是一个图像后处理或屏幕滤镜效果。代码结
 
 **对照阅读**
 
-#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#801 Light rays / 非常干净的 2D light rays 函数样本、#842 The Eye / 图像后处理或屏幕滤镜效果、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader
+#801 Light rays / 非常干净的 2D light rays 函数样本、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#44 Hex Glitch / 复杂的六边形故障/干扰 shader、#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000114-ltsyWl-Simpler_dither_godrays/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 B16、BA、GetBayerFromCoordLevel、bayer128、bayer16、bayer2 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 单 pass bufferless 写法重复调用 BA，性能不如预先缓存遮挡 mask。
+- 光束完全是屏幕空间效果，不具备真实体积深度、阴影体或相机空间遮挡。
+- Bayer 抖动会引入有序纹理，低分辨率或静帧中可能可见。
 
 ### #218 Lens Flare Example / 可复用的程序化镜头光斑 shader
 
@@ -1422,7 +1414,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#933 post: bokeh blur, octagon 4pass / 屏幕空间后处理效果、#561 when voxels wed pixels / 把 SDF、体素 DDA 和图像排线结合的 shader、#899 Pixel Art Aesthetics / Pixel Art Aesthetics 相关的程序视觉效果
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#561 when voxels wed pixels / 把 SDF、体素 DDA 和图像排线结合的 shader、#899 Pixel Art Aesthetics / Pixel Art Aesthetics 相关的程序视觉效果、#44 Hex Glitch / 复杂的六边形故障/干扰 shader
 
 **边界与注意**
 
@@ -1498,7 +1490,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 **对照阅读**
 
-#995 Simpler dither godrays / 图像后处理或屏幕滤镜效果、#842 The Eye / 图像后处理或屏幕滤镜效果、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#427 Motion Blur Visualization / 极简 motion blur 教学 shader
+#995 Simpler dither godrays / 单 pass、无 buffer 的屏幕空间 god rays 示例、#842 The Eye / 图像后处理或屏幕滤镜效果、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#427 Motion Blur Visualization / 极简 motion blur 教学 shader
 
 **边界与注意**
 
@@ -1573,7 +1565,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 **对照阅读**
 
-#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程、#933 post: bokeh blur, octagon 4pass / 屏幕空间后处理效果
+#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程、#995 Simpler dither godrays / 单 pass、无 buffer 的屏幕空间 god rays 示例
 
 **边界与注意**
 
@@ -1925,7 +1917,7 @@ The Eye 是一个图像后处理或屏幕滤镜效果。代码结构属于 singl
 
 **对照阅读**
 
-#410 Bokeh Paralax / 程序化 2D bokeh 背景、#995 Simpler dither godrays / 图像后处理或屏幕滤镜效果、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#862 liquid warp / liquid warp 相关的程序视觉效果
+#410 Bokeh Paralax / 程序化 2D bokeh 背景、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#862 liquid warp / liquid warp 相关的程序视觉效果、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...
 
 **边界与注意**
 
