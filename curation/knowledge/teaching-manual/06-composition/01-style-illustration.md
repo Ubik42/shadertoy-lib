@@ -57,7 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #45 notebook drawings / 视频到手绘笔记本风格的后处理 shader | 生成记录，待确认深度（reviewed_code_render_input_limited） | 一个视频到手绘笔记本风格的后处理 shader。它从 webcam/video 中采样颜色和亮度梯度，在多个方向上累积边缘线条，再叠加随机半调、纸张网格和暗角，让输入画面像画在方格纸上的铅笔/手绘图。当前本地样本缺少真实视频输入，只能确认… | [doc](../../../deep-generated/shaders/XtVGD1-notebook_drawings.md) |
-| #990 [twitch] Ink & Silver / [twitch] Ink & Silver 是一个以程序几何为... | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | [twitch] Ink & Silver 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / m… | [doc](../../../deep-generated/shaders/wsB3Rz-_twitch_Ink_Silver.md) |
 
 本章学习目标：学习如何用有限形状、线条、色板和后期构成明确风格。
 
@@ -67,7 +66,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：已深读 36，结构化草稿 1，其他生成/未知 1
+- 整理质量：已深读 37，结构化草稿 0，其他生成/未知 1
 
 高频辅助技术：
 
@@ -75,11 +74,11 @@
 |---|---:|
 | 技术实现/几何生成/SDF_Raymarching | 30 |
 | 技术实现/运行能力/可完整预览 | 30 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 29 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 28 |
 | 技术实现/程序信号/Hash_随机 | 21 |
 | 技术实现/运行能力/依赖外部媒体 | 17 |
-| 技术实现/渲染与材质/法线_阴影_AO | 15 |
-| 技术实现/音视频与输入/纹理采样 | 14 |
+| 技术实现/渲染与材质/法线_阴影_AO | 16 |
+| 技术实现/音视频与输入/纹理采样 | 15 |
 | 技术实现/音视频与输入/音乐 FFT | 12 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 12 |
 | 技术实现/几何生成/2D SDF 图形 | 11 |
@@ -116,14 +115,14 @@
 
 ### SDF 基元、布尔组合与 Raymarching（4）
 
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：学习如何用有限形状、线条、色板和后期构成明确风格。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/运行能力/可完整预览。 本章目标仍然是：学习如何用有限形状、线条、色板和后期构成明确风格。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader | 3 | 核心 | 手绘排线可以从屏幕空间正弦条纹开始，再用光照亮度控制阈值。；raymarch 中检测“接近后远离”的距离变化，可以得到廉价轮廓线。；时间量化加微小坐标抖动，能让静态图形带手绘动画… |
 | #780 deadly_halftones / 以程序几何为核心的三维 shader | 5 | 参考 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把最终调色、暗角、bloom、gamma 等放… |
 | #926 [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader | 3 | 核心 | 角色 SDF 可以用大量小 ellipsoid 平滑组合，而不是只靠一个复杂公式。；几何函数可以额外输出材质/墨色权重，服务后续 NPR。；头发、睫毛等细节适合用角度重复和噪声扰… |
-| #990 [twitch] Ink & Silver / [twitch] Ink & Silver 是一个以程序几何为... | 2 | 案例 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；风格化插画、海报、笔触与非真实感渲染：学习如何用有限形状、线条、色板和后期构成明确风格。；技术实现/几何生成/… |
+| #990 [twitch] Ink & Silver / [twitch] Ink & Silver 是一个 livec... | 2 | 案例 | 直播/即兴 shader 可用全局 mat 简化材质选择，但文档中要说明副作用。；周期性 sphere field 很适合墨滴、泡泡、珠粒堆积。；max(outershape, … |
 
 ### Bloom、景深、运动模糊、色调映射与风格化后期（3）
 
@@ -905,7 +904,7 @@ distScene(vec3 pos, out float colorVariation) 是整幅画的核心。它返回�
 
 **对照阅读**
 
-#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#124 Noise Contour / 多 pass 非真实感轮廓渲染
+#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#990 [twitch] Ink & Silver / [twitch] Ink & Silver 是一个 livec...、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader
 
 **边界与注意**
 
@@ -1484,27 +1483,27 @@ Seigaiha Mandala 是一个太空、星云或天体视觉效果。代码结构属
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000123-WdtGWf-Seigaiha_Mandala/thumbnail.jpg
 
-### #990 [twitch] Ink & Silver / [twitch] Ink & Silver 是一个以程序几何为...
+### #990 [twitch] Ink & Silver / [twitch] Ink & Silver 是一个 livec...
 
 - 原站：https://www.shadertoy.com/view/wsB3Rz
 - 深读：[doc](../../../deep-generated/shaders/wsB3Rz-_twitch_Ink_Silver.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：2 / 案例，优先级 85
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、视频输入、Value_Perlin_Simplex 噪声、可完整预览
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_reflective_ink_silver_cage_deep）
+- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、纹理采样、视频输入、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-[twitch] Ink & Silver 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 bettersign、cage、field、field2、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+[twitch] Ink & Silver 是一个 livecoded 黑墨球体与银色 cage 的反射 raymarch。它用两个周期性 sphere field 平滑融合并裁进大球，生成黑色墨滴体；再用球壳与条纹约束生成银色笼架。渲染时通过材质 id 区分 ink 和 cage，最多追踪 5 次反射，用 Fresnel 式衰减和灰度金属衰减形成黑银对比。它的学习价值在于展示不依赖贴图和灯光，也能用多次反射组织出强烈材质风格。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；lighting-materials: lighting / material shading。 - GLSL 行数：179 - GLSL 字节数：3702 - 主要函数名：bettersign, cage, field, field2, mainImage, outershape, rotate, scene, smin, tick, trace - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 bettersign、cage、field、field2、mainImage、outershape 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/视频输入、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是 single image pass，无外部纹理。全局 mat 记录当前命中的材质：0 为 ink，1 为 silver cage。trace 会最多反射 5 次，每次 raymarch 到下一个表面，并把反射衰减累乘到 accum。 - GLSL 行数：179 - GLSL 字节数：3702 - 主要函数名：cage, field, field2, outershape, scene, smin, tick, trace - 关键技术：SDF CSG、periodic sphere fields、spherical clipping、thin cage shell、material id via global state、iterative reflection、Fresnel attenuation、livecoding composition ### ink 体积外形 field(p) 和 field2(p) 都生成周期性球场： - y 方向加入时间和 x/z 的 cos 扰动。 - 半径 r 随 sin(y*.5) 变化。 - p 被 mod 到小 cell 中。 - 返回 length(p)-r。 field 使用 0.4 cell 和较小半径，field2 使用 1.0 cell 和较大半径。两者用 smin(field, field2, .1) 平滑融合，再和 outershape(p)=length(p)-3 做 max，把墨滴限制在半径 3 的球体内部。 ### silver cage cage(p) 先根据 tick(iTime*.25) 和 sign(p.y) 旋转 p.zx，然后取 ab…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；风格化插画、海报、笔触与非真实感渲染：学习如何用有限形状、线条、色板和后期构成明确风格。；技术实现/几何生成/SDF_Raymarching；技术实现/音视频与输入/视频输入
+直播/即兴 shader 可用全局 mat 简化材质选择，但文档中要说明副作用。；周期性 sphere field 很适合墨滴、泡泡、珠粒堆积。；max(outershape, innerField) 是把内容裁进容器的常见写法。；多次反射可以作为风格化材质主引擎，不必总是写完整 BRDF。；后续 bounce 减少 max steps 是控制反射成本的有效手段。
 
 **学习动作**
 
@@ -1518,13 +1517,9 @@ Seigaiha Mandala 是一个太空、星云或天体视觉效果。代码结构属
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000114-wsB3Rz-_twitch_Ink_Silver/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 bettersign、cage、field、field2、mainImage、outershape 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/视频输入、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 没有真实环境光，miss 返回常量导致反射更像抽象材质。
+- mat 全局状态依赖最后一次 scene 调用，复杂 normal/阴影扩展时容易踩坑。
+- ink 不是流体模拟，只是周期性球场随时间变形。
 
 ### #947 Windows 95 / 纯 2D 程序图形 shader
 

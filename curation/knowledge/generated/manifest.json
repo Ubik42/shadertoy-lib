@@ -58,6 +58,7 @@
       "reviewed_visual_and_code": 546,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_forest_moon_fog_deep": 1,
+      "reviewed_visual_and_code_2d_gradient_mesh_wave_warp_deep": 1,
       "reviewed_visual_and_code_2d_industrial_voronoi": 1,
       "reviewed_visual_and_code_2d_isometric_cube_circle_pencil_deep": 1,
       "reviewed_visual_and_code_2d_iterative_string_lattice_deep": 1,
@@ -233,6 +234,7 @@
       "reviewed_visual_and_code_naive_gravity_bent_blackhole_deep": 1,
       "reviewed_visual_and_code_night_sea_dof": 1,
       "reviewed_visual_and_code_noise_flow_lines_feedback": 1,
+      "reviewed_visual_and_code_noise_roots_tunnel_raymarch_deep": 1,
       "reviewed_visual_and_code_non_euclidean_keyboard_feedback": 1,
       "reviewed_visual_and_code_nox_cloud_tunnel": 1,
       "reviewed_visual_and_code_ocean_cloud_cube_taa": 1,
@@ -252,8 +254,10 @@
       "reviewed_visual_and_code_perspective_font_atlas_code_wall_deep": 1,
       "reviewed_visual_and_code_pixelart_generator": 1,
       "reviewed_visual_and_code_polar_box_motion_blur_eye_deep": 1,
+      "reviewed_visual_and_code_polar_cable_bundle_sphere_reaction_deep": 1,
       "reviewed_visual_and_code_polar_frieze_spiral_shortcode_deep": 1,
       "reviewed_visual_and_code_polar_space_lines_planet_horizon_deep": 1,
+      "reviewed_visual_and_code_polyhedral_braided_yoke_mouse_modes_deep": 1,
       "reviewed_visual_and_code_procedural_grid": 1,
       "reviewed_visual_and_code_procedural_iris_layered_masks_deep": 1,
       "reviewed_visual_and_code_procedural_number_debug_deep": 1,
@@ -278,6 +282,7 @@
       "reviewed_visual_and_code_raymarching_tutorial_part2": 1,
       "reviewed_visual_and_code_raytracer_ik": 1,
       "reviewed_visual_and_code_reentry_volume_cc_by_nc_sa": 1,
+      "reviewed_visual_and_code_reflective_ink_silver_cage_deep": 1,
       "reviewed_visual_and_code_refraction_fresnel": 1,
       "reviewed_visual_and_code_refraction_raymarch": 1,
       "reviewed_visual_and_code_refractive_crystal_volume": 1,
@@ -336,6 +341,7 @@
       "reviewed_visual_and_code_spherical_harmonics_mit": 1,
       "reviewed_visual_and_code_split4_greeble_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_square_tunnel_texturegrad_derivatives_deep": 1,
+      "reviewed_visual_and_code_stateless_sphere_collision_motionblur_deep": 1,
       "reviewed_visual_and_code_stippled_ohanami_tree_buffer_paint_deep": 1,
       "reviewed_visual_and_code_stormy_torus_golf_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_stylized_space_orb": 1,
@@ -391,13 +397,12 @@
       "reviewed_visual_and_code_wind_flame_texture_fbm_deep": 1,
       "reviewed_visual_and_code_wind_waker_ocean_foam_pattern_deep": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "reviewed_visual_and_code_worley_snow_slope_moon_deep": 1,
-      "structured_draft_from_generated_card": 6
+      "reviewed_visual_and_code_worley_snow_slope_moon_deep": 1
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 964
+        "count": 970
       },
       {
         "id": "cc_by_nc_sa",
@@ -412,12 +417,12 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 571
+        "count": 576
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 756
+        "count": 755
       },
       {
         "id": "procedural-noise",
@@ -427,7 +432,7 @@
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 180
+        "count": 182
       },
       {
         "id": "volumetric-clouds",
@@ -447,27 +452,27 @@
       {
         "id": "path-tracing",
         "title": "Path Tracing / Ray Tracing",
-        "count": 102
+        "count": 103
       },
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 400
+        "count": 401
       },
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 332
+        "count": 333
       },
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 200
+        "count": 202
       },
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 411
+        "count": 409
       },
       {
         "id": "space-energy",
@@ -482,7 +487,7 @@
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 350
+        "count": 351
       },
       {
         "id": "texture-media",
@@ -497,7 +502,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 657
+        "count": 659
       }
     ],
     "pass_types": [

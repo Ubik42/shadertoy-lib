@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:16:27.884Z",
+  "generated_at": "2026-07-07T16:20:18.420Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
   "counts": {
     "primary_visual": {
       "visual": 1000,
-      "visual.abstract-pattern": 121,
+      "visual.abstract-pattern": 120,
       "visual.abstract-pattern.fractal": 34,
       "visual.abstract-pattern.geometry-array": 46,
       "visual.abstract-pattern.glow-neon-abstract": 4,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
-      "visual.abstract-pattern.noise-texture": 10,
+      "visual.abstract-pattern.noise-texture": 9,
       "visual.abstract-pattern.tiling-voronoi": 22,
       "visual.cosmic-sci-fi": 106,
       "visual.cosmic-sci-fi.black-hole-gravity": 4,
@@ -23,9 +23,9 @@
       "visual.material-object": 215,
       "visual.material-object.architecture-city-interior": 86,
       "visual.material-object.glass-crystal-gem": 55,
-      "visual.material-object.liquid-slime-gel": 8,
+      "visual.material-object.liquid-slime-gel": 9,
       "visual.material-object.mechanical-device": 27,
-      "visual.material-object.metal-pbr": 23,
+      "visual.material-object.metal-pbr": 22,
       "visual.material-object.wax-skin-sss": 16,
       "visual.nature": 145,
       "visual.nature.sky-atmosphere": 70,
@@ -44,63 +44,63 @@
       "visual.nature.water": 62,
       "visual.nature.water.ocean-sea": 57,
       "visual.nature.water.river-lake": 5,
-      "visual.organic-character": 124,
-      "visual.organic-character.cell-biological": 84,
+      "visual.organic-character": 125,
+      "visual.organic-character.cell-biological": 85,
       "visual.organic-character.creature-animal": 9,
       "visual.organic-character.human-face": 11,
       "visual.organic-character.skeleton-motion": 20,
-      "visual.postprocess-media": 91,
+      "visual.postprocess-media": 90,
       "visual.postprocess-media.bloom-glow": 10,
-      "visual.postprocess-media.blur-dof-bokeh": 37,
+      "visual.postprocess-media.blur-dof-bokeh": 36,
       "visual.postprocess-media.color-tonemapping": 7,
       "visual.postprocess-media.crt-vhs-glitch": 8,
       "visual.postprocess-media.pixel-ascii-lofi": 15,
       "visual.postprocess-media.watercolor-sketch-stylization": 14,
-      "visual.ui-game-education": 198,
+      "visual.ui-game-education": 199,
       "visual.ui-game-education.font-text": 31,
       "visual.ui-game-education.game": 10,
       "visual.ui-game-education.icon-interface": 7,
-      "visual.ui-game-education.tutorial-reference": 150
+      "visual.ui-game-education.tutorial-reference": 151
     },
     "all_paths": {
-      "technique": 9296,
+      "technique": 9307,
       "technique.geometry": 1259,
       "technique.geometry.analytic-intersection": 166,
-      "technique.geometry.curve-segment": 157,
+      "technique.geometry.curve-segment": 158,
       "technique.geometry.heightfield": 90,
-      "technique.geometry.sdf-raymarching": 732,
+      "technique.geometry.sdf-raymarching": 731,
       "technique.geometry.two-d-sdf": 61,
       "technique.geometry.voxel-grid": 53,
-      "technique.media-input": 1252,
-      "technique.media-input.cubemap": 96,
+      "technique.media-input": 1254,
+      "technique.media-input.cubemap": 97,
       "technique.media-input.keyboard": 89,
       "technique.media-input.mic-webcam": 53,
       "technique.media-input.mouse": 259,
       "technique.media-input.music-fft": 173,
       "technique.media-input.sound-pass": 43,
-      "technique.media-input.texture-sampling": 483,
+      "technique.media-input.texture-sampling": 484,
       "technique.media-input.video": 56,
       "technique.postprocess": 889,
-      "technique.postprocess.antialiasing": 162,
-      "technique.postprocess.bloom-glow": 197,
+      "technique.postprocess.antialiasing": 163,
+      "technique.postprocess.bloom-glow": 196,
       "technique.postprocess.blur-gaussian-bokeh": 209,
       "technique.postprocess.chromatic-rgb-shift": 59,
-      "technique.postprocess.crt-glitch-scanline": 37,
-      "technique.postprocess.tonemapping": 225,
-      "technique.procedural-signal": 1350,
+      "technique.postprocess.crt-glitch-scanline": 38,
+      "technique.postprocess.tonemapping": 224,
+      "technique.procedural-signal": 1346,
       "technique.procedural-signal.domain-warp": 42,
-      "technique.procedural-signal.fbm": 186,
-      "technique.procedural-signal.fractal-folding": 180,
+      "technique.procedural-signal.fbm": 184,
+      "technique.procedural-signal.fractal-folding": 182,
       "technique.procedural-signal.hash-random": 364,
-      "technique.procedural-signal.noise": 509,
+      "technique.procedural-signal.noise": 505,
       "technique.procedural-signal.voronoi-cellular": 69,
-      "technique.rendering-material": 1541,
-      "technique.rendering-material.normal-shadow-ao": 557,
-      "technique.rendering-material.path-tracing": 96,
-      "technique.rendering-material.pbr-brdf": 69,
-      "technique.rendering-material.reflection-refraction-fresnel": 348,
+      "technique.rendering-material": 1552,
+      "technique.rendering-material.normal-shadow-ao": 560,
+      "technique.rendering-material.path-tracing": 97,
+      "technique.rendering-material.pbr-brdf": 70,
+      "technique.rendering-material.reflection-refraction-fresnel": 351,
       "technique.rendering-material.subsurface-scattering": 56,
-      "technique.rendering-material.volumetric-rendering": 415,
+      "technique.rendering-material.volumetric-rendering": 418,
       "technique.runtime": 2168,
       "technique.runtime.audio-dependent": 136,
       "technique.runtime.complete-preview": 849,
@@ -111,21 +111,21 @@
       "technique.runtime.preview-issue": 47,
       "technique.runtime.visual-only": 75,
       "technique.runtime.volume-resource": 158,
-      "technique.state-simulation": 837,
+      "technique.state-simulation": 839,
       "technique.state-simulation.cellular-automata": 5,
       "technique.state-simulation.feedback-buffer": 216,
-      "technique.state-simulation.fluid": 117,
-      "technique.state-simulation.multi-pass": 292,
-      "technique.state-simulation.particles": 99,
+      "technique.state-simulation.fluid": 118,
+      "technique.state-simulation.multi-pass": 293,
+      "technique.state-simulation.particles": 100,
       "technique.state-simulation.reaction-diffusion": 10,
-      "technique.state-simulation.temporal-accumulation": 98,
+      "technique.state-simulation.temporal-accumulation": 97,
       "visual": 1000,
-      "visual.abstract-pattern": 121,
+      "visual.abstract-pattern": 120,
       "visual.abstract-pattern.fractal": 34,
       "visual.abstract-pattern.geometry-array": 46,
       "visual.abstract-pattern.glow-neon-abstract": 4,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
-      "visual.abstract-pattern.noise-texture": 10,
+      "visual.abstract-pattern.noise-texture": 9,
       "visual.abstract-pattern.tiling-voronoi": 22,
       "visual.cosmic-sci-fi": 106,
       "visual.cosmic-sci-fi.black-hole-gravity": 4,
@@ -136,9 +136,9 @@
       "visual.material-object": 215,
       "visual.material-object.architecture-city-interior": 86,
       "visual.material-object.glass-crystal-gem": 55,
-      "visual.material-object.liquid-slime-gel": 8,
+      "visual.material-object.liquid-slime-gel": 9,
       "visual.material-object.mechanical-device": 27,
-      "visual.material-object.metal-pbr": 23,
+      "visual.material-object.metal-pbr": 22,
       "visual.material-object.wax-skin-sss": 16,
       "visual.nature": 145,
       "visual.nature.sky-atmosphere": 70,
@@ -157,23 +157,23 @@
       "visual.nature.water": 62,
       "visual.nature.water.ocean-sea": 57,
       "visual.nature.water.river-lake": 5,
-      "visual.organic-character": 124,
-      "visual.organic-character.cell-biological": 84,
+      "visual.organic-character": 125,
+      "visual.organic-character.cell-biological": 85,
       "visual.organic-character.creature-animal": 9,
       "visual.organic-character.human-face": 11,
       "visual.organic-character.skeleton-motion": 20,
-      "visual.postprocess-media": 91,
+      "visual.postprocess-media": 90,
       "visual.postprocess-media.bloom-glow": 10,
-      "visual.postprocess-media.blur-dof-bokeh": 37,
+      "visual.postprocess-media.blur-dof-bokeh": 36,
       "visual.postprocess-media.color-tonemapping": 7,
       "visual.postprocess-media.crt-vhs-glitch": 8,
       "visual.postprocess-media.pixel-ascii-lofi": 15,
       "visual.postprocess-media.watercolor-sketch-stylization": 14,
-      "visual.ui-game-education": 198,
+      "visual.ui-game-education": 199,
       "visual.ui-game-education.font-text": 31,
       "visual.ui-game-education.game": 10,
       "visual.ui-game-education.icon-interface": 7,
-      "visual.ui-game-education.tutorial-reference": 150
+      "visual.ui-game-education.tutorial-reference": 151
     }
   },
   "records": [
@@ -75912,7 +75912,7 @@
     {
       "id": "wdyczG",
       "name": "Gradient Flow",
-      "zh_subtitle": "程序化水体或海面效果",
+      "zh_subtitle": "纯 2D mesh gradient / wave warp...",
       "author": "hahnzhu",
       "likes": 125,
       "sequence": 861,
@@ -75921,27 +75921,33 @@
       "primary_visual_path": "visual.nature.water.ocean-sea",
       "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
       "secondary_paths": [
-        "technique.geometry.sdf-raymarching",
+        "technique.postprocess.crt-glitch-scanline",
         "technique.procedural-signal.domain-warp",
-        "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
+        "technique.rendering-material.normal-shadow-ao",
+        "technique.rendering-material.reflection-refraction-fresnel",
+        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview"
       ],
       "secondary_label_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/后处理/CRT_Glitch_扫描线",
         "技术实现/程序信号/Domain Warping",
-        "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览"
       ],
       "all_paths": [
-        "technique.geometry.sdf-raymarching",
+        "technique.postprocess.crt-glitch-scanline",
         "technique.procedural-signal.domain-warp",
-        "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
+        "technique.rendering-material.normal-shadow-ao",
+        "technique.rendering-material.reflection-refraction-fresnel",
+        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "visual.nature.water.ocean-sea"
       ],
@@ -75952,19 +75958,22 @@
           "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
           "domain warp|warping|warp|域扭曲",
           "topic:procedural-noise",
-          "fbm|多层噪声|octave",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf",
+          "reflection|refraction|fresnel|reflect|refract|反射|折射",
+          "topic:lighting-materials",
           "hash|random|rand (|随机",
-          "noise|simplex|perlin|value noise|噪声"
+          "noise|simplex|perlin|value noise|噪声",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "CRT|glitch|scanline|VHS|VCR|故障|扫描线",
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
         ],
         "topics": [
-          "raymarching-sdf",
+          "shader-fundamentals",
           "procedural-noise",
           "water-terrain-nature",
           "lighting-materials",
-          "patterns-geometry",
-          "texture-media"
+          "interaction-game-ui",
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "distortion",
@@ -75975,7 +75984,7 @@
         },
         "input_types": {},
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_2d_gradient_mesh_wave_warp_deep"
       }
     },
     {
@@ -76765,14 +76774,14 @@
     {
       "id": "wdXSWn",
       "name": "Crypt Roots",
-      "zh_subtitle": "Crypt Roots 相关的程序视觉效果",
+      "zh_subtitle": "程序根系洞穴 raymarch",
       "author": "leon",
       "likes": 123,
       "sequence": 870,
       "source_url": "https://www.shadertoy.com/view/wdXSWn",
       "document_path": "curation/deep-generated/shaders/wdXSWn-Crypt_Roots.md",
-      "primary_visual_path": "visual.abstract-pattern.noise-texture",
-      "primary_visual_label_path": "主分类/抽象与图案/噪声纹理",
+      "primary_visual_path": "visual.organic-character.cell-biological",
+      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.procedural-signal.fbm",
@@ -76796,13 +76805,13 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
-        "visual.abstract-pattern.noise-texture"
+        "visual.organic-character.cell-biological"
       ],
-      "confidence": 0.68,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 16,
+        "visual_score": 42,
         "matched_terms": [
-          "噪声纹理|程序纹理|noise texture|procedural texture|fbm|domain warp",
+          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -76813,11 +76822,13 @@
           "topic:lighting-materials"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "lighting-materials",
           "patterns-geometry",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "tunnel"
@@ -76827,7 +76838,7 @@
         },
         "input_types": {},
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_noise_roots_tunnel_raymarch_deep"
       }
     },
     {
@@ -77781,80 +77792,67 @@
     {
       "id": "tslGz7",
       "name": "Stateless Fight",
-      "zh_subtitle": "图像后处理或屏幕滤镜效果",
+      "zh_subtitle": "无历史状态的多球碰撞渲染案例",
       "author": "iq",
       "likes": 123,
       "sequence": 881,
       "source_url": "https://www.shadertoy.com/view/tslGz7",
       "document_path": "curation/deep-generated/shaders/tslGz7-Stateless_Fight.md",
-      "primary_visual_path": "visual.postprocess-media.blur-dof-bokeh",
-      "primary_visual_label_path": "主分类/图像后处理/模糊_景深_散景",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
-        "technique.postprocess.bloom-glow",
+        "technique.postprocess.antialiasing",
         "technique.postprocess.blur-gaussian-bokeh",
-        "technique.postprocess.tonemapping",
-        "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
-        "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation"
+        "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/后处理/Bloom_Glow",
+        "技术实现/后处理/抗锯齿",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
-        "技术实现/后处理/色调映射",
-        "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/可完整预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
-        "technique.postprocess.bloom-glow",
+        "technique.postprocess.antialiasing",
         "technique.postprocess.blur-gaussian-bokeh",
-        "technique.postprocess.tonemapping",
-        "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
-        "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation",
-        "visual.postprocess-media.blur-dof-bokeh"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 36,
         "matched_terms": [
-          "模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field",
+          "教程|课件|技法图鉴|函数|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "blur|gaussian|bokeh|dof|模糊|散景|景深",
           "topic:postprocessing",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "bloom|glow|辉光|光晕",
-          "tonemap|tonemap|ACES|gamma|色调映射",
-          "fbm|多层噪声|octave",
-          "topic:procedural-noise",
-          "temporal|accumulat|reproject|iFrame|时间累积",
+          "antialias|AA|FXAA|抗锯齿",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机",
-          "noise|simplex|perlin|value noise|噪声"
+          "topic:procedural-noise",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "topic:lighting-materials",
+          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
         ],
         "topics": [
           "raymarching-sdf",
@@ -77862,6 +77860,7 @@
           "lighting-materials",
           "postprocessing",
           "multi-pass-feedback",
+          "simulation-fluid",
           "texture-media",
           "visual-composition"
         ],
@@ -77879,7 +77878,7 @@
           "buffer": 1
         },
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_stateless_sphere_collision_motionblur_deep"
       }
     },
     {
@@ -80785,7 +80784,7 @@
     {
       "id": "X3GGW3",
       "name": "yoke 枷锁 - mouse",
-      "zh_subtitle": "yoke 枷锁 - mouse 是一个以程序几何为核心的三维...",
+      "zh_subtitle": "yoke 枷锁 - mouse 是一个交互式多面体编织链 SD...",
       "author": "shadertoyjiang",
       "likes": 121,
       "sequence": 914,
@@ -80794,28 +80793,37 @@
       "primary_visual_path": "visual.material-object.wax-skin-sss",
       "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "secondary_paths": [
+        "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
-        "technique.procedural-signal.noise",
+        "technique.procedural-signal.fractal-folding",
         "technique.rendering-material.normal-shadow-ao",
-        "technique.runtime.complete-preview",
-        "technique.runtime.keyboard-mouse"
-      ],
-      "secondary_label_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/鼠标",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖键盘_鼠标交互"
-      ],
-      "all_paths": [
-        "technique.geometry.sdf-raymarching",
-        "technique.media-input.mouse",
-        "technique.procedural-signal.noise",
-        "technique.rendering-material.normal-shadow-ao",
+        "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
+        "technique.state-simulation.multi-pass"
+      ],
+      "secondary_label_paths": [
+        "技术实现/几何生成/曲线_线段距离",
+        "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/音视频与输入/鼠标",
+        "技术实现/程序信号/分形_空间折叠",
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/状态与模拟/多 Pass 管线"
+      ],
+      "all_paths": [
+        "technique.geometry.curve-segment",
+        "technique.geometry.sdf-raymarching",
+        "technique.media-input.mouse",
+        "technique.procedural-signal.fractal-folding",
+        "technique.rendering-material.normal-shadow-ao",
+        "technique.rendering-material.reflection-refraction-fresnel",
+        "technique.runtime.complete-preview",
+        "technique.runtime.keyboard-mouse",
+        "technique.state-simulation.multi-pass",
         "visual.material-object.wax-skin-sss"
       ],
       "confidence": 0.88,
@@ -80823,17 +80831,26 @@
         "visual_score": 30,
         "matched_terms": [
           "蜡质|皮肤|次表面|skin|wax",
+          "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
+          "topic:fractal-folding",
+          "reflection|refraction|fresnel|reflect|refract|反射|折射",
+          "topic:lighting-materials",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
+          "buffer [a-d]|multipass|多 pass",
+          "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "topic:lighting-materials",
-          "noise|simplex|perlin|value noise|噪声"
+          "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
+          "fractal-folding",
           "lighting-materials",
+          "postprocessing",
+          "multi-pass-feedback",
           "patterns-geometry",
           "interaction-game-ui",
           "texture-media"
@@ -80863,7 +80880,7 @@
         },
         "input_types": {},
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_polyhedral_braided_yoke_mouse_modes_deep"
       }
     },
     {
@@ -87481,7 +87498,7 @@
     {
       "id": "wlKXWc",
       "name": "cables2",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "极坐标多股线束 raymarch",
       "author": "yuntaRobo",
       "likes": 114,
       "sequence": 984,
@@ -87491,33 +87508,38 @@
       "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.procedural-signal.noise",
+        "technique.rendering-material.normal-shadow-ao",
+        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.procedural-signal.noise",
+        "technique.rendering-material.normal-shadow-ao",
+        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "visual.abstract-pattern.geometry-array"
       ],
-      "confidence": 0.65,
+      "confidence": 0.45,
       "evidence": {
-        "visual_score": 14,
+        "visual_score": 0,
         "matched_terms": [
-          "几何阵列|几何|geometry|lattice|grid|array|polyhedron|primitive",
+          "fallback:default-visual",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "noise|simplex|perlin|value noise|噪声"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "topic:lighting-materials",
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "lighting-materials",
-          "patterns-geometry",
           "texture-media"
         ],
         "shadertoy_tags": [
@@ -87531,7 +87553,7 @@
         },
         "input_types": {},
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_polar_cable_bundle_sphere_reaction_deep"
       }
     },
     {
@@ -87942,46 +87964,88 @@
     {
       "id": "wsB3Rz",
       "name": "[twitch] Ink & Silver",
-      "zh_subtitle": "[twitch] Ink & Silver 是一个以程序几何为...",
+      "zh_subtitle": "[twitch] Ink & Silver 是一个 livec...",
       "author": "yx",
       "likes": 114,
       "sequence": 990,
       "source_url": "https://www.shadertoy.com/view/wsB3Rz",
       "document_path": "curation/deep-generated/shaders/wsB3Rz-_twitch_Ink_Silver.md",
-      "primary_visual_path": "visual.material-object.metal-pbr",
-      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
+        "technique.media-input.cubemap",
+        "technique.media-input.texture-sampling",
         "technique.media-input.video",
-        "technique.procedural-signal.noise",
-        "technique.runtime.complete-preview"
+        "technique.procedural-signal.fractal-folding",
+        "technique.rendering-material.normal-shadow-ao",
+        "technique.rendering-material.path-tracing",
+        "technique.rendering-material.pbr-brdf",
+        "technique.rendering-material.reflection-refraction-fresnel",
+        "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
+        "technique.state-simulation.fluid",
+        "technique.state-simulation.particles"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/音视频与输入/Cubemap",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/音视频与输入/视频输入",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/程序信号/分形_空间折叠",
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/路径追踪",
+        "技术实现/渲染与材质/PBR_BRDF",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/流体模拟",
+        "技术实现/状态与模拟/粒子系统"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
+        "technique.media-input.cubemap",
+        "technique.media-input.texture-sampling",
         "technique.media-input.video",
-        "technique.procedural-signal.noise",
+        "technique.procedural-signal.fractal-folding",
+        "technique.rendering-material.normal-shadow-ao",
+        "technique.rendering-material.path-tracing",
+        "technique.rendering-material.pbr-brdf",
+        "technique.rendering-material.reflection-refraction-fresnel",
+        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.material-object.metal-pbr"
+        "technique.state-simulation.fluid",
+        "technique.state-simulation.particles",
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.79,
       "evidence": {
         "visual_score": 24,
         "matched_terms": [
-          "金属|金属感|metal|metallic|gold|silver",
+          "液体|黏液|凝胶|slime|gel|liquid",
+          "pathtrac|montecarlo|importancesampl|bounce|路径追踪",
+          "topic:path-tracing",
+          "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
+          "topic:fractal-folding",
+          "PBR|BRDF|GGX|microfacet|roughness|metallic",
+          "topic:lighting-materials",
+          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
+          "topic:simulation-fluid",
+          "reflection|refraction|fresnel|reflect|refract|反射|折射",
+          "particle|particles|粒子",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "video|视频",
-          "noise|simplex|perlin|value noise|噪声"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "cubemap|环境贴图",
+          "texture (|textureLod|纹理采样|贴图"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
+          "fractal-folding",
           "lighting-materials",
+          "path-tracing",
+          "simulation-fluid",
           "texture-media",
           "visual-composition"
         ],
@@ -87995,7 +88059,7 @@
         },
         "input_types": {},
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_reflective_ink_silver_cage_deep"
       }
     },
     {

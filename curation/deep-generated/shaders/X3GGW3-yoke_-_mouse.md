@@ -8,68 +8,101 @@ source_url: https://www.shadertoy.com/view/X3GGW3
 local_folder: assets/love-top-1000/000121-X3GGW3-yoke_-_mouse
 thumbnail: assets/love-top-1000/000121-X3GGW3-yoke_-_mouse/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_polyhedral_braided_yoke_mouse_modes_deep
 draft_source: curation/generated/shaders/X3GGW3-yoke_-_mouse.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：yoke 枷锁 - mouse 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例。
+画面中心是一个带多面体橙粉色核心的球状枷锁/编织链结构，青绿色绳索在多面体边线上交错缠绕，背景是灰色反演分形花纹。右下角有一个绿色圆形鼠标交互区，用来切换不同分区/显示模式。
+
+这个案例适合学习“多面体对称折叠 + 边线局部坐标 + 编织绳 SDF”的组合。它比普通 SDF primitive 更复杂：先把空间折到正二十面体/十二面体对称区域，再在局部边线上放 braid/chain，最后用鼠标模式展示不同分区和材质变化。
 
 原始标签包括：mouse, sdf, line, color, rotate, distance, icosahedron, dodecahedron, skin, brush, 20, rust, chain, rope, 12, braid, siege, yoke。
 
 原始描述线索：yoke编织辫链交 Mouse over round spots to see all partitions
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
-
-主要技术归类为：sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading。
+这是 single image pass，无外部纹理。代码里有中文注释，结构分成背景、链/辫子距离、正二十面体折叠、鼠标模式、raymarch 与 Phong 光照。
 
 - GLSL 行数：277
 - GLSL 字节数：8600
 - 主要函数名：`bk`, `braid`, `braid3`, `braidx`, `dlian`, `drawms`, `mainImage`, `map`, `sd12`, `softshadow`, `txb`
+- 关键技术：polyhedral symmetry folding、icosahedron/dodecahedron local frames、braid SDF、torus-link chain SDF、mouse mode grid、fractal background、soft shadow、Phong-like shading
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 6
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 6
-- lightingMentions: 0
-- derivativeMentions: 0
+### 鼠标模式
 
-Pass 结构如下：
+`mri = ivec3(iMouse.xyz / iResolution * 4.)` 把鼠标位置分到 4x4 区域，`mri.z = mri.y*4 + mri.x` 作为模式号。`drawms` 在画面角落绘制交互圆点，如果鼠标进入圆点，会改变颜色通道并反转 `mri`，用于显示不同分区或后处理状态。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+这不是物理交互，而是一个 shader 内部调试/展示 UI。
+
+### 背景
+
+`bk` 用反复的复平面反演：
+
+- `p = -p.yx / dot(p,p)`
+- `p.x = fract(p.x)-.5`
+
+生成灰色递归圆/花纹背景。某些 `mri.z` 模式会改变背景反相或高亮。
+
+### 链和辫子
+
+`dlian(p)` 生成铁链式结构：把 x 方向归一到周期 cell，然后用两组圆环截面距离组合交错链节。
+
+`braid3` 和 `braidx` 生成多股辫子。核心是三条随 x 变化的曲线：
+
+- `y = p.y - .6*cos(p.x + phase)`
+- `z = p.z - .1*cos(2*p.x + phase)`
+
+代码选择离当前点最近的一股，把坐标拉回该股局部空间，并可递归放大生成更复杂的编织层。`braid` 会根据 `mri` 模式选择普通 braid、chain 或多层 braid。
+
+`txb` 根据局部角度和 x 位置生成表面条纹，让辫子不是光滑圆管。
+
+### 正二十面体/十二面体折叠
+
+`sd12(p)` 是核心。它先用黄金比例相关向量构造多面体方向，然后用多组平面反射把 p 折到一个基本对称域：
+
+- 多次 `if(dot(p,n)<0.) p=reflect(p,n)`
+- `sg` 记录反射符号，用于后续纹理/方向变化。
+
+折叠后，代码先生成橙色多面体核心 `obj=3`，再在若干局部边方向上建立坐标 `w`，把角度 `ang` 和截面 `(x,y)` 送入 `braid(...)`。也就是说，编织绳不是随便放在球面上，而是沿多面体边/分区局部坐标铺设。
+
+### raymarch 和光照
+
+`map` 会随时间旋转整个物体，然后调用 `sd12`。主循环最多 128 步，命中 `obj>1` 后计算 normal、soft shadow 和 Phong-like 光照：
+
+- diffuse：`dot(nor, sp)`
+- specular：`dot(ep, reflect(-sp,nor))^80`
+- `obj==3` 时改用核心材质色。
+
+`obj==1` 的区域会累积到 `ccc`，用于显示边线/分区提示。不同 `mri.z` 模式还会对最终颜色做 sqrt、pow、shadow-only 等展示。
 
 ## 重写简介
 
-yoke 枷锁 - mouse 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+yoke 枷锁 - mouse 是一个交互式多面体编织链 SDF shader。它用正二十面体/十二面体对称平面把空间折到基本域，在折叠后的局部边线坐标中生成 braid、chain 和表面条纹，再用 raymarch、软阴影和 Phong 高光渲染成青绿色编织枷锁包裹橙色多面体核心。鼠标模式用于查看不同分区和显示状态。它的学习价值在于展示复杂装饰几何可以由“对称折叠 + 局部曲线坐标 + 程序绳索”组合出来。
+
+## 教学拆解
+
+1. 用多面体平面反射把空间折到基本对称域。
+2. 在折叠域内定义核心多面体表面。
+3. 为多面体边线建立局部坐标。
+4. 把局部坐标送入 braid/chain SDF，生成沿边编织的绳索。
+5. 用 obj id 区分核心、链条和辅助分区。
+6. 用鼠标模式切换材质、分区和背景显示。
+7. 用 soft shadow 和高 specular 读出绳索交错层次。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
+- 多面体装饰优先做 symmetry folding，再在基本域里写一小段结构。
+- 编织链可以先写成局部曲线坐标的 SDF，再映射到复杂路径上。
+- obj id 对调试复杂 SDF 非常重要，可用颜色模式查看各区域。
+- shader 内 UI 可以很轻量，只需几个屏幕空间圆和鼠标分区。
+- 背景可用独立 2D 分形，不影响三维主体。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000121-X3GGW3-yoke_-_mouse/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/X3GGW3-yoke_-_mouse.md`
-- Local folder: `assets/love-top-1000/000121-X3GGW3-yoke_-_mouse`
-- Thumbnail: `assets/love-top-1000/000121-X3GGW3-yoke_-_mouse/thumbnail.jpg`
+- 几何高度压缩在 `sd12` 中，学习门槛高，改拓扑需要理解多面体反射。
+- 鼠标模式以屏幕分区编码，可发现性一般，但适合作为作者调试工具。
+- braid 与 chain 是视觉 SDF 近似，不是真正拓扑可解的实体绳结。
+- 代码依赖大量全局变量 `mri/obj/clr`，扩展材质或多 pass 时要先整理状态。

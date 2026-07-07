@@ -5,14 +5,14 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 423,
+    "queued_count": 425,
     "p0": 0,
     "p1": 119,
-    "p2": 304
+    "p2": 306
   },
   "counts_by_category": {
-    "complex-technique": 308,
-    "multi-pass-feedback": 232,
+    "complex-technique": 310,
+    "multi-pass-feedback": 233,
     "top-200-audit": 200,
     "second-pass-reviewed": 160,
     "preview-capability-gap": 136,
@@ -25,7 +25,7 @@
   "counts_by_priority": {
     "P0": 0,
     "P1": 119,
-    "P2": 304
+    "P2": 306
   },
   "queue": [
     {
@@ -15411,6 +15411,48 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "wsB3Rz",
+      "name": "[twitch] Ink & Silver",
+      "zh_subtitle": "[twitch] Ink & Silver 是一个 livec...",
+      "author": "yx",
+      "likes": 114,
+      "sequence": 990,
+      "priority": "P2",
+      "score": 28,
+      "categories": [
+        "complex-technique"
+      ],
+      "reasons": [
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Simulation / fluid topic needs second-pass explanation."
+      ],
+      "source_url": "https://www.shadertoy.com/view/wsB3Rz",
+      "document_path": "curation/deep-generated/shaders/wsB3Rz-_twitch_Ink_Silver.md",
+      "local_folder": "assets/love-top-1000/000114-wsB3Rz-_twitch_Ink_Silver",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_reflective_ink_silver_cage_deep",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "lighting-materials",
+        "path-tracing",
+        "simulation-fluid",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
       "id": "Mss3zM",
       "name": "Insect",
       "zh_subtitle": "固定输入纹理驱动的程序化昆虫动画",
@@ -18604,6 +18646,53 @@
       },
       "input_types": {
         "buffer": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "tslGz7",
+      "name": "Stateless Fight",
+      "zh_subtitle": "无历史状态的多球碰撞渲染案例",
+      "author": "iq",
+      "likes": 123,
+      "sequence": 881,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback"
+      ],
+      "reasons": [
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes."
+      ],
+      "source_url": "https://www.shadertoy.com/view/tslGz7",
+      "document_path": "curation/deep-generated/shaders/tslGz7-Stateless_Fight.md",
+      "local_folder": "assets/love-top-1000/000123-tslGz7-Stateless_Fight",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_stateless_sphere_collision_motionblur_deep",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 1
       },
       "missing_media_inputs": [],
       "rights_flags": [

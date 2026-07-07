@@ -8,68 +8,79 @@ source_url: https://www.shadertoy.com/view/wdyczG
 local_folder: assets/love-top-1000/000125-wdyczG-Gradient_Flow
 thumbnail: assets/love-top-1000/000125-wdyczG-Gradient_Flow/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_2d_gradient_mesh_wave_warp_deep
 draft_source: curation/generated/shaders/wdyczG-Gradient_Flow.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Gradient Flow 主要归入 water-ocean: 水体 / 海面；abstract-pattern: 抽象图案 / 程序纹理。
+画面是柔和的蓝、粉、米黄色渐变流动背景，像移动端海报里的 mesh gradient。它没有真实水面、海浪或三维体积；主体是 2D 渐变层经过噪声旋转和正弦波扭曲后的抽象流场。
+
+这个案例适合学习“极简 procedural gradient background”。它用很少代码把两个线性渐变层混合，再对 uv 做 noise rotation 和 wave warp，得到流动、柔软、不规则的色块过渡。
 
 原始标签包括：distortion, flow。
 
 原始描述线索：random background with noise rotation / mesh warp / wave warp
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
-
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm。
+这是 single image pass，无外部纹理。源码中使用 iq 风格 2D gradient noise，但不是为了生成可见噪声纹理，而是为了控制整张图的旋转角度。
 
 - GLSL 行数：75
 - GLSL 字节数：2075
 - 主要函数名：`Rot`, `hash`, `mainImage`, `noise`
+- 关键技术：2D gradient noise、uv rotation、aspect-ratio correction、wave warp、layered linear gradients、mesh gradient composition
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 0
-- noiseMentions: 8
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 1
+### 噪声旋转
 
-Pass 结构如下：
+屏幕坐标 `uv` 先转到中心坐标 `tuv -= .5`。然后：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+- `degree = noise(vec2(iTime*.1, tuv.x*tuv.y))`
+- `tuv *= Rot(radians((degree-.5)*720.+180.))`
+
+噪声值控制旋转角。`tuv.y` 在旋转前后用 aspect ratio 纠正，避免宽屏下旋转变成椭圆拉伸。这一步让原本规则的线性渐变方向随时间和位置缓慢变化。
+
+### wave warp
+
+旋转后，代码再叠加两项正弦扭曲：
+
+- `tuv.x += sin(tuv.y*frequency+speed)/amplitude`
+- `tuv.y += sin(tuv.x*frequency*1.5+speed)/(amplitude*.5)`
+
+这是一种 mesh/wave warp：x 受 y 驱动，y 又受新 x 驱动，产生轻微流动感。amplitude=30，幅度不大，所以画面保持柔和而不是强烈扭曲。
+
+### 两层渐变混合
+
+第一层从米黄色混到深蓝，第二层从粉红混到浅蓝。两层都使用旋转后的 x 坐标作为 mix 参数：
+
+- `layer1 = mix(colorYellow, colorDeepBlue, smoothstep(... x ...))`
+- `layer2 = mix(colorRed, colorBlue, smoothstep(... x ...))`
+
+最后用 `tuv.y` 把两层再混合。结果是一个四种颜色互相流动的软渐变背景。
 
 ## 重写简介
 
-Gradient Flow 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Gradient Flow 是一个纯 2D mesh gradient / wave warp shader。它用 gradient noise 决定整张 uv 场的旋转，再用两组正弦波轻微扭曲坐标，最后混合两层线性渐变，生成柔和的蓝粉米色流动背景。它的学习价值在于展示很多 UI/海报式动态背景并不需要复杂模拟，只要把“坐标变形”和“分层渐变”组织好。
+
+## 教学拆解
+
+1. 建立中心化 uv，并做宽高比校正。
+2. 用低频 noise 生成缓慢变化的旋转角。
+3. 旋转 uv，让渐变方向不固定。
+4. 用两个正弦项做轻微 mesh/wave warp。
+5. 生成两层不同配色的线性渐变。
+6. 用 y 坐标把两层渐变混合成柔和流场。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- UI 背景类 shader 可以优先从 uv warp + gradient layer 设计。
+- aspect correction 要包住旋转，否则宽屏会产生不受控拉伸。
+- 波形扭曲幅度小，画面更像高级背景；幅度大则会变成水波/故障风格。
+- 噪声不一定直接显示，也可以作为变换参数。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000125-wdyczG-Gradient_Flow/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/wdyczG-Gradient_Flow.md`
-- Local folder: `assets/love-top-1000/000125-wdyczG-Gradient_Flow`
-- Thumbnail: `assets/love-top-1000/000125-wdyczG-Gradient_Flow/thumbnail.jpg`
+- 它不是水体模拟，没有法线、反射、折射或体积。
+- 没有抗 banding/dither，低色深输出可能出现渐变条带。
+- 所有颜色硬编码，作为设计系统背景时需要参数化。
+- 动态结构较简单，长时间观看会暴露周期性波动。

@@ -8,68 +8,92 @@ source_url: https://www.shadertoy.com/view/wdXSWn
 local_folder: assets/love-top-1000/000123-wdXSWn-Crypt_Roots
 thumbnail: assets/love-top-1000/000123-wdXSWn-Crypt_Roots/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_noise_roots_tunnel_raymarch_deep
 draft_source: curation/generated/shaders/wdXSWn-Crypt_Roots.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Crypt Roots 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+画面像在地下墓穴或树根洞穴中向前看：大量粗细不一的根须、藤蔓和岩质肋骨交织成隧道，中心有深黑洞口，表面有灰蓝、暖铜色和粗糙颗粒。它不是抽象平面纹理，而是一个用 raymarch improvised geometry 做出的有机根系通道。
+
+这个案例适合学习“噪声扰动 + 极坐标重复 + smooth min 融合”如何快速生成自然洞穴/根系结构。几何并不来自树的生长模拟，而是由多组管状 SDF 在不同坐标空间中混合。
 
 原始标签包括：tunnel。
 
 原始描述线索：Ray marching improvised geometry with curvy shapes and rock textures. Exploring level of details, materials and lights.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
-
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading。
+这是 single image pass，无外部纹理。代码内置 3D value noise 和 4 层 fbm，用于扰动几何与表面颜色。
 
 - GLSL 行数：131
 - GLSL 字节数：4353
 - 主要函数名：`fbm`, `getNormal`, `hash`, `look`, `mainImage`, `map`, `moda`, `noise`, `random`, `rot`, `smoothmin`
+- 关键技术：raymarching、3D noise/fbm、polar repetition、smooth min root blending、dithered stepping、tetrahedral normal、multi-light procedural rock shading
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 2
-- noiseMentions: 15
-- raymarchMentions: 0
-- sdfMentions: 2
-- lightingMentions: 6
-- derivativeMentions: 0
+### 噪声扰动
 
-Pass 结构如下：
+`map(pos)` 一开始就计算：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+- `chilly = noise(pos * 2.)`
+- `salty = fbm(pos * 20.)`
+
+`salty` 先轻微推拉 z，再用 smoothstep 变成局部脊状扰动；`chilly` 则把 `pos.xy` 推偏。这样后面即使用规则重复生成根须，也会被噪声打散，避免太机械。
+
+### 根须结构
+
+第一组结构把 `p.xz` 按 cell 重复，并按 cell id 旋转，再对 `p.yz` 做 5 次角向重复：
+
+- `moda(p.yz, 5.0)`
+- `scene = length(p.yz)-.02`
+
+这相当于生成围绕局部轴线的细管束。
+
+第二组结构使用 `pp.xz *= rot(pp.y * 5.)`，让横截面随 y 扭转，再 `moda(pp.xz, 3.0)` 生成三向根系。第三组在全局中 `moda(p.xy, 8.0)`，并随 z 旋转，形成环绕洞口的更细结构。
+
+三组结构通过 `smoothmin(..., .2)` 融合，得到树根互相粘连、肉质/岩质过渡的效果。
+
+### raymarch 和 LOD
+
+主循环 60 步，从 `eye = vec3(.1,.1,-iTime*.1-4.)` 向前飞行。命中阈值不是固定值：
+
+- `dist < 0.001 + total * .003`
+
+距离越远，阈值越宽，相当于简易 LOD。`dither = random(uv+fract(iTime))` 会影响初始 total 和步长，减少规则 banding。
+
+### 法线和材质
+
+`getNormal` 使用四面体采样，比六次轴向差分少两次 map 调用。颜色由多组高次方 dot light 组成：
+
+- fbm(pos*100.) 做石质颗粒。
+- 四个方向光给冷暖交替的根须高光。
+- `dot(normal, -ray)` 控制背向视角的暗化。
+- `shade` 根据 raymarch 剩余步数衰减，形成深处暗洞。
 
 ## 重写简介
 
-Crypt Roots 是一个Crypt Roots 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Crypt Roots 是一个程序根系洞穴 raymarch。它先用 3D noise/fbm 扰动空间，再用多组 `moda` 角向重复生成管状根须，并通过 smooth min 把根、藤、岩质肋骨融成一体；渲染层使用 dithered stepping、随距离放宽的命中阈值、四面体法线和多方向冷暖光，形成粗糙地下通道。它的学习价值在于展示自然有机结构可以由几组坐标变换和管状距离场组织出来。
+
+## 教学拆解
+
+1. 先用噪声扰动位置，打破规则重复。
+2. 用 `moda` 做角向重复，快速生成根须束。
+3. 在不同局部坐标里写多组管状 SDF。
+4. 用 smooth min 让根须互相融合。
+5. raymarch 阈值随距离放宽，减少远处成本和闪烁。
+6. 用 fbm 颗粒和多方向高光做岩质/根系表面。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 自然隧道不一定要真实生长模拟，坐标重复加噪声就能生成丰富根系。
+- `moda` 很适合做放射根、花瓣、触手和洞穴肋骨。
+- smooth min 半径越大，结构越像有机粘连；越小，越像硬管交叉。
+- 距离相关命中阈值是低成本 LOD。
+- 四面体 normal 适合 map 成本较高的有机场景。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000123-wdXSWn-Crypt_Roots/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/wdXSWn-Crypt_Roots.md`
-- Local folder: `assets/love-top-1000/000123-wdXSWn-Crypt_Roots`
-- Thumbnail: `assets/love-top-1000/000123-wdXSWn-Crypt_Roots/thumbnail.jpg`
+- 根系拓扑不可控，更多是视觉即兴结构，不适合精确关卡路径。
+- 没有材质 ID，所有结构共享同一套着色。
+- smooth min 过多会让局部形体变糊，需要靠纹理和光照补细节。
+- 远处 LOD 阈值会牺牲几何精度，近距离复用需重新调参。

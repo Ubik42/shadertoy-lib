@@ -52,12 +52,6 @@
 - 多 Pass 管线、反馈 Buffer 与时间累积：3 个。先读 #791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#741 Noise Flow Lines / 二维噪声流线实时近似方案、#235 Dynamism / “噪声梯度的散度”可视化 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 火焰、极光、闪电、等离子与能量线：3 个。先读 #279 Noise animation - Lava / 基于 flow noise 的二维熔岩动画、#68 Noise animation - Electric / 二维电场噪声动画、#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批补写重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #861 Gradient Flow / 程序化水体或海面效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Gradient Flow 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外… | [doc](../../../deep-generated/shaders/wdyczG-Gradient_Flow.md) |
-
 本章学习目标：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
 ## 本章技术分布
@@ -66,7 +60,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：已深读 45，结构化草稿 1，其他生成/未知 0
+- 整理质量：已深读 46，结构化草稿 0，其他生成/未知 0
 
 高频辅助技术：
 
@@ -75,13 +69,13 @@
 | 技术实现/运行能力/可完整预览 | 45 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 44 |
 | 技术实现/程序信号/Hash_随机 | 35 |
-| 技术实现/程序信号/fBM_多层噪声 | 31 |
-| 技术实现/渲染与材质/法线_阴影_AO | 21 |
-| 技术实现/几何生成/SDF_Raymarching | 16 |
+| 技术实现/程序信号/fBM_多层噪声 | 30 |
+| 技术实现/渲染与材质/法线_阴影_AO | 22 |
 | 技术实现/音视频与输入/纹理采样 | 16 |
 | 技术实现/程序信号/Voronoi_Cellular | 15 |
+| 技术实现/几何生成/SDF_Raymarching | 15 |
+| 技术实现/渲染与材质/体积渲染 | 15 |
 | 技术实现/程序信号/Domain Warping | 14 |
-| 技术实现/渲染与材质/体积渲染 | 14 |
 | 技术实现/运行能力/依赖外部媒体 | 13 |
 | 技术实现/程序信号/分形_空间折叠 | 9 |
 
@@ -1798,7 +1792,7 @@ Noise Holes 是一个把 simplex noise 转成“彩色纸层洞”的 2D shader�
 
 **对照阅读**
 
-#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡
+#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#861 Gradient Flow / 纯 2D mesh gradient / wave warp...、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例
 
 **边界与注意**
 
@@ -1836,7 +1830,7 @@ Noise Holes 是一个把 simplex noise 转成“彩色纸层洞”的 2D shader�
 
 **对照阅读**
 
-#944 Snowy / 纯程序 2D 雪景 shader、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#861 Gradient Flow / 程序化水体或海面效果
+#944 Snowy / 纯程序 2D 雪景 shader、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#861 Gradient Flow / 纯 2D mesh gradient / wave warp...
 
 **边界与注意**
 
@@ -1844,27 +1838,27 @@ Noise Holes 是一个把 simplex noise 转成“彩色纸层洞”的 2D shader�
 - 画面是抽象波形，不包含真实音频输入；不要误归为音频可视化或水体模拟。
 - col 只在当前像素命中某条线时被赋值，当前写法依赖 mask 区域使用，移植时最好显式初始化颜色。
 
-### #861 Gradient Flow / 程序化水体或海面效果
+### #861 Gradient Flow / 纯 2D mesh gradient / wave warp...
 
 - 原站：https://www.shadertoy.com/view/wdyczG
 - 深读：[doc](../../../deep-generated/shaders/wdyczG-Gradient_Flow.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：2D 形状函数、mask 与抗锯齿、SDF_Raymarching、Domain Warping、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_2d_gradient_mesh_wave_warp_deep）
+- 技术标签：2D 形状函数、mask 与抗锯齿、CRT_Glitch_扫描线、Domain Warping、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Gradient Flow 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 Rot、hash、mainImage、noise 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Gradient Flow 是一个纯 2D mesh gradient / wave warp shader。它用 gradient noise 决定整张 uv 场的旋转，再用两组正弦波轻微扭曲坐标，最后混合两层线性渐变，生成柔和的蓝粉米色流动背景。它的学习价值在于展示很多 UI/海报式动态背景并不需要复杂模拟，只要把“坐标变形”和“分层渐变”组织好。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm。 - GLSL 行数：75 - GLSL 字节数：2075 - 主要函数名：Rot, hash, mainImage, noise - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 8 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 1 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 Rot、hash、mainImage、noise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Domain Warping、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是 single image pass，无外部纹理。源码中使用 iq 风格 2D gradient noise，但不是为了生成可见噪声纹理，而是为了控制整张图的旋转角度。 - GLSL 行数：75 - GLSL 字节数：2075 - 主要函数名：Rot, hash, mainImage, noise - 关键技术：2D gradient noise、uv rotation、aspect-ratio correction、wave warp、layered linear gradients、mesh gradient composition ### 噪声旋转 屏幕坐标 uv 先转到中心坐标 tuv -= .5。然后： - degree = noise(vec2(iTime*.1, tuv.x*tuv.y)) - tuv *= Rot(radians((degree-.5)*720.+180.)) 噪声值控制旋转角。tuv.y 在旋转前后用 aspect ratio 纠正，避免宽屏下旋转变成椭圆拉伸。这一步让原本规则的线性渐变方向随时间和位置缓慢变化。 ### wave warp 旋转后，代码再叠加两项正弦扭曲： - tuv.x += sin(tuv.y*frequency+speed)/amplitude - tuv.y += sin(tuv.x*frequency*1.5+speed)/(amplitude*.5) 这是一种 mesh/wave warp：x 受 y 驱动，y 又受新 x 驱动，产生轻微流动感。amplitude=30，幅度不大，所以画面保持柔和而不是强烈扭曲。 ### 两层渐变混合 第一层从米黄…
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；Hash、随机、噪声与 fBM：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/Domain Warping
+UI 背景类 shader 可以优先从 uv warp + gradient layer 设计。；aspect correction 要包住旋转，否则宽屏会产生不受控拉伸。；波形扭曲幅度小，画面更像高级背景；幅度大则会变成水波/故障风格。；噪声不一定直接显示，也可以作为变换参数。
 
 **学习动作**
 
@@ -1874,17 +1868,13 @@ Gradient Flow 是一个程序化水体或海面效果。代码结构属于 singl
 
 **对照阅读**
 
-#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#944 Snowy / 纯程序 2D 雪景 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#927 Beautypi / 居中的程序化虹膜/眼睛 logo
+#944 Snowy / 纯程序 2D 雪景 shader、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#474 Fractal Tiling / 六层随机 cell tiling
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000125-wdyczG-Gradient_Flow/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 Rot、hash、mainImage、noise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Domain Warping、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 它不是水体模拟，没有法线、反射、折射或体积。
+- 没有抗 banding/dither，低色深输出可能出现渐变条带。
+- 所有颜色硬编码，作为设计系统背景时需要参数化。
 
 ### #927 Beautypi / 居中的程序化虹膜/眼睛 logo
 

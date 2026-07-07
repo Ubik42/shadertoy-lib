@@ -61,7 +61,6 @@
 | #370 Insect / 固定输入纹理驱动的程序化昆虫动画 | 生成记录，待确认深度（reviewed_code_preview_failed_restricted） | 一个固定输入纹理驱动的程序化昆虫动画。它用路径函数移动身体，用两段 IK 解出六条腿的脚点和膝部，再把 ellipsoid 身体、眼睛和分段腿的 SDF 平滑合并，配合地形高度场、纹理 bump、软阴影和跟随相机表现一只在地面上行走的生物。 | [doc](../../../deep-generated/shaders/Mss3zM-Insect.md) |
 | #236 Tentacle Object / 基于 spherical Fibonacci 点分布的有机触须... | 生成记录，待确认深度（reviewed_code_preview_failed） | 一个基于 spherical Fibonacci 点分布的有机触须物体 shader。它把球面方向映射到均匀采样点，沿这些方向长出交替长度的触须和末端球体，再用扭转、bump 法线和假次表面背光塑造旋转的生物状形体。 | [doc](../../../deep-generated/shaders/3tXXRn-Tentacle_Object.md) |
 | #368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列 | 生成记录，待确认深度（reviewed_code_preview_failed_cc0） | 一个 CC0 的程序化活塞阵列。它用 rhombic dodecahedron 3D 镶嵌的二维切片生成大小变化的圆孔，再为每个 cell 分配弹簧相位，让金属活塞像打地鼠一样随机上下弹出；材质使用拉丝金属、伪反射遮蔽和噪声粗糙度。 | [doc](../../../deep-generated/shaders/WtXcWB-Whack-A-Mole_Pistons.md) |
-| #870 Crypt Roots / Crypt Roots 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Crypt Roots 是一个Crypt Roots 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shadi… | [doc](../../../deep-generated/shaders/wdXSWn-Crypt_Roots.md) |
 
 本章学习目标：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
 
@@ -71,7 +70,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：已深读 83，结构化草稿 3，其他生成/未知 5
+- 整理质量：已深读 86，结构化草稿 0，其他生成/未知 5
 
 高频辅助技术：
 
@@ -79,16 +78,16 @@
 |---|---:|
 | 技术实现/几何生成/SDF_Raymarching | 91 |
 | 技术实现/运行能力/可完整预览 | 86 |
-| 技术实现/渲染与材质/法线_阴影_AO | 81 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 51 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 37 |
+| 技术实现/渲染与材质/法线_阴影_AO | 82 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 52 |
 | 技术实现/运行能力/依赖外部媒体 | 37 |
 | 技术实现/音视频与输入/纹理采样 | 36 |
-| 技术实现/渲染与材质/体积渲染 | 33 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 35 |
+| 技术实现/渲染与材质/体积渲染 | 34 |
 | 技术实现/程序信号/Hash_随机 | 28 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 22 |
 | 技术实现/音视频与输入/鼠标 | 20 |
-| 技术实现/后处理/色调映射 | 17 |
+| 技术实现/几何生成/曲线_线段距离 | 18 |
 
 ## 技术簇与合并阅读
 
@@ -96,7 +95,7 @@
 
 ### 空间重复、镜像、折叠与分形距离估计（15）
 
-合并读法：这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
+合并读法：这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/运行能力/可完整预览。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -1025,7 +1024,7 @@ Moebius Ants 是纯程序 SDF 场景，核心是把蚂蚁建模和莫比乌斯�
 
 **对照阅读**
 
-#639 Bacterium / 显微镜风格 SDF 细菌场景、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#145 h e e e l i x / 把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he...、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面
+#639 Bacterium / 显微镜风格 SDF 细菌场景、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#914 yoke 枷锁 - mouse / yoke 枷锁 - mouse 是一个交互式多面体编织链 SD...、#145 h e e e l i x / 把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he...
 
 **边界与注意**
 
@@ -1826,7 +1825,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 
 **对照阅读**
 
-#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#825 [SH18] Rabbit Character / 用 SDF 平滑布尔组合搭出来的卡通角色 shader、#909 Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader、#340 Bender / 教育用途的 SDF 卡通角色建模示例
+#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#825 [SH18] Rabbit Character / 用 SDF 平滑布尔组合搭出来的卡通角色 shader、#909 Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader、#914 yoke 枷锁 - mouse / yoke 枷锁 - mouse 是一个交互式多面体编织链 SD...
 
 **边界与注意**
 
@@ -2131,7 +2130,7 @@ sceneDist 用基本 SDF 拼角色：shoesDist 处理两只红鞋，主体是球�
 
 **对照阅读**
 
-#639 Bacterium / 显微镜风格 SDF 细菌场景、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...
+#639 Bacterium / 显微镜风格 SDF 细菌场景、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#914 yoke 枷锁 - mouse / yoke 枷锁 - mouse 是一个交互式多面体编织链 SD...、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景
 
 **边界与注意**
 
@@ -2437,7 +2436,7 @@ GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景
 
 **对照阅读**
 
-#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#228 Spiraled Layers / 用 SDF 生成卷曲层片阵列的 raymarch shader、#519 Maze Lattice / 迷宫 lattice 的表面化版本、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...
+#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#228 Spiraled Layers / 用 SDF 生成卷曲层片阵列的 raymarch shader、#914 yoke 枷锁 - mouse / yoke 枷锁 - mouse 是一个交互式多面体编织链 SD...、#519 Maze Lattice / 迷宫 lattice 的表面化版本
 
 **边界与注意**
 
@@ -2513,7 +2512,7 @@ opRep 重复空间适合制作无限通道、柱廊和科幻走廊。；命中 i
 
 **对照阅读**
 
-#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...、#642 Random Subdivision Traversal / 随机细分透光方块 traversal shader、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#744 Flying Centipede / 单 pass 程序生物 shader
+#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...、#642 Random Subdivision Traversal / 随机细分透光方块 traversal shader、#870 Crypt Roots / 程序根系洞穴 raymarch、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本
 
 **边界与注意**
 
@@ -3167,27 +3166,27 @@ mod(p, cell)-cell/2 是快速生成重复空间结构的基础，适合洞穴、
 - 材质和照明都在累积项里混合，没有独立光照模型。
 - 标题含“Cable”，但 cable 是风格化条带，不是物理线缆建模。
 
-### #870 Crypt Roots / Crypt Roots 相关的程序视觉效果
+### #870 Crypt Roots / 程序根系洞穴 raymarch
 
 - 原站：https://www.shadertoy.com/view/wdXSWn
 - 深读：[doc](../../../deep-generated/shaders/wdXSWn-Crypt_Roots.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_noise_roots_tunnel_raymarch_deep）
 - 技术标签：Hash、随机、噪声与 fBM、云、雾、烟与体积积分、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Crypt Roots 是一个Crypt Roots 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 fbm、getNormal、hash、look、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Crypt Roots 是一个程序根系洞穴 raymarch。它先用 3D noise/fbm 扰动空间，再用多组 moda 角向重复生成管状根须，并通过 smooth min 把根、藤、岩质肋骨融成一体；渲染层使用 dithered stepping、随距离放宽的命中阈值、四面体法线和多方向冷暖光，形成粗糙地下通道。它的学习价值在于展示自然有机结构可以由几组坐标变换和管状距离场组织出来。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading。 - GLSL 行数：131 - GLSL 字节数：4353 - 主要函数名：fbm, getNormal, hash, look, mainImage, map, moda, noise, random, rot, smoothmin - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 15 - raymarchMentions: 0 - sdfMentions: 2 - lightingMentions: 6 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 fbm、getNormal、hash、look、mainImage、map 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是 single image pass，无外部纹理。代码内置 3D value noise 和 4 层 fbm，用于扰动几何与表面颜色。 - GLSL 行数：131 - GLSL 字节数：4353 - 主要函数名：fbm, getNormal, hash, look, mainImage, map, moda, noise, random, rot, smoothmin - 关键技术：raymarching、3D noise/fbm、polar repetition、smooth min root blending、dithered stepping、tetrahedral normal、multi-light procedural rock shading ### 噪声扰动 map(pos) 一开始就计算： - chilly = noise(pos * 2.) - salty = fbm(pos * 20.) salty 先轻微推拉 z，再用 smoothstep 变成局部脊状扰动；chilly 则把 pos.xy 推偏。这样后面即使用规则重复生成根须，也会被噪声打散，避免太机械。 ### 根须结构 第一组结构把 p.xz 按 cell 重复，并按 cell id 旋转，再对 p.yz 做 5 次角向重复： - moda(p.yz, 5.0) - scene = length(p.yz)-.02 这相当于生成围绕局部轴线的细管束。 第二组结构使用 pp.xz *= rot(pp.y * 5.)，让横截面随 y 扭转，再 moda(pp.xz, 3.0) 生成三向根系。第三组在全局中 moda(p.xy, 8.0…
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；SDF 基元、布尔组合与 Raymarching：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/fBM_多层噪声
+自然隧道不一定要真实生长模拟，坐标重复加噪声就能生成丰富根系。；moda 很适合做放射根、花瓣、触手和洞穴肋骨。；smooth min 半径越大，结构越像有机粘连；越小，越像硬管交叉。；距离相关命中阈值是低成本 LOD。；四面体 normal 适合 map 成本较高的有机场景。
 
 **学习动作**
 
@@ -3197,39 +3196,35 @@ Crypt Roots 是一个Crypt Roots 相关的程序视觉效果。代码结构属�
 
 **对照阅读**
 
-#519 Maze Lattice / 迷宫 lattice 的表面化版本、#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列、#542 Inside the torus / 从 torus 内壁观察的 gyroid raymarch、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader
+#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列、#647 Entangled Vines / Log-bisection 藤蔓穿行 shader、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000123-wdXSWn-Crypt_Roots/thumbnail.jpg
+- 根系拓扑不可控，更多是视觉即兴结构，不适合精确关卡路径。
+- 没有材质 ID，所有结构共享同一套着色。
+- smooth min 过多会让局部形体变糊，需要靠纹理和光照补细节。
 
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 fbm、getNormal、hash、look、mainImage、map 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
-
-### #914 yoke 枷锁 - mouse / yoke 枷锁 - mouse 是一个以程序几何为核心的三维...
+### #914 yoke 枷锁 - mouse / yoke 枷锁 - mouse 是一个交互式多面体编织链 SD...
 
 - 原站：https://www.shadertoy.com/view/X3GGW3
 - 深读：[doc](../../../deep-generated/shaders/X3GGW3-yoke_-_mouse.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、法线、阴影、AO 与基础光照、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、鼠标、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_polyhedral_braided_yoke_mouse_modes_deep）
+- 技术标签：空间重复、镜像、折叠与分形距离估计、法线、阴影、AO 与基础光照、Shader 内应用、小游戏、GUI 与文字系统、曲线_线段距离、SDF_Raymarching、鼠标、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-yoke 枷锁 - mouse 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 bk、braid、braid3、braidx、dlian 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+yoke 枷锁 - mouse 是一个交互式多面体编织链 SDF shader。它用正二十面体/十二面体对称平面把空间折到基本域，在折叠后的局部边线坐标中生成 braid、chain 和表面条纹，再用 raymarch、软阴影和 Phong 高光渲染成青绿色编织枷锁包裹橙色多面体核心。鼠标模式用于查看不同分区和显示状态。它的学习价值在于展示复杂装饰几何可以由“对称折叠 + 局部曲线坐标 + 程序绳索”组合出来。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading。 - GLSL 行数：277 - GLSL 字节数：8600 - 主要函数名：bk, braid, braid3, braidx, dlian, drawms, mainImage, map, sd12, softshadow, txb - bufferReads: 0 - textureSamples: 0 - loops: 6 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 6 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 bk、braid、braid3、braidx、dlian、drawms 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是 single image pass，无外部纹理。代码里有中文注释，结构分成背景、链/辫子距离、正二十面体折叠、鼠标模式、raymarch 与 Phong 光照。 - GLSL 行数：277 - GLSL 字节数：8600 - 主要函数名：bk, braid, braid3, braidx, dlian, drawms, mainImage, map, sd12, softshadow, txb - 关键技术：polyhedral symmetry folding、icosahedron/dodecahedron local frames、braid SDF、torus-link chain SDF、mouse mode grid、fractal background、soft shadow、Phong-like shading ### 鼠标模式 mri = ivec3(iMouse.xyz / iResolution * 4.) 把鼠标位置分到 4x4 区域，mri.z = mri.y*4 + mri.x 作为模式号。drawms 在画面角落绘制交互圆点，如果鼠标进入圆点，会改变颜色通道并反转 mri，用于显示不同分区或后处理状态。 这不是物理交互，而是一个 shader 内部调试/展示 UI。 ### 背景 bk 用反复的复平面反演： - p = -p.yx / dot(p,p) - p.x = fract(p.x)-.5 生成灰色递归圆/花纹背景。某些 mri.z 模式会改变背景反相或高亮。 ### 链和辫子 dlian(p) 生成铁链式结构：把 x 方向归一到周期 cell，然后用两组圆环截面距离组合交…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；SDF 基元、布尔组合与 Raymarching：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。；技术实现/几何生成/SDF_Raymarching；技术实现/音视频与输入/鼠标
+多面体装饰优先做 symmetry folding，再在基本域里写一小段结构。；编织链可以先写成局部曲线坐标的 SDF，再映射到复杂路径上。；obj id 对调试复杂 SDF 非常重要，可用颜色模式查看各区域。；shader 内 UI 可以很轻量，只需几个屏幕空间圆和鼠标分区。；背景可用独立 2D 分形，不影响三维主体。
 
 **学习动作**
 
@@ -3239,17 +3234,13 @@ yoke 枷锁 - mouse 是一个以程序几何为核心的三维 shader。代码�
 
 **对照阅读**
 
-#639 Bacterium / 显微镜风格 SDF 细菌场景、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...
+#639 Bacterium / 显微镜风格 SDF 细菌场景、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000121-X3GGW3-yoke_-_mouse/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 bk、braid、braid3、braidx、dlian、drawms 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 几何高度压缩在 sd12 中，学习门槛高，改拓扑需要理解多面体反射。
+- 鼠标模式以屏幕分区编码，可发现性一般，但适合作为作者调试工具。
+- braid 与 chain 是视觉 SDF 近似，不是真正拓扑可解的实体绳结。
 
 ### #982 Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader
 
@@ -3432,7 +3423,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 
 **对照阅读**
 
-#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列、#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#171 Trippy Triangle / 用 box SDF 和旋转坐标拼出的彩色 Penrose tr...
+#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列、#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#870 Crypt Roots / 程序根系洞穴 raymarch
 
 **边界与注意**
 
@@ -3667,27 +3658,27 @@ mod 加圆形距离是周期管道和孔洞的基础。；不同平面的周期�
 - 没有 early break，固定 96 步在空白区域也会计算。
 - 法线估计不标准，适合风格化但不适合真实光照。
 
-### #984 cables2 / 以程序几何为核心的三维 shader
+### #984 cables2 / 极坐标多股线束 raymarch
 
 - 原站：https://www.shadertoy.com/view/wlKXWc
 - 深读：[doc](../../../deep-generated/shaders/wlKXWc-cables2.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：2 / 案例，优先级 85
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、法线、阴影、AO 与基础光照、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_polar_cable_bundle_sphere_reaction_deep）
+- 技术标签：空间重复、镜像、折叠与分形距离估计、法线、阴影、AO 与基础光照、SDF_Raymarching、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-cables2 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 de、mainImage、rotate2D、trace 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+cables2 是一个极坐标多股线束 raymarch。它在距离场中循环枚举 50 根围绕环形分布的细 cable，用最小距离得到线束表面，并用 moving reaction sphere 对局部空间做指数衰减拉动；命中后根据 cable id 生成蓝、白、棕条带色。它的学习价值在于展示复杂线束可以用“极坐标截面 + 多管最小距离”快速生成。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；lighting-materials: lighting / material shading。 - GLSL 行数：101 - GLSL 字节数：2468 - 主要函数名：de, mainImage, rotate2D, trace - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 de、mainImage、rotate2D、trace 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是 single image pass，无外部纹理。核心 de(p) 返回 vec2(distance, cableId)，距离用于 marching，id 用于命中后的条纹配色。 - GLSL 行数：101 - GLSL 字节数：2468 - 主要函数名：de, mainImage, rotate2D, trace - 关键技术：raymarching、polar cable repetition、many-tube minimum distance、moving reaction sphere、id-based coloring、depth attenuation ### 反应形变 de 先把空间旋转并平移，然后定义一个移动点： - reaction = vec3(cos(iTime),0,sin(iTime))*3.0 位置会被向这个点拉动： - p += exp(-length(reaction-p)) * normalize(reaction-p) 距离 reaction 越近，拉动越明显。缩略图中的白球附近线束被挤压/牵引的感觉来自这个局部空间形变，而不是真实物理碰撞。 ### 多根 cable 的极坐标枚举 代码把 xz 平面转成极角： - r = atan(p.z, p.x) * 3.0 然后循环 50 次。每次把 r 往前推进一点，并用黄金比例相关的 sin(i*1.618*TAU) 给每根线一个半径偏移 s。每根 cable 的局部截面距离是： - q = vec2(length(p.xz) + cos(r)*s - 3.0, p.y + sin(r)*s) - dd = length(q) …
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；SDF 基元、布尔组合与 Raymarching：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/Value_Perlin_Simplex 噪声
+多股线束可以先做截面分布，再沿环形空间展开。；距离场返回 id 能在没有材质系统时实现条纹配色。；局部空间形变可用 exp(-distance) 做软影响半径。；线束类 shader 不一定需要真实光照，id 色和深度衰减也能读出结构。
 
 **学习动作**
 
@@ -3697,17 +3688,13 @@ cables2 是一个以程序几何为核心的三维 shader。代码结构属于 s
 
 **对照阅读**
 
-#914 yoke 枷锁 - mouse / yoke 枷锁 - mouse 是一个以程序几何为核心的三维...、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#639 Bacterium / 显微镜风格 SDF 细菌场景、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...
+#914 yoke 枷锁 - mouse / yoke 枷锁 - mouse 是一个交互式多面体编织链 SD...、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#639 Bacterium / 显微镜风格 SDF 细菌场景、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000114-wlKXWc-cables2/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 de、mainImage、rotate2D、trace 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 线束不是可控拓扑建模，更多是环形分布的视觉近似。
+- 没有 normal lighting，材质体积感主要靠颜色和深度衰减。
+- reaction 是空间形变，不是物理约束或碰撞解算。
 
 ### #13 Happy Jumping / 用 SDF 搭出的软体卡通角色动画
 

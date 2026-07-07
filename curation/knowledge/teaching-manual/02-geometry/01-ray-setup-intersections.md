@@ -49,13 +49,7 @@
 - 反射、折射、Fresnel 与玻璃/水/晶体：2 个。先读 #314 Ray Tracing - Primitives / ray-primitive intersection 函数库加...、#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Bloom、景深、运动模糊、色调映射与风格化后期：2 个。先读 #536 Sphere - antialias / 解析球体抗锯齿 demo、#12 Cube lines / 可配置的发光线条立方体 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Hash、随机、噪声与 fBM：2 个。先读 #732 Traced Minkowski Tube / 解析求交的圆角方形 tunnel shader、#608 sphere intersect pub / 解析球体交点加 procedural 热流纹理的 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 多 Pass 管线、反馈 Buffer 与时间累积：2 个。先读 #874 Curved Surface Reflection / 交互式 2D 曲面反射模拟 shader、#881 Stateless Fight / 图像后处理或屏幕滤镜效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
-
-### 下一批补写重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #881 Stateless Fight / 图像后处理或屏幕滤镜效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Stateless Fight 是一个图像后处理或屏幕滤镜效果。代码结构属于 buffer + image，主要技术线索包括 procedural noise / fbm、lighting / material shading、tempo… | [doc](../../../deep-generated/shaders/tslGz7-Stateless_Fight.md) |
+- 多 Pass 管线、反馈 Buffer 与时间累积：2 个。先读 #874 Curved Surface Reflection / 交互式 2D 曲面反射模拟 shader、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
 本章学习目标：掌握 ray origin/direction、球/平面/盒求交、深度、法线和简单材质。
 
@@ -65,7 +59,7 @@
 - 难度范围：2-5
 - 角色结构：教程 7，参考 6，核心 4，案例 1
 - 预览能力：完整可预览 18
-- 整理质量：已深读 17，结构化草稿 1，其他生成/未知 0
+- 整理质量：已深读 18，结构化草稿 0，其他生成/未知 0
 
 高频辅助技术：
 
@@ -76,13 +70,13 @@
 | 技术实现/渲染与材质/法线_阴影_AO | 16 |
 | 技术实现/几何生成/解析几何求交 | 15 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 12 |
-| 技术实现/后处理/色调映射 | 11 |
+| 技术实现/后处理/色调映射 | 10 |
 | 技术实现/程序信号/Hash_随机 | 8 |
 | 技术实现/音视频与输入/纹理采样 | 8 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 7 |
 | 技术实现/运行能力/依赖外部媒体 | 7 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 6 |
+| 技术实现/后处理/抗锯齿 | 6 |
 | 技术实现/后处理/Blur_Gaussian_Bokeh | 6 |
-| 技术实现/后处理/抗锯齿 | 5 |
 
 ## 技术簇与合并阅读
 
@@ -128,12 +122,12 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（2）
 
-合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/后处理/色调映射、技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/几何生成/解析几何求交。 本章目标仍然是：掌握 ray origin/direction、球/平面/盒求交、深度、法线和简单材质。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/几何生成/解析几何求交、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：掌握 ray origin/direction、球/平面/盒求交、深度、法线和简单材质。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #874 Curved Surface Reflection / 交互式 2D 曲面反射模拟 shader | 4 | 核心 | Shadertoy buffer 可以当状态纹理使用，保存 UI 和模拟数据。；交互式教学工具可以先用 2D 线段近似曲线，稳定性高。；随机采样 + 时间积累适合光线、粒子、散射… |
-| #881 Stateless Fight / 图像后处理或屏幕滤镜效果 | 3 | 核心 | 用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把最终调色、暗角、bloom、gamma 等放在末端 pas… |
+| #881 Stateless Fight / 无历史状态的多球碰撞渲染案例 | 3 | 核心 | Buffer 不只用于反馈，也可以当每帧重算的数据表。；“无状态模拟”适合确定性对象数量有限、碰撞可快速近似的场景。；多球场景优先考虑解析相交，不必强行 raymarch。；程序… |
 
 ## 案例详解
 
@@ -167,7 +161,7 @@ Common tab 是核心资产，收集了 ray-primitive intersection 例程：plane
 
 **对照阅读**
 
-#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#874 Curved Surface Reflection / 交互式 2D 曲面反射模拟 shader、#881 Stateless Fight / 图像后处理或屏幕滤镜效果
+#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#874 Curved Surface Reflection / 交互式 2D 曲面反射模拟 shader、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例
 
 **边界与注意**
 
@@ -204,7 +198,7 @@ Common tab 是核心资产，收集了 ray-primitive intersection 例程：plane
 
 **对照阅读**
 
-#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#314 Ray Tracing - Primitives / ray-primitive intersection 函数库加...、#881 Stateless Fight / 图像后处理或屏幕滤镜效果、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例
+#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#314 Ray Tracing - Primitives / ray-primitive intersection 函数库加...、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例
 
 **边界与注意**
 
@@ -242,7 +236,7 @@ Common tab 是核心资产，收集了 ray-primitive intersection 例程：plane
 
 **对照阅读**
 
-#712 Repelling / 解析球体渲染和简易碰撞排斥案例、#835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景、#536 Sphere - antialias / 解析球体抗锯齿 demo、#881 Stateless Fight / 图像后处理或屏幕滤镜效果
+#712 Repelling / 解析球体渲染和简易碰撞排斥案例、#835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景、#536 Sphere - antialias / 解析球体抗锯齿 demo、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例
 
 **边界与注意**
 
@@ -318,7 +312,7 @@ Stop Motion Fox 是一个“shader 内嵌低模网格 + buffer 顶点动画 + �
 
 **对照阅读**
 
-#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例、#881 Stateless Fight / 图像后处理或屏幕滤镜效果、#835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景
+#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例、#835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景
 
 **边界与注意**
 
@@ -394,7 +388,7 @@ Sphere - projection 是一个解析投影教学 shader：它同时渲染 3D 球�
 
 **对照阅读**
 
-#12 Cube lines / 可配置的发光线条立方体 shader、#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例
+#12 Cube lines / 可配置的发光线条立方体 shader、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例、#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...
 
 **边界与注意**
 
@@ -470,7 +464,7 @@ Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂
 
 **对照阅读**
 
-#881 Stateless Fight / 图像后处理或屏幕滤镜效果、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#712 Repelling / 解析球体渲染和简易碰撞排斥案例、#732 Traced Minkowski Tube / 解析求交的圆角方形 tunnel shader
+#881 Stateless Fight / 无历史状态的多球碰撞渲染案例、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#712 Repelling / 解析球体渲染和简易碰撞排斥案例、#732 Traced Minkowski Tube / 解析求交的圆角方形 tunnel shader
 
 **边界与注意**
 
@@ -507,7 +501,7 @@ Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂
 
 **对照阅读**
 
-#712 Repelling / 解析球体渲染和简易碰撞排斥案例、#835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例、#881 Stateless Fight / 图像后处理或屏幕滤镜效果
+#712 Repelling / 解析球体渲染和简易碰撞排斥案例、#835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例
 
 **边界与注意**
 
@@ -545,7 +539,7 @@ Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂
 
 **对照阅读**
 
-#835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景、#881 Stateless Fight / 图像后处理或屏幕滤镜效果、#536 Sphere - antialias / 解析球体抗锯齿 demo、#712 Repelling / 解析球体渲染和简易碰撞排斥案例
+#835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例、#536 Sphere - antialias / 解析球体抗锯齿 demo、#712 Repelling / 解析球体渲染和简易碰撞排斥案例
 
 **边界与注意**
 
@@ -583,7 +577,7 @@ Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂
 
 **对照阅读**
 
-#881 Stateless Fight / 图像后处理或屏幕滤镜效果、#391 Rasterizer - Object / 片元着色器实现的软件三角形光栅器、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例、#835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景
+#881 Stateless Fight / 无历史状态的多球碰撞渲染案例、#391 Rasterizer - Object / 片元着色器实现的软件三角形光栅器、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例、#835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景
 
 **边界与注意**
 
@@ -621,7 +615,7 @@ Shadertoy buffer 可以当状态纹理使用，保存 UI 和模拟数据。；�
 
 **对照阅读**
 
-#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#314 Ray Tracing - Primitives / ray-primitive intersection 函数库加...、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#12 Cube lines / 可配置的发光线条立方体 shader
+#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例、#314 Ray Tracing - Primitives / ray-primitive intersection 函数库加...、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...
 
 **边界与注意**
 
@@ -697,7 +691,7 @@ Shadertoy buffer 可以当状态纹理使用，保存 UI 和模拟数据。；�
 
 **对照阅读**
 
-#629 Sphere - projection / 解析投影教学 shader、#881 Stateless Fight / 图像后处理或屏幕滤镜效果、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例
+#629 Sphere - projection / 解析投影教学 shader、#881 Stateless Fight / 无历史状态的多球碰撞渲染案例、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例
 
 **边界与注意**
 
@@ -742,27 +736,27 @@ Shadertoy buffer 可以当状态纹理使用，保存 UI 和模拟数据。；�
 - 纹理输入参与噪声强度，本地缺失或替换纹理会明显改变外观。
 - 光照和表面物理都很经验化，更像 procedural texture demo。
 
-### #881 Stateless Fight / 图像后处理或屏幕滤镜效果
+### #881 Stateless Fight / 无历史状态的多球碰撞渲染案例
 
 - 原站：https://www.shadertoy.com/view/tslGz7
 - 深读：[doc](../../../deep-generated/shaders/tslGz7-Stateless_Fight.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_stateless_sphere_collision_motionblur_deep）
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、抗锯齿、Blur_Gaussian_Bokeh、Hash_随机
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 1；预览 完整可预览
 
 **为什么读它**
 
-Stateless Fight 是一个图像后处理或屏幕滤镜效果。代码结构属于 buffer + image，主要技术线索包括 procedural noise / fbm、lighting / material shading、temporal feedback / accumulation、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 getSphere、hash1、hash3、linesTextureGradBox、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Stateless Fight 是一个无历史状态的多球碰撞渲染案例。它每帧用 hash 和时间公式生成 40 个球，在 Buffer A 中即时做 3 轮 pairwise repulsion，并保存当前/前一时刻位置；Image pass 读取这个球表，用解析 ray/sphere 求交渲染条纹球，通过随机时间插值做 motion blur，并用解析球遮蔽和手算导数过滤条纹。它的学习价值在于展示“看起来像模拟”的画面也可以由纯函数式帧内求解完成。
 
 **做法拆解**
 
-代码结构初判为 buffer + image，复杂度为 medium。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter。 - GLSL 行数：287 - GLSL 字节数：7778 - 主要函数名：getSphere, hash1, hash3, linesTextureGradBox, mainImage, occlusion, sphIntersect, sphNormal, sphOcclusion, trace - bufferReads: 3 - textureSamples: 0 - loops: 8 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 3 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 1:buffer /media/previz/buffer00.png | 0:4dfGRr | | Buffer A | buffer | buffer_a.glsl | - | 0:4dXGR8 | | Common | common | common.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 getSphere…
+这是 buffer + image 结构。common.glsl 定义球数量和 hash；buffer_a.glsl 计算当前帧与前一时间采样的球位置；image.glsl 读取 Buffer A，做解析 ray/sphere intersection、条纹纹理、遮蔽和 AA/motion blur。 - GLSL 行数：287 - GLSL 字节数：7778 - 主要函数名：getSphere, hash1, hash3, linesTextureGradBox, occlusion, sphIntersect, sphNormal, sphOcclusion, trace - 关键技术：stateless procedural animation、pairwise sphere repulsion、buffer as computed table、analytic sphere intersection、manual ray differentials、filterable line texture、sphere occlusion、stochastic motion blur ### 为什么叫 Stateless Buffer A 没有读取上一帧。它只根据 iTime 和球 id 重新计算一组球： - 位置由 cos(2π*hash3(id) + speed*time) 决定。 - 半径随 id 的五次方分布，从小球到大球。 - y=0 行写当前时间，y=1 行写稍早的时间。 随后执行 3 次 pairwise repulsion。所有球两两检查，如果距离小于半径和，就把两个球沿连线各推开一半。这样每帧都是“…
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把最终调色、暗角、bloom、gamma 等放在末端 pass。
+Buffer 不只用于反馈，也可以当每帧重算的数据表。；“无状态模拟”适合确定性对象数量有限、碰撞可快速近似的场景。；多球场景优先考虑解析相交，不必强行 raymarch。；程序条纹要结合 ray differential 或 fwidth，否则近景会闪。；Motion blur 可以通过随机时间采样几何状态实现，而不是屏幕后处理。
 
 **学习动作**
 
@@ -772,17 +766,13 @@ Stateless Fight 是一个图像后处理或屏幕滤镜效果。代码结构属�
 
 **对照阅读**
 
-#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#712 Repelling / 解析球体渲染和简易碰撞排斥案例、#536 Sphere - antialias / 解析球体抗锯齿 demo
+#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#712 Repelling / 解析球体渲染和简易碰撞排斥案例、#12 Cube lines / 可配置的发光线条立方体 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000123-tslGz7-Stateless_Fight/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 getSphere、hash1、hash3、linesTextureGradBox、mainImage、occlusion 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 只做 3 轮分离，碰撞是近似解，不保证严格物理稳定。
+- pairwise O(n^2) 对 40 个球可行，球数变大需要空间划分。
+- 只支持球体解析求交；换成复杂几何后这套性能优势会下降。
 
 ### #148 Starry planes / CC0 的星形平面隧道
 

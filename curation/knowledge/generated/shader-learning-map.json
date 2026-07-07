@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:16:31.540Z",
+  "generated_at": "2026-07-07T16:20:22.742Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -116272,18 +116272,19 @@
       "sequence": 861,
       "id": "wdyczG",
       "name": "Gradient Flow",
-      "zh_subtitle": "程序化水体或海面效果",
+      "zh_subtitle": "纯 2D mesh gradient / wave warp...",
       "author": "hahnzhu",
       "source_url": "https://www.shadertoy.com/view/wdyczG",
       "document_path": "curation/deep-generated/shaders/wdyczG-Gradient_Flow.md",
       "likes": 125,
       "topics": [
-        "raymarching-sdf",
+        "shader-fundamentals",
         "procedural-noise",
         "water-terrain-nature",
         "lighting-materials",
-        "patterns-geometry",
-        "texture-media"
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "foundation.hash-random-noise",
       "primary_chapter_title": "Hash、随机、噪声与 fBM",
@@ -116298,12 +116299,12 @@
       "difficulty": 1,
       "role": "case-study",
       "priority": 84,
-      "why_learn": "Gradient Flow 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。",
+      "why_learn": "Gradient Flow 是一个纯 2D mesh gradient / wave warp shader。它用 gradient noise 决定整张 uv 场的旋转，再用两组正弦波轻微扭曲坐标，最后混合两层线性渐变，生成柔和的蓝粉米色流动背景。它的学习价值在于展示很多 UI/海报式动态背景并不需要复杂模拟，只要把“坐标变形”和“分层渐变”组织好。",
       "key_takeaways": [
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "Hash、随机、噪声与 fBM：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Domain Warping"
+        "UI 背景类 shader 可以优先从 uv warp + gradient layer 设计。",
+        "aspect correction 要包住旋转，否则宽屏会产生不受控拉伸。",
+        "波形扭曲幅度小，画面更像高级背景；幅度大则会变成水波/故障风格。",
+        "噪声不一定直接显示，也可以作为变换参数。"
       ],
       "prerequisites": [
         "会打开 ShaderToy 代码",
@@ -116316,11 +116317,13 @@
       ],
       "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/后处理/CRT_Glitch_扫描线",
         "技术实现/程序信号/Domain Warping",
-        "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
@@ -116331,11 +116334,6 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
           },
           {
             "chapter": "foundation.hash-random-noise",
@@ -116373,26 +116371,31 @@
             "reason": "文本强调水体"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
+            "chapter": "material.reflection-refraction-fresnel",
             "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "reason": "技术是反射/折射/Fresnel"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
+          },
+          {
+            "chapter": "composition.style-illustration",
+            "score": 8,
+            "reason": "构图风格 topic"
           }
         ],
         "manual_reasons": [
           "gradient flow 噪声流动短样本",
           "Rot/hash/noise 与导数提示构成小型 flow distortion，适合 noise flow 入门观察"
         ],
-        "summary_excerpt": "Gradient Flow 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "Gradient Flow 是一个纯 2D mesh gradient / wave warp shader。它用 gradient noise 决定整张 uv 场的旋转，再用两组正弦波轻微扭曲坐标，最后混合两层线性渐变，生成柔和的蓝粉米色流动背景。它的学习价值在于展示很多 UI/海报式动态背景并不需要复杂模拟，只要把“坐标变形”和“分层渐变”组织好。"
       }
     },
     {
@@ -117515,17 +117518,19 @@
       "sequence": 870,
       "id": "wdXSWn",
       "name": "Crypt Roots",
-      "zh_subtitle": "Crypt Roots 相关的程序视觉效果",
+      "zh_subtitle": "程序根系洞穴 raymarch",
       "author": "leon",
       "source_url": "https://www.shadertoy.com/view/wdXSWn",
       "document_path": "curation/deep-generated/shaders/wdXSWn-Crypt_Roots.md",
       "likes": 123,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
         "patterns-geometry",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "geometry.sdf-primitives-composition",
       "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
@@ -117542,12 +117547,12 @@
       "difficulty": 3,
       "role": "core",
       "priority": 88,
-      "why_learn": "Crypt Roots 是一个Crypt Roots 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + …",
+      "why_learn": "Crypt Roots 是一个程序根系洞穴 raymarch。它先用 3D noise/fbm 扰动空间，再用多组 moda 角向重复生成管状根须，并通过 smooth min 把根、藤、岩质肋骨融成一体；渲染层使用 dithered stepping、随距离放宽的命中阈值、四面体法线和多方向冷暖光，形成粗糙地下通道。它的学习价值在于展示自然有机结构可以由…",
       "key_takeaways": [
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "SDF 基元、布尔组合与 Raymarching：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/fBM_多层噪声"
+        "自然隧道不一定要真实生长模拟，坐标重复加噪声就能生成丰富根系。",
+        "moda 很适合做放射根、花瓣、触手和洞穴肋骨。",
+        "smooth min 半径越大，结构越像有机粘连；越小，越像硬管交叉。",
+        "距离相关命中阈值是低成本 LOD。"
       ],
       "prerequisites": [
         "坐标归一化",
@@ -117559,7 +117564,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/抽象与图案/噪声纹理",
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/fBM_多层噪声",
@@ -117608,9 +117613,19 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "systems.multipass-feedback",
+            "chapter": "material.transparency-sss",
             "score": 16,
-            "reason": "文本强调多 pass/反馈"
+            "reason": "主分类是有机/半透明材质"
+          },
+          {
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "文本强调半透明/SSS"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
           },
           {
             "chapter": "composition.large-scene-organization",
@@ -117618,26 +117633,16 @@
             "reason": "文本强调完整场景组织"
           },
           {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 8,
-            "reason": "图案几何 topic"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 8,
-            "reason": "重复几何 topic"
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
           }
         ],
         "manual_reasons": [
           "Crypt Roots 有机根系隧道",
           "fbm、moda、smoothmin、map 和 getNormal 组合根系/洞穴通道，是低成本 organic tunnel 样本"
         ],
-        "summary_excerpt": "Crypt Roots 是一个Crypt Roots 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "Crypt Roots 是一个程序根系洞穴 raymarch。它先用 3D noise/fbm 扰动空间，再用多组 moda 角向重复生成管状根须，并通过 smooth min 把根、藤、岩质肋骨融成一体；渲染层使用 dithered stepping、随距离放宽的命中阈值、四面体法线和多方向冷暖光，形成粗糙地下通道。它的学习价值在于展示自然有机结构可以由几组坐标变换和管状距离场组织出来。"
       }
     },
     {
@@ -119036,7 +119041,7 @@
       "sequence": 881,
       "id": "tslGz7",
       "name": "Stateless Fight",
-      "zh_subtitle": "图像后处理或屏幕滤镜效果",
+      "zh_subtitle": "无历史状态的多球碰撞渲染案例",
       "author": "iq",
       "source_url": "https://www.shadertoy.com/view/tslGz7",
       "document_path": "curation/deep-generated/shaders/tslGz7-Stateless_Fight.md",
@@ -119047,6 +119052,7 @@
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
+        "simulation-fluid",
         "texture-media",
         "visual-composition"
       ],
@@ -119067,11 +119073,12 @@
       "difficulty": 3,
       "role": "core",
       "priority": 88,
-      "why_learn": "Stateless Fight 是一个图像后处理或屏幕滤镜效果。代码结构属于 buffer + image，主要技术线索包括 procedural noise / fbm、lighting / material shading、temporal feedback / accumulation、postprocess / screen filter。它基本依…",
+      "why_learn": "Stateless Fight 是一个无历史状态的多球碰撞渲染案例。它每帧用 hash 和时间公式生成 40 个球，在 Buffer A 中即时做 3 轮 pairwise repulsion，并保存当前/前一时刻位置；Image pass 读取这个球表，用解析 ray/sphere 求交渲染条纹球，通过随机时间插值做 motion blur，并用解析球遮…",
       "key_takeaways": [
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "用上一帧 buffer 做时间积累、反馈或稳定采样。",
-        "把最终调色、暗角、bloom、gamma 等放在末端 pass。"
+        "Buffer 不只用于反馈，也可以当每帧重算的数据表。",
+        "“无状态模拟”适合确定性对象数量有限、碰撞可快速近似的场景。",
+        "多球场景优先考虑解析相交，不必强行 raymarch。",
+        "程序条纹要结合 ray differential 或 fwidth，否则近景会闪。"
       ],
       "prerequisites": [
         "坐标归一化",
@@ -119083,21 +119090,17 @@
         "给解析几何加阴影",
         "把表面坐标传给程序纹理"
       ],
-      "visual_category": "主分类/图像后处理/模糊_景深_散景",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/后处理/Bloom_Glow",
+        "技术实现/后处理/抗锯齿",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
-        "技术实现/后处理/色调映射",
-        "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/可完整预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -119107,11 +119110,6 @@
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -119140,16 +119138,6 @@
           },
           {
             "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
             "score": 15,
             "reason": "技术是后处理"
           },
@@ -119162,13 +119150,28 @@
             "chapter": "material.postprocess-color",
             "score": 14,
             "reason": "文本强调后处理"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
           }
         ],
         "manual_reasons": [
           "解析球体碰撞与屏幕合成",
           "getSphere/sphIntersect/sphNormal/sphOcclusion 组织球体相交和遮蔽，Buffer+Image 再做线纹理与后处理包装"
         ],
-        "summary_excerpt": "Stateless Fight 是一个图像后处理或屏幕滤镜效果。代码结构属于 buffer + image，主要技术线索包括 procedural noise / fbm、lighting / material shading、temporal feedback / accumulation、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "Stateless Fight 是一个无历史状态的多球碰撞渲染案例。它每帧用 hash 和时间公式生成 40 个球，在 Buffer A 中即时做 3 轮 pairwise repulsion，并保存当前/前一时刻位置；Image pass 读取这个球表，用解析 ray/sphere 求交渲染条纹球，通过随机时间插值做 motion blur，并用解析球遮蔽和手算导数过滤条纹。它的学习价值在于展示“看起来像模拟”的画面也可以由纯函数式帧内求解完成。"
       }
     },
     {
@@ -123586,14 +123589,18 @@
       "sequence": 914,
       "id": "X3GGW3",
       "name": "yoke 枷锁 - mouse",
-      "zh_subtitle": "yoke 枷锁 - mouse 是一个以程序几何为核心的三维...",
+      "zh_subtitle": "yoke 枷锁 - mouse 是一个交互式多面体编织链 SD...",
       "author": "shadertoyjiang",
       "source_url": "https://www.shadertoy.com/view/X3GGW3",
       "document_path": "curation/deep-generated/shaders/X3GGW3-yoke_-_mouse.md",
       "likes": 121,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
+        "fractal-folding",
         "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
         "patterns-geometry",
         "interaction-game-ui",
         "texture-media"
@@ -123615,12 +123622,12 @@
       "difficulty": 3,
       "role": "core",
       "priority": 88,
-      "why_learn": "yoke 枷锁 - mouse 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实…",
+      "why_learn": "yoke 枷锁 - mouse 是一个交互式多面体编织链 SDF shader。它用正二十面体/十二面体对称平面把空间折到基本域，在折叠后的局部边线坐标中生成 braid、chain 和表面条纹，再用 raymarch、软阴影和 Phong 高光渲染成青绿色编织枷锁包裹橙色多面体核心。鼠标模式用于查看不同分区和显示状态。它的学习价值在于展示复杂装饰几何可以…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "SDF 基元、布尔组合与 Raymarching：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/鼠标"
+        "多面体装饰优先做 symmetry folding，再在基本域里写一小段结构。",
+        "编织链可以先写成局部曲线坐标的 SDF，再映射到复杂路径上。",
+        "obj id 对调试复杂 SDF 非常重要，可用颜色模式查看各区域。",
+        "shader 内 UI 可以很轻量，只需几个屏幕空间圆和鼠标分区。"
       ],
       "prerequisites": [
         "坐标归一化",
@@ -123634,36 +123641,64 @@
       ],
       "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "technique_paths": [
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/程序信号/分形_空间折叠",
         "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖键盘_鼠标交互"
+        "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
-            "chapter": "geometry.sdf-primitives-composition",
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "分形/折叠 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 8,
+            "reason": "重复几何 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 20,
+            "reason": "技术是分形/折叠"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 10,
+            "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
             "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "reason": "文本强调多 pass/反馈"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
             "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "reason": "技术是反射/折射/Fresnel"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
           },
           {
             "chapter": "systems.audio-interaction",
@@ -123676,41 +123711,16 @@
             "reason": "技术是音频/输入交互"
           },
           {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "主分类是有机/半透明材质"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 8,
-            "reason": "图案几何 topic"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 8,
-            "reason": "重复几何 topic"
+            "chapter": "systems.audio-interaction",
+            "score": 14,
+            "reason": "文本强调音频/交互"
           }
         ],
         "manual_reasons": [
           "枷锁、绳索和编织 SDF",
           "braid/braid3/sd12/dlian/map 组合锁链、绳结和多面体距离函数，并带鼠标旋转观察"
         ],
-        "summary_excerpt": "yoke 枷锁 - mouse 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "yoke 枷锁 - mouse 是一个交互式多面体编织链 SDF shader。它用正二十面体/十二面体对称平面把空间折到基本域，在折叠后的局部边线坐标中生成 braid、chain 和表面条纹，再用 raymarch、软阴影和 Phong 高光渲染成青绿色编织枷锁包裹橙色多面体核心。鼠标模式用于查看不同分区和显示状态。它的学习价值在于展示复杂装饰几何可以由“对称折叠 + 局部曲线坐标 + 程序绳索”组合出来。"
       }
     },
     {
@@ -133386,15 +133396,15 @@
       "sequence": 984,
       "id": "wlKXWc",
       "name": "cables2",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "极坐标多股线束 raymarch",
       "author": "yuntaRobo",
       "source_url": "https://www.shadertoy.com/view/wlKXWc",
       "document_path": "curation/deep-generated/shaders/wlKXWc-cables2.md",
       "likes": 114,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "lighting-materials",
-        "patterns-geometry",
         "texture-media"
       ],
       "primary_chapter": "geometry.sdf-primitives-composition",
@@ -133412,12 +133422,12 @@
       "difficulty": 2,
       "role": "case-study",
       "priority": 85,
-      "why_learn": "cables2 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实…",
+      "why_learn": "cables2 是一个极坐标多股线束 raymarch。它在距离场中循环枚举 50 根围绕环形分布的细 cable，用最小距离得到线束表面，并用 moving reaction sphere 对局部空间做指数衰减拉动；命中后根据 cable id 生成蓝、白、棕条带色。它的学习价值在于展示复杂线束可以用“极坐标截面 + 多管最小距离”快速生成。",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "SDF 基元、布尔组合与 Raymarching：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声"
+        "多股线束可以先做截面分布，再沿环形空间展开。",
+        "距离场返回 id 能在没有材质系统时实现条纹配色。",
+        "局部空间形变可用 exp(-distance) 做软影响半径。",
+        "线束类 shader 不一定需要真实光照，id 色和深度衰减也能读出结构。"
       ],
       "prerequisites": [
         "坐标归一化",
@@ -133432,13 +133442,24 @@
       "visual_category": "主分类/抽象与图案/几何阵列",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
           {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
@@ -133450,29 +133471,24 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           },
           {
             "chapter": "foundation.shaping-2d",
-            "score": 8,
-            "reason": "图案几何 topic"
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
             "chapter": "foundation.shaping-2d",
             "score": 10,
             "reason": "主分类是图案几何"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
           },
           {
             "chapter": "composition.large-scene-organization",
@@ -133483,11 +133499,6 @@
             "chapter": "material.normals-shadows-ao",
             "score": 10,
             "reason": "光照材质 topic"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 8,
-            "reason": "重复几何 topic"
           },
           {
             "chapter": "material.reflection-refraction-fresnel",
@@ -133504,7 +133515,7 @@
           "cables2 线缆/torus 形体",
           "de/trace/rotate2D 用中短代码 raymarch 绳缆状结构，适合 SDF 管线形体练习"
         ],
-        "summary_excerpt": "cables2 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "cables2 是一个极坐标多股线束 raymarch。它在距离场中循环枚举 50 根围绕环形分布的细 cable，用最小距离得到线束表面，并用 moving reaction sphere 对局部空间做指数衰减拉动；命中后根据 cable id 生成蓝、白、棕条带色。它的学习价值在于展示复杂线束可以用“极坐标截面 + 多管最小距离”快速生成。"
       }
     },
     {
@@ -134180,14 +134191,18 @@
       "sequence": 990,
       "id": "wsB3Rz",
       "name": "[twitch] Ink & Silver",
-      "zh_subtitle": "[twitch] Ink & Silver 是一个以程序几何为...",
+      "zh_subtitle": "[twitch] Ink & Silver 是一个 livec...",
       "author": "yx",
       "source_url": "https://www.shadertoy.com/view/wsB3Rz",
       "document_path": "curation/deep-generated/shaders/wsB3Rz-_twitch_Ink_Silver.md",
       "likes": 114,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
+        "fractal-folding",
         "lighting-materials",
+        "path-tracing",
+        "simulation-fluid",
         "texture-media",
         "visual-composition"
       ],
@@ -134206,12 +134221,12 @@
       "difficulty": 2,
       "role": "case-study",
       "priority": 85,
-      "why_learn": "[twitch] Ink & Silver 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库…",
+      "why_learn": "[twitch] Ink & Silver 是一个 livecoded 黑墨球体与银色 cage 的反射 raymarch。它用两个周期性 sphere field 平滑融合并裁进大球，生成黑色墨滴体；再用球壳与条纹约束生成银色笼架。渲染时通过材质 id 区分 ink 和 cage，最多追踪 5 次反射，用 Fresnel 式衰减和灰度金属衰减形成黑银对比…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "风格化插画、海报、笔触与非真实感渲染：学习如何用有限形状、线条、色板和后期构成明确风格。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/视频输入"
+        "直播/即兴 shader 可用全局 mat 简化材质选择，但文档中要说明副作用。",
+        "周期性 sphere field 很适合墨滴、泡泡、珠粒堆积。",
+        "max(outershape, innerField) 是把内容裁进容器的常见写法。",
+        "多次反射可以作为风格化材质主引擎，不必总是写完整 BRDF。"
       ],
       "prerequisites": [
         "能读懂主要函数边界",
@@ -134222,41 +134237,65 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/材质与物体/金属_PBR 材质",
+      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/音视频与输入/Cubemap",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/音视频与输入/视频输入",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/程序信号/分形_空间折叠",
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/路径追踪",
+        "技术实现/渲染与材质/PBR_BRDF",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/流体模拟",
+        "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
-            "chapter": "geometry.sdf-primitives-composition",
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 18,
+            "reason": "文本强调模拟系统"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
             "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "reason": "主分类是透明/液体材质"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
+            "chapter": "material.reflection-refraction-fresnel",
             "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "reason": "技术是反射/折射/Fresnel"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "material.pbr-brdf",
-            "score": 18,
-            "reason": "主分类是 PBR/金属材质"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
           },
           {
             "chapter": "systems.texture-media",
@@ -134269,36 +134308,21 @@
             "reason": "技术是纹理/媒体输入"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
+            "chapter": "systems.texture-media",
+            "score": 14,
+            "reason": "技术是纹理/媒体输入"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
-          },
-          {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
-          },
-          {
-            "chapter": "composition.style-illustration",
-            "score": 8,
-            "reason": "构图风格 topic"
+            "chapter": "systems.texture-media",
+            "score": 14,
+            "reason": "技术是纹理/媒体输入"
           }
         ],
         "manual_reasons": [
           "Ink & Silver 抽象金属墨水",
           "field/field2/cage/outershape/scene/trace 用中短 SDF 组合银色抽象形体和墨感构图"
         ],
-        "summary_excerpt": "[twitch] Ink & Silver 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "[twitch] Ink & Silver 是一个 livecoded 黑墨球体与银色 cage 的反射 raymarch。它用两个周期性 sphere field 平滑融合并裁进大球，生成黑色墨滴体；再用球壳与条纹约束生成银色笼架。渲染时通过材质 id 区分 ink 和 cage，最多追踪 5 次反射，用 Fresnel 式衰减和灰度金属衰减形成黑银对比。它的学习价值在于展示不依赖贴图和灯光，也能用多次反射组织出强烈材质风格。"
       }
     },
     {

@@ -8,72 +8,92 @@ source_url: https://www.shadertoy.com/view/tslGz7
 local_folder: assets/love-top-1000/000123-tslGz7-Stateless_Fight
 thumbnail: assets/love-top-1000/000123-tslGz7-Stateless_Fight/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_stateless_sphere_collision_motionblur_deep
 draft_source: curation/generated/shaders/tslGz7-Stateless_Fight.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Stateless Fight 主要归入 postprocess-image: 后处理 / 图像滤镜。
+画面是一群橙色、奶白色的条纹球互相挤压漂浮，近景球体巨大，背景球体层层遮挡。球面有清晰的纬线纹理，接触处有遮蔽，整体带轻微运动模糊和暗角。
+
+这个案例不应归为普通后处理。它的核心是“无历史状态的解析球碰撞”：每帧先用确定性公式生成 40 个球，再在 Buffer A 中做若干次重叠分离，Image pass 用解析球求交渲染，并通过当前/前一时刻的球位置插值实现 motion blur。
 
 原始标签包括：3d, collision, spheres。
 
-原始描述线索：No simulation or history used, all instant and pure procedural. It's really a remix of [url=https://www.shadertoy.com/view/XdjXWK]Repelling[/url], but doing the collisions in their own pass and adding motion blur.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索：No simulation or history used, all instant and pure procedural. It's really a remix of Repelling, but doing the collisions in their own pass and adding motion blur.
 
 ## 代码理解
 
-代码结构初判为 buffer + image，复杂度为 medium。
-
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter。
+这是 buffer + image 结构。`common.glsl` 定义球数量和 hash；`buffer_a.glsl` 计算当前帧与前一时间采样的球位置；`image.glsl` 读取 Buffer A，做解析 ray/sphere intersection、条纹纹理、遮蔽和 AA/motion blur。
 
 - GLSL 行数：287
 - GLSL 字节数：7778
-- 主要函数名：`getSphere`, `hash1`, `hash3`, `linesTextureGradBox`, `mainImage`, `occlusion`, `sphIntersect`, `sphNormal`, `sphOcclusion`, `trace`
+- 主要函数名：`getSphere`, `hash1`, `hash3`, `linesTextureGradBox`, `occlusion`, `sphIntersect`, `sphNormal`, `sphOcclusion`, `trace`
+- 关键技术：stateless procedural animation、pairwise sphere repulsion、buffer as computed table、analytic sphere intersection、manual ray differentials、filterable line texture、sphere occlusion、stochastic motion blur
 
-- bufferReads: 3
-- textureSamples: 0
-- loops: 8
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 3
-- derivativeMentions: 0
+### 为什么叫 Stateless
 
-Pass 结构如下：
+Buffer A 没有读取上一帧。它只根据 `iTime` 和球 id 重新计算一组球：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 1:buffer /media/previz/buffer00.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | - | 0:4dXGR8 |
-| Common | common | `common.glsl` | - | - |
+- 位置由 `cos(2π*hash3(id) + speed*time)` 决定。
+- 半径随 id 的五次方分布，从小球到大球。
+- y=0 行写当前时间，y=1 行写稍早的时间。
+
+随后执行 3 次 pairwise repulsion。所有球两两检查，如果距离小于半径和，就把两个球沿连线各推开一半。这样每帧都是“从公式生成 + 即时解重叠”，没有历史积分、速度状态或持久 simulation buffer。
+
+### Buffer A 的数据表用途
+
+Buffer A 的前两行就是一个小型 GPU 数据表：
+
+- `texelFetch(iChannel1, ivec2(id,0),0)`：当前球。
+- `texelFetch(iChannel1, ivec2(id,1),0)`：前一时间球。
+
+Image pass 的 `getSphere(id, mb)` 会在两行之间插值。`mb` 是每个 subpixel 随机出的 motion blur 时间，所以运动模糊来自“随机时间采样”，不是后处理拖影。
+
+### 解析球渲染
+
+Image pass 没有 raymarch。它对 40 个球逐个做解析 ray/sphere intersection，取最近命中。命中后：
+
+- `sphNormal(pos, obj)` 得到法线。
+- `sphOcclusion` 累乘所有球对当前点的遮蔽。
+- 球颜色由 id 的余弦调色板生成。
+
+解析相交比 SDF marching 更适合这种纯球体场景：准确、快、容易做 motion blur。
+
+### 条纹抗锯齿
+
+球面条纹使用 `linesTextureGradBox`。为了让线条可过滤，代码手算 ray differentials：
+
+- `rdx/rdy` 是相邻像素 ray。
+- `dpdx/dpdy` 估计命中点变化。
+- `dudx/dudy` 传给条纹函数控制过滤宽度。
+
+这是本 shader 很值得学习的一点：程序线条如果不考虑导数，会在近景大球上 aliasing 很重。
 
 ## 重写简介
 
-Stateless Fight 是一个图像后处理或屏幕滤镜效果。代码结构属于 buffer + image，主要技术线索包括 procedural noise / fbm、lighting / material shading、temporal feedback / accumulation、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Stateless Fight 是一个无历史状态的多球碰撞渲染案例。它每帧用 hash 和时间公式生成 40 个球，在 Buffer A 中即时做 3 轮 pairwise repulsion，并保存当前/前一时刻位置；Image pass 读取这个球表，用解析 ray/sphere 求交渲染条纹球，通过随机时间插值做 motion blur，并用解析球遮蔽和手算导数过滤条纹。它的学习价值在于展示“看起来像模拟”的画面也可以由纯函数式帧内求解完成。
+
+## 教学拆解
+
+1. 用确定性 hash 生成可重复的球初始轨迹。
+2. 在 buffer 中把球数据写成 texel 表，而不是画颜色图。
+3. 做少量 pairwise overlap resolve，得到无穿插球群。
+4. 用两行 buffer 存当前/过去时间，支持 motion blur 采样。
+5. 在 Image pass 中对每个球做解析相交，取最近命中。
+6. 用解析 occlusion 和 filterable line texture 提升材质可读性。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- Buffer 不只用于反馈，也可以当每帧重算的数据表。
+- “无状态模拟”适合确定性对象数量有限、碰撞可快速近似的场景。
+- 多球场景优先考虑解析相交，不必强行 raymarch。
+- 程序条纹要结合 ray differential 或 fwidth，否则近景会闪。
+- Motion blur 可以通过随机时间采样几何状态实现，而不是屏幕后处理。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000123-tslGz7-Stateless_Fight/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/tslGz7-Stateless_Fight.md`
-- Local folder: `assets/love-top-1000/000123-tslGz7-Stateless_Fight`
-- Thumbnail: `assets/love-top-1000/000123-tslGz7-Stateless_Fight/thumbnail.jpg`
+- 只做 3 轮分离，碰撞是近似解，不保证严格物理稳定。
+- pairwise O(n^2) 对 40 个球可行，球数变大需要空间划分。
+- 只支持球体解析求交；换成复杂几何后这套性能优势会下降。
+- 作者在源码中声明了较严格的使用限制，复用时需要按源页许可处理。
