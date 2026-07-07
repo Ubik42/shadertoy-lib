@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:07:48.624Z",
+  "generated_at": "2026-07-07T16:12:51.080Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -97600,15 +97600,17 @@
       "sequence": 725,
       "id": "lcfXD8",
       "name": "kbmarcher genuary14 2024",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "997B 级别的 gyroid 标量场 marching sh...",
       "author": "ufffd",
       "source_url": "https://www.shadertoy.com/view/lcfXD8",
       "document_path": "curation/deep-generated/shaders/lcfXD8-kbmarcher_genuary14_2024.md",
       "likes": 140,
       "topics": [
         "raymarching-sdf",
+        "volumetric-clouds",
         "lighting-materials",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "composition.performance-codegolf",
       "primary_chapter_title": "性能、压缩表达、Code Golf 与 Demoscene 技巧",
@@ -97625,12 +97627,12 @@
       "difficulty": 2,
       "role": "case-study",
       "priority": 85,
-      "why_learn": "kbmarcher genuary14 2024 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有…",
+      "why_learn": "kbmarcher genuary14 2024 是一个 997B 级别的 gyroid 标量场 marching shader。它用极短的 gyr 函数和几组高频正弦把空间变成黑白抽象内腔，再用非严格的 marching 方式穿过这个场，并把有限差分梯度直接转成明暗。它的学习价值在于理解 kilobyte shader 的取舍：少写材质、少写结构，但把一…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "性能、压缩表达、Code Golf 与 Demoscene 技巧：学习短代码、高性价比近似、循环预算和视觉错觉。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声"
+        "kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密度”。",
+        "gyroid 是低代码量生成复杂管状空间的强力基元。",
+        "黑白输出并不低级，关键在于梯度、频率和距离衰减是否组织得好。",
+        "不完整 normalize 的梯度也能作为风格化明暗，而不是物理法线。"
       ],
       "prerequisites": [
         "能读懂主要函数边界",
@@ -97641,16 +97643,34 @@
         "比较快版和高质量版",
         "记录一个可复用近似"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/后处理/CRT_Glitch_扫描线",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
           {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
@@ -97660,6 +97680,16 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 18,
             "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "composition.style-illustration",
+            "score": 8,
+            "reason": "构图风格 topic"
+          },
+          {
+            "chapter": "composition.style-illustration",
+            "score": 22,
+            "reason": "文本强调风格化"
           },
           {
             "chapter": "foundation.hash-random-noise",
@@ -97672,46 +97702,26 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
           },
           {
             "chapter": "composition.large-scene-organization",
             "score": 10,
             "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 10,
-            "reason": "主分类是图案几何"
-          },
-          {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "geometry.ray-setup-intersections",
-            "score": 4,
-            "reason": "三维射线 topic"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
           }
         ],
         "manual_reasons": [
           "kilobyte raymarcher 极简样本",
           "38 行 map/norm/mainImage 展示短代码 SDF raymarch 的压缩骨架，适合 code golf 读法而不是完整框架学习"
         ],
-        "summary_excerpt": "kbmarcher genuary14 2024 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "kbmarcher genuary14 2024 是一个 997B 级别的 gyroid 标量场 marching shader。它用极短的 gyr 函数和几组高频正弦把空间变成黑白抽象内腔，再用非严格的 marching 方式穿过这个场，并把有限差分梯度直接转成明暗。它的学习价值在于理解 kilobyte shader 的取舍：少写材质、少写结构，但把一个高信息密度的隐式场推到最大视觉产出。"
       }
     },
     {
@@ -102117,15 +102127,19 @@
       "sequence": 758,
       "id": "csjGDD",
       "name": "[Inércia 2022] Energetic Flyby",
-      "zh_subtitle": "程序视觉效果与 shader 技法",
+      "zh_subtitle": "高速飞过一个发光、反射、带孔洞的分形隧道",
       "author": "Kali",
       "source_url": "https://www.shadertoy.com/view/csjGDD",
       "document_path": "curation/deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md",
       "likes": 137,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "fractal-folding",
+        "volumetric-clouds",
         "lighting-materials",
+        "path-tracing",
+        "space-energy",
         "texture-media",
         "visual-composition"
       ],
@@ -102144,12 +102158,12 @@
       "difficulty": 3,
       "role": "case-study",
       "priority": 88,
-      "why_learn": "[Inércia 2022] Energetic Flyby 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生…",
+      "why_learn": "[Inércia 2022] Energetic Flyby 是一个 livecoded 分形飞行隧道。它沿 path(t) 搭建相机和弯曲管道，用多次 abs 折叠制造对称细节，再把局部球壳/支架结构放在相机前方；raymarch 过程中还会做一次条件反射，并按距离场近似累积紫红辉光。它的学习价值在于展示短代码如何把“路径相机、折叠空间、SDF 合并、反…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "空间重复、镜像、折叠与分形距离估计：学习少量公式如何通过坐标变换放大成复杂结构。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/分形_空间折叠"
+        "飞行隧道先写路径相机，再让距离场跟随路径，比直接移动一堆物体更稳定。",
+        "abs 折叠适合 livecoding：代码短、细节密度高、视觉反馈强。",
+        "一次条件反射能显著增加材质复杂度，但性能和调试成本仍可控。",
+        "距离场 marching 中的中间量可以用来做辉光权重。"
       ],
       "prerequisites": [
         "坐标归一化",
@@ -102164,9 +102178,14 @@
       "visual_category": "主分类/抽象与图案/分形",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/后处理/Bloom_Glow",
         "技术实现/程序信号/分形_空间折叠",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/路径追踪",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/反馈 Buffer"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -102188,34 +102207,39 @@
             "reason": "技术是分形/折叠"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
             "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "reason": "技术是体积渲染"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
+            "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
-            "reason": "完整作品 topic"
+            "reason": "光学材质 topic"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -102223,21 +102247,16 @@
             "reason": "文本强调多 pass/反馈"
           },
           {
-            "chapter": "composition.performance-codegolf",
-            "score": 14,
-            "reason": "文本强调性能/短代码"
-          },
-          {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "路径追踪工程 topic"
           }
         ],
         "manual_reasons": [
           "livecoding 分形 energetic flyby",
           "fractal/de/march/path/lookat 用短代码组织快速穿越的分形能量场，适合观察 livecoding 场景骨架"
         ],
-        "summary_excerpt": "[Inércia 2022] Energetic Flyby 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "[Inércia 2022] Energetic Flyby 是一个 livecoded 分形飞行隧道。它沿 path(t) 搭建相机和弯曲管道，用多次 abs 折叠制造对称细节，再把局部球壳/支架结构放在相机前方；raymarch 过程中还会做一次条件反射，并按距离场近似累积紫红辉光。它的学习价值在于展示短代码如何把“路径相机、折叠空间、SDF 合并、反射和 glow”压成一个高能 demoscene 画面。"
       }
     },
     {
@@ -118327,16 +118346,23 @@
       "sequence": 876,
       "id": "lcKGRc",
       "name": "Bim Boom Bam",
-      "zh_subtitle": "Bim Boom Bam 相关的程序视觉效果",
+      "zh_subtitle": "程序爆炸 atlas generator",
       "author": "leon",
       "source_url": "https://www.shadertoy.com/view/lcKGRc",
       "document_path": "curation/deep-generated/shaders/lcKGRc-Bim_Boom_Bam.md",
       "likes": 123,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
+        "volumetric-clouds",
         "lighting-materials",
-        "texture-media"
+        "postprocessing",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "natural.fire-energy",
       "primary_chapter_title": "火焰、极光、闪电、等离子与能量线",
@@ -118353,12 +118379,12 @@
       "difficulty": 2,
       "role": "case-study",
       "priority": 86,
-      "why_learn": "Bim Boom Bam 是一个Bim Boom Bam 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作…",
+      "why_learn": "Bim Boom Bam 是一个程序爆炸 atlas generator。它把屏幕分成多个 cell，每个 cell 用 hash 得到独立时间偏移和随机种子；格子内部把 2D 坐标嵌入 3D gyroid fbm，按生命周期控制生长、燃烧、烟化和消散，最后输出火焰/烟尘贴片。它的学习价值在于展示 shader 不只做实时画面，也能作为 VFX 资产生成器…",
       "key_takeaways": [
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "把外部纹理/音频/视频等输入当作可替换资源层。",
-        "火焰、极光、闪电、等离子与能量线：学习发光介质、曲线路径、强高光、黑体色和抽象能量效果。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "制作 VFX 图集时，per-cell id 比单个时间轴更适合同时预览多个阶段。",
+        "gyroid fbm 很适合爆炸、烟雾、火焰这类卷曲结构。",
+        "爆炸生命周期不要只靠线性时间，应拆成增长、燃烧、消散等独立曲线。",
+        "2D sprite 可以借 3D 噪声坐标获得“体积感”，不一定要真正 raymarch。"
       ],
       "prerequisites": [
         "噪声/fBM",
@@ -118370,19 +118396,19 @@
         "用曲线距离生成电弧",
         "写一个极光帘幕"
       ],
-      "visual_category": "主分类/抽象与图案/噪声纹理",
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/几何生成/体素_网格遍历",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
-        "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体"
+        "技术实现/运行能力/依赖外部媒体",
+        "技术实现/状态与模拟/流体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -118414,24 +118440,29 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
           },
           {
-            "chapter": "systems.texture-media",
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
             "score": 14,
-            "reason": "技术是纹理/媒体输入"
+            "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
           },
           {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "输入类型 texture"
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
           },
           {
             "chapter": "geometry.sdf-primitives-composition",
@@ -118442,18 +118473,13 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 18,
             "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "geometry.voxel-grid",
-            "score": 22,
-            "reason": "技术是体素/网格遍历"
           }
         ],
         "manual_reasons": [
           "Bim Boom Bam 爆炸 atlas/gyroid 噪声",
           "fbm、gyroid、hash12 和 blue-noise/atlas 纹理生成短小爆炸/冲击视觉"
         ],
-        "summary_excerpt": "Bim Boom Bam 是一个Bim Boom Bam 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "Bim Boom Bam 是一个程序爆炸 atlas generator。它把屏幕分成多个 cell，每个 cell 用 hash 得到独立时间偏移和随机种子；格子内部把 2D 坐标嵌入 3D gyroid fbm，按生命周期控制生长、燃烧、烟化和消散，最后输出火焰/烟尘贴片。它的学习价值在于展示 shader 不只做实时画面，也能作为 VFX 资产生成器使用。"
       }
     },
     {
@@ -124269,16 +124295,20 @@
       "sequence": 919,
       "id": "lstXRl",
       "name": "Ray Marching Experiment 43",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "纹理位移的反射/折射球壳 raymarch 实验",
       "author": "aiekick",
       "source_url": "https://www.shadertoy.com/view/lstXRl",
       "document_path": "curation/deep-generated/shaders/lstXRl-Ray_Marching_Experiment_43.md",
       "likes": 120,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
+        "volumetric-clouds",
         "lighting-materials",
+        "space-energy",
         "interaction-game-ui",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "geometry.sdf-primitives-composition",
       "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
@@ -124295,12 +124325,12 @@
       "difficulty": 2,
       "role": "case-study",
       "priority": 86,
-      "why_learn": "Ray Marching Experiment 43 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、texture / media sampling。它还会采样 cubemap、…",
+      "why_learn": "Ray Marching Experiment 43 是一个纹理位移的反射/折射球壳 raymarch 实验。它用 2D texture 在球面距离场上制造厚壳和绿色裂片，再用 cubemap 同时做反射与折射；命中后补 AO、软阴影、Fresnel、雾和材质色混合。它的独特之处是把常规 SDF 壳体、外部纹理位移和环境光学放在一起，形成类似腐蚀玻璃星球的…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "把外部纹理/音频/视频等输入当作可替换资源层。",
-        "SDF 基元、布尔组合与 Raymarching：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "空心球壳可以用 max(-inner, outer) 快速表达。",
+        "同一张位移纹理用不同尺度采样，可得到外层大结构和内层小裂片。",
+        "对半透明/玻璃感，cubemap 反射 + 折射是低成本近似。",
+        "vec4(distance, materialColor) 是 SDF 场景里很实用的返回格式。"
       ],
       "prerequisites": [
         "坐标归一化",
@@ -124312,16 +124342,18 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/UI_游戏_教学/交互演示",
+      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
+        "技术实现/后处理/Bloom_Glow",
+        "技术实现/后处理/色散_RGB Shift",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/路径追踪",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互"
@@ -124331,14 +124363,29 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 16,
+            "reason": "主分类是透明/液体材质"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
           },
           {
             "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
+            "score": 4,
+            "reason": "纹理/媒体 topic"
           },
           {
             "chapter": "systems.texture-media",
@@ -124372,30 +124419,15 @@
           },
           {
             "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
+            "score": 14,
+            "reason": "文本强调音频/交互"
           }
         ],
         "manual_reasons": [
           "Ray Marching Experiment 43",
           "map/march/calcNormal/softshadow/displ 和 cubemap/texture 组成标准中短 SDF raymarch 练习"
         ],
-        "summary_excerpt": "Ray Marching Experiment 43 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、texture / media sampling。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "Ray Marching Experiment 43 是一个纹理位移的反射/折射球壳 raymarch 实验。它用 2D texture 在球面距离场上制造厚壳和绿色裂片，再用 cubemap 同时做反射与折射；命中后补 AO、软阴影、Fresnel、雾和材质色混合。它的独特之处是把常规 SDF 壳体、外部纹理位移和环境光学放在一起，形成类似腐蚀玻璃星球的材质观感。"
       }
     },
     {
@@ -125402,17 +125434,18 @@
       "sequence": 927,
       "id": "lsfGRr",
       "name": "Beautypi",
-      "zh_subtitle": "Beautypi 相关的程序视觉效果",
+      "zh_subtitle": "居中的程序化虹膜/眼睛 logo",
       "author": "iq",
       "source_url": "https://www.shadertoy.com/view/lsfGRr",
       "document_path": "curation/deep-generated/shaders/lsfGRr-Beautypi.md",
       "likes": 119,
       "topics": [
-        "raymarching-sdf",
+        "shader-fundamentals",
         "procedural-noise",
         "lighting-materials",
         "patterns-geometry",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "foundation.hash-random-noise",
       "primary_chapter_title": "Hash、随机、噪声与 fBM",
@@ -125429,12 +125462,12 @@
       "difficulty": 1,
       "role": "case-study",
       "priority": 84,
-      "why_learn": "Beautypi 是一个Beautypi 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条…",
+      "why_learn": "Beautypi 是一个 2D procedural iris shader。它用极坐标组织虹膜半径和角度，用 fbm 生成蓝绿纤维、中心黄环、暗纹和角膜白纹，再用 superellipse 高光、瞳孔 mask、外圈裁切和暗角完成 logo。它的学习价值在于展示“可识别自然纹理”往往来自清晰的层次顺序，而不是复杂几何。",
       "key_takeaways": [
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "Hash、随机、噪声与 fBM：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/fBM_多层噪声"
+        "程序虹膜优先用极坐标，而不是在 xy 里硬画条纹。",
+        "自然纹理的真实感来自多层 mask 顺序：颜色、暗纹、高光、裁切各司其职。",
+        "角度扰动是消除放射纹机械感的低成本方法。",
+        "四次方范数适合做更柔和、设计感更强的高光形状。"
       ],
       "prerequisites": [
         "会打开 ShaderToy 代码",
@@ -125445,12 +125478,15 @@
         "把单层 noise 叠成 fBM",
         "用噪声驱动颜色、法线或位移"
       ],
-      "visual_category": "主分类/生物与角色/动物_怪物",
+      "visual_category": "主分类/抽象与图案/噪声纹理",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/后处理/色散_RGB Shift",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
@@ -125483,46 +125519,46 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
+            "chapter": "foundation.coordinates-color",
             "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "reason": "基础 shader topic"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
             "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "reason": "技术是反射/折射/Fresnel"
           },
           {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "主分类是有机/半透明材质"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
           },
           {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "文本强调半透明/SSS"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 12,
-            "reason": "主分类是复杂对象/场景"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
           }
         ],
         "manual_reasons": [
           "Beautypi 噪声眼部图案",
           "fbm/hash/noise/length2 生成 2D 眼形与程序纹理，适合做噪声塑形小练习"
         ],
-        "summary_excerpt": "Beautypi 是一个Beautypi 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "Beautypi 是一个 2D procedural iris shader。它用极坐标组织虹膜半径和角度，用 fbm 生成蓝绿纤维、中心黄环、暗纹和角膜白纹，再用 superellipse 高光、瞳孔 mask、外圈裁切和暗角完成 logo。它的学习价值在于展示“可识别自然纹理”往往来自清晰的层次顺序，而不是复杂几何。"
       }
     },
     {

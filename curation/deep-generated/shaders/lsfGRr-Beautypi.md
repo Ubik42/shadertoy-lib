@@ -8,68 +8,92 @@ source_url: https://www.shadertoy.com/view/lsfGRr
 local_folder: assets/love-top-1000/000119-lsfGRr-Beautypi
 thumbnail: assets/love-top-1000/000119-lsfGRr-Beautypi/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_procedural_iris_layered_masks_deep
 draft_source: curation/generated/shaders/lsfGRr-Beautypi.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Beautypi 主要归入 abstract-pattern: 抽象图案 / 程序纹理；creature-character: 生物 / 角色 / 有机体。
+画面是一个居中的程序化虹膜/眼睛 logo：青绿色虹膜从中心向外放射出纤维纹理，瞳孔为纯黑圆形，中心附近有金黄色环带，右上区域有明显高光，外侧被白色背景裁切。它不是角色眼球完整建模，而是 2D 程序纹理层层叠加出的虹膜图案。
+
+这个案例非常适合学习“用极少几何、纯片元层次生成可识别自然纹理”。它的价值不在复杂框架，而在每一层 mask 的顺序：底色、fbm 纤维、中心色、暗纹、角度扰动、角膜白纹、高光、阴影、瞳孔、裁切、暗角。
 
 原始标签包括：procedural, 2d, eye。
 
 原始描述线索：The logo of Beautypi :) You can see the steps on the creation process here: https://www.youtube.com/watch?v=emjuqqyq_qc
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
-
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading。
+这是 single image pass，无纹理输入。作者先实现一个经典 value noise，再做五层 fbm；真正的图像由多个 radial/polar mask 叠加出来。
 
 - GLSL 行数：98
 - GLSL 字节数：2262
 - 主要函数名：`fbm`, `hash`, `length2`, `mainImage`, `noise`
+- 关键技术：2D value noise、fbm、polar coordinates、radial mask、angular noise、superellipse highlight、procedural iris layering
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 0
-- noiseMentions: 16
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 1
-- derivativeMentions: 0
+### 噪声基础
 
-Pass 结构如下：
+`hash` 用 `fract(sin(n)*43758.5453)` 生成伪随机值，`noise(x)` 做二维网格插值，并用 `f*f*(3-2*f)` 平滑。`fbm(p)` 叠加 5 层 noise，每层乘以旋转缩放矩阵 `m`，避免纹理沿 x/y 轴太明显。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+这套 noise 不复杂，但对虹膜足够，因为虹膜需要的是有方向的纤维变化，而不是真实三维结构。
+
+### 极坐标组织虹膜
+
+`mainImage` 先得到屏幕中心坐标 `p`，再计算：
+
+- `r = length(p)`
+- `a = atan(p.y, p.x)`
+
+虹膜几乎所有结构都围绕 r 和 a 展开。沿半径控制瞳孔、中心黄环、外圈裁切；沿角度控制放射状纹路。代码还让 `r` 随时间轻微脉动，使眼睛有呼吸感。
+
+### 层次叠加顺序
+
+生成顺序很重要：
+
+1. 蓝绿色底色。
+2. `fbm(5.0*p)` 混合出第一层虹膜色差。
+3. `1.0 - smoothstep(0.2,0.6,r)` 把中心混成黄色。
+4. `fbm(vec2(15.0*a,10.0*r))` 生成放射暗纹。
+5. `a += 0.05*fbm(20.0*p)` 轻微扭曲角度，避免纹理太规则。
+6. `fbm(vec2(20.0*a,6.0*r))` 混入白色角膜/纤维高亮。
+7. 外圈暗边、右上 superellipse 高光、径向阴影。
+8. 黑色瞳孔和白色圆形裁切。
+9. 基于屏幕四角的 vignetting。
+
+这套流程展示了 procedural texture 的核心思路：不是一次噪声解决所有问题，而是用多个语义清晰的 mask 逐层绘制。
+
+### 高光形状
+
+`length2` 不是普通圆距离，而是四次方范数：
+
+- `pow(p.x^4 + p.y^4, 1/4)`
+
+它会生成偏方圆/柔和矩形的高光形状。再经过旋转矩阵、平移和纵向缩放，形成右上角椭圆高光，比简单圆形更像镜面反光。
 
 ## 重写简介
 
-Beautypi 是一个Beautypi 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Beautypi 是一个 2D procedural iris shader。它用极坐标组织虹膜半径和角度，用 fbm 生成蓝绿纤维、中心黄环、暗纹和角膜白纹，再用 superellipse 高光、瞳孔 mask、外圈裁切和暗角完成 logo。它的学习价值在于展示“可识别自然纹理”往往来自清晰的层次顺序，而不是复杂几何。
+
+## 教学拆解
+
+1. 用 `r` 和 `a` 建立虹膜的半径/角度坐标。
+2. 先铺底色，再逐层混合噪声纹理。
+3. 用 `fbm(vec2(angleScale*a, radialScale*r))` 制造放射纤维。
+4. 轻微扰动角度，让放射纹不显得机械。
+5. 用独立 mask 做瞳孔、外圈、中心黄环和高光。
+6. 最后加屏幕 vignetting，把平面纹理收束成照片感。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 程序虹膜优先用极坐标，而不是在 xy 里硬画条纹。
+- 自然纹理的真实感来自多层 mask 顺序：颜色、暗纹、高光、裁切各司其职。
+- 角度扰动是消除放射纹机械感的低成本方法。
+- 四次方范数适合做更柔和、设计感更强的高光形状。
+- 即使没有 3D 光照，合理的高光和暗角也能显著提升体积感。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000119-lsfGRr-Beautypi/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/lsfGRr-Beautypi.md`
-- Local folder: `assets/love-top-1000/000119-lsfGRr-Beautypi`
-- Thumbnail: `assets/love-top-1000/000119-lsfGRr-Beautypi/thumbnail.jpg`
+- 它是 2D logo 纹理，不包含眼球几何、眼睑、湿润泪膜或真实折射。
+- 噪声和颜色参数为固定艺术设定，直接生成不同眼睛类型需要重新调色。
+- 中心瞳孔和外圈裁切都是圆形 mask，近距离看会偏图标化。
+- 动画只影响半径轻微脉动，不是完整的瞳孔收缩/眼球运动系统。

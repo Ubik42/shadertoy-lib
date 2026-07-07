@@ -259,7 +259,7 @@
 | 944 | Snowy / 纯程序 2D 雪景 shader | Hash、随机、噪声与 fBM | 2 | case-study | 86 | [doc](../../deep-generated/shaders/4dl3R4-Snowy.md) |
 | 703 | Synth waves / 由 simplex noise 驱动的彩色波形线场 shader | Hash、随机、噪声与 fBM | 1 | case-study | 84 | [doc](../../deep-generated/shaders/Wts3DB-Synth_waves.md) |
 | 861 | Gradient Flow / 程序化水体或海面效果 | Hash、随机、噪声与 fBM | 1 | case-study | 84 | [doc](../../deep-generated/shaders/wdyczG-Gradient_Flow.md) |
-| 927 | Beautypi / Beautypi 相关的程序视觉效果 | Hash、随机、噪声与 fBM | 1 | case-study | 84 | [doc](../../deep-generated/shaders/lsfGRr-Beautypi.md) |
+| 927 | Beautypi / 居中的程序化虹膜/眼睛 logo | Hash、随机、噪声与 fBM | 1 | case-study | 84 | [doc](../../deep-generated/shaders/lsfGRr-Beautypi.md) |
 
 ## 1.4 读 ShaderToy 工程、拆函数与调试
 

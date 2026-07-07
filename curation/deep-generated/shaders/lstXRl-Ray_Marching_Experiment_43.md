@@ -8,68 +8,107 @@ source_url: https://www.shadertoy.com/view/lstXRl
 local_folder: assets/love-top-1000/000120-lstXRl-Ray_Marching_Experiment_43
 thumbnail: assets/love-top-1000/000120-lstXRl-Ray_Marching_Experiment_43/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_displaced_refractive_shell_raymarch_deep
 draft_source: curation/generated/shaders/lstXRl-Ray_Marching_Experiment_43.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Ray Marching Experiment 43 主要归入 uncategorized: 未归类视觉效果。
+画面是一个悬浮在黑色背景中的紫色半透明球壳，表面有绿色岛状裂片和凹凸位移，边缘有粉紫色 rim glow。它像一个被腐蚀的玻璃/凝胶星球，靠 cubemap 反射折射获得环境质感。
+
+这个案例适合学习“纹理位移球壳 + cubemap 反射/折射 + SDF 光照”的组合。它不是纯程序噪声场，因为表面形状和颜色强依赖外部纹理；也不是完整物理玻璃，因为折射只采样环境 cubemap，没有多次内部路径追踪。
 
 原始标签包括：ray, experiment, marching, 43。
 
 原始描述线索：use mouse for move cam
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
-
-主要技术归类为：raymarching: raymarching / sphere tracing；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+这是 single image pass，输入包括一张 cubemap 和一张 2D texture。核心函数 `map` 返回 `vec4(distance, color)`，同时通过全局变量 `dstepf` 记录 map 调用量，用于最后增强画面亮度/边缘实验效果。
 
 - GLSL 行数：183
 - GLSL 字节数：5511
 - 主要函数名：`calcAO`, `calcNormal`, `displ`, `mainImage`, `map`, `march`, `softshadow`
+- 关键技术：sphere tracing、纹理位移球壳、hollow shell SDF、cubemap reflection/refraction、AO、soft shadow、Fresnel、mouse camera
 
-- bufferReads: 0
-- textureSamples: 4
-- loops: 3
-- noiseMentions: 0
-- raymarchMentions: 2
-- sdfMentions: 9
-- lightingMentions: 2
-- derivativeMentions: 0
+### 纹理位移
 
-Pass 结构如下：
+`displ(p)` 取 `p.xz` 作为纹理坐标，并加上 `iTime*0.1` 让纹理缓慢滑动。它返回：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:cubemap /media/a/793a105653fbdadabdc1325ca08675e1ce48ae5f12e37973829c87bea4be3232.png<br>1:texture /media/a/ad56fba948dfba9ae698198c109e71f118a54d209c0ea50d77ea546abad89c57.png | 0:4dfGRr |
+- `dist`：纹理亮度压缩成一个位移量。
+- `col`：纹理灰度重复到 RGB，用于后续材质颜色。
+
+`map(p)` 会用两种尺度采样：
+
+- `disp1 = displ(p*.1)`
+- `disp2 = displ(p*.2)`
+
+低频位移用于紫色壳体，较高频位移用于绿色裂片/内层结构。
+
+### 空心球壳距离场
+
+`m = length(p)` 是到球心距离。代码构造多个球面：
+
+- `me = m - 4.78 + disp1.x`：外侧边界。
+- `mi = m - 4.5 - disp1.x`：内侧边界。
+- `mk = m - 4.5 + disp2.x`：另一组 displaced surface。
+
+`mei = max(-mi, me)` 是典型 shell/截交写法：保留外侧面以内、内侧面以外的一层厚壳。然后如果 `mk < mei`，使用绿色材质；否则使用紫色材质。缩略图里的绿色岛状区域就来自这个距离比较和第二组位移。
+
+### enhanced sphere tracing
+
+`march` 最多 250 步，使用一个增强步长技巧：
+
+- 若当前距离 `s` 比上一轮 `so` 更大，则乘 `1.5`。
+- 再用 `d += s * mapPrec` 推进。
+
+这能在距离增大时加速穿行，但因为 map 里有纹理位移，过度加速也可能产生漏判。这里 `marchPrecision = 0.5`，整体偏保守。
+
+### 反射、折射与光照
+
+命中后计算 normal、AO、soft shadow，并构造：
+
+- `reflRay = reflect(rd, n)`
+- `refrRay = refract(rd, n, refr_a)`
+
+两者都采样同一个 cubemap，再分别乘 `refl_i` 和 `refr_i`。随后叠加 diffuse、specular、ambient、domain reflection、back light、Fresnel 和雾化混合。最后 `col = mix(col, map(p).yzw, 0.5)`，把距离场返回的绿色/紫色材质色混入 cubemap 光照结果。
+
+比较特殊的是 `dstepf`：`map` 每次被调用都会增加全局数值，最终 `fragColor.rgb = col * dstepf`。这不是常规物理项，而是把 marching/normal/AO/shadow 的采样次数变成一种实验性增亮和边缘强调。
+
+### 鼠标相机
+
+默认相机绕球体旋转，`iMouse.z > 0` 时：
+
+- mouse x 控制 elevation 参数 `cam_e`
+- mouse y 控制 camera distance `cam_d`
+
+这使它更像一个可观察的材质实验球，而不是固定动画场景。
 
 ## 重写简介
 
-Ray Marching Experiment 43 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、texture / media sampling。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Ray Marching Experiment 43 是一个纹理位移的反射/折射球壳 raymarch 实验。它用 2D texture 在球面距离场上制造厚壳和绿色裂片，再用 cubemap 同时做反射与折射；命中后补 AO、软阴影、Fresnel、雾和材质色混合。它的独特之处是把常规 SDF 壳体、外部纹理位移和环境光学放在一起，形成类似腐蚀玻璃星球的材质观感。
+
+## 教学拆解
+
+1. 从 `length(p)` 开始建立球体基础距离。
+2. 用 `max(-inner, outer)` 做空心 shell。
+3. 用不同尺度的纹理位移生成外壳和内部裂片。
+4. 让 `map` 返回 distance + material color，方便后续混色。
+5. 命中后同时采样 reflection 和 refraction cubemap。
+6. 用 AO、soft shadow、Fresnel 和雾增强球体立体感。
+7. 用鼠标控制相机距离和高度，便于观察材质。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 空心球壳可以用 `max(-inner, outer)` 快速表达。
+- 同一张位移纹理用不同尺度采样，可得到外层大结构和内层小裂片。
+- 对半透明/玻璃感，cubemap 反射 + 折射是低成本近似。
+- `vec4(distance, materialColor)` 是 SDF 场景里很实用的返回格式。
+- 交互相机非常适合材质实验 shader，能快速检查高光和边缘。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000120-lstXRl-Ray_Marching_Experiment_43/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/lstXRl-Ray_Marching_Experiment_43.md`
-- Local folder: `assets/love-top-1000/000120-lstXRl-Ray_Marching_Experiment_43`
-- Thumbnail: `assets/love-top-1000/000120-lstXRl-Ray_Marching_Experiment_43/thumbnail.jpg`
+- 折射没有真正进入球体内部追踪，也没有厚度吸收或色散。
+- 表面细节依赖外部纹理，换贴图会改变核心视觉。
+- `dstepf` 是实验性全局副作用，读代码和复用时要特别小心。
+- 纹理位移下的 enhanced sphere tracing 可能出现漏步，需要根据资源重新调精度。

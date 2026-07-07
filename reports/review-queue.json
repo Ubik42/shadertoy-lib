@@ -5,13 +5,13 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 422,
+    "queued_count": 423,
     "p0": 0,
     "p1": 119,
-    "p2": 303
+    "p2": 304
   },
   "counts_by_category": {
-    "complex-technique": 307,
+    "complex-technique": 308,
     "multi-pass-feedback": 232,
     "top-200-audit": 200,
     "second-pass-reviewed": 160,
@@ -25,7 +25,7 @@
   "counts_by_priority": {
     "P0": 0,
     "P1": 119,
-    "P2": 303
+    "P2": 304
   },
   "queue": [
     {
@@ -18257,6 +18257,49 @@
       "input_types": {
         "texture": 2
       },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": false
+    },
+    {
+      "id": "csjGDD",
+      "name": "[Inércia 2022] Energetic Flyby",
+      "zh_subtitle": "高速飞过一个发光、反射、带孔洞的分形隧道",
+      "author": "Kali",
+      "likes": 137,
+      "sequence": 758,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique"
+      ],
+      "reasons": [
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit."
+      ],
+      "source_url": "https://www.shadertoy.com/view/csjGDD",
+      "document_path": "curation/deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md",
+      "local_folder": "assets/love-top-1000/000137-csjGDD-_In_rcia_2022_Energetic_Flyby",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_livecoded_fractal_flythrough_deep",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "space-energy",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"

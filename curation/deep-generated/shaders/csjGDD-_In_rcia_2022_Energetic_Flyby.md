@@ -8,68 +8,86 @@ source_url: https://www.shadertoy.com/view/csjGDD
 local_folder: assets/love-top-1000/000137-csjGDD-_In_rcia_2022_Energetic_Flyby
 thumbnail: assets/love-top-1000/000137-csjGDD-_In_rcia_2022_Energetic_Flyby/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_livecoded_fractal_flythrough_deep
 draft_source: curation/generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：[Inércia 2022] Energetic Flyby 主要归入 fractal-form: 分形形体。
+画面是高速飞过一个发光、反射、带孔洞的分形隧道。前景像一个被切开的能量球或曲面舱体，内部有彩色小孔、镜面反射和紫蓝色辉光；背景则是沿路径弯曲的管道和黑红色轮廓。整体是典型 demoscene/livecoding 审美：画面不追求真实物体，而追求速度感、复杂感和强对比能量。
+
+这个 shader 适合作为“低代码量飞行隧道 + 分形距离场 + 一次反射”的案例。它不是严谨建模场景，而是在很短的代码里把路径相机、折叠空间、管道 SDF、局部球壳结构、辉光累积和反射 bounce 组合起来。
 
 原始标签包括：demoscene, livecoding。
 
 原始描述线索：Livecoded at Inercia Shader Royale 2022 - 04/11/22 - 4th place
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
-
-主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading。
+这是 single image pass，没有外部纹理输入。代码量很短，但函数分工明确：`path` 定义相机飞行轨迹，`de` 定义主距离场，`coso` 定义局部球壳/支架结构，`fractal` 给背景和表面提供彩色分形纹理，`march` 负责 raymarch、一次反射和辉光累积。
 
 - GLSL 行数：137
 - GLSL 字节数：3282
 - 主要函数名：`coso`, `de`, `fractal`, `lookat`, `mainImage`, `march`, `path`, `rot`
+- 关键技术：路径相机、raymarching、空间折叠、管道距离场、局部球壳 SDF、一次反射、距离场辉光累积、方向分形背景
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 3
-- noiseMentions: 0
-- raymarchMentions: 2
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+### 路径相机和飞行空间
 
-Pass 结构如下：
+`path(t)` 返回一条随 z 前进的弯曲轨迹：x/y 做正弦摆动，z 直接等于时间参数。`mainImage` 把相机放在 `path(time)` 上，并用 `path(time + .5) - from` 得到前视方向。画面中的“飞行感”主要来自这个沿 z 轴推进的路径，而不是物体自身大量移动。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+`de(p)` 中先执行 `p.xy -= path(p.z).xy`，把世界空间相对于路径中心线弯曲。这样管道始终围绕路径展开，观众会感觉自己在一条弯曲能量隧道里穿行。
+
+### 折叠管道距离场
+
+路径对齐后，代码用 `p.xy *= rot(p.z + time*.5)` 让截面沿 z 和时间旋转，再用 `p.xy *= 1.3 - s*s*.7` 做周期性收缩。随后连续 6 次 `p = abs(p) - .4`，把空间折叠成重复对称结构。
+
+管道主体是：
+
+- `tub = -length(p.xy) + .45 + ...`
+
+它本质上描述的是一个内侧管壁/负空间，叠加 z 方向正弦波和分段 smoothstep，形成环状收缩和孔洞节奏。`pos = p` 被保留下来，后面用于表面分形着色。
+
+### 局部球壳和支架
+
+`coso(pp)` 用一组旋转和高频 `sin(pp*40.)` 扰动构造小型球壳，同时用 `length(pp.xy)`, `length(pp.xz)`, `length(pp.yz)` 组合出三组轴向支架。`de` 会在 `sphpos = path(time + .5)` 附近采样 `coso(pp)`、`coso(pp + .7)`、`coso(pp - .7)`，所以画面前方会出现几个沿路径排列的局部能量结构。
+
+这里的亮点是“主空间是管道，局部空间是球壳装置”。两个距离场用 `min` 合并，产生复杂但仍可 march 的结构。
+
+### 一次反射和辉光
+
+`march` 最多走 200 步。若命中管道并且 `hit == 1.`，会用有限差分估算法线，然后执行一次 `dir = reflect(dir, n)`，把 ray 反射继续走。它只允许一次反射，避免 livecoding 场景里性能失控。
+
+辉光不是体积散射，而是沿 marching 过程累积：
+
+- `g += .1/(.1 + br*13.)`：靠近球壳/支架时增强。
+- `li += .1/(.1 + tub*5.)`：靠近管道时增强。
+
+最后把 `g` 转成紫红色 glow，并随 `so = fract(sin(time)*123.456)` 轻微闪烁。背景色来自 `fractal(uv)`，其中 `uv` 使用 ray 方向的角度和长度，适合做高速飞行的环境纹理。
 
 ## 重写简介
 
-[Inércia 2022] Energetic Flyby 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+[Inércia 2022] Energetic Flyby 是一个 livecoded 分形飞行隧道。它沿 `path(t)` 搭建相机和弯曲管道，用多次 `abs` 折叠制造对称细节，再把局部球壳/支架结构放在相机前方；raymarch 过程中还会做一次条件反射，并按距离场近似累积紫红辉光。它的学习价值在于展示短代码如何把“路径相机、折叠空间、SDF 合并、反射和 glow”压成一个高能 demoscene 画面。
+
+## 教学拆解
+
+1. 用 `path(z)` 先决定镜头和管道中心线，让飞行感成立。
+2. 在 `de` 中把 `p.xy` 减去 `path(p.z).xy`，把直管变成弯曲管。
+3. 用旋转、缩放和多次 `abs(p)-c` 折叠制造复杂重复细节。
+4. 用 `min(tub, coso)` 合并主管道与局部球壳结构。
+5. 在 march 中只做一次反射，保留镜面感但控制成本。
+6. 用距离场的“接近程度”累积 glow，而不是单独写体积系统。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
+- 飞行隧道先写路径相机，再让距离场跟随路径，比直接移动一堆物体更稳定。
+- `abs` 折叠适合 livecoding：代码短、细节密度高、视觉反馈强。
+- 一次条件反射能显著增加材质复杂度，但性能和调试成本仍可控。
+- 距离场 marching 中的中间量可以用来做辉光权重。
+- 方向角 `atan(dir.x, dir.y)` 很适合作为背景/环境分形的坐标。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000137-csjGDD-_In_rcia_2022_Energetic_Flyby/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md`
-- Local folder: `assets/love-top-1000/000137-csjGDD-_In_rcia_2022_Energetic_Flyby`
-- Thumbnail: `assets/love-top-1000/000137-csjGDD-_In_rcia_2022_Energetic_Flyby/thumbnail.jpg`
+- 距离场不是严格物理或可编辑建模，很多参数是 livecoding 手感调出来的。
+- `hit`、`br`、`tub` 等全局状态耦合较强，改动局部函数容易影响反射和辉光。
+- 反射只有一次，且没有能量守恒；它服务于画面冲击力，不适合当真实镜面参考。
+- 画面高度依赖运动和闪烁，静态截图很难完整表达其节奏。

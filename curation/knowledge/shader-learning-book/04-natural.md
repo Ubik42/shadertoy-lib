@@ -364,7 +364,7 @@
 | 503 | Rainbow Laser Beam / 屏幕空间彩虹激光特效 | 火焰、极光、闪电、等离子与能量线 | 1 | case-study | 86 | [doc](../../deep-generated/shaders/XtBXW3-Rainbow_Laser_Beam.md) |
 | 384 | 301's Fire Shader - Remix 3 / 短小的 plasma-fire remix shader | 火焰、极光、闪电、等离子与能量线 | 2 | core | 86 | [doc](../../deep-generated/shaders/4ttGWM-301_s_Fire_Shader_-_Remix_3.md) |
 | 433 | Topologica / CC0 的低频噪声密度场可视化 | 火焰、极光、闪电、等离子与能量线 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/4djXzz-Topologica.md) |
-| 876 | Bim Boom Bam / Bim Boom Bam 相关的程序视觉效果 | 火焰、极光、闪电、等离子与能量线 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/lcKGRc-Bim_Boom_Bam.md) |
+| 876 | Bim Boom Bam / 程序爆炸 atlas generator | 火焰、极光、闪电、等离子与能量线 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/lcKGRc-Bim_Boom_Bam.md) |
 | 394 | Torus_Thingy_8 / raymarched 发光 torus/knot 小品 | 火焰、极光、闪电、等离子与能量线 | 3 | case-study | 86 | [doc](../../deep-generated/shaders/lt2fDz-Torus_Thingy_8.md) |
 | 90 | Demo - Volumetric Lines / 音乐同步的体积线 demo | 火焰、极光、闪电、等离子与能量线 | 4 | advanced | 86 | [doc](../../deep-generated/shaders/4slGz4-Demo_-_Volumetric_Lines.md) |
 | 21 | Plasma Globe / 程序化等离子球 shader | 火焰、极光、闪电、等离子与能量线 | 3 | core | 85 | [doc](../../deep-generated/shaders/XsjXRm-Plasma_Globe.md) |

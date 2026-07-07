@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #758 [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | [Inércia 2022] Energetic Flyby 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal it… | [doc](../../../deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md) |
 | #880 fractal pulse / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | fractal pulse 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding… | [doc](../../../deep-generated/shaders/MlsfR4-fractal_pulse.md) |
 
 本章学习目标：学习少量公式如何通过坐标变换放大成复杂结构。
@@ -67,7 +66,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：已深读 90，结构化草稿 2，其他生成/未知 0
+- 整理质量：已深读 91，结构化草稿 1，其他生成/未知 0
 
 高频辅助技术：
 
@@ -76,14 +75,14 @@
 | 技术实现/运行能力/可完整预览 | 89 |
 | 技术实现/几何生成/SDF_Raymarching | 84 |
 | 技术实现/程序信号/分形_空间折叠 | 72 |
-| 技术实现/渲染与材质/法线_阴影_AO | 62 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 40 |
-| 技术实现/渲染与材质/体积渲染 | 29 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 28 |
+| 技术实现/渲染与材质/法线_阴影_AO | 63 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 41 |
+| 技术实现/渲染与材质/体积渲染 | 30 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 27 |
 | 技术实现/音视频与输入/纹理采样 | 25 |
 | 技术实现/运行能力/依赖外部媒体 | 24 |
 | 技术实现/程序信号/Hash_随机 | 23 |
-| 技术实现/后处理/Bloom_Glow | 20 |
+| 技术实现/后处理/Bloom_Glow | 21 |
 | 技术实现/后处理/抗锯齿 | 19 |
 
 ## 技术簇与合并阅读
@@ -172,7 +171,7 @@
 |---|---:|---|---|
 | #196 Menger Journey / 经典 Menger/KIFS 分形飞行 shader | 4 | 核心 | Menger 类场景的复杂度主要来自折叠和迭代，不需要资产。；对非严格 signed distance 的分形，可以在求法线时稍微 backstep。；用随机初始步长 jitte… |
 | #521 Path to the colorful infinity / 极简分形层叠飞行 shader | 2 | 案例 | 低成本飞行感可以由多层 2D/3D 切片缩放叠加实现，不一定需要真正 raymarch。；abs(p/dot(p,p)-offset) 这种反演折叠能用很短代码产生丰富分形纹理。… |
-| #758 [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法 | 3 | 案例 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；空间重复、镜像、折叠与分形距离估计：学习少量公式如何通过坐标变换放大成复杂结构。；技术实现/几何生成/SDF_… |
+| #758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道 | 3 | 案例 | 飞行隧道先写路径相机，再让距离场跟随路径，比直接移动一堆物体更稳定。；abs 折叠适合 livecoding：代码短、细节密度高、视觉反馈强。；一次条件反射能显著增加材质复杂度，… |
 | #131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader | 3 | 案例 | Gyroid 距离函数可以用很少代码生成丰富的洞穴/隧道截面。；沿深度旋转或扭曲采样坐标，可以让静态周期结构产生前进感。；将 y 方向镜像为“反射地面”，是低成本增强空间感的办法… |
 
 ### 大型场景组织、材质 ID、模块化与镜头（2）
@@ -2179,7 +2178,7 @@ Truchet tile 适合生成“局部随机但整体连续”的路径图案。；k
 
 **对照阅读**
 
-#196 Menger Journey / 经典 Menger/KIFS 分形飞行 shader、#28 fractal pyramid / 短小的分形 raymarch shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#758 [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法
+#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#196 Menger Journey / 经典 Menger/KIFS 分形飞行 shader、#28 fractal pyramid / 短小的分形 raymarch shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader
 
 **边界与注意**
 
@@ -2480,7 +2479,7 @@ KIFS 折叠结构很适合做数字空间、城市内部和电路通道。；用
 
 **对照阅读**
 
-#372 Shaderdough fairy / 二十面体折叠和扭曲生成的霓虹抽象体、#103 Generators / 抽象科幻发生器场景、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#614 Larval / KIFS 外星分形发光体
+#372 Shaderdough fairy / 二十面体折叠和扭曲生成的霓虹抽象体、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#103 Generators / 抽象科幻发生器场景、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader
 
 **边界与注意**
 
@@ -2706,7 +2705,7 @@ Kali fold 可以用很少代码生成高密度星云/隧道纹理。；p.z = mod
 
 **对照阅读**
 
-#521 Path to the colorful infinity / 极简分形层叠飞行 shader、#200 Circuits / 短小的 2D 分形线路 shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#387 Ethereal / 短代码的体积分形渲染
+#521 Path to the colorful infinity / 极简分形层叠飞行 shader、#200 Circuits / 短小的 2D 分形线路 shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道
 
 **边界与注意**
 
@@ -2744,34 +2743,34 @@ Kali fold 可以用很少代码生成高密度星云/隧道纹理。；p.z = mod
 
 **对照阅读**
 
-#455 Warp speed / 极简的 warp speed shader、#387 Ethereal / 短代码的体积分形渲染、#241 Simplicity / 极简分形场 shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader
+#455 Warp speed / 极简的 warp speed shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#387 Ethereal / 短代码的体积分形渲染、#241 Simplicity / 极简分形场 shader
 
 **边界与注意**
 
 - 没有明确几何深度和遮挡，画面更接近抽象分形贴片。
 - 参数很少，风格调整主要靠迭代偏移和色彩缩放。
 
-### #758 [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法
+### #758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道
 
 - 原站：https://www.shadertoy.com/view/csjGDD
 - 深读：[doc](../../../deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 88
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、可完整预览
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_livecoded_fractal_flythrough_deep）
+- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Bloom_Glow、分形_空间折叠、法线_阴影_AO、路径追踪、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-[Inércia 2022] Energetic Flyby 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 coso、de、fractal、lookat、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+[Inércia 2022] Energetic Flyby 是一个 livecoded 分形飞行隧道。它沿 path(t) 搭建相机和弯曲管道，用多次 abs 折叠制造对称细节，再把局部球壳/支架结构放在相机前方；raymarch 过程中还会做一次条件反射，并按距离场近似累积紫红辉光。它的学习价值在于展示短代码如何把“路径相机、折叠空间、SDF 合并、反射和 glow”压成一个高能 demoscene 画面。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading。 - GLSL 行数：137 - GLSL 字节数：3282 - 主要函数名：coso, de, fractal, lookat, mainImage, march, path, rot - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 coso、de、fractal、lookat、mainImage、march 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是 single image pass，没有外部纹理输入。代码量很短，但函数分工明确：path 定义相机飞行轨迹，de 定义主距离场，coso 定义局部球壳/支架结构，fractal 给背景和表面提供彩色分形纹理，march 负责 raymarch、一次反射和辉光累积。 - GLSL 行数：137 - GLSL 字节数：3282 - 主要函数名：coso, de, fractal, lookat, mainImage, march, path, rot - 关键技术：路径相机、raymarching、空间折叠、管道距离场、局部球壳 SDF、一次反射、距离场辉光累积、方向分形背景 ### 路径相机和飞行空间 path(t) 返回一条随 z 前进的弯曲轨迹：x/y 做正弦摆动，z 直接等于时间参数。mainImage 把相机放在 path(time) 上，并用 path(time + .5) - from 得到前视方向。画面中的“飞行感”主要来自这个沿 z 轴推进的路径，而不是物体自身大量移动。 de(p) 中先执行 p.xy -= path(p.z).xy，把世界空间相对于路径中心线弯曲。这样管道始终围绕路径展开，观众会感觉自己在一条弯曲能量隧道里穿行。 ### 折叠管道距离场 路径对齐后，代码用 p.xy *= rot(p.z + time*.5) 让截面沿 z 和时间旋转，再用 p.xy *= 1.3 - s*s*.7 做周期性收缩。随后连续 6 次 p = abs(p) - .4，把空间折叠成重复对称结构。 管道主体是： - tub = -length(p.xy) + .45 + ... 它本质上描述的是一个…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；空间重复、镜像、折叠与分形距离估计：学习少量公式如何通过坐标变换放大成复杂结构。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/分形_空间折叠
+飞行隧道先写路径相机，再让距离场跟随路径，比直接移动一堆物体更稳定。；abs 折叠适合 livecoding：代码短、细节密度高、视觉反馈强。；一次条件反射能显著增加材质复杂度，但性能和调试成本仍可控。；距离场 marching 中的中间量可以用来做辉光权重。；方向角 atan(dir.x, dir.y) 很适合作为背景/环境分形的坐标。
 
 **学习动作**
 
@@ -2781,17 +2780,13 @@ Kali fold 可以用很少代码生成高密度星云/隧道纹理。；p.z = mod
 
 **对照阅读**
 
-#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#28 fractal pyramid / 短小的分形 raymarch shader、#259 Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道
+#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#521 Path to the colorful infinity / 极简分形层叠飞行 shader、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#28 fractal pyramid / 短小的分形 raymarch shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000137-csjGDD-_In_rcia_2022_Energetic_Flyby/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 coso、de、fractal、lookat、mainImage、march 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 距离场不是严格物理或可编辑建模，很多参数是 livecoding 手感调出来的。
+- hit、br、tub 等全局状态耦合较强，改动局部函数容易影响反射和辉光。
+- 反射只有一次，且没有能量守恒；它服务于画面冲击力，不适合当真实镜面参考。
 
 ### #818 Iterations - trigonometric / Pickover popcorn 风格的三角迭代场 shader
 
@@ -3093,7 +3088,7 @@ Common 里提供几个工具：pal 是 IQ 风格余弦调色板，thc/ths 是 ta
 
 **对照阅读**
 
-#873 Flying into digital tunnel / 清楚的程序化数字隧道、#53 Octagrams / 短小的 octagram/arabesque 风格 rayma...、#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader
+#873 Flying into digital tunnel / 清楚的程序化数字隧道、#53 Octagrams / 短小的 octagram/arabesque 风格 rayma...、#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道
 
 **边界与注意**
 
@@ -3207,7 +3202,7 @@ abs(p)/dot(p,p)+offset 是少量代码生成复杂分形云纹的高性价比公
 
 **对照阅读**
 
-#387 Ethereal / 短代码的体积分形渲染、#521 Path to the colorful infinity / 极简分形层叠飞行 shader、#191 fractal trees gif / 绿色有机分形树 shader、#455 Warp speed / 极简的 warp speed shader
+#387 Ethereal / 短代码的体积分形渲染、#521 Path to the colorful infinity / 极简分形层叠飞行 shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#191 fractal trees gif / 绿色有机分形树 shader
 
 **边界与注意**
 
@@ -3245,7 +3240,7 @@ de 直接体现标题里的 inversion。它先计算 dotp=dot(p,p)，再做 p = 
 
 **对照阅读**
 
-#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#455 Warp speed / 极简的 warp speed shader、#80 Remnant X / 带音乐的分形机械飞行场景、#28 fractal pyramid / 短小的分形 raymarch shader
+#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#455 Warp speed / 极简的 warp speed shader、#80 Remnant X / 带音乐的分形机械飞行场景
 
 **边界与注意**
 
@@ -3321,7 +3316,7 @@ abs(map) 累积适合做“发光体积”，不用停在表面。；极角重�
 
 **对照阅读**
 
-#481 Angels / 用重复折叠 SDF 制作的群体飞翔场景、#80 Remnant X / 带音乐的分形机械飞行场景、#281 Liberation of the True Self / 反射式分形结构 raymarch shader、#103 Generators / 抽象科幻发生器场景
+#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#481 Angels / 用重复折叠 SDF 制作的群体飞翔场景、#80 Remnant X / 带音乐的分形机械飞行场景、#281 Liberation of the True Self / 反射式分形结构 raymarch shader
 
 **边界与注意**
 
@@ -3359,7 +3354,7 @@ Gyroid 距离函数可以用很少代码生成丰富的洞穴/隧道截面。；
 
 **对照阅读**
 
-#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#455 Warp speed / 极简的 warp speed shader、#758 [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法、#200 Circuits / 短小的 2D 分形线路 shader
+#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#455 Warp speed / 极简的 warp speed shader、#200 Circuits / 短小的 2D 分形线路 shader
 
 **边界与注意**
 
@@ -3435,7 +3430,7 @@ Gyroid 距离函数可以用很少代码生成丰富的洞穴/隧道截面。；
 
 **对照阅读**
 
-#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#28 fractal pyramid / 短小的分形 raymarch shader、#758 [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法
+#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#28 fractal pyramid / 短小的分形 raymarch shader
 
 **边界与注意**
 
@@ -3473,7 +3468,7 @@ Kaliset 迭代适合快速生成细碎、星尘状的体积纹理。；用球形
 
 **对照阅读**
 
-#241 Simplicity / 极简分形场 shader、#455 Warp speed / 极简的 warp speed shader、#521 Path to the colorful infinity / 极简分形层叠飞行 shader、#191 fractal trees gif / 绿色有机分形树 shader
+#241 Simplicity / 极简分形场 shader、#455 Warp speed / 极简的 warp speed shader、#521 Path to the colorful infinity / 极简分形层叠飞行 shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道
 
 **边界与注意**
 
@@ -3701,7 +3696,7 @@ abs 折叠空间可以用很少代码制造镜像重复结构。；把 raymarch 
 
 **对照阅读**
 
-#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#614 Larval / KIFS 外星分形发光体、#758 [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法
+#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#614 Larval / KIFS 外星分形发光体
 
 **边界与注意**
 

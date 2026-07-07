@@ -59,7 +59,6 @@
 | #538 LIGHTNING / 雷暴体积云 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个雷暴体积云 shader。它用噪声扭曲的 capped cylinder 表示闪电主干，用 glow raymarch 累积电光，再在 anvil cloud 体积 raymarch 中加入雷击出口点和内部闪光照明。 | [doc](../../../deep-generated/shaders/WscyWB-LIGHTNING.md) |
 | #420 Fire!Fire! / 三 buffer 假流体火焰 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个三 buffer 假流体火焰 shader。它不解 Navier-Stokes，而是用噪声、mask、邻域平均、回采样 advection 和力场旋转制造火焰运动；最终以 force magnitude 和 glow mask 生成火… | [doc](../../../deep-generated/shaders/sdGBzt-Fire_Fire_.md) |
 | #331 Lightsaber Duel / 程序动画光剑对决 shader | 生成记录，待确认深度（reviewed_code_preview_failed） | 一个程序动画光剑对决 shader。它用 SDF 组合出两个卡通角色和光剑，通过手写姿态序列与简化 IK 驱动攻击/格挡循环，再用体积雾积分和光剑距离场生成红绿发光、接触闪光和夜景散射。 | [doc](../../../deep-generated/shaders/lsVXRh-Lightsaber_Duel.md) |
-| #876 Bim Boom Bam / Bim Boom Bam 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Bim Boom Bam 是一个Bim Boom Bam 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material sha… | [doc](../../../deep-generated/shaders/lcKGRc-Bim_Boom_Bam.md) |
 
 本章学习目标：学习发光介质、曲线路径、强高光、黑体色和抽象能量效果。
 
@@ -69,7 +68,7 @@
 - 难度范围：1-5
 - 角色结构：核心 21，案例 10，进阶 3，封顶 2，教程 2，参考 1
 - 预览能力：完整可预览 38，视觉可预览 1
-- 整理质量：已深读 35，结构化草稿 1，其他生成/未知 3
+- 整理质量：已深读 36，结构化草稿 0，其他生成/未知 3
 
 高频辅助技术：
 
@@ -77,7 +76,7 @@
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 38 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 32 |
-| 技术实现/渲染与材质/体积渲染 | 30 |
+| 技术实现/渲染与材质/体积渲染 | 31 |
 | 技术实现/几何生成/SDF_Raymarching | 26 |
 | 技术实现/后处理/Bloom_Glow | 21 |
 | 技术实现/运行能力/依赖 Volume 资源 | 19 |
@@ -85,7 +84,7 @@
 | 技术实现/程序信号/Hash_随机 | 18 |
 | 技术实现/运行能力/依赖外部媒体 | 18 |
 | 技术实现/音视频与输入/纹理采样 | 17 |
-| 技术实现/几何生成/曲线_线段距离 | 12 |
+| 技术实现/几何生成/曲线_线段距离 | 13 |
 | 技术实现/状态与模拟/粒子系统 | 12 |
 
 ## 技术簇与合并阅读
@@ -181,7 +180,7 @@
 
 **对照阅读**
 
-#14 Flame / 简洁的距离场火焰 shader、#632 Electro / 横向电弧 glow shader、#538 LIGHTNING / 雷暴体积云 shader、#882 Promethean / 无状态体积火焰/粒子感 shader
+#14 Flame / 简洁的距离场火焰 shader、#876 Bim Boom Bam / 程序爆炸 atlas generator、#632 Electro / 横向电弧 glow shader、#538 LIGHTNING / 雷暴体积云 shader
 
 **边界与注意**
 
@@ -298,7 +297,7 @@ Common 只放 EncodeForce、DecodeForce、旋转矩阵和 linearStep。Buffer A 
 
 **对照阅读**
 
-#181 Campfire at night / 高完成度的夜间篝火 shader、#538 LIGHTNING / 雷暴体积云 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader、#882 Promethean / 无状态体积火焰/粒子感 shader
+#181 Campfire at night / 高完成度的夜间篝火 shader、#538 LIGHTNING / 雷暴体积云 shader、#876 Bim Boom Bam / 程序爆炸 atlas generator、#971 Anatomy of an explosion / 体积爆炸入门 shader
 
 **边界与注意**
 
@@ -495,7 +494,7 @@ map(p) 先保存原始位置 r，再把空间做反演 p = -4.0*p/dot(p,p)，这
 
 **对照阅读**
 
-#882 Promethean / 无状态体积火焰/粒子感 shader、#864 pyroclastic explosion / pyroclastic noise 爆炸表面 shader、#231 Alien Core / 小而有效的异形核心 raymarch shader、#176 Sun surface / 太阳表面体积 raymarch shader
+#882 Promethean / 无状态体积火焰/粒子感 shader、#864 pyroclastic explosion / pyroclastic noise 爆炸表面 shader、#231 Alien Core / 小而有效的异形核心 raymarch shader、#876 Bim Boom Bam / 程序爆炸 atlas generator
 
 **边界与注意**
 
@@ -570,7 +569,7 @@ flare 不一定需要光线几何，径向坐标加 domain-warped FBM 就能形�
 
 **对照阅读**
 
-#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#632 Electro / 横向电弧 glow shader、#176 Sun surface / 太阳表面体积 raymarch shader、#882 Promethean / 无状态体积火焰/粒子感 shader
+#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#632 Electro / 横向电弧 glow shader、#876 Bim Boom Bam / 程序爆炸 atlas generator、#176 Sun surface / 太阳表面体积 raymarch shader
 
 **边界与注意**
 
@@ -608,7 +607,7 @@ flare 不一定需要光线几何，径向坐标加 domain-warped FBM 就能形�
 
 **对照阅读**
 
-#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#437 Sparks from fire / 纯 2D 火星素材生成 shader、#450 Flaring / 用 ridged/domain-warped FBM 生成程序...、#971 Anatomy of an explosion / 体积爆炸入门 shader
+#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#437 Sparks from fire / 纯 2D 火星素材生成 shader、#450 Flaring / 用 ridged/domain-warped FBM 生成程序...、#876 Bim Boom Bam / 程序爆炸 atlas generator
 
 **边界与注意**
 
@@ -646,7 +645,7 @@ Electro 是一个横向电弧 glow shader。它用 3D simplex fBM 生成随时�
 
 **对照阅读**
 
-#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#450 Flaring / 用 ridged/domain-warped FBM 生成程序...、#97 Fires / 二维程序火焰对照实验、#538 LIGHTNING / 雷暴体积云 shader
+#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#450 Flaring / 用 ridged/domain-warped FBM 生成程序...、#876 Bim Boom Bam / 程序爆炸 atlas generator、#97 Fires / 二维程序火焰对照实验
 
 **边界与注意**
 
@@ -722,7 +721,7 @@ Pyroclastic 爆炸可从“球体 SDF + 噪声位移”开始。；噪声位移�
 
 **对照阅读**
 
-#971 Anatomy of an explosion / 体积爆炸入门 shader、#864 pyroclastic explosion / pyroclastic noise 爆炸表面 shader、#231 Alien Core / 小而有效的异形核心 raymarch shader、#176 Sun surface / 太阳表面体积 raymarch shader
+#971 Anatomy of an explosion / 体积爆炸入门 shader、#864 pyroclastic explosion / pyroclastic noise 爆炸表面 shader、#231 Alien Core / 小而有效的异形核心 raymarch shader、#876 Bim Boom Bam / 程序爆炸 atlas generator
 
 **边界与注意**
 
@@ -912,7 +911,7 @@ Image + Common。Common 提供 hash1_2、hash2_2、noise1_2、noise2_2，都是 
 
 **对照阅读**
 
-#768 Flame in the wind / 低成本程序火焰 shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader
+#768 Flame in the wind / 低成本程序火焰 shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#876 Bim Boom Bam / 程序爆炸 atlas generator、#176 Sun surface / 太阳表面体积 raymarch shader
 
 **边界与注意**
 
@@ -988,7 +987,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#882 Promethean / 无状态体积火焰/粒子感 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader
+#882 Promethean / 无状态体积火焰/粒子感 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#876 Bim Boom Bam / 程序爆炸 atlas generator
 
 **边界与注意**
 
@@ -1137,7 +1136,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#882 Promethean / 无状态体积火焰/粒子感 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#384 301's Fire Shader - Remix 3 / 短小的 plasma-fire remix shader
+#876 Bim Boom Bam / 程序爆炸 atlas generator、#882 Promethean / 无状态体积火焰/粒子感 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader
 
 **边界与注意**
 
@@ -1364,7 +1363,7 @@ map(p) 先用噪声扰动两个球壳距离，再用多条 max(abs(...)-s, abs(.
 
 **对照阅读**
 
-#450 Flaring / 用 ridged/domain-warped FBM 生成程序...、#882 Promethean / 无状态体积火焰/粒子感 shader、#632 Electro / 横向电弧 glow shader、#768 Flame in the wind / 低成本程序火焰 shader
+#876 Bim Boom Bam / 程序爆炸 atlas generator、#450 Flaring / 用 ridged/domain-warped FBM 生成程序...、#882 Promethean / 无状态体积火焰/粒子感 shader、#632 Electro / 横向电弧 glow shader
 
 **边界与注意**
 
@@ -1440,7 +1439,7 @@ map(p) 先用噪声扰动两个球壳距离，再用多条 max(abs(...)-s, abs(.
 
 **对照阅读**
 
-#971 Anatomy of an explosion / 体积爆炸入门 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#768 Flame in the wind / 低成本程序火焰 shader、#176 Sun surface / 太阳表面体积 raymarch shader
+#971 Anatomy of an explosion / 体积爆炸入门 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#768 Flame in the wind / 低成本程序火焰 shader、#876 Bim Boom Bam / 程序爆炸 atlas generator
 
 **边界与注意**
 
@@ -1478,7 +1477,7 @@ vec2(length(p.xy)-R, p.z) 是 torus 类 SDF 的核心截面变换。；对截面
 
 **对照阅读**
 
-#882 Promethean / 无状态体积火焰/粒子感 shader、#181 Campfire at night / 高完成度的夜间篝火 shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader
+#882 Promethean / 无状态体积火焰/粒子感 shader、#181 Campfire at night / 高完成度的夜间篝火 shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#876 Bim Boom Bam / 程序爆炸 atlas generator
 
 **边界与注意**
 
@@ -1554,7 +1553,7 @@ vec2(length(p.xy)-R, p.z) 是 torus 类 SDF 的核心截面变换。；对截面
 
 **对照阅读**
 
-#798 Disco Sun Vortex / 暖色抽象太阳涡旋、#517 Plasma Waves / 纯 2D 的发光曲线壁纸 shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#136 Hot Shower / 短小的热流冲刷行星 shader
+#798 Disco Sun Vortex / 暖色抽象太阳涡旋、#517 Plasma Waves / 纯 2D 的发光曲线壁纸 shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#876 Bim Boom Bam / 程序爆炸 atlas generator
 
 **边界与注意**
 
@@ -1562,27 +1561,27 @@ vec2(length(p.xy)-R, p.z) 是 torus 类 SDF 的核心截面变换。；对截面
 - 亮度直接累加，局部容易过曝。
 - floor(iTime*20) 会带来刻意的跳帧闪烁，平滑动画需求下要调整。
 
-### #876 Bim Boom Bam / Bim Boom Bam 相关的程序视觉效果
+### #876 Bim Boom Bam / 程序爆炸 atlas generator
 
 - 原站：https://www.shadertoy.com/view/lcKGRc
 - 深读：[doc](../../../deep-generated/shaders/lcKGRc-Bim_Boom_Bam.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、体素_网格遍历、音乐 FFT、纹理采样、视频输入、抗锯齿
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_explosion_atlas_gyroid_sprite_deep）
+- 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、曲线_线段距离、SDF_Raymarching、纹理采样、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Bim Boom Bam 是一个Bim Boom Bam 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 fbm、gyroid、hash12、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Bim Boom Bam 是一个程序爆炸 atlas generator。它把屏幕分成多个 cell，每个 cell 用 hash 得到独立时间偏移和随机种子；格子内部把 2D 坐标嵌入 3D gyroid fbm，按生命周期控制生长、燃烧、烟化和消散，最后输出火焰/烟尘贴片。它的学习价值在于展示 shader 不只做实时画面，也能作为 VFX 资产生成器使用。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：84 - GLSL 字节数：2141 - 主要函数名：fbm, gyroid, hash12, mainImage - bufferReads: 0 - textureSamples: 1 - loops: 1 - noiseMentions: 7 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 3 - derivativeMentions: 1 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/cb49c003b454385aa9975733aff4571c62182ccdda480aaba9a8d250014f00ec.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 fbm、gyroid、hash12、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是 single image pass，采样一张外部纹理作为蓝噪声/调制输入。整体结构很清楚：全屏坐标先分格，每个格子得到独立 id 和时间阶段，再在格子内部生成一朵程序爆炸。 - GLSL 行数：84 - GLSL 字节数：2141 - 主要函数名：fbm, gyroid, hash12, mainImage - 关键技术：atlas 分格、per-cell random id、gyroid fbm、sprite impostor、阶段化生长/燃烧/消散、噪声法线、火焰烟雾混色 ### atlas 分格与 per-cell 时间 代码先用屏幕空间 uv 建立坐标，然后： - float id = hash12(floor(uv)); - uv = fract(uv)-.5; floor(uv) 给每个格子一个稳定 cell id，fract(uv)-.5 把坐标折回每个格子的中心。这样同一段代码可以在一个屏幕上并排生成多个爆炸样本，天然适合做图集预览。 时间不是全局统一播放，而是： - timeline = iTime/3. + id - anim = vec2(fract(timeline), floor(timeline)) 每个 cell 由于 id 偏移，处在不同生命周期阶段。缩略图中不同烟团/火团的差异就是由这个时间错位产生的。 ### gyroid fbm 爆炸核心 gyroid(p) 返回 dot(cos(p), sin(p.yzx))，fbm 叠加 8 层 abs(gyroid(p/a)*a)。这种噪声比普通 value noise 更容易生成卷曲、花瓣状、火焰状的体积纹理。 每个格子内部构造：…
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把外部纹理/音频/视频等输入当作可替换资源层。；火焰、极光、闪电、等离子与能量线：学习发光介质、曲线路径、强高光、黑体色和抽象能量效果。；技术实现/几何生成/SDF_Raymarching
+制作 VFX 图集时，per-cell id 比单个时间轴更适合同时预览多个阶段。；gyroid fbm 很适合爆炸、烟雾、火焰这类卷曲结构。；爆炸生命周期不要只靠线性时间，应拆成增长、燃烧、消散等独立曲线。；2D sprite 可以借 3D 噪声坐标获得“体积感”，不一定要真正 raymarch。；用外部蓝噪声/纹理调边缘，可减少程序图案过于干净的问题。
 
 **学习动作**
 
@@ -1592,17 +1591,13 @@ Bim Boom Bam 是一个Bim Boom Bam 相关的程序视觉效果。代码结构属
 
 **对照阅读**
 
-#971 Anatomy of an explosion / 体积爆炸入门 shader、#768 Flame in the wind / 低成本程序火焰 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#384 301's Fire Shader - Remix 3 / 短小的 plasma-fire remix shader
+#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#768 Flame in the wind / 低成本程序火焰 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000123-lcKGRc-Bim_Boom_Bam/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 fbm、gyroid、hash12、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 输出是贴片 impostor，不是真正 3D 爆炸体积；视角变化能力有限。
+- atlas cell 的边界和分辨率会影响资产可用性，实际导出仍需要 alpha/packing 流程。
+- 火焰与烟雾混合是艺术近似，没有热力、流体或光照模拟。
 
 ### #21 Plasma Globe / 程序化等离子球 shader
 

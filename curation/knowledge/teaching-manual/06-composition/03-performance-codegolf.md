@@ -52,12 +52,6 @@
 - 星空、星云、行星与宇宙尺度：4 个。先读 #105 Singularity [381] / 极短公式写成的旋转黑洞视觉、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 音频、鼠标、键盘与交互控制：3 个。先读 #645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader、#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批补写重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #725 kbmarcher genuary14 2024 / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | kbmarcher genuary14 2024 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / dis… | [doc](../../../deep-generated/shaders/lcfXD8-kbmarcher_genuary14_2024.md) |
-
 本章学习目标：学习短代码、高性价比近似、循环预算和视觉错觉。
 
 ## 本章技术分布
@@ -66,7 +60,7 @@
 - 难度范围：1-5
 - 角色结构：案例 28，参考 5，封顶 4
 - 预览能力：完整可预览 26，媒体缺失 11
-- 整理质量：已深读 36，结构化草稿 1，其他生成/未知 0
+- 整理质量：已深读 37，结构化草稿 0，其他生成/未知 0
 
 高频辅助技术：
 
@@ -74,10 +68,10 @@
 |---|---:|
 | 技术实现/几何生成/SDF_Raymarching | 28 |
 | 技术实现/运行能力/可完整预览 | 26 |
+| 技术实现/渲染与材质/体积渲染 | 19 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 18 |
-| 技术实现/渲染与材质/体积渲染 | 18 |
 | 技术实现/运行能力/依赖外部媒体 | 17 |
-| 技术实现/渲染与材质/法线_阴影_AO | 13 |
+| 技术实现/渲染与材质/法线_阴影_AO | 14 |
 | 技术实现/音视频与输入/音乐 FFT | 13 |
 | 技术实现/程序信号/分形_空间折叠 | 12 |
 | 技术实现/后处理/Bloom_Glow | 12 |
@@ -898,7 +892,7 @@ code-golf 可以用输出颜色变量暂存 raymarch 状态。；f.x-- > 0. 这�
 
 **对照阅读**
 
-#497 Dark Transit / 极短的低步数隧道 raymarch、#598 AsciiArt Teapot -  1117ch / code-golf 风格 Utah teapot SDF、#815 Stormy Torus [527] / code golf 风格的体积环面风暴样本、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...
+#497 Dark Transit / 极短的低步数隧道 raymarch、#598 AsciiArt Teapot -  1117ch / code-golf 风格 Utah teapot SDF、#815 Stormy Torus [527] / code golf 风格的体积环面风暴样本、#725 kbmarcher genuary14 2024 / 997B 级别的 gyroid 标量场 marching sh...
 
 **边界与注意**
 
@@ -1285,27 +1279,27 @@ Plasma [238] 是一个短代码 plasma 能量球案例。它用中心化坐标�
 - 代码高尔夫写法变量复用很重，可读性差，适合拆解后再复用。
 - 视觉主体只有一组波线，扩展成完整 UI 需要额外叠加网格、刻度或频谱层。
 
-### #725 kbmarcher genuary14 2024 / 以程序几何为核心的三维 shader
+### #725 kbmarcher genuary14 2024 / 997B 级别的 gyroid 标量场 marching sh...
 
 - 原站：https://www.shadertoy.com/view/lcfXD8
 - 深读：[doc](../../../deep-generated/shaders/lcfXD8-kbmarcher_genuary14_2024.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：2 / 案例，优先级 85
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_kilobyte_gyroid_field_march_deep）
+- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、CRT_Glitch_扫描线、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-kbmarcher genuary14 2024 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage、map、norm 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+kbmarcher genuary14 2024 是一个 997B 级别的 gyroid 标量场 marching shader。它用极短的 gyr 函数和几组高频正弦把空间变成黑白抽象内腔，再用非严格的 marching 方式穿过这个场，并把有限差分梯度直接转成明暗。它的学习价值在于理解 kilobyte shader 的取舍：少写材质、少写结构，但把一个高信息密度的隐式场推到最大视觉产出。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading。 - GLSL 行数：38 - GLSL 字节数：1059 - 主要函数名：mainImage, map, norm - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 7 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、map、norm 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是 single image pass，无纹理输入。代码只有约 1KB，牺牲了可读性、材质层和严格 SDF 语义，换取极高的信息密度。 - GLSL 行数：38 - GLSL 字节数：1059 - 主要函数名：mainImage, map, norm - 关键技术：kilobyte shader、gyroid 标量场、伪 raymarch、有限差分法线、黑白明暗输出 ### gyroid 标量场 gyr(p) 定义为： - dot(sin(p.xyz), cos(p.zxy)) 它是很多 Shadertoy 抽象体积里常见的 gyroid 基元。map(p) 不返回干净距离，而是把多个项相乘和相加： - 高频 y 方向条纹：1. + .2*sin(p.y*600.) - 嵌套 gyroid：gyr(p*10. + .8*gyr(p*8.)) - 随距离和时间起伏的脉冲：1.+sin(T+length(p.xy)*10.) - z 方向推进的第二组高频 gyroid 因此它更像一个 animated density/isosurface field。把它当 SDF 使用会有风险，但在 1KB 审美里，这种“不完全正确”反而带来粗粝、闪烁、扫描线式的质感。 ### marching 写法 mainImage 从 p = vec3(0.,0.,T/4.) 出发，ray 方向为 normalize(vec3(uvc.xy,1.))。循环最多 90 步： - d += dd - p += rd*d - dd = map(p)*.02 这里不是标准 p = ro + rd*d，而是持续累积 p += rd*d，会让前进距离越…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；性能、压缩表达、Code Golf 与 Demoscene 技巧：学习短代码、高性价比近似、循环预算和视觉错觉。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/Value_Perlin_Simplex 噪声
+kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密度”。；gyroid 是低代码量生成复杂管状空间的强力基元。；黑白输出并不低级，关键在于梯度、频率和距离衰减是否组织得好。；不完整 normalize 的梯度也能作为风格化明暗，而不是物理法线。
 
 **学习动作**
 
@@ -1315,17 +1309,13 @@ kbmarcher genuary14 2024 是一个以程序几何为核心的三维 shader。代
 
 **对照阅读**
 
-#508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader、#815 Stormy Torus [527] / code golf 风格的体积环面风暴样本、#902 Microraymarcher (156 chars) / code-golf 版微型 raymarcher、#497 Dark Transit / 极短的低步数隧道 raymarch
+#815 Stormy Torus [527] / code golf 风格的体积环面风暴样本、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000140-lcfXD8-kbmarcher_genuary14_2024/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、map、norm 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- map 不是可靠 SDF，直接复用到需要精确碰撞或干净表面的项目会出问题。
+- 参数高度压缩，缺少语义命名，教学时需要先解压成“场、march、梯度、输出”四层来读。
+- 画面稳定性依赖时间和分辨率，容易出现闪烁或 aliasing。
 
 ### #970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch
 

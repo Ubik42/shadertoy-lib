@@ -130,6 +130,7 @@
       "reviewed_visual_and_code_cylindrical_electric_light_trails_deep": 1,
       "reviewed_visual_and_code_cylindrical_voronoi_tunnel_bump_deep": 1,
       "reviewed_visual_and_code_digital_tunnel_cc_by_3": 1,
+      "reviewed_visual_and_code_displaced_refractive_shell_raymarch_deep": 1,
       "reviewed_visual_and_code_domain_rotated_ridged_fbm_deep": 1,
       "reviewed_visual_and_code_domain_warp_fbm_liquid_deep": 1,
       "reviewed_visual_and_code_doom_sector_engine": 1,
@@ -141,6 +142,7 @@
       "reviewed_visual_and_code_escherwave_feedback": 1,
       "reviewed_visual_and_code_eve_sdf_scene": 1,
       "reviewed_visual_and_code_expansive_reaction_diffusion": 1,
+      "reviewed_visual_and_code_explosion_atlas_gyroid_sprite_deep": 1,
       "reviewed_visual_and_code_fake_liquid_heightmap": 1,
       "reviewed_visual_and_code_fast_procedural_ocean": 1,
       "reviewed_visual_and_code_feedback_cellular_fluid": 1,
@@ -195,10 +197,12 @@
       "reviewed_visual_and_code_keyboard_input_demo": 1,
       "reviewed_visual_and_code_keyboard_pause_menu_restricted": 1,
       "reviewed_visual_and_code_kifs_axis_rotation_fold_deep": 1,
+      "reviewed_visual_and_code_kilobyte_gyroid_field_march_deep": 1,
       "reviewed_visual_and_code_kleinian_path_traced_feedback": 1,
       "reviewed_visual_and_code_light_rays_2d": 1,
       "reviewed_visual_and_code_lightweight_dune_heightfield_deep": 1,
       "reviewed_visual_and_code_liquid_carbon_demoscene_dof": 1,
+      "reviewed_visual_and_code_livecoded_fractal_flythrough_deep": 1,
       "reviewed_visual_and_code_lpv_sh_propagation_deep": 1,
       "reviewed_visual_and_code_macro_text_framework_deep": 1,
       "reviewed_visual_and_code_mandelbrot_smooth_iteration_deep": 1,
@@ -246,6 +250,7 @@
       "reviewed_visual_and_code_polar_frieze_spiral_shortcode_deep": 1,
       "reviewed_visual_and_code_polar_space_lines_planet_horizon_deep": 1,
       "reviewed_visual_and_code_procedural_grid": 1,
+      "reviewed_visual_and_code_procedural_iris_layered_masks_deep": 1,
       "reviewed_visual_and_code_procedural_number_debug_deep": 1,
       "reviewed_visual_and_code_procedural_rune_line_font_deep": 1,
       "reviewed_visual_and_code_procedural_segment_font_pangram_deep": 1,
@@ -382,12 +387,12 @@
       "reviewed_visual_and_code_wind_waker_ocean_foam_pattern_deep": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
       "reviewed_visual_and_code_worley_snow_slope_moon_deep": 1,
-      "structured_draft_from_generated_card": 16
+      "structured_draft_from_generated_card": 11
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 954
+        "count": 959
       },
       {
         "id": "cc_by_nc_sa",
@@ -402,12 +407,12 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 562
+        "count": 566
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 758
+        "count": 757
       },
       {
         "id": "procedural-noise",
@@ -422,7 +427,7 @@
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 398
+        "count": 402
       },
       {
         "id": "water-terrain-nature",
@@ -437,12 +442,12 @@
       {
         "id": "path-tracing",
         "title": "Path Tracing / Ray Tracing",
-        "count": 100
+        "count": 101
       },
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 400
+        "count": 401
       },
       {
         "id": "multi-pass-feedback",
@@ -452,17 +457,17 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 199
+        "count": 200
       },
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 409
+        "count": 410
       },
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 324
+        "count": 327
       },
       {
         "id": "audio-sound",
@@ -487,7 +492,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 653
+        "count": 657
       }
     ],
     "pass_types": [

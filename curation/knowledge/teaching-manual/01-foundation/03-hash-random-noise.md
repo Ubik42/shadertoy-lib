@@ -57,7 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #861 Gradient Flow / 程序化水体或海面效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Gradient Flow 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外… | [doc](../../../deep-generated/shaders/wdyczG-Gradient_Flow.md) |
-| #927 Beautypi / Beautypi 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Beautypi 是一个Beautypi 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本… | [doc](../../../deep-generated/shaders/lsfGRr-Beautypi.md) |
 
 本章学习目标：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
@@ -67,7 +66,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：已深读 44，结构化草稿 2，其他生成/未知 0
+- 整理质量：已深读 45，结构化草稿 1，其他生成/未知 0
 
 高频辅助技术：
 
@@ -77,12 +76,12 @@
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 44 |
 | 技术实现/程序信号/Hash_随机 | 35 |
 | 技术实现/程序信号/fBM_多层噪声 | 31 |
-| 技术实现/渲染与材质/法线_阴影_AO | 20 |
-| 技术实现/几何生成/SDF_Raymarching | 17 |
+| 技术实现/渲染与材质/法线_阴影_AO | 21 |
+| 技术实现/几何生成/SDF_Raymarching | 16 |
 | 技术实现/音视频与输入/纹理采样 | 16 |
 | 技术实现/程序信号/Voronoi_Cellular | 15 |
 | 技术实现/程序信号/Domain Warping | 14 |
-| 技术实现/渲染与材质/体积渲染 | 13 |
+| 技术实现/渲染与材质/体积渲染 | 14 |
 | 技术实现/运行能力/依赖外部媒体 | 13 |
 | 技术实现/程序信号/分形_空间折叠 | 9 |
 
@@ -775,7 +774,7 @@ fbm(p + fbm(p + fbm(p))) 是生成柔软有机纹理的经典结构。；噪声�
 
 **对照阅读**
 
-#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#906 Voronoi - smooth / smooth Voronoi 教学 shader、#441 Quasi Infinite Zoom Voronoi / Voronoi 版 quasi infinite zoom s...、#927 Beautypi / Beautypi 相关的程序视觉效果
+#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#927 Beautypi / 居中的程序化虹膜/眼睛 logo、#906 Voronoi - smooth / smooth Voronoi 教学 shader、#441 Quasi Infinite Zoom Voronoi / Voronoi 版 quasi infinite zoom s...
 
 **边界与注意**
 
@@ -850,7 +849,7 @@ Simplex noise 的核心是 skew lattice、选择 simplex 三角形、顶点梯�
 
 **对照阅读**
 
-#944 Snowy / 纯程序 2D 雪景 shader、#906 Voronoi - smooth / smooth Voronoi 教学 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#741 Noise Flow Lines / 二维噪声流线实时近似方案
+#944 Snowy / 纯程序 2D 雪景 shader、#927 Beautypi / 居中的程序化虹膜/眼睛 logo、#906 Voronoi - smooth / smooth Voronoi 教学 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
 
 **边界与注意**
 
@@ -1002,7 +1001,7 @@ Voronoi 的本质是“遍历邻域特征点并聚合距离”。；把 min 换�
 
 **对照阅读**
 
-#927 Beautypi / Beautypi 相关的程序视觉效果、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡
+#927 Beautypi / 居中的程序化虹膜/眼睛 logo、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡
 
 **边界与注意**
 
@@ -1875,7 +1874,7 @@ Gradient Flow 是一个程序化水体或海面效果。代码结构属于 singl
 
 **对照阅读**
 
-#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#944 Snowy / 纯程序 2D 雪景 shader、#927 Beautypi / Beautypi 相关的程序视觉效果、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
+#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#944 Snowy / 纯程序 2D 雪景 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#927 Beautypi / 居中的程序化虹膜/眼睛 logo
 
 **边界与注意**
 
@@ -1887,27 +1886,27 @@ Gradient Flow 是一个程序化水体或海面效果。代码结构属于 singl
 
 补写时先打开本地 GLSL 和预览结果，重点 核对 Rot、hash、mainImage、noise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Domain Warping、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
-### #927 Beautypi / Beautypi 相关的程序视觉效果
+### #927 Beautypi / 居中的程序化虹膜/眼睛 logo
 
 - 原站：https://www.shadertoy.com/view/lsfGRr
 - 深读：[doc](../../../deep-generated/shaders/lsfGRr-Beautypi.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_procedural_iris_layered_masks_deep）
+- 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、色散_RGB Shift、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Beautypi 是一个Beautypi 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 fbm、hash、length2、mainImage、noise 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Beautypi 是一个 2D procedural iris shader。它用极坐标组织虹膜半径和角度，用 fbm 生成蓝绿纤维、中心黄环、暗纹和角膜白纹，再用 superellipse 高光、瞳孔 mask、外圈裁切和暗角完成 logo。它的学习价值在于展示“可识别自然纹理”往往来自清晰的层次顺序，而不是复杂几何。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading。 - GLSL 行数：98 - GLSL 字节数：2262 - 主要函数名：fbm, hash, length2, mainImage, noise - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 16 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 1 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 fbm、hash、length2、mainImage、noise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是 single image pass，无纹理输入。作者先实现一个经典 value noise，再做五层 fbm；真正的图像由多个 radial/polar mask 叠加出来。 - GLSL 行数：98 - GLSL 字节数：2262 - 主要函数名：fbm, hash, length2, mainImage, noise - 关键技术：2D value noise、fbm、polar coordinates、radial mask、angular noise、superellipse highlight、procedural iris layering ### 噪声基础 hash 用 fract(sin(n)*43758.5453) 生成伪随机值，noise(x) 做二维网格插值，并用 f*f*(3-2*f) 平滑。fbm(p) 叠加 5 层 noise，每层乘以旋转缩放矩阵 m，避免纹理沿 x/y 轴太明显。 这套 noise 不复杂，但对虹膜足够，因为虹膜需要的是有方向的纤维变化，而不是真实三维结构。 ### 极坐标组织虹膜 mainImage 先得到屏幕中心坐标 p，再计算： - r = length(p) - a = atan(p.y, p.x) 虹膜几乎所有结构都围绕 r 和 a 展开。沿半径控制瞳孔、中心黄环、外圈裁切；沿角度控制放射状纹路。代码还让 r 随时间轻微脉动，使眼睛有呼吸感。 ### 层次叠加顺序 生成顺序很重要： 1. 蓝绿色底色。 2. fbm(5.0*p) 混合出第一层虹膜色差。 3. 1.0 - smoothstep(0.2,0.6,r) 把中心混成黄色。 4. fbm(vec…
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；Hash、随机、噪声与 fBM：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/fBM_多层噪声
+程序虹膜优先用极坐标，而不是在 xy 里硬画条纹。；自然纹理的真实感来自多层 mask 顺序：颜色、暗纹、高光、裁切各司其职。；角度扰动是消除放射纹机械感的低成本方法。；四次方范数适合做更柔和、设计感更强的高光形状。；即使没有 3D 光照，合理的高光和暗角也能显著提升体积感。
 
 **学习动作**
 
@@ -1917,14 +1916,10 @@ Beautypi 是一个Beautypi 相关的程序视觉效果。代码结构属于 sing
 
 **对照阅读**
 
-#906 Voronoi - smooth / smooth Voronoi 教学 shader、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#861 Gradient Flow / 程序化水体或海面效果、#944 Snowy / 纯程序 2D 雪景 shader
+#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#906 Voronoi - smooth / smooth Voronoi 教学 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000119-lsfGRr-Beautypi/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 fbm、hash、length2、mainImage、noise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 它是 2D logo 纹理，不包含眼球几何、眼睑、湿润泪膜或真实折射。
+- 噪声和颜色参数为固定艺术设定，直接生成不同眼睛类型需要重新调色。
+- 中心瞳孔和外圈裁切都是圆形 mask，近距离看会偏图标化。

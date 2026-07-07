@@ -8,68 +8,84 @@ source_url: https://www.shadertoy.com/view/lcfXD8
 local_folder: assets/love-top-1000/000140-lcfXD8-kbmarcher_genuary14_2024
 thumbnail: assets/love-top-1000/000140-lcfXD8-kbmarcher_genuary14_2024/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_kilobyte_gyroid_field_march_deep
 draft_source: curation/generated/shaders/lcfXD8-kbmarcher_genuary14_2024.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：kbmarcher genuary14 2024 主要归入 uncategorized: 未归类视觉效果。
+画面是黑白高反差的抽象体积/管道结构，像在粗颗粒扫描线里看到一团扭曲的 gyroid 内腔。它没有明确材质颜色，只有白色高光、黑色阴影和强烈的点阵/线纹噪声；视觉重点是“极短代码制造复杂三维等值面”的感觉。
+
+这个案例应归入 kilobyte raymarch / implicit field，而不是常规完整 SDF 场景。它看起来像 raymarcher，但核心不是稳定的 signed distance，而是一个由嵌套 gyroid、高频正弦和时间项组成的标量场。
 
 原始标签包括：raymarcher, kilobyte。
 
 原始描述线索：kilobyte raymarcher for genuary14 (997B) from memory maybe we'll see (success!)
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
-
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading。
+这是 single image pass，无纹理输入。代码只有约 1KB，牺牲了可读性、材质层和严格 SDF 语义，换取极高的信息密度。
 
 - GLSL 行数：38
 - GLSL 字节数：1059
 - 主要函数名：`mainImage`, `map`, `norm`
+- 关键技术：kilobyte shader、gyroid 标量场、伪 raymarch、有限差分法线、黑白明暗输出
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 7
-- lightingMentions: 0
-- derivativeMentions: 0
+### gyroid 标量场
 
-Pass 结构如下：
+`gyr(p)` 定义为：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+- `dot(sin(p.xyz), cos(p.zxy))`
+
+它是很多 Shadertoy 抽象体积里常见的 gyroid 基元。`map(p)` 不返回干净距离，而是把多个项相乘和相加：
+
+- 高频 y 方向条纹：`1. + .2*sin(p.y*600.)`
+- 嵌套 gyroid：`gyr(p*10. + .8*gyr(p*8.))`
+- 随距离和时间起伏的脉冲：`1.+sin(T+length(p.xy)*10.)`
+- z 方向推进的第二组高频 gyroid
+
+因此它更像一个 animated density/isosurface field。把它当 SDF 使用会有风险，但在 1KB 审美里，这种“不完全正确”反而带来粗粝、闪烁、扫描线式的质感。
+
+### marching 写法
+
+`mainImage` 从 `p = vec3(0.,0.,T/4.)` 出发，ray 方向为 `normalize(vec3(uvc.xy,1.))`。循环最多 90 步：
+
+- `d += dd`
+- `p += rd*d`
+- `dd = map(p)*.02`
+
+这里不是标准 `p = ro + rd*d`，而是持续累积 `p += rd*d`，会让前进距离越来越强烈地放大。再加上 `dd` 来自非 SDF 标量场，结果更像穿过一个动态等值场，而不是几何上稳定的 sphere tracing。
+
+### 法线和黑白输出
+
+`norm(p)` 通过三次偏移采样估计场变化方向，但没有 normalize，直接把 `n.x + n.y` 当亮度来源。随后用：
+
+- `SS(.9,.15,1./d)`
+
+按距离压出明暗层次。最终 `color = vec4(vec3(bw),1.)`，所以画面完全依赖标量场梯度和距离调制，形成黑白高反差结构。
 
 ## 重写简介
 
-kbmarcher genuary14 2024 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+kbmarcher genuary14 2024 是一个 997B 级别的 gyroid 标量场 marching shader。它用极短的 `gyr` 函数和几组高频正弦把空间变成黑白抽象内腔，再用非严格的 marching 方式穿过这个场，并把有限差分梯度直接转成明暗。它的学习价值在于理解 kilobyte shader 的取舍：少写材质、少写结构，但把一个高信息密度的隐式场推到最大视觉产出。
+
+## 教学拆解
+
+1. 用 `dot(sin(p), cos(p.zxy))` 得到低成本 gyroid 基元。
+2. 把 gyroid 嵌套到自身坐标里，快速增加空间复杂度。
+3. 用高频正弦制造扫描线/颗粒感。
+4. 把时间塞进 z 位移和频率项中，让静态场变成动态穿行。
+5. 用有限差分近似场梯度，再直接转成黑白亮度。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
+- kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密度”。
+- gyroid 是低代码量生成复杂管状空间的强力基元。
+- 黑白输出并不低级，关键在于梯度、频率和距离衰减是否组织得好。
+- 不完整 normalize 的梯度也能作为风格化明暗，而不是物理法线。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000140-lcfXD8-kbmarcher_genuary14_2024/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/lcfXD8-kbmarcher_genuary14_2024.md`
-- Local folder: `assets/love-top-1000/000140-lcfXD8-kbmarcher_genuary14_2024`
-- Thumbnail: `assets/love-top-1000/000140-lcfXD8-kbmarcher_genuary14_2024/thumbnail.jpg`
+- `map` 不是可靠 SDF，直接复用到需要精确碰撞或干净表面的项目会出问题。
+- 参数高度压缩，缺少语义命名，教学时需要先解压成“场、march、梯度、输出”四层来读。
+- 画面稳定性依赖时间和分辨率，容易出现闪烁或 aliasing。
+- 它没有材质、阴影、AO 或颜色层，适合作为形式/结构案例，不适合作为完整渲染框架案例。

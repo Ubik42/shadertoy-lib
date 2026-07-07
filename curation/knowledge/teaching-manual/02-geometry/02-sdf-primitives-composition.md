@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：已深读 81，结构化草稿 5，其他生成/未知 5
+- 整理质量：已深读 82，结构化草稿 4，其他生成/未知 5
 
 高频辅助技术：
 
@@ -80,7 +80,7 @@
 | 技术实现/几何生成/SDF_Raymarching | 91 |
 | 技术实现/运行能力/可完整预览 | 86 |
 | 技术实现/渲染与材质/法线_阴影_AO | 81 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 49 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 50 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 37 |
 | 技术实现/运行能力/依赖外部媒体 | 37 |
 | 技术实现/音视频与输入/纹理采样 | 36 |
@@ -569,7 +569,7 @@ shortestDistanceToSurface 是最标准的 SDF march 模板，适合新 shader �
 
 **对照阅读**
 
-#708 Mike / 高质量的 SDF 角色建模案例、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#783 GCLH [Commented] / 以程序几何为核心的三维 shader、#693 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目
+#708 Mike / 高质量的 SDF 角色建模案例、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#783 GCLH [Commented] / 以程序几何为核心的三维 shader、#919 Ray Marching Experiment 43 / 纹理位移的反射/折射球壳 raymarch 实验
 
 **边界与注意**
 
@@ -3549,7 +3549,7 @@ Neon Tunnel 是一个以 SDF 路径和 glow accumulation 为核心的霓虹隧�
 
 **对照阅读**
 
-#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#647 Entangled Vines / Log-bisection 藤蔓穿行 shader、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面
+#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#919 Ray Marching Experiment 43 / 纹理位移的反射/折射球壳 raymarch 实验、#647 Entangled Vines / Log-bisection 藤蔓穿行 shader
 
 **边界与注意**
 
@@ -3557,27 +3557,27 @@ Neon Tunnel 是一个以 SDF 路径和 glow accumulation 为核心的霓虹隧�
 - 没有真实表面着色、遮挡或体积散射，视觉主要靠发光堆叠。
 - 依赖纹理查表决定盒子颜色，换资源会改变节奏和色彩。
 
-### #919 Ray Marching Experiment 43 / 以程序几何为核心的三维 shader
+### #919 Ray Marching Experiment 43 / 纹理位移的反射/折射球壳 raymarch 实验
 
 - 原站：https://www.shadertoy.com/view/lstXRl
 - 深读：[doc](../../../deep-generated/shaders/lstXRl-Ray_Marching_Experiment_43.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、鼠标、音乐 FFT、纹理采样、视频输入
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_displaced_refractive_shell_raymarch_deep）
+- 技术标签：法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、鼠标、纹理采样、Bloom_Glow、色散_RGB Shift
 - Pass/Input：pass image 1；input cubemap 1，texture 1；预览 完整可预览
 
 **为什么读它**
 
-Ray Marching Experiment 43 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、texture / media sampling。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 calcAO、calcNormal、displ、mainImage、map 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Ray Marching Experiment 43 是一个纹理位移的反射/折射球壳 raymarch 实验。它用 2D texture 在球面距离场上制造厚壳和绿色裂片，再用 cubemap 同时做反射与折射；命中后补 AO、软阴影、Fresnel、雾和材质色混合。它的独特之处是把常规 SDF 壳体、外部纹理位移和环境光学放在一起，形成类似腐蚀玻璃星球的材质观感。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：183 - GLSL 字节数：5511 - 主要函数名：calcAO, calcNormal, displ, mainImage, map, march, softshadow - bufferReads: 0 - textureSamples: 4 - loops: 3 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 9 - lightingMentions: 2 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:cubemap /media/a/793a105653fbdadabdc1325ca08675e1ce48ae5f12e37973829c87bea4be3232.png<br>1:texture /media/a/ad56fba948dfba9ae698198c109e71f118a54d209c0ea50d77ea546abad89c57.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 calcAO、calcNormal、displ、mainImage、map、march 的职责；确认 技术实现/几何生成/SDF_R…
+这是 single image pass，输入包括一张 cubemap 和一张 2D texture。核心函数 map 返回 vec4(distance, color)，同时通过全局变量 dstepf 记录 map 调用量，用于最后增强画面亮度/边缘实验效果。 - GLSL 行数：183 - GLSL 字节数：5511 - 主要函数名：calcAO, calcNormal, displ, mainImage, map, march, softshadow - 关键技术：sphere tracing、纹理位移球壳、hollow shell SDF、cubemap reflection/refraction、AO、soft shadow、Fresnel、mouse camera ### 纹理位移 displ(p) 取 p.xz 作为纹理坐标，并加上 iTime*0.1 让纹理缓慢滑动。它返回： - dist：纹理亮度压缩成一个位移量。 - col：纹理灰度重复到 RGB，用于后续材质颜色。 map(p) 会用两种尺度采样： - disp1 = displ(p*.1) - disp2 = displ(p*.2) 低频位移用于紫色壳体，较高频位移用于绿色裂片/内层结构。 ### 空心球壳距离场 m = length(p) 是到球心距离。代码构造多个球面： - me = m - 4.78 + disp1.x：外侧边界。 - mi = m - 4.5 - disp1.x：内侧边界。 - mk = m - 4.5 + disp2.x：另一组 displaced surface。 mei = max(-mi, me) 是典型 sh…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；把外部纹理/音频/视频等输入当作可替换资源层。；SDF 基元、布尔组合与 Raymarching：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。；技术实现/几何生成/SDF_Raymarching
+空心球壳可以用 max(-inner, outer) 快速表达。；同一张位移纹理用不同尺度采样，可得到外层大结构和内层小裂片。；对半透明/玻璃感，cubemap 反射 + 折射是低成本近似。；vec4(distance, materialColor) 是 SDF 场景里很实用的返回格式。；交互相机非常适合材质实验 shader，能快速检查高光和边缘。
 
 **学习动作**
 
@@ -3587,17 +3587,13 @@ Ray Marching Experiment 43 是一个以程序几何为核心的三维 shader。�
 
 **对照阅读**
 
-#909 Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader、#261 Danger Noodle / 纯 SDF 建模的近景蛇头 shader、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#708 Mike / 高质量的 SDF 角色建模案例
+#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#408 Steel Lattice / raymarched 钢铁晶格通道、#909 Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000120-lstXRl-Ray_Marching_Experiment_43/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 calcAO、calcNormal、displ、mainImage、map、march 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 折射没有真正进入球体内部追踪，也没有厚度吸收或色散。
+- 表面细节依赖外部纹理，换贴图会改变核心视觉。
+- dstepf 是实验性全局副作用，读代码和复用时要特别小心。
 
 ### #978 Torus Hive / 蓝紫色的环形蜂巢/扭结结构
 
@@ -3629,7 +3625,7 @@ hexa(vec2 p) 是关键基础： 它不是 length(p)，而是六边形范数。�
 
 **对照阅读**
 
-#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#408 Steel Lattice / raymarched 钢铁晶格通道、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader
+#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#919 Ray Marching Experiment 43 / 纹理位移的反射/折射球壳 raymarch 实验、#408 Steel Lattice / raymarched 钢铁晶格通道
 
 **边界与注意**
 

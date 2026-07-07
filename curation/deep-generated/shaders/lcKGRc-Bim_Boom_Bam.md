@@ -8,68 +8,102 @@ source_url: https://www.shadertoy.com/view/lcKGRc
 local_folder: assets/love-top-1000/000123-lcKGRc-Bim_Boom_Bam
 thumbnail: assets/love-top-1000/000123-lcKGRc-Bim_Boom_Bam/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_explosion_atlas_gyroid_sprite_deep
 draft_source: curation/generated/shaders/lcKGRc-Bim_Boom_Bam.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Bim Boom Bam 主要归入 uncategorized: 未归类视觉效果。
+画面是一张 2D 爆炸/烟尘图集：多个格子里分别显示爆炸初期火焰、膨胀烟团、燃烧核心、黑烟边缘和消散阶段。它不是单个电影式爆炸，而是“almost good enough explosion atlas generator”这种用于生成 sprite atlas 的 shader。
+
+这个案例适合学习如何用程序噪声生成 VFX 贴片。它没有 raymarch 真体积，而是用每个 atlas cell 的局部坐标构造一个朝向相机的 2D 爆炸球，再用 gyroid fbm、阶段参数和颜色混合模拟火焰/烟雾。
 
 原始标签包括：explosion, atlas。
 
 原始描述线索：almost good enough explosion atlas generator
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
-
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+这是 single image pass，采样一张外部纹理作为蓝噪声/调制输入。整体结构很清楚：全屏坐标先分格，每个格子得到独立 id 和时间阶段，再在格子内部生成一朵程序爆炸。
 
 - GLSL 行数：84
 - GLSL 字节数：2141
 - 主要函数名：`fbm`, `gyroid`, `hash12`, `mainImage`
+- 关键技术：atlas 分格、per-cell random id、gyroid fbm、sprite impostor、阶段化生长/燃烧/消散、噪声法线、火焰烟雾混色
 
-- bufferReads: 0
-- textureSamples: 1
-- loops: 1
-- noiseMentions: 7
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 3
-- derivativeMentions: 1
+### atlas 分格与 per-cell 时间
 
-Pass 结构如下：
+代码先用屏幕空间 `uv` 建立坐标，然后：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/cb49c003b454385aa9975733aff4571c62182ccdda480aaba9a8d250014f00ec.png | 0:4dfGRr |
+- `float id = hash12(floor(uv));`
+- `uv = fract(uv)-.5;`
+
+`floor(uv)` 给每个格子一个稳定 cell id，`fract(uv)-.5` 把坐标折回每个格子的中心。这样同一段代码可以在一个屏幕上并排生成多个爆炸样本，天然适合做图集预览。
+
+时间不是全局统一播放，而是：
+
+- `timeline = iTime/3. + id`
+- `anim = vec2(fract(timeline), floor(timeline))`
+
+每个 cell 由于 id 偏移，处在不同生命周期阶段。缩略图中不同烟团/火团的差异就是由这个时间错位产生的。
+
+### gyroid fbm 爆炸核心
+
+`gyroid(p)` 返回 `dot(cos(p), sin(p.yzx))`，`fbm` 叠加 8 层 `abs(gyroid(p/a)*a)`。这种噪声比普通 value noise 更容易生成卷曲、花瓣状、火焰状的体积纹理。
+
+每个格子内部构造：
+
+- `ray = normalize(vec3(uv,.01+scale))`
+- `ray.z += speed + anim.y + id*196.128`
+
+它不是从相机发射真实体积 ray，而是把 2D sprite 坐标嵌入一个 3D 噪声坐标中。`scale`、`speed`、`anim.y` 和 id 让不同阶段采到不同噪声切片。
+
+### 阶段参数
+
+`anim.x` 被拆成几个非线性阶段变量：
+
+- `growth = pow(anim.x, .2)`：爆炸半径很快长大。
+- `fade = 1.-pow(anim.x, 9.)`：后期才明显消散。
+- `burn = 1.-pow(anim.x, .4)`：早期燃烧强，后期转烟。
+- `speed = pow(anim.x, .4)`：噪声 z 推进速度随生命周期变化。
+
+这些参数共同驱动半径、颜色、烟火混合和噪声采样位置。它的核心不是单个 noise，而是生命周期曲线。
+
+### 颜色和形状
+
+代码用有限差分近似噪声 normal，再用 `normal.y` 进入余弦调色板，形成橙黄火焰和灰黑烟雾。`smoke = noise - 2.*burn` 控制从火焰到烟的过渡。
+
+最终 shape 是：
+
+- `radius = .3*noise*growth`
+- `shape = smoothstep(.05*blu.x,.0,length(uv)-radius)`
+
+也就是说爆炸边界不是圆，而是被噪声半径打碎的圆。外部纹理 `blu` 会影响背景和边缘软硬度，让 atlas 更接近实际贴片生成工具。
 
 ## 重写简介
 
-Bim Boom Bam 是一个Bim Boom Bam 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Bim Boom Bam 是一个程序爆炸 atlas generator。它把屏幕分成多个 cell，每个 cell 用 hash 得到独立时间偏移和随机种子；格子内部把 2D 坐标嵌入 3D gyroid fbm，按生命周期控制生长、燃烧、烟化和消散，最后输出火焰/烟尘贴片。它的学习价值在于展示 shader 不只做实时画面，也能作为 VFX 资产生成器使用。
+
+## 教学拆解
+
+1. 先用 `floor/frac` 把屏幕切成 atlas cell。
+2. 给每个 cell 一个 hash id，让样本阶段错开。
+3. 用 2D sprite 坐标构造 3D 噪声采样方向。
+4. 用 gyroid fbm 生成卷曲火焰/烟雾纹理。
+5. 把生命周期拆成 growth、fade、burn、speed 等曲线。
+6. 用噪声半径和 smoothstep 做贴片 alpha-like 边界。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 制作 VFX 图集时，per-cell id 比单个时间轴更适合同时预览多个阶段。
+- gyroid fbm 很适合爆炸、烟雾、火焰这类卷曲结构。
+- 爆炸生命周期不要只靠线性时间，应拆成增长、燃烧、消散等独立曲线。
+- 2D sprite 可以借 3D 噪声坐标获得“体积感”，不一定要真正 raymarch。
+- 用外部蓝噪声/纹理调边缘，可减少程序图案过于干净的问题。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000123-lcKGRc-Bim_Boom_Bam/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/lcKGRc-Bim_Boom_Bam.md`
-- Local folder: `assets/love-top-1000/000123-lcKGRc-Bim_Boom_Bam`
-- Thumbnail: `assets/love-top-1000/000123-lcKGRc-Bim_Boom_Bam/thumbnail.jpg`
+- 输出是贴片 impostor，不是真正 3D 爆炸体积；视角变化能力有限。
+- atlas cell 的边界和分辨率会影响资产可用性，实际导出仍需要 alpha/packing 流程。
+- 火焰与烟雾混合是艺术近似，没有热力、流体或光照模拟。
+- 依赖外部纹理调制，替换资源后边缘和背景观感会变化。
