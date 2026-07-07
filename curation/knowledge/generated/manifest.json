@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 577
+        "count": 578
       },
       {
         "id": "raymarching-sdf",
@@ -452,12 +452,12 @@
       {
         "id": "path-tracing",
         "title": "Path Tracing / Ray Tracing",
-        "count": 103
+        "count": 104
       },
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 401
+        "count": 402
       },
       {
         "id": "multi-pass-feedback",
@@ -477,7 +477,7 @@
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 328
+        "count": 329
       },
       {
         "id": "audio-sound",
@@ -492,7 +492,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 753
+        "count": 754
       },
       {
         "id": "optimization-code-golf",

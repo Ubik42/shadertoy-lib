@@ -36,8 +36,8 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #940 Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page | 已深读，已有二次复查记录（reviewed_visual_and_code_isosurface_sss_cubemap） | 一个把 128^3 密度场和光穿透结果打包进 cubemap page，再渲染 Mandelbulb 等值面的 SSS shader。它不是简单表面 shader，而是“预计算体光照 + 等值面命中 + 后处理 blur”的完整管线。 | [doc](../../../deep-generated/shaders/WdjfDG-Isosurface_with_SSS.md) |
-| #837 Voxel Cone Tracing / 把 SDF 场景离散成体素 mipmap | 已深读，建议二次审计（reviewed_visual_and_code_voxel_cone_tracing） | 一个把 SDF 场景离散成体素 mipmap，再在最终 pass 中用 cone tracing 近似全局光照的 Shadertoy 工程样本。重点不在几何复杂度，而在“如何用 cubemap pass 当作 3D voxel textu… | [doc](../../../deep-generated/shaders/WdlyWs-Voxel_Cone_Tracing.md) |
-| #896 Cube Castle / 程序化体素城堡生成器 | 已深读，建议二次审计（reviewed_visual_and_code_procedural_voxel_castle_feedback） | 一个程序化体素城堡生成器。它先在 Buffer A/B 里生成建筑、窗户、树木和旗帜语义，再在 Buffer C 中用 voxel DDA、AO、DOF 和时间积累渲染成玩具模型般的城堡场景。 | [doc](../../../deep-generated/shaders/DtBGzt-Cube_Castle.md) |
+| #837 Voxel Cone Tracing / 把 SDF 场景离散成体素 mipmap | 已深读，已有二次复查记录（reviewed_visual_and_code_voxel_cone_tracing） | 一个把 SDF 场景离散成体素 mipmap，再在最终 pass 中用 cone tracing 近似全局光照的 Shadertoy 工程样本。重点不在几何复杂度，而在“如何用 cubemap pass 当作 3D voxel textu… | [doc](../../../deep-generated/shaders/WdlyWs-Voxel_Cone_Tracing.md) |
+| #896 Cube Castle / 程序化体素城堡生成器 | 已深读，已有二次复查记录（reviewed_visual_and_code_procedural_voxel_castle_feedback） | 一个程序化体素城堡生成器。它先在 Buffer A/B 里生成建筑、窗户、树木和旗帜语义，再在 Buffer C 中用 voxel DDA、AO、DOF 和时间积累渲染成玩具模型般的城堡场景。 | [doc](../../../deep-generated/shaders/DtBGzt-Cube_Castle.md) |
 | #554 Minecraft / 完整的程序化 Minecraft 体素渲染器 | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_4） | 一个完整的程序化 Minecraft 体素渲染器。它用高度场和 hash 生成地形、树和云，再用整数格 DDA 沿射线逐块遍历，命中后按方块材质、面方向、阴影和邻居 AO 着色。 | [doc](../../../deep-generated/shaders/4ds3WS-Minecraft.md) |
 | #720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minmax mipmap/quadtree traversal 加速体素地形求交的复杂地形 shader。画面上是块状峡谷、草地、蓝… | [doc](../../../deep-generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md) |
 | #816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场 | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 raymarch 小行星碎石带的 shader。它把 100³ 体数据铺进 1024² face，RGB 三通道存三种不同场，Image p… | [doc](../../../deep-generated/shaders/tsGXWm-Asteroid_Debris.md) |
@@ -56,12 +56,12 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #837 Voxel Cone Tracing / 把 SDF 场景离散成体素 mipmap | 已深读，建议二次审计（reviewed_visual_and_code_voxel_cone_tracing） | 一个把 SDF 场景离散成体素 mipmap，再在最终 pass 中用 cone tracing 近似全局光照的 Shadertoy 工程样本。重点不在几何复杂度，而在“如何用 cubemap pass 当作 3D voxel textu… | [doc](../../../deep-generated/shaders/WdlyWs-Voxel_Cone_Tracing.md) |
-| #896 Cube Castle / 程序化体素城堡生成器 | 已深读，建议二次审计（reviewed_visual_and_code_procedural_voxel_castle_feedback） | 一个程序化体素城堡生成器。它先在 Buffer A/B 里生成建筑、窗户、树木和旗帜语义，再在 Buffer C 中用 voxel DDA、AO、DOF 和时间积累渲染成玩具模型般的城堡场景。 | [doc](../../../deep-generated/shaders/DtBGzt-Cube_Castle.md) |
 | #554 Minecraft / 完整的程序化 Minecraft 体素渲染器 | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_4） | 一个完整的程序化 Minecraft 体素渲染器。它用高度场和 hash 生成地形、树和云，再用整数格 DDA 沿射线逐块遍历，命中后按方块材质、面方向、阴影和邻居 AO 着色。 | [doc](../../../deep-generated/shaders/4ds3WS-Minecraft.md) |
 | #720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minmax mipmap/quadtree traversal 加速体素地形求交的复杂地形 shader。画面上是块状峡谷、草地、蓝… | [doc](../../../deep-generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md) |
 | #816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场 | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 raymarch 小行星碎石带的 shader。它把 100³ 体数据铺进 1024² face，RGB 三通道存三种不同场，Image p… | [doc](../../../deep-generated/shaders/tsGXWm-Asteroid_Debris.md) |
 | #999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景 | 已深读，建议二次审计（reviewed_visual_and_code_snub_polygon_raymarch_traversal） | 一个基于 snub polygon 镶嵌的 raymarch 城市场景。它把空间划分为非正交多边形单元，每个单元按噪声高度挤出成建筑或塔，再用 cell 边界约束步长来稳定遍历复杂镶嵌结构。 | [doc](../../../deep-generated/shaders/W3V3zR-Snub_Polygon_Raymarch_Traversal.md) |
+| #568 Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素... | 已深读，建议二次审计（reviewed_visual_and_code_restricted） | 一个混合 voxel DDA 与 cell 内 SDF 的圆角体素 renderer。它先用整数网格快速找到被占用 voxel，再在当前 cell 中 raymarch 圆角盒距离场，让每个方块拥有圆润边缘、局部法线和更丰富的光照。 | [doc](../../../deep-generated/shaders/4djGWR-Rounded_Voxels.md) |
+| #194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个展示 3D 六边形网格 ray traversal 的 shader。它把场景看成高度不同的六棱柱阵列，射线按出口面逐格穿过 hex cell，并用解析环境遮蔽给柱体接缝和高度差增加立体感。 | [doc](../../../deep-generated/shaders/WtSfWK-Hexagonal_Grid_Traversal_-_3D.md) |
 
 本章学习目标：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
 
@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：参考 10，核心 9，进阶 4，教程 3，案例 1
 - 预览能力：完整可预览 25，视觉可预览 2
-- 整理质量：初次深读 27，二次复查 3，二次审计候选 20
+- 整理质量：初次深读 27，二次复查 5，二次审计候选 20
 
 高频辅助技术：
 
@@ -186,7 +186,7 @@ cubemap face 可被当作 3D voxel page 存储，适合在 Shadertoy 中实现�
 - 深读：[doc](../../../deep-generated/shaders/WdlyWs-Voxel_Cone_Tracing.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 97
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_voxel_cone_tracing）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_voxel_cone_tracing）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、体素_网格遍历、Cubemap、键盘、鼠标
 - Pass/Input：pass buffer 1，common 1，cubemap 1，image 1；input buffer 3，cubemap 2，keyboard 1，texture 1；预览 视觉可预览
 
@@ -210,7 +210,7 @@ cubemap face 可被当作 3D voxel page 存储，适合在 Shadertoy 中实现�
 
 **对照阅读**
 
-#940 Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page、#896 Cube Castle / 程序化体素城堡生成器、#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap
+#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#940 Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page、#896 Cube Castle / 程序化体素城堡生成器、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap
 
 **边界与注意**
 
@@ -224,7 +224,7 @@ cubemap face 可被当作 3D voxel page 存储，适合在 Shadertoy 中实现�
 - 深读：[doc](../../../deep-generated/shaders/DtBGzt-Cube_Castle.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 97
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_procedural_voxel_castle_feedback）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_procedural_voxel_castle_feedback）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、体素_网格遍历、鼠标、抗锯齿、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 7；预览 完整可预览
 
@@ -324,7 +324,7 @@ Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minm
 
 **对照阅读**
 
-#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#157 Hybrid SDF-Voxel Traversal / 混合 SDF 与体素 DDA 的遍历实验、#896 Cube Castle / 程序化体素城堡生成器
+#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#896 Cube Castle / 程序化体素城堡生成器、#157 Hybrid SDF-Voxel Traversal / 混合 SDF 与体素 DDA 的遍历实验
 
 **边界与注意**
 
@@ -362,7 +362,7 @@ Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 ray
 
 **对照阅读**
 
-#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap、#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#867 Geometric Cellular Surfaces / 非常有工程价值的 cubemap 体数据打包样本、#554 Minecraft / 完整的程序化 Minecraft 体素渲染器
+#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap、#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#867 Geometric Cellular Surfaces / 非常有工程价值的 cubemap 体数据打包样本、#896 Cube Castle / 程序化体素城堡生成器
 
 **边界与注意**
 
@@ -438,7 +438,7 @@ Polar Grid Raymarch Traversal 是一个图像后处理或屏幕滤镜效果。�
 
 **对照阅读**
 
-#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#793 Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin...
+#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#837 Voxel Cone Tracing / 把 SDF 场景离散成体素 mipmap、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景
 
 **边界与注意**
 
@@ -704,7 +704,7 @@ distScene 返回距离 + hue，可以把材质类别压进一个 vec2，适合�
 
 **对照阅读**
 
-#797 Voxel Corridor / 体素化隧道走廊 shader、#20 Voxel Edges / 体素边缘检测 shader、#940 Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page、#896 Cube Castle / 程序化体素城堡生成器
+#896 Cube Castle / 程序化体素城堡生成器、#797 Voxel Corridor / 体素化隧道走廊 shader、#20 Voxel Edges / 体素边缘检测 shader、#940 Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page
 
 **边界与注意**
 
@@ -1160,7 +1160,7 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 
 **对照阅读**
 
-#843 Voxel Pac-Man / 可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景、#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap、#946 Sparse grid marching / 稀疏重复网格 marching 技术示例
+#843 Voxel Pac-Man / 可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景、#896 Cube Castle / 程序化体素城堡生成器、#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap
 
 **边界与注意**
 

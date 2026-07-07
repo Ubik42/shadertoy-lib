@@ -41,3 +41,24 @@ deep_status: reviewed_visual_and_code
 - 技术范围集中在 2D shader art，不涉及场景、材质或多 pass。
 - 视觉很依赖参数调味，换比例后构图会明显变化。
 
+## 二次复查记录
+
+复查日期：2026-07-08
+
+复查结论保持：这是非常好的“第一支 shader art”教学样本。它的价值不是技术复杂，而是几乎每一行都能对应一个入门概念：归一化坐标、保存原始坐标、空间重复、距离场线条、调色板、时间动画和 glow 叠加。
+
+教学拆解建议按代码顺序讲：
+
+- `uv = (fragCoord * 2.0 - iResolution.xy) / iResolution.y` 把屏幕中心设为原点，并用高度归一化，避免宽屏时图案被拉伸。
+- `uv0 = uv` 保存全局坐标，后面重复空间会不断改写 `uv`，但颜色和衰减仍然需要知道像素离画面中心的原始距离。
+- `for (float i = 0.0; i < 4.0; i++)` 不是普通性能循环，而是四层图案叠加；每层复用同一套距离公式，只通过颜色相位和重复后的坐标产生复杂度。
+- `uv = fract(uv * 1.5) - 0.5` 是核心空间重复。它把坐标切成 1.5 倍密度的网格，每个格子重新映射到 `[-0.5, 0.5]`，所以一个简单圆形距离能变成重复花纹。
+- `d = length(uv) * exp(-length(uv0))` 把局部格子的圆形距离和全局中心衰减相乘，使中心更亮、外圈逐渐弱。
+- `palette(length(uv0) + i*.4 + iTime*.4)` 使用 iq 余弦调色板，把距离、层编号和时间变成连续颜色。
+- `sin(d*8. + iTime)` 把距离场变成环状波纹，`abs` 让负半波也可见，`pow(0.01 / d, 1.2)` 把靠近零距离的地方拉成高亮线条和 glow。
+
+学习定位：
+
+- 适合放在“坐标、重复与发光线条”的第一组案例，而不是归为复杂分形。
+- 对 AI 检索很有价值的关键词是：normalized coordinates、domain repetition、fract tiling、cosine palette、distance line、glow by inverse distance、layered shader art。
+- 后续教学页可以把这篇拆成 7 个可运行小步骤：坐标灰度图、单圆距离、重复网格、指数中心衰减、palette、sin 波纹、glow 叠加。

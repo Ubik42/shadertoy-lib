@@ -63,6 +63,31 @@ Pass 结构如下：
 - 记录 Buffer UI overlay 的通用框架，未来可用于本地知识库内嵌教学卡。
 - 对照最终示例代码，整理最小 ray marcher 教学路线。
 
+## 二次复查记录
+
+复查日期：2026-07-08
+
+复查结论保持：这是“教程容器 shader”，不是单纯 raymarching demo。Image pass 故意只暴露一个可编辑 `_mainImage()`，Buffer A 则负责整套教程系统：最终答案注释、正文分页、按钮、示意图、预览框、鼠标状态和页面状态。
+
+教学拆解建议按两条线讲：
+
+- Raymarching 学习线：Buffer A 顶部注释给出最终代码，从 `Sphere()` 到 `Scene()`，再到相机 ray、100 步 sphere tracing、差分法线、Lambert 光照、环境光和 gamma。这个路线适合作为最小 SDF ray marcher 教程。
+- 教程 UI 工程线：`text[]` 存压缩字符，`lines[]` 存每行字符范围/缩进/颜色，`pages[]` 存分页起止；`WallOfText()` 读取字体 atlas 绘字，`Button()` 处理翻页和缩放按钮，`RayLaunchDiagram()` / `SphereMarchDiagram()` 画概念示意。
+- 状态存储线：Buffer A 的前几个像素保存 frame、last mouse、page number 和按钮 click times。Image pass wrapper 从 `iChannel3` 读取 frame，把用户 `_mainImage()` 输出裁进预览框，再把 Buffer A 的 UI alpha overlay 混上去。
+
+源码复核补充：
+
+- `mainImage(out vec4 o, vec2 u)` 这行 wrapper 是关键：`_mainImage(o, u*s.zw-s.xy)` 让用户 shader 在教程预览框坐标系中运行；`o=mix(o,t,t.a)` 让 UI 可以盖在用户结果上。
+- `page += pageUpClickTime == 0. ? -1. : pageDownClickTime == 0. ? 1. : 0.` 说明翻页完全由 shader buffer 状态驱动，没有 DOM 或外部脚本。
+- 第 3 页显示 `RayLaunchDiagram()`，第 5 页显示 `SphereMarchDiagram()`，教程不是纯文字，而是在 shader 内同步画概念图。
+- 字体依赖外部 atlas，前端/本地 viewer 若缺这张纹理，会让教程主体不可读，即使用户预览框仍能显示。
+
+学习定位：
+
+- 适合放在“读 ShaderToy 工程、教程容器与最小 ray marcher”章节。
+- 对 AI 检索很有价值的关键词是：interactive shader tutorial、editable mainImage wrapper、buffer UI overlay、packed text in uint arrays、page state buffer、sphere tracing diagram、minimal SDF ray marcher。
+- 后续可以把它拆成两个知识条目：一条讲 ray marcher 学习路线，一条讲“如何在 shader 里做交互式教程界面”。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/MdBfRK-_SH17C_Let_s_Make_A_Ray_Marcher.md`

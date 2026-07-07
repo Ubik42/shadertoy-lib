@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:29:42.264Z",
+  "generated_at": "2026-07-07T16:32:58.879Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -86618,6 +86618,7 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "lighting-materials",
+        "postprocessing",
         "multi-pass-feedback",
         "interaction-game-ui",
         "texture-media",
@@ -113022,9 +113023,11 @@
       "document_path": "curation/deep-generated/shaders/WdlyWs-Voxel_Cone_Tracing.md",
       "likes": 127,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
+        "path-tracing",
         "multi-pass-feedback",
         "interaction-game-ui",
         "texture-media"
@@ -121125,7 +121128,9 @@
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
+        "space-energy",
         "interaction-game-ui",
+        "texture-media",
         "visual-composition"
       ],
       "primary_chapter": "geometry.voxel-grid",

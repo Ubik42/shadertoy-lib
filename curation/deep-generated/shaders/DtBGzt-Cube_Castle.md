@@ -59,6 +59,33 @@ Pass 结构如下：
 - 把 Buffer A/B 的数据编码画成流程图，方便前端知识库展示。
 - 复查雪/随机天气分支是否在当前运行中可见。
 
+## 二次复查记录
+
+复查日期：2026-07-08
+
+复查结论保持：这是“程序生成数据层 + 体素 DDA 渲染层”分离得很清楚的工程样本。它的学习重点不是城堡外观，而是如何先把建筑语义烘进 Buffer A/B，再让 Buffer C 像小型体素引擎一样负责相机、DOF、AO、阴影和帧积累。
+
+教学拆解建议按 pass 讲：
+
+- Common 只放稳定全局参数和 hash：`blockSize = 4`、`blockHeight = 5`、`maxFloor = 7`，保证生成层和渲染层共享同一套格子尺度。
+- Buffer A 生成粗高度场。`run(pos)` 用 20 个随机矩形块叠加楼层高度，再强制中心区域达到最高层；第 `(0,0)` 像素存雪、分辨率 hash、积累帧数和 restart flag，第 `(0,1)` 附近存旗帜位置。
+- Buffer B 把高度场变成建筑语义。`buildWindow()` 编码窗户大小、起始层和间隔；`run(pos)` 根据邻近 block 判断外墙、屋顶、庭院树、随机树冠、旗杆和旗面，最后返回 `vec4(height, window, roof - tree, flag)`。
+- Buffer C 才做渲染。`scene()` 读取 Buffer B 判断 castle/window/roof/tree/flag 是否占用体素，`voxelColor()` 按语义给材质色，`castRay()` 用 DDA 在整数格子里前进，`pass()` 加 AA jitter、景深采样、AO 半球射线和阴影射线。
+- Image pass 只做 `pow(texture(Buffer C), 0.45)` 之类的最终显示，因此整套作品的工程核心都在 A/B/C。
+
+源码复核补充：
+
+- `frame.z = mix(1.0, frame.z + 1.0, restart)` 是历史积累计数；Buffer C 用 `mix(oldColor, color, 1.0 / frame.z)` 做 progressive average。
+- 点击或分辨率变化会让 `restart < 0.5`，Buffer A/B 重新生成城堡数据，同时 Buffer C 的积累从 1 开始，避免旧城堡残影。
+- `snow = frame.x > 0.5` 不是独立 pass，而是 Buffer C 在 `voxelHit()` 和 `voxelColor()` 中把上方一层当雪覆盖。
+- `roof - tree` 用一个通道同时编码屋顶和树：正值偏屋顶高度，负值偏树高度，这是典型的 shader buffer 语义压缩。
+
+学习定位：
+
+- 适合放在“程序建筑与体素 DDA”章节，也适合作为“多 buffer 数据管线”案例。
+- 对 AI 检索很有价值的关键词是：procedural castle generation、heightfield buffer、semantic voxel buffer、DDA traversal、progressive accumulation、depth of field sampling、ambient occlusion rays、shader data layout。
+- 后续教学页应先画 Buffer A/B 的数据流，再讲 DDA；否则读者会误以为城堡是硬编码模型。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/DtBGzt-Cube_Castle.md`

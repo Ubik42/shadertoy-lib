@@ -58,6 +58,32 @@ Pass 结构如下：
 - 把 cubemap face 的 voxel/mipmap 布局画成示意图，便于 AI 检索时解释。
 - 与 GI、voxelization、cone tracing、SDF scene storage 条目建立交叉引用。
 
+## 二次复查记录
+
+复查日期：2026-07-08
+
+复查结论保持：这是“用 SDF 场景生成体素 mip，再用 cone tracing 查询间接光”的核心样本。它不是把主可见性也完全体素化；主射线仍由 `TraceRay()` 对 SDF 场景求第一交点，体素体主要服务于全局光照、反射和粗糙漫反射。
+
+教学拆解建议按两条路径讲：
+
+- 可见性路径：Common 的 `SDF()` 定义房间、发光墙、旋转发光体、球和 glossy plane；Image pass 的 `TraceRay(Pos, Dir, Pixel, iTime)` 仍用 sphere tracing 找到屏幕像素的真实表面、法线、颜色和材质。
+- 体素化路径：Cube A 只使用 cubemap 的 positive z face，把 64x40x64 左右的场景切片打包到 1024x1024 面上。`UV.y < 320` 是 LOD0，`UV.y > 320 && UV.y < 384` 是更高 mip 区域。
+- mip 生成路径：Mip1 直接从上一帧 cubemap 的 LOD0 采样平均；后续 mip 使用 temporal self-feedback 逐级平均。这个做法用 cubemap pass 模拟 3D texture + mip chain。
+- 光照查询路径：Image pass 的 `SampleMip0..5()` 和 `VoxelFetch()` 负责把 3D 体素坐标转回 cubemap UV，并在不同 LOD 之间插值；`Cone()` 根据 cone 半径决定 LOD，粗糙反射会越走越宽；`Cone60()` 则用少量固定级别采样近似漫反射半球。
+
+源码复核补充：
+
+- Buffer A 前六个像素分别存鼠标、视角角度、视角向量、玩家位置、太阳角和太阳方向；WASD 移动，Shift 加速，`,` / `.` 调太阳角度。
+- `DF.Mat` 同时承担材质粗糙/镜面语义：`Mat == 2` 是 emissive，`Mat < 1` 进入 specular cone，其他进入 diffuse cone 组。
+- `Cone()` 中 `sD=max(1.,t*CR)` 和 `Lod=log2(sD)` 是 cone tracing 的关键：越远采样 footprint 越大，自动转向更粗 mip。
+- `VoxelFetch60()` 在边界处乘以 `Box()` 衰减，避免体素体边缘 clamp 后出现硬伪影。
+
+学习定位：
+
+- 适合放在“体素 GI / cone tracing / SDF 到 volume 缓存”章节，和普通 voxel DDA 几何渲染分开。
+- 对 AI 检索很有价值的关键词是：voxel cone tracing、SDF voxelization、cubemap volume storage、temporal mipmap、roughness cone radius、diffuse cone sampling、emissive voxel cache。
+- 迁移到真实引擎时应把 cubemap packing 改成 3D texture / voxel mip chain；保留“主射线精确求交 + 体素 mip 查询间接光”的架构。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/WdlyWs-Voxel_Cone_Tracing.md`

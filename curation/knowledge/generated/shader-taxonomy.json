@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:29:36.605Z",
+  "generated_at": "2026-07-07T16:32:54.717Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -56009,6 +56009,7 @@
           "shader-fundamentals",
           "raymarching-sdf",
           "lighting-materials",
+          "postprocessing",
           "multi-pass-feedback",
           "interaction-game-ui",
           "texture-media",
@@ -73885,9 +73886,11 @@
           "topic:raymarching-sdf"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "lighting-materials",
+          "path-tracing",
           "multi-pass-feedback",
           "interaction-game-ui",
           "texture-media"
@@ -79218,7 +79221,9 @@
           "lighting-materials",
           "postprocessing",
           "multi-pass-feedback",
+          "space-energy",
           "interaction-game-ui",
+          "texture-media",
           "visual-composition"
         ],
         "shadertoy_tags": [
