@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T13:41:07.530Z",
+  "generated_at": "2026-07-07T13:46:41.755Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "node_count": 118,
   "counts": {
@@ -48,22 +48,22 @@
       "visual.organic-character.creature-animal": 14,
       "visual.organic-character.human-face": 10,
       "visual.organic-character.skeleton-motion": 21,
-      "visual.postprocess-media": 92,
+      "visual.postprocess-media": 91,
       "visual.postprocess-media.bloom-glow": 10,
       "visual.postprocess-media.blur-dof-bokeh": 35,
       "visual.postprocess-media.color-tonemapping": 7,
-      "visual.postprocess-media.crt-vhs-glitch": 9,
+      "visual.postprocess-media.crt-vhs-glitch": 8,
       "visual.postprocess-media.pixel-ascii-lofi": 16,
       "visual.postprocess-media.watercolor-sketch-stylization": 15,
-      "visual.ui-game-education": 168,
+      "visual.ui-game-education": 169,
       "visual.ui-game-education.font-text": 35,
       "visual.ui-game-education.game": 11,
       "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 4,
-      "visual.ui-game-education.tutorial-reference": 112
+      "visual.ui-game-education.tutorial-reference": 113
     },
     "all_paths": {
-      "technique": 9200,
+      "technique": 9205,
       "technique.geometry": 1252,
       "technique.geometry.analytic-intersection": 165,
       "technique.geometry.curve-segment": 134,
@@ -87,12 +87,12 @@
       "technique.postprocess.chromatic-rgb-shift": 51,
       "technique.postprocess.crt-glitch-scanline": 34,
       "technique.postprocess.tonemapping": 220,
-      "technique.procedural-signal": 1422,
+      "technique.procedural-signal": 1424,
       "technique.procedural-signal.domain-warp": 41,
       "technique.procedural-signal.fbm": 204,
       "technique.procedural-signal.fractal-folding": 180,
-      "technique.procedural-signal.hash-random": 367,
-      "technique.procedural-signal.noise": 559,
+      "technique.procedural-signal.hash-random": 368,
+      "technique.procedural-signal.noise": 560,
       "technique.procedural-signal.voronoi-cellular": 71,
       "technique.rendering-material": 1430,
       "technique.rendering-material.normal-shadow-ao": 521,
@@ -111,10 +111,10 @@
       "technique.runtime.preview-issue": 46,
       "technique.runtime.visual-only": 75,
       "technique.runtime.volume-resource": 157,
-      "technique.state-simulation": 803,
+      "technique.state-simulation": 806,
       "technique.state-simulation.cellular-automata": 6,
-      "technique.state-simulation.feedback-buffer": 208,
-      "technique.state-simulation.fluid": 106,
+      "technique.state-simulation.feedback-buffer": 210,
+      "technique.state-simulation.fluid": 107,
       "technique.state-simulation.multi-pass": 291,
       "technique.state-simulation.particles": 86,
       "technique.state-simulation.reaction-diffusion": 9,
@@ -162,19 +162,19 @@
       "visual.organic-character.creature-animal": 14,
       "visual.organic-character.human-face": 10,
       "visual.organic-character.skeleton-motion": 21,
-      "visual.postprocess-media": 92,
+      "visual.postprocess-media": 91,
       "visual.postprocess-media.bloom-glow": 10,
       "visual.postprocess-media.blur-dof-bokeh": 35,
       "visual.postprocess-media.color-tonemapping": 7,
-      "visual.postprocess-media.crt-vhs-glitch": 9,
+      "visual.postprocess-media.crt-vhs-glitch": 8,
       "visual.postprocess-media.pixel-ascii-lofi": 16,
       "visual.postprocess-media.watercolor-sketch-stylization": 15,
-      "visual.ui-game-education": 168,
+      "visual.ui-game-education": 169,
       "visual.ui-game-education.font-text": 35,
       "visual.ui-game-education.game": 11,
       "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 4,
-      "visual.ui-game-education.tutorial-reference": 112
+      "visual.ui-game-education.tutorial-reference": 113
     }
   },
   "nodes": [
@@ -791,8 +791,8 @@
         "visual.postprocess-media.pixel-ascii-lofi",
         "visual.postprocess-media.color-tonemapping"
       ],
-      "primary_visual_count": 92,
-      "all_path_count": 92
+      "primary_visual_count": 91,
+      "all_path_count": 91
     },
     {
       "id": "blur-dof-bokeh",
@@ -824,8 +824,8 @@
       "depth": 2,
       "parent_path": "visual.postprocess-media",
       "children": [],
-      "primary_visual_count": 9,
-      "all_path_count": 9
+      "primary_visual_count": 8,
+      "all_path_count": 8
     },
     {
       "id": "watercolor-sketch-stylization",
@@ -874,8 +874,8 @@
         "visual.ui-game-education.interaction-demo",
         "visual.ui-game-education.tutorial-reference"
       ],
-      "primary_visual_count": 168,
-      "all_path_count": 168
+      "primary_visual_count": 169,
+      "all_path_count": 169
     },
     {
       "id": "font-text",
@@ -929,8 +929,8 @@
       "depth": 2,
       "parent_path": "visual.ui-game-education",
       "children": [],
-      "primary_visual_count": 112,
-      "all_path_count": 112
+      "primary_visual_count": 113,
+      "all_path_count": 113
     },
     {
       "id": "technique",
@@ -948,7 +948,7 @@
         "technique.runtime"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 9200
+      "all_path_count": 9205
     },
     {
       "id": "geometry",
@@ -1050,7 +1050,7 @@
         "technique.procedural-signal.fractal-folding"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 1422
+      "all_path_count": 1424
     },
     {
       "id": "hash-random",
@@ -1061,7 +1061,7 @@
       "parent_path": "technique.procedural-signal",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 367
+      "all_path_count": 368
     },
     {
       "id": "noise",
@@ -1072,7 +1072,7 @@
       "parent_path": "technique.procedural-signal",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 559
+      "all_path_count": 560
     },
     {
       "id": "fbm",
@@ -1303,7 +1303,7 @@
         "technique.state-simulation.cellular-automata"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 803
+      "all_path_count": 806
     },
     {
       "id": "multi-pass",
@@ -1325,7 +1325,7 @@
       "parent_path": "technique.state-simulation",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 208
+      "all_path_count": 210
     },
     {
       "id": "temporal-accumulation",
@@ -1347,7 +1347,7 @@
       "parent_path": "technique.state-simulation",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 106
+      "all_path_count": 107
     },
     {
       "id": "particles",

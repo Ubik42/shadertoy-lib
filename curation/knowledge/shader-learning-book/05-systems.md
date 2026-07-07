@@ -346,7 +346,7 @@
 | 序号 | Shader | 难度 | 角色 | 为什么读 | 文档 |
 |---:|---|---:|---|---|---|
 | 954 | BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | 5 | capstone | 一个在 Shadertoy 里实现完整 Battleship 玩法的交互 shader。Buffer A 把船只、棋盘、按钮、回合状态和最近射击编码为纹理状态，Image pass 读取这些状态并渲染 3D 舰船、海面、战争迷雾、火箭、爆炸、坐标和按钮 UI，是学习“shader 里做小游戏状态机”的代表条目。 | [doc](../../deep-generated/shaders/7dscD2-BattleShips.md) |
-| 556 | [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞... | 5 | capstone | 一个把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞进 Shadertoy 多 pass 的互动游戏 shader。它用纹理像素存储地图/实体状态，用 sector/sidedef trace 渲染关卡，并在 Image pass 合成低分辨率游戏画面与武器视图。 | [doc](../../deep-generated/shaders/lldGDr-_SH16C_Doom.md) |
+| 556 | [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid... | 5 | capstone | 这是一个把 Doom 式 2.5D 关卡、sector/sidedef 地图、实体系统、武器、敌人、门、HUD、地图和输入控制塞进 Shadertoy 的旗舰级游戏 shader。它的核心不是 SDF 场景，而是 Doom 风格的非 SDF sector trace：用墙段和 sector 拓扑决定玩家看到什么，再把实体、程序纹理、viewmodel 和 … | [doc](../../deep-generated/shaders/lldGDr-_SH16C_Doom.md) |
 | 891 | [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | 5 | reference | [SH18] Humanimation 是一个用硬编码动作采样点驱动的 SDF 人形舞蹈 shader。它通过 Buffer A 解码 mocap pin 位置，Buffer B 用胶囊和球体拼出可读角色，再由 Image pass 添加 bloom、glow 和径向模糊。适合作为“无模型资源角色动画”“姿态 buffer”“SDF 胶囊骨架”的学习样本。 | [doc](../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
 | 985 | SDF Texture Font / 高价值的 SDF 字体参考 | 3 | tutorial | 一个高价值的 SDF 字体参考。它不是只把字体贴到平面上，而是把字体 atlas 的 alpha distance field 用作三维距离函数，再把 G/B 梯度当成边缘法线修正。适合作为“字体贴图如何进入 raymarch 几何”的学习样例。 | [doc](../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md) |
 | 359 | Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | 5 | reference | 一个在 Shadertoy 内实现的 Win98 风格 GUI 框架。它用 buffer 像素地址保存 UI 状态和窗口数据，在 shader 中处理鼠标、窗口拖拽、按钮、复选框、滑块、滚动区域与 HSV 色盘，最终由 Image pass 合成背景、图片窗口和控件界面。 | [doc](../../deep-generated/shaders/Xs2cR1-Super_Shader_GUI_98.md) |
@@ -357,11 +357,11 @@
 | 255 | [SH17B] Pixel Shader Dungeon / 这是一个完整的 shader 回合制地牢游戏 | 5 | capstone | 这是一个完整的 shader 回合制地牢游戏。它把游戏状态编码进反馈 buffer 的少量 texel，用 Buffer A 更新规则和敌人回合，用 Buffer B 保存可变化地图，用 Buffer C/D 绘制背景和前景 sprite，最后在 Image pass 合成 fog-of-war、血条、经验、钥匙和日志。它的亮点不是某一个渲染公式，而是把“… | [doc](../../deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md) |
 | 326 | Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles... | 5 | capstone | 一个 Shadertoy 内的可玩 synthwave endless racer。它用反馈 buffer 存游戏状态和键盘输入，用 raymarch 渲染公路、车辆、coin 与网格地形，再通过单独 UI/后期 pass 合成标题、分数、色差、桶形畸变和音乐氛围。 | [doc](../../deep-generated/shaders/wtS3W3-Sunset_Drive_Unlimited.md) |
 | 378 | Marble Marcher: SE / 把 Marble Marcher 移植到 Shadertoy... | 5 | capstone | 一个把 Marble Marcher 移植到 Shadertoy 的多 buffer 游戏 shader。它用 SDF 分形做关卡和碰撞，用 buffer 保存键盘输入、物理与渲染状态，再用路径追踪/PBR 和文字菜单包装成可玩的互动作品。 | [doc](../../deep-generated/shaders/3lKyDR-Marble_Marcher_SE.md) |
-| 398 | [SH16C] Contra / 多 buffer 的完整 2D 横版游戏 shader | 5 | capstone | 一个多 buffer 的完整 2D 横版游戏 shader。它用纹理像素保存游戏状态，用 keyboard 输入驱动角色移动/射击/跳跃，用多个绘制 buffer 组合背景、精灵、UI 和 CRT 后期；本地自动截图未能进入可见游戏画面。 | [doc](../../deep-generated/shaders/XltGDr-_SH16C_Contra.md) |
+| 398 | [SH16C] Contra / 这是一个把 Contra 横版动作游戏压进 Shadertoy... | 5 | capstone | 这是一个把 Contra 横版动作游戏压进 Shadertoy 的多 pass 作品。它用 Buffer A 的固定像素保存玩家、敌人、子弹、Boss、桥和关卡状态，用 keyboard 驱动移动、跳跃、趴下、潜水和射击，用三个渲染 buffer 分层绘制背景、角色、特效和 UI，最后在 Image pass 加 CRT 后期。学习价值主要在“如何在没有脚… | [doc](../../deep-generated/shaders/XltGDr-_SH16C_Contra.md) |
 | 510 | Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert... | 5 | capstone | 一个把完整 Candy Crush 式消除游戏塞进 Shadertoy 多 pass 的案例。它用 Buffer A 当游戏内存和状态机，Buffer B 并行检测横纵匹配，Buffer C 聚合全局匹配结果，Image pass 绘制糖果、棋盘、背景和 UI。适合学习 Shadertoy 中如何用反馈 buffer 做交互游戏、棋盘逻辑和小型状态机。 | [doc](../../deep-generated/shaders/XdtSDH-Candy_Crush.md) |
 | 137 | Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma... | 5 | capstone | 一个在 Shadertoy 多 pass 中实现的完整 Pacman 小游戏。Buffer A 把地图、角色、幽灵、得分和生命都编码在纹理像素状态里并逐帧更新；Buffer B 用 SDF 绘制迷宫和角色；Image pass 对游戏画面做 CRT 扫描线和荧幕滤镜。 | [doc](../../deep-generated/shaders/Ms3XWN-Pacman_Game.md) |
 | 142 | Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例 | 5 | capstone | 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例。它把“输入与玩家状态”“近处体素缓存”“远处表面缓存”“体素 raycast 渲染”“游戏 UI”拆成多个 pass，用 RGBA 纹理保存世界和运行状态。它的教学价值不只是某个漂亮效果，而是展示复杂实时系统如何在 fragment shader 的限制下组织数据、拆分阶段、持久化状态并保持可交… | [doc](../../deep-generated/shaders/wsByWV-Voxel_game_Evolution.md) |
-| 447 | Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p... | 5 | capstone | 一个把 Crossy Road 简化成 Shadertoy 多 pass 游戏的作品。它用 buffer texel 当作 GPGPU 状态存储，Buffer A 跑游戏逻辑和输入，Buffer B 用 SDF raymarch 渲染等距低多边形世界，Image pass 再做 UI 和最终合成。 | [doc](../../deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md) |
+| 447 | Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade... | 5 | capstone | 这是一个把 Crossy Road 类型玩法改写成 Shadertoy 多 pass 游戏的作品。它用少量 buffer texel 保存玩家、分数、随机种子和状态机，用程序化 lane 生成雪地、冰路、水道、树、浮冰和移动危险物，用 tile-aware SDF raymarch 渲染等距低多边形世界，再由 Image pass 叠加标题和游戏 UI。学… | [doc](../../deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md) |
 | 630 | 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库 | 5 | reference | Cairo 风格 GLSL 2D 矢量绘图库。它在 fragment shader 中维护绘图上下文、路径距离场、渐变/纹理 source、抗锯齿 stroke/fill、变换栈和查询接口，用一个 demo 展示图表、文字、圆角矩形、曲线和发光形状。 | [doc](../../deep-generated/shaders/lslXW8-2D_Vector_Graphics_Library.md) |
 
 ### 本章完整索引
@@ -369,7 +369,7 @@
 | 序号 | Shader | 主章节 | 难度 | 角色 | 优先级 | 文档 |
 |---:|---|---|---:|---|---:|---|
 | 954 | BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 98 | [doc](../../deep-generated/shaders/7dscD2-BattleShips.md) |
-| 556 | [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 97 | [doc](../../deep-generated/shaders/lldGDr-_SH16C_Doom.md) |
+| 556 | [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 97 | [doc](../../deep-generated/shaders/lldGDr-_SH16C_Doom.md) |
 | 891 | [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 97 | [doc](../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
 | 985 | SDF Texture Font / 高价值的 SDF 字体参考 | Shader 内应用、小游戏、GUI 与文字系统 | 3 | tutorial | 96 | [doc](../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md) |
 | 359 | Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 96 | [doc](../../deep-generated/shaders/Xs2cR1-Super_Shader_GUI_98.md) |
@@ -380,11 +380,11 @@
 | 255 | [SH17B] Pixel Shader Dungeon / 这是一个完整的 shader 回合制地牢游戏 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../../deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md) |
 | 326 | Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../../deep-generated/shaders/wtS3W3-Sunset_Drive_Unlimited.md) |
 | 378 | Marble Marcher: SE / 把 Marble Marcher 移植到 Shadertoy... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../../deep-generated/shaders/3lKyDR-Marble_Marcher_SE.md) |
-| 398 | [SH16C] Contra / 多 buffer 的完整 2D 横版游戏 shader | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../../deep-generated/shaders/XltGDr-_SH16C_Contra.md) |
+| 398 | [SH16C] Contra / 这是一个把 Contra 横版动作游戏压进 Shadertoy... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../../deep-generated/shaders/XltGDr-_SH16C_Contra.md) |
 | 510 | Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../../deep-generated/shaders/XdtSDH-Candy_Crush.md) |
 | 137 | Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 94 | [doc](../../deep-generated/shaders/Ms3XWN-Pacman_Game.md) |
 | 142 | Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 94 | [doc](../../deep-generated/shaders/wsByWV-Voxel_game_Evolution.md) |
-| 447 | Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 94 | [doc](../../deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md) |
+| 447 | Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 94 | [doc](../../deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md) |
 | 630 | 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 94 | [doc](../../deep-generated/shaders/lslXW8-2D_Vector_Graphics_Library.md) |
 | 643 | GLSL Auto Tetris / GPU framebuffer Tetris 状态机 shader | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 94 | [doc](../../deep-generated/shaders/3dlSzs-GLSL_Auto_Tetris.md) |
 | 723 | Procedural Swords / 完整的像素剑生成管线 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 94 | [doc](../../deep-generated/shaders/slBXWc-Procedural_Swords.md) |

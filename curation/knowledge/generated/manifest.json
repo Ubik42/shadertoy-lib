@@ -45,7 +45,7 @@
       "unsupported-volume": 0
     },
     "status_counts": {
-      "reviewed_code_local_preview_issue": 13,
+      "reviewed_code_local_preview_issue": 12,
       "reviewed_code_local_preview_issue_cc_by_nc_sa_3": 1,
       "reviewed_code_local_preview_issue_production_sky": 1,
       "reviewed_code_local_preview_issue_restricted_source": 1,
@@ -53,7 +53,7 @@
       "reviewed_code_preview_failed": 4,
       "reviewed_code_preview_failed_cc0": 1,
       "reviewed_code_preview_failed_restricted": 1,
-      "reviewed_code_preview_limited": 11,
+      "reviewed_code_preview_limited": 9,
       "reviewed_code_render_failed": 1,
       "reviewed_code_render_input_limited": 1,
       "reviewed_code_render_limited": 3,
@@ -94,15 +94,18 @@
       "reviewed_visual_and_code_cheap_sdf_curvature": 1,
       "reviewed_visual_and_code_cloudy_tunnel_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_codegolf_waveform": 1,
+      "reviewed_visual_and_code_contra_sprite_game": 1,
       "reviewed_visual_and_code_cool_lake_refraction": 1,
       "reviewed_visual_and_code_coord_system_intersection_mit": 1,
       "reviewed_visual_and_code_crater_planet_buffer": 1,
       "reviewed_visual_and_code_creation_stone_density_feedback": 1,
       "reviewed_visual_and_code_creepy_mountains_2d": 1,
+      "reviewed_visual_and_code_crossy_sdf_game": 1,
       "reviewed_visual_and_code_crt_multipass_tutorial": 1,
       "reviewed_visual_and_code_crt_screen_pipeline": 1,
       "reviewed_visual_and_code_cubemap_precompute": 1,
       "reviewed_visual_and_code_digital_tunnel_cc_by_3": 1,
+      "reviewed_visual_and_code_doom_sector_engine": 1,
       "reviewed_visual_and_code_elevated_coast_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_eroded_terrain_noise_mit_mixed": 1,
       "reviewed_visual_and_code_escherwave_feedback": 1,
@@ -261,7 +264,7 @@
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 839
+        "count": 842
       },
       {
         "id": "cc_by_nc_sa",
@@ -276,7 +279,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 478
+        "count": 479
       },
       {
         "id": "raymarching-sdf",
@@ -301,12 +304,12 @@
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 249
+        "count": 250
       },
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 766
+        "count": 767
       },
       {
         "id": "path-tracing",
@@ -361,7 +364,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 627
+        "count": 626
       }
     ],
     "pass_types": [

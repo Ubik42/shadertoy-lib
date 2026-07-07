@@ -6,44 +6,72 @@ name: "[SH16C] Contra"
 author: knarkowicz
 source_url: https://www.shadertoy.com/view/XltGDr
 local_folder: assets/love-top-1000/000189-XltGDr-_SH16C_Contra
+thumbnail: assets/love-top-1000/000189-XltGDr-_SH16C_Contra/thumbnail.jpg
 render_sample: artifacts/render-samples/XltGDr-_SH16C_Contra.png
-deep_status: reviewed_code_preview_limited
+draft_source: manual_code_visual_review
+deep_status: reviewed_visual_and_code_contra_sprite_game
 ```
 
 ## 视觉判断
 
-本地截图几乎全黑，只能确认预览管线输出了画布和 pass 标签。它依赖四个 buffer、keyboard、musicstream 和跨帧游戏状态；自动截图没有触发可见标题/关卡画面，因此不能用该 PNG 判断最终视觉。
+缩略图展示的是一个 NES/FC 气质很强的 Contra 横版关卡：深色夜空、绿色丛林、蓝色水面、岩石平台、持枪主角、敌兵、桥和关卡卷轴都已经成形。它不是“像素风滤镜”，而是直接用 shader 函数手写了大量低分辨率 sprite，再通过后期 CRT 曲面、扫描线、色差和暗角让画面更像老电视。
 
-结合代码与原描述，这不是普通视觉 shader，而是 Shadertoy 里的可玩 Contra 风格横版游戏。
+本地自动截图几乎全黑，只能证明离线预览没有走到可见游戏帧。这个 shader 依赖 keyboard、musicstream、Buffer A feedback 和多帧状态初始化；没有按键推进时，自动采样很容易停在空状态或标题前后。评价它必须看缩略图、元数据和源码，而不是只看这张黑屏 render sample。
 
 ## 代码理解
 
-项目规模很大，约 3600 行。Buffer A 是游戏状态更新器：从前一帧读取 `txPlayer`、`txGameState`、敌人、子弹、桥、boss 等状态，采样 keyboard 获取方向、射击、跳跃，执行碰撞、出生、受击、武器和关卡状态机，最后用 `StoreValue` 把状态写回指定像素。
+这是一个完整横版动作游戏，而不是单 pass 视觉 demo。Buffer A 是核心状态机，固定 texel 被当作小型 ECS 表使用：`txPlayer` 存位置和跳跃信息，`txPlayerState` 存站立/趴下/跳跃/落水等动作状态，`txPlayerDir` 存朝向和无敌时间，`txPlayerWeapon` 存武器、冷却、射速和子弹数量，后面还有相邻 texel 用于士兵、狙击手、玩家子弹、敌方子弹、爆炸、命中、炮台、道具、Boss 核心/炮管/子弹、桥和 `txGameState`。
 
-Buffer B/C/D 分层绘制背景、角色/敌人和 UI/特效。源码中有大量 `Sprite*` 函数，包括地形、丛林、桥、士兵、炮台、Boss、子弹、爆炸、Game Over/Victory 等。Image pass 只从最终 buffer 取样，并通过 `CRTCurveUV`、色差和暗角做 CRT 屏幕效果。
+每一帧 Buffer A 先从上一帧读取这些 texel，再读取键盘方向、A/Q 射击、S/W 跳跃。角色逻辑会根据当前是否在水中、是否趴下、是否跳跃、是否落下、是否碰撞桥面或地形来更新动作；相机在玩家过屏幕中线后滚动；射击逻辑会检查现有玩家子弹槽位，找到空槽后写入新子弹；敌兵、狙击手、炮台和 Boss 也按固定槽更新。碰撞不是黑盒物理，而是显式的矩形/点测试：玩家子弹打敌人、敌人子弹打玩家、玩家拾取道具、Boss 部件受击、桥爆炸等都写在状态更新器里。
+
+Buffer B/C/D 把游戏画面拆成传统 2D 游戏管线。Buffer B 更偏背景和大场景，例如丛林、桥、岸线、Boss 场景底层；Buffer C 绘制人物、敌兵、炮台和动作 sprite，源码里有大量 `SpriteBill*`、`SpriteSoldier`、`SpriteSniper`、`SpriteTurret`、`SpriteWaterCircle` 这类手写像素函数；Buffer D 继续叠加子弹、爆炸、道具、生命、Stage / Game Over / Victory 字样等前景和 UI。Image pass 很薄，只读取最终 Buffer D，再做 `CRTCurveUV`、通道偏移、扫描线和暗角。
 
 ## 重写简介
 
-一个多 buffer 的完整 2D 横版游戏 shader。它用纹理像素保存游戏状态，用 keyboard 输入驱动角色移动/射击/跳跃，用多个绘制 buffer 组合背景、精灵、UI 和 CRT 后期；本地自动截图未能进入可见游戏画面。
+这是一个把 Contra 横版动作游戏压进 Shadertoy 的多 pass 作品。它用 Buffer A 的固定像素保存玩家、敌人、子弹、Boss、桥和关卡状态，用 keyboard 驱动移动、跳跃、趴下、潜水和射击，用三个渲染 buffer 分层绘制背景、角色、特效和 UI，最后在 Image pass 加 CRT 后期。学习价值主要在“如何在没有脚本运行时、没有外部 sprite 图集的 GLSL 环境里搭一个 2D 游戏循环”。
+
+## 教学拆解
+
+### 1. 固定 texel 表就是 shader 里的游戏内存
+
+Shadertoy 没有常规 CPU 侧对象，也没有数组式可变对象池。作者把 Buffer A 的少量像素当作地址固定的内存表：第 0 个 texel 是玩家位置，第 1 个 texel 是玩家状态，第 8 列是玩家子弹槽，第 9 列是敌方子弹槽，后面继续放炮台、道具、Boss 和桥。这样做的好处是非常直接，调试时只要知道 texel 坐标就能追踪某个实体；代价是扩展性差，实体数量和字段布局都被写死。
+
+### 2. 为什么这比普通像素动画复杂
+
+普通像素风 shader 只要根据时间画几帧动画。Contra 需要处理输入、相机、地形支撑、水面状态、趴下、跳跃、射击方向、无敌时间、子弹槽复用、敌人出生、敌人受击、Boss 阶段和胜负状态。所有这些都必须在 fragment shader 中通过上一帧 buffer 回读完成。这里的关键不是某个漂亮函数，而是“每帧读旧状态、计算新状态、写回固定 texel”的循环。
+
+### 3. Sprite 函数承担了素材库角色
+
+它没有模型资源，也没有外部 sprite sheet。源码里的 `Sprite*` 函数就是素材库：每个函数根据局部坐标和动画帧返回像素颜色或透明度。角色站立、跑步、跳跃、趴下、在水中、敌兵姿态、炮台、爆炸和 UI 字样都由这些函数生成。这种方式很适合 Shadertoy 比赛，因为作品可完全自包含；对正常项目来说，维护成本会很高，但它展示了“程序化 sprite atlas”可以做到什么程度。
+
+### 4. 多 buffer 分层接近真实 2D 渲染流水线
+
+把背景、角色、特效和 UI 拆到不同 buffer，不只是为了代码整洁。它让每层可以使用不同的坐标、遮挡和后期关系：背景随相机滚动，角色按游戏状态绘制，子弹爆炸叠在前景，UI 固定在屏幕坐标。这个结构很像传统 2D 游戏引擎的 layer stack，只是这里每一层都是 fragment shader pass。
+
+### 5. CRT 后期为什么放在最后
+
+CRT 曲面和色差不应该污染游戏逻辑。Image pass 只拿最终画面做屏幕空间扭曲、通道偏移、暗角和扫描线，因此它可以独立替换。学习时要把“游戏内容生成”和“显示设备模拟”分开看：前者决定 Contra 是否可玩，后者只是让输出更像老电视。
 
 ## 可复用技巧
 
-- Shadertoy buffer 可以当作小型 ECS/状态表，用固定像素存储实体状态。
-- 游戏逻辑和渲染分 pass 拆开，能把复杂交互塞进纯 shader 环境。
-- `Sprite*` 函数手写像素图，是无外部贴图复刻复古游戏的可行方式。
-- CRT 后期独立放 Image pass，便于替换或关闭。
+- 用固定 texel schema 做状态表，适合少量实体、固定槽位、强演示性质的 Shadertoy 游戏。
+- 子弹和敌人可以用 slot pool 管理：每帧扫描空槽、写入新实体、死亡后清空槽。
+- 手写 sprite 函数能完全摆脱贴图依赖，但要把局部坐标、透明度和动画帧设计清楚。
+- 背景、实体、特效、UI、后期按 pass 分层，能避免大型 shader 变成一个不可读的 Image pass。
+- CRT、像素化、色差等显示效果放在最后一层，便于在教学中单独开关对比。
 
 ## 局限
 
-- 当前 render sample 不可信，只能记录为 preview limited。
-- 需要 keyboard、音乐和多帧状态初始化，静态自动截图很容易停在黑屏。
-- 代码巨大，后续若要深入应单独拆成“状态存储、输入、精灵绘制、后期”专题。
+- 当前 render sample 不可信，离线工具需要注入 Space/方向/射击等输入并连续跑多帧。
+- 固定 texel 布局很适合比赛作品，但不适合频繁扩容的通用游戏框架。
+- 程序化 sprite 的维护成本高，换皮或新增动画不如贴图工作流直观。
+- 这是复刻式横版游戏案例，不是物理、光照或材质 shader 的主线样本。
 
 ## 二次复查记录
 
-- 复查日期：2026-07-02
-- 队列原因：P0 来自 `reviewed_code_preview_limited`、keyboard、musicstream、多 pass feedback 和预览黑屏；它是完整游戏 shader，不能用静态 PNG 评估。
+- 复查日期：2026-07-07
+- 队列原因：keyboard、musicstream、多 pass feedback 和预览黑屏让静态截图失效；源码和缩略图确认它是完整横版游戏案例。
 - Pass / 状态结构：Buffer A 是横版游戏状态更新器，固定 texel 保存 `txPlayer`、`txPlayerState`、`txPlayerWeapon`、玩家/敌人子弹、士兵、狙击手、炮台、Boss、桥和 `txGameState`；Buffer B 画丛林、桥、岸线、Boss 背景；Buffer C 画角色、敌人和武器方向 sprite；Buffer D 画子弹、爆炸、道具、生命、Stage/Game Over/Victory UI；Image 只做最终 buffer 取样和 CRT 曲面/色差/暗角。
 - 资源判断：没有模型资源，也没有外部 sprite 图集；复古画面主要由大量 `Sprite*` 函数手写像素图。缺口报告里只有 SoundCloud musicstream，属于伴随音乐，不是视觉核心输入。
 - 当前预览问题：Buffer A 需要多帧初始化和按键触发，Image 又只显示最终 Buffer D；自动截图若未进入 `GAME_STATE_RUN`，会只看到黑屏或极少 UI。
-- 后续排查动作：拆成“Contra 状态 texel 表”“手写 sprite 图层”“CRT Image pass”三类知识条目；交互复测要注入方向/跳跃/射击键并从 Buffer D 抽帧。
+- 教学定位：放入“Shader 内 2D 游戏 / 固定 texel 状态表 / 程序化 sprite / CRT 后期”章节；交互复测要注入方向、跳跃和射击键并从 Buffer D 抽帧。

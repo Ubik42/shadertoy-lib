@@ -36,17 +36,17 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | 已深读，可直接学习（reviewed_visual_and_code_interactive_game_buffer） | 一个在 Shadertoy 里实现完整 Battleship 玩法的交互 shader。Buffer A 把船只、棋盘、按钮、回合状态和最近射击编码为纹理状态，Image pass 读取这些状态并渲染 3D 舰船、海面、战争迷雾、火箭、爆… | [doc](../../../deep-generated/shaders/7dscD2-BattleShips.md) |
+| #556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid... | 已深读，可直接学习（reviewed_visual_and_code_doom_sector_engine） | 这是一个把 Doom 式 2.5D 关卡、sector/sidedef 地图、实体系统、武器、敌人、门、HUD、地图和输入控制塞进 Shadertoy 的旗舰级游戏 shader。它的核心不是 SDF 场景，而是 Doom 风格的非 SD… | [doc](../../../deep-generated/shaders/lldGDr-_SH16C_Doom.md) |
 | #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | 已深读，可直接学习（reviewed_visual_and_code_humanimation_mocap_feedback） | [SH18] Humanimation 是一个用硬编码动作采样点驱动的 SDF 人形舞蹈 shader。它通过 Buffer A 解码 mocap pin 位置，Buffer B 用胶囊和球体拼出可读角色，再由 Image pass 添加… | [doc](../../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
 | #359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | 已深读，可直接学习（reviewed_visual_and_code） | 一个在 Shadertoy 内实现的 Win98 风格 GUI 框架。它用 buffer 像素地址保存 UI 状态和窗口数据，在 shader 中处理鼠标、窗口拖拽、按钮、复选框、滑块、滚动区域与 HSV 色盘，最终由 Image pas… | [doc](../../../deep-generated/shaders/Xs2cR1-Super_Shader_GUI_98.md) |
 | #776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo... | 已深读，可直接学习（reviewed_visual_and_code_c64_basic_keyboard） | 一个在 Shadertoy buffer 中实现的简化 Commodore 64 BASIC。Buffer A 同时保存字符屏幕、光标、程序行、解析状态和键盘输入；Image pass 用内置 8x8 字模和 C64 调色板渲染蓝底终端。 | [doc](../../../deep-generated/shaders/Xs3XW4-Commodore_64.md) |
 | #952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器 | 已深读，可直接学习（reviewed_visual_and_code_shader_cnn_app） | Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游戏状态和鼠标绘制输入，用 Buffer B/C/D 将 28x28 画布送入硬编码卷积网络、池化、全连接和 softmax，再由 Image pass 同时绘… | [doc](../../../deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) |
 | #985 SDF Texture Font / 高价值的 SDF 字体参考 | 已深读，可直接学习（reviewed_visual_and_code_sdf_texture_font_cc0） | 一个高价值的 SDF 字体参考。它不是只把字体贴到平面上，而是把字体 atlas 的 alpha distance field 用作三维距离函数，再把 G/B 梯度当成边缘法线修正。适合作为“字体贴图如何进入 raymarch 几何”的学… | [doc](../../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md) |
 | #168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec... | 已深读，可直接学习（reviewed_visual_and_code_voxel_game_engine） | 一个在 Shadertoy 多 pass 中运行的微型 Minecraft-like 体素引擎。Buffer A 保存玩家输入、物理和选择状态，Buffer B 在二维反馈纹理里生成和维护三维 voxel 世界与光照，Buffer C 生… | [doc](../../../deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md) |
-| #213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo | 已深读，可直接学习（reviewed_visual_and_code） | 一个完整的 shader 车辆物理/拉力驾驶 demo。它用缓冲纹理保存刚体和轮胎状态，实时积分悬挂、碰撞、驱动和打滑，再用 raymarch 渲染地形、车辆、轮胎痕迹和后期，支持键盘驾驶与相机控制。 | [doc](../../../deep-generated/shaders/XdcGWS-Shader_Rally.md) |
 
 ### 横向比较顺序
 
-- 多 Pass 管线、反馈 Buffer 与时间累积：17 个。先读 #954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 多 Pass 管线、反馈 Buffer 与时间累积：17 个。先读 #954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 2D 形状函数、mask 与抗锯齿：16 个。先读 #630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#723 Procedural Swords / 完整的像素剑生成管线、#229 UI Test 5 / 科幻 HUD 组件实验 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 纹理、Cubemap、视频与外部媒体：8 个。先读 #985 SDF Texture Font / 高价值的 SDF 字体参考、#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#998 Easy Text in Shaders / 文字、UI 或交互游戏类 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 空间重复、镜像、折叠与分形距离估计：3 个。先读 #378 Marble Marcher: SE / 把 Marble Marcher 移植到 Shadertoy...、#456 Fractal Explorer DOF / 交互式分形浏览器、#125 Wythoff explorer / Wythoff 构造交互探索器，比较它们的几何入口、材质项、pass 分工和性能取舍。
@@ -56,12 +56,12 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞... | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞进 Shadertoy 多 pass 的互动游戏 shader。它用纹理像素存储地图/实体状态，用 sector/sidedef trace 渲染关卡，并在 Image p… | [doc](../../../deep-generated/shaders/lldGDr-_SH16C_Doom.md) |
-| #398 [SH16C] Contra / 多 buffer 的完整 2D 横版游戏 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个多 buffer 的完整 2D 横版游戏 shader。它用纹理像素保存游戏状态，用 keyboard 输入驱动角色移动/射击/跳跃，用多个绘制 buffer 组合背景、精灵、UI 和 CRT 后期；本地自动截图未能进入可见游戏画面。 | [doc](../../../deep-generated/shaders/XltGDr-_SH16C_Contra.md) |
-| #447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p... | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个把 Crossy Road 简化成 Shadertoy 多 pass 游戏的作品。它用 buffer texel 当作 GPGPU 状态存储，Buffer A 跑游戏逻辑和输入，Buffer B 用 SDF raymarch 渲染等距… | [doc](../../../deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md) |
 | #201 Clickable Starfield / 可点击的程序化星场/宇宙浏览 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个可点击的程序化星场/宇宙浏览 shader。它用缓冲保存相机状态和目标类型，支持从宇宙星系场点击进入星系，再点击恒星、云团或行星靠近；渲染端用分层坐标系和 voxel traversal 生成 galaxy field、star fi… | [doc](../../../deep-generated/shaders/XlcSDr-Clickable_Starfield.md) |
 | #765 96-bit 8x12 Font / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 96-bit 8x12 Font 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面… | [doc](../../../deep-generated/shaders/Mt2GWD-96-bit_8x12_Font.md) |
 | #968 Basic Color Picker / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Basic Color Picker 是一个以程序几何为核心的三维 shader。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、lighting / m… | [doc](../../../deep-generated/shaders/4cjBDc-Basic_Color_Picker.md) |
+| #187 vt220 coding at night edition / 复古 VT220 夜间编码 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个复古 VT220 夜间编码 shader。它先在缓冲里生成字符屏幕和动态内容，再在 Image pass 中把屏幕贴到弯曲 CRT 表面，并叠加外壳、反射、边缘和暗光，形成老式终端的实体感。 | [doc](../../../deep-generated/shaders/XdtfzX-vt220_coding_at_night_edition.md) |
+| #998 Easy Text in Shaders / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Easy Text in Shaders 是一个文字、UI 或交互游戏类 shader。代码结构属于 image + common，主要技术线索包括 lighting / material shading、audio / sound re… | [doc](../../../deep-generated/shaders/dsGXDt-Easy_Text_in_Shaders.md) |
+| #890 Shadertext proportional spacing / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Shadertext proportional spacing 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedura… | [doc](../../../deep-generated/shaders/4s3XDn-Shadertext_proportional_spacing.md) |
 
 本章学习目标：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：已深读 40，结构化草稿 13，其他生成/未知 6
+- 整理质量：已深读 43，结构化草稿 13，其他生成/未知 3
 
 高频辅助技术：
 
@@ -84,11 +84,11 @@
 | 技术实现/音视频与输入/纹理采样 | 32 |
 | 技术实现/状态与模拟/多 Pass 管线 | 29 |
 | 技术实现/音视频与输入/鼠标 | 25 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 23 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 24 |
 | 技术实现/音视频与输入/键盘 | 21 |
-| 技术实现/状态与模拟/反馈 Buffer | 19 |
+| 技术实现/状态与模拟/反馈 Buffer | 21 |
 | 技术实现/音视频与输入/音乐 FFT | 17 |
-| 技术实现/渲染与材质/法线_阴影_AO | 14 |
+| 技术实现/程序信号/Hash_随机 | 14 |
 
 ## 技术簇与合并阅读
 
@@ -101,7 +101,7 @@
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | 5 | 封顶 | Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固定行列里，并用 texelFetch() 当作结构化存储读写。；交互游戏可以把鼠标 ray… |
-| #556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞... | 5 | 封顶 | 大型互动 shader 可把静态表、状态页和渲染 pass 分离，避免所有逻辑挤在 Image 中。；Byte packing 和固定像素地址能在 Shadertoy buffe… |
+| #556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid... | 5 | 封顶 | 用 Common 定义跨 pass 数据访问 API，避免每个 buffer 重写地址和 unpack 逻辑。；用 sector/sidedef 表达室内 2.5D 关卡，是 S… |
 | #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | 5 | 参考 | 把骨骼或 mocap 关键点压缩成整数表，再在 buffer 中解码成实时姿态。；用少量 SDF 胶囊连接关节点，快速得到有动态可信度的人形。；把角色姿态、场景建模和后处理拆成不… |
 | #359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | 5 | 参考 | Shadertoy buffer 可以当作小型状态数据库，用固定像素地址保存 UI 状态。；交互控件要拆成数据层、事件处理、绘制层和最终合成层，否则复杂 UI 很快失控。；窗口像… |
 | #776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo... | 5 | 参考 | shader buffer 可以当字符显存和状态内存使用，不只是图像历史。；小型解释器可拆成显存、输入、解析、状态机和渲染 pass。；将 8x8 字模硬编码为 bitfield… |
@@ -205,7 +205,7 @@ Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固�
 
 **对照阅读**
 
-#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#142 Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例
+#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#142 Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例
 
 **边界与注意**
 
@@ -213,27 +213,27 @@ Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固�
 - 状态编码分散在多个固定行和宏里，可维护性比普通游戏代码差很多。
 - 代码量很大，适合作为“shader 游戏工程案例”学习，不适合直接复用为生产游戏架构。
 
-### #556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...
+### #556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...
 
 - 原站：https://www.shadertoy.com/view/lldGDr
 - 深读：[doc](../../../deep-generated/shaders/lldGDr-_SH16C_Doom.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 97
-- 整理质量：生成记录，待确认深度（reviewed_code_local_preview_issue）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、相机射线与解析几何求交、音频、鼠标、键盘与交互控制、SDF_Raymarching、键盘、鼠标、音乐 FFT、依赖音频
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_doom_sector_engine）
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、相机射线与解析几何求交、音频、鼠标、键盘与交互控制、SDF_Raymarching、键盘、鼠标、音乐 FFT、Hash_随机
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 13，keyboard 1，musicstream 1；预览 媒体缺失
 
 **为什么读它**
 
-一个把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞进 Shadertoy 多 pass 的互动游戏 shader。它用纹理像素存储地图/实体状态，用 sector/sidedef trace 渲染关卡，并在 Image pass 合成低分辨率游戏画面与武器视图。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+这是一个把 Doom 式 2.5D 关卡、sector/sidedef 地图、实体系统、武器、敌人、门、HUD、地图和输入控制塞进 Shadertoy 的旗舰级游戏 shader。它的核心不是 SDF 场景，而是 Doom 风格的非 SDF sector trace：用墙段和 sector 拓扑决定玩家看到什么，再把实体、程序纹理、viewmodel 和 UI 合成成低分辨率游戏画面。
 
 **做法拆解**
 
-这是一个超大规模多 pass 互动游戏 shader：Common、Buffer A/B/C/D 和 Image 都参与运行，源码总量远超普通视觉 demo。注释说明它来自 ShaderToy 2016 competition Part C，支持开始、移动、转向、开门、射击、跑步、地图、鼠标视角和 Y 轴反转等控制。 Common 层定义了键盘输入、byte packing、状态读写、地图结构、sector/sidedef、点所在 sector 查询和 Map_Trace。Map_Trace 不是普通 SDF march，而是沿 Doom 式 sector/sidedef 拓扑穿行，处理墙、地板、天花、门、动画 sector 和纹理编号。它相当于把 Doom 地图格式压进纹理像素和 GLSL 数据函数里。 Buffer A 承担静态数据页：地图信息、sector、sidedef、实体出生点、字体、消息和网格数据都由 MainData 写到特定像素。运行时还会更新门、动态 sector 高度和灯光。Buffer C 是游戏逻辑核心，读取键盘/鼠标控制，处理 game state、玩家移动、武器、开火、伤害、拾取、怪物 AI、火球、桶爆炸、碰撞、消息和重启/胜利状态。 Image pass 负责最终画面。它读取地图和状态通道，做低分辨率 320x200/4:3 的 Doom 视图、HUD、武器 viewmodel、文字消息、地图和前端淡入淡出。Scene_Trace 还用 SDF raymarch 渲染手中武器模型，使 2.5D 地图渲染和局部 3D viewmodel 混合在一个 Shadertoy 里。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘、技术实现/音视频与输入/鼠标 是…
+这是一个超大规模多 pass 互动游戏 shader，源码量远超普通视觉 demo。它支持方向键转向、WASD 移动、Space 射击、Enter/F 开门、Shift 奔跑、Alt 横移、L 鼠标视角、I 反转 Y、Tab 地图等输入。也就是说，它不仅画 Doom 风格墙面，而是在 shader 内实现了玩家、地图、门、敌人、武器、拾取、HUD、消息和胜负状态。 Common 层是全工程的 API。它定义键盘读取、byte packing、LoadVec4 / StoreVec4、地址映射、GameState_Read/Store，以及 Doom 式地图结构：Sector 负责地板高度、天花高度、光照和纹理编号；SideDef 负责墙段端点、长度、连接到哪个 next sector、上下中墙纹理和 flags。Map_Trace 不是 SDF raymarch，而是沿 sector/sidedef 拓扑穿行，判断 ray 何时撞到实墙、何时穿过 portal 到相邻 sector、何时命中上下墙或门。 Buffer A 承担静态数据页和部分动态地图状态。地图信息、sector、sidedef、实体出生点、字体、消息、纹理数据和加速网格都由函数写到指定像素。运行时还会更新门、动态 sector 高度和灯光。Buffer C 是主逻辑核心，读取键盘/鼠标，处理 game state、玩家移动、武器、开火、伤害、拾取、怪物 AI、火球、桶爆炸、碰撞、消息、死亡、重启和胜利。 实体系统同样被纹理化。一个 entity 会占用多行/多个 vec4，字段包括 id、类型、子类型、sector、位置、朝向、速度、生命、护甲、武…
 
 **独特亮点**
 
-大型互动 shader 可把静态表、状态页和渲染 pass 分离，避免所有逻辑挤在 Image 中。；Byte packing 和固定像素地址能在 Shadertoy buffer 间实现持久状态。；Doom 式 sector trace 是学习非 SDF 关卡渲染的好样本。；HUD、字体、消息系统也可以完全程序化写入 texture buffer。
+用 Common 定义跨 pass 数据访问 API，避免每个 buffer 重写地址和 unpack 逻辑。；用 sector/sidedef 表达室内 2.5D 关卡，是 SDF 之外很重要的 shader 渲染路线。；Byte packing、固定地址和实体槽位结合，可以在 Shadertoy buffer 间维护复杂游戏状态。；关卡主体和 viewmodel 可以使用不同渲染范式：sector trace 负责空间，SDF 负责近景程序模型。；HUD、字体、消息、地图 overlay 也要当作系统设计，不要只在最终阶段临时画几行字。
 
 **学习动作**
 
@@ -243,17 +243,13 @@ Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固�
 
 **对照阅读**
 
-#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#326 Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#398 [SH16C] Contra / 多 buffer 的完整 2D 横版游戏 shader
+#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#326 Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#398 [SH16C] Contra / 这是一个把 Contra 横版动作游戏压进 Shadertoy...
 
 **边界与注意**
 
 - 本地自动截图没有验证到可玩画面，当前记录以源码阅读为准。
 - 依赖键盘/鼠标交互和多 buffer 状态初始化，普通静态预览容易停在黑色或前端状态。
-- 工程复杂度极高，更适合作为 Shadertoy 状态机/游戏系统案例，而不是直接复用的小技巧。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
+- 工程复杂度极高，不适合作为新手照抄模板，更适合作为“shader 内游戏引擎”拆解对象。
 
 ### #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...
 
@@ -285,7 +281,7 @@ Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固�
 
 **对照阅读**
 
-#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#456 Fractal Explorer DOF / 交互式分形浏览器、#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#187 vt220 coding at night edition / 复古 VT220 夜间编码 shader
+#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#456 Fractal Explorer DOF / 交互式分形浏览器、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#187 vt220 coding at night edition / 复古 VT220 夜间编码 shader
 
 **边界与注意**
 
@@ -474,7 +470,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 
 **对照阅读**
 
-#142 Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例、#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...
+#142 Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...
 
 **边界与注意**
 
@@ -512,7 +508,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 
 **对照阅读**
 
-#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...、#456 Fractal Explorer DOF / 交互式分形浏览器、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...
+#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...、#456 Fractal Explorer DOF / 交互式分形浏览器、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...
 
 **边界与注意**
 
@@ -550,7 +546,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 
 **对照阅读**
 
-#510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...、#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...
+#510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...
 
 **边界与注意**
 
@@ -588,7 +584,7 @@ Buffer A 可作为小型游戏状态内存，配合 keyboard 输入实现开始�
 
 **对照阅读**
 
-#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...、#398 [SH16C] Contra / 多 buffer 的完整 2D 横版游戏 shader、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...
+#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...、#398 [SH16C] Contra / 这是一个把 Contra 横版动作游戏压进 Shadertoy...、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...
 
 **边界与注意**
 
@@ -625,7 +621,7 @@ common.glsl 集中定义几何、颜色编码、PBR 和关卡基础函数。de_f
 
 **对照阅读**
 
-#125 Wythoff explorer / Wythoff 构造交互探索器、#456 Fractal Explorer DOF / 交互式分形浏览器、#556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...
+#125 Wythoff explorer / Wythoff 构造交互探索器、#456 Fractal Explorer DOF / 交互式分形浏览器、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...
 
 **边界与注意**
 
@@ -633,27 +629,27 @@ common.glsl 集中定义几何、颜色编码、PBR 和关卡基础函数。de_f
 - 多 buffer 状态依赖键盘和历史帧，静态文档无法完整证明稳定性。
 - 代码体量大，适合做深度案例，不适合作为普通生成模板直接复制。
 
-### #398 [SH16C] Contra / 多 buffer 的完整 2D 横版游戏 shader
+### #398 [SH16C] Contra / 这是一个把 Contra 横版动作游戏压进 Shadertoy...
 
 - 原站：https://www.shadertoy.com/view/XltGDr
 - 深读：[doc](../../../deep-generated/shaders/XltGDr-_SH16C_Contra.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 95
-- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_contra_sprite_game）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、键盘、音乐 FFT、纹理采样、色散_RGB Shift
 - Pass/Input：pass buffer 4，image 1；input buffer 7，keyboard 1，musicstream 1；预览 媒体缺失
 
 **为什么读它**
 
-一个多 buffer 的完整 2D 横版游戏 shader。它用纹理像素保存游戏状态，用 keyboard 输入驱动角色移动/射击/跳跃，用多个绘制 buffer 组合背景、精灵、UI 和 CRT 后期；本地自动截图未能进入可见游戏画面。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+这是一个把 Contra 横版动作游戏压进 Shadertoy 的多 pass 作品。它用 Buffer A 的固定像素保存玩家、敌人、子弹、Boss、桥和关卡状态，用 keyboard 驱动移动、跳跃、趴下、潜水和射击，用三个渲染 buffer 分层绘制背景、角色、特效和 UI，最后在 Image pass 加 CRT 后期。学习价值主要在“如何在没有脚本运行时、没有外部 sprite 图集的 GLSL 环境里搭一个 2D 游戏循环”。
 
 **做法拆解**
 
-项目规模很大，约 3600 行。Buffer A 是游戏状态更新器：从前一帧读取 txPlayer、txGameState、敌人、子弹、桥、boss 等状态，采样 keyboard 获取方向、射击、跳跃，执行碰撞、出生、受击、武器和关卡状态机，最后用 StoreValue 把状态写回指定像素。 Buffer B/C/D 分层绘制背景、角色/敌人和 UI/特效。源码中有大量 Sprite* 函数，包括地形、丛林、桥、士兵、炮台、Boss、子弹、爆炸、Game Over/Victory 等。Image pass 只从最终 buffer 取样，并通过 CRTCurveUV、色差和暗角做 CRT 屏幕效果。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/音视频与输入/键盘、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
+这是一个完整横版动作游戏，而不是单 pass 视觉 demo。Buffer A 是核心状态机，固定 texel 被当作小型 ECS 表使用：txPlayer 存位置和跳跃信息，txPlayerState 存站立/趴下/跳跃/落水等动作状态，txPlayerDir 存朝向和无敌时间，txPlayerWeapon 存武器、冷却、射速和子弹数量，后面还有相邻 texel 用于士兵、狙击手、玩家子弹、敌方子弹、爆炸、命中、炮台、道具、Boss 核心/炮管/子弹、桥和 txGameState。 每一帧 Buffer A 先从上一帧读取这些 texel，再读取键盘方向、A/Q 射击、S/W 跳跃。角色逻辑会根据当前是否在水中、是否趴下、是否跳跃、是否落下、是否碰撞桥面或地形来更新动作；相机在玩家过屏幕中线后滚动；射击逻辑会检查现有玩家子弹槽位，找到空槽后写入新子弹；敌兵、狙击手、炮台和 Boss 也按固定槽更新。碰撞不是黑盒物理，而是显式的矩形/点测试：玩家子弹打敌人、敌人子弹打玩家、玩家拾取道具、Boss 部件受击、桥爆炸等都写在状态更新器里。 Buffer B/C/D 把游戏画面拆成传统 2D 游戏管线。Buffer B 更偏背景和大场景，例如丛林、桥、岸线、Boss 场景底层；Buffer C 绘制人物、敌兵、炮台和动作 sprite，源码里有大量 SpriteBill*、SpriteSoldier、SpriteSniper、SpriteTurret、SpriteWaterCircle 这类手写像素函数；Buffer D 继续叠加子弹、爆炸、道具、生命、Stage / Game Over / Victory 字样等前景和…
 
 **独特亮点**
 
-Shadertoy buffer 可以当作小型 ECS/状态表，用固定像素存储实体状态。；游戏逻辑和渲染分 pass 拆开，能把复杂交互塞进纯 shader 环境。；Sprite* 函数手写像素图，是无外部贴图复刻复古游戏的可行方式。；CRT 后期独立放 Image pass，便于替换或关闭。
+用固定 texel schema 做状态表，适合少量实体、固定槽位、强演示性质的 Shadertoy 游戏。；子弹和敌人可以用 slot pool 管理：每帧扫描空槽、写入新实体、死亡后清空槽。；手写 sprite 函数能完全摆脱贴图依赖，但要把局部坐标、透明度和动画帧设计清楚。；背景、实体、特效、UI、后期按 pass 分层，能避免大型 shader 变成一个不可读的 Image pass。；CRT、像素化、色差等显示效果放在最后一层，便于在教学中单独开关对比。
 
 **学习动作**
 
@@ -663,17 +659,13 @@ Shadertoy buffer 可以当作小型 ECS/状态表，用固定像素存储实体�
 
 **对照阅读**
 
-#326 Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles...、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo
+#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#326 Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles...、#187 vt220 coding at night edition / 复古 VT220 夜间编码 shader、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...
 
 **边界与注意**
 
-- 当前 render sample 不可信，只能记录为 preview limited。
-- 需要 keyboard、音乐和多帧状态初始化，静态自动截图很容易停在黑屏。
-- 代码巨大，后续若要深入应单独拆成“状态存储、输入、精灵绘制、后期”专题。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/音视频与输入/键盘、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
+- 当前 render sample 不可信，离线工具需要注入 Space/方向/射击等输入并连续跑多帧。
+- 固定 texel 布局很适合比赛作品，但不适合频繁扩容的通用游戏框架。
+- 程序化 sprite 的维护成本高，换皮或新增动画不如贴图工作流直观。
 
 ### #510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...
 
@@ -705,7 +697,7 @@ Shadertoy buffer 可以当作小型 ECS/状态表，用固定像素存储实体�
 
 **对照阅读**
 
-#255 [SH17B] Pixel Shader Dungeon / 这是一个完整的 shader 回合制地牢游戏、#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#723 Procedural Swords / 完整的像素剑生成管线、#556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...
+#255 [SH17B] Pixel Shader Dungeon / 这是一个完整的 shader 回合制地牢游戏、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#723 Procedural Swords / 完整的像素剑生成管线、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...
 
 **边界与注意**
 
@@ -781,7 +773,7 @@ Common 定义所有状态纹理地址：Pacman 位置、下一移动方向、剩
 
 **对照阅读**
 
-#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...
+#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...
 
 **边界与注意**
 
@@ -789,27 +781,27 @@ Common 定义所有状态纹理地址：Pacman 位置、下一移动方向、剩
 - 源码规模很大，适合作为系统案例；如果学习者只想学单个水面或草地效果，应先拆子模块。
 - 它有明确的继承来源，应与原 [SH16C] Voxel Game 对比阅读，区分基础结构和后续扩展。
 
-### #447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...
+### #447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...
 
 - 原站：https://www.shadertoy.com/view/4dKXDG
 - 深读：[doc](../../../deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 94
-- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_crossy_sdf_game）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、SDF_Raymarching、键盘、音乐 FFT、纹理采样、Hash_随机
 - Pass/Input：pass buffer 2，image 1；input buffer 4，texture 2，keyboard 1，musicstream 1；预览 媒体缺失
 
 **为什么读它**
 
-一个把 Crossy Road 简化成 Shadertoy 多 pass 游戏的作品。它用 buffer texel 当作 GPGPU 状态存储，Buffer A 跑游戏逻辑和输入，Buffer B 用 SDF raymarch 渲染等距低多边形世界，Image pass 再做 UI 和最终合成。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+这是一个把 Crossy Road 类型玩法改写成 Shadertoy 多 pass 游戏的作品。它用少量 buffer texel 保存玩家、分数、随机种子和状态机，用程序化 lane 生成雪地、冰路、水道、树、浮冰和移动危险物，用 tile-aware SDF raymarch 渲染等距低多边形世界，再由 Image pass 叠加标题和游戏 UI。学习价值在于“如何让一个 endless tile game 的逻辑结构和 SDF 场景结构保持一致”。
 
 **做法拆解**
 
-这是一个完整游戏而不是单纯画面 demo。Buffer A 负责状态更新：用 kTexState1 到 kTexState5 的几个 texel 存 gGameState、状态时间、随机种子、当前/下一格坐标、移动计时、旋转、视觉坐标、死亡原因、分数和 framebuffer scale。LoadState/StoreState 把这些结构化状态映射到 buffer 像素，GameSetState、GameRestart、GameUpdate 根据键盘输入和场景 tile 行为推进标题、游戏中、死亡、重启四个状态。 Buffer B 是低分辨率场景渲染。它用 procedural chunk/tile 生成雪地、冰路、水面、障碍和 hazard，用 box SDF 拼出企鹅、雪橇、树等物体；Raymarch 是正交等距视角的 tile-aware marcher，后面接材质、AO、阴影和直接/间接光。Image pass 读取游戏状态和 Buffer B，叠加标题、分数、game over 文本等 UI，另有 musicstream 输入。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
+这是一个完整交互游戏而不是单纯 raymarch 画面。Buffer A 负责状态更新，用 kTexState1 到 kTexState5 的几个 texel 保存游戏状态：当前是标题/游戏中/死亡/重启、状态计时、随机种子、当前格与下一格坐标、移动计时、当前旋转与目标旋转、视觉坐标、死亡原因、分数和 framebuffer scale。LoadState / StoreState 把这些结构化字段映射到 buffer 像素，GameSetState、GameRestart、GameUpdate 再根据键盘和 tile 行为推进状态机。 程序化关卡以 lane/chunk 方式生成。GetSceneTileIndex(z) 把前进方向分成每 5 格一组的 chunk，再用噪声纹理和随机种子决定这一段是雪地、冰路还是水道。GetSceneTileBehaviour(loc) 把视觉 tile 转换成玩法语义：雪地里随机树木是 obstacle，水面上只有移动浮冰可站，否则是 water death，冰路上横向移动的 sled 是 hazard，超出道路宽度则是 out-of-screen。这样渲染和玩法共用一套 tile 坐标，但“看起来是什么”和“能不能站”被清晰分开。 Buffer B 是低分辨率等距场景渲染。它用 SDF/box 拼出企鹅、树、雪块、冰面、水面、雪橇和环境，Raymarch 采用正交等距相机，并且是 tile-aware：ray 接近 z 方向 tile 边界时会限制步长，避免一次跨过不同 tile 的 SDF 变化。后面接材质、AO、阴影、直接光和间接光。Image pass 读取 Buffe…
 
 **独特亮点**
 
-Shadertoy 游戏状态可以用固定 texel schema 保存，文档必须先列清每个 texel 的字段。；游戏逻辑、场景渲染、UI 合成拆成不同 pass，复杂度会比混在 Image pass 可控。；程序化 endless lane 可以把 tile 类型、行为和视觉 SDF 分开建模。；大型 shader 的学习重点不是逐行翻译，而是抽出状态机、pass 边界和数据布局。
+先定义固定 texel schema，再写 LoadState / StoreState，大型交互 shader 才能读得懂。；程序化 endless lane 要同时输出视觉类别和玩法行为，避免渲染和碰撞各写一套随机逻辑。；移动平台需要把玩家坐标纳入 tile 速度场，而不是只在死亡检测里判断是否安全。；SDF 低模物体适合格子化、等距、玩具感世界，box / capsule / sphere 组合就能覆盖大部分对象。；Tile-aware raymarch 可用于任何“分块条件 SDF”场景，减少跨 tile 步进造成的漏检。
 
 **学习动作**
 
@@ -819,17 +811,13 @@ Shadertoy 游戏状态可以用固定 texel schema 保存，文档必须先列�
 
 **对照阅读**
 
-#556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#326 Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles...
+#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#326 Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles...
 
 **边界与注意**
 
-- 本地预览编译失败，当前文档主要基于源码结构。
-- 代码量很大且重复了大量宏/状态定义，跨 renderer 移植风险高。
+- 本地预览编译失败，当前视觉判断以缩略图和源码结构为准。
 - 游戏依赖 keyboard、buffer feedback 和 musicstream，批量截图工具难以覆盖真实交互体验。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
+- SDF raymarch 对这类小场景很有表现力，但性能和兼容性不如常规 mesh/instancing 管线稳定。
 
 ### #630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库
 
@@ -899,7 +887,7 @@ GPU framebuffer Tetris 状态机 shader。它把每个 Tetris 棋盘压成 bit-p
 
 **对照阅读**
 
-#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo
+#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo
 
 **边界与注意**
 
@@ -937,7 +925,7 @@ Procedural Swords 是一个完整的像素剑生成管线。它把“形状生�
 
 **对照阅读**
 
-#154 Interactive thinks / 带内置滑杆的交互式体积噪声 shader、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果
+#154 Interactive thinks / 带内置滑杆的交互式体积噪声 shader、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果
 
 **边界与注意**
 
@@ -975,7 +963,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 
 **对照阅读**
 
-#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#890 Shadertext proportional spacing / 文字、UI 或交互游戏类 shader、#556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...
+#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#890 Shadertext proportional spacing / 文字、UI 或交互游戏类 shader、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...
 
 **边界与注意**
 
@@ -1051,7 +1039,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 
 **对照阅读**
 
-#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...、#723 Procedural Swords / 完整的像素剑生成管线
+#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...、#723 Procedural Swords / 完整的像素剑生成管线
 
 **边界与注意**
 
@@ -1405,7 +1393,7 @@ Basic Color Picker 是一个以程序几何为核心的三维 shader。代码结
 
 **对照阅读**
 
-#456 Fractal Explorer DOF / 交互式分形浏览器、#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#378 Marble Marcher: SE / 把 Marble Marcher 移植到 Shadertoy...
+#456 Fractal Explorer DOF / 交互式分形浏览器、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#378 Marble Marcher: SE / 把 Marble Marcher 移植到 Shadertoy...
 
 **边界与注意**
 
@@ -1443,7 +1431,7 @@ Basic Color Picker 是一个以程序几何为核心的三维 shader。代码结
 
 **对照阅读**
 
-#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...、#456 Fractal Explorer DOF / 交互式分形浏览器、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#398 [SH16C] Contra / 多 buffer 的完整 2D 横版游戏 shader
+#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...、#456 Fractal Explorer DOF / 交互式分形浏览器、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#398 [SH16C] Contra / 这是一个把 Contra 横版动作游戏压进 Shadertoy...
 
 **边界与注意**
 
@@ -1884,7 +1872,7 @@ Buffer A 负责 slider 管理。SLIDER_init 从上一帧第一个像素读取四
 
 **对照阅读**
 
-#723 Procedural Swords / 完整的像素剑生成管线、#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#456 Fractal Explorer DOF / 交互式分形浏览器、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...
+#723 Procedural Swords / 完整的像素剑生成管线、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#456 Fractal Explorer DOF / 交互式分形浏览器、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...
 
 **边界与注意**
 
@@ -2044,7 +2032,7 @@ Shadertoy 没有普通内存，但可以用小尺寸 buffer 纹理当游戏状�
 
 **对照阅读**
 
-#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#723 Procedural Swords / 完整的像素剑生成管线、#556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...
+#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#723 Procedural Swords / 完整的像素剑生成管线、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...
 
 **边界与注意**
 
@@ -2158,7 +2146,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **对照阅读**
 
-#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...、#772 UI Test 4 / 纯 GLSL 的科幻 HUD 组件库式 shader、#556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...
+#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...、#772 UI Test 4 / 纯 GLSL 的科幻 HUD 组件库式 shader、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...
 
 **边界与注意**
 
