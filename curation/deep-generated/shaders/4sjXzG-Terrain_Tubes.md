@@ -8,70 +8,103 @@ source_url: https://www.shadertoy.com/view/4sjXzG
 local_folder: assets/love-top-1000/000130-4sjXzG-Terrain_Tubes
 thumbnail: assets/love-top-1000/000130-4sjXzG-Terrain_Tubes/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_heightfield_tubes_terrain_deep
 draft_source: curation/generated/shaders/4sjXzG-Terrain_Tubes.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Terrain Tubes 主要归入 terrain-nature: 地形 / 自然景观；geometry-sdf-demo: 程序几何 / SDF 示例；abstract-pattern: 抽象图案 / 程序纹理。
+画面是高空飞行视角下的山地景观：雪线、岩石、植被和远处雾化山脊构成真实感自然地形；巨大的管状结构从山脉里穿出，像地质层、桥梁或外星管道一样横跨峡谷。它不是单纯地形 shader，也不是单纯 SDF 管道，而是把高度场地形和管状距离场融合在一起。
+
+这个 shader 的教学价值很高：它展示了“廉价噪声高度场 + 局部 SDF 结构 + 材质分层 + 飞行相机”怎样组合成完整自然场景。
 
 原始标签包括：procedural, 3d, distancefield, terrain。
 
 原始描述线索：Testing some super cheap cosine-based noise, and some random ideas on tubes.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
-
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；height-field: height-field / terrain tracing；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+这是 single image pass。它依赖 3 张本地纹理输入，用于地表细节、植被扰动和管道表面纹理。源码注释里有明确权利声明，适合作为学习分析和链接引用，不适合作为直接复用或训练素材。
 
 - GLSL 行数：363
 - GLSL 字节数：10198
-- 主要函数名：`calcNormalHigh`, `calcNormalMed`, `calcShadow`, `camPath`, `dome`, `interesct`, `mainImage`, `map`, `mapH`, `noi`, `setCamera`, `terrainHigh`, `terrainLow`, `terrainMed`, `tubes`, `tubesH`
+- 主要函数名：`noi`, `terrainLow`, `terrainMed`, `terrainHigh`, `tubes`, `tubesH`, `map`, `mapH`, `interesct`, `calcNormalHigh`, `calcNormalMed`, `calcShadow`, `camPath`, `dome`, `setCamera`, `mainImage`
+- 关键技术：高度场求交、SDF 管道、smooth min 融合、多级地形细节、地表材质分层、飞行相机、雾和后处理
 
-- bufferReads: 0
-- textureSamples: 14
-- loops: 4
-- noiseMentions: 0
-- raymarchMentions: 1
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+### 廉价 cosine 地形
 
-Pass 结构如下：
+`noi(p)` 没有使用 hash，也没有采样噪声纹理，而是用两个 cos 波合成一个非常便宜的周期噪声。`terrainLow`、`terrainMed`、`terrainHigh` 用同一套噪声函数做不同精度：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/e6e5631ce1237ae4c05b3563eda686400a401df4548d0f9fad40ecac1659c46c.jpg<br>3:texture /media/a/bd6464771e47eed832c5eb2cd85cdc0bfc697786b903bfd30f890f9d4fc36657.jpg<br>1:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | 0:4dfGRr |
+- `terrainLow` 只迭代 2 次，用于远距离和粗略高度判断。
+- `terrainMed` 迭代 6 次，用于主求交和阴影。
+- `terrainHigh` 迭代 7 次，并叠加纹理采样，用于近处法线和细节。
+
+这是一个很实用的性能分层：求交阶段用中等精度快速判断，最终着色时再补高频纹理。
+
+### 管道结构如何嵌进地形
+
+`tubes(pos, time)` 先用噪声轻微扭曲坐标，再用 `mod` 把空间分成周期单元。每个单元里计算一个近似圆截面的管道距离，并用 cos 对 x/y 做弯曲偏移。这样管道既有重复阵列感，又不会完全笔直。
+
+`tubesH` 会额外采样纹理，把管道表面压出条纹、裂纹和粗糙层。缩略图中管道像沉积岩或风化金属，就是这一层在起作用。
+
+### 高度场和管道的融合
+
+`map(pos, time)` 同时计算两种距离：
+
+- 地形：`pos.y - terrainMed(pos.xz)`
+- 管道：`tubes(pos, time)`
+
+然后用 smooth min 把二者柔和融合。返回值的第二分量 `m` 是材质混合权重：越接近管道，越偏向管道材质；越接近普通高度场，越按山地材质处理。
+
+这一步非常值得学习。很多复杂场景不是“纯 SDF”或“纯高度场”，而是让不同空间表示在同一个 raymarch 循环里合作。
+
+### 求交、法线和阴影
+
+`interesct` 最多迭代 160 步，每步走当前距离的一半。因为高度场和管道混合后的距离估计并不总是严格保守，半步前进能减少穿透。
+
+法线也分两类：
+
+- `calcNormalHigh` 对完整 `mapH` 做四点梯度，适合近处复杂表面。
+- `calcNormalMed` 只对 `terrainMed` 做高度场法线，便宜且稳定。
+
+阴影没有完整 raymarch 整个混合场，而是沿光方向采样几个地形高度差，快速得到远山自阴影。这是自然场景里常见的近似：宁可牺牲一点物理正确性，也要保住大尺度光影关系。
+
+### 材质分层
+
+着色阶段按坡度、高度、纹理和管道权重分层：
+
+- 基础岩石：暗色底，乘以噪声纹理。
+- 管道：混入偏红的材质，用 `res.y` 控制。
+- 草：要求法线朝上、纹理条件满足。
+- 树：也是坡度/纹理 mask，但法线会被扰动成更竖直的“植被法线”。
+- 雪：用高度、坡度和纹理噪声决定覆盖范围。
+
+最后加上太阳光、环境光、背光、镜面、雾、太阳散射、天空背景、gamma、调色、暗角和 9 秒一次的相机 fade。
 
 ## 重写简介
 
-Terrain Tubes 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、height-field / terrain tracing、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Terrain Tubes 是一个“高度场地形 + SDF 管道”的完整场景 shader。它的核心不是某个孤立公式，而是一套自然场景工程方法：用便宜噪声生成大地形，用 SDF 插入可识别的大结构，用多级精度控制性能，再用材质 mask、雾和飞行相机把画面组织成可观看的镜头。
+
+## 教学拆解
+
+1. 从高度场开始，用 `terrainLow/Med/High` 区分远景、求交和着色精度。
+2. 额外写一个局部 SDF，例如管道、桥、洞穴或岩层。
+3. 用 smooth min 把高度场和 SDF 融成一个可 marcher 的距离函数。
+4. 返回材质权重，不要只返回距离；复杂场景需要知道命中了哪类表面。
+5. 着色时按坡度、高度和纹理做岩石、草、树、雪的覆盖。
+6. 用相机路径、天空、雾和调色把算法结果变成电影镜头。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用高度场求交和法线估计构造地形、水面或海面。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 地形求交不一定要用昂贵噪声，cos-based noise 也能撑起远景轮廓。
+- 同一个地形函数可以做多级版本，分别服务于阴影、求交、法线和材质。
+- `smooth min + material weight` 是混合高度场与 SDF 的关键。
+- 管道、桥梁、巨型根系等“横跨地形的大结构”可以用局部 SDF 插入。
+- 自然场景的真实感很大一部分来自材质 mask，而不是几何本身。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000130-4sjXzG-Terrain_Tubes/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/4sjXzG-Terrain_Tubes.md`
-- Local folder: `assets/love-top-1000/000130-4sjXzG-Terrain_Tubes`
-- Thumbnail: `assets/love-top-1000/000130-4sjXzG-Terrain_Tubes/thumbnail.jpg`
+- 管道和地形的融合是艺术近似，不是严格 CSG 或物理地质模拟。
+- 画面依赖纹理输入；换纹理后管道粗糙度、植被和雪线都会变。
+- 由于混合距离不完全保守，求交使用半步前进，性能成本比简单高度场更高。
+- 源码含明确权利限制，工程里应把它作为学习案例，而不是直接复制复用。

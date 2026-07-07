@@ -8,68 +8,77 @@ source_url: https://www.shadertoy.com/view/XX3fDH
 local_folder: assets/love-top-1000/000126-XX3fDH-Starship_reentry
 thumbnail: assets/love-top-1000/000126-XX3fDH-Starship_reentry/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_screen_space_reentry_streaks_deep
 draft_source: curation/generated/shaders/XX3fDH-Starship_reentry.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Starship_reentry 主要归入 space-astronomy: 太空 / 星云 / 行星；abstract-pattern: 抽象图案 / 程序纹理。
+画面是深色背景上的再入/流星光轨：大量橙色和白色亮线沿同一斜向掠过，尾部有烟雾状模糊和相机震动感。它看起来像太空飞船再入大气或高速碎片雨，但代码并没有构建飞船、地球或大气模型，而是在屏幕空间合成高速光迹。
+
+这个案例适合学习“纯 2D/屏幕空间如何制造速度、热量和运动镜头感”。它不是物理模拟，而是一个很短的程序化 VFX 构图。
 
 原始标签包括：noise, distortion, experimental。
 
-原始描述线索：Starship reentry with a bit of camera instability
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索：Starship reentry with a bit of camera instability。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
-
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm。
+这是 single image pass，无外部媒体依赖。核心不是 raymarch 或 SDF，而是屏幕空间坐标变换、fbm 扰动和多条奇异亮度函数叠加。
 
 - GLSL 行数：62
 - GLSL 字节数：1820
-- 主要函数名：`fbm`, `mainImage`, `noise`, `rand`
+- 主要函数名：`rand`, `noise`, `fbm`, `mainImage`
+- 关键技术：屏幕空间构图、fbm、循环生成多条光轨、相机 shake、指数亮度、tanh tone mapping
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 2
-- noiseMentions: 5
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+### 坐标先被拉成斜向运动空间
 
-Pass 结构如下：
+主函数一开始生成 `shake`，用 sin/cos 给屏幕坐标加上很小的时间抖动。随后把归一化屏幕坐标乘以一个 2x2 矩阵，把画面拉伸并旋转成斜向空间。缩略图里所有光轨统一向右下/左上方向延伸，就是这个坐标空间决定的。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+这种做法很适合速度线：不需要每条线真的有位置和速度，只要把坐标系变成“沿运动方向拉长”，后面的距离函数自然会形成斜向拖尾。
+
+### fbm 控制烟雾和拖尾密度
+
+`rand` 和 `noise` 是普通 2D value noise，`fbm` 叠加 5 个 octave，并用旋转矩阵减少轴向重复。主函数里 `f = 3.0 + fbm(p + vec2(iTime * 7.0, 0.0))` 会随时间快速横向漂移，参与后面的分母形变。
+
+另一个 `tailNoise` 会对每条光轨的贡献做扰动，并且随着循环编号增大逐渐变弱。这样光迹不是完全干净的几何线，而带有热烟、湍流和不稳定曝光感。
+
+### 50 条光轨如何叠加
+
+循环从 1 到 50，每次用循环编号 `i` 和时间构造一个局部坐标 `v`。`cos(i*i + ...)` 让每条光轨的位置和相位都不同，`sin/cos` 的微小时间项又让它们有轻微漂移。
+
+每条光轨的亮度大致来自“颜色系数 / 距离”。当 `v` 接近某条轨迹中心时，分母变小，贡献变亮；当离开中心时快速衰减。颜色使用循环编号生成，有的偏橙，有的偏白，所以画面会有冷热混合的再入火光。
+
+`thinnessFactor` 随 `i` 增大而增加，让后面的轨迹更细更清楚，前面的轨迹更像模糊底色。所有贡献累加后，形成一片光雨。
+
+### Tone mapping
+
+最后用 `tanh(pow(o / 1e2, 1.5))` 压缩高亮。这个步骤很关键：前面故意把亮度累加到很高，最后用 tanh 把它变成类似曝光饱和的白芯和橙色晕圈。如果没有这一步，画面会要么过曝一片，要么光轨不够亮。
 
 ## 重写简介
 
-Starship_reentry 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Starship_reentry 是一个屏幕空间高速光轨 shader。它没有真实飞船和大气，而是把屏幕坐标拉成斜向运动空间，再用 50 次循环叠加受 fbm 扰动的亮度奇异点，最后通过 tanh 压缩得到再入火光的白芯、橙色尾焰和烟雾拖影。它适合作为“少量代码做强烈 VFX 运动感”的案例。
+
+## 教学拆解
+
+1. 先把屏幕坐标旋转和拉伸到运动方向。
+2. 加入很小的相机 shake，让画面有高速拍摄感。
+3. 用 fbm 做背景烟雾和尾部不稳定性。
+4. 循环生成多条轨迹，每条轨迹用距离反比制造亮线。
+5. 用循环编号控制颜色、相位和粗细，形成一组有差异的碎片。
+6. 最后用 tone mapping 把高动态亮度压成可看的火光。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 很多高速 VFX 可以先在 2D 屏幕空间解决，不必立即建 3D 场景。
+- 坐标矩阵能决定整张图的运动方向和视觉节奏。
+- “距离反比 + 高亮压缩”是制作发光线、流星、能量束的常用套路。
+- fbm 不一定只做纹理，也可以调制亮度分布和尾迹稳定性。
+- 相机 shake 很小也有效，过大反而会破坏可读性。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000126-XX3fDH-Starship_reentry/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/XX3fDH-Starship_reentry.md`
-- Local folder: `assets/love-top-1000/000126-XX3fDH-Starship_reentry`
-- Thumbnail: `assets/love-top-1000/000126-XX3fDH-Starship_reentry/thumbnail.jpg`
+- 这是风格化光轨，不是再入物理模拟；没有热流、气动、遮挡或真实深度。
+- 所有光迹都在屏幕空间叠加，缺少三维遮挡和透视层次。
+- 轨迹数量固定为 50，复杂度和视觉密度绑定，缺少可控粒子系统结构。
+- 如果要生成可导演的飞船镜头，需要额外加入主体形体、相机路径和深度排序。

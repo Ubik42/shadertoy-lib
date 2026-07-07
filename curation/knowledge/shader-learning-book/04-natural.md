@@ -171,11 +171,11 @@
 | 457 | Desert Passage / 沿正弦路径前进的沙漠洞穴 raymarch 场景 | 地形、山谷、沙漠与自然场景 | 4 | core | 90 | [doc](../../deep-generated/shaders/XtyGzc-Desert_Passage.md) |
 | 476 | Underground Passageway / 路径同步的地下通道 raymarch 场景 | 地形、山谷、沙漠与自然场景 | 4 | core | 90 | [doc](../../deep-generated/shaders/XdcfDf-Underground_Passageway.md) |
 | 626 | Bridge / 单 pass raymarch 雪地桥梁场景 | 地形、山谷、沙漠与自然场景 | 4 | core | 90 | [doc](../../deep-generated/shaders/Mds3z2-Bridge.md) |
-| 810 | Terrain Tubes / 程序化自然地形或植被场景 | 地形、山谷、沙漠与自然场景 | 4 | core | 90 | [doc](../../deep-generated/shaders/4sjXzG-Terrain_Tubes.md) |
+| 810 | Terrain Tubes / “高度场地形 + SDF 管道”的完整场景 shader | 地形、山谷、沙漠与自然场景 | 4 | core | 90 | [doc](../../deep-generated/shaders/4sjXzG-Terrain_Tubes.md) |
 | 920 | Foggy Mountains 2 / 短代码雾山 raycast shader | 地形、山谷、沙漠与自然场景 | 2 | core | 89 | [doc](../../deep-generated/shaders/Msf3zX-Foggy_Mountains_2.md) |
 | 956 | Haunted Forest / 2D 树剪影加程序大气的月夜森林 shader | 地形、山谷、沙漠与自然场景 | 3 | core | 89 | [doc](../../deep-generated/shaders/4dl3z7-Haunted_Forest.md) |
 | 107 | Frozen wasteland / 寒冷荒原 raymarch 场景 | 地形、山谷、沙漠与自然场景 | 4 | core | 89 | [doc](../../deep-generated/shaders/Xls3D2-Frozen_wasteland.md) |
-| 913 | desert / 程序化自然地形或植被场景 | 地形、山谷、沙漠与自然场景 | 2 | core | 88 | [doc](../../deep-generated/shaders/ltcGDl-desert.md) |
+| 913 | desert / 轻量沙丘高度场 shader | 地形、山谷、沙漠与自然场景 | 2 | core | 88 | [doc](../../deep-generated/shaders/ltcGDl-desert.md) |
 | 727 | The Cave / 程序洞穴 raymarch 与三平面纹理材质结合的 shader | 地形、山谷、沙漠与自然场景 | 3 | core | 88 | [doc](../../deep-generated/shaders/MsX3RH-The_Cave.md) |
 | 37 | Sirenian Dawn / 程序化外星黎明地形 shader | 地形、山谷、沙漠与自然场景 | 4 | core | 88 | [doc](../../deep-generated/shaders/XsyGWV-Sirenian_Dawn.md) |
 
@@ -264,7 +264,7 @@
 | 245 | textured ellipsoids / 当前截图是渐变天空中的一团柔软灰白椭球云状物 | 云、雾、烟与体积积分 | 3 | tutorial | 90 | [doc](../../deep-generated/shaders/XsfXW8-textured_ellipsoids.md) |
 | 651 | smoke columns / 体积烟柱 raymarch shader | 云、雾、烟与体积积分 | 3 | core | 90 | [doc](../../deep-generated/shaders/MdjGWc-smoke_columns.md) |
 | 735 | Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本 | 云、雾、烟与体积积分 | 3 | core | 90 | [doc](../../deep-generated/shaders/XlSSzV-Another_Cloudy_Tunnel_2.md) |
-| 889 | Sky001 / 分形结构或迭代形体效果 | 云、雾、烟与体积积分 | 3 | core | 90 | [doc](../../deep-generated/shaders/XsVGz3-Sky001_.md) |
+| 889 | Sky001 / 单 pass 体积云入门 shader | 云、雾、烟与体积积分 | 3 | core | 90 | [doc](../../deep-generated/shaders/XsVGz3-Sky001_.md) |
 | 42 | Cloud Ten / 低空穿越云海的体积云 shader | 云、雾、烟与体积积分 | 4 | core | 90 | [doc](../../deep-generated/shaders/XtS3DD-Cloud_Ten.md) |
 | 317 | Cloudy Shapes / 程序化体积云形态实验 | 云、雾、烟与体积积分 | 4 | core | 90 | [doc](../../deep-generated/shaders/WdXGRj-Cloudy_Shapes.md) |
 | 338 | Cheap Cloud Flythrough / 低成本云层穿飞 shader | 云、雾、烟与体积积分 | 3 | core | 89 | [doc](../../deep-generated/shaders/Xsc3R4-Cheap_Cloud_Flythrough.md) |
@@ -456,6 +456,6 @@
 | 61 | Main Sequence Star / 音乐响应的程序化恒星 | 星空、星云、行星与宇宙尺度 | 3 | core | 87 | [doc](../../deep-generated/shaders/4dXGR4-Main_Sequence_Star.md) |
 | 733 | Warp Speed 2 / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/4tjSDt-Warp_Speed_2.md) |
 | 929 | BlackHole / 朴素黑洞引力弯曲 shader | 星空、星云、行星与宇宙尺度 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/XdjXDy-BlackHole.md) |
-| 853 | Starship_reentry / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 2 | case-study | 85 | [doc](../../deep-generated/shaders/XX3fDH-Starship_reentry.md) |
+| 853 | Starship_reentry / 屏幕空间高速光轨 shader | 星空、星云、行星与宇宙尺度 | 2 | case-study | 85 | [doc](../../deep-generated/shaders/XX3fDH-Starship_reentry.md) |
 | 38 | Simplicity Galaxy / 音乐响应的分形星云 shader | 星空、星云、行星与宇宙尺度 | 3 | core | 84 | [doc](../../deep-generated/shaders/MslGWN-Simplicity_Galaxy.md) |
 | 991 | Fur Space 3 / 用重复横截面和半透明累积构造的空间光丝 shader | 星空、星云、行星与宇宙尺度 | 1 | case-study | 82 | [doc](../../deep-generated/shaders/4ddSDS-Fur_Space_3.md) |

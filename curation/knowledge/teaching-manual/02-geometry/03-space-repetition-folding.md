@@ -58,7 +58,6 @@
 |---|---|---|---|
 | #758 [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | [Inércia 2022] Energetic Flyby 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal it… | [doc](../../../deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md) |
 | #880 fractal pulse / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | fractal pulse 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding… | [doc](../../../deep-generated/shaders/MlsfR4-fractal_pulse.md) |
-| #908 Ancient Temple / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Ancient Temple 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fract… | [doc](../../../deep-generated/shaders/4lX3Rj-Ancient_Temple.md) |
 | #910 Iterations - inversion 2 / Iterations - inversion 2 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Iterations - inversion 2 是一个Iterations - inversion 2 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / fo… | [doc](../../../deep-generated/shaders/4t3SzN-Iterations_-_inversion_2.md) |
 | #828 String theory / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | String theory 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buf… | [doc](../../../deep-generated/shaders/XdSSz1-String_theory.md) |
 
@@ -70,7 +69,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：已深读 87，结构化草稿 5，其他生成/未知 0
+- 整理质量：已深读 88，结构化草稿 4，其他生成/未知 0
 
 高频辅助技术：
 
@@ -81,13 +80,13 @@
 | 技术实现/程序信号/分形_空间折叠 | 73 |
 | 技术实现/渲染与材质/法线_阴影_AO | 61 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 40 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 30 |
-| 技术实现/渲染与材质/体积渲染 | 28 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 29 |
+| 技术实现/渲染与材质/体积渲染 | 29 |
 | 技术实现/音视频与输入/纹理采样 | 24 |
 | 技术实现/运行能力/依赖外部媒体 | 24 |
 | 技术实现/程序信号/Hash_随机 | 23 |
-| 技术实现/后处理/Bloom_Glow | 19 |
-| 技术实现/后处理/抗锯齿 | 17 |
+| 技术实现/后处理/Bloom_Glow | 20 |
+| 技术实现/音视频与输入/鼠标 | 18 |
 
 ## 技术簇与合并阅读
 
@@ -246,7 +245,7 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 
 **对照阅读**
 
-#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...
+#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...
 
 **边界与注意**
 
@@ -398,7 +397,7 @@ Polyhedral Gears 可作为“在球面拓扑上铺设机械细节”的参考。
 
 **对照阅读**
 
-#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader
+#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...
 
 **边界与注意**
 
@@ -1006,7 +1005,7 @@ fract 空间折叠加 p *= s/dot(p,p) 是 Apollonian 类分形的核心套路。
 
 **对照阅读**
 
-#481 Angels / 用重复折叠 SDF 制作的群体飞翔场景、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...、#196 Menger Journey / 经典 Menger/KIFS 分形飞行 shader
+#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#481 Angels / 用重复折叠 SDF 制作的群体飞翔场景、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...
 
 **边界与注意**
 
@@ -1081,7 +1080,7 @@ Spherical Fibonacci 点适合在球面均匀撒布细节，比经纬网重复更
 
 **对照阅读**
 
-#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...、#893 kaleidoscopic iterative function / 极简 KIFS 分形 raymarch shader、#674 Root Sanctum / 沿弯曲路径飞行的分形根系洞穴
+#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...、#893 kaleidoscopic iterative function / 极简 KIFS 分形 raymarch shader
 
 **边界与注意**
 
@@ -1119,7 +1118,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 
 **对照阅读**
 
-#691 Impossible Ring / 极简不可能环 raymarch shader、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#180 Tribute to Marc-Antoine Mathieu / 用 SDF 构造的黑白建筑悖论 shader、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...
+#691 Impossible Ring / 极简不可能环 raymarch shader、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#180 Tribute to Marc-Antoine Mathieu / 用 SDF 构造的黑白建筑悖论 shader
 
 **边界与注意**
 
@@ -1195,7 +1194,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 
 **对照阅读**
 
-#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader
+#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...
 
 **边界与注意**
 
@@ -1270,7 +1269,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 
 **对照阅读**
 
-#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#845 Rotating Structure / 高质量 distance field 空间变形样本
+#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader
 
 **边界与注意**
 
@@ -1308,7 +1307,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 
 **对照阅读**
 
-#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader
+#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...
 
 **边界与注意**
 
@@ -1460,7 +1459,7 @@ abs() 镜像 + 旋转 + 重复放置 box 是快速生成对称分形物体的基
 
 **对照阅读**
 
-#135 Bubble rings / 用 stereographic projection 渲染 4...、#53 Octagrams / 短小的 octagram/arabesque 风格 rayma...、#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景
+#135 Bubble rings / 用 stereographic projection 渲染 4...、#53 Octagrams / 短小的 octagram/arabesque 风格 rayma...、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本
 
 **边界与注意**
 
@@ -1498,7 +1497,7 @@ Menger 类场景的复杂度主要来自折叠和迭代，不需要资产。；�
 
 **对照阅读**
 
-#178 mandelbulb_ / 经典 power-8 Mandelbulb shader、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...
+#178 mandelbulb_ / 经典 power-8 Mandelbulb shader、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...
 
 **边界与注意**
 
@@ -1574,7 +1573,7 @@ Menger 类场景的复杂度主要来自折叠和迭代，不需要资产。；�
 
 **对照阅读**
 
-#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#695 Rhodium Fractalscape / 分形结构或迭代形体效果、#191 fractal trees gif / 绿色有机分形树 shader
+#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#695 Rhodium Fractalscape / 分形结构或迭代形体效果、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader
 
 **边界与注意**
 
@@ -1954,7 +1953,7 @@ SDF box 经过旋转、重复和对称排列，可以形成复杂纹样。；mod
 
 **对照阅读**
 
-#135 Bubble rings / 用 stereographic projection 渲染 4...、#873 Flying into digital tunnel / 清楚的程序化数字隧道、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...
+#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#135 Bubble rings / 用 stereographic projection 渲染 4...、#873 Flying into digital tunnel / 清楚的程序化数字隧道、#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...
 
 **边界与注意**
 
@@ -2182,7 +2181,7 @@ Truchet tile 适合生成“局部随机但整体连续”的路径图案。；k
 
 **对照阅读**
 
-#196 Menger Journey / 经典 Menger/KIFS 分形飞行 shader、#28 fractal pyramid / 短小的分形 raymarch shader、#758 [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader
+#196 Menger Journey / 经典 Menger/KIFS 分形飞行 shader、#28 fractal pyramid / 短小的分形 raymarch shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#758 [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法
 
 **边界与注意**
 
@@ -2331,7 +2330,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 
 **对照阅读**
 
-#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...
+#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader
 
 **边界与注意**
 
@@ -2864,7 +2863,7 @@ map(vec3 p) 同时做分形几何和通道边界。开头把点放入齐次坐�
 
 **对照阅读**
 
-#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...
+#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader
 
 **边界与注意**
 
@@ -2902,7 +2901,7 @@ fractal pulse 是一个分形结构或迭代形体效果。代码结构属于 si
 
 **对照阅读**
 
-#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#845 Rotating Structure / 高质量 distance field 空间变形样本、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...
+#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#845 Rotating Structure / 高质量 distance field 空间变形样本
 
 **边界与注意**
 
@@ -2944,7 +2943,7 @@ KIFS 可从“旋转 + abs 折叠 + 平移 + 缩放”四步理解。；折叠�
 
 **对照阅读**
 
-#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader
+#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...
 
 **边界与注意**
 
@@ -2952,27 +2951,27 @@ KIFS 可从“旋转 + abs 折叠 + 平移 + 缩放”四步理解。；折叠�
 - 材质非常简单，缺少 AO、反射、纹理或 tone mapping。
 - KIFS 参数高度耦合，小改动可能导致形体消失或过密。
 
-### #908 Ancient Temple / 分形结构或迭代形体效果
+### #908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader
 
 - 原站：https://www.shadertoy.com/view/4lX3Rj
 - 深读：[doc](../../../deep-generated/shaders/4lX3Rj-Ancient_Temple.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_fractal_temple_corridor_deep）
+- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、鼠标、Bloom_Glow、色调映射、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Ancient Temple 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 calcAO、de、kset、light、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Ancient Temple 是一个“分形距离估计伪装成古代神庙长廊”的 shader。它没有建模柱子、墙砖或雕像，而是通过周期重复、坐标折叠和反演缩放生成大量类建筑细节，再用地面/顶面把分形体夹成走廊。它的学习价值在于说明：只要空间结构、光线方向和相机运动组织得好，抽象分形也能被读成具体场景。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：187 - GLSL 字节数：4430 - 主要函数名：calcAO, de, kset, light, mainImage, normal, raymarch, shadow, smin - bufferReads: 0 - textureSamples: 1 - loops: 5 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 2 - lightingMentions: 4 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 calcAO、de、kset、light、mainImage、normal 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是 single image pass，核心是距离估计 + sphere tracing + 分形材质。代码没有外部媒体依赖，画面全部由 GLSL 程序生成。 - GLSL 行数：187 - GLSL 字节数：4430 - 主要函数名：de, raymarch, normal, shadow, calcAO, kset, light, smin, mainImage - 关键技术：分形距离估计、周期重复、体积雾感、近场 glow、AO、软阴影、程序材质 ### 分形长廊如何生成 de(pos) 是整个 shader 的空间定义。它先对 pos.xz 做周期重复，把世界空间压到一个小格子里，形成长廊两侧反复出现的局部结构。随后进行 14 次折叠和反演式缩放： - 对坐标取绝对值，把空间折到对称区域。 - 沿 y 方向减去偏移，制造上下拉伸的柱廊感。 - 用半径平方控制缩放，越接近局部中心越强烈地反演。 - 累乘 DEfactor，最后用 length(p) / DEfactor 还原距离估计。 这类结构的关键不是“雕出一座神庙”，而是让折叠后的细节在重复格子里自然堆出石柱、壁龛和破碎浮雕。建筑感来自对称、重复和强光方向，而不是来自显式的柱子模型。 ### 场景中几个对象的组合 距离场里至少有三类形体： - 分形建筑主体：length(p) / DEfactor 产生的复杂表面。 - 地面和顶面：pos.y - 3.013 与 -pos.y + 3.9 把场景夹成走廊。 - 中央暗球：以时间偏移的球体距离 rr 插入画面，形成视觉焦点。 hitfloor 和 hitrock 是用来记录当前命中材质的全局标志。它们不是…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；空间重复、镜像、折叠与分形距离估计：学习少量公式如何通过坐标变换放大成复杂结构。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/分形_空间折叠
+分形折叠不是只能做抽象图案，也可以用重复和裁切组织成建筑空间。；length(p) / DEfactor 是分形距离估计里常见的“反向缩放补偿”思路。；全局材质标志在短 shader 里很实用，但要知道它会让距离函数带副作用。；近处细、远处粗的命中阈值适合高频分形场景。；低成本 glow 可以来自 raymarch 过程中对“小距离但未命中”的累积。
 
 **学习动作**
 
@@ -2982,17 +2981,13 @@ Ancient Temple 是一个分形结构或迭代形体效果。代码结构属于 s
 
 **对照阅读**
 
-#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#893 kaleidoscopic iterative function / 极简 KIFS 分形 raymarch shader、#845 Rotating Structure / 高质量 distance field 空间变形样本、#880 fractal pulse / 分形结构或迭代形体效果
+#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000121-4lX3Rj-Ancient_Temple/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 calcAO、de、kset、light、mainImage、normal 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 这不是可控建筑生成器，柱子和雕塑来自分形偶然性，难以精确摆放。
+- hitfloor / hitrock 这类全局状态方便但脆弱，复杂工程里应改成结构化命中信息。
+- 画面强依赖固定光照、固定相机和雾化调色，换视角后建筑语义可能变弱。
 
 ### #953 More Fractal Ropes / 分形绳索 raymarch shader
 
@@ -3100,7 +3095,7 @@ Common 里提供几个工具：pal 是 IQ 风格余弦调色板，thc/ths 是 ta
 
 **对照阅读**
 
-#873 Flying into digital tunnel / 清楚的程序化数字隧道、#53 Octagrams / 短小的 octagram/arabesque 风格 rayma...、#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本、#103 Generators / 抽象科幻发生器场景
+#873 Flying into digital tunnel / 清楚的程序化数字隧道、#53 Octagrams / 短小的 octagram/arabesque 风格 rayma...、#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader
 
 **边界与注意**
 
@@ -3176,7 +3171,7 @@ abs(z)/dot(z,z)-c 一类反演迭代很适合生成电路/符号感图案。；�
 
 **对照阅读**
 
-#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...、#191 fractal trees gif / 绿色有机分形树 shader、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...
+#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...、#191 fractal trees gif / 绿色有机分形树 shader
 
 **边界与注意**
 

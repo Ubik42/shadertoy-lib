@@ -8,68 +8,94 @@ source_url: https://www.shadertoy.com/view/4lX3Rj
 local_folder: assets/love-top-1000/000121-4lX3Rj-Ancient_Temple
 thumbnail: assets/love-top-1000/000121-4lX3Rj-Ancient_Temple/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_fractal_temple_corridor_deep
 draft_source: curation/generated/shaders/4lX3Rj-Ancient_Temple.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Ancient Temple 主要归入 fractal-form: 分形形体；architecture-city: 建筑 / 城市 / 室内。
+画面是一条暖色逆光的古代石质神庙长廊：左右墙体和柱体呈镜像重复，细节像被侵蚀的浮雕、石块和兽面结构；远处有强烈的金色出口光，中景悬浮着一颗暗色球体。整体不是传统建模的建筑，而是分形距离场反复折叠后形成的“无限寺庙”错觉。
+
+动态上，相机会沿走廊缓慢前进，鼠标或自动偏移会让视线轻微摇摆；中央球体跟随时间在走廊中出现。它适合作为“分形折叠如何伪装成建筑场景”的教学案例。
 
 原始标签包括：3dfractal。
 
 原始描述线索：A neverending visit to a fractal temple.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
-
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+这是 single image pass，核心是距离估计 + sphere tracing + 分形材质。代码没有外部媒体依赖，画面全部由 GLSL 程序生成。
 
 - GLSL 行数：187
 - GLSL 字节数：4430
-- 主要函数名：`calcAO`, `de`, `kset`, `light`, `mainImage`, `normal`, `raymarch`, `shadow`, `smin`
+- 主要函数名：`de`, `raymarch`, `normal`, `shadow`, `calcAO`, `kset`, `light`, `smin`, `mainImage`
+- 关键技术：分形距离估计、周期重复、体积雾感、近场 glow、AO、软阴影、程序材质
 
-- bufferReads: 0
-- textureSamples: 1
-- loops: 5
-- noiseMentions: 0
-- raymarchMentions: 2
-- sdfMentions: 2
-- lightingMentions: 4
-- derivativeMentions: 0
+### 分形长廊如何生成
 
-Pass 结构如下：
+`de(pos)` 是整个 shader 的空间定义。它先对 `pos.xz` 做周期重复，把世界空间压到一个小格子里，形成长廊两侧反复出现的局部结构。随后进行 14 次折叠和反演式缩放：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | - |
+- 对坐标取绝对值，把空间折到对称区域。
+- 沿 y 方向减去偏移，制造上下拉伸的柱廊感。
+- 用半径平方控制缩放，越接近局部中心越强烈地反演。
+- 累乘 `DEfactor`，最后用 `length(p) / DEfactor` 还原距离估计。
+
+这类结构的关键不是“雕出一座神庙”，而是让折叠后的细节在重复格子里自然堆出石柱、壁龛和破碎浮雕。建筑感来自对称、重复和强光方向，而不是来自显式的柱子模型。
+
+### 场景中几个对象的组合
+
+距离场里至少有三类形体：
+
+- 分形建筑主体：`length(p) / DEfactor` 产生的复杂表面。
+- 地面和顶面：`pos.y - 3.013` 与 `-pos.y + 3.9` 把场景夹成走廊。
+- 中央暗球：以时间偏移的球体距离 `rr` 插入画面，形成视觉焦点。
+
+`hitfloor` 和 `hitrock` 是用来记录当前命中材质的全局标志。它们不是干净的数据结构，但在短 shader 里很常见：距离函数一边返回距离，一边把“刚才最近的是地面还是球体”写到全局变量，后面的光照函数据此换材质。
+
+### raymarch 和细节阈值
+
+`raymarch` 最多走 130 步，距离阈值 `det` 会随累计距离增加。近处要求更细，远处允许更粗，这样既保留前景细节，也避免远处分形结构拖垮性能。
+
+循环中还会累积 `glow`：当距离场值接近 0 时，即便没有真正命中，也会把一些暖色光加入最终画面。这让走廊边缘和远处碎片有雾化发光的感觉。
+
+### 材质和光照
+
+`kset(p)` 是表面材质的纹理来源。它把坐标放大、取 fract/abs，然后做多轮反演迭代，输出一种高频、脏污、石质的图案。建筑主体用这个值构造灰褐色石材；中央球体则用另一套坐标旋转后的 `kset` 做较亮的石/金属表面。
+
+光照由几层组成：
+
+- 法线：用 `de` 的中心差分估计。
+- 软阴影：沿光线方向再次采样距离场。
+- AO：沿法线外推采样，压暗凹陷区域。
+- diffuse/specular：用固定方向光制造逆光雕塑感。
+- fog/background：距离越远越混入暖灰色背景。
+
+最终还叠加了屏幕中心暖色光晕、去饱和和 gamma 调整，让图像像一张泛黄的幻想概念图。
 
 ## 重写简介
 
-Ancient Temple 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Ancient Temple 是一个“分形距离估计伪装成古代神庙长廊”的 shader。它没有建模柱子、墙砖或雕像，而是通过周期重复、坐标折叠和反演缩放生成大量类建筑细节，再用地面/顶面把分形体夹成走廊。它的学习价值在于说明：只要空间结构、光线方向和相机运动组织得好，抽象分形也能被读成具体场景。
+
+## 教学拆解
+
+1. 先建立一个可 raymarch 的距离场，不急着追求真实建筑。
+2. 用 `mod` 或 `fract` 做空间重复，让同一个局部细节变成走廊阵列。
+3. 对重复格子做多次 `abs` 折叠和反演缩放，制造“石雕细节”。
+4. 加入简单平面限制，让观众把抽象分形读成地面、天花和墙。
+5. 用固定方向强逆光、AO 和雾把复杂表面压成可读的大明暗。
+6. 最后加一个明确焦点，例如中央球体，避免画面只剩混乱纹理。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
+- 分形折叠不是只能做抽象图案，也可以用重复和裁切组织成建筑空间。
+- `length(p) / DEfactor` 是分形距离估计里常见的“反向缩放补偿”思路。
+- 全局材质标志在短 shader 里很实用，但要知道它会让距离函数带副作用。
+- 近处细、远处粗的命中阈值适合高频分形场景。
+- 低成本 glow 可以来自 raymarch 过程中对“小距离但未命中”的累积。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000121-4lX3Rj-Ancient_Temple/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/4lX3Rj-Ancient_Temple.md`
-- Local folder: `assets/love-top-1000/000121-4lX3Rj-Ancient_Temple`
-- Thumbnail: `assets/love-top-1000/000121-4lX3Rj-Ancient_Temple/thumbnail.jpg`
+- 这不是可控建筑生成器，柱子和雕塑来自分形偶然性，难以精确摆放。
+- `hitfloor` / `hitrock` 这类全局状态方便但脆弱，复杂工程里应改成结构化命中信息。
+- 画面强依赖固定光照、固定相机和雾化调色，换视角后建筑语义可能变弱。
+- 分形细节密度很高，适合视觉冲击，不适合直接照搬到需要清晰造型设计的场景。

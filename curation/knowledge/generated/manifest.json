@@ -149,6 +149,7 @@
       "reviewed_visual_and_code_fractal_galaxy_energy_accumulation": 1,
       "reviewed_visual_and_code_fractal_reflection": 1,
       "reviewed_visual_and_code_fractal_rope_fold_cubemap_reflection_deep": 1,
+      "reviewed_visual_and_code_fractal_temple_corridor_deep": 1,
       "reviewed_visual_and_code_free": 1,
       "reviewed_visual_and_code_galactic_backbone_kaliset": 1,
       "reviewed_visual_and_code_gameboy_fft_screen_deep": 1,
@@ -164,6 +165,7 @@
       "reviewed_visual_and_code_heartfelt_rain_window_deep": 1,
       "reviewed_visual_and_code_heightfield_raymarch_river_reflection_deep": 1,
       "reviewed_visual_and_code_heightfield_traversal": 1,
+      "reviewed_visual_and_code_heightfield_tubes_terrain_deep": 1,
       "reviewed_visual_and_code_hex_rgb_flower_pattern_deep": 1,
       "reviewed_visual_and_code_hex_torus_hive_glow_deep": 1,
       "reviewed_visual_and_code_hex_truchet_log_polar_deep": 1,
@@ -189,6 +191,7 @@
       "reviewed_visual_and_code_kifs_axis_rotation_fold_deep": 1,
       "reviewed_visual_and_code_kleinian_path_traced_feedback": 1,
       "reviewed_visual_and_code_light_rays_2d": 1,
+      "reviewed_visual_and_code_lightweight_dune_heightfield_deep": 1,
       "reviewed_visual_and_code_liquid_carbon_demoscene_dof": 1,
       "reviewed_visual_and_code_lpv_sh_propagation_deep": 1,
       "reviewed_visual_and_code_macro_text_framework_deep": 1,
@@ -274,6 +277,7 @@
       "reviewed_visual_and_code_sanctuary_sound_texture": 1,
       "reviewed_visual_and_code_sci_fi_ui_sound": 1,
       "reviewed_visual_and_code_screen_space_horizon_gi": 1,
+      "reviewed_visual_and_code_screen_space_reentry_streaks_deep": 1,
       "reviewed_visual_and_code_sdf_alien_scene_restricted": 1,
       "reviewed_visual_and_code_sdf_character_portrait_restricted": 1,
       "reviewed_visual_and_code_sdf_character_walk": 1,
@@ -294,6 +298,7 @@
       "reviewed_visual_and_code_simplex_noise_2d": 1,
       "reviewed_visual_and_code_simplex_noise_wave_contours_deep": 1,
       "reviewed_visual_and_code_simulation": 4,
+      "reviewed_visual_and_code_single_pass_volume_cloud_sky_deep": 1,
       "reviewed_visual_and_code_smoke_ring_texture_noise": 1,
       "reviewed_visual_and_code_smooth_voronoi_min_deep": 1,
       "reviewed_visual_and_code_smoothstep_family_mit_deep": 1,
@@ -362,12 +367,12 @@
       "reviewed_visual_and_code_wind_waker_ocean_foam_pattern_deep": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
       "reviewed_visual_and_code_worley_snow_slope_moon_deep": 1,
-      "structured_draft_from_generated_card": 36
+      "structured_draft_from_generated_card": 31
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 934
+        "count": 939
       },
       {
         "id": "cc_by_nc_sa",
@@ -382,7 +387,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 545
+        "count": 550
       },
       {
         "id": "raymarching-sdf",
@@ -402,27 +407,27 @@
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 393
+        "count": 396
       },
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 253
+        "count": 254
       },
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 735
+        "count": 734
       },
       {
         "id": "path-tracing",
         "title": "Path Tracing / Ray Tracing",
-        "count": 101
+        "count": 100
       },
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 397
+        "count": 399
       },
       {
         "id": "multi-pass-feedback",
@@ -432,17 +437,17 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 196
+        "count": 197
       },
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 414
+        "count": 411
       },
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 323
+        "count": 324
       },
       {
         "id": "audio-sound",
@@ -467,7 +472,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 647
+        "count": 649
       }
     ],
     "pass_types": [

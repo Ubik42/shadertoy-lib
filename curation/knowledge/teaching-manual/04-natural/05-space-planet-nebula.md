@@ -57,7 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #472 Nebula Explained / 极短的反馈式体积星云 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个极短的反馈式体积星云 shader。它把 volume 噪声与 dot(sin(pos), cos(pos.yzx)) 组合成空间密度，用 100 步沿射线累积，再把上帧颜色错通道反馈形成色差拖尾。 | [doc](../../../deep-generated/shaders/DlySDD-Nebula_Explained.md) |
-| #853 Starship_reentry / 太空、星云或天体视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Starship_reentry 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buff… | [doc](../../../deep-generated/shaders/XX3fDH-Starship_reentry.md) |
 
 本章学习目标：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
@@ -67,7 +66,7 @@
 - 难度范围：1-5
 - 角色结构：核心 28，案例 8，封顶 3，参考 1
 - 预览能力：完整可预览 26，视觉可预览 9，媒体缺失 5
-- 整理质量：已深读 38，结构化草稿 1，其他生成/未知 1
+- 整理质量：已深读 39，结构化草稿 0，其他生成/未知 1
 
 高频辅助技术：
 
@@ -82,7 +81,7 @@
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 19 |
 | 技术实现/后处理/Bloom_Glow | 18 |
 | 技术实现/程序信号/fBM_多层噪声 | 16 |
-| 技术实现/程序信号/Hash_随机 | 16 |
+| 技术实现/程序信号/Hash_随机 | 15 |
 | 技术实现/运行能力/依赖 Volume 资源 | 13 |
 | 技术实现/状态与模拟/多 Pass 管线 | 13 |
 
@@ -185,7 +184,7 @@
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #555 Awesome star / 程序化恒星 shader | 3 | 核心 | 球体表面效果不一定要 raymarch，射线球解析交点加球面噪声就能做出星体。；4D 噪声把时间作为一维输入，比简单平移噪声更适合做火焰流动。；日冕可以在射线垂直于视线的投影平面… |
-| #853 Starship_reentry / 太空、星云或天体视觉效果 | 2 | 案例 | 用 hash/noise/fbm 叠加出自然纹理、形变和细节。；星空、星云、行星与宇宙尺度：学习星点、分形星云、球面行星、大气边缘和空间构图。；技术实现/几何生成/SDF_Ray… |
+| #853 Starship_reentry / 屏幕空间高速光轨 shader | 2 | 案例 | 很多高速 VFX 可以先在 2D 屏幕空间解决，不必立即建 3D 场景。；坐标矩阵能决定整张图的运动方向和视觉节奏。；“距离反比 + 高亮压缩”是制作发光线、流星、能量束的常用套… |
 
 ## 案例详解
 
@@ -712,7 +711,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 
 **对照阅读**
 
-#544 Black hole with accretion disk / 近似黑洞透镜 shader、#555 Awesome star / 程序化恒星 shader、#61 Main Sequence Star / 音乐响应的程序化恒星、#38 Simplicity Galaxy / 音乐响应的分形星云 shader
+#853 Starship_reentry / 屏幕空间高速光轨 shader、#544 Black hole with accretion disk / 近似黑洞透镜 shader、#555 Awesome star / 程序化恒星 shader、#61 Main Sequence Star / 音乐响应的程序化恒星
 
 **边界与注意**
 
@@ -861,7 +860,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 
 **对照阅读**
 
-#697 Type 2 Supernova / 太空、星云或天体视觉效果、#113 Supernova remnant / 超新星残骸体积云渲染器、#853 Starship_reentry / 太空、星云或天体视觉效果、#199 Dusty nebula 4 / 体积星云 shader
+#697 Type 2 Supernova / 太空、星云或天体视觉效果、#113 Supernova remnant / 超新星残骸体积云渲染器、#853 Starship_reentry / 屏幕空间高速光轨 shader、#199 Dusty nebula 4 / 体积星云 shader
 
 **边界与注意**
 
@@ -1585,7 +1584,7 @@ Warp Speed 2 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#494 Gas Giant! / 解析球体加程序化大气条带的 gas giant shader、#443 Protoplanetary disk / 圆柱包围内的体积尘埃盘 renderer、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#365 Jupiter and Io / billboard 行星渲染示例
+#494 Gas Giant! / 解析球体加程序化大气条带的 gas giant shader、#443 Protoplanetary disk / 圆柱包围内的体积尘埃盘 renderer、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#853 Starship_reentry / 屏幕空间高速光轨 shader
 
 **边界与注意**
 
@@ -1593,27 +1592,27 @@ Warp Speed 2 是一个太空、星云或天体视觉效果。代码结构属于 
 - 固定步长欧拉积分数值粗糙，近事件视界容易依赖参数。
 - 背景弯曲采样当前被注释，画面主要靠吸积盘和 glow。
 
-### #853 Starship_reentry / 太空、星云或天体视觉效果
+### #853 Starship_reentry / 屏幕空间高速光轨 shader
 
 - 原站：https://www.shadertoy.com/view/XX3fDH
 - 深读：[doc](../../../deep-generated/shaders/XX3fDH-Starship_reentry.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：2 / 案例，优先级 85
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：火焰、极光、闪电、等离子与能量线、Hash、随机、噪声与 fBM、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_screen_space_reentry_streaks_deep）
+- 技术标签：火焰、极光、闪电、等离子与能量线、Hash、随机、噪声与 fBM、SDF_Raymarching、Blur_Gaussian_Bokeh、色调映射、fBM_多层噪声、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Starship_reentry 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 fbm、mainImage、noise、rand 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Starship_reentry 是一个屏幕空间高速光轨 shader。它没有真实飞船和大气，而是把屏幕坐标拉成斜向运动空间，再用 50 次循环叠加受 fbm 扰动的亮度奇异点，最后通过 tanh 压缩得到再入火光的白芯、橙色尾焰和烟雾拖影。它适合作为“少量代码做强烈 VFX 运动感”的案例。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm。 - GLSL 行数：62 - GLSL 字节数：1820 - 主要函数名：fbm, mainImage, noise, rand - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 5 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 fbm、mainImage、noise、rand 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是 single image pass，无外部媒体依赖。核心不是 raymarch 或 SDF，而是屏幕空间坐标变换、fbm 扰动和多条奇异亮度函数叠加。 - GLSL 行数：62 - GLSL 字节数：1820 - 主要函数名：rand, noise, fbm, mainImage - 关键技术：屏幕空间构图、fbm、循环生成多条光轨、相机 shake、指数亮度、tanh tone mapping ### 坐标先被拉成斜向运动空间 主函数一开始生成 shake，用 sin/cos 给屏幕坐标加上很小的时间抖动。随后把归一化屏幕坐标乘以一个 2x2 矩阵，把画面拉伸并旋转成斜向空间。缩略图里所有光轨统一向右下/左上方向延伸，就是这个坐标空间决定的。 这种做法很适合速度线：不需要每条线真的有位置和速度，只要把坐标系变成“沿运动方向拉长”，后面的距离函数自然会形成斜向拖尾。 ### fbm 控制烟雾和拖尾密度 rand 和 noise 是普通 2D value noise，fbm 叠加 5 个 octave，并用旋转矩阵减少轴向重复。主函数里 f = 3.0 + fbm(p + vec2(iTime * 7.0, 0.0)) 会随时间快速横向漂移，参与后面的分母形变。 另一个 tailNoise 会对每条光轨的贡献做扰动，并且随着循环编号增大逐渐变弱。这样光迹不是完全干净的几何线，而带有热烟、湍流和不稳定曝光感。 ### 50 条光轨如何叠加 循环从 1 到 50，每次用循环编号 i 和时间构造一个局部坐标 v。cos(i*i + ...) 让每条光轨的位置和相位都不同，sin/cos 的微小时间项又让它们有轻微漂移…
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；星空、星云、行星与宇宙尺度：学习星点、分形星云、球面行星、大气边缘和空间构图。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/fBM_多层噪声
+很多高速 VFX 可以先在 2D 屏幕空间解决，不必立即建 3D 场景。；坐标矩阵能决定整张图的运动方向和视觉节奏。；“距离反比 + 高亮压缩”是制作发光线、流星、能量束的常用套路。；fbm 不一定只做纹理，也可以调制亮度分布和尾迹稳定性。；相机 shake 很小也有效，过大反而会破坏可读性。
 
 **学习动作**
 
@@ -1623,17 +1622,13 @@ Starship_reentry 是一个太空、星云或天体视觉效果。代码结构属
 
 **对照阅读**
 
-#555 Awesome star / 程序化恒星 shader、#685 No Man's Starfield / 程序化星图飞行 shader、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer
+#555 Awesome star / 程序化恒星 shader、#929 BlackHole / 朴素黑洞引力弯曲 shader、#371 [NV15] Impact / 包含自生成音频的行星撞击短片、#494 Gas Giant! / 解析球体加程序化大气条带的 gas giant shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000126-XX3fDH-Starship_reentry/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 fbm、mainImage、noise、rand 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 这是风格化光轨，不是再入物理模拟；没有热流、气动、遮挡或真实深度。
+- 所有光迹都在屏幕空间叠加，缺少三维遮挡和透视层次。
+- 轨迹数量固定为 50，复杂度和视觉密度绑定，缺少可控粒子系统结构。
 
 ### #38 Simplicity Galaxy / 音乐响应的分形星云 shader
 

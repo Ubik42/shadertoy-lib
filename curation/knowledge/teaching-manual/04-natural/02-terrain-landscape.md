@@ -52,13 +52,6 @@
 - Hash、随机、噪声与 fBM：2 个。先读 #966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#516 Desert Sand / 程序化沙漠地形 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 多 Pass 管线、反馈 Buffer 与时间累积：2 个。先读 #393 Terrain Erosion Noise / 多 pass 地形侵蚀噪声示例、#476 Underground Passageway / 路径同步的地下通道 raymarch 场景，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批补写重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #810 Terrain Tubes / 程序化自然地形或植被场景 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Terrain Tubes 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、heigh… | [doc](../../../deep-generated/shaders/4sjXzG-Terrain_Tubes.md) |
-| #913 desert / 程序化自然地形或植被场景 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | desert 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、path tracin… | [doc](../../../deep-generated/shaders/ltcGDl-desert.md) |
-
 本章学习目标：学习大尺度地貌、地平线雾、植被假象、相机路径和构图。
 
 ## 本章技术分布
@@ -67,24 +60,24 @@
 - 难度范围：2-5
 - 角色结构：核心 23，封顶 5，参考 4，教程 1，进阶 1
 - 预览能力：完整可预览 31，视觉可预览 2，媒体缺失 1
-- 整理质量：已深读 32，结构化草稿 2，其他生成/未知 0
+- 整理质量：已深读 34，结构化草稿 0，其他生成/未知 0
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 31 |
-| 技术实现/几何生成/SDF_Raymarching | 30 |
 | 技术实现/渲染与材质/法线_阴影_AO | 30 |
+| 技术实现/几何生成/SDF_Raymarching | 29 |
 | 技术实现/音视频与输入/纹理采样 | 29 |
 | 技术实现/运行能力/依赖外部媒体 | 27 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 25 |
-| 技术实现/渲染与材质/体积渲染 | 22 |
-| 技术实现/几何生成/高度场追踪 | 20 |
+| 技术实现/渲染与材质/体积渲染 | 24 |
+| 技术实现/几何生成/高度场追踪 | 21 |
 | 技术实现/状态与模拟/多 Pass 管线 | 17 |
-| 技术实现/程序信号/fBM_多层噪声 | 15 |
+| 技术实现/程序信号/fBM_多层噪声 | 14 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 12 |
 | 技术实现/后处理/色调映射 | 11 |
-| 技术实现/后处理/Blur_Gaussian_Bokeh | 11 |
 
 ## 技术簇与合并阅读
 
@@ -92,7 +85,7 @@
 
 ### 高度场追踪：海面、地形与单值表面（12）
 
-合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/高度场追踪、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：学习大尺度地貌、地平线雾、植被假象、相机路径和构图。
+合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/几何生成/高度场追踪、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：学习大尺度地貌、地平线雾、植被假象、相机路径和构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -521,7 +514,7 @@ Buffer A + Image。Buffer A 做主要地形渲染，Image pass 读取 buffer 并
 
 **对照阅读**
 
-#146 Canyon / IQ 的程序峡谷地形 shader、#163 Desert Canyon / 沿正弦路径挖出的程序沙岩峡谷 shader、#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#922 Terrian / 程序雪山峡谷与水面场景
+#146 Canyon / IQ 的程序峡谷地形 shader、#913 desert / 轻量沙丘高度场 shader、#163 Desert Canyon / 沿正弦路径挖出的程序沙岩峡谷 shader、#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果
 
 **边界与注意**
 
@@ -596,7 +589,7 @@ terrain heightfield 可以用 distance-like map 做 raymarch，不必是真正�
 
 **对照阅读**
 
-#18 Elevated / 程序化山地飞行场景、#163 Desert Canyon / 沿正弦路径挖出的程序沙岩峡谷 shader、#922 Terrian / 程序雪山峡谷与水面场景、#150 Mountains / 程序山脉/森林海岸地形 shader
+#18 Elevated / 程序化山地飞行场景、#913 desert / 轻量沙丘高度场 shader、#163 Desert Canyon / 沿正弦路径挖出的程序沙岩峡谷 shader、#922 Terrian / 程序雪山峡谷与水面场景
 
 **边界与注意**
 
@@ -748,7 +741,7 @@ Buffer A 是主场景。Terrain 生成起伏雪地高度，Scene 把地形距离
 
 **对照阅读**
 
-#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#626 Bridge / 单 pass raymarch 雪地桥梁场景、#571 RME4 - Crater / 程序化陨石坑地貌 shader、#956 Haunted Forest / 2D 树剪影加程序大气的月夜森林 shader
+#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#626 Bridge / 单 pass raymarch 雪地桥梁场景、#913 desert / 轻量沙丘高度场 shader、#571 RME4 - Crater / 程序化陨石坑地貌 shader
 
 **边界与注意**
 
@@ -899,7 +892,7 @@ Buffer A 是主渲染，Image pass 做运动模糊和暗角。envelope 用纹理
 
 **对照阅读**
 
-#18 Elevated / 程序化山地飞行场景、#146 Canyon / IQ 的程序峡谷地形 shader、#571 RME4 - Crater / 程序化陨石坑地貌 shader、#516 Desert Sand / 程序化沙漠地形 shader
+#913 desert / 轻量沙丘高度场 shader、#18 Elevated / 程序化山地飞行场景、#146 Canyon / IQ 的程序峡谷地形 shader、#571 RME4 - Crater / 程序化陨石坑地貌 shader
 
 **边界与注意**
 
@@ -1125,7 +1118,7 @@ Image pass 的核心是带 stack 的 sphere tracing。Terrain 从多张纹理取
 
 **对照阅读**
 
-#516 Desert Sand / 程序化沙漠地形 shader、#457 Desert Passage / 沿正弦路径前进的沙漠洞穴 raymarch 场景、#913 desert / 程序化自然地形或植被场景、#163 Desert Canyon / 沿正弦路径挖出的程序沙岩峡谷 shader
+#516 Desert Sand / 程序化沙漠地形 shader、#457 Desert Passage / 沿正弦路径前进的沙漠洞穴 raymarch 场景、#913 desert / 轻量沙丘高度场 shader、#163 Desert Canyon / 沿正弦路径挖出的程序沙岩峡谷 shader
 
 **边界与注意**
 
@@ -1163,7 +1156,7 @@ Bridge 是一个单 pass raymarch 雪地桥梁场景。它用 SDF 组合桥梁�
 
 **对照阅读**
 
-#779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader、#516 Desert Sand / 程序化沙漠地形 shader、#688 Sphere FBM Terrain / Sphere FBM Terrain 的核心不是“噪声高度地形”、#470 Woods / 程序化森林 SDF 场景
+#779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader、#516 Desert Sand / 程序化沙漠地形 shader、#688 Sphere FBM Terrain / Sphere FBM Terrain 的核心不是“噪声高度地形”、#810 Terrain Tubes / “高度场地形 + SDF 管道”的完整场景 shader
 
 **边界与注意**
 
@@ -1171,27 +1164,27 @@ Bridge 是一个单 pass raymarch 雪地桥梁场景。它用 SDF 组合桥梁�
 - 纹理输入强绑定，换资源会显著改变桥面和雪面质感。
 - 场景是手调构图，桥模型和地形比例耦合紧密，复用时需要重建尺度。
 
-### #810 Terrain Tubes / 程序化自然地形或植被场景
+### #810 Terrain Tubes / “高度场地形 + SDF 管道”的完整场景 shader
 
 - 原站：https://www.shadertoy.com/view/4sjXzG
 - 深读：[doc](../../../deep-generated/shaders/4sjXzG-Terrain_Tubes.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：高度场追踪：海面、地形与单值表面、纹理、Cubemap、视频与外部媒体、高度场追踪、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Bloom_Glow
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_heightfield_tubes_terrain_deep）
+- 技术标签：高度场追踪：海面、地形与单值表面、纹理、Cubemap、视频与外部媒体、高度场追踪、SDF_Raymarching、纹理采样、色调映射、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
 **为什么读它**
 
-Terrain Tubes 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、height-field / terrain tracing、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 calcNormalHigh、calcNormalMed、calcShadow、camPath、dome 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Terrain Tubes 是一个“高度场地形 + SDF 管道”的完整场景 shader。它的核心不是某个孤立公式，而是一套自然场景工程方法：用便宜噪声生成大地形，用 SDF 插入可识别的大结构，用多级精度控制性能，再用材质 mask、雾和飞行相机把画面组织成可观看的镜头。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；height-field: height-field / terrain tracing；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：363 - GLSL 字节数：10198 - 主要函数名：calcNormalHigh, calcNormalMed, calcShadow, camPath, dome, interesct, mainImage, map, mapH, noi, setCamera, terrainHigh, terrainLow, terrainMed, tubes, tubesH - bufferReads: 0 - textureSamples: 14 - loops: 4 - noiseMentions: 0 - raymarchMentions: 1 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/e6e5631ce1237ae4c05b3563eda686400a401df…
+这是 single image pass。它依赖 3 张本地纹理输入，用于地表细节、植被扰动和管道表面纹理。源码注释里有明确权利声明，适合作为学习分析和链接引用，不适合作为直接复用或训练素材。 - GLSL 行数：363 - GLSL 字节数：10198 - 主要函数名：noi, terrainLow, terrainMed, terrainHigh, tubes, tubesH, map, mapH, interesct, calcNormalHigh, calcNormalMed, calcShadow, camPath, dome, setCamera, mainImage - 关键技术：高度场求交、SDF 管道、smooth min 融合、多级地形细节、地表材质分层、飞行相机、雾和后处理 ### 廉价 cosine 地形 noi(p) 没有使用 hash，也没有采样噪声纹理，而是用两个 cos 波合成一个非常便宜的周期噪声。terrainLow、terrainMed、terrainHigh 用同一套噪声函数做不同精度： - terrainLow 只迭代 2 次，用于远距离和粗略高度判断。 - terrainMed 迭代 6 次，用于主求交和阴影。 - terrainHigh 迭代 7 次，并叠加纹理采样，用于近处法线和细节。 这是一个很实用的性能分层：求交阶段用中等精度快速判断，最终着色时再补高频纹理。 ### 管道结构如何嵌进地形 tubes(pos, time) 先用噪声轻微扭曲坐标，再用 mod 把空间分成周期单元。每个单元里计算一个近似圆截面的管道距离，并用 cos 对 x/y 做弯曲偏移。这样管道…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用高度场求交和法线估计构造地形、水面或海面。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。
+地形求交不一定要用昂贵噪声，cos-based noise 也能撑起远景轮廓。；同一个地形函数可以做多级版本，分别服务于阴影、求交、法线和材质。；smooth min + material weight 是混合高度场与 SDF 的关键。；管道、桥梁、巨型根系等“横跨地形的大结构”可以用局部 SDF 插入。；自然场景的真实感很大一部分来自材质 mask，而不是几何本身。
 
 **学习动作**
 
@@ -1201,17 +1194,13 @@ Terrain Tubes 是一个程序化自然地形或植被场景。代码结构属于
 
 **对照阅读**
 
-#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#18 Elevated / 程序化山地飞行场景、#516 Desert Sand / 程序化沙漠地形 shader
+#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#516 Desert Sand / 程序化沙漠地形 shader、#626 Bridge / 单 pass raymarch 雪地桥梁场景、#18 Elevated / 程序化山地飞行场景
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000130-4sjXzG-Terrain_Tubes/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 calcNormalHigh、calcNormalMed、calcShadow、camPath、dome、interesct 的职责；确认 技术实现/几何生成/高度场追踪、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 管道和地形的融合是艺术近似，不是严格 CSG 或物理地质模拟。
+- 画面依赖纹理输入；换纹理后管道粗糙度、植被和雪线都会变。
+- 由于混合距离不完全保守，求交使用半步前进，性能成本比简单高度场更高。
 
 ### #107 Frozen wasteland / 寒冷荒原 raymarch 场景
 
@@ -1281,7 +1270,7 @@ noise(vec3 x) 用 2D 纹理模拟 3D noise。它把 z 方向乘 64，取相邻�
 
 **对照阅读**
 
-#956 Haunted Forest / 2D 树剪影加程序大气的月夜森林 shader、#516 Desert Sand / 程序化沙漠地形 shader、#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#150 Mountains / 程序山脉/森林海岸地形 shader
+#956 Haunted Forest / 2D 树剪影加程序大气的月夜森林 shader、#516 Desert Sand / 程序化沙漠地形 shader、#810 Terrain Tubes / “高度场地形 + SDF 管道”的完整场景 shader、#913 desert / 轻量沙丘高度场 shader
 
 **边界与注意**
 
@@ -1403,27 +1392,27 @@ Buffer A 是主渲染，Image 只是把 Buffer A 输出到屏幕。terrain 用�
 - Dist2D 不是严格 SDF，所以 march 参数和 threshold 比较经验化。
 - 纹理和 normal map 决定了大量视觉质量，替换素材会显著改变效果。
 
-### #913 desert / 程序化自然地形或植被场景
+### #913 desert / 轻量沙丘高度场 shader
 
 - 原站：https://www.shadertoy.com/view/ltcGDl
 - 深读：[doc](../../../deep-generated/shaders/ltcGDl-desert.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：2 / 核心，优先级 88
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：高度场追踪：海面、地形与单值表面、Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、解析几何求交、曲线_线段距离、SDF_Raymarching、fBM_多层噪声、Hash_随机
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_lightweight_dune_heightfield_deep）
+- 技术标签：高度场追踪：海面、地形与单值表面、Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、解析几何求交、曲线_线段距离、高度场追踪、鼠标、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-desert 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、path tracing / ray tracing、texture / media sampling。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 calcNormal、hash、interesct、mainImage、noise 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+desert 是一个轻量沙丘高度场 shader。它的亮点不是复杂材质，而是把沙漠拆成清晰的层级：大尺度噪声形成沙丘，中尺度噪声形成坡面，小尺度扰动形成风纹，软阴影和颗粒高光负责把沙面读成真实材质。它是学习自然地形 shader 的很好起点。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；texture-sampling: texture / media sampling。 - GLSL 行数：166 - GLSL 字节数：4471 - 主要函数名：calcNormal, hash, interesct, mainImage, noise, render, softShadow, terrainH - bufferReads: 0 - textureSamples: 1 - loops: 2 - noiseMentions: 10 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 9 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 calcNormal、hash、interesct、mainImage、noise、render 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是 single image pass，没有外部媒体依赖。标题和标签里有 raytrace，但实际更准确地说是 height-field marching：沿射线迭代寻找 pos.y - terrainH(pos.xz) 接近 0 的位置。 - GLSL 行数：166 - GLSL 字节数：4471 - 主要函数名：hash, noise, terrainH, interesct, calcNormal, softShadow, render, mainImage - 关键技术：2D gradient noise、沙丘高度场、ray height-field intersection、软阴影、程序法线扰动、沙粒高光 ### 沙丘高度函数 terrainH(p) 用三层噪声构造高度： - 小尺度 valS：采样频率较高，权重很小，用来产生细碎起伏。 - 中尺度 valM：决定中景坡面变化。 - 大尺度 valB：决定主要沙丘轮廓。 前两层都使用“折回到中心再平方”的处理，把普通噪声变成更像脊线/沙丘脊背的分布。最后三层按 0.01、0.19、0.8 混合，大尺度主导形体，小尺度只负责触感。 ### 高度场求交 interesct(ro, rd, tmin, tmax) 不是传统三角网格 ray tracing，而是沿射线推进： - 在当前位置计算 h = pos.y - terrainH(pos.xz)。 - 如果高度差小到与距离成比例，就认为命中地面。 - 否则沿射线前进 0.5 * h。 - 最多 128 步，超出 tmax 就认为看到天空。 这个方法简单、便宜，适合低频高度场。步长乘 0.5 可以降低穿透沙丘…
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；地形、山谷、沙漠与自然场景：学习大尺度地貌、地平线雾、植被假象、相机路径和构图。；技术实现/几何生成/解析几何求交；技术实现/几何生成/曲线_线段距离
+沙丘不需要复杂侵蚀模拟，几层处理过的噪声就能建立可信轮廓。；小尺度风纹可以放在法线里，而不是增加真实几何高度。；高度场 marching 适合地面、沙漠、雪地、浅丘等连续表面。；软阴影采样同一个高度函数即可，不必额外维护阴影几何。；对学习者来说，这类 shader 很适合先手动改权重，观察大/中/小尺度对画面的影响。
 
 **学习动作**
 
@@ -1433,14 +1422,10 @@ desert 是一个程序化自然地形或植被场景。代码结构属于 single
 
 **对照阅读**
 
-#571 RME4 - Crater / 程序化陨石坑地貌 shader、#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#859 Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra...、#18 Elevated / 程序化山地飞行场景
+#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#516 Desert Sand / 程序化沙漠地形 shader、#18 Elevated / 程序化山地飞行场景、#146 Canyon / IQ 的程序峡谷地形 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000121-ltcGDl-desert/thumbnail.png
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 calcNormal、hash、interesct、mainImage、noise、render 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 没有雾、云、后期调色和复杂地表材质，画面空间感主要靠坡面和阴影。
+- 高度函数只适合平滑沙丘，不适合峭壁、洞穴、悬挑结构。
+- 法线扰动是视觉假象，不会影响实际轮廓和阴影。
