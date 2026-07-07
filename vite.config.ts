@@ -1,4 +1,5 @@
-import { readFile, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 
 interface ObsidianShaderNoteEntry {
@@ -13,6 +14,22 @@ interface UpdateMainCategoryRequest {
   tag?: string;
 }
 
+interface RenameMainCategoryRequest {
+  from?: string;
+  to?: string;
+}
+
+interface MainCategoryOrderFile {
+  schema_version: 1;
+  source: string;
+  updated_at: string;
+  tags: string[];
+}
+
+interface UpdateMainCategoryOrderRequest {
+  tags?: string[];
+}
+
 interface ObsidianShaderNotesFile {
   schema_version: 1;
   source: string;
@@ -22,6 +39,8 @@ interface ObsidianShaderNotesFile {
 }
 
 const obsidianShaderToyFile = 'D:/Obsidian/3D/TA/渲染TA/ShaderToy.md';
+const mainCategoryOrderSource = 'curation/knowledge/generated/main-category-order.json';
+const mainCategoryOrderFile = resolve(process.cwd(), mainCategoryOrderSource);
 const mainCategoryMarker = {
   start: '<!-- shadertoy-main-category-tags:start -->',
   end: '<!-- shadertoy-main-category-tags:end -->',
@@ -44,6 +63,18 @@ function normalizeMainCategoryTag(tag: string | undefined): string {
     .filter(Boolean);
   if (parts[0] !== '主分类') parts.unshift('主分类');
   return `#shader/${parts.map((part) => part.replace(/\s+/g, '').replace(/[＃#\[\]|^]/g, '')).join('/')}`;
+}
+
+function normalizeMainCategoryOrder(tags: string[] | undefined): string[] {
+  const seen = new Set<string>();
+  const order: string[] = [];
+  for (const item of tags ?? []) {
+    const tag = normalizeMainCategoryTag(item);
+    if (!tag || seen.has(tag)) continue;
+    seen.add(tag);
+    order.push(tag);
+  }
+  return order;
 }
 
 function findMainCategoryBlock(content: string): {
@@ -157,10 +188,86 @@ function updateMainCategoryBlock(content: string, request: UpdateMainCategoryReq
   return `${content.slice(0, blockRange.contentStart)}${nextBlock}${content.slice(blockRange.contentEnd)}`;
 }
 
+function renameMainCategoryInBlock(content: string, request: RenameMainCategoryRequest): string {
+  const from = normalizeMainCategoryTag(request.from);
+  const to = normalizeMainCategoryTag(request.to);
+  if (!from) throw new Error('source main category is required');
+  if (!to) throw new Error('target main category is required');
+  if (from === to) throw new Error('source and target categories are identical');
+
+  const entries = parseMainCategoryEntries(content);
+  let touched = 0;
+  for (const entry of entries) {
+    if (normalizeMainCategoryTag(entry.tag) !== from) continue;
+    entry.tag = to;
+    touched += 1;
+  }
+  if (touched === 0) throw new Error('no matching main category entries found');
+
+  const blockRange = findMainCategoryBlock(content);
+  const nextBlock = `\n${entries.map(formatMainCategoryLine).join('\n')}\n`;
+  return `${content.slice(0, blockRange.contentStart)}${nextBlock}${content.slice(blockRange.contentEnd)}`;
+}
+
+async function readMainCategoryOrderFile(): Promise<MainCategoryOrderFile> {
+  try {
+    const content = await readFile(mainCategoryOrderFile, 'utf8');
+    const parsed = JSON.parse(content) as Partial<MainCategoryOrderFile>;
+    return {
+      schema_version: 1,
+      source: mainCategoryOrderSource,
+      updated_at: parsed.updated_at ?? '',
+      tags: normalizeMainCategoryOrder(parsed.tags),
+    };
+  } catch (err) {
+    const error = err as NodeJS.ErrnoException;
+    if (error.code !== 'ENOENT') throw err;
+    return {
+      schema_version: 1,
+      source: mainCategoryOrderSource,
+      updated_at: '',
+      tags: [],
+    };
+  }
+}
+
+async function writeMainCategoryOrderFile(request: UpdateMainCategoryOrderRequest): Promise<MainCategoryOrderFile> {
+  const payload: MainCategoryOrderFile = {
+    schema_version: 1,
+    source: mainCategoryOrderSource,
+    updated_at: new Date().toISOString(),
+    tags: normalizeMainCategoryOrder(request.tags),
+  };
+  await mkdir(dirname(mainCategoryOrderFile), { recursive: true });
+  await writeFile(mainCategoryOrderFile, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
+  return payload;
+}
+
 function obsidianShaderNotesApi(): Plugin {
   return {
     name: 'shader-obsidian-notes-api',
     configureServer(server) {
+      server.middlewares.use('/preview/api/main-category-order', async (req, res) => {
+        try {
+          const pathname = new URL(req.url ?? '/', 'http://localhost').pathname;
+          if (pathname === '/' && req.method === 'GET') {
+            sendJson(res, 200, await readMainCategoryOrderFile());
+            return;
+          }
+
+          if (pathname === '/' && (req.method === 'PATCH' || req.method === 'POST' || req.method === 'PUT')) {
+            const request = await readRequestJson<UpdateMainCategoryOrderRequest>(req);
+            sendJson(res, 200, await writeMainCategoryOrderFile(request));
+            return;
+          }
+
+          sendJson(res, pathname === '/' ? 405 : 404, { error: pathname === '/' ? 'method_not_allowed' : 'not_found' });
+        } catch (err) {
+          const message = err instanceof Error ? err.message : String(err);
+          sendJson(res, 500, { error: message, source: mainCategoryOrderFile });
+        }
+      });
+
       server.middlewares.use('/preview/api/obsidian-shader-notes', async (req, res) => {
         try {
           const pathname = new URL(req.url ?? '/', 'http://localhost').pathname;
@@ -170,6 +277,16 @@ function obsidianShaderNotesApi(): Plugin {
               stat(obsidianShaderToyFile),
             ]);
             sendJson(res, 200, parseObsidianShaderNotes(content, fileStat.mtime.toISOString()));
+            return;
+          }
+
+          if (pathname === '/main-category/rename' && (req.method === 'PATCH' || req.method === 'POST' || req.method === 'PUT')) {
+            const request = await readRequestJson<RenameMainCategoryRequest>(req);
+            const content = await readFile(obsidianShaderToyFile, 'utf8');
+            const nextContent = renameMainCategoryInBlock(content, request);
+            await writeFile(obsidianShaderToyFile, nextContent, 'utf8');
+            const fileStat = await stat(obsidianShaderToyFile);
+            sendJson(res, 200, parseObsidianShaderNotes(nextContent, fileStat.mtime.toISOString()));
             return;
           }
 
@@ -183,7 +300,7 @@ function obsidianShaderNotesApi(): Plugin {
             return;
           }
 
-          if (pathname !== '/' && pathname !== '/main-category') {
+          if (pathname !== '/' && pathname !== '/main-category' && pathname !== '/main-category/rename') {
             sendJson(res, 404, { error: 'not_found' });
             return;
           }

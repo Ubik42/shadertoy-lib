@@ -51,6 +51,37 @@
           </div>
           <p id="main-category-status" class="main-category-status"></p>
         </section>
+        <section class="category-manager" aria-labelledby="category-manager-title">
+          <div class="category-manager-header">
+            <span id="category-manager-title">主分类管理</span>
+            <strong id="category-manager-summary">0 个分类</strong>
+          </div>
+          <input
+            id="category-manager-search"
+            type="search"
+            autocomplete="off"
+            placeholder="搜索主分类"
+            aria-label="搜索主分类"
+          />
+          <div id="category-manager-list" class="category-manager-list" role="listbox" aria-label="现有主分类"></div>
+          <div class="category-editor">
+            <input
+              id="category-rename-input"
+              type="text"
+              autocomplete="off"
+              placeholder="#shader/主分类/几何生成/SDF"
+              aria-label="重命名主分类"
+            />
+            <button id="rename-category" type="button">重命名</button>
+          </div>
+          <div class="category-order-actions" aria-label="调整主分类顺序">
+            <button id="move-category-top" type="button">置顶</button>
+            <button id="move-category-up" type="button">上移</button>
+            <button id="move-category-down" type="button">下移</button>
+            <button id="move-category-bottom" type="button">置底</button>
+          </div>
+          <p id="category-manager-status" class="main-category-status" aria-live="polite"></p>
+        </section>
         <div id="shader-list" class="shader-list" role="listbox" aria-label="Shader 列表"></div>
       </aside>
 
