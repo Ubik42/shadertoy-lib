@@ -37,17 +37,17 @@
 |---|---|---|---|
 | #421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad... | 已深读，可直接学习（reviewed_visual_and_code_preview_limited_radiance_cascades） | 一个把 Radiance Cascades 论文思路塞进 Shadertoy 的交互式 2D GI demo。它用 Buffer A/B 保存鼠标绘制的遮挡和发光 SDF，用 cubemap pass 存储多级 cascade radia… | [doc](../../../deep-generated/shaders/mtlBzX-Radiance_Cascades.md) |
 | #423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat... | 已深读，可直接学习（reviewed_visual_and_code_preview_limited_lpv） | 一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为 geometry volume 和 albedo volume，再逐帧在邻居 voxel 之间传播球谐表示的 RGB … | [doc](../../../deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md) |
+| #942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例 | 已深读，可直接学习（reviewed_visual_and_code_reservoir_ao） | 神庙廊柱场景中的储层采样环境遮蔽案例。它先用 SDF/raycast 生成建筑几何和 G-buffer，再把 AO 可见性方向编码成 reservoir，通过时间重投影和空间邻域合并复用方向，最后用分屏方式比较朴素少样本 AO 与 res… | [doc](../../../deep-generated/shaders/stVfWc-Reservoir_sampling.md) |
 | #683 Jump Flooding / 多 buffer 的 2D 距离场生成演示 | 已深读，可直接学习（reviewed_visual_and_code_jfa_distance_transform） | Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像素图中的轮廓点初始化为种子坐标，再通过 12 轮 3x3 大步长传播快速得到每个像素的最近种子点，最终可视化为方向场或彩虹距离场。适合学习 JFA、图… | [doc](../../../deep-generated/shaders/4syGWK-Jump_Flooding.md) |
 | #518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器 | 已深读，可直接学习（reviewed_visual_and_code） | 一个可交互的 Mandalay 分形浏览器。它把相机状态、低分辨率距离预计算和全分辨率着色拆成多 pass，用粗距离作为起点加速复杂分形 raymarch。 | [doc](../../../deep-generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md) |
 | #692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r... | 已深读，可直接学习（reviewed_visual_and_code_cubemap_precompute） | Desert Passage II 是一个把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 raymarch demo。它对 AI 检索的价值不只是沙漠视觉，而是展示 Shadertoy 多 pass 中如何用 cubemap … | [doc](../../../deep-generated/shaders/WdGcDt-Desert_Passage_II.md) |
 | #539 Face Generator / 把小型 FFHQ 生成器完整写进 GLSL 的 shader | 已深读，可直接学习（reviewed_visual_and_code_mit） | 一个把小型 FFHQ 生成器完整写进 GLSL 的 shader。它用多 pass 纹理保存中间特征图，将 32 维潜变量经过 dense、三层上采样卷积和 1x1 RGB 卷积，生成一格格 32x32 人脸。 | [doc](../../../deep-generated/shaders/WtXfDs-Face_Generator_.md) |
 | #562 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个反馈驱动的蓝绿色星云/下沉空间 shader。它把多层 hash 星点、扭曲 UV、中心放射光和上一帧反馈叠加起来，再用距离相关 mip 采样让边缘漂移模糊。 | [doc](../../../deep-generated/shaders/MsVfWy-Sinking.md) |
-| #827 ♫ Neuron proximitors / ♫ Neuron proximitors 是一个♫ Neuro... | 已深读，可直接学习（reviewed_visual_and_code） | ♫ Neuron proximitors 是一个♫ Neuron proximitors 相关的程序视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 volumetric renderin… | [doc](../../../deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md) |
 
 ### 横向比较顺序
 
 - 法线、阴影、AO 与基础光照：3 个。先读 #421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad...、#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#404 LEGO Denoising / 大型 LEGO 场景 denoising pipeline，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- PBR、BRDF、粗糙度与金属度：1 个。先读 #942 Reservoir sampling / 以程序几何为核心的三维 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- PBR、BRDF、粗糙度与金属度：1 个。先读 #942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 2D 形状函数、mask 与抗锯齿：1 个。先读 #683 Jump Flooding / 多 buffer 的 2D 距离场生成演示，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 地形、山谷、沙漠与自然场景：1 个。先读 #692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Shader 内应用、小游戏、GUI 与文字系统：1 个。先读 #518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器，比较它们的几何入口、材质项、pass 分工和性能取舍。
@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #942 Reservoir sampling / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Reservoir sampling 是一个以程序几何为核心的三维 shader。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 SDF / distance field、procedural… | [doc](../../../deep-generated/shaders/stVfWc-Reservoir_sampling.md) |
 | #404 LEGO Denoising / 大型 LEGO 场景 denoising pipeline | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个大型 LEGO 场景 denoising pipeline。它用 SDF volume 表达积木几何，主 buffer 生成 noisy path tracing/GI/反射/阴影数据，再通过 SVGF 和专门的反射、软阴影滤波 pa… | [doc](../../../deep-generated/shaders/msG3zG-LEGO_Denoising.md) |
 | #76 Liquid Toy / 反馈式假液体高度场 | 生成记录，待确认深度（reviewed_code_render_limited） | 一个反馈式假液体高度场。它在 buffer 中保存会衰减的灰度“液体表面”，用鼠标/自动轨迹注入圆形扰动，再用高度梯度和噪声流场推进上一帧；最终把灰度差分成法线，渲染出油膜、液体、颜料一样的高光和彩色边缘。 | [doc](../../../deep-generated/shaders/fljBWc-Liquid_Toy.md) |
 
@@ -68,7 +67,7 @@
 - 难度范围：3-5
 - 角色结构：参考 6，核心 2，封顶 1，教程 1，进阶 1
 - 预览能力：完整可预览 7，媒体缺失 2，视觉可预览 2
-- 整理质量：已深读 8，结构化草稿 1，其他生成/未知 2
+- 整理质量：已深读 9，结构化草稿 0，其他生成/未知 2
 
 高频辅助技术：
 
@@ -78,14 +77,14 @@
 | 技术实现/运行能力/依赖外部媒体 | 9 |
 | 技术实现/几何生成/SDF_Raymarching | 8 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 7 |
-| 技术实现/后处理/色调映射 | 7 |
 | 技术实现/渲染与材质/法线_阴影_AO | 7 |
 | 技术实现/渲染与材质/体积渲染 | 7 |
 | 技术实现/运行能力/可完整预览 | 7 |
 | 技术实现/状态与模拟/反馈 Buffer | 7 |
 | 技术实现/程序信号/Hash_随机 | 6 |
+| 技术实现/后处理/色调映射 | 6 |
 | 技术实现/音视频与输入/纹理采样 | 6 |
-| 技术实现/运行能力/依赖键盘_鼠标交互 | 5 |
+| 技术实现/运行能力/依赖 Volume 资源 | 5 |
 
 ## 技术簇与合并阅读
 
@@ -133,7 +132,7 @@ Shadertoy 没有通用 storage buffer 时，可以把 cubemap 当作多层结构
 
 **对照阅读**
 
-#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#404 LEGO Denoising / 大型 LEGO 场景 denoising pipeline、#683 Jump Flooding / 多 buffer 的 2D 距离场生成演示
+#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#404 LEGO Denoising / 大型 LEGO 场景 denoising pipeline、#942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例
 
 **边界与注意**
 
@@ -171,7 +170,7 @@ Shadertoy 没有通用 storage buffer 时，可以把 cubemap 当作多层结构
 
 **对照阅读**
 
-#421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad...、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#404 LEGO Denoising / 大型 LEGO 场景 denoising pipeline、#942 Reservoir sampling / 以程序几何为核心的三维 shader
+#421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad...、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例、#404 LEGO Denoising / 大型 LEGO 场景 denoising pipeline
 
 **边界与注意**
 
@@ -179,27 +178,27 @@ Shadertoy 没有通用 storage buffer 时，可以把 cubemap 当作多层结构
 - LPV 是低频 diffuse GI，不能表达锐利阴影、镜面反射或高频间接光。
 - 光泄漏、体素分辨率不足和边界稳定性是 LPV 的天然问题，不能把它当 path tracing 结果。
 
-### #942 Reservoir sampling / 以程序几何为核心的三维 shader
+### #942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例
 
 - 原站：https://www.shadertoy.com/view/stVfWc
 - 深读：[doc](../../../deep-generated/shaders/stVfWc-Reservoir_sampling.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：PBR、BRDF、粗糙度与金属度、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、抗锯齿、Bloom_Glow
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_reservoir_ao）
+- 技术标签：PBR、BRDF、粗糙度与金属度、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 9，texture 4；预览 完整可预览
 
 **为什么读它**
 
-Reservoir sampling 是一个以程序几何为核心的三维 shader。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 SDF / distance field、procedural noise / fbm、lighting / material shading、temporal feedback / accumulation。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 calcNormal、camera_to_raster、cosineDirection、float_to_tm、frand 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+神庙廊柱场景中的储层采样环境遮蔽案例。它先用 SDF/raycast 生成建筑几何和 G-buffer，再把 AO 可见性方向编码成 reservoir，通过时间重投影和空间邻域合并复用方向，最后用分屏方式比较朴素少样本 AO 与 reservoir AO 的噪声差异。适合学习 ReSTIR/Reservoir 思想在 Shadertoy RGBA buffer 限制下的简化实现。
 
 **做法拆解**
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。 主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter。 - GLSL 行数：822 - GLSL 字节数：26532 - 主要函数名：calcNormal, camera_to_raster, cosineDirection, float_to_tm, frand, hash1, iBox, id_to_nor, madfrac, mainImage, map, ndot, nor_to_id, opExtrussion, opRepLim, rand, raster_to_camera, raycast, read_gbuffer, sdBox, sdRhombus, setCamera, srand, store_gbuffer, tm_to_float - bufferReads: 19 - textureSamples: 0 - loops: 13 - noiseMentions: 3 - raymarchMentions: 0 - sdfMentions: 18 - lightingMentions: 18 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|-…
+这是一个多 Buffer 的 reservoir ambient occlusion 实验。作者说明它是对 ReSTIR 中 reservoir 部分的宽松实现，没有实现 PDF resampling；因此它更适合作为“sample reuse 思路入门”，不是严格论文复现。 核心数据结构在 Common 中：Reservoir 保存 y、wsum、m。y 不是三维向量，而是把半球/球面方向量化到 Fibonacci sphere 后得到的 float ID；wsum 是累计权重；m 是参与合并的样本数量。combineReservoirs 用 frand()*(a.wsum+b.wsum)<=a.wsum 在两个 reservoir 的候选方向之间按权重抽一个，同时累加权重和样本数。这就是整套 shader 的最小 reservoir 核心。 Pass 结构可以按数据流读： - Common：定义随机数、cosine hemisphere sampling、Fibonacci 方向编码/解码、场景 SDF、法线、相机、G-buffer 打包与解包。 - Buffer A：渲染当前帧 G-buffer，并对每个命中像素发射 1 条随机 AO/visibility ray。它把方向 nor_to_id(dir)、是否无遮挡 sha、法线 ID、物体/距离数据打进 RGBA。 - Buffer B：时间复用。它重建当前像素的世界坐标，用上一帧相机矩阵投影回历史屏幕位置，读取上一帧 reservoir；如果物体 ID 仍匹配，就和当前 reservoir 合并，并对历史 m 做上限 clamp。 - Buffer C /…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。
+Reservoir 的最小形式可以只保存候选、权重和样本数；先理解这个结构，再扩展到 direct lighting、visibility 或 importance sampling。；空间复用必须有有效性检查。至少要比较深度、法线和材质/物体 ID，否则会把不同表面的采样方向错误传播。；时间复用要能从当前世界点投影回历史屏幕位置，并保存历史相机信息；这比简单读取上一帧同屏幕像素可靠。；在 buffer 通道紧张时，可以把单位方向量化成 Fibonacci sphere ID，用一个 float 存储，再解码回近似方向。；教学演示中使用左右分屏对比非常有效，可以直接说明“同样 ray 数下 reservoir 更干净，但也可能引入偏差”。
 
 **学习动作**
 
@@ -209,17 +208,13 @@ Reservoir sampling 是一个以程序几何为核心的三维 shader。代码结
 
 **对照阅读**
 
-#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#683 Jump Flooding / 多 buffer 的 2D 距离场生成演示、#404 LEGO Denoising / 大型 LEGO 场景 denoising pipeline
+#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#683 Jump Flooding / 多 buffer 的 2D 距离场生成演示、#421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad...
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000118-stVfWc-Reservoir_sampling/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 calcNormal、camera_to_raster、cosineDirection、float_to_tm、frand、hash1 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/后处理/抗锯齿 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 作者明确说明这不是严格 ReSTIR 实现，没有做 PDF resampling，数学上可能有偏差。
+- UNBIASED 关闭时直接使用 r.wsum/r.m 会更干净但不严格；打开后重新 raycast 更合理但噪声更明显。
+- 空间合并只用经验性的深度/法线阈值，不适合直接当生产级 sample validation。
 
 ### #683 Jump Flooding / 多 buffer 的 2D 距离场生成演示
 
@@ -251,7 +246,7 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 
 **对照阅读**
 
-#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#942 Reservoir sampling / 以程序几何为核心的三维 shader、#421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad...
+#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad...
 
 **边界与注意**
 
@@ -289,7 +284,7 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 
 **对照阅读**
 
-#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad...、#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#942 Reservoir sampling / 以程序几何为核心的三维 shader
+#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad...、#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例
 
 **边界与注意**
 
@@ -368,7 +363,7 @@ Cubemap face 不只能做环境贴图，也可以当多张 2D 存储面，用来
 
 **对照阅读**
 
-#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#942 Reservoir sampling / 以程序几何为核心的三维 shader、#683 Jump Flooding / 多 buffer 的 2D 距离场生成演示、#539 Face Generator / 把小型 FFHQ 生成器完整写进 GLSL 的 shader
+#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例、#683 Jump Flooding / 多 buffer 的 2D 距离场生成演示、#539 Face Generator / 把小型 FFHQ 生成器完整写进 GLSL 的 shader
 
 **边界与注意**
 
@@ -406,7 +401,7 @@ Cubemap face 不只能做环境贴图，也可以当多张 2D 存储面，用来
 
 **对照阅读**
 
-#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#942 Reservoir sampling / 以程序几何为核心的三维 shader、#421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad...
+#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例、#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad...
 
 **边界与注意**
 

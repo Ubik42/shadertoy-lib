@@ -1,7 +1,7 @@
 # Path Tracing / Ray Tracing
 
 - Topic ID: `path-tracing`
-- Indexed shaders: 101
+- Indexed shaders: 102
 - Query: `npm run knowledge:query -- --topic=path-tracing --limit=12`
 
 ## Learning Use

@@ -39,10 +39,10 @@
 | #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | 已深读，可直接学习（reviewed_visual_and_code_humanimation_mocap_feedback） | [SH18] Humanimation 是一个用硬编码动作采样点驱动的 SDF 人形舞蹈 shader。它通过 Buffer A 解码 mocap pin 位置，Buffer B 用胶囊和球体拼出可读角色，再由 Image pass 添加… | [doc](../../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
 | #359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | 已深读，可直接学习（reviewed_visual_and_code） | 一个在 Shadertoy 内实现的 Win98 风格 GUI 框架。它用 buffer 像素地址保存 UI 状态和窗口数据，在 shader 中处理鼠标、窗口拖拽、按钮、复选框、滑块、滚动区域与 HSV 色盘，最终由 Image pas… | [doc](../../../deep-generated/shaders/Xs2cR1-Super_Shader_GUI_98.md) |
 | #776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo... | 已深读，可直接学习（reviewed_visual_and_code_c64_basic_keyboard） | 一个在 Shadertoy buffer 中实现的简化 Commodore 64 BASIC。Buffer A 同时保存字符屏幕、光标、程序行、解析状态和键盘输入；Image pass 用内置 8x8 字模和 C64 调色板渲染蓝底终端。 | [doc](../../../deep-generated/shaders/Xs3XW4-Commodore_64.md) |
+| #952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器 | 已深读，可直接学习（reviewed_visual_and_code_shader_cnn_app） | Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游戏状态和鼠标绘制输入，用 Buffer B/C/D 将 28x28 画布送入硬编码卷积网络、池化、全连接和 softmax，再由 Image pass 同时绘… | [doc](../../../deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) |
 | #985 SDF Texture Font / 高价值的 SDF 字体参考 | 已深读，可直接学习（reviewed_visual_and_code_sdf_texture_font_cc0） | 一个高价值的 SDF 字体参考。它不是只把字体贴到平面上，而是把字体 atlas 的 alpha distance field 用作三维距离函数，再把 G/B 梯度当成边缘法线修正。适合作为“字体贴图如何进入 raymarch 几何”的学… | [doc](../../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md) |
 | #213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo | 已深读，可直接学习（reviewed_visual_and_code） | 一个完整的 shader 车辆物理/拉力驾驶 demo。它用缓冲纹理保存刚体和轮胎状态，实时积分悬挂、碰撞、驱动和打滑，再用 raymarch 渲染地形、车辆、轮胎痕迹和后期，支持键盘驾驶与相机控制。 | [doc](../../../deep-generated/shaders/XdcGWS-Shader_Rally.md) |
 | #326 Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles... | 已深读，可直接学习（reviewed_visual_and_code） | 一个 Shadertoy 内的可玩 synthwave endless racer。它用反馈 buffer 存游戏状态和键盘输入，用 raymarch 渲染公路、车辆、coin 与网格地形，再通过单独 UI/后期 pass 合成标题、分数… | [doc](../../../deep-generated/shaders/wtS3W3-Sunset_Drive_Unlimited.md) |
-| #378 Marble Marcher: SE / 把 Marble Marcher 移植到 Shadertoy... | 已深读，可直接学习（reviewed_visual_and_code） | 一个把 Marble Marcher 移植到 Shadertoy 的多 buffer 游戏 shader。它用 SDF 分形做关卡和碰撞，用 buffer 保存键盘输入、物理与渲染状态，再用路径追踪/PBR 和文字菜单包装成可玩的互动作品。 | [doc](../../../deep-generated/shaders/3lKyDR-Marble_Marcher_SE.md) |
 
 ### 横向比较顺序
 
@@ -57,11 +57,11 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞... | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞进 Shadertoy 多 pass 的互动游戏 shader。它用纹理像素存储地图/实体状态，用 sector/sidedef trace 渲染关卡，并在 Image p… | [doc](../../../deep-generated/shaders/lldGDr-_SH16C_Doom.md) |
-| #952 Hangman+Alphabet Recognizer CNN / 程序视觉效果与 shader 技法 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Hangman+Alphabet Recognizer CNN 是一个Hangman+Alphabet Recognizer CNN 相关的程序视觉效果。代码结构属于 multi-buffer feedback renderer，主要技术… | [doc](../../../deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) |
 | #168 [SH16C] Voxel Game / 完全在 Shadertoy 多 pass 中运行的体素游戏原型 | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个完全在 Shadertoy 多 pass 中运行的体素游戏原型：A pass 存玩家输入和物理状态，B pass 在 GPU texture 中生成和维护 voxel 世界及光照，C pass 生成方块纹理，D pass 用 DDA … | [doc](../../../deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md) |
 | #255 [SH17B] Pixel Shader Dungeon / 在 shader buffer 里实现的回合制像素地牢 | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个在 shader buffer 里实现的回合制像素地牢。它把游戏状态编码进纹理像素，用多个 pass 分别处理地图生成、角色/物件 sprite、敌人回合和 UI 合成，支持方向键移动、撞敌攻击、踩陷阱和日志反馈。 | [doc](../../../deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md) |
 | #398 [SH16C] Contra / 多 buffer 的完整 2D 横版游戏 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个多 buffer 的完整 2D 横版游戏 shader。它用纹理像素保存游戏状态，用 keyboard 输入驱动角色移动/射击/跳跃，用多个绘制 buffer 组合背景、精灵、UI 和 CRT 后期；本地自动截图未能进入可见游戏画面。 | [doc](../../../deep-generated/shaders/XltGDr-_SH16C_Contra.md) |
 | #510 Candy Crush / 把完整消除游戏塞进 Shadertoy 多 pass 的例子 | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个把完整消除游戏塞进 Shadertoy 多 pass 的例子。它展示了如何用 buffer 像素当内存，保存棋盘状态、鼠标输入、动画和匹配检测，再由 Image pass 画出游戏界面。 | [doc](../../../deep-generated/shaders/XdtSDH-Candy_Crush.md) |
+| #142 Voxel game Evolution / 把 Minecraft-like 体素游戏塞进 Shadert... | 生成记录，待确认深度（reviewed_code_render_limited） | 一个把 Minecraft-like 体素游戏塞进 Shadertoy 多 pass 的工程型 shader。它用 Common 定义体素编码和世界生成，用 Buffer A 维护输入与玩家状态，用 Buffer B/C 缓存附近体素和表… | [doc](../../../deep-generated/shaders/wsByWV-Voxel_game_Evolution.md) |
 
 本章学习目标：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：已深读 35，结构化草稿 14，其他生成/未知 10
+- 整理质量：已深读 36，结构化草稿 13，其他生成/未知 10
 
 高频辅助技术：
 
@@ -80,15 +80,15 @@
 | 技术实现/几何生成/SDF_Raymarching | 41 |
 | 技术实现/运行能力/依赖外部媒体 | 39 |
 | 技术实现/运行能力/可完整预览 | 37 |
-| 技术实现/运行能力/依赖键盘_鼠标交互 | 34 |
+| 技术实现/运行能力/依赖键盘_鼠标交互 | 35 |
 | 技术实现/音视频与输入/纹理采样 | 31 |
 | 技术实现/状态与模拟/多 Pass 管线 | 29 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 25 |
-| 技术实现/音视频与输入/鼠标 | 24 |
+| 技术实现/音视频与输入/鼠标 | 25 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 24 |
 | 技术实现/音视频与输入/键盘 | 21 |
-| 技术实现/状态与模拟/反馈 Buffer | 20 |
-| 技术实现/音视频与输入/音乐 FFT | 18 |
-| 技术实现/程序信号/Hash_随机 | 14 |
+| 技术实现/状态与模拟/反馈 Buffer | 19 |
+| 技术实现/音视频与输入/音乐 FFT | 17 |
+| 技术实现/渲染与材质/法线_阴影_AO | 14 |
 
 ## 技术簇与合并阅读
 
@@ -105,7 +105,7 @@
 | #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | 5 | 参考 | 把骨骼或 mocap 关键点压缩成整数表，再在 buffer 中解码成实时姿态。；用少量 SDF 胶囊连接关节点，快速得到有动态可信度的人形。；把角色姿态、场景建模和后处理拆成不… |
 | #359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | 5 | 参考 | Shadertoy buffer 可以当作小型状态数据库，用固定像素地址保存 UI 状态。；交互控件要拆成数据层、事件处理、绘制层和最终合成层，否则复杂 UI 很快失控。；窗口像… |
 | #776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo... | 5 | 参考 | shader buffer 可以当字符显存和状态内存使用，不只是图像历史。；小型解释器可拆成显存、输入、解析、状态机和渲染 pass。；将 8x8 字模硬编码为 bitfield… |
-| #952 Hangman+Alphabet Recognizer CNN / 程序视觉效果与 shader 技法 | 5 | 参考 | 用上一帧 buffer 做时间积累、反馈或稳定采样。；把外部纹理/音频/视频等输入当作可替换资源层。；Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实… |
+| #952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器 | 5 | 参考 | 用固定像素位置保存小型应用状态，例如游戏状态、点击锁、当前预测、分辨率哨兵和当前单词长度。；手写画布可以直接存在 buffer 中，鼠标按下时对邻近像素加笔刷强度，Clear 或… |
 
 ### 2D 形状函数、mask 与抗锯齿（16）
 
@@ -205,7 +205,7 @@ Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固�
 
 **对照阅读**
 
-#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...、#142 Voxel game Evolution / 把 Minecraft-like 体素游戏塞进 Shadert...
+#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...、#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器
 
 **边界与注意**
 
@@ -323,7 +323,7 @@ Shadertoy buffer 可以当作小型状态数据库，用固定像素地址保存
 
 **对照阅读**
 
-#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#168 [SH16C] Voxel Game / 完全在 Shadertoy 多 pass 中运行的体素游戏原型、#142 Voxel game Evolution / 把 Minecraft-like 体素游戏塞进 Shadert...、#183 Handwritten Digit Recognizer CNN / 把手写数字识别 CNN 搬进 Shadertoy 的交互 sh...
+#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#168 [SH16C] Voxel Game / 完全在 Shadertoy 多 pass 中运行的体素游戏原型、#142 Voxel game Evolution / 把 Minecraft-like 体素游戏塞进 Shadert...
 
 **边界与注意**
 
@@ -360,7 +360,7 @@ shader buffer 可以当字符显存和状态内存使用，不只是图像历史
 
 **对照阅读**
 
-#723 Procedural Swords / 完整的像素剑生成管线、#187 vt220 coding at night edition / 复古 VT220 夜间编码 shader、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...
+#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#723 Procedural Swords / 完整的像素剑生成管线、#187 vt220 coding at night edition / 复古 VT220 夜间编码 shader、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...
 
 **边界与注意**
 
@@ -368,27 +368,27 @@ shader buffer 可以当字符显存和状态内存使用，不只是图像历史
 - 强依赖 keyboard texture，本地预览需要键盘输入支持。
 - 没有真实 C64 CPU/内存/硬件模拟，重点是交互终端和怀旧视觉。
 
-### #952 Hangman+Alphabet Recognizer CNN / 程序视觉效果与 shader 技法
+### #952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器
 
 - 原站：https://www.shadertoy.com/view/mtKGDw
 - 深读：[doc](../../../deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Hash_随机
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_shader_cnn_app）
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、鼠标、纹理采样、体积渲染、可完整预览
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 12，texture 1；预览 完整可预览
 
 **为什么读它**
 
-Hangman+Alphabet Recognizer CNN 是一个Hangman+Alphabet Recognizer CNN 相关的程序视觉效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 lighting / material shading、temporal feedback / accumulation、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 char、displayFeatureMaps、drawHangman、func_name、getCurrentWordLength 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游戏状态和鼠标绘制输入，用 Buffer B/C/D 将 28x28 画布送入硬编码卷积网络、池化、全连接和 softmax，再由 Image pass 同时绘制游戏 UI、输入画布、预测结果和特征图可视化。适合学习 shader 内状态机、纹理化张量布局、GPU 上的最小神经网络推理和 GUI 绘制。
 
 **做法拆解**
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。 主要技术归类为：lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；texture-sampling: texture / media sampling。 - GLSL 行数：1180 - GLSL 字节数：168875 - 主要函数名：char, displayFeatureMaps, drawHangman, func_name, getCurrentWordLength, hash11, i, isCharAtPos, isCharInWord, isGameWon, mainImage, pal, rect, seg - bufferReads: 28 - textureSamples: 4 - loops: 4 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 3:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b9097488b31560.png<br>0:buffer /media/previz/buffer01.png<br>1:buffer /media/previz/buffer02.png<br>2…
+这是一个四 Buffer 加 Image 的 shader 内 CNN 应用。作者在 Image 注释里写明模型识别大写手写字母，输出 26 类；网络结构使用 4 个卷积层、两次 max pooling、一个 fully connected 层和 softmax/prediction。为了让每帧得到预测结果，作者把不同网络层拆在不同 buffer 的不同像素区域中计算。 Pass 结构可以这样读： - Common：定义难度 MAX_ATTEMPTS、40 个待猜单词字典、输入分辨率 28x28、各层 feature map 数量和输出尺寸。还用 font atlas 纹理和宏生成 UI 文本。 - Buffer A：保存吊人游戏状态和输入画布。顶部若干像素记录游戏状态、当前预测、当前单词长度、分辨率；倒数第二/三行保存隐藏单词和 26 个字母是否已尝试；其余区域累积鼠标笔迹。Try、Clear、手动点字母和 game over 都在这里更新。 - Buffer B：执行 CNN 的第 1 个卷积层、第 1 次 max pooling，以及第 4 个卷积层的一部分。权重直接硬编码成大量常数乘加，并在每层后用 ReLU。 - Buffer C：执行第 2/3 个卷积层和第 2 次 max pooling。它从前一 buffer 的 feature map 区域读取，再把结果写回自己的像素网格。 - Buffer D：执行 fully connected 层和 softmax。它先把 4x4x若干 feature map 展平成向量做全连接，再对 26 个类别做 exp 和归一化，并把最高置信预测写在 x=num_cl…
 
 **独特亮点**
 
-用上一帧 buffer 做时间积累、反馈或稳定采样。；把外部纹理/音频/视频等输入当作可替换资源层。；Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。；技术实现/几何生成/SDF_Raymarching
+用固定像素位置保存小型应用状态，例如游戏状态、点击锁、当前预测、分辨率哨兵和当前单词长度。；手写画布可以直接存在 buffer 中，鼠标按下时对邻近像素加笔刷强度，Clear 或 Try 时清空。；小型神经网络可以把权重硬编码为常数乘加，把 feature map 当作纹理中的矩形区域，用 texelFetch 精确读取。；Feature map 可视化不需要额外数据，只要把中间张量区域按比例裁出来，再用 palette 映射数值。；Shader 内 UI 可以用字体贴图 + 字符宏绘制按钮、标签和预测文本，比手写大量线段更可维护。
 
 **学习动作**
 
@@ -398,17 +398,13 @@ Hangman+Alphabet Recognizer CNN 是一个Hangman+Alphabet Recognizer CNN 相关�
 
 **对照阅读**
 
-#142 Voxel game Evolution / 把 Minecraft-like 体素游戏塞进 Shadert...、#168 [SH16C] Voxel Game / 完全在 Shadertoy 多 pass 中运行的体素游戏原型、#359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架、#776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...
+#359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...、#723 Procedural Swords / 完整的像素剑生成管线
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000117-mtKGDw-Hangman_Alphabet_Recognizer_CNN/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 char、displayFeatureMaps、drawHangman、func_name、getCurrentWordLength、hash11 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 模型权重硬编码在 GLSL 中，文件体积极大，维护和修改都不方便；它展示的是可行性，不是推荐的生产部署方式。
+- 识别范围限制在大写字母，作者也说明模型对 I、D、V 等字母比较吃力。
+- 推理和游戏都依赖多 buffer 读写顺序、鼠标输入和字体贴图；离线预览如果不模拟交互，只能看到默认状态。
 
 ### #985 SDF Texture Font / 高价值的 SDF 字体参考
 
@@ -796,7 +792,7 @@ Common 定义所有状态纹理地址：Pacman 位置、下一移动方向、剩
 
 **对照阅读**
 
-#168 [SH16C] Voxel Game / 完全在 Shadertoy 多 pass 中运行的体素游戏原型、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架
+#168 [SH16C] Voxel Game / 完全在 Shadertoy 多 pass 中运行的体素游戏原型、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...
 
 **边界与注意**
 
@@ -1108,7 +1104,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 
 **对照阅读**
 
-#359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#168 [SH16C] Voxel Game / 完全在 Shadertoy 多 pass 中运行的体素游戏原型、#142 Voxel game Evolution / 把 Minecraft-like 体素游戏塞进 Shadert...
+#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#168 [SH16C] Voxel Game / 完全在 Shadertoy 多 pass 中运行的体素游戏原型
 
 **边界与注意**
 
@@ -1618,7 +1614,7 @@ Easy Text in Shaders 是一个文字、UI 或交互游戏类 shader。代码结�
 
 **对照阅读**
 
-#952 Hangman+Alphabet Recognizer CNN / 程序视觉效果与 shader 技法、#765 96-bit 8x12 Font / 文字、UI 或交互游戏类 shader、#819 Input - Mouse / Input - Mouse 相关的程序视觉效果、#948 font morph / 文字、UI 或交互游戏类 shader
+#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#765 96-bit 8x12 Font / 文字、UI 或交互游戏类 shader、#819 Input - Mouse / Input - Mouse 相关的程序视觉效果、#948 font morph / 文字、UI 或交互游戏类 shader
 
 **边界与注意**
 
@@ -1660,7 +1656,7 @@ Easy Text in Shaders 是一个文字、UI 或交互游戏类 shader。代码结�
 
 **对照阅读**
 
-#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#985 SDF Texture Font / 高价值的 SDF 字体参考、#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...
+#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#985 SDF Texture Font / 高价值的 SDF 字体参考、#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...
 
 **边界与注意**
 

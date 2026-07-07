@@ -36,27 +36,26 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #892 Creation Stone / 透明蓝色宝石/水晶 shader | 已深读，可直接学习（reviewed_visual_and_code_creation_stone_density_feedback） | Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A raymarch 多面体外壳并缓存法线与距离，再在 Image pass 中折射进入内部密度场，混合 cubemap 反射、Fresnel、蓝… | [doc](../../../deep-generated/shaders/XdcyDM-Creation_Stone.md) |
+| #963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例 | 已深读，可直接学习（reviewed_visual_and_code_refraction_fresnel） | 透明玻璃材质的反射折射与菲涅耳教学案例。它用 cubemap 作为环境、checkerboard 作为参照平面，主物体默认是玻璃球；相机光线命中玻璃后按 Fresnel 权重混合外部反射和内部折射路径，内部路径会多次反射并按距离累积吸收。… | [doc](../../../deep-generated/shaders/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md) |
 | #607 Multiple Transparency / 手动 ray stack 的多透明物体实验 | 已深读，可直接学习（reviewed_visual_and_code） | 一个手动 ray stack 的多透明物体实验。它在 Buffer A 中构造反射/折射子光线栈，反向累积颜色和吸收，再由 Image pass 做景深和调色，展示多层玻璃、酒液和高光互相穿透的效果。 | [doc](../../../deep-generated/shaders/XtyGWD-Multiple_Transparency.md) |
 | #833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例 | 已深读，可直接学习（reviewed_visual_and_code_refractive_crystal_volume） | 一个透明晶体里的体积散射案例。它用 SDF 平面切割生成 gem 外形，用 cubemap 做反射/折射环境，用 3D Perlin atlas 填充内部彩色密度，并通过近/远表面折射、Fresnel 和内部 Beer-Lambert 积… | [doc](../../../deep-generated/shaders/slccDX-CURIOUS_CRYSTAL.md) |
 | #290 IcePrimitives / 可调参数的 SDF 冰材质基元展示 | 已深读，可直接学习（reviewed_visual_and_code） | 一个可调参数的 SDF 冰材质基元展示。它把多种 raymarched primitives 组合在同一场景里，通过内部 sphere tracing、折射出口追踪、反射、三平面噪声法线和 slider UI 演示半透明冰块的近似渲染。 | [doc](../../../deep-generated/shaders/MscXzn-IcePrimitives.md) |
 | #307 [SH18] The Eye / 程序化眼部特写 | 已深读，可直接学习（reviewed_visual_and_code） | 一个程序化眼部特写。它用 SDF 拼出脸部和眼球结构，用折射 raymarch 找虹膜位置，再叠加虹膜噪声、血丝、皮肤 bump、环境反射、眨眼动画和后期色差，形成接近写实的单眼近景。 | [doc](../../../deep-generated/shaders/MsKBDG-_SH18_The_Eye.md) |
 | #454 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的... | 已深读，可直接学习（reviewed_visual_and_code） | 一个把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的 shader。它用少量 texel 保存简化物理状态，用 SDF 描述可替换容器和水体，再在 raymarch 中按 air/glass/water 状态机处理反射、折射、… | [doc](../../../deep-generated/shaders/3tfcRS-Liquid_in_glass.md) |
 | #492 a study of glass / 多阶段玻璃折射研究 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个多阶段玻璃折射研究 shader。它把不同 SDF impulse 作为周期性实验对象，在 raymarch 循环中追踪反射、折射、Fresnel、透射和 Beer-Lambert 吸收，展示透明物体内部结构与环境折射。 | [doc](../../../deep-generated/shaders/lttBzN-a_study_of_glass.md) |
-| #668 Crystal Drops / 多 pass 透明液滴光学 shader | 已深读，可直接学习（reviewed_visual_and_code_texture_input） | Crystal Drops 是一个多 pass 透明液滴光学 shader。它用 metaball SDF raymarch 出晶体水滴，通过 cubemap 做环境折射/反射，再把深度交给后处理 pass 生成锐化、景深、bokeh、色… | [doc](../../../deep-generated/shaders/XlSBRW-Crystal_Drops.md) |
 
 ### 横向比较顺序
 
 - SDF 基元、布尔组合与 Raymarching：15 个。先读 #290 IcePrimitives / 可调参数的 SDF 冰材质基元展示、#307 [SH18] The Eye / 程序化眼部特写、#492 a study of glass / 多阶段玻璃折射研究 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 多 Pass 管线、反馈 Buffer 与时间累积：4 个。先读 #607 Multiple Transparency / 手动 ray stack 的多透明物体实验、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#512 Refraction + post proc / 实时 SDF 折射和后处理示例，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 水体与海面：4 个。先读 #454 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...、#8 Heartfelt / 屏幕空间雨窗 shader、#149 Spout / 折射水柱 raymarch 实验，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 相机射线与解析几何求交：3 个。先读 #963 Reflect Refract TIR Fresnel RayT / 路径追踪与真实感渲染、#193 Traced Tunnel / 粗糙反射方形隧道 shader、#207 Corridor Travel / 低采样路径追踪风格的赛博走廊 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 相机射线与解析几何求交：3 个。先读 #963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#193 Traced Tunnel / 粗糙反射方形隧道 shader、#207 Corridor Travel / 低采样路径追踪风格的赛博走廊 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 云、雾、烟与体积积分：3 个。先读 #833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#663 Cloudy crystal / CC0 云晶体 shader、#16 Playing marble / 玻璃弹珠/大理石球 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
 ### 下一批补写重点
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #963 Reflect Refract TIR Fresnel RayT / 路径追踪与真实感渲染 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Reflect Refract TIR Fresnel RayT 是一个Reflect Refract TIR Fresnel RayT 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighti… | [doc](../../../deep-generated/shaders/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md) |
 | #856 Bubble Buckey Balls / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Bubble Buckey Balls 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance… | [doc](../../../deep-generated/shaders/lslSRf-Bubble_Buckey_Balls.md) |
 | #936 simple refraction test / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | simple refraction test 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / dista… | [doc](../../../deep-generated/shaders/flcSW2-simple_refraction_test.md) |
 | #189 Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader | 生成记录，待确认深度（reviewed_code_preview_failed） | 一个以折射多面体为主体的玻璃感 shader。它在 Buffer A 中用 SDF/raymarch 构造多面体和环境反射，再在 Image pass 做景深、bokeh 和 bloom，形成暗场摄影式的折射物体。当前本地预览失败，视觉结… | [doc](../../../deep-generated/shaders/DtjSWh-Refractive_Polyhedron.md) |
@@ -71,7 +70,7 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：已深读 34，结构化草稿 5，其他生成/未知 1
+- 整理质量：已深读 35，结构化草稿 4，其他生成/未知 1
 
 高频辅助技术：
 
@@ -80,10 +79,10 @@
 | 技术实现/渲染与材质/反射_折射_Fresnel | 37 |
 | 技术实现/几何生成/SDF_Raymarching | 36 |
 | 技术实现/运行能力/可完整预览 | 34 |
-| 技术实现/渲染与材质/法线_阴影_AO | 30 |
+| 技术实现/渲染与材质/法线_阴影_AO | 31 |
 | 技术实现/运行能力/依赖外部媒体 | 29 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 24 |
-| 技术实现/音视频与输入/纹理采样 | 20 |
+| 技术实现/音视频与输入/纹理采样 | 21 |
 | 技术实现/音视频与输入/Cubemap | 20 |
 | 技术实现/状态与模拟/多 Pass 管线 | 16 |
 | 技术实现/渲染与材质/体积渲染 | 14 |
@@ -131,11 +130,11 @@
 
 ### 相机射线与解析几何求交（3）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Hash_随机、技术实现/渲染与材质/反射_折射_Fresnel、技术实现/渲染与材质/路径追踪。 本章目标仍然是：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/渲染与材质/反射_折射_Fresnel、技术实现/渲染与材质/路径追踪、技术实现/运行能力/可完整预览。 本章目标仍然是：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
-| #963 Reflect Refract TIR Fresnel RayT / 路径追踪与真实感渲染 | 4 | 教程 | 把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。；反射、折射、Fresnel 与玻璃/水/晶体：学习透明介质和水体… |
+| #963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例 | 4 | 教程 | 透明材质调试需要一个有高频参照的背景，checkerboard 和 cubemap 都能让折射扭曲变得可见。；Fresnel 应同时影响反射和透射权重；边缘视角反射更强，正视角透… |
 | #193 Traced Tunnel / 粗糙反射方形隧道 shader | 4 | 进阶 | 对规则方形隧道，四个平面交点比通用盒体 SDF 更直接。；粗糙反射可以从 reflect 方向混入随机半球方向开始。；每像素少量时间采样可以同时承担抗锯齿、DOF 和 motio… |
 | #207 Corridor Travel / 低采样路径追踪风格的赛博走廊 shader | 4 | 案例 | 无限走廊可以只求 x/y 墙面交点，不必完整建模。；发光图案可由墙面 UV 的整数格 ID 哈希生成。；Fresnel 适合控制每次反射后的能量留存。；少量路径采样加 motio… |
 
@@ -217,27 +216,27 @@ Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A ra
 - 内部景观是 shader 密度场，不是可独立编辑的真实地形模型。
 - 固定步数折射积分适合静态宝石，放到大场景或大量实例里成本会明显上升。
 
-### #963 Reflect Refract TIR Fresnel RayT / 路径追踪与真实感渲染
+### #963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例
 
 - 原站：https://www.shadertoy.com/view/4tyXDR
 - 深读：[doc](../../../deep-generated/shaders/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 教程，优先级 96
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：相机射线与解析几何求交、PBR、BRDF、粗糙度与金属度、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、Cubemap、鼠标、音乐 FFT
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_refraction_fresnel）
+- 技术标签：相机射线与解析几何求交、PBR、BRDF、粗糙度与金属度、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、Cubemap、鼠标、纹理采样
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
 **为什么读它**
 
-Reflect Refract TIR Fresnel RayT 是一个Reflect Refract TIR Fresnel RayT 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、path tracing / ray tracing、postprocess / screen filter、texture / media sampling。它还会采样 cubemap 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 Checkerboard、FresnelReflectAmount、GetObjectInternalRayColor、GetSceneRayColor、LightPixel 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+透明玻璃材质的反射折射与菲涅耳教学案例。它用 cubemap 作为环境、checkerboard 作为参照平面，主物体默认是玻璃球；相机光线命中玻璃后按 Fresnel 权重混合外部反射和内部折射路径，内部路径会多次反射并按距离累积吸收。适合作为透明材质光线追踪的入门范例。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：494 - GLSL 字节数：18478 - 主要函数名：Checkerboard, FresnelReflectAmount, GetObjectInternalRayColor, GetSceneRayColor, LightPixel, RayIntersectBox, RayIntersectObject, RayIntersectPlane, RayIntersectSphere, RayTracePixelColor, TrimRayInterval, hash21, mainImage - bufferReads: 0 - textureSamples: 2 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 51 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:cubemap /media/a/488bd40303a2e2b9a71987e48c66ef41f5e937174bf316d3ed0e8…
+这是一个解析几何 ray tracer。源码顶部用 #define 暴露参数：外部折射率 1.00029、内部折射率 1.125、物体类型、基础反射率、Beer 吸收系数、是否启用 refraction/reflection/Fresnel，以及 16 次 jittered SSAA。 核心函数分工如下： - RayIntersectSphere、RayIntersectBox、RayIntersectPlane 做解析求交，返回命中距离和法线。主物体可在球、盒、几何宝石之间切换，缩略图使用球。 - LightPixel 做环境光、方向光、简单阴影和可选高光。棋盘平台的接触阴影通过从平台点朝光源方向再求交主物体实现。 - FresnelReflectAmount 使用 Schlick approximation。若光线从高折射率介质进入低折射率介质，会计算 sinT2；当 sinT2 > 1.0 时返回 1，表示 total internal reflection。 - GetSceneRayColor 表示“离开主物体后看到什么”：命中棋盘盒则返回带光照的 checkerboard，否则采样 cubemap。 - GetObjectInternalRayColor 是玻璃教学核心。光线进入物体后，在最多 MAX_RAY_BOUNCES 次循环中求内部交点，累积 Beer 吸收 exp(-OBJECT_ABSORB * distance)，按 Fresnel 权重把一部分光折射出物体采样外部场景，另一部分沿反射方向继续在物体内部弹射。 - RayTracePixelColor 从相机光线出发，先测试棋盘/平台，再测…
 
 **独特亮点**
 
-把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。；反射、折射、Fresnel 与玻璃/水/晶体：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。；技术实现/几何生成/解析几何求交
+透明材质调试需要一个有高频参照的背景，checkerboard 和 cubemap 都能让折射扭曲变得可见。；Fresnel 应同时影响反射和透射权重；边缘视角反射更强，正视角透射更强。；全内反射可以自然来自折射率和入射角判断，不需要手工画亮边。；Beer absorption 应按光线在介质内走过的距离累积，不能只乘一个固定颜色。；单 Image pass 也可以做教育向 ray tracer，只要对象数量少、求交解析、反弹次数有限。
 
 **学习动作**
 
@@ -247,17 +246,13 @@ Reflect Refract TIR Fresnel RayT 是一个Reflect Refract TIR Fresnel RayT 相�
 
 **对照阅读**
 
-#193 Traced Tunnel / 粗糙反射方形隧道 shader、#932 A lonely diamond... / 以程序几何为核心的三维 shader、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#459 Shuffle box / 透明盒体色散实验
+#193 Traced Tunnel / 粗糙反射方形隧道 shader、#307 [SH18] The Eye / 程序化眼部特写、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#932 A lonely diamond... / 以程序几何为核心的三维 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000116-4tyXDR-Reflect_Refract_TIR_Fresnel_RayT/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 Checkerboard、FresnelReflectAmount、GetObjectInternalRayColor、GetSceneRayColor、LightPixel、RayIntersectBox 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 这不是完整物理路径追踪；没有 rough refraction、色散、能量严格守恒、多光源重要性采样或真实 caustics。
+- 主物体和棋盘都是解析几何，没有模型资源；真实复杂玻璃模型需要另外的 mesh/ray intersection 或 SDF 表达。
+- 透明效果依赖 cubemap，缺少环境贴图时折射/反射会失去大量可读信息。
 
 ### #607 Multiple Transparency / 手动 ray stack 的多透明物体实验
 
@@ -403,7 +398,7 @@ Buffer A 是完整主体渲染。Scene 用 Sphere、Box、UnionSoft、SubstractR
 
 **对照阅读**
 
-#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#197 Fractured Orb / 碎裂透明球体 shader、#609 2015/12/12 / 折射实验：透明 icosahedron 外壳先折射视线，折射...、#963 Reflect Refract TIR Fresnel RayT / 路径追踪与真实感渲染
+#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#197 Fractured Orb / 碎裂透明球体 shader、#609 2015/12/12 / 折射实验：透明 icosahedron 外壳先折射视线，折射...
 
 **边界与注意**
 
@@ -592,7 +587,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 
 **对照阅读**
 
-#459 Shuffle box / 透明盒体色散实验、#963 Reflect Refract TIR Fresnel RayT / 路径追踪与真实感渲染、#932 A lonely diamond... / 以程序几何为核心的三维 shader、#307 [SH18] The Eye / 程序化眼部特写
+#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#459 Shuffle box / 透明盒体色散实验、#932 A lonely diamond... / 以程序几何为核心的三维 shader、#307 [SH18] The Eye / 程序化眼部特写
 
 **边界与注意**
 
@@ -629,7 +624,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 
 **对照阅读**
 
-#932 A lonely diamond... / 以程序几何为核心的三维 shader、#963 Reflect Refract TIR Fresnel RayT / 路径追踪与真实感渲染、#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader、#402 marble / 玻璃弹珠 raymarch shader
+#932 A lonely diamond... / 以程序几何为核心的三维 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader、#402 marble / 玻璃弹珠 raymarch shader
 
 **边界与注意**
 
@@ -1125,7 +1120,7 @@ Rain Screen 可作为“背景纹理折射类雨窗”的最小实现。复刻�
 
 **对照阅读**
 
-#8 Heartfelt / 屏幕空间雨窗 shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#149 Spout / 折射水柱 raymarch 实验
+#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#8 Heartfelt / 屏幕空间雨窗 shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#668 Crystal Drops / 多 pass 透明液滴光学 shader
 
 **边界与注意**
 
@@ -1247,7 +1242,7 @@ Buffer A 是主要三维渲染 pass，包含 opIcosahedron、map、trace、softS
 
 **对照阅读**
 
-#963 Reflect Refract TIR Fresnel RayT / 路径追踪与真实感渲染、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#207 Corridor Travel / 低采样路径追踪风格的赛博走廊 shader、#936 simple refraction test / 以程序几何为核心的三维 shader
+#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#207 Corridor Travel / 低采样路径追踪风格的赛博走廊 shader、#936 simple refraction test / 以程序几何为核心的三维 shader
 
 **边界与注意**
 
@@ -1285,7 +1280,7 @@ Buffer A 是主要三维渲染 pass，包含 opIcosahedron、map、trace、softS
 
 **对照阅读**
 
-#193 Traced Tunnel / 粗糙反射方形隧道 shader、#963 Reflect Refract TIR Fresnel RayT / 路径追踪与真实感渲染、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#8 Heartfelt / 屏幕空间雨窗 shader
+#193 Traced Tunnel / 粗糙反射方形隧道 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#8 Heartfelt / 屏幕空间雨窗 shader
 
 **边界与注意**
 
@@ -1437,7 +1432,7 @@ A lonely diamond... 是一个以程序几何为核心的三维 shader。代码�
 
 **对照阅读**
 
-#459 Shuffle box / 透明盒体色散实验、#963 Reflect Refract TIR Fresnel RayT / 路径追踪与真实感渲染、#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader、#402 marble / 玻璃弹珠 raymarch shader
+#459 Shuffle box / 透明盒体色散实验、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader、#402 marble / 玻璃弹珠 raymarch shader
 
 **边界与注意**
 

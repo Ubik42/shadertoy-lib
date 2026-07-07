@@ -95,7 +95,7 @@
 | 序号 | Shader | 难度 | 角色 | 为什么读 | 文档 |
 |---:|---|---:|---|---|---|
 | 892 | Creation Stone / 透明蓝色宝石/水晶 shader | 4 | reference | Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A raymarch 多面体外壳并缓存法线与距离，再在 Image pass 中折射进入内部密度场，混合 cubemap 反射、Fresnel、蓝色体积沉积和雪山式纹理。适合作为“宝石折射”“液态玻璃”“内部体积材质”的参考。 | [doc](../../deep-generated/shaders/XdcyDM-Creation_Stone.md) |
-| 963 | Reflect Refract TIR Fresnel RayT / 路径追踪与真实感渲染 | 4 | tutorial | Reflect Refract TIR Fresnel RayT 是一个Reflect Refract TIR Fresnel RayT 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、path tracing / ray tracing、postprocess… | [doc](../../deep-generated/shaders/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md) |
+| 963 | Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例 | 4 | tutorial | 透明玻璃材质的反射折射与菲涅耳教学案例。它用 cubemap 作为环境、checkerboard 作为参照平面，主物体默认是玻璃球；相机光线命中玻璃后按 Fresnel 权重混合外部反射和内部折射路径，内部路径会多次反射并按距离累积吸收。适合作为透明材质光线追踪的入门范例。 | [doc](../../deep-generated/shaders/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md) |
 | 607 | Multiple Transparency / 手动 ray stack 的多透明物体实验 | 5 | reference | 一个手动 ray stack 的多透明物体实验。它在 Buffer A 中构造反射/折射子光线栈，反向累积颜色和吸收，再由 Image pass 做景深和调色，展示多层玻璃、酒液和高光互相穿透的效果。 | [doc](../../deep-generated/shaders/XtyGWD-Multiple_Transparency.md) |
 | 833 | CURIOUS CRYSTAL / 透明晶体里的体积散射案例 | 5 | reference | 一个透明晶体里的体积散射案例。它用 SDF 平面切割生成 gem 外形，用 cubemap 做反射/折射环境，用 3D Perlin atlas 填充内部彩色密度，并通过近/远表面折射、Fresnel 和内部 Beer-Lambert 积分形成玻璃宝石效果。 | [doc](../../deep-generated/shaders/slccDX-CURIOUS_CRYSTAL.md) |
 | 290 | IcePrimitives / 可调参数的 SDF 冰材质基元展示 | 5 | reference | 一个可调参数的 SDF 冰材质基元展示。它把多种 raymarched primitives 组合在同一场景里，通过内部 sphere tracing、折射出口追踪、反射、三平面噪声法线和 slider UI 演示半透明冰块的近似渲染。 | [doc](../../deep-generated/shaders/MscXzn-IcePrimitives.md) |
@@ -118,7 +118,7 @@
 | 序号 | Shader | 主章节 | 难度 | 角色 | 优先级 | 文档 |
 |---:|---|---|---:|---|---:|---|
 | 892 | Creation Stone / 透明蓝色宝石/水晶 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | reference | 96 | [doc](../../deep-generated/shaders/XdcyDM-Creation_Stone.md) |
-| 963 | Reflect Refract TIR Fresnel RayT / 路径追踪与真实感渲染 | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | tutorial | 96 | [doc](../../deep-generated/shaders/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md) |
+| 963 | Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例 | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | tutorial | 96 | [doc](../../deep-generated/shaders/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md) |
 | 607 | Multiple Transparency / 手动 ray stack 的多透明物体实验 | 反射、折射、Fresnel 与玻璃/水/晶体 | 5 | reference | 95 | [doc](../../deep-generated/shaders/XtyGWD-Multiple_Transparency.md) |
 | 833 | CURIOUS CRYSTAL / 透明晶体里的体积散射案例 | 反射、折射、Fresnel 与玻璃/水/晶体 | 5 | reference | 95 | [doc](../../deep-generated/shaders/slccDX-CURIOUS_CRYSTAL.md) |
 | 290 | IcePrimitives / 可调参数的 SDF 冰材质基元展示 | 反射、折射、Fresnel 与玻璃/水/晶体 | 5 | reference | 94 | [doc](../../deep-generated/shaders/MscXzn-IcePrimitives.md) |

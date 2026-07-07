@@ -8,74 +8,67 @@ source_url: https://www.shadertoy.com/view/mtKGDw
 local_folder: assets/love-top-1000/000117-mtKGDw-Hangman_Alphabet_Recognizer_CNN
 thumbnail: assets/love-top-1000/000117-mtKGDw-Hangman_Alphabet_Recognizer_CNN/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_shader_cnn_app
 draft_source: curation/generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Hangman+Alphabet Recognizer CNN 主要归入 uncategorized: 未归类视觉效果。
+缩略图是一套完整的 shader 内交互应用：左侧是发光橙色吊人游戏界面，底部有英文字母状态；右侧是黑底手写输入区域，白色像素笔迹形成一个大写字母，下面有 `Clear` 和 `Try` 按钮。画面中央有一条竖向分隔线，整体更像小型 GUI 程序，而不是传统的抽象视觉或 3D 渲染。
 
-原始标签包括：number, convolution, learning, digit, linear, model, ai, machine, neural, recognition, network, convolutional, prediction, ml。
-
-原始描述线索：This is my second attempt; the first attempt had 9,062 parameters and 12 feature maps for each layer, but seemed to crash shadertoy. I hope this smaller version is gentler for your machines! Please tell me if something isn't working!
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+这个案例的独特性在于它把“游戏状态机 + 手写输入画布 + CNN 推理 + 神经网络可视化 + 字体 UI”全部塞进 Shadertoy 多 buffer。学习时应把它归到 shader 内应用、GPGPU 式数据布局和神经网络推理，而不是归到光照、SDF 或普通纹理采样。
 
 ## 代码理解
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。
+这是一个四 Buffer 加 Image 的 shader 内 CNN 应用。作者在 Image 注释里写明模型识别大写手写字母，输出 26 类；网络结构使用 4 个卷积层、两次 max pooling、一个 fully connected 层和 softmax/prediction。为了让每帧得到预测结果，作者把不同网络层拆在不同 buffer 的不同像素区域中计算。
 
-主要技术归类为：lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；texture-sampling: texture / media sampling。
+Pass 结构可以这样读：
 
-- GLSL 行数：1180
-- GLSL 字节数：168875
-- 主要函数名：`char`, `displayFeatureMaps`, `drawHangman`, `func_name`, `getCurrentWordLength`, `hash11`, `i`, `isCharAtPos`, `isCharInWord`, `isGameWon`, `mainImage`, `pal`, `rect`, `seg`
+- Common：定义难度 `MAX_ATTEMPTS`、40 个待猜单词字典、输入分辨率 `28x28`、各层 feature map 数量和输出尺寸。还用 font atlas 纹理和宏生成 UI 文本。
+- Buffer A：保存吊人游戏状态和输入画布。顶部若干像素记录游戏状态、当前预测、当前单词长度、分辨率；倒数第二/三行保存隐藏单词和 26 个字母是否已尝试；其余区域累积鼠标笔迹。`Try`、`Clear`、手动点字母和 game over 都在这里更新。
+- Buffer B：执行 CNN 的第 1 个卷积层、第 1 次 max pooling，以及第 4 个卷积层的一部分。权重直接硬编码成大量常数乘加，并在每层后用 ReLU。
+- Buffer C：执行第 2/3 个卷积层和第 2 次 max pooling。它从前一 buffer 的 feature map 区域读取，再把结果写回自己的像素网格。
+- Buffer D：执行 fully connected 层和 softmax。它先把 4x4x若干 feature map 展平成向量做全连接，再对 26 个类别做 `exp` 和归一化，并把最高置信预测写在 `x=num_classes, y=1` 的像素。
+- Image：负责显示。左侧可切换游戏界面和神经网络可视化界面；右侧显示输入层、当前画布、按钮和预测字母。`displayFeatureMaps` 会把 buffer 中的 feature map 区域裁出来，用调色板显示。
 
-- bufferReads: 28
-- textureSamples: 4
-- loops: 4
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 3:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b9097488b31560.png<br>0:buffer /media/previz/buffer01.png<br>1:buffer /media/previz/buffer02.png<br>2:buffer /media/previz/buffer03.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer03.png | 0:4dXGR8 |
-| Buffer B | buffer | `buffer_b.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>2:buffer /media/previz/buffer02.png | 0:XsXGR8 |
-| Buffer C | buffer | `buffer_c.glsl` | 0:buffer /media/previz/buffer01.png<br>1:buffer /media/previz/buffer02.png | 0:4sXGR8 |
-| Common | common | `common.glsl` | - | - |
-| Buffer D | buffer | `buffer_d.glsl` | 0:buffer /media/previz/buffer02.png<br>1:buffer /media/previz/buffer03.png | 0:XdfGR8 |
+它的关键不是“shader 会 AI”这个噱头，而是把 CNN 张量变成纹理坐标和像素地址：feature map 横向排布，层输出占据 buffer 中的矩形区域，下一层通过 `texelFetch` 精确读取上一层。鼠标画布本身也是一个纹理状态，既供模型读取，也供 UI 显示。
 
 ## 重写简介
 
-Hangman+Alphabet Recognizer CNN 是一个Hangman+Alphabet Recognizer CNN 相关的程序视觉效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 lighting / material shading、temporal feedback / accumulation、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游戏状态和鼠标绘制输入，用 Buffer B/C/D 将 28x28 画布送入硬编码卷积网络、池化、全连接和 softmax，再由 Image pass 同时绘制游戏 UI、输入画布、预测结果和特征图可视化。适合学习 shader 内状态机、纹理化张量布局、GPU 上的最小神经网络推理和 GUI 绘制。
+
+## 教学拆解
+
+建议按三个层面学习：
+
+1. 应用层：先不看 CNN 权重，只读 Buffer A 和 Image。理解一个 shader 如何用 buffer 像素保存“当前单词、猜错次数、鼠标点击记忆、按钮状态、画布内容”。
+2. 数据层：再读 Common 中的 `input_res`、`f1..f6`、`F1..F6`。把每一层 feature map 画成矩形布局图，搞清楚为什么 `8x26x26`、`8x24x24`、`10x10x10` 这些张量能塞进二维 buffer。
+3. 推理层：最后读 Buffer B/C/D 的卷积、pooling、fully connected 和 softmax。权重常数很长，不需要逐个背；重点是看 `texelFetch` 如何代替数组访问，ReLU/MaxPool/Softmax 如何在片元着色器中落地。
+
+这个 shader 是“前端式交互 + 计算 shader 思维”的好教材。它能说明 Shadertoy 的 fragment pass 虽然没有传统 CPU 状态，但只要把状态写进 buffer，下一帧就能继续读写，足以实现小应用。
 
 ## 可复用技巧
 
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 用固定像素位置保存小型应用状态，例如游戏状态、点击锁、当前预测、分辨率哨兵和当前单词长度。
+- 手写画布可以直接存在 buffer 中，鼠标按下时对邻近像素加笔刷强度，`Clear` 或 `Try` 时清空。
+- 小型神经网络可以把权重硬编码为常数乘加，把 feature map 当作纹理中的矩形区域，用 `texelFetch` 精确读取。
+- Feature map 可视化不需要额外数据，只要把中间张量区域按比例裁出来，再用 palette 映射数值。
+- Shader 内 UI 可以用字体贴图 + 字符宏绘制按钮、标签和预测文本，比手写大量线段更可维护。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000117-mtKGDw-Hangman_Alphabet_Recognizer_CNN/thumbnail.jpg
-- large shader; manual follow-up recommended
+- 模型权重硬编码在 GLSL 中，文件体积极大，维护和修改都不方便；它展示的是可行性，不是推荐的生产部署方式。
+- 识别范围限制在大写字母，作者也说明模型对 I、D、V 等字母比较吃力。
+- 推理和游戏都依赖多 buffer 读写顺序、鼠标输入和字体贴图；离线预览如果不模拟交互，只能看到默认状态。
+- 它没有外部模型文件或 3D 模型资源；CNN 权重已经内联在 shader 源码里，外部纹理主要是字体 atlas。
+- 由于很多层被塞进同一帧的不同 buffer 区域，可读性比常规 ML 代码差，教学时最好先画数据布局图。
 
-## 后续复查重点
+## 二次复查记录
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md`
-- Local folder: `assets/love-top-1000/000117-mtKGDw-Hangman_Alphabet_Recognizer_CNN`
-- Thumbnail: `assets/love-top-1000/000117-mtKGDw-Hangman_Alphabet_Recognizer_CNN/thumbnail.jpg`
+- 复查日期：2026-07-07
+- 队列原因：优先级 96；这是 1000 个样本中少见的 shader 内 ML/应用案例，能补足“shader 不只是视觉效果，也能承载状态机和推理管线”的教学维度。
+- 视觉复查：缩略图为左侧 Hangman 游戏、右侧 Draw Area 和按钮，当前预测为手写大写字母。画面主轴是交互应用，不是自然场景或光照材质。
+- Pass / 状态结构：Common 定义字典、网络尺寸和字体工具；Buffer A 保存游戏状态和输入画布；Buffer B/C 分担卷积与池化；Buffer D 做全连接、softmax 和最高置信预测；Image 绘制游戏 UI、画布、按钮、预测和 feature map 可视化。
+- 源码关键点：`isGameWon`、`getCurrentWordLength`、`clickOnTry`、`i(vec2 p)`、多段硬编码卷积、`displayFeatureMaps`、`texelFetch(iChannel2, ivec2(num_classes, 1), 0)` 是理解这份 shader 的主轴。
+- 资源判断：没有 3D 模型；没有外部神经网络模型文件。唯一关键外部资源是字体/字符 atlas 纹理，神经网络权重写死在 GLSL 中。
+- 后续可扩展笔记：拆成“ShaderToy buffer 作为应用状态表”“CNN feature map 二维纹理布局”“hardcoded CNN weights in GLSL”“shader GUI 字体与按钮系统”四个教学条目。

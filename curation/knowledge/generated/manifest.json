@@ -168,9 +168,11 @@
       "reviewed_visual_and_code_raymarching_tutorial_part2": 1,
       "reviewed_visual_and_code_raytracer_ik": 1,
       "reviewed_visual_and_code_reentry_volume_cc_by_nc_sa": 1,
+      "reviewed_visual_and_code_refraction_fresnel": 1,
       "reviewed_visual_and_code_refraction_raymarch": 1,
       "reviewed_visual_and_code_refractive_crystal_volume": 1,
       "reviewed_visual_and_code_repelling_spheres_iq_restricted": 1,
+      "reviewed_visual_and_code_reservoir_ao": 1,
       "reviewed_visual_and_code_restricted": 16,
       "reviewed_visual_and_code_restricted_source": 3,
       "reviewed_visual_and_code_root_sanctum_fractal_tunnel": 1,
@@ -185,6 +187,7 @@
       "reviewed_visual_and_code_sdf_rabbit_character": 1,
       "reviewed_visual_and_code_sdf_texture_font_cc0": 1,
       "reviewed_visual_and_code_sdf_truchet": 1,
+      "reviewed_visual_and_code_shader_cnn_app": 1,
       "reviewed_visual_and_code_shader_sound": 1,
       "reviewed_visual_and_code_sigmoids_sines_2d": 1,
       "reviewed_visual_and_code_simple_path_tracer_restricted": 1,
@@ -233,12 +236,12 @@
       "reviewed_visual_and_code_wave_feedback_blackholes": 1,
       "reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "structured_draft_from_generated_card": 131
+      "structured_draft_from_generated_card": 128
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 815
+        "count": 818
       },
       {
         "id": "cc_by_nc_sa",
@@ -253,7 +256,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 465
+        "count": 468
       },
       {
         "id": "raymarching-sdf",
@@ -263,7 +266,7 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 524
+        "count": 522
       },
       {
         "id": "fractal-folding",
@@ -278,7 +281,7 @@
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 244
+        "count": 246
       },
       {
         "id": "lighting-materials",
@@ -288,22 +291,22 @@
       {
         "id": "path-tracing",
         "title": "Path Tracing / Ray Tracing",
-        "count": 101
+        "count": 102
       },
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 388
+        "count": 387
       },
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 324
+        "count": 325
       },
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 180
+        "count": 181
       },
       {
         "id": "patterns-geometry",
@@ -323,7 +326,7 @@
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 335
+        "count": 336
       },
       {
         "id": "texture-media",
@@ -338,7 +341,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 623
+        "count": 624
       }
     ],
     "pass_types": [

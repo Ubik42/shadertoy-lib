@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T12:56:33.798Z",
+  "generated_at": "2026-07-07T13:02:10.958Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -127216,16 +127216,17 @@
       "sequence": 942,
       "id": "stVfWc",
       "name": "Reservoir sampling",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "神庙廊柱场景中的储层采样环境遮蔽案例",
       "author": "iq",
       "source_url": "https://www.shadertoy.com/view/stVfWc",
       "document_path": "curation/deep-generated/shaders/stVfWc-Reservoir_sampling.md",
       "likes": 118,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
-        "postprocessing",
+        "path-tracing",
         "multi-pass-feedback",
         "texture-media",
         "visual-composition"
@@ -127249,12 +127250,12 @@
       "difficulty": 5,
       "role": "reference",
       "priority": 96,
-      "why_learn": "Reservoir sampling 是一个以程序几何为核心的三维 shader。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 SDF / distance field、procedural noise / fbm、lighting / material shading、temporal feedback /…",
+      "why_learn": "神庙廊柱场景中的储层采样环境遮蔽案例。它先用 SDF/raycast 生成建筑几何和 G-buffer，再把 AO 可见性方向编码成 reservoir，通过时间重投影和空间邻域合并复用方向，最后用分屏方式比较朴素少样本 AO 与 reservoir AO 的噪声差异。适合学习 ReSTIR/Reservoir 思想在 Shadertoy RGBA buf…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "用上一帧 buffer 做时间积累、反馈或稳定采样。",
-        "把最终调色、暗角、bloom、gamma 等放在末端 pass。"
+        "Reservoir 的最小形式可以只保存候选、权重和样本数；先理解这个结构，再扩展到 direct lighting、visibility 或 importance sampling。",
+        "空间复用必须有有效性检查。至少要比较深度、法线和材质/物体 ID，否则会把不同表面的采样方向错误传播。",
+        "时间复用要能从当前世界点投影回历史屏幕位置，并保存历史相机信息；这比简单读取上一帧同屏幕像素可靠。",
+        "在 buffer 通道紧张时，可以把单位方向量化成 Fibonacci sphere ID，用一个 float 存储，再解码回近似方向。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -127266,19 +127267,17 @@
         "把场景和后期拆成两个 pass",
         "写一个简单 TAA/累积 buffer"
       ],
-      "visual_category": "主分类/抽象与图案/噪声纹理",
+      "visual_category": "主分类/材质与物体/建筑_城市_室内",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/后处理/抗锯齿",
-        "技术实现/后处理/Bloom_Glow",
-        "技术实现/后处理/色调映射",
-        "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/路径追踪",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
+        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
@@ -127334,25 +127333,25 @@
           },
           {
             "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "路径追踪工程 topic"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
           }
         ],
         "manual_reasons": [
           "Reservoir sampling/ReSTIR 多 Buffer 管线",
           "G-buffer、reservoir、历史帧和光照采样在 Buffer A-D 间流转，是学习 shader 内时空采样系统的高级参考"
         ],
-        "summary_excerpt": "Reservoir sampling 是一个以程序几何为核心的三维 shader。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 SDF / distance field、procedural noise / fbm、lighting / material shading、temporal feedback / accumulation。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "神庙廊柱场景中的储层采样环境遮蔽案例。它先用 SDF/raycast 生成建筑几何和 G-buffer，再把 AO 可见性方向编码成 reservoir，通过时间重投影和空间邻域合并复用方向，最后用分屏方式比较朴素少样本 AO 与 reservoir AO 的噪声差异。适合学习 ReSTIR/Reservoir 思想在 Shadertoy RGBA buffer 限制下的简化实现。"
       }
     },
     {
@@ -128572,18 +128571,21 @@
       "sequence": 952,
       "id": "mtKGDw",
       "name": "Hangman+Alphabet Recognizer CNN",
-      "zh_subtitle": "程序视觉效果与 shader 技法",
+      "zh_subtitle": "Shadertoy 内的吊人游戏与手写字母识别器",
       "author": "kishimisu",
       "source_url": "https://www.shadertoy.com/view/mtKGDw",
       "document_path": "curation/deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md",
       "likes": 117,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
-        "procedural-noise",
+        "water-terrain-nature",
         "lighting-materials",
         "multi-pass-feedback",
+        "simulation-fluid",
+        "interaction-game-ui",
         "texture-media",
-        "optimization-code-golf"
+        "visual-composition"
       ],
       "primary_chapter": "systems.shader-app-game-ui",
       "primary_chapter_title": "Shader 内应用、小游戏、GUI 与文字系统",
@@ -128602,12 +128604,12 @@
       "difficulty": 5,
       "role": "reference",
       "priority": 96,
-      "why_learn": "Hangman+Alphabet Recognizer CNN 是一个Hangman+Alphabet Recognizer CNN 相关的程序视觉效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 lighting / material shading、temporal feedback / accumul…",
+      "why_learn": "Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游戏状态和鼠标绘制输入，用 Buffer B/C/D 将 28x28 画布送入硬编码卷积网络、池化、全连接和 softmax，再由 Image pass 同时绘制游戏 UI、输入画布、预测结果和特征图可视化。适合学习 shader 内状态机、纹理化张量布局、GPU 上的最小神经网…",
       "key_takeaways": [
-        "用上一帧 buffer 做时间积累、反馈或稳定采样。",
-        "把外部纹理/音频/视频等输入当作可替换资源层。",
-        "Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "用固定像素位置保存小型应用状态，例如游戏状态、点击锁、当前预测、分辨率哨兵和当前单词长度。",
+        "手写画布可以直接存在 buffer 中，鼠标按下时对邻近像素加笔刷强度，Clear 或 Try 时清空。",
+        "小型神经网络可以把权重硬编码为常数乘加，把 feature map 当作纹理中的矩形区域，用 texelFetch 精确读取。",
+        "Feature map 可视化不需要额外数据，只要把中间张量区域按比例裁出来，再用 palette 映射数值。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -128622,16 +128624,13 @@
       "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
-        "技术实现/程序信号/Hash_随机",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -128649,16 +128648,6 @@
           },
           {
             "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
             "score": 16,
             "reason": "文本强调多 pass/反馈"
           },
@@ -128668,41 +128657,51 @@
             "reason": "pass 数量 6"
           },
           {
-            "chapter": "foundation.hash-random-noise",
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
             "score": 18,
-            "reason": "程序噪声 topic"
+            "reason": "主分类是 UI/游戏/教学"
           },
           {
-            "chapter": "foundation.hash-random-noise",
+            "chapter": "systems.shader-app-game-ui",
             "score": 12,
-            "reason": "技术是程序信号"
+            "reason": "文本强调应用/UI/复刻"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
           },
           {
-            "chapter": "foundation.hash-random-noise",
+            "chapter": "geometry.sdf-primitives-composition",
             "score": 18,
-            "reason": "文本强调噪声/随机"
+            "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
           }
         ],
         "manual_reasons": [
           "Hangman + Alphabet Recognizer CNN",
           "多 Buffer 存储卷积/识别状态、feature map 和 UI，Image 渲染 hangman 游戏，是 shader 内机器学习/交互应用的罕见样本"
         ],
-        "summary_excerpt": "Hangman+Alphabet Recognizer CNN 是一个Hangman+Alphabet Recognizer CNN 相关的程序视觉效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 lighting / material shading、temporal feedback / accumulation、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游戏状态和鼠标绘制输入，用 Buffer B/C/D 将 28x28 画布送入硬编码卷积网络、池化、全连接和 softmax，再由 Image pass 同时绘制游戏 UI、输入画布、预测结果和特征图可视化。适合学习 shader 内状态机、纹理化张量布局、GPU 上的最小神经网络推理和 GUI 绘制。"
       }
     },
     {
@@ -130127,19 +130126,22 @@
       "sequence": 963,
       "id": "4tyXDR",
       "name": "Reflect Refract TIR Fresnel RayT",
-      "zh_subtitle": "路径追踪与真实感渲染",
+      "zh_subtitle": "透明玻璃材质的反射折射与菲涅耳教学案例",
       "author": "demofox",
       "source_url": "https://www.shadertoy.com/view/4tyXDR",
       "document_path": "curation/deep-generated/shaders/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md",
       "likes": 116,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
-        "procedural-noise",
+        "water-terrain-nature",
         "lighting-materials",
         "path-tracing",
         "postprocessing",
+        "multi-pass-feedback",
         "interaction-game-ui",
         "texture-media",
+        "optimization-code-golf",
         "visual-composition"
       ],
       "primary_chapter": "material.reflection-refraction-fresnel",
@@ -130159,12 +130161,12 @@
       "difficulty": 4,
       "role": "tutorial",
       "priority": 96,
-      "why_learn": "Reflect Refract TIR Fresnel RayT 是一个Reflect Refract TIR Fresnel RayT 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、path tracing / ray tracing、postprocess…",
+      "why_learn": "透明玻璃材质的反射折射与菲涅耳教学案例。它用 cubemap 作为环境、checkerboard 作为参照平面，主物体默认是玻璃球；相机光线命中玻璃后按 Fresnel 权重混合外部反射和内部折射路径，内部路径会多次反射并按距离累积吸收。适合作为透明材质光线追踪的入门范例。",
       "key_takeaways": [
-        "把最终调色、暗角、bloom、gamma 等放在末端 pass。",
-        "把外部纹理/音频/视频等输入当作可替换资源层。",
-        "反射、折射、Fresnel 与玻璃/水/晶体：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。",
-        "技术实现/几何生成/解析几何求交"
+        "透明材质调试需要一个有高频参照的背景，checkerboard 和 cubemap 都能让折射扭曲变得可见。",
+        "Fresnel 应同时影响反射和透射权重；边缘视角反射更强，正视角透射更强。",
+        "全内反射可以自然来自折射率和入射角判断，不需要手工画亮边。",
+        "Beer absorption 应按光线在介质内走过的距离累积，不能只乘一个固定颜色。"
       ],
       "prerequisites": [
         "相机射线",
@@ -130176,18 +130178,18 @@
         "给水面加 Fresnel",
         "做 RGB 色散对比"
       ],
-      "visual_category": "主分类/生物与角色/动物_怪物",
+      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/音视频与输入/音乐 FFT",
-        "技术实现/音视频与输入/视频输入",
-        "技术实现/后处理/Bloom_Glow",
+        "技术实现/音视频与输入/纹理采样",
+        "技术实现/后处理/抗锯齿",
+        "技术实现/后处理/色散_RGB Shift",
         "技术实现/后处理/色调映射",
-        "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
@@ -130198,26 +130200,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "程序噪声 topic"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
           {
             "chapter": "material.postprocess-color",
             "score": 12,
@@ -130235,35 +130217,55 @@
           },
           {
             "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 16,
+            "reason": "主分类是透明/液体材质"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
             "score": 14,
-            "reason": "文本强调后处理"
+            "reason": "文本强调光学透明"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "路径追踪工程 topic"
+            "chapter": "systems.texture-media",
+            "score": 4,
+            "reason": "纹理/媒体 topic"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
+            "chapter": "systems.texture-media",
+            "score": 14,
+            "reason": "技术是纹理/媒体输入"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 12,
-            "reason": "主分类是复杂对象/场景"
+            "chapter": "systems.texture-media",
+            "score": 14,
+            "reason": "技术是纹理/媒体输入"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 12,
-            "reason": "技术是路径追踪工程"
+            "chapter": "systems.texture-media",
+            "score": 4,
+            "reason": "输入类型 cubemap"
           }
         ],
         "manual_reasons": [
           "反射、折射、全反射和 Fresnel 教学",
           "RayIntersectSphere/Box/Plane、FresnelReflectAmount 和内部 ray color 路径直接演示 TIR 与介质切换逻辑"
         ],
-        "summary_excerpt": "Reflect Refract TIR Fresnel RayT 是一个Reflect Refract TIR Fresnel RayT 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、path tracing / ray tracing、postprocess / screen filter、texture / media sampling。它还会采样 cubemap 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "透明玻璃材质的反射折射与菲涅耳教学案例。它用 cubemap 作为环境、checkerboard 作为参照平面，主物体默认是玻璃球；相机光线命中玻璃后按 Fresnel 权重混合外部反射和内部折射路径，内部路径会多次反射并按距离累积吸收。适合作为透明材质光线追踪的入门范例。"
       }
     },
     {

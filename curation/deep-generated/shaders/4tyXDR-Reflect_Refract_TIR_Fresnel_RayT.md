@@ -8,68 +8,70 @@ source_url: https://www.shadertoy.com/view/4tyXDR
 local_folder: assets/love-top-1000/000116-4tyXDR-Reflect_Refract_TIR_Fresnel_RayT
 thumbnail: assets/love-top-1000/000116-4tyXDR-Reflect_Refract_TIR_Fresnel_RayT/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_refraction_fresnel
 draft_source: curation/generated/shaders/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Reflect Refract TIR Fresnel RayT 主要归入 uncategorized: 未归类视觉效果。
+缩略图是一个深蓝近黑的透明玻璃球，放在灰白棋盘平台上，背景是柔焦的 cubemap 环境。球体内部能看到环境和棋盘的扭曲反射/折射，球下有清晰接触阴影，边缘反射更强，中心区域透射更明显。这个画面非常适合作为玻璃、Fresnel、全反射和 Beer 吸收的基础教学案例。
 
-原始标签包括：reflection, refraction, raytrace, fresnel, tir。
-
-原始描述线索：A raytracer to go along with a blog post about reflection, refraction, total internal reflection and fresnel. Drag mouse for orbit camera. Play with #define parameters. http://blog.demofox.org/2017/01/09/raytracing-reflection-refraction-fresnel-total-inte
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它不是路径追踪噪声型作品，而是一个单 Image pass 的教育向 ray tracer。场景元素很少：一个主物体、一个棋盘盒/平台、一个环境 cubemap、一个方向光。少量对象让反射、折射、全内反射和吸收的职责非常清楚。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是一个解析几何 ray tracer。源码顶部用 `#define` 暴露参数：外部折射率 `1.00029`、内部折射率 `1.125`、物体类型、基础反射率、Beer 吸收系数、是否启用 refraction/reflection/Fresnel，以及 16 次 jittered SSAA。
 
-主要技术归类为：lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+核心函数分工如下：
 
-- GLSL 行数：494
-- GLSL 字节数：18478
-- 主要函数名：`Checkerboard`, `FresnelReflectAmount`, `GetObjectInternalRayColor`, `GetSceneRayColor`, `LightPixel`, `RayIntersectBox`, `RayIntersectObject`, `RayIntersectPlane`, `RayIntersectSphere`, `RayTracePixelColor`, `TrimRayInterval`, `hash21`, `mainImage`
+- `RayIntersectSphere`、`RayIntersectBox`、`RayIntersectPlane` 做解析求交，返回命中距离和法线。主物体可在球、盒、几何宝石之间切换，缩略图使用球。
+- `LightPixel` 做环境光、方向光、简单阴影和可选高光。棋盘平台的接触阴影通过从平台点朝光源方向再求交主物体实现。
+- `FresnelReflectAmount` 使用 Schlick approximation。若光线从高折射率介质进入低折射率介质，会计算 `sinT2`；当 `sinT2 > 1.0` 时返回 1，表示 total internal reflection。
+- `GetSceneRayColor` 表示“离开主物体后看到什么”：命中棋盘盒则返回带光照的 checkerboard，否则采样 cubemap。
+- `GetObjectInternalRayColor` 是玻璃教学核心。光线进入物体后，在最多 `MAX_RAY_BOUNCES` 次循环中求内部交点，累积 Beer 吸收 `exp(-OBJECT_ABSORB * distance)`，按 Fresnel 权重把一部分光折射出物体采样外部场景，另一部分沿反射方向继续在物体内部弹射。
+- `RayTracePixelColor` 从相机光线出发，先测试棋盘/平台，再测试主物体；命中主物体时分别计算反射方向和折射方向，把外部反射色与内部折射/全反射色混合。
+- `mainImage` 做 orbit camera、鼠标控制和 4x4 jittered supersampling，最后进行 gamma correction。
 
-- bufferReads: 0
-- textureSamples: 2
-- loops: 2
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 51
-- derivativeMentions: 0
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:cubemap /media/a/488bd40303a2e2b9a71987e48c66ef41f5e937174bf316d3ed0e86410784b919.jpg | 0:4dfGRr |
+这个 shader 的教学价值在于它把折射路径拆得很显性：第一次进入物体用外部到内部的折射率比，内部每次出射用内部到外部的折射率比；全反射不是单独画的特效，而是 Fresnel 函数返回 1 后让光线继续走 `reflect` 路径。
 
 ## 重写简介
 
-Reflect Refract TIR Fresnel RayT 是一个Reflect Refract TIR Fresnel RayT 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、path tracing / ray tracing、postprocess / screen filter、texture / media sampling。它还会采样 cubemap 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+透明玻璃材质的反射折射与菲涅耳教学案例。它用 cubemap 作为环境、checkerboard 作为参照平面，主物体默认是玻璃球；相机光线命中玻璃后按 Fresnel 权重混合外部反射和内部折射路径，内部路径会多次反射并按距离累积吸收。适合作为透明材质光线追踪的入门范例。
+
+## 教学拆解
+
+建议按五步学习：
+
+1. 先读解析求交：球、盒、平面各自返回距离和法线，理解它和 SDF raymarching 的区别。
+2. 再读 `FresnelReflectAmount`：Schlick 近似给出角度相关反射率，`sinT2 > 1` 就是全内反射触发条件。
+3. 再读 `RayTracePixelColor`：表面第一次命中时同时产生 reflection 和 refraction 两条路径，分别取外部场景色和内部传播色。
+4. 再读 `GetObjectInternalRayColor`：光线在玻璃内部一边尝试折射出射，一边沿反射路径继续，Beer 吸收让走得越远的光颜色越暗、越偏色。
+5. 最后读 `mainImage` 的抗锯齿和鼠标 orbit，相机/采样部分与材质物理部分解耦，便于改成固定镜头或替换物体。
+
+如果要让学生改 shader，可以优先改 `REFRACTIVE_INDEX_INSIDE`、`OBJECT_ABSORB`、`OBJECT_TYPE` 和 `MAX_RAY_BOUNCES`。这些参数能直观看到玻璃变水晶、变浓色球、变宝石形体或内部反射次数不足造成的差别。
 
 ## 可复用技巧
 
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 透明材质调试需要一个有高频参照的背景，checkerboard 和 cubemap 都能让折射扭曲变得可见。
+- Fresnel 应同时影响反射和透射权重；边缘视角反射更强，正视角透射更强。
+- 全内反射可以自然来自折射率和入射角判断，不需要手工画亮边。
+- Beer absorption 应按光线在介质内走过的距离累积，不能只乘一个固定颜色。
+- 单 Image pass 也可以做教育向 ray tracer，只要对象数量少、求交解析、反弹次数有限。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000116-4tyXDR-Reflect_Refract_TIR_Fresnel_RayT/thumbnail.jpg
+- 这不是完整物理路径追踪；没有 rough refraction、色散、能量严格守恒、多光源重要性采样或真实 caustics。
+- 主物体和棋盘都是解析几何，没有模型资源；真实复杂玻璃模型需要另外的 mesh/ray intersection 或 SDF 表达。
+- 透明效果依赖 cubemap，缺少环境贴图时折射/反射会失去大量可读信息。
+- `MAX_RAY_BOUNCES` 和 16 次 SSAA 会增加成本，移动端或低性能 viewer 需要降级。
+- 参数是教学向宏开关，适合实验，不适合直接当材质系统接口。
 
-## 后续复查重点
+## 二次复查记录
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md`
-- Local folder: `assets/love-top-1000/000116-4tyXDR-Reflect_Refract_TIR_Fresnel_RayT`
-- Thumbnail: `assets/love-top-1000/000116-4tyXDR-Reflect_Refract_TIR_Fresnel_RayT/thumbnail.jpg`
+- 复查日期：2026-07-07
+- 队列原因：优先级 96；这是反射/折射/Fresnel/TIR 教学链路中结构最清楚的解析 ray tracer 样本。
+- 视觉复查：缩略图为透明深蓝玻璃球、棋盘平台、柔焦 cubemap 背景和接触阴影。边缘强反射、中心折射和内部暗色吸收都清晰可见。
+- Pass / 状态结构：单 Image pass，输入 cubemap ch0；没有 buffer feedback。`mainImage` 负责 orbit camera 和 16 次 jittered SSAA。
+- 源码关键点：`FresnelReflectAmount` 中的 Schlick 和 TIR 判断、`GetObjectInternalRayColor` 的多次内部反射与 Beer 吸收、`GetSceneRayColor` 的棋盘/环境分支、`RayTracePixelColor` 的反射折射混合是阅读主轴。
+- 资源判断：没有模型资源；主物体、平台和阴影全由解析求交生成。外部资源是 cubemap 环境贴图。
+- 后续可扩展笔记：拆成“Schlick Fresnel 与 TIR”“Beer absorption by path length”“analytic ray tracing vs SDF raymarching”“透明材质调试背景设计”四个教学条目。
