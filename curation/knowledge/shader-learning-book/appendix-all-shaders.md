@@ -951,7 +951,7 @@
 | 945 | Drippy Room / 早期 multipass 水面房间示例 | 流体、粒子、反应扩散与元胞自动机 | 4 | tutorial | 94 | [doc](../../deep-generated/shaders/MstGWX-Drippy_Room.md) |
 | 946 | Sparse grid marching / 以程序几何为核心的三维 shader | 体素、网格遍历与离散空间 | 3 | tutorial | 93 | [doc](../../deep-generated/shaders/XlfGDs-Sparse_grid_marching.md) |
 | 947 | Windows 95 / 程序化水体或海面效果 | 风格化插画、海报、笔触与非真实感渲染 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/XstXR2-Windows_95.md) |
-| 948 | font morph / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 1 | case-study | 85 | [doc](../../deep-generated/shaders/ltcXzs-font_morph.md) |
+| 948 | font morph / SDF 字体 morph 小品 | Shader 内应用、小游戏、GUI 与文字系统 | 1 | case-study | 85 | [doc](../../deep-generated/shaders/ltcXzs-font_morph.md) |
 | 949 | My First Shader Sound / 完整的 shader sound 示例 | 音频、鼠标、键盘与交互控制 | 4 | tutorial | 96 | [doc](../../deep-generated/shaders/MtGSWc-My_First_Shader_Sound.md) |
 | 950 | Möbius balls / Möbius balls 是一个以程序几何为核心的三维 shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 89 | [doc](../../deep-generated/shaders/ldl3zr-M_bius_balls.md) |
 | 951 | Sphere mappings / Sphere mappings 相关的程序视觉效果 | 坐标系统、时间驱动与调色 | 2 | tutorial | 92 | [doc](../../deep-generated/shaders/4sjXW1-Sphere_mappings.md) |
@@ -989,7 +989,7 @@
 | 983 | anime water splash FX / 程序化水体或海面效果 | 水体与海面 | 4 | core | 91 | [doc](../../deep-generated/shaders/wldcW2-anime_water_splash_FX.md) |
 | 984 | cables2 / 以程序几何为核心的三维 shader | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 85 | [doc](../../deep-generated/shaders/wlKXWc-cables2.md) |
 | 985 | SDF Texture Font / 高价值的 SDF 字体参考 | Shader 内应用、小游戏、GUI 与文字系统 | 3 | tutorial | 96 | [doc](../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md) |
-| 986 | Numbers / 程序化水体或海面效果 | Shader 内应用、小游戏、GUI 与文字系统 | 2 | tutorial | 90 | [doc](../../deep-generated/shaders/4sf3RN-Numbers.md) |
+| 986 | Numbers / 无贴图数字打印和调试图表 shader | Shader 内应用、小游戏、GUI 与文字系统 | 2 | tutorial | 90 | [doc](../../deep-generated/shaders/4sf3RN-Numbers.md) |
 | 987 | Just snow / 程序化水体或海面效果 | 风格化插画、海报、笔触与非真实感渲染 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/ldsGDn-Just_snow.md) |
 | 988 | Raymarched Surface Displacement / 以程序几何为核心的三维 shader | 纹理、Cubemap、视频与外部媒体 | 3 | tutorial | 91 | [doc](../../deep-generated/shaders/4dj3Dw-Raymarched_Surface_Displacement.md) |
 | 989 | Texture Repetition I / Texture Repetition I 相关的程序视觉效果 | 纹理、Cubemap、视频与外部媒体 | 2 | tutorial | 94 | [doc](../../deep-generated/shaders/4tsGzf-Texture_Repetition_I.md) |
@@ -997,10 +997,10 @@
 | 991 | Fur Space 3 / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 1 | case-study | 82 | [doc](../../deep-generated/shaders/4ddSDS-Fur_Space_3.md) |
 | 992 | [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果 | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 98 | [doc](../../deep-generated/shaders/MttGz4-_SH16B_Mach_1.md) |
 | 993 | Fractal Audio 01 / 分形结构或迭代形体效果 | 音频、鼠标、键盘与交互控制 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/llB3W1-Fractal_Audio_01.md) |
-| 994 | Sprite Sheet" Text Rendering / "Sprite Sheet" Text Rendering 是... | Shader 内应用、小游戏、GUI 与文字系统 | 1 | tutorial | 90 | [doc](../../deep-generated/shaders/XtfyRS-_Sprite_Sheet_Text_Rendering.md) |
+| 994 | Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader | Shader 内应用、小游戏、GUI 与文字系统 | 1 | tutorial | 90 | [doc](../../deep-generated/shaders/XtfyRS-_Sprite_Sheet_Text_Rendering.md) |
 | 995 | Simpler dither godrays / 图像后处理或屏幕滤镜效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | tutorial | 91 | [doc](../../deep-generated/shaders/ltsyWl-Simpler_dither_godrays.md) |
 | 996 | Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch | 音频、鼠标、键盘与交互控制 | 4 | core | 92 | [doc](../../deep-generated/shaders/md2GDD-Inercia_Royaliptic.md) |
 | 997 | Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader | PBR、BRDF、粗糙度与金属度 | 5 | reference | 98 | [doc](../../deep-generated/shaders/cll3R4-Path_Tracing_Disney_BRDF_.md) |
-| 998 | Easy Text in Shaders / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 2 | tutorial | 91 | [doc](../../deep-generated/shaders/dsGXDt-Easy_Text_in_Shaders.md) |
+| 998 | Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架 | Shader 内应用、小游戏、GUI 与文字系统 | 2 | tutorial | 91 | [doc](../../deep-generated/shaders/dsGXDt-Easy_Text_in_Shaders.md) |
 | 999 | Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景 | 体素、网格遍历与离散空间 | 5 | reference | 96 | [doc](../../deep-generated/shaders/W3V3zR-Snub_Polygon_Raymarch_Traversal.md) |
 | 1000 | Nox / 单 pass 短代码月夜云雾 shader | 云、雾、烟与体积积分 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/WfKGRD-Nox.md) |

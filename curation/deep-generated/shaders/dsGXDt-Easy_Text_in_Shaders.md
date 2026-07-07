@@ -8,68 +8,86 @@ source_url: https://www.shadertoy.com/view/dsGXDt
 local_folder: assets/love-top-1000/000113-dsGXDt-Easy_Text_in_Shaders
 thumbnail: assets/love-top-1000/000113-dsGXDt-Easy_Text_in_Shaders/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/dsGXDt-Easy_Text_in_Shaders.md
+deep_status: reviewed_visual_and_code_macro_text_framework_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Easy Text in Shaders 主要归入 ui-text-game: 文字 / UI / 游戏。
+缩略图是一个文字工具展示页：黑底上分多行显示彩色等宽字体，包括静态英文、静态数字、动态数字、小数、动态字符、特殊符号，以及缩小后的长句。它不是视觉特效场景，而是 shader 内部调试和 UI 文本绘制工具。
 
-原始标签包括：utility, string, display, alphabet, debug, character, fonts, characters, char, manipulation。
+这个 shader 的重点不是字体纹理本身，而是“如何让 GLSL 里写字符串不那么痛苦”。Shadertoy 不能像普通程序那样直接把字符串传给片元着色器，所以很多文字 shader 会退化成一堆难维护的数字数组。这个案例用宏把字符写法包装成接近文本的 DSL，例如 `_H _e _l _l _o __ _w _o _r _l _d`，让字符串定义更可读。
 
-原始描述线索：Framework containing the text utilities I created to easily display text in my previous neural network shader
+它适合放在“shader 工具化与调试文本”章节。对学习者来说，它说明 shader 不只用来做最终画面，也可以搭建辅助显示系统：打印参数、时间、状态、模型推理结果、调试数值，都会需要类似的文字能力。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+源码由 Image + Common 两个 pass 组成。Common 定义文本框架，Image 展示用法。它依赖一张 ASCII 字体纹理，采样 `iChannel0`。
 
 ## 代码理解
 
-代码结构初判为 image + common，复杂度为 medium。
+Common pass 里最核心的是一套预处理宏。`makeStr(func_name)` 会展开成一个函数声明：
 
-主要技术归类为：lighting-materials: lighting / material shading；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+```glsl
+#define makeStr(func_name) float func_name(vec2 u) { _print
+#define _end ); return d; }
+```
 
-- GLSL 行数：349
-- GLSL 字节数：10257
-- 主要函数名：`_char`, `_decimal`, `func_name`, `mainImage`
+写在源码里的：
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 3
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+```glsl
+makeStr(printStr1) _E _a _s _y __ _w _a _y ... _end
+```
 
-Pass 结构如下：
+会被宏系统展开成一个返回灰度 mask 的函数 `printStr1(uv)`。每个 `_A`、`_b`、`_0` 之类的宏最终都会调用 `_char`，并把当前 `u.x` 向左推进一个 `CHAR_SPACING`。`__` 代表空格，只移动光标不采样字符。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b9097488b31560.png | 0:4dfGRr |
-| Common | common | `common.glsl` | - | - |
+字符采样函数很短：
+
+```glsl
+float _char(sampler2D s, vec2 u, int id) {
+    vec2 p = vec2(id%16, 15. - floor(float(id)/16.));
+    p = (u + p) / 16.;
+    u = step(abs(u-.5), vec2(.5));
+    return texture(s, p).r * u.x * u.y;
+}
+```
+
+它把 ASCII id 映射到 16x16 字体图集中的格子。`id%16` 是列，`15 - floor(id/16)` 是行；`(u+p)/16` 把局部字符坐标变成整张字体图集的 UV；`step(abs(u-.5), vec2(.5))` 用来裁掉字符格子外的像素。最终返回字体纹理红色通道的值。
+
+框架还提供了参数化字符串版本。`makeStr1i` 能生成带一个 int 参数的文字函数，`makeStr1f` 能生成带 float 参数的函数，`makeStr2f` 能带两个 float 参数。动态数字通过 `_dig(i)` 把参数转成 `48+int(i)`，动态大写字母通过 `_ch(i)` 把参数转成 `65+int(i)`。
+
+浮点打印 `_decimal` 是最重的部分。它先处理负号，再通过循环估算小数点前的位数，然后逐位计算 `pow(10., ...)`、`floor` 和余数，最后再打印小数点后的若干位。作者也在注释里说明它偏调试用途，性能和舍入都不是最优。
+
+Image pass 的主函数只负责展示：先把 `fragCoord / iResolution.y` 转成以屏幕高度归一化的坐标，再乘 `font_size` 控制字高；每打印一行就调整 `uv.y`，并用不同颜色乘上对应文本函数的 mask。最后一行把 `uv *= 2.`，展示同一套文本函数可以通过调用前缩放坐标来改变字体大小。
 
 ## 重写简介
 
-Easy Text in Shaders 是一个文字、UI 或交互游戏类 shader。代码结构属于 image + common，主要技术线索包括 lighting / material shading、audio / sound reactive、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个面向 shader 调试和 UI 的宏式文本框架。它把 ASCII 字符图集采样封装成 `_A _b _0 _EXC` 等宏，再用 `makeStr` 生成可调用的字符串函数；动态数字、动态字符和小数打印通过参数化宏进入字符串定义。Image pass 展示了静态文本、动态数字、特殊字符和彩色/缩放文本的用法。
+
+在学习地图里，它是“如何在 GLSL 没有字符串的环境里构造可维护文字系统”的案例。它的价值不在画面炫丽，而在工程表达：把难读的字符编号转换成可读的 shader 端 DSL。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `_char`。理解 ASCII id 如何映射到 16x16 字体纹理。
+2. 再读 `_A` 到 `_z` 的字符宏。它们只是把可读名字映射到 ASCII 编号。
+3. 再读 `_print`、`_`、`__`、`_end`。这是光标推进和字符串结束的核心机制。
+4. 再读 `makeStr1i`、`makeStr1f`。看懂参数如何进入动态字符和动态数字。
+5. 再读 `_decimal`。它说明在 shader 里打印 float 为什么昂贵且容易有舍入问题。
+6. 最后读 Image pass。所有排版都发生在调用前对 `uv` 的缩放和平移上。
+
+练习时可以先新增一行自己的 `makeStr`；再改 `CHAR_SPACING` 看等宽字距如何变化；最后写一个 `makeStr1f` 打印鼠标坐标，理解这套系统对调试 shader 参数的价值。
 
 ## 可复用技巧
 
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 用宏把字符 id 包装成可读 token，可以显著提升 shader 文本的可维护性。
+- 字符函数返回 mask，颜色、位置、缩放都留给调用方处理，复用性更好。
+- 通过调用前变换 `uv` 做排版，比在字体函数内部塞位置参数更简单。
+- 动态字符可以通过 ASCII 编号偏移实现，不需要真正的字符串类型。
+- 小数打印适合调试，但应控制位数和调用次数，避免性能开销失控。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000113-dsGXDt-Easy_Text_in_Shaders/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/dsGXDt-Easy_Text_in_Shaders.md`
-- Local folder: `assets/love-top-1000/000113-dsGXDt-Easy_Text_in_Shaders`
-- Thumbnail: `assets/love-top-1000/000113-dsGXDt-Easy_Text_in_Shaders/thumbnail.jpg`
+- 依赖 ASCII 字体纹理，前端预览和本地渲染必须正确绑定 `iChannel0`。
+- 宏 DSL 可读性比数字数组强，但仍然不是普通字符串，编辑长文会比较笨重。
+- `_decimal` 使用循环、`pow` 和逐位计算，适合少量调试文本，不适合大量实时表格。
+- 源码注释提示已有性能更好的新版本；当前条目应作为宏式设计样本，而不是最终性能方案。

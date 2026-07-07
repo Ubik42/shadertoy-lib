@@ -399,15 +399,15 @@
 | 772 | UI Test 4 / 纯 GLSL 的科幻 HUD 组件库式 shader | Shader 内应用、小游戏、GUI 与文字系统 | 4 | core | 92 | [doc](../../deep-generated/shaders/7t3fzs-UI_Test_4.md) |
 | 183 | Handwritten Digit Recognizer CNN / 把手写数字识别 CNN 搬进 Shadertoy 的交互 sh... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 92 | [doc](../../deep-generated/shaders/msVXWD-Handwritten_Digit_Recognizer_CNN.md) |
 | 201 | Clickable Starfield / 可点击的程序化星场/宇宙浏览 shader | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 92 | [doc](../../deep-generated/shaders/XlcSDr-Clickable_Starfield.md) |
-| 998 | Easy Text in Shaders / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 2 | tutorial | 91 | [doc](../../deep-generated/shaders/dsGXDt-Easy_Text_in_Shaders.md) |
+| 998 | Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架 | Shader 内应用、小游戏、GUI 与文字系统 | 2 | tutorial | 91 | [doc](../../deep-generated/shaders/dsGXDt-Easy_Text_in_Shaders.md) |
 | 840 | Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果 | Shader 内应用、小游戏、GUI 与文字系统 | 3 | core | 91 | [doc](../../deep-generated/shaders/lsXSDn-Matrix_Rain_Shader.md) |
 | 187 | vt220 coding at night edition / 复古 VT220 夜间编码 shader | Shader 内应用、小游戏、GUI 与文字系统 | 4 | reference | 91 | [doc](../../deep-generated/shaders/XdtfzX-vt220_coding_at_night_edition.md) |
 | 466 | Futuristic 3D circle / 多 pass 未来 HUD 圆环效果 | Shader 内应用、小游戏、GUI 与文字系统 | 4 | core | 91 | [doc](../../deep-generated/shaders/WsG3D3-Futuristic_3D_circle.md) |
 | 600 | Inside the Matrix / 真正 3D 的 Matrix 数字雨 shader | Shader 内应用、小游戏、GUI 与文字系统 | 4 | core | 91 | [doc](../../deep-generated/shaders/4t3BWl-Inside_the_Matrix.md) |
 | 125 | Wythoff explorer / Wythoff 构造交互探索器 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 91 | [doc](../../deep-generated/shaders/Md3yRB-Wythoff_explorer.md) |
-| 994 | Sprite Sheet" Text Rendering / "Sprite Sheet" Text Rendering 是... | Shader 内应用、小游戏、GUI 与文字系统 | 1 | tutorial | 90 | [doc](../../deep-generated/shaders/XtfyRS-_Sprite_Sheet_Text_Rendering.md) |
+| 994 | Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader | Shader 内应用、小游戏、GUI 与文字系统 | 1 | tutorial | 90 | [doc](../../deep-generated/shaders/XtfyRS-_Sprite_Sheet_Text_Rendering.md) |
 | 597 | Ascii Art / 经典 bitmap-to-ASCII shader | Shader 内应用、小游戏、GUI 与文字系统 | 2 | tutorial | 90 | [doc](../../deep-generated/shaders/lssGDj-Ascii_Art.md) |
-| 986 | Numbers / 程序化水体或海面效果 | Shader 内应用、小游戏、GUI 与文字系统 | 2 | tutorial | 90 | [doc](../../deep-generated/shaders/4sf3RN-Numbers.md) |
+| 986 | Numbers / 无贴图数字打印和调试图表 shader | Shader 内应用、小游戏、GUI 与文字系统 | 2 | tutorial | 90 | [doc](../../deep-generated/shaders/4sf3RN-Numbers.md) |
 | 890 | Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader | Shader 内应用、小游戏、GUI 与文字系统 | 3 | reference | 90 | [doc](../../deep-generated/shaders/4s3XDn-Shadertext_proportional_spacing.md) |
 | 291 | glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh... | Shader 内应用、小游戏、GUI 与文字系统 | 4 | reference | 90 | [doc](../../deep-generated/shaders/XsVcDy-glyphspinner.md) |
 | 523 | TextCandy / 文字特效 shader | Shader 内应用、小游戏、GUI 与文字系统 | 4 | core | 90 | [doc](../../deep-generated/shaders/4sfGRH-TextCandy.md) |
@@ -424,6 +424,6 @@
 | 520 | A quine / 在黑底左上角显示一大块细小灰白文字 | Shader 内应用、小游戏、GUI 与文字系统 | 3 | case-study | 88 | [doc](../../deep-generated/shaders/llcyD2-A_quine.md) |
 | 666 | The Typist / 紧凑的字符散景 shader | Shader 内应用、小游戏、GUI 与文字系统 | 3 | case-study | 88 | [doc](../../deep-generated/shaders/sd3czM-The_Typist.md) |
 | 71 | Bricks Game / 完整的 Shadertoy 打砖块游戏 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 88 | [doc](../../deep-generated/shaders/MddGzf-Bricks_Game.md) |
-| 948 | font morph / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 1 | case-study | 85 | [doc](../../deep-generated/shaders/ltcXzs-font_morph.md) |
+| 948 | font morph / SDF 字体 morph 小品 | Shader 内应用、小游戏、GUI 与文字系统 | 1 | case-study | 85 | [doc](../../deep-generated/shaders/ltcXzs-font_morph.md) |
 | 903 | Digital Rain / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/ldccW4-Digital_Rain.md) |
 | 955 | Decodering / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/cdKBWG-Decodering.md) |

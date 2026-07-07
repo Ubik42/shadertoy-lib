@@ -8,68 +8,85 @@ source_url: https://www.shadertoy.com/view/4sf3RN
 local_folder: assets/love-top-1000/000114-4sf3RN-Numbers
 thumbnail: assets/love-top-1000/000114-4sf3RN-Numbers/thumbnail.png
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/4sf3RN-Numbers.md
+deep_status: reviewed_visual_and_code_procedural_number_debug_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Numbers 主要归入 water-ocean: 水体 / 海面。
+缩略图是一个调试图表：黑底上画了一条红色正弦曲线、灰色中线、蓝色/绿色鼠标点，并在画面底部和曲线附近打印时间、日期、鼠标坐标和曲线数值。原始草稿把它误归为水体，这是明显错误；它的真实主题是 shader 内数值打印和调试可视化。
 
-原始标签包括：utility, numbers。
+这个案例没有字体纹理，所有数字都由程序形状构成。它适合放在“无贴图数字显示与 shader 调试”章节，尤其适合作为入门工具：当 shader 里没有 console、没有 UI 框架、没有 DOM 文本时，直接在画面上打印数值就是非常实用的调试手段。
 
-原始描述线索：Some code to print numbers. Example display shader time, date, time, mouse co-ordinates and value on sin wave. It can be useful to print values when tweaking shaders. Note - the values are not always accurate :)
+它和 `Easy Text in Shaders` 的差别很明确：后者用字体图集和宏 DSL 打印一般文本；这个 shader 只解决数字、小数点、负号和少量图表标注，但完全不依赖纹理。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+源码声明为 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+数字字符有两套实现。默认实现使用矩形组合，备用的 `BITMAP_VERSION` 使用 4x5 位图编码。默认 `SampleDigit` 先把字符格子分成 4 列 5 行，再为每个数字设置最多三个矩形：
 
-主要技术归类为：basic-fragment-shader: 基础片元着色。
+```glsl
+if(fDigit < 0.5) {
+    vRect0 = vec4(x0, y0, x3, y5);
+    vRect1 = vec4(x1, y1, x2, y4);
+}
+```
 
-- GLSL 行数：320
-- GLSL 字节数：9675
-- 主要函数名：`GetCurve`, `GetCurveDeriv`, `InRect`, `PrintValue`, `SampleDigit`, `mainImage`
+`0` 的写法很典型：先画一个大实心矩形，再画内部小矩形，最后用 `mod(fResult, 2.0)` 做 XOR，得到中空数字。`8`、`6`、`9` 等也通过几个矩形相加再取奇偶来挖洞。小数点和负号则是非常小的矩形块。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 0
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+备用 `BITMAP_VERSION` 则把每个 4x5 字符打包进一个 float。代码根据 `vPixel = floor(vUV * vec2(4.0, 5.0))` 得到像素索引，再用 `floor(fDigitBinary / pow(2.0, fIndex))` 取出某一位。这种版本更像传统像素字体，形状更硬，但逻辑更直接。
 
-Pass 结构如下：
+`PrintValue` 是数值到字符的转换器。它先计算绝对值和当前像素所在字符格：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-|  | image | `image.glsl` | - | - |
+```glsl
+float fStringCharIndex = floor(vStringCharCoords.x);
+float fLog10Value = log2(fAbsValue) / log2(10.0);
+float fBiggestDigitIndex = max(floor(fLog10Value), 0.0);
+```
+
+然后根据当前字符位置决定要显示空白、负号、小数点还是某一位数字。整数位和小数位都通过 `pow(10.0, fDigitIndex)`、`floor`、`mod` 算出来。注释里提到逐位独立处理会有精度误差，后来用 `floor(0.0001+fDigitValue)` 做了一个偏移修正。
+
+主函数先画背景图表：水平中线、红色正弦曲线、鼠标点和曲线上的对应点。曲线距离使用了带导数的距离公式：
+
+```glsl
+float fDistanceToCurve = abs(fSinY - fragCoord.y) / sqrt(1.0+fSinYdX*fSinYdX);
+```
+
+这样比只比较 y 差更接近曲线真实屏幕距离，线宽在斜率较大的地方不会变得太粗。
+
+后半段才是文字用途展示。它在固定像素位置打印 `iTime`、`iDate` 的年月日和时分秒；当鼠标有输入时，在鼠标附近打印归一化 x/y 坐标；还在红色曲线上打印鼠标 x 对应的 `sin` 值。所有文字绘制都是通过 `PrintValue(fragCoord, pixelCoord, fontSize, value, digits, decimals)` 得到 mask，再用 `mix` 把颜色混入画面。
 
 ## 重写简介
 
-Numbers 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个无贴图数字打印和调试图表 shader。它用矩形 XOR 或 4x5 位图程序生成数字字符，通过 `PrintValue` 把 float 拆成符号、整数位、小数点和小数位，再把数值直接绘制到片元画面上。示例场景用正弦曲线、鼠标点、时间、日期和曲线值展示了 shader 内调试文本的实际用途。
+
+在学习地图里，它是“shader 没有 console 时怎么办”的基础案例。它不追求字体美观，而追求零资源依赖、可直接复制、能显示关键数值。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `InRect`。数字的基本笔画其实只是矩形命中测试。
+2. 再读默认版 `SampleDigit`。理解如何用大矩形减小矩形得到中空数字。
+3. 再读 `BITMAP_VERSION`。比较矩形字体和位图字体两种编码思路。
+4. 再读 `PrintValue`。这是把浮点数拆成字符的核心，重点看 `fDigitIndex`。
+5. 再读曲线距离。它顺手展示了用导数修正屏幕线宽的方法。
+6. 最后读主函数里的多次 `PrintValue` 调用。看懂位置、字高、最大位数、小数位数如何组合。
+
+练习时可以先把 `vFontSize` 改小，看数字笔画如何缩放；再把 `fDecimalPlaces` 改成 0、1、3；最后把打印值换成自己的 shader 参数，例如 raymarch 步数、鼠标坐标、噪声频率或帧率。
 
 ## 可复用技巧
 
-- 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。
+- 无贴图数字可以用矩形组合实现，适合调试和小型 HUD。
+- XOR 矩形能用很少形状得到中空数字，比逐笔画开关更紧凑。
+- 打印 float 时应显式控制最大整数位和小数位，避免文本占位不可控。
+- 屏幕空间调试文本最好用像素坐标定位，避免分辨率变化影响读数。
+- 曲线可视化搭配数值打印，是调试函数、噪声、缓动曲线的好方法。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000114-4sf3RN-Numbers/thumbnail.png
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/4sf3RN-Numbers.md`
-- Local folder: `assets/love-top-1000/000114-4sf3RN-Numbers`
-- Thumbnail: `assets/love-top-1000/000114-4sf3RN-Numbers/thumbnail.png`
+- 只支持数字、小数点、负号和空白，不适合一般文字排版。
+- 默认矩形字体没有抗锯齿，缩放到非整数像素尺寸时会显得粗糙。
+- 浮点逐位打印存在精度和舍入问题，源码也明确提醒“values are not always accurate”。
+- 许可为 CC BY-NC-SA 3.0 Unported，商用或再发布需要按许可处理。

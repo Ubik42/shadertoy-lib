@@ -8,68 +8,91 @@ source_url: https://www.shadertoy.com/view/XtfyRS
 local_folder: assets/love-top-1000/000114-XtfyRS-_Sprite_Sheet_Text_Rendering
 thumbnail: assets/love-top-1000/000114-XtfyRS-_Sprite_Sheet_Text_Rendering/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/XtfyRS-_Sprite_Sheet_Text_Rendering.md
+deep_status: reviewed_visual_and_code_encoded_sprite_text_sdf_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断："Sprite Sheet" Text Rendering 主要归入 abstract-pattern: 抽象图案 / 程序纹理；ui-text-game: 文字 / UI / 游戏。
+缩略图是一整块灰白背景上的长段落文字，内容说明“如何高效渲染大块文本”。字符是清晰的黑色等宽字体，边缘有轻微平滑，不像手写矩形数字，也不是彩色 UI demo。它展示的是大文本块渲染，而不是单个标签或调试数值。
 
-原始标签包括：example, tutorial, text, sprite, block, tile, encoding, sheet。
+这个 shader 的重点是编码策略：把文本预先编码成一串 `uint`，每个 `uint` 装 4 个字符，每个字符占 1 byte。运行时片元只需要根据当前像素所在的文本 tile 找到对应字符，再从字体图集采样一次 SDF。它牺牲了手写文本的可读性，换来大块文本的运行效率和可扩展性。
 
-原始描述线索：Example how to efficiently render large blocks of text. Encoder is available on GitHub: https://github.com/knarkowicz/ShadertoyText
+它适合放在“长文本编码与 SDF 字体采样”章节。和 `Easy Text in Shaders` 相比，它不追求 GLSL 源码里的人类可读字符串，而追求大量文本的单次采样性能；和 `Numbers` 相比，它依赖字体图集，但支持完整字符集和段落排版。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它依赖 `iChannel0` 的字体图集。原始描述提到编码器在 GitHub 上可用，说明这类方案通常需要离线工具把普通字符串转换成 shader 端整数表。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+`GlyphSDF` 负责从 16x16 字体图集中取某个 ASCII 字符的距离值：
 
-主要技术归类为：sdf-distance-field: SDF / distance field；texture-sampling: texture / media sampling。
+```glsl
+return 2. * (texture(iChannel0,
+    p / 16. + fract(vec2(char, 15. - floor(char / 16.)) / 16.)
+).w - 127. / 255.);
+```
 
-- GLSL 行数：62
-- GLSL 字节数：4903
-- 主要函数名：`GlyphSDF`, `Text`, `mainImage`
+`p` 是当前字符格内的 0..1 坐标；`char` 是 ASCII 编号；`fract(vec2(char, 15-floor(char/16))/16)` 算出字符在图集中的格子偏移。采样 `.w` 通道并减去 `127/255`，说明字体纹理的 alpha 通道存的是 signed distance field 中心值。乘 2 后把距离范围放大，便于后面做边缘 smoothstep。
 
-- bufferReads: 0
-- textureSamples: 1
-- loops: 0
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 2
-- lightingMentions: 0
-- derivativeMentions: 0
+`Text` 函数先定义字符比例和格子大小：
 
-Pass 结构如下：
+```glsl
+float glyphRatio = 2.0;
+vec2 glyphScale = 6. * vec2(1., glyphRatio);
+vec2 t = floor(p / glyphScale + 1e-6);
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b9097488b31560.png | 0:4dfGRr |
+`t` 是当前像素落在哪个字符 cell。接下来大量 `v = t.y == ... ? ... : v;` 代码就是编码后的文本数据。每一行根据 `t.y` 选择段落行，再根据 `t.x` 的范围选择某个 `uint`。注释说明每个 `uint` 存 4 个字符，因此这是一个把二维文本表压缩到 shader 代码里的方案。
+
+取字符时使用：
+
+```glsl
+float char = float((v >> uint(8. * t.x)) & 255u);
+```
+
+概念上这是从选中的 `uint` 里按 byte offset 取出一个 ASCII 编号。更可移植的写法通常会显式使用当前 4 字符块内的局部索引；这个示例来自编码器输出，依赖目标环境对整数移位的行为，移植到不同 GLSL/HLSL 管线时要重新检查。
+
+拿到 `char` 后，代码把当前像素转换到字符 cell 内：
+
+```glsl
+vec2 posInCell = (p - t * glyphScale) / glyphScale;
+posInCell.x = (posInCell.x - .5) / glyphRatio + .5;
+```
+
+因为 glyphRatio 为 2，x 坐标要向中心压缩，避免字符横向过宽。`GlyphSDF(posInCell, char)` 得到距离值后，`smoothstep(-.04, +.04, sdf)` 用来抗锯齿混合背景和文字颜色。空字符 `char == 0` 时不绘制。
+
+主函数只是构造背景和坐标。`p = p * 100. - vec2(-150, -78)` 把屏幕坐标放大并平移到文本块区域；背景用 `smoothstep` 做了一点垂直渐变，文字函数在这个背景上把颜色混到深灰。
 
 ## 重写简介
 
-"Sprite Sheet" Text Rendering 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个面向大块文本的编码式 SDF 字体渲染 shader。它把段落文本离线编码成 `uint` 表，每个整数存 4 个 ASCII 字符；运行时根据当前片元所属字符 cell 取出字符编号，再从 16x16 SDF 字体图集中采样一次距离值，用 `smoothstep` 绘制平滑字形。
+
+在学习地图里，它是“shader 端长文本怎么存、怎么取、怎么画”的案例。它牺牲源码可读性，但比逐字符宏调用更适合大段固定文本。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `GlyphSDF`。理解 ASCII 编号到 16x16 字体图集的 UV 映射。
+2. 再读 `glyphScale` 和 `t`。文本渲染的第一步是把屏幕划分成字符格。
+3. 再读 `uint v` 的选择逻辑。它是离线编码后的文本数据，不是手写排版逻辑。
+4. 再读 byte 提取。每个字符占 8 bit，4 个字符打包进一个 `uint`。
+5. 再读 `posInCell` 和 `glyphRatio`。它们决定字符在格子里的宽高比例。
+6. 最后读 `smoothstep(-.04,+.04,sdf)`。SDF 字体的边缘质量来自距离场阈值混合。
+
+练习时可以先只保留一行 `uint` 数据；再改 `glyphScale` 看字符密度变化；最后换一张字体图集或调整 SDF 阈值，观察字重和边缘平滑度。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 固定大段文本适合离线编码，避免在 shader 里维护冗长字符宏。
+- 每个 `uint` 打包 4 个 ASCII 字符，是 shader 端文本存储的实用折中。
+- SDF 字体图集只需一次纹理采样，就能在不同缩放下保持较好边缘。
+- 用字符 cell 坐标组织排版，可以让长文本定位和换行更稳定。
+- 背景、文字颜色和 SDF mask 分离后，文字渲染可以很容易套不同主题。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000114-XtfyRS-_Sprite_Sheet_Text_Rendering/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/XtfyRS-_Sprite_Sheet_Text_Rendering.md`
-- Local folder: `assets/love-top-1000/000114-XtfyRS-_Sprite_Sheet_Text_Rendering`
-- Thumbnail: `assets/love-top-1000/000114-XtfyRS-_Sprite_Sheet_Text_Rendering/thumbnail.jpg`
+- 文本内容在源码里变成编码整数，人工编辑不方便，最好配套离线编码器。
+- 每个 glyph 必须同尺寸，适合等宽大块文本，不适合复杂排版和比例字体。
+- 依赖 SDF 字体纹理，本地渲染必须正确绑定 `iChannel0`。
+- 整数位移和编码细节移植到其他 shader 语言时需要重新验证。

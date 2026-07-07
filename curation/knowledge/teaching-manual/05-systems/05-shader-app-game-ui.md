@@ -48,7 +48,7 @@
 
 - 多 Pass 管线、反馈 Buffer 与时间累积：17 个。先读 #954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 2D 形状函数、mask 与抗锯齿：16 个。先读 #630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#723 Procedural Swords / 完整的像素剑生成管线、#229 UI Test 5 / 科幻 HUD 组件实验 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 纹理、Cubemap、视频与外部媒体：8 个。先读 #985 SDF Texture Font / 高价值的 SDF 字体参考、#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#998 Easy Text in Shaders / 文字、UI 或交互游戏类 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 纹理、Cubemap、视频与外部媒体：8 个。先读 #985 SDF Texture Font / 高价值的 SDF 字体参考、#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#998 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 空间重复、镜像、折叠与分形距离估计：3 个。先读 #378 Marble Marcher: SE / 把 Marble Marcher 移植到 Shadertoy...、#456 Fractal Explorer DOF / 交互式分形浏览器、#125 Wythoff explorer / Wythoff 构造交互探索器，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 体素、网格遍历与离散空间：3 个。先读 #168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#142 Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例、#600 Inside the Matrix / 真正 3D 的 Matrix 数字雨 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
@@ -58,10 +58,10 @@
 |---|---|---|---|
 | #968 Basic Color Picker / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Basic Color Picker 是一个以程序几何为核心的三维 shader。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、lighting / m… | [doc](../../../deep-generated/shaders/4cjBDc-Basic_Color_Picker.md) |
 | #187 vt220 coding at night edition / 复古 VT220 夜间编码 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个复古 VT220 夜间编码 shader。它先在缓冲里生成字符屏幕和动态内容，再在 Image pass 中把屏幕贴到弯曲 CRT 表面，并叠加外壳、反射、边缘和暗光，形成老式终端的实体感。 | [doc](../../../deep-generated/shaders/XdtfzX-vt220_coding_at_night_edition.md) |
-| #998 Easy Text in Shaders / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Easy Text in Shaders 是一个文字、UI 或交互游戏类 shader。代码结构属于 image + common，主要技术线索包括 lighting / material shading、audio / sound re… | [doc](../../../deep-generated/shaders/dsGXDt-Easy_Text_in_Shaders.md) |
 | #597 Ascii Art / 经典 bitmap-to-ASCII shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个经典 bitmap-to-ASCII shader。它把输入视频按 8 像素块降采样，根据灰度选择整数编码的 5x5 字符，再用字符 mask 决定输出彩色或黑白像素。 | [doc](../../../deep-generated/shaders/lssGDj-Ascii_Art.md) |
-| #986 Numbers / 程序化水体或海面效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Numbers 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 +… | [doc](../../../deep-generated/shaders/4sf3RN-Numbers.md) |
-| #994 Sprite Sheet" Text Rendering / "Sprite Sheet" Text Rendering 是... | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | "Sprite Sheet" Text Rendering 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、texture / m… | [doc](../../../deep-generated/shaders/XtfyRS-_Sprite_Sheet_Text_Rendering.md) |
+| #886 Pangram / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Pangram 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合… | [doc](../../../deep-generated/shaders/XdXGRB-Pangram.md) |
+| #809 runes / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | runes 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、postprocess / screen filter、… | [doc](../../../deep-generated/shaders/MsXSRn-runes.md) |
+| #903 Digital Rain / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Digital Rain 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 texture / media sampling。它还会采样 texture 等外部输入资源。在知… | [doc](../../../deep-generated/shaders/ldccW4-Digital_Rain.md) |
 
 本章学习目标：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：已深读 48，结构化草稿 9，其他生成/未知 2
+- 整理质量：已深读 52，结构化草稿 5，其他生成/未知 2
 
 高频辅助技术：
 
@@ -128,10 +128,10 @@
 |---|---:|---|---|
 | #985 SDF Texture Font / 高价值的 SDF 字体参考 | 3 | 教程 | 字体 atlas 可以同时存储 coverage、distance 和梯度，分别服务 2D 显示、3D raymarch 和 normal 修正。；用 SDF 与 box 求交可… |
 | #840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果 | 3 | 核心 | 不使用字体纹理时，也可以用小格随机点阵模拟字符。；每列单独随机速度和相位，数字雨会更自然。；用视频亮度调制雨幕强度，可以把人物/物体轮廓嵌进效果里。；叠两层略微错位的雨幕，比单层… |
-| #998 Easy Text in Shaders / 文字、UI 或交互游戏类 shader | 2 | 教程 | 把外部纹理/音频/视频等输入当作可替换资源层。；Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。；技术实现/几… |
+| #998 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架 | 2 | 教程 | 用宏把字符 id 包装成可读 token，可以显著提升 shader 文本的可维护性。；字符函数返回 mask，颜色、位置、缩放都留给调用方处理，复用性更好。；通过调用前变换 u… |
 | #291 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh... | 4 | 参考 | 字体 atlas 可转成近似距离场，直接参与 raymarch。；在相邻字母距离场之间插值，可以做连续字形变形。；背景符号可复用同一 glyph atlas，保持视觉语言一致。；… |
 | #597 Ascii Art / 经典 bitmap-to-ASCII shader | 2 | 教程 | 小字号字符可以用整数 bitmask 表示，比纹理字体更轻。；对源图先按字符块采样，可以让每个字符区域稳定对应一个灰度级。；鼠标切换彩色/黑白模式，是调试 ASCII 转换效果的… |
-| #994 Sprite Sheet" Text Rendering / "Sprite Sheet" Text Rendering 是... | 1 | 教程 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；把外部纹理/音频/视频等输入当作可替换资源层。；Shader 内应用、小游戏、GUI 与文字系统：学习 sha… |
+| #994 Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader | 1 | 教程 | 固定大段文本适合离线编码，避免在 shader 里维护冗长字符宏。；每个 uint 打包 4 个 ASCII 字符，是 shader 端文本存储的实用折中。；SDF 字体图集只需… |
 
 ### 空间重复、镜像、折叠与分形距离估计（3）
 
@@ -432,7 +432,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 
 **对照阅读**
 
-#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#291 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh...、#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#994 Sprite Sheet" Text Rendering / "Sprite Sheet" Text Rendering 是...
+#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#291 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh...、#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#523 TextCandy / 文字特效 shader
 
 **边界与注意**
 
@@ -1229,7 +1229,7 @@ HUD 可以拆成许多小型 SDF UI 函数，再由 overlay 函数统一合成�
 
 **对照阅读**
 
-#886 Pangram / 文字、UI 或交互游戏类 shader、#776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#998 Easy Text in Shaders / 文字、UI 或交互游戏类 shader
+#886 Pangram / 文字、UI 或交互游戏类 shader、#776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#998 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架
 
 **边界与注意**
 
@@ -1305,7 +1305,7 @@ Image pass 是一个 836 行的程序化 2D UI 绘制器。开头用 B()、Tri()
 
 **对照阅读**
 
-#986 Numbers / 程序化水体或海面效果、#886 Pangram / 文字、UI 或交互游戏类 shader、#998 Easy Text in Shaders / 文字、UI 或交互游戏类 shader、#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器
+#886 Pangram / 文字、UI 或交互游戏类 shader、#998 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架、#986 Numbers / 无贴图数字打印和调试图表 shader、#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器
 
 **边界与注意**
 
@@ -1549,27 +1549,27 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 - 没有 feedback 或 trailing buffer，拖尾依靠列亮度渐变近似。
 - metadata 里没有显式 output id，但作为 Image pass 最终画面可正常显示。
 
-### #998 Easy Text in Shaders / 文字、UI 或交互游戏类 shader
+### #998 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架
 
 - 原站：https://www.shadertoy.com/view/dsGXDt
 - 深读：[doc](../../../deep-generated/shaders/dsGXDt-Easy_Text_in_Shaders.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 教程，优先级 91
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_macro_text_framework_deep）
 - 技术标签：纹理、Cubemap、视频与外部媒体、读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass common 1，image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Easy Text in Shaders 是一个文字、UI 或交互游戏类 shader。代码结构属于 image + common，主要技术线索包括 lighting / material shading、audio / sound reactive、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 _char、_decimal、func_name、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个面向 shader 调试和 UI 的宏式文本框架。它把 ASCII 字符图集采样封装成 _A _b _0 _EXC 等宏，再用 makeStr 生成可调用的字符串函数；动态数字、动态字符和小数打印通过参数化宏进入字符串定义。Image pass 展示了静态文本、动态数字、特殊字符和彩色/缩放文本的用法。 在学习地图里，它是“如何在 GLSL 没有字符串的环境里构造可维护文字系统”的案例。它的价值不在画面炫丽，而在工程表达：把难读的字符编号转换成可读的 shader 端 DSL。
 
 **做法拆解**
 
-代码结构初判为 image + common，复杂度为 medium。 主要技术归类为：lighting-materials: lighting / material shading；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：349 - GLSL 字节数：10257 - 主要函数名：_char, _decimal, func_name, mainImage - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b9097488b31560.png | 0:4dfGRr | | Common | common | common.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 _char、_decimal、func_name、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开成一个函数声明： 写在源码里的： 会被宏系统展开成一个返回灰度 mask 的函数 printStr1(uv)。每个 _A、_b、_0 之类的宏最终都会调用 _char，并把当前 u.x 向左推进一个 CHAR_SPACING。__ 代表空格，只移动光标不采样字符。 字符采样函数很短： 它把 ASCII id 映射到 16x16 字体图集中的格子。id%16 是列，15 - floor(id/16) 是行；(u+p)/16 把局部字符坐标变成整张字体图集的 UV；step(abs(u-.5), vec2(.5)) 用来裁掉字符格子外的像素。最终返回字体纹理红色通道的值。 框架还提供了参数化字符串版本。makeStr1i 能生成带一个 int 参数的文字函数，makeStr1f 能生成带 float 参数的函数，makeStr2f 能带两个 float 参数。动态数字通过 _dig(i) 把参数转成 48+int(i)，动态大写字母通过 _ch(i) 把参数转成 65+int(i)。 浮点打印 _decimal 是最重的部分。它先处理负号，再通过循环估算小数点前的位数，然后逐位计算 pow(10., ...)、floor 和余数，最后再打印小数点后的若干位。作者也在注释里说明它偏调试用途，性能和舍入都不是最优。 Image pass 的主函数只负责展示：先把 fragCoord / iResolution.y 转成以屏幕高度归一化的坐标，再乘 font_size 控制字高；每打印一行就调整 uv.y，并用不同颜色乘上对应文本函…
 
 **独特亮点**
 
-把外部纹理/音频/视频等输入当作可替换资源层。；Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。；技术实现/几何生成/SDF_Raymarching；技术实现/音视频与输入/音乐 FFT
+用宏把字符 id 包装成可读 token，可以显著提升 shader 文本的可维护性。；字符函数返回 mask，颜色、位置、缩放都留给调用方处理，复用性更好。；通过调用前变换 uv 做排版，比在字体函数内部塞位置参数更简单。；动态字符可以通过 ASCII 编号偏移实现，不需要真正的字符串类型。；小数打印适合调试，但应控制位数和调用次数，避免性能开销失控。
 
 **学习动作**
 
@@ -1579,17 +1579,13 @@ Easy Text in Shaders 是一个文字、UI 或交互游戏类 shader。代码结�
 
 **对照阅读**
 
-#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#948 font morph / 文字、UI 或交互游戏类 shader、#985 SDF Texture Font / 高价值的 SDF 字体参考、#765 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader
+#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#765 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#994 Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000113-dsGXDt-Easy_Text_in_Shaders/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 _char、_decimal、func_name、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 依赖 ASCII 字体纹理，前端预览和本地渲染必须正确绑定 iChannel0。
+- 宏 DSL 可读性比数字数组强，但仍然不是普通字符串，编辑长文会比较笨重。
+- _decimal 使用循环、pow 和逐位计算，适合少量调试文本，不适合大量实时表格。
 
 ### #291 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh...
 
@@ -1738,7 +1734,7 @@ Easy Text in Shaders 是一个文字、UI 或交互游戏类 shader。代码结�
 
 **对照阅读**
 
-#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#986 Numbers / 程序化水体或海面效果、#886 Pangram / 文字、UI 或交互游戏类 shader、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板
+#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#886 Pangram / 文字、UI 或交互游戏类 shader、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#229 UI Test 5 / 科幻 HUD 组件实验 shader
 
 **边界与注意**
 
@@ -1746,27 +1742,27 @@ Easy Text in Shaders 是一个文字、UI 或交互游戏类 shader。代码结�
 - 字符函数很多，扩展到完整字体或中文不可行，适合作为小型 ASCII/debug 字体。
 - 宏式排版可读性强但工程化有限，动态字符串需要完全不同的数据路径。
 
-### #986 Numbers / 程序化水体或海面效果
+### #986 Numbers / 无贴图数字打印和调试图表 shader
 
 - 原站：https://www.shadertoy.com/view/4sf3RN
 - 深读：[doc](../../../deep-generated/shaders/4sf3RN-Numbers.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 教程，优先级 90
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_procedural_number_debug_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、SDF_Raymarching、鼠标、Value_Perlin_Simplex 噪声、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Numbers 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 GetCurve、GetCurveDeriv、InRect、PrintValue、SampleDigit 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个无贴图数字打印和调试图表 shader。它用矩形 XOR 或 4x5 位图程序生成数字字符，通过 PrintValue 把 float 拆成符号、整数位、小数点和小数位，再把数值直接绘制到片元画面上。示例场景用正弦曲线、鼠标点、时间、日期和曲线值展示了 shader 内调试文本的实际用途。 在学习地图里，它是“shader 没有 console 时怎么办”的基础案例。它不追求字体美观，而追求零资源依赖、可直接复制、能显示关键数值。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：basic-fragment-shader: 基础片元着色。 - GLSL 行数：320 - GLSL 字节数：9675 - 主要函数名：GetCurve, GetCurveDeriv, InRect, PrintValue, SampleDigit, mainImage - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 GetCurve、GetCurveDeriv、InRect、PrintValue、SampleDigit、mainImage 的职责；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+数字字符有两套实现。默认实现使用矩形组合，备用的 BITMAP_VERSION 使用 4x5 位图编码。默认 SampleDigit 先把字符格子分成 4 列 5 行，再为每个数字设置最多三个矩形： 0 的写法很典型：先画一个大实心矩形，再画内部小矩形，最后用 mod(fResult, 2.0) 做 XOR，得到中空数字。8、6、9 等也通过几个矩形相加再取奇偶来挖洞。小数点和负号则是非常小的矩形块。 备用 BITMAP_VERSION 则把每个 4x5 字符打包进一个 float。代码根据 vPixel = floor(vUV * vec2(4.0, 5.0)) 得到像素索引，再用 floor(fDigitBinary / pow(2.0, fIndex)) 取出某一位。这种版本更像传统像素字体，形状更硬，但逻辑更直接。 PrintValue 是数值到字符的转换器。它先计算绝对值和当前像素所在字符格： 然后根据当前字符位置决定要显示空白、负号、小数点还是某一位数字。整数位和小数位都通过 pow(10.0, fDigitIndex)、floor、mod 算出来。注释里提到逐位独立处理会有精度误差，后来用 floor(0.0001+fDigitValue) 做了一个偏移修正。 主函数先画背景图表：水平中线、红色正弦曲线、鼠标点和曲线上的对应点。曲线距离使用了带导数的距离公式： 这样比只比较 y 差更接近曲线真实屏幕距离，线宽在斜率较大的地方不会变得太粗。 后半段才是文字用途展示。它在固定像素位置打印 iTime、iDate 的年月日和时分秒；当鼠标有输入时，在鼠标附近打印归一化 x/y 坐标；还在红色曲线上打印鼠标 …
 
 **独特亮点**
 
-保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。；技术实现/几何生成/曲线_线段距离；技术实现/几何生成/SDF_Raymarching
+无贴图数字可以用矩形组合实现，适合调试和小型 HUD。；XOR 矩形能用很少形状得到中空数字，比逐笔画开关更紧凑。；打印 float 时应显式控制最大整数位和小数位，避免文本占位不可控。；屏幕空间调试文本最好用像素坐标定位，避免分辨率变化影响读数。；曲线可视化搭配数值打印，是调试函数、噪声、缓动曲线的好方法。
 
 **学习动作**
 
@@ -1776,39 +1772,35 @@ Numbers 是一个程序化水体或海面效果。代码结构属于 single imag
 
 **对照阅读**
 
-#886 Pangram / 文字、UI 或交互游戏类 shader、#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader、#994 Sprite Sheet" Text Rendering / "Sprite Sheet" Text Rendering 是...、#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器
+#886 Pangram / 文字、UI 或交互游戏类 shader、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader、#819 Input - Mouse / 最小 Shadertoy 鼠标输入语义教程
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000114-4sf3RN-Numbers/thumbnail.png
+- 只支持数字、小数点、负号和空白，不适合一般文字排版。
+- 默认矩形字体没有抗锯齿，缩放到非整数像素尺寸时会显得粗糙。
+- 浮点逐位打印存在精度和舍入问题，源码也明确提醒“values are not always accurate”。
 
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 GetCurve、GetCurveDeriv、InRect、PrintValue、SampleDigit、mainImage 的职责；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
-
-### #994 Sprite Sheet" Text Rendering / "Sprite Sheet" Text Rendering 是...
+### #994 Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader
 
 - 原站：https://www.shadertoy.com/view/XtfyRS
 - 深读：[doc](../../../deep-generated/shaders/XtfyRS-_Sprite_Sheet_Text_Rendering.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 教程，优先级 90
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_encoded_sprite_text_sdf_deep）
 - 技术标签：纹理、Cubemap、视频与外部媒体、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、2D SDF 图形、音乐 FFT、纹理采样、视频输入、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-"Sprite Sheet" Text Rendering 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 GlyphSDF、Text、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个面向大块文本的编码式 SDF 字体渲染 shader。它把段落文本离线编码成 uint 表，每个整数存 4 个 ASCII 字符；运行时根据当前片元所属字符 cell 取出字符编号，再从 16x16 SDF 字体图集中采样一次距离值，用 smoothstep 绘制平滑字形。 在学习地图里，它是“shader 端长文本怎么存、怎么取、怎么画”的案例。它牺牲源码可读性，但比逐字符宏调用更适合大段固定文本。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：sdf-distance-field: SDF / distance field；texture-sampling: texture / media sampling。 - GLSL 行数：62 - GLSL 字节数：4903 - 主要函数名：GlyphSDF, Text, mainImage - bufferReads: 0 - textureSamples: 1 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 2 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b9097488b31560.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 GlyphSDF、Text、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/2D SDF 图形、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+GlyphSDF 负责从 16x16 字体图集中取某个 ASCII 字符的距离值： p 是当前字符格内的 0..1 坐标；char 是 ASCII 编号；fract(vec2(char, 15-floor(char/16))/16) 算出字符在图集中的格子偏移。采样 .w 通道并减去 127/255，说明字体纹理的 alpha 通道存的是 signed distance field 中心值。乘 2 后把距离范围放大，便于后面做边缘 smoothstep。 Text 函数先定义字符比例和格子大小： t 是当前像素落在哪个字符 cell。接下来大量 v = t.y == ... ? ... : v; 代码就是编码后的文本数据。每一行根据 t.y 选择段落行，再根据 t.x 的范围选择某个 uint。注释说明每个 uint 存 4 个字符，因此这是一个把二维文本表压缩到 shader 代码里的方案。 取字符时使用： 概念上这是从选中的 uint 里按 byte offset 取出一个 ASCII 编号。更可移植的写法通常会显式使用当前 4 字符块内的局部索引；这个示例来自编码器输出，依赖目标环境对整数移位的行为，移植到不同 GLSL/HLSL 管线时要重新检查。 拿到 char 后，代码把当前像素转换到字符 cell 内： 因为 glyphRatio 为 2，x 坐标要向中心压缩，避免字符横向过宽。GlyphSDF(posInCell, char) 得到距离值后，smoothstep(-.04, +.04, sdf) 用来抗锯齿混合背景和文字颜色。空字符 char == 0 时不绘制。 主函数只是构造背景和坐标。p = …
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；把外部纹理/音频/视频等输入当作可替换资源层。；Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。；技术实现/几何生成/SDF_Raymarching
+固定大段文本适合离线编码，避免在 shader 里维护冗长字符宏。；每个 uint 打包 4 个 ASCII 字符，是 shader 端文本存储的实用折中。；SDF 字体图集只需一次纹理采样，就能在不同缩放下保持较好边缘。；用字符 cell 坐标组织排版，可以让长文本定位和换行更稳定。；背景、文字颜色和 SDF mask 分离后，文字渲染可以很容易套不同主题。
 
 **学习动作**
 
@@ -1818,17 +1810,13 @@ Numbers 是一个程序化水体或海面效果。代码结构属于 single imag
 
 **对照阅读**
 
-#809 runes / 文字、UI 或交互游戏类 shader、#886 Pangram / 文字、UI 或交互游戏类 shader、#723 Procedural Swords / 完整的像素剑生成管线、#948 font morph / 文字、UI 或交互游戏类 shader
+#948 font morph / SDF 字体 morph 小品、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#886 Pangram / 文字、UI 或交互游戏类 shader、#809 runes / 文字、UI 或交互游戏类 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000114-XtfyRS-_Sprite_Sheet_Text_Rendering/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 GlyphSDF、Text、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/2D SDF 图形、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 文本内容在源码里变成编码整数，人工编辑不方便，最好配套离线编码器。
+- 每个 glyph 必须同尺寸，适合等宽大块文本，不适合复杂排版和比例字体。
+- 依赖 SDF 字体纹理，本地渲染必须正确绑定 iChannel0。
 
 ### #154 Interactive thinks / 带内置滑杆的交互式体积噪声 shader
 
@@ -1936,7 +1924,7 @@ abs(iMouse.zw) 才是点击位置，符号位承载状态。；交互调试时�
 
 **对照阅读**
 
-#986 Numbers / 程序化水体或海面效果、#886 Pangram / 文字、UI 或交互游戏类 shader、#817 Input - Time / 用 ShaderToy iDate.w 绘制真实模拟钟表的输入教程、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板
+#986 Numbers / 无贴图数字打印和调试图表 shader、#886 Pangram / 文字、UI 或交互游戏类 shader、#817 Input - Time / 用 ShaderToy iDate.w 绘制真实模拟钟表的输入教程、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板
 
 **边界与注意**
 
@@ -1974,7 +1962,7 @@ Pangram 是一个文字、UI 或交互游戏类 shader。代码结构属于 sing
 
 **对照阅读**
 
-#986 Numbers / 程序化水体或海面效果、#994 Sprite Sheet" Text Rendering / "Sprite Sheet" Text Rendering 是...、#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader、#650 Relentless / 科幻高速 UI/场景 shader
+#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader、#986 Numbers / 无贴图数字打印和调试图表 shader、#650 Relentless / 科幻高速 UI/场景 shader、#765 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader
 
 **边界与注意**
 
@@ -2168,7 +2156,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **对照阅读**
 
-#986 Numbers / 程序化水体或海面效果、#968 Basic Color Picker / 以程序几何为核心的三维 shader、#994 Sprite Sheet" Text Rendering / "Sprite Sheet" Text Rendering 是...、#886 Pangram / 文字、UI 或交互游戏类 shader
+#968 Basic Color Picker / 以程序几何为核心的三维 shader、#986 Numbers / 无贴图数字打印和调试图表 shader、#886 Pangram / 文字、UI 或交互游戏类 shader、#650 Relentless / 科幻高速 UI/场景 shader
 
 **边界与注意**
 
@@ -2205,7 +2193,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **对照阅读**
 
-#765 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader、#986 Numbers / 程序化水体或海面效果、#886 Pangram / 文字、UI 或交互游戏类 shader
+#765 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader、#886 Pangram / 文字、UI 或交互游戏类 shader、#666 The Typist / 紧凑的字符散景 shader
 
 **边界与注意**
 
@@ -2280,7 +2268,7 @@ runes 是一个文字、UI 或交互游戏类 shader。代码结构属于 single
 
 **对照阅读**
 
-#994 Sprite Sheet" Text Rendering / "Sprite Sheet" Text Rendering 是...、#948 font morph / 文字、UI 或交互游戏类 shader、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#955 Decodering / 文字、UI 或交互游戏类 shader
+#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#948 font morph / SDF 字体 morph 小品、#955 Decodering / 文字、UI 或交互游戏类 shader、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...
 
 **边界与注意**
 
@@ -2322,7 +2310,7 @@ iDate.w 适合真实时间，iTime 适合相对运行时间。；周期刻度可
 
 **对照阅读**
 
-#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#986 Numbers / 程序化水体或海面效果、#819 Input - Mouse / 最小 Shadertoy 鼠标输入语义教程、#886 Pangram / 文字、UI 或交互游戏类 shader
+#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#986 Numbers / 无贴图数字打印和调试图表 shader、#819 Input - Mouse / 最小 Shadertoy 鼠标输入语义教程、#886 Pangram / 文字、UI 或交互游戏类 shader
 
 **边界与注意**
 
@@ -2330,27 +2318,27 @@ iDate.w 适合真实时间，iTime 适合相对运行时间。；周期刻度可
 - 时针只使用整小时 hors/12，没有把分钟折算进小时角度，严格钟表可继续改进。
 - 它是输入 uniform 教程，不是完整 UI 组件库。
 
-### #948 font morph / 文字、UI 或交互游戏类 shader
+### #948 font morph / SDF 字体 morph 小品
 
 - 原站：https://www.shadertoy.com/view/ltcXzs
 - 深读：[doc](../../../deep-generated/shaders/ltcXzs-font_morph.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 案例，优先级 85
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_font_morph_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-font morph 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 char、mainImage、pInt 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个 SDF 字体 morph 小品。它从 16x16 ASCII 字体图集中采样当前字符和下一个字符，对字体纹理返回值做线性插值，再用距离场阈值生成字形 mask，从而让字符随时间在 ASCII 表中连续变形。附加的 pInt 和手写字符采样用于显示当前编号和标题。 在学习地图里，它是“距离场不只用于清晰文字，也能用于形状过渡”的案例。它用很少代码说明 SDF 的一个重要特性：插值距离，再做阈值，往往比插值颜色更像几何 morph。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：sdf-distance-field: SDF / distance field；texture-sampling: texture / media sampling。 - GLSL 行数：57 - GLSL 字节数：1911 - 主要函数名：char, mainImage, pInt - bufferReads: 0 - textureSamples: 2 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 1 - lightingMentions: 0 - derivativeMentions: 2 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b9097488b31560.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 char、mainImage、pInt 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+char(vec2 p, int C) 是核心函数。它先判断 p 是否在 0..1 的字符局部坐标内，越界就返回一个带大距离值的空结果。有效区域内使用： 和常见字体图集一样，C 是 ASCII 编号，图集被看作 16x16 网格。这里特意使用 textureGrad 并传入 dFdx/dFdy，目的是在手动拼接图集 UV 时仍然保留合理的导数信息，减少缩放和 morph 时的采样模糊或错误 mip 选择。 主函数先把屏幕坐标按高度归一化： 随后采样当前字符和下一个字符： 这里的 ++t 会让第二次采样使用下一个 ASCII 编号，同时 fract(t) 作为两个字符之间的插值权重。注意插值发生在字体纹理返回的多通道值上，其中 .w 被当作距离场使用。后面： 通过反向 smoothstep 把距离场转成字形 mask。因为边界阈值是 .5 附近，.w 小于阈值的区域会显示出来；乘上 O.yzww 则把字体纹理的其他通道也带进颜色，形成缩略图里带一点彩边的 morph 字形。 pInt 是一个小型整数显示函数。它循环 4 位数字，把当前 ASCII 编号显示在左下角。逻辑很直接：如果负数先画负号，然后从高位到低位用 char 采样数字字符。主函数后半段把 U *= 8.，显示编号；再不断 U.x -= .5，手动采样字符 M o r p h i n g，把标题显示在右下角。 这个 shader 的美感来自距离场插值本身。两个字母的 SDF 混合后再阈值化，中间形态会产生断裂、收缩、彩色残影和有机碎片感，看起来不像普通文本，而像形状正在被重拓扑。
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；把外部纹理/音频/视频等输入当作可替换资源层。；Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。；技术实现/几何生成/SDF_Raymarching
+SDF 字体可以在字形之间插值，得到比 bitmap crossfade 更有形变感的过渡。；textureGrad 适合图集采样和自定义坐标变换，能保留更可靠的纹理导数。；先混合距离场、再阈值化，是许多 SDF morph 和 boolean 动画的通用思路。；同一个字符采样函数可以同时服务主视觉、数字显示和标题文字。；反向 smoothstep 可以直接把距离场中心值转成清晰 mask。
 
 **学习动作**
 
@@ -2360,17 +2348,13 @@ font morph 是一个文字、UI 或交互游戏类 shader。代码结构属于 s
 
 **对照阅读**
 
-#809 runes / 文字、UI 或交互游戏类 shader、#994 Sprite Sheet" Text Rendering / "Sprite Sheet" Text Rendering 是...、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#998 Easy Text in Shaders / 文字、UI 或交互游戏类 shader
+#994 Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader、#809 runes / 文字、UI 或交互游戏类 shader、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#291 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh...
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000117-ltcXzs-font_morph/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 char、mainImage、pInt 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 字形 morph 只是距离场插值，不保证拓扑合理；中间形态会出现断裂和残影。
+- 依赖特定字体图集及其通道约定，换字体纹理后阈值和颜色可能都要重调。
+- 当前示例只演示单字符区域和少量手写标题，不是完整文本排版系统。
 
 ### #903 Digital Rain / 文字、UI 或交互游戏类 shader
 
@@ -2402,7 +2386,7 @@ Digital Rain 是一个文字、UI 或交互游戏类 shader。代码结构属于
 
 **对照阅读**
 
-#955 Decodering / 文字、UI 或交互游戏类 shader、#809 runes / 文字、UI 或交互游戏类 shader、#948 font morph / 文字、UI 或交互游戏类 shader、#998 Easy Text in Shaders / 文字、UI 或交互游戏类 shader
+#955 Decodering / 文字、UI 或交互游戏类 shader、#809 runes / 文字、UI 或交互游戏类 shader、#948 font morph / SDF 字体 morph 小品、#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器
 
 **边界与注意**
 
@@ -2444,7 +2428,7 @@ Decodering 是一个文字、UI 或交互游戏类 shader。代码结构属于 s
 
 **对照阅读**
 
-#903 Digital Rain / 文字、UI 或交互游戏类 shader、#809 runes / 文字、UI 或交互游戏类 shader、#994 Sprite Sheet" Text Rendering / "Sprite Sheet" Text Rendering 是...、#948 font morph / 文字、UI 或交互游戏类 shader
+#903 Digital Rain / 文字、UI 或交互游戏类 shader、#809 runes / 文字、UI 或交互游戏类 shader、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#723 Procedural Swords / 完整的像素剑生成管线
 
 **边界与注意**
 

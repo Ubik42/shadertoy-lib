@@ -115,6 +115,7 @@
       "reviewed_visual_and_code_doom_sector_engine": 1,
       "reviewed_visual_and_code_drwho_time_coordinates_deep": 1,
       "reviewed_visual_and_code_elevated_coast_cc_by_nc_sa": 1,
+      "reviewed_visual_and_code_encoded_sprite_text_sdf_deep": 1,
       "reviewed_visual_and_code_equiangular_volume_sampling_deep": 1,
       "reviewed_visual_and_code_eroded_terrain_noise_mit_mixed": 1,
       "reviewed_visual_and_code_escherwave_feedback": 1,
@@ -162,6 +163,7 @@
       "reviewed_visual_and_code_light_rays_2d": 1,
       "reviewed_visual_and_code_liquid_carbon_demoscene_dof": 1,
       "reviewed_visual_and_code_lpv_sh_propagation_deep": 1,
+      "reviewed_visual_and_code_macro_text_framework_deep": 1,
       "reviewed_visual_and_code_mandelbrot_smooth_iteration_deep": 1,
       "reviewed_visual_and_code_match3_buffer_game": 1,
       "reviewed_visual_and_code_matrix_video_overlay": 1,
@@ -194,6 +196,7 @@
       "reviewed_visual_and_code_pixelart_generator": 1,
       "reviewed_visual_and_code_polar_frieze_spiral_shortcode_deep": 1,
       "reviewed_visual_and_code_procedural_grid": 1,
+      "reviewed_visual_and_code_procedural_number_debug_deep": 1,
       "reviewed_visual_and_code_procedural_tree_daynight_deep": 1,
       "reviewed_visual_and_code_procedural_voxel_castle_feedback": 1,
       "reviewed_visual_and_code_proportional_shadertext_deep": 1,
@@ -228,6 +231,7 @@
       "reviewed_visual_and_code_sdf_alien_scene_restricted": 1,
       "reviewed_visual_and_code_sdf_character_portrait_restricted": 1,
       "reviewed_visual_and_code_sdf_character_walk": 1,
+      "reviewed_visual_and_code_sdf_font_morph_deep": 1,
       "reviewed_visual_and_code_sdf_geodesic": 1,
       "reviewed_visual_and_code_sdf_grass_taa": 1,
       "reviewed_visual_and_code_sdf_rabbit_character": 1,
@@ -298,12 +302,12 @@
       "reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_wind_flame_texture_fbm_deep": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "structured_draft_from_generated_card": 99
+      "structured_draft_from_generated_card": 95
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 871
+        "count": 875
       },
       {
         "id": "cc_by_nc_sa",
@@ -318,17 +322,17 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 497
+        "count": 499
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 778
+        "count": 776
       },
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 527
+        "count": 526
       },
       {
         "id": "fractal-folding",
@@ -348,7 +352,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 759
+        "count": 755
       },
       {
         "id": "path-tracing",
@@ -383,7 +387,7 @@
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 224
+        "count": 223
       },
       {
         "id": "interaction-game-ui",
@@ -398,7 +402,7 @@
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 128
+        "count": 129
       },
       {
         "id": "visual-composition",

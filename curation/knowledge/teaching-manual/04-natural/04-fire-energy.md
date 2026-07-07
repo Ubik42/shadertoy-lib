@@ -79,16 +79,16 @@
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 38 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 32 |
-| 技术实现/渲染与材质/体积渲染 | 28 |
+| 技术实现/渲染与材质/体积渲染 | 29 |
 | 技术实现/几何生成/SDF_Raymarching | 26 |
+| 技术实现/后处理/Bloom_Glow | 21 |
 | 技术实现/程序信号/Hash_随机 | 20 |
-| 技术实现/后处理/Bloom_Glow | 20 |
 | 技术实现/程序信号/fBM_多层噪声 | 19 |
 | 技术实现/运行能力/依赖 Volume 资源 | 19 |
 | 技术实现/运行能力/依赖外部媒体 | 18 |
 | 技术实现/音视频与输入/纹理采样 | 17 |
+| 技术实现/几何生成/曲线_线段距离 | 10 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 10 |
-| 技术实现/状态与模拟/粒子系统 | 10 |
 
 ## 技术簇与合并阅读
 
@@ -1128,7 +1128,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：2 / 案例，优先级 88
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_wind_flame_texture_fbm_deep）
-- 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、fBM_多层噪声、Hash_随机
+- 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、曲线_线段距离、SDF_Raymarching、2D SDF 图形、纹理采样、Bloom_Glow、fBM_多层噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**

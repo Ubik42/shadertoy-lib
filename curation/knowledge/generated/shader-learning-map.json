@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T14:37:31.546Z",
+  "generated_at": "2026-07-07T14:41:37.599Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -100640,16 +100640,41 @@
         "做一个雨窗折射层",
         "比较正弦波和噪声波"
       ],
-      "visual_category": "主分类/自然与环境/水体/海面_海浪",
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/后处理/抗锯齿",
+        "技术实现/后处理/色调映射",
+        "技术实现/程序信号/分形_空间折叠",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/反馈 Buffer"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
           {
             "chapter": "foundation.coordinates-color",
             "score": 16,
@@ -100659,31 +100684,6 @@
             "chapter": "foundation.coordinates-color",
             "score": 30,
             "reason": "文本强调调色/颜色函数"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 8,
-            "reason": "水体/地形 topic"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 22,
-            "reason": "主分类是水体"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 14,
-            "reason": "文本强调水体"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
           },
           {
             "chapter": "geometry.space-repetition-folding",
@@ -100696,19 +100696,24 @@
             "reason": "重复几何 topic"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
+            "chapter": "geometry.space-repetition-folding",
+            "score": 20,
+            "reason": "技术是分形/折叠"
           },
           {
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 16,
+            "reason": "文本强调多 pass/反馈"
           }
         ],
         "manual_reasons": [
@@ -103512,17 +103517,20 @@
         "用曲线距离生成电弧",
         "写一个极光帘幕"
       ],
-      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/几何生成/2D SDF 图形",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
+        "技术实现/后处理/Bloom_Glow",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体"
+        "技术实现/运行能力/依赖外部媒体",
+        "技术实现/状态与模拟/流体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -103554,39 +103562,39 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "natural.fire-energy",
-            "score": 4,
-            "reason": "发光介质邻近 topic"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
-            "chapter": "natural.fire-energy",
-            "score": 8,
-            "reason": "能量效果 topic"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 20,
-            "reason": "主分类是能量/等离子"
-          },
-          {
-            "chapter": "natural.fire-energy",
+            "chapter": "foundation.shaping-2d",
             "score": 14,
-            "reason": "文本强调发光能量"
+            "reason": "技术是 2D SDF/线段距离"
           },
           {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
-          },
-          {
-            "chapter": "systems.texture-media",
+            "chapter": "foundation.shaping-2d",
             "score": 14,
-            "reason": "技术是纹理/媒体输入"
+            "reason": "技术是 2D SDF/线段距离"
           },
           {
-            "chapter": "systems.texture-media",
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
             "score": 14,
-            "reason": "技术是纹理/媒体输入"
+            "reason": "文本强调体积云雾"
           }
         ],
         "manual_reasons": [
@@ -104512,16 +104520,19 @@
         "做一个雨窗折射层",
         "比较正弦波和噪声波"
       ],
-      "visual_category": "主分类/自然与环境/水体/海面_海浪",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
+        "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -104553,39 +104564,39 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 18,
+            "reason": "文本强调模拟系统"
           },
           {
-            "chapter": "material.postprocess-color",
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
             "score": 14,
-            "reason": "文本强调后处理"
+            "reason": "文本强调体积云雾"
           },
           {
             "chapter": "foundation.coordinates-color",
             "score": 16,
             "reason": "基础 shader topic"
-          },
-          {
-            "chapter": "foundation.coordinates-color",
-            "score": 30,
-            "reason": "文本强调调色/颜色函数"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 8,
-            "reason": "水体/地形 topic"
           }
         ],
         "manual_reasons": [
@@ -114753,18 +114764,19 @@
         "做一个雨窗折射层",
         "比较正弦波和噪声波"
       ],
-      "visual_category": "主分类/生物与角色/骨骼_动作_程序角色",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
+        "技术实现/后处理/色调映射",
+        "技术实现/程序信号/Domain Warping",
         "技术实现/程序信号/fBM_多层噪声",
+        "技术实现/程序信号/分形_空间折叠",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/渲染与材质/次表面散射",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体"
+        "技术实现/运行能力/依赖外部媒体",
+        "技术实现/状态与模拟/流体模拟",
+        "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -114792,8 +114804,33 @@
           },
           {
             "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 18,
+            "reason": "文本强调模拟系统"
           },
           {
             "chapter": "foundation.coordinates-color",
@@ -114804,31 +114841,6 @@
             "chapter": "foundation.coordinates-color",
             "score": 30,
             "reason": "文本强调调色/颜色函数"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "主分类是有机/半透明材质"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 20,
-            "reason": "技术是次表面散射"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
           }
         ],
         "manual_reasons": [
@@ -128203,14 +128215,14 @@
       "sequence": 948,
       "id": "ltcXzs",
       "name": "font morph",
-      "zh_subtitle": "文字、UI 或交互游戏类 shader",
+      "zh_subtitle": "SDF 字体 morph 小品",
       "author": "FabriceNeyret2",
       "source_url": "https://www.shadertoy.com/view/ltcXzs",
       "document_path": "curation/deep-generated/shaders/ltcXzs-font_morph.md",
       "likes": 117,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
-        "lighting-materials",
         "interaction-game-ui",
         "texture-media",
         "optimization-code-golf"
@@ -128230,12 +128242,12 @@
       "difficulty": 1,
       "role": "case-study",
       "priority": 85,
-      "why_learn": "font morph 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。",
+      "why_learn": "一个 SDF 字体 morph 小品。它从 16x16 ASCII 字体图集中采样当前字符和下一个字符，对字体纹理返回值做线性插值，再用距离场阈值生成字形 mask，从而让字符随时间在 ASCII 表中连续变形。附加的 pInt 和手写字符采样用于显示当前编号和标题。 在学习地图里，它是“距离场不只用于清晰文字，也能用于形状过渡”的案例。它用很少代码说明 …",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "把外部纹理/音频/视频等输入当作可替换资源层。",
-        "Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "SDF 字体可以在字形之间插值，得到比 bitmap crossfade 更有形变感的过渡。",
+        "textureGrad 适合图集采样和自定义坐标变换，能保留更可靠的纹理导数。",
+        "先混合距离场、再阈值化，是许多 SDF morph 和 boolean 动画的通用思路。",
+        "同一个字符采样函数可以同时服务主视觉、数字显示和标题文字。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -128261,21 +128273,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 7,
-            "reason": "UI/游戏 topic"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 18,
-            "reason": "主分类是 UI/游戏/教学"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 12,
-            "reason": "文本强调应用/UI/复刻"
-          },
           {
             "chapter": "systems.texture-media",
             "score": 4,
@@ -128307,26 +128304,41 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
-            "chapter": "foundation.hash-random-noise",
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
             "score": 18,
-            "reason": "文本强调噪声/随机"
+            "reason": "主分类是 UI/游戏/教学"
           },
           {
             "chapter": "systems.audio-interaction",
             "score": 4,
             "reason": "交互 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
           }
         ],
         "manual_reasons": [
           "font morph 字体变形",
           "char/pInt/mainImage 用字体纹理和距离/导数信息做字符 morph，是 shader 文字动画短样本"
         ],
-        "summary_excerpt": "font morph 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个 SDF 字体 morph 小品。它从 16x16 ASCII 字体图集中采样当前字符和下一个字符，对字体纹理返回值做线性插值，再用距离场阈值生成字形 mask，从而让字符随时间在 ASCII 表中连续变形。附加的 pInt 和手写字符采样用于显示当前编号和标题。 在学习地图里，它是“距离场不只用于清晰文字，也能用于形状过渡”的案例。它用很少代码说明 SDF 的一个重要特性：插值距离，再做阈值，往往比插值颜色更像几何 morph。"
       }
     },
     {
@@ -133504,16 +133516,14 @@
       "sequence": 986,
       "id": "4sf3RN",
       "name": "Numbers",
-      "zh_subtitle": "程序化水体或海面效果",
+      "zh_subtitle": "无贴图数字打印和调试图表 shader",
       "author": "P_Malin",
       "source_url": "https://www.shadertoy.com/view/4sf3RN",
       "document_path": "curation/deep-generated/shaders/4sf3RN-Numbers.md",
       "likes": 114,
       "topics": [
         "shader-fundamentals",
-        "raymarching-sdf",
         "water-terrain-nature",
-        "lighting-materials",
         "interaction-game-ui",
         "texture-media"
       ],
@@ -133532,12 +133542,12 @@
       "difficulty": 2,
       "role": "tutorial",
       "priority": 90,
-      "why_learn": "Numbers 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。",
+      "why_learn": "一个无贴图数字打印和调试图表 shader。它用矩形 XOR 或 4x5 位图程序生成数字字符，通过 PrintValue 把 float 拆成符号、整数位、小数点和小数位，再把数值直接绘制到片元画面上。示例场景用正弦曲线、鼠标点、时间、日期和曲线值展示了 shader 内调试文本的实际用途。 在学习地图里，它是“shader 没有 console 时怎么…",
       "key_takeaways": [
-        "保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。",
-        "Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。",
-        "技术实现/几何生成/曲线_线段距离",
-        "技术实现/几何生成/SDF_Raymarching"
+        "无贴图数字可以用矩形组合实现，适合调试和小型 HUD。",
+        "XOR 矩形能用很少形状得到中空数字，比逐笔画开关更紧凑。",
+        "打印 float 时应显式控制最大整数位和小数位，避免文本占位不可控。",
+        "屏幕空间调试文本最好用像素坐标定位，避免分辨率变化影响读数。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -133578,14 +133588,19 @@
             "reason": "文本强调水体"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "chapter": "foundation.shaping-2d",
+            "score": 14,
+            "reason": "技术是 2D SDF/线段距离"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
           },
           {
             "chapter": "foundation.hash-random-noise",
@@ -133608,26 +133623,21 @@
             "reason": "技术是音频/输入交互"
           },
           {
-            "chapter": "foundation.shaping-2d",
-            "score": 6,
-            "reason": "基础形状 topic"
+            "chapter": "foundation.reading-debugging",
+            "score": 20,
+            "reason": "文本说明是教程/参考"
           },
           {
-            "chapter": "foundation.shaping-2d",
-            "score": 14,
-            "reason": "技术是 2D SDF/线段距离"
-          },
-          {
-            "chapter": "foundation.coordinates-color",
-            "score": 16,
-            "reason": "基础 shader topic"
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
           }
         ],
         "manual_reasons": [
           "Numbers 数字绘制工具",
           "SampleDigit/PrintValue/GetCurve/InRect 提供 shader 内数值显示函数，适合调试 UI 和教程标注"
         ],
-        "summary_excerpt": "Numbers 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个无贴图数字打印和调试图表 shader。它用矩形 XOR 或 4x5 位图程序生成数字字符，通过 PrintValue 把 float 拆成符号、整数位、小数点和小数位，再把数值直接绘制到片元画面上。示例场景用正弦曲线、鼠标点、时间、日期和曲线值展示了 shader 内调试文本的实际用途。 在学习地图里，它是“shader 没有 console 时怎么办”的基础案例。它不追求字体美观，而追求零资源依赖、可直接复制、能显示关键数值。"
       }
     },
     {
@@ -134575,7 +134585,7 @@
       "sequence": 994,
       "id": "XtfyRS",
       "name": "Sprite Sheet\" Text Rendering",
-      "zh_subtitle": "\"Sprite Sheet\" Text Rendering 是...",
+      "zh_subtitle": "面向大块文本的编码式 SDF 字体渲染 shader",
       "author": "knarkowicz",
       "source_url": "https://www.shadertoy.com/view/XtfyRS",
       "document_path": "curation/deep-generated/shaders/XtfyRS-_Sprite_Sheet_Text_Rendering.md",
@@ -134583,11 +134593,10 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
         "patterns-geometry",
         "interaction-game-ui",
-        "texture-media"
+        "texture-media",
+        "optimization-code-golf"
       ],
       "primary_chapter": "systems.shader-app-game-ui",
       "primary_chapter_title": "Shader 内应用、小游戏、GUI 与文字系统",
@@ -134604,12 +134613,12 @@
       "difficulty": 1,
       "role": "tutorial",
       "priority": 90,
-      "why_learn": "\"Sprite Sheet\" Text Rendering 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目…",
+      "why_learn": "一个面向大块文本的编码式 SDF 字体渲染 shader。它把段落文本离线编码成 uint 表，每个整数存 4 个 ASCII 字符；运行时根据当前片元所属字符 cell 取出字符编号，再从 16x16 SDF 字体图集中采样一次距离值，用 smoothstep 绘制平滑字形。 在学习地图里，它是“shader 端长文本怎么存、怎么取、怎么画”的案例。它牺…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "把外部纹理/音频/视频等输入当作可替换资源层。",
-        "Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "固定大段文本适合离线编码，避免在 shader 里维护冗长字符宏。",
+        "每个 uint 打包 4 个 ASCII 字符，是 shader 端文本存储的实用折中。",
+        "SDF 字体图集只需一次纹理采样，就能在不同缩放下保持较好边缘。",
+        "用字符 cell 坐标组织排版，可以让长文本定位和换行更稳定。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -134637,19 +134646,24 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "程序噪声 topic"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
+            "chapter": "foundation.shaping-2d",
+            "score": 14,
+            "reason": "技术是 2D SDF/线段距离"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
           },
           {
             "chapter": "systems.shader-app-game-ui",
@@ -134690,18 +134704,13 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
           }
         ],
         "manual_reasons": [
           "Sprite Sheet text rendering",
           "GlyphSDF/Text/mainImage 用 sprite sheet 字体纹理渲染文本，是 shader UI 文字章节的简洁教程样本"
         ],
-        "summary_excerpt": "\"Sprite Sheet\" Text Rendering 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个面向大块文本的编码式 SDF 字体渲染 shader。它把段落文本离线编码成 uint 表，每个整数存 4 个 ASCII 字符；运行时根据当前片元所属字符 cell 取出字符编号，再从 16x16 SDF 字体图集中采样一次距离值，用 smoothstep 绘制平滑字形。 在学习地图里，它是“shader 端长文本怎么存、怎么取、怎么画”的案例。它牺牲源码可读性，但比逐字符宏调用更适合大段固定文本。"
       }
     },
     {
@@ -135144,15 +135153,13 @@
       "sequence": 998,
       "id": "dsGXDt",
       "name": "Easy Text in Shaders",
-      "zh_subtitle": "文字、UI 或交互游戏类 shader",
+      "zh_subtitle": "面向 shader 调试和 UI 的宏式文本框架",
       "author": "kishimisu",
       "source_url": "https://www.shadertoy.com/view/dsGXDt",
       "document_path": "curation/deep-generated/shaders/dsGXDt-Easy_Text_in_Shaders.md",
       "likes": 113,
       "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "audio-sound",
+        "shader-fundamentals",
         "interaction-game-ui",
         "texture-media",
         "optimization-code-golf"
@@ -135172,12 +135179,12 @@
       "difficulty": 2,
       "role": "tutorial",
       "priority": 91,
-      "why_learn": "Easy Text in Shaders 是一个文字、UI 或交互游戏类 shader。代码结构属于 image + common，主要技术线索包括 lighting / material shading、audio / sound reactive、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适…",
+      "why_learn": "一个面向 shader 调试和 UI 的宏式文本框架。它把 ASCII 字符图集采样封装成 _A _b _0 _EXC 等宏，再用 makeStr 生成可调用的字符串函数；动态数字、动态字符和小数打印通过参数化宏进入字符串定义。Image pass 展示了静态文本、动态数字、特殊字符和彩色/缩放文本的用法。 在学习地图里，它是“如何在 GLSL 没有字符串…",
       "key_takeaways": [
-        "把外部纹理/音频/视频等输入当作可替换资源层。",
-        "Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT"
+        "用宏把字符 id 包装成可读 token，可以显著提升 shader 文本的可维护性。",
+        "字符函数返回 mask，颜色、位置、缩放都留给调用方处理，复用性更好。",
+        "通过调用前变换 uv 做排版，比在字体函数内部塞位置参数更简单。",
+        "动态字符可以通过 ASCII 编号偏移实现，不需要真正的字符串类型。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -135239,36 +135246,36 @@
             "reason": "输入类型 texture"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
+            "chapter": "composition.performance-codegolf",
             "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "reason": "性能/短代码 topic"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
+            "chapter": "composition.performance-codegolf",
+            "score": 14,
+            "reason": "文本强调性能/短代码"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
           },
           {
             "chapter": "systems.audio-interaction",
-            "score": 8,
-            "reason": "音频 topic"
+            "score": 4,
+            "reason": "交互 topic"
           }
         ],
         "manual_reasons": [
           "Easy Text in Shaders 字符显示工具",
           "_char/_decimal 与 Common pass 提供字符串/数字输出能力，适合调试和界面文字教学"
         ],
-        "summary_excerpt": "Easy Text in Shaders 是一个文字、UI 或交互游戏类 shader。代码结构属于 image + common，主要技术线索包括 lighting / material shading、audio / sound reactive、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个面向 shader 调试和 UI 的宏式文本框架。它把 ASCII 字符图集采样封装成 _A _b _0 _EXC 等宏，再用 makeStr 生成可调用的字符串函数；动态数字、动态字符和小数打印通过参数化宏进入字符串定义。Image pass 展示了静态文本、动态数字、特殊字符和彩色/缩放文本的用法。 在学习地图里，它是“如何在 GLSL 没有字符串的环境里构造可维护文字系统”的案例。它的价值不在画面炫丽，而在工程表达：把难读的字符编号转换成可读的 shader 端 DSL。"
       }
     },
     {
