@@ -174,7 +174,7 @@
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #114 Abstract Glassy Field / 发热玻璃 blob 通道 | 4 | 进阶 | 三维正弦场取长度可以快速生成连续 blob 结构。；raymarch 中的接近度累积能廉价模拟内部发光。；相机路径与距离场共用同一 camPath，能避免穿模并引导镜头穿过结构。 |
-| #23 Rhodium liquid carbon / demoscene 风格的液态碳/熔融金属 shader | 4 | 案例 | 主体形状可以很简单，材质和噪声能承担大量视觉复杂度。；把深度写入 alpha，再在 Image pass 做 DOF，是常见多 pass 后处理结构。；内部红光 + 黑灰高光能产… |
+| #23 Rhodium liquid carbon / demoscene 风格的液态碳/熔融金属 shader | 4 | 案例 | 主体形状可以很简单，材质和噪声能承担大量视觉复杂度；薄盒、薄带、薄壳都适合做这种抽象材料。；使用折射方向的二次 march，可以用较低成本暗示材质厚度和内部吸收。；发光雾不一定要… |
 
 ## 案例详解
 
@@ -1681,21 +1681,21 @@ DragonBall 是一个以程序几何为核心的三维 shader。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/llK3Dy-Rhodium_liquid_carbon.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 案例，优先级 82
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_liquid_carbon_demoscene_dof）
 - 技术标签：火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、音乐 FFT、Bloom_Glow、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 1，musicstream 1；预览 媒体缺失
 
 **为什么读它**
 
-一个 demoscene 风格的液态碳/熔融金属 shader。它用噪声扰动的薄片状 SDF 形成起伏物质表面，结合折射、软阴影、红橙内部发光、颗粒噪声和基于深度的后处理 DOF，做出像碎裂金属液体流动的视觉。适合学习小代码材质幻觉、深度后处理和发光/折射混合。
+一个 demoscene 风格的液态碳/熔融金属 shader。它把主体压缩成一条被扭转、被噪声撕裂的薄片 SDF，再用折射 march、软阴影、橙色内部发光、程序雾光和 80 tap 景深把它塑造成黑壳裂开、内部炽热流动的材料特写。它的学习价值在于说明：材质幻觉可以由“极简几何 + 多层光学暗示 + 镜头后处理”共同完成，而不是依赖真实液体模拟。 在学习地图里，它适合作为“抽象材质和镜头感”的代表案例。读它时不要先问“这是不是物理正确的液体”，而要观察作者怎样把薄盒、噪声、折射、glow、DOF 分别承担轮廓、颗粒、厚度、热量和摄影感。
 
 **做法拆解**
 
-Buffer A 渲染主体并把深度写入 alpha，Image pass 用 depth 做简化 DOF。主体 map 是一个被噪声扰动的薄盒/片状 SDF，像一条起伏带。castRayx 做 sphere tracing，calcNormal 求法线，refr 做折射，softshadow 做阴影。后半段还累积类似 nebula/glow 的体积发光，让内部红光从颗粒间透出来。
+这是 Buffer A + Image 的两 pass 结构。Buffer A 负责主体 raymarch、材质、内部 glow 和景深半径输出；Image pass 读取 Buffer A 的颜色和 alpha，用 80 次旋转采样做最终 DOF。换句话说，第一层先把“熔融碳带”画出来，第二层再把它变成像镜头拍到的微距/intro 画面。 主体形状比画面看起来简单得多。map 里核心是一个非常薄、非常长的 sdBox，它在 yz 平面按时间和 x 位置扭转，再叠加高频 noise 位移。这个薄盒提供了带状轮廓，扭转提供流动姿态，噪声则把光滑表面打碎成颗粒、裂纹和碳壳感。这里的关键经验是：抽象材质 shader 不一定需要复杂建模，简单 SDF 只要能给材质一个稳定的承载表面，就足够撑起视觉主体。 castRayx 是主体 sphere tracing。它会先判断相机是否在物体内部，用 function_sign 处理内外侧行进方向；这样后续折射和内部 march 更容易工作。命中后通过 calcNormal 得到法线，再叠加漫反射、镜面高光和 softshadow。这些表面光照本身并不夸张，真正让它像“液态碳”的是后面的折射和内部光。 refr 是本 shader 的材质核心。它从表面点沿折射方向继续行进，寻找穿过薄片后的出口或内部距离变化，并返回第二段距离和出口法线。主渲染再用这段信息模拟光在半透明/折射材质中被吸收、被重新高亮的感觉。因为物体非常薄，折射路径不会变成真实玻璃体积，但正好适合表达黑色外壳下透出的橙色热光。 内部 glow 不是物理体积散射，而是一个沿视线累计的程序发光雾。代码循环 128 步，用…
 
 **独特亮点**
 
-主体形状可以很简单，材质和噪声能承担大量视觉复杂度。；把深度写入 alpha，再在 Image pass 做 DOF，是常见多 pass 后处理结构。；内部红光 + 黑灰高光能产生“熔融碳/金属”联想。
+主体形状可以很简单，材质和噪声能承担大量视觉复杂度；薄盒、薄带、薄壳都适合做这种抽象材料。；使用折射方向的二次 march，可以用较低成本暗示材质厚度和内部吸收。；发光雾不一定要覆盖整个空间，围绕距离场局部累积就能让材质边缘有热量外溢。；把景深半径或深度信息写入 alpha，再在 Image pass 做 DOF，是 Shadertoy 多 pass 后处理的实用结构。；黑灰外壳、橙色内部光、高频裂纹和强 DOF 组合在一起，会稳定触发“熔融碳/金属渣/高温材料”的视觉联想。
 
 **学习动作**
 
@@ -1705,9 +1705,10 @@ Buffer A 渲染主体并把深度写入 alpha，Image pass 用 depth 做简化 D
 
 **对照阅读**
 
-#668 Crystal Drops / 多 pass 透明液滴光学 shader、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#197 Fractured Orb / 碎裂透明球体 shader
+#668 Crystal Drops / 多 pass 透明液滴光学 shader、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#197 Fractured Orb / 碎裂透明球体 shader、#224 Displacement with Dispersion / 由反馈动力系统驱动的色散位移 shader
 
 **边界与注意**
 
-- 完整节奏依赖 musicstream。
-- 形体抽象，不能当真实液体模拟。
+- 它不是液体模拟，也没有真实黏性、流体速度场或表面张力；“液态”主要来自扭动、噪声和发光。
+- 形体过于抽象，适合 intro 特写，不适合需要明确结构的游戏道具或物理材质验证。
+- Glow 和 DOF 对观感贡献很大，移植时如果只拿 map 和表面 shading，会丢掉原作的镜头味。

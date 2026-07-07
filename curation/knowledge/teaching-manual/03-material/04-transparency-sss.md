@@ -192,7 +192,7 @@ Realistic Eye 是一个眼球材质 R&D shader。它用 raymarch 生成角膜鼓
 
 **对照阅读**
 
-#877 Wax (fake subsurface) / SDF 蜡质材质演示、#355 Biomine / gyroid 驱动的有机矿洞 raymarch、#635 Alien cocoons / 外星生物茧 raymarch shader、#546 protoplasm / 透明壳层原生质 shader
+#877 Wax (fake subsurface) / SDF 蜡质材质演示、#355 Biomine / gyroid 驱动的有机矿洞 raymarch、#98 Luminescence / 程序深海水母群渲染器、#635 Alien cocoons / 外星生物茧 raymarch shader
 
 **边界与注意**
 
@@ -230,7 +230,7 @@ Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance f
 
 **对照阅读**
 
-#627 Realistic Eye / 眼球材质 R&D shader、#51 Goo / 半透明黏液材质 shader、#615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader、#98 Luminescence / 程序深海水母群渲染器
+#627 Realistic Eye / 眼球材质 R&D shader、#51 Goo / 半透明黏液材质 shader、#98 Luminescence / 程序深海水母群渲染器、#615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader
 
 **边界与注意**
 
@@ -268,7 +268,7 @@ Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance f
 
 **对照阅读**
 
-#51 Goo / 半透明黏液材质 shader、#15 Snail / 高度完整的程序化微距自然场景、#877 Wax (fake subsurface) / SDF 蜡质材质演示、#635 Alien cocoons / 外星生物茧 raymarch shader
+#51 Goo / 半透明黏液材质 shader、#15 Snail / 高度完整的程序化微距自然场景、#98 Luminescence / 程序深海水母群渲染器、#877 Wax (fake subsurface) / SDF 蜡质材质演示
 
 **边界与注意**
 
@@ -306,7 +306,7 @@ Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance f
 
 **对照阅读**
 
-#615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader、#877 Wax (fake subsurface) / SDF 蜡质材质演示、#51 Goo / 半透明黏液材质 shader、#635 Alien cocoons / 外星生物茧 raymarch shader
+#615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader、#98 Luminescence / 程序深海水母群渲染器、#877 Wax (fake subsurface) / SDF 蜡质材质演示、#51 Goo / 半透明黏液材质 shader
 
 **边界与注意**
 
@@ -344,7 +344,7 @@ SDF 软体材质可以用噪声扰动体积边界。；次表面散射可通过�
 
 **对照阅读**
 
-#615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader、#98 Luminescence / 程序深海水母群渲染器、#635 Alien cocoons / 外星生物茧 raymarch shader、#877 Wax (fake subsurface) / SDF 蜡质材质演示
+#98 Luminescence / 程序深海水母群渲染器、#615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader、#635 Alien cocoons / 外星生物茧 raymarch shader、#877 Wax (fake subsurface) / SDF 蜡质材质演示
 
 **边界与注意**
 
@@ -420,7 +420,7 @@ SDF 软体材质可以用噪声扰动体积边界。；次表面散射可通过�
 
 **对照阅读**
 
-#51 Goo / 半透明黏液材质 shader、#635 Alien cocoons / 外星生物茧 raymarch shader、#98 Luminescence / 程序深海水母群渲染器、#309 Transparent Cube Field / 低成本透明立方体体积场
+#98 Luminescence / 程序深海水母群渲染器、#51 Goo / 半透明黏液材质 shader、#635 Alien cocoons / 外星生物茧 raymarch shader、#309 Transparent Cube Field / 低成本透明立方体体积场
 
 **边界与注意**
 
@@ -500,7 +500,7 @@ thickness 可以通过沿反法线方向探测距离场近似，不必真实体�
 
 **对照阅读**
 
-#51 Goo / 半透明黏液材质 shader、#98 Luminescence / 程序深海水母群渲染器、#422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验、#615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader
+#98 Luminescence / 程序深海水母群渲染器、#51 Goo / 半透明黏液材质 shader、#422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验、#615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader
 
 **边界与注意**
 
@@ -613,7 +613,7 @@ Gyroid 值既能当隐式表面，也能通过 smooth min/max 分裂成墙体和
 
 **对照阅读**
 
-#51 Goo / 半透明黏液材质 shader、#422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验、#546 protoplasm / 透明壳层原生质 shader、#877 Wax (fake subsurface) / SDF 蜡质材质演示
+#98 Luminescence / 程序深海水母群渲染器、#51 Goo / 半透明黏液材质 shader、#422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验、#546 protoplasm / 透明壳层原生质 shader
 
 **边界与注意**
 
@@ -663,21 +663,21 @@ abs(mod(length(p),period)-period/2) 是生成同心薄壳的紧凑写法。；�
 - 深读：[doc](../../../deep-generated/shaders/4sXBRn-Luminescence.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：4 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_jellyfish_volume_tentacles）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、水体与海面、曲线_线段距离、SDF_Raymarching、鼠标、音乐 FFT、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
 **为什么读它**
 
-一个程序深海水母群渲染器。它用距离场构造伞体、触须和重复个体，再用体积采样、表面纹理、半透明累积和蓝绿色水体背景表现水母在深海中发光漂浮的效果。
+一个程序深海水母群渲染器。它用重复网格组织大量水母，用 sphere SDF 布尔构造伞体，用极坐标重复和线段距离场生成触须，再用局部体积采样、表面放射纹、菲涅尔反射、蓝绿色水体雾和光束背景表现半透明发光生物在深海中漂浮的效果。 在学习地图里，它适合作为“半透明生物材质”的核心案例。它比普通 SDF 表面多了一层内部采样，也比纯体积云更有明确外形。学习它的重点不是记住某个水母公式，而是理解半透明生物通常需要同时解决外壳轮廓、内部密度、边缘反射、发光纹理、细长附属结构和环境雾化。
 
 **做法拆解**
 
-单 Image pass，但内部是完整的水母场景渲染器。Dist 计算点到线段的距离，用来构造触须和支撑结构；VolTex 和 JellyTex 分别生成伞体内部的体积纹理和表面纹理。水母主体是 SDF/raymarch 组合，伞部不是纯实心表面，而是通过多次体积采样叠出半透明厚度。 render 负责射线求交、法线、背景反射和伞部体积累积。触须通过重复的线段/距离场表现，伞体纹理使用角度、高度、半径和时间产生脉冲收缩。相机默认自动环绕，也可用鼠标观察；颜色和节奏还接了 musicstream 输入，因此水母发光和背景颜色会带一点音乐驱动的变化。
+这是单 Image pass，但内部结构接近一个完整的水母群渲染器。代码包含相机、空间重复、raymarch、伞体 SDF、触须距离场、局部体积采样、水体背景、调色和后期。因为没有拆成多个 buffer，阅读时要主动把它分成“场景组织、单体建模、材质体积、背景合成”几层。 空间层的关键是 Repeat 和 CastRay。水母被放进一个重复网格里，随着时间整体向上漂浮，相机同时向前移动。CastRay 不会在每一步都完整评估水母 SDF，而是先判断当前 ray 离 cell 中心水母是否足够近；如果离得远，就推进到下一个 cell 边界。这个技巧让“很多个水母”的场景仍能在单 pass 内运行，是学习重复场景加速的好例子。 单只水母的伞体由 map 构造。代码先用 per-cell hash 生成随机相位和位置，再计算 pump 作为收缩节奏。伞体基本形状来自两个 sphere SDF 的布尔组合：上半球保留，下面用另一个球形区域切掉，再通过平滑布尔形成柔和边缘。这样得到的不是完整球，而是类似水母伞盖的空腔形状。 触须分成内外两组。内层触须用极坐标重复出较少的主触须，外层触须用更多重复形成周边细丝。距离函数本质上是“到一条随高度变细、随时间摆动的管线的距离”，再叠加正弦扰动和水流偏移。这里可以学到一个很实用的做法：柔软细长结构不一定要骨骼模拟，距离场线段、极坐标重复和时间相位已经能做出很强的生物感。 半透明材质由 VolTex、JellyTex 和 render 共同完成。JellyTex 根据伞体局部坐标生成表面条纹和放射纹；VolTex 用角度、壳层位置、泵动参数生成内部密度和发光纹理。render 命中伞体后…
 
 **独特亮点**
 
-半透明生物适合把 SDF 表面和局部体积采样结合，而不是只画一个硬壳。；触须可用点到线段距离场拼出，成本低且容易随时间摆动。；同一水母模型通过极坐标重复、尺度和相位差可以扩展成群体。
+半透明生物适合把 SDF 表面和局部体积采样结合，而不是只画一个硬壳。；重复网格渲染群体时，可以先做 cell 级距离判断，远离主体时直接跳到下个 cell 边界。；触须、藤蔓、毛发一类细长结构可以用线段/管线距离场、极坐标重复和时间扰动低成本构造。；表面纹理和体积纹理要分工：表面给方向性和边缘细节，体积给厚度和内部发光。；半透明物体的真实感很依赖环境：水体雾、背景光束和距离衰减会反过来增强主体材质。
 
 **学习动作**
 
@@ -687,7 +687,7 @@ abs(mod(length(p),period)-period/2) 是生成同心薄壳的紧凑写法。；�
 
 **对照阅读**
 
-#251 Sea Creature / 递归 SDF 海洋生物 shader、#51 Goo / 半透明黏液材质 shader、#635 Alien cocoons / 外星生物茧 raymarch shader、#877 Wax (fake subsurface) / SDF 蜡质材质演示
+#51 Goo / 半透明黏液材质 shader、#251 Sea Creature / 递归 SDF 海洋生物 shader、#635 Alien cocoons / 外星生物茧 raymarch shader、#877 Wax (fake subsurface) / SDF 蜡质材质演示
 
 **边界与注意**
 

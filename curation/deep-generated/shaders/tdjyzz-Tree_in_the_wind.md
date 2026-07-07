@@ -8,8 +8,8 @@ source_url: https://www.shadertoy.com/view/tdjyzz
 local_folder: assets/love-top-1000/000378-tdjyzz-Tree_in_the_wind
 thumbnail: assets/love-top-1000/000378-tdjyzz-Tree_in_the_wind/thumbnail.jpg
 render_sample: artifacts/render-samples/tdjyzz-Tree_in_the_wind.png
-deep_status: reviewed_visual_and_code_procedural_tree_daynight
-draft_source: curation/generated/shaders/tdjyzz-Tree_in_the_wind.md
+deep_status: reviewed_visual_and_code_procedural_tree_daynight_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
@@ -38,6 +38,8 @@ Buffer B 的 TAA 也值得学习。相机会加入 jitter，上一帧会按旧�
 ## 重写简介
 
 一个全程序的风中枫树场景。它用 SDF 和空间重复构造树干、枝条、枫叶树冠、飘落叶片和地面落叶，再用太阳阴影图、体积雾、昼夜循环、材质分支光照和 TAA 表现一棵被风和时间影响的树。适合学习程序植物、自然场景多 pass 组织和“几何 + 光照 + 时间”如何一起建立风景感。
+
+在学习地图里，它应放在“程序自然场景”的高阶位置：不是先学单个树叶函数，而是先理解一棵树如何被拆成骨架、叶片、风场、地面叙事和时域稳定五类问题。读完它能帮助学习者建立一个很重要的判断：自然 shader 的难点通常不在某个单独 SDF，而在很多局部规则如何被组织成可信的生态状态。
 
 ## 教学拆解
 
@@ -76,4 +78,5 @@ Buffer B 的 TAA 也值得学习。相机会加入 jitter，上一帧会按旧�
 - Pass / 状态结构：Common 定义树、叶片、地形、天空和光照；Buffer A 生成太阳 shadow map；Buffer B 做主 raymarch、体积噪声、TAA 和昼夜变化；Image 做 tonemap、暗角和 dither。
 - 源码关键点：`fMapleLeaf` 构造单片枫叶，`fCanopy` 重复叶片形成树冠，`fFallenLeaves` 生成地面落叶，`fTreeSDF` 组合树干/枝条/飘落叶片，`computeFinalLighting` 按材质分支处理叶片透光、树皮、草地、山体和大气。
 - 资源判断：没有模型资源；视觉主体为程序几何。外部输入主要是噪声 texture、volume 噪声和自然声 `musicstream`。
+- 教学定位：程序植物高阶案例，重点不是单棵树的静态轮廓，而是树、叶、风、落叶、阴影、雾和昼夜共同形成的自然场景系统。
 - 后续可扩展笔记：拆成“程序树 SDF 骨架”“枫叶形状与树冠重复”“风场驱动落叶”“自然场景 TAA 与昼夜循环”四个教学条目。

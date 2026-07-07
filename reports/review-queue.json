@@ -97,6 +97,69 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "llK3Dy",
+      "name": "Rhodium liquid carbon",
+      "zh_subtitle": "demoscene 风格的液态碳/熔融金属 shader",
+      "author": "Virgill",
+      "likes": 729,
+      "sequence": 23,
+      "priority": "P1",
+      "score": 68,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 23).",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/llK3Dy",
+      "document_path": "curation/deep-generated/shaders/llK3Dy-Rhodium_liquid_carbon.md",
+      "local_folder": "assets/love-top-1000/000729-llK3Dy-Rhodium_liquid_carbon",
+      "render_sample": "artifacts/render-samples/llK3Dy-Rhodium_liquid_carbon.png",
+      "deep_status": "reviewed_visual_and_code_liquid_carbon_demoscene_dof",
+      "preview_capability": "missing-media",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 1,
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch1:https://soundcloud.com/virgill/4klang-rhodium"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "tdjyzz",
       "name": "Tree in the wind",
       "zh_subtitle": "全程序的风中枫树场景",
@@ -128,7 +191,7 @@
       "document_path": "curation/deep-generated/shaders/tdjyzz-Tree_in_the_wind.md",
       "local_folder": "assets/love-top-1000/000378-tdjyzz-Tree_in_the_wind",
       "render_sample": "artifacts/render-samples/tdjyzz-Tree_in_the_wind.png",
-      "deep_status": "reviewed_visual_and_code_procedural_tree_daynight",
+      "deep_status": "reviewed_visual_and_code_procedural_tree_daynight_deep",
       "preview_capability": "missing-media",
       "topics": [
         "shader-fundamentals",
@@ -227,67 +290,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "llK3Dy",
-      "name": "Rhodium liquid carbon",
-      "zh_subtitle": "demoscene 风格的液态碳/熔融金属 shader",
-      "author": "Virgill",
-      "likes": 729,
-      "sequence": 23,
-      "priority": "P1",
-      "score": 56,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "second-pass-reviewed",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 23).",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/llK3Dy",
-      "document_path": "curation/deep-generated/shaders/llK3Dy-Rhodium_liquid_carbon.md",
-      "local_folder": "assets/love-top-1000/000729-llK3Dy-Rhodium_liquid_carbon",
-      "render_sample": "artifacts/render-samples/llK3Dy-Rhodium_liquid_carbon.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 1,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/virgill/4klang-rhodium"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true
-    },
-    {
       "id": "4sXBRn",
       "name": "Luminescence",
       "zh_subtitle": "程序深海水母群渲染器",
@@ -317,7 +319,7 @@
       "document_path": "curation/deep-generated/shaders/4sXBRn-Luminescence.md",
       "local_folder": "assets/love-top-1000/000385-4sXBRn-Luminescence",
       "render_sample": "artifacts/render-samples/4sXBRn-Luminescence.png",
-      "deep_status": "reviewed_visual_and_code",
+      "deep_status": "reviewed_visual_and_code_jellyfish_volume_tentacles",
       "preview_capability": "missing-media",
       "topics": [
         "shader-fundamentals",
@@ -326,10 +328,12 @@
         "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
+        "postprocessing",
         "simulation-fluid",
         "audio-sound",
         "interaction-game-ui",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "pass_types": {
         "image": 1

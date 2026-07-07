@@ -47,15 +47,15 @@ npm run taxonomy:build
 - `water-terrain-nature` (250): Water / Terrain / Nature
 - `lighting-materials` (767): Lighting / Materials
 - `path-tracing` (101): Path Tracing / Ray Tracing
-- `postprocessing` (387): Postprocess / Image Filter
+- `postprocessing` (388): Postprocess / Image Filter
 - `multi-pass-feedback` (328): Multi-pass / Feedback
-- `simulation-fluid` (182): Simulation / Fluid State
+- `simulation-fluid` (183): Simulation / Fluid State
 - `patterns-geometry` (414): Patterns / Geometry / Tiling
 - `space-energy` (314): Space / Fire / Energy
 - `audio-sound` (226): Audio / Sound
-- `interaction-game-ui` (336): Interaction / Game / UI
-- `texture-media` (783): Texture / Media Sampling
+- `interaction-game-ui` (337): Interaction / Game / UI
+- `texture-media` (782): Texture / Media Sampling
 - `optimization-code-golf` (127): Optimization / Code Golf
-- `visual-composition` (626): Visual Composition / Style
+- `visual-composition` (627): Visual Composition / Style
 
 Indexed shader count: 1000

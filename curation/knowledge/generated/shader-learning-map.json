@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T13:57:19.493Z",
+  "generated_at": "2026-07-07T14:01:58.892Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -2949,9 +2949,10 @@
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
+        "simulation-fluid",
         "space-energy",
         "audio-sound",
-        "texture-media",
+        "interaction-game-ui",
         "visual-composition"
       ],
       "primary_chapter": "material.reflection-refraction-fresnel",
@@ -2969,11 +2970,12 @@
       "difficulty": 4,
       "role": "case-study",
       "priority": 82,
-      "why_learn": "一个 demoscene 风格的液态碳/熔融金属 shader。它用噪声扰动的薄片状 SDF 形成起伏物质表面，结合折射、软阴影、红橙内部发光、颗粒噪声和基于深度的后处理 DOF，做出像碎裂金属液体流动的视觉。适合学习小代码材质幻觉、深度后处理和发光/折射混合。",
+      "why_learn": "一个 demoscene 风格的液态碳/熔融金属 shader。它把主体压缩成一条被扭转、被噪声撕裂的薄片 SDF，再用折射 march、软阴影、橙色内部发光、程序雾光和 80 tap 景深把它塑造成黑壳裂开、内部炽热流动的材料特写。它的学习价值在于说明：材质幻觉可以由“极简几何 + 多层光学暗示 + 镜头后处理”共同完成，而不是依赖真实液体模拟。 在学习…",
       "key_takeaways": [
-        "主体形状可以很简单，材质和噪声能承担大量视觉复杂度。",
-        "把深度写入 alpha，再在 Image pass 做 DOF，是常见多 pass 后处理结构。",
-        "内部红光 + 黑灰高光能产生“熔融碳/金属”联想。"
+        "主体形状可以很简单，材质和噪声能承担大量视觉复杂度；薄盒、薄带、薄壳都适合做这种抽象材料。",
+        "使用折射方向的二次 march，可以用较低成本暗示材质厚度和内部吸收。",
+        "发光雾不一定要覆盖整个空间，围绕距离场局部累积就能让材质边缘有热量外溢。",
+        "把景深半径或深度信息写入 alpha，再在 Image pass 做 DOF，是 Shadertoy 多 pass 后处理的实用结构。"
       ],
       "prerequisites": [
         "相机射线",
@@ -3069,7 +3071,7 @@
         "manual_reasons": [
           "噪声 SDF、发光内部、折射和深度后处理共同制造液态金属幻觉"
         ],
-        "summary_excerpt": "一个 demoscene 风格的液态碳/熔融金属 shader。它用噪声扰动的薄片状 SDF 形成起伏物质表面，结合折射、软阴影、红橙内部发光、颗粒噪声和基于深度的后处理 DOF，做出像碎裂金属液体流动的视觉。适合学习小代码材质幻觉、深度后处理和发光/折射混合。"
+        "summary_excerpt": "一个 demoscene 风格的液态碳/熔融金属 shader。它把主体压缩成一条被扭转、被噪声撕裂的薄片 SDF，再用折射 march、软阴影、橙色内部发光、程序雾光和 80 tap 景深把它塑造成黑壳裂开、内部炽热流动的材料特写。它的学习价值在于说明：材质幻觉可以由“极简几何 + 多层光学暗示 + 镜头后处理”共同完成，而不是依赖真实液体模拟。 在学习地图里，它适合作为“抽象材质和镜头感”的代表案例。读它时不要先问“这是不是物理正确的液体”，而要观察作者怎样把薄盒、噪声、折射、glow、DOF 分别承担轮廓、颗粒、厚度、热量和摄影感。"
       }
     },
     {
@@ -13056,10 +13058,12 @@
         "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
+        "postprocessing",
         "simulation-fluid",
         "audio-sound",
         "interaction-game-ui",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "material.transparency-sss",
       "primary_chapter_title": "半透明、次表面散射与有机材质",
@@ -13076,11 +13080,12 @@
       "difficulty": 4,
       "role": "case-study",
       "priority": 86,
-      "why_learn": "一个程序深海水母群渲染器。它用距离场构造伞体、触须和重复个体，再用体积采样、表面纹理、半透明累积和蓝绿色水体背景表现水母在深海中发光漂浮的效果。",
+      "why_learn": "一个程序深海水母群渲染器。它用重复网格组织大量水母，用 sphere SDF 布尔构造伞体，用极坐标重复和线段距离场生成触须，再用局部体积采样、表面放射纹、菲涅尔反射、蓝绿色水体雾和光束背景表现半透明发光生物在深海中漂浮的效果。 在学习地图里，它适合作为“半透明生物材质”的核心案例。它比普通 SDF 表面多了一层内部采样，也比纯体积云更有明确外形。学习它的…",
       "key_takeaways": [
         "半透明生物适合把 SDF 表面和局部体积采样结合，而不是只画一个硬壳。",
-        "触须可用点到线段距离场拼出，成本低且容易随时间摆动。",
-        "同一水母模型通过极坐标重复、尺度和相位差可以扩展成群体。"
+        "重复网格渲染群体时，可以先做 cell 级距离判断，远离主体时直接跳到下个 cell 边界。",
+        "触须、藤蔓、毛发一类细长结构可以用线段/管线距离场、极坐标重复和时间扰动低成本构造。",
+        "表面纹理和体积纹理要分工：表面给方向性和边缘细节，体积给厚度和内部发光。"
       ],
       "prerequisites": [
         "相机射线",
@@ -13152,6 +13157,16 @@
             "reason": "文本强调体积云雾"
           },
           {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
             "chapter": "natural.water-ocean",
             "score": 8,
             "reason": "水体/地形 topic"
@@ -13160,23 +13175,13 @@
             "chapter": "natural.water-ocean",
             "score": 22,
             "reason": "主分类是水体"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 14,
-            "reason": "文本强调水体"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
           }
         ],
         "manual_reasons": [
           "深海水母群",
           "伞体、触须、半透明累积和发光水体是有机半透明材质案例"
         ],
-        "summary_excerpt": "一个程序深海水母群渲染器。它用距离场构造伞体、触须和重复个体，再用体积采样、表面纹理、半透明累积和蓝绿色水体背景表现水母在深海中发光漂浮的效果。"
+        "summary_excerpt": "一个程序深海水母群渲染器。它用重复网格组织大量水母，用 sphere SDF 布尔构造伞体，用极坐标重复和线段距离场生成触须，再用局部体积采样、表面放射纹、菲涅尔反射、蓝绿色水体雾和光束背景表现半透明发光生物在深海中漂浮的效果。 在学习地图里，它适合作为“半透明生物材质”的核心案例。它比普通 SDF 表面多了一层内部采样，也比纯体积云更有明确外形。学习它的重点不是记住某个水母公式，而是理解半透明生物通常需要同时解决外壳轮廓、内部密度、边缘反射、发光纹理、细长附属结构和环境雾化。"
       }
     },
     {
@@ -13484,7 +13489,7 @@
       "difficulty": 5,
       "role": "capstone",
       "priority": 90,
-      "why_learn": "一个全程序的风中枫树场景。它用 SDF 和空间重复构造树干、枝条、枫叶树冠、飘落叶片和地面落叶，再用太阳阴影图、体积雾、昼夜循环、材质分支光照和 TAA 表现一棵被风和时间影响的树。适合学习程序植物、自然场景多 pass 组织和“几何 + 光照 + 时间”如何一起建立风景感。",
+      "why_learn": "一个全程序的风中枫树场景。它用 SDF 和空间重复构造树干、枝条、枫叶树冠、飘落叶片和地面落叶，再用太阳阴影图、体积雾、昼夜循环、材质分支光照和 TAA 表现一棵被风和时间影响的树。适合学习程序植物、自然场景多 pass 组织和“几何 + 光照 + 时间”如何一起建立风景感。 在学习地图里，它应放在“程序自然场景”的高阶位置：不是先学单个树叶函数，而是先理…",
       "key_takeaways": [
         "程序植物可以拆成“骨架 SDF + 单叶形状 + 空间重复 + 风场偏移”，比硬写一整棵树更可控。",
         "单片叶子的局部轮廓和整棵树的密度分布应分开设计，前者解决识别，后者解决体量。",
@@ -13588,7 +13593,7 @@
           "全程序风中树场景",
           "层级 SDF、树冠叶片、阴影 pass、TAA 和完整镜头组织是重点"
         ],
-        "summary_excerpt": "一个全程序的风中枫树场景。它用 SDF 和空间重复构造树干、枝条、枫叶树冠、飘落叶片和地面落叶，再用太阳阴影图、体积雾、昼夜循环、材质分支光照和 TAA 表现一棵被风和时间影响的树。适合学习程序植物、自然场景多 pass 组织和“几何 + 光照 + 时间”如何一起建立风景感。"
+        "summary_excerpt": "一个全程序的风中枫树场景。它用 SDF 和空间重复构造树干、枝条、枫叶树冠、飘落叶片和地面落叶，再用太阳阴影图、体积雾、昼夜循环、材质分支光照和 TAA 表现一棵被风和时间影响的树。适合学习程序植物、自然场景多 pass 组织和“几何 + 光照 + 时间”如何一起建立风景感。 在学习地图里，它应放在“程序自然场景”的高阶位置：不是先学单个树叶函数，而是先理解一棵树如何被拆成骨架、叶片、风场、地面叙事和时域稳定五类问题。读完它能帮助学习者建立一个很重要的判断：自然 shader 的难点通常不在某个单独 SDF，而在很多局部规则如何被组织成可信的生态状态。"
       }
     },
     {
