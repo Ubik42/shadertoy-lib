@@ -8,70 +8,70 @@ source_url: https://www.shadertoy.com/view/llsXRX
 local_folder: assets/love-top-1000/000123-llsXRX-_SIG15_Eve_Arrives
 thumbnail: assets/love-top-1000/000123-llsXRX-_SIG15_Eve_Arrives/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_eve_sdf_scene
 draft_source: curation/generated/shaders/llsXRX-_SIG15_Eve_Arrives.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：[SIG15] Eve Arrives 主要归入 terrain-nature: 地形 / 自然景观；geometry-sdf-demo: 程序几何 / SDF 示例。
+缩略图是一帧电影感很强的角色场景：白色 Eve 风格机器人悬浮在荒地前景，后方是低矮起伏的尘土平原和散落残骸，整体有暖色雾、逆光天空、黑色上下遮幅和轻微闪烁。画面最醒目的不是复杂动作，而是“角色被放进一个有空气、有距离、有镜头语言的世界里”。
 
-原始标签包括：procedural, 3d, raymarching, distancefield, eve, eva。
-
-原始描述线索：Still incomplete (finish arms, add animation, add cameras, add sounds fx)
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+从学习角度看，它应归到“程序角色 + 程序地形 + 电影化后处理”的综合案例。它不是单纯的机器人 SDF primitive 展示，也不是单纯的 terrain shader；教学价值在于角色、地面、雾、相机、遮幅这些模块如何互相配合，让少量 SDF primitive 形成一个可读的短片镜头。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+这是单 Image pass。源码把场景拆成两套距离场：近景 Eve 角色用 `map`，远景荒地和残骸用 `mapTerrain`。渲染时先求地形，再求角色；角色命中会覆盖地形颜色，最后用 fog、太阳眩光、vignette、letterbox 和 flicker 做统一镜头处理。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
-
-- GLSL 行数：485
-- GLSL 字节数：12879
-- 主要函数名：`calcAO`, `calcNormal`, `calcNormalTerrain`, `calcSoftshadow`, `calcSoftshadowTerrain`, `hash`, `intersect`, `intersectTerrain`, `mainImage`, `map`, `mapTerrain`, `matInverse`, `matRotate`, `matTranslate`, `minx`, `render`, `sdCapsule`, `sdEllipsoid`, `sdSphere`, `setCamera`, `shade`, `shadeTerrain`, `smax`, `smin`, `udRoundBox`
-
-- bufferReads: 0
-- textureSamples: 2
-- loops: 8
-- noiseMentions: 4
-- raymarchMentions: 0
-- sdfMentions: 16
-- lightingMentions: 0
-- derivativeMentions: 0
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/92d7758c402f0927011ca8d0a7e40251439fba3a1dac26f5b8b62026323501aa.jpg | 0:4dfGRr |
+- 角色建模由 `sdEllipsoid`、`sdSphere`、`sdCapsule` 和 `udRoundBox` 组成。躯干是椭球减去球形成的白色壳体，头部是两个球的交/并关系再挖出面罩凹槽，手臂用对称后的椭球构成。
+- `mtxHead` 是头部局部空间的关键。`mainImage` 根据时间生成头部旋转和平移，再把世界点乘进头部逆矩阵；这样脸部凹槽、眼睛纹理和头壳几何都能跟着头部姿态移动。
+- `map` 返回 `vec2(distance, materialId)`。`materialId` 区分白色机身和黑色面罩，`shade` 再根据 id 选择材质。
+- 面罩细节没有贴图模型，而是在头部局部 `uv` 上程序生成蓝色眼睛、横向扫描线和眨眼。`sin(512.0*st.x + sin(512.0*st.y))` 给眼睛增加高频电子纹理。
+- `calcAO` 和 `calcSoftshadow` 都直接采样角色 SDF。角色光照包含太阳漫反射、天空环境、背光、Fresnel 边缘反射和高光，使简单白色外壳不至于平。
+- `mapTerrain` 用正弦大尺度起伏加一张噪声纹理形成地面高度，再在远处网格中按 hash 随机旋转 `udRoundBox` 作为残骸条块。
+- 地形用 `intersectTerrain` 做最多 256 步 marching，角色用 `intersect` 做最多 100 步 marching。两者 epsilon 都随距离按 `0.001*t` 放大，远处可以更粗，近处保清晰。
+- `render` 先初始化暖白天空和太阳光斑，求地形命中后 shading，再求角色命中；之后按距离指数雾混合暖色雾气，形成荒地深度。
+- `mainImage` 的相机缓慢绕角色转动，11 秒后进入轻微 zoom 状态；`NS` 控制多采样模糊，采样偏移还会随屏幕横向位置变大，增强镜头感。
+- 后处理包括负饱和度微调、vignette、上下 letterbox 和时间离散 flicker。它们不是装饰，而是把“程序物体”压成“电影镜头”的关键。
 
 ## 重写简介
 
-[SIG15] Eve Arrives 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader。它用椭球、球、胶囊和圆角盒组合机器人身体、头部面罩和远处残骸，用两套 raymarch 分别处理角色与地形，再通过暖雾、遮幅、闪烁和相机运动把场景统一成带叙事感的画面。适合学习 SDF 角色塑形、局部空间动画和 shader 镜头包装。
+
+## 教学拆解
+
+学习这个 shader 可以按六层读：
+
+1. 先读 primitive 组合。身体、头、面罩、手臂都是基础 SDF 的布尔运算，重点不是公式多复杂，而是每个 primitive 的比例和位置服务于角色辨识度。
+2. 再读局部空间。头部先用 `hTra * hRot` 得到姿态，再取逆矩阵作为 `mtxHead`；世界点进入头部局部空间后，头壳、面罩和眼睛都能共用同一套坐标。
+3. 再读材质 id。`map` 不只返回距离，还返回面罩/机身 id；后面的 `shade` 才能把白陶瓷外壳、黑面罩、蓝眼睛分开处理。
+4. 再读地形。地表高度是正弦波和噪声的组合，远处残骸是按格子 hash 随机旋转的圆角盒；这种做法成本低，但足够提供“世界存在于角色背后”的尺度感。
+5. 再读渲染顺序。地形先命中，角色后命中，角色覆盖地形；雾在两者之后统一应用，因此角色和背景不会像两个分离图层。
+6. 最后读镜头包装。vignette、letterbox、flicker、缓慢 orbit 和 zoom 让技术 demo 变成短片帧，这也是很多 Shadertoy 场景从“能看”到“有气氛”的差别。
+
+如果要做练习，可以先只保留 Eve 角色和纯色背景，确认 SDF 布尔关系；再恢复地形和雾；最后调相机、遮幅和 flicker。这样能把“形体是否成立”和“镜头是否成立”分开验证。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 角色类 SDF 不一定需要很多 primitive；比例、局部空间和材质 id 往往比 primitive 数量更重要。
+- 头、脸、眼睛这类局部细节适合用逆矩阵转到局部空间，避免在世界坐标里硬凑动画。
+- 地形和主角可以使用两套 SDF/marcher，再在 render 层按命中距离和优先级合成。
+- 远景残骸、石块、草丛可以用 hash grid 放置，配合雾隐藏重复感。
+- 电影化后处理要和场景主题绑定：遮幅、暖雾、镜头闪烁在这里服务于荒地短片感，而不是单纯滤镜。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000123-llsXRX-_SIG15_Eve_Arrives/thumbnail.jpg
+- 原描述也说明作品未完成；手臂、动画、镜头和声音仍有可扩展空间。
+- 角色不是骨骼模型或 mesh，没有真实拓扑、绑定和复杂姿态，只适合学习 SDF 角色造型思路。
+- 地形高度非常简化，残骸也是低成本圆角盒实例；近看不会有完整环境资产的细节量。
+- 角色和地形是分开求交，遮挡关系足够用于该镜头，但不是通用场景管理结构。
+- 外部资源只有一张纹理噪声/地表采样，本地缺失或替换该纹理会影响地面质感。
 
-## 后续复查重点
+## 二次复查记录
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/llsXRX-_SIG15_Eve_Arrives.md`
-- Local folder: `assets/love-top-1000/000123-llsXRX-_SIG15_Eve_Arrives`
-- Thumbnail: `assets/love-top-1000/000123-llsXRX-_SIG15_Eve_Arrives/thumbnail.jpg`
+- 复查日期：2026-07-07
+- 队列原因：优先级 94；它是 top 1000 中少见的“程序角色 + 地形 + 镜头语言”综合样本，适合补进教学手册的角色场景章节。
+- 视觉复查：白色 Eve 风格机器人居中悬浮，黑色面罩有蓝色眼线；背景为暖雾荒地和残骸，画面有上下遮幅和电影感调色。
+- Pass / 状态结构：单 Image pass，输入 texture ch0；没有 buffer feedback、模型资源或音频输入。
+- 源码关键点：`map` 构建 Eve 角色并返回材质 id，`mtxHead` 管理头部局部空间，`shade` 程序生成眼睛和机身光照，`mapTerrain` 构建高度场和远处残骸，`render` 先地形后角色并统一 fog。
+- 资源判断：没有模型资源；角色、残骸、地形主体均为程序几何。外部纹理主要用于地形采样和细节噪声。
+- 后续可扩展笔记：拆成“SDF 角色局部空间动画”“SDF 场景中的材质 id”“程序地形与角色合成”“电影化 shader 后处理”四个教学条目。

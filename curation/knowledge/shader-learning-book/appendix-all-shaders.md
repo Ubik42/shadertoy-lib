@@ -886,12 +886,12 @@
 | 880 | fractal pulse / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 88 | [doc](../../deep-generated/shaders/MlsfR4-fractal_pulse.md) |
 | 881 | Stateless Fight / 图像后处理或屏幕滤镜效果 | 相机射线与解析几何求交 | 3 | core | 88 | [doc](../../deep-generated/shaders/tslGz7-Stateless_Fight.md) |
 | 882 | Promethean / 火焰、能量或发光体效果 | 火焰、极光、闪电、等离子与能量线 | 3 | core | 90 | [doc](../../deep-generated/shaders/4tB3zV-Promethean.md) |
-| 883 | [SIG15] Eve Arrives / [SIG15] Eve Arrives 是一个程序化自然地形或... | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../../deep-generated/shaders/llsXRX-_SIG15_Eve_Arrives.md) |
+| 883 | [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../../deep-generated/shaders/llsXRX-_SIG15_Eve_Arrives.md) |
 | 884 | Gameboy / 文字、UI 或交互游戏类 shader | 音频、鼠标、键盘与交互控制 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/XdlGzr-Gameboy_.md) |
 | 885 | Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例 | Hash、随机、噪声与 fBM | 1 | tutorial | 95 | [doc](../../deep-generated/shaders/Msf3WH-Noise_-_simplex_-_2D.md) |
 | 886 | Pangram / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 2 | tutorial | 89 | [doc](../../deep-generated/shaders/XdXGRB-Pangram.md) |
 | 887 | Fur Distance Field / 以程序几何为核心的三维 shader | 云、雾、烟与体积积分 | 3 | core | 89 | [doc](../../deep-generated/shaders/XsfSR8-Fur_Distance_Field.md) |
-| 888 | Cheap curvature / 以程序几何为核心的三维 shader | 法线、阴影、AO 与基础光照 | 3 | tutorial | 94 | [doc](../../deep-generated/shaders/Xts3WM-Cheap_curvature.md) |
+| 888 | Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh... | 法线、阴影、AO 与基础光照 | 3 | tutorial | 94 | [doc](../../deep-generated/shaders/Xts3WM-Cheap_curvature.md) |
 | 889 | Sky001 / 分形结构或迭代形体效果 | 云、雾、烟与体积积分 | 3 | core | 90 | [doc](../../deep-generated/shaders/XsVGz3-Sky001_.md) |
 | 890 | Shadertext proportional spacing / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 3 | reference | 90 | [doc](../../deep-generated/shaders/4s3XDn-Shadertext_proportional_spacing.md) |
 | 891 | [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 97 | [doc](../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
@@ -918,7 +918,7 @@
 | 912 | Volumetric cloud / 球形包围体内的体积云 raymarch shader | 云、雾、烟与体积积分 | 4 | tutorial | 96 | [doc](../../deep-generated/shaders/4ldGRf-Volumetric_cloud.md) |
 | 913 | desert / 程序化自然地形或植被场景 | 地形、山谷、沙漠与自然场景 | 2 | core | 88 | [doc](../../deep-generated/shaders/ltcGDl-desert.md) |
 | 914 | yoke 枷锁 - mouse / yoke 枷锁 - mouse 是一个以程序几何为核心的三维... | SDF 基元、布尔组合与 Raymarching | 3 | core | 88 | [doc](../../deep-generated/shaders/X3GGW3-yoke_-_mouse.md) |
-| 915 | HardSurface Sphere [2] / 以程序几何为核心的三维 shader | 空间重复、镜像、折叠与分形距离估计 | 5 | reference | 94 | [doc](../../deep-generated/shaders/fdGfW1-HardSurface_Sphere_2_.md) |
+| 915 | HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader | 空间重复、镜像、折叠与分形距离估计 | 5 | reference | 94 | [doc](../../deep-generated/shaders/fdGfW1-HardSurface_Sphere_2_.md) |
 | 916 | Night's Backbone / 纯程序化银河生成样本 | 星空、星云、行星与宇宙尺度 | 3 | core | 93 | [doc](../../deep-generated/shaders/fdyfDm-Night_s_Backbone.md) |
 | 917 | 3D Water Box / 程序化水体或海面效果 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 97 | [doc](../../deep-generated/shaders/dscfRf-3D_Water_Box.md) |
 | 918 | Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例 | 相机射线与解析几何求交 | 5 | reference | 95 | [doc](../../deep-generated/shaders/wlBcWc-Raytraced_Swept_BSpline_Surfaces.md) |

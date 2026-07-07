@@ -93,6 +93,7 @@
       "reviewed_visual_and_code_cc0_water_heightmap": 1,
       "reviewed_visual_and_code_cell_restricted_music": 1,
       "reviewed_visual_and_code_chameleon_cc_by_nc_sa": 1,
+      "reviewed_visual_and_code_cheap_sdf_curvature": 1,
       "reviewed_visual_and_code_cloudy_tunnel_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_codegolf_waveform": 1,
       "reviewed_visual_and_code_cool_lake_refraction": 1,
@@ -106,6 +107,7 @@
       "reviewed_visual_and_code_elevated_coast_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_eroded_terrain_noise_mit_mixed": 1,
       "reviewed_visual_and_code_escherwave_feedback": 1,
+      "reviewed_visual_and_code_eve_sdf_scene": 1,
       "reviewed_visual_and_code_fast_procedural_ocean": 1,
       "reviewed_visual_and_code_feedback_cellular_fluid": 1,
       "reviewed_visual_and_code_feedback_fractal_cubes_restricted": 1,
@@ -116,6 +118,7 @@
       "reviewed_visual_and_code_fractal_reflection": 1,
       "reviewed_visual_and_code_free": 1,
       "reviewed_visual_and_code_galactic_backbone_kaliset": 1,
+      "reviewed_visual_and_code_geodesic_voronoi_sphere": 1,
       "reviewed_visual_and_code_geometric_cellular_cubemap": 1,
       "reviewed_visual_and_code_glowing_offset_triangles": 1,
       "reviewed_visual_and_code_grid_lanterns_restricted": 1,
@@ -239,12 +242,12 @@
       "reviewed_visual_and_code_wave_feedback_blackholes": 1,
       "reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "structured_draft_from_generated_card": 125
+      "structured_draft_from_generated_card": 122
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 821
+        "count": 824
       },
       {
         "id": "cc_by_nc_sa",
@@ -259,7 +262,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 469
+        "count": 471
       },
       {
         "id": "raymarching-sdf",
@@ -279,7 +282,7 @@
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 383
+        "count": 384
       },
       {
         "id": "water-terrain-nature",
@@ -304,12 +307,12 @@
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 327
+        "count": 329
       },
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 181
+        "count": 180
       },
       {
         "id": "patterns-geometry",
@@ -339,12 +342,12 @@
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 124
+        "count": 125
       },
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 625
+        "count": 624
       }
     ],
     "pass_types": [

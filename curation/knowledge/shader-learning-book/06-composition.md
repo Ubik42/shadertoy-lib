@@ -137,7 +137,7 @@
 | 757 | Alien Space Jockey / 单 pass 高复杂度 SDF 电影场景 | 5 | reference | 一个单 pass 高复杂度 SDF 电影场景。它用大量基础距离体组合出 Alien 风格驾驶舱、座椅和机械管线，通过 bounding early return 控制成本，再用雾、AO、shadow、SSS 近似、颗粒和相机动画塑造暗色科幻氛围。 | [doc](../../deep-generated/shaders/mdB3Rh-Alien_Space_Jockey.md) |
 | 836 | You Are Here / 程序化沙发静物场景 | 5 | reference | You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发和木平台，再用风格化云背景和多 bounce 累积渲染得到 4k executable graphics 的成片质感。知识库中它适合作为“复杂 SDF 家具建模”“程序布料皱褶”“小型 path traced still life”的参考，而不是简单云或抽象纹理条目。 | [doc](../../deep-generated/shaders/fdSGRy-You_Are_Here.md) |
 | 879 | Space Race / 大型单 pass 太空赛车 raymarch shader | 5 | reference | 一个大型单 pass 太空赛车 raymarch shader。它用 path() 驱动赛道和相机，用 SDF/DE 写出车体、分形赛道、隧道和发光管，并在 raymarch() 中叠加一次反射、glow trap、星空、行星和 HUD，是学习复杂实时程序场景组织方式的参考。 | [doc](../../deep-generated/shaders/XtfGzj-Space_Race.md) |
-| 883 | [SIG15] Eve Arrives / [SIG15] Eve Arrives 是一个程序化自然地形或... | 5 | reference | [SIG15] Eve Arrives 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它还会采样 te… | [doc](../../deep-generated/shaders/llsXRX-_SIG15_Eve_Arrives.md) |
+| 883 | [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader | 5 | reference | 一个把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader。它用椭球、球、胶囊和圆角盒组合机器人身体、头部面罩和远处残骸，用两套 raymarch 分别处理角色与地形，再通过暖雾、遮幅、闪烁和相机运动把场景统一成带叙事感的画面。适合学习 SDF 角色塑形、局部空间动画和 shader 镜头包装。 | [doc](../../deep-generated/shaders/llsXRX-_SIG15_Eve_Arrives.md) |
 
 ### 本章完整索引
 
@@ -160,7 +160,7 @@
 | 757 | Alien Space Jockey / 单 pass 高复杂度 SDF 电影场景 | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../../deep-generated/shaders/mdB3Rh-Alien_Space_Jockey.md) |
 | 836 | You Are Here / 程序化沙发静物场景 | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../../deep-generated/shaders/fdSGRy-You_Are_Here.md) |
 | 879 | Space Race / 大型单 pass 太空赛车 raymarch shader | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../../deep-generated/shaders/XtfGzj-Space_Race.md) |
-| 883 | [SIG15] Eve Arrives / [SIG15] Eve Arrives 是一个程序化自然地形或... | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../../deep-generated/shaders/llsXRX-_SIG15_Eve_Arrives.md) |
+| 883 | [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../../deep-generated/shaders/llsXRX-_SIG15_Eve_Arrives.md) |
 | 960 | I've seen... / 太空、星云或天体视觉效果 | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../../deep-generated/shaders/ll3fz4-I_ve_seen.md) |
 | 256 | Turn n' Burn / 多 pass 飞行演示 shader | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 93 | [doc](../../deep-generated/shaders/MlscWX-Turn_n_Burn.md) |
 | 500 | Venice / 夜间运河城市 SDF 场景 | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 93 | [doc](../../deep-generated/shaders/MdXGW2-Venice.md) |

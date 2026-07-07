@@ -58,10 +58,10 @@
 |---|---|---|---|
 | #595 Elephant / 复杂的 procedural SDF 象群场景 | 生成记录，待确认深度（reviewed_code_local_preview_issue_restricted_source） | 一个复杂的 procedural SDF 象群场景。它把作品拆成背景/重投影、前景大象细节和景深 gather 三层，用大量 ellipsoid/Bezier/segment 组合动物形体，再用材质 id、ray differential… | [doc](../../../deep-generated/shaders/4dKGWm-Elephant.md) |
 | #498 Ishigami Kouko / 大型程序化漫画角色 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个大型程序化漫画角色 shader。它用 SDF 生成头、脸、身体和头发体积，再在命中点的局部 UV 中用 2D SDF/Bezier 画出漫画线稿，鼠标交互通过 buffer feedback 存 quaternion 状态。 | [doc](../../../deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md) |
-| #883 [SIG15] Eve Arrives / [SIG15] Eve Arrives 是一个程序化自然地形或... | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | [SIG15] Eve Arrives 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field… | [doc](../../../deep-generated/shaders/llsXRX-_SIG15_Eve_Arrives.md) |
 | #95 Meta CRT / 把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader... | 生成记录，待确认深度（reviewed_code_render_limited） | 一个把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shadertoy 里的工程样本。它先模拟文本屏幕和 BASIC 状态，再把屏幕贴到三维 CRT 电视上，通过 scanline、RGB 子像素、干扰噪声、景深、运动模糊和 TAA 表… | [doc](../../../deep-generated/shaders/4dlyWX-Meta_CRT.md) |
 | #29 Selfie Girl / 复杂的程序化角色 SDF shader | 生成记录，待确认深度（reviewed_code_render_failed） | 一个复杂的程序化角色 SDF shader。它用大量解析距离函数和 Bezier/segment 结构建出自拍女孩、头发、帽衫、脸部细节和动画表情；背景 pass 独立 raymarch 森林、桥和地面，再用景深 buffer 模糊后与前… | [doc](../../../deep-generated/shaders/WsSBzh-Selfie_Girl.md) |
 | #101 Tree in the wind / 全程序的风中树场景 | 生成记录，待确认深度（reviewed_code_render_limited） | 一个全程序的风中树场景。它不使用外部模型，而是在距离场中构造树干、枝条、枫叶树冠、飘落叶片和地面，再用阴影 pass、主场景 pass、TAA 和后处理表现一棵随风摆动、昼夜变化中的树。 | [doc](../../../deep-generated/shaders/tdjyzz-Tree_in_the_wind.md) |
+| #878 Morning city / Morning city 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Morning city 是一个Morning city 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material sha… | [doc](../../../deep-generated/shaders/XsBSRG-Morning_city.md) |
 
 本章学习目标：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
@@ -71,7 +71,7 @@
 - 难度范围：3-5
 - 角色结构：封顶 23，参考 14，核心 9，案例 1
 - 预览能力：完整可预览 34，媒体缺失 7，视觉可预览 6
-- 整理质量：已深读 38，结构化草稿 3，其他生成/未知 6
+- 整理质量：已深读 39，结构化草稿 2，其他生成/未知 6
 
 高频辅助技术：
 
@@ -83,12 +83,12 @@
 | 技术实现/运行能力/依赖外部媒体 | 31 |
 | 技术实现/音视频与输入/纹理采样 | 29 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 26 |
-| 技术实现/渲染与材质/体积渲染 | 25 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 24 |
+| 技术实现/渲染与材质/体积渲染 | 26 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 25 |
 | 技术实现/状态与模拟/多 Pass 管线 | 23 |
 | 技术实现/程序信号/Hash_随机 | 18 |
-| 技术实现/后处理/色调映射 | 16 |
-| 技术实现/后处理/Bloom_Glow | 16 |
+| 技术实现/后处理/色调映射 | 15 |
+| 技术实现/后处理/Bloom_Glow | 15 |
 
 ## 技术簇与合并阅读
 
@@ -664,7 +664,7 @@ On the salt lake 是一个单 pass SDF 人物步行动画。它把关键帧骨�
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#115 Greek Temple / 程序希腊神庙场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#883 [SIG15] Eve Arrives / [SIG15] Eve Arrives 是一个程序化自然地形或...
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景
 
 **边界与注意**
 
@@ -702,7 +702,7 @@ ValleyRace 是一个面向速度感的多 pass 程序场景。它把峡谷地形
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#871 Non-Euclidean world / 以 face traversal 和 portal trans...、#95 Meta CRT / 把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader...
+#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#871 Non-Euclidean world / 以 face traversal 和 portal trans...、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
 
 **边界与注意**
 
@@ -778,7 +778,7 @@ You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发�
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#595 Elephant / 复杂的 procedural SDF 象群场景
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
 
 **边界与注意**
 
@@ -824,27 +824,27 @@ You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发�
 - 赛车不是模型资产，想替换车形需要改 SDF，而不是换 mesh。
 - 阴影、反射、HUD 和背景都在一个 pass 中，局部改动容易影响整体性能和画面稳定性。
 
-### #883 [SIG15] Eve Arrives / [SIG15] Eve Arrives 是一个程序化自然地形或...
+### #883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
 
 - 原站：https://www.shadertoy.com/view/llsXRX
 - 深读：[doc](../../../deep-generated/shaders/llsXRX-_SIG15_Eve_Arrives.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、音乐 FFT、纹理采样
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_eve_sdf_scene）
+- 技术标签：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-[SIG15] Eve Arrives 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 calcAO、calcNormal、calcNormalTerrain、calcSoftshadow、calcSoftshadowTerrain 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader。它用椭球、球、胶囊和圆角盒组合机器人身体、头部面罩和远处残骸，用两套 raymarch 分别处理角色与地形，再通过暖雾、遮幅、闪烁和相机运动把场景统一成带叙事感的画面。适合学习 SDF 角色塑形、局部空间动画和 shader 镜头包装。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：485 - GLSL 字节数：12879 - 主要函数名：calcAO, calcNormal, calcNormalTerrain, calcSoftshadow, calcSoftshadowTerrain, hash, intersect, intersectTerrain, mainImage, map, mapTerrain, matInverse, matRotate, matTranslate, minx, render, sdCapsule, sdEllipsoid, sdSphere, setCamera, shade, shadeTerrain, smax, smin, udRoundBox - bufferReads: 0 - textureSamples: 2 - loops: 8 - noiseMentions: 4 - raymarchMentions: 0 - sdfMentions: 16 - lightingMentions: 0 - derivativeMentions: 0…
+这是单 Image pass。源码把场景拆成两套距离场：近景 Eve 角色用 map，远景荒地和残骸用 mapTerrain。渲染时先求地形，再求角色；角色命中会覆盖地形颜色，最后用 fog、太阳眩光、vignette、letterbox 和 flicker 做统一镜头处理。 - 角色建模由 sdEllipsoid、sdSphere、sdCapsule 和 udRoundBox 组成。躯干是椭球减去球形成的白色壳体，头部是两个球的交/并关系再挖出面罩凹槽，手臂用对称后的椭球构成。 - mtxHead 是头部局部空间的关键。mainImage 根据时间生成头部旋转和平移，再把世界点乘进头部逆矩阵；这样脸部凹槽、眼睛纹理和头壳几何都能跟着头部姿态移动。 - map 返回 vec2(distance, materialId)。materialId 区分白色机身和黑色面罩，shade 再根据 id 选择材质。 - 面罩细节没有贴图模型，而是在头部局部 uv 上程序生成蓝色眼睛、横向扫描线和眨眼。sin(512.0*st.x + sin(512.0*st.y)) 给眼睛增加高频电子纹理。 - calcAO 和 calcSoftshadow 都直接采样角色 SDF。角色光照包含太阳漫反射、天空环境、背光、Fresnel 边缘反射和高光，使简单白色外壳不至于平。 - mapTerrain 用正弦大尺度起伏加一张噪声纹理形成地面高度，再在远处网格中按 hash 随机旋转 udRoundBox 作为残骸条块。 - 地形用 intersectTerrain 做最多 256 步 marching，角色用 intersect 做最多 10…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。
+角色类 SDF 不一定需要很多 primitive；比例、局部空间和材质 id 往往比 primitive 数量更重要。；头、脸、眼睛这类局部细节适合用逆矩阵转到局部空间，避免在世界坐标里硬凑动画。；地形和主角可以使用两套 SDF/marcher，再在 render 层按命中距离和优先级合成。；远景残骸、石块、草丛可以用 hash grid 放置，配合雾隐藏重复感。；电影化后处理要和场景主题绑定：遮幅、暖雾、镜头闪烁在这里服务于荒地短片感，而不是单纯滤镜。
 
 **学习动作**
 
@@ -854,17 +854,13 @@ You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发�
 
 **对照阅读**
 
-#115 Greek Temple / 程序希腊神庙场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#665 On the salt lake / 单 pass SDF 人物步行动画、#726 ValleyRace / 面向速度感的多 pass 程序场景
+#115 Greek Temple / 程序希腊神庙场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#332 Columns and Lights / 程序化地下柱廊 raymarch
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000123-llsXRX-_SIG15_Eve_Arrives/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 calcAO、calcNormal、calcNormalTerrain、calcSoftshadow、calcSoftshadowTerrain、hash 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 原描述也说明作品未完成；手臂、动画、镜头和声音仍有可扩展空间。
+- 角色不是骨骼模型或 mesh，没有真实拓扑、绑定和复杂姿态，只适合学习 SDF 角色造型思路。
+- 地形高度非常简化，残骸也是低成本圆角盒实例；近看不会有完整环境资产的细节量。
 
 ### #960 I've seen... / 太空、星云或天体视觉效果
 
@@ -896,7 +892,7 @@ I've seen... 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#865 Rainy London / 太空、星云或天体视觉效果、#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#673 Matroshka! / 音频生成或音画同步
+#865 Rainy London / 太空、星云或天体视觉效果、#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
 
 **边界与注意**
 
@@ -972,7 +968,7 @@ I've seen... 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#332 Columns and Lights / 程序化地下柱廊 raymarch、#883 [SIG15] Eve Arrives / [SIG15] Eve Arrives 是一个程序化自然地形或...、#726 ValleyRace / 面向速度感的多 pass 程序场景、#596 Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader
+#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#332 Columns and Lights / 程序化地下柱廊 raymarch、#726 ValleyRace / 面向速度感的多 pass 程序场景、#596 Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader
 
 **边界与注意**
 
@@ -1052,7 +1048,7 @@ Texel 可以当内存，实现命令行/文本屏幕状态机。；CRT 质感不
 
 **对照阅读**
 
-#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#883 [SIG15] Eve Arrives / [SIG15] Eve Arrives 是一个程序化自然地形或...、#595 Elephant / 复杂的 procedural SDF 象群场景、#726 ValleyRace / 面向速度感的多 pass 程序场景
+#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#595 Elephant / 复杂的 procedural SDF 象群场景、#726 ValleyRace / 面向速度感的多 pass 程序场景
 
 **边界与注意**
 
@@ -1090,7 +1086,7 @@ Image + Common。Common 里放旋转、随机哈希、面板/太阳能板/六边
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#879 Space Race / 大型单 pass 太空赛车 raymarch shader、#115 Greek Temple / 程序希腊神庙场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景
+#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#879 Space Race / 大型单 pass 太空赛车 raymarch shader、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景
 
 **边界与注意**
 
@@ -1241,7 +1237,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#545 M-O (from Wall-E) / 无贴图 SDF 角色场景、#678 Piano / 用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的硬表面场景、#230 Abstract Terrain Objects / 抽象科幻地形装置 shader、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景
+#545 M-O (from Wall-E) / 无贴图 SDF 角色场景、#678 Piano / 用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的硬表面场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#230 Abstract Terrain Objects / 抽象科幻地形装置 shader
 
 **边界与注意**
 
@@ -1278,7 +1274,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#115 Greek Temple / 程序希腊神庙场景、#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市、#678 Piano / 用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的硬表面场景、#332 Columns and Lights / 程序化地下柱廊 raymarch
+#115 Greek Temple / 程序希腊神庙场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市、#678 Piano / 用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的硬表面场景
 
 **边界与注意**
 
@@ -1315,7 +1311,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#115 Greek Temple / 程序希腊神庙场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#883 [SIG15] Eve Arrives / [SIG15] Eve Arrives 是一个程序化自然地形或...
+#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景
 
 **边界与注意**
 
@@ -1390,7 +1386,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#115 Greek Temple / 程序希腊神庙场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#726 ValleyRace / 面向速度感的多 pass 程序场景、#883 [SIG15] Eve Arrives / [SIG15] Eve Arrives 是一个程序化自然地形或...
+#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#726 ValleyRace / 面向速度感的多 pass 程序场景
 
 **边界与注意**
 
@@ -1428,7 +1424,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 
 **对照阅读**
 
-#883 [SIG15] Eve Arrives / [SIG15] Eve Arrives 是一个程序化自然地形或...、#545 M-O (from Wall-E) / 无贴图 SDF 角色场景、#673 Matroshka! / 音频生成或音画同步、#524 The Popular Shader / demoscene 风格的机器人舞台 shader
+#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#545 M-O (from Wall-E) / 无贴图 SDF 角色场景、#673 Matroshka! / 音频生成或音画同步、#524 The Popular Shader / demoscene 风格的机器人舞台 shader
 
 **边界与注意**
 
@@ -1508,7 +1504,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 
 **对照阅读**
 
-#596 Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader、#726 ValleyRace / 面向速度感的多 pass 程序场景、#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景
+#596 Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader、#726 ValleyRace / 面向速度感的多 pass 程序场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市
 
 **边界与注意**
 
@@ -1588,7 +1584,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 
 **对照阅读**
 
-#883 [SIG15] Eve Arrives / [SIG15] Eve Arrives 是一个程序化自然地形或...、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#665 On the salt lake / 单 pass SDF 人物步行动画、#726 ValleyRace / 面向速度感的多 pass 程序场景
+#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#665 On the salt lake / 单 pass SDF 人物步行动画、#726 ValleyRace / 面向速度感的多 pass 程序场景
 
 **边界与注意**
 
@@ -1626,7 +1622,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 
 **对照阅读**
 
-#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市、#883 [SIG15] Eve Arrives / [SIG15] Eve Arrives 是一个程序化自然地形或...、#545 M-O (from Wall-E) / 无贴图 SDF 角色场景、#595 Elephant / 复杂的 procedural SDF 象群场景
+#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市、#545 M-O (from Wall-E) / 无贴图 SDF 角色场景、#595 Elephant / 复杂的 procedural SDF 象群场景
 
 **边界与注意**
 
@@ -1737,7 +1733,7 @@ Buffer A 负责真正的 raymarch。distfunc 先按 z 轴扭曲坐标，把平�
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#883 [SIG15] Eve Arrives / [SIG15] Eve Arrives 是一个程序化自然地形或...、#332 Columns and Lights / 程序化地下柱廊 raymarch、#865 Rainy London / 太空、星云或天体视觉效果
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#332 Columns and Lights / 程序化地下柱廊 raymarch、#865 Rainy London / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -1774,7 +1770,7 @@ Voronoi 最近点可以给对象 id，次近距离差可以给街道/边界。�
 
 **对照阅读**
 
-#332 Columns and Lights / 程序化地下柱廊 raymarch、#883 [SIG15] Eve Arrives / [SIG15] Eve Arrives 是一个程序化自然地形或...、#500 Venice / 夜间运河城市 SDF 场景、#85 Skyline / 程序化 SDF 城市生成器
+#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#332 Columns and Lights / 程序化地下柱廊 raymarch、#500 Venice / 夜间运河城市 SDF 场景、#85 Skyline / 程序化 SDF 城市生成器
 
 **边界与注意**
 
@@ -1812,7 +1808,7 @@ Matroshka! 是一个以程序几何为核心的三维 shader。代码结构属�
 
 **对照阅读**
 
-#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#836 You Are Here / 程序化沙发静物场景、#883 [SIG15] Eve Arrives / [SIG15] Eve Arrives 是一个程序化自然地形或...、#960 I've seen... / 太空、星云或天体视觉效果
+#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#836 You Are Here / 程序化沙发静物场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#960 I've seen... / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -1850,7 +1846,7 @@ Rainy London 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#960 I've seen... / 太空、星云或天体视觉效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#883 [SIG15] Eve Arrives / [SIG15] Eve Arrives 是一个程序化自然地形或...
+#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#960 I've seen... / 太空、星云或天体视觉效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
 
 **边界与注意**
 

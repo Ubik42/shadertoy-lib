@@ -41,8 +41,8 @@
 | #565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s... | 已深读，可直接学习（reviewed_visual_and_code_restricted） | 一个带时间重投影的四元数 Julia path tracing shader。它用 z^3+c 迭代和导数传播得到分形距离估计，叠加 orbit trap 与切割平面塑造表面，再通过三次漫反射 bounce 和历史帧累积得到柔和 GI。 | [doc](../../../deep-generated/shaders/3tsyzl-Julia_-_Quaternion_3.md) |
 | #698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械... | 已深读，可直接学习（reviewed_visual_and_code） | Polyhedral Gears 可作为“在球面拓扑上铺设机械细节”的参考。复刻不必一开始照搬 884 行完整源码，可以先做：icosahedron 折叠坐标、一个可旋转齿轮 SDF、球面裁剪、对象 ID 材质；再逐步补小齿轮、软阴影、环… | [doc](../../../deep-generated/shaders/lt3cz7-Polyhedral_Gears.md) |
 | #875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马 | 已深读，可直接学习（reviewed_visual_and_code_kleinian_path_traced_feedback） | 一个带路径追踪积累的 Kleinian 分形海马。Buffer A 对分形距离场做多次采样、景深和直接光阴影，Image pass 再把累积结果 tone map 成柔焦的粉紫分形照片效果。 | [doc](../../../deep-generated/shaders/Ns2fzy-Kleinian_Seahorse.md) |
+| #915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader | 已深读，可直接学习（reviewed_visual_and_code_geodesic_voronoi_sphere） | 一个把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader。它先在 Buffer A 生成三角网格 Voronoi 数据，再在 Image pass 中用二十面体折叠把局部图案铺到球面，最后通过 SDF 布尔/圆角运算塑造装… | [doc](../../../deep-generated/shaders/fdGfW1-HardSurface_Sphere_2_.md) |
 | #438 Portal 1 / 把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起... | 已深读，可直接学习（reviewed_visual_and_code） | 一个把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起来的 portal shader。它先渲染荒漠地形与天空，再用门框反射和屏幕空间递归映射制造 Escher 式无限嵌套。 | [doc](../../../deep-generated/shaders/tl3GW2-Portal_1.md) |
-| #567 Escher's prentententoonstelling / Escher Droste 画廊 shader | 已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_4） | 一个 Escher Droste 画廊 shader。它先用 SDF 搭出画廊建筑，再把屏幕 uv 经过复平面旋转缩放变形和 256 倍 Droste 折返，并在击中画中画区域时继续放大 uv，制造画廊嵌套自身的视觉循环。 | [doc](../../../deep-generated/shaders/Mdf3zM-Escher_s_prentententoonstelling.md) |
 
 ### 横向比较顺序
 
@@ -56,12 +56,12 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #915 HardSurface Sphere [2] / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | HardSurface Sphere [2] 是一个以程序几何为核心的三维 shader。代码结构属于 buffer + image，主要技术线索包括 SDF / distance field、procedural noise / fbm… | [doc](../../../deep-generated/shaders/fdGfW1-HardSurface_Sphere_2_.md) |
 | #728 Quadtree Truchet / 程序化自然地形或植被场景 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Quadtree Truchet 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、Vo… | [doc](../../../deep-generated/shaders/4t3BW4-Quadtree_Truchet.md) |
 | #709 Mandelbrot - smooth / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Mandelbrot - smooth 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测… | [doc](../../../deep-generated/shaders/4df3Rn-Mandelbrot_-_smooth.md) |
 | #950 Möbius balls / Möbius balls 是一个以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Möbius balls 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / f… | [doc](../../../deep-generated/shaders/ldl3zr-M_bius_balls.md) |
 | #758 [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | [Inércia 2022] Energetic Flyby 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal it… | [doc](../../../deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md) |
 | #857 Server Room / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Server Room 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedur… | [doc](../../../deep-generated/shaders/MdySzc-Server_Room.md) |
+| #880 fractal pulse / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | fractal pulse 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding… | [doc](../../../deep-generated/shaders/MlsfR4-fractal_pulse.md) |
 
 本章学习目标：学习少量公式如何通过坐标变换放大成复杂结构。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：已深读 78，结构化草稿 14，其他生成/未知 0
+- 整理质量：已深读 79，结构化草稿 13，其他生成/未知 0
 
 高频辅助技术：
 
@@ -80,15 +80,15 @@
 | 技术实现/运行能力/可完整预览 | 89 |
 | 技术实现/几何生成/SDF_Raymarching | 84 |
 | 技术实现/程序信号/分形_空间折叠 | 75 |
-| 技术实现/渲染与材质/法线_阴影_AO | 59 |
+| 技术实现/渲染与材质/法线_阴影_AO | 58 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 36 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 35 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 34 |
 | 技术实现/渲染与材质/体积渲染 | 26 |
 | 技术实现/运行能力/依赖外部媒体 | 24 |
-| 技术实现/后处理/Bloom_Glow | 23 |
 | 技术实现/程序信号/Hash_随机 | 22 |
+| 技术实现/后处理/Bloom_Glow | 22 |
 | 技术实现/音视频与输入/纹理采样 | 20 |
-| 技术实现/后处理/色调映射 | 17 |
+| 技术实现/后处理/抗锯齿 | 17 |
 
 ## 技术簇与合并阅读
 
@@ -103,7 +103,7 @@
 | #846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim... | 5 | 参考 | 分形 raymarch 前先用包围球裁剪，能显著减少空背景步数。；distance estimator 中同步维护导数尺度 dz，比单纯数值梯度更适合稳定 marching。；o… |
 | #750 Menger Sponge / 标准、清晰、可复用的 Menger Sponge raymar... | 3 | 教程 | 对有限物体先做外包盒求交，再在盒内 raymarch，可以减少空空间步进。；map() 返回 vec4(distance, occ, layer, extra)，能把几何、遮蔽和… |
 | #698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械... | 5 | 参考 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；先用空间折叠把球面区域归一到少数局部单元，再在局部坐标里画复杂零件。；用对偶多面体关系复用坐标系，避免为 pe… |
-| #915 HardSurface Sphere [2] / 以程序几何为核心的三维 shader | 5 | 参考 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把最终调色、暗角、bloom、gamma 等放… |
+| #915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader | 5 | 参考 | 多 pass 可以把复杂图案预计算成数据场，再在主 pass 中当作几何参数读取。；球面程序纹理如果怕经纬度拉伸，可以考虑多面体折叠/基本域镜像，而不是直接用 spherical… |
 | #570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader | 4 | 核心 | Simplex grid 不只适合噪声，也可作为 3D Truchet tile 的空间剖分。；对四面体边/面构造局部 basis，可把标准 torus 对齐到任意 tile 连… |
 | #845 Rotating Structure / 高质量 distance field 空间变形样本 | 4 | 参考 | 重复网格可先在局部单元内建模，再用空间 deform 产生复杂整体结构。；map() 中变形后乘回 scale，是保持 sphere tracing 稳定的重要手法。；着色时同时… |
 
@@ -361,7 +361,7 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 
 **对照阅读**
 
-#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#915 HardSurface Sphere [2] / 以程序几何为核心的三维 shader、#713 Fractal Explorer / 太空、星云或天体视觉效果
+#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#713 Fractal Explorer / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -399,7 +399,7 @@ Polyhedral Gears 可作为“在球面拓扑上铺设机械细节”的参考。
 
 **对照阅读**
 
-#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader
+#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader
 
 **边界与注意**
 
@@ -437,7 +437,7 @@ Orbit trap 不只用于调色，也能让分形不同折叠区域产生稳定的
 
 **对照阅读**
 
-#134 Inside the mandelbulb II / CC0 的玻璃 Mandelbulb 内外边界渲染、#778 The cubitree / 分形方块树 raymarch、#915 HardSurface Sphere [2] / 以程序几何为核心的三维 shader、#695 Rhodium Fractalscape / 分形结构或迭代形体效果
+#134 Inside the mandelbulb II / CC0 的玻璃 Mandelbulb 内外边界渲染、#778 The cubitree / 分形方块树 raymarch、#695 Rhodium Fractalscape / 分形结构或迭代形体效果、#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader
 
 **边界与注意**
 
@@ -445,27 +445,27 @@ Orbit trap 不只用于调色，也能让分形不同折叠区域产生稳定的
 - 分形函数、采样函数和路径追踪结构混在一个 pass 内，改造时需要先拆清距离场、材质、采样三部分。
 - 源码中引用了多个作者的算法组件，复用到公开项目时要回查页面和注释里的原始来源。
 
-### #915 HardSurface Sphere [2] / 以程序几何为核心的三维 shader
+### #915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader
 
 - 原站：https://www.shadertoy.com/view/fdGfW1
 - 深读：[doc](../../../deep-generated/shaders/fdGfW1-HardSurface_Sphere_2_.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、Cubemap、纹理采样、Bloom_Glow
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_geodesic_voronoi_sphere）
+- 技术标签：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、Cubemap、纹理采样、抗锯齿
 - Pass/Input：pass buffer 1，common 1，image 1；input texture 2，buffer 1，cubemap 1；预览 完整可预览
 
 **为什么读它**
 
-HardSurface Sphere [2] 是一个以程序几何为核心的三维 shader。代码结构属于 buffer + image，主要技术线索包括 SDF / distance field、procedural noise / fbm、Voronoi / cellular、fractal iteration / folding。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 calcAngleOffset、calcLookAtMatrix、calcNormal、cellPoint、cmax 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader。它先在 Buffer A 生成三角网格 Voronoi 数据，再在 Image pass 中用二十面体折叠把局部图案铺到球面，最后通过 SDF 布尔/圆角运算塑造装甲板、缝隙、发光线和金属反射。适合学习球面铺装、程序 greeble 和多 pass 数据场驱动建模。
 
 **做法拆解**
 
-代码结构初判为 buffer + image，复杂度为 high。 主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：1076 - GLSL 字节数：24767 - 主要函数名：calcAngleOffset, calcLookAtMatrix, calcNormal, cellPoint, cmax, cmin, easeInOutBack, easeOutBack, easeSnap, effectMask, erot, fold, gridTransformation, gridTransformation2, hash2, iSphere, init, initTime, linearstep, mainImage, mul, pR, pReflect, primaryAxis, render, rotM, scaleM, sdBorder, sdTri, sdTriEdges, smax, smin, tFloor, tFract, transM, triTile, unlerp, vmax, vmin, vmul, voronoi - bufferReads: 0 - textureSamples: 6 - loops…
+这是 Common + Buffer A + Image 的多 pass shader。Common 提供时间 easing、primaryAxis 等基础函数；Buffer A 生成三角 Voronoi 数据贴图；Image pass 负责球面 SDF、raymarch、材质和最终背景。 - Buffer A 的 gridTransformation、gridTransformation2 用缩放、旋转、平移构造两层三角网格变换。第二层只在 tile == 0 时覆盖，制造大小层级不同的面板细节。 - voronoi 不是普通欧式点距离。它用 sdTriEdges 把点放进三角网格的 barycentric/edge 距离空间，第一遍找最近 cell，第二遍计算到 cell 边界的距离。 - Buffer A 输出 vec4(d, id, tile, mask)：d 是到边界距离，id 区分第一/第二层图案，tile 给三类面板状态，mask 来自输入纹理并影响金属度。 - Image pass 的 init 和 fold 建立二十面体域镜像。fold 反复把点反射进一个基本三角域，使一个局部图案能以类似 geodesic sphere 的方式铺满整个球面。 - pReflect 进一步把基本域切到更小的对称区域，再根据 p / dot(p, face) 投影到面片平面，用 uu/vv/ww 基向量得到局部 uv。 - map 先从 length(p)-2.0 得到基础球面，再读取 Buffer A 的 data。data.r 作为 border 距离，data.b 作为 tile 类型，data.g 作为 id…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。
+多 pass 可以把复杂图案预计算成数据场，再在主 pass 中当作几何参数读取。；球面程序纹理如果怕经纬度拉伸，可以考虑多面体折叠/基本域镜像，而不是直接用 spherical UV。；Voronoi 的输出距离可以进入 SDF 运算，成为缝隙、倒角、内嵌槽，而不只是颜色遮罩。；通道设计要有明确语义：distance、layer id、tile kind、material mask 分开放，后续建模和材质才好扩展。；背景若复用主体图案语言，可以增强作品完整度，但应降低对比度，避免抢主体。
 
 **学习动作**
 
@@ -475,17 +475,13 @@ HardSurface Sphere [2] 是一个以程序几何为核心的三维 shader。代�
 
 **对照阅读**
 
-#875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马、#857 Server Room / 分形结构或迭代形体效果、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...
+#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#159 Sphere Gears / 高度优化的球面齿轮 SDF shader、#875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000120-fdGfW1-HardSurface_Sphere_2_/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 calcAngleOffset、calcLookAtMatrix、calcNormal、cellPoint、cmax、cmin 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 结构复杂，Common、Buffer A 和 Image 之间的隐式通道契约较多，新手直接改容易破坏数据语义。
+- 它没有真实 mesh 或模型资源；硬表面细节来自 SDF 和数据场，适合程序造型，不适合直接替代可编辑建模资产。
+- 二十面体折叠能得到漂亮的对称铺装，但也会带来镜像重复，若要自然磨损或非对称结构需要额外随机层。
 
 ### #438 Portal 1 / 把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起...
 
@@ -859,7 +855,7 @@ Fractal Explorer 是一个太空、星云或天体视觉效果。代码结构属
 
 **对照阅读**
 
-#695 Rhodium Fractalscape / 分形结构或迭代形体效果、#80 Remnant X / 带音乐的分形机械飞行场景、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#915 HardSurface Sphere [2] / 以程序几何为核心的三维 shader
+#695 Rhodium Fractalscape / 分形结构或迭代形体效果、#80 Remnant X / 带音乐的分形机械飞行场景、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#778 The cubitree / 分形方块树 raymarch
 
 **边界与注意**
 
@@ -1541,7 +1537,7 @@ Menger 类场景的复杂度主要来自折叠和迭代，不需要资产。；�
 
 **对照阅读**
 
-#915 HardSurface Sphere [2] / 以程序几何为核心的三维 shader、#159 Sphere Gears / 高度优化的球面齿轮 SDF shader、#66 Taste of Noise 7 / 有机噪声形态实验、#845 Rotating Structure / 高质量 distance field 空间变形样本
+#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#159 Sphere Gears / 高度优化的球面齿轮 SDF shader、#66 Taste of Noise 7 / 有机噪声形态实验、#845 Rotating Structure / 高质量 distance field 空间变形样本
 
 **边界与注意**
 
@@ -2081,7 +2077,7 @@ Image + Sound 两个 pass。Image 里 gear 构造单个球面齿轮：先按时�
 
 **对照阅读**
 
-#915 HardSurface Sphere [2] / 以程序几何为核心的三维 shader、#80 Remnant X / 带音乐的分形机械飞行场景、#10 Fractal Land / 卡通化分形飞行场景、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...
+#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#80 Remnant X / 带音乐的分形机械飞行场景、#10 Fractal Land / 卡通化分形飞行场景、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...
 
 **边界与注意**
 
@@ -2885,7 +2881,7 @@ Server Room 是一个分形结构或迭代形体效果。代码结构属于 sing
 
 **对照阅读**
 
-#915 HardSurface Sphere [2] / 以程序几何为核心的三维 shader、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#66 Taste of Noise 7 / 有机噪声形态实验、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...
+#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#66 Taste of Noise 7 / 有机噪声形态实验、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...
 
 **边界与注意**
 
@@ -3323,7 +3319,7 @@ Image pass 只负责显示 Buffer A。Common 放 hash、平滑最小值和旋转
 
 **对照阅读**
 
-#915 HardSurface Sphere [2] / 以程序几何为核心的三维 shader、#728 Quadtree Truchet / 程序化自然地形或植被场景、#857 Server Room / 分形结构或迭代形体效果、#617 Lindenmayer Systems / 2D L-system 分形树 shader
+#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#728 Quadtree Truchet / 程序化自然地形或植被场景、#857 Server Room / 分形结构或迭代形体效果、#617 Lindenmayer Systems / 2D L-system 分形树 shader
 
 **边界与注意**
 
@@ -3593,7 +3589,7 @@ Mycorrhizae [294] 是一个以程序几何为核心的三维 shader。代码结�
 
 **对照阅读**
 
-#915 HardSurface Sphere [2] / 以程序几何为核心的三维 shader、#857 Server Room / 分形结构或迭代形体效果、#691 Impossible Ring / 极简不可能环 raymarch shader、#455 Warp speed / 极简的 warp speed shader
+#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#857 Server Room / 分形结构或迭代形体效果、#691 Impossible Ring / 极简不可能环 raymarch shader、#455 Warp speed / 极简的 warp speed shader
 
 **边界与注意**
 

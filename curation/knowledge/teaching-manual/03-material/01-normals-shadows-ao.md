@@ -41,14 +41,14 @@
 | #198 Screen Space Horizon GI / 基于屏幕空间 horizon integral 的多反弹 GI... | 已深读，可直接学习（reviewed_visual_and_code） | 一个基于屏幕空间 horizon integral 的多反弹 GI shader。它先生成 G-buffer，再沿屏幕方向用 bitmask 累积可见 horizon 角度贡献，最后通过时域累积降噪，在动态室内场景中展示彩色间接光。 | [doc](../../../deep-generated/shaders/dsGBzW-Screen_Space_Horizon_GI.md) |
 | #310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学... | 已深读，可直接学习（reviewed_visual_and_code_restricted） | 一个渐进式 Monte Carlo/path tracing 教学 shader。它用 SDF sphere tracing 找交点，用随机半球方向做多次反弹，并把每帧的一条路径累积到 buffer 中，最终在 image pass 里平… | [doc](../../../deep-generated/shaders/MsdGzl-Basic_Montecarlo.md) |
 | #475 stochastic path tracer v1 / 教学型随机路径追踪器 | 已深读，可直接学习（reviewed_visual_and_code） | 一个教学型随机路径追踪器。它把解析球体和 SDF 水面放在同一场景里，支持反射、折射、滤色、简单体散射和环境贴图，并通过 Buffer A progressive accumulation 降噪。 | [doc](../../../deep-generated/shaders/4ddcRn-stochastic_path_tracer_v1.md) |
+| #888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh... | 已深读，可直接学习（reviewed_visual_and_code_cheap_sdf_curvature） | 一个用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 shader。它先 raymarch 一个正弦扰动球，再用 5 tap/7 tap 的拉普拉斯近似得到曲率量，最后把曲率映射为颜色和等值线。适合学习 SDF 法线采样、曲率近似… | [doc](../../../deep-generated/shaders/Xts3WM-Cheap_curvature.md) |
 | #620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景 | 已深读，可直接学习（reviewed_visual_and_code） | Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析球体/盒体求交、程序化 emissive 方格、多跳粗糙反射和 temporal accumulation 生成彩色全局光照，再用深度场景深和硬件 blo… | [doc](../../../deep-generated/shaders/DstcWn-Raytraced_Rolling_Ball.md) |
-| #407 More spheres / 简单但完整的彩球 path tracer | 已深读，可直接学习（reviewed_visual_and_code） | 一个简单但完整的彩球 path tracer。它用解析球/平面求交生成大量随机球体，结合 DOF、motion blur、余弦半球采样和多次反弹，展示 path tracing 基础效果。 | [doc](../../../deep-generated/shaders/lsX3DH-More_spheres.md) |
 
 ### 横向比较顺序
 
 - 多 Pass 管线、反馈 Buffer 与时间累积：6 个。先读 #198 Screen Space Horizon GI / 基于屏幕空间 horizon integral 的多反弹 GI...、#220 Radiance Cascades 3D / 把 Radiance Cascades 思路扩展到 3D 的实...、#250 Path traced GI / 多 buffer path traced GI 实验，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 相机射线与解析几何求交：5 个。先读 #799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo、#426 GLSL smallpt / GLSL 版 smallpt path tracer、#823 Sphere - occlusion / Sphere - occlusion 相关的程序视觉效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- SDF 基元、布尔组合与 Raymarching：3 个。先读 #263 Soft Shadow Variation / raymarch 软阴影算法对照 shader、#888 Cheap curvature / 以程序几何为核心的三维 shader、#75 Wet stone / 程序化湿石材质/形体 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- SDF 基元、布尔组合与 Raymarching：3 个。先读 #263 Soft Shadow Variation / raymarch 软阴影算法对照 shader、#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...、#75 Wet stone / 程序化湿石材质/形体 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Hash、随机、噪声与 fBM：1 个。先读 #209 Bumped Sinusoidal Warp / 正弦反馈 warp 的 bump mapped 平面 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
 ### 下一批补写重点
@@ -57,7 +57,6 @@
 |---|---|---|---|
 | #220 Radiance Cascades 3D / 把 Radiance Cascades 思路扩展到 3D 的实... | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个把 Radiance Cascades 思路扩展到 3D 的实时全局光照实验。它用 cubemap pass 存储多级方向探针，再在主画面中把探针间接光、太阳直射、材质和反射合并，用 shader 展示多次反弹光照的近似方案。 | [doc](../../../deep-generated/shaders/X3XfRM-Radiance_Cascades_3D.md) |
 | #250 Path traced GI / 多 buffer path traced GI 实验 | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个多 buffer path traced GI 实验。它把命中位置、间接光重投影、直接光/体积雾合成和最终 bloom 分成不同 pass，只对 GI 部分做历史累积，以获得更锐利的实时全局光照结果。 | [doc](../../../deep-generated/shaders/Wt3XRX-Path_traced_GI.md) |
-| #888 Cheap curvature / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Cheap curvature 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance fie… | [doc](../../../deep-generated/shaders/Xts3WM-Cheap_curvature.md) |
 | #823 Sphere - occlusion / Sphere - occlusion 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Sphere - occlusion 是一个Sphere - occlusion 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / … | [doc](../../../deep-generated/shaders/4djSDy-Sphere_-_occlusion.md) |
 
 本章学习目标：掌握估算法线、漫反射、镜面、软阴影、环境遮蔽和补光。
@@ -68,7 +67,7 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 5，核心 4
 - 预览能力：完整可预览 14，视觉可预览 1
-- 整理质量：已深读 11，结构化草稿 2，其他生成/未知 2
+- 整理质量：已深读 12，结构化草稿 1，其他生成/未知 2
 
 高频辅助技术：
 
@@ -80,10 +79,10 @@
 | 技术实现/几何生成/解析几何求交 | 9 |
 | 技术实现/渲染与材质/路径追踪 | 9 |
 | 技术实现/状态与模拟/反馈 Buffer | 9 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 8 |
 | 技术实现/运行能力/依赖外部媒体 | 8 |
 | 技术实现/状态与模拟/多 Pass 管线 | 8 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 7 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 7 |
 | 技术实现/程序信号/Hash_随机 | 6 |
 | 技术实现/状态与模拟/时间累积 | 6 |
 
@@ -123,7 +122,7 @@
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #263 Soft Shadow Variation / raymarch 软阴影算法对照 shader | 3 | 教程 | 算法 demo 场景应尽量简单，方便看出阴影误差而不是被材质干扰。；保存前一次 march 距离，可以用很低成本改进软阴影最接近点估计。；对照模式用时间切换，适合录制或肉眼比较。… |
-| #888 Cheap curvature / 以程序几何为核心的三维 shader | 3 | 教程 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；把外部纹理/音频/视频等输入当作可替换资源层。；法线、阴影、AO 与基础光照：掌握估算法线、漫反射、镜面、软阴… |
+| #888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh... | 3 | 教程 | SDF 曲率可以从邻域采样估计，不一定需要解析二阶导数。；如果已经在做四面体法线采样，可以顺便复用这些采样点构造低成本曲率指标。；5 tap/7 tap 的差别本质是成本与方向精… |
 | #75 Wet stone / 程序化湿石材质/形体 shader | 3 | 核心 | 随机大球减法是生成自然石块轮廓的有效办法。；粗 map 和细 map_detailed 分开，可兼顾速度和法线细节。；湿润材质主要靠高光、菲涅尔和暗部 AO，不只是颜色变深。 |
 
 ## 案例详解
@@ -196,7 +195,7 @@
 
 **对照阅读**
 
-#310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学...、#888 Cheap curvature / 以程序几何为核心的三维 shader、#75 Wet stone / 程序化湿石材质/形体 shader、#426 GLSL smallpt / GLSL 版 smallpt path tracer
+#310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学...、#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...、#75 Wet stone / 程序化湿石材质/形体 shader、#426 GLSL smallpt / GLSL 版 smallpt path tracer
 
 **边界与注意**
 
@@ -469,7 +468,7 @@ Sphere - occlusion 是一个Sphere - occlusion 相关的程序视觉效果。代
 
 **对照阅读**
 
-#888 Cheap curvature / 以程序几何为核心的三维 shader、#620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景、#799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo、#209 Bumped Sinusoidal Warp / 正弦反馈 warp 的 bump mapped 平面 shader
+#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...、#620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景、#799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo、#209 Bumped Sinusoidal Warp / 正弦反馈 warp 的 bump mapped 平面 shader
 
 **边界与注意**
 
@@ -481,27 +480,27 @@ Sphere - occlusion 是一个Sphere - occlusion 相关的程序视觉效果。代
 
 补写时先打开本地 GLSL 和预览结果，重点 核对 hash2、iPlane、mainImage、sphIntersect、sphOcclusion 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
-### #888 Cheap curvature / 以程序几何为核心的三维 shader
+### #888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...
 
 - 原站：https://www.shadertoy.com/view/Xts3WM
 - 深读：[doc](../../../deep-generated/shaders/Xts3WM-Cheap_curvature.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：3 / 教程，优先级 94
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、音乐 FFT、视频输入、Value_Perlin_Simplex 噪声
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cheap_sdf_curvature）
+- 技术标签：SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
 **为什么读它**
 
-Cheap curvature 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、simulation / iterative state。它还会采样 cubemap 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 curv、curv2、mainImage、map、march 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 shader。它先 raymarch 一个正弦扰动球，再用 5 tap/7 tap 的拉普拉斯近似得到曲率量，最后把曲率映射为颜色和等值线。适合学习 SDF 法线采样、曲率近似、调试可视化和基于几何微分量的材质控制。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；simulation: simulation / iterative state；texture-sampling: texture / media sampling。 - GLSL 行数：137 - GLSL 字节数：4183 - 主要函数名：curv, curv2, mainImage, map, march, mm2, norcurv - bufferReads: 0 - textureSamples: 2 - loops: 1 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 22 - lightingMentions: 1 - derivativeMentions: 2 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:cubemap /media/a/0681c014f6c88c356cf9c0394ffe015acc94ec1474924855f45d22c3e70b5785.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 curv、curv2、mainImage、map、march、mm2 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cub…
+这是单 Image pass，结构非常集中：map 定义扰动球，march 做 sphere tracing，norcurv/curv/curv2 估计曲率，mainImage 把曲率转成颜色和等值线。 - map 从 length(p)-1.0 的单位球开始，用 p.x += sin(p.y*4.0 + time + sin(p.z))*0.15 做低频扭动，再用三层嵌套 sin 加高频表面起伏。 - march 是标准 SDF marching：从相机 ro 沿 rd 累积距离，最多 80 步，命中阈值 0.001，最大距离 FAR=10.0。 - norcurv 使用四个四面体方向采样加中心点采样。四个偏移点既能组合出 normal，也能通过 t1+t2+t3+t4-4*map(p) 估计一个拉普拉斯型曲率量。 - curv 是单独的 5 tap 曲率函数，允许传入 epsilon 宽度；它和 norcurv 的曲率思路相同。 - curv2 是更准确的 7 tap 版本：沿 x/y/z 正负方向各采样一次，再减去 6 倍中心值。源码最后实际用 crv = curv2(pos, 0.01) 覆盖 norcurv 返回的曲率。 - 作者注释明确说明这里更准确地说是 SDF 的 Laplacian approximation，且是 mean curvature 相关的量，不是 Gaussian curvature。 - 着色中 clamp(crv*80.0,0.0,1.0) 控制颜色相位，曲率越高颜色越偏亮金/蓝；sin(crv*200.0) 再叠加等值线，让曲率变化以线条形式显现。 - 物体基础光照包含环境 c…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；把外部纹理/音频/视频等输入当作可替换资源层。；法线、阴影、AO 与基础光照：掌握估算法线、漫反射、镜面、软阴影、环境遮蔽和补光。；技术实现/几何生成/SDF_Raymarching
+SDF 曲率可以从邻域采样估计，不一定需要解析二阶导数。；如果已经在做四面体法线采样，可以顺便复用这些采样点构造低成本曲率指标。；5 tap/7 tap 的差别本质是成本与方向精度的取舍，教学时应并排比较。；曲率适合驱动边缘磨损、凹槽积尘、等值线、细节 mask、材质颜色或 stylized contour。；epsilon 是视觉尺度参数：太小会对噪声敏感，太大会抹平细节。
 
 **学习动作**
 
@@ -511,17 +510,13 @@ Cheap curvature 是一个以程序几何为核心的三维 shader。代码结构
 
 **对照阅读**
 
-#823 Sphere - occlusion / Sphere - occlusion 相关的程序视觉效果、#75 Wet stone / 程序化湿石材质/形体 shader、#209 Bumped Sinusoidal Warp / 正弦反馈 warp 的 bump mapped 平面 shader、#263 Soft Shadow Variation / raymarch 软阴影算法对照 shader
+#426 GLSL smallpt / GLSL 版 smallpt path tracer、#310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学...、#823 Sphere - occlusion / Sphere - occlusion 相关的程序视觉效果、#475 stochastic path tracer v1 / 教学型随机路径追踪器
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000122-Xts3WM-Cheap_curvature/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 curv、curv2、mainImage、map、march、mm2 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 这里的“curvature”是 SDF 拉普拉斯/平均曲率近似，不是完整的高斯曲率分析。
+- 对非理想 SDF、强噪声位移或距离场梯度不稳定区域，曲率值会变得很脏。
+- 多次额外采样会增加成本；复杂场景中需要选择性启用或降低分辨率。
 
 ### #620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景
 
@@ -667,7 +662,7 @@ Image pass 维护 SPH 27 个球。每一秒用 spI = floor(mod(time, float(SPH))
 
 **对照阅读**
 
-#209 Bumped Sinusoidal Warp / 正弦反馈 warp 的 bump mapped 平面 shader、#888 Cheap curvature / 以程序几何为核心的三维 shader、#263 Soft Shadow Variation / raymarch 软阴影算法对照 shader、#310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学...
+#209 Bumped Sinusoidal Warp / 正弦反馈 warp 的 bump mapped 平面 shader、#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...、#263 Soft Shadow Variation / raymarch 软阴影算法对照 shader、#310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学...
 
 **边界与注意**
 
@@ -705,7 +700,7 @@ W(vec2 p) 是核心 warp：坐标先放大，然后三轮叠加 cos(p.yx*3...) �
 
 **对照阅读**
 
-#75 Wet stone / 程序化湿石材质/形体 shader、#823 Sphere - occlusion / Sphere - occlusion 相关的程序视觉效果、#888 Cheap curvature / 以程序几何为核心的三维 shader、#799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo
+#75 Wet stone / 程序化湿石材质/形体 shader、#823 Sphere - occlusion / Sphere - occlusion 相关的程序视觉效果、#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...、#799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo
 
 **边界与注意**
 

@@ -8,73 +8,70 @@ source_url: https://www.shadertoy.com/view/fdGfW1
 local_folder: assets/love-top-1000/000120-fdGfW1-HardSurface_Sphere_2_
 thumbnail: assets/love-top-1000/000120-fdGfW1-HardSurface_Sphere_2_/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_geodesic_voronoi_sphere
 draft_source: curation/generated/shaders/fdGfW1-HardSurface_Sphere_2_.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：HardSurface Sphere [2] 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例；abstract-pattern: 抽象图案 / 程序纹理。
+缩略图是一颗漂浮在灰白背景中的硬表面球体。球面不是普通贴图，而是被切成大量三角、六边形和不规则面板：白色装甲块有厚度，缝隙里露出深色底层，局部有青绿色发光线条，外侧背景还有同源的几何纹样做呼应。
 
-原始标签包括：voronoi, geodesic。
-
-原始描述线索：Tiling the sphere with triangle voronoi patterns, polished version of [url]https://www.shadertoy.com/view/fsKBRR[/url]
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+从学习角度看，它应放在“球面域折叠 + 三角 Voronoi + SDF greeble/硬表面”的组合章节。它的独特之处不是“在球上画 Voronoi”，而是先构造可重复的二值/距离数据场，再把该数据场映射回二十面体折叠后的球面基本域，用距离场运算真正改变表面高度和缝隙。
 
 ## 代码理解
 
-代码结构初判为 buffer + image，复杂度为 high。
+这是 Common + Buffer A + Image 的多 pass shader。Common 提供时间 easing、`primaryAxis` 等基础函数；Buffer A 生成三角 Voronoi 数据贴图；Image pass 负责球面 SDF、raymarch、材质和最终背景。
 
-主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
-
-- GLSL 行数：1076
-- GLSL 字节数：24767
-- 主要函数名：`calcAngleOffset`, `calcLookAtMatrix`, `calcNormal`, `cellPoint`, `cmax`, `cmin`, `easeInOutBack`, `easeOutBack`, `easeSnap`, `effectMask`, `erot`, `fold`, `gridTransformation`, `gridTransformation2`, `hash2`, `iSphere`, `init`, `initTime`, `linearstep`, `mainImage`, `mul`, `pR`, `pReflect`, `primaryAxis`, `render`, `rotM`, `scaleM`, `sdBorder`, `sdTri`, `sdTriEdges`, `smax`, `smin`, `tFloor`, `tFract`, `transM`, `triTile`, `unlerp`, `vmax`, `vmin`, `vmul`, `voronoi`
-
-- bufferReads: 0
-- textureSamples: 6
-- loops: 9
-- noiseMentions: 5
-- raymarchMentions: 0
-- sdfMentions: 12
-- lightingMentions: 1
-- derivativeMentions: 0
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 1:cubemap /media/a/793a105653fbdadabdc1325ca08675e1ce48ae5f12e37973829c87bea4be3232.png<br>0:buffer /media/previz/buffer00.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | 1:texture /media/a/0a40562379b63dfb89227e6d172f39fdce9022cba76623f1054a2c83d6c0ba5d.png<br>0:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | 0:4dXGR8 |
-| Common | common | `common.glsl` | - | - |
+- Buffer A 的 `gridTransformation`、`gridTransformation2` 用缩放、旋转、平移构造两层三角网格变换。第二层只在 `tile == 0` 时覆盖，制造大小层级不同的面板细节。
+- `voronoi` 不是普通欧式点距离。它用 `sdTriEdges` 把点放进三角网格的 barycentric/edge 距离空间，第一遍找最近 cell，第二遍计算到 cell 边界的距离。
+- Buffer A 输出 `vec4(d, id, tile, mask)`：`d` 是到边界距离，`id` 区分第一/第二层图案，`tile` 给三类面板状态，`mask` 来自输入纹理并影响金属度。
+- Image pass 的 `init` 和 `fold` 建立二十面体域镜像。`fold` 反复把点反射进一个基本三角域，使一个局部图案能以类似 geodesic sphere 的方式铺满整个球面。
+- `pReflect` 进一步把基本域切到更小的对称区域，再根据 `p / dot(p, face)` 投影到面片平面，用 `uu/vv/ww` 基向量得到局部 `uv`。
+- `map` 先从 `length(p)-2.0` 得到基础球面，再读取 Buffer A 的 `data`。`data.r` 作为 border 距离，`data.b` 作为 tile 类型，`data.g` 作为 id，`data.a` 作为 mask。
+- 表面造型不是位移贴图，而是把 `border` 和 `length(p)-r` 放进二维距离构造 `p2`，再用 `smin`、`smax`、`cmin`、`cmax` 做面板斜边、凹槽、切角和内缩。
+- `ito` 根据时间和 tile 类型改变半径，形成局部装甲块呼吸/弹出的感觉；`tile == 1` 时还会生成青绿色 emissive 线条。
+- `metallic` 由边界距离和 mask 决定。夜间模式下还会用 cubemap `iChannel1` 的反射颜色强化金属感；普通模式则以灰白装甲和青绿补光为主。
+- 背景也复用了 Buffer A 数据：屏幕坐标转成极坐标后经过 `triTile`，再采样同一张数据贴图画出淡青色几何纹样，让主体和背景属于同一套设计语言。
+- raymarch 先用 `iSphere` 做包围球求交，只对可能命中球的光线进入最多 100 步 marching，这对复杂 SDF 面板非常重要。
 
 ## 重写简介
 
-HardSurface Sphere [2] 是一个以程序几何为核心的三维 shader。代码结构属于 buffer + image，主要技术线索包括 SDF / distance field、procedural noise / fbm、Voronoi / cellular、fractal iteration / folding。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader。它先在 Buffer A 生成三角网格 Voronoi 数据，再在 Image pass 中用二十面体折叠把局部图案铺到球面，最后通过 SDF 布尔/圆角运算塑造装甲板、缝隙、发光线和金属反射。适合学习球面铺装、程序 greeble 和多 pass 数据场驱动建模。
+
+## 教学拆解
+
+建议按五个层级学习：
+
+1. 先只看 Buffer A，把它当作“面板设计图”。红色距离、id、tile、mask 这些通道不是颜色，而是后续建模要读取的参数。
+2. 再看三角 Voronoi。普通 Voronoi 用点到点距离划分 cell；这里用三角边界距离和 `sdBorder` 得到适合三角网格的边线，天然更接近 geodesic/科幻面板。
+3. 再看球面域折叠。`fold` 把空间折进二十面体基本域，局部 `uv` 只需要定义一次，就能镜像铺满球面，避免直接在球面经纬度上出现极点拉伸。
+4. 再看 SDF 面板塑形。`border` 不是颜色边线，而是用于构造距离场的输入；用它可以挖缝、推高板块、做倒角和切角，这是“图案变几何”的关键。
+5. 最后看材质与背景统一。青绿 emissive、cubemap 金属反射、背景几何纹样都来自同一套面板数据，作品因此不会像“球体 + 随机背景”。
+
+一个好的练习路径是：先把 Buffer A 直接显示出来确认通道语义；再把 Image pass 中的 `d` 简化为 `length(p)-2.0` 看裸球；然后逐步打开 border 挖槽、tile 分支、emissive 和 metallic。这样能清楚看到数据场如何一步步变成硬表面造型。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 多 pass 可以把复杂图案预计算成数据场，再在主 pass 中当作几何参数读取。
+- 球面程序纹理如果怕经纬度拉伸，可以考虑多面体折叠/基本域镜像，而不是直接用 spherical UV。
+- Voronoi 的输出距离可以进入 SDF 运算，成为缝隙、倒角、内嵌槽，而不只是颜色遮罩。
+- 通道设计要有明确语义：distance、layer id、tile kind、material mask 分开放，后续建模和材质才好扩展。
+- 背景若复用主体图案语言，可以增强作品完整度，但应降低对比度，避免抢主体。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000120-fdGfW1-HardSurface_Sphere_2_/thumbnail.jpg
-- large shader; manual follow-up recommended
+- 结构复杂，Common、Buffer A 和 Image 之间的隐式通道契约较多，新手直接改容易破坏数据语义。
+- 它没有真实 mesh 或模型资源；硬表面细节来自 SDF 和数据场，适合程序造型，不适合直接替代可编辑建模资产。
+- 二十面体折叠能得到漂亮的对称铺装，但也会带来镜像重复，若要自然磨损或非对称结构需要额外随机层。
+- 面板质量依赖 Buffer A 分辨率和采样，极近距离会暴露图案数据场的精度限制。
+- AA、复杂 SDF、cubemap 反射和多 pass 会增加成本；移动端预览需要降级采样和步数。
 
-## 后续复查重点
+## 二次复查记录
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/fdGfW1-HardSurface_Sphere_2_.md`
-- Local folder: `assets/love-top-1000/000120-fdGfW1-HardSurface_Sphere_2_`
-- Thumbnail: `assets/love-top-1000/000120-fdGfW1-HardSurface_Sphere_2_/thumbnail.jpg`
+- 复查日期：2026-07-07
+- 队列原因：优先级 94；它是 top 1000 中硬表面/球面铺装/程序 greeble 结合度很高的案例，适合补进教学手册的几何生成章节。
+- 视觉复查：灰白装甲球体，球面有三角 Voronoi 面板、深色凹槽和青绿色发光线；背景有淡青几何纹样。
+- Pass / 状态结构：Common + Buffer A + Image。Image 输入 Buffer A 和 cubemap；Buffer A 输入两张纹理作为 hash/mask 资源。
+- 源码关键点：Buffer A 的 `voronoi` 输出 `d/id/tile/mask`；Image 的 `fold` 和 `pReflect` 做二十面体基本域；`map` 读取数据场并用 SDF 运算生成面板厚度、缝隙、emissive 和 metallic。
+- 资源判断：没有模型资源；主体球和装甲细节均由程序距离场生成。外部资源包括 cubemap、hash/噪声纹理和 mask 纹理。
+- 后续可扩展笔记：拆成“triangle Voronoi data field”“icosahedral domain folding”“SDF greeble from texture channels”“multi-pass procedural hard surface”四个教学条目。
