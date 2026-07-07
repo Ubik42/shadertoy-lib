@@ -5,31 +5,31 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Queued records: 421
+- Queued records: 419
 - P0: 0
-- P1: 109
-- P2: 312
+- P1: 105
+- P2: 314
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 109 |
-| P2 | 312 |
+| P1 | 105 |
+| P2 | 314 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
 | complex-technique | 308 |
-| multi-pass-feedback | 229 |
+| multi-pass-feedback | 227 |
 | top-200-audit | 200 |
-| second-pass-reviewed | 173 |
-| preview-capability-gap | 135 |
+| second-pass-reviewed | 176 |
+| preview-capability-gap | 133 |
 | media-runtime-audit | 123 |
-| interaction-audit | 73 |
 | missing-media | 73 |
+| interaction-audit | 71 |
 | rights-risk-review | 36 |
 | preview-or-render-issue | 25 |
 
@@ -68,7 +68,6 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 48 | [Where the River Goes (+ PostFX)<br>程序水体与波浪效果](../curation/deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md) | XdG3zd | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs second-pass explanation. |
 | P1 | 46 | [Screen Space Horizon GI<br>基于屏幕空间 horizon integral 的多反弹 GI...](../curation/deep-generated/shaders/dsGBzW-Screen_Space_Horizon_GI.md) | dsGBzW | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 198).<br>Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation. |
 | P1 | 46 | [Favela<br>“六边形网格里的等距城市生成器”](../curation/deep-generated/shaders/ldGcDh-Favela.md) | ldGcDh | media-runtime-audit, missing-media, preview-capability-gap, rights-risk-review | Preview capability is missing-media.<br>1 missing media input(s).<br>Uses music/musicstream FFT input. |
-| P1 | 46 | [Commodore 64<br>在 Shadertoy buffer 中实现的简化 Commo...](../curation/deep-generated/shaders/Xs3XW4-Commodore_64.md) | Xs3XW4 | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 46 | [Orbital Flights<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/4lVGRy-Orbital_Flights.md) | 4lVGRy | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Simulation / fluid topic needs second-pass explanation. |
 | P1 | 46 | [Towers of Life<br>把 Conway's Game of Life 历史堆叠成三维...](../curation/deep-generated/shaders/MsXfRH-Towers_of_Life.md) | MsXfRH | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 46 | [Aurora Explorer [re]<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/4dtSzX-Aurora_Explorer_re_.md) | 4dtSzX | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Simulation / fluid topic needs second-pass explanation. |
@@ -80,8 +79,6 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 44 | [[2TC 15] Mystery Mountains<br>极限压缩的程序化山脉 shader](../curation/deep-generated/shaders/llsGW7-_2TC_15_Mystery_Mountains.md) | llsGW7 | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 73).<br>Preview capability is missing-media.<br>1 missing media input(s). |
 | P1 | 44 | [Mountains<br>程序山脉/森林海岸地形 shader](../curation/deep-generated/shaders/4slGD4-Mountains.md) | 4slGD4 | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 150).<br>Preview capability is missing-media.<br>1 missing media input(s). |
 | P1 | 44 | [Synaptic<br>3D 粒子反馈光轨 shader](../curation/deep-generated/shaders/MdG3Dd-Synaptic.md) | MdG3Dd | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 156).<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
-| P1 | 44 | [Handwritten Digit Recognizer CNN<br>把手写数字识别 CNN 搬进 Shadertoy 的交互 sh...](../curation/deep-generated/shaders/msVXWD-Handwritten_Digit_Recognizer_CNN.md) | msVXWD | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 183).<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
-| P1 | 44 | [Interactive Shoal of fish<br>交互式二维鱼群 shader](../curation/deep-generated/shaders/ldd3DB-Interactive_Shoal_of_fish.md) | ldd3DB | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 190).<br>Simulation / fluid topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 44 | [[4k] The vanishing of Ashlar<br>[4k] The vanishing of Ashlar 是一...](../curation/deep-generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md) | 3sBBRK | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Path tracing / ray tracing topic needs second-pass explanation. |
 | P1 | 43 | [vt220 coding at night edition<br>复古 VT220 夜间编码 shader](../curation/deep-generated/shaders/XdtfzX-vt220_coding_at_night_edition.md) | XdtfzX | multi-pass-feedback, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 187).<br>Deep status needs follow-up: reviewed_code_preview_limited.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 43 | [Refractive Polyhedron<br>以折射多面体为主体的玻璃感 shader](../curation/deep-generated/shaders/DtjSWh-Refractive_Polyhedron.md) | DtjSWh | multi-pass-feedback, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 189).<br>Deep status needs follow-up: reviewed_code_preview_failed.<br>Multi-pass feedback or two-plus buffer passes. |
@@ -117,5 +114,8 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 40 | [Cloudy Terrain<br>体积树林和云层的地形飞行场景](../curation/deep-generated/shaders/MdlGW7-Cloudy_Terrain.md) | MdlGW7 | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 93).<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P1 | 40 | [Fires<br>二维程序火焰对照实验](../curation/deep-generated/shaders/XsXSWS-Fires.md) | XsXSWS | complex-technique, top-200-audit | Top 200 liked corpus audit candidate (sequence 97).<br>Simulation / fluid topic needs second-pass explanation.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P1 | 40 | [Magnetismic<br>扭曲磁场感的体积云 shader](../curation/deep-generated/shaders/XlB3zV-Magnetismic.md) | XlB3zV | complex-technique, top-200-audit | Top 200 liked corpus audit candidate (sequence 112).<br>Simulation / fluid topic needs second-pass explanation.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| ... | ... | ... | ... | ... | 341 more in JSON report |
+| P1 | 40 | [Warping - procedural 1<br>经典二维域扭曲纹理](../curation/deep-generated/shaders/4s23zz-Warping_-_procedural_1.md) | 4s23zz | complex-technique, top-200-audit | Top 200 liked corpus audit candidate (sequence 117).<br>Simulation / fluid topic needs second-pass explanation.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P1 | 40 | [English Lane<br>无限英式乡间小路场景系统](../curation/deep-generated/shaders/fsXXzX-English_Lane.md) | fsXXzX | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 119).<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P1 | 40 | [Bubble rings<br>用 stereographic projection 渲染 4...](../curation/deep-generated/shaders/WdB3Dw-Bubble_rings.md) | WdB3Dw | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 135).<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| ... | ... | ... | ... | ... | 339 more in JSON report |
 

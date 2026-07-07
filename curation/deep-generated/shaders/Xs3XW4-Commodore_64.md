@@ -50,6 +50,16 @@ Pass 结构如下：
 - 强依赖 keyboard texture，本地预览需要键盘输入支持。
 - 没有真实 C64 CPU/内存/硬件模拟，重点是交互终端和怀旧视觉。
 
+## 二次复查记录
+
+这个 shader 应该作为“buffer as terminal/VM state”的教学案例，而不是只按复古像素风分类。Buffer A 的 40x20 字符区是真正的显存，每个 texel 用 `vec4(char, fg, bg, extra)` 保存字符码和颜色；第 0 行 40 以后的位置则保存 `CURSOR`、`STATE` 等元数据。它把屏幕、光标、程序行、解释器状态都放进同一个反馈 buffer。
+
+状态机很小但结构完整：`STATE_READY` 处理键盘输入，`STATE_PRINT_READY` 输出提示符，`STATE_LISTING` 按行列出程序，`STATE_RUNNING` 逐行执行，`STATE_BREAK` 处理 ESC 中断。`parse()` 直接从字符屏幕读取当前行，识别 `LIST/RUN/GOTO/PRINT` 和行号存储；程序行被复制到 `LINE_ZERO + line` 起始的屏幕外存储区。它不是模拟 C64 CPU，而是在 fragment shader 里写了一个面向字符 buffer 的小解释器。
+
+Image pass 是纯显示层：硬编码 8x8 字模，按 40x20 网格把字符 texel 映射到屏幕像素，再用 C64 palette 选择前景/背景。这个分层非常适合教学：Buffer A 负责状态与输入，Image 负责字体和颜色。它也说明 shader UI/终端类项目的难点不在画字，而在如何把输入、编辑、滚动、持久状态和渲染解耦。
+
+迁移时可以保留“字符显存 + metadata 行 + 状态机 + bitmap font”的结构，用来做 shader 内控制台、代码编辑器、调试 overlay、文本冒险或小型脚本终端。真正要扩展语言能力时，应先重构 token 化和程序存储，不要继续在 `parse()` 里追加大量字符串判断。
+
 ## 后续复查重点
 
 - 在前端说明可输入 `10 PRINT "HELLO WORLD!"`、`20 GOTO 10`、`LIST`、`RUN`。

@@ -49,13 +49,13 @@ npm run taxonomy:build
 - `path-tracing` (104): Path Tracing / Ray Tracing
 - `postprocessing` (402): Postprocess / Image Filter
 - `multi-pass-feedback` (333): Multi-pass / Feedback
-- `simulation-fluid` (203): Simulation / Fluid State
+- `simulation-fluid` (204): Simulation / Fluid State
 - `patterns-geometry` (411): Patterns / Geometry / Tiling
 - `space-energy` (330): Space / Fire / Energy
 - `audio-sound` (219): Audio / Sound
 - `interaction-game-ui` (352): Interaction / Game / UI
 - `texture-media` (754): Texture / Media Sampling
 - `optimization-code-golf` (137): Optimization / Code Golf
-- `visual-composition` (660): Visual Composition / Style
+- `visual-composition` (661): Visual Composition / Style
 
 Indexed shader count: 1000

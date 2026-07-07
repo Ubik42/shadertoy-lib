@@ -71,7 +71,7 @@
 - 难度范围：3-5
 - 角色结构：进阶 18，参考 17，核心 16，教程 7，封顶 2
 - 预览能力：完整可预览 39，视觉可预览 18，媒体缺失 3
-- 整理质量：初次深读 60，二次复查 30，二次审计候选 60
+- 整理质量：初次深读 60，二次复查 31，二次审计候选 60
 
 高频辅助技术：
 
@@ -1111,7 +1111,7 @@ curl 存 alpha 通道，可以在同一个速度 buffer 中携带旋度信息。
 - 深读：[doc](../../../deep-generated/shaders/ldd3DB-Interactive_Shoal_of_fish.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、麦克风_摄像头、鼠标、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 

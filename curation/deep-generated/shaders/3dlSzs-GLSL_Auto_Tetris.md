@@ -59,6 +59,16 @@ GPU framebuffer Tetris 状态机 shader。它把每个 Tetris 棋盘压成 bit-p
 - 依赖 keyboard 和 mouse，自动截图只能验证默认运行状态，不能代表真实可玩性。
 - 首次预览初始化较慢，短 settle 会误判为黑屏。
 
+## 二次复查记录
+
+这个条目是“shader 里写离散游戏状态机”的高价值样本。Tetris 棋盘是 10x22，共 220 个格子；2022 版默认用 7 个 `uint` 存棋盘 bit，而不是直接用 220 个 int。Common 里把方块形状、旋转状态、动作编码、速度、AI 开关、数字字体和 bit 操作都集中起来，说明复杂交互 shader 必须先定义紧凑数据协议。
+
+Buffer A 是游戏逻辑核心。它按每个棋盘分配连续像素：数据像素保存压缩棋盘，逻辑像素保存当前位置、计时器、方块 ID、动作和分数。`load_mapbits()` 解包棋盘，`block_byid()` 装载当前方块，`check_block_at()` 做碰撞测试，`delete_line_at()` 清行，`data_action()` 执行写入，`player_AI_logic()` 决定下一步动作。注释里说“data pixels execute action，logic pixel check if action is valid”，这就是它避免同帧读写互相污染的关键分层。
+
+Buffer B 是输入和全局 UI 状态层。它从 keyboard texture 读方向键，把 left/right/down/rotate 编成逻辑动作；同时记录当前显示的主棋盘、左右滚动偏移、鼠标点击选择和 reset。Image pass 只负责把棋盘状态画成中央大棋盘与两侧小棋盘，用 `board_box`、`board_box_vz`、`PrintInt` 等函数显示格子、编号和统计。
+
+迁移时应学习它的“离散状态压缩 + 逻辑像素 + 数据像素 + UI 控制层”结构。这个模式适用于棋盘游戏、自动机批量模拟、迷宫、策略游戏和大规模小状态并行实验。真正要改成可维护工程时，需要把宏、动作枚举、棋盘布局和渲染比例单独生成或文档化，否则代码规模会迅速超过人工可读范围。
+
 ## 后续复查重点
 
 - 做一个专门的多 buffer 状态机知识条目，记录它的 220 bit 棋盘压缩方式。

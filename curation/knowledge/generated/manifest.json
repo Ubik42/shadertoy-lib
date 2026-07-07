@@ -467,7 +467,7 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 203
+        "count": 204
       },
       {
         "id": "patterns-geometry",
@@ -502,7 +502,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 660
+        "count": 661
       }
     ],
     "pass_types": [

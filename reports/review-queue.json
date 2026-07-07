@@ -5,27 +5,27 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 421,
+    "queued_count": 419,
     "p0": 0,
-    "p1": 109,
-    "p2": 312
+    "p1": 105,
+    "p2": 314
   },
   "counts_by_category": {
     "complex-technique": 308,
-    "multi-pass-feedback": 229,
+    "multi-pass-feedback": 227,
     "top-200-audit": 200,
-    "second-pass-reviewed": 173,
-    "preview-capability-gap": 135,
+    "second-pass-reviewed": 176,
+    "preview-capability-gap": 133,
     "media-runtime-audit": 123,
-    "interaction-audit": 73,
     "missing-media": 73,
+    "interaction-audit": 71,
     "rights-risk-review": 36,
     "preview-or-render-issue": 25
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 109,
-    "P2": 312
+    "P1": 105,
+    "P2": 314
   },
   "queue": [
     {
@@ -1934,58 +1934,6 @@
       "second_pass_reviewed": false
     },
     {
-      "id": "Xs3XW4",
-      "name": "Commodore 64",
-      "zh_subtitle": "在 Shadertoy buffer 中实现的简化 Commo...",
-      "author": "hubbe",
-      "likes": 134,
-      "sequence": 776,
-      "priority": "P1",
-      "score": 46,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xs3XW4",
-      "document_path": "curation/deep-generated/shaders/Xs3XW4-Commodore_64.md",
-      "local_folder": "assets/love-top-1000/000134-Xs3XW4-Commodore_64",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_c64_basic_keyboard",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "4lVGRy",
       "name": "Orbital Flights",
       "zh_subtitle": "太空、星云或天体视觉效果",
@@ -2575,102 +2523,6 @@
       "input_types": {
         "buffer": 4,
         "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "msVXWD",
-      "name": "Handwritten Digit Recognizer CNN",
-      "zh_subtitle": "把手写数字识别 CNN 搬进 Shadertoy 的交互 sh...",
-      "author": "kishimisu",
-      "likes": 277,
-      "sequence": 183,
-      "priority": "P1",
-      "score": 44,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 183).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/msVXWD",
-      "document_path": "curation/deep-generated/shaders/msVXWD-Handwritten_Digit_Recognizer_CNN.md",
-      "local_folder": "assets/love-top-1000/000277-msVXWD-Handwritten_Digit_Recognizer_CNN",
-      "render_sample": "artifacts/render-samples/msVXWD-Handwritten_Digit_Recognizer_CNN.png",
-      "deep_status": "reviewed_visual_and_code_mnist_cnn_shader_deep",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 9,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ldd3DB",
-      "name": "Interactive Shoal of fish",
-      "zh_subtitle": "交互式二维鱼群 shader",
-      "author": "iapafoto",
-      "likes": 272,
-      "sequence": 190,
-      "priority": "P1",
-      "score": 44,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 190).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ldd3DB",
-      "document_path": "curation/deep-generated/shaders/ldd3DB-Interactive_Shoal_of_fish.md",
-      "local_folder": "assets/love-top-1000/000272-ldd3DB-Interactive_Shoal_of_fish",
-      "render_sample": "artifacts/render-samples/ldd3DB-Interactive_Shoal_of_fish.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "water-terrain-nature",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
       },
       "missing_media_inputs": [],
       "rights_flags": [
@@ -5067,55 +4919,6 @@
       "second_pass_reviewed": false
     },
     {
-      "id": "3dlSzs",
-      "name": "GLSL Auto Tetris",
-      "zh_subtitle": "GPU framebuffer Tetris 状态机 shader",
-      "author": "morimea",
-      "likes": 149,
-      "sequence": 643,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3dlSzs",
-      "document_path": "curation/deep-generated/shaders/3dlSzs-GLSL_Auto_Tetris.md",
-      "local_folder": "assets/love-top-1000/000149-3dlSzs-GLSL_Auto_Tetris",
-      "render_sample": "artifacts/render-samples/3dlSzs-GLSL_Auto_Tetris.png",
-      "deep_status": "reviewed_visual_and_code_cc_by_nc_sa_keyboard_slow_preview",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "cc_by_nc_sa",
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "MdB3Dw",
       "name": "Analytical Motionblur 3D",
       "zh_subtitle": "Analytical Motionblur 3D 可作为“无需...",
@@ -7161,56 +6964,6 @@
       "input_types": {
         "buffer": 3,
         "texture": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Xs2cR1",
-      "name": "Super Shader GUI 98",
-      "zh_subtitle": "在 Shadertoy 内实现的 Win98 风格 GUI 框架",
-      "author": "P_Malin",
-      "likes": 200,
-      "sequence": 359,
-      "priority": "P2",
-      "score": 34,
-      "categories": [
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xs2cR1",
-      "document_path": "curation/deep-generated/shaders/Xs2cR1-Super_Shader_GUI_98.md",
-      "local_folder": "assets/love-top-1000/000200-Xs2cR1-Super_Shader_GUI_98",
-      "render_sample": "artifacts/render-samples/Xs2cR1-Super_Shader_GUI_98.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1,
-        "texture": 4
       },
       "missing_media_inputs": [],
       "rights_flags": [
@@ -14258,6 +14011,60 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "3dlSzs",
+      "name": "GLSL Auto Tetris",
+      "zh_subtitle": "GPU framebuffer Tetris 状态机 shader",
+      "author": "morimea",
+      "likes": 149,
+      "sequence": 643,
+      "priority": "P2",
+      "score": 28,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "rights-risk-review",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Rights/status flags require reuse caution.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/3dlSzs",
+      "document_path": "curation/deep-generated/shaders/3dlSzs-GLSL_Auto_Tetris.md",
+      "local_folder": "assets/love-top-1000/000149-3dlSzs-GLSL_Auto_Tetris",
+      "render_sample": "artifacts/render-samples/3dlSzs-GLSL_Auto_Tetris.png",
+      "deep_status": "reviewed_visual_and_code_cc_by_nc_sa_keyboard_slow_preview",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5,
+        "keyboard": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "cc_by_nc_sa",
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "wllczX",
       "name": "Phyllotaxes",
       "zh_subtitle": "Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...",
@@ -20370,6 +20177,58 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "msVXWD",
+      "name": "Handwritten Digit Recognizer CNN",
+      "zh_subtitle": "把手写数字识别 CNN 搬进 Shadertoy 的交互 sh...",
+      "author": "kishimisu",
+      "likes": 277,
+      "sequence": 183,
+      "priority": "P2",
+      "score": 20,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 183).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/msVXWD",
+      "document_path": "curation/deep-generated/shaders/msVXWD-Handwritten_Digit_Recognizer_CNN.md",
+      "local_folder": "assets/love-top-1000/000277-msVXWD-Handwritten_Digit_Recognizer_CNN",
+      "render_sample": "artifacts/render-samples/msVXWD-Handwritten_Digit_Recognizer_CNN.png",
+      "deep_status": "reviewed_visual_and_code_mnist_cnn_shader_deep",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 9,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "7lKSWW",
       "name": "Truchet + Kaleidoscope FTW",
       "zh_subtitle": "把 Truchet tile 和万花筒折叠结合的装饰 shader",
@@ -20407,6 +20266,55 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "ldd3DB",
+      "name": "Interactive Shoal of fish",
+      "zh_subtitle": "交互式二维鱼群 shader",
+      "author": "iapafoto",
+      "likes": 272,
+      "sequence": 190,
+      "priority": "P2",
+      "score": 20,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 190).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ldd3DB",
+      "document_path": "curation/deep-generated/shaders/ldd3DB-Interactive_Shoal_of_fish.md",
+      "local_folder": "assets/love-top-1000/000272-ldd3DB-Interactive_Shoal_of_fish",
+      "render_sample": "artifacts/render-samples/ldd3DB-Interactive_Shoal_of_fish.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "water-terrain-nature",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "tdjfDR",

@@ -34,3 +34,13 @@ Buffer A 内部实现了大量 UI 基础设施：矩形和边框绘制、位图�
 
 - 这是工程演示型 shader，代码量大且高度专用，复用前需要先抽出 UI 子系统。
 - 未见明确授权条款，先作为个人理解和技术索引资料保留。
+
+## 二次复查记录
+
+这个 shader 是“fragment shader 内即时 GUI”的完整工程样本。它的关键不只是画出了 Win98 风格窗口，而是实现了数据层、事件层、布局层、控件层和合成层。Common 给控件和数据分配固定 ID；Buffer A 用 `StoreVec4/LoadVec4` 在特定像素地址保存 bool、float、color、window rect、active control、mouse state 等持久数据。
+
+UIContext 是读代码的入口。每一帧先从上一帧 buffer 恢复上下文，计算鼠标是否按下、当前像素是否在控件视图里、是否已经被某个控件处理；控件函数如 checkbox、slider、button、color picker 会同时做 hit test、状态更新和绘制。Window 系统再处理标题栏、关闭、最小化、resize、滚动面板和层合成。
+
+一个很巧的点是输出颜色的 alpha 还承担语义编码。普通正 alpha 用作 premultiplied UI 合成；负 alpha 则用于表示窗口 canvas 坐标、窗口 ID、shadow 等额外信息。Image pass 调 `UI_Compose` 读取 UI buffer，把背景颜色/图片和 UI 层合成；如果命中图像窗口，还能根据写出的窗口内坐标采样外部图片或纹理。
+
+迁移时可以把它归纳为“固定地址状态数据库 + immediate-mode 控件调用 + buffer 合成”的架构。它适合研究 shader 内调参面板、演示 UI、无 DOM 控件和调试 overlay；真正复用时应先抽出 ID 分配、数据存储、布局和绘制基础函数，再针对当前项目保留少量控件，直接整体搬运会非常难维护。

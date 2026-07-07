@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:42:00.346Z",
+  "generated_at": "2026-07-07T16:44:55.984Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -24554,7 +24554,8 @@
         "simulation-fluid",
         "patterns-geometry",
         "interaction-game-ui",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "systems.shader-app-game-ui",
       "primary_chapter_title": "Shader 内应用、小游戏、GUI 与文字系统",
@@ -86228,6 +86229,7 @@
       "topics": [
         "raymarching-sdf",
         "multi-pass-feedback",
+        "simulation-fluid",
         "interaction-game-ui",
         "texture-media"
       ],
