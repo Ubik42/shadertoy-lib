@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:31:10.388Z",
+  "generated_at": "2026-07-07T17:32:44.570Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -10529,6 +10529,7 @@
         "raymarching-sdf",
         "fractal-folding",
         "volumetric-clouds",
+        "lighting-materials",
         "space-energy"
       ],
       "primary_chapter": "geometry.space-repetition-folding",
@@ -10630,9 +10631,9 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "文本强调半透明/SSS"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
           }
         ],
         "manual_reasons": [
@@ -12563,10 +12564,12 @@
       "likes": 401,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
         "lighting-materials",
         "patterns-geometry",
+        "space-energy",
         "texture-media",
         "visual-composition"
       ],
@@ -16179,8 +16182,10 @@
       "document_path": "curation/deep-generated/shaders/lslXDr-Atmospheric_Scattering_Sample.md",
       "likes": 349,
       "topics": [
+        "shader-fundamentals",
         "volumetric-clouds",
-        "space-energy"
+        "space-energy",
+        "visual-composition"
       ],
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
@@ -16255,6 +16260,21 @@
             "reason": "文本强调宇宙"
           },
           {
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 10,
+            "reason": "文本强调完整场景组织"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
             "chapter": "material.postprocess-color",
             "score": 15,
             "reason": "技术是后处理"
@@ -16268,16 +16288,6 @@
             "chapter": "natural.fire-energy",
             "score": 8,
             "reason": "能量效果 topic"
-          },
-          {
-            "chapter": "natural.terrain-landscape",
-            "score": 12,
-            "reason": "文本强调地形自然"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
           }
         ],
         "manual_reasons": [

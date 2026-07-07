@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 18，教程 16，参考 6，案例 4，进阶 4，封顶 1
 - 预览能力：完整可预览 44，视觉可预览 3，媒体缺失 2
-- 整理质量：初次深读 49，二次复查 19，二次审计候选 49
+- 整理质量：初次深读 49，二次复查 20，二次审计候选 49
 
 高频辅助技术：
 
@@ -431,7 +431,7 @@ MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系�
 
 **对照阅读**
 
-#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#1000 Nox / 单 pass 短代码月夜云雾 shader、#495 Above the clouds / 经典体积云海 shader
+#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#1000 Nox / 单 pass 短代码月夜云雾 shader、#121 Atmospheric Scattering Sample / 大气散射教学样本
 
 **边界与注意**
 
@@ -747,7 +747,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 - 深读：[doc](../../../deep-generated/shaders/lslXDr-Atmospheric_Scattering_Sample.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 教程，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：星空、星云、行星与宇宙尺度、法线、阴影、AO 与基础光照、Bloom_Glow、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -771,7 +771,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 
 **对照阅读**
 
-#644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader、#396 Atmosphere system test / 真实尺度参数的大气散射测试、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例
+#644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#47 VolumetricIntegration / 参与介质体积积分教学 shader、#1000 Nox / 单 pass 短代码月夜云雾 shader
 
 **边界与注意**
 

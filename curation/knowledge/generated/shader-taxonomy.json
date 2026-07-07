@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:31:09.742Z",
+  "generated_at": "2026-07-07T17:32:43.901Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -7210,6 +7210,7 @@
           "raymarching-sdf",
           "fractal-folding",
           "volumetric-clouds",
+          "lighting-materials",
           "space-energy"
         ],
         "shadertoy_tags": [
@@ -8599,10 +8600,12 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
           "lighting-materials",
           "patterns-geometry",
+          "space-energy",
           "texture-media",
           "visual-composition"
         ],
@@ -10952,8 +10955,10 @@
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
+          "shader-fundamentals",
           "volumetric-clouds",
-          "space-energy"
+          "space-energy",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "scatter"

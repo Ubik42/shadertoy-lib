@@ -23,7 +23,7 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | Category | Count |
 |---|---:|
 | complex-technique | 280 |
-| second-pass-reviewed | 233 |
+| second-pass-reviewed | 238 |
 | multi-pass-feedback | 201 |
 | top-200-audit | 200 |
 | preview-capability-gap | 124 |

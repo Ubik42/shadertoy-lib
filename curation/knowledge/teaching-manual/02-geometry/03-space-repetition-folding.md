@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 11，二次审计候选 46
+- 整理质量：初次深读 92，二次复查 12，二次审计候选 46
 
 高频辅助技术：
 
@@ -3293,7 +3293,7 @@ Image pass 只负责显示 Buffer A。Common 放 hash、平滑最小值和旋转
 - 深读：[doc](../../../deep-generated/shaders/ttKGDt-Phantom_Star_for_CineShader.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 86
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Blur_Gaussian_Bokeh、分形_空间折叠、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

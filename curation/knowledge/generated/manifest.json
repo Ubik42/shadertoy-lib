@@ -417,12 +417,12 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 597
+        "count": 598
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 760
+        "count": 761
       },
       {
         "id": "procedural-noise",
@@ -447,7 +447,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 740
+        "count": 741
       },
       {
         "id": "path-tracing",
@@ -477,7 +477,7 @@
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 333
+        "count": 334
       },
       {
         "id": "audio-sound",
@@ -502,7 +502,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 666
+        "count": 667
       }
     ],
     "pass_types": [

@@ -12,7 +12,7 @@
   },
   "counts_by_category": {
     "complex-technique": 280,
-    "second-pass-reviewed": 233,
+    "second-pass-reviewed": 238,
     "multi-pass-feedback": 201,
     "top-200-audit": 200,
     "preview-capability-gap": 124,
@@ -8422,213 +8422,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "ttKGDt",
-      "name": "Phantom Star for CineShader",
-      "zh_subtitle": "IFS box 体积幻影 shader",
-      "author": "kasari39",
-      "likes": 440,
-      "sequence": 79,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 79).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ttKGDt",
-      "document_path": "curation/deep-generated/shaders/ttKGDt-Phantom_Star_for_CineShader.md",
-      "local_folder": "assets/love-top-1000/000440-ttKGDt-Phantom_Star_for_CineShader",
-      "render_sample": "artifacts/render-samples/ttKGDt-Phantom_Star_for_CineShader.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "volumetric-clouds",
-        "space-energy"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XtsSWs",
-      "name": "Skyline",
-      "zh_subtitle": "程序化 SDF 城市生成器",
-      "author": "otaviogood",
-      "likes": 424,
-      "sequence": 85,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 85).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XtsSWs",
-      "document_path": "curation/deep-generated/shaders/XtsSWs-Skyline.md",
-      "local_folder": "assets/love-top-1000/000424-XtsSWs-Skyline",
-      "render_sample": "artifacts/render-samples/XtsSWs-Skyline.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "cubemap": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XsfGWN",
-      "name": "furball",
-      "zh_subtitle": "raymarched 毛球",
-      "author": "simesgreen",
-      "likes": 401,
-      "sequence": 92,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 92).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XsfGWN",
-      "document_path": "curation/deep-generated/shaders/XsfGWN-furball.md",
-      "local_folder": "assets/love-top-1000/000401-XsfGWN-furball",
-      "render_sample": "artifacts/render-samples/XsfGWN-furball.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "tdG3Rd",
-      "name": "Base warp fBM",
-      "zh_subtitle": "domain-warped fBM 基础纹理",
-      "author": "trinketMage",
-      "likes": 401,
-      "sequence": 94,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 94).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tdG3Rd",
-      "document_path": "curation/deep-generated/shaders/tdG3Rd-Base_warp_fBM.md",
-      "local_folder": "assets/love-top-1000/000401-tdG3Rd-Base_warp_fBM",
-      "render_sample": "artifacts/render-samples/tdG3Rd-Base_warp_fBM.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "lslXDr",
-      "name": "Atmospheric Scattering Sample",
-      "zh_subtitle": "大气散射教学样本",
-      "author": "gltracy",
-      "likes": 349,
-      "sequence": 121,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 121).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lslXDr",
-      "document_path": "curation/deep-generated/shaders/lslXDr-Atmospheric_Scattering_Sample.md",
-      "local_folder": "assets/love-top-1000/000349-lslXDr-Atmospheric_Scattering_Sample",
-      "render_sample": "artifacts/render-samples/lslXDr-Atmospheric_Scattering_Sample.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "volumetric-clouds",
-        "space-energy"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "DtdSz7",
@@ -19340,6 +19133,228 @@
         "space-energy",
         "audio-sound",
         "interaction-game-ui",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "ttKGDt",
+      "name": "Phantom Star for CineShader",
+      "zh_subtitle": "IFS box 体积幻影 shader",
+      "author": "kasari39",
+      "likes": 440,
+      "sequence": 79,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 79).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ttKGDt",
+      "document_path": "curation/deep-generated/shaders/ttKGDt-Phantom_Star_for_CineShader.md",
+      "local_folder": "assets/love-top-1000/000440-ttKGDt-Phantom_Star_for_CineShader",
+      "render_sample": "artifacts/render-samples/ttKGDt-Phantom_Star_for_CineShader.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "space-energy"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XtsSWs",
+      "name": "Skyline",
+      "zh_subtitle": "程序化 SDF 城市生成器",
+      "author": "otaviogood",
+      "likes": 424,
+      "sequence": 85,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 85).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XtsSWs",
+      "document_path": "curation/deep-generated/shaders/XtsSWs-Skyline.md",
+      "local_folder": "assets/love-top-1000/000424-XtsSWs-Skyline",
+      "render_sample": "artifacts/render-samples/XtsSWs-Skyline.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "cubemap": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XsfGWN",
+      "name": "furball",
+      "zh_subtitle": "raymarched 毛球",
+      "author": "simesgreen",
+      "likes": 401,
+      "sequence": 92,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 92).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XsfGWN",
+      "document_path": "curation/deep-generated/shaders/XsfGWN-furball.md",
+      "local_folder": "assets/love-top-1000/000401-XsfGWN-furball",
+      "render_sample": "artifacts/render-samples/XsfGWN-furball.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "lighting-materials",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "tdG3Rd",
+      "name": "Base warp fBM",
+      "zh_subtitle": "domain-warped fBM 基础纹理",
+      "author": "trinketMage",
+      "likes": 401,
+      "sequence": 94,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 94).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/tdG3Rd",
+      "document_path": "curation/deep-generated/shaders/tdG3Rd-Base_warp_fBM.md",
+      "local_folder": "assets/love-top-1000/000401-tdG3Rd-Base_warp_fBM",
+      "render_sample": "artifacts/render-samples/tdG3Rd-Base_warp_fBM.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "patterns-geometry",
+        "space-energy",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "lslXDr",
+      "name": "Atmospheric Scattering Sample",
+      "zh_subtitle": "大气散射教学样本",
+      "author": "gltracy",
+      "likes": 349,
+      "sequence": 121,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 121).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lslXDr",
+      "document_path": "curation/deep-generated/shaders/lslXDr-Atmospheric_Scattering_Sample.md",
+      "local_folder": "assets/love-top-1000/000349-lslXDr-Atmospheric_Scattering_Sample",
+      "render_sample": "artifacts/render-samples/lslXDr-Atmospheric_Scattering_Sample.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "volumetric-clouds",
+        "space-energy",
         "visual-composition"
       ],
       "pass_types": {

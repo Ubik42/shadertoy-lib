@@ -36,3 +36,12 @@ deep_status: reviewed_visual_and_code
 - 配色强烈，作为数据库样本应归到“warp noise texture”，不要误判为具体物体。
 - 代码来自教学/基础模板，价值在技巧而非成品场景。
 
+## 二次复查记录
+
+这篇应放在“domain-warp fBM 基础纹理”的章节，作为很多高级效果的前置概念。它没有场景、没有 raymarch、没有光照；价值在于把普通 value noise 通过嵌套采样变成流动、有机、液体感的标量场。手册里应该把它当作基础积木，而不是成品作品。
+
+`noise()` 是普通二维 value noise，`fbm()` 用旋转矩阵 `mtx` 累加多层 octave，降低网格轴向感。关键的 `pattern(p)` 是 IQ 风格 warp：先算一个 fBM 偏移，再把它加到下一层采样坐标，形成 `fbm(p + fbm(p + fbm(p)))`。坐标被自己的噪声结果扭曲后，普通云状噪声会出现拉丝、卷曲和液态边界。
+
+最终 shader 先得到 scalar `shade`，再经过 rose/purple colormap。这个分离很重要：同一套 warp fBM 可以给火焰、云、液体、能量场提供基础结构，只要换调色和后续法线/亮度映射即可。当前强粉紫只是展示主题，不是技术本身。
+
+复用时可以把它和 `Noise animation - Electric` 对照：本篇是基础 2D warp fBM，后者在此基础上增加双向 fbm 位移、log 圆环和倒数高光，变成电场。学习路径上应先理解本篇，再看电噪声、云纹、星云和屏幕能量特效。

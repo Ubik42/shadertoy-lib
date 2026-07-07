@@ -36,3 +36,12 @@ deep_status: reviewed_visual_and_code
 - 代码体量大，适合拆成“街区生成/建筑材质/车辆/雾”子主题。
 - 远景真实感来自雾化，近距离看会暴露重复模式。
 
+## 二次复查记录
+
+这篇适合放在“程序城市/街区 hash 生成”的章节。它不是一张城市贴图，而是把无限街区、楼体、窗格、道路、车辆和雾都写进 SDF/raymarch 管线。教学重点是如何用整数街区坐标和 hash 生成大量看似不同的建筑，同时保留可 raymarch 的距离场。
+
+`CityBlock(p,pint)` 是城市生成核心。`pint=floor(p.xz)` 代表街区 ID，hash 后得到每栋楼的半径、高度、第二层体块、屋顶盒子/圆柱/穹顶等参数。`DistanceToObject()` 用 `fract(p.xz)` 把世界坐标折回当前 block，再调用 `CityBlock`；车辆则沿道路方向重复，用额外的 Repeat/shift 减少平行街道的同步感。
+
+建筑材质不是建模每扇窗，而由 `CalcWindows()` 在命中点局部坐标中生成程序窗格。它根据 block hash 改变 hue、窗宽、反射 mask 和 fake normal，再在 shading 时用 quincunx 多点采样减轻 alias。道路也在材质阶段用 `fract` 生成黄线、白虚线、人行横道和 sidewalk 纹理。
+
+渲染层 `RayTrace()` 结合 2D voxel walk 穿越街区、SDF 距离推进、法线差分、AO、阴影、环境反射和指数雾。远景真实感主要来自雾和 skyline 反射，近景细节来自窗格/道路程序纹理。手册中可把它作为程序城市的骨架：街区 hash 决定宏观差异，局部 UV 程序纹理决定微观可信度，雾负责隐藏重复。
