@@ -78,17 +78,17 @@
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/运行能力/依赖外部媒体 | 39 |
-| 技术实现/几何生成/SDF_Raymarching | 38 |
 | 技术实现/运行能力/可完整预览 | 37 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 37 |
-| 技术实现/音视频与输入/纹理采样 | 34 |
+| 技术实现/几何生成/SDF_Raymarching | 36 |
+| 技术实现/音视频与输入/纹理采样 | 35 |
 | 技术实现/状态与模拟/多 Pass 管线 | 29 |
 | 技术实现/音视频与输入/鼠标 | 28 |
 | 技术实现/音视频与输入/键盘 | 23 |
 | 技术实现/状态与模拟/反馈 Buffer | 23 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 22 |
-| 技术实现/音视频与输入/音乐 FFT | 19 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 19 |
 | 技术实现/渲染与材质/法线_阴影_AO | 16 |
+| 技术实现/音视频与输入/音乐 FFT | 16 |
 
 ## 技术簇与合并阅读
 
@@ -1556,7 +1556,7 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 教程，优先级 91
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_macro_text_framework_deep）
-- 技术标签：纹理、Cubemap、视频与外部媒体、读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：纹理、Cubemap、视频与外部媒体、读 ShaderToy 工程、拆函数与调试、纹理采样、可完整预览、依赖外部媒体
 - Pass/Input：pass common 1，image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1749,7 +1749,7 @@ Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 教程，优先级 90
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_procedural_number_debug_deep）
-- 技术标签：2D 形状函数、mask 与抗锯齿、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、SDF_Raymarching、鼠标、Value_Perlin_Simplex 噪声、可完整预览、依赖键盘_鼠标交互
+- 技术标签：2D 形状函数、mask 与抗锯齿、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、鼠标、纹理采样、抗锯齿、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1787,7 +1787,7 @@ Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 教程，优先级 90
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_encoded_sprite_text_sdf_deep）
-- 技术标签：纹理、Cubemap、视频与外部媒体、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、2D SDF 图形、音乐 FFT、纹理采样、视频输入、Value_Perlin_Simplex 噪声
+- 技术标签：纹理、Cubemap、视频与外部媒体、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、2D SDF 图形、纹理采样、抗锯齿、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -2325,7 +2325,7 @@ iDate.w 适合真实时间，iTime 适合相对运行时间。；周期刻度可
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 案例，优先级 85
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_font_morph_deep）
-- 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、抗锯齿、Blur_Gaussian_Bokeh、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**

@@ -41,6 +41,7 @@
 | #223 Will it blend / 颜色插值方式对比 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个颜色插值方式对比 shader。它把 RGB、HSV、CIE Lch 和自定义饱和度修正混合放在同一画面中，直观展示为什么普通 RGB lerp 容易变灰，以及如何通过颜色空间或饱和度补偿得到更鲜活的渐变。 | [doc](../../../deep-generated/shaders/lsdGzN-Will_it_blend.md) |
 | #165 [SIG2014] - Total Noob / 极坐标入门 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个极坐标入门 shader：把屏幕点转为角度和半径，用角度控制循环 RGB 颜色，用径向反比衰减画出发光圆环。代码简单但完整展示了 polar mapping、时间变色和基础 glow 的组合。 | [doc](../../../deep-generated/shaders/XdlSDs-_SIG2014_-_Total_Noob.md) |
 | #369 Smooth HSV / 平滑 HSV 转 RGB 的颜色空间演示 | 已深读，可直接学习（reviewed_visual_and_code_mit） | 一个平滑 HSV 转 RGB 的颜色空间演示。它在标准 HSV 分段线性转换之后加入 cubic smoothstep，使 hue 线性变化时 RGB 分量更连续，并用全屏 hue/value 渐变对比标准版本和平滑版本。 | [doc](../../../deep-generated/shaders/MsS3Wc-Smooth_HSV.md) |
+| #951 Sphere mappings / 球面 UV/投影方案对比 shader | 已深读，可直接学习（reviewed_visual_and_code_sphere_uv_projection_study_deep） | 一个球面 UV/投影方案对比 shader。它用同一个程序网格函数分别测试 cube projection、triplanar、HEALPix 和 spherical coordinates，并把结果绘制在 ray-sphere 命中的球… | [doc](../../../deep-generated/shaders/4sjXW1-Sphere_mappings.md) |
 | #233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个极坐标噪声驱动的发光环测试 shader。它把屏幕空间映射成环形坐标，用火焰噪声生成边缘扰动，再用紫蓝色 ramp 着色，适合学习选中轮廓、能量护盾或圆形 UI glow 的基础做法。 | [doc](../../../deep-generated/shaders/4dSfDK-glow_shader_test_2.md) |
 
 ### 横向比较顺序
@@ -48,14 +49,13 @@
 - 2D 形状函数、mask 与抗锯齿：3 个。先读 #9 Shader Art Coding Introduction / shader art 入门型发光图案、#34 GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集、#165 [SIG2014] - Total Noob / 极坐标入门 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Shader 内应用、小游戏、GUI 与文字系统：3 个。先读 #223 Will it blend / 颜色插值方式对比 shader、#369 Smooth HSV / 平滑 HSV 转 RGB 的颜色空间演示、#233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 性能、压缩表达、Code Golf 与 Demoscene 技巧：1 个。先读 #43 Palettes / 余弦调色板公式演示 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 相机射线与解析几何求交：1 个。先读 #951 Sphere mappings / Sphere mappings 相关的程序视觉效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 相机射线与解析几何求交：1 个。先读 #951 Sphere mappings / 球面 UV/投影方案对比 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Bloom、景深、运动模糊、色调映射与风格化后期：1 个。先读 #938 Glossy Gradients / Glossy Gradients 相关的程序视觉效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
 ### 下一批补写重点
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #951 Sphere mappings / Sphere mappings 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Sphere mappings 是一个Sphere mappings 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程… | [doc](../../../deep-generated/shaders/4sjXW1-Sphere_mappings.md) |
 | #938 Glossy Gradients / Glossy Gradients 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Glossy Gradients 是一个Glossy Gradients 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer… | [doc](../../../deep-generated/shaders/lX2GDR-Glossy_Gradients.md) |
 
 本章学习目标：掌握 fragCoord 到 UV、屏幕比例修正、时间动画、palette、gamma 和基础颜色输出。
@@ -66,7 +66,7 @@
 - 难度范围：1-2
 - 角色结构：教程 7，案例 1，参考 1
 - 预览能力：完整可预览 9
-- 整理质量：已深读 7，结构化草稿 2，其他生成/未知 0
+- 整理质量：已深读 8，结构化草稿 1，其他生成/未知 0
 
 高频辅助技术：
 
@@ -141,7 +141,7 @@
 
 **对照阅读**
 
-#165 [SIG2014] - Total Noob / 极坐标入门 shader、#34 GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集、#233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader、#951 Sphere mappings / Sphere mappings 相关的程序视觉效果
+#165 [SIG2014] - Total Noob / 极坐标入门 shader、#34 GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集、#951 Sphere mappings / 球面 UV/投影方案对比 shader、#233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader
 
 **边界与注意**
 
@@ -178,7 +178,7 @@
 
 **对照阅读**
 
-#233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader、#951 Sphere mappings / Sphere mappings 相关的程序视觉效果、#9 Shader Art Coding Introduction / shader art 入门型发光图案、#165 [SIG2014] - Total Noob / 极坐标入门 shader
+#233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader、#951 Sphere mappings / 球面 UV/投影方案对比 shader、#9 Shader Art Coding Introduction / shader art 入门型发光图案、#165 [SIG2014] - Total Noob / 极坐标入门 shader
 
 **边界与注意**
 
@@ -216,7 +216,7 @@
 
 **对照阅读**
 
-#9 Shader Art Coding Introduction / shader art 入门型发光图案、#233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader、#34 GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集、#165 [SIG2014] - Total Noob / 极坐标入门 shader
+#9 Shader Art Coding Introduction / shader art 入门型发光图案、#951 Sphere mappings / 球面 UV/投影方案对比 shader、#233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader、#34 GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集
 
 **边界与注意**
 
@@ -292,7 +292,7 @@ atan + length 是做环形 UI、雷达、色相环的基本模板。；角度归
 
 **对照阅读**
 
-#9 Shader Art Coding Introduction / shader art 入门型发光图案、#34 GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集、#233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader、#951 Sphere mappings / Sphere mappings 相关的程序视觉效果
+#9 Shader Art Coding Introduction / shader art 入门型发光图案、#34 GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集、#233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader、#951 Sphere mappings / 球面 UV/投影方案对比 shader
 
 **边界与注意**
 
@@ -337,27 +337,27 @@ atan + length 是做环形 UI、雷达、色相环的基本模板。；角度归
 - 平滑版会偏离标准 HSV/HSL 定义，适合视觉用途，不适合作严格颜色学转换。
 - MIT 允许复用，但需要保留版权与许可声明。
 
-### #951 Sphere mappings / Sphere mappings 相关的程序视觉效果
+### #951 Sphere mappings / 球面 UV/投影方案对比 shader
 
 - 原站：https://www.shadertoy.com/view/4sjXW1
 - 深读：[doc](../../../deep-generated/shaders/4sjXW1-Sphere_mappings.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 坐标系统、时间驱动与调色
 - 难度与角色：2 / 教程，优先级 92
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sphere_uv_projection_study_deep）
 - 技术标签：相机射线与解析几何求交、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、Cubemap、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Sphere mappings 是一个Sphere mappings 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 cubeproj、healpix、hsv2rgb、iSphere、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个球面 UV/投影方案对比 shader。它用同一个程序网格函数分别测试 cube projection、triplanar、HEALPix 和 spherical coordinates，并把结果绘制在 ray-sphere 命中的球面与背景方向上。不同颜色和网格变形直接展示了各投影的 seam、极区压缩和面切换问题。 在学习地图里，它是“坐标映射本身就是技术点”的案例。它不靠材质和光照取胜，而是帮助学习者比较不同投影坐标如何改变同一张二维纹理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading。 - GLSL 行数：134 - GLSL 字节数：3450 - 主要函数名：cubeproj, healpix, hsv2rgb, iSphere, mainImage, mm2, sphproj, tex, tpl - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 cubeproj、healpix、hsv2rgb、iSphere、mainImage、mm2 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+tex(vec2 p) 是所有映射方式共用的程序网格： 它在二维坐标里生成高频网格线。把同一个 tex 套到不同投影坐标上，就能清楚看到该投影在球面上的拉伸和接缝。 cubeproj 是 cubemap 风格投影。它分别计算 x、y、z 三个方向的面投影： 然后根据 abs(p) 最大的轴选择一个面。它计算便宜、局部变形相对可控，但面与面之间会有明显接缝。代码还用轴向颜色给不同 face 上色，帮助观察 cubemap 分区。 tpl 是 triplanar projection。它采样 p.yz、p.zx、p.xy 三个平面，然后按坐标方向权重混合。这里的权重使用： 这不是严格球面 UV，而是三平面投影混合。它可以减轻单一面投影的硬切换，但混合区域会出现纹理叠加和方向模糊。 healpix 是更专门的球面分区投影。代码根据 atan(p.z,p.x) 得到环向角度，用 abs(p.y) 判断纬度区域，并在赤道和极区使用不同映射公式。它的目标是减少某些球面采样问题，适合研究等面积或天文图像分区，但实现和理解成本高于 cubemap。 sphproj 是最直观的经纬球面坐标： 它非常容易写，也很适合很多简单球体贴图；但极点附近会严重压缩，经线 seam 也不可避免。缩略图里网格在球面某些区域的挤压正是这种问题。 主函数用 iSphere 做单位球求交。如果射线没打到球，就用 rd 作为方向显示背景投影；如果打到球，就用命中点 pos 显示球面投影。sel = mod(floor(time*0.3),4.) 让四种模式随时间轮换。
 
 **独特亮点**
 
-保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；坐标系统、时间驱动与调色：掌握 fragCoord 到 UV、屏幕比例修正、时间动画、palette、gamma 和基础颜色输出。；技术实现/几何生成/SDF_Raymarching；技术实现/音视频与输入/Cubemap
+用程序网格可视化 UV，是检查投影变形和 seam 的最快方法。；Cubemap 投影便宜且局部变形可控，适合环境方向查找。；Triplanar 混合适合无 UV 表面，但不是严格球面贴图。；经纬映射最简单，但极点和 seam 需要单独处理。；同一 shader 内循环切换多种映射，非常适合做技术教学和视觉调试。
 
 **学习动作**
 
@@ -371,13 +371,9 @@ Sphere mappings 是一个Sphere mappings 相关的程序视觉效果。代码结
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000117-4sjXW1-Sphere_mappings/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 cubeproj、healpix、hsv2rgb、iSphere、mainImage、mm2 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 这是投影学习 demo，不是完整贴图系统；没有过滤、mip seam 修正或边界 padding。
+- HEALPix 实现用于展示思路，实际工程要根据数据格式和采样需求重写。
+- Triplanar 权重写法偏演示，生产材质通常需要更平滑和可控的 blend power。
 
 ### #233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader
 
@@ -447,7 +443,7 @@ Glossy Gradients 是一个Glossy Gradients 相关的程序视觉效果。代码�
 
 **对照阅读**
 
-#34 GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集、#951 Sphere mappings / Sphere mappings 相关的程序视觉效果、#9 Shader Art Coding Introduction / shader art 入门型发光图案、#165 [SIG2014] - Total Noob / 极坐标入门 shader
+#34 GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集、#951 Sphere mappings / 球面 UV/投影方案对比 shader、#9 Shader Art Coding Introduction / shader art 入门型发光图案、#165 [SIG2014] - Total Noob / 极坐标入门 shader
 
 **边界与注意**
 

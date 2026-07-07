@@ -156,6 +156,7 @@
       "reviewed_visual_and_code_jellyfish_volume_tentacles": 1,
       "reviewed_visual_and_code_jfa_distance_transform": 1,
       "reviewed_visual_and_code_kali_traps_agplv3": 1,
+      "reviewed_visual_and_code_karis_area_lights_gloss_deep": 1,
       "reviewed_visual_and_code_kepler_planet_cc0": 1,
       "reviewed_visual_and_code_keyboard_input_demo": 1,
       "reviewed_visual_and_code_keyboard_pause_menu_restricted": 1,
@@ -209,6 +210,7 @@
       "reviewed_visual_and_code_radiance_cascades_gi": 1,
       "reviewed_visual_and_code_ray_tracing_tutorial": 1,
       "reviewed_visual_and_code_raymarch_template_mit": 1,
+      "reviewed_visual_and_code_raymarch_texture_displacement_deep": 1,
       "reviewed_visual_and_code_raymarch_vehicle": 1,
       "reviewed_visual_and_code_raymarching_tutorial_part2": 1,
       "reviewed_visual_and_code_raytracer_ik": 1,
@@ -235,6 +237,7 @@
       "reviewed_visual_and_code_sdf_geodesic": 1,
       "reviewed_visual_and_code_sdf_grass_taa": 1,
       "reviewed_visual_and_code_sdf_rabbit_character": 1,
+      "reviewed_visual_and_code_sdf_refraction_internal_march_deep": 1,
       "reviewed_visual_and_code_sdf_texture_font_cc0": 1,
       "reviewed_visual_and_code_sdf_truchet": 1,
       "reviewed_visual_and_code_sdf_volume_denoising_pipeline": 1,
@@ -255,6 +258,7 @@
       "reviewed_visual_and_code_sound_fanart_rights_sensitive": 1,
       "reviewed_visual_and_code_sound_limited": 3,
       "reviewed_visual_and_code_sound_simulation": 1,
+      "reviewed_visual_and_code_sphere_uv_projection_study_deep": 1,
       "reviewed_visual_and_code_spherical_harmonics_mit": 1,
       "reviewed_visual_and_code_split4_greeble_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_stormy_torus_golf_cc_by_nc_sa": 1,
@@ -302,12 +306,12 @@
       "reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_wind_flame_texture_fbm_deep": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "structured_draft_from_generated_card": 95
+      "structured_draft_from_generated_card": 91
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 875
+        "count": 879
       },
       {
         "id": "cc_by_nc_sa",
@@ -322,7 +326,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 499
+        "count": 501
       },
       {
         "id": "raymarching-sdf",
@@ -332,7 +336,7 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 526
+        "count": 527
       },
       {
         "id": "fractal-folding",
@@ -377,12 +381,12 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 422
+        "count": 420
       },
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 316
+        "count": 317
       },
       {
         "id": "audio-sound",
@@ -407,7 +411,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 639
+        "count": 640
       }
     ],
     "pass_types": [

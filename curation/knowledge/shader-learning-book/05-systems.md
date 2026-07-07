@@ -285,7 +285,7 @@
 | 528 | Gaussian Splatting 3 / 2D 各向异性 Gaussian splat 图像重构 demo | 4 | reference | 一个 2D 各向异性 Gaussian splat 图像重构 demo。它把人脸拟合成 500 个椭圆 gaussian，并用紧凑 bit packing 保存中心、半径、角度和颜色。 | [doc](../../deep-generated/shaders/dtSfDD-Gaussian_Splatting_3.md) |
 | 296 | Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验 | 5 | advanced | 一个用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验。它先在 Cube pass 中生成头部距离场，再在 Image pass 中读取体数据、叠加 fBm 表面位移、重算法线、AO 和软阴影，并支持铜质与 flesh 模式切换。 | [doc](../../deep-generated/shaders/WljSWz-Copper_Flesh.md) |
 | 604 | Fidget Cube / 环境光驱动的 SDF 折叠玩具 | 5 | reference | 一个环境光驱动的 SDF 折叠玩具。它用 8 个局部 cube transform 表达 fidget cube 的展开动画，用 cubemap pass 预计算柔和光照，再用局部 box mapping 给每个小块着色。 | [doc](../../deep-generated/shaders/M3sXDS-Fidget_Cube.md) |
-| 988 | Raymarched Surface Displacement / 以程序几何为核心的三维 shader | 3 | tutorial | Raymarched Surface Displacement 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、texture / media sampling。它还会采样 tex… | [doc](../../deep-generated/shaders/4dj3Dw-Raymarched_Surface_Displacement.md) |
+| 988 | Raymarched Surface Displacement / raymarched 纹理位移表面示例 | 3 | tutorial | 一个 raymarched 纹理位移表面示例。它把 box/sphere 等基础距离函数和 triplanar 纹理采样结合起来，用纹理红色通道给距离值增加小幅高度偏移；raymarch 命中、有限差分法线、环境遮蔽和软阴影都会受到这个扰动影响。最终简单几何呈现出粗糙、刻蚀、带细节的材质表面。 在学习地图里，它是“从光滑 SDF 到材质化 SDF”的基础案… | [doc](../../deep-generated/shaders/4dj3Dw-Raymarched_Surface_Displacement.md) |
 | 563 | Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader | 4 | core | 一个把视频亮度转成 3D 挤出像素柱的 raymarch shader。它按网格采样输入视频，将亮度量化为高度，并在高对比区域自动细分小块，再用法线、阴影、AO 和 sparkle 做浮雕式视频画面。 | [doc](../../deep-generated/shaders/tsdXDB-Extruded_Video_Image.md) |
 | 504 | Load Custom Textures / 自定义纹理加载示例和地球渲染 demo | 3 | tutorial | 一个自定义纹理加载示例和地球渲染 demo。它展示了如何在 Shadertoy 里手动挂载外部 Earth、cloud、night-light 贴图，并用球面 UV、云阴影、夜光、海面高光和大气边缘散射组合出地球。 | [doc](../../deep-generated/shaders/lsGGDd-Load_Custom_Textures.md) |
 | 592 | Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader | 3 | case-study | 一个用 128 个 Gabor 基函数重建人像的 shader。视觉不是实时识别或采样照片，而是把离线拟合出的参数常量塞进 GLSL，在片元阶段求和生成灰度图。 | [doc](../../deep-generated/shaders/4ljSRR-Gabor_2.md) |
@@ -308,7 +308,7 @@
 | 528 | Gaussian Splatting 3 / 2D 各向异性 Gaussian splat 图像重构 demo | 纹理、Cubemap、视频与外部媒体 | 4 | reference | 92 | [doc](../../deep-generated/shaders/dtSfDD-Gaussian_Splatting_3.md) |
 | 296 | Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验 | 纹理、Cubemap、视频与外部媒体 | 5 | advanced | 92 | [doc](../../deep-generated/shaders/WljSWz-Copper_Flesh.md) |
 | 604 | Fidget Cube / 环境光驱动的 SDF 折叠玩具 | 纹理、Cubemap、视频与外部媒体 | 5 | reference | 92 | [doc](../../deep-generated/shaders/M3sXDS-Fidget_Cube.md) |
-| 988 | Raymarched Surface Displacement / 以程序几何为核心的三维 shader | 纹理、Cubemap、视频与外部媒体 | 3 | tutorial | 91 | [doc](../../deep-generated/shaders/4dj3Dw-Raymarched_Surface_Displacement.md) |
+| 988 | Raymarched Surface Displacement / raymarched 纹理位移表面示例 | 纹理、Cubemap、视频与外部媒体 | 3 | tutorial | 91 | [doc](../../deep-generated/shaders/4dj3Dw-Raymarched_Surface_Displacement.md) |
 | 563 | Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader | 纹理、Cubemap、视频与外部媒体 | 4 | core | 91 | [doc](../../deep-generated/shaders/tsdXDB-Extruded_Video_Image.md) |
 | 504 | Load Custom Textures / 自定义纹理加载示例和地球渲染 demo | 纹理、Cubemap、视频与外部媒体 | 3 | tutorial | 90 | [doc](../../deep-generated/shaders/lsGGDd-Load_Custom_Textures.md) |
 | 592 | Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader | 纹理、Cubemap、视频与外部媒体 | 3 | case-study | 90 | [doc](../../deep-generated/shaders/4ljSRR-Gabor_2.md) |

@@ -8,68 +8,85 @@ source_url: https://www.shadertoy.com/view/4dj3Dw
 local_folder: assets/love-top-1000/000114-4dj3Dw-Raymarched_Surface_Displacement
 thumbnail: assets/love-top-1000/000114-4dj3Dw-Raymarched_Surface_Displacement/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/4dj3Dw-Raymarched_Surface_Displacement.md
+deep_status: reviewed_visual_and_code_raymarch_texture_displacement_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Raymarched Surface Displacement 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例；architecture-city: 建筑 / 城市 / 室内。
+缩略图是灰白色的 raymarched 方块和地面。几何体本身很简单：一个立方体立在大平面/大盒体上；视觉复杂度主要来自表面粗糙凹凸，像木纹、混凝土或被噪声刮过的材质。黑色背景、单一动态点光、软阴影和环境遮蔽让它看起来像一个材质实验台。
 
-原始标签包括：raymarching, displacement, texture, bumpmapping, image, surface。
+这个 shader 的重点不是普通 bump mapping，而是把纹理高度直接加进距离函数。也就是说，纹理不仅影响法线和明暗，还会影响 raymarch 的命中位置。它适合放在“raymarch 表面位移”章节，用来解释 SDF 几何怎样从光滑 primitive 变成粗糙表面。
 
-原始描述线索：Protrudes surfaces along the (sort of) surface normal of geometric primitives with quite a bit of room for improvement. Uses a lot of IQ's techniques, TEKF's camera, and Reinder's super-great texture function. Rotate with the mouse!
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它依赖一张外部纹理 `iChannel0`。源码描述也明确说核心是 distance functions are transformed by a texture image。这里的 displacement 幅度很小，偏演示性质，但非常适合理解“材质纹理如何进入距离场”。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+相机使用 TEKF 风格的 `camPolar`，鼠标控制绕场景旋转。场景距离函数 `getDist` 只组合两个 box：一个中心方块和一个下方大盒体/地面。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+真正的关键在 `tex3D`：
 
-- GLSL 行数：256
-- GLSL 字节数：7442
-- 主要函数名：`calcLighting`, `calcOcclusion`, `calcShadow`, `camPolar`, `distBox`, `distSphere`, `getDist`, `getNormal`, `mainImage`, `marchThroughField`, `shade`, `tex3D`
+```glsl
+return texture(sampler, pos.yz) * abs(normal.x)
+     + texture(sampler, pos.xz) * abs(normal.y)
+     + texture(sampler, pos.xy) * abs(normal.z);
+```
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 3
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 24
-- derivativeMentions: 0
+这是一个 triplanar 采样思路：没有传统 UV 时，根据法线朝向在 yz、xz、xy 三个投影平面之间混合纹理。法线越接近 x 轴，就越多使用 yz 平面；越接近 y 轴，就越多使用 xz 平面。这能让盒子、球体、SDF 表面都采到相对连续的纹理。
 
-Pass 结构如下：
+`distSphere` 和 `distBox` 都会在接近表面时计算 bump：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/92d7758c402f0927011ca8d0a7e40251439fba3a1dac26f5b8b62026323501aa.jpg | - |
+```glsl
+bump = tex3D(samplePos*TEX_SCALE_FACTOR, normal, iChannel0).r * BUMP_FACTOR;
+return baseDistance + bump;
+```
+
+这一步把纹理红色通道当作高度，直接加到距离值上。对于 raymarch 来说，距离变大意味着射线会在稍远处命中，表面就像沿法线凸出来。`BUMP_FACTOR` 只有 `.03`，幅度不大，避免破坏 sphere tracing 的稳定性。
+
+需要注意，box 的 `normal = normalize(samplePos-boxPos)` 只是近似，不是真正盒面法线。作者描述里也写了 sort of surface normal。这个近似让代码简单，但在立方体边角、侧面和凹凸方向上都不够准确。
+
+raymarch 本身是标准 sphere tracing：
+
+```glsl
+dist = getDist(pos);
+if(dist < EPSILON || length(pos-eye) > MAX_DEPTH-EPSILON) return;
+pos += dir * dist;
+```
+
+因为距离函数已经被纹理扰动，它不再是严格 SDF，所以步进仍然可能漏过细节；这个 shader 通过小 displacement 和较多步数降低风险。
+
+法线 `getNormal` 对被扰动后的 `getDist` 做有限差分，因此最终光照会同时反映大几何和纹理 displacement。`calcOcclusion` 使用沿法线多次采样距离的环境遮蔽近似；`calcShadow` 是 IQ 风格软阴影；`calcLighting` 则是 Phong 式 diffuse/specular/ambient 组合。
 
 ## 重写简介
 
-Raymarched Surface Displacement 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 raymarched 纹理位移表面示例。它把 box/sphere 等基础距离函数和 triplanar 纹理采样结合起来，用纹理红色通道给距离值增加小幅高度偏移；raymarch 命中、有限差分法线、环境遮蔽和软阴影都会受到这个扰动影响。最终简单几何呈现出粗糙、刻蚀、带细节的材质表面。
+
+在学习地图里，它是“从光滑 SDF 到材质化 SDF”的基础案例。重点不是复杂模型，而是看懂纹理高度如何进入距离函数，并影响几何、法线和阴影。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `tex3D`。这是无 UV SDF 表面贴纹理的入口。
+2. 再读 `distBox` 里的 `bump`。确认纹理不是只改颜色，而是加进距离值。
+3. 再读 `marchThroughField`。理解 displaced distance 对 sphere tracing 步长的影响。
+4. 再读 `getNormal`。有限差分会自动把 displacement 反映到光照法线里。
+5. 再读 `calcOcclusion` 和 `calcShadow`。粗糙表面需要遮蔽和软阴影才有体积感。
+6. 最后读 `camPolar` 和主函数。场景很简单，复杂度主要来自表面层。
+
+练习时可以把 `BUMP_FACTOR` 改为 0，对比光滑方块；再逐步增大到 `.06`，观察 raymarch 是否开始出现破面或漏光；最后替换 `tex3D` 的纹理采样通道，理解不同高度图对几何的影响。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- Triplanar 纹理采样适合无 UV 的 raymarch/SDF 表面。
+- 小幅纹理位移可以直接加入距离函数，让粗糙度影响几何轮廓。
+- 有限差分法线会自然包含距离函数里的纹理扰动。
+- 位移进入 SDF 后，阴影和 AO 也会响应表面细节，比纯 normal map 更整体。
+- 位移幅度要小于主要几何尺度，否则 sphere tracing 的安全步长会被破坏。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000114-4dj3Dw-Raymarched_Surface_Displacement/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/4dj3Dw-Raymarched_Surface_Displacement.md`
-- Local folder: `assets/love-top-1000/000114-4dj3Dw-Raymarched_Surface_Displacement`
-- Thumbnail: `assets/love-top-1000/000114-4dj3Dw-Raymarched_Surface_Displacement/thumbnail.jpg`
+- 距离函数被纹理扰动后不再严格保守，位移过大可能导致穿透和漏采样。
+- box 法线只是从中心指向采样点的粗略方向，不是真正面法线。
+- 视觉强依赖外部纹理，本地渲染必须正确绑定 `iChannel0`。
+- 源码未看到明确许可声明，复用前需要单独审查授权。

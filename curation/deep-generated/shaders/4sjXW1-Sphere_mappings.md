@@ -8,68 +8,90 @@ source_url: https://www.shadertoy.com/view/4sjXW1
 local_folder: assets/love-top-1000/000117-4sjXW1-Sphere_mappings
 thumbnail: assets/love-top-1000/000117-4sjXW1-Sphere_mappings/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/4sjXW1-Sphere_mappings.md
+deep_status: reviewed_visual_and_code_sphere_uv_projection_study_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Sphere mappings 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例。
+缩略图是黑底上的网格球，球面和背景被分成不同颜色的投影区域：红、绿、蓝、青、黄、紫等网格显示出不同面之间的接缝和拉伸。它不是传统材质球，而是一个 sphere/cubemap/projection 技术对比 demo。
 
-原始标签包括：3d, uv, mapping, technique, healpix, quadcube。
+这个 shader 的价值在于把几种球面映射方式放在同一套可视化里：cube projection、triplanar、HEALPix、spherical coordinates。它用程序网格纹理直接显示每种映射的变形、接缝和极区问题，适合教学“为什么球面贴图没有完美方案”。
 
-原始描述线索：I couldn't find an implementation of procedural cubemaps here on shadertoy, so I did a little study on the different options. For further study: Is there a cheap way to do Icosahedral projection? (and geodesic grids). Drag to rotate.
+它适合放在“空间映射与 UV 投影”章节。很多 shader 学习只关注 SDF 和 raymarch，但一旦要做环境贴图、程序 cubemap、球体纹理、天空投影或行星表面，坐标映射就是核心问题。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它没有外部纹理输入，网格图案完全由 GLSL 程序生成。鼠标可以拖动旋转，时间会循环切换四种投影模式。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+`tex(vec2 p)` 是所有映射方式共用的程序网格：
 
-主要技术归类为：lighting-materials: lighting / material shading。
+```glsl
+return vec3(1.) * smoothstep(.9, 1.05, max(sin(p.x*frq), sin(p.y*frq)));
+```
 
-- GLSL 行数：134
-- GLSL 字节数：3450
-- 主要函数名：`cubeproj`, `healpix`, `hsv2rgb`, `iSphere`, `mainImage`, `mm2`, `sphproj`, `tex`, `tpl`
+它在二维坐标里生成高频网格线。把同一个 `tex` 套到不同投影坐标上，就能清楚看到该投影在球面上的拉伸和接缝。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 0
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+`cubeproj` 是 cubemap 风格投影。它分别计算 x、y、z 三个方向的面投影：
 
-Pass 结构如下：
+```glsl
+vec3 x = tex(p.zy/p.x);
+vec3 y = tex(p.xz/p.y);
+vec3 z = tex(p.xy/p.z);
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | - |
+然后根据 `abs(p)` 最大的轴选择一个面。它计算便宜、局部变形相对可控，但面与面之间会有明显接缝。代码还用轴向颜色给不同 face 上色，帮助观察 cubemap 分区。
+
+`tpl` 是 triplanar projection。它采样 `p.yz`、`p.zx`、`p.xy` 三个平面，然后按坐标方向权重混合。这里的权重使用：
+
+```glsl
+p = normalize(max(vec3(0), abs(p)-.6));
+return x*p.x + y*p.y + z*p.z;
+```
+
+这不是严格球面 UV，而是三平面投影混合。它可以减轻单一面投影的硬切换，但混合区域会出现纹理叠加和方向模糊。
+
+`healpix` 是更专门的球面分区投影。代码根据 `atan(p.z,p.x)` 得到环向角度，用 `abs(p.y)` 判断纬度区域，并在赤道和极区使用不同映射公式。它的目标是减少某些球面采样问题，适合研究等面积或天文图像分区，但实现和理解成本高于 cubemap。
+
+`sphproj` 是最直观的经纬球面坐标：
+
+```glsl
+vec2 sph = vec2(acos(p.y/length(p)), atan(p.z,p.x));
+```
+
+它非常容易写，也很适合很多简单球体贴图；但极点附近会严重压缩，经线 seam 也不可避免。缩略图里网格在球面某些区域的挤压正是这种问题。
+
+主函数用 `iSphere` 做单位球求交。如果射线没打到球，就用 `rd` 作为方向显示背景投影；如果打到球，就用命中点 `pos` 显示球面投影。`sel = mod(floor(time*0.3),4.)` 让四种模式随时间轮换。
 
 ## 重写简介
 
-Sphere mappings 是一个Sphere mappings 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个球面 UV/投影方案对比 shader。它用同一个程序网格函数分别测试 cube projection、triplanar、HEALPix 和 spherical coordinates，并把结果绘制在 ray-sphere 命中的球面与背景方向上。不同颜色和网格变形直接展示了各投影的 seam、极区压缩和面切换问题。
+
+在学习地图里，它是“坐标映射本身就是技术点”的案例。它不靠材质和光照取胜，而是帮助学习者比较不同投影坐标如何改变同一张二维纹理。
+
+## 教学拆解
+
+建议按五步读：
+
+1. 先读 `tex`。同一张程序网格是比较投影差异的基准。
+2. 再读 `cubeproj`。理解 dominant axis 如何决定 cubemap face。
+3. 再读 `tpl`。看三平面混合如何缓解硬接缝，又如何引入混合模糊。
+4. 再读 `healpix` 和 `sphproj`。比较专门球面分区与传统经纬映射。
+5. 最后读 `iSphere` 和主函数。它把投影同时显示在球面命中点和环境方向上。
+
+练习时可以固定 `sel`，逐个观察投影；再把 `frq` 降低，减少网格密度后看大尺度变形；最后把球面旋转到极区和 seam 附近，专门比较每种方案的缺点。
 
 ## 可复用技巧
 
-- 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。
+- 用程序网格可视化 UV，是检查投影变形和 seam 的最快方法。
+- Cubemap 投影便宜且局部变形可控，适合环境方向查找。
+- Triplanar 混合适合无 UV 表面，但不是严格球面贴图。
+- 经纬映射最简单，但极点和 seam 需要单独处理。
+- 同一 shader 内循环切换多种映射，非常适合做技术教学和视觉调试。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000117-4sjXW1-Sphere_mappings/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/4sjXW1-Sphere_mappings.md`
-- Local folder: `assets/love-top-1000/000117-4sjXW1-Sphere_mappings`
-- Thumbnail: `assets/love-top-1000/000117-4sjXW1-Sphere_mappings/thumbnail.jpg`
+- 这是投影学习 demo，不是完整贴图系统；没有过滤、mip seam 修正或边界 padding。
+- HEALPix 实现用于展示思路，实际工程要根据数据格式和采样需求重写。
+- Triplanar 权重写法偏演示，生产材质通常需要更平滑和可控的 blend power。
+- 源码未看到明确许可声明，复用前需要单独审查授权。

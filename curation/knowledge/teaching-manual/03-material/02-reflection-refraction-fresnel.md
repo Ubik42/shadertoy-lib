@@ -57,7 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #856 Bubble Buckey Balls / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Bubble Buckey Balls 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance… | [doc](../../../deep-generated/shaders/lslSRf-Bubble_Buckey_Balls.md) |
-| #936 simple refraction test / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | simple refraction test 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / dista… | [doc](../../../deep-generated/shaders/flcSW2-simple_refraction_test.md) |
 | #189 Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader | 生成记录，待确认深度（reviewed_code_preview_failed） | 一个以折射多面体为主体的玻璃感 shader。它在 Buffer A 中用 SDF/raymarch 构造多面体和环境反射，再在 Image pass 做景深、bokeh 和 bloom，形成暗场摄影式的折射物体。当前本地预览失败，视觉结… | [doc](../../../deep-generated/shaders/DtjSWh-Refractive_Polyhedron.md) |
 | #932 A lonely diamond... / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | A lonely diamond... 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / mat… | [doc](../../../deep-generated/shaders/ltfXDM-A_lonely_diamond.md) |
 | #975 DragonBall / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | DragonBall 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material sha… | [doc](../../../deep-generated/shaders/Mtd3DB-DragonBall_.md) |
@@ -70,7 +69,7 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：已深读 35，结构化草稿 4，其他生成/未知 1
+- 整理质量：已深读 36，结构化草稿 3，其他生成/未知 1
 
 高频辅助技术：
 
@@ -700,7 +699,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 
 **对照阅读**
 
-#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader、#936 simple refraction test / 以程序几何为核心的三维 shader、#307 [SH18] The Eye / 程序化眼部特写
+#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader、#936 simple refraction test / SDF 透明折射路径测试、#307 [SH18] The Eye / 程序化眼部特写
 
 **边界与注意**
 
@@ -850,7 +849,7 @@ Bubble Buckey Balls 是一个以程序几何为核心的三维 shader。代码�
 
 **对照阅读**
 
-#892 Creation Stone / 透明蓝色宝石/水晶 shader、#402 marble / 玻璃弹珠 raymarch shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#936 simple refraction test / 以程序几何为核心的三维 shader
+#892 Creation Stone / 透明蓝色宝石/水晶 shader、#402 marble / 玻璃弹珠 raymarch shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#239 prism liquid / 透明棱镜与液滴的 raymarch 小品
 
 **边界与注意**
 
@@ -1120,7 +1119,7 @@ Rain Screen 可作为“背景纹理折射类雨窗”的最小实现。复刻�
 
 **对照阅读**
 
-#8 Heartfelt / 屏幕空间雨窗 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#668 Crystal Drops / 多 pass 透明液滴光学 shader
+#8 Heartfelt / 屏幕空间雨窗 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#936 simple refraction test / SDF 透明折射路径测试、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例
 
 **边界与注意**
 
@@ -1128,27 +1127,27 @@ Rain Screen 可作为“背景纹理折射类雨窗”的最小实现。复刻�
 - 水滴没有真实合并、拖尾和表面张力，只是噪声高度场近似。
 - 只有折射，没有玻璃反射、焦散或景深；要做高级雨窗还需增加 streak、blur 和高光。
 
-### #936 simple refraction test / 以程序几何为核心的三维 shader
+### #936 simple refraction test / SDF 透明折射路径测试
 
 - 原站：https://www.shadertoy.com/view/flcSW2
 - 深读：[doc](../../../deep-generated/shaders/flcSW2-simple_refraction_test.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：3 / 教程，优先级 91
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_refraction_internal_march_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、2D SDF 图形、Cubemap、音乐 FFT、视频输入
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
 **为什么读它**
 
-simple refraction test 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、postprocess / screen filter。它还会采样 cubemap 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 GetNormal、GetRayDir、Rot、mainImage、opSmoothUnion 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个 SDF 透明折射路径测试。它先 raymarch 到圆角盒外表面，用 refract 进入物体；进入后通过反向距离步进找到出口，再折射或全反射出去；路径还可能继续命中内部彩色结构、反射球/地面或 cubemap 环境。固定 6 段路径让画面呈现玻璃、镜面和内部折射混合的效果。 在学习地图里，它是“玻璃不是只算一个法线高光”的案例。它展示了 SDF 透明材质最基本的路径组织：外部 march、内部 march、出口法线、IOR、全反射、环境采样。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：256 - GLSL 字节数：6736 - 主要函数名：GetNormal, GetRayDir, Rot, mainImage, opSmoothUnion, sdBox, sdRoundBox - bufferReads: 0 - textureSamples: 1 - loops: 2 - noiseMentions: 0 - raymarchMentions: 3 - sdfMentions: 5 - lightingMentions: 5 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:cubemap /media/a/793a105653fbdadabdc1325ca08675e1ce48ae5f12e37973829c87bea4be3232.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 GetNormal、GetRayDir、Rot、mainImage、opSmoothUnion、sdBox 的职责；确认 技术实现…
+基础 SDF 包括圆角盒 sdRoundBox、普通盒 sdBox 和 opSmoothUnion。GetDist 返回一个 Hit 结构： d 是距离，obj 是对象类型，id 是重复单元标识。对象 id 的使用很重要：obj==0 代表主透明圆角盒壳体，obj==1 代表盒体内部/附近的彩色重复小结构，obj==3 代表反射球、边界和地面一类环境几何。 主圆角盒会随时间在 xz、xy、yz 三个平面旋转。随后代码在盒体附近构造 repeated cell： 这些重复单元生成球/盒之间 morph 的小结构，并通过 max(d+.01, s2)、d=max(d,-s2+.08) 等布尔操作在透明盒和内部结构之间制造孔洞、切割和壳层感。id 后面用于给内部物体上动态颜色。 RayMarch 有一个很特别的参数 direction： 普通外部 raymarch 用 direction=1.；当射线进入透明体内部后，代码用 direction=-1.，相当于沿负距离场方向 march，寻找从内部走到另一侧表面的出口。这个技巧是本 shader 最值得学习的部分。 主循环最多允许 6 次路径段： 命中 obj==0 时，代码执行折射进入透明体： 这段完整表达了透明 SDF 的基本路径：表面法线 n 折射入射线；从稍微向内偏移的位置开始，在体内反向 march 到出口；出口法线取反；再按 IOR 折射出去；如果发生全内反射，refract 返回零向量，就用 reflect 兜底。 命中 obj==1 时，代码给内部小结构上色并结束路径。颜色由 sin((vec3(.54,.3,.7)+h.id)*T) 和 fresnel …
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。
+SDF 透明体可以通过“外部 march + 内部反向 march”找到出射点。；refract 返回零向量时需要全反射 fallback，否则路径会断掉。；对透明物体，入口和出口法线方向必须分别处理，出口通常要取反。；固定小次数路径循环可以在实时 shader 里近似多次反射/折射。；Cubemap 是透明材质最直接的环境来源，资源绑定质量会显著影响观感。
 
 **学习动作**
 
@@ -1158,17 +1157,13 @@ simple refraction test 是一个以程序几何为核心的三维 shader。代�
 
 **对照阅读**
 
-#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader、#193 Traced Tunnel / 粗糙反射方形隧道 shader、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#892 Creation Stone / 透明蓝色宝石/水晶 shader
+#193 Traced Tunnel / 粗糙反射方形隧道 shader、#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader、#402 marble / 玻璃弹珠 raymarch shader、#189 Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000119-flcSW2-simple_refraction_test/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 GetNormal、GetRayDir、Rot、mainImage、opSmoothUnion、sdBox 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/2D SDF 图形、技术实现/音视频与输入/Cubemap 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 这不是物理路径追踪；没有 Beer-Lambert 吸收、色散、真实能量守恒或随机采样。
+- 对象 id 和布尔结构较实验化，可读性不如教学最小例子。
+- 固定 6 次路径可能仍然漏掉复杂内部反射，也可能在某些角度出现数值瑕疵。
 
 ### #189 Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader
 
@@ -1242,7 +1237,7 @@ Buffer A 是主要三维渲染 pass，包含 opIcosahedron、map、trace、softS
 
 **对照阅读**
 
-#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#207 Corridor Travel / 低采样路径追踪风格的赛博走廊 shader、#936 simple refraction test / 以程序几何为核心的三维 shader
+#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#207 Corridor Travel / 低采样路径追踪风格的赛博走廊 shader、#936 simple refraction test / SDF 透明折射路径测试
 
 **边界与注意**
 
@@ -1474,7 +1469,7 @@ effect 从 2D texture 生成动态图案，displacement(p) 把这个图案映射
 
 **对照阅读**
 
-#402 marble / 玻璃弹珠 raymarch shader、#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader、#932 A lonely diamond... / 以程序几何为核心的三维 shader、#459 Shuffle box / 透明盒体色散实验
+#402 marble / 玻璃弹珠 raymarch shader、#936 simple refraction test / SDF 透明折射路径测试、#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader、#932 A lonely diamond... / 以程序几何为核心的三维 shader
 
 **边界与注意**
 
@@ -1663,7 +1658,7 @@ DragonBall 是一个以程序几何为核心的三维 shader。代码结构属�
 
 **对照阅读**
 
-#936 simple refraction test / 以程序几何为核心的三维 shader、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader、#932 A lonely diamond... / 以程序几何为核心的三维 shader
+#892 Creation Stone / 透明蓝色宝石/水晶 shader、#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader、#936 simple refraction test / SDF 透明折射路径测试、#932 A lonely diamond... / 以程序几何为核心的三维 shader
 
 **边界与注意**
 

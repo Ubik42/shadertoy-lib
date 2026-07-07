@@ -8,68 +8,82 @@ source_url: https://www.shadertoy.com/view/ldfGWs
 local_folder: assets/love-top-1000/000115-ldfGWs-Area_lights
 thumbnail: assets/love-top-1000/000115-ldfGWs-Area_lights/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/ldfGWs-Area_lights.md
+deep_status: reviewed_visual_and_code_karis_area_lights_gloss_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Area lights 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例。
+缩略图是一个低角度观察的粗糙地面，画面上方有白色球形光和条状光，地面出现宽而柔的高光反射。它不像点光源那样只有一个尖锐 specular spot，而是把光源尺寸体现在高光形状和亮度分布里。
 
-原始标签包括：lighting。
+这个 shader 的主题是面积光近似。场景几何很简单：raymarch 出一个带贴图和 bump 的地面，同时把球灯和管灯也作为 SDF 几何放进场景。材质部分参考 Brian Karis 的 SIGGRAPH 2013 course 思路，用 GGX/Trowbridge-Reitz、Schlick Fresnel 和可见性函数近似 glossy reflection 下的 area light。
 
-原始描述线索：my first shader. yay! I have no idea what I'm doing. yaaay! area lights with glossy reflections and approximate energy conservation from Brian Karis's Siggraph talk. I'm not sure I've done the tube correctly. or the sphere. or anything else.
+它适合放在“面积光与微表面高光”章节。学习价值不在于完整 PBR，而在于看懂点光模型如何扩展到有半径的球光和有长度的 tube light：高光不再只朝向光源中心，而要找光源形体上最接近反射方向的点。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+源码顶部标注 area light 部分为 Creative Commons CC0 1.0 Universal；下半段 raymarch primitive 基于 iq 示例并带有 CC BY-NC-SA 3.0 说明。作为知识库条目应记录这种混合来源。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+面积光核心由三个微表面函数组成。`specTrowbridgeReitz` 是 GGX/Trowbridge-Reitz 法线分布项，`visSchlickSmithMod` 是 Schlick-Smith 可见性近似，`fresSchlickSmith` 是 Schlick Fresnel：
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+```glsl
+float specD = specTrowbridgeReitz(HoN, alpha, alphaPrime);
+float specF = fresSchlickSmith(HoV, f0);
+float specV = visSchlickSmithMod(NoL, NoV, roughness);
+return specD * specF * specV * NoL;
+```
 
-- GLSL 行数：275
-- GLSL 字节数：7828
-- 主要函数名：`areaLights`, `calcNormal`, `castRay`, `fresSchlickSmith`, `mainImage`, `map`, `render`, `rotPitch`, `rotYaw`, `specTrowbridgeReitz`, `sphereLight`, `tubeLight`, `updateLights`, `visSchlickSmithMod`
+`sphereLight` 的关键是找球形光源上最接近反射射线的点。它先从表面点指向球心得到 `L`，再用反射方向 `r` 计算球心到反射射线的最近点，然后按球半径 clamp：
 
-- bufferReads: 0
-- textureSamples: 6
-- loops: 1
-- noiseMentions: 5
-- raymarchMentions: 2
-- sdfMentions: 6
-- lightingMentions: 0
-- derivativeMentions: 0
+```glsl
+vec3 centerToRay = dot(L, r) * r - L;
+vec3 closestPoint = L + centerToRay * clamp(sphereRad / length(centerToRay), 0.0, 1.0);
+```
 
-Pass 结构如下：
+这样高光方向会落在球面上，而不是固定指向球心。随后 `alphaPrime = sphereRad / (distL * 2.0) + alpha` 把光源角半径并入粗糙度，让面积越大的光源产生越宽的高光。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/1f7dca9c22f324751f2a5a59c9b181dfe3b5564a04b724c657732d0bf09c99db.jpg<br>1:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | - |
+`tubeLight` 做类似事情，但光源是从 `tubeStart` 到 `tubeEnd` 的线段加半径。代码先估算 tube 对法线方向的 `NoL`，再在线段上找最接近反射射线的点，并按 tube 半径修正到管状光源表面。它比 sphere light 更复杂，因为需要处理线段方向、端点距离和投影参数 `t`。
+
+`areaLights` 函数把光照应用到地面材质上。`iChannel0` 提供 albedo 和 bump，`iChannel1` 提供多频 noise，粗糙度由 albedo 亮度估算：
+
+```glsl
+float roughness = 0.7 - clamp(0.5 - dot(albedo, albedo), 0.05, 0.95);
+```
+
+它不是严谨材质模型，而是让贴图明暗影响 glossy 程度。最终颜色是 Lambert 漫反射 `albedo * 0.3183 * (NdotLSphere + NdotLTube)` 加上两个面积光 specular。
+
+几何部分是简单 SDF raymarch。`map` 返回地面、球灯、管灯三者中最近者；地面是 `pos.y + bump`，球灯和管灯的 material id 为 2。`render` 如果命中灯本身就直接返回白色；如果命中地面，就计算法线并调用 `areaLights`。`updateLights` 让球灯半径、位置、tube 半径和方向随时间变化。
 
 ## 重写简介
 
-Area lights 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 raymarched 场景中的面积光和 glossy reflection 近似示例。它把球灯和管灯作为 SDF 几何渲染出来，同时在地面材质上用 Karis 风格微表面近似计算宽高光：球光/管光先找光源形体上接近反射方向的点，再把光源尺寸折算进有效粗糙度，形成比点光更宽、更柔的反射。
+
+在学习地图里，它是“点光源之后怎么理解面积光”的案例。它不完整模拟全局照明，但很好地展示了面积光大小、粗糙度、Fresnel、normal、albedo 如何共同影响地面高光。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `specTrowbridgeReitz`、`visSchlickSmithMod`、`fresSchlickSmith`。这是微表面高光骨架。
+2. 再读 `sphereLight` 的 `closestPoint`。理解球光高光为什么不只看球心。
+3. 再读 `tubeLight`。它把同样思想推广到线段/管状光源。
+4. 再读 `areaLights`。看 albedo、roughness、diffuse 和 specular 如何合成。
+5. 再读 `map`。灯本身也是场景几何，地面 bump 则来自纹理。
+6. 最后读 `updateLights`。动态光源能帮助观察高光形状如何变化。
+
+练习时可以先打开 `DISABLE_ALBEDO` 或 `DISABLE_ROUGHNESS`，把材质变量固定；再分别注释 `specSph` 和 `specTube`，观察球灯和管灯对高光形状的差异；最后调整 `sphereRad`、`tubeRad`，体会光源尺寸对高光宽度的影响。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 面积光高光可以通过“光源形体上最接近反射方向的点”来近似。
+- 光源半径可折算到有效 roughness，形成更宽的 specular lobe。
+- 球灯和管灯作为 SDF 几何渲染，有助于教学和调参。
+- 地面 albedo、noise、bump 与面积光结合后，比纯白材质更容易观察 glossy 变化。
+- 微表面函数分开写，便于替换 D/F/V 各项。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000115-ldfGWs-Area_lights/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/ldfGWs-Area_lights.md`
-- Local folder: `assets/love-top-1000/000115-ldfGWs-Area_lights`
-- Thumbnail: `assets/love-top-1000/000115-ldfGWs-Area_lights/thumbnail.jpg`
+- 这是面积光近似，不包含完整多重散射、遮挡和严格能量守恒。
+- 源码注释也提到 attenuation 还需要完善，场景中的光照衰减比较简化。
+- 主要演示地面 glossy，不是复杂多物体 PBR 渲染器。
+- 代码来源包含 CC0 和 iq CC BY-NC-SA 片段，复用时要按各自许可处理。

@@ -58,7 +58,6 @@
 |---|---|---|---|
 | #989 Texture Repetition I / Texture Repetition I 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Texture Repetition I 是一个Texture Repetition I 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi… | [doc](../../../deep-generated/shaders/4tsGzf-Texture_Repetition_I.md) |
 | #563 Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个把视频亮度转成 3D 挤出像素柱的 raymarch shader。它按网格采样输入视频，将亮度量化为高度，并在高对比区域自动细分小块，再用法线、阴影、AO 和 sparkle 做浮雕式视频画面。 | [doc](../../../deep-generated/shaders/tsdXDB-Extruded_Video_Image.md) |
-| #988 Raymarched Surface Displacement / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Raymarched Surface Displacement 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、li… | [doc](../../../deep-generated/shaders/4dj3Dw-Raymarched_Surface_Displacement.md) |
 | #504 Load Custom Textures / 自定义纹理加载示例和地球渲染 demo | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个自定义纹理加载示例和地球渲染 demo。它展示了如何在 Shadertoy 里手动挂载外部 Earth、cloud、night-light 贴图，并用球面 UV、云阴影、夜光、海面高光和大气边缘散射组合出地球。 | [doc](../../../deep-generated/shaders/lsGGDd-Load_Custom_Textures.md) |
 
 本章学习目标：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
@@ -69,7 +68,7 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 4，核心 4，案例 2，进阶 2
 - 预览能力：完整可预览 17，视觉可预览 1
-- 整理质量：已深读 14，结构化草稿 2，其他生成/未知 2
+- 整理质量：已深读 15，结构化草稿 1，其他生成/未知 2
 
 高频辅助技术：
 
@@ -101,7 +100,7 @@
 | #296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验 | 5 | 进阶 | cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体数据。；体数据模型可在渲染时继续叠加程序位移，得到比原始 SDF 更丰富的表面。… |
 | #604 Fidget Cube / 环境光驱动的 SDF 折叠玩具 | 5 | 参考 | 多个刚体部件可用全局矩阵数组控制，再在 SDF 中把世界点变回各自局部空间。；Cubemap pass 预积分 diffuse/specular，可让主 pass 只做一次纹理查… |
 | #563 Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader | 4 | 核心 | 视频/图像的灰度可直接作为高度场或柱体 extrusion 数据。；大格按局部高度差自适应细分，能在成本固定时增强边缘细节。；对 box extrusion 使用 SDF ray… |
-| #988 Raymarched Surface Displacement / 以程序几何为核心的三维 shader | 3 | 教程 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；把外部纹理/音频/视频等输入当作可替换资源层。；纹理、Cubemap、视频与外部媒体：理解纯程序 shader… |
+| #988 Raymarched Surface Displacement / raymarched 纹理位移表面示例 | 3 | 教程 | Triplanar 纹理采样适合无 UV 的 raymarch/SDF 表面。；小幅纹理位移可以直接加入距离函数，让粗糙度影响几何轮廓。；有限差分法线会自然包含距离函数里的纹理扰… |
 | #186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader | 5 | 进阶 | 动作数据可用 Fourier 系数压缩进纹理或缓冲，再在 shader 端反变换。；简化人体可由骨骼点之间的 capsule 和关节球 smooth min 生成。；把抽象技术对… |
 | #274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo | 3 | 核心 | 简单 box proxy geometry 就能解释一部分照片透视，用于图像空间重建演示。；命中函数除了距离，还可以返回 object id 和局部参数，方便不同面使用不同 UV… |
 
@@ -251,7 +250,7 @@ textureNice 是核心：它先根据纹理尺寸把 uv 转到 texel 空间，拆
 
 **对照阅读**
 
-#226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#504 Load Custom Textures / 自定义纹理加载示例和地球渲染 demo、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具
+#226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#504 Load Custom Textures / 自定义纹理加载示例和地球渲染 demo
 
 **边界与注意**
 
@@ -289,7 +288,7 @@ Texture Repetition I 是一个Texture Repetition I 相关的程序视觉效果�
 
 **对照阅读**
 
-#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#502 Texture Repetition V / iq 的纹理去重复示例、#988 Raymarched Surface Displacement / 以程序几何为核心的三维 shader
+#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#502 Texture Repetition V / iq 的纹理去重复示例、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景
 
 **边界与注意**
 
@@ -331,7 +330,7 @@ Texture Repetition I 是一个Texture Repetition I 相关的程序视觉效果�
 
 **对照阅读**
 
-#989 Texture Repetition I / Texture Repetition I 相关的程序视觉效果、#988 Raymarched Surface Displacement / 以程序几何为核心的三维 shader、#374 Reprojection II / cubemap 重投影实验、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader
+#989 Texture Repetition I / Texture Repetition I 相关的程序视觉效果、#374 Reprojection II / cubemap 重投影实验、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景
 
 **边界与注意**
 
@@ -406,7 +405,7 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 
 **对照阅读**
 
-#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#988 Raymarched Surface Displacement / 以程序几何为核心的三维 shader、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具
+#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具
 
 **边界与注意**
 
@@ -481,7 +480,7 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 
 **对照阅读**
 
-#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#563 Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验
+#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#563 Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例
 
 **边界与注意**
 
@@ -519,7 +518,7 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 
 **对照阅读**
 
-#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#988 Raymarched Surface Displacement / 以程序几何为核心的三维 shader、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo
+#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验
 
 **边界与注意**
 
@@ -531,27 +530,27 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 
 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/高度场追踪、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
-### #988 Raymarched Surface Displacement / 以程序几何为核心的三维 shader
+### #988 Raymarched Surface Displacement / raymarched 纹理位移表面示例
 
 - 原站：https://www.shadertoy.com/view/4dj3Dw
 - 深读：[doc](../../../deep-generated/shaders/4dj3Dw-Raymarched_Surface_Displacement.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：3 / 教程，优先级 91
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_raymarch_texture_displacement_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、相机射线与解析几何求交、SDF_Raymarching、鼠标、音乐 FFT、纹理采样、视频输入
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Raymarched Surface Displacement 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 calcLighting、calcOcclusion、calcShadow、camPolar、distBox 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个 raymarched 纹理位移表面示例。它把 box/sphere 等基础距离函数和 triplanar 纹理采样结合起来，用纹理红色通道给距离值增加小幅高度偏移；raymarch 命中、有限差分法线、环境遮蔽和软阴影都会受到这个扰动影响。最终简单几何呈现出粗糙、刻蚀、带细节的材质表面。 在学习地图里，它是“从光滑 SDF 到材质化 SDF”的基础案例。重点不是复杂模型，而是看懂纹理高度如何进入距离函数，并影响几何、法线和阴影。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：256 - GLSL 字节数：7442 - 主要函数名：calcLighting, calcOcclusion, calcShadow, camPolar, distBox, distSphere, getDist, getNormal, mainImage, marchThroughField, shade, tex3D - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 24 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/92d7758c402f0927011ca8d0a7e40251439fba3a1dac26f5b8b62026323501aa.jpg | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 calcLighting、calcOcclusion、calcShadow、camPolar、distBox、distSphere 的职责；确认 技术实现/几何生成/SDF_Ra…
+相机使用 TEKF 风格的 camPolar，鼠标控制绕场景旋转。场景距离函数 getDist 只组合两个 box：一个中心方块和一个下方大盒体/地面。 真正的关键在 tex3D： 这是一个 triplanar 采样思路：没有传统 UV 时，根据法线朝向在 yz、xz、xy 三个投影平面之间混合纹理。法线越接近 x 轴，就越多使用 yz 平面；越接近 y 轴，就越多使用 xz 平面。这能让盒子、球体、SDF 表面都采到相对连续的纹理。 distSphere 和 distBox 都会在接近表面时计算 bump： 这一步把纹理红色通道当作高度，直接加到距离值上。对于 raymarch 来说，距离变大意味着射线会在稍远处命中，表面就像沿法线凸出来。BUMP_FACTOR 只有 .03，幅度不大，避免破坏 sphere tracing 的稳定性。 需要注意，box 的 normal = normalize(samplePos-boxPos) 只是近似，不是真正盒面法线。作者描述里也写了 sort of surface normal。这个近似让代码简单，但在立方体边角、侧面和凹凸方向上都不够准确。 raymarch 本身是标准 sphere tracing： 因为距离函数已经被纹理扰动，它不再是严格 SDF，所以步进仍然可能漏过细节；这个 shader 通过小 displacement 和较多步数降低风险。 法线 getNormal 对被扰动后的 getDist 做有限差分，因此最终光照会同时反映大几何和纹理 displacement。calcOcclusion 使用沿法线多次采样距离的环境遮蔽近似；calcShadow 是…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；把外部纹理/音频/视频等输入当作可替换资源层。；纹理、Cubemap、视频与外部媒体：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。；技术实现/几何生成/SDF_Raymarching
+Triplanar 纹理采样适合无 UV 的 raymarch/SDF 表面。；小幅纹理位移可以直接加入距离函数，让粗糙度影响几何轮廓。；有限差分法线会自然包含距离函数里的纹理扰动。；位移进入 SDF 后，阴影和 AO 也会响应表面细节，比纯 normal map 更整体。；位移幅度要小于主要几何尺度，否则 sphere tracing 的安全步长会被破坏。
 
 **学习动作**
 
@@ -561,17 +560,13 @@ Raymarched Surface Displacement 是一个以程序几何为核心的三维 shade
 
 **对照阅读**
 
-#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#504 Load Custom Textures / 自定义纹理加载示例和地球渲染 demo、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#563 Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader
+#504 Load Custom Textures / 自定义纹理加载示例和地球渲染 demo、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000114-4dj3Dw-Raymarched_Surface_Displacement/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 calcLighting、calcOcclusion、calcShadow、camPolar、distBox、distSphere 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 距离函数被纹理扰动后不再严格保守，位移过大可能导致穿透和漏采样。
+- box 法线只是从中心指向采样点的粗略方向，不是真正面法线。
+- 视觉强依赖外部纹理，本地渲染必须正确绑定 iChannel0。
 
 ### #186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader
 
@@ -603,7 +598,7 @@ Raymarched Surface Displacement 是一个以程序几何为核心的三维 shade
 
 **对照阅读**
 
-#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#988 Raymarched Surface Displacement / 以程序几何为核心的三维 shader
+#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例
 
 **边界与注意**
 
@@ -641,7 +636,7 @@ Raymarched Surface Displacement 是一个以程序几何为核心的三维 shade
 
 **对照阅读**
 
-#988 Raymarched Surface Displacement / 以程序几何为核心的三维 shader、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader
+#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例
 
 **边界与注意**
 
@@ -679,7 +674,7 @@ Raymarched Surface Displacement 是一个以程序几何为核心的三维 shade
 
 **对照阅读**
 
-#988 Raymarched Surface Displacement / 以程序几何为核心的三维 shader、#374 Reprojection II / cubemap 重投影实验、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验
+#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#374 Reprojection II / cubemap 重投影实验、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验
 
 **边界与注意**
 
@@ -759,7 +754,7 @@ GetDistanceScene 定义了若干 box/墙面/路面组成的简单距离场，并
 
 **对照阅读**
 
-#988 Raymarched Surface Displacement / 以程序几何为核心的三维 shader、#563 Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader、#374 Reprojection II / cubemap 重投影实验、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader
+#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#563 Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader、#374 Reprojection II / cubemap 重投影实验、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader
 
 **边界与注意**
 
@@ -797,7 +792,7 @@ GetDistanceScene 定义了若干 box/墙面/路面组成的简单距离场，并
 
 **对照阅读**
 
-#374 Reprojection II / cubemap 重投影实验、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#988 Raymarched Surface Displacement / 以程序几何为核心的三维 shader
+#374 Reprojection II / cubemap 重投影实验、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例
 
 **边界与注意**
 

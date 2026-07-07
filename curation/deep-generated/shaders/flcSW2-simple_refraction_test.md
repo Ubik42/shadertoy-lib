@@ -8,69 +8,114 @@ source_url: https://www.shadertoy.com/view/flcSW2
 local_folder: assets/love-top-1000/000119-flcSW2-simple_refraction_test
 thumbnail: assets/love-top-1000/000119-flcSW2-simple_refraction_test/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/flcSW2-simple_refraction_test.md
+deep_status: reviewed_visual_and_code_sdf_refraction_internal_march_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：simple refraction test 主要归入 uncategorized: 未归类视觉效果。
+缩略图是一个灰色环境中的透明/镜面 SDF 物体：中心是倾斜的圆角立方体，表面反射和折射出蓝紫色环境色，周围有若干玻璃球和反射地面。画面重点是透明材质内部的折射路径，而不是单纯表面高光。
 
-原始标签包括：raymarching, reflect, refract。
+这个 shader 的核心是“raymarch 物体外表面后，再沿折射方向进入物体内部继续 march，找到出口，再折射出去”。很多入门 SDF 玻璃只做一次 `refract` 采样 cubemap，看起来像透明壳；这个案例尝试让射线真正穿过 SDF 体积，因此可以看到更复杂的扭曲、反射和内部彩色结构。
 
-原始描述线索：.
+它适合放在“SDF 折射与多次路径追踪近似”章节。学习价值在于理解透明材质不是一个 shading 项，而是一条路径：入射、内行进、出射、全反射 fallback、继续命中其他物体或环境。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+源码开头包含 The Art of Code / BigWings 的 raymarch 起点代码和 MIT License 说明；本条目还依赖 `iChannel0` cubemap 六面资源。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+基础 SDF 包括圆角盒 `sdRoundBox`、普通盒 `sdBox` 和 `opSmoothUnion`。`GetDist` 返回一个 `Hit` 结构：
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+```glsl
+struct Hit{
+    float d;
+    float obj;
+    vec3 id;
+};
+```
 
-- GLSL 行数：256
-- GLSL 字节数：6736
-- 主要函数名：`GetNormal`, `GetRayDir`, `Rot`, `mainImage`, `opSmoothUnion`, `sdBox`, `sdRoundBox`
+`d` 是距离，`obj` 是对象类型，`id` 是重复单元标识。对象 id 的使用很重要：`obj==0` 代表主透明圆角盒壳体，`obj==1` 代表盒体内部/附近的彩色重复小结构，`obj==3` 代表反射球、边界和地面一类环境几何。
 
-- bufferReads: 0
-- textureSamples: 1
-- loops: 2
-- noiseMentions: 0
-- raymarchMentions: 3
-- sdfMentions: 5
-- lightingMentions: 5
-- derivativeMentions: 0
+主圆角盒会随时间在 xz、xy、yz 三个平面旋转。随后代码在盒体附近构造 repeated cell：
 
-Pass 结构如下：
+```glsl
+vec3 q = mod(boxpos, rep) - rep/2.;
+vec3 ids = floor(boxpos-q);
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:cubemap /media/a/793a105653fbdadabdc1325ca08675e1ce48ae5f12e37973829c87bea4be3232.png | 0:4dfGRr |
+这些重复单元生成球/盒之间 morph 的小结构，并通过 `max(d+.01, s2)`、`d=max(d,-s2+.08)` 等布尔操作在透明盒和内部结构之间制造孔洞、切割和壳层感。`id` 后面用于给内部物体上动态颜色。
+
+`RayMarch` 有一个很特别的参数 `direction`：
+
+```glsl
+float dS = h.d * direction;
+dO += dS;
+```
+
+普通外部 raymarch 用 `direction=1.`；当射线进入透明体内部后，代码用 `direction=-1.`，相当于沿负距离场方向 march，寻找从内部走到另一侧表面的出口。这个技巧是本 shader 最值得学习的部分。
+
+主循环最多允许 6 次路径段：
+
+```glsl
+for(; i < bo; i++){
+    h = RayMarch(ro, rd, 1.);
+    ...
+}
+```
+
+命中 `obj==0` 时，代码执行折射进入透明体：
+
+```glsl
+vec3 rIn = refract(rd, n, 1./IOR);
+Hit hIn = RayMarch(p-n*.003, rIn, -1.);
+vec3 pIn = p + rIn*dIn;
+vec3 nIn = -GetNormal(pIn);
+vec3 rOut = refract(rIn, nIn, IOR);
+if(dot(rOut,rOut)==0.) rOut = reflect(-rIn,nIn);
+ro = pIn - nIn*.03;
+rd = rOut;
+```
+
+这段完整表达了透明 SDF 的基本路径：表面法线 `n` 折射入射线；从稍微向内偏移的位置开始，在体内反向 march 到出口；出口法线取反；再按 IOR 折射出去；如果发生全内反射，`refract` 返回零向量，就用 `reflect` 兜底。
+
+命中 `obj==1` 时，代码给内部小结构上色并结束路径。颜色由 `sin((vec3(.54,.3,.7)+h.id)*T)` 和 `fresnel` 变化，带有蓝紫动态色。命中 `obj==3` 时，射线被反射，首次反射还会设置一个近似 Fresnel 权重。射线最终没命中时，会采样 cubemap：
+
+```glsl
+texture(iChannel0, rd.xyz).xyz
+```
+
+并和灰色背景按距离与 fresnel 混合。最后做 gamma correction。
 
 ## 重写简介
 
-simple refraction test 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、postprocess / screen filter。它还会采样 cubemap 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 SDF 透明折射路径测试。它先 raymarch 到圆角盒外表面，用 `refract` 进入物体；进入后通过反向距离步进找到出口，再折射或全反射出去；路径还可能继续命中内部彩色结构、反射球/地面或 cubemap 环境。固定 6 段路径让画面呈现玻璃、镜面和内部折射混合的效果。
+
+在学习地图里，它是“玻璃不是只算一个法线高光”的案例。它展示了 SDF 透明材质最基本的路径组织：外部 march、内部 march、出口法线、IOR、全反射、环境采样。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `Hit` 和 `GetDist`。对象 id 决定透明、彩色内部结构和反射环境的不同处理。
+2. 再读 `RayMarch(direction)`。理解为什么内部折射需要 `direction=-1.`。
+3. 再读 `GetNormal`。透明入射和出射都依赖正确法线方向。
+4. 再读 `obj==0` 分支。它是入射、内部 march、出射、全反射 fallback 的完整路径。
+5. 再读 `obj==3` 分支。反射物体会改变路径方向和 Fresnel 权重。
+6. 最后读 miss 分支和 cubemap 采样。环境贴图决定玻璃最终反射/折射出的内容。
+
+练习时可以把 `IOR` 从 1.35 改到 1.0、1.1、1.5，对比折射强度；再把 `bo` 从 6 改到 1、2、4，观察多段路径对画面复杂度的贡献；最后注释全内反射 fallback，看边界情况下会发生什么。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- SDF 透明体可以通过“外部 march + 内部反向 march”找到出射点。
+- `refract` 返回零向量时需要全反射 fallback，否则路径会断掉。
+- 对透明物体，入口和出口法线方向必须分别处理，出口通常要取反。
+- 固定小次数路径循环可以在实时 shader 里近似多次反射/折射。
+- Cubemap 是透明材质最直接的环境来源，资源绑定质量会显著影响观感。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000119-flcSW2-simple_refraction_test/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/flcSW2-simple_refraction_test.md`
-- Local folder: `assets/love-top-1000/000119-flcSW2-simple_refraction_test`
-- Thumbnail: `assets/love-top-1000/000119-flcSW2-simple_refraction_test/thumbnail.jpg`
+- 这不是物理路径追踪；没有 Beer-Lambert 吸收、色散、真实能量守恒或随机采样。
+- 对象 id 和布尔结构较实验化，可读性不如教学最小例子。
+- 固定 6 次路径可能仍然漏掉复杂内部反射，也可能在某些角度出现数值瑕疵。
+- 依赖 cubemap 六面资源，本地预览必须正确加载 `iChannel0`。
