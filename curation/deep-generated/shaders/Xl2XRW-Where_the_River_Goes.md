@@ -36,3 +36,12 @@ deep_status: reviewed_visual_and_code
 - 单 pass 代码很长，后续应拆成河床、flow field、水面 shading 三类。
 - 高质量模式被注释，当前截图是性能与质量折中。
 
+## 二次复查记录
+
+这篇适合放在“程序河流系统”的中高级章节。它不是简单水面 shader，也不是完整水动力模拟，而是把河道形状、地形挖槽、局部流速、泡沫、水面法线、反射折射和远雾都写进一条可读的流水线。学习时应先理解“河床决定水流”，再看水面材质。
+
+河道由 `GetRiverMeander(x)` 和 `GetRiverMeanderDx(x)` 定义中心线及其导数；`GetRiverBedOffset(pos)` 按河道宽度、深度和到中心线距离算出挖槽量；`GetTerrainHeight()` 先生成 fbm 地形，再减去这个河床 offset。这样河不是贴在地形上的蓝色带，而是实际从高度场中挖出来的低洼通道。`RaymarchScene()` 用高度场距离 march 地面，并有 cone stepping 估计最大坡度来加快步进。
+
+水流不是物理模拟状态，而是每点即时计算。`GetBaseFlow()` 让基础流向沿 x 方向并跟随 meander 斜率；`GetGradient()` 从简化地形高度求河床梯度；`GetFlowRate()` 把基础流、梯度、深度、障碍背流和距离衰减混在一起，输出二维 flow 和 foam 强度。这个设计很适合教学：河流速度可以不来自 buffer simulation，也可以由河道几何和地形梯度实时推导。
+
+水面本体仍是 `TraceWater()` 的 y=0 平面，但 `SampleFlowingNormal()` 用两套错半周期的流动 normal 交叉混合：`t0=fract(time)` 和 `t1=fract(time+0.5)` 对应两个随机偏移的噪声相位，用 `abs(t0-0.5)*2.0` 做权重，隐藏 normal 贴图循环跳变。`GetSceneColour()` 再比较水面和地面命中距离，水面更近时走折射 ray 查询河床颜色，加水体 extinction、inscatter、foam blend、Fresnel 反射和环境反射；否则按湿地地表着色。它的独特亮点是“平面水 + 复杂 flow normal + 河床折射”组合得很完整，适合作为从普通水面进入河流系统的桥梁。

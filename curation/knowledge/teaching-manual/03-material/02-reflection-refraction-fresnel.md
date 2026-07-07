@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：初次深读 40，二次复查 11，二次审计候选 29
+- 整理质量：初次深读 40，二次复查 12，二次审计候选 29
 
 高频辅助技术：
 
@@ -775,7 +775,7 @@ CC0 云晶体 shader。它用四次球体解析求交生成圆角玻璃晶体外
 
 **对照阅读**
 
-#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#193 Traced Tunnel / 粗糙反射方形隧道 shader、#464 Desire Crystal / 短代码透明晶体 raymarcher
+#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#70 Let's self reflect / 多面体镜盒 shader、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#193 Traced Tunnel / 粗糙反射方形隧道 shader
 
 **边界与注意**
 
@@ -1269,7 +1269,7 @@ Buffer A 是主要三维渲染 pass，包含 opIcosahedron、map、trace、softS
 
 **对照阅读**
 
-#193 Traced Tunnel / 粗糙反射方形隧道 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#23 Rhodium liquid carbon / demoscene 风格的液态碳/熔融金属 shader
+#193 Traced Tunnel / 粗糙反射方形隧道 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#70 Let's self reflect / 多面体镜盒 shader
 
 **边界与注意**
 
@@ -1345,7 +1345,7 @@ Buffer A 是主渲染。map(p) 先用 moda 对 xz 做角向重复，生成棱镜
 
 **对照阅读**
 
-#663 Cloudy crystal / CC0 云晶体 shader、#149 Spout / 折射水柱 raymarch 实验、#464 Desire Crystal / 短代码透明晶体 raymarcher、#8 Heartfelt / 屏幕空间雨窗 shader
+#663 Cloudy crystal / CC0 云晶体 shader、#149 Spout / 折射水柱 raymarch 实验、#464 Desire Crystal / 短代码透明晶体 raymarcher、#70 Let's self reflect / 多面体镜盒 shader
 
 **边界与注意**
 
@@ -1383,7 +1383,7 @@ abs(sd)-thickness 是把实体 SDF 变成薄壳玻璃的快捷方法。；简单
 
 **对照阅读**
 
-#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#663 Cloudy crystal / CC0 云晶体 shader、#70 Let's self reflect / 多面体镜盒 shader、#668 Crystal Drops / 多 pass 透明液滴光学 shader
+#70 Let's self reflect / 多面体镜盒 shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#663 Cloudy crystal / CC0 云晶体 shader、#668 Crystal Drops / 多 pass 透明液滴光学 shader
 
 **边界与注意**
 
@@ -1473,7 +1473,7 @@ effect 从 2D texture 生成动态图案，displacement(p) 把这个图案映射
 - 深读：[doc](../../../deep-generated/shaders/XfyXRV-Let_s_self_reflect.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：5 / 进阶，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、视频输入、抗锯齿、Bloom_Glow、色调映射、分形_空间折叠
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1497,7 +1497,7 @@ shape 同时返回面、边、角距离，便于分别控制外壳、发光边�
 
 **对照阅读**
 
-#663 Cloudy crystal / CC0 云晶体 shader、#464 Desire Crystal / 短代码透明晶体 raymarcher、#193 Traced Tunnel / 粗糙反射方形隧道 shader、#607 Multiple Transparency / 手动 ray stack 的多透明物体实验
+#193 Traced Tunnel / 粗糙反射方形隧道 shader、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#663 Cloudy crystal / CC0 云晶体 shader、#464 Desire Crystal / 短代码透明晶体 raymarcher
 
 **边界与注意**
 

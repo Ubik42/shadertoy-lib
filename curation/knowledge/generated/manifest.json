@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 587
+        "count": 589
       },
       {
         "id": "raymarching-sdf",
@@ -457,7 +457,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 407
+        "count": 408
       },
       {
         "id": "multi-pass-feedback",
@@ -472,7 +472,7 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 412
+        "count": 413
       },
       {
         "id": "space-energy",

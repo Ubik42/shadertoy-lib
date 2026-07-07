@@ -13,7 +13,7 @@
   "counts_by_category": {
     "complex-technique": 288,
     "multi-pass-feedback": 208,
-    "second-pass-reviewed": 203,
+    "second-pass-reviewed": 208,
     "top-200-audit": 200,
     "preview-capability-gap": 125,
     "media-runtime-audit": 119,
@@ -3877,47 +3877,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "XfyXRV",
-      "name": "Let's self reflect",
-      "zh_subtitle": "多面体镜盒 shader",
-      "author": "mrange",
-      "likes": 461,
-      "sequence": 70,
-      "priority": "P2",
-      "score": 36,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 70).",
-        "Path tracing / ray tracing topic needs second-pass explanation."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XfyXRV",
-      "document_path": "curation/deep-generated/shaders/XfyXRV-Let_s_self_reflect.md",
-      "local_folder": "assets/love-top-1000/000461-XfyXRV-Let_s_self_reflect",
-      "render_sample": "artifacts/render-samples/XfyXRV-Let_s_self_reflect.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "lighting-materials",
-        "path-tracing",
-        "space-energy",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "4ldGz4",
       "name": "[SH16B] Speed Drive 80",
       "zh_subtitle": "复古未来高速驾驶 demo shader",
@@ -5153,51 +5112,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "NslGRN",
-      "name": "Cube lines",
-      "zh_subtitle": "可配置的发光线条立方体 shader",
-      "author": "morimea",
-      "likes": 929,
-      "sequence": 12,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 12).",
-        "Simulation / fluid topic needs second-pass explanation."
-      ],
-      "source_url": "https://www.shadertoy.com/view/NslGRN",
-      "document_path": "curation/deep-generated/shaders/NslGRN-Cube_lines.md",
-      "local_folder": "assets/love-top-1000/000929-NslGRN-Cube_lines",
-      "render_sample": "artifacts/render-samples/NslGRN-Cube_lines.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "simulation-fluid",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "lfscD7",
       "name": "Hex Glitch",
       "zh_subtitle": "复杂的六边形故障/干扰 shader",
@@ -5443,135 +5357,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "Xl2XRW",
-      "name": "Where the River Goes",
-      "zh_subtitle": "河流地形与水流渲染器",
-      "author": "P_Malin",
-      "likes": 399,
-      "sequence": 96,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 96).",
-        "Simulation / fluid topic needs second-pass explanation."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xl2XRW",
-      "document_path": "curation/deep-generated/shaders/Xl2XRW-Where_the_River_Goes.md",
-      "local_folder": "assets/love-top-1000/000399-Xl2XRW-Where_the_River_Goes",
-      "render_sample": "artifacts/render-samples/Xl2XRW-Where_the_River_Goes.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "simulation-fluid",
-        "space-energy",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XdsGDB",
-      "name": "Buoy",
-      "zh_subtitle": "浮标与程序海面的交互渲染器",
-      "author": "TekF",
-      "likes": 373,
-      "sequence": 102,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 102).",
-        "Simulation / fluid topic needs second-pass explanation."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XdsGDB",
-      "document_path": "curation/deep-generated/shaders/XdsGDB-Buoy.md",
-      "local_folder": "assets/love-top-1000/000373-XdsGDB-Buoy",
-      "render_sample": "artifacts/render-samples/XdsGDB-Buoy.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "simulation-fluid",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4dl3zn",
-      "name": "Bubbles",
-      "zh_subtitle": "极简二维气泡动画",
-      "author": "iq",
-      "likes": 360,
-      "sequence": 111,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 111).",
-        "Simulation / fluid topic needs second-pass explanation."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dl3zn",
-      "document_path": "curation/deep-generated/shaders/4dl3zn-Bubbles.md",
-      "local_folder": "assets/love-top-1000/000360-4dl3zn-Bubbles",
-      "render_sample": "artifacts/render-samples/4dl3zn-Bubbles.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "lighting-materials",
-        "simulation-fluid"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "4ttGDH",
@@ -19694,6 +19479,51 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "XfyXRV",
+      "name": "Let's self reflect",
+      "zh_subtitle": "多面体镜盒 shader",
+      "author": "mrange",
+      "likes": 461,
+      "sequence": 70,
+      "priority": "P2",
+      "score": 12,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 70).",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XfyXRV",
+      "document_path": "curation/deep-generated/shaders/XfyXRV-Let_s_self_reflect.md",
+      "local_folder": "assets/love-top-1000/000461-XfyXRV-Let_s_self_reflect",
+      "render_sample": "artifacts/render-samples/XfyXRV-Let_s_self_reflect.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "fractal-folding",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "patterns-geometry",
+        "space-energy",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "mtyGWy",
       "name": "Shader Art Coding Introduction",
       "zh_subtitle": "shader art 入门型发光图案",
@@ -19727,6 +19557,190 @@
         "patterns-geometry",
         "space-energy",
         "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "NslGRN",
+      "name": "Cube lines",
+      "zh_subtitle": "可配置的发光线条立方体 shader",
+      "author": "morimea",
+      "likes": 929,
+      "sequence": 12,
+      "priority": "P2",
+      "score": 8,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 12).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/NslGRN",
+      "document_path": "curation/deep-generated/shaders/NslGRN-Cube_lines.md",
+      "local_folder": "assets/love-top-1000/000929-NslGRN-Cube_lines",
+      "render_sample": "artifacts/render-samples/NslGRN-Cube_lines.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "simulation-fluid",
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "Xl2XRW",
+      "name": "Where the River Goes",
+      "zh_subtitle": "河流地形与水流渲染器",
+      "author": "P_Malin",
+      "likes": 399,
+      "sequence": 96,
+      "priority": "P2",
+      "score": 8,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 96).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Xl2XRW",
+      "document_path": "curation/deep-generated/shaders/Xl2XRW-Where_the_River_Goes.md",
+      "local_folder": "assets/love-top-1000/000399-Xl2XRW-Where_the_River_Goes",
+      "render_sample": "artifacts/render-samples/Xl2XRW-Where_the_River_Goes.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "simulation-fluid",
+        "space-energy",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XdsGDB",
+      "name": "Buoy",
+      "zh_subtitle": "浮标与程序海面的交互渲染器",
+      "author": "TekF",
+      "likes": 373,
+      "sequence": 102,
+      "priority": "P2",
+      "score": 8,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 102).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XdsGDB",
+      "document_path": "curation/deep-generated/shaders/XdsGDB-Buoy.md",
+      "local_folder": "assets/love-top-1000/000373-XdsGDB-Buoy",
+      "render_sample": "artifacts/render-samples/XdsGDB-Buoy.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "simulation-fluid",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4dl3zn",
+      "name": "Bubbles",
+      "zh_subtitle": "极简二维气泡动画",
+      "author": "iq",
+      "likes": 360,
+      "sequence": 111,
+      "priority": "P2",
+      "score": 8,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 111).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4dl3zn",
+      "document_path": "curation/deep-generated/shaders/4dl3zn-Bubbles.md",
+      "local_folder": "assets/love-top-1000/000360-4dl3zn-Bubbles",
+      "render_sample": "artifacts/render-samples/4dl3zn-Bubbles.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "lighting-materials",
+        "simulation-fluid"
       ],
       "pass_types": {
         "image": 1

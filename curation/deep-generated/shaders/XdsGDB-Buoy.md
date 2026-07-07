@@ -36,3 +36,12 @@ deep_status: reviewed_visual_and_code
 - 海浪是视觉噪声高度场，不是 Navier-Stokes 或谱浪。
 - 单 pass 中水、物体、反射逻辑耦合较紧，后续拆分会更适合复用。
 
+## 二次复查记录
+
+这篇适合放在“水面与简单物体交互”的章节，和纯海面 shader 区分开。它的价值不在海浪有多物理，而在于把三类求交混合在一起：海面用高度场 raymarch，浮标用解析球相交，水面反射/折射再二次查询浮标。这样可以学习“水体遮挡物体、反射物体、折射物体”的最小实现。
+
+`Waves()`、`WavesDetail()`、`WavesSmooth()` 是同一套旋转噪声波的三种分辨率。粗波用于 ocean distance field，细波用于 `OceanNormal()`，平滑低频波用于 `ComputeBoatTransform()`。后者在浮标附近采样中心、前后、左右五个水面高度，平均得到 `boatPosition`，用左右点差和前后点差构造 `boatRight/boatForward/boatUp`。这不是刚体/浮力模拟，但能让球体随局部浪面升降和倾斜，视觉上足够表达漂浮。
+
+浮标本体 `TraceBoat()` 是球相交，`ShadeBoat()` 把世界点转到浮标局部坐标后，用 `abs(pos.y)`、`atan(pos.x,pos.z)` 和 smoothstep 画红黄黑条带，并加入高光、天空反射和 Fresnel 混合。水面 `TraceOcean()` 用 `OceanDistanceField(pos)=pos.y-Waves(pos)` march；`ShadeOcean()` 算细节法线后构造 reflectedRay 和 refractedRay，反射路径先看天空再查 `TraceBoat()`，折射路径从水下颜色开始，若打到浮标就用 `exp(-t)` 混入被水吸收后的浮标颜色，最后用 Fresnel 在透射和反射间混合。
+
+它的独特亮点是教学上的组合完整性：同一画面里能看见物体在水面上方、下方、倒影和折射变形四种关系。局限是 `BoatToWorld()` 源码里三个分量都乘了 `dir.x`，实际主要使用的是 `WorldToBoat()`，说明这个 shader 是视觉 demo 取向；手册中应强调“局部采样估姿态 + 二次查询物体”这个方法，而不是把它当真实海洋或刚体浮力方案。

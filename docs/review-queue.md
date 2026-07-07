@@ -24,7 +24,7 @@ Source index: `curation/knowledge/generated/shader-index.json`
 |---|---:|
 | complex-technique | 288 |
 | multi-pass-feedback | 208 |
-| second-pass-reviewed | 203 |
+| second-pass-reviewed | 208 |
 | top-200-audit | 200 |
 | preview-capability-gap | 125 |
 | media-runtime-audit | 119 |
@@ -104,7 +104,6 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 38 | [Path Tracing (Disney BRDF)<br>以程序几何为核心的三维 shader](../curation/deep-generated/shaders/cll3R4-Path_Tracing_Disney_BRDF_.md) | cll3R4 | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Simulation / fluid topic needs second-pass explanation. |
 | P2 | 36 | [The Drive Home<br>雨夜驾驶镜头 shader](../curation/deep-generated/shaders/MdfBRX-The_Drive_Home.md) | MdfBRX | media-runtime-audit, missing-media, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 17).<br>Preview capability is missing-media.<br>1 missing media input(s). |
 | P2 | 36 | [20221105_inercia intended one<br>livecoding/音乐主题的程序化电子控制台 shader](../curation/deep-generated/shaders/cs2GWD-20221105_inercia_intended_one.md) | cs2GWD | media-runtime-audit, missing-media, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 49).<br>Preview capability is missing-media.<br>1 missing media input(s). |
-| P2 | 36 | [Let's self reflect<br>多面体镜盒 shader](../curation/deep-generated/shaders/XfyXRV-Let_s_self_reflect.md) | XfyXRV | complex-technique, top-200-audit | Top 200 liked corpus audit candidate (sequence 70).<br>Path tracing / ray tracing topic needs second-pass explanation. |
 | P2 | 36 | [[SH16B] Speed Drive 80<br>复古未来高速驾驶 demo shader](../curation/deep-generated/shaders/4ldGz4-_SH16B_Speed_Drive_80.md) | 4ldGz4 | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 36 | [Blueprint of the Architekt<br>音乐驱动的蓝图风 raymarch](../curation/deep-generated/shaders/4tySDW-Blueprint_of_the_Architekt.md) | 4tySDW | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 36 | [Warp speed<br>极简的 warp speed shader](../curation/deep-generated/shaders/Msl3WH-Warp_speed.md) | Msl3WH | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
@@ -117,5 +116,6 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P2 | 36 | [RiverScape<br>水体峡湾 progressive path tracer](../curation/deep-generated/shaders/dlSGWD-RiverScape.md) | dlSGWD | complex-technique, multi-pass-feedback | Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 34 | [Remnant X<br>带音乐的分形机械飞行场景](../curation/deep-generated/shaders/4sjSW1-Remnant_X.md) | 4sjSW1 | media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 80).<br>Contains sound pass; needs audio render/listening sample. |
 | P2 | 34 | [sound - acid jam<br>完整的 Shadertoy Sound pass acid t...](../curation/deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) | ldfSW2 | media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 129).<br>Contains sound pass; needs audio render/listening sample. |
+| P2 | 34 | [Sphere Gears<br>高度优化的球面齿轮 SDF shader](../curation/deep-generated/shaders/tt2XzG-Sphere_Gears.md) | tt2XzG | media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 159).<br>Contains sound pass; needs audio render/listening sample. |
 | ... | ... | ... | ... | ... | 316 more in JSON report |
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:12:26.960Z",
+  "generated_at": "2026-07-07T17:14:35.666Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -1497,6 +1497,7 @@
       "document_path": "curation/deep-generated/shaders/NslGRN-Cube_lines.md",
       "likes": 929,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
@@ -9302,6 +9303,8 @@
         "fractal-folding",
         "lighting-materials",
         "path-tracing",
+        "postprocessing",
+        "patterns-geometry",
         "space-energy",
         "visual-composition"
       ],
@@ -9353,6 +9356,26 @@
       "evidence": {
         "score_signals": [
           {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
@@ -9373,24 +9396,14 @@
             "reason": "文本强调光学透明"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
             "chapter": "geometry.space-repetition-folding",
             "score": 18,
             "reason": "分形/折叠 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 8,
+            "reason": "重复几何 topic"
           },
           {
             "chapter": "geometry.space-repetition-folding",
@@ -9401,16 +9414,6 @@
             "chapter": "composition.large-scene-organization",
             "score": 6,
             "reason": "路径追踪工程 topic"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 12,
-            "reason": "技术是路径追踪工程"
           }
         ],
         "manual_reasons": [
@@ -14838,6 +14841,7 @@
       "document_path": "curation/deep-generated/shaders/4dl3zn-Bubbles.md",
       "likes": 360,
       "topics": [
+        "shader-fundamentals",
         "lighting-materials",
         "simulation-fluid"
       ],
@@ -14921,9 +14925,14 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.transparency-sss",
+            "chapter": "foundation.coordinates-color",
             "score": 16,
-            "reason": "文本强调半透明/SSS"
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
             "chapter": "foundation.shaping-2d",
@@ -14931,9 +14940,9 @@
             "reason": "主分类是图案几何"
           },
           {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "文本强调半透明/SSS"
           }
         ],
         "manual_reasons": [

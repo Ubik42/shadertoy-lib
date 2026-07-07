@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 0，二次审计候选 14
+- 整理质量：初次深读 58，二次复查 1，二次审计候选 14
 
 高频辅助技术：
 
@@ -2079,7 +2079,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 - 深读：[doc](../../../deep-generated/shaders/4dl3zn-Bubbles.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 84
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：半透明、次表面散射与有机材质、Hash_随机、反射_折射_Fresnel、可完整预览、粒子系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2103,7 +2103,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 
 **对照阅读**
 
-#611 70s Melt / 正弦迭代 warp 的迷幻色场、#78 2d signed distance functions / 2D SDF 教程型 shader、#227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader、#790 Smoothsteps / smoothstep 家族函数的可视化教材 shader
+#611 70s Melt / 正弦迭代 warp 的迷幻色场、#78 2d signed distance functions / 2D SDF 教程型 shader、#227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader、#625 Planetary gears / 2D 程序齿轮动画
 
 **边界与注意**
 

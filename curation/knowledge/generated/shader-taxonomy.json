@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:12:26.228Z",
+  "generated_at": "2026-07-07T17:14:34.891Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -1206,6 +1206,7 @@
           "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "lighting-materials",
@@ -6370,20 +6371,23 @@
           "topic:path-tracing",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
+          "antialias|AA|FXAA|抗锯齿",
+          "topic:postprocessing",
+          "bloom|glow|辉光|光晕",
+          "tonemap|tonemap|ACES|gamma|色调映射",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "video|视频",
-          "antialias|AA|FXAA|抗锯齿",
-          "bloom|glow|辉光|光晕",
-          "tonemap|tonemap|ACES|gamma|色调映射"
+          "video|视频"
         ],
         "topics": [
           "raymarching-sdf",
           "fractal-folding",
           "lighting-materials",
           "path-tracing",
+          "postprocessing",
+          "patterns-geometry",
           "space-energy",
           "visual-composition"
         ],
@@ -10050,6 +10054,7 @@
           "hash|random|rand (|随机"
         ],
         "topics": [
+          "shader-fundamentals",
           "lighting-materials",
           "simulation-fluid"
         ],
