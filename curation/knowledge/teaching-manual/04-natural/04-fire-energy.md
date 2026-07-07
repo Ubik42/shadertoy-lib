@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 21，案例 10，进阶 3，封顶 2，教程 2，参考 1
 - 预览能力：完整可预览 38，视觉可预览 1
-- 整理质量：初次深读 39，二次复查 12，二次审计候选 36
+- 整理质量：初次深读 39，二次复查 13，二次审计候选 36
 
 高频辅助技术：
 
@@ -1392,7 +1392,7 @@ map(p) 先用噪声扰动两个球壳距离，再用多条 max(abs(...)-s, abs(.
 
 **对照阅读**
 
-#57 Hell / 体积地狱/火焰云 shader、#181 Campfire at night / 高完成度的夜间篝火 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#136 Hot Shower / 短小的热流冲刷行星 shader
+#57 Hell / 体积地狱/火焰云 shader、#21 Plasma Globe / 程序化等离子球 shader、#181 Campfire at night / 高完成度的夜间篝火 shader、#882 Promethean / 无状态体积火焰/粒子感 shader
 
 **边界与注意**
 
@@ -1596,7 +1596,7 @@ Bim Boom Bam 是一个程序爆炸 atlas generator。它把屏幕分成多个 ce
 - 深读：[doc](../../../deep-generated/shaders/XsjXRm-Plasma_Globe.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 85
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、相机射线与解析几何求交、曲线_线段距离、SDF_Raymarching、鼠标、纹理采样、Bloom_Glow、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1620,7 +1620,7 @@ Bim Boom Bam 是一个程序爆炸 atlas generator。它把屏幕分成多个 ce
 
 **对照阅读**
 
-#601 Blue Red Shiny 2 / 极简霓虹隧道 raymarch shader、#46 Volumetric explosion / 球形体积爆炸 shader、#90 Demo - Volumetric Lines / 音乐同步的体积线 demo、#904 Re-entry / 单 pass 的重返大气体积火球
+#46 Volumetric explosion / 球形体积爆炸 shader、#90 Demo - Volumetric Lines / 音乐同步的体积线 demo、#601 Blue Red Shiny 2 / 极简霓虹隧道 raymarch shader、#904 Re-entry / 单 pass 的重返大气体积火球
 
 **边界与注意**
 

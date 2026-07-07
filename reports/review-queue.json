@@ -12,7 +12,7 @@
   },
   "counts_by_category": {
     "complex-technique": 280,
-    "second-pass-reviewed": 223,
+    "second-pass-reviewed": 228,
     "multi-pass-feedback": 200,
     "top-200-audit": 200,
     "preview-capability-gap": 124,
@@ -5079,100 +5079,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "4sS3zG",
-      "name": "Dolphin",
-      "zh_subtitle": "无模型的程序化海豚 shader",
-      "author": "iq",
-      "likes": 275,
-      "sequence": 185,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 185).",
-        "Simulation / fluid topic needs second-pass explanation."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4sS3zG",
-      "document_path": "curation/deep-generated/shaders/4sS3zG-Dolphin.md",
-      "local_folder": "assets/love-top-1000/000275-4sS3zG-Dolphin",
-      "render_sample": "artifacts/render-samples/4sS3zG-Dolphin.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "simulation-fluid",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XtcyW4",
-      "name": "[SH18] Human Document",
-      "zh_subtitle": "把动作捕捉数据压缩并渲染成纸上人体的多 pass shader",
-      "author": "reinder",
-      "likes": 274,
-      "sequence": 186,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 186).",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XtcyW4",
-      "document_path": "curation/deep-generated/shaders/XtcyW4-_SH18_Human_Document.md",
-      "local_folder": "assets/love-top-1000/000274-XtcyW4-_SH18_Human_Document",
-      "render_sample": "artifacts/render-samples/XtcyW4-_SH18_Human_Document.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "cubemap": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "wtS3W3",
       "name": "Sunset Drive Unlimited",
       "zh_subtitle": "Shadertoy 内的可玩 synthwave endles...",
@@ -8307,130 +8213,6 @@
         "cc_by_nc_sa"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "3lsSzf",
-      "name": "Happy Jumping",
-      "zh_subtitle": "用 SDF 搭出的软体卡通角色动画",
-      "author": "iq",
-      "likes": 911,
-      "sequence": 13,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 13).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3lsSzf",
-      "document_path": "curation/deep-generated/shaders/3lsSzf-Happy_Jumping.md",
-      "local_folder": "assets/love-top-1000/000911-3lsSzf-Happy_Jumping",
-      "render_sample": "artifacts/render-samples/3lsSzf-Happy_Jumping.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MtX3Ws",
-      "name": "Playing marble",
-      "zh_subtitle": "玻璃弹珠/大理石球 shader",
-      "author": "guil",
-      "likes": 794,
-      "sequence": 16,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 16).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MtX3Ws",
-      "document_path": "curation/deep-generated/shaders/MtX3Ws-Playing_marble.md",
-      "local_folder": "assets/love-top-1000/000794-MtX3Ws-Playing_marble",
-      "render_sample": "artifacts/render-samples/MtX3Ws-Playing_marble.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "cubemap": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XsjXRm",
-      "name": "Plasma Globe",
-      "zh_subtitle": "程序化等离子球 shader",
-      "author": "nimitz",
-      "likes": 765,
-      "sequence": 21,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 21).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XsjXRm",
-      "document_path": "curation/deep-generated/shaders/XsjXRm-Plasma_Globe.md",
-      "local_folder": "assets/love-top-1000/000765-XsjXRm-Plasma_Globe",
-      "render_sample": "artifacts/render-samples/XsjXRm-Plasma_Globe.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "XXyGzh",
@@ -19091,6 +18873,106 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "4sS3zG",
+      "name": "Dolphin",
+      "zh_subtitle": "无模型的程序化海豚 shader",
+      "author": "iq",
+      "likes": 275,
+      "sequence": 185,
+      "priority": "P2",
+      "score": 8,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 185).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4sS3zG",
+      "document_path": "curation/deep-generated/shaders/4sS3zG-Dolphin.md",
+      "local_folder": "assets/love-top-1000/000275-4sS3zG-Dolphin",
+      "render_sample": "artifacts/render-samples/4sS3zG-Dolphin.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "simulation-fluid",
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 3
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XtcyW4",
+      "name": "[SH18] Human Document",
+      "zh_subtitle": "把动作捕捉数据压缩并渲染成纸上人体的多 pass shader",
+      "author": "reinder",
+      "likes": 274,
+      "sequence": 186,
+      "priority": "P2",
+      "score": 8,
+      "categories": [
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 186).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XtcyW4",
+      "document_path": "curation/deep-generated/shaders/XtcyW4-_SH18_Human_Document.md",
+      "local_folder": "assets/love-top-1000/000274-XtcyW4-_SH18_Human_Document",
+      "render_sample": "artifacts/render-samples/XtcyW4-_SH18_Human_Document.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 3,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5,
+        "cubemap": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "3l23Rh",
       "name": "Protean clouds",
       "zh_subtitle": "完全程序化的三维体积云/星云 shader",
@@ -19175,6 +19057,139 @@
         "image": 1
       },
       "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "3lsSzf",
+      "name": "Happy Jumping",
+      "zh_subtitle": "用 SDF 搭出的软体卡通角色动画",
+      "author": "iq",
+      "likes": 911,
+      "sequence": 13,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 13).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/3lsSzf",
+      "document_path": "curation/deep-generated/shaders/3lsSzf-Happy_Jumping.md",
+      "local_folder": "assets/love-top-1000/000911-3lsSzf-Happy_Jumping",
+      "render_sample": "artifacts/render-samples/3lsSzf-Happy_Jumping.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MtX3Ws",
+      "name": "Playing marble",
+      "zh_subtitle": "玻璃弹珠/大理石球 shader",
+      "author": "guil",
+      "likes": 794,
+      "sequence": 16,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 16).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MtX3Ws",
+      "document_path": "curation/deep-generated/shaders/MtX3Ws-Playing_marble.md",
+      "local_folder": "assets/love-top-1000/000794-MtX3Ws-Playing_marble",
+      "render_sample": "artifacts/render-samples/MtX3Ws-Playing_marble.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "cubemap": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XsjXRm",
+      "name": "Plasma Globe",
+      "zh_subtitle": "程序化等离子球 shader",
+      "author": "nimitz",
+      "likes": 765,
+      "sequence": 21,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 21).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XsjXRm",
+      "document_path": "curation/deep-generated/shaders/XsjXRm-Plasma_Globe.md",
+      "local_folder": "assets/love-top-1000/000765-XsjXRm-Plasma_Globe",
+      "render_sample": "artifacts/render-samples/XsjXRm-Plasma_Globe.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"

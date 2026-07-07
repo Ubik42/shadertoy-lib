@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个把动作捕捉数据压缩并渲染成纸上人体的多 pass shader。它用 Fourier 系数重建骨骼动画，再用 SDF capsule 和球体生成身体，放入桌面、纸张和铅笔组成的 PBR 场景中，形成“人体文档”的概念画面。 | [doc](../../../deep-generated/shaders/XtcyW4-_SH18_Human_Document.md) |
 | #214 Tissue / 把二维纹理堆叠成组织隧道的 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个把二维纹理堆叠成组织隧道的 shader。它将屏幕坐标卷成圆柱，再沿深度扫描 128 层纹理高度场，结合时间/空间采样、纹理差分光照和粉色调色，形成穿行在柔软 tissue 管道中的画面。 | [doc](../../../deep-generated/shaders/XdBSzd-Tissue.md) |
 
 本章学习目标：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
@@ -67,7 +66,7 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 4，核心 4，案例 2，进阶 2
 - 预览能力：完整可预览 17，视觉可预览 1
-- 整理质量：初次深读 18，二次复查 3，二次审计候选 5
+- 整理质量：初次深读 18，二次复查 4，二次审计候选 5
 
 高频辅助技术：
 
@@ -362,7 +361,7 @@ hash4(vec2 p) 给每个网格 cell 生成 4 个随机数。前两个随机数 o.
 
 **对照阅读**
 
-#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader、#563 Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具
+#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#563 Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具
 
 **边界与注意**
 
@@ -513,7 +512,7 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 
 **对照阅读**
 
-#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验
+#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo
 
 **边界与注意**
 
@@ -565,7 +564,7 @@ Triplanar 纹理采样适合无 UV 的 raymarch/SDF 表面。；小幅纹理位�
 - 深读：[doc](../../../deep-generated/shaders/XtcyW4-_SH18_Human_Document.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：5 / 进阶，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Cubemap、鼠标、纹理采样、法线_阴影_AO
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 5，texture 2，cubemap 1；预览 完整可预览
 
@@ -589,7 +588,7 @@ Triplanar 纹理采样适合无 UV 的 raymarch/SDF 表面。；小幅纹理位�
 
 **对照阅读**
 
-#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例
+#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例
 
 **边界与注意**
 

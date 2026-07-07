@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 10，二次审计候选 45
+- 整理质量：初次深读 91，二次复查 12，二次审计候选 45
 
 高频辅助技术：
 
@@ -1457,7 +1457,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 - 深读：[doc](../../../deep-generated/shaders/4sS3zG-Dolphin.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：水体与海面、半透明、次表面散射与有机材质、解析几何求交、曲线_线段距离、SDF_Raymarching、纹理采样、fBM_多层噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
@@ -1892,7 +1892,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 
 **对照阅读**
 
-#642 Random Subdivision Traversal / 随机细分透光方块 traversal shader、#392 Sphere FBM / 用 sphere fields 构造 FBM 距离场的 SDF 示例、#185 Dolphin / 无模型的程序化海豚 shader、#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列
+#642 Random Subdivision Traversal / 随机细分透光方块 traversal shader、#185 Dolphin / 无模型的程序化海豚 shader、#392 Sphere FBM / 用 sphere fields 构造 FBM 距离场的 SDF 示例、#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列
 
 **边界与注意**
 
@@ -2345,7 +2345,7 @@ GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景
 
 **对照阅读**
 
-#185 Dolphin / 无模型的程序化海豚 shader、#744 Flying Centipede / 单 pass 程序生物 shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#549 Puffy / SDF 河豚角色 shader
+#185 Dolphin / 无模型的程序化海豚 shader、#744 Flying Centipede / 单 pass 程序生物 shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#13 Happy Jumping / 用 SDF 搭出的软体卡通角色动画
 
 **边界与注意**
 
@@ -3683,7 +3683,7 @@ cables2 是一个极坐标多股线束 raymarch。它在距离场中循环枚举
 - 深读：[doc](../../../deep-generated/shaders/3lsSzf-Happy_Jumping.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 案例，优先级 82
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、半透明、次表面散射与有机材质、曲线_线段距离、SDF_Raymarching、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3707,7 +3707,7 @@ SDF 不只适合硬表面，也适合软体角色。；smin 是把身体部件�
 
 **对照阅读**
 
-#744 Flying Centipede / 单 pass 程序生物 shader、#648 Meditation for dummies / SDF 人头角色建模 shader、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#924 Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre...
+#744 Flying Centipede / 单 pass 程序生物 shader、#648 Meditation for dummies / SDF 人头角色建模 shader、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#185 Dolphin / 无模型的程序化海豚 shader
 
 **边界与注意**
 

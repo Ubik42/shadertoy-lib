@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:26:42.933Z",
+  "generated_at": "2026-07-07T17:29:27.091Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -1289,6 +1289,7 @@
           "procedural-noise",
           "volumetric-clouds",
           "lighting-materials",
+          "texture-media",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -1534,6 +1535,7 @@
           "raymarching-sdf",
           "fractal-folding",
           "volumetric-clouds",
+          "water-terrain-nature",
           "lighting-materials",
           "texture-media"
         ],
@@ -1982,13 +1984,15 @@
           "topic:raymarching-sdf",
           "input:texture",
           "topic:texture-media",
-          "segment|bezier|curve|line distance|线段距离|曲线",
-          "bloom|glow|辉光|光晕",
           "hash|random|rand (|随机",
-          "noise|simplex|perlin|value noise|噪声"
+          "topic:procedural-noise",
+          "noise|simplex|perlin|value noise|噪声",
+          "segment|bezier|curve|line distance|线段距离|曲线",
+          "bloom|glow|辉光|光晕"
         ],
         "topics": [
           "raymarching-sdf",
+          "procedural-noise",
           "volumetric-clouds",
           "space-energy",
           "interaction-game-ui",
@@ -16684,6 +16688,7 @@
           "lighting-materials",
           "simulation-fluid",
           "patterns-geometry",
+          "interaction-game-ui",
           "texture-media",
           "visual-composition"
         ],
@@ -16775,6 +16780,7 @@
           "raymarching-sdf",
           "lighting-materials",
           "multi-pass-feedback",
+          "patterns-geometry",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"

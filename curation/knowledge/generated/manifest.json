@@ -427,7 +427,7 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 530
+        "count": 531
       },
       {
         "id": "fractal-folding",
@@ -442,7 +442,7 @@
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 260
+        "count": 261
       },
       {
         "id": "lighting-materials",
@@ -472,7 +472,7 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 414
+        "count": 415
       },
       {
         "id": "space-energy",
@@ -487,12 +487,12 @@
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 358
+        "count": 359
       },
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 757
+        "count": 758
       },
       {
         "id": "optimization-code-golf",

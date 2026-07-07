@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:26:43.638Z",
+  "generated_at": "2026-07-07T17:29:27.762Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -1639,6 +1639,7 @@
         "procedural-noise",
         "volumetric-clouds",
         "lighting-materials",
+        "texture-media",
         "visual-composition"
       ],
       "primary_chapter": "geometry.sdf-primitives-composition",
@@ -2030,6 +2031,7 @@
         "raymarching-sdf",
         "fractal-folding",
         "volumetric-clouds",
+        "water-terrain-nature",
         "lighting-materials",
         "texture-media"
       ],
@@ -2693,6 +2695,7 @@
       "likes": 765,
       "topics": [
         "raymarching-sdf",
+        "procedural-noise",
         "volumetric-clouds",
         "space-energy",
         "interaction-game-ui",
@@ -2749,19 +2752,9 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "natural.clouds-fog-volume",
+            "chapter": "foundation.hash-random-noise",
             "score": 18,
-            "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
+            "reason": "程序噪声 topic"
           },
           {
             "chapter": "foundation.hash-random-noise",
@@ -2777,6 +2770,21 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           },
           {
             "chapter": "geometry.sdf-primitives-composition",
@@ -2802,11 +2810,6 @@
             "chapter": "natural.fire-energy",
             "score": 4,
             "reason": "发光介质邻近 topic"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 8,
-            "reason": "能量效果 topic"
           }
         ],
         "manual_reasons": [
@@ -24899,6 +24902,7 @@
         "lighting-materials",
         "simulation-fluid",
         "patterns-geometry",
+        "interaction-game-ui",
         "texture-media",
         "visual-composition"
       ],
@@ -25035,6 +25039,7 @@
         "raymarching-sdf",
         "lighting-materials",
         "multi-pass-feedback",
+        "patterns-geometry",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"

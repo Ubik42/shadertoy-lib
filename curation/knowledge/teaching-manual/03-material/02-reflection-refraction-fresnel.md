@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：初次深读 40，二次复查 13，二次审计候选 29
+- 整理质量：初次深读 40，二次复查 14，二次审计候选 29
 
 高频辅助技术：
 
@@ -323,7 +323,7 @@ GLSL 中无法递归时，可以用固定数组模拟 ray tree，再反向合成
 
 **对照阅读**
 
-#892 Creation Stone / 透明蓝色宝石/水晶 shader、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#607 Multiple Transparency / 手动 ray stack 的多透明物体实验
+#892 Creation Stone / 透明蓝色宝石/水晶 shader、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#16 Playing marble / 玻璃弹珠/大理石球 shader
 
 **边界与注意**
 
@@ -1587,7 +1587,7 @@ shape 同时返回面、边、角距离，便于分别控制外壳、发光边�
 - 深读：[doc](../../../deep-generated/shaders/MtX3Ws-Playing_marble.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：3 / 核心，优先级 86
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel、体积渲染
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
@@ -1611,7 +1611,7 @@ shape 同时返回面、边、角距离，便于分别控制外壳、发光边�
 
 **对照阅读**
 
-#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#663 Cloudy crystal / CC0 云晶体 shader、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#193 Traced Tunnel / 粗糙反射方形隧道 shader
+#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#663 Cloudy crystal / CC0 云晶体 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例
 
 **边界与注意**
 
