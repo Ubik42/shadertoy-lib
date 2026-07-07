@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 12，二次审计候选 45
+- 整理质量：初次深读 91，二次复查 13，二次审计候选 45
 
 高频辅助技术：
 
@@ -2851,7 +2851,7 @@ Oldschool Tube 是一个圆柱映射的旧派隧道 shader。它用解析圆柱�
 - 深读：[doc](../../../deep-generated/shaders/MsVfz1-Neon_Lit_Hexagons.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、火焰、极光、闪电、等离子与能量线、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、Bloom_Glow、Hash_随机、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

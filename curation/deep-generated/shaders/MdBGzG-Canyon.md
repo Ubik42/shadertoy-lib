@@ -37,3 +37,12 @@ deep_status: reviewed_visual_and_code
 - 依赖外部噪声/纹理通道，不能视为完全自包含地形。
 - `LOWDETAIL` 默认开启，截图不是最高质量路径。
 
+## 二次复查记录
+
+这篇适合放在“heightfield terrain raymarch + filtering”的章节。它不是闭合 SDF，而是把地形高度场转成 distance-like map：`map(p)` 返回 `p.y - terrain(p.xz)` 加上三维 displacement 的距离近似。对于大尺度地貌，严格 SDF 不一定必要，稳定的高度查询、步进和纹理过滤更重要。
+
+`terrain(q)` 使用多张纹理噪声控制大形：`th` 决定主山体/雪线趋势，`rr` 提供岩石脊线和 canyon 细节；`map()` 再把高度、局部三维噪声和材质辅助值组合起来。`raycast()` 沿相机 ray 最多 256/512 步推进，用 map 的近似距离寻找地表。`cpath()` 提供沿峡谷飞行的相机路径，让 demo 能持续展示地貌。
+
+`calcDpDxy()` 是这篇非常值得学的部分。它通过相邻 ray 的差分估计命中点在屏幕上的 footprint，从而给三平面纹理、岩石细节和高频采样提供过滤尺度。没有这个处理，地形远处和斜视角会容易闪烁。着色再用 Oren-Nayar 风格 diffuse、软阴影、天空雾、雪/岩石混合塑造干燥峡谷和雪线。
+
+手册中应把它和 `Tiny Planet Clouds` 区分：`Canyon` 是平面/路径式高度地形，重点在纹理过滤和岩层 shading；`Tiny Planet Clouds` 是球面地形和体积云壳。复用时要注意许可限制和外部纹理依赖。

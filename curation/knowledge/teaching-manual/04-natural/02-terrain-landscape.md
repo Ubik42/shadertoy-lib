@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 23，封顶 5，参考 4，教程 1，进阶 1
 - 预览能力：完整可预览 31，视觉可预览 2，媒体缺失 1
-- 整理质量：初次深读 34，二次复查 9，二次审计候选 31
+- 整理质量：初次深读 34，二次复查 10，二次审计候选 31
 
 高频辅助技术：
 
@@ -576,7 +576,7 @@ Buffer A 渲染主画面，Image 输出。noise/fbm4 由 2D texture 派生 3D �
 - 深读：[doc](../../../deep-generated/shaders/MdBGzG-Canyon.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 93
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：高度场追踪：海面、地形与单值表面、法线、阴影、AO 与基础光照、高度场追踪、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input texture 4；预览 完整可预览
 
@@ -600,7 +600,7 @@ terrain heightfield 可以用 distance-like map 做 raymarch，不必是真正�
 
 **对照阅读**
 
-#18 Elevated / 程序化山地飞行场景、#913 desert / 轻量沙丘高度场 shader、#163 Desert Canyon / 沿正弦路径挖出的程序沙岩峡谷 shader、#922 Terrian / 程序雪山峡谷与水面场景
+#18 Elevated / 程序化山地飞行场景、#913 desert / 轻量沙丘高度场 shader、#163 Desert Canyon / 沿正弦路径挖出的程序沙岩峡谷 shader、#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果
 
 **边界与注意**
 

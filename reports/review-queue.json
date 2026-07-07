@@ -12,7 +12,7 @@
   },
   "counts_by_category": {
     "complex-technique": 280,
-    "second-pass-reviewed": 238,
+    "second-pass-reviewed": 243,
     "multi-pass-feedback": 201,
     "top-200-audit": 200,
     "preview-capability-gap": 124,
@@ -8480,48 +8480,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "ttscWn",
-      "name": "Mandelbrot Pattern Decoration",
-      "zh_subtitle": "把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...",
-      "author": "Shane",
-      "likes": 334,
-      "sequence": 132,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 132).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ttscWn",
-      "document_path": "curation/deep-generated/shaders/ttscWn-Mandelbrot_Pattern_Decoration.md",
-      "local_folder": "assets/love-top-1000/000334-ttscWn-Mandelbrot_Pattern_Decoration",
-      "render_sample": "artifacts/render-samples/ttscWn-Mandelbrot_Pattern_Decoration.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "patterns-geometry",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "WdB3Dw",
       "name": "Bubble rings",
       "zh_subtitle": "用 stereographic projection 渲染 4...",
@@ -8567,95 +8525,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "MsVfz1",
-      "name": "Neon Lit Hexagons",
-      "zh_subtitle": "实时 raymarch 的霓虹六边形科幻地面",
-      "author": "Shane",
-      "likes": 325,
-      "sequence": 138,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 138).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MsVfz1",
-      "document_path": "curation/deep-generated/shaders/MsVfz1-Neon_Lit_Hexagons.md",
-      "local_folder": "assets/love-top-1000/000325-MsVfz1-Neon_Lit_Hexagons",
-      "render_sample": "artifacts/render-samples/MsVfz1-Neon_Lit_Hexagons.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "patterns-geometry",
-        "space-energy",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4sXGRM",
-      "name": "Oceanic",
-      "zh_subtitle": "早期 Shadertoy 程序海洋场景",
-      "author": "frankenburgh",
-      "likes": 324,
-      "sequence": 139,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 139).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4sXGRM",
-      "document_path": "curation/deep-generated/shaders/4sXGRM-Oceanic.md",
-      "local_folder": "assets/love-top-1000/000324-4sXGRM-Oceanic",
-      "render_sample": "artifacts/render-samples/4sXGRM-Oceanic.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "MldXWX",
@@ -8713,50 +8582,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "MdBGzG",
-      "name": "Canyon",
-      "zh_subtitle": "IQ 的程序峡谷地形 shader",
-      "author": "iq",
-      "likes": 308,
-      "sequence": 146,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 146).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdBGzG",
-      "document_path": "curation/deep-generated/shaders/MdBGzG-Canyon.md",
-      "local_folder": "assets/love-top-1000/000308-MdBGzG-Canyon",
-      "render_sample": "artifacts/render-samples/MdBGzG-Canyon.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 4
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "4sGSDw",
       "name": "Sinuous",
       "zh_subtitle": "用粒子和反馈伪装流体的多 pass shader",
@@ -8809,49 +8634,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "ldyXRw",
-      "name": "Tiny Planet Clouds",
-      "zh_subtitle": "球面地形与体积云结合的 tiny planet shader",
-      "author": "valentingalea",
-      "likes": 296,
-      "sequence": 158,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 158).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ldyXRw",
-      "document_path": "curation/deep-generated/shaders/ldyXRw-Tiny_Planet_Clouds.md",
-      "local_folder": "assets/love-top-1000/000296-ldyXRw-Tiny_Planet_Clouds",
-      "render_sample": "artifacts/render-samples/ldyXRw-Tiny_Planet_Clouds.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "Xs33Df",
@@ -19355,6 +19137,235 @@
         "shader-fundamentals",
         "volumetric-clouds",
         "space-energy",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "ttscWn",
+      "name": "Mandelbrot Pattern Decoration",
+      "zh_subtitle": "把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...",
+      "author": "Shane",
+      "likes": 334,
+      "sequence": 132,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 132).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ttscWn",
+      "document_path": "curation/deep-generated/shaders/ttscWn-Mandelbrot_Pattern_Decoration.md",
+      "local_folder": "assets/love-top-1000/000334-ttscWn-Mandelbrot_Pattern_Decoration",
+      "render_sample": "artifacts/render-samples/ttscWn-Mandelbrot_Pattern_Decoration.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "patterns-geometry",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MsVfz1",
+      "name": "Neon Lit Hexagons",
+      "zh_subtitle": "实时 raymarch 的霓虹六边形科幻地面",
+      "author": "Shane",
+      "likes": 325,
+      "sequence": 138,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 138).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MsVfz1",
+      "document_path": "curation/deep-generated/shaders/MsVfz1-Neon_Lit_Hexagons.md",
+      "local_folder": "assets/love-top-1000/000325-MsVfz1-Neon_Lit_Hexagons",
+      "render_sample": "artifacts/render-samples/MsVfz1-Neon_Lit_Hexagons.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "lighting-materials",
+        "patterns-geometry",
+        "space-energy",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4sXGRM",
+      "name": "Oceanic",
+      "zh_subtitle": "早期 Shadertoy 程序海洋场景",
+      "author": "frankenburgh",
+      "likes": 324,
+      "sequence": 139,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 139).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4sXGRM",
+      "document_path": "curation/deep-generated/shaders/4sXGRM-Oceanic.md",
+      "local_folder": "assets/love-top-1000/000324-4sXGRM-Oceanic",
+      "render_sample": "artifacts/render-samples/4sXGRM-Oceanic.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MdBGzG",
+      "name": "Canyon",
+      "zh_subtitle": "IQ 的程序峡谷地形 shader",
+      "author": "iq",
+      "likes": 308,
+      "sequence": 146,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 146).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MdBGzG",
+      "document_path": "curation/deep-generated/shaders/MdBGzG-Canyon.md",
+      "local_folder": "assets/love-top-1000/000308-MdBGzG-Canyon",
+      "render_sample": "artifacts/render-samples/MdBGzG-Canyon.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "space-energy",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 4
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "ldyXRw",
+      "name": "Tiny Planet Clouds",
+      "zh_subtitle": "球面地形与体积云结合的 tiny planet shader",
+      "author": "valentingalea",
+      "likes": 296,
+      "sequence": 158,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 158).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ldyXRw",
+      "document_path": "curation/deep-generated/shaders/ldyXRw-Tiny_Planet_Clouds.md",
+      "local_folder": "assets/love-top-1000/000296-ldyXRw-Tiny_Planet_Clouds",
+      "render_sample": "artifacts/render-samples/ldyXRw-Tiny_Planet_Clouds.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "space-energy",
+        "texture-media",
         "visual-composition"
       ],
       "pass_types": {

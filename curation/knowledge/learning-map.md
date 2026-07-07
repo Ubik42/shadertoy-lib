@@ -130,7 +130,7 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Multi-pass / Feedback | 335 | [open](topics/multi-pass-feedback.md) |
 | Simulation / Fluid State | 207 | [open](topics/simulation-fluid.md) |
 | Patterns / Geometry / Tiling | 415 | [open](topics/patterns-geometry.md) |
-| Space / Fire / Energy | 334 | [open](topics/space-energy.md) |
+| Space / Fire / Energy | 335 | [open](topics/space-energy.md) |
 | Audio / Sound | 220 | [open](topics/audio-sound.md) |
 | Interaction / Game / UI | 361 | [open](topics/interaction-game-ui.md) |
 | Texture / Media Sampling | 758 | [open](topics/texture-media.md) |

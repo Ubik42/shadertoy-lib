@@ -39,3 +39,12 @@ deep_status: reviewed_visual_and_code
 - 云和地形参数耦合在同一个 Image pass，想单独复用云层需要先拆出数据结构。
 - 本地截图只是一帧，无法体现鼠标旋转和云层动画。
 
+## 二次复查记录
+
+这篇适合放在“球面地形 + 体积云壳”的章节。它不是把云纹贴在星球表面，而是在 planet sphere 外部再套一个 atmosphere/cloud shell，并在壳层中做 Beer-Lambert 体积积分。这个结构比普通小行星贴图更接近可扩展的 planet renderer。
+
+地形部分以球心为基准。`sdf_terrain_map(pos)` 返回 `length(pos)-planet.radius-noiseHeight`，也就是球体半径加高度噪声形成的地形距离；水面、海岸线、雪线和地形法线都围绕局部 up 方向计算。`render()` 先与 atmosphere sphere 求交，再在大气内部做 terrain march，直到命中地表或走出最大距离。
+
+云层使用 `volume_sampler_t` 显式维护 `T`、`C`、`alpha` 和当前 `pos/height`。`clouds_map()` 用 fBM 噪声得到密度，并用高度 band 把云限制在大气壳的某个范围；`integrate_volume()` 按 `T_i=exp(-absorb*density*dt)` 更新透射率，再累积 cloud radiance 和 alpha。这个数据结构比散乱地加颜色更清晰，也方便做云影。
+
+视线云和地表云影是分开的：`clouds_march()` 沿相机 ray 积累可见云，命中地表后还会从地表沿 local up 或光向做 `clouds_shadow_march()`，根据云 alpha 给地表压暗。手册中可把它作为从平面云层走向行星云层的桥梁：关键是球面高度、壳层限制、体积采样器和地表混合顺序。
