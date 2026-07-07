@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 23，封顶 5，参考 4，教程 1，进阶 1
 - 预览能力：完整可预览 31，视觉可预览 2，媒体缺失 1
-- 整理质量：初次深读 34，二次复查 8，二次审计候选 31
+- 整理质量：初次深读 34，二次复查 9，二次审计候选 31
 
 高频辅助技术：
 
@@ -841,7 +841,7 @@ Dry Rocky Gorge 是一个单 pass 的峡谷飞行 terrain shader。它用一条�
 - 深读：[doc](../../../deep-generated/shaders/MdlGW7-Cloudy_Terrain.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：5 / 封顶，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、高度场追踪、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input texture 3，buffer 2；预览 完整可预览
 

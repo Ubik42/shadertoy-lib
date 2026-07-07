@@ -7,14 +7,14 @@
     "shader_count": 1000,
     "queued_count": 409,
     "p0": 0,
-    "p1": 83,
-    "p2": 326
+    "p1": 78,
+    "p2": 331
   },
   "counts_by_category": {
     "complex-technique": 301,
     "multi-pass-feedback": 219,
     "top-200-audit": 200,
-    "second-pass-reviewed": 191,
+    "second-pass-reviewed": 196,
     "preview-capability-gap": 125,
     "media-runtime-audit": 122,
     "missing-media": 73,
@@ -24,8 +24,8 @@
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 83,
-    "P2": 326
+    "P1": 78,
+    "P2": 331
   },
   "queue": [
     {
@@ -2830,49 +2830,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "WfcGWj",
-      "name": "Trailing the Twinkling Tunnel ..",
-      "zh_subtitle": "极简 gyroid 隧道 audiovis shader",
-      "author": "mrange",
-      "likes": 335,
-      "sequence": 131,
-      "priority": "P1",
-      "score": 42,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 131).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WfcGWj",
-      "document_path": "curation/deep-generated/shaders/WfcGWj-Trailing_the_Twinkling_Tunnel_...md",
-      "local_folder": "assets/love-top-1000/000335-WfcGWj-Trailing_the_Twinkling_Tunnel___",
-      "render_sample": "artifacts/render-samples/WfcGWj-Trailing_the_Twinkling_Tunnel_...png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "audio-sound"
-      ],
-      "pass_types": {
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "lsKfWd",
       "name": "Quake / Introduction",
       "zh_subtitle": "在 Shadertoy 中重建 Quake 起始区的完整 We...",
@@ -3191,184 +3148,6 @@
       "missing_media_inputs": [],
       "rights_flags": [],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "MlKSWm",
-      "name": "Sparks drifting",
-      "zh_subtitle": "无粒子数组的火星漂浮效果",
-      "author": "Sjeiti",
-      "likes": 465,
-      "sequence": 69,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 69).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MlKSWm",
-      "document_path": "curation/deep-generated/shaders/MlKSWm-Sparks_drifting.md",
-      "local_folder": "assets/love-top-1000/000465-MlKSWm-Sparks_drifting",
-      "render_sample": "artifacts/render-samples/MlKSWm-Sparks_drifting.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "volumetric-clouds",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "l3cfW4",
-      "name": "Starship [320]",
-      "zh_subtitle": "320/512 字符风格的飞船残骸发光轨迹 shader",
-      "author": "Xor",
-      "likes": 408,
-      "sequence": 89,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 89).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/l3cfW4",
-      "document_path": "curation/deep-generated/shaders/l3cfW4-Starship_320_.md",
-      "local_folder": "assets/love-top-1000/000408-l3cfW4-Starship_320_",
-      "render_sample": "artifacts/render-samples/l3cfW4-Starship_320_.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "volumetric-clouds",
-        "simulation-fluid",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MdlGW7",
-      "name": "Cloudy Terrain",
-      "zh_subtitle": "体积树林和云层的地形飞行场景",
-      "author": "iq",
-      "likes": 401,
-      "sequence": 93,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 93).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdlGW7",
-      "document_path": "curation/deep-generated/shaders/MdlGW7-Cloudy_Terrain.md",
-      "local_folder": "assets/love-top-1000/000401-MdlGW7-Cloudy_Terrain",
-      "render_sample": "artifacts/render-samples/MdlGW7-Cloudy_Terrain.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XsXSWS",
-      "name": "Fires",
-      "zh_subtitle": "二维程序火焰对照实验",
-      "author": "xbe",
-      "likes": 390,
-      "sequence": 97,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 97).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XsXSWS",
-      "document_path": "curation/deep-generated/shaders/XsXSWS-Fires.md",
-      "local_folder": "assets/love-top-1000/000390-XsXSWS-Fires",
-      "render_sample": "artifacts/render-samples/XsXSWS-Fires.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "XlB3zV",
@@ -19553,6 +19332,56 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "WfcGWj",
+      "name": "Trailing the Twinkling Tunnel ..",
+      "zh_subtitle": "极简 gyroid 隧道 audiovis shader",
+      "author": "mrange",
+      "likes": 335,
+      "sequence": 131,
+      "priority": "P2",
+      "score": 18,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 131).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Contains sound pass; needs audio render/listening sample.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/WfcGWj",
+      "document_path": "curation/deep-generated/shaders/WfcGWj-Trailing_the_Twinkling_Tunnel_...md",
+      "local_folder": "assets/love-top-1000/000335-WfcGWj-Trailing_the_Twinkling_Tunnel___",
+      "render_sample": "artifacts/render-samples/WfcGWj-Trailing_the_Twinkling_Tunnel_...png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1,
+        "sound": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "4ttSWf",
       "name": "Rainforest",
       "zh_subtitle": "程序化山地雨林渲染器",
@@ -20102,6 +19931,51 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "MlKSWm",
+      "name": "Sparks drifting",
+      "zh_subtitle": "无粒子数组的火星漂浮效果",
+      "author": "Sjeiti",
+      "likes": 465,
+      "sequence": 69,
+      "priority": "P2",
+      "score": 16,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 69).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MlKSWm",
+      "document_path": "curation/deep-generated/shaders/MlKSWm-Sparks_drifting.md",
+      "local_folder": "assets/love-top-1000/000465-MlKSWm-Sparks_drifting",
+      "render_sample": "artifacts/render-samples/MlKSWm-Sparks_drifting.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "volumetric-clouds",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "MdGfzh",
       "name": "Himalayas",
       "zh_subtitle": "雪山与实时体积云综合场景",
@@ -20147,6 +20021,150 @@
       "input_types": {
         "buffer": 12
       },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "l3cfW4",
+      "name": "Starship [320]",
+      "zh_subtitle": "320/512 字符风格的飞船残骸发光轨迹 shader",
+      "author": "Xor",
+      "likes": 408,
+      "sequence": 89,
+      "priority": "P2",
+      "score": 16,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 89).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/l3cfW4",
+      "document_path": "curation/deep-generated/shaders/l3cfW4-Starship_320_.md",
+      "local_folder": "assets/love-top-1000/000408-l3cfW4-Starship_320_",
+      "render_sample": "artifacts/render-samples/l3cfW4-Starship_320_.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "volumetric-clouds",
+        "postprocessing",
+        "simulation-fluid",
+        "space-energy",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MdlGW7",
+      "name": "Cloudy Terrain",
+      "zh_subtitle": "体积树林和云层的地形飞行场景",
+      "author": "iq",
+      "likes": 401,
+      "sequence": 93,
+      "priority": "P2",
+      "score": 16,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 93).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MdlGW7",
+      "document_path": "curation/deep-generated/shaders/MdlGW7-Cloudy_Terrain.md",
+      "local_folder": "assets/love-top-1000/000401-MdlGW7-Cloudy_Terrain",
+      "render_sample": "artifacts/render-samples/MdlGW7-Cloudy_Terrain.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "texture": 3
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XsXSWS",
+      "name": "Fires",
+      "zh_subtitle": "二维程序火焰对照实验",
+      "author": "xbe",
+      "likes": 390,
+      "sequence": 97,
+      "priority": "P2",
+      "score": 16,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 97).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XsXSWS",
+      "document_path": "curation/deep-generated/shaders/XsXSWS-Fires.md",
+      "local_folder": "assets/love-top-1000/000390-XsXSWS-Fires",
+      "render_sample": "artifacts/render-samples/XsXSWS-Fires.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "simulation-fluid",
+        "space-energy",
+        "interaction-game-ui",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"

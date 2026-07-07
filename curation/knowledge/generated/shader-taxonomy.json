@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:59:23.057Z",
+  "generated_at": "2026-07-07T17:01:38.935Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -8121,6 +8121,7 @@
         "topics": [
           "shader-fundamentals",
           "volumetric-clouds",
+          "postprocessing",
           "simulation-fluid",
           "space-energy",
           "texture-media",
@@ -8483,15 +8484,17 @@
           "topic:raymarching-sdf",
           "input:texture",
           "topic:texture-media",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "topic:lighting-materials",
           "heightfield|heightmap|terrainMap|sea_octave|高度场|地形追踪",
-          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
+          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
         ],
         "topics": [
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
           "water-terrain-nature",
+          "lighting-materials",
           "postprocessing",
           "multi-pass-feedback",
           "texture-media"
@@ -8863,6 +8866,7 @@
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0"
         ],
         "topics": [
+          "shader-fundamentals",
           "procedural-noise",
           "volumetric-clouds",
           "lighting-materials",
@@ -11858,8 +11862,13 @@
           "shader-fundamentals",
           "raymarching-sdf",
           "volumetric-clouds",
+          "water-terrain-nature",
           "lighting-materials",
-          "audio-sound"
+          "postprocessing",
+          "space-energy",
+          "audio-sound",
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "gyroid"

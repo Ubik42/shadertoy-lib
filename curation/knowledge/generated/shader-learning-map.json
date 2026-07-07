@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:59:23.731Z",
+  "generated_at": "2026-07-07T17:01:39.660Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -11872,6 +11872,7 @@
       "topics": [
         "shader-fundamentals",
         "volumetric-clouds",
+        "postprocessing",
         "simulation-fluid",
         "space-energy",
         "texture-media",
@@ -12408,6 +12409,7 @@
         "procedural-noise",
         "volumetric-clouds",
         "water-terrain-nature",
+        "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
         "texture-media"
@@ -12957,6 +12959,7 @@
       "document_path": "curation/deep-generated/shaders/XsXSWS-Fires.md",
       "likes": 390,
       "topics": [
+        "shader-fundamentals",
         "procedural-noise",
         "volumetric-clouds",
         "lighting-materials",
@@ -13050,6 +13053,16 @@
             "reason": "文本强调模拟系统"
           },
           {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
             "chapter": "natural.fire-energy",
             "score": 4,
             "reason": "发光介质邻近 topic"
@@ -13058,16 +13071,6 @@
             "chapter": "natural.fire-energy",
             "score": 8,
             "reason": "能量效果 topic"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 20,
-            "reason": "主分类是能量/等离子"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 14,
-            "reason": "文本强调发光能量"
           }
         ],
         "manual_reasons": [
@@ -17503,8 +17506,13 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "volumetric-clouds",
+        "water-terrain-nature",
         "lighting-materials",
-        "audio-sound"
+        "postprocessing",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",

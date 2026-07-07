@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 6，二次审计候选 46
+- 整理质量：初次深读 92，二次复查 7，二次审计候选 46
 
 高频辅助技术：
 
@@ -1461,7 +1461,7 @@ abs() 镜像 + 旋转 + 重复放置 box 是快速生成对称分形物体的基
 
 **对照阅读**
 
-#135 Bubble rings / 用 stereographic projection 渲染 4...、#53 Octagrams / 短小的 octagram/arabesque 风格 rayma...、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#789 Math Zoo - Alien Orb / 高质量 gyroid 形体展示样本
+#135 Bubble rings / 用 stereographic projection 渲染 4...、#53 Octagrams / 短小的 octagram/arabesque 风格 rayma...、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader
 
 **边界与注意**
 
@@ -1993,7 +1993,7 @@ Image pass 是 Mandelbox/boxplorer 风格的分形距离估计。Map 对四维�
 
 **对照阅读**
 
-#713 Fractal Explorer / 太空、星云或天体视觉效果、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#103 Generators / 抽象科幻发生器场景、#10 Fractal Land / 卡通化分形飞行场景
+#713 Fractal Explorer / 太空、星云或天体视觉效果、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#103 Generators / 抽象科幻发生器场景
 
 **边界与注意**
 
@@ -2710,7 +2710,7 @@ Kali fold 可以用很少代码生成高密度星云/隧道纹理。；p.z = mod
 
 **对照阅读**
 
-#521 Path to the colorful infinity / 极简分形层叠飞行 shader、#200 Circuits / 短小的 2D 分形线路 shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道
+#521 Path to the colorful infinity / 极简分形层叠飞行 shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#200 Circuits / 短小的 2D 分形线路 shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader
 
 **边界与注意**
 
@@ -2748,7 +2748,7 @@ Kali fold 可以用很少代码生成高密度星云/隧道纹理。；p.z = mod
 
 **对照阅读**
 
-#455 Warp speed / 极简的 warp speed shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#387 Ethereal / 短代码的体积分形渲染、#241 Simplicity / 极简分形场 shader
+#455 Warp speed / 极简的 warp speed shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#387 Ethereal / 短代码的体积分形渲染
 
 **边界与注意**
 
@@ -2785,7 +2785,7 @@ Kali fold 可以用很少代码生成高密度星云/隧道纹理。；p.z = mod
 
 **对照阅读**
 
-#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#521 Path to the colorful infinity / 极简分形层叠飞行 shader、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#28 fractal pyramid / 短小的分形 raymarch shader
+#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#521 Path to the colorful infinity / 极简分形层叠飞行 shader、#237 Flux Core / CC0 的科幻能量核心 raymarch shader
 
 **边界与注意**
 
@@ -3051,7 +3051,7 @@ Common 里提供几个工具：pal 是 IQ 风格余弦调色板，thc/ths 是 ta
 
 **对照阅读**
 
-#778 The cubitree / 分形方块树 raymarch、#80 Remnant X / 带音乐的分形机械飞行场景、#614 Larval / KIFS 外星分形发光体、#950 Möbius balls / 结合 Möbius 带造型、环形球重复和 IBL 材质的 ra...
+#778 The cubitree / 分形方块树 raymarch、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#80 Remnant X / 带音乐的分形机械飞行场景、#614 Larval / KIFS 外星分形发光体
 
 **边界与注意**
 
@@ -3127,7 +3127,7 @@ abs(z)/dot(z,z)-c 一类反演迭代很适合生成电路/符号感图案。；�
 
 **对照阅读**
 
-#455 Warp speed / 极简的 warp speed shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#828 String theory / 极短的 2D 迭代线网 shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader
+#455 Warp speed / 极简的 warp speed shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#828 String theory / 极短的 2D 迭代线网 shader
 
 **边界与注意**
 
@@ -3331,7 +3331,7 @@ abs(map) 累积适合做“发光体积”，不用停在表面。；极角重�
 - 深读：[doc](../../../deep-generated/shaders/WfcGWj-Trailing_the_Twinkling_Tunnel_...md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 86
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、音频、鼠标、键盘与交互控制、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、反射_折射_Fresnel、体积渲染
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -3355,7 +3355,7 @@ Gyroid 距离函数可以用很少代码生成丰富的洞穴/隧道截面。；
 
 **对照阅读**
 
-#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#455 Warp speed / 极简的 warp speed shader、#200 Circuits / 短小的 2D 分形线路 shader
+#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#455 Warp speed / 极简的 warp speed shader、#80 Remnant X / 带音乐的分形机械飞行场景
 
 **边界与注意**
 
@@ -3545,7 +3545,7 @@ code-golf shader 要先还原变量职责，再谈视觉。；旋转隧道可由
 
 **对照阅读**
 
-#857 Server Room / 无贴图的分形科幻通道 shader、#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#455 Warp speed / 极简的 warp speed shader、#521 Path to the colorful infinity / 极简分形层叠飞行 shader
+#857 Server Room / 无贴图的分形科幻通道 shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#455 Warp speed / 极简的 warp speed shader
 
 **边界与注意**
 
@@ -3583,7 +3583,7 @@ Image + Sound pass，输入包括 music 和 texture。源码注释称它原本�
 
 **对照阅读**
 
-#80 Remnant X / 带音乐的分形机械飞行场景、#713 Fractal Explorer / 太空、星云或天体视觉效果、#695 Rhodium Fractalscape / 分形结构或迭代形体效果、#159 Sphere Gears / 高度优化的球面齿轮 SDF shader
+#80 Remnant X / 带音乐的分形机械飞行场景、#713 Fractal Explorer / 太空、星云或天体视觉效果、#695 Rhodium Fractalscape / 分形结构或迭代形体效果、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader
 
 **边界与注意**
 
@@ -3697,7 +3697,7 @@ abs 折叠空间可以用很少代码制造镜像重复结构。；把 raymarch 
 
 **对照阅读**
 
-#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#237 Flux Core / CC0 的科幻能量核心 raymarch shader、#614 Larval / KIFS 外星分形发光体
+#758 [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#237 Flux Core / CC0 的科幻能量核心 raymarch shader
 
 **边界与注意**
 

@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：案例 28，参考 5，封顶 4
 - 预览能力：完整可预览 26，媒体缺失 11
-- 整理质量：初次深读 37，二次复查 10，二次审计候选 28
+- 整理质量：初次深读 37，二次复查 11，二次审计候选 28
 
 高频辅助技术：
 
@@ -1207,7 +1207,7 @@ v += sin(v.yx*f + phase)/f 是很紧凑的二维湍流写法。；多层颜色�
 
 **对照阅读**
 
-#485 Shield [284] / 极短的科幻 hex shield shader、#622 Plasma [238] / 短代码 plasma 能量球案例、#667 Waveform [315] / 极短的霓虹波形 raymarch、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader
+#485 Shield [284] / 极短的科幻 hex shield shader、#622 Plasma [238] / 短代码 plasma 能量球案例、#667 Waveform [315] / 极短的霓虹波形 raymarch、#89 Starship [320] / 320/512 字符风格的飞船残骸发光轨迹 shader
 
 **边界与注意**
 
@@ -1486,7 +1486,7 @@ kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密�
 - 深读：[doc](../../../deep-generated/shaders/l3cfW4-Starship_320_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：2 / 案例，优先级 82
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、坐标系统、时间驱动与调色、纹理采样、可完整预览、依赖外部媒体、粒子系统
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1510,7 +1510,7 @@ kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密�
 
 **对照阅读**
 
-#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#622 Plasma [238] / 短代码 plasma 能量球案例、#792 Aurora [399 chars] / 极短 volumetric godray 参考、#667 Waveform [315] / 极短的霓虹波形 raymarch
+#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#622 Plasma [238] / 短代码 plasma 能量球案例、#792 Aurora [399 chars] / 极短 volumetric godray 参考、#531 Rocaille [200] / 200 字符级别的抽象光流 shader
 
 **边界与注意**
 
