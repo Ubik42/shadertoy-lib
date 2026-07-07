@@ -8,68 +8,80 @@ source_url: https://www.shadertoy.com/view/XtSBDK
 local_folder: assets/love-top-1000/000142-XtSBDK-wave_greek_frieze_5_animated_
 thumbnail: assets/love-top-1000/000142-XtSBDK-wave_greek_frieze_5_animated_/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/XtSBDK-wave_greek_frieze_5_animated_.md
+deep_status: reviewed_visual_and_code_polar_frieze_spiral_shortcode_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：wave greek frieze 5 (animated) 主要归入 water-ocean: 水体 / 海面；abstract-pattern: 抽象图案 / 程序纹理。
+缩略图是黑白螺旋饰带：画面中央是一个粗黑白大螺旋，螺旋带上又镶着一串小涡旋，越靠边缘越密集，整体像希腊纹样、陶器纹带或版画式装饰图案。它不是水体海浪，标题里的 `wave` 指的是波形/纹样，而不是自然海面。
 
-原始标签包括：waves, patterns, 2tweets, short, greek, frieze。
+画面的独特之处在于“全局大螺旋”和“局部小旋涡”共用一套坐标重映射。大结构来自极坐标和螺旋长度近似，小结构来自把螺旋带切成 cell 后在每个 cell 内旋转局部坐标。代码很短，但坐标设计很密集，适合作为“短代码图案构造”案例。
 
-原始描述线索：Dare fullscreen ! :-p texture variant: U *= mat2(cos( vec4(0,33,55,0) ... instead of U.y = dot( U, cos( O *= texture(iChannel0,.5+.5*U); instead of smoothstep other greek friezes here: [url]https://www.shadertoy.com/results?query=frieze[/url]
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它应归入程序图案/坐标变换章节，而不是材质、纹理采样或自然现象章节。没有外部纹理输入，所有黑白形状都来自 `fract`、`ceil`、`atan`、`length`、`dot` 和 `smoothstep`。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+源码是单 Image pass，主体只有几十行，后面保留了多个 golfed 版本。当前展开版最容易读。`l(a) = 2.6*a*a` 是螺旋 arc-length 的近似，用来把极坐标角度和半径转换成沿螺旋方向的参数。
 
-主要技术归类为：lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+主函数先做屏幕归一化：
 
-- GLSL 行数：95
-- GLSL 字节数：3900
-- 主要函数名：`mainImage`
+```glsl
+U = 5.*(U + U - R) / R.y;
+```
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 0
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+然后转成极坐标：
 
-Pass 结构如下：
+```glsl
+U = vec2(atan(U.y,U.x)/6.283 + .5, length(U));
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+`U.x` 是归一化角度，`U.y` 是半径。接着 `U.y -= U.x` 把半径和角度耦合，形成螺旋带坐标。这个操作可以理解为：原本同心圆的径向层，被角度偏移后变成绕中心旋转的螺旋层。
+
+`U.x = l(ceil(U.y)+U.x) - iTime` 用当前螺旋层编号和角度估计沿螺旋的长度，并随时间平移。随后：
+
+```glsl
+O = vec4(1. - pow(abs(2.*fract(U.y)-1.), 10.));
+```
+
+生成大螺旋带之间的黑白间隔。`fract(U.y)` 提供重复条带，`pow(...,10.)` 让条带边缘更硬。
+
+`V = ceil(U); U = fract(U)-.5;` 把螺旋坐标切成 cell：`V` 是 cell id，`U` 是 cell 内局部坐标。小涡旋来自这一段：
+
+```glsl
+U.y = dot(U, cos(vec2(-33,0) + .3*(iTime+V.x)*max(0., .5-length(U))));
+O *= smoothstep(-1., 1., U/fwidth(U)).y;
+```
+
+它没有显式构造旋转矩阵，而是用 `dot(U, cos(...))` 只计算旋转后需要的一维分量。旋转量随时间、cell id 和到 cell 中心距离变化，中心转得更明显，边缘转得少，于是每个 cell 内形成类似小漩涡的弯曲黑白边界。`fwidth` 负责抗锯齿。
 
 ## 重写简介
 
-wave greek frieze 5 (animated) 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、texture / media sampling。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个极坐标螺旋饰带 shader。它先把屏幕坐标转成角度和半径，再用 `U.y -= U.x` 把径向重复扭成大螺旋；随后沿螺旋方向切 cell，在每个 cell 内用随距离衰减的旋转投影生成小涡旋，最后用 `smoothstep` 和 `fwidth` 输出黑白抗锯齿纹样。代码短，但很好地展示了坐标重映射如何把简单重复变成复杂装饰图案。
+
+在学习地图里，它适合作为“坐标空间比形状函数更重要”的例子：真正的图案复杂度不来自很多 primitive，而来自一步步改变坐标的含义。
+
+## 教学拆解
+
+建议按五步读：
+
+1. 先读屏幕到极坐标的转换。确认 `atan` 和 `length` 分别提供角度和半径。
+2. 再读 `U.y -= U.x`。这是把圆环重复变成螺旋重复的关键。
+3. 再读 `l(ceil(U.y)+U.x)`。它近似沿螺旋方向的长度，并让动画沿纹带流动。
+4. 再读 `fract(U)-.5`。大螺旋被切成局部 cell，小涡旋就在这些 cell 内生成。
+5. 最后读 `dot(U, cos(...))`。这是压缩写法的旋转投影，比显式矩阵更短。
+
+练习时可以先删除小涡旋部分，只看大螺旋；再把 `U.y -= U.x` 改回无偏移，观察螺旋退化成圆环；最后调 `max(0., .5-length(U))`，观察小涡旋强度如何改变。
 
 ## 可复用技巧
 
-- 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。
+- 极坐标里的半径减角度可以快速生成螺旋重复。
+- `ceil` / `fract` 可以把任意连续参数空间切成 cell，再在 cell 内做局部图案。
+- `dot(U, cos(angle + vec2(...)))` 可作为短代码旋转投影技巧。
+- `fwidth` 对黑白硬边图案很重要，尤其是全屏高频纹样。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000142-XtSBDK-wave_greek_frieze_5_animated_/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/XtSBDK-wave_greek_frieze_5_animated_.md`
-- Local folder: `assets/love-top-1000/000142-XtSBDK-wave_greek_frieze_5_animated_`
-- Thumbnail: `assets/love-top-1000/000142-XtSBDK-wave_greek_frieze_5_animated_/thumbnail.jpg`
+- 源码未看到明确许可声明，复用时需要做授权过滤。
+- 这是短代码图案，不包含完整图案编辑参数或可控设计系统。
+- 视觉只有黑白值，没有材质、光照或深度信息。

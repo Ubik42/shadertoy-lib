@@ -88,7 +88,7 @@
 | 227 | Smiley Tutorial / 2D 卡通笑脸绘制教程 shader | 2 | tutorial | 一个 2D 卡通笑脸绘制教程 shader。它把头、眼睛、眉毛、嘴和腮红拆成独立函数，用局部坐标、smoothstep mask、渐变和镜像组合出干净的表情图标，并保留鼠标驱动的简单互动。 | [doc](../../deep-generated/shaders/lsXcWn-Smiley_Tutorial.md) |
 | 844 | Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader | 3 | tutorial | 一个很适合作教学的 DFT 曲线插值 shader。它把离散点路径拆成 Fourier 系数，再在片元里重建连续曲线，显示“有限点集如何变成平滑周期曲线”。 | [doc](../../deep-generated/shaders/4lGSDw-Fourier_-_interpolation.md) |
 | 173 | Hexagons - distance / 二维六边形距离函数演示 | 2 | tutorial | 一个二维六边形距离函数演示。它把屏幕坐标映射到斜六边形网格，一次返回 cell id、边界距离和中心距离，再用这些距离画出蜂窝边、同心纹和噪声驱动的红色区域。 | [doc](../../deep-generated/shaders/Xd2GR3-Hexagons_-_distance.md) |
-| 790 | Smoothsteps / Smoothsteps 相关的程序视觉效果 | 1 | tutorial | Smoothsteps 是一个Smoothsteps 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 | [doc](../../deep-generated/shaders/st2BRd-Smoothsteps.md) |
+| 790 | Smoothsteps / smoothstep 家族函数的可视化教材 shader | 1 | tutorial | 一个 smoothstep 家族函数的可视化教材 shader。它实现九种过渡函数，并为每种函数显示 smoothstep 曲线、inverse smoothstep、一阶导数和二阶导数。左侧面板展示值域映射和反函数，右侧面板展示速度和曲率变化，让学习者能比较 polynomial、rational、piecewise 和 trigonometric 过渡… | [doc](../../deep-generated/shaders/st2BRd-Smoothsteps.md) |
 | 730 | Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例 | 2 | tutorial | 一个面向实用绘制的 2D SDF 线段库示例。它用 LineDistField 将任意端点线段转换到局部坐标，统一处理线宽、长度、圆角端点和虚线切分，再通过导数 dFdy 把距离场转成抗锯齿覆盖率。包装函数分别提供像素单位线、UV 单位线、填充线、描边线和虚线，mainImage 则把这些能力摆成测试板。 在学习地图里，它适合放在“2D SDF 图形与 U… | [doc](../../deep-generated/shaders/4tc3DX-Glorious_Line_Algorithm.md) |
 | 930 | 2D SDF Toy / 以程序几何为核心的三维 shader | 2 | tutorial | 2D SDF Toy 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、texture / media sampling。它基本依靠 GLS… | [doc](../../deep-generated/shaders/XsyGRW-2D_SDF_Toy.md) |
 | 934 | filtered checker (box, 2D) / 屏幕空间后处理效果 | 3 | tutorial | filtered checker (box, 2D) 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、path tracing / ray tracing、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没… | [doc](../../deep-generated/shaders/XlcSz2-filtered_checker_box_2D_.md) |
@@ -111,7 +111,7 @@
 | 227 | Smiley Tutorial / 2D 卡通笑脸绘制教程 shader | 2D 形状函数、mask 与抗锯齿 | 2 | tutorial | 95 | [doc](../../deep-generated/shaders/lsXcWn-Smiley_Tutorial.md) |
 | 844 | Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader | 2D 形状函数、mask 与抗锯齿 | 3 | tutorial | 95 | [doc](../../deep-generated/shaders/4lGSDw-Fourier_-_interpolation.md) |
 | 173 | Hexagons - distance / 二维六边形距离函数演示 | 2D 形状函数、mask 与抗锯齿 | 2 | tutorial | 94 | [doc](../../deep-generated/shaders/Xd2GR3-Hexagons_-_distance.md) |
-| 790 | Smoothsteps / Smoothsteps 相关的程序视觉效果 | 2D 形状函数、mask 与抗锯齿 | 1 | tutorial | 93 | [doc](../../deep-generated/shaders/st2BRd-Smoothsteps.md) |
+| 790 | Smoothsteps / smoothstep 家族函数的可视化教材 shader | 2D 形状函数、mask 与抗锯齿 | 1 | tutorial | 93 | [doc](../../deep-generated/shaders/st2BRd-Smoothsteps.md) |
 | 730 | Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例 | 2D 形状函数、mask 与抗锯齿 | 2 | tutorial | 93 | [doc](../../deep-generated/shaders/4tc3DX-Glorious_Line_Algorithm.md) |
 | 930 | 2D SDF Toy / 以程序几何为核心的三维 shader | 2D 形状函数、mask 与抗锯齿 | 2 | tutorial | 93 | [doc](../../deep-generated/shaders/XsyGRW-2D_SDF_Toy.md) |
 | 934 | filtered checker (box, 2D) / 屏幕空间后处理效果 | 2D 形状函数、mask 与抗锯齿 | 3 | tutorial | 93 | [doc](../../deep-generated/shaders/XlcSz2-filtered_checker_box_2D_.md) |
@@ -150,7 +150,7 @@
 | 292 | rosace 3c / 短代码极坐标花结 shader | 2D 形状函数、mask 与抗锯齿 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/Ms3SzB-rosace_3c.md) |
 | 400 | Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡 | 2D 形状函数、mask 与抗锯齿 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/4ctcRl-Segmented_spiral_whirlpool.md) |
 | 611 | 70s Melt / 正弦迭代 warp 的迷幻色场 | 2D 形状函数、mask 与抗锯齿 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/XsX3zl-70s_Melt.md) |
-| 706 | wave greek frieze 5 (animated) / 程序化水体或海面效果 | 2D 形状函数、mask 与抗锯齿 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/XtSBDK-wave_greek_frieze_5_animated_.md) |
+| 706 | wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader | 2D 形状函数、mask 与抗锯齿 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/XtSBDK-wave_greek_frieze_5_animated_.md) |
 | 141 | Discoteq 2 / 18 行的极简发光线条 shader | 2D 形状函数、mask 与抗锯齿 | 1 | tutorial | 85 | [doc](../../deep-generated/shaders/DtXfDr-Discoteq_2.md) |
 | 385 | Shiny Circle / 低复杂度的 2D 发光圆环 | 2D 形状函数、mask 与抗锯齿 | 1 | tutorial | 85 | [doc](../../deep-generated/shaders/ltBXRc-Shiny_Circle.md) |
 | 738 | Time Coordinates / Time Coordinates 相关的程序视觉效果 | 2D 形状函数、mask 与抗锯齿 | 2 | case-study | 85 | [doc](../../deep-generated/shaders/Xd2XWR-Time_Coordinates.md) |
@@ -158,7 +158,7 @@
 | 323 | [SH2014] Cellular / 简洁的 2D 细胞图案动画 | 2D 形状函数、mask 与抗锯齿 | 1 | tutorial | 84 | [doc](../../deep-generated/shaders/Xs2GDd-_SH2014_Cellular.md) |
 | 329 | Supah frosted glass / 极简 frosted glass 遮罩实验 | 2D 形状函数、mask 与抗锯齿 | 1 | tutorial | 84 | [doc](../../deep-generated/shaders/7tyyDy-Supah_frosted_glass.md) |
 | 364 | Pretty Hip / 极简 2D 菱形方格动效 | 2D 形状函数、mask 与抗锯齿 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/XsBfRW-Pretty_Hip.md) |
-| 764 | Flower of life RGB / Flower of life RGB 相关的程序视觉效果 | 2D 形状函数、mask 与抗锯齿 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/4dGGzc-Flower_of_life_RGB.md) |
+| 764 | Flower of life RGB / 基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader | 2D 形状函数、mask 与抗锯齿 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/4dGGzc-Flower_of_life_RGB.md) |
 | 841 | Deform - square tunnel / Deform - square tunnel 相关的程序视觉效果 | 2D 形状函数、mask 与抗锯齿 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/Ms2SWW-Deform_-_square_tunnel.md) |
 | 179 | Fovea detector / 用于观察中央凹视觉范围的感知实验 shader | 2D 形状函数、mask 与抗锯齿 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/4dsXzM-Fovea_detector.md) |
 | 736 | Snow (as shown in sweden) / 无状态的 2D 多层降雪 shader | 2D 形状函数、mask 与抗锯齿 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/Mdt3Df-Snow_as_shown_in_sweden_.md) |

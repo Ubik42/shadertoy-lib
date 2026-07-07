@@ -42,7 +42,7 @@
 | #844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader | 已深读，可直接学习（reviewed_visual_and_code_fourier_interpolation_mit） | 一个很适合作教学的 DFT 曲线插值 shader。它把离散点路径拆成 Fourier 系数，再在片元里重建连续曲线，显示“有限点集如何变成平滑周期曲线”。 | [doc](../../../deep-generated/shaders/4lGSDw-Fourier_-_interpolation.md) |
 | #173 Hexagons - distance / 二维六边形距离函数演示 | 已深读，可直接学习（reviewed_visual_and_code） | 一个二维六边形距离函数演示。它把屏幕坐标映射到斜六边形网格，一次返回 cell id、边界距离和中心距离，再用这些距离画出蜂窝边、同心纹和噪声驱动的红色区域。 | [doc](../../../deep-generated/shaders/Xd2GR3-Hexagons_-_distance.md) |
 | #730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例 | 已深读，可直接学习（reviewed_visual_and_code_glorious_line_sdf_cc0_deep） | 一个面向实用绘制的 2D SDF 线段库示例。它用 LineDistField 将任意端点线段转换到局部坐标，统一处理线宽、长度、圆角端点和虚线切分，再通过导数 dFdy 把距离场转成抗锯齿覆盖率。包装函数分别提供像素单位线、UV 单位线… | [doc](../../../deep-generated/shaders/4tc3DX-Glorious_Line_Algorithm.md) |
-| #344 Isoline triangle / fwidth 等值线三角图案 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 fwidth 等值线三角图案 shader。它用可平滑重复的 simplex-ish 噪声生成连续标量场，再用取模、triangle wave 和 fwidth 转成均匀黑色等高线，最后用三角形距离场调节线宽，制造线条绕过黑色三角的… | [doc](../../../deep-generated/shaders/Xt3yDS-Isoline_triangle.md) |
+| #790 Smoothsteps / smoothstep 家族函数的可视化教材 shader | 已深读，可直接学习（reviewed_visual_and_code_smoothstep_family_mit_deep） | 一个 smoothstep 家族函数的可视化教材 shader。它实现九种过渡函数，并为每种函数显示 smoothstep 曲线、inverse smoothstep、一阶导数和二阶导数。左侧面板展示值域映射和反函数，右侧面板展示速度和曲… | [doc](../../../deep-generated/shaders/st2BRd-Smoothsteps.md) |
 
 ### 横向比较顺序
 
@@ -58,10 +58,10 @@
 |---|---|---|---|
 | #934 filtered checker (box, 2D) / 屏幕空间后处理效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | filtered checker (box, 2D) 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、path tracing /… | [doc](../../../deep-generated/shaders/XlcSz2-filtered_checker_box_2D_.md) |
 | #930 2D SDF Toy / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 2D SDF Toy 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、li… | [doc](../../../deep-generated/shaders/XsyGRW-2D_SDF_Toy.md) |
-| #790 Smoothsteps / Smoothsteps 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Smoothsteps 是一个Smoothsteps 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在… | [doc](../../../deep-generated/shaders/st2BRd-Smoothsteps.md) |
 | #967 Smoothstep Integral / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Smoothstep Integral 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm… | [doc](../../../deep-generated/shaders/sdBSWc-Smoothstep_Integral.md) |
 | #854 Hexagon X5 / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Hexagon X5 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、texture / media samplin… | [doc](../../../deep-generated/shaders/4cVfWG-Hexagon_X5.md) |
-| #706 wave greek frieze 5 (animated) / 程序化水体或海面效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | wave greek frieze 5 (animated) 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、texture / me… | [doc](../../../deep-generated/shaders/XtSBDK-wave_greek_frieze_5_animated_.md) |
+| #738 Time Coordinates / Time Coordinates 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Time Coordinates 是一个Time Coordinates 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL… | [doc](../../../deep-generated/shaders/Xd2XWR-Time_Coordinates.md) |
+| #841 Deform - square tunnel / Deform - square tunnel 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Deform - square tunnel 是一个Deform - square tunnel 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shadin… | [doc](../../../deep-generated/shaders/Ms2SWW-Deform_-_square_tunnel.md) |
 
 本章学习目标：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
@@ -71,24 +71,24 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：已深读 48，结构化草稿 10，其他生成/未知 0
+- 整理质量：已深读 51，结构化草稿 7，其他生成/未知 0
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 57 |
-| 技术实现/几何生成/SDF_Raymarching | 38 |
+| 技术实现/几何生成/SDF_Raymarching | 37 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 25 |
 | 技术实现/后处理/抗锯齿 | 19 |
 | 技术实现/渲染与材质/法线_阴影_AO | 16 |
 | 技术实现/音视频与输入/纹理采样 | 16 |
-| 技术实现/程序信号/Hash_随机 | 14 |
+| 技术实现/程序信号/Hash_随机 | 15 |
 | 技术实现/几何生成/曲线_线段距离 | 14 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 10 |
 | 技术实现/运行能力/依赖外部媒体 | 10 |
 | 技术实现/音视频与输入/鼠标 | 9 |
-| 技术实现/音视频与输入/音乐 FFT | 8 |
+| 技术实现/后处理/Blur_Gaussian_Bokeh | 8 |
 
 ## 技术簇与合并阅读
 
@@ -129,7 +129,7 @@
 | #78 2d signed distance functions / 2D SDF 教程型 shader | 2 | 教程 | 2D soft shadow 可以用距离场沿光线 cone marching，不需要贴图阴影。；同一个 sceneDist 可同时服务填充、边框、AO 和阴影。；形状库和组合函数… |
 | #844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader | 3 | 教程 | 2D 点可以把 x/y 分开做 DFT，再用同一组频率反变换重建路径。；对小点集，直接在 shader 中计算 Fourier 系数可读性很高，适合教学。；用距离到线段的 sig… |
 | #730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例 | 2 | 教程 | 任意方向线段可以先投影到局部坐标，再当作轴对齐矩形/胶囊处理。；把圆角半径限制在 thick.y 内，可以防止圆角超过线宽导致形状翻转。；用 dFdy 做覆盖率尺度，可以让线条在… |
-| #790 Smoothsteps / Smoothsteps 相关的程序视觉效果 | 1 | 教程 | 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。；技… |
+| #790 Smoothsteps / smoothstep 家族函数的可视化教材 shader | 1 | 教程 | smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软边。；inverse smoothstep 适合做重参数化，把输出值反推回输入空间。；一阶导数… |
 | #967 Smoothstep Integral / 以程序几何为核心的三维 shader | 3 | 教程 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；2D 形状函数、mask 与抗锯齿：用距离、s… |
 
 ### SDF 基元、布尔组合与 Raymarching（5）
@@ -154,7 +154,7 @@
 | #204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader | 3 | 核心 | getHex 同时返回局部坐标和 cell ID，是做六边形图案的基础工具。；Truchet 图案可以通过比较多条候选弧距离来决定当前像素属于哪条路径。；对距离场做多个阈值层，可… |
 | #325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习 | 3 | 核心 | Truchet tile 不必只画弧线；用 SDF box/切口组合也能产生很强的图案语言。；log(length) 加 atan 可以把普通平铺图案变成螺旋隧道。；对描边和填充… |
 | #854 Hexagon X5 / 以程序几何为核心的三维 shader | 2 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；把外部纹理/音频/视频等输入当作可替换资源层。；2D 形状函数、mask 与抗锯齿：用距离、step/smoo… |
-| #764 Flower of life RGB / Flower of life RGB 相关的程序视觉效果 | 1 | 案例 | 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。；技… |
+| #764 Flower of life RGB / 基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader | 1 | 案例 | cube hex 坐标适合生成六边形、三角、花形和晶格类图案。；在不同距离度量之间插值，可以让图案在硬几何和柔和波纹之间变化。；RGB 通道轻微错时采样，是制造色差和光谱边缘的简… |
 
 ### 风格化插画、海报、笔触与非真实感渲染（4）
 
@@ -180,13 +180,13 @@
 
 ### 性能、压缩表达、Code Golf 与 Demoscene 技巧（4）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/后处理/抗锯齿。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #292 rosace 3c / 短代码极坐标花结 shader | 2 | 案例 | ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体。；K.x/K.y*a 是生成不同闭合花结/绕数的紧凑方式。；极坐标 ribbon 只需比较半径和 sin(ang… |
 | #587 tiles, interesting patterns / 短小的旋转 tile pattern shader | 1 | 案例 | fract 和 floor 同时使用，可分别获得 tile 内形状和 tile 级相位。；用 tile id 到中心的距离驱动 sin，相位会形成径向传播。；对 RGB 使用不同… |
-| #706 wave greek frieze 5 (animated) / 程序化水体或海面效果 | 2 | 案例 | 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。；技… |
+| #706 wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader | 2 | 案例 | 极坐标里的半径减角度可以快速生成螺旋重复。；ceil / fract 可以把任意连续参数空间切成 cell，再在 cell 内做局部图案。；dot(U, cos(angle + … |
 | #736 Snow (as shown in sweden) / 无状态的 2D 多层降雪 shader | 1 | 案例 | 无状态粒子可以由 cell hash 每帧重建，适合雪、星点、灰尘、火花等背景效果。；多个 cellSize 层叠能模拟视差和深度，不一定需要真实 3D。；用少量像素噪声叠在背景… |
 
 ### 相机射线与解析几何求交（2）
@@ -399,7 +399,7 @@
 
 **对照阅读**
 
-#78 2d signed distance functions / 2D SDF 教程型 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#790 Smoothsteps / Smoothsteps 相关的程序视觉效果
+#78 2d signed distance functions / 2D SDF 教程型 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#967 Smoothstep Integral / 以程序几何为核心的三维 shader
 
 **边界与注意**
 
@@ -475,7 +475,7 @@
 
 **对照阅读**
 
-#78 2d signed distance functions / 2D SDF 教程型 shader、#790 Smoothsteps / Smoothsteps 相关的程序视觉效果、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader
+#78 2d signed distance functions / 2D SDF 教程型 shader、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader、#967 Smoothstep Integral / 以程序几何为核心的三维 shader
 
 **边界与注意**
 
@@ -483,27 +483,27 @@
 - dFdy(uv).y 假设局部尺度较规整，复杂非均匀变换下可能需要更稳健的 fwidth。
 - 这是 2D 屏幕图形工具，不是 3D SDF raymarching 场景。
 
-### #790 Smoothsteps / Smoothsteps 相关的程序视觉效果
+### #790 Smoothsteps / smoothstep 家族函数的可视化教材 shader
 
 - 原站：https://www.shadertoy.com/view/st2BRd
 - 深读：[doc](../../../deep-generated/shaders/st2BRd-Smoothsteps.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 93
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_smoothstep_family_mit_deep）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Smoothsteps 是一个Smoothsteps 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage、my_smoothstep 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个 smoothstep 家族函数的可视化教材 shader。它实现九种过渡函数，并为每种函数显示 smoothstep 曲线、inverse smoothstep、一阶导数和二阶导数。左侧面板展示值域映射和反函数，右侧面板展示速度和曲率变化，让学习者能比较 polynomial、rational、piecewise 和 trigonometric 过渡在端点平滑度、中心斜率和连续性上的差异。 在学习地图里，它应作为“塑形函数与边缘控制”的基础参考。很多高级 shader 的材质边缘、体积淡出、动画曲线和 SDF 软边，最后都会落到这类 0..1 过渡函数的选择。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：basic-fragment-shader: 基础片元着色。 - GLSL 行数：232 - GLSL 字节数：8670 - 主要函数名：mainImage, my_smoothstep - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 17 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、my_smoothstep 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+核心函数是： 返回值 .x 是 smoothstep 函数值，.y 是 inverse smoothstep，.z 是一阶导数。九个 id 对应九类曲线： 1. Cubic Polynomial：经典 x*x*(3-2*x)。 2. Quartic Polynomial：非对称四次式。 3. Quintic Polynomial：常见 smootherstep，端点更平滑。 4. Quadratic Rational。 5. Cubic Rational。 6. General Rational，带参数 k。 7. Piecewise Polynomial。 8. Piecewise Quadratic。 9. Trigonometric：0.5-0.5*cos(pi*x)。 这个函数的教学重点是：smoothstep 不是单一公式，而是一类“从 0 到 1、端点可控、导数形状不同”的过渡函数。不同公式在端点速度、中心斜率、对称性、是否有闭式 inverse、二阶导数连续性上都不同。 mainImage 先把屏幕分成 3x3： 每个格子再分成左右两块。左块 pa 画 identity 灰线、smoothstep 蓝线和 inverse 绿线。曲线到像素的距离不是简单 abs(y-f)，而是除以 sqrt(1+df*df)，等价于按曲线斜率修正的近似法向距离，让不同斜率下线宽更稳定。 右块 pb 画导数。dy1 = f.z 是一阶导数，缩放后用黄色曲线显示；dy2 通过对一阶导数做有限差分得到，用红色曲线显示；代码还算了 dy3 来给二阶导数曲线做斜率修正。piecewise 变体在中点有二阶导数不连续，源码用一个小…
 
 **独特亮点**
 
-保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/Value_Perlin_Simplex 噪声
+smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软边。；inverse smoothstep 适合做重参数化，把输出值反推回输入空间。；一阶导数描述速度，二阶导数描述曲率，调动画时比只看函数值更可靠。；画函数曲线时使用斜率修正距离，可以避免斜率大处线条变粗。；MIT 许可让这篇成为可复用基础公式库的好来源。
 
 **学习动作**
 
@@ -513,17 +513,13 @@ Smoothsteps 是一个Smoothsteps 相关的程序视觉效果。代码结构属�
 
 **对照阅读**
 
-#78 2d signed distance functions / 2D SDF 教程型 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#967 Smoothstep Integral / 以程序几何为核心的三维 shader
+#78 2d signed distance functions / 2D SDF 教程型 shader、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#967 Smoothstep Integral / 以程序几何为核心的三维 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000133-st2BRd-Smoothsteps/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、my_smoothstep 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 这是函数图谱，不是最终视觉效果案例，需要结合其它 shader 才能看到实际美术影响。
+- 部分 inverse 没有闭式解，源码用 -1 占位，不能直接用于所有变体。
+- Piecewise 变体在中点可能有导数连续性问题，使用时要根据视觉需求选择。
 
 ### #930 2D SDF Toy / 以程序几何为核心的三维 shader
 
@@ -903,7 +899,7 @@ Planetary gears 是一个 2D 程序齿轮动画。它用极坐标 sine 周期函
 
 **对照阅读**
 
-#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡、#764 Flower of life RGB / Flower of life RGB 相关的程序视觉效果
+#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader
 
 **边界与注意**
 
@@ -941,7 +937,7 @@ getHex 同时返回局部坐标和 cell ID，是做六边形图案的基础工�
 
 **对照阅读**
 
-#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#694 Favela / “六边形网格里的等距城市生成器”、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#764 Flower of life RGB / Flower of life RGB 相关的程序视觉效果
+#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#694 Favela / “六边形网格里的等距城市生成器”、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader
 
 **边界与注意**
 
@@ -1438,7 +1434,7 @@ Truchet tile 不必只画弧线；用 SDF box/切口组合也能产生很强的�
 
 **对照阅读**
 
-#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#694 Favela / “六边形网格里的等距城市生成器”、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#764 Flower of life RGB / Flower of life RGB 相关的程序视觉效果
+#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#694 Favela / “六边形网格里的等距城市生成器”、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市
 
 **边界与注意**
 
@@ -1551,7 +1547,7 @@ Hexagon X5 是一个以程序几何为核心的三维 shader。代码结构属�
 
 **对照阅读**
 
-#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#657 Straight Flagstone Tiles / 非对称矩形石板 tiling shader、#764 Flower of life RGB / Flower of life RGB 相关的程序视觉效果
+#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#657 Straight Flagstone Tiles / 非对称矩形石板 tiling shader、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader
 
 **边界与注意**
 
@@ -1593,7 +1589,7 @@ Hexagon X5 是一个以程序几何为核心的三维 shader。代码结构属�
 
 **对照阅读**
 
-#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#694 Favela / “六边形网格里的等距城市生成器”、#706 wave greek frieze 5 (animated) / 程序化水体或海面效果、#344 Isoline triangle / fwidth 等值线三角图案 shader
+#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#694 Favela / “六边形网格里的等距城市生成器”、#344 Isoline triangle / fwidth 等值线三角图案 shader、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader
 
 **边界与注意**
 
@@ -1744,7 +1740,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 
 **对照阅读**
 
-#587 tiles, interesting patterns / 短小的旋转 tile pattern shader、#706 wave greek frieze 5 (animated) / 程序化水体或海面效果、#736 Snow (as shown in sweden) / 无状态的 2D 多层降雪 shader、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡
+#587 tiles, interesting patterns / 短小的旋转 tile pattern shader、#706 wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader、#736 Snow (as shown in sweden) / 无状态的 2D 多层降雪 shader、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡
 
 **边界与注意**
 
@@ -1782,7 +1778,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 
 **对照阅读**
 
-#930 2D SDF Toy / 以程序几何为核心的三维 shader、#625 Planetary gears / 2D 程序齿轮动画、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...
+#764 Flower of life RGB / 基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#625 Planetary gears / 2D 程序齿轮动画、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader
 
 **边界与注意**
 
@@ -1820,7 +1816,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 
 **对照阅读**
 
-#364 Pretty Hip / 极简 2D 菱形方格动效、#586 A Spiral of Circles / 极简螺旋圆点动画 shader、#141 Discoteq 2 / 18 行的极简发光线条 shader、#323 [SH2014] Cellular / 简洁的 2D 细胞图案动画
+#706 wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader、#364 Pretty Hip / 极简 2D 菱形方格动效、#586 A Spiral of Circles / 极简螺旋圆点动画 shader、#141 Discoteq 2 / 18 行的极简发光线条 shader
 
 **边界与注意**
 
@@ -1895,7 +1891,7 @@ fract 和 floor 同时使用，可分别获得 tile 内形状和 tile 级相位�
 
 **对照阅读**
 
-#141 Discoteq 2 / 18 行的极简发光线条 shader、#292 rosace 3c / 短代码极坐标花结 shader、#736 Snow (as shown in sweden) / 无状态的 2D 多层降雪 shader、#364 Pretty Hip / 极简 2D 菱形方格动效
+#141 Discoteq 2 / 18 行的极简发光线条 shader、#292 rosace 3c / 短代码极坐标花结 shader、#706 wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader、#736 Snow (as shown in sweden) / 无状态的 2D 多层降雪 shader
 
 **边界与注意**
 
@@ -1933,7 +1929,7 @@ fract 和 floor 同时使用，可分别获得 tile 内形状和 tile 级相位�
 
 **对照阅读**
 
-#694 Favela / “六边形网格里的等距城市生成器”、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#442 Ring Twister / 完全 2D 的扭转环带 shader
+#706 wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader、#694 Favela / “六边形网格里的等距城市生成器”、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader
 
 **边界与注意**
 
@@ -1941,27 +1937,27 @@ fract 和 floor 同时使用，可分别获得 tile 内形状和 tile 级相位�
 - alpha 通道语义不清，普通渲染管线中应直接忽略或重定义。
 - 作者描述含使用限制，不能当成无约束素材或训练数据。
 
-### #706 wave greek frieze 5 (animated) / 程序化水体或海面效果
+### #706 wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader
 
 - 原站：https://www.shadertoy.com/view/XtSBDK
 - 深读：[doc](../../../deep-generated/shaders/XtSBDK-wave_greek_frieze_5_animated_.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_polar_frieze_spiral_shortcode_deep）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-wave greek frieze 5 (animated) 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、texture / media sampling。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个极坐标螺旋饰带 shader。它先把屏幕坐标转成角度和半径，再用 U.y -= U.x 把径向重复扭成大螺旋；随后沿螺旋方向切 cell，在每个 cell 内用随距离衰减的旋转投影生成小涡旋，最后用 smoothstep 和 fwidth 输出黑白抗锯齿纹样。代码短，但很好地展示了坐标重映射如何把简单重复变成复杂装饰图案。 在学习地图里，它适合作为“坐标空间比形状函数更重要”的例子：真正的图案复杂度不来自很多 primitive，而来自一步步改变坐标的含义。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：95 - GLSL 字节数：3900 - 主要函数名：mainImage - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+源码是单 Image pass，主体只有几十行，后面保留了多个 golfed 版本。当前展开版最容易读。l(a) = 2.6*a*a 是螺旋 arc-length 的近似，用来把极坐标角度和半径转换成沿螺旋方向的参数。 主函数先做屏幕归一化： 然后转成极坐标： U.x 是归一化角度，U.y 是半径。接着 U.y -= U.x 把半径和角度耦合，形成螺旋带坐标。这个操作可以理解为：原本同心圆的径向层，被角度偏移后变成绕中心旋转的螺旋层。 U.x = l(ceil(U.y)+U.x) - iTime 用当前螺旋层编号和角度估计沿螺旋的长度，并随时间平移。随后： 生成大螺旋带之间的黑白间隔。fract(U.y) 提供重复条带，pow(...,10.) 让条带边缘更硬。 V = ceil(U); U = fract(U)-.5; 把螺旋坐标切成 cell：V 是 cell id，U 是 cell 内局部坐标。小涡旋来自这一段： 它没有显式构造旋转矩阵，而是用 dot(U, cos(...)) 只计算旋转后需要的一维分量。旋转量随时间、cell id 和到 cell 中心距离变化，中心转得更明显，边缘转得少，于是每个 cell 内形成类似小漩涡的弯曲黑白边界。fwidth 负责抗锯齿。
 
 **独特亮点**
 
-保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。；技术实现/几何生成/SDF_Raymarching；技术实现/音视频与输入/纹理采样
+极坐标里的半径减角度可以快速生成螺旋重复。；ceil / fract 可以把任意连续参数空间切成 cell，再在 cell 内做局部图案。；dot(U, cos(angle + vec2(...))) 可作为短代码旋转投影技巧。；fwidth 对黑白硬边图案很重要，尤其是全屏高频纹样。
 
 **学习动作**
 
@@ -1971,17 +1967,13 @@ wave greek frieze 5 (animated) 是一个程序化水体或海面效果。代码�
 
 **对照阅读**
 
-#110 Triangle Grid Contouring / 三角网格等值线绘制实验、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader
+#611 70s Melt / 正弦迭代 warp 的迷幻色场、#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000142-XtSBDK-wave_greek_frieze_5_animated_/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 源码未看到明确许可声明，复用时需要做授权过滤。
+- 这是短代码图案，不包含完整图案编辑参数或可控设计系统。
+- 视觉只有黑白值，没有材质、光照或深度信息。
 
 ### #141 Discoteq 2 / 18 行的极简发光线条 shader
 
@@ -2089,7 +2081,7 @@ Time Coordinates 是一个Time Coordinates 相关的程序视觉效果。代码�
 
 **对照阅读**
 
-#764 Flower of life RGB / Flower of life RGB 相关的程序视觉效果、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#442 Ring Twister / 完全 2D 的扭转环带 shader
+#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#442 Ring Twister / 完全 2D 的扭转环带 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...
 
 **边界与注意**
 
@@ -2250,27 +2242,27 @@ fract 方格坐标加中心距离相位，能快速做可循环的网格波纹�
 - 技术结构很单一，主要价值在图案构成和简洁性。
 - 未见明确授权条款，先作为个人理解和技术索引资料保留。
 
-### #764 Flower of life RGB / Flower of life RGB 相关的程序视觉效果
+### #764 Flower of life RGB / 基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader
 
 - 原站：https://www.shadertoy.com/view/4dGGzc
 - 深读：[doc](../../../deep-generated/shaders/4dGGzc-Flower_of_life_RGB.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_hex_rgb_flower_pattern_deep）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Flower of life RGB 是一个Flower of life RGB 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 absMax、calc、coordToHex、hexToCell、hexToFloat 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader。它把屏幕坐标旋转并转换为 cube hex 坐标，在多个周期 cell 中计算 hex 距离和中心距离的混合值，再送入正弦波形成花形/晶格纹样；RGB 三个通道用轻微不同的时间采样生成色差式彩边。画面像 Flower of Life、曼陀罗和光谱干涉的混合。 在学习地图里，它适合作为“hex 坐标如何塑造二维图案”的入门案例，尤其适合和普通 square grid、polar coordinate 图案对比。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：basic-fragment-shader: 基础片元着色。 - GLSL 行数：71 - GLSL 字节数：1966 - 主要函数名：absMax, calc, coordToHex, hexToCell, hexToFloat, mainImage, nsin, rotate - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 absMax、calc、coordToHex、hexToCell、hexToFloat、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+rotate 是标准二维旋转。coordToHex(coord, scale, angle) 先旋转输入坐标，再把笛卡尔坐标转换为 cube hex 坐标 (q,r,-q-r)。这种坐标满足三个分量相加为 0，适合处理六边形格和三方向对称。 hexToCell(hex, m) 使用 fract(hex/m)*2.0-1.0 把 hex 空间按周期折回到 -1..1 的局部 cell。absMax 取三个 hex 分量绝对值的最大值，类似 hex 格中的 Chebyshev 距离。hexToFloat(hex, amt) 在两种度量之间插值： - absMax(hex) 更像六边形/菱形边界。 - 1.0 - length(hex)/sqrt(3.0) 更像从中心向外的圆形衰减。 amt 随时间变化，因此图案会在不同几何感之间呼吸。 主图案在 calc(tx,time) 中生成。它先计算旋转角： 再用 gridSize * nsin(time * 0.1) 控制 hex 网格尺度。len = 1.0 - length(tx)*nsin(time) 把到中心的距离引入波相位，让中心和外围有不同节奏。 循环三次： 每次取不同 offset 和不同 cell 周期 1.0 + float(i)，把多个 hex 周期叠加。核心强度是： 也就是说：hex 局部距离 -> 波形相位 -> 归一化正弦 -> 三层平均。最后 mainImage 对 RGB 三通道分别调用 calc(tx, time + i*displace)，再平方增强对比度： 这个微小的 displace=0.01 让三个通道在时间上略微错开，形成彩色边缘和干涉…
 
 **独特亮点**
 
-保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/Value_Perlin_Simplex 噪声
+cube hex 坐标适合生成六边形、三角、花形和晶格类图案。；在不同距离度量之间插值，可以让图案在硬几何和柔和波纹之间变化。；RGB 通道轻微错时采样，是制造色差和光谱边缘的简单方法。；多个 cell 周期叠加能让短代码图案避免单调重复。
 
 **学习动作**
 
@@ -2280,17 +2272,13 @@ Flower of life RGB 是一个Flower of life RGB 相关的程序视觉效果。代
 
 **对照阅读**
 
-#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#706 wave greek frieze 5 (animated) / 程序化水体或海面效果、#738 Time Coordinates / Time Coordinates 相关的程序视觉效果
+#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡、#625 Planetary gears / 2D 程序齿轮动画
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000136-4dGGzc-Flower_of_life_RGB/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 absMax、calc、coordToHex、hexToCell、hexToFloat、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 源码只有 (c) 2016 xoihazard，没有看到明确开放许可。
+- 这是视觉图案，不是严格的 Flower of Life 几何构造教程。
+- 色彩强烈且依赖 RGB 通道错位，复用到 UI 或低饱和场景需要重新调色。
 
 ### #841 Deform - square tunnel / Deform - square tunnel 相关的程序视觉效果
 
@@ -2379,7 +2367,7 @@ Deform - square tunnel 是一个Deform - square tunnel 相关的程序视觉效�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 83
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_parallax_snow_particles_deep）
-- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、云、雾、烟与体积积分、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、云、雾、烟与体积积分、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览、粒子系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2402,7 +2390,7 @@ Deform - square tunnel 是一个Deform - square tunnel 相关的程序视觉效�
 
 **对照阅读**
 
-#292 rosace 3c / 短代码极坐标花结 shader、#587 tiles, interesting patterns / 短小的旋转 tile pattern shader、#706 wave greek frieze 5 (animated) / 程序化水体或海面效果、#486 cube wave 3 / 极简的线框立方体波
+#292 rosace 3c / 短代码极坐标花结 shader、#587 tiles, interesting patterns / 短小的旋转 tile pattern shader、#706 wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader、#486 cube wave 3 / 极简的线框立方体波
 
 **边界与注意**
 

@@ -56,12 +56,12 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #728 Quadtree Truchet / 程序化自然地形或植被场景 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Quadtree Truchet 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、Vo… | [doc](../../../deep-generated/shaders/4t3BW4-Quadtree_Truchet.md) |
 | #950 Möbius balls / Möbius balls 是一个以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Möbius balls 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / f… | [doc](../../../deep-generated/shaders/ldl3zr-M_bius_balls.md) |
 | #758 [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | [Inércia 2022] Energetic Flyby 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal it… | [doc](../../../deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md) |
 | #857 Server Room / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Server Room 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedur… | [doc](../../../deep-generated/shaders/MdySzc-Server_Room.md) |
 | #880 fractal pulse / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | fractal pulse 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding… | [doc](../../../deep-generated/shaders/MlsfR4-fractal_pulse.md) |
 | #893 kaleidoscopic iterative function / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | kaleidoscopic iterative function 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal … | [doc](../../../deep-generated/shaders/MdKyRw-kaleidoscopic_iterative_function.md) |
+| #908 Ancient Temple / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Ancient Temple 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fract… | [doc](../../../deep-generated/shaders/4lX3Rj-Ancient_Temple.md) |
 
 本章学习目标：学习少量公式如何通过坐标变换放大成复杂结构。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：已深读 80，结构化草稿 12，其他生成/未知 0
+- 整理质量：已深读 81，结构化草稿 11，其他生成/未知 0
 
 高频辅助技术：
 
@@ -88,7 +88,7 @@
 | 技术实现/程序信号/Hash_随机 | 22 |
 | 技术实现/后处理/Bloom_Glow | 22 |
 | 技术实现/音视频与输入/纹理采样 | 20 |
-| 技术实现/后处理/抗锯齿 | 17 |
+| 技术实现/后处理/抗锯齿 | 18 |
 
 ## 技术簇与合并阅读
 
@@ -779,7 +779,7 @@ Lindenmayer Systems 是一个 2D L-system 分形树 shader。它用路径编码�
 
 **对照阅读**
 
-#728 Quadtree Truchet / 程序化自然地形或植被场景、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#132 Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...
+#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#132 Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...
 
 **边界与注意**
 
@@ -817,7 +817,7 @@ Lindenmayer Systems 是一个 2D L-system 分形树 shader。它用路径编码�
 
 **对照阅读**
 
-#728 Quadtree Truchet / 程序化自然地形或植被场景、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#66 Taste of Noise 7 / 有机噪声形态实验
+#617 Lindenmayer Systems / 2D L-system 分形树 shader、#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#66 Taste of Noise 7 / 有机噪声形态实验
 
 **边界与注意**
 
@@ -1613,7 +1613,7 @@ Apollonian packing 不一定要显式生成所有圆，可以按当前点局部�
 
 **对照阅读**
 
-#574 Linear To Hilbert / Hilbert 曲线重排可视化 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#728 Quadtree Truchet / 程序化自然地形或植被场景
+#574 Linear To Hilbert / Hilbert 曲线重排可视化 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader
 
 **边界与注意**
 
@@ -1818,7 +1818,7 @@ Rhodium Fractalscape 是一个分形结构或迭代形体效果。代码结构�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：2 / 教程，优先级 90
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_mandelbrot_smooth_iteration_deep）
-- 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、抗锯齿、分形_空间折叠、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1849,27 +1849,27 @@ Mandelbrot 内部可以先做 cardioid/bulb 快速测试，避免内部像素跑
 - 这是 2D Mandelbrot 讲解案例，不涉及距离估计、orbit trap 或 3D fractal raymarch。
 - 平滑计数改善的是外部逃逸颜色，不会改变集合本身的数学边界。
 
-### #728 Quadtree Truchet / 程序化自然地形或植被场景
+### #728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader
 
 - 原站：https://www.shadertoy.com/view/4t3BW4
 - 深读：[doc](../../../deep-generated/shaders/4t3BW4-Quadtree_Truchet.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_quadtree_truchet_multiscale_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、鼠标、Bloom_Glow、色调映射、分形_空间折叠、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Quadtree Truchet 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、Voronoi / cellular、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 hash22、mainImage、r2、sBox、sBoxU 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个多尺度 quadtree Truchet 图案 shader。它在三层 quadtree 尺度上随机选择 tile，优先铺大 tile，再在剩余区域铺小 tile；每个 tile 用 2D 距离场构造圆弧、顶点圆和可选线段，并通过正负距离场组合形成连续的编织通道。最终着色用 smoothstep、距离条纹和色彩渐变表现黑底上的黄绿青蓝多尺度纹样，鼠标可显示底层 quadtree grid。 在学习地图里，它是程序纹样章节的重点案例：它说明复杂装饰图案不一定来自噪声，而可以来自“层级网格 + tile 语法 + 距离场组合”。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；voronoi-cellular: Voronoi / cellular；fractal-iteration: fractal iteration / folding；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive。 - GLSL 行数：451 - GLSL 字节数：17825 - 主要函数名：hash22, mainImage, r2, sBox, sBoxU - bufferReads: 0 - textureSamples: 0 - loops: 6 - noiseMentions: 3 - raymarchMentions: 1 - sdfMentions: 3 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 hash22、mainImage、r2、sBox、sBoxU 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/后处理/Bloom_Glow 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+源码是单 Image pass，但注释很完整。作者明确说明它是 multiscale、multitile、overlapped、weaved Truchet pattern。核心思路是：先在大网格随机铺一部分 tile，剩下空间再细分成四份，在更小尺度继续随机铺 tile，重复三层。 hash22 为 cell id 生成两个随机值。rndTh[3] 每层有两个参数：.x 控制 Truchet 翻转阈值，.y 控制该尺度 tile 出现概率。三层概率分别约为 .35、.7、1，最后一层必须填满剩余空间。 主循环： 对应 quadtree 的三个尺度。dim 从 1 开始，每层乘 2，代表 tile 频率翻倍。每层内部还扫 3x3 邻域，这是因为 tile 会重叠到邻居 cell，只看当前 cell 会漏掉跨边界的弧线。 为了避免小 tile 覆盖已经被大 tile 占用的区域，代码会计算父层 cell 的随机值： 当父层 tile 已经渲染时，当前层跳过。这就是 quadtree 逻辑的核心：大 tile 优先，小 tile 填剩余空间。 每个 tile 生成两套距离场 d 和 d2。第一套是 Truchet 弧线或可选线段，第二套是顶点圆/背景色。局部坐标 p 会根据随机值交换 x/y、翻转 x，再构造弧线： 这类公式是 2D SDF 里的“圆环带”：length(...) - radius 生成圆，外面再 abs(...)-width 生成有厚度的线。不同角落的圆弧拼起来就是 Truchet tile。 默认路径不是简单把三层直接画出来，而是组合 d 和 d2，形成一条连续曲面： 这段比较难读，但作用是把不同层…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；空间重复、镜像、折叠与分形距离估计：学习少量公式如何通过坐标变换放大成复杂结构。；技术实现/几何生成/SDF_Raymarching
+多尺度 Truchet 可以用 quadtree 递归思想实现，不必依赖外部图案贴图。；有重叠 tile 时要检查邻居 cell，否则跨边界弧线会被截断。；父层占用检测是多尺度铺贴里避免覆盖冲突的关键。；Truchet 弧线本质上是圆环距离场，适合用 SDF 方式描边、填充和装饰。；鼠标调试显示底层网格，对这类层级算法非常有帮助。
 
 **学习动作**
 
@@ -1879,17 +1879,13 @@ Quadtree Truchet 是一个程序化自然地形或植被场景。代码结构属
 
 **对照阅读**
 
-#617 Lindenmayer Systems / 2D L-system 分形树 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#10 Fractal Land / 卡通化分形飞行场景
+#617 Lindenmayer Systems / 2D L-system 分形树 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000140-4t3BW4-Quadtree_Truchet/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 hash22、mainImage、r2、sBox、sBoxU 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/后处理/Bloom_Glow 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 源码未看到明确许可声明，论文/灵感来源也需要在复用时保留引用。
+- 默认代码为了多种选项和重叠处理牺牲了可读性，学习时应先关掉宏和部分层级。
+- 它是 2D 图案生成，不是 raymarching 或自然地形；草稿里的自然分类应忽略。
 
 ### #795 kali-traps d / 以 Kali-set surface trap 为主体的体积穿行样本
 
@@ -2149,7 +2145,7 @@ Truchet tile 适合生成“局部随机但整体连续”的路径图案。；k
 
 **对照阅读**
 
-#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#728 Quadtree Truchet / 程序化自然地形或植被场景、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...
+#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...
 
 **边界与注意**
 
@@ -2299,7 +2295,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 
 **对照阅读**
 
-#617 Lindenmayer Systems / 2D L-system 分形树 shader、#728 Quadtree Truchet / 程序化自然地形或植被场景、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#132 Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...
+#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#132 Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...
 
 **边界与注意**
 
@@ -2606,7 +2602,7 @@ apollian(vec4 p,s) 是核心：它在 7 次循环中把四维点折回 [-1,1] �
 
 **对照阅读**
 
-#728 Quadtree Truchet / 程序化自然地形或植被场景、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...、#614 Larval / KIFS 外星分形发光体
+#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...、#614 Larval / KIFS 外星分形发光体、#28 fractal pyramid / 短小的分形 raymarch shader
 
 **边界与注意**
 
@@ -2835,7 +2831,7 @@ Iterations - trigonometric 是一个Iterations - trigonometric 相关的程序�
 
 **对照阅读**
 
-#910 Iterations - inversion 2 / Iterations - inversion 2 相关的程序视觉效果、#828 String theory / 分形结构或迭代形体效果、#728 Quadtree Truchet / 程序化自然地形或植被场景、#617 Lindenmayer Systems / 2D L-system 分形树 shader
+#910 Iterations - inversion 2 / Iterations - inversion 2 相关的程序视觉效果、#828 String theory / 分形结构或迭代形体效果、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹
 
 **边界与注意**
 
@@ -3315,7 +3311,7 @@ Image pass 只负责显示 Buffer A。Common 放 hash、平滑最小值和旋转
 
 **对照阅读**
 
-#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#728 Quadtree Truchet / 程序化自然地形或植被场景、#857 Server Room / 分形结构或迭代形体效果、#617 Lindenmayer Systems / 2D L-system 分形树 shader
+#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#857 Server Room / 分形结构或迭代形体效果、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹
 
 **边界与注意**
 
@@ -3543,7 +3539,7 @@ Iterations - inversion 2 是一个Iterations - inversion 2 相关的程序视觉
 
 **对照阅读**
 
-#818 Iterations - trigonometric / Iterations - trigonometric 相关的程...、#728 Quadtree Truchet / 程序化自然地形或植被场景、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#828 String theory / 分形结构或迭代形体效果
+#818 Iterations - trigonometric / Iterations - trigonometric 相关的程...、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#828 String theory / 分形结构或迭代形体效果、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹
 
 **边界与注意**
 
@@ -3627,7 +3623,7 @@ Image + Sound pass，输入包括 music 和 texture。源码注释称它原本�
 
 **对照阅读**
 
-#728 Quadtree Truchet / 程序化自然地形或植被场景、#80 Remnant X / 带音乐的分形机械飞行场景、#713 Fractal Explorer / 太空、星云或天体视觉效果、#695 Rhodium Fractalscape / 分形结构或迭代形体效果
+#80 Remnant X / 带音乐的分形机械飞行场景、#713 Fractal Explorer / 太空、星云或天体视觉效果、#695 Rhodium Fractalscape / 分形结构或迭代形体效果、#159 Sphere Gears / 高度优化的球面齿轮 SDF shader
 
 **边界与注意**
 

@@ -74,16 +74,16 @@
 
 | 技术路径 | 数量 |
 |---|---:|
+| 技术实现/渲染与材质/法线_阴影_AO | 25 |
 | 技术实现/运行能力/可完整预览 | 25 |
-| 技术实现/渲染与材质/法线_阴影_AO | 24 |
 | 技术实现/几何生成/体素_网格遍历 | 23 |
 | 技术实现/几何生成/SDF_Raymarching | 22 |
 | 技术实现/音视频与输入/纹理采样 | 17 |
 | 技术实现/运行能力/依赖外部媒体 | 17 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 14 |
 | 技术实现/程序信号/Hash_随机 | 13 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 13 |
 | 技术实现/几何生成/解析几何求交 | 11 |
-| 技术实现/渲染与材质/体积渲染 | 10 |
+| 技术实现/渲染与材质/体积渲染 | 11 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 8 |
 | 技术实现/运行能力/依赖 Volume 资源 | 8 |
 
@@ -1108,7 +1108,7 @@ Voxel Corridor 是一个以程序几何为核心的三维 shader。代码结构�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：2 / 案例，优先级 87
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_voxel_tunnel_dda_livecoding_deep）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、体素_网格遍历、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、体素_网格遍历、Bloom_Glow、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

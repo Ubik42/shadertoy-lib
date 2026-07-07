@@ -8,68 +8,85 @@ source_url: https://www.shadertoy.com/view/4dGGzc
 local_folder: assets/love-top-1000/000136-4dGGzc-Flower_of_life_RGB
 thumbnail: assets/love-top-1000/000136-4dGGzc-Flower_of_life_RGB/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/4dGGzc-Flower_of_life_RGB.md
+deep_status: reviewed_visual_and_code_hex_rgb_flower_pattern_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Flower of life RGB 主要归入 uncategorized: 未归类视觉效果。
+缩略图是高饱和 RGB 曼陀罗纹样：中心向外呈六角/三角对称，青、粉、黄、蓝色边缘互相错位，像花形、晶格和光谱干涉叠在一起。它并不是传统圆圈相交版的 Flower of Life，而是用 hex 坐标和波形函数生成的六角对称图案。
 
-原始标签包括：hexagon。
+画面最值得学的是 RGB 分离和 hex 坐标。三个颜色通道不是同一图案简单复制，而是用很小的时间偏移分别计算，产生类似色差和光谱边缘的效果。hex 坐标则让图案天然具有六向对称和三角格结构。
 
-原始描述线索：my first demo
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它适合放在“2D 坐标系和对称纹样”章节。代码不长，函数命名清楚：`coordToHex`、`hexToCell`、`hexToFloat`、`calc` 基本就是从坐标到图案强度的完整流水线。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+`rotate` 是标准二维旋转。`coordToHex(coord, scale, angle)` 先旋转输入坐标，再把笛卡尔坐标转换为 cube hex 坐标 `(q,r,-q-r)`。这种坐标满足三个分量相加为 0，适合处理六边形格和三方向对称。
 
-主要技术归类为：basic-fragment-shader: 基础片元着色。
+`hexToCell(hex, m)` 使用 `fract(hex/m)*2.0-1.0` 把 hex 空间按周期折回到 -1..1 的局部 cell。`absMax` 取三个 hex 分量绝对值的最大值，类似 hex 格中的 Chebyshev 距离。`hexToFloat(hex, amt)` 在两种度量之间插值：
 
-- GLSL 行数：71
-- GLSL 字节数：1966
-- 主要函数名：`absMax`, `calc`, `coordToHex`, `hexToCell`, `hexToFloat`, `mainImage`, `nsin`, `rotate`
+- `absMax(hex)` 更像六边形/菱形边界。
+- `1.0 - length(hex)/sqrt(3.0)` 更像从中心向外的圆形衰减。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 2
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+`amt` 随时间变化，因此图案会在不同几何感之间呼吸。
 
-Pass 结构如下：
+主图案在 `calc(tx,time)` 中生成。它先计算旋转角：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+```glsl
+angle = PI * nsin(time * 0.1) + PI / 6.0;
+```
+
+再用 `gridSize * nsin(time * 0.1)` 控制 hex 网格尺度。`len = 1.0 - length(tx)*nsin(time)` 把到中心的距离引入波相位，让中心和外围有不同节奏。
+
+循环三次：
+
+```glsl
+for (int i = 0; i < 3; i++)
+```
+
+每次取不同 `offset` 和不同 cell 周期 `1.0 + float(i)`，把多个 hex 周期叠加。核心强度是：
+
+```glsl
+nsin(hexToFloat(cell, nsin(len + time + offset))
+     * wave * nsin(time * 0.5 + offset) + len + time)
+```
+
+也就是说：hex 局部距离 -> 波形相位 -> 归一化正弦 -> 三层平均。最后 `mainImage` 对 RGB 三通道分别调用 `calc(tx, time + i*displace)`，再平方增强对比度：
+
+```glsl
+rgb[i] += pow(calc(tx, time2), 2.0);
+```
+
+这个微小的 `displace=0.01` 让三个通道在时间上略微错开，形成彩色边缘和干涉感。
 
 ## 重写简介
 
-Flower of life RGB 是一个Flower of life RGB 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader。它把屏幕坐标旋转并转换为 cube hex 坐标，在多个周期 cell 中计算 hex 距离和中心距离的混合值，再送入正弦波形成花形/晶格纹样；RGB 三个通道用轻微不同的时间采样生成色差式彩边。画面像 Flower of Life、曼陀罗和光谱干涉的混合。
+
+在学习地图里，它适合作为“hex 坐标如何塑造二维图案”的入门案例，尤其适合和普通 square grid、polar coordinate 图案对比。
+
+## 教学拆解
+
+建议按五步读：
+
+1. 先读 `coordToHex`。理解 q/r/s 三个分量如何表达六角格。
+2. 再读 `hexToCell`。这是把无限 hex 空间折回周期 cell 的关键。
+3. 再读 `hexToFloat`。它在 hex 边界感和圆形中心感之间混合。
+4. 再读 `calc` 的三层循环。多周期叠加让图案比单层 hex 更丰富。
+5. 最后读 RGB 通道时间偏移。彩色边缘主要来自三个通道不是完全同步。
+
+练习时可以先让三个 RGB 通道使用同一个 `time`，观察图案变成灰白；再把 `displace` 调大，观察色差增强；最后把 `gridSize` 或 `wave` 改小，观察六角结构如何变化。
 
 ## 可复用技巧
 
-- 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。
+- cube hex 坐标适合生成六边形、三角、花形和晶格类图案。
+- 在不同距离度量之间插值，可以让图案在硬几何和柔和波纹之间变化。
+- RGB 通道轻微错时采样，是制造色差和光谱边缘的简单方法。
+- 多个 cell 周期叠加能让短代码图案避免单调重复。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000136-4dGGzc-Flower_of_life_RGB/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/4dGGzc-Flower_of_life_RGB.md`
-- Local folder: `assets/love-top-1000/000136-4dGGzc-Flower_of_life_RGB`
-- Thumbnail: `assets/love-top-1000/000136-4dGGzc-Flower_of_life_RGB/thumbnail.jpg`
+- 源码只有 `(c) 2016 xoihazard`，没有看到明确开放许可。
+- 这是视觉图案，不是严格的 Flower of Life 几何构造教程。
+- 色彩强烈且依赖 RGB 通道错位，复用到 UI 或低饱和场景需要重新调色。

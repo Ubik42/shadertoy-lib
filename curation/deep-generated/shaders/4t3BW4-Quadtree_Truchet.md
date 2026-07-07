@@ -8,69 +8,91 @@ source_url: https://www.shadertoy.com/view/4t3BW4
 local_folder: assets/love-top-1000/000140-4t3BW4-Quadtree_Truchet
 thumbnail: assets/love-top-1000/000140-4t3BW4-Quadtree_Truchet/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/4t3BW4-Quadtree_Truchet.md
+deep_status: reviewed_visual_and_code_quadtree_truchet_multiscale_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Quadtree Truchet 主要归入 terrain-nature: 地形 / 自然景观；abstract-pattern: 抽象图案 / 程序纹理。
+缩略图是多尺度 Truchet 编织图案：黑色底上铺满黄绿到青蓝的弯曲带状纹样，大小不同的弧线、圆点和通道互相接续，局部像迷宫，整体又像装饰织物或拓扑地图。能明显看到大块 tile 和小块 tile 同时存在，而且小 tile 不是简单覆盖大 tile，而是被组织成连续的多尺度结构。
 
-原始标签包括：truchet, pattern, multiscale, quadtree, weave。
+原草稿把它归为自然地形是不准确的。它是程序纹样和 2D 距离场构图案例，来源说明也写明基于 Christopher Carlson 的 Multi-Scale Truchet Patterns。教学价值在于 quadtree 层级、随机 tile 选择、重叠 tile 和 under-over weave 如何共同构成复杂图案。
 
-原始描述线索：Quadtree Truchet - Based on Christopher Carlson's "Multi-Scale Truchet Patterns" paper. Mouse down to show the underlying quadtree grid structure.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+鼠标按下可以显示底层 quadtree grid，源码也专门生成了 grid line 和 vertex circle。这个交互对学习非常重要，因为它能把“看起来连续的装饰图案”还原成“不同层级 cell 的铺贴结果”。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+源码是单 Image pass，但注释很完整。作者明确说明它是 multiscale、multitile、overlapped、weaved Truchet pattern。核心思路是：先在大网格随机铺一部分 tile，剩下空间再细分成四份，在更小尺度继续随机铺 tile，重复三层。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；voronoi-cellular: Voronoi / cellular；fractal-iteration: fractal iteration / folding；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive。
+`hash22` 为 cell id 生成两个随机值。`rndTh[3]` 每层有两个参数：`.x` 控制 Truchet 翻转阈值，`.y` 控制该尺度 tile 出现概率。三层概率分别约为 `.35`、`.7`、`1`，最后一层必须填满剩余空间。
 
-- GLSL 行数：451
-- GLSL 字节数：17825
-- 主要函数名：`hash22`, `mainImage`, `r2`, `sBox`, `sBoxU`
+主循环：
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 6
-- noiseMentions: 3
-- raymarchMentions: 1
-- sdfMentions: 3
-- lightingMentions: 0
-- derivativeMentions: 0
+```glsl
+for(int k=0; k<3; k++)
+```
 
-Pass 结构如下：
+对应 quadtree 的三个尺度。`dim` 从 1 开始，每层乘 2，代表 tile 频率翻倍。每层内部还扫 3x3 邻域，这是因为 tile 会重叠到邻居 cell，只看当前 cell 会漏掉跨边界的弧线。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+为了避免小 tile 覆盖已经被大 tile 占用的区域，代码会计算父层 cell 的随机值：
+
+```glsl
+rndIJ2 = hash22(floor((ip + vec2(i,j))/2.));
+rndIJ4 = hash22(floor((ip + vec2(i,j))/4.));
+```
+
+当父层 tile 已经渲染时，当前层跳过。这就是 quadtree 逻辑的核心：大 tile 优先，小 tile 填剩余空间。
+
+每个 tile 生成两套距离场 `d` 和 `d2`。第一套是 Truchet 弧线或可选线段，第二套是顶点圆/背景色。局部坐标 `p` 会根据随机值交换 x/y、翻转 x，再构造弧线：
+
+```glsl
+c = abs(length(p - vec2(-.5,.5)/dim) - .5/dim) - .5/3./dim;
+c2 = abs(length(p - vec2(.5,-.5)/dim) - .5/dim) - .5/3./dim;
+```
+
+这类公式是 2D SDF 里的“圆环带”：`length(...) - radius` 生成圆，外面再 `abs(...)-width` 生成有厚度的线。不同角落的圆弧拼起来就是 Truchet tile。
+
+默认路径不是简单把三层直接画出来，而是组合 `d` 和 `d2`，形成一条连续曲面：
+
+```glsl
+d.x = max(d2.x, -d.x);
+d.x = min(max(d.x, -d2.y), d.y);
+d.x = max(min(d.x, d2.z), -d.z);
+```
+
+这段比较难读，但作用是把不同层级的正负距离场按顺序合并，保留 under-over weave 的连接关系。后续 `sin(d.x*...)` 生成线性装饰纹，`smoothstep` 用距离场画边、描边和高亮。
+
+按下鼠标时，代码会用 `grid.x/y/z/w` 显示 cell 边界和顶点圆，让人看到 quadtree 分割结构。
 
 ## 重写简介
 
-Quadtree Truchet 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、Voronoi / cellular、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个多尺度 quadtree Truchet 图案 shader。它在三层 quadtree 尺度上随机选择 tile，优先铺大 tile，再在剩余区域铺小 tile；每个 tile 用 2D 距离场构造圆弧、顶点圆和可选线段，并通过正负距离场组合形成连续的编织通道。最终着色用 `smoothstep`、距离条纹和色彩渐变表现黑底上的黄绿青蓝多尺度纹样，鼠标可显示底层 quadtree grid。
+
+在学习地图里，它是程序纹样章节的重点案例：它说明复杂装饰图案不一定来自噪声，而可以来自“层级网格 + tile 语法 + 距离场组合”。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读注释和 `rndTh`。理解三层 tile 出现概率和最后一层填满的必要性。
+2. 再读 `dim *= 2.`。这是 quadtree 尺度递进的骨架。
+3. 再读父层跳过逻辑。它解释了为什么小 tile 不会乱盖大 tile。
+4. 再读 Truchet arc 的距离场。圆环带是所有弯曲通道的基础。
+5. 再读 `d/d2` 的组合。这里决定多层 tile 如何连接成连续 weave。
+6. 最后按住鼠标看 grid。把 visual pattern 和 quadtree cell 对齐，理解会快很多。
+
+练习时可以先只保留 `k=0` 一层，观察普通 Truchet；再开启 `k=1/2`；最后把 `rndTh` 改成更高或更低概率，观察大 tile 和小 tile 的比例变化。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 多尺度 Truchet 可以用 quadtree 递归思想实现，不必依赖外部图案贴图。
+- 有重叠 tile 时要检查邻居 cell，否则跨边界弧线会被截断。
+- 父层占用检测是多尺度铺贴里避免覆盖冲突的关键。
+- Truchet 弧线本质上是圆环距离场，适合用 SDF 方式描边、填充和装饰。
+- 鼠标调试显示底层网格，对这类层级算法非常有帮助。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000140-4t3BW4-Quadtree_Truchet/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/4t3BW4-Quadtree_Truchet.md`
-- Local folder: `assets/love-top-1000/000140-4t3BW4-Quadtree_Truchet`
-- Thumbnail: `assets/love-top-1000/000140-4t3BW4-Quadtree_Truchet/thumbnail.jpg`
+- 源码未看到明确许可声明，论文/灵感来源也需要在复用时保留引用。
+- 默认代码为了多种选项和重叠处理牺牲了可读性，学习时应先关掉宏和部分层级。
+- 它是 2D 图案生成，不是 raymarching 或自然地形；草稿里的自然分类应忽略。

@@ -80,8 +80,8 @@
 | 技术实现/渲染与材质/法线_阴影_AO | 29 |
 | 技术实现/音视频与输入/纹理采样 | 29 |
 | 技术实现/运行能力/依赖外部媒体 | 27 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 26 |
-| 技术实现/渲染与材质/体积渲染 | 21 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 25 |
+| 技术实现/渲染与材质/体积渲染 | 22 |
 | 技术实现/几何生成/高度场追踪 | 20 |
 | 技术实现/状态与模拟/多 Pass 管线 | 17 |
 | 技术实现/程序信号/fBM_多层噪声 | 15 |
@@ -1382,7 +1382,7 @@ Buffer A 是主渲染，Image 只是把 Buffer A 输出到屏幕。terrain 用�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：3 / 核心，优先级 88
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_triplanar_cave_raymarch_texture_deep）
-- 技术标签：纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、抗锯齿
+- 技术标签：纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、纹理采样、法线_阴影_AO、反射_折射_Fresnel、体积渲染
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
 **为什么读它**
