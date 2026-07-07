@@ -28,60 +28,8 @@
               <option value="unsupported-volume">Volume 受限</option>
             </select>
           </label>
-          <section class="topic-filter-control" aria-labelledby="topic-filter-title">
-            <div class="filter-heading">
-              <span id="topic-filter-title">分类</span>
-              <span id="topic-filter-summary">全部分类</span>
-            </div>
-            <div id="topic-filter-list" class="topic-filter-list taxonomy-filter-list" role="group" aria-label="按树形分类多选筛选"></div>
-          </section>
           <button id="reset-filters" class="filter-reset" type="button">重置筛选</button>
         </div>
-        <section class="selection-panel" aria-labelledby="selection-panel-title">
-          <div class="selection-panel-header">
-            <span id="selection-panel-title">批量主分类</span>
-            <span id="selection-summary">未选择</span>
-          </div>
-          <div class="main-category-editor">
-            <input id="main-category-input" list="main-category-options" placeholder="#shader/主分类/水体/海面_海浪" aria-label="主分类标签" />
-            <datalist id="main-category-options"></datalist>
-            <button id="apply-main-category" class="editor-button primary" type="button" disabled>应用</button>
-            <button id="clear-main-category" class="editor-button" type="button" disabled>清空</button>
-            <button id="clear-selection" class="editor-button" type="button" disabled>取消选择</button>
-          </div>
-          <p id="main-category-status" class="main-category-status"></p>
-        </section>
-        <section class="category-manager" aria-labelledby="category-manager-title">
-          <div class="category-manager-header">
-            <span id="category-manager-title">主分类管理</span>
-            <strong id="category-manager-summary">0 个分类</strong>
-          </div>
-          <input
-            id="category-manager-search"
-            type="search"
-            autocomplete="off"
-            placeholder="搜索主分类"
-            aria-label="搜索主分类"
-          />
-          <div id="category-manager-list" class="category-manager-list" role="listbox" aria-label="现有主分类"></div>
-          <div class="category-editor">
-            <input
-              id="category-rename-input"
-              type="text"
-              autocomplete="off"
-              placeholder="#shader/主分类/几何生成/SDF"
-              aria-label="重命名主分类"
-            />
-            <button id="rename-category" type="button">重命名</button>
-          </div>
-          <div class="category-order-actions" aria-label="调整主分类顺序">
-            <button id="move-category-top" type="button">置顶</button>
-            <button id="move-category-up" type="button">上移</button>
-            <button id="move-category-down" type="button">下移</button>
-            <button id="move-category-bottom" type="button">置底</button>
-          </div>
-          <p id="category-manager-status" class="main-category-status" aria-live="polite"></p>
-        </section>
         <div id="shader-list" class="shader-list" role="listbox" aria-label="Shader 列表"></div>
       </aside>
 
@@ -105,7 +53,10 @@
               <span id="media-status" class="audio-status">媒体输入待启用</span>
             </div>
           </div>
-          <a id="shader-link" target="_blank" rel="noreferrer">打开 Shadertoy</a>
+          <div class="toolbar-actions">
+            <span id="fps-meter" class="fps-meter" aria-label="当前渲染帧率">FPS --</span>
+            <a id="shader-link" target="_blank" rel="noreferrer">打开 Shadertoy</a>
+          </div>
         </div>
         <div id="stage" class="stage">
           <div id="canvas-container" class="canvas-container"></div>

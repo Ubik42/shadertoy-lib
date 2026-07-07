@@ -154,6 +154,7 @@ const shaderTaxonomyPath = resolve(repoRoot, 'curation/knowledge/generated/shade
 const outJsonPath = resolve(repoRoot, 'curation/knowledge/generated/shader-learning-map.json');
 const outJsonlPath = resolve(repoRoot, 'curation/knowledge/generated/shader-learning-map.jsonl');
 const outBookPath = resolve(repoRoot, 'curation/knowledge/shader-learning-book.md');
+const outBookDir = resolve(repoRoot, 'curation/knowledge/shader-learning-book');
 const outProgressPath = resolve(repoRoot, 'curation/knowledge/learning-classification-progress.md');
 
 const topicScores: Record<string, ScoreSignal[]> = {
@@ -318,7 +319,9 @@ async function main(): Promise<void> {
 
   await writeJson(outJsonPath, learningMap);
   await writeText(outJsonlPath, `${learningRecords.map((record) => JSON.stringify(record)).join('\n')}\n`);
-  await writeText(outBookPath, renderBook(taxonomy, learningMap));
+  for (const file of renderBookFiles(taxonomy, learningMap)) {
+    await writeText(resolve(repoRoot, file.path), file.content);
+  }
   await writeText(outProgressPath, renderProgress(taxonomy, learningMap));
 
   console.log(`[learning:build] classified=${learningRecords.length} reviewed=${learningMap.reviewed_count}`);
@@ -494,10 +497,16 @@ function prerequisitesFor(chapterPath: string): string[] {
   return ['能读懂主要函数边界', '能定位相机、几何、材质和后处理模块'];
 }
 
-function renderBook(taxonomy: LearningTaxonomy, map: LearningMapFile): string {
+interface BookFile {
+  path: string;
+  content: string;
+}
+
+function renderBookFiles(taxonomy: LearningTaxonomy, map: LearningMapFile): BookFile[] {
   const byChapter = groupBy(map.records, (record) => record.primary_chapter);
   const reviewed = map.records.filter((record) => record.review_status === 'manual_deep_read');
-  const lines: string[] = [
+  const files: BookFile[] = [];
+  const indexLines: string[] = [
     '# Shadertoy 1000 Shader 学习地图与教学书',
     '',
     `生成时间：${map.generated_at}`,
@@ -525,21 +534,43 @@ function renderBook(taxonomy: LearningTaxonomy, map: LearningMapFile): string {
 
   for (const stage of taxonomy.stages) {
     const stat = map.stages.find((item) => item.id === stage.id);
-    lines.push(`### ${stage.order}. ${stage.title}`, '', stage.goal, '', `本阶段样本：${stat?.count ?? 0}，人工校正：${stat?.reviewed_count ?? 0}`, '');
-    lines.push('| 章节 | 样本数 | 目标 |');
-    lines.push('|---|---:|---|');
+    indexLines.push(`### ${stage.order}. ${stage.title}`, '', stage.goal, '', `本阶段样本：${stat?.count ?? 0}，人工校正：${stat?.reviewed_count ?? 0}`, '');
+    indexLines.push('| 章节 | 样本数 | 目标 |');
+    indexLines.push('|---|---:|---|');
     for (const chapter of stage.chapters) {
       const count = byChapter.get(`${stage.id}.${chapter.id}`)?.length ?? 0;
-      lines.push(`| ${chapter.title} | ${count} | ${chapter.goal.replace(/\|/g, '/')} |`);
+      indexLines.push(`| ${chapter.title} | ${count} | ${chapter.goal.replace(/\|/g, '/')} |`);
     }
-    lines.push('');
+    indexLines.push('');
   }
 
-  lines.push('## 首批人工阅读校正样本', '');
-  lines.push(renderCompactRecordTable(reviewed.sort((a, b) => a.sequence - b.sequence), 60), '');
+  indexLines.push('## 分卷目录', '');
+  indexLines.push('| 分卷 | 样本数 | 内容 |');
+  indexLines.push('|---|---:|---|');
+  for (const stage of taxonomy.stages) {
+    const stat = map.stages.find((item) => item.id === stage.id);
+    indexLines.push(`| [第 ${stage.order} 卷：${stage.title}](shader-learning-book/${bookVolumeFileName(stage)}) | ${stat?.count ?? 0} | ${stage.goal.replace(/\|/g, '/')} |`);
+  }
+  indexLines.push(`| [附录 A：全部 Shader 按原始热度序号排列](shader-learning-book/appendix-all-shaders.md) | ${map.total} | 全量索引，适合按原始热门顺序查找。 |`);
+  indexLines.push('');
+
+  indexLines.push('## 首批人工阅读校正样本', '');
+  indexLines.push(renderCompactRecordTable(reviewed.sort((a, b) => a.sequence - b.sequence), 60, 1), '');
+
+  files.push({
+    path: repoRelative(outBookPath),
+    content: indexLines.join('\n'),
+  });
 
   for (const stage of taxonomy.stages) {
-    lines.push(`# ${stage.order}. ${stage.title}`, '', stage.goal, '');
+    const lines: string[] = [
+      `# ${stage.order}. ${stage.title}`,
+      '',
+      `[返回总目录](../shader-learning-book.md)`,
+      '',
+      stage.goal,
+      '',
+    ];
     for (let index = 0; index < stage.chapters.length; index += 1) {
       const chapter = stage.chapters[index];
       const chapterPath = `${stage.id}.${chapter.id}`;
@@ -552,15 +583,30 @@ function renderBook(taxonomy: LearningTaxonomy, map: LearningMapFile): string {
       lines.push('### 读法', '');
       lines.push(readingAdviceFor(chapterPath), '');
       lines.push('### 核心阅读顺序', '');
-      lines.push(renderDetailedRecordTable(records.slice(0, 18)), '');
+      lines.push(renderDetailedRecordTable(records.slice(0, 18), 2), '');
       lines.push('### 本章完整索引', '');
-      lines.push(renderCompactRecordTable(records, 1000), '');
+      lines.push(renderCompactRecordTable(records, 1000, 2), '');
     }
+    files.push({
+      path: repoRelative(resolve(outBookDir, bookVolumeFileName(stage))),
+      content: lines.join('\n'),
+    });
   }
 
-  lines.push('# 附录 A：全部 Shader 按原始热度序号排列', '');
-  lines.push(renderCompactRecordTable([...map.records].sort((a, b) => a.sequence - b.sequence), 1000), '');
-  return lines.join('\n');
+  const appendixLines = [
+    '# 附录 A：全部 Shader 按原始热度序号排列',
+    '',
+    '[返回总目录](../shader-learning-book.md)',
+    '',
+    renderCompactRecordTable([...map.records].sort((a, b) => a.sequence - b.sequence), 1000, 2),
+    '',
+  ];
+  files.push({
+    path: repoRelative(resolve(outBookDir, 'appendix-all-shaders.md')),
+    content: appendixLines.join('\n'),
+  });
+
+  return files;
 }
 
 function renderProgress(taxonomy: LearningTaxonomy, map: LearningMapFile): string {
@@ -599,20 +645,24 @@ function renderProgress(taxonomy: LearningTaxonomy, map: LearningMapFile): strin
   return lines.join('\n');
 }
 
-function renderDetailedRecordTable(records: LearningRecord[]): string {
+function renderDetailedRecordTable(records: LearningRecord[], docDepth: number): string {
   const lines = ['| 序号 | Shader | 难度 | 角色 | 为什么读 | 文档 |', '|---:|---|---:|---|---|---|'];
   for (const record of records) {
-    lines.push(`| ${record.sequence} | ${escapeCell(record.name)} / ${escapeCell(record.zh_subtitle)} | ${record.difficulty} | ${record.role} | ${escapeCell(record.why_learn)} | ${docLink(record)} |`);
+    lines.push(`| ${record.sequence} | ${escapeCell(record.name)} / ${escapeCell(record.zh_subtitle)} | ${record.difficulty} | ${record.role} | ${escapeCell(record.why_learn)} | ${docLink(record, docDepth)} |`);
   }
   return lines.join('\n');
 }
 
-function renderCompactRecordTable(records: LearningRecord[], limit: number): string {
+function renderCompactRecordTable(records: LearningRecord[], limit: number, docDepth = 1): string {
   const lines = ['| 序号 | Shader | 主章节 | 难度 | 角色 | 优先级 | 文档 |', '|---:|---|---|---:|---|---:|---|'];
   for (const record of records.slice(0, limit)) {
-    lines.push(`| ${record.sequence} | ${escapeCell(record.name)} / ${escapeCell(record.zh_subtitle)} | ${escapeCell(record.primary_chapter_title)} | ${record.difficulty} | ${record.role} | ${record.priority} | ${docLink(record)} |`);
+    lines.push(`| ${record.sequence} | ${escapeCell(record.name)} / ${escapeCell(record.zh_subtitle)} | ${escapeCell(record.primary_chapter_title)} | ${record.difficulty} | ${record.role} | ${record.priority} | ${docLink(record, docDepth)} |`);
   }
   return lines.join('\n');
+}
+
+function bookVolumeFileName(stage: TaxonomyStage): string {
+  return `${String(stage.order).padStart(2, '0')}-${stage.id}.md`;
 }
 
 function readingAdviceFor(chapterPath: string): string {
@@ -691,8 +741,9 @@ function escapeCell(value: string): string {
   return value.replace(/\|/g, '/').replace(/\r?\n/g, ' ');
 }
 
-function docLink(record: Pick<LearningRecord, 'document_path'>): string {
-  return `[doc](${record.document_path.replace(/^curation\/knowledge\//, '').replace(/^curation\//, '../curation/')})`;
+function docLink(record: Pick<LearningRecord, 'document_path'>, depthToCuration: number): string {
+  const fromCurationRoot = record.document_path.replace(/^curation\//, '');
+  return `[doc](${'../'.repeat(depthToCuration)}${fromCurationRoot})`;
 }
 
 function unique<T>(items: T[]): T[] {

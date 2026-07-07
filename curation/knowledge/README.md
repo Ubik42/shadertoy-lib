@@ -31,7 +31,8 @@ npm run learning:build
         |
         +--> generated/shader-learning-map.json  # per-shader learning chapter classification
         +--> generated/shader-learning-map.jsonl # AI/RAG ingestion for learning routes
-        +--> shader-learning-book.md             # long-form Chinese teaching book
+        +--> shader-learning-book.md             # split-book index and route overview
+        +--> shader-learning-book/*.md           # stage volumes and full appendix
         +--> learning-classification-progress.md # manual review progress and next batch
 ```
 
@@ -58,7 +59,8 @@ npm run learning:build
 
 ## Human Entry Points
 
-- [Shader Learning Book](shader-learning-book.md): long-form teaching book that arranges all 1000 shaders by learning route.
+- [Shader Learning Book](shader-learning-book.md): split teaching book index for the 1000-shader learning route.
+- `shader-learning-book/*.md`: per-stage teaching volumes plus the full hotness-order appendix.
 - [Learning Map](learning-map.md): staged route from shader basics to multi-pass systems.
 - [Learning Classification Progress](learning-classification-progress.md): manual review count and next batch to read.
 - [Taxonomy Map](taxonomy-map.md): Chinese tree view for browsing the 1000 shader corpus.
