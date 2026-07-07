@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T14:45:00.252Z",
+  "generated_at": "2026-07-07T14:48:25.905Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "node_count": 118,
   "counts": {
     "primary_visual": {
       "visual": 1000,
-      "visual.abstract-pattern": 143,
+      "visual.abstract-pattern": 141,
       "visual.abstract-pattern.fractal": 42,
       "visual.abstract-pattern.geometry-array": 50,
       "visual.abstract-pattern.glow-neon-abstract": 4,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
-      "visual.abstract-pattern.noise-texture": 17,
-      "visual.abstract-pattern.tiling-voronoi": 25,
+      "visual.abstract-pattern.noise-texture": 16,
+      "visual.abstract-pattern.tiling-voronoi": 24,
       "visual.cosmic-sci-fi": 111,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
       "visual.cosmic-sci-fi.energy-laser-plasma": 33,
@@ -43,8 +43,8 @@
       "visual.nature.water": 61,
       "visual.nature.water.ocean-sea": 56,
       "visual.nature.water.river-lake": 5,
-      "visual.organic-character": 121,
-      "visual.organic-character.cell-biological": 78,
+      "visual.organic-character": 122,
+      "visual.organic-character.cell-biological": 79,
       "visual.organic-character.creature-animal": 13,
       "visual.organic-character.human-face": 10,
       "visual.organic-character.skeleton-motion": 20,
@@ -55,44 +55,44 @@
       "visual.postprocess-media.crt-vhs-glitch": 8,
       "visual.postprocess-media.pixel-ascii-lofi": 16,
       "visual.postprocess-media.watercolor-sketch-stylization": 14,
-      "visual.ui-game-education": 182,
+      "visual.ui-game-education": 183,
       "visual.ui-game-education.font-text": 35,
       "visual.ui-game-education.game": 10,
       "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 3,
-      "visual.ui-game-education.tutorial-reference": 128
+      "visual.ui-game-education.tutorial-reference": 129
     },
     "all_paths": {
-      "technique": 9261,
-      "technique.geometry": 1258,
+      "technique": 9257,
+      "technique.geometry": 1257,
       "technique.geometry.analytic-intersection": 165,
-      "technique.geometry.curve-segment": 145,
+      "technique.geometry.curve-segment": 146,
       "technique.geometry.heightfield": 85,
-      "technique.geometry.sdf-raymarching": 753,
+      "technique.geometry.sdf-raymarching": 751,
       "technique.geometry.two-d-sdf": 59,
       "technique.geometry.voxel-grid": 51,
-      "technique.media-input": 1292,
+      "technique.media-input": 1291,
       "technique.media-input.cubemap": 96,
       "technique.media-input.keyboard": 89,
       "technique.media-input.mic-webcam": 52,
-      "technique.media-input.mouse": 249,
-      "technique.media-input.music-fft": 204,
+      "technique.media-input.mouse": 250,
+      "technique.media-input.music-fft": 203,
       "technique.media-input.sound-pass": 43,
       "technique.media-input.texture-sampling": 468,
-      "technique.media-input.video": 91,
+      "technique.media-input.video": 90,
       "technique.postprocess": 865,
-      "technique.postprocess.antialiasing": 152,
-      "technique.postprocess.bloom-glow": 204,
+      "technique.postprocess.antialiasing": 153,
+      "technique.postprocess.bloom-glow": 202,
       "technique.postprocess.blur-gaussian-bokeh": 198,
-      "technique.postprocess.chromatic-rgb-shift": 53,
+      "technique.postprocess.chromatic-rgb-shift": 54,
       "technique.postprocess.crt-glitch-scanline": 35,
       "technique.postprocess.tonemapping": 223,
-      "technique.procedural-signal": 1412,
+      "technique.procedural-signal": 1407,
       "technique.procedural-signal.domain-warp": 42,
-      "technique.procedural-signal.fbm": 202,
+      "technique.procedural-signal.fbm": 200,
       "technique.procedural-signal.fractal-folding": 181,
       "technique.procedural-signal.hash-random": 373,
-      "technique.procedural-signal.noise": 544,
+      "technique.procedural-signal.noise": 541,
       "technique.procedural-signal.voronoi-cellular": 70,
       "technique.rendering-material": 1452,
       "technique.rendering-material.normal-shadow-ao": 527,
@@ -101,32 +101,32 @@
       "technique.rendering-material.reflection-refraction-fresnel": 326,
       "technique.rendering-material.subsurface-scattering": 53,
       "technique.rendering-material.volumetric-rendering": 390,
-      "technique.runtime": 2159,
+      "technique.runtime": 2162,
       "technique.runtime.audio-dependent": 136,
       "technique.runtime.complete-preview": 849,
       "technique.runtime.external-media": 517,
-      "technique.runtime.keyboard-mouse": 299,
+      "technique.runtime.keyboard-mouse": 300,
       "technique.runtime.missing-media": 76,
       "technique.runtime.permission-input": 1,
       "technique.runtime.preview-issue": 47,
       "technique.runtime.visual-only": 75,
-      "technique.runtime.volume-resource": 159,
+      "technique.runtime.volume-resource": 161,
       "technique.state-simulation": 823,
       "technique.state-simulation.cellular-automata": 5,
       "technique.state-simulation.feedback-buffer": 216,
-      "technique.state-simulation.fluid": 111,
+      "technique.state-simulation.fluid": 112,
       "technique.state-simulation.multi-pass": 291,
       "technique.state-simulation.particles": 91,
       "technique.state-simulation.reaction-diffusion": 10,
-      "technique.state-simulation.temporal-accumulation": 99,
+      "technique.state-simulation.temporal-accumulation": 98,
       "visual": 1000,
-      "visual.abstract-pattern": 143,
+      "visual.abstract-pattern": 141,
       "visual.abstract-pattern.fractal": 42,
       "visual.abstract-pattern.geometry-array": 50,
       "visual.abstract-pattern.glow-neon-abstract": 4,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
-      "visual.abstract-pattern.noise-texture": 17,
-      "visual.abstract-pattern.tiling-voronoi": 25,
+      "visual.abstract-pattern.noise-texture": 16,
+      "visual.abstract-pattern.tiling-voronoi": 24,
       "visual.cosmic-sci-fi": 111,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
       "visual.cosmic-sci-fi.energy-laser-plasma": 33,
@@ -157,8 +157,8 @@
       "visual.nature.water": 61,
       "visual.nature.water.ocean-sea": 56,
       "visual.nature.water.river-lake": 5,
-      "visual.organic-character": 121,
-      "visual.organic-character.cell-biological": 78,
+      "visual.organic-character": 122,
+      "visual.organic-character.cell-biological": 79,
       "visual.organic-character.creature-animal": 13,
       "visual.organic-character.human-face": 10,
       "visual.organic-character.skeleton-motion": 20,
@@ -169,12 +169,12 @@
       "visual.postprocess-media.crt-vhs-glitch": 8,
       "visual.postprocess-media.pixel-ascii-lofi": 16,
       "visual.postprocess-media.watercolor-sketch-stylization": 14,
-      "visual.ui-game-education": 182,
+      "visual.ui-game-education": 183,
       "visual.ui-game-education.font-text": 35,
       "visual.ui-game-education.game": 10,
       "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 3,
-      "visual.ui-game-education.tutorial-reference": 128
+      "visual.ui-game-education.tutorial-reference": 129
     }
   },
   "nodes": [
@@ -645,8 +645,8 @@
         "visual.organic-character.cell-biological",
         "visual.organic-character.skeleton-motion"
       ],
-      "primary_visual_count": 121,
-      "all_path_count": 121
+      "primary_visual_count": 122,
+      "all_path_count": 122
     },
     {
       "id": "human-face",
@@ -678,8 +678,8 @@
       "depth": 2,
       "parent_path": "visual.organic-character",
       "children": [],
-      "primary_visual_count": 78,
-      "all_path_count": 78
+      "primary_visual_count": 79,
+      "all_path_count": 79
     },
     {
       "id": "skeleton-motion",
@@ -707,8 +707,8 @@
         "visual.abstract-pattern.noise-texture",
         "visual.abstract-pattern.glow-neon-abstract"
       ],
-      "primary_visual_count": 143,
-      "all_path_count": 143
+      "primary_visual_count": 141,
+      "all_path_count": 141
     },
     {
       "id": "fractal",
@@ -740,8 +740,8 @@
       "depth": 2,
       "parent_path": "visual.abstract-pattern",
       "children": [],
-      "primary_visual_count": 25,
-      "all_path_count": 25
+      "primary_visual_count": 24,
+      "all_path_count": 24
     },
     {
       "id": "geometry-array",
@@ -762,8 +762,8 @@
       "depth": 2,
       "parent_path": "visual.abstract-pattern",
       "children": [],
-      "primary_visual_count": 17,
-      "all_path_count": 17
+      "primary_visual_count": 16,
+      "all_path_count": 16
     },
     {
       "id": "glow-neon-abstract",
@@ -874,8 +874,8 @@
         "visual.ui-game-education.interaction-demo",
         "visual.ui-game-education.tutorial-reference"
       ],
-      "primary_visual_count": 182,
-      "all_path_count": 182
+      "primary_visual_count": 183,
+      "all_path_count": 183
     },
     {
       "id": "font-text",
@@ -929,8 +929,8 @@
       "depth": 2,
       "parent_path": "visual.ui-game-education",
       "children": [],
-      "primary_visual_count": 128,
-      "all_path_count": 128
+      "primary_visual_count": 129,
+      "all_path_count": 129
     },
     {
       "id": "technique",
@@ -948,7 +948,7 @@
         "technique.runtime"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 9261
+      "all_path_count": 9257
     },
     {
       "id": "geometry",
@@ -966,7 +966,7 @@
         "technique.geometry.two-d-sdf"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 1258
+      "all_path_count": 1257
     },
     {
       "id": "sdf-raymarching",
@@ -977,7 +977,7 @@
       "parent_path": "technique.geometry",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 753
+      "all_path_count": 751
     },
     {
       "id": "heightfield",
@@ -1021,7 +1021,7 @@
       "parent_path": "technique.geometry",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 145
+      "all_path_count": 146
     },
     {
       "id": "two-d-sdf",
@@ -1050,7 +1050,7 @@
         "technique.procedural-signal.fractal-folding"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 1412
+      "all_path_count": 1407
     },
     {
       "id": "hash-random",
@@ -1072,7 +1072,7 @@
       "parent_path": "technique.procedural-signal",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 544
+      "all_path_count": 541
     },
     {
       "id": "fbm",
@@ -1083,7 +1083,7 @@
       "parent_path": "technique.procedural-signal",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 202
+      "all_path_count": 200
     },
     {
       "id": "domain-warp",
@@ -1240,7 +1240,7 @@
       "parent_path": "technique.postprocess",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 204
+      "all_path_count": 202
     },
     {
       "id": "tonemapping",
@@ -1262,7 +1262,7 @@
       "parent_path": "technique.postprocess",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 152
+      "all_path_count": 153
     },
     {
       "id": "chromatic-rgb-shift",
@@ -1273,7 +1273,7 @@
       "parent_path": "technique.postprocess",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 53
+      "all_path_count": 54
     },
     {
       "id": "crt-glitch-scanline",
@@ -1336,7 +1336,7 @@
       "parent_path": "technique.state-simulation",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 99
+      "all_path_count": 98
     },
     {
       "id": "fluid",
@@ -1347,7 +1347,7 @@
       "parent_path": "technique.state-simulation",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 111
+      "all_path_count": 112
     },
     {
       "id": "particles",
@@ -1400,7 +1400,7 @@
         "technique.media-input.mouse"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 1292
+      "all_path_count": 1291
     },
     {
       "id": "texture-sampling",
@@ -1433,7 +1433,7 @@
       "parent_path": "technique.media-input",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 91
+      "all_path_count": 90
     },
     {
       "id": "music-fft",
@@ -1444,7 +1444,7 @@
       "parent_path": "technique.media-input",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 204
+      "all_path_count": 203
     },
     {
       "id": "sound-pass",
@@ -1488,7 +1488,7 @@
       "parent_path": "technique.media-input",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 249
+      "all_path_count": 250
     },
     {
       "id": "runtime",
@@ -1509,7 +1509,7 @@
         "technique.runtime.preview-issue"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 2159
+      "all_path_count": 2162
     },
     {
       "id": "complete-preview",
@@ -1586,7 +1586,7 @@
       "parent_path": "technique.runtime",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 299
+      "all_path_count": 300
     },
     {
       "id": "volume-resource",
@@ -1597,7 +1597,7 @@
       "parent_path": "technique.runtime",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 159
+      "all_path_count": 161
     },
     {
       "id": "preview-issue",

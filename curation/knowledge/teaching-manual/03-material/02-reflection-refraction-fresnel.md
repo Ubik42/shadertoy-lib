@@ -80,11 +80,11 @@
 | 技术实现/运行能力/可完整预览 | 34 |
 | 技术实现/渲染与材质/法线_阴影_AO | 31 |
 | 技术实现/运行能力/依赖外部媒体 | 29 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 23 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 22 |
 | 技术实现/音视频与输入/纹理采样 | 21 |
 | 技术实现/音视频与输入/Cubemap | 20 |
+| 技术实现/渲染与材质/体积渲染 | 16 |
 | 技术实现/状态与模拟/多 Pass 管线 | 16 |
-| 技术实现/渲染与材质/体积渲染 | 15 |
 | 技术实现/后处理/色调映射 | 14 |
 | 技术实现/后处理/Blur_Gaussian_Bokeh | 13 |
 
@@ -94,7 +94,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（15）
 
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -1134,7 +1134,7 @@ Rain Screen 可作为“背景纹理折射类雨窗”的最小实现。复刻�
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：3 / 教程，优先级 91
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_refraction_internal_march_deep）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、2D SDF 图形、Cubemap、音乐 FFT、视频输入
+- 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、2D SDF 图形、Cubemap、色散_RGB Shift、色调映射
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
 **为什么读它**

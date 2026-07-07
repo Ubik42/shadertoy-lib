@@ -74,7 +74,7 @@
 |---|---:|
 | 技术实现/几何生成/SDF_Raymarching | 17 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 17 |
-| 技术实现/渲染与材质/PBR_BRDF | 16 |
+| 技术实现/渲染与材质/PBR_BRDF | 17 |
 | 技术实现/运行能力/可完整预览 | 15 |
 | 技术实现/渲染与材质/路径追踪 | 14 |
 | 技术实现/渲染与材质/法线_阴影_AO | 13 |
@@ -825,7 +825,7 @@ Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like 
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：3 / 教程，优先级 92
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_karis_area_lights_gloss_deep）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、抗锯齿
+- 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、纹理采样、抗锯齿、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
 **为什么读它**

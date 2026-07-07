@@ -38,16 +38,16 @@
 | #226 Texture - Better Filtering / 单次纹理采样的改进滤波演示 | 已深读，可直接学习（reviewed_visual_and_code） | 一个单次纹理采样的改进滤波演示。它在采样前重映射 texel 内部的小数坐标，让普通双线性采样获得更平滑的过渡，并用左右分屏展示与默认纹理过滤的差异。 | [doc](../../../deep-generated/shaders/XsfGDn-Texture_-_Better_Filtering.md) |
 | #502 Texture Repetition V / iq 的纹理去重复示例 | 已深读，可直接学习（reviewed_visual_and_code） | 一个 iq 的纹理去重复示例。它用低频随机纹理选择两个主纹理 offset，并在两者之间平滑混合，同时保留显式梯度以维持 mipmap。 | [doc](../../../deep-generated/shaders/Xtl3zf-Texture_Repetition_V.md) |
 | #578 Fractal Texturing / 多尺度纹理采样教学 shader | 已深读，可直接学习（reviewed_visual_and_code_tutorial） | 一个多尺度纹理采样教学 shader。它根据像素深度在三个指数尺度上采样同一纹理，并用 LOD 小数部分平滑混合，从而让自然纹理在远近尺度上保持相对一致的细节密度。 | [doc](../../../deep-generated/shaders/mds3R4-Fractal_Texturing.md) |
+| #989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数 | 已深读，可直接学习（reviewed_visual_and_code_voronoi_texture_notile_deep） | 一个用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数。它对当前 UV 附近 3x3 cell 生成随机点和随机纹理偏移，按距离权重混合多次 textureGrad 采样，并通过对比度保持归一化减少平均采样带来的发灰问题。它… | [doc](../../../deep-generated/shaders/4tsGzf-Texture_Repetition_I.md) |
 | #363 Filtering procedurals / 程序纹理抗锯齿教学 shader | 已深读，可直接学习（reviewed_visual_and_code_mit） | 一个程序纹理抗锯齿教学 shader。它用 ray differentials 估计每个像素在命中表面的纹理覆盖范围，并只对程序纹理做自适应 supersampling，而不是对整个渲染和光照做高倍采样，从而以更低成本降低远处纹理闪烁。 | [doc](../../../deep-generated/shaders/MdjGR1-Filtering_procedurals.md) |
 | #488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景 | 已深读，可直接学习（reviewed_visual_and_code） | 一个预计算 cubemap 距离场驱动的非对称六边形地景。它先把 offset hex cell 的 2D 距离和高度烘到 cubemap，再在 Image pass 中挤出成可 raymarch 的块状城市/地形，并沿路径让相机穿行。 | [doc](../../../deep-generated/shaders/tdtyDs-Asymmetric_Hexagon_Landscape.md) |
 | #296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验 | 已深读，可直接学习（reviewed_visual_and_code） | 一个用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验。它先在 Cube pass 中生成头部距离场，再在 Image pass 中读取体数据、叠加 fBm 表面位移、重算法线、AO 和软阴影，并支持铜质与 flesh … | [doc](../../../deep-generated/shaders/WljSWz-Copper_Flesh.md) |
 | #528 Gaussian Splatting 3 / 2D 各向异性 Gaussian splat 图像重构 demo | 已深读，可直接学习（reviewed_visual_and_code_mit） | 一个 2D 各向异性 Gaussian splat 图像重构 demo。它把人脸拟合成 500 个椭圆 gaussian，并用紧凑 bit packing 保存中心、半径、角度和颜色。 | [doc](../../../deep-generated/shaders/dtSfDD-Gaussian_Splatting_3.md) |
-| #604 Fidget Cube / 环境光驱动的 SDF 折叠玩具 | 已深读，可直接学习（reviewed_visual_and_code） | 一个环境光驱动的 SDF 折叠玩具。它用 8 个局部 cube transform 表达 fidget cube 的展开动画，用 cubemap pass 预计算柔和光照，再用局部 box mapping 给每个小块着色。 | [doc](../../../deep-generated/shaders/M3sXDS-Fidget_Cube.md) |
 
 ### 横向比较顺序
 
 - SDF 基元、布尔组合与 Raymarching：6 个。先读 #296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#563 Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- Hash、随机、噪声与 fBM：3 个。先读 #502 Texture Repetition V / iq 的纹理去重复示例、#989 Texture Repetition I / Texture Repetition I 相关的程序视觉效果、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- Hash、随机、噪声与 fBM：3 个。先读 #502 Texture Repetition V / iq 的纹理去重复示例、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 2D 形状函数、mask 与抗锯齿：3 个。先读 #528 Gaussian Splatting 3 / 2D 各向异性 Gaussian splat 图像重构 demo、#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Bloom、景深、运动模糊、色调映射与风格化后期：2 个。先读 #226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#578 Fractal Texturing / 多尺度纹理采样教学 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 相机射线与解析几何求交：2 个。先读 #374 Reprojection II / cubemap 重投影实验、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #989 Texture Repetition I / Texture Repetition I 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Texture Repetition I 是一个Texture Repetition I 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi… | [doc](../../../deep-generated/shaders/4tsGzf-Texture_Repetition_I.md) |
 | #563 Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个把视频亮度转成 3D 挤出像素柱的 raymarch shader。它按网格采样输入视频，将亮度量化为高度，并在高对比区域自动细分小块，再用法线、阴影、AO 和 sparkle 做浮雕式视频画面。 | [doc](../../../deep-generated/shaders/tsdXDB-Extruded_Video_Image.md) |
 | #504 Load Custom Textures / 自定义纹理加载示例和地球渲染 demo | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个自定义纹理加载示例和地球渲染 demo。它展示了如何在 Shadertoy 里手动挂载外部 Earth、cloud、night-light 贴图，并用球面 UV、云阴影、夜光、海面高光和大气边缘散射组合出地球。 | [doc](../../../deep-generated/shaders/lsGGDd-Load_Custom_Textures.md) |
 
@@ -68,7 +67,7 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 4，核心 4，案例 2，进阶 2
 - 预览能力：完整可预览 17，视觉可预览 1
-- 整理质量：已深读 15，结构化草稿 1，其他生成/未知 2
+- 整理质量：已深读 16，结构化草稿 0，其他生成/未知 2
 
 高频辅助技术：
 
@@ -81,10 +80,10 @@
 | 技术实现/渲染与材质/法线_阴影_AO | 9 |
 | 技术实现/程序信号/Hash_随机 | 7 |
 | 技术实现/音视频与输入/Cubemap | 5 |
-| 技术实现/后处理/抗锯齿 | 4 |
 | 技术实现/后处理/色调映射 | 4 |
 | 技术实现/后处理/Blur_Gaussian_Bokeh | 4 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 3 |
+| 技术实现/后处理/抗锯齿 | 3 |
 | 技术实现/几何生成/高度场追踪 | 3 |
 
 ## 技术簇与合并阅读
@@ -111,7 +110,7 @@
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #502 Texture Repetition V / iq 的纹理去重复示例 | 2 | 教程 | 去平铺可以不切 tile，而是用低频噪声决定采样 offset，cache 友好。；两个 offset 之间插值比硬切换更不容易出现块状边界。；textureGrad 保留原坐标… |
-| #989 Texture Repetition I / Texture Repetition I 相关的程序视觉效果 | 2 | 教程 | 用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把外部纹理/音频/视频等输入当作可替换资源层。；纹理、Cubemap、视频与外部媒体：理解纯程序 shader 和… |
+| #989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数 | 2 | 教程 | 用 Voronoi cell 驱动随机纹理偏移，可以隐藏小贴图重复。；采样坐标被随机扰动时，优先使用 textureGrad 传入原始导数。；多采样平均会降低对比度，需要额外的 … |
 | #363 Filtering procedurals / 程序纹理抗锯齿教学 shader | 4 | 参考 | 对 raytraced/raymarched 场景，可以通过邻近像素射线与切平面交点估算纹理 footprint。；程序纹理过滤应独立于光照采样，避免把高成本乘到整个渲染路径上。… |
 
 ### 2D 形状函数、mask 与抗锯齿（3）
@@ -212,7 +211,7 @@ textureNice 是核心：它先根据纹理尺寸把 uv 转到 texel 空间，拆
 
 **对照阅读**
 
-#989 Texture Repetition I / Texture Repetition I 相关的程序视觉效果、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader
+#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader
 
 **边界与注意**
 
@@ -250,7 +249,7 @@ textureNice 是核心：它先根据纹理尺寸把 uv 转到 texel 空间，拆
 
 **对照阅读**
 
-#226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#504 Load Custom Textures / 自定义纹理加载示例和地球渲染 demo
+#226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例
 
 **边界与注意**
 
@@ -258,27 +257,27 @@ textureNice 是核心：它先根据纹理尺寸把 uv 转到 texel 空间，拆
 - 需要额外 3 次纹理采样，成本高于普通 mip。
 - 这只是平面伪透视示例，实际 3D 材质还要接入真实深度或 footprint。
 
-### #989 Texture Repetition I / Texture Repetition I 相关的程序视觉效果
+### #989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数
 
 - 原站：https://www.shadertoy.com/view/4tsGzf
 - 深读：[doc](../../../deep-generated/shaders/4tsGzf-Texture_Repetition_I.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：2 / 教程，优先级 94
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_voronoi_texture_notile_deep）
 - 技术标签：Hash、随机、噪声与 fBM、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、fBM_多层噪声、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Texture Repetition I 是一个Texture Repetition I 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 hash4、mainImage、textureNoTile 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数。它对当前 UV 附近 3x3 cell 生成随机点和随机纹理偏移，按距离权重混合多次 textureGrad 采样，并通过对比度保持归一化减少平均采样带来的发灰问题。它不生成新纹理，而是把一张小纹理重组为更难看出周期的无限表面。 在学习地图里，它是“纹理采样本身也可以程序化”的案例。很多自然材质不需要马上改成全 procedural，先解决 tiling repetition 就能显著提升质量。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：70 - GLSL 字节数：3097 - 主要函数名：hash4, mainImage, textureNoTile - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 1 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 1 - derivativeMentions: 2 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/ad56fba948dfba9ae698198c109e71f118a54d209c0ea50d77ea546abad89c57.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 hash4、mainImage、textureNoTile 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+hash4(vec2 p) 给每个网格 cell 生成 4 个随机数。前两个随机数 o.xy 用来把 Voronoi cell 中心抖动到不同位置，后两个 o.zw 用来偏移纹理采样坐标。 textureNoTile 先把输入 UV 拆成 cell 坐标和 cell 内坐标： 然后取 dFdx(uv) 和 dFdy(uv) 保存导数。后面使用 textureGrad 而不是普通 texture，因为采样坐标会随机偏移，如果让 GPU 自动估算导数，mipmap 选择可能被 cell 间跳变污染。保留原始 UV 导数可以让过滤更稳定。 主循环遍历周围 3x3 cell： r 是当前像素到随机 cell 点的向量，w = exp(-5d) 让离得近的 cell 权重更高。每个 cell 用不同的 o.zw 偏移同一张纹理，因此相邻区域不会显示完全相同的 tile 起点。9 个采样加权后，纹理被局部重组，重复边界被柔化。 直接返回 va/w1 会有一个副作用：多个随机采样平均后，对比度会降低。源码里专门做了 contrast preserving average： 它用固定均值和 sqrt(w2) 重新归一化，让多样化采样不至于把纹理洗成灰雾。参数 v 控制去重复强度；v=0 时接近普通采样，v=1 时使用完整 no-tile 效果。 主函数用两个随时间变化的 smoothstep 控制 scale 和 no-tile 强度： 因此画面会展示不同重复尺度和去重复程度。
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把外部纹理/音频/视频等输入当作可替换资源层。；纹理、Cubemap、视频与外部媒体：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。；技术实现/几何生成/SDF_Raymarching
+用 Voronoi cell 驱动随机纹理偏移，可以隐藏小贴图重复。；采样坐标被随机扰动时，优先使用 textureGrad 传入原始导数。；多采样平均会降低对比度，需要额外的 contrast preserving 处理。；去重复强度可以作为参数混合，便于美术调节。；这种方法适合地表、石头、墙面、噪声遮罩等大面积重复材质。
 
 **学习动作**
 
@@ -288,17 +287,13 @@ Texture Repetition I 是一个Texture Repetition I 相关的程序视觉效果�
 
 **对照阅读**
 
-#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#502 Texture Repetition V / iq 的纹理去重复示例、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景
+#502 Texture Repetition V / iq 的纹理去重复示例、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader、#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000114-4tsGzf-Texture_Repetition_I/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 hash4、mainImage、textureNoTile 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 每个像素最多 9 次纹理采样，比普通平铺昂贵。
+- 它隐藏重复，但不会创造真正新的结构语义；源纹理特征太强时仍可能露馅。
+- contrast preserving 使用固定 mean，换纹理后可能需要重调。
 
 ### #363 Filtering procedurals / 程序纹理抗锯齿教学 shader
 
@@ -330,7 +325,7 @@ Texture Repetition I 是一个Texture Repetition I 相关的程序视觉效果�
 
 **对照阅读**
 
-#989 Texture Repetition I / Texture Repetition I 相关的程序视觉效果、#374 Reprojection II / cubemap 重投影实验、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景
+#374 Reprojection II / cubemap 重投影实验、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景
 
 **边界与注意**
 
@@ -443,7 +438,7 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 
 **对照阅读**
 
-#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#989 Texture Repetition I / Texture Repetition I 相关的程序视觉效果、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具
+#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具
 
 **边界与注意**
 
@@ -537,7 +532,7 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：3 / 教程，优先级 91
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_raymarch_texture_displacement_deep）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、相机射线与解析几何求交、SDF_Raymarching、鼠标、音乐 FFT、纹理采样、视频输入
+- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、相机射线与解析几何求交、SDF_Raymarching、鼠标、纹理采样、色调映射、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -716,7 +711,7 @@ Gabor 函数适合表达局部方向纹理，可用于压缩/重建具有明确�
 
 **对照阅读**
 
-#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#528 Gaussian Splatting 3 / 2D 各向异性 Gaussian splat 图像重构 demo、#989 Texture Repetition I / Texture Repetition I 相关的程序视觉效果、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader
+#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader、#528 Gaussian Splatting 3 / 2D 各向异性 Gaussian splat 图像重构 demo、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader
 
 **边界与注意**
 
@@ -830,7 +825,7 @@ GetDistanceScene 定义了若干 box/墙面/路面组成的简单距离场，并
 
 **对照阅读**
 
-#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#989 Texture Repetition I / Texture Repetition I 相关的程序视觉效果、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo
+#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo
 
 **边界与注意**
 

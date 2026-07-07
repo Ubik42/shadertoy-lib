@@ -944,7 +944,7 @@
 | 938 | Glossy Gradients / Glossy Gradients 相关的程序视觉效果 | 坐标系统、时间驱动与调色 | 1 | case-study | 82 | [doc](../../deep-generated/shaders/lX2GDR-Glossy_Gradients.md) |
 | 939 | Mycorrhizae [294] / 以程序几何为核心的三维 shader | 空间重复、镜像、折叠与分形距离估计 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/33VGzW-Mycorrhizae_294_.md) |
 | 940 | Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page | 体素、网格遍历与离散空间 | 5 | reference | 98 | [doc](../../deep-generated/shaders/WdjfDG-Isosurface_with_SSS.md) |
-| 941 | oklab - optimized color mix / 太空、星云或天体视觉效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 1 | tutorial | 94 | [doc](../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
+| 941 | oklab - optimized color mix / OKLab 感知混色优化演示 | Bloom、景深、运动模糊、色调映射与风格化后期 | 1 | tutorial | 94 | [doc](../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
 | 942 | Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 96 | [doc](../../deep-generated/shaders/stVfWc-Reservoir_sampling.md) |
 | 943 | smoke rings / 2D 程序烟环 | 云、雾、烟与体积积分 | 2 | core | 88 | [doc](../../deep-generated/shaders/4dVXDt-smoke_rings.md) |
 | 944 | Snowy / 程序化自然地形或植被场景 | Hash、随机、噪声与 fBM | 2 | case-study | 86 | [doc](../../deep-generated/shaders/4dl3R4-Snowy.md) |
@@ -970,8 +970,8 @@
 | 964 | Viscous Fingering vs Dual Vortex / 带鼠标双涡旋扰动的连续元胞自动机 | 流体、粒子、反应扩散与元胞自动机 | 4 | tutorial | 94 | [doc](../../deep-generated/shaders/MsscD4-Viscous_Fingering_vs_Dual_Vortex.md) |
 | 965 | galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理 | 星空、星云、行星与宇宙尺度 | 3 | core | 89 | [doc](../../deep-generated/shaders/Ms3czX-galaxy_spirals_ellipmod_Perlin.md) |
 | 966 | Paroi Jaune / 黄色岩壁/地貌特写 shader | 地形、山谷、沙漠与自然场景 | 5 | reference | 95 | [doc](../../deep-generated/shaders/XdycWG-Paroi_Jaune.md) |
-| 967 | Smoothstep Integral / 以程序几何为核心的三维 shader | 2D 形状函数、mask 与抗锯齿 | 3 | tutorial | 90 | [doc](../../deep-generated/shaders/sdBSWc-Smoothstep_Integral.md) |
-| 968 | Basic Color Picker / 以程序几何为核心的三维 shader | Shader 内应用、小游戏、GUI 与文字系统 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/4cjBDc-Basic_Color_Picker.md) |
+| 967 | Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader | 2D 形状函数、mask 与抗锯齿 | 3 | tutorial | 90 | [doc](../../deep-generated/shaders/sdBSWc-Smoothstep_Integral.md) |
+| 968 | Basic Color Picker / Shadertoy 内可复用 HSV 取色器 | Shader 内应用、小游戏、GUI 与文字系统 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/4cjBDc-Basic_Color_Picker.md) |
 | 969 | Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果 | 体素、网格遍历与离散空间 | 5 | reference | 96 | [doc](../../deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md) |
 | 970 | Phosphor 2 [318] / 太空、星云或天体视觉效果 | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 2 | case-study | 85 | [doc](../../deep-generated/shaders/WXKGRd-Phosphor_2_318_.md) |
 | 971 | Anatomy of an explosion / 太空、星云或天体视觉效果 | 火焰、极光、闪电、等离子与能量线 | 3 | core | 91 | [doc](../../deep-generated/shaders/Xss3DS-Anatomy_of_an_explosion.md) |
@@ -992,7 +992,7 @@
 | 986 | Numbers / 无贴图数字打印和调试图表 shader | Shader 内应用、小游戏、GUI 与文字系统 | 2 | tutorial | 90 | [doc](../../deep-generated/shaders/4sf3RN-Numbers.md) |
 | 987 | Just snow / 程序化水体或海面效果 | 风格化插画、海报、笔触与非真实感渲染 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/ldsGDn-Just_snow.md) |
 | 988 | Raymarched Surface Displacement / raymarched 纹理位移表面示例 | 纹理、Cubemap、视频与外部媒体 | 3 | tutorial | 91 | [doc](../../deep-generated/shaders/4dj3Dw-Raymarched_Surface_Displacement.md) |
-| 989 | Texture Repetition I / Texture Repetition I 相关的程序视觉效果 | 纹理、Cubemap、视频与外部媒体 | 2 | tutorial | 94 | [doc](../../deep-generated/shaders/4tsGzf-Texture_Repetition_I.md) |
+| 989 | Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数 | 纹理、Cubemap、视频与外部媒体 | 2 | tutorial | 94 | [doc](../../deep-generated/shaders/4tsGzf-Texture_Repetition_I.md) |
 | 990 | [twitch] Ink & Silver / [twitch] Ink & Silver 是一个以程序几何为... | 风格化插画、海报、笔触与非真实感渲染 | 2 | case-study | 85 | [doc](../../deep-generated/shaders/wsB3Rz-_twitch_Ink_Silver.md) |
 | 991 | Fur Space 3 / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 1 | case-study | 82 | [doc](../../deep-generated/shaders/4ddSDS-Fur_Space_3.md) |
 | 992 | [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果 | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 98 | [doc](../../deep-generated/shaders/MttGz4-_SH16B_Mach_1.md) |

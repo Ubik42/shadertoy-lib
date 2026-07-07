@@ -39,10 +39,10 @@
 | #590 GLOW TUTORIAL / 极简 glow 教学 shader | 已深读，可直接学习（reviewed_visual_and_code_mit） | 一个极简 glow 教学 shader。它把点光源亮度写成 radius / distance 的幂函数，再乘颜色并做指数 tonemap，用最少代码展示半径、强度和颜色如何控制 2D 辉光。 | [doc](../../../deep-generated/shaders/3s3GDn-GLOW_TUTORIAL.md) |
 | #628 Photoshop blends / GLSL 图层混合公式库 | 已深读，可直接学习（reviewed_visual_and_code_cc0） | Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按 25 种 Photoshop 类混合模式组合，并用 5x5 网格一次性展示差异。它适合在后处理、纹理合成、UI 特效和工具型 shader 中复用，重点… | [doc](../../../deep-generated/shaders/XdS3RW-Photoshop_blends.md) |
 | #591 Buffer pass bloom / buffer atlas 版 bloom pipeline | 已深读，可直接学习（reviewed_visual_and_code） | 一个 buffer atlas 版 bloom pipeline：先生成高亮几何源图，再按多个 mip/lod 做模糊并存进 tile，最后把多尺度 bloom 与原图合成并 tonemap。 | [doc](../../../deep-generated/shaders/lsBfRc-Buffer_pass_bloom.md) |
+| #941 oklab - optimized color mix / OKLab 感知混色优化演示 | 已深读，可直接学习（reviewed_visual_and_code_optimized_oklab_color_mix_deep） | 一个 OKLab 感知混色优化演示。它把线性 RGB 转到 cube-rooted LMS 空间后直接插值，再立方并转回 RGB，省掉 OKLab 标准流程中对插值无贡献的线性 Lab 矩阵变换。画面用三组颜色对并排比较优化 OKLab … | [doc](../../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
 | #333 FixingPixelArt / 公共领域 CRT 像素艺术后处理 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个公共领域 CRT 像素艺术后处理 shader。它把输入图按低分辨率网格重新采样，用横向高斯、三线扫描线权重、屏幕弯曲和 RGB shadow mask 模拟街机 CRT，并把原图/扫描线/完整 CRT 三种效果并排比较。 | [doc](../../../deep-generated/shaders/XsjSzR-FixingPixelArt.md) |
 | #559 Three Pass DOF Example / 多 pass 景深示例 | 已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa） | 一个多 pass 景深示例。它先 raymarch 渲染反射球并在 alpha 中保存离焦半径，再用三次方向不同的 separable blur 累积大光斑，最后叠加轻微色差、tone mapping 和 gamma。 | [doc](../../../deep-generated/shaders/MsG3Dz-Three_Pass_DOF_Example.md) |
 | #581 Single-pass gaussian blur - fast / 单 pass 大半径高斯模糊优化 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个单 pass 大半径高斯模糊优化 shader。它在 mip level 2 上以 4 像素步长采样高斯核，用硬件 mip 预过滤代替密集 35x35 采样，从而大幅减少采样次数。 | [doc](../../../deep-generated/shaders/ltScRG-Single-pass_gaussian_blur_-_fast.md) |
-| #599 Fast edge detection / 基于 raymarch 步进历史的快速描边技术 demo | 已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa） | 一个基于 raymarch 步进历史的快速描边技术 demo。它不做屏幕空间 Sobel，而是在 march 时观察最小距离和步长变化，检测射线擦过 SDF 表面的地方，直接输出 toon 风格边缘。 | [doc](../../../deep-generated/shaders/4s2XRd-Fast_edge_detection.md) |
 
 ### 横向比较顺序
 
@@ -50,18 +50,18 @@
 - 多 Pass 管线、反馈 Buffer 与时间累积：7 个。先读 #618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#591 Buffer pass bloom / buffer atlas 版 bloom pipeline、#559 Three Pass DOF Example / 多 pass 景深示例，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 2D 形状函数、mask 与抗锯齿：5 个。先读 #590 GLOW TUTORIAL / 极简 glow 教学 shader、#427 Motion Blur Visualization / 极简 motion blur 教学 shader、#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - SDF 基元、布尔组合与 Raymarching：5 个。先读 #599 Fast edge detection / 基于 raymarch 步进历史的快速描边技术 demo、#729 Blurry Spheres / 紧凑的单 pass 景深示例、#302 Palette Dithering Test / C64 调色板抖动实验，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 坐标系统、时间驱动与调色：3 个。先读 #449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#941 oklab - optimized color mix / 太空、星云或天体视觉效果、#218 Lens Flare Example / 可复用的程序化镜头光斑 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 坐标系统、时间驱动与调色：3 个。先读 #449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#941 oklab - optimized color mix / OKLab 感知混色优化演示、#218 Lens Flare Example / 可复用的程序化镜头光斑 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
 ### 下一批补写重点
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue_cc_by_nc_sa_3） | One Sample Blur 是一个利用硬件双线性过滤做 2x2 box blur 的教学 shader。它把采样点放在 texel 角点，让一次 texture sample 等价于四个邻居的平均，并通过 feedback buffe… | [doc](../../../deep-generated/shaders/MsdGD2-One_Sample_Blur.md) |
-| #941 oklab - optimized color mix / 太空、星云或天体视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | oklab - optimized color mix 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、postprocess /… | [doc](../../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
 | #933 post: bokeh blur, octagon 4pass / 屏幕空间后处理效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | post: bokeh blur, octagon 4pass 是一个图像后处理或屏幕滤镜效果。代码结构属于 multi-buffer renderer，主要技术线索包括 lighting / material shading、postp… | [doc](../../../deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md) |
 | #899 Pixel Art Aesthetics / Pixel Art Aesthetics 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Pixel Art Aesthetics 是一个Pixel Art Aesthetics 相关的程序视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / material shading、tempo… | [doc](../../../deep-generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md) |
 | #860 Video Glitch / Video Glitch 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Video Glitch 是一个Video Glitch 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material sha… | [doc](../../../deep-generated/shaders/XtK3W3-Video_Glitch.md) |
 | #995 Simpler dither godrays / 图像后处理或屏幕滤镜效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Simpler dither godrays 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding、volumetric renderi… | [doc](../../../deep-generated/shaders/ltsyWl-Simpler_dither_godrays.md) |
+| #505 [SH16B]Escape / 高速隧道逃离场景 | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个高速隧道逃离场景。核心是先用 raymarch 生成带深度的 SDF 通道，再在后处理里根据深度做径向拖影，模拟飞速前进的压迫感。 | [doc](../../../deep-generated/shaders/4lcGWr-_SH16B_Escape.md) |
 
 本章学习目标：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：已深读 36，结构化草稿 7，其他生成/未知 4
+- 整理质量：已深读 37，结构化草稿 6，其他生成/未知 4
 
 高频辅助技术：
 
@@ -151,7 +151,7 @@
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader | 3 | 教程 | 评估 dithering 时要先强制量化并放大结果，否则差异不明显。；三角分布噪声比均匀噪声更适合隐藏量化误差。；screen-space dither 应使用像素坐标，不要用归… |
-| #941 oklab - optimized color mix / 太空、星云或天体视觉效果 | 1 | 教程 | 把最终调色、暗角、bloom、gamma 等放在末端 pass。；Bloom、景深、运动模糊、色调映射与风格化后期：理解最终画面如何通过后处理获得摄影感、复古感或插画感。；技术实… |
+| #941 oklab - optimized color mix / OKLab 感知混色优化演示 | 1 | 教程 | 做颜色渐变时，先转线性空间，再做混色。；OKLab/感知空间插值能减少 RGB 插值常见的脏灰中间色。；对线性插值来说，OKLab 中某些线性矩阵可省略，直接在 cube-roo… |
 | #218 Lens Flare Example / 可复用的程序化镜头光斑 shader | 2 | 参考 | 镜头 ghost 可以沿 uv；lightPos 的反方向多次取点并设置不同衰减。；角度函数、径向距离和噪声相乘，可以生成不规则星芒。；彩色通道用略不同的强度和位置叠加，可得到自… |
 
 ### Hash、随机、噪声与 fBM（3）
@@ -387,27 +387,27 @@ Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按
 - 这个 demo 的源形状非常干净；真实场景还需要亮部阈值、曝光和抗闪烁策略。
 - gamma/linear 转换分散在多个 pass 中，移植时容易重复或漏做。
 
-### #941 oklab - optimized color mix / 太空、星云或天体视觉效果
+### #941 oklab - optimized color mix / OKLab 感知混色优化演示
 
 - 原站：https://www.shadertoy.com/view/ttcyRS
 - 深读：[doc](../../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：1 / 教程，优先级 94
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_optimized_oklab_color_mix_deep）
 - 技术标签：坐标系统、时间驱动与调色、SDF_Raymarching、Bloom_Glow、色调映射、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-oklab - optimized color mix 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage、oklab_mix 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个 OKLab 感知混色优化演示。它把线性 RGB 转到 cube-rooted LMS 空间后直接插值，再立方并转回 RGB，省掉 OKLab 标准流程中对插值无贡献的线性 Lab 矩阵变换。画面用三组颜色对并排比较优化 OKLab 插值和普通 RGB 插值的中间色差异。 在学习地图里，它是“颜色 mix 不是只有 RGB mix”的案例。它特别适合作为调色、渐变、palette blending、天空/火焰/能量色带的基础参考。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading；postprocess: postprocess / screen filter。 - GLSL 行数：84 - GLSL 字节数：3643 - 主要函数名：mainImage, oklab_mix - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、oklab_mix 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 RGB 转到 cone/LMS 近似空间： OKLab 标准流程通常是 linear RGB -> LMS -> cube root -> Lab。这里的关键优化是：Lab 变换和反变换是线性的，如果只是对两个颜色做线性插值，那么线性矩阵可以和 mix 交换并抵消。也就是说，不必真的把 cube-rooted LMS 乘到 Lab，再从 Lab 乘回来；直接在 cube-rooted LMS 中插值可以得到等价的线性插值结果。 源码注释里说 skipping 3 unnecessary 3x3 matrix transformations，指的就是省掉 cone-to-Lab、Lab-to-cone 等中间线性矩阵。最终： 把插值后的 cube-rooted LMS 立方回去，再转回线性 RGB。 主函数里 kCols 定义三组颜色对，每组用两个竖条对比。id = floor(p.x*6.0) 把屏幕分成 6 列，ba = id & 6 是一个小技巧：0/1 列使用 kCols[0..1]，2/3 列使用 kCols[2..3]，4/5 列使用 kCols[4..5]。偶数列用 OKLab 插值，奇数列用 RGB 插值： 插值前后还做了近似 gamma 转换： 这提醒学习者：颜色插值应先在线性空间进行，显示前再转回近似 sRGB/gamma 空间。最后用 smoothstep 画黑色分隔线。
 
 **独特亮点**
 
-把最终调色、暗角、bloom、gamma 等放在末端 pass。；Bloom、景深、运动模糊、色调映射与风格化后期：理解最终画面如何通过后处理获得摄影感、复古感或插画感。；技术实现/几何生成/SDF_Raymarching；技术实现/后处理/Bloom_Glow
+做颜色渐变时，先转线性空间，再做混色。；OKLab/感知空间插值能减少 RGB 插值常见的脏灰中间色。；对线性插值来说，OKLab 中某些线性矩阵可省略，直接在 cube-rooted LMS 中插值。；并排显示 OKLab 与 RGB，是调试 palette 的直观方法。；黑色分隔线和固定色对能让颜色空间差异更容易观察。
 
 **学习动作**
 
@@ -417,17 +417,13 @@ oklab - optimized color mix 是一个太空、星云或天体视觉效果。代�
 
 **对照阅读**
 
-#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#995 Simpler dither godrays / 图像后处理或屏幕滤镜效果、#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...、#505 [SH16B]Escape / 高速隧道逃离场景
+#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#599 Fast edge detection / 基于 raymarch 步进历史的快速描边技术 demo、#995 Simpler dither godrays / 图像后处理或屏幕滤镜效果
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000118-ttcyRS-oklab_-_optimized_color_mix/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、oklab_mix 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 该优化只针对线性插值；如果在 Lab 空间做非线性操作，不能简单省略矩阵。
+- pow(2.2) 只是近似 sRGB 转换，不是严格色彩管理。
+- 插值结果可能超出 RGB 可显示范围，实际工程需要 clamp 或 gamut mapping。
 
 ### #333 FixingPixelArt / 公共领域 CRT 像素艺术后处理 shader
 
@@ -1347,7 +1343,7 @@ Simpler dither godrays 是一个图像后处理或屏幕滤镜效果。代码结
 
 **对照阅读**
 
-#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#941 oklab - optimized color mix / 太空、星云或天体视觉效果、#628 Photoshop blends / GLSL 图层混合公式库、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader
+#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#628 Photoshop blends / GLSL 图层混合公式库、#941 oklab - optimized color mix / OKLab 感知混色优化演示、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader
 
 **边界与注意**
 

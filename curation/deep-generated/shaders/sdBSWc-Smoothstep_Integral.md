@@ -8,69 +8,93 @@ source_url: https://www.shadertoy.com/view/sdBSWc
 local_folder: assets/love-top-1000/000116-sdBSWc-Smoothstep_Integral
 thumbnail: assets/love-top-1000/000116-sdBSWc-Smoothstep_Integral/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/sdBSWc-Smoothstep_Integral.md
+deep_status: reviewed_visual_and_code_smoothstep_integral_motion_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Smoothstep Integral 主要归入 uncategorized: 未归类视觉效果。
+缩略图是左右两只橙黑色蝴蝶。静态截图里两者看起来差不多，但动画意义完全不同：左侧展示一种常见但错误的运动过渡写法，右侧展示 smoothstep 速度曲线积分后的正确位置曲线。
 
-原始标签包括：2d, smoothstep, integral, butterfly。
+这个 shader 的主题不是蝴蝶造型，而是运动数学。很多人想让物体“从静止平滑加速到匀速运动”，会直接写 `smoothstep(...) * t`。这会把 ease 曲线当作位置系数使用，结果位置和速度都不符合预期。正确做法是把 smoothstep 当作速度，再对速度积分得到位置。
 
-原始描述线索：The integral of smoothstep is a useful way to smoothly ramping up a stationary object into constant motion. More info: [url]https://iquilezles.org/articles/smoothstepintegral[/url]
+它适合放在“时间函数、速度和位移”章节。Shader 动画里，时间函数经常被直接塞进 sin、mix、rotate，但只要涉及“先停住，然后平滑进入持续运动”，就必须区分 velocity curve 和 position curve。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+源码为 MIT License，没有外部资源输入。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+核心对比只有两个函数。错误写法：
 
-主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；simulation: simulation / iterative state。
+```glsl
+float position_bad(float t, float T)
+{
+    return smoothstep(0.0,T,t)*t;
+}
+```
 
-- GLSL 行数：218
-- GLSL 字节数：7193
-- 主要函数名：`butterfly`, `hash`, `mainImage`, `position_bad`, `position_good`, `trackMin`
+这看起来合理：`smoothstep` 从 0 到 1，乘上 `t` 后好像从静止过渡到 `position=t`。问题是 `smoothstep` 在这里相当于速度系数，但代码却把它直接乘到位置上。过渡结束时位置已经走到 `T`，而正确的“速度从 0 积分到 1”的位移只应该是 `0.5*T` 左右。它会导致运动相位不连续或提前。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 2
-- noiseMentions: 2
-- raymarchMentions: 0
-- sdfMentions: 1
-- lightingMentions: 0
-- derivativeMentions: 0
+正确写法是 smoothstep 的积分：
 
-Pass 结构如下：
+```glsl
+float position_good(float t, float T)
+{
+    if(t>=T) return t - 0.5*T;
+    float f = t/T;
+    return f*f*f*(T-t*0.5);
+}
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+如果速度是 `smoothstep(0,T,t) = 3f^2 - 2f^3`，对时间积分得到 `T*(f^3 - 0.5*f^4)`，也就是源码里的 `f*f*f*(T - 0.5*t)`。当 `t>=T` 后，速度已经恒定为 1，位置应继续线性增加，但要减去过渡期少走的 `0.5*T`。
+
+`butterfly` 函数负责画蝴蝶。它用左右对称、极坐标角度、半径阈值、若干点距离场和 fwidth 抗锯齿生成翅膀、黑边、白点和橙色纹路。它本身也值得学习 2D 形状绘制，但在本条目里是承载运动对比的视觉对象。
+
+主函数把屏幕分成左右两边：
+
+```glsl
+float wing = (p.x<0.0) ? position_bad(time, 2.0)
+                       : position_good(time, 2.0);
+```
+
+然后用 `wing` 计算翅膀角度：
+
+```glsl
+float an = 1.55*(0.5-0.5*cos(2.0*6.283185*wing));
+vec2 pl = vec2(sign(p.x)*sin(an), -cos(an));
+```
+
+这意味着左右蝴蝶使用同样的绘制代码，只是驱动翅膀运动的 position function 不同。shader 还做了 AA 次子采样，并给时间加入一点随机抖动，减少快速翅膀运动的锯齿和 strobing。
 
 ## 重写简介
 
-Smoothstep Integral 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm、simulation / iterative state。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个用蝴蝶振翅演示 smoothstep 积分的动画教学 shader。左侧把 `smoothstep` 直接乘以时间作为位置，右侧先把 smoothstep 视为速度曲线并积分成位置曲线。对比说明：想从静止平滑进入匀速运动，必须积分速度，而不是把 easing 函数直接套到位置上。
+
+在学习地图里，它是“shader 动画要分清位置、速度和加速度”的案例。蝴蝶只是载体，真正可复用的是 `position_good` 这种时间函数。
+
+## 教学拆解
+
+建议按五步读：
+
+1. 先读 `position_bad`。指出它把速度门控误当成位置门控。
+2. 再手推 `position_good`。把 `3f^2-2f^3` 对时间积分到 `f^3*(T-0.5t)`。
+3. 再读 `t>=T` 分支。过渡结束后位置应继续匀速，但带有 `-0.5*T` 偏移。
+4. 再读主函数左右分支。两只蝴蝶唯一关键差异就是 position function。
+5. 最后读 AA 和时间抖动。快速运动的演示需要抗锯齿，否则差异不容易看清。
+
+练习时可以把蝴蝶替换成一个点或竖线，只显示位置曲线；再画出 `position_bad` 和 `position_good` 的速度导数，对比过渡结束时是否连续。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 平滑进入匀速运动时，应对速度 easing 积分得到位置。
+- `smoothstep` 常常是速度门控，不一定能直接当位置曲线使用。
+- 过渡期结束后的线性段需要带位移 offset，保证位置连续。
+- 左右并排比较错误/正确版本，是讲清时间函数的好方式。
+- 快速周期动画可以用子采样和时间抖动降低闪烁。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000116-sdBSWc-Smoothstep_Integral/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/sdBSWc-Smoothstep_Integral.md`
-- Local folder: `assets/love-top-1000/000116-sdBSWc-Smoothstep_Integral`
-- Thumbnail: `assets/love-top-1000/000116-sdBSWc-Smoothstep_Integral/thumbnail.jpg`
+- 蝴蝶绘制代码较长，容易掩盖真正教学重点；阅读时应先抓两个 position 函数。
+- 该积分只对应 smoothstep 速度，换成其他 easing 需要重新积分。
+- 它讲运动曲线，不是生物学翅膀模拟或物理动力学。
+- 虽然源码为 MIT License，复用蝴蝶图形和教学代码仍应保留版权说明。

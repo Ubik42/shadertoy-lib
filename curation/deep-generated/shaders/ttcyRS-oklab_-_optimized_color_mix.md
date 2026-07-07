@@ -8,68 +8,86 @@ source_url: https://www.shadertoy.com/view/ttcyRS
 local_folder: assets/love-top-1000/000118-ttcyRS-oklab_-_optimized_color_mix
 thumbnail: assets/love-top-1000/000118-ttcyRS-oklab_-_optimized_color_mix/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md
+deep_status: reviewed_visual_and_code_optimized_oklab_color_mix_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：oklab - optimized color mix 主要归入 space-astronomy: 太空 / 星云 / 行星。
+缩略图是六个竖向颜色渐变块。每两个相邻块使用同一组端点颜色：左块用优化后的 OKLab 插值，右块用普通 RGB 插值。黑色竖线分隔不同颜色对。画面不是太空/星云效果，原始草稿分类错误；它是一个颜色空间比较工具。
 
-原始标签包括：2d, color, colorspace, oklab。
+这个 shader 的主题是 perceptual color interpolation。直接在 RGB 中 `mix` 两个颜色，常常会经过脏灰、亮度不均或色相不直觉的中间色。OKLab 试图让插值更符合人眼感知。这个案例进一步说明：如果只做线性插值，OKLab 里的某些线性矩阵变换可以省掉，从而减少 shader 里的矩阵乘法。
 
-原始描述线索：Mixing linear-rgb colors in oklab space, but skipping 3 unnecessary 3x3 matrix transformations. Left: optimized oklab interpolation. Right: rgb interpolation. More info here: [url]https://bottosson.github.io/posts/oklab[/url]
+它适合放在“颜色空间与调色基础”章节。很多 shader 的最终观感取决于调色和渐变，不理解线性空间、gamma、感知空间，就很容易得到不干净的颜色过渡。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+源码为 MIT License，没有外部资源输入。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+`oklab_mix` 接受线性 RGB 颜色 `colA`、`colB` 和插值参数 `h`。第一步把 RGB 转到 cone/LMS 近似空间：
 
-主要技术归类为：lighting-materials: lighting / material shading；postprocess: postprocess / screen filter。
+```glsl
+vec3 lmsA = pow(kCONEtoLMS*colA, vec3(1.0/3.0));
+vec3 lmsB = pow(kCONEtoLMS*colB, vec3(1.0/3.0));
+```
 
-- GLSL 行数：84
-- GLSL 字节数：3643
-- 主要函数名：`mainImage`, `oklab_mix`
+OKLab 标准流程通常是 linear RGB -> LMS -> cube root -> Lab。这里的关键优化是：Lab 变换和反变换是线性的，如果只是对两个颜色做线性插值，那么线性矩阵可以和 `mix` 交换并抵消。也就是说，不必真的把 cube-rooted LMS 乘到 Lab，再从 Lab 乘回来；直接在 cube-rooted LMS 中插值可以得到等价的线性插值结果。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 0
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+源码注释里说 skipping 3 unnecessary 3x3 matrix transformations，指的就是省掉 cone-to-Lab、Lab-to-cone 等中间线性矩阵。最终：
 
-Pass 结构如下：
+```glsl
+vec3 lms = mix(lmsA, lmsB, h);
+return kLMStoCONE*(lms*lms*lms);
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+把插值后的 cube-rooted LMS 立方回去，再转回线性 RGB。
+
+主函数里 `kCols` 定义三组颜色对，每组用两个竖条对比。`id = floor(p.x*6.0)` 把屏幕分成 6 列，`ba = id & 6` 是一个小技巧：0/1 列使用 `kCols[0..1]`，2/3 列使用 `kCols[2..3]`，4/5 列使用 `kCols[4..5]`。偶数列用 OKLab 插值，奇数列用 RGB 插值：
+
+```glsl
+vec3 col = ((id&1)==0) ? oklab_mix(colA,colB,p.y)
+                       : mix(colA,colB,p.y);
+```
+
+插值前后还做了近似 gamma 转换：
+
+```glsl
+colA = pow(colA, vec3(2.2));
+...
+col = pow(col, vec3(1.0/2.2));
+```
+
+这提醒学习者：颜色插值应先在线性空间进行，显示前再转回近似 sRGB/gamma 空间。最后用 `smoothstep` 画黑色分隔线。
 
 ## 重写简介
 
-oklab - optimized color mix 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 OKLab 感知混色优化演示。它把线性 RGB 转到 cube-rooted LMS 空间后直接插值，再立方并转回 RGB，省掉 OKLab 标准流程中对插值无贡献的线性 Lab 矩阵变换。画面用三组颜色对并排比较优化 OKLab 插值和普通 RGB 插值的中间色差异。
+
+在学习地图里，它是“颜色 mix 不是只有 RGB mix”的案例。它特别适合作为调色、渐变、palette blending、天空/火焰/能量色带的基础参考。
+
+## 教学拆解
+
+建议按五步读：
+
+1. 先确认输入颜色先做 `pow(2.2)`，插值发生在线性空间。
+2. 再读 `kCONEtoLMS` 和 cube root。它把线性 RGB 转到更接近感知的空间。
+3. 再理解为什么 Lab 线性矩阵可以省略。线性变换与线性插值可交换。
+4. 再比较 `oklab_mix` 与 `mix`。同一组端点颜色会产生不同中间色。
+5. 最后读 `id & 6` 和 `id & 1`。这是把屏幕组织成三组对比列的小技巧。
+
+练习时可以替换 `kCols`，专门测试蓝到黄、红到青、暗色到亮色等难混色组合；也可以把 gamma 转换去掉，观察在线性/非线性空间混色的差异。
 
 ## 可复用技巧
 
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 做颜色渐变时，先转线性空间，再做混色。
+- OKLab/感知空间插值能减少 RGB 插值常见的脏灰中间色。
+- 对线性插值来说，OKLab 中某些线性矩阵可省略，直接在 cube-rooted LMS 中插值。
+- 并排显示 OKLab 与 RGB，是调试 palette 的直观方法。
+- 黑色分隔线和固定色对能让颜色空间差异更容易观察。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000118-ttcyRS-oklab_-_optimized_color_mix/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md`
-- Local folder: `assets/love-top-1000/000118-ttcyRS-oklab_-_optimized_color_mix`
-- Thumbnail: `assets/love-top-1000/000118-ttcyRS-oklab_-_optimized_color_mix/thumbnail.jpg`
+- 该优化只针对线性插值；如果在 Lab 空间做非线性操作，不能简单省略矩阵。
+- `pow(2.2)` 只是近似 sRGB 转换，不是严格色彩管理。
+- 插值结果可能超出 RGB 可显示范围，实际工程需要 clamp 或 gamut mapping。
+- 这是颜色工具条目，不应归为太空、光照或材质效果。

@@ -127,7 +127,7 @@
 | 204 | Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader | 2D 形状函数、mask 与抗锯齿 | 3 | core | 90 | [doc](../../deep-generated/shaders/llSyDh-Hexagonal_Maze_Flow.md) |
 | 478 | ice and fire / 抖动三角晶格着色器 | 2D 形状函数、mask 与抗锯齿 | 3 | tutorial | 90 | [doc](../../deep-generated/shaders/MdfBzl-ice_and_fire.md) |
 | 558 | Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader | 2D 形状函数、mask 与抗锯齿 | 3 | core | 90 | [doc](../../deep-generated/shaders/NlK3Wt-Cyberspace_data_warehouse.md) |
-| 967 | Smoothstep Integral / 以程序几何为核心的三维 shader | 2D 形状函数、mask 与抗锯齿 | 3 | tutorial | 90 | [doc](../../deep-generated/shaders/sdBSWc-Smoothstep_Integral.md) |
+| 967 | Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader | 2D 形状函数、mask 与抗锯齿 | 3 | tutorial | 90 | [doc](../../deep-generated/shaders/sdBSWc-Smoothstep_Integral.md) |
 | 979 | Glowing Offset Triangles / 程序化发光三角裂缝 shader | 2D 形状函数、mask 与抗锯齿 | 3 | core | 90 | [doc](../../deep-generated/shaders/flt3zl-Glowing_Offset_Triangles.md) |
 | 442 | Ring Twister / 完全 2D 的扭转环带 shader | 2D 形状函数、mask 与抗锯齿 | 2 | core | 89 | [doc](../../deep-generated/shaders/Xt23z3-Ring_Twister.md) |
 | 813 | [SIG15] sigmoids n sines / 纯数学 2D procedural 条目 | 2D 形状函数、mask 与抗锯齿 | 2 | case-study | 89 | [doc](../../deep-generated/shaders/ltfXzj-_SIG15_sigmoids_n_sines.md) |

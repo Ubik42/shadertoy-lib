@@ -278,7 +278,7 @@
 |---:|---|---:|---|---|---|
 | 226 | Texture - Better Filtering / 单次纹理采样的改进滤波演示 | 2 | tutorial | 一个单次纹理采样的改进滤波演示。它在采样前重映射 texel 内部的小数坐标，让普通双线性采样获得更平滑的过渡，并用左右分屏展示与默认纹理过滤的差异。 | [doc](../../deep-generated/shaders/XsfGDn-Texture_-_Better_Filtering.md) |
 | 502 | Texture Repetition V / iq 的纹理去重复示例 | 2 | tutorial | 一个 iq 的纹理去重复示例。它用低频随机纹理选择两个主纹理 offset，并在两者之间平滑混合，同时保留显式梯度以维持 mipmap。 | [doc](../../deep-generated/shaders/Xtl3zf-Texture_Repetition_V.md) |
-| 989 | Texture Repetition I / Texture Repetition I 相关的程序视觉效果 | 2 | tutorial | Texture Repetition I 是一个Texture Repetition I 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular、lighting / material shading、texture / media samp… | [doc](../../deep-generated/shaders/4tsGzf-Texture_Repetition_I.md) |
+| 989 | Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数 | 2 | tutorial | 一个用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数。它对当前 UV 附近 3x3 cell 生成随机点和随机纹理偏移，按距离权重混合多次 textureGrad 采样，并通过对比度保持归一化减少平均采样带来的发灰问题。它不生成新纹理，而是把一张小纹理重组为更难看出周期的无限表面。 在学习地图里，它是“纹理采样本身也可以程序化”的案例。很多… | [doc](../../deep-generated/shaders/4tsGzf-Texture_Repetition_I.md) |
 | 578 | Fractal Texturing / 多尺度纹理采样教学 shader | 3 | tutorial | 一个多尺度纹理采样教学 shader。它根据像素深度在三个指数尺度上采样同一纹理，并用 LOD 小数部分平滑混合，从而让自然纹理在远近尺度上保持相对一致的细节密度。 | [doc](../../deep-generated/shaders/mds3R4-Fractal_Texturing.md) |
 | 363 | Filtering procedurals / 程序纹理抗锯齿教学 shader | 4 | reference | 一个程序纹理抗锯齿教学 shader。它用 ray differentials 估计每个像素在命中表面的纹理覆盖范围，并只对程序纹理做自适应 supersampling，而不是对整个渲染和光照做高倍采样，从而以更低成本降低远处纹理闪烁。 | [doc](../../deep-generated/shaders/MdjGR1-Filtering_procedurals.md) |
 | 488 | Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景 | 5 | reference | 一个预计算 cubemap 距离场驱动的非对称六边形地景。它先把 offset hex cell 的 2D 距离和高度烘到 cubemap，再在 Image pass 中挤出成可 raymarch 的块状城市/地形，并沿路径让相机穿行。 | [doc](../../deep-generated/shaders/tdtyDs-Asymmetric_Hexagon_Landscape.md) |
@@ -301,7 +301,7 @@
 |---:|---|---|---:|---|---:|---|
 | 226 | Texture - Better Filtering / 单次纹理采样的改进滤波演示 | 纹理、Cubemap、视频与外部媒体 | 2 | tutorial | 94 | [doc](../../deep-generated/shaders/XsfGDn-Texture_-_Better_Filtering.md) |
 | 502 | Texture Repetition V / iq 的纹理去重复示例 | 纹理、Cubemap、视频与外部媒体 | 2 | tutorial | 94 | [doc](../../deep-generated/shaders/Xtl3zf-Texture_Repetition_V.md) |
-| 989 | Texture Repetition I / Texture Repetition I 相关的程序视觉效果 | 纹理、Cubemap、视频与外部媒体 | 2 | tutorial | 94 | [doc](../../deep-generated/shaders/4tsGzf-Texture_Repetition_I.md) |
+| 989 | Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数 | 纹理、Cubemap、视频与外部媒体 | 2 | tutorial | 94 | [doc](../../deep-generated/shaders/4tsGzf-Texture_Repetition_I.md) |
 | 578 | Fractal Texturing / 多尺度纹理采样教学 shader | 纹理、Cubemap、视频与外部媒体 | 3 | tutorial | 94 | [doc](../../deep-generated/shaders/mds3R4-Fractal_Texturing.md) |
 | 363 | Filtering procedurals / 程序纹理抗锯齿教学 shader | 纹理、Cubemap、视频与外部媒体 | 4 | reference | 93 | [doc](../../deep-generated/shaders/MdjGR1-Filtering_procedurals.md) |
 | 488 | Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景 | 纹理、Cubemap、视频与外部媒体 | 5 | reference | 93 | [doc](../../deep-generated/shaders/tdtyDs-Asymmetric_Hexagon_Landscape.md) |
@@ -394,7 +394,7 @@
 | 116 | iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板 | Shader 内应用、小游戏、GUI 与文字系统 | 3 | reference | 92 | [doc](../../deep-generated/shaders/llySRh-iResolution_iMouse_iDate_etc.md) |
 | 705 | GRIS Pause Menu / 键盘驱动的极简暂停菜单 | Shader 内应用、小游戏、GUI 与文字系统 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/3dl3RH-GRIS_Pause_Menu.md) |
 | 765 | 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader | Shader 内应用、小游戏、GUI 与文字系统 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/Mt2GWD-96-bit_8x12_Font.md) |
-| 968 | Basic Color Picker / 以程序几何为核心的三维 shader | Shader 内应用、小游戏、GUI 与文字系统 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/4cjBDc-Basic_Color_Picker.md) |
+| 968 | Basic Color Picker / Shadertoy 内可复用 HSV 取色器 | Shader 内应用、小游戏、GUI 与文字系统 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/4cjBDc-Basic_Color_Picker.md) |
 | 229 | UI Test 5 / 科幻 HUD 组件实验 shader | Shader 内应用、小游戏、GUI 与文字系统 | 4 | reference | 92 | [doc](../../deep-generated/shaders/Dsf3WH-UI_Test_5.md) |
 | 772 | UI Test 4 / 纯 GLSL 的科幻 HUD 组件库式 shader | Shader 内应用、小游戏、GUI 与文字系统 | 4 | core | 92 | [doc](../../deep-generated/shaders/7t3fzs-UI_Test_4.md) |
 | 183 | Handwritten Digit Recognizer CNN / 把手写数字识别 CNN 搬进 Shadertoy 的交互 sh... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 92 | [doc](../../deep-generated/shaders/msVXWD-Handwritten_Digit_Recognizer_CNN.md) |

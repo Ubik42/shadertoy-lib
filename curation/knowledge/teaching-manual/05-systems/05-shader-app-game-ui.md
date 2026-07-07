@@ -56,12 +56,12 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #968 Basic Color Picker / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Basic Color Picker 是一个以程序几何为核心的三维 shader。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、lighting / m… | [doc](../../../deep-generated/shaders/4cjBDc-Basic_Color_Picker.md) |
 | #187 vt220 coding at night edition / 复古 VT220 夜间编码 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个复古 VT220 夜间编码 shader。它先在缓冲里生成字符屏幕和动态内容，再在 Image pass 中把屏幕贴到弯曲 CRT 表面，并叠加外壳、反射、边缘和暗光，形成老式终端的实体感。 | [doc](../../../deep-generated/shaders/XdtfzX-vt220_coding_at_night_edition.md) |
 | #597 Ascii Art / 经典 bitmap-to-ASCII shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个经典 bitmap-to-ASCII shader。它把输入视频按 8 像素块降采样，根据灰度选择整数编码的 5x5 字符，再用字符 mask 决定输出彩色或黑白像素。 | [doc](../../../deep-generated/shaders/lssGDj-Ascii_Art.md) |
 | #886 Pangram / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Pangram 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合… | [doc](../../../deep-generated/shaders/XdXGRB-Pangram.md) |
 | #809 runes / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | runes 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、postprocess / screen filter、… | [doc](../../../deep-generated/shaders/MsXSRn-runes.md) |
 | #903 Digital Rain / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Digital Rain 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 texture / media sampling。它还会采样 texture 等外部输入资源。在知… | [doc](../../../deep-generated/shaders/ldccW4-Digital_Rain.md) |
+| #955 Decodering / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Decodering 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 texture / media sampling。它还会采样 texture 等外部输入资源。在知识库… | [doc](../../../deep-generated/shaders/cdKBWG-Decodering.md) |
 
 本章学习目标：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：已深读 52，结构化草稿 5，其他生成/未知 2
+- 整理质量：已深读 53，结构化草稿 4，其他生成/未知 2
 
 高频辅助技术：
 
@@ -1191,7 +1191,7 @@ HUD 可以拆成许多小型 SDF UI 函数，再由 overlay 函数统一合成�
 
 **对照阅读**
 
-#968 Basic Color Picker / 以程序几何为核心的三维 shader、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#723 Procedural Swords / 完整的像素剑生成管线、#71 Bricks Game / 完整的 Shadertoy 打砖块游戏
+#968 Basic Color Picker / Shadertoy 内可复用 HSV 取色器、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#723 Procedural Swords / 完整的像素剑生成管线、#71 Bricks Game / 完整的 Shadertoy 打砖块游戏
 
 **边界与注意**
 
@@ -1313,27 +1313,27 @@ Image pass 是一个 836 行的程序化 2D UI 绘制器。开头用 B()、Tri()
 - 它只演示方向键，不包含组合键、文本输入或长状态机。
 - 本地预览标记为 visual-only，主要是因为交互输入需要人工按键抽检。
 
-### #968 Basic Color Picker / 以程序几何为核心的三维 shader
+### #968 Basic Color Picker / Shadertoy 内可复用 HSV 取色器
 
 - 原站：https://www.shadertoy.com/view/4cjBDc
 - 深读：[doc](../../../deep-generated/shaders/4cjBDc-Basic_Color_Picker.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 教程，优先级 92
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_one_pixel_hsv_picker_deep）
 - 技术标签：坐标系统、时间驱动与调色、多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、2D SDF 图形、抗锯齿、Bloom_Glow
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
 
-Basic Color Picker 是一个以程序几何为核心的三维 shader。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、lighting / material shading、temporal feedback / accumulation、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 c2d_to_h、c2d_to_sv、hsv2rgb、mainImage、picker_do 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个 Shadertoy 内可复用 HSV 取色器。Common 提供 picker_do、piker_draw、picker_getRGB 三个接口；Buffer A 通过自反馈只用第一个像素保存 HSV 和拖动状态；Image pass 从 buffer 取当前颜色渲染球体场景，再用 2D SDF 绘制 SV 方块、hue 竖条和 marker。 在学习地图里，它是“shader UI 如何保存状态”的案例。它把交互、状态、绘制、使用颜色清晰分离，比把鼠标逻辑直接塞进主渲染更容易复用。
 
 **做法拆解**
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。 主要技术归类为：sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：159 - GLSL 字节数：6195 - 主要函数名：c2d_to_h, c2d_to_sv, hsv2rgb, mainImage, picker_do, picker_getRGB, piker_draw, sdBox - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 5 - lightingMentions: 3 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer /media/previz/buffer00.png | 0:4dfGRr | | Common | common | common.glsl | - | - | | Buffer A | buffer | buffer_a.glsl | 0:buffer /media/previz/bu…
+Common 里定义了一个 Picker 常量： cen 是取色器中心，wid 是 SV 方块半宽，mar 是 marker 尺寸。c2d_to_h 把 hue 竖条上的 y 坐标映射到 0..1，c2d_to_sv 把 SV 方块中的 xy 坐标映射到 saturation/value。hsv2rgb 是常见 HSV 转 RGB 函数，sdBox 用来做矩形命中和 UI 绘制。 picker_do 是状态更新函数。它先把鼠标坐标转换到 picker 局部空间，再读取上一帧 buffer 的第一个像素： data.xyz 存 HSV，data.w 存当前拖动的控件类型：0 表示没有拖动，1 表示 hue 竖条，2 表示 SV 方块。鼠标点击时根据 sdBox 判断落在哪个控件内；鼠标按下期间根据 data.w 更新 hue 或 SV；松开后把 data.w 清零。 最关键的是返回值： 整个 Buffer A 只有 (0,0) 这个像素保存状态，其他像素都为 0。因此这个 picker 的状态成本极低，注释里也写明 only needs one pixel of storage。 piker_draw 负责把 UI 画到 Image pass 上。它读取 HSV 状态，用两个 box 画 hue 竖条和 SV 方块；smoothstep 根据 SDF 距离混合颜色；marker 用两个圆环距离叠出黑白边，保证在亮暗背景上都能看清。函数名里 piker 是源码拼写，实际就是 picker draw。 picker_getRGB 是公开接口，把 buffer 中的 HSV 状态转成 RGB。Image pass 先调用它…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把最终调色、暗角、bloom、gamma 等放在末端 pass。
+Shadertoy 交互状态可以只存在 buffer 的一个像素里。；用 data.w 保存拖动模式，可以让鼠标离开控件后仍持续拖动对应参数。；取色器 UI 适合用 2D SDF box 和 marker ring 绘制，分辨率适配简单。；Common/Buffer/Image 分层让工具代码和业务渲染分离。；颜色进入渲染前转线性空间，输出前再 gamma，能避免取色结果变脏。
 
 **学习动作**
 
@@ -1343,17 +1343,13 @@ Basic Color Picker 是一个以程序几何为核心的三维 shader。代码结
 
 **对照阅读**
 
-#723 Procedural Swords / 完整的像素剑生成管线、#705 GRIS Pause Menu / 键盘驱动的极简暂停菜单、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...
+#723 Procedural Swords / 完整的像素剑生成管线、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果、#705 GRIS Pause Menu / 键盘驱动的极简暂停菜单、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000116-4cjBDc-Basic_Color_Picker/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 c2d_to_h、c2d_to_sv、hsv2rgb、mainImage、picker_do、picker_getRGB 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/2D SDF 图形 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 它是 HSV 基础取色器，没有 alpha、数值输入、调色板保存或多参数管理。
+- 依赖 self-feedback buffer，离线截图或无状态渲染环境需要单独初始化。
+- 只存一个颜色状态；多个 picker 需要扩展像素布局或结构编码。
 
 ### #125 Wythoff explorer / Wythoff 构造交互探索器
 
@@ -2156,7 +2152,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **对照阅读**
 
-#968 Basic Color Picker / 以程序几何为核心的三维 shader、#986 Numbers / 无贴图数字打印和调试图表 shader、#886 Pangram / 文字、UI 或交互游戏类 shader、#650 Relentless / 科幻高速 UI/场景 shader
+#968 Basic Color Picker / Shadertoy 内可复用 HSV 取色器、#986 Numbers / 无贴图数字打印和调试图表 shader、#886 Pangram / 文字、UI 或交互游戏类 shader、#650 Relentless / 科幻高速 UI/场景 shader
 
 **边界与注意**
 

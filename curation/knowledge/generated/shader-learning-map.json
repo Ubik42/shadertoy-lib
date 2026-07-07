@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T14:45:00.178Z",
+  "generated_at": "2026-07-07T14:48:25.841Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -126627,18 +126627,18 @@
         "给水面加 Fresnel",
         "做 RGB 色散对比"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
         "技术实现/音视频与输入/Cubemap",
-        "技术实现/音视频与输入/音乐 FFT",
-        "技术实现/音视频与输入/视频输入",
-        "技术实现/后处理/Bloom_Glow",
+        "技术实现/后处理/色散_RGB Shift",
         "技术实现/后处理/色调映射",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体"
       ],
@@ -126647,14 +126647,29 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "foundation.shaping-2d",
+            "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
-            "reason": "基础形状 topic"
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 16,
+            "reason": "主分类是透明/液体材质"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
           },
           {
             "chapter": "foundation.shaping-2d",
-            "score": 10,
-            "reason": "主分类是图案几何"
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
             "chapter": "foundation.shaping-2d",
@@ -126682,29 +126697,14 @@
             "reason": "技术是后处理"
           },
           {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
           },
           {
-            "chapter": "material.reflection-refraction-fresnel",
+            "chapter": "geometry.sdf-primitives-composition",
             "score": 18,
-            "reason": "技术是反射/折射/Fresnel"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
+            "reason": "技术是 SDF/Raymarching"
           }
         ],
         "manual_reasons": [
@@ -127270,18 +127270,17 @@
       "sequence": 941,
       "id": "ttcyRS",
       "name": "oklab - optimized color mix",
-      "zh_subtitle": "太空、星云或天体视觉效果",
+      "zh_subtitle": "OKLab 感知混色优化演示",
       "author": "iq",
       "source_url": "https://www.shadertoy.com/view/ttcyRS",
       "document_path": "curation/deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md",
       "likes": 118,
       "topics": [
-        "raymarching-sdf",
         "volumetric-clouds",
         "lighting-materials",
         "postprocessing",
         "space-energy",
-        "texture-media",
+        "optimization-code-golf",
         "visual-composition"
       ],
       "primary_chapter": "material.postprocess-color",
@@ -127297,12 +127296,12 @@
       "difficulty": 1,
       "role": "tutorial",
       "priority": 94,
-      "why_learn": "oklab - optimized color mix 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中…",
+      "why_learn": "一个 OKLab 感知混色优化演示。它把线性 RGB 转到 cube-rooted LMS 空间后直接插值，再立方并转回 RGB，省掉 OKLab 标准流程中对插值无贡献的线性 Lab 矩阵变换。画面用三组颜色对并排比较优化 OKLab 插值和普通 RGB 插值的中间色差异。 在学习地图里，它是“颜色 mix 不是只有 RGB mix”的案例。它特别适合作…",
       "key_takeaways": [
-        "把最终调色、暗角、bloom、gamma 等放在末端 pass。",
-        "Bloom、景深、运动模糊、色调映射与风格化后期：理解最终画面如何通过后处理获得摄影感、复古感或插画感。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/后处理/Bloom_Glow"
+        "做颜色渐变时，先转线性空间，再做混色。",
+        "OKLab/感知空间插值能减少 RGB 插值常见的脏灰中间色。",
+        "对线性插值来说，OKLab 中某些线性矩阵可省略，直接在 cube-rooted LMS 中插值。",
+        "并排显示 OKLab 与 RGB，是调试 palette 的直观方法。"
       ],
       "prerequisites": [
         "相机射线",
@@ -127327,26 +127326,6 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
             "chapter": "natural.space-planet-nebula",
             "score": 12,
             "reason": "宇宙能量 topic"
@@ -127362,14 +127341,19 @@
             "reason": "文本强调宇宙"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           },
           {
             "chapter": "natural.clouds-fog-volume",
@@ -127385,13 +127369,28 @@
             "chapter": "foundation.coordinates-color",
             "score": 30,
             "reason": "文本强调调色/颜色函数"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 14,
+            "reason": "文本强调发光能量"
           }
         ],
         "manual_reasons": [
           "OKLab 颜色空间混色",
           "oklab_mix/mainImage 专注演示感知颜色空间插值，是调色和渐变章节的基础参考"
         ],
-        "summary_excerpt": "oklab - optimized color mix 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个 OKLab 感知混色优化演示。它把线性 RGB 转到 cube-rooted LMS 空间后直接插值，再立方并转回 RGB，省掉 OKLab 标准流程中对插值无贡献的线性 Lab 矩阵变换。画面用三组颜色对并排比较优化 OKLab 插值和普通 RGB 插值的中间色差异。 在学习地图里，它是“颜色 mix 不是只有 RGB mix”的案例。它特别适合作为调色、渐变、palette blending、天空/火焰/能量色带的基础参考。"
       }
     },
     {
@@ -128670,12 +128669,15 @@
         "写一个随时间变化的调色函数",
         "把画面拆成前景/背景两层"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/音视频与输入/鼠标",
+        "技术实现/音视频与输入/纹理采样",
+        "技术实现/后处理/Blur_Gaussian_Bokeh",
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -128692,31 +128694,6 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "程序噪声 topic"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 6,
-            "reason": "基础形状 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 8,
-            "reason": "图案几何 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 10,
-            "reason": "主分类是图案几何"
-          },
-          {
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
@@ -128727,6 +128704,36 @@
             "reason": "技术是纹理/媒体输入"
           },
           {
+            "chapter": "systems.texture-media",
+            "score": 14,
+            "reason": "技术是纹理/媒体输入"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
+          },
+          {
             "chapter": "composition.large-scene-organization",
             "score": 6,
             "reason": "完整作品 topic"
@@ -128735,11 +128742,6 @@
             "chapter": "composition.large-scene-organization",
             "score": 10,
             "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "foundation.coordinates-color",
-            "score": 16,
-            "reason": "基础 shader topic"
           }
         ],
         "manual_reasons": [
@@ -130894,17 +130896,15 @@
       "sequence": 967,
       "id": "sdBSWc",
       "name": "Smoothstep Integral",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "用蝴蝶振翅演示 smoothstep 积分的动画教学 shader",
       "author": "iq",
       "source_url": "https://www.shadertoy.com/view/sdBSWc",
       "document_path": "curation/deep-generated/shaders/sdBSWc-Smoothstep_Integral.md",
       "likes": 116,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "simulation-fluid",
-        "texture-media"
+        "simulation-fluid"
       ],
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
@@ -130923,12 +130923,12 @@
       "difficulty": 3,
       "role": "tutorial",
       "priority": 90,
-      "why_learn": "Smoothstep Integral 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm、simulation / iterative state。它基本依靠 GLSL 程序生成画面，没有检测到非 buffe…",
+      "why_learn": "一个用蝴蝶振翅演示 smoothstep 积分的动画教学 shader。左侧把 smoothstep 直接乘以时间作为位置，右侧先把 smoothstep 视为速度曲线并积分成位置曲线。对比说明：想从静止平滑进入匀速运动，必须积分速度，而不是把 easing 函数直接套到位置上。 在学习地图里，它是“shader 动画要分清位置、速度和加速度”的案例。蝴蝶…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "平滑进入匀速运动时，应对速度 easing 积分得到位置。",
+        "smoothstep 常常是速度门控，不一定能直接当位置曲线使用。",
+        "过渡期结束后的线性段需要带位移 offset，保证位置连续。",
+        "左右并排比较错误/正确版本，是讲清时间函数的好方式。"
       ],
       "prerequisites": [
         "会打开 ShaderToy 代码",
@@ -130951,11 +130951,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "程序噪声 topic"
-          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 12,
@@ -130987,36 +130982,31 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "systems.multipass-feedback",
+            "chapter": "foundation.coordinates-color",
             "score": 16,
-            "reason": "文本强调多 pass/反馈"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 12,
-            "reason": "文本强调应用/UI/复刻"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
+            "reason": "基础 shader topic"
           },
           {
             "chapter": "systems.simulation-fluid-particles",
             "score": 10,
             "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "geometry.ray-setup-intersections",
+            "score": 4,
+            "reason": "三维射线 topic"
           }
         ],
         "manual_reasons": [
           "smoothstep integral 数学可视化",
           "position_good/position_bad、trackMin 和 butterfly 展示平滑函数积分/跟踪误差，是形状函数章节的数学补充"
         ],
-        "summary_excerpt": "Smoothstep Integral 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm、simulation / iterative state。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个用蝴蝶振翅演示 smoothstep 积分的动画教学 shader。左侧把 smoothstep 直接乘以时间作为位置，右侧先把 smoothstep 视为速度曲线并积分成位置曲线。对比说明：想从静止平滑进入匀速运动，必须积分速度，而不是把 easing 函数直接套到位置上。 在学习地图里，它是“shader 动画要分清位置、速度和加速度”的案例。蝴蝶只是载体，真正可复用的是 position_good 这种时间函数。"
       }
     },
     {
@@ -131024,7 +131014,7 @@
       "sequence": 968,
       "id": "4cjBDc",
       "name": "Basic Color Picker",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "Shadertoy 内可复用 HSV 取色器",
       "author": "iq",
       "source_url": "https://www.shadertoy.com/view/4cjBDc",
       "document_path": "curation/deep-generated/shaders/4cjBDc-Basic_Color_Picker.md",
@@ -131035,7 +131025,7 @@
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
-        "texture-media",
+        "interaction-game-ui",
         "visual-composition"
       ],
       "primary_chapter": "systems.shader-app-game-ui",
@@ -131055,11 +131045,12 @@
       "difficulty": 3,
       "role": "tutorial",
       "priority": 92,
-      "why_learn": "Basic Color Picker 是一个以程序几何为核心的三维 shader。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、lighting / material shading、temporal feedback / accumulation、postprocess…",
+      "why_learn": "一个 Shadertoy 内可复用 HSV 取色器。Common 提供 picker_do、piker_draw、picker_getRGB 三个接口；Buffer A 通过自反馈只用第一个像素保存 HSV 和拖动状态；Image pass 从 buffer 取当前颜色渲染球体场景，再用 2D SDF 绘制 SV 方块、hue 竖条和 marker。 在学…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "用上一帧 buffer 做时间积累、反馈或稳定采样。",
-        "把最终调色、暗角、bloom、gamma 等放在末端 pass。"
+        "Shadertoy 交互状态可以只存在 buffer 的一个像素里。",
+        "用 data.w 保存拖动模式，可以让鼠标离开控件后仍持续拖动对应参数。",
+        "取色器 UI 适合用 2D SDF box 和 marker ring 绘制，分辨率适配简单。",
+        "Common/Buffer/Image 分层让工具代码和业务渲染分离。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -131141,21 +131132,21 @@
             "reason": "技术是后处理"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
             "chapter": "foundation.coordinates-color",
             "score": 16,
             "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
           }
         ],
         "manual_reasons": [
           "Basic Color Picker HSV 交互控件",
           "picker_do/picker_getRGB/piker_draw、hsv2rgb 和 feedback buffer 组成可交互颜色选择器，是 shader UI 工具样本"
         ],
-        "summary_excerpt": "Basic Color Picker 是一个以程序几何为核心的三维 shader。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、lighting / material shading、temporal feedback / accumulation、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个 Shadertoy 内可复用 HSV 取色器。Common 提供 picker_do、piker_draw、picker_getRGB 三个接口；Buffer A 通过自反馈只用第一个像素保存 HSV 和拖动状态；Image pass 从 buffer 取当前颜色渲染球体场景，再用 2D SDF 绘制 SV 方块、hue 竖条和 marker。 在学习地图里，它是“shader UI 如何保存状态”的案例。它把交互、状态、绘制、使用颜色清晰分离，比把鼠标逻辑直接塞进主渲染更容易复用。"
       }
     },
     {
@@ -131637,16 +131628,16 @@
         "做 roughness 参数网格",
         "比较金属与非金属材质"
       ],
-      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
         "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体"
       ],
@@ -131670,6 +131661,16 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "material.pbr-brdf",
+            "score": 22,
+            "reason": "技术是 PBR/BRDF"
+          },
+          {
+            "chapter": "material.pbr-brdf",
+            "score": 18,
+            "reason": "文本强调 PBR/BRDF"
+          },
+          {
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
@@ -131685,26 +131686,6 @@
             "reason": "文本强调光学透明"
           },
           {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "输入类型 texture"
-          },
-          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -131713,6 +131694,16 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 18,
             "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 4,
+            "reason": "纹理/媒体 topic"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 14,
+            "reason": "技术是纹理/媒体输入"
           }
         ],
         "manual_reasons": [
@@ -133832,10 +133823,7 @@
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
-        "技术实现/后处理/抗锯齿",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
@@ -133847,41 +133835,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 4,
-            "reason": "交互 topic"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "输入类型 texture"
-          },
           {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
@@ -133903,9 +133856,44 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 4,
+            "reason": "交互 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 4,
+            "reason": "纹理/媒体 topic"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 14,
+            "reason": "技术是纹理/媒体输入"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 4,
+            "reason": "输入类型 texture"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
           }
         ],
         "manual_reasons": [
@@ -133920,13 +133908,13 @@
       "sequence": 989,
       "id": "4tsGzf",
       "name": "Texture Repetition I",
-      "zh_subtitle": "Texture Repetition I 相关的程序视觉效果",
+      "zh_subtitle": "用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数",
       "author": "iq",
       "source_url": "https://www.shadertoy.com/view/4tsGzf",
       "document_path": "curation/deep-generated/shaders/4tsGzf-Texture_Repetition_I.md",
       "likes": 114,
       "topics": [
-        "raymarching-sdf",
+        "shader-fundamentals",
         "procedural-noise",
         "lighting-materials",
         "patterns-geometry",
@@ -133947,12 +133935,12 @@
       "difficulty": 2,
       "role": "tutorial",
       "priority": 94,
-      "why_learn": "Texture Repetition I 是一个Texture Repetition I 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular、lighting / material shading、texture / media samp…",
+      "why_learn": "一个用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数。它对当前 UV 附近 3x3 cell 生成随机点和随机纹理偏移，按距离权重混合多次 textureGrad 采样，并通过对比度保持归一化减少平均采样带来的发灰问题。它不生成新纹理，而是把一张小纹理重组为更难看出周期的无限表面。 在学习地图里，它是“纹理采样本身也可以程序化”的案例。很多…",
       "key_takeaways": [
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "把外部纹理/音频/视频等输入当作可替换资源层。",
-        "纹理、Cubemap、视频与外部媒体：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "用 Voronoi cell 驱动随机纹理偏移，可以隐藏小贴图重复。",
+        "采样坐标被随机扰动时，优先使用 textureGrad 传入原始导数。",
+        "多采样平均会降低对比度，需要额外的 contrast preserving 处理。",
+        "去重复强度可以作为参数混合，便于美术调节。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -134032,21 +134020,21 @@
             "reason": "输入类型 texture"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
           }
         ],
         "manual_reasons": [
           "Texture Repetition I 无缝重复",
           "textureNoTile/hash4 用随机 tile 混合和导数信息减少纹理重复感，是纹理采样章节的基础参考"
         ],
-        "summary_excerpt": "Texture Repetition I 是一个Texture Repetition I 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数。它对当前 UV 附近 3x3 cell 生成随机点和随机纹理偏移，按距离权重混合多次 textureGrad 采样，并通过对比度保持归一化减少平均采样带来的发灰问题。它不生成新纹理，而是把一张小纹理重组为更难看出周期的无限表面。 在学习地图里，它是“纹理采样本身也可以程序化”的案例。很多自然材质不需要马上改成全 procedural，先解决 tiling repetition 就能显著提升质量。"
       }
     },
     {

@@ -185,6 +185,8 @@
       "reviewed_visual_and_code_non_euclidean_keyboard_feedback": 1,
       "reviewed_visual_and_code_nox_cloud_tunnel": 1,
       "reviewed_visual_and_code_ocean_cloud_cube_taa": 1,
+      "reviewed_visual_and_code_one_pixel_hsv_picker_deep": 1,
+      "reviewed_visual_and_code_optimized_oklab_color_mix_deep": 1,
       "reviewed_visual_and_code_papercut_lightbox": 1,
       "reviewed_visual_and_code_parallax_snow_particles_deep": 1,
       "reviewed_visual_and_code_paroi_jaune_multi_buffer_cc_by_nc_sa": 1,
@@ -251,6 +253,7 @@
       "reviewed_visual_and_code_simulation": 4,
       "reviewed_visual_and_code_smoke_ring_texture_noise": 1,
       "reviewed_visual_and_code_smoothstep_family_mit_deep": 1,
+      "reviewed_visual_and_code_smoothstep_integral_motion_deep": 1,
       "reviewed_visual_and_code_snub_polygon_raymarch_traversal": 1,
       "reviewed_visual_and_code_soap_bubbles_sound": 1,
       "reviewed_visual_and_code_sound": 1,
@@ -296,6 +299,7 @@
       "reviewed_visual_and_code_volumetric_raymarch": 2,
       "reviewed_visual_and_code_voronoi_blocks_iq_restricted": 1,
       "reviewed_visual_and_code_voronoi_metrics_restricted_deep": 1,
+      "reviewed_visual_and_code_voronoi_texture_notile_deep": 1,
       "reviewed_visual_and_code_voxel_cone_tracing": 1,
       "reviewed_visual_and_code_voxel_evolution_engine": 1,
       "reviewed_visual_and_code_voxel_game_engine": 1,
@@ -306,12 +310,12 @@
       "reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_wind_flame_texture_fbm_deep": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "structured_draft_from_generated_card": 91
+      "structured_draft_from_generated_card": 87
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 879
+        "count": 883
       },
       {
         "id": "cc_by_nc_sa",
@@ -326,17 +330,17 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 501
+        "count": 503
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 776
+        "count": 774
       },
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 527
+        "count": 526
       },
       {
         "id": "fractal-folding",
@@ -356,7 +360,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 755
+        "count": 754
       },
       {
         "id": "path-tracing",
@@ -396,17 +400,17 @@
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 342
+        "count": 343
       },
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 774
+        "count": 771
       },
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 129
+        "count": 130
       },
       {
         "id": "visual-composition",

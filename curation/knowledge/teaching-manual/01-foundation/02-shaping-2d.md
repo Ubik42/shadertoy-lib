@@ -58,7 +58,6 @@
 |---|---|---|---|
 | #934 filtered checker (box, 2D) / 屏幕空间后处理效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | filtered checker (box, 2D) 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、path tracing /… | [doc](../../../deep-generated/shaders/XlcSz2-filtered_checker_box_2D_.md) |
 | #930 2D SDF Toy / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 2D SDF Toy 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、li… | [doc](../../../deep-generated/shaders/XsyGRW-2D_SDF_Toy.md) |
-| #967 Smoothstep Integral / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Smoothstep Integral 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm… | [doc](../../../deep-generated/shaders/sdBSWc-Smoothstep_Integral.md) |
 | #854 Hexagon X5 / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Hexagon X5 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、texture / media samplin… | [doc](../../../deep-generated/shaders/4cVfWG-Hexagon_X5.md) |
 | #841 Deform - square tunnel / Deform - square tunnel 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Deform - square tunnel 是一个Deform - square tunnel 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shadin… | [doc](../../../deep-generated/shaders/Ms2SWW-Deform_-_square_tunnel.md) |
 | #959 Light Circles / 太空、星云或天体视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Light Circles 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 bu… | [doc](../../../deep-generated/shaders/MlyGzW-Light_Circles.md) |
@@ -71,7 +70,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：已深读 52，结构化草稿 6，其他生成/未知 0
+- 整理质量：已深读 53，结构化草稿 5，其他生成/未知 0
 
 高频辅助技术：
 
@@ -130,7 +129,7 @@
 | #844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader | 3 | 教程 | 2D 点可以把 x/y 分开做 DFT，再用同一组频率反变换重建路径。；对小点集，直接在 shader 中计算 Fourier 系数可读性很高，适合教学。；用距离到线段的 sig… |
 | #730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例 | 2 | 教程 | 任意方向线段可以先投影到局部坐标，再当作轴对齐矩形/胶囊处理。；把圆角半径限制在 thick.y 内，可以防止圆角超过线宽导致形状翻转。；用 dFdy 做覆盖率尺度，可以让线条在… |
 | #790 Smoothsteps / smoothstep 家族函数的可视化教材 shader | 1 | 教程 | smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软边。；inverse smoothstep 适合做重参数化，把输出值反推回输入空间。；一阶导数… |
-| #967 Smoothstep Integral / 以程序几何为核心的三维 shader | 3 | 教程 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；2D 形状函数、mask 与抗锯齿：用距离、s… |
+| #967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader | 3 | 教程 | 平滑进入匀速运动时，应对速度 easing 积分得到位置。；smoothstep 常常是速度门控，不一定能直接当位置曲线使用。；过渡期结束后的线性段需要带位移 offset，保证… |
 
 ### SDF 基元、布尔组合与 Raymarching（5）
 
@@ -286,7 +285,7 @@
 
 **对照阅读**
 
-#930 2D SDF Toy / 以程序几何为核心的三维 shader、#967 Smoothstep Integral / 以程序几何为核心的三维 shader、#78 2d signed distance functions / 2D SDF 教程型 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例
+#930 2D SDF Toy / 以程序几何为核心的三维 shader、#967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader、#78 2d signed distance functions / 2D SDF 教程型 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例
 
 **边界与注意**
 
@@ -399,7 +398,7 @@
 
 **对照阅读**
 
-#78 2d signed distance functions / 2D SDF 教程型 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#967 Smoothstep Integral / 以程序几何为核心的三维 shader
+#78 2d signed distance functions / 2D SDF 教程型 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader
 
 **边界与注意**
 
@@ -475,7 +474,7 @@
 
 **对照阅读**
 
-#78 2d signed distance functions / 2D SDF 教程型 shader、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader、#967 Smoothstep Integral / 以程序几何为核心的三维 shader
+#78 2d signed distance functions / 2D SDF 教程型 shader、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader、#967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader
 
 **边界与注意**
 
@@ -513,7 +512,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 
 **对照阅读**
 
-#78 2d signed distance functions / 2D SDF 教程型 shader、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#967 Smoothstep Integral / 以程序几何为核心的三维 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例
+#78 2d signed distance functions / 2D SDF 教程型 shader、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例、#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现
 
 **边界与注意**
 
@@ -551,7 +550,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 
 **对照阅读**
 
-#78 2d signed distance functions / 2D SDF 教程型 shader、#967 Smoothstep Integral / 以程序几何为核心的三维 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现
+#78 2d signed distance functions / 2D SDF 教程型 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#934 filtered checker (box, 2D) / 屏幕空间后处理效果
 
 **边界与注意**
 
@@ -1059,27 +1058,27 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 - 视觉依赖蓝色发光调色，换主题需要重写 face lightness 和 ramp。
 - 局部遮挡关系由绘制顺序近似，复杂物体叠加会受限制。
 
-### #967 Smoothstep Integral / 以程序几何为核心的三维 shader
+### #967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader
 
 - 原站：https://www.shadertoy.com/view/sdBSWc
 - 深读：[doc](../../../deep-generated/shaders/sdBSWc-Smoothstep_Integral.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 90
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_smoothstep_integral_motion_deep）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Smoothstep Integral 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm、simulation / iterative state。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 butterfly、hash、mainImage、position_bad、position_good 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个用蝴蝶振翅演示 smoothstep 积分的动画教学 shader。左侧把 smoothstep 直接乘以时间作为位置，右侧先把 smoothstep 视为速度曲线并积分成位置曲线。对比说明：想从静止平滑进入匀速运动，必须积分速度，而不是把 easing 函数直接套到位置上。 在学习地图里，它是“shader 动画要分清位置、速度和加速度”的案例。蝴蝶只是载体，真正可复用的是 position_good 这种时间函数。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；simulation: simulation / iterative state。 - GLSL 行数：218 - GLSL 字节数：7193 - 主要函数名：butterfly, hash, mainImage, position_bad, position_good, trackMin - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 2 - raymarchMentions: 0 - sdfMentions: 1 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 butterfly、hash、mainImage、position_bad、position_good、trackMin 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+核心对比只有两个函数。错误写法： 这看起来合理：smoothstep 从 0 到 1，乘上 t 后好像从静止过渡到 position=t。问题是 smoothstep 在这里相当于速度系数，但代码却把它直接乘到位置上。过渡结束时位置已经走到 T，而正确的“速度从 0 积分到 1”的位移只应该是 0.5*T 左右。它会导致运动相位不连续或提前。 正确写法是 smoothstep 的积分： 如果速度是 smoothstep(0,T,t) = 3f^2 - 2f^3，对时间积分得到 T*(f^3 - 0.5*f^4)，也就是源码里的 f*f*f*(T - 0.5*t)。当 t>=T 后，速度已经恒定为 1，位置应继续线性增加，但要减去过渡期少走的 0.5*T。 butterfly 函数负责画蝴蝶。它用左右对称、极坐标角度、半径阈值、若干点距离场和 fwidth 抗锯齿生成翅膀、黑边、白点和橙色纹路。它本身也值得学习 2D 形状绘制，但在本条目里是承载运动对比的视觉对象。 主函数把屏幕分成左右两边： 然后用 wing 计算翅膀角度： 这意味着左右蝴蝶使用同样的绘制代码，只是驱动翅膀运动的 position function 不同。shader 还做了 AA 次子采样，并给时间加入一点随机抖动，减少快速翅膀运动的锯齿和 strobing。
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。；技术实现/几何生成/SDF_Raymarching
+平滑进入匀速运动时，应对速度 easing 积分得到位置。；smoothstep 常常是速度门控，不一定能直接当位置曲线使用。；过渡期结束后的线性段需要带位移 offset，保证位置连续。；左右并排比较错误/正确版本，是讲清时间函数的好方式。；快速周期动画可以用子采样和时间抖动降低闪烁。
 
 **学习动作**
 
@@ -1089,17 +1088,13 @@ Smoothstep Integral 是一个以程序几何为核心的三维 shader。代码�
 
 **对照阅读**
 
-#930 2D SDF Toy / 以程序几何为核心的三维 shader、#429 Smooth Noise Contours / 单 pass 的抗锯齿噪声等高线 shader、#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#694 Favela / “六边形网格里的等距城市生成器”
+#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡、#78 2d signed distance functions / 2D SDF 教程型 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000116-sdBSWc-Smoothstep_Integral/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 butterfly、hash、mainImage、position_bad、position_good、trackMin 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 蝴蝶绘制代码较长，容易掩盖真正教学重点；阅读时应先抓两个 position 函数。
+- 该积分只对应 smoothstep 速度，换成其他 easing 需要重新积分。
+- 它讲运动曲线，不是生物学翅膀模拟或物理动力学。
 
 ### #979 Glowing Offset Triangles / 程序化发光三角裂缝 shader
 
@@ -2119,7 +2114,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 
 **对照阅读**
 
-#967 Smoothstep Integral / 以程序几何为核心的三维 shader、#611 70s Melt / 正弦迭代 warp 的迷幻色场、#78 2d signed distance functions / 2D SDF 教程型 shader、#227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader
+#611 70s Melt / 正弦迭代 warp 的迷幻色场、#78 2d signed distance functions / 2D SDF 教程型 shader、#227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader、#790 Smoothsteps / smoothstep 家族函数的可视化教材 shader
 
 **边界与注意**
 
