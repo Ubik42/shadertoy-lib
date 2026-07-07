@@ -72,3 +72,11 @@ Nimitz 风格 cyclic noise 湖景 shader。它用无 hash 的 cyclic noise 同�
 - Generated card: `curation/generated/shaders/wl3czN-Day_at_the_Lake.md`
 - Local folder: `assets/love-top-1000/000147-wl3czN-Day_at_the_Lake`
 - Thumbnail: `assets/love-top-1000/000147-wl3czN-Day_at_the_Lake/thumbnail.jpg`
+
+## 二次复查记录
+
+这篇是“统一噪声语言做自然景观”的高价值案例。作者没有用传统 hash/fbm 到处拼，而是用 cyclic noise 贯穿地形、云和水：地形的 `cyclic3D`/`cyclic3DSimp` 负责山体高度，`cloudMap` 用同类周期变形生成云密度和导数，`waterDsp` 再给水面法线提供动态扰动。教学上应强调这种统一性：同一种噪声纹理语言贯穿多个自然元素，画面会比随意混合几套噪声更协调。
+
+水面反射是第二个重点。Buffer A 先渲染天空/地形/云并写出深度，Buffer B 对 Buffer A 做预模糊，Image pass 在湖面命中时计算水面法线、Schlick Fresnel，再用 23 个 Hammersley/GGX 半向量在屏幕空间采样模糊后的反射。这里不是再次渲染整个世界，而是用屏幕空间近似换取平滑湖面高光和远山反射；`marchSimp` 还用简化地形检查反射方向上的遮挡。
+
+云层也值得单独拆课。`getClouds` 最高 85 步，密度超过阈值时用沿太阳方向的两次偏移采样估计内部受光差分，再叠加天空色、日落色和雾。它不是物理完整的大气模拟，但把天空散射、云密度导数、水面 GGX 反射和地形曲率 AO 放在一个统一风景里，适合作为“自然场景整合”章节的核心案例。

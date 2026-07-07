@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:01:39.660Z",
+  "generated_at": "2026-07-07T17:04:19.347Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -14958,6 +14958,7 @@
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
+        "lighting-materials",
         "postprocessing",
         "simulation-fluid",
         "texture-media"
@@ -15886,6 +15887,7 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "procedural-noise",
         "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
@@ -15991,14 +15993,14 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
           }
         ],
         "manual_reasons": [
@@ -105402,6 +105404,7 @@
       "document_path": "curation/deep-generated/shaders/Xtt3Wn-Fractal_Cave.md",
       "likes": 133,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "fractal-folding",

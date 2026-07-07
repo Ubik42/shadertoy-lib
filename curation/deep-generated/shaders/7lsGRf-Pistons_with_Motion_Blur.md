@@ -68,3 +68,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/7lsGRf-Pistons_with_Motion_Blur.md`
 - Local folder: `assets/love-top-1000/000115-7lsGRf-Pistons_with_Motion_Blur`
 - Thumbnail: `assets/love-top-1000/000115-7lsGRf-Pistons_with_Motion_Blur/thumbnail.jpg`
+
+## 二次复查记录
+
+这篇的教学价值在于它没有把运动模糊当成屏幕后期，而是把快门时间内的几何状态真实重算。`partDistance` 用 SDF/CSG 搭出一个活塞单元：凸轮、外壳、立柱、关节、连杆、杆座、活塞头和切割孔洞都围绕 `getCamAngle(initialAngle, worldTime)` 改变；`sceneDistance` 再沿 z 重复这个单元，并用邻近盒体和容器限制空间。机械运动首先是距离场本身随时间变化。
+
+`sceneColor` 负责单个时间点的渲染：相机可由鼠标旋转，射线先过包围盒，命中后取 tetrahedral 法线和 AO，最多做 2 次反射，背景来自 cubemap。它不是完整 PBR，但金属感来自反射 bounce、环境图和遮蔽共同作用。对机械 SDF 学习者来说，值得关注 smooth union/intersection/subtraction 如何让关节、杆件和圆角连接更自然。
+
+`temporalSample` 是核心小课题：它取 `iTimeDelta` 作为 shutterTime，将同一像素在快门区间内采 16 次，每次使用 blue noise + golden ratio jitter 改变采样时间，并顺带使用 16 个 MSAA offset。最终颜色是 16 次完整 `sceneColor` 的平均。它展示了真实时间采样运动模糊的成本和收益：画面可信，但相当于把主渲染乘以 16，适合少量高价值机械/高速对象，不适合随便套到所有复杂场景。

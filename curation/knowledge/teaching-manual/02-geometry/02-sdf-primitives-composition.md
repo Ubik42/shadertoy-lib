@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 9，二次审计候选 45
+- 整理质量：初次深读 91，二次复查 10，二次审计候选 45
 
 高频辅助技术：
 
@@ -1191,7 +1191,7 @@ Soft-min 不只融合距离，也可以同步插值材质，适合做多色 meta
 - 深读：[doc](../../../deep-generated/shaders/7lsGRf-Pistons_with_Motion_Blur.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 参考，优先级 93
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_audio_motion_blur）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_audio_motion_blur）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、音频、鼠标、键盘与交互控制、反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、Sound Pass 合成声音、纹理采样
 - Pass/Input：pass common 1，image 1，sound 1；input cubemap 1，texture 1；预览 完整可预览
 

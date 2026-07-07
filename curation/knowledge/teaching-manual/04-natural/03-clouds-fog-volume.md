@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 18，教程 16，参考 6，案例 4，进阶 4，封顶 1
 - 预览能力：完整可预览 44，视觉可预览 3，媒体缺失 2
-- 整理质量：初次深读 49，二次复查 11，二次审计候选 49
+- 整理质量：初次深读 49，二次复查 12，二次审计候选 49
 
 高频辅助技术：
 
@@ -1656,7 +1656,7 @@ Sky001 是一个单 pass 体积云入门 shader。它把天空问题缩小成一
 - 深读：[doc](../../../deep-generated/shaders/XlB3zV-Magnetismic.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 进阶，优先级 89
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、Hash、随机、噪声与 fBM、SDF_Raymarching、麦克风_摄像头、鼠标、纹理采样、色调映射、fBM_多层噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1680,7 +1680,7 @@ Sky001 是一个单 pass 体积云入门 shader。它把天空问题缩小成一
 
 **对照阅读**
 
-#889 Sky001 / 单 pass 体积云入门 shader、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#386 Chill Smoke Orb / 短小的单 pass 体积烟雾球、#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现
+#889 Sky001 / 单 pass 体积云入门 shader、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现、#707 Real time PBR Volumetric Clouds / 实时体积云学习案例
 
 **边界与注意**
 

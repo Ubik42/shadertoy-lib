@@ -71,7 +71,7 @@
 - 难度范围：3-5
 - 角色结构：封顶 23，参考 14，核心 9，案例 1
 - 预览能力：完整可预览 34，媒体缺失 7，视觉可预览 6
-- 整理质量：初次深读 47，二次复查 21，二次审计候选 42
+- 整理质量：初次深读 47，二次复查 22，二次审计候选 42
 
 高频辅助技术：
 
@@ -238,7 +238,7 @@
 
 **对照阅读**
 
-#101 Tree in the wind / 全程序的风中枫树场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#119 English Lane / 无限英式乡间小路场景系统
+#119 English Lane / 无限英式乡间小路场景系统、#101 Tree in the wind / 全程序的风中枫树场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层
 
 **边界与注意**
 
@@ -1312,7 +1312,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 深读：[doc](../../../deep-generated/shaders/fsXXzX-English_Lane.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、曲线_线段距离、SDF_Raymarching、鼠标、Voronoi_Cellular、法线_阴影_AO、体积渲染
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 6；预览 完整可预览
 
@@ -1526,7 +1526,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#726 ValleyRace / 面向速度感的多 pass 程序场景、#6 Rainforest / 程序化山地雨林渲染器、#115 Greek Temple / 程序希腊神庙场景
+#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#726 ValleyRace / 面向速度感的多 pass 程序场景、#6 Rainforest / 程序化山地雨林渲染器、#119 English Lane / 无限英式乡间小路场景系统
 
 **边界与注意**
 

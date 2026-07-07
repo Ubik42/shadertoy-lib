@@ -59,9 +59,9 @@
 | #895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下... | 已深读，建议二次审计（reviewed_visual_and_code_rough_seas_sound） | 一个把 procedural ocean、舷窗 SDF、泡沫/水下特效和 GPU sound 合成在一起的完整场景 shader。视觉上是“船舱里看风暴海面”，工程上则是单 Image 重逻辑 + 独立 sound pass。 | [doc](../../../deep-generated/shaders/DtBGWW-Rough_Seas_Porthole.md) |
 | #898 Even faster procedural ocean / 追求速度的单 pass 程序海面 | 已深读，建议二次审计（reviewed_visual_and_code_fast_procedural_ocean） | 一个追求速度的单 pass 程序海面。它用多层指数正弦波构造高度场，用快速 heightfield raymarch 找交点，再用 Fresnel 反射天空和太阳。适合作海面算法的轻量参考。 | [doc](../../../deep-generated/shaders/3scfD7-Even_faster_procedural_ocean.md) |
 | #589 Malmousque / 多 pass 海岸 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个多 pass 海岸 raymarch shader：预计算物理感天空，在主 pass 中渲染岩石、水面、泡沫、反射折射和景深累积，最后用简单后处理把它调成暖色电影感海岸画面。 | [doc](../../../deep-generated/shaders/fldSRB-Malmousque.md) |
-| #660 Day at the Lake / Nimitz 风格 cyclic noise 湖景 shader | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_lake） | Nimitz 风格 cyclic noise 湖景 shader。它用无 hash 的 cyclic noise 同时生成地形、体积云和水面扰动，通过 Buffer A 渲染天空/山地，Buffer B 预模糊反射，Image pass … | [doc](../../../deep-generated/shaders/wl3czN-Day_at_the_Lake.md) |
 | #661 International Shipping / CC0 折纸船水面 heightmap shader | 已深读，建议二次审计（reviewed_visual_and_code_cc0_water_heightmap） | CC0 折纸船水面 heightmap shader。它用 Buffer A 在 128 帧内渐进生成 Phillips spectrum 波浪高度图，Buffer B 在该 heightmap 上 raycast 水面和折纸船 SDF，… | [doc](../../../deep-generated/shaders/tlXyzr-International_Shipping.md) |
 | #977 Submerge / 水下氛围 shader | 已深读，建议二次审计（reviewed_visual_and_code_submerge_sound_feedback） | Submerge 是一个水下氛围 shader，包含视觉多 buffer 和 Sound pass。Buffer A 用噪声距离场、折射率、雾化和高光建立水体画面，后续用多级 fibonacci_blur() 做柔和 bloom；Soun… | [doc](../../../deep-generated/shaders/NdBBzm-Submerge.md) |
+| #509 Waterworld / 完整的程序化海岸地形 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个完整的程序化海岸地形 shader。它把 heightmap 地形、水面多尺度波、浅深水混合、泡沫粒子和地形阴影组合成可交互水世界。 | [doc](../../../deep-generated/shaders/lsBSWm-Waterworld.md) |
 
 本章学习目标：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 23，参考 10，案例 3，教程 2，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 39，二次复查 7，二次审计候选 33
+- 整理质量：初次深读 39，二次复查 8，二次审计候选 33
 
 高频辅助技术：
 
@@ -487,7 +487,7 @@ Image pass 是主体，包含海面、舷窗和船舱三部分。oceanFundamenta
 - 深读：[doc](../../../deep-generated/shaders/wl3czN-Day_at_the_Lake.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_lake）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_lake）
 - 技术标签：地形、山谷、沙漠与自然场景、云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Blur_Gaussian_Bokeh、色调映射、fBM_多层噪声、Hash_随机
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 3；预览 完整可预览
 

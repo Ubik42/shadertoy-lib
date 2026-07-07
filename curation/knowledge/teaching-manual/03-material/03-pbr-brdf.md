@@ -71,7 +71,7 @@
 - 难度范围：3-5
 - 角色结构：参考 11，教程 7，封顶 1，核心 1
 - 预览能力：完整可预览 15，视觉可预览 5
-- 整理质量：初次深读 20，二次复查 8，二次审计候选 18
+- 整理质量：初次深读 20，二次复查 9，二次审计候选 18
 
 高频辅助技术：
 
@@ -713,7 +713,7 @@ Pseudo Realtime Path Tracing 可作为“少样本伪路径追踪”的工程参
 - 深读：[doc](../../../deep-generated/shaders/Xtt3Wn-Fractal_Cave.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_restricted）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、SDF_Raymarching、纹理采样、色调映射、分形_空间折叠、Hash_随机
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
@@ -737,7 +737,7 @@ Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like 
 
 **对照阅读**
 
-#937 RiverScape / 水体峡湾 progressive path tracer、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#700 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...、#714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果
+#937 RiverScape / 水体峡湾 progressive path tracer、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#700 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...
 
 **边界与注意**
 

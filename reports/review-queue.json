@@ -5,27 +5,27 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 409,
+    "queued_count": 406,
     "p0": 0,
-    "p1": 78,
-    "p2": 331
+    "p1": 73,
+    "p2": 333
   },
   "counts_by_category": {
-    "complex-technique": 301,
-    "multi-pass-feedback": 219,
+    "complex-technique": 298,
+    "multi-pass-feedback": 216,
     "top-200-audit": 200,
-    "second-pass-reviewed": 196,
+    "second-pass-reviewed": 198,
     "preview-capability-gap": 125,
-    "media-runtime-audit": 122,
+    "media-runtime-audit": 121,
     "missing-media": 73,
     "interaction-audit": 63,
-    "rights-risk-review": 35,
+    "rights-risk-review": 33,
     "preview-or-render-issue": 25
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 78,
-    "P2": 331
+    "P1": 73,
+    "P2": 333
   },
   "queue": [
     {
@@ -2891,166 +2891,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "wl3czN",
-      "name": "Day at the Lake",
-      "zh_subtitle": "Nimitz 风格 cyclic noise 湖景 shader",
-      "author": "nimitz",
-      "likes": 147,
-      "sequence": 660,
-      "priority": "P1",
-      "score": 42,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wl3czN",
-      "document_path": "curation/deep-generated/shaders/wl3czN-Day_at_the_Lake.md",
-      "local_folder": "assets/love-top-1000/000147-wl3czN-Day_at_the_Lake",
-      "render_sample": "artifacts/render-samples/wl3czN-Day_at_the_Lake.png",
-      "deep_status": "reviewed_visual_and_code_cc_by_nc_sa_lake",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "cc_by_nc_sa",
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Xtt3Wn",
-      "name": "Fractal Cave",
-      "zh_subtitle": "Fractal Cave 是 iq 的分形洞穴 path tr...",
-      "author": "iq",
-      "likes": 133,
-      "sequence": 781,
-      "priority": "P1",
-      "score": 42,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xtt3Wn",
-      "document_path": "curation/deep-generated/shaders/Xtt3Wn-Fractal_Cave.md",
-      "local_folder": "assets/love-top-1000/000133-Xtt3Wn-Fractal_Cave",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_restricted",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "7lsGRf",
-      "name": "Pistons with Motion Blur",
-      "zh_subtitle": "程序机械 SDF + 真实时间采样运动模糊 + sound p...",
-      "author": "bad_dreams_",
-      "likes": 115,
-      "sequence": 980,
-      "priority": "P1",
-      "score": 42,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/7lsGRf",
-      "document_path": "curation/deep-generated/shaders/7lsGRf-Pistons_with_Motion_Blur.md",
-      "local_folder": "assets/love-top-1000/000115-7lsGRf-Pistons_with_Motion_Blur",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_audio_motion_blur",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "common": 1,
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {
-        "cubemap": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "dtVSzw",
       "name": "Hybrid SDF-Voxel Traversal",
       "zh_subtitle": "混合 SDF 与体素 DDA 的遍历实验",
@@ -3148,101 +2988,6 @@
       "missing_media_inputs": [],
       "rights_flags": [],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "XlB3zV",
-      "name": "Magnetismic",
-      "zh_subtitle": "扭曲磁场感的体积云 shader",
-      "author": "nimitz",
-      "likes": 359,
-      "sequence": 112,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 112).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XlB3zV",
-      "document_path": "curation/deep-generated/shaders/XlB3zV-Magnetismic.md",
-      "local_folder": "assets/love-top-1000/000359-XlB3zV-Magnetismic",
-      "render_sample": "artifacts/render-samples/XlB3zV-Magnetismic.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "postprocessing",
-        "simulation-fluid",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "fsXXzX",
-      "name": "English Lane",
-      "zh_subtitle": "无限英式乡间小路场景系统",
-      "author": "blackjero",
-      "likes": 353,
-      "sequence": 119,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 119).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/fsXXzX",
-      "document_path": "curation/deep-generated/shaders/fsXXzX-English_Lane.md",
-      "local_folder": "assets/love-top-1000/000353-fsXXzX-English_Lane",
-      "render_sample": "artifacts/render-samples/fsXXzX-English_Lane.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 6
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "WdB3Dw",
@@ -20172,6 +19917,54 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "XlB3zV",
+      "name": "Magnetismic",
+      "zh_subtitle": "扭曲磁场感的体积云 shader",
+      "author": "nimitz",
+      "likes": 359,
+      "sequence": 112,
+      "priority": "P2",
+      "score": 16,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 112).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XlB3zV",
+      "document_path": "curation/deep-generated/shaders/XlB3zV-Magnetismic.md",
+      "local_folder": "assets/love-top-1000/000359-XlB3zV-Magnetismic",
+      "render_sample": "artifacts/render-samples/XlB3zV-Magnetismic.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "simulation-fluid",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "4s23zz",
       "name": "Warping - procedural 1",
       "zh_subtitle": "经典二维域扭曲纹理",
@@ -20213,6 +20006,59 @@
         "image": 1
       },
       "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "fsXXzX",
+      "name": "English Lane",
+      "zh_subtitle": "无限英式乡间小路场景系统",
+      "author": "blackjero",
+      "likes": 353,
+      "sequence": 119,
+      "priority": "P2",
+      "score": 16,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 119).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/fsXXzX",
+      "document_path": "curation/deep-generated/shaders/fsXXzX-English_Lane.md",
+      "local_folder": "assets/love-top-1000/000353-fsXXzX-English_Lane",
+      "render_sample": "artifacts/render-samples/fsXXzX-English_Lane.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "interaction-game-ui",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 6
+      },
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"

@@ -84,3 +84,11 @@ Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like 
 - Generated card: `curation/generated/shaders/Xtt3Wn-Fractal_Cave.md`
 - Local folder: `assets/love-top-1000/000133-Xtt3Wn-Fractal_Cave`
 - Thumbnail: `assets/love-top-1000/000133-Xtt3Wn-Fractal_Cave/thumbnail.jpg`
+
+## 二次复查记录
+
+这篇可以作为“从 raymarch 到 path tracing”的桥梁案例。几何 `map` 先用 box SDF 建立大洞穴，再对 xz 做周期重复，循环 7 次把坐标扰动、mod、abs 和 max/min 切割组合成扭曲 Menger 结构。它说明分形洞穴的复杂度主要来自重复和切割规则，不是来自大量独立模型。
+
+照明是它真正高级的部分。`calculateColor` 每帧只给每个像素打一条随机路径，但最多做 4 次 bounce：第一跳求直接太阳和天空可见性，后续用 `cosineDirection` 做漫反射半球采样，或用反射方向加 `uniformVector` 做粗糙反射。Buffer A 把每帧样本累加到上一帧，Image pass 用 `1+iFrame` 归一化，所以画面从噪点逐渐收敛。这是非常清楚的 Monte Carlo 教学结构。
+
+洞穴光束不是完整体积积分，而是在主路径距离内随机取 5 个点，调用 `shadow(pos, sunDir)` 得到太阳可见性，再把结果平方后加到 radiance 里。这个近似很适合教学：少量 shadow-driven 体积样本就能给暗洞穴增加尘雾光柱。手册中应把它放在“分形 SDF + temporal accumulation + 简化体积光”的交叉位置，并清楚标注只能总结机制和学习，不适合作可复用代码来源。
