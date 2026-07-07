@@ -35,14 +35,14 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #240 Kerr Newman Black Hole / 以 Kerr-Newman 时空为核心的实时黑洞渲染器 | 已深读，可直接学习（reviewed_visual_and_code） | 一个以 Kerr-Newman 时空为核心的实时黑洞渲染器。它用 RK4 积分追踪弯曲时空中的光线，结合吸积盘体积采样、Kepler 运动、温度颜色、Doppler/引力红移、光子环增强、星空背景和 HDR bloom，生成接近物理解释的… | [doc](../../../deep-generated/shaders/wXdfzj-Kerr_Newman_Black_Hole.md) |
-| #814 Orbital Flights / 太空、星云或天体视觉效果 | 已深读，可直接学习（reviewed_visual_and_code） | Orbital Flights 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / fold… | [doc](../../../deep-generated/shaders/4lVGRy-Orbital_Flights.md) |
-| #749 Protoplanet / 程序 crater 行星 | 已深读，可直接学习（reviewed_visual_and_code_crater_planet_buffer） | 一个程序 crater 行星。Buffer A 预计算球面高度贴图，把多尺度撞击坑和 FBM 存成可复用 height map；Image pass 对球体求交、读取高度扰动法线，再用光照和早期热色项渲染原行星。 | [doc](../../../deep-generated/shaders/XsGBDt-Protoplanet.md) |
-| #916 Night's Backbone / 纯程序化银河生成样本 | 已深读，可直接学习（reviewed_visual_and_code_galactic_backbone_kaliset） | 一个纯程序化银河生成样本。它把 Kaliset 折叠分形当作星点密度源，再用 fbm 和屏幕空间带状遮罩做星云尘埃，适合学习“分形细节 + 大尺度云带”的组合方式。 | [doc](../../../deep-generated/shaders/fdyfDm-Night_s_Backbone.md) |
-| #158 Tiny Planet Clouds / 球面地形与体积云结合的 tiny planet shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个球面地形与体积云结合的 tiny planet shader。它把星球看成带高度噪声的球体，把云看成包裹星球的体积壳层，用 Beer-Lambert 体积积分累积云的遮挡与亮度，再把地形、水面、云影和背景合成为可旋转的小行星画面。 | [doc](../../../deep-generated/shaders/ldyXRw-Tiny_Planet_Clouds.md) |
-| #685 No Man's Starfield / 程序化星图飞行 shader | 已深读，可直接学习（reviewed_visual_and_code_mit_component） | No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺噪声纹理，再沿视线遍历 3D chunk grid，用噪声和 hash 决定每个 chunk 是否含星星或黑洞，并以解析方式绘制星核、辉光、黑洞扭曲和… | [doc](../../../deep-generated/shaders/MtcGDf-No_Man_s_Starfield.md) |
-| #821 Kepler 256o / 解析球体行星渲染样本 | 已深读，可直接学习（reviewed_visual_and_code_kepler_planet_cc0） | 一个解析球体行星渲染样本。它适合学习行星纹理合成、双恒星光照、背景星空、简单大气边缘和水面反射的组合方式。 | [doc](../../../deep-generated/shaders/XsjGRd-Kepler_256o.md) |
-| #59 Gargantua With HDR Bloom / 四 pass 的 Gargantua 黑洞复刻 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个四 pass 的 Gargantua 黑洞复刻 shader。它用迭代引力透镜近似弯曲射线，采样噪声吸积盘和 haze，再通过 temporal AA、分层 HDR bloom、横纵向模糊和 bicubic 合成得到强烈发光的电影式黑… | [doc](../../../deep-generated/shaders/lstSRS-Gargantua_With_HDR_Bloom.md) |
+| #240 Kerr Newman Black Hole / 以 Kerr-Newman 时空为核心的实时黑洞渲染器 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个以 Kerr-Newman 时空为核心的实时黑洞渲染器。它用 RK4 积分追踪弯曲时空中的光线，结合吸积盘体积采样、Kepler 运动、温度颜色、Doppler/引力红移、光子环增强、星空背景和 HDR bloom，生成接近物理解释的… | [doc](../../../deep-generated/shaders/wXdfzj-Kerr_Newman_Black_Hole.md) |
+| #814 Orbital Flights / 太空、星云或天体视觉效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | Orbital Flights 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / fold… | [doc](../../../deep-generated/shaders/4lVGRy-Orbital_Flights.md) |
+| #749 Protoplanet / 程序 crater 行星 | 已深读，建议二次审计（reviewed_visual_and_code_crater_planet_buffer） | 一个程序 crater 行星。Buffer A 预计算球面高度贴图，把多尺度撞击坑和 FBM 存成可复用 height map；Image pass 对球体求交、读取高度扰动法线，再用光照和早期热色项渲染原行星。 | [doc](../../../deep-generated/shaders/XsGBDt-Protoplanet.md) |
+| #916 Night's Backbone / 纯程序化银河生成样本 | 已深读，建议二次审计（reviewed_visual_and_code_galactic_backbone_kaliset） | 一个纯程序化银河生成样本。它把 Kaliset 折叠分形当作星点密度源，再用 fbm 和屏幕空间带状遮罩做星云尘埃，适合学习“分形细节 + 大尺度云带”的组合方式。 | [doc](../../../deep-generated/shaders/fdyfDm-Night_s_Backbone.md) |
+| #158 Tiny Planet Clouds / 球面地形与体积云结合的 tiny planet shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个球面地形与体积云结合的 tiny planet shader。它把星球看成带高度噪声的球体，把云看成包裹星球的体积壳层，用 Beer-Lambert 体积积分累积云的遮挡与亮度，再把地形、水面、云影和背景合成为可旋转的小行星画面。 | [doc](../../../deep-generated/shaders/ldyXRw-Tiny_Planet_Clouds.md) |
+| #685 No Man's Starfield / 程序化星图飞行 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit_component） | No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺噪声纹理，再沿视线遍历 3D chunk grid，用噪声和 hash 决定每个 chunk 是否含星星或黑洞，并以解析方式绘制星核、辉光、黑洞扭曲和… | [doc](../../../deep-generated/shaders/MtcGDf-No_Man_s_Starfield.md) |
+| #821 Kepler 256o / 解析球体行星渲染样本 | 已深读，建议二次审计（reviewed_visual_and_code_kepler_planet_cc0） | 一个解析球体行星渲染样本。它适合学习行星纹理合成、双恒星光照、背景星空、简单大气边缘和水面反射的组合方式。 | [doc](../../../deep-generated/shaders/XsjGRd-Kepler_256o.md) |
+| #59 Gargantua With HDR Bloom / 四 pass 的 Gargantua 黑洞复刻 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个四 pass 的 Gargantua 黑洞复刻 shader。它用迭代引力透镜近似弯曲射线，采样噪声吸积盘和 haze，再通过 temporal AA、分层 HDR bloom、横纵向模糊和 bicubic 合成得到强烈发光的电影式黑… | [doc](../../../deep-generated/shaders/lstSRS-Gargantua_With_HDR_Bloom.md) |
 
 ### 横向比较顺序
 
@@ -52,11 +52,16 @@
 - 空间重复、镜像、折叠与分形距离估计：4 个。先读 #916 Night's Backbone / 纯程序化银河生成样本、#7 Star Nest / 体积化的 kaliset 分形星云 shader、#160 Galaxy of Universes / 极简的分形星系 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 多 Pass 管线、反馈 Buffer 与时间累积：3 个。先读 #749 Protoplanet / 程序 crater 行星、#59 Gargantua With HDR Bloom / 四 pass 的 Gargantua 黑洞复刻 shader、#365 Jupiter and Io / billboard 行星渲染示例，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批补写重点
+### 下一批二次审计重点
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #472 Nebula Explained / 极短的反馈式体积星云 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个极短的反馈式体积星云 shader。它把 volume 噪声与 dot(sin(pos), cos(pos.yzx)) 组合成空间密度，用 100 步沿射线累积，再把上帧颜色错通道反馈形成色差拖尾。 | [doc](../../../deep-generated/shaders/DlySDD-Nebula_Explained.md) |
+| #749 Protoplanet / 程序 crater 行星 | 已深读，建议二次审计（reviewed_visual_and_code_crater_planet_buffer） | 一个程序 crater 行星。Buffer A 预计算球面高度贴图，把多尺度撞击坑和 FBM 存成可复用 height map；Image pass 对球体求交、读取高度扰动法线，再用光照和早期热色项渲染原行星。 | [doc](../../../deep-generated/shaders/XsGBDt-Protoplanet.md) |
+| #916 Night's Backbone / 纯程序化银河生成样本 | 已深读，建议二次审计（reviewed_visual_and_code_galactic_backbone_kaliset） | 一个纯程序化银河生成样本。它把 Kaliset 折叠分形当作星点密度源，再用 fbm 和屏幕空间带状遮罩做星云尘埃，适合学习“分形细节 + 大尺度云带”的组合方式。 | [doc](../../../deep-generated/shaders/fdyfDm-Night_s_Backbone.md) |
+| #158 Tiny Planet Clouds / 球面地形与体积云结合的 tiny planet shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个球面地形与体积云结合的 tiny planet shader。它把星球看成带高度噪声的球体，把云看成包裹星球的体积壳层，用 Beer-Lambert 体积积分累积云的遮挡与亮度，再把地形、水面、云影和背景合成为可旋转的小行星画面。 | [doc](../../../deep-generated/shaders/ldyXRw-Tiny_Planet_Clouds.md) |
+| #685 No Man's Starfield / 程序化星图飞行 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit_component） | No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺噪声纹理，再沿视线遍历 3D chunk grid，用噪声和 hash 决定每个 chunk 是否含星星或黑洞，并以解析方式绘制星核、辉光、黑洞扭曲和… | [doc](../../../deep-generated/shaders/MtcGDf-No_Man_s_Starfield.md) |
+| #821 Kepler 256o / 解析球体行星渲染样本 | 已深读，建议二次审计（reviewed_visual_and_code_kepler_planet_cc0） | 一个解析球体行星渲染样本。它适合学习行星纹理合成、双恒星光照、背景星空、简单大气边缘和水面反射的组合方式。 | [doc](../../../deep-generated/shaders/XsjGRd-Kepler_256o.md) |
+| #59 Gargantua With HDR Bloom / 四 pass 的 Gargantua 黑洞复刻 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个四 pass 的 Gargantua 黑洞复刻 shader。它用迭代引力透镜近似弯曲射线，采样噪声吸积盘和 haze，再通过 temporal AA、分层 HDR bloom、横纵向模糊和 bicubic 合成得到强烈发光的电影式黑… | [doc](../../../deep-generated/shaders/lstSRS-Gargantua_With_HDR_Bloom.md) |
 
 本章学习目标：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
@@ -66,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 28，案例 8，封顶 3，参考 1
 - 预览能力：完整可预览 26，视觉可预览 9，媒体缺失 5
-- 整理质量：已深读 39，结构化草稿 0，其他生成/未知 1
+- 整理质量：初次深读 40，二次复查 17，二次审计候选 39
 
 高频辅助技术：
 
@@ -194,7 +199,7 @@
 - 深读：[doc](../../../deep-generated/shaders/wXdfzj-Kerr_Newman_Black_Hole.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：5 / 封顶，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 4，image 1；input buffer 10，keyboard 2；预览 视觉可预览
 
@@ -232,7 +237,7 @@ Buffer A 是核心，接近 1800 行。它声明自己是 Kerr-Newman 时空实�
 - 深读：[doc](../../../deep-generated/shaders/4lVGRy-Orbital_Flights.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、鼠标、纹理采样、Bloom_Glow
 - Pass/Input：pass image 1；input keyboard 1，texture 1；预览 视觉可预览
 
@@ -270,7 +275,7 @@ Orbital Flights 是一个太空、星云或天体视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/XsGBDt-Protoplanet.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_crater_planet_buffer）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_crater_planet_buffer）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪：海面、地形与单值表面、Hash、随机、噪声与 fBM、高度场追踪、SDF_Raymarching、鼠标、纹理采样、fBM_多层噪声
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
@@ -308,7 +313,7 @@ Orbital Flights 是一个太空、星云或天体视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/fdyfDm-Night_s_Backbone.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_galactic_backbone_kaliset）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_galactic_backbone_kaliset）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、Hash、随机、噪声与 fBM、云、雾、烟与体积积分、鼠标、fBM_多层噪声、分形_空间折叠、Hash_随机、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -346,7 +351,7 @@ Orbital Flights 是一个太空、星云或天体视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/ldyXRw-Tiny_Planet_Clouds.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、地形、山谷、沙漠与自然场景、水体与海面、高度场追踪、SDF_Raymarching、鼠标、纹理采样、fBM_多层噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -384,7 +389,7 @@ Orbital Flights 是一个太空、星云或天体视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/MtcGDf-No_Man_s_Starfield.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mit_component）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_mit_component）
 - 技术标签：体素、网格遍历与离散空间、Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、SDF_Raymarching、体素_网格遍历、Bloom_Glow、Hash_随机
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -422,7 +427,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 - 深读：[doc](../../../deep-generated/shaders/XsjGRd-Kepler_256o.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_kepler_planet_cc0）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_kepler_planet_cc0）
 - 技术标签：相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、纹理采样、Bloom_Glow、Hash_随机
 - Pass/Input：pass image 1；input texture 4；预览 完整可预览
 
@@ -460,7 +465,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 - 深读：[doc](../../../deep-generated/shaders/lstSRS-Gargantua_With_HDR_Bloom.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：5 / 封顶，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、抗锯齿、Bloom_Glow、Blur_Gaussian_Bokeh、Domain Warping
 - Pass/Input：pass buffer 4，image 1；input buffer 8，texture 2；预览 完整可预览
 
@@ -498,7 +503,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 - 深读：[doc](../../../deep-generated/shaders/lt3XDM-Tiny_Planet_Earth.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、高度场追踪、SDF_Raymarching、Cubemap、Bloom_Glow
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 5，cubemap 1；预览 完整可预览
 
@@ -574,7 +579,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 - 深读：[doc](../../../deep-generated/shaders/MsVXWW-Dusty_nebula_4.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、解析几何求交、键盘、麦克风_摄像头、纹理采样、色调映射、Hash_随机
 - Pass/Input：pass image 1；input keyboard 1，texture 1；预览 视觉可预览
 
@@ -612,7 +617,7 @@ SpiralNoiseC 是主要噪声来源：它反复叠加旋转后的 sin/cos 波，�
 - 深读：[doc](../../../deep-generated/shaders/XsfGzH-Star_Nursery.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、音乐 FFT、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 2，musicstream 1，volume 1；预览 媒体缺失
 
@@ -650,7 +655,7 @@ SpiralNoiseC 是主要噪声来源：它反复叠加旋转后的 sin/cos 波，�
 - 深读：[doc](../../../deep-generated/shaders/XXjSRc-Jupiter_and_Io.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、Bloom_Glow、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass buffer 2，common 1，image 1；input texture 5，buffer 3；预览 完整可预览
 
@@ -687,7 +692,7 @@ SpiralNoiseC 是主要噪声来源：它反复叠加旋转后的 sin/cos 波，�
 - 深读：[doc](../../../deep-generated/shaders/ltj3zR-_NV15_Impact.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 封顶，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：音频、鼠标、键盘与交互控制、火焰、极光、闪电、等离子与能量线、复刻、致敬、完整 demo 与工程案例、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、Bloom_Glow、fBM_多层噪声
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -724,7 +729,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 - 深读：[doc](../../../deep-generated/shaders/llj3zV-Gas_Giant_.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、Cubemap、鼠标、纹理采样
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -762,7 +767,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 - 深读：[doc](../../../deep-generated/shaders/4lGGRG-Cartoon_Galaxy.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、SDF_Raymarching、鼠标、纹理采样、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
@@ -799,7 +804,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 - 深读：[doc](../../../deep-generated/shaders/tsBXW3-Black_hole_with_accretion_disk.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、纹理、Cubemap、视频与外部媒体、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、鼠标、纹理采样、抗锯齿、Bloom_Glow
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -836,7 +841,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 - 深读：[doc](../../../deep-generated/shaders/4lfSzS-Awesome_star.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、Bloom_Glow、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -874,7 +879,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 - 深读：[doc](../../../deep-generated/shaders/lsyXDK-Type_2_Supernova.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、麦克风_摄像头、音乐 FFT、Bloom_Glow
 - Pass/Input：pass image 1；input texture 2，keyboard 1；预览 视觉可预览
 
@@ -912,7 +917,7 @@ Type 2 Supernova 是一个太空、星云或天体视觉效果。代码结构属
 - 深读：[doc](../../../deep-generated/shaders/4fsXDj-Space_Orb.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_stylized_space_orb）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_stylized_space_orb）
 - 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、纹理采样、抗锯齿、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 1，texture 1；预览 完整可预览
 
@@ -950,7 +955,7 @@ Type 2 Supernova 是一个太空、星云或天体视觉效果。代码结构属
 - 深读：[doc](../../../deep-generated/shaders/4dtSzX-Aurora_Explorer_re_.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、鼠标、纹理采样
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2，keyboard 1；预览 视觉可预览
 
@@ -988,7 +993,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 - 深读：[doc](../../../deep-generated/shaders/XlfGRj-Star_Nest.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、云、雾、烟与体积积分、SDF_Raymarching、鼠标、分形_空间折叠、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1025,7 +1030,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 - 深读：[doc](../../../deep-generated/shaders/lty3Rt-Pegasus_Galaxy.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、性能、压缩表达、Code Golf 与 Demoscene 技巧、音乐 FFT、CRT_Glitch_扫描线、fBM_多层噪声、Value_Perlin_Simplex 噪声、体积渲染、依赖音频
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -1063,7 +1068,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 - 深读：[doc](../../../deep-generated/shaders/DldXDX-Sunrise_on_saturn.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射、法线_阴影_AO
 - Pass/Input：pass buffer 2，image 1；input buffer 3；预览 完整可预览
 
@@ -1100,7 +1105,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 - 深读：[doc](../../../deep-generated/shaders/stBcW1-Stars_and_galaxy.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、坐标系统、时间驱动与调色、纹理采样、色调映射、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1138,7 +1143,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 - 深读：[doc](../../../deep-generated/shaders/MdtGRl-Protoplanetary_disk.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、键盘、纹理采样、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input keyboard 1，texture 1；预览 视觉可预览
 
@@ -1176,7 +1181,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 - 深读：[doc](../../../deep-generated/shaders/MdKXzc-Supernova_remnant.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、解析几何求交、键盘、麦克风_摄像头、纹理采样、色调映射、fBM_多层噪声
 - Pass/Input：pass image 1；input texture 2，keyboard 1；预览 视觉可预览
 
@@ -1214,17 +1219,17 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 - 深读：[doc](../../../deep-generated/shaders/DlySDD-Nebula_Explained.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 案例，优先级 89
-- 整理质量：生成记录，待确认深度（reviewed_code_local_preview_issue）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、SDF_Raymarching、纹理采样、色散_RGB Shift、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1，volume 1；预览 完整可预览
 
 **为什么读它**
 
-一个极短的反馈式体积星云 shader。它把 volume 噪声与 dot(sin(pos), cos(pos.yzx)) 组合成空间密度，用 100 步沿射线累积，再把上帧颜色错通道反馈形成色差拖尾。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个极短的反馈式体积星云 shader。它把 volume 噪声与 dot(sin(pos), cos(pos.yzx)) 组合成空间密度，用 100 步沿射线累积，再把上帧颜色错通道反馈形成色差拖尾。
 
 **做法拆解**
 
-两 pass：Image 只显示 Buffer A，color = texture(iChannel0, coord/res.xy)。Buffer A 才是主体，它有三个输入：上帧 Buffer A、一个 volume 噪声、一个 2D 随机纹理。开头 color = vec4(0, texture(iChannel0, coord/res.xy)/.7) 把上帧内容衰减并错位到后续通道，用很少代码制造 chromatic feedback。 主循环固定 100 步。每步用随机纹理给起点加一点抖动，沿视线 dir 取样 pos，再用 pos.xz *= mat2(cos(iTime*.1 + asin(vec4(0,1,-1,0)))) 做紧凑的 y 轴旋转。亮度累积到红通道：分母是 abs(texture(iChannel1,pos*.1).r + dot(sin(pos), cos(pos.yzx)))，也就是 3D 噪声体加 gyroid-like 三角周期场，越接近零越亮。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/后处理/色散_RGB Shift 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+两 pass：Image 只显示 Buffer A，color = texture(iChannel0, coord/res.xy)。Buffer A 才是主体，它有三个输入：上帧 Buffer A、一个 volume 噪声、一个 2D 随机纹理。开头 color = vec4(0, texture(iChannel0, coord/res.xy)/.7) 把上帧内容衰减并错位到后续通道，用很少代码制造 chromatic feedback。 主循环固定 100 步。每步用随机纹理给起点加一点抖动，沿视线 dir 取样 pos，再用 pos.xz *= mat2(cos(iTime*.1 + asin(vec4(0,1,-1,0)))) 做紧凑的 y 轴旋转。亮度累积到红通道：分母是 abs(texture(iChannel1,pos*.1).r + dot(sin(pos), cos(pos.yzx)))，也就是 3D 噪声体加 gyroid-like 三角周期场，越接近零越亮。
 
 **独特亮点**
 
@@ -1246,17 +1251,13 @@ code-golf 场景常把“噪声 + gyroid + 反比分母”压成一行来生成�
 - 代码高尔夫写法可读性低，很多构造依赖 GLSL 构造器和隐式类型细节。
 - 画面强依赖外部 3D volume 噪声，不能仅靠源码完整复现。
 
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/后处理/色散_RGB Shift 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
-
 ### #965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理
 
 - 原站：https://www.shadertoy.com/view/Ms3czX
 - 深读：[doc](../../../deep-generated/shaders/Ms3czX-galaxy_spirals_ellipmod_Perlin.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、音乐 FFT、纹理采样
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1，texture 1；预览 视觉可预览
 
@@ -1294,7 +1295,7 @@ galaxy spirals: ellipmod +Perlin 是一个程序化水体或海面效果。代�
 - 深读：[doc](../../../deep-generated/shaders/llj3Rz-_NV15_Space_Curvature.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、SDF 基元、布尔组合与 Raymarching、解析几何求交、SDF_Raymarching、Sound Pass 合成声音、纹理采样、Bloom_Glow、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1，sound 1；input texture 3；预览 完整可预览
 
@@ -1332,7 +1333,7 @@ Image pass 加一个 Sound pass。Image 里有两套求交：球体用解析 shp
 - 深读：[doc](../../../deep-generated/shaders/Xsl3zX-galaxy3.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、键盘、纹理采样、Value_Perlin_Simplex 噪声、体积渲染、依赖外部媒体、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input texture 2，keyboard 1；预览 视觉可预览
 
@@ -1370,7 +1371,7 @@ Image pass 加一个 Sound pass。Image 里有两套求交：球体用解析 shp
 - 深读：[doc](../../../deep-generated/shaders/MdXSzS-Galaxy_of_Universes.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_fractal_galaxy_energy_accumulation）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fractal_galaxy_energy_accumulation）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、音频、鼠标、键盘与交互控制、音乐 FFT、分形_空间折叠、体积渲染、依赖音频、依赖外部媒体、缺失媒体资源
 - Pass/Input：pass buffer 1，image 1；input musicstream 1；预览 媒体缺失
 
@@ -1408,7 +1409,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 - 深读：[doc](../../../deep-generated/shaders/MllSDX-Dying_Universe.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：相机射线与解析几何求交、音频、鼠标、键盘与交互控制、曲线_线段距离、SDF_Raymarching、音乐 FFT、色调映射、Hash_随机、路径追踪
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -1446,7 +1447,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 - 深读：[doc](../../../deep-generated/shaders/4dXGR4-Main_Sequence_Star.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 87
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、纹理采样、Value_Perlin_Simplex 噪声、体积渲染、依赖音频
 - Pass/Input：pass image 1；input music 1，texture 1；预览 完整可预览
 
@@ -1484,7 +1485,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 - 深读：[doc](../../../deep-generated/shaders/sldGDf-in_space.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：2 / 核心，优先级 87
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_polar_space_lines_planet_horizon_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_polar_space_lines_planet_horizon_deep）
 - 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、抗锯齿、Bloom_Glow、色调映射、fBM_多层噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1522,7 +1523,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 - 深读：[doc](../../../deep-generated/shaders/4tjSDt-Warp_Speed_2.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、音频、鼠标、键盘与交互控制、SDF_Raymarching、麦克风_摄像头、音乐 FFT、视频输入、Domain Warping、分形_空间折叠
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -1560,7 +1561,7 @@ Warp Speed 2 是一个太空、星云或天体视觉效果。代码结构属于 
 - 深读：[doc](../../../deep-generated/shaders/XdjXDy-BlackHole.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_naive_gravity_bent_blackhole_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_naive_gravity_bent_blackhole_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、鼠标、纹理采样、Bloom_Glow、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
@@ -1598,7 +1599,7 @@ Warp Speed 2 是一个太空、星云或天体视觉效果。代码结构属于 
 - 深读：[doc](../../../deep-generated/shaders/XX3fDH-Starship_reentry.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：2 / 案例，优先级 85
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_screen_space_reentry_streaks_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_screen_space_reentry_streaks_deep）
 - 技术标签：火焰、极光、闪电、等离子与能量线、Hash、随机、噪声与 fBM、SDF_Raymarching、Blur_Gaussian_Bokeh、色调映射、fBM_多层噪声、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1636,7 +1637,7 @@ Starship_reentry 是一个屏幕空间高速光轨 shader。它没有真实飞�
 - 深读：[doc](../../../deep-generated/shaders/MslGWN-Simplicity_Galaxy.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 84
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、音频、鼠标、键盘与交互控制、音乐 FFT、分形_空间折叠、Hash_随机、体积渲染、依赖音频、可完整预览
 - Pass/Input：pass image 1；input music 1；预览 完整可预览
 
@@ -1674,7 +1675,7 @@ Starship_reentry 是一个屏幕空间高速光轨 shader。它没有真实飞�
 - 深读：[doc](../../../deep-generated/shaders/4ddSDS-Fur_Space_3.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：1 / 案例，优先级 82
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_repeated_fur_space_volume_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_repeated_fur_space_volume_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、SDF_Raymarching、体积渲染、可完整预览、依赖 Volume 资源
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

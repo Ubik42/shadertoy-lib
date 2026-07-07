@@ -35,14 +35,14 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo | 已深读，可直接学习（reviewed_visual_and_code_analytic_2d_lighting） | 一个 2D 解析直接光照和软阴影 demo。它把所有线段端点按角度排序，对每个角区间判断首个遮挡/发光线段，再解析积分天空光和 area line light，Buffer A 让线段端点可拖动。 | [doc](../../../deep-generated/shaders/dlcXR4-Analytic_Direct_Lighting.md) |
+| #799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo | 已深读，建议二次审计（reviewed_visual_and_code_analytic_2d_lighting） | 一个 2D 解析直接光照和软阴影 demo。它把所有线段端点按角度排序，对每个角区间判断首个遮挡/发光线段，再解析积分天空光和 area line light，Buffer A 让线段端点可拖动。 | [doc](../../../deep-generated/shaders/dlcXR4-Analytic_Direct_Lighting.md) |
 | #263 Soft Shadow Variation / raymarch 软阴影算法对照 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 raymarch 软阴影算法对照 shader。它用重复盒子和平面构造简单测试场景，在传统 h/(w*t) 阴影估计和 Sebastian Aaltonen 的三角修正版之间切换，用长投影展示改进后的软阴影质量。 | [doc](../../../deep-generated/shaders/lsKcDD-Soft_Shadow_Variation.md) |
-| #426 GLSL smallpt / GLSL 版 smallpt path tracer | 已深读，可直接学习（reviewed_visual_and_code） | 一个 GLSL 版 smallpt path tracer。它用解析 sphere 场景构造 Cornell box，在 buffer 中进行多材质路径追踪并跨帧累积样本，Image pass 只负责 gamma 校正显示。 | [doc](../../../deep-generated/shaders/4sfGDB-GLSL_smallpt.md) |
-| #198 Screen Space Horizon GI / 基于屏幕空间 horizon integral 的多反弹 GI... | 已深读，可直接学习（reviewed_visual_and_code_screen_space_horizon_gi） | 一个基于屏幕空间 horizon integral 的多反弹 GI shader。它先生成 G-buffer，再沿屏幕方向用 32-bit bitmask 累积可见 horizon 角度贡献，最后通过重投影、双边/自适应空间滤波和时域累积… | [doc](../../../deep-generated/shaders/dsGBzW-Screen_Space_Horizon_GI.md) |
-| #250 Path traced GI / 多 buffer path traced GI 实验 | 已深读，可直接学习（reviewed_visual_and_code_path_traced_gi_reprojection） | 一个多 buffer path traced GI 实验。它把命中位置、间接光重投影、直接光/体积雾合成和最终 DOF/bloom 分成不同 pass，只对 GI 部分做历史累积，以避免整个画面被时域混合拖糊。它适合学习“世界空间 hit… | [doc](../../../deep-generated/shaders/Wt3XRX-Path_traced_GI.md) |
-| #310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学... | 已深读，可直接学习（reviewed_visual_and_code_restricted） | 一个渐进式 Monte Carlo/path tracing 教学 shader。它用 SDF sphere tracing 找交点，用随机半球方向做多次反弹，并把每帧的一条路径累积到 buffer 中，最终在 image pass 里平… | [doc](../../../deep-generated/shaders/MsdGzl-Basic_Montecarlo.md) |
-| #475 stochastic path tracer v1 / 教学型随机路径追踪器 | 已深读，可直接学习（reviewed_visual_and_code） | 一个教学型随机路径追踪器。它把解析球体和 SDF 水面放在同一场景里，支持反射、折射、滤色、简单体散射和环境贴图，并通过 Buffer A progressive accumulation 降噪。 | [doc](../../../deep-generated/shaders/4ddcRn-stochastic_path_tracer_v1.md) |
-| #823 Sphere - occlusion / 解析球体环境遮蔽教学 shader | 已深读，可直接学习（reviewed_visual_and_code_analytic_sphere_ambient_occlusion_deep） | 一个解析球体环境遮蔽教学 shader。它在同一场景中渲染白色球体和平面，屏幕左侧用 256 条随机半球射线估计 AO，右侧用球体立体角解析公式直接计算 AO。分界线可以用鼠标移动，帮助比较采样噪声和解析平滑结果。 在学习地图里，它是“把… | [doc](../../../deep-generated/shaders/4djSDy-Sphere_-_occlusion.md) |
+| #426 GLSL smallpt / GLSL 版 smallpt path tracer | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 GLSL 版 smallpt path tracer。它用解析 sphere 场景构造 Cornell box，在 buffer 中进行多材质路径追踪并跨帧累积样本，Image pass 只负责 gamma 校正显示。 | [doc](../../../deep-generated/shaders/4sfGDB-GLSL_smallpt.md) |
+| #198 Screen Space Horizon GI / 基于屏幕空间 horizon integral 的多反弹 GI... | 已深读，已有二次复查记录（reviewed_visual_and_code_screen_space_horizon_gi） | 一个基于屏幕空间 horizon integral 的多反弹 GI shader。它先生成 G-buffer，再沿屏幕方向用 32-bit bitmask 累积可见 horizon 角度贡献，最后通过重投影、双边/自适应空间滤波和时域累积… | [doc](../../../deep-generated/shaders/dsGBzW-Screen_Space_Horizon_GI.md) |
+| #220 Radiance Cascades 3D / 把 Radiance Cascades 思路扩展到 3D 的实... | 已深读，已有二次复查记录（reviewed_code_preview_limited） | 一个把 Radiance Cascades 思路扩展到 3D 的实时全局光照实验。它用 cubemap pass 存储多级方向探针，再在主画面中把探针间接光、太阳直射、材质和反射合并，用 shader 展示多次反弹光照的近似方案。 | [doc](../../../deep-generated/shaders/X3XfRM-Radiance_Cascades_3D.md) |
+| #250 Path traced GI / 多 buffer path traced GI 实验 | 已深读，已有二次复查记录（reviewed_visual_and_code_path_traced_gi_reprojection） | 一个多 buffer path traced GI 实验。它把命中位置、间接光重投影、直接光/体积雾合成和最终 DOF/bloom 分成不同 pass，只对 GI 部分做历史累积，以避免整个画面被时域混合拖糊。它适合学习“世界空间 hit… | [doc](../../../deep-generated/shaders/Wt3XRX-Path_traced_GI.md) |
+| #310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学... | 已深读，建议二次审计（reviewed_visual_and_code_restricted） | 一个渐进式 Monte Carlo/path tracing 教学 shader。它用 SDF sphere tracing 找交点，用随机半球方向做多次反弹，并把每帧的一条路径累积到 buffer 中，最终在 image pass 里平… | [doc](../../../deep-generated/shaders/MsdGzl-Basic_Montecarlo.md) |
+| #475 stochastic path tracer v1 / 教学型随机路径追踪器 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个教学型随机路径追踪器。它把解析球体和 SDF 水面放在同一场景里，支持反射、折射、滤色、简单体散射和环境贴图，并通过 Buffer A progressive accumulation 降噪。 | [doc](../../../deep-generated/shaders/4ddcRn-stochastic_path_tracer_v1.md) |
 
 ### 横向比较顺序
 
@@ -51,11 +51,16 @@
 - SDF 基元、布尔组合与 Raymarching：3 个。先读 #263 Soft Shadow Variation / raymarch 软阴影算法对照 shader、#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...、#75 Wet stone / 程序化湿石材质/形体 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Hash、随机、噪声与 fBM：1 个。先读 #209 Bumped Sinusoidal Warp / 正弦反馈 warp 的 bump mapped 平面 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批补写重点
+### 下一批二次审计重点
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #220 Radiance Cascades 3D / 把 Radiance Cascades 思路扩展到 3D 的实... | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个把 Radiance Cascades 思路扩展到 3D 的实时全局光照实验。它用 cubemap pass 存储多级方向探针，再在主画面中把探针间接光、太阳直射、材质和反射合并，用 shader 展示多次反弹光照的近似方案。 | [doc](../../../deep-generated/shaders/X3XfRM-Radiance_Cascades_3D.md) |
+| #799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo | 已深读，建议二次审计（reviewed_visual_and_code_analytic_2d_lighting） | 一个 2D 解析直接光照和软阴影 demo。它把所有线段端点按角度排序，对每个角区间判断首个遮挡/发光线段，再解析积分天空光和 area line light，Buffer A 让线段端点可拖动。 | [doc](../../../deep-generated/shaders/dlcXR4-Analytic_Direct_Lighting.md) |
+| #426 GLSL smallpt / GLSL 版 smallpt path tracer | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 GLSL 版 smallpt path tracer。它用解析 sphere 场景构造 Cornell box，在 buffer 中进行多材质路径追踪并跨帧累积样本，Image pass 只负责 gamma 校正显示。 | [doc](../../../deep-generated/shaders/4sfGDB-GLSL_smallpt.md) |
+| #475 stochastic path tracer v1 / 教学型随机路径追踪器 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个教学型随机路径追踪器。它把解析球体和 SDF 水面放在同一场景里，支持反射、折射、滤色、简单体散射和环境贴图，并通过 Buffer A progressive accumulation 降噪。 | [doc](../../../deep-generated/shaders/4ddcRn-stochastic_path_tracer_v1.md) |
+| #310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学... | 已深读，建议二次审计（reviewed_visual_and_code_restricted） | 一个渐进式 Monte Carlo/path tracing 教学 shader。它用 SDF sphere tracing 找交点，用随机半球方向做多次反弹，并把每帧的一条路径累积到 buffer 中，最终在 image pass 里平… | [doc](../../../deep-generated/shaders/MsdGzl-Basic_Montecarlo.md) |
+| #620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景 | 已深读，建议二次审计（reviewed_visual_and_code） | Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析球体/盒体求交、程序化 emissive 方格、多跳粗糙反射和 temporal accumulation 生成彩色全局光照，再用深度场景深和硬件 blo… | [doc](../../../deep-generated/shaders/DstcWn-Raytraced_Rolling_Ball.md) |
+| #407 More spheres / 简单但完整的彩球 path tracer | 已深读，建议二次审计（reviewed_visual_and_code） | 一个简单但完整的彩球 path tracer。它用解析球/平面求交生成大量随机球体，结合 DOF、motion blur、余弦半球采样和多次反弹，展示 path tracing 基础效果。 | [doc](../../../deep-generated/shaders/lsX3DH-More_spheres.md) |
 
 本章学习目标：掌握估算法线、漫反射、镜面、软阴影、环境遮蔽和补光。
 
@@ -65,7 +70,7 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 5，核心 4
 - 预览能力：完整可预览 14，视觉可预览 1
-- 整理质量：已深读 14，结构化草稿 0，其他生成/未知 1
+- 整理质量：初次深读 15，二次复查 4，二次审计候选 11
 
 高频辅助技术：
 
@@ -131,7 +136,7 @@
 - 深读：[doc](../../../deep-generated/shaders/dlcXR4-Analytic_Direct_Lighting.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：5 / 教程，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_analytic_2d_lighting）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_analytic_2d_lighting）
 - 技术标签：相机射线与解析几何求交、多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、解析几何求交、曲线_线段距离、SDF_Raymarching、鼠标、法线_阴影_AO
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
@@ -207,7 +212,7 @@
 - 深读：[doc](../../../deep-generated/shaders/4sfGDB-GLSL_smallpt.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：4 / 教程，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、SDF_Raymarching、色调映射、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -245,7 +250,7 @@
 - 深读：[doc](../../../deep-generated/shaders/dsGBzW-Screen_Space_Horizon_GI.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_screen_space_horizon_gi）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_screen_space_horizon_gi）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、键盘、麦克风_摄像头、鼠标、色调映射、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 12，keyboard 1；预览 视觉可预览
 
@@ -283,17 +288,17 @@
 - 深读：[doc](../../../deep-generated/shaders/X3XfRM-Radiance_Cascades_3D.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_limited）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、解析几何求交、Cubemap、路径追踪、PBR_BRDF、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass common 1，cubemap 1，image 1；input cubemap 2，buffer 1；预览 完整可预览
 
 **为什么读它**
 
-一个把 Radiance Cascades 思路扩展到 3D 的实时全局光照实验。它用 cubemap pass 存储多级方向探针，再在主画面中把探针间接光、太阳直射、材质和反射合并，用 shader 展示多次反弹光照的近似方案。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个把 Radiance Cascades 思路扩展到 3D 的实时全局光照实验。它用 cubemap pass 存储多级方向探针，再在主画面中把探针间接光、太阳直射、材质和反射合并，用 shader 展示多次反弹光照的近似方案。
 
 **做法拆解**
 
-Common pass 定义了场景几何、材质、天空光、太阳光、相交函数、GGX BRDF 等基础。Cubemap pass 将探针/方向数据塞进二维 cubemap 布局，逐级合并 radiance cascade。WeightedSample 会根据命中距离和 probe 位置估计可见性权重，用上一层级的射线距离帮助合并辐射信息。 Image pass 负责相机视图：先 ray trace 场景，如果命中表面，就从周围 probe 的 cubemap texel 中取间接光，再加太阳直射和材质响应。反射表面还会沿反射方向再次追踪并采样 cascades。作者说明中也提到这个方案有 temporal merging，所以会出现滞后和 flicker。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/音视频与输入/Cubemap、技术实现/渲染与材质/路径追踪 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+Common pass 定义了场景几何、材质、天空光、太阳光、相交函数、GGX BRDF 等基础。Cubemap pass 将探针/方向数据塞进二维 cubemap 布局，逐级合并 radiance cascade。WeightedSample 会根据命中距离和 probe 位置估计可见性权重，用上一层级的射线距离帮助合并辐射信息。 Image pass 负责相机视图：先 ray trace 场景，如果命中表面，就从周围 probe 的 cubemap texel 中取间接光，再加太阳直射和材质响应。反射表面还会沿反射方向再次追踪并采样 cascades。作者说明中也提到这个方案有 temporal merging，所以会出现滞后和 flicker。
 
 **独特亮点**
 
@@ -315,17 +320,13 @@ Common pass 定义了场景几何、材质、天空光、太阳光、相交函�
 - 方案带有 temporal merging 的滞后和 flicker，作者也在说明中承认这一点。
 - 属于复杂 GI 实验，不是可直接复制到普通单 pass shader 的小技巧。
 
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/音视频与输入/Cubemap、技术实现/渲染与材质/路径追踪 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
-
 ### #250 Path traced GI / 多 buffer path traced GI 实验
 
 - 原站：https://www.shadertoy.com/view/Wt3XRX
 - 深读：[doc](../../../deep-generated/shaders/Wt3XRX-Path_traced_GI.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_path_traced_gi_reprojection）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_path_traced_gi_reprojection）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 7，texture 1；预览 完整可预览
 
@@ -363,7 +364,7 @@ GI 的历史累积可以按命中点位置重投影，而不是简单屏幕空�
 - 深读：[doc](../../../deep-generated/shaders/MsdGzl-Basic_Montecarlo.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：4 / 教程，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_restricted）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、解析几何求交、SDF_Raymarching、色调映射、分形_空间折叠、Hash_随机、路径追踪
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -400,7 +401,7 @@ path tracing 示例可拆成随机数、采样方向、SDF 求交、显式光源
 - 深读：[doc](../../../deep-generated/shaders/4ddcRn-stochastic_path_tracer_v1.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体、水体与海面、解析几何求交、SDF_Raymarching、Cubemap、纹理采样
 - Pass/Input：pass buffer 1，image 1；input buffer 2，cubemap 1；预览 完整可预览
 
@@ -476,7 +477,7 @@ AO 可以理解为半球方向中被遮挡的比例。；简单几何体的遮�
 - 深读：[doc](../../../deep-generated/shaders/Xts3WM-Cheap_curvature.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：3 / 教程，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cheap_sdf_curvature）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cheap_sdf_curvature）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
@@ -514,7 +515,7 @@ SDF 曲率可以从邻域采样估计，不一定需要解析二阶导数。；�
 - 深读：[doc](../../../deep-generated/shaders/DstcWn-Raytraced_Rolling_Ball.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：5 / 参考，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、相机射线与解析几何求交、解析几何求交、SDF_Raymarching、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2；预览 完整可预览
 
@@ -552,7 +553,7 @@ Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析
 - 深读：[doc](../../../deep-generated/shaders/lsX3DH-More_spheres.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -590,7 +591,7 @@ Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析
 - 深读：[doc](../../../deep-generated/shaders/ltjGDd-Shiny_sphere_lights.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、音频、鼠标、键盘与交互控制、解析几何求交、SDF_Raymarching、Sound Pass 合成声音、Value_Perlin_Simplex 噪声、法线_阴影_AO、路径追踪
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 

@@ -35,14 +35,14 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #940 Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page | 已深读，可直接学习（reviewed_visual_and_code_isosurface_sss_cubemap） | 一个把 128^3 密度场和光穿透结果打包进 cubemap page，再渲染 Mandelbulb 等值面的 SSS shader。它不是简单表面 shader，而是“预计算体光照 + 等值面命中 + 后处理 blur”的完整管线。 | [doc](../../../deep-generated/shaders/WdjfDG-Isosurface_with_SSS.md) |
-| #837 Voxel Cone Tracing / 把 SDF 场景离散成体素 mipmap | 已深读，可直接学习（reviewed_visual_and_code_voxel_cone_tracing） | 一个把 SDF 场景离散成体素 mipmap，再在最终 pass 中用 cone tracing 近似全局光照的 Shadertoy 工程样本。重点不在几何复杂度，而在“如何用 cubemap pass 当作 3D voxel textu… | [doc](../../../deep-generated/shaders/WdlyWs-Voxel_Cone_Tracing.md) |
-| #896 Cube Castle / 程序化体素城堡生成器 | 已深读，可直接学习（reviewed_visual_and_code_procedural_voxel_castle_feedback） | 一个程序化体素城堡生成器。它先在 Buffer A/B 里生成建筑、窗户、树木和旗帜语义，再在 Buffer C 中用 voxel DDA、AO、DOF 和时间积累渲染成玩具模型般的城堡场景。 | [doc](../../../deep-generated/shaders/DtBGzt-Cube_Castle.md) |
-| #554 Minecraft / 完整的程序化 Minecraft 体素渲染器 | 已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_4） | 一个完整的程序化 Minecraft 体素渲染器。它用高度场和 hash 生成地形、树和云，再用整数格 DDA 沿射线逐块遍历，命中后按方块材质、面方向、阴影和邻居 AO 着色。 | [doc](../../../deep-generated/shaders/4ds3WS-Minecraft.md) |
-| #720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap | 已深读，可直接学习（reviewed_visual_and_code_texture_input） | Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minmax mipmap/quadtree traversal 加速体素地形求交的复杂地形 shader。画面上是块状峡谷、草地、蓝… | [doc](../../../deep-generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md) |
-| #816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场 | 已深读，可直接学习（reviewed_visual_and_code_texture_input） | Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 raymarch 小行星碎石带的 shader。它把 100³ 体数据铺进 1024² face，RGB 三通道存三种不同场，Image p… | [doc](../../../deep-generated/shaders/tsGXWm-Asteroid_Debris.md) |
+| #940 Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page | 已深读，已有二次复查记录（reviewed_visual_and_code_isosurface_sss_cubemap） | 一个把 128^3 密度场和光穿透结果打包进 cubemap page，再渲染 Mandelbulb 等值面的 SSS shader。它不是简单表面 shader，而是“预计算体光照 + 等值面命中 + 后处理 blur”的完整管线。 | [doc](../../../deep-generated/shaders/WdjfDG-Isosurface_with_SSS.md) |
+| #837 Voxel Cone Tracing / 把 SDF 场景离散成体素 mipmap | 已深读，建议二次审计（reviewed_visual_and_code_voxel_cone_tracing） | 一个把 SDF 场景离散成体素 mipmap，再在最终 pass 中用 cone tracing 近似全局光照的 Shadertoy 工程样本。重点不在几何复杂度，而在“如何用 cubemap pass 当作 3D voxel textu… | [doc](../../../deep-generated/shaders/WdlyWs-Voxel_Cone_Tracing.md) |
+| #896 Cube Castle / 程序化体素城堡生成器 | 已深读，建议二次审计（reviewed_visual_and_code_procedural_voxel_castle_feedback） | 一个程序化体素城堡生成器。它先在 Buffer A/B 里生成建筑、窗户、树木和旗帜语义，再在 Buffer C 中用 voxel DDA、AO、DOF 和时间积累渲染成玩具模型般的城堡场景。 | [doc](../../../deep-generated/shaders/DtBGzt-Cube_Castle.md) |
+| #554 Minecraft / 完整的程序化 Minecraft 体素渲染器 | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_4） | 一个完整的程序化 Minecraft 体素渲染器。它用高度场和 hash 生成地形、树和云，再用整数格 DDA 沿射线逐块遍历，命中后按方块材质、面方向、阴影和邻居 AO 着色。 | [doc](../../../deep-generated/shaders/4ds3WS-Minecraft.md) |
+| #720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minmax mipmap/quadtree traversal 加速体素地形求交的复杂地形 shader。画面上是块状峡谷、草地、蓝… | [doc](../../../deep-generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md) |
+| #816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场 | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 raymarch 小行星碎石带的 shader。它把 100³ 体数据铺进 1024² face，RGB 三通道存三种不同场，Image p… | [doc](../../../deep-generated/shaders/tsGXWm-Asteroid_Debris.md) |
 | #867 Geometric Cellular Surfaces / 非常有工程价值的 cubemap 体数据打包样本 | 已深读，可直接学习（reviewed_visual_and_code_geometric_cellular_cubemap） | 一个非常有工程价值的 cubemap 体数据打包样本。它展示了如何把昂贵的 3D cellular/Voronoi isosurface 预计算到 cubemap，再在 Image pass 中以平滑采样方式实时 raymarch。 | [doc](../../../deep-generated/shaders/Wt33zH-Geometric_Cellular_Surfaces.md) |
-| #969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果 | 已深读，可直接学习（reviewed_visual_and_code） | Polar Grid Raymarch Traversal 是一个图像后处理或屏幕滤镜效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distanc… | [doc](../../../deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md) |
+| #969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | Polar Grid Raymarch Traversal 是一个图像后处理或屏幕滤镜效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distanc… | [doc](../../../deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md) |
 
 ### 横向比较顺序
 
@@ -52,11 +52,16 @@
 - 地形、山谷、沙漠与自然场景：2 个。先读 #554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 半透明、次表面散射与有机材质：1 个。先读 #940 Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批补写重点
+### 下一批二次审计重点
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #157 Hybrid SDF-Voxel Traversal / 混合 SDF 与体素 DDA 的遍历实验 | 生成记录，待确认深度（reviewed_code_preview_failed） | 一个混合 SDF 与体素 DDA 的遍历实验：远离表面时用 sphere tracing 快速推进，接近表面后切换到体素格遍历，并在命中后用三平面贴图、生物群落混合、水面反射和雾完成地形着色。本地预览目前缺少对其 volume 通道的兼容… | [doc](../../../deep-generated/shaders/dtVSzw-Hybrid_SDF-Voxel_Traversal.md) |
+| #837 Voxel Cone Tracing / 把 SDF 场景离散成体素 mipmap | 已深读，建议二次审计（reviewed_visual_and_code_voxel_cone_tracing） | 一个把 SDF 场景离散成体素 mipmap，再在最终 pass 中用 cone tracing 近似全局光照的 Shadertoy 工程样本。重点不在几何复杂度，而在“如何用 cubemap pass 当作 3D voxel textu… | [doc](../../../deep-generated/shaders/WdlyWs-Voxel_Cone_Tracing.md) |
+| #896 Cube Castle / 程序化体素城堡生成器 | 已深读，建议二次审计（reviewed_visual_and_code_procedural_voxel_castle_feedback） | 一个程序化体素城堡生成器。它先在 Buffer A/B 里生成建筑、窗户、树木和旗帜语义，再在 Buffer C 中用 voxel DDA、AO、DOF 和时间积累渲染成玩具模型般的城堡场景。 | [doc](../../../deep-generated/shaders/DtBGzt-Cube_Castle.md) |
+| #554 Minecraft / 完整的程序化 Minecraft 体素渲染器 | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_4） | 一个完整的程序化 Minecraft 体素渲染器。它用高度场和 hash 生成地形、树和云，再用整数格 DDA 沿射线逐块遍历，命中后按方块材质、面方向、阴影和邻居 AO 着色。 | [doc](../../../deep-generated/shaders/4ds3WS-Minecraft.md) |
+| #720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minmax mipmap/quadtree traversal 加速体素地形求交的复杂地形 shader。画面上是块状峡谷、草地、蓝… | [doc](../../../deep-generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md) |
+| #816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场 | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 raymarch 小行星碎石带的 shader。它把 100³ 体数据铺进 1024² face，RGB 三通道存三种不同场，Image p… | [doc](../../../deep-generated/shaders/tsGXWm-Asteroid_Debris.md) |
+| #999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景 | 已深读，建议二次审计（reviewed_visual_and_code_snub_polygon_raymarch_traversal） | 一个基于 snub polygon 镶嵌的 raymarch 城市场景。它把空间划分为非正交多边形单元，每个单元按噪声高度挤出成建筑或塔，再用 cell 边界约束步长来稳定遍历复杂镶嵌结构。 | [doc](../../../deep-generated/shaders/W3V3zR-Snub_Polygon_Raymarch_Traversal.md) |
 
 本章学习目标：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
 
@@ -66,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：参考 10，核心 9，进阶 4，教程 3，案例 1
 - 预览能力：完整可预览 25，视觉可预览 2
-- 整理质量：已深读 26，结构化草稿 0，其他生成/未知 1
+- 整理质量：初次深读 27，二次复查 3，二次审计候选 20
 
 高频辅助技术：
 
@@ -143,7 +148,7 @@
 - 深读：[doc](../../../deep-generated/shaders/WdjfDG-Isosurface_with_SSS.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 98
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_isosurface_sss_cubemap）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_isosurface_sss_cubemap）
 - 技术标签：半透明、次表面散射与有机材质、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、体素_网格遍历、Cubemap、键盘、鼠标
 - Pass/Input：pass buffer 2，common 1，cubemap 1，image 1；input cubemap 5，buffer 3，keyboard 1；预览 视觉可预览
 
@@ -181,7 +186,7 @@ cubemap face 可被当作 3D voxel page 存储，适合在 Shadertoy 中实现�
 - 深读：[doc](../../../deep-generated/shaders/WdlyWs-Voxel_Cone_Tracing.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 97
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_voxel_cone_tracing）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_voxel_cone_tracing）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、体素_网格遍历、Cubemap、键盘、鼠标
 - Pass/Input：pass buffer 1，common 1，cubemap 1，image 1；input buffer 3，cubemap 2，keyboard 1，texture 1；预览 视觉可预览
 
@@ -219,7 +224,7 @@ cubemap face 可被当作 3D voxel page 存储，适合在 Shadertoy 中实现�
 - 深读：[doc](../../../deep-generated/shaders/DtBGzt-Cube_Castle.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 97
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_procedural_voxel_castle_feedback）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_procedural_voxel_castle_feedback）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、体素_网格遍历、鼠标、抗锯齿、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 7；预览 完整可预览
 
@@ -257,7 +262,7 @@ cubemap face 可被当作 3D voxel page 存储，适合在 Shadertoy 中实现�
 - 深读：[doc](../../../deep-generated/shaders/4ds3WS-Minecraft.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_4）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_4）
 - 技术标签：地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、高度场追踪、SDF_Raymarching、体素_网格遍历、纹理采样、色调映射
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
@@ -295,7 +300,7 @@ cubemap face 可被当作 3D voxel page 存储，适合在 Shadertoy 中实现�
 - 深读：[doc](../../../deep-generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_texture_input）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_texture_input）
 - 技术标签：地形、山谷、沙漠与自然场景、高度场追踪：海面、地形与单值表面、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、高度场追踪、SDF_Raymarching、体素_网格遍历、Cubemap
 - Pass/Input：pass common 1，cubemap 1，image 1；input texture 5，cubemap 2；预览 完整可预览
 
@@ -333,7 +338,7 @@ Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minm
 - 深读：[doc](../../../deep-generated/shaders/tsGXWm-Asteroid_Debris.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_texture_input）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_texture_input）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、星空、星云、行星与宇宙尺度、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass common 1，cubemap 1，image 1；input cubemap 2，texture 1；预览 完整可预览
 
@@ -409,7 +414,7 @@ Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 ray
 - 深读：[doc](../../../deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、相机射线与解析几何求交、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、Cubemap、音乐 FFT、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 1，common 1，image 1；input texture 2，buffer 1，cubemap 1；预览 完整可预览
 
@@ -447,7 +452,7 @@ Polar Grid Raymarch Traversal 是一个图像后处理或屏幕滤镜效果。�
 - 深读：[doc](../../../deep-generated/shaders/W3V3zR-Snub_Polygon_Raymarch_Traversal.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_snub_polygon_raymarch_traversal）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_snub_polygon_raymarch_traversal）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、大型场景组织、材质 ID、模块化与镜头、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、色调映射、Hash_随机
 - Pass/Input：pass common 1，image 1；input texture 1；预览 完整可预览
 
@@ -485,7 +490,7 @@ Common 提供多边形距离、八面体距离、hash 和旋转工具；Image pa
 - 深读：[doc](../../../deep-generated/shaders/4djGWR-Rounded_Voxels.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_restricted）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、视频输入
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
@@ -561,7 +566,7 @@ Common 提供多边形距离、八面体距离、hash 和旋转工具；Image pa
 - 深读：[doc](../../../deep-generated/shaders/WtSfWK-Hexagonal_Grid_Traversal_-_3D.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 进阶，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、2D 形状函数、mask 与抗锯齿、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、Blur_Gaussian_Bokeh
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
@@ -599,7 +604,7 @@ Common 提供多边形距离、八面体距离、hash 和旋转工具；Image pa
 - 深读：[doc](../../../deep-generated/shaders/7ds3zB-Sphere_of_cubes.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：3 / 教程，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_grid_traversal）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_grid_traversal）
 - 技术标签：相机射线与解析几何求交、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、视频输入、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -637,7 +642,7 @@ Sphere of cubes 是一个用网格穿越算法渲染“球形体素块阵”的�
 - 深读：[doc](../../../deep-generated/shaders/4sB3D1-Lanterns.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 核心，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_grid_lanterns_restricted）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_grid_lanterns_restricted）
 - 技术标签：相机射线与解析几何求交、法线、阴影、AO 与基础光照、火焰、极光、闪电、等离子与能量线、解析几何求交、体素_网格遍历、Blur_Gaussian_Bokeh、Hash_随机、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -713,7 +718,7 @@ distScene 返回距离 + hue，可以把材质类别压进一个 vec2，适合�
 - 深读：[doc](../../../deep-generated/shaders/XlfGDs-Sparse_grid_marching.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：3 / 教程，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sparse_grid_cell_exit_marching_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sparse_grid_cell_exit_marching_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、空间重复、镜像、折叠与分形距离估计、解析几何求交、SDF_Raymarching、体素_网格遍历、分形_空间折叠、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -751,7 +756,7 @@ Sparse grid marching 是一个稀疏重复网格 marching 技术示例。它把�
 - 深读：[doc](../../../deep-generated/shaders/4dSGW1-Grid_of_Cylinders.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 进阶，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、地形、山谷、沙漠与自然场景、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、抗锯齿
 - Pass/Input：pass image 1；input texture 4；预览 完整可预览
 
@@ -827,7 +832,7 @@ DDA 的状态核心是当前格子、每轴步长、每轴到边界距离和步�
 - 深读：[doc](../../../deep-generated/shaders/MdlyDs-Volumetric_Stanford_Bunny.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、体素_网格遍历、纹理采样、色散_RGB Shift、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -865,7 +870,7 @@ DDA 的状态核心是当前格子、每轴步长、每轴到边界距离和步�
 - 深读：[doc](../../../deep-generated/shaders/lsX3WH-A_lot_of_spheres.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_4）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_4）
 - 技术标签：相机射线与解析几何求交、法线、阴影、AO 与基础光照、解析几何求交、体素_网格遍历、Hash_随机、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -903,17 +908,17 @@ DDA 的状态核心是当前格子、每轴步长、每轴到边界距离和步�
 - 深读：[doc](../../../deep-generated/shaders/dtVSzw-Hybrid_SDF-Voxel_Traversal.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 进阶，优先级 91
-- 整理质量：生成记录，待确认深度（reviewed_code_preview_failed）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_failed）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、体素_网格遍历、鼠标、纹理采样
 - Pass/Input：pass common 1，image 1；input texture 3，volume 1；预览 完整可预览
 
 **为什么读它**
 
-一个混合 SDF 与体素 DDA 的遍历实验：远离表面时用 sphere tracing 快速推进，接近表面后切换到体素格遍历，并在命中后用三平面贴图、生物群落混合、水面反射和雾完成地形着色。本地预览目前缺少对其 volume 通道的兼容，截图不能代表真实效果。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个混合 SDF 与体素 DDA 的遍历实验：远离表面时用 sphere tracing 快速推进，接近表面后切换到体素格遍历，并在命中后用三平面贴图、生物群落混合、水面反射和雾完成地形着色。本地预览目前缺少对其 volume 通道的兼容，截图不能代表真实效果。
 
 **做法拆解**
 
-Image + Common 两个 pass。map 用体积噪声 iChannel1 生成基础距离场，再用 smax 限制高度并挖出沿相机路径前进的圆形隧道。水面、地貌纹理、生物群落和雾是在命中后叠加的 shading，不是独立几何。 核心是 trace：在普通模式下，它先用 sphere tracing 快速向前跳步；当距离小于一个体素包围半径 VOXEL_SIZE * sqrt(3) 时，切换到 voxel traversal。进入体素模式后，代码在网格中心 vpos 上采样 SDF，用 DDA 的 t2 比较找出下一条穿出的体素面；如果 d < 0 就命中体素，如果远离表面超过包围半径并且已经走过几个体素，就退出体素模式回到 sphere tracing。 这个设计的重点不是“把 SDF 变成方块”，而是用 SDF 给 DDA 提供接近表面的进入点。远处走大步，近处走格子，因此可以得到体素感的命中法线和更稳定的遍历，同时避免纯体素从相机一路扫格子的高成本。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+Image + Common 两个 pass。map 用体积噪声 iChannel1 生成基础距离场，再用 smax 限制高度并挖出沿相机路径前进的圆形隧道。水面、地貌纹理、生物群落和雾是在命中后叠加的 shading，不是独立几何。 核心是 trace：在普通模式下，它先用 sphere tracing 快速向前跳步；当距离小于一个体素包围半径 VOXEL_SIZE * sqrt(3) 时，切换到 voxel traversal。进入体素模式后，代码在网格中心 vpos 上采样 SDF，用 DDA 的 t2 比较找出下一条穿出的体素面；如果 d < 0 就命中体素，如果远离表面超过包围半径并且已经走过几个体素，就退出体素模式回到 sphere tracing。 这个设计的重点不是“把 SDF 变成方块”，而是用 SDF 给 DDA 提供接近表面的进入点。远处走大步，近处走格子，因此可以得到体素感的命中法线和更稳定的遍历，同时避免纯体素从相机一路扫格子的高成本。
 
 **独特亮点**
 
@@ -934,10 +939,6 @@ Image + Common 两个 pass。map 用体积噪声 iChannel1 生成基础距离场
 - 本地渲染失败，原因大概率是 volume texture 与本地预览器的 sampler 类型不匹配。
 - 技术重点在 traversal，视觉数据暂时不能作为可靠截图样本。
 - 依赖 volume 通道和多张贴图，迁移时要先保证资源类型、采样器和 WebGL 版本一致。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 ### #244 Wolfenstein 3D / 纯程序贴图的 Wolfenstein 3D raycaster
 
@@ -983,7 +984,7 @@ Image + Common 两个 pass。map 用体积噪声 iChannel1 生成基础距离场
 - 深读：[doc](../../../deep-generated/shaders/wdfGW4-Descent_3D.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、体素_网格遍历、Bloom_Glow、Hash_随机、Value_Perlin_Simplex 噪声、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1059,7 +1060,7 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 - 深读：[doc](../../../deep-generated/shaders/Msl3Rr-Cubescape.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 进阶，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、解析几何求交、SDF_Raymarching、体素_网格遍历、音乐 FFT、纹理采样、Hash_随机
 - Pass/Input：pass image 1；input music 1，texture 1；预览 完整可预览
 
@@ -1097,7 +1098,7 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 - 深读：[doc](../../../deep-generated/shaders/MscBRs-Outline_1_Voxel_tunnel.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：2 / 案例，优先级 87
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_voxel_tunnel_dda_livecoding_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_voxel_tunnel_dda_livecoding_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、体素_网格遍历、Bloom_Glow、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

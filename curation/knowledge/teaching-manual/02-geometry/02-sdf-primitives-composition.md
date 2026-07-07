@@ -42,7 +42,7 @@
 | #804 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架 | 已深读，可直接学习（reviewed_visual_and_code_raymarch_template_mit） | 一个结构清晰的 SDF raymarch 入门骨架。它把 shape、distance query、march、normal、camera ray 和 basic shading 都拆成独立函数，适合作为新 shader 的最小起点。 | [doc](../../../deep-generated/shaders/WtGXDD-RayMarching_starting_point.md) |
 | #672 Ray Marching: Part 2 / ray marching 教程 shader | 已深读，可直接学习（reviewed_visual_and_code_raymarching_tutorial_part2） | 一个 ray marching 教程 shader。它用最小 SDF 场景渲染单个球体，完整展示从相机射线、sphere tracing、有限差分法线到 Phong 光照的基础流程。 | [doc](../../../deep-generated/shaders/lt33z7-Ray_Marching_Part_2.md) |
 | #461 Raymarching Basic / 极简 raymarching 基础示例 | 已深读，可直接学习（reviewed_visual_and_code） | 一个极简 raymarching 基础示例。它用一个 map 函数混合重复圆管和正弦墙面，沿时间前进的相机做 sphere tracing，再用距离和 ray 方向直接上色，展示 SDF marcher 的最小可运行结构。 | [doc](../../../deep-generated/shaders/Ml2XRD-Raymarching_Basic.md) |
-| #756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym... | 已深读，可直接学习（reviewed_visual_and_code_mit） | 一个用解析二次 Bezier 距离函数构造三维有机曲线的 raymarch shader。它把曲线最近点、连续段生成、曲线表面 UV、纹理位移、法线、阴影和 AO 放在一个单 pass 里，是学习“程序曲线变成可渲染 SDF”的高价值样本。 | [doc](../../../deep-generated/shaders/ldj3Wh-Quadratic_Bezier_-_distance.md) |
+| #756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym... | 已深读，建议二次审计（reviewed_visual_and_code_mit） | 一个用解析二次 Bezier 距离函数构造三维有机曲线的 raymarch shader。它把曲线最近点、连续段生成、曲线表面 UV、纹理位移、法线、阴影和 AO 放在一个单 pass 里，是学习“程序曲线变成可渲染 SDF”的高价值样本。 | [doc](../../../deep-generated/shaders/ldj3Wh-Quadratic_Bezier_-_distance.md) |
 
 ### 横向比较顺序
 
@@ -52,15 +52,16 @@
 - 法线、阴影、AO 与基础光照：7 个。先读 #490 Metaballs - Quintic / 演示 quintic falloff 的 metaballs...、#261 Danger Noodle / 纯 SDF 建模的近景蛇头 shader、#533 Echeveria / SDF 多肉植物生成器，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Hash、随机、噪声与 fBM：7 个。先读 #368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#392 Sphere FBM / 用 sphere fields 构造 FBM 距离场的 SDF 示例，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批补写重点
+### 下一批二次审计重点
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个以人体骨骼和骷髅为主题的 SDF 雕刻 shader。它用经典 CSG primitive 拼出复杂骨骼形体，再通过时间驱动的旋转和 soft boolean 制造有机形变，最后用 AO、软阴影、fresnel、cubemap 反射和… | [doc](../../../deep-generated/shaders/DlyyWR-DULL_SKULL_-_Prometheus.md) |
-| #484 tardigrade / 多 pass 的程序化水熊虫模型 | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个多 pass 的程序化水熊虫模型。主体在 Buffer A 中用多组椭球 SDF 和 smooth CSG 建模，后续 buffer 做模糊，Image pass 再进行噪声扭曲和色调强化。 | [doc](../../../deep-generated/shaders/ldcyW4-tardigrade.md) |
-| #370 Insect / 固定输入纹理驱动的程序化昆虫动画 | 生成记录，待确认深度（reviewed_code_preview_failed_restricted） | 一个固定输入纹理驱动的程序化昆虫动画。它用路径函数移动身体，用两段 IK 解出六条腿的脚点和膝部，再把 ellipsoid 身体、眼睛和分段腿的 SDF 平滑合并，配合地形高度场、纹理 bump、软阴影和跟随相机表现一只在地面上行走的生物。 | [doc](../../../deep-generated/shaders/Mss3zM-Insect.md) |
-| #236 Tentacle Object / 基于 spherical Fibonacci 点分布的有机触须... | 生成记录，待确认深度（reviewed_code_preview_failed） | 一个基于 spherical Fibonacci 点分布的有机触须物体 shader。它把球面方向映射到均匀采样点，沿这些方向长出交替长度的触须和末端球体，再用扭转、bump 法线和假次表面背光塑造旋转的生物状形体。 | [doc](../../../deep-generated/shaders/3tXXRn-Tentacle_Object.md) |
-| #368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列 | 生成记录，待确认深度（reviewed_code_preview_failed_cc0） | 一个 CC0 的程序化活塞阵列。它用 rhombic dodecahedron 3D 镶嵌的二维切片生成大小变化的圆孔，再为每个 cell 分配弹簧相位，让金属活塞像打地鼠一样随机上下弹出；材质使用拉丝金属、伪反射遮蔽和噪声粗糙度。 | [doc](../../../deep-generated/shaders/WtXcWB-Whack-A-Mole_Pistons.md) |
+| #774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本 | 已深读，建议二次审计（reviewed_visual_and_code_truchet_brdf） | Extruded Bauhaus Truchet Pattern 是一个完整的程序材质/几何构图样本：先在 2D cell 中生成 Bauhaus/Truchet 距离场，再挤出成有厚度的 3D tile，最后用 tri-planar t… | [doc](../../../deep-generated/shaders/dl2fzz-Extruded_Bauhaus_Truchet_Pattern.md) |
+| #848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景 | 已深读，建议二次审计（reviewed_visual_and_code_restricted） | Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景。它把角色建模、地形、纹理过滤和光照全部写在 GLSL 中，尤其适合作为“复杂 SDF 角色如何由 ellipsoid/Bezier/segment 组合出来”和“ray … | [doc](../../../deep-generated/shaders/4dtGWM-Arlo.md) |
+| #924 Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre... | 已深读，建议二次审计（reviewed_visual_and_code_split4_greeble_cc_by_nc_sa） | 一个用 Split4 shape grammar 生成科幻 greeble 的战壕飞行 shader。它把矩形 tile 随机切成 4 个子块并局部递归，挤出为不同高度的科技细节，再用 raymarch、分析阴影、AO、星空和激光做成死亡… | [doc](../../../deep-generated/shaders/4tXcRl-Simple_Greeble_-_Split4.md) |
+| #756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym... | 已深读，建议二次审计（reviewed_visual_and_code_mit） | 一个用解析二次 Bezier 距离函数构造三维有机曲线的 raymarch shader。它把曲线最近点、连续段生成、曲线表面 UV、纹理位移、法线、阴影和 AO 放在一个单 pass 里，是学习“程序曲线变成可渲染 SDF”的高价值样本。 | [doc](../../../deep-generated/shaders/ldj3Wh-Quadratic_Bezier_-_distance.md) |
+| #744 Flying Centipede / 单 pass 程序生物 shader | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Flying Centipede 是一个单 pass 程序生物 shader，用路径函数串起 21 个身体节段，再用 SDF/capped cylinder 组合出腿、触须、甲壳和有机组织。视觉上是暗色飞行蜈蚣，技术上是“沿参数曲线复制局… | [doc](../../../deep-generated/shaders/ttlGR4-Flying_Centipede.md) |
+| #834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra... | 已深读，建议二次审计（reviewed_visual_and_code_uv_truchet_tiles_restricted） | 一个重点研究 Truchet 管段 UV mapping 的 raymarch shader。它先用重复 torus 生成曲面，再在命中点局部求最近 arc，推导出管截面角和弧线方向角，把二维图案稳定贴到曲面上。 | [doc](../../../deep-generated/shaders/NddGzH-UV_Mapping_Truchet_Tiles.md) |
 
 本章学习目标：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
 
@@ -70,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：已深读 86，结构化草稿 0，其他生成/未知 5
+- 整理质量：初次深读 91，二次复查 9，二次审计候选 45
 
 高频辅助技术：
 
@@ -544,7 +545,7 @@ shortestDistanceToSurface 是最标准的 SDF march 模板，适合新 shader �
 - 深读：[doc](../../../deep-generated/shaders/ldj3Wh-Quadratic_Bezier_-_distance.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 教程，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mit）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_mit）
 - 技术标签：相机射线与解析几何求交、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、解析几何求交、曲线_线段距离、SDF_Raymarching、麦克风_摄像头、纹理采样
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -582,7 +583,7 @@ shortestDistanceToSurface 是最标准的 SDF march 模板，适合新 shader �
 - 深读：[doc](../../../deep-generated/shaders/dl2fzz-Extruded_Bauhaus_Truchet_Pattern.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_truchet_brdf）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_truchet_brdf）
 - 技术标签：2D 形状函数、mask 与抗锯齿、PBR、BRDF、粗糙度与金属度、Bloom、景深、运动模糊、色调映射与风格化后期、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、麦克风_摄像头、纹理采样、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2；预览 完整可预览
 
@@ -658,7 +659,7 @@ Extruded Bauhaus Truchet Pattern 是一个完整的程序材质/几何构图样�
 - 深读：[doc](../../../deep-generated/shaders/4dtGWM-Arlo.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_restricted）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、高度场追踪：海面、地形与单值表面、纹理、Cubemap、视频与外部媒体、解析几何求交、曲线_线段距离、高度场追踪、SDF_Raymarching、纹理采样
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
@@ -696,7 +697,7 @@ Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景。它把角色建�
 - 深读：[doc](../../../deep-generated/shaders/4tXcRl-Simple_Greeble_-_Split4.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_split4_greeble_cc_by_nc_sa）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_split4_greeble_cc_by_nc_sa）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、相机射线与解析几何求交、PBR、BRDF、粗糙度与金属度、解析几何求交、SDF_Raymarching、鼠标、色调映射、Domain Warping
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -810,7 +811,7 @@ Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景。它把角色建�
 - 深读：[doc](../../../deep-generated/shaders/ttlGR4-Flying_Centipede.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_texture_input）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_texture_input）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、PBR、BRDF、粗糙度与金属度、半透明、次表面散射与有机材质、纹理、Cubemap、视频与外部媒体、曲线_线段距离、SDF_Raymarching、2D SDF 图形、纹理采样
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -848,7 +849,7 @@ Flying Centipede 是一个单 pass 程序生物 shader，用路径函数串起 2
 - 深读：[doc](../../../deep-generated/shaders/NddGzH-UV_Mapping_Truchet_Tiles.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 教程，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_uv_truchet_tiles_restricted）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_uv_truchet_tiles_restricted）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、鼠标、纹理采样、色调映射、分形_空间折叠
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -924,7 +925,7 @@ Flying Centipede 是一个单 pass 程序生物 shader，用路径函数串起 2
 - 深读：[doc](../../../deep-generated/shaders/4d2cWd-Splitting_DNA.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 参考，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制、解析几何求交、SDF_Raymarching、鼠标、音乐 FFT、Blur_Gaussian_Bokeh
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -962,7 +963,7 @@ Flying Centipede 是一个单 pass 程序生物 shader，用路径函数串起 2
 - 深读：[doc](../../../deep-generated/shaders/wllczX-Phyllotaxes.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 参考，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射、fBM_多层噪声
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 3；预览 完整可预览
 
@@ -1000,7 +1001,7 @@ Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄影感”的高�
 - 深读：[doc](../../../deep-generated/shaders/XssczX-Moebius_Ants.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 参考，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、2D SDF 图形、鼠标、抗锯齿
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1038,7 +1039,7 @@ Moebius Ants 是纯程序 SDF 场景，核心是把蚂蚁建模和莫比乌斯�
 - 深读：[doc](../../../deep-generated/shaders/wtf3RM-_s_.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 参考，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_escherwave_feedback）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_escherwave_feedback）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、音乐 FFT、法线_阴影_AO、反射_折射_Fresnel、体积渲染
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1114,7 +1115,7 @@ Moebius Ants 是纯程序 SDF 场景，核心是把蚂蚁建模和莫比乌斯�
 - 深读：[doc](../../../deep-generated/shaders/wdVGD3-Abandoned_Construction.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 参考，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_procedural_grid）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_procedural_grid）
 - 技术标签：2D 形状函数、mask 与抗锯齿、地形、山谷、沙漠与自然场景、云、雾、烟与体积积分、高度场追踪、SDF_Raymarching、2D SDF 图形、纹理采样、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1152,7 +1153,7 @@ Moebius Ants 是纯程序 SDF 场景，核心是把蚂蚁建模和莫比乌斯�
 - 深读：[doc](../../../deep-generated/shaders/MlSXzG-Are_Gee_Be.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_blobby_sdf_reflections）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_blobby_sdf_reflections）
 - 技术标签：PBR、BRDF、粗糙度与金属度、空间重复、镜像、折叠与分形距离估计、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、SDF_Raymarching、抗锯齿、Blur_Gaussian_Bokeh、色调映射
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1190,7 +1191,7 @@ Soft-min 不只融合距离，也可以同步插值材质，适合做多色 meta
 - 深读：[doc](../../../deep-generated/shaders/7lsGRf-Pistons_with_Motion_Blur.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 参考，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_audio_motion_blur）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_audio_motion_blur）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、音频、鼠标、键盘与交互控制、反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、Sound Pass 合成声音、纹理采样
 - Pass/Input：pass common 1，image 1，sound 1；input cubemap 1，texture 1；预览 完整可预览
 
@@ -1266,17 +1267,17 @@ SDF 抗锯齿可从“像素覆盖范围”入手，而不是只靠超采样。�
 - 深读：[doc](../../../deep-generated/shaders/DlyyWR-DULL_SKULL_-_Prometheus.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 参考，优先级 92
-- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_limited）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、反射、折射、Fresnel 与玻璃/水/晶体、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、法线_阴影_AO、反射_折射_Fresnel、体积渲染
 - Pass/Input：pass common 1，image 1；input cubemap 1；预览 完整可预览
 
 **为什么读它**
 
-一个以人体骨骼和骷髅为主题的 SDF 雕刻 shader。它用经典 CSG primitive 拼出复杂骨骼形体，再通过时间驱动的旋转和 soft boolean 制造有机形变，最后用 AO、软阴影、fresnel、cubemap 反射和 fog 做电影感材质。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个以人体骨骼和骷髅为主题的 SDF 雕刻 shader。它用经典 CSG primitive 拼出复杂骨骼形体，再通过时间驱动的旋转和 soft boolean 制造有机形变，最后用 AO、软阴影、fresnel、cubemap 反射和 fog 做电影感材质。
 
 **做法拆解**
 
-Common 收集基础 SDF：smooth min/max、sphere、ellipsoid、rounded box、capsule、hollow sphere、capped torus、polar repetition 和旋转工具。Image 的 map 是主体，手工雕刻上半身、手臂、手指、颅骨、颧骨、眼窝、鼻孔、上下颌、牙齿等结构。它大量使用 sMin/sMax 做 CSG 软融合/切割，用 RotSin 随时间给颈部、手臂、手指和下颌加入微动画。 渲染部分是常规 sphere tracing：March 最多 64 步，CalcNormal 用四面体采样减少 map 内联压力，CalcAO 与 CalcSoftshadow 来自 iq 风格。SHADE 宏提供多个风格；当前 SHADE == 4 是 golden reflection，命中后用 cubemap 反射、specular、AO、fresnel 和 fog 组合出金属骷髅材质。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/渲染与材质/法线_阴影_AO 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+Common 收集基础 SDF：smooth min/max、sphere、ellipsoid、rounded box、capsule、hollow sphere、capped torus、polar repetition 和旋转工具。Image 的 map 是主体，手工雕刻上半身、手臂、手指、颅骨、颧骨、眼窝、鼻孔、上下颌、牙齿等结构。它大量使用 sMin/sMax 做 CSG 软融合/切割，用 RotSin 随时间给颈部、手臂、手指和下颌加入微动画。 渲染部分是常规 sphere tracing：March 最多 64 步，CalcNormal 用四面体采样减少 map 内联压力，CalcAO 与 CalcSoftshadow 来自 iq 风格。SHADE 宏提供多个风格；当前 SHADE == 4 是 golden reflection，命中后用 cubemap 反射、specular、AO、fresnel 和 fog 组合出金属骷髅材质。
 
 **独特亮点**
 
@@ -1298,27 +1299,23 @@ Common 收集基础 SDF：smooth min/max、sphere、ellipsoid、rounded box、ca
 - map 几百行手工雕刻，参数与角色强绑定，复用需要先拆模块。
 - 复杂 CSG 加动画会让 normal、AO 和 soft shadow 对小参数变化很敏感。
 
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/渲染与材质/法线_阴影_AO 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
-
 ### #484 tardigrade / 多 pass 的程序化水熊虫模型
 
 - 原站：https://www.shadertoy.com/view/ldcyW4
 - 深读：[doc](../../../deep-generated/shaders/ldcyW4-tardigrade.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 参考，优先级 92
-- 整理质量：生成记录，待确认深度（reviewed_code_local_preview_issue）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、麦克风_摄像头、鼠标、纹理采样、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 4，texture 2；预览 完整可预览
 
 **为什么读它**
 
-一个多 pass 的程序化水熊虫模型。主体在 Buffer A 中用多组椭球 SDF 和 smooth CSG 建模，后续 buffer 做模糊，Image pass 再进行噪声扭曲和色调强化。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个多 pass 的程序化水熊虫模型。主体在 Buffer A 中用多组椭球 SDF 和 smooth CSG 建模，后续 buffer 做模糊，Image pass 再进行噪声扭曲和色调强化。
 
 **做法拆解**
 
-六 pass：Common 提供 BlurPass；Buffer A 渲染主体；Buffer B/C/D 逐级 blur；Image 读最终 buffer 做噪声扰动和色调。Buffer A 的 Tardigrade 是建模核心：用 sdEllipsoid、sdSphere、smin/smax 组合身体、头、嘴、牙齿和四组对称腿。Leg 调用 Claws，每个爪子由三根细长 ellipsoid 旋转组合。TransformPosition 随时间扭动坐标，给水熊虫轻微蠕动。 表面细节通过 ZCylindricalDisplace 和 textureLod 在身体上做环状位移。RayMarch 最多 128 步，NorCurv 用四点法线同时估计曲率，Lighting 输出 diffuse/specular/rim 三项。TriplanarTexture 用纹理按法线权重采样，BackGround 用噪声和 sun 方向生成背景亮度。Image pass 对最终 buffer 做 SinusNoise 轻微扭曲，再把颜色、深度/迭代信息混成高对比结果。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/麦克风_摄像头、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+六 pass：Common 提供 BlurPass；Buffer A 渲染主体；Buffer B/C/D 逐级 blur；Image 读最终 buffer 做噪声扰动和色调。Buffer A 的 Tardigrade 是建模核心：用 sdEllipsoid、sdSphere、smin/smax 组合身体、头、嘴、牙齿和四组对称腿。Leg 调用 Claws，每个爪子由三根细长 ellipsoid 旋转组合。TransformPosition 随时间扭动坐标，给水熊虫轻微蠕动。 表面细节通过 ZCylindricalDisplace 和 textureLod 在身体上做环状位移。RayMarch 最多 128 步，NorCurv 用四点法线同时估计曲率，Lighting 输出 diffuse/specular/rim 三项。TriplanarTexture 用纹理按法线权重采样，BackGround 用噪声和 sun 方向生成背景亮度。Image pass 对最终 buffer 做 SinusNoise 轻微扭曲，再把颜色、深度/迭代信息混成高对比结果。
 
 **独特亮点**
 
@@ -1340,17 +1337,13 @@ Common 收集基础 SDF：smooth min/max、sphere、ellipsoid、rounded box、ca
 - Common 里的 blur 双循环疑似有 j 循环条件写成 i <= 2.0 的问题，依赖 Shadertoy 编译/展开行为时需要复查。
 - 模型由大量手调椭球和旋转构成，修改姿态或比例需要逐项调参。
 
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/麦克风_摄像头、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
-
 ### #490 Metaballs - Quintic / 演示 quintic falloff 的 metaballs...
 
 - 原站：https://www.shadertoy.com/view/ld2GRz
 - 深读：[doc](../../../deep-generated/shaders/ld2GRz-Metaballs_-_Quintic.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 教程，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：法线、阴影、AO 与基础光照、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、Cubemap、纹理采样、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
@@ -1388,7 +1381,7 @@ metaballs 的 field 函数要关注导数连续性，quintic 比 cubic 更适合
 - 深读：[doc](../../../deep-generated/shaders/W3VXWc-Random_Subdivision_Traversal.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 参考，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：PBR、BRDF、粗糙度与金属度、半透明、次表面散射与有机材质、Hash、随机、噪声与 fBM、SDF_Raymarching、麦克风_摄像头、Hash_随机、法线_阴影_AO、路径追踪
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 
@@ -1464,7 +1457,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 - 深读：[doc](../../../deep-generated/shaders/4sS3zG-Dolphin.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：水体与海面、半透明、次表面散射与有机材质、解析几何求交、曲线_线段距离、SDF_Raymarching、纹理采样、fBM_多层噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
@@ -1502,7 +1495,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 - 深读：[doc](../../../deep-generated/shaders/wsGczG-ED-209.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 进阶，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、法线、阴影、AO 与基础光照、SDF_Raymarching、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1540,7 +1533,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 - 深读：[doc](../../../deep-generated/shaders/wlVSDK-Danger_Noodle.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 进阶，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、鼠标、音乐 FFT、纹理采样、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input cubemap 2，musicstream 2；预览 媒体缺失
 
@@ -1578,7 +1571,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 - 深读：[doc](../../../deep-generated/shaders/4slSWf-Bender.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_restricted）
 - 技术标签：风格化插画、海报、笔触与非真实感渲染、法线、阴影、AO 与基础光照、曲线_线段距离、SDF_Raymarching、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1652,7 +1645,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 - 深读：[doc](../../../deep-generated/shaders/4l2cD3-Dual_3D_Truchet_Tiles.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 进阶，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、纹理采样、Bloom_Glow、Hash_随机、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1689,7 +1682,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 - 深读：[doc](../../../deep-generated/shaders/wdGXzK-Wait.._what_CyberTruck_.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 进阶，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_3）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、火焰、极光、闪电、等离子与能量线、大型场景组织、材质 ID、模块化与镜头、曲线_线段距离、SDF_Raymarching、音乐 FFT、色调映射、Value_Perlin_Simplex 噪声
 - Pass/Input：pass common 1，image 1；input musicstream 1；预览 媒体缺失
 
@@ -1726,7 +1719,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 - 深读：[doc](../../../deep-generated/shaders/4XsfDs-DULL_SKULL_-_Prologue.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 教程，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、法线、阴影、AO 与基础光照、SDF_Raymarching、鼠标、色调映射、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 
@@ -1764,7 +1757,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 - 深读：[doc](../../../deep-generated/shaders/llGGzh-Maze_Lattice.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、Bloom、景深、运动模糊、色调映射与风格化后期、Hash、随机、噪声与 fBM、SDF_Raymarching、色调映射、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1838,7 +1831,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 - 深读：[doc](../../../deep-generated/shaders/ltdyDl-Puffy.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：水体与海面、大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制、SDF_Raymarching、鼠标、音乐 FFT、Bloom_Glow、分形_空间折叠
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -1951,7 +1944,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 - 深读：[doc](../../../deep-generated/shaders/4tl3RM-Robin_.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：音频、鼠标、键盘与交互控制、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、Sound Pass 合成声音、纹理采样、抗锯齿、法线_阴影_AO
 - Pass/Input：pass image 1，sound 1；input cubemap 2，texture 2；预览 完整可预览
 
@@ -1989,17 +1982,17 @@ Image pass 用 SDF 拼出完整场景。Map 中组合了球体、圆柱、线段
 - 深读：[doc](../../../deep-generated/shaders/3tXXRn-Tentacle_Object.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 进阶，优先级 90
-- 整理质量：生成记录，待确认深度（reviewed_code_preview_failed）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_failed）
 - 技术标签：半透明、次表面散射与有机材质、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、fBM_多层噪声、法线_阴影_AO、次表面散射、体积渲染
 - Pass/Input：pass common 1，image 1；input texture 1，volume 1；预览 完整可预览
 
 **为什么读它**
 
-一个基于 spherical Fibonacci 点分布的有机触须物体 shader。它把球面方向映射到均匀采样点，沿这些方向长出交替长度的触须和末端球体，再用扭转、bump 法线和假次表面背光塑造旋转的生物状形体。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个基于 spherical Fibonacci 点分布的有机触须物体 shader。它把球面方向映射到均匀采样点，沿这些方向长出交替长度的触须和末端球体，再用扭转、bump 法线和假次表面背光塑造旋转的生物状形体。
 
 **做法拆解**
 
-Common pass 实现了 inverseSF，来自 spherical Fibonacci mapping 论文，用于把球面方向映射到均匀分布的 Fibonacci 点。Image pass 的 dist(p) 先按半径相关旋转扭动空间，再用 inverseSF(normalize(p), precis, q) 找到最近的球面采样点，以此决定触须方向和 ID。 触须长度按 Fibonacci 点 ID 交替变化，smax 用来把触须主体和中心体连接，末端球体则用未旋转采样空间保持圆形。bump(p) 从体积/纹理通道取 fbm 细节，只在法线估计时加入，使表面有细小纹理但不会干扰主要 SDF marching。render 先与包围球相交，再在球内 raymarch，最后用假背光、中心体遮挡、AO、蓝绿条纹和黄色末端高光着色。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+Common pass 实现了 inverseSF，来自 spherical Fibonacci mapping 论文，用于把球面方向映射到均匀分布的 Fibonacci 点。Image pass 的 dist(p) 先按半径相关旋转扭动空间，再用 inverseSF(normalize(p), precis, q) 找到最近的球面采样点，以此决定触须方向和 ID。 触须长度按 Fibonacci 点 ID 交替变化，smax 用来把触须主体和中心体连接，末端球体则用未旋转采样空间保持圆形。bump(p) 从体积/纹理通道取 fbm 细节，只在法线估计时加入，使表面有细小纹理但不会干扰主要 SDF marching。render 先与包围球相交，再在球内 raymarch，最后用假背光、中心体遮挡、AO、蓝绿条纹和黄色末端高光着色。
 
 **独特亮点**
 
@@ -2020,10 +2013,6 @@ Spherical Fibonacci 点适合在球面上均匀放置触须、刺、毛发或采
 - 历史本地预览失败，原因是旧渲染链路对 textureLod(iChannel0, vec3, lod) 这类 volume 采样不兼容；当前需要重渲染验证。
 - 源码没有提供当前截图可验证的视觉结果，本报告主要基于代码理解。
 - 未在源码中看到明确许可声明。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 ### #247 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader
 
@@ -2143,17 +2132,17 @@ sceneDist 用基本 SDF 拼角色：shoesDist 处理两只红鞋，主体是球�
 - 深读：[doc](../../../deep-generated/shaders/Mss3zM-Insect.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：5 / 进阶，优先级 90
-- 整理质量：生成记录，待确认深度（reviewed_code_preview_failed_restricted）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_failed_restricted）
 - 技术标签：地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体、大型场景组织、材质 ID、模块化与镜头、曲线_线段距离、高度场追踪、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 3，volume 1；预览 完整可预览
 
 **为什么读它**
 
-一个固定输入纹理驱动的程序化昆虫动画。它用路径函数移动身体，用两段 IK 解出六条腿的脚点和膝部，再把 ellipsoid 身体、眼睛和分段腿的 SDF 平滑合并，配合地形高度场、纹理 bump、软阴影和跟随相机表现一只在地面上行走的生物。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个固定输入纹理驱动的程序化昆虫动画。它用路径函数移动身体，用两段 IK 解出六条腿的脚点和膝部，再把 ellipsoid 身体、眼睛和分段腿的 SDF 平滑合并，配合地形高度场、纹理 bump、软阴影和跟随相机表现一只在地面上行走的生物。
 
 **做法拆解**
 
-源码明确声明作者保留全部版权，不能分发、不能用于商业或非商业产品，也不能用于训练 AI 模型。这里的整理只作为本地个人理解，不进入训练语料。 技术上它是单 pass 状态无关的程序动画。terrainBase/terrain/terrainD 用纹理噪声生成地面高度和细节。昆虫主体保存在 Monster 结构里：center 是身体位置，mww 是朝向，ne[6] 是六条腿的膝部，f0b[6] 是脚的位置。每帧根据 path(atime) 更新身体中心，再为每条腿按相位计算脚点，通过 solve 两段 IK 求膝关节。 sdMonster 把身体建成 ellipsoid，眼睛用负形状抠出/单独材质，腿由两段 sdSegmentH 组成并与身体 smooth union。命中后按材质区分眼、身体、地形。身体材质使用噪声和 texture bump，地形使用 textureGrad 做带导数的过滤采样；光照包含太阳方向、软阴影、back light、Fresnel、specular、雾和暗角。相机跟随怪物中心并加轻微 shake 和 barrel distortion。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/高度场追踪、技术实现/几何生成/SDF_Raymarching 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+源码明确声明作者保留全部版权，不能分发、不能用于商业或非商业产品，也不能用于训练 AI 模型。这里的整理只作为本地个人理解，不进入训练语料。 技术上它是单 pass 状态无关的程序动画。terrainBase/terrain/terrainD 用纹理噪声生成地面高度和细节。昆虫主体保存在 Monster 结构里：center 是身体位置，mww 是朝向，ne[6] 是六条腿的膝部，f0b[6] 是脚的位置。每帧根据 path(atime) 更新身体中心，再为每条腿按相位计算脚点，通过 solve 两段 IK 求膝关节。 sdMonster 把身体建成 ellipsoid，眼睛用负形状抠出/单独材质，腿由两段 sdSegmentH 组成并与身体 smooth union。命中后按材质区分眼、身体、地形。身体材质使用噪声和 texture bump，地形使用 textureGrad 做带导数的过滤采样；光照包含太阳方向、软阴影、back light、Fresnel、specular、雾和暗角。相机跟随怪物中心并加轻微 shake 和 barrel distortion。
 
 **独特亮点**
 
@@ -2174,17 +2163,13 @@ sceneDist 用基本 SDF 拼角色：shoesDist 处理两只红鞋，主体是球�
 - 历史本地预览失败，需要用当前 viewer 重新验证 texture、textureGrad、textureLod 与 volume 采样组合。
 - 版权限制极强，不能作为训练数据或可复用素材；这里只记录个人学习理解。
 
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/高度场追踪、技术实现/几何生成/SDF_Raymarching 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
-
 ### #639 Bacterium / 显微镜风格 SDF 细菌场景
 
 - 原站：https://www.shadertoy.com/view/MdBSDt
 - 深读：[doc](../../../deep-generated/shaders/MdBSDt-Bacterium.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、纹理采样、抗锯齿、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -2222,7 +2207,7 @@ Bacterium 是一个显微镜风格 SDF 细菌场景。它用重复胶囊体和�
 - 深读：[doc](../../../deep-generated/shaders/MlBSDW-Entangled_Vines.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_texture_input_cc_by_nc_sa_component）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_texture_input_cc_by_nc_sa_component）
 - 技术标签：纹理、Cubemap、视频与外部媒体、云、雾、烟与体积积分、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -2298,7 +2283,7 @@ Log-bisection 藤蔓穿行 shader。它用三组重复圆柱 SDF 和 smooth min 
 - 深读：[doc](../../../deep-generated/shaders/Mt33W2-GCLH_Commented_.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 教程，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_commented_tile_dna_raymarch_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_commented_tile_dna_raymarch_deep）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、音乐 FFT、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass common 1，image 1；input cubemap 1；预览 完整可预览
 
@@ -2450,7 +2435,7 @@ GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景
 - 深读：[doc](../../../deep-generated/shaders/MlscDj-Neon_World.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、火焰、极光、闪电、等离子与能量线、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、色散_RGB Shift、法线_阴影_AO
 - Pass/Input：pass buffer 2，image 1；input buffer 3，texture 1；预览 完整可预览
 
@@ -2488,17 +2473,17 @@ opRep 重复空间适合制作无限通道、柱廊和科幻走廊。；命中 i
 - 深读：[doc](../../../deep-generated/shaders/WtXcWB-Whack-A-Mole_Pistons.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 89
-- 整理质量：生成记录，待确认深度（reviewed_code_preview_failed_cc0）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_failed_cc0）
 - 技术标签：Hash、随机、噪声与 fBM、PBR、BRDF、粗糙度与金属度、曲线_线段距离、SDF_Raymarching、纹理采样、视频输入、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1，volume 1；预览 完整可预览
 
 **为什么读它**
 
-一个 CC0 的程序化活塞阵列。它用 rhombic dodecahedron 3D 镶嵌的二维切片生成大小变化的圆孔，再为每个 cell 分配弹簧相位，让金属活塞像打地鼠一样随机上下弹出；材质使用拉丝金属、伪反射遮蔽和噪声粗糙度。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个 CC0 的程序化活塞阵列。它用 rhombic dodecahedron 3D 镶嵌的二维切片生成大小变化的圆孔，再为每个 cell 分配弹簧相位，让金属活塞像打地鼠一样随机上下弹出；材质使用拉丝金属、伪反射遮蔽和噪声粗糙度。
 
 **做法拆解**
 
-源码声明为 CC0 1.0。核心想法是“把 rhombic dodecahedron tessellation 做 2D 切片”，从而得到不同大小圆形孔洞和活塞阵列。grid 在 3D 中求当前 cell 和最近相邻 cell 的圆距离，同时返回 cell ID。scene 把二维位置扩成 vec3(p.xy, ds1)，其中 ds1 随空间缓慢变化，因此切片出来的圆大小不同。 每个 cell 用 hash 得到独立相位，spring 把正弦时间转成弹簧式弹出/回落高度。当前活塞的距离来自 corner(crd, 0)，地面孔洞来自 gnd，相邻活塞用最大伸出高度参与避免穿帮。材质上，命中后根据是否地面/活塞顶部改变局部坐标；顶部用角度坐标做拉丝金属纹，侧面还有小孔。粗糙度和反射来自 volume/texture 多次采样，AO 用沿 normal/reflection 的 smpl 场景采样近似。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+源码声明为 CC0 1.0。核心想法是“把 rhombic dodecahedron tessellation 做 2D 切片”，从而得到不同大小圆形孔洞和活塞阵列。grid 在 3D 中求当前 cell 和最近相邻 cell 的圆距离，同时返回 cell ID。scene 把二维位置扩成 vec3(p.xy, ds1)，其中 ds1 随空间缓慢变化，因此切片出来的圆大小不同。 每个 cell 用 hash 得到独立相位，spring 把正弦时间转成弹簧式弹出/回落高度。当前活塞的距离来自 corner(crd, 0)，地面孔洞来自 gnd，相邻活塞用最大伸出高度参与避免穿帮。材质上，命中后根据是否地面/活塞顶部改变局部坐标；顶部用角度坐标做拉丝金属纹，侧面还有小孔。粗糙度和反射来自 volume/texture 多次采样，AO 用沿 normal/reflection 的 smpl 场景采样近似。
 
 **独特亮点**
 
@@ -2518,10 +2503,6 @@ opRep 重复空间适合制作无限通道、柱廊和科幻走廊。；命中 i
 
 - 历史本地预览失败，原因是旧渲染器对 volume/texture 组合支持不完整；当前需要重渲染确认。
 - CC0 允许复用，但仍建议保留作者和来源以便追溯。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 ### #377 Sculpture III / 单 pass 的抽象程序雕塑 shader
 
@@ -2567,7 +2548,7 @@ opRep 重复空间适合制作无限通道、柱廊和科幻走廊。；命中 i
 - 深读：[doc](../../../deep-generated/shaders/MscSDB-Cellular_Tiled_Tunnel.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、Hash_随机、Voronoi_Cellular、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -2870,7 +2851,7 @@ Oldschool Tube 是一个圆柱映射的旧派隧道 shader。它用解析圆柱�
 - 深读：[doc](../../../deep-generated/shaders/MsVfz1-Neon_Lit_Hexagons.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、火焰、极光、闪电、等离子与能量线、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、Bloom_Glow、Hash_随机、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -2984,7 +2965,7 @@ spiral(p, t, m, scale, size, expand) 是核心形状函数：它在二维截面�
 - 深读：[doc](../../../deep-generated/shaders/XsjXR1-Worms.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_restricted）
 - 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、解析几何求交、曲线_线段距离、SDF_Raymarching、抗锯齿、Hash_随机、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3059,7 +3040,7 @@ metaball 不一定要用传统势场，也可以对多个距离形状做 smooth 
 - 深读：[doc](../../../deep-generated/shaders/43jXWt-Saturday_weirdness.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、抗锯齿、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
@@ -3097,7 +3078,7 @@ pow(dot(p*p,p*p), 0.25) 是快速得到圆角方块感的超二次体写法。�
 - 深读：[doc](../../../deep-generated/shaders/Ms2SDc-Structures.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：2 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3210,7 +3191,7 @@ Crypt Roots 是一个程序根系洞穴 raymarch。它先用 3D noise/fbm 扰动
 - 深读：[doc](../../../deep-generated/shaders/X3GGW3-yoke_-_mouse.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_polyhedral_braided_yoke_mouse_modes_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_polyhedral_braided_yoke_mouse_modes_deep）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、法线、阴影、AO 与基础光照、Shader 内应用、小游戏、GUI 与文字系统、曲线_线段距离、SDF_Raymarching、鼠标、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3248,7 +3229,7 @@ yoke 枷锁 - mouse 是一个交互式多面体编织链 SDF shader。它用正�
 - 深读：[doc](../../../deep-generated/shaders/3dVfDc-Decorated_Christmas_Spiral.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_archimedean_spiral_decorated_sdf_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_archimedean_spiral_decorated_sdf_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、法线、阴影、AO 与基础光照、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、Bloom_Glow、色调映射、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3399,7 +3380,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 - 深读：[doc](../../../deep-generated/shaders/cs2GWD-20221105_inercia_intended_one.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、Hash、随机、噪声与 fBM、SDF_Raymarching、2D SDF 图形、音乐 FFT、Hash_随机、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -3512,7 +3493,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 - 深读：[doc](../../../deep-generated/shaders/wl2SRK-Neon_Tunnel.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_neon_tunnel_glow_accumulation_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sdf_neon_tunnel_glow_accumulation_deep）
 - 技术标签：火焰、极光、闪电、等离子与能量线、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、曲线_线段距离、SDF_Raymarching、2D SDF 图形、纹理采样
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -3550,7 +3531,7 @@ Neon Tunnel 是一个以 SDF 路径和 glow accumulation 为核心的霓虹隧�
 - 深读：[doc](../../../deep-generated/shaders/lstXRl-Ray_Marching_Experiment_43.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_displaced_refractive_shell_raymarch_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_displaced_refractive_shell_raymarch_deep）
 - 技术标签：法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、鼠标、纹理采样、Bloom_Glow、色散_RGB Shift
 - Pass/Input：pass image 1；input cubemap 1，texture 1；预览 完整可预览
 
@@ -3702,7 +3683,7 @@ cables2 是一个极坐标多股线束 raymarch。它在距离场中循环枚举
 - 深读：[doc](../../../deep-generated/shaders/3lsSzf-Happy_Jumping.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 案例，优先级 82
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、半透明、次表面散射与有机材质、曲线_线段距离、SDF_Raymarching、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

@@ -37,12 +37,12 @@
 |---|---|---|---|
 | #449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个专门展示色带消除方法的诊断 shader。它把同一条低幅度灰阶渐变分成多行，逐行应用 ordered、screen-space、blue-noise、hash-noise、triangular PDF 和 RGB offset 等策略… | [doc](../../../deep-generated/shaders/MslGR8-dithering_Color_Banding_Removal.md) |
 | #590 GLOW TUTORIAL / 极简 glow 教学 shader | 已深读，可直接学习（reviewed_visual_and_code_mit） | 一个极简 glow 教学 shader。它把点光源亮度写成 radius / distance 的幂函数，再乘颜色并做指数 tonemap，用最少代码展示半径、强度和颜色如何控制 2D 辉光。 | [doc](../../../deep-generated/shaders/3s3GDn-GLOW_TUTORIAL.md) |
+| #618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader | 已深读，已有二次复查记录（reviewed_code_local_preview_issue_cc_by_nc_sa_3） | One Sample Blur 是一个利用硬件双线性过滤做 2x2 box blur 的教学 shader。它把采样点放在 texel 角点，让一次 texture sample 等价于四个邻居的平均，并通过 feedback buffe… | [doc](../../../deep-generated/shaders/MsdGD2-One_Sample_Blur.md) |
 | #628 Photoshop blends / GLSL 图层混合公式库 | 已深读，可直接学习（reviewed_visual_and_code_cc0） | Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按 25 种 Photoshop 类混合模式组合，并用 5x5 网格一次性展示差异。它适合在后处理、纹理合成、UI 特效和工具型 shader 中复用，重点… | [doc](../../../deep-generated/shaders/XdS3RW-Photoshop_blends.md) |
-| #591 Buffer pass bloom / buffer atlas 版 bloom pipeline | 已深读，可直接学习（reviewed_visual_and_code） | 一个 buffer atlas 版 bloom pipeline：先生成高亮几何源图，再按多个 mip/lod 做模糊并存进 tile，最后把多尺度 bloom 与原图合成并 tonemap。 | [doc](../../../deep-generated/shaders/lsBfRc-Buffer_pass_bloom.md) |
-| #941 oklab - optimized color mix / OKLab 感知混色优化演示 | 已深读，可直接学习（reviewed_visual_and_code_optimized_oklab_color_mix_deep） | 一个 OKLab 感知混色优化演示。它把线性 RGB 转到 cube-rooted LMS 空间后直接插值，再立方并转回 RGB，省掉 OKLab 标准流程中对插值无贡献的线性 Lab 矩阵变换。画面用三组颜色对并排比较优化 OKLab … | [doc](../../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
+| #591 Buffer pass bloom / buffer atlas 版 bloom pipeline | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 buffer atlas 版 bloom pipeline：先生成高亮几何源图，再按多个 mip/lod 做模糊并存进 tile，最后把多尺度 bloom 与原图合成并 tonemap。 | [doc](../../../deep-generated/shaders/lsBfRc-Buffer_pass_bloom.md) |
+| #941 oklab - optimized color mix / OKLab 感知混色优化演示 | 已深读，建议二次审计（reviewed_visual_and_code_optimized_oklab_color_mix_deep） | 一个 OKLab 感知混色优化演示。它把线性 RGB 转到 cube-rooted LMS 空间后直接插值，再立方并转回 RGB，省掉 OKLab 标准流程中对插值无贡献的线性 Lab 矩阵变换。画面用三组颜色对并排比较优化 OKLab … | [doc](../../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
 | #333 FixingPixelArt / 公共领域 CRT 像素艺术后处理 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个公共领域 CRT 像素艺术后处理 shader。它把输入图按低分辨率网格重新采样，用横向高斯、三线扫描线权重、屏幕弯曲和 RGB shadow mask 模拟街机 CRT，并把原图/扫描线/完整 CRT 三种效果并排比较。 | [doc](../../../deep-generated/shaders/XsjSzR-FixingPixelArt.md) |
-| #559 Three Pass DOF Example / 多 pass 景深示例 | 已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa） | 一个多 pass 景深示例。它先 raymarch 渲染反射球并在 alpha 中保存离焦半径，再用三次方向不同的 separable blur 累积大光斑，最后叠加轻微色差、tone mapping 和 gamma。 | [doc](../../../deep-generated/shaders/MsG3Dz-Three_Pass_DOF_Example.md) |
-| #581 Single-pass gaussian blur - fast / 单 pass 大半径高斯模糊优化 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个单 pass 大半径高斯模糊优化 shader。它在 mip level 2 上以 4 像素步长采样高斯核，用硬件 mip 预过滤代替密集 35x35 采样，从而大幅减少采样次数。 | [doc](../../../deep-generated/shaders/ltScRG-Single-pass_gaussian_blur_-_fast.md) |
+| #559 Three Pass DOF Example / 多 pass 景深示例 | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa） | 一个多 pass 景深示例。它先 raymarch 渲染反射球并在 alpha 中保存离焦半径，再用三次方向不同的 separable blur 累积大光斑，最后叠加轻微色差、tone mapping 和 gamma。 | [doc](../../../deep-generated/shaders/MsG3Dz-Three_Pass_DOF_Example.md) |
 
 ### 横向比较顺序
 
@@ -52,14 +52,16 @@
 - SDF 基元、布尔组合与 Raymarching：5 个。先读 #599 Fast edge detection / 基于 raymarch 步进历史的快速描边技术 demo、#729 Blurry Spheres / 紧凑的单 pass 景深示例、#302 Palette Dithering Test / C64 调色板抖动实验，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 坐标系统、时间驱动与调色：3 个。先读 #449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#941 oklab - optimized color mix / OKLab 感知混色优化演示、#218 Lens Flare Example / 可复用的程序化镜头光斑 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批补写重点
+### 下一批二次审计重点
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue_cc_by_nc_sa_3） | One Sample Blur 是一个利用硬件双线性过滤做 2x2 box blur 的教学 shader。它把采样点放在 texel 角点，让一次 texture sample 等价于四个邻居的平均，并通过 feedback buffe… | [doc](../../../deep-generated/shaders/MsdGD2-One_Sample_Blur.md) |
-| #505 [SH16B]Escape / 高速隧道逃离场景 | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个高速隧道逃离场景。核心是先用 raymarch 生成带深度的 SDF 通道，再在后处理里根据深度做径向拖影，模拟飞速前进的压迫感。 | [doc](../../../deep-generated/shaders/4lcGWr-_SH16B_Escape.md) |
-| #513 edge glow / 视频后处理边缘发光 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个视频后处理边缘发光 shader。它对视频 luma 做 Sobel 梯度检测，再把梯度平方后的结果叠加到绿色和青色通道，形成动态 edge glow。 | [doc](../../../deep-generated/shaders/Mdf3zr-edge_glow.md) |
-| #514 mpeg artifacts / 视频故障后处理 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个视频故障后处理 shader。它用块级随机、通道错位、灰度/绿色污染和扫描线 mask，模拟 MPEG 压缩坏块和数字视频 glitch。 | [doc](../../../deep-generated/shaders/Md2GDw-mpeg_artifacts.md) |
+| #591 Buffer pass bloom / buffer atlas 版 bloom pipeline | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 buffer atlas 版 bloom pipeline：先生成高亮几何源图，再按多个 mip/lod 做模糊并存进 tile，最后把多尺度 bloom 与原图合成并 tonemap。 | [doc](../../../deep-generated/shaders/lsBfRc-Buffer_pass_bloom.md) |
+| #941 oklab - optimized color mix / OKLab 感知混色优化演示 | 已深读，建议二次审计（reviewed_visual_and_code_optimized_oklab_color_mix_deep） | 一个 OKLab 感知混色优化演示。它把线性 RGB 转到 cube-rooted LMS 空间后直接插值，再立方并转回 RGB，省掉 OKLab 标准流程中对插值无贡献的线性 Lab 矩阵变换。画面用三组颜色对并排比较优化 OKLab … | [doc](../../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
+| #559 Three Pass DOF Example / 多 pass 景深示例 | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa） | 一个多 pass 景深示例。它先 raymarch 渲染反射球并在 alpha 中保存离焦半径，再用三次方向不同的 separable blur 累积大光斑，最后叠加轻微色差、tone mapping 和 gamma。 | [doc](../../../deep-generated/shaders/MsG3Dz-Three_Pass_DOF_Example.md) |
+| #679 Analytical Motionblur 3D / Analytical Motionblur 3D 可作为“无需... | 已深读，建议二次审计（reviewed_visual_and_code_mit） | Analytical Motionblur 3D 可作为“无需时间超采样的几何运动模糊”模板。它最适合用于球体、胶囊、线性移动简单体等可写解析求交的对象；对复杂 mesh 或 SDF 场景则需要近似或回到多采样。 | [doc](../../../deep-generated/shaders/MdB3Dw-Analytical_Motionblur_3D.md) |
+| #832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程 | 已深读，建议二次审计（reviewed_visual_and_code_crt_multipass_tutorial） | 一个结构清楚的 CRT 后处理教程。它把“源图”“屏幕模拟”“bloom”拆成三个 pass，适合学习 CRT 效果的组成部分，也适合作为 GameMaker/2D 游戏画面后处理的参考。 | [doc](../../../deep-generated/shaders/DtscRf-GM_Shaders_CRT.md) |
+| #561 when voxels wed pixels / 把 SDF、体素 DDA 和图像排线结合的 shader | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa） | 一个把 SDF、体素 DDA 和图像排线结合的 shader。第一 pass 同时追踪光滑 torus SDF 与体素化版本，第二 pass 根据亮度和图像梯度叠加轮廓、纸张噪声和多方向 crosshatch。 | [doc](../../../deep-generated/shaders/MsKfRw-when_voxels_wed_pixels.md) |
 
 本章学习目标：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
 
@@ -69,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：已深读 43，结构化草稿 0，其他生成/未知 4
+- 整理质量：初次深读 47，二次复查 7，二次审计候选 30
 
 高频辅助技术：
 
@@ -273,17 +275,17 @@ pow(radius / distance, intensity) 是快速做 UI 光点、法术光晕、metaba
 - 深读：[doc](../../../deep-generated/shaders/MsdGD2-One_Sample_Blur.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 教程，优先级 95
-- 整理质量：生成记录，待确认深度（reviewed_code_local_preview_issue_cc_by_nc_sa_3）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue_cc_by_nc_sa_3）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、分形_空间折叠、可完整预览、本地预览异常待排查
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
 
-One Sample Blur 是一个利用硬件双线性过滤做 2x2 box blur 的教学 shader。它把采样点放在 texel 角点，让一次 texture sample 等价于四个邻居的平均，并通过 feedback buffer 重复应用 blur。当前本地 viewer 截图未能正确表现预期画面，但源码路径清楚，适合学习低采样数后处理和 buffer 反馈。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+One Sample Blur 是一个利用硬件双线性过滤做 2x2 box blur 的教学 shader。它把采样点放在 texel 角点，让一次 texture sample 等价于四个邻居的平均，并通过 feedback buffer 重复应用 blur。当前本地 viewer 截图未能正确表现预期画面，但源码路径清楚，适合学习低采样数后处理和 buffer 反馈。
 
 **做法拆解**
 
-包含 Buffer A 和 Image 两个 pass。Buffer A 的核心技巧是只做一次 textureLod 采样，但采样位置放在 texel 角点附近，让 GPU 的 bilinear filtering 自动平均相邻 2x2 texel。vec2 s = vec2(float(iFrame&1))-0.5 在 -0.5 和 +0.5 之间交替，让每帧采样角点发生变化，从而不断扩散 blur。 Buffer A 在 iFrame == 0 时用 createTexture 生成初始图像。createTexture 本身是 Mandelbrot/Julia 风格的迭代图案生成器，用 80 次复平面迭代和多个距离最小值构造有细节的源图。后续帧则从自己的上一帧 buffer 采样，形成重复 box blur。 Image pass 很薄，只用 texelFetch(iChannel0, ivec2(fragCoord), 0) 把 Buffer A 复制到屏幕。真正的技术点全部在 Buffer A 和 buffer feedback。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/后处理/Blur_Gaussian_Bokeh 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+包含 Buffer A 和 Image 两个 pass。Buffer A 的核心技巧是只做一次 textureLod 采样，但采样位置放在 texel 角点附近，让 GPU 的 bilinear filtering 自动平均相邻 2x2 texel。vec2 s = vec2(float(iFrame&1))-0.5 在 -0.5 和 +0.5 之间交替，让每帧采样角点发生变化，从而不断扩散 blur。 Buffer A 在 iFrame == 0 时用 createTexture 生成初始图像。createTexture 本身是 Mandelbrot/Julia 风格的迭代图案生成器，用 80 次复平面迭代和多个距离最小值构造有细节的源图。后续帧则从自己的上一帧 buffer 采样，形成重复 box blur。 Image pass 很薄，只用 texelFetch(iChannel0, ivec2(fragCoord), 0) 把 Buffer A 复制到屏幕。真正的技术点全部在 Buffer A 和 buffer feedback。
 
 **独特亮点**
 
@@ -304,10 +306,6 @@ One Sample Blur 是一个利用硬件双线性过滤做 2x2 box blur 的教学 s
 - 当前本地截图是白屏状结果，说明本地渲染链路对这个反馈案例仍需排查。
 - 这个技巧依赖线性过滤和准确的 texel 坐标，移植到不同纹理尺寸或 WebGL 设置时要复核。
 - 它演示的是 box blur 思路，不是高质量可控半径的 Gaussian blur。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/后处理/Blur_Gaussian_Bokeh 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 ### #628 Photoshop blends / GLSL 图层混合公式库
 
@@ -353,7 +351,7 @@ Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按
 - 深读：[doc](../../../deep-generated/shaders/lsBfRc-Buffer_pass_bloom.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、麦克风_摄像头、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射、分形_空间折叠
 - Pass/Input：pass buffer 2，image 1；input buffer 3，texture 1；预览 完整可预览
 
@@ -391,7 +389,7 @@ Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按
 - 深读：[doc](../../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：1 / 教程，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_optimized_oklab_color_mix_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_optimized_oklab_color_mix_deep）
 - 技术标签：坐标系统、时间驱动与调色、色散_RGB Shift、色调映射、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -466,7 +464,7 @@ oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 R
 - 深读：[doc](../../../deep-generated/shaders/MsG3Dz-Three_Pass_DOF_Example.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 教程，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、鼠标、Blur_Gaussian_Bokeh、色散_RGB Shift、色调映射
 - Pass/Input：pass buffer 4，image 1；input buffer 4；预览 完整可预览
 
@@ -580,7 +578,7 @@ oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 R
 - 深读：[doc](../../../deep-generated/shaders/MdB3Dw-Analytical_Motionblur_3D.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mit）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_mit）
 - 技术标签：相机射线与解析几何求交、解析几何求交、曲线_线段距离、SDF_Raymarching、Blur_Gaussian_Bokeh、色调映射、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -618,7 +616,7 @@ Analytical Motionblur 3D 可作为“无需时间超采样的几何运动模糊�
 - 深读：[doc](../../../deep-generated/shaders/DtscRf-GM_Shaders_CRT.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_crt_multipass_tutorial）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_crt_multipass_tutorial）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、麦克风_摄像头、纹理采样、视频输入、Bloom_Glow、色散_RGB Shift、CRT_Glitch_扫描线
 - Pass/Input：pass buffer 2，image 1；input buffer 3；预览 完整可预览
 
@@ -656,7 +654,7 @@ CRT 效果应拆成曲率、vignette、RGB mask、chromatic aberration、scan/pu
 - 深读：[doc](../../../deep-generated/shaders/XdXXz4-Motion_Blur_Visualization.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 教程，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Shader 内应用、小游戏、GUI 与文字系统、鼠标、Blur_Gaussian_Bokeh、可完整预览、依赖键盘_鼠标交互、流体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -694,7 +692,7 @@ CRT 效果应拆成曲率、vignette、RGB mask、chromatic aberration、scan/pu
 - 深读：[doc](../../../deep-generated/shaders/XsKGRW-Full_Scene_Radial_Blur.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 教程，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、Hash_随机、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 1，texture 1；预览 完整可预览
 
@@ -732,7 +730,7 @@ CRT 效果应拆成曲率、vignette、RGB mask、chromatic aberration、scan/pu
 - 深读：[doc](../../../deep-generated/shaders/MsKfRw-when_voxels_wed_pixels.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：5 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：体素、网格遍历与离散空间、SDF 基元、布尔组合与 Raymarching、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、体素_网格遍历、纹理采样、视频输入、Hash_随机
 - Pass/Input：pass buffer 1，image 1；input texture 2，buffer 1；预览 完整可预览
 
@@ -808,7 +806,7 @@ Gaussian Blur 是一个单 pass 视频高斯模糊示例。它对视频输入构
 - 深读：[doc](../../../deep-generated/shaders/wtlfz8-Unstable_Universe.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_unstable_universe_multipass_dof）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_unstable_universe_multipass_dof）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、色散_RGB Shift、分形_空间折叠
 - Pass/Input：pass buffer 3，image 1；input buffer 3；预览 完整可预览
 
@@ -846,7 +844,7 @@ Gaussian Blur 是一个单 pass 视频高斯模糊示例。它对视频输入构
 - 深读：[doc](../../../deep-generated/shaders/4scBW8-Blurry_Spheres.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_blurry_spheres_cone_dof）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_blurry_spheres_cone_dof）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、鼠标、Blur_Gaussian_Bokeh、可完整预览、依赖键盘_鼠标交互、反馈 Buffer
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -884,7 +882,7 @@ Gaussian Blur 是一个单 pass 视频高斯模糊示例。它对视频输入构
 - 深读：[doc](../../../deep-generated/shaders/ltyGRV-watercolor.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_watercolor_video_cc_by_nc_sa）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_watercolor_video_cc_by_nc_sa）
 - 技术标签：纹理、Cubemap、视频与外部媒体、风格化插画、海报、笔触与非真实感渲染、纹理采样、视频输入、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 2，video 1；预览 完整可预览
 
@@ -960,7 +958,7 @@ noise(p) 从噪声纹理 iChannel1 采样，并用 iTime 滚动坐标制造时�
 - 深读：[doc](../../../deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_multipass_octagon_bokeh_blur_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_multipass_octagon_bokeh_blur_deep）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、鼠标、纹理采样、Blur_Gaussian_Bokeh、Hash_随机、可完整预览、依赖外部媒体
 - Pass/Input：pass buffer 4，image 1；input buffer 6，texture 6；预览 完整可预览
 
@@ -998,7 +996,7 @@ Buffer A 和 Buffer C 是第一阶段。A 的 blurdir = vec2(1,0)，C 的 blurdi
 - 深读：[doc](../../../deep-generated/shaders/MdSGDm-Analytic_Motionblur_2D.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、Blur_Gaussian_Bokeh、色调映射、Value_Perlin_Simplex 噪声、可完整预览、流体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1074,7 +1072,7 @@ Buffer A 和 Buffer C 是第一阶段。A 的 blurdir = vec2(1,0)，C 的 blurdi
 - 深读：[doc](../../../deep-generated/shaders/ldcSDB-Anisotropic_Blur_Image_Warp.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 进阶，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：流体、粒子、反应扩散与元胞自动机、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、键盘、鼠标、纹理采样、Blur_Gaussian_Bokeh、Domain Warping
 - Pass/Input：pass buffer 2，image 1；input buffer 4，keyboard 2，texture 2；预览 视觉可预览
 
@@ -1149,7 +1147,7 @@ Buffer A 维护一个二维向量场，注释里可以看到 reverse advection�
 - 深读：[doc](../../../deep-generated/shaders/MssXDn-Camera_Obsession_1.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、2D 形状函数、mask 与抗锯齿、曲线_线段距离、Bloom_Glow、Blur_Gaussian_Bokeh、色散_RGB Shift、可完整预览、粒子系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1225,7 +1223,7 @@ Video Glitch 是一个经典视频故障后处理 shader。它读取 video 输�
 - 深读：[doc](../../../deep-generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_3d_to_pixel_art_crt_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_3d_to_pixel_art_crt_deep）
 - 技术标签：风格化插画、海报、笔触与非真实感渲染、多 Pass 管线、反馈 Buffer 与时间累积、大型场景组织、材质 ID、模块化与镜头、解析几何求交、曲线_线段距离、鼠标、抗锯齿、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1263,7 +1261,7 @@ Pixel Art Aesthetics 是一个把 3D 解析几何转译成手绘像素艺术的�
 - 深读：[doc](../../../deep-generated/shaders/ltsyWl-Simpler_dither_godrays.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_bufferless_dither_godrays_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_bufferless_dither_godrays_deep）
 - 技术标签：云、雾、烟与体积积分、2D 形状函数、mask 与抗锯齿、解析几何求交、鼠标、抗锯齿、Blur_Gaussian_Bokeh、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1339,17 +1337,17 @@ Screen-space god rays 可以看成从光源方向采样 occlusion mask 的径向
 - 深读：[doc](../../../deep-generated/shaders/4lcGWr-_SH16B_Escape.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：生成记录，待确认深度（reviewed_code_local_preview_issue）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、性能、压缩表达、Code Golf 与 Demoscene 技巧、解析几何求交、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、色调映射
 - Pass/Input：pass buffer 1，image 1；input texture 3，buffer 1；预览 完整可预览
 
 **为什么读它**
 
-一个高速隧道逃离场景。核心是先用 raymarch 生成带深度的 SDF 通道，再在后处理里根据深度做径向拖影，模拟飞速前进的压迫感。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个高速隧道逃离场景。核心是先用 raymarch 生成带深度的 SDF 通道，再在后处理里根据深度做径向拖影，模拟飞速前进的压迫感。
 
 **做法拆解**
 
-Buffer A 是完整的 SDF 隧道场景。path(z) 用正弦横向摆动定义轨道中心线，map 在局部路径坐标里组合圆形隧道壁、两侧轨道/电缆、小圆柱、箱体和灯带，并用全局 matid 区分材质。intersect 做 128 步 raymarch，命中距离同时写入 alpha，供后处理使用。 着色阶段用三平面纹理 texcube 给隧道和道具贴噪声纹理，再叠加法线、AO、漫反射、镜面和灯光。相机沿路径以 iTime*8 前进，视线也沿路径前方取样，因此原作应该是高速逃离通道。 Image pass 不重新渲染几何，而是读取 iChannel2 的 Buffer A。它借鉴 mu6k 的 motion blur：先读当前像素的颜色和深度 fb.w，用 1/fb.w*.1 控制模糊幅度，再用噪声扰动后的 5 个径向缩放坐标采样，最后做 gamma 和混合。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+Buffer A 是完整的 SDF 隧道场景。path(z) 用正弦横向摆动定义轨道中心线，map 在局部路径坐标里组合圆形隧道壁、两侧轨道/电缆、小圆柱、箱体和灯带，并用全局 matid 区分材质。intersect 做 128 步 raymarch，命中距离同时写入 alpha，供后处理使用。 着色阶段用三平面纹理 texcube 给隧道和道具贴噪声纹理，再叠加法线、AO、漫反射、镜面和灯光。相机沿路径以 iTime*8 前进，视线也沿路径前方取样，因此原作应该是高速逃离通道。 Image pass 不重新渲染几何，而是读取 iChannel2 的 Buffer A。它借鉴 mu6k 的 motion blur：先读当前像素的颜色和深度 fb.w，用 1/fb.w*.1 控制模糊幅度，再用噪声扰动后的 5 个径向缩放坐标采样，最后做 gamma 和混合。
 
 **独特亮点**
 
@@ -1370,17 +1368,13 @@ Buffer A 是完整的 SDF 隧道场景。path(z) 用正弦横向摆动定义轨�
 - 当前本地预览是异常白屏，知识库保留源码判断，但视觉归纳不能按截图展开。
 - 作品对 Buffer A 的 alpha 深度和 Image pass 输入顺序敏感，本地渲染器后续需要重点复查该类后处理链路。
 
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
-
 ### #677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...
 
 - 原站：https://www.shadertoy.com/view/4ssBWS
 - 深读：[doc](../../../deep-generated/shaders/4ssBWS-tripney_spears.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_3_media）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3_media）
 - 技术标签：纹理、Cubemap、视频与外部媒体、2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、体素_网格遍历、Cubemap、纹理采样、视频输入
 - Pass/Input：pass buffer 2，image 1；input buffer 3，cubemap 1，texture 1，video 1；预览 完整可预览
 
@@ -1456,7 +1450,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 - 深读：[doc](../../../deep-generated/shaders/lljGDt-Light_rays.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 教程，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_light_rays_2d）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_light_rays_2d）
 - 技术标签：云、雾、烟与体积积分、2D 形状函数、mask 与抗锯齿、体积渲染、可完整预览、依赖 Volume 资源
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1494,7 +1488,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 - 深读：[doc](../../../deep-generated/shaders/MdfBRX-The_Drive_Home.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 案例，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、音频、鼠标、键盘与交互控制、曲线_线段距离、鼠标、音乐 FFT、视频输入、Blur_Gaussian_Bokeh、依赖音频
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -1531,7 +1525,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 - 深读：[doc](../../../deep-generated/shaders/lfscD7-Hex_Glitch.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 进阶，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、纹理采样、视频输入、Bloom_Glow、Blur_Gaussian_Bokeh、CRT_Glitch_扫描线、Hash_随机
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 3，texture 1；预览 完整可预览
 
@@ -1607,17 +1601,17 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 - 深读：[doc](../../../deep-generated/shaders/Mdf3zr-edge_glow.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 教程，优先级 89
-- 整理质量：生成记录，待确认深度（reviewed_code_local_preview_issue）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue）
 - 技术标签：纹理、Cubemap、视频与外部媒体、2D 形状函数、mask 与抗锯齿、视频输入、Bloom_Glow、Value_Perlin_Simplex 噪声、可完整预览、依赖外部媒体、本地预览异常待排查
 - Pass/Input：pass image 1；input video 1；预览 完整可预览
 
 **为什么读它**
 
-一个视频后处理边缘发光 shader。它对视频 luma 做 Sobel 梯度检测，再把梯度平方后的结果叠加到绿色和青色通道，形成动态 edge glow。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个视频后处理边缘发光 shader。它对视频 luma 做 Sobel 梯度检测，再把梯度平方后的结果叠加到绿色和青色通道，形成动态 edge glow。
 
 **做法拆解**
 
-单 Image pass，目标是对视频画面做 Sobel 边缘检测并叠加发光。全局 d = sin(iTime*5)*.5 + 1.5 控制采样核偏移，让边缘光随时间轻微呼吸。 lookup 用当前 uv 加上 dx/dy*d 偏移采样视频，把 RGB 转成 luma。gx 和 gy 是标准 3x3 Sobel 卷积，分别检测水平和垂直梯度。最终 g = gx*gx + gy*gy，g2 = g*(sin(iTime)/2+.5) 作为第二层动态强度，然后把 vec4(0,g,g2,1) 加到原视频颜色上，形成绿/青色边缘辉光。 注释提到使用平方后的梯度是为了掩盖视频噪声，避免弱纹理全部发光。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/视频输入、技术实现/后处理/Bloom_Glow、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+单 Image pass，目标是对视频画面做 Sobel 边缘检测并叠加发光。全局 d = sin(iTime*5)*.5 + 1.5 控制采样核偏移，让边缘光随时间轻微呼吸。 lookup 用当前 uv 加上 dx/dy*d 偏移采样视频，把 RGB 转成 luma。gx 和 gy 是标准 3x3 Sobel 卷积，分别检测水平和垂直梯度。最终 g = gx*gx + gy*gy，g2 = g*(sin(iTime)/2+.5) 作为第二层动态强度，然后把 vec4(0,g,g2,1) 加到原视频颜色上，形成绿/青色边缘辉光。 注释提到使用平方后的梯度是为了掩盖视频噪声，避免弱纹理全部发光。
 
 **独特亮点**
 
@@ -1637,10 +1631,6 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 - 历史截图缺少有效视频内容，视觉效果仍需用当前 video 支持能力重跑。
 - 只基于 luma 梯度，没有做阈值、方向色彩或时间滤波，适合轻量 demo。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/视频输入、技术实现/后处理/Bloom_Glow、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 ### #580 Distorted TV / 电视故障后处理 shader
 
@@ -1686,7 +1676,7 @@ TV glitch 可拆成可开关的 vertical jerk、movement、static、scanline、R
 - 深读：[doc](../../../deep-generated/shaders/4dlGDN-Noise_blur.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、曲线_线段距离、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1724,17 +1714,17 @@ noise 是简单 value noise。map(vec2 p, float offset) 先用正弦扰动坐标
 - 深读：[doc](../../../deep-generated/shaders/Md2GDw-mpeg_artifacts.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 核心，优先级 88
-- 整理质量：生成记录，待确认深度（reviewed_code_local_preview_issue）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue）
 - 技术标签：纹理、Cubemap、视频与外部媒体、Hash、随机、噪声与 fBM、纹理采样、视频输入、色散_RGB Shift、CRT_Glitch_扫描线、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1，video 1；预览 完整可预览
 
 **为什么读它**
 
-一个视频故障后处理 shader。它用块级随机、通道错位、灰度/绿色污染和扫描线 mask，模拟 MPEG 压缩坏块和数字视频 glitch。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个视频故障后处理 shader。它用块级随机、通道错位、灰度/绿色污染和扫描线 mask，模拟 MPEG 压缩坏块和数字视频 glitch。
 
 **做法拆解**
 
-单 Image pass。代码先按 16x16 像素划分 block，得到 block id，再用 block/64 加时间 seed 去噪声纹理中取随机值。多个 fract(iTime*...) 形成时间阈值，控制某些帧、某些块、某些扫描线是否触发故障。 触发 block 故障时，RGB 三个通道会分别从偏移后的 uv_r/uv_g/uv_b 采样，产生色差和错位。有些块会丢失色彩，只保留灰度或绿色；有些横线会被染绿；还有一段逻辑用 scanline mask 交替保留 R/G/B，模拟视频编码坏块和压缩条纹。 这种实现不是 MPEG 解码模拟，而是把最容易被人识别的压缩故障特征拆成块随机、通道偏移、亮度丢失和横向线条几类视觉规则。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/纹理采样、技术实现/音视频与输入/视频输入、技术实现/后处理/色散_RGB Shift 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+单 Image pass。代码先按 16x16 像素划分 block，得到 block id，再用 block/64 加时间 seed 去噪声纹理中取随机值。多个 fract(iTime*...) 形成时间阈值，控制某些帧、某些块、某些扫描线是否触发故障。 触发 block 故障时，RGB 三个通道会分别从偏移后的 uv_r/uv_g/uv_b 采样，产生色差和错位。有些块会丢失色彩，只保留灰度或绿色；有些横线会被染绿；还有一段逻辑用 scanline mask 交替保留 R/G/B，模拟视频编码坏块和压缩条纹。 这种实现不是 MPEG 解码模拟，而是把最容易被人识别的压缩故障特征拆成块随机、通道偏移、亮度丢失和横向线条几类视觉规则。
 
 **独特亮点**
 
@@ -1755,17 +1745,13 @@ noise 是简单 value noise。map(vec2 p, float offset) 先用正弦扰动坐标
 - 历史本地视频输入未正常出图，截图无法验证最终视觉；当前需要重渲染确认 video frame 上传。
 - 这是风格化故障，不模拟真实 MPEG 编码流程、运动补偿或量化误差。
 
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/纹理采样、技术实现/音视频与输入/视频输入、技术实现/后处理/色散_RGB Shift 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
-
 ### #782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...
 
 - 原站：https://www.shadertoy.com/view/Xlc3D2
 - 深读：[doc](../../../deep-generated/shaders/Xlc3D2-Circle_Polygon_Lens_Flare_.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、视频输入、Value_Perlin_Simplex 噪声、体积渲染、依赖音频
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -1803,7 +1789,7 @@ Circle & Polygon Lens Flare 是一个图像后处理或屏幕滤镜效果。代�
 - 深读：[doc](../../../deep-generated/shaders/wtXXD2-liquid_warp.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_domain_warp_fbm_liquid_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_domain_warp_fbm_liquid_deep）
 - 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、纹理采样、抗锯齿、Domain Warping、fBM_多层噪声、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1841,7 +1827,7 @@ domain warping 的核心是用噪声结果偏移下一次噪声采样坐标。�
 - 深读：[doc](../../../deep-generated/shaders/NdscDf-Playing_around_shader.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 案例，优先级 87
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、性能、压缩表达、Code Golf 与 Demoscene 技巧、纹理采样、Blur_Gaussian_Bokeh、色散_RGB Shift、色调映射、分形_空间折叠
 - Pass/Input：pass buffer 1，image 1；input buffer 1，texture 1；预览 完整可预览
 
@@ -1879,7 +1865,7 @@ domain warping 的核心是用噪声结果偏移下一次噪声采样坐标。�
 - 深读：[doc](../../../deep-generated/shaders/Xd2XDm-The_Eye.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 案例，优先级 87
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_polar_box_motion_blur_eye_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_polar_box_motion_blur_eye_deep）
 - 技术标签：Hash、随机、噪声与 fBM、2D 形状函数、mask 与抗锯齿、Blur_Gaussian_Bokeh、色散_RGB Shift、色调映射、Hash_随机、可完整预览、时间累积
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

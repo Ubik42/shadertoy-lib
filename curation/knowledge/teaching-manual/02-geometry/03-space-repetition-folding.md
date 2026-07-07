@@ -35,14 +35,14 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim... | 已深读，可直接学习（reviewed_visual_and_code_restricted） | Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样本。它通过解析导数追踪幂迭代的距离估计，用包围球裁剪 raymarch 区间，再用 orbit trap、软阴… | [doc](../../../deep-generated/shaders/ltfSWn-Mandelbulb_-_derivative.md) |
+| #846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim... | 已深读，建议二次审计（reviewed_visual_and_code_restricted） | Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样本。它通过解析导数追踪幂迭代的距离估计，用包围球裁剪 raymarch 区间，再用 orbit trap、软阴… | [doc](../../../deep-generated/shaders/ltfSWn-Mandelbulb_-_derivative.md) |
 | #750 Menger Sponge / 标准、清晰、可复用的 Menger Sponge raymar... | 已深读，可直接学习（reviewed_visual_and_code_menger_sponge_mit） | 一个标准、清晰、可复用的 Menger Sponge raymarch 参考。它把“外包盒裁剪”“递归距离场”“材质层级返回值”“阴影二次 march”都写得比较干净，适合作为分形 SDF 的基础模板。 | [doc](../../../deep-generated/shaders/4sX3Rn-Menger_Sponge.md) |
-| #564 Alexander horned sphere zoom / 递归拓扑几何的无限缩放 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个递归拓扑几何的无限缩放 shader。它用 bit stack 表示当前递归分支，在左右子球和父空间之间变换射线，命中局部管状 SDF 后按递归深度着色，并在后处理加入雾与边缘描线。 | [doc](../../../deep-generated/shaders/ttyGzW-Alexander_horned_sphere_zoom.md) |
-| #565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s... | 已深读，可直接学习（reviewed_visual_and_code_restricted） | 一个带时间重投影的四元数 Julia path tracing shader。它用 z^3+c 迭代和导数传播得到分形距离估计，叠加 orbit trap 与切割平面塑造表面，再通过三次漫反射 bounce 和历史帧累积得到柔和 GI。 | [doc](../../../deep-generated/shaders/3tsyzl-Julia_-_Quaternion_3.md) |
-| #698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械... | 已深读，可直接学习（reviewed_visual_and_code） | Polyhedral Gears 可作为“在球面拓扑上铺设机械细节”的参考。复刻不必一开始照搬 884 行完整源码，可以先做：icosahedron 折叠坐标、一个可旋转齿轮 SDF、球面裁剪、对象 ID 材质；再逐步补小齿轮、软阴影、环… | [doc](../../../deep-generated/shaders/lt3cz7-Polyhedral_Gears.md) |
-| #875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马 | 已深读，可直接学习（reviewed_visual_and_code_kleinian_path_traced_feedback） | 一个带路径追踪积累的 Kleinian 分形海马。Buffer A 对分形距离场做多次采样、景深和直接光阴影，Image pass 再把累积结果 tone map 成柔焦的粉紫分形照片效果。 | [doc](../../../deep-generated/shaders/Ns2fzy-Kleinian_Seahorse.md) |
-| #915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader | 已深读，可直接学习（reviewed_visual_and_code_geodesic_voronoi_sphere） | 一个把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader。它先在 Buffer A 生成三角网格 Voronoi 数据，再在 Image pass 中用二十面体折叠把局部图案铺到球面，最后通过 SDF 布尔/圆角运算塑造装… | [doc](../../../deep-generated/shaders/fdGfW1-HardSurface_Sphere_2_.md) |
-| #438 Portal 1 / 把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起... | 已深读，可直接学习（reviewed_visual_and_code） | 一个把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起来的 portal shader。它先渲染荒漠地形与天空，再用门框反射和屏幕空间递归映射制造 Escher 式无限嵌套。 | [doc](../../../deep-generated/shaders/tl3GW2-Portal_1.md) |
+| #564 Alexander horned sphere zoom / 递归拓扑几何的无限缩放 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个递归拓扑几何的无限缩放 shader。它用 bit stack 表示当前递归分支，在左右子球和父空间之间变换射线，命中局部管状 SDF 后按递归深度着色，并在后处理加入雾与边缘描线。 | [doc](../../../deep-generated/shaders/ttyGzW-Alexander_horned_sphere_zoom.md) |
+| #565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s... | 已深读，建议二次审计（reviewed_visual_and_code_restricted） | 一个带时间重投影的四元数 Julia path tracing shader。它用 z^3+c 迭代和导数传播得到分形距离估计，叠加 orbit trap 与切割平面塑造表面，再通过三次漫反射 bounce 和历史帧累积得到柔和 GI。 | [doc](../../../deep-generated/shaders/3tsyzl-Julia_-_Quaternion_3.md) |
+| #698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械... | 已深读，建议二次审计（reviewed_visual_and_code） | Polyhedral Gears 可作为“在球面拓扑上铺设机械细节”的参考。复刻不必一开始照搬 884 行完整源码，可以先做：icosahedron 折叠坐标、一个可旋转齿轮 SDF、球面裁剪、对象 ID 材质；再逐步补小齿轮、软阴影、环… | [doc](../../../deep-generated/shaders/lt3cz7-Polyhedral_Gears.md) |
+| #875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马 | 已深读，建议二次审计（reviewed_visual_and_code_kleinian_path_traced_feedback） | 一个带路径追踪积累的 Kleinian 分形海马。Buffer A 对分形距离场做多次采样、景深和直接光阴影，Image pass 再把累积结果 tone map 成柔焦的粉紫分形照片效果。 | [doc](../../../deep-generated/shaders/Ns2fzy-Kleinian_Seahorse.md) |
+| #915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_geodesic_voronoi_sphere） | 一个把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader。它先在 Buffer A 生成三角网格 Voronoi 数据，再在 Image pass 中用二十面体折叠把局部图案铺到球面，最后通过 SDF 布尔/圆角运算塑造装… | [doc](../../../deep-generated/shaders/fdGfW1-HardSurface_Sphere_2_.md) |
+| #438 Portal 1 / 把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起... | 已深读，建议二次审计（reviewed_visual_and_code） | 一个把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起来的 portal shader。它先渲染荒漠地形与天空，再用门框反射和屏幕空间递归映射制造 Escher 式无限嵌套。 | [doc](../../../deep-generated/shaders/tl3GW2-Portal_1.md) |
 
 ### 横向比较顺序
 
@@ -52,6 +52,17 @@
 - 云、雾、烟与体积积分：6 个。先读 #481 Angels / 用重复折叠 SDF 制作的群体飞翔场景、#695 Rhodium Fractalscape / 分形结构或迭代形体效果、#795 kali-traps d / 以 Kali-set surface trap 为主体的体积穿行样本，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 多 Pass 管线、反馈 Buffer 与时间累积：4 个。先读 #564 Alexander horned sphere zoom / 递归拓扑几何的无限缩放 shader、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#713 Fractal Explorer / 太空、星云或天体视觉效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
+### 下一批二次审计重点
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim... | 已深读，建议二次审计（reviewed_visual_and_code_restricted） | Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样本。它通过解析导数追踪幂迭代的距离估计，用包围球裁剪 raymarch 区间，再用 orbit trap、软阴… | [doc](../../../deep-generated/shaders/ltfSWn-Mandelbulb_-_derivative.md) |
+| #564 Alexander horned sphere zoom / 递归拓扑几何的无限缩放 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个递归拓扑几何的无限缩放 shader。它用 bit stack 表示当前递归分支，在左右子球和父空间之间变换射线，命中局部管状 SDF 后按递归深度着色，并在后处理加入雾与边缘描线。 | [doc](../../../deep-generated/shaders/ttyGzW-Alexander_horned_sphere_zoom.md) |
+| #565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s... | 已深读，建议二次审计（reviewed_visual_and_code_restricted） | 一个带时间重投影的四元数 Julia path tracing shader。它用 z^3+c 迭代和导数传播得到分形距离估计，叠加 orbit trap 与切割平面塑造表面，再通过三次漫反射 bounce 和历史帧累积得到柔和 GI。 | [doc](../../../deep-generated/shaders/3tsyzl-Julia_-_Quaternion_3.md) |
+| #698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械... | 已深读，建议二次审计（reviewed_visual_and_code） | Polyhedral Gears 可作为“在球面拓扑上铺设机械细节”的参考。复刻不必一开始照搬 884 行完整源码，可以先做：icosahedron 折叠坐标、一个可旋转齿轮 SDF、球面裁剪、对象 ID 材质；再逐步补小齿轮、软阴影、环… | [doc](../../../deep-generated/shaders/lt3cz7-Polyhedral_Gears.md) |
+| #875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马 | 已深读，建议二次审计（reviewed_visual_and_code_kleinian_path_traced_feedback） | 一个带路径追踪积累的 Kleinian 分形海马。Buffer A 对分形距离场做多次采样、景深和直接光阴影，Image pass 再把累积结果 tone map 成柔焦的粉紫分形照片效果。 | [doc](../../../deep-generated/shaders/Ns2fzy-Kleinian_Seahorse.md) |
+| #438 Portal 1 / 把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起... | 已深读，建议二次审计（reviewed_visual_and_code） | 一个把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起来的 portal shader。它先渲染荒漠地形与天空，再用门框反射和屏幕空间递归映射制造 Escher 式无限嵌套。 | [doc](../../../deep-generated/shaders/tl3GW2-Portal_1.md) |
+
 本章学习目标：学习少量公式如何通过坐标变换放大成复杂结构。
 
 ## 本章技术分布
@@ -60,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：已深读 92，结构化草稿 0，其他生成/未知 0
+- 整理质量：初次深读 92，二次复查 5，二次审计候选 46
 
 高频辅助技术：
 
@@ -212,7 +223,7 @@
 - 深读：[doc](../../../deep-generated/shaders/ltfSWn-Mandelbulb_-_derivative.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_restricted）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、抗锯齿、分形_空间折叠、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -288,7 +299,7 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 - 深读：[doc](../../../deep-generated/shaders/ttyGzW-Alexander_horned_sphere_zoom.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、鼠标、Blur_Gaussian_Bokeh、法线_阴影_AO、PBR_BRDF、反射_折射_Fresnel
 - Pass/Input：pass buffer 1，image 1；input buffer 1；预览 完整可预览
 
@@ -326,7 +337,7 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 - 深读：[doc](../../../deep-generated/shaders/3tsyzl-Julia_-_Quaternion_3.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_restricted）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、SDF_Raymarching、视频输入、色调映射、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -364,7 +375,7 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 - 深读：[doc](../../../deep-generated/shaders/lt3cz7-Polyhedral_Gears.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、法线、阴影、AO 与基础光照、SDF_Raymarching、色调映射、fBM_多层噪声、分形_空间折叠、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -402,7 +413,7 @@ Polyhedral Gears 可作为“在球面拓扑上铺设机械细节”的参考。
 - 深读：[doc](../../../deep-generated/shaders/Ns2fzy-Kleinian_Seahorse.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_kleinian_path_traced_feedback）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_kleinian_path_traced_feedback）
 - 技术标签：PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、音乐 FFT、Blur_Gaussian_Bokeh、色调映射、分形_空间折叠
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -440,7 +451,7 @@ Orbit trap 不只用于调色，也能让分形不同折叠区域产生稳定的
 - 深读：[doc](../../../deep-generated/shaders/fdGfW1-HardSurface_Sphere_2_.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_geodesic_voronoi_sphere）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_geodesic_voronoi_sphere）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、Cubemap、纹理采样、抗锯齿
 - Pass/Input：pass buffer 1，common 1，image 1；input texture 2，buffer 1，cubemap 1；预览 完整可预览
 
@@ -478,7 +489,7 @@ Orbit trap 不只用于调色，也能让分形不同折叠区域产生稳定的
 - 深读：[doc](../../../deep-generated/shaders/tl3GW2-Portal_1.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 进阶，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、地形、山谷、沙漠与自然场景、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、鼠标、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass buffer 1，image 1；input buffer 1；预览 完整可预览
 
@@ -744,7 +755,7 @@ Hilbert 映射适合用整数坐标和 bit operation 实现，避免浮点误差
 - 深读：[doc](../../../deep-generated/shaders/XtyGzh-Lindenmayer_Systems.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 教程，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mit）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_mit）
 - 技术标签：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、2D SDF 图形、音乐 FFT、抗锯齿、分形_空间折叠、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -820,7 +831,7 @@ Lindenmayer Systems 是一个 2D L-system 分形树 shader。它用路径编码�
 - 深读：[doc](../../../deep-generated/shaders/4s3GW2-Fractal_Explorer.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 参考，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体、键盘、鼠标、音乐 FFT、抗锯齿
 - Pass/Input：pass buffer 2，image 1；input buffer 4，keyboard 2，texture 2，musicstream 1；预览 媒体缺失
 
@@ -858,7 +869,7 @@ Fractal Explorer 是一个太空、星云或天体视觉效果。代码结构属
 - 深读：[doc](../../../deep-generated/shaders/tlcXWX-Math_Zoo_-_Alien_Orb.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_alien_orb_cc_by_nc_sa）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_alien_orb_cc_by_nc_sa）
 - 技术标签：半透明、次表面散射与有机材质、火焰、极光、闪电、等离子与能量线、法线、阴影、AO 与基础光照、SDF_Raymarching、鼠标、抗锯齿、色调映射、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -972,7 +983,7 @@ Mandelbulb 距离估计要同时更新半径、角度和导数 dr。；保存最
 - 深读：[doc](../../../deep-generated/shaders/4ds3zn-Apollonian.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：法线、阴影、AO 与基础光照、SDF_Raymarching、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1010,7 +1021,7 @@ fract 空间折叠加 p *= s/dot(p,p) 是 Apollonian 类分形的核心套路。
 - 深读：[doc](../../../deep-generated/shaders/MsfGRr-Julia_-_Quaternion_1.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 进阶，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_restricted）
 - 技术标签：法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1085,7 +1096,7 @@ Spherical Fibonacci 点适合在球面均匀撒布细节，比经纬网重复更
 - 深读：[doc](../../../deep-generated/shaders/cdVXDK-Plants_growing_from_nowhere.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1236,7 +1247,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 - 深读：[doc](../../../deep-generated/shaders/4lSBzm-Weaved_3D_Truchet.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_texture_input）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_texture_input）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、Hash_随机、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1388,7 +1399,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 - 深读：[doc](../../../deep-generated/shaders/4dXSzn-The_cubitree.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_feedback_fractal_cubes_restricted）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_feedback_fractal_cubes_restricted）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、Bloom_Glow、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1426,7 +1437,7 @@ abs() 镜像 + 旋转 + 重复放置 box 是快速生成对称分形物体的基
 - 深读：[doc](../../../deep-generated/shaders/wsGSRz-Flying_into_digital_tunnel.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_digital_tunnel_cc_by_3）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_digital_tunnel_cc_by_3）
 - 技术标签：火焰、极光、闪电、等离子与能量线、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、视频输入、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机、可完整预览
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 
@@ -1540,7 +1551,7 @@ Menger 类场景的复杂度主要来自折叠和迭代，不需要资产。；�
 - 深读：[doc](../../../deep-generated/shaders/lssGRM-Angels.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、法线、阴影、AO 与基础光照、SDF_Raymarching、分形_空间折叠、Hash_随机、法线_阴影_AO、反射_折射_Fresnel、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1654,7 +1665,7 @@ Apollonian packing 不一定要显式生成所有圆，可以按当前点局部�
 - 深读：[doc](../../../deep-generated/shaders/ldB3Rz-Larval.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_3）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3）
 - 技术标签：火焰、极光、闪电、等离子与能量线、纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、Cubemap、鼠标、纹理采样、Bloom_Glow
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
@@ -1768,7 +1779,7 @@ P(z) 路径函数同时驱动相机和场景反向偏移，是飞行隧道类 sh
 - 深读：[doc](../../../deep-generated/shaders/ltKGzc-Rhodium_Fractalscape.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 参考，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、音乐 FFT、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射
 - Pass/Input：pass buffer 1，image 1；input buffer 1，musicstream 1；预览 媒体缺失
 
@@ -1958,7 +1969,7 @@ SDF box 经过旋转、重复和对称排列，可以形成复杂纹样。；mod
 - 深读：[doc](../../../deep-generated/shaders/4sjSW1-Remnant_X.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 进阶，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、音频、鼠标、键盘与交互控制、SDF_Raymarching、鼠标、音乐 FFT、Sound Pass 合成声音、纹理采样、Bloom_Glow
 - Pass/Input：pass image 1，sound 1；input texture 1；预览 完整可预览
 
@@ -1996,7 +2007,7 @@ Image pass 是 Mandelbox/boxplorer 风格的分形距离估计。Map 对四维�
 - 深读：[doc](../../../deep-generated/shaders/mtScRc-Inside_the_mandelbulb_II.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 进阶，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、抗锯齿、色调映射、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 1；预览 完整可预览
 
@@ -2034,7 +2045,7 @@ Mandelbulb 的距离估计需要同步维护导数 dr，否则 raymarch 不稳�
 - 深读：[doc](../../../deep-generated/shaders/tt2XzG-Sphere_Gears.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、音频、鼠标、键盘与交互控制、解析几何求交、SDF_Raymarching、Sound Pass 合成声音、纹理采样、抗锯齿
 - Pass/Input：pass image 1，sound 1；input texture 1；预览 完整可预览
 
@@ -2186,7 +2197,7 @@ Truchet tile 适合生成“局部随机但整体连续”的路径图案。；k
 - 深读：[doc](../../../deep-generated/shaders/tsBSWD-Colored_lines.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、分形_空间折叠、法线_阴影_AO、体积渲染
 - Pass/Input：pass buffer 1，image 1；input buffer 1；预览 完整可预览
 
@@ -2297,7 +2308,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 - 深读：[doc](../../../deep-generated/shaders/tXtyW8-tm_gyroid_2.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、鼠标、色调映射、法线_阴影_AO、路径追踪、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2335,7 +2346,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 - 深读：[doc](../../../deep-generated/shaders/WslyzX-Impossible_Ring.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_impossible_ring_raymarch）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_impossible_ring_raymarch）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、2D SDF 图形、分形_空间折叠、法线_阴影_AO、可完整预览、多 Pass 管线
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2373,7 +2384,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 - 深读：[doc](../../../deep-generated/shaders/ldl3zr-M_bius_balls.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_moebius_sdf_ibl_reflection_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_moebius_sdf_ibl_reflection_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、纹理采样、Blur_Gaussian_Bokeh、分形_空间折叠
 - Pass/Input：pass image 1；input texture 2，cubemap 1；预览 完整可预览
 
@@ -2411,7 +2422,7 @@ Möbius 带可以通过“环形截面 + 半角旋转”构造。；atan + mod �
 - 深读：[doc](../../../deep-generated/shaders/ttscWn-Mandelbrot_Pattern_Decoration.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、抗锯齿、分形_空间折叠、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2675,7 +2686,7 @@ orbit trap 不只可用于贴图式调色，也可以记录首次命中迭代数
 - 深读：[doc](../../../deep-generated/shaders/Msl3WH-Warp_speed.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：2 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：星空、星云、行星与宇宙尺度、性能、压缩表达、Code Golf 与 Demoscene 技巧、音频、鼠标、键盘与交互控制、音乐 FFT、视频输入、Blur_Gaussian_Bokeh、Domain Warping、分形_空间折叠
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -2713,7 +2724,7 @@ Kali fold 可以用很少代码生成高密度星云/隧道纹理。；p.z = mod
 - 深读：[doc](../../../deep-generated/shaders/WtjyzR-Path_to_the_colorful_infinity.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：2 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、星空、星云、行星与宇宙尺度、SDF_Raymarching、色调映射、分形_空间折叠、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2750,7 +2761,7 @@ Kali fold 可以用很少代码生成高密度星云/隧道纹理。；p.z = mod
 - 深读：[doc](../../../deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_livecoded_fractal_flythrough_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_livecoded_fractal_flythrough_deep）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Bloom_Glow、分形_空间折叠、法线_阴影_AO、路径追踪、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2902,7 +2913,7 @@ fractal pulse 是一个灰度 KIFS/Julia 风格分形 raymarch。它用 28 次 a
 - 深读：[doc](../../../deep-generated/shaders/MdKyRw-kaleidoscopic_iterative_function.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_kifs_axis_rotation_fold_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_kifs_axis_rotation_fold_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、色调映射、分形_空间折叠、法线_阴影_AO、路径追踪、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2940,7 +2951,7 @@ KIFS 可从“旋转 + abs 折叠 + 平移 + 缩放”四步理解。；折叠�
 - 深读：[doc](../../../deep-generated/shaders/4lX3Rj-Ancient_Temple.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_fractal_temple_corridor_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_fractal_temple_corridor_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、鼠标、Bloom_Glow、色调映射、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3054,7 +3065,7 @@ Common 里提供几个工具：pal 是 IQ 风格余弦调色板，thc/ths 是 ta
 - 深读：[doc](../../../deep-generated/shaders/WdB3Dw-Bubble_rings.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 87
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、半透明、次表面散射与有机材质、火焰、极光、闪电、等离子与能量线、解析几何求交、SDF_Raymarching、Bloom_Glow、可完整预览、多 Pass 管线
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3092,7 +3103,7 @@ Common 里提供几个工具：pal 是 IQ 风格余弦调色板，thc/ths 是 ta
 - 深读：[doc](../../../deep-generated/shaders/XlX3Rj-Circuits.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 87
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、性能、压缩表达、Code Golf 与 Demoscene 技巧、音乐 FFT、纹理采样、抗锯齿、Blur_Gaussian_Bokeh、分形_空间折叠
 - Pass/Input：pass image 1；input music 1，texture 1；预览 完整可预览
 
@@ -3130,7 +3141,7 @@ abs(z)/dot(z,z)-c 一类反演迭代很适合生成电路/符号感图案。；�
 - 深读：[doc](../../../deep-generated/shaders/332XWd-Undulating_Urchin.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 87
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、坐标系统、时间驱动与调色、SDF_Raymarching、Cubemap、鼠标、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
@@ -3168,7 +3179,7 @@ abs(z)/dot(z,z)-c 一类反演迭代很适合生成电路/符号感图案。；�
 - 深读：[doc](../../../deep-generated/shaders/lslGWr-Simplicity.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 87
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、分形_空间折叠、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3206,7 +3217,7 @@ abs(p)/dot(p,p)+offset 是少量代码生成复杂分形云纹的高性价比公
 - 深读：[doc](../../../deep-generated/shaders/4dsGD7-The_Inversion_Machine.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 87
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：音频、鼠标、键盘与交互控制、火焰、极光、闪电、等离子与能量线、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、Sound Pass 合成声音、Bloom_Glow、CRT_Glitch_扫描线、分形_空间折叠
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -3244,7 +3255,7 @@ de 直接体现标题里的 inversion。它先计算 dotp=dot(p,p)，再做 p = 
 - 深读：[doc](../../../deep-generated/shaders/NddSWs-Taste_of_Noise_7.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览、多 Pass 管线
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
@@ -3282,7 +3293,7 @@ Image pass 只负责显示 Buffer A。Common 放 hash、平滑最小值和旋转
 - 深读：[doc](../../../deep-generated/shaders/ttKGDt-Phantom_Star_for_CineShader.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Blur_Gaussian_Bokeh、分形_空间折叠、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3320,7 +3331,7 @@ abs(map) 累积适合做“发光体积”，不用停在表面。；极角重�
 - 深读：[doc](../../../deep-generated/shaders/WfcGWj-Trailing_the_Twinkling_Tunnel_...md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、音频、鼠标、键盘与交互控制、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、反射_折射_Fresnel、体积渲染
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -3358,7 +3369,7 @@ Gyroid 距离函数可以用很少代码生成丰富的洞穴/隧道截面。；
 - 深读：[doc](../../../deep-generated/shaders/llXfRr-fractal_trees_gif.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：地形、山谷、沙漠与自然场景、云、雾、烟与体积积分、SDF_Raymarching、分形_空间折叠、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3434,7 +3445,7 @@ Gyroid 距离函数可以用很少代码生成丰富的洞穴/隧道截面。；
 - 深读：[doc](../../../deep-generated/shaders/ltB3DG-Ethereal.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、性能、压缩表达、Code Golf 与 Demoscene 技巧、解析几何求交、鼠标、纹理采样、分形_空间折叠、Value_Perlin_Simplex 噪声、体积渲染
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -3472,7 +3483,7 @@ Kaliset 迭代适合快速生成细碎、星尘状的体积纹理。；用球形
 - 深读：[doc](../../../deep-generated/shaders/4t3SzN-Iterations_-_inversion_2.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_2d_spiral_inversion_iteration_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_2d_spiral_inversion_iteration_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、纹理采样、抗锯齿、色调映射、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3510,7 +3521,7 @@ Iterations - inversion 2 是一个纯 2D 螺旋反演迭代 shader。它对输�
 - 深读：[doc](../../../deep-generated/shaders/33VGzW-Mycorrhizae_294_.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_codegolf_fungal_tunnel_density_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_codegolf_fungal_tunnel_density_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧、Hash、随机、噪声与 fBM、SDF_Raymarching、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3548,7 +3559,7 @@ code-golf shader 要先还原变量职责，再谈视觉。；旋转隧道可由
 - 深读：[doc](../../../deep-generated/shaders/XsBXWt-Fractal_Land.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 84
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：风格化插画、海报、笔触与非真实感渲染、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1，sound 1；input music 1，texture 1；预览 完整可预览
 
@@ -3624,7 +3635,7 @@ Image + Sound pass，输入包括 music 和 texture。源码注释称它原本�
 - 深读：[doc](../../../deep-generated/shaders/XdSSz1-String_theory.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_2d_iterative_string_lattice_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_2d_iterative_string_lattice_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、SDF_Raymarching、抗锯齿、分形_空间折叠、可完整预览、时间累积
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

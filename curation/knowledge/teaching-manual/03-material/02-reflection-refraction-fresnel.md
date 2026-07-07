@@ -35,14 +35,14 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #892 Creation Stone / 透明蓝色宝石/水晶 shader | 已深读，可直接学习（reviewed_visual_and_code_creation_stone_density_feedback） | Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A raymarch 多面体外壳并缓存法线与距离，再在 Image pass 中折射进入内部密度场，混合 cubemap 反射、Fresnel、蓝… | [doc](../../../deep-generated/shaders/XdcyDM-Creation_Stone.md) |
-| #963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例 | 已深读，可直接学习（reviewed_visual_and_code_refraction_fresnel） | 透明玻璃材质的反射折射与菲涅耳教学案例。它用 cubemap 作为环境、checkerboard 作为参照平面，主物体默认是玻璃球；相机光线命中玻璃后按 Fresnel 权重混合外部反射和内部折射路径，内部路径会多次反射并按距离累积吸收。… | [doc](../../../deep-generated/shaders/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md) |
-| #607 Multiple Transparency / 手动 ray stack 的多透明物体实验 | 已深读，可直接学习（reviewed_visual_and_code） | 一个手动 ray stack 的多透明物体实验。它在 Buffer A 中构造反射/折射子光线栈，反向累积颜色和吸收，再由 Image pass 做景深和调色，展示多层玻璃、酒液和高光互相穿透的效果。 | [doc](../../../deep-generated/shaders/XtyGWD-Multiple_Transparency.md) |
-| #833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例 | 已深读，可直接学习（reviewed_visual_and_code_refractive_crystal_volume） | 一个透明晶体里的体积散射案例。它用 SDF 平面切割生成 gem 外形，用 cubemap 做反射/折射环境，用 3D Perlin atlas 填充内部彩色密度，并通过近/远表面折射、Fresnel 和内部 Beer-Lambert 积… | [doc](../../../deep-generated/shaders/slccDX-CURIOUS_CRYSTAL.md) |
-| #290 IcePrimitives / 可调参数的 SDF 冰材质基元展示 | 已深读，可直接学习（reviewed_visual_and_code） | 一个可调参数的 SDF 冰材质基元展示。它把多种 raymarched primitives 组合在同一场景里，通过内部 sphere tracing、折射出口追踪、反射、三平面噪声法线和 slider UI 演示半透明冰块的近似渲染。 | [doc](../../../deep-generated/shaders/MscXzn-IcePrimitives.md) |
-| #307 [SH18] The Eye / 程序化眼部特写 | 已深读，可直接学习（reviewed_visual_and_code） | 一个程序化眼部特写。它用 SDF 拼出脸部和眼球结构，用折射 raymarch 找虹膜位置，再叠加虹膜噪声、血丝、皮肤 bump、环境反射、眨眼动画和后期色差，形成接近写实的单眼近景。 | [doc](../../../deep-generated/shaders/MsKBDG-_SH18_The_Eye.md) |
-| #454 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的... | 已深读，可直接学习（reviewed_visual_and_code） | 一个把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的 shader。它用少量 texel 保存简化物理状态，用 SDF 描述可替换容器和水体，再在 raymarch 中按 air/glass/water 状态机处理反射、折射、… | [doc](../../../deep-generated/shaders/3tfcRS-Liquid_in_glass.md) |
-| #492 a study of glass / 多阶段玻璃折射研究 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个多阶段玻璃折射研究 shader。它把不同 SDF impulse 作为周期性实验对象，在 raymarch 循环中追踪反射、折射、Fresnel、透射和 Beer-Lambert 吸收，展示透明物体内部结构与环境折射。 | [doc](../../../deep-generated/shaders/lttBzN-a_study_of_glass.md) |
+| #892 Creation Stone / 透明蓝色宝石/水晶 shader | 已深读，建议二次审计（reviewed_visual_and_code_creation_stone_density_feedback） | Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A raymarch 多面体外壳并缓存法线与距离，再在 Image pass 中折射进入内部密度场，混合 cubemap 反射、Fresnel、蓝… | [doc](../../../deep-generated/shaders/XdcyDM-Creation_Stone.md) |
+| #963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例 | 已深读，已有二次复查记录（reviewed_visual_and_code_refraction_fresnel） | 透明玻璃材质的反射折射与菲涅耳教学案例。它用 cubemap 作为环境、checkerboard 作为参照平面，主物体默认是玻璃球；相机光线命中玻璃后按 Fresnel 权重混合外部反射和内部折射路径，内部路径会多次反射并按距离累积吸收。… | [doc](../../../deep-generated/shaders/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md) |
+| #607 Multiple Transparency / 手动 ray stack 的多透明物体实验 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个手动 ray stack 的多透明物体实验。它在 Buffer A 中构造反射/折射子光线栈，反向累积颜色和吸收，再由 Image pass 做景深和调色，展示多层玻璃、酒液和高光互相穿透的效果。 | [doc](../../../deep-generated/shaders/XtyGWD-Multiple_Transparency.md) |
+| #833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例 | 已深读，建议二次审计（reviewed_visual_and_code_refractive_crystal_volume） | 一个透明晶体里的体积散射案例。它用 SDF 平面切割生成 gem 外形，用 cubemap 做反射/折射环境，用 3D Perlin atlas 填充内部彩色密度，并通过近/远表面折射、Fresnel 和内部 Beer-Lambert 积… | [doc](../../../deep-generated/shaders/slccDX-CURIOUS_CRYSTAL.md) |
+| #290 IcePrimitives / 可调参数的 SDF 冰材质基元展示 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个可调参数的 SDF 冰材质基元展示。它把多种 raymarched primitives 组合在同一场景里，通过内部 sphere tracing、折射出口追踪、反射、三平面噪声法线和 slider UI 演示半透明冰块的近似渲染。 | [doc](../../../deep-generated/shaders/MscXzn-IcePrimitives.md) |
+| #307 [SH18] The Eye / 程序化眼部特写 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个程序化眼部特写。它用 SDF 拼出脸部和眼球结构，用折射 raymarch 找虹膜位置，再叠加虹膜噪声、血丝、皮肤 bump、环境反射、眨眼动画和后期色差，形成接近写实的单眼近景。 | [doc](../../../deep-generated/shaders/MsKBDG-_SH18_The_Eye.md) |
+| #454 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的... | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的 shader。它用少量 texel 保存简化物理状态，用 SDF 描述可替换容器和水体，再在 raymarch 中按 air/glass/water 状态机处理反射、折射、… | [doc](../../../deep-generated/shaders/3tfcRS-Liquid_in_glass.md) |
+| #492 a study of glass / 多阶段玻璃折射研究 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个多阶段玻璃折射研究 shader。它把不同 SDF impulse 作为周期性实验对象，在 raymarch 循环中追踪反射、折射、Fresnel、透射和 Beer-Lambert 吸收，展示透明物体内部结构与环境折射。 | [doc](../../../deep-generated/shaders/lttBzN-a_study_of_glass.md) |
 
 ### 横向比较顺序
 
@@ -52,11 +52,16 @@
 - 相机射线与解析几何求交：3 个。先读 #963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#193 Traced Tunnel / 粗糙反射方形隧道 shader、#207 Corridor Travel / 低采样路径追踪风格的赛博走廊 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 云、雾、烟与体积积分：3 个。先读 #833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#663 Cloudy crystal / CC0 云晶体 shader、#16 Playing marble / 玻璃弹珠/大理石球 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批补写重点
+### 下一批二次审计重点
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #189 Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader | 生成记录，待确认深度（reviewed_code_preview_failed） | 一个以折射多面体为主体的玻璃感 shader。它在 Buffer A 中用 SDF/raymarch 构造多面体和环境反射，再在 Image pass 做景深、bokeh 和 bloom，形成暗场摄影式的折射物体。当前本地预览失败，视觉结… | [doc](../../../deep-generated/shaders/DtjSWh-Refractive_Polyhedron.md) |
+| #892 Creation Stone / 透明蓝色宝石/水晶 shader | 已深读，建议二次审计（reviewed_visual_and_code_creation_stone_density_feedback） | Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A raymarch 多面体外壳并缓存法线与距离，再在 Image pass 中折射进入内部密度场，混合 cubemap 反射、Fresnel、蓝… | [doc](../../../deep-generated/shaders/XdcyDM-Creation_Stone.md) |
+| #607 Multiple Transparency / 手动 ray stack 的多透明物体实验 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个手动 ray stack 的多透明物体实验。它在 Buffer A 中构造反射/折射子光线栈，反向累积颜色和吸收，再由 Image pass 做景深和调色，展示多层玻璃、酒液和高光互相穿透的效果。 | [doc](../../../deep-generated/shaders/XtyGWD-Multiple_Transparency.md) |
+| #833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例 | 已深读，建议二次审计（reviewed_visual_and_code_refractive_crystal_volume） | 一个透明晶体里的体积散射案例。它用 SDF 平面切割生成 gem 外形，用 cubemap 做反射/折射环境，用 3D Perlin atlas 填充内部彩色密度，并通过近/远表面折射、Fresnel 和内部 Beer-Lambert 积… | [doc](../../../deep-generated/shaders/slccDX-CURIOUS_CRYSTAL.md) |
+| #290 IcePrimitives / 可调参数的 SDF 冰材质基元展示 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个可调参数的 SDF 冰材质基元展示。它把多种 raymarched primitives 组合在同一场景里，通过内部 sphere tracing、折射出口追踪、反射、三平面噪声法线和 slider UI 演示半透明冰块的近似渲染。 | [doc](../../../deep-generated/shaders/MscXzn-IcePrimitives.md) |
+| #307 [SH18] The Eye / 程序化眼部特写 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个程序化眼部特写。它用 SDF 拼出脸部和眼球结构，用折射 raymarch 找虹膜位置，再叠加虹膜噪声、血丝、皮肤 bump、环境反射、眨眼动画和后期色差，形成接近写实的单眼近景。 | [doc](../../../deep-generated/shaders/MsKBDG-_SH18_The_Eye.md) |
+| #668 Crystal Drops / 多 pass 透明液滴光学 shader | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Crystal Drops 是一个多 pass 透明液滴光学 shader。它用 metaball SDF raymarch 出晶体水滴，通过 cubemap 做环境折射/反射，再把深度交给后处理 pass 生成锐化、景深、bokeh、色… | [doc](../../../deep-generated/shaders/XlSBRW-Crystal_Drops.md) |
 
 本章学习目标：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。
 
@@ -66,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：已深读 39，结构化草稿 0，其他生成/未知 1
+- 整理质量：初次深读 40，二次复查 9，二次审计候选 29
 
 高频辅助技术：
 
@@ -180,7 +185,7 @@
 - 深读：[doc](../../../deep-generated/shaders/XdcyDM-Creation_Stone.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 参考，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_creation_stone_density_feedback）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_creation_stone_density_feedback）
 - 技术标签：半透明、次表面散射与有机材质、SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、纹理采样、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input texture 2，buffer 1，cubemap 1；预览 完整可预览
 
@@ -218,7 +223,7 @@ Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A ra
 - 深读：[doc](../../../deep-generated/shaders/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 教程，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_refraction_fresnel）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_refraction_fresnel）
 - 技术标签：相机射线与解析几何求交、PBR、BRDF、粗糙度与金属度、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、Cubemap、鼠标、纹理采样
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
@@ -256,7 +261,7 @@ Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A ra
 - 深读：[doc](../../../deep-generated/shaders/XtyGWD-Multiple_Transparency.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、纹理采样、Blur_Gaussian_Bokeh、色调映射、路径追踪
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2，cubemap 1；预览 完整可预览
 
@@ -294,7 +299,7 @@ GLSL 中无法递归时，可以用固定数组模拟 ray tree，再反向合成
 - 深读：[doc](../../../deep-generated/shaders/slccDX-CURIOUS_CRYSTAL.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_refractive_crystal_volume）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_refractive_crystal_volume）
 - 技术标签：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、半透明、次表面散射与有机材质、SDF_Raymarching、Cubemap、纹理采样、抗锯齿
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，cubemap 1，texture 1；预览 完整可预览
 
@@ -332,7 +337,7 @@ GLSL 中无法递归时，可以用固定数组模拟 ray tree，再反向合成
 - 深读：[doc](../../../deep-generated/shaders/MscXzn-IcePrimitives.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO、PBR_BRDF
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2；预览 完整可预览
 
@@ -370,7 +375,7 @@ Image pass 基于 IQ primitives 的 SDF 集合，包含 plane、sphere、box、r
 - 深读：[doc](../../../deep-generated/shaders/MsKBDG-_SH18_The_Eye.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：5 / 封顶，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、Cubemap、纹理采样、色散_RGB Shift、色调映射
 - Pass/Input：pass buffer 1，image 1；input texture 3，buffer 1，cubemap 1；预览 完整可预览
 
@@ -407,7 +412,7 @@ Buffer A 是完整主体渲染。Scene 用 Sphere、Box、UnionSoft、SubstractR
 - 深读：[doc](../../../deep-generated/shaders/3tfcRS-Liquid_in_glass.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、流体、粒子、反应扩散与元胞自动机、SDF_Raymarching、Cubemap、键盘、鼠标、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 1，image 1；input buffer 2，cubemap 1，keyboard 1；预览 视觉可预览
 
@@ -445,7 +450,7 @@ Buffer A 是完整主体渲染。Scene 用 Sphere、Box、UnionSoft、SubstractR
 - 深读：[doc](../../../deep-generated/shaders/lttBzN-a_study_of_glass.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：5 / 进阶，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、半透明、次表面散射与有机材质、SDF_Raymarching、音乐 FFT、分形_空间折叠、路径追踪、反射_折射_Fresnel、依赖音频
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -483,7 +488,7 @@ Buffer A 是完整主体渲染。Scene 用 Sphere、Box、UnionSoft、SubstractR
 - 深读：[doc](../../../deep-generated/shaders/XlSBRW-Crystal_Drops.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_texture_input）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_texture_input）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、鼠标、Blur_Gaussian_Bokeh、色散_RGB Shift
 - Pass/Input：pass buffer 2，image 1；input buffer 2，cubemap 1；预览 完整可预览
 
@@ -521,7 +526,7 @@ Crystal Drops 是一个多 pass 透明液滴光学 shader。它用 metaball SDF 
 - 深读：[doc](../../../deep-generated/shaders/ltffzl-Heartfelt.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：3 / 核心，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_heartfelt_rain_window_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_heartfelt_rain_window_deep）
 - 技术标签：水体与海面、Bloom、景深、运动模糊、色调映射与风格化后期、高度场追踪、SDF_Raymarching、鼠标、音乐 FFT、纹理采样、Blur_Gaussian_Bokeh
 - Pass/Input：pass image 1；input musicstream 2，texture 1；预览 媒体缺失
 
@@ -596,7 +601,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 - 深读：[doc](../../../deep-generated/shaders/7t3SW8-Shuffle_box.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：5 / 进阶，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、PBR、BRDF、粗糙度与金属度、SDF_Raymarching、音乐 FFT、纹理采样、色散_RGB Shift、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -634,7 +639,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 - 深读：[doc](../../../deep-generated/shaders/7tjSDh-Bidirectional_Laser_Tracer.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：5 / 参考，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、Bloom、景深、运动模糊、色调映射与风格化后期、Cubemap、键盘、麦克风_摄像头、色散_RGB Shift、色调映射
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，keyboard 2，cubemap 1；预览 视觉可预览
 
@@ -672,7 +677,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 - 深读：[doc](../../../deep-generated/shaders/4dt3zn-Raymarched_Reflections.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：3 / 教程，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Hash_随机、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -709,7 +714,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 - 深读：[doc](../../../deep-generated/shaders/flGyDd-Refraction_post_proc.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射、路径追踪
 - Pass/Input：pass buffer 2，image 1；input buffer 3；预览 完整可预览
 
@@ -746,7 +751,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 - 深读：[doc](../../../deep-generated/shaders/fdlSDl-Cloudy_crystal.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc0_crystal）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc0_crystal）
 - 技术标签：云、雾、烟与体积积分、相机射线与解析几何求交、空间重复、镜像、折叠与分形距离估计、解析几何求交、SDF_Raymarching、色调映射、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -784,7 +789,7 @@ CC0 云晶体 shader。它用四次球体解析求交生成圆角玻璃晶体外
 - 深读：[doc](../../../deep-generated/shaders/fljGWV-Refractive_Index.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_feedback_refraction）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_feedback_refraction）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、火焰、极光、闪电、等离子与能量线、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Bloom_Glow、色散_RGB Shift、色调映射、分形_空间折叠
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -860,7 +865,7 @@ Bubble Buckey Balls 是一个重复 buckyball SDF 场景，亮点在“几何对
 - 深读：[doc](../../../deep-generated/shaders/lsXGzH-Spout.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：水体与海面、SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、鼠标、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -898,7 +903,7 @@ Bubble Buckey Balls 是一个重复 buckyball SDF 场景，亮点在“几何对
 - 深读：[doc](../../../deep-generated/shaders/ttycWW-Fractured_Orb.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：5 / 进阶，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、麦克风_摄像头、纹理采样、Blur_Gaussian_Bokeh、色散_RGB Shift
 - Pass/Input：pass buffer 1，image 1；input buffer 1，texture 1；预览 完整可预览
 
@@ -936,7 +941,7 @@ Buffer A 负责主渲染。map 先把空间缩放和旋转，再用 icosahedronV
 - 深读：[doc](../../../deep-generated/shaders/4ldGDB-Displacement_with_Dispersion.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 进阶，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：流体、粒子、反应扩散与元胞自动机、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、键盘、麦克风_摄像头、鼠标、纹理采样、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 2，image 1；input buffer 3，texture 2，keyboard 1；预览 视觉可预览
 
@@ -1088,7 +1093,7 @@ Buffer A 和 Buffer B 都在生成随时间演化的向量/状态场。Buffer A 
 - 深读：[doc](../../../deep-generated/shaders/4ljXDy-Rain_Screen.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：2 / 教程，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_texture_input）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_texture_input）
 - 技术标签：水体与海面、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、高度场追踪、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、fBM_多层噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1164,17 +1169,17 @@ SDF 透明体可以通过“外部 march + 内部反向 march”找到出射点�
 - 深读：[doc](../../../deep-generated/shaders/DtjSWh-Refractive_Polyhedron.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：生成记录，待确认深度（reviewed_code_preview_failed）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_failed）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Cubemap、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2，cubemap 1；预览 完整可预览
 
 **为什么读它**
 
-一个以折射多面体为主体的玻璃感 shader。它在 Buffer A 中用 SDF/raymarch 构造多面体和环境反射，再在 Image pass 做景深、bokeh 和 bloom，形成暗场摄影式的折射物体。当前本地预览失败，视觉结论需结合缩略图与源码。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个以折射多面体为主体的玻璃感 shader。它在 Buffer A 中用 SDF/raymarch 构造多面体和环境反射，再在 Image pass 做景深、bokeh 和 bloom，形成暗场摄影式的折射物体。当前本地预览失败，视觉结论需结合缩略图与源码。
 
 **做法拆解**
 
-Buffer A 是主要三维渲染 pass，包含 opIcosahedron、map、trace、softShadow、calcAO、getNormal、texBump 等函数。几何核心是多面体 SDF，map 里叠加表面扰动、纹理 bump 和环境结构，trace 负责 raymarch 命中。 Image pass 更偏后期摄影效果，包含 DpthFld、bloomBlur、bokeh 等流程，把 Buffer A 的深度/颜色再加工为景深散景和泛光。也就是说它的目标不是普通硬边 polyhedron，而是“暗环境里被镜面和折射材质包裹的多面体摄影”。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+Buffer A 是主要三维渲染 pass，包含 opIcosahedron、map、trace、softShadow、calcAO、getNormal、texBump 等函数。几何核心是多面体 SDF，map 里叠加表面扰动、纹理 bump 和环境结构，trace 负责 raymarch 命中。 Image pass 更偏后期摄影效果，包含 DpthFld、bloomBlur、bokeh 等流程，把 Buffer A 的深度/颜色再加工为景深散景和泛光。也就是说它的目标不是普通硬边 polyhedron，而是“暗环境里被镜面和折射材质包裹的多面体摄影”。
 
 **独特亮点**
 
@@ -1196,17 +1201,13 @@ Buffer A 是主要三维渲染 pass，包含 opIcosahedron、map、trace、softS
 - 文档当前对视觉效果依赖缩略图和源码推断。
 - 玻璃/折射效果通常对采样和后期参数敏感，迁移时容易变黑或过曝。
 
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
-
 ### #193 Traced Tunnel / 粗糙反射方形隧道 shader
 
 - 原站：https://www.shadertoy.com/view/tdjfDR
 - 深读：[doc](../../../deep-generated/shaders/tdjfDR-Traced_Tunnel.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 进阶，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、Bloom、景深、运动模糊、色调映射与风格化后期、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、纹理采样、抗锯齿、Blur_Gaussian_Bokeh
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
@@ -1244,7 +1245,7 @@ Buffer A 是主要三维渲染 pass，包含 opIcosahedron、map、trace、softS
 - 深读：[doc](../../../deep-generated/shaders/3sXyRN-Corridor_Travel.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 案例，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、Bloom、景深、运动模糊、色调映射与风格化后期、性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、Blur_Gaussian_Bokeh、Hash_随机、路径追踪、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1282,7 +1283,7 @@ Buffer A 是主要三维渲染 pass，包含 opIcosahedron、map、trace、softS
 - 深读：[doc](../../../deep-generated/shaders/WtSBzh-prism_liquid.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、半透明、次表面散射与有机材质、SDF_Raymarching、Sound Pass 合成声音、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1，sound 1；input buffer 1；预览 完整可预览
 
@@ -1396,7 +1397,7 @@ abs(sd)-thickness 是把实体 SDF 变成薄壳玻璃的快捷方法。；简单
 - 深读：[doc](../../../deep-generated/shaders/ltfXDM-A_lonely_diamond.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_transparent_diamond_refraction_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_transparent_diamond_refraction_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、鼠标、纹理采样、Blur_Gaussian_Bokeh
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
@@ -1472,7 +1473,7 @@ effect 从 2D texture 生成动态图案，displacement(p) 把这个图案映射
 - 深读：[doc](../../../deep-generated/shaders/XfyXRV-Let_s_self_reflect.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：5 / 进阶，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、视频输入、抗锯齿、Bloom_Glow、色调映射、分形_空间折叠
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1510,7 +1511,7 @@ shape 同时返回面、边、角距离，便于分别控制外壳、发光边�
 - 深读：[doc](../../../deep-generated/shaders/4ttGDH-Abstract_Glassy_Field.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 进阶，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Cubemap、纹理采样、Bloom_Glow、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
@@ -1586,7 +1587,7 @@ shape 同时返回面、边、角距离，便于分别控制外壳、发光边�
 - 深读：[doc](../../../deep-generated/shaders/MtX3Ws-Playing_marble.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：3 / 核心，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel、体积渲染
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
@@ -1661,7 +1662,7 @@ DragonBall 是一个极简透明橙色球 SDF shader。它用 32 步 sphere trac
 - 深读：[doc](../../../deep-generated/shaders/llK3Dy-Rhodium_liquid_carbon.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 案例，优先级 82
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_liquid_carbon_demoscene_dof）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_liquid_carbon_demoscene_dof）
 - 技术标签：火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、2D SDF 图形、音乐 FFT、Bloom_Glow、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 1，musicstream 1；预览 媒体缺失
 

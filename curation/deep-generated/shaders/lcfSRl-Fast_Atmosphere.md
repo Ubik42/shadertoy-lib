@@ -84,6 +84,32 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 - 把 `Buffer A/B/C/D/Image` 画成数据流图，作为 AI 调用大气效果时的上下文包。
 - 如果后续做实时引擎移植，优先验证 `GetAtmosphere` 与当前相机/世界尺度的单位匹配。
 
+## 二次复查记录
+
+复查日期：2026-07-08
+
+复查结论保持：这是“快速近似大气散射函数 + 多 pass 自然场景缓存”的重点案例。教学时不要把它讲成单纯云 shader；云只是其中一个缓存层，核心是 `GetAtmosphere()` 如何用解析近似处理地平线变红、透射率、aerial perspective、太空视角和高度雾。
+
+教学拆解建议按四个问题展开：
+
+- 它如何避免完整大气 ray marching：`GetAtmosphere()` 只做 planet/atmosphere sphere intersection 得到 optical depth，再用 altitude bias、Rayleigh/Mie/Ozone 系数和经验参数近似散射与透射，`GetRayleighMie()` 把积分结果压成指数形式。
+- 它如何让太阳贴近地平线时变红：`GetLightTransmittance()` 根据 lightDir.y 调制 Rayleigh/Mie/Ozone extinction，先把光源颜色变成穿过大气后的颜色，再进入相函数计算。
+- 它如何和地形/云/水体组合：BufferA 存 terrain depth/normal，BufferB 存 atmosphere occlusion、sun shadow、moon shadow 和 AO，BufferC 存云颜色/alpha/depth，BufferD 统一调用 `GetAtmosphere()` 做地形、云、水面反射和天体合成。
+- 它如何保持最终画面稳定：云 pass 使用 dither 和 temporal accumulation，BufferD 可对水面设置较高 temporalWeight，Image pass 只负责 FXAA/dither，避免核心渲染逻辑和显示后处理混在一起。
+
+源码复核补充：
+
+- `PhaseR()` 是 Rayleigh 相函数的低成本近似，`PhaseM()` 是前向散射很强的 Mie 近似；它们共同决定太阳附近的亮斑和天空角度变化。
+- `GetAtmosphere()` 输出的 `transmittance.w` 被当作 planet intersection flag，用于云、星空和天体遮挡，不只是颜色函数。
+- `ResolveClouds()` 不是重新渲染云，而是把 BufferC 的 direct/ambient/alpha/depth 放回大气中，用云深度处的 transmittance 和 scattering 做合成。
+- 水面不是独立反射贴图，而是在 BufferD 里沿反射方向重新查询 terrain/cloud/atmosphere，因此它能把云层和地形反射进湖面，但成本和缓存一致性更复杂。
+
+学习定位：
+
+- 适合放在“大气与自然场景工程组织”章节，作为“一个函数可迁移、一个 demo 展示完整管线”的样本。
+- 对 AI 检索很有价值的关键词是：analytic atmosphere approximation、Rayleigh/Mie phase、light transmittance、aerial perspective、terrain depth cache、cloud resolve、atmosphere occlusion、water reflection composite。
+- 迁移时应先单独移植 `GetAtmosphere()` 并固定单位，再逐步接 BufferA/B/C/D；直接整体搬运会被宏开关、世界尺度和 Shadertoy buffer 依赖拖住。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/lcfSRl-Fast_Atmosphere.md`

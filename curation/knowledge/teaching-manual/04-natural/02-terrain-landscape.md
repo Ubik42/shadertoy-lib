@@ -35,14 +35,14 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #773 grass field with blades / SDF 独立草叶草场 | 已深读，可直接学习（reviewed_visual_and_code_sdf_grass_taa） | 一个 SDF 独立草叶草场。Buffer A raymarch 重复 cell 中的随机草叶和 FBM 地形，并写出深度与相机状态；Buffer B/C 做带重投影、Catmull-Rom 采样和 neighborhood clamp 的… | [doc](../../../deep-generated/shaders/dd2cWh-grass_field_with_blades.md) |
-| #966 Paroi Jaune / 黄色岩壁/地貌特写 shader | 已深读，可直接学习（reviewed_visual_and_code_paroi_jaune_multi_buffer_cc_by_nc_sa） | Paroi Jaune 是一个黄色岩壁/地貌特写 shader。主 pass 使用噪声导数和 displacement 塑造粗糙岩面，并叠加云层、云影、AO、软阴影和 bump mapping；后续 pass 做 bloom、景深、vig… | [doc](../../../deep-generated/shaders/XdycWG-Paroi_Jaune.md) |
-| #82 Himalayas / 雪山与实时体积云综合场景 | 已深读，可直接学习（reviewed_visual_and_code） | 一个雪山与实时体积云综合场景。它用程序高度场生成喜马拉雅式山脉，用预计算噪声 buffer 生成云基础和细节，再通过体积积分、自阴影、天空散射、地形光照和时间重投影做出电影感雪山云海。 | [doc](../../../deep-generated/shaders/MdGfzh-Himalayas.md) |
-| #253 Mouse-Paint Eroded Mountains / 可鼠标绘制的实时侵蚀山地 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个可鼠标绘制的实时侵蚀山地 shader。用户先用笔刷塑造高度场，缓冲区再通过堆叠沟壑式侵蚀滤镜生成山脊、排水沟、雪线和植被分布，最后用地形 raymarch、海水反射和大气光照渲染成孤岛山脉。 | [doc](../../../deep-generated/shaders/sf23W1-Mouse-Paint_Eroded_Mountains.md) |
-| #276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个多 pass 阿尔卑斯山体与体积云 shader。它用 fBm 高度场渲染山脉，用 Perlin/Worley 噪声和光照积分生成可昼夜变化的厚云层，再通过时间稳定、镜头光晕和 tone mapping 合成夜空或日照山景。 | [doc](../../../deep-generated/shaders/ttcSD8-Swiss_Alps.md) |
-| #687 Advanced Terrain Erosion Filter / 程序化水体或海面效果 | 已深读，可直接学习（reviewed_visual_and_code） | Advanced Terrain Erosion Filter 是一个程序化水体或海面效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、height-field … | [doc](../../../deep-generated/shaders/wXcfWn-Advanced_Terrain_Erosion_Filter.md) |
-| #688 Sphere FBM Terrain / Sphere FBM Terrain 的核心不是“噪声高度地形” | 已深读，可直接学习（reviewed_visual_and_code_restricted） | Sphere FBM Terrain 的核心不是“噪声高度地形”，而是“由随机球体构成的多尺度 SDF 地形”。它展示了 SDF fBm 可以避免传统高度场在悬垂、凹洞、遮挡处的 marching artifact；同时也展示了在高成本 … | [doc](../../../deep-generated/shaders/3dGSWR-Sphere_FBM_Terrain.md) |
-| #859 Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra... | 已深读，可直接学习（reviewed_visual_and_code_eroded_terrain_noise_mit_mixed） | 一个用解析导数噪声模拟侵蚀沟壑的 procedural terrain noise 样本。Buffer A 负责生成高度和导数，Image 默认展示灰度 heightmap，也可切换为简单 3D terrain 或着色高度图。 | [doc](../../../deep-generated/shaders/MtGcWh-Eroded_Terrain_Noise.md) |
+| #773 grass field with blades / SDF 独立草叶草场 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_grass_taa） | 一个 SDF 独立草叶草场。Buffer A raymarch 重复 cell 中的随机草叶和 FBM 地形，并写出深度与相机状态；Buffer B/C 做带重投影、Catmull-Rom 采样和 neighborhood clamp 的… | [doc](../../../deep-generated/shaders/dd2cWh-grass_field_with_blades.md) |
+| #966 Paroi Jaune / 黄色岩壁/地貌特写 shader | 已深读，建议二次审计（reviewed_visual_and_code_paroi_jaune_multi_buffer_cc_by_nc_sa） | Paroi Jaune 是一个黄色岩壁/地貌特写 shader。主 pass 使用噪声导数和 displacement 塑造粗糙岩面，并叠加云层、云影、AO、软阴影和 bump mapping；后续 pass 做 bloom、景深、vig… | [doc](../../../deep-generated/shaders/XdycWG-Paroi_Jaune.md) |
+| #82 Himalayas / 雪山与实时体积云综合场景 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个雪山与实时体积云综合场景。它用程序高度场生成喜马拉雅式山脉，用预计算噪声 buffer 生成云基础和细节，再通过体积积分、自阴影、天空散射、地形光照和时间重投影做出电影感雪山云海。 | [doc](../../../deep-generated/shaders/MdGfzh-Himalayas.md) |
+| #253 Mouse-Paint Eroded Mountains / 可鼠标绘制的实时侵蚀山地 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个可鼠标绘制的实时侵蚀山地 shader。用户先用笔刷塑造高度场，缓冲区再通过堆叠沟壑式侵蚀滤镜生成山脊、排水沟、雪线和植被分布，最后用地形 raymarch、海水反射和大气光照渲染成孤岛山脉。 | [doc](../../../deep-generated/shaders/sf23W1-Mouse-Paint_Eroded_Mountains.md) |
+| #276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个多 pass 阿尔卑斯山体与体积云 shader。它用 fBm 高度场渲染山脉，用 Perlin/Worley 噪声和光照积分生成可昼夜变化的厚云层，再通过时间稳定、镜头光晕和 tone mapping 合成夜空或日照山景。 | [doc](../../../deep-generated/shaders/ttcSD8-Swiss_Alps.md) |
+| #687 Advanced Terrain Erosion Filter / 程序化水体或海面效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | Advanced Terrain Erosion Filter 是一个程序化水体或海面效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、height-field … | [doc](../../../deep-generated/shaders/wXcfWn-Advanced_Terrain_Erosion_Filter.md) |
+| #688 Sphere FBM Terrain / Sphere FBM Terrain 的核心不是“噪声高度地形” | 已深读，建议二次审计（reviewed_visual_and_code_restricted） | Sphere FBM Terrain 的核心不是“噪声高度地形”，而是“由随机球体构成的多尺度 SDF 地形”。它展示了 SDF fBm 可以避免传统高度场在悬垂、凹洞、遮挡处的 marching artifact；同时也展示了在高成本 … | [doc](../../../deep-generated/shaders/3dGSWR-Sphere_FBM_Terrain.md) |
+| #859 Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra... | 已深读，建议二次审计（reviewed_visual_and_code_eroded_terrain_noise_mit_mixed） | 一个用解析导数噪声模拟侵蚀沟壑的 procedural terrain noise 样本。Buffer A 负责生成高度和导数，Image 默认展示灰度 heightmap，也可切换为简单 3D terrain 或着色高度图。 | [doc](../../../deep-generated/shaders/MtGcWh-Eroded_Terrain_Noise.md) |
 
 ### 横向比较顺序
 
@@ -52,6 +52,17 @@
 - Hash、随机、噪声与 fBM：2 个。先读 #966 Paroi Jaune / 黄色岩壁/地貌特写 shader、#516 Desert Sand / 程序化沙漠地形 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 多 Pass 管线、反馈 Buffer 与时间累积：2 个。先读 #393 Terrain Erosion Noise / 多 pass 地形侵蚀噪声示例、#476 Underground Passageway / 路径同步的地下通道 raymarch 场景，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
+### 下一批二次审计重点
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #773 grass field with blades / SDF 独立草叶草场 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_grass_taa） | 一个 SDF 独立草叶草场。Buffer A raymarch 重复 cell 中的随机草叶和 FBM 地形，并写出深度与相机状态；Buffer B/C 做带重投影、Catmull-Rom 采样和 neighborhood clamp 的… | [doc](../../../deep-generated/shaders/dd2cWh-grass_field_with_blades.md) |
+| #966 Paroi Jaune / 黄色岩壁/地貌特写 shader | 已深读，建议二次审计（reviewed_visual_and_code_paroi_jaune_multi_buffer_cc_by_nc_sa） | Paroi Jaune 是一个黄色岩壁/地貌特写 shader。主 pass 使用噪声导数和 displacement 塑造粗糙岩面，并叠加云层、云影、AO、软阴影和 bump mapping；后续 pass 做 bloom、景深、vig… | [doc](../../../deep-generated/shaders/XdycWG-Paroi_Jaune.md) |
+| #82 Himalayas / 雪山与实时体积云综合场景 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个雪山与实时体积云综合场景。它用程序高度场生成喜马拉雅式山脉，用预计算噪声 buffer 生成云基础和细节，再通过体积积分、自阴影、天空散射、地形光照和时间重投影做出电影感雪山云海。 | [doc](../../../deep-generated/shaders/MdGfzh-Himalayas.md) |
+| #253 Mouse-Paint Eroded Mountains / 可鼠标绘制的实时侵蚀山地 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个可鼠标绘制的实时侵蚀山地 shader。用户先用笔刷塑造高度场，缓冲区再通过堆叠沟壑式侵蚀滤镜生成山脊、排水沟、雪线和植被分布，最后用地形 raymarch、海水反射和大气光照渲染成孤岛山脉。 | [doc](../../../deep-generated/shaders/sf23W1-Mouse-Paint_Eroded_Mountains.md) |
+| #276 Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个多 pass 阿尔卑斯山体与体积云 shader。它用 fBm 高度场渲染山脉，用 Perlin/Worley 噪声和光照积分生成可昼夜变化的厚云层，再通过时间稳定、镜头光晕和 tone mapping 合成夜空或日照山景。 | [doc](../../../deep-generated/shaders/ttcSD8-Swiss_Alps.md) |
+| #688 Sphere FBM Terrain / Sphere FBM Terrain 的核心不是“噪声高度地形” | 已深读，建议二次审计（reviewed_visual_and_code_restricted） | Sphere FBM Terrain 的核心不是“噪声高度地形”，而是“由随机球体构成的多尺度 SDF 地形”。它展示了 SDF fBm 可以避免传统高度场在悬垂、凹洞、遮挡处的 marching artifact；同时也展示了在高成本 … | [doc](../../../deep-generated/shaders/3dGSWR-Sphere_FBM_Terrain.md) |
+
 本章学习目标：学习大尺度地貌、地平线雾、植被假象、相机路径和构图。
 
 ## 本章技术分布
@@ -60,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 23，封顶 5，参考 4，教程 1，进阶 1
 - 预览能力：完整可预览 31，视觉可预览 2，媒体缺失 1
-- 整理质量：已深读 34，结构化草稿 0，其他生成/未知 0
+- 整理质量：初次深读 34，二次复查 3，二次审计候选 31
 
 高频辅助技术：
 
@@ -148,7 +159,7 @@
 - 深读：[doc](../../../deep-generated/shaders/dd2cWh-grass_field_with_blades.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_grass_taa）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sdf_grass_taa）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、2D SDF 图形、纹理采样、抗锯齿、fBM_多层噪声
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 6；预览 完整可预览
 
@@ -186,7 +197,7 @@
 - 深读：[doc](../../../deep-generated/shaders/XdycWG-Paroi_Jaune.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_paroi_jaune_multi_buffer_cc_by_nc_sa）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_paroi_jaune_multi_buffer_cc_by_nc_sa）
 - 技术标签：Hash、随机、噪声与 fBM、云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、麦克风_摄像头、纹理采样、Bloom_Glow
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 5，texture 1；预览 完整可预览
 
@@ -224,7 +235,7 @@ Paroi Jaune 是一个黄色岩壁/地貌特写 shader。主 pass 使用噪声导
 - 深读：[doc](../../../deep-generated/shaders/MdGfzh-Himalayas.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：5 / 封顶，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、大型场景组织、材质 ID、模块化与镜头、高度场追踪、Value_Perlin_Simplex 噪声、Voronoi_Cellular、法线_阴影_AO、体积渲染
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 12；预览 完整可预览
 
@@ -262,7 +273,7 @@ Paroi Jaune 是一个黄色岩壁/地貌特写 shader。主 pass 使用噪声导
 - 深读：[doc](../../../deep-generated/shaders/sf23W1-Mouse-Paint_Eroded_Mountains.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：5 / 进阶，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪：海面、地形与单值表面、高度场追踪、SDF_Raymarching、键盘、鼠标、纹理采样
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 4，keyboard 2；预览 视觉可预览
 
@@ -300,7 +311,7 @@ Paroi Jaune 是一个黄色岩壁/地貌特写 shader。主 pass 使用噪声导
 - 深读：[doc](../../../deep-generated/shaders/ttcSD8-Swiss_Alps.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：5 / 封顶，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、鼠标、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 10，texture 2；预览 完整可预览
 
@@ -338,7 +349,7 @@ Paroi Jaune 是一个黄色岩壁/地貌特写 shader。主 pass 使用噪声导
 - 深读：[doc](../../../deep-generated/shaders/wXcfWn-Advanced_Terrain_Erosion_Filter.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：高度场追踪：海面、地形与单值表面、多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、云、雾、烟与体积积分、键盘、音乐 FFT、Bloom_Glow、色调映射
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 2，keyboard 1；预览 视觉可预览
 
@@ -376,7 +387,7 @@ Advanced Terrain Erosion Filter 是一个程序化水体或海面效果。代码
 - 深读：[doc](../../../deep-generated/shaders/3dGSWR-Sphere_FBM_Terrain.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_restricted）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、抗锯齿、fBM_多层噪声、Hash_随机
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2；预览 完整可预览
 
@@ -414,7 +425,7 @@ Sphere FBM Terrain 的核心不是“噪声高度地形”，而是“由随机�
 - 深读：[doc](../../../deep-generated/shaders/MtGcWh-Eroded_Terrain_Noise.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 教程，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_eroded_terrain_noise_mit_mixed）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_eroded_terrain_noise_mit_mixed）
 - 技术标签：高度场追踪：海面、地形与单值表面、Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、高度场追踪、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 1；预览 完整可预览
 
@@ -452,7 +463,7 @@ Sphere FBM Terrain 的核心不是“噪声高度地形”，而是“由随机�
 - 深读：[doc](../../../deep-generated/shaders/Xd3fR7-Terrian.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_terrian_feedback_cc_by_nc_sa）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_terrian_feedback_cc_by_nc_sa）
 - 技术标签：高度场追踪：海面、地形与单值表面、水体与海面、反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、高度场追踪、纹理采样、抗锯齿
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
@@ -490,7 +501,7 @@ Terrian 是一个程序雪山峡谷与水面场景。Buffer A 里完成高度场
 - 深读：[doc](../../../deep-generated/shaders/MdX3Rr-Elevated.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：高度场追踪：海面、地形与单值表面、法线、阴影、AO 与基础光照、高度场追踪、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 1，texture 1；预览 完整可预览
 
@@ -527,7 +538,7 @@ Buffer A + Image。Buffer A 做主要地形渲染，Image pass 读取 buffer 并
 - 深读：[doc](../../../deep-generated/shaders/XsX3RB-Volcanic.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：5 / 封顶，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：高度场追踪：海面、地形与单值表面、火焰、极光、闪电、等离子与能量线、云、雾、烟与体积积分、高度场追踪、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input texture 3，buffer 1；预览 完整可预览
 
@@ -565,7 +576,7 @@ Buffer A 渲染主画面，Image 输出。noise/fbm4 由 2D texture 派生 3D �
 - 深读：[doc](../../../deep-generated/shaders/MdBGzG-Canyon.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：高度场追踪：海面、地形与单值表面、法线、阴影、AO 与基础光照、高度场追踪、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input texture 4；预览 完整可预览
 
@@ -603,7 +614,7 @@ terrain heightfield 可以用 distance-like map 做 raymarch，不必是真正�
 - 深读：[doc](../../../deep-generated/shaders/4slGD4-Mountains.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：高度场追踪：海面、地形与单值表面、云、雾、烟与体积积分、音频、鼠标、键盘与交互控制、高度场追踪、SDF_Raymarching、鼠标、音乐 FFT、纹理采样
 - Pass/Input：pass image 1；input musicstream 1，texture 1；预览 媒体缺失
 
@@ -641,7 +652,7 @@ terrain heightfield 可以用 distance-like map 做 raymarch，不必是真正�
 - 深读：[doc](../../../deep-generated/shaders/XltGRX-Frozen_Barrens.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：5 / 封顶，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪、SDF_Raymarching、鼠标、纹理采样、Bloom_Glow
 - Pass/Input：pass buffer 4，image 1；input buffer 5，texture 4；预览 完整可预览
 
@@ -679,7 +690,7 @@ Buffer A 是主场景。Terrain 生成起伏雪地高度，Scene 把地形距离
 - 深读：[doc](../../../deep-generated/shaders/7ljcRW-Terrain_Erosion_Noise.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、PBR、BRDF、粗糙度与金属度、高度场追踪、SDF_Raymarching、纹理采样、色调映射、fBM_多层噪声
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，texture 2；预览 完整可预览
 
@@ -717,7 +728,7 @@ Buffer A 是主场景。Terrain 生成起伏雪地高度，Scene 把地形距离
 - 深读：[doc](../../../deep-generated/shaders/ld3BzM-Desert_Sand.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、高度场追踪、SDF_Raymarching、色调映射、fBM_多层噪声、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -754,7 +765,7 @@ Buffer A 是主场景。Terrain 生成起伏雪地高度，Scene 把地形距离
 - 深读：[doc](../../../deep-generated/shaders/XldGR7-_SH16B_valley_flight.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_valley_flight_motionblur）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_valley_flight_motionblur）
 - 技术标签：云、雾、烟与体积积分、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪：海面、地形与单值表面、高度场追踪、SDF_Raymarching、鼠标、纹理采样
 - Pass/Input：pass buffer 1，image 1；input texture 3，buffer 1；预览 完整可预览
 
@@ -792,7 +803,7 @@ Buffer A 是主场景。Terrain 生成起伏雪地高度，Scene 把地形距离
 - 深读：[doc](../../../deep-generated/shaders/lslfRN-Dry_Rocky_Gorge.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_texture_input）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_texture_input）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、云、雾、烟与体积积分、SDF_Raymarching、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -830,7 +841,7 @@ Dry Rocky Gorge 是一个单 pass 的峡谷飞行 terrain shader。它用一条�
 - 深读：[doc](../../../deep-generated/shaders/MdlGW7-Cloudy_Terrain.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：5 / 封顶，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、高度场追踪、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input texture 3，buffer 2；预览 完整可预览
 
@@ -868,7 +879,7 @@ Buffer A 是主渲染，Image pass 做运动模糊和暗角。envelope 用纹理
 - 深读：[doc](../../../deep-generated/shaders/Xs33Df-Desert_Canyon.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：高度场追踪：海面、地形与单值表面、SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、高度场追踪、SDF_Raymarching、纹理采样、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
@@ -944,7 +955,7 @@ map 返回距离的同时携带材质和局部参数，可以减少后续重复�
 - 深读：[doc](../../../deep-generated/shaders/XtX3Rr-Neptune_Racing.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、星空、星云、行星与宇宙尺度、解析几何求交、曲线_线段距离、高度场追踪、SDF_Raymarching、音乐 FFT
 - Pass/Input：pass image 1，sound 1；input texture 5；预览 完整可预览
 
@@ -981,7 +992,7 @@ Image pass 的核心是带 stack 的 sphere tracing。Terrain 从多张纹理取
 - 深读：[doc](../../../deep-generated/shaders/Xsf3zX-Rolling_hills.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_3）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3）
 - 技术标签：高度场追踪：海面、地形与单值表面、云、雾、烟与体积积分、高度场追踪、SDF_Raymarching、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1018,7 +1029,7 @@ Image pass 的核心是带 stack 的 sphere tracing。Terrain 从多张纹理取
 - 深读：[doc](../../../deep-generated/shaders/XtyGzc-Desert_Passage.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、纹理采样、Hash_随机、Voronoi_Cellular
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1056,7 +1067,7 @@ Image pass 的核心是带 stack 的 sphere tracing。Terrain 从多张纹理取
 - 深读：[doc](../../../deep-generated/shaders/XdcfDf-Underground_Passageway.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching、曲线_线段距离、SDF_Raymarching、纹理采样、法线_阴影_AO、可完整预览
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
@@ -1132,7 +1143,7 @@ Image pass 的核心是带 stack 的 sphere tracing。Terrain 从多张纹理取
 - 深读：[doc](../../../deep-generated/shaders/Mds3z2-Bridge.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_restricted）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
@@ -1170,7 +1181,7 @@ Bridge 是一个单 pass raymarch 雪地桥梁场景。它用 SDF 组合桥梁�
 - 深读：[doc](../../../deep-generated/shaders/4sjXzG-Terrain_Tubes.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_heightfield_tubes_terrain_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_heightfield_tubes_terrain_deep）
 - 技术标签：高度场追踪：海面、地形与单值表面、纹理、Cubemap、视频与外部媒体、高度场追踪、SDF_Raymarching、纹理采样、色调映射、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
@@ -1208,7 +1219,7 @@ Terrain Tubes 是一个“高度场地形 + SDF 管道”的完整场景 shader�
 - 深读：[doc](../../../deep-generated/shaders/Xls3D2-Frozen_wasteland.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、音频、鼠标、键盘与交互控制、解析几何求交、高度场追踪、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样
 - Pass/Input：pass image 1，sound 1；input texture 1；预览 完整可预览
 
@@ -1246,7 +1257,7 @@ Terrain Tubes 是一个“高度场地形 + SDF 管道”的完整场景 shader�
 - 深读：[doc](../../../deep-generated/shaders/Msf3zX-Foggy_Mountains_2.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：2 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_foggy_mountains_noise_raycast_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_foggy_mountains_noise_raycast_deep）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、高度场追踪：海面、地形与单值表面、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、鼠标、纹理采样、色调映射
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1284,7 +1295,7 @@ noise(vec3 x) 用 2D 纹理模拟 3D noise。它把 z 方向乘 64，取相邻�
 - 深读：[doc](../../../deep-generated/shaders/4dl3z7-Haunted_Forest.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_2d_forest_moon_fog_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_2d_forest_moon_fog_deep）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、fBM_多层噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1322,7 +1333,7 @@ noise(vec3 x) 用 2D 纹理模拟 3D noise。它把 z 方向乘 64，取相邻�
 - 深读：[doc](../../../deep-generated/shaders/XsyGWV-Sirenian_Dawn.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：高度场追踪：海面、地形与单值表面、星空、星云、行星与宇宙尺度、高度场追踪、SDF_Raymarching、纹理采样、抗锯齿、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
@@ -1398,7 +1409,7 @@ Buffer A 是主渲染，Image 只是把 Buffer A 输出到屏幕。terrain 用�
 - 深读：[doc](../../../deep-generated/shaders/ltcGDl-desert.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：2 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_lightweight_dune_heightfield_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_lightweight_dune_heightfield_deep）
 - 技术标签：高度场追踪：海面、地形与单值表面、Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、解析几何求交、曲线_线段距离、高度场追踪、鼠标、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

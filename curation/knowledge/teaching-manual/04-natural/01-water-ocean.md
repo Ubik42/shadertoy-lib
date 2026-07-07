@@ -36,13 +36,13 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #1 Seascape / 完全程序生成的海面 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个完全程序生成的海面 shader。它用多层噪声波构造动态高度场，通过高度场追踪找到视线与海面的交点，再用法线估计、Fresnel、天空反射和窄太阳高光塑造低机位海浪画面。适合学习无限海面、水体着色和无贴图波浪生成，不适合直接表达岸线、… | [doc](../../../deep-generated/shaders/Ms2SD1-Seascape.md) |
-| #911 Where the River Goes (+ PostFX) / 程序水体与波浪效果 | 已深读，可直接学习（reviewed_visual_and_code） | Where the River Goes (+ PostFX) 是一个程序化水体或海面效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、height-field … | [doc](../../../deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md) |
-| #623 Moana Water Shader / 可交互的体积水体 shader | 已深读，可直接学习（reviewed_visual_and_code） | Moana Water Shader 是一个可交互的体积水体 shader。它用 SDF 水面入口、折射路径、Beer-Lambert 吸收、白浪泡沫、湿沙反射和云层天空组合出浅海泻湖效果，适合学习透明水体的完整渲染链路。 | [doc](../../../deep-generated/shaders/wlsyzH-Moana_Water_Shader.md) |
-| #624 Castaway / 海滩与浅海完整场景 shader | 已深读，可直接学习（reviewed_visual_and_code_audio_input） | Castaway 是一个海滩与浅海完整场景 shader。它把相机状态、程序地形、岸线波、透明海水、泡沫、湿沙、云层天空和景深后处理拆到多个 pass 中，形成可游走的海岸线演示。适合学习自然场景组织、海水折射和互动相机 buffer 状… | [doc](../../../deep-generated/shaders/wt3XDj-Castaway.md) |
-| #895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下... | 已深读，可直接学习（reviewed_visual_and_code_rough_seas_sound） | 一个把 procedural ocean、舷窗 SDF、泡沫/水下特效和 GPU sound 合成在一起的完整场景 shader。视觉上是“船舱里看风暴海面”，工程上则是单 Image 重逻辑 + 独立 sound pass。 | [doc](../../../deep-generated/shaders/DtBGWW-Rough_Seas_Porthole.md) |
-| #898 Even faster procedural ocean / 追求速度的单 pass 程序海面 | 已深读，可直接学习（reviewed_visual_and_code_fast_procedural_ocean） | 一个追求速度的单 pass 程序海面。它用多层指数正弦波构造高度场，用快速 heightfield raymarch 找交点，再用 Fresnel 反射天空和太阳。适合作海面算法的轻量参考。 | [doc](../../../deep-generated/shaders/3scfD7-Even_faster_procedural_ocean.md) |
-| #589 Malmousque / 多 pass 海岸 raymarch shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个多 pass 海岸 raymarch shader：预计算物理感天空，在主 pass 中渲染岩石、水面、泡沫、反射折射和景深累积，最后用简单后处理把它调成暖色电影感海岸画面。 | [doc](../../../deep-generated/shaders/fldSRB-Malmousque.md) |
-| #660 Day at the Lake / Nimitz 风格 cyclic noise 湖景 shader | 已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_lake） | Nimitz 风格 cyclic noise 湖景 shader。它用无 hash 的 cyclic noise 同时生成地形、体积云和水面扰动，通过 Buffer A 渲染天空/山地，Buffer B 预模糊反射，Image pass … | [doc](../../../deep-generated/shaders/wl3czN-Day_at_the_Lake.md) |
+| #911 Where the River Goes (+ PostFX) / 程序水体与波浪效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | Where the River Goes (+ PostFX) 是一个程序化水体或海面效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、height-field … | [doc](../../../deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md) |
+| #623 Moana Water Shader / 可交互的体积水体 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | Moana Water Shader 是一个可交互的体积水体 shader。它用 SDF 水面入口、折射路径、Beer-Lambert 吸收、白浪泡沫、湿沙反射和云层天空组合出浅海泻湖效果，适合学习透明水体的完整渲染链路。 | [doc](../../../deep-generated/shaders/wlsyzH-Moana_Water_Shader.md) |
+| #624 Castaway / 海滩与浅海完整场景 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_audio_input） | Castaway 是一个海滩与浅海完整场景 shader。它把相机状态、程序地形、岸线波、透明海水、泡沫、湿沙、云层天空和景深后处理拆到多个 pass 中，形成可游走的海岸线演示。适合学习自然场景组织、海水折射和互动相机 buffer 状… | [doc](../../../deep-generated/shaders/wt3XDj-Castaway.md) |
+| #895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下... | 已深读，建议二次审计（reviewed_visual_and_code_rough_seas_sound） | 一个把 procedural ocean、舷窗 SDF、泡沫/水下特效和 GPU sound 合成在一起的完整场景 shader。视觉上是“船舱里看风暴海面”，工程上则是单 Image 重逻辑 + 独立 sound pass。 | [doc](../../../deep-generated/shaders/DtBGWW-Rough_Seas_Porthole.md) |
+| #898 Even faster procedural ocean / 追求速度的单 pass 程序海面 | 已深读，建议二次审计（reviewed_visual_and_code_fast_procedural_ocean） | 一个追求速度的单 pass 程序海面。它用多层指数正弦波构造高度场，用快速 heightfield raymarch 找交点，再用 Fresnel 反射天空和太阳。适合作海面算法的轻量参考。 | [doc](../../../deep-generated/shaders/3scfD7-Even_faster_procedural_ocean.md) |
+| #277 OCEAN ELEMENTAL / MIT 许可的水元素实体 shader | 已深读，已有二次复查记录（reviewed_code_preview_limited） | 一个 MIT 许可的水元素实体 shader。它用 SDF 圆锥和球体拼出人形水体轮廓，再叠加波浪位移、三平面细节法线、PBR 反射、折射吸收和 Henyey-Greenstein 体散射，表现半透明水构成的角色。 | [doc](../../../deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md) |
+| #589 Malmousque / 多 pass 海岸 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个多 pass 海岸 raymarch shader：预计算物理感天空，在主 pass 中渲染岩石、水面、泡沫、反射折射和景深累积，最后用简单后处理把它调成暖色电影感海岸画面。 | [doc](../../../deep-generated/shaders/fldSRB-Malmousque.md) |
 
 ### 横向比较顺序
 
@@ -52,11 +52,16 @@
 - 云、雾、烟与体积积分：5 个。先读 #177 Misty Lake / 湖面晨雾风景 shader、#337 Lonely Waters / 轻量程序海洋 shader、#775 Underwater Sun Rays / 水下仰视场景 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Hash、随机、噪声与 fBM：4 个。先读 #56 Tileable Water Caustic / 极简可平铺水下焦散 shader、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...、#715 Foamy water / 低成本 2D 水面泡沫纹理，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批补写重点
+### 下一批二次审计重点
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #277 OCEAN ELEMENTAL / MIT 许可的水元素实体 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个 MIT 许可的水元素实体 shader。它用 SDF 圆锥和球体拼出人形水体轮廓，再叠加波浪位移、三平面细节法线、PBR 反射、折射吸收和 Henyey-Greenstein 体散射，表现半透明水构成的角色。 | [doc](../../../deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md) |
+| #895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下... | 已深读，建议二次审计（reviewed_visual_and_code_rough_seas_sound） | 一个把 procedural ocean、舷窗 SDF、泡沫/水下特效和 GPU sound 合成在一起的完整场景 shader。视觉上是“船舱里看风暴海面”，工程上则是单 Image 重逻辑 + 独立 sound pass。 | [doc](../../../deep-generated/shaders/DtBGWW-Rough_Seas_Porthole.md) |
+| #898 Even faster procedural ocean / 追求速度的单 pass 程序海面 | 已深读，建议二次审计（reviewed_visual_and_code_fast_procedural_ocean） | 一个追求速度的单 pass 程序海面。它用多层指数正弦波构造高度场，用快速 heightfield raymarch 找交点，再用 Fresnel 反射天空和太阳。适合作海面算法的轻量参考。 | [doc](../../../deep-generated/shaders/3scfD7-Even_faster_procedural_ocean.md) |
+| #589 Malmousque / 多 pass 海岸 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个多 pass 海岸 raymarch shader：预计算物理感天空，在主 pass 中渲染岩石、水面、泡沫、反射折射和景深累积，最后用简单后处理把它调成暖色电影感海岸画面。 | [doc](../../../deep-generated/shaders/fldSRB-Malmousque.md) |
+| #660 Day at the Lake / Nimitz 风格 cyclic noise 湖景 shader | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_lake） | Nimitz 风格 cyclic noise 湖景 shader。它用无 hash 的 cyclic noise 同时生成地形、体积云和水面扰动，通过 Buffer A 渲染天空/山地，Buffer B 预模糊反射，Image pass … | [doc](../../../deep-generated/shaders/wl3czN-Day_at_the_Lake.md) |
+| #661 International Shipping / CC0 折纸船水面 heightmap shader | 已深读，建议二次审计（reviewed_visual_and_code_cc0_water_heightmap） | CC0 折纸船水面 heightmap shader。它用 Buffer A 在 128 帧内渐进生成 Phillips spectrum 波浪高度图，Buffer B 在该 heightmap 上 raycast 水面和折纸船 SDF，… | [doc](../../../deep-generated/shaders/tlXyzr-International_Shipping.md) |
+| #977 Submerge / 水下氛围 shader | 已深读，建议二次审计（reviewed_visual_and_code_submerge_sound_feedback） | Submerge 是一个水下氛围 shader，包含视觉多 buffer 和 Sound pass。Buffer A 用噪声距离场、折射率、雾化和高光建立水体画面，后续用多级 fibonacci_blur() 做柔和 bloom；Soun… | [doc](../../../deep-generated/shaders/NdBBzm-Submerge.md) |
 
 本章学习目标：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
 
@@ -66,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 23，参考 10，案例 3，教程 2，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 2
-- 整理质量：已深读 38，结构化草稿 0，其他生成/未知 1
+- 整理质量：初次深读 39，二次复查 6，二次审计候选 33
 
 高频辅助技术：
 
@@ -216,7 +221,7 @@
 - 深读：[doc](../../../deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：5 / 参考，优先级 97
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：高度场追踪：海面、地形与单值表面、多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、音乐 FFT、纹理采样、Bloom_Glow
 - Pass/Input：pass buffer 2，image 1；input buffer 2，texture 2，musicstream 1；预览 媒体缺失
 
@@ -254,7 +259,7 @@ Where the River Goes (+ PostFX) 是一个程序化水体或海面效果。代码
 - 深读：[doc](../../../deep-generated/shaders/wlsyzH-Moana_Water_Shader.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、解析几何求交、SDF_Raymarching、键盘、fBM_多层噪声、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1；预览 视觉可预览
 
@@ -292,7 +297,7 @@ Moana Water Shader 是一个可交互的体积水体 shader。它用 SDF 水面�
 - 深读：[doc](../../../deep-generated/shaders/wt3XDj-Castaway.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_audio_input）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_audio_input）
 - 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、键盘、鼠标、音乐 FFT、Blur_Gaussian_Bokeh、色调映射
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，texture 2，keyboard 1，musicstream 1；预览 媒体缺失
 
@@ -330,7 +335,7 @@ Common 提供相机、hash/noise、天空、地形高度和岩石/沙地采样�
 - 深读：[doc](../../../deep-generated/shaders/DtBGWW-Rough_Seas_Porthole.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：4 / 参考，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_rough_seas_sound）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_rough_seas_sound）
 - 技术标签：音频、鼠标、键盘与交互控制、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样
 - Pass/Input：pass image 1，sound 1；input texture 1；预览 完整可预览
 
@@ -368,7 +373,7 @@ Image pass 是主体，包含海面、舷窗和船舱三部分。oceanFundamenta
 - 深读：[doc](../../../deep-generated/shaders/3scfD7-Even_faster_procedural_ocean.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：3 / 教程，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_fast_procedural_ocean）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_fast_procedural_ocean）
 - 技术标签：高度场追踪：海面、地形与单值表面、反射、折射、Fresnel 与玻璃/水/晶体、性能、压缩表达、Code Golf 与 Demoscene 技巧、高度场追踪、SDF_Raymarching、鼠标、色调映射、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -406,17 +411,17 @@ Image pass 是主体，包含海面、舷窗和船舱三部分。oceanFundamenta
 - 深读：[doc](../../../deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：5 / 封顶，优先级 94
-- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_limited）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、半透明、次表面散射与有机材质、PBR、BRDF、粗糙度与金属度、SDF_Raymarching、Cubemap、鼠标、fBM_多层噪声、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，cubemap 1；预览 完整可预览
 
 **为什么读它**
 
-一个 MIT 许可的水元素实体 shader。它用 SDF 圆锥和球体拼出人形水体轮廓，再叠加波浪位移、三平面细节法线、PBR 反射、折射吸收和 Henyey-Greenstein 体散射，表现半透明水构成的角色。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个 MIT 许可的水元素实体 shader。它用 SDF 圆锥和球体拼出人形水体轮廓，再叠加波浪位移、三平面细节法线、PBR 反射、折射吸收和 Henyey-Greenstein 体散射，表现半透明水构成的角色。
 
 **做法拆解**
 
-源码实际是一个高复杂度水体角色/实体 shader。getSDF 用 sphere、round cone、smooth min/subtraction 拼出上背、头、胸肩、下身、底部、手臂和拳头，再根据高度加入波浪位移，形成由水构成的“elemental”轮廓。Buffer A 负责追踪鼠标、分辨率变化和相机位置；Buffer B 生成 Perlin fBM 高度与 Worley 控制纹理，供水面细节和三平面纹理使用。 Image pass 的渲染不只是透明水壳。它有 getDetailNormal、Pixar ONB、GGX/Smith/Fresnel 组成的 PBR 反射模型，还用折射、参与介质密度、水色吸收和 HenyeyGreenstein 相函数估计水内部散射。HQ_LIGHT 可开启额外的光路深度 march 来改善光照贡献。也就是说，它的核心价值是 SDF 水体角色、折射/吸收、表面波纹和体散射的组合。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+源码实际是一个高复杂度水体角色/实体 shader。getSDF 用 sphere、round cone、smooth min/subtraction 拼出上背、头、胸肩、下身、底部、手臂和拳头，再根据高度加入波浪位移，形成由水构成的“elemental”轮廓。Buffer A 负责追踪鼠标、分辨率变化和相机位置；Buffer B 生成 Perlin fBM 高度与 Worley 控制纹理，供水面细节和三平面纹理使用。 Image pass 的渲染不只是透明水壳。它有 getDetailNormal、Pixar ONB、GGX/Smith/Fresnel 组成的 PBR 反射模型，还用折射、参与介质密度、水色吸收和 HenyeyGreenstein 相函数估计水内部散射。HQ_LIGHT 可开启额外的光路深度 march 来改善光照贡献。也就是说，它的核心价值是 SDF 水体角色、折射/吸收、表面波纹和体散射的组合。
 
 **独特亮点**
 
@@ -438,17 +443,13 @@ Image pass 是主体，包含海面、舷窗和船舱三部分。oceanFundamenta
 - 源码是 MIT 类许可，使用时需要保留版权和许可声明。
 - 这份记录的视觉结论主要来自代码结构，不来自可靠本地截图。
 
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
-
 ### #589 Malmousque / 多 pass 海岸 raymarch shader
 
 - 原站：https://www.shadertoy.com/view/fldSRB
 - 深读：[doc](../../../deep-generated/shaders/fldSRB-Malmousque.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、纹理采样、抗锯齿、Blur_Gaussian_Bokeh、色散_RGB Shift
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，texture 1；预览 完整可预览
 
@@ -486,7 +487,7 @@ Image pass 是主体，包含海面、舷窗和船舱三部分。oceanFundamenta
 - 深读：[doc](../../../deep-generated/shaders/wl3czN-Day_at_the_Lake.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_lake）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_lake）
 - 技术标签：地形、山谷、沙漠与自然场景、云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Blur_Gaussian_Bokeh、色调映射、fBM_多层噪声、Hash_随机
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 3；预览 完整可预览
 
@@ -524,7 +525,7 @@ Nimitz 风格 cyclic noise 湖景 shader。它用无 hash 的 cyclic noise 同�
 - 深读：[doc](../../../deep-generated/shaders/tlXyzr-International_Shipping.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc0_water_heightmap）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc0_water_heightmap）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪：海面、地形与单值表面、SDF 基元、布尔组合与 Raymarching、解析几何求交、高度场追踪、SDF_Raymarching、音乐 FFT、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4；预览 完整可预览
 
@@ -562,7 +563,7 @@ CC0 折纸船水面 heightmap shader。它用 Buffer A 在 128 帧内渐进生�
 - 深读：[doc](../../../deep-generated/shaders/NdBBzm-Submerge.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：4 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_submerge_sound_feedback）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_submerge_sound_feedback）
 - 技术标签：音频、鼠标、键盘与交互控制、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、云、雾、烟与体积积分、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样
 - Pass/Input：pass buffer 3，common 1，image 1，sound 1；input buffer 6，texture 1；预览 完整可预览
 
@@ -600,7 +601,7 @@ Submerge 是一个水下氛围 shader，包含视觉多 buffer 和 Sound pass。
 - 深读：[doc](../../../deep-generated/shaders/lsBSWm-Waterworld.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：5 / 参考，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体、Hash、随机、噪声与 fBM、高度场追踪、鼠标、纹理采样、fBM_多层噪声、分形_空间折叠
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
@@ -637,7 +638,7 @@ Submerge 是一个水下氛围 shader，包含视觉多 buffer 和 Sound pass。
 - 深读：[doc](../../../deep-generated/shaders/4sXGRM-Oceanic.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：高度场追踪：海面、地形与单值表面、云、雾、烟与体积积分、反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪、SDF_Raymarching、Cubemap、纹理采样、fBM_多层噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -675,7 +676,7 @@ Submerge 是一个水下氛围 shader，包含视觉多 buffer 和 Sound pass。
 - 深读：[doc](../../../deep-generated/shaders/MsB3WR-Misty_Lake.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、地形、山谷、沙漠与自然场景、反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪、SDF_Raymarching、鼠标、纹理采样、fBM_多层噪声
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
@@ -713,7 +714,7 @@ Submerge 是一个水下氛围 shader，包含视觉多 buffer 和 Sound pass。
 - 深读：[doc](../../../deep-generated/shaders/llcSz8-Kelp_Forest.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：5 / 参考，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、音频、鼠标、键盘与交互控制、SDF_Raymarching、鼠标、音乐 FFT、Hash_随机、反射_折射_Fresnel
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -751,7 +752,7 @@ Submerge 是一个水下氛围 shader，包含视觉多 buffer 和 Sound pass。
 - 深读：[doc](../../../deep-generated/shaders/ssG3Wt-Sea_the_Night.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_night_sea_dof）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_night_sea_dof）
 - 技术标签：高度场追踪：海面、地形与单值表面、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪、SDF_Raymarching、Blur_Gaussian_Bokeh、色调映射、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 1；预览 完整可预览
 
@@ -827,7 +828,7 @@ map() 返回 min 距离时额外保留两个场的差值，可在 shading 阶段
 - 深读：[doc](../../../deep-generated/shaders/MdXyzX-Very_fast_procedural_ocean.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：3 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：高度场追踪：海面、地形与单值表面、性能、压缩表达、Code Golf 与 Demoscene 技巧、高度场追踪、SDF_Raymarching、色调映射、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -903,7 +904,7 @@ map() 返回 min 距离时额外保留两个场的差值，可在 shading 阶段
 - 深读：[doc](../../../deep-generated/shaders/Xl2XRW-Where_the_River_Goes.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：地形、山谷、沙漠与自然场景、Hash、随机、噪声与 fBM、反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、fBM_多层噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -941,7 +942,7 @@ map() 返回 min 距离时额外保留两个场的差值，可在 shading 阶段
 - 深读：[doc](../../../deep-generated/shaders/ldfyzl-Rainier_mood.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：3 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、Hash、随机、噪声与 fBM、音频、鼠标、键盘与交互控制、鼠标、纹理采样、Blur_Gaussian_Bokeh、CRT_Glitch_扫描线、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -979,7 +980,7 @@ map() 返回 min 距离时额外保留两个场的差值，可在 shading 阶段
 - 深读：[doc](../../../deep-generated/shaders/ltccRl-Outrun_The_Rain.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、风格化插画、海报、笔触与非真实感渲染、反射、折射、Fresnel 与玻璃/水/晶体、鼠标、Blur_Gaussian_Bokeh、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1016,7 +1017,7 @@ Buffer A 是低成本粒子和水痕模拟。前 64 个 texel 保存雨滴状态
 - 深读：[doc](../../../deep-generated/shaders/4dd3Rl-Stockholms_Str_m.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：高度场追踪：海面、地形与单值表面、Hash、随机、噪声与 fBM、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、高度场追踪、视频输入、分形_空间折叠、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1054,7 +1055,7 @@ Buffer A 是低成本粒子和水痕模拟。前 64 个 texel 保存雨滴状态
 - 深读：[doc](../../../deep-generated/shaders/MsXyzN-Frozen_Lake.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、纹理采样、色调映射、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass common 1，image 1；input texture 1；预览 完整可预览
 
@@ -1092,7 +1093,7 @@ Image pass 加 Common，输入一张噪声纹理作为抖动采样。Common 提�
 - 深读：[doc](../../../deep-generated/shaders/Mst3Wr-La_calanque.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_seascape）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_seascape）
 - 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、色散_RGB Shift、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 1；预览 完整可预览
 
@@ -1130,7 +1131,7 @@ Image pass 加 Common，输入一张噪声纹理作为抖动采样。Common 提�
 - 深读：[doc](../../../deep-generated/shaders/MlXGWf-Xor_-_Cool_Lake.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：3 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cool_lake_refraction）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cool_lake_refraction）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪：海面、地形与单值表面、纹理、Cubemap、视频与外部媒体、解析几何求交、高度场追踪、SDF_Raymarching、鼠标、纹理采样
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1206,7 +1207,7 @@ doBackground() 同时服务天空、地面和水材质，可减少环境逻辑�
 - 深读：[doc](../../../deep-generated/shaders/wldcW2-anime_water_splash_FX.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、Hash、随机、噪声与 fBM、相机射线与解析几何求交、SDF_Raymarching、键盘、鼠标、音乐 FFT
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，keyboard 1；预览 视觉可预览
 
@@ -1244,7 +1245,7 @@ anime water splash FX 是一个程序化水体或海面效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/NlKGWK-Lonely_Waters.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪、SDF_Raymarching、音乐 FFT、Bloom_Glow、fBM_多层噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1281,7 +1282,7 @@ anime water splash FX 是一个程序化水体或海面效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/4l2XWh-Cross-Galactic_Ocean.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、音频、鼠标、键盘与交互控制、星空、星云、行星与宇宙尺度、高度场追踪、SDF_Raymarching、鼠标、Sound Pass 合成声音、CRT_Glitch_扫描线
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -1319,7 +1320,7 @@ Image pass 的海面来自“畸变网格的 Voronoi 图”。grid 对当前平�
 - 深读：[doc](../../../deep-generated/shaders/tdlXDM-Underwater_Sun_Rays.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_underwater_surface_shafts_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_underwater_surface_shafts_deep）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、高度场追踪、SDF_Raymarching、色调映射、fBM_多层噪声、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1357,7 +1358,7 @@ hash 和 noise 是基础 2D value noise。map_octave 是水面波形的核心，
 - 深读：[doc](../../../deep-generated/shaders/4ljXWh-Beneath_the_Sea.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_underwater_terrain_caustics_godrays_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_underwater_terrain_caustics_godrays_deep）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、高度场追踪、SDF_Raymarching、纹理采样、色调映射、fBM_多层噪声
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
@@ -1395,7 +1396,7 @@ hash 和 noise 是基础 2D value noise。map_octave 是水面波形的核心，
 - 深读：[doc](../../../deep-generated/shaders/XdsGDB-Buoy.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：4 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、高度场追踪、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1433,7 +1434,7 @@ hash 和 noise 是基础 2D value noise。map_octave 是水面波形的核心，
 - 深读：[doc](../../../deep-generated/shaders/llcXW7-Foamy_water.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：2 / 教程，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_2d_foam）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_2d_foam）
 - 技术标签：Hash、随机、噪声与 fBM、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、鼠标、法线_阴影_AO、反射_折射_Fresnel、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1471,7 +1472,7 @@ hash 和 noise 是基础 2D value noise。map_octave 是水面波形的核心，
 - 深读：[doc](../../../deep-generated/shaders/tsVcWt-Storm_in_a_teacup.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_teacup_sdf_cloud_sea_micro_scene_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_teacup_sdf_cloud_sea_micro_scene_deep）
 - 技术标签：云、雾、烟与体积积分、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、体素_网格遍历、麦克风_摄像头、Bloom_Glow
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1547,7 +1548,7 @@ Storm in a teacup 是一个单 pass 微缩 SDF 场景：茶杯/碟子、杯中�
 - 深读：[doc](../../../deep-generated/shaders/MssSRS-Noise_animation_-_Watery.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_domain_rotated_ridged_fbm_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_domain_rotated_ridged_fbm_deep）
 - 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、纹理采样、色调映射、Domain Warping、fBM_多层噪声、分形_空间折叠、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1623,7 +1624,7 @@ noise 函数非常短： 这里没有 hash，也没有插值噪声实现，所�
 - 深读：[doc](../../../deep-generated/shaders/3ttSzr-crumpledWave.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：1 / 案例，优先级 82
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_iterative_sine_crumple_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_iterative_sine_crumple_deep）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、2D 形状函数、mask 与抗锯齿、抗锯齿、色调映射、分形_空间折叠、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

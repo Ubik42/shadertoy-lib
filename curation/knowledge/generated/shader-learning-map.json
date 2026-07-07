@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:20:22.742Z",
+  "generated_at": "2026-07-07T16:26:52.728Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -127248,6 +127248,7 @@
       "document_path": "curation/deep-generated/shaders/WdjfDG-Isosurface_with_SSS.md",
       "likes": 119,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "fractal-folding",
         "volumetric-clouds",
@@ -127255,7 +127256,8 @@
         "postprocessing",
         "multi-pass-feedback",
         "interaction-game-ui",
-        "texture-media"
+        "texture-media",
+        "optimization-code-golf"
       ],
       "primary_chapter": "geometry.voxel-grid",
       "primary_chapter_title": "体素、网格遍历与离散空间",

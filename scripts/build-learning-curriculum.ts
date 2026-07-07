@@ -20,8 +20,11 @@ interface KnowledgeRecord {
   input_types: Record<string, number>;
   preview_capability?: string;
   preview_capability_label?: string;
+  preview_capability_notes?: string[];
   deep_status: string;
   rights_flags: string[];
+  missing_media_inputs?: string[];
+  second_pass_review?: string;
   visual_summary: string;
   code_understanding: string;
   rewritten_summary: string;
@@ -485,7 +488,7 @@ function inferPriority(record: KnowledgeRecord, role: LearningRole, difficulty: 
     capstone: 16,
   };
   const previewBoost = record.preview_capability === 'complete' ? 6 : 0;
-  const deepBoost = isDeepReviewedKnowledgeRecord(record) ? 6 : 0;
+  const deepBoost = isReviewedKnowledgeRecord(record) ? 6 : 0;
   const difficultyPenalty = Math.max(0, difficulty - 3) * 2;
   return Math.round(clamp(32 + likes + roleBoost[role] + previewBoost + deepBoost + Math.min(10, scoreValue / 8) - difficultyPenalty, 1, 100));
 }
@@ -653,7 +656,7 @@ function renderTeachingManualFiles(
     '## 阅读顺序',
     '',
     '1. 先读 [技术分布总览](00-technical-distribution.md)，建立全局地图。',
-    '2. 再看 [整理质量与补写路线](01-curation-quality.md)，优先读已深读样本，知道哪些草稿需要后续补写。',
+    '2. 再看 [整理质量与二次审计路线](01-curation-quality.md)，了解初次深读覆盖、预览缺口和复杂技术的后续复核重点。',
     '3. 进入对应学习阶段，按章节看“导学路线”和“技术簇与合并阅读”。',
     '4. 每个 shader 先看“做法拆解”和“独特亮点”，再打开深读原文和 GLSL 源码。',
     '5. 做练习时不要孤立看一个 shader，要顺着“对照阅读”比较同类实现。',
@@ -772,60 +775,65 @@ function renderCurationQualityReport(
 ): string {
   const quality = manualQualitySummary(map.records, knowledgeById);
   const lines = [
-    '# 整理质量与补写路线',
+    '# 整理质量与二次审计路线',
     '',
     '[返回教学手册](README.md)',
     '',
-    '这页用于区分“已经可以直接作为教学案例阅读”的深读样本，以及“已经进入索引、但还需要截图和源码关键路径复核”的结构化草稿。手册会持续收纳两者：深读样本负责教学深度，草稿样本负责覆盖完整技术分布和后续补写队列。',
+    '这页用于区分三件事：初次深读是否已经覆盖、哪些 shader 已有二次复查记录、哪些复杂技术/媒体/预览条目还需要继续审计。当前 1000 个 shader 已完成初次深读，后续重点转向复杂技术解释、预览能力、媒体资源、音频交互和教学练习质量。',
     '',
     '## 全量质量概况',
     '',
     `- Shader 总数：${quality.total}`,
-    `- 已深读可直接学习：${quality.deep_reviewed}`,
+    `- 初次深读完成：${quality.deep_reviewed}`,
     `- 结构化草稿待补写：${quality.structured_draft}`,
     `- 其他生成/未知状态：${quality.generated_or_unknown}`,
+    `- 已有二次复查记录：${quality.second_pass_reviewed}`,
+    `- 二次审计候选：${quality.second_pass_candidates}`,
     `- 有本地源码：${quality.source_available}`,
     `- 有本地渲染样张：${quality.render_available}`,
     `- 完整可预览：${quality.complete_preview}`,
+    `- 预览/媒体缺口：${quality.preview_gap}`,
+    `- 预览或渲染异常状态：${quality.preview_issue}`,
+    `- 缺失媒体输入：${quality.missing_media}`,
     '',
     '## 按阶段看质量',
     '',
-    '| 阶段 | 总数 | 已深读 | 草稿 | 完整可预览 | 下一步补写方向 |',
-    '|---|---:|---:|---:|---:|---|',
+    '| 阶段 | 总数 | 初次深读 | 二次复查 | 二次审计候选 | 完整可预览 | 下一步方向 |',
+    '|---|---:|---:|---:|---:|---:|---|',
   ];
 
   for (const stage of taxonomy.stages) {
     const records = map.records.filter((record) => record.primary_stage === stage.id);
     const stats = qualityStatsForRecords(records, knowledgeById);
     lines.push(
-      `| ${escapeCell(stage.title)} | ${records.length} | ${stats.deepReviewed} | ${stats.structuredDraft} | ${stats.completePreview} | ${escapeCell(nextDeepeningHint(records, knowledgeById))} |`,
+      `| ${escapeCell(stage.title)} | ${records.length} | ${stats.deepReviewed} | ${stats.secondPassReviewed} | ${stats.secondPassCandidates} | ${stats.completePreview} | ${escapeCell(nextDeepeningHint(records, knowledgeById))} |`,
     );
   }
 
-  lines.push('', '## 按章节看质量', '', '| 章节 | 总数 | 已深读 | 草稿 | 完整可预览 | 优先补写样本 |', '|---|---:|---:|---:|---:|---|');
+  lines.push('', '## 按章节看质量', '', '| 章节 | 总数 | 初次深读 | 二次复查 | 二次审计候选 | 完整可预览 | 优先二次审计样本 |', '|---|---:|---:|---:|---:|---:|---|');
   for (const ref of flattenChapterRefs(taxonomy)) {
     const records = map.records
       .filter((record) => record.primary_chapter === ref.chapterPath)
       .sort((a, b) => b.priority - a.priority || a.sequence - b.sequence);
     const stats = qualityStatsForRecords(records, knowledgeById);
-    const draft = records.find((record) => !isDeepReviewedKnowledgeRecord(knowledgeById.get(record.id)));
+    const candidate = records.find((record) => isSecondPassCandidate(knowledgeById.get(record.id)) && !hasSecondPassReview(knowledgeById.get(record.id)));
     lines.push(
-      `| ${escapeCell(`${ref.stage.title}/${ref.chapter.title}`)} | ${records.length} | ${stats.deepReviewed} | ${stats.structuredDraft} | ${stats.completePreview} | ${draft ? manualRecordLink(draft) : '已无高优先草稿'} |`,
+      `| ${escapeCell(`${ref.stage.title}/${ref.chapter.title}`)} | ${records.length} | ${stats.deepReviewed} | ${stats.secondPassReviewed} | ${stats.secondPassCandidates} | ${stats.completePreview} | ${candidate ? manualRecordLink(candidate) : '暂无未复查候选'} |`,
     );
   }
 
-  const nextDrafts = map.records
-    .filter((record) => !isDeepReviewedKnowledgeRecord(knowledgeById.get(record.id)))
+  const nextCandidates = map.records
+    .filter((record) => isSecondPassCandidate(knowledgeById.get(record.id)) && !hasSecondPassReview(knowledgeById.get(record.id)))
     .sort((a, b) => b.priority - a.priority || b.difficulty - a.difficulty || a.sequence - b.sequence)
     .slice(0, 120);
 
   lines.push(
     '',
-    '## 下一批优先补写',
+    '## 下一批优先二次审计',
     '',
-    '这些条目已经有分类、源码摘要和 pass 信息，但要达到“教学案例”质量，还需要补充截图判断、核心函数路径、独特亮点和改写边界。',
+    '这些条目已经完成初次深读，但因为复杂技术、multi-pass、音频/交互、缺媒体或预览限制，还需要继续核对源码关键路径、运行行为、教学练习和改写边界。',
     '',
-    renderQualityRecordTable(nextDrafts, knowledgeById, 120, 2),
+    renderQualityRecordTable(nextCandidates, knowledgeById, 120, 2),
     '',
   );
 
@@ -950,7 +958,7 @@ function renderManualRecord(
     sections.push('', '**边界与注意**', '', source.limitations.slice(0, 3).map((item) => `- ${item}`).join('\n'));
   }
 
-  if (source && !isDeepReviewedKnowledgeRecord(source)) {
+  if (source && !isReviewedKnowledgeRecord(source)) {
     sections.push('', '**补写重点**', '', draftReviewFocus(record, source));
   }
 
@@ -1103,9 +1111,14 @@ interface ManualQualityStats {
   deepReviewed: number;
   structuredDraft: number;
   generatedOrUnknown: number;
+  secondPassReviewed: number;
+  secondPassCandidates: number;
   sourceAvailable: number;
   renderAvailable: number;
   completePreview: number;
+  previewGap: number;
+  previewIssue: number;
+  missingMedia: number;
 }
 
 function manualQualitySummary(records: LearningRecord[], knowledgeById: Map<string, KnowledgeRecord>): Record<string, number> {
@@ -1115,43 +1128,74 @@ function manualQualitySummary(records: LearningRecord[], knowledgeById: Map<stri
     deep_reviewed: stats.deepReviewed,
     structured_draft: stats.structuredDraft,
     generated_or_unknown: stats.generatedOrUnknown,
+    second_pass_reviewed: stats.secondPassReviewed,
+    second_pass_candidates: stats.secondPassCandidates,
     source_available: stats.sourceAvailable,
     render_available: stats.renderAvailable,
     complete_preview: stats.completePreview,
+    preview_gap: stats.previewGap,
+    preview_issue: stats.previewIssue,
+    missing_media: stats.missingMedia,
   };
 }
 
 function qualityStatsForRecords(records: LearningRecord[], knowledgeById: Map<string, KnowledgeRecord>): ManualQualityStats {
   const sources = records.map((record) => knowledgeById.get(record.id));
-  const deepReviewed = sources.filter((source) => isDeepReviewedKnowledgeRecord(source)).length;
-  const structuredDraft = sources.filter((source) => !isDeepReviewedKnowledgeRecord(source) && isStructuredDraftKnowledgeRecord(source)).length;
+  const deepReviewed = sources.filter((source) => isReviewedKnowledgeRecord(source)).length;
+  const structuredDraft = sources.filter((source) => !isReviewedKnowledgeRecord(source) && isStructuredDraftKnowledgeRecord(source)).length;
   return {
     deepReviewed,
     structuredDraft,
     generatedOrUnknown: records.length - deepReviewed - structuredDraft,
+    secondPassReviewed: sources.filter((source) => hasSecondPassReview(source)).length,
+    secondPassCandidates: sources.filter((source) => isSecondPassCandidate(source)).length,
     sourceAvailable: sources.filter((source) => source?.source_files?.length).length,
     renderAvailable: sources.filter((source) => source?.render_available).length,
     completePreview: sources.filter((source) => source?.preview_capability === 'complete').length,
+    previewGap: sources.filter((source) => source?.preview_capability && source.preview_capability !== 'complete').length,
+    previewIssue: sources.filter((source) => hasPreviewOrRenderIssue(source)).length,
+    missingMedia: sources.filter((source) => (source?.missing_media_inputs ?? []).length > 0).length,
   };
 }
 
 function manualQualityInline(records: LearningRecord[], knowledgeById: Map<string, KnowledgeRecord>): string {
   const stats = qualityStatsForRecords(records, knowledgeById);
-  return `已深读 ${stats.deepReviewed}，结构化草稿 ${stats.structuredDraft}，其他生成/未知 ${stats.generatedOrUnknown}`;
+  return `初次深读 ${stats.deepReviewed}，二次复查 ${stats.secondPassReviewed}，二次审计候选 ${stats.secondPassCandidates}`;
 }
 
-function isDeepReviewedKnowledgeRecord(record: Partial<Pick<KnowledgeRecord, 'deep_status' | 'rights_flags'>> | undefined): boolean {
-  return Boolean(record?.deep_status?.startsWith('reviewed_visual_and_code') || record?.rights_flags?.includes('reviewed_visual_and_code'));
+function isReviewedKnowledgeRecord(record: Partial<Pick<KnowledgeRecord, 'deep_status' | 'rights_flags'>> | undefined): boolean {
+  return Boolean(/^reviewed(?:_|$)/.test(record?.deep_status ?? '') || record?.rights_flags?.includes('reviewed_visual_and_code'));
 }
 
 function isStructuredDraftKnowledgeRecord(record: Partial<Pick<KnowledgeRecord, 'deep_status'>> | undefined): boolean {
   return Boolean(record?.deep_status?.includes('structured_draft'));
 }
 
+function hasSecondPassReview(record: Partial<Pick<KnowledgeRecord, 'second_pass_review'>> | undefined): boolean {
+  return Boolean(record?.second_pass_review?.trim());
+}
+
+function hasPreviewOrRenderIssue(record: Partial<Pick<KnowledgeRecord, 'deep_status'>> | undefined): boolean {
+  return /(issue|failed|limited|inconclusive)/i.test(record?.deep_status ?? '');
+}
+
+function isSecondPassCandidate(record: KnowledgeRecord | undefined): boolean {
+  if (!record || !isReviewedKnowledgeRecord(record)) return false;
+  if (hasPreviewOrRenderIssue(record)) return true;
+  if (record.preview_capability && record.preview_capability !== 'complete') return true;
+  if ((record.missing_media_inputs ?? []).length > 0) return true;
+  if ((record.pass_types?.buffer ?? 0) >= 2) return true;
+  if ((record.pass_types?.sound ?? 0) > 0) return true;
+  if ((record.input_types?.music ?? 0) > 0 || (record.input_types?.musicstream ?? 0) > 0) return true;
+  return ['path-tracing', 'simulation-fluid', 'volumetric-clouds', 'multi-pass-feedback'].some((topic) => record.topics.includes(topic));
+}
+
 function recordQualityLabel(source: KnowledgeRecord | undefined): string {
   if (!source) return '缺少知识记录';
-  if (isDeepReviewedKnowledgeRecord(source)) return `已深读，可直接学习（${source.deep_status}）`;
-  if (isStructuredDraftKnowledgeRecord(source)) return `结构化草稿，待补截图和源码关键路径（${source.deep_status}）`;
+  if (isStructuredDraftKnowledgeRecord(source)) return `结构化草稿，待补初次深读（${source.deep_status}）`;
+  if (isReviewedKnowledgeRecord(source) && hasSecondPassReview(source)) return `已深读，已有二次复查记录（${source.deep_status}）`;
+  if (isReviewedKnowledgeRecord(source) && isSecondPassCandidate(source)) return `已深读，建议二次审计（${source.deep_status}）`;
+  if (isReviewedKnowledgeRecord(source)) return `已深读，可直接学习（${source.deep_status}）`;
   return `生成记录，待确认深度（${source.deep_status || 'unknown'}）`;
 }
 
@@ -1162,11 +1206,11 @@ function renderChapterStudyRoute(
 ): string {
   if (records.length === 0) return '本章暂时没有 shader。';
 
-  const deepRecords = records.filter((record) => isDeepReviewedKnowledgeRecord(knowledgeById.get(record.id))).slice(0, 8);
+  const deepRecords = records.filter((record) => isReviewedKnowledgeRecord(knowledgeById.get(record.id))).slice(0, 8);
   const firstRead = deepRecords.length > 0 ? deepRecords : records.slice(0, 8);
   const clusters = buildTechnicalClusters(records).slice(0, 5);
-  const draftRecords = records
-    .filter((record) => !isDeepReviewedKnowledgeRecord(knowledgeById.get(record.id)))
+  const secondPassRecords = records
+    .filter((record) => isSecondPassCandidate(knowledgeById.get(record.id)) && !hasSecondPassReview(knowledgeById.get(record.id)))
     .sort((a, b) => b.priority - a.priority || b.difficulty - a.difficulty || a.sequence - b.sequence)
     .slice(0, 6);
 
@@ -1186,8 +1230,8 @@ function renderChapterStudyRoute(
     lines.push(`- ${cluster.label}：${cluster.records.length} 个。先读 ${representatives}，比较它们的几何入口、材质项、pass 分工和性能取舍。`);
   }
 
-  if (draftRecords.length > 0) {
-    lines.push('', '### 下一批补写重点', '', renderStudyRouteTable(draftRecords, knowledgeById, 3));
+  if (secondPassRecords.length > 0) {
+    lines.push('', '### 下一批二次审计重点', '', renderStudyRouteTable(secondPassRecords, knowledgeById, 3));
   }
 
   lines.push('', `本章学习目标：${ref.chapter.goal}`);
@@ -1210,7 +1254,7 @@ function renderQualityRecordTable(
   limit: number,
   docDepth: number,
 ): string {
-  const lines = ['| 序号 | Shader | 主章节 | 优先级 | 质量 | 补写焦点 | 文档 |', '|---:|---|---|---:|---|---|---|'];
+  const lines = ['| 序号 | Shader | 主章节 | 优先级 | 质量 | 审计焦点 | 文档 |', '|---:|---|---|---:|---|---|---|'];
   for (const record of records.slice(0, limit)) {
     const source = knowledgeById.get(record.id);
     lines.push(
@@ -1222,17 +1266,24 @@ function renderQualityRecordTable(
 
 function nextDeepeningHint(records: LearningRecord[], knowledgeById: Map<string, KnowledgeRecord>): string {
   const drafts = records
-    .filter((record) => !isDeepReviewedKnowledgeRecord(knowledgeById.get(record.id)))
+    .filter((record) => !isReviewedKnowledgeRecord(knowledgeById.get(record.id)))
     .sort((a, b) => b.priority - a.priority || a.sequence - b.sequence);
-  if (drafts.length === 0) return '维护已深读案例，继续补充对照阅读。';
-  const topChapter = topCountsFromValues(drafts.map((record) => record.primary_chapter_title), 1)[0]?.id;
-  const first = drafts[0];
-  return `${topChapter ?? first.primary_chapter_title}；先补 ${manualRecordLink(first)}`;
+  if (drafts.length > 0) {
+    const topChapter = topCountsFromValues(drafts.map((record) => record.primary_chapter_title), 1)[0]?.id;
+    const first = drafts[0];
+    return `${topChapter ?? first.primary_chapter_title}；先补 ${manualRecordLink(first)}`;
+  }
+  const secondPass = records
+    .filter((record) => isSecondPassCandidate(knowledgeById.get(record.id)) && !hasSecondPassReview(knowledgeById.get(record.id)))
+    .sort((a, b) => b.priority - a.priority || b.difficulty - a.difficulty || a.sequence - b.sequence);
+  if (secondPass.length === 0) return '维护已深读案例，继续补充对照阅读和练习设计。';
+  const first = secondPass[0];
+  return `二次审计 ${manualRecordLink(first)}`;
 }
 
 function whyLearnForManual(record: LearningRecord, source: KnowledgeRecord | undefined): string {
   const base = firstNonEmpty(source?.rewritten_summary, record.why_learn, record.evidence.summary_excerpt);
-  if (!source || isDeepReviewedKnowledgeRecord(source)) return compact(base, 560);
+  if (!source || isReviewedKnowledgeRecord(source)) return compact(base, 560);
 
   const functions = extractFunctionNames(source).slice(0, 5);
   const focus = functions.length > 0
@@ -1243,7 +1294,7 @@ function whyLearnForManual(record: LearningRecord, source: KnowledgeRecord | und
 
 function implementationForManual(record: LearningRecord, source: KnowledgeRecord | undefined): string {
   const base = firstNonEmpty(source?.code_understanding, source?.rewritten_summary, record.evidence.summary_excerpt);
-  if (!source || isDeepReviewedKnowledgeRecord(source)) return compact(base, 720);
+  if (!source || isReviewedKnowledgeRecord(source)) return compact(base, 720);
   return compact(`${base} ${draftReviewFocus(record, source)}`, 820);
 }
 
@@ -1254,7 +1305,10 @@ function draftReviewFocus(record: LearningRecord, source: KnowledgeRecord | unde
     ? `确认 ${record.technique_paths.slice(0, 3).join('、')} 是否真的构成画面主体`
     : '确认当前技术标签是否对应画面主体';
   const previewText = source?.preview_capability_label ? `结合本地预览能力“${source.preview_capability_label}”补截图判断` : '补截图判断';
-  return `补写时先打开本地 GLSL 和预览结果，重点 ${functionText}；${techniqueText}；${previewText}。`;
+  if (source && isReviewedKnowledgeRecord(source)) {
+    return `二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 ${functionText}；${techniqueText}；${previewText}。`;
+  }
+  return `补写初次深读时先打开本地 GLSL 和预览结果，重点 ${functionText}；${techniqueText}；${previewText}。`;
 }
 
 function extractFunctionNames(source: KnowledgeRecord | undefined): string[] {

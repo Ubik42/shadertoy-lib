@@ -35,14 +35,14 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #97 Fires / 二维程序火焰对照实验 | 已深读，可直接学习（reviewed_visual_and_code） | 一个二维程序火焰对照实验。它用向上滚动的 fbm 噪声扰动基础火焰轮廓，并在同一画面里展示从低扰动烛火到高扰动火舌的五种强度，适合学习火焰形状、噪声位移和强度到颜色的映射。 | [doc](../../../deep-generated/shaders/XsXSWS-Fires.md) |
-| #181 Campfire at night / 高完成度的夜间篝火 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个高完成度的夜间篝火 shader。它用 SDF 生成木柴、火坑石块和煤炭，用重复空间与噪声扰动塑造火焰体积，再在 raymarch 中同时积分实体表面和发光介质，配合 TAA、bloom 和区域光形成真实的夜间火光。 | [doc](../../../deep-generated/shaders/Wtc3W2-Campfire_at_night.md) |
-| #904 Re-entry / 单 pass 的重返大气体积火球 | 已深读，可直接学习（reviewed_visual_and_code_reentry_volume_cc_by_nc_sa） | 一个单 pass 的重返大气体积火球。它把可 raymarch 的燃烧核心、主尾焰体积、粒子体积和星空背景叠在同一条射线路径上，适合学习“几何命中距离如何限制体积合成”的写法。 | [doc](../../../deep-generated/shaders/4dGyRh-Re-entry.md) |
-| #176 Sun surface / 太阳表面体积 raymarch shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个太阳表面体积 raymarch shader。它用噪声高度场和周期 torus 结构构造喷发起伏，再在射线接近表面时按密度累积颜色，最后用火焰/黑体色板把密度映射为高亮等离子体。 | [doc](../../../deep-generated/shaders/XlSSzK-Sun_surface.md) |
-| #271 Flames / 空间反演和体积噪声结合的火焰 shader | 已深读，可直接学习（reviewed_visual_and_code_restricted_source） | 一个空间反演和体积噪声结合的火焰 shader。它把采样空间反演、扭转并用多层上升噪声扰动，再通过固定步长体积积分累积暖白、橙色和暗紫的火焰云纹。 | [doc](../../../deep-generated/shaders/MsXGRf-Flames.md) |
-| #971 Anatomy of an explosion / 体积爆炸入门 shader | 已深读，可直接学习（reviewed_visual_and_code_volume_explosion_bounding_sphere_deep） | 一个体积爆炸入门 shader。它先用包围球裁剪射线，只在爆炸体内部采样；密度函数由径向衰减加多层 3D 噪声组成，并在球边界羽化；颜色根据密度和半径在白热、橙红和灰烟之间变化；raymarch 使用噪声起点抖动、前向 alpha 合成，… | [doc](../../../deep-generated/shaders/Xss3DS-Anatomy_of_an_explosion.md) |
-| #24 Auroras / 全程序极光 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个全程序极光 shader。它用三角波噪声和沿视线的廉价体积累积生成大范围绿色光幕，再叠加星空、暗地平线和水面反射，形成北极光夜景。它的重点是大尺度半透明光幕的低成本建模，而不是云式密度体积或物理等离子模拟。 | [doc](../../../deep-generated/shaders/XtGGRt-Auroras.md) |
-| #450 Flaring / 用 ridged/domain-warped FBM 生成程序... | 已深读，可直接学习（reviewed_visual_and_code） | 一个用 ridged/domain-warped FBM 生成程序化 flare 的 2D shader。它把径向距离和方向投影组合成噪声坐标，通过高 gamma smoothstep 抽出射线结构，再用反相和中心 spot 混合形成明亮… | [doc](../../../deep-generated/shaders/lsSGzy-Flaring.md) |
+| #97 Fires / 二维程序火焰对照实验 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个二维程序火焰对照实验。它用向上滚动的 fbm 噪声扰动基础火焰轮廓，并在同一画面里展示从低扰动烛火到高扰动火舌的五种强度，适合学习火焰形状、噪声位移和强度到颜色的映射。 | [doc](../../../deep-generated/shaders/XsXSWS-Fires.md) |
+| #181 Campfire at night / 高完成度的夜间篝火 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个高完成度的夜间篝火 shader。它用 SDF 生成木柴、火坑石块和煤炭，用重复空间与噪声扰动塑造火焰体积，再在 raymarch 中同时积分实体表面和发光介质，配合 TAA、bloom 和区域光形成真实的夜间火光。 | [doc](../../../deep-generated/shaders/Wtc3W2-Campfire_at_night.md) |
+| #538 LIGHTNING / 雷暴体积云 shader | 已深读，已有二次复查记录（reviewed_code_local_preview_issue） | 一个雷暴体积云 shader。它用噪声扭曲的 capped cylinder 表示闪电主干，用 glow raymarch 累积电光，再在 anvil cloud 体积 raymarch 中加入雷击出口点和内部闪光照明。 | [doc](../../../deep-generated/shaders/WscyWB-LIGHTNING.md) |
+| #420 Fire!Fire! / 三 buffer 假流体火焰 shader | 已深读，已有二次复查记录（reviewed_code_preview_limited） | 一个三 buffer 假流体火焰 shader。它不解 Navier-Stokes，而是用噪声、mask、邻域平均、回采样 advection 和力场旋转制造火焰运动；最终以 force magnitude 和 glow mask 生成火… | [doc](../../../deep-generated/shaders/sdGBzt-Fire_Fire_.md) |
+| #904 Re-entry / 单 pass 的重返大气体积火球 | 已深读，建议二次审计（reviewed_visual_and_code_reentry_volume_cc_by_nc_sa） | 一个单 pass 的重返大气体积火球。它把可 raymarch 的燃烧核心、主尾焰体积、粒子体积和星空背景叠在同一条射线路径上，适合学习“几何命中距离如何限制体积合成”的写法。 | [doc](../../../deep-generated/shaders/4dGyRh-Re-entry.md) |
+| #176 Sun surface / 太阳表面体积 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个太阳表面体积 raymarch shader。它用噪声高度场和周期 torus 结构构造喷发起伏，再在射线接近表面时按密度累积颜色，最后用火焰/黑体色板把密度映射为高亮等离子体。 | [doc](../../../deep-generated/shaders/XlSSzK-Sun_surface.md) |
+| #271 Flames / 空间反演和体积噪声结合的火焰 shader | 已深读，建议二次审计（reviewed_visual_and_code_restricted_source） | 一个空间反演和体积噪声结合的火焰 shader。它把采样空间反演、扭转并用多层上升噪声扰动，再通过固定步长体积积分累积暖白、橙色和暗紫的火焰云纹。 | [doc](../../../deep-generated/shaders/MsXGRf-Flames.md) |
+| #331 Lightsaber Duel / 程序动画光剑对决 shader | 已深读，已有二次复查记录（reviewed_code_preview_failed） | 一个程序动画光剑对决 shader。它用 SDF 组合出两个卡通角色和光剑，通过手写姿态序列与简化 IK 驱动攻击/格挡循环，再用体积雾积分和光剑距离场生成红绿发光、接触闪光和夜景散射。 | [doc](../../../deep-generated/shaders/lsVXRh-Lightsaber_Duel.md) |
 
 ### 横向比较顺序
 
@@ -52,13 +52,16 @@
 - 2D 形状函数、mask 与抗锯齿：3 个。先读 #579 AI not included / CC0 的霓虹心形 shader、#517 Plasma Waves / 纯 2D 的发光曲线壁纸 shader、#503 Rainbow Laser Beam / 屏幕空间彩虹激光特效，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 星空、星云、行星与宇宙尺度：2 个。先读 #176 Sun surface / 太阳表面体积 raymarch shader、#136 Hot Shower / 短小的热流冲刷行星 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批补写重点
+### 下一批二次审计重点
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #538 LIGHTNING / 雷暴体积云 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个雷暴体积云 shader。它用噪声扭曲的 capped cylinder 表示闪电主干，用 glow raymarch 累积电光，再在 anvil cloud 体积 raymarch 中加入雷击出口点和内部闪光照明。 | [doc](../../../deep-generated/shaders/WscyWB-LIGHTNING.md) |
-| #420 Fire!Fire! / 三 buffer 假流体火焰 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个三 buffer 假流体火焰 shader。它不解 Navier-Stokes，而是用噪声、mask、邻域平均、回采样 advection 和力场旋转制造火焰运动；最终以 force magnitude 和 glow mask 生成火… | [doc](../../../deep-generated/shaders/sdGBzt-Fire_Fire_.md) |
-| #331 Lightsaber Duel / 程序动画光剑对决 shader | 生成记录，待确认深度（reviewed_code_preview_failed） | 一个程序动画光剑对决 shader。它用 SDF 组合出两个卡通角色和光剑，通过手写姿态序列与简化 IK 驱动攻击/格挡循环，再用体积雾积分和光剑距离场生成红绿发光、接触闪光和夜景散射。 | [doc](../../../deep-generated/shaders/lsVXRh-Lightsaber_Duel.md) |
+| #97 Fires / 二维程序火焰对照实验 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个二维程序火焰对照实验。它用向上滚动的 fbm 噪声扰动基础火焰轮廓，并在同一画面里展示从低扰动烛火到高扰动火舌的五种强度，适合学习火焰形状、噪声位移和强度到颜色的映射。 | [doc](../../../deep-generated/shaders/XsXSWS-Fires.md) |
+| #904 Re-entry / 单 pass 的重返大气体积火球 | 已深读，建议二次审计（reviewed_visual_and_code_reentry_volume_cc_by_nc_sa） | 一个单 pass 的重返大气体积火球。它把可 raymarch 的燃烧核心、主尾焰体积、粒子体积和星空背景叠在同一条射线路径上，适合学习“几何命中距离如何限制体积合成”的写法。 | [doc](../../../deep-generated/shaders/4dGyRh-Re-entry.md) |
+| #176 Sun surface / 太阳表面体积 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个太阳表面体积 raymarch shader。它用噪声高度场和周期 torus 结构构造喷发起伏，再在射线接近表面时按密度累积颜色，最后用火焰/黑体色板把密度映射为高亮等离子体。 | [doc](../../../deep-generated/shaders/XlSSzK-Sun_surface.md) |
+| #271 Flames / 空间反演和体积噪声结合的火焰 shader | 已深读，建议二次审计（reviewed_visual_and_code_restricted_source） | 一个空间反演和体积噪声结合的火焰 shader。它把采样空间反演、扭转并用多层上升噪声扰动，再通过固定步长体积积分累积暖白、橙色和暗紫的火焰云纹。 | [doc](../../../deep-generated/shaders/MsXGRf-Flames.md) |
+| #971 Anatomy of an explosion / 体积爆炸入门 shader | 已深读，建议二次审计（reviewed_visual_and_code_volume_explosion_bounding_sphere_deep） | 一个体积爆炸入门 shader。它先用包围球裁剪射线，只在爆炸体内部采样；密度函数由径向衰减加多层 3D 噪声组成，并在球边界羽化；颜色根据密度和半径在白热、橙红和灰烟之间变化；raymarch 使用噪声起点抖动、前向 alpha 合成，… | [doc](../../../deep-generated/shaders/Xss3DS-Anatomy_of_an_explosion.md) |
+| #24 Auroras / 全程序极光 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个全程序极光 shader。它用三角波噪声和沿视线的廉价体积累积生成大范围绿色光幕，再叠加星空、暗地平线和水面反射，形成北极光夜景。它的重点是大尺度半透明光幕的低成本建模，而不是云式密度体积或物理等离子模拟。 | [doc](../../../deep-generated/shaders/XtGGRt-Auroras.md) |
 
 本章学习目标：学习发光介质、曲线路径、强高光、黑体色和抽象能量效果。
 
@@ -68,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 21，案例 10，进阶 3，封顶 2，教程 2，参考 1
 - 预览能力：完整可预览 38，视觉可预览 1
-- 整理质量：已深读 36，结构化草稿 0，其他生成/未知 3
+- 整理质量：初次深读 39，二次复查 6，二次审计候选 36
 
 高频辅助技术：
 
@@ -156,7 +159,7 @@
 - 深读：[doc](../../../deep-generated/shaders/XsXSWS-Fires.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：2 / 教程，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、读 ShaderToy 工程、拆函数与调试、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览、反馈 Buffer、粒子系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -194,7 +197,7 @@
 - 深读：[doc](../../../deep-generated/shaders/Wtc3W2-Campfire_at_night.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：5 / 封顶，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、鼠标、纹理采样
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，texture 2，cubemap 1；预览 完整可预览
 
@@ -232,17 +235,17 @@
 - 深读：[doc](../../../deep-generated/shaders/WscyWB-LIGHTNING.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：生成记录，待确认深度（reviewed_code_local_preview_issue）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue）
 - 技术标签：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、纹理采样、抗锯齿、Bloom_Glow
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
 **为什么读它**
 
-一个雷暴体积云 shader。它用噪声扭曲的 capped cylinder 表示闪电主干，用 glow raymarch 累积电光，再在 anvil cloud 体积 raymarch 中加入雷击出口点和内部闪光照明。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个雷暴体积云 shader。它用噪声扭曲的 capped cylinder 表示闪电主干，用 glow raymarch 累积电光，再在 anvil cloud 体积 raymarch 中加入雷击出口点和内部闪光照明。
 
 **做法拆解**
 
-两 pass。Common 只放 MIT license。Buffer A 在前四个像素存鼠标方向、相机位置、分辨率变化和鼠标按下状态；默认相机距离 CAMERA_DIST=65，朝向云层中心 (0,20,0)。 Image pass 由两部分组成：雷电 SDF/glow 和体积云。雷电部分把闪电建模成随噪声弯曲的 capped cylinder。getSDF(p) 最多生成 3 条 bolt，每条按 hash 判断是否在当前 strike 周期中出现，再随机选择 xz 落点。progress 控制闪电从云层向下推进，半径在接触瞬间短暂变粗；x/z 偏移由沿 y 的 fbm 产生。 distanceToScene 对雷电 SDF raymarch 32 步。因为 cylinder 被噪声扭曲，步长用距离的一半保守推进，同时沿路累积 getGlow(dist,.01,.8)*boltColour。函数还把若干 bolt 的 xz 位置写到全局变量，供云内闪光使用。 云层用 AABB 限定在 y=20..40、横向约 20 的盒体内。clouds(p) 通过上下半球形密度、按高度 round 的 top/bottom、粗细 Perlin 噪声削减，形成 anvil cloud。lightRay 朝太阳方向采样 6 步，用 Beer-Lambert 和 powder term 估计入射光。 mainRay 沿视线采样 24 步体积云。如果密度大于 0，就叠加太阳散射、按高度变化的环境光，以及来自随机内部光源和 bolt exit point 的蓝白闪光。主函数先计算背景天空和太阳，再决定 lightning glow 在云前还是云后叠加，最后 ACES/gamma。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术…
+两 pass。Common 只放 MIT license。Buffer A 在前四个像素存鼠标方向、相机位置、分辨率变化和鼠标按下状态；默认相机距离 CAMERA_DIST=65，朝向云层中心 (0,20,0)。 Image pass 由两部分组成：雷电 SDF/glow 和体积云。雷电部分把闪电建模成随噪声弯曲的 capped cylinder。getSDF(p) 最多生成 3 条 bolt，每条按 hash 判断是否在当前 strike 周期中出现，再随机选择 xz 落点。progress 控制闪电从云层向下推进，半径在接触瞬间短暂变粗；x/z 偏移由沿 y 的 fbm 产生。 distanceToScene 对雷电 SDF raymarch 32 步。因为 cylinder 被噪声扭曲，步长用距离的一半保守推进，同时沿路累积 getGlow(dist,.01,.8)*boltColour。函数还把若干 bolt 的 xz 位置写到全局变量，供云内闪光使用。 云层用 AABB 限定在 y=20..40、横向约 20 的盒体内。clouds(p) 通过上下半球形密度、按高度 round 的 top/bottom、粗细 Perlin 噪声削减，形成 anvil cloud。lightRay 朝太阳方向采样 6 步，用 Beer-Lambert 和 powder term 估计入射光。 mainRay 沿视线采样 24 步体积云。如果密度大于 0，就叠加太阳散射、按高度变化的环境光，以及来自随机内部光源和 bolt exit point 的蓝白闪光。主函数先计算背景天空和太阳，再决定 lightning glow 在…
 
 **独特亮点**
 
@@ -263,27 +266,23 @@
 - 本地预览过曝/白屏，当前样本不能证明最终视觉。
 - 雷击是强时间窗口事件，截图时刻和 buffer 初始化都会显著影响能否看到主体。
 
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
-
 ### #420 Fire!Fire! / 三 buffer 假流体火焰 shader
 
 - 原站：https://www.shadertoy.com/view/sdGBzt
 - 深读：[doc](../../../deep-generated/shaders/sdGBzt-Fire_Fire_.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：4 / 进阶，优先级 92
-- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_limited）
 - 技术标签：流体、粒子、反应扩散与元胞自动机、多 Pass 管线、反馈 Buffer 与时间累积、鼠标、Bloom_Glow、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 6，volume 3；预览 完整可预览
 
 **为什么读它**
 
-一个三 buffer 假流体火焰 shader。它不解 Navier-Stokes，而是用噪声、mask、邻域平均、回采样 advection 和力场旋转制造火焰运动；最终以 force magnitude 和 glow mask 生成火焰颜色。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个三 buffer 假流体火焰 shader。它不解 Navier-Stokes，而是用噪声、mask、邻域平均、回采样 advection 和力场旋转制造火焰运动；最终以 force magnitude 和 glow mask 生成火焰颜色。
 
 **做法拆解**
 
-Common 只放 EncodeForce、DecodeForce、旋转矩阵和 linearStep。Buffer A 是初始化/注入力场：采样 volume noise，根据鼠标或自动移动圆形 mask 产生径向 force、随机扰动和向上浮力，并把 force 编码到 0-1。 Buffer B 是移动阶段：读取 source 和上一帧 force，加入 gravity 后用 uv - force 回采样，相当于简化 advection。Buffer C 是更新阶段：在 5x5 邻域里按 force magnitude 加权平均，施加 damping，再用 volume noise 给总力场旋转出 turbulence。Image pass 读取两个 buffer，把 force 长度映射到冷暗到白热的 gradient，叠加 source 的 glow，并用 force 构造伪 normal 做光照。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/鼠标、技术实现/后处理/Bloom_Glow、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+Common 只放 EncodeForce、DecodeForce、旋转矩阵和 linearStep。Buffer A 是初始化/注入力场：采样 volume noise，根据鼠标或自动移动圆形 mask 产生径向 force、随机扰动和向上浮力，并把 force 编码到 0-1。 Buffer B 是移动阶段：读取 source 和上一帧 force，加入 gravity 后用 uv - force 回采样，相当于简化 advection。Buffer C 是更新阶段：在 5x5 邻域里按 force magnitude 加权平均，施加 damping，再用 volume noise 给总力场旋转出 turbulence。Image pass 读取两个 buffer，把 force 长度映射到冷暗到白热的 gradient，叠加 source 的 glow，并用 force 构造伪 normal 做光照。
 
 **独特亮点**
 
@@ -305,17 +304,13 @@ Common 只放 EncodeForce、DecodeForce、旋转矩阵和 linearStep。Buffer A 
 - 这是 fake fluid，缺少压力投影、不可压缩约束和真实密度传输。
 - 效果依赖 Shadertoy volume noise 输入，离线运行要先补齐相同资源。
 
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/鼠标、技术实现/后处理/Bloom_Glow、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
-
 ### #904 Re-entry / 单 pass 的重返大气体积火球
 
 - 原站：https://www.shadertoy.com/view/4dGyRh
 - 深读：[doc](../../../deep-generated/shaders/4dGyRh-Re-entry.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_reentry_volume_cc_by_nc_sa）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_reentry_volume_cc_by_nc_sa）
 - 技术标签：云、雾、烟与体积积分、星空、星云、行星与宇宙尺度、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、鼠标、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -353,7 +348,7 @@ Common 只放 EncodeForce、DecodeForce、旋转矩阵和 linearStep。Buffer A 
 - 深读：[doc](../../../deep-generated/shaders/XlSSzK-Sun_surface.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：星空、星云、行星与宇宙尺度、云、雾、烟与体积积分、Hash、随机、噪声与 fBM、高度场追踪、SDF_Raymarching、纹理采样、fBM_多层噪声、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -391,7 +386,7 @@ Common 只放 EncodeForce、DecodeForce、旋转矩阵和 linearStep。Buffer A 
 - 深读：[doc](../../../deep-generated/shaders/MsXGRf-Flames.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted_source）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_restricted_source）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、空间重复、镜像、折叠与分形距离估计、SDF_Raymarching、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、体积渲染
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -429,17 +424,17 @@ map(p) 先保存原始位置 r，再把空间做反演 p = -4.0*p/dot(p,p)，这
 - 深读：[doc](../../../deep-generated/shaders/lsVXRh-Lightsaber_Duel.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：5 / 封顶，优先级 91
-- 整理质量：生成记录，待确认深度（reviewed_code_preview_failed）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_failed）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、纹理采样、体积渲染、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1，volume 1；预览 完整可预览
 
 **为什么读它**
 
-一个程序动画光剑对决 shader。它用 SDF 组合出两个卡通角色和光剑，通过手写姿态序列与简化 IK 驱动攻击/格挡循环，再用体积雾积分和光剑距离场生成红绿发光、接触闪光和夜景散射。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个程序动画光剑对决 shader。它用 SDF 组合出两个卡通角色和光剑，通过手写姿态序列与简化 IK 驱动攻击/格挡循环，再用体积雾积分和光剑距离场生成红绿发光、接触闪光和夜景散射。
 
 **做法拆解**
 
-这是单 Image pass，但源码规模很大。前半部分定义质量档位、体积雾、光剑颜色、SDF primitive、旋转/对齐矩阵和 StickmanData。角色由 egg/sphere/capsule/hex prism 等 SDF 组成，手脚、眼睛、嘴和光剑都有独立 deform/rotation。animateJedi、animateSith 用一系列 pose/hit/parry/whirling/forward 动作片段构成 9.5 秒循环，并通过简化 inverse kinematics 把手、身体和光剑方向对齐。 后半部分 colorDistanceField 把角色、地面和重复 hex 柱体放到场景里；rmAtmosphere 同时 sphere trace 表面和积分体积雾。每一步都会计算两把光剑到当前采样点的距离，距离越近发光越强；两把光剑接近时还有 contact light 增强。体积部分参考 Seb Hillaire 风格的 volumetric light integration，表面部分用光剑方向做局部照明。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/渲染与材质/体积渲染 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是单 Image pass，但源码规模很大。前半部分定义质量档位、体积雾、光剑颜色、SDF primitive、旋转/对齐矩阵和 StickmanData。角色由 egg/sphere/capsule/hex prism 等 SDF 组成，手脚、眼睛、嘴和光剑都有独立 deform/rotation。animateJedi、animateSith 用一系列 pose/hit/parry/whirling/forward 动作片段构成 9.5 秒循环，并通过简化 inverse kinematics 把手、身体和光剑方向对齐。 后半部分 colorDistanceField 把角色、地面和重复 hex 柱体放到场景里；rmAtmosphere 同时 sphere trace 表面和积分体积雾。每一步都会计算两把光剑到当前采样点的距离，距离越近发光越强；两把光剑接近时还有 contact light 增强。体积部分参考 Seb Hillaire 风格的 volumetric light integration，表面部分用光剑方向做局部照明。
 
 **独特亮点**
 
@@ -460,17 +455,13 @@ map(p) 先保存原始位置 r，再把空间做反演 p = -4.0*p/dot(p,p)，这
 - 历史 preview 对 volume texture/textureLod 支持不足，当前截图为失败样本；需在现有 volume 支持下重跑。
 - 作品包含 Star Wars/lightsaber 语境和外部 IP 指涉；适合作个人学习理解，不应进入训练素材池。
 
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/渲染与材质/体积渲染 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
-
 ### #971 Anatomy of an explosion / 体积爆炸入门 shader
 
 - 原站：https://www.shadertoy.com/view/Xss3DS
 - 深读：[doc](../../../deep-generated/shaders/Xss3DS-Anatomy_of_an_explosion.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_volume_explosion_bounding_sphere_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_volume_explosion_bounding_sphere_deep）
 - 技术标签：云、雾、烟与体积积分、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、曲线_线段距离、SDF_Raymarching、鼠标、纹理采样
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -508,7 +499,7 @@ map(p) 先保存原始位置 r，再把空间做反演 p = -4.0*p/dot(p,p)，这
 - 深读：[doc](../../../deep-generated/shaders/XtGGRt-Auroras.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、水体与海面、Value_Perlin_Simplex 噪声、反射_折射_Fresnel、体积渲染、可完整预览、依赖 Volume 资源
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -545,7 +536,7 @@ map(p) 先保存原始位置 r，再把空间做反演 p = -4.0*p/dot(p,p)，这
 - 深读：[doc](../../../deep-generated/shaders/lsSGzy-Flaring.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、纹理采样、Bloom_Glow、色调映射、Domain Warping、fBM_多层噪声、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -621,7 +612,7 @@ flare 不一定需要光线几何，径向坐标加 domain-warped FBM 就能形�
 - 深读：[doc](../../../deep-generated/shaders/4scGWj-Electro.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：2 / 教程，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_3）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3）
 - 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、Bloom_Glow、Blur_Gaussian_Bokeh、fBM_多层噪声、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -659,7 +650,7 @@ Electro 是一个横向电弧 glow shader。它用 3D simplex fBM 生成随时�
 - 深读：[doc](../../../deep-generated/shaders/XdfGz8-pyroclastic_explosion.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_pyroclastic_noise_displaced_sphere_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_pyroclastic_noise_displaced_sphere_deep）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -697,7 +688,7 @@ Pyroclastic 爆炸可从“球体 SDF + 噪声位移”开始。；噪声位移�
 - 深读：[doc](../../../deep-generated/shaders/4tB3zV-Promethean.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_inverted_volume_flame_particle_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_inverted_volume_flame_particle_deep）
 - 技术标签：云、雾、烟与体积积分、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、fBM_多层噪声、分形_空间折叠
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -735,7 +726,7 @@ Pyroclastic 爆炸可从“球体 SDF + 噪声位移”开始。；噪声位移�
 - 深读：[doc](../../../deep-generated/shaders/4tlSzl-Combustible_Voronoi.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、云、雾、烟与体积积分、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -773,7 +764,7 @@ Voronoi 不只适合做晶格，也能通过多层时间错动表现燃烧细胞
 - 深读：[doc](../../../deep-generated/shaders/wl2Gzc-Sparks_from_fire.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、2D 形状函数、mask 与抗锯齿、云、雾、烟与体积积分、曲线_线段距离、SDF_Raymarching、视频输入、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 
@@ -811,7 +802,7 @@ Image + Common。Common 提供 hash1_2、hash2_2、noise1_2、noise2_2，都是 
 - 深读：[doc](../../../deep-generated/shaders/lsySzd-Volumetric_explosion.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：4 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、键盘、麦克风_摄像头、纹理采样、Bloom_Glow
 - Pass/Input：pass image 1；input texture 2，keyboard 1；预览 视觉可预览
 
@@ -849,7 +840,7 @@ Image + Common。Common 提供 hash1_2、hash2_2、noise1_2、noise2_2，都是 
 - 深读：[doc](../../../deep-generated/shaders/MdfGRX-Hell.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：4 / 进阶，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、空间重复、镜像、折叠与分形距离估计、SDF_Raymarching、纹理采样、Bloom_Glow、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -887,7 +878,7 @@ Image + Common。Common 提供 hash1_2、hash2_2、noise1_2、noise2_2，都是 
 - 深读：[doc](../../../deep-generated/shaders/3XXSWS-3D_Fire_340_.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、Hash、随机、噪声与 fBM、SDF_Raymarching、Bloom_Glow、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -925,7 +916,7 @@ Image + Common。Common 提供 hash1_2、hash2_2、noise1_2、noise2_2，都是 
 - 深读：[doc](../../../deep-generated/shaders/Ms2BRz-Chain_Spell.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：4 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、空间重复、镜像、折叠与分形距离估计、SDF_Raymarching、鼠标、体积渲染、可完整预览、依赖键盘_鼠标交互、依赖 Volume 资源
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1000,7 +991,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 - 深读：[doc](../../../deep-generated/shaders/MslGRn-electron.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、解析几何求交、鼠标、fBM_多层噪声、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1037,7 +1028,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 - 深读：[doc](../../../deep-generated/shaders/ltXczj-Plasma_Waves.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：2 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、坐标系统、时间驱动与调色、曲线_线段距离、音乐 FFT、抗锯齿、Bloom_Glow、Hash_随机、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1074,7 +1065,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 - 深读：[doc](../../../deep-generated/shaders/7cjGRR-Blue_Red_Shiny_2.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、曲线_线段距离、SDF_Raymarching、Bloom_Glow、法线_阴影_AO、反射_折射_Fresnel、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1112,7 +1103,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 - 深读：[doc](../../../deep-generated/shaders/4tXXRn-Flame_in_the_wind.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：2 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_wind_flame_texture_fbm_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_wind_flame_texture_fbm_deep）
 - 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、曲线_线段距离、SDF_Raymarching、2D SDF 图形、纹理采样、Bloom_Glow、fBM_多层噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1188,7 +1179,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 - 深读：[doc](../../../deep-generated/shaders/MdX3zr-Flame.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：2 / 核心，优先级 87
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、流体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1225,7 +1216,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 - 深读：[doc](../../../deep-generated/shaders/MlKSWm-Sparks_drifting.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 87
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、云、雾、烟与体积积分、Value_Perlin_Simplex 噪声、可完整预览、反馈 Buffer、流体模拟、粒子系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1263,7 +1254,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 - 深读：[doc](../../../deep-generated/shaders/4lf3Rj-Hot_Shower.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 案例，优先级 87
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：星空、星云、行星与宇宙尺度、空间重复、镜像、折叠与分形距离估计、云、雾、烟与体积积分、SDF_Raymarching、纹理采样、Bloom_Glow、分形_空间折叠、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
@@ -1301,7 +1292,7 @@ p=abs(p)/dot(p,p)-c 这类分形迭代很适合生成火花、热风、粒子流
 - 深读：[doc](../../../deep-generated/shaders/4tcXRr-Alien_Core.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 87
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、纹理采样、Value_Perlin_Simplex 噪声、体积渲染
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1339,7 +1330,7 @@ map(p) 先用噪声扰动两个球壳距离，再用多条 max(abs(...)-s, abs(.
 - 深读：[doc](../../../deep-generated/shaders/cdV3DW-Electric_Eel_Universe.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：2 / 案例，优先级 87
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cylindrical_electric_light_trails_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cylindrical_electric_light_trails_deep）
 - 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、Bloom_Glow、色调映射、分形_空间折叠、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1377,7 +1368,7 @@ map(p) 先用噪声扰动两个球壳距离，再用多条 max(abs(...)-s, abs(.
 - 深读：[doc](../../../deep-generated/shaders/4slGz4-Demo_-_Volumetric_Lines.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：4 / 进阶，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_audio_volumetric_lines_restricted）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_audio_volumetric_lines_restricted）
 - 技术标签：音频、鼠标、键盘与交互控制、相机射线与解析几何求交、曲线_线段距离、音乐 FFT、Bloom_Glow、Hash_随机、Value_Perlin_Simplex 噪声、次表面散射
 - Pass/Input：pass image 1；input music 1；预览 完整可预览
 
@@ -1415,7 +1406,7 @@ map(p) 先用噪声扰动两个球壳距离，再用多条 max(abs(...)-s, abs(.
 - 深读：[doc](../../../deep-generated/shaders/4ttGWM-301_s_Fire_Shader_-_Remix_3.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：2 / 核心，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、曲线_线段距离、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1453,7 +1444,7 @@ map(p) 先用噪声扰动两个球壳距离，再用多条 max(abs(...)-s, abs(.
 - 深读：[doc](../../../deep-generated/shaders/lt2fDz-Torus_Thingy_8.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、坐标系统、时间驱动与调色、曲线_线段距离、SDF_Raymarching、Bloom_Glow、体积渲染、可完整预览、依赖 Volume 资源
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1491,7 +1482,7 @@ vec2(length(p.xy)-R, p.z) 是 torus 类 SDF 的核心截面变换。；对截面
 - 深读：[doc](../../../deep-generated/shaders/4djXzz-Topologica.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、云、雾、烟与体积积分、鼠标、Bloom_Glow、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1529,7 +1520,7 @@ vec2(length(p.xy)-R, p.z) 是 torus 类 SDF 的核心截面变换。；对截面
 - 深读：[doc](../../../deep-generated/shaders/XtBXW3-Rainbow_Laser_Beam.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：1 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染、曲线_线段距离、Bloom_Glow、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1567,7 +1558,7 @@ vec2(length(p.xy)-R, p.z) 是 torus 类 SDF 的核心截面变换。；对截面
 - 深读：[doc](../../../deep-generated/shaders/lcKGRc-Bim_Boom_Bam.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_explosion_atlas_gyroid_sprite_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_explosion_atlas_gyroid_sprite_deep）
 - 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、曲线_线段距离、SDF_Raymarching、纹理采样、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1605,7 +1596,7 @@ Bim Boom Bam 是一个程序爆炸 atlas generator。它把屏幕分成多个 ce
 - 深读：[doc](../../../deep-generated/shaders/XsjXRm-Plasma_Globe.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 85
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、相机射线与解析几何求交、曲线_线段距离、SDF_Raymarching、鼠标、纹理采样、Bloom_Glow、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

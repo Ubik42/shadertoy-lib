@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 576
+        "count": 577
       },
       {
         "id": "raymarching-sdf",
@@ -497,7 +497,7 @@
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 135
+        "count": 136
       },
       {
         "id": "visual-composition",

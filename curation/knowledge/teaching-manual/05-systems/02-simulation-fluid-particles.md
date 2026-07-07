@@ -35,14 +35,14 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果 | 已深读，可直接学习（reviewed_visual_and_code） | [SH18] Humanity 是一个程序化水体或海面效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、fractal iteration /… | [doc](../../../deep-generated/shaders/XttcWn-_SH18_Humanity.md) |
-| #917 3D Water Box / 程序化水体或海面效果 | 已深读，可直接学习（reviewed_visual_and_code） | 3D Water Box 是一个程序化水体或海面效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、volumetric rendering、lighting / m… | [doc](../../../deep-generated/shaders/dscfRf-3D_Water_Box.md) |
-| #304 Wave Propagation Effect / 经典二维水波传播示例 | 已深读，可直接学习（reviewed_visual_and_code） | 一个经典二维水波传播示例。两个 buffer 交替保存波场高度，用中心像素和四邻域执行离散波方程，并通过鼠标或自动雨滴注入扰动；最终 pass 根据高度梯度偏移背景纹理并叠加简单光照。 | [doc](../../../deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md) |
-| #621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader | 已深读，可直接学习（reviewed_visual_and_code） | SPH 粒子各向异性液体重建 shader。它用多 buffer 保存粒子、密度、力和协方差，把每个粒子重建成沿局部协方差拉伸的椭球，再通过密度法线、折射、吸收和 cubemap 反射得到透明液体表面。 | [doc](../../../deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md) |
-| #682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作... | 已深读，可直接学习（reviewed_visual_and_code） | Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的基础案例。它不依赖外部纹理，只依赖反馈顺序和鼠标输入；复刻时优先保留状态打包、三次 solver 推进和鼠标 trail … | [doc](../../../deep-generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md) |
-| #722 Biological Particles / 高度压缩的多缓冲生态模拟 | 已深读，可直接学习（reviewed_visual_and_code_simulation） | Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 feedback buffer 把“速度场、粒子传播、激素扩散、受力反馈”串成闭环，因此视觉会从自由粒子演化出类似细胞群落的竞争边界。知识库里应把它标成 s… | [doc](../../../deep-generated/shaders/3tBGzh-Biological_Particles.md) |
-| #771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模... | 已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_3_simulation） | Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把水流模型压缩在 256x256 高度图上，通过四方向 outflow 做湖泊和河流传播，再把模拟结果作为 heightfield 渲染。对知识库来说，… | [doc](../../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md) |
-| #855 The Chaos Factory / 太空、星云或天体视觉效果 | 已深读，可直接学习（reviewed_visual_and_code） | The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、fractal iteration / foldin… | [doc](../../../deep-generated/shaders/XfdyRX-The_Chaos_Factory.md) |
+| #925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | [SH18] Humanity 是一个程序化水体或海面效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、fractal iteration /… | [doc](../../../deep-generated/shaders/XttcWn-_SH18_Humanity.md) |
+| #917 3D Water Box / 程序化水体或海面效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 3D Water Box 是一个程序化水体或海面效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、volumetric rendering、lighting / m… | [doc](../../../deep-generated/shaders/dscfRf-3D_Water_Box.md) |
+| #304 Wave Propagation Effect / 经典二维水波传播示例 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个经典二维水波传播示例。两个 buffer 交替保存波场高度，用中心像素和四邻域执行离散波方程，并通过鼠标或自动雨滴注入扰动；最终 pass 根据高度梯度偏移背景纹理并叠加简单光照。 | [doc](../../../deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md) |
+| #621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | SPH 粒子各向异性液体重建 shader。它用多 buffer 保存粒子、密度、力和协方差，把每个粒子重建成沿局部协方差拉伸的椭球，再通过密度法线、折射、吸收和 cubemap 反射得到透明液体表面。 | [doc](../../../deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md) |
+| #682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作... | 已深读，建议二次审计（reviewed_visual_and_code） | Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的基础案例。它不依赖外部纹理，只依赖反馈顺序和鼠标输入；复刻时优先保留状态打包、三次 solver 推进和鼠标 trail … | [doc](../../../deep-generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md) |
+| #722 Biological Particles / 高度压缩的多缓冲生态模拟 | 已深读，建议二次审计（reviewed_visual_and_code_simulation） | Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 feedback buffer 把“速度场、粒子传播、激素扩散、受力反馈”串成闭环，因此视觉会从自由粒子演化出类似细胞群落的竞争边界。知识库里应把它标成 s… | [doc](../../../deep-generated/shaders/3tBGzh-Biological_Particles.md) |
+| #771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模... | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3_simulation） | Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把水流模型压缩在 256x256 高度图上，通过四方向 outflow 做湖泊和河流传播，再把模拟结果作为 heightfield 渲染。对知识库来说，… | [doc](../../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md) |
+| #855 The Chaos Factory / 太空、星云或天体视觉效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、fractal iteration / foldin… | [doc](../../../deep-generated/shaders/XfdyRX-The_Chaos_Factory.md) |
 
 ### 横向比较顺序
 
@@ -52,6 +52,17 @@
 - 体素、网格遍历与离散空间：1 个。先读 #923 Towers of Life / 把 Conway's Game of Life 历史堆叠成三维...，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 云、雾、烟与体积积分：1 个。先读 #717 Volumetric 3D fluid / 太空、星云或天体视觉效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
+### 下一批二次审计重点
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作... | 已深读，建议二次审计（reviewed_visual_and_code） | Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的基础案例。它不依赖外部纹理，只依赖反馈顺序和鼠标输入；复刻时优先保留状态打包、三次 solver 推进和鼠标 trail … | [doc](../../../deep-generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md) |
+| #722 Biological Particles / 高度压缩的多缓冲生态模拟 | 已深读，建议二次审计（reviewed_visual_and_code_simulation） | Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 feedback buffer 把“速度场、粒子传播、激素扩散、受力反馈”串成闭环，因此视觉会从自由粒子演化出类似细胞群落的竞争边界。知识库里应把它标成 s… | [doc](../../../deep-generated/shaders/3tBGzh-Biological_Particles.md) |
+| #771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模... | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3_simulation） | Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把水流模型压缩在 256x256 高度图上，通过四方向 outflow 做湖泊和河流传播，再把模拟结果作为 heightfield 渲染。对知识库来说，… | [doc](../../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md) |
+| #923 Towers of Life / 把 Conway's Game of Life 历史堆叠成三维... | 已深读，建议二次审计（reviewed_visual_and_code_towers_of_life_keyboard_feedback） | Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔的 shader。Buffer B 控制 tick/reset，Buffer A 用 bit packing 保存 64x64 棋盘和… | [doc](../../../deep-generated/shaders/MsXfRH-Towers_of_Life.md) |
+| #304 Wave Propagation Effect / 经典二维水波传播示例 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个经典二维水波传播示例。两个 buffer 交替保存波场高度，用中心像素和四邻域执行离散波方程，并通过鼠标或自动雨滴注入扰动；最终 pass 根据高度梯度偏移背景纹理并叠加简单光照。 | [doc](../../../deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md) |
+| #215 Multistep Fluid Simulation / 多步二维不可压流体模拟 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个多步二维不可压流体模拟 shader。它用 RK4 回溯平流速度/密度，计算散度，用预计算多步压力求解逼近 Poisson 解，再减去压力梯度生成无散度速度场，可用鼠标移动障碍观察尾流和涡街。 | [doc](../../../deep-generated/shaders/MdSczK-Multistep_Fluid_Simulation.md) |
+
 本章学习目标：学习如何把状态压进纹理，在 GPU 上推进动态系统。
 
 ## 本章技术分布
@@ -60,7 +71,7 @@
 - 难度范围：3-5
 - 角色结构：进阶 18，参考 17，核心 16，教程 7，封顶 2
 - 预览能力：完整可预览 39，视觉可预览 18，媒体缺失 3
-- 整理质量：已深读 60，结构化草稿 0，其他生成/未知 0
+- 整理质量：初次深读 60，二次复查 28，二次审计候选 60
 
 高频辅助技术：
 
@@ -115,7 +126,7 @@
 - 深读：[doc](../../../deep-generated/shaders/XttcWn-_SH18_Humanity.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 封顶，优先级 98
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：星空、星云、行星与宇宙尺度、多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、云、雾、烟与体积积分、SDF_Raymarching、键盘、音乐 FFT、Bloom_Glow
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 15，keyboard 2，musicstream 1；预览 媒体缺失
 
@@ -153,7 +164,7 @@
 - 深读：[doc](../../../deep-generated/shaders/dscfRf-3D_Water_Box.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 97
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、体素、网格遍历与离散空间、水体与海面、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、Cubemap、键盘、麦克风_摄像头
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 6，cubemap 1，keyboard 1；预览 视觉可预览
 
@@ -191,7 +202,7 @@
 - 深读：[doc](../../../deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：3 / 教程，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、鼠标、纹理采样、Hash_随机、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass buffer 2，image 1；input buffer 5，texture 1；预览 完整可预览
 
@@ -229,7 +240,7 @@ A/B ping-pong 比单 buffer 更直观，适合教学和调试波场。；波场�
 - 深读：[doc](../../../deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、体素、网格遍历与离散空间、体素_网格遍历、Cubemap、键盘、麦克风_摄像头、法线_阴影_AO
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 8，cubemap 1，keyboard 1；预览 视觉可预览
 
@@ -267,7 +278,7 @@ Common 里把 3D 体素网格切片编码到 2D buffer，定义 Particle、pack/
 - 深读：[doc](../../../deep-generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、鼠标、分形_空间折叠、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 4，image 1；input buffer 6；预览 完整可预览
 
@@ -305,7 +316,7 @@ Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的
 - 深读：[doc](../../../deep-generated/shaders/3tBGzh-Biological_Particles.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_simulation）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_simulation）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、麦克风_摄像头、鼠标、纹理采样、Blur_Gaussian_Bokeh、Hash_随机
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 20；预览 完整可预览
 
@@ -343,7 +354,7 @@ Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 f
 - 深读：[doc](../../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_3_simulation）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3_simulation）
 - 技术标签：水体与海面、高度场追踪：海面、地形与单值表面、多 Pass 管线、反馈 Buffer 与时间累积、地形、山谷、沙漠与自然场景、解析几何求交、高度场追踪、SDF_Raymarching、鼠标
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 9，texture 1；预览 完整可预览
 
@@ -381,7 +392,7 @@ Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把
 - 深读：[doc](../../../deep-generated/shaders/XfdyRX-The_Chaos_Factory.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、麦克风_摄像头、音乐 FFT、纹理采样、分形_空间折叠
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 6，texture 1；预览 完整可预览
 
@@ -419,7 +430,7 @@ The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构�
 - 深读：[doc](../../../deep-generated/shaders/MsXfRH-Towers_of_Life.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 教程，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_towers_of_life_keyboard_feedback）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_towers_of_life_keyboard_feedback）
 - 技术标签：体素、网格遍历与离散空间、多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、体素_网格遍历、键盘、鼠标、纹理采样、Hash_随机
 - Pass/Input：pass buffer 2，image 1；input buffer 5，keyboard 2；预览 视觉可预览
 
@@ -457,7 +468,7 @@ Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔
 - 深读：[doc](../../../deep-generated/shaders/MdSczK-Multistep_Fluid_Simulation.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、鼠标、体积渲染、可完整预览、依赖键盘_鼠标交互、流体模拟、多 Pass 管线
 - Pass/Input：pass buffer 4，image 1；input buffer 9；预览 完整可预览
 
@@ -495,7 +506,7 @@ Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔
 - 深读：[doc](../../../deep-generated/shaders/XtdSDn-SmoothLife_L_.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 教程，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、曲线_线段距离、键盘、鼠标、纹理采样、Hash_随机、Voronoi_Cellular
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1，texture 1；预览 视觉可预览
 
@@ -533,7 +544,7 @@ Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔
 - 深读：[doc](../../../deep-generated/shaders/wlG3RW-Volumetric_3D_fluid.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、体素_网格遍历、Cubemap、键盘、鼠标
 - Pass/Input：pass common 1，cubemap 1，image 1；input cubemap 3，keyboard 1；预览 视觉可预览
 
@@ -571,7 +582,7 @@ Volumetric 3D fluid 是一个太空、星云或天体视觉效果。代码结构
 - 深读：[doc](../../../deep-generated/shaders/WdBGDm-Everything_s_A_Caustic.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sound_simulation）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sound_simulation）
 - 技术标签：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、鼠标、音乐 FFT、Sound Pass 合成声音
 - Pass/Input：pass buffer 4，image 1，sound 1；input buffer 12；预览 完整可预览
 
@@ -609,7 +620,7 @@ Everything's A Caustic 是一个“流体场驱动焦散”的多 pass shader。
 - 深读：[doc](../../../deep-generated/shaders/WtBcDG-My_virtual_slime_molds.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_simulation）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_simulation）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、麦克风_摄像头、鼠标、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4；预览 完整可预览
 
@@ -647,7 +658,7 @@ My virtual slime molds 是一个二维黏菌反馈系统：粒子被编码在像
 - 深读：[doc](../../../deep-generated/shaders/tlX3zs-Lattice_Reaction.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_simulation）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_simulation）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、高度场追踪、SDF_Raymarching、鼠标、Bloom_Glow、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 4，image 1；input buffer 5；预览 完整可预览
 
@@ -685,7 +696,7 @@ Lattice Reaction 是一个短代码但结构清晰的多 pass 反应扩散样本
 - 深读：[doc](../../../deep-generated/shaders/WdyGzy-Lattice_Boltzmann_.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、鼠标、纹理采样、Bloom_Glow、法线_阴影_AO、可完整预览
 - Pass/Input：pass buffer 4，image 1；input buffer 8，texture 1；预览 完整可预览
 
@@ -723,7 +734,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 - 深读：[doc](../../../deep-generated/shaders/MdXBD8-physics_engine.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、相机射线与解析几何求交、解析几何求交、SDF_Raymarching、纹理采样、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass buffer 4，image 1；input buffer 14，texture 1；预览 完整可预览
 
@@ -760,7 +771,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 - 深读：[doc](../../../deep-generated/shaders/Wt2BR1-Emergence_of_life.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪、Cubemap、键盘、麦克风_摄像头、纹理采样、法线_阴影_AO、体积渲染
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 9，keyboard 2，texture 2，cubemap 1；预览 视觉可预览
 
@@ -797,7 +808,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 - 深读：[doc](../../../deep-generated/shaders/Mstczn-Satin_Flow.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、法线、阴影、AO 与基础光照、曲线_线段距离、高度场追踪、键盘、抗锯齿、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 12，keyboard 1；预览 视觉可预览
 
@@ -834,7 +845,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 - 深读：[doc](../../../deep-generated/shaders/XlsBDf-Fluid_solver.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：3 / 教程，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_simulation）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_simulation）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、Hash_随机、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -872,7 +883,7 @@ Fluid solver 是一个压缩到单 buffer 的流体模拟参考。它不追求�
 - 深读：[doc](../../../deep-generated/shaders/MstGWX-Drippy_Room.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 教程，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_feedback_water_room）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_feedback_water_room）
 - 技术标签：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、相机射线与解析几何求交、解析几何求交、高度场追踪、SDF_Raymarching、纹理采样
 - Pass/Input：pass buffer 1，image 1；input texture 3，buffer 2；预览 完整可预览
 
@@ -910,7 +921,7 @@ Fluid solver 是一个压缩到单 buffer 的流体模拟参考。它不追求�
 - 深读：[doc](../../../deep-generated/shaders/MsscD4-Viscous_Fingering_vs_Dual_Vortex.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 教程，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_feedback_cellular_fluid）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_feedback_cellular_fluid）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、Hash、随机、噪声与 fBM、鼠标、纹理采样、Domain Warping、Value_Perlin_Simplex 噪声、Voronoi_Cellular
 - Pass/Input：pass buffer 2，image 1；input buffer 3，texture 1；预览 完整可预览
 
@@ -948,7 +959,7 @@ Fluid solver 是一个压缩到单 buffer 的流体模拟参考。它不追求�
 - 深读：[doc](../../../deep-generated/shaders/MdGBWG-Global_Wind_Circulation.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、星空、星云、行星与宇宙尺度、Blur_Gaussian_Bokeh、Hash_随机、可完整预览、流体模拟、多 Pass 管线
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 7；预览 完整可预览
 
@@ -986,7 +997,7 @@ Buffer A 存储 1-bit 海陆地图，数据由压缩位图和调色板解码。B
 - 深读：[doc](../../../deep-generated/shaders/MlVfDR-Fluid_Mosaic.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_fluid_voronoi_mosaic_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fluid_voronoi_mosaic_deep）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、音频、鼠标、键盘与交互控制、曲线_线段距离、鼠标、音乐 FFT、Voronoi_Cellular、依赖音频
 - Pass/Input：pass buffer 4，image 1；input buffer 12，musicstream 1；预览 媒体缺失
 
@@ -1024,7 +1035,7 @@ Buffer A 存储 1-bit 海陆地图，数据由压缩位图和调色板解码。B
 - 深读：[doc](../../../deep-generated/shaders/ltjBzK-Squishy_balls.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、半透明、次表面散射与有机材质、解析几何求交、SDF_Raymarching、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1062,7 +1073,7 @@ Squishy balls 是一个把简化物理状态写进 feedback buffer，再用 SDF 
 - 深读：[doc](../../../deep-generated/shaders/4tGfDW-Chimera_s_Breath.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、鼠标、体积渲染、可完整预览、依赖键盘_鼠标交互、反馈 Buffer、流体模拟
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 6；预览 完整可预览
 
@@ -1100,7 +1111,7 @@ curl 存 alpha 通道，可以在同一个速度 buffer 中携带旋度信息。
 - 深读：[doc](../../../deep-generated/shaders/ldd3DB-Interactive_Shoal_of_fish.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、麦克风_摄像头、鼠标、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1138,7 +1149,7 @@ Common 里定义基础常量，Buffer A 保存每条鱼的位置和速度。每�
 - 深读：[doc](../../../deep-generated/shaders/Xst3Dj-Viscous_Fingering.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、键盘、纹理采样、Value_Perlin_Simplex 噪声、Voronoi_Cellular、法线_阴影_AO、依赖外部媒体
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1，texture 1；预览 视觉可预览
 
@@ -1176,7 +1187,7 @@ Buffer A 是连续元胞自动机反馈。每个像素保存三通道状态，�
 - 深读：[doc](../../../deep-generated/shaders/4dG3R1-2D_Cloth.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：3 / 教程，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mit）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_mit）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、Hash_随机、可完整预览、反馈 Buffer、多 Pass 管线
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1213,7 +1224,7 @@ Buffer A 是连续元胞自动机反馈。每个像素保存三通道状态，�
 - 深读：[doc](../../../deep-generated/shaders/fsjyR3-Lover.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、Blur_Gaussian_Bokeh、fBM_多层噪声、Hash_随机
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 14；预览 完整可预览
 
@@ -1251,7 +1262,7 @@ Shadertoy 可以把每个像素当作一个粒子，利用 _12/_21 做粒子 id 
 - 深读：[doc](../../../deep-generated/shaders/cl23Wt-Curling_Smoke.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、云、雾、烟与体积积分、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
@@ -1288,7 +1299,7 @@ curl noise 可以由标量噪声的二维偏导组合得到，适合做不会快
 - 深读：[doc](../../../deep-generated/shaders/MstXWS-Raymarched_reaction-diffusion.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、纹理采样、Blur_Gaussian_Bokeh、fBM_多层噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1326,7 +1337,7 @@ Raymarched reaction-diffusion 可作为“2D 模拟纹理驱动 3D SDF”的清�
 - 深读：[doc](../../../deep-generated/shaders/WdtXzs-Lava_blaster.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、火焰、极光、闪电、等离子与能量线、云、雾、烟与体积积分、SDF_Raymarching、键盘、麦克风_摄像头、音乐 FFT、Bloom_Glow
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 10，keyboard 1；预览 视觉可预览
 
@@ -1364,7 +1375,7 @@ Lava blaster 是一个流体、烟雾或粒子类动态效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/ldy3zK-Gravitational_waves.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_wave_feedback_blackholes）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_wave_feedback_blackholes）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、星空、星云、行星与宇宙尺度、反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪、鼠标、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1402,7 +1413,7 @@ Lava blaster 是一个流体、烟雾或粒子类动态效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/ttBcWm-Everflow.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、麦克风_摄像头、音乐 FFT、Hash_随机
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 5，cubemap 1，musicstream 1；预览 媒体缺失
 
@@ -1440,7 +1451,7 @@ Everflow 是一个程序化水体或海面效果。代码结构属于 multi-buff
 - 深读：[doc](../../../deep-generated/shaders/lld3z8-Dynamical_Flame.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、麦克风_摄像头、音乐 FFT
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2，keyboard 1；预览 视觉可预览
 
@@ -1478,7 +1489,7 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/WlVyRV-Dry_ice_2.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 封顶，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 7；预览 完整可预览
 
@@ -1516,7 +1527,7 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/ts33DS-Branching_Paths.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、高度场追踪、法线_阴影_AO、可完整预览、反馈 Buffer、多 Pass 管线、粒子系统
 - Pass/Input：pass buffer 4，image 1；input buffer 5；预览 完整可预览
 
@@ -1553,7 +1564,7 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/3ty3Dy-Crowdy_waves_2.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、高度场追踪、键盘、鼠标、Hash_随机、Voronoi_Cellular、依赖外部媒体
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 10，keyboard 3；预览 视觉可预览
 
@@ -1591,7 +1602,7 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/XsG3z1-Reaction_Diffusion_-_2_Pass.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、可完整预览、反馈 Buffer、流体模拟、多 Pass 管线
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1629,7 +1640,7 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/4sKGWw-Bloody.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、高度场追踪：海面、地形与单值表面、SDF_Raymarching、麦克风_摄像头、鼠标、音乐 FFT、视频输入
 - Pass/Input：pass buffer 2，image 1；input buffer 5，video 1；预览 完整可预览
 
@@ -1667,7 +1678,7 @@ Bloody 可以作为“外部媒体驱动的 2D 波动方程，再提升成 3D �
 - 深读：[doc](../../../deep-generated/shaders/Mtc3Dj-Vein_Melter.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、麦克风_摄像头、音乐 FFT、纹理采样
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2，keyboard 1；预览 视觉可预览
 
@@ -1705,7 +1716,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/4sK3RD-Rock-Paper-Scissor-4D.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、鼠标、纹理采样、Blur_Gaussian_Bokeh、Domain Warping、可完整预览、依赖外部媒体
 - Pass/Input：pass buffer 4，image 1；input buffer 11，texture 2；预览 完整可预览
 
@@ -1743,7 +1754,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/MldXWX-curtain_and_ball.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、相机射线与解析几何求交、解析几何求交、体素_网格遍历、纹理采样、法线_阴影_AO、可完整预览、依赖外部媒体
 - Pass/Input：pass buffer 4，image 1；input buffer 5，texture 1；预览 完整可预览
 
@@ -1781,7 +1792,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/4sGSDw-Sinuous.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass buffer 2，image 1；input buffer 4，texture 1；预览 完整可预览
 
@@ -1819,7 +1830,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/MdG3Dd-Synaptic.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、纹理采样、Hash_随机、体积渲染、可完整预览、依赖外部媒体
 - Pass/Input：pass buffer 2，image 1；input buffer 4，texture 1；预览 完整可预览
 
@@ -1857,7 +1868,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/wdGSzw-Sand_Rain.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、纹理采样、视频输入、分形_空间折叠、Hash_随机、可完整预览、依赖外部媒体
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1，video 1；预览 完整可预览
 
@@ -1895,7 +1906,7 @@ Shadertoy 没有粒子数组时，可把每个粒子存在 buffer 像素里，�
 - 深读：[doc](../../../deep-generated/shaders/Xs2cRD-maze_worms_graffitis_3c.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、可完整预览、反馈 Buffer、多 Pass 管线
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1933,7 +1944,7 @@ Shadertoy 没有粒子数组时，可把每个粒子存在 buffer 像素里，�
 - 深读：[doc](../../../deep-generated/shaders/ld3GWS-Magic_Particles_Multi-Pass.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、纹理采样、Blur_Gaussian_Bokeh、Hash_随机、反射_折射_Fresnel
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1971,7 +1982,7 @@ Shadertoy 没有粒子数组时，可把每个粒子存在 buffer 像素里，�
 - 深读：[doc](../../../deep-generated/shaders/ttB3Rt-Waving_particle_surface.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_3）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_3）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、火焰、极光、闪电、等离子与能量线、音乐 FFT、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 4；预览 完整可预览
 
@@ -2009,7 +2020,7 @@ Shadertoy 没有粒子数组时，可把每个粒子存在 buffer 像素里，�
 - 深读：[doc](../../../deep-generated/shaders/wdBGWG-FFT_Fluid.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、SDF_Raymarching、键盘、音乐 FFT、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 6，keyboard 2；预览 视觉可预览
 
@@ -2047,7 +2058,7 @@ FFT Fluid 是一个太空、星云或天体视觉效果。代码结构属于 mul
 - 深读：[doc](../../../deep-generated/shaders/MdKXRy-single_pass_CFD.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_rotational_self_advection_cfd）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_rotational_self_advection_cfd）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、键盘、麦克风_摄像头、纹理采样、Blur_Gaussian_Bokeh、分形_空间折叠、Hash_随机、反射_折射_Fresnel
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2，keyboard 1；预览 视觉可预览
 
@@ -2085,7 +2096,7 @@ FFT Fluid 是一个太空、星云或天体视觉效果。代码结构属于 mul
 - 深读：[doc](../../../deep-generated/shaders/XddSRX-Suture_Fluid.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、键盘、麦克风_摄像头、鼠标、纹理采样、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1，texture 1；预览 视觉可预览
 
@@ -2123,7 +2134,7 @@ FFT Fluid 是一个太空、星云或天体视觉效果。代码结构属于 mul
 - 深读：[doc](../../../deep-generated/shaders/XdcGW2-strange_fluid.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、鼠标、Hash_随机、可完整预览、依赖键盘_鼠标交互、反馈 Buffer、流体模拟、多 Pass 管线
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -2161,7 +2172,7 @@ Buffer A 是整个状态模拟。step_simulation 读取当前像素值 val，先
 - 深读：[doc](../../../deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_expansive_reaction_diffusion）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_expansive_reaction_diffusion）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、鼠标、纹理采样、Blur_Gaussian_Bokeh、Domain Warping、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 4，image 1；input buffer 8，texture 2；预览 完整可预览
 
@@ -2199,7 +2210,7 @@ Buffer A 是整个状态模拟。step_simulation 读取当前像素值 val，先
 - 深读：[doc](../../../deep-generated/shaders/tsKXR3-Multiscale_MIP_Fluid.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_multiscale_mip_fluid）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_multiscale_mip_fluid）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、麦克风_摄像头、鼠标、纹理采样、Blur_Gaussian_Bokeh、Hash_随机、法线_阴影_AO
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 12；预览 完整可预览
 
@@ -2237,7 +2248,7 @@ textureLod + mipmap 可以把同一局部 kernel 扩展成多尺度分析。；t
 - 深读：[doc](../../../deep-generated/shaders/MsGSRd-spilled.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_rotational_feedback_fluid）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_rotational_feedback_fluid）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、高度场追踪、键盘、麦克风_摄像头、纹理采样、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2，keyboard 1；预览 视觉可预览
 
@@ -2275,7 +2286,7 @@ textureLod + mipmap 可以把同一局部 kernel 扩展成多尺度分析。；t
 - 深读：[doc](../../../deep-generated/shaders/WdVXWy-molten_bismuth.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积、Cubemap、键盘、鼠标、纹理采样、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，texture 2，cubemap 1，keyboard 1；预览 视觉可预览
 
@@ -2313,7 +2324,7 @@ textureLod + mipmap 可以把同一局部 kernel 扩展成多尺度分析。；t
 - 深读：[doc](../../../deep-generated/shaders/ssjyWc-Lover_2.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 84
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、键盘、麦克风_摄像头、Value_Perlin_Simplex 噪声、依赖外部媒体
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 14，keyboard 1；预览 视觉可预览
 
@@ -2351,7 +2362,7 @@ Common 定义 texture 访问宏 A/B/C/D、高斯核 G1/G2、heart 目标函数�
 - 深读：[doc](../../../deep-generated/shaders/WtfyDj-Paint_streams.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 83
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_conservative_paint_streams_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_conservative_paint_streams_deep）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、曲线_线段距离、麦克风_摄像头、鼠标、纹理采样、Voronoi_Cellular、法线_阴影_AO、体积渲染
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 6；预览 完整可预览
 

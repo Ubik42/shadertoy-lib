@@ -35,14 +35,14 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #305 Input - Sound / Shadertoy 声音输入教学 shader | 已深读，可直接学习（reviewed_visual_and_code_audio_contract） | 一个 Shadertoy 声音输入教学 shader。它读取 512x2 音频纹理的第一行作为 FFT 频谱、第二行作为 waveform，并把频谱转成彩色竖条，把 waveform 叠成白色曲线。适合学习 Shadertoy 音频输入契… | [doc](../../../deep-generated/shaders/Xds3Rr-Input_-_Sound.md) |
-| #602 Synthwave song (sound) / 完整 GPU synthwave 音画 demo | 已深读，可直接学习（reviewed_visual_and_code） | 一个完整 GPU synthwave 音画 demo。音频部分在 Common 中手写鼓、bass、pad、lead、riser 和编曲结构；画面部分按乐曲阶段切换 synthwave 网格太阳和跑车场景，并让 kick/snare/ar… | [doc](../../../deep-generated/shaders/NddSzl-Synthwave_song_sound_.md) |
-| #949 My First Shader Sound / 完整的 shader sound 示例 | 已深读，可直接学习（reviewed_visual_and_code_shader_sound） | 一个完整的 shader sound 示例。Image pass 用 144 BPM 驱动重复 hex 几何的呼吸动画，Sound pass 用 GLSL 直接合成鼓、贝斯、lead、pad 和噪声效果，并通过宏编排成循环音乐。 | [doc](../../../deep-generated/shaders/MtGSWc-My_First_Shader_Sound.md) |
-| #760 Music - Always With Me / Music - Always With Me 的价值在两个方向 | 已深读，可直接学习（reviewed_visual_and_code_sound_fanart_rights_sensitive） | Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SVG/Bezier 图像打包成 GLSL 常量数组并用 SDF 抗锯齿重绘”；音频上展示“如何不用外部音频，仅用乐谱数组和物理近似钢琴模型生成完整音乐”… | [doc](../../../deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md) |
-| #417 Techno Song (sound) / GPU techno song + 可视化界面 | 已深读，可直接学习（reviewed_visual_and_code_sound_limited） | 一个 GPU techno song + 可视化界面。Common 中实现鼓、贝斯、琶音、lead、verse/drop/chorus 编排，Sound pass 输出整首歌，Image pass 绘制唱盘、pad 和波形作为音乐 UI；… | [doc](../../../deep-generated/shaders/sls3WM-Techno_Song_sound_.md) |
-| #766 The Sanctuary / “氛围音乐驱动视觉”的代表样本 | 已深读，可直接学习（reviewed_visual_and_code_sanctuary_sound_texture） | 一个“氛围音乐驱动视觉”的代表样本。视觉侧是中等复杂度 SDF 室内空间和 triplanar 纹理，音频侧则有清晰的乐器、音阶、合唱、鼓和 echo 结构，适合作为 sound pass 支持能力的重点参考。 | [doc](../../../deep-generated/shaders/4ddfWX-The_Sanctuary.md) |
-| #928 Cell / 受音乐频段驱动的有机细胞管线 shader | 已深读，可直接学习（reviewed_visual_and_code_cell_restricted_music） | Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复空间中生成 16 段噪声折线，用音频 FFT 控制线段半径，再通过 raymarch、bump map、AO、厚度式 SSS、cubemap 反射和雾化生成暖色半透明细胞… | [doc](../../../deep-generated/shaders/Xdl3R4-Cell.md) |
-| #129 sound - acid jam / 完整的 Shadertoy Sound pass acid t... | 已深读，可直接学习（reviewed_visual_and_code_sound_pass_acid_synth_deep） | 一个完整的 Shadertoy Sound pass acid techno 小合成器。Sound 端用纯 GLSL 生成 303 风格低音线、909 倾向底鼓、开镲、噪声特效和带 echo 的高音线；Image 端用 SDF 按钮、旋钮… | [doc](../../../deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) |
+| #305 Input - Sound / Shadertoy 声音输入教学 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_audio_contract） | 一个 Shadertoy 声音输入教学 shader。它读取 512x2 音频纹理的第一行作为 FFT 频谱、第二行作为 waveform，并把频谱转成彩色竖条，把 waveform 叠成白色曲线。适合学习 Shadertoy 音频输入契… | [doc](../../../deep-generated/shaders/Xds3Rr-Input_-_Sound.md) |
+| #602 Synthwave song (sound) / 完整 GPU synthwave 音画 demo | 已深读，建议二次审计（reviewed_visual_and_code） | 一个完整 GPU synthwave 音画 demo。音频部分在 Common 中手写鼓、bass、pad、lead、riser 和编曲结构；画面部分按乐曲阶段切换 synthwave 网格太阳和跑车场景，并让 kick/snare/ar… | [doc](../../../deep-generated/shaders/NddSzl-Synthwave_song_sound_.md) |
+| #949 My First Shader Sound / 完整的 shader sound 示例 | 已深读，建议二次审计（reviewed_visual_and_code_shader_sound） | 一个完整的 shader sound 示例。Image pass 用 144 BPM 驱动重复 hex 几何的呼吸动画，Sound pass 用 GLSL 直接合成鼓、贝斯、lead、pad 和噪声效果，并通过宏编排成循环音乐。 | [doc](../../../deep-generated/shaders/MtGSWc-My_First_Shader_Sound.md) |
+| #760 Music - Always With Me / Music - Always With Me 的价值在两个方向 | 已深读，建议二次审计（reviewed_visual_and_code_sound_fanart_rights_sensitive） | Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SVG/Bezier 图像打包成 GLSL 常量数组并用 SDF 抗锯齿重绘”；音频上展示“如何不用外部音频，仅用乐谱数组和物理近似钢琴模型生成完整音乐”… | [doc](../../../deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md) |
+| #417 Techno Song (sound) / GPU techno song + 可视化界面 | 已深读，已有二次复查记录（reviewed_visual_and_code_sound_limited） | 一个 GPU techno song + 可视化界面。Common 中实现鼓、贝斯、琶音、lead、verse/drop/chorus 编排，Sound pass 输出整首歌，Image pass 绘制唱盘、pad 和波形作为音乐 UI；… | [doc](../../../deep-generated/shaders/sls3WM-Techno_Song_sound_.md) |
+| #766 The Sanctuary / “氛围音乐驱动视觉”的代表样本 | 已深读，建议二次审计（reviewed_visual_and_code_sanctuary_sound_texture） | 一个“氛围音乐驱动视觉”的代表样本。视觉侧是中等复杂度 SDF 室内空间和 triplanar 纹理，音频侧则有清晰的乐器、音阶、合唱、鼓和 echo 结构，适合作为 sound pass 支持能力的重点参考。 | [doc](../../../deep-generated/shaders/4ddfWX-The_Sanctuary.md) |
+| #928 Cell / 受音乐频段驱动的有机细胞管线 shader | 已深读，建议二次审计（reviewed_visual_and_code_cell_restricted_music） | Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复空间中生成 16 段噪声折线，用音频 FFT 控制线段半径，再通过 raymarch、bump map、AO、厚度式 SSS、cubemap 反射和雾化生成暖色半透明细胞… | [doc](../../../deep-generated/shaders/Xdl3R4-Cell.md) |
+| #129 sound - acid jam / 完整的 Shadertoy Sound pass acid t... | 已深读，建议二次审计（reviewed_visual_and_code_sound_pass_acid_synth_deep） | 一个完整的 Shadertoy Sound pass acid techno 小合成器。Sound 端用纯 GLSL 生成 303 风格低音线、909 倾向底鼓、开镲、噪声特效和带 echo 的高音线；Image 端用 SDF 按钮、旋钮… | [doc](../../../deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) |
 
 ### 横向比较顺序
 
@@ -52,12 +52,16 @@
 - Shader 内应用、小游戏、GUI 与文字系统：3 个。先读 #417 Techno Song (sound) / GPU techno song + 可视化界面、#129 sound - acid jam / 完整的 Shadertoy Sound pass acid t...、#884 Gameboy / 复古 Game Boy 屏幕风格的音频可视化 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 纹理、Cubemap、视频与外部媒体：2 个。先读 #305 Input - Sound / Shadertoy 声音输入教学 shader、#123 oilArt / 把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成...，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批补写重点
+### 下一批二次审计重点
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #319 pixelScreen / LED 屏幕音频可视化与 bloom 管线 | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个 LED 屏幕音频可视化与 bloom 管线。shader 把音乐频谱沿 Hilbert curve 映射成像素屏内容，再通过多级降采样生成 bloom 和 anamorphic flare，最终叠加色差、噪声、logo 和 tone… | [doc](../../../deep-generated/shaders/XdG3Wc-pixelScreen.md) |
-| #996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch | 生成记录，待确认深度（reviewed_code_musicstream_missing_media） | Inercia Royaliptic 是一个依赖外部 musicstream 的抽象音频反应 raymarch。它采样 FFT 控制折叠几何和圆环，map() 通过 12 次 kaleido/abs 折叠与 gyroid fbm 生成弹跳… | [doc](../../../deep-generated/shaders/md2GDD-Inercia_Royaliptic.md) |
+| #602 Synthwave song (sound) / 完整 GPU synthwave 音画 demo | 已深读，建议二次审计（reviewed_visual_and_code） | 一个完整 GPU synthwave 音画 demo。音频部分在 Common 中手写鼓、bass、pad、lead、riser 和编曲结构；画面部分按乐曲阶段切换 synthwave 网格太阳和跑车场景，并让 kick/snare/ar… | [doc](../../../deep-generated/shaders/NddSzl-Synthwave_song_sound_.md) |
+| #949 My First Shader Sound / 完整的 shader sound 示例 | 已深读，建议二次审计（reviewed_visual_and_code_shader_sound） | 一个完整的 shader sound 示例。Image pass 用 144 BPM 驱动重复 hex 几何的呼吸动画，Sound pass 用 GLSL 直接合成鼓、贝斯、lead、pad 和噪声效果，并通过宏编排成循环音乐。 | [doc](../../../deep-generated/shaders/MtGSWc-My_First_Shader_Sound.md) |
+| #760 Music - Always With Me / Music - Always With Me 的价值在两个方向 | 已深读，建议二次审计（reviewed_visual_and_code_sound_fanart_rights_sensitive） | Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SVG/Bezier 图像打包成 GLSL 常量数组并用 SDF 抗锯齿重绘”；音频上展示“如何不用外部音频，仅用乐谱数组和物理近似钢琴模型生成完整音乐”… | [doc](../../../deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md) |
+| #766 The Sanctuary / “氛围音乐驱动视觉”的代表样本 | 已深读，建议二次审计（reviewed_visual_and_code_sanctuary_sound_texture） | 一个“氛围音乐驱动视觉”的代表样本。视觉侧是中等复杂度 SDF 室内空间和 triplanar 纹理，音频侧则有清晰的乐器、音阶、合唱、鼓和 echo 结构，适合作为 sound pass 支持能力的重点参考。 | [doc](../../../deep-generated/shaders/4ddfWX-The_Sanctuary.md) |
+| #928 Cell / 受音乐频段驱动的有机细胞管线 shader | 已深读，建议二次审计（reviewed_visual_and_code_cell_restricted_music） | Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复空间中生成 16 段噪声折线，用音频 FFT 控制线段半径，再通过 raymarch、bump map、AO、厚度式 SSS、cubemap 反射和雾化生成暖色半透明细胞… | [doc](../../../deep-generated/shaders/Xdl3R4-Cell.md) |
+| #129 sound - acid jam / 完整的 Shadertoy Sound pass acid t... | 已深读，建议二次审计（reviewed_visual_and_code_sound_pass_acid_synth_deep） | 一个完整的 Shadertoy Sound pass acid techno 小合成器。Sound 端用纯 GLSL 生成 303 风格低音线、909 倾向底鼓、开镲、噪声特效和带 echo 的高音线；Image 端用 SDF 按钮、旋钮… | [doc](../../../deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) |
 
 本章学习目标：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
 
@@ -67,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 12，参考 6，案例 5，进阶 3，教程 2
 - 预览能力：完整可预览 20，媒体缺失 8
-- 整理质量：已深读 26，结构化草稿 0，其他生成/未知 2
+- 整理质量：初次深读 28，二次复查 10，二次审计候选 27
 
 高频辅助技术：
 
@@ -162,7 +166,7 @@
 - 深读：[doc](../../../deep-generated/shaders/Xds3Rr-Input_-_Sound.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：1 / 教程，优先级 98
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_audio_contract）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_audio_contract）
 - 技术标签：纹理、Cubemap、视频与外部媒体、2D 形状函数、mask 与抗锯齿、曲线_线段距离、音乐 FFT、纹理采样、依赖音频、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input music 1；预览 完整可预览
 
@@ -200,7 +204,7 @@
 - 深读：[doc](../../../deep-generated/shaders/NddSzl-Synthwave_song_sound_.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：复刻、致敬、完整 demo 与工程案例、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、音乐 FFT、Sound Pass 合成声音、CRT_Glitch_扫描线、色调映射、Value_Perlin_Simplex 噪声
 - Pass/Input：pass common 1，image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -238,7 +242,7 @@
 - 深读：[doc](../../../deep-generated/shaders/MtGSWc-My_First_Shader_Sound.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：4 / 教程，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_shader_sound）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_shader_sound）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、大型场景组织、材质 ID、模块化与镜头、法线、阴影、AO 与基础光照、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -276,7 +280,7 @@
 - 深读：[doc](../../../deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sound_fanart_rights_sensitive）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sound_fanart_rights_sensitive）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Shader 内应用、小游戏、GUI 与文字系统、风格化插画、海报、笔触与非真实感渲染、曲线_线段距离、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、抗锯齿
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -314,7 +318,7 @@ Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SV
 - 深读：[doc](../../../deep-generated/shaders/sls3WM-Techno_Song_sound_.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sound_limited）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sound_limited）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、复刻、致敬、完整 demo 与工程案例、音乐 FFT、Sound Pass 合成声音、视频输入、依赖音频、可完整预览
 - Pass/Input：pass common 1，image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -352,7 +356,7 @@ Common 是主体，约 735 行，定义了完整电子乐结构：kick1、snare1
 - 深读：[doc](../../../deep-generated/shaders/4ddfWX-The_Sanctuary.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sanctuary_sound_texture）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sanctuary_sound_texture）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样、Hash_随机
 - Pass/Input：pass image 1，sound 1；input texture 1；预览 完整可预览
 
@@ -390,7 +394,7 @@ scene() 返回 material id，可在单次 SDF 命中后区分建筑和悬浮物�
 - 深读：[doc](../../../deep-generated/shaders/Xdl3R4-Cell.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：4 / 核心，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cell_restricted_music）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cell_restricted_music）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、半透明、次表面散射与有机材质、反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体、曲线_线段距离、SDF_Raymarching、Cubemap、音乐 FFT
 - Pass/Input：pass image 1；input texture 2，cubemap 1，music 1；预览 完整可预览
 
@@ -428,7 +432,7 @@ Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复�
 - 深读：[doc](../../../deep-generated/shaders/ldfSW2-sound_-_acid_jam.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：4 / 核心，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sound_pass_acid_synth_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sound_pass_acid_synth_deep）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、2D SDF 图形、音乐 FFT、Sound Pass 合成声音、Bloom_Glow
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -466,17 +470,17 @@ GLSL Sound pass 可以把合成器、鼓机、编曲和混音写在同一个纯�
 - 深读：[doc](../../../deep-generated/shaders/XdG3Wc-pixelScreen.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：5 / 进阶，优先级 93
-- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_limited）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、曲线_线段距离、音乐 FFT、纹理采样、Bloom_Glow、色散_RGB Shift
 - Pass/Input：pass buffer 4，image 1；input buffer 8，music 1，texture 1；预览 完整可预览
 
 **为什么读它**
 
-一个 LED 屏幕音频可视化与 bloom 管线。shader 把音乐频谱沿 Hilbert curve 映射成像素屏内容，再通过多级降采样生成 bloom 和 anamorphic flare，最终叠加色差、噪声、logo 和 tone mapping。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个 LED 屏幕音频可视化与 bloom 管线。shader 把音乐频谱沿 Hilbert curve 映射成像素屏内容，再通过多级降采样生成 bloom 和 anamorphic flare，最终叠加色差、噪声、logo 和 tone mapping。
 
 **做法拆解**
 
-这是多 buffer 音频可视化。Buffer A 负责音频 filtering/shaping、帧率计算和 LED 屏 mask。它读取 music texture，把音频能量映射到 Hilbert curve 上，再扭曲 UV 做假 3D 屏幕、侧屏反射、单像素 vignette 和边缘遮罩，并把结果写入反馈 buffer。Buffer B/C/D 是三级 4x reduction，用来做 bloom 和横向 anamorphic flare。 Image pass 做最终合成：读取 Buffer A 的 base/offset 颜色做色差和 fringing，叠加 base noise、三级 bloom、横向 flare、色彩和 tone mapping，并绘制 AND'16 bitmap logo。它应该归为“音频驱动 LED 屏/后处理管线”，不是普通静态图案。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是多 buffer 音频可视化。Buffer A 负责音频 filtering/shaping、帧率计算和 LED 屏 mask。它读取 music texture，把音频能量映射到 Hilbert curve 上，再扭曲 UV 做假 3D 屏幕、侧屏反射、单像素 vignette 和边缘遮罩，并把结果写入反馈 buffer。Buffer B/C/D 是三级 4x reduction，用来做 bloom 和横向 anamorphic flare。 Image pass 做最终合成：读取 Buffer A 的 base/offset 颜色做色差和 fringing，叠加 base noise、三级 bloom、横向 flare、色彩和 tone mapping，并绘制 AND'16 bitmap logo。它应该归为“音频驱动 LED 屏/后处理管线”，不是普通静态图案。
 
 **独特亮点**
 
@@ -497,17 +501,13 @@ Hilbert curve 可把一维音频频谱铺到二维 LED 屏，保留局部连续�
 - 本地渲染缺少有效 music 输入或反馈初始化，截图受限。
 - 源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。
 
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
-
 ### #616 Homecomputer / SoundCloud 音乐可视化 shader
 
 - 原站：https://www.shadertoy.com/view/XdVGWt
 - 深读：[doc](../../../deep-generated/shaders/XdVGWt-Homecomputer.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：4 / 参考，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_audio_input_cc_by_nc_sa_3）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_audio_input_cc_by_nc_sa_3）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、流体、粒子、反应扩散与元胞自动机、Bloom、景深、运动模糊、色调映射与风格化后期、音乐 FFT、纹理采样、CRT_Glitch_扫描线、Hash_随机、体积渲染
 - Pass/Input：pass buffer 3，image 1；input buffer 7，musicstream 1，texture 1；预览 媒体缺失
 
@@ -545,7 +545,7 @@ Homecomputer 是一个 SoundCloud 音乐可视化 shader。它把音频频谱先
 - 深读：[doc](../../../deep-generated/shaders/XsSSRW-Abandoned_base.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：5 / 参考，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、鼠标、音乐 FFT、Sound Pass 合成声音
 - Pass/Input：pass image 1，sound 1；input texture 2；预览 完整可预览
 
@@ -583,7 +583,7 @@ Image pass 加 Sound pass。Image 中 xoffset(z) 让走廊中心随 z 缓慢左�
 - 深读：[doc](../../../deep-generated/shaders/lds3zr-Ribbons.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_music_ribbons）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_music_ribbons）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、音乐 FFT、抗锯齿、Bloom_Glow、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 1，music 1；预览 完整可预览
 
@@ -621,7 +621,7 @@ Image pass 加 Sound pass。Image 中 xoffset(z) 让走廊中心随 z 缓慢左�
 - 深读：[doc](../../../deep-generated/shaders/dtl3Dr-3D_Audio_Visualizer.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、2D SDF 图形、音乐 FFT、视频输入、Bloom_Glow
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -659,17 +659,17 @@ Image pass 加 Sound pass。Image 中 xoffset(z) 让走廊中心随 z 缓慢左�
 - 深读：[doc](../../../deep-generated/shaders/md2GDD-Inercia_Royaliptic.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：生成记录，待确认深度（reviewed_code_musicstream_missing_media）
+- 整理质量：已深读，建议二次审计（reviewed_code_musicstream_missing_media）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、音乐 FFT、纹理采样、Bloom_Glow
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
 **为什么读它**
 
-Inercia Royaliptic 是一个依赖外部 musicstream 的抽象音频反应 raymarch。它采样 FFT 控制折叠几何和圆环，map() 通过 12 次 kaleido/abs 折叠与 gyroid fbm 生成弹跳结构，并用 jitter、glitch blur 和随机时间段制造现场感。本地缺少可直接解码音源时，只能按缺媒体或合成 FFT 近似预览。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+Inercia Royaliptic 是一个依赖外部 musicstream 的抽象音频反应 raymarch。它采样 FFT 控制折叠几何和圆环，map() 通过 12 次 kaleido/abs 折叠与 gyroid fbm 生成弹跳结构，并用 jitter、glitch blur 和随机时间段制造现场感。本地缺少可直接解码音源时，只能按缺媒体或合成 FFT 近似预览。
 
 **做法拆解**
 
-这是单 Image pass，输入 iChannel0 是 musicstream。源码直接把 texture(iChannel0, vec2(0.)).r 当作低频 FFT，经过 pow(fft,.8) 后影响形体参数和圆环显示。它还按 abs(atan(uv.y, uv.x)) 采样不同频段得到 fft2，用于画面中央的音频圆线。 map(p) 是几何核心。它用 gyroid() 和三层 fbm() 产生表面微细节，再在 12 次循环里对 p.xz、p.yz 做旋转和 abs 折叠。每轮把 p.x = abs(p.x)-r*a，再取 length(p)-.1*a 作为形体距离，并用 material 记录命中的折叠层级。rnd 由时间分段随机插值，给每段动画不同旋转偏移。 主函数包含 jitter、边缘 blur 和 glitch blur。raymarch 最多 100 步，行进时还会根据随机数和距离轻微扰动 ray，形成颗粒化/拖影。命中后用法线、反射和 material 的奇偶调色，背景则有中心 glow 和音频圆环。 Pass 结构： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0: musicstream https://soundcloud.com/diffty/... | 0: 4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
+这是单 Image pass，输入 iChannel0 是 musicstream。源码直接把 texture(iChannel0, vec2(0.)).r 当作低频 FFT，经过 pow(fft,.8) 后影响形体参数和圆环显示。它还按 abs(atan(uv.y, uv.x)) 采样不同频段得到 fft2，用于画面中央的音频圆线。 map(p) 是几何核心。它用 gyroid() 和三层 fbm() 产生表面微细节，再在 12 次循环里对 p.xz、p.yz 做旋转和 abs 折叠。每轮把 p.x = abs(p.x)-r*a，再取 length(p)-.1*a 作为形体距离，并用 material 记录命中的折叠层级。rnd 由时间分段随机插值，给每段动画不同旋转偏移。 主函数包含 jitter、边缘 blur 和 glitch blur。raymarch 最多 100 步，行进时还会根据随机数和距离轻微扰动 ray，形成颗粒化/拖影。命中后用法线、反射和 material 的奇偶调色，背景则有中心 glow 和音频圆环。 Pass 结构： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0: musicstream https://soundcloud.com/diffty/... | 0: 4dfGRr |
 
 **独特亮点**
 
@@ -691,17 +691,13 @@ Inercia Royaliptic 是一个依赖外部 musicstream 的抽象音频反应 rayma
 - 如果使用 synthetic FFT fallback，只能验证大致音频反应结构，不能还原原曲节奏。
 - 单 pass 抽象效果强，难以拆成可独立复用的物体或材质。
 
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
-
 ### #50 Music - Pirates / 以程序音乐为核心的 shader
 
 - 原站：https://www.shadertoy.com/view/ldXXDj
 - 深读：[doc](../../../deep-generated/shaders/ldXXDj-Music_-_Pirates.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：4 / 案例，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：水体与海面、音乐 FFT、Sound Pass 合成声音、纹理采样、fBM_多层噪声、反射_折射_Fresnel、依赖音频、可完整预览
 - Pass/Input：pass image 1，sound 1；input texture 2；预览 完整可预览
 
@@ -739,7 +735,7 @@ Sound pass 可以用 duration 累加宏压缩长乐谱。；图像不必复杂�
 - 深读：[doc](../../../deep-generated/shaders/XtdGR7-_SH16B_WIP_Warp_Tunnel.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、星空、星云、行星与宇宙尺度、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、音乐 FFT、纹理采样、Bloom_Glow、Domain Warping
 - Pass/Input：pass image 1；input texture 3，musicstream 1；预览 媒体缺失
 
@@ -777,7 +773,7 @@ TunnelCenter(z) 用正弦函数让隧道中心随 z 摆动，GetAngle 把角度�
 - 深读：[doc](../../../deep-generated/shaders/tfK3Dy-4D_Beats.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：4 / 进阶，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、音乐 FFT、Bloom_Glow、分形_空间折叠、体积渲染、依赖音频
 - Pass/Input：pass image 1；input music 1；预览 完整可预览
 
@@ -815,7 +811,7 @@ TunnelCenter(z) 用正弦函数让隧道中心随 z 摆动，GetAngle 把角度�
 - 深读：[doc](../../../deep-generated/shaders/4t2cR1-_Sailing_Beyond_-_Hyper_Tunnel.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、音乐 FFT、fBM_多层噪声、Value_Perlin_Simplex 噪声、体积渲染
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -853,7 +849,7 @@ TunnelCenter(z) 用正弦函数让隧道中心随 z 摆动，GetAngle 把角度�
 - 深读：[doc](../../../deep-generated/shaders/WtscW4-_Party_Concert_Visuals_2020.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：4 / 案例，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc0）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc0）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、火焰、极光、闪电、等离子与能量线、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、音乐 FFT、Bloom_Glow、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -891,7 +887,7 @@ VJ shader 可直接以 BPM beat time 作为主时间轴，而不是连续秒数�
 - 深读：[doc](../../../deep-generated/shaders/wsl3WB-Hexagone.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、空间重复、镜像、折叠与分形距离估计、SDF_Raymarching、鼠标、音乐 FFT、纹理采样、Bloom_Glow、体积渲染
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -929,7 +925,7 @@ HexCoords 是六角图案的核心，可复用于蜂窝 UI、地板网格和节�
 - 深读：[doc](../../../deep-generated/shaders/ftt3R7-Starleidoscope.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：星空、星云、行星与宇宙尺度、空间重复、镜像、折叠与分形距离估计、音乐 FFT、纹理采样、分形_空间折叠、Hash_随机、依赖音频、可完整预览
 - Pass/Input：pass image 1；input music 1；预览 完整可预览
 
@@ -967,7 +963,7 @@ Star + StarLayer + Hash21 是构建程序星空的基础三件套。；万花筒
 - 深读：[doc](../../../deep-generated/shaders/XsfGDS-I_O.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：2 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、音乐 FFT、Bloom_Glow、Hash_随机、依赖音频、可完整预览
 - Pass/Input：pass image 1；input music 1；预览 完整可预览
 
@@ -1005,7 +1001,7 @@ Star + StarLayer + Hash21 是构建程序星空的基础三件套。；万花筒
 - 深读：[doc](../../../deep-generated/shaders/4ljGD1-Waves_Remix.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：2 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_audio_input）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_audio_input）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、音乐 FFT、纹理采样、色调映射、依赖音频、可完整预览
 - Pass/Input：pass image 1；input music 1；预览 完整可预览
 
@@ -1043,7 +1039,7 @@ Star + StarLayer + Hash21 是构建程序星空的基础三件套。；万花筒
 - 深读：[doc](../../../deep-generated/shaders/XdlGzr-Gameboy_.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：2 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_gameboy_fft_screen_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_gameboy_fft_screen_deep）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、音乐 FFT、抗锯齿、依赖音频、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input music 1；预览 完整可预览
 
@@ -1081,7 +1077,7 @@ floor(uv*res)/res 是实现低分辨率屏幕的基础写法。；音频纹理�
 - 深读：[doc](../../../deep-generated/shaders/lscczl-The_Universe_Within.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：3 / 核心，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、星空、星云、行星与宇宙尺度、曲线_线段距离、SDF_Raymarching、鼠标、音乐 FFT、Bloom_Glow、Hash_随机
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -1119,7 +1115,7 @@ cell hash 生成稳定点位，比真实粒子系统更便宜。；只连接 3x3
 - 深读：[doc](../../../deep-generated/shaders/lsKGDW-oilArt.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：5 / 进阶，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_audio_image_codec）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_audio_image_codec）
 - 技术标签：纹理、Cubemap、视频与外部媒体、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、音乐 FFT、纹理采样、Value_Perlin_Simplex 噪声、体积渲染、依赖音频
 - Pass/Input：pass buffer 3，image 1；input buffer 7，musicstream 2，texture 2；预览 媒体缺失
 
@@ -1195,7 +1191,7 @@ cell hash 生成稳定点位，比真实粒子系统更便宜。；只连接 3x3
 - 深读：[doc](../../../deep-generated/shaders/MdsXWM-Audio_Eclipse.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_audio_eclipse_hsl_ring_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_audio_eclipse_hsl_ring_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、纹理、Cubemap、视频与外部媒体、音乐 FFT、Bloom_Glow、体积渲染、依赖音频、可完整预览
 - Pass/Input：pass image 1；input music 1；预览 完整可预览
 

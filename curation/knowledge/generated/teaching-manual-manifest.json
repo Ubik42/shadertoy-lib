@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:20:22.742Z",
+  "generated_at": "2026-07-07T16:26:52.728Z",
   "source": {
     "learning_map": "curation/knowledge/generated/shader-learning-map.json",
     "shader_index": "curation/knowledge/generated/shader-index.json",
@@ -15,12 +15,17 @@
   },
   "quality": {
     "total": 1000,
-    "deep_reviewed": 970,
+    "deep_reviewed": 1000,
     "structured_draft": 0,
-    "generated_or_unknown": 30,
+    "generated_or_unknown": 0,
+    "second_pass_reviewed": 197,
+    "second_pass_candidates": 711,
     "source_available": 1000,
     "render_available": 663,
-    "complete_preview": 849
+    "complete_preview": 849,
+    "preview_gap": 151,
+    "preview_issue": 33,
+    "missing_media": 76
   },
   "entry": "curation/knowledge/teaching-manual/README.md",
   "quality_report": "curation/knowledge/teaching-manual/01-curation-quality.md",
@@ -36,7 +41,7 @@
     },
     {
       "path": "curation/knowledge/teaching-manual/01-curation-quality.md",
-      "title": "整理质量与补写路线"
+      "title": "整理质量与二次审计路线"
     },
     {
       "path": "curation/knowledge/teaching-manual/01-foundation/01-coordinates-color.md",

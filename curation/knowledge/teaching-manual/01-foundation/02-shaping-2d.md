@@ -52,6 +52,17 @@
 - SDF 基元、布尔组合与 Raymarching：5 个。先读 #511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#930 2D SDF Toy / 2D SDF 调试与教学 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 空间重复、镜像、折叠与分形距离估计：5 个。先读 #625 Planetary gears / 2D 程序齿轮动画、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
+### 下一批二次审计重点
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #694 Favela / “六边形网格里的等距城市生成器” | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3_musicstream_unused） | Favela 是一个“六边形网格里的等距城市生成器”。它没有真实 3D 几何，而是用 hex cell 的局部坐标和大量 2D 距离函数画出房屋三面、窗户、屋顶设施和树，再用 hash/noise 让每个格子略有不同。JSON 里的 mu… | [doc](../../../deep-generated/shaders/ldGcDh-Favela.md) |
+| #967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_smoothstep_integral_motion_deep） | 一个用蝴蝶振翅演示 smoothstep 积分的动画教学 shader。左侧把 smoothstep 直接乘以时间作为位置，右侧先把 smoothstep 视为速度曲线并积分成位置曲线。对比说明：想从静止平滑进入匀速运动，必须积分速度，而… | [doc](../../../deep-generated/shaders/sdBSWc-Smoothstep_Integral.md) |
+| #813 [SIG15] sigmoids n sines / 纯数学 2D procedural 条目 | 已深读，建议二次审计（reviewed_visual_and_code_sigmoids_sines_2d） | 一个纯数学 2D procedural 条目。它的重点是用 sigmoid 限幅、sine 相位组、手写递归式变量依赖和多采样时间偏移，制造类似反馈/液体的迷幻结构，而不需要真正的 buffer feedback。 | [doc](../../../deep-generated/shaders/ltfXzj-_SIG15_sigmoids_n_sines.md) |
+| #122 isovalues 3 / 短小的噪声等值线反馈 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个短小的噪声等值线反馈 shader。它在三维噪声场中取时间切片，用正弦周期把噪声值分成多层等值线，再用 fwidth 抗锯齿并混合历史帧，形成彩色发光 contour 的流动残影。 | [doc](../../../deep-generated/shaders/ldfczS-isovalues_3.md) |
+| #221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个六边形平面层叠出来的霓虹隧道 shader。它用 hex tiling 生成蜂窝单元，再沿视线穿过多层发光平面，最后用方向模糊增强速度感和 bloom，形成彩色发光的六边形 marching 效果。 | [doc](../../../deep-generated/shaders/NdKyDw-Hex_marching.md) |
+| #487 Jeweled Vortex / 以复平面/极坐标幂变换为核心的 2D 数学漩涡 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个以复平面/极坐标幂变换为核心的 2D 数学漩涡。它用指数参数控制 zoom 和螺旋密度，结合 ceil 分段、三角调制和颜色映射，生成宝石点阵般的 vortex。 | [doc](../../../deep-generated/shaders/fdjfDc-Jeweled_Vortex.md) |
+
 本章学习目标：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 ## 本章技术分布
@@ -60,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：已深读 58，结构化草稿 0，其他生成/未知 0
+- 整理质量：初次深读 58，二次复查 0，二次审计候选 14
 
 高频辅助技术：
 
@@ -743,7 +754,7 @@ fwidth 可以用来给程序化阶梯、fract、floor、grid line 做屏幕空�
 - 深读：[doc](../../../deep-generated/shaders/ldGcDh-Favela.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_3_musicstream_unused）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3_musicstream_unused）
 - 技术标签：Hash、随机、噪声与 fBM、大型场景组织、材质 ID、模块化与镜头、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、2D SDF 图形、音乐 FFT、fBM_多层噪声、Hash_随机
 - Pass/Input：pass common 1，image 1；input musicstream 1；预览 媒体缺失
 
@@ -1046,7 +1057,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 - 深读：[doc](../../../deep-generated/shaders/sdBSWc-Smoothstep_Integral.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_smoothstep_integral_motion_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_smoothstep_integral_motion_deep）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、抗锯齿、Hash_随机、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1160,7 +1171,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 - 深读：[doc](../../../deep-generated/shaders/ltfXzj-_SIG15_sigmoids_n_sines.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sigmoids_sines_2d）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sigmoids_sines_2d）
 - 技术标签：风格化插画、海报、笔触与非真实感渲染、Bloom、景深、运动模糊、色调映射与风格化后期、抗锯齿、Blur_Gaussian_Bokeh、可完整预览、反馈 Buffer、时间累积
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1198,7 +1209,7 @@ x/(1+abs(x)) 是便宜稳定的软限幅函数，适合把激烈函数压回可�
 - 深读：[doc](../../../deep-generated/shaders/ldfczS-isovalues_3.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、纹理采样、抗锯齿、Value_Perlin_Simplex 噪声、可完整预览、反馈 Buffer、多 Pass 管线
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1274,7 +1285,7 @@ sin(k * scalarField) 的零交叉可以快速生成等值线。；fwidth 是屏�
 - 深读：[doc](../../../deep-generated/shaders/4tXSzM-square_wave.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、音乐 FFT、Blur_Gaussian_Bokeh、可完整预览、时间累积
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1312,7 +1323,7 @@ Fourier series 可以用一串 epicycle 圆直观可视化。；奇次谐波半�
 - 深读：[doc](../../../deep-generated/shaders/NdKyDw-Hex_marching.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、相机射线与解析几何求交、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机、可完整预览
 - Pass/Input：pass buffer 2，image 1；input buffer 3；预览 完整可预览
 
@@ -1462,7 +1473,7 @@ Truchet tile 不必只画弧线；用 SDF box/切口组合也能产生很强的�
 - 深读：[doc](../../../deep-generated/shaders/fdjfDc-Jeweled_Vortex.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、Shader 内应用、小游戏、GUI 与文字系统、曲线_线段距离、鼠标、纹理采样、可完整预览、依赖外部媒体、依赖键盘_鼠标交互
 - Pass/Input：pass common 1，image 1；input texture 1；预览 完整可预览
 
@@ -1613,7 +1624,7 @@ log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。；六�
 - 深读：[doc](../../../deep-generated/shaders/Md2yWR-A_Spiral_of_Circles.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 87
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、SDF_Raymarching、2D SDF 图形、色散_RGB Shift、可完整预览、粒子系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1651,7 +1662,7 @@ log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。；六�
 - 深读：[doc](../../../deep-generated/shaders/wtcSzN-DVD_Bounce.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、SDF_Raymarching、2D SDF 图形、音乐 FFT、纹理采样、Blur_Gaussian_Bokeh、分形_空间折叠、路径追踪
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1727,7 +1738,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 - 深读：[doc](../../../deep-generated/shaders/4ctcRl-Segmented_spiral_whirlpool.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、空间重复、镜像、折叠与分形距离估计、曲线_线段距离、SDF_Raymarching、法线_阴影_AO、可完整预览、粒子系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1878,7 +1889,7 @@ fract 和 floor 同时使用，可分别获得 tile 内形状和 tile 级相位�
 - 深读：[doc](../../../deep-generated/shaders/XsX3zl-70s_Melt.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted_source）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_restricted_source）
 - 技术标签：风格化插画、海报、笔触与非真实感渲染、Domain Warping、法线_阴影_AO、可完整预览、流体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2068,7 +2079,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 - 深读：[doc](../../../deep-generated/shaders/4dl3zn-Bubbles.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 84
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：半透明、次表面散射与有机材质、Hash_随机、反射_折射_Fresnel、可完整预览、粒子系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2331,7 +2342,7 @@ atan + 1/r 是 tunnel/极坐标变形的基本公式。；高阶 Lp norm 可以�
 - 深读：[doc](../../../deep-generated/shaders/Mdt3Df-Snow_as_shown_in_sweden_.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 83
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_parallax_snow_particles_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_parallax_snow_particles_deep）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、云、雾、烟与体积积分、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览、粒子系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2369,7 +2380,7 @@ atan + 1/r 是 tunnel/极坐标变形的基本公式。；高阶 Lp norm 可以�
 - 深读：[doc](../../../deep-generated/shaders/MlyGzW-Light_Circles.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 82
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_minimal_eclipse_halo_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_minimal_eclipse_halo_deep）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、星空、星云、行星与宇宙尺度、鼠标、Bloom_Glow、Blur_Gaussian_Bokeh、色散_RGB Shift、色调映射、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

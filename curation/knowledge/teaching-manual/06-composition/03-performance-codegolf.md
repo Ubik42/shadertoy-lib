@@ -35,14 +35,14 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader | 已深读，可直接学习（reviewed_visual_and_code_cc0） | 一个 4KiB intro 风格的紫色霓虹山脉飞行 shader。它先在两个 buffer 中缓存不同尺度的 fbm，再在 Image pass 里按音乐时间线渲染高度场山脉、网格地面、太阳、行星、城市和内侧发光山体。 | [doc](../../../deep-generated/shaders/lX2GzD-MountainBytes_PPPP_4KiB_Windows.md) |
-| #645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader | 已深读，可直接学习（reviewed_visual_and_code_musicstream_limited） | Pico-8 风格 4k intro 时间轴 shader。它用整数编码像素字体和 16 色调色板做 intro/outro，用节拍变量驱动 glitch、wave、palette 量化和 KIFS/SDF 盒子场景，是学习 demosc… | [doc](../../../deep-generated/shaders/7lcczj-_4k_Fantasy_Escape.md) |
-| #721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g... | 已深读，可直接学习（reviewed_visual_and_code_texture_input） | Primitive Portrait 是一个用少量多面体和路径追踪阴影生成肖像的 executable graphics shader。它的画面看起来像灰泥墙上的人像摄影，但实现方式是把一组 icosahedron/dodecahedro… | [doc](../../../deep-generated/shaders/ts2cWm-Primitive_Portrait.md) |
-| #746 One Way Trip / 太空、星云或天体视觉效果 | 已深读，可直接学习（reviewed_visual_and_code） | One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fracta… | [doc](../../../deep-generated/shaders/WlSSWV-One_Way_Trip.md) |
-| #869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一... | 已深读，可直接学习（reviewed_visual_and_code） | [4k] The vanishing of Ashlar 是一个[4k] The vanishing of Ashlar 相关的程序视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / materi… | [doc](../../../deep-generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md) |
-| #399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt... | 已深读，可直接学习（reviewed_visual_and_code） | 一个音乐同步的 4k intro 风格 buffered raytracing shader。Buffer A 负责随机相机、线缆/盒体求交、DOF 和多反射采样，Image pass 做屏幕空间扩散，最终得到蓝色粒噪隧道和节奏化灯光。 | [doc](../../../deep-generated/shaders/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md) |
-| #184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing... | 已深读，可直接学习（reviewed_visual_and_code_pc4k_timeline_madtracing_deep） | 一个 PC 4k intro 式的灰阶多场景 madtracing shader。它用 bitmask 场景表驱动森林、城市、毁灭、水面和黑色核心等片段，在同一个压缩 map 函数里复用噪声地形、lattice 建筑、vines 藤蔓和 … | [doc](../../../deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md) |
-| #270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 4k intro 移植的灰度通道 raymarch shader。它用时间驱动的距离场组合走廊、灯箱、圆角盒、栅格和墙面纹理，并通过雾化与后期模糊形成阴暗 crawl-space 镜头。 | [doc](../../../deep-generated/shaders/ttlXRf-in_my_crawl_space.md) |
+| #557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_cc0） | 一个 4KiB intro 风格的紫色霓虹山脉飞行 shader。它先在两个 buffer 中缓存不同尺度的 fbm，再在 Image pass 里按音乐时间线渲染高度场山脉、网格地面、太阳、行星、城市和内侧发光山体。 | [doc](../../../deep-generated/shaders/lX2GzD-MountainBytes_PPPP_4KiB_Windows.md) |
+| #645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_musicstream_limited） | Pico-8 风格 4k intro 时间轴 shader。它用整数编码像素字体和 16 色调色板做 intro/outro，用节拍变量驱动 glitch、wave、palette 量化和 KIFS/SDF 盒子场景，是学习 demosc… | [doc](../../../deep-generated/shaders/7lcczj-_4k_Fantasy_Escape.md) |
+| #721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g... | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Primitive Portrait 是一个用少量多面体和路径追踪阴影生成肖像的 executable graphics shader。它的画面看起来像灰泥墙上的人像摄影，但实现方式是把一组 icosahedron/dodecahedro… | [doc](../../../deep-generated/shaders/ts2cWm-Primitive_Portrait.md) |
+| #746 One Way Trip / 太空、星云或天体视觉效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fracta… | [doc](../../../deep-generated/shaders/WlSSWV-One_Way_Trip.md) |
+| #869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一... | 已深读，已有二次复查记录（reviewed_visual_and_code） | [4k] The vanishing of Ashlar 是一个[4k] The vanishing of Ashlar 相关的程序视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / materi… | [doc](../../../deep-generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md) |
+| #399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt... | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个音乐同步的 4k intro 风格 buffered raytracing shader。Buffer A 负责随机相机、线缆/盒体求交、DOF 和多反射采样，Image pass 做屏幕空间扩散，最终得到蓝色粒噪隧道和节奏化灯光。 | [doc](../../../deep-generated/shaders/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md) |
+| #184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing... | 已深读，已有二次复查记录（reviewed_visual_and_code_pc4k_timeline_madtracing_deep） | 一个 PC 4k intro 式的灰阶多场景 madtracing shader。它用 bitmask 场景表驱动森林、城市、毁灭、水面和黑色核心等片段，在同一个压缩 map 函数里复用噪声地形、lattice 建筑、vines 藤蔓和 … | [doc](../../../deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md) |
+| #270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 4k intro 移植的灰度通道 raymarch shader。它用时间驱动的距离场组合走廊、灯箱、圆角盒、栅格和墙面纹理，并通过雾化与后期模糊形成阴暗 crawl-space 镜头。 | [doc](../../../deep-generated/shaders/ttlXRf-in_my_crawl_space.md) |
 
 ### 横向比较顺序
 
@@ -52,6 +52,17 @@
 - 星空、星云、行星与宇宙尺度：4 个。先读 #105 Singularity [381] / 极短公式写成的旋转黑洞视觉、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 音频、鼠标、键盘与交互控制：3 个。先读 #645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader、#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
+### 下一批二次审计重点
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g... | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Primitive Portrait 是一个用少量多面体和路径追踪阴影生成肖像的 executable graphics shader。它的画面看起来像灰泥墙上的人像摄影，但实现方式是把一组 icosahedron/dodecahedro… | [doc](../../../deep-generated/shaders/ts2cWm-Primitive_Portrait.md) |
+| #508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 4k/比赛风格的地狱隧道飞行 shader。它用纹理驱动路径、重复单元和短循环体积步进，生成红色矿车通道的速度感。 | [doc](../../../deep-generated/shaders/Ms2fWW-_SH17B_HellCarting.md) |
+| #815 Stormy Torus [527] / code golf 风格的体积环面风暴样本 | 已深读，建议二次审计（reviewed_visual_and_code_stormy_torus_golf_cc_by_nc_sa） | 一个 code golf 风格的体积环面风暴样本。它适合学习如何用极少变量把 torus 距离、湍流扰动、体积累积和色相变化压在一个 march 循环里。 | [doc](../../../deep-generated/shaders/tcccRl-Stormy_Torus_527_.md) |
+| #328 20210930_CLUB-CAVE-09 / 现场 live-coded 的反馈路径追踪洞穴 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个现场 live-coded 的反馈路径追踪洞穴。它用盒体相交和递归式空间切分生成块状隧道，再用红白发光材质、随机反射和上一帧反馈累积，形成噪点丰富的俱乐部视觉场景。 | [doc](../../../deep-generated/shaders/ss3SD8-20210930_CLUB-CAVE-09.md) |
+| #380 [TWITCH] Mandelbox Sweeper / Twitch live coding 产物的 Mandelbo... | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 Twitch live coding 产物的 Mandelbox 分形飞行 shader。它用压缩的 raymarch/距离场函数生成黑蓝色管廊和金色分形核心，再通过发光、雾和后处理制造高速穿梭的 demoscene 视觉。 | [doc](../../../deep-generated/shaders/3lyXDm-_TWITCH_Mandelbox_Sweeper.md) |
+| #419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting... | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 live coding 风格的发光纤维 raycasting shader。它把空间中的许多局部平面当作纤维截面，沿时间函数弯曲纤维曲线，并用多次时间/焦距采样制造运动模糊和景深，最终得到灰阶发光丝束。 | [doc](../../../deep-generated/shaders/md2GWW-_In_rcia_2022_Glowing_Fibers.md) |
+
 本章学习目标：学习短代码、高性价比近似、循环预算和视觉错觉。
 
 ## 本章技术分布
@@ -60,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：案例 28，参考 5，封顶 4
 - 预览能力：完整可预览 26，媒体缺失 11
-- 整理质量：已深读 37，结构化草稿 0，其他生成/未知 0
+- 整理质量：初次深读 37，二次复查 10，二次审计候选 28
 
 高频辅助技术：
 
@@ -187,7 +198,7 @@
 - 深读：[doc](../../../deep-generated/shaders/lX2GzD-MountainBytes_PPPP_4KiB_Windows.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：5 / 参考，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc0）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc0）
 - 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、高度场追踪、SDF_Raymarching、音乐 FFT、Bloom_Glow、fBM_多层噪声
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 2，musicstream 1；预览 媒体缺失
 
@@ -225,7 +236,7 @@
 - 深读：[doc](../../../deep-generated/shaders/7lcczj-_4k_Fantasy_Escape.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：5 / 参考，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_musicstream_limited）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_musicstream_limited）
 - 技术标签：音频、鼠标、键盘与交互控制、Shader 内应用、小游戏、GUI 与文字系统、空间重复、镜像、折叠与分形距离估计、SDF_Raymarching、音乐 FFT、CRT_Glitch_扫描线、分形_空间折叠、Hash_随机
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -263,7 +274,7 @@ Pico-8 风格 4k intro 时间轴 shader。它用整数编码像素字体和 16 �
 - 深读：[doc](../../../deep-generated/shaders/ts2cWm-Primitive_Portrait.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：4 / 参考，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_texture_input）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_texture_input）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、鼠标、纹理采样、Blur_Gaussian_Bokeh、色调映射
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
@@ -301,7 +312,7 @@ Primitive Portrait 是一个用少量多面体和路径追踪阴影生成肖像�
 - 深读：[doc](../../../deep-generated/shaders/WlSSWV-One_Way_Trip.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：5 / 参考，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、音频、鼠标、键盘与交互控制、星空、星云、行星与宇宙尺度、SDF_Raymarching、音乐 FFT、视频输入、分形_空间折叠、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -339,7 +350,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 - 深读：[doc](../../../deep-generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：5 / 参考，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、PBR、BRDF、粗糙度与金属度、解析几何求交、SDF_Raymarching、音乐 FFT、视频输入、Bloom_Glow
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，musicstream 1；预览 媒体缺失
 
@@ -377,7 +388,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 - 深读：[doc](../../../deep-generated/shaders/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：5 / 封顶，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、SDF_Raymarching、音乐 FFT、Blur_Gaussian_Bokeh、Hash_随机
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 1，musicstream 1；预览 媒体缺失
 
@@ -415,7 +426,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 - 深读：[doc](../../../deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：5 / 封顶，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_pc4k_timeline_madtracing_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_pc4k_timeline_madtracing_deep）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制、地形、山谷、沙漠与自然场景、SDF_Raymarching、音乐 FFT、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，musicstream 1；预览 媒体缺失
 
@@ -453,7 +464,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 - 深读：[doc](../../../deep-generated/shaders/ttlXRf-in_my_crawl_space.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：5 / 封顶，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、Blur_Gaussian_Bokeh、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 2，musicstream 1；预览 媒体缺失
 
@@ -529,7 +540,7 @@ livecoding shader 往往用少数短函数承担多种形态，读时要按距�
 - 深读：[doc](../../../deep-generated/shaders/Ms2fWW-_SH17B_HellCarting.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：4 / 案例，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、音乐 FFT、纹理采样、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input cubemap 1，musicstream 1，texture 1；预览 媒体缺失
 
@@ -566,7 +577,7 @@ livecoding shader 往往用少数短函数承担多种形态，读时要按距�
 - 深读：[doc](../../../deep-generated/shaders/wdBGWD-Mist_by_Ohno_-_part2.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：4 / 案例，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、云、雾、烟与体积积分、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、Bloom_Glow、CRT_Glitch_扫描线、分形_空间折叠
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -604,7 +615,7 @@ demo shader 可用绝对时间戳控制结构变化，接近音乐时间线思�
 - 深读：[doc](../../../deep-generated/shaders/tcccRl-Stormy_Torus_527_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：3 / 案例，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_stormy_torus_golf_cc_by_nc_sa）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_stormy_torus_golf_cc_by_nc_sa）
 - 技术标签：云、雾、烟与体积积分、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、色调映射、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、依赖 Volume 资源
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -642,7 +653,7 @@ demo shader 可用绝对时间戳控制结构变化，接近音乐时间线思�
 - 深读：[doc](../../../deep-generated/shaders/ss3SD8-20210930_CLUB-CAVE-09.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：4 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：法线、阴影、AO 与基础光照、多 Pass 管线、反馈 Buffer 与时间累积、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、路径追踪、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
@@ -679,7 +690,7 @@ Live coding 场景可以牺牲可读性，优先用短函数和反馈累积快�
 - 深读：[doc](../../../deep-generated/shaders/3lyXDm-_TWITCH_Mandelbox_Sweeper.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：4 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Bloom_Glow、分形_空间折叠、体积渲染、可完整预览、粒子系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -717,7 +728,7 @@ Mandelbox 类折叠分形适合做无模型的宏大机械/峡谷空间。；短
 - 深读：[doc](../../../deep-generated/shaders/md2GWW-_In_rcia_2022_Glowing_Fibers.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：4 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、音乐 FFT、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass common 1，image 1；input music 1；预览 完整可预览
 
@@ -755,7 +766,7 @@ Image pass 引入 music 输入，但主图像代码主要使用 iTime、BPM 修�
 - 深读：[doc](../../../deep-generated/shaders/cl3XRX-Enter_The_Matrix_399_chars_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：3 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、火焰、极光、闪电、等离子与能量线、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、2D SDF 图形、纹理采样、分形_空间折叠、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -830,7 +841,7 @@ Image pass 引入 music 输入，但主图像代码主要使用 iTime、BPM 修�
 - 深读：[doc](../../../deep-generated/shaders/M3dSzs-Aurora_399_chars_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：2 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_aurora_blue_noise_cc_by_nc_sa）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_aurora_blue_noise_cc_by_nc_sa）
 - 技术标签：云、雾、烟与体积积分、火焰、极光、闪电、等离子与能量线、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、体素_网格遍历、纹理采样、抗锯齿、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -868,7 +879,7 @@ Blue noise 可直接参与步进扰动，减少短循环体积光的条带感。
 - 深读：[doc](../../../deep-generated/shaders/DlBcz1-Microraymarcher_156_chars_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：2 / 案例，优先级 87
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_micro_raymarch_codegolf_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_micro_raymarch_codegolf_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、相机射线与解析几何求交、SDF_Raymarching、麦克风_摄像头、法线_阴影_AO、可完整预览、流体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -944,7 +955,7 @@ code-golf 可以用输出颜色变量暂存 raymarch 状态。；f.x-- > 0. 这�
 - 深读：[doc](../../../deep-generated/shaders/cdG3Wd-Dust_417_Chars_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：4 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_codegolf_dust_volume_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_codegolf_dust_volume_deep）
 - 技术标签：云、雾、烟与体积积分、空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、音乐 FFT、纹理采样、色散_RGB Shift、分形_空间折叠
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，musicstream 1，texture 1；预览 媒体缺失
 
@@ -982,7 +993,7 @@ code-golf 可以用输出颜色变量暂存 raymarch 状态。；f.x-- > 0. 这�
 - 深读：[doc](../../../deep-generated/shaders/wXjSRt-Sunset_280_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、色调映射、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、流体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1020,7 +1031,7 @@ code-golf 可以用输出颜色变量暂存 raymarch 状态。；f.x-- > 0. 这�
 - 深读：[doc](../../../deep-generated/shaders/WcKXDV-Accretion_312_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：星空、星云、行星与宇宙尺度、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、反射_折射_Fresnel、可完整预览、流体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1058,7 +1069,7 @@ mainImage 只有 20 步主循环。每步从屏幕方向得到采样点 p，再�
 - 深读：[doc](../../../deep-generated/shaders/ctGyWK-Origami_318_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、2D SDF 图形、抗锯齿、法线_阴影_AO、路径追踪、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1172,7 +1183,7 @@ code-golf 光效常用多层累积替代显式体积 raymarch。；sqrt(1-dot(p,
 - 深读：[doc](../../../deep-generated/shaders/WXyczK-Rocaille_200_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：1 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、2D 形状函数、mask 与抗锯齿、曲线_线段距离、Bloom_Glow、色调映射、可完整预览、流体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1209,7 +1220,7 @@ v += sin(v.yx*f + phase)/f 是很紧凑的二维湍流写法。；多层颜色�
 - 深读：[doc](../../../deep-generated/shaders/WfS3Dd-Plasma_238_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：1 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、2D 形状函数、mask 与抗锯齿、曲线_线段距离、色调映射、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、反馈 Buffer
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1285,7 +1296,7 @@ Plasma [238] 是一个短代码 plasma 能量球案例。它用中心化坐标�
 - 深读：[doc](../../../deep-generated/shaders/lcfXD8-kbmarcher_genuary14_2024.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：2 / 案例，优先级 85
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_kilobyte_gyroid_field_march_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_kilobyte_gyroid_field_march_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、CRT_Glitch_扫描线、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1323,7 +1334,7 @@ kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密�
 - 深读：[doc](../../../deep-generated/shaders/WXKGRd-Phosphor_2_318_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：2 / 案例，优先级 85
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_codegolf_phosphor_ring_raymarch_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_codegolf_phosphor_ring_raymarch_deep）
 - 技术标签：星空、星云、行星与宇宙尺度、空间重复、镜像、折叠与分形距离估计、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Bloom_Glow、色调映射、fBM_多层噪声、分形_空间折叠
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1437,7 +1448,7 @@ kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密�
 - 深读：[doc](../../../deep-generated/shaders/llsGW7-_2TC_15_Mystery_Mountains.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：4 / 案例，优先级 82
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：地形、山谷、沙漠与自然场景、高度场追踪、SDF_Raymarching、音乐 FFT、纹理采样、Blur_Gaussian_Bokeh、分形_空间折叠、依赖音频
 - Pass/Input：pass image 1；input musicstream 1，texture 1；预览 媒体缺失
 
@@ -1475,7 +1486,7 @@ kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密�
 - 深读：[doc](../../../deep-generated/shaders/l3cfW4-Starship_320_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：2 / 案例，优先级 82
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、坐标系统、时间驱动与调色、纹理采样、可完整预览、依赖外部媒体、粒子系统
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1513,7 +1524,7 @@ kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密�
 - 深读：[doc](../../../deep-generated/shaders/XXyGzh-Zippy_Zaps_394_Chars_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：4 / 案例，优先级 80
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、可完整预览、反馈 Buffer
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 

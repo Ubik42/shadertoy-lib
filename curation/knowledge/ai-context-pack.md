@@ -39,7 +39,7 @@ npm run taxonomy:build
 
 ## Available Topics
 
-- `shader-fundamentals` (576): Shader 基础与坐标系统
+- `shader-fundamentals` (577): Shader 基础与坐标系统
 - `raymarching-sdf` (755): Raymarching / SDF
 - `procedural-noise` (526): Procedural Noise / fBM
 - `fractal-folding` (182): Fractal / Folding
@@ -55,7 +55,7 @@ npm run taxonomy:build
 - `audio-sound` (219): Audio / Sound
 - `interaction-game-ui` (351): Interaction / Game / UI
 - `texture-media` (753): Texture / Media Sampling
-- `optimization-code-golf` (135): Optimization / Code Golf
+- `optimization-code-golf` (136): Optimization / Code Golf
 - `visual-composition` (659): Visual Composition / Style
 
 Indexed shader count: 1000

@@ -35,14 +35,14 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | 已深读，可直接学习（reviewed_visual_and_code_interactive_game_buffer） | 一个在 Shadertoy 里实现完整 Battleship 玩法的交互 shader。Buffer A 把船只、棋盘、按钮、回合状态和最近射击编码为纹理状态，Image pass 读取这些状态并渲染 3D 舰船、海面、战争迷雾、火箭、爆… | [doc](../../../deep-generated/shaders/7dscD2-BattleShips.md) |
-| #556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid... | 已深读，可直接学习（reviewed_visual_and_code_doom_sector_engine） | 这是一个把 Doom 式 2.5D 关卡、sector/sidedef 地图、实体系统、武器、敌人、门、HUD、地图和输入控制塞进 Shadertoy 的旗舰级游戏 shader。它的核心不是 SDF 场景，而是 Doom 风格的非 SD… | [doc](../../../deep-generated/shaders/lldGDr-_SH16C_Doom.md) |
-| #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | 已深读，可直接学习（reviewed_visual_and_code_humanimation_mocap_feedback） | [SH18] Humanimation 是一个用硬编码动作采样点驱动的 SDF 人形舞蹈 shader。它通过 Buffer A 解码 mocap pin 位置，Buffer B 用胶囊和球体拼出可读角色，再由 Image pass 添加… | [doc](../../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
-| #359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | 已深读，可直接学习（reviewed_visual_and_code） | 一个在 Shadertoy 内实现的 Win98 风格 GUI 框架。它用 buffer 像素地址保存 UI 状态和窗口数据，在 shader 中处理鼠标、窗口拖拽、按钮、复选框、滑块、滚动区域与 HSV 色盘，最终由 Image pas… | [doc](../../../deep-generated/shaders/Xs2cR1-Super_Shader_GUI_98.md) |
-| #776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo... | 已深读，可直接学习（reviewed_visual_and_code_c64_basic_keyboard） | 一个在 Shadertoy buffer 中实现的简化 Commodore 64 BASIC。Buffer A 同时保存字符屏幕、光标、程序行、解析状态和键盘输入；Image pass 用内置 8x8 字模和 C64 调色板渲染蓝底终端。 | [doc](../../../deep-generated/shaders/Xs3XW4-Commodore_64.md) |
-| #952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器 | 已深读，可直接学习（reviewed_visual_and_code_shader_cnn_app） | Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游戏状态和鼠标绘制输入，用 Buffer B/C/D 将 28x28 画布送入硬编码卷积网络、池化、全连接和 softmax，再由 Image pass 同时绘… | [doc](../../../deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) |
-| #985 SDF Texture Font / 高价值的 SDF 字体参考 | 已深读，可直接学习（reviewed_visual_and_code_sdf_texture_font_cc0） | 一个高价值的 SDF 字体参考。它不是只把字体贴到平面上，而是把字体 atlas 的 alpha distance field 用作三维距离函数，再把 G/B 梯度当成边缘法线修正。适合作为“字体贴图如何进入 raymarch 几何”的学… | [doc](../../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md) |
-| #168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec... | 已深读，可直接学习（reviewed_visual_and_code_voxel_game_engine） | 一个在 Shadertoy 多 pass 中运行的微型 Minecraft-like 体素引擎。Buffer A 保存玩家输入、物理和选择状态，Buffer B 在二维反馈纹理里生成和维护三维 voxel 世界与光照，Buffer C 生… | [doc](../../../deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md) |
+| #954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | 已深读，建议二次审计（reviewed_visual_and_code_interactive_game_buffer） | 一个在 Shadertoy 里实现完整 Battleship 玩法的交互 shader。Buffer A 把船只、棋盘、按钮、回合状态和最近射击编码为纹理状态，Image pass 读取这些状态并渲染 3D 舰船、海面、战争迷雾、火箭、爆… | [doc](../../../deep-generated/shaders/7dscD2-BattleShips.md) |
+| #556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid... | 已深读，已有二次复查记录（reviewed_visual_and_code_doom_sector_engine） | 这是一个把 Doom 式 2.5D 关卡、sector/sidedef 地图、实体系统、武器、敌人、门、HUD、地图和输入控制塞进 Shadertoy 的旗舰级游戏 shader。它的核心不是 SDF 场景，而是 Doom 风格的非 SD… | [doc](../../../deep-generated/shaders/lldGDr-_SH16C_Doom.md) |
+| #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | 已深读，建议二次审计（reviewed_visual_and_code_humanimation_mocap_feedback） | [SH18] Humanimation 是一个用硬编码动作采样点驱动的 SDF 人形舞蹈 shader。它通过 Buffer A 解码 mocap pin 位置，Buffer B 用胶囊和球体拼出可读角色，再由 Image pass 添加… | [doc](../../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
+| #359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个在 Shadertoy 内实现的 Win98 风格 GUI 框架。它用 buffer 像素地址保存 UI 状态和窗口数据，在 shader 中处理鼠标、窗口拖拽、按钮、复选框、滑块、滚动区域与 HSV 色盘，最终由 Image pas… | [doc](../../../deep-generated/shaders/Xs2cR1-Super_Shader_GUI_98.md) |
+| #776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo... | 已深读，建议二次审计（reviewed_visual_and_code_c64_basic_keyboard） | 一个在 Shadertoy buffer 中实现的简化 Commodore 64 BASIC。Buffer A 同时保存字符屏幕、光标、程序行、解析状态和键盘输入；Image pass 用内置 8x8 字模和 C64 调色板渲染蓝底终端。 | [doc](../../../deep-generated/shaders/Xs3XW4-Commodore_64.md) |
+| #952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器 | 已深读，已有二次复查记录（reviewed_visual_and_code_shader_cnn_app） | Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游戏状态和鼠标绘制输入，用 Buffer B/C/D 将 28x28 画布送入硬编码卷积网络、池化、全连接和 softmax，再由 Image pass 同时绘… | [doc](../../../deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) |
+| #985 SDF Texture Font / 高价值的 SDF 字体参考 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_texture_font_cc0） | 一个高价值的 SDF 字体参考。它不是只把字体贴到平面上，而是把字体 atlas 的 alpha distance field 用作三维距离函数，再把 G/B 梯度当成边缘法线修正。适合作为“字体贴图如何进入 raymarch 几何”的学… | [doc](../../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md) |
+| #168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec... | 已深读，已有二次复查记录（reviewed_visual_and_code_voxel_game_engine） | 一个在 Shadertoy 多 pass 中运行的微型 Minecraft-like 体素引擎。Buffer A 保存玩家输入、物理和选择状态，Buffer B 在二维反馈纹理里生成和维护三维 voxel 世界与光照，Buffer C 生… | [doc](../../../deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md) |
 
 ### 横向比较顺序
 
@@ -52,12 +52,16 @@
 - 空间重复、镜像、折叠与分形距离估计：3 个。先读 #378 Marble Marcher: SE / 把 Marble Marcher 移植到 Shadertoy...、#456 Fractal Explorer DOF / 交互式分形浏览器、#125 Wythoff explorer / Wythoff 构造交互探索器，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 体素、网格遍历与离散空间：3 个。先读 #168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#142 Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例、#600 Inside the Matrix / 真正 3D 的 Matrix 数字雨 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批补写重点
+### 下一批二次审计重点
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #187 vt220 coding at night edition / 复古 VT220 夜间编码 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个复古 VT220 夜间编码 shader。它先在缓冲里生成字符屏幕和动态内容，再在 Image pass 中把屏幕贴到弯曲 CRT 表面，并叠加外壳、反射、边缘和暗光，形成老式终端的实体感。 | [doc](../../../deep-generated/shaders/XdtfzX-vt220_coding_at_night_edition.md) |
-| #597 Ascii Art / 经典 bitmap-to-ASCII shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个经典 bitmap-to-ASCII shader。它把输入视频按 8 像素块降采样，根据灰度选择整数编码的 5x5 字符，再用字符 mask 决定输出彩色或黑白像素。 | [doc](../../../deep-generated/shaders/lssGDj-Ascii_Art.md) |
+| #954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | 已深读，建议二次审计（reviewed_visual_and_code_interactive_game_buffer） | 一个在 Shadertoy 里实现完整 Battleship 玩法的交互 shader。Buffer A 把船只、棋盘、按钮、回合状态和最近射击编码为纹理状态，Image pass 读取这些状态并渲染 3D 舰船、海面、战争迷雾、火箭、爆… | [doc](../../../deep-generated/shaders/7dscD2-BattleShips.md) |
+| #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | 已深读，建议二次审计（reviewed_visual_and_code_humanimation_mocap_feedback） | [SH18] Humanimation 是一个用硬编码动作采样点驱动的 SDF 人形舞蹈 shader。它通过 Buffer A 解码 mocap pin 位置，Buffer B 用胶囊和球体拼出可读角色，再由 Image pass 添加… | [doc](../../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
+| #359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个在 Shadertoy 内实现的 Win98 风格 GUI 框架。它用 buffer 像素地址保存 UI 状态和窗口数据，在 shader 中处理鼠标、窗口拖拽、按钮、复选框、滑块、滚动区域与 HSV 色盘，最终由 Image pas… | [doc](../../../deep-generated/shaders/Xs2cR1-Super_Shader_GUI_98.md) |
+| #776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo... | 已深读，建议二次审计（reviewed_visual_and_code_c64_basic_keyboard） | 一个在 Shadertoy buffer 中实现的简化 Commodore 64 BASIC。Buffer A 同时保存字符屏幕、光标、程序行、解析状态和键盘输入；Image pass 用内置 8x8 字模和 C64 调色板渲染蓝底终端。 | [doc](../../../deep-generated/shaders/Xs3XW4-Commodore_64.md) |
+| #985 SDF Texture Font / 高价值的 SDF 字体参考 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_texture_font_cc0） | 一个高价值的 SDF 字体参考。它不是只把字体贴到平面上，而是把字体 atlas 的 alpha distance field 用作三维距离函数，再把 G/B 梯度当成边缘法线修正。适合作为“字体贴图如何进入 raymarch 几何”的学… | [doc](../../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md) |
+| #213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo | 已深读，建议二次审计（reviewed_visual_and_code） | 一个完整的 shader 车辆物理/拉力驾驶 demo。它用缓冲纹理保存刚体和轮胎状态，实时积分悬挂、碰撞、驱动和打滑，再用 raymarch 渲染地形、车辆、轮胎痕迹和后期，支持键盘驾驶与相机控制。 | [doc](../../../deep-generated/shaders/XdcGWS-Shader_Rally.md) |
 
 本章学习目标：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
@@ -67,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：已深读 57，结构化草稿 0，其他生成/未知 2
+- 整理质量：初次深读 59，二次复查 17，二次审计候选 39
 
 高频辅助技术：
 
@@ -177,7 +181,7 @@
 - 深读：[doc](../../../deep-generated/shaders/7dscD2-BattleShips.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 98
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_interactive_game_buffer）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_interactive_game_buffer）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、水体与海面、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、2D SDF 图形、鼠标、纹理采样
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，texture 2；预览 完整可预览
 
@@ -215,7 +219,7 @@ Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固�
 - 深读：[doc](../../../deep-generated/shaders/lldGDr-_SH16C_Doom.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 97
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_doom_sector_engine）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_doom_sector_engine）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、相机射线与解析几何求交、音频、鼠标、键盘与交互控制、SDF_Raymarching、键盘、鼠标、音乐 FFT、Hash_随机
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 13，keyboard 1，musicstream 1；预览 媒体缺失
 
@@ -253,7 +257,7 @@ Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固�
 - 深读：[doc](../../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 97
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_humanimation_mocap_feedback）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_humanimation_mocap_feedback）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、法线_阴影_AO
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 2，texture 2；预览 完整可预览
 
@@ -291,7 +295,7 @@ Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固�
 - 深读：[doc](../../../deep-generated/shaders/Xs2cR1-Super_Shader_GUI_98.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、键盘、鼠标、纹理采样、法线_阴影_AO、依赖外部媒体、依赖键盘_鼠标交互
 - Pass/Input：pass buffer 1，common 1，image 1；input texture 4，buffer 2，keyboard 1；预览 视觉可预览
 
@@ -328,7 +332,7 @@ Shadertoy buffer 可以当作小型状态数据库，用固定像素地址保存
 - 深读：[doc](../../../deep-generated/shaders/Xs3XW4-Commodore_64.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_c64_basic_keyboard）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_c64_basic_keyboard）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、读 ShaderToy 工程、拆函数与调试、键盘、CRT_Glitch_扫描线、依赖外部媒体、依赖键盘_鼠标交互、仅视觉预览、反馈 Buffer
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1；预览 视觉可预览
 
@@ -366,7 +370,7 @@ shader buffer 可以当字符显存和状态内存使用，不只是图像历史
 - 深读：[doc](../../../deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_shader_cnn_app）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_shader_cnn_app）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、鼠标、纹理采样、体积渲染、可完整预览
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 12，texture 1；预览 完整可预览
 
@@ -404,7 +408,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 - 深读：[doc](../../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 教程，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_texture_font_cc0）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sdf_texture_font_cc0）
 - 技术标签：纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、Cubemap、纹理采样、抗锯齿
 - Pass/Input：pass image 1；input cubemap 1，texture 1；预览 完整可预览
 
@@ -442,7 +446,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 - 深读：[doc](../../../deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_voxel_game_engine）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_voxel_game_engine）
 - 技术标签：体素、网格遍历与离散空间、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、曲线_线段距离、SDF_Raymarching、体素_网格遍历、键盘、鼠标
 - Pass/Input：pass buffer 4，image 1；input buffer 14，keyboard 2，musicstream 1，texture 1；预览 媒体缺失
 
@@ -480,7 +484,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 - 深读：[doc](../../../deep-generated/shaders/XdcGWS-Shader_Rally.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、鼠标、纹理采样、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 3，image 1；input buffer 7，texture 2，keyboard 1；预览 视觉可预览
 
@@ -518,7 +522,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 - 深读：[doc](../../../deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_shader_dungeon_game）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_shader_dungeon_game）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、音频、鼠标、键盘与交互控制、键盘、音乐 FFT、纹理采样、体积渲染、依赖音频
 - Pass/Input：pass buffer 4，image 1；input buffer 12，keyboard 1，musicstream 1，texture 1；预览 媒体缺失
 
@@ -556,7 +560,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 - 深读：[doc](../../../deep-generated/shaders/wtS3W3-Sunset_Drive_Unlimited.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、键盘、音乐 FFT、纹理采样、Bloom_Glow
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 6，texture 3，keyboard 1，musicstream 1；预览 媒体缺失
 
@@ -593,7 +597,7 @@ Buffer A 可作为小型游戏状态内存，配合 keyboard 输入实现开始�
 - 深读：[doc](../../../deep-generated/shaders/3lKyDR-Marble_Marcher_SE.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Cubemap、键盘、麦克风_摄像头、纹理采样
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 7，texture 2，cubemap 1，keyboard 1；预览 视觉可预览
 
@@ -631,7 +635,7 @@ common.glsl 集中定义几何、颜色编码、PBR 和关卡基础函数。de_f
 - 深读：[doc](../../../deep-generated/shaders/XltGDr-_SH16C_Contra.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_contra_sprite_game）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_contra_sprite_game）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、键盘、音乐 FFT、纹理采样、色散_RGB Shift
 - Pass/Input：pass buffer 4，image 1；input buffer 7，keyboard 1，musicstream 1；预览 媒体缺失
 
@@ -669,7 +673,7 @@ common.glsl 集中定义几何、颜色编码、PBR 和关卡基础函数。de_f
 - 深读：[doc](../../../deep-generated/shaders/XdtSDH-Candy_Crush.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_match3_buffer_game）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_match3_buffer_game）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、Cubemap、鼠标、音乐 FFT、纹理采样、反射_折射_Fresnel
 - Pass/Input：pass buffer 3，image 1；input buffer 9，cubemap 1，musicstream 1，texture 1；预览 媒体缺失
 
@@ -707,7 +711,7 @@ common.glsl 集中定义几何、颜色编码、PBR 和关卡基础函数。de_f
 - 深读：[doc](../../../deep-generated/shaders/Ms3XWN-Pacman_Game.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、Blur_Gaussian_Bokeh、CRT_Glitch_扫描线、依赖外部媒体
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，keyboard 1；预览 视觉可预览
 
@@ -745,7 +749,7 @@ Common 定义所有状态纹理地址：Pacman 位置、下一移动方向、剩
 - 深读：[doc](../../../deep-generated/shaders/wsByWV-Voxel_game_Evolution.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_voxel_evolution_engine）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_voxel_evolution_engine）
 - 技术标签：体素、网格遍历与离散空间、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、解析几何求交、体素_网格遍历、键盘、鼠标、纹理采样
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 17，keyboard 1；预览 视觉可预览
 
@@ -783,7 +787,7 @@ Common 定义所有状态纹理地址：Pacman 位置、下一移动方向、剩
 - 深读：[doc](../../../deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_crossy_sdf_game）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_crossy_sdf_game）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、SDF_Raymarching、键盘、音乐 FFT、纹理采样、Hash_随机
 - Pass/Input：pass buffer 2，image 1；input buffer 4，texture 2，keyboard 1，musicstream 1；预览 媒体缺失
 
@@ -821,7 +825,7 @@ Common 定义所有状态纹理地址：Pacman 位置、下一移动方向、剩
 - 深读：[doc](../../../deep-generated/shaders/lslXW8-2D_Vector_Graphics_Library.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_public_domain）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_public_domain）
 - 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、鼠标、纹理采样、抗锯齿
 - Pass/Input：pass common 1，image 1；input texture 2；预览 完整可预览
 
@@ -859,7 +863,7 @@ Common tab 是库主体，开头列出公开 API：set_source_* 设置颜色、�
 - 深读：[doc](../../../deep-generated/shaders/3dlSzs-GLSL_Auto_Tetris.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_keyboard_slow_preview）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_keyboard_slow_preview）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、键盘、鼠标、依赖外部媒体、依赖键盘_鼠标交互、本地预览异常待排查、仅视觉预览
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，keyboard 1；预览 视觉可预览
 
@@ -897,7 +901,7 @@ GPU framebuffer Tetris 状态机 shader。它把每个 Tetris 棋盘压成 bit-p
 - 深读：[doc](../../../deep-generated/shaders/slBXWc-Procedural_Swords.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_pixelart_generator）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_pixelart_generator）
 - 技术标签：2D 形状函数、mask 与抗锯齿、多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、纹理采样、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 5；预览 完整可预览
 
@@ -935,7 +939,7 @@ Procedural Swords 是一个完整的像素剑生成管线。它把“形状生�
 - 深读：[doc](../../../deep-generated/shaders/tslfWs-Rubik_s_Ball.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sound_animation）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sound_animation）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、鼠标、音乐 FFT、Sound Pass 合成声音、抗锯齿
 - Pass/Input：pass common 1，image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -973,7 +977,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 - 深读：[doc](../../../deep-generated/shaders/MdyGRW-Fractal_Explorer_DOF.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、鼠标、纹理采样、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 3，texture 2，keyboard 1；预览 视觉可预览
 
@@ -1011,7 +1015,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 - 深读：[doc](../../../deep-generated/shaders/llySRh-iResolution_iMouse_iDate_etc.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 参考，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、Cubemap、键盘、鼠标、音乐 FFT
 - Pass/Input：pass buffer 1，cubemap 1，image 1；input keyboard 1，music 1，texture 1，video 1；预览 视觉可预览
 
@@ -1049,7 +1053,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 - 深读：[doc](../../../deep-generated/shaders/msVXWD-Handwritten_Digit_Recognizer_CNN.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mnist_cnn_shader_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_mnist_cnn_shader_deep）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、鼠标、纹理采样、可完整预览、依赖外部媒体、依赖键盘_鼠标交互、反馈 Buffer
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 9，texture 1；预览 完整可预览
 
@@ -1087,7 +1091,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 - 深读：[doc](../../../deep-generated/shaders/XlcSDr-Clickable_Starfield.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_clickable_starfield_navigation）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_clickable_starfield_navigation）
 - 技术标签：星空、星云、行星与宇宙尺度、体素、网格遍历与离散空间、多 Pass 管线、反馈 Buffer 与时间累积、体素_网格遍历、键盘、鼠标、纹理采样、Hash_随机
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1，texture 1；预览 视觉可预览
 
@@ -1163,7 +1167,7 @@ HUD 可以拆成许多小型 SDF UI 函数，再由 overlay 函数统一合成�
 - 深读：[doc](../../../deep-generated/shaders/3dl3RH-GRIS_Pause_Menu.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 教程，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_keyboard_pause_menu_restricted）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_keyboard_pause_menu_restricted）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、2D SDF 图形、键盘、依赖外部媒体、依赖键盘_鼠标交互、仅视觉预览
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1；预览 视觉可预览
 
@@ -1239,7 +1243,7 @@ HUD 可以拆成许多小型 SDF UI 函数，再由 overlay 函数统一合成�
 - 深读：[doc](../../../deep-generated/shaders/7t3fzs-UI_Test_4.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sci_fi_ui_sound）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sci_fi_ui_sound）
 - 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、抗锯齿、Hash_随机、体积渲染
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -1277,7 +1281,7 @@ Image pass 是一个 836 行的程序化 2D UI 绘制器。开头用 B()、Tri()
 - 深读：[doc](../../../deep-generated/shaders/lsXGzf-Input_-_Keyboard.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 教程，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_keyboard_input_demo）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_keyboard_input_demo）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、键盘、纹理采样、依赖外部媒体、依赖键盘_鼠标交互、仅视觉预览、反馈 Buffer
 - Pass/Input：pass image 1；input keyboard 1；预览 视觉可预览
 
@@ -1315,7 +1319,7 @@ Image pass 是一个 836 行的程序化 2D UI 绘制器。开头用 B()、Tri()
 - 深读：[doc](../../../deep-generated/shaders/4cjBDc-Basic_Color_Picker.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 教程，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_one_pixel_hsv_picker_deep）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_one_pixel_hsv_picker_deep）
 - 技术标签：坐标系统、时间驱动与调色、多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、2D SDF 图形、鼠标、抗锯齿
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1353,7 +1357,7 @@ Shadertoy 交互状态可以只存在 buffer 的一个像素里。；用 data.w 
 - 深读：[doc](../../../deep-generated/shaders/Md3yRB-Wythoff_explorer.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、键盘、鼠标、纹理采样、抗锯齿
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，texture 2，keyboard 1；预览 视觉可预览
 
@@ -1391,17 +1395,17 @@ Shadertoy 交互状态可以只存在 buffer 的一个像素里。；用 data.w 
 - 深读：[doc](../../../deep-generated/shaders/XdtfzX-vt220_coding_at_night_edition.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：4 / 参考，优先级 91
-- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_limited）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、曲线_线段距离、2D SDF 图形、鼠标、Bloom_Glow、CRT_Glitch_扫描线、反射_折射_Fresnel
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 1；预览 完整可预览
 
 **为什么读它**
 
-一个复古 VT220 夜间编码 shader。它先在缓冲里生成字符屏幕和动态内容，再在 Image pass 中把屏幕贴到弯曲 CRT 表面，并叠加外壳、反射、边缘和暗光，形成老式终端的实体感。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个复古 VT220 夜间编码 shader。它先在缓冲里生成字符屏幕和动态内容，再在 Image pass 中把屏幕贴到弯曲 CRT 表面，并叠加外壳、反射、边缘和暗光，形成老式终端的实体感。
 
 **做法拆解**
 
-这是一个终端怀旧场景。Buffer B 负责生成屏幕内容：vt220Font、textLines 和 somePlasma 一类函数把字符、文本行和背景动态写到纹理里。Image pass 再把这张屏幕内容贴到一个曲面 CRT 表面上。 Image 里 CurvedSurface 和 crtCurve 负责屏幕弯曲，后续分层处理屏幕玻璃、边框、机身外壳、反光和 glow。它不是简单的 2D 文本 shader，而是先做终端内容，再通过几何/光学层把内容“装进”一台老显示器。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/2D SDF 图形、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是一个终端怀旧场景。Buffer B 负责生成屏幕内容：vt220Font、textLines 和 somePlasma 一类函数把字符、文本行和背景动态写到纹理里。Image pass 再把这张屏幕内容贴到一个曲面 CRT 表面上。 Image 里 CurvedSurface 和 crtCurve 负责屏幕弯曲，后续分层处理屏幕玻璃、边框、机身外壳、反光和 glow。它不是简单的 2D 文本 shader，而是先做终端内容，再通过几何/光学层把内容“装进”一台老显示器。
 
 **独特亮点**
 
@@ -1423,17 +1427,13 @@ Shadertoy 交互状态可以只存在 buffer 的一个像素里。；用 data.w 
 - 作品围绕固定终端构图，不是通用终端模拟器。
 - 字体和文本布局硬编码，扩展内容需要改 GLSL。
 
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/2D SDF 图形、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
-
 ### #466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果
 
 - 原站：https://www.shadertoy.com/view/WsG3D3
 - 深读：[doc](../../../deep-generated/shaders/WsG3D3-Futuristic_3D_circle.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 4；预览 完整可预览
 
@@ -1471,7 +1471,7 @@ Shadertoy 交互状态可以只存在 buffer 的一个像素里。；用 data.w 
 - 深读：[doc](../../../deep-generated/shaders/4t3BWl-Inside_the_Matrix.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：体素、网格遍历与离散空间、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、体素_网格遍历、鼠标、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1509,7 +1509,7 @@ Shadertoy 交互状态可以只存在 buffer 的一个像素里。；用 data.w 
 - 深读：[doc](../../../deep-generated/shaders/lsXSDn-Matrix_Rain_Shader.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_matrix_video_overlay）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_matrix_video_overlay）
 - 技术标签：纹理、Cubemap、视频与外部媒体、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、纹理采样、视频输入、Hash_随机、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input video 1；预览 完整可预览
 
@@ -1623,7 +1623,7 @@ Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开�
 - 深读：[doc](../../../deep-generated/shaders/4sfGRH-TextCandy.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、火焰、极光、闪电、等离子与能量线、法线、阴影、AO 与基础光照、SDF_Raymarching、Domain Warping、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1660,17 +1660,17 @@ Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开�
 - 深读：[doc](../../../deep-generated/shaders/lssGDj-Ascii_Art.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 教程，优先级 90
-- 整理质量：生成记录，待确认深度（reviewed_code_local_preview_issue）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue）
 - 技术标签：纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、鼠标、视频输入、可完整预览、依赖外部媒体、依赖键盘_鼠标交互、本地预览异常待排查
 - Pass/Input：pass image 1；input video 1；预览 完整可预览
 
 **为什么读它**
 
-一个经典 bitmap-to-ASCII shader。它把输入视频按 8 像素块降采样，根据灰度选择整数编码的 5x5 字符，再用字符 mask 决定输出彩色或黑白像素。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个经典 bitmap-to-ASCII shader。它把输入视频按 8 像素块降采样，根据灰度选择整数编码的 5x5 字符，再用字符 mask 决定输出彩色或黑白像素。
 
 **做法拆解**
 
-单 Image pass。character(n, p) 把一个整数 n 当作 5x5 字符位图，先把局部坐标量化到 0..4，再通过 bit shift 测某一位是否为 1。这样一个字符只需一个整数常量。 主函数按 8 像素块采样输入视频：floor(pix/8.0)*8.0/iResolution.xy 让同一字符块使用同一个源颜色。灰度用标准近似权重 0.3R + 0.59G + 0.11B，再通过阈值选择 :、*、o、&、8、@、# 等有限字符。源码里还保留了更完整的 A-Z/0-9 字符表阈值，但被注释掉。 局部字符坐标 mod(pix/4.0, 2.0)-1.0 决定当前像素在字形内部的位置。鼠标按下时输出黑白字符，不按时输出源颜色乘以字符 mask，形成彩色 ASCII。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/鼠标、技术实现/音视频与输入/视频输入、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+单 Image pass。character(n, p) 把一个整数 n 当作 5x5 字符位图，先把局部坐标量化到 0..4，再通过 bit shift 测某一位是否为 1。这样一个字符只需一个整数常量。 主函数按 8 像素块采样输入视频：floor(pix/8.0)*8.0/iResolution.xy 让同一字符块使用同一个源颜色。灰度用标准近似权重 0.3R + 0.59G + 0.11B，再通过阈值选择 :、*、o、&、8、@、# 等有限字符。源码里还保留了更完整的 A-Z/0-9 字符表阈值，但被注释掉。 局部字符坐标 mod(pix/4.0, 2.0)-1.0 决定当前像素在字形内部的位置。鼠标按下时输出黑白字符，不按时输出源颜色乘以字符 mask，形成彩色 ASCII。
 
 **独特亮点**
 
@@ -1691,10 +1691,6 @@ Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开�
 - 历史本地预览依赖视频输入，缺失时会接近黑屏；当前需要重跑 video frame 上传路径。
 - 字符块大小和灰度阈值都是固定值，不同分辨率或字体需要重调。
 - 有限字符集会保留强风格，但亮度层级比完整字符集少。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/鼠标、技术实现/音视频与输入/视频输入、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 ### #890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader
 
@@ -1816,7 +1812,7 @@ GlyphSDF 负责从 16x16 字体图集中取某个 ASCII 字符的距离值： p 
 - 深读：[doc](../../../deep-generated/shaders/Xt3SR4-Interactive_thinks.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：4 / 参考，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、鼠标、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
@@ -1968,7 +1964,7 @@ abs(iMouse.zw) 才是点击位置，符号位承载状态。；交互调试时�
 - 深读：[doc](../../../deep-generated/shaders/MddGzf-Bricks_Game.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_bricks_game_state_sdf_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_bricks_game_state_sdf_deep）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、2D SDF 图形、键盘、鼠标、音乐 FFT
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1，musicstream 1；预览 媒体缺失
 
@@ -2082,7 +2078,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 - 深读：[doc](../../../deep-generated/shaders/ldlSzX-synthetic_aperture.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 参考，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、键盘、鼠标、Hash_随机、依赖外部媒体、依赖键盘_鼠标交互、仅视觉预览
 - Pass/Input：pass image 1；input keyboard 1；预览 视觉可预览
 

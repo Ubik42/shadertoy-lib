@@ -5,30 +5,30 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Queued records: 425
+- Queued records: 423
 - P0: 0
-- P1: 119
-- P2: 306
+- P1: 118
+- P2: 305
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 119 |
-| P2 | 306 |
+| P1 | 118 |
+| P2 | 305 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| complex-technique | 310 |
-| multi-pass-feedback | 233 |
+| complex-technique | 308 |
+| multi-pass-feedback | 231 |
 | top-200-audit | 200 |
 | second-pass-reviewed | 160 |
-| preview-capability-gap | 136 |
+| preview-capability-gap | 135 |
 | media-runtime-audit | 123 |
-| interaction-audit | 74 |
+| interaction-audit | 73 |
 | missing-media | 73 |
 | rights-risk-review | 36 |
 | preview-or-render-issue | 25 |
@@ -105,7 +105,6 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 42 | [Fractal Explorer DOF<br>交互式分形浏览器](../curation/deep-generated/shaders/MdyGRW-Fractal_Explorer_DOF.md) | MdyGRW | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P1 | 42 | [Day at the Lake<br>Nimitz 风格 cyclic noise 湖景 shader](../curation/deep-generated/shaders/wl3czN-Day_at_the_Lake.md) | wl3czN | complex-technique, multi-pass-feedback, rights-risk-review | Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P1 | 42 | [Fractal Cave<br>Fractal Cave 是 iq 的分形洞穴 path tr...](../curation/deep-generated/shaders/Xtt3Wn-Fractal_Cave.md) | Xtt3Wn | complex-technique, multi-pass-feedback, rights-risk-review | Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| P1 | 42 | [Isosurface with SSS<br>把 128^3 密度场和光穿透结果打包进 cubemap page](../curation/deep-generated/shaders/WdjfDG-Isosurface_with_SSS.md) | WdjfDG | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P1 | 42 | [My First Shader Sound<br>完整的 shader sound 示例](../curation/deep-generated/shaders/MtGSWc-My_First_Shader_Sound.md) | MtGSWc | complex-technique, media-runtime-audit | Path tracing / ray tracing topic needs second-pass explanation.<br>Simulation / fluid topic needs second-pass explanation.<br>Contains sound pass; needs audio render/listening sample. |
 | P1 | 42 | [Pistons with Motion Blur<br>程序机械 SDF + 真实时间采样运动模糊 + sound p...](../curation/deep-generated/shaders/7lsGRf-Pistons_with_Motion_Blur.md) | 7lsGRf | complex-technique, media-runtime-audit, multi-pass-feedback | Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes.<br>Contains sound pass; needs audio render/listening sample. |
 | P1 | 41 | [Hybrid SDF-Voxel Traversal<br>混合 SDF 与体素 DDA 的遍历实验](../curation/deep-generated/shaders/dtVSzw-Hybrid_SDF-Voxel_Traversal.md) | dtVSzw | media-runtime-audit, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 157).<br>Deep status needs follow-up: reviewed_code_preview_failed.<br>Uses volume input. |
@@ -117,5 +116,6 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 40 | [Very fast procedural ocean<br>追求速度的程序海面 shader](../curation/deep-generated/shaders/MdXyzX-Very_fast_procedural_ocean.md) | MdXyzX | complex-technique, top-200-audit | Top 200 liked corpus audit candidate (sequence 27).<br>Simulation / fluid topic needs second-pass explanation.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P1 | 40 | [Sirenian Dawn<br>程序化外星黎明地形 shader](../curation/deep-generated/shaders/XsyGWV-Sirenian_Dawn.md) | XsyGWV | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 37).<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P1 | 40 | [Warping - procedural 2<br>IQ 的 domain warping 教学型 shader](../curation/deep-generated/shaders/lsl3RH-Warping_-_procedural_2.md) | lsl3RH | complex-technique, top-200-audit | Top 200 liked corpus audit candidate (sequence 41).<br>Simulation / fluid topic needs second-pass explanation.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| ... | ... | ... | ... | ... | 345 more in JSON report |
+| P1 | 40 | [up in the cloud sea<br>分层插画云海 shader](../curation/deep-generated/shaders/Ndc3zl-up_in_the_cloud_sea.md) | Ndc3zl | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 48).<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| ... | ... | ... | ... | ... | 343 more in JSON report |
 

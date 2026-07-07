@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:20:18.420Z",
+  "generated_at": "2026-07-07T16:26:48.887Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -83407,6 +83407,7 @@
           "topic:volumetric-clouds"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "fractal-folding",
           "volumetric-clouds",
@@ -83414,7 +83415,8 @@
           "postprocessing",
           "multi-pass-feedback",
           "interaction-game-ui",
-          "texture-media"
+          "texture-media",
+          "optimization-code-golf"
         ],
         "shadertoy_tags": [
           "mandelbulb",

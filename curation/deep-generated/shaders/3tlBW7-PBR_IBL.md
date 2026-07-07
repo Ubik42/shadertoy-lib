@@ -83,6 +83,31 @@ PBR + IBL 是一个在 Shadertoy 中实现完整 PBR/image-based lighting 管线
 - 用不同 cubemap 输入验证照明缓存是否正确刷新。
 - 把 `BufferB -> BufferC -> Image.getIrradiance` 的数据依赖整理成图，方便 AI 检索时理解 pass 角色。
 
+## 二次复查记录
+
+复查日期：2026-07-08
+
+复查结论保持：这是目前库里最适合讲“Shadertoy 如何临时搭出完整 PBR/IBL 预计算管线”的样本。它的重点不是球体几何，而是把引擎里通常离线或启动时完成的 irradiance / prefilter / BRDF LUT 拆进 BufferB、BufferC，再由 Image pass 做材质评估。
+
+教学拆解建议按三层讲：
+
+- 第一层是直接光 PBR。`BRDF()` 负责 Cook-Torrance 主体，`distribution()` / `smiths()` / `fresnelSchlickRoughness()` 分别对应 GGX NDF、几何遮蔽和 Fresnel；金属度通过 `F0 = mix(vec3(0.04), tintColour, metalness)` 把介质和金属分开。
+- 第二层是 diffuse IBL。BufferB 从 cubemap 生成 equirectangular projection，并在左上角少量像素写入 R/G/B 三组 spherical harmonics 矩阵；Image pass 的 `getSHIrradiance()` 直接用法线二次型查询低频环境漫反射。
+- 第三层是 specular IBL。BufferC 用 Hammersley + `importanceSampleGGX()` 对环境图按 roughness 卷积，打包成 5 级 roughness atlas，同时生成 split-sum 需要的二通道 `integrateBRDF()` LUT；Image pass 再用 `getEnvironment()` 和 `getBRDFIntegrationMap()` 合成镜面环境反射。
+
+源码复核补充：
+
+- BufferA 只存鼠标、相机和分辨率变化标记，是全管线的状态页，不参与 PBR 计算。
+- BufferB 的 `run = iFrame == 0 || cubemapChangedFlag` 说明 SH 和环境投影只在首帧或 cubemap 变化时重算；左上角 `(4.5, 4.5)` 像素保存 cubemap sample color 用于检测变化。
+- BufferC 同样用 cubemap change flag 控制重算，并把 roughness 0、0.25、0.5、0.75、1.0 分别布局到不同 atlas 区域；roughness 0 直接使用环境图，粗糙级别才做昂贵 prefilter。
+- Image pass 的 `getIrradiance()` 是最终教学入口：它先取 albedo/metalness/roughness/detail normal，再组合直接光、SH diffuse、prefiltered specular、BRDF LUT、energy compensation、tone mapping。
+
+学习定位：
+
+- 适合放在“PBR 管线拆解”而不是“漂亮材质球”章节；它能讲清楚实时渲染里为什么需要预积分和缓存。
+- 对 AI 检索很有价值的关键词是：split-sum IBL、spherical harmonics irradiance、GGX prefilter、BRDF integration LUT、roughness atlas、anisotropic BRDF、triplanar detail normal。
+- 迁移到引擎时应保留算法结构，重写资源布局；Shadertoy 版 atlas 和左上角状态像素是环境约束下的工程技巧，不是通用 API 设计。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/3tlBW7-PBR_IBL.md`
