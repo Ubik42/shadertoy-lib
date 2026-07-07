@@ -1,6 +1,6 @@
 # Shadertoy 1000 Shader 学习地图与教学书
 
-生成时间：2026-07-07T05:30:12.444Z
+生成时间：2026-07-07T05:32:43.384Z
 
 这份书不是按“画面像什么”浏览，而是按“学习者应该拿它学什么”组织 1000 个 shader。每个 shader 只有一个主学习章节，另有若干辅助章节；主章节用于安排学习路线，辅助章节用于交叉索引。
 
@@ -14,8 +14,8 @@
 ## 全书状态
 
 - Shader 总数：1000
-- 人工阅读校正：920
-- 已人工读到序号：920
+- 人工阅读校正：960
+- 已人工读到序号：960
 - 学习阶段：6
 - 学习章节：28
 
@@ -25,81 +25,81 @@
 
 让学习者能读懂单个 fragment 如何从坐标、时间和颜色函数生成画面。
 
-本阶段样本：133，人工校正：108
+本阶段样本：127，人工校正：115
 
 | 章节 | 样本数 | 目标 |
 |---|---:|---|
-| 坐标系统、时间驱动与调色 | 7 | 掌握 fragCoord 到 UV、屏幕比例修正、时间动画、palette、gamma 和基础颜色输出。 |
-| 2D 形状函数、mask 与抗锯齿 | 54 | 用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。 |
-| Hash、随机、噪声与 fBM | 67 | 理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。 |
+| 坐标系统、时间驱动与调色 | 9 | 掌握 fragCoord 到 UV、屏幕比例修正、时间动画、palette、gamma 和基础颜色输出。 |
+| 2D 形状函数、mask 与抗锯齿 | 56 | 用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。 |
+| Hash、随机、噪声与 fBM | 57 | 理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。 |
 | 读 ShaderToy 工程、拆函数与调试 | 5 | 建立读源码顺序：先找 pass、入口、相机、map、shade、后处理，再记录可复用函数。 |
 
 ### 2. 程序几何：射线、SDF、高度场、体素与空间折叠
 
 从二维图形进入三维程序场景，理解射线如何命中几何以及几何如何被程序生成。
 
-本阶段样本：226，人工校正：218
+本阶段样本：231，人工校正：225
 
 | 章节 | 样本数 | 目标 |
 |---|---:|---|
-| 相机射线与解析几何求交 | 17 | 掌握 ray origin/direction、球/平面/盒求交、深度、法线和简单材质。 |
+| 相机射线与解析几何求交 | 18 | 掌握 ray origin/direction、球/平面/盒求交、深度、法线和简单材质。 |
 | SDF 基元、布尔组合与 Raymarching | 89 | 理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。 |
-| 空间重复、镜像、折叠与分形距离估计 | 92 | 学习少量公式如何通过坐标变换放大成复杂结构。 |
+| 空间重复、镜像、折叠与分形距离估计 | 94 | 学习少量公式如何通过坐标变换放大成复杂结构。 |
 | 高度场追踪：海面、地形与单值表面 | 5 | 掌握海面、山地、沙丘等单值表面如何用高度函数和区间搜索快速求交。 |
-| 体素、网格遍历与离散空间 | 23 | 理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。 |
+| 体素、网格遍历与离散空间 | 25 | 理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。 |
 
 ### 3. 材质与画面可信度：光照、透明、PBR 与后处理
 
 理解画面从“有形体”变成“可信且好看”的关键公式。
 
-本阶段样本：139，人工校正：128
+本阶段样本：138，人工校正：133
 
 | 章节 | 样本数 | 目标 |
 |---|---:|---|
 | 法线、阴影、AO 与基础光照 | 15 | 掌握估算法线、漫反射、镜面、软阴影、环境遮蔽和补光。 |
-| 反射、折射、Fresnel 与玻璃/水/晶体 | 37 | 学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。 |
-| PBR、BRDF、粗糙度与金属度 | 17 | 理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。 |
+| 反射、折射、Fresnel 与玻璃/水/晶体 | 39 | 学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。 |
+| PBR、BRDF、粗糙度与金属度 | 18 | 理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。 |
 | 半透明、次表面散射与有机材质 | 16 | 学习皮肤、蜗牛、黏液、蜡质和玉石类材质如何用厚度、背光和散射近似表达。 |
-| Bloom、景深、运动模糊、色调映射与风格化后期 | 54 | 理解最终画面如何通过后处理获得摄影感、复古感或插画感。 |
+| Bloom、景深、运动模糊、色调映射与风格化后期 | 50 | 理解最终画面如何通过后处理获得摄影感、复古感或插画感。 |
 
 ### 4. 自然与能量现象：水、地形、云、火焰、宇宙
 
 把前面的几何、噪声和材质组合成可识别的自然/宇宙效果。
 
-本阶段样本：193，人工校正：187
+本阶段样本：197，人工校正：193
 
 | 章节 | 样本数 | 目标 |
 |---|---:|---|
-| 水体与海面 | 39 | 学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。 |
-| 地形、山谷、沙漠与自然场景 | 31 | 学习大尺度地貌、地平线雾、植被假象、相机路径和构图。 |
-| 云、雾、烟与体积积分 | 48 | 掌握沿射线累积密度、透射率、散射、步长和体积光照。 |
+| 水体与海面 | 38 | 学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。 |
+| 地形、山谷、沙漠与自然场景 | 33 | 学习大尺度地貌、地平线雾、植被假象、相机路径和构图。 |
+| 云、雾、烟与体积积分 | 49 | 掌握沿射线累积密度、透射率、散射、步长和体积光照。 |
 | 火焰、极光、闪电、等离子与能量线 | 38 | 学习发光介质、曲线路径、强高光、黑体色和抽象能量效果。 |
-| 星空、星云、行星与宇宙尺度 | 37 | 学习星点、分形星云、球面行星、大气边缘和空间构图。 |
+| 星空、星云、行星与宇宙尺度 | 39 | 学习星点、分形星云、球面行星、大气边缘和空间构图。 |
 
 ### 5. 状态系统：多 Pass、反馈、模拟、音频与交互
 
 理解 shader 不只是单帧公式，也可以变成小型实时系统。
 
-本阶段样本：184，人工校正：154
+本阶段样本：178，人工校正：165
 
 | 章节 | 样本数 | 目标 |
 |---|---:|---|
-| 多 Pass 管线、反馈 Buffer 与时间累积 | 32 | 掌握 Buffer A/B/C/D、上一帧反馈、历史累积、重投影和 pass 分工。 |
-| 流体、粒子、反应扩散与元胞自动机 | 56 | 学习如何把状态压进纹理，在 GPU 上推进动态系统。 |
-| 音频、鼠标、键盘与交互控制 | 27 | 学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。 |
+| 多 Pass 管线、反馈 Buffer 与时间累积 | 20 | 掌握 Buffer A/B/C/D、上一帧反馈、历史累积、重投影和 pass 分工。 |
+| 流体、粒子、反应扩散与元胞自动机 | 60 | 学习如何把状态压进纹理，在 GPU 上推进动态系统。 |
+| 音频、鼠标、键盘与交互控制 | 26 | 学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。 |
 | 纹理、Cubemap、视频与外部媒体 | 17 | 理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。 |
-| Shader 内应用、小游戏、GUI 与文字系统 | 52 | 学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。 |
+| Shader 内应用、小游戏、GUI 与文字系统 | 55 | 学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。 |
 
 ### 6. 完整作品：风格、工程组织、性能与改写
 
 把单项技术整理成完整可读、可改、可复用的作品结构。
 
-本阶段样本：125，人工校正：125
+本阶段样本：129，人工校正：129
 
 | 章节 | 样本数 | 目标 |
 |---|---:|---|
-| 风格化插画、海报、笔触与非真实感渲染 | 32 | 学习如何用有限形状、线条、色板和后期构成明确风格。 |
-| 大型场景组织、材质 ID、模块化与镜头 | 45 | 学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。 |
+| 风格化插画、海报、笔触与非真实感渲染 | 35 | 学习如何用有限形状、线条、色板和后期构成明确风格。 |
+| 大型场景组织、材质 ID、模块化与镜头 | 46 | 学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。 |
 | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 36 | 学习短代码、高性价比近似、循环预算和视觉错觉。 |
 | 复刻、致敬、完整 demo 与工程案例 | 12 | 学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。 |
 
@@ -205,7 +205,9 @@
 | 223 | Will it blend / 颜色插值方式对比 shader | 2 | reference | 一个颜色插值方式对比 shader。它把 RGB、HSV、CIE Lch 和自定义饱和度修正混合放在同一画面中，直观展示为什么普通 RGB lerp 容易变灰，以及如何通过颜色空间或饱和度补偿得到更鲜活的渐变。 | [doc](../curation/deep-generated/shaders/lsdGzN-Will_it_blend.md) |
 | 165 | [SIG2014] - Total Noob / 极坐标入门 shader | 1 | tutorial | 一个极坐标入门 shader：把屏幕点转为角度和半径，用角度控制循环 RGB 颜色，用径向反比衰减画出发光圆环。代码简单但完整展示了 polar mapping、时间变色和基础 glow 的组合。 | [doc](../curation/deep-generated/shaders/XdlSDs-_SIG2014_-_Total_Noob.md) |
 | 369 | Smooth HSV / 平滑 HSV 转 RGB 的颜色空间演示 | 1 | tutorial | 一个平滑 HSV 转 RGB 的颜色空间演示。它在标准 HSV 分段线性转换之后加入 cubic smoothstep，使 hue 线性变化时 RGB 分量更连续，并用全屏 hue/value 渐变对比标准版本和平滑版本。 | [doc](../curation/deep-generated/shaders/MsS3Wc-Smooth_HSV.md) |
+| 951 | Sphere mappings / Sphere mappings 相关的程序视觉效果 | 2 | tutorial | Sphere mappings 是一个Sphere mappings 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只… | [doc](../curation/deep-generated/shaders/4sjXW1-Sphere_mappings.md) |
 | 233 | glow shader test 2 / 极坐标噪声驱动的发光环测试 shader | 2 | tutorial | 一个极坐标噪声驱动的发光环测试 shader。它把屏幕空间映射成环形坐标，用火焰噪声生成边缘扰动，再用紫蓝色 ramp 着色，适合学习选中轮廓、能量护盾或圆形 UI glow 的基础做法。 | [doc](../curation/deep-generated/shaders/4dSfDK-glow_shader_test_2.md) |
+| 938 | Glossy Gradients / Glossy Gradients 相关的程序视觉效果 | 1 | case-study | Glossy Gradients 是一个Glossy Gradients 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 | [doc](../curation/deep-generated/shaders/lX2GDR-Glossy_Gradients.md) |
 
 ### 本章完整索引
 
@@ -217,7 +219,9 @@
 | 223 | Will it blend / 颜色插值方式对比 shader | 坐标系统、时间驱动与调色 | 2 | reference | 95 | [doc](../curation/deep-generated/shaders/lsdGzN-Will_it_blend.md) |
 | 165 | [SIG2014] - Total Noob / 极坐标入门 shader | 坐标系统、时间驱动与调色 | 1 | tutorial | 92 | [doc](../curation/deep-generated/shaders/XdlSDs-_SIG2014_-_Total_Noob.md) |
 | 369 | Smooth HSV / 平滑 HSV 转 RGB 的颜色空间演示 | 坐标系统、时间驱动与调色 | 1 | tutorial | 92 | [doc](../curation/deep-generated/shaders/MsS3Wc-Smooth_HSV.md) |
+| 951 | Sphere mappings / Sphere mappings 相关的程序视觉效果 | 坐标系统、时间驱动与调色 | 2 | tutorial | 92 | [doc](../curation/deep-generated/shaders/4sjXW1-Sphere_mappings.md) |
 | 233 | glow shader test 2 / 极坐标噪声驱动的发光环测试 shader | 坐标系统、时间驱动与调色 | 2 | tutorial | 86 | [doc](../curation/deep-generated/shaders/4dSfDK-glow_shader_test_2.md) |
+| 938 | Glossy Gradients / Glossy Gradients 相关的程序视觉效果 | 坐标系统、时间驱动与调色 | 1 | case-study | 82 | [doc](../curation/deep-generated/shaders/lX2GDR-Glossy_Gradients.md) |
 
 ## 1.2 2D 形状函数、mask 与抗锯齿
 
@@ -254,6 +258,8 @@
 | 173 | Hexagons - distance / 二维六边形距离函数演示 | 2 | tutorial | 一个二维六边形距离函数演示。它把屏幕坐标映射到斜六边形网格，一次返回 cell id、边界距离和中心距离，再用这些距离画出蜂窝边、同心纹和噪声驱动的红色区域。 | [doc](../curation/deep-generated/shaders/Xd2GR3-Hexagons_-_distance.md) |
 | 790 | Smoothsteps / Smoothsteps 相关的程序视觉效果 | 1 | tutorial | Smoothsteps 是一个Smoothsteps 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 | [doc](../curation/deep-generated/shaders/st2BRd-Smoothsteps.md) |
 | 730 | Glorious Line Algorithm / 图像后处理或屏幕滤镜效果 | 2 | tutorial | Glorious Line Algorithm 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 SDF / distance field。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 | [doc](../curation/deep-generated/shaders/4tc3DX-Glorious_Line_Algorithm.md) |
+| 930 | 2D SDF Toy / 以程序几何为核心的三维 shader | 2 | tutorial | 2D SDF Toy 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、texture / media sampling。它基本依靠 GLS… | [doc](../curation/deep-generated/shaders/XsyGRW-2D_SDF_Toy.md) |
+| 934 | filtered checker (box, 2D) / 屏幕空间后处理效果 | 3 | tutorial | filtered checker (box, 2D) 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、path tracing / ray tracing、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没… | [doc](../curation/deep-generated/shaders/XlcSz2-filtered_checker_box_2D_.md) |
 | 344 | Isoline triangle / fwidth 等值线三角图案 shader | 3 | tutorial | 一个 fwidth 等值线三角图案 shader。它用可平滑重复的 simplex-ish 噪声生成连续标量场，再用取模、triangle wave 和 fwidth 转成均匀黑色等高线，最后用三角形距离场调节线宽，制造线条绕过黑色三角的版画效果。 | [doc](../curation/deep-generated/shaders/Xt3yDS-Isoline_triangle.md) |
 | 415 | Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例 | 3 | tutorial | 一个余弦调色函数的带限合成示例。它把 cos(x) 在像素宽度内做盒过滤，高频项随着像素覆盖宽度增大而衰减，从而减少密集程序图案中的混叠。 | [doc](../curation/deep-generated/shaders/WtScDt-Bandlimited_Synthesis_1.md) |
 | 429 | Smooth Noise Contours / 单 pass 的抗锯齿噪声等高线 shader | 3 | tutorial | 一个单 pass 的抗锯齿噪声等高线 shader。它不是靠多重采样硬堆画质，而是用 fwidth 构造 smooth fract / smooth floor，让量化噪声的分界线自然变软，再叠加偏移采样形成线条高光和纸片感。 | [doc](../curation/deep-generated/shaders/ldscWH-Smooth_Noise_Contours.md) |
@@ -262,8 +268,6 @@
 | 625 | Planetary gears / 2D 程序齿轮动画 | 2 | tutorial | Planetary gears 是一个 2D 程序齿轮动画。它用极坐标 sine 周期函数生成齿形，用数值梯度把隐式函数转成边界距离，再用 smoothstep 抗锯齿绘制多个旋转齿轮。它适合作为机械图案、SVG-like shader shape 和 polar SDF 的参考。 | [doc](../curation/deep-generated/shaders/MsGczV-Planetary_gears.md) |
 | 479 | Smooth Voronoi Contours / 平滑 Voronoi 等值线示例 | 3 | tutorial | 一个平滑 Voronoi 等值线示例。它用 inverse-power 累积生成连续 Voronoi 标量场，再用数值梯度调节 contour 宽度，在不做多采样的情况下得到稳定的平滑轮廓。 | [doc](../curation/deep-generated/shaders/4sdXDX-Smooth_Voronoi_Contours.md) |
 | 522 | Isometric City 2.5D / 纯 2D 片元实现的等距城市 | 4 | core | 一个纯 2D 片元实现的等距城市。它用 tile id、等距坐标变换和手写 zbuffer 画出水陆道路、不同高度建筑和树木，不依赖 raymarch、mesh 或 rasterizer。 | [doc](../curation/deep-generated/shaders/MljXzz-Isometric_City_2.5D.md) |
-| 216 | NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader | 2 | tutorial | 一个二次贝塞尔 SDF 霓虹心形 shader。它从参数心形曲线取点，拼成移动的 Bezier 曲线段，用距离场生成白色核心和粉/蓝 glow，形成沿心形轨迹流动的霓虹灯笔划。 | [doc](../curation/deep-generated/shaders/WdK3Dz-NEON_LOVE.md) |
-| 204 | Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader | 3 | core | 一个六边形 Truchet 迷宫 shader。它在每个 hex cell 中选择三条候选弧之一，按随机翻转拼成连续迷宫路径，再用点阵、描边、距离场阴影和沿弧动画，把二维图案渲染成伪 3D 的流动机械纹样。 | [doc](../curation/deep-generated/shaders/llSyDh-Hexagonal_Maze_Flow.md) |
 
 ### 本章完整索引
 
@@ -277,6 +281,8 @@
 | 173 | Hexagons - distance / 二维六边形距离函数演示 | 2D 形状函数、mask 与抗锯齿 | 2 | tutorial | 94 | [doc](../curation/deep-generated/shaders/Xd2GR3-Hexagons_-_distance.md) |
 | 790 | Smoothsteps / Smoothsteps 相关的程序视觉效果 | 2D 形状函数、mask 与抗锯齿 | 1 | tutorial | 93 | [doc](../curation/deep-generated/shaders/st2BRd-Smoothsteps.md) |
 | 730 | Glorious Line Algorithm / 图像后处理或屏幕滤镜效果 | 2D 形状函数、mask 与抗锯齿 | 2 | tutorial | 93 | [doc](../curation/deep-generated/shaders/4tc3DX-Glorious_Line_Algorithm.md) |
+| 930 | 2D SDF Toy / 以程序几何为核心的三维 shader | 2D 形状函数、mask 与抗锯齿 | 2 | tutorial | 93 | [doc](../curation/deep-generated/shaders/XsyGRW-2D_SDF_Toy.md) |
+| 934 | filtered checker (box, 2D) / 屏幕空间后处理效果 | 2D 形状函数、mask 与抗锯齿 | 3 | tutorial | 93 | [doc](../curation/deep-generated/shaders/XlcSz2-filtered_checker_box_2D_.md) |
 | 344 | Isoline triangle / fwidth 等值线三角图案 shader | 2D 形状函数、mask 与抗锯齿 | 3 | tutorial | 92 | [doc](../curation/deep-generated/shaders/Xt3yDS-Isoline_triangle.md) |
 | 415 | Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例 | 2D 形状函数、mask 与抗锯齿 | 3 | tutorial | 92 | [doc](../curation/deep-generated/shaders/WtScDt-Bandlimited_Synthesis_1.md) |
 | 429 | Smooth Noise Contours / 单 pass 的抗锯齿噪声等高线 shader | 2D 形状函数、mask 与抗锯齿 | 3 | tutorial | 92 | [doc](../curation/deep-generated/shaders/ldscWH-Smooth_Noise_Contours.md) |
@@ -322,7 +328,7 @@
 | 841 | Deform - square tunnel / Deform - square tunnel 相关的程序视觉效果 | 2D 形状函数、mask 与抗锯齿 | 1 | case-study | 84 | [doc](../curation/deep-generated/shaders/Ms2SWW-Deform_-_square_tunnel.md) |
 | 179 | Fovea detector / 用于观察中央凹视觉范围的感知实验 shader | 2D 形状函数、mask 与抗锯齿 | 1 | case-study | 83 | [doc](../curation/deep-generated/shaders/4dsXzM-Fovea_detector.md) |
 | 736 | Snow (as shown in sweden) / Snow (as shown in sweden) 相关的程序... | 2D 形状函数、mask 与抗锯齿 | 1 | case-study | 83 | [doc](../curation/deep-generated/shaders/Mdt3Df-Snow_as_shown_in_sweden_.md) |
-| 930 | 2D SDF Toy / 以程序几何为核心的三维 shader | 2D 形状函数、mask 与抗锯齿 | 2 | core | 82 | [doc](../curation/deep-generated/shaders/XsyGRW-2D_SDF_Toy.md) |
+| 959 | Light Circles / 太空、星云或天体视觉效果 | 2D 形状函数、mask 与抗锯齿 | 1 | case-study | 82 | [doc](../curation/deep-generated/shaders/MlyGzW-Light_Circles.md) |
 
 ## 1.3 Hash、随机、噪声与 fBM
 
@@ -415,30 +421,20 @@
 | 235 | Dynamism / “噪声梯度的散度”可视化 shader | Hash、随机、噪声与 fBM | 4 | advanced | 89 | [doc](../curation/deep-generated/shaders/MtKSWW-Dynamism.md) |
 | 474 | Fractal Tiling / 六层随机 cell tiling | Hash、随机、噪声与 fBM | 1 | tutorial | 88 | [doc](../curation/deep-generated/shaders/Ml2GWy-Fractal_Tiling.md) |
 | 25 | 2D Clouds / 轻量 2D 程序云 shader | Hash、随机、噪声与 fBM | 2 | tutorial | 87 | [doc](../curation/deep-generated/shaders/4tdSWr-2D_Clouds.md) |
-| 944 | Snowy / 程序化自然地形或植被场景 | Hash、随机、噪声与 fBM | 3 | core | 85 | [doc](../curation/deep-generated/shaders/4dl3R4-Snowy.md) |
+| 944 | Snowy / 程序化自然地形或植被场景 | Hash、随机、噪声与 fBM | 2 | case-study | 86 | [doc](../curation/deep-generated/shaders/4dl3R4-Snowy.md) |
 | 989 | Texture Repetition I / Texture Repetition I 相关的程序视觉效果 | Hash、随机、噪声与 fBM | 3 | core | 85 | [doc](../curation/deep-generated/shaders/4tsGzf-Texture_Repetition_I.md) |
 | 703 | Synth waves / 程序化水体或海面效果 | Hash、随机、噪声与 fBM | 1 | case-study | 84 | [doc](../curation/deep-generated/shaders/Wts3DB-Synth_waves.md) |
 | 861 | Gradient Flow / 程序化水体或海面效果 | Hash、随机、噪声与 fBM | 1 | case-study | 84 | [doc](../curation/deep-generated/shaders/wdyczG-Gradient_Flow.md) |
-| 926 | [SH18] Ink Drawing / [SH18] Ink Drawing 是一个以程序几何为核心的... | Hash、随机、噪声与 fBM | 2 | core | 84 | [doc](../curation/deep-generated/shaders/MltcDB-_SH18_Ink_Drawing.md) |
-| 927 | Beautypi / Beautypi 相关的程序视觉效果 | Hash、随机、噪声与 fBM | 2 | core | 84 | [doc](../curation/deep-generated/shaders/lsfGRr-Beautypi.md) |
+| 927 | Beautypi / Beautypi 相关的程序视觉效果 | Hash、随机、噪声与 fBM | 1 | case-study | 84 | [doc](../curation/deep-generated/shaders/lsfGRr-Beautypi.md) |
 | 976 | Oldschool Tube / 以程序几何为核心的三维 shader | Hash、随机、噪声与 fBM | 2 | core | 84 | [doc](../curation/deep-generated/shaders/Mly3WV-Oldschool_Tube.md) |
-| 935 | in space / 太空、星云或天体视觉效果 | Hash、随机、噪声与 fBM | 3 | core | 84 | [doc](../curation/deep-generated/shaders/sldGDf-in_space.md) |
-| 946 | Sparse grid marching / 以程序几何为核心的三维 shader | Hash、随机、噪声与 fBM | 3 | core | 84 | [doc](../curation/deep-generated/shaders/XlfGDs-Sparse_grid_marching.md) |
 | 967 | Smoothstep Integral / 以程序几何为核心的三维 shader | Hash、随机、噪声与 fBM | 3 | core | 84 | [doc](../curation/deep-generated/shaders/sdBSWc-Smoothstep_Integral.md) |
 | 974 | Noise Holes / Noise Holes 相关的程序视觉效果 | Hash、随机、噪声与 fBM | 3 | core | 84 | [doc](../curation/deep-generated/shaders/XdyXz3-Noise_Holes.md) |
-| 955 | Decodering / 文字、UI 或交互游戏类 shader | Hash、随机、噪声与 fBM | 2 | core | 82 | [doc](../curation/deep-generated/shaders/cdKBWG-Decodering.md) |
 | 979 | Glowing Offset Triangles / 程序化发光三角裂缝 shader | Hash、随机、噪声与 fBM | 3 | core | 82 | [doc](../curation/deep-generated/shaders/flt3zl-Glowing_Offset_Triangles.md) |
 | 982 | Decorated Christmas Spiral / 以程序几何为核心的三维 shader | Hash、随机、噪声与 fBM | 3 | core | 82 | [doc](../curation/deep-generated/shaders/3dVfDc-Decorated_Christmas_Spiral.md) |
-| 951 | Sphere mappings / Sphere mappings 相关的程序视觉效果 | Hash、随机、噪声与 fBM | 2 | core | 81 | [doc](../curation/deep-generated/shaders/4sjXW1-Sphere_mappings.md) |
 | 994 | Sprite Sheet" Text Rendering / "Sprite Sheet" Text Rendering 是... | Hash、随机、噪声与 fBM | 2 | core | 81 | [doc](../curation/deep-generated/shaders/XtfyRS-_Sprite_Sheet_Text_Rendering.md) |
-| 943 | smoke rings / 2D 程序烟环 | Hash、随机、噪声与 fBM | 3 | core | 81 | [doc](../curation/deep-generated/shaders/4dVXDt-smoke_rings.md) |
-| 928 | Cell / 受音乐频段驱动的有机细胞管线 shader | Hash、随机、噪声与 fBM | 4 | advanced | 76 | [doc](../curation/deep-generated/shaders/Xdl3R4-Cell.md) |
-| 929 | BlackHole / 太空、星云或天体视觉效果 | Hash、随机、噪声与 fBM | 4 | advanced | 76 | [doc](../curation/deep-generated/shaders/XdjXDy-BlackHole.md) |
-| 956 | Haunted Forest / 自然景观场景，包含地形、天空或云层 | Hash、随机、噪声与 fBM | 4 | advanced | 76 | [doc](../curation/deep-generated/shaders/4dl3z7-Haunted_Forest.md) |
 | 971 | Anatomy of an explosion / 太空、星云或天体视觉效果 | Hash、随机、噪声与 fBM | 4 | advanced | 76 | [doc](../curation/deep-generated/shaders/Xss3DS-Anatomy_of_an_explosion.md) |
 | 981 | Storm in a teacup / 程序化水体或海面效果 | Hash、随机、噪声与 fBM | 4 | advanced | 76 | [doc](../curation/deep-generated/shaders/tsVcWt-Storm_in_a_teacup.md) |
 | 999 | Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景 | Hash、随机、噪声与 fBM | 5 | capstone | 76 | [doc](../curation/deep-generated/shaders/W3V3zR-Snub_Polygon_Raymarch_Traversal.md) |
-| 924 | Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre... | Hash、随机、噪声与 fBM | 4 | advanced | 74 | [doc](../curation/deep-generated/shaders/4tXcRl-Simple_Greeble_-_Split4.md) |
 | 963 | Reflect Refract TIR Fresnel RayT / 路径追踪与真实感渲染 | Hash、随机、噪声与 fBM | 4 | advanced | 74 | [doc](../curation/deep-generated/shaders/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md) |
 | 996 | Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch | Hash、随机、噪声与 fBM | 4 | advanced | 70 | [doc](../curation/deep-generated/shaders/md2GDD-Inercia_Royaliptic.md) |
 
@@ -516,6 +512,7 @@
 | 序号 | Shader | 难度 | 角色 | 为什么读 | 文档 |
 |---:|---|---:|---|---|---|
 | 314 | Ray Tracing - Primitives / ray-primitive intersection 函数库加... | 5 | reference | 一个 ray-primitive intersection 函数库加可视化 path tracer。Common tab 汇总多种解析相交例程，Buffer A 用它们搭出 primitive 展台，并通过反射、折射、景深和帧累积展示这些函数在真实 ray tracing 流程中的用法。 | [doc](../curation/deep-generated/shaders/tl23Rm-Ray_Tracing_-_Primitives.md) |
+| 921 | Raytraced Quartic Surface / 解析四次曲面 ray tracing shader | 5 | reference | 解析四次曲面 ray tracing shader。它把 ray 代入一般四次曲面方程求四次根，使用解析偏导法线做透明曲面的折射/反射，再通过 buffer temporal blur 和 image radial blur 得到玻璃曲面、墙面纹理、阴影和 godray 的组合效果。 | [doc](../curation/deep-generated/shaders/XsGyDh-Raytraced_Quartic_Surface.md) |
 | 654 | Annotated Ray Tracing / 带大量注释的基础 ray tracing 教学 shader | 2 | tutorial | 带大量注释的基础 ray tracing 教学 shader。它用 sphere/plane intersection、shadow ray、镜面反射 bounce、diffuse/specular 材质和 epsilon 偏移构建三球一地面的教学场景，适合作为实时 ray tracer 入门代码。 | [doc](../curation/deep-generated/shaders/4ljGRd-Annotated_Ray_Tracing.md) |
 | 755 | CoordSys - intersection / 展示“射线与任意局部二维坐标系相交”的 iq 教学 shader | 2 | tutorial | 一个展示“射线与任意局部二维坐标系相交”的 iq 教学 shader。它不需要 SDF，直接把射线交点变成 disk 局部坐标，再在局部坐标中画环形纹理。 | [doc](../curation/deep-generated/shaders/lsfGDB-CoordSys_-_intersection.md) |
 | 824 | Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +... | 5 | reference | Stop Motion Fox 是一个“shader 内嵌低模网格 + buffer 顶点动画 + 三角地形 ray tracing + 后期景深”的完整风格化场景。它的重点不是 SDF，而是如何把小型 mesh 和地形追踪塞进 Shadertoy 多 pass 管线，并通过 8fps 动画量化、低多边形材质、雪地色调和 DOF 做出 stop-motio… | [doc](../curation/deep-generated/shaders/3dXGWB-Stop_Motion_Fox.md) |
@@ -538,6 +535,7 @@
 | 序号 | Shader | 主章节 | 难度 | 角色 | 优先级 | 文档 |
 |---:|---|---|---:|---|---:|---|
 | 314 | Ray Tracing - Primitives / ray-primitive intersection 函数库加... | 相机射线与解析几何求交 | 5 | reference | 96 | [doc](../curation/deep-generated/shaders/tl23Rm-Ray_Tracing_-_Primitives.md) |
+| 921 | Raytraced Quartic Surface / 解析四次曲面 ray tracing shader | 相机射线与解析几何求交 | 5 | reference | 96 | [doc](../curation/deep-generated/shaders/XsGyDh-Raytraced_Quartic_Surface.md) |
 | 654 | Annotated Ray Tracing / 带大量注释的基础 ray tracing 教学 shader | 相机射线与解析几何求交 | 2 | tutorial | 95 | [doc](../curation/deep-generated/shaders/4ljGRd-Annotated_Ray_Tracing.md) |
 | 755 | CoordSys - intersection / 展示“射线与任意局部二维坐标系相交”的 iq 教学 shader | 相机射线与解析几何求交 | 2 | tutorial | 95 | [doc](../curation/deep-generated/shaders/lsfGDB-CoordSys_-_intersection.md) |
 | 824 | Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +... | 相机射线与解析几何求交 | 5 | reference | 95 | [doc](../curation/deep-generated/shaders/3dXGWB-Stop_Motion_Fox.md) |
@@ -593,13 +591,13 @@
 | 756 | Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym... | 4 | tutorial | 一个用解析二次 Bezier 距离函数构造三维有机曲线的 raymarch shader。它把曲线最近点、连续段生成、曲线表面 UV、纹理位移、法线、阴影和 AO 放在一个单 pass 里，是学习“程序曲线变成可渲染 SDF”的高价值样本。 | [doc](../curation/deep-generated/shaders/ldj3Wh-Quadratic_Bezier_-_distance.md) |
 | 774 | Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本 | 5 | reference | Extruded Bauhaus Truchet Pattern 是一个完整的程序材质/几何构图样本：先在 2D cell 中生成 Bauhaus/Truchet 距离场，再挤出成有厚度的 3D tile，最后用 tri-planar texture 和简化 BRDF 打出陶瓷、金属、划痕、边缘和景深。它适合作为“2D 图案变 3D 材质墙”的高质量参考。 | [doc](../curation/deep-generated/shaders/dl2fzz-Extruded_Bauhaus_Truchet_Pattern.md) |
 | 848 | Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景 | 5 | reference | Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景。它把角色建模、地形、纹理过滤和光照全部写在 GLSL 中，尤其适合作为“复杂 SDF 角色如何由 ellipsoid/Bezier/segment 组合出来”和“ray differentials 如何改善 raymarched texture filtering”的学习样本。由于源码许可… | [doc](../curation/deep-generated/shaders/4dtGWM-Arlo.md) |
+| 924 | Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre... | 5 | reference | 一个用 Split4 shape grammar 生成科幻 greeble 的战壕飞行 shader。它把矩形 tile 随机切成 4 个子块并局部递归，挤出为不同高度的科技细节，再用 raymarch、分析阴影、AO、星空和激光做成死亡星战壕式场景。 | [doc](../curation/deep-generated/shaders/4tXcRl-Simple_Greeble_-_Split4.md) |
 | 482 | Ray Marching: Part 6 / ray marching 教程第六部分的 CSG 示例 | 3 | tutorial | 一个 ray marching 教程第六部分的 CSG 示例。它展示旋转变换、SDF primitive、union/intersection/difference、差分法线、view matrix 和 Phong 光照如何串成完整的最小 raymarch demo。 | [doc](../curation/deep-generated/shaders/4tcGDr-Ray_Marching_Part_6.md) |
 | 834 | UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra... | 4 | tutorial | 一个重点研究 Truchet 管段 UV mapping 的 raymarch shader。它先用重复 torus 生成曲面，再在命中点局部求最近 arc，推导出管截面角和弧线方向角，把二维图案稳定贴到曲面上。 | [doc](../curation/deep-generated/shaders/NddGzH-UV_Mapping_Truchet_Tiles.md) |
 | 708 | Mike / 高质量的 SDF 角色建模案例 | 5 | reference | 一个高质量的 SDF 角色建模案例。它展示了如何从简单 ellipsoid、capsule、segment、smooth boolean 和局部坐标变换搭出可识别角色，并通过材质 id 把建模和 shading 解耦。 | [doc](../curation/deep-generated/shaders/MsXGWr-Mike.md) |
 | 744 | Flying Centipede / 单 pass 程序生物 shader | 5 | reference | Flying Centipede 是一个单 pass 程序生物 shader，用路径函数串起 21 个身体节段，再用 SDF/capped cylinder 组合出腿、触须、甲壳和有机组织。视觉上是暗色飞行蜈蚣，技术上是“沿参数曲线复制局部生物零件”的案例。它适合作为程序怪物、分段身体动画、SDF 生物建模、PBR + fake SSS 着色的学习样本。 | [doc](../curation/deep-generated/shaders/ttlGR4-Flying_Centipede.md) |
 | 847 | Shadering Chameleon V2.0 / 很完整的 SDF 角色小场景 | 5 | reference | 一个很完整的 SDF 角色小场景。它同时展示了程序角色建模、材质 id 管理、Mandelbrot 屏幕、包围球优化和边缘自适应抗锯齿，适合归入“程序角色 + 工程优化”专题。 | [doc](../curation/deep-generated/shaders/Msc3z8-Shadering_Chameleon_V2.0.md) |
 | 825 | [SH18] Rabbit Character / 用 SDF 平滑布尔组合搭出来的卡通角色 shader | 4 | core | 一个用 SDF 平滑布尔组合搭出来的卡通角色 shader。它展示了如何从基础球/胶囊/圆柱形状拼出有表情、有轻微动作的兔子，而不依赖模型资源。 | [doc](../curation/deep-generated/shaders/XlccWH-_SH18_Rabbit_Character.md) |
-| 566 | Splitting DNA / 原子级 DNA 双螺旋 SDF shader | 5 | reference | 一个原子级 DNA 双螺旋 SDF shader。它用球体集合建模 A/T/C/G 碱基和糖磷酸骨架，通过重复 cell、hash 选择碱基对、螺旋旋转和链间 spread 形成正在分裂的 DNA 场景。 | [doc](../curation/deep-generated/shaders/4d2cWd-Splitting_DNA.md) |
 
 ### 本章完整索引
 
@@ -616,6 +614,7 @@
 | 756 | Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym... | SDF 基元、布尔组合与 Raymarching | 4 | tutorial | 95 | [doc](../curation/deep-generated/shaders/ldj3Wh-Quadratic_Bezier_-_distance.md) |
 | 774 | Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本 | SDF 基元、布尔组合与 Raymarching | 5 | reference | 95 | [doc](../curation/deep-generated/shaders/dl2fzz-Extruded_Bauhaus_Truchet_Pattern.md) |
 | 848 | Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景 | SDF 基元、布尔组合与 Raymarching | 5 | reference | 95 | [doc](../curation/deep-generated/shaders/4dtGWM-Arlo.md) |
+| 924 | Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre... | SDF 基元、布尔组合与 Raymarching | 5 | reference | 95 | [doc](../curation/deep-generated/shaders/4tXcRl-Simple_Greeble_-_Split4.md) |
 | 482 | Ray Marching: Part 6 / ray marching 教程第六部分的 CSG 示例 | SDF 基元、布尔组合与 Raymarching | 3 | tutorial | 94 | [doc](../curation/deep-generated/shaders/4tcGDr-Ray_Marching_Part_6.md) |
 | 834 | UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra... | SDF 基元、布尔组合与 Raymarching | 4 | tutorial | 94 | [doc](../curation/deep-generated/shaders/NddGzH-UV_Mapping_Truchet_Tiles.md) |
 | 708 | Mike / 高质量的 SDF 角色建模案例 | SDF 基元、布尔组合与 Raymarching | 5 | reference | 94 | [doc](../curation/deep-generated/shaders/MsXGWr-Mike.md) |
@@ -689,7 +688,6 @@
 | 49 | 20221105_inercia intended one / livecoding/音乐主题的程序化电子控制台 shader | SDF 基元、布尔组合与 Raymarching | 4 | case-study | 86 | [doc](../curation/deep-generated/shaders/cs2GWD-20221105_inercia_intended_one.md) |
 | 803 | The road to Hell / 以程序几何为核心的三维 shader | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 85 | [doc](../curation/deep-generated/shaders/Mds3Rn-The_road_to_Hell.md) |
 | 13 | Happy Jumping / 用 SDF 搭出的软体卡通角色动画 | SDF 基元、布尔组合与 Raymarching | 3 | case-study | 82 | [doc](../curation/deep-generated/shaders/3lsSzf-Happy_Jumping.md) |
-| 938 | Glossy Gradients / Glossy Gradients 相关的程序视觉效果 | SDF 基元、布尔组合与 Raymarching | 3 | core | 79 | [doc](../curation/deep-generated/shaders/lX2GDR-Glossy_Gradients.md) |
 | 973 | Audio Eclipse / Audio Eclipse 相关的程序视觉效果 | SDF 基元、布尔组合与 Raymarching | 3 | core | 79 | [doc](../curation/deep-generated/shaders/MdsXWM-Audio_Eclipse.md) |
 | 978 | Torus Hive / 火焰、能量或发光体效果 | SDF 基元、布尔组合与 Raymarching | 3 | core | 79 | [doc](../curation/deep-generated/shaders/NsdXzf-Torus_Hive.md) |
 | 984 | cables2 / 以程序几何为核心的三维 shader | SDF 基元、布尔组合与 Raymarching | 3 | core | 79 | [doc](../curation/deep-generated/shaders/wlKXWc-cables2.md) |
@@ -795,6 +793,7 @@
 | 525 | Spherical polyhedra / 球面正多面体投影 demo | 空间重复、镜像、折叠与分形距离估计 | 3 | tutorial | 89 | [doc](../curation/deep-generated/shaders/4dBXWD-Spherical_polyhedra.md) |
 | 588 | tm gyroid 2 / 双 gyroid 周期曲面 raymarch shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 89 | [doc](../curation/deep-generated/shaders/tXtyW8-tm_gyroid_2.md) |
 | 691 | Impossible Ring / 极简不可能环 raymarch shader | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 89 | [doc](../curation/deep-generated/shaders/WslyzX-Impossible_Ring.md) |
+| 950 | Möbius balls / Möbius balls 是一个以程序几何为核心的三维 shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 89 | [doc](../curation/deep-generated/shaders/ldl3zr-M_bius_balls.md) |
 | 159 | Sphere Gears / 高度优化的球面齿轮 SDF shader | 空间重复、镜像、折叠与分形距离估计 | 4 | advanced | 89 | [doc](../curation/deep-generated/shaders/tt2XzG-Sphere_Gears.md) |
 | 162 | Fractal Flythrough / 程序分形建筑飞行 shader | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 89 | [doc](../curation/deep-generated/shaders/4s3SRN-Fractal_Flythrough.md) |
 | 237 | Flux Core / CC0 的科幻能量核心 raymarch shader | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 89 | [doc](../curation/deep-generated/shaders/ltlSWf-Flux_Core.md) |
@@ -812,6 +811,7 @@
 | 880 | fractal pulse / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 88 | [doc](../curation/deep-generated/shaders/MlsfR4-fractal_pulse.md) |
 | 893 | kaleidoscopic iterative function / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../curation/deep-generated/shaders/MdKyRw-kaleidoscopic_iterative_function.md) |
 | 908 | Ancient Temple / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../curation/deep-generated/shaders/4lX3Rj-Ancient_Temple.md) |
+| 953 | More Fractal Ropes / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../curation/deep-generated/shaders/7sscW4-More_Fractal_Ropes.md) |
 | 132 | Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh... | 空间重复、镜像、折叠与分形距离估计 | 4 | advanced | 88 | [doc](../curation/deep-generated/shaders/ttscWn-Mandelbrot_Pattern_Decoration.md) |
 | 175 | Exit the Matrix / Matrix 风格的 KIFS 体积空间 shader | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 88 | [doc](../curation/deep-generated/shaders/NlsXDH-Exit_the_Matrix.md) |
 | 180 | Tribute to Marc-Antoine Mathieu / 用 SDF 构造的黑白建筑悖论 shader | 空间重复、镜像、折叠与分形距离估计 | 4 | advanced | 88 | [doc](../curation/deep-generated/shaders/XlfBR7-Tribute_to_Marc-Antoine_Mathieu.md) |
@@ -824,6 +824,7 @@
 | 103 | Generators / 抽象科幻发生器场景 | 空间重复、镜像、折叠与分形距离估计 | 4 | advanced | 87 | [doc](../curation/deep-generated/shaders/Xtf3Rn-Generators.md) |
 | 135 | Bubble rings / 用 stereographic projection 渲染 4... | 空间重复、镜像、折叠与分形距离估计 | 4 | advanced | 87 | [doc](../curation/deep-generated/shaders/WdB3Dw-Bubble_rings.md) |
 | 910 | Iterations - inversion 2 / Iterations - inversion 2 相关的程序视觉效果 | 空间重复、镜像、折叠与分形距离估计 | 2 | case-study | 86 | [doc](../curation/deep-generated/shaders/4t3SzN-Iterations_-_inversion_2.md) |
+| 939 | Mycorrhizae [294] / 以程序几何为核心的三维 shader | 空间重复、镜像、折叠与分形距离估计 | 2 | case-study | 86 | [doc](../curation/deep-generated/shaders/33VGzW-Mycorrhizae_294_.md) |
 | 131 | Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 86 | [doc](../curation/deep-generated/shaders/WfcGWj-Trailing_the_Twinkling_Tunnel_...md) |
 | 191 | fractal trees gif / 绿色有机分形树 shader | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 86 | [doc](../curation/deep-generated/shaders/llXfRr-fractal_trees_gif.md) |
 | 259 | Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道 | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 86 | [doc](../curation/deep-generated/shaders/33cGDj-Clearly_a_bug.md) |
@@ -835,7 +836,6 @@
 | 64 | Geodesic tiling / 基于二十面体折叠的球面测地线铺砖 shader | 空间重复、镜像、折叠与分形距离估计 | 4 | advanced | 84 | [doc](../curation/deep-generated/shaders/llVXRd-Geodesic_tiling.md) |
 | 28 | fractal pyramid / 短小的分形 raymarch shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 82 | [doc](../curation/deep-generated/shaders/tsXBzS-fractal_pyramid.md) |
 | 995 | Simpler dither godrays / 图像后处理或屏幕滤镜效果 | 空间重复、镜像、折叠与分形距离估计 | 5 | capstone | 77 | [doc](../curation/deep-generated/shaders/ltsyWl-Simpler_dither_godrays.md) |
-| 953 | More Fractal Ropes / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 5 | capstone | 76 | [doc](../curation/deep-generated/shaders/7sscW4-More_Fractal_Ropes.md) |
 | 993 | Fractal Audio 01 / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 5 | capstone | 76 | [doc](../curation/deep-generated/shaders/llB3W1-Fractal_Audio_01.md) |
 
 ## 2.4 高度场追踪：海面、地形与单值表面
@@ -908,6 +908,7 @@
 
 | 序号 | Shader | 难度 | 角色 | 为什么读 | 文档 |
 |---:|---|---:|---|---|---|
+| 940 | Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page | 5 | reference | 一个把 128^3 密度场和光穿透结果打包进 cubemap page，再渲染 Mandelbulb 等值面的 SSS shader。它不是简单表面 shader，而是“预计算体光照 + 等值面命中 + 后处理 blur”的完整管线。 | [doc](../curation/deep-generated/shaders/WdjfDG-Isosurface_with_SSS.md) |
 | 837 | Voxel Cone Tracing / 把 SDF 场景离散成体素 mipmap | 5 | reference | 一个把 SDF 场景离散成体素 mipmap，再在最终 pass 中用 cone tracing 近似全局光照的 Shadertoy 工程样本。重点不在几何复杂度，而在“如何用 cubemap pass 当作 3D voxel texture 和 temporal mipmap 存储”。 | [doc](../curation/deep-generated/shaders/WdlyWs-Voxel_Cone_Tracing.md) |
 | 896 | Cube Castle / 程序化体素城堡生成器 | 5 | reference | 一个程序化体素城堡生成器。它先在 Buffer A/B 里生成建筑、窗户、树木和旗帜语义，再在 Buffer C 中用 voxel DDA、AO、DOF 和时间积累渲染成玩具模型般的城堡场景。 | [doc](../curation/deep-generated/shaders/DtBGzt-Cube_Castle.md) |
 | 554 | Minecraft / 完整的程序化 Minecraft 体素渲染器 | 5 | reference | 一个完整的程序化 Minecraft 体素渲染器。它用高度场和 hash 生成地形、树和云，再用整数格 DDA 沿射线逐块遍历，命中后按方块材质、面方向、阴影和邻居 AO 着色。 | [doc](../curation/deep-generated/shaders/4ds3WS-Minecraft.md) |
@@ -917,6 +918,7 @@
 | 894 | 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader | 4 | tutorial | 一个 quadtree 方格棱柱 raymarch shader。它把二维 SDF 方块按 quadtree 规则细分，再挤出为不同高度的 3D prism，并用 cell-boundary 距离限制步进，是学习“网格结构 + SDF raymarch + 准遍历”的高价值样本。 | [doc](../curation/deep-generated/shaders/mltyDX-2D_SDF_Quadtree_Prisms.md) |
 | 568 | Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素... | 5 | reference | 一个混合 voxel DDA 与 cell 内 SDF 的圆角体素 renderer。它先用整数网格快速找到被占用 voxel，再在当前 cell 中 raymarch 圆角盒距离场，让每个方块拥有圆润边缘、局部法线和更丰富的光照。 | [doc](../curation/deep-generated/shaders/4djGWR-Rounded_Voxels.md) |
 | 793 | Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin... | 3 | tutorial | Sphere of cubes 是一个用网格穿越算法渲染“球形体素块阵”的小型 ray tracing 样本。它先用解析球体裁剪射线范围，再在规则立方体网格中逐格前进，找到第一个中心落入球体内部的立方体并按命中面轴上色。适合学习 DDA/grid traversal、体素占用判断和无需 SDF 的程序几何求交。 | [doc](../curation/deep-generated/shaders/7ds3zB-Sphere_of_cubes.md) |
+| 946 | Sparse grid marching / 以程序几何为核心的三维 shader | 3 | tutorial | Sparse grid marching 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、fractal iteration / folding、lighting / material sh… | [doc](../curation/deep-generated/shaders/XlfGDs-Sparse_grid_marching.md) |
 | 194 | Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader | 4 | advanced | 一个展示 3D 六边形网格 ray traversal 的 shader。它把场景看成高度不同的六棱柱阵列，射线按出口面逐格穿过 hex cell，并用解析环境遮蔽给柱体接缝和高度差增加立体感。 | [doc](../curation/deep-generated/shaders/WtSfWK-Hexagonal_Grid_Traversal_-_3D.md) |
 | 839 | Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr... | 4 | core | 一个使用 2D grid DDA 加速程序化灯笼场景的 raytracing 示例。每个格子隐式生成一盏灯，射线按格子遍历，只测试当前格子的球/杆，再用邻域解析公式近似 AO 和发光贡献。 | [doc](../curation/deep-generated/shaders/4sB3D1-Lanterns.md) |
 | 843 | Voxel Pac-Man / 可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景 | 4 | core | 一个可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景。代码用 SDF 拼出 Pac-Man、gum、地面和 ghost，再用特殊追踪器在靠近表面时切入 voxel cell 检查，得到像素游戏角色变成三维方块体的效果。 | [doc](../curation/deep-generated/shaders/MlfGR4-Voxel_Pac-Man.md) |
@@ -924,13 +926,12 @@
 | 238 | Grid of Cylinders / 用 2D regular grid 作为加速结构的无限圆柱地形... | 4 | advanced | 一个用 2D regular grid 作为加速结构的无限圆柱地形 raytracer。它沿射线在 xz 网格中 DDA 前进，每格只与当前柱体求交，首次命中即停止，从而高效渲染大量高度不同的圆柱阵列。 | [doc](../curation/deep-generated/shaders/4dSGW1-Grid_of_Cylinders.md) |
 | 469 | Volumetric Stanford Bunny / 把 32 立方 Stanford Bunny 体素硬编码进 s... | 4 | core | 一个把 32 立方 Stanford Bunny 体素硬编码进 shader 的体积散射示例。它通过 bit-packed occupancy、噪声侵蚀、包围盒裁剪和体积阴影，在单 pass 中做出带地面投影的半透明兔子云。 | [doc](../curation/deep-generated/shaders/MdlyDs-Volumetric_Stanford_Bunny.md) |
 | 553 | A lot of spheres / 用规则网格加速的动态球体光线追踪 shader | 4 | core | 一个用规则网格加速的动态球体光线追踪 shader。它在每个空间格里用 hash 生成静态球和跳动的发光球，射线用 DDA 穿格，只解析测试经过格子的球体，再叠加点光、阴影和一次反射。 | [doc](../curation/deep-generated/shaders/lsX3WH-A_lot_of_spheres.md) |
-| 244 | Wolfenstein 3D / 纯程序贴图的 Wolfenstein 3D raycaster | 3 | core | 一个纯程序贴图的 Wolfenstein 3D raycaster。它在 2D 网格里行进射线，命中墙、门或 sprite 后用手写图形函数实时生成低分辨率材质，复现经典 FPS 走廊、门板、木墙和旗帜效果。 | [doc](../curation/deep-generated/shaders/4sfGWX-Wolfenstein_3D.md) |
-| 265 | Descent 3D / 基于 grid marching 的程序化霓虹城市俯冲 shader | 4 | core | 一个基于 grid marching 的程序化霓虹城市俯冲 shader。它用哈希生成楼块高度、窗带和竖向招牌，用 DDA 穿越城市格子求交，再叠加紫蓝雾和水平光束，形成高速下降穿楼群的赛博夜景。 | [doc](../curation/deep-generated/shaders/wdfGW4-Descent_3D.md) |
 
 ### 本章完整索引
 
 | 序号 | Shader | 主章节 | 难度 | 角色 | 优先级 | 文档 |
 |---:|---|---|---:|---|---:|---|
+| 940 | Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page | 体素、网格遍历与离散空间 | 5 | reference | 98 | [doc](../curation/deep-generated/shaders/WdjfDG-Isosurface_with_SSS.md) |
 | 837 | Voxel Cone Tracing / 把 SDF 场景离散成体素 mipmap | 体素、网格遍历与离散空间 | 5 | reference | 97 | [doc](../curation/deep-generated/shaders/WdlyWs-Voxel_Cone_Tracing.md) |
 | 896 | Cube Castle / 程序化体素城堡生成器 | 体素、网格遍历与离散空间 | 5 | reference | 97 | [doc](../curation/deep-generated/shaders/DtBGzt-Cube_Castle.md) |
 | 554 | Minecraft / 完整的程序化 Minecraft 体素渲染器 | 体素、网格遍历与离散空间 | 5 | reference | 96 | [doc](../curation/deep-generated/shaders/4ds3WS-Minecraft.md) |
@@ -940,6 +941,7 @@
 | 894 | 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader | 体素、网格遍历与离散空间 | 4 | tutorial | 95 | [doc](../curation/deep-generated/shaders/mltyDX-2D_SDF_Quadtree_Prisms.md) |
 | 568 | Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素... | 体素、网格遍历与离散空间 | 5 | reference | 95 | [doc](../curation/deep-generated/shaders/4djGWR-Rounded_Voxels.md) |
 | 793 | Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin... | 体素、网格遍历与离散空间 | 3 | tutorial | 93 | [doc](../curation/deep-generated/shaders/7ds3zB-Sphere_of_cubes.md) |
+| 946 | Sparse grid marching / 以程序几何为核心的三维 shader | 体素、网格遍历与离散空间 | 3 | tutorial | 93 | [doc](../curation/deep-generated/shaders/XlfGDs-Sparse_grid_marching.md) |
 | 194 | Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader | 体素、网格遍历与离散空间 | 4 | advanced | 93 | [doc](../curation/deep-generated/shaders/WtSfWK-Hexagonal_Grid_Traversal_-_3D.md) |
 | 839 | Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr... | 体素、网格遍历与离散空间 | 4 | core | 93 | [doc](../curation/deep-generated/shaders/4sB3D1-Lanterns.md) |
 | 843 | Voxel Pac-Man / 可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景 | 体素、网格遍历与离散空间 | 4 | core | 93 | [doc](../curation/deep-generated/shaders/MlfGR4-Voxel_Pac-Man.md) |
@@ -1090,12 +1092,14 @@
 | 856 | Bubble Buckey Balls / 以程序几何为核心的三维 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | core | 92 | [doc](../curation/deep-generated/shaders/lslSRf-Bubble_Buckey_Balls.md) |
 | 269 | Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 5 | reference | 92 | [doc](../curation/deep-generated/shaders/7tjSDh-Bidirectional_Laser_Tracer.md) |
 | 686 | Rain Screen / Rain Screen 可作为“背景纹理折射类雨窗”的最小实现 | 反射、折射、Fresnel 与玻璃/水/晶体 | 2 | tutorial | 91 | [doc](../curation/deep-generated/shaders/4ljXDy-Rain_Screen.md) |
+| 936 | simple refraction test / 以程序几何为核心的三维 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 3 | tutorial | 91 | [doc](../curation/deep-generated/shaders/flcSW2-simple_refraction_test.md) |
 | 149 | Spout / 折射水柱 raymarch 实验 | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | core | 91 | [doc](../curation/deep-generated/shaders/lsXGzH-Spout.md) |
 | 224 | Displacement with Dispersion / 由反馈动力系统驱动的色散位移 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | advanced | 91 | [doc](../curation/deep-generated/shaders/4ldGDB-Displacement_with_Dispersion.md) |
 | 402 | marble / 玻璃弹珠 raymarch shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | core | 91 | [doc](../curation/deep-generated/shaders/XsSGDh-marble.md) |
 | 609 | 2015/12/12 / 折射实验：透明 icosahedron 外壳先折射视线，折射... | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | core | 91 | [doc](../curation/deep-generated/shaders/4d3GW7-2015_12_12.md) |
 | 676 | Cosmic Marble / 透明 marble blob 的 raymarch 示例 | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | core | 91 | [doc](../curation/deep-generated/shaders/llSSWW-Cosmic_Marble.md) |
 | 197 | Fractured Orb / 碎裂透明球体 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 5 | advanced | 91 | [doc](../curation/deep-generated/shaders/ttycWW-Fractured_Orb.md) |
+| 932 | A lonely diamond... / 以程序几何为核心的三维 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 3 | core | 90 | [doc](../curation/deep-generated/shaders/ltfXDM-A_lonely_diamond.md) |
 | 189 | Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | core | 90 | [doc](../curation/deep-generated/shaders/DtjSWh-Refractive_Polyhedron.md) |
 | 193 | Traced Tunnel / 粗糙反射方形隧道 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | advanced | 90 | [doc](../curation/deep-generated/shaders/tdjfDR-Traced_Tunnel.md) |
 | 207 | Corridor Travel / 低采样路径追踪风格的赛博走廊 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | case-study | 90 | [doc](../curation/deep-generated/shaders/3sXyRN-Corridor_Travel.md) |
@@ -1146,6 +1150,7 @@
 | 640 | Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader | 4 | tutorial | Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求交、TEA 随机数、余弦半球采样、面积光 next event estimation 和 BRDF/light 双策略 MIS，是学习小型 GLSL path tracer 的高密度参考。 | [doc](../curation/deep-generated/shaders/4lfcDr-Path_tracing_cornellbox_with_MIS.md) |
 | 829 | Simple path tracer / 教学型单 pass path tracer | 4 | tutorial | 一个教学型单 pass path tracer，重点演示 direct light sampling 对收敛速度和噪声的影响。场景简单，但路径采样、BRDF bounce、Fresnel、DOF 和 motion blur 都有完整示例。 | [doc](../curation/deep-generated/shaders/4tl3z4-Simple_path_tracer.md) |
 | 477 | Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和 preview overlay | 5 | reference | 一个 progressive MIS path tracer。它在 Buffer A 中维护相机状态和累积颜色，使用 sphere/plane/cylinder/AABB 场景、纹理材质、GGX BRDF、球光采样和 BSDF 采样的 MIS 组合来计算直接光与多次反弹。 | [doc](../curation/deep-generated/shaders/MsXfz4-Path_Tracer_MIS_progressive_.md) |
+| 937 | RiverScape / 水体峡湾 progressive path tracer | 5 | reference | 一个水体峡湾 progressive path tracer。它用程序 fractal 岩壁和噪声水面构造场景，在 Buffer A 中逐帧累积三跳路径追踪结果，支持岩石 BRDF、水面 Fresnel 反射/折射、吸收和简化太阳可见性，最终由 Image pass 做平均与 ACES 输出。 | [doc](../curation/deep-generated/shaders/dlSGWD-RiverScape.md) |
 | 316 | Physically-based SDF / 极简 SDF 场景上的 PBR 管线示例 | 4 | reference | 一个极简 SDF 场景上的 PBR 管线示例。shader 用球和地面验证 GGX、Smith visibility、Schlick Fresnel、Burley diffuse、spherical harmonics 间接光、Karis DFG、ACES tone mapping 和雾效。 | [doc](../curation/deep-generated/shaders/XlKSDR-Physically-based_SDF.md) |
 | 313 | Image Based PBR Material / Shadertoy 版 image based PBR 材质实验 | 5 | reference | 一个 Shadertoy 版 image based PBR 材质实验。它用滑杆控制材质参数，用 buffer 生成 roughness/scratch 贴图，再通过 cubemap HDR 重映射、GGX/Schlick Fresnel 和 importance sampling 在一个金属球上模拟粗糙环境反射。 | [doc](../curation/deep-generated/shaders/ld3SRr-Image_Based_PBR_Material.md) |
 | 174 | Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader | 5 | capstone | 一个多 pass 的 PBR 怀表静物 shader。几何由 Common 中的 SDF 怀表、表链、铅笔和桌面组成，材质由 albedo、roughness、metallic 和 AO 控制；Image pass 使用 cubemap IBL、Fresnel、BRDF LUT 和玻璃反射渲染出近似真实的金属怀表。 | [doc](../curation/deep-generated/shaders/lscBW4-Old_watch_IBL_.md) |
@@ -1168,6 +1173,7 @@
 | 640 | Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader | PBR、BRDF、粗糙度与金属度 | 4 | tutorial | 96 | [doc](../curation/deep-generated/shaders/4lfcDr-Path_tracing_cornellbox_with_MIS.md) |
 | 829 | Simple path tracer / 教学型单 pass path tracer | PBR、BRDF、粗糙度与金属度 | 4 | tutorial | 96 | [doc](../curation/deep-generated/shaders/4tl3z4-Simple_path_tracer.md) |
 | 477 | Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和 preview overlay | PBR、BRDF、粗糙度与金属度 | 5 | reference | 96 | [doc](../curation/deep-generated/shaders/MsXfz4-Path_Tracer_MIS_progressive_.md) |
+| 937 | RiverScape / 水体峡湾 progressive path tracer | PBR、BRDF、粗糙度与金属度 | 5 | reference | 96 | [doc](../curation/deep-generated/shaders/dlSGWD-RiverScape.md) |
 | 316 | Physically-based SDF / 极简 SDF 场景上的 PBR 管线示例 | PBR、BRDF、粗糙度与金属度 | 4 | reference | 95 | [doc](../curation/deep-generated/shaders/XlKSDR-Physically-based_SDF.md) |
 | 313 | Image Based PBR Material / Shadertoy 版 image based PBR 材质实验 | PBR、BRDF、粗糙度与金属度 | 5 | reference | 95 | [doc](../curation/deep-generated/shaders/ld3SRr-Image_Based_PBR_Material.md) |
 | 174 | Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader | PBR、BRDF、粗糙度与金属度 | 5 | capstone | 94 | [doc](../curation/deep-generated/shaders/lscBW4-Old_watch_IBL_.md) |
@@ -1273,6 +1279,7 @@
 | 618 | One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader | 2 | tutorial | One Sample Blur 是一个利用硬件双线性过滤做 2x2 box blur 的教学 shader。它把采样点放在 texel 角点，让一次 texture sample 等价于四个邻居的平均，并通过 feedback buffer 重复应用 blur。当前本地 viewer 截图未能正确表现预期画面，但源码路径清楚，适合学习低采样数后处理和 bu… | [doc](../curation/deep-generated/shaders/MsdGD2-One_Sample_Blur.md) |
 | 449 | dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader | 3 | tutorial | 一个专门展示色带消除方法的诊断 shader。它把同一条低幅度灰阶渐变分成多行，逐行应用 ordered、screen-space、blue-noise、hash-noise、triangular PDF 和 RGB offset 等策略，再量化到 8-bit，直观看每种方法如何把 banding 转化为不同频谱的噪声。 | [doc](../curation/deep-generated/shaders/MslGR8-dithering_Color_Banding_Removal.md) |
 | 628 | Photoshop blends / GLSL 图层混合公式库 | 3 | reference | Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按 25 种 Photoshop 类混合模式组合，并用 5x5 网格一次性展示差异。它适合在后处理、纹理合成、UI 特效和工具型 shader 中复用，重点学习每种混合模式的数学表达，而不是学习场景建模。 | [doc](../curation/deep-generated/shaders/XdS3RW-Photoshop_blends.md) |
+| 941 | oklab - optimized color mix / 太空、星云或天体视觉效果 | 1 | tutorial | oklab - optimized color mix 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中… | [doc](../curation/deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
 | 591 | Buffer pass bloom / buffer atlas 版 bloom pipeline | 3 | tutorial | 一个 buffer atlas 版 bloom pipeline：先生成高亮几何源图，再按多个 mip/lod 做模糊并存进 tile，最后把多尺度 bloom 与原图合成并 tonemap。 | [doc](../curation/deep-generated/shaders/lsBfRc-Buffer_pass_bloom.md) |
 | 333 | FixingPixelArt / 公共领域 CRT 像素艺术后处理 shader | 3 | reference | 一个公共领域 CRT 像素艺术后处理 shader。它把输入图按低分辨率网格重新采样，用横向高斯、三线扫描线权重、屏幕弯曲和 RGB shadow mask 模拟街机 CRT，并把原图/扫描线/完整 CRT 三种效果并排比较。 | [doc](../curation/deep-generated/shaders/XsjSzR-FixingPixelArt.md) |
 | 581 | Single-pass gaussian blur - fast / 单 pass 大半径高斯模糊优化 shader | 3 | tutorial | 一个单 pass 大半径高斯模糊优化 shader。它在 mip level 2 上以 4 像素步长采样高斯核，用硬件 mip 预过滤代替密集 35x35 采样，从而大幅减少采样次数。 | [doc](../curation/deep-generated/shaders/ltScRG-Single-pass_gaussian_blur_-_fast.md) |
@@ -1285,8 +1292,7 @@
 | 729 | Blurry Spheres / 紧凑的单 pass 景深示例 | 3 | tutorial | 一个紧凑的单 pass 景深示例。它没有先渲染深度再做后处理，而是在 marching 过程中把像素射线扩展成 cone，根据焦距改变命中半径和 alpha，从而直接得到失焦球阵。 | [doc](../curation/deep-generated/shaders/4scBW8-Blurry_Spheres.md) |
 | 800 | watercolor / 视频水彩风格化 shader | 3 | core | watercolor 是一个视频水彩风格化 shader。它先从视频估算亮度梯度，再让轮廓采样沿梯度法线扩散、颜色采样沿梯度方向扩散，最后叠加纸张纹理、颗粒和暗角。适合作为“水彩后处理”“梯度导向滤镜”“视频风格迁移近似”的学习样本。 | [doc](../curation/deep-generated/shaders/ltyGRV-watercolor.md) |
 | 820 | VCR distortion / 单 pass 老录像带劣化滤镜 | 3 | core | VCR distortion 是一个单 pass 老录像带劣化滤镜。它对视频 uv 做屏幕曲率、水平漂移、垂直跳帧、横向噪声条、雪花噪声、暗角和扫描线调制。适合作为“VHS/CRT 风格化”“视频故障”“复古监控画面”的实现参考。 | [doc](../curation/deep-generated/shaders/ldjGzV-VCR_distortion.md) |
-| 462 | Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader | 4 | tutorial | 一个展示全场景径向模糊/god rays 后处理的 shader。Buffer A 只负责提供高对比 raymarched lattice，Image pass 沿屏幕焦点方向重复采样并衰减累积，让整个场景像被强光从焦点向外拉伸。 | [doc](../curation/deep-generated/shaders/XsKGRW-Full_Scene_Radial_Blur.md) |
-| 724 | Unstable Universe / 多 pass 后处理链条示例 | 4 | core | 一个多 pass 后处理链条示例。它把 SDF 场景渲染、深度写出、景深采样、径向模糊和色差分成独立 pass，适合学习“把空间场景结果变成电影感画面”的基本管线。 | [doc](../curation/deep-generated/shaders/wtlfz8-Unstable_Universe.md) |
+| 933 | post: bokeh blur, octagon 4pass / 屏幕空间后处理效果 | 3 | tutorial | post: bokeh blur, octagon 4pass 是一个图像后处理或屏幕滤镜效果。代码结构属于 multi-buffer renderer，主要技术线索包括 lighting / material shading、postprocess / screen filter、texture / media sampling。它还会采样 textur… | [doc](../curation/deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md) |
 
 ### 本章完整索引
 
@@ -1296,6 +1302,7 @@
 | 618 | One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | tutorial | 95 | [doc](../curation/deep-generated/shaders/MsdGD2-One_Sample_Blur.md) |
 | 449 | dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | tutorial | 95 | [doc](../curation/deep-generated/shaders/MslGR8-dithering_Color_Banding_Removal.md) |
 | 628 | Photoshop blends / GLSL 图层混合公式库 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | reference | 95 | [doc](../curation/deep-generated/shaders/XdS3RW-Photoshop_blends.md) |
+| 941 | oklab - optimized color mix / 太空、星云或天体视觉效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 1 | tutorial | 94 | [doc](../curation/deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
 | 591 | Buffer pass bloom / buffer atlas 版 bloom pipeline | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | tutorial | 94 | [doc](../curation/deep-generated/shaders/lsBfRc-Buffer_pass_bloom.md) |
 | 333 | FixingPixelArt / 公共领域 CRT 像素艺术后处理 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | reference | 93 | [doc](../curation/deep-generated/shaders/XsjSzR-FixingPixelArt.md) |
 | 581 | Single-pass gaussian blur - fast / 单 pass 大半径高斯模糊优化 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | tutorial | 93 | [doc](../curation/deep-generated/shaders/ltScRG-Single-pass_gaussian_blur_-_fast.md) |
@@ -1308,6 +1315,7 @@
 | 729 | Blurry Spheres / 紧凑的单 pass 景深示例 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | tutorial | 92 | [doc](../curation/deep-generated/shaders/4scBW8-Blurry_Spheres.md) |
 | 800 | watercolor / 视频水彩风格化 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | core | 92 | [doc](../curation/deep-generated/shaders/ltyGRV-watercolor.md) |
 | 820 | VCR distortion / 单 pass 老录像带劣化滤镜 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | core | 92 | [doc](../curation/deep-generated/shaders/ldjGzV-VCR_distortion.md) |
+| 933 | post: bokeh blur, octagon 4pass / 屏幕空间后处理效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | tutorial | 92 | [doc](../curation/deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md) |
 | 462 | Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | tutorial | 92 | [doc](../curation/deep-generated/shaders/XsKGRW-Full_Scene_Radial_Blur.md) |
 | 724 | Unstable Universe / 多 pass 后处理链条示例 | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | core | 92 | [doc](../curation/deep-generated/shaders/wtlfz8-Unstable_Universe.md) |
 | 561 | when voxels wed pixels / 把 SDF、体素 DDA 和图像排线结合的 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 5 | core | 92 | [doc](../curation/deep-generated/shaders/MsKfRw-when_voxels_wed_pixels.md) |
@@ -1336,14 +1344,8 @@
 | 435 | Playing around shader / 实验性 buffer 光斑/分形后处理 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | case-study | 87 | [doc](../curation/deep-generated/shaders/NdscDf-Playing_around_shader.md) |
 | 410 | Bokeh Paralax / 程序化 2D bokeh 背景 | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | core | 86 | [doc](../curation/deep-generated/shaders/4s2yW1-Bokeh_Paralax.md) |
 | 109 | Glitch transform / 物体驱动的 glitch 变形 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | core | 86 | [doc](../curation/deep-generated/shaders/XtyXzW-Glitch_transform.md) |
-| 933 | post: bokeh blur, octagon 4pass / 屏幕空间后处理效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 5 | capstone | 79 | [doc](../curation/deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md) |
-| 950 | Möbius balls / Möbius balls 是一个以程序几何为核心的三维 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 5 | capstone | 79 | [doc](../curation/deep-generated/shaders/ldl3zr-M_bius_balls.md) |
-| 957 | 80's raymarching / synthwave 网格地面和粉色落日的 raymarch 场景 | Bloom、景深、运动模糊、色调映射与风格化后期 | 5 | capstone | 77 | [doc](../curation/deep-generated/shaders/lsVSRt-80_s_raymarching.md) |
 | 962 | Are Gee Be / 软融合 RGB SDF 球体的 raymarch 光照实验 | Bloom、景深、运动模糊、色调映射与风格化后期 | 5 | capstone | 77 | [doc](../curation/deep-generated/shaders/MlSXzG-Are_Gee_Be.md) |
 | 980 | Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p... | Bloom、景深、运动模糊、色调映射与风格化后期 | 5 | capstone | 77 | [doc](../curation/deep-generated/shaders/7lsGRf-Pistons_with_Motion_Blur.md) |
-| 934 | filtered checker (box, 2D) / 屏幕空间后处理效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 5 | capstone | 76 | [doc](../curation/deep-generated/shaders/XlcSz2-filtered_checker_box_2D_.md) |
-| 936 | simple refraction test / 以程序几何为核心的三维 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | advanced | 74 | [doc](../curation/deep-generated/shaders/flcSW2-simple_refraction_test.md) |
-| 941 | oklab - optimized color mix / 太空、星云或天体视觉效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | advanced | 74 | [doc](../curation/deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
 | 970 | Phosphor 2 [318] / 太空、星云或天体视觉效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | advanced | 74 | [doc](../curation/deep-generated/shaders/WXKGRd-Phosphor_2_318_.md) |
 | 985 | SDF Texture Font / 高价值的 SDF 字体参考 | Bloom、景深、运动模糊、色调映射与风格化后期 | 5 | capstone | 74 | [doc](../curation/deep-generated/shaders/llcXRl-SDF_Texture_Font.md) |
 
@@ -1437,7 +1439,6 @@
 | 850 | Noise animation - Watery / 程序化水体或海面效果 | 水体与海面 | 1 | case-study | 84 | [doc](../curation/deep-generated/shaders/MssSRS-Noise_animation_-_Watery.md) |
 | 905 | Water / 程序化水体或海面效果 | 水体与海面 | 1 | case-study | 83 | [doc](../curation/deep-generated/shaders/4slGRM-Water.md) |
 | 747 | crumpledWave / 程序化水体或海面效果 | 水体与海面 | 1 | case-study | 82 | [doc](../curation/deep-generated/shaders/3ttSzr-crumpledWave.md) |
-| 947 | Windows 95 / 程序化水体或海面效果 | 水体与海面 | 3 | core | 80 | [doc](../curation/deep-generated/shaders/XstXR2-Windows_95.md) |
 | 986 | Numbers / 程序化水体或海面效果 | 水体与海面 | 3 | core | 80 | [doc](../curation/deep-generated/shaders/4sf3RN-Numbers.md) |
 | 987 | Just snow / 程序化水体或海面效果 | 水体与海面 | 3 | core | 80 | [doc](../curation/deep-generated/shaders/ldsGDn-Just_snow.md) |
 
@@ -1470,6 +1471,7 @@
 |---:|---|---:|---|---|---|
 | 773 | grass field with blades / SDF 独立草叶草场 | 5 | reference | 一个 SDF 独立草叶草场。Buffer A raymarch 重复 cell 中的随机草叶和 FBM 地形，并写出深度与相机状态；Buffer B/C 做带重投影、Catmull-Rom 采样和 neighborhood clamp 的 TAA；Image pass 轻微锐化，得到密集草叶在远景中的稳定画面。 | [doc](../curation/deep-generated/shaders/dd2cWh-grass_field_with_blades.md) |
 | 859 | Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra... | 4 | tutorial | 一个用解析导数噪声模拟侵蚀沟壑的 procedural terrain noise 样本。Buffer A 负责生成高度和导数，Image 默认展示灰度 heightmap，也可切换为简单 3D terrain 或着色高度图。 | [doc](../curation/deep-generated/shaders/MtGcWh-Eroded_Terrain_Noise.md) |
+| 922 | Terrian / 程序雪山峡谷与水面场景 | 4 | core | Terrian 是一个程序雪山峡谷与水面场景。Buffer A 里完成高度场地形追踪、雪线/岩石/植被材质、水面反射折射、地形阴影和天空雾化，Image pass 只做最终取样和暗角。适合作为“山地高度场”“水面交界”“自然场景材质分层”的中型学习样本。 | [doc](../curation/deep-generated/shaders/Xd3fR7-Terrian.md) |
 | 82 | Himalayas / 雪山与实时体积云综合场景 | 5 | capstone | 一个雪山与实时体积云综合场景。它用程序高度场生成喜马拉雅式山脉，用预计算噪声 buffer 生成云基础和细节，再通过体积积分、自阴影、天空散射、地形光照和时间重投影做出电影感雪山云海。 | [doc](../curation/deep-generated/shaders/MdGfzh-Himalayas.md) |
 | 253 | Mouse-Paint Eroded Mountains / 可鼠标绘制的实时侵蚀山地 shader | 5 | advanced | 一个可鼠标绘制的实时侵蚀山地 shader。用户先用笔刷塑造高度场，缓冲区再通过堆叠沟壑式侵蚀滤镜生成山脊、排水沟、雪线和植被分布，最后用地形 raymarch、海水反射和大气光照渲染成孤岛山脉。 | [doc](../curation/deep-generated/shaders/sf23W1-Mouse-Paint_Eroded_Mountains.md) |
 | 276 | Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader | 5 | capstone | 一个多 pass 阿尔卑斯山体与体积云 shader。它用 fBm 高度场渲染山脉，用 Perlin/Worley 噪声和光照积分生成可昼夜变化的厚云层，再通过时间稳定、镜头光晕和 tone mapping 合成夜空或日照山景。 | [doc](../curation/deep-generated/shaders/ttcSD8-Swiss_Alps.md) |
@@ -1485,7 +1487,6 @@
 | 779 | Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader | 4 | core | Dry Rocky Gorge 是一个单 pass 的峡谷飞行 terrain shader。它用一条二维路径控制相机和峡谷中心线，把平面切成沿路径弯曲的峡谷，再叠加噪声、岩石纹理、bump、AO、软阴影、天空云层和雾。知识库中它适合作为“路径驱动地形飞行”“峡谷 SDF 构造”“三平面纹理地形材质”的学习样本。 | [doc](../curation/deep-generated/shaders/lslfRN-Dry_Rocky_Gorge.md) |
 | 272 | Frozen Barrens / 多 pass 科幻冰原 shader | 5 | capstone | 一个多 pass 科幻冰原 shader。它用高度场生成雪地，用重复 SDF 冰板构成外星荒原结构，再结合 PBR 反射折射、体积雾、星空天体和 bloom 后期渲染出寒冷的异星地表。 | [doc](../curation/deep-generated/shaders/XltGRX-Frozen_Barrens.md) |
 | 163 | Desert Canyon / 沿正弦路径挖出的程序沙岩峡谷 shader | 4 | core | 一个沿正弦路径挖出的程序沙岩峡谷 shader。它用高度场作为地面，用局部路径坐标生成弯曲隧道，再用 smooth max 把两者融合；追踪采用 log-bisection 来处理复杂表面，并用三平面 bump、AO、软阴影和雾塑造干燥峡谷质感。 | [doc](../curation/deep-generated/shaders/Xs33Df-Desert_Canyon.md) |
-| 93 | Cloudy Terrain / 体积树林和云层的地形飞行场景 | 5 | capstone | 一个体积树林和云层的地形飞行场景。它用高度场生成地表，用体积密度模拟成片树冠，用另一个体积层生成低云，并在后处理里用速度向量做运动模糊，形成高速掠过森林和湖区的朦胧自然景观。 | [doc](../curation/deep-generated/shaders/MdlGW7-Cloudy_Terrain.md) |
 
 ### 本章完整索引
 
@@ -1493,6 +1494,7 @@
 |---:|---|---|---:|---|---:|---|
 | 773 | grass field with blades / SDF 独立草叶草场 | 地形、山谷、沙漠与自然场景 | 5 | reference | 95 | [doc](../curation/deep-generated/shaders/dd2cWh-grass_field_with_blades.md) |
 | 859 | Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra... | 地形、山谷、沙漠与自然场景 | 4 | tutorial | 94 | [doc](../curation/deep-generated/shaders/MtGcWh-Eroded_Terrain_Noise.md) |
+| 922 | Terrian / 程序雪山峡谷与水面场景 | 地形、山谷、沙漠与自然场景 | 4 | core | 94 | [doc](../curation/deep-generated/shaders/Xd3fR7-Terrian.md) |
 | 82 | Himalayas / 雪山与实时体积云综合场景 | 地形、山谷、沙漠与自然场景 | 5 | capstone | 94 | [doc](../curation/deep-generated/shaders/MdGfzh-Himalayas.md) |
 | 253 | Mouse-Paint Eroded Mountains / 可鼠标绘制的实时侵蚀山地 shader | 地形、山谷、沙漠与自然场景 | 5 | advanced | 94 | [doc](../curation/deep-generated/shaders/sf23W1-Mouse-Paint_Eroded_Mountains.md) |
 | 276 | Swiss Alps / 多 pass 阿尔卑斯山体与体积云 shader | 地形、山谷、沙漠与自然场景 | 5 | capstone | 94 | [doc](../curation/deep-generated/shaders/ttcSD8-Swiss_Alps.md) |
@@ -1518,6 +1520,7 @@
 | 626 | Bridge / 单 pass raymarch 雪地桥梁场景 | 地形、山谷、沙漠与自然场景 | 4 | core | 90 | [doc](../curation/deep-generated/shaders/Mds3z2-Bridge.md) |
 | 810 | Terrain Tubes / 程序化自然地形或植被场景 | 地形、山谷、沙漠与自然场景 | 4 | core | 90 | [doc](../curation/deep-generated/shaders/4sjXzG-Terrain_Tubes.md) |
 | 920 | Foggy Mountains 2 / 自然景观场景，包含地形、天空或云层 | 地形、山谷、沙漠与自然场景 | 2 | core | 89 | [doc](../curation/deep-generated/shaders/Msf3zX-Foggy_Mountains_2.md) |
+| 956 | Haunted Forest / 自然景观场景，包含地形、天空或云层 | 地形、山谷、沙漠与自然场景 | 3 | core | 89 | [doc](../curation/deep-generated/shaders/4dl3z7-Haunted_Forest.md) |
 | 107 | Frozen wasteland / 寒冷荒原 raymarch 场景 | 地形、山谷、沙漠与自然场景 | 4 | core | 89 | [doc](../curation/deep-generated/shaders/Xls3D2-Frozen_wasteland.md) |
 | 913 | desert / 程序化自然地形或植被场景 | 地形、山谷、沙漠与自然场景 | 2 | core | 88 | [doc](../curation/deep-generated/shaders/ltcGDl-desert.md) |
 | 727 | The Cave / 以程序几何为核心的三维 shader | 地形、山谷、沙漠与自然场景 | 3 | core | 88 | [doc](../curation/deep-generated/shaders/MsX3RH-The_Cave.md) |
@@ -1614,6 +1617,7 @@
 | 887 | Fur Distance Field / 以程序几何为核心的三维 shader | 云、雾、烟与体积积分 | 3 | core | 89 | [doc](../curation/deep-generated/shaders/XsfSR8-Fur_Distance_Field.md) |
 | 112 | Magnetismic / 扭曲磁场感的体积云 shader | 云、雾、烟与体积积分 | 4 | advanced | 89 | [doc](../curation/deep-generated/shaders/XlB3zV-Magnetismic.md) |
 | 164 | jetstream / 圆柱壳体积云隧道 shader | 云、雾、烟与体积积分 | 4 | core | 89 | [doc](../curation/deep-generated/shaders/XlsGRs-jetstream.md) |
+| 943 | smoke rings / 2D 程序烟环 | 云、雾、烟与体积积分 | 2 | core | 88 | [doc](../curation/deep-generated/shaders/4dVXDt-smoke_rings.md) |
 | 284 | [SH17A] Tiny Clouds / 极短体积云 shader | 云、雾、烟与体积积分 | 3 | case-study | 88 | [doc](../curation/deep-generated/shaders/lsBfDz-_SH17A_Tiny_Clouds.md) |
 | 409 | Cloudy spikeball / 云状 spikeball 体积 shader | 云、雾、烟与体积积分 | 3 | core | 88 | [doc](../curation/deep-generated/shaders/MljXDw-Cloudy_spikeball.md) |
 | 74 | Xyptonjtroz / 外星尘雾地表场景 | 云、雾、烟与体积积分 | 4 | case-study | 87 | [doc](../curation/deep-generated/shaders/4ts3z2-Xyptonjtroz.md) |
@@ -1780,6 +1784,7 @@
 | 544 | Black hole with accretion disk / 近似黑洞透镜 shader | 星空、星云、行星与宇宙尺度 | 4 | core | 91 | [doc](../curation/deep-generated/shaders/tsBXW3-Black_hole_with_accretion_disk.md) |
 | 697 | Type 2 Supernova / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 4 | core | 91 | [doc](../curation/deep-generated/shaders/lsyXDK-Type_2_Supernova.md) |
 | 831 | Space Orb / 2D 风格化行星 renderer | 星空、星云、行星与宇宙尺度 | 4 | core | 91 | [doc](../curation/deep-generated/shaders/4fsXDj-Space_Orb.md) |
+| 931 | Aurora Explorer [re] / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 4 | core | 91 | [doc](../curation/deep-generated/shaders/4dtSzX-Aurora_Explorer_re_.md) |
 | 59 | Gargantua With HDR Bloom / 四 pass 的 Gargantua 黑洞复刻 shader | 星空、星云、行星与宇宙尺度 | 5 | capstone | 91 | [doc](../curation/deep-generated/shaders/lstSRS-Gargantua_With_HDR_Bloom.md) |
 | 7 | Star Nest / 体积化的 kaliset 分形星云 shader | 星空、星云、行星与宇宙尺度 | 3 | core | 90 | [doc](../curation/deep-generated/shaders/XlfGRj-Star_Nest.md) |
 | 373 | Stars and galaxy / CC0 的程序星空与银河背景 shader | 星空、星云、行星与宇宙尺度 | 3 | core | 90 | [doc](../curation/deep-generated/shaders/stBcW1-Stars_and_galaxy.md) |
@@ -1792,11 +1797,12 @@
 | 160 | Galaxy of Universes / 极简的分形星系 shader | 星空、星云、行星与宇宙尺度 | 3 | case-study | 88 | [doc](../curation/deep-generated/shaders/MdXSzS-Galaxy_of_Universes.md) |
 | 572 | Dying Universe / 解析星点和反射地面的宇宙粒子 shader | 星空、星云、行星与宇宙尺度 | 3 | case-study | 88 | [doc](../curation/deep-generated/shaders/MllSDX-Dying_Universe.md) |
 | 31 | [NV15] Space Curvature / 空间弯曲主题的科幻 shader | 星空、星云、行星与宇宙尺度 | 4 | case-study | 88 | [doc](../curation/deep-generated/shaders/llj3Rz-_NV15_Space_Curvature.md) |
+| 935 | in space / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 2 | core | 87 | [doc](../curation/deep-generated/shaders/sldGDf-in_space.md) |
 | 61 | Main Sequence Star / 音乐响应的程序化恒星 | 星空、星云、行星与宇宙尺度 | 3 | core | 87 | [doc](../curation/deep-generated/shaders/4dXGR4-Main_Sequence_Star.md) |
 | 733 | Warp Speed 2 / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 2 | case-study | 86 | [doc](../curation/deep-generated/shaders/4tjSDt-Warp_Speed_2.md) |
+| 929 | BlackHole / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 2 | case-study | 86 | [doc](../curation/deep-generated/shaders/XdjXDy-BlackHole.md) |
 | 853 | Starship_reentry / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 2 | case-study | 85 | [doc](../curation/deep-generated/shaders/XX3fDH-Starship_reentry.md) |
 | 38 | Simplicity Galaxy / 音乐响应的分形星云 shader | 星空、星云、行星与宇宙尺度 | 3 | core | 84 | [doc](../curation/deep-generated/shaders/MslGWN-Simplicity_Galaxy.md) |
-| 959 | Light Circles / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 4 | advanced | 73 | [doc](../curation/deep-generated/shaders/MlyGzW-Light_Circles.md) |
 | 991 | Fur Space 3 / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 4 | advanced | 73 | [doc](../curation/deep-generated/shaders/4ddSDS-Fur_Space_3.md) |
 
 # 5. 状态系统：多 Pass、反馈、模拟、音频与交互
@@ -1832,6 +1838,7 @@
 |---:|---|---:|---|---|---|
 | 421 | Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad... | 5 | reference | 一个把 Radiance Cascades 论文思路塞进 Shadertoy 的交互式 2D GI demo。它用 buffer 存储用户绘制的 SDF/发光信息，用 cubemap 当作 cascade 数据纹理，在多个 cascade 层之间传播方向辐射，最后把 cascade 0 的 fluence 插值显示为全局光照。 | [doc](../curation/deep-generated/shaders/mtlBzX-Radiance_Cascades.md) |
 | 423 | Light Propagation Volume / Shadertoy 版 32^3 Light Propagat... | 5 | reference | 一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为遮蔽和反照率，再逐帧在体素邻居之间传播球谐表示的光通量，最终 raymarch 场景时从 LPV 中采样间接光。 | [doc](../curation/deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md) |
+| 942 | Reservoir sampling / 以程序几何为核心的三维 shader | 5 | reference | Reservoir sampling 是一个以程序几何为核心的三维 shader。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 SDF / distance field、procedural noise / fbm、lighting / material shading、temporal feedback /… | [doc](../curation/deep-generated/shaders/stVfWc-Reservoir_sampling.md) |
 | 683 | Jump Flooding / 多 buffer 的 2D 距离场生成演示 | 4 | tutorial | Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像素图中的轮廓点初始化为种子坐标，再通过 12 轮 3x3 大步长传播快速得到每个像素的最近种子点，最终可视化为方向场或彩虹距离场。适合学习 JFA、图像 SDF 预计算和 shader feedback buffer 的算法结构。 | [doc](../curation/deep-generated/shaders/4syGWK-Jump_Flooding.md) |
 | 404 | LEGO Denoising / 大型 LEGO 场景 denoising pipeline | 5 | capstone | 一个大型 LEGO 场景 denoising pipeline。它用 SDF volume 表达积木几何，主 buffer 生成 noisy path tracing/GI/反射/阴影数据，再通过 SVGF 和专门的反射、软阴影滤波 pass 逐步清理，最终做 ACES 输出；当前本地预览未成功呈现画面。 | [doc](../curation/deep-generated/shaders/msG3zG-LEGO_Denoising.md) |
 | 518 | Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器 | 5 | reference | 一个可交互的 Mandalay 分形浏览器。它把相机状态、低分辨率距离预计算和全分辨率着色拆成多 pass，用粗距离作为起点加速复杂分形 raymarch。 | [doc](../curation/deep-generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md) |
@@ -1843,11 +1850,10 @@
 | 76 | Liquid Toy / 反馈式假液体高度场 | 4 | advanced | 一个反馈式假液体高度场。它在 buffer 中保存会衰减的灰度“液体表面”，用鼠标/自动轨迹注入圆形扰动，再用高度梯度和噪声流场推进上一帧；最终把灰度差分成法线，渲染出油膜、液体、颜料一样的高光和彩色边缘。 | [doc](../curation/deep-generated/shaders/fljBWc-Liquid_Toy.md) |
 | 969 | Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果 | 5 | capstone | Polar Grid Raymarch Traversal 是一个图像后处理或屏幕滤镜效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它还会采样 cu… | [doc](../curation/deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md) |
 | 992 | [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果 | 5 | capstone | [SH16B] Mach 1 是一个程序化水体或海面效果。代码结构属于 cubemap + buffer + image，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、volumetric rendering、lighting / material shading。它还会采样 cu… | [doc](../curation/deep-generated/shaders/MttGz4-_SH16B_Mach_1.md) |
-| 921 | Raytraced Quartic Surface / 解析四次曲面 ray tracing shader | 5 | capstone | 解析四次曲面 ray tracing shader。它把 ray 代入一般四次曲面方程求四次根，使用解析偏导法线做透明曲面的折射/反射，再通过 buffer temporal blur 和 image radial blur 得到玻璃曲面、墙面纹理、阴影和 godray 的组合效果。 | [doc](../curation/deep-generated/shaders/XsGyDh-Raytraced_Quartic_Surface.md) |
-| 925 | [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果 | 5 | capstone | [SH18] Humanity 是一个程序化水体或海面效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、fractal iteration / folding、volumetric rendering、lighting / material shading。它还… | [doc](../curation/deep-generated/shaders/XttcWn-_SH18_Humanity.md) |
-| 931 | Aurora Explorer [re] / 太空、星云或天体视觉效果 | 5 | capstone | Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fractal iteration / folding、volumetric renderin… | [doc](../curation/deep-generated/shaders/4dtSzX-Aurora_Explorer_re_.md) |
-| 937 | RiverScape / 水体峡湾 progressive path tracer | 5 | capstone | 一个水体峡湾 progressive path tracer。它用程序 fractal 岩壁和噪声水面构造场景，在 Buffer A 中逐帧累积三跳路径追踪结果，支持岩石 BRDF、水面 Fresnel 反射/折射、吸收和简化太阳可见性，最终由 Image pass 做平均与 ACES 输出。 | [doc](../curation/deep-generated/shaders/dlSGWD-RiverScape.md) |
-| 942 | Reservoir sampling / 以程序几何为核心的三维 shader | 5 | capstone | Reservoir sampling 是一个以程序几何为核心的三维 shader。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 SDF / distance field、procedural noise / fbm、lighting / material shading、temporal feedback /… | [doc](../curation/deep-generated/shaders/stVfWc-Reservoir_sampling.md) |
+| 961 | Paper-cut Light Box / 程序化自然地形或植被场景 | 5 | capstone | Paper-cut Light Box 是一个程序化自然地形或植被场景。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material sha… | [doc](../curation/deep-generated/shaders/tsfGW4-Paper-cut_Light_Box.md) |
+| 965 | galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理 | 5 | capstone | galaxy spirals: ellipmod +Perlin 是一个程序化水体或海面效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 procedural noise / fbm、volumetric rendering、temporal feedback / accumulation、simulation… | [doc](../curation/deep-generated/shaders/Ms3czX-galaxy_spirals_ellipmod_Perlin.md) |
+| 983 | anime water splash FX / 程序化水体或海面效果 | 5 | capstone | anime water splash FX 是一个程序化水体或海面效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、procedural noise / fbm、Voronoi / cellular、lighting / material shading。它还会采样 k… | [doc](../curation/deep-generated/shaders/wldcW2-anime_water_splash_FX.md) |
+| 997 | Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader | 5 | capstone | Path Tracing (Disney BRDF) 是一个以程序几何为核心的三维 shader。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、procedural noise / fbm、lighting / material shading、path tracing … | [doc](../curation/deep-generated/shaders/cll3R4-Path_Tracing_Disney_BRDF_.md) |
 
 ### 本章完整索引
 
@@ -1855,6 +1861,7 @@
 |---:|---|---|---:|---|---:|---|
 | 421 | Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad... | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 96 | [doc](../curation/deep-generated/shaders/mtlBzX-Radiance_Cascades.md) |
 | 423 | Light Propagation Volume / Shadertoy 版 32^3 Light Propagat... | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 96 | [doc](../curation/deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md) |
+| 942 | Reservoir sampling / 以程序几何为核心的三维 shader | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 96 | [doc](../curation/deep-generated/shaders/stVfWc-Reservoir_sampling.md) |
 | 683 | Jump Flooding / 多 buffer 的 2D 距离场生成演示 | 多 Pass 管线、反馈 Buffer 与时间累积 | 4 | tutorial | 95 | [doc](../curation/deep-generated/shaders/4syGWK-Jump_Flooding.md) |
 | 404 | LEGO Denoising / 大型 LEGO 场景 denoising pipeline | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 94 | [doc](../curation/deep-generated/shaders/msG3zG-LEGO_Denoising.md) |
 | 518 | Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 94 | [doc](../curation/deep-generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md) |
@@ -1866,25 +1873,12 @@
 | 76 | Liquid Toy / 反馈式假液体高度场 | 多 Pass 管线、反馈 Buffer 与时间累积 | 4 | advanced | 86 | [doc](../curation/deep-generated/shaders/fljBWc-Liquid_Toy.md) |
 | 969 | Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 85 | [doc](../curation/deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md) |
 | 992 | [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 84 | [doc](../curation/deep-generated/shaders/MttGz4-_SH16B_Mach_1.md) |
-| 921 | Raytraced Quartic Surface / 解析四次曲面 ray tracing shader | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 79 | [doc](../curation/deep-generated/shaders/XsGyDh-Raytraced_Quartic_Surface.md) |
-| 925 | [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 79 | [doc](../curation/deep-generated/shaders/XttcWn-_SH18_Humanity.md) |
-| 931 | Aurora Explorer [re] / 太空、星云或天体视觉效果 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 79 | [doc](../curation/deep-generated/shaders/4dtSzX-Aurora_Explorer_re_.md) |
-| 937 | RiverScape / 水体峡湾 progressive path tracer | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 79 | [doc](../curation/deep-generated/shaders/dlSGWD-RiverScape.md) |
-| 942 | Reservoir sampling / 以程序几何为核心的三维 shader | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 79 | [doc](../curation/deep-generated/shaders/stVfWc-Reservoir_sampling.md) |
-| 952 | Hangman+Alphabet Recognizer CNN / 程序视觉效果与 shader 技法 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 79 | [doc](../curation/deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) |
 | 961 | Paper-cut Light Box / 程序化自然地形或植被场景 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 79 | [doc](../curation/deep-generated/shaders/tsfGW4-Paper-cut_Light_Box.md) |
 | 965 | galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 79 | [doc](../curation/deep-generated/shaders/Ms3czX-galaxy_spirals_ellipmod_Perlin.md) |
 | 983 | anime water splash FX / 程序化水体或海面效果 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 79 | [doc](../curation/deep-generated/shaders/wldcW2-anime_water_splash_FX.md) |
 | 997 | Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 79 | [doc](../curation/deep-generated/shaders/cll3R4-Path_Tracing_Disney_BRDF_.md) |
-| 922 | Terrian / 程序雪山峡谷与水面场景 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 78 | [doc](../curation/deep-generated/shaders/Xd3fR7-Terrian.md) |
-| 945 | Drippy Room / 早期 multipass 水面房间示例 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 78 | [doc](../curation/deep-generated/shaders/MstGWX-Drippy_Room.md) |
-| 954 | BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 78 | [doc](../curation/deep-generated/shaders/7dscD2-BattleShips.md) |
 | 966 | Paroi Jaune / 黄色岩壁/地貌特写 shader | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 78 | [doc](../curation/deep-generated/shaders/XdycWG-Paroi_Jaune.md) |
 | 977 | Submerge / 水下氛围 shader | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 78 | [doc](../curation/deep-generated/shaders/NdBBzm-Submerge.md) |
-| 939 | Mycorrhizae [294] / 以程序几何为核心的三维 shader | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 77 | [doc](../curation/deep-generated/shaders/33VGzW-Mycorrhizae_294_.md) |
-| 960 | I've seen... / 太空、星云或天体视觉效果 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 75 | [doc](../curation/deep-generated/shaders/ll3fz4-I_ve_seen.md) |
-| 923 | Towers of Life / 把 Conway's Game of Life 历史堆叠成三维... | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 73 | [doc](../curation/deep-generated/shaders/MsXfRH-Towers_of_Life.md) |
-| 940 | Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 72 | [doc](../curation/deep-generated/shaders/WdjfDG-Isosurface_with_SSS.md) |
 
 ## 5.2 流体、粒子、反应扩散与元胞自动机
 
@@ -1913,6 +1907,7 @@
 
 | 序号 | Shader | 难度 | 角色 | 为什么读 | 文档 |
 |---:|---|---:|---|---|---|
+| 925 | [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果 | 5 | capstone | [SH18] Humanity 是一个程序化水体或海面效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、fractal iteration / folding、volumetric rendering、lighting / material shading。它还… | [doc](../curation/deep-generated/shaders/XttcWn-_SH18_Humanity.md) |
 | 917 | 3D Water Box / 程序化水体或海面效果 | 5 | reference | 3D Water Box 是一个程序化水体或海面效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、volumetric rendering、lighting / material shading、temporal feedback / accumulation。它还会采样 cubem… | [doc](../curation/deep-generated/shaders/dscfRf-3D_Water_Box.md) |
 | 304 | Wave Propagation Effect / 经典二维水波传播示例 | 3 | tutorial | 一个经典二维水波传播示例。两个 buffer 交替保存波场高度，用中心像素和四邻域执行离散波方程，并通过鼠标或自动雨滴注入扰动；最终 pass 根据高度梯度偏移背景纹理并叠加简单光照。 | [doc](../curation/deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md) |
 | 621 | Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader | 5 | reference | SPH 粒子各向异性液体重建 shader。它用多 buffer 保存粒子、密度、力和协方差，把每个粒子重建成沿局部协方差拉伸的椭球，再通过密度法线、折射、吸收和 cubemap 反射得到透明液体表面。 | [doc](../curation/deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md) |
@@ -1920,6 +1915,7 @@
 | 722 | Biological Particles / 高度压缩的多缓冲生态模拟 | 5 | reference | Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 feedback buffer 把“速度场、粒子传播、激素扩散、受力反馈”串成闭环，因此视觉会从自由粒子演化出类似细胞群落的竞争边界。知识库里应把它标成 simulation，而不是普通粒子特效。 | [doc](../curation/deep-generated/shaders/3tBGzh-Biological_Particles.md) |
 | 771 | Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模... | 5 | reference | Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把水流模型压缩在 256x256 高度图上，通过四方向 outflow 做湖泊和河流传播，再把模拟结果作为 heightfield 渲染。对知识库来说，它比普通山水图更适合作为“格点水流模拟 + 高度场渲染”的案例。 | [doc](../curation/deep-generated/shaders/7tSSDD-Mountains_Lakes.md) |
 | 855 | The Chaos Factory / 太空、星云或天体视觉效果 | 5 | reference | The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、fractal iteration / folding、volumetric rendering、lighting / material shading。它还会采样 tex… | [doc](../curation/deep-generated/shaders/XfdyRX-The_Chaos_Factory.md) |
+| 923 | Towers of Life / 把 Conway's Game of Life 历史堆叠成三维... | 5 | tutorial | Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔的 shader。Buffer B 控制 tick/reset，Buffer A 用 bit packing 保存 64x64 棋盘和多代历史，Image pass 通过 DDA 遍历体素体并提供鼠标/二维视图切换。适合作为“元胞自动机可视化”“feed… | [doc](../curation/deep-generated/shaders/MsXfRH-Towers_of_Life.md) |
 | 458 | SmoothLife(L) / SmoothLife 连续细胞自动机实现 | 4 | tutorial | 一个 SmoothLife 连续细胞自动机实现。它在反馈 buffer 中持续保存细胞场和卷积统计，使用内盘/外环平均密度进入平滑 sigmoid 规则，产生比离散 Life 更连续的游走细胞、丝带和收缩网络。 | [doc](../curation/deep-generated/shaders/XtdSDn-SmoothLife_L_.md) |
 | 215 | Multistep Fluid Simulation / 多步二维不可压流体模拟 shader | 5 | advanced | 一个多步二维不可压流体模拟 shader。它用 RK4 回溯平流速度/密度，计算散度，用预计算多步压力求解逼近 Poisson 解，再减去压力梯度生成无散度速度场，可用鼠标移动障碍观察尾流和涡街。 | [doc](../curation/deep-generated/shaders/MdSczK-Multistep_Fluid_Simulation.md) |
 | 717 | Volumetric 3D fluid / 太空、星云或天体视觉效果 | 5 | reference | Volumetric 3D fluid 是一个太空、星云或天体视觉效果。代码结构属于 cubemap + image，主要技术线索包括 raymarching / sphere tracing、volumetric rendering、lighting / material shading、temporal feedback / accumulation。… | [doc](../curation/deep-generated/shaders/wlG3RW-Volumetric_3D_fluid.md) |
@@ -1927,15 +1923,14 @@
 | 787 | My virtual slime molds / 二维黏菌反馈系统 | 5 | reference | My virtual slime molds 是一个二维黏菌反馈系统：粒子被编码在像素中，通过 reintegration 保持连续移动，再通过 trail sensing 和压力/边界力产生自组织网络。它对 AI/人类学习的价值在于“如何把大量粒子状态打包进 texture，并用局部邻域完成稳定传播”。 | [doc](../curation/deep-generated/shaders/WtBcDG-My_virtual_slime_molds.md) |
 | 805 | Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本 | 5 | reference | Lattice Reaction 是一个短代码但结构清晰的多 pass 反应扩散样本。它的重点不是复杂函数，而是把同一更新 pass 串联多次：浓度扩散、反应项、梯度平流和高度化着色层层叠加，最终形成明亮的蜂窝/裂纹网络。 | [doc](../curation/deep-generated/shaders/tlX3zs-Lattice_Reaction.md) |
 | 767 | Fluid solver / 压缩到单 buffer 的流体模拟参考 | 3 | tutorial | Fluid solver 是一个压缩到单 buffer 的流体模拟参考。它不追求高精度压力投影，而是把 advection、扩散、密度修正、压力梯度修正和移动源都放在一个 pass 内，适合作为前端或 shader 实验中的“够用型流体彩色背景”基础。 | [doc](../curation/deep-generated/shaders/XlsBDf-Fluid_solver.md) |
+| 945 | Drippy Room / 早期 multipass 水面房间示例 | 4 | tutorial | 一个早期 multipass 水面房间示例。Buffer A 用 self-feedback 维护水面高度波，Image pass 把高度场当作可折反射水面，在盒子房间中追踪反射和折射，组合出木纹房间、旋转内盒、滴水扰动和水面镜像。 | [doc](../curation/deep-generated/shaders/MstGWX-Drippy_Room.md) |
 | 192 | Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader | 5 | advanced | 一个基于格子 Boltzmann 思路的二维流体 shader。它用四通道存储上下左右方向的分布，通过压力梯度、速度回溯、边界交换和粘性混合推进流场，再让坐标场随流体变形输入图像，最后用法线高光和 glow 可视化。 | [doc](../curation/deep-generated/shaders/WdyGzy-Lattice_Boltzmann_.md) |
-| 347 | physics engine / 在 Shadertoy buffer 中实现的刚体方块物理引擎 | 5 | reference | 一个在 Shadertoy buffer 中实现的刚体方块物理引擎。它用 texture 像素存 cube 的位置、四元数、速度、角速度、碰撞点、分离平面和约束力，通过 Verlet/约束求解、摩擦锥和排斥力模拟 16 个立方体的碰撞堆叠，再用平面相交渲染方块。 | [doc](../curation/deep-generated/shaders/MdXBD8-physics_engine.md) |
-| 348 | Emergence of life / 粒子-流体-黏菌混合的多 buffer 生命涌现模拟 | 5 | advanced | 一个粒子-流体-黏菌混合的多 buffer 生命涌现模拟。它把位置、速度和质量打包在纹理中，先保守搬运密度，再用压力梯度与 slime-mold 感知力更新速度，随后平滑密度并平流颜色，最终把密度场映射成蓝色有机纹理。 | [doc](../curation/deep-generated/shaders/Wt2BR1-Emergence_of_life.md) |
-| 548 | Satin Flow / 多 buffer 曲率驱动流动纹理 | 5 | reference | 一个多 buffer 曲率驱动流动纹理。它在反馈场中估计离散曲率来控制 advection，再用拉普拉斯和 Poisson 卷积生成高度场，最终以抗锯齿 bump normal 和 GGX 高光渲染成红色缎面。 | [doc](../curation/deep-generated/shaders/Mstczn-Satin_Flow.md) |
 
 ### 本章完整索引
 
 | 序号 | Shader | 主章节 | 难度 | 角色 | 优先级 | 文档 |
 |---:|---|---|---:|---|---:|---|
+| 925 | [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果 | 流体、粒子、反应扩散与元胞自动机 | 5 | capstone | 98 | [doc](../curation/deep-generated/shaders/XttcWn-_SH18_Humanity.md) |
 | 917 | 3D Water Box / 程序化水体或海面效果 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 97 | [doc](../curation/deep-generated/shaders/dscfRf-3D_Water_Box.md) |
 | 304 | Wave Propagation Effect / 经典二维水波传播示例 | 流体、粒子、反应扩散与元胞自动机 | 3 | tutorial | 96 | [doc](../curation/deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md) |
 | 621 | Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 96 | [doc](../curation/deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md) |
@@ -1943,6 +1938,7 @@
 | 722 | Biological Particles / 高度压缩的多缓冲生态模拟 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 96 | [doc](../curation/deep-generated/shaders/3tBGzh-Biological_Particles.md) |
 | 771 | Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模... | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 96 | [doc](../curation/deep-generated/shaders/7tSSDD-Mountains_Lakes.md) |
 | 855 | The Chaos Factory / 太空、星云或天体视觉效果 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 96 | [doc](../curation/deep-generated/shaders/XfdyRX-The_Chaos_Factory.md) |
+| 923 | Towers of Life / 把 Conway's Game of Life 历史堆叠成三维... | 流体、粒子、反应扩散与元胞自动机 | 5 | tutorial | 96 | [doc](../curation/deep-generated/shaders/MsXfRH-Towers_of_Life.md) |
 | 458 | SmoothLife(L) / SmoothLife 连续细胞自动机实现 | 流体、粒子、反应扩散与元胞自动机 | 4 | tutorial | 95 | [doc](../curation/deep-generated/shaders/XtdSDn-SmoothLife_L_.md) |
 | 215 | Multistep Fluid Simulation / 多步二维不可压流体模拟 shader | 流体、粒子、反应扩散与元胞自动机 | 5 | advanced | 95 | [doc](../curation/deep-generated/shaders/MdSczK-Multistep_Fluid_Simulation.md) |
 | 717 | Volumetric 3D fluid / 太空、星云或天体视觉效果 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 95 | [doc](../curation/deep-generated/shaders/wlG3RW-Volumetric_3D_fluid.md) |
@@ -1950,6 +1946,7 @@
 | 787 | My virtual slime molds / 二维黏菌反馈系统 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 95 | [doc](../curation/deep-generated/shaders/WtBcDG-My_virtual_slime_molds.md) |
 | 805 | Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 95 | [doc](../curation/deep-generated/shaders/tlX3zs-Lattice_Reaction.md) |
 | 767 | Fluid solver / 压缩到单 buffer 的流体模拟参考 | 流体、粒子、反应扩散与元胞自动机 | 3 | tutorial | 94 | [doc](../curation/deep-generated/shaders/XlsBDf-Fluid_solver.md) |
+| 945 | Drippy Room / 早期 multipass 水面房间示例 | 流体、粒子、反应扩散与元胞自动机 | 4 | tutorial | 94 | [doc](../curation/deep-generated/shaders/MstGWX-Drippy_Room.md) |
 | 192 | Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader | 流体、粒子、反应扩散与元胞自动机 | 5 | advanced | 94 | [doc](../curation/deep-generated/shaders/WdyGzy-Lattice_Boltzmann_.md) |
 | 347 | physics engine / 在 Shadertoy buffer 中实现的刚体方块物理引擎 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 94 | [doc](../curation/deep-generated/shaders/MdXBD8-physics_engine.md) |
 | 348 | Emergence of life / 粒子-流体-黏菌混合的多 buffer 生命涌现模拟 | 流体、粒子、反应扩散与元胞自动机 | 5 | advanced | 94 | [doc](../curation/deep-generated/shaders/Wt2BR1-Emergence_of_life.md) |
@@ -1963,6 +1960,7 @@
 | 541 | Curling Smoke / curl noise 反馈烟雾 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | core | 92 | [doc](../curation/deep-generated/shaders/cl23Wt-Curling_Smoke.md) |
 | 684 | Raymarched reaction-diffusion / Raymarched reaction-diffusion 可... | 流体、粒子、反应扩散与元胞自动机 | 4 | core | 92 | [doc](../curation/deep-generated/shaders/MstXWS-Raymarched_reaction-diffusion.md) |
 | 769 | Gravitational waves / 把水波反馈用于引力波视觉化的 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | core | 92 | [doc](../curation/deep-generated/shaders/ldy3zK-Gravitational_waves.md) |
+| 958 | Dynamical Flame / 太空、星云或天体视觉效果 | 流体、粒子、反应扩散与元胞自动机 | 4 | core | 92 | [doc](../curation/deep-generated/shaders/lld3z8-Dynamical_Flame.md) |
 | 60 | Chimera's Breath / 带 vorticity confinement 的实时 2D... | 流体、粒子、反应扩散与元胞自动机 | 5 | advanced | 92 | [doc](../curation/deep-generated/shaders/4tGfDW-Chimera_s_Breath.md) |
 | 463 | Lover / 用反馈 buffer 模拟纸面曲线被心形场约束的情人节 shader | 流体、粒子、反应扩散与元胞自动机 | 5 | advanced | 92 | [doc](../curation/deep-generated/shaders/fsjyR3-Lover.md) |
 | 742 | Lava blaster / 流体、烟雾或粒子类动态效果 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 92 | [doc](../curation/deep-generated/shaders/WdtXzs-Lava_blaster.md) |
@@ -2021,8 +2019,10 @@
 | 序号 | Shader | 难度 | 角色 | 为什么读 | 文档 |
 |---:|---|---:|---|---|---|
 | 305 | Input - Sound / Shadertoy 声音输入教学 shader | 1 | tutorial | 一个 Shadertoy 声音输入教学 shader。它读取 512x2 音频纹理的第一行作为 FFT 频谱、第二行作为波形，并把频谱转成颜色柱带，再把 waveform 叠成白色曲线。 | [doc](../curation/deep-generated/shaders/Xds3Rr-Input_-_Sound.md) |
+| 949 | My First Shader Sound / 完整的 shader sound 示例 | 4 | tutorial | 一个完整的 shader sound 示例。Image pass 用 144 BPM 驱动重复 hex 几何的呼吸动画，Sound pass 用 GLSL 直接合成鼓、贝斯、lead、pad 和噪声效果，并通过宏编排成循环音乐。 | [doc](../curation/deep-generated/shaders/MtGSWc-My_First_Shader_Sound.md) |
 | 602 | Synthwave song (sound) / 完整 GPU synthwave 音画 demo | 5 | reference | 一个完整 GPU synthwave 音画 demo。音频部分在 Common 中手写鼓、bass、pad、lead、riser 和编曲结构；画面部分按乐曲阶段切换 synthwave 网格太阳和跑车场景，并让 kick/snare/arp 控制视觉强度。 | [doc](../curation/deep-generated/shaders/NddSzl-Synthwave_song_sound_.md) |
 | 760 | Music - Always With Me / Music - Always With Me 的价值在两个方向 | 5 | reference | Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SVG/Bezier 图像打包成 GLSL 常量数组并用 SDF 抗锯齿重绘”；音频上展示“如何不用外部音频，仅用乐谱数组和物理近似钢琴模型生成完整音乐”。它是 audiovis shader，但不是可自由复用的素材库条目。 | [doc](../curation/deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md) |
+| 928 | Cell / 受音乐频段驱动的有机细胞管线 shader | 4 | core | Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复空间中生成 16 段噪声折线，用音频 FFT 控制线段半径，再通过 raymarch、bump map、AO、厚度式 SSS、cubemap 反射和雾化生成暖色半透明细胞结构。适合作为“音乐反应 SDF”“有机管状结构”“fake SSS”的学习参考，但版权限制严格。 | [doc](../curation/deep-generated/shaders/Xdl3R4-Cell.md) |
 | 417 | Techno Song (sound) / GPU techno song + 可视化界面 | 5 | reference | 一个 GPU techno song + 可视化界面。Common 中实现鼓、贝斯、琶音、lead、verse/drop/chorus 编排，Sound pass 输出整首歌，Image pass 绘制唱盘、pad 和波形作为音乐 UI；当前已完成视觉和代码审阅，音频部分仍需要实际播放或导出样本做听感验证。 | [doc](../curation/deep-generated/shaders/sls3WM-Techno_Song_sound_.md) |
 | 766 | The Sanctuary / “氛围音乐驱动视觉”的代表样本 | 5 | reference | 一个“氛围音乐驱动视觉”的代表样本。视觉侧是中等复杂度 SDF 室内空间和 triplanar 纹理，音频侧则有清晰的乐器、音阶、合唱、鼓和 echo 结构，适合作为 sound pass 支持能力的重点参考。 | [doc](../curation/deep-generated/shaders/4ddfWX-The_Sanctuary.md) |
 | 129 | sound - acid jam / Shadertoy Sound pass 的 acid tec... | 4 | core | 一个 Shadertoy Sound pass 的 acid techno 小合成器。Sound 端生成 303 风格低音线、909 倾向底鼓和帽声，并经过滤波、削波和重复混音；Image 端把它包装成带旋钮、发光 pad 和示波器的合成器面板。 | [doc](../curation/deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) |
@@ -2036,16 +2036,16 @@
 | 405 | 4D Beats / 音频同步的 4D 网格发光 shader | 4 | advanced | 一个音频同步的 4D 网格发光 shader。它用 BPM 驱动时间相位，在反演折叠空间里累积球点、圆环和轴线 glow，生成随节拍展开的对称能量结构。 | [doc](../curation/deep-generated/shaders/tfK3Dy-4D_Beats.md) |
 | 440 | ♫ Sailing Beyond - Hyper Tunnel / demoscene 风格的音乐隧道 shader | 4 | core | 一个 demoscene 风格的音乐隧道 shader。它用弯曲路径驱动相机和隧道轴线，用噪声扰动双圆柱形成体积壁面，再通过音乐流调节亮度和雾色，产生高速穿越彩色云隧道的效果。 | [doc](../curation/deep-generated/shaders/4t2cR1-_Sailing_Beyond_-_Hyper_Tunnel.md) |
 | 584 | @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader | 4 | case-study | 一个 CC0 的演出 VJ raymarch shader。它用 beat time 驱动四维旋转结构、周期折叠球场和激光管，并在命中时按条件继续反射 ray，同时累积 glow 与 fog，形成高饱和音乐会视觉。 | [doc](../curation/deep-generated/shaders/WtscW4-_Party_Concert_Visuals_2020.md) |
-| 388 | Hexagone / 音频反应的六角线网 shader | 3 | core | 一个音频反应的六角线网 shader。它用六角坐标系生成 cell-local 距离场，通过 XOR 组合多组邻近六角，再把音频和时间映射到层级缩放、旋转、颜色和亮度，得到迷幻发光网格。 | [doc](../curation/deep-generated/shaders/wsl3WB-Hexagone.md) |
-| 418 | Starleidoscope / 音乐驱动的星空万花筒 | 3 | core | 一个音乐驱动的星空万花筒。它用网格随机星点和 flare 函数生成 star layer，再对坐标做镜像折叠、旋转和多层缩放，叠加成紫蓝色对称星云图案。 | [doc](../curation/deep-generated/shaders/ftt3R7-Starleidoscope.md) |
 
 ### 本章完整索引
 
 | 序号 | Shader | 主章节 | 难度 | 角色 | 优先级 | 文档 |
 |---:|---|---|---:|---|---:|---|
 | 305 | Input - Sound / Shadertoy 声音输入教学 shader | 音频、鼠标、键盘与交互控制 | 1 | tutorial | 98 | [doc](../curation/deep-generated/shaders/Xds3Rr-Input_-_Sound.md) |
+| 949 | My First Shader Sound / 完整的 shader sound 示例 | 音频、鼠标、键盘与交互控制 | 4 | tutorial | 96 | [doc](../curation/deep-generated/shaders/MtGSWc-My_First_Shader_Sound.md) |
 | 602 | Synthwave song (sound) / 完整 GPU synthwave 音画 demo | 音频、鼠标、键盘与交互控制 | 5 | reference | 96 | [doc](../curation/deep-generated/shaders/NddSzl-Synthwave_song_sound_.md) |
 | 760 | Music - Always With Me / Music - Always With Me 的价值在两个方向 | 音频、鼠标、键盘与交互控制 | 5 | reference | 95 | [doc](../curation/deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md) |
+| 928 | Cell / 受音乐频段驱动的有机细胞管线 shader | 音频、鼠标、键盘与交互控制 | 4 | core | 94 | [doc](../curation/deep-generated/shaders/Xdl3R4-Cell.md) |
 | 417 | Techno Song (sound) / GPU techno song + 可视化界面 | 音频、鼠标、键盘与交互控制 | 5 | reference | 94 | [doc](../curation/deep-generated/shaders/sls3WM-Techno_Song_sound_.md) |
 | 766 | The Sanctuary / “氛围音乐驱动视觉”的代表样本 | 音频、鼠标、键盘与交互控制 | 5 | reference | 94 | [doc](../curation/deep-generated/shaders/4ddfWX-The_Sanctuary.md) |
 | 129 | sound - acid jam / Shadertoy Sound pass 的 acid tec... | 音频、鼠标、键盘与交互控制 | 4 | core | 93 | [doc](../curation/deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) |
@@ -2066,9 +2066,6 @@
 | 884 | Gameboy / 文字、UI 或交互游戏类 shader | 音频、鼠标、键盘与交互控制 | 2 | case-study | 88 | [doc](../curation/deep-generated/shaders/XdlGzr-Gameboy_.md) |
 | 30 | The Universe Within / 音乐响应的抽象网络飞行 shader | 音频、鼠标、键盘与交互控制 | 3 | core | 86 | [doc](../curation/deep-generated/shaders/lscczl-The_Universe_Within.md) |
 | 123 | oilArt / 把图像藏进音频再在 shader 中解码的实验 | 音频、鼠标、键盘与交互控制 | 5 | advanced | 86 | [doc](../curation/deep-generated/shaders/lsKGDW-oilArt.md) |
-| 958 | Dynamical Flame / 太空、星云或天体视觉效果 | 音频、鼠标、键盘与交互控制 | 5 | capstone | 79 | [doc](../curation/deep-generated/shaders/lld3z8-Dynamical_Flame.md) |
-| 949 | My First Shader Sound / 完整的 shader sound 示例 | 音频、鼠标、键盘与交互控制 | 5 | capstone | 76 | [doc](../curation/deep-generated/shaders/MtGSWc-My_First_Shader_Sound.md) |
-| 932 | A lonely diamond... / 以程序几何为核心的三维 shader | 音频、鼠标、键盘与交互控制 | 5 | capstone | 74 | [doc](../curation/deep-generated/shaders/ltfXDM-A_lonely_diamond.md) |
 | 988 | Raymarched Surface Displacement / 以程序几何为核心的三维 shader | 音频、鼠标、键盘与交互控制 | 4 | advanced | 72 | [doc](../curation/deep-generated/shaders/4dj3Dw-Raymarched_Surface_Displacement.md) |
 
 ## 5.4 纹理、Cubemap、视频与外部媒体
@@ -2165,10 +2162,12 @@
 
 | 序号 | Shader | 难度 | 角色 | 为什么读 | 文档 |
 |---:|---|---:|---|---|---|
+| 954 | BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | 5 | capstone | 一个在 Shadertoy 里实现完整 Battleship 玩法的交互 shader。Buffer A 把船只、棋盘、按钮、回合状态和最近射击编码为纹理状态，Image pass 读取这些状态并渲染 3D 舰船、海面、战争迷雾、火箭、爆炸、坐标和按钮 UI，是学习“shader 里做小游戏状态机”的代表条目。 | [doc](../curation/deep-generated/shaders/7dscD2-BattleShips.md) |
 | 556 | [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞... | 5 | capstone | 一个把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞进 Shadertoy 多 pass 的互动游戏 shader。它用纹理像素存储地图/实体状态，用 sector/sidedef trace 渲染关卡，并在 Image pass 合成低分辨率游戏画面与武器视图。 | [doc](../curation/deep-generated/shaders/lldGDr-_SH16C_Doom.md) |
 | 891 | [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | 5 | reference | [SH18] Humanimation 是一个用硬编码动作采样点驱动的 SDF 人形舞蹈 shader。它通过 Buffer A 解码 mocap pin 位置，Buffer B 用胶囊和球体拼出可读角色，再由 Image pass 添加 bloom、glow 和径向模糊。适合作为“无模型资源角色动画”“姿态 buffer”“SDF 胶囊骨架”的学习样本。 | [doc](../curation/deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
 | 359 | Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | 5 | reference | 一个在 Shadertoy 内实现的 Win98 风格 GUI 框架。它用 buffer 像素地址保存 UI 状态和窗口数据，在 shader 中处理鼠标、窗口拖拽、按钮、复选框、滑块、滚动区域与 HSV 色盘，最终由 Image pass 合成背景、图片窗口和控件界面。 | [doc](../curation/deep-generated/shaders/Xs2cR1-Super_Shader_GUI_98.md) |
 | 776 | Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo... | 5 | reference | 一个在 Shadertoy buffer 中实现的简化 Commodore 64 BASIC。Buffer A 同时保存字符屏幕、光标、程序行、解析状态和键盘输入；Image pass 用内置 8x8 字模和 C64 调色板渲染蓝底终端。 | [doc](../curation/deep-generated/shaders/Xs3XW4-Commodore_64.md) |
+| 952 | Hangman+Alphabet Recognizer CNN / 程序视觉效果与 shader 技法 | 5 | reference | Hangman+Alphabet Recognizer CNN 是一个Hangman+Alphabet Recognizer CNN 相关的程序视觉效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 lighting / material shading、temporal feedback / accumul… | [doc](../curation/deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) |
 | 168 | [SH16C] Voxel Game / 完全在 Shadertoy 多 pass 中运行的体素游戏原型 | 5 | capstone | 一个完全在 Shadertoy 多 pass 中运行的体素游戏原型：A pass 存玩家输入和物理状态，B pass 在 GPU texture 中生成和维护 voxel 世界及光照，C pass 生成方块纹理，D pass 用 DDA raycasting 渲染世界，Image pass 叠加物品栏 GUI。它更接近一个微型 Minecraft 引擎，而… | [doc](../curation/deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md) |
 | 213 | Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo | 5 | capstone | 一个完整的 shader 车辆物理/拉力驾驶 demo。它用缓冲纹理保存刚体和轮胎状态，实时积分悬挂、碰撞、驱动和打滑，再用 raymarch 渲染地形、车辆、轮胎痕迹和后期，支持键盘驾驶与相机控制。 | [doc](../curation/deep-generated/shaders/XdcGWS-Shader_Rally.md) |
 | 255 | [SH17B] Pixel Shader Dungeon / 在 shader buffer 里实现的回合制像素地牢 | 5 | capstone | 一个在 shader buffer 里实现的回合制像素地牢。它把游戏状态编码进纹理像素，用多个 pass 分别处理地图生成、角色/物件 sprite、敌人回合和 UI 合成，支持方向键移动、撞敌攻击、踩陷阱和日志反馈。 | [doc](../curation/deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md) |
@@ -2181,17 +2180,17 @@
 | 447 | Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p... | 5 | capstone | 一个把 Crossy Road 简化成 Shadertoy 多 pass 游戏的作品。它用 buffer texel 当作 GPGPU 状态存储，Buffer A 跑游戏逻辑和输入，Buffer B 用 SDF raymarch 渲染等距低多边形世界，Image pass 再做 UI 和最终合成。 | [doc](../curation/deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md) |
 | 630 | 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库 | 5 | reference | Cairo 风格 GLSL 2D 矢量绘图库。它在 fragment shader 中维护绘图上下文、路径距离场、渐变/纹理 source、抗锯齿 stroke/fill、变换栈和查询接口，用一个 demo 展示图表、文字、圆角矩形、曲线和发光形状。 | [doc](../curation/deep-generated/shaders/lslXW8-2D_Vector_Graphics_Library.md) |
 | 643 | GLSL Auto Tetris / GPU framebuffer Tetris 状态机 shader | 5 | capstone | GPU framebuffer Tetris 状态机 shader。它把每个 Tetris 棋盘压成 bit-packed buffer 数据，用 Buffer A 更新游戏逻辑、Buffer B 处理键盘/鼠标输入，Image pass 同时显示主棋盘和大量小棋盘，是学习多 pass feedback、键盘输入和 shader 状态编码的工程样本。 | [doc](../curation/deep-generated/shaders/3dlSzs-GLSL_Auto_Tetris.md) |
-| 723 | Procedural Swords / 完整的像素剑生成管线 | 5 | reference | Procedural Swords 是一个完整的像素剑生成管线。它把“形状生成”和“上色”拆开：Buffer A 负责剑刃/宝石几何，Buffer B 用 cellular automata 生成手柄，Buffer C 生成对称噪声纹理，Image pass 再按调色板组合成最终像素武器。适合学习程序化 2D sprite、像素艺术 mask、CA 形状清… | [doc](../curation/deep-generated/shaders/slBXWc-Procedural_Swords.md) |
-| 761 | Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本 | 5 | reference | Rubik's Ball 是一个“魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本。它把 Rubik's cube 的层旋转逻辑压缩成位置判断和四元数变换，再把每个块做成球面圆角壳体，视觉上比普通 cube 更柔和。 | [doc](../curation/deep-generated/shaders/tslfWs-Rubik_s_Ball.md) |
 
 ### 本章完整索引
 
 | 序号 | Shader | 主章节 | 难度 | 角色 | 优先级 | 文档 |
 |---:|---|---|---:|---|---:|---|
+| 954 | BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 98 | [doc](../curation/deep-generated/shaders/7dscD2-BattleShips.md) |
 | 556 | [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 97 | [doc](../curation/deep-generated/shaders/lldGDr-_SH16C_Doom.md) |
 | 891 | [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 97 | [doc](../curation/deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
 | 359 | Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 96 | [doc](../curation/deep-generated/shaders/Xs2cR1-Super_Shader_GUI_98.md) |
 | 776 | Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 96 | [doc](../curation/deep-generated/shaders/Xs3XW4-Commodore_64.md) |
+| 952 | Hangman+Alphabet Recognizer CNN / 程序视觉效果与 shader 技法 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 96 | [doc](../curation/deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) |
 | 168 | [SH16C] Voxel Game / 完全在 Shadertoy 多 pass 中运行的体素游戏原型 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../curation/deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md) |
 | 213 | Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../curation/deep-generated/shaders/XdcGWS-Shader_Rally.md) |
 | 255 | [SH17B] Pixel Shader Dungeon / 在 shader buffer 里实现的回合制像素地牢 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../curation/deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md) |
@@ -2237,8 +2236,9 @@
 | 520 | A quine / 在黑底左上角显示一大块细小灰白文字 | Shader 内应用、小游戏、GUI 与文字系统 | 3 | case-study | 88 | [doc](../curation/deep-generated/shaders/llcyD2-A_quine.md) |
 | 666 | The Typist / 紧凑的字符散景 shader | Shader 内应用、小游戏、GUI 与文字系统 | 3 | case-study | 88 | [doc](../curation/deep-generated/shaders/sd3czM-The_Typist.md) |
 | 71 | Bricks Game / 完整的 Shadertoy 打砖块游戏 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 88 | [doc](../curation/deep-generated/shaders/MddGzf-Bricks_Game.md) |
+| 948 | font morph / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 1 | case-study | 85 | [doc](../curation/deep-generated/shaders/ltcXzs-font_morph.md) |
 | 903 | Digital Rain / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 1 | case-study | 84 | [doc](../curation/deep-generated/shaders/ldccW4-Digital_Rain.md) |
-| 948 | font morph / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 3 | core | 79 | [doc](../curation/deep-generated/shaders/ltcXzs-font_morph.md) |
+| 955 | Decodering / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 1 | case-study | 84 | [doc](../curation/deep-generated/shaders/cdKBWG-Decodering.md) |
 | 998 | Easy Text in Shaders / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 4 | advanced | 71 | [doc](../curation/deep-generated/shaders/dsGXDt-Easy_Text_in_Shaders.md) |
 
 # 6. 完整作品：风格、工程组织、性能与改写
@@ -2276,6 +2276,7 @@
 | 465 | Painting with Code Demo / 纯 2D 程序绘画 demo | 3 | tutorial | 一个纯 2D 程序绘画 demo。它把插画拆成天空、云、山、田地和多层向日葵 field，用线段、极坐标花瓣、三角波山脉、重复格和噪声纹理逐层叠色，展示如何不用几何/模型也能写出完整风景图。 | [doc](../curation/deep-generated/shaders/dtSfzR-Painting_with_Code_Demo.md) |
 | 762 | Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本 | 4 | core | Industry II (sound) 是一个“分层 2D 剪影 + 程序工业音景”的 audiovis 样本。它用简单平面求交组织远近层次，再在每层内部用 SDF 拼管道、齿轮、人物和机甲；声音侧用噪声和 echo 合成蒸汽机械感。适合作为程序动画、漫画剪影和 sound pass 的学习条目。 | [doc](../curation/deep-generated/shaders/Xd2GW3-Industry_II_sound_.md) |
 | 217 | Power (Chainsaw Man) / 用 2D SDF 分层绘制的 Power 角色肖像 shader | 4 | core | 一个用 2D SDF 分层绘制的 Power 角色肖像 shader。它把动漫头像拆成头发、脸、嘴、牙齿、身体和液滴等矢量层，通过 Bezier 距离场、遮罩和 alpha 合成还原粗黑描边的手绘插画效果。 | [doc](../curation/deep-generated/shaders/cljGR3-Power_Chainsaw_Man_.md) |
+| 957 | 80's raymarching / synthwave 网格地面和粉色落日的 raymarch 场景 | 4 | core | 80's raymarching 是一个 synthwave 网格地面和粉色落日的 raymarch 场景。Buffer A 用 SDF 平面、网格线、山脊 displacement、雾和粒子生成主画面，Image pass 再加 RGB shift、扫描线和噪声。它含 music 输入，但音频只轻微影响天空采样，主要价值是 80s 复古视觉和后处理组合。 | [doc](../curation/deep-generated/shaders/lsVSRt-80_s_raymarching.md) |
 | 48 | up in the cloud sea / 分层插画云海 shader | 2 | core | 一个分层插画云海 shader。它用 fbm 生成多条水平云轮廓，通过阈值分层填色做出橙红云海，再用简单 box 几何画桥和列车，并以前景雾层制造视差和运动感。适合学习非写实云层、程序插画、有限形状绘制和 parallax layer compositing。 | [doc](../curation/deep-generated/shaders/Ndc3zl-up_in_the_cloud_sea.md) |
 | 72 | Cyber Fuji 2020 / 2D SDF 复古富士山海报 | 2 | core | 一个 2D SDF 复古富士山海报。它用透视变换生成霓虹网格，用条纹圆盘画落日，用梯形、线段、盒子和平滑并集画富士山、雪顶和云线，最终组成一张干净的 synthwave 风格动态图形。 | [doc](../curation/deep-generated/shaders/Wt33Wf-Cyber_Fuji_2020.md) |
 | 127 | Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验 | 3 | core | 一个把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验。直线和圆弧都被映射到统一的笔画坐标，沿笔画方向用噪声纤维、鼠标可调的衰减曲线、纸面渗墨和随机污点混合颜色，生成带纸张质感的红黑水墨痕迹。 | [doc](../curation/deep-generated/shaders/ltj3Wc-Brush_Experiment_3.md) |
@@ -2284,12 +2285,11 @@
 | 763 | Creepy Mountains / 很适合学习 2D 氛围剪影的样本 | 3 | core | 一个很适合学习 2D 氛围剪影的样本。它不用真实体积光，而是多次缩放采样剪影场，把遮挡图案积累成逆光雾效；树、鸟和山脊都由小函数程序化生成。 | [doc](../curation/deep-generated/shaders/Xlf3Rj-Creepy_Mountains.md) |
 | 785 | Industry / 纯程序 2D 工业场景 | 3 | core | 一个纯程序 2D 工业场景。它用 hash/Voronoi 安排机械层，用齿轮、风扇、小车等距离函数生成剪影，再通过多层视差和时间推进做出复杂机器持续运转的感觉。 | [doc](../curation/deep-generated/shaders/Msf3D7-Industry.md) |
 | 851 | Ohanami Stipple / 程序化自然地形或植被场景 | 3 | core | Ohanami Stipple 是一个程序化自然地形或植被场景。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它基本依靠 GLSL 程序生成… | [doc](../curation/deep-generated/shaders/4tVcWR-Ohanami_Stipple.md) |
+| 926 | [SH18] Ink Drawing / [SH18] Ink Drawing 是一个以程序几何为核心的... | 3 | core | [SH18] Ink Drawing 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非… | [doc](../curation/deep-generated/shaders/MltcDB-_SH18_Ink_Drawing.md) |
 | 242 | ballpoint sketch / 粒子笔尖驱动的圆珠笔速写 shader | 4 | core | 一个粒子笔尖驱动的圆珠笔速写 shader。它让大量粒子沿源图像亮度梯度和法线方向游走，把连续位置连成短线段并在 buffer 中累积，最后叠加纸张噪声与暗角，生成手绘街景草图。 | [doc](../curation/deep-generated/shaders/ldtcWS-ballpoint_sketch.md) |
 | 352 | Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch | 4 | core | 一个音乐驱动的蓝图风 raymarch。它把房子、船、飞船和环状结构等 SDF 小物体混入 KIFS 分形，再用音频平滑数据控制分形旋转和偏移，最后用网格、边缘检测、斜线明暗和低色阶高光把 3D 结构转成工程蓝图式线稿。 | [doc](../curation/deep-generated/shaders/4tySDW-Blueprint_of_the_Architekt.md) |
 | 530 | For the neon style enjoyers / 程序化 synthwave 霓虹场景 | 4 | core | 一个程序化 synthwave 霓虹场景。它用 ray-plane/ray-sphere/SDF 组合三角框、玻璃球、网格地面、分形行星和远山，并通过地面反射把霓虹元素串成完整画面。 | [doc](../curation/deep-generated/shaders/ddcGW8-For_the_neon_style_enjoyers.md) |
 | 868 | Cube Circle Sketch / 以程序几何为核心的三维 shader | 4 | core | Cube Circle Sketch 是一个以程序几何为核心的三维 shader。代码结构属于 image + common，主要技术线索包括 SDF / distance field、procedural noise / fbm、fractal iteration / folding、lighting / material shading。它基本依靠 G… | [doc](../curation/deep-generated/shaders/3dtBWX-Cube_Circle_Sketch.md) |
-| 780 | deadly_halftones / 以程序几何为核心的三维 shader | 5 | reference | deadly_halftones 是一个以程序几何为核心的三维 shader。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它还会采样 mu… | [doc](../curation/deep-generated/shaders/MddcRr-deadly_halftones.md) |
-| 543 | Balatro Background Shaders / Balatro 风格的程序化旋涡背景 | 2 | core | 一个 Balatro 风格的程序化旋涡背景。它先像素化屏幕坐标，再用半径相关角度扭曲和多次正弦域变形制造流动感，最后按变形后半径混合红蓝黑三色。 | [doc](../curation/deep-generated/shaders/XXtBRr-Balatro_Background_Shaders.md) |
 
 ### 本章完整索引
 
@@ -2299,6 +2299,7 @@
 | 465 | Painting with Code Demo / 纯 2D 程序绘画 demo | 风格化插画、海报、笔触与非真实感渲染 | 3 | tutorial | 92 | [doc](../curation/deep-generated/shaders/dtSfzR-Painting_with_Code_Demo.md) |
 | 762 | Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本 | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 92 | [doc](../curation/deep-generated/shaders/Xd2GW3-Industry_II_sound_.md) |
 | 217 | Power (Chainsaw Man) / 用 2D SDF 分层绘制的 Power 角色肖像 shader | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 91 | [doc](../curation/deep-generated/shaders/cljGR3-Power_Chainsaw_Man_.md) |
+| 957 | 80's raymarching / synthwave 网格地面和粉色落日的 raymarch 场景 | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 91 | [doc](../curation/deep-generated/shaders/lsVSRt-80_s_raymarching.md) |
 | 48 | up in the cloud sea / 分层插画云海 shader | 风格化插画、海报、笔触与非真实感渲染 | 2 | core | 90 | [doc](../curation/deep-generated/shaders/Ndc3zl-up_in_the_cloud_sea.md) |
 | 72 | Cyber Fuji 2020 / 2D SDF 复古富士山海报 | 风格化插画、海报、笔触与非真实感渲染 | 2 | core | 90 | [doc](../curation/deep-generated/shaders/Wt33Wf-Cyber_Fuji_2020.md) |
 | 127 | Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验 | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../curation/deep-generated/shaders/ltj3Wc-Brush_Experiment_3.md) |
@@ -2307,6 +2308,7 @@
 | 763 | Creepy Mountains / 很适合学习 2D 氛围剪影的样本 | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../curation/deep-generated/shaders/Xlf3Rj-Creepy_Mountains.md) |
 | 785 | Industry / 纯程序 2D 工业场景 | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../curation/deep-generated/shaders/Msf3D7-Industry.md) |
 | 851 | Ohanami Stipple / 程序化自然地形或植被场景 | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../curation/deep-generated/shaders/4tVcWR-Ohanami_Stipple.md) |
+| 926 | [SH18] Ink Drawing / [SH18] Ink Drawing 是一个以程序几何为核心的... | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../curation/deep-generated/shaders/MltcDB-_SH18_Ink_Drawing.md) |
 | 242 | ballpoint sketch / 粒子笔尖驱动的圆珠笔速写 shader | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 90 | [doc](../curation/deep-generated/shaders/ldtcWS-ballpoint_sketch.md) |
 | 352 | Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 90 | [doc](../curation/deep-generated/shaders/4tySDW-Blueprint_of_the_Architekt.md) |
 | 530 | For the neon style enjoyers / 程序化 synthwave 霓虹场景 | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 90 | [doc](../curation/deep-generated/shaders/ddcGW8-For_the_neon_style_enjoyers.md) |
@@ -2327,6 +2329,7 @@
 | 416 | [TWITCH] Sous l'ocean / Voronoi stained-glass 海底图 | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 88 | [doc](../curation/deep-generated/shaders/wsfXDS-_TWITCH_Sous_l_ocean.md) |
 | 716 | Paper scroll / 文字、UI 或交互游戏类 shader | 风格化插画、海报、笔触与非真实感渲染 | 3 | case-study | 88 | [doc](../curation/deep-generated/shaders/WtjGRc-Paper_scroll.md) |
 | 872 | Seigaiha Mandala / 太空、星云或天体视觉效果 | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 88 | [doc](../curation/deep-generated/shaders/WdtGWf-Seigaiha_Mandala.md) |
+| 947 | Windows 95 / 程序化水体或海面效果 | 风格化插画、海报、笔触与非真实感渲染 | 1 | case-study | 84 | [doc](../curation/deep-generated/shaders/XstXR2-Windows_95.md) |
 
 ## 6.2 大型场景组织、材质 ID、模块化与镜头
 
@@ -2372,7 +2375,7 @@
 | 836 | You Are Here / 程序化沙发静物场景 | 5 | reference | You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发和木平台，再用风格化云背景和多 bounce 累积渲染得到 4k executable graphics 的成片质感。知识库中它适合作为“复杂 SDF 家具建模”“程序布料皱褶”“小型 path traced still life”的参考，而不是简单云或抽象纹理条目。 | [doc](../curation/deep-generated/shaders/fdSGRy-You_Are_Here.md) |
 | 879 | Space Race / 大型单 pass 太空赛车 raymarch shader | 5 | reference | 一个大型单 pass 太空赛车 raymarch shader。它用 path() 驱动赛道和相机，用 SDF/DE 写出车体、分形赛道、隧道和发光管，并在 raymarch() 中叠加一次反射、glow trap、星空、行星和 HUD，是学习复杂实时程序场景组织方式的参考。 | [doc](../curation/deep-generated/shaders/XtfGzj-Space_Race.md) |
 | 883 | [SIG15] Eve Arrives / [SIG15] Eve Arrives 是一个程序化自然地形或... | 5 | reference | [SIG15] Eve Arrives 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它还会采样 te… | [doc](../curation/deep-generated/shaders/llsXRX-_SIG15_Eve_Arrives.md) |
-| 256 | Turn n' Burn / 多 pass 飞行演示 shader | 5 | capstone | 一个多 pass 飞行演示 shader。数据 buffer 管理飞机、键盘和导弹状态，地形 buffer 渲染森林湖泊、云、烟迹和爆炸，飞机 buffer 用 SDF 构建高细节机体，最终由后期合成成带眩光和色散的黄昏低空飞行画面。 | [doc](../curation/deep-generated/shaders/MlscWX-Turn_n_Burn.md) |
+| 960 | I've seen... / 太空、星云或天体视觉效果 | 5 | reference | I've seen... 是一个太空、星云或天体视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / material shading、path tracing / ray tracing、texture / media sampling。它还会采样 musicstream、texture 等外部输入资源。在知识库中… | [doc](../curation/deep-generated/shaders/ll3fz4-I_ve_seen.md) |
 
 ### 本章完整索引
 
@@ -2395,6 +2398,7 @@
 | 836 | You Are Here / 程序化沙发静物场景 | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../curation/deep-generated/shaders/fdSGRy-You_Are_Here.md) |
 | 879 | Space Race / 大型单 pass 太空赛车 raymarch shader | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../curation/deep-generated/shaders/XtfGzj-Space_Race.md) |
 | 883 | [SIG15] Eve Arrives / [SIG15] Eve Arrives 是一个程序化自然地形或... | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../curation/deep-generated/shaders/llsXRX-_SIG15_Eve_Arrives.md) |
+| 960 | I've seen... / 太空、星云或天体视觉效果 | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../curation/deep-generated/shaders/ll3fz4-I_ve_seen.md) |
 | 256 | Turn n' Burn / 多 pass 飞行演示 shader | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 93 | [doc](../curation/deep-generated/shaders/MlscWX-Turn_n_Burn.md) |
 | 500 | Venice / 夜间运河城市 SDF 场景 | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 93 | [doc](../curation/deep-generated/shaders/MdXGW2-Venice.md) |
 | 95 | Meta CRT / 把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader... | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 92 | [doc](../curation/deep-generated/shaders/4dlyWX-Meta_CRT.md) |
@@ -3492,46 +3496,46 @@
 | 918 | Raytraced Swept BSpline Surfaces / 以程序几何为核心的三维 shader | 相机射线与解析几何求交 | 5 | reference | 95 | [doc](../curation/deep-generated/shaders/wlBcWc-Raytraced_Swept_BSpline_Surfaces.md) |
 | 919 | Ray Marching Experiment 43 / 以程序几何为核心的三维 shader | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 86 | [doc](../curation/deep-generated/shaders/lstXRl-Ray_Marching_Experiment_43.md) |
 | 920 | Foggy Mountains 2 / 自然景观场景，包含地形、天空或云层 | 地形、山谷、沙漠与自然场景 | 2 | core | 89 | [doc](../curation/deep-generated/shaders/Msf3zX-Foggy_Mountains_2.md) |
-| 921 | Raytraced Quartic Surface / 解析四次曲面 ray tracing shader | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 79 | [doc](../curation/deep-generated/shaders/XsGyDh-Raytraced_Quartic_Surface.md) |
-| 922 | Terrian / 程序雪山峡谷与水面场景 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 78 | [doc](../curation/deep-generated/shaders/Xd3fR7-Terrian.md) |
-| 923 | Towers of Life / 把 Conway's Game of Life 历史堆叠成三维... | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 73 | [doc](../curation/deep-generated/shaders/MsXfRH-Towers_of_Life.md) |
-| 924 | Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre... | Hash、随机、噪声与 fBM | 4 | advanced | 74 | [doc](../curation/deep-generated/shaders/4tXcRl-Simple_Greeble_-_Split4.md) |
-| 925 | [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 79 | [doc](../curation/deep-generated/shaders/XttcWn-_SH18_Humanity.md) |
-| 926 | [SH18] Ink Drawing / [SH18] Ink Drawing 是一个以程序几何为核心的... | Hash、随机、噪声与 fBM | 2 | core | 84 | [doc](../curation/deep-generated/shaders/MltcDB-_SH18_Ink_Drawing.md) |
-| 927 | Beautypi / Beautypi 相关的程序视觉效果 | Hash、随机、噪声与 fBM | 2 | core | 84 | [doc](../curation/deep-generated/shaders/lsfGRr-Beautypi.md) |
-| 928 | Cell / 受音乐频段驱动的有机细胞管线 shader | Hash、随机、噪声与 fBM | 4 | advanced | 76 | [doc](../curation/deep-generated/shaders/Xdl3R4-Cell.md) |
-| 929 | BlackHole / 太空、星云或天体视觉效果 | Hash、随机、噪声与 fBM | 4 | advanced | 76 | [doc](../curation/deep-generated/shaders/XdjXDy-BlackHole.md) |
-| 930 | 2D SDF Toy / 以程序几何为核心的三维 shader | 2D 形状函数、mask 与抗锯齿 | 2 | core | 82 | [doc](../curation/deep-generated/shaders/XsyGRW-2D_SDF_Toy.md) |
-| 931 | Aurora Explorer [re] / 太空、星云或天体视觉效果 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 79 | [doc](../curation/deep-generated/shaders/4dtSzX-Aurora_Explorer_re_.md) |
-| 932 | A lonely diamond... / 以程序几何为核心的三维 shader | 音频、鼠标、键盘与交互控制 | 5 | capstone | 74 | [doc](../curation/deep-generated/shaders/ltfXDM-A_lonely_diamond.md) |
-| 933 | post: bokeh blur, octagon 4pass / 屏幕空间后处理效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 5 | capstone | 79 | [doc](../curation/deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md) |
-| 934 | filtered checker (box, 2D) / 屏幕空间后处理效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 5 | capstone | 76 | [doc](../curation/deep-generated/shaders/XlcSz2-filtered_checker_box_2D_.md) |
-| 935 | in space / 太空、星云或天体视觉效果 | Hash、随机、噪声与 fBM | 3 | core | 84 | [doc](../curation/deep-generated/shaders/sldGDf-in_space.md) |
-| 936 | simple refraction test / 以程序几何为核心的三维 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | advanced | 74 | [doc](../curation/deep-generated/shaders/flcSW2-simple_refraction_test.md) |
-| 937 | RiverScape / 水体峡湾 progressive path tracer | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 79 | [doc](../curation/deep-generated/shaders/dlSGWD-RiverScape.md) |
-| 938 | Glossy Gradients / Glossy Gradients 相关的程序视觉效果 | SDF 基元、布尔组合与 Raymarching | 3 | core | 79 | [doc](../curation/deep-generated/shaders/lX2GDR-Glossy_Gradients.md) |
-| 939 | Mycorrhizae [294] / 以程序几何为核心的三维 shader | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 77 | [doc](../curation/deep-generated/shaders/33VGzW-Mycorrhizae_294_.md) |
-| 940 | Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 72 | [doc](../curation/deep-generated/shaders/WdjfDG-Isosurface_with_SSS.md) |
-| 941 | oklab - optimized color mix / 太空、星云或天体视觉效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | advanced | 74 | [doc](../curation/deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
-| 942 | Reservoir sampling / 以程序几何为核心的三维 shader | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 79 | [doc](../curation/deep-generated/shaders/stVfWc-Reservoir_sampling.md) |
-| 943 | smoke rings / 2D 程序烟环 | Hash、随机、噪声与 fBM | 3 | core | 81 | [doc](../curation/deep-generated/shaders/4dVXDt-smoke_rings.md) |
-| 944 | Snowy / 程序化自然地形或植被场景 | Hash、随机、噪声与 fBM | 3 | core | 85 | [doc](../curation/deep-generated/shaders/4dl3R4-Snowy.md) |
-| 945 | Drippy Room / 早期 multipass 水面房间示例 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 78 | [doc](../curation/deep-generated/shaders/MstGWX-Drippy_Room.md) |
-| 946 | Sparse grid marching / 以程序几何为核心的三维 shader | Hash、随机、噪声与 fBM | 3 | core | 84 | [doc](../curation/deep-generated/shaders/XlfGDs-Sparse_grid_marching.md) |
-| 947 | Windows 95 / 程序化水体或海面效果 | 水体与海面 | 3 | core | 80 | [doc](../curation/deep-generated/shaders/XstXR2-Windows_95.md) |
-| 948 | font morph / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 3 | core | 79 | [doc](../curation/deep-generated/shaders/ltcXzs-font_morph.md) |
-| 949 | My First Shader Sound / 完整的 shader sound 示例 | 音频、鼠标、键盘与交互控制 | 5 | capstone | 76 | [doc](../curation/deep-generated/shaders/MtGSWc-My_First_Shader_Sound.md) |
-| 950 | Möbius balls / Möbius balls 是一个以程序几何为核心的三维 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 5 | capstone | 79 | [doc](../curation/deep-generated/shaders/ldl3zr-M_bius_balls.md) |
-| 951 | Sphere mappings / Sphere mappings 相关的程序视觉效果 | Hash、随机、噪声与 fBM | 2 | core | 81 | [doc](../curation/deep-generated/shaders/4sjXW1-Sphere_mappings.md) |
-| 952 | Hangman+Alphabet Recognizer CNN / 程序视觉效果与 shader 技法 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 79 | [doc](../curation/deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) |
-| 953 | More Fractal Ropes / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 5 | capstone | 76 | [doc](../curation/deep-generated/shaders/7sscW4-More_Fractal_Ropes.md) |
-| 954 | BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 78 | [doc](../curation/deep-generated/shaders/7dscD2-BattleShips.md) |
-| 955 | Decodering / 文字、UI 或交互游戏类 shader | Hash、随机、噪声与 fBM | 2 | core | 82 | [doc](../curation/deep-generated/shaders/cdKBWG-Decodering.md) |
-| 956 | Haunted Forest / 自然景观场景，包含地形、天空或云层 | Hash、随机、噪声与 fBM | 4 | advanced | 76 | [doc](../curation/deep-generated/shaders/4dl3z7-Haunted_Forest.md) |
-| 957 | 80's raymarching / synthwave 网格地面和粉色落日的 raymarch 场景 | Bloom、景深、运动模糊、色调映射与风格化后期 | 5 | capstone | 77 | [doc](../curation/deep-generated/shaders/lsVSRt-80_s_raymarching.md) |
-| 958 | Dynamical Flame / 太空、星云或天体视觉效果 | 音频、鼠标、键盘与交互控制 | 5 | capstone | 79 | [doc](../curation/deep-generated/shaders/lld3z8-Dynamical_Flame.md) |
-| 959 | Light Circles / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 4 | advanced | 73 | [doc](../curation/deep-generated/shaders/MlyGzW-Light_Circles.md) |
-| 960 | I've seen... / 太空、星云或天体视觉效果 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 75 | [doc](../curation/deep-generated/shaders/ll3fz4-I_ve_seen.md) |
+| 921 | Raytraced Quartic Surface / 解析四次曲面 ray tracing shader | 相机射线与解析几何求交 | 5 | reference | 96 | [doc](../curation/deep-generated/shaders/XsGyDh-Raytraced_Quartic_Surface.md) |
+| 922 | Terrian / 程序雪山峡谷与水面场景 | 地形、山谷、沙漠与自然场景 | 4 | core | 94 | [doc](../curation/deep-generated/shaders/Xd3fR7-Terrian.md) |
+| 923 | Towers of Life / 把 Conway's Game of Life 历史堆叠成三维... | 流体、粒子、反应扩散与元胞自动机 | 5 | tutorial | 96 | [doc](../curation/deep-generated/shaders/MsXfRH-Towers_of_Life.md) |
+| 924 | Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre... | SDF 基元、布尔组合与 Raymarching | 5 | reference | 95 | [doc](../curation/deep-generated/shaders/4tXcRl-Simple_Greeble_-_Split4.md) |
+| 925 | [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果 | 流体、粒子、反应扩散与元胞自动机 | 5 | capstone | 98 | [doc](../curation/deep-generated/shaders/XttcWn-_SH18_Humanity.md) |
+| 926 | [SH18] Ink Drawing / [SH18] Ink Drawing 是一个以程序几何为核心的... | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../curation/deep-generated/shaders/MltcDB-_SH18_Ink_Drawing.md) |
+| 927 | Beautypi / Beautypi 相关的程序视觉效果 | Hash、随机、噪声与 fBM | 1 | case-study | 84 | [doc](../curation/deep-generated/shaders/lsfGRr-Beautypi.md) |
+| 928 | Cell / 受音乐频段驱动的有机细胞管线 shader | 音频、鼠标、键盘与交互控制 | 4 | core | 94 | [doc](../curation/deep-generated/shaders/Xdl3R4-Cell.md) |
+| 929 | BlackHole / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 2 | case-study | 86 | [doc](../curation/deep-generated/shaders/XdjXDy-BlackHole.md) |
+| 930 | 2D SDF Toy / 以程序几何为核心的三维 shader | 2D 形状函数、mask 与抗锯齿 | 2 | tutorial | 93 | [doc](../curation/deep-generated/shaders/XsyGRW-2D_SDF_Toy.md) |
+| 931 | Aurora Explorer [re] / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 4 | core | 91 | [doc](../curation/deep-generated/shaders/4dtSzX-Aurora_Explorer_re_.md) |
+| 932 | A lonely diamond... / 以程序几何为核心的三维 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 3 | core | 90 | [doc](../curation/deep-generated/shaders/ltfXDM-A_lonely_diamond.md) |
+| 933 | post: bokeh blur, octagon 4pass / 屏幕空间后处理效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | tutorial | 92 | [doc](../curation/deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md) |
+| 934 | filtered checker (box, 2D) / 屏幕空间后处理效果 | 2D 形状函数、mask 与抗锯齿 | 3 | tutorial | 93 | [doc](../curation/deep-generated/shaders/XlcSz2-filtered_checker_box_2D_.md) |
+| 935 | in space / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 2 | core | 87 | [doc](../curation/deep-generated/shaders/sldGDf-in_space.md) |
+| 936 | simple refraction test / 以程序几何为核心的三维 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 3 | tutorial | 91 | [doc](../curation/deep-generated/shaders/flcSW2-simple_refraction_test.md) |
+| 937 | RiverScape / 水体峡湾 progressive path tracer | PBR、BRDF、粗糙度与金属度 | 5 | reference | 96 | [doc](../curation/deep-generated/shaders/dlSGWD-RiverScape.md) |
+| 938 | Glossy Gradients / Glossy Gradients 相关的程序视觉效果 | 坐标系统、时间驱动与调色 | 1 | case-study | 82 | [doc](../curation/deep-generated/shaders/lX2GDR-Glossy_Gradients.md) |
+| 939 | Mycorrhizae [294] / 以程序几何为核心的三维 shader | 空间重复、镜像、折叠与分形距离估计 | 2 | case-study | 86 | [doc](../curation/deep-generated/shaders/33VGzW-Mycorrhizae_294_.md) |
+| 940 | Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page | 体素、网格遍历与离散空间 | 5 | reference | 98 | [doc](../curation/deep-generated/shaders/WdjfDG-Isosurface_with_SSS.md) |
+| 941 | oklab - optimized color mix / 太空、星云或天体视觉效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 1 | tutorial | 94 | [doc](../curation/deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
+| 942 | Reservoir sampling / 以程序几何为核心的三维 shader | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 96 | [doc](../curation/deep-generated/shaders/stVfWc-Reservoir_sampling.md) |
+| 943 | smoke rings / 2D 程序烟环 | 云、雾、烟与体积积分 | 2 | core | 88 | [doc](../curation/deep-generated/shaders/4dVXDt-smoke_rings.md) |
+| 944 | Snowy / 程序化自然地形或植被场景 | Hash、随机、噪声与 fBM | 2 | case-study | 86 | [doc](../curation/deep-generated/shaders/4dl3R4-Snowy.md) |
+| 945 | Drippy Room / 早期 multipass 水面房间示例 | 流体、粒子、反应扩散与元胞自动机 | 4 | tutorial | 94 | [doc](../curation/deep-generated/shaders/MstGWX-Drippy_Room.md) |
+| 946 | Sparse grid marching / 以程序几何为核心的三维 shader | 体素、网格遍历与离散空间 | 3 | tutorial | 93 | [doc](../curation/deep-generated/shaders/XlfGDs-Sparse_grid_marching.md) |
+| 947 | Windows 95 / 程序化水体或海面效果 | 风格化插画、海报、笔触与非真实感渲染 | 1 | case-study | 84 | [doc](../curation/deep-generated/shaders/XstXR2-Windows_95.md) |
+| 948 | font morph / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 1 | case-study | 85 | [doc](../curation/deep-generated/shaders/ltcXzs-font_morph.md) |
+| 949 | My First Shader Sound / 完整的 shader sound 示例 | 音频、鼠标、键盘与交互控制 | 4 | tutorial | 96 | [doc](../curation/deep-generated/shaders/MtGSWc-My_First_Shader_Sound.md) |
+| 950 | Möbius balls / Möbius balls 是一个以程序几何为核心的三维 shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 89 | [doc](../curation/deep-generated/shaders/ldl3zr-M_bius_balls.md) |
+| 951 | Sphere mappings / Sphere mappings 相关的程序视觉效果 | 坐标系统、时间驱动与调色 | 2 | tutorial | 92 | [doc](../curation/deep-generated/shaders/4sjXW1-Sphere_mappings.md) |
+| 952 | Hangman+Alphabet Recognizer CNN / 程序视觉效果与 shader 技法 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 96 | [doc](../curation/deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) |
+| 953 | More Fractal Ropes / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../curation/deep-generated/shaders/7sscW4-More_Fractal_Ropes.md) |
+| 954 | BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 98 | [doc](../curation/deep-generated/shaders/7dscD2-BattleShips.md) |
+| 955 | Decodering / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 1 | case-study | 84 | [doc](../curation/deep-generated/shaders/cdKBWG-Decodering.md) |
+| 956 | Haunted Forest / 自然景观场景，包含地形、天空或云层 | 地形、山谷、沙漠与自然场景 | 3 | core | 89 | [doc](../curation/deep-generated/shaders/4dl3z7-Haunted_Forest.md) |
+| 957 | 80's raymarching / synthwave 网格地面和粉色落日的 raymarch 场景 | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 91 | [doc](../curation/deep-generated/shaders/lsVSRt-80_s_raymarching.md) |
+| 958 | Dynamical Flame / 太空、星云或天体视觉效果 | 流体、粒子、反应扩散与元胞自动机 | 4 | core | 92 | [doc](../curation/deep-generated/shaders/lld3z8-Dynamical_Flame.md) |
+| 959 | Light Circles / 太空、星云或天体视觉效果 | 2D 形状函数、mask 与抗锯齿 | 1 | case-study | 82 | [doc](../curation/deep-generated/shaders/MlyGzW-Light_Circles.md) |
+| 960 | I've seen... / 太空、星云或天体视觉效果 | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../curation/deep-generated/shaders/ll3fz4-I_ve_seen.md) |
 | 961 | Paper-cut Light Box / 程序化自然地形或植被场景 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 79 | [doc](../curation/deep-generated/shaders/tsfGW4-Paper-cut_Light_Box.md) |
 | 962 | Are Gee Be / 软融合 RGB SDF 球体的 raymarch 光照实验 | Bloom、景深、运动模糊、色调映射与风格化后期 | 5 | capstone | 77 | [doc](../curation/deep-generated/shaders/MlSXzG-Are_Gee_Be.md) |
 | 963 | Reflect Refract TIR Fresnel RayT / 路径追踪与真实感渲染 | Hash、随机、噪声与 fBM | 4 | advanced | 74 | [doc](../curation/deep-generated/shaders/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md) |
