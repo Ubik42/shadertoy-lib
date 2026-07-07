@@ -31,8 +31,8 @@
 
 | 序号 | Shader | 难度 | 角色 | 为什么读 | 文档 |
 |---:|---|---:|---|---|---|
-| 421 | Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad... | 5 | reference | 一个把 Radiance Cascades 论文思路塞进 Shadertoy 的交互式 2D GI demo。它用 buffer 存储用户绘制的 SDF/发光信息，用 cubemap 当作 cascade 数据纹理，在多个 cascade 层之间传播方向辐射，最后把 cascade 0 的 fluence 插值显示为全局光照。 | [doc](../../deep-generated/shaders/mtlBzX-Radiance_Cascades.md) |
-| 423 | Light Propagation Volume / Shadertoy 版 32^3 Light Propagat... | 5 | reference | 一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为遮蔽和反照率，再逐帧在体素邻居之间传播球谐表示的光通量，最终 raymarch 场景时从 LPV 中采样间接光。 | [doc](../../deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md) |
+| 421 | Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad... | 5 | reference | 一个把 Radiance Cascades 论文思路塞进 Shadertoy 的交互式 2D GI demo。它用 Buffer A/B 保存鼠标绘制的遮挡和发光 SDF，用 cubemap pass 存储多级 cascade radiance interval，在方向和空间层级之间合并辐射，最后把 cascade 0 的 fluence 插值显示成彩色全… | [doc](../../deep-generated/shaders/mtlBzX-Radiance_Cascades.md) |
+| 423 | Light Propagation Volume / Shadertoy 版 32^3 Light Propagat... | 5 | reference | 一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为 geometry volume 和 albedo volume，再逐帧在邻居 voxel 之间传播球谐表示的 RGB 光通量，最终 raymarch 场景时从 LPV 中采样低频间接光和雾光。 | [doc](../../deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md) |
 | 942 | Reservoir sampling / 以程序几何为核心的三维 shader | 5 | reference | Reservoir sampling 是一个以程序几何为核心的三维 shader。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 SDF / distance field、procedural noise / fbm、lighting / material shading、temporal feedback /… | [doc](../../deep-generated/shaders/stVfWc-Reservoir_sampling.md) |
 | 683 | Jump Flooding / 多 buffer 的 2D 距离场生成演示 | 4 | tutorial | Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像素图中的轮廓点初始化为种子坐标，再通过 12 轮 3x3 大步长传播快速得到每个像素的最近种子点，最终可视化为方向场或彩虹距离场。适合学习 JFA、图像 SDF 预计算和 shader feedback buffer 的算法结构。 | [doc](../../deep-generated/shaders/4syGWK-Jump_Flooding.md) |
 | 404 | LEGO Denoising / 大型 LEGO 场景 denoising pipeline | 5 | capstone | 一个大型 LEGO 场景 denoising pipeline。它用 SDF volume 表达积木几何，主 buffer 生成 noisy path tracing/GI/反射/阴影数据，再通过 SVGF 和专门的反射、软阴影滤波 pass 逐步清理，最终做 ACES 输出；当前本地预览未成功呈现画面。 | [doc](../../deep-generated/shaders/msG3zG-LEGO_Denoising.md) |
@@ -197,7 +197,7 @@
 
 | 序号 | Shader | 难度 | 角色 | 为什么读 | 文档 |
 |---:|---|---:|---|---|---|
-| 305 | Input - Sound / Shadertoy 声音输入教学 shader | 1 | tutorial | 一个 Shadertoy 声音输入教学 shader。它读取 512x2 音频纹理的第一行作为 FFT 频谱、第二行作为波形，并把频谱转成颜色柱带，再把 waveform 叠成白色曲线。 | [doc](../../deep-generated/shaders/Xds3Rr-Input_-_Sound.md) |
+| 305 | Input - Sound / Shadertoy 声音输入教学 shader | 1 | tutorial | 一个 Shadertoy 声音输入教学 shader。它读取 512x2 音频纹理的第一行作为 FFT 频谱、第二行作为 waveform，并把频谱转成彩色竖条，把 waveform 叠成白色曲线。适合学习 Shadertoy 音频输入契约、texelFetch 离散采样和最小音频可视化结构。 | [doc](../../deep-generated/shaders/Xds3Rr-Input_-_Sound.md) |
 | 949 | My First Shader Sound / 完整的 shader sound 示例 | 4 | tutorial | 一个完整的 shader sound 示例。Image pass 用 144 BPM 驱动重复 hex 几何的呼吸动画，Sound pass 用 GLSL 直接合成鼓、贝斯、lead、pad 和噪声效果，并通过宏编排成循环音乐。 | [doc](../../deep-generated/shaders/MtGSWc-My_First_Shader_Sound.md) |
 | 602 | Synthwave song (sound) / 完整 GPU synthwave 音画 demo | 5 | reference | 一个完整 GPU synthwave 音画 demo。音频部分在 Common 中手写鼓、bass、pad、lead、riser 和编曲结构；画面部分按乐曲阶段切换 synthwave 网格太阳和跑车场景，并让 kick/snare/arp 控制视觉强度。 | [doc](../../deep-generated/shaders/NddSzl-Synthwave_song_sound_.md) |
 | 760 | Music - Always With Me / Music - Always With Me 的价值在两个方向 | 5 | reference | Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SVG/Bezier 图像打包成 GLSL 常量数组并用 SDF 抗锯齿重绘”；音频上展示“如何不用外部音频，仅用乐谱数组和物理近似钢琴模型生成完整音乐”。它是 audiovis shader，但不是可自由复用的素材库条目。 | [doc](../../deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md) |

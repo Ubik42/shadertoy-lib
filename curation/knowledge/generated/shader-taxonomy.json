@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T12:44:49.035Z",
+  "generated_at": "2026-07-07T12:56:26.974Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
   "counts": {
     "primary_visual": {
       "visual": 1000,
-      "visual.abstract-pattern": 165,
+      "visual.abstract-pattern": 164,
       "visual.abstract-pattern.fractal": 47,
-      "visual.abstract-pattern.geometry-array": 59,
+      "visual.abstract-pattern.geometry-array": 58,
       "visual.abstract-pattern.glow-neon-abstract": 4,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
       "visual.abstract-pattern.noise-texture": 22,
@@ -27,11 +27,11 @@
       "visual.material-object.mechanical-device": 27,
       "visual.material-object.metal-pbr": 20,
       "visual.material-object.wax-skin-sss": 16,
-      "visual.nature": 146,
-      "visual.nature.sky-atmosphere": 68,
+      "visual.nature": 147,
+      "visual.nature.sky-atmosphere": 69,
       "visual.nature.sky-atmosphere.aurora": 5,
       "visual.nature.sky-atmosphere.cloud-sea": 53,
-      "visual.nature.sky-atmosphere.fog-mist": 8,
+      "visual.nature.sky-atmosphere.fog-mist": 9,
       "visual.nature.sky-atmosphere.sunset": 2,
       "visual.nature.terrain": 11,
       "visual.nature.terrain.cave-rock-wall": 3,
@@ -64,7 +64,7 @@
       "visual.ui-game-education.tutorial-reference": 111
     },
     "all_paths": {
-      "technique": 9184,
+      "technique": 9185,
       "technique.geometry": 1257,
       "technique.geometry.analytic-intersection": 165,
       "technique.geometry.curve-segment": 132,
@@ -72,14 +72,14 @@
       "technique.geometry.sdf-raymarching": 767,
       "technique.geometry.two-d-sdf": 55,
       "technique.geometry.voxel-grid": 53,
-      "technique.media-input": 1293,
+      "technique.media-input": 1294,
       "technique.media-input.cubemap": 96,
       "technique.media-input.keyboard": 87,
       "technique.media-input.mic-webcam": 53,
       "technique.media-input.mouse": 242,
       "technique.media-input.music-fft": 215,
       "technique.media-input.sound-pass": 43,
-      "technique.media-input.texture-sampling": 452,
+      "technique.media-input.texture-sampling": 453,
       "technique.media-input.video": 105,
       "technique.postprocess": 850,
       "technique.postprocess.antialiasing": 145,
@@ -95,11 +95,11 @@
       "technique.procedural-signal.hash-random": 368,
       "technique.procedural-signal.noise": 559,
       "technique.procedural-signal.voronoi-cellular": 70,
-      "technique.rendering-material": 1410,
+      "technique.rendering-material": 1411,
       "technique.rendering-material.normal-shadow-ao": 521,
       "technique.rendering-material.path-tracing": 92,
       "technique.rendering-material.pbr-brdf": 62,
-      "technique.rendering-material.reflection-refraction-fresnel": 308,
+      "technique.rendering-material.reflection-refraction-fresnel": 309,
       "technique.rendering-material.subsurface-scattering": 52,
       "technique.rendering-material.volumetric-rendering": 375,
       "technique.runtime": 2149,
@@ -112,18 +112,18 @@
       "technique.runtime.preview-issue": 47,
       "technique.runtime.visual-only": 75,
       "technique.runtime.volume-resource": 155,
-      "technique.state-simulation": 799,
+      "technique.state-simulation": 798,
       "technique.state-simulation.cellular-automata": 6,
-      "technique.state-simulation.feedback-buffer": 206,
+      "technique.state-simulation.feedback-buffer": 205,
       "technique.state-simulation.fluid": 106,
       "technique.state-simulation.multi-pass": 291,
       "technique.state-simulation.particles": 84,
       "technique.state-simulation.reaction-diffusion": 10,
       "technique.state-simulation.temporal-accumulation": 96,
       "visual": 1000,
-      "visual.abstract-pattern": 165,
+      "visual.abstract-pattern": 164,
       "visual.abstract-pattern.fractal": 47,
-      "visual.abstract-pattern.geometry-array": 59,
+      "visual.abstract-pattern.geometry-array": 58,
       "visual.abstract-pattern.glow-neon-abstract": 4,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
       "visual.abstract-pattern.noise-texture": 22,
@@ -141,11 +141,11 @@
       "visual.material-object.mechanical-device": 27,
       "visual.material-object.metal-pbr": 20,
       "visual.material-object.wax-skin-sss": 16,
-      "visual.nature": 146,
-      "visual.nature.sky-atmosphere": 68,
+      "visual.nature": 147,
+      "visual.nature.sky-atmosphere": 69,
       "visual.nature.sky-atmosphere.aurora": 5,
       "visual.nature.sky-atmosphere.cloud-sea": 53,
-      "visual.nature.sky-atmosphere.fog-mist": 8,
+      "visual.nature.sky-atmosphere.fog-mist": 9,
       "visual.nature.sky-atmosphere.sunset": 2,
       "visual.nature.terrain": 11,
       "visual.nature.terrain.cave-rock-wall": 3,
@@ -26495,6 +26495,7 @@
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.media-input.music-fft",
+        "technique.media-input.texture-sampling",
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
@@ -26503,6 +26504,7 @@
       "secondary_label_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
@@ -26511,6 +26513,7 @@
       "all_paths": [
         "technique.geometry.curve-segment",
         "technique.media-input.music-fft",
+        "technique.media-input.texture-sampling",
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
@@ -26524,13 +26527,16 @@
           "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
           "input:music",
           "music|FFT|spectrum|音频|频谱",
+          "texture (|textureLod|纹理采样|贴图",
+          "topic:texture-media",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
           "shader-fundamentals",
           "audio-sound",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "2d",
@@ -26547,7 +26553,7 @@
           "music": 1
         },
         "preview_capability": "complete",
-        "deep_status": "reviewed_code_preview_limited"
+        "deep_status": "reviewed_visual_and_code_audio_contract"
       }
     },
     {
@@ -36136,6 +36142,7 @@
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
         "technique.postprocess.tonemapping",
+        "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
@@ -36151,6 +36158,7 @@
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
         "技术实现/后处理/色调映射",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
@@ -36166,6 +36174,7 @@
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
         "technique.postprocess.tonemapping",
+        "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
@@ -36190,13 +36199,14 @@
           "topic:multi-pass-feedback",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:postprocessing",
+          "reflection|refraction|fresnel|reflect|refract|反射|折射",
+          "topic:lighting-materials",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf",
-          "segment|bezier|curve|line distance|线段距离|曲线"
+          "raymarch|spheretrac|sdf|distancefield|距离场|map ("
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "lighting-materials",
           "path-tracing",
@@ -36231,7 +36241,7 @@
           "keyboard": 3
         },
         "preview_capability": "visual-only",
-        "deep_status": "reviewed_code_preview_limited"
+        "deep_status": "reviewed_visual_and_code_preview_limited_radiance_cascades"
       }
     },
     {
@@ -36353,8 +36363,8 @@
       "sequence": 423,
       "source_url": "https://www.shadertoy.com/view/XdtSRn",
       "document_path": "curation/deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.nature.sky-atmosphere.fog-mist",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/雾_烟霾",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.voxel-grid",
@@ -36366,7 +36376,6 @@
         "technique.runtime.complete-preview",
         "technique.runtime.preview-issue",
         "technique.runtime.volume-resource",
-        "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
@@ -36380,7 +36389,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/本地预览异常待排查",
         "技术实现/运行能力/依赖 Volume 资源",
-        "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
@@ -36394,34 +36402,33 @@
         "technique.runtime.complete-preview",
         "technique.runtime.preview-issue",
         "technique.runtime.volume-resource",
-        "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.abstract-pattern.geometry-array"
+        "visual.nature.sky-atmosphere.fog-mist"
       ],
-      "confidence": 0.45,
+      "confidence": 0.68,
       "evidence": {
-        "visual_score": 0,
+        "visual_score": 16,
         "matched_terms": [
-          "fallback:default-visual",
+          "雾|烟霾|薄雾|fog|mist|haze|smoke",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "pathtrac|montecarlo|importancesampl|bounce|路径追踪",
           "topic:path-tracing",
-          "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
-          "topic:multi-pass-feedback",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:postprocessing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
+          "topic:volumetric-clouds",
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "voxel|DDA|grid traversal|体素|网格遍历",
-          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
+          "voxel|DDA|grid traversal|体素|网格遍历"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "volumetric-clouds",
           "lighting-materials",
           "path-tracing",
           "postprocessing",
@@ -36447,7 +36454,7 @@
           "buffer": 4
         },
         "preview_capability": "complete",
-        "deep_status": "reviewed_code_preview_limited"
+        "deep_status": "reviewed_visual_and_code_preview_limited_lpv"
       }
     },
     {

@@ -35,6 +35,8 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
+| #421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad... | 已深读，可直接学习（reviewed_visual_and_code_preview_limited_radiance_cascades） | 一个把 Radiance Cascades 论文思路塞进 Shadertoy 的交互式 2D GI demo。它用 Buffer A/B 保存鼠标绘制的遮挡和发光 SDF，用 cubemap pass 存储多级 cascade radia… | [doc](../../../deep-generated/shaders/mtlBzX-Radiance_Cascades.md) |
+| #423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat... | 已深读，可直接学习（reviewed_visual_and_code_preview_limited_lpv） | 一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为 geometry volume 和 albedo volume，再逐帧在邻居 voxel 之间传播球谐表示的 RGB … | [doc](../../../deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md) |
 | #683 Jump Flooding / 多 buffer 的 2D 距离场生成演示 | 已深读，可直接学习（reviewed_visual_and_code_jfa_distance_transform） | Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像素图中的轮廓点初始化为种子坐标，再通过 12 轮 3x3 大步长传播快速得到每个像素的最近种子点，最终可视化为方向场或彩虹距离场。适合学习 JFA、图… | [doc](../../../deep-generated/shaders/4syGWK-Jump_Flooding.md) |
 | #518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器 | 已深读，可直接学习（reviewed_visual_and_code） | 一个可交互的 Mandalay 分形浏览器。它把相机状态、低分辨率距离预计算和全分辨率着色拆成多 pass，用粗距离作为起点加速复杂分形 raymarch。 | [doc](../../../deep-generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md) |
 | #692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r... | 已深读，可直接学习（reviewed_visual_and_code_cubemap_precompute） | Desert Passage II 是一个把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 raymarch demo。它对 AI 检索的价值不只是沙漠视觉，而是展示 Shadertoy 多 pass 中如何用 cubemap … | [doc](../../../deep-generated/shaders/WdGcDt-Desert_Passage_II.md) |
@@ -54,8 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad... | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个把 Radiance Cascades 论文思路塞进 Shadertoy 的交互式 2D GI demo。它用 buffer 存储用户绘制的 SDF/发光信息，用 cubemap 当作 cascade 数据纹理，在多个 cascade… | [doc](../../../deep-generated/shaders/mtlBzX-Radiance_Cascades.md) |
-| #423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat... | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为遮蔽和反照率，再逐帧在体素邻居之间传播球谐表示的光通量，最终 raymarch 场景时从 LPV 中采样间接光。 | [doc](../../../deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md) |
 | #942 Reservoir sampling / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Reservoir sampling 是一个以程序几何为核心的三维 shader。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 SDF / distance field、procedural… | [doc](../../../deep-generated/shaders/stVfWc-Reservoir_sampling.md) |
 | #404 LEGO Denoising / 大型 LEGO 场景 denoising pipeline | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个大型 LEGO 场景 denoising pipeline。它用 SDF volume 表达积木几何，主 buffer 生成 noisy path tracing/GI/反射/阴影数据，再通过 SVGF 和专门的反射、软阴影滤波 pa… | [doc](../../../deep-generated/shaders/msG3zG-LEGO_Denoising.md) |
 | #76 Liquid Toy / 反馈式假液体高度场 | 生成记录，待确认深度（reviewed_code_render_limited） | 一个反馈式假液体高度场。它在 buffer 中保存会衰减的灰度“液体表面”，用鼠标/自动轨迹注入圆形扰动，再用高度梯度和噪声流场推进上一帧；最终把灰度差分成法线，渲染出油膜、液体、颜料一样的高光和彩色边缘。 | [doc](../../../deep-generated/shaders/fljBWc-Liquid_Toy.md) |
@@ -68,7 +68,7 @@
 - 难度范围：3-5
 - 角色结构：参考 6，核心 2，封顶 1，教程 1，进阶 1
 - 预览能力：完整可预览 7，媒体缺失 2，视觉可预览 2
-- 整理质量：已深读 6，结构化草稿 1，其他生成/未知 4
+- 整理质量：已深读 8，结构化草稿 1，其他生成/未知 2
 
 高频辅助技术：
 
@@ -77,12 +77,12 @@
 | 技术实现/状态与模拟/多 Pass 管线 | 11 |
 | 技术实现/运行能力/依赖外部媒体 | 9 |
 | 技术实现/几何生成/SDF_Raymarching | 8 |
-| 技术实现/状态与模拟/反馈 Buffer | 8 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 7 |
 | 技术实现/后处理/色调映射 | 7 |
 | 技术实现/渲染与材质/法线_阴影_AO | 7 |
 | 技术实现/渲染与材质/体积渲染 | 7 |
 | 技术实现/运行能力/可完整预览 | 7 |
+| 技术实现/状态与模拟/反馈 Buffer | 7 |
 | 技术实现/程序信号/Hash_随机 | 6 |
 | 技术实现/音视频与输入/纹理采样 | 6 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 5 |
@@ -93,7 +93,7 @@
 
 ### 法线、阴影、AO 与基础光照（3）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/后处理/色调映射、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/体积渲染。 本章目标仍然是：掌握 Buffer A/B/C/D、上一帧反馈、历史累积、重投影和 pass 分工。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/后处理/色调映射、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/反射_折射_Fresnel。 本章目标仍然是：掌握 Buffer A/B/C/D、上一帧反馈、历史累积、重投影和 pass 分工。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -109,21 +109,21 @@
 - 深读：[doc](../../../deep-generated/shaders/mtlBzX-Radiance_Cascades.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_preview_limited_radiance_cascades）
 - 技术标签：法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、Shader 内应用、小游戏、GUI 与文字系统、曲线_线段距离、SDF_Raymarching、Cubemap、键盘、鼠标
 - Pass/Input：pass buffer 2，common 1，cubemap 1，image 1；input buffer 5，keyboard 3，cubemap 2；预览 视觉可预览
 
 **为什么读它**
 
-一个把 Radiance Cascades 论文思路塞进 Shadertoy 的交互式 2D GI demo。它用 buffer 存储用户绘制的 SDF/发光信息，用 cubemap 当作 cascade 数据纹理，在多个 cascade 层之间传播方向辐射，最后把 cascade 0 的 fluence 插值显示为全局光照。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个把 Radiance Cascades 论文思路塞进 Shadertoy 的交互式 2D GI demo。它用 Buffer A/B 保存鼠标绘制的遮挡和发光 SDF，用 cubemap pass 存储多级 cascade radiance interval，在方向和空间层级之间合并辐射，最后把 cascade 0 的 fluence 插值显示成彩色全局光照。
 
 **做法拆解**
 
-Common 定义 cascade 参数：c_dRes = 16、nCascades = 5、cubemapUsage、brushRadius，并提供 cubemapFetch、cascadeFetch、keyboard toggle、HSV emissivity 和 SDF drawing 读取函数。 Buffer A 只保存平滑后的鼠标轨迹，类似 lazy brush。Buffer B 把绘制结果写成 .r = signed distance、.gba = emissivity，并用 quadratic Bezier SDF 连接鼠标轨迹。Cubemap pass 是核心：每个 cubemap texel 被重新解释为 cascade 的空间位置和方向区间，radiance 沿 SDF drawing 射线求可见发光，mainCubemap 再把当前 cascade 与上层 cascade 或 sky integral 合并。Image pass 从 cascade 0 做双线性插值，叠加原始 SDF 边缘并 tonemap。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+这是把 Radiance Cascades 论文思路压进 Shadertoy 的交互式 2D GI 工程。它的核心难点是 Shadertoy 没有通用 storage buffer，因此作者把 cascade 数据打包进 cubemap pass，并用多 pass 历史来逐帧推进。 Pass 结构可以这样读： - Common 定义全局布局和工具：c_dRes = 16 表示 cascade 0 的方向数，nCascades = 5 表示层级数，cubemapUsage 控制 cubemap 可用像素比例，cascadeFetch 把 cubemap texel 重新解释成某个 cascade 的某个空间点和方向区间。 - Buffer A 是 lazy brush。它把鼠标轨迹做平滑，保存最近几帧的鼠标点，让绘制线段不抖。 - Buffer B 是绘制结果。.r 保存 signed distance，.gba 保存 emissivity；连续笔刷由 quadratic Bezier SDF 连接，空格切换发光/非发光，数字键可切临时光源。 - Cube A 是核心光照缓存。mainCubemap 将 cubemap 像素映射到 cascade 层、空间格点和方向区间；radiance 沿 SDF drawing 发射一条 2D ray，命中发光线段则返回 radiance，否则返回 visibility；每层 cascade 再和上层 cascade 或 sky integral 合并。 - Image pass 从 cascade 0 取四邻域做双线性插值，得到 fluence，再叠加原始 SDF 边缘并做简单…
 
 **独特亮点**
 
-Shadertoy 没有通用 storage buffer 时，可以把 cubemap 当作多层结构化数据存储。；交互绘制应拆成“鼠标平滑”和“SDF/材质累积”两个 buffer，方便调试。；Radiance Cascades 的文档要明确空间分辨率、方向分辨率和层级合并关系。；对论文算法做 Shadertoy 移植时，时间延迟可能来自平台 pass 调度，而不是算法本身。
+Shadertoy 没有通用 storage buffer 时，可以把 cubemap 当作多层结构化数据存储。；交互绘制应拆成“鼠标平滑”和“SDF/材质累积”两个 buffer，方便调试。；Radiance Cascades 的文档要明确空间分辨率、方向分辨率和层级合并关系，否则很难判断 bug 是寻址错还是算法错。；SDF drawing 是非常适合 2D GI demo 的输入形式：可直接 raymarch，又能用 distance 修正最终边缘。；对论文算法做 Shadertoy 移植时，时间延迟可能来自平台 pass 调度，而不是算法本身。
 
 **学习动作**
 
@@ -133,17 +133,13 @@ Shadertoy 没有通用 storage buffer 时，可以把 cubemap 当作多层结构
 
 **对照阅读**
 
-#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#404 LEGO Denoising / 大型 LEGO 场景 denoising pipeline、#942 Reservoir sampling / 以程序几何为核心的三维 shader
+#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#404 LEGO Denoising / 大型 LEGO 场景 denoising pipeline、#683 Jump Flooding / 多 buffer 的 2D 距离场生成演示
 
 **边界与注意**
 
-- 当前本地渲染受限，预览黑屏；此文档主要基于源码结构。
-- 依赖 keyboard/cubemap/buffer 组合，普通离线 renderer 需要额外适配 samplerCube 与通道尺寸。
-- 作者也说明小点光会有 ringing artifact，交互 demo 不等同于生产级 GI 解法。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+- 当前本地渲染受限，预览黑屏；此文档主要基于源码、metadata 和原缩略图。
+- 依赖 keyboard、cubemap feedback、buffer history 和交互绘制，普通离线 renderer 需要额外适配 samplerCube、通道尺寸和默认鼠标轨迹。
+- 这是 2D GI 演示，不是 3D 生产级全局光照；复杂遮挡、材质粗糙度和动态稳定性都被简化。
 
 ### #423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...
 
@@ -151,21 +147,21 @@ Shadertoy 没有通用 storage buffer 时，可以把 cubemap 当作多层结构
 - 深读：[doc](../../../deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_preview_limited_lpv）
 - 技术标签：法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、体素_网格遍历、色调映射、法线_阴影_AO、路径追踪
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 4；预览 完整可预览
 
 **为什么读它**
 
-一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为遮蔽和反照率，再逐帧在体素邻居之间传播球谐表示的光通量，最终 raymarch 场景时从 LPV 中采样间接光。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为 geometry volume 和 albedo volume，再逐帧在邻居 voxel 之间传播球谐表示的 RGB 光通量，最终 raymarch 场景时从 LPV 中采样低频间接光和雾光。
 
 **做法拆解**
 
-Common 是核心基础设施：定义 lpvsizei = ivec3(32)，提供 2D/3D fragment coordinate pack/unpack、SDF 场景 doModel、材质 doMaterial、球谐投影 sh_project / sh_dot / shade_probe，以及 ACES tonemap。 Buffer A 把 SDF 场景采样进 geometry volume，存储投影后的法线/遮蔽系数。Buffer B 存储 albedo volume，供反弹使用。Buffer C 是迭代传播 pass：按 RGB channel 分开写 LPV 的 SH 系数，读取上一帧 LPV、geometry volume 和 albedo volume，sample_neighbors 从六个方向邻居收集 flux，accum_face 根据 solid angle、occlusion 和 bounce 计算传到当前 voxel 的球谐能量。Image pass raymarch 原始 SDF 场景，并用 sample_lpv_trilin 对 LPV 做三二次/三线性采样来给材质着色。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是参考 CryEngine 3 Light Propagation Volumes 的 Shadertoy 实现，目标是用一个 32^3 体素网格近似 diffuse GI、遮蔽和无限反弹。源码把三件事放在一个工程里：SDF 场景、LPV 数据生成/传播、最终 raymarch 渲染。 Pass 结构： - Common 定义 lpvsizei = ivec3(32)，并提供 2D/3D pack/unpack。packfragcoord3 把 3D voxel 坐标线性化，unpackfragcoord2 再映射到 2D buffer 坐标。这里是读懂全工程的入口。 - Common 也定义 SDF 场景 doModel、材质 doMaterial、法线 calcNormal、球谐投影/点积/着色 sh_project、sh_dot、shade_probe，以及 ACES tonemap。 - Buffer A 是 geometry volume。它遍历 32^3 voxel，采样 SDF，靠近表面时写入 sh_project(normal) * opacity，相当于把几何遮蔽方向压成低阶球谐。 - Buffer B 是 albedo volume。它在同样的 voxel 位置调用 doMaterial，存储后续 bounce 使用的反照率。 - Buffer C 是迭代传播 pass。它把 LPV 的 RGB 三个颜色通道分别分段写入同一张 2D buffer；fetch_lpv 会用 channel * numvoxels 找到 R/G/B 对应的 SH 系数段。sample_neighbors 从六个方…
 
 **独特亮点**
 
-3D 体素数据可以打包到 2D buffer，需要明确 pack/unpack 规则和 channel layout。；LPV 文档要分清 geometry volume、albedo volume、radiance volume 三类数据。；球谐系数适合存低频漫反射光照，比存方向采样数组更省。；复杂 GI shader 的截图验证必须等待足够帧数，并确认 pass 历史没有被重置。
+3D 体素数据可以打包到 2D buffer，需要明确 pack/unpack 规则和 channel layout。；LPV 文档要分清 geometry volume、albedo volume、radiance volume 三类数据。；球谐系数适合存低频漫反射光照，比存大量方向采样数组更省。；复杂 GI shader 的截图验证必须等待足够帧数，并确认 pass 历史没有被重置。；用同一个 SDF 场景同时生成体素缓存和最终 raymarch 画面，可以避免 mesh 资产和 UV 展开。
 
 **学习动作**
 
@@ -179,13 +175,9 @@ Common 是核心基础设施：定义 lpvsizei = ivec3(32)，提供 2D/3D fragme
 
 **边界与注意**
 
-- 当前本地样本黑屏，后续需单独调试多 buffer 历史和 32^3 打包尺寸。
+- 当前本地样本黑屏，后续需单独调试多 buffer 历史、32^3 打包尺寸和 Buffer C 传播帧数。
 - LPV 是低频 diffuse GI，不能表达锐利阴影、镜面反射或高频间接光。
-- 源码把 SDF 场景、体素化、传播和渲染耦合在一个 Shadertoy 工程中，复用时需要拆模块。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 光泄漏、体素分辨率不足和边界稳定性是 LPV 的天然问题，不能把它当 path tracing 结果。
 
 ### #942 Reservoir sampling / 以程序几何为核心的三维 shader
 
@@ -414,7 +406,7 @@ Cubemap face 不只能做环境贴图，也可以当多张 2D 存储面，用来
 
 **对照阅读**
 
-#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#942 Reservoir sampling / 以程序几何为核心的三维 shader、#683 Jump Flooding / 多 buffer 的 2D 距离场生成演示
+#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#942 Reservoir sampling / 以程序几何为核心的三维 shader、#421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad...
 
 **边界与注意**
 

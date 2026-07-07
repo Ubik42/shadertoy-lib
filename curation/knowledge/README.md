@@ -31,7 +31,7 @@ npm run learning:build
         |
         +--> generated/shader-learning-map.json  # per-shader learning chapter classification
         +--> generated/shader-learning-map.jsonl # AI/RAG ingestion for learning routes
-        +--> generated/teaching-manual-manifest.json # teaching manual file map and quality counts
+        +--> generated/teaching-manual-manifest.json # teaching manual file map
         +--> shader-learning-book.md             # compact route index
         +--> shader-learning-book/*.md           # compact stage volumes
         +--> teaching-manual/*.md                # detailed chapter teaching manual
@@ -55,15 +55,14 @@ npm run learning:build
 - `generated/shader-taxonomy.json`: Chinese tree classification for main category and technique implementation, including runtime capability.
 - `generated/taxonomy-tree.json`: counted taxonomy nodes for front-end tree navigation.
 - `generated/shader-learning-map.jsonl`: one shader per line with learning stage, chapter, role, difficulty, and review status.
-- `generated/teaching-manual-manifest.json`: machine-readable file map and quality summary for the detailed teaching manual.
+- `generated/teaching-manual-manifest.json`: machine-readable file map for the detailed teaching manual.
 - `npm run knowledge:query -- --q="raymarching tunnel" --limit=8`: retrieve compact context.
 - `npm run knowledge:query -- --topic=raymarching-sdf --limit=12 --json`: machine-readable topic slice.
 
 ## Human Entry Points
 
 - [Shader Learning Book](shader-learning-book.md): compact split-book index for the 1000-shader learning route.
-- [Teaching Manual](teaching-manual/README.md): detailed chapter manuals with quality routing, technique clusters, per-shader breakdowns and comparison paths.
-- [Curation Quality](teaching-manual/01-curation-quality.md): deep-read/draft distribution and the next deepening queue.
+- [Teaching Manual](teaching-manual/README.md): detailed chapter manuals with technique clusters, per-shader breakdowns and comparison paths.
 - [Learning Map](learning-map.md): staged route from shader basics to multi-pass systems.
 - [Taxonomy Map](taxonomy-map.md): Chinese tree view for browsing the 1000 shader corpus.
 - [AI Context Pack](ai-context-pack.md): compact guide for agents/tools consuming this knowledge base.

@@ -35,6 +35,7 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
+| #305 Input - Sound / Shadertoy 声音输入教学 shader | 已深读，可直接学习（reviewed_visual_and_code_audio_contract） | 一个 Shadertoy 声音输入教学 shader。它读取 512x2 音频纹理的第一行作为 FFT 频谱、第二行作为 waveform，并把频谱转成彩色竖条，把 waveform 叠成白色曲线。适合学习 Shadertoy 音频输入契… | [doc](../../../deep-generated/shaders/Xds3Rr-Input_-_Sound.md) |
 | #602 Synthwave song (sound) / 完整 GPU synthwave 音画 demo | 已深读，可直接学习（reviewed_visual_and_code） | 一个完整 GPU synthwave 音画 demo。音频部分在 Common 中手写鼓、bass、pad、lead、riser 和编曲结构；画面部分按乐曲阶段切换 synthwave 网格太阳和跑车场景，并让 kick/snare/ar… | [doc](../../../deep-generated/shaders/NddSzl-Synthwave_song_sound_.md) |
 | #949 My First Shader Sound / 完整的 shader sound 示例 | 已深读，可直接学习（reviewed_visual_and_code_shader_sound） | 一个完整的 shader sound 示例。Image pass 用 144 BPM 驱动重复 hex 几何的呼吸动画，Sound pass 用 GLSL 直接合成鼓、贝斯、lead、pad 和噪声效果，并通过宏编排成循环音乐。 | [doc](../../../deep-generated/shaders/MtGSWc-My_First_Shader_Sound.md) |
 | #760 Music - Always With Me / Music - Always With Me 的价值在两个方向 | 已深读，可直接学习（reviewed_visual_and_code_sound_fanart_rights_sensitive） | Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SVG/Bezier 图像打包成 GLSL 常量数组并用 SDF 抗锯齿重绘”；音频上展示“如何不用外部音频，仅用乐谱数组和物理近似钢琴模型生成完整音乐”… | [doc](../../../deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md) |
@@ -42,7 +43,6 @@
 | #766 The Sanctuary / “氛围音乐驱动视觉”的代表样本 | 已深读，可直接学习（reviewed_visual_and_code_sanctuary_sound_texture） | 一个“氛围音乐驱动视觉”的代表样本。视觉侧是中等复杂度 SDF 室内空间和 triplanar 纹理，音频侧则有清晰的乐器、音阶、合唱、鼓和 echo 结构，适合作为 sound pass 支持能力的重点参考。 | [doc](../../../deep-generated/shaders/4ddfWX-The_Sanctuary.md) |
 | #928 Cell / 受音乐频段驱动的有机细胞管线 shader | 已深读，可直接学习（reviewed_visual_and_code_cell_restricted_music） | Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复空间中生成 16 段噪声折线，用音频 FFT 控制线段半径，再通过 raymarch、bump map、AO、厚度式 SSS、cubemap 反射和雾化生成暖色半透明细胞… | [doc](../../../deep-generated/shaders/Xdl3R4-Cell.md) |
 | #129 sound - acid jam / Shadertoy Sound pass 的 acid tec... | 已深读，可直接学习（reviewed_visual_and_code） | 一个 Shadertoy Sound pass 的 acid techno 小合成器。Sound 端生成 303 风格低音线、909 倾向底鼓和帽声，并经过滤波、削波和重复混音；Image 端把它包装成带旋钮、发光 pad 和示波器的合成… | [doc](../../../deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) |
-| #616 Homecomputer / SoundCloud 音乐可视化 shader | 已深读，可直接学习（reviewed_visual_and_code_audio_input_cc_by_nc_sa_3） | Homecomputer 是一个 SoundCloud 音乐可视化 shader。它把音频频谱先滤波成稳定控制信号，再用多 buffer 保存粒子速度和位置，最后用反馈拖尾与 CRT 后处理形成浅色电子屏幕上的青绿色粒子轨迹。适合学习音频… | [doc](../../../deep-generated/shaders/XdVGWt-Homecomputer.md) |
 
 ### 横向比较顺序
 
@@ -56,12 +56,12 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #305 Input - Sound / Shadertoy 声音输入教学 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个 Shadertoy 声音输入教学 shader。它读取 512x2 音频纹理的第一行作为 FFT 频谱、第二行作为波形，并把频谱转成颜色柱带，再把 waveform 叠成白色曲线。 | [doc](../../../deep-generated/shaders/Xds3Rr-Input_-_Sound.md) |
 | #319 pixelScreen / LED 屏幕音频可视化与 bloom 管线 | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个 LED 屏幕音频可视化与 bloom 管线。shader 把音乐频谱沿 Hilbert curve 映射成像素屏内容，再通过多级降采样生成 bloom 和 anamorphic flare，最终叠加色差、噪声、logo 和 tone… | [doc](../../../deep-generated/shaders/XdG3Wc-pixelScreen.md) |
 | #996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch | 生成记录，待确认深度（reviewed_code_musicstream_missing_media） | Inercia Royaliptic 是一个依赖外部 musicstream 的抽象音频反应 raymarch。它采样 FFT 控制折叠几何和圆环，map() 通过 12 次 kaleido/abs 折叠与 gyroid fbm 生成弹跳… | [doc](../../../deep-generated/shaders/md2GDD-Inercia_Royaliptic.md) |
 | #884 Gameboy / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Gameboy 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 audio / sound reactive、texture / media sampling。它还会采样 … | [doc](../../../deep-generated/shaders/XdlGzr-Gameboy_.md) |
 | #123 oilArt / 把图像藏进音频再在 shader 中解码的实验 | 生成记录，待确认深度（reviewed_code_render_limited） | 一个把图像藏进音频再在 shader 中解码的实验。它从 mp3 音频频谱中恢复相位编码数据，用双路 FFT 解码和 DCT block 重建图像，最后加锐化与 oilify 分桶滤镜，把恢复出的绘画变成油画风格画面。 | [doc](../../../deep-generated/shaders/lsKGDW-oilArt.md) |
 | #993 Fractal Audio 01 / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Fractal Audio 01 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding、audio / sound reactive、te… | [doc](../../../deep-generated/shaders/llB3W1-Fractal_Audio_01.md) |
+| #973 Audio Eclipse / Audio Eclipse 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Audio Eclipse 是一个Audio Eclipse 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 texture / media sampling。它还会采样 music 等外部输入资源… | [doc](../../../deep-generated/shaders/MdsXWM-Audio_Eclipse.md) |
 
 本章学习目标：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 12，参考 6，案例 5，进阶 3，教程 2
 - 预览能力：完整可预览 20，媒体缺失 8
-- 整理质量：已深读 21，结构化草稿 3，其他生成/未知 4
+- 整理质量：已深读 22，结构化草稿 3，其他生成/未知 3
 
 高频辅助技术：
 
@@ -82,8 +82,8 @@
 | 技术实现/运行能力/依赖外部媒体 | 22 |
 | 技术实现/运行能力/可完整预览 | 20 |
 | 技术实现/几何生成/SDF_Raymarching | 17 |
+| 技术实现/音视频与输入/纹理采样 | 13 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 12 |
-| 技术实现/音视频与输入/纹理采样 | 12 |
 | 技术实现/后处理/Bloom_Glow | 10 |
 | 技术实现/程序信号/Hash_随机 | 9 |
 | 技术实现/渲染与材质/体积渲染 | 9 |
@@ -142,11 +142,11 @@
 
 ### 纹理、Cubemap、视频与外部媒体（2）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/音视频与输入/音乐 FFT、技术实现/运行能力/依赖外部媒体、技术实现/运行能力/依赖音频。 本章目标仍然是：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/音视频与输入/纹理采样、技术实现/音视频与输入/音乐 FFT、技术实现/运行能力/依赖外部媒体。 本章目标仍然是：学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
-| #305 Input - Sound / Shadertoy 声音输入教学 shader | 1 | 教程 | 声音输入要按固定纹理布局理解：row 0 是频谱，row 1 是波形。；texelFetch 比普通 texture 更适合读取这种离散输入数据。；这种样本应归到 input/A… |
+| #305 Input - Sound / Shadertoy 声音输入教学 shader | 1 | 教程 | 声音输入要按固定纹理布局理解：row 0 是频谱，row 1 是波形。；texelFetch 比普通 texture 更适合读取这种离散输入数据。；FFT 频谱适合做能量驱动，w… |
 | #123 oilArt / 把图像藏进音频再在 shader 中解码的实验 | 5 | 进阶 | 音频频谱可以作为数据通道，不只用来做可视化。；双路解码并按 block 可信度选择结果，可以提高脆弱编码的容错性。；oilify 的核心是邻域亮度分桶，取高频桶/主桶形成笔触色块。 |
 
 ### 大型场景组织、材质 ID、模块化与镜头（2）
@@ -166,21 +166,21 @@
 - 深读：[doc](../../../deep-generated/shaders/Xds3Rr-Input_-_Sound.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：1 / 教程，优先级 98
-- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
-- 技术标签：纹理、Cubemap、视频与外部媒体、2D 形状函数、mask 与抗锯齿、曲线_线段距离、音乐 FFT、依赖音频、可完整预览、依赖外部媒体、反馈 Buffer
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_audio_contract）
+- 技术标签：纹理、Cubemap、视频与外部媒体、2D 形状函数、mask 与抗锯齿、曲线_线段距离、音乐 FFT、纹理采样、依赖音频、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input music 1；预览 完整可预览
 
 **为什么读它**
 
-一个 Shadertoy 声音输入教学 shader。它读取 512x2 音频纹理的第一行作为 FFT 频谱、第二行作为波形，并把频谱转成颜色柱带，再把 waveform 叠成白色曲线。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个 Shadertoy 声音输入教学 shader。它读取 512x2 音频纹理的第一行作为 FFT 频谱、第二行作为 waveform，并把频谱转成彩色竖条，把 waveform 叠成白色曲线。适合学习 Shadertoy 音频输入契约、texelFetch 离散采样和最小音频可视化结构。
 
 **做法拆解**
 
-这是极小的单 pass 示例。Shadertoy 把声音上传成 512x2 纹理，代码根据屏幕横坐标算出 tx。第一行 texelFetch(iChannel0, ivec2(tx,0), 0) 是 FFT 频谱，注释说明 48kHz/4 被压到 512 个 texel，约每 texel 23Hz；第二行 texelFetch(iChannel0, ivec2(tx,1), 0) 是音频 waveform。 颜色来自频谱：vec3(fft, 4.0*fft*(1.0-fft), 1.0-fft) * fft。波形曲线用 abs(wave - uv.y) 画在图上。也就是说它同时显示频率能量和时域波形，是输入机制说明，不是完整音乐可视化作品。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/音视频与输入/音乐 FFT、技术实现/运行能力/依赖音频 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是极小的单 Image pass。Shadertoy 把声音上传成 512x2 纹理，代码把屏幕横坐标映射为 tx = int(uv.x * 512.0)，然后用 texelFetch 精确读取离散 texel。 - texelFetch(iChannel0, ivec2(tx, 0), 0).x 读取第一行 FFT 频谱。源码注释说明 48kHz/4 被压进 512 个 texel，约每个 texel 23Hz。 - texelFetch(iChannel0, ivec2(tx, 1), 0).x 读取第二行 waveform，单个 texel 是一个 mono sample。 - 频谱值转成 vec3(fft, 4.0*fft*(1.0-fft), 1.0-fft) * fft，形成随能量增强的红绿蓝柱带。 - waveform 用 1.0 - smoothstep(0.0, 0.15, abs(wave - uv.y)) 叠加到颜色上，因此白色曲线就是“当前 x 对应的时域采样值”。 这段代码的关键不是视觉复杂度，而是说明音频输入不是普通贴图。row 0 和 row 1 语义不同，坐标应按离散索引读；如果用平滑采样读取，会把相邻频段/采样混在一起，教学意义会变差。
 
 **独特亮点**
 
-声音输入要按固定纹理布局理解：row 0 是频谱，row 1 是波形。；texelFetch 比普通 texture 更适合读取这种离散输入数据。；这种样本应归到 input/API tutorial，并在索引里标注 audio input contract。
+声音输入要按固定纹理布局理解：row 0 是频谱，row 1 是波形。；texelFetch 比普通 texture 更适合读取这种离散输入数据。；FFT 频谱适合做能量驱动，waveform 适合做示波器式曲线，两者不要混成一个含义。；本地 viewer 如果没有接入 music texture，可以先用合成正弦/扫频填充 512x2 纹理来验证 shader 逻辑。；这种样本应归到 input/API tutorial，而不是归为普通音乐视觉作品。
 
 **学习动作**
 
@@ -190,16 +190,13 @@
 
 **对照阅读**
 
-#973 Audio Eclipse / Audio Eclipse 相关的程序视觉效果、#884 Gameboy / 文字、UI 或交互游戏类 shader、#501 I/O / 音频响应的抽象 I/O 可视化、#569 Waves Remix / 音频响应版发光波形 shader
+#973 Audio Eclipse / Audio Eclipse 相关的程序视觉效果、#884 Gameboy / 文字、UI 或交互游戏类 shader、#760 Music - Always With Me / Music - Always With Me 的价值在两个方向、#388 Hexagone / 音频反应的六角线网 shader
 
 **边界与注意**
 
-- 本地渲染缺少 music input，只能验证代码结构，不能验证真实音频画面。
-- 未见明确授权条款，先作为个人理解和技术索引资料保留。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/音视频与输入/音乐 FFT、技术实现/运行能力/依赖音频 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 本地渲染缺少真实 music texture 时只能验证代码结构，无法验证真实频段响应。
+- 它没有做频段聚合、峰值保持、时间平滑或 beat detection，不能代表完整音频可视化设计。
+- 原始样本是 API 教学，视觉构图非常直接；复用到作品时需要另外设计节奏、调色和空间层次。
 
 ### #602 Synthwave song (sound) / 完整 GPU synthwave 音画 demo
 

@@ -53,7 +53,7 @@
       "reviewed_code_preview_failed": 4,
       "reviewed_code_preview_failed_cc0": 1,
       "reviewed_code_preview_failed_restricted": 1,
-      "reviewed_code_preview_limited": 19,
+      "reviewed_code_preview_limited": 16,
       "reviewed_code_render_failed": 1,
       "reviewed_code_render_inconclusive": 2,
       "reviewed_code_render_input_limited": 1,
@@ -66,6 +66,7 @@
       "reviewed_visual_and_code_abstract_vortex_restricted": 1,
       "reviewed_visual_and_code_alien_orb_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_analytic_2d_lighting": 1,
+      "reviewed_visual_and_code_audio_contract": 1,
       "reviewed_visual_and_code_audio_input": 2,
       "reviewed_visual_and_code_audio_input_cc_by_nc_sa_3": 2,
       "reviewed_visual_and_code_audio_motion_blur": 1,
@@ -153,6 +154,8 @@
       "reviewed_visual_and_code_path_tracing_accumulation": 1,
       "reviewed_visual_and_code_path_tracing_visual_only": 1,
       "reviewed_visual_and_code_pixelart_generator": 1,
+      "reviewed_visual_and_code_preview_limited_lpv": 1,
+      "reviewed_visual_and_code_preview_limited_radiance_cascades": 1,
       "reviewed_visual_and_code_procedural_grid": 1,
       "reviewed_visual_and_code_procedural_voxel_castle_feedback": 1,
       "reviewed_visual_and_code_public_domain": 1,
@@ -235,7 +238,7 @@
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 812
+        "count": 815
       },
       {
         "id": "cc_by_nc_sa",
@@ -250,7 +253,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 464
+        "count": 465
       },
       {
         "id": "raymarching-sdf",
@@ -270,7 +273,7 @@
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 380
+        "count": 381
       },
       {
         "id": "water-terrain-nature",
@@ -335,7 +338,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 622
+        "count": 623
       }
     ],
     "pass_types": [

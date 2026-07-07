@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T12:52:33.883Z",
+  "generated_at": "2026-07-07T12:56:33.798Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -40793,7 +40793,8 @@
       "topics": [
         "shader-fundamentals",
         "audio-sound",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "systems.audio-interaction",
       "primary_chapter_title": "音频、鼠标、键盘与交互控制",
@@ -40810,11 +40811,12 @@
       "difficulty": 1,
       "role": "tutorial",
       "priority": 98,
-      "why_learn": "一个 Shadertoy 声音输入教学 shader。它读取 512x2 音频纹理的第一行作为 FFT 频谱、第二行作为波形，并把频谱转成颜色柱带，再把 waveform 叠成白色曲线。",
+      "why_learn": "一个 Shadertoy 声音输入教学 shader。它读取 512x2 音频纹理的第一行作为 FFT 频谱、第二行作为 waveform，并把频谱转成彩色竖条，把 waveform 叠成白色曲线。适合学习 Shadertoy 音频输入契约、texelFetch 离散采样和最小音频可视化结构。",
       "key_takeaways": [
         "声音输入要按固定纹理布局理解：row 0 是频谱，row 1 是波形。",
         "texelFetch 比普通 texture 更适合读取这种离散输入数据。",
-        "这种样本应归到 input/API tutorial，并在索引里标注 audio input contract。"
+        "FFT 频谱适合做能量驱动，waveform 适合做示波器式曲线，两者不要混成一个含义。",
+        "本地 viewer 如果没有接入 music texture，可以先用合成正弦/扫频填充 512x2 纹理来验证 shader 逻辑。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -40830,6 +40832,7 @@
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
@@ -40839,6 +40842,16 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
           {
             "chapter": "systems.audio-interaction",
             "score": 8,
@@ -40885,16 +40898,6 @@
             "reason": "技术是多 pass/反馈/时间累积"
           },
           {
-            "chapter": "foundation.coordinates-color",
-            "score": 16,
-            "reason": "基础 shader topic"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
-          },
-          {
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
@@ -40904,7 +40907,7 @@
           "Shadertoy 声音输入教学",
           "明确 row 0 FFT、row 1 waveform 的音频纹理 contract，是音频输入基础参考"
         ],
-        "summary_excerpt": "一个 Shadertoy 声音输入教学 shader。它读取 512x2 音频纹理的第一行作为 FFT 频谱、第二行作为波形，并把频谱转成颜色柱带，再把 waveform 叠成白色曲线。"
+        "summary_excerpt": "一个 Shadertoy 声音输入教学 shader。它读取 512x2 音频纹理的第一行作为 FFT 频谱、第二行作为 waveform，并把频谱转成彩色竖条，把 waveform 叠成白色曲线。适合学习 Shadertoy 音频输入契约、texelFetch 离散采样和最小音频可视化结构。"
       }
     },
     {
@@ -56103,6 +56106,7 @@
       "document_path": "curation/deep-generated/shaders/mtlBzX-Radiance_Cascades.md",
       "likes": 184,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "lighting-materials",
         "path-tracing",
@@ -56129,12 +56133,12 @@
       "difficulty": 5,
       "role": "reference",
       "priority": 96,
-      "why_learn": "一个把 Radiance Cascades 论文思路塞进 Shadertoy 的交互式 2D GI demo。它用 buffer 存储用户绘制的 SDF/发光信息，用 cubemap 当作 cascade 数据纹理，在多个 cascade 层之间传播方向辐射，最后把 cascade 0 的 fluence 插值显示为全局光照。",
+      "why_learn": "一个把 Radiance Cascades 论文思路塞进 Shadertoy 的交互式 2D GI demo。它用 Buffer A/B 保存鼠标绘制的遮挡和发光 SDF，用 cubemap pass 存储多级 cascade radiance interval，在方向和空间层级之间合并辐射，最后把 cascade 0 的 fluence 插值显示成彩色全…",
       "key_takeaways": [
         "Shadertoy 没有通用 storage buffer 时，可以把 cubemap 当作多层结构化数据存储。",
         "交互绘制应拆成“鼠标平滑”和“SDF/材质累积”两个 buffer，方便调试。",
-        "Radiance Cascades 的文档要明确空间分辨率、方向分辨率和层级合并关系。",
-        "对论文算法做 Shadertoy 移植时，时间延迟可能来自平台 pass 调度，而不是算法本身。"
+        "Radiance Cascades 的文档要明确空间分辨率、方向分辨率和层级合并关系，否则很难判断 bug 是寻址错还是算法错。",
+        "SDF drawing 是非常适合 2D GI demo 的输入形式：可直接 raymarch，又能用 distance 修正最终边缘。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -56154,6 +56158,7 @@
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
         "技术实现/后处理/色调映射",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
@@ -56231,7 +56236,7 @@
           "Radiance Cascades 交互 GI",
           "把 SDF 绘制、cubemap 数据布局、cascade 合并和全局光显示拆成多 pass，是论文算法移植参考"
         ],
-        "summary_excerpt": "一个把 Radiance Cascades 论文思路塞进 Shadertoy 的交互式 2D GI demo。它用 buffer 存储用户绘制的 SDF/发光信息，用 cubemap 当作 cascade 数据纹理，在多个 cascade 层之间传播方向辐射，最后把 cascade 0 的 fluence 插值显示为全局光照。"
+        "summary_excerpt": "一个把 Radiance Cascades 论文思路塞进 Shadertoy 的交互式 2D GI demo。它用 Buffer A/B 保存鼠标绘制的遮挡和发光 SDF，用 cubemap pass 存储多级 cascade radiance interval，在方向和空间层级之间合并辐射，最后把 cascade 0 的 fluence 插值显示成彩色全局光照。"
       }
     },
     {
@@ -56390,6 +56395,7 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "volumetric-clouds",
         "lighting-materials",
         "path-tracing",
         "postprocessing",
@@ -56414,11 +56420,11 @@
       "difficulty": 5,
       "role": "reference",
       "priority": 96,
-      "why_learn": "一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为遮蔽和反照率，再逐帧在体素邻居之间传播球谐表示的光通量，最终 raymarch 场景时从 LPV 中采样间接光。",
+      "why_learn": "一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为 geometry volume 和 albedo volume，再逐帧在邻居 voxel 之间传播球谐表示的 RGB 光通量，最终 raymarch 场景时从 LPV 中采样低频间接光和雾光。",
       "key_takeaways": [
         "3D 体素数据可以打包到 2D buffer，需要明确 pack/unpack 规则和 channel layout。",
         "LPV 文档要分清 geometry volume、albedo volume、radiance volume 三类数据。",
-        "球谐系数适合存低频漫反射光照，比存方向采样数组更省。",
+        "球谐系数适合存低频漫反射光照，比存大量方向采样数组更省。",
         "复杂 GI shader 的截图验证必须等待足够帧数，并确认 pass 历史没有被重置。"
       ],
       "prerequisites": [
@@ -56431,7 +56437,7 @@
         "把场景和后期拆成两个 pass",
         "写一个简单 TAA/累积 buffer"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/自然与环境/天空与大气/雾_烟霾",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/体素_网格遍历",
@@ -56443,7 +56449,6 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/本地预览异常待排查",
         "技术实现/运行能力/依赖 Volume 资源",
-        "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -56451,14 +56456,29 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 10,
-            "reason": "多 pass/反馈 topic"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "主分类是天空大气"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           },
           {
             "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
+            "score": 10,
+            "reason": "多 pass/反馈 topic"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -56494,28 +56514,13 @@
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 18,
-            "reason": "技术是反射/折射/Fresnel"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
           }
         ],
         "manual_reasons": [
           "32^3 Light Propagation Volume",
           "geometry/albedo/radiance volume、2D 打包和球谐传播完整展示体素 GI 管线"
         ],
-        "summary_excerpt": "一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为遮蔽和反照率，再逐帧在体素邻居之间传播球谐表示的光通量，最终 raymarch 场景时从 LPV 中采样间接光。"
+        "summary_excerpt": "一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为 geometry volume 和 albedo volume，再逐帧在邻居 voxel 之间传播球谐表示的 RGB 光通量，最终 raymarch 场景时从 LPV 中采样低频间接光和雾光。"
       }
     },
     {
