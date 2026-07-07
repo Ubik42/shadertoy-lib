@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:50:01.032Z",
+  "generated_at": "2026-07-07T16:53:00.625Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -4453,6 +4453,8 @@
           "water-terrain-nature",
           "postprocessing",
           "multi-pass-feedback",
+          "audio-sound",
+          "interaction-game-ui",
           "texture-media",
           "visual-composition"
         ],
@@ -5105,6 +5107,7 @@
           "multi-pass-feedback",
           "patterns-geometry",
           "space-energy",
+          "interaction-game-ui",
           "texture-media",
           "visual-composition"
         ],
@@ -5256,6 +5259,7 @@
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
+          "lighting-materials",
           "postprocessing",
           "simulation-fluid",
           "space-energy",
@@ -7450,6 +7454,7 @@
           "heightfield|heightmap|terrainMap|sea_octave|高度场|地形追踪"
         ],
         "topics": [
+          "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
           "water-terrain-nature",

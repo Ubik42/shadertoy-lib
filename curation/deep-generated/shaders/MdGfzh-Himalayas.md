@@ -36,3 +36,14 @@ deep_status: reviewed_visual_and_code
 - 云模型参考 HZD/Frostbite 论文，但作者说明最终仍有大量 trial and error。
 - 许可证为 CC BY-NC-SA 4.0，后续公开复用要谨慎。
 
+## 二次复查记录
+
+Himalayas 是这批自然场景里最接近“完整生产管线”的样本。Common 先统一了场景尺度、相机、重投影和噪声函数；Buffer A 生成云基础形状 lookup；Buffer B 把 32x32x32 Worley 细节噪声打包进 2D buffer；Buffer C 渲染地形；Buffer D 渲染云；Image 负责合成、人物尺度参照、镜头光晕、调色和黑边。
+
+地形部分来自 Elevated 系高度场思想。`terrainMap` 使用带导数的 value noise 累积山脉高度，`render` 沿高度场 march，命中后用高 octave 法线、低频法线近似阴影、AO 差值、三点 outdoor lighting 和高度雾塑造雪山。Buffer C 会对地形结果做 temporal reprojection：用上一帧相机矩阵把当前命中点投回旧屏幕，再以小比例混合新结果，降低抖动。
+
+云部分是更大的重点。`cloudMapBase` 从 Buffer A 的 RGB 读基础形状、底部/顶部梯度和 coverage，`cloudMapDetail` 从 Buffer B 的打包 3D texture 读取细节并侵蚀云边。`renderClouds` 在地球曲率近似的云壳内积分，只走 12 步，但每步用 Henyey-Greenstein 相函数、环境光、太阳光和 6 步自阴影估算散射；向下看的视线则走单独的低空云层 `renderCloudLayer`。
+
+Image pass 的人物和旗帜非常值得在教学里强调。宏大的山云系统容易失去尺度，作者用一个 2D SDF humanoid 放在固定世界位置，并用 plane intersection 判断是否被地形遮挡。这个小剪影让雪山高度、云层厚度和摄影机距离立刻有了参照，是场景构图层面的关键技术。
+
+迁移时可以把它拆成四个可学习模块：预计算/缓存云形状、地形高度场与雾、体积云积分与自阴影、最终合成和尺度参照。它不适合直接作为轻量 shader 复制，但非常适合当“复杂自然场景如何拆 pass”的课程案例。真正项目化时，还需要把 trial-and-error 的云 coverage 参数、重投影重置条件和分辨率依赖整理成可配置系统。

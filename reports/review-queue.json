@@ -7,14 +7,14 @@
     "shader_count": 1000,
     "queued_count": 414,
     "p0": 0,
-    "p1": 96,
-    "p2": 318
+    "p1": 91,
+    "p2": 323
   },
   "counts_by_category": {
     "complex-technique": 303,
     "multi-pass-feedback": 224,
     "top-200-audit": 200,
-    "second-pass-reviewed": 181,
+    "second-pass-reviewed": 186,
     "preview-capability-gap": 130,
     "media-runtime-audit": 122,
     "missing-media": 73,
@@ -24,8 +24,8 @@
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 96,
-    "P2": 318
+    "P1": 91,
+    "P2": 323
   },
   "queue": [
     {
@@ -3487,202 +3487,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "XsyGWV",
-      "name": "Sirenian Dawn",
-      "zh_subtitle": "程序化外星黎明地形 shader",
-      "author": "nimitz",
-      "likes": 612,
-      "sequence": 37,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 37).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XsyGWV",
-      "document_path": "curation/deep-generated/shaders/XsyGWV-Sirenian_Dawn.md",
-      "local_folder": "assets/love-top-1000/000612-XsyGWV-Sirenian_Dawn",
-      "render_sample": "artifacts/render-samples/XsyGWV-Sirenian_Dawn.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Ndc3zl",
-      "name": "up in the cloud sea",
-      "zh_subtitle": "分层插画云海 shader",
-      "author": "mdb",
-      "likes": 561,
-      "sequence": 48,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 48).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Ndc3zl",
-      "document_path": "curation/deep-generated/shaders/Ndc3zl-up_in_the_cloud_sea.md",
-      "local_folder": "assets/love-top-1000/000561-Ndc3zl-up_in_the_cloud_sea",
-      "render_sample": "artifacts/render-samples/Ndc3zl-up_in_the_cloud_sea.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XsX3RB",
-      "name": "Volcanic",
-      "zh_subtitle": "外星火山地形 shader",
-      "author": "iq",
-      "likes": 511,
-      "sequence": 55,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 55).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XsX3RB",
-      "document_path": "curation/deep-generated/shaders/XsX3RB-Volcanic.md",
-      "local_folder": "assets/love-top-1000/000511-XsX3RB-Volcanic",
-      "render_sample": "artifacts/render-samples/XsX3RB-Volcanic.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 1,
-        "texture": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MdfGRX",
-      "name": "Hell",
-      "zh_subtitle": "体积地狱/火焰云 shader",
-      "author": "iq",
-      "likes": 501,
-      "sequence": 57,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 57).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdfGRX",
-      "document_path": "curation/deep-generated/shaders/MdfGRX-Hell.md",
-      "local_folder": "assets/love-top-1000/000501-MdfGRX-Hell",
-      "render_sample": "artifacts/render-samples/MdfGRX-Hell.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "postprocessing",
-        "simulation-fluid",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "MlKSWm",
       "name": "Sparks drifting",
       "zh_subtitle": "无粒子数组的火星漂浮效果",
@@ -3719,55 +3523,6 @@
         "image": 1
       },
       "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MdGfzh",
-      "name": "Himalayas",
-      "zh_subtitle": "雪山与实时体积云综合场景",
-      "author": "reinder",
-      "likes": 433,
-      "sequence": 82,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 82).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdGfzh",
-      "document_path": "curation/deep-generated/shaders/MdGfzh-Himalayas.md",
-      "local_folder": "assets/love-top-1000/000433-MdGfzh-Himalayas",
-      "render_sample": "artifacts/render-samples/MdGfzh-Himalayas.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 12
-      },
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
@@ -20339,6 +20094,57 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "XsyGWV",
+      "name": "Sirenian Dawn",
+      "zh_subtitle": "程序化外星黎明地形 shader",
+      "author": "nimitz",
+      "likes": 612,
+      "sequence": 37,
+      "priority": "P2",
+      "score": 16,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 37).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XsyGWV",
+      "document_path": "curation/deep-generated/shaders/XsyGWV-Sirenian_Dawn.md",
+      "local_folder": "assets/love-top-1000/000612-XsyGWV-Sirenian_Dawn",
+      "render_sample": "artifacts/render-samples/XsyGWV-Sirenian_Dawn.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "space-energy",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "lsl3RH",
       "name": "Warping - procedural 2",
       "zh_subtitle": "IQ 的 domain warping 教学型 shader",
@@ -20427,6 +20233,215 @@
         "image": 1
       },
       "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "Ndc3zl",
+      "name": "up in the cloud sea",
+      "zh_subtitle": "分层插画云海 shader",
+      "author": "mdb",
+      "likes": 561,
+      "sequence": 48,
+      "priority": "P2",
+      "score": 16,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 48).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Ndc3zl",
+      "document_path": "curation/deep-generated/shaders/Ndc3zl-up_in_the_cloud_sea.md",
+      "local_folder": "assets/love-top-1000/000561-Ndc3zl-up_in_the_cloud_sea",
+      "render_sample": "artifacts/render-samples/Ndc3zl-up_in_the_cloud_sea.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "postprocessing",
+        "multi-pass-feedback",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XsX3RB",
+      "name": "Volcanic",
+      "zh_subtitle": "外星火山地形 shader",
+      "author": "iq",
+      "likes": 511,
+      "sequence": 55,
+      "priority": "P2",
+      "score": 16,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 55).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XsX3RB",
+      "document_path": "curation/deep-generated/shaders/XsX3RB-Volcanic.md",
+      "local_folder": "assets/love-top-1000/000511-XsX3RB-Volcanic",
+      "render_sample": "artifacts/render-samples/XsX3RB-Volcanic.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 1,
+        "texture": 3
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MdfGRX",
+      "name": "Hell",
+      "zh_subtitle": "体积地狱/火焰云 shader",
+      "author": "iq",
+      "likes": 501,
+      "sequence": 57,
+      "priority": "P2",
+      "score": 16,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 57).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MdfGRX",
+      "document_path": "curation/deep-generated/shaders/MdfGRX-Hell.md",
+      "local_folder": "assets/love-top-1000/000501-MdfGRX-Hell",
+      "render_sample": "artifacts/render-samples/MdfGRX-Hell.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "simulation-fluid",
+        "space-energy",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MdGfzh",
+      "name": "Himalayas",
+      "zh_subtitle": "雪山与实时体积云综合场景",
+      "author": "reinder",
+      "likes": 433,
+      "sequence": 82,
+      "priority": "P2",
+      "score": 16,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 82).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MdGfzh",
+      "document_path": "curation/deep-generated/shaders/MdGfzh-Himalayas.md",
+      "local_folder": "assets/love-top-1000/000433-MdGfzh-Himalayas",
+      "render_sample": "artifacts/render-samples/MdGfzh-Himalayas.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "space-energy",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 12
+      },
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"

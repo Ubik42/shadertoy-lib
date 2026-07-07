@@ -41,7 +41,7 @@
 | #762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本 | 已深读，建议二次审计（reviewed_visual_and_code_sound） | Industry II (sound) 是一个“分层 2D 剪影 + 程序工业音景”的 audiovis 样本。它用简单平面求交组织远近层次，再在每层内部用 SDF 拼管道、齿轮、人物和机甲；声音侧用噪声和 echo 合成蒸汽机械感。适合… | [doc](../../../deep-generated/shaders/Xd2GW3-Industry_II_sound_.md) |
 | #217 Power (Chainsaw Man) / 用 2D SDF 分层绘制的 Power 角色肖像 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个用 2D SDF 分层绘制的 Power 角色肖像 shader。它把动漫头像拆成头发、脸、嘴、牙齿、身体和液滴等矢量层，通过 Bezier 距离场、遮罩和 alpha 合成还原粗黑描边的手绘插画效果。 | [doc](../../../deep-generated/shaders/cljGR3-Power_Chainsaw_Man_.md) |
 | #957 80's raymarching / 经典 synthwave 网格日落 raymarch shader | 已深读，已有二次复查记录（reviewed_visual_and_code_synthwave_raymarch_crt_music） | 一个经典 synthwave 网格日落 raymarch shader。它用单个 displaced plane、skydome 太阳、世界坐标网格线和距离雾生成主场景，再用 RGB shift、扫描线和噪声塑造旧 CRT 屏幕质感；mu… | [doc](../../../deep-generated/shaders/lsVSRt-80_s_raymarching.md) |
-| #48 up in the cloud sea / 分层插画云海 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个分层插画云海 shader。它用 fbm 生成多条水平云轮廓，通过阈值分层填色做出橙红云海，再用简单 box 几何画桥和列车，并以前景雾层制造视差和运动感。适合学习非写实云层、程序插画、有限形状绘制和 parallax layer c… | [doc](../../../deep-generated/shaders/Ndc3zl-up_in_the_cloud_sea.md) |
+| #48 up in the cloud sea / 分层插画云海 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个分层插画云海 shader。它用 fbm 生成多条水平云轮廓，通过阈值分层填色做出橙红云海，再用简单 box 几何画桥和列车，并以前景雾层制造视差和运动感。适合学习非写实云层、程序插画、有限形状绘制和 parallax layer c… | [doc](../../../deep-generated/shaders/Ndc3zl-up_in_the_cloud_sea.md) |
 | #72 Cyber Fuji 2020 / 2D SDF 复古富士山海报 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 2D SDF 复古富士山海报。它用透视变换生成霓虹网格，用条纹圆盘画落日，用梯形、线段、盒子和平滑并集画富士山、雪顶和云线，最终组成一张干净的 synthwave 风格动态图形。 | [doc](../../../deep-generated/shaders/Wt33Wf-Cyber_Fuji_2020.md) |
 
 ### 横向比较顺序
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：初次深读 38，二次复查 8，二次审计候选 26
+- 整理质量：初次深读 38，二次复查 9，二次审计候选 26
 
 高频辅助技术：
 
@@ -393,7 +393,7 @@ Common pass 提供了一套 2D SDF 插画工具箱，包括圆、盒、线段、
 - 深读：[doc](../../../deep-generated/shaders/Ndc3zl-up_in_the_cloud_sea.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：2 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、纹理采样、Blur_Gaussian_Bokeh、fBM_多层噪声、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
@@ -417,7 +417,7 @@ Buffer A 负责完整绘制，Image 只是输出。noise、fbm 和 fbm2 生成�
 
 **对照阅读**
 
-#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#40 Coastal Landscape / 完全程序绘制的梵高风海岸景观 shader、#499 Toon Cloud / 纯 2D 卡通云 shader
+#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#40 Coastal Landscape / 完全程序绘制的梵高风海岸景观 shader
 
 **边界与注意**
 
@@ -833,7 +833,7 @@ Ohanami Stipple 是一个“程序樱花树 + 点描绘画后处理”的多 pas
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#48 up in the cloud sea / 分层插画云海 shader
 
 **边界与注意**
 
@@ -1590,7 +1590,7 @@ Windows 95 是一个纯 2D 程序图形 shader，用矩形 mask 组合出复古�
 
 **对照阅读**
 
-#499 Toon Cloud / 纯 2D 卡通云 shader、#784 Brush Experiment 2 / 2D 程序笔刷实验、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本
+#499 Toon Cloud / 纯 2D 卡通云 shader、#784 Brush Experiment 2 / 2D 程序笔刷实验、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#48 up in the cloud sea / 分层插画云海 shader
 
 **边界与注意**
 

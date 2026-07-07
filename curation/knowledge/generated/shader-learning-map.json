@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:50:01.714Z",
+  "generated_at": "2026-07-07T16:53:01.287Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -6339,6 +6339,8 @@
         "water-terrain-nature",
         "postprocessing",
         "multi-pass-feedback",
+        "audio-sound",
+        "interaction-game-ui",
         "texture-media",
         "visual-composition"
       ],
@@ -7293,6 +7295,7 @@
         "multi-pass-feedback",
         "patterns-geometry",
         "space-energy",
+        "interaction-game-ui",
         "texture-media",
         "visual-composition"
       ],
@@ -7560,6 +7563,7 @@
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
+        "lighting-materials",
         "postprocessing",
         "simulation-fluid",
         "space-energy",
@@ -10899,6 +10903,7 @@
       "document_path": "curation/deep-generated/shaders/MdGfzh-Himalayas.md",
       "likes": 433,
       "topics": [
+        "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
         "water-terrain-nature",
