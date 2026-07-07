@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:19:56.224Z",
+  "generated_at": "2026-07-07T17:21:51.520Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -422,6 +422,7 @@
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
+        "water-terrain-nature",
         "lighting-materials",
         "patterns-geometry",
         "space-energy",
@@ -821,6 +822,7 @@
         "raymarching-sdf",
         "fractal-folding",
         "volumetric-clouds",
+        "lighting-materials",
         "space-energy",
         "interaction-game-ui"
       ],
@@ -3101,6 +3103,7 @@
         "water-terrain-nature",
         "lighting-materials",
         "space-energy",
+        "texture-media",
         "visual-composition"
       ],
       "primary_chapter": "natural.fire-energy",

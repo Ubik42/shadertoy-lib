@@ -442,12 +442,12 @@
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 259
+        "count": 260
       },
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 737
+        "count": 738
       },
       {
         "id": "path-tracing",
@@ -492,7 +492,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 756
+        "count": 757
       },
       {
         "id": "optimization-code-golf",

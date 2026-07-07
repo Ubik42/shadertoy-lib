@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 28，案例 8，封顶 3，参考 1
 - 预览能力：完整可预览 26，视觉可预览 9，媒体缺失 5
-- 整理质量：初次深读 40，二次复查 20，二次审计候选 39
+- 整理质量：初次深读 40，二次复查 21，二次审计候选 39
 
 高频辅助技术：
 
@@ -993,7 +993,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 - 深读：[doc](../../../deep-generated/shaders/XlfGRj-Star_Nest.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、云、雾、烟与体积积分、SDF_Raymarching、鼠标、分形_空间折叠、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1017,7 +1017,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 
 **对照阅读**
 
-#931 Aurora Explorer [re] / 太空、星云或天体视觉效果、#916 Night's Backbone / 纯程序化银河生成样本、#199 Dusty nebula 4 / 体积星云 shader、#527 Cartoon Galaxy / 可调参数的体积卡通星系
+#931 Aurora Explorer [re] / 太空、星云或天体视觉效果、#916 Night's Backbone / 纯程序化银河生成样本、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理
 
 **边界与注意**
 

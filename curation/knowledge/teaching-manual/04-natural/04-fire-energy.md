@@ -60,8 +60,8 @@
 | #176 Sun surface / 太阳表面体积 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个太阳表面体积 raymarch shader。它用噪声高度场和周期 torus 结构构造喷发起伏，再在射线接近表面时按密度累积颜色，最后用火焰/黑体色板把密度映射为高亮等离子体。 | [doc](../../../deep-generated/shaders/XlSSzK-Sun_surface.md) |
 | #271 Flames / 空间反演和体积噪声结合的火焰 shader | 已深读，建议二次审计（reviewed_visual_and_code_restricted_source） | 一个空间反演和体积噪声结合的火焰 shader。它把采样空间反演、扭转并用多层上升噪声扰动，再通过固定步长体积积分累积暖白、橙色和暗紫的火焰云纹。 | [doc](../../../deep-generated/shaders/MsXGRf-Flames.md) |
 | #971 Anatomy of an explosion / 体积爆炸入门 shader | 已深读，建议二次审计（reviewed_visual_and_code_volume_explosion_bounding_sphere_deep） | 一个体积爆炸入门 shader。它先用包围球裁剪射线，只在爆炸体内部采样；密度函数由径向衰减加多层 3D 噪声组成，并在球边界羽化；颜色根据密度和半径在白热、橙红和灰烟之间变化；raymarch 使用噪声起点抖动、前向 alpha 合成，… | [doc](../../../deep-generated/shaders/Xss3DS-Anatomy_of_an_explosion.md) |
-| #24 Auroras / 全程序极光 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个全程序极光 shader。它用三角波噪声和沿视线的廉价体积累积生成大范围绿色光幕，再叠加星空、暗地平线和水面反射，形成北极光夜景。它的重点是大尺度半透明光幕的低成本建模，而不是云式密度体积或物理等离子模拟。 | [doc](../../../deep-generated/shaders/XtGGRt-Auroras.md) |
 | #450 Flaring / 用 ridged/domain-warped FBM 生成程序... | 已深读，建议二次审计（reviewed_visual_and_code） | 一个用 ridged/domain-warped FBM 生成程序化 flare 的 2D shader。它把径向距离和方向投影组合成噪声坐标，通过高 gamma smoothstep 抽出射线结构，再用反相和中心 spot 混合形成明亮… | [doc](../../../deep-generated/shaders/lsSGzy-Flaring.md) |
+| #864 pyroclastic explosion / pyroclastic noise 爆炸表面 shader | 已深读，建议二次审计（reviewed_visual_and_code_pyroclastic_noise_displaced_sphere_deep） | 一个 pyroclastic noise 爆炸表面 shader。它从动画球体距离场出发，用 3D fbm 噪声扰动距离场表面，得到块状、翻滚的爆炸轮廓；sphere tracing 命中后，用同一个噪声位移值查白黄红灰的颜色梯度，并用距… | [doc](../../../deep-generated/shaders/XdfGz8-pyroclastic_explosion.md) |
 
 本章学习目标：学习发光介质、曲线路径、强高光、黑体色和抽象能量效果。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 21，案例 10，进阶 3，封顶 2，教程 2，参考 1
 - 预览能力：完整可预览 38，视觉可预览 1
-- 整理质量：初次深读 39，二次复查 11，二次审计候选 36
+- 整理质量：初次深读 39，二次复查 12，二次审计候选 36
 
 高频辅助技术：
 
@@ -499,7 +499,7 @@ map(p) 先保存原始位置 r，再把空间做反演 p = -4.0*p/dot(p,p)，这
 - 深读：[doc](../../../deep-generated/shaders/XtGGRt-Auroras.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、水体与海面、Value_Perlin_Simplex 噪声、反射_折射_Fresnel、体积渲染、可完整预览、依赖 Volume 资源
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -523,7 +523,7 @@ map(p) 先保存原始位置 r，再把空间做反演 p = -4.0*p/dot(p,p)，这
 
 **对照阅读**
 
-#176 Sun surface / 太阳表面体积 raymarch shader、#14 Flame / 简洁的距离场火焰 shader、#57 Hell / 体积地狱/火焰云 shader、#904 Re-entry / 单 pass 的重返大气体积火球
+#176 Sun surface / 太阳表面体积 raymarch shader、#14 Flame / 简洁的距离场火焰 shader、#57 Hell / 体积地狱/火焰云 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader
 
 **边界与注意**
 

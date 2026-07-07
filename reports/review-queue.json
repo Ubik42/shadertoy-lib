@@ -12,7 +12,7 @@
   },
   "counts_by_category": {
     "complex-technique": 278,
-    "second-pass-reviewed": 208,
+    "second-pass-reviewed": 213,
     "top-200-audit": 200,
     "multi-pass-feedback": 199,
     "preview-capability-gap": 124,
@@ -8759,91 +8759,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "3l23Rh",
-      "name": "Protean clouds",
-      "zh_subtitle": "完全程序化的三维体积云/星云 shader",
-      "author": "nimitz",
-      "likes": 1578,
-      "sequence": 4,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 4).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3l23Rh",
-      "document_path": "curation/deep-generated/shaders/3l23Rh-Protean_clouds.md",
-      "local_folder": "assets/love-top-1000/001578-3l23Rh-Protean_clouds",
-      "render_sample": "artifacts/render-samples/3l23Rh-Protean_clouds.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XlfGRj",
-      "name": "Star Nest",
-      "zh_subtitle": "体积化的 kaliset 分形星云 shader",
-      "author": "Kali",
-      "likes": 1172,
-      "sequence": 7,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 7).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XlfGRj",
-      "document_path": "curation/deep-generated/shaders/XlfGRj-Star_Nest.md",
-      "local_folder": "assets/love-top-1000/001172-XlfGRj-Star_Nest",
-      "render_sample": "artifacts/render-samples/XlfGRj-Star_Nest.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "volumetric-clouds",
-        "space-energy",
-        "interaction-game-ui"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "3lsSzf",
       "name": "Happy Jumping",
       "zh_subtitle": "用 SDF 搭出的软体卡通角色动画",
@@ -8968,47 +8883,6 @@
       "second_pass_reviewed": false
     },
     {
-      "id": "XtGGRt",
-      "name": "Auroras",
-      "zh_subtitle": "全程序极光 shader",
-      "author": "nimitz",
-      "likes": 723,
-      "sequence": 24,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 24).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XtGGRt",
-      "document_path": "curation/deep-generated/shaders/XtGGRt-Auroras.md",
-      "local_folder": "assets/love-top-1000/000723-XtGGRt-Auroras",
-      "render_sample": "artifacts/render-samples/XtGGRt-Auroras.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "space-energy",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "XXyGzh",
       "name": "Zippy Zaps [394 Chars]",
       "zh_subtitle": "394 字符级别的压缩闪电 shader",
@@ -9097,94 +8971,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "fstyD4",
-      "name": "Coastal Landscape",
-      "zh_subtitle": "完全程序绘制的梵高风海岸景观 shader",
-      "author": "bitless",
-      "likes": 594,
-      "sequence": 40,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 40).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/fstyD4",
-      "document_path": "curation/deep-generated/shaders/fstyD4-Coastal_Landscape.md",
-      "local_folder": "assets/love-top-1000/000594-fstyD4-Coastal_Landscape",
-      "render_sample": "artifacts/render-samples/fstyD4-Coastal_Landscape.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XtS3DD",
-      "name": "Cloud Ten",
-      "zh_subtitle": "低空穿越云海的体积云 shader",
-      "author": "nimitz",
-      "likes": 584,
-      "sequence": 42,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 42).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XtS3DD",
-      "document_path": "curation/deep-generated/shaders/XtS3DD-Cloud_Ten.md",
-      "local_folder": "assets/love-top-1000/000584-XtS3DD-Cloud_Ten",
-      "render_sample": "artifacts/render-samples/XtS3DD-Cloud_Ten.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "postprocessing",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "XlBSRz",
@@ -19259,6 +19045,233 @@
         "image": 1
       },
       "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "3l23Rh",
+      "name": "Protean clouds",
+      "zh_subtitle": "完全程序化的三维体积云/星云 shader",
+      "author": "nimitz",
+      "likes": 1578,
+      "sequence": 4,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 4).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/3l23Rh",
+      "document_path": "curation/deep-generated/shaders/3l23Rh-Protean_clouds.md",
+      "local_folder": "assets/love-top-1000/001578-3l23Rh-Protean_clouds",
+      "render_sample": "artifacts/render-samples/3l23Rh-Protean_clouds.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "patterns-geometry",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XlfGRj",
+      "name": "Star Nest",
+      "zh_subtitle": "体积化的 kaliset 分形星云 shader",
+      "author": "Kali",
+      "likes": 1172,
+      "sequence": 7,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 7).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XlfGRj",
+      "document_path": "curation/deep-generated/shaders/XlfGRj-Star_Nest.md",
+      "local_folder": "assets/love-top-1000/001172-XlfGRj-Star_Nest",
+      "render_sample": "artifacts/render-samples/XlfGRj-Star_Nest.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "space-energy",
+        "interaction-game-ui"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XtGGRt",
+      "name": "Auroras",
+      "zh_subtitle": "全程序极光 shader",
+      "author": "nimitz",
+      "likes": 723,
+      "sequence": 24,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 24).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XtGGRt",
+      "document_path": "curation/deep-generated/shaders/XtGGRt-Auroras.md",
+      "local_folder": "assets/love-top-1000/000723-XtGGRt-Auroras",
+      "render_sample": "artifacts/render-samples/XtGGRt-Auroras.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "space-energy",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "fstyD4",
+      "name": "Coastal Landscape",
+      "zh_subtitle": "完全程序绘制的梵高风海岸景观 shader",
+      "author": "bitless",
+      "likes": 594,
+      "sequence": 40,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 40).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/fstyD4",
+      "document_path": "curation/deep-generated/shaders/fstyD4-Coastal_Landscape.md",
+      "local_folder": "assets/love-top-1000/000594-fstyD4-Coastal_Landscape",
+      "render_sample": "artifacts/render-samples/fstyD4-Coastal_Landscape.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XtS3DD",
+      "name": "Cloud Ten",
+      "zh_subtitle": "低空穿越云海的体积云 shader",
+      "author": "nimitz",
+      "likes": 584,
+      "sequence": 42,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 42).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XtS3DD",
+      "document_path": "curation/deep-generated/shaders/XtS3DD-Cloud_Ten.md",
+      "local_folder": "assets/love-top-1000/000584-XtS3DD-Cloud_Ten",
+      "render_sample": "artifacts/render-samples/XtS3DD-Cloud_Ten.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "postprocessing",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
