@@ -111,6 +111,7 @@
       "reviewed_visual_and_code_cubemap_precompute": 1,
       "reviewed_visual_and_code_cubemap_volume_lighting": 1,
       "reviewed_visual_and_code_digital_tunnel_cc_by_3": 1,
+      "reviewed_visual_and_code_domain_rotated_ridged_fbm_deep": 1,
       "reviewed_visual_and_code_doom_sector_engine": 1,
       "reviewed_visual_and_code_drwho_time_coordinates_deep": 1,
       "reviewed_visual_and_code_elevated_coast_cc_by_nc_sa": 1,
@@ -150,6 +151,7 @@
       "reviewed_visual_and_code_interactive_game_buffer": 1,
       "reviewed_visual_and_code_interactive_note": 1,
       "reviewed_visual_and_code_isosurface_sss_cubemap": 1,
+      "reviewed_visual_and_code_iterative_sine_crumple_deep": 1,
       "reviewed_visual_and_code_jellyfish_volume_tentacles": 1,
       "reviewed_visual_and_code_jfa_distance_transform": 1,
       "reviewed_visual_and_code_kali_traps_agplv3": 1,
@@ -271,6 +273,7 @@
       "reviewed_visual_and_code_truchet_brdf": 1,
       "reviewed_visual_and_code_tutorial": 2,
       "reviewed_visual_and_code_typist_bokeh_font_texture": 1,
+      "reviewed_visual_and_code_underwater_surface_shafts_deep": 1,
       "reviewed_visual_and_code_unstable_universe_multipass_dof": 1,
       "reviewed_visual_and_code_uv_truchet_tiles_restricted": 1,
       "reviewed_visual_and_code_valley_flight_motionblur": 1,
@@ -293,13 +296,14 @@
       "reviewed_visual_and_code_watercolor_video_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_wave_feedback_blackholes": 1,
       "reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa": 1,
+      "reviewed_visual_and_code_wind_flame_texture_fbm_deep": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "structured_draft_from_generated_card": 103
+      "structured_draft_from_generated_card": 99
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 867
+        "count": 871
       },
       {
         "id": "cc_by_nc_sa",
@@ -314,12 +318,12 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 494
+        "count": 497
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 780
+        "count": 778
       },
       {
         "id": "procedural-noise",
@@ -329,22 +333,22 @@
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 179
+        "count": 181
       },
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 387
+        "count": 390
       },
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 251
+        "count": 252
       },
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 761
+        "count": 759
       },
       {
         "id": "path-tracing",
@@ -354,27 +358,27 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 390
+        "count": 392
       },
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 329
+        "count": 330
       },
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 185
+        "count": 188
       },
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 421
+        "count": 422
       },
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 315
+        "count": 316
       },
       {
         "id": "audio-sound",
@@ -399,7 +403,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 637
+        "count": 639
       }
     ],
     "pass_types": [

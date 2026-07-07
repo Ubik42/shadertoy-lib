@@ -49,7 +49,7 @@
 - 高度场追踪：海面、地形与单值表面：7 个。先读 #1 Seascape / 完全程序生成的海面 shader、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#898 Even faster procedural ocean / 追求速度的单 pass 程序海面，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 地形、山谷、沙漠与自然场景：7 个。先读 #624 Castaway / 海滩与浅海完整场景 shader、#589 Malmousque / 多 pass 海岸 raymarch shader、#660 Day at the Lake / Nimitz 风格 cyclic noise 湖景 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 反射、折射、Fresnel 与玻璃/水/晶体：6 个。先读 #623 Moana Water Shader / 可交互的体积水体 shader、#277 OCEAN ELEMENTAL / MIT 许可的水元素实体 shader、#167 Rainier mood / 用哈希网格生成雨滴涟漪的折射 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 云、雾、烟与体积积分：5 个。先读 #177 Misty Lake / 湖面晨雾风景 shader、#337 Lonely Waters / 轻量程序海洋 shader、#775 Underwater Sun Rays / 程序化水体或海面效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 云、雾、烟与体积积分：5 个。先读 #177 Misty Lake / 湖面晨雾风景 shader、#337 Lonely Waters / 轻量程序海洋 shader、#775 Underwater Sun Rays / 水下仰视场景 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Hash、随机、噪声与 fBM：4 个。先读 #56 Tileable Water Caustic / 极简可平铺水下焦散 shader、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...、#715 Foamy water / 低成本 2D 水面泡沫纹理，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
 ### 下一批补写重点
@@ -58,10 +58,10 @@
 |---|---|---|---|
 | #277 OCEAN ELEMENTAL / MIT 许可的水元素实体 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个 MIT 许可的水元素实体 shader。它用 SDF 圆锥和球体拼出人形水体轮廓，再叠加波浪位移、三平面细节法线、PBR 反射、折射吸收和 Henyey-Greenstein 体散射，表现半透明水构成的角色。 | [doc](../../../deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md) |
 | #907 Wind Waker Ocean / 程序化水体或海面效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Wind Waker Ocean 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 b… | [doc](../../../deep-generated/shaders/ltfGD7-Wind_Waker_Ocean.md) |
-| #775 Underwater Sun Rays / 程序化水体或海面效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Underwater Sun Rays 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm… | [doc](../../../deep-generated/shaders/tdlXDM-Underwater_Sun_Rays.md) |
 | #858 Beneath the Sea / 程序化水体或海面效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Beneath the Sea 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lig… | [doc](../../../deep-generated/shaders/4ljXWh-Beneath_the_Sea.md) |
 | #981 Storm in a teacup / 程序化水体或海面效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Storm in a teacup 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、pro… | [doc](../../../deep-generated/shaders/tsVcWt-Storm_in_a_teacup.md) |
 | #849 A river / 程序化水体或海面效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | A river 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、textur… | [doc](../../../deep-generated/shaders/MsSGWK-A_river.md) |
+| #905 Water / 程序化水体或海面效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Water 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、texture / media sampling。它还会采样 textur… | [doc](../../../deep-generated/shaders/4slGRM-Water.md) |
 
 本章学习目标：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 23，参考 10，案例 3，教程 2，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 2
-- 整理质量：已深读 30，结构化草稿 8，其他生成/未知 1
+- 整理质量：已深读 33，结构化草稿 5，其他生成/未知 1
 
 高频辅助技术：
 
@@ -141,7 +141,7 @@
 |---|---:|---|---|
 | #177 Misty Lake / 湖面晨雾风景 shader | 4 | 核心 | 湖面风景可以先反射相机射线渲染远景，再用 Fresnel 控制反射权重。；远山高度场不必精确 raymarch，粗步进加少量二分已经足够。；云雾体积可用 alpha 累积后混合背… |
 | #337 Lonely Waters / 轻量程序海洋 shader | 3 | 核心 | 快速海面可从高度场开始，不必一上来做复杂体积或 FFT。；exp(sin(x)-1) 叠加方向波能产生比普通 sine 更尖锐的波峰。；反射天空和折射太阳高光一起用，能让低成本水… |
-| #775 Underwater Sun Rays / 程序化水体或海面效果 | 3 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把最终调色、暗角、bloom、gamma 等放… |
+| #775 Underwater Sun Rays / 水下仰视场景 shader | 3 | 核心 | 水面可以先作为高度场求交，不一定写成完整三维 SDF。；对高度场求交时，二分查找比 sphere tracing 更容易稳定。；用两组相反方向的波叠加，可以避免水面运动显得单向和… |
 | #858 Beneath the Sea / 程序化水体或海面效果 | 3 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把最终调色、暗角、bloom、gamma 等放… |
 | #981 Storm in a teacup / 程序化水体或海面效果 | 3 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把最终调色、暗角、bloom、gamma 等放… |
 
@@ -154,7 +154,7 @@
 | #56 Tileable Water Caustic / 极简可平铺水下焦散 shader | 2 | 核心 | 周期域 mod(uv*TAU, TAU) 是做无缝动画纹理的关键。；少量 sin/cos 迭代就能产生类似水面折射聚焦的线条。；高次幂压暗底色、突出亮线，非常适合焦散。；加 ti… |
 | #594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh... | 4 | 核心 | 最近点和次近点的距离差可以直接当 Voronoi 边缘强度。；从相机到 z=0 的预投影能减少低视角高度场 march 的空跑。；非物理海面可以用反射天空和扫描线提升“发光网格”… |
 | #715 Foamy water / 低成本 2D 水面泡沫纹理 | 2 | 教程 | 三角坐标反馈可以快速生成泡沫、烟雾、能量丝等有机纹理。；用径向或 SDF mask 控制 foaminess，能把同一纹理约束到岸线、物体边缘或水池边。；MAX_ITER 是质量… |
-| #850 Noise animation - Watery / 程序化水体或海面效果 | 1 | 案例 | 用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把外部纹理/音频/视频等输入当作可替换资源层。；水体与海面：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。… |
+| #850 Noise animation - Watery / 域旋转 ridged fbm 动画 shader | 1 | 案例 | 先用一张低频噪声图改坐标，再采样另一层噪声，是液体/云雾/能量效果的通用套路。；ridged fbm 适合做光带、裂纹、云隙和液体高光，比普通 fbm 更有脊线结构。；atan … |
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（3）
 
@@ -629,7 +629,7 @@ Submerge 是一个水下氛围 shader，包含视觉多 buffer 和 Sound pass。
 
 **对照阅读**
 
-#96 Where the River Goes / 河流地形与水流渲染器、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#983 anime water splash FX / 程序化水体或海面效果、#624 Castaway / 海滩与浅海完整场景 shader
+#850 Noise animation - Watery / 域旋转 ridged fbm 动画 shader、#96 Where the River Goes / 河流地形与水流渲染器、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#983 anime water splash FX / 程序化水体或海面效果
 
 **边界与注意**
 
@@ -894,7 +894,7 @@ map() 返回 min 距离时额外保留两个场的差值，可在 shading 阶段
 
 **对照阅读**
 
-#983 anime water splash FX / 程序化水体或海面效果、#775 Underwater Sun Rays / 程序化水体或海面效果、#858 Beneath the Sea / 程序化水体或海面效果、#981 Storm in a teacup / 程序化水体或海面效果
+#775 Underwater Sun Rays / 水下仰视场景 shader、#983 anime water splash FX / 程序化水体或海面效果、#858 Beneath the Sea / 程序化水体或海面效果、#981 Storm in a teacup / 程序化水体或海面效果
 
 **边界与注意**
 
@@ -1239,7 +1239,7 @@ anime water splash FX 是一个程序化水体或海面效果。代码结构属�
 
 **对照阅读**
 
-#623 Moana Water Shader / 可交互的体积水体 shader、#624 Castaway / 海滩与浅海完整场景 shader、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#303 Outrun The Rain / 雨中 synthwave 驾驶场景
+#623 Moana Water Shader / 可交互的体积水体 shader、#624 Castaway / 海滩与浅海完整场景 shader、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#775 Underwater Sun Rays / 水下仰视场景 shader
 
 **边界与注意**
 
@@ -1314,7 +1314,7 @@ Image pass 的海面来自“畸变网格的 Voronoi 图”。grid 对当前平�
 
 **对照阅读**
 
-#983 anime water splash FX / 程序化水体或海面效果、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#167 Rainier mood / 用哈希网格生成雨滴涟漪的折射 shader、#981 Storm in a teacup / 程序化水体或海面效果
+#983 anime water splash FX / 程序化水体或海面效果、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#167 Rainier mood / 用哈希网格生成雨滴涟漪的折射 shader、#775 Underwater Sun Rays / 水下仰视场景 shader
 
 **边界与注意**
 
@@ -1322,27 +1322,27 @@ Image pass 的海面来自“畸变网格的 Voronoi 图”。grid 对当前平�
 - 法线由 cell 中心到当前点的关系近似，边界处风格化强于真实反射。
 - Sound pass 与画面共享风格但没有严格按视觉波形同步。
 
-### #775 Underwater Sun Rays / 程序化水体或海面效果
+### #775 Underwater Sun Rays / 水下仰视场景 shader
 
 - 原站：https://www.shadertoy.com/view/tdlXDM
 - 深读：[doc](../../../deep-generated/shaders/tdlXDM-Underwater_Sun_Rays.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_underwater_surface_shafts_deep）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Bloom_Glow、色调映射、fBM_多层噪声、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Underwater Sun Rays 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 bubble、fbm、getNormal、hash、lightShafts 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个水下仰视场景 shader。它用程序波形高度场表示水面，通过二分式 raymarch 找到水面交点，再用近似法线、折射项和高光模拟水波聚光；屏幕空间 fbm 负责柔软光束，气泡函数负责局部折射扰动，最终用青蓝色调和暗角组织成完整的 underwater mood。 在学习地图里，它是“水体效果不是一个算法，而是一组层”的案例。水面、光束、气泡、调色分别很简单，但它们各自贡献不同视觉线索，组合后才像一张完整水下画面。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter。 - GLSL 行数：170 - GLSL 字节数：4764 - 主要函数名：bubble, fbm, getNormal, hash, lightShafts, mainImage, map, map_octave, noise, raymarch - bufferReads: 0 - textureSamples: 0 - loops: 4 - noiseMentions: 13 - raymarchMentions: 3 - sdfMentions: 4 - lightingMentions: 3 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 bubble、fbm、getNormal、hash、lightShafts、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+hash 和 noise 是基础 2D value noise。map_octave 是水面波形的核心，它参考了 Seascape 的 wave octave 思路：先把 uv 加上噪声扰动，再旋转坐标，然后在 sin 与 cos 的绝对值之间混合，最后得到一层有交叉波纹感的高度贡献。 map(vec3 p) 把水面看成一个隐式高度场： 可以理解为：p.xz 决定水面水平位置，多个 octave 叠加出波浪高度，p.y 是射线当前高度。函数返回值穿过 0 的位置就是水面边界。代码叠加了两组方向相反、时间相反的波形，让水面不像单向滚动的条纹。 raymarch 名字叫 raymarch，但更像二分查找水面交点。它在 l=0 到 r=26 的范围内取中点，检查 map(ro + rd * mid) 的符号，然后缩小区间。因为这里的目标是找一张水面高度场的交点，不需要标准 sphere tracing 的 signed distance 步长。16 次迭代已经足够得到稳定的水面边界。 法线由近似有限差分得到： 在命中点附近 map(p) 接近 0，因此 map(px) 和 map(pz) 可以近似表示 x/z 方向的高度变化。这个法线不精确，但对于水面漫反射和折射高光已经够用。 主函数里相机在 ro = vec3(0.,0.,2.)，射线方向由屏幕坐标压缩后指向 -z。uv += bubble(uv, 12.) + bubble(uv, 24.) 并不是直接把气泡画上去，而是在气泡格子命中时返回一个小的屏幕空间位移，让水面采样和光线方向发生轻微扰动，因此气泡更像水体里的折射粒子。 水面颜色先在深蓝和青蓝之间按 diffu…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把最终调色、暗角、bloom、gamma 等放在末端 pass。
+水面可以先作为高度场求交，不一定写成完整三维 SDF。；对高度场求交时，二分查找比 sphere tracing 更容易稳定。；用两组相反方向的波叠加，可以避免水面运动显得单向和机械。；屏幕空间 fbm 光束适合做廉价 underwater god rays。；气泡不一定直接画圆点，也可以作为折射扰动层影响背后的水面和光照。
 
 **学习动作**
 
@@ -1352,17 +1352,13 @@ Underwater Sun Rays 是一个程序化水体或海面效果。代码结构属于
 
 **对照阅读**
 
-#981 Storm in a teacup / 程序化水体或海面效果、#858 Beneath the Sea / 程序化水体或海面效果、#977 Submerge / 水下氛围 shader、#983 anime water splash FX / 程序化水体或海面效果
+#981 Storm in a teacup / 程序化水体或海面效果、#858 Beneath the Sea / 程序化水体或海面效果、#983 anime water splash FX / 程序化水体或海面效果、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000134-tdlXDM-Underwater_Sun_Rays/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 bubble、fbm、getNormal、hash、lightShafts、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 光束是屏幕空间近似，不会根据水面几何真实遮挡或体积散射。
+- 气泡层主要是视觉扰动，不是粒子系统，也没有真实上浮轨迹模拟。
+- 水面法线是轻量近似，适合这类柔和场景，不适合近距离写实水面。
 
 ### #858 Beneath the Sea / 程序化水体或海面效果
 
@@ -1394,7 +1390,7 @@ Beneath the Sea 是一个程序化水体或海面效果。代码结构属于 sin
 
 **对照阅读**
 
-#775 Underwater Sun Rays / 程序化水体或海面效果、#981 Storm in a teacup / 程序化水体或海面效果、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#489 Frozen Lake / 平面冰湖 shader
+#775 Underwater Sun Rays / 水下仰视场景 shader、#981 Storm in a teacup / 程序化水体或海面效果、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#489 Frozen Lake / 平面冰湖 shader
 
 **边界与注意**
 
@@ -1474,7 +1470,7 @@ Beneath the Sea 是一个程序化水体或海面效果。代码结构属于 sin
 
 **对照阅读**
 
-#983 anime water splash FX / 程序化水体或海面效果、#981 Storm in a teacup / 程序化水体或海面效果、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...
+#983 anime water splash FX / 程序化水体或海面效果、#775 Underwater Sun Rays / 水下仰视场景 shader、#981 Storm in a teacup / 程序化水体或海面效果、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...
 
 **边界与注意**
 
@@ -1512,7 +1508,7 @@ Storm in a teacup 是一个程序化水体或海面效果。代码结构属于 s
 
 **对照阅读**
 
-#775 Underwater Sun Rays / 程序化水体或海面效果、#858 Beneath the Sea / 程序化水体或海面效果、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#977 Submerge / 水下氛围 shader
+#775 Underwater Sun Rays / 水下仰视场景 shader、#858 Beneath the Sea / 程序化水体或海面效果、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#977 Submerge / 水下氛围 shader
 
 **边界与注意**
 
@@ -1566,27 +1562,27 @@ A river 是一个程序化水体或海面效果。代码结构属于 single imag
 
 补写时先打开本地 GLSL 和预览结果，重点 核对 intersect、mainImage、map、norm、rand、water 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
-### #850 Noise animation - Watery / 程序化水体或海面效果
+### #850 Noise animation - Watery / 域旋转 ridged fbm 动画 shader
 
 - 原站：https://www.shadertoy.com/view/MssSRS
 - 深读：[doc](../../../deep-generated/shaders/MssSRS-Noise_animation_-_Watery.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_domain_rotated_ridged_fbm_deep）
 - 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、fBM_多层噪声、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Noise animation - Watery 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 fbm、mainImage、makem2、noise 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个域旋转 ridged fbm 动画 shader。它用噪声纹理作为基础随机源，先通过 ridged fbm 计算局部旋转强度，再结合极角把坐标空间扭成旋涡状；随后在扭曲坐标中再次采样 ridged fbm，并用径向权重、正弦波带和 reciprocal 调色生成明亮的蓝色液态光纹。 在学习地图里，它是“坐标域比颜色更重要”的代表案例。画面看起来像复杂流体，其实关键不是粒子或流体模拟，而是两阶段噪声：第一次改坐标，第二次取颜色。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；texture-sampling: texture / media sampling。 - GLSL 行数：59 - GLSL 字节数：1527 - 主要函数名：fbm, mainImage, makem2, noise - bufferReads: 0 - textureSamples: 1 - loops: 1 - noiseMentions: 10 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/0c7bf5fe9462d5bffbd11126e82908e39be3ce56220d900f633d58fb432e56f5.png | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 fbm、mainImage、makem2、noise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+noise 函数非常短： 这里没有 hash，也没有插值噪声实现，所有基础随机性来自噪声纹理。x*.01 让纹理采样尺度很大，因此单次 noise 变化比较缓慢。 fbm 使用的是 turbulent / ridged 风格： abs((noise-0.5)*2.) 会把噪声围绕 0.5 折叠成脊状结构，暗谷和亮峰的关系被翻转，纹理更像火焰、云隙、液体高光，而不是普通柔和噪声。每一层后坐标乘 2 增加频率，再乘固定旋转矩阵 m2，减少各 octave 方向完全重合造成的格状感。 主函数先得到居中坐标 p，并保存原始坐标 bp 用于后面的径向权重。默认情况下： 这会把采样区域移到噪声纹理的另一个位置，避免图案中心刚好落在对称点。然后先计算一次低频 fbm： rb 不是最终颜色，而是域旋转的控制量。接下来： 这里的旋转角由两部分组成：rb*.2 是局部噪声扰动，atan(p.y,p.x) 是基于极角的全局旋转。后者会让不同方向的坐标天然带有旋涡感，前者则破坏过于规则的圆形结构。坐标旋转以后，再做第二次 fbm： 这次 rz 才用于着色。它继续被两个因子调制：dot(bp*5.,bp)+.5 让原始屏幕空间的半径参与亮度变化，sin(p.x*.5+time*4.)*1.5 加入一条随时间推进的波带。最后： 这是画面出现强烈白蓝光带的原因。分母 .1-rz 接近 0 时颜色会被急剧放大，形成高亮细丝；sqrt(abs(col)) 把暗部提亮，同时避免负值导致直接崩坏。这个调色方式很激进，但很适合能量流、液态光、云雾裂缝。
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把外部纹理/音频/视频等输入当作可替换资源层。；水体与海面：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。；技术实现/几何生成/SDF_Raymarching
+先用一张低频噪声图改坐标，再采样另一层噪声，是液体/云雾/能量效果的通用套路。；ridged fbm 适合做光带、裂纹、云隙和液体高光，比普通 fbm 更有脊线结构。；atan 极角可以用极少代码给抽象纹理添加旋涡方向性。；reciprocal 调色能快速产生发光丝，但要配合 tone map、clamp 或后处理控制爆亮。；保留原始坐标 bp 作为权重，可以在域扭曲后仍然按屏幕位置调节亮度。
 
 **学习动作**
 
@@ -1596,17 +1592,13 @@ Noise animation - Watery 是一个程序化水体或海面效果。代码结构�
 
 **对照阅读**
 
-#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#858 Beneath the Sea / 程序化水体或海面效果、#489 Frozen Lake / 平面冰湖 shader、#983 anime water splash FX / 程序化水体或海面效果
+#775 Underwater Sun Rays / 水下仰视场景 shader、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#489 Frozen Lake / 平面冰湖 shader、#858 Beneath the Sea / 程序化水体或海面效果
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000126-MssSRS-Noise_animation_-_Watery/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 fbm、mainImage、makem2、noise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 依赖噪声纹理，本地数据库和前端预览要保证 iChannel0 正确绑定。
+- 它是抽象 watery/noise animation，不是具体水体、海面或流体求解。
+- reciprocal 调色数值很激进，在不同色彩管线或 HDR 输出里需要重新校准。
 
 ### #905 Water / 程序化水体或海面效果
 
@@ -1638,7 +1630,7 @@ Water 是一个程序化水体或海面效果。代码结构属于 single image 
 
 **对照阅读**
 
-#850 Noise animation - Watery / 程序化水体或海面效果、#849 A river / 程序化水体或海面效果、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...
+#849 A river / 程序化水体或海面效果、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#977 Submerge / 水下氛围 shader
 
 **边界与注意**
 
@@ -1650,27 +1642,27 @@ Water 是一个程序化水体或海面效果。代码结构属于 single image 
 
 补写时先打开本地 GLSL 和预览结果，重点 核对 col、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
-### #747 crumpledWave / 程序化水体或海面效果
+### #747 crumpledWave / 极简坐标反馈 shader
 
 - 原站：https://www.shadertoy.com/view/3ttSzr
 - 深读：[doc](../../../deep-generated/shaders/3ttSzr-crumpledWave.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：1 / 案例，优先级 82
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_iterative_sine_crumple_deep）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-crumpledWave 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个极简坐标反馈 shader。它在七次循环中不断用正弦乘积改写 uv.y，并让后续高频正弦读取已经变形的坐标，从而产生密集褶皱和水幕般的折叠感。最终把变形后的 uv.y 直接映射到 RGB 偏移，形成从深蓝到青白的层次。 在学习地图里，它是“短代码也能产生丰富图案”的案例。它不教复杂水体，而教一个重要思想：对坐标场反复做非线性扰动，比单纯叠加颜色函数更容易产生有机结构。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：basic-fragment-shader: 基础片元着色。 - GLSL 行数：18 - GLSL 字节数：500 - 主要函数名：mainImage - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+源码从标准屏幕归一化开始： 这里用较短边归一化，所以横竖屏下图案比例比较稳定。接着进入唯一的核心循环： i * 0.1 / i 会约掉，实际振幅恒定为 0.1。真正变化的是频率：uv.x * i * i 和 uv.y * i * i 让第 1 到第 7 层的正弦频率按平方增长。低频层决定大起伏，高频层制造密集褶皱。 关键是第二个 sin 使用了正在被更新的 uv.y。循环第 2 层看到的 uv.y 已经不是原始坐标，而是第 1 层扰动后的结果；第 7 层看到的是前面所有扰动叠加后的坐标。这个反馈让图案不只是几层正弦相加，而是后续频率被前面的位移扭曲，形成更像揉皱、折叠、液面压缩的纹理。 颜色映射也极简： 最终 uv.y 同时扮演高度、亮度和颜色索引。蓝色通道整体偏高，所以画面偏蓝；绿色比红色更早变亮，形成青色高光；当多个通道超过显示范围时，输出被屏幕端钳制成白青色。下方 uv.y 较低，红绿蓝都变暗，于是出现深蓝到黑色的底部。 这里没有显式抗锯齿、gamma、tone map 或 clamp。视觉成立主要靠连续正弦函数和颜色溢出后的自然钳制。
 
 **独特亮点**
 
-保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；水体与海面：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/Value_Perlin_Simplex 噪声
+在循环中直接改写坐标，可以用很少代码制造非线性褶皱。；频率按 i*i 增长时，图案会快速获得细节密度。；用同一个标量驱动 RGB 三个偏移，可以快速得到统一色调的抽象图案。；对水、冰、能量幕、山脉剪影等非写实背景，这种方法比完整物理模型更轻。
 
 **学习动作**
 
@@ -1680,14 +1672,10 @@ crumpledWave 是一个程序化水体或海面效果。代码结构属于 single
 
 **对照阅读**
 
-#715 Foamy water / 低成本 2D 水面泡沫纹理、#56 Tileable Water Caustic / 极简可平铺水下焦散 shader、#907 Wind Waker Ocean / 程序化水体或海面效果、#27 Very fast procedural ocean / 追求速度的程序海面 shader
+#56 Tileable Water Caustic / 极简可平铺水下焦散 shader、#850 Noise animation - Watery / 域旋转 ridged fbm 动画 shader、#27 Very fast procedural ocean / 追求速度的程序海面 shader、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000138-3ttSzr-crumpledWave/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 它不是水体模拟，没有法线、反射、折射、阴影或真实波速。
+- 颜色依赖输出钳制，移植到 HDR 或后处理管线时需要重新调色。
+- 没有抗锯齿和频率限制，高分辨率或大幅改参时可能出现闪烁和摩尔纹。

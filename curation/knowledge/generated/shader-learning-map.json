@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T14:32:12.258Z",
+  "generated_at": "2026-07-07T14:37:31.546Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -100592,17 +100592,21 @@
       "sequence": 747,
       "id": "3ttSzr",
       "name": "crumpledWave",
-      "zh_subtitle": "程序化水体或海面效果",
+      "zh_subtitle": "极简坐标反馈 shader",
       "author": "nasana",
       "source_url": "https://www.shadertoy.com/view/3ttSzr",
       "document_path": "curation/deep-generated/shaders/3ttSzr-crumpledWave.md",
       "likes": 138,
       "topics": [
         "shader-fundamentals",
-        "raymarching-sdf",
+        "fractal-folding",
         "water-terrain-nature",
         "lighting-materials",
-        "texture-media"
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "natural.water-ocean",
       "primary_chapter_title": "水体与海面",
@@ -100619,12 +100623,12 @@
       "difficulty": 1,
       "role": "case-study",
       "priority": 82,
-      "why_learn": "crumpledWave 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。",
+      "why_learn": "一个极简坐标反馈 shader。它在七次循环中不断用正弦乘积改写 uv.y，并让后续高频正弦读取已经变形的坐标，从而产生密集褶皱和水幕般的折叠感。最终把变形后的 uv.y 直接映射到 RGB 偏移，形成从深蓝到青白的层次。 在学习地图里，它是“短代码也能产生丰富图案”的案例。它不教复杂水体，而教一个重要思想：对坐标场反复做非线性扰动，比单纯叠加颜色函数更容…",
       "key_takeaways": [
-        "保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。",
-        "水体与海面：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声"
+        "在循环中直接改写坐标，可以用很少代码制造非线性褶皱。",
+        "频率按 i*i 增长时，图案会快速获得细节密度。",
+        "用同一个标量驱动 RGB 三个偏移，可以快速得到统一色调的抽象图案。",
+        "对水、冰、能量幕、山脉剪影等非写实背景，这种方法比完整物理模型更轻。"
       ],
       "prerequisites": [
         "噪声/fBM",
@@ -100647,6 +100651,16 @@
       "evidence": {
         "score_signals": [
           {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
             "chapter": "natural.water-ocean",
             "score": 8,
             "reason": "水体/地形 topic"
@@ -100662,16 +100676,6 @@
             "reason": "文本强调水体"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
-          },
-          {
             "chapter": "foundation.hash-random-noise",
             "score": 12,
             "reason": "技术是程序信号"
@@ -100682,36 +100686,36 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "foundation.coordinates-color",
-            "score": 16,
-            "reason": "基础 shader topic"
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "分形/折叠 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 8,
+            "reason": "重复几何 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
           },
           {
             "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
             "score": 10,
-            "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
-          },
-          {
-            "chapter": "natural.terrain-landscape",
-            "score": 10,
-            "reason": "自然场景 topic"
+            "reason": "多 pass/反馈 topic"
           }
         ],
         "manual_reasons": [
           "18 行 crumpled wave 短样本",
           "用极少表达式做水波/褶皱观感，价值在观察压缩写法和简单水纹变化"
         ],
-        "summary_excerpt": "crumpledWave 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个极简坐标反馈 shader。它在七次循环中不断用正弦乘积改写 uv.y，并让后续高频正弦读取已经变形的坐标，从而产生密集褶皱和水幕般的折叠感。最终把变形后的 uv.y 直接映射到 RGB 偏移，形成从深蓝到青白的层次。 在学习地图里，它是“短代码也能产生丰富图案”的案例。它不教复杂水体，而教一个重要思想：对坐标场反复做非线性扰动，比单纯叠加颜色函数更容易产生有机结构。"
       }
     },
     {
@@ -103461,15 +103465,18 @@
       "sequence": 768,
       "id": "4tXXRn",
       "name": "Flame in the wind",
-      "zh_subtitle": "火焰、能量或发光体效果",
+      "zh_subtitle": "低成本程序火焰 shader",
       "author": "kuvkar",
       "source_url": "https://www.shadertoy.com/view/4tXXRn",
       "document_path": "curation/deep-generated/shaders/4tXXRn-Flame_in_the_wind.md",
       "likes": 135,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
-        "lighting-materials",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "simulation-fluid",
         "space-energy",
         "texture-media"
       ],
@@ -103488,12 +103495,12 @@
       "difficulty": 2,
       "role": "case-study",
       "priority": 88,
-      "why_learn": "Flame in the wind 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果…",
+      "why_learn": "一个低成本程序火焰 shader。它用噪声纹理构造三层 fbm，让火焰高度和火舌轮廓随时间变化；再用基于噪声的坐标旋转制造风吹弯曲；火焰主体由横向距离场、smoothstep 高度裁切和幂函数亮度曲线组成。颜色上用白黄核心、红橙外焰、底部蓝焰和背景光晕共同塑造热感。 在学习地图里，它是“先做对轮廓和透明度，再补扰动和发光”的好例子。它没有真实流体，但把火焰…",
       "key_takeaways": [
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "把外部纹理/音频/视频等输入当作可替换资源层。",
-        "火焰、极光、闪电、等离子与能量线：学习发光介质、曲线路径、强高光、黑体色和抽象能量效果。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "用纹理噪声快速搭建 fbm，可以把学习重点放在形状设计上。",
+        "用噪声控制坐标旋转，比直接水平偏移更容易得到卷动、扭动的火舌轮廓。",
+        "火焰轮廓可以先从一维横向距离开始，再用高度 mask 裁切，而不必一开始写复杂 2D SDF。",
+        "alpha、颜色和亮度共用同一个火焰标量场，可以自然保证边缘透明、中心高亮。"
       ],
       "prerequisites": [
         "噪声/fBM",
@@ -103548,6 +103555,11 @@
           },
           {
             "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
             "score": 8,
             "reason": "能量效果 topic"
           },
@@ -103575,18 +103587,13 @@
             "chapter": "systems.texture-media",
             "score": 14,
             "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "输入类型 texture"
           }
         ],
         "manual_reasons": [
           "风中火焰噪声纹理",
           "fbm/rand/rotz 和少量纹理采样生成火焰形变与热色，适合火焰基础材质观察"
         ],
-        "summary_excerpt": "Flame in the wind 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个低成本程序火焰 shader。它用噪声纹理构造三层 fbm，让火焰高度和火舌轮廓随时间变化；再用基于噪声的坐标旋转制造风吹弯曲；火焰主体由横向距离场、smoothstep 高度裁切和幂函数亮度曲线组成。颜色上用白黄核心、红橙外焰、底部蓝焰和背景光晕共同塑造热感。 在学习地图里，它是“先做对轮廓和透明度，再补扰动和发光”的好例子。它没有真实流体，但把火焰最重要的视觉线索拆成了几个清楚模块：形状、摆动、颜色、alpha、halo、grain。"
       }
     },
     {
@@ -104453,17 +104460,20 @@
       "sequence": 775,
       "id": "tdlXDM",
       "name": "Underwater Sun Rays",
-      "zh_subtitle": "程序化水体或海面效果",
+      "zh_subtitle": "水下仰视场景 shader",
       "author": "greenbird10",
       "source_url": "https://www.shadertoy.com/view/tdlXDM",
       "document_path": "curation/deep-generated/shaders/tdlXDM-Underwater_Sun_Rays.md",
       "likes": 134,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
+        "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
+        "simulation-fluid",
         "patterns-geometry",
         "texture-media",
         "visual-composition"
@@ -104485,11 +104495,12 @@
       "difficulty": 3,
       "role": "core",
       "priority": 90,
-      "why_learn": "Underwater Sun Rays 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading、postprocess / screen filter。它基本…",
+      "why_learn": "一个水下仰视场景 shader。它用程序波形高度场表示水面，通过二分式 raymarch 找到水面交点，再用近似法线、折射项和高光模拟水波聚光；屏幕空间 fbm 负责柔软光束，气泡函数负责局部折射扰动，最终用青蓝色调和暗角组织成完整的 underwater mood。 在学习地图里，它是“水体效果不是一个算法，而是一组层”的案例。水面、光束、气泡、调色分别…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "把最终调色、暗角、bloom、gamma 等放在末端 pass。"
+        "水面可以先作为高度场求交，不一定写成完整三维 SDF。",
+        "对高度场求交时，二分查找比 sphere tracing 更容易稳定。",
+        "用两组相反方向的波叠加，可以避免水面运动显得单向和机械。",
+        "屏幕空间 fbm 光束适合做廉价 underwater god rays。"
       ],
       "prerequisites": [
         "噪声/fBM",
@@ -104562,26 +104573,26 @@
             "reason": "文本强调后处理"
           },
           {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
             "chapter": "natural.water-ocean",
             "score": 8,
             "reason": "水体/地形 topic"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 22,
-            "reason": "主分类是水体"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 14,
-            "reason": "文本强调水体"
           }
         ],
         "manual_reasons": [
           "水下阳光光束与气泡",
           "noise/fbm、bubble、lightShafts 和 raymarch 组合水下波纹、体积光柱与暗角后期"
         ],
-        "summary_excerpt": "Underwater Sun Rays 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个水下仰视场景 shader。它用程序波形高度场表示水面，通过二分式 raymarch 找到水面交点，再用近似法线、折射项和高光模拟水波聚光；屏幕空间 fbm 负责柔软光束，气泡函数负责局部折射扰动，最终用青蓝色调和暗角组织成完整的 underwater mood。 在学习地图里，它是“水体效果不是一个算法，而是一组层”的案例。水面、光束、气泡、调色分别很简单，但它们各自贡献不同视觉线索，组合后才像一张完整水下画面。"
       }
     },
     {
@@ -108184,9 +108195,8 @@
         "把单层 noise 叠成 fBM",
         "用噪声驱动颜色、法线或位移"
       ],
-      "visual_category": "主分类/抽象与图案/噪声纹理",
+      "visual_category": "主分类/抽象与图案/几何阵列",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览"
@@ -108226,16 +108236,6 @@
             "reason": "文本强调性能/短代码"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "foundation.coordinates-color",
-            "score": 16,
-            "reason": "基础 shader topic"
-          },
-          {
             "chapter": "foundation.shaping-2d",
             "score": 6,
             "reason": "基础形状 topic"
@@ -108244,6 +108244,16 @@
             "chapter": "foundation.shaping-2d",
             "score": 8,
             "reason": "图案几何 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 10,
+            "reason": "主分类是图案几何"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
           },
           {
             "chapter": "material.normals-shadows-ao",
@@ -108996,13 +109006,14 @@
         "把单层 noise 叠成 fBM",
         "用噪声驱动颜色、法线或位移"
       ],
-      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/程序信号/Voronoi_Cellular",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
@@ -109050,6 +109061,16 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "主分类是有机/半透明材质"
+          },
+          {
             "chapter": "foundation.shaping-2d",
             "score": 6,
             "reason": "基础形状 topic"
@@ -109058,16 +109079,6 @@
             "chapter": "foundation.shaping-2d",
             "score": 8,
             "reason": "图案几何 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 10,
-            "reason": "主分类是图案几何"
-          },
-          {
-            "chapter": "foundation.coordinates-color",
-            "score": 16,
-            "reason": "基础 shader topic"
           }
         ],
         "manual_reasons": [
@@ -110380,32 +110391,20 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/抽象与图案/分形",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
+        "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "分形/折叠 topic"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "主分类是分形"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 20,
-            "reason": "技术是分形/折叠"
-          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
@@ -110432,6 +110431,16 @@
             "reason": "文本强调调色/颜色函数"
           },
           {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "分形/折叠 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 20,
+            "reason": "技术是分形/折叠"
+          },
+          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -110442,14 +110451,19 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
+            "chapter": "geometry.heightfield-tracing",
+            "score": 22,
+            "reason": "技术是高度场追踪"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 4,
+            "reason": "纹理/媒体 topic"
           }
         ],
         "manual_reasons": [
@@ -111460,10 +111474,14 @@
       "visual_category": "主分类/抽象与图案/噪声纹理",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/音视频与输入/纹理采样",
+        "技术实现/后处理/色调映射",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
@@ -111496,19 +111514,14 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
-          },
-          {
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
           },
           {
             "chapter": "natural.clouds-fog-volume",
@@ -111522,13 +111535,18 @@
           },
           {
             "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
             "score": 14,
             "reason": "文本强调光学透明"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
           }
         ],
         "manual_reasons": [
@@ -114685,18 +114703,23 @@
       "sequence": 850,
       "id": "MssSRS",
       "name": "Noise animation - Watery",
-      "zh_subtitle": "程序化水体或海面效果",
+      "zh_subtitle": "域旋转 ridged fbm 动画 shader",
       "author": "nimitz",
       "source_url": "https://www.shadertoy.com/view/MssSRS",
       "document_path": "curation/deep-generated/shaders/MssSRS-Noise_animation_-_Watery.md",
       "likes": 126,
       "topics": [
-        "raymarching-sdf",
+        "shader-fundamentals",
         "procedural-noise",
+        "fractal-folding",
+        "volumetric-clouds",
         "water-terrain-nature",
-        "lighting-materials",
+        "postprocessing",
+        "simulation-fluid",
         "patterns-geometry",
-        "texture-media"
+        "space-energy",
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "natural.water-ocean",
       "primary_chapter_title": "水体与海面",
@@ -114713,12 +114736,12 @@
       "difficulty": 1,
       "role": "case-study",
       "priority": 84,
-      "why_learn": "Noise animation - Watery 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始…",
+      "why_learn": "一个域旋转 ridged fbm 动画 shader。它用噪声纹理作为基础随机源，先通过 ridged fbm 计算局部旋转强度，再结合极角把坐标空间扭成旋涡状；随后在扭曲坐标中再次采样 ridged fbm，并用径向权重、正弦波带和 reciprocal 调色生成明亮的蓝色液态光纹。 在学习地图里，它是“坐标域比颜色更重要”的代表案例。画面看起来像复杂流…",
       "key_takeaways": [
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "把外部纹理/音频/视频等输入当作可替换资源层。",
-        "水体与海面：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "先用一张低频噪声图改坐标，再采样另一层噪声，是液体/云雾/能量效果的通用套路。",
+        "ridged fbm 适合做光带、裂纹、云隙和液体高光，比普通 fbm 更有脊线结构。",
+        "atan 极角可以用极少代码给抽象纹理添加旋涡方向性。",
+        "reciprocal 调色能快速产生发光丝，但要配合 tone map、clamp 或后处理控制爆亮。"
       ],
       "prerequisites": [
         "噪声/fBM",
@@ -114773,6 +114796,16 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
             "chapter": "material.transparency-sss",
             "score": 16,
             "reason": "主分类是有机/半透明材质"
@@ -114781,11 +114814,6 @@
             "chapter": "material.transparency-sss",
             "score": 20,
             "reason": "技术是次表面散射"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "文本强调半透明/SSS"
           },
           {
             "chapter": "systems.texture-media",
@@ -114801,18 +114829,13 @@
             "chapter": "systems.texture-media",
             "score": 14,
             "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "输入类型 texture"
           }
         ],
         "manual_reasons": [
           "watery 噪声动画",
           "fbm、makem2 和纹理噪声生成水感流动纹理，适合水面路线的低成本 procedural 纹理样本"
         ],
-        "summary_excerpt": "Noise animation - Watery 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个域旋转 ridged fbm 动画 shader。它用噪声纹理作为基础随机源，先通过 ridged fbm 计算局部旋转强度，再结合极角把坐标空间扭成旋涡状；随后在扭曲坐标中再次采样 ridged fbm，并用径向权重、正弦波带和 reciprocal 调色生成明亮的蓝色液态光纹。 在学习地图里，它是“坐标域比颜色更重要”的代表案例。画面看起来像复杂流体，其实关键不是粒子或流体模拟，而是两阶段噪声：第一次改坐标，第二次取颜色。"
       }
     },
     {

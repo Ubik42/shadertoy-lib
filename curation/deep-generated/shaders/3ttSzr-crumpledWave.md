@@ -8,68 +8,79 @@ source_url: https://www.shadertoy.com/view/3ttSzr
 local_folder: assets/love-top-1000/000138-3ttSzr-crumpledWave
 thumbnail: assets/love-top-1000/000138-3ttSzr-crumpledWave/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/3ttSzr-crumpledWave.md
+deep_status: reviewed_visual_and_code_iterative_sine_crumple_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：crumpledWave 主要归入 water-ocean: 水体 / 海面。
+缩略图像一层被揉皱的蓝色水幕或冰状山脊：上方亮到接近白青色，中段是高饱和蓝色褶皱，下方逐渐压成深蓝和黑色。画面给人的第一感觉像水波，但源码并没有水面求交、法线、反射、噪声或光照。它更准确的分类是“极简迭代坐标形变生成的波状褶皱”。
 
-原始标签包括：cineshader。
+这个 shader 的独特价值在于非常短。18 行左右的代码，没有资源输入，没有工具函数，只靠一个循环不断改写 `uv.y`，就得到类似水、冰、纸张褶皱、山脉剪影的图案。它适合放在“短 shader 的坐标反馈”章节，用来说明：复杂视觉不一定来自复杂函数，也可能来自简单公式反复作用于坐标本身。
 
-原始描述线索：https://twitter.com/nasana_x
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它不是物理水体案例，不应该和 Seascape、透明水面、折射水下场景放在同一个学习点里。它更适合帮助学习者建立“domain deformation / coordinate feedback”的直觉。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+源码从标准屏幕归一化开始：
 
-主要技术归类为：basic-fragment-shader: 基础片元着色。
+```glsl
+vec2 uv = (2.0 * fragCoord - iResolution.xy) / min(iResolution.x, iResolution.y);
+```
 
-- GLSL 行数：18
-- GLSL 字节数：500
-- 主要函数名：`mainImage`
+这里用较短边归一化，所以横竖屏下图案比例比较稳定。接着进入唯一的核心循环：
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+```glsl
+for(float i = 1.0; i < 8.0; i++){
+    uv.y += i * 0.1 / i *
+      sin(uv.x * i * i + iTime * 0.5) *
+      sin(uv.y * i * i + iTime * 0.5);
+}
+```
 
-Pass 结构如下：
+`i * 0.1 / i` 会约掉，实际振幅恒定为 `0.1`。真正变化的是频率：`uv.x * i * i` 和 `uv.y * i * i` 让第 1 到第 7 层的正弦频率按平方增长。低频层决定大起伏，高频层制造密集褶皱。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+关键是第二个 `sin` 使用了正在被更新的 `uv.y`。循环第 2 层看到的 `uv.y` 已经不是原始坐标，而是第 1 层扰动后的结果；第 7 层看到的是前面所有扰动叠加后的坐标。这个反馈让图案不只是几层正弦相加，而是后续频率被前面的位移扭曲，形成更像揉皱、折叠、液面压缩的纹理。
+
+颜色映射也极简：
+
+```glsl
+col.r = uv.y - 0.1;
+col.g = uv.y + 0.3;
+col.b = uv.y + 0.95;
+```
+
+最终 `uv.y` 同时扮演高度、亮度和颜色索引。蓝色通道整体偏高，所以画面偏蓝；绿色比红色更早变亮，形成青色高光；当多个通道超过显示范围时，输出被屏幕端钳制成白青色。下方 `uv.y` 较低，红绿蓝都变暗，于是出现深蓝到黑色的底部。
+
+这里没有显式抗锯齿、gamma、tone map 或 clamp。视觉成立主要靠连续正弦函数和颜色溢出后的自然钳制。
 
 ## 重写简介
 
-crumpledWave 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个极简坐标反馈 shader。它在七次循环中不断用正弦乘积改写 `uv.y`，并让后续高频正弦读取已经变形的坐标，从而产生密集褶皱和水幕般的折叠感。最终把变形后的 `uv.y` 直接映射到 RGB 偏移，形成从深蓝到青白的层次。
+
+在学习地图里，它是“短代码也能产生丰富图案”的案例。它不教复杂水体，而教一个重要思想：对坐标场反复做非线性扰动，比单纯叠加颜色函数更容易产生有机结构。
+
+## 教学拆解
+
+建议按四步读：
+
+1. 先确认归一化坐标。`min(iResolution.x, iResolution.y)` 保持了画面比例。
+2. 再把 `i * 0.1 / i` 简化成 `0.1`，避免被表面公式干扰。
+3. 再观察 `i*i` 频率增长。每一层频率越来越高，但振幅不变。
+4. 最后注意 `uv.y` 在循环内被立即写回。这个反馈是褶皱感的来源。
+
+练习时可以把循环上限从 8 改成 2、4、6、8，逐步看褶皱如何增加；也可以把第二个 `sin(uv.y * i * i...)` 改成 `sin(originalY * i * i...)`，比较“反馈扰动”和“普通叠加”的差异。
 
 ## 可复用技巧
 
-- 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。
+- 在循环中直接改写坐标，可以用很少代码制造非线性褶皱。
+- 频率按 `i*i` 增长时，图案会快速获得细节密度。
+- 用同一个标量驱动 RGB 三个偏移，可以快速得到统一色调的抽象图案。
+- 对水、冰、能量幕、山脉剪影等非写实背景，这种方法比完整物理模型更轻。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000138-3ttSzr-crumpledWave/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/3ttSzr-crumpledWave.md`
-- Local folder: `assets/love-top-1000/000138-3ttSzr-crumpledWave`
-- Thumbnail: `assets/love-top-1000/000138-3ttSzr-crumpledWave/thumbnail.jpg`
+- 它不是水体模拟，没有法线、反射、折射、阴影或真实波速。
+- 颜色依赖输出钳制，移植到 HDR 或后处理管线时需要重新调色。
+- 没有抗锯齿和频率限制，高分辨率或大幅改参时可能出现闪烁和摩尔纹。
+- 源码未看到明确许可声明，复用前需要单独审查授权。

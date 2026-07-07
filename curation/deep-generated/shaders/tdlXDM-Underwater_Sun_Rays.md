@@ -8,70 +8,91 @@ source_url: https://www.shadertoy.com/view/tdlXDM
 local_folder: assets/love-top-1000/000134-tdlXDM-Underwater_Sun_Rays
 thumbnail: assets/love-top-1000/000134-tdlXDM-Underwater_Sun_Rays/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/tdlXDM-Underwater_Sun_Rays.md
+deep_status: reviewed_visual_and_code_underwater_surface_shafts_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Underwater Sun Rays 主要归入 water-ocean: 水体 / 海面；abstract-pattern: 抽象图案 / 程序纹理。
+缩略图是从水下仰视水面的场景。画面上方是一层起伏水面，左上有强烈的青白色入射光，水体从浅青过渡到深蓝，空间里散布许多小气泡和悬浮微粒。最重要的视觉线索是水面折射后的光束：它不是一根硬边光柱，而是被水波打散成柔软、缓慢变化的亮带。
 
-原始标签包括：waves, light, underwater, bubbles, shafts。
+这个 shader 不是完整海洋渲染，也不是纯后处理滤镜。它把几种技术合在一个单 pass 里：用高度场近似水面，用短步数 raymarch 找到水面命中点，用法线和折射计算水面亮度，再用屏幕空间 fbm 叠加水下光束和气泡扰动。
 
-原始描述线索：My one-week artwork! An underwater scene.
+它适合放在“水体场景的分层构造”章节。学习价值在于看懂一个水下画面可以分成四层：水面几何、表面法线、体积光近似、悬浮气泡。每一层都不是物理上完整的模拟，但组合后能形成可信的水下空间。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+源码声明了 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 许可。它没有外部纹理输入，所有噪声和图案都由 GLSL 生成。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+`hash` 和 `noise` 是基础 2D value noise。`map_octave` 是水面波形的核心，它参考了 Seascape 的 wave octave 思路：先把 `uv` 加上噪声扰动，再旋转坐标，然后在 `sin` 与 `cos` 的绝对值之间混合，最后得到一层有交叉波纹感的高度贡献。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter。
+`map(vec3 p)` 把水面看成一个隐式高度场：
 
-- GLSL 行数：170
-- GLSL 字节数：4764
-- 主要函数名：`bubble`, `fbm`, `getNormal`, `hash`, `lightShafts`, `mainImage`, `map`, `map_octave`, `noise`, `raymarch`
+```glsl
+vec2 uv = p.xz + iTime/2.;
+...
+return val + 3.0 - p.y;
+```
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 4
-- noiseMentions: 13
-- raymarchMentions: 3
-- sdfMentions: 4
-- lightingMentions: 3
-- derivativeMentions: 0
+可以理解为：`p.xz` 决定水面水平位置，多个 octave 叠加出波浪高度，`p.y` 是射线当前高度。函数返回值穿过 0 的位置就是水面边界。代码叠加了两组方向相反、时间相反的波形，让水面不像单向滚动的条纹。
 
-Pass 结构如下：
+`raymarch` 名字叫 raymarch，但更像二分查找水面交点。它在 `l=0` 到 `r=26` 的范围内取中点，检查 `map(ro + rd * mid)` 的符号，然后缩小区间。因为这里的目标是找一张水面高度场的交点，不需要标准 sphere tracing 的 signed distance 步长。16 次迭代已经足够得到稳定的水面边界。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+法线由近似有限差分得到：
+
+```glsl
+float eps = 1./iResolution.x;
+vec3 px = p + vec3(eps, 0, 0);
+vec3 pz = p + vec3(0, 0, eps);
+return normalize(vec3(map(px), eps, map(pz)));
+```
+
+在命中点附近 `map(p)` 接近 0，因此 `map(px)` 和 `map(pz)` 可以近似表示 x/z 方向的高度变化。这个法线不精确，但对于水面漫反射和折射高光已经够用。
+
+主函数里相机在 `ro = vec3(0.,0.,2.)`，射线方向由屏幕坐标压缩后指向 `-z`。`uv += bubble(uv, 12.) + bubble(uv, 24.)` 并不是直接把气泡画上去，而是在气泡格子命中时返回一个小的屏幕空间位移，让水面采样和光线方向发生轻微扰动，因此气泡更像水体里的折射粒子。
+
+水面颜色先在深蓝和青蓝之间按 `diffuse` 混合，再加一个高指数亮斑：
+
+```glsl
+float diffuse = dot(getNormal(hitPos), rd) * 0.5 + 0.5;
+color = mix(seaColor, vec3(15,120,152)/255., diffuse);
+color += pow(diffuse, 12.0);
+```
+
+折射光来自 `refract(hitPos-lightPos, getNormal(hitPos), 0.05)` 和视线方向的点积。它不是严格物理折射，但能把水面法线变化转换成青白色的局部亮带。
+
+`lightShafts` 完全是屏幕空间近似：先把坐标旋转一个角度，再对两组相反时间方向的 fbm 求和，并乘上 x/y 方向的软 mask。这样得到的光束会随时间变化，但不会真正被几何遮挡。最后做简单 tone map 和 vignette，让画面中心更亮、边缘更暗。
 
 ## 重写简介
 
-Underwater Sun Rays 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个水下仰视场景 shader。它用程序波形高度场表示水面，通过二分式 raymarch 找到水面交点，再用近似法线、折射项和高光模拟水波聚光；屏幕空间 fbm 负责柔软光束，气泡函数负责局部折射扰动，最终用青蓝色调和暗角组织成完整的 underwater mood。
+
+在学习地图里，它是“水体效果不是一个算法，而是一组层”的案例。水面、光束、气泡、调色分别很简单，但它们各自贡献不同视觉线索，组合后才像一张完整水下画面。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `map_octave`。理解它如何用三角函数和噪声做出交叉波纹。
+2. 再读 `map`。把 `val + 3.0 - p.y` 看成水面高度场，而不是一般 SDF。
+3. 再读 `raymarch`。重点是它用二分法找高度场交点，不依赖真实距离估计。
+4. 再读 `getNormal`。看懂命中点附近的 `map` 采样如何变成水面法线。
+5. 再读 `lightShafts` 和 `bubble`。它们是屏幕空间层，负责气氛和局部扰动。
+6. 最后读调色、tone map 和 vignette。水下感很大一部分来自色彩空间的统一控制。
+
+练习时可以先关闭 `lightShafts`，只保留水面；再关闭 `bubble`，观察气泡对画面扰动的贡献；最后把 `raymarch` 的 `steps` 从 16 改低，体会交点精度对水面边缘稳定性的影响。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 水面可以先作为高度场求交，不一定写成完整三维 SDF。
+- 对高度场求交时，二分查找比 sphere tracing 更容易稳定。
+- 用两组相反方向的波叠加，可以避免水面运动显得单向和机械。
+- 屏幕空间 fbm 光束适合做廉价 underwater god rays。
+- 气泡不一定直接画圆点，也可以作为折射扰动层影响背后的水面和光照。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000134-tdlXDM-Underwater_Sun_Rays/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/tdlXDM-Underwater_Sun_Rays.md`
-- Local folder: `assets/love-top-1000/000134-tdlXDM-Underwater_Sun_Rays`
-- Thumbnail: `assets/love-top-1000/000134-tdlXDM-Underwater_Sun_Rays/thumbnail.jpg`
+- 光束是屏幕空间近似，不会根据水面几何真实遮挡或体积散射。
+- 气泡层主要是视觉扰动，不是粒子系统，也没有真实上浮轨迹模拟。
+- 水面法线是轻量近似，适合这类柔和场景，不适合近距离写实水面。
+- 许可为 CC BY-NC-SA 3.0，商用或二次分发要按许可规则处理。

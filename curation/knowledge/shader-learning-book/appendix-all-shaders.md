@@ -750,7 +750,7 @@
 | 744 | Flying Centipede / 单 pass 程序生物 shader | SDF 基元、布尔组合与 Raymarching | 5 | reference | 94 | [doc](../../deep-generated/shaders/ttlGR4-Flying_Centipede.md) |
 | 745 | PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整... | PBR、BRDF、粗糙度与金属度 | 5 | reference | 98 | [doc](../../deep-generated/shaders/3tlBW7-PBR_IBL.md) |
 | 746 | One Way Trip / 太空、星云或天体视觉效果 | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 5 | reference | 91 | [doc](../../deep-generated/shaders/WlSSWV-One_Way_Trip.md) |
-| 747 | crumpledWave / 程序化水体或海面效果 | 水体与海面 | 1 | case-study | 82 | [doc](../../deep-generated/shaders/3ttSzr-crumpledWave.md) |
+| 747 | crumpledWave / 极简坐标反馈 shader | 水体与海面 | 1 | case-study | 82 | [doc](../../deep-generated/shaders/3ttSzr-crumpledWave.md) |
 | 748 | Outline #1: Voxel tunnel / live-coding 风格的体素隧道 shader | 体素、网格遍历与离散空间 | 2 | case-study | 87 | [doc](../../deep-generated/shaders/MscBRs-Outline_1_Voxel_tunnel.md) |
 | 749 | Protoplanet / 程序 crater 行星 | 星空、星云、行星与宇宙尺度 | 4 | core | 93 | [doc](../../deep-generated/shaders/XsGBDt-Protoplanet.md) |
 | 750 | Menger Sponge / 标准、清晰、可复用的 Menger Sponge raymar... | 空间重复、镜像、折叠与分形距离估计 | 3 | tutorial | 95 | [doc](../../deep-generated/shaders/4sX3Rn-Menger_Sponge.md) |
@@ -771,14 +771,14 @@
 | 765 | 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader | Shader 内应用、小游戏、GUI 与文字系统 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/Mt2GWD-96-bit_8x12_Font.md) |
 | 766 | The Sanctuary / “氛围音乐驱动视觉”的代表样本 | 音频、鼠标、键盘与交互控制 | 5 | reference | 94 | [doc](../../deep-generated/shaders/4ddfWX-The_Sanctuary.md) |
 | 767 | Fluid solver / 压缩到单 buffer 的流体模拟参考 | 流体、粒子、反应扩散与元胞自动机 | 3 | tutorial | 94 | [doc](../../deep-generated/shaders/XlsBDf-Fluid_solver.md) |
-| 768 | Flame in the wind / 火焰、能量或发光体效果 | 火焰、极光、闪电、等离子与能量线 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/4tXXRn-Flame_in_the_wind.md) |
+| 768 | Flame in the wind / 低成本程序火焰 shader | 火焰、极光、闪电、等离子与能量线 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/4tXXRn-Flame_in_the_wind.md) |
 | 769 | Gravitational waves / 把水波反馈用于引力波视觉化的 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | core | 92 | [doc](../../deep-generated/shaders/ldy3zK-Gravitational_waves.md) |
 | 770 | VOLUMETRIC CLOUD / 教学价值很高的体积云实现 | 云、雾、烟与体积积分 | 5 | tutorial | 97 | [doc](../../deep-generated/shaders/3sffzj-VOLUMETRIC_CLOUD.md) |
 | 771 | Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模... | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 96 | [doc](../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md) |
 | 772 | UI Test 4 / 纯 GLSL 的科幻 HUD 组件库式 shader | Shader 内应用、小游戏、GUI 与文字系统 | 4 | core | 92 | [doc](../../deep-generated/shaders/7t3fzs-UI_Test_4.md) |
 | 773 | grass field with blades / SDF 独立草叶草场 | 地形、山谷、沙漠与自然场景 | 5 | reference | 95 | [doc](../../deep-generated/shaders/dd2cWh-grass_field_with_blades.md) |
 | 774 | Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本 | SDF 基元、布尔组合与 Raymarching | 5 | reference | 95 | [doc](../../deep-generated/shaders/dl2fzz-Extruded_Bauhaus_Truchet_Pattern.md) |
-| 775 | Underwater Sun Rays / 程序化水体或海面效果 | 水体与海面 | 3 | core | 90 | [doc](../../deep-generated/shaders/tdlXDM-Underwater_Sun_Rays.md) |
+| 775 | Underwater Sun Rays / 水下仰视场景 shader | 水体与海面 | 3 | core | 90 | [doc](../../deep-generated/shaders/tdlXDM-Underwater_Sun_Rays.md) |
 | 776 | Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 96 | [doc](../../deep-generated/shaders/Xs3XW4-Commodore_64.md) |
 | 777 | Vein Melter / Vein Melter 相关的程序视觉效果 | 流体、粒子、反应扩散与元胞自动机 | 4 | core | 91 | [doc](../../deep-generated/shaders/Mtc3Dj-Vein_Melter.md) |
 | 778 | The cubitree / 分形方块树 raymarch | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 91 | [doc](../../deep-generated/shaders/4dXSzn-The_cubitree.md) |
@@ -853,7 +853,7 @@
 | 847 | Shadering Chameleon V2.0 / 很完整的 SDF 角色小场景 | SDF 基元、布尔组合与 Raymarching | 5 | reference | 94 | [doc](../../deep-generated/shaders/Msc3z8-Shadering_Chameleon_V2.0.md) |
 | 848 | Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景 | SDF 基元、布尔组合与 Raymarching | 5 | reference | 95 | [doc](../../deep-generated/shaders/4dtGWM-Arlo.md) |
 | 849 | A river / 程序化水体或海面效果 | 水体与海面 | 2 | core | 88 | [doc](../../deep-generated/shaders/MsSGWK-A_river.md) |
-| 850 | Noise animation - Watery / 程序化水体或海面效果 | 水体与海面 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/MssSRS-Noise_animation_-_Watery.md) |
+| 850 | Noise animation - Watery / 域旋转 ridged fbm 动画 shader | 水体与海面 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/MssSRS-Noise_animation_-_Watery.md) |
 | 851 | Ohanami Stipple / 程序化自然地形或植被场景 | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../../deep-generated/shaders/4tVcWR-Ohanami_Stipple.md) |
 | 852 | Glow City / 火焰、能量或发光体效果 | 大型场景组织、材质 ID、模块化与镜头 | 3 | core | 89 | [doc](../../deep-generated/shaders/XlsyWB-Glow_City.md) |
 | 853 | Starship_reentry / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 2 | case-study | 85 | [doc](../../deep-generated/shaders/XX3fDH-Starship_reentry.md) |

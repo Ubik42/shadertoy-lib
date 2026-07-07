@@ -80,13 +80,13 @@
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 44 |
 | 技术实现/程序信号/Hash_随机 | 35 |
 | 技术实现/程序信号/fBM_多层噪声 | 33 |
-| 技术实现/几何生成/SDF_Raymarching | 19 |
-| 技术实现/渲染与材质/法线_阴影_AO | 18 |
+| 技术实现/渲染与材质/法线_阴影_AO | 19 |
+| 技术实现/几何生成/SDF_Raymarching | 18 |
 | 技术实现/程序信号/Voronoi_Cellular | 15 |
+| 技术实现/音视频与输入/纹理采样 | 15 |
 | 技术实现/程序信号/Domain Warping | 14 |
-| 技术实现/音视频与输入/纹理采样 | 14 |
 | 技术实现/运行能力/依赖外部媒体 | 13 |
-| 技术实现/渲染与材质/体积渲染 | 11 |
+| 技术实现/渲染与材质/体积渲染 | 12 |
 | 技术实现/程序信号/分形_空间折叠 | 9 |
 
 ## 技术簇与合并阅读
@@ -944,7 +944,7 @@ Visualizing Curl Noise 是一个“curl 场驱动坐标反馈”的视觉化样�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 94
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_triangle_noise_distribution_deep）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：读 ShaderToy 工程、拆函数与调试、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1138,7 +1138,7 @@ Infinite zoom 可理解为多层 fBm：频率随时间放大，振幅反向衰�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 教程，优先级 92
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_voronoi_metrics_restricted_deep）
-- 技术标签：2D 形状函数、mask 与抗锯齿、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular、可完整预览
+- 技术标签：2D 形状函数、mask 与抗锯齿、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1631,7 +1631,7 @@ Rorschach test 是一个镜像阈值噪声生成墨迹图案的 shader。它用 
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 核心，优先级 89
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_3d_noise_flythrough_cc_by_nc_sa_deep）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
+- 技术标签：SDF 基元、布尔组合与 Raymarching、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、纹理采样、色调映射、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

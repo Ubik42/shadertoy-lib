@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 21，案例 10，进阶 3，封顶 2，教程 2，参考 1
 - 预览能力：完整可预览 38，视觉可预览 1
-- 整理质量：已深读 30，结构化草稿 6，其他生成/未知 3
+- 整理质量：已深读 31，结构化草稿 5，其他生成/未知 3
 
 高频辅助技术：
 
@@ -926,7 +926,7 @@ Image + Common。Common 提供 hash1_2、hash2_2、noise1_2、noise2_2，都是 
 
 **对照阅读**
 
-#176 Sun surface / 太阳表面体积 raymarch shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader、#971 Anatomy of an explosion / 太空、星云或天体视觉效果、#882 Promethean / 火焰、能量或发光体效果
+#768 Flame in the wind / 低成本程序火焰 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader、#971 Anatomy of an explosion / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -1121,27 +1121,27 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 - 亮度主要靠经验公式和 tanh，不具备物理能量守恒。
 - 隧道结构是视觉幻觉式的重复场，几何尺度和曝光绑定很紧。
 
-### #768 Flame in the wind / 火焰、能量或发光体效果
+### #768 Flame in the wind / 低成本程序火焰 shader
 
 - 原站：https://www.shadertoy.com/view/4tXXRn
 - 深读：[doc](../../../deep-generated/shaders/4tXXRn-Flame_in_the_wind.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：2 / 案例，优先级 88
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_wind_flame_texture_fbm_deep）
 - 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、fBM_多层噪声、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Flame in the wind 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 fbm、mainImage、rand、rotz 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个低成本程序火焰 shader。它用噪声纹理构造三层 fbm，让火焰高度和火舌轮廓随时间变化；再用基于噪声的坐标旋转制造风吹弯曲；火焰主体由横向距离场、smoothstep 高度裁切和幂函数亮度曲线组成。颜色上用白黄核心、红橙外焰、底部蓝焰和背景光晕共同塑造热感。 在学习地图里，它是“先做对轮廓和透明度，再补扰动和发光”的好例子。它没有真实流体，但把火焰最重要的视觉线索拆成了几个清楚模块：形状、摆动、颜色、alpha、halo、grain。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：90 - GLSL 字节数：2560 - 主要函数名：fbm, mainImage, rand, rotz - bufferReads: 0 - textureSamples: 3 - loops: 0 - noiseMentions: 7 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 1:texture /media/a/0a40562379b63dfb89227e6d172f39fdce9022cba76623f1054a2c83d6c0ba5d.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 fbm、mainImage、rand、rotz 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+源码只有 90 行，结构非常直接。fbm 并没有自己实现 hash noise，而是对 iChannel1 的噪声纹理做三次采样： 这相当于一个低成本多频噪声：第一层给大形扰动，后两层给细节。因为噪声来自纹理，视觉稳定性和速度都很好，缺点是必须带着这张 noise texture。 mainImage 先把屏幕坐标转到中心坐标，并用宽高比校正 y 轴。_uv 保留原始屏幕空间坐标，uv 则会被后续形变。火焰高度由： 随时间缓慢变化。这里把时间作为噪声坐标，让火焰顶端的截断高度不断抖动，所以火焰不会像静态水滴形。 真正制造风吹火焰的是这一段： 它先从缓慢向上移动的噪声场里取一个扰动值 f，再把当前坐标绕原点旋转。(f - 0.5) 决定旋转方向，1/l 让中心附近的扰动更强，smoothstep(-0.2, .4, _uv.y) 让扰动主要发生在火焰中上段。注意这里不是 uv = rot(...) * uv，而是 uv += rot(...) * uv，所以它像是在原坐标上叠加一份旋转后的坐标，轮廓会被更明显地挤压和弯曲。 火焰轮廓本身非常简单： 这其实只根据横向距离定义宽度，再用高度方向的 smoothstep 裁掉上部。经过 pow(flame, 3.) 后，中心更亮、边缘更暗，形成火焰透明度和亮度一起衰减的效果。底部蓝焰来自 blueflame = pow(flame * .9, 15.0)，高指数让蓝色只留在很窄的高亮底部区域。 颜色层从黄白核心、红色外焰、蓝色底焰依次混合。最后用 fragColor *= flame 和 fragColor.a = flame 把火焰轮廓当作 alpha mask，再把背景…
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把外部纹理/音频/视频等输入当作可替换资源层。；火焰、极光、闪电、等离子与能量线：学习发光介质、曲线路径、强高光、黑体色和抽象能量效果。；技术实现/几何生成/SDF_Raymarching
+用纹理噪声快速搭建 fbm，可以把学习重点放在形状设计上。；用噪声控制坐标旋转，比直接水平偏移更容易得到卷动、扭动的火舌轮廓。；火焰轮廓可以先从一维横向距离开始，再用高度 mask 裁切，而不必一开始写复杂 2D SDF。；alpha、颜色和亮度共用同一个火焰标量场，可以自然保证边缘透明、中心高亮。；独立的 halo 层能显著增强发光体存在感，尤其适合火焰、魔法能量、等离子体等效果。
 
 **学习动作**
 
@@ -1151,17 +1151,13 @@ Flame in the wind 是一个火焰、能量或发光体效果。代码结构属�
 
 **对照阅读**
 
-#971 Anatomy of an explosion / 太空、星云或天体视觉效果、#882 Promethean / 火焰、能量或发光体效果、#876 Bim Boom Bam / Bim Boom Bam 相关的程序视觉效果、#719 Electric Eel Universe / 火焰、能量或发光体效果
+#971 Anatomy of an explosion / 太空、星云或天体视觉效果、#882 Promethean / 火焰、能量或发光体效果、#384 301's Fire Shader - Remix 3 / 短小的 plasma-fire remix shader、#176 Sun surface / 太阳表面体积 raymarch shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000135-4tXXRn-Flame_in_the_wind/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 fbm、mainImage、rand、rotz 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 依赖一张噪声纹理，本地渲染和知识库迁移时必须保留 iChannel1 资源。
+- 它是视觉火焰小品，不模拟烟、热扰动、燃料、浮力或真实流体。
+- 火焰轮廓主要由横向距离生成，形体变化范围有限，适合单束火苗，不适合大面积火海。
 
 ### #798 Disco Sun Vortex / 暖色抽象太阳涡旋
 
@@ -1462,7 +1458,7 @@ Electric Eel Universe 是一个火焰、能量或发光体效果。代码结构�
 
 **对照阅读**
 
-#971 Anatomy of an explosion / 太空、星云或天体视觉效果、#882 Promethean / 火焰、能量或发光体效果、#768 Flame in the wind / 火焰、能量或发光体效果、#176 Sun surface / 太阳表面体积 raymarch shader
+#768 Flame in the wind / 低成本程序火焰 shader、#971 Anatomy of an explosion / 太空、星云或天体视觉效果、#882 Promethean / 火焰、能量或发光体效果、#176 Sun surface / 太阳表面体积 raymarch shader
 
 **边界与注意**
 
@@ -1614,7 +1610,7 @@ Bim Boom Bam 是一个Bim Boom Bam 相关的程序视觉效果。代码结构属
 
 **对照阅读**
 
-#768 Flame in the wind / 火焰、能量或发光体效果、#971 Anatomy of an explosion / 太空、星云或天体视觉效果、#882 Promethean / 火焰、能量或发光体效果、#719 Electric Eel Universe / 火焰、能量或发光体效果
+#971 Anatomy of an explosion / 太空、星云或天体视觉效果、#882 Promethean / 火焰、能量或发光体效果、#768 Flame in the wind / 低成本程序火焰 shader、#719 Electric Eel Universe / 火焰、能量或发光体效果
 
 **边界与注意**
 

@@ -83,16 +83,16 @@
 | 649 | La calanque / 峡湾浅海 raymarch shader | 水体与海面 | 4 | core | 91 | [doc](../../deep-generated/shaders/Mst3Wr-La_calanque.md) |
 | 983 | anime water splash FX / 程序化水体或海面效果 | 水体与海面 | 4 | core | 91 | [doc](../../deep-generated/shaders/wldcW2-anime_water_splash_FX.md) |
 | 337 | Lonely Waters / 轻量程序海洋 shader | 水体与海面 | 3 | core | 90 | [doc](../../deep-generated/shaders/NlKGWK-Lonely_Waters.md) |
-| 775 | Underwater Sun Rays / 程序化水体或海面效果 | 水体与海面 | 3 | core | 90 | [doc](../../deep-generated/shaders/tdlXDM-Underwater_Sun_Rays.md) |
+| 775 | Underwater Sun Rays / 水下仰视场景 shader | 水体与海面 | 3 | core | 90 | [doc](../../deep-generated/shaders/tdlXDM-Underwater_Sun_Rays.md) |
 | 858 | Beneath the Sea / 程序化水体或海面效果 | 水体与海面 | 3 | core | 90 | [doc](../../deep-generated/shaders/4ljXWh-Beneath_the_Sea.md) |
 | 594 | Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh... | 水体与海面 | 4 | core | 90 | [doc](../../deep-generated/shaders/4l2XWh-Cross-Galactic_Ocean.md) |
 | 715 | Foamy water / 低成本 2D 水面泡沫纹理 | 水体与海面 | 2 | tutorial | 89 | [doc](../../deep-generated/shaders/llcXW7-Foamy_water.md) |
 | 981 | Storm in a teacup / 程序化水体或海面效果 | 水体与海面 | 3 | core | 89 | [doc](../../deep-generated/shaders/tsVcWt-Storm_in_a_teacup.md) |
 | 102 | Buoy / 浮标与程序海面的交互渲染器 | 水体与海面 | 4 | core | 89 | [doc](../../deep-generated/shaders/XdsGDB-Buoy.md) |
 | 849 | A river / 程序化水体或海面效果 | 水体与海面 | 2 | core | 88 | [doc](../../deep-generated/shaders/MsSGWK-A_river.md) |
-| 850 | Noise animation - Watery / 程序化水体或海面效果 | 水体与海面 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/MssSRS-Noise_animation_-_Watery.md) |
+| 850 | Noise animation - Watery / 域旋转 ridged fbm 动画 shader | 水体与海面 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/MssSRS-Noise_animation_-_Watery.md) |
 | 905 | Water / 程序化水体或海面效果 | 水体与海面 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/4slGRM-Water.md) |
-| 747 | crumpledWave / 程序化水体或海面效果 | 水体与海面 | 1 | case-study | 82 | [doc](../../deep-generated/shaders/3ttSzr-crumpledWave.md) |
+| 747 | crumpledWave / 极简坐标反馈 shader | 水体与海面 | 1 | case-study | 82 | [doc](../../deep-generated/shaders/3ttSzr-crumpledWave.md) |
 
 ## 4.2 地形、山谷、沙漠与自然场景
 
@@ -348,7 +348,7 @@
 | 437 | Sparks from fire / 纯 2D 火星素材生成 shader | 火焰、极光、闪电、等离子与能量线 | 3 | core | 89 | [doc](../../deep-generated/shaders/wl2Gzc-Sparks_from_fire.md) |
 | 330 | Ball Of Fire / 紧凑的程序火球/日冕 shader | 火焰、极光、闪电、等离子与能量线 | 2 | core | 88 | [doc](../../deep-generated/shaders/lsf3RH-Ball_Of_Fire.md) |
 | 517 | Plasma Waves / 纯 2D 的发光曲线壁纸 shader | 火焰、极光、闪电、等离子与能量线 | 2 | core | 88 | [doc](../../deep-generated/shaders/ltXczj-Plasma_Waves.md) |
-| 768 | Flame in the wind / 火焰、能量或发光体效果 | 火焰、极光、闪电、等离子与能量线 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/4tXXRn-Flame_in_the_wind.md) |
+| 768 | Flame in the wind / 低成本程序火焰 shader | 火焰、极光、闪电、等离子与能量线 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/4tXXRn-Flame_in_the_wind.md) |
 | 288 | 3D Fire [340] / 340 字符级 3D 火焰 raymarch | 火焰、极光、闪电、等离子与能量线 | 3 | case-study | 88 | [doc](../../deep-generated/shaders/3XXSWS-3D_Fire_340_.md) |
 | 361 | electron / 球体内的电子云/等离子体体积效果 | 火焰、极光、闪电、等离子与能量线 | 3 | core | 88 | [doc](../../deep-generated/shaders/MslGRn-electron.md) |
 | 601 | Blue Red Shiny 2 / 极简霓虹隧道 raymarch shader | 火焰、极光、闪电、等离子与能量线 | 3 | core | 88 | [doc](../../deep-generated/shaders/7cjGRR-Blue_Red_Shiny_2.md) |
