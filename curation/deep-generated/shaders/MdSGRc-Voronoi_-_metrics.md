@@ -8,68 +8,85 @@ source_url: https://www.shadertoy.com/view/MdSGRc
 local_folder: assets/love-top-1000/000130-MdSGRc-Voronoi_-_metrics
 thumbnail: assets/love-top-1000/000130-MdSGRc-Voronoi_-_metrics/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/MdSGRc-Voronoi_-_metrics.md
+deep_status: reviewed_visual_and_code_voronoi_metrics_restricted_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Voronoi - metrics 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+缩略图是细胞/石块状 Voronoi 分区。每个 cell 有不同色调和柔和明暗，边界暗而清晰，某些区域呈现近似三角形或菱形的形态，而不是普通圆形距离下的经典 Voronoi 多边形。画面像湿石块、细胞膜或抽象拼贴。
 
-原始标签包括：2d, voronoi, worley。
+这个 shader 的教学重点是“距离度量改变 Voronoi 形状”。同样的随机 feature point，如果使用欧氏距离、曼哈顿距离、三角度量或它们之间的插值，最近点分区的边界会明显变化。画面随时间在不同度量间过渡。
 
-原始描述线索：Changing the distance metric in voronoi patterns to get different shapes
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它适合放在 Voronoi/Worley 基础章节。很多 shader 只把 Voronoi 当一种固定噪声，但这个案例说明 Voronoi 的视觉风格主要由 metric、feature point 动画和 F1/F2 差值共同决定。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+源码有严格的教育用途限制说明。`hash1` 生成 cell 颜色种子，`hash2` 为每个 lattice cell 生成 feature point 的随机偏移。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular。
+`voronoi(x, mode)` 先分解输入坐标：
 
-- GLSL 行数：82
-- GLSL 字节数：2440
-- 主要函数名：`hash1`, `hash2`, `mainImage`, `voronoi`
+```glsl
+vec2 n = floor(x);
+vec2 f = fract(x);
+```
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 2
-- noiseMentions: 3
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+然后扫周围 `[-2,2]` 的 5x5 邻域。普通 Voronoi 常用 3x3 即可，但这里 feature point 会动画，并且不同 metric 可能改变最近关系，所以更保守地扫更大邻域。
 
-Pass 结构如下：
+每个 feature point 先由 hash 生成，再动画：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | - |
+```glsl
+o = 0.5 + 0.5*sin(iTime + 6.2831*o);
+```
+
+`r = g - f + o` 是当前像素到该 feature point 的局部向量。接着计算三种距离：
+
+- `d0`：欧氏距离 `sqrt(dot(r,r))`。
+- `d1`：曼哈顿距离 `abs(r.x)+abs(r.y)`，乘 0.71 做尺度匹配。
+- `d2`：三角度量，用投影和 `step` 构造带三角方向信息的距离。
+
+`mode = mod(iTime/5.0,3.0)` 控制三种距离之间过渡，且用 `smoothstep` 在每段末尾平滑切换。代码通过多次 `mix` 在 `d0/d1/d2` 之间插值。
+
+函数维护最近距离 `m.x`、第二近距离 `m2`、随机颜色种子 `m.y` 和三角度量辅助方向 `m.z`。返回的 `c.w = m2 - m.x` 是 F2-F1 差值，常用于画 Voronoi 边界。
+
+最终着色：
+
+```glsl
+col = 0.5 + 0.5*sin(c.y*2.5 + vec3(...));
+col *= sqrt(clamp(1.0 - c.x, 0, 1));
+col *= ... c.z ...
+col *= 0.4 + 0.6*sqrt(clamp(4.0*c.w, 0, 1));
+```
+
+颜色来自 cell id，亮度受最近距离、三角方向和 F2-F1 边界差影响。边界暗、cell 中心亮，形成石块/细胞质感。
 
 ## 重写简介
 
-Voronoi - metrics 是一个Voronoi - metrics 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个展示 Voronoi 距离度量影响的基础 shader。它在 5x5 邻域中寻找动画 feature point，分别计算欧氏、曼哈顿和三角距离，并随时间在三种 metric 间平滑切换；返回最近距离、cell id、辅助方向和 F2-F1 边界差，再用这些信号生成带明暗和边界的细胞/石块图案。
+
+在学习地图里，它是 Voronoi 学习的关键条目：Voronoi 不只是随机点最近分区，metric 选择会直接改变 cell 的几何语言。
+
+## 教学拆解
+
+建议按五步读：
+
+1. 先读 `floor/fract` 的 lattice 分解。Voronoi 都从当前 cell 和局部坐标开始。
+2. 再读 5x5 邻域。理解为什么需要检查周围 feature point。
+3. 再读 `d0/d1/d2`。同一向量在不同 metric 下距离不同。
+4. 再读最近/第二近更新。`F2-F1` 是边界和裂缝的基础信号。
+5. 最后读着色。cell id、距离、方向和边界差各自贡献不同视觉层。
+
+练习时可以固定 `mode=0/1/2` 分别观察欧氏、曼哈顿和三角度量；再关闭 feature point 动画，理解静态分区；最后只显示 `c.w` 看边界信号。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 改 Voronoi metric 可以得到完全不同的图案风格。
+- F2-F1 是画 cell 边界、裂缝、泡沫膜的常用信号。
+- feature point 动画可让 cell 有流动感，但会增加邻域搜索要求。
+- cell id hash 可直接生成每个 cell 的颜色或材质变化。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000130-MdSGRc-Voronoi_-_metrics/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/MdSGRc-Voronoi_-_metrics.md`
-- Local folder: `assets/love-top-1000/000130-MdSGRc-Voronoi_-_metrics`
-- Thumbnail: `assets/love-top-1000/000130-MdSGRc-Voronoi_-_metrics/thumbnail.jpg`
+- 作者源码声明为教育用途限制，不适合作为自由复用代码直接搬运。
+- 这是 2D Voronoi metric 教学，不包含多 octave Worley、距离场法线或物理材质。
+- 三角度量的 `d.y` 带有定制方向信息，移植时需要理解用途后再改。

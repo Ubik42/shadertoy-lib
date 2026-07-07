@@ -232,12 +232,12 @@
 | 94 | Base warp fBM / domain-warped fBM 基础纹理 | Hash、随机、噪声与 fBM | 2 | tutorial | 95 | [doc](../../deep-generated/shaders/tdG3Rd-Base_warp_fBM.md) |
 | 324 | noise distributions / 随机分布教学 shader | Hash、随机、噪声与 fBM | 2 | tutorial | 95 | [doc](../../deep-generated/shaders/4ssXRX-noise_distributions.md) |
 | 906 | Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果 | Hash、随机、噪声与 fBM | 1 | tutorial | 94 | [doc](../../deep-generated/shaders/ldB3zc-Voronoi_-_smooth.md) |
-| 802 | A faster triangle noise / A faster triangle noise 相关的程序视觉效果 | Hash、随机、噪声与 fBM | 2 | tutorial | 94 | [doc](../../deep-generated/shaders/4t2SDh-A_faster_triangle_noise.md) |
+| 802 | A faster triangle noise / 随机分布可视化 shader | Hash、随机、噪声与 fBM | 2 | tutorial | 94 | [doc](../../deep-generated/shaders/4t2SDh-A_faster_triangle_noise.md) |
 | 403 | Warping - procedural 4 / 经典 2D FBM domain warping 示例 | Hash、随机、噪声与 fBM | 3 | tutorial | 94 | [doc](../../deep-generated/shaders/MdSXzz-Warping_-_procedural_4.md) |
 | 428 | Analytic Normals 3D / 3D value noise 解析法线教学 shader | Hash、随机、噪声与 fBM | 4 | tutorial | 94 | [doc](../../deep-generated/shaders/XttSz2-Analytic_Normals_3D.md) |
 | 791 | Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本 | Hash、随机、噪声与 fBM | 4 | core | 94 | [doc](../../deep-generated/shaders/mlsSWH-Visualizing_Curl_Noise.md) |
 | 279 | Noise animation - Lava / 基于 flow noise 的二维熔岩动画 | Hash、随机、噪声与 fBM | 3 | tutorial | 93 | [doc](../../deep-generated/shaders/lslXRS-Noise_animation_-_Lava.md) |
-| 808 | Voronoi - metrics / Voronoi - metrics 相关的程序视觉效果 | Hash、随机、噪声与 fBM | 1 | tutorial | 92 | [doc](../../deep-generated/shaders/MdSGRc-Voronoi_-_metrics.md) |
+| 808 | Voronoi - metrics / 展示 Voronoi 距离度量影响的基础 shader | Hash、随机、噪声与 fBM | 1 | tutorial | 92 | [doc](../../deep-generated/shaders/MdSGRc-Voronoi_-_metrics.md) |
 | 68 | Noise animation - Electric / 二维电场噪声动画 | Hash、随机、噪声与 fBM | 3 | core | 92 | [doc](../../deep-generated/shaders/ldlXRS-Noise_animation_-_Electric.md) |
 | 441 | Quasi Infinite Zoom Voronoi / Voronoi 版 quasi infinite zoom s... | Hash、随机、噪声与 fBM | 3 | core | 92 | [doc](../../deep-generated/shaders/XlBXWw-Quasi_Infinite_Zoom_Voronoi_.md) |
 | 286 | Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader | Hash、随机、噪声与 fBM | 3 | tutorial | 91 | [doc](../../deep-generated/shaders/MdlXRS-Noise_animation_-_Flow.md) |
@@ -251,7 +251,7 @@
 | 734 | Soap bubbles 2D / 绿色背景上的多层透明肥皂泡 | Hash、随机、噪声与 fBM | 3 | core | 90 | [doc](../../deep-generated/shaders/llsSDf-Soap_bubbles_2D.md) |
 | 634 | Rorschach test / 镜像阈值噪声生成墨迹图案的 shader | Hash、随机、噪声与 fBM | 2 | tutorial | 89 | [doc](../../deep-generated/shaders/Md33zB-Rorschach_test.md) |
 | 412 | Vorocracks marble / Voronoi 裂纹 marble 纹理 | Hash、随机、噪声与 fBM | 3 | core | 89 | [doc](../../deep-generated/shaders/Xs3fR4-Vorocracks_marble.md) |
-| 826 | Noise 3D Fly Through / 以程序几何为核心的三维 shader | Hash、随机、噪声与 fBM | 3 | core | 89 | [doc](../../deep-generated/shaders/4ddXW4-Noise_3D_Fly_Through.md) |
+| 826 | Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader | Hash、随机、噪声与 fBM | 3 | core | 89 | [doc](../../deep-generated/shaders/4ddXW4-Noise_3D_Fly_Through.md) |
 | 235 | Dynamism / “噪声梯度的散度”可视化 shader | Hash、随机、噪声与 fBM | 4 | advanced | 89 | [doc](../../deep-generated/shaders/MtKSWW-Dynamism.md) |
 | 474 | Fractal Tiling / 六层随机 cell tiling | Hash、随机、噪声与 fBM | 1 | tutorial | 88 | [doc](../../deep-generated/shaders/Ml2GWy-Fractal_Tiling.md) |
 | 974 | Noise Holes / Noise Holes 相关的程序视觉效果 | Hash、随机、噪声与 fBM | 2 | tutorial | 88 | [doc](../../deep-generated/shaders/XdyXz3-Noise_Holes.md) |

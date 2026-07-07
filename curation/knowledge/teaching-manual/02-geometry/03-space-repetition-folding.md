@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：已深读 81，结构化草稿 11，其他生成/未知 0
+- 整理质量：已深读 82，结构化草稿 10，其他生成/未知 0
 
 高频辅助技术：
 
@@ -2801,27 +2801,27 @@ Kali fold 可以用很少代码生成高密度星云/隧道纹理。；p.z = mod
 
 补写时先打开本地 GLSL 和预览结果，重点 核对 coso、de、fractal、lookat、mainImage、march 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
-### #818 Iterations - trigonometric / Iterations - trigonometric 相关的程...
+### #818 Iterations - trigonometric / Pickover popcorn 风格的三角迭代场 shader
 
 - 原站：https://www.shadertoy.com/view/Mdl3RH
 - 深读：[doc](../../../deep-generated/shaders/Mdl3RH-Iterations_-_trigonometric.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：2 / 案例，优先级 88
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_trigonometric_iterations_restricted_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Iterations - trigonometric 是一个Iterations - trigonometric 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 iterate、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个 Pickover popcorn 风格的三角迭代场 shader。它对每个像素从初始坐标出发，重复 100 次 cos 嵌套扰动，累积轨迹距离、方向和指数能量，再把这些统计量映射成颜色、亮度和伪法线浮雕。画面中的旋涡、软带和等值线不是噪声，而是非线性迭代路径的可视化。 在学习地图里，它适合作为“迭代不一定要逃逸，也可以累积轨迹统计”的案例。它连接了分形、流场、orbit trap 和抽象纹理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading。 - GLSL 行数：101 - GLSL 字节数：3086 - 主要函数名：iterate, mainImage - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 2 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 iterate、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+源码带严格教育用途限制。核心函数很短： 输入点 p 被自身的乘积项、交换坐标 p.yx、时间相位 t 和嵌套 cos 扰动。它不像 Mandelbrot 那样有明确逃逸判定，而是每个像素固定迭代 100 次。 主函数中 t 是四维相位： 正负速度和不同 offset 让 x/y 两个方向的扰动不同步。对每个像素，初始 p 缩放 1.5 后作为 z，随后循环： 这三个累积量很关键： - s.x：当迭代轨迹靠近初始点时贡献大，形成高亮密度。 - s.y：根据从初始点到当前迭代点的角度累积方向性。 - s.z：指数衰减的距离能量，用于调色相位。 循环结束后 s /= 100，再通过 cosine palette 生成基础颜色。col *= 0.5 + 0.5*s.y 给方向统计量调制亮度，col *= s.x 强调轨迹聚集区域，0.94+0.06*sin(10.0*length(z)) 添加细微等值纹。 dFdx(s.x) 和 dFdy(s.x) 被当作高度场梯度，构造一个假法线： 再用固定光方向轻微压暗/提亮，让 2D 统计场有柔软浮雕感。最后用 vignette 收住边缘。
 
 **独特亮点**
 
-保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；空间重复、镜像、折叠与分形距离估计：学习少量公式如何通过坐标变换放大成复杂结构。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/分形_空间折叠
+非线性迭代不一定要做 escape time，也可以累积轨迹统计。；p.yx、p.x*p.y 和嵌套三角函数能产生丰富的二维流形变。；对统计场求屏幕导数可得到便宜的浮雕光照。；方向统计量可以作为颜色/亮度调制，避免只有距离密度的单调结果。
 
 **学习动作**
 
@@ -2831,17 +2831,13 @@ Iterations - trigonometric 是一个Iterations - trigonometric 相关的程序�
 
 **对照阅读**
 
-#910 Iterations - inversion 2 / Iterations - inversion 2 相关的程序视觉效果、#828 String theory / 分形结构或迭代形体效果、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹
+#617 Lindenmayer Systems / 2D L-system 分形树 shader、#910 Iterations - inversion 2 / Iterations - inversion 2 相关的程序视觉效果、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#200 Circuits / 短小的 2D 分形线路 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000129-Mdl3RH-Iterations_-_trigonometric/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 iterate、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 作者源码声明严格教育用途限制，并明确禁止训练 AI 模型；复用必须遵守原说明。
+- 100 次迭代每像素成本固定，移动端或大分辨率要谨慎。
+- 参数较艺术化，缺乏直观物理意义，适合作为抽象迭代教材。
 
 ### #857 Server Room / 分形结构或迭代形体效果
 
@@ -3539,7 +3535,7 @@ Iterations - inversion 2 是一个Iterations - inversion 2 相关的程序视觉
 
 **对照阅读**
 
-#818 Iterations - trigonometric / Iterations - trigonometric 相关的程...、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#828 String theory / 分形结构或迭代形体效果、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹
+#818 Iterations - trigonometric / Pickover popcorn 风格的三角迭代场 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#828 String theory / 分形结构或迭代形体效果、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹
 
 **边界与注意**
 
@@ -3699,7 +3695,7 @@ String theory 是一个分形结构或迭代形体效果。代码结构属于 si
 
 **对照阅读**
 
-#818 Iterations - trigonometric / Iterations - trigonometric 相关的程...、#200 Circuits / 短小的 2D 分形线路 shader、#910 Iterations - inversion 2 / Iterations - inversion 2 相关的程序视觉效果、#939 Mycorrhizae [294] / 以程序几何为核心的三维 shader
+#818 Iterations - trigonometric / Pickover popcorn 风格的三角迭代场 shader、#200 Circuits / 短小的 2D 分形线路 shader、#910 Iterations - inversion 2 / Iterations - inversion 2 相关的程序视觉效果、#939 Mycorrhizae [294] / 以程序几何为核心的三维 shader
 
 **边界与注意**
 

@@ -8,69 +8,88 @@ source_url: https://www.shadertoy.com/view/4ddXW4
 local_folder: assets/love-top-1000/000128-4ddXW4-Noise_3D_Fly_Through
 thumbnail: assets/love-top-1000/000128-4ddXW4-Noise_3D_Fly_Through/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/4ddXW4-Noise_3D_Fly_Through.md
+deep_status: reviewed_visual_and_code_3d_noise_flythrough_cc_by_nc_sa_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Noise 3D Fly Through 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+缩略图像在一条由青绿色半透明胶状团块组成的隧道中飞行。前景是光滑、湿润、带高光的 3D blob，远处有黑暗洞口和雾化深度。它不是 2D noise texture，而是把三维噪声等值面和弯曲隧道结合后 raymarch 出来的空间。
 
-原始标签包括：blobs, tunnel, noise3d。
+这个案例适合放在“3D 噪声等值面 + raymarch 飞行”章节。它展示了噪声不只可以做表面贴图，也可以作为隐式几何：`fbm(p) - isoline` 定义出三维体积中的 blob 表面，再和 tunnel 路径做 smooth max，形成可穿行空间。
 
-原始描述线索：Flying through 3D noise.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它无外部纹理输入，视觉质量来自程序噪声、法线、AO、软阴影、Fresnel、specular 和距离雾。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+源码标注 CC BY-NC-SA 3.0，并说明 raymarching/noise/lighting 参考 iq，camera path 参考 Shane，额外 specular trick 参考 TDM。整体是标准单 pass SDF/raymarch 管线。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading。
+基础噪声是 value noise：`hash` 给 lattice 点随机值，`noise(vec3 x)` 对 8 个角做三线性插值，`f = f*f*(3-2*f)` 平滑局部坐标。`fbm` 叠三层 noise，权重 0.5、0.25、0.125。
 
-- GLSL 行数：230
-- GLSL 字节数：5839
-- 主要函数名：`calcAO`, `calcNormal`, `castRay`, `fbm`, `hash`, `mainImage`, `map`, `noise`, `noiseDist`, `path`, `render`, `rotationZ`, `smax`, `softshadow`
+`noiseDist(p)` 把三维 fbm 转成隐式距离样信号：
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 3
-- noiseMentions: 17
-- raymarchMentions: 2
-- sdfMentions: 10
-- lightingMentions: 2
-- derivativeMentions: 0
+```glsl
+return (fbm(p/NoiseScale) - NoiseIsoline) * NoiseScale;
+```
 
-Pass 结构如下：
+当 fbm 接近 isoline 时形成等值面。它不一定是严格 signed distance，但可以作为 raymarch 近似场。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+`path(z)` 定义弯曲隧道中心线：
+
+```glsl
+vec2(TunnelAmpA*sin(z*TunnelFreqA), TunnelAmpB*cos(z*TunnelFreqB))
+```
+
+`map(p)` 同时计算噪声 blob 和隧道：
+
+```glsl
+d  = noiseDist(p);
+d2 = length(p.xy - path(p.z)) - TunnelRadius;
+d  = smax(d, -d2, TunnelSmoothFactor);
+```
+
+这里 `d2` 是到隧道圆柱边界的距离，`-d2` 代表隧道内部关系。`smax` 平滑合并噪声表面和隧道，使相交处不硬切。因为场不严格，`castRay` 用 `t += res.x * MarchDumping` 保守推进。
+
+命中后 `calcNormal` 用中心差分估计法线，`calcAO` 沿法线多次采样估计遮蔽，`softshadow` 沿光线短步进估计阴影。`render` 中光照包括：
+
+- diffuse，光源方向取 `-rd`，像头灯。
+- ambient，随法线 y 分量变化。
+- Fresnel，`pow(1+dot(nor,rd),2)`。
+- 高光，反射方向和光方向的 100 次幂。
+- 额外高光 trick：把法线减去 `normalize(pos)*0.2` 后再算一次 specular，让湿润 blob 更亮。
+
+相机沿 `path(t)` 前进，目标点取稍前方路径位置。`up` 还随 z 旋转，避免飞行过于平直。最后 gamma correction 输出。
 
 ## 重写简介
 
-Noise 3D Fly Through 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个三维噪声等值面飞行 raymarch shader。它用三层 fbm 构造 blob 状隐式表面，用正弦路径构造弯曲 tunnel，并通过 smooth max 把噪声表面与隧道空间平滑结合；相机沿路径飞行，命中后用差分法线、AO、软阴影、Fresnel、双层 specular 和距离雾渲染出湿润青绿色洞穴团块。
+
+在学习地图里，它是“噪声作为几何而不是贴图”的重点案例。读完它以后，再看云、岩洞、体积地形和有机 SDF，会更容易理解 noise field 如何参与 `map(p)`。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `noise` 和 `fbm`。它们提供三维连续随机场。
+2. 再读 `noiseDist`。噪声等值面如何变成可 march 的隐式表面。
+3. 再读 `path` 和 `d2`。隧道是沿 z 变化的圆柱场。
+4. 再读 `smax(d,-d2,...)`。平滑布尔组合决定 tunnel/blob 如何融合。
+5. 再读 `castRay`、normal、AO、shadow。它是完整 raymarch 材质管线。
+6. 最后读相机路径和 specular trick。飞行感和湿润高光来自这些细节。
+
+练习时可以只显示 `noiseDist` 表面，关掉 tunnel；再只显示 tunnel；最后调 `TunnelSmoothFactor`，观察硬切和软融合的区别。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 3D fbm 可以作为隐式几何场，而不只是颜色贴图。
+- 非严格距离场 march 时使用 damping 能减少穿透风险。
+- smooth max/min 适合融合噪声表面和基础几何。
+- 头灯式光照适合隧道飞行，因为光源和视线方向一致。
+- 额外 specular 法线扰动能给湿润有机表面增加亮点。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000128-4ddXW4-Noise_3D_Fly_Through/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/4ddXW4-Noise_3D_Fly_Through.md`
-- Local folder: `assets/love-top-1000/000128-4ddXW4-Noise_3D_Fly_Through`
-- Thumbnail: `assets/love-top-1000/000128-4ddXW4-Noise_3D_Fly_Through/thumbnail.jpg`
+- 许可为 CC BY-NC-SA 3.0，并包含多处社区参考来源，复用要保留约束和 attribution。
+- `noiseDist` 不是严格 SDF，raymarch 参数需要经验调节。
+- 没有真实体积散射，雾化主要是距离 fade。
+- 单 pass 128 步 raymarch 加 AO/shadow，性能成本高于普通 2D 噪声。

@@ -324,7 +324,7 @@
 | 134 | Inside the mandelbulb II / CC0 的玻璃 Mandelbulb 内外边界渲染 | 空间重复、镜像、折叠与分形距离估计 | 5 | advanced | 89 | [doc](../../deep-generated/shaders/mtScRc-Inside_the_mandelbulb_II.md) |
 | 455 | Warp speed / 极简的 warp speed shader | 空间重复、镜像、折叠与分形距离估计 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/Msl3WH-Warp_speed.md) |
 | 521 | Path to the colorful infinity / 极简分形层叠飞行 shader | 空间重复、镜像、折叠与分形距离估计 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/WtjyzR-Path_to_the_colorful_infinity.md) |
-| 818 | Iterations - trigonometric / Iterations - trigonometric 相关的程... | 空间重复、镜像、折叠与分形距离估计 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/Mdl3RH-Iterations_-_trigonometric.md) |
+| 818 | Iterations - trigonometric / Pickover popcorn 风格的三角迭代场 shader | 空间重复、镜像、折叠与分形距离估计 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/Mdl3RH-Iterations_-_trigonometric.md) |
 | 287 | Apollian with a twist / CC0 的 2D Apollonian 分形发光图 | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/Wl3fzM-Apollian_with_a_twist.md) |
 | 357 | mandelbrot orbit trap periods / Mandelbrot orbit trap 周期可视化 | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/Wl2Gz1-mandelbrot_orbit_trap_periods.md) |
 | 758 | [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法 | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 88 | [doc](../../deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md) |

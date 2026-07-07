@@ -805,13 +805,13 @@
 | 799 | Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo | 法线、阴影、AO 与基础光照 | 5 | tutorial | 96 | [doc](../../deep-generated/shaders/dlcXR4-Analytic_Direct_Lighting.md) |
 | 800 | watercolor / 视频水彩风格化 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | core | 92 | [doc](../../deep-generated/shaders/ltyGRV-watercolor.md) |
 | 801 | Light rays / 非常干净的 2D light rays 函数样本 | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | tutorial | 90 | [doc](../../deep-generated/shaders/lljGDt-Light_rays.md) |
-| 802 | A faster triangle noise / A faster triangle noise 相关的程序视觉效果 | Hash、随机、噪声与 fBM | 2 | tutorial | 94 | [doc](../../deep-generated/shaders/4t2SDh-A_faster_triangle_noise.md) |
+| 802 | A faster triangle noise / 随机分布可视化 shader | Hash、随机、噪声与 fBM | 2 | tutorial | 94 | [doc](../../deep-generated/shaders/4t2SDh-A_faster_triangle_noise.md) |
 | 803 | The road to Hell / 以程序几何为核心的三维 shader | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 85 | [doc](../../deep-generated/shaders/Mds3Rn-The_road_to_Hell.md) |
 | 804 | RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架 | SDF 基元、布尔组合与 Raymarching | 1 | tutorial | 98 | [doc](../../deep-generated/shaders/WtGXDD-RayMarching_starting_point.md) |
 | 805 | Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 95 | [doc](../../deep-generated/shaders/tlX3zs-Lattice_Reaction.md) |
 | 806 | Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化 | 音频、鼠标、键盘与交互控制 | 4 | core | 92 | [doc](../../deep-generated/shaders/lds3zr-Ribbons.md) |
 | 807 | Equi-Angular Sampling / 参与介质重要性采样教学 shader | 云、雾、烟与体积积分 | 4 | tutorial | 96 | [doc](../../deep-generated/shaders/Xdf3zB-Equi-Angular_Sampling.md) |
-| 808 | Voronoi - metrics / Voronoi - metrics 相关的程序视觉效果 | Hash、随机、噪声与 fBM | 1 | tutorial | 92 | [doc](../../deep-generated/shaders/MdSGRc-Voronoi_-_metrics.md) |
+| 808 | Voronoi - metrics / 展示 Voronoi 距离度量影响的基础 shader | Hash、随机、噪声与 fBM | 1 | tutorial | 92 | [doc](../../deep-generated/shaders/MdSGRc-Voronoi_-_metrics.md) |
 | 809 | runes / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/MsXSRn-runes.md) |
 | 810 | Terrain Tubes / 程序化自然地形或植被场景 | 地形、山谷、沙漠与自然场景 | 4 | core | 90 | [doc](../../deep-generated/shaders/4sjXzG-Terrain_Tubes.md) |
 | 811 | Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层 | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 96 | [doc](../../deep-generated/shaders/MdGfDG-Space_Glider_2020_VR.md) |
@@ -821,7 +821,7 @@
 | 815 | Stormy Torus [527] / code golf 风格的体积环面风暴样本 | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 3 | case-study | 89 | [doc](../../deep-generated/shaders/tcccRl-Stormy_Torus_527_.md) |
 | 816 | Asteroid Debris / 用 cubemap face 预计算 3D 距离场 | 体素、网格遍历与离散空间 | 5 | reference | 96 | [doc](../../deep-generated/shaders/tsGXWm-Asteroid_Debris.md) |
 | 817 | Input - Time / 用 ShaderToy iDate.w 绘制真实模拟钟表的输入教程 | Shader 内应用、小游戏、GUI 与文字系统 | 1 | tutorial | 88 | [doc](../../deep-generated/shaders/lsXGz8-Input_-_Time.md) |
-| 818 | Iterations - trigonometric / Iterations - trigonometric 相关的程... | 空间重复、镜像、折叠与分形距离估计 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/Mdl3RH-Iterations_-_trigonometric.md) |
+| 818 | Iterations - trigonometric / Pickover popcorn 风格的三角迭代场 shader | 空间重复、镜像、折叠与分形距离估计 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/Mdl3RH-Iterations_-_trigonometric.md) |
 | 819 | Input - Mouse / 最小 Shadertoy 鼠标输入语义教程 | Shader 内应用、小游戏、GUI 与文字系统 | 1 | tutorial | 89 | [doc](../../deep-generated/shaders/Mss3zH-Input_-_Mouse.md) |
 | 820 | VCR distortion / 单 pass 老录像带劣化滤镜 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | core | 92 | [doc](../../deep-generated/shaders/ldjGzV-VCR_distortion.md) |
 | 821 | Kepler 256o / 解析球体行星渲染样本 | 星空、星云、行星与宇宙尺度 | 4 | core | 92 | [doc](../../deep-generated/shaders/XsjGRd-Kepler_256o.md) |
@@ -829,7 +829,7 @@
 | 823 | Sphere - occlusion / Sphere - occlusion 相关的程序视觉效果 | 法线、阴影、AO 与基础光照 | 2 | tutorial | 94 | [doc](../../deep-generated/shaders/4djSDy-Sphere_-_occlusion.md) |
 | 824 | Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +... | 相机射线与解析几何求交 | 5 | reference | 95 | [doc](../../deep-generated/shaders/3dXGWB-Stop_Motion_Fox.md) |
 | 825 | [SH18] Rabbit Character / 用 SDF 平滑布尔组合搭出来的卡通角色 shader | SDF 基元、布尔组合与 Raymarching | 4 | core | 93 | [doc](../../deep-generated/shaders/XlccWH-_SH18_Rabbit_Character.md) |
-| 826 | Noise 3D Fly Through / 以程序几何为核心的三维 shader | Hash、随机、噪声与 fBM | 3 | core | 89 | [doc](../../deep-generated/shaders/4ddXW4-Noise_3D_Fly_Through.md) |
+| 826 | Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader | Hash、随机、噪声与 fBM | 3 | core | 89 | [doc](../../deep-generated/shaders/4ddXW4-Noise_3D_Fly_Through.md) |
 | 827 | ♫ Neuron proximitors / ♫ Neuron proximitors 是一个♫ Neuro... | 多 Pass 管线、反馈 Buffer 与时间累积 | 4 | core | 89 | [doc](../../deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md) |
 | 828 | String theory / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/XdSSz1-String_theory.md) |
 | 829 | Simple path tracer / 教学型单 pass path tracer | PBR、BRDF、粗糙度与金属度 | 4 | tutorial | 96 | [doc](../../deep-generated/shaders/4tl3z4-Simple_path_tracer.md) |

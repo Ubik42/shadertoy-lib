@@ -8,68 +8,90 @@ source_url: https://www.shadertoy.com/view/Mdl3RH
 local_folder: assets/love-top-1000/000129-Mdl3RH-Iterations_-_trigonometric
 thumbnail: assets/love-top-1000/000129-Mdl3RH-Iterations_-_trigonometric/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/Mdl3RH-Iterations_-_trigonometric.md
+deep_status: reviewed_visual_and_code_trigonometric_iterations_restricted_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Iterations - trigonometric 主要归入 uncategorized: 未归类视觉效果。
+缩略图是柔和的抽象流场：棕色、蓝灰和白色区域像被拉伸的液体薄膜，多个角落有旋涡状卷曲，局部出现层层等值线和发亮边缘。它不像噪声贴图，也不像 SDF 场景，而是点经过重复三角函数变换后留下的密度/能量痕迹。
 
-原始标签包括：procedural, 2d, trigonometric。
+原始描述提到 Pickover's popcorn formulas。这个 shader 正是 popcorn / iterative map 一类思路：对每个像素从初始点出发，重复执行一个非线性三角扰动，观察轨迹与原点的距离、方向和聚集程度，再把这些统计量转成颜色。
 
-原始描述线索：Trigonometric iterations. Or, some abstract stuff inspired made after Pickover's popcorn formulas.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它适合放在“迭代映射与抽象流场”章节。它不是 fractal folding 的硬几何，而是连续迭代产生的软形变。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+源码带严格教育用途限制。核心函数很短：
 
-主要技术归类为：fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading。
+```glsl
+vec2 iterate(vec2 p, vec4 t)
+{
+    return p - 0.05*cos(t.xz + p.x*p.y + cos(t.yw + 1.5*pi*p.yx) + p.yx*p.yx);
+}
+```
 
-- GLSL 行数：101
-- GLSL 字节数：3086
-- 主要函数名：`iterate`, `mainImage`
+输入点 `p` 被自身的乘积项、交换坐标 `p.yx`、时间相位 `t` 和嵌套 `cos` 扰动。它不像 Mandelbrot 那样有明确逃逸判定，而是每个像素固定迭代 100 次。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 3
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 2
+主函数中 `t` 是四维相位：
 
-Pass 结构如下：
+```glsl
+vec4 t = time*vec4(1,-1,1,-1) + vec4(0,2,3,1);
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | - |
+正负速度和不同 offset 让 x/y 两个方向的扰动不同步。对每个像素，初始 `p` 缩放 1.5 后作为 `z`，随后循环：
+
+```glsl
+z = iterate(z,t);
+d = dot(z-p,z-p);
+s.x += 1.0/(0.1+d);
+s.y += sin(atan(p.x-z.x,p.y-z.y));
+s.z += exp(-0.2*d);
+```
+
+这三个累积量很关键：
+
+- `s.x`：当迭代轨迹靠近初始点时贡献大，形成高亮密度。
+- `s.y`：根据从初始点到当前迭代点的角度累积方向性。
+- `s.z`：指数衰减的距离能量，用于调色相位。
+
+循环结束后 `s /= 100`，再通过 cosine palette 生成基础颜色。`col *= 0.5 + 0.5*s.y` 给方向统计量调制亮度，`col *= s.x` 强调轨迹聚集区域，`0.94+0.06*sin(10.0*length(z))` 添加细微等值纹。
+
+`dFdx(s.x)` 和 `dFdy(s.x)` 被当作高度场梯度，构造一个假法线：
+
+```glsl
+vec3 nor = normalize(vec3(dFdx(s.x), 0.02, dFdy(s.x)));
+```
+
+再用固定光方向轻微压暗/提亮，让 2D 统计场有柔软浮雕感。最后用 vignette 收住边缘。
 
 ## 重写简介
 
-Iterations - trigonometric 是一个Iterations - trigonometric 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 Pickover popcorn 风格的三角迭代场 shader。它对每个像素从初始坐标出发，重复 100 次 `cos` 嵌套扰动，累积轨迹距离、方向和指数能量，再把这些统计量映射成颜色、亮度和伪法线浮雕。画面中的旋涡、软带和等值线不是噪声，而是非线性迭代路径的可视化。
+
+在学习地图里，它适合作为“迭代不一定要逃逸，也可以累积轨迹统计”的案例。它连接了分形、流场、orbit trap 和抽象纹理。
+
+## 教学拆解
+
+建议按五步读：
+
+1. 先读 `iterate`。理解点如何被自身坐标和三角函数扰动。
+2. 再读 100 次循环。这里没有提前退出，每个像素都累积完整轨迹。
+3. 再读 `s.x/s.y/s.z`。三种统计量分别表示靠近程度、方向和距离能量。
+4. 再读颜色映射。cosine palette 和统计量乘法决定了软色带。
+5. 最后读导数假法线。2D 密度场也能通过 `dFdx/dFdy` 获得浮雕光感。
+
+练习时可以把迭代次数从 20 到 200 扫一遍，观察结构如何收敛；也可以只显示 `s.x`、`s.y`、`s.z` 单通道，理解每个统计量的作用。
 
 ## 可复用技巧
 
-- 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。
+- 非线性迭代不一定要做 escape time，也可以累积轨迹统计。
+- `p.yx`、`p.x*p.y` 和嵌套三角函数能产生丰富的二维流形变。
+- 对统计场求屏幕导数可得到便宜的浮雕光照。
+- 方向统计量可以作为颜色/亮度调制，避免只有距离密度的单调结果。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000129-Mdl3RH-Iterations_-_trigonometric/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/Mdl3RH-Iterations_-_trigonometric.md`
-- Local folder: `assets/love-top-1000/000129-Mdl3RH-Iterations_-_trigonometric`
-- Thumbnail: `assets/love-top-1000/000129-Mdl3RH-Iterations_-_trigonometric/thumbnail.jpg`
+- 作者源码声明严格教育用途限制，并明确禁止训练 AI 模型；复用必须遵守原说明。
+- 100 次迭代每像素成本固定，移动端或大分辨率要谨慎。
+- 参数较艺术化，缺乏直观物理意义，适合作为抽象迭代教材。

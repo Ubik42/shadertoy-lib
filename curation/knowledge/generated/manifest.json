@@ -58,6 +58,7 @@
       "reviewed_visual_and_code": 547,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_industrial_voronoi": 1,
+      "reviewed_visual_and_code_3d_noise_flythrough_cc_by_nc_sa_deep": 1,
       "reviewed_visual_and_code_abstract_vortex_restricted": 1,
       "reviewed_visual_and_code_alien_orb_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_analytic_2d_lighting": 1,
@@ -263,7 +264,9 @@
       "reviewed_visual_and_code_textureless_overcast_clouds": 1,
       "reviewed_visual_and_code_towers_of_life_keyboard_feedback": 1,
       "reviewed_visual_and_code_transparent_lattice": 1,
+      "reviewed_visual_and_code_triangle_noise_distribution_deep": 1,
       "reviewed_visual_and_code_triangulated_heightfield": 1,
+      "reviewed_visual_and_code_trigonometric_iterations_restricted_deep": 1,
       "reviewed_visual_and_code_triplanar_cave_raymarch_texture_deep": 1,
       "reviewed_visual_and_code_truchet_brdf": 1,
       "reviewed_visual_and_code_tutorial": 2,
@@ -281,6 +284,7 @@
       "reviewed_visual_and_code_volumetric_nebula": 1,
       "reviewed_visual_and_code_volumetric_raymarch": 2,
       "reviewed_visual_and_code_voronoi_blocks_iq_restricted": 1,
+      "reviewed_visual_and_code_voronoi_metrics_restricted_deep": 1,
       "reviewed_visual_and_code_voxel_cone_tracing": 1,
       "reviewed_visual_and_code_voxel_evolution_engine": 1,
       "reviewed_visual_and_code_voxel_game_engine": 1,
@@ -290,16 +294,16 @@
       "reviewed_visual_and_code_wave_feedback_blackholes": 1,
       "reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "structured_draft_from_generated_card": 107
+      "structured_draft_from_generated_card": 103
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 863
+        "count": 867
       },
       {
         "id": "cc_by_nc_sa",
-        "count": 54
+        "count": 55
       },
       {
         "id": "restricted_source",
@@ -310,12 +314,12 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 490
+        "count": 494
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 781
+        "count": 780
       },
       {
         "id": "procedural-noise",
@@ -330,7 +334,7 @@
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 386
+        "count": 387
       },
       {
         "id": "water-terrain-nature",
@@ -350,7 +354,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 389
+        "count": 390
       },
       {
         "id": "multi-pass-feedback",
@@ -385,7 +389,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 775
+        "count": 774
       },
       {
         "id": "optimization-code-golf",
@@ -395,7 +399,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 634
+        "count": 637
       }
     ],
     "pass_types": [
