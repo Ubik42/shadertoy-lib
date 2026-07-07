@@ -8,68 +8,86 @@ source_url: https://www.shadertoy.com/view/XdlGzr
 local_folder: assets/love-top-1000/000122-XdlGzr-Gameboy_
 thumbnail: assets/love-top-1000/000122-XdlGzr-Gameboy_/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/XdlGzr-Gameboy_.md
+deep_status: reviewed_visual_and_code_gameboy_fft_screen_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Gameboy  主要归入 ui-text-game: 文字 / UI / 游戏。
+画面模拟 Game Boy 液晶屏：橄榄绿色背景、深绿色像素文字、方块频谱柱、亮色波形线，以及两侧砖块状边框。它不是在画真实掌机外壳，而是在模拟低分辨率 LCD 的视觉语法：有限色板、粗网格、硬边像素、没有抗锯齿的文字和图形。
 
-原始标签包括：2d, sound, fft。
+音频在画面里被拆成两种信息：底部左侧的频谱柱和中部横向波形。频谱柱像旧设备上的均衡器，波形线像示波器轨迹。顶部的 `SHADERTOY` 文本用像素字体写死在 shader 中，强化复古屏幕感。
 
-原始描述线索：Trying to emulate the look of the Gameboy screen :D
+这个 shader 适合放在“复古屏幕与音频仪表”章节。它的学习重点不是复杂音频分析，而是如何把音频纹理、像素栅格、调色板和位图字体组合成完整风格。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+依赖输入：`iChannel0` 是 `music`，本地已拉取对应 mp3 资源。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+第一步是把屏幕压成低分辨率网格：
 
-主要技术归类为：audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+```glsl
+vec2 res = floor(60.0 * vec2(1.0, iResolution.y/iResolution.x));
+vec2 iuv = floor(uv * res) / res;
+```
 
-- GLSL 行数：92
-- GLSL 字节数：2703
-- 主要函数名：`mainImage`, `text`
+`res.x` 固定约 60 格，`res.y` 根据画幅比例变化。`iuv` 是量化后的坐标，后面所有音频图形都基于它绘制，因此会自动呈现大块像素。
 
-- bufferReads: 0
-- textureSamples: 2
-- loops: 0
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+画面左右两侧保留边框区域；中间屏幕区域把 `uv.x` 从 `0.03..0.97` 重新映射到 `0..1`。频谱柱读取音乐纹理的一行：
 
-Pass 结构如下：
+```glsl
+float fft = texture(iChannel0, vec2(iuv.x, 0.25)).x;
+fft = 0.8 * fft * fft;
+if(iuv.y < fft) { ... }
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:music /media/a/a6a1cf7a09adfed8c362492c88c30d74fb3d2f4f7ba180ba34b98556660fada1.mp3 | - |
+`fft*fft` 压低弱频段、突出强频段，让柱子更有跳动感。如果当前像素低于对应频谱高度，就用深绿或中绿填色。`f`、`g` 是每个像素格内部的位置，用来在格子中央画更亮的小方块，模拟 LCD 像素内部的间隙。
+
+波形线读取另一行：
+
+```glsl
+float wave = texture(iChannel0, vec2(iuv.x*0.5, 0.75)).x;
+if(abs(iuv.y-wave) <= (1.0/res.y)) {
+    col = vec3(185.0, 200.0, 90.0);
+}
+```
+
+它把音频波形直接当作 y 坐标，只在接近该高度的一行网格上画亮色。这条亮线横跨屏幕，和底部频谱柱形成“波形 + 频谱”的双读数。
+
+`text(vec2 p)` 是一个很典型的 shader 字体技巧：不用纹理，而是把每行字形编码进浮点常数。函数将屏幕坐标转成字符网格，通过 `pow(2.0, ...)` 和 `mod` 取出某一位是否点亮。顶部看到的 `SHADERTOY` 就来自这些编码常数。`p.x` 还会随时间做小幅偏移，让文字有一点滚动或抖动感。
+
+屏幕外侧的边框同样是程序化像素图案。它用 `fract` 生成横竖网格，并让 x 方向带上 y 行的偏移，形成砖墙式交错纹理。最终所有颜色都来自几组固定 RGB 值，除以 255 输出，完整保留 Game Boy 调色板感觉。
 
 ## 重写简介
 
-Gameboy  是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 audio / sound reactive、texture / media sampling。它还会采样 music 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个复古 Game Boy 屏幕风格的音频可视化 shader。它先把屏幕量化成约 60 列的低分辨率网格，再从音乐纹理读取频谱和波形：频谱画成底部柱状像素块，波形画成中部横向亮线；顶部文字通过浮点常数编码的位图字体绘制，左右边框用程序网格模拟砖块。有限色板和硬边像素共同完成掌机 LCD 质感。
+
+在学习地图里，它是“风格化仪表界面”的好案例：音频可视化不一定要炫光，完全可以被包进一种明确的媒介风格里。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `res` 和 `iuv`。这是所有低分辨率像素感的来源。
+2. 再读中间屏幕区域的 x 重映射。它把边框和屏幕分开。
+3. 再读 FFT 柱状图。频段强度决定每一列像素高度。
+4. 再读 waveform 亮线。波形采样直接变成屏幕上的 y 位置。
+5. 再读 `text`。理解如何用数字常数编码小字体。
+6. 最后读边框和调色板。风格往往来自这些“非核心算法”的细节。
+
+练习时可以把 `res.x` 改为 30、90 或 160，比较像素密度；把调色板换成黑白、PICO-8 或 CRT 绿屏；也可以把 `text` 替换成自己的位图编码，做成个人化音频仪表。
 
 ## 可复用技巧
 
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- `floor(uv*res)/res` 是实现低分辨率屏幕的基础写法。
+- 音频纹理的一行可做频谱柱，另一行可做波形线，二者能组成完整仪表。
+- 浮点常数位图字体适合小字号标题和 logo，避免额外纹理依赖。
+- 固定调色板比渐变更容易建立复古硬件风格。
+- 格子内部再画小格，可以模拟 LCD 像素间隙和子像素质感。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000122-XdlGzr-Gameboy_/thumbnail.jpg
-- preview support limited by music input
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/XdlGzr-Gameboy_.md`
-- Local folder: `assets/love-top-1000/000122-XdlGzr-Gameboy_`
-- Thumbnail: `assets/love-top-1000/000122-XdlGzr-Gameboy_/thumbnail.jpg`
+- 音频分析完全依赖 Shadertoy 提供的音乐纹理，shader 内没有自定义滤波或平滑。
+- `text` 的字形硬编码，扩展新文字需要重新编码。
+- 屏幕分辨率固定在约 60 列，窗口比例变化会改变垂直格数。
+- 没有真实 LCD 响应延迟、残影或背光扩散，只是二维像素风格模拟。

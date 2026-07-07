@@ -204,7 +204,7 @@
 | 928 | Cell / 受音乐频段驱动的有机细胞管线 shader | 4 | core | Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复空间中生成 16 段噪声折线，用音频 FFT 控制线段半径，再通过 raymarch、bump map、AO、厚度式 SSS、cubemap 反射和雾化生成暖色半透明细胞结构。适合作为“音乐反应 SDF”“有机管状结构”“fake SSS”的学习参考，但版权限制严格。 | [doc](../../deep-generated/shaders/Xdl3R4-Cell.md) |
 | 417 | Techno Song (sound) / GPU techno song + 可视化界面 | 5 | reference | 一个 GPU techno song + 可视化界面。Common 中实现鼓、贝斯、琶音、lead、verse/drop/chorus 编排，Sound pass 输出整首歌，Image pass 绘制唱盘、pad 和波形作为音乐 UI；当前已完成视觉和代码审阅，音频部分仍需要实际播放或导出样本做听感验证。 | [doc](../../deep-generated/shaders/sls3WM-Techno_Song_sound_.md) |
 | 766 | The Sanctuary / “氛围音乐驱动视觉”的代表样本 | 5 | reference | 一个“氛围音乐驱动视觉”的代表样本。视觉侧是中等复杂度 SDF 室内空间和 triplanar 纹理，音频侧则有清晰的乐器、音阶、合唱、鼓和 echo 结构，适合作为 sound pass 支持能力的重点参考。 | [doc](../../deep-generated/shaders/4ddfWX-The_Sanctuary.md) |
-| 129 | sound - acid jam / Shadertoy Sound pass 的 acid tec... | 4 | core | 一个 Shadertoy Sound pass 的 acid techno 小合成器。Sound 端生成 303 风格低音线、909 倾向底鼓和帽声，并经过滤波、削波和重复混音；Image 端把它包装成带旋钮、发光 pad 和示波器的合成器面板。 | [doc](../../deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) |
+| 129 | sound - acid jam / 完整的 Shadertoy Sound pass acid t... | 4 | core | 一个完整的 Shadertoy Sound pass acid techno 小合成器。Sound 端用纯 GLSL 生成 303 风格低音线、909 倾向底鼓、开镲、噪声特效和带 echo 的高音线；Image 端用 SDF 按钮、旋钮、电路线和点阵示波器画出同步的硬件面板。它展示了 Shadertoy 里“声音就是 shader 输出”的另一条路线：不… | [doc](../../deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) |
 | 616 | Homecomputer / SoundCloud 音乐可视化 shader | 4 | reference | Homecomputer 是一个 SoundCloud 音乐可视化 shader。它把音频频谱先滤波成稳定控制信号，再用多 buffer 保存粒子速度和位置，最后用反馈拖尾与 CRT 后处理形成浅色电子屏幕上的青绿色粒子轨迹。适合学习音频纹理预处理、GPU 粒子状态存储和 feedback trail。 | [doc](../../deep-generated/shaders/XdVGWt-Homecomputer.md) |
 | 319 | pixelScreen / LED 屏幕音频可视化与 bloom 管线 | 5 | advanced | 一个 LED 屏幕音频可视化与 bloom 管线。shader 把音乐频谱沿 Hilbert curve 映射成像素屏内容，再通过多级降采样生成 bloom 和 anamorphic flare，最终叠加色差、噪声、logo 和 tone mapping。 | [doc](../../deep-generated/shaders/XdG3Wc-pixelScreen.md) |
 | 806 | Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化 | 4 | core | 一个音乐 FFT 驱动的 SDF ribbon 可视化。核心在 Buffer A：音乐频段决定 ribbon 发光和相机微动；最终 Image pass 只负责 FXAA 后处理。 | [doc](../../deep-generated/shaders/lds3zr-Ribbons.md) |
@@ -227,7 +227,7 @@
 | 928 | Cell / 受音乐频段驱动的有机细胞管线 shader | 音频、鼠标、键盘与交互控制 | 4 | core | 94 | [doc](../../deep-generated/shaders/Xdl3R4-Cell.md) |
 | 417 | Techno Song (sound) / GPU techno song + 可视化界面 | 音频、鼠标、键盘与交互控制 | 5 | reference | 94 | [doc](../../deep-generated/shaders/sls3WM-Techno_Song_sound_.md) |
 | 766 | The Sanctuary / “氛围音乐驱动视觉”的代表样本 | 音频、鼠标、键盘与交互控制 | 5 | reference | 94 | [doc](../../deep-generated/shaders/4ddfWX-The_Sanctuary.md) |
-| 129 | sound - acid jam / Shadertoy Sound pass 的 acid tec... | 音频、鼠标、键盘与交互控制 | 4 | core | 93 | [doc](../../deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) |
+| 129 | sound - acid jam / 完整的 Shadertoy Sound pass acid t... | 音频、鼠标、键盘与交互控制 | 4 | core | 93 | [doc](../../deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) |
 | 616 | Homecomputer / SoundCloud 音乐可视化 shader | 音频、鼠标、键盘与交互控制 | 4 | reference | 93 | [doc](../../deep-generated/shaders/XdVGWt-Homecomputer.md) |
 | 319 | pixelScreen / LED 屏幕音频可视化与 bloom 管线 | 音频、鼠标、键盘与交互控制 | 5 | advanced | 93 | [doc](../../deep-generated/shaders/XdG3Wc-pixelScreen.md) |
 | 806 | Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化 | 音频、鼠标、键盘与交互控制 | 4 | core | 92 | [doc](../../deep-generated/shaders/lds3zr-Ribbons.md) |
@@ -243,11 +243,11 @@
 | 418 | Starleidoscope / 音乐驱动的星空万花筒 | 音频、鼠标、键盘与交互控制 | 3 | core | 89 | [doc](../../deep-generated/shaders/ftt3R7-Starleidoscope.md) |
 | 501 | I/O / 音频响应的抽象 I/O 可视化 | 音频、鼠标、键盘与交互控制 | 2 | core | 88 | [doc](../../deep-generated/shaders/XsfGDS-I_O.md) |
 | 569 | Waves Remix / 音频响应版发光波形 shader | 音频、鼠标、键盘与交互控制 | 2 | core | 88 | [doc](../../deep-generated/shaders/4ljGD1-Waves_Remix.md) |
-| 884 | Gameboy / 文字、UI 或交互游戏类 shader | 音频、鼠标、键盘与交互控制 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/XdlGzr-Gameboy_.md) |
-| 993 | Fractal Audio 01 / 分形结构或迭代形体效果 | 音频、鼠标、键盘与交互控制 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/llB3W1-Fractal_Audio_01.md) |
+| 884 | Gameboy / 复古 Game Boy 屏幕风格的音频可视化 shader | 音频、鼠标、键盘与交互控制 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/XdlGzr-Gameboy_.md) |
+| 993 | Fractal Audio 01 / 麦克风驱动的三次 Julia 分形 | 音频、鼠标、键盘与交互控制 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/llB3W1-Fractal_Audio_01.md) |
 | 30 | The Universe Within / 音乐响应的抽象网络飞行 shader | 音频、鼠标、键盘与交互控制 | 3 | core | 86 | [doc](../../deep-generated/shaders/lscczl-The_Universe_Within.md) |
 | 123 | oilArt / 把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成... | 音频、鼠标、键盘与交互控制 | 5 | advanced | 86 | [doc](../../deep-generated/shaders/lsKGDW-oilArt.md) |
-| 973 | Audio Eclipse / Audio Eclipse 相关的程序视觉效果 | 音频、鼠标、键盘与交互控制 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/MdsXWM-Audio_Eclipse.md) |
+| 973 | Audio Eclipse / 最小化的音频日食可视化 | 音频、鼠标、键盘与交互控制 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/MdsXWM-Audio_Eclipse.md) |
 
 ## 5.4 纹理、Cubemap、视频与外部媒体
 

@@ -7281,7 +7281,7 @@
     {
       "id": "ldfSW2",
       "name": "sound - acid jam",
-      "zh_subtitle": "Shadertoy Sound pass 的 acid tec...",
+      "zh_subtitle": "完整的 Shadertoy Sound pass acid t...",
       "author": "srtuss",
       "likes": 336,
       "sequence": 129,
@@ -7299,9 +7299,11 @@
       "document_path": "curation/deep-generated/shaders/ldfSW2-sound_-_acid_jam.md",
       "local_folder": "assets/love-top-1000/000336-ldfSW2-sound_-_acid_jam",
       "render_sample": "artifacts/render-samples/ldfSW2-sound_-_acid_jam.png",
-      "deep_status": "reviewed_visual_and_code",
+      "deep_status": "reviewed_visual_and_code_sound_pass_acid_synth_deep",
       "preview_capability": "complete",
       "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
         "audio-sound",
         "interaction-game-ui",
         "texture-media",

@@ -55,7 +55,7 @@
       "reviewed_code_preview_failed_restricted": 1,
       "reviewed_code_preview_limited": 7,
       "reviewed_code_render_input_limited": 1,
-      "reviewed_visual_and_code": 547,
+      "reviewed_visual_and_code": 546,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_industrial_voronoi": 1,
       "reviewed_visual_and_code_3d_noise_flythrough_cc_by_nc_sa_deep": 1,
@@ -64,6 +64,7 @@
       "reviewed_visual_and_code_analytic_2d_lighting": 1,
       "reviewed_visual_and_code_analytic_checker_filtering_deep": 1,
       "reviewed_visual_and_code_audio_contract": 1,
+      "reviewed_visual_and_code_audio_eclipse_hsl_ring_deep": 1,
       "reviewed_visual_and_code_audio_image_codec": 1,
       "reviewed_visual_and_code_audio_input": 2,
       "reviewed_visual_and_code_audio_input_cc_by_nc_sa_3": 2,
@@ -137,6 +138,7 @@
       "reviewed_visual_and_code_fractal_reflection": 1,
       "reviewed_visual_and_code_free": 1,
       "reviewed_visual_and_code_galactic_backbone_kaliset": 1,
+      "reviewed_visual_and_code_gameboy_fft_screen_deep": 1,
       "reviewed_visual_and_code_geodesic_voronoi_sphere": 1,
       "reviewed_visual_and_code_geometric_cellular_cubemap": 1,
       "reviewed_visual_and_code_glorious_line_sdf_cc0_deep": 1,
@@ -173,6 +175,7 @@
       "reviewed_visual_and_code_match3_buffer_game": 1,
       "reviewed_visual_and_code_matrix_video_overlay": 1,
       "reviewed_visual_and_code_menger_sponge_mit": 1,
+      "reviewed_visual_and_code_mic_julia_audio_reactive_deep": 1,
       "reviewed_visual_and_code_mike_iq_restricted": 1,
       "reviewed_visual_and_code_minkowski_tube_no_raymarch": 1,
       "reviewed_visual_and_code_mis_direct_lighting": 1,
@@ -268,6 +271,7 @@
       "reviewed_visual_and_code_sound_animation": 1,
       "reviewed_visual_and_code_sound_fanart_rights_sensitive": 1,
       "reviewed_visual_and_code_sound_limited": 3,
+      "reviewed_visual_and_code_sound_pass_acid_synth_deep": 1,
       "reviewed_visual_and_code_sound_simulation": 1,
       "reviewed_visual_and_code_sphere_uv_projection_study_deep": 1,
       "reviewed_visual_and_code_spherical_harmonics_mit": 1,
@@ -318,12 +322,12 @@
       "reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_wind_flame_texture_fbm_deep": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "structured_draft_from_generated_card": 79
+      "structured_draft_from_generated_card": 76
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 891
+        "count": 894
       },
       {
         "id": "cc_by_nc_sa",
@@ -338,12 +342,12 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 509
+        "count": 512
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 771
+        "count": 769
       },
       {
         "id": "procedural-noise",
@@ -368,7 +372,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 751
+        "count": 748
       },
       {
         "id": "path-tracing",
@@ -393,7 +397,7 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 420
+        "count": 421
       },
       {
         "id": "space-energy",
@@ -418,12 +422,12 @@
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 131
+        "count": 132
       },
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 641
+        "count": 644
       }
     ],
     "pass_types": [

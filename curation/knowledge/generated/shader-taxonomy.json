@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T14:57:26.691Z",
+  "generated_at": "2026-07-07T15:02:41.115Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -64,44 +64,44 @@
       "visual.ui-game-education.tutorial-reference": 131
     },
     "all_paths": {
-      "technique": 9262,
-      "technique.geometry": 1257,
+      "technique": 9263,
+      "technique.geometry": 1256,
       "technique.geometry.analytic-intersection": 166,
       "technique.geometry.curve-segment": 148,
       "technique.geometry.heightfield": 85,
-      "technique.geometry.sdf-raymarching": 748,
-      "technique.geometry.two-d-sdf": 59,
+      "technique.geometry.sdf-raymarching": 746,
+      "technique.geometry.two-d-sdf": 60,
       "technique.geometry.voxel-grid": 51,
-      "technique.media-input": 1290,
+      "technique.media-input": 1288,
       "technique.media-input.cubemap": 96,
       "technique.media-input.keyboard": 89,
       "technique.media-input.mic-webcam": 52,
       "technique.media-input.mouse": 252,
       "technique.media-input.music-fft": 201,
       "technique.media-input.sound-pass": 43,
-      "technique.media-input.texture-sampling": 469,
-      "technique.media-input.video": 88,
-      "technique.postprocess": 865,
+      "technique.media-input.texture-sampling": 470,
+      "technique.media-input.video": 85,
+      "technique.postprocess": 867,
       "technique.postprocess.antialiasing": 155,
-      "technique.postprocess.bloom-glow": 201,
+      "technique.postprocess.bloom-glow": 203,
       "technique.postprocess.blur-gaussian-bokeh": 199,
       "technique.postprocess.chromatic-rgb-shift": 54,
       "technique.postprocess.crt-glitch-scanline": 35,
       "technique.postprocess.tonemapping": 221,
-      "technique.procedural-signal": 1401,
+      "technique.procedural-signal": 1400,
       "technique.procedural-signal.domain-warp": 42,
       "technique.procedural-signal.fbm": 200,
       "technique.procedural-signal.fractal-folding": 180,
-      "technique.procedural-signal.hash-random": 372,
-      "technique.procedural-signal.noise": 537,
+      "technique.procedural-signal.hash-random": 373,
+      "technique.procedural-signal.noise": 535,
       "technique.procedural-signal.voronoi-cellular": 70,
-      "technique.rendering-material": 1458,
-      "technique.rendering-material.normal-shadow-ao": 530,
+      "technique.rendering-material": 1460,
+      "technique.rendering-material.normal-shadow-ao": 531,
       "technique.rendering-material.path-tracing": 91,
       "technique.rendering-material.pbr-brdf": 64,
       "technique.rendering-material.reflection-refraction-fresnel": 327,
       "technique.rendering-material.subsurface-scattering": 53,
-      "technique.rendering-material.volumetric-rendering": 393,
+      "technique.rendering-material.volumetric-rendering": 394,
       "technique.runtime": 2164,
       "technique.runtime.audio-dependent": 136,
       "technique.runtime.complete-preview": 849,
@@ -112,9 +112,9 @@
       "technique.runtime.preview-issue": 47,
       "technique.runtime.visual-only": 75,
       "technique.runtime.volume-resource": 161,
-      "technique.state-simulation": 827,
+      "technique.state-simulation": 828,
       "technique.state-simulation.cellular-automata": 5,
-      "technique.state-simulation.feedback-buffer": 217,
+      "technique.state-simulation.feedback-buffer": 218,
       "technique.state-simulation.fluid": 112,
       "technique.state-simulation.multi-pass": 292,
       "technique.state-simulation.particles": 93,
@@ -11553,7 +11553,7 @@
     {
       "id": "ldfSW2",
       "name": "sound - acid jam",
-      "zh_subtitle": "Shadertoy Sound pass 的 acid tec...",
+      "zh_subtitle": "完整的 Shadertoy Sound pass acid t...",
       "author": "srtuss",
       "likes": 336,
       "sequence": 129,
@@ -11563,24 +11563,45 @@
       "primary_visual_label_path": "主分类/UI_游戏_教学/图标_界面",
       "secondary_paths": [
         "technique.geometry.curve-segment",
+        "technique.geometry.sdf-raymarching",
+        "technique.geometry.two-d-sdf",
         "technique.media-input.music-fft",
         "technique.media-input.sound-pass",
+        "technique.postprocess.bloom-glow",
+        "technique.procedural-signal.hash-random",
+        "technique.procedural-signal.noise",
+        "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.audio-dependent",
-        "technique.runtime.complete-preview"
+        "technique.runtime.complete-preview",
+        "technique.state-simulation.feedback-buffer"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/曲线_线段距离",
+        "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/几何生成/2D SDF 图形",
         "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/Sound Pass 合成声音",
+        "技术实现/后处理/Bloom_Glow",
+        "技术实现/程序信号/Hash_随机",
+        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/依赖音频",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/反馈 Buffer"
       ],
       "all_paths": [
         "technique.geometry.curve-segment",
+        "technique.geometry.sdf-raymarching",
+        "technique.geometry.two-d-sdf",
         "technique.media-input.music-fft",
         "technique.media-input.sound-pass",
+        "technique.postprocess.bloom-glow",
+        "technique.procedural-signal.hash-random",
+        "technique.procedural-signal.noise",
+        "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
+        "technique.state-simulation.feedback-buffer",
         "visual.ui-game-education.icon-interface"
       ],
       "confidence": 0.71,
@@ -11592,9 +11613,19 @@
           "sound pass|mainSound|合成声音",
           "music|FFT|spectrum|音频|频谱",
           "topic:audio-sound",
-          "segment|bezier|curve|line distance|线段距离|曲线"
+          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
+          "topic:raymarching-sdf",
+          "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
+          "segment|bezier|curve|line distance|线段距离|曲线",
+          "2D SDF|二维 SDF|sdCircle|sdBox|shape function|glyph",
+          "bloom|glow|辉光|光晕",
+          "hash|random|rand (|随机",
+          "noise|simplex|perlin|value noise|噪声",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
+          "shader-fundamentals",
+          "raymarching-sdf",
           "audio-sound",
           "interaction-game-ui",
           "texture-media",
@@ -11616,7 +11647,7 @@
         },
         "input_types": {},
         "preview_capability": "complete",
-        "deep_status": "reviewed_visual_and_code"
+        "deep_status": "reviewed_visual_and_code_sound_pass_acid_synth_deep"
       }
     },
     {
@@ -78002,7 +78033,7 @@
     {
       "id": "XdlGzr",
       "name": "Gameboy",
-      "zh_subtitle": "文字、UI 或交互游戏类 shader",
+      "zh_subtitle": "复古 Game Boy 屏幕风格的音频可视化 shader",
       "author": "iq",
       "likes": 122,
       "sequence": 884,
@@ -78011,28 +78042,22 @@
       "primary_visual_path": "visual.ui-game-education.font-text",
       "primary_visual_label_path": "主分类/UI_游戏_教学/字体_文字",
       "secondary_paths": [
-        "technique.geometry.sdf-raymarching",
         "technique.media-input.music-fft",
-        "technique.media-input.video",
-        "technique.procedural-signal.noise",
+        "technique.postprocess.antialiasing",
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media"
       ],
       "secondary_label_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/音乐 FFT",
-        "技术实现/音视频与输入/视频输入",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/后处理/抗锯齿",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体"
       ],
       "all_paths": [
-        "technique.geometry.sdf-raymarching",
         "technique.media-input.music-fft",
-        "technique.media-input.video",
-        "technique.procedural-signal.noise",
+        "technique.postprocess.antialiasing",
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
@@ -78045,17 +78070,15 @@
           "字体|文字|font|text|alphabet|string|matrix rain|digital rain|代码雨|字符雨",
           "input:music",
           "music|FFT|spectrum|音频|频谱",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf",
-          "video|视频",
-          "noise|simplex|perlin|value noise|噪声"
+          "antialias|AA|FXAA|抗锯齿"
         ],
         "topics": [
-          "raymarching-sdf",
-          "lighting-materials",
+          "shader-fundamentals",
+          "patterns-geometry",
           "audio-sound",
           "interaction-game-ui",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "2d",
@@ -78069,7 +78092,7 @@
           "music": 1
         },
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_gameboy_fft_screen_deep"
       }
     },
     {
@@ -86223,7 +86246,7 @@
     {
       "id": "MdsXWM",
       "name": "Audio Eclipse",
-      "zh_subtitle": "Audio Eclipse 相关的程序视觉效果",
+      "zh_subtitle": "最小化的音频日食可视化",
       "author": "airtight",
       "likes": 115,
       "sequence": 973,
@@ -86232,31 +86255,25 @@
       "primary_visual_path": "visual.ui-game-education.tutorial-reference",
       "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
-        "technique.geometry.sdf-raymarching",
         "technique.media-input.music-fft",
-        "technique.media-input.video",
-        "technique.postprocess.antialiasing",
-        "technique.procedural-signal.noise",
+        "technique.postprocess.bloom-glow",
+        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media"
       ],
       "secondary_label_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/音乐 FFT",
-        "技术实现/音视频与输入/视频输入",
-        "技术实现/后处理/抗锯齿",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/后处理/Bloom_Glow",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体"
       ],
       "all_paths": [
-        "technique.geometry.sdf-raymarching",
         "technique.media-input.music-fft",
-        "technique.media-input.video",
-        "technique.postprocess.antialiasing",
-        "technique.procedural-signal.noise",
+        "technique.postprocess.bloom-glow",
+        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
@@ -86269,18 +86286,14 @@
           "教程|课件|技法图鉴|函数|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
           "input:music",
           "music|FFT|spectrum|音频|频谱",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf",
-          "video|视频",
-          "antialias|AA|FXAA|抗锯齿",
-          "noise|simplex|perlin|value noise|噪声"
+          "bloom|glow|辉光|光晕",
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
         ],
         "topics": [
           "shader-fundamentals",
-          "raymarching-sdf",
-          "lighting-materials",
           "audio-sound",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "audio",
@@ -86294,7 +86307,7 @@
           "music": 1
         },
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_audio_eclipse_hsl_ring_deep"
       }
     },
     {
@@ -87923,7 +87936,7 @@
     {
       "id": "llB3W1",
       "name": "Fractal Audio 01",
-      "zh_subtitle": "分形结构或迭代形体效果",
+      "zh_subtitle": "麦克风驱动的三次 Julia 分形",
       "author": "relampago2048",
       "likes": 114,
       "sequence": 993,
@@ -87932,34 +87945,28 @@
       "primary_visual_path": "visual.abstract-pattern.fractal",
       "primary_visual_label_path": "主分类/抽象与图案/分形",
       "secondary_paths": [
-        "technique.geometry.sdf-raymarching",
         "technique.media-input.mic-webcam",
         "technique.media-input.music-fft",
-        "technique.media-input.video",
+        "technique.media-input.texture-sampling",
         "technique.procedural-signal.fractal-folding",
-        "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.permission-input"
       ],
       "secondary_label_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/麦克风_摄像头",
         "技术实现/音视频与输入/音乐 FFT",
-        "技术实现/音视频与输入/视频输入",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/程序信号/分形_空间折叠",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖摄像头_麦克风权限"
       ],
       "all_paths": [
-        "technique.geometry.sdf-raymarching",
         "technique.media-input.mic-webcam",
         "technique.media-input.music-fft",
-        "technique.media-input.video",
+        "technique.media-input.texture-sampling",
         "technique.procedural-signal.fractal-folding",
-        "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.permission-input",
@@ -87976,17 +87983,16 @@
           "topic:audio-sound",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf",
-          "video|视频",
-          "noise|simplex|perlin|value noise|噪声"
+          "texture (|textureLod|纹理采样|贴图",
+          "topic:texture-media"
         ],
         "topics": [
-          "raymarching-sdf",
+          "shader-fundamentals",
           "fractal-folding",
-          "lighting-materials",
           "audio-sound",
-          "texture-media"
+          "texture-media",
+          "optimization-code-golf",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "fractal",
@@ -88001,7 +88007,7 @@
           "mic": 1
         },
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_mic_julia_audio_reactive_deep"
       }
     },
     {

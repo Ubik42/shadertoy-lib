@@ -73,18 +73,18 @@
 
 | 技术路径 | 数量 |
 |---|---:|
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 32 |
+| 技术实现/渲染与材质/体积渲染 | 31 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 30 |
 | 技术实现/几何生成/SDF_Raymarching | 30 |
-| 技术实现/渲染与材质/体积渲染 | 29 |
 | 技术实现/运行能力/依赖外部媒体 | 28 |
 | 技术实现/运行能力/可完整预览 | 26 |
 | 技术实现/音视频与输入/纹理采样 | 24 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 19 |
-| 技术实现/程序信号/fBM_多层噪声 | 17 |
-| 技术实现/程序信号/Hash_随机 | 17 |
-| 技术实现/后处理/Bloom_Glow | 16 |
+| 技术实现/后处理/Bloom_Glow | 18 |
+| 技术实现/程序信号/fBM_多层噪声 | 16 |
+| 技术实现/程序信号/Hash_随机 | 16 |
+| 技术实现/运行能力/依赖 Volume 资源 | 13 |
 | 技术实现/状态与模拟/多 Pass 管线 | 13 |
-| 技术实现/运行能力/依赖 Volume 资源 | 12 |
 
 ## 技术簇与合并阅读
 
@@ -105,7 +105,7 @@
 
 ### Hash、随机、噪声与 fBM（6）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/程序信号/fBM_多层噪声、技术实现/渲染与材质/体积渲染。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -161,7 +161,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（3）
 
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/后处理/Bloom_Glow。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -1486,7 +1486,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：2 / 核心，优先级 87
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_polar_space_lines_planet_horizon_deep）
-- 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、色调映射、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、抗锯齿、Bloom_Glow、色调映射、fBM_多层噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1562,7 +1562,7 @@ Warp Speed 2 是一个太空、星云或天体视觉效果。代码结构属于 
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：2 / 案例，优先级 86
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_naive_gravity_bent_blackhole_deep）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、鼠标、音乐 FFT、纹理采样、视频输入
+- 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、鼠标、纹理采样、Bloom_Glow、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
 **为什么读它**
@@ -1680,7 +1680,7 @@ Starship_reentry 是一个太空、星云或天体视觉效果。代码结构属
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：1 / 案例，优先级 82
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_repeated_fur_space_volume_deep）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、SDF_Raymarching、体积渲染、可完整预览、依赖 Volume 资源
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
