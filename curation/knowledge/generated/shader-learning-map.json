@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T13:50:49.492Z",
+  "generated_at": "2026-07-07T13:54:20.146Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -3759,6 +3759,7 @@
         "postprocessing",
         "multi-pass-feedback",
         "texture-media",
+        "optimization-code-golf",
         "visual-composition"
       ],
       "primary_chapter": "composition.large-scene-organization",
@@ -3776,10 +3777,10 @@
       "difficulty": 5,
       "role": "capstone",
       "priority": 90,
-      "why_learn": "一个复杂的程序化角色 SDF shader。它用大量解析距离函数和 Bezier/segment 结构建出自拍女孩、头发、帽衫、脸部细节和动画表情；背景 pass 独立 raymarch 森林、桥和地面，再用景深 buffer 模糊后与前景人物合成。适合研究高复杂度 SDF 角色、程序化表情动画和多 pass 景深合成；当前本地预览器需要修复 volume…",
+      "why_learn": "一个复杂的程序化角色 SDF shader。它用大量解析距离函数和 Bezier/segment 结构建出自拍女孩、头发、帽衫、脸部细节和动画表情；背景 pass 独立 raymarch 森林、桥和地面，再用景深 buffer 模糊后与前景人物合成。适合研究高复杂度 SDF 角色、程序化表情动画、多 pass 景深合成，以及“复杂角色为什么需要把背景和人物…",
       "key_takeaways": [
         "复杂角色可以拆成 Common 几何库、背景 pass、景深 pass、前景角色 pass。",
-        "用 Bezier/segment SDF 做头发和衣物边缘，比纯球/盒更自然。",
+        "用 Bezier/segment SDF 做头发、嘴唇、眉眼和衣物边缘，比纯球/盒更自然。",
         "角色动画可以只改坐标变换和局部参数，不必改整体拓扑。",
         "背景先输出深度，再用 gather blur 做可控景深。"
       ],
@@ -3798,15 +3799,17 @@
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/音视频与输入/视频输入",
+        "技术实现/后处理/抗锯齿",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/程序信号/fBM_多层噪声",
+        "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/本地预览异常待排查",
         "技术实现/运行能力/依赖 Volume 资源",
+        "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -3814,29 +3817,14 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "程序噪声 topic"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
-          {
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -3854,6 +3842,31 @@
             "reason": "pass 数量 4"
           },
           {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
+          {
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
@@ -3862,22 +3875,12 @@
             "chapter": "material.postprocess-color",
             "score": 15,
             "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
           }
         ],
         "manual_reasons": [
           "复杂角色 SDF、背景 pass、景深和角色动画组织非常完整"
         ],
-        "summary_excerpt": "一个复杂的程序化角色 SDF shader。它用大量解析距离函数和 Bezier/segment 结构建出自拍女孩、头发、帽衫、脸部细节和动画表情；背景 pass 独立 raymarch 森林、桥和地面，再用景深 buffer 模糊后与前景人物合成。适合研究高复杂度 SDF 角色、程序化表情动画和多 pass 景深合成；当前本地预览器需要修复 volume/sampler3D 兼容性后才能可靠截图。"
+        "summary_excerpt": "一个复杂的程序化角色 SDF shader。它用大量解析距离函数和 Bezier/segment 结构建出自拍女孩、头发、帽衫、脸部细节和动画表情；背景 pass 独立 raymarch 森林、桥和地面，再用景深 buffer 模糊后与前景人物合成。适合研究高复杂度 SDF 角色、程序化表情动画、多 pass 景深合成，以及“复杂角色为什么需要把背景和人物拆开渲染”。当前本地预览器需要修复 volume/sampler3D 兼容性后才能可靠截图。"
       }
     },
     {
@@ -11030,11 +11033,12 @@
       "difficulty": 5,
       "role": "capstone",
       "priority": 88,
-      "why_learn": "一个海面体积云与漂浮立方体的综合渲染器。它把程序海浪、体积云散射、天空反射、GGX/菲涅尔水面、SDF 立方体、bloom、ACES 和 TAA 组合起来，目标是表现一个在海面上漂浮并被云天环境反射的 Enscape logo 场景。",
+      "why_learn": "一个海面体积云与漂浮立方体的综合渲染器。它把程序海浪、体积云散射、天空反射、菲涅尔水面、SDF 立方体、水下折射、泡沫、bloom、ACES 和 TAA 组合起来，目标是表现一个在海面上漂浮并被云天环境反射的 Enscape logo 场景。学习价值在于“如何把多个成熟技术块接成一个统一的户外渲染画面”，而不是某个孤立公式。",
       "key_takeaways": [
         "水面反射可以在 skyRay 和 SDF 场景之间切换，得到环境与物体共同反射。",
-        "后处理分 pass 做 bloom、ACES 和 TAA，是大型 shader 保质感的重要结构。",
-        "浮体姿态可由局部水面高度采样估算，不必模拟刚体。"
+        "浮体姿态可由局部水面高度采样估算，不必模拟刚体。",
+        "体积云、海面、物体、后处理按 pass/函数分层，能让大型 shader 保持可调试。",
+        "YCoCg + 邻域方差 clamp 是 TAA 中常见的历史限制方法。"
       ],
       "prerequisites": [
         "能读懂主要函数边界",
@@ -11054,14 +11058,14 @@
         "技术实现/后处理/色散_RGB Shift",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/fBM_多层噪声",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/渲染与材质/PBR_BRDF",
+        "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/本地预览异常待排查",
         "技术实现/运行能力/依赖 Volume 资源",
+        "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
@@ -11099,26 +11103,6 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "程序噪声 topic"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
-          {
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
@@ -11127,12 +11111,32 @@
             "chapter": "systems.multipass-feedback",
             "score": 20,
             "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 16,
+            "reason": "文本强调多 pass/反馈"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 7,
+            "reason": "pass 数量 4"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
           }
         ],
         "manual_reasons": [
           "海面、体积云、SDF 立方体、TAA、bloom 和 ACES 组合成完整产品级镜头"
         ],
-        "summary_excerpt": "一个海面体积云与漂浮立方体的综合渲染器。它把程序海浪、体积云散射、天空反射、GGX/菲涅尔水面、SDF 立方体、bloom、ACES 和 TAA 组合起来，目标是表现一个在海面上漂浮并被云天环境反射的 Enscape logo 场景。"
+        "summary_excerpt": "一个海面体积云与漂浮立方体的综合渲染器。它把程序海浪、体积云散射、天空反射、菲涅尔水面、SDF 立方体、水下折射、泡沫、bloom、ACES 和 TAA 组合起来，目标是表现一个在海面上漂浮并被云天环境反射的 Enscape logo 场景。学习价值在于“如何把多个成熟技术块接成一个统一的户外渲染画面”，而不是某个孤立公式。"
       }
     },
     {
@@ -26961,6 +26965,7 @@
       "likes": 264,
       "topics": [
         "shader-fundamentals",
+        "procedural-noise",
         "volumetric-clouds",
         "multi-pass-feedback",
         "space-energy",
@@ -26984,12 +26989,12 @@
       "difficulty": 5,
       "role": "reference",
       "priority": 92,
-      "why_learn": "一个可点击的程序化星场/宇宙浏览 shader。它用缓冲保存相机状态和目标类型，支持从宇宙星系场点击进入星系，再点击恒星、云团或行星靠近；渲染端用分层坐标系和 voxel traversal 生成 galaxy field、star field 与可选行星。",
+      "why_learn": "一个可点击的程序化星场/宇宙浏览 shader。它用 Buffer A 的低 texel 状态表保存相机、目标、坐标系和飞行插值，支持从宇宙星系场点击进入星系，再点击恒星、云团或行星靠近；渲染端用分层坐标系和 voxel traversal 生成 galaxy field、star field、intergalactic cloud、supernova r…",
       "key_takeaways": [
         "交互式 shader 可以把 UI/相机状态存到低分辨率缓冲前几格。",
         "大尺度宇宙场景适合用 universe/galaxy 两套坐标系切换，避免数值范围过大。",
         "点击检测可以复用渲染 traversal，只是返回目标位置和 ID。",
-        "单帧黑屏或暗屏的交互 shader，要结合代码判断是否缺少输入状态。"
+        "稀疏程序场景适合用 voxel traversal 跳过空空间。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -27005,12 +27010,15 @@
       "technique_paths": [
         "技术实现/几何生成/体素_网格遍历",
         "技术实现/音视频与输入/键盘",
+        "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
+        "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查",
         "技术实现/运行能力/仅视觉预览",
+        "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "visual-only",
@@ -27029,6 +27037,11 @@
           },
           {
             "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
             "score": 16,
             "reason": "文本强调多 pass/反馈"
           },
@@ -27036,36 +27049,6 @@
             "chapter": "systems.multipass-feedback",
             "score": 5,
             "reason": "pass 数量 2"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
           },
           {
             "chapter": "systems.audio-interaction",
@@ -27076,13 +27059,38 @@
             "chapter": "systems.audio-interaction",
             "score": 18,
             "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 14,
+            "reason": "文本强调音频/交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 6,
+            "reason": "输入类型 keyboard"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
           }
         ],
         "manual_reasons": [
           "可点击宇宙浏览器",
           "buffer 保存相机/目标状态，坐标系切换、点击 traversal 和 galaxy/star/planet 分层渲染是 shader 内应用范例"
         ],
-        "summary_excerpt": "一个可点击的程序化星场/宇宙浏览 shader。它用缓冲保存相机状态和目标类型，支持从宇宙星系场点击进入星系，再点击恒星、云团或行星靠近；渲染端用分层坐标系和 voxel traversal 生成 galaxy field、star field 与可选行星。"
+        "summary_excerpt": "一个可点击的程序化星场/宇宙浏览 shader。它用 Buffer A 的低 texel 状态表保存相机、目标、坐标系和飞行插值，支持从宇宙星系场点击进入星系，再点击恒星、云团或行星靠近；渲染端用分层坐标系和 voxel traversal 生成 galaxy field、star field、intergalactic cloud、supernova remnant 与可选行星。学习价值在于“如何把交互导航、尺度切换和程序宇宙渲染放进 Shadertoy”。"
       }
     },
     {

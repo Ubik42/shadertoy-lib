@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T13:50:45.164Z",
+  "generated_at": "2026-07-07T13:54:15.424Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "node_count": 118,
   "counts": {
@@ -63,7 +63,7 @@
       "visual.ui-game-education.tutorial-reference": 113
     },
     "all_paths": {
-      "technique": 9209,
+      "technique": 9214,
       "technique.geometry": 1252,
       "technique.geometry.analytic-intersection": 165,
       "technique.geometry.curve-segment": 135,
@@ -71,36 +71,36 @@
       "technique.geometry.sdf-raymarching": 763,
       "technique.geometry.two-d-sdf": 55,
       "technique.geometry.voxel-grid": 51,
-      "technique.media-input": 1291,
+      "technique.media-input": 1292,
       "technique.media-input.cubemap": 96,
       "technique.media-input.keyboard": 87,
       "technique.media-input.mic-webcam": 52,
-      "technique.media-input.mouse": 245,
+      "technique.media-input.mouse": 246,
       "technique.media-input.music-fft": 210,
       "technique.media-input.sound-pass": 43,
       "technique.media-input.texture-sampling": 458,
       "technique.media-input.video": 100,
-      "technique.postprocess": 850,
-      "technique.postprocess.antialiasing": 144,
+      "technique.postprocess": 851,
+      "technique.postprocess.antialiasing": 145,
       "technique.postprocess.bloom-glow": 206,
       "technique.postprocess.blur-gaussian-bokeh": 195,
       "technique.postprocess.chromatic-rgb-shift": 51,
       "technique.postprocess.crt-glitch-scanline": 34,
       "technique.postprocess.tonemapping": 220,
-      "technique.procedural-signal": 1425,
+      "technique.procedural-signal": 1427,
       "technique.procedural-signal.domain-warp": 41,
       "technique.procedural-signal.fbm": 204,
       "technique.procedural-signal.fractal-folding": 180,
-      "technique.procedural-signal.hash-random": 369,
-      "technique.procedural-signal.noise": 560,
+      "technique.procedural-signal.hash-random": 372,
+      "technique.procedural-signal.noise": 559,
       "technique.procedural-signal.voronoi-cellular": 71,
-      "technique.rendering-material": 1431,
+      "technique.rendering-material": 1429,
       "technique.rendering-material.normal-shadow-ao": 522,
       "technique.rendering-material.path-tracing": 91,
-      "technique.rendering-material.pbr-brdf": 64,
+      "technique.rendering-material.pbr-brdf": 63,
       "technique.rendering-material.reflection-refraction-fresnel": 320,
       "technique.rendering-material.subsurface-scattering": 53,
-      "technique.rendering-material.volumetric-rendering": 381,
+      "technique.rendering-material.volumetric-rendering": 380,
       "technique.runtime": 2153,
       "technique.runtime.audio-dependent": 136,
       "technique.runtime.complete-preview": 849,
@@ -111,9 +111,9 @@
       "technique.runtime.preview-issue": 46,
       "technique.runtime.visual-only": 75,
       "technique.runtime.volume-resource": 157,
-      "technique.state-simulation": 807,
+      "technique.state-simulation": 810,
       "technique.state-simulation.cellular-automata": 6,
-      "technique.state-simulation.feedback-buffer": 210,
+      "technique.state-simulation.feedback-buffer": 213,
       "technique.state-simulation.fluid": 107,
       "technique.state-simulation.multi-pass": 291,
       "technique.state-simulation.particles": 87,
@@ -948,7 +948,7 @@
         "technique.runtime"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 9209
+      "all_path_count": 9214
     },
     {
       "id": "geometry",
@@ -1050,7 +1050,7 @@
         "technique.procedural-signal.fractal-folding"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 1425
+      "all_path_count": 1427
     },
     {
       "id": "hash-random",
@@ -1061,7 +1061,7 @@
       "parent_path": "technique.procedural-signal",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 369
+      "all_path_count": 372
     },
     {
       "id": "noise",
@@ -1072,7 +1072,7 @@
       "parent_path": "technique.procedural-signal",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 560
+      "all_path_count": 559
     },
     {
       "id": "fbm",
@@ -1134,7 +1134,7 @@
         "technique.rendering-material.path-tracing"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 1431
+      "all_path_count": 1429
     },
     {
       "id": "normal-shadow-ao",
@@ -1167,7 +1167,7 @@
       "parent_path": "technique.rendering-material",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 64
+      "all_path_count": 63
     },
     {
       "id": "subsurface-scattering",
@@ -1189,7 +1189,7 @@
       "parent_path": "technique.rendering-material",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 381
+      "all_path_count": 380
     },
     {
       "id": "path-tracing",
@@ -1218,7 +1218,7 @@
         "technique.postprocess.crt-glitch-scanline"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 850
+      "all_path_count": 851
     },
     {
       "id": "blur-gaussian-bokeh",
@@ -1262,7 +1262,7 @@
       "parent_path": "technique.postprocess",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 144
+      "all_path_count": 145
     },
     {
       "id": "chromatic-rgb-shift",
@@ -1303,7 +1303,7 @@
         "technique.state-simulation.cellular-automata"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 807
+      "all_path_count": 810
     },
     {
       "id": "multi-pass",
@@ -1325,7 +1325,7 @@
       "parent_path": "technique.state-simulation",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 210
+      "all_path_count": 213
     },
     {
       "id": "temporal-accumulation",
@@ -1400,7 +1400,7 @@
         "technique.media-input.mouse"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 1291
+      "all_path_count": 1292
     },
     {
       "id": "texture-sampling",
@@ -1488,7 +1488,7 @@
       "parent_path": "technique.media-input",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 245
+      "all_path_count": 246
     },
     {
       "id": "runtime",

@@ -58,10 +58,8 @@
 |---|---|---|---|
 | #595 Elephant / 复杂的 procedural SDF 象群场景 | 生成记录，待确认深度（reviewed_code_local_preview_issue_restricted_source） | 一个复杂的 procedural SDF 象群场景。它把作品拆成背景/重投影、前景大象细节和景深 gather 三层，用大量 ellipsoid/Bezier/segment 组合动物形体，再用材质 id、ray differential… | [doc](../../../deep-generated/shaders/4dKGWm-Elephant.md) |
 | #498 Ishigami Kouko / 大型程序化漫画角色 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个大型程序化漫画角色 shader。它用 SDF 生成头、脸、身体和头发体积，再在命中点的局部 UV 中用 2D SDF/Bezier 画出漫画线稿，鼠标交互通过 buffer feedback 存 quaternion 状态。 | [doc](../../../deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md) |
-| #29 Selfie Girl / 复杂的程序化角色 SDF shader | 生成记录，待确认深度（reviewed_code_render_failed） | 一个复杂的程序化角色 SDF shader。它用大量解析距离函数和 Bezier/segment 结构建出自拍女孩、头发、帽衫、脸部细节和动画表情；背景 pass 独立 raymarch 森林、桥和地面，再用景深 buffer 模糊后与前… | [doc](../../../deep-generated/shaders/WsSBzh-Selfie_Girl.md) |
 | #878 Morning city / Morning city 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Morning city 是一个Morning city 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material sha… | [doc](../../../deep-generated/shaders/XsBSRG-Morning_city.md) |
 | #852 Glow City / 火焰、能量或发光体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Glow City 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、volumetr… | [doc](../../../deep-generated/shaders/XlsyWB-Glow_City.md) |
-| #83 Enscape Cube / 海面体积云与漂浮立方体的综合渲染器 | 生成记录，待确认深度（reviewed_code_render_limited） | 一个海面体积云与漂浮立方体的综合渲染器。它把程序海浪、体积云散射、天空反射、GGX/菲涅尔水面、SDF 立方体、bloom、ACES 和 TAA 组合起来，目标是表现一个在海面上漂浮并被云天环境反射的 Enscape logo 场景。 | [doc](../../../deep-generated/shaders/4dSBDt-Enscape_Cube.md) |
 
 本章学习目标：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
@@ -71,7 +69,7 @@
 - 难度范围：3-5
 - 角色结构：封顶 23，参考 14，核心 9，案例 1
 - 预览能力：完整可预览 34，媒体缺失 7，视觉可预览 6
-- 整理质量：已深读 41，结构化草稿 2，其他生成/未知 4
+- 整理质量：已深读 43，结构化草稿 2，其他生成/未知 2
 
 高频辅助技术：
 
@@ -82,11 +80,11 @@
 | 技术实现/运行能力/可完整预览 | 34 |
 | 技术实现/运行能力/依赖外部媒体 | 31 |
 | 技术实现/音视频与输入/纹理采样 | 29 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 26 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 26 |
-| 技术实现/渲染与材质/体积渲染 | 26 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 25 |
+| 技术实现/渲染与材质/体积渲染 | 25 |
 | 技术实现/状态与模拟/多 Pass 管线 | 23 |
-| 技术实现/程序信号/Hash_随机 | 19 |
+| 技术实现/程序信号/Hash_随机 | 21 |
 | 技术实现/后处理/色调映射 | 15 |
 | 技术实现/后处理/Bloom_Glow | 15 |
 
@@ -143,12 +141,12 @@
 
 ### 水体与海面（2）
 
-合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
+合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #500 Venice / 夜间运河城市 SDF 场景 | 5 | 参考 | 用 building index -> hash params 能快速生成重复但不完全相同的城市街景。；几何 material id 随距离一起返回，方便命中后分材质着色。；水面… |
-| #83 Enscape Cube / 海面体积云与漂浮立方体的综合渲染器 | 5 | 封顶 | 水面反射可以在 skyRay 和 SDF 场景之间切换，得到环境与物体共同反射。；后处理分 pass 做 bloom、ACES 和 TAA，是大型 shader 保质感的重要结构… |
+| #83 Enscape Cube / 海面体积云与漂浮立方体的综合渲染器 | 5 | 封顶 | 水面反射可以在 skyRay 和 SDF 场景之间切换，得到环境与物体共同反射。；浮体姿态可由局部水面高度采样估算，不必模拟刚体。；体积云、海面、物体、后处理按 pass/函数分… |
 
 ### Shader 内应用、小游戏、GUI 与文字系统（2）
 
@@ -276,7 +274,7 @@
 
 **对照阅读**
 
-#115 Greek Temple / 程序希腊神庙场景、#353 Surfer Boy / 为固定镜头精心建模的多 pass SDF 卡通人物场景、#29 Selfie Girl / 复杂的程序化角色 SDF shader、#726 ValleyRace / 面向速度感的多 pass 程序场景
+#115 Greek Temple / 程序希腊神庙场景、#29 Selfie Girl / 复杂的程序化角色 SDF shader、#353 Surfer Boy / 为固定镜头精心建模的多 pass SDF 卡通人物场景、#726 ValleyRace / 面向速度感的多 pass 程序场景
 
 **边界与注意**
 
@@ -778,7 +776,7 @@ You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发�
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#29 Selfie Girl / 复杂的程序化角色 SDF shader、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景
 
 **边界与注意**
 
@@ -1434,21 +1432,21 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 - 深读：[doc](../../../deep-generated/shaders/WsSBzh-Selfie_Girl.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 90
-- 整理质量：生成记录，待确认深度（reviewed_code_render_failed）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、曲线_线段距离、SDF_Raymarching、纹理采样、视频输入、Blur_Gaussian_Bokeh、fBM_多层噪声
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_character_portrait_restricted）
+- 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、曲线_线段距离、SDF_Raymarching、纹理采样、视频输入、抗锯齿、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 2，common 1，image 1；input texture 4，buffer 3，volume 2；预览 完整可预览
 
 **为什么读它**
 
-一个复杂的程序化角色 SDF shader。它用大量解析距离函数和 Bezier/segment 结构建出自拍女孩、头发、帽衫、脸部细节和动画表情；背景 pass 独立 raymarch 森林、桥和地面，再用景深 buffer 模糊后与前景人物合成。适合研究高复杂度 SDF 角色、程序化表情动画和多 pass 景深合成；当前本地预览器需要修复 volume/sampler3D 兼容性后才能可靠截图。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个复杂的程序化角色 SDF shader。它用大量解析距离函数和 Bezier/segment 结构建出自拍女孩、头发、帽衫、脸部细节和动画表情；背景 pass 独立 raymarch 森林、桥和地面，再用景深 buffer 模糊后与前景人物合成。适合研究高复杂度 SDF 角色、程序化表情动画、多 pass 景深合成，以及“复杂角色为什么需要把背景和人物拆开渲染”。当前本地预览器需要修复 volume/sampler3D 兼容性后才能可靠截图。
 
 **做法拆解**
 
-这是一个大型多 pass SDF 作品： - Common 是几何/噪声库，包含 smooth min/max、球、椭球、盒、torus、Bezier、segment、cone、rhombus、3D/2D texture noise、fbm 和相机函数。 - Buffer A 渲染背景环境：sdGround、sdBridge、sdForest 构造地面、桥和森林；renderBackground 做背景 raymarch、材质、阴影和距离输出。 - Buffer B 对 Buffer A 做景深 gather，根据背景深度的 circle of confusion 扫描邻域并保持能量。 - Image pass 渲染人物本体：sdHair、sdHoodie、map 组合头发、脸、衣服、五官、手和设备；animTurn、animBlink 和 animHead 控制转头、眨眼、嘴部和头部姿态；最后把人物与已模糊的背景合成。 这个作品的重点不是某个单一 SDF primitive，而是“角色建模 + 表情动画 + 背景环境 + 景深合成”的完整程序片。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是一个大型多 pass SDF 作品： - Common 是几何/噪声库，包含 smooth min/max、球、椭球、盒、torus、Bezier、segment、cone、rhombus、3D/2D texture noise、fbm 和相机函数。 - Buffer A 渲染背景环境：sdGround 用大盒体和正弦扰动做雪地/河岸，sdBridge 用重复盒体和轻微变形做木桥，sdForest 用分块随机和少量近邻树构建松林。renderBackground 做 raymarch、材质、软阴影、AO、雾和深度输出，还用上一帧相机矩阵做廉价 TAA。 - Buffer B 对 Buffer A 做景深 gather。它根据背景深度计算 circle of confusion，在邻域内按圆形范围收集颜色，并用 1/(coc*coc) 近似保持能量。背景树非常简化，但 DOF 让人脑把它补成真实森林。 - Image pass 渲染人物本体：sdHair 用 Bezier 曲线 + domain repetition 做辫子，sdHoodie 用变形椭球、torus section、segment 和 sphere 做帽衫，map 组合头部、下颌、眼窝、眼球、睫毛、鼻子、嘴唇、牙齿、脖子、肩膀、头发和衣物。animTurn、animBlink、animHead 控制转头、眨眼、嘴部和头部姿态；最后与已模糊的背景合成。 这个作品的重点不是某个单一 SDF primitive，而是“角色建模 + 表情动画 + 背景环境 + 景深合成”的完整程序片。它的源码带有严格作者限制，只适合作为教学分析和原作链接，不应复用、改版…
 
 **独特亮点**
 
-复杂角色可以拆成 Common 几何库、背景 pass、景深 pass、前景角色 pass。；用 Bezier/segment SDF 做头发和衣物边缘，比纯球/盒更自然。；角色动画可以只改坐标变换和局部参数，不必改整体拓扑。；背景先输出深度，再用 gather blur 做可控景深。
+复杂角色可以拆成 Common 几何库、背景 pass、景深 pass、前景角色 pass。；用 Bezier/segment SDF 做头发、嘴唇、眉眼和衣物边缘，比纯球/盒更自然。；角色动画可以只改坐标变换和局部参数，不必改整体拓扑。；背景先输出深度，再用 gather blur 做可控景深。；远景可以低复杂度建模，用景深和构图把预算集中在脸部。
 
 **学习动作**
 
@@ -1458,17 +1456,13 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#595 Elephant / 复杂的 procedural SDF 象群场景、#498 Ishigami Kouko / 大型程序化漫画角色 shader、#353 Surfer Boy / 为固定镜头精心建模的多 pass SDF 卡通人物场景
+#595 Elephant / 复杂的 procedural SDF 象群场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#115 Greek Temple / 程序希腊神庙场景、#101 Tree in the wind / 全程序的风中枫树场景
 
 **边界与注意**
 
 - 代码体量大，依赖 3D volume texture 和精确 pass 输入，本地复现成本高。
 - 单个作品的结构高度定制，不适合直接当通用角色引擎。
 - 当前没有可信本地截图，需要后续渲染链路修好后补视觉复核。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 ### #85 Skyline / 程序化 SDF 城市生成器
 
@@ -1936,21 +1930,21 @@ Morning city 是一个Morning city 相关的程序视觉效果。代码结构属
 - 深读：[doc](../../../deep-generated/shaders/4dSBDt-Enscape_Cube.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 88
-- 整理质量：生成记录，待确认深度（reviewed_code_render_limited）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_ocean_cloud_cube_taa）
 - 技术标签：水体与海面、云、雾、烟与体积积分、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、纹理采样、抗锯齿、Bloom_Glow、色散_RGB Shift
 - Pass/Input：pass buffer 3，image 1；input buffer 4，texture 3，volume 1；预览 完整可预览
 
 **为什么读它**
 
-一个海面体积云与漂浮立方体的综合渲染器。它把程序海浪、体积云散射、天空反射、GGX/菲涅尔水面、SDF 立方体、bloom、ACES 和 TAA 组合起来，目标是表现一个在海面上漂浮并被云天环境反射的 Enscape logo 场景。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个海面体积云与漂浮立方体的综合渲染器。它把程序海浪、体积云散射、天空反射、菲涅尔水面、SDF 立方体、水下折射、泡沫、bloom、ACES 和 TAA 组合起来，目标是表现一个在海面上漂浮并被云天环境反射的 Enscape logo 场景。学习价值在于“如何把多个成熟技术块接成一个统一的户外渲染画面”，而不是某个孤立公式。
 
 **做法拆解**
 
-这是多 pass 工程型 shader。Buffer A 是主场景，包含云、海水、天空、立方体、反射和水面相互作用。clouds 使用 weather/noise 纹理建云密度，skyRay 沿大气层 raymarch 云并用 lightRay 做日光透射。水面来自 TDM Seascape 风格的 sea_octave 和 mapWater，heightMapTracing 追踪海面。 立方体用 map/renderCube 表示，setupCubeForm 根据水面高度设置漂浮姿态，getSeaColor 会在水面反射 sky 或 cube。Buffer B 做 bloom/ACES/自动曝光，Buffer C 做 Marco Salvi 风格的 TAA 历史混合，Image pass 做色差和 vignette 后处理。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/后处理/抗锯齿 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是多 pass 工程型 shader。Buffer A 是主场景，包含云、海水、天空、立方体、反射和水面相互作用。clouds 使用 weather/noise 纹理建云密度：先用大尺度 weather map 决定云团覆盖，再用 3D fbm 切出云边；skyRay 沿大气层 raymarch 云并用 lightRay 从采样点朝太阳方向估计透射光，phase function 使用作者拟合的云散射曲线。 水面来自 TDM Seascape 风格的 sea_octave 和 mapWater。heightMapTracing 用海面高度函数做迭代交点查找，getNormalWater 用高度差分求法线。getSeaColor 是海面可信度的核心：它先算菲涅尔，再决定反射天空还是反射立方体；如果 ray 命中水下/水面附近的 cube，还会走折射路径，把黄色立方体颜色按水体吸收混入海水。泡沫由法线和 cube 入口附近的距离场共同控制。 立方体不是模型资源，而是 map 中多个 round box SDF 拼出的 2x2x2 logo。setupCubeForm 采样三个局部水面高度，估算 X/Z 方向的波面倾斜，再更新 cubeForm 和 Yelevation，让 cube 像被海浪托起来一样轻微倾斜。这个做法不是严格刚体浮力，但视觉上足够让物体和海面绑定。 后处理也很工程化。Buffer B 做随机圆盘 bloom、ACES tonemap 和轻微自动曝光。Buffer C 做 Marco Salvi 风格的 TAA：把当前帧和历史帧转到 YCoCg，用邻域均值/方差 clamp 历史，再 0.95 混合。…
 
 **独特亮点**
 
-水面反射可以在 skyRay 和 SDF 场景之间切换，得到环境与物体共同反射。；后处理分 pass 做 bloom、ACES 和 TAA，是大型 shader 保质感的重要结构。；浮体姿态可由局部水面高度采样估算，不必模拟刚体。
+水面反射可以在 skyRay 和 SDF 场景之间切换，得到环境与物体共同反射。；浮体姿态可由局部水面高度采样估算，不必模拟刚体。；体积云、海面、物体、后处理按 pass/函数分层，能让大型 shader 保持可调试。；YCoCg + 邻域方差 clamp 是 TAA 中常见的历史限制方法。；前端复查大型 shader 时应允许查看中间 buffer，而不是只看最终 Image。
 
 **学习动作**
 
@@ -1964,10 +1958,6 @@ Morning city 是一个Morning city 相关的程序视觉效果。代码结构属
 
 **边界与注意**
 
-- 当前本地 WebGL 编译失败，需要兼容 textureLod/volume texture 后再复核截图。
+- 当前本地 WebGL 编译失败，需要兼容 textureLod / volume texture 后再复核截图。
 - 代码量大且混用多来源技术，适合拆分成云、水、反射、TAA 子文档。
 - 作者注释也提到某些 Chrome 环境有编译问题。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/后处理/抗锯齿 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。

@@ -5,27 +5,27 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 423,
+    "queued_count": 422,
     "p0": 0,
-    "p1": 125,
-    "p2": 298
+    "p1": 122,
+    "p2": 300
   },
   "counts_by_category": {
-    "complex-technique": 308,
-    "multi-pass-feedback": 234,
+    "complex-technique": 307,
+    "multi-pass-feedback": 233,
     "top-200-audit": 200,
-    "second-pass-reviewed": 162,
-    "preview-capability-gap": 137,
+    "second-pass-reviewed": 161,
+    "preview-capability-gap": 136,
     "media-runtime-audit": 123,
-    "interaction-audit": 75,
+    "interaction-audit": 74,
     "missing-media": 73,
-    "rights-risk-review": 35,
-    "preview-or-render-issue": 30
+    "rights-risk-review": 36,
+    "preview-or-render-issue": 27
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 125,
-    "P2": 298
+    "P1": 122,
+    "P2": 300
   },
   "queue": [
     {
@@ -162,61 +162,6 @@
       "rights_flags": [
         "reviewed_visual_and_code"
       ],
-      "second_pass_reviewed": true
-    },
-    {
-      "id": "4dSBDt",
-      "name": "Enscape Cube",
-      "zh_subtitle": "海面体积云与漂浮立方体的综合渲染器",
-      "author": "ThomasSchander",
-      "likes": 432,
-      "sequence": 83,
-      "priority": "P1",
-      "score": 61,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "second-pass-reviewed",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 83).",
-        "Deep status needs follow-up: reviewed_code_render_limited.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses volume input.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dSBDt",
-      "document_path": "curation/deep-generated/shaders/4dSBDt-Enscape_Cube.md",
-      "local_folder": "assets/love-top-1000/000432-4dSBDt-Enscape_Cube",
-      "render_sample": "artifacts/render-samples/4dSBDt-Enscape_Cube.png",
-      "deep_status": "reviewed_code_render_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "texture": 3,
-        "volume": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
       "second_pass_reviewed": true
     },
     {
@@ -711,112 +656,6 @@
         "cc_by_nc_sa",
         "reviewed_visual_and_code"
       ],
-      "second_pass_reviewed": true
-    },
-    {
-      "id": "WsSBzh",
-      "name": "Selfie Girl",
-      "zh_subtitle": "复杂的程序化角色 SDF shader",
-      "author": "iq",
-      "likes": 649,
-      "sequence": 29,
-      "priority": "P1",
-      "score": 53,
-      "categories": [
-        "media-runtime-audit",
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "second-pass-reviewed",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 29).",
-        "Deep status needs follow-up: reviewed_code_render_failed.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses volume input.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WsSBzh",
-      "document_path": "curation/deep-generated/shaders/WsSBzh-Selfie_Girl.md",
-      "local_folder": "assets/love-top-1000/000649-WsSBzh-Selfie_Girl",
-      "render_sample": "artifacts/render-samples/WsSBzh-Selfie_Girl.png",
-      "deep_status": "reviewed_code_render_failed",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 3,
-        "texture": 4,
-        "volume": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true
-    },
-    {
-      "id": "XlcSDr",
-      "name": "Clickable Starfield",
-      "zh_subtitle": "可点击的程序化星场/宇宙浏览 shader",
-      "author": "iapafoto",
-      "likes": 264,
-      "sequence": 201,
-      "priority": "P1",
-      "score": 53,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "second-pass-reviewed"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XlcSDr",
-      "document_path": "curation/deep-generated/shaders/XlcSDr-Clickable_Starfield.md",
-      "local_folder": "assets/love-top-1000/000264-XlcSDr-Clickable_Starfield",
-      "render_sample": "artifacts/render-samples/XlcSDr-Clickable_Starfield.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "volumetric-clouds",
-        "multi-pass-feedback",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
       "second_pass_reviewed": true
     },
     {
@@ -15903,6 +15742,61 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "4dSBDt",
+      "name": "Enscape Cube",
+      "zh_subtitle": "海面体积云与漂浮立方体的综合渲染器",
+      "author": "ThomasSchander",
+      "likes": 432,
+      "sequence": 83,
+      "priority": "P2",
+      "score": 26,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 83).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses volume input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4dSBDt",
+      "document_path": "curation/deep-generated/shaders/4dSBDt-Enscape_Cube.md",
+      "local_folder": "assets/love-top-1000/000432-4dSBDt-Enscape_Cube",
+      "render_sample": "artifacts/render-samples/4dSBDt-Enscape_Cube.png",
+      "deep_status": "reviewed_visual_and_code_ocean_cloud_cube_taa",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 3,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 4,
+        "texture": 3,
+        "volume": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "tdjBR1",
       "name": "Volumetric lighting",
       "zh_subtitle": "体积数据光照实验",
@@ -16960,6 +16854,63 @@
       },
       "input_types": {
         "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "WsSBzh",
+      "name": "Selfie Girl",
+      "zh_subtitle": "复杂的程序化角色 SDF shader",
+      "author": "iq",
+      "likes": 649,
+      "sequence": 29,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "media-runtime-audit",
+        "multi-pass-feedback",
+        "rights-risk-review",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 29).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses volume input.",
+        "Rights/status flags require reuse caution.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/WsSBzh",
+      "document_path": "curation/deep-generated/shaders/WsSBzh-Selfie_Girl.md",
+      "local_folder": "assets/love-top-1000/000649-WsSBzh-Selfie_Girl",
+      "render_sample": "artifacts/render-samples/WsSBzh-Selfie_Girl.png",
+      "deep_status": "reviewed_visual_and_code_sdf_character_portrait_restricted",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 3,
+        "texture": 4,
+        "volume": 2
       },
       "missing_media_inputs": [],
       "rights_flags": [

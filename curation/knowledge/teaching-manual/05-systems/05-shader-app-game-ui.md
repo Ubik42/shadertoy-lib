@@ -56,12 +56,12 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #201 Clickable Starfield / 可点击的程序化星场/宇宙浏览 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个可点击的程序化星场/宇宙浏览 shader。它用缓冲保存相机状态和目标类型，支持从宇宙星系场点击进入星系，再点击恒星、云团或行星靠近；渲染端用分层坐标系和 voxel traversal 生成 galaxy field、star fi… | [doc](../../../deep-generated/shaders/XlcSDr-Clickable_Starfield.md) |
 | #765 96-bit 8x12 Font / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 96-bit 8x12 Font 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面… | [doc](../../../deep-generated/shaders/Mt2GWD-96-bit_8x12_Font.md) |
 | #968 Basic Color Picker / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Basic Color Picker 是一个以程序几何为核心的三维 shader。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、lighting / m… | [doc](../../../deep-generated/shaders/4cjBDc-Basic_Color_Picker.md) |
 | #187 vt220 coding at night edition / 复古 VT220 夜间编码 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个复古 VT220 夜间编码 shader。它先在缓冲里生成字符屏幕和动态内容，再在 Image pass 中把屏幕贴到弯曲 CRT 表面，并叠加外壳、反射、边缘和暗光，形成老式终端的实体感。 | [doc](../../../deep-generated/shaders/XdtfzX-vt220_coding_at_night_edition.md) |
 | #998 Easy Text in Shaders / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Easy Text in Shaders 是一个文字、UI 或交互游戏类 shader。代码结构属于 image + common，主要技术线索包括 lighting / material shading、audio / sound re… | [doc](../../../deep-generated/shaders/dsGXDt-Easy_Text_in_Shaders.md) |
 | #890 Shadertext proportional spacing / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Shadertext proportional spacing 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedura… | [doc](../../../deep-generated/shaders/4s3XDn-Shadertext_proportional_spacing.md) |
+| #597 Ascii Art / 经典 bitmap-to-ASCII shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个经典 bitmap-to-ASCII shader。它把输入视频按 8 像素块降采样，根据灰度选择整数编码的 5x5 字符，再用字符 mask 决定输出彩色或黑白像素。 | [doc](../../../deep-generated/shaders/lssGDj-Ascii_Art.md) |
 
 本章学习目标：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：已深读 43，结构化草稿 13，其他生成/未知 3
+- 整理质量：已深读 44，结构化草稿 13，其他生成/未知 2
 
 高频辅助技术：
 
@@ -83,12 +83,12 @@
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 35 |
 | 技术实现/音视频与输入/纹理采样 | 32 |
 | 技术实现/状态与模拟/多 Pass 管线 | 29 |
-| 技术实现/音视频与输入/鼠标 | 25 |
+| 技术实现/音视频与输入/鼠标 | 26 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 24 |
+| 技术实现/状态与模拟/反馈 Buffer | 22 |
 | 技术实现/音视频与输入/键盘 | 21 |
-| 技术实现/状态与模拟/反馈 Buffer | 21 |
 | 技术实现/音视频与输入/音乐 FFT | 17 |
-| 技术实现/程序信号/Hash_随机 | 14 |
+| 技术实现/程序信号/Hash_随机 | 15 |
 
 ## 技术簇与合并阅读
 
@@ -1091,21 +1091,21 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 - 深读：[doc](../../../deep-generated/shaders/XlcSDr-Clickable_Starfield.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 92
-- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
-- 技术标签：星空、星云、行星与宇宙尺度、体素、网格遍历与离散空间、多 Pass 管线、反馈 Buffer 与时间累积、体素_网格遍历、键盘、纹理采样、体积渲染、依赖外部媒体
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_clickable_starfield_navigation）
+- 技术标签：星空、星云、行星与宇宙尺度、体素、网格遍历与离散空间、多 Pass 管线、反馈 Buffer 与时间累积、体素_网格遍历、键盘、鼠标、纹理采样、Hash_随机
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1，texture 1；预览 视觉可预览
 
 **为什么读它**
 
-一个可点击的程序化星场/宇宙浏览 shader。它用缓冲保存相机状态和目标类型，支持从宇宙星系场点击进入星系，再点击恒星、云团或行星靠近；渲染端用分层坐标系和 voxel traversal 生成 galaxy field、star field 与可选行星。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个可点击的程序化星场/宇宙浏览 shader。它用 Buffer A 的低 texel 状态表保存相机、目标、坐标系和飞行插值，支持从宇宙星系场点击进入星系，再点击恒星、云团或行星靠近；渲染端用分层坐标系和 voxel traversal 生成 galaxy field、star field、intergalactic cloud、supernova remnant 与可选行星。学习价值在于“如何把交互导航、尺度切换和程序宇宙渲染放进 Shadertoy”。
 
 **做法拆解**
 
-这是一个大型交互宇宙浏览器。Buffer A 保存相机和目标状态：saveConfig 把移动模式、目标类型、坐标系、相机位置、方向、目标位置等写进缓冲前几格。初始化时相机处在 universe 坐标；之后如果点击命中 galaxy/star/planet，就更新 ro_from、ro_to、rd_from、rd_to，让相机在 TRAVEL_DELAY 内飞向目标。 Image pass 负责真正绘制。它先读取配置，判断当前是在 universe 还是 galaxy 坐标系；renderGalaxyField 用 3D voxel traversal 在宇宙网格里找星系，renderStarField 在星系内部找恒星，renderPlanetField 可选地渲染行星。还包含 galaxy、supernova、intergalactic cloud 等体积/盘面函数。它的复杂度主要在尺度切换和点击导航，而不是单帧截图。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/键盘、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+这是一个大型交互宇宙浏览器。Buffer A 保存相机和目标状态：saveConfig 把移动模式、目标类型、坐标系、当前时间、相机位置/方向、目标位置、galaxy position、起止位置和起止方向写进缓冲前几个 texel。初始化时相机处在 universe 坐标；之后如果点击命中 galaxy/star/planet，就更新 ro_from、ro_to、rd_from、rd_to，让相机在 TRAVEL_DELAY=4 秒内飞向目标。 Image pass 负责真正绘制。它先读取配置，判断当前是在 universe、galaxy 还是 solar system 坐标系；renderGalaxyField 用 3D voxel traversal 在宇宙网格里找星系，renderStarField 在星系内部找恒星，renderPlanetField 可选地渲染行星。还包含 galaxy、supernova remnant、intergalactic cloud、black body star color、star ray、planet 等多个程序函数。 坐标系切换是核心。Universe 网格用大步长组织星系，Galaxy 网格用小得多的步长组织恒星，kU2G / kG2U 在两个尺度之间转换。当相机飞入某个星系范围，Buffer A 会把 Config 从 universe 转到 galaxy 坐标，以保留精度；飞出星系时再转回 universe。这个处理比单纯把世界坐标越做越大更可靠。
 
 **独特亮点**
 
-交互式 shader 可以把 UI/相机状态存到低分辨率缓冲前几格。；大尺度宇宙场景适合用 universe/galaxy 两套坐标系切换，避免数值范围过大。；点击检测可以复用渲染 traversal，只是返回目标位置和 ID。；单帧黑屏或暗屏的交互 shader，要结合代码判断是否缺少输入状态。
+交互式 shader 可以把 UI/相机状态存到低分辨率缓冲前几格。；大尺度宇宙场景适合用 universe/galaxy 两套坐标系切换，避免数值范围过大。；点击检测可以复用渲染 traversal，只是返回目标位置和 ID。；稀疏程序场景适合用 voxel traversal 跳过空空间。；单帧黑屏或暗屏的交互 shader，要结合代码判断是否缺少输入状态。
 
 **学习动作**
 
@@ -1115,17 +1115,13 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 
 **对照阅读**
 
-#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#142 Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例、#154 Interactive thinks / 带内置滑杆的交互式体积噪声 shader、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...
+#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#154 Interactive thinks / 带内置滑杆的交互式体积噪声 shader、#142 Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例、#723 Procedural Swords / 完整的像素剑生成管线
 
 **边界与注意**
 
-- 当前本地预览未显示主要星系内容，需要真实点击流程或特定初始帧重新截图。
+- 当前本地预览未显示主要星系内容，需要真实点击流程或特定初始 Config 重新截图。
 - 源码标注 CC BY-NC-SA 3.0，后续公开使用需要保留许可和非商业限制。
-- 代码量大且状态机复杂，作为训练/学习样本应拆成“状态缓冲”“星系渲染”“点击导航”几类单独笔记。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/键盘、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+- 代码量大且状态机复杂，作为学习样本应拆成“状态缓冲”“星系渲染”“点击导航”几类单独笔记。
 
 ### #229 UI Test 5 / 科幻 HUD 组件实验 shader
 
@@ -1872,7 +1868,7 @@ Buffer A 负责 slider 管理。SLIDER_init 从上一帧第一个像素读取四
 
 **对照阅读**
 
-#723 Procedural Swords / 完整的像素剑生成管线、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#456 Fractal Explorer DOF / 交互式分形浏览器、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...
+#723 Procedural Swords / 完整的像素剑生成管线、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#456 Fractal Explorer DOF / 交互式分形浏览器、#201 Clickable Starfield / 可点击的程序化星场/宇宙浏览 shader
 
 **边界与注意**
 

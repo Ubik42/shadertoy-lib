@@ -53,10 +53,8 @@
       "reviewed_code_preview_failed": 4,
       "reviewed_code_preview_failed_cc0": 1,
       "reviewed_code_preview_failed_restricted": 1,
-      "reviewed_code_preview_limited": 9,
-      "reviewed_code_render_failed": 1,
+      "reviewed_code_preview_limited": 8,
       "reviewed_code_render_input_limited": 1,
-      "reviewed_code_render_limited": 1,
       "reviewed_visual_and_code": 559,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_industrial_voronoi": 1,
@@ -93,6 +91,7 @@
       "reviewed_visual_and_code_cell_restricted_music": 1,
       "reviewed_visual_and_code_chameleon_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_cheap_sdf_curvature": 1,
+      "reviewed_visual_and_code_clickable_starfield_navigation": 1,
       "reviewed_visual_and_code_cloudy_tunnel_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_codegolf_waveform": 1,
       "reviewed_visual_and_code_contra_sprite_game": 1,
@@ -161,6 +160,7 @@
       "reviewed_visual_and_code_noise_flow_lines_feedback": 1,
       "reviewed_visual_and_code_non_euclidean_keyboard_feedback": 1,
       "reviewed_visual_and_code_nox_cloud_tunnel": 1,
+      "reviewed_visual_and_code_ocean_cloud_cube_taa": 1,
       "reviewed_visual_and_code_papercut_lightbox": 1,
       "reviewed_visual_and_code_paroi_jaune_multi_buffer_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_path_tracing": 1,
@@ -199,6 +199,7 @@
       "reviewed_visual_and_code_sanctuary_sound_texture": 1,
       "reviewed_visual_and_code_sci_fi_ui_sound": 1,
       "reviewed_visual_and_code_sdf_alien_scene_restricted": 1,
+      "reviewed_visual_and_code_sdf_character_portrait_restricted": 1,
       "reviewed_visual_and_code_sdf_character_walk": 1,
       "reviewed_visual_and_code_sdf_geodesic": 1,
       "reviewed_visual_and_code_sdf_grass_taa": 1,
@@ -266,7 +267,7 @@
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 844
+        "count": 847
       },
       {
         "id": "cc_by_nc_sa",
@@ -291,7 +292,7 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 526
+        "count": 527
       },
       {
         "id": "fractal-folding",
@@ -361,7 +362,7 @@
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 126
+        "count": 127
       },
       {
         "id": "visual-composition",
