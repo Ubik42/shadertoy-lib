@@ -5,10 +5,10 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Queued records: 400
+- Queued records: 396
 - P0: 0
 - P1: 65
-- P2: 335
+- P2: 331
 
 ## Priority Counts
 
@@ -16,21 +16,21 @@ Source index: `curation/knowledge/generated/shader-index.json`
 |---|---:|
 | P0 | 0 |
 | P1 | 65 |
-| P2 | 335 |
+| P2 | 331 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| complex-technique | 292 |
-| multi-pass-feedback | 211 |
-| second-pass-reviewed | 202 |
+| complex-technique | 288 |
+| multi-pass-feedback | 208 |
+| second-pass-reviewed | 203 |
 | top-200-audit | 200 |
 | preview-capability-gap | 125 |
-| media-runtime-audit | 120 |
+| media-runtime-audit | 119 |
 | missing-media | 73 |
 | interaction-audit | 63 |
-| rights-risk-review | 30 |
+| rights-risk-review | 27 |
 | preview-or-render-issue | 25 |
 
 ## Top Queue
@@ -117,5 +117,5 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P2 | 36 | [RiverScape<br>水体峡湾 progressive path tracer](../curation/deep-generated/shaders/dlSGWD-RiverScape.md) | dlSGWD | complex-technique, multi-pass-feedback | Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 34 | [Remnant X<br>带音乐的分形机械飞行场景](../curation/deep-generated/shaders/4sjSW1-Remnant_X.md) | 4sjSW1 | media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 80).<br>Contains sound pass; needs audio render/listening sample. |
 | P2 | 34 | [sound - acid jam<br>完整的 Shadertoy Sound pass acid t...](../curation/deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) | ldfSW2 | media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 129).<br>Contains sound pass; needs audio render/listening sample. |
-| ... | ... | ... | ... | ... | 320 more in JSON report |
+| ... | ... | ... | ... | ... | 316 more in JSON report |
 

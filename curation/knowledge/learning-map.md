@@ -81,6 +81,7 @@ Topics: `lighting-materials`, `path-tracing`, `postprocessing`, `texture-media`
 | Shader | 中文副标题 | ID | Author | Likes | Doc | Why read |
 |---|---|---|---|---:|---|---|
 | Tiny Planet: Earth | 小型地球隐式表面渲染器 | `lt3XDM` | morgan3d | 422 | [doc](../deep-generated/shaders/lt3XDM-Tiny_Planet_Earth.md) | 一个小型地球隐式表面渲染器。它用 fbm 球面高度场生成夸张大陆、山脉、水体和极冠，用低分辨率云壳 raymarch 生成云影，再通过大气散射、星场和 bloom 输出一个玩具感但层次完整的 Earth-like tiny planet。 |
+| Abstract Glassy Field | 发热玻璃 blob 通道 | `4ttGDH` | Shane | 357 | [doc](../deep-generated/shaders/4ttGDH-Abstract_Glassy_Field.md) | 一个发热玻璃 blob 通道。它用路径引导的三维正弦场构造有机团块，用 raymarch 命中表面并在接近表面时累积 glow，再以伪环境映射、反射折射、高光和红紫配色做出热熔玻璃般的抽象空间。 |
 | Greek Temple | 程序希腊神庙场景 | `ldScDh` | iq | 357 | [doc](../deep-generated/shaders/ldScDh-Greek_Temple.md) | 一个程序希腊神庙场景。它用 SDF 重复柱廊、台阶、屋顶和石块，用纹理地形和 false perspective 构造远处海岛，再通过手工调制的太阳、AO、反弹光、阴影和天空雾把建筑合成到暖色山海景观中。 |
 | Red Crash - Procedural GFX | 程序化科幻坠毁场景 | `ssBGRG` | NuSan | 278 | [doc](../deep-generated/shaders/ssBGRG-Red_Crash_-_Procedural_GFX.md) | 一个程序化科幻坠毁场景。它用噪声地形、SDF 飞船残骸、烟尘和红色夕阳组合出“飞船坠落后燃烧”的画面，核心价值在于用极少资产生成完整叙事图像，而不是依赖模型或贴图。 |
 | Traced Tunnel | 粗糙反射方形隧道 shader | `tdjfDR` | Shane | 271 | [doc](../deep-generated/shaders/tdjfDR-Traced_Tunnel.md) | 一个粗糙反射方形隧道 shader。它用四个平面构成无限方管，给墙面做方形极坐标纹理和发光格子，再用多次反射 bounce、随机散射、运动模糊和景深制造出类似 path tracing 的玻璃砖隧道。 |
@@ -91,7 +92,6 @@ Topics: `lighting-materials`, `path-tracing`, `postprocessing`, `texture-media`
 | in my crawl space | 4k intro 移植的灰度通道 raymarch shader | `ttlXRf` | Virgill | 231 | [doc](../deep-generated/shaders/ttlXRf-in_my_crawl_space.md) | 一个 4k intro 移植的灰度通道 raymarch shader。它用时间驱动的距离场组合走廊、灯箱、圆角盒、栅格和墙面纹理，并通过雾化与后期模糊形成阴暗 crawl-space 镜头。 |
 | Image Based PBR Material | Shadertoy 版 image based PBR 材质实验 | `ld3SRr` | Bers | 218 | [doc](../deep-generated/shaders/ld3SRr-Image_Based_PBR_Material.md) | 一个 Shadertoy 版 image based PBR 材质实验。它用滑杆控制材质参数，用 buffer 生成 roughness/scratch 贴图，再通过 cubemap HDR 重映射、GGX/Schlick Fresnel 和 impor... |
 | Surfer Boy | 为固定镜头精心建模的多 pass SDF 卡通人物场景 | `ldd3DX` | iq | 205 | [doc](../deep-generated/shaders/ldd3DX-Surfer_Boy.md) | 一个为固定镜头精心建模的多 pass SDF 卡通人物场景。背景、模糊、人物主体、手和冲浪板被拆成多个 pass 以降低编译与渲染压力，材质上用皮肤/板/指甲的定制 SDF、软阴影、AO 和暖冷补光做出动画电影式海滩肖像。 |
-| [4k] Sync Cord - Revision 2020 | 音乐同步的 4k intro 风格 buffered rayt... | `Ws2cDD` | NuSan | 189 | [doc](../deep-generated/shaders/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md) | 一个音乐同步的 4k intro 风格 buffered raytracing shader。Buffer A 负责随机相机、线缆/盒体求交、DOF 和多反射采样，Image pass 做屏幕空间扩散，最终得到蓝色粒噪隧道和节奏化灯光。 |
 
 ## 5. 状态系统：多 pass、反馈、模拟和音频
 
@@ -118,21 +118,21 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 
 | Topic | Count | Page |
 |---|---:|---|
-| Shader 基础与坐标系统 | 586 | [open](topics/shader-fundamentals.md) |
+| Shader 基础与坐标系统 | 587 | [open](topics/shader-fundamentals.md) |
 | Raymarching / SDF | 759 | [open](topics/raymarching-sdf.md) |
 | Procedural Noise / fBM | 528 | [open](topics/procedural-noise.md) |
 | Fractal / Folding | 183 | [open](topics/fractal-folding.md) |
-| Volumetric / Clouds / Atmosphere | 404 | [open](topics/volumetric-clouds.md) |
+| Volumetric / Clouds / Atmosphere | 406 | [open](topics/volumetric-clouds.md) |
 | Water / Terrain / Nature | 259 | [open](topics/water-terrain-nature.md) |
 | Lighting / Materials | 736 | [open](topics/lighting-materials.md) |
-| Path Tracing / Ray Tracing | 104 | [open](topics/path-tracing.md) |
+| Path Tracing / Ray Tracing | 105 | [open](topics/path-tracing.md) |
 | Postprocess / Image Filter | 407 | [open](topics/postprocessing.md) |
 | Multi-pass / Feedback | 333 | [open](topics/multi-pass-feedback.md) |
 | Simulation / Fluid State | 206 | [open](topics/simulation-fluid.md) |
 | Patterns / Geometry / Tiling | 412 | [open](topics/patterns-geometry.md) |
 | Space / Fire / Energy | 332 | [open](topics/space-energy.md) |
 | Audio / Sound | 220 | [open](topics/audio-sound.md) |
-| Interaction / Game / UI | 356 | [open](topics/interaction-game-ui.md) |
+| Interaction / Game / UI | 357 | [open](topics/interaction-game-ui.md) |
 | Texture / Media Sampling | 755 | [open](topics/texture-media.md) |
 | Optimization / Code Golf | 139 | [open](topics/optimization-code-golf.md) |
 | Visual Composition / Style | 664 | [open](topics/visual-composition.md) |

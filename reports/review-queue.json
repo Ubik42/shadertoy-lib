@@ -5,27 +5,27 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 400,
+    "queued_count": 396,
     "p0": 0,
     "p1": 65,
-    "p2": 335
+    "p2": 331
   },
   "counts_by_category": {
-    "complex-technique": 292,
-    "multi-pass-feedback": 211,
-    "second-pass-reviewed": 202,
+    "complex-technique": 288,
+    "multi-pass-feedback": 208,
+    "second-pass-reviewed": 203,
     "top-200-audit": 200,
     "preview-capability-gap": 125,
-    "media-runtime-audit": 120,
+    "media-runtime-audit": 119,
     "missing-media": 73,
     "interaction-audit": 63,
-    "rights-risk-review": 30,
+    "rights-risk-review": 27,
     "preview-or-render-issue": 25
   },
   "counts_by_priority": {
     "P0": 0,
     "P1": 65,
-    "P2": 335
+    "P2": 331
   },
   "queue": [
     {
@@ -4707,53 +4707,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "MsdGzl",
-      "name": "Basic Montecarlo",
-      "zh_subtitle": "渐进式 Monte Carlo/path tracing 教学...",
-      "author": "iq",
-      "likes": 218,
-      "sequence": 310,
-      "priority": "P2",
-      "score": 34,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MsdGzl",
-      "document_path": "curation/deep-generated/shaders/MsdGzl-Basic_Montecarlo.md",
-      "local_folder": "assets/love-top-1000/000218-MsdGzl-Basic_Montecarlo",
-      "render_sample": "artifacts/render-samples/MsdGzl-Basic_Montecarlo.png",
-      "deep_status": "reviewed_visual_and_code_restricted",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "ldd3DX",
       "name": "Surfer Boy",
       "zh_subtitle": "为固定镜头精心建模的多 pass SDF 卡通人物场景",
@@ -4797,53 +4750,6 @@
         "buffer": 3,
         "texture": 3
       },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ltj3zR",
-      "name": "[NV15] Impact",
-      "zh_subtitle": "包含自生成音频的行星撞击短片",
-      "author": "cabbibo",
-      "likes": 196,
-      "sequence": 371,
-      "priority": "P2",
-      "score": 34,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ltj3zR",
-      "document_path": "curation/deep-generated/shaders/ltj3zR-_NV15_Impact.md",
-      "local_folder": "assets/love-top-1000/000196-ltj3zR-_NV15_Impact",
-      "render_sample": "artifacts/render-samples/ltj3zR-_NV15_Impact.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "simulation-fluid",
-        "space-energy",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {},
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
@@ -4908,56 +4814,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "3tsyzl",
-      "name": "Julia - Quaternion 3",
-      "zh_subtitle": "带时间重投影的四元数 Julia path tracing s...",
-      "author": "iq",
-      "likes": 158,
-      "sequence": 565,
-      "priority": "P2",
-      "score": 34,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3tsyzl",
-      "document_path": "curation/deep-generated/shaders/3tsyzl-Julia_-_Quaternion_3.md",
-      "local_folder": "assets/love-top-1000/000158-3tsyzl-Julia_-_Quaternion_3",
-      "render_sample": "artifacts/render-samples/3tsyzl-Julia_-_Quaternion_3.png",
-      "deep_status": "reviewed_visual_and_code_restricted",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "lldyWn",
@@ -5139,50 +4995,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "4tl3z4",
-      "name": "Simple path tracer",
-      "zh_subtitle": "教学型单 pass path tracer",
-      "author": "reinder",
-      "likes": 128,
-      "sequence": 829,
-      "priority": "P2",
-      "score": 34,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4tl3z4",
-      "document_path": "curation/deep-generated/shaders/4tl3z4-Simple_path_tracer.md",
-      "local_folder": "assets/love-top-1000/000128-4tl3z4-Simple_path_tracer",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_simple_path_tracer_restricted",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "WsXcWn",
@@ -5772,11 +5584,15 @@
       "score": 32,
       "categories": [
         "complex-technique",
+        "second-pass-reviewed",
         "top-200-audit"
       ],
       "reasons": [
         "Top 200 liked corpus audit candidate (sequence 114).",
-        "Simulation / fluid topic needs second-pass explanation."
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
       ],
       "source_url": "https://www.shadertoy.com/view/4ttGDH",
       "document_path": "curation/deep-generated/shaders/4ttGDH-Abstract_Glassy_Field.md",
@@ -5786,10 +5602,13 @@
       "preview_capability": "complete",
       "topics": [
         "raymarching-sdf",
+        "volumetric-clouds",
         "lighting-materials",
+        "path-tracing",
         "postprocessing",
         "simulation-fluid",
         "space-energy",
+        "interaction-game-ui",
         "texture-media",
         "visual-composition"
       ],
@@ -5803,7 +5622,7 @@
       "rights_flags": [
         "reviewed_visual_and_code"
       ],
-      "second_pass_reviewed": false
+      "second_pass_reviewed": true
     },
     {
       "id": "ldfczS",

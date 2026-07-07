@@ -60,3 +60,13 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/4tl3z4-Simple_path_tracer.md`
 - Local folder: `assets/love-top-1000/000128-4tl3z4-Simple_path_tracer`
 - Thumbnail: `assets/love-top-1000/000128-4tl3z4-Simple_path_tracer/thumbnail.jpg`
+
+## 二次复查记录
+
+这篇是 path tracing 教学里非常关键的“next-event estimation 对照实验”。它把画面分成左右两侧：一侧在每个非镜面 bounce 主动采样光源，另一侧只靠路径随机撞到光源。场景很小，但正因为几何简单，噪声差异会非常直观。学习路径上它应紧跟基础 Monte Carlo/path tracing，专门解释为什么 direct light sampling 能降低小光源场景的方差。
+
+解析几何让注意力集中在采样策略上。`iPlane()` 和 `iSphere()` 分别求 Cornell box 的墙面、两个球体和移动球形光源；`intersect()` 返回最近命中距离、材质 id 和法线；`intersectShadow()` 只测试两个实体球是否挡住光源，平面不投阴影，这是一个针对教学场景的简化。材质 id 中 `matIsLight()` 表示光源，`matIsSpecular()` 表示玻璃/镜面球，其余墙面用红绿白漫反射。
+
+`traceEyePath()` 展示了两套贡献路径的区别。每次命中后先检查是否打到 light：如果启用 direct light sampling，只有 specular bounce 后打到光源才把它作为路径贡献，避免和直接采样重复；如果未启用，则任意路径打到光源都算。随后 `getBRDFRay()` 生成下一跳：漫反射用 cosine weighted hemisphere，specular 材质用 Fresnel 在反射和折射之间随机选择。若 direct light sampling 开启，非 specular bounce 会 `sampleLight()` 在球光源表面取一点，发 shadow ray，无遮挡时把 `fcol * LIGHTCOLOR * weight * dot(n,l)` 加到结果。
+
+`mainImage()` 每像素 `SAMPLES=12`，还把 DOF、animated noise 和 motion blur 都塞进采样循环：先抖动像素位置，再抖动镜头孔径，最后在 `MOTIONBLURFPS` 的时间窗口内抖动光源位置。它没有逐帧 accumulation buffer，因此截图会一直有噪声，但左右分屏仍能清楚说明直接光采样的收益。手册中可把它和 `Basic Montecarlo` 对照：前者强调“单帧多样本 + NEE 对照”，后者强调“逐帧累计 + SDF 场景 + sun/sky 显式采样”。

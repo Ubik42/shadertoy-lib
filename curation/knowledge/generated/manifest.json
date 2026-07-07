@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 586
+        "count": 587
       },
       {
         "id": "raymarching-sdf",
@@ -437,7 +437,7 @@
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 404
+        "count": 406
       },
       {
         "id": "water-terrain-nature",
@@ -452,7 +452,7 @@
       {
         "id": "path-tracing",
         "title": "Path Tracing / Ray Tracing",
-        "count": 104
+        "count": 105
       },
       {
         "id": "postprocessing",
@@ -487,7 +487,7 @@
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 356
+        "count": 357
       },
       {
         "id": "texture-media",

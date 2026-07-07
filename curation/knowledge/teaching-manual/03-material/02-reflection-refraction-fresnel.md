@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：初次深读 40，二次复查 10，二次审计候选 29
+- 整理质量：初次深读 40，二次复查 11，二次审计候选 29
 
 高频辅助技术：
 
@@ -701,7 +701,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 
 **对照阅读**
 
-#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#936 simple refraction test / SDF 透明折射路径测试、#307 [SH18] The Eye / 程序化眼部特写、#892 Creation Stone / 透明蓝色宝石/水晶 shader
+#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#114 Abstract Glassy Field / 发热玻璃 blob 通道、#936 simple refraction test / SDF 透明折射路径测试、#307 [SH18] The Eye / 程序化眼部特写
 
 **边界与注意**
 
@@ -889,7 +889,7 @@ Bubble Buckey Balls 是一个重复 buckyball SDF 场景，亮点在“几何对
 
 **对照阅读**
 
-#8 Heartfelt / 屏幕空间雨窗 shader、#454 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...、#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景
+#8 Heartfelt / 屏幕空间雨窗 shader、#454 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...、#114 Abstract Glassy Field / 发热玻璃 blob 通道、#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...
 
 **边界与注意**
 
@@ -1511,7 +1511,7 @@ shape 同时返回面、边、角距离，便于分别控制外壳、发光边�
 - 深读：[doc](../../../deep-generated/shaders/4ttGDH-Abstract_Glassy_Field.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 进阶，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Cubemap、纹理采样、Bloom_Glow、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
@@ -1535,7 +1535,7 @@ shape 同时返回面、边、角距离，便于分别控制外壳、发光边�
 
 **对照阅读**
 
-#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#23 Rhodium liquid carbon / demoscene 风格的液态碳/熔融金属 shader、#307 [SH18] The Eye / 程序化眼部特写、#149 Spout / 折射水柱 raymarch 实验
+#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#23 Rhodium liquid carbon / demoscene 风格的液态碳/熔融金属 shader、#197 Fractured Orb / 碎裂透明球体 shader、#149 Spout / 折射水柱 raymarch 实验
 
 **边界与注意**
 
@@ -1686,7 +1686,7 @@ DragonBall 是一个极简透明橙色球 SDF shader。它用 32 步 sphere trac
 
 **对照阅读**
 
-#668 Crystal Drops / 多 pass 透明液滴光学 shader、#8 Heartfelt / 屏幕空间雨窗 shader、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#197 Fractured Orb / 碎裂透明球体 shader
+#668 Crystal Drops / 多 pass 透明液滴光学 shader、#8 Heartfelt / 屏幕空间雨窗 shader、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#114 Abstract Glassy Field / 发热玻璃 blob 通道
 
 **边界与注意**
 
