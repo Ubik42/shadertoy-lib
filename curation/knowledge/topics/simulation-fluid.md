@@ -1,7 +1,7 @@
 # Simulation / Fluid State
 
 - Topic ID: `simulation-fluid`
-- Indexed shaders: 180
+- Indexed shaders: 181
 - Query: `npm run knowledge:query -- --topic=simulation-fluid --limit=12`
 
 ## Learning Use
@@ -62,7 +62,7 @@
 | Rainier mood | 用哈希网格生成雨滴涟漪的折射 shader | `ldfyzl` | Zavie | 290 | [doc](../../deep-generated/shaders/ldfyzl-Rainier_mood.md) | 一个用哈希网格生成雨滴涟漪的折射 shader。每个网格单元随机产生扩散圆波，代码用中心差分而不是屏幕导数估计涟漪坡度，把累积坡度转成法线后偏移底图采样，从而得到雨滴玻璃般的折射和高光。 |
 | Campfire at night | 高完成度的夜间篝火 shader | `Wtc3W2` | Maurogik | 280 | [doc](../../deep-generated/shaders/Wtc3W2-Campfire_at_night.md) | 一个高完成度的夜间篝火 shader。它用 SDF 生成木柴、火坑石块和煤炭，用重复空间与噪声扰动塑造火焰体积，再在 raymarch 中同时积分实体表面和发光介质，配合 TAA、bloom 和区域光形成真实的夜间火光。 |
 | Handwritten Digit Recognizer CNN | 把手写数字识别 CNN 搬进 Shadertoy 的交互 sh... | `msVXWD` | kishimisu | 277 | [doc](../../deep-generated/shaders/msVXWD-Handwritten_Digit_Recognizer_CNN.md) | 一个把手写数字识别 CNN 搬进 Shadertoy 的交互 shader。它用多个缓冲分别保存输入笔迹、卷积特征、池化结果和输出概率，在 GLSL 中硬编码网络权重并完成前向推理，同时把中间特征图可视化出来。 |
+| Then and Before - PC4k by Altair | PC 4k intro 式的灰阶多场景 madtracing... | `3ddGzn` | KK | 275 | [doc](../../deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md) | 一个 PC 4k intro 式的灰阶多场景 madtracing shader。它用 bitmask 场景表驱动森林、城市、毁灭、水面和黑色核心等片段，在同一个压缩 map 函数里复用噪声地形、lattice 建筑、vines 藤蔓和 Voronoi 破坏，再用 forward marchi... |
 | Dolphin | 无模型的程序化海豚 shader | `4sS3zG` | iq | 275 | [doc](../../deep-generated/shaders/4sS3zG-Dolphin.md) | 一个无模型的程序化海豚 shader。它用骨架驱动的 SDF 生成海豚身体和鳍，用动画函数控制游动与跃起，并让海豚距离场反过来扰动水面，形成泡沫、折射和水下光感。 |
 | Interactive Shoal of fish | 交互式二维鱼群 shader | `ldd3DB` | iapafoto | 272 | [doc](../../deep-generated/shaders/ldd3DB-Interactive_Shoal_of_fish.md) | 一个交互式二维鱼群 shader。它用 Buffer A 为每条鱼保存位置和速度，通过鼠标排斥和鱼之间的局部规则更新运动，再用简单 SDF 鱼形在 Image pass 中绘制白色鱼群。 |
 | Lattice Boltzmann | 基于格子 Boltzmann 思路的二维流体 shader | `WdyGzy` | wyatt | 271 | [doc](../../deep-generated/shaders/WdyGzy-Lattice_Boltzmann_.md) | 一个基于格子 Boltzmann 思路的二维流体 shader。它用四通道存储上下左右方向的分布，通过压力梯度、速度回溯、边界交换和粘性混合推进流场，再让坐标场随流体变形输入图像，最后用法线高光和 glow 可视化。 |
-| Viscous Fingering | 流体感连续元胞自动机 shader | `Xst3Dj` | cornusammonis | 264 | [doc](../../deep-generated/shaders/Xst3Dj-Viscous_Fingering.md) | 一个流体感连续元胞自动机 shader。它在反馈缓冲中用 3x3 邻域计算 laplacian、curl 和 divergence，再把局部状态旋转和扩散，最终把状态法线的 z 分量显示成黑白 viscous fingering 图案。 |

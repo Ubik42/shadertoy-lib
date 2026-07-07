@@ -42,14 +42,14 @@
 | #534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻 | 已深读，可直接学习（reviewed_visual_and_code） | 一个 ShaderToy 版 Unreal 1998 intro 复刻。它把城堡关卡 brush 转成大规模 SDF/CSG，配合程序化砖墙、旗帜、火焰、云层和手写飞行镜头，重建复古游戏开场。 | [doc](../../../deep-generated/shaders/ls2SDD-Unreal_Intro.md) |
 | #593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器 | 已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa） | 一个音画同步的 ZX Spectrum loader 模拟器。Image pass 用压缩字体和字符流重建装载画面、滚动文字、编辑器和 CRT 后处理；Sound pass 用三通道 AY 芯片模型合成复古音乐。 | [doc](../../../deep-generated/shaders/XlBGz3-SHTOY128.md) |
 | #631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader | 已深读，可直接学习（reviewed_visual_and_code_sound_limited） | Fight Club 结尾音画场景 shader。它把室内 SDF、窗外 2D 城市、程序爆炸、人物剪影、字幕、画面震动和程序音轨组合在一个时间轴里，形成完整电影片段式 shader。 | [doc](../../../deep-generated/shaders/ltlXzl-_SIG15_Fight_Club_End_Scene.md) |
-| #699 20240331_Brainfiller / 20240331_Brainfiller 更适合归档为“程序化... | 已深读，可直接学习（reviewed_visual_and_code_sound_limited） | 20240331_Brainfiller 更适合归档为“程序化 demo scene / 4k intro 级 shader”。复刻时应先复用 cell traversal + 随机材质生成 + 单 buffer accumulation… | [doc](../../../deep-generated/shaders/lctGRB-20240331_Brainfiller.md) |
+| #699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader | 已深读，可直接学习（reviewed_visual_and_code_pathtraced_intro_sound） | 一个 4k intro 级的程序化路径追踪音画 shader。它用 quadtree cell traversal 生成黑色盒体城市、发光符号面板和金属反弹，并用单 Buffer A 逐帧积累低采样 path tracing；Sound … | [doc](../../../deep-generated/shaders/lctGRB-20240331_Brainfiller.md) |
 
 ### 横向比较顺序
 
 - 音频、鼠标、键盘与交互控制：4 个。先读 #593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#526 Terminator / 图像压缩和 FM 音乐合成组合 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Shader 内应用、小游戏、GUI 与文字系统：3 个。先读 #144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#375 E1M1 - Hangar / 用 GLSL 复刻 Doom E1M1 起始房间的 shader、#52 [SIG15] Mario World 1-1 / 完整的单 shader NES Mario 1-1 复刻，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 大型场景组织、材质 ID、模块化与镜头：3 个。先读 #280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- PBR、BRDF、粗糙度与金属度：1 个。先读 #699 20240331_Brainfiller / 20240331_Brainfiller 更适合归档为“程序化...，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- PBR、BRDF、粗糙度与金属度：1 个。先读 #699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - SDF 基元、布尔组合与 Raymarching：1 个。先读 #901 The Exorcist / 以程序几何为核心的三维 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
 ### 下一批补写重点
@@ -76,14 +76,14 @@
 | 技术实现/几何生成/SDF_Raymarching | 9 |
 | 技术实现/运行能力/依赖音频 | 9 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 8 |
+| 技术实现/音视频与输入/纹理采样 | 8 |
 | 技术实现/音视频与输入/音乐 FFT | 8 |
 | 技术实现/音视频与输入/Sound Pass 合成声音 | 8 |
-| 技术实现/音视频与输入/纹理采样 | 7 |
 | 技术实现/渲染与材质/法线_阴影_AO | 6 |
 | 技术实现/运行能力/依赖外部媒体 | 6 |
 | 技术实现/后处理/CRT_Glitch_扫描线 | 5 |
-| 技术实现/程序信号/fBM_多层噪声 | 3 |
 | 技术实现/程序信号/Hash_随机 | 3 |
+| 技术实现/后处理/抗锯齿 | 3 |
 
 ## 技术簇与合并阅读
 
@@ -152,7 +152,7 @@
 
 **对照阅读**
 
-#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#699 20240331_Brainfiller / 20240331_Brainfiller 更适合归档为“程序化...、#593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader
+#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader
 
 **边界与注意**
 
@@ -190,7 +190,7 @@ Buffer A 是超过千行的主场景 tracing。它定义了大量 SDF 基元和�
 
 **对照阅读**
 
-#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#699 20240331_Brainfiller / 20240331_Brainfiller 更适合归档为“程序化...、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻
+#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻
 
 **边界与注意**
 
@@ -266,7 +266,7 @@ Image pass 加 Sound pass。Image 代码用 cueINCLOUDS、cueFLYIN、cueFRONTOF�
 
 **对照阅读**
 
-#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#699 20240331_Brainfiller / 20240331_Brainfiller 更适合归档为“程序化...
+#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader
 
 **边界与注意**
 
@@ -379,7 +379,7 @@ Image pass 开头用宏开关组织模块：ROOM、CITY、EXPLOSIONS、PARTICLES
 
 **对照阅读**
 
-#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#699 20240331_Brainfiller / 20240331_Brainfiller 更适合归档为“程序化...
+#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader
 
 **边界与注意**
 
@@ -387,27 +387,27 @@ Image pass 开头用宏开关组织模块：ROOM、CITY、EXPLOSIONS、PARTICLES
 - 画面高度绑定特定电影镜头，不适合直接参数化为通用城市爆炸系统。
 - 城市和爆炸大量使用屏幕空间 2D trick，移动相机或换构图时需要重写。
 
-### #699 20240331_Brainfiller / 20240331_Brainfiller 更适合归档为“程序化...
+### #699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader
 
 - 原站：https://www.shadertoy.com/view/lctGRB
 - 深读：[doc](../../../deep-generated/shaders/lctGRB-20240331_Brainfiller.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sound_limited）
-- 技术标签：PBR、BRDF、粗糙度与金属度、音频、鼠标、键盘与交互控制、多 Pass 管线、反馈 Buffer 与时间累积、体素、网格遍历与离散空间、解析几何求交、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_pathtraced_intro_sound）
+- 技术标签：PBR、BRDF、粗糙度与金属度、音频、鼠标、键盘与交互控制、多 Pass 管线、反馈 Buffer 与时间累积、体素、网格遍历与离散空间、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样
 - Pass/Input：pass buffer 1，image 1，sound 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
 
-20240331_Brainfiller 更适合归档为“程序化 demo scene / 4k intro 级 shader”。复刻时应先复用 cell traversal + 随机材质生成 + 单 buffer accumulation，而不是从普通 raymarch 场景入手。声音部分可作为 Shadertoy mainSound 结构参考，尤其是按 beat 分层打开乐器和滤波器的写法。
+一个 4k intro 级的程序化路径追踪音画 shader。它用 quadtree cell traversal 生成黑色盒体城市、发光符号面板和金属反弹，并用单 Buffer A 逐帧积累低采样 path tracing；Sound pass 另行合成鼓组、噪声打击、加法旋律和 drone。适合学习 Shadertoy 中的 demoscene 场景压缩、解析求交 path tracing 和 mainSound 编曲结构。
 
 **做法拆解**
 
-代码结构是 path-traced accumulation buffer + passthrough image + procedural sound，复杂度为 high。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：789 - GLSL 字节数：23575 - 主要函数名：cheapFilterSaw, cheapnoise, cis, cyclicNoise, hash3f, isectBox, isectSphere, ladderLPF, mainImage, mainSound, orthBas, quant, rotate2D, shotgun, swing, twoPoleHPF, unswing - bufferReads: 0 - textureSamples: 2 - loops: 7 - noiseMentions: 1 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 4 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Input…
+这是 Image + Buffer A + Sound 的结构。Image pass 只是把 Buffer A 贴到屏幕；Buffer A 是真正的路径追踪和场景生成；Sound pass 是完整程序化配乐。 - Buffer A 每帧做 SAMPLES_PER_FRAME = 15 条随机相机样本，每条最多 TRAVERSAL_STEPS = 30 次反弹/遍历。最后把当前帧结果和上一帧 buffer 以 0.5 混合，形成低采样路径追踪的渐进收敛观感。 - 相机不是复杂轨道，而是由 colRem 方向基 orthBas(colRem) 和屏幕坐标生成一束正交感很强的射线；beat = time * 135.0 / 60.0 控制色彩、场景生成和淡入淡出。 - 场景核心是 quadtree subdivision。射线所在空间被反复切成不同尺寸的 cell，cellDice = hash3f(cell + clamp(gen, 31.0, 288.0)) 决定当前 cell 是普通盒、球、holo 面板还是 grafix 发光块。 - traversal 不靠全局 SDF，而是先算当前 cell 边界距离 distToNextCell。如果下一个 cell 边界比当前几何交点更近，就推进到 cell 边界继续，这能在稀疏程序城市中高效跳格。 - 几何求交主要是解析 isectBox 和 isectSphere。普通黑色/灰色体块提供遮挡和反弹，holo/grafix 面板提供高亮符号和照明。 - 材质用 mat3 打包：第一行 baseColor，第二行 emissive，第三行 roughness/metall…
 
 **独特亮点**
 
-用 quadtree cell 生成稀疏 3D 场景，可以用很少的显式几何描述做出复杂空间。；单 buffer accumulation 能让低 sample path tracing 在 Shadertoy 中逐帧收敛，同时保留实时动效。；用 emissive 图案面板补充照明和识别度，比单纯堆金属盒体更容易形成音乐可视化氛围。；程序化音频可以按 kick / hat / clap / riff / drone 分层组织，视觉侧只共享 beat 和时间轴即可获得同步感。
+对稀疏程序建筑群，quadtree/cell traversal 可以比全局 SDF marching 更适合。；单 buffer accumulation 是 Shadertoy 中表达 path tracing 的关键工程手段，低采样也能随时间收敛。；发光面板既是视觉符号，也是 path tracing 光源；在黑色材质场景里非常高效。；材质参数可以紧凑打包，但教学文档里应展开成 baseColor、emissive、roughness、metallic 四个概念。；程序音频适合按乐器层拆解：鼓负责节奏，噪声打击负责高频，riff 负责音高运动，drone 负责空间底色。
 
 **学习动作**
 
@@ -417,13 +417,13 @@ Image pass 开头用宏开关组织模块：ROOM、CITY、EXPLOSIONS、PARTICLES
 
 **对照阅读**
 
-#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader、#526 Terminator / 图像压缩和 FM 音乐合成组合 shader
+#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#526 Terminator / 图像压缩和 FM 音乐合成组合 shader、#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader
 
 **边界与注意**
 
-- 当前本地视觉渲染可以分析 Buffer A，但声音 pass 的实际播放能力需要 audio pipeline 支持后再完整验证。
-- 代码为 4k intro 移植风格，可读性故意很紧凑；AI 复用时应拆成 cell generation、intersection、BRDF、sound arrangement 几个模块。
-- path tracing 依赖时间积累，单帧截图会有噪声；对比预览时需要让 buffer 运行足够帧数。
+- 路径追踪结果需要时间积累，单帧会有明显噪声；评估画面必须看多帧或累计 buffer。
+- mainSound 可以从源码分析结构，但完整体验仍需要本地 viewer 正确播放 sound pass。
+- 代码是 4k intro 移植风格，变量压缩、分支密集，复用前应拆成 traversal、geometry、BRDF、audio arrangement 四个模块。
 
 ### #526 Terminator / 图像压缩和 FM 音乐合成组合 shader
 
@@ -455,7 +455,7 @@ Image pass 的重点是样本块图像压缩/合成。decodeBlock(bits) 从一�
 
 **对照阅读**
 
-#593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#52 [SIG15] Mario World 1-1 / 完整的单 shader NES Mario 1-1 复刻、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#901 The Exorcist / 以程序几何为核心的三维 shader
+#593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#52 [SIG15] Mario World 1-1 / 完整的单 shader NES Mario 1-1 复刻、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader
 
 **边界与注意**
 
@@ -530,7 +530,7 @@ intro 类 shader 应把视觉、logo 和声音一起分析，而不是只看静�
 
 **对照阅读**
 
-#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#699 20240331_Brainfiller / 20240331_Brainfiller 更适合归档为“程序化...、#526 Terminator / 图像压缩和 FM 音乐合成组合 shader、#375 E1M1 - Hangar / 用 GLSL 复刻 Doom E1M1 起始房间的 shader
+#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader、#526 Terminator / 图像压缩和 FM 音乐合成组合 shader、#375 E1M1 - Hangar / 用 GLSL 复刻 Doom E1M1 起始房间的 shader
 
 **边界与注意**
 

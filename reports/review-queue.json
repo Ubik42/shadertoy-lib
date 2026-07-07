@@ -5,201 +5,29 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 425,
-    "p0": 2,
+    "queued_count": 423,
+    "p0": 0,
     "p1": 137,
     "p2": 286
   },
   "counts_by_category": {
-    "complex-technique": 310,
-    "multi-pass-feedback": 237,
+    "complex-technique": 308,
+    "multi-pass-feedback": 235,
     "top-200-audit": 200,
     "second-pass-reviewed": 162,
     "preview-capability-gap": 137,
-    "media-runtime-audit": 125,
+    "media-runtime-audit": 123,
     "interaction-audit": 75,
     "missing-media": 73,
-    "preview-or-render-issue": 53,
+    "preview-or-render-issue": 50,
     "rights-risk-review": 34
   },
   "counts_by_priority": {
-    "P0": 2,
+    "P0": 0,
     "P1": 137,
     "P2": 286
   },
   "queue": [
-    {
-      "id": "lctGRB",
-      "name": "20240331_Brainfiller",
-      "zh_subtitle": "20240331_Brainfiller 更适合归档为“程序化...",
-      "author": "0b5vr",
-      "likes": 143,
-      "sequence": 699,
-      "priority": "P0",
-      "score": 77,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_visual_and_code_sound_limited.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lctGRB",
-      "document_path": "curation/deep-generated/shaders/lctGRB-20240331_Brainfiller.md",
-      "local_folder": "assets/love-top-1000/000143-lctGRB-20240331_Brainfiller",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_sound_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "lsVSRt",
-      "name": "80's raymarching",
-      "zh_subtitle": "synthwave 网格地面和粉色落日的 raymarch 场景",
-      "author": "villedieumorgan",
-      "likes": 116,
-      "sequence": 957,
-      "priority": "P0",
-      "score": 77,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_visual_and_code_80s_raymarch_music_limited.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lsVSRt",
-      "document_path": "curation/deep-generated/shaders/lsVSRt-80_s_raymarching.md",
-      "local_folder": "assets/love-top-1000/000116-lsVSRt-80_s_raymarching",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_80s_raymarch_music_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 1,
-        "music": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "3ddGzn",
-      "name": "Then and Before - PC4k by Altair",
-      "zh_subtitle": "PC 4k intro 式的程序化废墟城市 shader",
-      "author": "KK",
-      "likes": 275,
-      "sequence": 184,
-      "priority": "P1",
-      "score": 107,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "second-pass-reviewed",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 184).",
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3ddGzn",
-      "document_path": "curation/deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md",
-      "local_folder": "assets/love-top-1000/000275-3ddGzn-Then_and_Before_-_PC4k_by_Altair",
-      "render_sample": "artifacts/render-samples/3ddGzn-Then_and_Before_-_PC4k_by_Altair.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/lesnik-altair/there-and-before"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": true
-    },
     {
       "id": "tdjyzz",
       "name": "Tree in the wind",
@@ -387,6 +215,74 @@
         "musicstream:ch3:https://soundcloud.com/bitesizekid/minecraft-background-music"
       ],
       "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "3ddGzn",
+      "name": "Then and Before - PC4k by Altair",
+      "zh_subtitle": "PC 4k intro 式的灰阶多场景 madtracing...",
+      "author": "KK",
+      "likes": 275,
+      "sequence": 184,
+      "priority": "P1",
+      "score": 84,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 184).",
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/3ddGzn",
+      "document_path": "curation/deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md",
+      "local_folder": "assets/love-top-1000/000275-3ddGzn-Then_and_Before_-_PC4k_by_Altair",
+      "render_sample": "artifacts/render-samples/3ddGzn-Then_and_Before_-_PC4k_by_Altair.png",
+      "deep_status": "reviewed_visual_and_code_pc4k_madtracing_timeline",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "path-tracing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "musicstream": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch1:https://soundcloud.com/lesnik-altair/there-and-before"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -1199,7 +1095,7 @@
         "second-pass-reviewed"
       ],
       "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
+        "Deep status needs follow-up: reviewed_visual_and_code_preview_limited_radiance_cascades.",
         "Preview capability is visual-only.",
         "Path tracing / ray tracing topic needs second-pass explanation.",
         "Multi-pass feedback or two-plus buffer passes.",
@@ -1210,9 +1106,10 @@
       "document_path": "curation/deep-generated/shaders/mtlBzX-Radiance_Cascades.md",
       "local_folder": "assets/love-top-1000/000184-mtlBzX-Radiance_Cascades",
       "render_sample": "artifacts/render-samples/mtlBzX-Radiance_Cascades.png",
-      "deep_status": "reviewed_code_preview_limited",
+      "deep_status": "reviewed_visual_and_code_preview_limited_radiance_cascades",
       "preview_capability": "visual-only",
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "lighting-materials",
         "path-tracing",
@@ -1234,7 +1131,9 @@
         "keyboard": 3
       },
       "missing_media_inputs": [],
-      "rights_flags": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -3062,6 +2961,59 @@
       },
       "missing_media_inputs": [],
       "rights_flags": [],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XdtSRn",
+      "name": "Light Propagation Volume",
+      "zh_subtitle": "Shadertoy 版 32^3 Light Propagat...",
+      "author": "paniq",
+      "likes": 184,
+      "sequence": 423,
+      "priority": "P1",
+      "score": 47,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "preview-or-render-issue",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_visual_and_code_preview_limited_lpv.",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XdtSRn",
+      "document_path": "curation/deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md",
+      "local_folder": "assets/love-top-1000/000184-XdtSRn-Light_Propagation_Volume",
+      "render_sample": "artifacts/render-samples/XdtSRn-Light_Propagation_Volume.png",
+      "deep_status": "reviewed_visual_and_code_preview_limited_lpv",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 3,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 4
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
       "second_pass_reviewed": true
     },
     {
@@ -6890,55 +6842,6 @@
       "input_types": {
         "buffer": 1,
         "cubemap": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true
-    },
-    {
-      "id": "XdtSRn",
-      "name": "Light Propagation Volume",
-      "zh_subtitle": "Shadertoy 版 32^3 Light Propagat...",
-      "author": "paniq",
-      "likes": 184,
-      "sequence": 423,
-      "priority": "P1",
-      "score": 39,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "second-pass-reviewed"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XdtSRn",
-      "document_path": "curation/deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md",
-      "local_folder": "assets/love-top-1000/000184-XdtSRn-Light_Propagation_Volume",
-      "render_sample": "artifacts/render-samples/XdtSRn-Light_Propagation_Volume.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4
       },
       "missing_media_inputs": [],
       "rights_flags": [],

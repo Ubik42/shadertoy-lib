@@ -8,62 +8,68 @@ source_url: https://www.shadertoy.com/view/lsVSRt
 local_folder: assets/love-top-1000/000116-lsVSRt-80_s_raymarching
 thumbnail: assets/love-top-1000/000116-lsVSRt-80_s_raymarching/thumbnail.jpg
 render_sample:
-deep_status: reviewed_visual_and_code_80s_raymarch_music_limited
+deep_status: reviewed_visual_and_code_synthwave_raymarch_crt_music
 draft_source: curation/generated/shaders/lsVSRt-80_s_raymarching.md
 ```
 
 ## 视觉判断
 
-这是一个 80 年代 synthwave 风格的 raymarch 场景：蓝紫色网格地面向远处延伸，地平线有粉色太阳和山脊轮廓，画面叠加旧屏幕扫描线、RGB shift 和噪声。缩略图非常明确，适合作为“复古未来主义/80s grid/synthwave sunset”的视觉参考。
+缩略图是非常标准的 synthwave/80s 视觉：蓝紫色网格地面从相机脚下延伸到地平线，远处有巨大的粉色太阳，左右山体像低频噪声生成的霓虹山脊，整张画面叠加 CRT 扫描线、RGB shift 和轻微噪声。风格识别度主要来自配色、透视网格、太阳圆盘和后处理，而不是几何复杂度。
 
-它有 music 输入，但源码里音乐纹理只被非常轻量地采样进天空颜色，并不是强音频驱动作品。知识库中应标记为“含 music 输入，音频影响有限”，避免误判成典型音频反应 shader。
-
-原始标签：raymarching, 80s, eighties。
+它含有 music 输入，但源码里音乐只在天空颜色里以很小权重采样 `texture(iChannel2, vec2(2.) * 0.1).rgb * 0.07`。因此它应归为 synthwave 场景与 CRT 后处理案例，而不是强音频反应 shader。
 
 ## 代码理解
 
-结构是 Buffer A + Image。Buffer A 是主场景 raymarch，Image 是旧屏幕后处理。Buffer A 输入 ch2 是 mp3 music，ch0/ch1 是纹理；Image 只采样 Buffer A。
+这是 Buffer A + Image 两 pass。Buffer A 生成主场景，Image pass 负责旧屏幕风格。
 
-Buffer A 定义了 `Scene()`、`MR()`、`Shade()` 等典型 SDF/raymarch 路径。场景主体是带 displacement 的平面和 skydome：`sdPlane()` 通过 `displace()` 让地面/山脊产生起伏，`MR()` 最多 96 步前进，命中后根据 id 选择 sky 或 floor shading。地面用 `mod(hit.position.xy, GRID_SIZE)` 生成网格线，远处用 distance fog 混入粉色雾。太阳通过 ray direction 与 `SUN_DIRECTION` 的 dot 做 smoothstep。
-
-相机默认自动倾斜，也支持鼠标拖拽旋转。`orig.x += iTime*SPEED` 让镜头沿网格高速前进。后段 particles 逻辑按角度和半径生成向前飞的亮点，增强 80s 飞行感。
-
-Image pass 用 `rgbShift()` 分别偏移 r/g/b 通道，再叠加 `oldScreenLines` 和随机噪声，最后整体放大亮度。这个 pass 是画面复古感的关键。
-
-Pass 结构：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0: buffer `4dXGR8` | 0: `4dfGRr` |
-| Buffer A | buffer | `buffer_a.glsl` | 2: music `a6a1...da1.mp3`<br>1: texture `85a6...05c.png`<br>0: texture `ad56...c57.png` | 0: `4dXGR8` |
+- Buffer A 顶部把风格拆成宏参数：`SKY_COLOR`、`SUN_COLOR`、`GRID_COLOR`、`FOG_COLOR`、`GRID_SIZE`、`GRID_LINE_SIZE`、`SPEED` 等。这个 shader 非常适合学习“风格从参数表开始”。
+- `Scene` 实际只保留一个 `sdPlane` 地面和一个随相机移动的 skydome；盒子、八面体等对象在源码里是注释状态。画面复杂度主要来自地面 displacement、网格线、雾和后处理。
+- `displace` 用纹理采样加正弦函数改变地面/山脊高度，`sdPlane` 把 `max(p.z + displace(...), p.z)` 混进平面距离，制造远处山体边界。
+- `MR` 是典型 sphere tracing：最多 96 步，步长乘 `STEP_MULT = 0.9`，命中阈值随距离放大为 `MIN_DIST * dist`。这保证远处网格/山体不会过度消耗。
+- `Shade` 对 SKYDOME 生成天空渐变和粉色太阳，太阳由 `dot(direction, SUN_DIRECTION)` 的 smoothstep 得到。音乐输入只作为极弱颜色补偿。
+- FLOOR 分支用 `abs(mod(hit.position.xy + GRID_SIZE/2.0, GRID_SIZE) - GRID_SIZE/2.0)` 得到单元内到网格线的距离，再除以 `fwidth(hit.position.xy)` 做抗锯齿。网格不是贴图，而是世界坐标程序线。
+- 地面颜色还乘了一个视线相关的反射强度 `1.0 - abs(dot(direction, normal))`，让低角度网格更亮，强化地面延伸感。
+- `mainImage` 让相机自动以固定角度俯视；如果鼠标有输入，则改为鼠标控制。`orig.x += iTime * SPEED` 让镜头沿网格持续前进。
+- 粒子不是 3D 对象，而是从射线角度和半径生成的屏幕/方向空间亮点，用来补充飞行速度感。
+- Image pass 的 `rgbShift` 分别偏移 R/G/B 三个通道，再混入 `sin(uv.y*NUMBER_LINES + sin(iTime)*20.0)` 的扫描线，最后加随机噪声并乘 2.5 增亮。关闭这个 pass 后，80s 识别度会明显下降。
 
 ## 重写简介
 
-80's raymarching 是一个 synthwave 网格地面和粉色落日的 raymarch 场景。Buffer A 用 SDF 平面、网格线、山脊 displacement、雾和粒子生成主画面，Image pass 再加 RGB shift、扫描线和噪声。它含 music 输入，但音频只轻微影响天空采样，主要价值是 80s 复古视觉和后处理组合。
+一个经典 synthwave 网格日落 raymarch shader。它用单个 displaced plane、skydome 太阳、世界坐标网格线和距离雾生成主场景，再用 RGB shift、扫描线和噪声塑造旧 CRT 屏幕质感；music 输入存在但影响很弱。适合学习复古未来主义配色、网格地面、低成本 raymarch 场景和后处理风格化。
+
+## 教学拆解
+
+建议按四层学习：
+
+1. 先读宏参数。这个 shader 的风格高度外显在颜色、网格尺寸、速度和太阳方向中，适合做参数化风格练习。
+2. 再读地面网格。网格线不是 UV 贴图，而是世界坐标 `mod` 加 `fwidth`，这让线条在透视远近变化下保持相对稳定。
+3. 再读场景简化。这里只有平面、天空、山脊和粒子，几何很少；视觉成立依赖构图和后处理，这对学习“少几何高风格”很重要。
+4. 最后读 Image pass。RGB shift、扫描线、噪声和增亮是风格层，应该和主场景分开调试。
+
+改造练习可以从三个方向做：改颜色宏得到不同复古配色；把 `GRID_SIZE` 和 `SPEED` 改成音乐低频驱动；或者把注释掉的 box/octagon 加回去，变成有障碍物的飞车原型。
 
 ## 可复用技巧
 
-- 网格地面可以直接由世界坐标 `mod()` 和 `fwidth()` 抗锯齿生成。
-- 粉色太阳、雾和蓝紫网格是 synthwave 场景的核心配色结构。
-- 主场景和 CRT/旧屏幕后处理拆成两 pass，方便替换风格。
-- 鼠标相机和自动模式并存，既能展示也能交互观察。
-- 对音频输入要读源码确认采样位置，不能只看 pass 类型判断反应强度。
+- 世界坐标 `mod + fwidth` 是生成透视网格地面的核心方法。
+- Synthwave 视觉可以先固定三件事：低机位网格、粉色太阳、蓝紫雾。
+- 后处理独立成 Image pass，方便在同一主场景上替换 CRT、VHS、像素化或干净输出。
+- 有 music pass/input 时必须读源码确认采样方式；pass 类型不等于强音频反应。
+- 用方向空间粒子补速度感，成本低于真实 3D 粒子场。
 
 ## 局限
 
-- 音乐输入不是主要驱动源，不能作为强音乐可视化样本。
-- 地面和山体几何较简化，主要靠配色、雾和后处理成立。
-- Dither 宏默认未启用，色彩位深模拟只保留为可选代码。
-- 如果关闭 Image pass 的 RGB shift/scanline，风格识别度会明显下降。
+- 几何非常简化，山体和地面来自同一个 displaced plane，不适合学习复杂地形。
+- 音乐输入影响很弱，不能作为音频可视化代表。
+- CRT 风格强依赖后处理；如果只拿 Buffer A，画面会显得普通。
+- `displace` 依赖外部纹理采样，缺失纹理时山脊细节会变弱。
+- 源码里有若干未启用对象和 dither 选项，阅读时需要区分当前生效路径和实验残留。
 
-## 后续复查重点
+## 二次复查记录
 
-- 可加入“synthwave/80s/CRT 后处理”查询回归。
-- 本地预览需确认 music texture 不缺失，但即使音频 fallback，视觉主体也应可看。
-- 二次深读可把 Buffer A 的主场景和 Image 的 old screen pass 分开讲。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/lsVSRt-80_s_raymarching.md`
-- Local folder: `assets/love-top-1000/000116-lsVSRt-80_s_raymarching`
-- Thumbnail: `assets/love-top-1000/000116-lsVSRt-80_s_raymarching/thumbnail.jpg`
+- 复查日期：2026-07-07
+- 队列原因：P0；此前状态为 music limited，复查队列要求补 multi-pass 和 audio 影响范围说明。
+- 视觉复查：蓝紫网格、粉色太阳、山脊、CRT 横线和 RGB 偏移，明确属于 synthwave/80s 场景。
+- Pass / 状态结构：Buffer A 负责主 raymarch；Image 负责 CRT/RGB shift。Buffer A 输入 music ch2 和两张纹理，Image 输入 Buffer A。
+- 源码关键点：`Scene` 当前只启用 displaced plane；`MR` 是 96 步 sphere tracing；`Shade` 生成 skydome、太阳、程序网格和雾；Image pass 的 `rgbShift`/scanline/noise 是风格成立关键。
+- 资源判断：没有模型资源；音乐资源存在但只轻微采样，纹理用于地面 displacement/dither 相关路径。
+- 后续可扩展笔记：拆成“synthwave color grammar”“world-space grid with fwidth”“CRT postprocess pass”“weak vs strong audio input classification”四个教学条目。

@@ -41,8 +41,8 @@
 | #746 One Way Trip / 太空、星云或天体视觉效果 | 已深读，可直接学习（reviewed_visual_and_code） | One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fracta… | [doc](../../../deep-generated/shaders/WlSSWV-One_Way_Trip.md) |
 | #869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一... | 已深读，可直接学习（reviewed_visual_and_code） | [4k] The vanishing of Ashlar 是一个[4k] The vanishing of Ashlar 相关的程序视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / materi… | [doc](../../../deep-generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md) |
 | #399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt... | 已深读，可直接学习（reviewed_visual_and_code） | 一个音乐同步的 4k intro 风格 buffered raytracing shader。Buffer A 负责随机相机、线缆/盒体求交、DOF 和多反射采样，Image pass 做屏幕空间扩散，最终得到蓝色粒噪隧道和节奏化灯光。 | [doc](../../../deep-generated/shaders/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md) |
+| #184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing... | 已深读，可直接学习（reviewed_visual_and_code_pc4k_madtracing_timeline） | 一个 PC 4k intro 式的灰阶多场景 madtracing shader。它用 bitmask 场景表驱动森林、城市、毁灭、水面和黑色核心等片段，在同一个压缩 map 函数里复用噪声地形、lattice 建筑、vines 藤蔓和 … | [doc](../../../deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md) |
 | #270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 4k intro 移植的灰度通道 raymarch shader。它用时间驱动的距离场组合走廊、灯箱、圆角盒、栅格和墙面纹理，并通过雾化与后期模糊形成阴暗 crawl-space 镜头。 | [doc](../../../deep-generated/shaders/ttlXRf-in_my_crawl_space.md) |
-| #297 Reclaim the streets / live-coded 正交城市 morph shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 live-coded 正交城市 morph shader。它用压缩的 SDF box、环形和折叠重复结构构造街道、路灯、建筑与有机藤蔓，并用时间驱动城市被自然结构侵入/重塑的 demoscene 转场。 | [doc](../../../deep-generated/shaders/fdSGWw-Reclaim_the_streets.md) |
 
 ### 横向比较顺序
 
@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #184 Then and Before - PC4k by Altair / PC 4k intro 式的程序化废墟城市 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个 PC 4k intro 式的程序化废墟城市 shader。它用压缩的距离场函数生成灰阶城市、悬浮核心和破损细节，并把音乐/时间作为镜头推进的一部分；本地单帧偏暗，但源码和缩略图显示其目标是叙事型 demo 场景。 | [doc](../../../deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md) |
 | #902 Microraymarcher (156 chars) / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Microraymarcher (156 chars) 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / … | [doc](../../../deep-generated/shaders/DlBcz1-Microraymarcher_156_chars_.md) |
 | #725 kbmarcher genuary14 2024 / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | kbmarcher genuary14 2024 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / dis… | [doc](../../../deep-generated/shaders/lcfXD8-kbmarcher_genuary14_2024.md) |
 | #970 Phosphor 2 [318] / 太空、星云或天体视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Phosphor 2 [318] 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / fol… | [doc](../../../deep-generated/shaders/WXKGRd-Phosphor_2_318_.md) |
@@ -69,7 +68,7 @@
 - 难度范围：1-5
 - 角色结构：案例 28，参考 5，封顶 4
 - 预览能力：完整可预览 26，媒体缺失 11
-- 整理质量：已深读 33，结构化草稿 3，其他生成/未知 1
+- 整理质量：已深读 34，结构化草稿 3，其他生成/未知 0
 
 高频辅助技术：
 
@@ -77,7 +76,7 @@
 |---|---:|
 | 技术实现/几何生成/SDF_Raymarching | 28 |
 | 技术实现/运行能力/可完整预览 | 26 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 18 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 19 |
 | 技术实现/渲染与材质/体积渲染 | 17 |
 | 技术实现/运行能力/依赖外部媒体 | 17 |
 | 技术实现/音视频与输入/音乐 FFT | 13 |
@@ -85,8 +84,8 @@
 | 技术实现/后处理/Bloom_Glow | 12 |
 | 技术实现/渲染与材质/法线_阴影_AO | 12 |
 | 技术实现/运行能力/依赖音频 | 12 |
+| 技术实现/程序信号/Hash_随机 | 11 |
 | 技术实现/运行能力/缺失媒体资源 | 11 |
-| 技术实现/程序信号/Hash_随机 | 10 |
 
 ## 技术簇与合并阅读
 
@@ -181,11 +180,11 @@
 
 ### 大型场景组织、材质 ID、模块化与镜头（2）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：学习短代码、高性价比近似、循环预算和视觉错觉。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Hash_随机。 本章目标仍然是：学习短代码、高性价比近似、循环预算和视觉错觉。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
-| #184 Then and Before - PC4k by Altair / PC 4k intro 式的程序化废墟城市 shader | 5 | 封顶 | 4k intro 里的大型场景可以拆成少数高密度函数，而不是资产列表。；Common 适合放压缩几何库，再由 Buffer/Image 组织时间线和后处理。；音频驱动 shade… |
+| #184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing... | 5 | 封顶 | 复杂 demo 场景可以用 bitmask 时间表驱动，而不是为每个镜头写独立 shader。；map 返回距离以外的材质/发光信息，能让 march 循环同时处理几何和叙事状态… |
 | #297 Reclaim the streets / live-coded 正交城市 morph shader | 5 | 封顶 | livecoding shader 往往用少数短函数承担多种形态，读时要按距离场角色拆解。；正交相机和左右镜像能让有限几何显得更宏大。；城市到自然的 morph 可以通过同一 S… |
 
 ## 案例详解
@@ -220,7 +219,7 @@
 
 **对照阅读**
 
-#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#184 Then and Before - PC4k by Altair / PC 4k intro 式的程序化废墟城市 shader、#746 One Way Trip / 太空、星云或天体视觉效果
+#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#746 One Way Trip / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -372,7 +371,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...
+#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader
 
 **边界与注意**
 
@@ -410,7 +409,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
+#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...
 
 **边界与注意**
 
@@ -418,27 +417,27 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 - 画面依赖采样积累，短 settle 时间下噪声偏高。
 - 4k intro 写法压缩较强，变量语义需要人工整理后才适合教学。
 
-### #184 Then and Before - PC4k by Altair / PC 4k intro 式的程序化废墟城市 shader
+### #184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...
 
 - 原站：https://www.shadertoy.com/view/3ddGzn
 - 深读：[doc](../../../deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：5 / 封顶，优先级 89
-- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
-- 技术标签：大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制、地形、山谷、沙漠与自然场景、SDF_Raymarching、音乐 FFT、路径追踪、体积渲染、依赖音频
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_pc4k_madtracing_timeline）
+- 技术标签：大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制、地形、山谷、沙漠与自然场景、SDF_Raymarching、音乐 FFT、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，musicstream 1；预览 媒体缺失
 
 **为什么读它**
 
-一个 PC 4k intro 式的程序化废墟城市 shader。它用压缩的距离场函数生成灰阶城市、悬浮核心和破损细节，并把音乐/时间作为镜头推进的一部分；本地单帧偏暗，但源码和缩略图显示其目标是叙事型 demo 场景。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个 PC 4k intro 式的灰阶多场景 madtracing shader。它用 bitmask 场景表驱动森林、城市、毁灭、水面和黑色核心等片段，在同一个压缩 map 函数里复用噪声地形、lattice 建筑、vines 藤蔓和 Voronoi 破坏，再用 forward marching、体积累积和反射采样形成电影感废墟画面。适合学习 demoscene 时间线压缩、多场景 SDF 复用和单 buffer 渐进渲染。
 
 **做法拆解**
 
-这个 shader 是 4k intro 风格的多 pass 作品，Buffer A 接入音频/音乐流，Common 里集中放置 vcore、lattice、vines 等几何与场景函数。map 用距离场组合城市废墟、晶格、藤蔓或破碎结构，cb 一类函数负责方盒/建筑块的局部造型。 代码结构体现的是“压缩场景电影”思路：不是导入城市模型，而是用少数函数生成多个视觉层级，包括建筑、漂浮核心、细碎结构和随时间推进的镜头。音乐输入会影响时间线或强度，所以本地预览如果没有完整音频/正确帧段，容易停在偏暗或信息不足的片段。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/渲染与材质/路径追踪 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
+这是 Common + Buffer A + Image。Image pass 只是显示 Buffer A；Common 放场景时间表、噪声、Voronoi、lattice、重复和 vines；Buffer A 用这些工具渲染压缩的多场景 intro。 - Common 顶部用 bitmask 注释定义场景控制位。低两位控制相机距离，DC 位控制 scenery 类型，后续位控制 glowing/solid、城市毁灭、黑球、水面、暗场、sharp in/out、shape particles 等。 - SCENES 是作品的剪辑表。每个 SCENE(n,d,b) 记录段落编号、持续时间和 bitmask，分为 intro、forest+rocks、city、destruction、outro-water、black sphere 等部分。 - Buffer A 中的 cb(n) 从 seq_code 取某一位，所有场景逻辑都通过这些 bit 查询打开/关闭。这是 4k intro 压缩结构的核心：一套 map 函数通过 bitmask 复用成很多镜头。 - map 返回 vec3(distance, materialOrLight, colorBias)，不是单纯距离。dmin 在更新最近距离时同时更新材质/发光信息。 - 地面/水面/岩石用多尺度 noise 组合；cb(11) 打开水面版本；cb(3) 和 cb(2) 决定森林、城市、地形/岩石路径。 - 森林分支用 rep(abs(p)-1.6, 3.2) 和 vines 生成藤蔓/树状结构；城市分支用 rep(q-3.,6.)、lattice(rep(q,.…
 
 **独特亮点**
 
-4k intro 里的大型场景可以拆成少数高密度函数，而不是资产列表。；Common 适合放压缩几何库，再由 Buffer/Image 组织时间线和后处理。；音频驱动 shader 本地分析时要额外记录预览帧段，否则容易误判画面。；灰阶、强轮廓和高反差能节省色彩复杂度，把注意力集中到结构。
+复杂 demo 场景可以用 bitmask 时间表驱动，而不是为每个镜头写独立 shader。；map 返回距离以外的材质/发光信息，能让 march 循环同时处理几何和叙事状态。；lattice(rep(q,r)) 是压缩城市/楼体网格的有效写法，适合表达破损结构。；Voronoi 距离差可用作毁灭边界、裂解半径或材质切换 mask。；多段 sampling loop 能在少量代码里混合 raymarch、体积感和粗糙反射，但需要时间反馈稳定噪声。
 
 **学习动作**
 
@@ -448,17 +447,13 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...
+#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#746 One Way Trip / 太空、星云或天体视觉效果
 
 **边界与注意**
 
-- 本地渲染样本偏暗，当前文档对视觉效果的判断部分依赖缩略图。
-- 作品与音乐/时间线强绑定，静态截图无法完整说明体验。
-- 代码为了体积极小而写得很密，后续若要复用需要先拆解命名。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/渲染与材质/路径追踪 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
+- musicstream 没有本地化时，无法完整验证原音乐时间线与 Shadertoy 播放体验。
+- 本地 render sample 偏暗，不能代表全部片段；需要按 SCENES 分段抽帧才公平。
+- 代码为 PC 4k intro 压缩风格，变量短、bitmask 多，直接复用成本高。
 
 ### #270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader
 
@@ -490,7 +485,7 @@ demoscene 风格可以用少量 SDF 基元加时间阈值制造多个镜头段�
 
 **对照阅读**
 
-#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...
+#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader
 
 **边界与注意**
 
@@ -528,7 +523,7 @@ livecoding shader 往往用少数短函数承担多种形态，读时要按距�
 
 **对照阅读**
 
-#746 One Way Trip / 太空、星云或天体视觉效果、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#970 Phosphor 2 [318] / 太空、星云或天体视觉效果、#645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader
+#746 One Way Trip / 太空、星云或天体视觉效果、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#970 Phosphor 2 [318] / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -1486,7 +1481,7 @@ Phosphor 2 [318] 是一个太空、星云或天体视觉效果。代码结构属
 
 **对照阅读**
 
-#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#184 Then and Before - PC4k by Altair / PC 4k intro 式的程序化废墟城市 shader、#746 One Way Trip / 太空、星云或天体视觉效果
+#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#746 One Way Trip / 太空、星云或天体视觉效果
 
 **边界与注意**
 

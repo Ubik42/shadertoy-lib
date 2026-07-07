@@ -8,83 +8,69 @@ source_url: https://www.shadertoy.com/view/lctGRB
 local_folder: assets/love-top-1000/000143-lctGRB-20240331_Brainfiller
 thumbnail: assets/love-top-1000/000143-lctGRB-20240331_Brainfiller/thumbnail.jpg
 render_sample:
-deep_status: reviewed_visual_and_code_sound_limited
+deep_status: reviewed_visual_and_code_pathtraced_intro_sound
 draft_source: curation/generated/shaders/lctGRB-20240331_Brainfiller.md
 ```
 
 ## 视觉判断
 
-20240331_Brainfiller 是一个 4k intro 风格的音画程序：视觉上是黑色立体盒体和高亮青白符号组成的空间隧道 / 城市网格，画面带明显 path tracing 噪声、发光图案和随节拍出现的图形面板。
+缩略图是黑色体块、青白发光符号和强噪声路径追踪颗粒组成的 4k intro 空间。它像一座由 quadtree cell 拼出的黑色数据城市：近处有发光的圆、叉、方框和箭头，远处是层层盒体和高亮面板，整体偏冷、硬、密集，带明显 demoscene 的压缩叙事和音乐演出气质。
 
-原始标签包括：3d, pathtracing, quadtree。
-
-原始描述线索：The shadertoy port of "Brainfiller", my Windows 4kb intro https://www.pouet.net/prod.php?which=96542
-
-它不是地形自然景观，而是程序化 3D 场景、随机 cell / quadtree 布局、路径追踪材质和程序化音频合成的组合。视觉和声音共享时间与 beat 逻辑，但 visual pass 没有直接采样 sound buffer。
+它不是传统 raymarch 地形，也不是普通音乐频谱可视化。视觉侧是一个低采样 path traced procedural scene，声音侧是完整 `mainSound` 程序合成。两边共享时间和 beat 结构，但视觉 pass 不依赖音频纹理采样，因此“音画同步”主要来自同一套节拍时间线，而不是从 FFT 反推画面。
 
 ## 代码理解
 
-代码结构是 path-traced accumulation buffer + passthrough image + procedural sound，复杂度为 high。
+这是 Image + Buffer A + Sound 的结构。Image pass 只是把 Buffer A 贴到屏幕；Buffer A 是真正的路径追踪和场景生成；Sound pass 是完整程序化配乐。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
-
-- GLSL 行数：789
-- GLSL 字节数：23575
-- 主要函数名：`cheapFilterSaw`, `cheapnoise`, `cis`, `cyclicNoise`, `hash3f`, `isectBox`, `isectSphere`, `ladderLPF`, `mainImage`, `mainSound`, `orthBas`, `quant`, `rotate2D`, `shotgun`, `swing`, `twoPoleHPF`, `unswing`
-
-- bufferReads: 0
-- textureSamples: 2
-- loops: 7
-- noiseMentions: 1
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 4
-- derivativeMentions: 0
-
-Pass 结构如下：
-
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
-| Sound | sound | `sound.glsl` | - | - |
-
-核心链路：
-
-- `Image` pass 只有一行关键逻辑：把 `Buffer A` 的结果贴到屏幕上，真正的视觉渲染都在 `buffer_a.glsl`。
-- `Buffer A` 每帧做 `SAMPLES_PER_FRAME = 15` 条随机样本、每条最多 `TRAVERSAL_STEPS = 30` 次 traversal，并把新结果与上一帧 buffer 以 0.5 混合，形成噪声逐步收敛的路径追踪观感。
-- 场景不是传统 mesh，而是在射线前进时按 quadtree cell 生成盒体、球体、holo 面板、grafix 图案和发光元素；`hash3f` 和 `beat` 决定每个 cell 的类型、尺寸和图形。
-- 碰撞主要靠 `isectBox` / `isectSphere`，材质用 `mat3` 打包 baseColor、emissive、roughness / metallic，再用随机 GGX 或 diffuse 反弹更新 `colRem`。
-- `Sound` pass 是完整程序化配乐：`mainSound` 内含 kick、hihat、clap、shaker、crash、ride、additive riff、oidos drone，并用 `ladderLPF`、`twoPoleHPF`、`shotgun`、`cyclicNoise` 生成节奏和音色。
+- Buffer A 每帧做 `SAMPLES_PER_FRAME = 15` 条随机相机样本，每条最多 `TRAVERSAL_STEPS = 30` 次反弹/遍历。最后把当前帧结果和上一帧 buffer 以 0.5 混合，形成低采样路径追踪的渐进收敛观感。
+- 相机不是复杂轨道，而是由 `colRem` 方向基 `orthBas(colRem)` 和屏幕坐标生成一束正交感很强的射线；`beat = time * 135.0 / 60.0` 控制色彩、场景生成和淡入淡出。
+- 场景核心是 quadtree subdivision。射线所在空间被反复切成不同尺寸的 `cell`，`cellDice = hash3f(cell + clamp(gen, 31.0, 288.0))` 决定当前 cell 是普通盒、球、holo 面板还是 grafix 发光块。
+- traversal 不靠全局 SDF，而是先算当前 cell 边界距离 `distToNextCell`。如果下一个 cell 边界比当前几何交点更近，就推进到 cell 边界继续，这能在稀疏程序城市中高效跳格。
+- 几何求交主要是解析 `isectBox` 和 `isectSphere`。普通黑色/灰色体块提供遮挡和反弹，holo/grafix 面板提供高亮符号和照明。
+- 材质用 `mat3` 打包：第一行 baseColor，第二行 emissive，第三行 roughness/metallic 等参数。命中后先累加 `colRem * emissive`，再根据 Fresnel 概率选择 specular 或 diffuse 反弹。
+- specular 分支采样 GGX-like 半向量，使用 Schlick Fresnel 和简化 Smith G 项更新 `colRem`；diffuse 分支采样半球并乘 baseColor。它不是物理严谨 path tracer，但足够表达黑色金属空间里的发光面板反射。
+- Sound pass 的 `mainSound` 是完整编曲：kick、hihat、clap、shaker、perc、beep、crash、ride、additive riff 和 oidos drone 分层叠加。每层用 `beats.w` 控制进入/退出，用 `sidechain` 让鼓点影响其他层。
+- `shotgun` 用 64 个随机正弦形成噪声型打击乐；`ladderLPF` 和 `twoPoleHPF` 给 additive riff 做滤波；oidos drone 用 2500 个随机 partial 生成密集背景音。
+- 视觉不读取 Sound pass 的输出，所以本地没有真实音频播放时，视觉主体仍能分析；缺的是“这套程序声音如何和 4k intro 时间线一起被体验”。
 
 ## 重写简介
 
-20240331_Brainfiller 更适合归档为“程序化 demo scene / 4k intro 级 shader”。复刻时应先复用 cell traversal + 随机材质生成 + 单 buffer accumulation，而不是从普通 raymarch 场景入手。声音部分可作为 Shadertoy `mainSound` 结构参考，尤其是按 beat 分层打开乐器和滤波器的写法。
+一个 4k intro 级的程序化路径追踪音画 shader。它用 quadtree cell traversal 生成黑色盒体城市、发光符号面板和金属反弹，并用单 Buffer A 逐帧积累低采样 path tracing；Sound pass 另行合成鼓组、噪声打击、加法旋律和 drone。适合学习 Shadertoy 中的 demoscene 场景压缩、解析求交 path tracing 和 `mainSound` 编曲结构。
+
+## 教学拆解
+
+建议按五条主线学习：
+
+1. 先把 Image pass 忽略，它只是 passthrough。真正要读的是 Buffer A 和 Sound。
+2. 再读 quadtree traversal。这里没有一个 `map()` SDF 给全场距离，而是用当前 cell 的解析几何求交和 cell 边界距离共同推进，这和普通 sphere tracing 很不一样。
+3. 再读 cell 类型生成。球、holo、grafix、普通盒体都来自 `cellDice` 分支；同一套随机数既决定形体，也决定符号 mask、发光颜色和时间段变化。
+4. 再读材质反弹。`colRem` 是路径吞吐量，emissive 是主要光源；specular/diffuse 通过随机选择分支，而不是把所有光照项一次性算完。
+5. 最后读声音。程序音频不是“附带音效”，而是一套小型 tracker/合成器：节拍、包络、滤波器、噪声源和 partial 共同构成完整配乐。
+
+练习时可以先把 `SAMPLES_PER_FRAME` 降到 1、关闭上一帧混合，观察单样本噪声；再单独显示 cell 边界或 cell 类型，理解 traversal；最后逐层静音 Sound pass 的 kick、hihat、riff、drone，学习程序编曲的职责划分。
 
 ## 可复用技巧
 
-- 用 quadtree cell 生成稀疏 3D 场景，可以用很少的显式几何描述做出复杂空间。
-- 单 buffer accumulation 能让低 sample path tracing 在 Shadertoy 中逐帧收敛，同时保留实时动效。
-- 用 emissive 图案面板补充照明和识别度，比单纯堆金属盒体更容易形成音乐可视化氛围。
-- 程序化音频可以按 kick / hat / clap / riff / drone 分层组织，视觉侧只共享 `beat` 和时间轴即可获得同步感。
+- 对稀疏程序建筑群，quadtree/cell traversal 可以比全局 SDF marching 更适合。
+- 单 buffer accumulation 是 Shadertoy 中表达 path tracing 的关键工程手段，低采样也能随时间收敛。
+- 发光面板既是视觉符号，也是 path tracing 光源；在黑色材质场景里非常高效。
+- 材质参数可以紧凑打包，但教学文档里应展开成 baseColor、emissive、roughness、metallic 四个概念。
+- 程序音频适合按乐器层拆解：鼓负责节奏，噪声打击负责高频，riff 负责音高运动，drone 负责空间底色。
 
 ## 局限
 
-- 当前本地视觉渲染可以分析 `Buffer A`，但声音 pass 的实际播放能力需要 audio pipeline 支持后再完整验证。
-- 代码为 4k intro 移植风格，可读性故意很紧凑；AI 复用时应拆成 cell generation、intersection、BRDF、sound arrangement 几个模块。
-- path tracing 依赖时间积累，单帧截图会有噪声；对比预览时需要让 buffer 运行足够帧数。
-- thumbnail: assets/love-top-1000/000143-lctGRB-20240331_Brainfiller/thumbnail.jpg
-- no external media dependency detected
-- contains sound pass; visual-only renderer will not fully validate it
+- 路径追踪结果需要时间积累，单帧会有明显噪声；评估画面必须看多帧或累计 buffer。
+- `mainSound` 可以从源码分析结构，但完整体验仍需要本地 viewer 正确播放 sound pass。
+- 代码是 4k intro 移植风格，变量压缩、分支密集，复用前应拆成 traversal、geometry、BRDF、audio arrangement 四个模块。
+- 它没有模型资源，所有空间复杂度来自程序 cell；如果需要可编辑资产，不应直接套用这套结构。
+- 源文件标注 CC BY-NC 4.0，进入商用或公开复用前需要遵守署名和非商业限制。
 
-## 后续复查重点
+## 二次复查记录
 
-- audio 支持完成后，用本地 viewer 验证 `mainSound` 输出与视觉 beat 是否同步。
-- 可把 `Buffer A` 的 quadtree traversal 单独抽成“程序化城市/符号空间”技术页。
-- 前端源码入口应优先指向 `buffer_a.glsl`，`image.glsl` 只是 passthrough。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/lctGRB-20240331_Brainfiller.md`
-- Local folder: `assets/love-top-1000/000143-lctGRB-20240331_Brainfiller`
-- Thumbnail: `assets/love-top-1000/000143-lctGRB-20240331_Brainfiller/thumbnail.jpg`
+- 复查日期：2026-07-07
+- 队列原因：P0；此前状态为 sound limited，复查队列要求补 path tracing、multi-pass feedback 和 sound pass 的二次解释。
+- 视觉复查：黑色盒体/符号空间、青白发光图形、强路径追踪颗粒和冷色金属反射，符合 4k intro / demoscene 风格。
+- Pass / 状态结构：Image passthrough；Buffer A 自反馈 accumulation；Sound pass 程序合成。无外部媒体输入。
+- 源码关键点：`isectBox`/`isectSphere` 解析求交，quadtree cell subdivision/traversal，`mat3 material` 打包材质，Fresnel 控制 specular/diffuse 分支，Sound pass 分层生成 kick/hihat/clap/riff/drone。
+- 资源判断：没有模型、贴图或音乐文件依赖；声音和画面均为程序生成。
+- 后续可扩展笔记：拆成“cell traversal path tracing”“emissive panel lighting”“single-buffer accumulation”“Shadertoy mainSound arrangement”四个教学条目。

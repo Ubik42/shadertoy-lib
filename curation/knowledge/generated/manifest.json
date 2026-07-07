@@ -53,7 +53,7 @@
       "reviewed_code_preview_failed": 4,
       "reviewed_code_preview_failed_cc0": 1,
       "reviewed_code_preview_failed_restricted": 1,
-      "reviewed_code_preview_limited": 16,
+      "reviewed_code_preview_limited": 15,
       "reviewed_code_render_failed": 1,
       "reviewed_code_render_inconclusive": 2,
       "reviewed_code_render_input_limited": 1,
@@ -62,7 +62,6 @@
       "reviewed_visual_and_code": 559,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_industrial_voronoi": 1,
-      "reviewed_visual_and_code_80s_raymarch_music_limited": 1,
       "reviewed_visual_and_code_abstract_vortex_restricted": 1,
       "reviewed_visual_and_code_alien_orb_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_analytic_2d_lighting": 1,
@@ -158,6 +157,8 @@
       "reviewed_visual_and_code_path_tracing": 1,
       "reviewed_visual_and_code_path_tracing_accumulation": 1,
       "reviewed_visual_and_code_path_tracing_visual_only": 1,
+      "reviewed_visual_and_code_pathtraced_intro_sound": 1,
+      "reviewed_visual_and_code_pc4k_madtracing_timeline": 1,
       "reviewed_visual_and_code_pixelart_generator": 1,
       "reviewed_visual_and_code_preview_limited_lpv": 1,
       "reviewed_visual_and_code_preview_limited_radiance_cascades": 1,
@@ -204,7 +205,7 @@
       "reviewed_visual_and_code_sound": 1,
       "reviewed_visual_and_code_sound_animation": 1,
       "reviewed_visual_and_code_sound_fanart_rights_sensitive": 1,
-      "reviewed_visual_and_code_sound_limited": 4,
+      "reviewed_visual_and_code_sound_limited": 3,
       "reviewed_visual_and_code_sound_simulation": 1,
       "reviewed_visual_and_code_spherical_harmonics_mit": 1,
       "reviewed_visual_and_code_split4_greeble_cc_by_nc_sa": 1,
@@ -212,6 +213,7 @@
       "reviewed_visual_and_code_stylized_space_orb": 1,
       "reviewed_visual_and_code_submerge_sound_feedback": 1,
       "reviewed_visual_and_code_subsurface_lighting_model": 1,
+      "reviewed_visual_and_code_synthwave_raymarch_crt_music": 1,
       "reviewed_visual_and_code_terrian_feedback_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_texture_input": 11,
       "reviewed_visual_and_code_texture_input_cc_by_nc_sa_component": 2,
@@ -247,7 +249,7 @@
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 824
+        "count": 825
       },
       {
         "id": "cc_by_nc_sa",
@@ -262,7 +264,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 471
+        "count": 473
       },
       {
         "id": "raymarching-sdf",
@@ -272,7 +274,7 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 523
+        "count": 525
       },
       {
         "id": "fractal-folding",
@@ -287,12 +289,12 @@
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 248
+        "count": 247
       },
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 762
+        "count": 764
       },
       {
         "id": "path-tracing",
@@ -302,7 +304,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 386
+        "count": 385
       },
       {
         "id": "multi-pass-feedback",
@@ -312,7 +314,7 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 180
+        "count": 181
       },
       {
         "id": "patterns-geometry",
@@ -322,7 +324,7 @@
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 308
+        "count": 310
       },
       {
         "id": "audio-sound",
@@ -332,12 +334,12 @@
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 336
+        "count": 335
       },
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 782
+        "count": 783
       },
       {
         "id": "optimization-code-golf",

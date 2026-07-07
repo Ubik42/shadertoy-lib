@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T13:11:33.592Z",
+  "generated_at": "2026-07-07T13:15:56.746Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -24577,20 +24577,25 @@
       "sequence": 184,
       "id": "3ddGzn",
       "name": "Then and Before - PC4k by Altair",
-      "zh_subtitle": "PC 4k intro 式的程序化废墟城市 shader",
+      "zh_subtitle": "PC 4k intro 式的灰阶多场景 madtracing...",
       "author": "KK",
       "source_url": "https://www.shadertoy.com/view/3ddGzn",
       "document_path": "curation/deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md",
       "likes": 275,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
+        "procedural-noise",
         "volumetric-clouds",
         "water-terrain-nature",
+        "lighting-materials",
         "path-tracing",
-        "postprocessing",
         "multi-pass-feedback",
+        "simulation-fluid",
         "patterns-geometry",
+        "space-energy",
         "audio-sound",
+        "texture-media",
         "visual-composition"
       ],
       "primary_chapter": "composition.performance-codegolf",
@@ -24610,12 +24615,12 @@
       "difficulty": 5,
       "role": "capstone",
       "priority": 89,
-      "why_learn": "一个 PC 4k intro 式的程序化废墟城市 shader。它用压缩的距离场函数生成灰阶城市、悬浮核心和破损细节，并把音乐/时间作为镜头推进的一部分；本地单帧偏暗，但源码和缩略图显示其目标是叙事型 demo 场景。",
+      "why_learn": "一个 PC 4k intro 式的灰阶多场景 madtracing shader。它用 bitmask 场景表驱动森林、城市、毁灭、水面和黑色核心等片段，在同一个压缩 map 函数里复用噪声地形、lattice 建筑、vines 藤蔓和 Voronoi 破坏，再用 forward marching、体积累积和反射采样形成电影感废墟画面。适合学习 demos…",
       "key_takeaways": [
-        "4k intro 里的大型场景可以拆成少数高密度函数，而不是资产列表。",
-        "Common 适合放压缩几何库，再由 Buffer/Image 组织时间线和后处理。",
-        "音频驱动 shader 本地分析时要额外记录预览帧段，否则容易误判画面。",
-        "灰阶、强轮廓和高反差能节省色彩复杂度，把注意力集中到结构。"
+        "复杂 demo 场景可以用 bitmask 时间表驱动，而不是为每个镜头写独立 shader。",
+        "map 返回距离以外的材质/发光信息，能让 march 循环同时处理几何和叙事状态。",
+        "lattice(rep(q,r)) 是压缩城市/楼体网格的有效写法，适合表达破损结构。",
+        "Voronoi 距离差可用作毁灭边界、裂解半径或材质切换 mask。"
       ],
       "prerequisites": [
         "能读懂主要函数边界",
@@ -24630,13 +24635,20 @@
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/音视频与输入/纹理采样",
+        "技术实现/程序信号/Hash_随机",
+        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/路径追踪",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
-        "技术实现/状态与模拟/多 Pass 管线"
+        "技术实现/状态与模拟/反馈 Buffer",
+        "技术实现/状态与模拟/多 Pass 管线",
+        "技术实现/状态与模拟/粒子系统",
+        "技术实现/状态与模拟/时间累积"
       ],
       "preview_capability": "missing-media",
       "review_status": "manual_deep_read",
@@ -24654,6 +24666,16 @@
           },
           {
             "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
             "score": 16,
             "reason": "文本强调多 pass/反馈"
           },
@@ -24661,6 +24683,26 @@
             "chapter": "systems.multipass-feedback",
             "score": 6,
             "reason": "pass 数量 3"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
           },
           {
             "chapter": "natural.clouds-fog-volume",
@@ -24671,43 +24713,13 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 16,
             "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 8,
-            "reason": "音频 topic"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 14,
-            "reason": "文本强调音频/交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 6,
-            "reason": "输入类型 musicstream"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "路径追踪工程 topic"
           }
         ],
         "manual_reasons": [
           "PC 4k intro 废墟城市",
           "高密度压缩几何函数、音乐时间线和灰阶叙事场景属于 demoscene/4k 技巧"
         ],
-        "summary_excerpt": "一个 PC 4k intro 式的程序化废墟城市 shader。它用压缩的距离场函数生成灰阶城市、悬浮核心和破损细节，并把音乐/时间作为镜头推进的一部分；本地单帧偏暗，但源码和缩略图显示其目标是叙事型 demo 场景。"
+        "summary_excerpt": "一个 PC 4k intro 式的灰阶多场景 madtracing shader。它用 bitmask 场景表驱动森林、城市、毁灭、水面和黑色核心等片段，在同一个压缩 map 函数里复用噪声地形、lattice 建筑、vines 藤蔓和 Voronoi 破坏，再用 forward marching、体积累积和反射采样形成电影感废墟画面。适合学习 demoscene 时间线压缩、多场景 SDF 复用和单 buffer 渐进渲染。"
       }
     },
     {
@@ -93848,15 +93860,15 @@
       "sequence": 699,
       "id": "lctGRB",
       "name": "20240331_Brainfiller",
-      "zh_subtitle": "20240331_Brainfiller 更适合归档为“程序化...",
+      "zh_subtitle": "4k intro 级的程序化路径追踪音画 shader",
       "author": "0b5vr",
       "source_url": "https://www.shadertoy.com/view/lctGRB",
       "document_path": "curation/deep-generated/shaders/lctGRB-20240331_Brainfiller.md",
       "likes": 143,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
-        "water-terrain-nature",
         "lighting-materials",
         "path-tracing",
         "multi-pass-feedback",
@@ -93884,12 +93896,12 @@
       "difficulty": 5,
       "role": "capstone",
       "priority": 94,
-      "why_learn": "20240331_Brainfiller 更适合归档为“程序化 demo scene / 4k intro 级 shader”。复刻时应先复用 cell traversal + 随机材质生成 + 单 buffer accumulation，而不是从普通 raymarch 场景入手。声音部分可作为 Shadertoy mainSound 结构参考，尤其是按 …",
+      "why_learn": "一个 4k intro 级的程序化路径追踪音画 shader。它用 quadtree cell traversal 生成黑色盒体城市、发光符号面板和金属反弹，并用单 Buffer A 逐帧积累低采样 path tracing；Sound pass 另行合成鼓组、噪声打击、加法旋律和 drone。适合学习 Shadertoy 中的 demoscene 场景压…",
       "key_takeaways": [
-        "用 quadtree cell 生成稀疏 3D 场景，可以用很少的显式几何描述做出复杂空间。",
-        "单 buffer accumulation 能让低 sample path tracing 在 Shadertoy 中逐帧收敛，同时保留实时动效。",
-        "用 emissive 图案面板补充照明和识别度，比单纯堆金属盒体更容易形成音乐可视化氛围。",
-        "程序化音频可以按 kick / hat / clap / riff / drone 分层组织，视觉侧只共享 beat 和时间轴即可获得同步感。"
+        "对稀疏程序建筑群，quadtree/cell traversal 可以比全局 SDF marching 更适合。",
+        "单 buffer accumulation 是 Shadertoy 中表达 path tracing 的关键工程手段，低采样也能随时间收敛。",
+        "发光面板既是视觉符号，也是 path tracing 光源；在黑色材质场景里非常高效。",
+        "材质参数可以紧凑打包，但教学文档里应展开成 baseColor、emissive、roughness、metallic 四个概念。"
       ],
       "prerequisites": [
         "能读懂主要函数边界",
@@ -93902,15 +93914,15 @@
       ],
       "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
-        "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/Sound Pass 合成声音",
-        "技术实现/程序信号/fBM_多层噪声",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/PBR_BRDF",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
         "技术实现/状态与模拟/反馈 Buffer",
@@ -93968,11 +93980,6 @@
           },
           {
             "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
           },
@@ -93980,13 +93987,18 @@
             "chapter": "systems.audio-interaction",
             "score": 8,
             "reason": "音频 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
           }
         ],
         "manual_reasons": [
           "程序化 demo scene 加 Sound pass",
           "quadtree cell traversal 生成盒体/球体/发光面板，单 buffer path tracing 累积，并用 mainSound 分层合成完整配乐"
         ],
-        "summary_excerpt": "20240331_Brainfiller 更适合归档为“程序化 demo scene / 4k intro 级 shader”。复刻时应先复用 cell traversal + 随机材质生成 + 单 buffer accumulation，而不是从普通 raymarch 场景入手。声音部分可作为 Shadertoy mainSound 结构参考，尤其是按 beat 分层打开乐器和滤波器的写法。"
+        "summary_excerpt": "一个 4k intro 级的程序化路径追踪音画 shader。它用 quadtree cell traversal 生成黑色盒体城市、发光符号面板和金属反弹，并用单 Buffer A 逐帧积累低采样 path tracing；Sound pass 另行合成鼓组、噪声打击、加法旋律和 drone。适合学习 Shadertoy 中的 demoscene 场景压缩、解析求交 path tracing 和 mainSound 编曲结构。"
       }
     },
     {
@@ -129271,7 +129283,7 @@
       "sequence": 957,
       "id": "lsVSRt",
       "name": "80's raymarching",
-      "zh_subtitle": "synthwave 网格地面和粉色落日的 raymarch 场景",
+      "zh_subtitle": "经典 synthwave 网格日落 raymarch shader",
       "author": "villedieumorgan",
       "source_url": "https://www.shadertoy.com/view/lsVSRt",
       "document_path": "curation/deep-generated/shaders/lsVSRt-80_s_raymarching.md",
@@ -129279,14 +129291,16 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "procedural-noise",
         "volumetric-clouds",
         "water-terrain-nature",
+        "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
         "patterns-geometry",
+        "space-energy",
         "audio-sound",
-        "interaction-game-ui",
         "texture-media",
         "visual-composition"
       ],
@@ -129309,12 +129323,12 @@
       "difficulty": 4,
       "role": "core",
       "priority": 91,
-      "why_learn": "80's raymarching 是一个 synthwave 网格地面和粉色落日的 raymarch 场景。Buffer A 用 SDF 平面、网格线、山脊 displacement、雾和粒子生成主画面，Image pass 再加 RGB shift、扫描线和噪声。它含 music 输入，但音频只轻微影响天空采样，主要价值是 80s 复古视觉和后处理组合。",
+      "why_learn": "一个经典 synthwave 网格日落 raymarch shader。它用单个 displaced plane、skydome 太阳、世界坐标网格线和距离雾生成主场景，再用 RGB shift、扫描线和噪声塑造旧 CRT 屏幕质感；music 输入存在但影响很弱。适合学习复古未来主义配色、网格地面、低成本 raymarch 场景和后处理风格化。",
       "key_takeaways": [
-        "网格地面可以直接由世界坐标 mod() 和 fwidth() 抗锯齿生成。",
-        "粉色太阳、雾和蓝紫网格是 synthwave 场景的核心配色结构。",
-        "主场景和 CRT/旧屏幕后处理拆成两 pass，方便替换风格。",
-        "鼠标相机和自动模式并存，既能展示也能交互观察。"
+        "世界坐标 mod + fwidth 是生成透视网格地面的核心方法。",
+        "Synthwave 视觉可以先固定三件事：低机位网格、粉色太阳、蓝紫雾。",
+        "后处理独立成 Image pass，方便在同一主场景上替换 CRT、VHS、像素化或干净输出。",
+        "有 music pass/input 时必须读源码确认采样方式；pass 类型不等于强音频反应。"
       ],
       "prerequisites": [
         "能读懂主要函数边界",
@@ -129325,10 +129339,9 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/生物与角色/骨骼_动作_程序角色",
+      "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/抗锯齿",
@@ -129336,6 +129349,7 @@
         "技术实现/后处理/CRT_Glitch_扫描线",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/可完整预览",
@@ -129374,46 +129388,46 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "systems.audio-interaction",
-            "score": 8,
-            "reason": "音频 topic"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 4,
-            "reason": "交互 topic"
-          },
-          {
-            "chapter": "systems.audio-interaction",
+            "chapter": "foundation.hash-random-noise",
             "score": 18,
-            "reason": "技术是音频/输入交互"
+            "reason": "程序噪声 topic"
           },
           {
-            "chapter": "systems.audio-interaction",
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
             "score": 18,
-            "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 14,
-            "reason": "文本强调音频/交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 6,
-            "reason": "输入类型 music"
+            "reason": "文本强调噪声/随机"
           },
           {
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 16,
+            "reason": "文本强调多 pass/反馈"
           }
         ],
         "manual_reasons": [
           "80s synthwave raymarch 风格管线",
           "Buffer A 做网格地面、山脊、粉色太阳和粒子，Image 做 RGB shift、扫描线和噪声，音频输入只作轻量辅助"
         ],
-        "summary_excerpt": "80's raymarching 是一个 synthwave 网格地面和粉色落日的 raymarch 场景。Buffer A 用 SDF 平面、网格线、山脊 displacement、雾和粒子生成主画面，Image pass 再加 RGB shift、扫描线和噪声。它含 music 输入，但音频只轻微影响天空采样，主要价值是 80s 复古视觉和后处理组合。"
+        "summary_excerpt": "一个经典 synthwave 网格日落 raymarch shader。它用单个 displaced plane、skydome 太阳、世界坐标网格线和距离雾生成主场景，再用 RGB shift、扫描线和噪声塑造旧 CRT 屏幕质感；music 输入存在但影响很弱。适合学习复古未来主义配色、网格地面、低成本 raymarch 场景和后处理风格化。"
       }
     },
     {
