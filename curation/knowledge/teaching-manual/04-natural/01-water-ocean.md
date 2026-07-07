@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 23，参考 10，案例 3，教程 2，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 39，二次复查 6，二次审计候选 33
+- 整理质量：初次深读 39，二次复查 7，二次审计候选 33
 
 高频辅助技术：
 
@@ -828,7 +828,7 @@ map() 返回 min 距离时额外保留两个场的差值，可在 shading 阶段
 - 深读：[doc](../../../deep-generated/shaders/MdXyzX-Very_fast_procedural_ocean.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：3 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：高度场追踪：海面、地形与单值表面、性能、压缩表达、Code Golf 与 Demoscene 技巧、高度场追踪、SDF_Raymarching、色调映射、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

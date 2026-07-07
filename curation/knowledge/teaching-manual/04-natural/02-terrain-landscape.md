@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 23，封顶 5，参考 4，教程 1，进阶 1
 - 预览能力：完整可预览 31，视觉可预览 2，媒体缺失 1
-- 整理质量：初次深读 34，二次复查 3，二次审计候选 31
+- 整理质量：初次深读 34，二次复查 4，二次审计候选 31
 
 高频辅助技术：
 
@@ -501,7 +501,7 @@ Terrian 是一个程序雪山峡谷与水面场景。Buffer A 里完成高度场
 - 深读：[doc](../../../deep-generated/shaders/MdX3Rr-Elevated.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 93
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：高度场追踪：海面、地形与单值表面、法线、阴影、AO 与基础光照、高度场追踪、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 1，texture 1；预览 完整可预览
 

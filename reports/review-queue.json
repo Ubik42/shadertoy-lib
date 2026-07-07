@@ -7,14 +7,14 @@
     "shader_count": 1000,
     "queued_count": 421,
     "p0": 0,
-    "p1": 114,
-    "p2": 307
+    "p1": 109,
+    "p2": 312
   },
   "counts_by_category": {
     "complex-technique": 308,
     "multi-pass-feedback": 229,
     "top-200-audit": 200,
-    "second-pass-reviewed": 168,
+    "second-pass-reviewed": 173,
     "preview-capability-gap": 135,
     "media-runtime-audit": 123,
     "interaction-audit": 73,
@@ -24,8 +24,8 @@
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 114,
-    "P2": 307
+    "P1": 109,
+    "P2": 312
   },
   "queue": [
     {
@@ -3881,149 +3881,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "4ttSWf",
-      "name": "Rainforest",
-      "zh_subtitle": "程序化山地雨林渲染器",
-      "author": "iq",
-      "likes": 1336,
-      "sequence": 6,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 6).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4ttSWf",
-      "document_path": "curation/deep-generated/shaders/4ttSWf-Rainforest.md",
-      "local_folder": "assets/love-top-1000/001336-4ttSWf-Rainforest",
-      "render_sample": "artifacts/render-samples/4ttSWf-Rainforest.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MdX3zr",
-      "name": "Flame",
-      "zh_subtitle": "简洁的距离场火焰 shader",
-      "author": "XT95",
-      "likes": 868,
-      "sequence": 14,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 14).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdX3zr",
-      "document_path": "curation/deep-generated/shaders/MdX3zr-Flame.md",
-      "local_folder": "assets/love-top-1000/000868-MdX3zr-Flame",
-      "render_sample": "artifacts/render-samples/MdX3zr-Flame.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "simulation-fluid",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MdX3Rr",
-      "name": "Elevated",
-      "zh_subtitle": "程序化山地飞行场景",
-      "author": "iq",
-      "likes": 787,
-      "sequence": 18,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 18).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdX3Rr",
-      "document_path": "curation/deep-generated/shaders/MdX3Rr-Elevated.md",
-      "local_folder": "assets/love-top-1000/000787-MdX3Rr-Elevated",
-      "render_sample": "artifacts/render-samples/MdX3Rr-Elevated.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "4tdSWr",
       "name": "2D Clouds",
       "zh_subtitle": "轻量 2D 程序云 shader",
@@ -4055,53 +3912,6 @@
         "water-terrain-nature",
         "simulation-fluid",
         "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MdXyzX",
-      "name": "Very fast procedural ocean",
-      "zh_subtitle": "追求速度的程序海面 shader",
-      "author": "afl_ext",
-      "likes": 685,
-      "sequence": 27,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 27).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdXyzX",
-      "document_path": "curation/deep-generated/shaders/MdXyzX-Very_fast_procedural_ocean.md",
-      "local_folder": "assets/love-top-1000/000685-MdXyzX-Very_fast_procedural_ocean",
-      "render_sample": "artifacts/render-samples/MdXyzX-Very_fast_procedural_ocean.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "simulation-fluid",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf",
         "visual-composition"
       ],
       "pass_types": {
@@ -5652,53 +5462,6 @@
       "missing_media_inputs": [],
       "rights_flags": [],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "XslGRr",
-      "name": "Clouds",
-      "zh_subtitle": "基于 fbm 密度场的体积云 raymarcher",
-      "author": "iq",
-      "likes": 1613,
-      "sequence": 3,
-      "priority": "P1",
-      "score": 38,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 3).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses volume input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XslGRr",
-      "document_path": "curation/deep-generated/shaders/XslGRr-Clouds.md",
-      "local_folder": "assets/love-top-1000/001613-XslGRr-Clouds",
-      "render_sample": "artifacts/render-samples/XslGRr-Clouds.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 2,
-        "volume": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "lsySzd",
@@ -20786,6 +20549,204 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "4ttSWf",
+      "name": "Rainforest",
+      "zh_subtitle": "程序化山地雨林渲染器",
+      "author": "iq",
+      "likes": 1336,
+      "sequence": 6,
+      "priority": "P2",
+      "score": 16,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 6).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4ttSWf",
+      "document_path": "curation/deep-generated/shaders/4ttSWf-Rainforest.md",
+      "local_folder": "assets/love-top-1000/001336-4ttSWf-Rainforest",
+      "render_sample": "artifacts/render-samples/4ttSWf-Rainforest.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MdX3zr",
+      "name": "Flame",
+      "zh_subtitle": "简洁的距离场火焰 shader",
+      "author": "XT95",
+      "likes": 868,
+      "sequence": 14,
+      "priority": "P2",
+      "score": 16,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 14).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MdX3zr",
+      "document_path": "curation/deep-generated/shaders/MdX3zr-Flame.md",
+      "local_folder": "assets/love-top-1000/000868-MdX3zr-Flame",
+      "render_sample": "artifacts/render-samples/MdX3zr-Flame.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "simulation-fluid",
+        "space-energy",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MdX3Rr",
+      "name": "Elevated",
+      "zh_subtitle": "程序化山地飞行场景",
+      "author": "iq",
+      "likes": 787,
+      "sequence": 18,
+      "priority": "P2",
+      "score": 16,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 18).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MdX3Rr",
+      "document_path": "curation/deep-generated/shaders/MdX3Rr-Elevated.md",
+      "local_folder": "assets/love-top-1000/000787-MdX3Rr-Elevated",
+      "render_sample": "artifacts/render-samples/MdX3Rr-Elevated.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MdXyzX",
+      "name": "Very fast procedural ocean",
+      "zh_subtitle": "追求速度的程序海面 shader",
+      "author": "afl_ext",
+      "likes": 685,
+      "sequence": 27,
+      "priority": "P2",
+      "score": 16,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 27).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MdXyzX",
+      "document_path": "curation/deep-generated/shaders/MdXyzX-Very_fast_procedural_ocean.md",
+      "local_folder": "assets/love-top-1000/000685-MdXyzX-Very_fast_procedural_ocean",
+      "render_sample": "artifacts/render-samples/MdXyzX-Very_fast_procedural_ocean.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "simulation-fluid",
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "ll2GD3",
       "name": "Palettes",
       "zh_subtitle": "余弦调色板公式演示 shader",
@@ -20828,6 +20789,55 @@
         "image": 1
       },
       "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XslGRr",
+      "name": "Clouds",
+      "zh_subtitle": "基于 fbm 密度场的体积云 raymarcher",
+      "author": "iq",
+      "likes": 1613,
+      "sequence": 3,
+      "priority": "P2",
+      "score": 14,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 3).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses volume input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XslGRr",
+      "document_path": "curation/deep-generated/shaders/XslGRr-Clouds.md",
+      "local_folder": "assets/love-top-1000/001613-XslGRr-Clouds",
+      "render_sample": "artifacts/render-samples/XslGRr-Clouds.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 2,
+        "volume": 1
+      },
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
