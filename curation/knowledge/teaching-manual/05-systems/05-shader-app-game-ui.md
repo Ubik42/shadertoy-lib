@@ -2004,21 +2004,21 @@ Pangram 是一个文字、UI 或交互游戏类 shader。代码结构属于 sing
 - 深读：[doc](../../../deep-generated/shaders/MddGzf-Bricks_Game.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_bricks_game_state_sdf_deep）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、2D SDF 图形、键盘、鼠标、音乐 FFT、Bloom_Glow
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1，musicstream 1；预览 媒体缺失
 
 **为什么读它**
 
-一个完整的 Shadertoy 打砖块游戏。它把游戏逻辑压缩进 14x14 buffer 纹理，用 texel 当寄存器保存球、挡板、分数和砖块状态，再用 2D SDF 和 glow 渲染成可交互的霓虹打砖块界面。
+一个完整的 Shadertoy 打砖块游戏。它把游戏逻辑压缩进 14x14 buffer 纹理，用 texel 当寄存器保存球、挡板、分数、胜负状态、碰撞时间和砖块状态；Buffer A 读取键盘/鼠标并做 sweep collision，Image pass 再用 2D SDF、bit 字体、阴影和 glow 渲染成可交互的霓虹打砖块界面。
 
 **做法拆解**
 
-这是典型 Shadertoy multipass 游戏。Buffer A 是 14x14 的“游戏内存”：前几个 texel 保存球位置/速度、挡板位置、分数、状态、最后碰撞信息，后面的 texel 保存每块砖是否存在和被击中时间。Buffer A 读取键盘、鼠标和上一帧状态，完成重置、球运动、碰撞、砖块消除、分数更新。 Image pass 只负责渲染。它从 Buffer A 取状态，用 2D SDF 画边框、砖块、球、挡板、数字和 glow。doBrick 根据砖块内存决定透明度、颜色、击中后衰减和中心位置。
+这是典型 Shadertoy multipass 游戏。Buffer A 是 14x14 的“游戏内存”：前几个 texel 保存球位置/速度、挡板位置、分数、状态、最后碰撞信息，后面的 txBricks 区域保存每块砖是否存在和被击中时间。注释里说得很直接：整个游戏逻辑会在 14x14 的每个像素上运行，最后通过地址过滤只把当前 texel 需要存的信息写回。 Buffer A 的输入来自上一帧 Buffer A、keyboard 和鼠标。初始化时，球放在挡板上方，砖块区域填成可见，边缘无效砖块被清掉。游戏进行时，如果鼠标按下就按鼠标 x 控制挡板；否则读取左右方向键。Space 在 game over / win 状态下负责重开。metadata 里挂了 musicstream，但当前源码没有读取音频通道。 球的碰撞不是简单“每帧移动后检查重叠”，而是 sweep collision。iPlane 检测移动圆盘与墙面线段的相交时间，iBox 检测移动圆盘与挡板/砖块 box 的相交时间。每帧最多做 3 次 sweep，找到最早碰撞、移动到碰撞点、反射速度，再用剩余距离继续走。这比离散碰撞稳定，球速度高时不容易穿过砖块。 碰到挡板时，速度会根据挡板移动方向和一点随机扰动调整，让玩家能“切球”；碰到砖块时，分数加 1，目标砖块 texel 写成不可见并记录 iTime，Image pass 用这个时间做消失 glow。球掉出底部则 state=1 game over；分数超过 131.5 则 state=2 win。 Image pass 只负责渲染。它从 Buffer A 取状态，用 2D SDF 画边框、砖块、…
 
 **独特亮点**
 
-Shadertoy 没有普通内存，但可以用小尺寸 buffer 纹理当游戏状态寄存器。；游戏逻辑和渲染分 pass，可以让 Image pass 保持纯绘制。；2D SDF 适合画带圆角、阴影、发光的游戏 UI 元件。
+Shadertoy 没有普通内存，但可以用小尺寸 buffer 纹理当游戏状态寄存器。；游戏逻辑和渲染分 pass，可以让 Image pass 保持纯绘制。；2D SDF 适合画带圆角、阴影、发光的游戏 UI 元件。；sweep collision 比移动后重叠检测更适合高速小球，能减少穿砖和穿墙。；碰撞时间本身也可以作为表现数据，用来驱动 glow、形变和消失动画。
 
 **学习动作**
 

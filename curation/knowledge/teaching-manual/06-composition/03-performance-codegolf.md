@@ -257,7 +257,7 @@ Pico-8 风格 4k intro 时间轴 shader。它用整数编码像素字体和 16 �
 
 **对照阅读**
 
-#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#746 One Way Trip / 太空、星云或天体视觉效果、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...
+#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#746 One Way Trip / 太空、星云或天体视觉效果、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...
 
 **边界与注意**
 
@@ -485,7 +485,7 @@ demoscene 风格可以用少量 SDF 基元加时间阈值制造多个镜头段�
 
 **对照阅读**
 
-#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader
+#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...
 
 **边界与注意**
 
@@ -598,7 +598,7 @@ demo shader 可用绝对时间戳控制结构变化，接近音乐时间线思�
 
 **对照阅读**
 
-#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#746 One Way Trip / 太空、星云或天体视觉效果
+#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader、#746 One Way Trip / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -956,17 +956,17 @@ Microraymarcher (156 chars) 是一个以程序几何为核心的三维 shader。
 - 深读：[doc](../../../deep-generated/shaders/cdG3Wd-Dust_417_Chars_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：4 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_codegolf_dust_volume_deep）
 - 技术标签：云、雾、烟与体积积分、空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、音乐 FFT、纹理采样、色散_RGB Shift、分形_空间折叠
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，musicstream 1，texture 1；预览 媒体缺失
 
 **为什么读它**
 
-一个把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 shader。Buffer A 负责在重复盒距离场中 raymarch 并累积尘埃亮度，Image pass 只是显示反馈结果，因此画面像一张高噪点的体积光废墟照片。
+一个把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 shader。Common 用宏压缩样板，Buffer A 在重复盒距离场中 raymarch，并在命中后把采样点随机拉回相机路径制造 dust 体积分布，Image pass 只显示反馈结果。最终画面像一张高噪点、高对比的体积光废墟照片。
 
 **做法拆解**
 
-这个 shader 的重点是极限压缩。Common 定义了旋转矩阵宏 R、缩写版 mainImage 宏 M 和贴图读取宏 T。Image pass 只负责把 Buffer A 的结果输出出来，真正的体积效果在 Buffer A。 Buffer A 用很短的代码做 raymarch。它从相机位置和方向出发，外层循环约 100 步；内层用逐级缩小的尺度 i *= .4 和 mod/abs 构造重复盒子距离场。第一次循环时会从 iChannel1 的噪声里取一个随机值，把采样点拉向相机，用来制造尘埃分布；后续每步累加距离/亮度。最后还把通道错位，形成轻微色差。
+这个 shader 的重点是极限压缩。Common 定义了旋转矩阵宏 R、缩写版 mainImage 宏 M 和贴图读取宏 T，把常用样板代码压到很短。Image pass 只负责 O = T，也就是把 Buffer A 的结果显示出来；真正的体积效果全在 Buffer A。 Buffer A 的相机也写得很短：d = vec3(I+I,r)-r 从屏幕坐标和分辨率构造朝向，p = iTime/r/.3-6. 同时作为相机位置/起点，随后用 d.yz *= R-.3 把镜头向下俯一点。这里的代码不追求清晰变量名，而是用最短表达式完成相机、时间推进和旋转。 主体 raymarch 外层约 100 次。每步把 p 沿 d 前进，再进入一个内层分形距离估计：i 从 100 逐级乘 .4 缩小，mod(v,i+i)-i 把空间折进重复 cell，abs 让盒体对称，min/max 组合出重复盒子/建筑残骸状的距离。这个距离场不是精确建筑模型，但足够提供废墟轮廓和遮挡节奏。 最有意思的是作者注释里的 dust trick：在 100 次正常 raymarch 后，把 ray 位置随机拉回到“相机与交点之间”的某个点，随机量来自 iChannel1 噪声纹理；然后把 ray direction 设成 vec3(1,1,1) 继续 march。这样最终深度/亮度不只来自表面命中，也来自沿相机到命中点之间随机抽到的尘埃位置，于是出现了颗粒状体积光。 最后 O.rg = T.gb 把上一帧/当前 buffer 的通道错开，形成基本色差。Image pass 读取 Buffer A；metadata 里的 musicstream 挂在…
 
 **独特亮点**
 

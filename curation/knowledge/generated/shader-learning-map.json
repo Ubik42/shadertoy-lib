@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T14:05:27.680Z",
+  "generated_at": "2026-07-07T14:08:22.325Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -9404,6 +9404,7 @@
       "topics": [
         "raymarching-sdf",
         "procedural-noise",
+        "lighting-materials",
         "multi-pass-feedback",
         "space-energy",
         "audio-sound",
@@ -9425,11 +9426,12 @@
       "difficulty": 5,
       "role": "capstone",
       "priority": 88,
-      "why_learn": "一个完整的 Shadertoy 打砖块游戏。它把游戏逻辑压缩进 14x14 buffer 纹理，用 texel 当寄存器保存球、挡板、分数和砖块状态，再用 2D SDF 和 glow 渲染成可交互的霓虹打砖块界面。",
+      "why_learn": "一个完整的 Shadertoy 打砖块游戏。它把游戏逻辑压缩进 14x14 buffer 纹理，用 texel 当寄存器保存球、挡板、分数、胜负状态、碰撞时间和砖块状态；Buffer A 读取键盘/鼠标并做 sweep collision，Image pass 再用 2D SDF、bit 字体、阴影和 glow 渲染成可交互的霓虹打砖块界面。",
       "key_takeaways": [
         "Shadertoy 没有普通内存，但可以用小尺寸 buffer 纹理当游戏状态寄存器。",
         "游戏逻辑和渲染分 pass，可以让 Image pass 保持纯绘制。",
-        "2D SDF 适合画带圆角、阴影、发光的游戏 UI 元件。"
+        "2D SDF 适合画带圆角、阴影、发光的游戏 UI 元件。",
+        "sweep collision 比移动后重叠检测更适合高速小球，能减少穿砖和穿墙。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -9488,6 +9490,11 @@
           },
           {
             "chapter": "systems.audio-interaction",
+            "score": 14,
+            "reason": "文本强调音频/交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
             "score": 6,
             "reason": "输入类型 keyboard"
           },
@@ -9515,18 +9522,13 @@
             "chapter": "systems.multipass-feedback",
             "score": 16,
             "reason": "文本强调多 pass/反馈"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 5,
-            "reason": "pass 数量 2"
           }
         ],
         "manual_reasons": [
           "完整打砖块游戏",
           "buffer 纹理当寄存器保存游戏状态"
         ],
-        "summary_excerpt": "一个完整的 Shadertoy 打砖块游戏。它把游戏逻辑压缩进 14x14 buffer 纹理，用 texel 当寄存器保存球、挡板、分数和砖块状态，再用 2D SDF 和 glow 渲染成可交互的霓虹打砖块界面。"
+        "summary_excerpt": "一个完整的 Shadertoy 打砖块游戏。它把游戏逻辑压缩进 14x14 buffer 纹理，用 texel 当寄存器保存球、挡板、分数、胜负状态、碰撞时间和砖块状态；Buffer A 读取键盘/鼠标并做 sweep collision，Image pass 再用 2D SDF、bit 字体、阴影和 glow 渲染成可交互的霓虹打砖块界面。"
       }
     },
     {
@@ -19283,13 +19285,13 @@
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/后处理/抗锯齿",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/后处理/CRT_Glitch_扫描线",
-        "技术实现/后处理/色调映射",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
+        "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/时间累积"
@@ -19299,39 +19301,14 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -19354,9 +19331,34 @@
             "reason": "pass 数量 6"
           },
           {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
+          {
             "chapter": "systems.simulation-fluid-particles",
             "score": 10,
             "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
           }
         ],
         "manual_reasons": [
@@ -21410,9 +21412,11 @@
         "fractal-folding",
         "volumetric-clouds",
         "multi-pass-feedback",
+        "patterns-geometry",
         "space-energy",
         "audio-sound",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "natural.space-planet-nebula",
       "primary_chapter_title": "星空、星云、行星与宇宙尺度",
@@ -21429,7 +21433,7 @@
       "difficulty": 3,
       "role": "case-study",
       "priority": 88,
-      "why_learn": "一个极简的分形星系 shader：它沿屏幕射线模拟 90 层深度，在每层反复执行绝对值折叠和球面反演式公式，把分形密度累积成星尘，并用随时间旋转的矩阵和径向透视让整个星云形成旋涡。",
+      "why_learn": "一个极简的分形星系 shader：它沿屏幕伪深度模拟 90 层采样，在每层反复执行绝对值折叠和球面反演式公式，把空间拉成密集星尘，再用径向加速旋转、三通道能量累积和中心 smoothstep 亮核塑造旋涡星系。它适合学习短代码分形纹理如何被组织成可辨识宇宙景观。",
       "key_takeaways": [
         "反演分形公式可以在很少代码里产生大量星尘细节。",
         "用 1 / (length(uv)+bias) 影响旋转时间，能制造中心附近更强的旋涡透视。",
@@ -21517,15 +21521,15 @@
           },
           {
             "chapter": "geometry.space-repetition-folding",
-            "score": 20,
-            "reason": "技术是分形/折叠"
+            "score": 8,
+            "reason": "重复几何 topic"
           }
         ],
         "manual_reasons": [
           "极简分形星系",
           "分层深度累积、abs/inversion 分形公式、径向旋涡透视和多通道星尘调色是宇宙效果样本"
         ],
-        "summary_excerpt": "一个极简的分形星系 shader：它沿屏幕射线模拟 90 层深度，在每层反复执行绝对值折叠和球面反演式公式，把分形密度累积成星尘，并用随时间旋转的矩阵和径向透视让整个星云形成旋涡。"
+        "summary_excerpt": "一个极简的分形星系 shader：它沿屏幕伪深度模拟 90 层采样，在每层反复执行绝对值折叠和球面反演式公式，把空间拉成密集星尘，再用径向加速旋转、三通道能量累积和中心 smoothstep 亮核塑造旋涡星系。它适合学习短代码分形纹理如何被组织成可辨识宇宙景观。"
       }
     },
     {
@@ -21539,6 +21543,7 @@
       "document_path": "curation/deep-generated/shaders/cdG3Wd-Dust_417_Chars_.md",
       "likes": 294,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "fractal-folding",
         "volumetric-clouds",
@@ -21567,7 +21572,7 @@
       "difficulty": 4,
       "role": "case-study",
       "priority": 86,
-      "why_learn": "一个把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 shader。Buffer A 负责在重复盒距离场中 raymarch 并累积尘埃亮度，Image pass 只是显示反馈结果，因此画面像一张高噪点的体积光废墟照片。",
+      "why_learn": "一个把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 shader。Common 用宏压缩样板，Buffer A 在重复盒距离场中 raymarch，并在命中后把采样点随机拉回相机路径制造 dust 体积分布，Image pass 只显示反馈结果。最终画面像一张高噪点、高对比的体积光废墟照片。",
       "key_takeaways": [
         "在极简 shader 里，宏可以把 mainImage、resolution、texture sample 全部缩成短符号。",
         "用 mod 和 abs 重复折叠空间，可以用很少代码生成复杂建筑/盒体结构。",
@@ -21670,7 +21675,7 @@
           "417 字符尘埃体积光 shader",
           "宏压缩、重复盒分形、随机尘埃采样和色差都服务于短代码表达"
         ],
-        "summary_excerpt": "一个把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 shader。Buffer A 负责在重复盒距离场中 raymarch 并累积尘埃亮度，Image pass 只是显示反馈结果，因此画面像一张高噪点的体积光废墟照片。"
+        "summary_excerpt": "一个把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 shader。Common 用宏压缩样板，Buffer A 在重复盒距离场中 raymarch，并在命中后把采样点随机拉回相机路径制造 dust 体积分布，Image pass 只显示反馈结果。最终画面像一张高噪点、高对比的体积光废墟照片。"
       }
     },
     {
@@ -35370,11 +35375,11 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/音乐 FFT",
-        "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Voronoi_Cellular",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
@@ -108823,12 +108828,13 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/自然与环境/天空与大气/雾_烟霾",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
+        "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
@@ -108844,26 +108850,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "主分类是天空大气"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
-          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
@@ -108885,6 +108871,21 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
@@ -108900,9 +108901,14 @@
             "reason": "文本强调多 pass/反馈"
           },
           {
-            "chapter": "systems.audio-interaction",
-            "score": 4,
-            "reason": "交互 topic"
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
           }
         ],
         "manual_reasons": [

@@ -55,7 +55,7 @@
       "reviewed_code_preview_failed_restricted": 1,
       "reviewed_code_preview_limited": 7,
       "reviewed_code_render_input_limited": 1,
-      "reviewed_visual_and_code": 553,
+      "reviewed_visual_and_code": 550,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_industrial_voronoi": 1,
       "reviewed_visual_and_code_abstract_vortex_restricted": 1,
@@ -70,6 +70,7 @@
       "reviewed_visual_and_code_aurora_blue_noise_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_blobby_sdf_reflections": 1,
       "reviewed_visual_and_code_blurry_spheres_cone_dof": 1,
+      "reviewed_visual_and_code_bricks_game_state_sdf_deep": 1,
       "reviewed_visual_and_code_bspline_quartic_surface": 1,
       "reviewed_visual_and_code_c64_basic_keyboard": 1,
       "reviewed_visual_and_code_cc_by_3": 1,
@@ -93,6 +94,7 @@
       "reviewed_visual_and_code_cheap_sdf_curvature": 1,
       "reviewed_visual_and_code_clickable_starfield_navigation": 1,
       "reviewed_visual_and_code_cloudy_tunnel_cc_by_nc_sa": 1,
+      "reviewed_visual_and_code_codegolf_dust_volume_deep": 1,
       "reviewed_visual_and_code_codegolf_waveform": 1,
       "reviewed_visual_and_code_contra_sprite_game": 1,
       "reviewed_visual_and_code_cool_lake_refraction": 1,
@@ -122,6 +124,7 @@
       "reviewed_visual_and_code_feedback_water_room": 1,
       "reviewed_visual_and_code_fluid_voronoi_mosaic_deep": 1,
       "reviewed_visual_and_code_fourier_interpolation_mit": 1,
+      "reviewed_visual_and_code_fractal_galaxy_energy_accumulation": 1,
       "reviewed_visual_and_code_fractal_reflection": 1,
       "reviewed_visual_and_code_free": 1,
       "reviewed_visual_and_code_galactic_backbone_kaliset": 1,
@@ -289,7 +292,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 480
+        "count": 481
       },
       {
         "id": "raymarching-sdf",
@@ -319,7 +322,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 767
+        "count": 768
       },
       {
         "id": "path-tracing",
@@ -344,7 +347,7 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 415
+        "count": 416
       },
       {
         "id": "space-energy",
@@ -374,7 +377,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 627
+        "count": 628
       }
     ],
     "pass_types": [

@@ -72,8 +72,8 @@
 | 技术实现/运行能力/可完整预览 | 39 |
 | 技术实现/状态与模拟/流体模拟 | 39 |
 | 技术实现/运行能力/依赖外部媒体 | 36 |
-| 技术实现/程序信号/Hash_随机 | 29 |
 | 技术实现/音视频与输入/纹理采样 | 29 |
+| 技术实现/程序信号/Hash_随机 | 28 |
 | 技术实现/音视频与输入/鼠标 | 28 |
 | 技术实现/几何生成/SDF_Raymarching | 27 |
 | 技术实现/渲染与材质/体积渲染 | 27 |
@@ -987,7 +987,7 @@ Buffer A 存储 1-bit 海陆地图，数据由压缩位图和调色板解码。B
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 93
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_fluid_voronoi_mosaic_deep）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、音频、鼠标、键盘与交互控制、鼠标、音乐 FFT、Hash_随机、Voronoi_Cellular、依赖音频
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、音频、鼠标、键盘与交互控制、曲线_线段距离、鼠标、音乐 FFT、Voronoi_Cellular、依赖音频
 - Pass/Input：pass buffer 4，image 1；input buffer 12，musicstream 1；预览 媒体缺失
 
 **为什么读它**

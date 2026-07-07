@@ -524,7 +524,7 @@ Overcast Cloud 可作为“高成本大气云层镜头”的综合案例。复�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 教程，优先级 96
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_equiangular_volume_sampling_deep）
-- 技术标签：PBR、BRDF、粗糙度与金属度、读 ShaderToy 工程、拆函数与调试、解析几何求交、曲线_线段距离、SDF_Raymarching、鼠标、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：PBR、BRDF、粗糙度与金属度、读 ShaderToy 工程、拆函数与调试、解析几何求交、曲线_线段距离、SDF_Raymarching、鼠标、抗锯齿、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

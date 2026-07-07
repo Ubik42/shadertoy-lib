@@ -318,16 +318,18 @@
       "document_path": "curation/deep-generated/shaders/MdXSzS-Galaxy_of_Universes.md",
       "local_folder": "assets/love-top-1000/000294-MdXSzS-Galaxy_of_Universes",
       "render_sample": "artifacts/render-samples/MdXSzS-Galaxy_of_Universes.png",
-      "deep_status": "reviewed_visual_and_code",
+      "deep_status": "reviewed_visual_and_code_fractal_galaxy_energy_accumulation",
       "preview_capability": "missing-media",
       "topics": [
         "shader-fundamentals",
         "fractal-folding",
         "volumetric-clouds",
         "multi-pass-feedback",
+        "patterns-geometry",
         "space-energy",
         "audio-sound",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "pass_types": {
         "buffer": 1,
@@ -375,9 +377,10 @@
       "document_path": "curation/deep-generated/shaders/cdG3Wd-Dust_417_Chars_.md",
       "local_folder": "assets/love-top-1000/000294-cdG3Wd-Dust_417_Chars_",
       "render_sample": "artifacts/render-samples/cdG3Wd-Dust_417_Chars_.png",
-      "deep_status": "reviewed_visual_and_code",
+      "deep_status": "reviewed_visual_and_code_codegolf_dust_volume_deep",
       "preview_capability": "missing-media",
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "fractal-folding",
         "volumetric-clouds",
@@ -631,11 +634,12 @@
       "document_path": "curation/deep-generated/shaders/MddGzf-Bricks_Game.md",
       "local_folder": "assets/love-top-1000/000460-MddGzf-Bricks_Game",
       "render_sample": "artifacts/render-samples/MddGzf-Bricks_Game.png",
-      "deep_status": "reviewed_visual_and_code",
+      "deep_status": "reviewed_visual_and_code_bricks_game_state_sdf_deep",
       "preview_capability": "missing-media",
       "topics": [
         "raymarching-sdf",
         "procedural-noise",
+        "lighting-materials",
         "multi-pass-feedback",
         "space-energy",
         "audio-sound",

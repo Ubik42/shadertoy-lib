@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T14:05:27.749Z",
+  "generated_at": "2026-07-07T14:08:22.392Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -57,17 +57,17 @@
       "visual.postprocess-media.pixel-ascii-lofi": 16,
       "visual.postprocess-media.watercolor-sketch-stylization": 15,
       "visual.ui-game-education": 171,
-      "visual.ui-game-education.font-text": 35,
-      "visual.ui-game-education.game": 11,
+      "visual.ui-game-education.font-text": 36,
+      "visual.ui-game-education.game": 10,
       "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 4,
       "visual.ui-game-education.tutorial-reference": 115
     },
     "all_paths": {
-      "technique": 9221,
-      "technique.geometry": 1254,
+      "technique": 9224,
+      "technique.geometry": 1255,
       "technique.geometry.analytic-intersection": 165,
-      "technique.geometry.curve-segment": 136,
+      "technique.geometry.curve-segment": 137,
       "technique.geometry.heightfield": 83,
       "technique.geometry.sdf-raymarching": 763,
       "technique.geometry.two-d-sdf": 56,
@@ -81,25 +81,25 @@
       "technique.media-input.sound-pass": 43,
       "technique.media-input.texture-sampling": 459,
       "technique.media-input.video": 100,
-      "technique.postprocess": 851,
+      "technique.postprocess": 850,
       "technique.postprocess.antialiasing": 145,
-      "technique.postprocess.bloom-glow": 206,
+      "technique.postprocess.bloom-glow": 205,
       "technique.postprocess.blur-gaussian-bokeh": 195,
       "technique.postprocess.chromatic-rgb-shift": 51,
       "technique.postprocess.crt-glitch-scanline": 34,
       "technique.postprocess.tonemapping": 220,
-      "technique.procedural-signal": 1427,
+      "technique.procedural-signal": 1429,
       "technique.procedural-signal.domain-warp": 41,
       "technique.procedural-signal.fbm": 204,
       "technique.procedural-signal.fractal-folding": 180,
-      "technique.procedural-signal.hash-random": 372,
-      "technique.procedural-signal.noise": 559,
+      "technique.procedural-signal.hash-random": 373,
+      "technique.procedural-signal.noise": 560,
       "technique.procedural-signal.voronoi-cellular": 71,
       "technique.rendering-material": 1430,
-      "technique.rendering-material.normal-shadow-ao": 521,
+      "technique.rendering-material.normal-shadow-ao": 520,
       "technique.rendering-material.path-tracing": 91,
       "technique.rendering-material.pbr-brdf": 63,
-      "technique.rendering-material.reflection-refraction-fresnel": 320,
+      "technique.rendering-material.reflection-refraction-fresnel": 321,
       "technique.rendering-material.subsurface-scattering": 54,
       "technique.rendering-material.volumetric-rendering": 381,
       "technique.runtime": 2154,
@@ -112,14 +112,14 @@
       "technique.runtime.preview-issue": 46,
       "technique.runtime.visual-only": 75,
       "technique.runtime.volume-resource": 158,
-      "technique.state-simulation": 812,
+      "technique.state-simulation": 813,
       "technique.state-simulation.cellular-automata": 6,
       "technique.state-simulation.feedback-buffer": 214,
       "technique.state-simulation.fluid": 108,
       "technique.state-simulation.multi-pass": 291,
       "technique.state-simulation.particles": 87,
       "technique.state-simulation.reaction-diffusion": 9,
-      "technique.state-simulation.temporal-accumulation": 97,
+      "technique.state-simulation.temporal-accumulation": 98,
       "visual": 1000,
       "visual.abstract-pattern": 153,
       "visual.abstract-pattern.fractal": 44,
@@ -171,8 +171,8 @@
       "visual.postprocess-media.pixel-ascii-lofi": 16,
       "visual.postprocess-media.watercolor-sketch-stylization": 15,
       "visual.ui-game-education": 171,
-      "visual.ui-game-education.font-text": 35,
-      "visual.ui-game-education.game": 11,
+      "visual.ui-game-education.font-text": 36,
+      "visual.ui-game-education.game": 10,
       "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 4,
       "visual.ui-game-education.tutorial-reference": 115
@@ -6373,16 +6373,19 @@
       "sequence": 71,
       "source_url": "https://www.shadertoy.com/view/MddGzf",
       "document_path": "curation/deep-generated/shaders/MddGzf-Bricks_Game.md",
-      "primary_visual_path": "visual.ui-game-education.game",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/小游戏",
+      "primary_visual_path": "visual.ui-game-education.font-text",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/字体_文字",
       "secondary_paths": [
+        "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
         "technique.geometry.two-d-sdf",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
         "technique.media-input.music-fft",
-        "technique.postprocess.bloom-glow",
+        "technique.procedural-signal.hash-random",
+        "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
+        "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
@@ -6391,13 +6394,16 @@
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/音乐 FFT",
-        "技术实现/后处理/Bloom_Glow",
+        "技术实现/程序信号/Hash_随机",
+        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
@@ -6406,26 +6412,29 @@
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
+        "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
         "technique.geometry.two-d-sdf",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
         "technique.media-input.music-fft",
-        "technique.postprocess.bloom-glow",
+        "technique.procedural-signal.hash-random",
+        "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
+        "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.missing-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.ui-game-education.game"
+        "visual.ui-game-education.font-text"
       ],
-      "confidence": 0.74,
+      "confidence": 0.91,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 32,
         "matched_terms": [
-          "小游戏|游戏|game|pacman|battle|chess|pong",
+          "字体|文字|font|text|alphabet|string|matrix rain|digital rain|代码雨|字符雨",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
@@ -6434,17 +6443,18 @@
           "keyboard|键盘",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
+          "reflection|refraction|fresnel|reflect|refract|反射|折射",
+          "topic:lighting-materials",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "2D SDF|二维 SDF|sdCircle|sdBox|shape function|glyph",
-          "bloom|glow|辉光|光晕",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
+          "hash|random|rand (|随机"
         ],
         "topics": [
           "raymarching-sdf",
           "procedural-noise",
+          "lighting-materials",
           "multi-pass-feedback",
           "space-energy",
           "audio-sound",
@@ -6470,7 +6480,7 @@
           "musicstream": 1
         },
         "preview_capability": "missing-media",
-        "deep_status": "reviewed_visual_and_code"
+        "deep_status": "reviewed_visual_and_code_bricks_game_state_sdf_deep"
       }
     },
     {
@@ -14333,7 +14343,8 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.missing-media",
-        "technique.state-simulation.multi-pass"
+        "technique.state-simulation.multi-pass",
+        "technique.state-simulation.temporal-accumulation"
       ],
       "secondary_label_paths": [
         "技术实现/音视频与输入/音乐 FFT",
@@ -14342,7 +14353,8 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/缺失媒体资源",
-        "技术实现/状态与模拟/多 Pass 管线"
+        "技术实现/状态与模拟/多 Pass 管线",
+        "技术实现/状态与模拟/时间累积"
       ],
       "all_paths": [
         "technique.media-input.music-fft",
@@ -14352,6 +14364,7 @@
         "technique.runtime.external-media",
         "technique.runtime.missing-media",
         "technique.state-simulation.multi-pass",
+        "technique.state-simulation.temporal-accumulation",
         "visual.cosmic-sci-fi.nebula"
       ],
       "confidence": 0.85,
@@ -14366,16 +14379,20 @@
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "topic:volumetric-clouds",
-          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
+          "temporal|accumulat|reproject|iFrame|时间累积",
+          "topic:multi-pass-feedback"
         ],
         "topics": [
           "shader-fundamentals",
           "fractal-folding",
           "volumetric-clouds",
           "multi-pass-feedback",
+          "patterns-geometry",
           "space-energy",
           "audio-sound",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "galaxy",
@@ -14389,7 +14406,7 @@
           "musicstream": 1
         },
         "preview_capability": "missing-media",
-        "deep_status": "reviewed_visual_and_code"
+        "deep_status": "reviewed_visual_and_code_fractal_galaxy_energy_accumulation"
       }
     },
     {
@@ -14411,7 +14428,6 @@
         "technique.procedural-signal.fractal-folding",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
-        "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
@@ -14428,7 +14444,6 @@
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
@@ -14445,7 +14460,6 @@
         "technique.procedural-signal.fractal-folding",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
-        "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
@@ -14477,6 +14491,7 @@
           "raymarch|spheretrac|sdf|distancefield|距离场|map ("
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "fractal-folding",
           "volumetric-clouds",
@@ -14509,7 +14524,7 @@
           "texture": 1
         },
         "preview_capability": "missing-media",
-        "deep_status": "reviewed_visual_and_code"
+        "deep_status": "reviewed_visual_and_code_codegolf_dust_volume_deep"
       }
     },
     {
