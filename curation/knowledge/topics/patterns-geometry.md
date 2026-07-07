@@ -1,7 +1,7 @@
 # Patterns / Geometry / Tiling
 
 - Topic ID: `patterns-geometry`
-- Indexed shaders: 413
+- Indexed shaders: 414
 - Query: `npm run knowledge:query -- --topic=patterns-geometry --limit=12`
 
 ## Learning Use
@@ -44,6 +44,7 @@ Truchet、Voronoi、tiling、lattice、grid、hex、spiral、kaleidoscope 和 2D
 | 2d signed distance functions | 2D SDF 教程型 shader | `4dfXDn` | Maarten | 440 | [doc](../../deep-generated/shaders/4dfXDn-2d_signed_distance_functions.md) | 一个 2D SDF 教程型 shader。它集中展示基本 2D 距离函数、布尔组合、圆角/平滑合并、填充/边框 mask、环境遮蔽和 cone-marched 软阴影，适合作为构建 2D shader UI、图标和小游戏光照的基础参考。 |
 | galaxy3 | 二维程序化旋涡星系 | `Xsl3zX` | FabriceNeyret2 | 437 | [doc](../../deep-generated/shaders/Xsl3zX-galaxy3.md) | 一个二维程序化旋涡星系。它用极坐标和对数螺旋构造旋臂，用指数函数控制星盘和核心密度，再把旋臂密度波、拉伸尘埃噪声和星点叠加成接近天文照片的旋涡银河。 |
 | Base warp fBM | domain-warped fBM 基础纹理 | `tdG3Rd` | trinketMage | 401 | [doc](../../deep-generated/shaders/tdG3Rd-Base_warp_fBM.md) | 一个 domain-warped fBM 基础纹理。它用嵌套 fbm 反复扭曲采样坐标，让普通 value noise 变成流动的粉紫云雾/液体纹理，并用自定义 colormap 映射成高饱和色块。 |
+| Meta CRT | 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S... | `4dlyWX` | P_Malin | 400 | [doc](../../deep-generated/shaders/4dlyWX-Meta_CRT.md) | 一个把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 Shadertoy 里的系统案例。Buffer A 模拟 C64/BASIC 文本内存和命令行，Buffer B 生成低分辨率加载/程序画面，Buffer C 把画面贴到弧面 CRT 屏幕并渲染外壳、玻璃、scanline、RGB... |
 | Rock-Paper-Scissor-4D | 四通道循环反应扩散反馈系统 | `4sK3RD` | Flexi | 385 | [doc](../../deep-generated/shaders/4sK3RD-Rock-Paper-Scissor-4D.md) | 一个四通道循环反应扩散反馈系统。它在多个 buffer 中保存状态、做多尺度模糊和梯度采样，再用旋涡形变和 rock-paper-scissors 式的通道竞争产生持续扩张、互相吞噬的彩色细胞/流体图案。 |
 | Interstellar | 高效的星场穿越效果 | `Xdl3D2` | TekF | 383 | [doc](../../deep-generated/shaders/Xdl3D2-Interstellar.md) | 一个高效的星场穿越效果。它把空间压成二维网格，每个网格单元用噪声决定一颗星在 z 方向的位置，再沿视线步进这些格子，让星点随时间向镜头滚动，形成类似穿越星际隧道的速度感。 |
 | Warped Extruded Skewed Grid | 扭曲的挤出网格飞行通道 | `wtfBDf` | Shane | 372 | [doc](../../deep-generated/shaders/wtfBDf-Warped_Extruded_Skewed_Grid.md) | 一个扭曲的挤出网格飞行通道。它把高度图纹理采样成大量方柱高度，在倾斜重复网格中生成大小交错的挤出块，再沿路径弯曲和扭转整个空间，配合发光块、AO、软阴影和粉紫色调做出 demoscene 式未来城市/网格隧道。 |
@@ -65,4 +66,3 @@ Truchet、Voronoi、tiling、lattice、grid、hex、spiral、kaleidoscope 和 2D
 | Interactive thinks | 带内置滑杆的交互式体积噪声 shader | `Xt3SR4` | iapafoto | 302 | [doc](../../deep-generated/shaders/Xt3SR4-Interactive_thinks.md) | 一个带内置滑杆的交互式体积噪声 shader。Buffer A 存储并绘制四个 slider；Image pass 用 slider 参数驱动 spiral noise 距离/密度函数，并通过体积 raymarch 累积彩色发光云膜，形成可调的星云、有机结构和能量场效果。 |
 | Synaptic | 3D 粒子反馈光轨 shader | `MdG3Dd` | nimitz | 298 | [doc](../../deep-generated/shaders/MdG3Dd-Synaptic.md) | 一个 3D 粒子反馈光轨 shader。Buffer A 在纹理中保存粒子速度和位置，让粒子在随机扰动与中心吸引之间运动；Buffer B 把 3D 粒子投射到相机 ray 上，多次绘制每帧位移并累积历史反馈，形成类似神经突触或能量爆发的绿色放射轨迹。 |
 | Fractal Flythrough | 程序分形建筑飞行 shader | `4s3SRN` | Shane | 293 | [doc](../../deep-generated/shaders/4s3SRN-Fractal_Flythrough.md) | 一个程序分形建筑飞行 shader：它用多尺度 fract 折叠空间，在网格中生成管网、面板和金属条，再用对象 ID 选择不同材质。raymarch 命中阈值随距离放宽，反射单独低步数追踪，最终形成高速穿越金属/木质分形隧道的画面。 |
-| Rainier mood | 用哈希网格生成雨滴涟漪的折射 shader | `ldfyzl` | Zavie | 290 | [doc](../../deep-generated/shaders/ldfyzl-Rainier_mood.md) | 一个用哈希网格生成雨滴涟漪的折射 shader。每个网格单元随机产生扩散圆波，代码用中心差分而不是屏幕导数估计涟漪坡度，把累积坡度转成法线后偏移底图采样，从而得到雨滴玻璃般的折射和高光。 |

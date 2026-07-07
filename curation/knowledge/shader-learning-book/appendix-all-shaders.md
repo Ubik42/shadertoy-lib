@@ -36,7 +36,7 @@
 | 30 | The Universe Within / 音乐响应的抽象网络飞行 shader | 音频、鼠标、键盘与交互控制 | 3 | core | 86 | [doc](../../deep-generated/shaders/lscczl-The_Universe_Within.md) |
 | 31 | [NV15] Space Curvature / 空间弯曲主题的科幻 shader | 星空、星云、行星与宇宙尺度 | 4 | case-study | 88 | [doc](../../deep-generated/shaders/llj3Rz-_NV15_Space_Curvature.md) |
 | 32 | Zippy Zaps [394 Chars] / 394 字符级别的压缩闪电 shader | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 4 | case-study | 80 | [doc](../../deep-generated/shaders/XXyGzh-Zippy_Zaps_394_Chars_.md) |
-| 33 | spilled / 快速反馈式流体 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 86 | [doc](../../deep-generated/shaders/MsGSRd-spilled.md) |
+| 33 | spilled / 用反馈纹理做出的快速黏稠流体 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 86 | [doc](../../deep-generated/shaders/MsGSRd-spilled.md) |
 | 34 | GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集 | 坐标系统、时间驱动与调色 | 1 | tutorial | 99 | [doc](../../deep-generated/shaders/Md23DV-GLSL_2D_Tutorials.md) |
 | 35 | Paint streams / 像素粒子追踪的保守流体/颜料流 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 83 | [doc](../../deep-generated/shaders/WtfyDj-Paint_streams.md) |
 | 36 | [SH17C] Physically Based Shading / 完整的 PBR 教学 shader/课件 | PBR、BRDF、粗糙度与金属度 | 3 | tutorial | 100 | [doc](../../deep-generated/shaders/4sSfzK-_SH17C_Physically_Based_Shading.md) |
@@ -98,7 +98,7 @@
 | 92 | furball / raymarched 毛球 | 半透明、次表面散射与有机材质 | 4 | advanced | 85 | [doc](../../deep-generated/shaders/XsfGWN-furball.md) |
 | 93 | Cloudy Terrain / 体积树林和云层的地形飞行场景 | 地形、山谷、沙漠与自然场景 | 5 | capstone | 91 | [doc](../../deep-generated/shaders/MdlGW7-Cloudy_Terrain.md) |
 | 94 | Base warp fBM / domain-warped fBM 基础纹理 | Hash、随机、噪声与 fBM | 2 | tutorial | 95 | [doc](../../deep-generated/shaders/tdG3Rd-Base_warp_fBM.md) |
-| 95 | Meta CRT / 把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader... | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 92 | [doc](../../deep-generated/shaders/4dlyWX-Meta_CRT.md) |
+| 95 | Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S... | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 92 | [doc](../../deep-generated/shaders/4dlyWX-Meta_CRT.md) |
 | 96 | Where the River Goes / 河流地形与水流渲染器 | 水体与海面 | 4 | core | 91 | [doc](../../deep-generated/shaders/Xl2XRW-Where_the_River_Goes.md) |
 | 97 | Fires / 二维程序火焰对照实验 | 火焰、极光、闪电、等离子与能量线 | 2 | tutorial | 94 | [doc](../../deep-generated/shaders/XsXSWS-Fires.md) |
 | 98 | Luminescence / 程序深海水母群渲染器 | 半透明、次表面散射与有机材质 | 4 | case-study | 86 | [doc](../../deep-generated/shaders/4sXBRn-Luminescence.md) |
@@ -126,7 +126,7 @@
 | 120 | Neural Stanford Bunny (5 kb) / 用隐式神经网络压缩的 Stanford Bunny | SDF 基元、布尔组合与 Raymarching | 4 | advanced | 88 | [doc](../../deep-generated/shaders/wtVyWK-Neural_Stanford_Bunny_5_kb_.md) |
 | 121 | Atmospheric Scattering Sample / 大气散射教学样本 | 云、雾、烟与体积积分 | 4 | tutorial | 94 | [doc](../../deep-generated/shaders/lslXDr-Atmospheric_Scattering_Sample.md) |
 | 122 | isovalues 3 / 短小的噪声等值线反馈 shader | 2D 形状函数、mask 与抗锯齿 | 3 | core | 88 | [doc](../../deep-generated/shaders/ldfczS-isovalues_3.md) |
-| 123 | oilArt / 把图像藏进音频再在 shader 中解码的实验 | 音频、鼠标、键盘与交互控制 | 5 | advanced | 86 | [doc](../../deep-generated/shaders/lsKGDW-oilArt.md) |
+| 123 | oilArt / 把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成... | 音频、鼠标、键盘与交互控制 | 5 | advanced | 86 | [doc](../../deep-generated/shaders/lsKGDW-oilArt.md) |
 | 124 | Noise Contour / 多 pass 非真实感轮廓渲染 | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 89 | [doc](../../deep-generated/shaders/MscSzf-Noise_Contour.md) |
 | 125 | Wythoff explorer / Wythoff 构造交互探索器 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 91 | [doc](../../deep-generated/shaders/Md3yRB-Wythoff_explorer.md) |
 | 126 | Voronoise / Voronoi 与噪声之间的连续泛化函数 | Hash、随机、噪声与 fBM | 2 | tutorial | 96 | [doc](../../deep-generated/shaders/Xd23Dh-Voronoise.md) |

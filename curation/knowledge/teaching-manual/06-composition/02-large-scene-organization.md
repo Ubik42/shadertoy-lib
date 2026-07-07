@@ -58,10 +58,10 @@
 |---|---|---|---|
 | #595 Elephant / 复杂的 procedural SDF 象群场景 | 生成记录，待确认深度（reviewed_code_local_preview_issue_restricted_source） | 一个复杂的 procedural SDF 象群场景。它把作品拆成背景/重投影、前景大象细节和景深 gather 三层，用大量 ellipsoid/Bezier/segment 组合动物形体，再用材质 id、ray differential… | [doc](../../../deep-generated/shaders/4dKGWm-Elephant.md) |
 | #498 Ishigami Kouko / 大型程序化漫画角色 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个大型程序化漫画角色 shader。它用 SDF 生成头、脸、身体和头发体积，再在命中点的局部 UV 中用 2D SDF/Bezier 画出漫画线稿，鼠标交互通过 buffer feedback 存 quaternion 状态。 | [doc](../../../deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md) |
-| #95 Meta CRT / 把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader... | 生成记录，待确认深度（reviewed_code_render_limited） | 一个把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shadertoy 里的工程样本。它先模拟文本屏幕和 BASIC 状态，再把屏幕贴到三维 CRT 电视上，通过 scanline、RGB 子像素、干扰噪声、景深、运动模糊和 TAA 表… | [doc](../../../deep-generated/shaders/4dlyWX-Meta_CRT.md) |
 | #29 Selfie Girl / 复杂的程序化角色 SDF shader | 生成记录，待确认深度（reviewed_code_render_failed） | 一个复杂的程序化角色 SDF shader。它用大量解析距离函数和 Bezier/segment 结构建出自拍女孩、头发、帽衫、脸部细节和动画表情；背景 pass 独立 raymarch 森林、桥和地面，再用景深 buffer 模糊后与前… | [doc](../../../deep-generated/shaders/WsSBzh-Selfie_Girl.md) |
 | #878 Morning city / Morning city 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Morning city 是一个Morning city 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material sha… | [doc](../../../deep-generated/shaders/XsBSRG-Morning_city.md) |
 | #852 Glow City / 火焰、能量或发光体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Glow City 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、volumetr… | [doc](../../../deep-generated/shaders/XlsyWB-Glow_City.md) |
+| #83 Enscape Cube / 海面体积云与漂浮立方体的综合渲染器 | 生成记录，待确认深度（reviewed_code_render_limited） | 一个海面体积云与漂浮立方体的综合渲染器。它把程序海浪、体积云散射、天空反射、GGX/菲涅尔水面、SDF 立方体、bloom、ACES 和 TAA 组合起来，目标是表现一个在海面上漂浮并被云天环境反射的 Enscape logo 场景。 | [doc](../../../deep-generated/shaders/4dSBDt-Enscape_Cube.md) |
 
 本章学习目标：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
@@ -71,20 +71,20 @@
 - 难度范围：3-5
 - 角色结构：封顶 23，参考 14，核心 9，案例 1
 - 预览能力：完整可预览 34，媒体缺失 7，视觉可预览 6
-- 整理质量：已深读 40，结构化草稿 2，其他生成/未知 5
+- 整理质量：已深读 41，结构化草稿 2，其他生成/未知 4
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
-| 技术实现/几何生成/SDF_Raymarching | 43 |
+| 技术实现/几何生成/SDF_Raymarching | 42 |
 | 技术实现/渲染与材质/法线_阴影_AO | 36 |
 | 技术实现/运行能力/可完整预览 | 34 |
 | 技术实现/运行能力/依赖外部媒体 | 31 |
 | 技术实现/音视频与输入/纹理采样 | 29 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 27 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 26 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 26 |
 | 技术实现/渲染与材质/体积渲染 | 26 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 25 |
 | 技术实现/状态与模拟/多 Pass 管线 | 23 |
 | 技术实现/程序信号/Hash_随机 | 19 |
 | 技术实现/后处理/色调映射 | 15 |
@@ -152,12 +152,12 @@
 
 ### Shader 内应用、小游戏、GUI 与文字系统（2）
 
-合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
+合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/音视频与输入/键盘、技术实现/音视频与输入/纹理采样。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #256 Turn n' Burn / 多 pass 飞行演示 shader | 5 | 封顶 | 复杂场景可以按“状态、环境、主体、后期”拆成多个 pass。；车辆/飞机类主体适合单独 buffer 渲染，便于和地形分辨率、采样策略分开优化。；导弹、爆炸、烟迹这类短生命周期对… |
-| #95 Meta CRT / 把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader... | 5 | 封顶 | Texel 可以当内存，实现命令行/文本屏幕状态机。；CRT 质感不只是 scanline，还包括 RGB 子像素矩阵、干扰、屏幕曲面、玻璃和环境光。；复杂后处理链应分 pass… |
+| #95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S... | 5 | 封顶 | CRT 效果要分成内容纹理、屏幕曲面、子像素/扫描线、玻璃/外壳、环境反射和摄影后处理，而不是只加一层 scanline。；反馈 buffer 可以作为字符显存、命令行状态和相机… |
 
 ### Hash、随机、噪声与 fBM（2）
 
@@ -356,7 +356,7 @@ Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云�
 
 **对照阅读**
 
-#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#726 ValleyRace / 面向速度感的多 pass 程序场景、#101 Tree in the wind / 全程序的风中枫树场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景
+#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#726 ValleyRace / 面向速度感的多 pass 程序场景、#101 Tree in the wind / 全程序的风中枫树场景
 
 **边界与注意**
 
@@ -394,7 +394,7 @@ Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的�
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#95 Meta CRT / 把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader...、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#101 Tree in the wind / 全程序的风中枫树场景
+#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#101 Tree in the wind / 全程序的风中枫树场景
 
 **边界与注意**
 
@@ -702,7 +702,7 @@ ValleyRace 是一个面向速度感的多 pass 程序场景。它把峡谷地形
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#101 Tree in the wind / 全程序的风中枫树场景、#871 Non-Euclidean world / 以 face traversal 和 portal trans...
+#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#101 Tree in the wind / 全程序的风中枫树场景
 
 **边界与注意**
 
@@ -976,27 +976,27 @@ I've seen... 是一个太空、星云或天体视觉效果。代码结构属于 
 - 建筑块沿运河重复，远处会有模式感。
 - 纹理资源参与材质和云/月效果，缺资源时真实感会明显下降。
 
-### #95 Meta CRT / 把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader...
+### #95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...
 
 - 原站：https://www.shadertoy.com/view/4dlyWX
 - 深读：[doc](../../../deep-generated/shaders/4dlyWX-Meta_CRT.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 92
-- 整理质量：生成记录，待确认深度（reviewed_code_render_limited）
-- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Cubemap、键盘、音乐 FFT、纹理采样
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_crt_screen_pipeline）
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、Cubemap、键盘、音乐 FFT、纹理采样、抗锯齿
 - Pass/Input：pass buffer 4，common 1，cubemap 1，image 1；input buffer 6，cubemap 2，keyboard 2，texture 2；预览 视觉可预览
 
 **为什么读它**
 
-一个把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shadertoy 里的工程样本。它先模拟文本屏幕和 BASIC 状态，再把屏幕贴到三维 CRT 电视上，通过 scanline、RGB 子像素、干扰噪声、景深、运动模糊和 TAA 表现真实老式显示器质感。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 Shadertoy 里的系统案例。Buffer A 模拟 C64/BASIC 文本内存和命令行，Buffer B 生成低分辨率加载/程序画面，Buffer C 把画面贴到弧面 CRT 屏幕并渲染外壳、玻璃、scanline、RGB 子像素和环境反射，Buffer D 做带历史重投影和颜色夹取的 TAA，Image pass 再叠加景深、运动模糊、暗角和 tonemap。适合学习复杂 shader 如何拆成“内容、物体、时域、镜头”四层。
 
 **做法拆解**
 
-这是一个超大型 CRT/复古电脑/后处理实验。Buffer A 是简化 BASIC/命令行状态机：有 init_screen、parse、print、list、run/goto 等，使用纹理 texel 作为内存和屏幕字符。Buffer B 渲染低分辨率屏幕图像，包含 C64/Spectrum 风格 loader、字体、像素地址、attribute 地址和屏幕像素读取。 Buffer C 是三维 CRT 电视场景：SDF 电视外壳、屏幕材质、环境光、雾、flare、scanline、RGB pixel matrix、interference noise 和 SampleScreen。Buffer D 做 TAA；Image pass 叠加 DOF、motion blur、tonemap 和 vignette。Cube pass 把 LDR cubemap 转成 HDR 过滤环境。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/键盘 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+这是一个完整的“屏幕内容模拟 + 三维 CRT 渲染 + 摄影后处理”系统。它没有外部模型；电视外壳、屏幕曲率、玻璃边框、环境、显示像素结构和后处理都在 GLSL 中组合。外部资源主要是纹理、cubemap 和键盘输入。 Common 提供基础设施：Hash、固定 texel 数据存取、相机状态结构、相机加载/存储、世界到屏幕投影、深度编码/解码。这里的相机状态不是临时变量，而是被写进 buffer 的固定像素里，给 TAA 和 motion blur 使用。 Buffer A 是 C64/BASIC 风格的文本屏幕和命令行状态机。它把字符、前景色、背景色和 cursor 写进 RGBA texel，init_screen 生成开机文字，screen_pos 把 40 列文本坐标映射到线性位置，print、list、parse、run、goto 等函数模拟极简 BASIC 命令。键盘输入通过 keyboard texture 读取，回车触发解析，光标用高位字符值闪烁。学习上它展示了“shader buffer 可以像低端电脑内存一样工作”。 Buffer B 生成低分辨率屏幕内容。源码里能看到 Spectrum/C64 风格的多套实现和切换宏。当前主线包含 loading 阶段、像素地址 PixelAddress、属性地址 AttributeAddress、字符字节 GetCharByte、GetCharPixel、loading/program text 和最终运行时的 plasma/crosshatch 图案。也就是说屏幕上显示的不是一张贴图，而是由低分辨率像素坐标、字符 ROM、加载相位和程序图案实时生成的图…
 
 **独特亮点**
 
-Texel 可以当内存，实现命令行/文本屏幕状态机。；CRT 质感不只是 scanline，还包括 RGB 子像素矩阵、干扰、屏幕曲面、玻璃和环境光。；复杂后处理链应分 pass：屏幕内容、三维场景、TAA、最终 tonemap。
+CRT 效果要分成内容纹理、屏幕曲面、子像素/扫描线、玻璃/外壳、环境反射和摄影后处理，而不是只加一层 scanline。；反馈 buffer 可以作为字符显存、命令行状态和相机历史，多种“内存”可以共存在不同 pass。；屏幕材质适合用 emissive 驱动，但仍要保留黑电平、环境亮度和干扰噪声。；TAA 中使用当前邻域的颜色 min/max clamp，可以减少历史重投影鬼影。；DOF 和 motion blur 可以在同一个 golden angle tap loop 中统一采样，节省结构复杂度。；Cubemap 预处理成 HDR-like 环境能显著提升玻璃、chrome 和屏幕外壳的反射可信度。
 
 **学习动作**
 
@@ -1010,13 +1010,9 @@ Texel 可以当内存，实现命令行/文本屏幕状态机。；CRT 质感不
 
 **边界与注意**
 
-- 当前本地截图失败，需要单独调试初始化和多 pass 历史状态。
-- 代码量巨大，应拆成 CRT 材质、屏幕模拟、TAA/DOF 三类独立文档继续分析。
-- 不适合作为普通“CRT filter”简单样本，它更像完整小系统。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/键盘 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+- 本地黑屏说明当前 viewer 还需要单独调试初始化、cubemap 链路和多 pass 历史；单帧截图不能评价作品质量。
+- 代码体量很大，教学时应拆成屏幕内存、屏幕内容、CRT 材质、TAA 和后处理五个小课题。
+- Buffer B 中包含多套屏幕/demo 逻辑和条件编译分支，阅读时要先确定当前启用路径。
 
 ### #115 Greek Temple / 程序希腊神庙场景
 
@@ -1200,7 +1196,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#95 Meta CRT / 把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader...、#726 ValleyRace / 面向速度感的多 pass 程序场景
+#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#726 ValleyRace / 面向速度感的多 pass 程序场景
 
 **边界与注意**
 
@@ -1692,7 +1688,7 @@ Buffer A 负责真正的 raymarch。distfunc 先按 z 轴扭曲坐标，把平�
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#436 Green Field Diorama / 多 pass 的 stylized SDF diorama、#871 Non-Euclidean world / 以 face traversal 和 portal trans...、#95 Meta CRT / 把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader...
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#436 Green Field Diorama / 多 pass 的 stylized SDF diorama、#871 Non-Euclidean world / 以 face traversal 和 portal trans...、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...
 
 **边界与注意**
 

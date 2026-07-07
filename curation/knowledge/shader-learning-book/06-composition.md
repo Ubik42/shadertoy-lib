@@ -164,7 +164,7 @@
 | 960 | I've seen... / 太空、星云或天体视觉效果 | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../../deep-generated/shaders/ll3fz4-I_ve_seen.md) |
 | 256 | Turn n' Burn / 多 pass 飞行演示 shader | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 93 | [doc](../../deep-generated/shaders/MlscWX-Turn_n_Burn.md) |
 | 500 | Venice / 夜间运河城市 SDF 场景 | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 93 | [doc](../../deep-generated/shaders/MdXGW2-Venice.md) |
-| 95 | Meta CRT / 把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader... | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 92 | [doc](../../deep-generated/shaders/4dlyWX-Meta_CRT.md) |
+| 95 | Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S... | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 92 | [doc](../../deep-generated/shaders/4dlyWX-Meta_CRT.md) |
 | 115 | Greek Temple / 程序希腊神庙场景 | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 92 | [doc](../../deep-generated/shaders/ldScDh-Greek_Temple.md) |
 | 128 | Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市 | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 92 | [doc](../../deep-generated/shaders/WlKXzm-Orbital_Megastructure.md) |
 | 208 | Tokyo / 雨夜东京街景 shader | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 92 | [doc](../../deep-generated/shaders/Xtf3zn-Tokyo.md) |

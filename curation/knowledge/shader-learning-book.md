@@ -1,6 +1,6 @@
 # Shadertoy 1000 Shader 学习地图与教学书
 
-生成时间：2026-07-07T13:21:25.848Z
+生成时间：2026-07-07T13:26:14.390Z
 
 这份书不是按“画面像什么”浏览，而是按“学习者应该拿它学什么”组织 1000 个 shader。每个 shader 只有一个主学习章节，另有若干辅助章节；主章节用于安排学习路线，辅助章节用于交叉索引。
 
@@ -156,7 +156,7 @@
 | 30 | The Universe Within / 音乐响应的抽象网络飞行 shader | 音频、鼠标、键盘与交互控制 | 3 | core | 86 | [doc](../deep-generated/shaders/lscczl-The_Universe_Within.md) |
 | 31 | [NV15] Space Curvature / 空间弯曲主题的科幻 shader | 星空、星云、行星与宇宙尺度 | 4 | case-study | 88 | [doc](../deep-generated/shaders/llj3Rz-_NV15_Space_Curvature.md) |
 | 32 | Zippy Zaps [394 Chars] / 394 字符级别的压缩闪电 shader | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 4 | case-study | 80 | [doc](../deep-generated/shaders/XXyGzh-Zippy_Zaps_394_Chars_.md) |
-| 33 | spilled / 快速反馈式流体 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 86 | [doc](../deep-generated/shaders/MsGSRd-spilled.md) |
+| 33 | spilled / 用反馈纹理做出的快速黏稠流体 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 86 | [doc](../deep-generated/shaders/MsGSRd-spilled.md) |
 | 34 | GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集 | 坐标系统、时间驱动与调色 | 1 | tutorial | 99 | [doc](../deep-generated/shaders/Md23DV-GLSL_2D_Tutorials.md) |
 | 35 | Paint streams / 像素粒子追踪的保守流体/颜料流 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 83 | [doc](../deep-generated/shaders/WtfyDj-Paint_streams.md) |
 | 36 | [SH17C] Physically Based Shading / 完整的 PBR 教学 shader/课件 | PBR、BRDF、粗糙度与金属度 | 3 | tutorial | 100 | [doc](../deep-generated/shaders/4sSfzK-_SH17C_Physically_Based_Shading.md) |

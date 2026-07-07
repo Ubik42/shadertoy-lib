@@ -59,7 +59,6 @@
 | #383 single pass CFD / 单 buffer 自反馈的流体/CFD 实验 | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个单 buffer 自反馈的流体/CFD 实验。它用旋转式自平流更新纹理状态，避免显式 divergence-free pressure step，再由 image pass 显示流场；当前本地截图未能触发有效初始状态，需要交互初始化后… | [doc](../../../deep-generated/shaders/MdKXRy-single_pass_CFD.md) |
 | #26 Multiscale MIP Fluid / 实验性多尺度流体模拟 shader | 生成记录，待确认深度（reviewed_code_render_inconclusive） | 一个实验性多尺度流体模拟 shader。它用 mipmap 金字塔近似不同空间尺度上的湍流、curl、vorticity confinement 和 Poisson 压力修正，再把结果反馈到主速度场中进行 advection。最终图像把压… | [doc](../../../deep-generated/shaders/tsKXR3-Multiscale_MIP_Fluid.md) |
 | #11 expansive reaction-diffusion / 多 buffer 反应扩散系统 | 生成记录，待确认深度（reviewed_code_visual_inconclusive） | 一个多 buffer 反应扩散系统。它把扩散拆成水平和垂直两个 Gaussian blur pass，再在主反馈 pass 中读取模糊场梯度，用形态扩张和差分反应更新多个通道，最后在 Image pass 中根据梯度和状态场做着色。它的价… | [doc](../../../deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md) |
-| #33 spilled / 快速反馈式流体 shader | 生成记录，待确认深度（reviewed_code_render_inconclusive） | 一个快速反馈式流体 shader。它不求解完整 Navier-Stokes，而是通过多尺度局部旋度估计和随机采样做自旋转 advection，产生类似墨水/液体泼洒的湍流纹理；最终 Image pass 把标量场梯度当作法线做凹凸着色。适… | [doc](../../../deep-generated/shaders/MsGSRd-spilled.md) |
 
 本章学习目标：学习如何把状态压进纹理，在 GPU 上推进动态系统。
 
@@ -69,7 +68,7 @@
 - 难度范围：3-5
 - 角色结构：进阶 18，参考 17，核心 16，教程 7，封顶 2
 - 预览能力：完整可预览 39，视觉可预览 18，媒体缺失 3
-- 整理质量：已深读 56，结构化草稿 0，其他生成/未知 4
+- 整理质量：已深读 57，结构化草稿 0，其他生成/未知 3
 
 高频辅助技术：
 
@@ -81,12 +80,12 @@
 | 技术实现/运行能力/可完整预览 | 39 |
 | 技术实现/状态与模拟/流体模拟 | 39 |
 | 技术实现/运行能力/依赖外部媒体 | 36 |
-| 技术实现/程序信号/Hash_随机 | 29 |
 | 技术实现/音视频与输入/纹理采样 | 29 |
+| 技术实现/程序信号/Hash_随机 | 28 |
 | 技术实现/几何生成/SDF_Raymarching | 27 |
 | 技术实现/音视频与输入/鼠标 | 27 |
-| 技术实现/状态与模拟/粒子系统 | 26 |
-| 技术实现/渲染与材质/法线_阴影_AO | 25 |
+| 技术实现/状态与模拟/粒子系统 | 27 |
+| 技术实现/渲染与材质/体积渲染 | 26 |
 
 ## 技术簇与合并阅读
 
@@ -1549,7 +1548,7 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 
 **对照阅读**
 
-#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#414 Reaction Diffusion - 2 Pass / 两 pass 自反馈反应扩散 shader、#33 spilled / 快速反馈式流体 shader、#548 Satin Flow / 多 buffer 曲率驱动流动纹理
+#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#414 Reaction Diffusion - 2 Pass / 两 pass 自反馈反应扩散 shader、#33 spilled / 用反馈纹理做出的快速黏稠流体 shader、#548 Satin Flow / 多 buffer 曲率驱动流动纹理
 
 **边界与注意**
 
@@ -2246,27 +2245,27 @@ Buffer A 是整个状态模拟。step_simulation 读取当前像素值 val，先
 
 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/高度场追踪、技术实现/音视频与输入/麦克风_摄像头、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
-### #33 spilled / 快速反馈式流体 shader
+### #33 spilled / 用反馈纹理做出的快速黏稠流体 shader
 
 - 原站：https://www.shadertoy.com/view/MsGSRd
 - 深读：[doc](../../../deep-generated/shaders/MsGSRd-spilled.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 86
-- 整理质量：生成记录，待确认深度（reviewed_code_render_inconclusive）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、高度场追踪、键盘、麦克风_摄像头、纹理采样、Hash_随机、法线_阴影_AO
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_rotational_feedback_fluid）
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、高度场追踪、键盘、麦克风_摄像头、纹理采样、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-一个快速反馈式流体 shader。它不求解完整 Navier-Stokes，而是通过多尺度局部旋度估计和随机采样做自旋转 advection，产生类似墨水/液体泼洒的湍流纹理；最终 Image pass 把标量场梯度当作法线做凹凸着色。适合研究轻量 CFD 近似、旋度驱动流动和反馈初始化问题。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个用反馈纹理做出的快速黏稠流体 shader。Buffer A 通过多尺度旋度采样估计局部旋转速度，再从上一帧偏移回采，实现不求解完整流体方程的 self-advection；Image pass 把颜色标量场的梯度当作高度法线，叠加漫反射和强高光，形成湿润、黏稠、被搅动的泼洒液体表面。适合学习轻量反馈模拟和“用 shading 放大模拟质感”。
 
 **做法拆解**
 
-它由 Buffer A 和 Image 组成。Buffer A 保存流体状态，Image 负责把状态转成带法线感的颜色。 Buffer A 的核心是 getRot：在当前点周围按多个旋转方向采样邻域，估计局部旋度。RotNum 默认 5，注释明确提示可调这个数量来改变旋转计算精度。主循环对不同尺度 b 做多次旋转采样，把局部旋度转换成速度 v，再用这个速度回采上一帧，实现纯旋转的 self-advection。随机性来自 randS，并且每帧变化，作者用它避免 texture caching 造成的固定采样问题。 初始化逻辑很重要：if(iFrame<=4 || KEY_I>0.5) 时会从输入纹理重置状态。因此如果预览器没有正确提供初始纹理、键盘通道或反馈尺寸，画面就很容易停在无内容状态。 Image pass 用 getVal 读取 Buffer A 的标量值，再用 getGrad 做屏幕梯度，构造一个伪法线 vec3(grad,150)，最后把它当作高度场进行简单光照。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/高度场追踪、技术实现/音视频与输入/键盘、技术实现/音视频与输入/麦克风_摄像头 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+这是 Buffer A + Image 的轻量反馈流体。它不是完整 Navier-Stokes 求解器，也没有显式 pressure projection、速度场/密度场分离或不可压缩约束。作者把它称为 single pass CFD 的快速版，本质是“多尺度局部旋度估计 + 反馈回采 + 高度场着色”。 Buffer A 保存反馈状态。RotNum = 5 表示每次围绕当前点取 5 个旋转方向采样，m 是一个旋转矩阵，mh 是半角旋转矩阵。randS 从噪声纹理取每帧变化的随机偏移，作者明确用它避免固定 texture caching 伪影。 核心函数是 getRot(pos, b)。它从当前点周围按 RotNum 个方向采样上一帧反馈纹理，把采样到的 xy 分量减去 0.5 后，与切向方向 p.yx * vec2(1,-1) 点乘，得到局部旋转趋势。最后除以采样数量和尺度平方，形成某个半径 b 上的平均旋度估计。 主循环把尺度 b 逐级翻倍，最多 20 层，直到超过画面尺度上限。每个尺度上又跑一圈 RotNum 采样，把局部旋转转换成速度累积 v。如果 RotNum 是奇数，代码走更快的分支；偶数版本则需要半角偏移避免对称误差。这个结构让大尺度涡旋和小尺度皱褶同时影响流动。 得到 v 后，Buffer A 不是向前写入粒子，而是用 texture(iChannel0, fract((pos + v * vec2(-1,1) * 2.0) / Res.xy)) 回采上一帧。也就是典型 self-advection：当前像素从上一帧的偏移位置取值。接着中心区域加一点 “motor”，持续向场里注入微小旋转/扰动，防…
 
 **独特亮点**
 
-只保留旋转/旋度部分，可以用较少状态做出流体感。；每帧随机采样能减少固定采样伪影。；用标量场梯度生成法线，是给 2D 模拟加材质感的便宜办法。；初始化/重置逻辑要单独记录，否则自动渲染很容易截到空状态。
+只估计旋度并做反馈回采，也能产生足够可信的视觉流体，不一定要完整流体求解。；多尺度采样能同时制造大涡旋和小皱褶，是这类流体纹理的关键。；每帧随机采样角度可以减轻固定采样伪影，用时间平均换视觉稳定。；初始纹理和重置键是反馈 shader 的重要交互设计，不应只当调试功能。；标量场梯度生成伪法线，再叠加 specular，是把 2D 模拟变成“有厚度表面”的便宜办法。
 
 **学习动作**
 
@@ -2280,13 +2279,9 @@ Buffer A 是整个状态模拟。step_simulation 读取当前像素值 val，先
 
 **边界与注意**
 
-- 当前本地截图失败，需要改进反馈初始化和键盘通道模拟后复测。
-- 它是视觉 CFD 近似，不保证质量守恒或物理准确。
-- 对分辨率、反馈历史和随机采样都敏感。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/高度场追踪、技术实现/音视频与输入/键盘、技术实现/音视频与输入/麦克风_摄像头 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+- 它是视觉近似，不保证质量守恒、不可压缩或物理准确。
+- 反馈历史、输入纹理、分辨率和初始化顺序都会显著影响结果；批量单帧截图容易失败。
+- 缩略图的“黏稠质感”高度依赖 Image pass 的高光，直接复用 Buffer A 不会有同样的材质感。
 
 ### #67 molten bismuth / 自反馈的金属流体表面 shader
 

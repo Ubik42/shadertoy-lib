@@ -164,7 +164,7 @@
 | 294 | strange fluid / 反馈采样式“怪流体” shader | 流体、粒子、反应扩散与元胞自动机 | 3 | core | 88 | [doc](../../deep-generated/shaders/XdcGW2-strange_fluid.md) |
 | 108 | Suture Fluid / 二维反馈状态场的假流体系统 | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 88 | [doc](../../deep-generated/shaders/XddSRX-Suture_Fluid.md) |
 | 11 | expansive reaction-diffusion / 多 buffer 反应扩散系统 | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 86 | [doc](../../deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md) |
-| 33 | spilled / 快速反馈式流体 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 86 | [doc](../../deep-generated/shaders/MsGSRd-spilled.md) |
+| 33 | spilled / 用反馈纹理做出的快速黏稠流体 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 86 | [doc](../../deep-generated/shaders/MsGSRd-spilled.md) |
 | 67 | molten bismuth / 自反馈的金属流体表面 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 86 | [doc](../../deep-generated/shaders/WdVXWy-molten_bismuth.md) |
 | 26 | Multiscale MIP Fluid / 实验性多尺度流体模拟 shader | 流体、粒子、反应扩散与元胞自动机 | 5 | advanced | 86 | [doc](../../deep-generated/shaders/tsKXR3-Multiscale_MIP_Fluid.md) |
 | 54 | Lover 2 / 多 buffer 的生成式一笔画曲线 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 84 | [doc](../../deep-generated/shaders/ssjyWc-Lover_2.md) |
@@ -246,7 +246,7 @@
 | 884 | Gameboy / 文字、UI 或交互游戏类 shader | 音频、鼠标、键盘与交互控制 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/XdlGzr-Gameboy_.md) |
 | 993 | Fractal Audio 01 / 分形结构或迭代形体效果 | 音频、鼠标、键盘与交互控制 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/llB3W1-Fractal_Audio_01.md) |
 | 30 | The Universe Within / 音乐响应的抽象网络飞行 shader | 音频、鼠标、键盘与交互控制 | 3 | core | 86 | [doc](../../deep-generated/shaders/lscczl-The_Universe_Within.md) |
-| 123 | oilArt / 把图像藏进音频再在 shader 中解码的实验 | 音频、鼠标、键盘与交互控制 | 5 | advanced | 86 | [doc](../../deep-generated/shaders/lsKGDW-oilArt.md) |
+| 123 | oilArt / 把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成... | 音频、鼠标、键盘与交互控制 | 5 | advanced | 86 | [doc](../../deep-generated/shaders/lsKGDW-oilArt.md) |
 | 973 | Audio Eclipse / Audio Eclipse 相关的程序视觉效果 | 音频、鼠标、键盘与交互控制 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/MdsXWM-Audio_Eclipse.md) |
 
 ## 5.4 纹理、Cubemap、视频与外部媒体

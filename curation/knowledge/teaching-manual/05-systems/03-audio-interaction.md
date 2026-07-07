@@ -50,7 +50,7 @@
 - SDF 基元、布尔组合与 Raymarching：5 个。先读 #949 My First Shader Sound / 完整的 shader sound 示例、#928 Cell / 受音乐频段驱动的有机细胞管线 shader、#806 Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 空间重复、镜像、折叠与分形距离估计：4 个。先读 #996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#405 4D Beats / 音频同步的 4D 网格发光 shader、#584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Shader 内应用、小游戏、GUI 与文字系统：3 个。先读 #417 Techno Song (sound) / GPU techno song + 可视化界面、#129 sound - acid jam / Shadertoy Sound pass 的 acid tec...、#884 Gameboy / 文字、UI 或交互游戏类 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 纹理、Cubemap、视频与外部媒体：2 个。先读 #305 Input - Sound / Shadertoy 声音输入教学 shader、#123 oilArt / 把图像藏进音频再在 shader 中解码的实验，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 纹理、Cubemap、视频与外部媒体：2 个。先读 #305 Input - Sound / Shadertoy 声音输入教学 shader、#123 oilArt / 把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成...，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
 ### 下一批补写重点
 
@@ -59,7 +59,6 @@
 | #319 pixelScreen / LED 屏幕音频可视化与 bloom 管线 | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个 LED 屏幕音频可视化与 bloom 管线。shader 把音乐频谱沿 Hilbert curve 映射成像素屏内容，再通过多级降采样生成 bloom 和 anamorphic flare，最终叠加色差、噪声、logo 和 tone… | [doc](../../../deep-generated/shaders/XdG3Wc-pixelScreen.md) |
 | #996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch | 生成记录，待确认深度（reviewed_code_musicstream_missing_media） | Inercia Royaliptic 是一个依赖外部 musicstream 的抽象音频反应 raymarch。它采样 FFT 控制折叠几何和圆环，map() 通过 12 次 kaleido/abs 折叠与 gyroid fbm 生成弹跳… | [doc](../../../deep-generated/shaders/md2GDD-Inercia_Royaliptic.md) |
 | #884 Gameboy / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Gameboy 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 audio / sound reactive、texture / media sampling。它还会采样 … | [doc](../../../deep-generated/shaders/XdlGzr-Gameboy_.md) |
-| #123 oilArt / 把图像藏进音频再在 shader 中解码的实验 | 生成记录，待确认深度（reviewed_code_render_limited） | 一个把图像藏进音频再在 shader 中解码的实验。它从 mp3 音频频谱中恢复相位编码数据，用双路 FFT 解码和 DCT block 重建图像，最后加锐化与 oilify 分桶滤镜，把恢复出的绘画变成油画风格画面。 | [doc](../../../deep-generated/shaders/lsKGDW-oilArt.md) |
 | #993 Fractal Audio 01 / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Fractal Audio 01 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding、audio / sound reactive、te… | [doc](../../../deep-generated/shaders/llB3W1-Fractal_Audio_01.md) |
 | #973 Audio Eclipse / Audio Eclipse 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Audio Eclipse 是一个Audio Eclipse 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 texture / media sampling。它还会采样 music 等外部输入资源… | [doc](../../../deep-generated/shaders/MdsXWM-Audio_Eclipse.md) |
 
@@ -71,7 +70,7 @@
 - 难度范围：1-5
 - 角色结构：核心 12，参考 6，案例 5，进阶 3，教程 2
 - 预览能力：完整可预览 20，媒体缺失 8
-- 整理质量：已深读 22，结构化草稿 3，其他生成/未知 3
+- 整理质量：已深读 23，结构化草稿 3，其他生成/未知 2
 
 高频辅助技术：
 
@@ -82,8 +81,8 @@
 | 技术实现/运行能力/依赖外部媒体 | 22 |
 | 技术实现/运行能力/可完整预览 | 20 |
 | 技术实现/几何生成/SDF_Raymarching | 17 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 13 |
 | 技术实现/音视频与输入/纹理采样 | 13 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 12 |
 | 技术实现/后处理/Bloom_Glow | 10 |
 | 技术实现/程序信号/Hash_随机 | 9 |
 | 技术实现/渲染与材质/体积渲染 | 9 |
@@ -147,7 +146,7 @@
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #305 Input - Sound / Shadertoy 声音输入教学 shader | 1 | 教程 | 声音输入要按固定纹理布局理解：row 0 是频谱，row 1 是波形。；texelFetch 比普通 texture 更适合读取这种离散输入数据。；FFT 频谱适合做能量驱动，w… |
-| #123 oilArt / 把图像藏进音频再在 shader 中解码的实验 | 5 | 进阶 | 音频频谱可以作为数据通道，不只用来做可视化。；双路解码并按 block 可信度选择结果，可以提高脆弱编码的容错性。；oilify 的核心是邻域亮度分桶，取高频桶/主桶形成笔触色块。 |
+| #123 oilArt / 把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成... | 5 | 进阶 | 音频/FFT 纹理可以作为低带宽数据通道，不只用于音乐可视化。；对压缩音频中的数据，phase 有时比 amplitude 更适合承载离散编码。；真实平台链路不稳定时，pilot… |
 
 ### 大型场景组织、材质 ID、模块化与镜头（2）
 
@@ -494,7 +493,7 @@ Hilbert curve 可把一维音频频谱铺到二维 LED 屏，保留局部连续�
 
 **对照阅读**
 
-#616 Homecomputer / SoundCloud 音乐可视化 shader、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#123 oilArt / 把图像藏进音频再在 shader 中解码的实验
+#616 Homecomputer / SoundCloud 音乐可视化 shader、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#123 oilArt / 把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成...
 
 **边界与注意**
 
@@ -535,7 +534,7 @@ Homecomputer 是一个 SoundCloud 音乐可视化 shader。它把音频频谱先
 
 **对照阅读**
 
-#319 pixelScreen / LED 屏幕音频可视化与 bloom 管线、#123 oilArt / 把图像藏进音频再在 shader 中解码的实验、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch
+#319 pixelScreen / LED 屏幕音频可视化与 bloom 管线、#123 oilArt / 把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成...、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch
 
 **边界与注意**
 
@@ -1121,27 +1120,27 @@ cell hash 生成稳定点位，比真实粒子系统更便宜。；只连接 3x3
 - 音频影响较浅，主要是亮度氛围而不是结构同步。
 - 视觉语义抽象，适合作背景/音乐视觉化，不适合表达具体物体。
 
-### #123 oilArt / 把图像藏进音频再在 shader 中解码的实验
+### #123 oilArt / 把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成...
 
 - 原站：https://www.shadertoy.com/view/lsKGDW
 - 深读：[doc](../../../deep-generated/shaders/lsKGDW-oilArt.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：5 / 进阶，优先级 86
-- 整理质量：生成记录，待确认深度（reviewed_code_render_limited）
-- 技术标签：纹理、Cubemap、视频与外部媒体、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、音乐 FFT、纹理采样、体积渲染、依赖音频、依赖外部媒体
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_audio_image_codec）
+- 技术标签：纹理、Cubemap、视频与外部媒体、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、音乐 FFT、纹理采样、Value_Perlin_Simplex 噪声、体积渲染、依赖音频
 - Pass/Input：pass buffer 3，image 1；input buffer 7，musicstream 2，texture 2；预览 媒体缺失
 
 **为什么读它**
 
-一个把图像藏进音频再在 shader 中解码的实验。它从 mp3 音频频谱中恢复相位编码数据，用双路 FFT 解码和 DCT block 重建图像，最后加锐化与 oilify 分桶滤镜，把恢复出的绘画变成油画风格画面。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成油画画面的工程实验。Buffer A/B 从两路音频流中做 pilot 采样率检测、windowed-sinc 重采样、频带相位解码和 DCT packet 定位；Buffer C 选择更可靠的解码结果并做 JPEG-like 8 x 8 IDCT 与缺块补全；Image pass 最后做 sharpen、oilify 分桶和画笔式显影。适合学习“音频不只是反应源，也可以是数据载体”。
 
 **做法拆解**
 
-这是非常特殊的多 pass 图像解码工程。原图被编码进 mp3 音频流。Buffer A 和 Buffer B 分别从两个 SoundCloud 输入读取频谱/相位，FFTBand_update 累积指定频段的复数响应，decodePhase、windowedSinc 和相位差逻辑尝试恢复编码数据。 Buffer C 把两路解码结果合并，选择更可信的一路，并对 8x8 block 做 DCT 重建。Image pass 再从重建图像中采样，先可选 sharpen，再用 oilify3 对邻域按亮度分桶统计，形成油画化的笔触/色块效果。小分辨率下还有 drawThumbnail，用三阶多项式直接画一个缩略近似。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样、技术实现/渲染与材质/体积渲染 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
+这是 Image + Buffer A + Buffer B + Buffer C 的四 pass 系统。它没有模型资源；关键外部资产也不是普通背景音乐，而是两路 musicstream，图像内容被编码在音频频谱/相位里。两个解码 pass 之后，Buffer C 才把恢复出的块重建成图像，Image pass 再做最终显示和油画化。 Buffer A 和 Buffer B 是同一套音频解码器。作者在注释里说明：音频流由 160 samples 的 packet 组成，每 6 个 packet 做冗余，以抵抗 mp3 压缩、浏览器 WebAudio analyzer 的 512 buffer 限制和帧率波动。编码中可用 61 个频带：一个低频 carrier 做 packet 同步，4 个频带用量化相位编码图像 block 位置，48 个频带交错存亮度 DCT 系数，8 个频带存色度系数。 解码器首先用开头 pilot tone 推断采样率。因为 Shadertoy 不能稳定拿到真实 WebAudio sample rate，代码在 iChannelTime[0] 的 1.1 到 1.5 秒之间检测 pilot，再在 44.1、48、88.2、96 kHz 中选择。随后用 windowedSinc 对输入波形重采样到 44.1 kHz，保证 packet 解析和 FFT 频带位置一致。 频带分析由 FFTBand_create / FFTBand_update 完成。每个 band 维护一个复数累积器，FFTBand_angle 给相位，FFTBand_amplitude 给幅度。位置编码不用幅度，而用 decod…
 
 **独特亮点**
 
-音频频谱可以作为数据通道，不只用来做可视化。；双路解码并按 block 可信度选择结果，可以提高脆弱编码的容错性。；oilify 的核心是邻域亮度分桶，取高频桶/主桶形成笔触色块。
+音频/FFT 纹理可以作为低带宽数据通道，不只用于音乐可视化。；对压缩音频中的数据，phase 有时比 amplitude 更适合承载离散编码。；真实平台链路不稳定时，pilot tone、冗余 packet、双路解码和 error minimization 比单次解码更可靠。；JPEG-like 的 DCT/IDCT 思路可以用在 shader 里做块状图像重建或渐进式加载。；缺块补全不一定追求真实，可用周围扩散、噪声和笔刷 alpha 把技术缺陷转化为风格。；Oilify 的核心是局部亮度直方图主桶，不需要复杂笔刷纹理也能产生块面感。
 
 **学习动作**
 
@@ -1151,17 +1150,13 @@ cell hash 生成稳定点位，比真实粒子系统更便宜。；只连接 3x3
 
 **对照阅读**
 
-#616 Homecomputer / SoundCloud 音乐可视化 shader、#319 pixelScreen / LED 屏幕音频可视化与 bloom 管线、#806 Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化、#863 3D Audio Visualizer / 火焰、能量或发光体效果
+#616 Homecomputer / SoundCloud 音乐可视化 shader、#319 pixelScreen / LED 屏幕音频可视化与 bloom 管线、#973 Audio Eclipse / Audio Eclipse 相关的程序视觉效果、#806 Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化
 
 **边界与注意**
 
-- 当前本地截图黑屏，需要音频流可访问、播放时间足够和 buffer 积累成功后复核。
-- 描述提到原始绘画作者，媒体版权与再利用边界需要单独处理。
-- 这类 shader 的价值主要是“音频编码图像”和滤镜流程，不适合当普通视觉截图样本。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样、技术实现/渲染与材质/体积渲染 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
+- 本地没有拿到两路 SoundCloud 音频数据时，预览会停在纸色、噪声或黑屏，不能代表完整作品。
+- 它强依赖 WebAudio analyzer、iChannelTime、多帧反馈和足够长的播放时间，离线截图要专门做长帧 warm-up。
+- 作品描述标注原始绘画来源，源码注释为 CC BY-NC-SA 3.0；再利用时要单独处理图像和代码许可。
 
 ### #993 Fractal Audio 01 / 分形结构或迭代形体效果
 

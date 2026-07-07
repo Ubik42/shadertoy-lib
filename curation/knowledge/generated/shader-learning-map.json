@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T13:21:25.848Z",
+  "generated_at": "2026-07-07T13:26:14.390Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -4276,7 +4276,7 @@
       "sequence": 33,
       "id": "MsGSRd",
       "name": "spilled",
-      "zh_subtitle": "快速反馈式流体 shader",
+      "zh_subtitle": "用反馈纹理做出的快速黏稠流体 shader",
       "author": "flockaroo",
       "source_url": "https://www.shadertoy.com/view/MsGSRd",
       "document_path": "curation/deep-generated/shaders/MsGSRd-spilled.md",
@@ -4304,12 +4304,12 @@
       "difficulty": 4,
       "role": "advanced",
       "priority": 86,
-      "why_learn": "一个快速反馈式流体 shader。它不求解完整 Navier-Stokes，而是通过多尺度局部旋度估计和随机采样做自旋转 advection，产生类似墨水/液体泼洒的湍流纹理；最终 Image pass 把标量场梯度当作法线做凹凸着色。适合研究轻量 CFD 近似、旋度驱动流动和反馈初始化问题。",
+      "why_learn": "一个用反馈纹理做出的快速黏稠流体 shader。Buffer A 通过多尺度旋度采样估计局部旋转速度，再从上一帧偏移回采，实现不求解完整流体方程的 self-advection；Image pass 把颜色标量场的梯度当作高度法线，叠加漫反射和强高光，形成湿润、黏稠、被搅动的泼洒液体表面。适合学习轻量反馈模拟和“用 shading 放大模拟质感”。",
       "key_takeaways": [
-        "只保留旋转/旋度部分，可以用较少状态做出流体感。",
-        "每帧随机采样能减少固定采样伪影。",
-        "用标量场梯度生成法线，是给 2D 模拟加材质感的便宜办法。",
-        "初始化/重置逻辑要单独记录，否则自动渲染很容易截到空状态。"
+        "只估计旋度并做反馈回采，也能产生足够可信的视觉流体，不一定要完整流体求解。",
+        "多尺度采样能同时制造大涡旋和小皱褶，是这类流体纹理的关键。",
+        "每帧随机采样角度可以减轻固定采样伪影，用时间平均换视觉稳定。",
+        "初始纹理和重置键是反馈 shader 的重要交互设计，不应只当调试功能。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -4321,20 +4321,22 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
+      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/麦克风_摄像头",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
+        "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/时间累积"
       ],
       "preview_capability": "visual-only",
@@ -4383,6 +4385,11 @@
           },
           {
             "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
             "score": 18,
             "reason": "文本强调模拟系统"
           },
@@ -4395,17 +4402,12 @@
             "chapter": "systems.audio-interaction",
             "score": 18,
             "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
           }
         ],
         "manual_reasons": [
           "轻量 CFD 近似、旋度驱动流动和梯度法线材质化"
         ],
-        "summary_excerpt": "一个快速反馈式流体 shader。它不求解完整 Navier-Stokes，而是通过多尺度局部旋度估计和随机采样做自旋转 advection，产生类似墨水/液体泼洒的湍流纹理；最终 Image pass 把标量场梯度当作法线做凹凸着色。适合研究轻量 CFD 近似、旋度驱动流动和反馈初始化问题。"
+        "summary_excerpt": "一个用反馈纹理做出的快速黏稠流体 shader。Buffer A 通过多尺度旋度采样估计局部旋转速度，再从上一帧偏移回采，实现不求解完整流体方程的 self-advection；Image pass 把颜色标量场的梯度当作高度法线，叠加漫反射和强高光，形成湿润、黏稠、被搅动的泼洒液体表面。适合学习轻量反馈模拟和“用 shading 放大模拟质感”。"
       }
     },
     {
@@ -12597,7 +12599,7 @@
       "sequence": 95,
       "id": "4dlyWX",
       "name": "Meta CRT",
-      "zh_subtitle": "把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader...",
+      "zh_subtitle": "把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...",
       "author": "P_Malin",
       "source_url": "https://www.shadertoy.com/view/4dlyWX",
       "document_path": "curation/deep-generated/shaders/4dlyWX-Meta_CRT.md",
@@ -12610,6 +12612,8 @@
         "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
         "audio-sound",
         "interaction-game-ui",
         "texture-media",
@@ -12632,11 +12636,12 @@
       "difficulty": 5,
       "role": "capstone",
       "priority": 92,
-      "why_learn": "一个把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shadertoy 里的工程样本。它先模拟文本屏幕和 BASIC 状态，再把屏幕贴到三维 CRT 电视上，通过 scanline、RGB 子像素、干扰噪声、景深、运动模糊和 TAA 表现真实老式显示器质感。",
+      "why_learn": "一个把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 Shadertoy 里的系统案例。Buffer A 模拟 C64/BASIC 文本内存和命令行，Buffer B 生成低分辨率加载/程序画面，Buffer C 把画面贴到弧面 CRT 屏幕并渲染外壳、玻璃、scanline、RGB 子像素和环境反射，Buffer D 做带历史重投影和颜色夹取的…",
       "key_takeaways": [
-        "Texel 可以当内存，实现命令行/文本屏幕状态机。",
-        "CRT 质感不只是 scanline，还包括 RGB 子像素矩阵、干扰、屏幕曲面、玻璃和环境光。",
-        "复杂后处理链应分 pass：屏幕内容、三维场景、TAA、最终 tonemap。"
+        "CRT 效果要分成内容纹理、屏幕曲面、子像素/扫描线、玻璃/外壳、环境反射和摄影后处理，而不是只加一层 scanline。",
+        "反馈 buffer 可以作为字符显存、命令行状态和相机历史，多种“内存”可以共存在不同 pass。",
+        "屏幕材质适合用 emissive 驱动，但仍要保留黑电平、环境亮度和干扰噪声。",
+        "TAA 中使用当前邻域的颜色 min/max clamp，可以减少历史重投影鬼影。"
       ],
       "prerequisites": [
         "能读懂主要函数边界",
@@ -12649,7 +12654,6 @@
       ],
       "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/音乐 FFT",
@@ -12658,11 +12662,12 @@
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/后处理/CRT_Glitch_扫描线",
         "技术实现/后处理/色调映射",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查",
         "技术实现/运行能力/仅视觉预览",
+        "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/时间累积"
       ],
@@ -12670,6 +12675,36 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 10,
+            "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 16,
+            "reason": "文本强调多 pass/反馈"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 7,
+            "reason": "pass 数量 7"
+          },
           {
             "chapter": "material.postprocess-color",
             "score": 12,
@@ -12699,42 +12734,12 @@
             "chapter": "material.postprocess-color",
             "score": 14,
             "reason": "文本强调后处理"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 10,
-            "reason": "多 pass/反馈 topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 7,
-            "reason": "pass 数量 7"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 8,
-            "reason": "音频 topic"
           }
         ],
         "manual_reasons": [
           "复古电脑屏幕、BASIC 状态、3D CRT、TAA 和电影后期打包成完整工程样本"
         ],
-        "summary_excerpt": "一个把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shadertoy 里的工程样本。它先模拟文本屏幕和 BASIC 状态，再把屏幕贴到三维 CRT 电视上，通过 scanline、RGB 子像素、干扰噪声、景深、运动模糊和 TAA 表现真实老式显示器质感。"
+        "summary_excerpt": "一个把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 Shadertoy 里的系统案例。Buffer A 模拟 C64/BASIC 文本内存和命令行，Buffer B 生成低分辨率加载/程序画面，Buffer C 把画面贴到弧面 CRT 屏幕并渲染外壳、玻璃、scanline、RGB 子像素和环境反射，Buffer D 做带历史重投影和颜色夹取的 TAA，Image pass 再叠加景深、运动模糊、暗角和 tonemap。适合学习复杂 shader 如何拆成“内容、物体、时域、镜头”四层。"
       }
     },
     {
@@ -16306,12 +16311,13 @@
       "sequence": 123,
       "id": "lsKGDW",
       "name": "oilArt",
-      "zh_subtitle": "把图像藏进音频再在 shader 中解码的实验",
+      "zh_subtitle": "把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成...",
       "author": "and",
       "source_url": "https://www.shadertoy.com/view/lsKGDW",
       "document_path": "curation/deep-generated/shaders/lsKGDW-oilArt.md",
       "likes": 349,
       "topics": [
+        "shader-fundamentals",
         "multi-pass-feedback",
         "audio-sound",
         "texture-media",
@@ -16334,11 +16340,12 @@
       "difficulty": 5,
       "role": "advanced",
       "priority": 86,
-      "why_learn": "一个把图像藏进音频再在 shader 中解码的实验。它从 mp3 音频频谱中恢复相位编码数据，用双路 FFT 解码和 DCT block 重建图像，最后加锐化与 oilify 分桶滤镜，把恢复出的绘画变成油画风格画面。",
+      "why_learn": "一个把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成油画画面的工程实验。Buffer A/B 从两路音频流中做 pilot 采样率检测、windowed-sinc 重采样、频带相位解码和 DCT packet 定位；Buffer C 选择更可靠的解码结果并做 JPEG-like 8 x 8 IDCT 与缺块补全；Image pass 最后做 …",
       "key_takeaways": [
-        "音频频谱可以作为数据通道，不只用来做可视化。",
-        "双路解码并按 block 可信度选择结果，可以提高脆弱编码的容错性。",
-        "oilify 的核心是邻域亮度分桶，取高频桶/主桶形成笔触色块。"
+        "音频/FFT 纹理可以作为低带宽数据通道，不只用于音乐可视化。",
+        "对压缩音频中的数据，phase 有时比 amplitude 更适合承载离散编码。",
+        "真实平台链路不稳定时，pilot tone、冗余 packet、双路解码和 error minimization 比单次解码更可靠。",
+        "JPEG-like 的 DCT/IDCT 思路可以用在 shader 里做块状图像重建或渐进式加载。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -16354,11 +16361,13 @@
       "technique_paths": [
         "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
+        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/本地预览异常待排查",
+        "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "missing-media",
@@ -16377,6 +16386,11 @@
           },
           {
             "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
             "score": 16,
             "reason": "文本强调多 pass/反馈"
           },
@@ -16384,21 +16398,6 @@
             "chapter": "systems.multipass-feedback",
             "score": 7,
             "reason": "pass 数量 4"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "主分类是天空大气"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
           },
           {
             "chapter": "systems.audio-interaction",
@@ -16421,6 +16420,16 @@
             "reason": "输入类型 musicstream"
           },
           {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "主分类是天空大气"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
             "chapter": "composition.style-illustration",
             "score": 8,
             "reason": "构图风格 topic"
@@ -16430,7 +16439,7 @@
           "把图像编码进音频流再解码",
           "FFT 相位、DCT block 重建和 oilify 后处理是音频作为数据通道的特殊案例"
         ],
-        "summary_excerpt": "一个把图像藏进音频再在 shader 中解码的实验。它从 mp3 音频频谱中恢复相位编码数据，用双路 FFT 解码和 DCT block 重建图像，最后加锐化与 oilify 分桶滤镜，把恢复出的绘画变成油画风格画面。"
+        "summary_excerpt": "一个把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成油画画面的工程实验。Buffer A/B 从两路音频流中做 pilot 采样率检测、windowed-sinc 重采样、频带相位解码和 DCT packet 定位；Buffer C 选择更可靠的解码结果并做 JPEG-like 8 x 8 IDCT 与缺块补全；Image pass 最后做 sharpen、oilify 分桶和画笔式显影。适合学习“音频不只是反应源，也可以是数据载体”。"
       }
     },
     {
