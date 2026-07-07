@@ -37,3 +37,12 @@ deep_status: reviewed_visual_and_code
 - 算法服务规则六边形柱网，不适用于任意网格。
 - 高度函数是示范用程序波形，不是外部地形数据。
 
+## 二次复查记录
+
+这篇适合放在“解析网格遍历/ray traversal”的章节。它不是用 SDF 步进画六边形，而是把世界划分成规则六棱柱 cell，射线按出口面逐格穿越。这个思路比 raymarch 更像 voxel traversal：每个 cell 只访问一次，顺序正确，且不会因为固定步长漏掉细柱边界。
+
+`hexagonID(p.xz)` 把当前位置映射到整数 hex cell，`hexagonCenFromID(id)` 反查 cell 中心，`map(center,time)` 给当前柱子高度。`castRay()` 从射线起点所在 cell 开始，预先计算与顶部、底部和三组侧面方向的交点参数；如果当前六棱柱未命中，就选择最近的出口面，把 cell ID 移动到相邻六边形继续检查。命中时同时返回法线、primitive ID 和 face ID。
+
+阴影和 AO 也复用规则结构。`castShadowRay()` 是简化版逐格遍历，只判断阴影方向是否被柱体挡住。`calcOcclusion()` 根据当前面片和周围柱体的顶面/侧面顶点计算 solid angle 贡献，给接缝和高度差稳定的解析遮蔽。这比屏幕空间 AO 或随机采样更适合规则柱阵。
+
+手册中应把它和 `Neon Lit Hexagons` 对照：后者用 SDF/raymarch 生成发光 hex 地面，本篇演示规则 hex cell 的解析遍历。复用到棋盘、蜂窝地形、战棋地图或体素柱阵时，这种遍历比普通 SDF 更可控；但它只适用于规则网格，不适合自由曲面。

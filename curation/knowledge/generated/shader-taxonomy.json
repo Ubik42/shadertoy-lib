@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:34:39.341Z",
+  "generated_at": "2026-07-07T17:37:08.100Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -15886,6 +15886,7 @@
           "procedural-noise",
           "volumetric-clouds",
           "water-terrain-nature",
+          "lighting-materials",
           "space-energy",
           "texture-media",
           "visual-composition"
@@ -17501,6 +17502,7 @@
           "volumetric-clouds",
           "lighting-materials",
           "patterns-geometry",
+          "space-energy",
           "texture-media",
           "visual-composition"
         ],

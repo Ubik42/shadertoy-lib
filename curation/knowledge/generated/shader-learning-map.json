@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:34:40.019Z",
+  "generated_at": "2026-07-07T17:37:08.805Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -23692,6 +23692,7 @@
         "procedural-noise",
         "volumetric-clouds",
         "water-terrain-nature",
+        "lighting-materials",
         "space-energy",
         "texture-media",
         "visual-composition"
@@ -26152,6 +26153,7 @@
         "volumetric-clouds",
         "lighting-materials",
         "patterns-geometry",
+        "space-energy",
         "texture-media",
         "visual-composition"
       ],

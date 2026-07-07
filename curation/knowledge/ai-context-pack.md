@@ -45,13 +45,13 @@ npm run taxonomy:build
 - `fractal-folding` (185): Fractal / Folding
 - `volumetric-clouds` (406): Volumetric / Clouds / Atmosphere
 - `water-terrain-nature` (262): Water / Terrain / Nature
-- `lighting-materials` (741): Lighting / Materials
+- `lighting-materials` (742): Lighting / Materials
 - `path-tracing` (107): Path Tracing / Ray Tracing
 - `postprocessing` (408): Postprocess / Image Filter
 - `multi-pass-feedback` (335): Multi-pass / Feedback
 - `simulation-fluid` (207): Simulation / Fluid State
 - `patterns-geometry` (415): Patterns / Geometry / Tiling
-- `space-energy` (335): Space / Fire / Energy
+- `space-energy` (336): Space / Fire / Energy
 - `audio-sound` (220): Audio / Sound
 - `interaction-game-ui` (361): Interaction / Game / UI
 - `texture-media` (758): Texture / Media Sampling

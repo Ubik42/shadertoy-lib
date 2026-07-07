@@ -12,7 +12,7 @@
   },
   "counts_by_category": {
     "complex-technique": 280,
-    "second-pass-reviewed": 243,
+    "second-pass-reviewed": 248,
     "multi-pass-feedback": 201,
     "top-200-audit": 200,
     "preview-capability-gap": 124,
@@ -8636,140 +8636,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "Xs33Df",
-      "name": "Desert Canyon",
-      "zh_subtitle": "沿正弦路径挖出的程序沙岩峡谷 shader",
-      "author": "Shane",
-      "likes": 293,
-      "sequence": 163,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 163).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xs33Df",
-      "document_path": "curation/deep-generated/shaders/Xs33Df-Desert_Canyon.md",
-      "local_folder": "assets/love-top-1000/000293-Xs33Df-Desert_Canyon",
-      "render_sample": "artifacts/render-samples/Xs33Df-Desert_Canyon.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XlSSzK",
-      "name": "Sun surface",
-      "zh_subtitle": "太阳表面体积 raymarch shader",
-      "author": "Duke",
-      "likes": 282,
-      "sequence": 176,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 176).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XlSSzK",
-      "document_path": "curation/deep-generated/shaders/XlSSzK-Sun_surface.md",
-      "local_folder": "assets/love-top-1000/000282-XlSSzK-Sun_surface",
-      "render_sample": "artifacts/render-samples/XlSSzK-Sun_surface.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MsB3WR",
-      "name": "Misty Lake",
-      "zh_subtitle": "湖面晨雾风景 shader",
-      "author": "reinder",
-      "likes": 281,
-      "sequence": 177,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 177).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MsB3WR",
-      "document_path": "curation/deep-generated/shaders/MsB3WR-Misty_Lake.md",
-      "local_folder": "assets/love-top-1000/000281-MsB3WR-Misty_Lake",
-      "render_sample": "artifacts/render-samples/MsB3WR-Misty_Lake.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "Wtc3W2",
       "name": "Campfire at night",
       "zh_subtitle": "高完成度的夜间篝火 shader",
@@ -8827,49 +8693,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "llXfRr",
-      "name": "fractal trees gif",
-      "zh_subtitle": "绿色有机分形树 shader",
-      "author": "macbooktall",
-      "likes": 272,
-      "sequence": 191,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 191).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/llXfRr",
-      "document_path": "curation/deep-generated/shaders/llXfRr-fractal_trees_gif.md",
-      "local_folder": "assets/love-top-1000/000272-llXfRr-fractal_trees_gif",
-      "render_sample": "artifacts/render-samples/llXfRr-fractal_trees_gif.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "WdyGzy",
       "name": "Lattice Boltzmann",
       "zh_subtitle": "基于格子 Boltzmann 思路的二维流体 shader",
@@ -8923,51 +8746,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "WtSfWK",
-      "name": "Hexagonal Grid Traversal - 3D",
-      "zh_subtitle": "展示 3D 六边形网格 ray traversal 的 shader",
-      "author": "iq",
-      "likes": 271,
-      "sequence": 194,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 194).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WtSfWK",
-      "document_path": "curation/deep-generated/shaders/WtSfWK-Hexagonal_Grid_Traversal_-_3D.md",
-      "local_folder": "assets/love-top-1000/000271-WtSfWK-Hexagonal_Grid_Traversal_-_3D",
-      "render_sample": "artifacts/render-samples/WtSfWK-Hexagonal_Grid_Traversal_-_3D.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "wsGczG",
@@ -19372,6 +19150,240 @@
         "image": 1
       },
       "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "Xs33Df",
+      "name": "Desert Canyon",
+      "zh_subtitle": "沿正弦路径挖出的程序沙岩峡谷 shader",
+      "author": "Shane",
+      "likes": 293,
+      "sequence": 163,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 163).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Xs33Df",
+      "document_path": "curation/deep-generated/shaders/Xs33Df-Desert_Canyon.md",
+      "local_folder": "assets/love-top-1000/000293-Xs33Df-Desert_Canyon",
+      "render_sample": "artifacts/render-samples/Xs33Df-Desert_Canyon.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XlSSzK",
+      "name": "Sun surface",
+      "zh_subtitle": "太阳表面体积 raymarch shader",
+      "author": "Duke",
+      "likes": 282,
+      "sequence": 176,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 176).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XlSSzK",
+      "document_path": "curation/deep-generated/shaders/XlSSzK-Sun_surface.md",
+      "local_folder": "assets/love-top-1000/000282-XlSSzK-Sun_surface",
+      "render_sample": "artifacts/render-samples/XlSSzK-Sun_surface.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "space-energy",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MsB3WR",
+      "name": "Misty Lake",
+      "zh_subtitle": "湖面晨雾风景 shader",
+      "author": "reinder",
+      "likes": 281,
+      "sequence": 177,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 177).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MsB3WR",
+      "document_path": "curation/deep-generated/shaders/MsB3WR-Misty_Lake.md",
+      "local_folder": "assets/love-top-1000/000281-MsB3WR-Misty_Lake",
+      "render_sample": "artifacts/render-samples/MsB3WR-Misty_Lake.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 3
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "llXfRr",
+      "name": "fractal trees gif",
+      "zh_subtitle": "绿色有机分形树 shader",
+      "author": "macbooktall",
+      "likes": 272,
+      "sequence": 191,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 191).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/llXfRr",
+      "document_path": "curation/deep-generated/shaders/llXfRr-fractal_trees_gif.md",
+      "local_folder": "assets/love-top-1000/000272-llXfRr-fractal_trees_gif",
+      "render_sample": "artifacts/render-samples/llXfRr-fractal_trees_gif.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "WtSfWK",
+      "name": "Hexagonal Grid Traversal - 3D",
+      "zh_subtitle": "展示 3D 六边形网格 ray traversal 的 shader",
+      "author": "iq",
+      "likes": 271,
+      "sequence": 194,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 194).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/WtSfWK",
+      "document_path": "curation/deep-generated/shaders/WtSfWK-Hexagonal_Grid_Traversal_-_3D.md",
+      "local_folder": "assets/love-top-1000/000271-WtSfWK-Hexagonal_Grid_Traversal_-_3D",
+      "render_sample": "artifacts/render-samples/WtSfWK-Hexagonal_Grid_Traversal_-_3D.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "patterns-geometry",
+        "space-energy",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 2
+      },
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
