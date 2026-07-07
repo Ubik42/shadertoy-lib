@@ -111,6 +111,7 @@
       "reviewed_visual_and_code_cubemap_volume_lighting": 1,
       "reviewed_visual_and_code_digital_tunnel_cc_by_3": 1,
       "reviewed_visual_and_code_doom_sector_engine": 1,
+      "reviewed_visual_and_code_drwho_time_coordinates_deep": 1,
       "reviewed_visual_and_code_elevated_coast_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_equiangular_volume_sampling_deep": 1,
       "reviewed_visual_and_code_eroded_terrain_noise_mit_mixed": 1,
@@ -143,6 +144,8 @@
       "reviewed_visual_and_code_humanimation_mocap_feedback": 1,
       "reviewed_visual_and_code_hyperbolic_poincare_weave": 1,
       "reviewed_visual_and_code_impossible_ring_raymarch": 1,
+      "reviewed_visual_and_code_input_mouse_events_restricted_deep": 1,
+      "reviewed_visual_and_code_input_time_watch_restricted_deep": 1,
       "reviewed_visual_and_code_interactive_game_buffer": 1,
       "reviewed_visual_and_code_interactive_note": 1,
       "reviewed_visual_and_code_isosurface_sss_cubemap": 1,
@@ -190,6 +193,7 @@
       "reviewed_visual_and_code_procedural_grid": 1,
       "reviewed_visual_and_code_procedural_tree_daynight_deep": 1,
       "reviewed_visual_and_code_procedural_voxel_castle_feedback": 1,
+      "reviewed_visual_and_code_proportional_shadertext_deep": 1,
       "reviewed_visual_and_code_public_domain": 1,
       "reviewed_visual_and_code_quadtree_sdf": 1,
       "reviewed_visual_and_code_quadtree_truchet_multiscale_deep": 1,
@@ -286,12 +290,12 @@
       "reviewed_visual_and_code_wave_feedback_blackholes": 1,
       "reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "structured_draft_from_generated_card": 111
+      "structured_draft_from_generated_card": 107
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 859
+        "count": 863
       },
       {
         "id": "cc_by_nc_sa",
@@ -306,17 +310,17 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 487
+        "count": 490
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 783
+        "count": 781
       },
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 528
+        "count": 527
       },
       {
         "id": "fractal-folding",
@@ -336,7 +340,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 765
+        "count": 761
       },
       {
         "id": "path-tracing",
@@ -361,7 +365,7 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 420
+        "count": 421
       },
       {
         "id": "space-energy",
@@ -371,17 +375,17 @@
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 225
+        "count": 224
       },
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 340
+        "count": 342
       },
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 777
+        "count": 775
       },
       {
         "id": "optimization-code-golf",
@@ -391,7 +395,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 633
+        "count": 634
       }
     ],
     "pass_types": [

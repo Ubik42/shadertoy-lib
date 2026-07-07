@@ -741,7 +741,7 @@
 | 735 | Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本 | 云、雾、烟与体积积分 | 3 | core | 90 | [doc](../../deep-generated/shaders/XlSSzV-Another_Cloudy_Tunnel_2.md) |
 | 736 | Snow (as shown in sweden) / 无状态的 2D 多层降雪 shader | 2D 形状函数、mask 与抗锯齿 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/Mdt3Df-Snow_as_shown_in_sweden_.md) |
 | 737 | Triangulated Heightfield Trick / 针对规则高度场三角网格的 ray traversal 技巧演示 | 高度场追踪：海面、地形与单值表面 | 4 | tutorial | 95 | [doc](../../deep-generated/shaders/XlcBRX-Triangulated_Heightfield_Trick.md) |
-| 738 | Time Coordinates / Time Coordinates 相关的程序视觉效果 | 2D 形状函数、mask 与抗锯齿 | 2 | case-study | 85 | [doc](../../deep-generated/shaders/Xd2XWR-Time_Coordinates.md) |
+| 738 | Time Coordinates / Doctor Who 风格的时间坐标线框 shader | 2D 形状函数、mask 与抗锯齿 | 2 | case-study | 85 | [doc](../../deep-generated/shaders/Xd2XWR-Time_Coordinates.md) |
 | 739 | Britney's Spaceship / video texture 驱动的分形飞船 raymarch... | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 91 | [doc](../../deep-generated/shaders/4tX3Rj-Britney_s_Spaceship.md) |
 | 740 | Squishy balls / 把简化物理状态写进 feedback buffer | 流体、粒子、反应扩散与元胞自动机 | 4 | core | 93 | [doc](../../deep-generated/shaders/ltjBzK-Squishy_balls.md) |
 | 741 | Noise Flow Lines / 二维噪声流线实时近似方案 | Hash、随机、噪声与 fBM | 3 | core | 91 | [doc](../../deep-generated/shaders/lsyfDV-Noise_Flow_Lines.md) |
@@ -820,9 +820,9 @@
 | 814 | Orbital Flights / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 5 | reference | 95 | [doc](../../deep-generated/shaders/4lVGRy-Orbital_Flights.md) |
 | 815 | Stormy Torus [527] / code golf 风格的体积环面风暴样本 | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 3 | case-study | 89 | [doc](../../deep-generated/shaders/tcccRl-Stormy_Torus_527_.md) |
 | 816 | Asteroid Debris / 用 cubemap face 预计算 3D 距离场 | 体素、网格遍历与离散空间 | 5 | reference | 96 | [doc](../../deep-generated/shaders/tsGXWm-Asteroid_Debris.md) |
-| 817 | Input - Time / 以程序几何为核心的三维 shader | Shader 内应用、小游戏、GUI 与文字系统 | 1 | tutorial | 88 | [doc](../../deep-generated/shaders/lsXGz8-Input_-_Time.md) |
+| 817 | Input - Time / 用 ShaderToy iDate.w 绘制真实模拟钟表的输入教程 | Shader 内应用、小游戏、GUI 与文字系统 | 1 | tutorial | 88 | [doc](../../deep-generated/shaders/lsXGz8-Input_-_Time.md) |
 | 818 | Iterations - trigonometric / Iterations - trigonometric 相关的程... | 空间重复、镜像、折叠与分形距离估计 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/Mdl3RH-Iterations_-_trigonometric.md) |
-| 819 | Input - Mouse / Input - Mouse 相关的程序视觉效果 | Shader 内应用、小游戏、GUI 与文字系统 | 1 | tutorial | 89 | [doc](../../deep-generated/shaders/Mss3zH-Input_-_Mouse.md) |
+| 819 | Input - Mouse / 最小 Shadertoy 鼠标输入语义教程 | Shader 内应用、小游戏、GUI 与文字系统 | 1 | tutorial | 89 | [doc](../../deep-generated/shaders/Mss3zH-Input_-_Mouse.md) |
 | 820 | VCR distortion / 单 pass 老录像带劣化滤镜 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | core | 92 | [doc](../../deep-generated/shaders/ldjGzV-VCR_distortion.md) |
 | 821 | Kepler 256o / 解析球体行星渲染样本 | 星空、星云、行星与宇宙尺度 | 4 | core | 92 | [doc](../../deep-generated/shaders/XsjGRd-Kepler_256o.md) |
 | 822 | SH - visualizer / MIT 许可的 spherical harmonics 教学可视化 | SDF 基元、布尔组合与 Raymarching | 3 | tutorial | 95 | [doc](../../deep-generated/shaders/lsfXWH-SH_-_visualizer.md) |
@@ -893,7 +893,7 @@
 | 887 | Fur Distance Field / 以程序几何为核心的三维 shader | 云、雾、烟与体积积分 | 3 | core | 89 | [doc](../../deep-generated/shaders/XsfSR8-Fur_Distance_Field.md) |
 | 888 | Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh... | 法线、阴影、AO 与基础光照 | 3 | tutorial | 94 | [doc](../../deep-generated/shaders/Xts3WM-Cheap_curvature.md) |
 | 889 | Sky001 / 分形结构或迭代形体效果 | 云、雾、烟与体积积分 | 3 | core | 90 | [doc](../../deep-generated/shaders/XsVGz3-Sky001_.md) |
-| 890 | Shadertext proportional spacing / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 3 | reference | 90 | [doc](../../deep-generated/shaders/4s3XDn-Shadertext_proportional_spacing.md) |
+| 890 | Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader | Shader 内应用、小游戏、GUI 与文字系统 | 3 | reference | 90 | [doc](../../deep-generated/shaders/4s3XDn-Shadertext_proportional_spacing.md) |
 | 891 | [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 97 | [doc](../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
 | 892 | Creation Stone / 透明蓝色宝石/水晶 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | reference | 96 | [doc](../../deep-generated/shaders/XdcyDM-Creation_Stone.md) |
 | 893 | kaleidoscopic iterative function / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/MdKyRw-kaleidoscopic_iterative_function.md) |

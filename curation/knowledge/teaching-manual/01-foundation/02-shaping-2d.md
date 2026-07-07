@@ -60,8 +60,8 @@
 | #930 2D SDF Toy / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 2D SDF Toy 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、li… | [doc](../../../deep-generated/shaders/XsyGRW-2D_SDF_Toy.md) |
 | #967 Smoothstep Integral / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Smoothstep Integral 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm… | [doc](../../../deep-generated/shaders/sdBSWc-Smoothstep_Integral.md) |
 | #854 Hexagon X5 / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Hexagon X5 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、texture / media samplin… | [doc](../../../deep-generated/shaders/4cVfWG-Hexagon_X5.md) |
-| #738 Time Coordinates / Time Coordinates 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Time Coordinates 是一个Time Coordinates 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL… | [doc](../../../deep-generated/shaders/Xd2XWR-Time_Coordinates.md) |
 | #841 Deform - square tunnel / Deform - square tunnel 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Deform - square tunnel 是一个Deform - square tunnel 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shadin… | [doc](../../../deep-generated/shaders/Ms2SWW-Deform_-_square_tunnel.md) |
+| #959 Light Circles / 太空、星云或天体视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Light Circles 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 bu… | [doc](../../../deep-generated/shaders/MlyGzW-Light_Circles.md) |
 
 本章学习目标：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
@@ -71,20 +71,20 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：已深读 51，结构化草稿 7，其他生成/未知 0
+- 整理质量：已深读 52，结构化草稿 6，其他生成/未知 0
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 57 |
-| 技术实现/几何生成/SDF_Raymarching | 37 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 25 |
-| 技术实现/后处理/抗锯齿 | 19 |
+| 技术实现/几何生成/SDF_Raymarching | 35 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 22 |
+| 技术实现/后处理/抗锯齿 | 20 |
 | 技术实现/渲染与材质/法线_阴影_AO | 16 |
 | 技术实现/音视频与输入/纹理采样 | 16 |
 | 技术实现/程序信号/Hash_随机 | 15 |
-| 技术实现/几何生成/曲线_线段距离 | 14 |
+| 技术实现/几何生成/曲线_线段距离 | 15 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 10 |
 | 技术实现/运行能力/依赖外部媒体 | 10 |
 | 技术实现/音视频与输入/鼠标 | 9 |
@@ -122,7 +122,7 @@
 
 ### 读 ShaderToy 工程、拆函数与调试（5）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/曲线_线段距离。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -146,7 +146,7 @@
 
 ### 空间重复、镜像、折叠与分形距离估计（5）
 
-合并读法：这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/Hash_随机。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Hash_随机。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -165,7 +165,7 @@
 | #522 Isometric City 2.5D / 纯 2D 片元实现的等距城市 | 4 | 核心 | 等距 tile 可由屏幕坐标线性变换得到，不必先构建几何。；对 2.5D 元素，tile.x+tile.y 是简单可用的绘制深度排序依据。；水岸、道路和建筑 AO 都可以在 ti… |
 | #813 [SIG15] sigmoids n sines / 纯数学 2D procedural 条目 | 2 | 案例 | x/(1+abs(x)) 是便宜稳定的软限幅函数，适合把激烈函数压回可显示范围。；多个 phase 错开的 sine 叠加，可以得到比单层 sin 更复杂的流动图案。；把前一步输… |
 | #611 70s Melt / 正弦迭代 warp 的迷幻色场 | 2 | 案例 | 递归式坐标 warp 能用很少代码生成复杂流体纹理。；多个慢速 cosRange 控制不同参数，可让纹理长期变化但不突变。；直接从 warped coordinate 取正弦颜色… |
-| #738 Time Coordinates / Time Coordinates 相关的程序视觉效果 | 2 | 案例 | 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。；技… |
+| #738 Time Coordinates / Doctor Who 风格的时间坐标线框 shader | 2 | 案例 | 科幻 UI 可以由圆、点、线段三类 2D primitive 组合出来。；sin/cos 生成的单位圆向量是最简单的轨道/指针动画。；mod + 条件加速可以做机械式 tick，… |
 
 ### 火焰、极光、闪电、等离子与能量线（4）
 
@@ -180,7 +180,7 @@
 
 ### 性能、压缩表达、Code Golf 与 Demoscene 技巧（4）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/后处理/抗锯齿。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/后处理/抗锯齿、技术实现/程序信号/分形_空间折叠。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -490,7 +490,7 @@
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 93
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_smoothstep_family_mit_deep）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：读 ShaderToy 工程、拆函数与调试、曲线_线段距离、SDF_Raymarching、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1944,7 +1944,7 @@ fract 和 floor 同时使用，可分别获得 tile 内形状和 tile 级相位�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 86
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_polar_frieze_spiral_shortcode_deep）
-- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、风格化插画、海报、笔触与非真实感渲染、纹理采样、抗锯齿、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2051,27 +2051,27 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 - 没有抗锯齿策略时，高分辨率缩放外的边缘品质可能不稳定。
 - 缺少外部输入，若要做交互需要把半径、扰动或色相绑定到鼠标/音频。
 
-### #738 Time Coordinates / Time Coordinates 相关的程序视觉效果
+### #738 Time Coordinates / Doctor Who 风格的时间坐标线框 shader
 
 - 原站：https://www.shadertoy.com/view/Xd2XWR
 - 深读：[doc](../../../deep-generated/shaders/Xd2XWR-Time_Coordinates.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 85
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_drwho_time_coordinates_deep）
 - 技术标签：风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Time Coordinates 是一个Time Coordinates 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 EvilLine、circle、circleFill、line、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个 Doctor Who 风格的时间坐标线框 shader。它用圆环、实心节点和点到线段距离函数构成科幻仪表盘，再用多组 sin/cos(iTime * rate + phase) 生成轨道节点和指针位置；部分时间变量经过 mod 分段处理，形成停顿、跳动和突然加速的 tick 运动。画面是黑底白线的程序 UI/星图，不依赖外部资源。 在学习地图里，它适合作为“2D primitive 如何被时间编排成复杂界面”的案例。它不难，但能说明图形复杂度可以来自大量简单图元的层次、连接和时间节奏。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading。 - GLSL 行数：238 - GLSL 字节数：6494 - 主要函数名：EvilLine, circle, circleFill, line, mainImage, rot - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 EvilLine、circle、circleFill、line、mainImage、rot 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+源码是单 Image pass，标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。核心工具函数有四个： - rot(p,a)：二维旋转。 - circle(pos,radius)：画一个细圆环。 - circleFill(pos,radius)：画实心点或小圆盘。 - line(p,a,b)：来自 iq 的点到线段距离函数，返回一条抗锯齿感较硬的白线 mask。 circle 和 line 都用类似： 把距离变成 0..1 mask。写法不如 SDF + fwidth 通用，但对于黑白线框足够直接。源码里还保留了 EvilLine，作者称这是早期“特殊”的线段函数，文档价值在于能对比标准投影式线段距离更稳健。 主函数先把屏幕坐标变成居中的 aspect-corrected p，然后累加变量 c。静态部分先画大圆、中心圆、半圆、固定节点等构图骨架。动态部分大量使用： 这相当于把时间转成圆周运动。不同节点使用不同速度和相位：t、t*0.5、t*-0.01、t*0.03、t3+4.0 等，让各个圆环和指针不同步。 “tick”效果来自分段时间： 它先把时间拆成周期内小数部分，再在周期末尾加速推进，形成停顿后跳动的机械感。后面多个 tangle 都用类似方法生成离散或不匀速的指针。 最后代码把这些动态点之间连线，并添加小圆点。c = clamp(c,0,1) 后输出白色线框。整个画面没有复杂状态，所有运动都由当前 iTime 即时计算。
 
 **独特亮点**
 
-保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/Value_Perlin_Simplex 噪声
+科幻 UI 可以由圆、点、线段三类 2D primitive 组合出来。；sin/cos 生成的单位圆向量是最简单的轨道/指针动画。；mod + 条件加速可以做机械式 tick，而不是连续匀速。；多个不同速度和相位的节点连线，比单个旋转图形更有“系统感”。
 
 **学习动作**
 
@@ -2081,17 +2081,13 @@ Time Coordinates 是一个Time Coordinates 相关的程序视觉效果。代码�
 
 **对照阅读**
 
-#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#442 Ring Twister / 完全 2D 的扭转环带 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...
+#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#442 Ring Twister / 完全 2D 的扭转环带 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000139-Xd2XWR-Time_Coordinates/thumbnail.png
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 EvilLine、circle、circleFill、line、mainImage、rot 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 许可为 CC BY-NC-SA 3.0，复用需保留署名、非商用和相同方式共享约束。
+- 线条抗锯齿较原始，移植时可改成 SDF + fwidth。
+- 这是单帧时间函数驱动，不保存历史，也没有真实交互或数据输入。
 
 ### #111 Bubbles / 极简二维气泡动画
 
@@ -2249,7 +2245,7 @@ fract 方格坐标加中心距离相位，能快速做可循环的网格波纹�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 84
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_hex_rgb_flower_pattern_deep）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染、色散_RGB Shift、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -2272,7 +2268,7 @@ cube hex 坐标适合生成六边形、三角、花形和晶格类图案。；�
 
 **对照阅读**
 
-#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡、#625 Planetary gears / 2D 程序齿轮动画
+#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡、#738 Time Coordinates / Doctor Who 风格的时间坐标线框 shader
 
 **边界与注意**
 

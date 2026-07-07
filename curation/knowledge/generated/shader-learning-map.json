@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T14:25:04.757Z",
+  "generated_at": "2026-07-07T14:28:31.684Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -94980,32 +94980,16 @@
         "做一个分层 2D 海报",
         "对比硬边和 fwidth 抗锯齿"
       ],
-      "visual_category": "主分类/自然与环境/水体/海面_海浪",
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/后处理/抗锯齿",
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "natural.water-ocean",
-            "score": 8,
-            "reason": "水体/地形 topic"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 22,
-            "reason": "主分类是水体"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 14,
-            "reason": "文本强调水体"
-          },
           {
             "chapter": "foundation.shaping-2d",
             "score": 6,
@@ -95022,9 +95006,14 @@
             "reason": "文本强调 2D/形状"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "chapter": "natural.water-ocean",
+            "score": 8,
+            "reason": "水体/地形 topic"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 14,
+            "reason": "文本强调水体"
           },
           {
             "chapter": "systems.texture-media",
@@ -95042,14 +95031,24 @@
             "reason": "基础 shader topic"
           },
           {
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "主分类是有机/半透明材质"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
             "chapter": "composition.performance-codegolf",
             "score": 14,
             "reason": "文本强调性能/短代码"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
+            "chapter": "composition.large-scene-organization",
+            "score": 10,
+            "reason": "文本强调完整场景组织"
           }
         ],
         "manual_reasons": [
@@ -98035,16 +98034,14 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/抽象与图案/分形",
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/几何生成/2D SDF 图形",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/后处理/Bloom_Glow",
-        "技术实现/后处理/色调映射",
-        "技术实现/程序信号/分形_空间折叠",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/程序信号/Voronoi_Cellular",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
@@ -98069,28 +98066,8 @@
           },
           {
             "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 8,
-            "reason": "重复几何 topic"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "主分类是分形"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 20,
-            "reason": "技术是分形/折叠"
           },
           {
             "chapter": "foundation.shaping-2d",
@@ -98104,6 +98081,11 @@
           },
           {
             "chapter": "foundation.shaping-2d",
+            "score": 14,
+            "reason": "技术是 2D SDF/线段距离"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
             "score": 22,
             "reason": "文本强调 2D/形状"
           },
@@ -98111,6 +98093,21 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "natural.terrain-landscape",
+            "score": 10,
+            "reason": "自然场景 topic"
+          },
+          {
+            "chapter": "natural.terrain-landscape",
+            "score": 12,
+            "reason": "文本强调地形自然"
           }
         ],
         "manual_reasons": [
@@ -99329,7 +99326,7 @@
       "sequence": 738,
       "id": "Xd2XWR",
       "name": "Time Coordinates",
-      "zh_subtitle": "Time Coordinates 相关的程序视觉效果",
+      "zh_subtitle": "Doctor Who 风格的时间坐标线框 shader",
       "author": "burito",
       "source_url": "https://www.shadertoy.com/view/Xd2XWR",
       "document_path": "curation/deep-generated/shaders/Xd2XWR-Time_Coordinates.md",
@@ -99337,8 +99334,10 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
-        "lighting-materials",
-        "texture-media"
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
@@ -99353,12 +99352,12 @@
       "difficulty": 2,
       "role": "case-study",
       "priority": 85,
-      "why_learn": "Time Coordinates 是一个Time Coordinates 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不…",
+      "why_learn": "一个 Doctor Who 风格的时间坐标线框 shader。它用圆环、实心节点和点到线段距离函数构成科幻仪表盘，再用多组 sin/cos(iTime * rate + phase) 生成轨道节点和指针位置；部分时间变量经过 mod 分段处理，形成停顿、跳动和突然加速的 tick 运动。画面是黑底白线的程序 UI/星图，不依赖外部资源。 在学习地图里，它适…",
       "key_takeaways": [
-        "保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。",
-        "2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声"
+        "科幻 UI 可以由圆、点、线段三类 2D primitive 组合出来。",
+        "sin/cos 生成的单位圆向量是最简单的轨道/指针动画。",
+        "mod + 条件加速可以做机械式 tick，而不是连续匀速。",
+        "多个不同速度和相位的节点连线，比单个旋转图形更有“系统感”。"
       ],
       "prerequisites": [
         "会打开 ShaderToy 代码",
@@ -99380,6 +99379,21 @@
       "evidence": {
         "score_signals": [
           {
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
+          },
+          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -99390,24 +99404,9 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "主分类是有机/半透明材质"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "文本强调半透明/SSS"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
           },
           {
             "chapter": "composition.large-scene-organization",
@@ -99420,14 +99419,14 @@
             "reason": "文本强调完整场景组织"
           },
           {
-            "chapter": "foundation.coordinates-color",
-            "score": 16,
-            "reason": "基础 shader topic"
+            "chapter": "foundation.reading-debugging",
+            "score": 20,
+            "reason": "文本说明是教程/参考"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
           },
           {
             "chapter": "systems.shader-app-game-ui",
@@ -99435,16 +99434,16 @@
             "reason": "文本强调应用/UI/复刻"
           },
           {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
           }
         ],
         "manual_reasons": [
           "Dr Who 风格线圈/圆形坐标图",
           "EvilLine、circle、circleFill、line 和 rot 组织二维线条符号，适合图形装饰而非三维渲染路线"
         ],
-        "summary_excerpt": "Time Coordinates 是一个Time Coordinates 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个 Doctor Who 风格的时间坐标线框 shader。它用圆环、实心节点和点到线段距离函数构成科幻仪表盘，再用多组 sin/cos(iTime * rate + phase) 生成轨道节点和指针位置；部分时间变量经过 mod 分段处理，形成停顿、跳动和突然加速的 tick 运动。画面是黑底白线的程序 UI/星图，不依赖外部资源。 在学习地图里，它适合作为“2D primitive 如何被时间编排成复杂界面”的案例。它不难，但能说明图形复杂度可以来自大量简单图元的层次、连接和时间节奏。"
       }
     },
     {
@@ -102970,10 +102969,9 @@
         "做一个分层 2D 海报",
         "对比硬边和 fwidth 抗锯齿"
       ],
-      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/后处理/色散_RGB Shift",
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
@@ -102991,21 +102989,6 @@
             "reason": "文本强调调色/颜色函数"
           },
           {
-            "chapter": "foundation.shaping-2d",
-            "score": 6,
-            "reason": "基础形状 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 8,
-            "reason": "图案几何 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 10,
-            "reason": "主分类是图案几何"
-          },
-          {
             "chapter": "foundation.reading-debugging",
             "score": 20,
             "reason": "文本说明是教程/参考"
@@ -103021,11 +103004,6 @@
             "reason": "文本强调应用/UI/复刻"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
-          },
-          {
             "chapter": "composition.large-scene-organization",
             "score": 6,
             "reason": "完整作品 topic"
@@ -103036,9 +103014,29 @@
             "reason": "文本强调完整场景组织"
           },
           {
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "主分类是有机/半透明材质"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
             "chapter": "composition.performance-codegolf",
             "score": 14,
             "reason": "文本强调性能/短代码"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
           }
         ],
         "manual_reasons": [
@@ -106572,10 +106570,11 @@
         "做一个分层 2D 海报",
         "对比硬边和 fwidth 抗锯齿"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
@@ -106594,13 +106593,18 @@
           },
           {
             "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
             "score": 14,
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
           },
           {
             "chapter": "systems.shader-app-game-ui",
@@ -106608,14 +106612,14 @@
             "reason": "文本强调应用/UI/复刻"
           },
           {
+            "chapter": "foundation.shaping-2d",
+            "score": 14,
+            "reason": "技术是 2D SDF/线段距离"
+          },
+          {
             "chapter": "composition.large-scene-organization",
             "score": 10,
             "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 10,
-            "reason": "主分类是图案几何"
           },
           {
             "chapter": "material.normals-shadows-ao",
@@ -110197,17 +110201,16 @@
       "sequence": 817,
       "id": "lsXGz8",
       "name": "Input - Time",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "用 ShaderToy iDate.w 绘制真实模拟钟表的输入教程",
       "author": "iq",
       "source_url": "https://www.shadertoy.com/view/lsXGz8",
       "document_path": "curation/deep-generated/shaders/lsXGz8-Input_-_Time.md",
       "likes": 129,
       "topics": [
-        "raymarching-sdf",
+        "shader-fundamentals",
         "procedural-noise",
-        "lighting-materials",
         "audio-sound",
-        "texture-media"
+        "interaction-game-ui"
       ],
       "primary_chapter": "systems.shader-app-game-ui",
       "primary_chapter_title": "Shader 内应用、小游戏、GUI 与文字系统",
@@ -110224,12 +110227,12 @@
       "difficulty": 1,
       "role": "tutorial",
       "priority": 88,
-      "why_learn": "Input - Time 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm、audio / sound reactive。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识…",
+      "why_learn": "一个用 ShaderToy iDate.w 绘制真实模拟钟表的输入教程。它把一天中的秒数拆成毫秒、秒、分、时，再把这些时间值映射到圆周角度；分钟刻度和整点刻度由角度重复函数生成，时针/分针/秒针由点到线段距离函数绘制，并用 fwidth 抗锯齿。它展示了真实时间输入、2D 极坐标和基础 UI 阴影如何结合。 在学习地图里，它是理解 iDate 的核心例子：…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "iDate.w 适合真实时间，iTime 适合相对运行时间。",
+        "周期刻度可以用角度 fract 重复生成，不需要循环画 60 条线。",
+        "fwidth 能让线段和刻度在不同分辨率下保持清晰。",
+        "先画偏移阴影再画本体，是 2D UI 增加层次的低成本方法。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -110279,46 +110282,46 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
-          },
-          {
             "chapter": "systems.audio-interaction",
             "score": 8,
             "reason": "音频 topic"
           },
           {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
+            "chapter": "systems.audio-interaction",
+            "score": 4,
+            "reason": "交互 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 14,
+            "reason": "文本强调音频/交互"
+          },
+          {
+            "chapter": "foundation.reading-debugging",
+            "score": 20,
+            "reason": "文本说明是教程/参考"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 12,
+            "reason": "文本强调应用/UI/复刻"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
           }
         ],
         "manual_reasons": [
           "时间/时钟输入可视化",
           "hash3、sdLine 和 line 组成简单 watch/clock 图形，适合 renderer 时间输入和基础线段绘制检查"
         ],
-        "summary_excerpt": "Input - Time 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm、audio / sound reactive。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个用 ShaderToy iDate.w 绘制真实模拟钟表的输入教程。它把一天中的秒数拆成毫秒、秒、分、时，再把这些时间值映射到圆周角度；分钟刻度和整点刻度由角度重复函数生成，时针/分针/秒针由点到线段距离函数绘制，并用 fwidth 抗锯齿。它展示了真实时间输入、2D 极坐标和基础 UI 阴影如何结合。 在学习地图里，它是理解 iDate 的核心例子：当 shader 需要真实日期、时钟或日夜状态时，应使用 iDate，而不是只用 iTime。"
       }
     },
     {
@@ -110452,17 +110455,14 @@
       "sequence": 819,
       "id": "Mss3zH",
       "name": "Input - Mouse",
-      "zh_subtitle": "Input - Mouse 相关的程序视觉效果",
+      "zh_subtitle": "最小 Shadertoy 鼠标输入语义教程",
       "author": "iq",
       "source_url": "https://www.shadertoy.com/view/Mss3zH",
       "document_path": "curation/deep-generated/shaders/Mss3zH-Input_-_Mouse.md",
       "likes": 129,
       "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media"
+        "shader-fundamentals",
+        "interaction-game-ui"
       ],
       "primary_chapter": "systems.shader-app-game-ui",
       "primary_chapter_title": "Shader 内应用、小游戏、GUI 与文字系统",
@@ -110479,12 +110479,12 @@
       "difficulty": 1,
       "role": "tutorial",
       "priority": 89,
-      "why_learn": "Input - Mouse 是一个Input - Mouse 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 audio / sound reactive。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。",
+      "why_learn": "一个最小 Shadertoy 鼠标输入语义教程。它把 iMouse 归一化到屏幕坐标，用红点显示 iMouse.xy 的按住位置，用蓝点显示 abs(iMouse.zw) 的点击位置；鼠标按住时，在这两个点之间绘制黄色线段；发生点击时，在中心显示白色圆。它清楚展示了 iMouse 的坐标和状态位如何组合使用。 在学习地图里，它应该作为交互 shader 的…",
       "key_takeaways": [
-        "保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。",
-        "Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。",
-        "技术实现/几何生成/曲线_线段距离",
-        "技术实现/几何生成/SDF_Raymarching"
+        "abs(iMouse.zw) 才是点击位置，符号位承载状态。",
+        "交互调试时，把输入点直接画出来比盲调参数可靠。",
+        "点到线段距离函数可复用到拖拽轨迹、选择框和手势可视化。",
+        "自动预览如果没有鼠标事件，应标注为交互依赖，避免误判黑屏。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -110510,31 +110510,6 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 8,
-            "reason": "音频 topic"
-          },
-          {
             "chapter": "systems.audio-interaction",
             "score": 4,
             "reason": "交互 topic"
@@ -110543,6 +110518,11 @@
             "chapter": "systems.audio-interaction",
             "score": 18,
             "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 14,
+            "reason": "文本强调音频/交互"
           },
           {
             "chapter": "systems.shader-app-game-ui",
@@ -110555,14 +110535,34 @@
             "reason": "主分类是 UI/游戏/教学"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
+            "chapter": "foundation.reading-debugging",
+            "score": 20,
+            "reason": "文本说明是教程/参考"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
             "chapter": "foundation.shaping-2d",
             "score": 14,
             "reason": "技术是 2D SDF/线段距离"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
           },
           {
             "chapter": "composition.large-scene-organization",
@@ -110574,7 +110574,7 @@
           "鼠标输入最小可视化",
           "distanceToSegment 和 mainImage 展示 iMouse 位置/拖拽语义的基础绘制，适合作为本地 renderer mouse 支持基准"
         ],
-        "summary_excerpt": "Input - Mouse 是一个Input - Mouse 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 audio / sound reactive。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个最小 Shadertoy 鼠标输入语义教程。它把 iMouse 归一化到屏幕坐标，用红点显示 iMouse.xy 的按住位置，用蓝点显示 abs(iMouse.zw) 的点击位置；鼠标按住时，在这两个点之间绘制黄色线段；发生点击时，在中心显示白色圆。它清楚展示了 iMouse 的坐标和状态位如何组合使用。 在学习地图里，它应该作为交互 shader 的基础入口。任何拖拽相机、绘图、参数调节、按钮点击或鼠标引力效果，都要先理解这四个分量。"
       }
     },
     {
@@ -120175,15 +120175,14 @@
       "sequence": 890,
       "id": "4s3XDn",
       "name": "Shadertext proportional spacing",
-      "zh_subtitle": "文字、UI 或交互游戏类 shader",
+      "zh_subtitle": "无纹理比例间距 SDF 字体 shader",
       "author": "Andre",
       "source_url": "https://www.shadertoy.com/view/4s3XDn",
       "document_path": "curation/deep-generated/shaders/4s3XDn-Shadertext_proportional_spacing.md",
       "likes": 122,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
         "interaction-game-ui",
         "texture-media"
       ],
@@ -120204,12 +120203,12 @@
       "difficulty": 3,
       "role": "reference",
       "priority": 90,
-      "why_learn": "Shadertext proportional spacing 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适…",
+      "why_learn": "一个无纹理比例间距 SDF 字体 shader。它把每个字符写成返回笔画距离的函数，用宏把字符函数串成多行文本，并通过每个字符独立的 advance width 实现 proportional spacing；内联宏可切换粗体、斜体和 RGB 强调。渲染时当前像素只测试附近字符，把最近距离送入 smoothstep 得到抗锯齿笔画，鼠标按住时可查看距离场调…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "每个字符可以是一个距离函数，避免字体贴图和位图数据。",
+        "字符 advance width 独立控制，就能做 proportional spacing。",
+        "文本宏可以承载简单 markup，如颜色、粗体、斜体。",
+        "hit 先判断像素是否靠近当前字符，可减少长文本的计算成本。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -120235,31 +120234,6 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "程序噪声 topic"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
-          {
             "chapter": "systems.shader-app-game-ui",
             "score": 7,
             "reason": "UI/游戏 topic"
@@ -120275,6 +120249,21 @@
             "reason": "文本强调应用/UI/复刻"
           },
           {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -120285,21 +120274,31 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "systems.multipass-feedback",
+            "chapter": "foundation.coordinates-color",
             "score": 16,
-            "reason": "文本强调多 pass/反馈"
+            "reason": "基础 shader topic"
           },
           {
             "chapter": "material.postprocess-color",
             "score": 15,
             "reason": "技术是后处理"
+          },
+          {
+            "chapter": "composition.performance-codegolf",
+            "score": 14,
+            "reason": "文本强调性能/短代码"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 10,
+            "reason": "文本强调完整场景组织"
           }
         ],
         "manual_reasons": [
           "比例间距 shader text 字体库",
           "770 行字母/数字/符号函数和 AA 结构展示无纹理字体、字符宽度和排版控制"
         ],
-        "summary_excerpt": "Shadertext proportional spacing 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个无纹理比例间距 SDF 字体 shader。它把每个字符写成返回笔画距离的函数，用宏把字符函数串成多行文本，并通过每个字符独立的 advance width 实现 proportional spacing；内联宏可切换粗体、斜体和 RGB 强调。渲染时当前像素只测试附近字符，把最近距离送入 smoothstep 得到抗锯齿笔画，鼠标按住时可查看距离场调试效果。 在学习地图里，它是“shader 内文本系统”的进阶案例：相比 bit-packed bitmap font，它更适合学习矢量字形、距离场笔画、排版光标和样式状态。"
       }
     },
     {

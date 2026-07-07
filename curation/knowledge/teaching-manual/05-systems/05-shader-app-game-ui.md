@@ -59,9 +59,9 @@
 | #968 Basic Color Picker / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Basic Color Picker 是一个以程序几何为核心的三维 shader。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、lighting / m… | [doc](../../../deep-generated/shaders/4cjBDc-Basic_Color_Picker.md) |
 | #187 vt220 coding at night edition / 复古 VT220 夜间编码 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个复古 VT220 夜间编码 shader。它先在缓冲里生成字符屏幕和动态内容，再在 Image pass 中把屏幕贴到弯曲 CRT 表面，并叠加外壳、反射、边缘和暗光，形成老式终端的实体感。 | [doc](../../../deep-generated/shaders/XdtfzX-vt220_coding_at_night_edition.md) |
 | #998 Easy Text in Shaders / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Easy Text in Shaders 是一个文字、UI 或交互游戏类 shader。代码结构属于 image + common，主要技术线索包括 lighting / material shading、audio / sound re… | [doc](../../../deep-generated/shaders/dsGXDt-Easy_Text_in_Shaders.md) |
-| #890 Shadertext proportional spacing / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Shadertext proportional spacing 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedura… | [doc](../../../deep-generated/shaders/4s3XDn-Shadertext_proportional_spacing.md) |
 | #597 Ascii Art / 经典 bitmap-to-ASCII shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个经典 bitmap-to-ASCII shader。它把输入视频按 8 像素块降采样，根据灰度选择整数编码的 5x5 字符，再用字符 mask 决定输出彩色或黑白像素。 | [doc](../../../deep-generated/shaders/lssGDj-Ascii_Art.md) |
 | #986 Numbers / 程序化水体或海面效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Numbers 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 +… | [doc](../../../deep-generated/shaders/4sf3RN-Numbers.md) |
+| #994 Sprite Sheet" Text Rendering / "Sprite Sheet" Text Rendering 是... | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | "Sprite Sheet" Text Rendering 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、texture / m… | [doc](../../../deep-generated/shaders/XtfyRS-_Sprite_Sheet_Text_Rendering.md) |
 
 本章学习目标：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：已深读 45，结构化草稿 12，其他生成/未知 2
+- 整理质量：已深读 48，结构化草稿 9，其他生成/未知 2
 
 高频辅助技术：
 
@@ -118,7 +118,7 @@
 | #229 UI Test 5 / 科幻 HUD 组件实验 shader | 4 | 参考 | HUD 可以拆成许多小型 SDF UI 函数，再由 overlay 函数统一合成。；3D UI 元件与 2D 线框叠加时，先渲染 raymarch 主体，再用屏幕空间 mask … |
 | #772 UI Test 4 / 纯 GLSL 的科幻 HUD 组件库式 shader | 4 | 核心 | 用 SDF 宏统一矩形、三角形、圆环和扇形，方便保持线宽一致。；七段数码管可以拆成可复用字符函数，适合 HUD、仪表盘和假数据界面。；UI 组件先各自返回距离，再在主函数中用 m… |
 | #523 TextCandy / 文字特效 shader | 4 | 核心 | 字母可用少量 SDF primitive 手写，适合 logo 和短词特效。；对 2D 字形 mask 做邻域差分可以得到伪法线，从而加立体光照。；把时间轴拆成阶段参数控制器，比… |
-| #890 Shadertext proportional spacing / 文字、UI 或交互游戏类 shader | 3 | 参考 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；Shader 内应用、小游戏、GUI 与文字系… |
+| #890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader | 3 | 参考 | 每个字符可以是一个距离函数，避免字体贴图和位图数据。；字符 advance width 独立控制，就能做 proportional spacing。；文本宏可以承载简单 mark… |
 
 ### 纹理、Cubemap、视频与外部媒体（8）
 
@@ -160,7 +160,7 @@
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #838 Input - Keyboard / Shadertoy 键盘输入纹理的最小可视化示例 | 1 | 教程 | 用 key code 作为 x 坐标、状态类型作为 y 坐标，可以直接读取键盘纹理。；当前状态、keypress 和 toggle 要分开读，适合不同交互语义。；对输入状态做可视… |
-| #819 Input - Mouse / Input - Mouse 相关的程序视觉效果 | 1 | 教程 | 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。；… |
+| #819 Input - Mouse / 最小 Shadertoy 鼠标输入语义教程 | 1 | 教程 | abs(iMouse.zw) 才是点击位置，符号位承载状态。；交互调试时，把输入点直接画出来比盲调参数可靠。；点到线段距离函数可复用到拖拽轨迹、选择框和手势可视化。；自动预览如果… |
 | #520 A quine / 在黑底左上角显示一大块细小灰白文字 | 3 | 案例 | 小字体可把每个字符压缩成 bitfield，片元着色时按局部像素坐标取 bit。；Quine 类 shader 的难点不在视觉，而在源码文本、编码表和绘制逻辑互相一致。；固定字符… |
 
 ### Bloom、景深、运动模糊、色调映射与风格化后期（3）
@@ -963,7 +963,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 
 **对照阅读**
 
-#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#890 Shadertext proportional spacing / 文字、UI 或交互游戏类 shader、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...
+#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...
 
 **边界与注意**
 
@@ -1153,7 +1153,7 @@ HUD 可以拆成许多小型 SDF UI 函数，再由 overlay 函数统一合成�
 
 **对照阅读**
 
-#890 Shadertext proportional spacing / 文字、UI 或交互游戏类 shader、#723 Procedural Swords / 完整的像素剑生成管线、#291 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh...、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...
+#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader、#723 Procedural Swords / 完整的像素剑生成管线、#291 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh...、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...
 
 **边界与注意**
 
@@ -1305,7 +1305,7 @@ Image pass 是一个 836 行的程序化 2D UI 绘制器。开头用 B()、Tri()
 
 **对照阅读**
 
-#986 Numbers / 程序化水体或海面效果、#886 Pangram / 文字、UI 或交互游戏类 shader、#998 Easy Text in Shaders / 文字、UI 或交互游戏类 shader、#819 Input - Mouse / Input - Mouse 相关的程序视觉效果
+#986 Numbers / 程序化水体或海面效果、#886 Pangram / 文字、UI 或交互游戏类 shader、#998 Easy Text in Shaders / 文字、UI 或交互游戏类 shader、#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器
 
 **边界与注意**
 
@@ -1579,7 +1579,7 @@ Easy Text in Shaders 是一个文字、UI 或交互游戏类 shader。代码结�
 
 **对照阅读**
 
-#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#819 Input - Mouse / Input - Mouse 相关的程序视觉效果、#948 font morph / 文字、UI 或交互游戏类 shader、#985 SDF Texture Font / 高价值的 SDF 字体参考
+#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#948 font morph / 文字、UI 或交互游戏类 shader、#985 SDF Texture Font / 高价值的 SDF 字体参考、#765 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader
 
 **边界与注意**
 
@@ -1708,27 +1708,27 @@ Easy Text in Shaders 是一个文字、UI 或交互游戏类 shader。代码结�
 
 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/鼠标、技术实现/音视频与输入/视频输入、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
-### #890 Shadertext proportional spacing / 文字、UI 或交互游戏类 shader
+### #890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader
 
 - 原站：https://www.shadertoy.com/view/4s3XDn
 - 深读：[doc](../../../deep-generated/shaders/4s3XDn-Shadertext_proportional_spacing.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 参考，优先级 90
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_proportional_shadertext_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、SDF 基元、布尔组合与 Raymarching、读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、抗锯齿、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Shadertext proportional spacing 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 AA、BB、CC、DD、EE 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个无纹理比例间距 SDF 字体 shader。它把每个字符写成返回笔画距离的函数，用宏把字符函数串成多行文本，并通过每个字符独立的 advance width 实现 proportional spacing；内联宏可切换粗体、斜体和 RGB 强调。渲染时当前像素只测试附近字符，把最近距离送入 smoothstep 得到抗锯齿笔画，鼠标按住时可查看距离场调试效果。 在学习地图里，它是“shader 内文本系统”的进阶案例：相比 bit-packed bitmap font，它更适合学习矢量字形、距离场笔画、排版光标和样式状态。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm。 - GLSL 行数：770 - GLSL 字节数：22358 - 主要函数名：AA, BB, CC, DD, EE, FF, GG, HH, II, JJ, KK, LL, MM, NN, OO, PP, QQ, RR, SS, TT, UU, VV, WW, XX, YY, ZZ, _00, _11, _22, _33, _44, _55, _66, _77, _88, _99, _i, _j, _l, _o, _u, aa, aa_old, aadd, and, bb, cc, clc - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 2 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 AA、BB、CC、DD、EE、FF 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/抗锯齿、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+源码开头用宏定义六行文本： 每个 a_、B_、_dot 都是宏，展开后调用对应字符距离函数并推进当前光标。BOLD、ITAL、RED、GREEN、BLUE 是内联 markup，会修改当前样式状态。 底层字形由大量函数组成，如 aa、bb、AA、_11、question 等。每个函数接收局部坐标 uv，返回到该字形笔画的距离。笔画主要由几类 primitive 组合： - line(uv,a,b)：直线段。 - _o、_u、_i、_j：复用的曲线/竖线/弯钩组件。 - length(vec2(...)) 与 min：组合多个笔画。 - atan 条件：裁剪部分圆弧，形成 S、C、问号等开放曲线。 比例间距由 ch(l,w) 和 hit 实现： cp 是当前光标位置，w 是字符 advance width。比如 i_、l_ 宽度 0.33，m_ 宽度 0.9，普通字母多为 0.7。hit 还能跳过离当前像素太远的字符函数，减少无意义计算。clc 把当前像素坐标转换到字符局部空间，并加入 uv.y*ital 形成斜体倾斜。 mainImage 根据鼠标状态实现缩放/平移预览：按住鼠标时 ms=1，会改变 scale 和 mouseOffs。然后把屏幕坐标转成文本坐标，按行号 lnr 选择展开 line1 到 line6。最终 x 是当前像素到最近字形笔画的距离，us 保存命中的样式颜色和粗细。 文字渲染使用： 其中 weight 受 us.w 控制，BOLD 会改变粗细；us.rgb 控制颜色。按住鼠标时还会显示距离场条纹，用于调试字形距离。
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。；技术实现/几何生成/SDF_Raymarching
+每个字符可以是一个距离函数，避免字体贴图和位图数据。；字符 advance width 独立控制，就能做 proportional spacing。；文本宏可以承载简单 markup，如颜色、粗体、斜体。；hit 先判断像素是否靠近当前字符，可减少长文本的计算成本。；鼠标触发距离场调试视图，是检查字形 SDF 的实用方法。
 
 **学习动作**
 
@@ -1742,13 +1742,9 @@ Shadertext proportional spacing 是一个文字、UI 或交互游戏类 shader�
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000122-4s3XDn-Shadertext_proportional_spacing/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 AA、BB、CC、DD、EE、FF 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/抗锯齿、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 源码展示文字中写了 feel free to use it，但没有看到正式许可证声明，复用仍需谨慎。
+- 字符函数很多，扩展到完整字体或中文不可行，适合作为小型 ASCII/debug 字体。
+- 宏式排版可读性强但工程化有限，动态字符串需要完全不同的数据路径。
 
 ### #986 Numbers / 程序化水体或海面效果
 
@@ -1780,7 +1776,7 @@ Numbers 是一个程序化水体或海面效果。代码结构属于 single imag
 
 **对照阅读**
 
-#886 Pangram / 文字、UI 或交互游戏类 shader、#819 Input - Mouse / Input - Mouse 相关的程序视觉效果、#890 Shadertext proportional spacing / 文字、UI 或交互游戏类 shader、#817 Input - Time / 以程序几何为核心的三维 shader
+#886 Pangram / 文字、UI 或交互游戏类 shader、#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader、#994 Sprite Sheet" Text Rendering / "Sprite Sheet" Text Rendering 是...、#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器
 
 **边界与注意**
 
@@ -1910,27 +1906,27 @@ Buffer A 负责 slider 管理。SLIDER_init 从上一帧第一个像素读取四
 - 画面高度依赖配色和构图，抽出单个函数并不能得到完整效果。
 - 大量 magic numbers 直接控制图形位置、速度和层数，参数化程度低。
 
-### #819 Input - Mouse / Input - Mouse 相关的程序视觉效果
+### #819 Input - Mouse / 最小 Shadertoy 鼠标输入语义教程
 
 - 原站：https://www.shadertoy.com/view/Mss3zH
 - 深读：[doc](../../../deep-generated/shaders/Mss3zH-Input_-_Mouse.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 教程，优先级 89
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_input_mouse_events_restricted_deep）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、鼠标、Value_Perlin_Simplex 噪声、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Input - Mouse 是一个Input - Mouse 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 audio / sound reactive。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 distanceToSegment、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个最小 Shadertoy 鼠标输入语义教程。它把 iMouse 归一化到屏幕坐标，用红点显示 iMouse.xy 的按住位置，用蓝点显示 abs(iMouse.zw) 的点击位置；鼠标按住时，在这两个点之间绘制黄色线段；发生点击时，在中心显示白色圆。它清楚展示了 iMouse 的坐标和状态位如何组合使用。 在学习地图里，它应该作为交互 shader 的基础入口。任何拖拽相机、绘图、参数调节、按钮点击或鼠标引力效果，都要先理解这四个分量。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：audio-reactive: audio / sound reactive。 - GLSL 行数：58 - GLSL 字节数：1853 - 主要函数名：distanceToSegment, mainImage - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 distanceToSegment、mainImage 的职责；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+源码注释直接说明了 Shadertoy 鼠标输入： - mouse.xy：最后一次按住按钮期间的鼠标位置。 - abs(mouse.zw)：最后一次点击时的鼠标位置。 - sign(mouse.z)：按钮是否处于按下状态。 - sign(mouse.w)：按钮是否发生点击。 主函数把像素坐标和 iMouse 都除以 iResolution.x，保持同一坐标空间： distanceToSegment(a,b,p) 是点到线段距离，用来画拖拽线段。当 m.z > 0.0 时，表示左键按住，代码会在 m.xy 和 abs(m.zw) 之间画黄色线： 当 m.w > 0.0 时，表示发生点击，代码会在屏幕中心画白色大圆。最后无论状态如何，它都会画两个小点： - 红点：m.xy，当前/最后按住位置。 - 蓝点：abs(m.zw)，最后点击位置。 使用 abs(m.zw) 是因为 Shadertoy 会用 z/w 的符号传递状态，位置本身取绝对值后才是坐标。
 
 **独特亮点**
 
-保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。；技术实现/几何生成/曲线_线段距离；技术实现/几何生成/SDF_Raymarching
+abs(iMouse.zw) 才是点击位置，符号位承载状态。；交互调试时，把输入点直接画出来比盲调参数可靠。；点到线段距离函数可复用到拖拽轨迹、选择框和手势可视化。；自动预览如果没有鼠标事件，应标注为交互依赖，避免误判黑屏。
 
 **学习动作**
 
@@ -1940,17 +1936,13 @@ Input - Mouse 是一个Input - Mouse 相关的程序视觉效果。代码结构�
 
 **对照阅读**
 
-#986 Numbers / 程序化水体或海面效果、#886 Pangram / 文字、UI 或交互游戏类 shader、#817 Input - Time / 以程序几何为核心的三维 shader、#890 Shadertext proportional spacing / 文字、UI 或交互游戏类 shader
+#986 Numbers / 程序化水体或海面效果、#886 Pangram / 文字、UI 或交互游戏类 shader、#817 Input - Time / 用 ShaderToy iDate.w 绘制真实模拟钟表的输入教程、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000129-Mss3zH-Input_-_Mouse/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 distanceToSegment、mainImage 的职责；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 作者源码声明为教育用途限制，不适合作为自由复用代码直接搬运。
+- 只演示左键鼠标语义，不覆盖多点触控、键盘或滚轮。
+- 默认静态缩略图信息很少，必须结合源码或交互预览学习。
 
 ### #886 Pangram / 文字、UI 或交互游戏类 shader
 
@@ -1982,7 +1974,7 @@ Pangram 是一个文字、UI 或交互游戏类 shader。代码结构属于 sing
 
 **对照阅读**
 
-#986 Numbers / 程序化水体或海面效果、#819 Input - Mouse / Input - Mouse 相关的程序视觉效果、#994 Sprite Sheet" Text Rendering / "Sprite Sheet" Text Rendering 是...、#890 Shadertext proportional spacing / 文字、UI 或交互游戏类 shader
+#986 Numbers / 程序化水体或海面效果、#994 Sprite Sheet" Text Rendering / "Sprite Sheet" Text Rendering 是...、#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader、#650 Relentless / 科幻高速 UI/场景 shader
 
 **边界与注意**
 
@@ -2062,7 +2054,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **对照阅读**
 
-#650 Relentless / 科幻高速 UI/场景 shader、#523 TextCandy / 文字特效 shader、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#986 Numbers / 程序化水体或海面效果
+#650 Relentless / 科幻高速 UI/场景 shader、#523 TextCandy / 文字特效 shader、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader
 
 **边界与注意**
 
@@ -2213,7 +2205,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **对照阅读**
 
-#765 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#986 Numbers / 程序化水体或海面效果、#886 Pangram / 文字、UI 或交互游戏类 shader、#666 The Typist / 紧凑的字符散景 shader
+#765 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader、#986 Numbers / 程序化水体或海面效果、#886 Pangram / 文字、UI 或交互游戏类 shader
 
 **边界与注意**
 
@@ -2300,27 +2292,27 @@ runes 是一个文字、UI 或交互游戏类 shader。代码结构属于 single
 
 补写时先打开本地 GLSL 和预览结果，重点 核对 Rune、ThickLine、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
-### #817 Input - Time / 以程序几何为核心的三维 shader
+### #817 Input - Time / 用 ShaderToy iDate.w 绘制真实模拟钟表的输入教程
 
 - 原站：https://www.shadertoy.com/view/lsXGz8
 - 深读：[doc](../../../deep-generated/shaders/lsXGz8-Input_-_Time.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 教程，优先级 88
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_input_time_watch_restricted_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Input - Time 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm、audio / sound reactive。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 hash3、line、mainImage、sdLine 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个用 ShaderToy iDate.w 绘制真实模拟钟表的输入教程。它把一天中的秒数拆成毫秒、秒、分、时，再把这些时间值映射到圆周角度；分钟刻度和整点刻度由角度重复函数生成，时针/分针/秒针由点到线段距离函数绘制，并用 fwidth 抗锯齿。它展示了真实时间输入、2D 极坐标和基础 UI 阴影如何结合。 在学习地图里，它是理解 iDate 的核心例子：当 shader 需要真实日期、时钟或日夜状态时，应使用 iDate，而不是只用 iTime。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；audio-reactive: audio / sound reactive。 - GLSL 行数：104 - GLSL 字节数：3892 - 主要函数名：hash3, line, mainImage, sdLine - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 2 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 hash3、line、mainImage、sdLine 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+源码开头有 iq 的教育用途限制说明，并列出其它输入教程。核心几何工具是 sdLine 和 line：sdLine 计算点到线段距离，line 用 smoothstep 和 fwidth 把距离变成抗锯齿线条，并支持颜色 alpha 混合。 时间读取在主函数开头： iDate.w 的小数部分是当前秒内进度，整数部分拆成秒、分、时。secs += smoothstep(...) 让秒针在每秒末尾有一点平滑推进，而不是完全离散跳变。 坐标用 min(iResolution.y,iResolution.x) 做 aspect-corrected 归一化，r=length(uv) 是表盘半径，a=atan(uv.y,uv.x)+pi 是角度。表盘边缘用 r-0.94 和 smoothstep 画出浅灰圆面与外圈阴影。 刻度通过角度重复生成： 60 等分生成分钟刻度，12 等分的 g 会加粗整点刻度。再用半径范围限制它只出现在表盘外圈。 三根指针都用同一个模式： 秒针是红色且较细，分针和时针是黑色更粗。每根指针先画带偏移的半透明黑色阴影，再画本体，因此缩略图有轻微浮起感。中心圆同样用半径差和 smoothstep 画出按钮和描边。 最后 hash3 给颜色加 1/255 级别的噪声，减少纯色背景的 banding。
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。；技术实现/几何生成/SDF_Raymarching
+iDate.w 适合真实时间，iTime 适合相对运行时间。；周期刻度可以用角度 fract 重复生成，不需要循环画 60 条线。；fwidth 能让线段和刻度在不同分辨率下保持清晰。；先画偏移阴影再画本体，是 2D UI 增加层次的低成本方法。
 
 **学习动作**
 
@@ -2330,17 +2322,13 @@ Input - Time 是一个以程序几何为核心的三维 shader。代码结构属
 
 **对照阅读**
 
-#819 Input - Mouse / Input - Mouse 相关的程序视觉效果、#986 Numbers / 程序化水体或海面效果、#886 Pangram / 文字、UI 或交互游戏类 shader、#890 Shadertext proportional spacing / 文字、UI 或交互游戏类 shader
+#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#986 Numbers / 程序化水体或海面效果、#819 Input - Mouse / 最小 Shadertoy 鼠标输入语义教程、#886 Pangram / 文字、UI 或交互游戏类 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000129-lsXGz8-Input_-_Time/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 hash3、line、mainImage、sdLine 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 作者源码声明为教育用途限制，不适合作为自由复用代码直接搬运。
+- 时针只使用整小时 hors/12，没有把分钟折算进小时角度，严格钟表可继续改进。
+- 它是输入 uniform 教程，不是完整 UI 组件库。
 
 ### #948 font morph / 文字、UI 或交互游戏类 shader
 

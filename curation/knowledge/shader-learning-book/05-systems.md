@@ -408,14 +408,14 @@
 | 994 | Sprite Sheet" Text Rendering / "Sprite Sheet" Text Rendering 是... | Shader 内应用、小游戏、GUI 与文字系统 | 1 | tutorial | 90 | [doc](../../deep-generated/shaders/XtfyRS-_Sprite_Sheet_Text_Rendering.md) |
 | 597 | Ascii Art / 经典 bitmap-to-ASCII shader | Shader 内应用、小游戏、GUI 与文字系统 | 2 | tutorial | 90 | [doc](../../deep-generated/shaders/lssGDj-Ascii_Art.md) |
 | 986 | Numbers / 程序化水体或海面效果 | Shader 内应用、小游戏、GUI 与文字系统 | 2 | tutorial | 90 | [doc](../../deep-generated/shaders/4sf3RN-Numbers.md) |
-| 890 | Shadertext proportional spacing / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 3 | reference | 90 | [doc](../../deep-generated/shaders/4s3XDn-Shadertext_proportional_spacing.md) |
+| 890 | Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader | Shader 内应用、小游戏、GUI 与文字系统 | 3 | reference | 90 | [doc](../../deep-generated/shaders/4s3XDn-Shadertext_proportional_spacing.md) |
 | 291 | glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh... | Shader 内应用、小游戏、GUI 与文字系统 | 4 | reference | 90 | [doc](../../deep-generated/shaders/XsVcDy-glyphspinner.md) |
 | 523 | TextCandy / 文字特效 shader | Shader 内应用、小游戏、GUI 与文字系统 | 4 | core | 90 | [doc](../../deep-generated/shaders/4sfGRH-TextCandy.md) |
-| 819 | Input - Mouse / Input - Mouse 相关的程序视觉效果 | Shader 内应用、小游戏、GUI 与文字系统 | 1 | tutorial | 89 | [doc](../../deep-generated/shaders/Mss3zH-Input_-_Mouse.md) |
+| 819 | Input - Mouse / 最小 Shadertoy 鼠标输入语义教程 | Shader 内应用、小游戏、GUI 与文字系统 | 1 | tutorial | 89 | [doc](../../deep-generated/shaders/Mss3zH-Input_-_Mouse.md) |
 | 886 | Pangram / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 2 | tutorial | 89 | [doc](../../deep-generated/shaders/XdXGRB-Pangram.md) |
 | 650 | Relentless / 科幻高速 UI/场景 shader | Shader 内应用、小游戏、GUI 与文字系统 | 3 | core | 89 | [doc](../../deep-generated/shaders/lss3WS-Relentless.md) |
 | 154 | Interactive thinks / 带内置滑杆的交互式体积噪声 shader | Shader 内应用、小游戏、GUI 与文字系统 | 4 | reference | 89 | [doc](../../deep-generated/shaders/Xt3SR4-Interactive_thinks.md) |
-| 817 | Input - Time / 以程序几何为核心的三维 shader | Shader 内应用、小游戏、GUI 与文字系统 | 1 | tutorial | 88 | [doc](../../deep-generated/shaders/lsXGz8-Input_-_Time.md) |
+| 817 | Input - Time / 用 ShaderToy iDate.w 绘制真实模拟钟表的输入教程 | Shader 内应用、小游戏、GUI 与文字系统 | 1 | tutorial | 88 | [doc](../../deep-generated/shaders/lsXGz8-Input_-_Time.md) |
 | 118 | Oblivion radar / 纯 2D 科幻雷达界面 | Shader 内应用、小游戏、GUI 与文字系统 | 2 | core | 88 | [doc](../../deep-generated/shaders/4s2SRt-Oblivion_radar.md) |
 | 166 | UI noise halo / UI 风格的噪声发光环 | Shader 内应用、小游戏、GUI 与文字系统 | 2 | core | 88 | [doc](../../deep-generated/shaders/3tBGRm-UI_noise_halo.md) |
 | 335 | quadtree 3 / 极短的 quadtree 可视化 shader | Shader 内应用、小游戏、GUI 与文字系统 | 2 | tutorial | 88 | [doc](../../deep-generated/shaders/lljSDy-quadtree_3.md) |

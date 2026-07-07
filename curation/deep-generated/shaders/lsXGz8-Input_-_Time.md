@@ -8,69 +8,83 @@ source_url: https://www.shadertoy.com/view/lsXGz8
 local_folder: assets/love-top-1000/000129-lsXGz8-Input_-_Time
 thumbnail: assets/love-top-1000/000129-lsXGz8-Input_-_Time/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/lsXGz8-Input_-_Time.md
+deep_status: reviewed_visual_and_code_input_time_watch_restricted_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Input - Time 主要归入 uncategorized: 未归类视觉效果。
+缩略图是一只简洁的模拟钟表：白色背景、浅灰表盘、黑色刻度、黑色时针和分针、红色秒针，并有轻微阴影和抖动颗粒。它不是三维场景，也不是音频响应，而是 ShaderToy `iDate` 时间输入的教学示例。
 
-原始标签包括：2d, time, clock, watch。
+这个 shader 的学习价值在于它区分了两种时间：`iTime` 是 shader 从启动到当前的运行时间，而 `iDate.w` 是一天中的真实秒数。钟表必须用真实时间，不能只用 `iTime`，否则页面刷新后就不是当前时间。
 
-原始描述线索：Simple realtime, real time, watch.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它适合放在“ShaderToy 输入 uniform”基础章节，和 `Input - Mouse`、keyboard、sound 等案例并列。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+源码开头有 iq 的教育用途限制说明，并列出其它输入教程。核心几何工具是 `sdLine` 和 `line`：`sdLine` 计算点到线段距离，`line` 用 `smoothstep` 和 `fwidth` 把距离变成抗锯齿线条，并支持颜色 alpha 混合。
 
-主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；audio-reactive: audio / sound reactive。
+时间读取在主函数开头：
 
-- GLSL 行数：104
-- GLSL 字节数：3892
-- 主要函数名：`hash3`, `line`, `mainImage`, `sdLine`
+```glsl
+float mils = fract(iDate.w);
+float secs = mod(floor(iDate.w), 60.0);
+float mins = mod(floor(iDate.w/60.0), 60.0);
+float hors = mod(floor(iDate.w/3600.0), 24.0);
+secs += smoothstep(0.9, 1.0, mils);
+```
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 0
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 2
-- lightingMentions: 0
-- derivativeMentions: 0
+`iDate.w` 的小数部分是当前秒内进度，整数部分拆成秒、分、时。`secs += smoothstep(...)` 让秒针在每秒末尾有一点平滑推进，而不是完全离散跳变。
 
-Pass 结构如下：
+坐标用 `min(iResolution.y,iResolution.x)` 做 aspect-corrected 归一化，`r=length(uv)` 是表盘半径，`a=atan(uv.y,uv.x)+pi` 是角度。表盘边缘用 `r-0.94` 和 `smoothstep` 画出浅灰圆面与外圈阴影。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | - |
+刻度通过角度重复生成：
+
+```glsl
+f = abs(2.0*fract(0.5 + a*60.0/kTau)-1.0);
+g = 1.0 - smoothstep(... a*12.0/kTau ...);
+```
+
+60 等分生成分钟刻度，12 等分的 `g` 会加粗整点刻度。再用半径范围限制它只出现在表盘外圈。
+
+三根指针都用同一个模式：
+
+```glsl
+dir = vec2(sin(kTau*value/period), cos(kTau*value/period));
+line(col, -dir*back, dir*front, uv, width, color);
+```
+
+秒针是红色且较细，分针和时针是黑色更粗。每根指针先画带偏移的半透明黑色阴影，再画本体，因此缩略图有轻微浮起感。中心圆同样用半径差和 `smoothstep` 画出按钮和描边。
+
+最后 `hash3` 给颜色加 `1/255` 级别的噪声，减少纯色背景的 banding。
 
 ## 重写简介
 
-Input - Time 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm、audio / sound reactive。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个用 ShaderToy `iDate.w` 绘制真实模拟钟表的输入教程。它把一天中的秒数拆成毫秒、秒、分、时，再把这些时间值映射到圆周角度；分钟刻度和整点刻度由角度重复函数生成，时针/分针/秒针由点到线段距离函数绘制，并用 `fwidth` 抗锯齿。它展示了真实时间输入、2D 极坐标和基础 UI 阴影如何结合。
+
+在学习地图里，它是理解 `iDate` 的核心例子：当 shader 需要真实日期、时钟或日夜状态时，应使用 `iDate`，而不是只用 `iTime`。
+
+## 教学拆解
+
+建议按五步读：
+
+1. 先读 `iDate.w` 拆秒、分、时的代码。
+2. 再读角度刻度生成。60 份和 12 份来自同一个 `fract` 周期函数。
+3. 再读 `sdLine` / `line`。指针本质上是有抗锯齿宽度的线段。
+4. 再读指针方向 `sin/cos(kTau*value/period)`。时间值如何变成角度在这里完成。
+5. 最后读阴影、中心圆和 dithering。它们把教学几何变成干净表盘。
+
+练习时可以改成 24 小时表盘、数字倒计时或太阳角度指示器，重点是保持 `iDate` 与 `iTime` 的语义区别。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- `iDate.w` 适合真实时间，`iTime` 适合相对运行时间。
+- 周期刻度可以用角度 `fract` 重复生成，不需要循环画 60 条线。
+- `fwidth` 能让线段和刻度在不同分辨率下保持清晰。
+- 先画偏移阴影再画本体，是 2D UI 增加层次的低成本方法。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000129-lsXGz8-Input_-_Time/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/lsXGz8-Input_-_Time.md`
-- Local folder: `assets/love-top-1000/000129-lsXGz8-Input_-_Time`
-- Thumbnail: `assets/love-top-1000/000129-lsXGz8-Input_-_Time/thumbnail.jpg`
+- 作者源码声明为教育用途限制，不适合作为自由复用代码直接搬运。
+- 时针只使用整小时 `hors/12`，没有把分钟折算进小时角度，严格钟表可继续改进。
+- 它是输入 uniform 教程，不是完整 UI 组件库。

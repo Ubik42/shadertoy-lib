@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T14:25:04.699Z",
+  "generated_at": "2026-07-07T14:28:31.753Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
   "counts": {
     "primary_visual": {
       "visual": 1000,
-      "visual.abstract-pattern": 148,
+      "visual.abstract-pattern": 147,
       "visual.abstract-pattern.fractal": 43,
       "visual.abstract-pattern.geometry-array": 51,
       "visual.abstract-pattern.glow-neon-abstract": 4,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
-      "visual.abstract-pattern.noise-texture": 19,
+      "visual.abstract-pattern.noise-texture": 18,
       "visual.abstract-pattern.tiling-voronoi": 26,
       "visual.cosmic-sci-fi": 113,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
@@ -44,9 +44,9 @@
       "visual.nature.water": 64,
       "visual.nature.water.ocean-sea": 59,
       "visual.nature.water.river-lake": 5,
-      "visual.organic-character": 120,
+      "visual.organic-character": 119,
       "visual.organic-character.cell-biological": 75,
-      "visual.organic-character.creature-animal": 14,
+      "visual.organic-character.creature-animal": 13,
       "visual.organic-character.human-face": 10,
       "visual.organic-character.skeleton-motion": 21,
       "visual.postprocess-media": 90,
@@ -56,60 +56,60 @@
       "visual.postprocess-media.crt-vhs-glitch": 8,
       "visual.postprocess-media.pixel-ascii-lofi": 16,
       "visual.postprocess-media.watercolor-sketch-stylization": 14,
-      "visual.ui-game-education": 174,
-      "visual.ui-game-education.font-text": 36,
+      "visual.ui-game-education": 176,
+      "visual.ui-game-education.font-text": 35,
       "visual.ui-game-education.game": 10,
       "visual.ui-game-education.icon-interface": 6,
-      "visual.ui-game-education.interaction-demo": 4,
-      "visual.ui-game-education.tutorial-reference": 118
+      "visual.ui-game-education.interaction-demo": 3,
+      "visual.ui-game-education.tutorial-reference": 122
     },
     "all_paths": {
-      "technique": 9239,
-      "technique.geometry": 1258,
+      "technique": 9247,
+      "technique.geometry": 1259,
       "technique.geometry.analytic-intersection": 165,
-      "technique.geometry.curve-segment": 141,
+      "technique.geometry.curve-segment": 144,
       "technique.geometry.heightfield": 83,
-      "technique.geometry.sdf-raymarching": 760,
+      "technique.geometry.sdf-raymarching": 758,
       "technique.geometry.two-d-sdf": 58,
       "technique.geometry.voxel-grid": 51,
-      "technique.media-input": 1296,
+      "technique.media-input": 1303,
       "technique.media-input.cubemap": 96,
-      "technique.media-input.keyboard": 87,
+      "technique.media-input.keyboard": 89,
       "technique.media-input.mic-webcam": 52,
-      "technique.media-input.mouse": 246,
-      "technique.media-input.music-fft": 210,
+      "technique.media-input.mouse": 248,
+      "technique.media-input.music-fft": 212,
       "technique.media-input.sound-pass": 43,
-      "technique.media-input.texture-sampling": 463,
+      "technique.media-input.texture-sampling": 464,
       "technique.media-input.video": 99,
-      "technique.postprocess": 855,
-      "technique.postprocess.antialiasing": 147,
+      "technique.postprocess": 857,
+      "technique.postprocess.antialiasing": 149,
       "technique.postprocess.bloom-glow": 205,
       "technique.postprocess.blur-gaussian-bokeh": 196,
       "technique.postprocess.chromatic-rgb-shift": 52,
       "technique.postprocess.crt-glitch-scanline": 35,
       "technique.postprocess.tonemapping": 220,
-      "technique.procedural-signal": 1419,
+      "technique.procedural-signal": 1413,
       "technique.procedural-signal.domain-warp": 41,
-      "technique.procedural-signal.fbm": 204,
+      "technique.procedural-signal.fbm": 202,
       "technique.procedural-signal.fractal-folding": 179,
-      "technique.procedural-signal.hash-random": 373,
-      "technique.procedural-signal.noise": 552,
+      "technique.procedural-signal.hash-random": 372,
+      "technique.procedural-signal.noise": 549,
       "technique.procedural-signal.voronoi-cellular": 70,
-      "technique.rendering-material": 1439,
-      "technique.rendering-material.normal-shadow-ao": 523,
+      "technique.rendering-material": 1440,
+      "technique.rendering-material.normal-shadow-ao": 524,
       "technique.rendering-material.path-tracing": 91,
       "technique.rendering-material.pbr-brdf": 63,
       "technique.rendering-material.reflection-refraction-fresnel": 323,
       "technique.rendering-material.subsurface-scattering": 54,
       "technique.rendering-material.volumetric-rendering": 385,
-      "technique.runtime": 2154,
+      "technique.runtime": 2157,
       "technique.runtime.audio-dependent": 136,
       "technique.runtime.complete-preview": 849,
       "technique.runtime.external-media": 517,
-      "technique.runtime.keyboard-mouse": 296,
+      "technique.runtime.keyboard-mouse": 298,
       "technique.runtime.missing-media": 76,
       "technique.runtime.permission-input": 1,
-      "technique.runtime.preview-issue": 46,
+      "technique.runtime.preview-issue": 47,
       "technique.runtime.visual-only": 75,
       "technique.runtime.volume-resource": 158,
       "technique.state-simulation": 818,
@@ -121,12 +121,12 @@
       "technique.state-simulation.reaction-diffusion": 10,
       "technique.state-simulation.temporal-accumulation": 99,
       "visual": 1000,
-      "visual.abstract-pattern": 148,
+      "visual.abstract-pattern": 147,
       "visual.abstract-pattern.fractal": 43,
       "visual.abstract-pattern.geometry-array": 51,
       "visual.abstract-pattern.glow-neon-abstract": 4,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
-      "visual.abstract-pattern.noise-texture": 19,
+      "visual.abstract-pattern.noise-texture": 18,
       "visual.abstract-pattern.tiling-voronoi": 26,
       "visual.cosmic-sci-fi": 113,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
@@ -158,9 +158,9 @@
       "visual.nature.water": 64,
       "visual.nature.water.ocean-sea": 59,
       "visual.nature.water.river-lake": 5,
-      "visual.organic-character": 120,
+      "visual.organic-character": 119,
       "visual.organic-character.cell-biological": 75,
-      "visual.organic-character.creature-animal": 14,
+      "visual.organic-character.creature-animal": 13,
       "visual.organic-character.human-face": 10,
       "visual.organic-character.skeleton-motion": 21,
       "visual.postprocess-media": 90,
@@ -170,12 +170,12 @@
       "visual.postprocess-media.crt-vhs-glitch": 8,
       "visual.postprocess-media.pixel-ascii-lofi": 16,
       "visual.postprocess-media.watercolor-sketch-stylization": 14,
-      "visual.ui-game-education": 174,
-      "visual.ui-game-education.font-text": 36,
+      "visual.ui-game-education": 176,
+      "visual.ui-game-education.font-text": 35,
       "visual.ui-game-education.game": 10,
       "visual.ui-game-education.icon-interface": 6,
-      "visual.ui-game-education.interaction-demo": 4,
-      "visual.ui-game-education.tutorial-reference": 118
+      "visual.ui-game-education.interaction-demo": 3,
+      "visual.ui-game-education.tutorial-reference": 122
     }
   },
   "records": [
@@ -64539,44 +64539,50 @@
     {
       "id": "Xd2XWR",
       "name": "Time Coordinates",
-      "zh_subtitle": "Time Coordinates 相关的程序视觉效果",
+      "zh_subtitle": "Doctor Who 风格的时间坐标线框 shader",
       "author": "burito",
       "likes": 139,
       "sequence": 738,
       "source_url": "https://www.shadertoy.com/view/Xd2XWR",
       "document_path": "curation/deep-generated/shaders/Xd2XWR-Time_Coordinates.md",
-      "primary_visual_path": "visual.organic-character.creature-animal",
-      "primary_visual_label_path": "主分类/生物与角色/动物_怪物",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
+        "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
-        "technique.procedural-signal.noise",
+        "technique.postprocess.antialiasing",
         "technique.runtime.complete-preview"
       ],
       "secondary_label_paths": [
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/后处理/抗锯齿",
         "技术实现/运行能力/可完整预览"
       ],
       "all_paths": [
+        "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
-        "technique.procedural-signal.noise",
+        "technique.postprocess.antialiasing",
         "technique.runtime.complete-preview",
-        "visual.organic-character.creature-animal"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.82,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 26,
+        "visual_score": 36,
         "matched_terms": [
-          "动物|怪物|生物角色|猫|蜗牛|creature|animal|dragon|fish|rabbit|fox|kitty|kitties|furball|snail",
+          "教程|课件|技法图鉴|函数|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "noise|simplex|perlin|value noise|噪声"
+          "segment|bezier|curve|line distance|线段距离|曲线",
+          "antialias|AA|FXAA|抗锯齿"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
-          "lighting-materials",
-          "texture-media"
+          "patterns-geometry",
+          "interaction-game-ui",
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "drwho",
@@ -64587,7 +64593,7 @@
         },
         "input_types": {},
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_drwho_time_coordinates_deep"
       }
     },
     {
@@ -71792,54 +71798,73 @@
     {
       "id": "lsXGz8",
       "name": "Input - Time",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "用 ShaderToy iDate.w 绘制真实模拟钟表的输入教程",
       "author": "iq",
       "likes": 129,
       "sequence": 817,
       "source_url": "https://www.shadertoy.com/view/lsXGz8",
       "document_path": "curation/deep-generated/shaders/lsXGz8-Input_-_Time.md",
-      "primary_visual_path": "visual.abstract-pattern.noise-texture",
-      "primary_visual_label_path": "主分类/抽象与图案/噪声纹理",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
-        "technique.geometry.sdf-raymarching",
-        "technique.procedural-signal.fbm",
+        "technique.geometry.curve-segment",
+        "technique.media-input.keyboard",
+        "technique.media-input.mouse",
+        "technique.media-input.music-fft",
+        "technique.postprocess.antialiasing",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
-        "technique.runtime.complete-preview"
+        "technique.rendering-material.normal-shadow-ao",
+        "technique.runtime.complete-preview",
+        "technique.runtime.keyboard-mouse"
       ],
       "secondary_label_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/fBM_多层噪声",
+        "技术实现/几何生成/曲线_线段距离",
+        "技术实现/音视频与输入/键盘",
+        "技术实现/音视频与输入/鼠标",
+        "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "all_paths": [
-        "technique.geometry.sdf-raymarching",
-        "technique.procedural-signal.fbm",
+        "technique.geometry.curve-segment",
+        "technique.media-input.keyboard",
+        "technique.media-input.mouse",
+        "technique.media-input.music-fft",
+        "technique.postprocess.antialiasing",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
+        "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
-        "visual.abstract-pattern.noise-texture"
+        "technique.runtime.keyboard-mouse",
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.68,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 16,
+        "visual_score": 36,
         "matched_terms": [
-          "噪声纹理|程序纹理|noise texture|procedural texture|fbm|domain warp",
-          "fbm|多层噪声|octave",
-          "topic:procedural-noise",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf",
+          "教程|课件|技法图鉴|函数|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
+          "music|FFT|spectrum|音频|频谱",
+          "topic:audio-sound",
+          "mouse|iMouse|鼠标",
+          "topic:interaction-game-ui",
           "hash|random|rand (|随机",
-          "noise|simplex|perlin|value noise|噪声"
+          "topic:procedural-noise",
+          "noise|simplex|perlin|value noise|噪声",
+          "keyboard|键盘",
+          "segment|bezier|curve|line distance|线段距离|曲线",
+          "antialias|AA|FXAA|抗锯齿",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
-          "raymarching-sdf",
+          "shader-fundamentals",
           "procedural-noise",
-          "lighting-materials",
           "audio-sound",
-          "texture-media"
+          "interaction-game-ui"
         ],
         "shadertoy_tags": [
           "2d",
@@ -71852,7 +71877,7 @@
         },
         "input_types": {},
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_input_time_watch_restricted_deep"
       }
     },
     {
@@ -71920,57 +71945,56 @@
     {
       "id": "Mss3zH",
       "name": "Input - Mouse",
-      "zh_subtitle": "Input - Mouse 相关的程序视觉效果",
+      "zh_subtitle": "最小 Shadertoy 鼠标输入语义教程",
       "author": "iq",
       "likes": 129,
       "sequence": 819,
       "source_url": "https://www.shadertoy.com/view/Mss3zH",
       "document_path": "curation/deep-generated/shaders/Mss3zH-Input_-_Mouse.md",
-      "primary_visual_path": "visual.ui-game-education.interaction-demo",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/交互演示",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.geometry.curve-segment",
-        "technique.geometry.sdf-raymarching",
+        "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.procedural-signal.noise",
+        "technique.media-input.music-fft",
         "technique.runtime.complete-preview",
-        "technique.runtime.keyboard-mouse"
+        "technique.runtime.keyboard-mouse",
+        "technique.runtime.preview-issue"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/曲线_线段距离",
-        "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖键盘_鼠标交互"
+        "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/运行能力/本地预览异常待排查"
       ],
       "all_paths": [
         "technique.geometry.curve-segment",
-        "technique.geometry.sdf-raymarching",
+        "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.procedural-signal.noise",
+        "technique.media-input.music-fft",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
-        "visual.ui-game-education.interaction-demo"
+        "technique.runtime.preview-issue",
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.66,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 15,
+        "visual_score": 36,
         "matched_terms": [
-          "交互演示|interactive|keyboard|mouse|input",
+          "教程|课件|技法图鉴|函数|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf",
-          "segment|bezier|curve|line distance|线段距离|曲线",
-          "noise|simplex|perlin|value noise|噪声"
+          "keyboard|键盘",
+          "music|FFT|spectrum|音频|频谱",
+          "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
-          "raymarching-sdf",
-          "lighting-materials",
-          "audio-sound",
-          "interaction-game-ui",
-          "texture-media"
+          "shader-fundamentals",
+          "interaction-game-ui"
         ],
         "shadertoy_tags": [
           "2d",
@@ -71981,7 +72005,7 @@
         },
         "input_types": {},
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_input_mouse_events_restricted_deep"
       }
     },
     {
@@ -78354,56 +78378,59 @@
     {
       "id": "4s3XDn",
       "name": "Shadertext proportional spacing",
-      "zh_subtitle": "文字、UI 或交互游戏类 shader",
+      "zh_subtitle": "无纹理比例间距 SDF 字体 shader",
       "author": "Andre",
       "likes": 122,
       "sequence": 890,
       "source_url": "https://www.shadertoy.com/view/4s3XDn",
       "document_path": "curation/deep-generated/shaders/4s3XDn-Shadertext_proportional_spacing.md",
-      "primary_visual_path": "visual.ui-game-education.font-text",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/字体_文字",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
+        "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
+        "technique.media-input.mouse",
+        "technique.media-input.texture-sampling",
         "technique.postprocess.antialiasing",
-        "technique.procedural-signal.fbm",
-        "technique.procedural-signal.hash-random",
-        "technique.procedural-signal.noise",
-        "technique.runtime.complete-preview"
+        "technique.runtime.complete-preview",
+        "technique.runtime.keyboard-mouse"
       ],
       "secondary_label_paths": [
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/音视频与输入/鼠标",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/抗锯齿",
-        "技术实现/程序信号/fBM_多层噪声",
-        "技术实现/程序信号/Hash_随机",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "all_paths": [
+        "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
+        "technique.media-input.mouse",
+        "technique.media-input.texture-sampling",
         "technique.postprocess.antialiasing",
-        "technique.procedural-signal.fbm",
-        "technique.procedural-signal.hash-random",
-        "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
-        "visual.ui-game-education.font-text"
+        "technique.runtime.keyboard-mouse",
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 32,
+        "visual_score": 36,
         "matched_terms": [
-          "字体|文字|font|text|alphabet|string|matrix rain|digital rain|代码雨|字符雨",
-          "fbm|多层噪声|octave",
-          "topic:procedural-noise",
+          "教程|课件|技法图鉴|函数|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
+          "mouse|iMouse|鼠标",
+          "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "hash|random|rand (|随机",
-          "noise|simplex|perlin|value noise|噪声",
+          "texture (|textureLod|纹理采样|贴图",
+          "topic:texture-media",
+          "segment|bezier|curve|line distance|线段距离|曲线",
           "antialias|AA|FXAA|抗锯齿"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
-          "procedural-noise",
-          "lighting-materials",
           "interaction-game-ui",
           "texture-media"
         ],
@@ -78418,7 +78445,7 @@
         },
         "input_types": {},
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_proportional_shadertext_deep"
       }
     },
     {

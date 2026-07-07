@@ -8,69 +8,86 @@ source_url: https://www.shadertoy.com/view/4s3XDn
 local_folder: assets/love-top-1000/000122-4s3XDn-Shadertext_proportional_spacing
 thumbnail: assets/love-top-1000/000122-4s3XDn-Shadertext_proportional_spacing/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/4s3XDn-Shadertext_proportional_spacing.md
+deep_status: reviewed_visual_and_code_proportional_shadertext_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Shadertext proportional spacing 主要归入 ui-text-game: 文字 / UI / 游戏。
+缩略图是白底灰黑文字排版，包含多行示例文本、小写字母、大写字母、数字和符号。局部有蓝、绿、红色强调，`free` 一词为斜体，`Shadertoy` 有加粗效果。它不是位图字体，而是用距离函数直接画出的无纹理矢量/SDF 字体。
 
-原始标签包括：2d, text, distance, font。
+这个 shader 和前面 8x12 bit-packed font 的区别很大：8x12 字体强调位数据压缩和像素风；这个条目强调每个字母用几何距离函数描述，且字符宽度不同，支持 proportional spacing。它更像在 fragment shader 中写一个极简文本排版和矢量字形系统。
 
-原始描述线索：Proportional spacing version of my shadertext shader https://www.shadertoy.com/view/lddXzM
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它适合放在“shader 内文字与 UI”章节。很多 shader 需要 debug 文本，但固定宽度像素字不够美观；这个案例说明可以用 SDF 字形、不同 advance width、颜色标记和斜体偏移做更高级的文本。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+源码开头用宏定义六行文本：
 
-主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm。
+```glsl
+#define line1 H_ e_ l_ l_ o_ _ BOLD S_ h_ ...
+#define line2 BLUE p_ r_ o_ p_ o_ r_ ...
+```
 
-- GLSL 行数：770
-- GLSL 字节数：22358
-- 主要函数名：`AA`, `BB`, `CC`, `DD`, `EE`, `FF`, `GG`, `HH`, `II`, `JJ`, `KK`, `LL`, `MM`, `NN`, `OO`, `PP`, `QQ`, `RR`, `SS`, `TT`, `UU`, `VV`, `WW`, `XX`, `YY`, `ZZ`, `_00`, `_11`, `_22`, `_33`, `_44`, `_55`, `_66`, `_77`, `_88`, `_99`, `_i`, `_j`, `_l`, `_o`, `_u`, `aa`, `aa_old`, `aadd`, `and`, `bb`, `cc`, `clc`
+每个 `a_`、`B_`、`_dot` 都是宏，展开后调用对应字符距离函数并推进当前光标。`BOLD`、`ITAL`、`RED`、`GREEN`、`BLUE` 是内联 markup，会修改当前样式状态。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 0
-- noiseMentions: 2
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+底层字形由大量函数组成，如 `aa`、`bb`、`AA`、`_11`、`question` 等。每个函数接收局部坐标 `uv`，返回到该字形笔画的距离。笔画主要由几类 primitive 组合：
 
-Pass 结构如下：
+- `line(uv,a,b)`：直线段。
+- `_o`、`_u`、`_i`、`_j`：复用的曲线/竖线/弯钩组件。
+- `length(vec2(...))` 与 `min`：组合多个笔画。
+- `atan` 条件：裁剪部分圆弧，形成 S、C、问号等开放曲线。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+比例间距由 `ch(l,w)` 和 `hit` 实现：
+
+```glsl
+bool hit(vec2 uv, inout float cp, float w, float px) {
+    return abs((cp += w) - uv.x) < w + .2;
+}
+#define ch(l,w) if(hit(uv,cp,w,px)) { x=min(x,l(clc(uv,cp,w,ital))); us=cur; }
+```
+
+`cp` 是当前光标位置，`w` 是字符 advance width。比如 `i_`、`l_` 宽度 0.33，`m_` 宽度 0.9，普通字母多为 0.7。`hit` 还能跳过离当前像素太远的字符函数，减少无意义计算。`clc` 把当前像素坐标转换到字符局部空间，并加入 `uv.y*ital` 形成斜体倾斜。
+
+`mainImage` 根据鼠标状态实现缩放/平移预览：按住鼠标时 `ms=1`，会改变 scale 和 `mouseOffs`。然后把屏幕坐标转成文本坐标，按行号 `lnr` 选择展开 `line1` 到 `line6`。最终 `x` 是当前像素到最近字形笔画的距离，`us` 保存命中的样式颜色和粗细。
+
+文字渲染使用：
+
+```glsl
+smoothstep(weight-px, weight+px, x)
+```
+
+其中 `weight` 受 `us.w` 控制，`BOLD` 会改变粗细；`us.rgb` 控制颜色。按住鼠标时还会显示距离场条纹，用于调试字形距离。
 
 ## 重写简介
 
-Shadertext proportional spacing 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个无纹理比例间距 SDF 字体 shader。它把每个字符写成返回笔画距离的函数，用宏把字符函数串成多行文本，并通过每个字符独立的 advance width 实现 proportional spacing；内联宏可切换粗体、斜体和 RGB 强调。渲染时当前像素只测试附近字符，把最近距离送入 `smoothstep` 得到抗锯齿笔画，鼠标按住时可查看距离场调试效果。
+
+在学习地图里，它是“shader 内文本系统”的进阶案例：相比 bit-packed bitmap font，它更适合学习矢量字形、距离场笔画、排版光标和样式状态。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `line1` 到 `line6`。宏文本如何像排版语言一样展开。
+2. 再读几个基础字形函数，如 `_o`、`_i`、`line`。理解笔画距离怎么组合。
+3. 再读 `ch(l,w)` 和 `hit`。比例间距和跳过远字符都在这里。
+4. 再读 `clc` 和 `ITAL`。斜体本质是 y 相关的 x 偏移。
+5. 再读 `BOLD` 和颜色宏。样式状态通过 `cur/us` 传递到最终渲染。
+6. 最后读 `smoothstep(weight-px, weight+px, x)`。距离场转文字边缘的关键在这里。
+
+练习时可以新增一个标点或图标函数；再给某个字符单独调宽度；最后把这套文本系统移到其它 shader 的 debug overlay 中，只保留需要的字符集。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 每个字符可以是一个距离函数，避免字体贴图和位图数据。
+- 字符 advance width 独立控制，就能做 proportional spacing。
+- 文本宏可以承载简单 markup，如颜色、粗体、斜体。
+- `hit` 先判断像素是否靠近当前字符，可减少长文本的计算成本。
+- 鼠标触发距离场调试视图，是检查字形 SDF 的实用方法。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000122-4s3XDn-Shadertext_proportional_spacing/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/4s3XDn-Shadertext_proportional_spacing.md`
-- Local folder: `assets/love-top-1000/000122-4s3XDn-Shadertext_proportional_spacing`
-- Thumbnail: `assets/love-top-1000/000122-4s3XDn-Shadertext_proportional_spacing/thumbnail.jpg`
+- 源码展示文字中写了 feel free to use it，但没有看到正式许可证声明，复用仍需谨慎。
+- 字符函数很多，扩展到完整字体或中文不可行，适合作为小型 ASCII/debug 字体。
+- 宏式排版可读性强但工程化有限，动态字符串需要完全不同的数据路径。
