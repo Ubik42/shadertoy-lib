@@ -57,8 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue_cc_by_nc_sa_3） | One Sample Blur 是一个利用硬件双线性过滤做 2x2 box blur 的教学 shader。它把采样点放在 texel 角点，让一次 texture sample 等价于四个邻居的平均，并通过 feedback buffe… | [doc](../../../deep-generated/shaders/MsdGD2-One_Sample_Blur.md) |
-| #899 Pixel Art Aesthetics / Pixel Art Aesthetics 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Pixel Art Aesthetics 是一个Pixel Art Aesthetics 相关的程序视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / material shading、tempo… | [doc](../../../deep-generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md) |
-| #860 Video Glitch / Video Glitch 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Video Glitch 是一个Video Glitch 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material sha… | [doc](../../../deep-generated/shaders/XtK3W3-Video_Glitch.md) |
 | #505 [SH16B]Escape / 高速隧道逃离场景 | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个高速隧道逃离场景。核心是先用 raymarch 生成带深度的 SDF 通道，再在后处理里根据深度做径向拖影，模拟飞速前进的压迫感。 | [doc](../../../deep-generated/shaders/4lcGWr-_SH16B_Escape.md) |
 | #513 edge glow / 视频后处理边缘发光 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个视频后处理边缘发光 shader。它对视频 luma 做 Sobel 梯度检测，再把梯度平方后的结果叠加到绿色和青色通道，形成动态 edge glow。 | [doc](../../../deep-generated/shaders/Mdf3zr-edge_glow.md) |
 | #514 mpeg artifacts / 视频故障后处理 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个视频故障后处理 shader。它用块级随机、通道错位、灰度/绿色污染和扫描线 mask，模拟 MPEG 压缩坏块和数字视频 glitch。 | [doc](../../../deep-generated/shaders/Md2GDw-mpeg_artifacts.md) |
@@ -71,23 +69,23 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：已深读 41，结构化草稿 2，其他生成/未知 4
+- 整理质量：已深读 43，结构化草稿 0，其他生成/未知 4
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 44 |
-| 技术实现/后处理/Blur_Gaussian_Bokeh | 28 |
+| 技术实现/后处理/Blur_Gaussian_Bokeh | 29 |
 | 技术实现/运行能力/依赖外部媒体 | 28 |
-| 技术实现/音视频与输入/纹理采样 | 24 |
+| 技术实现/音视频与输入/纹理采样 | 25 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 22 |
-| 技术实现/几何生成/SDF_Raymarching | 18 |
 | 技术实现/程序信号/Hash_随机 | 17 |
+| 技术实现/几何生成/SDF_Raymarching | 16 |
 | 技术实现/状态与模拟/多 Pass 管线 | 16 |
 | 技术实现/后处理/色散_RGB Shift | 14 |
+| 技术实现/渲染与材质/法线_阴影_AO | 13 |
 | 技术实现/音视频与输入/视频输入 | 13 |
-| 技术实现/渲染与材质/法线_阴影_AO | 12 |
 | 技术实现/音视频与输入/鼠标 | 12 |
 
 ## 技术簇与合并阅读
@@ -223,7 +221,7 @@
 
 **对照阅读**
 
-#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#820 VCR distortion / 单 pass 老录像带劣化滤镜、#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader
+#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#820 VCR distortion / 单 pass 老录像带劣化滤镜、#860 Video Glitch / 经典视频故障后处理 shader、#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader
 
 **边界与注意**
 
@@ -492,7 +490,7 @@ oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 R
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#899 Pixel Art Aesthetics / Pixel Art Aesthetics 相关的程序视觉效果、#724 Unstable Universe / 多 pass 后处理链条示例
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#724 Unstable Universe / 多 pass 后处理链条示例、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader
 
 **边界与注意**
 
@@ -606,7 +604,7 @@ Analytical Motionblur 3D 可作为“无需时间超采样的几何运动模糊�
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#899 Pixel Art Aesthetics / Pixel Art Aesthetics 相关的程序视觉效果、#505 [SH16B]Escape / 高速隧道逃离场景、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#505 [SH16B]Escape / 高速隧道逃离场景、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...
 
 **边界与注意**
 
@@ -758,7 +756,7 @@ CRT 效果应拆成曲率、vignette、RGB mask、chromatic aberration、scan/pu
 
 **对照阅读**
 
-#899 Pixel Art Aesthetics / Pixel Art Aesthetics 相关的程序视觉效果、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#505 [SH16B]Escape / 高速隧道逃离场景
+#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#899 Pixel Art Aesthetics / 把 3D 解析几何转译成手绘像素艺术的多 pass shader、#505 [SH16B]Escape / 高速隧道逃离场景
 
 **边界与注意**
 
@@ -948,7 +946,7 @@ noise(p) 从噪声纹理 iChannel1 采样，并用 iTime 滚动坐标制造时�
 
 **对照阅读**
 
-#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#580 Distorted TV / 电视故障后处理 shader、#514 mpeg artifacts / 视频故障后处理 shader、#860 Video Glitch / Video Glitch 相关的程序视觉效果
+#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#860 Video Glitch / 经典视频故障后处理 shader、#580 Distorted TV / 电视故障后处理 shader、#514 mpeg artifacts / 视频故障后处理 shader
 
 **边界与注意**
 
@@ -1183,27 +1181,27 @@ Buffer A 维护一个二维向量场，注释里可以看到 reverse advection�
 - 相机模型是简化版，没有真实光圈形状、遮挡、HDR bloom 或真实衍射。
 - 背景光线来自星芒函数累积，不适合直接作为真实摄影模拟结论。
 
-### #860 Video Glitch / Video Glitch 相关的程序视觉效果
+### #860 Video Glitch / 经典视频故障后处理 shader
 
 - 原站：https://www.shadertoy.com/view/XtK3W3
 - 深读：[doc](../../../deep-generated/shaders/XtK3W3-Video_Glitch.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 核心，优先级 91
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：纹理、Cubemap、视频与外部媒体、Hash、随机、噪声与 fBM、SDF_Raymarching、音乐 FFT、视频输入、色散_RGB Shift、CRT_Glitch_扫描线、fBM_多层噪声
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_video_glitch_rgb_shift_deep）
+- 技术标签：纹理、Cubemap、视频与外部媒体、Hash、随机、噪声与 fBM、纹理采样、视频输入、色散_RGB Shift、CRT_Glitch_扫描线、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input video 1；预览 完整可预览
 
 **为什么读它**
 
-Video Glitch 是一个Video Glitch 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、texture / media sampling。它还会采样 video 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage、mod289、permute、rand、snoise 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Video Glitch 是一个经典视频故障后处理 shader。它读取 video 输入，用按扫描线变化的 simplex noise 生成横向位移，再叠加随机行干扰、水平扫描线和红绿蓝通道错位。它的学习价值在于把 glitch 拆成可控的几层：线性撕裂、噪声干扰、暗线节奏和色彩通道偏移。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：109 - GLSL 字节数：3443 - 主要函数名：mainImage, mod289, permute, rand, snoise - bufferReads: 0 - textureSamples: 3 - loops: 0 - noiseMentions: 17 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:video /media/a/e81e818ac76a8983d746784b423178ee9f6cdcdf7f8e8d719341a6fe2d2ab303.webm | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、mod289、permute、rand、snoise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/视频输入 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是 single image pass，依赖一个本地 video 输入。源码内含 Ashima/Ian McEwan 的 2D simplex noise 实现，用来驱动每条扫描线的错位强度。 - GLSL 行数：109 - GLSL 字节数：3443 - 主要函数名：snoise, rand, mainImage, mod289, permute - 关键技术：视频采样、scanline displacement、simplex noise、RGB channel shift、水平线干扰、随机亮度噪声 ### 噪声不是作用在每个像素，而是作用在每条横线 主函数先用 uv.y 和时间采样 simplex noise。大尺度噪声负责偶发的大横向错位，小尺度噪声叠加细碎抖动。由于输入坐标主要依赖 uv.y，同一水平线上的像素会获得接近的 x 偏移，所以画面会出现电视故障中常见的横向撕裂。 这个点很关键：glitch 通常不是二维均匀扰动，而是按扫描线、块、帧段组织。 ### 位移采样 代码计算 xpos = uv.x - noise * noise * 0.25，用噪声平方增强强故障区域，再从视频纹理采样。噪声小的地方几乎不动，噪声大的地方会横向错出明显距离。 随后再把随机干扰混进颜色。干扰值以 uv.y * time 为输入，因此也偏向按行变化，而不是每个像素完全独立闪烁。 ### 水平线和 RGB shift 水平线效果很直接：每隔一定像素行，把颜色乘暗，且暗化强度随 glitch noise 增强。 RGB shift 则对绿色和蓝色通道进行二次采样： - 绿色从略向右偏移的位置取样，并和红色混合。 - 蓝色从…
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把外部纹理/音频/视频等输入当作可替换资源层。；Bloom、景深、运动模糊、色调映射与风格化后期：理解最终画面如何通过后处理获得摄影感、复古感或插画感。；技术实现/几何生成/SDF_Raymarching
+故障位移按 uv.y 组织，比全屏二维噪声更像视频信号问题。；对噪声平方可以让弱扰动保持稳定、强扰动更突出。；RGB shift 不一定要偏移所有通道，保留红通道能让人脸仍然可读。；水平线暗化最好随故障强度变化，避免成为静态条纹贴图。；视频类 shader 要把媒体输入视为核心资产，而不是可忽略依赖。
 
 **学习动作**
 
@@ -1213,39 +1211,35 @@ Video Glitch 是一个Video Glitch 相关的程序视觉效果。代码结构属
 
 **对照阅读**
 
-#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#820 VCR distortion / 单 pass 老录像带劣化滤镜、#580 Distorted TV / 电视故障后处理 shader
+#820 VCR distortion / 单 pass 老录像带劣化滤镜、#580 Distorted TV / 电视故障后处理 shader、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#862 liquid warp / 基于多层 domain warping 的液态抽象纹理 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000125-XtK3W3-Video_Glitch/thumbnail.jpg
+- 效果依赖 video 输入；没有视频时只能看到无意义采样或预览缺口。
+- 这是屏幕空间后处理，不理解视频内容，也不会跟踪物体边缘。
+- 所有故障都是横向线性撕裂，缺少块压缩、掉帧、色带和时间反馈。
 
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、mod289、permute、rand、snoise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/视频输入 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
-
-### #899 Pixel Art Aesthetics / Pixel Art Aesthetics 相关的程序视觉效果
+### #899 Pixel Art Aesthetics / 把 3D 解析几何转译成手绘像素艺术的多 pass shader
 
 - 原站：https://www.shadertoy.com/view/tt3yR2
 - 深读：[doc](../../../deep-generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：风格化插画、海报、笔触与非真实感渲染、多 Pass 管线、反馈 Buffer 与时间累积、大型场景组织、材质 ID、模块化与镜头、解析几何求交、曲线_线段距离、SDF_Raymarching、鼠标、Bloom_Glow
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_3d_to_pixel_art_crt_deep）
+- 技术标签：风格化插画、海报、笔触与非真实感渲染、多 Pass 管线、反馈 Buffer 与时间累积、大型场景组织、材质 ID、模块化与镜头、解析几何求交、曲线_线段距离、鼠标、抗锯齿、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
 
-Pixel Art Aesthetics 是一个Pixel Art Aesthetics 相关的程序视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / material shading、temporal feedback / accumulation、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 ACESFilm、IntersectCone、IntersectSphere、IntersectUnitCube、IntersectXUnitCylinder 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Pixel Art Aesthetics 是一个把 3D 解析几何转译成手绘像素艺术的多 pass shader。Buffer A 只负责求交并输出材质、亮度、抖动和高光数据；Buffer B 根据邻域和调色板规则生成像素描边、离散明暗和 Bayer 抖动；Image pass 再叠加扫描线和 RGB 荫罩。它是学习“风格化不是降分辨率，而是规则化美术判断”的好案例。
 
 **做法拆解**
 
-代码结构初判为 buffer + image，复杂度为 high。 主要技术归类为：lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter。 - GLSL 行数：428 - GLSL 字节数：14686 - 主要函数名：ACESFilm, IntersectCone, IntersectSphere, IntersectUnitCube, IntersectXUnitCylinder, SlotMask_PixelPerfect, curveScreen, discardCorners, getSample, getScanline, getScreenColour, getrendersample, mainImage, rotate - bufferReads: 11 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 1 - lightingMentions: 5 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer /media/previz/buffer01.png | 0:4dfGRr | | Buffer A | buffer | buffer_a.glsl | - | 0:4dXGR8 | | Common | common | co…
+这是 common + Buffer A + Buffer B + Image 的多 pass 管线。它没有外部媒体依赖，所有几何和像素风格都由程序生成。 - GLSL 行数：428 - GLSL 字节数：14686 - 主要函数名：IntersectUnitCube, IntersectSphere, IntersectXUnitCylinder, IntersectCone, getrendersample, SlotMask_PixelPerfect, getScreenColour, getScanline, ACESFilm, curveScreen - 关键技术：解析几何求交、低分辨率 G-buffer、调色板量化、Bayer dithering、像素描边、CRT 扫描线/荫罩 ### Common：固定低分辨率画布 Common 里定义 IRES = vec2(16, 9) * 5.0，也就是一个很低的内部渲染分辨率；TILES = 2.0 让四个形体以 2x2 方式排布。这个分辨率选择是像素风格的根基：后续每一步都围绕“低分辨率像素格”工作。 ### Buffer A：不是输出颜色，而是输出几何信息 Buffer A 做真正的 3D 解析求交。它为四种形体分别写了交点函数： - 单位立方体。 - 球体。 - x 方向圆柱。 - 圆锥。 鼠标控制旋转，射线命中后不直接输出最终颜色，而是输出一个四通道数据包： - x：材质 ID，决定走橙色系还是蓝色系。 - y：漫反射亮度。 - z：曲面是否需要抖动的强度。 - w：高光强度。 这一步很重要：它把 3D 渲染结果变成低分辨率的“美术决策输入”，而不是过…
 
 **独特亮点**
 
-用上一帧 buffer 做时间积累、反馈或稳定采样。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；Bloom、景深、运动模糊、色调映射与风格化后期：理解最终画面如何通过后处理获得摄影感、复古感或插画感。；技术实现/几何生成/解析几何求交
+风格化 pipeline 可以把“几何信息”和“美术映射”拆成两个 buffer。；像素艺术的关键是调色板、轮廓和明暗离散，不只是 low-res。；曲面和硬平面的着色规则应该不同。；邻域采样是做像素描边、内线和抗锯齿的核心工具。；CRT 后处理应放在最终 pass，便于独立开关和调参。
 
 **学习动作**
 
@@ -1259,13 +1253,9 @@ Pixel Art Aesthetics 是一个Pixel Art Aesthetics 相关的程序视觉效果�
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000122-tt3yR2-Pixel_Art_Aesthetics/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 ACESFilm、IntersectCone、IntersectSphere、IntersectUnitCube、IntersectXUnitCylinder、SlotMask_PixelPerfect 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 只处理孤立简单几何体，重叠物体、深度排序和内部轮廓还很有限。
+- 没有真实纹理或复杂材质，调色板规则较固定。
+- Bayer 抖动适合干净 demo，复杂表面可能需要噪声图案或手绘 normal map。
 
 ### #995 Simpler dither godrays / 单 pass、无 buffer 的屏幕空间 god rays 示例
 
@@ -1414,7 +1404,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#561 when voxels wed pixels / 把 SDF、体素 DDA 和图像排线结合的 shader、#899 Pixel Art Aesthetics / Pixel Art Aesthetics 相关的程序视觉效果、#44 Hex Glitch / 复杂的六边形故障/干扰 shader
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#561 when voxels wed pixels / 把 SDF、体素 DDA 和图像排线结合的 shader、#44 Hex Glitch / 复杂的六边形故障/干扰 shader、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理
 
 **边界与注意**
 
@@ -1682,7 +1672,7 @@ TV glitch 可拆成可开关的 vertical jerk、movement、static、scanline、R
 
 **对照阅读**
 
-#820 VCR distortion / 单 pass 老录像带劣化滤镜、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#860 Video Glitch / Video Glitch 相关的程序视觉效果、#514 mpeg artifacts / 视频故障后处理 shader
+#820 VCR distortion / 单 pass 老录像带劣化滤镜、#860 Video Glitch / 经典视频故障后处理 shader、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#514 mpeg artifacts / 视频故障后处理 shader
 
 **边界与注意**
 
@@ -1720,7 +1710,7 @@ noise 是简单 value noise。map(vec2 p, float offset) 先用正弦扰动坐标
 
 **对照阅读**
 
-#820 VCR distortion / 单 pass 老录像带劣化滤镜、#860 Video Glitch / Video Glitch 相关的程序视觉效果、#580 Distorted TV / 电视故障后处理 shader、#514 mpeg artifacts / 视频故障后处理 shader
+#820 VCR distortion / 单 pass 老录像带劣化滤镜、#860 Video Glitch / 经典视频故障后处理 shader、#580 Distorted TV / 电视故障后处理 shader、#514 mpeg artifacts / 视频故障后处理 shader
 
 **边界与注意**
 
@@ -1758,7 +1748,7 @@ noise 是简单 value noise。map(vec2 p, float offset) 先用正弦扰动坐标
 
 **对照阅读**
 
-#820 VCR distortion / 单 pass 老录像带劣化滤镜、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#580 Distorted TV / 电视故障后处理 shader、#860 Video Glitch / Video Glitch 相关的程序视觉效果
+#820 VCR distortion / 单 pass 老录像带劣化滤镜、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#860 Video Glitch / 经典视频故障后处理 shader、#580 Distorted TV / 电视故障后处理 shader
 
 **边界与注意**
 
@@ -1837,7 +1827,7 @@ domain warping 的核心是用噪声结果偏移下一次噪声采样坐标。�
 
 **对照阅读**
 
-#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#820 VCR distortion / 单 pass 老录像带劣化滤镜、#860 Video Glitch / Video Glitch 相关的程序视觉效果、#580 Distorted TV / 电视故障后处理 shader
+#860 Video Glitch / 经典视频故障后处理 shader、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#820 VCR distortion / 单 pass 老录像带劣化滤镜、#580 Distorted TV / 电视故障后处理 shader
 
 **边界与注意**
 

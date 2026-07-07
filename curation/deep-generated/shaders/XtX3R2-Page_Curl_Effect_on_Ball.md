@@ -8,68 +8,93 @@ source_url: https://www.shadertoy.com/view/XtX3R2
 local_folder: assets/love-top-1000/000121-XtX3R2-Page_Curl_Effect_on_Ball
 thumbnail: assets/love-top-1000/000121-XtX3R2-Page_Curl_Effect_on_Ball/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_page_curl_on_displaced_sphere_deep
 draft_source: curation/generated/shaders/XtX3R2-Page_Curl_Effect_on_Ball.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Page Curl Effect on Ball 主要归入 postprocess-image: 后处理 / 图像滤镜。
+画面是一颗带环境反射/折射的球体，球面上像贴了一张正在卷起的页面：白色纸面从球体上掀开，露出下方纹理，边缘有阴影和背面灰色。它不是普通 2D page curl，也不是普通玻璃球，而是把 2D 卷页效果作为球体位移和材质的一部分。
+
+这个案例适合学习“2D 图像变形如何驱动 3D SDF 物体”：先在平面 UV 上计算卷页颜色，再把颜色转换成球面 displacement，最后用 raymarch、cubemap 反射折射和光照把它渲染成三维物体。
 
 原始标签包括：curl, effect, ball, page。
 
-原始描述线索：Page Curl Effect from shader https://www.shadertoy.com/view/XlX3RS displaced on Ball Mouse control activated a liitle bit slow for the moment
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索：Page Curl Effect from shader ... displaced on Ball；Mouse control activated。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
-
-主要技术归类为：raymarching: raymarching / sphere tracing；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+这是 single image pass，依赖一个 cubemap 和两张 2D texture。源码注释声明为 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，学习分析时需要保留归因和非商业限制意识。
 
 - GLSL 行数：331
 - GLSL 字节数：10123
-- 主要函数名：`antiAlias`, `backside`, `calcAO`, `calcNormal`, `displacement`, `distanceToEdge`, `effect`, `hitPoint`, `mainImage`, `map`, `march`, `obox`, `osphere`, `seeThrough`, `seeThroughWithShadow`, `softshadow`
+- 主要函数名：`effect`, `hitPoint`, `antiAlias`, `distanceToEdge`, `seeThrough`, `seeThroughWithShadow`, `backside`, `displacement`, `map`, `march`, `calcNormal`, `calcAO`, `softshadow`, `mainImage`
+- 关键技术：2D page curl、圆柱卷页模型、纹理采样、SDF sphere displacement、raymarch、cubemap reflection/refraction、AO 和 soft shadow
 
-- bufferReads: 0
-- textureSamples: 9
-- loops: 3
-- noiseMentions: 0
-- raymarchMentions: 2
-- sdfMentions: 9
-- lightingMentions: 11
-- derivativeMentions: 0
+### 2D 卷页模型
 
-Pass 结构如下：
+`effect(uv)` 是从 2D page curl 逻辑开始的。它先把输入 uv 缩小并移到 0 到 1 附近，再根据时间或鼠标计算 `curlExtent`。卷页本质上被建模为一个圆柱：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 1:texture /media/a/52d2a8f514c4fd2d9866587f4d7b2a5bfa1a11a0e772077d7682deb8b3b517e5.jpg<br>2:texture /media/a/92d7758c402f0927011ca8d0a7e40251439fba3a1dac26f5b8b62026323501aa.jpg<br>0:cubemap /media/a/793a105653fbdadabdc1325ca08675e1ce48ae5f12e37973829c87bea4be3232.png | 0:4dfGRr |
+- `amount` 控制卷起程度。
+- `cylinderCenter` 控制卷页圆柱中心。
+- `cylinderAngle` 控制页面绕圆柱转过的角度。
+- `cylinderRadius` 是固定半径。
+
+代码通过旋转矩阵把页面坐标转到卷页局部空间，判断当前点位于平面区域、卷曲区域、背面、透视区域还是背景区域。
+
+### 正面、背面、透视和阴影
+
+卷页区域有几种分支：
+
+- `seeThrough`：页面卷走后看到背景或原纹理。
+- `seeThroughWithShadow`：页面边缘越靠近越压暗，模拟投影。
+- `backside`：采样纸面纹理后转成偏灰背面，并按弯曲位置增加亮度。
+- `antiAlias`：在纸边和卷曲边缘混合颜色，避免硬断裂。
+
+这些函数共同解决了 page curl 最难的地方：纸面不是简单 UV 偏移，还要区分正面、背面、被遮挡区域和边缘阴影。
+
+### 把 2D 效果接到 3D 球体上
+
+`displacement(p)` 用球体表面位置的 xz 作为 2D uv 输入 `effect`，得到卷页颜色。然后它把颜色亮度压成一个位移值，返回“距离位移 + 材质颜色”。
+
+`map(p)` 里先调用 displacement，再用位移值改变球体半径。也就是说，页面卷曲不是只贴在球面上的颜色，它还会影响 SDF 表面距离，让球上出现隆起、掀起和纸边形体。
+
+### Raymarch 和玻璃感
+
+`march` 最多走 60 步，沿 SDF 找球面交点。命中后：
+
+- `calcNormal` 对 `map` 做差分，得到带卷页位移的法线。
+- `calcAO` 采样法线方向估计环境遮蔽。
+- `softshadow` 沿光线采样 SDF 估计阴影。
+- 反射和折射都从 cubemap 采样，制造玻璃/湿润球体感。
+- 最终颜色在 cubemap 光照结果和 `map(p).yzw` 的卷页/纹理颜色之间混合。
+
+视觉上，白色卷起纸面、球体环境反射和底层纹理混在一起，就是这两套材质合成的结果。
 
 ## 重写简介
 
-Page Curl Effect on Ball 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、texture / media sampling。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Page Curl Effect on Ball 是一个把 2D 卷页算法嵌入 3D SDF 球体的 shader。它先用圆柱模型计算页面正面、背面、透视、边缘阴影和抗锯齿，再把这个 2D 结果作为球面位移和材质输入，最后通过 raymarch、cubemap 反射折射、AO 和软阴影渲染成卷页球。它的独特之处在于把“图像变形”提升成了“几何表面变形”。
+
+## 教学拆解
+
+1. 先在 2D UV 空间实现可独立运行的 page curl。
+2. 用圆柱参数描述卷曲程度、中心、角度和半径。
+3. 明确区分正面、背面、透视背景、纸边和阴影区域。
+4. 把 2D 卷页颜色转换成 displacement 值。
+5. 在 SDF `map` 中用 displacement 改变球体距离。
+6. 用 cubemap 反射/折射和 AO/soft shadow 强化三维材质感。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 2D 变形算法可以作为 3D SDF 的材质和位移输入。
+- Page curl 的核心是圆柱局部坐标，而不是简单旋转 UV。
+- 纸张背面、透视区域和边缘抗锯齿要分开处理。
+- 对 SDF 位移表面，法线必须从最终 `map` 差分得到。
+- cubemap 反射折射能快速给抽象 SDF 物体增加环境质感。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000121-XtX3R2-Page_Curl_Effect_on_Ball/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/XtX3R2-Page_Curl_Effect_on_Ball.md`
-- Local folder: `assets/love-top-1000/000121-XtX3R2-Page_Curl_Effect_on_Ball`
-- Thumbnail: `assets/love-top-1000/000121-XtX3R2-Page_Curl_Effect_on_Ball/thumbnail.jpg`
+- 依赖 cubemap 和两张纹理，资源替换会明显改变效果。
+- 球体位移来自颜色亮度，不是物理纸张厚度模拟。
+- march 精度和 normal epsilon 较粗，细纸边在近景下可能不够稳定。
+- 代码把 2D page curl、SDF、材质和光照写在一个 pass 中，可读性和复用性有限。

@@ -369,10 +369,10 @@
 | 211 | Bokeh disc / 圆盘 bokeh 后处理 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | tutorial | 91 | [doc](../../deep-generated/shaders/4d2Xzw-Bokeh_disc.md) |
 | 302 | Palette Dithering Test / C64 调色板抖动实验 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | core | 91 | [doc](../../deep-generated/shaders/MtjGRd-Palette_Dithering_Test.md) |
 | 638 | Camera Obsession #1 / 相机景深与衍射星芒粒子 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | tutorial | 91 | [doc](../../deep-generated/shaders/MssXDn-Camera_Obsession_1.md) |
-| 860 | Video Glitch / Video Glitch 相关的程序视觉效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | core | 91 | [doc](../../deep-generated/shaders/XtK3W3-Video_Glitch.md) |
+| 860 | Video Glitch / 经典视频故障后处理 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | core | 91 | [doc](../../deep-generated/shaders/XtK3W3-Video_Glitch.md) |
 | 995 | Simpler dither godrays / 单 pass、无 buffer 的屏幕空间 god rays 示例 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | tutorial | 91 | [doc](../../deep-generated/shaders/ltsyWl-Simpler_dither_godrays.md) |
 | 267 | Anisotropic Blur Image Warp / 由向量场驱动的各向异性图像模糊/扭曲 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | advanced | 91 | [doc](../../deep-generated/shaders/ldcSDB-Anisotropic_Blur_Image_Warp.md) |
-| 899 | Pixel Art Aesthetics / Pixel Art Aesthetics 相关的程序视觉效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | core | 91 | [doc](../../deep-generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md) |
+| 899 | Pixel Art Aesthetics / 把 3D 解析几何转译成手绘像素艺术的多 pass shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | core | 91 | [doc](../../deep-generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md) |
 | 218 | Lens Flare Example / 可复用的程序化镜头光斑 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | reference | 90 | [doc](../../deep-generated/shaders/4sX3Rs-Lens_Flare_Example.md) |
 | 680 | Radial Blur / 经典径向模糊 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | tutorial | 90 | [doc](../../deep-generated/shaders/4sfGRn-Radial_Blur.md) |
 | 801 | Light rays / 非常干净的 2D light rays 函数样本 | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | tutorial | 90 | [doc](../../deep-generated/shaders/lljGDt-Light_rays.md) |

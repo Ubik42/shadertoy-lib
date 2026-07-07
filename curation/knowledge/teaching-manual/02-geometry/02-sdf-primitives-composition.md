@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：已深读 78，结构化草稿 8，其他生成/未知 5
+- 整理质量：已深读 79，结构化草稿 7，其他生成/未知 5
 
 高频辅助技术：
 
@@ -80,8 +80,8 @@
 | 技术实现/几何生成/SDF_Raymarching | 91 |
 | 技术实现/运行能力/可完整预览 | 86 |
 | 技术实现/渲染与材质/法线_阴影_AO | 80 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 47 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 39 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 48 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 38 |
 | 技术实现/运行能力/依赖外部媒体 | 37 |
 | 技术实现/音视频与输入/纹理采样 | 35 |
 | 技术实现/渲染与材质/体积渲染 | 31 |
@@ -246,13 +246,13 @@
 
 ### 纹理、Cubemap、视频与外部媒体（3）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/音视频与输入/纹理采样。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #647 Entangled Vines / Log-bisection 藤蔓穿行 shader | 4 | 核心 | 对交错细管结构，普通 sphere tracing 容易慢；log-bisection 可以作为薄结构命中优化参考。；三个正交平面的重复圆柱相互 smooth min，可以快速搭… |
 | #408 Steel Lattice / raymarched 钢铁晶格通道 | 4 | 核心 | length(p.xy/yz/xz) 的组合能快速构造三轴管线晶格。；三向投影纹理适合无 UV 的 SDF 金属表面。；曲率可用于控制磨损、热光或边缘反射强度。；黑体色板能把灰度… |
-| #909 Page Curl Effect on Ball / 图像后处理或屏幕滤镜效果 | 3 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；把外部纹理/音频/视频等输入当作可替换资源层。；SDF 基元、布尔组合与 Raymarching：理解距离函数… |
+| #909 Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader | 3 | 核心 | 2D 变形算法可以作为 3D SDF 的材质和位移输入。；Page curl 的核心是圆柱局部坐标，而不是简单旋转 UV。；纸张背面、透视区域和边缘抗锯齿要分开处理。；对 SDF… |
 
 ### 反射、折射、Fresnel 与玻璃/水/晶体（2）
 
@@ -1375,7 +1375,7 @@ metaballs 的 field 函数要关注导数连续性，quintic 比 cubic 更适合
 
 **对照阅读**
 
-#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#909 Page Curl Effect on Ball / 图像后处理或屏幕滤镜效果、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#783 GCLH [Commented] / 以程序几何为核心的三维 shader
+#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#909 Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#783 GCLH [Commented] / 以程序几何为核心的三维 shader
 
 **边界与注意**
 
@@ -1826,7 +1826,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 
 **对照阅读**
 
-#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#825 [SH18] Rabbit Character / 用 SDF 平滑布尔组合搭出来的卡通角色 shader、#340 Bender / 教育用途的 SDF 卡通角色建模示例、#247 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader
+#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#825 [SH18] Rabbit Character / 用 SDF 平滑布尔组合搭出来的卡通角色 shader、#909 Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader、#340 Bender / 教育用途的 SDF 卡通角色建模示例
 
 **边界与注意**
 
@@ -2717,27 +2717,27 @@ length(vec2(baseDistance, patternField))-radius 可以把几何外形和程序�
 - torus 内部是抽象建模，没有实体厚度或真实材质参数。
 - 软阴影函数存在但当前主体视觉更多依赖直接光和 Fresnel。
 
-### #909 Page Curl Effect on Ball / 图像后处理或屏幕滤镜效果
+### #909 Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader
 
 - 原站：https://www.shadertoy.com/view/XtX3R2
 - 深读：[doc](../../../deep-generated/shaders/XtX3R2-Page_Curl_Effect_on_Ball.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、鼠标、音乐 FFT、纹理采样
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_page_curl_on_displaced_sphere_deep）
+- 技术标签：纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、鼠标、纹理采样、抗锯齿
 - Pass/Input：pass image 1；input texture 2，cubemap 1；预览 完整可预览
 
 **为什么读它**
 
-Page Curl Effect on Ball 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、texture / media sampling。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 antiAlias、backside、calcAO、calcNormal、displacement 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Page Curl Effect on Ball 是一个把 2D 卷页算法嵌入 3D SDF 球体的 shader。它先用圆柱模型计算页面正面、背面、透视、边缘阴影和抗锯齿，再把这个 2D 结果作为球面位移和材质输入，最后通过 raymarch、cubemap 反射折射、AO 和软阴影渲染成卷页球。它的独特之处在于把“图像变形”提升成了“几何表面变形”。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：331 - GLSL 字节数：10123 - 主要函数名：antiAlias, backside, calcAO, calcNormal, displacement, distanceToEdge, effect, hitPoint, mainImage, map, march, obox, osphere, seeThrough, seeThroughWithShadow, softshadow - bufferReads: 0 - textureSamples: 9 - loops: 3 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 9 - lightingMentions: 11 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 1:texture /media/a/52d2a8f514c4fd2d9866587f4d7b2a5bfa1a11a0e772077d7682deb8b3b517e5.jpg<br>2:texture /media/a/92d7758c402f0927011ca8d0a7e40251439fba3a1dac26f5b8b6202632350…
+这是 single image pass，依赖一个 cubemap 和两张 2D texture。源码注释声明为 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，学习分析时需要保留归因和非商业限制意识。 - GLSL 行数：331 - GLSL 字节数：10123 - 主要函数名：effect, hitPoint, antiAlias, distanceToEdge, seeThrough, seeThroughWithShadow, backside, displacement, map, march, calcNormal, calcAO, softshadow, mainImage - 关键技术：2D page curl、圆柱卷页模型、纹理采样、SDF sphere displacement、raymarch、cubemap reflection/refraction、AO 和 soft shadow ### 2D 卷页模型 effect(uv) 是从 2D page curl 逻辑开始的。它先把输入 uv 缩小并移到 0 到 1 附近，再根据时间或鼠标计算 curlExtent。卷页本质上被建模为一个圆柱： - amount 控制卷起程度。 - cylinderCenter 控制卷页圆柱中心。 - cylinderAngle 控制页面绕圆柱转过的角度。 - cylinderRadius 是固定半径。 代码通过旋转矩阵把页面坐标转到卷页局部空间，判断当前点位于平面区域、卷曲区域、背面、透视区域还是背景区域。 ### 正面、背面、透视和阴影 卷…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；把外部纹理/音频/视频等输入当作可替换资源层。；SDF 基元、布尔组合与 Raymarching：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。；技术实现/几何生成/SDF_Raymarching
+2D 变形算法可以作为 3D SDF 的材质和位移输入。；Page curl 的核心是圆柱局部坐标，而不是简单旋转 UV。；纸张背面、透视区域和边缘抗锯齿要分开处理。；对 SDF 位移表面，法线必须从最终 map 差分得到。；cubemap 反射折射能快速给抽象 SDF 物体增加环境质感。
 
 **学习动作**
 
@@ -2751,13 +2751,9 @@ Page Curl Effect on Ball 是一个图像后处理或屏幕滤镜效果。代码�
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000121-XtX3R2-Page_Curl_Effect_on_Ball/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 antiAlias、backside、calcAO、calcNormal、displacement、distanceToEdge 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 依赖 cubemap 和两张纹理，资源替换会明显改变效果。
+- 球体位移来自颜色亮度，不是物理纸张厚度模拟。
+- march 精度和 normal epsilon 较粗，细纸边在近景下可能不够稳定。
 
 ### #976 Oldschool Tube / 以程序几何为核心的三维 shader
 
@@ -3599,7 +3595,7 @@ Ray Marching Experiment 43 是一个以程序几何为核心的三维 shader。�
 
 **对照阅读**
 
-#909 Page Curl Effect on Ball / 图像后处理或屏幕滤镜效果、#261 Danger Noodle / 纯 SDF 建模的近景蛇头 shader、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#708 Mike / 高质量的 SDF 角色建模案例
+#909 Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader、#261 Danger Noodle / 纯 SDF 建模的近景蛇头 shader、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#708 Mike / 高质量的 SDF 角色建模案例
 
 **边界与注意**
 

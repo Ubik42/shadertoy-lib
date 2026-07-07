@@ -47,7 +47,7 @@
 ### 横向比较顺序
 
 - 2D 形状函数、mask 与抗锯齿：20 个。先读 #465 Painting with Code Demo / 纯 2D 程序绘画 demo、#217 Power (Chainsaw Man) / 用 2D SDF 分层绘制的 Power 角色肖像 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 地形、山谷、沙漠与自然场景：4 个。先读 #763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#851 Ohanami Stipple / 程序化自然地形或植被场景、#308 Giant Ventifacts Of Calientis V / 一幅程序化科幻沙漠插画，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 地形、山谷、沙漠与自然场景：4 个。先读 #763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#308 Giant Ventifacts Of Calientis V / 一幅程序化科幻沙漠插画，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - SDF 基元、布尔组合与 Raymarching：4 个。先读 #169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#780 deadly_halftones / 以程序几何为核心的三维 shader、#926 [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Bloom、景深、运动模糊、色调映射与风格化后期：3 个。先读 #957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#124 Noise Contour / 多 pass 非真实感轮廓渲染、#45 notebook drawings / 视频到手绘笔记本风格的后处理 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 多 Pass 管线、反馈 Buffer 与时间累积：2 个。先读 #961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例、#452 Waterfall - Procedural GFX / 用 SDF 和渐进采样重现 Escher《Waterfall》...，比较它们的几何入口、材质项、pass 分工和性能取舍。
@@ -56,11 +56,9 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #851 Ohanami Stipple / 程序化自然地形或植被场景 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Ohanami Stipple 是一个程序化自然地形或植被场景。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、proced… | [doc](../../../deep-generated/shaders/4tVcWR-Ohanami_Stipple.md) |
 | #45 notebook drawings / 视频到手绘笔记本风格的后处理 shader | 生成记录，待确认深度（reviewed_code_render_input_limited） | 一个视频到手绘笔记本风格的后处理 shader。它从 webcam/video 中采样颜色和亮度梯度，在多个方向上累积边缘线条，再叠加随机半调、纸张网格和暗角，让输入画面像画在方格纸上的铅笔/手绘图。当前本地样本缺少真实视频输入，只能确认… | [doc](../../../deep-generated/shaders/XtVGD1-notebook_drawings.md) |
 | #784 Brush Experiment 2 / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Brush Experiment 2 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm、… | [doc](../../../deep-generated/shaders/lt23D3-Brush_Experiment_2.md) |
 | #990 [twitch] Ink & Silver / [twitch] Ink & Silver 是一个以程序几何为... | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | [twitch] Ink & Silver 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / m… | [doc](../../../deep-generated/shaders/wsB3Rz-_twitch_Ink_Silver.md) |
-| #947 Windows 95 / 程序化水体或海面效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Windows 95 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效… | [doc](../../../deep-generated/shaders/XstXR2-Windows_95.md) |
 
 本章学习目标：学习如何用有限形状、线条、色板和后期构成明确风格。
 
@@ -70,18 +68,18 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：已深读 33，结构化草稿 4，其他生成/未知 1
+- 整理质量：已深读 35，结构化草稿 2，其他生成/未知 1
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 30 |
 | 技术实现/几何生成/SDF_Raymarching | 30 |
 | 技术实现/运行能力/可完整预览 | 30 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 29 |
 | 技术实现/程序信号/Hash_随机 | 21 |
 | 技术实现/运行能力/依赖外部媒体 | 17 |
-| 技术实现/渲染与材质/法线_阴影_AO | 14 |
+| 技术实现/渲染与材质/法线_阴影_AO | 15 |
 | 技术实现/音视频与输入/纹理采样 | 14 |
 | 技术实现/音视频与输入/音乐 FFT | 12 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 12 |
@@ -113,7 +111,7 @@
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本 | 3 | 核心 | 2D scene mask 经过多尺度重复采样，可以模拟廉价体积光。；树枝可用 abs folding、重复单元和旋转矩阵生成，不必画独立几何。；bird/bat 小剪影可以用时… |
-| #851 Ohanami Stipple / 程序化自然地形或植被场景 | 3 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；风格化插画、海报、笔触与非真实感渲染：学习如何… |
+| #851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader | 3 | 核心 | 风格化 shader 可以先渲染“干净语义图”，再做绘画重采样。；点描圆点最好从源图采样颜色和亮度，而不是全屏随机撒。；多尺度 stipple 比单一半径更自然，能同时表现大花团… |
 | #308 Giant Ventifacts Of Calientis V / 一幅程序化科幻沙漠插画 | 4 | 核心 | 复杂科幻画面不一定要 3D，2D SDF 图层加纹理也能形成完整叙事场景。；给 shader 写故事背景有助于理解为什么要有行星、飞船、岩柱和周期滤镜。；地貌可拆成高度线、材质线… |
 | #262 another synthwave sunset thing / 程序化 synthwave 日落 shader | 3 | 核心 | 三角噪声边缘可以替代真实网格模型，快速得到低多边形山体。；地面透视网格与中心太阳是复古未来风格的高识别组合。；条纹太阳可用圆形 SDF 加周期遮罩实现。；音频幅度只需少量参数，就… |
 
@@ -188,7 +186,7 @@
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#452 Waterfall - Procedural GFX / 用 SDF 和渐进采样重现 Escher《Waterfall》...、#851 Ohanami Stipple / 程序化自然地形或植被场景、#780 deadly_halftones / 以程序几何为核心的三维 shader
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#452 Waterfall - Procedural GFX / 用 SDF 和渐进采样重现 Escher《Waterfall》...、#780 deadly_halftones / 以程序几何为核心的三维 shader、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader
 
 **边界与注意**
 
@@ -264,7 +262,7 @@
 
 **对照阅读**
 
-#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果
+#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader
 
 **边界与注意**
 
@@ -378,7 +376,7 @@ Common pass 提供了一套 2D SDF 插画工具箱，包括圆、盒、线段、
 
 **对照阅读**
 
-#780 deadly_halftones / 以程序几何为核心的三维 shader、#352 Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader
+#780 deadly_halftones / 以程序几何为核心的三维 shader、#352 Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader
 
 **边界与注意**
 
@@ -416,7 +414,7 @@ Buffer A 负责完整绘制，Image 只是输出。noise、fbm 和 fbm2 生成�
 
 **对照阅读**
 
-#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#40 Coastal Landscape / 完全程序绘制的梵高风海岸景观 shader、#499 Toon Cloud / 纯 2D 卡通云 shader、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader
+#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#40 Coastal Landscape / 完全程序绘制的梵高风海岸景观 shader、#499 Toon Cloud / 纯 2D 卡通云 shader
 
 **边界与注意**
 
@@ -568,7 +566,7 @@ Common 定义 Particle，每个粒子存位置、速度和编号。Buffer B 是�
 
 **对照阅读**
 
-#961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#851 Ohanami Stipple / 程序化自然地形或植被场景、#124 Noise Contour / 多 pass 非真实感轮廓渲染
+#961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#124 Noise Contour / 多 pass 非真实感轮廓渲染
 
 **边界与注意**
 
@@ -643,7 +641,7 @@ Buffer A 的任务很窄，只是把外部 musicstream 音频 FFT 做时间平�
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#851 Ohanami Stipple / 程序化自然地形或植被场景
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader
 
 **边界与注意**
 
@@ -718,7 +716,7 @@ Buffer A 的任务很窄，只是把外部 musicstream 音频 FFT 做时间平�
 
 **对照阅读**
 
-#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#499 Toon Cloud / 纯 2D 卡通云 shader、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#851 Ohanami Stipple / 程序化自然地形或植被场景
+#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#499 Toon Cloud / 纯 2D 卡通云 shader、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -802,27 +800,27 @@ deadly_halftones 是一个以程序几何为核心的三维 shader。代码结�
 - 结构由随机规则生成，具体机械语义不可控。
 - 代码里有一些预留变量和注释掉的 quake 逻辑，后续整理可再瘦身。
 
-### #851 Ohanami Stipple / 程序化自然地形或植被场景
+### #851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader
 
 - 原站：https://www.shadertoy.com/view/4tVcWR
 - 深读：[doc](../../../deep-generated/shaders/4tVcWR-Ohanami_Stipple.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：地形、山谷、沙漠与自然场景、Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、鼠标、fBM_多层噪声、分形_空间折叠、Hash_随机
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_stippled_ohanami_tree_buffer_paint_deep）
+- 技术标签：地形、山谷、沙漠与自然场景、Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、鼠标、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 1；预览 完整可预览
 
 **为什么读它**
 
-Ohanami Stipple 是一个程序化自然地形或植被场景。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 f、hash、mainImage、noise、rand 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Ohanami Stipple 是一个“程序樱花树 + 点描绘画后处理”的多 pass shader。Buffer A 用 SDF/raymarch 生成树、地面和基础光照；Image pass 读取这张底图，再用随机圆点、亮度驱动半透明混合、边缘暗化和纸面噪声把它重绘成樱花点描画。它的独特亮点是把 3D 场景生成和 2D 绘画风格化分成两层处理。
 
 **做法拆解**
 
-代码结构初判为 buffer + image，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：220 - GLSL 字节数：6082 - 主要函数名：f, hash, mainImage, noise, rand, samp, valnoise - bufferReads: 0 - textureSamples: 2 - loops: 7 - noiseMentions: 8 - raymarchMentions: 1 - sdfMentions: 2 - lightingMentions: 1 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer /media/previz/buffer00.png | 0:4dfGRr | | Buffer A | buffer | buffer_a.glsl | - | 0:4dXGR8 | | Common | common | common.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，…
+这是 buffer + image + common 结构。Common 提供 hash/value noise；Buffer A raymarch 出低分辨率樱花树场景；Image pass 读取 Buffer A，把它转成点描绘画。 - GLSL 行数：220 - GLSL 字节数：6082 - 主要函数名：hash, noise, valnoise, f, samp, rand, mainImage - 关键技术：SDF/raymarch 树形、空间折叠树枝、材质标志、软阴影、buffer-to-stipple 后处理、边缘暗化 ### Buffer A：先生成一棵可读的树 f(p) 是距离场函数。它把场景拆成几类： - 地面：用 p.y 加上 x 方向余弦起伏形成轻微丘陵。 - 树干/枝条：用折叠后的圆柱结构表现树枝。 - 樱花：用 length(p) - 0.25 这类球状团块作为花簇命中。 树枝的做法很压缩：每轮循环把坐标变换到一个分支局部空间，做 abs 折叠、向上平移、缩放，再继续生成下一级分支。这样不用显式建树，也能得到左右分叉和树冠扩张。 col、col2、col3 是材质/区域标志。Buffer A 在命中后根据这些标志把像素染成樱花粉、树干棕或草地绿。再用方向光、上方向补光和 shadow loop 得到基础明暗。 ### Image pass：用采样点重新画一遍 Image pass 并不直接显示 Buffer A，而是在屏幕上分两层网格撒圆点： - 大圆点负责水彩花团和大块颜色。 - 小圆点负责细节、纸面颗粒和花瓣密度。 每个格子里根据随机种子生成多个圆心，去 samp(o) 读取 Bu…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；风格化插画、海报、笔触与非真实感渲染：学习如何用有限形状、线条、色板和后期构成明确风格。；技术实现/几何生成/SDF_Raymarching
+风格化 shader 可以先渲染“干净语义图”，再做绘画重采样。；点描圆点最好从源图采样颜色和亮度，而不是全屏随机撒。；多尺度 stipple 比单一半径更自然，能同时表现大花团和细颗粒。；边缘检测乘暗是低成本的手绘轮廓方法。；分支树形可以用坐标折叠近似，不一定要建真实树骨架。
 
 **学习动作**
 
@@ -832,17 +830,13 @@ Ohanami Stipple 是一个程序化自然地形或植被场景。代码结构属�
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#465 Painting with Code Demo / 纯 2D 程序绘画 demo
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000126-4tVcWR-Ohanami_Stipple/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 f、hash、mainImage、noise、rand、samp 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 源码来自 4kb demo 移植，变量较压缩，可维护性不如教学代码。
+- Buffer A 的树形是艺术近似，无法精确控制每根枝条。
+- 点描后处理依赖源图结构；如果底图明暗不清，圆点也会失去可读性。
 
 ### #868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader
 
@@ -912,7 +906,7 @@ distScene(vec3 pos, out float colorVariation) 是整幅画的核心。它返回�
 
 **对照阅读**
 
-#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#124 Noise Contour / 多 pass 非真实感轮廓渲染、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader
+#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#124 Noise Contour / 多 pass 非真实感轮廓渲染
 
 **边界与注意**
 
@@ -950,7 +944,7 @@ distScene(vec3 pos, out float colorVariation) 是整幅画的核心。它返回�
 
 **对照阅读**
 
-#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#416 [TWITCH] Sous l'ocean / Voronoi stained-glass 海底图
+#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -988,7 +982,7 @@ NPR 轮廓最好从 normal/depth buffer 检测，而不是只看颜色差。；�
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#780 deadly_halftones / 以程序几何为核心的三维 shader、#961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#780 deadly_halftones / 以程序几何为核心的三维 shader、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader
 
 **边界与注意**
 
@@ -1101,7 +1095,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 
 **对照阅读**
 
-#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#947 Windows 95 / 程序化水体或海面效果、#987 Just snow / 纯程序多层视差降雪 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报
+#947 Windows 95 / 纯 2D 程序图形 shader、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#987 Just snow / 纯程序多层视差降雪 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报
 
 **边界与注意**
 
@@ -1217,7 +1211,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#308 Giant Ventifacts Of Calientis V / 一幅程序化科幻沙漠插画、#530 For the neon style enjoyers / 程序化 synthwave 霓虹场景
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#851 Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#308 Giant Ventifacts Of Calientis V / 一幅程序化科幻沙漠插画
 
 **边界与注意**
 
@@ -1537,27 +1531,27 @@ Seigaiha Mandala 是一个太空、星云或天体视觉效果。代码结构属
 
 补写时先打开本地 GLSL 和预览结果，重点 核对 bettersign、cage、field、field2、mainImage、outershape 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/视频输入、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
-### #947 Windows 95 / 程序化水体或海面效果
+### #947 Windows 95 / 纯 2D 程序图形 shader
 
 - 原站：https://www.shadertoy.com/view/XstXR2
 - 深读：[doc](../../../deep-generated/shaders/XstXR2-Windows_95.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：2D 形状函数、mask 与抗锯齿、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_procedural_win95_logo_wave_deep）
+- 技术标签：2D 形状函数、mask 与抗锯齿、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、抗锯齿、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Windows 95 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 frame、logo、mainImage、square、trail 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Windows 95 是一个纯 2D 程序图形 shader，用矩形 mask 组合出复古窗格 logo，再通过正弦波和分块拖尾表现飘动。它的学习价值在于说明：对于 logo、UI、图标和 motion graphic，最有效的技术往往不是复杂渲染，而是清楚的局部坐标、mask 组合和节奏化变形。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：basic-fragment-shader: 基础片元着色。 - GLSL 行数：113 - GLSL 字节数：3620 - 主要函数名：frame, logo, mainImage, square, trail, trail_piece, wave_phase - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 frame、logo、mainImage、square、trail、trail_piece 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是 single image pass，无外部媒体依赖。核心是几个 2D mask 函数：矩形、窗格、拖尾单元和波浪偏移。 - GLSL 行数：113 - GLSL 字节数：3620 - 主要函数名：square, frame, trail_piece, trail, logo, wave_phase, mainImage - 关键技术：2D rectangle mask、分块着色、周期波浪变形、程序拖尾、图形坐标变换 ### 基础矩形 mask square(st) 用 step 判断坐标是否落在 0 到 1 的单位方形内，返回 0 或 1。后续所有图形都是在不同缩放、平移后的坐标里复用这个 mask。 这类写法很适合 logo/图标类 shader：不需要距离场抗锯齿，也不需要复杂几何，只要保证每个形状的局部坐标清楚。 ### frame：四块窗格和黑色主体 frame(st) 先生成整体黑色外框 alpha，再用四个缩放后的方形 mask 生成彩色窗格： - 红色。 - 蓝色。 - 绿色。 - 黄色。 窗格坐标通过固定偏移摆放，最后把四块颜色加在一起。由于 shader 只用硬边 mask，视觉上保留了 90s 像素/矢量图标的硬朗感。 ### trail：左侧像素拖尾 拖尾不是简单复制 logo。代码把 x 坐标做一个三次多项式变形，让小方块间距沿水平方向非线性变化；再按固定网格切成 cell。每个 cell 通过 trail_piece 选择颜色和尺寸，形成左侧逐渐散开的像素阵列。 trail 还给每个 x cell 计算波浪 offset：方块行随时间上下摆动，局部斜率也会跟着改变。这让拖尾像布面一样…
 
 **独特亮点**
 
-保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；风格化插画、海报、笔触与非真实感渲染：学习如何用有限形状、线条、色板和后期构成明确风格。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/Value_Perlin_Simplex 噪声
+图标类 shader 可以优先用硬 mask 和局部坐标，不必一开始就 SDF 化。；拖尾、残影和速度线常常可以用网格 cell 生成。；先构造局部图形，再在外层统一做旋转缩放，代码更清晰。；正弦波变形放在局部坐标里，能让扁平图形产生简单动势。；对复古 UI/logo，硬边和有限色块本身就是风格。
 
 **学习动作**
 
@@ -1567,17 +1561,13 @@ Windows 95 是一个程序化水体或海面效果。代码结构属于 single i
 
 **对照阅读**
 
-#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报、#499 Toon Cloud / 纯 2D 卡通云 shader
+#543 Balatro Background Shaders / Balatro 风格的程序化旋涡背景、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报、#499 Toon Cloud / 纯 2D 卡通云 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000117-XstXR2-Windows_95/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 frame、logo、mainImage、square、trail、trail_piece 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 这是风格化复刻图形，不是通用 logo 渲染系统。
+- 边缘没有抗锯齿，低分辨率或缩放时会出现硬锯齿。
+- 所有参数都是手写常量，换 logo 需要重新布局。
 
 ### #987 Just snow / 纯程序多层视差降雪 shader
 

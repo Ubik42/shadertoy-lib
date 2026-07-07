@@ -854,7 +854,7 @@
 | 848 | Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景 | SDF 基元、布尔组合与 Raymarching | 5 | reference | 95 | [doc](../../deep-generated/shaders/4dtGWM-Arlo.md) |
 | 849 | A river / 短小的 3D 高度场河流 shader | 水体与海面 | 2 | core | 88 | [doc](../../deep-generated/shaders/MsSGWK-A_river.md) |
 | 850 | Noise animation - Watery / 域旋转 ridged fbm 动画 shader | 水体与海面 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/MssSRS-Noise_animation_-_Watery.md) |
-| 851 | Ohanami Stipple / 程序化自然地形或植被场景 | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../../deep-generated/shaders/4tVcWR-Ohanami_Stipple.md) |
+| 851 | Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../../deep-generated/shaders/4tVcWR-Ohanami_Stipple.md) |
 | 852 | Glow City / 基于 grid DDA 的程序城市夜景 shader | 大型场景组织、材质 ID、模块化与镜头 | 3 | core | 89 | [doc](../../deep-generated/shaders/XlsyWB-Glow_City.md) |
 | 853 | Starship_reentry / 屏幕空间高速光轨 shader | 星空、星云、行星与宇宙尺度 | 2 | case-study | 85 | [doc](../../deep-generated/shaders/XX3fDH-Starship_reentry.md) |
 | 854 | Hexagon X5 / log-polar 六边形 Truchet 图案 shader | 2D 形状函数、mask 与抗锯齿 | 2 | core | 88 | [doc](../../deep-generated/shaders/4cVfWG-Hexagon_X5.md) |
@@ -863,7 +863,7 @@
 | 857 | Server Room / 无贴图的分形科幻通道 shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/MdySzc-Server_Room.md) |
 | 858 | Beneath the Sea / 海底高度场场景 shader | 水体与海面 | 3 | core | 90 | [doc](../../deep-generated/shaders/4ljXWh-Beneath_the_Sea.md) |
 | 859 | Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra... | 地形、山谷、沙漠与自然场景 | 4 | tutorial | 94 | [doc](../../deep-generated/shaders/MtGcWh-Eroded_Terrain_Noise.md) |
-| 860 | Video Glitch / Video Glitch 相关的程序视觉效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | core | 91 | [doc](../../deep-generated/shaders/XtK3W3-Video_Glitch.md) |
+| 860 | Video Glitch / 经典视频故障后处理 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | core | 91 | [doc](../../deep-generated/shaders/XtK3W3-Video_Glitch.md) |
 | 861 | Gradient Flow / 程序化水体或海面效果 | Hash、随机、噪声与 fBM | 1 | case-study | 84 | [doc](../../deep-generated/shaders/wdyczG-Gradient_Flow.md) |
 | 862 | liquid warp / 基于多层 domain warping 的液态抽象纹理 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | core | 88 | [doc](../../deep-generated/shaders/wtXXD2-liquid_warp.md) |
 | 863 | 3D Audio Visualizer / 火焰、能量或发光体效果 | 音频、鼠标、键盘与交互控制 | 4 | core | 92 | [doc](../../deep-generated/shaders/dtl3Dr-3D_Audio_Visualizer.md) |
@@ -902,7 +902,7 @@
 | 896 | Cube Castle / 程序化体素城堡生成器 | 体素、网格遍历与离散空间 | 5 | reference | 97 | [doc](../../deep-generated/shaders/DtBGzt-Cube_Castle.md) |
 | 897 | Neon Tunnel / 火焰、能量或发光体效果 | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 86 | [doc](../../deep-generated/shaders/wl2SRK-Neon_Tunnel.md) |
 | 898 | Even faster procedural ocean / 追求速度的单 pass 程序海面 | 水体与海面 | 3 | tutorial | 95 | [doc](../../deep-generated/shaders/3scfD7-Even_faster_procedural_ocean.md) |
-| 899 | Pixel Art Aesthetics / Pixel Art Aesthetics 相关的程序视觉效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | core | 91 | [doc](../../deep-generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md) |
+| 899 | Pixel Art Aesthetics / 把 3D 解析几何转译成手绘像素艺术的多 pass shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | core | 91 | [doc](../../deep-generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md) |
 | 900 | subsurface lighting model / SSS 近似材质测试 shader | 半透明、次表面散射与有机材质 | 3 | tutorial | 97 | [doc](../../deep-generated/shaders/dltGWl-subsurface_lighting_model.md) |
 | 901 | The Exorcist / 电影海报复刻 shader | 复刻、致敬、完整 demo 与工程案例 | 4 | reference | 90 | [doc](../../deep-generated/shaders/ftGSDV-The_Exorcist.md) |
 | 902 | Microraymarcher (156 chars) / code-golf 版微型 raymarcher | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 2 | case-study | 87 | [doc](../../deep-generated/shaders/DlBcz1-Microraymarcher_156_chars_.md) |
@@ -912,7 +912,7 @@
 | 906 | Voronoi - smooth / smooth Voronoi 教学 shader | Hash、随机、噪声与 fBM | 1 | tutorial | 94 | [doc](../../deep-generated/shaders/ldB3zc-Voronoi_-_smooth.md) |
 | 907 | Wind Waker Ocean / Wind Waker 风格的程序海面 shader | 水体与海面 | 2 | core | 91 | [doc](../../deep-generated/shaders/ltfGD7-Wind_Waker_Ocean.md) |
 | 908 | Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/4lX3Rj-Ancient_Temple.md) |
-| 909 | Page Curl Effect on Ball / 图像后处理或屏幕滤镜效果 | SDF 基元、布尔组合与 Raymarching | 3 | core | 89 | [doc](../../deep-generated/shaders/XtX3R2-Page_Curl_Effect_on_Ball.md) |
+| 909 | Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader | SDF 基元、布尔组合与 Raymarching | 3 | core | 89 | [doc](../../deep-generated/shaders/XtX3R2-Page_Curl_Effect_on_Ball.md) |
 | 910 | Iterations - inversion 2 / Iterations - inversion 2 相关的程序视觉效果 | 空间重复、镜像、折叠与分形距离估计 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/4t3SzN-Iterations_-_inversion_2.md) |
 | 911 | Where the River Goes (+ PostFX) / 程序水体与波浪效果 | 水体与海面 | 5 | reference | 97 | [doc](../../deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md) |
 | 912 | Volumetric cloud / 球形包围体内的体积云 raymarch shader | 云、雾、烟与体积积分 | 4 | tutorial | 96 | [doc](../../deep-generated/shaders/4ldGRf-Volumetric_cloud.md) |
@@ -950,7 +950,7 @@
 | 944 | Snowy / 纯程序 2D 雪景 shader | Hash、随机、噪声与 fBM | 2 | case-study | 86 | [doc](../../deep-generated/shaders/4dl3R4-Snowy.md) |
 | 945 | Drippy Room / 早期 multipass 水面房间示例 | 流体、粒子、反应扩散与元胞自动机 | 4 | tutorial | 94 | [doc](../../deep-generated/shaders/MstGWX-Drippy_Room.md) |
 | 946 | Sparse grid marching / 以程序几何为核心的三维 shader | 体素、网格遍历与离散空间 | 3 | tutorial | 93 | [doc](../../deep-generated/shaders/XlfGDs-Sparse_grid_marching.md) |
-| 947 | Windows 95 / 程序化水体或海面效果 | 风格化插画、海报、笔触与非真实感渲染 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/XstXR2-Windows_95.md) |
+| 947 | Windows 95 / 纯 2D 程序图形 shader | 风格化插画、海报、笔触与非真实感渲染 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/XstXR2-Windows_95.md) |
 | 948 | font morph / SDF 字体 morph 小品 | Shader 内应用、小游戏、GUI 与文字系统 | 1 | case-study | 85 | [doc](../../deep-generated/shaders/ltcXzs-font_morph.md) |
 | 949 | My First Shader Sound / 完整的 shader sound 示例 | 音频、鼠标、键盘与交互控制 | 4 | tutorial | 96 | [doc](../../deep-generated/shaders/MtGSWc-My_First_Shader_Sound.md) |
 | 950 | Möbius balls / 结合 Möbius 带造型、环形球重复和 IBL 材质的 ra... | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 89 | [doc](../../deep-generated/shaders/ldl3zr-M_bius_balls.md) |

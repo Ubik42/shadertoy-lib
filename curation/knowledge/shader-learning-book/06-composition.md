@@ -44,7 +44,7 @@
 | 577 | KITTIES!! / 完全程序化的 2D 小猫贴纸 shader | 3 | core | 一个完全程序化的 2D 小猫贴纸 shader。它用格子随机生成猫的颜色、体型、斑纹和姿态，再用 egg、capsule、circle、heart、triangle 等 SDF 组合身体、头部、耳朵、眼睛、尾巴和描边。 | [doc](../../deep-generated/shaders/7lcyz8-KITTIES_.md) |
 | 763 | Creepy Mountains / 很适合学习 2D 氛围剪影的样本 | 3 | core | 一个很适合学习 2D 氛围剪影的样本。它不用真实体积光，而是多次缩放采样剪影场，把遮挡图案积累成逆光雾效；树、鸟和山脊都由小函数程序化生成。 | [doc](../../deep-generated/shaders/Xlf3Rj-Creepy_Mountains.md) |
 | 785 | Industry / 纯程序 2D 工业场景 | 3 | core | 一个纯程序 2D 工业场景。它用 hash/Voronoi 安排机械层，用齿轮、风扇、小车等距离函数生成剪影，再通过多层视差和时间推进做出复杂机器持续运转的感觉。 | [doc](../../deep-generated/shaders/Msf3D7-Industry.md) |
-| 851 | Ohanami Stipple / 程序化自然地形或植被场景 | 3 | core | Ohanami Stipple 是一个程序化自然地形或植被场景。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它基本依靠 GLSL 程序生成… | [doc](../../deep-generated/shaders/4tVcWR-Ohanami_Stipple.md) |
+| 851 | Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader | 3 | core | Ohanami Stipple 是一个“程序樱花树 + 点描绘画后处理”的多 pass shader。Buffer A 用 SDF/raymarch 生成树、地面和基础光照；Image pass 读取这张底图，再用随机圆点、亮度驱动半透明混合、边缘暗化和纸面噪声把它重绘成樱花点描画。它的独特亮点是把 3D 场景生成和 2D 绘画风格化分成两层处理。 | [doc](../../deep-generated/shaders/4tVcWR-Ohanami_Stipple.md) |
 | 926 | [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader | 3 | core | 一个 SDF 肖像转墨水画的 NPR shader。它用平滑球体、椭球、切割和重复扇区构建女性半身像，把头发、眉眼、睫毛等墨色区域通过 colorVariation 从距离函数内部带出来；渲染阶段用纸张 fbm、march 轮廓记录、噪声扰动、简化高光和阴影，把 3D 雕塑压成蓝黑墨线插画。 在学习地图里，它是“角色 SDF 与非真实感渲染结合”的案例。它… | [doc](../../deep-generated/shaders/MltcDB-_SH18_Ink_Drawing.md) |
 | 242 | ballpoint sketch / 粒子笔尖驱动的圆珠笔速写 shader | 4 | core | 一个粒子笔尖驱动的圆珠笔速写 shader。它让大量粒子沿源图像亮度梯度和法线方向游走，把连续位置连成短线段并在 buffer 中累积，最后叠加纸张噪声与暗角，生成手绘街景草图。 | [doc](../../deep-generated/shaders/ldtcWS-ballpoint_sketch.md) |
 | 352 | Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch | 4 | core | 一个音乐驱动的蓝图风 raymarch。它把房子、船、飞船和环状结构等 SDF 小物体混入 KIFS 分形，再用音频平滑数据控制分形旋转和偏移，最后用网格、边缘检测、斜线明暗和低色阶高光把 3D 结构转成工程蓝图式线稿。 | [doc](../../deep-generated/shaders/4tySDW-Blueprint_of_the_Architekt.md) |
@@ -67,7 +67,7 @@
 | 577 | KITTIES!! / 完全程序化的 2D 小猫贴纸 shader | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../../deep-generated/shaders/7lcyz8-KITTIES_.md) |
 | 763 | Creepy Mountains / 很适合学习 2D 氛围剪影的样本 | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../../deep-generated/shaders/Xlf3Rj-Creepy_Mountains.md) |
 | 785 | Industry / 纯程序 2D 工业场景 | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../../deep-generated/shaders/Msf3D7-Industry.md) |
-| 851 | Ohanami Stipple / 程序化自然地形或植被场景 | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../../deep-generated/shaders/4tVcWR-Ohanami_Stipple.md) |
+| 851 | Ohanami Stipple / “程序樱花树 + 点描绘画后处理”的多 pass shader | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../../deep-generated/shaders/4tVcWR-Ohanami_Stipple.md) |
 | 926 | [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../../deep-generated/shaders/MltcDB-_SH18_Ink_Drawing.md) |
 | 242 | ballpoint sketch / 粒子笔尖驱动的圆珠笔速写 shader | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 90 | [doc](../../deep-generated/shaders/ldtcWS-ballpoint_sketch.md) |
 | 352 | Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 90 | [doc](../../deep-generated/shaders/4tySDW-Blueprint_of_the_Architekt.md) |
@@ -90,7 +90,7 @@
 | 716 | Paper scroll / 文字、UI 或交互游戏类 shader | 风格化插画、海报、笔触与非真实感渲染 | 3 | case-study | 88 | [doc](../../deep-generated/shaders/WtjGRc-Paper_scroll.md) |
 | 872 | Seigaiha Mandala / 太空、星云或天体视觉效果 | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 88 | [doc](../../deep-generated/shaders/WdtGWf-Seigaiha_Mandala.md) |
 | 990 | [twitch] Ink & Silver / [twitch] Ink & Silver 是一个以程序几何为... | 风格化插画、海报、笔触与非真实感渲染 | 2 | case-study | 85 | [doc](../../deep-generated/shaders/wsB3Rz-_twitch_Ink_Silver.md) |
-| 947 | Windows 95 / 程序化水体或海面效果 | 风格化插画、海报、笔触与非真实感渲染 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/XstXR2-Windows_95.md) |
+| 947 | Windows 95 / 纯 2D 程序图形 shader | 风格化插画、海报、笔触与非真实感渲染 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/XstXR2-Windows_95.md) |
 | 987 | Just snow / 纯程序多层视差降雪 shader | 风格化插画、海报、笔触与非真实感渲染 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/ldsGDn-Just_snow.md) |
 
 ## 6.2 大型场景组织、材质 ID、模块化与镜头

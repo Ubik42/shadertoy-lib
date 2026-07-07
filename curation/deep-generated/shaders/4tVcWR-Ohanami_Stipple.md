@@ -8,71 +8,83 @@ source_url: https://www.shadertoy.com/view/4tVcWR
 local_folder: assets/love-top-1000/000126-4tVcWR-Ohanami_Stipple
 thumbnail: assets/love-top-1000/000126-4tVcWR-Ohanami_Stipple/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_stippled_ohanami_tree_buffer_paint_deep
 draft_source: curation/generated/shaders/4tVcWR-Ohanami_Stipple.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Ohanami Stipple 主要归入 terrain-nature: 地形 / 自然景观；abstract-pattern: 抽象图案 / 程序纹理。
+画面是一棵樱花树的点描/水彩风格图像：树冠由大量半透明粉白圆点构成，树干和草地保留柔和暗部，背景像纸面或雾化天空。它不是照片滤镜，也不是单纯圆点噪声，而是先渲染一个简化 3D 樱花树场景，再在 image pass 中根据底图颜色重新“撒点”和描边。
+
+它适合作为“把三维程序场景转成绘画风格”的案例，尤其适合理解 buffer pass 在风格化中的作用：Buffer A 负责造型和基础光照，Image pass 负责点描、纸面噪声和铅笔边缘。
 
 原始标签包括：tree, paint, pointilism, blossom。
 
-原始描述线索：This is a port of the code from the "Ohanami" 4kb demo: https://www.pouet.net/prod.php?which=71888 The code has been left in the minified state, mostly because I don't have the un-minified version of the code anymore. :) Use mouse Y to change camera tilt.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索：This is a port of the code from the "Ohanami" 4kb demo；Use mouse Y to change camera tilt。
 
 ## 代码理解
 
-代码结构初判为 buffer + image，复杂度为 medium。
-
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+这是 buffer + image + common 结构。Common 提供 hash/value noise；Buffer A raymarch 出低分辨率樱花树场景；Image pass 读取 Buffer A，把它转成点描绘画。
 
 - GLSL 行数：220
 - GLSL 字节数：6082
-- 主要函数名：`f`, `hash`, `mainImage`, `noise`, `rand`, `samp`, `valnoise`
+- 主要函数名：`hash`, `noise`, `valnoise`, `f`, `samp`, `rand`, `mainImage`
+- 关键技术：SDF/raymarch 树形、空间折叠树枝、材质标志、软阴影、buffer-to-stipple 后处理、边缘暗化
 
-- bufferReads: 0
-- textureSamples: 2
-- loops: 7
-- noiseMentions: 8
-- raymarchMentions: 1
-- sdfMentions: 2
-- lightingMentions: 1
-- derivativeMentions: 0
+### Buffer A：先生成一棵可读的树
 
-Pass 结构如下：
+`f(p)` 是距离场函数。它把场景拆成几类：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | - | 0:4dXGR8 |
-| Common | common | `common.glsl` | - | - |
+- 地面：用 `p.y` 加上 x 方向余弦起伏形成轻微丘陵。
+- 树干/枝条：用折叠后的圆柱结构表现树枝。
+- 樱花：用 `length(p) - 0.25` 这类球状团块作为花簇命中。
+
+树枝的做法很压缩：每轮循环把坐标变换到一个分支局部空间，做 abs 折叠、向上平移、缩放，再继续生成下一级分支。这样不用显式建树，也能得到左右分叉和树冠扩张。
+
+`col`、`col2`、`col3` 是材质/区域标志。Buffer A 在命中后根据这些标志把像素染成樱花粉、树干棕或草地绿。再用方向光、上方向补光和 shadow loop 得到基础明暗。
+
+### Image pass：用采样点重新画一遍
+
+Image pass 并不直接显示 Buffer A，而是在屏幕上分两层网格撒圆点：
+
+- 大圆点负责水彩花团和大块颜色。
+- 小圆点负责细节、纸面颗粒和花瓣密度。
+
+每个格子里根据随机种子生成多个圆心，去 `samp(o)` 读取 Buffer A 对应位置的颜色，再根据亮度和随机半径画半透明圆。圆内部还有沿随机角度的高频条纹，像笔触或纸纤维。
+
+最后，它对原图做简单边缘检测：比较当前采样和邻近采样的亮度差，把边缘乘暗，得到类似铅笔线或墨线的轮廓。输出前再加一点噪声和对比度调整，让画面更像手绘。
+
+### 为什么它比普通 pointillism 更完整
+
+普通点描滤镜只是把图像采样成圆点；这里的底图本身就是程序树。也就是说，它有两个可学习层次：
+
+- 造型层：如何用距离场快速搭一棵树和地面。
+- 风格层：如何把造型层重采样成点描、描边和纸面质感。
 
 ## 重写简介
 
-Ohanami Stipple 是一个程序化自然地形或植被场景。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Ohanami Stipple 是一个“程序樱花树 + 点描绘画后处理”的多 pass shader。Buffer A 用 SDF/raymarch 生成树、地面和基础光照；Image pass 读取这张底图，再用随机圆点、亮度驱动半透明混合、边缘暗化和纸面噪声把它重绘成樱花点描画。它的独特亮点是把 3D 场景生成和 2D 绘画风格化分成两层处理。
+
+## 教学拆解
+
+1. 先用一个 buffer pass 生成清晰的对象和基础光照，不急着做绘画质感。
+2. 在距离函数里用折叠和缩放生成树枝层级。
+3. 用材质标志区分花、树干、地面，保证底图语义清楚。
+4. 在 image pass 中按网格随机撒点，从底图采样颜色。
+5. 用多尺度圆点表现大色块和小颗粒。
+6. 用邻域亮度差做边缘暗化，把点描变成可读的绘画。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 风格化 shader 可以先渲染“干净语义图”，再做绘画重采样。
+- 点描圆点最好从源图采样颜色和亮度，而不是全屏随机撒。
+- 多尺度 stipple 比单一半径更自然，能同时表现大花团和细颗粒。
+- 边缘检测乘暗是低成本的手绘轮廓方法。
+- 分支树形可以用坐标折叠近似，不一定要建真实树骨架。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000126-4tVcWR-Ohanami_Stipple/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/4tVcWR-Ohanami_Stipple.md`
-- Local folder: `assets/love-top-1000/000126-4tVcWR-Ohanami_Stipple`
-- Thumbnail: `assets/love-top-1000/000126-4tVcWR-Ohanami_Stipple/thumbnail.jpg`
+- 源码来自 4kb demo 移植，变量较压缩，可维护性不如教学代码。
+- Buffer A 的树形是艺术近似，无法精确控制每根枝条。
+- 点描后处理依赖源图结构；如果底图明暗不清，圆点也会失去可读性。
+- 这是静态绘画风格，不适合直接做需要稳定几何边缘的交互编辑器。

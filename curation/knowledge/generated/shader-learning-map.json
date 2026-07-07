@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T15:52:54.461Z",
+  "generated_at": "2026-07-07T15:57:44.239Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -114868,21 +114868,22 @@
       "sequence": 851,
       "id": "4tVcWR",
       "name": "Ohanami Stipple",
-      "zh_subtitle": "程序化自然地形或植被场景",
+      "zh_subtitle": "“程序樱花树 + 点描绘画后处理”的多 pass shader",
       "author": "fizzer",
       "source_url": "https://www.shadertoy.com/view/4tVcWR",
       "document_path": "curation/deep-generated/shaders/4tVcWR-Ohanami_Stipple.md",
       "likes": 126,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "fractal-folding",
+        "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
+        "postprocessing",
         "multi-pass-feedback",
-        "patterns-geometry",
         "interaction-game-ui",
-        "texture-media",
         "visual-composition"
       ],
       "primary_chapter": "composition.style-illustration",
@@ -114902,12 +114903,12 @@
       "difficulty": 3,
       "role": "core",
       "priority": 90,
-      "why_learn": "Ohanami Stipple 是一个程序化自然地形或植被场景。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它基本依靠 GLSL 程序生成…",
+      "why_learn": "Ohanami Stipple 是一个“程序樱花树 + 点描绘画后处理”的多 pass shader。Buffer A 用 SDF/raymarch 生成树、地面和基础光照；Image pass 读取这张底图，再用随机圆点、亮度驱动半透明混合、边缘暗化和纸面噪声把它重绘成樱花点描画。它的独特亮点是把 3D 场景生成和 2D 绘画风格化分成两层处理。",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "风格化插画、海报、笔触与非真实感渲染：学习如何用有限形状、线条、色板和后期构成明确风格。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "风格化 shader 可以先渲染“干净语义图”，再做绘画重采样。",
+        "点描圆点最好从源图采样颜色和亮度，而不是全屏随机撒。",
+        "多尺度 stipple 比单一半径更自然，能同时表现大花团和细颗粒。",
+        "边缘检测乘暗是低成本的手绘轮廓方法。"
       ],
       "prerequisites": [
         "能读懂主要函数边界",
@@ -114918,14 +114919,14 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/抽象与图案/分形",
+      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -114951,33 +114952,8 @@
           },
           {
             "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "分形/折叠 topic"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 8,
-            "reason": "重复几何 topic"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "主分类是分形"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 20,
-            "reason": "技术是分形/折叠"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -114993,13 +114969,38 @@
             "chapter": "systems.multipass-feedback",
             "score": 16,
             "reason": "文本强调多 pass/反馈"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 6,
+            "reason": "pass 数量 3"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 18,
+            "reason": "主分类是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "分形/折叠 topic"
           }
         ],
         "manual_reasons": [
           "Ohanami 樱花点描风格",
           "buffer 渲染与 stipple/pointilism 视觉组织树和花瓣，重点是自然主题的风格化构图而非真实植被模拟"
         ],
-        "summary_excerpt": "Ohanami Stipple 是一个程序化自然地形或植被场景。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "Ohanami Stipple 是一个“程序樱花树 + 点描绘画后处理”的多 pass shader。Buffer A 用 SDF/raymarch 生成树、地面和基础光照；Image pass 读取这张底图，再用随机圆点、亮度驱动半透明混合、边缘暗化和纸面噪声把它重绘成樱花点描画。它的独特亮点是把 3D 场景生成和 2D 绘画风格化分成两层处理。"
       }
     },
     {
@@ -116123,15 +116124,14 @@
       "sequence": 860,
       "id": "XtK3W3",
       "name": "Video Glitch",
-      "zh_subtitle": "Video Glitch 相关的程序视觉效果",
+      "zh_subtitle": "经典视频故障后处理 shader",
       "author": "dyvoid",
       "source_url": "https://www.shadertoy.com/view/XtK3W3",
       "document_path": "curation/deep-generated/shaders/XtK3W3-Video_Glitch.md",
       "likes": 125,
       "topics": [
-        "raymarching-sdf",
+        "shader-fundamentals",
         "procedural-noise",
-        "lighting-materials",
         "postprocessing",
         "patterns-geometry",
         "texture-media"
@@ -116151,12 +116151,12 @@
       "difficulty": 3,
       "role": "core",
       "priority": 91,
-      "why_learn": "Video Glitch 是一个Video Glitch 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、texture / media sampling。它还会采样 video 等外部输入资源。在知识库中适合作为“…",
+      "why_learn": "Video Glitch 是一个经典视频故障后处理 shader。它读取 video 输入，用按扫描线变化的 simplex noise 生成横向位移，再叠加随机行干扰、水平扫描线和红绿蓝通道错位。它的学习价值在于把 glitch 拆成可控的几层：线性撕裂、噪声干扰、暗线节奏和色彩通道偏移。",
       "key_takeaways": [
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "把外部纹理/音频/视频等输入当作可替换资源层。",
-        "Bloom、景深、运动模糊、色调映射与风格化后期：理解最终画面如何通过后处理获得摄影感、复古感或插画感。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "故障位移按 uv.y 组织，比全屏二维噪声更像视频信号问题。",
+        "对噪声平方可以让弱扰动保持稳定、强扰动更突出。",
+        "RGB shift 不一定要偏移所有通道，保留红通道能让人脸仍然可读。",
+        "水平线暗化最好随故障强度变化，避免成为静态条纹贴图。"
       ],
       "prerequisites": [
         "相机射线",
@@ -116168,48 +116168,22 @@
         "用深度做景深",
         "实现一个 CRT/scanline 后期"
       ],
-      "visual_category": "主分类/图像后处理/CRT_VHS_故障艺术",
+      "visual_category": "主分类/生物与角色/人物_人脸",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/音视频与输入/视频输入",
         "技术实现/后处理/色散_RGB Shift",
         "技术实现/后处理/CRT_Glitch_扫描线",
-        "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体"
+        "技术实现/运行能力/依赖外部媒体",
+        "技术实现/状态与模拟/反馈 Buffer"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
@@ -116227,30 +116201,55 @@
           },
           {
             "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 16,
+            "reason": "文本强调多 pass/反馈"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 4,
+            "reason": "纹理/媒体 topic"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 14,
+            "reason": "技术是纹理/媒体输入"
           }
         ],
         "manual_reasons": [
           "视频 glitch/RGB shift 滤镜",
           "snoise/rand/mod289/permute 生成噪声位移和 RGB 偏移，对 video 输入做失真/故障后处理"
         ],
-        "summary_excerpt": "Video Glitch 是一个Video Glitch 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、texture / media sampling。它还会采样 video 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "Video Glitch 是一个经典视频故障后处理 shader。它读取 video 输入，用按扫描线变化的 simplex noise 生成横向位移，再叠加随机行干扰、水平扫描线和红绿蓝通道错位。它的学习价值在于把 glitch 拆成可控的几层：线性撕裂、噪声干扰、暗线节奏和色彩通道偏移。"
       }
     },
     {
@@ -121498,13 +121497,12 @@
       "sequence": 899,
       "id": "tt3yR2",
       "name": "Pixel Art Aesthetics",
-      "zh_subtitle": "Pixel Art Aesthetics 相关的程序视觉效果",
+      "zh_subtitle": "把 3D 解析几何转译成手绘像素艺术的多 pass shader",
       "author": "ChrisK",
       "source_url": "https://www.shadertoy.com/view/tt3yR2",
       "document_path": "curation/deep-generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md",
       "likes": 122,
       "topics": [
-        "raymarching-sdf",
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
@@ -121530,12 +121528,12 @@
       "difficulty": 4,
       "role": "core",
       "priority": 91,
-      "why_learn": "Pixel Art Aesthetics 是一个Pixel Art Aesthetics 相关的程序视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / material shading、temporal feedback / accumulation、postprocess / screen filter。它基本依…",
+      "why_learn": "Pixel Art Aesthetics 是一个把 3D 解析几何转译成手绘像素艺术的多 pass shader。Buffer A 只负责求交并输出材质、亮度、抖动和高光数据；Buffer B 根据邻域和调色板规则生成像素描边、离散明暗和 Bayer 抖动；Image pass 再叠加扫描线和 RGB 荫罩。它是学习“风格化不是降分辨率，而是规则化美术判断…",
       "key_takeaways": [
-        "用上一帧 buffer 做时间积累、反馈或稳定采样。",
-        "把最终调色、暗角、bloom、gamma 等放在末端 pass。",
-        "Bloom、景深、运动模糊、色调映射与风格化后期：理解最终画面如何通过后处理获得摄影感、复古感或插画感。",
-        "技术实现/几何生成/解析几何求交"
+        "风格化 pipeline 可以把“几何信息”和“美术映射”拆成两个 buffer。",
+        "像素艺术的关键是调色板、轮廓和明暗离散，不只是 low-res。",
+        "曲面和硬平面的着色规则应该不同。",
+        "邻域采样是做像素描边、内线和抗锯齿的核心工具。"
       ],
       "prerequisites": [
         "相机射线",
@@ -121547,56 +121545,26 @@
         "用深度做景深",
         "实现一个 CRT/scanline 后期"
       ],
-      "visual_category": "主分类/图像后处理/像素_ASCII_低保真",
+      "visual_category": "主分类/图像后处理/CRT_VHS_故障艺术",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/曲线_线段距离",
-        "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/后处理/Bloom_Glow",
+        "技术实现/后处理/抗锯齿",
+        "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/后处理/CRT_Glitch_扫描线",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖键盘_鼠标交互",
-        "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 10,
-            "reason": "多 pass/反馈 topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 7,
-            "reason": "pass 数量 4"
-          },
           {
             "chapter": "material.postprocess-color",
             "score": 12,
@@ -121624,15 +121592,45 @@
           },
           {
             "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
             "score": 14,
             "reason": "文本强调后处理"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 10,
+            "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 16,
+            "reason": "文本强调多 pass/反馈"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 7,
+            "reason": "pass 数量 4"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
           }
         ],
         "manual_reasons": [
           "pixel art/CRT 审美后处理",
           "Buffer 渲染场景后，getScanline/SlotMask/curveScreen/ACESFilm 组织像素化、槽栅和屏幕弯曲效果"
         ],
-        "summary_excerpt": "Pixel Art Aesthetics 是一个Pixel Art Aesthetics 相关的程序视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / material shading、temporal feedback / accumulation、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "Pixel Art Aesthetics 是一个把 3D 解析几何转译成手绘像素艺术的多 pass shader。Buffer A 只负责求交并输出材质、亮度、抖动和高光数据；Buffer B 根据邻域和调色板规则生成像素描边、离散明暗和 Bayer 抖动；Image pass 再叠加扫描线和 RGB 荫罩。它是学习“风格化不是降分辨率，而是规则化美术判断”的好案例。"
       }
     },
     {
@@ -122851,12 +122849,13 @@
       "sequence": 909,
       "id": "XtX3R2",
       "name": "Page Curl Effect on Ball",
-      "zh_subtitle": "图像后处理或屏幕滤镜效果",
+      "zh_subtitle": "把 2D 卷页算法嵌入 3D SDF 球体的 shader",
       "author": "aiekick",
       "source_url": "https://www.shadertoy.com/view/XtX3R2",
       "document_path": "curation/deep-generated/shaders/XtX3R2-Page_Curl_Effect_on_Ball.md",
       "likes": 121,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "lighting-materials",
         "postprocessing",
@@ -122880,12 +122879,12 @@
       "difficulty": 3,
       "role": "core",
       "priority": 89,
-      "why_learn": "Page Curl Effect on Ball 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、texture / media sampling。它还会采样 cubemap、texture …",
+      "why_learn": "Page Curl Effect on Ball 是一个把 2D 卷页算法嵌入 3D SDF 球体的 shader。它先用圆柱模型计算页面正面、背面、透视、边缘阴影和抗锯齿，再把这个 2D 结果作为球面位移和材质输入，最后通过 raymarch、cubemap 反射折射、AO 和软阴影渲染成卷页球。它的独特之处在于把“图像变形”提升成了“几何表面变形”。",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "把外部纹理/音频/视频等输入当作可替换资源层。",
-        "SDF 基元、布尔组合与 Raymarching：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "2D 变形算法可以作为 3D SDF 的材质和位移输入。",
+        "Page curl 的核心是圆柱局部坐标，而不是简单旋转 UV。",
+        "纸张背面、透视区域和边缘抗锯齿要分开处理。",
+        "对 SDF 位移表面，法线必须从最终 map 差分得到。"
       ],
       "prerequisites": [
         "坐标归一化",
@@ -122897,17 +122896,15 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/UI_游戏_教学/交互演示",
+      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
         "技术实现/后处理/抗锯齿",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互"
@@ -122917,14 +122914,29 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 16,
+            "reason": "主分类是透明/液体材质"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
           },
           {
             "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
+            "score": 4,
+            "reason": "纹理/媒体 topic"
           },
           {
             "chapter": "systems.texture-media",
@@ -122947,41 +122959,26 @@
             "reason": "输入类型 texture"
           },
           {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
+          },
+          {
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 4,
-            "reason": "交互 topic"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
           }
         ],
         "manual_reasons": [
           "球面 page curl 几何贴图",
           "obox/osphere/map/march 与 seeThrough/backside/distanceToEdge 把翻页效果映射到球体并处理背面与阴影"
         ],
-        "summary_excerpt": "Page Curl Effect on Ball 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、texture / media sampling。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "Page Curl Effect on Ball 是一个把 2D 卷页算法嵌入 3D SDF 球体的 shader。它先用圆柱模型计算页面正面、背面、透视、边缘阴影和抗锯齿，再把这个 2D 结果作为球面位移和材质输入，最后通过 raymarch、cubemap 反射折射、AO 和软阴影渲染成卷页球。它的独特之处在于把“图像变形”提升成了“几何表面变形”。"
       }
     },
     {
@@ -128154,7 +128151,7 @@
       "sequence": 947,
       "id": "XstXR2",
       "name": "Windows 95",
-      "zh_subtitle": "程序化水体或海面效果",
+      "zh_subtitle": "纯 2D 程序图形 shader",
       "author": "ungzd",
       "source_url": "https://www.shadertoy.com/view/XstXR2",
       "document_path": "curation/deep-generated/shaders/XstXR2-Windows_95.md",
@@ -128163,8 +128160,8 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "water-terrain-nature",
-        "lighting-materials",
-        "texture-media"
+        "interaction-game-ui",
+        "visual-composition"
       ],
       "primary_chapter": "composition.style-illustration",
       "primary_chapter_title": "风格化插画、海报、笔触与非真实感渲染",
@@ -128181,12 +128178,12 @@
       "difficulty": 1,
       "role": "case-study",
       "priority": 84,
-      "why_learn": "Windows 95 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。",
+      "why_learn": "Windows 95 是一个纯 2D 程序图形 shader，用矩形 mask 组合出复古窗格 logo，再通过正弦波和分块拖尾表现飘动。它的学习价值在于说明：对于 logo、UI、图标和 motion graphic，最有效的技术往往不是复杂渲染，而是清楚的局部坐标、mask 组合和节奏化变形。",
       "key_takeaways": [
-        "保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。",
-        "风格化插画、海报、笔触与非真实感渲染：学习如何用有限形状、线条、色板和后期构成明确风格。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声"
+        "图标类 shader 可以优先用硬 mask 和局部坐标，不必一开始就 SDF 化。",
+        "拖尾、残影和速度线常常可以用网格 cell 生成。",
+        "先构造局部图形，再在外层统一做旋转缩放，代码更清晰。",
+        "正弦波变形放在局部坐标里，能让扁平图形产生简单动势。"
       ],
       "prerequisites": [
         "能读懂主要函数边界",
@@ -128200,28 +128197,13 @@
       "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/后处理/抗锯齿",
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "natural.water-ocean",
-            "score": 8,
-            "reason": "水体/地形 topic"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 22,
-            "reason": "主分类是水体"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 14,
-            "reason": "文本强调水体"
-          },
           {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
@@ -128233,46 +128215,61 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "foundation.hash-random-noise",
+            "chapter": "composition.style-illustration",
+            "score": 8,
+            "reason": "构图风格 topic"
+          },
+          {
+            "chapter": "composition.style-illustration",
+            "score": 22,
+            "reason": "文本强调风格化"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 8,
+            "reason": "水体/地形 topic"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 22,
+            "reason": "主分类是水体"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
             "score": 12,
-            "reason": "技术是程序信号"
+            "reason": "文本强调应用/UI/复刻"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "foundation.coordinates-color",
-            "score": 16,
-            "reason": "基础 shader topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
           },
           {
             "chapter": "composition.large-scene-organization",
             "score": 10,
             "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
-          },
-          {
-            "chapter": "natural.terrain-landscape",
-            "score": 10,
-            "reason": "自然场景 topic"
           }
         ],
         "manual_reasons": [
           "Windows 95 怀旧图形",
           "frame/logo/square/trail/wave_phase 用基础形状重建 90s logo 和 vaporwave 氛围，适合风格化 2D 练习"
         ],
-        "summary_excerpt": "Windows 95 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "Windows 95 是一个纯 2D 程序图形 shader，用矩形 mask 组合出复古窗格 logo，再通过正弦波和分块拖尾表现飘动。它的学习价值在于说明：对于 logo、UI、图标和 motion graphic，最有效的技术往往不是复杂渲染，而是清楚的局部坐标、mask 组合和节奏化变形。"
       }
     },
     {

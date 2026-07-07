@@ -8,69 +8,76 @@ source_url: https://www.shadertoy.com/view/XtK3W3
 local_folder: assets/love-top-1000/000125-XtK3W3-Video_Glitch
 thumbnail: assets/love-top-1000/000125-XtK3W3-Video_Glitch/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_video_glitch_rgb_shift_deep
 draft_source: curation/generated/shaders/XtK3W3-Video_Glitch.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Video Glitch 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+画面是视频源上的模拟故障效果：人物视频被横向错位、色彩通道轻微分离，屏幕上有水平线、干扰噪声和类似老电视信号不稳的压缩拖影。它不是纯程序图案，而是一个依赖 video 输入的后处理 shader。
+
+这个案例适合学习“视频故障效果的基本层级”：按扫描线生成噪声位移，采样错位后的源视频，再叠加随机干扰、水平线和 RGB shift。
 
 原始标签包括：noise, video, displacement, distortion, tv, glitch, rgbshift。
 
 原始描述线索：Simulated video glitches. Random simplex noise displacement, RGB shifting and horizontal line patterns.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
-
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+这是 single image pass，依赖一个本地 video 输入。源码内含 Ashima/Ian McEwan 的 2D simplex noise 实现，用来驱动每条扫描线的错位强度。
 
 - GLSL 行数：109
 - GLSL 字节数：3443
-- 主要函数名：`mainImage`, `mod289`, `permute`, `rand`, `snoise`
+- 主要函数名：`snoise`, `rand`, `mainImage`, `mod289`, `permute`
+- 关键技术：视频采样、scanline displacement、simplex noise、RGB channel shift、水平线干扰、随机亮度噪声
 
-- bufferReads: 0
-- textureSamples: 3
-- loops: 0
-- noiseMentions: 17
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+### 噪声不是作用在每个像素，而是作用在每条横线
 
-Pass 结构如下：
+主函数先用 `uv.y` 和时间采样 simplex noise。大尺度噪声负责偶发的大横向错位，小尺度噪声叠加细碎抖动。由于输入坐标主要依赖 `uv.y`，同一水平线上的像素会获得接近的 x 偏移，所以画面会出现电视故障中常见的横向撕裂。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:video /media/a/e81e818ac76a8983d746784b423178ee9f6cdcdf7f8e8d719341a6fe2d2ab303.webm | 0:4dfGRr |
+这个点很关键：glitch 通常不是二维均匀扰动，而是按扫描线、块、帧段组织。
+
+### 位移采样
+
+代码计算 `xpos = uv.x - noise * noise * 0.25`，用噪声平方增强强故障区域，再从视频纹理采样。噪声小的地方几乎不动，噪声大的地方会横向错出明显距离。
+
+随后再把随机干扰混进颜色。干扰值以 `uv.y * time` 为输入，因此也偏向按行变化，而不是每个像素完全独立闪烁。
+
+### 水平线和 RGB shift
+
+水平线效果很直接：每隔一定像素行，把颜色乘暗，且暗化强度随 glitch noise 增强。
+
+RGB shift 则对绿色和蓝色通道进行二次采样：
+
+- 绿色从略向右偏移的位置取样，并和红色混合。
+- 蓝色从略向左偏移的位置取样，并和红色混合。
+
+这样人物边缘会出现轻微彩边，增强模拟视频信号错位的感觉。
 
 ## 重写简介
 
-Video Glitch 是一个Video Glitch 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、texture / media sampling。它还会采样 video 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Video Glitch 是一个经典视频故障后处理 shader。它读取 video 输入，用按扫描线变化的 simplex noise 生成横向位移，再叠加随机行干扰、水平扫描线和红绿蓝通道错位。它的学习价值在于把 glitch 拆成可控的几层：线性撕裂、噪声干扰、暗线节奏和色彩通道偏移。
+
+## 教学拆解
+
+1. 准备一个视频或图像输入，先保证基础采样正确。
+2. 用时间和 y 坐标生成按行变化的噪声。
+3. 把噪声转成 x 方向 UV 偏移，得到横向撕裂。
+4. 在强噪声区域混入随机亮度或颜色干扰。
+5. 按像素行周期性压暗，模拟扫描线。
+6. 分别偏移 G/B 通道，得到 RGB shift 彩边。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 故障位移按 `uv.y` 组织，比全屏二维噪声更像视频信号问题。
+- 对噪声平方可以让弱扰动保持稳定、强扰动更突出。
+- RGB shift 不一定要偏移所有通道，保留红通道能让人脸仍然可读。
+- 水平线暗化最好随故障强度变化，避免成为静态条纹贴图。
+- 视频类 shader 要把媒体输入视为核心资产，而不是可忽略依赖。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000125-XtK3W3-Video_Glitch/thumbnail.jpg
-- preview support limited by video input
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/XtK3W3-Video_Glitch.md`
-- Local folder: `assets/love-top-1000/000125-XtK3W3-Video_Glitch`
-- Thumbnail: `assets/love-top-1000/000125-XtK3W3-Video_Glitch/thumbnail.jpg`
+- 效果依赖 video 输入；没有视频时只能看到无意义采样或预览缺口。
+- 这是屏幕空间后处理，不理解视频内容，也不会跟踪物体边缘。
+- 所有故障都是横向线性撕裂，缺少块压缩、掉帧、色带和时间反馈。
+- 如果用于实时工具，应把噪声强度、RGB 偏移和扫描线频率暴露为参数。

@@ -8,72 +8,102 @@ source_url: https://www.shadertoy.com/view/tt3yR2
 local_folder: assets/love-top-1000/000122-tt3yR2-Pixel_Art_Aesthetics
 thumbnail: assets/love-top-1000/000122-tt3yR2-Pixel_Art_Aesthetics/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_3d_to_pixel_art_crt_deep
 draft_source: curation/generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Pixel Art Aesthetics 主要归入 uncategorized: 未归类视觉效果。
+画面显示四个简单 3D 几何体：立方体、圆锥、圆柱/盒状体和球体。它们不是普通低分辨率渲染，而是被处理成手绘像素美术：颜色被限制在小调色板中，边缘有深色描边，曲面用 Bayer 抖动表现明暗，最后叠加 CRT 扫描线和 slot mask。
+
+这个 shader 的价值在于它不是“把画面缩小再放大”这么简单，而是把像素艺术的美术规则显式编码：少色调色板、平面少渐变、曲面用抖动、轮廓优先、显示器质感独立处理。
 
 原始标签包括：3d, retro, pixelart。
 
 原始描述线索：Attempting to render 3d geometry in the style of hand-drawn pixel art. Rotate the shapes with the mouse.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
-代码结构初判为 buffer + image，复杂度为 high。
-
-主要技术归类为：lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter。
+这是 common + Buffer A + Buffer B + Image 的多 pass 管线。它没有外部媒体依赖，所有几何和像素风格都由程序生成。
 
 - GLSL 行数：428
 - GLSL 字节数：14686
-- 主要函数名：`ACESFilm`, `IntersectCone`, `IntersectSphere`, `IntersectUnitCube`, `IntersectXUnitCylinder`, `SlotMask_PixelPerfect`, `curveScreen`, `discardCorners`, `getSample`, `getScanline`, `getScreenColour`, `getrendersample`, `mainImage`, `rotate`
+- 主要函数名：`IntersectUnitCube`, `IntersectSphere`, `IntersectXUnitCylinder`, `IntersectCone`, `getrendersample`, `SlotMask_PixelPerfect`, `getScreenColour`, `getScanline`, `ACESFilm`, `curveScreen`
+- 关键技术：解析几何求交、低分辨率 G-buffer、调色板量化、Bayer dithering、像素描边、CRT 扫描线/荫罩
 
-- bufferReads: 11
-- textureSamples: 0
-- loops: 0
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 1
-- lightingMentions: 5
-- derivativeMentions: 0
+### Common：固定低分辨率画布
 
-Pass 结构如下：
+Common 里定义 `IRES = vec2(16, 9) * 5.0`，也就是一个很低的内部渲染分辨率；`TILES = 2.0` 让四个形体以 2x2 方式排布。这个分辨率选择是像素风格的根基：后续每一步都围绕“低分辨率像素格”工作。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer01.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | - | 0:4dXGR8 |
-| Common | common | `common.glsl` | - | - |
-| Buffer B | buffer | `buffer_b.glsl` | 0:buffer /media/previz/buffer00.png | 0:XsXGR8 |
+### Buffer A：不是输出颜色，而是输出几何信息
+
+Buffer A 做真正的 3D 解析求交。它为四种形体分别写了交点函数：
+
+- 单位立方体。
+- 球体。
+- x 方向圆柱。
+- 圆锥。
+
+鼠标控制旋转，射线命中后不直接输出最终颜色，而是输出一个四通道数据包：
+
+- x：材质 ID，决定走橙色系还是蓝色系。
+- y：漫反射亮度。
+- z：曲面是否需要抖动的强度。
+- w：高光强度。
+
+这一步很重要：它把 3D 渲染结果变成低分辨率的“美术决策输入”，而不是过早做成最终图像。
+
+### Buffer B：把几何信息翻译成像素美术
+
+Buffer B 读取 Buffer A 的当前像素和上下左右邻居，用邻域关系做描边和抗锯齿判断。它内置两套 5 色调色板：橙色材质、蓝色材质，共用深色轮廓和高光色。
+
+它的规则很像人画 pixel art：
+
+- 背景用斜向条纹。
+- 空像素如果邻近形体，就变成轮廓线。
+- 平面表面保持大块纯色，不做连续渐变。
+- 曲面用 4x4 Bayer matrix 把漫反射亮度离散成抖动图案。
+- 高光也通过 Bayer 阈值控制，避免光斑太平滑。
+- 亮区边缘会额外变暗，模拟手工像素抗锯齿。
+
+这比普通 posterize 更接近像素美术，因为它关心“边缘、材质、曲率、明暗”这些结构信息。
+
+### Image：CRT 显示器后处理
+
+最终 Image pass 读取 Buffer B，并模拟 CRT：
+
+- 按低分辨率像素中心采样。
+- 横向 3 tap Gaussian 做像素内扩散。
+- 纵向 scanline 做扫描线衰减。
+- slot mask 按 RGB 子像素排列调制颜色。
+- 可选屏幕曲面、暗角和 ACES tone mapping。
+
+所以最终画面有两层复古感：对象本身是像素艺术，显示输出又像老式 CRT。
 
 ## 重写简介
 
-Pixel Art Aesthetics 是一个Pixel Art Aesthetics 相关的程序视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / material shading、temporal feedback / accumulation、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Pixel Art Aesthetics 是一个把 3D 解析几何转译成手绘像素艺术的多 pass shader。Buffer A 只负责求交并输出材质、亮度、抖动和高光数据；Buffer B 根据邻域和调色板规则生成像素描边、离散明暗和 Bayer 抖动；Image pass 再叠加扫描线和 RGB 荫罩。它是学习“风格化不是降分辨率，而是规则化美术判断”的好案例。
+
+## 教学拆解
+
+1. 用低分辨率内部画布固定像素网格。
+2. 先做 3D 求交，但输出结构信息而不是最终颜色。
+3. 用小调色板映射材质和亮度，避免连续渐变。
+4. 用邻域检测生成外轮廓和边缘抗锯齿。
+5. 曲面用 Bayer dithering 表现体积感，平面保持干净色块。
+6. 最后单独做 CRT 显示效果，不把显示器质感混进美术规则里。
 
 ## 可复用技巧
 
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 风格化 pipeline 可以把“几何信息”和“美术映射”拆成两个 buffer。
+- 像素艺术的关键是调色板、轮廓和明暗离散，不只是 low-res。
+- 曲面和硬平面的着色规则应该不同。
+- 邻域采样是做像素描边、内线和抗锯齿的核心工具。
+- CRT 后处理应放在最终 pass，便于独立开关和调参。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000122-tt3yR2-Pixel_Art_Aesthetics/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md`
-- Local folder: `assets/love-top-1000/000122-tt3yR2-Pixel_Art_Aesthetics`
-- Thumbnail: `assets/love-top-1000/000122-tt3yR2-Pixel_Art_Aesthetics/thumbnail.jpg`
+- 只处理孤立简单几何体，重叠物体、深度排序和内部轮廓还很有限。
+- 没有真实纹理或复杂材质，调色板规则较固定。
+- Bayer 抖动适合干净 demo，复杂表面可能需要噪声图案或手绘 normal map。
+- CRT 质感会改变颜色判断，做美术评估时应能单独关闭。
