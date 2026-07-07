@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:06:42.073Z",
+  "generated_at": "2026-07-07T17:10:19.851Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -87071,6 +87071,7 @@
       "document_path": "curation/deep-generated/shaders/Mst3Wr-La_calanque.md",
       "likes": 148,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",

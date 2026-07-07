@@ -67,3 +67,13 @@ Curl noise 纹理流动 shader。它用 simplex noise 构造势函数，通过�
 - Generated card: `curation/generated/shaders/4s23WK-Swirly_Thing.md`
 - Local folder: `assets/love-top-1000/000147-4s23WK-Swirly_Thing`
 - Thumbnail: `assets/love-top-1000/000147-4s23WK-Swirly_Thing/thumbnail.png`
+
+## 二次复查记录
+
+这篇应归入“单 pass 流体感纹理 / curl-noise advection”，而不是严格 fluid simulation。它没有速度场 buffer、压力投影、边界条件或上一帧状态；所有“流动历史感”都来自同一帧内 25 次 UV 推进和纹理重采样。教学上应把它当作“低成本液态玻璃、烟雾、能量纹理”的配方，而不是 Navier-Stokes 入门。
+
+核心关系非常清楚：`pot(pos)` 是标量势函数，叠加带时间维度的 3D simplex noise、二倍频 noise 和低频 2D noise；`field(pos)` 在 x/y 两个方向对 `pot` 做有限差分，然后返回 `vec2(-(ny-n), nx-n)/e`。这个 90 度旋转的梯度近似 curl field，视觉上会产生环流和涡旋，而不是简单的坐标抖动。源码里 noise 的随机梯度还随时间旋转，所以流场本身也有活性。
+
+`mainImage()` 的 25 次循环是效果成立的第二层：每一步先采样当前 `uv` 和旋转过的 `-uv.yx*3.` 两组纹理，把颜色累积到 `d/e`，再用 `field(uv)*.00625*.5` 推进 UV。`lod += length(new_uv)*5.` 是一个小但很实用的抗锯齿处理，强扭曲处自动采更模糊的 mip，使拉丝区域更柔和。最后主纹理、直接累积和旋转累积按亮度混合，得到油墨/烟雾一样的层次。
+
+这篇的独特亮点是“用空间重采样制造时间感”。它没有真实反馈，所以不会保存用户交互、不会绕开障碍物，也不会产生守恒的流体运动；但正因为没有反馈，它移植简单、稳定、便宜。学习时可以先用它掌握 curl-noise 纹理扭曲，再和多 buffer fluid shader 对照，理解什么时候需要真实状态，什么时候只需要视觉上的流动。

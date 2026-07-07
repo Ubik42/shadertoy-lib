@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 23，参考 10，案例 3，教程 2，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 39，二次复查 8，二次审计候选 33
+- 整理质量：初次深读 39，二次复查 9，二次审计候选 33
 
 高频辅助技术：
 
@@ -435,7 +435,7 @@ Image pass 是主体，包含海面、舷窗和船舱三部分。oceanFundamenta
 
 **对照阅读**
 
-#623 Moana Water Shader / 可交互的体积水体 shader、#177 Misty Lake / 湖面晨雾风景 shader、#649 La calanque / 峡湾浅海 raymarch shader、#102 Buoy / 浮标与程序海面的交互渲染器
+#649 La calanque / 峡湾浅海 raymarch shader、#623 Moana Water Shader / 可交互的体积水体 shader、#177 Misty Lake / 湖面晨雾风景 shader、#102 Buoy / 浮标与程序海面的交互渲染器
 
 **边界与注意**
 
@@ -511,7 +511,7 @@ Nimitz 风格 cyclic noise 湖景 shader。它用无 hash 的 cyclic noise 同�
 
 **对照阅读**
 
-#624 Castaway / 海滩与浅海完整场景 shader、#589 Malmousque / 多 pass 海岸 raymarch shader、#649 La calanque / 峡湾浅海 raymarch shader、#977 Submerge / 水下氛围 shader
+#624 Castaway / 海滩与浅海完整场景 shader、#649 La calanque / 峡湾浅海 raymarch shader、#589 Malmousque / 多 pass 海岸 raymarch shader、#977 Submerge / 水下氛围 shader
 
 **边界与注意**
 
@@ -776,7 +776,7 @@ Submerge 是一个水下氛围 shader，包含视觉多 buffer 和 Sound pass。
 
 **对照阅读**
 
-#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#661 International Shipping / CC0 折纸船水面 heightmap shader、#977 Submerge / 水下氛围 shader、#660 Day at the Lake / Nimitz 风格 cyclic noise 湖景 shader
+#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#661 International Shipping / CC0 折纸船水面 heightmap shader、#977 Submerge / 水下氛围 shader、#649 La calanque / 峡湾浅海 raymarch shader
 
 **边界与注意**
 
@@ -1093,7 +1093,7 @@ Image pass 加 Common，输入一张噪声纹理作为抖动采样。Common 提�
 - 深读：[doc](../../../deep-generated/shaders/Mst3Wr-La_calanque.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_seascape）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_seascape）
 - 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、色散_RGB Shift、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 1；预览 完整可预览
 
@@ -1117,7 +1117,7 @@ Image pass 加 Common，输入一张噪声纹理作为抖动采样。Common 提�
 
 **对照阅读**
 
-#589 Malmousque / 多 pass 海岸 raymarch shader、#624 Castaway / 海滩与浅海完整场景 shader、#623 Moana Water Shader / 可交互的体积水体 shader、#660 Day at the Lake / Nimitz 风格 cyclic noise 湖景 shader
+#589 Malmousque / 多 pass 海岸 raymarch shader、#624 Castaway / 海滩与浅海完整场景 shader、#660 Day at the Lake / Nimitz 风格 cyclic noise 湖景 shader、#623 Moana Water Shader / 可交互的体积水体 shader
 
 **边界与注意**
 
@@ -1231,7 +1231,7 @@ anime water splash FX 是一个程序化水体或海面效果。代码结构属�
 
 **对照阅读**
 
-#623 Moana Water Shader / 可交互的体积水体 shader、#624 Castaway / 海滩与浅海完整场景 shader、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#775 Underwater Sun Rays / 水下仰视场景 shader
+#623 Moana Water Shader / 可交互的体积水体 shader、#624 Castaway / 海滩与浅海完整场景 shader、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#649 La calanque / 峡湾浅海 raymarch shader
 
 **边界与注意**
 
@@ -1420,7 +1420,7 @@ hash 和 noise 是基础 2D value noise。map_octave 是水面波形的核心，
 
 **对照阅读**
 
-#983 anime water splash FX / 程序化水体或海面效果、#277 OCEAN ELEMENTAL / MIT 许可的水元素实体 shader、#1 Seascape / 完全程序生成的海面 shader、#177 Misty Lake / 湖面晨雾风景 shader
+#983 anime water splash FX / 程序化水体或海面效果、#649 La calanque / 峡湾浅海 raymarch shader、#277 OCEAN ELEMENTAL / MIT 许可的水元素实体 shader、#1 Seascape / 完全程序生成的海面 shader
 
 **边界与注意**
 

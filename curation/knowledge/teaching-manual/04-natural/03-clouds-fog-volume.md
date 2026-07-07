@@ -38,7 +38,7 @@
 | #759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_mit） | Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它把昂贵的大气积分压缩为 GetAtmosphere 近似函数，再用多 buffer 缓存地形、云层和遮挡，最终得到日落地表、空中透视和太空视角都可用的行星… | [doc](../../../deep-generated/shaders/lcfSRl-Fast_Atmosphere.md) |
 | #770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现 | 已深读，已有二次复查记录（reviewed_visual_and_code_volumetric_cloud_runtime） | 一个教学价值很高的体积云实现。它先在 Buffer A 生成可插值的 Perlin-Worley 3D 噪声 atlas，用 Buffer C 做云分布图、Buffer B 管相机状态，再在 Image pass 中对云 AABB 做密度… | [doc](../../../deep-generated/shaders/3sffzj-VOLUMETRIC_CLOUD.md) |
 | #47 VolumetricIntegration / 参与介质体积积分教学 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个参与介质体积积分教学 shader。它用简单 SDF 场景和高度雾展示普通散射积分与改进解析步长积分的差异，尤其针对高 extinction/high scattering 情况。适合学习 volumetric fog、transmi… | [doc](../../../deep-generated/shaders/XlBSRz-VolumetricIntegration.md) |
-| #445 Photoreal Clouds / 用随机路径追踪思路渲染云体多次散射的 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个用随机路径追踪思路渲染云体多次散射的 shader。它没有为 bounce 单独写嵌套循环，而是在 marching 过程中按局部介质密度随机改变 ray 方向，让云、空气、地面和固体都参与同一套吸收、散射和发射模型，再通过自反馈 b… | [doc](../../../deep-generated/shaders/tlcSzs-Photoreal_Clouds.md) |
+| #445 Photoreal Clouds / 用随机路径追踪思路渲染云体多次散射的 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个用随机路径追踪思路渲染云体多次散射的 shader。它没有为 bounce 单独写嵌套循环，而是在 marching 过程中按局部介质密度随机改变 ray 方向，让云、空气、地面和固体都参与同一套吸收、散射和发射模型，再通过自反馈 b… | [doc](../../../deep-generated/shaders/tlcSzs-Photoreal_Clouds.md) |
 | #468 Cloud raymarching / 教学型体积云 marcher | 已深读，建议二次审计（reviewed_visual_and_code） | 一个教学型体积云 marcher。它用 FBM 密度函数定义球状云团，沿视线固定步长积分密度和透射率，必要时再沿太阳方向做短距离 light marching，展示云体渲染中 density、absorption、transmittanc… | [doc](../../../deep-generated/shaders/WslGWl-Cloud_raymarching.md) |
 | #644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit） | MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系数、臭氧吸收和双层积分计算视线上的天空颜色，代码注释直接解释 optical depth、phase function、scale height 和 li… | [doc](../../../deep-generated/shaders/wlBXWK-Atmospheric_scattering_explained.md) |
 | #662 Production Sky Rendering / Hillaire 2020 风格生产天空 LUT shader | 已深读，已有二次复查记录（reviewed_code_local_preview_issue_production_sky） | Hillaire 2020 风格生产天空 LUT shader。它把大气渲染拆成 transmittance LUT、multiple-scattering LUT、sky-view LUT 和最终 tonemap 输出，适合学习 Ray… | [doc](../../../deep-generated/shaders/slSXRW-Production_Sky_Rendering.md) |
@@ -56,12 +56,12 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #445 Photoreal Clouds / 用随机路径追踪思路渲染云体多次散射的 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个用随机路径追踪思路渲染云体多次散射的 shader。它没有为 bounce 单独写嵌套循环，而是在 marching 过程中按局部介质密度随机改变 ray 方向，让云、空气、地面和固体都参与同一套吸收、散射和发射模型，再通过自反馈 b… | [doc](../../../deep-generated/shaders/tlcSzs-Photoreal_Clouds.md) |
 | #689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例 | 已深读，建议二次审计（reviewed_visual_and_code_volumetric_raymarch） | Overcast Cloud 可作为“高成本大气云层镜头”的综合案例。复刻时不要直接照搬 1800 行，而是拆成四层：云高度缓存、云层距离/密度函数、大气散射积分、前景窗口和镜头 flare 合成。 | [doc](../../../deep-generated/shaders/tl33Rn-Overcast_Cloud.md) |
 | #644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit） | MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系数、臭氧吸收和双层积分计算视线上的天空颜色，代码注释直接解释 optical depth、phase function、scale height 和 li… | [doc](../../../deep-generated/shaders/wlBXWK-Atmospheric_scattering_explained.md) |
 | #912 Volumetric cloud / 球形包围体内的体积云 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code_volumetric_cloud_keyboard） | 一个球形包围体内的体积云 raymarch shader。密度由 sphere SDF + spiral/ridged noise 生成，光照用 HG phase、Beer-Lambert 和 powder effect 组合出柔软云边。 | [doc](../../../deep-generated/shaders/4ldGRf-Volumetric_cloud.md) |
 | #47 VolumetricIntegration / 参与介质体积积分教学 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个参与介质体积积分教学 shader。它用简单 SDF 场景和高度雾展示普通散射积分与改进解析步长积分的差异，尤其针对高 extinction/high scattering 情况。适合学习 volumetric fog、transmi… | [doc](../../../deep-generated/shaders/XlBSRz-VolumetricIntegration.md) |
 | #468 Cloud raymarching / 教学型体积云 marcher | 已深读，建议二次审计（reviewed_visual_and_code） | 一个教学型体积云 marcher。它用 FBM 密度函数定义球状云团，沿视线固定步长积分密度和透射率，必要时再沿太阳方向做短距离 light marching，展示云体渲染中 density、absorption、transmittanc… | [doc](../../../deep-generated/shaders/WslGWl-Cloud_raymarching.md) |
+| #707 Real time PBR Volumetric Clouds / 实时体积云学习案例 | 已深读，建议二次审计（reviewed_visual_and_code_volumetric_clouds） | 一个实时体积云学习案例。它把云层建成地球周围的球壳，在球壳内采 packed 3D noise 得到密度，再分别对视线散射、太阳可见性、体积光和大气散射做低步数积分，通过 Bayer dither 和 tone mapping 获得可实时… | [doc](../../../deep-generated/shaders/MstBWs-Real_time_PBR_Volumetric_Clouds.md) |
 
 本章学习目标：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 18，教程 16，参考 6，案例 4，进阶 4，封顶 1
 - 预览能力：完整可预览 44，视觉可预览 3，媒体缺失 2
-- 整理质量：初次深读 49，二次复查 13，二次审计候选 49
+- 整理质量：初次深读 49，二次复查 15，二次审计候选 49
 
 高频辅助技术：
 
@@ -331,7 +331,7 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 - 深读：[doc](../../../deep-generated/shaders/tlcSzs-Photoreal_Clouds.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、鼠标、色调映射、Hash_随机
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
@@ -823,7 +823,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 - 深读：[doc](../../../deep-generated/shaders/ltj3zW-Single_Scattering.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 教程，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：法线、阴影、AO 与基础光照、相机射线与解析几何求交、PBR、BRDF、粗糙度与金属度、解析几何求交、纹理采样、抗锯齿、Blur_Gaussian_Bokeh、色调映射
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 

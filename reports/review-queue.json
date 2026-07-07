@@ -5,27 +5,27 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 405,
+    "queued_count": 400,
     "p0": 0,
-    "p1": 68,
-    "p2": 337
+    "p1": 65,
+    "p2": 335
   },
   "counts_by_category": {
-    "complex-technique": 297,
-    "multi-pass-feedback": 215,
+    "complex-technique": 292,
+    "multi-pass-feedback": 211,
     "second-pass-reviewed": 202,
     "top-200-audit": 200,
     "preview-capability-gap": 125,
     "media-runtime-audit": 120,
     "missing-media": 73,
     "interaction-audit": 63,
-    "rights-risk-review": 33,
+    "rights-risk-review": 30,
     "preview-or-render-issue": 25
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 68,
-    "P2": 337
+    "P1": 65,
+    "P2": 335
   },
   "queue": [
     {
@@ -3712,164 +3712,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "Mst3Wr",
-      "name": "La calanque",
-      "zh_subtitle": "峡湾浅海 raymarch shader",
-      "author": "XT95",
-      "likes": 148,
-      "sequence": 649,
-      "priority": "P1",
-      "score": 38,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Mst3Wr",
-      "document_path": "curation/deep-generated/shaders/Mst3Wr-La_calanque.md",
-      "local_folder": "assets/love-top-1000/000148-Mst3Wr-La_calanque",
-      "render_sample": "artifacts/render-samples/Mst3Wr-La_calanque.png",
-      "deep_status": "reviewed_visual_and_code_cc_by_nc_sa_seascape",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "cc_by_nc_sa",
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4s23WK",
-      "name": "Swirly Thing",
-      "zh_subtitle": "Curl noise 纹理流动 shader",
-      "author": "Antonalog",
-      "likes": 147,
-      "sequence": 653,
-      "priority": "P1",
-      "score": 38,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4s23WK",
-      "document_path": "curation/deep-generated/shaders/4s23WK-Swirly_Thing.md",
-      "local_folder": "assets/love-top-1000/000147-4s23WK-Swirly_Thing",
-      "render_sample": "artifacts/render-samples/4s23WK-Swirly_Thing.png",
-      "deep_status": "reviewed_visual_and_code_texture_input_cc_by_nc_sa_component",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "cc_by_nc_sa",
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "7tSSDD",
-      "name": "Mountains & Lakes",
-      "zh_subtitle": "Mountains & Lakes 是一个“可看见边界的水文模...",
-      "author": "xjorma",
-      "likes": 135,
-      "sequence": 771,
-      "priority": "P1",
-      "score": 38,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/7tSSDD",
-      "document_path": "curation/deep-generated/shaders/7tSSDD-Mountains_Lakes.md",
-      "local_folder": "assets/love-top-1000/000135-7tSSDD-Mountains_Lakes",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_cc_by_nc_sa_3_simulation",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 9,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "cc_by_nc_sa",
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "cll3R4",
       "name": "Path Tracing (Disney BRDF)",
       "zh_subtitle": "以程序几何为核心的三维 shader",
@@ -4195,53 +4037,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "tlcSzs",
-      "name": "Photoreal Clouds",
-      "zh_subtitle": "用随机路径追踪思路渲染云体多次散射的 shader",
-      "author": "TekF",
-      "likes": 181,
-      "sequence": 445,
-      "priority": "P2",
-      "score": 36,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tlcSzs",
-      "document_path": "curation/deep-generated/shaders/tlcSzs-Photoreal_Clouds.md",
-      "local_folder": "assets/love-top-1000/000181-tlcSzs-Photoreal_Clouds",
-      "render_sample": "artifacts/render-samples/tlcSzs-Photoreal_Clouds.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "multi-pass-feedback",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "Msl3WH",
       "name": "Warp speed",
       "zh_subtitle": "极简的 warp speed shader",
@@ -4295,50 +4090,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "ltj3zW",
-      "name": "Single Scattering",
-      "zh_subtitle": "均匀介质单次散射教学 shader",
-      "author": "koiava",
-      "likes": 149,
-      "sequence": 633,
-      "priority": "P2",
-      "score": 36,
-      "categories": [
-        "complex-technique"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ltj3zW",
-      "document_path": "curation/deep-generated/shaders/ltj3zW-Single_Scattering.md",
-      "local_folder": "assets/love-top-1000/000149-ltj3zW-Single_Scattering",
-      "render_sample": "artifacts/render-samples/ltj3zW-Single_Scattering.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "simulation-fluid",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "lt3cz7",

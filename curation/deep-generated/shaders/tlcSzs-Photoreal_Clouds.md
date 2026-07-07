@@ -38,3 +38,13 @@ Image pass 把 `fragColour.rgb / fragColour.a` 的平均辐射做自定义 HDR-t
 - 收敛高度依赖帧数；单张截图天然有噪声。
 - 作者注释也提到 `directLightProportion` 改变亮度的能量守恒问题。
 - 100 pass 上限和 150 步 marching 对离线批量渲染很重，预览需要降低分辨率或等待更多帧。
+
+## 二次复查记录
+
+这篇应放在“高级体积路径追踪/云体多次散射”章节，而不是普通 procedural cloud。它的目标不是用几次密度积分快速画一朵云，而是在 Shadertoy 里模拟光在空气、云、地面和固体之间随机散射的过程。学习顺序上，它应该排在基础体积 raymarch、单次散射和相函数之后，用来讨论为什么多次散射会昂贵、为什么需要逐帧累积，以及为什么能量校正很容易出问题。
+
+`ScatterData` 是最重要的抽象：`scatter` 表示每米发生散射的概率，`tint` 表示穿过介质后的吸收/透射颜色，`emission` 表示自发光，`scatterTint` 表示散射后光的颜色，`eccentricity` 表示相函数偏向。`SampleMedia(pos)` 把空气、云、地面和固体都返回成这个结构。云本体先用 `pos.y*pos.y` 做上下不对称的基础 SDF，让云底更平，再叠加低频边界 noise 和多层高频边缘 noise；地面与球/环面也被视为极高密度介质混进同一套模型。
+
+Buffer A 的 marcher 不是“固定方向积分一次密度”。每条 ray 先在介质中前进，按 `pow(1-scatter.scatter, pointH) < rand()` 随机决定是否发生散射事件；发生后，一部分概率变成指向太阳的 direct-light ray，随后进入不再散射的 shadow loop，另一部分用 `SphereMap(rand2())` 生成新方向，并按 `eccentricity` 把方向偏向/背向当前 ray。这样它用随机改向代替显式嵌套 bounce loop，能表达云层间的反照和地面/物体参与的光传输，但必须依赖大量样本收敛。
+
+Image pass 的职责也很工程化：Buffer A 存的是累计的 `rgb` 和样本数 `a`，Image 先做平均，再套自定义 HDR-to-LDR 曲线；低样本时还可用 mosaic preview 或降分辨率 Catmull-Rom 重建改善观感。它的独特亮点是把“介质定义、随机散射、直接光 shadow、逐帧累计、tone mapping”拆成一条完整链路。局限也要在教学里讲清楚：`directLightProportion` 会影响亮度说明估计并不完全无偏，bounce 能量有 clamp 防噪点，单帧噪声高，预览端需要把它标为高成本累积型案例。

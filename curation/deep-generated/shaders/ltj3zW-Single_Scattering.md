@@ -50,3 +50,13 @@ Single Scattering 是一个均匀介质单次散射教学 shader。它在一个�
 - 本地截图：`artifacts/render-samples/ltj3zW-Single_Scattering.png`
 - 本地源码：`assets/love-top-1000/000149-ltj3zW-Single_Scattering/image.glsl`
 - 输入资源：`texture` x2，本地预览可加载。
+
+## 二次复查记录
+
+这篇适合作为体积渲染学习中的“单次散射基线”。它比雾效后处理更接近渲染方程，因为它真的沿相机 ray 选择介质中的粒子采样点并估计光照；但它又比 `Photoreal Clouds` 简单很多，因为介质是均匀的，没有空间密度场，也没有多次散射。手册里应把它放在复杂云体之前，让学习者先把表面直接光、球形光源采样和视线体积采样分清。
+
+场景结构非常干净：两个小球形光源、一个普通球、一个 ground plane。`raySceneIntersection()` 找最近的光源/球/地面命中，`calcLightOnSurface()` 对每个球形光源按 solid angle 采样方向，再用 `evalBRDF()` 里的 Torrance-Sparrow/GGX 风格项计算表面直接光。这里表面部分没有递归 bounce，重点是让小光源采样和 BRDF 计算可控。
+
+体积部分集中在 `Radiance()`。代码先求出相机 ray 与场景的最近交点距离 `dist`，再对每个光源调用 `sampleEquiAngular(ray, dist, Xi, lightPos, particleDist, particlePdf)`，选择一个沿视线的粒子位置。Equiangular sampling 的意义在于：对点光/小球光附近的散射，均匀距离采样很容易错过靠近光源的高贡献区域，而 equiangular 会按 ray 到 light 的角度范围分布样本，降低小光源体积散射噪声。粒子点再调用 `calcLightOnParticle()` 估计到球形光源的可见直接光，乘以 `VOLUME_SCAATTERING / particlePdf` 加入结果。
+
+`PIXEL_SAMPLES=8` 同时承担抗锯齿、景深、运动模糊和随机积分。`updateCamera()` 和 `updateScene()` 在一个 frame 的小时间区间内抖动相机/物体，`genRay()` 用 lens radius 做 DoF，最后多样本平均并 gamma。它的独特亮点是把一套小型路径采样框架压在单 Image pass 内，便于对照公式读源码；局限是介质没有吸收颜色、密度变化和多次散射，所以只能作为“看懂单次散射估计”的起点，而不是完整体积雾或云渲染方案。

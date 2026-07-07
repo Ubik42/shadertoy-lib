@@ -93,3 +93,13 @@ Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把
 - Generated card: `curation/generated/shaders/7tSSDD-Mountains_Lakes.md`
 - Local folder: `assets/love-top-1000/000135-7tSSDD-Mountains_Lakes`
 - Thumbnail: `assets/love-top-1000/000135-7tSSDD-Mountains_Lakes/thumbnail.jpg`
+
+## 二次复查记录
+
+这篇是“用 buffer 当模拟状态表”的典型教学样本。它的画面是山水 diorama，但真正值得学习的是数据布局：A/C 的 `xy` 不是颜色，而是 `terrain elevation` 与 `water depth`；B/D 的 RGBA 不是颜色，而是东、北、西、南四个方向的 outflow。读懂这点之后，整个 shader 就从风景图变成了一个小型水文模拟器。
+
+Buffer A 先生成地形高度，并在非首帧读取上一组 height/outflow 更新水深：当前水量减去本格四方向流出，再加上邻格反向通道流入。Buffer B 根据 `(terrain + water)` 的高度差计算四个方向的潜在流量，再把新流量写成 `attenuation * oldOutFlow + strenght * nOutFlow`，最后如果总流量超过当前水量就整体缩放，避免一个格子流出比自己拥有的水还多。Buffer C/D 对同样逻辑再跑第二轮，相当于每帧做两个小步进，让 256x256 的低分辨率模拟也有较快传播速度。
+
+Image pass 是另一个可拆的教学层。`boxIntersection()` 先把 ray 限制在一个地形盒里；`getHeight()` 从模拟 buffer 中读出 terrain 和 `terrain+water` 两个高度；`Render()` 分别对 terrain surface 与 water surface 做高度场 marching。地面颜色用法线斜率区分草地/悬崖、用高度和法线加雪；水下段用蓝色 fog 混合，水面再加镜面高光。鼠标 orbit camera 让学习者可以从俯视、侧视和切面角度观察同一份状态。
+
+它的独特亮点是把“模拟”和“展示”都压缩成容易画图讲解的结构：四通道 outflow 图可以画成十字箭头，A/B/C/D ping-pong 可以画成两次水位/流量更新，Image 再把高度场解释成可旋转模型。和连续流体 solver 相比，它少了压力投影和涡量细节；和普通山水 raymarch 相比，它多了真实可演化的水量状态。手册里应把它放在“格点水流/高度场模拟”章节，作为理解 river/lake/diorama 的桥梁案例。
