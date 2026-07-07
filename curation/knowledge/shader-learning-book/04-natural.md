@@ -254,7 +254,7 @@
 | 1000 | Nox / 单 pass 短代码月夜云雾 shader | 云、雾、烟与体积积分 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/WfKGRD-Nox.md) |
 | 268 | doski canady / 球形大气散射和反射云海 shader | 云、雾、烟与体积积分 | 4 | core | 92 | [doc](../../deep-generated/shaders/ldS3Wm-doski_canady.md) |
 | 354 | Weather / 快速海上天气 shader | 云、雾、烟与体积积分 | 4 | core | 92 | [doc](../../deep-generated/shaders/4dsXWn-Weather.md) |
-| 130 | STELLAR CLOUDS / 多 buffer 体积星云渲染器 | 云、雾、烟与体积积分 | 5 | advanced | 92 | [doc](../../deep-generated/shaders/DtdSz7-STELLAR_CLOUDS.md) |
+| 130 | STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例 | 云、雾、烟与体积积分 | 5 | advanced | 92 | [doc](../../deep-generated/shaders/DtdSz7-STELLAR_CLOUDS.md) |
 | 796 | hypertexture - trabeculum 2 / 纯程序 hypertexture 体积 shader | 云、雾、烟与体积积分 | 3 | core | 91 | [doc](../../deep-generated/shaders/MlB3Wt-hypertexture_-_trabeculum_2.md) |
 | 4 | Protean clouds / 完全程序化的三维体积云/星云 shader | 云、雾、烟与体积积分 | 4 | advanced | 91 | [doc](../../deep-generated/shaders/3l23Rh-Protean_clouds.md) |
 | 219 | Storm / 基于体积 raymarch 的风暴云 shader | 云、雾、烟与体积积分 | 4 | core | 91 | [doc](../../deep-generated/shaders/Xd23zh-Storm.md) |

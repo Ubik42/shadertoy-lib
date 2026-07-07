@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #383 single pass CFD / 单 buffer 自反馈的流体/CFD 实验 | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个单 buffer 自反馈的流体/CFD 实验。它用旋转式自平流更新纹理状态，避免显式 divergence-free pressure step，再由 image pass 显示流场；当前本地截图未能触发有效初始状态，需要交互初始化后… | [doc](../../../deep-generated/shaders/MdKXRy-single_pass_CFD.md) |
 | #26 Multiscale MIP Fluid / 实验性多尺度流体模拟 shader | 生成记录，待确认深度（reviewed_code_render_inconclusive） | 一个实验性多尺度流体模拟 shader。它用 mipmap 金字塔近似不同空间尺度上的湍流、curl、vorticity confinement 和 Poisson 压力修正，再把结果反馈到主速度场中进行 advection。最终图像把压… | [doc](../../../deep-generated/shaders/tsKXR3-Multiscale_MIP_Fluid.md) |
 | #11 expansive reaction-diffusion / 多 buffer 反应扩散系统 | 生成记录，待确认深度（reviewed_code_visual_inconclusive） | 一个多 buffer 反应扩散系统。它把扩散拆成水平和垂直两个 Gaussian blur pass，再在主反馈 pass 中读取模糊场梯度，用形态扩张和差分反应更新多个通道，最后在 Image pass 中根据梯度和状态场做着色。它的价… | [doc](../../../deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md) |
 
@@ -68,7 +67,7 @@
 - 难度范围：3-5
 - 角色结构：进阶 18，参考 17，核心 16，教程 7，封顶 2
 - 预览能力：完整可预览 39，视觉可预览 18，媒体缺失 3
-- 整理质量：已深读 57，结构化草稿 0，其他生成/未知 3
+- 整理质量：已深读 58，结构化草稿 0，其他生成/未知 2
 
 高频辅助技术：
 
@@ -489,7 +488,7 @@ Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔
 
 **对照阅读**
 
-#140 curtain and ball / 多 buffer 布料物理实验、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#722 Biological Particles / 高度压缩的多缓冲生态模拟、#855 The Chaos Factory / 太空、星云或天体视觉效果
+#140 curtain and ball / 多 buffer 布料物理实验、#383 single pass CFD / 这是一个单 buffer 的二维流体近似、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#722 Biological Particles / 高度压缩的多缓冲生态模拟
 
 **边界与注意**
 
@@ -1775,7 +1774,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 
 **对照阅读**
 
-#945 Drippy Room / 早期 multipass 水面房间示例、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader
+#383 single pass CFD / 这是一个单 buffer 的二维流体近似、#945 Drippy Room / 早期 multipass 水面房间示例、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader
 
 **边界与注意**
 
@@ -2049,27 +2048,27 @@ FFT Fluid 是一个太空、星云或天体视觉效果。代码结构属于 mul
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000145-wdBGWG-FFT_Fluid/thumbnail.jpg
 
-### #383 single pass CFD / 单 buffer 自反馈的流体/CFD 实验
+### #383 single pass CFD / 这是一个单 buffer 的二维流体近似
 
 - 原站：https://www.shadertoy.com/view/MdKXRy
 - 深读：[doc](../../../deep-generated/shaders/MdKXRy-single_pass_CFD.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 89
-- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、键盘、麦克风_摄像头、纹理采样、Hash_随机、依赖外部媒体、依赖键盘_鼠标交互、仅视觉预览
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_rotational_self_advection_cfd）
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、键盘、麦克风_摄像头、纹理采样、Blur_Gaussian_Bokeh、分形_空间折叠、Hash_随机、反射_折射_Fresnel
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-一个单 buffer 自反馈的流体/CFD 实验。它用旋转式自平流更新纹理状态，避免显式 divergence-free pressure step，再由 image pass 显示流场；当前本地截图未能触发有效初始状态，需要交互初始化后复查。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+这是一个单 buffer 的二维流体近似。它不求压力、不做显式散度清除，而是从上一帧场中估计多尺度局部旋度，把旋度转换成采样位移，再用反馈纹理自平流颜色场。随机方向采样提供统计平均，多尺度循环提供大涡和小涡，中心 motor 提供持续能量。它是“用旋转驱动的自反馈流体纹理”，不是严格物理 CFD。
 
 **做法拆解**
 
-结构是 Buffer A 自反馈加 Image 显示。Buffer A 从上一帧、两张纹理和键盘输入取样，init 负责初始化场，getRot、getRand4、randS 等函数构造旋转/随机扰动。原描述说 self-advection purely rotational，因此不需要 divergence-free step；这说明它用旋转场近似保持不可压缩，而不是完整压力投影 CFD。 Image pass 只读取 Buffer A 显示结果。要获得可信截图，应按原描述按 i 初始化，等待反馈场积累，再重新采样。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/键盘、技术实现/音视频与输入/麦克风_摄像头、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+结构非常精简：Buffer A 是唯一模拟状态，Image pass 只是直接显示 Buffer A。Buffer A 的通道包括自身反馈、随机纹理、初始化图像和 keyboard。init 函数在 iFrame <= 4 或按下 KEY_I 时把初始化纹理拷贝进状态场。 作者在注释里说明核心思想：self-advection 是 purely rotational on all scales，因此不需要 divergence-free step。传统稳定流体通常要有速度场、平流、扩散、压力投影和散度清除；这里不做完整 CFD，而是用多尺度旋转采样构造近似不可压缩的运动。 getRot(uv, sc) 是关键函数。它围绕当前 uv 在半径 sc 上取 RotNum 个方向样本，读取上一帧纹理的 xy 分量作为局部向量 v，再用 cross(v, p2) / dot(p2, p2) 估计这个尺度上的旋转量。angRnd 会给采样方向加随机角度，posRnd 可给采样位置加扰动。RotNum=3 说明它只用三个方向估计局部旋度，性能很低成本。 主循环从像素尺度 sc=1/max(res.x,res.y) 开始，逐级把尺度翻倍，最多 20 层，直到 sc > 0.7。每一层都随机选择方向，在圆周上采样 getRot，再把旋转量转成垂直方向的位移 v += p2.yx * rot * vec2(-1, 1)。这相当于在多个尺度上叠加由局部旋度驱动的位移场。 最后，Buffer A 用 texture(iChannel0, fract(uv + v * 3.0 / Res.x)) 从上一帧反向采样，完成自平流。中心还加了一个…
 
 **独特亮点**
 
-旋转式 advection 可作为简化流体的低成本替代方案。；自反馈 buffer 适合保存速度/密度一类随时间演化的状态。；初始化逻辑要明确暴露给使用者，否则截图会停在空场。；对 simulation shader，文档必须记录初始帧、按键和等待时间。
+单 buffer 自反馈可以保存随时间演化的颜色/速度混合状态。；局部旋度估计可以制造涡旋感，适合颜料、烟雾、云图、抽象流体纹理。；多尺度旋转采样比单尺度 blur/advection 更容易得到大结构和细节同时存在的流动。；随机方向采样可用时间平均换取低成本近似。；中心 motor 或外部 force 很重要，否则反馈系统可能缺乏持续能量。；对 simulation shader，预览器应支持按键初始化和 settle 帧数，而不是只抓首帧。
 
 **学习动作**
 
@@ -2079,17 +2078,13 @@ FFT Fluid 是一个太空、星云或天体视觉效果。代码结构属于 mul
 
 **对照阅读**
 
-#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#348 Emergence of life / 粒子-流体-黏菌混合的多 buffer 生命涌现模拟、#60 Chimera's Breath / 带 vorticity confinement 的实时 2D...、#379 Crowdy waves 2 / 多 buffer 的 Voronoi 粒子追踪 shader
+#140 curtain and ball / 多 buffer 布料物理实验、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader
 
 **边界与注意**
 
-- 当前 render sample 不可信，只能作为预览受限记录。
-- 需要键盘 i 初始化和多帧积累，静态自动截图容易失败。
-- 算法是近似 CFD，不包含完整压力求解步骤。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/键盘、技术实现/音视频与输入/麦克风_摄像头、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+- 它不是完整流体求解，没有压力投影、边界条件、质量守恒或真实速度场。
+- 输出颜色和状态混在同一张纹理里，难以像标准 CFD 那样分别调试速度/密度/压力。
+- 视觉高度依赖初始化图像、随机纹理和时间演化，单帧蓝屏不能代表效果。
 
 ### #108 Suture Fluid / 二维反馈状态场的假流体系统
 

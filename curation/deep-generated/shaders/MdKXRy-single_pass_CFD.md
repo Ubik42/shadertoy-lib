@@ -6,42 +6,83 @@ name: single pass CFD
 author: flockaroo
 source_url: https://www.shadertoy.com/view/MdKXRy
 local_folder: assets/love-top-1000/000194-MdKXRy-single_pass_CFD
+thumbnail: assets/love-top-1000/000194-MdKXRy-single_pass_CFD/thumbnail.jpg
 render_sample: artifacts/render-samples/MdKXRy-single_pass_CFD.png
-deep_status: reviewed_code_preview_limited
+draft_source: manual_code_visual_review
+deep_status: reviewed_visual_and_code_rotational_self_advection_cfd
 ```
 
 ## 视觉判断
 
-本地截图几乎是整块纯蓝色，只能确认 shader 正常输出画布，不能确认流体细节。结合原描述和代码看，它需要 buffer 自反馈、初始化图像和可能的按键触发；截图很可能停在未初始化或早期状态。
+缩略图是一张彩色流体/颜料场：黄绿色主流从左上向右中推进，青蓝和紫色在边缘形成涡旋，右侧有粉红红色大块染料，整体像多种颜料被湍流撕扯、旋转和拉伸。它的视觉关键不是真实水面折射，而是二维颜色场在持续自平流后形成的长条、卷边、羽化和多尺度涡旋。
+
+本地自动截图几乎是一整块蓝色，说明离线预览停在初始化或早期状态。源码和原描述都写得很明确：按 `i` 可以初始化图像，Buffer A 需要自反馈运行一段时间才会出现复杂流纹。对 simulation shader 来说，首帧截图通常没有教学意义。
 
 ## 代码理解
 
-结构是 Buffer A 自反馈加 Image 显示。Buffer A 从上一帧、两张纹理和键盘输入取样，`init` 负责初始化场，`getRot`、`getRand4`、`randS` 等函数构造旋转/随机扰动。原描述说 self-advection purely rotational，因此不需要 divergence-free step；这说明它用旋转场近似保持不可压缩，而不是完整压力投影 CFD。
+结构非常精简：Buffer A 是唯一模拟状态，Image pass 只是直接显示 Buffer A。Buffer A 的通道包括自身反馈、随机纹理、初始化图像和 keyboard。`init` 函数在 `iFrame <= 4` 或按下 `KEY_I` 时把初始化纹理拷贝进状态场。
 
-Image pass 只读取 Buffer A 显示结果。要获得可信截图，应按原描述按 `i` 初始化，等待反馈场积累，再重新采样。
+作者在注释里说明核心思想：self-advection 是 purely rotational on all scales，因此不需要 divergence-free step。传统稳定流体通常要有速度场、平流、扩散、压力投影和散度清除；这里不做完整 CFD，而是用多尺度旋转采样构造近似不可压缩的运动。
+
+`getRot(uv, sc)` 是关键函数。它围绕当前 uv 在半径 `sc` 上取 `RotNum` 个方向样本，读取上一帧纹理的 xy 分量作为局部向量 `v`，再用 `cross(v, p2) / dot(p2, p2)` 估计这个尺度上的旋转量。`angRnd` 会给采样方向加随机角度，`posRnd` 可给采样位置加扰动。`RotNum=3` 说明它只用三个方向估计局部旋度，性能很低成本。
+
+主循环从像素尺度 `sc=1/max(res.x,res.y)` 开始，逐级把尺度翻倍，最多 20 层，直到 `sc > 0.7`。每一层都随机选择方向，在圆周上采样 `getRot`，再把旋转量转成垂直方向的位移 `v += p2.yx * rot * vec2(-1, 1)`。这相当于在多个尺度上叠加由局部旋度驱动的位移场。
+
+最后，Buffer A 用 `texture(iChannel0, fract(uv + v * 3.0 / Res.x))` 从上一帧反向采样，完成自平流。中心还加了一个小 motor：`fragColor.xy += 0.01 * scr.xy / (...)`，持续向中心附近注入旋转/扩张动力，避免场完全静止。因为输出仍然是纹理颜色/向量，下一帧又会把它当作状态继续更新，涡旋会不断被放大、扯开和重新折叠。
+
+Image pass 没有调色逻辑，只是读取 Buffer A。也就是说，缩略图中的丰富颜色来自初始化图像在反馈中被持续搬运，而不是后处理 palette。
 
 ## 重写简介
 
-一个单 buffer 自反馈的流体/CFD 实验。它用旋转式自平流更新纹理状态，避免显式 divergence-free pressure step，再由 image pass 显示流场；当前本地截图未能触发有效初始状态，需要交互初始化后复查。
+这是一个单 buffer 的二维流体近似。它不求压力、不做显式散度清除，而是从上一帧场中估计多尺度局部旋度，把旋度转换成采样位移，再用反馈纹理自平流颜色场。随机方向采样提供统计平均，多尺度循环提供大涡和小涡，中心 motor 提供持续能量。它是“用旋转驱动的自反馈流体纹理”，不是严格物理 CFD。
+
+## 教学拆解
+
+### 1. 它为什么叫 single pass CFD
+
+这里的 single pass 指模拟状态只有 Buffer A 一个 pass。传统流体通常需要多个 pass：计算速度、advect、求 divergence、Jacobi pressure、subtract gradient。这个 shader 把这些步骤都绕开，用一个旋转式采样公式直接更新状态。因此它很适合教学“流体近似的另一种思路”：少做物理解算，多利用反馈和旋度视觉。
+
+### 2. 旋度估计如何产生流动
+
+`getRot` 在一个小圆周上采样邻域向量，计算向量和半径方向的 cross。若邻域向量沿圆周转动，cross 会累积出明显旋转量；若只是径向扩张或随机噪声，结果会弱一些。把这个旋转量再转成垂直位移，就能让纹理沿局部旋转方向被搬运。视觉上，它会形成卷边和涡核。
+
+### 3. 多尺度为什么重要
+
+只在一个像素尺度上算旋转，画面会只有细碎噪声；只在大尺度上算，细节会糊成大片。主循环从小尺度开始，逐级翻倍，把不同大小的旋转都叠到位移 `v` 中。结果是大色块被整体卷动，小边缘又被撕出细纹。缩略图里黄绿、青蓝、粉红之间的羽化边缘正是多尺度反馈的结果。
+
+### 4. 随机采样如何替代高阶求解
+
+作者提到 stochastic sampling 会随时间得到 higher order scales 的 proper mean values。这里不是一帧内精确积分很多方向，而是每帧用少量随机方向，依靠 feedback 和时间平均逐步收敛出复杂运动。`RotNum` 越高，单帧旋度估计越稳定；`angRnd` 越高，运动越随机、越能打破方向性，但也更容易产生噪声。
+
+### 5. 为什么不需要 divergence-free step
+
+严格地说，它不是“真的不需要不可压缩约束”，而是它的位移由旋转分量构造，视觉上更接近无源旋涡场。因为主要运动来自局部旋转而不是任意速度场，画面不会明显出现全局膨胀/塌缩。它牺牲了物理准确性，换来单 pass 的速度和非常强的纹理化流体观感。
+
+### 6. 初始化和 motor 的作用
+
+初始化纹理提供颜色分布和初始状态；中心 motor 提供持续扰动。没有初始化，画面可能只是一块平色；没有 motor，反馈最终可能趋于平滑或静止。simulation shader 的文档必须记录这两个条件，否则读者会误以为算法没有效果。
 
 ## 可复用技巧
 
-- 旋转式 advection 可作为简化流体的低成本替代方案。
-- 自反馈 buffer 适合保存速度/密度一类随时间演化的状态。
-- 初始化逻辑要明确暴露给使用者，否则截图会停在空场。
-- 对 simulation shader，文档必须记录初始帧、按键和等待时间。
+- 单 buffer 自反馈可以保存随时间演化的颜色/速度混合状态。
+- 局部旋度估计可以制造涡旋感，适合颜料、烟雾、云图、抽象流体纹理。
+- 多尺度旋转采样比单尺度 blur/advection 更容易得到大结构和细节同时存在的流动。
+- 随机方向采样可用时间平均换取低成本近似。
+- 中心 motor 或外部 force 很重要，否则反馈系统可能缺乏持续能量。
+- 对 simulation shader，预览器应支持按键初始化和 settle 帧数，而不是只抓首帧。
 
 ## 局限
 
-- 当前 render sample 不可信，只能作为预览受限记录。
-- 需要键盘 `i` 初始化和多帧积累，静态自动截图容易失败。
-- 算法是近似 CFD，不包含完整压力求解步骤。
+- 它不是完整流体求解，没有压力投影、边界条件、质量守恒或真实速度场。
+- 输出颜色和状态混在同一张纹理里，难以像标准 CFD 那样分别调试速度/密度/压力。
+- 视觉高度依赖初始化图像、随机纹理和时间演化，单帧蓝屏不能代表效果。
+- 参数 `RotNum`、`angRnd`、motor 强度和采样尺度需要一起调，单独改某个值可能迅速破坏稳定性。
 
 ## 二次复查记录
 
-- 复查日期：2026-07-02
-- 队列原因：P0 来自 `reviewed_code_preview_limited`、keyboard 初始化、多 pass/self feedback 和流体模拟技术价值；当前蓝屏截图不能代表稳定流场。
-- Pass / 状态结构：Buffer A 是唯一模拟状态，读取自身上一帧、两张 2D 噪声/初始化纹理和 keyboard；`init` 在 `iFrame<=4` 或 `KEY_I` 时重置场，`getRot` 用邻域速度叉积估算旋转，`randS/getRand4` 做随机采样，主循环用多尺度旋转式 self-advection 更新状态。Image pass 只读取 Buffer A 显示。
-- 资源判断：没有模型资源；ch1/ch2 是噪声/初始化类 2D 纹理，ch0 是反馈 buffer，ch3 是 keyboard。核心资产是随时间演化的 buffer state。
-- 当前预览问题：离线截图没有按 `i` 初始化和等待足够 feedback 帧，容易输出接近纯蓝的早期场；它需要交互/settle 才能看出涡旋细节。
-- 后续排查动作：预览器为 simulation 类增加按键注入和 settle 帧数；知识库拆“旋转式自平流”“无 pressure projection 的近似不可压缩”“feedback buffer 初始化协议”三个学习点。
+- 复查日期：2026-07-07
+- 队列原因：流体模拟主题高价值样本；当前自动截图蓝屏，需要源码解释其真实机制。
+- Pass / 状态结构：Buffer A 读取自身反馈、随机纹理、初始化纹理和 keyboard；Image 直接显示 Buffer A。
+- 资源判断：没有模型资源；两张 2D 纹理分别用于随机采样和初始化颜色场，核心是反馈状态。
+- 当前预览问题：需要按 `i` 或初始帧重置，并运行足够多帧；离线首帧容易停在近似平色。
+- 教学定位：放入“反馈模拟 / 近似流体 / 旋度与自平流 / 单 pass simulation”章节。

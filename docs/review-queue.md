@@ -7,16 +7,16 @@ Source index: `curation/knowledge/generated/shader-index.json`
 - Shader records: 1000
 - Queued records: 423
 - P0: 0
-- P1: 136
-- P2: 287
+- P1: 133
+- P2: 290
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 136 |
-| P2 | 287 |
+| P1 | 133 |
+| P2 | 290 |
 
 ## Category Counts
 
@@ -30,7 +30,7 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | media-runtime-audit | 123 |
 | interaction-audit | 75 |
 | missing-media | 73 |
-| preview-or-render-issue | 41 |
+| preview-or-render-issue | 38 |
 | rights-risk-review | 34 |
 
 ## Top Queue
@@ -42,14 +42,11 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 67 | [Crossy Penguin [MIGJRV]<br>把 Crossy Road 简化成 Shadertoy 多 p...](../curation/deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md) | 4dKXDG | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is missing-media.<br>1 missing media input(s). |
 | P1 | 67 | [[SH16C] Doom<br>把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...](../curation/deep-generated/shaders/lldGDr-_SH16C_Doom.md) | lldGDr | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Preview capability is missing-media.<br>1 missing media input(s). |
 | P1 | 66 | [Tree in the wind<br>全程序的风中枫树场景](../curation/deep-generated/shaders/tdjyzz-Tree_in_the_wind.md) | tdjyzz | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 101).<br>Preview capability is missing-media.<br>1 missing media input(s). |
-| P1 | 63 | [STELLAR CLOUDS<br>多 buffer 体积星云渲染器](../curation/deep-generated/shaders/DtdSz7-STELLAR_CLOUDS.md) | DtdSz7 | complex-technique, multi-pass-feedback, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 130).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Simulation / fluid topic needs second-pass explanation. |
 | P1 | 61 | [Enscape Cube<br>海面体积云与漂浮立方体的综合渲染器](../curation/deep-generated/shaders/4dSBDt-Enscape_Cube.md) | 4dSBDt | complex-technique, media-runtime-audit, multi-pass-feedback, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 83).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Multi-pass feedback or two-plus buffer passes. |
 | P1 | 61 | [Volumetric lighting<br>体积数据光照实验](../curation/deep-generated/shaders/tdjBR1-Volumetric_lighting.md) | tdjBR1 | complex-technique, interaction-audit, preview-capability-gap, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 87).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Preview capability is visual-only. |
 | P1 | 61 | [Demo - Volumetric Lines<br>音乐同步的体积线 demo](../curation/deep-generated/shaders/4slGz4-Demo_-_Volumetric_Lines.md) | 4slGz4 | complex-technique, media-runtime-audit, multi-pass-feedback, preview-or-render-issue, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 90).<br>Deep status needs follow-up: reviewed_code_render_limited.<br>Multi-pass feedback or two-plus buffer passes. |
-| P1 | 61 | [LEGO Denoising<br>大型 LEGO 场景 denoising pipeline](../curation/deep-generated/shaders/msG3zG-LEGO_Denoising.md) | msG3zG | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation. |
 | P1 | 61 | [Radiance Cascades<br>把 Radiance Cascades 论文思路塞进 Shad...](../curation/deep-generated/shaders/mtlBzX-Radiance_Cascades.md) | mtlBzX | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_visual_and_code_preview_limited_radiance_cascades.<br>Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation. |
 | P1 | 58 | [Quake / Introduction<br>在 Shadertoy 中重建 Quake 起始区的完整 We...](../curation/deep-generated/shaders/lsKfWd-Quake_Introduction.md) | lsKfWd | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 144).<br>Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation. |
-| P1 | 57 | [single pass CFD<br>单 buffer 自反馈的流体/CFD 实验](../curation/deep-generated/shaders/MdKXRy-single_pass_CFD.md) | MdKXRy | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, preview-or-render-issue, second-pass-reviewed | Deep status needs follow-up: reviewed_code_preview_limited.<br>Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation. |
 | P1 | 56 | [Rhodium liquid carbon<br>demoscene 风格的液态碳/熔融金属 shader](../curation/deep-generated/shaders/llK3Dy-Rhodium_liquid_carbon.md) | llK3Dy | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 23).<br>Preview capability is missing-media.<br>1 missing media input(s). |
 | P1 | 56 | [Luminescence<br>程序深海水母群渲染器](../curation/deep-generated/shaders/4sXBRn-Luminescence.md) | 4sXBRn | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 98).<br>Preview capability is missing-media.<br>1 missing media input(s). |
 | P1 | 56 | [Galaxy of Universes<br>极简的分形星系 shader](../curation/deep-generated/shaders/MdXSzS-Galaxy_of_Universes.md) | MdXSzS | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 160).<br>Preview capability is missing-media.<br>1 missing media input(s). |
@@ -117,5 +114,8 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 42 | [Suture Fluid<br>二维反馈状态场的假流体系统](../curation/deep-generated/shaders/XddSRX-Suture_Fluid.md) | XddSRX | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed, top-200-audit | Top 200 liked corpus audit candidate (sequence 108).<br>Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation. |
 | P1 | 42 | [Trailing the Twinkling Tunnel ..<br>极简 gyroid 隧道 audiovis shader](../curation/deep-generated/shaders/WfcGWj-Trailing_the_Twinkling_Tunnel_...md) | WfcGWj | complex-technique, media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 131).<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Contains sound pass; needs audio render/listening sample. |
 | P1 | 42 | [Turn n' Burn<br>多 pass 飞行演示 shader](../curation/deep-generated/shaders/MlscWX-Turn_n_Burn.md) | MlscWX | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P1 | 42 | [Copper / Flesh<br>用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验](../curation/deep-generated/shaders/WljSWz-Copper_Flesh.md) | WljSWz | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P1 | 42 | [Protoplanetary disk<br>圆柱包围内的体积尘埃盘 renderer](../curation/deep-generated/shaders/MdtGRl-Protoplanetary_disk.md) | MdtGRl | complex-technique, interaction-audit, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs second-pass explanation.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P1 | 42 | [Fractal Explorer DOF<br>交互式分形浏览器](../curation/deep-generated/shaders/MdyGRW-Fractal_Explorer_DOF.md) | MdyGRW | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | ... | ... | ... | ... | ... | 343 more in JSON report |
 

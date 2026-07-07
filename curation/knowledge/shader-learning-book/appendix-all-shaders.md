@@ -133,7 +133,7 @@
 | 127 | Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验 | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../../deep-generated/shaders/ltj3Wc-Brush_Experiment_3.md) |
 | 128 | Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市 | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 92 | [doc](../../deep-generated/shaders/WlKXzm-Orbital_Megastructure.md) |
 | 129 | sound - acid jam / Shadertoy Sound pass 的 acid tec... | 音频、鼠标、键盘与交互控制 | 4 | core | 93 | [doc](../../deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) |
-| 130 | STELLAR CLOUDS / 多 buffer 体积星云渲染器 | 云、雾、烟与体积积分 | 5 | advanced | 92 | [doc](../../deep-generated/shaders/DtdSz7-STELLAR_CLOUDS.md) |
+| 130 | STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例 | 云、雾、烟与体积积分 | 5 | advanced | 92 | [doc](../../deep-generated/shaders/DtdSz7-STELLAR_CLOUDS.md) |
 | 131 | Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 86 | [doc](../../deep-generated/shaders/WfcGWj-Trailing_the_Twinkling_Tunnel_...md) |
 | 132 | Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh... | 空间重复、镜像、折叠与分形距离估计 | 4 | advanced | 88 | [doc](../../deep-generated/shaders/ttscWn-Mandelbrot_Pattern_Decoration.md) |
 | 133 | Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的... | 2D 形状函数、mask 与抗锯齿 | 3 | core | 88 | [doc](../../deep-generated/shaders/4td3zj-Raymarched_Hexagonal_Truchet.md) |
@@ -386,7 +386,7 @@
 | 380 | [TWITCH] Mandelbox Sweeper / Twitch live coding 产物的 Mandelbo... | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 4 | case-study | 88 | [doc](../../deep-generated/shaders/3lyXDm-_TWITCH_Mandelbox_Sweeper.md) |
 | 381 | Bokeh blur / 解析式 bokeh blur 实验 | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | advanced | 89 | [doc](../../deep-generated/shaders/ldf3RN-Bokeh_blur.md) |
 | 382 | Da Rasterizer / 手写极简 rasterizer shader | 相机射线与解析几何求交 | 2 | tutorial | 89 | [doc](../../deep-generated/shaders/MsjSzz-Da_Rasterizer.md) |
-| 383 | single pass CFD / 单 buffer 自反馈的流体/CFD 实验 | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 89 | [doc](../../deep-generated/shaders/MdKXRy-single_pass_CFD.md) |
+| 383 | single pass CFD / 这是一个单 buffer 的二维流体近似 | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 89 | [doc](../../deep-generated/shaders/MdKXRy-single_pass_CFD.md) |
 | 384 | 301's Fire Shader - Remix 3 / 短小的 plasma-fire remix shader | 火焰、极光、闪电、等离子与能量线 | 2 | core | 86 | [doc](../../deep-generated/shaders/4ttGWM-301_s_Fire_Shader_-_Remix_3.md) |
 | 385 | Shiny Circle / 低复杂度的 2D 发光圆环 | 2D 形状函数、mask 与抗锯齿 | 1 | tutorial | 85 | [doc](../../deep-generated/shaders/ltBXRc-Shiny_Circle.md) |
 | 386 | Chill Smoke Orb / 短小的单 pass 体积烟雾球 | 云、雾、烟与体积积分 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/tflBDM-Chill_Smoke_Orb.md) |
@@ -407,7 +407,7 @@
 | 401 | Branchless Voxel Raycasting / branchless DDA 体素 raycaster | 体素、网格遍历与离散空间 | 3 | core | 92 | [doc](../../deep-generated/shaders/4dX3zl-Branchless_Voxel_Raycasting.md) |
 | 402 | marble / 玻璃弹珠 raymarch shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | core | 91 | [doc](../../deep-generated/shaders/XsSGDh-marble.md) |
 | 403 | Warping - procedural 4 / 经典 2D FBM domain warping 示例 | Hash、随机、噪声与 fBM | 3 | tutorial | 94 | [doc](../../deep-generated/shaders/MdSXzz-Warping_-_procedural_4.md) |
-| 404 | LEGO Denoising / 大型 LEGO 场景 denoising pipeline | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 94 | [doc](../../deep-generated/shaders/msG3zG-LEGO_Denoising.md) |
+| 404 | LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”... | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 94 | [doc](../../deep-generated/shaders/msG3zG-LEGO_Denoising.md) |
 | 405 | 4D Beats / 音频同步的 4D 网格发光 shader | 音频、鼠标、键盘与交互控制 | 4 | advanced | 90 | [doc](../../deep-generated/shaders/tfK3Dy-4D_Beats.md) |
 | 406 | glowingMarblingBlack / 极短的黑白 marbling 片元 shader | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/WtdXR8-glowingMarblingBlack.md) |
 | 407 | More spheres / 简单但完整的彩球 path tracer | 法线、阴影、AO 与基础光照 | 4 | core | 91 | [doc](../../deep-generated/shaders/lsX3DH-More_spheres.md) |

@@ -6,42 +6,87 @@ name: STELLAR CLOUDS
 author: alro
 source_url: https://www.shadertoy.com/view/DtdSz7
 local_folder: assets/love-top-1000/000336-DtdSz7-STELLAR_CLOUDS
+thumbnail: assets/love-top-1000/000336-DtdSz7-STELLAR_CLOUDS/thumbnail.jpg
 render_sample: artifacts/render-samples/DtdSz7-STELLAR_CLOUDS.png
-deep_status: reviewed_code_render_limited
+draft_source: manual_code_visual_review
+deep_status: reviewed_visual_and_code_volumetric_nebula
 ```
 
 ## 视觉判断
 
-本地截图是白屏，说明当前预览链路没有正确复现最终画面，可能与多 buffer 分帧渲染、蓝噪声纹理加载或曝光累积有关。源码描述和 pass 结构指向的是体积星云/恒星云：一个在盒体体积内 raymarch 的发光云团场景。
+缩略图是一个偏电影感的星云体积：画面中间有蓝白色透光云腔，周围被粉红、紫灰、暗红色厚云包围，局部还有细小星点。它的亮部不是普通贴图叠加，而像光从体积内部或边缘穿过云层后被散射出来；暗部也不是纯黑，而是随着密度和透射逐渐变厚。整体可以归为“有限盒体内的程序体积云/星云 raymarch”。
+
+本地自动截图是白屏，这与源码中的分 tile 渲染、历史 buffer、blue noise 检测和预览低步数逻辑有关。白屏不代表 shader 视觉为空；源码与缩略图高度一致：它用 gyroid/fbm 生成云密度，在视线方向积分密度和散射，再沿太阳方向做次级积分估计透光和阴影。
 
 ## 代码理解
 
-Image + Common + Buffer A + Buffer B。Image pass 很薄，只是读取 Buffer B 的结果。Buffer A 用前几个像素保存相机极角、鼠标状态、相机位置和分辨率变化标记，相当于把交互状态写进纹理。
+结构由 Common、Buffer A、Buffer B 和 Image 组成。Common 只提供常量和 `saturate` 等基础工具。Buffer A 不渲染画面，只在前四个 texel 存相机状态：鼠标极角、鼠标位置、相机位置、分辨率变化标记和鼠标按下状态。这个小状态表让 Buffer B 能在交互时更新视角，并在分辨率变化时重置分帧渲染。
 
-Buffer B 是主体。它先用 AABB slab 方法求射线进入云体积盒的起止距离，然后在 `mainRay` 中进行主 raymarch。密度来自 gyroid/fbm 体积噪声，`lightRay` 沿太阳方向做二次光线步进来估计入射光和阴影，散射参数借用了 Rayleigh/Ozone 风格的系数并为画面效果放大。代码还使用 blue noise/dithering 降低条带，并把完整渲染拆成 tile/分帧方式，交互时用低步数，静止后逐步提高质量。
+Buffer B 是主体。它先定义 `CLOUD_EXTENT` 形成一个 `[-10, 10]` 的 AABB 云盒，`intersectAABB` / `getCloudIntersection` 用 slab 方法求视线与云盒的进入和离开距离。这样 raymarch 只在体积盒内部发生，避免在空背景里浪费步数。
+
+密度来自 `clouds(p)`。底层是 `gyroid` 和 12 层 `fbm`：每层把点乘、sin/cos 和旋转缩放结合起来，形成卷曲、连续、带洞的三维纹理。`clouds` 再用点到中心的距离和噪声阈值塑造大结构，得到中心较空、边缘有厚云团的星云形态。代码里还加了很小的基础密度，让背景 haze 不至于完全断掉。
+
+光照分两层。`mainRay` 沿相机射线步进，每个采样点读取密度；如果有云，就调用 `lightRay` 沿太阳方向继续采样一小段，估计太阳光到达这个点时被云吸收了多少。散射项使用 Rayleigh/Ozone 风格的系数并做了艺术化放大，phase function 混合前向和后向 Henyey-Greenstein，让顺光和逆光都保留细节。
+
+积分时使用 Beer-Lambert 透射：`sampleSigmaE` 控制这一小段对光的吸收，`totalTransmittance` 记录从相机到当前采样点的剩余透光率。颜色累加使用 Hillaire/Frostbite 风格的能量守恒近似 `(luminance - luminance * transmittance) / sigmaE`，比简单 `color += density * light` 更稳定，也更容易形成厚云边缘的层次。
+
+画面中的星点不是背景贴图，而是 `getStars(p)` 在体积空间里用 cell hash 找最近随机点，再用 palette 和 glow 做局部发光。星光会乘以密度阈值参与 ambient，让星点像嵌在云中，而不是贴在屏幕上。
+
+性能上，Buffer B 有两套步数：静止全质量 `STEPS_PRIMARY=75` / `STEPS_LIGHT=32`，交互预览低质量 `7/7`。它还用 blue noise 加 golden ratio frame offset 抖动 ray 起点，减少体积 marching 的条带。高分辨率时不是每帧重画全屏，而是按横向 tile 分帧更新；未更新区域沿用旧 Buffer B 内容。
+
+Image pass 很薄，只是读取 Buffer B 的颜色。真正的相机、体积、光照、dither、tile 更新都在 Buffer B。
 
 ## 重写简介
 
-一个多 buffer 体积星云渲染器。它把相机状态存在 Buffer A，在 Buffer B 中对 gyroid/fbm 密度场做盒体 raymarch，并为每个采样点追踪太阳方向光照、吸收、散射和辉光，最后通过 Image pass 输出累积好的恒星云画面。
+这是一个高质量体积星云 raymarch 案例。它把星云限制在 AABB 云盒中，用 gyroid/fbm 生成卷曲密度场，用主视线积分可见云层，用太阳方向次级光线估计体积内部的透光与遮挡，再通过 Beer-Lambert、phase function、blue noise 和分 tile 累积得到柔和、厚重、有星点嵌入感的宇宙云团。
+
+## 教学拆解
+
+### 1. 为什么先求 AABB 交点
+
+体积 raymarch 最怕在空空间里无意义步进。这里先把星云看成一个有限盒子，视线不穿过盒子时直接返回背景；穿过盒子时只在进入点到离开点之间采样。这个步骤很基础，但决定了体积效果是否可用。对学习者来说，AABB 交点是“有限体积云”和“无限雾场”的分界。
+
+### 2. gyroid/fbm 为什么适合星云
+
+普通 value noise 容易像软糊纹理，perlin/fbm 容易形成云状块面；gyroid 的 sin/cos 结构天然带有卷曲洞穴感。多层旋转缩放后，它能产生类似星云、烟雾、珊瑚洞、能量云的连续结构。这个 shader 又用距离场 smoothstep 调整中心和外缘，使星云不是均匀填满盒子，而是有开口、厚边和透光腔。
+
+### 3. 主光线和太阳光线的区别
+
+主光线回答“相机看到多少云”；太阳光线回答“这个云点被照亮多少”。如果只沿主光线累计密度，画面会像雾板，缺少内部阴影。这里每个采样点还沿 `sunDirection` 采样密度，密度越厚，太阳光越少，云团自然出现亮边、暗腹和透光层次。这是体积云教学里最重要的结构。
+
+### 4. phase function 如何控制观感
+
+Henyey-Greenstein phase function 用视线和光线夹角 `mu` 决定散射强度。前向散射会让靠近太阳方向的云边很亮，后向散射能保留背光方向的细节。代码混合两个 lobes，而不是只用一个强前向项，因此缩略图里既有明亮透光边，也有暗部中的柔和体积。
+
+### 5. blue noise 与分帧渲染的作用
+
+体积步数有限时，等距采样会出现条带。blue noise 抖动每个像素的起点，再用 frame index 和 golden ratio 改变 offset，可以把条带变成更自然的噪声。分 tile 渲染则把昂贵全质量积分分散到多帧：交互时先低步数预览，静止后逐块更新到高质量。这是 Shadertoy 体积大片常见的性能策略。
+
+### 6. 为什么它不是粒子星云
+
+画面看起来像有星点和云团，但没有粒子系统、没有星云网格，也没有模型资源。所有云形来自程序密度函数，星点来自空间 hash。它适合学习体积积分和程序密度，不适合直接拿去做可编辑星云资产。
 
 ## 可复用技巧
 
-- 体积云可以放在有限 AABB 内，先求交区再 march，避免无意义步进。
-- 主光线 + 次级光线的双层积分能做出云体内部透光和遮挡。
-- gyroid/fbm 很适合生成星云这类连续、卷曲、带孔洞的体积结构。
-- 多 buffer 分帧/分 tile 渲染适合高步数体积效果，但需要预览器正确支持历史帧。
+- 有限体积先做 AABB/slab 交点，能显著减少 raymarch 空步。
+- gyroid/fbm 适合生成卷曲、多孔、非规则的星云或厚烟结构。
+- 主光线积分 + 光源方向次级积分，是体积云内部透光和阴影的核心。
+- Beer-Lambert 透射和 phase function 比简单密度叠色更容易形成厚度。
+- blue noise 起点抖动可以把 marching banding 变成可接受的细噪声。
+- 高成本体积效果可做交互低步数、静止分 tile 高质量刷新。
 
 ## 局限
 
-- 本地 render sample 当前白屏，报告中的视觉理解主要来自源码结构，而不是成功截图。
-- 依赖 blue noise 纹理和历史 buffer，离线截图工具需要更长 settle 或更完整的多帧调度。
-- 这是体积效果，不含可编辑的星云模型或粒子数据。
+- 当前本地预览白屏，需要 renderer 支持足够 settle 帧、Buffer B 历史和 blue noise 输入检测。
+- 密度和散射参数偏艺术化，不是严格天体物理模拟。
+- 星点来自 hash glow，不是天文数据或粒子资产。
+- 分 tile 历史策略对离线截图不友好，必须等完整 tile 更新后再评价最终画面。
 
 ## 二次复查记录
 
-- 复查日期：2026-07-02
-- 队列原因：P0 来自 `reviewed_code_render_limited`、多 pass feedback、白屏预览和 Top 200 体积云技术价值；需要明确它是体积积分案例。
-- Pass / 状态结构：Buffer A 只在前几个 texel 保存相机极角、鼠标、相机位置、分辨率变化和鼠标按下状态；Buffer B 是主体渲染，先用 `intersectAABB`/slab 求云盒入口，再以 `mainRay` 积分 gyroid/fbm 密度，采样点通过 `lightRay` 沿太阳方向估算遮挡和入射光；Image 只读取 Buffer A/B 合成结果。Buffer B 还按屏幕 tile 分帧渲染，并在预览/交互阶段降低步数。
-- 资源判断：没有模型资源；蓝噪声是降低体积 marching 条带的 2D 辅助纹理，云体本身来自 gyroid/fbm 程序密度场。没有可导出的星云网格或粒子表。
-- 当前预览问题：白屏更像历史 buffer、blue noise 尺寸检测或 tile 分帧 settle 不足导致；源码中 `blueNoiseNotLoaded`、`renderPreview` 和 `framesToDraw` 都会影响第一帧质量。
-- 后续排查动作：预览器为体积类 shader 增加 settle 帧数和 Buffer B tile 完成检测；知识库拆“有限盒体体积 raymarch”“主光线+太阳次级光线”“blue noise 起点抖动”三个学习页。
+- 复查日期：2026-07-07
+- 队列原因：体积云/星云主线样本；自动截图白屏但源码完整，适合补充教学手册的体积积分章节。
+- Pass / 状态结构：Buffer A 存相机与分辨率状态；Buffer B 执行 AABB 体积 raymarch、太阳次级光线、blue noise 抖动和分 tile 更新；Image 输出 Buffer B。
+- 资源判断：没有模型资源；外部 2D 纹理是 blue noise 辅助输入，星云主体由程序密度生成。
+- 当前预览问题：白屏与历史 buffer、分 tile settle、blue noise 尺寸检测有关，单帧截图不可信。
+- 教学定位：放入“体积 raymarch / 星云云体 / 散射与透射 / 分帧高质量渲染”章节。

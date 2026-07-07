@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T13:32:27.573Z",
+  "generated_at": "2026-07-07T13:36:44.500Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -17266,7 +17266,7 @@
       "sequence": 130,
       "id": "DtdSz7",
       "name": "STELLAR CLOUDS",
-      "zh_subtitle": "多 buffer 体积星云渲染器",
+      "zh_subtitle": "这是一个高质量体积星云 raymarch 案例",
       "author": "alro",
       "source_url": "https://www.shadertoy.com/view/DtdSz7",
       "document_path": "curation/deep-generated/shaders/DtdSz7-STELLAR_CLOUDS.md",
@@ -17301,12 +17301,12 @@
       "difficulty": 5,
       "role": "advanced",
       "priority": 92,
-      "why_learn": "一个多 buffer 体积星云渲染器。它把相机状态存在 Buffer A，在 Buffer B 中对 gyroid/fbm 密度场做盒体 raymarch，并为每个采样点追踪太阳方向光照、吸收、散射和辉光，最后通过 Image pass 输出累积好的恒星云画面。",
+      "why_learn": "这是一个高质量体积星云 raymarch 案例。它把星云限制在 AABB 云盒中，用 gyroid/fbm 生成卷曲密度场，用主视线积分可见云层，用太阳方向次级光线估计体积内部的透光与遮挡，再通过 Beer-Lambert、phase function、blue noise 和分 tile 累积得到柔和、厚重、有星点嵌入感的宇宙云团。",
       "key_takeaways": [
-        "体积云可以放在有限 AABB 内，先求交区再 march，避免无意义步进。",
-        "主光线 + 次级光线的双层积分能做出云体内部透光和遮挡。",
-        "gyroid/fbm 很适合生成星云这类连续、卷曲、带孔洞的体积结构。",
-        "多 buffer 分帧/分 tile 渲染适合高步数体积效果，但需要预览器正确支持历史帧。"
+        "有限体积先做 AABB/slab 交点，能显著减少 raymarch 空步。",
+        "gyroid/fbm 适合生成卷曲、多孔、非规则的星云或厚烟结构。",
+        "主光线积分 + 光源方向次级积分，是体积云内部透光和阴影的核心。",
+        "Beer-Lambert 透射和 phase function 比简单密度叠色更容易形成厚度。"
       ],
       "prerequisites": [
         "噪声/fBM",
@@ -17324,8 +17324,8 @@
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/抗锯齿",
-        "技术实现/后处理/Bloom_Glow",
         "技术实现/程序信号/fBM_多层噪声",
+        "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/次表面散射",
@@ -17334,6 +17334,7 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查",
+        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/多 Pass 管线",
         "技术实现/状态与模拟/粒子系统"
       ],
@@ -17345,6 +17346,11 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
           },
           {
             "chapter": "foundation.hash-random-noise",
@@ -17395,18 +17401,13 @@
             "chapter": "systems.simulation-fluid-particles",
             "score": 18,
             "reason": "文本强调模拟系统"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "体积云雾 topic"
           }
         ],
         "manual_reasons": [
           "多 buffer 星云体积渲染器",
           "AABB 体积 raymarch、gyroid/fBM 密度、二次光线散射和分帧累积是重点"
         ],
-        "summary_excerpt": "一个多 buffer 体积星云渲染器。它把相机状态存在 Buffer A，在 Buffer B 中对 gyroid/fbm 密度场做盒体 raymarch，并为每个采样点追踪太阳方向光照、吸收、散射和辉光，最后通过 Image pass 输出累积好的恒星云画面。"
+        "summary_excerpt": "这是一个高质量体积星云 raymarch 案例。它把星云限制在 AABB 云盒中，用 gyroid/fbm 生成卷曲密度场，用主视线积分可见云层，用太阳方向次级光线估计体积内部的透光与遮挡，再通过 Beer-Lambert、phase function、blue noise 和分 tile 累积得到柔和、厚重、有星点嵌入感的宇宙云团。"
       }
     },
     {
@@ -51089,16 +51090,23 @@
       "sequence": 383,
       "id": "MdKXRy",
       "name": "single pass CFD",
-      "zh_subtitle": "单 buffer 自反馈的流体/CFD 实验",
+      "zh_subtitle": "这是一个单 buffer 的二维流体近似",
       "author": "flockaroo",
       "source_url": "https://www.shadertoy.com/view/MdKXRy",
       "document_path": "curation/deep-generated/shaders/MdKXRy-single_pass_CFD.md",
       "likes": 194,
       "topics": [
+        "shader-fundamentals",
+        "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
         "interaction-game-ui",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "systems.simulation-fluid-particles",
       "primary_chapter_title": "流体、粒子、反应扩散与元胞自动机",
@@ -51113,12 +51121,12 @@
       "difficulty": 4,
       "role": "advanced",
       "priority": 89,
-      "why_learn": "一个单 buffer 自反馈的流体/CFD 实验。它用旋转式自平流更新纹理状态，避免显式 divergence-free pressure step，再由 image pass 显示流场；当前本地截图未能触发有效初始状态，需要交互初始化后复查。",
+      "why_learn": "这是一个单 buffer 的二维流体近似。它不求压力、不做显式散度清除，而是从上一帧场中估计多尺度局部旋度，把旋度转换成采样位移，再用反馈纹理自平流颜色场。随机方向采样提供统计平均，多尺度循环提供大涡和小涡，中心 motor 提供持续能量。它是“用旋转驱动的自反馈流体纹理”，不是严格物理 CFD。",
       "key_takeaways": [
-        "旋转式 advection 可作为简化流体的低成本替代方案。",
-        "自反馈 buffer 适合保存速度/密度一类随时间演化的状态。",
-        "初始化逻辑要明确暴露给使用者，否则截图会停在空场。",
-        "对 simulation shader，文档必须记录初始帧、按键和等待时间。"
+        "单 buffer 自反馈可以保存随时间演化的颜色/速度混合状态。",
+        "局部旋度估计可以制造涡旋感，适合颜料、烟雾、云图、抽象流体纹理。",
+        "多尺度旋转采样比单尺度 blur/advection 更容易得到大结构和细节同时存在的流动。",
+        "随机方向采样可用时间平均换取低成本近似。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -51130,18 +51138,22 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/麦克风_摄像头",
         "技术实现/音视频与输入/纹理采样",
+        "技术实现/后处理/Blur_Gaussian_Bokeh",
+        "技术实现/程序信号/分形_空间折叠",
         "技术实现/程序信号/Hash_随机",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
-        "技术实现/状态与模拟/多 Pass 管线"
+        "技术实现/状态与模拟/多 Pass 管线",
+        "技术实现/状态与模拟/时间累积"
       ],
       "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
@@ -51164,6 +51176,11 @@
           },
           {
             "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
             "score": 16,
             "reason": "文本强调多 pass/反馈"
           },
@@ -51171,21 +51188,6 @@
             "chapter": "systems.multipass-feedback",
             "score": 5,
             "reason": "pass 数量 2"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
           },
           {
             "chapter": "systems.audio-interaction",
@@ -51204,15 +51206,25 @@
           },
           {
             "chapter": "systems.audio-interaction",
+            "score": 14,
+            "reason": "文本强调音频/交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
             "score": 6,
             "reason": "输入类型 keyboard"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
           }
         ],
         "manual_reasons": [
           "单 buffer 自反馈 CFD",
           "旋转式 self-advection 近似保持不可压缩，初始化和反馈状态是理解重点"
         ],
-        "summary_excerpt": "一个单 buffer 自反馈的流体/CFD 实验。它用旋转式自平流更新纹理状态，避免显式 divergence-free pressure step，再由 image pass 显示流场；当前本地截图未能触发有效初始状态，需要交互初始化后复查。"
+        "summary_excerpt": "这是一个单 buffer 的二维流体近似。它不求压力、不做显式散度清除，而是从上一帧场中估计多尺度局部旋度，把旋度转换成采样位移，再用反馈纹理自平流颜色场。随机方向采样提供统计平均，多尺度循环提供大涡和小涡，中心 motor 提供持续能量。它是“用旋转驱动的自反馈流体纹理”，不是严格物理 CFD。"
       }
     },
     {
@@ -53881,7 +53893,7 @@
       "sequence": 404,
       "id": "msG3zG",
       "name": "LEGO Denoising",
-      "zh_subtitle": "大型 LEGO 场景 denoising pipeline",
+      "zh_subtitle": "这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”...",
       "author": "Mathis",
       "source_url": "https://www.shadertoy.com/view/msG3zG",
       "document_path": "curation/deep-generated/shaders/msG3zG-LEGO_Denoising.md",
@@ -53914,12 +53926,12 @@
       "difficulty": 5,
       "role": "capstone",
       "priority": 94,
-      "why_learn": "一个大型 LEGO 场景 denoising pipeline。它用 SDF volume 表达积木几何，主 buffer 生成 noisy path tracing/GI/反射/阴影数据，再通过 SVGF 和专门的反射、软阴影滤波 pass 逐步清理，最终做 ACES 输出；当前本地预览未成功呈现画面。",
+      "why_learn": "这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”结合起来的高级案例。它先把由程序 primitive 和 brick 列表描述的 LEGO 房间注入 cubemap SDF volume，再用 primary ray 生成 G-buffer、间接光、阴影和反射的 noisy 估计，之后通过历史重投影、SVGF、wavelet filter、T…",
       "key_takeaways": [
-        "复杂 SDF 场景可先预计算成 volume/cubemap，换取主 raymarch 性能。",
-        "降噪文档要区分 G-buffer、历史重投影、SVGF、wavelet pass 和最终合成。",
-        "LEGO 积木是 SDF primitive 组合教学的好案例：brick、stud、panel 都可拆成小距离函数。",
-        "Image pass 保持薄层，只负责 tone mapping，有利于分析前面 buffer。"
+        "复杂程序 SDF 可以先写入 volume/cubemap，加速后续 sphere tracing。",
+        "用固定 texel 保存相机、太阳和历史相机状态，能支撑重投影和交互移动。",
+        "Denoiser 必须依赖 G-buffer 属性：深度、法线、材质/颜色和 motion/reprojection。",
+        "间接光适合 SVGF/moments/variance，反射和软阴影适合按 cone/hit distance 的 wavelet filter。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -53931,75 +53943,30 @@
         "把场景和后期拆成两个 pass",
         "写一个简单 TAA/累积 buffer"
       ],
-      "visual_category": "主分类/图像后处理/色彩校正_Tone Mapping",
+      "visual_category": "主分类/材质与物体/建筑_城市_室内",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
         "技术实现/音视频与输入/键盘",
-        "技术实现/音视频与输入/麦克风_摄像头",
+        "技术实现/音视频与输入/鼠标",
         "技术实现/后处理/抗锯齿",
+        "技术实现/后处理/色散_RGB Shift",
         "技术实现/后处理/色调映射",
-        "技术实现/程序信号/Hash_随机",
-        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/反射_折射_Fresnel",
-        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/运行能力/依赖 Volume 资源",
-        "技术实现/状态与模拟/多 Pass 管线"
+        "技术实现/状态与模拟/反馈 Buffer",
+        "技术实现/状态与模拟/多 Pass 管线",
+        "技术实现/状态与模拟/时间累积"
       ],
       "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 4,
-            "reason": "交互 topic"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 14,
-            "reason": "文本强调音频/交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 6,
-            "reason": "输入类型 keyboard"
-          },
           {
             "chapter": "systems.multipass-feedback",
             "score": 10,
@@ -54012,15 +53979,60 @@
           },
           {
             "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
             "score": 16,
             "reason": "文本强调多 pass/反馈"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 7,
+            "reason": "pass 数量 7"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "路径追踪工程 topic"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
           }
         ],
         "manual_reasons": [
           "LEGO 场景路径追踪与降噪",
           "SVGF/小波降噪、GI 累积、反射阴影和复杂 SDF 场景组成高阶多 pass 工程案例"
         ],
-        "summary_excerpt": "一个大型 LEGO 场景 denoising pipeline。它用 SDF volume 表达积木几何，主 buffer 生成 noisy path tracing/GI/反射/阴影数据，再通过 SVGF 和专门的反射、软阴影滤波 pass 逐步清理，最终做 ACES 输出；当前本地预览未成功呈现画面。"
+        "summary_excerpt": "这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”结合起来的高级案例。它先把由程序 primitive 和 brick 列表描述的 LEGO 房间注入 cubemap SDF volume，再用 primary ray 生成 G-buffer、间接光、阴影和反射的 noisy 估计，之后通过历史重投影、SVGF、wavelet filter、TAA 和 ACES tone mapping 输出干净画面。它的学习价值在于完整展示：复杂几何加速、采样噪声来源、几何感知滤波和最终合成如何在 Shadertoy 多 pass 里协作。"
       }
     },
     {

@@ -35,7 +35,7 @@
 | 423 | Light Propagation Volume / Shadertoy 版 32^3 Light Propagat... | 5 | reference | 一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为 geometry volume 和 albedo volume，再逐帧在邻居 voxel 之间传播球谐表示的 RGB 光通量，最终 raymarch 场景时从 LPV 中采样低频间接光和雾光。 | [doc](../../deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md) |
 | 942 | Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例 | 5 | reference | 神庙廊柱场景中的储层采样环境遮蔽案例。它先用 SDF/raycast 生成建筑几何和 G-buffer，再把 AO 可见性方向编码成 reservoir，通过时间重投影和空间邻域合并复用方向，最后用分屏方式比较朴素少样本 AO 与 reservoir AO 的噪声差异。适合学习 ReSTIR/Reservoir 思想在 Shadertoy RGBA buf… | [doc](../../deep-generated/shaders/stVfWc-Reservoir_sampling.md) |
 | 683 | Jump Flooding / 多 buffer 的 2D 距离场生成演示 | 4 | tutorial | Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像素图中的轮廓点初始化为种子坐标，再通过 12 轮 3x3 大步长传播快速得到每个像素的最近种子点，最终可视化为方向场或彩虹距离场。适合学习 JFA、图像 SDF 预计算和 shader feedback buffer 的算法结构。 | [doc](../../deep-generated/shaders/4syGWK-Jump_Flooding.md) |
-| 404 | LEGO Denoising / 大型 LEGO 场景 denoising pipeline | 5 | capstone | 一个大型 LEGO 场景 denoising pipeline。它用 SDF volume 表达积木几何，主 buffer 生成 noisy path tracing/GI/反射/阴影数据，再通过 SVGF 和专门的反射、软阴影滤波 pass 逐步清理，最终做 ACES 输出；当前本地预览未成功呈现画面。 | [doc](../../deep-generated/shaders/msG3zG-LEGO_Denoising.md) |
+| 404 | LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”... | 5 | capstone | 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”结合起来的高级案例。它先把由程序 primitive 和 brick 列表描述的 LEGO 房间注入 cubemap SDF volume，再用 primary ray 生成 G-buffer、间接光、阴影和反射的 noisy 估计，之后通过历史重投影、SVGF、wavelet filter、T… | [doc](../../deep-generated/shaders/msG3zG-LEGO_Denoising.md) |
 | 518 | Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器 | 5 | reference | 一个可交互的 Mandalay 分形浏览器。它把相机状态、低分辨率距离预计算和全分辨率着色拆成多 pass，用粗距离作为起点加速复杂分形 raymarch。 | [doc](../../deep-generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md) |
 | 692 | Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r... | 5 | reference | Desert Passage II 是一个把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 raymarch demo。它对 AI 检索的价值不只是沙漠视觉，而是展示 Shadertoy 多 pass 中如何用 cubemap face 模拟体素/函数缓存，用额外显存换 Image pass 运行速度。 | [doc](../../deep-generated/shaders/WdGcDt-Desert_Passage_II.md) |
 | 539 | Face Generator / 把小型 FFHQ 生成器完整写进 GLSL 的 shader | 5 | reference | 一个把小型 FFHQ 生成器完整写进 GLSL 的 shader。它用多 pass 纹理保存中间特征图，将 32 维潜变量经过 dense、三层上采样卷积和 1x1 RGB 卷积，生成一格格 32x32 人脸。 | [doc](../../deep-generated/shaders/WtXfDs-Face_Generator_.md) |
@@ -51,7 +51,7 @@
 | 423 | Light Propagation Volume / Shadertoy 版 32^3 Light Propagat... | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 96 | [doc](../../deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md) |
 | 942 | Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 96 | [doc](../../deep-generated/shaders/stVfWc-Reservoir_sampling.md) |
 | 683 | Jump Flooding / 多 buffer 的 2D 距离场生成演示 | 多 Pass 管线、反馈 Buffer 与时间累积 | 4 | tutorial | 95 | [doc](../../deep-generated/shaders/4syGWK-Jump_Flooding.md) |
-| 404 | LEGO Denoising / 大型 LEGO 场景 denoising pipeline | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 94 | [doc](../../deep-generated/shaders/msG3zG-LEGO_Denoising.md) |
+| 404 | LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”... | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | capstone | 94 | [doc](../../deep-generated/shaders/msG3zG-LEGO_Denoising.md) |
 | 518 | Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 94 | [doc](../../deep-generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md) |
 | 692 | Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r... | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 94 | [doc](../../deep-generated/shaders/WdGcDt-Desert_Passage_II.md) |
 | 539 | Face Generator / 把小型 FFHQ 生成器完整写进 GLSL 的 shader | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 93 | [doc](../../deep-generated/shaders/WtXfDs-Face_Generator_.md) |
@@ -160,7 +160,7 @@
 | 99 | Rock-Paper-Scissor-4D / 四通道循环反应扩散反馈系统 | 流体、粒子、反应扩散与元胞自动机 | 5 | advanced | 90 | [doc](../../deep-generated/shaders/4sK3RD-Rock-Paper-Scissor-4D.md) |
 | 140 | curtain and ball / 多 buffer 布料物理实验 | 流体、粒子、反应扩散与元胞自动机 | 5 | advanced | 90 | [doc](../../deep-generated/shaders/MldXWX-curtain_and_ball.md) |
 | 675 | FFT Fluid / 太空、星云或天体视觉效果 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 90 | [doc](../../deep-generated/shaders/wdBGWG-FFT_Fluid.md) |
-| 383 | single pass CFD / 单 buffer 自反馈的流体/CFD 实验 | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 89 | [doc](../../deep-generated/shaders/MdKXRy-single_pass_CFD.md) |
+| 383 | single pass CFD / 这是一个单 buffer 的二维流体近似 | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 89 | [doc](../../deep-generated/shaders/MdKXRy-single_pass_CFD.md) |
 | 294 | strange fluid / 反馈采样式“怪流体” shader | 流体、粒子、反应扩散与元胞自动机 | 3 | core | 88 | [doc](../../deep-generated/shaders/XdcGW2-strange_fluid.md) |
 | 108 | Suture Fluid / 二维反馈状态场的假流体系统 | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 88 | [doc](../../deep-generated/shaders/XddSRX-Suture_Fluid.md) |
 | 11 | expansive reaction-diffusion / 多 buffer 反应扩散系统 | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 86 | [doc](../../deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md) |

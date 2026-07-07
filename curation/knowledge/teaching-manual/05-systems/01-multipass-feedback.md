@@ -39,24 +39,18 @@
 | #423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat... | 已深读，可直接学习（reviewed_visual_and_code_preview_limited_lpv） | 一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为 geometry volume 和 albedo volume，再逐帧在邻居 voxel 之间传播球谐表示的 RGB … | [doc](../../../deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md) |
 | #942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例 | 已深读，可直接学习（reviewed_visual_and_code_reservoir_ao） | 神庙廊柱场景中的储层采样环境遮蔽案例。它先用 SDF/raycast 生成建筑几何和 G-buffer，再把 AO 可见性方向编码成 reservoir，通过时间重投影和空间邻域合并复用方向，最后用分屏方式比较朴素少样本 AO 与 res… | [doc](../../../deep-generated/shaders/stVfWc-Reservoir_sampling.md) |
 | #683 Jump Flooding / 多 buffer 的 2D 距离场生成演示 | 已深读，可直接学习（reviewed_visual_and_code_jfa_distance_transform） | Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像素图中的轮廓点初始化为种子坐标，再通过 12 轮 3x3 大步长传播快速得到每个像素的最近种子点，最终可视化为方向场或彩虹距离场。适合学习 JFA、图… | [doc](../../../deep-generated/shaders/4syGWK-Jump_Flooding.md) |
+| #404 LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”... | 已深读，可直接学习（reviewed_visual_and_code_sdf_volume_denoising_pipeline） | 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”结合起来的高级案例。它先把由程序 primitive 和 brick 列表描述的 LEGO 房间注入 cubemap SDF volume，再用 primary ray 生成 … | [doc](../../../deep-generated/shaders/msG3zG-LEGO_Denoising.md) |
 | #518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器 | 已深读，可直接学习（reviewed_visual_and_code） | 一个可交互的 Mandalay 分形浏览器。它把相机状态、低分辨率距离预计算和全分辨率着色拆成多 pass，用粗距离作为起点加速复杂分形 raymarch。 | [doc](../../../deep-generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md) |
 | #692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r... | 已深读，可直接学习（reviewed_visual_and_code_cubemap_precompute） | Desert Passage II 是一个把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 raymarch demo。它对 AI 检索的价值不只是沙漠视觉，而是展示 Shadertoy 多 pass 中如何用 cubemap … | [doc](../../../deep-generated/shaders/WdGcDt-Desert_Passage_II.md) |
 | #539 Face Generator / 把小型 FFHQ 生成器完整写进 GLSL 的 shader | 已深读，可直接学习（reviewed_visual_and_code_mit） | 一个把小型 FFHQ 生成器完整写进 GLSL 的 shader。它用多 pass 纹理保存中间特征图，将 32 维潜变量经过 dense、三层上采样卷积和 1x1 RGB 卷积，生成一格格 32x32 人脸。 | [doc](../../../deep-generated/shaders/WtXfDs-Face_Generator_.md) |
-| #562 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个反馈驱动的蓝绿色星云/下沉空间 shader。它把多层 hash 星点、扭曲 UV、中心放射光和上一帧反馈叠加起来，再用距离相关 mip 采样让边缘漂移模糊。 | [doc](../../../deep-generated/shaders/MsVfWy-Sinking.md) |
 
 ### 横向比较顺序
 
-- 法线、阴影、AO 与基础光照：3 个。先读 #421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad...、#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#404 LEGO Denoising / 大型 LEGO 场景 denoising pipeline，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 法线、阴影、AO 与基础光照：3 个。先读 #421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad...、#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#404 LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”...，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - PBR、BRDF、粗糙度与金属度：1 个。先读 #942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 2D 形状函数、mask 与抗锯齿：1 个。先读 #683 Jump Flooding / 多 buffer 的 2D 距离场生成演示，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 地形、山谷、沙漠与自然场景：1 个。先读 #692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Shader 内应用、小游戏、GUI 与文字系统：1 个。先读 #518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器，比较它们的几何入口、材质项、pass 分工和性能取舍。
-
-### 下一批补写重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #404 LEGO Denoising / 大型 LEGO 场景 denoising pipeline | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个大型 LEGO 场景 denoising pipeline。它用 SDF volume 表达积木几何，主 buffer 生成 noisy path tracing/GI/反射/阴影数据，再通过 SVGF 和专门的反射、软阴影滤波 pa… | [doc](../../../deep-generated/shaders/msG3zG-LEGO_Denoising.md) |
 
 本章学习目标：掌握 Buffer A/B/C/D、上一帧反馈、历史累积、重投影和 pass 分工。
 
@@ -66,7 +60,7 @@
 - 难度范围：3-5
 - 角色结构：参考 6，核心 2，封顶 1，教程 1，进阶 1
 - 预览能力：完整可预览 7，媒体缺失 2，视觉可预览 2
-- 整理质量：已深读 10，结构化草稿 0，其他生成/未知 1
+- 整理质量：已深读 11，结构化草稿 0，其他生成/未知 0
 
 高频辅助技术：
 
@@ -75,15 +69,15 @@
 | 技术实现/状态与模拟/多 Pass 管线 | 11 |
 | 技术实现/运行能力/依赖外部媒体 | 9 |
 | 技术实现/几何生成/SDF_Raymarching | 8 |
+| 技术实现/状态与模拟/反馈 Buffer | 8 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 7 |
-| 技术实现/渲染与材质/法线_阴影_AO | 7 |
-| 技术实现/渲染与材质/体积渲染 | 7 |
 | 技术实现/运行能力/可完整预览 | 7 |
-| 技术实现/状态与模拟/反馈 Buffer | 7 |
-| 技术实现/程序信号/Hash_随机 | 6 |
 | 技术实现/后处理/色调映射 | 6 |
+| 技术实现/渲染与材质/法线_阴影_AO | 6 |
+| 技术实现/渲染与材质/体积渲染 | 6 |
 | 技术实现/音视频与输入/纹理采样 | 6 |
-| 技术实现/运行能力/依赖 Volume 资源 | 5 |
+| 技术实现/程序信号/Hash_随机 | 5 |
+| 技术实现/音视频与输入/鼠标 | 5 |
 
 ## 技术簇与合并阅读
 
@@ -97,7 +91,7 @@
 |---|---:|---|---|
 | #421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad... | 5 | 参考 | Shadertoy 没有通用 storage buffer 时，可以把 cubemap 当作多层结构化数据存储。；交互绘制应拆成“鼠标平滑”和“SDF/材质累积”两个 buffe… |
 | #423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat... | 5 | 参考 | 3D 体素数据可以打包到 2D buffer，需要明确 pack/unpack 规则和 channel layout。；LPV 文档要分清 geometry volume、alb… |
-| #404 LEGO Denoising / 大型 LEGO 场景 denoising pipeline | 5 | 封顶 | 复杂 SDF 场景可先预计算成 volume/cubemap，换取主 raymarch 性能。；降噪文档要区分 G-buffer、历史重投影、SVGF、wavelet pass … |
+| #404 LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”... | 5 | 封顶 | 复杂程序 SDF 可以先写入 volume/cubemap，加速后续 sphere tracing。；用固定 texel 保存相机、太阳和历史相机状态，能支撑重投影和交互移动。；… |
 
 ## 案例详解
 
@@ -131,7 +125,7 @@ Shadertoy 没有通用 storage buffer 时，可以把 cubemap 当作多层结构
 
 **对照阅读**
 
-#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#404 LEGO Denoising / 大型 LEGO 场景 denoising pipeline、#942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例
+#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#404 LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”...、#942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例
 
 **边界与注意**
 
@@ -169,7 +163,7 @@ Shadertoy 没有通用 storage buffer 时，可以把 cubemap 当作多层结构
 
 **对照阅读**
 
-#421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad...、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例、#404 LEGO Denoising / 大型 LEGO 场景 denoising pipeline
+#421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad...、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例、#404 LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”...
 
 **边界与注意**
 
@@ -253,27 +247,27 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 - 算法依赖帧序和 feedback buffer，静态截图要等迭代稳定。
 - 当前 demo 使用输入 sprite atlas，不是通用 UI 工具；换图需要改输入资源或初始化逻辑。
 
-### #404 LEGO Denoising / 大型 LEGO 场景 denoising pipeline
+### #404 LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”...
 
 - 原站：https://www.shadertoy.com/view/msG3zG
 - 深读：[doc](../../../deep-generated/shaders/msG3zG-LEGO_Denoising.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 封顶，优先级 94
-- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
-- 技术标签：法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、键盘、麦克风_摄像头、抗锯齿
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_volume_denoising_pipeline）
+- 技术标签：法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、键盘、鼠标、抗锯齿
 - Pass/Input：pass buffer 4，common 1，cubemap 1，image 1；input buffer 14，cubemap 4，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-一个大型 LEGO 场景 denoising pipeline。它用 SDF volume 表达积木几何，主 buffer 生成 noisy path tracing/GI/反射/阴影数据，再通过 SVGF 和专门的反射、软阴影滤波 pass 逐步清理，最终做 ACES 输出；当前本地预览未成功呈现画面。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”结合起来的高级案例。它先把由程序 primitive 和 brick 列表描述的 LEGO 房间注入 cubemap SDF volume，再用 primary ray 生成 G-buffer、间接光、阴影和反射的 noisy 估计，之后通过历史重投影、SVGF、wavelet filter、TAA 和 ACES tone mapping 输出干净画面。它的学习价值在于完整展示：复杂几何加速、采样噪声来源、几何感知滤波和最终合成如何在 Shadertoy 多 pass 里协作。
 
 **做法拆解**
 
-结构包括 Common、四个 Buffer、Cube A 和 Image。Common 定义天空采样、TBN、随机半球采样、Schlick Fresnel，以及大量 LEGO 距离函数：DFBrick、DFStud、DFPanel、DFDoor 等。Cube pass 构建/采样 SDF volume，把 LEGO 场景压入可查询结构以提高性能。 Buffer A/B 负责主采样、G-buffer、SDF tracing、间接光、反射和阴影初始估计；Buffer C/D 继续做 SVGF 与 wavelet 风格的多轮滤波。Image pass 只读取最终颜色，应用 ACES filmic tone mapping 和 gamma。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/键盘 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+这是一个完整的 SDF 体积加降噪渲染管线，pass 关系比普通 raymarch 复杂： - Common：定义相机、采样、Fresnel、编码/解码、LEGO SDF primitive、brick 列表和颜色表。 - Cube A：构建 SDF volume，并把 TAA 历史也存进 cubemap。 - Buffer A：维护相机/太阳状态，做 primary ray、G-buffer、间接 diffuse 初始采样和历史重投影。 - Buffer B：追踪 noisy reflections 和 soft shadows，并做第一层 SVGF/大半径滤波。 - Buffer C：继续对反射、阴影和间接 diffuse 做 wavelet/SVGF 风格过滤。 - Buffer D：最后一层降噪与 composition，输出最终光照并更新 moments。 - Image：从 cubemap TAA 区域读取最终颜色，做 ACES filmic 和 gamma。 Common 的 LEGO 几何非常值得学习。DFBrick 不是一个简单 box：它包含圆形 stud、底部空洞、内部支撑线等细节；还有 DFPanel、DFDoor、DFHandle、DFGrip、DFDisk、斜坡、圆砖和墙板等部件。场景不是导入模型，而是 BrickArray0/1 中的 BRICK 数据驱动：每个 brick 有位置、方向、颜色索引和部件类型，Cube A 根据类型调用不同 SDF 函数。 Cube A 是性能关键。它把 3D 场景映射到 cubemap 的二维展开区域，按 BuildFrames=7 分批把 brick…
 
 **独特亮点**
 
-复杂 SDF 场景可先预计算成 volume/cubemap，换取主 raymarch 性能。；降噪文档要区分 G-buffer、历史重投影、SVGF、wavelet pass 和最终合成。；LEGO 积木是 SDF primitive 组合教学的好案例：brick、stud、panel 都可拆成小距离函数。；Image pass 保持薄层，只负责 tone mapping，有利于分析前面 buffer。
+复杂程序 SDF 可以先写入 volume/cubemap，加速后续 sphere tracing。；用固定 texel 保存相机、太阳和历史相机状态，能支撑重投影和交互移动。；Denoiser 必须依赖 G-buffer 属性：深度、法线、材质/颜色和 motion/reprojection。；间接光适合 SVGF/moments/variance，反射和软阴影适合按 cone/hit distance 的 wavelet filter。；TAA 需要 neighborhood clamp，否则重投影历史容易在遮挡变化处拖影。；把 Image pass 保持为 tone mapping，有助于逐层调试复杂 pipeline。
 
 **学习动作**
 
@@ -287,13 +281,9 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 
 **边界与注意**
 
-- 当前 render sample 不可信，需要更长时间、多帧历史或修复 cubemap 资源后复查。
-- 代码规模大，单篇只能整理架构，不能覆盖所有 denoiser 权重细节。
-- 依赖历史 buffer 与高分辨率限制，自动批量截图容易失败。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/键盘 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+- 当前本地预览失败，需要跑完 Cube A BuildFrames、cubemap 兼容和多 buffer 历史才能验证最终画面。
+- SDF volume 是近似加速结构，带来几何质量下降、颜色 bleeding 和 LEGO logo 缺失。
+- 透明窗没有完整实现，蓝色面板并非真正物理透明。
 
 ### #518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器
 
@@ -325,7 +315,7 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 
 **对照阅读**
 
-#421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad...、#76 Liquid Toy / 这是一个“假流体高度场”范例、#404 LEGO Denoising / 大型 LEGO 场景 denoising pipeline、#562 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader
+#421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad...、#76 Liquid Toy / 这是一个“假流体高度场”范例、#404 LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”...、#562 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader
 
 **边界与注意**
 

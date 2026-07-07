@@ -7,8 +7,8 @@
     "shader_count": 1000,
     "queued_count": 423,
     "p0": 0,
-    "p1": 136,
-    "p2": 287
+    "p1": 133,
+    "p2": 290
   },
   "counts_by_category": {
     "complex-technique": 308,
@@ -19,13 +19,13 @@
     "media-runtime-audit": 123,
     "interaction-audit": 75,
     "missing-media": 73,
-    "preview-or-render-issue": 41,
+    "preview-or-render-issue": 38,
     "rights-risk-review": 34
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 136,
-    "P2": 287
+    "P1": 133,
+    "P2": 290
   },
   "queue": [
     {
@@ -345,62 +345,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "DtdSz7",
-      "name": "STELLAR CLOUDS",
-      "zh_subtitle": "多 buffer 体积星云渲染器",
-      "author": "alro",
-      "likes": 336,
-      "sequence": 130,
-      "priority": "P1",
-      "score": 63,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "second-pass-reviewed",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 130).",
-        "Deep status needs follow-up: reviewed_code_render_limited.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/DtdSz7",
-      "document_path": "curation/deep-generated/shaders/DtdSz7-STELLAR_CLOUDS.md",
-      "local_folder": "assets/love-top-1000/000336-DtdSz7-STELLAR_CLOUDS",
-      "render_sample": "artifacts/render-samples/DtdSz7-STELLAR_CLOUDS.png",
-      "deep_status": "reviewed_code_render_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true
-    },
-    {
       "id": "4dSBDt",
       "name": "Enscape Cube",
       "zh_subtitle": "海面体积云与漂浮立方体的综合渲染器",
@@ -560,63 +504,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "msG3zG",
-      "name": "LEGO Denoising",
-      "zh_subtitle": "大型 LEGO 场景 denoising pipeline",
-      "author": "Mathis",
-      "likes": 188,
-      "sequence": 404,
-      "priority": "P1",
-      "score": 61,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "second-pass-reviewed"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Preview capability is visual-only.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/msG3zG",
-      "document_path": "curation/deep-generated/shaders/msG3zG-LEGO_Denoising.md",
-      "local_folder": "assets/love-top-1000/000188-msG3zG-LEGO_Denoising",
-      "render_sample": "artifacts/render-samples/msG3zG-LEGO_Denoising.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "cubemap": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 14,
-        "cubemap": 4,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true
-    },
-    {
       "id": "mtlBzX",
       "name": "Radiance Cascades",
       "zh_subtitle": "把 Radiance Cascades 论文思路塞进 Shad...",
@@ -735,56 +622,6 @@
       "rights_flags": [
         "reviewed_visual_and_code"
       ],
-      "second_pass_reviewed": true
-    },
-    {
-      "id": "MdKXRy",
-      "name": "single pass CFD",
-      "zh_subtitle": "单 buffer 自反馈的流体/CFD 实验",
-      "author": "flockaroo",
-      "likes": 194,
-      "sequence": 383,
-      "priority": "P1",
-      "score": 57,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "second-pass-reviewed"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdKXRy",
-      "document_path": "curation/deep-generated/shaders/MdKXRy-single_pass_CFD.md",
-      "local_folder": "assets/love-top-1000/000194-MdKXRy-single_pass_CFD",
-      "render_sample": "artifacts/render-samples/MdKXRy-single_pass_CFD.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "visual-only",
-      "topics": [
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
       "second_pass_reviewed": true
     },
     {
@@ -12079,6 +11916,64 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "MdKXRy",
+      "name": "single pass CFD",
+      "zh_subtitle": "这是一个单 buffer 的二维流体近似",
+      "author": "flockaroo",
+      "likes": 194,
+      "sequence": 383,
+      "priority": "P2",
+      "score": 30,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MdKXRy",
+      "document_path": "curation/deep-generated/shaders/MdKXRy-single_pass_CFD.md",
+      "local_folder": "assets/love-top-1000/000194-MdKXRy-single_pass_CFD",
+      "render_sample": "artifacts/render-samples/MdKXRy-single_pass_CFD.png",
+      "deep_status": "reviewed_visual_and_code_rotational_self_advection_cfd",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "keyboard": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "ltjGDd",
       "name": "Shiny sphere lights",
       "zh_subtitle": "解析几何灯光 demo",
@@ -14228,6 +14123,62 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "DtdSz7",
+      "name": "STELLAR CLOUDS",
+      "zh_subtitle": "这是一个高质量体积星云 raymarch 案例",
+      "author": "alro",
+      "likes": 336,
+      "sequence": 130,
+      "priority": "P2",
+      "score": 28,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 130).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/DtdSz7",
+      "document_path": "curation/deep-generated/shaders/DtdSz7-STELLAR_CLOUDS.md",
+      "local_folder": "assets/love-top-1000/000336-DtdSz7-STELLAR_CLOUDS",
+      "render_sample": "artifacts/render-samples/DtdSz7-STELLAR_CLOUDS.png",
+      "deep_status": "reviewed_visual_and_code_volumetric_nebula",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "ttscWn",
@@ -16463,6 +16414,63 @@
         "cubemap": 1,
         "keyboard": 1,
         "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "msG3zG",
+      "name": "LEGO Denoising",
+      "zh_subtitle": "这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”...",
+      "author": "Mathis",
+      "likes": 188,
+      "sequence": 404,
+      "priority": "P2",
+      "score": 26,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is visual-only.",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/msG3zG",
+      "document_path": "curation/deep-generated/shaders/msG3zG-LEGO_Denoising.md",
+      "local_folder": "assets/love-top-1000/000188-msG3zG-LEGO_Denoising",
+      "render_sample": "artifacts/render-samples/msG3zG-LEGO_Denoising.png",
+      "deep_status": "reviewed_visual_and_code_sdf_volume_denoising_pipeline",
+      "preview_capability": "visual-only",
+      "topics": [
+        "raymarching-sdf",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "multi-pass-feedback",
+        "interaction-game-ui",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "cubemap": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 14,
+        "cubemap": 4,
+        "keyboard": 1
       },
       "missing_media_inputs": [],
       "rights_flags": [

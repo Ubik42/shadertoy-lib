@@ -58,7 +58,6 @@
 |---|---|---|---|
 | #662 Production Sky Rendering / Hillaire 2020 风格生产天空 LUT shader | 生成记录，待确认深度（reviewed_code_local_preview_issue_production_sky） | Hillaire 2020 风格生产天空 LUT shader。它把大气渲染拆成 transmittance LUT、multiple-scattering LUT、sky-view LUT 和最终 tonemap 输出，适合学习 Ray… | [doc](../../../deep-generated/shaders/slSXRW-Production_Sky_Rendering.md) |
 | #532 STARRY NIGHT / 月光星空体积云 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个月光星空体积云 shader。它先在 Buffer B 生成 Perlin-Worley 3D 噪声 atlas、云图和月面纹理，再在 Image pass 中用月亮方向做体积云散射、星点和月面合成。 | [doc](../../../deep-generated/shaders/3dlfWs-STARRY_NIGHT.md) |
-| #130 STELLAR CLOUDS / 多 buffer 体积星云渲染器 | 生成记录，待确认深度（reviewed_code_render_limited） | 一个多 buffer 体积星云渲染器。它把相机状态存在 Buffer A，在 Buffer B 中对 gyroid/fbm 密度场做盒体 raymarch，并为每个采样点追踪太阳方向光照、吸收、散射和辉光，最后通过 Image pass … | [doc](../../../deep-generated/shaders/DtdSz7-STELLAR_CLOUDS.md) |
 | #889 Sky001 / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Sky001 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、fractal ite… | [doc](../../../deep-generated/shaders/XsVGz3-Sky001_.md) |
 | #887 Fur Distance Field / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Fur Distance Field 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance … | [doc](../../../deep-generated/shaders/XsfSR8-Fur_Distance_Field.md) |
 | #87 Volumetric lighting / 体积数据光照实验 | 生成记录，待确认深度（reviewed_code_render_limited） | 一个体积数据光照实验。它先在 cubemap 中缓存三维体素密度，再为每个 voxel 预计算沿光源方向的透射光，最终相机 raymarch 时直接读取密度和 light amount 进行体积合成，适合研究体积烟雾/星云的分步光照管线。 | [doc](../../../deep-generated/shaders/tdjBR1-Volumetric_lighting.md) |
@@ -71,7 +70,7 @@
 - 难度范围：2-5
 - 角色结构：核心 18，教程 16，参考 6，案例 4，进阶 4，封顶 1
 - 预览能力：完整可预览 44，视觉可预览 3，媒体缺失 2
-- 整理质量：已深读 43，结构化草稿 2，其他生成/未知 4
+- 整理质量：已深读 44，结构化草稿 2，其他生成/未知 3
 
 高频辅助技术：
 
@@ -81,14 +80,14 @@
 | 技术实现/运行能力/可完整预览 | 44 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 40 |
 | 技术实现/几何生成/SDF_Raymarching | 39 |
-| 技术实现/运行能力/依赖 Volume 资源 | 30 |
+| 技术实现/运行能力/依赖 Volume 资源 | 31 |
 | 技术实现/运行能力/依赖外部媒体 | 30 |
 | 技术实现/音视频与输入/纹理采样 | 29 |
 | 技术实现/渲染与材质/法线_阴影_AO | 28 |
 | 技术实现/程序信号/fBM_多层噪声 | 26 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 26 |
 | 技术实现/音视频与输入/鼠标 | 25 |
-| 技术实现/程序信号/Hash_随机 | 12 |
+| 技术实现/程序信号/Hash_随机 | 13 |
 
 ## 技术簇与合并阅读
 
@@ -109,7 +108,7 @@
 
 ### 星空、星云、行星与宇宙尺度（5）
 
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/体积渲染、技术实现/运行能力/可完整预览、技术实现/后处理/Bloom_Glow。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/体积渲染、技术实现/运行能力/可完整预览、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -117,7 +116,7 @@
 | #644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader | 4 | 教程 | 把大气层视为外球壳，先求 ray 进入/离开区间，再只在该区间积分。；同时维护 view optical depth 和 light optical depth，才能解释天光颜色… |
 | #121 Atmospheric Scattering Sample / 大气散射教学样本 | 4 | 教程 | 行星大气可以拆成内球遮挡和外球采样范围。；视线积分加太阳方向二次积分，是体积散射的标准简化框架。；Rayleigh/Mie 相函数分开累积，便于调蓝天、霞光和前向散射。 |
 | #396 Atmosphere system test / 真实尺度参数的大气散射测试 | 4 | 教程 | 大气渲染先解球体求交，再只在大气段内积分，可避免无效采样。；主视线采样乘以太阳光方向采样，是单散射模型的最小骨架。；Rayleigh 与 Mie 相函数分开保留，便于之后调天空蓝… |
-| #130 STELLAR CLOUDS / 多 buffer 体积星云渲染器 | 5 | 进阶 | 体积云可以放在有限 AABB 内，先求交区再 march，避免无意义步进。；主光线 + 次级光线的双层积分能做出云体内部透光和遮挡。；gyroid/fbm 很适合生成星云这类连续… |
+| #130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例 | 5 | 进阶 | 有限体积先做 AABB/slab 交点，能显著减少 raymarch 空步。；gyroid/fbm 适合生成卷曲、多孔、非规则的星云或厚烟结构。；主光线积分 + 光源方向次级积分… |
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（5）
 
@@ -241,7 +240,7 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 
 **对照阅读**
 
-#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#532 STARRY NIGHT / 月光星空体积云 shader、#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现、#130 STELLAR CLOUDS / 多 buffer 体积星云渲染器
+#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#532 STARRY NIGHT / 月光星空体积云 shader、#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例
 
 **边界与注意**
 
@@ -279,7 +278,7 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 
 **对照阅读**
 
-#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#130 STELLAR CLOUDS / 多 buffer 体积星云渲染器、#707 Real time PBR Volumetric Clouds / 实时体积云学习案例
+#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#707 Real time PBR Volumetric Clouds / 实时体积云学习案例
 
 **边界与注意**
 
@@ -355,7 +354,7 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 
 **对照阅读**
 
-#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现、#812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区、#130 STELLAR CLOUDS / 多 buffer 体积星云渲染器、#3 Clouds / 基于 fbm 密度场的体积云 raymarcher
+#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现、#812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#3 Clouds / 基于 fbm 密度场的体积云 raymarcher
 
 **边界与注意**
 
@@ -469,7 +468,7 @@ Hillaire 2020 风格生产天空 LUT shader。它把大气渲染拆成 transmitt
 
 **对照阅读**
 
-#532 STARRY NIGHT / 月光星空体积云 shader、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#130 STELLAR CLOUDS / 多 buffer 体积星云渲染器
+#532 STARRY NIGHT / 月光星空体积云 shader、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例
 
 **边界与注意**
 
@@ -511,7 +510,7 @@ Overcast Cloud 可作为“高成本大气云层镜头”的综合案例。复�
 
 **对照阅读**
 
-#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#130 STELLAR CLOUDS / 多 buffer 体积星云渲染器、#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现、#532 STARRY NIGHT / 月光星空体积云 shader
+#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现、#532 STARRY NIGHT / 月光星空体积云 shader
 
 **边界与注意**
 
@@ -549,7 +548,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 
 **对照阅读**
 
-#87 Volumetric lighting / 体积数据光照实验、#633 Single Scattering / 均匀介质单次散射教学 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#130 STELLAR CLOUDS / 多 buffer 体积星云渲染器
+#87 Volumetric lighting / 体积数据光照实验、#633 Single Scattering / 均匀介质单次散射教学 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例
 
 **边界与注意**
 
@@ -625,7 +624,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 
 **对照阅读**
 
-#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#662 Production Sky Rendering / Hillaire 2020 风格生产天空 LUT shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#130 STELLAR CLOUDS / 多 buffer 体积星云渲染器
+#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#662 Production Sky Rendering / Hillaire 2020 风格生产天空 LUT shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例
 
 **边界与注意**
 
@@ -1014,27 +1013,27 @@ d<阈值 后再积累密度，比全程固定步长积分更便宜。；用 pos+
 - 若关闭 IQLIGHT 性能更好，但云层立体感会下降。
 - map 的相机/鼠标控制很手调，换构图需要重调旋转和高度范围。
 
-### #130 STELLAR CLOUDS / 多 buffer 体积星云渲染器
+### #130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例
 
 - 原站：https://www.shadertoy.com/view/DtdSz7
 - 深读：[doc](../../../deep-generated/shaders/DtdSz7-STELLAR_CLOUDS.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：5 / 进阶，优先级 92
-- 整理质量：生成记录，待确认深度（reviewed_code_render_limited）
-- 技术标签：星空、星云、行星与宇宙尺度、多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、纹理采样、抗锯齿、Bloom_Glow
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_volumetric_nebula）
+- 技术标签：星空、星云、行星与宇宙尺度、多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、纹理采样、抗锯齿、fBM_多层噪声
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，texture 1；预览 完整可预览
 
 **为什么读它**
 
-一个多 buffer 体积星云渲染器。它把相机状态存在 Buffer A，在 Buffer B 中对 gyroid/fbm 密度场做盒体 raymarch，并为每个采样点追踪太阳方向光照、吸收、散射和辉光，最后通过 Image pass 输出累积好的恒星云画面。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+这是一个高质量体积星云 raymarch 案例。它把星云限制在 AABB 云盒中，用 gyroid/fbm 生成卷曲密度场，用主视线积分可见云层，用太阳方向次级光线估计体积内部的透光与遮挡，再通过 Beer-Lambert、phase function、blue noise 和分 tile 累积得到柔和、厚重、有星点嵌入感的宇宙云团。
 
 **做法拆解**
 
-Image + Common + Buffer A + Buffer B。Image pass 很薄，只是读取 Buffer B 的结果。Buffer A 用前几个像素保存相机极角、鼠标状态、相机位置和分辨率变化标记，相当于把交互状态写进纹理。 Buffer B 是主体。它先用 AABB slab 方法求射线进入云体积盒的起止距离，然后在 mainRay 中进行主 raymarch。密度来自 gyroid/fbm 体积噪声，lightRay 沿太阳方向做二次光线步进来估计入射光和阴影，散射参数借用了 Rayleigh/Ozone 风格的系数并为画面效果放大。代码还使用 blue noise/dithering 降低条带，并把完整渲染拆成 tile/分帧方式，交互时用低步数，静止后逐步提高质量。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+结构由 Common、Buffer A、Buffer B 和 Image 组成。Common 只提供常量和 saturate 等基础工具。Buffer A 不渲染画面，只在前四个 texel 存相机状态：鼠标极角、鼠标位置、相机位置、分辨率变化标记和鼠标按下状态。这个小状态表让 Buffer B 能在交互时更新视角，并在分辨率变化时重置分帧渲染。 Buffer B 是主体。它先定义 CLOUD_EXTENT 形成一个 [-10, 10] 的 AABB 云盒，intersectAABB / getCloudIntersection 用 slab 方法求视线与云盒的进入和离开距离。这样 raymarch 只在体积盒内部发生，避免在空背景里浪费步数。 密度来自 clouds(p)。底层是 gyroid 和 12 层 fbm：每层把点乘、sin/cos 和旋转缩放结合起来，形成卷曲、连续、带洞的三维纹理。clouds 再用点到中心的距离和噪声阈值塑造大结构，得到中心较空、边缘有厚云团的星云形态。代码里还加了很小的基础密度，让背景 haze 不至于完全断掉。 光照分两层。mainRay 沿相机射线步进，每个采样点读取密度；如果有云，就调用 lightRay 沿太阳方向继续采样一小段，估计太阳光到达这个点时被云吸收了多少。散射项使用 Rayleigh/Ozone 风格的系数并做了艺术化放大，phase function 混合前向和后向 Henyey-Greenstein，让顺光和逆光都保留细节。 积分时使用 Beer-Lambert 透射：sampleSigmaE 控制这一小段对光的吸收，totalTransmittance …
 
 **独特亮点**
 
-体积云可以放在有限 AABB 内，先求交区再 march，避免无意义步进。；主光线 + 次级光线的双层积分能做出云体内部透光和遮挡。；gyroid/fbm 很适合生成星云这类连续、卷曲、带孔洞的体积结构。；多 buffer 分帧/分 tile 渲染适合高步数体积效果，但需要预览器正确支持历史帧。
+有限体积先做 AABB/slab 交点，能显著减少 raymarch 空步。；gyroid/fbm 适合生成卷曲、多孔、非规则的星云或厚烟结构。；主光线积分 + 光源方向次级积分，是体积云内部透光和阴影的核心。；Beer-Lambert 透射和 phase function 比简单密度叠色更容易形成厚度。；blue noise 起点抖动可以把 marching banding 变成可接受的细噪声。；高成本体积效果可做交互低步数、静止分 tile 高质量刷新。
 
 **学习动作**
 
@@ -1048,13 +1047,9 @@ Image + Common + Buffer A + Buffer B。Image pass 很薄，只是读取 Buffer B
 
 **边界与注意**
 
-- 本地 render sample 当前白屏，报告中的视觉理解主要来自源码结构，而不是成功截图。
-- 依赖 blue noise 纹理和历史 buffer，离线截图工具需要更长 settle 或更完整的多帧调度。
-- 这是体积效果，不含可编辑的星云模型或粒子数据。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 当前本地预览白屏，需要 renderer 支持足够 settle 帧、Buffer B 历史和 blue noise 输入检测。
+- 密度和散射参数偏艺术化，不是严格天体物理模拟。
+- 星点来自 hash glow，不是天文数据或粒子资产。
 
 ### #268 doski canady / 球形大气散射和反射云海 shader
 
@@ -1237,7 +1232,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 
 **对照阅读**
 
-#130 STELLAR CLOUDS / 多 buffer 体积星云渲染器、#1000 Nox / 单 pass 短代码月夜云雾 shader、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例
+#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#1000 Nox / 单 pass 短代码月夜云雾 shader、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例
 
 **边界与注意**
 
@@ -1427,7 +1422,7 @@ Worley 的 w.z；w.x、w.a；w.x 等距离差可以生成比普通最近点噪�
 
 **对照阅读**
 
-#495 Above the clouds / 经典体积云海 shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#889 Sky001 / 分形结构或迭代形体效果、#130 STELLAR CLOUDS / 多 buffer 体积星云渲染器
+#495 Above the clouds / 经典体积云海 shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#889 Sky001 / 分形结构或迭代形体效果、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例
 
 **边界与注意**
 
@@ -1696,7 +1691,7 @@ Sky001 是一个分形结构或迭代形体效果。代码结构属于 single im
 
 **对照阅读**
 
-#130 STELLAR CLOUDS / 多 buffer 体积星云渲染器、#386 Chill Smoke Orb / 短小的单 pass 体积烟雾球、#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现、#707 Real time PBR Volumetric Clouds / 实时体积云学习案例
+#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#386 Chill Smoke Orb / 短小的单 pass 体积烟雾球、#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现、#707 Real time PBR Volumetric Clouds / 实时体积云学习案例
 
 **边界与注意**
 
@@ -1965,7 +1960,7 @@ Image pass 是 raymarch 几何 + 7 层体积雾。map 把基础地面高度、�
 
 **对照阅读**
 
-#130 STELLAR CLOUDS / 多 buffer 体积星云渲染器、#284 [SH17A] Tiny Clouds / 极短体积云 shader、#812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区、#495 Above the clouds / 经典体积云海 shader
+#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#284 [SH17A] Tiny Clouds / 极短体积云 shader、#812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区、#495 Above the clouds / 经典体积云海 shader
 
 **边界与注意**
 
@@ -2045,7 +2040,7 @@ Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。；把光照穿�
 
 **对照阅读**
 
-#1000 Nox / 单 pass 短代码月夜云雾 shader、#284 [SH17A] Tiny Clouds / 极短体积云 shader、#130 STELLAR CLOUDS / 多 buffer 体积星云渲染器、#495 Above the clouds / 经典体积云海 shader
+#1000 Nox / 单 pass 短代码月夜云雾 shader、#284 [SH17A] Tiny Clouds / 极短体积云 shader、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#495 Above the clouds / 经典体积云海 shader
 
 **边界与注意**
 
