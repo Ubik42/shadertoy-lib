@@ -40,9 +40,9 @@
 | #904 Re-entry / 单 pass 的重返大气体积火球 | 已深读，可直接学习（reviewed_visual_and_code_reentry_volume_cc_by_nc_sa） | 一个单 pass 的重返大气体积火球。它把可 raymarch 的燃烧核心、主尾焰体积、粒子体积和星空背景叠在同一条射线路径上，适合学习“几何命中距离如何限制体积合成”的写法。 | [doc](../../../deep-generated/shaders/4dGyRh-Re-entry.md) |
 | #176 Sun surface / 太阳表面体积 raymarch shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个太阳表面体积 raymarch shader。它用噪声高度场和周期 torus 结构构造喷发起伏，再在射线接近表面时按密度累积颜色，最后用火焰/黑体色板把密度映射为高亮等离子体。 | [doc](../../../deep-generated/shaders/XlSSzK-Sun_surface.md) |
 | #271 Flames / 空间反演和体积噪声结合的火焰 shader | 已深读，可直接学习（reviewed_visual_and_code_restricted_source） | 一个空间反演和体积噪声结合的火焰 shader。它把采样空间反演、扭转并用多层上升噪声扰动，再通过固定步长体积积分累积暖白、橙色和暗紫的火焰云纹。 | [doc](../../../deep-generated/shaders/MsXGRf-Flames.md) |
+| #971 Anatomy of an explosion / 体积爆炸入门 shader | 已深读，可直接学习（reviewed_visual_and_code_volume_explosion_bounding_sphere_deep） | 一个体积爆炸入门 shader。它先用包围球裁剪射线，只在爆炸体内部采样；密度函数由径向衰减加多层 3D 噪声组成，并在球边界羽化；颜色根据密度和半径在白热、橙红和灰烟之间变化；raymarch 使用噪声起点抖动、前向 alpha 合成，… | [doc](../../../deep-generated/shaders/Xss3DS-Anatomy_of_an_explosion.md) |
 | #24 Auroras / 全程序极光 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个全程序极光 shader。它用三角波噪声和沿视线的廉价体积累积生成大范围绿色光幕，再叠加星空、暗地平线和水面反射，形成北极光夜景。它的重点是大尺度半透明光幕的低成本建模，而不是云式密度体积或物理等离子模拟。 | [doc](../../../deep-generated/shaders/XtGGRt-Auroras.md) |
 | #450 Flaring / 用 ridged/domain-warped FBM 生成程序... | 已深读，可直接学习（reviewed_visual_and_code） | 一个用 ridged/domain-warped FBM 生成程序化 flare 的 2D shader。它把径向距离和方向投影组合成噪声坐标，通过高 gamma smoothstep 抽出射线结构，再用反相和中心 spot 混合形成明亮… | [doc](../../../deep-generated/shaders/lsSGzy-Flaring.md) |
-| #579 AI not included / CC0 的霓虹心形 shader | 已深读，可直接学习（reviewed_visual_and_code_cc0） | 一个 CC0 的霓虹心形 shader。它把 2D heart SDF 转为高度场做伪 3D 法线照明，并用沿 SDF 边缘的 fbm 倒数场生成彩色闪电，最后用 ACES 近似压高光。 | [doc](../../../deep-generated/shaders/ctd3Rl-AI_not_included.md) |
 
 ### 横向比较顺序
 
@@ -59,9 +59,7 @@
 | #538 LIGHTNING / 雷暴体积云 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个雷暴体积云 shader。它用噪声扭曲的 capped cylinder 表示闪电主干，用 glow raymarch 累积电光，再在 anvil cloud 体积 raymarch 中加入雷击出口点和内部闪光照明。 | [doc](../../../deep-generated/shaders/WscyWB-LIGHTNING.md) |
 | #420 Fire!Fire! / 三 buffer 假流体火焰 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个三 buffer 假流体火焰 shader。它不解 Navier-Stokes，而是用噪声、mask、邻域平均、回采样 advection 和力场旋转制造火焰运动；最终以 force magnitude 和 glow mask 生成火… | [doc](../../../deep-generated/shaders/sdGBzt-Fire_Fire_.md) |
 | #331 Lightsaber Duel / 程序动画光剑对决 shader | 生成记录，待确认深度（reviewed_code_preview_failed） | 一个程序动画光剑对决 shader。它用 SDF 组合出两个卡通角色和光剑，通过手写姿态序列与简化 IK 驱动攻击/格挡循环，再用体积雾积分和光剑距离场生成红绿发光、接触闪光和夜景散射。 | [doc](../../../deep-generated/shaders/lsVXRh-Lightsaber_Duel.md) |
-| #971 Anatomy of an explosion / 太空、星云或天体视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Anatomy of an explosion 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance f… | [doc](../../../deep-generated/shaders/Xss3DS-Anatomy_of_an_explosion.md) |
-| #864 pyroclastic explosion / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | pyroclastic explosion 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distan… | [doc](../../../deep-generated/shaders/XdfGz8-pyroclastic_explosion.md) |
-| #882 Promethean / 火焰、能量或发光体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Promethean 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedura… | [doc](../../../deep-generated/shaders/4tB3zV-Promethean.md) |
+| #876 Bim Boom Bam / Bim Boom Bam 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Bim Boom Bam 是一个Bim Boom Bam 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material sha… | [doc](../../../deep-generated/shaders/lcKGRc-Bim_Boom_Bam.md) |
 
 本章学习目标：学习发光介质、曲线路径、强高光、黑体色和抽象能量效果。
 
@@ -71,7 +69,7 @@
 - 难度范围：1-5
 - 角色结构：核心 21，案例 10，进阶 3，封顶 2，教程 2，参考 1
 - 预览能力：完整可预览 38，视觉可预览 1
-- 整理质量：已深读 31，结构化草稿 5，其他生成/未知 3
+- 整理质量：已深读 35，结构化草稿 1，其他生成/未知 3
 
 高频辅助技术：
 
@@ -104,7 +102,7 @@
 | #538 LIGHTNING / 雷暴体积云 shader | 5 | 参考 | 闪电可以用沿高度变化的 1D fbm 偏移 cylinder，比直接画折线更容易参与 SDF march。；体积云内部光源不必真实求全局照明，按 bolt 落点和随机源位置加入局… |
 | #904 Re-entry / 单 pass 的重返大气体积火球 | 4 | 核心 | 几何核心和体积尾焰可以共享同一射线，先求几何距离，再限定体积 marching 的终点。；三角噪声 triNoise3d() 比普通 value noise 更锐利，适合火焰、等… |
 | #271 Flames / 空间反演和体积噪声结合的火焰 shader | 4 | 核心 | 空间反演能让普通噪声体积产生强烈漩涡和近大远小的结构。；固定步长体积积分配合 alpha early exit，适合这种没有明确表面的火焰。；噪声沿一个方向持续平移，可以快速表现… |
-| #971 Anatomy of an explosion / 太空、星云或天体视觉效果 | 3 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用密度场积分塑造云、雾、烟或体积光。；把外部纹… |
+| #971 Anatomy of an explosion / 体积爆炸入门 shader | 3 | 核心 | 体积效果应先用包围体限制采样范围。；密度函数可以由“径向 ramp + fbm”构成。；体积边界要羽化，避免包围体轮廓露馅。；起点 dithering 能减少固定步长造成的层状条… |
 | #24 Auroras / 全程序极光 shader | 3 | 核心 | 极光要保持薄帘幕感，不能按普通烟云团处理。；大范围 volume 可以先用低频结构确定形状，再叠细节。；水面反射和星空能显著强化场景完整度。 |
 
 ### Hash、随机、噪声与 fBM（12）
@@ -183,7 +181,7 @@
 
 **对照阅读**
 
-#14 Flame / 简洁的距离场火焰 shader、#632 Electro / 横向电弧 glow shader、#538 LIGHTNING / 雷暴体积云 shader、#69 Sparks drifting / 无粒子数组的火星漂浮效果
+#14 Flame / 简洁的距离场火焰 shader、#632 Electro / 横向电弧 glow shader、#538 LIGHTNING / 雷暴体积云 shader、#882 Promethean / 无状态体积火焰/粒子感 shader
 
 **边界与注意**
 
@@ -221,7 +219,7 @@
 
 **对照阅读**
 
-#538 LIGHTNING / 雷暴体积云 shader、#904 Re-entry / 单 pass 的重返大气体积火球、#331 Lightsaber Duel / 程序动画光剑对决 shader、#971 Anatomy of an explosion / 太空、星云或天体视觉效果
+#538 LIGHTNING / 雷暴体积云 shader、#904 Re-entry / 单 pass 的重返大气体积火球、#331 Lightsaber Duel / 程序动画光剑对决 shader、#882 Promethean / 无状态体积火焰/粒子感 shader
 
 **边界与注意**
 
@@ -300,7 +298,7 @@ Common 只放 EncodeForce、DecodeForce、旋转矩阵和 linearStep。Buffer A 
 
 **对照阅读**
 
-#181 Campfire at night / 高完成度的夜间篝火 shader、#538 LIGHTNING / 雷暴体积云 shader、#57 Hell / 体积地狱/火焰云 shader、#90 Demo - Volumetric Lines / 音乐同步的体积线 demo
+#181 Campfire at night / 高完成度的夜间篝火 shader、#538 LIGHTNING / 雷暴体积云 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader、#882 Promethean / 无状态体积火焰/粒子感 shader
 
 **边界与注意**
 
@@ -342,7 +340,7 @@ Common 只放 EncodeForce、DecodeForce、旋转矩阵和 linearStep。Buffer A 
 
 **对照阅读**
 
-#971 Anatomy of an explosion / 太空、星云或天体视觉效果、#882 Promethean / 火焰、能量或发光体效果、#181 Campfire at night / 高完成度的夜间篝火 shader、#864 pyroclastic explosion / 以程序几何为核心的三维 shader
+#181 Campfire at night / 高完成度的夜间篝火 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader、#864 pyroclastic explosion / pyroclastic noise 爆炸表面 shader、#882 Promethean / 无状态体积火焰/粒子感 shader
 
 **边界与注意**
 
@@ -380,7 +378,7 @@ Common 只放 EncodeForce、DecodeForce、旋转矩阵和 linearStep。Buffer A 
 
 **对照阅读**
 
-#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#14 Flame / 简洁的距离场火焰 shader、#538 LIGHTNING / 雷暴体积云 shader、#136 Hot Shower / 短小的热流冲刷行星 shader
+#882 Promethean / 无状态体积火焰/粒子感 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#14 Flame / 简洁的距离场火焰 shader
 
 **边界与注意**
 
@@ -418,7 +416,7 @@ map(p) 先保存原始位置 r，再把空间做反演 p = -4.0*p/dot(p,p)，这
 
 **对照阅读**
 
-#46 Volumetric explosion / 球形体积爆炸 shader、#14 Flame / 简洁的距离场火焰 shader、#57 Hell / 体积地狱/火焰云 shader、#176 Sun surface / 太阳表面体积 raymarch shader
+#882 Promethean / 无状态体积火焰/粒子感 shader、#46 Volumetric explosion / 球形体积爆炸 shader、#14 Flame / 简洁的距离场火焰 shader、#57 Hell / 体积地狱/火焰云 shader
 
 **边界与注意**
 
@@ -456,7 +454,7 @@ map(p) 先保存原始位置 r，再把空间做反演 p = -4.0*p/dot(p,p)，这
 
 **对照阅读**
 
-#181 Campfire at night / 高完成度的夜间篝火 shader、#971 Anatomy of an explosion / 太空、星云或天体视觉效果、#882 Promethean / 火焰、能量或发光体效果、#904 Re-entry / 单 pass 的重返大气体积火球
+#181 Campfire at night / 高完成度的夜间篝火 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#904 Re-entry / 单 pass 的重返大气体积火球、#971 Anatomy of an explosion / 体积爆炸入门 shader
 
 **边界与注意**
 
@@ -467,27 +465,27 @@ map(p) 先保存原始位置 r，再把空间做反演 p = -4.0*p/dot(p,p)，这
 
 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/渲染与材质/体积渲染 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
-### #971 Anatomy of an explosion / 太空、星云或天体视觉效果
+### #971 Anatomy of an explosion / 体积爆炸入门 shader
 
 - 原站：https://www.shadertoy.com/view/Xss3DS
 - 深读：[doc](../../../deep-generated/shaders/Xss3DS-Anatomy_of_an_explosion.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 91
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_volume_explosion_bounding_sphere_deep）
 - 技术标签：云、雾、烟与体积积分、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Anatomy of an explosion 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 computeColour、computePixelRay、densityFn、iSphere、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个体积爆炸入门 shader。它先用包围球裁剪射线，只在爆炸体内部采样；密度函数由径向衰减加多层 3D 噪声组成，并在球边界羽化；颜色根据密度和半径在白热、橙红和灰烟之间变化；raymarch 使用噪声起点抖动、前向 alpha 合成，并在负密度空处加大步长。结果是一团柔软的半透明爆炸云。 在学习地图里，它是理解体积爆炸结构的基础案例。它的写法比高复杂度火焰更直白，适合作为体积章节的第一批阅读材料。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：203 - GLSL 字节数：5580 - 主要函数名：computeColour, computePixelRay, densityFn, iSphere, mainImage, noise, raymarch - bufferReads: 0 - textureSamples: 2 - loops: 1 - noiseMentions: 9 - raymarchMentions: 2 - sdfMentions: 1 - lightingMentions: 1 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 compute…
+爆炸体被限制在一个包围球中： 只有射线命中包围球时才进入 raymarch。这很重要：体积渲染如果从相机一路采样，会浪费大量空空间；包围球让采样直接从爆炸前表面开始。 noise(vec3 x) 使用纹理 LUT 实现 3D noise。densityFn 是核心密度函数。它先根据半径和鼠标 y 构造一个径向 ramp： 半径越大，基础密度越低。然后叠加 5 层 noise： rawDens 是未截断密度，既用于判断哪里是空处，也用于最终 clamp。den=clamp(rawDens,0,1) 后，再乘一个边界羽化： 这避免体积在包围球边界处被硬切掉。 颜色在 computeColour(density,radius) 中计算。先根据 density 在亮白烟和暗红烟之间混合，再根据 radius 在火焰底色和烟灰顶色之间混合： 因此中心/低半径区域更像热爆炸，外部更像烟雾。 raymarch 固定基础步长 0.075，但起点加了噪声抖动： 这能打散采样层状条纹。每步计算密度、颜色和 alpha，然后前向合成： 如果当前位置是负密度/空处，步长会变大： 这相当于用密度函数做粗略距离场，在空处快速穿过，在有烟火的地方正常采样。最后输出前做 smoothstep 曲线，增加对比。
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用密度场积分塑造云、雾、烟或体积光。；把外部纹理/音频/视频等输入当作可替换资源层。
+体积效果应先用包围体限制采样范围。；密度函数可以由“径向 ramp + fbm”构成。；体积边界要羽化，避免包围体轮廓露馅。；起点 dithering 能减少固定步长造成的层状条纹。；空处加大步长是体积 raymarch 的实用优化。
 
 **学习动作**
 
@@ -497,17 +495,13 @@ Anatomy of an explosion 是一个太空、星云或天体视觉效果。代码�
 
 **对照阅读**
 
-#882 Promethean / 火焰、能量或发光体效果、#864 pyroclastic explosion / 以程序几何为核心的三维 shader、#231 Alien Core / 小而有效的异形核心 raymarch shader、#904 Re-entry / 单 pass 的重返大气体积火球
+#882 Promethean / 无状态体积火焰/粒子感 shader、#864 pyroclastic explosion / pyroclastic noise 爆炸表面 shader、#231 Alien Core / 小而有效的异形核心 raymarch shader、#176 Sun surface / 太阳表面体积 raymarch shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000115-Xss3DS-Anatomy_of_an_explosion/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 computeColour、computePixelRay、densityFn、iSphere、mainImage、noise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 没有真实光照散射、自阴影或多重散射。
+- 密度动画主要通过噪声 seed/鼠标控制，不是物理爆炸发展。
+- 固定 25 步体积采样较粗，近看可能偏糊。
 
 ### #24 Auroras / 全程序极光 shader
 
@@ -539,7 +533,7 @@ Anatomy of an explosion 是一个太空、星云或天体视觉效果。代码�
 
 **对照阅读**
 
-#176 Sun surface / 太阳表面体积 raymarch shader、#14 Flame / 简洁的距离场火焰 shader、#904 Re-entry / 单 pass 的重返大气体积火球、#971 Anatomy of an explosion / 太空、星云或天体视觉效果
+#176 Sun surface / 太阳表面体积 raymarch shader、#14 Flame / 简洁的距离场火焰 shader、#904 Re-entry / 单 pass 的重返大气体积火球、#971 Anatomy of an explosion / 体积爆炸入门 shader
 
 **边界与注意**
 
@@ -576,7 +570,7 @@ flare 不一定需要光线几何，径向坐标加 domain-warped FBM 就能形�
 
 **对照阅读**
 
-#632 Electro / 横向电弧 glow shader、#719 Electric Eel Universe / 火焰、能量或发光体效果、#176 Sun surface / 太阳表面体积 raymarch shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader
+#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#632 Electro / 横向电弧 glow shader、#176 Sun surface / 太阳表面体积 raymarch shader、#882 Promethean / 无状态体积火焰/粒子感 shader
 
 **边界与注意**
 
@@ -614,7 +608,7 @@ flare 不一定需要光线几何，径向坐标加 domain-warped FBM 就能形�
 
 **对照阅读**
 
-#719 Electric Eel Universe / 火焰、能量或发光体效果、#437 Sparks from fire / 纯 2D 火星素材生成 shader、#450 Flaring / 用 ridged/domain-warped FBM 生成程序...、#632 Electro / 横向电弧 glow shader
+#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#437 Sparks from fire / 纯 2D 火星素材生成 shader、#450 Flaring / 用 ridged/domain-warped FBM 生成程序...、#971 Anatomy of an explosion / 体积爆炸入门 shader
 
 **边界与注意**
 
@@ -652,7 +646,7 @@ Electro 是一个横向电弧 glow shader。它用 3D simplex fBM 生成随时�
 
 **对照阅读**
 
-#450 Flaring / 用 ridged/domain-warped FBM 生成程序...、#719 Electric Eel Universe / 火焰、能量或发光体效果、#97 Fires / 二维程序火焰对照实验、#538 LIGHTNING / 雷暴体积云 shader
+#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#450 Flaring / 用 ridged/domain-warped FBM 生成程序...、#97 Fires / 二维程序火焰对照实验、#538 LIGHTNING / 雷暴体积云 shader
 
 **边界与注意**
 
@@ -660,27 +654,27 @@ Electro 是一个横向电弧 glow shader。它用 3D simplex fBM 生成随时�
 - 使用的 simplex noise 片段带 CC BY-NC-SA 3.0 限制，后续复用要保留 attribution 并注意非商业/同协议要求。
 - 亮度控制偏经验化，不是物理发光或 bloom pipeline。
 
-### #864 pyroclastic explosion / 以程序几何为核心的三维 shader
+### #864 pyroclastic explosion / pyroclastic noise 爆炸表面 shader
 
 - 原站：https://www.shadertoy.com/view/XdfGz8
 - 深读：[doc](../../../deep-generated/shaders/XdfGz8-pyroclastic_explosion.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_pyroclastic_noise_displaced_sphere_deep）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-pyroclastic explosion 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 distanceFunc、fbm、hash、mainImage、noise 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个 pyroclastic noise 爆炸表面 shader。它从动画球体距离场出发，用 3D fbm 噪声扰动距离场表面，得到块状、翻滚的爆炸轮廓；sphere tracing 命中后，用同一个噪声位移值查白黄红灰的颜色梯度，并用距离场法线给外层烟尘做简单明暗。代码中保留了体积 raymarch 版本，但当前主输出是 opaque surface 爆炸。 在学习地图里，它是“从球体到爆炸火球”的基础案例。它说明 pyroclastic 效果的核心并不是复杂几何，而是噪声位移同时驱动轮廓和材质分层。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading。 - GLSL 行数：248 - GLSL 字节数：6392 - 主要函数名：distanceFunc, fbm, hash, mainImage, noise, sphereDist - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 21 - raymarchMentions: 5 - sdfMentions: 3 - lightingMentions: 1 - derivativeMentions: 5 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 distanceFunc、fbm、hash、mainImage、noise、sphereDist 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+参数区定义了两套 march：表面 sphere trace 和体积 march。当前主函数实际调用： 所以缩略图主要是带噪声位移的表面爆炸，而不是完整体积积分。 噪声由 noise(vec3) 和 fbm(vec3) 构成。fbm 使用旋转矩阵 m 在不同 octave 间旋转坐标，减少轴向重复。最后一层使用 abs(noise(p))，让局部细节更尖锐。 距离场在 distanceFunc(vec3 p,out float displace)： 基础球半径随时间在 sin(iTime*0.25)+0.5 附近变化。displace 是当前位置的 fbm 值，乘 _NoiseAmp=-0.5 加到距离上。因为幅度为负，高噪声区域会把表面向外/向内推，形成凹凸团块。_NoiseAnim=vec3(0,-1,0) 让噪声随时间沿 y 方向滚动，像烟火在翻腾。 法线 dfNormal 用距离场差分估计。默认是 forward difference，比 central difference 快。颜色梯度由 gradient(float x) 给出四段： | 区间 | 颜色含义 | |---|---| | 低值 | 白热核心 | | 中低 | 黄色火焰 | | 中高 | 红色火焰 | | 高值 | 灰色烟尘 | shade(p,displace) 先把 displacement 重新映射： 也就是说噪声位移值不只是几何扰动，还直接决定材质颜色。较低噪声区域偏白黄，较高区域更红/灰。随后用法线 z 分量做简单 diffuse： 只有 displacement 较高的区域更受 diffuse 影响，这让灰烟/外壳更有明暗体积感…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用密度场积分塑造云、雾、烟或体积光。
+Pyroclastic 爆炸可从“球体 SDF + 噪声位移”开始。；噪声位移值可以同时控制形状和颜色梯度。；外层烟尘适合比内部火焰更依赖法线明暗。；旋转 octave 的 fbm 能减少噪声方向性。；保留 surface 和 volume 两条路径，便于比较效果和成本。
 
 **学习动作**
 
@@ -690,39 +684,35 @@ pyroclastic explosion 是一个以程序几何为核心的三维 shader。代码
 
 **对照阅读**
 
-#971 Anatomy of an explosion / 太空、星云或天体视觉效果、#882 Promethean / 火焰、能量或发光体效果、#231 Alien Core / 小而有效的异形核心 raymarch shader、#904 Re-entry / 单 pass 的重返大气体积火球
+#971 Anatomy of an explosion / 体积爆炸入门 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#231 Alien Core / 小而有效的异形核心 raymarch shader、#904 Re-entry / 单 pass 的重返大气体积火球
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000124-XdfGz8-pyroclastic_explosion/thumbnail.jpg
+- 当前主输出不是完整透明体积，只是噪声位移表面。
+- sphere tracing 循环没有命中后提前退出，效率不够理想。
+- 光照非常简化，没有真实自发光遮挡、阴影或散射。
 
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 distanceFunc、fbm、hash、mainImage、noise、sphereDist 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
-
-### #882 Promethean / 火焰、能量或发光体效果
+### #882 Promethean / 无状态体积火焰/粒子感 shader
 
 - 原站：https://www.shadertoy.com/view/4tB3zV
 - 深读：[doc](../../../deep-generated/shaders/4tB3zV-Promethean.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_inverted_volume_flame_particle_deep）
 - 技术标签：云、雾、烟与体积积分、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Promethean 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 dsph、fbm、hash21、mainImage、map 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个无状态体积火焰/粒子感 shader。它用纹理 LUT 生成 3D fbm，再以变形球面距离为基础对空间做多次反演和旋转，得到放射状火焰丝密度；vmarch 从相机出发进行前向体积积分，按 alpha 累积颜色，并在高密度区域减小步长。最终呈现出像粒子爆裂但不依赖粒子状态的火焰能量体。 在学习地图里，它是“空间变换 + 噪声 + 体积合成”的代表案例。它比普通噪声球更复杂，也比真实流体更轻量，适合学习如何用静态函数制造动态粒子感。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：128 - GLSL 字节数：3192 - 主要函数名：dsph, fbm, hash21, mainImage, map, noise, rot, vmarch - bufferReads: 0 - textureSamples: 1 - loops: 2 - noiseMentions: 6 - raymarchMentions: 0 - sdfMentions: 2 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 dsph、fbm、hash21、mainImage、map、noise 的职责…
+质量档由宏控制。高质量下： vmarch 会最多走 90 步，每步把 map(pos) 返回的颜色/alpha 前向合成。低质量版本减半步数、加大步长。 噪声函数 noise(vec3 p) 使用纹理 LUT 模拟 3D noise。它把 z slice 编进二维纹理坐标： fbm 叠加 4 层 noise。特别的是每层 noise 先经过 sin(n*4.3)-.45，让普通平滑噪声变成更尖锐、更颗粒的密度变化： dsph(vec3 p) 是变形球面基底。它用 dot(p,p) 得到半径平方，再根据球面角度加入正弦扰动： 这个 dtp 后面不是直接作为 SDF，而是用于空间反演。map 的核心是： 多次 p/(dtp + c) 或 p/(dtp - c) 会把空间折叠/反演到复杂区域，制造像粒子喷流和火焰细丝的结构。exp2(dtp*0.7-2.75) 则根据变形半径削弱外侧密度，控制火焰边界。 颜色和密度耦合。r 作为 alpha 和亮度基础，grd 用当前密度与偏移位置的 fbm 差值估计局部梯度： 这给火焰内部增加亮暗变化。vmarch 前向合成时根据密度自适应步长： 密度越高，步子越小，能多采样火焰内部细节；密度低处步子较大。最后 rz.rgb += PALETTE*rz.w 用累计 alpha 给整体加暖色或火花色调。
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用密度场积分塑造云、雾、烟或体积光。；把外部纹理/音频/视频等输入当作可替换资源层。
+无状态粒子感可以由空间反演噪声生成。；体积火焰不一定需要物理模拟，关键是密度场和颜色累积。；高密度区域减小步长，可以把采样集中在有效结构上。；用密度差估计局部梯度，能给体积内部增加高光变化。；通过宏切换 palette 和步数，是 shader demo 中常见的质量/风格控制。
 
 **学习动作**
 
@@ -732,17 +722,13 @@ Promethean 是一个火焰、能量或发光体效果。代码结构属于 singl
 
 **对照阅读**
 
-#971 Anatomy of an explosion / 太空、星云或天体视觉效果、#864 pyroclastic explosion / 以程序几何为核心的三维 shader、#231 Alien Core / 小而有效的异形核心 raymarch shader、#904 Re-entry / 单 pass 的重返大气体积火球
+#971 Anatomy of an explosion / 体积爆炸入门 shader、#864 pyroclastic explosion / pyroclastic noise 爆炸表面 shader、#231 Alien Core / 小而有效的异形核心 raymarch shader、#176 Sun surface / 太阳表面体积 raymarch shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000123-4tB3zV-Promethean/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 dsph、fbm、hash21、mainImage、map、noise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 不是物理火焰或流体模拟，没有速度场和燃烧模型。
+- 多次空间反演参数高度手调，可解释性弱于简单 SDF。
+- 体积积分成本较高，高质量 90 步对低端设备压力明显。
 
 ### #266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader
 
@@ -774,7 +760,7 @@ Voronoi 不只适合做晶格，也能通过多层时间错动表现燃烧细胞
 
 **对照阅读**
 
-#176 Sun surface / 太阳表面体积 raymarch shader、#971 Anatomy of an explosion / 太空、星云或天体视觉效果、#882 Promethean / 火焰、能量或发光体效果、#46 Volumetric explosion / 球形体积爆炸 shader
+#176 Sun surface / 太阳表面体积 raymarch shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#46 Volumetric explosion / 球形体积爆炸 shader、#14 Flame / 简洁的距离场火焰 shader
 
 **边界与注意**
 
@@ -812,7 +798,7 @@ Image + Common。Common 提供 hash1_2、hash2_2、noise1_2、noise2_2，都是 
 
 **对照阅读**
 
-#46 Volumetric explosion / 球形体积爆炸 shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader、#971 Anatomy of an explosion / 太空、星云或天体视觉效果、#882 Promethean / 火焰、能量或发光体效果
+#46 Volumetric explosion / 球形体积爆炸 shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader
 
 **边界与注意**
 
@@ -850,7 +836,7 @@ Image + Common。Common 提供 hash1_2、hash2_2、noise1_2、noise2_2，都是 
 
 **对照阅读**
 
-#271 Flames / 空间反演和体积噪声结合的火焰 shader、#971 Anatomy of an explosion / 太空、星云或天体视觉效果、#882 Promethean / 火焰、能量或发光体效果、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader
+#271 Flames / 空间反演和体积噪声结合的火焰 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#437 Sparks from fire / 纯 2D 火星素材生成 shader
 
 **边界与注意**
 
@@ -926,7 +912,7 @@ Image + Common。Common 提供 hash1_2、hash2_2、noise1_2、noise2_2，都是 
 
 **对照阅读**
 
-#768 Flame in the wind / 低成本程序火焰 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader、#971 Anatomy of an explosion / 太空、星云或天体视觉效果
+#768 Flame in the wind / 低成本程序火焰 shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader
 
 **边界与注意**
 
@@ -964,7 +950,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#181 Campfire at night / 高完成度的夜间篝火 shader、#904 Re-entry / 单 pass 的重返大气体积火球、#136 Hot Shower / 短小的热流冲刷行星 shader、#57 Hell / 体积地狱/火焰云 shader
+#181 Campfire at night / 高完成度的夜间篝火 shader、#904 Re-entry / 单 pass 的重返大气体积火球、#136 Hot Shower / 短小的热流冲刷行星 shader、#882 Promethean / 无状态体积火焰/粒子感 shader
 
 **边界与注意**
 
@@ -1002,7 +988,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#176 Sun surface / 太阳表面体积 raymarch shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#14 Flame / 简洁的距离场火焰 shader、#69 Sparks drifting / 无粒子数组的火星漂浮效果
+#882 Promethean / 无状态体积火焰/粒子感 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader
 
 **边界与注意**
 
@@ -1039,7 +1025,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#46 Volumetric explosion / 球形体积爆炸 shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader、#437 Sparks from fire / 纯 2D 火星素材生成 shader、#14 Flame / 简洁的距离场火焰 shader
+#46 Volumetric explosion / 球形体积爆炸 shader、#271 Flames / 空间反演和体积噪声结合的火焰 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#437 Sparks from fire / 纯 2D 火星素材生成 shader
 
 **边界与注意**
 
@@ -1113,7 +1099,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#904 Re-entry / 单 pass 的重返大气体积火球、#971 Anatomy of an explosion / 太空、星云或天体视觉效果、#882 Promethean / 火焰、能量或发光体效果、#864 pyroclastic explosion / 以程序几何为核心的三维 shader
+#904 Re-entry / 单 pass 的重返大气体积火球、#971 Anatomy of an explosion / 体积爆炸入门 shader、#864 pyroclastic explosion / pyroclastic noise 爆炸表面 shader、#882 Promethean / 无状态体积火焰/粒子感 shader
 
 **边界与注意**
 
@@ -1151,7 +1137,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#971 Anatomy of an explosion / 太空、星云或天体视觉效果、#882 Promethean / 火焰、能量或发光体效果、#384 301's Fire Shader - Remix 3 / 短小的 plasma-fire remix shader、#176 Sun surface / 太阳表面体积 raymarch shader
+#882 Promethean / 无状态体积火焰/粒子感 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#384 301's Fire Shader - Remix 3 / 短小的 plasma-fire remix shader
 
 **边界与注意**
 
@@ -1189,7 +1175,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#136 Hot Shower / 短小的热流冲刷行星 shader、#719 Electric Eel Universe / 火焰、能量或发光体效果、#57 Hell / 体积地狱/火焰云 shader、#181 Campfire at night / 高完成度的夜间篝火 shader
+#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#136 Hot Shower / 短小的热流冲刷行星 shader、#57 Hell / 体积地狱/火焰云 shader、#181 Campfire at night / 高完成度的夜间篝火 shader
 
 **边界与注意**
 
@@ -1227,7 +1213,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#971 Anatomy of an explosion / 太空、星云或天体视觉效果、#882 Promethean / 火焰、能量或发光体效果、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#538 LIGHTNING / 雷暴体积云 shader
+#882 Promethean / 无状态体积火焰/粒子感 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#538 LIGHTNING / 雷暴体积云 shader
 
 **边界与注意**
 
@@ -1264,7 +1250,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#176 Sun surface / 太阳表面体积 raymarch shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#437 Sparks from fire / 纯 2D 火星素材生成 shader、#46 Volumetric explosion / 球形体积爆炸 shader
+#882 Promethean / 无状态体积火焰/粒子感 shader、#176 Sun surface / 太阳表面体积 raymarch shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#437 Sparks from fire / 纯 2D 火星素材生成 shader
 
 **边界与注意**
 
@@ -1302,7 +1288,7 @@ p=abs(p)/dot(p,p)-c 这类分形迭代很适合生成火花、热风、粒子流
 
 **对照阅读**
 
-#176 Sun surface / 太阳表面体积 raymarch shader、#57 Hell / 体积地狱/火焰云 shader、#904 Re-entry / 单 pass 的重返大气体积火球、#271 Flames / 空间反演和体积噪声结合的火焰 shader
+#176 Sun surface / 太阳表面体积 raymarch shader、#57 Hell / 体积地狱/火焰云 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#904 Re-entry / 单 pass 的重返大气体积火球
 
 **边界与注意**
 
@@ -1340,7 +1326,7 @@ map(p) 先用噪声扰动两个球壳距离，再用多条 max(abs(...)-s, abs(.
 
 **对照阅读**
 
-#971 Anatomy of an explosion / 太空、星云或天体视觉效果、#864 pyroclastic explosion / 以程序几何为核心的三维 shader、#882 Promethean / 火焰、能量或发光体效果、#176 Sun surface / 太阳表面体积 raymarch shader
+#971 Anatomy of an explosion / 体积爆炸入门 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#864 pyroclastic explosion / pyroclastic noise 爆炸表面 shader、#176 Sun surface / 太阳表面体积 raymarch shader
 
 **边界与注意**
 
@@ -1348,27 +1334,27 @@ map(p) 先用噪声扰动两个球壳距离，再用多条 max(abs(...)-s, abs(.
 - 形体参数写死，想得到不同生物结构需要重新设计条带组合。
 - 未在源码中看到明确许可声明，公开复用前需要确认原页面。
 
-### #719 Electric Eel Universe / 火焰、能量或发光体效果
+### #719 Electric Eel Universe / 圆柱坐标电弧光轨 shader
 
 - 原站：https://www.shadertoy.com/view/cdV3DW
 - 深读：[doc](../../../deep-generated/shaders/cdV3DW-Electric_Eel_Universe.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：2 / 案例，优先级 87
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cylindrical_electric_light_trails_deep）
 - 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Bloom_Glow、色调映射、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Electric Eel Universe 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 aces_approx、color、dfcos、effect、hash 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个圆柱坐标电弧光轨 shader。它让相机沿 z 方向飞行，对每条射线和多层随机半径圆柱求交；把交点展开成 (z, angle) 坐标后，用角度重复和周期 cosine 距离场画出细长电弧；距离电弧越近亮度越高，并用随机 hue、断续门控、距离衰减和 tone mapping 叠加成高速电光宇宙。 在学习地图里，它是“程序线光源/电弧”的案例。它说明许多 sci-fi 光轨效果不一定要粒子或后处理拖尾，可以在解析几何表面上直接画距离场线条。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter。 - GLSL 行数：176 - GLSL 字节数：5381 - 主要函数名：aces_approx, color, dfcos, effect, hash, hsv2rgb, mainImage, mod1, rayCylinder, sRGB, skyColor - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 2 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 aces_approx、color、dfcos、effect、hash、hsv2rgb 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+相机在 effect 中沿 z 前进： dro 再做缓慢旋转，形成偏斜飞行方向。ww/uu/vv 构成相机坐标系，color 根据屏幕点生成射线。 背景 skyColor 是一个朝向 -z 的深色渐变： 真正的电弧在 color 的循环里。循环 mm=4 层，每层使用不同的角度重复数量： mod1 把角度折叠到一个切片内，同时返回切片编号。切片编号进入 hash，得到每条电弧的半径、颜色、速度等随机参数。 每层先与一个以相机位置为底、沿 z 轴的圆柱求交： tcp2.x 是沿圆柱的 z 坐标，tcp2.y 是角度。之后再次对角度做切片重复，并按半径缩放： 这把圆柱表面展开成一个二维纹理空间。 电弧形状来自 dfcos(vec2 p,float freq)。它是一个周期 cosine 风格的距离场，会在展开坐标里生成上下摆动的曲线。主循环里： d 越小，说明射线靠近某条电弧线。颜色强度使用反平方： 离电弧越近越亮，离相机交点越远越暗。smoothstep 和 sin(...) 控制电弧沿 z 方向的断续出现，fo 控制切片边缘淡出。四层循环叠加后，形成多半径、多颜色、多速度的电光轨迹。 最后经过 ACES tone mapping 和 sRGB 转换： 这让极高亮电线不会直接爆白，保留蓝紫橙等颜色。
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；火焰、极光、闪电、等离子与能量线：学习发光介质、曲线路径、强高光、黑体色和抽象能量效果。；技术实现/几何生成/SDF_Raymarching
+光轨可以画在解析圆柱表面，而不必用粒子。；atan 展开圆柱角度后，可以像 2D 纹理一样画曲线。；mod1 角度重复适合生成大量径向/环绕结构。；反平方距离亮度能快速得到细线强光。；Tone mapping 对高亮霓虹和电弧非常关键。
 
 **学习动作**
 
@@ -1378,17 +1364,13 @@ Electric Eel Universe 是一个火焰、能量或发光体效果。代码结构�
 
 **对照阅读**
 
-#538 LIGHTNING / 雷暴体积云 shader、#450 Flaring / 用 ridged/domain-warped FBM 生成程序...、#632 Electro / 横向电弧 glow shader、#579 AI not included / CC0 的霓虹心形 shader
+#450 Flaring / 用 ridged/domain-warped FBM 生成程序...、#882 Promethean / 无状态体积火焰/粒子感 shader、#632 Electro / 横向电弧 glow shader、#768 Flame in the wind / 低成本程序火焰 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000141-cdV3DW-Electric_Eel_Universe/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 aces_approx、color、dfcos、effect、hash、hsv2rgb 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 电弧是解析距离场线条，不是真实等离子或放电模拟。
+- 没有遮挡、体积散射或真实 bloom，只靠高亮和 tone mapping。
+- 圆柱几何以相机为参照，结构更像视觉特效空间而不是世界物体。
 
 ### #90 Demo - Volumetric Lines / 音乐同步的体积线 demo
 
@@ -1420,7 +1402,7 @@ Electric Eel Universe 是一个火焰、能量或发光体效果。代码结构�
 
 **对照阅读**
 
-#57 Hell / 体积地狱/火焰云 shader、#181 Campfire at night / 高完成度的夜间篝火 shader、#14 Flame / 简洁的距离场火焰 shader、#21 Plasma Globe / 程序化等离子球 shader
+#57 Hell / 体积地狱/火焰云 shader、#181 Campfire at night / 高完成度的夜间篝火 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#14 Flame / 简洁的距离场火焰 shader
 
 **边界与注意**
 
@@ -1458,7 +1440,7 @@ Electric Eel Universe 是一个火焰、能量或发光体效果。代码结构�
 
 **对照阅读**
 
-#768 Flame in the wind / 低成本程序火焰 shader、#971 Anatomy of an explosion / 太空、星云或天体视觉效果、#882 Promethean / 火焰、能量或发光体效果、#176 Sun surface / 太阳表面体积 raymarch shader
+#971 Anatomy of an explosion / 体积爆炸入门 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#768 Flame in the wind / 低成本程序火焰 shader、#176 Sun surface / 太阳表面体积 raymarch shader
 
 **边界与注意**
 
@@ -1496,7 +1478,7 @@ vec2(length(p.xy)-R, p.z) 是 torus 类 SDF 的核心截面变换。；对截面
 
 **对照阅读**
 
-#181 Campfire at night / 高完成度的夜间篝火 shader、#330 Ball Of Fire / 紧凑的程序火球/日冕 shader、#299 Chain Spell / 魔法链环 raymarch 草图、#331 Lightsaber Duel / 程序动画光剑对决 shader
+#882 Promethean / 无状态体积火焰/粒子感 shader、#181 Campfire at night / 高完成度的夜间篝火 shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#971 Anatomy of an explosion / 体积爆炸入门 shader
 
 **边界与注意**
 
@@ -1534,7 +1516,7 @@ vec2(length(p.xy)-R, p.z) 是 torus 类 SDF 的核心截面变换。；对截面
 
 **对照阅读**
 
-#971 Anatomy of an explosion / 太空、星云或天体视觉效果、#882 Promethean / 火焰、能量或发光体效果、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader、#437 Sparks from fire / 纯 2D 火星素材生成 shader
+#971 Anatomy of an explosion / 体积爆炸入门 shader、#864 pyroclastic explosion / pyroclastic noise 爆炸表面 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#266 Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader
 
 **边界与注意**
 
@@ -1572,7 +1554,7 @@ vec2(length(p.xy)-R, p.z) 是 torus 类 SDF 的核心截面变换。；对截面
 
 **对照阅读**
 
-#798 Disco Sun Vortex / 暖色抽象太阳涡旋、#517 Plasma Waves / 纯 2D 的发光曲线壁纸 shader、#136 Hot Shower / 短小的热流冲刷行星 shader、#394 Torus_Thingy_8 / raymarched 发光 torus/knot 小品
+#798 Disco Sun Vortex / 暖色抽象太阳涡旋、#517 Plasma Waves / 纯 2D 的发光曲线壁纸 shader、#719 Electric Eel Universe / 圆柱坐标电弧光轨 shader、#136 Hot Shower / 短小的热流冲刷行星 shader
 
 **边界与注意**
 
@@ -1610,7 +1592,7 @@ Bim Boom Bam 是一个Bim Boom Bam 相关的程序视觉效果。代码结构属
 
 **对照阅读**
 
-#971 Anatomy of an explosion / 太空、星云或天体视觉效果、#882 Promethean / 火焰、能量或发光体效果、#768 Flame in the wind / 低成本程序火焰 shader、#719 Electric Eel Universe / 火焰、能量或发光体效果
+#971 Anatomy of an explosion / 体积爆炸入门 shader、#768 Flame in the wind / 低成本程序火焰 shader、#882 Promethean / 无状态体积火焰/粒子感 shader、#384 301's Fire Shader - Remix 3 / 短小的 plasma-fire remix shader
 
 **边界与注意**
 

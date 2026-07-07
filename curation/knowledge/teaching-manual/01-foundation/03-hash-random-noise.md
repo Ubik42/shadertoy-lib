@@ -78,7 +78,7 @@
 | 技术实现/运行能力/可完整预览 | 45 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 44 |
 | 技术实现/程序信号/Hash_随机 | 35 |
-| 技术实现/程序信号/fBM_多层噪声 | 33 |
+| 技术实现/程序信号/fBM_多层噪声 | 32 |
 | 技术实现/渲染与材质/法线_阴影_AO | 19 |
 | 技术实现/几何生成/SDF_Raymarching | 18 |
 | 技术实现/程序信号/Voronoi_Cellular | 15 |
@@ -981,7 +981,7 @@ nrand(n) 是基础 hash：fract(sin(dot(n,vec2(...)))*43758.5453)，输出 [0,1)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 教程，优先级 94
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_smooth_voronoi_min_deep）
-- 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Bloom_Glow、色调映射、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、抗锯齿、Blur_Gaussian_Bokeh、色调映射、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

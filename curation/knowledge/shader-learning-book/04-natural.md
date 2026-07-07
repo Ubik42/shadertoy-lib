@@ -311,7 +311,7 @@
 | 538 | LIGHTNING / 雷暴体积云 shader | 5 | reference | 一个雷暴体积云 shader。它用噪声扭曲的 capped cylinder 表示闪电主干，用 glow raymarch 累积电光，再在 anvil cloud 体积 raymarch 中加入雷击出口点和内部闪光照明。 | [doc](../../deep-generated/shaders/WscyWB-LIGHTNING.md) |
 | 420 | Fire!Fire! / 三 buffer 假流体火焰 shader | 4 | advanced | 一个三 buffer 假流体火焰 shader。它不解 Navier-Stokes，而是用噪声、mask、邻域平均、回采样 advection 和力场旋转制造火焰运动；最终以 force magnitude 和 glow mask 生成火焰颜色。 | [doc](../../deep-generated/shaders/sdGBzt-Fire_Fire_.md) |
 | 904 | Re-entry / 单 pass 的重返大气体积火球 | 4 | core | 一个单 pass 的重返大气体积火球。它把可 raymarch 的燃烧核心、主尾焰体积、粒子体积和星空背景叠在同一条射线路径上，适合学习“几何命中距离如何限制体积合成”的写法。 | [doc](../../deep-generated/shaders/4dGyRh-Re-entry.md) |
-| 971 | Anatomy of an explosion / 太空、星云或天体视觉效果 | 3 | core | Anatomy of an explosion 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它还会采样 textu… | [doc](../../deep-generated/shaders/Xss3DS-Anatomy_of_an_explosion.md) |
+| 971 | Anatomy of an explosion / 体积爆炸入门 shader | 3 | core | 一个体积爆炸入门 shader。它先用包围球裁剪射线，只在爆炸体内部采样；密度函数由径向衰减加多层 3D 噪声组成，并在球边界羽化；颜色根据密度和半径在白热、橙红和灰烟之间变化；raymarch 使用噪声起点抖动、前向 alpha 合成，并在负密度空处加大步长。结果是一团柔软的半透明爆炸云。 在学习地图里，它是理解体积爆炸结构的基础案例。它的写法比高复杂度… | [doc](../../deep-generated/shaders/Xss3DS-Anatomy_of_an_explosion.md) |
 | 176 | Sun surface / 太阳表面体积 raymarch shader | 4 | core | 一个太阳表面体积 raymarch shader。它用噪声高度场和周期 torus 结构构造喷发起伏，再在射线接近表面时按密度累积颜色，最后用火焰/黑体色板把密度映射为高亮等离子体。 | [doc](../../deep-generated/shaders/XlSSzK-Sun_surface.md) |
 | 271 | Flames / 空间反演和体积噪声结合的火焰 shader | 4 | core | 一个空间反演和体积噪声结合的火焰 shader。它把采样空间反演、扭转并用多层上升噪声扰动，再通过固定步长体积积分累积暖白、橙色和暗紫的火焰云纹。 | [doc](../../deep-generated/shaders/MsXGRf-Flames.md) |
 | 331 | Lightsaber Duel / 程序动画光剑对决 shader | 5 | capstone | 一个程序动画光剑对决 shader。它用 SDF 组合出两个卡通角色和光剑，通过手写姿态序列与简化 IK 驱动攻击/格挡循环，再用体积雾积分和光剑距离场生成红绿发光、接触闪光和夜景散射。 | [doc](../../deep-generated/shaders/lsVXRh-Lightsaber_Duel.md) |
@@ -319,8 +319,8 @@
 | 24 | Auroras / 全程序极光 shader | 3 | core | 一个全程序极光 shader。它用三角波噪声和沿视线的廉价体积累积生成大范围绿色光幕，再叠加星空、暗地平线和水面反射，形成北极光夜景。它的重点是大尺度半透明光幕的低成本建模，而不是云式密度体积或物理等离子模拟。 | [doc](../../deep-generated/shaders/XtGGRt-Auroras.md) |
 | 450 | Flaring / 用 ridged/domain-warped FBM 生成程序... | 3 | core | 一个用 ridged/domain-warped FBM 生成程序化 flare 的 2D shader。它把径向距离和方向投影组合成噪声坐标，通过高 gamma smoothstep 抽出射线结构，再用反相和中心 spot 混合形成明亮能量团。 | [doc](../../deep-generated/shaders/lsSGzy-Flaring.md) |
 | 579 | AI not included / CC0 的霓虹心形 shader | 3 | core | 一个 CC0 的霓虹心形 shader。它把 2D heart SDF 转为高度场做伪 3D 法线照明，并用沿 SDF 边缘的 fbm 倒数场生成彩色闪电，最后用 ACES 近似压高光。 | [doc](../../deep-generated/shaders/ctd3Rl-AI_not_included.md) |
-| 864 | pyroclastic explosion / 以程序几何为核心的三维 shader | 3 | core | pyroclastic explosion 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它基本依靠 G… | [doc](../../deep-generated/shaders/XdfGz8-pyroclastic_explosion.md) |
-| 882 | Promethean / 火焰、能量或发光体效果 | 3 | core | Promethean 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它还会采样 texture 等外部输入资源。在知识… | [doc](../../deep-generated/shaders/4tB3zV-Promethean.md) |
+| 864 | pyroclastic explosion / pyroclastic noise 爆炸表面 shader | 3 | core | 一个 pyroclastic noise 爆炸表面 shader。它从动画球体距离场出发，用 3D fbm 噪声扰动距离场表面，得到块状、翻滚的爆炸轮廓；sphere tracing 命中后，用同一个噪声位移值查白黄红灰的颜色梯度，并用距离场法线给外层烟尘做简单明暗。代码中保留了体积 raymarch 版本，但当前主输出是 opaque surface 爆… | [doc](../../deep-generated/shaders/XdfGz8-pyroclastic_explosion.md) |
+| 882 | Promethean / 无状态体积火焰/粒子感 shader | 3 | core | 一个无状态体积火焰/粒子感 shader。它用纹理 LUT 生成 3D fbm，再以变形球面距离为基础对空间做多次反演和旋转，得到放射状火焰丝密度；vmarch 从相机出发进行前向体积积分，按 alpha 累积颜色，并在高密度区域减小步长。最终呈现出像粒子爆裂但不依赖粒子状态的火焰能量体。 在学习地图里，它是“空间变换 + 噪声 + 体积合成”的代表案例。… | [doc](../../deep-generated/shaders/4tB3zV-Promethean.md) |
 | 266 | Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader | 3 | core | 一个用多层 3D Voronoi 噪声生成的燃烧烟云 shader。它把不同频率和时间偏移的 Voronoi 层叠成细胞状湍流，再用近似黑体温度的火焰调色板映射出橙黄火芯、暗红烟团和灰紫外缘。 | [doc](../../deep-generated/shaders/4tlSzl-Combustible_Voronoi.md) |
 | 437 | Sparks from fire / 纯 2D 火星素材生成 shader | 3 | core | 一个纯 2D 火星素材生成 shader。它用多层 Voronoi cell 粒子模拟上升火星，用分层噪声生成烟雾和遮挡，再通过暖色 bloom 与 vignette 得到接近视频素材的火堆火星画面。 | [doc](../../deep-generated/shaders/wl2Gzc-Sparks_from_fire.md) |
 | 330 | Ball Of Fire / 紧凑的程序火球/日冕 shader | 2 | core | 一个紧凑的程序火球/日冕 shader。它把屏幕坐标转换成角度和半径，用多 octave 值噪声扰动径向亮度，再通过不同幂次映射到 RGB，形成黑底上的高亮橙红火球。 | [doc](../../deep-generated/shaders/lsf3RH-Ball_Of_Fire.md) |
@@ -334,7 +334,7 @@
 | 538 | LIGHTNING / 雷暴体积云 shader | 火焰、极光、闪电、等离子与能量线 | 5 | reference | 94 | [doc](../../deep-generated/shaders/WscyWB-LIGHTNING.md) |
 | 420 | Fire!Fire! / 三 buffer 假流体火焰 shader | 火焰、极光、闪电、等离子与能量线 | 4 | advanced | 92 | [doc](../../deep-generated/shaders/sdGBzt-Fire_Fire_.md) |
 | 904 | Re-entry / 单 pass 的重返大气体积火球 | 火焰、极光、闪电、等离子与能量线 | 4 | core | 92 | [doc](../../deep-generated/shaders/4dGyRh-Re-entry.md) |
-| 971 | Anatomy of an explosion / 太空、星云或天体视觉效果 | 火焰、极光、闪电、等离子与能量线 | 3 | core | 91 | [doc](../../deep-generated/shaders/Xss3DS-Anatomy_of_an_explosion.md) |
+| 971 | Anatomy of an explosion / 体积爆炸入门 shader | 火焰、极光、闪电、等离子与能量线 | 3 | core | 91 | [doc](../../deep-generated/shaders/Xss3DS-Anatomy_of_an_explosion.md) |
 | 176 | Sun surface / 太阳表面体积 raymarch shader | 火焰、极光、闪电、等离子与能量线 | 4 | core | 91 | [doc](../../deep-generated/shaders/XlSSzK-Sun_surface.md) |
 | 271 | Flames / 空间反演和体积噪声结合的火焰 shader | 火焰、极光、闪电、等离子与能量线 | 4 | core | 91 | [doc](../../deep-generated/shaders/MsXGRf-Flames.md) |
 | 331 | Lightsaber Duel / 程序动画光剑对决 shader | 火焰、极光、闪电、等离子与能量线 | 5 | capstone | 91 | [doc](../../deep-generated/shaders/lsVXRh-Lightsaber_Duel.md) |
@@ -342,8 +342,8 @@
 | 24 | Auroras / 全程序极光 shader | 火焰、极光、闪电、等离子与能量线 | 3 | core | 90 | [doc](../../deep-generated/shaders/XtGGRt-Auroras.md) |
 | 450 | Flaring / 用 ridged/domain-warped FBM 生成程序... | 火焰、极光、闪电、等离子与能量线 | 3 | core | 90 | [doc](../../deep-generated/shaders/lsSGzy-Flaring.md) |
 | 579 | AI not included / CC0 的霓虹心形 shader | 火焰、极光、闪电、等离子与能量线 | 3 | core | 90 | [doc](../../deep-generated/shaders/ctd3Rl-AI_not_included.md) |
-| 864 | pyroclastic explosion / 以程序几何为核心的三维 shader | 火焰、极光、闪电、等离子与能量线 | 3 | core | 90 | [doc](../../deep-generated/shaders/XdfGz8-pyroclastic_explosion.md) |
-| 882 | Promethean / 火焰、能量或发光体效果 | 火焰、极光、闪电、等离子与能量线 | 3 | core | 90 | [doc](../../deep-generated/shaders/4tB3zV-Promethean.md) |
+| 864 | pyroclastic explosion / pyroclastic noise 爆炸表面 shader | 火焰、极光、闪电、等离子与能量线 | 3 | core | 90 | [doc](../../deep-generated/shaders/XdfGz8-pyroclastic_explosion.md) |
+| 882 | Promethean / 无状态体积火焰/粒子感 shader | 火焰、极光、闪电、等离子与能量线 | 3 | core | 90 | [doc](../../deep-generated/shaders/4tB3zV-Promethean.md) |
 | 266 | Combustible Voronoi / 用多层 3D Voronoi 噪声生成的燃烧烟云 shader | 火焰、极光、闪电、等离子与能量线 | 3 | core | 89 | [doc](../../deep-generated/shaders/4tlSzl-Combustible_Voronoi.md) |
 | 437 | Sparks from fire / 纯 2D 火星素材生成 shader | 火焰、极光、闪电、等离子与能量线 | 3 | core | 89 | [doc](../../deep-generated/shaders/wl2Gzc-Sparks_from_fire.md) |
 | 330 | Ball Of Fire / 紧凑的程序火球/日冕 shader | 火焰、极光、闪电、等离子与能量线 | 2 | core | 88 | [doc](../../deep-generated/shaders/lsf3RH-Ball_Of_Fire.md) |
@@ -357,7 +357,7 @@
 | 57 | Hell / 体积地狱/火焰云 shader | 火焰、极光、闪电、等离子与能量线 | 4 | advanced | 88 | [doc](../../deep-generated/shaders/MdfGRX-Hell.md) |
 | 299 | Chain Spell / 魔法链环 raymarch 草图 | 火焰、极光、闪电、等离子与能量线 | 4 | case-study | 88 | [doc](../../deep-generated/shaders/Ms2BRz-Chain_Spell.md) |
 | 14 | Flame / 简洁的距离场火焰 shader | 火焰、极光、闪电、等离子与能量线 | 2 | core | 87 | [doc](../../deep-generated/shaders/MdX3zr-Flame.md) |
-| 719 | Electric Eel Universe / 火焰、能量或发光体效果 | 火焰、极光、闪电、等离子与能量线 | 2 | case-study | 87 | [doc](../../deep-generated/shaders/cdV3DW-Electric_Eel_Universe.md) |
+| 719 | Electric Eel Universe / 圆柱坐标电弧光轨 shader | 火焰、极光、闪电、等离子与能量线 | 2 | case-study | 87 | [doc](../../deep-generated/shaders/cdV3DW-Electric_Eel_Universe.md) |
 | 69 | Sparks drifting / 无粒子数组的火星漂浮效果 | 火焰、极光、闪电、等离子与能量线 | 3 | core | 87 | [doc](../../deep-generated/shaders/MlKSWm-Sparks_drifting.md) |
 | 136 | Hot Shower / 短小的热流冲刷行星 shader | 火焰、极光、闪电、等离子与能量线 | 3 | case-study | 87 | [doc](../../deep-generated/shaders/4lf3Rj-Hot_Shower.md) |
 | 231 | Alien Core / 小而有效的异形核心 raymarch shader | 火焰、极光、闪电、等离子与能量线 | 3 | core | 87 | [doc](../../deep-generated/shaders/4tcXRr-Alien_Core.md) |

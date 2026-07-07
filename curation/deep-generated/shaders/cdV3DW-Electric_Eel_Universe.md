@@ -8,69 +8,124 @@ source_url: https://www.shadertoy.com/view/cdV3DW
 local_folder: assets/love-top-1000/000141-cdV3DW-Electric_Eel_Universe
 thumbnail: assets/love-top-1000/000141-cdV3DW-Electric_Eel_Universe/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/cdV3DW-Electric_Eel_Universe.md
+deep_status: reviewed_visual_and_code_cylindrical_electric_light_trails_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Electric Eel Universe 主要归入 fire-energy: 火焰 / 能量 / 发光体。
+画面像穿越一片电鳗宇宙：右侧有明亮蓝色核心，许多白、蓝、紫、橙色电弧从核心向外延伸，形成高速光轨或等离子束。整体是黑底高亮线条，不是体积云，也不是粒子系统；视觉主要来自圆柱面交点、角度重复和周期曲线距离场。
 
-原始标签包括：electric。
+它的技术亮点是“在圆柱壳上画电弧”。shader 从相机射线与不同半径的无限圆柱求交，把交点转换成 `(z, angle)` 坐标，再在这个 2D 坐标里用周期 cosine distance field 画细长电线。多层圆柱半径、角度切片、随机颜色和距离衰减叠加后，就形成向远处核心汇聚的电光宇宙。
 
-原始描述线索：CC0: Electric Eel Universe Saturday tinkering with an old failed shader Turned out a bit better today
+它适合放在“程序光轨与圆柱坐标图案”章节。它不是噪声火焰，但属于能量/发光体视觉，可以作为光线、电弧、sci-fi tunnel 的学习案例。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它没有外部媒体依赖。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+相机在 `effect` 中沿 z 前进：
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter。
+```glsl
+float tm = 1.5*TIME+12.3;
+vec3 ro = vec3(0.0, 0.0, tm);
+vec3 dro = normalize(vec3(1.0, 0.0, 3.0));
+```
 
-- GLSL 行数：176
-- GLSL 字节数：5381
-- 主要函数名：`aces_approx`, `color`, `dfcos`, `effect`, `hash`, `hsv2rgb`, `mainImage`, `mod1`, `rayCylinder`, `sRGB`, `skyColor`
+`dro` 再做缓慢旋转，形成偏斜飞行方向。`ww/uu/vv` 构成相机坐标系，`color` 根据屏幕点生成射线。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 1
-- noiseMentions: 2
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+背景 `skyColor` 是一个朝向 `-z` 的深色渐变：
 
-Pass 结构如下：
+```glsl
+return baseCol/(1.00001+dot(rd, l));
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+真正的电弧在 `color` 的循环里。循环 `mm=4` 层，每层使用不同的角度重复数量：
+
+```glsl
+float sz = rep + i*6.0;
+float slices = TAU/sz;
+float na = mod1(ma, slices);
+```
+
+`mod1` 把角度折叠到一个切片内，同时返回切片编号。切片编号进入 `hash`，得到每条电弧的半径、颜色、速度等随机参数。
+
+每层先与一个以相机位置为底、沿 z 轴的圆柱求交：
+
+```glsl
+float tr = mix(0.5, 3.0, h1);
+vec2 tc = rayCylinder(ro, rd, ro, vec3(0.0, 0.0, 1.0), tr);
+vec3 tcp = ro + tc.y*rd;
+vec2 tcp2 = vec2(tcp.z, atan(tcp.y, tcp.x));
+```
+
+`tcp2.x` 是沿圆柱的 z 坐标，`tcp2.y` 是角度。之后再次对角度做切片重复，并按半径缩放：
+
+```glsl
+tcp2.x += -h2*TIME;
+tcp2.y *= tr*PI/3.0;
+tcp2 /= zz;
+```
+
+这把圆柱表面展开成一个二维纹理空间。
+
+电弧形状来自 `dfcos(vec2 p,float freq)`。它是一个周期 cosine 风格的距离场，会在展开坐标里生成上下摆动的曲线。主循环里：
+
+```glsl
+float d = dfcos(tcp2, 2.0*zz);
+d = abs(d);
+d *= zz;
+```
+
+`d` 越小，说明射线靠近某条电弧线。颜色强度使用反平方：
+
+```glsl
+vec3 bcol = (1.0+cos(vec3(0.0, 1.0, 2.0)+TAU*h3+0.5*h2*h2*tcp.z))*0.00005;
+bcol /= max(d*d, 0.000+5E-7*tc.y*tc.y);
+bcol *= exp(-0.04*tc.y*tc.y);
+```
+
+离电弧越近越亮，离相机交点越远越暗。`smoothstep` 和 `sin(...)` 控制电弧沿 z 方向的断续出现，`fo` 控制切片边缘淡出。四层循环叠加后，形成多半径、多颜色、多速度的电光轨迹。
+
+最后经过 ACES tone mapping 和 sRGB 转换：
+
+```glsl
+col = aces_approx(col);
+col = sRGB(col);
+```
+
+这让极高亮电线不会直接爆白，保留蓝紫橙等颜色。
 
 ## 重写简介
 
-Electric Eel Universe 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个圆柱坐标电弧光轨 shader。它让相机沿 z 方向飞行，对每条射线和多层随机半径圆柱求交；把交点展开成 `(z, angle)` 坐标后，用角度重复和周期 cosine 距离场画出细长电弧；距离电弧越近亮度越高，并用随机 hue、断续门控、距离衰减和 tone mapping 叠加成高速电光宇宙。
+
+在学习地图里，它是“程序线光源/电弧”的案例。它说明许多 sci-fi 光轨效果不一定要粒子或后处理拖尾，可以在解析几何表面上直接画距离场线条。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读相机。`ro.z` 随时间前进，决定穿越感。
+2. 再读 `rayCylinder`。电弧其实画在多个圆柱壳上。
+3. 再读 `mod1`。角度重复把圆柱表面切成许多电弧槽。
+4. 再读 `dfcos`。周期曲线距离场负责电线弯曲形状。
+5. 再读亮度公式。`1/d^2` 和远距衰减制造强光轨。
+6. 最后读 ACES 和 sRGB。高动态范围线条需要 tone mapping 才有颜色。
+
+练习时可以把 `mm` 改成 1，只看单层圆柱；把 `rep` 改小，观察电弧数量减少；也可以把 `dfcos` 换成直线距离场，比较直线光束和电鳗式曲线的差异。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 光轨可以画在解析圆柱表面，而不必用粒子。
+- `atan` 展开圆柱角度后，可以像 2D 纹理一样画曲线。
+- `mod1` 角度重复适合生成大量径向/环绕结构。
+- 反平方距离亮度能快速得到细线强光。
+- Tone mapping 对高亮霓虹和电弧非常关键。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000141-cdV3DW-Electric_Eel_Universe/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/cdV3DW-Electric_Eel_Universe.md`
-- Local folder: `assets/love-top-1000/000141-cdV3DW-Electric_Eel_Universe`
-- Thumbnail: `assets/love-top-1000/000141-cdV3DW-Electric_Eel_Universe/thumbnail.jpg`
+- 电弧是解析距离场线条，不是真实等离子或放电模拟。
+- 没有遮挡、体积散射或真实 bloom，只靠高亮和 tone mapping。
+- 圆柱几何以相机为参照，结构更像视觉特效空间而不是世界物体。
+- 使用多次 `atan` 和圆柱交点，成本低于体积但仍需注意移动端性能。

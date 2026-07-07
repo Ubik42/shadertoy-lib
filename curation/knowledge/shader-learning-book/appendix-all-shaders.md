@@ -722,7 +722,7 @@
 | 716 | Paper scroll / 文字、UI 或交互游戏类 shader | 风格化插画、海报、笔触与非真实感渲染 | 3 | case-study | 88 | [doc](../../deep-generated/shaders/WtjGRc-Paper_scroll.md) |
 | 717 | Volumetric 3D fluid / 太空、星云或天体视觉效果 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 95 | [doc](../../deep-generated/shaders/wlG3RW-Volumetric_3D_fluid.md) |
 | 718 | HexaGold 2 / 结构清晰的六边形 SDF 隧道 | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 91 | [doc](../../deep-generated/shaders/sltSR2-HexaGold_2.md) |
-| 719 | Electric Eel Universe / 火焰、能量或发光体效果 | 火焰、极光、闪电、等离子与能量线 | 2 | case-study | 87 | [doc](../../deep-generated/shaders/cdV3DW-Electric_Eel_Universe.md) |
+| 719 | Electric Eel Universe / 圆柱坐标电弧光轨 shader | 火焰、极光、闪电、等离子与能量线 | 2 | case-study | 87 | [doc](../../deep-generated/shaders/cdV3DW-Electric_Eel_Universe.md) |
 | 720 | Voxel Terrain Minmax Traversal / 把高度场压进 cubemap | 体素、网格遍历与离散空间 | 5 | reference | 96 | [doc](../../deep-generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md) |
 | 721 | Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g... | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 4 | reference | 92 | [doc](../../deep-generated/shaders/ts2cWm-Primitive_Portrait.md) |
 | 722 | Biological Particles / 高度压缩的多缓冲生态模拟 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 96 | [doc](../../deep-generated/shaders/3tBGzh-Biological_Particles.md) |
@@ -867,7 +867,7 @@
 | 861 | Gradient Flow / 程序化水体或海面效果 | Hash、随机、噪声与 fBM | 1 | case-study | 84 | [doc](../../deep-generated/shaders/wdyczG-Gradient_Flow.md) |
 | 862 | liquid warp / 基于多层 domain warping 的液态抽象纹理 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | core | 88 | [doc](../../deep-generated/shaders/wtXXD2-liquid_warp.md) |
 | 863 | 3D Audio Visualizer / 火焰、能量或发光体效果 | 音频、鼠标、键盘与交互控制 | 4 | core | 92 | [doc](../../deep-generated/shaders/dtl3Dr-3D_Audio_Visualizer.md) |
-| 864 | pyroclastic explosion / 以程序几何为核心的三维 shader | 火焰、极光、闪电、等离子与能量线 | 3 | core | 90 | [doc](../../deep-generated/shaders/XdfGz8-pyroclastic_explosion.md) |
+| 864 | pyroclastic explosion / pyroclastic noise 爆炸表面 shader | 火焰、极光、闪电、等离子与能量线 | 3 | core | 90 | [doc](../../deep-generated/shaders/XdfGz8-pyroclastic_explosion.md) |
 | 865 | Rainy London / 太空、星云或天体视觉效果 | 大型场景组织、材质 ID、模块化与镜头 | 4 | core | 90 | [doc](../../deep-generated/shaders/XdSGDc-Rainy_London.md) |
 | 866 | Abandoned Construction / 程序化 herringbone 建筑场景 shader | SDF 基元、布尔组合与 Raymarching | 5 | reference | 93 | [doc](../../deep-generated/shaders/wdVGD3-Abandoned_Construction.md) |
 | 867 | Geometric Cellular Surfaces / 非常有工程价值的 cubemap 体数据打包样本 | 体素、网格遍历与离散空间 | 5 | reference | 96 | [doc](../../deep-generated/shaders/Wt33zH-Geometric_Cellular_Surfaces.md) |
@@ -885,7 +885,7 @@
 | 879 | Space Race / 大型单 pass 太空赛车 raymarch shader | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../../deep-generated/shaders/XtfGzj-Space_Race.md) |
 | 880 | fractal pulse / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 88 | [doc](../../deep-generated/shaders/MlsfR4-fractal_pulse.md) |
 | 881 | Stateless Fight / 图像后处理或屏幕滤镜效果 | 相机射线与解析几何求交 | 3 | core | 88 | [doc](../../deep-generated/shaders/tslGz7-Stateless_Fight.md) |
-| 882 | Promethean / 火焰、能量或发光体效果 | 火焰、极光、闪电、等离子与能量线 | 3 | core | 90 | [doc](../../deep-generated/shaders/4tB3zV-Promethean.md) |
+| 882 | Promethean / 无状态体积火焰/粒子感 shader | 火焰、极光、闪电、等离子与能量线 | 3 | core | 90 | [doc](../../deep-generated/shaders/4tB3zV-Promethean.md) |
 | 883 | [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../../deep-generated/shaders/llsXRX-_SIG15_Eve_Arrives.md) |
 | 884 | Gameboy / 复古 Game Boy 屏幕风格的音频可视化 shader | 音频、鼠标、键盘与交互控制 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/XdlGzr-Gameboy_.md) |
 | 885 | Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例 | Hash、随机、噪声与 fBM | 1 | tutorial | 95 | [doc](../../deep-generated/shaders/Msf3WH-Noise_-_simplex_-_2D.md) |
@@ -974,7 +974,7 @@
 | 968 | Basic Color Picker / Shadertoy 内可复用 HSV 取色器 | Shader 内应用、小游戏、GUI 与文字系统 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/4cjBDc-Basic_Color_Picker.md) |
 | 969 | Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果 | 体素、网格遍历与离散空间 | 5 | reference | 96 | [doc](../../deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md) |
 | 970 | Phosphor 2 [318] / code-golf 风格的发光体积 raymarch | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 2 | case-study | 85 | [doc](../../deep-generated/shaders/WXKGRd-Phosphor_2_318_.md) |
-| 971 | Anatomy of an explosion / 太空、星云或天体视觉效果 | 火焰、极光、闪电、等离子与能量线 | 3 | core | 91 | [doc](../../deep-generated/shaders/Xss3DS-Anatomy_of_an_explosion.md) |
+| 971 | Anatomy of an explosion / 体积爆炸入门 shader | 火焰、极光、闪电、等离子与能量线 | 3 | core | 91 | [doc](../../deep-generated/shaders/Xss3DS-Anatomy_of_an_explosion.md) |
 | 972 | Area lights / raymarched 场景中的面积光和 glossy refl... | PBR、BRDF、粗糙度与金属度 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/ldfGWs-Area_lights.md) |
 | 973 | Audio Eclipse / 最小化的音频日食可视化 | 音频、鼠标、键盘与交互控制 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/MdsXWM-Audio_Eclipse.md) |
 | 974 | Noise Holes / Noise Holes 相关的程序视觉效果 | Hash、随机、噪声与 fBM | 2 | tutorial | 88 | [doc](../../deep-generated/shaders/XdyXz3-Noise_Holes.md) |

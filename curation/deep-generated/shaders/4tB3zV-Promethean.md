@@ -8,70 +8,112 @@ source_url: https://www.shadertoy.com/view/4tB3zV
 local_folder: assets/love-top-1000/000123-4tB3zV-Promethean
 thumbnail: assets/love-top-1000/000123-4tB3zV-Promethean/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/4tB3zV-Promethean.md
+deep_status: reviewed_visual_and_code_inverted_volume_flame_particle_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Promethean 主要归入 abstract-pattern: 抽象图案 / 程序纹理；fire-energy: 火焰 / 能量 / 发光体。
+画面像一个向外爆开的火焰星云：中心较暗，四周喷出橙红、金黄、白热的细丝和团状火花，整体像无状态粒子系统、火焰花冠或能量爆裂。它没有明确的固体表面，主要依靠体积密度、噪声拉丝和前向 alpha 累积形成火焰体。
 
-原始标签包括：3d, noise, flame, volumetric, animated。
+这个 shader 的亮点在于它不是传统粒子系统，也不是普通球体体积云。`map` 使用变形球面距离作为 inversion basis，把空间坐标多次反演、旋转，再用 fbm 取密度，形成向外放射的复杂火焰丝。`vmarch` 沿相机射线积累这些密度，得到发光体积。
 
-原始描述线索：Trying to get interesting stateless partilcle-like systems. Wipe Up/Down = frequency
+它适合放在“体积火焰与无状态粒子感”章节。学习者可以把它理解成：用空间变换和噪声模拟粒子群的形态，再用体积积分让它发光。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+依赖输入：`iChannel0` 是噪声纹理，用于 3D noise 的 LUT 采样。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+质量档由宏控制。高质量下：
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+```glsl
+#define STEPS 90
+#define ALPHA_WEIGHT 0.022
+#define BASE_STEP 0.055
+```
 
-- GLSL 行数：128
-- GLSL 字节数：3192
-- 主要函数名：`dsph`, `fbm`, `hash21`, `mainImage`, `map`, `noise`, `rot`, `vmarch`
+`vmarch` 会最多走 90 步，每步把 `map(pos)` 返回的颜色/alpha 前向合成。低质量版本减半步数、加大步长。
 
-- bufferReads: 0
-- textureSamples: 1
-- loops: 2
-- noiseMentions: 6
-- raymarchMentions: 0
-- sdfMentions: 2
-- lightingMentions: 0
-- derivativeMentions: 0
+噪声函数 `noise(vec3 p)` 使用纹理 LUT 模拟 3D noise。它把 z slice 编进二维纹理坐标：
 
-Pass 结构如下：
+```glsl
+vec2 tap = (ip.xy+vec2(37.0,17.0)*ip.z) + fp.xy;
+vec2 rz = textureLod(iChannel0, (tap + 0.5)/256.0, 0.0).yx;
+return mix(rz.x, rz.y, fp.z);
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | - |
+`fbm` 叠加 4 层 noise。特别的是每层 noise 先经过 `sin(n*4.3)-.45`，让普通平滑噪声变成更尖锐、更颗粒的密度变化：
+
+```glsl
+float n = noise(p + time*.5);
+rz += (sin(n*4.3)*1.-.45)*z;
+```
+
+`dsph(vec3 p)` 是变形球面基底。它用 `dot(p,p)` 得到半径平方，再根据球面角度加入正弦扰动：
+
+```glsl
+float r = dot(p,p);
+vec2 sph = vec2(acos(p.y/r), atan(p.x, p.z));
+r += sin(sph.y*2.+sin(sph.x*2.)*5.)*0.8;
+```
+
+这个 `dtp` 后面不是直接作为 SDF，而是用于空间反演。`map` 的核心是：
+
+```glsl
+p = .7*p/(dtp + .1);
+p.xz = rot(p.xz, p.y*2.);
+p = 6.*p/(dtp - 5.4);
+p = 7.*p/(dtp + 6.);
+float r = clamp(fbm(p)*1.5-exp2(dtp*0.7-2.75), 0., 1.);
+```
+
+多次 `p/(dtp + c)` 或 `p/(dtp - c)` 会把空间折叠/反演到复杂区域，制造像粒子喷流和火焰细丝的结构。`exp2(dtp*0.7-2.75)` 则根据变形半径削弱外侧密度，控制火焰边界。
+
+颜色和密度耦合。`r` 作为 alpha 和亮度基础，`grd` 用当前密度与偏移位置的 fbm 差值估计局部梯度：
+
+```glsl
+float grd = clamp((col.w - fbm(p+lv*.045))*4.5, 0.01, 2.);
+col.rgb *= grd*vec3(.9, 1., .43) + vec3(.05,0.1,0.0);
+```
+
+这给火焰内部增加亮暗变化。`vmarch` 前向合成时根据密度自适应步长：
+
+```glsl
+t += BASE_STEP - den*BASE_STEP;
+```
+
+密度越高，步子越小，能多采样火焰内部细节；密度低处步子较大。最后 `rz.rgb += PALETTE*rz.w` 用累计 alpha 给整体加暖色或火花色调。
 
 ## 重写简介
 
-Promethean 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个无状态体积火焰/粒子感 shader。它用纹理 LUT 生成 3D fbm，再以变形球面距离为基础对空间做多次反演和旋转，得到放射状火焰丝密度；`vmarch` 从相机出发进行前向体积积分，按 alpha 累积颜色，并在高密度区域减小步长。最终呈现出像粒子爆裂但不依赖粒子状态的火焰能量体。
+
+在学习地图里，它是“空间变换 + 噪声 + 体积合成”的代表案例。它比普通噪声球更复杂，也比真实流体更轻量，适合学习如何用静态函数制造动态粒子感。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读质量宏。理解步数、alpha 权重和步长如何影响体积质量。
+2. 再读 LUT noise 和 fbm。火焰细节来自多层纹理噪声。
+3. 再读 `dsph`。它不是普通球 SDF，而是反演基底。
+4. 再读 `map` 的多次 `p/(dtp+c)`。这是放射火焰丝的关键。
+5. 再读 `vmarch`。颜色通过前向 alpha 累积，不是表面命中。
+6. 最后读相机和鼠标。`mo.y` 会改变 fbm 频率，影响火焰细节密度。
+
+练习时可以注释掉某一次空间反演，观察结构从火焰丝退化成噪声团；把 `STEPS` 减半看质量变化；也可以开启 `SPARKS` 宏，比较火焰和蓝色火花风格的调色差异。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 无状态粒子感可以由空间反演噪声生成。
+- 体积火焰不一定需要物理模拟，关键是密度场和颜色累积。
+- 高密度区域减小步长，可以把采样集中在有效结构上。
+- 用密度差估计局部梯度，能给体积内部增加高光变化。
+- 通过宏切换 palette 和步数，是 shader demo 中常见的质量/风格控制。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000123-4tB3zV-Promethean/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/4tB3zV-Promethean.md`
-- Local folder: `assets/love-top-1000/000123-4tB3zV-Promethean`
-- Thumbnail: `assets/love-top-1000/000123-4tB3zV-Promethean/thumbnail.jpg`
+- 不是物理火焰或流体模拟，没有速度场和燃烧模型。
+- 多次空间反演参数高度手调，可解释性弱于简单 SDF。
+- 体积积分成本较高，高质量 90 步对低端设备压力明显。
+- 噪声依赖外部纹理 LUT，资源变化会影响细节。

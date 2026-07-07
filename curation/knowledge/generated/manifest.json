@@ -116,6 +116,7 @@
       "reviewed_visual_and_code_crt_screen_pipeline": 1,
       "reviewed_visual_and_code_cubemap_precompute": 1,
       "reviewed_visual_and_code_cubemap_volume_lighting": 1,
+      "reviewed_visual_and_code_cylindrical_electric_light_trails_deep": 1,
       "reviewed_visual_and_code_digital_tunnel_cc_by_3": 1,
       "reviewed_visual_and_code_domain_rotated_ridged_fbm_deep": 1,
       "reviewed_visual_and_code_domain_warp_fbm_liquid_deep": 1,
@@ -161,6 +162,7 @@
       "reviewed_visual_and_code_input_time_watch_restricted_deep": 1,
       "reviewed_visual_and_code_interactive_game_buffer": 1,
       "reviewed_visual_and_code_interactive_note": 1,
+      "reviewed_visual_and_code_inverted_volume_flame_particle_deep": 1,
       "reviewed_visual_and_code_isosurface_sss_cubemap": 1,
       "reviewed_visual_and_code_iterative_cosine_glossy_gradient_deep": 1,
       "reviewed_visual_and_code_iterative_sine_crumple_deep": 1,
@@ -225,6 +227,7 @@
       "reviewed_visual_and_code_procedural_voxel_castle_feedback": 1,
       "reviewed_visual_and_code_proportional_shadertext_deep": 1,
       "reviewed_visual_and_code_public_domain": 1,
+      "reviewed_visual_and_code_pyroclastic_noise_displaced_sphere_deep": 1,
       "reviewed_visual_and_code_quadtree_sdf": 1,
       "reviewed_visual_and_code_quadtree_truchet_multiscale_deep": 1,
       "reviewed_visual_and_code_quake_shader_engine_deep": 1,
@@ -319,6 +322,7 @@
       "reviewed_visual_and_code_vector_field_visualization": 1,
       "reviewed_visual_and_code_video_fractal_spaceship": 1,
       "reviewed_visual_and_code_video_gaussian_blur": 1,
+      "reviewed_visual_and_code_volume_explosion_bounding_sphere_deep": 1,
       "reviewed_visual_and_code_volumetric_cloud_keyboard": 1,
       "reviewed_visual_and_code_volumetric_cloud_runtime": 1,
       "reviewed_visual_and_code_volumetric_clouds": 1,
@@ -338,12 +342,12 @@
       "reviewed_visual_and_code_wind_flame_texture_fbm_deep": 1,
       "reviewed_visual_and_code_wind_waker_ocean_foam_pattern_deep": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "structured_draft_from_generated_card": 60
+      "structured_draft_from_generated_card": 56
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 910
+        "count": 914
       },
       {
         "id": "cc_by_nc_sa",
@@ -358,7 +362,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 526
+        "count": 530
       },
       {
         "id": "raymarching-sdf",
@@ -373,12 +377,12 @@
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 180
+        "count": 182
       },
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 390
+        "count": 391
       },
       {
         "id": "water-terrain-nature",
@@ -388,7 +392,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 741
+        "count": 739
       },
       {
         "id": "path-tracing",
@@ -408,17 +412,17 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 192
+        "count": 194
       },
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 419
+        "count": 417
       },
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 321
+        "count": 322
       },
       {
         "id": "audio-sound",
@@ -433,7 +437,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 767
+        "count": 766
       },
       {
         "id": "optimization-code-golf",
@@ -443,7 +447,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 645
+        "count": 646
       }
     ],
     "pass_types": [

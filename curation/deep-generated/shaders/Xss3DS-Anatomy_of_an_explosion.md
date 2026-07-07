@@ -8,70 +8,119 @@ source_url: https://www.shadertoy.com/view/Xss3DS
 local_folder: assets/love-top-1000/000115-Xss3DS-Anatomy_of_an_explosion
 thumbnail: assets/love-top-1000/000115-Xss3DS-Anatomy_of_an_explosion/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/Xss3DS-Anatomy_of_an_explosion.md
+deep_status: reviewed_visual_and_code_volume_explosion_bounding_sphere_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Anatomy of an explosion 主要归入 space-astronomy: 太空 / 星云 / 行星；geometry-sdf-demo: 程序几何 / SDF 示例；abstract-pattern: 抽象图案 / 程序纹理。
+画面是一团悬浮在黑色背景中的柔软爆炸云，中心偏橙红，外部发黄发白，边缘羽化成烟雾。它不像 `pyroclastic explosion` 那样有硬表面和黑灰块，而是更接近体积云：半透明密度在一个球形边界内累积，颜色随半径和密度变化。
 
-原始标签包括：3d, noise, raycast, explosion, volumetric。
+这个 shader 的教学意味很强，名字也叫 Anatomy。它把体积爆炸拆成清晰部件：包围球求交、噪声密度函数、半径衰减、颜色函数、前向 alpha 合成、空处加大步长。它适合用来学体积渲染的入门结构。
 
-原始描述线索：Instructions: Click and drag! My first steps in volume rendering, hope it's instructive for others. This started life as, and borrows much from, iq's Hell shader. It takes bigger steps in empty space similar to marching through a distance field.
+它适合放在“体积爆炸基础：包围体与密度积分”章节。相比更炫的火焰 shader，它更容易读懂，尤其适合理解 raymarch 为什么先和包围球相交。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+依赖输入：`iChannel0` 是噪声纹理，用于 3D LUT noise 和起始点 dithering。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+爆炸体被限制在一个包围球中：
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+```glsl
+expRadius = 1.75;
+expCenter = vec3(0., expRadius, 0.);
+float boundingSphereInter = iSphere(cameraPos, rayDir, vec4(expCenter, expRadius));
+```
 
-- GLSL 行数：203
-- GLSL 字节数：5580
-- 主要函数名：`computeColour`, `computePixelRay`, `densityFn`, `iSphere`, `mainImage`, `noise`, `raymarch`
+只有射线命中包围球时才进入 `raymarch`。这很重要：体积渲染如果从相机一路采样，会浪费大量空空间；包围球让采样直接从爆炸前表面开始。
 
-- bufferReads: 0
-- textureSamples: 2
-- loops: 1
-- noiseMentions: 9
-- raymarchMentions: 2
-- sdfMentions: 1
-- lightingMentions: 1
-- derivativeMentions: 0
+`noise(vec3 x)` 使用纹理 LUT 实现 3D noise。`densityFn` 是核心密度函数。它先根据半径和鼠标 y 构造一个径向 ramp：
 
-Pass 结构如下：
+```glsl
+float den = -0.1 - 1.5*r*(4.*mouseY+.5);
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | 0:4dfGRr |
+半径越大，基础密度越低。然后叠加 5 层 noise：
+
+```glsl
+vec3 q = p - dir*t; f  = 0.50000*noise(q);
+q = q*2.02 - dir*t; f += 0.25000*noise(q);
+...
+rawDens = den + 4.0*f;
+```
+
+`rawDens` 是未截断密度，既用于判断哪里是空处，也用于最终 clamp。`den=clamp(rawDens,0,1)` 后，再乘一个边界羽化：
+
+```glsl
+den *= 1. - smoothstep(0.8, 1., r/expRadius);
+```
+
+这避免体积在包围球边界处被硬切掉。
+
+颜色在 `computeColour(density,radius)` 中计算。先根据 density 在亮白烟和暗红烟之间混合，再根据 radius 在火焰底色和烟灰顶色之间混合：
+
+```glsl
+vec3 result = mix(1.1*vec3(1.0,0.9,0.8), vec3(0.4,0.15,0.1), density);
+vec3 colBottom = 3.1*vec3(1.0,0.5,0.05);
+vec3 colTop = 2.*vec3(0.48,0.53,0.5);
+result *= mix(colBottom, colTop, min((radius+.5)/1.7, 1.0));
+```
+
+因此中心/低半径区域更像热爆炸，外部更像烟雾。
+
+`raymarch` 固定基础步长 `0.075`，但起点加了噪声抖动：
+
+```glsl
+pos = rayo + rayd * (expInter + step*texture(iChannel0, fragCoord.xy/iChannelResolution[0].x).x);
+```
+
+这能打散采样层状条纹。每步计算密度、颜色和 alpha，然后前向合成：
+
+```glsl
+col.a *= 0.6;
+col.rgb *= col.a;
+sum = sum + col*(1.0 - sum.a);
+```
+
+如果当前位置是负密度/空处，步长会变大：
+
+```glsl
+float stepMult = 1. + 2.5*(1.-clamp(rawDens+1.,0.,1.));
+pos += rayd * step * stepMult;
+```
+
+这相当于用密度函数做粗略距离场，在空处快速穿过，在有烟火的地方正常采样。最后输出前做 smoothstep 曲线，增加对比。
 
 ## 重写简介
 
-Anatomy of an explosion 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个体积爆炸入门 shader。它先用包围球裁剪射线，只在爆炸体内部采样；密度函数由径向衰减加多层 3D 噪声组成，并在球边界羽化；颜色根据密度和半径在白热、橙红和灰烟之间变化；raymarch 使用噪声起点抖动、前向 alpha 合成，并在负密度空处加大步长。结果是一团柔软的半透明爆炸云。
+
+在学习地图里，它是理解体积爆炸结构的基础案例。它的写法比高复杂度火焰更直白，适合作为体积章节的第一批阅读材料。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `iSphere`。包围球决定哪些像素需要体积采样。
+2. 再读 `densityFn` 的径向 ramp。爆炸体先由半径控制大形。
+3. 再读多层 noise。噪声让球体变成云状密度。
+4. 再读边界羽化。避免包围球把体积硬切开。
+5. 再读 `computeColour`。密度和半径共同控制火焰/烟雾颜色。
+6. 最后读 `raymarch`。抖动、alpha 合成和空处大步长是体积渲染工程点。
+
+练习时可以开启 `CROSS_SECTION` 看内部密度；把 step 从 0.075 改小，比较质量和性能；也可以把 `stepMult` 固定为 1，观察空处加速对画面的影响。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 体积效果应先用包围体限制采样范围。
+- 密度函数可以由“径向 ramp + fbm”构成。
+- 体积边界要羽化，避免包围体轮廓露馅。
+- 起点 dithering 能减少固定步长造成的层状条纹。
+- 空处加大步长是体积 raymarch 的实用优化。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000115-Xss3DS-Anatomy_of_an_explosion/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/Xss3DS-Anatomy_of_an_explosion.md`
-- Local folder: `assets/love-top-1000/000115-Xss3DS-Anatomy_of_an_explosion`
-- Thumbnail: `assets/love-top-1000/000115-Xss3DS-Anatomy_of_an_explosion/thumbnail.jpg`
+- 没有真实光照散射、自阴影或多重散射。
+- 密度动画主要通过噪声 seed/鼠标控制，不是物理爆炸发展。
+- 固定 25 步体积采样较粗，近看可能偏糊。
+- 包围体是球，无法直接处理非球形复杂爆炸边界。

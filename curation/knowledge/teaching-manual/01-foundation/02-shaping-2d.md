@@ -75,15 +75,15 @@
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 57 |
 | 技术实现/几何生成/SDF_Raymarching | 35 |
-| 技术实现/后处理/抗锯齿 | 23 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 20 |
+| 技术实现/后处理/抗锯齿 | 24 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 19 |
 | 技术实现/几何生成/曲线_线段距离 | 17 |
 | 技术实现/音视频与输入/纹理采样 | 17 |
 | 技术实现/渲染与材质/法线_阴影_AO | 16 |
 | 技术实现/程序信号/Hash_随机 | 15 |
-| 技术实现/运行能力/依赖键盘_鼠标交互 | 10 |
+| 技术实现/运行能力/依赖键盘_鼠标交互 | 11 |
+| 技术实现/音视频与输入/鼠标 | 10 |
 | 技术实现/运行能力/依赖外部媒体 | 10 |
-| 技术实现/音视频与输入/鼠标 | 9 |
 | 技术实现/后处理/Blur_Gaussian_Bokeh | 8 |
 
 ## 技术簇与合并阅读
@@ -1512,7 +1512,7 @@ exp(log(r)/e) 比直接 pow(r,1/e) 更便于在极端指数下控制。；ceil(r
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 核心，优先级 88
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_hex_truchet_log_polar_deep）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、鼠标、纹理采样、抗锯齿、色调映射、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -2267,7 +2267,7 @@ cube hex 坐标适合生成六边形、三角、花形和晶格类图案。；�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 84
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_square_tunnel_texturegrad_derivatives_deep）
-- 技术标签：纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、分形_空间折叠、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**

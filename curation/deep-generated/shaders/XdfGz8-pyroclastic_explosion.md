@@ -8,70 +8,104 @@ source_url: https://www.shadertoy.com/view/XdfGz8
 local_folder: assets/love-top-1000/000124-XdfGz8-pyroclastic_explosion
 thumbnail: assets/love-top-1000/000124-XdfGz8-pyroclastic_explosion/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/XdfGz8-pyroclastic_explosion.md
+deep_status: reviewed_visual_and_code_pyroclastic_noise_displaced_sphere_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：pyroclastic explosion 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例；abstract-pattern: 抽象图案 / 程序纹理。
+画面是一团爆炸火球：内部是白黄高温光，外层有红橙火焰，表面覆盖灰黑色团块状烟尘。它明显强调 pyroclastic noise 的“块状、翻滚、岩浆云”质感，而不是均匀球形火焰。缩略图里能看到一些暗灰块像被从火球里推出的熔岩/烟云团。
 
-原始标签包括：procedural, noise, distancefield, explosion。
+这个 shader 的核心是“噪声位移球面”。先从球体距离场出发，再用 fbm 噪声沿表面扰动距离，让球面变成不规则爆炸边界；命中后根据噪声位移值查颜色梯度，从白热、黄、红过渡到灰烟。代码中也保留了体积 raymarch 函数，但当前主路径使用的是 opaque surface 版本。
 
-原始描述线索：explosion with pyroclastic noise
+它适合放在“Pyroclastic 噪声与爆炸表面”章节。它可以帮助学习者理解爆炸火球常见的做法：先做一个粗球体，再用噪声打破轮廓和材质分区。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它没有外部媒体依赖，噪声由 hash 函数程序生成。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+参数区定义了两套 march：表面 sphere trace 和体积 march。当前主函数实际调用：
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading。
+```glsl
+vec3 hitPos = sphereTrace(ro, rd, hit, displace);
+if (hit) {
+    col = shade(hitPos, displace);
+    // col = rayMarch(...)
+}
+```
 
-- GLSL 行数：248
-- GLSL 字节数：6392
-- 主要函数名：`distanceFunc`, `fbm`, `hash`, `mainImage`, `noise`, `sphereDist`
+所以缩略图主要是带噪声位移的表面爆炸，而不是完整体积积分。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 2
-- noiseMentions: 21
-- raymarchMentions: 5
-- sdfMentions: 3
-- lightingMentions: 1
-- derivativeMentions: 5
+噪声由 `noise(vec3)` 和 `fbm(vec3)` 构成。`fbm` 使用旋转矩阵 `m` 在不同 octave 间旋转坐标，减少轴向重复。最后一层使用 `abs(noise(p))`，让局部细节更尖锐。
 
-Pass 结构如下：
+距离场在 `distanceFunc(vec3 p,out float displace)`：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-|  | image | `image.glsl` | - | - |
+```glsl
+float d = length(p) - (sin(iTime*0.25)+0.5);
+displace = fbm(p*_NoiseFreq + _NoiseAnim*iTime);
+d += displace * _NoiseAmp;
+```
+
+基础球半径随时间在 `sin(iTime*0.25)+0.5` 附近变化。`displace` 是当前位置的 fbm 值，乘 `_NoiseAmp=-0.5` 加到距离上。因为幅度为负，高噪声区域会把表面向外/向内推，形成凹凸团块。`_NoiseAnim=vec3(0,-1,0)` 让噪声随时间沿 y 方向滚动，像烟火在翻腾。
+
+法线 `dfNormal` 用距离场差分估计。默认是 forward difference，比 central difference 快。颜色梯度由 `gradient(float x)` 给出四段：
+
+| 区间 | 颜色含义 |
+|---|---|
+| 低值 | 白热核心 |
+| 中低 | 黄色火焰 |
+| 中高 | 红色火焰 |
+| 高值 | 灰色烟尘 |
+
+`shade(p,displace)` 先把 displacement 重新映射：
+
+```glsl
+displace = displace*1.5 - 0.2;
+displace = clamp(displace, 0.0, 0.99);
+float4 c = gradient(displace);
+```
+
+也就是说噪声位移值不只是几何扰动，还直接决定材质颜色。较低噪声区域偏白黄，较高区域更红/灰。随后用法线 z 分量做简单 diffuse：
+
+```glsl
+float diffuse = n.z*0.5+0.5;
+c.rgb = mix(c.rgb, c.rgb*diffuse, clamp((displace-0.5)*2.0, 0.0, 1.0));
+```
+
+只有 displacement 较高的区域更受 diffuse 影响，这让灰烟/外壳更有明暗体积感，而内部高温区域保持发光。
+
+`sphereTrace` 沿距离场前进，命中时设置 `hit=true` 和 `displace=disp`，但循环没有 early break。它继续推进到最大步数，这有点保守/移植痕迹；对学习来说重点仍然是距离场命中和位移值输出。
 
 ## 重写简介
 
-pyroclastic explosion 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 pyroclastic noise 爆炸表面 shader。它从动画球体距离场出发，用 3D fbm 噪声扰动距离场表面，得到块状、翻滚的爆炸轮廓；sphere tracing 命中后，用同一个噪声位移值查白黄红灰的颜色梯度，并用距离场法线给外层烟尘做简单明暗。代码中保留了体积 raymarch 版本，但当前主输出是 opaque surface 爆炸。
+
+在学习地图里，它是“从球体到爆炸火球”的基础案例。它说明 pyroclastic 效果的核心并不是复杂几何，而是噪声位移同时驱动轮廓和材质分层。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `distanceFunc`。爆炸来自球体距离加 fbm 位移。
+2. 再读 `_NoiseAmp`。负值决定噪声如何推拉表面。
+3. 再读 `gradient`。颜色分层从白热到灰烟。
+4. 再读 `shade`。同一个 `displace` 控制颜色和受光程度。
+5. 再读 `dfNormal`。噪声表面法线让灰烟有团块明暗。
+6. 最后读主函数。当前使用 surface shade，体积 march 是可切换的备选路径。
+
+练习时可以把 `_NoiseAmp` 改小，观察爆炸回到光滑球；把 `gradient` 改成只输出灰阶，看 displace 分区；再启用 `rayMarch` 分支，比较表面爆炸和体积爆炸的差异。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
+- Pyroclastic 爆炸可从“球体 SDF + 噪声位移”开始。
+- 噪声位移值可以同时控制形状和颜色梯度。
+- 外层烟尘适合比内部火焰更依赖法线明暗。
+- 旋转 octave 的 fbm 能减少噪声方向性。
+- 保留 surface 和 volume 两条路径，便于比较效果和成本。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000124-XdfGz8-pyroclastic_explosion/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/XdfGz8-pyroclastic_explosion.md`
-- Local folder: `assets/love-top-1000/000124-XdfGz8-pyroclastic_explosion`
-- Thumbnail: `assets/love-top-1000/000124-XdfGz8-pyroclastic_explosion/thumbnail.jpg`
+- 当前主输出不是完整透明体积，只是噪声位移表面。
+- sphere tracing 循环没有命中后提前退出，效率不够理想。
+- 光照非常简化，没有真实自发光遮挡、阴影或散射。
+- 爆炸动画主要来自半径和噪声平移，不是物理爆炸模拟。

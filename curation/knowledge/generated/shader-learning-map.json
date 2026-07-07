@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T15:17:43.907Z",
+  "generated_at": "2026-07-07T15:21:28.461Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -96742,19 +96742,22 @@
       "sequence": 719,
       "id": "cdV3DW",
       "name": "Electric Eel Universe",
-      "zh_subtitle": "火焰、能量或发光体效果",
+      "zh_subtitle": "圆柱坐标电弧光轨 shader",
       "author": "mrange",
       "source_url": "https://www.shadertoy.com/view/cdV3DW",
       "document_path": "curation/deep-generated/shaders/cdV3DW-Electric_Eel_Universe.md",
       "likes": 141,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
-        "lighting-materials",
+        "fractal-folding",
+        "volumetric-clouds",
         "postprocessing",
+        "simulation-fluid",
+        "patterns-geometry",
         "space-energy",
         "texture-media",
-        "optimization-code-golf",
         "visual-composition"
       ],
       "primary_chapter": "natural.fire-energy",
@@ -96772,12 +96775,12 @@
       "difficulty": 2,
       "role": "case-study",
       "priority": 87,
-      "why_learn": "Electric Eel Universe 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buff…",
+      "why_learn": "一个圆柱坐标电弧光轨 shader。它让相机沿 z 方向飞行，对每条射线和多层随机半径圆柱求交；把交点展开成 (z, angle) 坐标后，用角度重复和周期 cosine 距离场画出细长电弧；距离电弧越近亮度越高，并用随机 hue、断续门控、距离衰减和 tone mapping 叠加成高速电光宇宙。 在学习地图里，它是“程序线光源/电弧”的案例。它说明许多…",
       "key_takeaways": [
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "把最终调色、暗角、bloom、gamma 等放在末端 pass。",
-        "火焰、极光、闪电、等离子与能量线：学习发光介质、曲线路径、强高光、黑体色和抽象能量效果。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "光轨可以画在解析圆柱表面，而不必用粒子。",
+        "atan 展开圆柱角度后，可以像 2D 纹理一样画曲线。",
+        "mod1 角度重复适合生成大量径向/环绕结构。",
+        "反平方距离亮度能快速得到细线强光。"
       ],
       "prerequisites": [
         "噪声/fBM",
@@ -96868,7 +96871,7 @@
           "电鳗式发光宇宙短样本",
           "rayCylinder/dfcos/hash 和 ACES/sRGB 后期组成低成本电弧、能量线与宇宙背景氛围"
         ],
-        "summary_excerpt": "Electric Eel Universe 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个圆柱坐标电弧光轨 shader。它让相机沿 z 方向飞行，对每条射线和多层随机半径圆柱求交；把交点展开成 (z, angle) 坐标后，用角度重复和周期 cosine 距离场画出细长电弧；距离电弧越近亮度越高，并用随机 hue、断续门控、距离衰减和 tone mapping 叠加成高速电光宇宙。 在学习地图里，它是“程序线光源/电弧”的案例。它说明许多 sci-fi 光轨效果不一定要粒子或后处理拖尾，可以在解析几何表面上直接画距离场线条。"
       }
     },
     {
@@ -113564,13 +113567,11 @@
         "做一个分层 2D 海报",
         "对比硬边和 fwidth 抗锯齿"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/材质与物体/金属_PBR 材质",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/程序信号/分形_空间折叠",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体"
       ],
@@ -113579,24 +113580,14 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "分形/折叠 topic"
           },
           {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "输入类型 texture"
+            "chapter": "geometry.space-repetition-folding",
+            "score": 20,
+            "reason": "技术是分形/折叠"
           },
           {
             "chapter": "geometry.sdf-primitives-composition",
@@ -113609,14 +113600,24 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "分形/折叠 topic"
+            "chapter": "systems.texture-media",
+            "score": 4,
+            "reason": "纹理/媒体 topic"
           },
           {
-            "chapter": "systems.audio-interaction",
+            "chapter": "systems.texture-media",
+            "score": 14,
+            "reason": "技术是纹理/媒体输入"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 4,
+            "reason": "输入类型 texture"
+          },
+          {
+            "chapter": "material.pbr-brdf",
             "score": 18,
-            "reason": "技术是音频/输入交互"
+            "reason": "主分类是 PBR/金属材质"
           },
           {
             "chapter": "composition.large-scene-organization",
@@ -113634,9 +113635,9 @@
             "reason": "基础 shader topic"
           },
           {
-            "chapter": "foundation.shaping-2d",
-            "score": 6,
-            "reason": "基础形状 topic"
+            "chapter": "composition.style-illustration",
+            "score": 8,
+            "reason": "构图风格 topic"
           }
         ],
         "manual_reasons": [
@@ -115309,16 +115310,18 @@
         "做一个分层 2D 海报",
         "对比硬边和 fwidth 抗锯齿"
       ],
-      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
+        "技术实现/后处理/抗锯齿",
+        "技术实现/后处理/色调映射",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体"
+        "技术实现/运行能力/依赖外部媒体",
+        "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -115345,24 +115348,19 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
           },
           {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           },
           {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "输入类型 texture"
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           },
           {
             "chapter": "geometry.sdf-primitives-composition",
@@ -115375,14 +115373,19 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "foundation.shaping-2d",
-            "score": 6,
-            "reason": "基础形状 topic"
+            "chapter": "systems.texture-media",
+            "score": 4,
+            "reason": "纹理/媒体 topic"
           },
           {
-            "chapter": "foundation.shaping-2d",
-            "score": 8,
-            "reason": "图案几何 topic"
+            "chapter": "systems.texture-media",
+            "score": 14,
+            "reason": "技术是纹理/媒体输入"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 4,
+            "reason": "输入类型 texture"
           }
         ],
         "manual_reasons": [
@@ -116414,18 +116417,14 @@
       ],
       "visual_category": "主分类/生物与角色/骨骼_动作_程序角色",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
-        "技术实现/后处理/Bloom_Glow",
-        "技术实现/后处理/色调映射",
+        "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/Domain Warping",
         "技术实现/程序信号/fBM_多层噪声",
-        "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体"
+        "技术实现/运行能力/依赖外部媒体",
+        "技术实现/状态与模拟/流体模拟"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -116453,33 +116452,23 @@
           },
           {
             "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
           },
           {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
           },
           {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "输入类型 texture"
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 18,
+            "reason": "文本强调模拟系统"
           },
           {
             "chapter": "natural.clouds-fog-volume",
@@ -116490,6 +116479,16 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 14,
             "reason": "文本强调体积云雾"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 4,
+            "reason": "纹理/媒体 topic"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 14,
+            "reason": "技术是纹理/媒体输入"
           }
         ],
         "manual_reasons": [
@@ -116650,18 +116649,18 @@
       "sequence": 864,
       "id": "XdfGz8",
       "name": "pyroclastic explosion",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "pyroclastic noise 爆炸表面 shader",
       "author": "simesgreen",
       "source_url": "https://www.shadertoy.com/view/XdfGz8",
       "document_path": "curation/deep-generated/shaders/XdfGz8-pyroclastic_explosion.md",
       "likes": 124,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
         "lighting-materials",
-        "patterns-geometry",
-        "texture-media"
+        "space-energy"
       ],
       "primary_chapter": "natural.fire-energy",
       "primary_chapter_title": "火焰、极光、闪电、等离子与能量线",
@@ -116680,11 +116679,12 @@
       "difficulty": 3,
       "role": "core",
       "priority": 90,
-      "why_learn": "pyroclastic explosion 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它基本依靠 G…",
+      "why_learn": "一个 pyroclastic noise 爆炸表面 shader。它从动画球体距离场出发，用 3D fbm 噪声扰动距离场表面，得到块状、翻滚的爆炸轮廓；sphere tracing 命中后，用同一个噪声位移值查白黄红灰的颜色梯度，并用距离场法线给外层烟尘做简单明暗。代码中保留了体积 raymarch 版本，但当前主输出是 opaque surface 爆…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "用密度场积分塑造云、雾、烟或体积光。"
+        "Pyroclastic 爆炸可从“球体 SDF + 噪声位移”开始。",
+        "噪声位移值可以同时控制形状和颜色梯度。",
+        "外层烟尘适合比内部火焰更依赖法线明暗。",
+        "旋转 octave 的 fbm 能减少噪声方向性。"
       ],
       "prerequisites": [
         "噪声/fBM",
@@ -116761,21 +116761,21 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
+            "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
           }
         ],
         "manual_reasons": [
           "pyroclastic explosion 爆炸密度场",
           "sphereDist/distanceFunc/fbm/noise 用球体 SDF 加噪声体积扰动构造火山碎屑爆炸云"
         ],
-        "summary_excerpt": "pyroclastic explosion 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个 pyroclastic noise 爆炸表面 shader。它从动画球体距离场出发，用 3D fbm 噪声扰动距离场表面，得到块状、翻滚的爆炸轮廓；sphere tracing 命中后，用同一个噪声位移值查白黄红灰的颜色梯度，并用距离场法线给外层烟尘做简单明暗。代码中保留了体积 raymarch 版本，但当前主输出是 opaque surface 爆炸。 在学习地图里，它是“从球体到爆炸火球”的基础案例。它说明 pyroclastic 效果的核心并不是复杂几何，而是噪声位移同时驱动轮廓和材质分层。"
       }
     },
     {
@@ -119134,19 +119134,21 @@
       "sequence": 882,
       "id": "4tB3zV",
       "name": "Promethean",
-      "zh_subtitle": "火焰、能量或发光体效果",
+      "zh_subtitle": "无状态体积火焰/粒子感 shader",
       "author": "nimitz",
       "source_url": "https://www.shadertoy.com/view/4tB3zV",
       "document_path": "curation/deep-generated/shaders/4tB3zV-Promethean.md",
       "likes": 123,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
+        "fractal-folding",
         "volumetric-clouds",
-        "lighting-materials",
-        "patterns-geometry",
+        "simulation-fluid",
         "space-energy",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "natural.fire-energy",
       "primary_chapter_title": "火焰、极光、闪电、等离子与能量线",
@@ -119167,12 +119169,12 @@
       "difficulty": 3,
       "role": "core",
       "priority": 90,
-      "why_learn": "Promethean 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它还会采样 texture 等外部输入资源。在知识…",
+      "why_learn": "一个无状态体积火焰/粒子感 shader。它用纹理 LUT 生成 3D fbm，再以变形球面距离为基础对空间做多次反演和旋转，得到放射状火焰丝密度；vmarch 从相机出发进行前向体积积分，按 alpha 累积颜色，并在高密度区域减小步长。最终呈现出像粒子爆裂但不依赖粒子状态的火焰能量体。 在学习地图里，它是“空间变换 + 噪声 + 体积合成”的代表案例。…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "用密度场积分塑造云、雾、烟或体积光。",
-        "把外部纹理/音频/视频等输入当作可替换资源层。"
+        "无状态粒子感可以由空间反演噪声生成。",
+        "体积火焰不一定需要物理模拟，关键是密度场和颜色累积。",
+        "高密度区域减小步长，可以把采样集中在有效结构上。",
+        "用密度差估计局部梯度，能给体积内部增加高光变化。"
       ],
       "prerequisites": [
         "噪声/fBM",
@@ -119243,6 +119245,16 @@
             "reason": "文本强调体积云雾"
           },
           {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
             "chapter": "natural.fire-energy",
             "score": 4,
             "reason": "发光介质邻近 topic"
@@ -119251,23 +119263,13 @@
             "chapter": "natural.fire-energy",
             "score": 8,
             "reason": "能量效果 topic"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 20,
-            "reason": "主分类是能量/等离子"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 14,
-            "reason": "文本强调发光能量"
           }
         ],
         "manual_reasons": [
           "Promethean 火焰体积 SDF",
           "dsph/map/vmarch/fbm 把球形距离场、噪声密度和纹理输入合成发光火焰体"
         ],
-        "summary_excerpt": "Promethean 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个无状态体积火焰/粒子感 shader。它用纹理 LUT 生成 3D fbm，再以变形球面距离为基础对空间做多次反演和旋转，得到放射状火焰丝密度；vmarch 从相机出发进行前向体积积分，按 alpha 累积颜色，并在高密度区域减小步长。最终呈现出像粒子爆裂但不依赖粒子状态的火焰能量体。 在学习地图里，它是“空间变换 + 噪声 + 体积合成”的代表案例。它比普通噪声球更复杂，也比真实流体更轻量，适合学习如何用静态函数制造动态粒子感。"
       }
     },
     {
@@ -122465,12 +122467,12 @@
         "把单层 noise 叠成 fBM",
         "用噪声驱动颜色、法线或位移"
       ],
-      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
+      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/后处理/Bloom_Glow",
+        "技术实现/后处理/抗锯齿",
+        "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/后处理/色调映射",
-        "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/程序信号/Voronoi_Cellular",
@@ -122502,11 +122504,6 @@
           },
           {
             "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
           },
@@ -122514,6 +122511,11 @@
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           },
           {
             "chapter": "material.postprocess-color",
@@ -131467,19 +131469,20 @@
       "sequence": 971,
       "id": "Xss3DS",
       "name": "Anatomy of an explosion",
-      "zh_subtitle": "太空、星云或天体视觉效果",
+      "zh_subtitle": "体积爆炸入门 shader",
       "author": "huwb",
       "source_url": "https://www.shadertoy.com/view/Xss3DS",
       "document_path": "curation/deep-generated/shaders/Xss3DS-Anatomy_of_an_explosion.md",
       "likes": 115,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
         "lighting-materials",
-        "patterns-geometry",
         "space-energy",
-        "texture-media"
+        "texture-media",
+        "optimization-code-golf"
       ],
       "primary_chapter": "natural.fire-energy",
       "primary_chapter_title": "火焰、极光、闪电、等离子与能量线",
@@ -131500,12 +131503,12 @@
       "difficulty": 3,
       "role": "core",
       "priority": 91,
-      "why_learn": "Anatomy of an explosion 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它还会采样 textu…",
+      "why_learn": "一个体积爆炸入门 shader。它先用包围球裁剪射线，只在爆炸体内部采样；密度函数由径向衰减加多层 3D 噪声组成，并在球边界羽化；颜色根据密度和半径在白热、橙红和灰烟之间变化；raymarch 使用噪声起点抖动、前向 alpha 合成，并在负密度空处加大步长。结果是一团柔软的半透明爆炸云。 在学习地图里，它是理解体积爆炸结构的基础案例。它的写法比高复杂度…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "用密度场积分塑造云、雾、烟或体积光。",
-        "把外部纹理/音频/视频等输入当作可替换资源层。"
+        "体积效果应先用包围体限制采样范围。",
+        "密度函数可以由“径向 ramp + fbm”构成。",
+        "体积边界要羽化，避免包围体轮廓露馅。",
+        "起点 dithering 能减少固定步长造成的层状条纹。"
       ],
       "prerequisites": [
         "噪声/fBM",
@@ -131576,31 +131579,31 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
+            "chapter": "systems.texture-media",
+            "score": 4,
+            "reason": "纹理/媒体 topic"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
+            "chapter": "systems.texture-media",
             "score": 14,
-            "reason": "文本强调宇宙"
+            "reason": "技术是纹理/媒体输入"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 14,
+            "reason": "技术是纹理/媒体输入"
           },
           {
             "chapter": "systems.texture-media",
             "score": 4,
-            "reason": "纹理/媒体 topic"
+            "reason": "输入类型 texture"
           }
         ],
         "manual_reasons": [
           "explosion 体积密度剖析",
           "iSphere/densityFn/noise/raymarch 在球形体积内积分爆炸云，是火焰爆炸章节的可读中型样本"
         ],
-        "summary_excerpt": "Anatomy of an explosion 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个体积爆炸入门 shader。它先用包围球裁剪射线，只在爆炸体内部采样；密度函数由径向衰减加多层 3D 噪声组成，并在球边界羽化；颜色根据密度和半径在白热、橙红和灰烟之间变化；raymarch 使用噪声起点抖动、前向 alpha 合成，并在负密度空处加大步长。结果是一团柔软的半透明爆炸云。 在学习地图里，它是理解体积爆炸结构的基础案例。它的写法比高复杂度火焰更直白，适合作为体积章节的第一批阅读材料。"
       }
     },
     {
