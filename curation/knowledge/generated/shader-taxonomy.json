@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:44:55.309Z",
+  "generated_at": "2026-07-07T16:47:45.396Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -14039,11 +14039,13 @@
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "multi-pass-feedback",
           "simulation-fluid",
           "patterns-geometry",
+          "space-energy",
           "texture-media",
           "visual-composition"
         ],
@@ -26046,6 +26048,7 @@
           "input:texture"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
@@ -38378,6 +38381,7 @@
           "space-energy",
           "interaction-game-ui",
           "texture-media",
+          "optimization-code-golf",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -84182,6 +84186,8 @@
           "sound pass|mainSound|合成声音",
           "music|FFT|spectrum|音频|频谱",
           "topic:audio-sound",
+          "blur|gaussian|bokeh|dof|模糊|散景|景深",
+          "topic:postprocessing",
           "particle|particles|粒子",
           "topic:simulation-fluid",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -84189,14 +84195,14 @@
           "noise|simplex|perlin|value noise|噪声",
           "topic:procedural-noise",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "topic:lighting-materials",
-          "blur|gaussian|bokeh|dof|模糊|散景|景深"
+          "topic:lighting-materials"
         ],
         "topics": [
           "raymarching-sdf",
           "procedural-noise",
           "lighting-materials",
           "path-tracing",
+          "postprocessing",
           "simulation-fluid",
           "patterns-geometry",
           "audio-sound",

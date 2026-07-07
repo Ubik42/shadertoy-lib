@@ -59,9 +59,9 @@
 | #682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作... | 已深读，建议二次审计（reviewed_visual_and_code） | Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的基础案例。它不依赖外部纹理，只依赖反馈顺序和鼠标输入；复刻时优先保留状态打包、三次 solver 推进和鼠标 trail … | [doc](../../../deep-generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md) |
 | #722 Biological Particles / 高度压缩的多缓冲生态模拟 | 已深读，建议二次审计（reviewed_visual_and_code_simulation） | Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 feedback buffer 把“速度场、粒子传播、激素扩散、受力反馈”串成闭环，因此视觉会从自由粒子演化出类似细胞群落的竞争边界。知识库里应把它标成 s… | [doc](../../../deep-generated/shaders/3tBGzh-Biological_Particles.md) |
 | #771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模... | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3_simulation） | Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把水流模型压缩在 256x256 高度图上，通过四方向 outflow 做湖泊和河流传播，再把模拟结果作为 heightfield 渲染。对知识库来说，… | [doc](../../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md) |
-| #923 Towers of Life / 把 Conway's Game of Life 历史堆叠成三维... | 已深读，建议二次审计（reviewed_visual_and_code_towers_of_life_keyboard_feedback） | Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔的 shader。Buffer B 控制 tick/reset，Buffer A 用 bit packing 保存 64x64 棋盘和… | [doc](../../../deep-generated/shaders/MsXfRH-Towers_of_Life.md) |
 | #304 Wave Propagation Effect / 经典二维水波传播示例 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个经典二维水波传播示例。两个 buffer 交替保存波场高度，用中心像素和四邻域执行离散波方程，并通过鼠标或自动雨滴注入扰动；最终 pass 根据高度梯度偏移背景纹理并叠加简单光照。 | [doc](../../../deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md) |
 | #215 Multistep Fluid Simulation / 多步二维不可压流体模拟 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个多步二维不可压流体模拟 shader。它用 RK4 回溯平流速度/密度，计算散度，用预计算多步压力求解逼近 Poisson 解，再减去压力梯度生成无散度速度场，可用鼠标移动障碍观察尾流和涡街。 | [doc](../../../deep-generated/shaders/MdSczK-Multistep_Fluid_Simulation.md) |
+| #753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader | 已深读，建议二次审计（reviewed_visual_and_code_sound_simulation） | Everything's A Caustic 是一个“流体场驱动焦散”的多 pass shader。它没有真实追踪光线穿过水面，而是把流体梯度当作折射法线，用局部线段距离和多波长加权近似 caustic，然后通过反馈和径向合成增强水下观感… | [doc](../../../deep-generated/shaders/WdBGDm-Everything_s_A_Caustic.md) |
 
 本章学习目标：学习如何把状态压进纹理，在 GPU 上推进动态系统。
 
@@ -71,7 +71,7 @@
 - 难度范围：3-5
 - 角色结构：进阶 18，参考 17，核心 16，教程 7，封顶 2
 - 预览能力：完整可预览 39，视觉可预览 18，媒体缺失 3
-- 整理质量：初次深读 60，二次复查 31，二次审计候选 60
+- 整理质量：初次深读 60，二次复查 33，二次审计候选 60
 
 高频辅助技术：
 
@@ -430,7 +430,7 @@ The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构�
 - 深读：[doc](../../../deep-generated/shaders/MsXfRH-Towers_of_Life.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 教程，优先级 96
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_towers_of_life_keyboard_feedback）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_towers_of_life_keyboard_feedback）
 - 技术标签：体素、网格遍历与离散空间、多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、体素_网格遍历、键盘、鼠标、纹理采样、Hash_随机
 - Pass/Input：pass buffer 2，image 1；input buffer 5，keyboard 2；预览 视觉可预览
 
@@ -1830,7 +1830,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/MdG3Dd-Synaptic.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、纹理采样、Hash_随机、体积渲染、可完整预览、依赖外部媒体
 - Pass/Input：pass buffer 2，image 1；input buffer 4，texture 1；预览 完整可预览
 
@@ -1854,7 +1854,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 
 **对照阅读**
 
-#742 Lava blaster / 流体、烟雾或粒子类动态效果、#958 Dynamical Flame / 太空、星云或天体视觉效果、#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果
+#742 Lava blaster / 流体、烟雾或粒子类动态效果、#958 Dynamical Flame / 太空、星云或天体视觉效果、#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#573 Magic Particles Multi-Pass / feedback motion blur 的魔法粒子 shader
 
 **边界与注意**
 

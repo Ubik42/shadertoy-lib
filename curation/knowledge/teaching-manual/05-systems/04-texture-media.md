@@ -41,7 +41,7 @@
 | #989 Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数 | 已深读，可直接学习（reviewed_visual_and_code_voronoi_texture_notile_deep） | 一个用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数。它对当前 UV 附近 3x3 cell 生成随机点和随机纹理偏移，按距离权重混合多次 textureGrad 采样，并通过对比度保持归一化减少平均采样带来的发灰问题。它… | [doc](../../../deep-generated/shaders/4tsGzf-Texture_Repetition_I.md) |
 | #363 Filtering procedurals / 程序纹理抗锯齿教学 shader | 已深读，可直接学习（reviewed_visual_and_code_mit） | 一个程序纹理抗锯齿教学 shader。它用 ray differentials 估计每个像素在命中表面的纹理覆盖范围，并只对程序纹理做自适应 supersampling，而不是对整个渲染和光照做高倍采样，从而以更低成本降低远处纹理闪烁。 | [doc](../../../deep-generated/shaders/MdjGR1-Filtering_procedurals.md) |
 | #488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景 | 已深读，可直接学习（reviewed_visual_and_code） | 一个预计算 cubemap 距离场驱动的非对称六边形地景。它先把 offset hex cell 的 2D 距离和高度烘到 cubemap，再在 Image pass 中挤出成可 raymarch 的块状城市/地形，并沿路径让相机穿行。 | [doc](../../../deep-generated/shaders/tdtyDs-Asymmetric_Hexagon_Landscape.md) |
-| #296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验。它先在 Cube pass 中生成头部距离场，再在 Image pass 中读取体数据、叠加 fBm 表面位移、重算法线、AO 和软阴影，并支持铜质与 flesh … | [doc](../../../deep-generated/shaders/WljSWz-Copper_Flesh.md) |
+| #296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验。它先在 Cube pass 中生成头部距离场，再在 Image pass 中读取体数据、叠加 fBm 表面位移、重算法线、AO 和软阴影，并支持铜质与 flesh … | [doc](../../../deep-generated/shaders/WljSWz-Copper_Flesh.md) |
 | #528 Gaussian Splatting 3 / 2D 各向异性 Gaussian splat 图像重构 demo | 已深读，可直接学习（reviewed_visual_and_code_mit） | 一个 2D 各向异性 Gaussian splat 图像重构 demo。它把人脸拟合成 500 个椭圆 gaussian，并用紧凑 bit packing 保存中心、半径、角度和颜色。 | [doc](../../../deep-generated/shaders/dtSfDD-Gaussian_Splatting_3.md) |
 
 ### 横向比较顺序
@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验。它先在 Cube pass 中生成头部距离场，再在 Image pass 中读取体数据、叠加 fBm 表面位移、重算法线、AO 和软阴影，并支持铜质与 flesh … | [doc](../../../deep-generated/shaders/WljSWz-Copper_Flesh.md) |
 | #186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个把动作捕捉数据压缩并渲染成纸上人体的多 pass shader。它用 Fourier 系数重建骨骼动画，再用 SDF capsule 和球体生成身体，放入桌面、纸张和铅笔组成的 PBR 场景中，形成“人体文档”的概念画面。 | [doc](../../../deep-generated/shaders/XtcyW4-_SH18_Human_Document.md) |
 | #214 Tissue / 把二维纹理堆叠成组织隧道的 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个把二维纹理堆叠成组织隧道的 shader。它将屏幕坐标卷成圆柱，再沿深度扫描 128 层纹理高度场，结合时间/空间采样、纹理差分光照和粉色调色，形成穿行在柔软 tissue 管道中的画面。 | [doc](../../../deep-generated/shaders/XdBSzd-Tissue.md) |
 
@@ -68,7 +67,7 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 4，核心 4，案例 2，进阶 2
 - 预览能力：完整可预览 17，视觉可预览 1
-- 整理质量：初次深读 18，二次复查 2，二次审计候选 5
+- 整理质量：初次深读 18，二次复查 3，二次审计候选 5
 
 高频辅助技术：
 
@@ -377,7 +376,7 @@ hash4(vec2 p) 给每个网格 cell 生成 4 个随机数。前两个随机数 o.
 - 深读：[doc](../../../deep-generated/shaders/WljSWz-Copper_Flesh.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：5 / 进阶，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Cubemap、键盘、鼠标、纹理采样
 - Pass/Input：pass buffer 1，common 1，cubemap 1，image 1；input cubemap 3，keyboard 2，buffer 1，texture 1；预览 视觉可预览
 
@@ -401,7 +400,7 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 
 **对照阅读**
 
-#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具
+#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具
 
 **边界与注意**
 
@@ -476,7 +475,7 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 
 **对照阅读**
 
-#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#563 Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader、#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例
+#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader、#488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#563 Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader
 
 **边界与注意**
 
@@ -552,7 +551,7 @@ Triplanar 纹理采样适合无 UV 的 raymarch/SDF 表面。；小幅纹理位�
 
 **对照阅读**
 
-#504 Load Custom Textures / 自定义纹理加载示例和地球渲染 demo、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader
+#504 Load Custom Textures / 自定义纹理加载示例和地球渲染 demo、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#274 Reprojection / 2D 图像到 3D proxy 场景的重投影 demo、#186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader
 
 **边界与注意**
 
@@ -666,7 +665,7 @@ Triplanar 纹理采样适合无 UV 的 raymarch/SDF 表面。；小幅纹理位�
 
 **对照阅读**
 
-#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#374 Reprojection II / cubemap 重投影实验、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验
+#988 Raymarched Surface Displacement / raymarched 纹理位移表面示例、#296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#374 Reprojection II / cubemap 重投影实验、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader
 
 **边界与注意**
 

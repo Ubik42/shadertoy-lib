@@ -10,7 +10,7 @@
 - 初次深读完成：1000
 - 结构化草稿待补写：0
 - 其他生成/未知状态：0
-- 已有二次复查记录：222
+- 已有二次复查记录：227
 - 二次审计候选：711
 - 有本地源码：1000
 - 有本地渲染样张：663
@@ -26,8 +26,8 @@
 | 基础语言：坐标、形状、随机与读代码 | 118 | 118 | 7 | 44 | 115 | 二次审计 #453 Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle... |
 | 程序几何：射线、SDF、高度场、体素与空间折叠 | 233 | 233 | 21 | 127 | 223 | 二次审计 #554 Minecraft / 完整的程序化 Minecraft 体素渲染器 |
 | 材质与画面可信度：光照、透明、PBR 与后处理 | 138 | 138 | 35 | 103 | 118 | 二次审计 #900 subsurface lighting model / SSS 近似材质测试 shader |
-| 自然与能量现象：水、地形、云、火焰、宇宙 | 201 | 201 | 45 | 188 | 173 | 二次审计 #445 Photoreal Clouds / 用随机路径追踪思路渲染云体多次散射的 shader |
-| 状态系统：多 Pass、反馈、模拟、音频与交互 | 176 | 176 | 72 | 142 | 120 | 二次审计 #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... |
+| 自然与能量现象：水、地形、云、火焰、宇宙 | 201 | 201 | 46 | 188 | 173 | 二次审计 #445 Photoreal Clouds / 用随机路径追踪思路渲染云体多次散射的 shader |
+| 状态系统：多 Pass、反馈、模拟、音频与交互 | 176 | 176 | 76 | 142 | 120 | 二次审计 #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... |
 | 完整作品：风格、工程组织、性能与改写 | 134 | 134 | 42 | 107 | 100 | 二次审计 #619 Shuto Highway 83 / 单 pass 程序化城市/高速道路 shader |
 
 ## 按章节看质量
@@ -52,11 +52,11 @@
 | 自然与能量现象：水、地形、云、火焰、宇宙/地形、山谷、沙漠与自然场景 | 34 | 34 | 4 | 31 | 31 | #773 grass field with blades / SDF 独立草叶草场 |
 | 自然与能量现象：水、地形、云、火焰、宇宙/云、雾、烟与体积积分 | 49 | 49 | 10 | 49 | 44 | #47 VolumetricIntegration / 参与介质体积积分教学 shader |
 | 自然与能量现象：水、地形、云、火焰、宇宙/火焰、极光、闪电、等离子与能量线 | 39 | 39 | 7 | 36 | 38 | #97 Fires / 二维程序火焰对照实验 |
-| 自然与能量现象：水、地形、云、火焰、宇宙/星空、星云、行星与宇宙尺度 | 40 | 40 | 17 | 39 | 26 | #749 Protoplanet / 程序 crater 行星 |
+| 自然与能量现象：水、地形、云、火焰、宇宙/星空、星云、行星与宇宙尺度 | 40 | 40 | 18 | 39 | 26 | #749 Protoplanet / 程序 crater 行星 |
 | 状态系统：多 Pass、反馈、模拟、音频与交互/多 Pass 管线、反馈 Buffer 与时间累积 | 11 | 11 | 7 | 11 | 7 | #683 Jump Flooding / 多 buffer 的 2D 距离场生成演示 |
-| 状态系统：多 Pass、反馈、模拟、音频与交互/流体、粒子、反应扩散与元胞自动机 | 60 | 60 | 31 | 60 | 39 | #304 Wave Propagation Effect / 经典二维水波传播示例 |
-| 状态系统：多 Pass、反馈、模拟、音频与交互/音频、鼠标、键盘与交互控制 | 28 | 28 | 10 | 27 | 20 | #602 Synthwave song (sound) / 完整 GPU synthwave 音画 demo |
-| 状态系统：多 Pass、反馈、模拟、音频与交互/纹理、Cubemap、视频与外部媒体 | 18 | 18 | 2 | 5 | 17 | #296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验 |
+| 状态系统：多 Pass、反馈、模拟、音频与交互/流体、粒子、反应扩散与元胞自动机 | 60 | 60 | 33 | 60 | 39 | #304 Wave Propagation Effect / 经典二维水波传播示例 |
+| 状态系统：多 Pass、反馈、模拟、音频与交互/音频、鼠标、键盘与交互控制 | 28 | 28 | 11 | 27 | 20 | #602 Synthwave song (sound) / 完整 GPU synthwave 音画 demo |
+| 状态系统：多 Pass、反馈、模拟、音频与交互/纹理、Cubemap、视频与外部媒体 | 18 | 18 | 3 | 5 | 17 | #186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader |
 | 状态系统：多 Pass、反馈、模拟、音频与交互/Shader 内应用、小游戏、GUI 与文字系统 | 59 | 59 | 22 | 39 | 37 | #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... |
 | 完整作品：风格、工程组织、性能与改写/风格化插画、海报、笔触与非真实感渲染 | 38 | 38 | 8 | 26 | 30 | #452 Waterfall - Procedural GFX / 用 SDF 和渐进采样重现 Escher《Waterfall》... |
 | 完整作品：风格、工程组织、性能与改写/大型场景组织、材质 ID、模块化与镜头 | 47 | 47 | 19 | 42 | 34 | #619 Shuto Highway 83 / 单 pass 程序化城市/高速道路 shader |
@@ -86,7 +86,6 @@
 | 846 | Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim... | 空间重复、镜像、折叠与分形距离估计 | 96 | 已深读，建议二次审计（reviewed_visual_and_code_restricted） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对 isphere、map、calcNormal、softshadow、raycast、refVector 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技… | [doc](../../deep-generated/shaders/ltfSWn-Mandelbulb_-_derivative.md) |
 | 871 | Non-Euclidean world / 以 face traversal 和 portal trans... | 大型场景组织、材质 ID、模块化与镜头 | 96 | 已深读，建议二次审计（reviewed_visual_and_code_non_euclidean_keyboard_feedback） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“视觉可预览… | [doc](../../deep-generated/shaders/WsXcWn-Non-Euclidean_world.md) |
 | 921 | Raytraced Quartic Surface / 解析四次曲面 ray tracing shader | 相机射线与解析几何求交 | 96 | 已深读，建议二次审计（reviewed_visual_and_code_quartic_raytrace） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完… | [doc](../../deep-generated/shaders/XsGyDh-Raytraced_Quartic_Surface.md) |
-| 923 | Towers of Life / 把 Conway's Game of Life 历史堆叠成三维... | 流体、粒子、反应扩散与元胞自动机 | 96 | 已深读，建议二次审计（reviewed_visual_and_code_towers_of_life_keyboard_feedback） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/键盘、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。 | [doc](../../deep-generated/shaders/MsXfRH-Towers_of_Life.md) |
 | 937 | RiverScape / 水体峡湾 progressive path tracer | PBR、BRDF、粗糙度与金属度 | 96 | 已深读，建议二次审计（reviewed_visual_and_code_path_tracing_accumulation） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/后处理/色调映射 是否真的构成画面主体；结… | [doc](../../deep-generated/shaders/dlSGWD-RiverScape.md) |
 | 999 | Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景 | 体素、网格遍历与离散空间 | 96 | 已深读，建议二次审计（reviewed_visual_and_code_snub_polygon_raymarch_traversal） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预… | [doc](../../deep-generated/shaders/W3V3zR-Snub_Polygon_Raymarch_Traversal.md) |
 | 453 | Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle... | Hash、随机、噪声与 fBM | 96 | 已深读，建议二次审计（reviewed_visual_and_code） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完… | [doc](../../deep-generated/shaders/3dVXDc-Tileable_Perlin-Worley_3D.md) |
@@ -95,7 +94,6 @@
 | 829 | Simple path tracer / 教学型单 pass path tracer | PBR、BRDF、粗糙度与金属度 | 96 | 已深读，建议二次审计（reviewed_visual_and_code_simple_path_tracer_restricted） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可… | [doc](../../deep-generated/shaders/4tl3z4-Simple_path_tracer.md) |
 | 892 | Creation Stone / 透明蓝色宝石/水晶 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 96 | 已深读，建议二次审计（reviewed_visual_and_code_creation_stone_density_feedback） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能… | [doc](../../deep-generated/shaders/XdcyDM-Creation_Stone.md) |
 | 912 | Volumetric cloud / 球形包围体内的体积云 raymarch shader | 云、雾、烟与体积积分 | 96 | 已深读，建议二次审计（reviewed_visual_and_code_volumetric_cloud_keyboard） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘 是否真的构成画面主体；结合本地预览能力“视觉可… | [doc](../../deep-generated/shaders/4ldGRf-Volumetric_cloud.md) |
-| 949 | My First Shader Sound / 完整的 shader sound 示例 | 音频、鼠标、键盘与交互控制 | 96 | 已深读，建议二次审计（reviewed_visual_and_code_shader_sound） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/Sound Pass 合成声音 是否真的构成画面… | [doc](../../deep-generated/shaders/MtGSWc-My_First_Shader_Sound.md) |
 | 41 | Warping - procedural 2 / IQ 的 domain warping 教学型 shader | Hash、随机、噪声与 fBM | 96 | 已深读，建议二次审计（reviewed_visual_and_code） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/程序信号/Domain Warping、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真… | [doc](../../deep-generated/shaders/lsl3RH-Warping_-_procedural_2.md) |
 | 47 | VolumetricIntegration / 参与介质体积积分教学 shader | 云、雾、烟与体积积分 | 96 | 已深读，建议二次审计（reviewed_visual_and_code） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完… | [doc](../../deep-generated/shaders/XlBSRz-VolumetricIntegration.md) |
 | 117 | Warping - procedural 1 / 经典二维域扭曲纹理 | Hash、随机、噪声与 fBM | 96 | 已深读，建议二次审计（reviewed_visual_and_code） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/程序信号/Domain Warping、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真… | [doc](../../deep-generated/shaders/4s23zz-Warping_-_procedural_1.md) |
@@ -189,3 +187,5 @@
 | 928 | Cell / 受音乐频段驱动的有机细胞管线 shader | 音频、鼠标、键盘与交互控制 | 94 | 已深读，建议二次审计（reviewed_visual_and_code_cell_restricted_music） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap 是否真的构成画面主体；结合本地预览… | [doc](../../deep-generated/shaders/Xdl3R4-Cell.md) |
 | 945 | Drippy Room / 早期 multipass 水面房间示例 | 流体、粒子、反应扩散与元胞自动机 | 94 | 已深读，建议二次审计（reviewed_visual_and_code_feedback_water_room） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/高度场追踪、技术实现/几何生成/SDF_Raymarching 是否真的构成画面主体；结合本地预览能力“完整… | [doc](../../deep-generated/shaders/MstGWX-Drippy_Room.md) |
 | 964 | Viscous Fingering vs Dual Vortex / 带鼠标双涡旋扰动的连续元胞自动机 | 流体、粒子、反应扩散与元胞自动机 | 94 | 已深读，建议二次审计（reviewed_visual_and_code_feedback_cellular_fluid） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/鼠标、技术实现/音视频与输入/纹理采样、技术实现/程序信号/Domain Warping 是否真的构成画面主体；结合本地预览能力“完整可预… | [doc](../../deep-generated/shaders/MsscD4-Viscous_Fingering_vs_Dual_Vortex.md) |
+| 977 | Submerge / 水下氛围 shader | 水体与海面 | 94 | 已深读，建议二次审计（reviewed_visual_and_code_submerge_sound_feedback） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/Sound Pass 合成声音 是否真的构成画面… | [doc](../../deep-generated/shaders/NdBBzm-Submerge.md) |
+| 403 | Warping - procedural 4 / 经典 2D FBM domain warping 示例 | Hash、随机、噪声与 fBM | 94 | 已深读，建议二次审计（reviewed_visual_and_code） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/程序信号/Domain Warping、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力… | [doc](../../deep-generated/shaders/MdSXzz-Warping_-_procedural_4.md) |

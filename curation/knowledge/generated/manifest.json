@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 581
+        "count": 583
       },
       {
         "id": "raymarching-sdf",
@@ -457,7 +457,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 402
+        "count": 403
       },
       {
         "id": "multi-pass-feedback",
@@ -477,7 +477,7 @@
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 330
+        "count": 331
       },
       {
         "id": "audio-sound",
@@ -497,7 +497,7 @@
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 137
+        "count": 138
       },
       {
         "id": "visual-composition",

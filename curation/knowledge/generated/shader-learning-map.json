@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:44:55.984Z",
+  "generated_at": "2026-07-07T16:47:46.058Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -20881,11 +20881,13 @@
       "document_path": "curation/deep-generated/shaders/MdG3Dd-Synaptic.md",
       "likes": 298,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "multi-pass-feedback",
         "simulation-fluid",
         "patterns-geometry",
+        "space-energy",
         "texture-media",
         "visual-composition"
       ],
@@ -20993,9 +20995,9 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
+            "chapter": "foundation.coordinates-color",
             "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "reason": "基础 shader topic"
           }
         ],
         "manual_reasons": [
@@ -39705,6 +39707,7 @@
       "document_path": "curation/deep-generated/shaders/WljSWz-Copper_Flesh.md",
       "likes": 223,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
@@ -59214,6 +59217,7 @@
         "space-energy",
         "interaction-game-ui",
         "texture-media",
+        "optimization-code-golf",
         "visual-composition"
       ],
       "primary_chapter": "natural.space-planet-nebula",
@@ -128506,6 +128510,7 @@
         "procedural-noise",
         "lighting-materials",
         "path-tracing",
+        "postprocessing",
         "simulation-fluid",
         "patterns-geometry",
         "audio-sound",
@@ -128612,14 +128617,14 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           }
         ],
         "manual_reasons": [

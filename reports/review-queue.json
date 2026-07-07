@@ -5,27 +5,27 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 419,
+    "queued_count": 415,
     "p0": 0,
-    "p1": 105,
-    "p2": 314
+    "p1": 100,
+    "p2": 315
   },
   "counts_by_category": {
-    "complex-technique": 308,
-    "multi-pass-feedback": 227,
+    "complex-technique": 304,
+    "multi-pass-feedback": 225,
     "top-200-audit": 200,
-    "second-pass-reviewed": 176,
-    "preview-capability-gap": 133,
-    "media-runtime-audit": 123,
+    "second-pass-reviewed": 177,
+    "preview-capability-gap": 130,
+    "media-runtime-audit": 122,
     "missing-media": 73,
-    "interaction-audit": 71,
+    "interaction-audit": 68,
     "rights-risk-review": 36,
     "preview-or-render-issue": 25
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 105,
-    "P2": 314
+    "P1": 100,
+    "P2": 315
   },
   "queue": [
     {
@@ -1995,55 +1995,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "MsXfRH",
-      "name": "Towers of Life",
-      "zh_subtitle": "把 Conway's Game of Life 历史堆叠成三维...",
-      "author": "Polygon",
-      "likes": 120,
-      "sequence": 923,
-      "priority": "P1",
-      "score": 46,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MsXfRH",
-      "document_path": "curation/deep-generated/shaders/MsXfRH-Towers_of_Life.md",
-      "local_folder": "assets/love-top-1000/000120-MsXfRH-Towers_of_Life",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_towers_of_life_keyboard_feedback",
-      "preview_capability": "visual-only",
-      "topics": [
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "keyboard": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "4dtSzX",
       "name": "Aurora Explorer [re]",
       "zh_subtitle": "太空、星云或天体视觉效果",
@@ -2481,54 +2432,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "MdG3Dd",
-      "name": "Synaptic",
-      "zh_subtitle": "3D 粒子反馈光轨 shader",
-      "author": "nimitz",
-      "likes": 298,
-      "sequence": 156,
-      "priority": "P1",
-      "score": 44,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 156).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdG3Dd",
-      "document_path": "curation/deep-generated/shaders/MdG3Dd-Synaptic.md",
-      "local_folder": "assets/love-top-1000/000298-MdG3Dd-Synaptic",
-      "render_sample": "artifacts/render-samples/MdG3Dd-Synaptic.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "3sBBRK",
@@ -3269,110 +3172,6 @@
       "second_pass_reviewed": false
     },
     {
-      "id": "WljSWz",
-      "name": "Copper / Flesh",
-      "zh_subtitle": "用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验",
-      "author": "tdhooper",
-      "likes": 223,
-      "sequence": 296,
-      "priority": "P1",
-      "score": 42,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WljSWz",
-      "document_path": "curation/deep-generated/shaders/WljSWz-Copper_Flesh.md",
-      "local_folder": "assets/love-top-1000/000223-WljSWz-Copper_Flesh",
-      "render_sample": "artifacts/render-samples/WljSWz-Copper_Flesh.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "cubemap": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 1,
-        "cubemap": 3,
-        "keyboard": 2,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MdtGRl",
-      "name": "Protoplanetary disk",
-      "zh_subtitle": "圆柱包围内的体积尘埃盘 renderer",
-      "author": "Duke",
-      "likes": 181,
-      "sequence": 443,
-      "priority": "P1",
-      "score": 42,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdtGRl",
-      "document_path": "curation/deep-generated/shaders/MdtGRl-Protoplanetary_disk.md",
-      "local_folder": "assets/love-top-1000/000181-MdtGRl-Protoplanetary_disk",
-      "render_sample": "artifacts/render-samples/MdtGRl-Protoplanetary_disk.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "keyboard": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "MdyGRW",
       "name": "Fractal Explorer DOF",
       "zh_subtitle": "交互式分形浏览器",
@@ -3530,51 +3329,6 @@
         "buffer": 2,
         "texture": 1
       },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MtGSWc",
-      "name": "My First Shader Sound",
-      "zh_subtitle": "完整的 shader sound 示例",
-      "author": "keim",
-      "likes": 117,
-      "sequence": 949,
-      "priority": "P1",
-      "score": 42,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MtGSWc",
-      "document_path": "curation/deep-generated/shaders/MtGSWc-My_First_Shader_Sound.md",
-      "local_folder": "assets/love-top-1000/000117-MtGSWc-My_First_Shader_Sound",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_shader_sound",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "path-tracing",
-        "simulation-fluid",
-        "patterns-geometry",
-        "audio-sound",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {},
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
@@ -19696,6 +19450,58 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "MdG3Dd",
+      "name": "Synaptic",
+      "zh_subtitle": "3D 粒子反馈光轨 shader",
+      "author": "nimitz",
+      "likes": 298,
+      "sequence": 156,
+      "priority": "P2",
+      "score": 20,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 156).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MdG3Dd",
+      "document_path": "curation/deep-generated/shaders/MdG3Dd-Synaptic.md",
+      "local_folder": "assets/love-top-1000/000298-MdG3Dd-Synaptic",
+      "render_sample": "artifacts/render-samples/MdG3Dd-Synaptic.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 4,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "4s3SRN",

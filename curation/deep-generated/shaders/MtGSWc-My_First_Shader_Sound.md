@@ -48,6 +48,16 @@ Pass 结构如下：
 - Sound pass 没有和 Image pass 直接互采样，二者同步主要靠相同 BPM 和时间。
 - 源码中未看到明确授权，复用前需要回查页面和作者信息。
 
+## 二次复查记录
+
+My First Shader Sound 是教学手册里解释 Shader Sound 的好入口，因为它把视觉和音乐都控制在同一个 GLSL 时间系统里。Image pass 用 `phase = iTime * bpm / 60 * 2pi` 驱动重复 hex 几何呼吸；Sound pass 用同一个 144 BPM，把鼓、镲、军鼓、贝斯、lead 和 pad 编排成段落。它不是“音频可视化”，而是“声音和画面都由 shader 生成，并共享节拍”。
+
+Sound pass 的结构很适合拆给学习者看：`n2f` 把 MIDI note 转频率，`rr/adsr` 做指数衰减和包络，`ssin/ssaw/noiz` 提供基础波形，随后每个乐器函数只负责一个声音角色。kick 用下滑频率的削波正弦，hi-hat/snare/cymbal 主要用噪声包络，bass 和 lead 用 note pattern + 调制。宏 `L/D/E/S/LOOP` 则把小型 tracker/step sequencer 写进 shader。
+
+Image pass 也不是随便配图：`map` 中 hex 柱体的尺寸 `bs` 会按相位和到中心距离改变，形成从中心向外传播的几何脉冲；相机绕场景慢慢旋转，三次 trace 做简易 lens blur，GI/AO/soft shadow 让极简几何有舞台感。虽然 Sound 和 Image 没有互相采样，但它们共用 BPM 后，观众会感到两者在同一节奏系统里。
+
+迁移时可以把它拆成两套模板：一套是 shader sound 的最小电子乐器库，另一套是节拍驱动的几何动画。真正做项目时应增加全局混音限幅、音量归一化和可视化调试，因为 GLSL 里多个乐器相加很容易削波；如果前端查看器支持 sound pass，本条也应该作为测试音频播放、暂停、静音、导出 WAV 的基准样本。
+
 ## 后续复查重点
 
 - 用本地 Web 查看器播放 30 秒音频，记录听感和是否有削波/过载。

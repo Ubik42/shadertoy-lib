@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 28，案例 8，封顶 3，参考 1
 - 预览能力：完整可预览 26，视觉可预览 9，媒体缺失 5
-- 整理质量：初次深读 40，二次复查 17，二次审计候选 39
+- 整理质量：初次深读 40，二次复查 18，二次审计候选 39
 
 高频辅助技术：
 
@@ -828,7 +828,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 
 **对照阅读**
 
-#494 Gas Giant! / 解析球体加程序化大气条带的 gas giant shader、#821 Kepler 256o / 解析球体行星渲染样本、#371 [NV15] Impact / 包含自生成音频的行星撞击短片、#365 Jupiter and Io / billboard 行星渲染示例
+#494 Gas Giant! / 解析球体加程序化大气条带的 gas giant shader、#821 Kepler 256o / 解析球体行星渲染样本、#443 Protoplanetary disk / 圆柱包围内的体积尘埃盘 renderer、#371 [NV15] Impact / 包含自生成音频的行星撞击短片
 
 **边界与注意**
 
@@ -1143,7 +1143,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 - 深读：[doc](../../../deep-generated/shaders/MdtGRl-Protoplanetary_disk.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、键盘、纹理采样、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input keyboard 1，texture 1；预览 视觉可预览
 
@@ -1167,7 +1167,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 
 **对照阅读**
 
-#697 Type 2 Supernova / 太空、星云或天体视觉效果、#113 Supernova remnant / 超新星残骸体积云渲染器、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#916 Night's Backbone / 纯程序化银河生成样本
+#697 Type 2 Supernova / 太空、星云或天体视觉效果、#113 Supernova remnant / 超新星残骸体积云渲染器、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#929 BlackHole / 朴素黑洞引力弯曲 shader
 
 **边界与注意**
 
@@ -1205,7 +1205,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 
 **对照阅读**
 
-#697 Type 2 Supernova / 太空、星云或天体视觉效果、#199 Dusty nebula 4 / 体积星云 shader、#289 Star Nursery / 基于 IQ Clouds 的星云育星区 shader、#443 Protoplanetary disk / 圆柱包围内的体积尘埃盘 renderer
+#697 Type 2 Supernova / 太空、星云或天体视觉效果、#199 Dusty nebula 4 / 体积星云 shader、#443 Protoplanetary disk / 圆柱包围内的体积尘埃盘 renderer、#289 Star Nursery / 基于 IQ Clouds 的星云育星区 shader
 
 **边界与注意**
 
@@ -1585,7 +1585,7 @@ Warp Speed 2 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#494 Gas Giant! / 解析球体加程序化大气条带的 gas giant shader、#443 Protoplanetary disk / 圆柱包围内的体积尘埃盘 renderer、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#853 Starship_reentry / 屏幕空间高速光轨 shader
+#443 Protoplanetary disk / 圆柱包围内的体积尘埃盘 renderer、#494 Gas Giant! / 解析球体加程序化大气条带的 gas giant shader、#965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理、#853 Starship_reentry / 屏幕空间高速光轨 shader
 
 **边界与注意**
 

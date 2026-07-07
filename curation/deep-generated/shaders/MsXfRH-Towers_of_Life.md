@@ -57,6 +57,16 @@ Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔
 - 视觉美术相对简洁，重点是数据结构和可视化，不是复杂光照材质。
 - Life 规则固定，改成其他 cellular automata 需要同步改邻居统计和状态转移。
 
+## 二次复查记录
+
+这个 shader 最值得放进教学手册的点，是它把“时间”变成了可渲染的几何体。普通 Game of Life 只显示当前 64x64 棋盘；这里 Buffer A 把当前状态和过去 95 代一起压进一个 RGBA texel。每个通道用低 24 bit 保存一段历史，更新时四个通道像 96 位移位寄存器一样整体左移，最新 alive bit 写入最低位。于是一个二维元胞自动机被转换成了 64x64x96 的 voxel 时间体。
+
+Buffer B 是独立节拍器，保存下一次 tick 时间、起始时间和当前速度。它的作用不是渲染，而是把模拟推进从显示帧率中分离出来：Image 可以每帧重画相机，Life 只在 tick 到来时更新。这个结构适合讲“反馈 buffer 不一定只做拖尾，也可以做离散状态机的时钟和事务边界”。
+
+Image pass 用 DDA/grid traversal 在这个时间体里找第一个 occupied voxel。读 `check(pos)` 时，z 层先决定访问 x/y/z/w 哪个 24-bit 通道，再取对应 bit。这样渲染端并不知道 Life 规则，只把历史状态当成稀疏体素场来遍历。鼠标接近屏幕顶部时切到接近 2D 的视角，也让学习者能把同一份数据在“棋盘”和“时间雕塑”之间来回对应。
+
+迁移这个思路时，关键不是复制洋红色塔阵，而是抽出三层：离散规则更新、历史编码、历史体渲染。它可以替换成其他 cellular automata、reaction-diffusion 的阈值历史、粒子占据栅格、甚至游戏棋盘回放。只要状态可离散化，就能用同样的方法把“演化过程”做成可 ray traversal 的教学可视化。
+
 ## 后续复查重点
 
 - 作为“feedback buffer + cellular automata + voxel visualization”的高价值样本保留。
