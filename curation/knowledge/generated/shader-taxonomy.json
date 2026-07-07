@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:36:17.396Z",
+  "generated_at": "2026-07-07T16:39:09.863Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -3286,16 +3286,17 @@
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
+          "topic:volumetric-clouds",
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
           "mic|webcam|麦克风|摄像头",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
           "topic:lighting-materials",
           "texture (|textureLod|纹理采样|贴图",
-          "topic:texture-media",
-          "voronoi|cellular|worley|iqnoise",
-          "segment|bezier|curve|line distance|线段距离|曲线"
+          "topic:texture-media"
         ],
         "topics": [
+          "volumetric-clouds",
           "lighting-materials",
           "multi-pass-feedback",
           "simulation-fluid",
@@ -9061,12 +9062,14 @@
           "domain warp|warping|warp|域扭曲"
         ],
         "topics": [
+          "shader-fundamentals",
           "postprocessing",
           "multi-pass-feedback",
           "simulation-fluid",
           "patterns-geometry",
           "interaction-game-ui",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "multiscale",
@@ -13250,10 +13253,12 @@
           "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "postprocessing",
           "multi-pass-feedback",
           "simulation-fluid",
+          "interaction-game-ui",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -17313,12 +17318,13 @@
           "topic:raymarching-sdf",
           "input:texture",
           "topic:texture-media",
-          "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection",
-          "buffer [a-d]|multipass|多 pass"
+          "hash|random|rand (|随机",
+          "topic:procedural-noise"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "procedural-noise",
           "volumetric-clouds",
           "lighting-materials",
           "path-tracing",

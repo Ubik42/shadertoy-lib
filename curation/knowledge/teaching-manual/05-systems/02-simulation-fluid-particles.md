@@ -71,7 +71,7 @@
 - 难度范围：3-5
 - 角色结构：进阶 18，参考 17，核心 16，教程 7，封顶 2
 - 预览能力：完整可预览 39，视觉可预览 18，媒体缺失 3
-- 整理质量：初次深读 60，二次复查 28，二次审计候选 60
+- 整理质量：初次深读 60，二次复查 30，二次审计候选 60
 
 高频辅助技术：
 
@@ -1021,7 +1021,7 @@ Buffer A 存储 1-bit 海陆地图，数据由压缩位图和调色板解码。B
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#108 Suture Fluid / 二维反馈状态场的假流体系统、#722 Biological Particles / 高度压缩的多缓冲生态模拟
+#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#99 Rock-Paper-Scissor-4D / 四通道循环反应扩散反馈系统、#108 Suture Fluid / 二维反馈状态场的假流体系统
 
 **边界与注意**
 
@@ -1716,7 +1716,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/4sK3RD-Rock-Paper-Scissor-4D.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、鼠标、纹理采样、Blur_Gaussian_Bokeh、Domain Warping、可完整预览、依赖外部媒体
 - Pass/Input：pass buffer 4，image 1；input buffer 11，texture 2；预览 完整可预览
 
@@ -1740,7 +1740,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 
 **对照阅读**
 
-#722 Biological Particles / 高度压缩的多缓冲生态模拟、#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#108 Suture Fluid / 二维反馈状态场的假流体系统、#964 Viscous Fingering vs Dual Vortex / 带鼠标双涡旋扰动的连续元胞自动机
+#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#108 Suture Fluid / 二维反馈状态场的假流体系统、#722 Biological Particles / 高度压缩的多缓冲生态模拟、#964 Viscous Fingering vs Dual Vortex / 带鼠标双涡旋扰动的连续元胞自动机
 
 **边界与注意**
 
@@ -2362,7 +2362,7 @@ Common 定义 texture 访问宏 A/B/C/D、高斯核 G1/G2、heart 目标函数�
 - 深读：[doc](../../../deep-generated/shaders/WtfyDj-Paint_streams.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 83
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_conservative_paint_streams_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_conservative_paint_streams_deep）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、曲线_线段距离、麦克风_摄像头、鼠标、纹理采样、Voronoi_Cellular、法线_阴影_AO、体积渲染
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 6；预览 完整可预览
 

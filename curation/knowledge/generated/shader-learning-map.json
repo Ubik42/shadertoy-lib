@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:36:18.060Z",
+  "generated_at": "2026-07-07T16:39:10.533Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -4580,6 +4580,7 @@
       "document_path": "curation/deep-generated/shaders/WtfyDj-Paint_streams.md",
       "likes": 621,
       "topics": [
+        "volumetric-clouds",
         "lighting-materials",
         "multi-pass-feedback",
         "simulation-fluid",
@@ -13222,12 +13223,14 @@
       "document_path": "curation/deep-generated/shaders/4sK3RD-Rock-Paper-Scissor-4D.md",
       "likes": 385,
       "topics": [
+        "shader-fundamentals",
         "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
         "patterns-geometry",
         "interaction-game-ui",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "systems.simulation-fluid-particles",
       "primary_chapter_title": "流体、粒子、反应扩散与元胞自动机",
@@ -19673,10 +19676,12 @@
       "document_path": "curation/deep-generated/shaders/MdSGDm-Analytic_Motionblur_2D.md",
       "likes": 307,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
+        "interaction-game-ui",
         "visual-composition"
       ],
       "primary_chapter": "material.postprocess-color",
@@ -25917,6 +25922,7 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "procedural-noise",
         "volumetric-clouds",
         "lighting-materials",
         "path-tracing",
@@ -26019,24 +26025,24 @@
             "reason": "文本强调光学透明"
           },
           {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
+          {
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "路径追踪工程 topic"
           }
         ],
         "manual_reasons": [

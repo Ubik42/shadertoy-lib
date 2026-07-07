@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：初次深读 47，二次复查 7，二次审计候选 30
+- 整理质量：初次深读 47，二次复查 8，二次审计候选 30
 
 高频辅助技术：
 
@@ -261,7 +261,7 @@ pow(radius / distance, intensity) 是快速做 UI 光点、法术光晕、metaba
 
 **对照阅读**
 
-#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader、#513 edge glow / 视频后处理边缘发光 shader、#427 Motion Blur Visualization / 极简 motion blur 教学 shader、#995 Simpler dither godrays / 单 pass、无 buffer 的屏幕空间 god rays 示例
+#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader、#513 edge glow / 视频后处理边缘发光 shader、#427 Motion Blur Visualization / 极简 motion blur 教学 shader、#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例
 
 **边界与注意**
 
@@ -678,7 +678,7 @@ CRT 效果应拆成曲率、vignette、RGB mask、chromatic aberration、scan/pu
 
 **对照阅读**
 
-#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader、#628 Photoshop blends / GLSL 图层混合公式库、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例
+#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例、#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader、#628 Photoshop blends / GLSL 图层混合公式库、#590 GLOW TUTORIAL / 极简 glow 教学 shader
 
 **边界与注意**
 
@@ -868,7 +868,7 @@ Gaussian Blur 是一个单 pass 视频高斯模糊示例。它对视频输入构
 
 **对照阅读**
 
-#559 Three Pass DOF Example / 多 pass 景深示例、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例
+#559 Three Pass DOF Example / 多 pass 景深示例、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...
 
 **边界与注意**
 
@@ -996,7 +996,7 @@ Buffer A 和 Buffer C 是第一阶段。A 的 blurdir = vec2(1,0)，C 的 blurdi
 - 深读：[doc](../../../deep-generated/shaders/MdSGDm-Analytic_Motionblur_2D.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、Blur_Gaussian_Bokeh、色调映射、Value_Perlin_Simplex 噪声、可完整预览、流体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1020,7 +1020,7 @@ Buffer A 和 Buffer C 是第一阶段。A 的 blurdir = vec2(1,0)，C 的 blurdi
 
 **对照阅读**
 
-#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#427 Motion Blur Visualization / 极简 motion blur 教学 shader、#729 Blurry Spheres / 紧凑的单 pass 景深示例、#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader
+#427 Motion Blur Visualization / 极简 motion blur 教学 shader、#729 Blurry Spheres / 紧凑的单 pass 景深示例、#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader、#559 Three Pass DOF Example / 多 pass 景深示例
 
 **边界与注意**
 
@@ -1171,7 +1171,7 @@ Buffer A 维护一个二维向量场，注释里可以看到 reverse advection�
 
 **对照阅读**
 
-#590 GLOW TUTORIAL / 极简 glow 教学 shader、#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...、#427 Motion Blur Visualization / 极简 motion blur 教学 shader、#995 Simpler dither godrays / 单 pass、无 buffer 的屏幕空间 god rays 示例
+#590 GLOW TUTORIAL / 极简 glow 教学 shader、#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...、#427 Motion Blur Visualization / 极简 motion blur 教学 shader、#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例
 
 **边界与注意**
 
@@ -1965,7 +1965,7 @@ Bokeh 背景可用 cell 随机圆形 SDF 实现，不需要输入照片。；多
 
 **对照阅读**
 
-#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader、#580 Distorted TV / 电视故障后处理 shader、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#513 edge glow / 视频后处理边缘发光 shader
+#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader、#580 Distorted TV / 电视故障后处理 shader、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例
 
 **边界与注意**
 

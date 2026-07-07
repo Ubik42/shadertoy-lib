@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：初次深读 40，二次复查 9，二次审计候选 29
+- 整理质量：初次深读 40，二次复查 10，二次审计候选 29
 
 高频辅助技术：
 
@@ -512,7 +512,7 @@ Crystal Drops 是一个多 pass 透明液滴光学 shader。它用 metaball SDF 
 
 **对照阅读**
 
-#197 Fractured Orb / 碎裂透明球体 shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#607 Multiple Transparency / 手动 ray stack 的多透明物体实验
+#197 Fractured Orb / 碎裂透明球体 shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#193 Traced Tunnel / 粗糙反射方形隧道 shader
 
 **边界与注意**
 
@@ -1117,7 +1117,7 @@ Rain Screen 可作为“背景纹理折射类雨窗”的最小实现。复刻�
 
 **对照阅读**
 
-#8 Heartfelt / 屏幕空间雨窗 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#936 simple refraction test / SDF 透明折射路径测试、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例
+#8 Heartfelt / 屏幕空间雨窗 shader、#193 Traced Tunnel / 粗糙反射方形隧道 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#936 simple refraction test / SDF 透明折射路径测试
 
 **边界与注意**
 
@@ -1207,7 +1207,7 @@ Buffer A 是主要三维渲染 pass，包含 opIcosahedron、map、trace、softS
 - 深读：[doc](../../../deep-generated/shaders/tdjfDR-Traced_Tunnel.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 进阶，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、Bloom、景深、运动模糊、色调映射与风格化后期、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、纹理采样、抗锯齿、Blur_Gaussian_Bokeh
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 

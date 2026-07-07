@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 579
+        "count": 581
       },
       {
         "id": "raymarching-sdf",
@@ -427,7 +427,7 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 526
+        "count": 527
       },
       {
         "id": "fractal-folding",
@@ -437,7 +437,7 @@
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 403
+        "count": 404
       },
       {
         "id": "water-terrain-nature",
@@ -487,7 +487,7 @@
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 351
+        "count": 352
       },
       {
         "id": "texture-media",
@@ -502,7 +502,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 659
+        "count": 660
       }
     ],
     "pass_types": [

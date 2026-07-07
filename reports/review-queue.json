@@ -7,14 +7,14 @@
     "shader_count": 1000,
     "queued_count": 421,
     "p0": 0,
-    "p1": 118,
-    "p2": 303
+    "p1": 114,
+    "p2": 307
   },
   "counts_by_category": {
     "complex-technique": 308,
     "multi-pass-feedback": 229,
     "top-200-audit": 200,
-    "second-pass-reviewed": 164,
+    "second-pass-reviewed": 168,
     "preview-capability-gap": 135,
     "media-runtime-audit": 123,
     "interaction-audit": 73,
@@ -24,8 +24,8 @@
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 118,
-    "P2": 303
+    "P1": 114,
+    "P2": 307
   },
   "queue": [
     {
@@ -2420,51 +2420,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "WtfyDj",
-      "name": "Paint streams",
-      "zh_subtitle": "像素粒子追踪的保守颜料流 shader",
-      "author": "michael0884",
-      "likes": 621,
-      "sequence": 35,
-      "priority": "P1",
-      "score": 44,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 35).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WtfyDj",
-      "document_path": "curation/deep-generated/shaders/WtfyDj-Paint_streams.md",
-      "local_folder": "assets/love-top-1000/000621-WtfyDj-Paint_streams",
-      "render_sample": "artifacts/render-samples/WtfyDj-Paint_streams.png",
-      "deep_status": "reviewed_visual_and_code_conservative_paint_streams_deep",
-      "preview_capability": "complete",
-      "topics": [
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 6
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "llsGW7",
       "name": "[2TC 15] Mystery Mountains",
       "zh_subtitle": "极限压缩的程序化山脉 shader",
@@ -2520,95 +2475,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "4sK3RD",
-      "name": "Rock-Paper-Scissor-4D",
-      "zh_subtitle": "四通道循环反应扩散反馈系统",
-      "author": "Flexi",
-      "likes": 385,
-      "sequence": 99,
-      "priority": "P1",
-      "score": 44,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 99).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4sK3RD",
-      "document_path": "curation/deep-generated/shaders/4sK3RD-Rock-Paper-Scissor-4D.md",
-      "local_folder": "assets/love-top-1000/000385-4sK3RD-Rock-Paper-Scissor-4D",
-      "render_sample": "artifacts/render-samples/4sK3RD-Rock-Paper-Scissor-4D.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 11,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MdSGDm",
-      "name": "Analytic Motionblur 2D",
-      "zh_subtitle": "解析 2D 运动模糊示例",
-      "author": "iq",
-      "likes": 307,
-      "sequence": 147,
-      "priority": "P1",
-      "score": 44,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 147).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdSGDm",
-      "document_path": "curation/deep-generated/shaders/MdSGDm-Analytic_Motionblur_2D.md",
-      "local_folder": "assets/love-top-1000/000307-MdSGDm-Analytic_Motionblur_2D",
-      "render_sample": "artifacts/render-samples/MdSGDm-Analytic_Motionblur_2D.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "4slGD4",
@@ -2805,53 +2671,6 @@
       },
       "input_types": {
         "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "tdjfDR",
-      "name": "Traced Tunnel",
-      "zh_subtitle": "粗糙反射方形隧道 shader",
-      "author": "Shane",
-      "likes": 271,
-      "sequence": 193,
-      "priority": "P1",
-      "score": 44,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 193).",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tdjfDR",
-      "document_path": "curation/deep-generated/shaders/tdjfDR-Traced_Tunnel.md",
-      "local_folder": "assets/love-top-1000/000271-tdjfDR-Traced_Tunnel",
-      "render_sample": "artifacts/render-samples/tdjfDR-Traced_Tunnel.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 2
       },
       "missing_media_inputs": [],
       "rights_flags": [
@@ -12766,6 +12585,55 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "WtfyDj",
+      "name": "Paint streams",
+      "zh_subtitle": "像素粒子追踪的保守颜料流 shader",
+      "author": "michael0884",
+      "likes": 621,
+      "sequence": 35,
+      "priority": "P2",
+      "score": 28,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 35).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/WtfyDj",
+      "document_path": "curation/deep-generated/shaders/WtfyDj-Paint_streams.md",
+      "local_folder": "assets/love-top-1000/000621-WtfyDj-Paint_streams",
+      "render_sample": "artifacts/render-samples/WtfyDj-Paint_streams.png",
+      "deep_status": "reviewed_visual_and_code_conservative_paint_streams_deep",
+      "preview_capability": "complete",
+      "topics": [
+        "volumetric-clouds",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 3,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 6
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "fstyD4",
       "name": "Coastal Landscape",
       "zh_subtitle": "完全程序绘制的梵高风海岸景观 shader",
@@ -19498,6 +19366,57 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "4sK3RD",
+      "name": "Rock-Paper-Scissor-4D",
+      "zh_subtitle": "四通道循环反应扩散反馈系统",
+      "author": "Flexi",
+      "likes": 385,
+      "sequence": 99,
+      "priority": "P2",
+      "score": 20,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 99).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4sK3RD",
+      "document_path": "curation/deep-generated/shaders/4sK3RD-Rock-Paper-Scissor-4D.md",
+      "local_folder": "assets/love-top-1000/000385-4sK3RD-Rock-Paper-Scissor-4D",
+      "render_sample": "artifacts/render-samples/4sK3RD-Rock-Paper-Scissor-4D.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 11,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "Xdl3D2",
       "name": "Interstellar",
       "zh_subtitle": "高效的星场穿越效果",
@@ -20090,6 +20009,52 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "MdSGDm",
+      "name": "Analytic Motionblur 2D",
+      "zh_subtitle": "解析 2D 运动模糊示例",
+      "author": "iq",
+      "likes": 307,
+      "sequence": 147,
+      "priority": "P2",
+      "score": 20,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 147).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MdSGDm",
+      "document_path": "curation/deep-generated/shaders/MdSGDm-Analytic_Motionblur_2D.md",
+      "local_folder": "assets/love-top-1000/000307-MdSGDm-Analytic_Motionblur_2D",
+      "render_sample": "artifacts/render-samples/MdSGDm-Analytic_Motionblur_2D.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "interaction-game-ui",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "MfjyWK",
       "name": "Starry planes",
       "zh_subtitle": "CC0 的星形平面隧道",
@@ -20679,6 +20644,56 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "tdjfDR",
+      "name": "Traced Tunnel",
+      "zh_subtitle": "粗糙反射方形隧道 shader",
+      "author": "Shane",
+      "likes": 271,
+      "sequence": 193,
+      "priority": "P2",
+      "score": 20,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 193).",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/tdjfDR",
+      "document_path": "curation/deep-generated/shaders/tdjfDR-Traced_Tunnel.md",
+      "local_folder": "assets/love-top-1000/000271-tdjfDR-Traced_Tunnel",
+      "render_sample": "artifacts/render-samples/tdjfDR-Traced_Tunnel.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "postprocessing",
+        "patterns-geometry",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "Mdf3z7",
