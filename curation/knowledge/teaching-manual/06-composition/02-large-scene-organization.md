@@ -58,8 +58,6 @@
 |---|---|---|---|
 | #595 Elephant / 复杂的 procedural SDF 象群场景 | 生成记录，待确认深度（reviewed_code_local_preview_issue_restricted_source） | 一个复杂的 procedural SDF 象群场景。它把作品拆成背景/重投影、前景大象细节和景深 gather 三层，用大量 ellipsoid/Bezier/segment 组合动物形体，再用材质 id、ray differential… | [doc](../../../deep-generated/shaders/4dKGWm-Elephant.md) |
 | #498 Ishigami Kouko / 大型程序化漫画角色 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个大型程序化漫画角色 shader。它用 SDF 生成头、脸、身体和头发体积，再在命中点的局部 UV 中用 2D SDF/Bezier 画出漫画线稿，鼠标交互通过 buffer feedback 存 quaternion 状态。 | [doc](../../../deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md) |
-| #878 Morning city / Morning city 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Morning city 是一个Morning city 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material sha… | [doc](../../../deep-generated/shaders/XsBSRG-Morning_city.md) |
-| #852 Glow City / 火焰、能量或发光体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Glow City 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、volumetr… | [doc](../../../deep-generated/shaders/XlsyWB-Glow_City.md) |
 
 本章学习目标：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
@@ -69,7 +67,7 @@
 - 难度范围：3-5
 - 角色结构：封顶 23，参考 14，核心 9，案例 1
 - 预览能力：完整可预览 34，媒体缺失 7，视觉可预览 6
-- 整理质量：已深读 43，结构化草稿 2，其他生成/未知 2
+- 整理质量：已深读 45，结构化草稿 0，其他生成/未知 2
 
 高频辅助技术：
 
@@ -78,15 +76,15 @@
 | 技术实现/几何生成/SDF_Raymarching | 42 |
 | 技术实现/渲染与材质/法线_阴影_AO | 36 |
 | 技术实现/运行能力/可完整预览 | 34 |
+| 技术实现/音视频与输入/纹理采样 | 31 |
 | 技术实现/运行能力/依赖外部媒体 | 31 |
-| 技术实现/音视频与输入/纹理采样 | 29 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 26 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 25 |
 | 技术实现/渲染与材质/体积渲染 | 25 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 24 |
 | 技术实现/状态与模拟/多 Pass 管线 | 23 |
 | 技术实现/程序信号/Hash_随机 | 21 |
+| 技术实现/后处理/Bloom_Glow | 16 |
 | 技术实现/后处理/色调映射 | 15 |
-| 技术实现/后处理/Bloom_Glow | 15 |
 
 ## 技术簇与合并阅读
 
@@ -159,12 +157,12 @@
 
 ### Hash、随机、噪声与 fBM（2）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Hash_随机、技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Hash_随机、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #596 Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader | 4 | 核心 | Voronoi 最近点可以给对象 id，次近距离差可以给街道/边界。；随机楼高和楼层条纹足以让大量 box-like 建筑产生密度感。；对不连续高度场做局部 clamp，可以缓解… |
-| #878 Morning city / Morning city 相关的程序视觉效果 | 4 | 核心 | 用 hash/noise/fbm 叠加出自然纹理、形变和细节。；大型场景组织、材质 ID、模块化与镜头：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。；技术实… |
+| #878 Morning city / 无 SDF、无贴图的程序城市 shader | 4 | 核心 | 城市街区天然适合 grid traversal，不必把所有建筑放进一个全局 SDF。；解析平面求交能快速得到墙面局部坐标，方便程序窗格和屋顶图案。；楼高可由大区块随机和 cell… |
 
 ## 案例详解
 
@@ -1840,27 +1838,27 @@ Rainy London 是一个太空、星云或天体视觉效果。代码结构属于 
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000124-XdSGDc-Rainy_London/thumbnail.jpg
 
-### #852 Glow City / 火焰、能量或发光体效果
+### #852 Glow City / 基于 grid DDA 的程序城市夜景 shader
 
 - 原站：https://www.shadertoy.com/view/XlsyWB
 - 深读：[doc](../../../deep-generated/shaders/XlsyWB-Glow_City.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：火焰、极光、闪电、等离子与能量线、云、雾、烟与体积积分、Hash、随机、噪声与 fBM、SDF_Raymarching、Bloom_Glow、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_grid_dda_glow_city_fog_windows_deep）
+- 技术标签：火焰、极光、闪电、等离子与能量线、云、雾、烟与体积积分、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、Bloom_Glow
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Glow City 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、volumetric rendering、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 castRay、hash1、hash2、hash3、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个基于 grid DDA 的程序城市夜景 shader。它让射线在 xy 街区网格中逐格前进，每个格子用 hash/noise 生成随机高度和多层盒体，命中后用世界坐标量化生成窗格；街道 glow、指数雾和随机楼顶 beacon 共同塑造出雾中发光城市的规模感。 在学习地图里，它是“大量建筑如何避免遍历”的案例。它的核心经验是：当场景天然落在规则网格上时，DDA traversal 比对所有建筑 raymarch 更直接、更可控。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading。 - GLSL 行数：179 - GLSL 字节数：5652 - 主要函数名：castRay, hash1, hash2, hash3, mainImage, noise1 - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 castRay、hash1、hash2、hash3、mainImage、noise1 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+castRay(vec3 eye, vec3 ray) 是主渲染器。它先确定相机所在 grid cell： dis 是射线到下一个 x/y 网格边界的参数距离。循环最多 200 次，每次只处理当前 block。 每个 block 的建筑高度来自 hash 与低频 noise： 低频噪声让一片区域的楼高相关，避免每栋楼完全独立随机。之后每个 block 内测试 3 个嵌套或错位 box： lo/hi 是建筑盒在当前格子内的最小/最大角，j 让同一栋楼有多层体块。射线与盒子的交点用 slab 思路直接算： dim 选出最先碰到的那个面，随后检查交点 p 是否在 lo/hi 范围内。如果命中，返回最近距离、信标累积、是否是侧面等信息。 如果当前格子没有命中建筑，就沿最近的 x/y 网格边界前进： 这就是城市规模得以扩展的关键：每条射线只访问沿途格子，而不是遍历所有建筑。 楼顶 beacon 在命中建筑之前被估算。若某个 block 的 hash 小于 beaconProb * height^3，就在楼顶放一个红灯；如果红灯在当前建筑命中点之前，就按与灯心距离、相位闪烁和雾透过率累积： 主函数命中后根据交点生成窗户。window = floor(p/windowSize) 把世界位置量化成窗格，hash1(block, window.x/y/z) 控制开关和变化。窗口色是蓝紫色基调加 block 随机偏差。 街道 glow 用高度指数衰减： 越靠近地面越亮，给楼群底部一层青色雾光。全局雾不是体积积分，而是沿 ray z 方向的解析指数： 最后加上红色 beacon 和 beacon 的白色平方亮度，形成远处楼顶闪光。
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用密度场积分塑造云、雾、烟或体积光。
+程序城市适合用 grid DDA，只访问射线经过的街区。；楼高用低频 noise 调制 hash，能让 skyline 既随机又有区域趋势。；世界坐标直接量化成窗格，是无贴图建筑窗户的高效做法。；地面指数 glow 能快速增加城市夜景的纵深。；少量高亮 beacon 可以给大面积重复楼群提供视觉锚点。
 
 **学习动作**
 
@@ -1870,39 +1868,35 @@ Glow City 是一个火焰、能量或发光体效果。代码结构属于 single
 
 **对照阅读**
 
-#865 Rainy London / 太空、星云或天体视觉效果、#596 Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#496 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...
+#865 Rainy London / 太空、星云或天体视觉效果、#878 Morning city / 无 SDF、无贴图的程序城市 shader、#596 Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000126-XlsyWB-Glow_City/thumbnail.jpg
+- 建筑都是 axis-aligned box，没有道路几何、屋顶设备或真实立面结构。
+- 窗户是基于世界坐标 hash 的发光格，不考虑室内空间。
+- 雾是解析指数近似，不是真正体积散射。
 
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 castRay、hash1、hash2、hash3、mainImage、noise1 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
-
-### #878 Morning city / Morning city 相关的程序视觉效果
+### #878 Morning city / 无 SDF、无贴图的程序城市 shader
 
 - 原站：https://www.shadertoy.com/view/XsBSRG
 - 深读：[doc](../../../deep-generated/shaders/XsBSRG-Morning_city.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：4 / 核心，优先级 89
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：Hash、随机、噪声与 fBM、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_grid_polygon_city_windows_deep）
+- 技术标签：Hash、随机、噪声与 fBM、2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、抗锯齿、Bloom_Glow
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Morning city 是一个Morning city 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 cars、mainImage、noise、polygonXY、polygonXZ 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个无 SDF、无贴图的程序城市 shader。它用整数街区 DDA 找到射线经过的建筑 cell，再用解析平面求交计算屋顶、墙面和地面命中；每个建筑由随机高度、多层收缩 footprint、程序窗格、屋顶边框和街区地面组成。它展示了另一条城市渲染路线：不靠通用 raymarch，而是利用城市天然网格结构做定制几何求交。 在学习地图里，它是“程序建筑生成与解析求交”的案例。它适合和 SDF 城市、voxel 城市、grid DDA 城市对照阅读。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading。 - GLSL 行数：418 - GLSL 字节数：17249 - 主要函数名：cars, mainImage, noise, polygonXY, polygonXZ, polygonYZ, rand, textureGround, textureRoof, textureWall - bufferReads: 0 - textureSamples: 0 - loops: 6 - noiseMentions: 18 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 cars、mainImage、noise、polygonXY、polygonXZ、polygonYZ 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+基础求交函数有三个： 它们分别求射线与水平屋顶/地面、x 向墙面、y 向墙面的交点。每个函数先按固定平面解参数 t，再检查交点是否落在矩形范围内，并返回距离和局部二维坐标。这个设计让后面的墙面贴图可以直接使用 pol.yz 之类的局部坐标。 主函数中相机有几段路径：默认绕城市缓慢移动，某些时间段改成沿街道飞行或固定观察。之后通过 camDir/camSide/camUp 构造射线。 城市遍历从相机所在格子开始： 每轮处理一个街区 squarer，根据 rand(squarer) 和 rand(floor(squarer/10.0)) 决定建筑高度。quartalR 让 10x10 区域有相似城市密度，中心区更高，边缘更低： 楼体不是单个 box，而是最多 4 个高度层 j。每层会根据随机值收缩或偏移 footprint： 随后对当前层的屋顶 polygonXY、两侧墙 polygonYZ/polygonXZ 分别求交，保留最近命中。命中类型 k 决定调用 textureRoof 还是 textureWall。如果没有命中建筑，但射线与地面交点落在当前格子，则调用 textureGround。 没命中当前格子后，用类似 DDA 的比较决定下一步跨 x 还是跨 y： 墙面纹理 textureWall 是画面信息密度最高的部分。它根据 building id squarer 生成 wallColor 和 windowColor，再用 wsize 把墙面划分为窗格。contur 处理外边框和内部竖向结构，window = floor(...) 是单个窗户 id。窗户亮灭由两类随机控制： random 给每个窗独立开关，ra…
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；大型场景组织、材质 ID、模块化与镜头：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/fBM_多层噪声
+城市街区天然适合 grid traversal，不必把所有建筑放进一个全局 SDF。；解析平面求交能快速得到墙面局部坐标，方便程序窗格和屋顶图案。；楼高可由大区块随机和 cell 随机叠加，既有城市分区又有单栋变化。；窗口贴图可以完全由局部坐标、楼层 hash 和 smoothstep 抗锯齿生成。；可选车灯、屋顶边框和地面基座能显著提高城市可信度。
 
 **学习动作**
 
@@ -1912,17 +1906,13 @@ Morning city 是一个Morning city 相关的程序视觉效果。代码结构属
 
 **对照阅读**
 
-#596 Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader、#852 Glow City / 火焰、能量或发光体效果、#498 Ishigami Kouko / 大型程序化漫画角色 shader、#85 Skyline / 程序化 SDF 城市生成器
+#852 Glow City / 基于 grid DDA 的程序城市夜景 shader、#596 Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader、#498 Ishigami Kouko / 大型程序化漫画角色 shader、#85 Skyline / 程序化 SDF 城市生成器
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000123-XsBSRG-Morning_city/thumbnail.png
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 cars、mainImage、noise、polygonXY、polygonXZ、polygonYZ 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 没有真实光照模型，建筑主要靠程序颜色、窗口发光和距离衰减表现。
+- 楼体是轴对齐矩形平面组合，不支持斜墙、曲面或复杂屋顶。
+- 手写条件较多，扩展建筑语法时需要小心维护局部坐标逻辑。
 
 ### #83 Enscape Cube / 海面体积云与漂浮立方体的综合渲染器
 

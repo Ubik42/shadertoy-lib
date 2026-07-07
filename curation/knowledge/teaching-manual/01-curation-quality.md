@@ -7,8 +7,8 @@
 ## 全量质量概况
 
 - Shader 总数：1000
-- 已深读可直接学习：918
-- 结构化草稿待补写：52
+- 已深读可直接学习：922
+- 结构化草稿待补写：48
 - 其他生成/未知状态：30
 - 有本地源码：1000
 - 有本地渲染样张：663
@@ -19,11 +19,11 @@
 | 阶段 | 总数 | 已深读 | 草稿 | 完整可预览 | 下一步补写方向 |
 |---|---:|---:|---:|---:|---|
 | 基础语言：坐标、形状、随机与读代码 | 118 | 113 | 5 | 115 | Hash、随机、噪声与 fBM；先补 #930 2D SDF Toy / 以程序几何为核心的三维 shader |
-| 程序几何：射线、SDF、高度场、体素与空间折叠 | 233 | 202 | 25 | 223 | SDF 基元、布尔组合与 Raymarching；先补 #946 Sparse grid marching / 以程序几何为核心的三维 shader |
+| 程序几何：射线、SDF、高度场、体素与空间折叠 | 233 | 204 | 23 | 223 | SDF 基元、布尔组合与 Raymarching；先补 #946 Sparse grid marching / 以程序几何为核心的三维 shader |
 | 材质与画面可信度：光照、透明、PBR 与后处理 | 138 | 125 | 5 | 118 | Bloom、景深、运动模糊、色调映射与风格化后期；先补 #477 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和 preview overlay |
 | 自然与能量现象：水、地形、云、火焰、宇宙 | 201 | 187 | 7 | 173 | 火焰、极光、闪电、等离子与能量线；先补 #662 Production Sky Rendering / Hillaire 2020 风格生产天空 LUT shader |
 | 状态系统：多 Pass、反馈、模拟、音频与交互 | 176 | 170 | 0 | 120 | 纹理、Cubemap、视频与外部媒体；先补 #319 pixelScreen / LED 屏幕音频可视化与 bloom 管线 |
-| 完整作品：风格、工程组织、性能与改写 | 134 | 121 | 10 | 100 | 风格化插画、海报、笔触与非真实感渲染；先补 #595 Elephant / 复杂的 procedural SDF 象群场景 |
+| 完整作品：风格、工程组织、性能与改写 | 134 | 123 | 8 | 100 | 风格化插画、海报、笔触与非真实感渲染；先补 #595 Elephant / 复杂的 procedural SDF 象群场景 |
 
 ## 按章节看质量
 
@@ -35,9 +35,9 @@
 | 基础语言：坐标、形状、随机与读代码/读 ShaderToy 工程、拆函数与调试 | 5 | 5 | 0 | 4 | 已无高优先草稿 |
 | 程序几何：射线、SDF、高度场、体素与空间折叠/相机射线与解析几何求交 | 18 | 16 | 2 | 18 | #874 Curved Surface Reflection / Curved Surface Reflection 相关的程序... |
 | 程序几何：射线、SDF、高度场、体素与空间折叠/SDF 基元、布尔组合与 Raymarching | 91 | 74 | 12 | 86 | #451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader |
-| 程序几何：射线、SDF、高度场、体素与空间折叠/空间重复、镜像、折叠与分形距离估计 | 92 | 83 | 9 | 89 | #758 [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法 |
+| 程序几何：射线、SDF、高度场、体素与空间折叠/空间重复、镜像、折叠与分形距离估计 | 92 | 84 | 8 | 89 | #758 [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法 |
 | 程序几何：射线、SDF、高度场、体素与空间折叠/高度场追踪：海面、地形与单值表面 | 5 | 5 | 0 | 5 | 已无高优先草稿 |
-| 程序几何：射线、SDF、高度场、体素与空间折叠/体素、网格遍历与离散空间 | 27 | 24 | 2 | 25 | #946 Sparse grid marching / 以程序几何为核心的三维 shader |
+| 程序几何：射线、SDF、高度场、体素与空间折叠/体素、网格遍历与离散空间 | 27 | 25 | 1 | 25 | #946 Sparse grid marching / 以程序几何为核心的三维 shader |
 | 材质与画面可信度：光照、透明、PBR 与后处理/法线、阴影、AO 与基础光照 | 15 | 14 | 0 | 14 | #220 Radiance Cascades 3D / 把 Radiance Cascades 思路扩展到 3D 的实... |
 | 材质与画面可信度：光照、透明、PBR 与后处理/反射、折射、Fresnel 与玻璃/水/晶体 | 40 | 37 | 2 | 34 | #856 Bubble Buckey Balls / 以程序几何为核心的三维 shader |
 | 材质与画面可信度：光照、透明、PBR 与后处理/PBR、BRDF、粗糙度与金属度 | 20 | 19 | 0 | 15 | #477 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和 preview overlay |
@@ -54,7 +54,7 @@
 | 状态系统：多 Pass、反馈、模拟、音频与交互/纹理、Cubemap、视频与外部媒体 | 18 | 16 | 0 | 17 | #563 Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader |
 | 状态系统：多 Pass、反馈、模拟、音频与交互/Shader 内应用、小游戏、GUI 与文字系统 | 59 | 57 | 0 | 37 | #187 vt220 coding at night edition / 复古 VT220 夜间编码 shader |
 | 完整作品：风格、工程组织、性能与改写/风格化插画、海报、笔触与非真实感渲染 | 38 | 31 | 6 | 30 | #851 Ohanami Stipple / 程序化自然地形或植被场景 |
-| 完整作品：风格、工程组织、性能与改写/大型场景组织、材质 ID、模块化与镜头 | 47 | 43 | 2 | 34 | #595 Elephant / 复杂的 procedural SDF 象群场景 |
+| 完整作品：风格、工程组织、性能与改写/大型场景组织、材质 ID、模块化与镜头 | 47 | 45 | 0 | 34 | #595 Elephant / 复杂的 procedural SDF 象群场景 |
 | 完整作品：风格、工程组织、性能与改写/性能、压缩表达、Code Golf 与 Demoscene 技巧 | 37 | 36 | 1 | 26 | #725 kbmarcher genuary14 2024 / 以程序几何为核心的三维 shader |
 | 完整作品：风格、工程组织、性能与改写/复刻、致敬、完整 demo 与工程案例 | 12 | 11 | 1 | 10 | #901 The Exorcist / 以程序几何为核心的三维 shader |
 
@@ -93,7 +93,6 @@
 | 236 | Tentacle Object / 基于 spherical Fibonacci 点分布的有机触须... | SDF 基元、布尔组合与 Raymarching | 90 | 生成记录，待确认深度（reviewed_code_preview_failed） | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图… | [doc](../../deep-generated/shaders/3tXXRn-Tentacle_Object.md) |
 | 505 | [SH16B]Escape / 高速隧道逃离场景 | Bloom、景深、运动模糊、色调映射与风格化后期 | 90 | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。 | [doc](../../deep-generated/shaders/4lcGWr-_SH16B_Escape.md) |
 | 783 | GCLH [Commented] / 以程序几何为核心的三维 shader | SDF 基元、布尔组合与 Raymarching | 90 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 calculateAO、helix、lighting、mainImage、map、normal 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/… | [doc](../../deep-generated/shaders/Mt33W2-GCLH_Commented_.md) |
-| 797 | Voxel Corridor / 以程序几何为核心的三维 shader | 体素、网格遍历与离散空间 | 90 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 brick、brickMorter、brickShade、bumpSurf3D、calcVoxAO、doBumpMap 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历、技术… | [doc](../../deep-generated/shaders/MdVSDh-Voxel_Corridor.md) |
 | 810 | Terrain Tubes / 程序化自然地形或植被场景 | 地形、山谷、沙漠与自然场景 | 90 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 calcNormalHigh、calcNormalMed、calcShadow、camPath、dome、interesct 的职责；确认 技术实现/几何生成/高度场追踪、技术实现/几何生成/SDF_Raymarching、技… | [doc](../../deep-generated/shaders/4sjXzG-Terrain_Tubes.md) |
 | 868 | Cube Circle Sketch / 以程序几何为核心的三维 shader | 风格化插画、海报、笔触与非真实感渲染 | 90 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 distLine、fbm、hash21、lBox、lBoxHV、line 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/色调映射 是否真的构成画面主… | [doc](../../deep-generated/shaders/3dtBWX-Cube_Circle_Sketch.md) |
 | 874 | Curved Surface Reflection / Curved Surface Reflection 相关的程序... | 相机射线与解析几何求交 | 90 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 FindCurveBounds、GetCtrlPos、GetCurvePos、GetUIValue、GetValue、NearestPercentSegment 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生… | [doc](../../deep-generated/shaders/msjXDR-Curved_Surface_Reflection.md) |
@@ -104,9 +103,7 @@
 | 926 | [SH18] Ink Drawing / [SH18] Ink Drawing 是一个以程序几何为核心的... | 风格化插画、海报、笔触与非真实感渲染 | 90 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 distEllipsoid、distScene、fbm2、fbm3、getNormal、getShadow 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序… | [doc](../../deep-generated/shaders/MltcDB-_SH18_Ink_Drawing.md) |
 | 597 | Ascii Art / 经典 bitmap-to-ASCII shader | Shader 内应用、小游戏、GUI 与文字系统 | 90 | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/鼠标、技术实现/音视频与输入/视频输入、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。 | [doc](../../deep-generated/shaders/lssGDj-Ascii_Art.md) |
 | 368 | Whack-A-Mole Pistons / CC0 的程序化活塞阵列 | SDF 基元、布尔组合与 Raymarching | 89 | 生成记录，待确认深度（reviewed_code_preview_failed_cc0） | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判… | [doc](../../deep-generated/shaders/WtXcWB-Whack-A-Mole_Pistons.md) |
-| 878 | Morning city / Morning city 相关的程序视觉效果 | 大型场景组织、材质 ID、模块化与镜头 | 89 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 cars、mainImage、noise、polygonXY、polygonXZ、polygonYZ 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/… | [doc](../../deep-generated/shaders/XsBSRG-Morning_city.md) |
 | 472 | Nebula Explained / 极短的反馈式体积星云 shader | 星空、星云、行星与宇宙尺度 | 89 | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/后处理/色散_RGB Shift 是否真的构成画面主体；结合本地预览能力“完整可预览”… | [doc](../../deep-generated/shaders/DlySDD-Nebula_Explained.md) |
-| 852 | Glow City / 火焰、能量或发光体效果 | 大型场景组织、材质 ID、模块化与镜头 | 89 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 castRay、hash1、hash2、hash3、mainImage、noise1 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/程序信号/fBM_多层噪… | [doc](../../deep-generated/shaders/XlsyWB-Glow_City.md) |
 | 887 | Fur Distance Field / 以程序几何为核心的三维 shader | 云、雾、烟与体积积分 | 89 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 cartesianToSpherical、furDensity、furNormal、furShade、gradient、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输… | [doc](../../deep-generated/shaders/XsfSR8-Fur_Distance_Field.md) |
 | 909 | Page Curl Effect on Ball / 图像后处理或屏幕滤镜效果 | SDF 基元、布尔组合与 Raymarching | 89 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 antiAlias、backside、calcAO、calcNormal、displacement、distanceToEdge 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cub… | [doc](../../deep-generated/shaders/XtX3R2-Page_Curl_Effect_on_Ball.md) |
 | 976 | Oldschool Tube / 以程序几何为核心的三维 shader | SDF 基元、布尔组合与 Raymarching | 89 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 Voronoi、bumpFunction、bumpFunction2、doBumpMap、hash22、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glo… | [doc](../../deep-generated/shaders/Mly3WV-Oldschool_Tube.md) |
@@ -114,7 +111,6 @@
 | 513 | edge glow / 视频后处理边缘发光 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 89 | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/视频输入、技术实现/后处理/Bloom_Glow、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“… | [doc](../../deep-generated/shaders/Mdf3zr-edge_glow.md) |
 | 45 | notebook drawings / 视频到手绘笔记本风格的后处理 shader | 风格化插画、海报、笔触与非真实感渲染 | 88 | 生成记录，待确认深度（reviewed_code_render_input_limited） | 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/麦克风_摄像头、技术实现/音视频与输入/纹理采样、技术实现/音视频与输入/视频输入 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。 | [doc](../../deep-generated/shaders/XtVGD1-notebook_drawings.md) |
 | 758 | [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法 | 空间重复、镜像、折叠与分形距离估计 | 88 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 coso、de、fractal、lookat、mainImage、march 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_… | [doc](../../deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md) |
-| 857 | Server Room / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 88 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 ao、camera、hash、mainImage、map、march 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/分形_空间折叠 是否真的构成画面… | [doc](../../deep-generated/shaders/MdySzc-Server_Room.md) |
 | 870 | Crypt Roots / Crypt Roots 相关的程序视觉效果 | SDF 基元、布尔组合与 Raymarching | 88 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 fbm、getNormal、hash、look、mainImage、map 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构… | [doc](../../deep-generated/shaders/wdXSWn-Crypt_Roots.md) |
 | 880 | fractal pulse / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 88 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 calcAO、calcNormal、camera、fractal、length6、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/V… | [doc](../../deep-generated/shaders/MlsfR4-fractal_pulse.md) |
 | 881 | Stateless Fight / 图像后处理或屏幕滤镜效果 | 相机射线与解析几何求交 | 88 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 补写时先打开本地 GLSL 和预览结果，重点 核对 getSphere、hash1、hash3、linesTextureGradBox、mainImage、occlusion 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技… | [doc](../../deep-generated/shaders/tslGz7-Stateless_Fight.md) |

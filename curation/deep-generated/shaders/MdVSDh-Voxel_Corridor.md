@@ -8,69 +8,105 @@ source_url: https://www.shadertoy.com/view/MdVSDh
 local_folder: assets/love-top-1000/000132-MdVSDh-Voxel_Corridor
 thumbnail: assets/love-top-1000/000132-MdVSDh-Voxel_Corridor/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/MdVSDh-Voxel_Corridor.md
+deep_status: reviewed_visual_and_code_voxel_dda_corridor_brick_bump_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Voxel Corridor 主要归入 architecture-city: 建筑 / 城市 / 室内。
+画面是一条由方块砖块组成的弯曲走廊，墙面、地面和天花板都呈现体素化的台阶边缘。相机沿通道向前移动，前方有蓝色雾气，砖面带湿润或金属般的高光，近处能看到清晰的砖缝和凹凸。它不是普通平滑 SDF 隧道，而是把一个连续隧道距离场离散成 voxel block 后再渲染。
 
-原始标签包括：tunnel, raymarch, voxel, brick, corridor, passage。
+这个案例的亮点是“用距离函数定义形体，但用体素 DDA 渲染外观”。`map(p)` 仍然是一个连续的椭圆隧道加地板函数；`voxelTrace` 却不是按距离连续步进，而是在整数 voxel 网格中逐格前进，测试每个 voxel 中心是否落入距离场。这样连续隧道被量化成方块走廊，保留 SDF 造型灵活性，同时得到 Minecraft 式块面美学。
 
-原始描述线索：Utilizing fb39ca4's, IQ's, Reinder's, etc, voxel code to produce a very simple block work corridor.
+它适合放在“体素 traversal 与程序建筑空间”章节。学习重点不是 brick 纹理本身，而是 DDA、hit face mask、体素 AO、体素 shadow 和 tri-planar bump 如何共同让方块墙体有可信材质。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+依赖输入：`iChannel0` 是砖墙/噪声纹理，用于 tri-planar 采样和 texture bump。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+场景入口是 `map(vec3 p)`。它先把 xy 按 z 方向路径偏移：
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；voronoi-cellular: Voronoi / cellular；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+```glsl
+p.xy -= path(p.z);
+float n = 5. - length(p.xy * vec2(1, .8));
+return min(p.y + 3., n);
+```
 
-- GLSL 行数：441
-- GLSL 字节数：14612
-- 主要函数名：`brick`, `brickMorter`, `brickShade`, `bumpSurf3D`, `calcVoxAO`, `doBumpMap`, `mainImage`, `map`, `path`, `rot2`, `tex3D`, `voxShadow`, `voxelAO`, `voxelTrace`
+`path(z)` 是一条随 z 变化的正弦路线，决定走廊弯曲。`5 - length(...)` 定义椭圆隧道内部，`p.y + 3` 给出地板平面；`min` 让地板和隧道共同构成可占用空间。注意这里 `map` 不是直接用于平滑 raymarch 最终画面，而是给 voxel traversal 判断一个格子是否“实体”。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 2
-- noiseMentions: 1
-- raymarchMentions: 1
-- sdfMentions: 14
-- lightingMentions: 20
-- derivativeMentions: 1
+`voxelTrace` 是核心。它从相机所在 voxel 中心开始：
 
-Pass 结构如下：
+```glsl
+vec3 p = floor(ro) + .5;
+vec3 dRd = 1. / abs(rd);
+rd = sign(rd);
+vec3 side = dRd * (rd * (p - ro) + .5);
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/95b90082f799f48677b4f206d856ad572f1d178c676269eac6347631d4447258.jpg | 0:4dfGRr |
+`side` 表示射线到下一个 x/y/z voxel 边界的距离，`dRd` 表示跨一个 voxel 后对应轴距离增加多少。循环中先测试 `map(p)<0`，如果当前 voxel 中心在隧道实体内，就认为击中；否则用 `mask` 选择最近的 voxel 边界并前进：
+
+```glsl
+mask = step(side, side.yzx) * (1. - step(side.zxy, side));
+side += mask * dRd;
+p += mask * rd;
+```
+
+这个 `mask` 同时记录命中来自哪个轴面。主函数用它计算 voxel 法线：
+
+```glsl
+vec3 sn = -(mask * sign(rd));
+```
+
+命中距离没有从 raymarch 累加得到，而是用命中 voxel 的 cube 面反推：
+
+```glsl
+vec3 tCube = (vPos - camPos - .5 * sign(rd)) / rd;
+float t = max(max(tCube.x, tCube.y), tCube.z);
+```
+
+材质分两层。第一层是外部纹理 tri-planar：
+
+```glsl
+tex3D(iChannel0, sp * tSize0, sn)
+```
+
+它根据法线绝对值在 `yz/zx/xy` 三个投影之间混合，避免普通 2D UV 在不同墙面方向上断裂。第二层是程序砖缝 bump：`brickMorter` 生成砖缝 mask，`bumpSurf3D` 根据法线选择当前表面平面，`doBumpMap` 用小偏移差分把这个 mask 变成法线扰动。
+
+AO 与阴影都是体素版本。`voxelAO` 在命中面附近读取四个边和四个角的占用情况，把 side/corner 是否被 `map` 判为实体转成遮蔽值；`voxShadow` 沿光线方向再做一次 voxel DDA，只要途中碰到实体就压暗。
+
+最终光照是经验组合：纹理颜色乘 diffuse + ambient，加一点蓝白 specular，再乘距离衰减、体素 shadow 和体素 AO，最后混入蓝色远雾并开方 gamma。
 
 ## 重写简介
 
-Voxel Corridor 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、Voronoi / cellular、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个体素化隧道走廊 shader。它先用连续距离函数描述沿正弦路径弯曲的椭圆隧道和地板，再用 voxel DDA 按网格逐格穿行，把连续形体量化成方块表面；命中后用 hit face mask 得到法线，叠加 tri-planar 砖纹、程序砖缝 bump、体素 AO、体素 shadow、specular 和雾，形成湿润砖块走廊。
+
+在学习地图里，它是“从 SDF 到 voxel aesthetic”的案例。它说明距离函数不一定只能 sphere tracing，也可以作为 voxel 占用判断，服务完全不同的视觉风格。
+
+## 教学拆解
+
+建议按七步读：
+
+1. 先读 `path(z)` 和 `map(p)`，确认连续隧道本体是什么。
+2. 再读 `voxelTrace` 初始化，理解 `floor(ro)+.5`、`dRd` 和 `side`。
+3. 再读 `mask` 的更新逻辑，理解如何选择下一个 voxel 边界。
+4. 再读 `tCube`，理解体素命中后如何还原真实表面距离。
+5. 再读 `tex3D`，学习 tri-planar 纹理如何贴到任意块面。
+6. 再读 `bumpSurf3D/doBumpMap`，理解砖缝 mask 如何变成法线扰动。
+7. 最后读 `calcVoxAO` 和 `voxShadow`，理解体素邻域如何提供遮蔽和硬阴影。
+
+练习时可以把 `map` 换成球或 box，观察同一套 voxel renderer 如何渲染不同形体；再关掉 `doBumpMap(sp, sn, .15)`，比较只有贴图 bump 和加砖缝 bump 的差异。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 连续距离函数可以被用作 voxel occupancy，而不必直接 sphere trace。
+- DDA traversal 的 `mask` 不只用于前进，也可以直接给出命中面法线。
+- Tri-planar 采样很适合无 UV 的 voxel/墙体/岩石表面。
+- 体素 AO 可以通过查询命中面周围 side/corner 占用得到。
+- 砖缝、瓷砖、墙板这类规则 bump 可以用函数差分生成，不一定要法线贴图。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000132-MdVSDh-Voxel_Corridor/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/MdVSDh-Voxel_Corridor.md`
-- Local folder: `assets/love-top-1000/000132-MdVSDh-Voxel_Corridor`
-- Thumbnail: `assets/love-top-1000/000132-MdVSDh-Voxel_Corridor/thumbnail.jpg`
+- 几何被 voxel center 采样量化，薄结构和斜面会出现块状误差。
+- `1./abs(rd)` 在射线分量接近 0 时可能数值很大，移植时最好加下限保护。
+- 纹理 bump 和函数 bump 都是局部法线扰动，不改变真实 voxel 轮廓。
+- 场景材质强依赖外部砖纹；换纹理后走廊质感会明显变化。

@@ -187,8 +187,8 @@
 | 101 | Tree in the wind / 全程序的风中枫树场景 | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 90 | [doc](../../deep-generated/shaders/tdjyzz-Tree_in_the_wind.md) |
 | 353 | Surfer Boy / 为固定镜头精心建模的多 pass SDF 卡通人物场景 | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 90 | [doc](../../deep-generated/shaders/ldd3DX-Surfer_Boy.md) |
 | 673 | Matroshka! / 音频生成或音画同步 | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 90 | [doc](../../deep-generated/shaders/XlcSzM-Matroshka_.md) |
-| 852 | Glow City / 火焰、能量或发光体效果 | 大型场景组织、材质 ID、模块化与镜头 | 3 | core | 89 | [doc](../../deep-generated/shaders/XlsyWB-Glow_City.md) |
-| 878 | Morning city / Morning city 相关的程序视觉效果 | 大型场景组织、材质 ID、模块化与镜头 | 4 | core | 89 | [doc](../../deep-generated/shaders/XsBSRG-Morning_city.md) |
+| 852 | Glow City / 基于 grid DDA 的程序城市夜景 shader | 大型场景组织、材质 ID、模块化与镜头 | 3 | core | 89 | [doc](../../deep-generated/shaders/XlsyWB-Glow_City.md) |
+| 878 | Morning city / 无 SDF、无贴图的程序城市 shader | 大型场景组织、材质 ID、模块化与镜头 | 4 | core | 89 | [doc](../../deep-generated/shaders/XsBSRG-Morning_city.md) |
 | 83 | Enscape Cube / 海面体积云与漂浮立方体的综合渲染器 | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 88 | [doc](../../deep-generated/shaders/4dSBDt-Enscape_Cube.md) |
 
 ## 6.3 性能、压缩表达、Code Golf 与 Demoscene 技巧

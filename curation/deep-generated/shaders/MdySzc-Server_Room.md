@@ -8,69 +8,111 @@ source_url: https://www.shadertoy.com/view/MdySzc
 local_folder: assets/love-top-1000/000125-MdySzc-Server_Room
 thumbnail: assets/love-top-1000/000125-MdySzc-Server_Room/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/MdySzc-Server_Room.md
+deep_status: reviewed_visual_and_code_apollonian_voronoi_server_tunnel_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Server Room 主要归入 fractal-form: 分形形体；geometry-sdf-demo: 程序几何 / SDF 示例；abstract-pattern: 抽象图案 / 程序纹理；architecture-city: 建筑 / 城市 / 室内。
+标题叫 Server Room，但画面并不是现实机房里的机柜阵列，而是一个想象中的蓝黑色科幻通道。墙面像矿物、骨骼、线路板和服务器冷光混合在一起，左侧有 Voronoi/蜂巢状发光纹理，通道中心向黑暗深处延伸。它更像“分形服务器洞穴”或“数据中心被程序结构有机化”的视觉。
 
-原始标签包括：raymarching, fractal, voronoi, distancefields。
+这个案例的独特性在于它把三种已有 shader 语言压缩在 170 行左右：Apollonian/fractal folding 负责复杂几何细节，rectangular tunnel 负责可读空间，Voronoi fractal material 负责发光线路质感。几何和材质都没有贴图，全靠 hash、Voronoi、折叠迭代和 raymarch。
 
-原始描述线索：What I imagine the Google server room looks like. Voronoi Fractal material from (https://www.shadertoy.com/view/4sl3Dr) Apollonian Fractal from (https://www.shadertoy.com/view/4ds3zn) Tunnel from (https://www.shadertoy.com/view/MlXSWX)
+它适合放在“分形形体作为建筑/室内材质”的章节。学习时要把标题和实现分开：它不是机房建模案例，而是“用分形表面和 Voronoi 材质暗示高科技空间”的案例。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它没有外部媒体依赖。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+`map(vec3 p)` 同时做分形几何和通道边界。开头把点放入齐次坐标：
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading。
+```glsl
+vec4 q = vec4(p, 1.0);
+q.x += 1.0;
+```
 
-- GLSL 行数：171
-- GLSL 字节数：3434
-- 主要函数名：`ao`, `camera`, `hash`, `mainImage`, `map`, `march`, `material`, `noise`, `normal`, `path`, `voronoi`
+然后做 6 次空间折叠和反演式缩放：
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 7
-- noiseMentions: 10
-- raymarchMentions: 2
-- sdfMentions: 9
-- lightingMentions: 2
-- derivativeMentions: 0
+```glsl
+q.xyz = -1.0 + 2.0 * fract(0.5 + 0.5 * q.xyz);
+q = 1.2 * q / max(dot(q.xyz, q.xyz), 0.1);
+```
 
-Pass 结构如下：
+`fract` 把空间周期折回单元，`-1..1` 重映射让它围绕原点重复，`q/dot(q,q)` 类似球面反演，会把空间压成 Apollonian 风格的细碎结构。`q.w` 累计缩放，最后 `0.25*abs(q.y)/q.w` 近似得到分形薄片距离。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+通道本体是一个沿 z 方向弯曲的矩形 tunnel：
+
+```glsl
+vec2 tun = abs(p.xy - path(p.z)) * vec2(0.6, 0.5);
+return min(0.25 * abs(q.y) / q.w, 1.0 - max(tun.x, tun.y));
+```
+
+`path(z)` 只在 x 方向摆动，制造通道横向弯曲。`1.0 - max(tun.x,tun.y)` 是方形通道边界，和分形薄片取 `min` 后，两者都可能被射线命中：通道给大结构，分形给墙面/内部细节。
+
+`march` 是常规 sphere tracing 风格循环：
+
+```glsl
+for(int i = 0; i < 200; i++) {
+    float d = map(ro + rd*t);
+    if(d < 0.001 || t >= mx) break;
+    t += d * 0.75;
+}
+```
+
+步长乘 `0.75` 比标准 `t += d` 更保守，适合这种不严格 SDF 的折叠距离。
+
+材质 `material(p)` 是另一个重点。它做 4 层频率递增的 3D Voronoi：
+
+```glsl
+float v1 = voronoi(p * f + 5.0);
+...
+v1 = 1.0 - smoothstep(0.0, 0.3, v1);
+v2 = a * noise(v1 * 5.5 + 0.1);
+v += v2;
+f *= 3.0;
+a *= 0.5;
+```
+
+从第二层开始还会采样一个随时间移动的低频 Voronoi `v2`，用 `pow(va*(0.5+vb),4.0)` 强化交界线，产生电路/蜂巢发光条纹。最终颜色是：
+
+```glsl
+return vec3(pow(v, 6.0), pow(v, 4.0), pow(v, 2.0)) * 2.0;
+```
+
+蓝通道指数最低，所以最容易亮；红通道指数最高，只在极亮处出现。这就是整体蓝色冷光的来源。
+
+光照很简化。相机沿通道前进，key light 在相机前方，正反两个方向各打一层漫反射，再乘 `material(pos)`。最后 `mix(col, vec3(0), 1.0 - exp(-0.6*i))` 做距离黑雾，`1-exp(-0.5*col)` 做曝光压缩，gamma 校正输出。
 
 ## 重写简介
 
-Server Room 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、Voronoi / cellular。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个无贴图的分形科幻通道 shader。它用 Apollonian 式空间折叠生成复杂薄片结构，用矩形 tunnel 保持室内通道轮廓，再用多层 Voronoi 材质生成蓝色蜂巢/线路光纹；raymarch 命中后只用简化双向光照、距离雾、曝光压缩和 gamma，就得到类似“服务器洞穴”的高科技空间。
+
+在学习地图里，它是“分形结构如何服务场景语义”的案例。它说明分形不一定只是抽象图案，也可以被限制在 tunnel 中，成为建筑或科幻室内的表面语言。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `path(z)` 和 `tun`，确认大空间只是一个弯曲矩形通道。
+2. 再读 `q.xyz = -1+2*fract(...)`，理解周期折叠如何复制空间。
+3. 再读 `q = 1.2*q/dot(q,q)`，理解反演缩放如何产生 Apollonian 细节。
+4. 再读 `min(fractal, tunnel)`，理解分形薄片和通道边界如何合成。
+5. 再读 `material` 的 Voronoi 多层叠加，理解发光线路质感从哪里来。
+6. 最后读曝光和 gamma，观察高亮蓝色如何被压成可看的冷光。
+
+练习时可以把 `material(pos)` 临时改成 `vec3(1)`，只看几何；再把 `map` 里的分形项去掉，只看普通 tunnel。这样能清楚分辨“空间结构”和“材质复杂度”的贡献。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 分形折叠可以被放进建筑通道里，用来制造高密度科幻细节。
+- 不严格 SDF 的 fractal distance 适合用小于 1 的步长系数保守前进。
+- 多层 Voronoi 差值 `F2-F1` 很适合做蜂巢、裂纹、线路和能量脉络。
+- 用不同指数映射 RGB，可以让同一标量材质自然偏向蓝光或红光。
+- 标题语义不一定来自真实模型，材质语言也可以暗示“服务器/数据/电路”。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000125-MdySzc-Server_Room/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/MdySzc-Server_Room.md`
-- Local folder: `assets/love-top-1000/000125-MdySzc-Server_Room`
-- Thumbnail: `assets/love-top-1000/000125-MdySzc-Server_Room/thumbnail.jpg`
+- 几何不是现实服务器机柜，若要做真实机房还需要模块化 box/线缆/灯条结构。
+- `map` 不是严格 SDF，局部薄片可能需要更小步长才能稳定。
+- 材质和几何都由同一位置驱动，缺少明确的物体分区和材质 ID。
+- 没有真实光源体积、反射或阴影，深度主要靠黑雾和亮纹对比。

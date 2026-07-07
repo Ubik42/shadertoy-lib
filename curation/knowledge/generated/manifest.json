@@ -65,6 +65,7 @@
       "reviewed_visual_and_code_analytic_2d_lighting": 1,
       "reviewed_visual_and_code_analytic_checker_filtering_deep": 1,
       "reviewed_visual_and_code_analytic_sphere_ambient_occlusion_deep": 1,
+      "reviewed_visual_and_code_apollonian_voronoi_server_tunnel_deep": 1,
       "reviewed_visual_and_code_audio_contract": 1,
       "reviewed_visual_and_code_audio_eclipse_hsl_ring_deep": 1,
       "reviewed_visual_and_code_audio_image_codec": 1,
@@ -149,7 +150,9 @@
       "reviewed_visual_and_code_geometric_cellular_cubemap": 1,
       "reviewed_visual_and_code_glorious_line_sdf_cc0_deep": 1,
       "reviewed_visual_and_code_glowing_offset_triangles": 1,
+      "reviewed_visual_and_code_grid_dda_glow_city_fog_windows_deep": 1,
       "reviewed_visual_and_code_grid_lanterns_restricted": 1,
+      "reviewed_visual_and_code_grid_polygon_city_windows_deep": 1,
       "reviewed_visual_and_code_grid_traversal": 1,
       "reviewed_visual_and_code_hash_parallax_snow_dof_deep": 1,
       "reviewed_visual_and_code_heartfelt_rain_window_deep": 1,
@@ -335,6 +338,7 @@
       "reviewed_visual_and_code_voronoi_metrics_restricted_deep": 1,
       "reviewed_visual_and_code_voronoi_texture_notile_deep": 1,
       "reviewed_visual_and_code_voxel_cone_tracing": 1,
+      "reviewed_visual_and_code_voxel_dda_corridor_brick_bump_deep": 1,
       "reviewed_visual_and_code_voxel_evolution_engine": 1,
       "reviewed_visual_and_code_voxel_game_engine": 1,
       "reviewed_visual_and_code_voxel_pacman": 1,
@@ -346,12 +350,12 @@
       "reviewed_visual_and_code_wind_waker_ocean_foam_pattern_deep": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
       "reviewed_visual_and_code_worley_snow_slope_moon_deep": 1,
-      "structured_draft_from_generated_card": 52
+      "structured_draft_from_generated_card": 48
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 918
+        "count": 922
       },
       {
         "id": "cc_by_nc_sa",
@@ -366,7 +370,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 533
+        "count": 537
       },
       {
         "id": "raymarching-sdf",
@@ -396,7 +400,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 738
+        "count": 737
       },
       {
         "id": "path-tracing",
@@ -406,7 +410,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 395
+        "count": 396
       },
       {
         "id": "multi-pass-feedback",
@@ -421,17 +425,17 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 416
+        "count": 415
       },
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 321
+        "count": 322
       },
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 223
+        "count": 222
       },
       {
         "id": "interaction-game-ui",

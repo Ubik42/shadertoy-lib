@@ -58,7 +58,6 @@
 |---|---|---|---|
 | #946 Sparse grid marching / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Sparse grid marching 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural no… | [doc](../../../deep-generated/shaders/XlfGDs-Sparse_grid_marching.md) |
 | #157 Hybrid SDF-Voxel Traversal / 混合 SDF 与体素 DDA 的遍历实验 | 生成记录，待确认深度（reviewed_code_preview_failed） | 一个混合 SDF 与体素 DDA 的遍历实验：远离表面时用 sphere tracing 快速推进，接近表面后切换到体素格遍历，并在命中后用三平面贴图、生物群落混合、水面反射和雾完成地形着色。本地预览目前缺少对其 volume 通道的兼容… | [doc](../../../deep-generated/shaders/dtVSzw-Hybrid_SDF-Voxel_Traversal.md) |
-| #797 Voxel Corridor / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Voxel Corridor 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance fiel… | [doc](../../../deep-generated/shaders/MdVSDh-Voxel_Corridor.md) |
 
 本章学习目标：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
 
@@ -68,7 +67,7 @@
 - 难度范围：2-5
 - 角色结构：参考 10，核心 9，进阶 4，教程 3，案例 1
 - 预览能力：完整可预览 25，视觉可预览 2
-- 整理质量：已深读 24，结构化草稿 2，其他生成/未知 1
+- 整理质量：已深读 25，结构化草稿 1，其他生成/未知 1
 
 高频辅助技术：
 
@@ -473,7 +472,7 @@ Common 提供多边形距离、八面体距离、hash 和旋转工具；Image pa
 
 **对照阅读**
 
-#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader、#568 Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素...、#797 Voxel Corridor / 以程序几何为核心的三维 shader
+#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader、#568 Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素...、#797 Voxel Corridor / 体素化隧道走廊 shader
 
 **边界与注意**
 
@@ -511,7 +510,7 @@ Common 提供多边形距离、八面体距离、hash 和旋转工具；Image pa
 
 **对照阅读**
 
-#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader、#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#797 Voxel Corridor / 以程序几何为核心的三维 shader
+#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader、#797 Voxel Corridor / 体素化隧道走廊 shader、#554 Minecraft / 完整的程序化 Minecraft 体素渲染器
 
 **边界与注意**
 
@@ -549,7 +548,7 @@ Common 提供多边形距离、八面体距离、hash 和旋转工具；Image pa
 
 **对照阅读**
 
-#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#568 Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素...、#797 Voxel Corridor / 以程序几何为核心的三维 shader、#554 Minecraft / 完整的程序化 Minecraft 体素渲染器
+#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#568 Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素...、#797 Voxel Corridor / 体素化隧道走廊 shader、#554 Minecraft / 完整的程序化 Minecraft 体素渲染器
 
 **边界与注意**
 
@@ -701,7 +700,7 @@ distScene 返回距离 + hue，可以把材质类别压进一个 vec2，适合�
 
 **对照阅读**
 
-#797 Voxel Corridor / 以程序几何为核心的三维 shader、#20 Voxel Edges / 体素边缘检测 shader、#940 Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page、#896 Cube Castle / 程序化体素城堡生成器
+#797 Voxel Corridor / 体素化隧道走廊 shader、#20 Voxel Edges / 体素边缘检测 shader、#940 Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page、#896 Cube Castle / 程序化体素城堡生成器
 
 **边界与注意**
 
@@ -857,7 +856,7 @@ DDA 的状态核心是当前格子、每轴步长、每轴到边界距离和步�
 
 **对照阅读**
 
-#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#568 Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素...、#894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader
+#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#797 Voxel Corridor / 体素化隧道走廊 shader、#568 Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素...
 
 **边界与注意**
 
@@ -1021,27 +1020,27 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 - 几何主要是格子楼块，不适合归为自由形态建筑建模。
 - 画面强依赖雾和霓虹调色，换色后识别度会下降。
 
-### #797 Voxel Corridor / 以程序几何为核心的三维 shader
+### #797 Voxel Corridor / 体素化隧道走廊 shader
 
 - 原站：https://www.shadertoy.com/view/MdVSDh
 - 深读：[doc](../../../deep-generated/shaders/MdVSDh-Voxel_Corridor.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、体素_网格遍历、音乐 FFT、纹理采样、视频输入
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_voxel_dda_corridor_brick_bump_deep）
+- 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、体素_网格遍历、纹理采样、色调映射、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Voxel Corridor 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、Voronoi / cellular、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 brick、brickMorter、brickShade、bumpSurf3D、calcVoxAO 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个体素化隧道走廊 shader。它先用连续距离函数描述沿正弦路径弯曲的椭圆隧道和地板，再用 voxel DDA 按网格逐格穿行，把连续形体量化成方块表面；命中后用 hit face mask 得到法线，叠加 tri-planar 砖纹、程序砖缝 bump、体素 AO、体素 shadow、specular 和雾，形成湿润砖块走廊。 在学习地图里，它是“从 SDF 到 voxel aesthetic”的案例。它说明距离函数不一定只能 sphere tracing，也可以作为 voxel 占用判断，服务完全不同的视觉风格。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；voronoi-cellular: Voronoi / cellular；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：441 - GLSL 字节数：14612 - 主要函数名：brick, brickMorter, brickShade, bumpSurf3D, calcVoxAO, doBumpMap, mainImage, map, path, rot2, tex3D, voxShadow, voxelAO, voxelTrace - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 1 - raymarchMentions: 1 - sdfMentions: 14 - lightingMentions: 20 - derivativeMentions: 1 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/95b90082f799f48677b4f206d856ad572…
+场景入口是 map(vec3 p)。它先把 xy 按 z 方向路径偏移： path(z) 是一条随 z 变化的正弦路线，决定走廊弯曲。5 - length(...) 定义椭圆隧道内部，p.y + 3 给出地板平面；min 让地板和隧道共同构成可占用空间。注意这里 map 不是直接用于平滑 raymarch 最终画面，而是给 voxel traversal 判断一个格子是否“实体”。 voxelTrace 是核心。它从相机所在 voxel 中心开始： side 表示射线到下一个 x/y/z voxel 边界的距离，dRd 表示跨一个 voxel 后对应轴距离增加多少。循环中先测试 map(p)<0，如果当前 voxel 中心在隧道实体内，就认为击中；否则用 mask 选择最近的 voxel 边界并前进： 这个 mask 同时记录命中来自哪个轴面。主函数用它计算 voxel 法线： 命中距离没有从 raymarch 累加得到，而是用命中 voxel 的 cube 面反推： 材质分两层。第一层是外部纹理 tri-planar： 它根据法线绝对值在 yz/zx/xy 三个投影之间混合，避免普通 2D UV 在不同墙面方向上断裂。第二层是程序砖缝 bump：brickMorter 生成砖缝 mask，bumpSurf3D 根据法线选择当前表面平面，doBumpMap 用小偏移差分把这个 mask 变成法线扰动。 AO 与阴影都是体素版本。voxelAO 在命中面附近读取四个边和四个角的占用情况，把 side/corner 是否被 map 判为实体转成遮蔽值；voxShadow 沿光线方向再做一次 voxel DDA，只要途中…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。
+连续距离函数可以被用作 voxel occupancy，而不必直接 sphere trace。；DDA traversal 的 mask 不只用于前进，也可以直接给出命中面法线。；Tri-planar 采样很适合无 UV 的 voxel/墙体/岩石表面。；体素 AO 可以通过查询命中面周围 side/corner 占用得到。；砖缝、瓷砖、墙板这类规则 bump 可以用函数差分生成，不一定要法线贴图。
 
 **学习动作**
 
@@ -1055,13 +1054,9 @@ Voxel Corridor 是一个以程序几何为核心的三维 shader。代码结构�
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000132-MdVSDh-Voxel_Corridor/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 brick、brickMorter、brickShade、bumpSurf3D、calcVoxAO、doBumpMap 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 几何被 voxel center 采样量化，薄结构和斜面会出现块状误差。
+- 1./abs(rd) 在射线分量接近 0 时可能数值很大，移植时最好加下限保护。
+- 纹理 bump 和函数 bump 都是局部法线扰动，不改变真实 voxel 轮廓。
 
 ### #58 Cubescape / 音乐响应的圆角方块地景 shader
 

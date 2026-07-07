@@ -57,11 +57,11 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #758 [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | [Inércia 2022] Energetic Flyby 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal it… | [doc](../../../deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md) |
-| #857 Server Room / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Server Room 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedur… | [doc](../../../deep-generated/shaders/MdySzc-Server_Room.md) |
 | #880 fractal pulse / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | fractal pulse 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding… | [doc](../../../deep-generated/shaders/MlsfR4-fractal_pulse.md) |
 | #893 kaleidoscopic iterative function / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | kaleidoscopic iterative function 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal … | [doc](../../../deep-generated/shaders/MdKyRw-kaleidoscopic_iterative_function.md) |
 | #908 Ancient Temple / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Ancient Temple 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fract… | [doc](../../../deep-generated/shaders/4lX3Rj-Ancient_Temple.md) |
 | #953 More Fractal Ropes / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | More Fractal Ropes 是一个分形结构或迭代形体效果。代码结构属于 image + common，主要技术线索包括 raymarching / sphere tracing、fractal iteration / foldi… | [doc](../../../deep-generated/shaders/7sscW4-More_Fractal_Ropes.md) |
+| #910 Iterations - inversion 2 / Iterations - inversion 2 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Iterations - inversion 2 是一个Iterations - inversion 2 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / fo… | [doc](../../../deep-generated/shaders/4t3SzN-Iterations_-_inversion_2.md) |
 
 本章学习目标：学习少量公式如何通过坐标变换放大成复杂结构。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：已深读 83，结构化草稿 9，其他生成/未知 0
+- 整理质量：已深读 84，结构化草稿 8，其他生成/未知 0
 
 高频辅助技术：
 
@@ -81,12 +81,12 @@
 | 技术实现/几何生成/SDF_Raymarching | 84 |
 | 技术实现/程序信号/分形_空间折叠 | 74 |
 | 技术实现/渲染与材质/法线_阴影_AO | 59 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 37 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 33 |
-| 技术实现/渲染与材质/体积渲染 | 26 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 38 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 32 |
+| 技术实现/渲染与材质/体积渲染 | 27 |
 | 技术实现/运行能力/依赖外部媒体 | 24 |
+| 技术实现/音视频与输入/纹理采样 | 23 |
 | 技术实现/程序信号/Hash_随机 | 22 |
-| 技术实现/音视频与输入/纹理采样 | 22 |
 | 技术实现/后处理/Bloom_Glow | 20 |
 | 技术实现/后处理/抗锯齿 | 17 |
 
@@ -475,7 +475,7 @@ Orbit trap 不只用于调色，也能让分形不同折叠区域产生稳定的
 
 **对照阅读**
 
-#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#159 Sphere Gears / 高度优化的球面齿轮 SDF shader、#875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马
+#857 Server Room / 无贴图的分形科幻通道 shader、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#159 Sphere Gears / 高度优化的球面齿轮 SDF shader
 
 **边界与注意**
 
@@ -2835,27 +2835,27 @@ Kali fold 可以用很少代码生成高密度星云/隧道纹理。；p.z = mod
 - 100 次迭代每像素成本固定，移动端或大分辨率要谨慎。
 - 参数较艺术化，缺乏直观物理意义，适合作为抽象迭代教材。
 
-### #857 Server Room / 分形结构或迭代形体效果
+### #857 Server Room / 无贴图的分形科幻通道 shader
 
 - 原站：https://www.shadertoy.com/view/MdySzc
 - 深读：[doc](../../../deep-generated/shaders/MdySzc-Server_Room.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、SDF_Raymarching、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_apollonian_voronoi_server_tunnel_deep）
+- 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、SDF_Raymarching、纹理采样、色调映射、分形_空间折叠、Hash_随机、Voronoi_Cellular
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Server Room 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、Voronoi / cellular。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 ao、camera、hash、mainImage、map 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个无贴图的分形科幻通道 shader。它用 Apollonian 式空间折叠生成复杂薄片结构，用矩形 tunnel 保持室内通道轮廓，再用多层 Voronoi 材质生成蓝色蜂巢/线路光纹；raymarch 命中后只用简化双向光照、距离雾、曝光压缩和 gamma，就得到类似“服务器洞穴”的高科技空间。 在学习地图里，它是“分形结构如何服务场景语义”的案例。它说明分形不一定只是抽象图案，也可以被限制在 tunnel 中，成为建筑或科幻室内的表面语言。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading。 - GLSL 行数：171 - GLSL 字节数：3434 - 主要函数名：ao, camera, hash, mainImage, map, march, material, noise, normal, path, voronoi - bufferReads: 0 - textureSamples: 0 - loops: 7 - noiseMentions: 10 - raymarchMentions: 2 - sdfMentions: 9 - lightingMentions: 2 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 ao、camera、hash、mainImage、map、march 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号…
+map(vec3 p) 同时做分形几何和通道边界。开头把点放入齐次坐标： 然后做 6 次空间折叠和反演式缩放： fract 把空间周期折回单元，-1..1 重映射让它围绕原点重复，q/dot(q,q) 类似球面反演，会把空间压成 Apollonian 风格的细碎结构。q.w 累计缩放，最后 0.25*abs(q.y)/q.w 近似得到分形薄片距离。 通道本体是一个沿 z 方向弯曲的矩形 tunnel： path(z) 只在 x 方向摆动，制造通道横向弯曲。1.0 - max(tun.x,tun.y) 是方形通道边界，和分形薄片取 min 后，两者都可能被射线命中：通道给大结构，分形给墙面/内部细节。 march 是常规 sphere tracing 风格循环： 步长乘 0.75 比标准 t += d 更保守，适合这种不严格 SDF 的折叠距离。 材质 material(p) 是另一个重点。它做 4 层频率递增的 3D Voronoi： 从第二层开始还会采样一个随时间移动的低频 Voronoi v2，用 pow(va*(0.5+vb),4.0) 强化交界线，产生电路/蜂巢发光条纹。最终颜色是： 蓝通道指数最低，所以最容易亮；红通道指数最高，只在极亮处出现。这就是整体蓝色冷光的来源。 光照很简化。相机沿通道前进，key light 在相机前方，正反两个方向各打一层漫反射，再乘 material(pos)。最后 mix(col, vec3(0), 1.0 - exp(-0.6*i)) 做距离黑雾，1-exp(-0.5*col) 做曝光压缩，gamma 校正输出。
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；空间重复、镜像、折叠与分形距离估计：学习少量公式如何通过坐标变换放大成复杂结构。；技术实现/几何生成/SDF_Raymarching
+分形折叠可以被放进建筑通道里，用来制造高密度科幻细节。；不严格 SDF 的 fractal distance 适合用小于 1 的步长系数保守前进。；多层 Voronoi 差值 F2-F1 很适合做蜂巢、裂纹、线路和能量脉络。；用不同指数映射 RGB，可以让同一标量材质自然偏向蓝光或红光。；标题语义不一定来自真实模型，材质语言也可以暗示“服务器/数据/电路”。
 
 **学习动作**
 
@@ -2865,17 +2865,13 @@ Server Room 是一个分形结构或迭代形体效果。代码结构属于 sing
 
 **对照阅读**
 
-#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#66 Taste of Noise 7 / 有机噪声形态实验、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...
+#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000125-MdySzc-Server_Room/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 ao、camera、hash、mainImage、map、march 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/分形_空间折叠 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 几何不是现实服务器机柜，若要做真实机房还需要模块化 box/线缆/灯条结构。
+- map 不是严格 SDF，局部薄片可能需要更小步长才能稳定。
+- 材质和几何都由同一位置驱动，缺少明确的物体分区和材质 ID。
 
 ### #880 fractal pulse / 分形结构或迭代形体效果
 
@@ -3303,7 +3299,7 @@ Image pass 只负责显示 Buffer A。Common 放 hash、平滑最小值和旋转
 
 **对照阅读**
 
-#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#857 Server Room / 分形结构或迭代形体效果、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹
+#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#857 Server Room / 无贴图的分形科幻通道 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹
 
 **边界与注意**
 
@@ -3573,7 +3569,7 @@ Mycorrhizae [294] 是一个以程序几何为核心的三维 shader。代码结�
 
 **对照阅读**
 
-#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#857 Server Room / 分形结构或迭代形体效果、#691 Impossible Ring / 极简不可能环 raymarch shader、#455 Warp speed / 极简的 warp speed shader
+#915 HardSurface Sphere [2] / 把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader、#857 Server Room / 无贴图的分形科幻通道 shader、#691 Impossible Ring / 极简不可能环 raymarch shader、#455 Warp speed / 极简的 warp speed shader
 
 **边界与注意**
 
