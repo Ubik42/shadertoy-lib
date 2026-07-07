@@ -38,7 +38,7 @@
 | 32 | Zippy Zaps [394 Chars] / 394 字符级别的压缩闪电 shader | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 4 | case-study | 80 | [doc](../../deep-generated/shaders/XXyGzh-Zippy_Zaps_394_Chars_.md) |
 | 33 | spilled / 用反馈纹理做出的快速黏稠流体 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 86 | [doc](../../deep-generated/shaders/MsGSRd-spilled.md) |
 | 34 | GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集 | 坐标系统、时间驱动与调色 | 1 | tutorial | 99 | [doc](../../deep-generated/shaders/Md23DV-GLSL_2D_Tutorials.md) |
-| 35 | Paint streams / 像素粒子追踪的保守流体/颜料流 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 83 | [doc](../../deep-generated/shaders/WtfyDj-Paint_streams.md) |
+| 35 | Paint streams / 像素粒子追踪的保守颜料流 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 83 | [doc](../../deep-generated/shaders/WtfyDj-Paint_streams.md) |
 | 36 | [SH17C] Physically Based Shading / 完整的 PBR 教学 shader/课件 | PBR、BRDF、粗糙度与金属度 | 3 | tutorial | 100 | [doc](../../deep-generated/shaders/4sSfzK-_SH17C_Physically_Based_Shading.md) |
 | 37 | Sirenian Dawn / 程序化外星黎明地形 shader | 地形、山谷、沙漠与自然场景 | 4 | core | 88 | [doc](../../deep-generated/shaders/XsyGWV-Sirenian_Dawn.md) |
 | 38 | Simplicity Galaxy / 音乐响应的分形星云 shader | 星空、星云、行星与宇宙尺度 | 3 | core | 84 | [doc](../../deep-generated/shaders/MslGWN-Simplicity_Galaxy.md) |

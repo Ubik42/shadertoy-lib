@@ -18,7 +18,7 @@ Topics: `shader-fundamentals`, `procedural-noise`, `postprocessing`
 | Shader | 中文副标题 | ID | Author | Likes | Doc | Why read |
 |---|---|---|---|---:|---|---|
 | Rainforest | 程序化山地雨林渲染器 | `4ttSWf` | iq | 1336 | [doc](../deep-generated/shaders/4ttSWf-Rainforest.md) | 一个程序化山地雨林渲染器。它用 fbm 高度场塑造山谷和崖壁，用椭球 SDF 加噪声伪装远景树冠，用解析导数计算地形和云的法线，再通过云影、雾、调色和上一帧重投影形成稳定的摄影感画面。它不是多 pass 分层画山和树，而是一个大 Buffer pass... |
-| Heartfelt | 屏幕空间雨窗 shader | `ltffzl` | BigWings | 1086 | [doc](../deep-generated/shaders/ltffzl-Heartfelt.md) | 一个屏幕空间雨窗 shader。它用多层 hash 驱动的水滴场模拟静态小水珠、滑落大水滴和拖尾，再用这些水滴产生的法线扰动去折射模糊背景纹理。视觉重点是玻璃上的雨滴、雾化背景和悲伤音乐氛围；技术重点是 2D 程序水滴、折射采样和后处理。 |
+| Heartfelt | 屏幕空间雨窗 shader | `ltffzl` | BigWings | 1086 | [doc](../deep-generated/shaders/ltffzl-Heartfelt.md) | 一个屏幕空间雨窗 shader。它用 hash 网格生成静态小水珠，用带随机相位和竖向形波的 DropLayer2 生成滑落大水滴和拖尾，再把合成出的水滴高度场转成法线，扰动背景纹理采样坐标，并用 textureLod 控制雾化玻璃的焦距。HAS_HEA... |
 | Selfie Girl | 复杂的程序化角色 SDF shader | `WsSBzh` | iq | 649 | [doc](../deep-generated/shaders/WsSBzh-Selfie_Girl.md) | 一个复杂的程序化角色 SDF shader。它用大量解析距离函数和 Bezier/segment 结构建出自拍女孩、头发、帽衫、脸部细节和动画表情；背景 pass 独立 raymarch 森林、桥和地面，再用景深 buffer 模糊后与前景人物合成。适合... |
 | Coastal Landscape | 完全程序绘制的梵高风海岸景观 shader | `fstyD4` | bitless | 594 | [doc](../deep-generated/shaders/fstyD4-Coastal_Landscape.md) | 一个完全程序绘制的梵高风海岸景观 shader。它不用图像滤镜，而是用噪声、哈希、局部坐标网格和大量短线段 mask 直接画出旋涡太阳、云、水面、草地和树。适合学习风格化 2D 场景、程序笔触、分层绘制和调色板控制。 |
 | up in the cloud sea | 分层插画云海 shader | `Ndc3zl` | mdb | 561 | [doc](../deep-generated/shaders/Ndc3zl-up_in_the_cloud_sea.md) | 一个分层插画云海 shader。它用 fbm 生成多条水平云轮廓，通过阈值分层填色做出橙红云海，再用简单 box 几何画桥和列车，并以前景雾层制造视差和运动感。适合学习非写实云层、程序插画、有限形状绘制和 parallax layer compositing。 |
@@ -119,20 +119,20 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Topic | Count | Page |
 |---|---:|---|
 | Shader 基础与坐标系统 | 481 | [open](topics/shader-fundamentals.md) |
-| Raymarching / SDF | 786 | [open](topics/raymarching-sdf.md) |
+| Raymarching / SDF | 787 | [open](topics/raymarching-sdf.md) |
 | Procedural Noise / fBM | 527 | [open](topics/procedural-noise.md) |
 | Fractal / Folding | 180 | [open](topics/fractal-folding.md) |
 | Volumetric / Clouds / Atmosphere | 385 | [open](topics/volumetric-clouds.md) |
-| Water / Terrain / Nature | 250 | [open](topics/water-terrain-nature.md) |
-| Lighting / Materials | 768 | [open](topics/lighting-materials.md) |
+| Water / Terrain / Nature | 251 | [open](topics/water-terrain-nature.md) |
+| Lighting / Materials | 770 | [open](topics/lighting-materials.md) |
 | Path Tracing / Ray Tracing | 100 | [open](topics/path-tracing.md) |
 | Postprocess / Image Filter | 388 | [open](topics/postprocessing.md) |
 | Multi-pass / Feedback | 328 | [open](topics/multi-pass-feedback.md) |
-| Simulation / Fluid State | 183 | [open](topics/simulation-fluid.md) |
+| Simulation / Fluid State | 184 | [open](topics/simulation-fluid.md) |
 | Patterns / Geometry / Tiling | 416 | [open](topics/patterns-geometry.md) |
 | Space / Fire / Energy | 314 | [open](topics/space-energy.md) |
 | Audio / Sound | 226 | [open](topics/audio-sound.md) |
 | Interaction / Game / UI | 338 | [open](topics/interaction-game-ui.md) |
-| Texture / Media Sampling | 781 | [open](topics/texture-media.md) |
+| Texture / Media Sampling | 782 | [open](topics/texture-media.md) |
 | Optimization / Code Golf | 127 | [open](topics/optimization-code-golf.md) |
 | Visual Composition / Style | 628 | [open](topics/visual-composition.md) |

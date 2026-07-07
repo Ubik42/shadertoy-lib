@@ -168,7 +168,7 @@
 | 67 | molten bismuth / 自反馈的金属流体表面 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 86 | [doc](../../deep-generated/shaders/WdVXWy-molten_bismuth.md) |
 | 26 | Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟 | 流体、粒子、反应扩散与元胞自动机 | 5 | advanced | 86 | [doc](../../deep-generated/shaders/tsKXR3-Multiscale_MIP_Fluid.md) |
 | 54 | Lover 2 / 多 buffer 的生成式一笔画曲线 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 84 | [doc](../../deep-generated/shaders/ssjyWc-Lover_2.md) |
-| 35 | Paint streams / 像素粒子追踪的保守流体/颜料流 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 83 | [doc](../../deep-generated/shaders/WtfyDj-Paint_streams.md) |
+| 35 | Paint streams / 像素粒子追踪的保守颜料流 shader | 流体、粒子、反应扩散与元胞自动机 | 4 | advanced | 83 | [doc](../../deep-generated/shaders/WtfyDj-Paint_streams.md) |
 
 ## 5.3 音频、鼠标、键盘与交互控制
 

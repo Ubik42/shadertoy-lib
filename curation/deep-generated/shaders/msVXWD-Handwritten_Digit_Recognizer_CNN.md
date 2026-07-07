@@ -6,23 +6,52 @@ name: Handwritten Digit Recognizer CNN
 author: kishimisu
 source_url: https://www.shadertoy.com/view/msVXWD
 local_folder: assets/love-top-1000/000277-msVXWD-Handwritten_Digit_Recognizer_CNN
+thumbnail: assets/love-top-1000/000277-msVXWD-Handwritten_Digit_Recognizer_CNN/thumbnail.jpg
 render_sample: artifacts/render-samples/msVXWD-Handwritten_Digit_Recognizer_CNN.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_mnist_cnn_shader_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-截图像一个嵌在 ShaderToy 里的神经网络演示界面：右侧是用户绘制数字的黑色画布，底部显示预测数字，左侧和中间是卷积层、池化层和特征图的可视化。当前样本里预测结果显示为 `1`。
+缩略图和本地截图显示的是一个完整的手写数字识别演示界面，而不是单纯的 shader 图案。右侧是黑底输入画布，用户可以用鼠标画白色数字；左侧和中间按网络层级显示 `Convolution 1`、`Max Pooling 1`、`Convolution 2`、`Max Pooling 2`、`Fully Connected` 和 `Output Layer`。底部还有 `Prediction` 文本和输出柱状图，说明它把神经网络的中间特征和最终分类同时展示出来。
+
+这个作品最重要的学习价值是“真实前向推理被搬进了 fragment shader”。画面不是画了一张 CNN 示意图，而是在 Shadertoy 的多 pass buffer 里保存输入、卷积特征、池化结果和输出 logits，再由 Image pass 计算 softmax 和可视化。它适合归入“shader 作为通用并行计算/可视化平台”的章节。
+
+截图里的预测数字会随输入和缓冲状态变化。由于 Buffer B/C 的卷积和池化采用分帧反馈，静态截图只能代表某一帧的网络状态；要理解它，重点不在某一次预测对不对，而在它如何把 CNN 的张量和计算阶段映射到纹理区域。
 
 ## 代码理解
 
-这是一个多 pass 的交互 CNN。Buffer A 是绘图缓冲：鼠标按下时在画布区域累积白色笔迹，并在新一次点击时重置。Buffer B 做第一层卷积和最大池化，源码里直接写死多组 5x5 权重；卷积结果经过 ReLU 后写入特征图区域。
+这是 Common + Buffer A/B/C/D + Image 的交互 CNN。Common 定义了网络常量：输入是 28x28，第一层 8 个 feature map，第二层 5 个 feature map，类别数 10，并保存 MNIST 归一化用的 mean/std。源码注释写明这是一个预训练 MNIST CNN，共 2023 个可训练参数，训练准确率约 98%。这些信息决定了它是一个小而完整的分类器。
 
-Buffer C 继续执行第二层卷积/池化和全连接计算，Buffer D 保存或整理输出。Image pass 不只是显示输入，它还通过 `getExpSumAndPrediction` 对输出做 softmax 分母与 argmax，最后把各层特征图、标签和预测数字画成完整 UI。换句话说，这不是“模拟 CNN 的图”，而是在 fragment shader 里实际执行一个小型前向推理。
+Buffer A 是输入绘图缓冲。鼠标按下时，它在画布区域附近用平滑圆形笔刷累积白色笔迹；新一次点击会清掉旧输入。这个 pass 把“交互绘制”转成后续网络可以读取的 28x28 灰度图。
+
+Buffer B 负责第一层卷积和第一层最大池化。源码把 5x5 卷积核权重硬编码在 shader 里，并按屏幕坐标把不同 feature map 放在不同区域。卷积输出经过 ReLU。由于同一个 pass 还要基于上一帧结果做 max pooling，作者采用两帧处理：先写卷积图，下一帧再从 `iChannel1` 读取卷积图，取 2x2 最大值得到 8x12x12 的池化特征。Buffer B 还会在右侧把 28x28 input layer 像素化显示出来。
+
+Buffer C 做第二层卷积和第二层最大池化。它从 Buffer B 读取 8 个 12x12 的 pooled feature map，再用硬编码权重生成 5 个 8x8 卷积特征，随后用同样的反馈方式池化为 5x4x4。这里能看到 shader 与深度学习框架的最大差异：没有动态张量、没有矩阵库、没有循环抽象，网络拓扑直接被写成坐标区域和硬编码表达式。
+
+Buffer D 是全连接输出层。它读取 Buffer C 中 5x4x4 共 80 个特征，对每个类别计算硬编码权重和 bias 的线性组合，写出 10 个 logits。Image pass 再读取这些 logits，用 `getExpSumAndPrediction` 计算 softmax 分母、每类概率和 argmax，并把输出柱状图、预测数字、层名称、边框和特征图面板画出来。
+
+所以这个 shader 有两条并行价值线：计算线是 MNIST CNN 的前向推理；展示线是把每一层中间张量变成可以观察的 UI。它尤其适合说明 Shadertoy 多 pass 不只服务图形特效，也可以服务小规模 GPGPU 教学。
 
 ## 重写简介
 
-一个把手写数字识别 CNN 搬进 Shadertoy 的交互 shader。它用多个缓冲分别保存输入笔迹、卷积特征、池化结果和输出概率，在 GLSL 中硬编码网络权重并完成前向推理，同时把中间特征图可视化出来。
+一个把手写数字识别 CNN 搬进 Shadertoy 的交互 shader。Buffer A 累积鼠标绘制的 28x28 输入，Buffer B 用硬编码 5x5 权重执行第一层卷积和最大池化，Buffer C 执行第二层卷积和最大池化，Buffer D 把 80 个特征接入 10 类全连接输出，Image pass 计算 softmax、argmax，并把输入层、卷积层、池化层、全连接层、输出概率和预测结果画成一个可交互的网络可视化界面。
+
+在学习地图里，它不是用来学习漂亮材质，而是用来理解“纹理作为张量存储”“fragment shader 作为并行计算 kernel”“多 pass 作为计算图阶段”的案例。它和流体反馈 shader 属于同一类底层能力：都在用 buffer 保存状态，只是一个保存物理场，一个保存神经网络特征图。
+
+## 教学拆解
+
+建议按六层阅读：
+
+1. 先读 Common 的常量。输入分辨率、feature map 数量、类别数和归一化参数决定了所有 buffer 的空间布局。
+2. 再读 Buffer A。它是最容易理解的状态 buffer：鼠标笔迹如何累积、如何重置、如何变成 28x28 输入。
+3. 再读 Buffer B 的输入采样和第一层卷积。重点看 `(val-mean)/std` 归一化、硬编码 5x5 权重、ReLU，以及不同 feature map 如何映射到屏幕坐标。
+4. 然后读 Buffer B 的 pooling 分支。它从上一帧读取卷积结果做 2x2 max pooling，体现了 Shadertoy 里用反馈 pass 拆计算阶段的方式。
+5. 再读 Buffer C 和 Buffer D。第二层卷积/池化把特征压缩到 5x4x4，全连接层把 80 个特征转成 10 个类别 logits。
+6. 最后读 Image。`getExpSumAndPrediction` 负责 softmax 与预测，`displayFeatureMaps` 和文字绘制负责把张量解释给人看。
+
+练习时可以先把 Image 里的某个 feature map 放大显示，再改输入数字观察第一层边缘特征和第二层组合特征如何变化。更进一步，可以把某一类输出的权重置零，观察 softmax 柱状图和预测如何变化。
 
 ## 可复用技巧
 
@@ -30,10 +59,13 @@ Buffer C 继续执行第二层卷积/池化和全连接计算，Buffer D 保存�
 - 简单 CNN 的权重可以直接硬编码在 shader 中，适合教学和可视化。
 - 用 Buffer A 累积鼠标输入，可以做手写板、涂鸦、粒子编辑器等交互状态。
 - 显示中间特征图比只显示最终预测更适合讲解模型如何工作。
+- 反馈 buffer 可以把同一 pass 分成“先写卷积、后读池化”的两帧计算流程。
+- Shadertoy 的 UI 绘制能力可以把计算结果包装成教学仪表盘，而不只是输出最终颜色。
 
 ## 局限
 
 - 网络规模很小，权重固定，不适合扩展成通用深度学习运行时。
 - 输入区域和特征图布局强依赖屏幕坐标。
 - 它适合教学演示，不适合作为可靠的生产级数字识别器。
-
+- 卷积和池化依赖多帧反馈，截图可能落在中间状态，复核时最好观察连续帧。
+- 硬编码权重让案例可在 ShaderToy 独立运行，但维护和替换模型成本很高。

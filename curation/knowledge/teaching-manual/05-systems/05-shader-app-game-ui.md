@@ -84,11 +84,11 @@
 | 技术实现/音视频与输入/纹理采样 | 32 |
 | 技术实现/状态与模拟/多 Pass 管线 | 29 |
 | 技术实现/音视频与输入/鼠标 | 26 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 24 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 25 |
 | 技术实现/状态与模拟/反馈 Buffer | 22 |
 | 技术实现/音视频与输入/键盘 | 21 |
 | 技术实现/音视频与输入/音乐 FFT | 17 |
-| 技术实现/程序信号/Hash_随机 | 15 |
+| 技术实现/程序信号/Hash_随机 | 16 |
 
 ## 技术簇与合并阅读
 
@@ -1053,21 +1053,21 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 - 深读：[doc](../../../deep-generated/shaders/msVXWD-Handwritten_Digit_Recognizer_CNN.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mnist_cnn_shader_deep）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、鼠标、纹理采样、可完整预览、依赖外部媒体、依赖键盘_鼠标交互、多 Pass 管线
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 9，texture 1；预览 完整可预览
 
 **为什么读它**
 
-一个把手写数字识别 CNN 搬进 Shadertoy 的交互 shader。它用多个缓冲分别保存输入笔迹、卷积特征、池化结果和输出概率，在 GLSL 中硬编码网络权重并完成前向推理，同时把中间特征图可视化出来。
+一个把手写数字识别 CNN 搬进 Shadertoy 的交互 shader。Buffer A 累积鼠标绘制的 28x28 输入，Buffer B 用硬编码 5x5 权重执行第一层卷积和最大池化，Buffer C 执行第二层卷积和最大池化，Buffer D 把 80 个特征接入 10 类全连接输出，Image pass 计算 softmax、argmax，并把输入层、卷积层、池化层、全连接层、输出概率和预测结果画成一个可交互的网络可视化界面。 在学习地图里，它不是用来学习漂亮材质，而是用来理解“纹理作为张量存储”“fragment shader 作为并行计算 kernel”“多 pass 作为计算图阶段”的案例。它和流体反馈 shader 属于同一类底层能力：都在用 buffer 保存状态，只是一个保存物理场，一个保存神经网络特征图。
 
 **做法拆解**
 
-这是一个多 pass 的交互 CNN。Buffer A 是绘图缓冲：鼠标按下时在画布区域累积白色笔迹，并在新一次点击时重置。Buffer B 做第一层卷积和最大池化，源码里直接写死多组 5x5 权重；卷积结果经过 ReLU 后写入特征图区域。 Buffer C 继续执行第二层卷积/池化和全连接计算，Buffer D 保存或整理输出。Image pass 不只是显示输入，它还通过 getExpSumAndPrediction 对输出做 softmax 分母与 argmax，最后把各层特征图、标签和预测数字画成完整 UI。换句话说，这不是“模拟 CNN 的图”，而是在 fragment shader 里实际执行一个小型前向推理。
+这是 Common + Buffer A/B/C/D + Image 的交互 CNN。Common 定义了网络常量：输入是 28x28，第一层 8 个 feature map，第二层 5 个 feature map，类别数 10，并保存 MNIST 归一化用的 mean/std。源码注释写明这是一个预训练 MNIST CNN，共 2023 个可训练参数，训练准确率约 98%。这些信息决定了它是一个小而完整的分类器。 Buffer A 是输入绘图缓冲。鼠标按下时，它在画布区域附近用平滑圆形笔刷累积白色笔迹；新一次点击会清掉旧输入。这个 pass 把“交互绘制”转成后续网络可以读取的 28x28 灰度图。 Buffer B 负责第一层卷积和第一层最大池化。源码把 5x5 卷积核权重硬编码在 shader 里，并按屏幕坐标把不同 feature map 放在不同区域。卷积输出经过 ReLU。由于同一个 pass 还要基于上一帧结果做 max pooling，作者采用两帧处理：先写卷积图，下一帧再从 iChannel1 读取卷积图，取 2x2 最大值得到 8x12x12 的池化特征。Buffer B 还会在右侧把 28x28 input layer 像素化显示出来。 Buffer C 做第二层卷积和第二层最大池化。它从 Buffer B 读取 8 个 12x12 的 pooled feature map，再用硬编码权重生成 5 个 8x8 卷积特征，随后用同样的反馈方式池化为 5x4x4。这里能看到 shader 与深度学习框架的最大差异：没有动态张量、没有矩阵库、没有循环抽象，网络拓扑直接被写成坐标区域和硬编码表达式。 …
 
 **独特亮点**
 
-多 pass 可以把屏幕纹理当成小型张量存储，用像素区域划分网络层。；简单 CNN 的权重可以直接硬编码在 shader 中，适合教学和可视化。；用 Buffer A 累积鼠标输入，可以做手写板、涂鸦、粒子编辑器等交互状态。；显示中间特征图比只显示最终预测更适合讲解模型如何工作。
+多 pass 可以把屏幕纹理当成小型张量存储，用像素区域划分网络层。；简单 CNN 的权重可以直接硬编码在 shader 中，适合教学和可视化。；用 Buffer A 累积鼠标输入，可以做手写板、涂鸦、粒子编辑器等交互状态。；显示中间特征图比只显示最终预测更适合讲解模型如何工作。；反馈 buffer 可以把同一 pass 分成“先写卷积、后读池化”的两帧计算流程。；Shadertoy 的 UI 绘制能力可以把计算结果包装成教学仪表盘，而不只是输出最终颜色。
 
 **学习动作**
 
@@ -1077,7 +1077,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 
 **对照阅读**
 
-#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...
+#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架、#723 Procedural Swords / 完整的像素剑生成管线、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...
 
 **边界与注意**
 
@@ -2005,7 +2005,7 @@ Pangram 是一个文字、UI 或交互游戏类 shader。代码结构属于 sing
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 88
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_bricks_game_state_sdf_deep）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、2D SDF 图形、键盘、鼠标、音乐 FFT、Bloom_Glow
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、2D SDF 图形、键盘、鼠标、音乐 FFT
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1，musicstream 1；预览 媒体缺失
 
 **为什么读它**

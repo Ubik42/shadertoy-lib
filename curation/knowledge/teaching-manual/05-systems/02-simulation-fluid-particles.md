@@ -2345,27 +2345,27 @@ Common 定义 texture 访问宏 A/B/C/D、高斯核 G1/G2、heart 目标函数�
 - 多 buffer 反馈和键盘 reset 使复现比单 pass 复杂。
 - 线条可能交叉，作者描述里也提到仍有 crossings。
 
-### #35 Paint streams / 像素粒子追踪的保守流体/颜料流 shader
+### #35 Paint streams / 像素粒子追踪的保守颜料流 shader
 
 - 原站：https://www.shadertoy.com/view/WtfyDj
 - 深读：[doc](../../../deep-generated/shaders/WtfyDj-Paint_streams.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 83
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_conservative_paint_streams_deep）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、麦克风_摄像头、鼠标、Hash_随机、Voronoi_Cellular、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 6；预览 完整可预览
 
 **为什么读它**
 
-一个像素粒子追踪的保守流体/颜料流 shader。每个像素存一个虚拟粒子的位置、速度和质量颜色，通过邻域 reintegration 与 simulation 在反馈 buffer 中推进，再把密度场着色成橙蓝颜料流。适合学习 GPU 上的粒子元胞自动机、状态打包、守恒式 advection 和流体可视化。
+一个像素粒子追踪的保守颜料流 shader。它把每个像素当作一个 virtual particle 的存储槽，用 encode / decode 在 RGBA buffer 里保存粒子局部位置、速度、质量和颜色身份；Buffer A 通过邻域 reintegration 把移动后的粒子贡献重新分配回网格，Buffer B 根据压力、重力、鼠标和边界推进速度并持续注入两股颜料，Buffer C 把粒子卷积成密度场，Image 再从密度梯度生成法线、高光、半透明和橙蓝混色。 在学习地图里，它应当放在“反馈模拟中的守恒式输运”分支。它比普通 reaction-diffusion 或噪声流线更接近一个可解释的模拟器：状态是什么、如何移动、如何守恒、如何渲染，都能在 pass 边界上看清楚。
 
 **做法拆解**
 
-这是 Common + Buffer A/B/C + Image 的粒子/元胞自动机式流体。作者描述为 cellular automaton particle tracking，用每个像素保存一个 virtual particle。 Common 定义 particle 结构：位置 X、速度 V、质量/颜色 M。因为 buffer 通道有限，encode/decode 把二维向量打包进 float；saveParticle 和 getParticle 负责状态存取。Reintegration 从邻域粒子的更新后分布中重新积分当前像素状态，Simulation 根据邻域密度、压力 Pf、边界法线和鼠标输入更新粒子。 Buffer A 做 reintegration 和初始随机粒子场；Buffer B 做 simulation，并在左右上方注入两股不同颜色/方向的流；Buffer C 把粒子分布渲染成密度场；Image 根据密度、梯度、边界和色相混合做最终着色。截图里两条弯曲笔触正是两个注入口的早期轨迹。
+这是 Common + Buffer A/B/C + Image 的保守粒子流体。作者把思路描述为 cellular automaton particle tracking：每个像素不是只存颜色，而是存一个 particle，包含局部位置 X、速度 V、质量/颜色 M。由于 Shadertoy buffer 只有 RGBA，Common 里用 encode / decode 把二维向量打包进 float，再由 getParticle / saveParticle 统一读写状态。 Common 是最重要的文件。particle 的 M.x 表示密度/质量，M.y 表示颜色混合标量。Pf(vec2 rho) 给出压力函数，border(p) 和 bN(p) 定义边界与边界法线，distribution 计算一个粒子分布方块和当前像素的覆盖关系。它们共同构成了一个小型粒子模拟框架。 Reintegration 是这个 shader 最值得学的部分。它会遍历周围 5x5 邻域，读取邻居粒子，把邻居粒子按速度推进到新位置，然后看它的分布是否覆盖当前像素。如果覆盖，就把它的质量、速度、位置和颜色按权重累积到当前像素。这个过程相当于把粒子移动后的贡献重新积分回规则网格，目标是尽量守恒，避免普通 advection 那种越采样越糊、越漏质量的问题。 Simulation 负责速度更新。它同样读邻域粒子，根据密度和压力函数计算近似压力力，再加入重力、鼠标拖拽和边界碰撞。边界不是简单 clamp，而是用 border 的法线做反弹/滑动处理，让颜料可以沿边缘堆积或被挡住。 Buffer A 调 Reintegration，把上一阶段的…
 
 **独特亮点**
 
-用 encode/decode 把粒子位置和速度塞进 RGBA float buffer。；每个像素一粒子，可以把粒子系统和屏幕网格合并。；注入口只需在模拟 pass 中覆盖局部状态，就能持续产生流。；渲染 pass 单独从密度梯度做法线/高光，模拟和视觉可以解耦。
+用 encode/decode 把粒子位置和速度塞进 RGBA float buffer。；每个像素一粒子，可以把粒子系统和屏幕网格合并。；注入口只需在模拟 pass 中覆盖局部状态，就能持续产生流。；渲染 pass 单独从密度梯度做法线/高光，模拟和视觉可以解耦。；通过 reintegration 把移动后的粒子贡献重新投回网格，比简单颜色回溯更适合表现带质量感的颜料。；颜色可以作为粒子属性随流体一起输运，再在渲染阶段混合成可见材质。
 
 **学习动作**
 
@@ -2375,7 +2375,7 @@ Common 定义 texture 访问宏 A/B/C/D、高斯核 G1/G2、heart 目标函数�
 
 **对照阅读**
 
-#215 Multistep Fluid Simulation / 多步二维不可压流体模拟 shader、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#348 Emergence of life / 粒子-流体-黏菌混合的多 buffer 生命涌现模拟、#264 Fluid Mosaic / 流体驱动的自修复 Voronoi 粒子 shader
+#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#348 Emergence of life / 粒子-流体-黏菌混合的多 buffer 生命涌现模拟、#140 curtain and ball / 多 buffer 布料物理实验、#383 single pass CFD / 这是一个单 buffer 的二维流体近似
 
 **边界与注意**
 

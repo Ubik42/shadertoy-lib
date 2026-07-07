@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T14:08:22.325Z",
+  "generated_at": "2026-07-07T14:12:44.367Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -949,11 +949,13 @@
       "likes": 1086,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
+        "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
-        "patterns-geometry",
+        "simulation-fluid",
         "audio-sound",
         "interaction-game-ui",
         "texture-media"
@@ -973,11 +975,12 @@
       "difficulty": 3,
       "role": "core",
       "priority": 93,
-      "why_learn": "一个屏幕空间雨窗 shader。它用多层 hash 驱动的水滴场模拟静态小水珠、滑落大水滴和拖尾，再用这些水滴产生的法线扰动去折射模糊背景纹理。视觉重点是玻璃上的雨滴、雾化背景和悲伤音乐氛围；技术重点是 2D 程序水滴、折射采样和后处理。",
+      "why_learn": "一个屏幕空间雨窗 shader。它用 hash 网格生成静态小水珠，用带随机相位和竖向形波的 DropLayer2 生成滑落大水滴和拖尾，再把合成出的水滴高度场转成法线，扰动背景纹理采样坐标，并用 textureLod 控制雾化玻璃的焦距。HAS_HEART 分支进一步用程序心形场控制雨量、模糊和时间节奏，让技术性的雨滴折射变成带叙事感的“悲伤雨窗”。 在…",
       "key_takeaways": [
         "水滴可以作为 2D height field，而不需要真的建模。",
         "多层不同速度/尺度的 drops 能同时表现水珠和滑落痕迹。",
-        "用 mip/focus 控制背景模糊，再用法线偏移制造折射。"
+        "用 mip/focus 控制背景模糊，再用法线偏移制造折射。",
+        "拖尾不只是透明度痕迹，也可以参与降低背景模糊，表现雨水擦开雾化玻璃。"
       ],
       "prerequisites": [
         "相机射线",
@@ -1073,7 +1076,7 @@
         "manual_reasons": [
           "雨滴 height field、背景模糊和折射采样的屏幕空间案例"
         ],
-        "summary_excerpt": "一个屏幕空间雨窗 shader。它用多层 hash 驱动的水滴场模拟静态小水珠、滑落大水滴和拖尾，再用这些水滴产生的法线扰动去折射模糊背景纹理。视觉重点是玻璃上的雨滴、雾化背景和悲伤音乐氛围；技术重点是 2D 程序水滴、折射采样和后处理。"
+        "summary_excerpt": "一个屏幕空间雨窗 shader。它用 hash 网格生成静态小水珠，用带随机相位和竖向形波的 DropLayer2 生成滑落大水滴和拖尾，再把合成出的水滴高度场转成法线，扰动背景纹理采样坐标，并用 textureLod 控制雾化玻璃的焦距。HAS_HEART 分支进一步用程序心形场控制雨量、模糊和时间节奏，让技术性的雨滴折射变成带叙事感的“悲伤雨窗”。 在学习地图里，它是学习程序水滴最好的入口之一：代码规模不大，层次清楚，效果直接，而且它把“水滴形状”“水滴轨迹”“折射法线”“背景焦距”“情绪后处理”拆成了容易单独观察的模块。"
       }
     },
     {
@@ -4566,14 +4569,16 @@
       "sequence": 35,
       "id": "WtfyDj",
       "name": "Paint streams",
-      "zh_subtitle": "像素粒子追踪的保守流体/颜料流 shader",
+      "zh_subtitle": "像素粒子追踪的保守颜料流 shader",
       "author": "michael0884",
       "source_url": "https://www.shadertoy.com/view/WtfyDj",
       "document_path": "curation/deep-generated/shaders/WtfyDj-Paint_streams.md",
       "likes": 621,
       "topics": [
+        "lighting-materials",
         "multi-pass-feedback",
-        "simulation-fluid"
+        "simulation-fluid",
+        "texture-media"
       ],
       "primary_chapter": "systems.simulation-fluid-particles",
       "primary_chapter_title": "流体、粒子、反应扩散与元胞自动机",
@@ -4588,7 +4593,7 @@
       "difficulty": 4,
       "role": "advanced",
       "priority": 83,
-      "why_learn": "一个像素粒子追踪的保守流体/颜料流 shader。每个像素存一个虚拟粒子的位置、速度和质量颜色，通过邻域 reintegration 与 simulation 在反馈 buffer 中推进，再把密度场着色成橙蓝颜料流。适合学习 GPU 上的粒子元胞自动机、状态打包、守恒式 advection 和流体可视化。",
+      "why_learn": "一个像素粒子追踪的保守颜料流 shader。它把每个像素当作一个 virtual particle 的存储槽，用 encode / decode 在 RGBA buffer 里保存粒子局部位置、速度、质量和颜色身份；Buffer A 通过邻域 reintegration 把移动后的粒子贡献重新分配回网格，Buffer B 根据压力、重力、鼠标和边界推进速度…",
       "key_takeaways": [
         "用 encode/decode 把粒子位置和速度塞进 RGBA float buffer。",
         "每个像素一粒子，可以把粒子系统和屏幕网格合并。",
@@ -4689,7 +4694,7 @@
         "manual_reasons": [
           "像素粒子、状态打包、守恒式 advection 和颜料流可视化"
         ],
-        "summary_excerpt": "一个像素粒子追踪的保守流体/颜料流 shader。每个像素存一个虚拟粒子的位置、速度和质量颜色，通过邻域 reintegration 与 simulation 在反馈 buffer 中推进，再把密度场着色成橙蓝颜料流。适合学习 GPU 上的粒子元胞自动机、状态打包、守恒式 advection 和流体可视化。"
+        "summary_excerpt": "一个像素粒子追踪的保守颜料流 shader。它把每个像素当作一个 virtual particle 的存储槽，用 encode / decode 在 RGBA buffer 里保存粒子局部位置、速度、质量和颜色身份；Buffer A 通过邻域 reintegration 把移动后的粒子贡献重新分配回网格，Buffer B 根据压力、重力、鼠标和边界推进速度并持续注入两股颜料，Buffer C 把粒子卷积成密度场，Image 再从密度梯度生成法线、高光、半透明和橙蓝混色。 在学习地图里，它应当放在“反馈模拟中的守恒式输运”分支。它比普通 reaction-diffusion 或噪声流线更接近一个可解释的模拟器：状态是什么、如何移动、如何守恒、如何渲染，都能在 pass 边界上看清楚。"
       }
     },
     {
@@ -9443,15 +9448,18 @@
         "写一个小型文字渲染",
         "用 buffer 存一个菜单状态"
       ],
-      "visual_category": "主分类/UI_游戏_教学/小游戏",
+      "visual_category": "主分类/UI_游戏_教学/字体_文字",
       "technique_paths": [
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/2D SDF 图形",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/音乐 FFT",
-        "技术实现/后处理/Bloom_Glow",
+        "技术实现/程序信号/Hash_随机",
+        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
@@ -21458,7 +21466,8 @@
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/缺失媒体资源",
-        "技术实现/状态与模拟/多 Pass 管线"
+        "技术实现/状态与模拟/多 Pass 管线",
+        "技术实现/状态与模拟/时间累积"
       ],
       "preview_capability": "missing-media",
       "review_status": "manual_deep_read",
@@ -21468,6 +21477,11 @@
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -21518,11 +21532,6 @@
             "chapter": "geometry.space-repetition-folding",
             "score": 18,
             "reason": "分形/折叠 topic"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 8,
-            "reason": "重复几何 topic"
           }
         ],
         "manual_reasons": [
@@ -21597,7 +21606,6 @@
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
@@ -24516,8 +24524,10 @@
       "likes": 277,
       "topics": [
         "shader-fundamentals",
+        "lighting-materials",
         "multi-pass-feedback",
         "simulation-fluid",
+        "patterns-geometry",
         "interaction-game-ui",
         "texture-media"
       ],
@@ -24536,7 +24546,7 @@
       "difficulty": 5,
       "role": "reference",
       "priority": 92,
-      "why_learn": "一个把手写数字识别 CNN 搬进 Shadertoy 的交互 shader。它用多个缓冲分别保存输入笔迹、卷积特征、池化结果和输出概率，在 GLSL 中硬编码网络权重并完成前向推理，同时把中间特征图可视化出来。",
+      "why_learn": "一个把手写数字识别 CNN 搬进 Shadertoy 的交互 shader。Buffer A 累积鼠标绘制的 28x28 输入，Buffer B 用硬编码 5x5 权重执行第一层卷积和最大池化，Buffer C 执行第二层卷积和最大池化，Buffer D 把 80 个特征接入 10 类全连接输出，Image pass 计算 softmax、argmax，并…",
       "key_takeaways": [
         "多 pass 可以把屏幕纹理当成小型张量存储，用像素区域划分网络层。",
         "简单 CNN 的权重可以直接硬编码在 shader 中，适合教学和可视化。",
@@ -24632,7 +24642,7 @@
           "Shadertoy 内 CNN 手写数字识别",
           "绘图输入、卷积/池化/全连接前向推理和特征图 UI 是 shader 应用范例"
         ],
-        "summary_excerpt": "一个把手写数字识别 CNN 搬进 Shadertoy 的交互 shader。它用多个缓冲分别保存输入笔迹、卷积特征、池化结果和输出概率，在 GLSL 中硬编码网络权重并完成前向推理，同时把中间特征图可视化出来。"
+        "summary_excerpt": "一个把手写数字识别 CNN 搬进 Shadertoy 的交互 shader。Buffer A 累积鼠标绘制的 28x28 输入，Buffer B 用硬编码 5x5 权重执行第一层卷积和最大池化，Buffer C 执行第二层卷积和最大池化，Buffer D 把 80 个特征接入 10 类全连接输出，Image pass 计算 softmax、argmax，并把输入层、卷积层、池化层、全连接层、输出概率和预测结果画成一个可交互的网络可视化界面。 在学习地图里，它不是用来学习漂亮材质，而是用来理解“纹理作为张量存储”“fragment shader 作为并行计算 kernel”“多 pass 作为计算图阶段”的案例。它和流体反馈 shader 属于同一类底层能力：都在用 buffer 保存状态，只是一个保存物理场，…"
       }
     },
     {

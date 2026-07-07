@@ -55,7 +55,7 @@
       "reviewed_code_preview_failed_restricted": 1,
       "reviewed_code_preview_limited": 7,
       "reviewed_code_render_input_limited": 1,
-      "reviewed_visual_and_code": 550,
+      "reviewed_visual_and_code": 547,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_industrial_voronoi": 1,
       "reviewed_visual_and_code_abstract_vortex_restricted": 1,
@@ -96,6 +96,7 @@
       "reviewed_visual_and_code_cloudy_tunnel_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_codegolf_dust_volume_deep": 1,
       "reviewed_visual_and_code_codegolf_waveform": 1,
+      "reviewed_visual_and_code_conservative_paint_streams_deep": 1,
       "reviewed_visual_and_code_contra_sprite_game": 1,
       "reviewed_visual_and_code_cool_lake_refraction": 1,
       "reviewed_visual_and_code_coord_system_intersection_mit": 1,
@@ -133,6 +134,7 @@
       "reviewed_visual_and_code_glowing_offset_triangles": 1,
       "reviewed_visual_and_code_grid_lanterns_restricted": 1,
       "reviewed_visual_and_code_grid_traversal": 1,
+      "reviewed_visual_and_code_heartfelt_rain_window_deep": 1,
       "reviewed_visual_and_code_heightfield_traversal": 1,
       "reviewed_visual_and_code_hexagold_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_humanimation_mocap_feedback": 1,
@@ -160,6 +162,7 @@
       "reviewed_visual_and_code_mit": 18,
       "reviewed_visual_and_code_mit_component": 1,
       "reviewed_visual_and_code_mit_noise_reference": 1,
+      "reviewed_visual_and_code_mnist_cnn_shader_deep": 1,
       "reviewed_visual_and_code_multipass_mesh_animation": 1,
       "reviewed_visual_and_code_multiscale_mip_fluid": 1,
       "reviewed_visual_and_code_music_ribbons": 1,
@@ -297,7 +300,7 @@
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 786
+        "count": 787
       },
       {
         "id": "procedural-noise",
@@ -317,12 +320,12 @@
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 250
+        "count": 251
       },
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 768
+        "count": 770
       },
       {
         "id": "path-tracing",
@@ -342,7 +345,7 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 183
+        "count": 184
       },
       {
         "id": "patterns-geometry",
@@ -367,7 +370,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 781
+        "count": 782
       },
       {
         "id": "optimization-code-golf",

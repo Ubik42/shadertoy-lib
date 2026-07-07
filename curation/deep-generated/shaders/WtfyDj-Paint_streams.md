@@ -6,25 +6,51 @@ name: Paint streams
 author: michael0884
 source_url: https://www.shadertoy.com/view/WtfyDj
 local_folder: assets/love-top-1000/000621-WtfyDj-Paint_streams
+thumbnail: assets/love-top-1000/000621-WtfyDj-Paint_streams/thumbnail.jpg
 render_sample: artifacts/render-samples/WtfyDj-Paint_streams.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_conservative_paint_streams_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-本地截图基本可信，但看起来像早期状态：白底上只有两条橙/蓝色弯曲颜料流。这个 shader 需要反馈推进，长时间运行后会形成更复杂的 paint streams；当前 6 秒截图足以确认颜色、笔触和边界，但不代表最终满屏发展状态。
+缩略图和本地截图都显示白色背景上的两股颜料流：一股橙色、一股蓝色，从画面上方两侧斜向注入，在重力和速度场作用下弯曲、拉长、堆积。早期帧里它像两条带高光的彩色丝带；运行更久后，这些流会继续向下游扩散、碰撞和混色，底部会出现更厚的颜料堆积。
+
+这个效果看起来像“液体绘画”，但它不是简单的贴图流动，也不是只做了颜色噪声。独特之处在于每个像素都保存一个 virtual particle，画面里的橙/蓝边界来自模拟状态的推进，而不是后期用曲线硬画出来。颜料表面有半透明、厚度感和高光，说明它把模拟和渲染拆成了两个阶段：前面先算粒子/密度，最后再把密度场转成可见的黏稠颜料。
+
+本地截图要按“反馈模拟的某一时刻”理解。它能确认注入口、颜色、笔触形态和着色方式，但不能代表系统长时间演化后的复杂结构。这个条目适合放在“反馈 buffer 里的粒子流体”章节。
 
 ## 代码理解
 
-这是 Common + Buffer A/B/C + Image 的粒子/元胞自动机式流体。作者描述为 cellular automaton particle tracking，用每个像素保存一个 virtual particle。
+这是 Common + Buffer A/B/C + Image 的保守粒子流体。作者把思路描述为 cellular automaton particle tracking：每个像素不是只存颜色，而是存一个 `particle`，包含局部位置 `X`、速度 `V`、质量/颜色 `M`。由于 Shadertoy buffer 只有 RGBA，Common 里用 `encode` / `decode` 把二维向量打包进 float，再由 `getParticle` / `saveParticle` 统一读写状态。
 
-Common 定义 `particle` 结构：位置 `X`、速度 `V`、质量/颜色 `M`。因为 buffer 通道有限，`encode`/`decode` 把二维向量打包进 float；`saveParticle` 和 `getParticle` 负责状态存取。`Reintegration` 从邻域粒子的更新后分布中重新积分当前像素状态，`Simulation` 根据邻域密度、压力 `Pf`、边界法线和鼠标输入更新粒子。
+Common 是最重要的文件。`particle` 的 `M.x` 表示密度/质量，`M.y` 表示颜色混合标量。`Pf(vec2 rho)` 给出压力函数，`border(p)` 和 `bN(p)` 定义边界与边界法线，`distribution` 计算一个粒子分布方块和当前像素的覆盖关系。它们共同构成了一个小型粒子模拟框架。
 
-Buffer A 做 reintegration 和初始随机粒子场；Buffer B 做 simulation，并在左右上方注入两股不同颜色/方向的流；Buffer C 把粒子分布渲染成密度场；Image 根据密度、梯度、边界和色相混合做最终着色。截图里两条弯曲笔触正是两个注入口的早期轨迹。
+`Reintegration` 是这个 shader 最值得学的部分。它会遍历周围 5x5 邻域，读取邻居粒子，把邻居粒子按速度推进到新位置，然后看它的分布是否覆盖当前像素。如果覆盖，就把它的质量、速度、位置和颜色按权重累积到当前像素。这个过程相当于把粒子移动后的贡献重新积分回规则网格，目标是尽量守恒，避免普通 advection 那种越采样越糊、越漏质量的问题。
+
+`Simulation` 负责速度更新。它同样读邻域粒子，根据密度和压力函数计算近似压力力，再加入重力、鼠标拖拽和边界碰撞。边界不是简单 clamp，而是用 `border` 的法线做反弹/滑动处理，让颜料可以沿边缘堆积或被挡住。
+
+Buffer A 调 `Reintegration`，把上一阶段的粒子重新分配到当前网格，并处理初始状态。Buffer B 在 Buffer A 的结果上运行 `Simulation`，并在画面上方两个区域持续注入颜料：右上注入偏蓝的流，左上注入偏橙的流，速度方向随时间轻微摆动。Buffer C 再把粒子状态卷积成密度场，输出速度、质量和颜色密度。Image pass 不再推进物理，只负责根据密度场做视觉呈现：用密度梯度估算法线，做高光、透明度、厚度和橙蓝混色。
+
+因此截图里的两条弯曲笔触不是一条曲线公式画出来的，而是“注入口写入粒子状态 -> 粒子速度/压力推进 -> reintegration 回网格 -> 密度场着色”的结果。
 
 ## 重写简介
 
-一个像素粒子追踪的保守流体/颜料流 shader。每个像素存一个虚拟粒子的位置、速度和质量颜色，通过邻域 reintegration 与 simulation 在反馈 buffer 中推进，再把密度场着色成橙蓝颜料流。适合学习 GPU 上的粒子元胞自动机、状态打包、守恒式 advection 和流体可视化。
+一个像素粒子追踪的保守颜料流 shader。它把每个像素当作一个 virtual particle 的存储槽，用 `encode` / `decode` 在 RGBA buffer 里保存粒子局部位置、速度、质量和颜色身份；Buffer A 通过邻域 reintegration 把移动后的粒子贡献重新分配回网格，Buffer B 根据压力、重力、鼠标和边界推进速度并持续注入两股颜料，Buffer C 把粒子卷积成密度场，Image 再从密度梯度生成法线、高光、半透明和橙蓝混色。
+
+在学习地图里，它应当放在“反馈模拟中的守恒式输运”分支。它比普通 reaction-diffusion 或噪声流线更接近一个可解释的模拟器：状态是什么、如何移动、如何守恒、如何渲染，都能在 pass 边界上看清楚。
+
+## 教学拆解
+
+建议按五层阅读：
+
+1. 先读 `particle`、`getParticle` 和 `saveParticle`。先弄清楚一个像素到底保存了什么，不要一上来读压力公式。
+2. 再读 `encode` / `decode`。这是 Shadertoy 里常见的“把小型结构体塞进纹理通道”的工程技巧。
+3. 再读 `Reintegration`。重点看 5x5 邻域、粒子按速度预测位置、`distribution` 覆盖计算和质量加权平均。它解释了为什么颜料能持续流动而不是每帧重新画。
+4. 再读 `Simulation` 和 Buffer B 注入口。压力、重力、边界和鼠标共同改变速度；两个 emitter 则负责源源不断地产生橙/蓝材料。
+5. 最后读 Buffer C 和 Image。模拟输出的是密度和颜色标量，最终的黏稠颜料感来自梯度法线、alpha、厚度和高光。
+
+练习时可以先只显示 `P.M.x` 观察质量密度，再显示 `P.V` 观察速度方向，最后恢复 Image 的高光着色。这样能把“模拟结构”和“漂亮材质”分开理解。
 
 ## 可复用技巧
 
@@ -32,9 +58,13 @@ Buffer A 做 reintegration 和初始随机粒子场；Buffer B 做 simulation，
 - 每个像素一粒子，可以把粒子系统和屏幕网格合并。
 - 注入口只需在模拟 pass 中覆盖局部状态，就能持续产生流。
 - 渲染 pass 单独从密度梯度做法线/高光，模拟和视觉可以解耦。
+- 通过 reintegration 把移动后的粒子贡献重新投回网格，比简单颜色回溯更适合表现带质量感的颜料。
+- 颜色可以作为粒子属性随流体一起输运，再在渲染阶段混合成可见材质。
 
 ## 局限
 
 - 需要较长反馈时间才能看到充分展开的流体结构。
 - 算法较定制，依赖固定 buffer 精度和读写顺序。
 - 当前截图只记录早期状态，后续可增加更长 settle 时间复测。
+- 物理是艺术化近似，不等同于严格 SPH 或 Navier-Stokes 教材。
+- 状态打包提升了可玩性，也提高了调试成本；中间 buffer 预览对学习很重要。

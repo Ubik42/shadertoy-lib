@@ -525,21 +525,21 @@ Crystal Drops 是一个多 pass 透明液滴光学 shader。它用 metaball SDF 
 - 深读：[doc](../../../deep-generated/shaders/ltffzl-Heartfelt.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：3 / 核心，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_heartfelt_rain_window_deep）
 - 技术标签：水体与海面、Bloom、景深、运动模糊、色调映射与风格化后期、高度场追踪、鼠标、音乐 FFT、纹理采样、Blur_Gaussian_Bokeh、Hash_随机
 - Pass/Input：pass image 1；input musicstream 2，texture 1；预览 媒体缺失
 
 **为什么读它**
 
-一个屏幕空间雨窗 shader。它用多层 hash 驱动的水滴场模拟静态小水珠、滑落大水滴和拖尾，再用这些水滴产生的法线扰动去折射模糊背景纹理。视觉重点是玻璃上的雨滴、雾化背景和悲伤音乐氛围；技术重点是 2D 程序水滴、折射采样和后处理。
+一个屏幕空间雨窗 shader。它用 hash 网格生成静态小水珠，用带随机相位和竖向形波的 DropLayer2 生成滑落大水滴和拖尾，再把合成出的水滴高度场转成法线，扰动背景纹理采样坐标，并用 textureLod 控制雾化玻璃的焦距。HAS_HEART 分支进一步用程序心形场控制雨量、模糊和时间节奏，让技术性的雨滴折射变成带叙事感的“悲伤雨窗”。 在学习地图里，它是学习程序水滴最好的入口之一：代码规模不大，层次清楚，效果直接，而且它把“水滴形状”“水滴轨迹”“折射法线”“背景焦距”“情绪后处理”拆成了容易单独观察的模块。
 
 **做法拆解**
 
-单 Image pass，输入包括 musicstream 和一张 texture。核心函数： - StaticDrops 生成固定小水滴。 - DropLayer2 生成流动大水滴和拖尾。 - Drops 合并多层雨滴。 - N13 / N14 是 hash 噪声。 主函数用雨滴法线扰动背景采样坐标，并通过 focus/mipmap 让背景变糊。水滴本身不是 3D 几何，而是屏幕空间高度/法线场造成的折射错觉。
+这是一个单 Image pass 的程序雨窗。输入里有一张背景 texture，以及两路 SoundCloud 音乐/雨声资源；不过当前 GLSL 实际只采样 iChannel0 背景图，musicstream 更像 ShaderToy 页面上的氛围资源，不是画面生成的必要输入。也就是说，视觉算法可以在本地预览里成立，缺音频主要损失情绪包装。 代码的核心是把雨滴拆成三个层次： 1. StaticDrops 生成固定在玻璃上的小水珠。它把 UV 放大到高频网格里，用 hash 给每个格子分配随机位置和淡入淡出时间，再用距离场形成圆形小滴。 2. DropLayer2 生成向下滑落的大水滴和拖尾。它把画面切成较宽的竖向 cell，让每列水滴有不同的随机相位；水滴的横向位置会随 sin(y+sin(y)) 轻微摆动，纵向位置由 Saw 形波推进。主水滴后面还有 trail 和 trailFront，用来模拟玻璃被水划开后的湿痕。 3. Drops 把静态小滴、一层正常尺度滑落滴和一层更大尺度滑落滴合并，返回两个关键信息：水滴 mask 和拖尾强度。 主函数并不直接把水滴画成白色圆点。它先从 Drops 得到一个屏幕空间高度/遮罩场，再用相邻采样估算水滴法线：正常路径会用偏移 e=.001 重新采样 Drops，由 cx-c.x、cy-c.x 得到法线方向；廉价路径则可以用 dFdx/dFdy。这个法线 n 被加到背景采样坐标上，形成玻璃折射。 模糊来自 textureLod(iChannel0, UV+n, focus)。focus 会在最大模糊和最小模糊之间变化：拖尾区域让背景像被雨水擦开，主水滴区域更接近清晰折射，未…
 
 **独特亮点**
 
-水滴可以作为 2D height field，而不需要真的建模。；多层不同速度/尺度的 drops 能同时表现水珠和滑落痕迹。；用 mip/focus 控制背景模糊，再用法线偏移制造折射。
+水滴可以作为 2D height field，而不需要真的建模。；多层不同速度/尺度的 drops 能同时表现水珠和滑落痕迹。；用 mip/focus 控制背景模糊，再用法线偏移制造折射。；拖尾不只是透明度痕迹，也可以参与降低背景模糊，表现雨水擦开雾化玻璃。；程序心形、时间 remap 和后处理配合，可以把一个材质效果扩展成叙事性 shader。
 
 **学习动作**
 
@@ -549,12 +549,12 @@ Crystal Drops 是一个多 pass 透明液滴光学 shader。它用 metaball SDF 
 
 **对照阅读**
 
-#686 Rain Screen / Rain Screen 可作为“背景纹理折射类雨窗”的最小实现、#193 Traced Tunnel / 粗糙反射方形隧道 shader、#23 Rhodium liquid carbon / demoscene 风格的液态碳/熔融金属 shader、#668 Crystal Drops / 多 pass 透明液滴光学 shader
+#686 Rain Screen / Rain Screen 可作为“背景纹理折射类雨窗”的最小实现、#23 Rhodium liquid carbon / demoscene 风格的液态碳/熔融金属 shader、#149 Spout / 折射水柱 raymarch 实验、#224 Displacement with Dispersion / 由反馈动力系统驱动的色散位移 shader
 
 **边界与注意**
 
-- 完整情绪依赖音频输入；本地截图只能验证视觉部分。
-- 背景来自纹理/媒体输入，数据库里要标注资源依赖。
+- 当前 GLSL 没有采样 musicstream，完整页面里的音乐/雨声是氛围资源，本地截图只能验证视觉部分。
+- 背景来自 2D texture，复用时要替换成自己的背景图或程序背景。
 - CC BY-NC-SA，后续用途需过滤。
 
 ### #321 Fast Thin-Film Interference / 快速薄膜干涉和色散模拟 shader
@@ -892,7 +892,7 @@ Bubble Buckey Balls 是一个以程序几何为核心的三维 shader。代码�
 
 **对照阅读**
 
-#454 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...、#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#686 Rain Screen / Rain Screen 可作为“背景纹理折射类雨窗”的最小实现、#892 Creation Stone / 透明蓝色宝石/水晶 shader
+#8 Heartfelt / 屏幕空间雨窗 shader、#454 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...、#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#686 Rain Screen / Rain Screen 可作为“背景纹理折射类雨窗”的最小实现
 
 **边界与注意**
 
@@ -1120,7 +1120,7 @@ Rain Screen 可作为“背景纹理折射类雨窗”的最小实现。复刻�
 
 **对照阅读**
 
-#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#8 Heartfelt / 屏幕空间雨窗 shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#668 Crystal Drops / 多 pass 透明液滴光学 shader
+#8 Heartfelt / 屏幕空间雨窗 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#668 Crystal Drops / 多 pass 透明液滴光学 shader
 
 **边界与注意**
 
@@ -1280,7 +1280,7 @@ Buffer A 是主要三维渲染 pass，包含 opIcosahedron、map、trace、softS
 
 **对照阅读**
 
-#193 Traced Tunnel / 粗糙反射方形隧道 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#8 Heartfelt / 屏幕空间雨窗 shader
+#193 Traced Tunnel / 粗糙反射方形隧道 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#23 Rhodium liquid carbon / demoscene 风格的液态碳/熔融金属 shader
 
 **边界与注意**
 
@@ -1356,7 +1356,7 @@ Buffer A 是主渲染。map(p) 先用 moda 对 xz 做角向重复，生成棱镜
 
 **对照阅读**
 
-#663 Cloudy crystal / CC0 云晶体 shader、#149 Spout / 折射水柱 raymarch 实验、#464 Desire Crystal / 短代码透明晶体 raymarcher、#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...
+#663 Cloudy crystal / CC0 云晶体 shader、#149 Spout / 折射水柱 raymarch 实验、#464 Desire Crystal / 短代码透明晶体 raymarcher、#8 Heartfelt / 屏幕空间雨窗 shader
 
 **边界与注意**
 
@@ -1705,7 +1705,7 @@ DragonBall 是一个以程序几何为核心的三维 shader。代码结构属�
 
 **对照阅读**
 
-#668 Crystal Drops / 多 pass 透明液滴光学 shader、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#197 Fractured Orb / 碎裂透明球体 shader、#224 Displacement with Dispersion / 由反馈动力系统驱动的色散位移 shader
+#668 Crystal Drops / 多 pass 透明液滴光学 shader、#8 Heartfelt / 屏幕空间雨窗 shader、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#197 Fractured Orb / 碎裂透明球体 shader
 
 **边界与注意**
 

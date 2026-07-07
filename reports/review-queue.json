@@ -228,6 +228,67 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "ltffzl",
+      "name": "Heartfelt",
+      "zh_subtitle": "屏幕空间雨窗 shader",
+      "author": "BigWings",
+      "likes": 1086,
+      "sequence": 8,
+      "priority": "P1",
+      "score": 56,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "missing-media",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 8).",
+        "Preview capability is missing-media.",
+        "2 missing media input(s).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ltffzl",
+      "document_path": "curation/deep-generated/shaders/ltffzl-Heartfelt.md",
+      "local_folder": "assets/love-top-1000/001086-ltffzl-Heartfelt",
+      "render_sample": "artifacts/render-samples/ltffzl-Heartfelt.png",
+      "deep_status": "reviewed_visual_and_code_heartfelt_rain_window_deep",
+      "preview_capability": "missing-media",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "simulation-fluid",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "musicstream": 2,
+        "texture": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch1:https://soundcloud.com/daklakwarriors/sleeping-sound-rain-and-thunder-1-hours",
+        "musicstream:ch2:https://soundcloud.com/ahmed-gado-1/sad-piano-alone-in-the-dark"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "4sXBRn",
       "name": "Luminescence",
       "zh_subtitle": "程序深海水母群渲染器",
@@ -2254,64 +2315,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "ltffzl",
-      "name": "Heartfelt",
-      "zh_subtitle": "屏幕空间雨窗 shader",
-      "author": "BigWings",
-      "likes": 1086,
-      "sequence": 8,
-      "priority": "P1",
-      "score": 44,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap",
-        "second-pass-reviewed",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 8).",
-        "Preview capability is missing-media.",
-        "2 missing media input(s).",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ltffzl",
-      "document_path": "curation/deep-generated/shaders/ltffzl-Heartfelt.md",
-      "local_folder": "assets/love-top-1000/001086-ltffzl-Heartfelt",
-      "render_sample": "artifacts/render-samples/ltffzl-Heartfelt.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "patterns-geometry",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 2,
-        "texture": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/daklakwarriors/sleeping-sound-rain-and-thunder-1-hours",
-        "musicstream:ch2:https://soundcloud.com/ahmed-gado-1/sad-piano-alone-in-the-dark"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true
-    },
-    {
       "id": "XsBXWt",
       "name": "Fractal Land",
       "zh_subtitle": "卡通化分形飞行场景",
@@ -2419,7 +2422,7 @@
     {
       "id": "WtfyDj",
       "name": "Paint streams",
-      "zh_subtitle": "像素粒子追踪的保守流体/颜料流 shader",
+      "zh_subtitle": "像素粒子追踪的保守颜料流 shader",
       "author": "michael0884",
       "likes": 621,
       "sequence": 35,
@@ -2439,11 +2442,13 @@
       "document_path": "curation/deep-generated/shaders/WtfyDj-Paint_streams.md",
       "local_folder": "assets/love-top-1000/000621-WtfyDj-Paint_streams",
       "render_sample": "artifacts/render-samples/WtfyDj-Paint_streams.png",
-      "deep_status": "reviewed_visual_and_code",
+      "deep_status": "reviewed_visual_and_code_conservative_paint_streams_deep",
       "preview_capability": "complete",
       "topics": [
+        "lighting-materials",
         "multi-pass-feedback",
-        "simulation-fluid"
+        "simulation-fluid",
+        "texture-media"
       ],
       "pass_types": {
         "buffer": 3,
@@ -2734,12 +2739,14 @@
       "document_path": "curation/deep-generated/shaders/msVXWD-Handwritten_Digit_Recognizer_CNN.md",
       "local_folder": "assets/love-top-1000/000277-msVXWD-Handwritten_Digit_Recognizer_CNN",
       "render_sample": "artifacts/render-samples/msVXWD-Handwritten_Digit_Recognizer_CNN.png",
-      "deep_status": "reviewed_visual_and_code",
+      "deep_status": "reviewed_visual_and_code_mnist_cnn_shader_deep",
       "preview_capability": "complete",
       "topics": [
         "shader-fundamentals",
+        "lighting-materials",
         "multi-pass-feedback",
         "simulation-fluid",
+        "patterns-geometry",
         "interaction-game-ui",
         "texture-media"
       ],
