@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:26:52.728Z",
+  "generated_at": "2026-07-07T16:29:42.264Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -103798,7 +103798,8 @@
         "multi-pass-feedback",
         "patterns-geometry",
         "interaction-game-ui",
-        "texture-media"
+        "texture-media",
+        "optimization-code-golf"
       ],
       "primary_chapter": "natural.clouds-fog-volume",
       "primary_chapter_title": "云、雾、烟与体积积分",
@@ -129172,6 +129173,7 @@
         "water-terrain-nature",
         "postprocessing",
         "multi-pass-feedback",
+        "patterns-geometry",
         "space-energy",
         "interaction-game-ui",
         "texture-media",
@@ -129261,6 +129263,11 @@
           },
           {
             "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
             "score": 14,
             "reason": "技术是 2D SDF/线段距离"
           },
@@ -129283,11 +129290,6 @@
             "chapter": "systems.shader-app-game-ui",
             "score": 12,
             "reason": "文本强调应用/UI/复刻"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
           }
         ],
         "manual_reasons": [

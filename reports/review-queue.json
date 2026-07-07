@@ -5,14 +5,14 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 423,
+    "queued_count": 422,
     "p0": 0,
     "p1": 118,
-    "p2": 305
+    "p2": 304
   },
   "counts_by_category": {
-    "complex-technique": 308,
-    "multi-pass-feedback": 231,
+    "complex-technique": 307,
+    "multi-pass-feedback": 230,
     "top-200-audit": 200,
     "second-pass-reviewed": 160,
     "preview-capability-gap": 135,
@@ -25,7 +25,7 @@
   "counts_by_priority": {
     "P0": 0,
     "P1": 118,
-    "P2": 305
+    "P2": 304
   },
   "queue": [
     {
@@ -15059,50 +15059,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "4sSXWt",
-      "name": "Direct Light using MIS",
-      "zh_subtitle": "在 shader 内实现的直接光 MIS 教学 renderer",
-      "author": "koiava",
-      "likes": 132,
-      "sequence": 794,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4sSXWt",
-      "document_path": "curation/deep-generated/shaders/4sSXWt-Direct_Light_using_MIS.md",
-      "local_folder": "assets/love-top-1000/000132-4sSXWt-Direct_Light_using_MIS",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_mis_direct_lighting",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "3dXGWB",

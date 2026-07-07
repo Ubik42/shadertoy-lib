@@ -35,7 +35,7 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | 已深读，建议二次审计（reviewed_visual_and_code_interactive_game_buffer） | 一个在 Shadertoy 里实现完整 Battleship 玩法的交互 shader。Buffer A 把船只、棋盘、按钮、回合状态和最近射击编码为纹理状态，Image pass 读取这些状态并渲染 3D 舰船、海面、战争迷雾、火箭、爆… | [doc](../../../deep-generated/shaders/7dscD2-BattleShips.md) |
+| #954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | 已深读，已有二次复查记录（reviewed_visual_and_code_interactive_game_buffer） | 一个在 Shadertoy 里实现完整 Battleship 玩法的交互 shader。Buffer A 把船只、棋盘、按钮、回合状态和最近射击编码为纹理状态，Image pass 读取这些状态并渲染 3D 舰船、海面、战争迷雾、火箭、爆… | [doc](../../../deep-generated/shaders/7dscD2-BattleShips.md) |
 | #556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid... | 已深读，已有二次复查记录（reviewed_visual_and_code_doom_sector_engine） | 这是一个把 Doom 式 2.5D 关卡、sector/sidedef 地图、实体系统、武器、敌人、门、HUD、地图和输入控制塞进 Shadertoy 的旗舰级游戏 shader。它的核心不是 SDF 场景，而是 Doom 风格的非 SD… | [doc](../../../deep-generated/shaders/lldGDr-_SH16C_Doom.md) |
 | #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | 已深读，建议二次审计（reviewed_visual_and_code_humanimation_mocap_feedback） | [SH18] Humanimation 是一个用硬编码动作采样点驱动的 SDF 人形舞蹈 shader。它通过 Buffer A 解码 mocap pin 位置，Buffer B 用胶囊和球体拼出可读角色，再由 Image pass 添加… | [doc](../../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
 | #359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个在 Shadertoy 内实现的 Win98 风格 GUI 框架。它用 buffer 像素地址保存 UI 状态和窗口数据，在 shader 中处理鼠标、窗口拖拽、按钮、复选框、滑块、滚动区域与 HSV 色盘，最终由 Image pas… | [doc](../../../deep-generated/shaders/Xs2cR1-Super_Shader_GUI_98.md) |
@@ -56,12 +56,12 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | 已深读，建议二次审计（reviewed_visual_and_code_interactive_game_buffer） | 一个在 Shadertoy 里实现完整 Battleship 玩法的交互 shader。Buffer A 把船只、棋盘、按钮、回合状态和最近射击编码为纹理状态，Image pass 读取这些状态并渲染 3D 舰船、海面、战争迷雾、火箭、爆… | [doc](../../../deep-generated/shaders/7dscD2-BattleShips.md) |
 | #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | 已深读，建议二次审计（reviewed_visual_and_code_humanimation_mocap_feedback） | [SH18] Humanimation 是一个用硬编码动作采样点驱动的 SDF 人形舞蹈 shader。它通过 Buffer A 解码 mocap pin 位置，Buffer B 用胶囊和球体拼出可读角色，再由 Image pass 添加… | [doc](../../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
 | #359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个在 Shadertoy 内实现的 Win98 风格 GUI 框架。它用 buffer 像素地址保存 UI 状态和窗口数据，在 shader 中处理鼠标、窗口拖拽、按钮、复选框、滑块、滚动区域与 HSV 色盘，最终由 Image pas… | [doc](../../../deep-generated/shaders/Xs2cR1-Super_Shader_GUI_98.md) |
 | #776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo... | 已深读，建议二次审计（reviewed_visual_and_code_c64_basic_keyboard） | 一个在 Shadertoy buffer 中实现的简化 Commodore 64 BASIC。Buffer A 同时保存字符屏幕、光标、程序行、解析状态和键盘输入；Image pass 用内置 8x8 字模和 C64 调色板渲染蓝底终端。 | [doc](../../../deep-generated/shaders/Xs3XW4-Commodore_64.md) |
 | #985 SDF Texture Font / 高价值的 SDF 字体参考 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_texture_font_cc0） | 一个高价值的 SDF 字体参考。它不是只把字体贴到平面上，而是把字体 atlas 的 alpha distance field 用作三维距离函数，再把 G/B 梯度当成边缘法线修正。适合作为“字体贴图如何进入 raymarch 几何”的学… | [doc](../../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md) |
 | #213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo | 已深读，建议二次审计（reviewed_visual_and_code） | 一个完整的 shader 车辆物理/拉力驾驶 demo。它用缓冲纹理保存刚体和轮胎状态，实时积分悬挂、碰撞、驱动和打滑，再用 raymarch 渲染地形、车辆、轮胎痕迹和后期，支持键盘驾驶与相机控制。 | [doc](../../../deep-generated/shaders/XdcGWS-Shader_Rally.md) |
+| #630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库 | 已深读，建议二次审计（reviewed_visual_and_code_public_domain） | Cairo 风格 GLSL 2D 矢量绘图库。它在 fragment shader 中维护绘图上下文、路径距离场、渐变/纹理 source、抗锯齿 stroke/fill、变换栈和查询接口，用一个 demo 展示图表、文字、圆角矩形、曲线… | [doc](../../../deep-generated/shaders/lslXW8-2D_Vector_Graphics_Library.md) |
 
 本章学习目标：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：初次深读 59，二次复查 17，二次审计候选 39
+- 整理质量：初次深读 59，二次复查 18，二次审计候选 39
 
 高频辅助技术：
 
@@ -181,7 +181,7 @@
 - 深读：[doc](../../../deep-generated/shaders/7dscD2-BattleShips.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 98
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_interactive_game_buffer）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_interactive_game_buffer）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、水体与海面、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、2D SDF 图形、鼠标、纹理采样
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，texture 2；预览 完整可预览
 
@@ -205,7 +205,7 @@ Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固�
 
 **对照阅读**
 
-#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#142 Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例
+#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...
 
 **边界与注意**
 
@@ -281,7 +281,7 @@ Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固�
 
 **对照阅读**
 
-#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#456 Fractal Explorer DOF / 交互式分形浏览器、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#187 vt220 coding at night edition / 复古 VT220 夜间编码 shader
+#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#456 Fractal Explorer DOF / 交互式分形浏览器、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...
 
 **边界与注意**
 
@@ -508,7 +508,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 
 **对照阅读**
 
-#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...、#456 Fractal Explorer DOF / 交互式分形浏览器、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...
+#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...、#456 Fractal Explorer DOF / 交互式分形浏览器、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...
 
 **边界与注意**
 
@@ -546,7 +546,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 
 **对照阅读**
 
-#510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...
+#510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...
 
 **边界与注意**
 
@@ -811,7 +811,7 @@ Common 定义所有状态纹理地址：Pacman 位置、下一移动方向、剩
 
 **对照阅读**
 
-#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#326 Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles...
+#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#556 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#326 Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles...
 
 **边界与注意**
 
@@ -1077,7 +1077,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 
 **对照阅读**
 
-#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架、#723 Procedural Swords / 完整的像素剑生成管线、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...
+#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架、#723 Procedural Swords / 完整的像素剑生成管线、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...
 
 **边界与注意**
 
@@ -1836,7 +1836,7 @@ Buffer A 负责 slider 管理。SLIDER_init 从上一帧第一个像素读取四
 
 **对照阅读**
 
-#723 Procedural Swords / 完整的像素剑生成管线、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#456 Fractal Explorer DOF / 交互式分形浏览器、#201 Clickable Starfield / 可点击的程序化星场/宇宙浏览 shader
+#723 Procedural Swords / 完整的像素剑生成管线、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#456 Fractal Explorer DOF / 交互式分形浏览器
 
 **边界与注意**
 
@@ -2366,7 +2366,7 @@ text(vec2 fragCoord) 先把屏幕像素划成 16x16 的字符格： uv 是当前
 
 **对照阅读**
 
-#955 Decodering / 透视字体图集数据墙 shader、#809 runes / 程序符文生成 shader、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#666 The Typist / 紧凑的字符散景 shader
+#955 Decodering / 透视字体图集数据墙 shader、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#809 runes / 程序符文生成 shader、#666 The Typist / 紧凑的字符散景 shader
 
 **边界与注意**
 

@@ -63,6 +63,36 @@ Pass 结构如下：
 - 给 Buffer A 状态布局画一张表，便于 AI 和人类理解每行每列代表什么。
 - 在前端查看器中给它加上 `interactive-game`、`buffer-state-machine`、`keyboard/mouse` 等筛选标签。
 
+## 二次复查记录
+
+复查日期：2026-07-08
+
+复查结论保持：这是“把 Shadertoy buffer 当作游戏内存”的代表案例。它的亮点不在某一个海面或船体 SDF，而在 Buffer A 如何把 10 条船、棋盘格、按钮、鼠标交互、回合状态和最近落点都编码进固定像素行列，再让 Image pass 像读数据库一样渲染世界。
+
+教学拆解建议先画 Buffer A 状态表：
+
+- `SHIP_POSITION_LINE = 0`、`SHIP_ROTATION_LINE = 1`、`SHIP_INTERACTION_LINE = 2`：前 10 列分别存 10 条船的位置、旋转和拖拽/释放状态。
+- `GAME_STATE_LINE = 4`：第 0 列存主状态、状态进入时间、上一个状态、鼠标按下标记；状态枚举从 `POSITIONING`、`READY_TO_PLAY`、`AIMING` 到 `FIRE`、`ENEMY_TURN`、`ENEMY_FIRE`、`END`。
+- `BUTTONS_LINE = 5`：按钮的可见性、当前位置和目标位置，用于 Battle 按钮滑入/滑出。
+- `LAST_SHOT_LINE = 6`：保存最近一次射击命中的船 id、时间和落点 cell。
+- `ENEMY_HIT_COUNT_LINE = 7`：记录双方不同船型的受击计数。
+- 棋盘格本身直接使用 Buffer A 的屏幕像素坐标：靠近 `GAME_FIELD_CENTER` 的区域保存船占用、己方/敌方命中时间和未命中标记。
+
+源码复核补充：
+
+- `interaction()` 用鼠标 ray 和每条船的 bounding box 判断拖拽对象；释放时先计算目标 cell，如果 `canDropHere()` 不通过就回到原始船位。
+- `gameState()` 是完整回合状态机：摆船完成后进入 READY，点击 Battle 进入 AIMING，合法射击进入 FIRE，未连续命中则切到 ENEMY_TURN / ENEMY_FIRE，双方船全中后进入 END。
+- `validShot()` 把鼠标 ray 投到海平面，再转换到敌方棋盘 cell，并通过 Buffer A 查询该 cell 是否已射击。
+- `gameField()` 在不同状态下复用同一格数据：摆船时写船 id 和重叠检测，玩家/敌方射击时写命中时间，击沉时补写整条船周围的显示状态。
+- Image pass 的 `constructWorld()` 先按船体 bounding box 找候选，再按船型调用 `boat1/boat2/boat3/boat4` 细算 SDF，避免每条 ray 都完整评估所有模型。
+- `marchWarFog` 和 `marchRocket` 由同一个 `INCLUDE_VOLMETRIC_MARCH` 宏生成，说明战争迷雾和火箭尾迹共享体积积分模板，只替换 density/light/color 函数。
+
+学习定位：
+
+- 适合放在“shader 内应用/小游戏状态机”章节，是解释 feedback buffer 作为结构化内存的核心样本。
+- 对 AI 检索很有价值的关键词是：buffer state machine、texel storage、interactive shader game、mouse ray picking、grid cell encoding、SDF ship models、volumetric war fog、shader UI buttons。
+- 后续教学页应把 Buffer A 状态布局图放在源码讲解前面，否则读者会被船体 SDF 和 UI 代码淹没，看不到真正架构。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/7dscD2-BattleShips.md`

@@ -5,10 +5,10 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Queued records: 423
+- Queued records: 422
 - P0: 0
 - P1: 118
-- P2: 305
+- P2: 304
 
 ## Priority Counts
 
@@ -16,14 +16,14 @@ Source index: `curation/knowledge/generated/shader-index.json`
 |---|---:|
 | P0 | 0 |
 | P1 | 118 |
-| P2 | 305 |
+| P2 | 304 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| complex-technique | 308 |
-| multi-pass-feedback | 231 |
+| complex-technique | 307 |
+| multi-pass-feedback | 230 |
 | top-200-audit | 200 |
 | second-pass-reviewed | 160 |
 | preview-capability-gap | 135 |
@@ -117,5 +117,5 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P1 | 40 | [Sirenian Dawn<br>程序化外星黎明地形 shader](../curation/deep-generated/shaders/XsyGWV-Sirenian_Dawn.md) | XsyGWV | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 37).<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P1 | 40 | [Warping - procedural 2<br>IQ 的 domain warping 教学型 shader](../curation/deep-generated/shaders/lsl3RH-Warping_-_procedural_2.md) | lsl3RH | complex-technique, top-200-audit | Top 200 liked corpus audit candidate (sequence 41).<br>Simulation / fluid topic needs second-pass explanation.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P1 | 40 | [up in the cloud sea<br>分层插画云海 shader](../curation/deep-generated/shaders/Ndc3zl-up_in_the_cloud_sea.md) | Ndc3zl | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 48).<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| ... | ... | ... | ... | ... | 343 more in JSON report |
+| ... | ... | ... | ... | ... | 342 more in JSON report |
 

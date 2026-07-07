@@ -60,6 +60,32 @@ Pass 结构如下：
 - 输出 Buffer A atlas、Buffer C cloud map 和最终图的三联图。
 - 把这条和 `Real time PBR Volumetric Clouds` 建成体积云学习对照：单朵云 vs 云海/大气。
 
+## 二次复查记录
+
+复查日期：2026-07-08
+
+复查结论保持：这是库里非常适合讲“体积云从数据到光照”的教学样本。它不是只在 Image pass 里堆 noise，而是先构造可重复采样的 3D 噪声 atlas，再把 cloud map、主形状噪声、细节噪声、光线积分和时间抖动组合成完整云体管线。
+
+教学拆解建议按四层讲：
+
+- 数据层：Buffer A 第一帧生成 6x6 个 tile 的 3D Perlin-Worley / Worley atlas。每个 tile 有 32x32 核心和 1 像素 halo，R 通道存当前 z slice，G 通道存下一层 z slice，因此 Image pass 的 `getPerlinWorleyNoise()` 一次纹理读取就能做 z 方向 mix。
+- 形状层：Buffer C 给出大尺度 cloud map，`clouds()` 再按高度把底部和顶部修圆；主 Perlin-Worley 噪声负责大团块，detail noise 负责挖掉边缘和内部空洞。
+- 光照层：`mainRay()` 只在云 AABB 内走 primary ray，遇到非零密度才调用 `lightRay()`。`lightRay()` 沿太阳方向估计遮挡，再用 Beer-Lambert、powder effect 和多 octave HG 近似返回入射光。
+- 稳定层：低步数会有 banding，所以 Image pass 读 blue noise，并把 golden ratio frame offset 加进初始采样位置；这是用时空抖动换取低步数体积积分稳定性的典型做法。
+
+源码复核补充：
+
+- `insideAABB()` / `getCloudIntersection()` 明确把云限制在 `[-CLOUD_EXTENT, CLOUD_EXTENT]` 与高度区间内，默认是单朵可绕看的云，不是无限云海。
+- `clouds(p, cloudHeight, sampleNoise)` 允许 light ray 在累计密度过高后关闭 detail noise，这是一个性能剪枝：阴影估计不需要每一步都采完整细节。
+- `multipleOctaves()` 用四组不同衰减的 HG 相函数近似多重散射，直接提升云体暗部的可读性。
+- `mainRay()` 使用 `totalTransmittance * (luminance - luminance * transmittance) / sampleSigmaE` 的形式做能量更稳定的积分，比简单 `color += density * light` 更适合教学。
+
+学习定位：
+
+- 适合放在“体积云基础管线”章节，作为从 2D/3D 噪声走向体积积分的桥梁样本。
+- 对 AI 检索很有价值的关键词是：Perlin-Worley atlas、halo cells、cloud map height shaping、density carving、primary raymarch、light raymarch、Beer-Lambert、powder effect、two-lobed Henyey-Greenstein、blue-noise dithering。
+- 后续对照阅读应配 `Fast Atmosphere` 和 `Photoreal Clouds`：这篇讲单朵云的工程结构，前者讲大气/地形合成，后者更偏路径追踪式体散射。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/3sffzj-VOLUMETRIC_CLOUD.md`

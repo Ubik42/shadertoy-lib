@@ -50,12 +50,12 @@ npm run taxonomy:build
 - `postprocessing` (401): Postprocess / Image Filter
 - `multi-pass-feedback` (333): Multi-pass / Feedback
 - `simulation-fluid` (202): Simulation / Fluid State
-- `patterns-geometry` (409): Patterns / Geometry / Tiling
+- `patterns-geometry` (410): Patterns / Geometry / Tiling
 - `space-energy` (328): Space / Fire / Energy
 - `audio-sound` (219): Audio / Sound
 - `interaction-game-ui` (351): Interaction / Game / UI
 - `texture-media` (753): Texture / Media Sampling
-- `optimization-code-golf` (136): Optimization / Code Golf
+- `optimization-code-golf` (137): Optimization / Code Golf
 - `visual-composition` (659): Visual Composition / Style
 
 Indexed shader count: 1000

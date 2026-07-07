@@ -76,14 +76,39 @@ Direct Light using MIS 是一个在 shader 内实现的直接光 MIS 教学 rend
 - 示例只处理直接光，不能代表完整全局光照 path tracing。
 - 为教学可读性写了大量 UI 字母和策略分支，作为通用渲染器较臃肿。
 - 鼠标改变分隔比例会影响三种策略的屏幕区域，截图对比需固定视口。
-- thumbnail: assets/love-top-1000/000132-4sSXWt-Direct_Light_using_MIS/thumbnail.jpg
-- no external media dependency detected
-- large shader; manual follow-up recommended
+- 这是无历史累积的实时对比，教学时应把噪声差异作为采样策略现象解释，而不是把单帧噪声当作渲染错误。
+- 光源和材质都被简化为教学场景，不能直接覆盖复杂 BSDF、纹理材质或多次反弹路径。
 
 ## 后续复查重点
 
 - 可作为 lighting-materials、path-tracing、shader-fundamentals 的重点教学样本。
 - 如果后续做 AI 调用，应优先抽取“直接光 MIS 的伪代码流程”，不要把整段 1000 行 shader 当作可复用模板。
+
+## 二次复查记录
+
+复查日期：2026-07-08
+
+复查结论保持：这是“直接光估计器对比”而不是完整 path tracer。它的教学价值在于把同一场景分为 BSDF sampling、light sampling、MIS 三栏，直接展示采样分布和 PDF 权重如何影响噪声，而不是展示最终画质。
+
+教学拆解建议按闭环讲：
+
+- 先讲屏幕分区。`initSamplingTechnique()` 用鼠标或默认位置设置 `split1/split2`，左栏只走 `sampleBSDF()`，右栏只走 `sampleLight()`，中栏两者都走并启用 `misWeight()`。
+- 再讲测度统一。`PdfWtoA()` 和 `PdfAtoW()` 负责把立体角 PDF 与面积 PDF 互转；如果这一步错了，光源采样和 BSDF 采样会用不同单位比较，MIS 权重会失真。
+- 然后讲两条路径。`sampleBSDF()` 先按 Lambert/Blinn 采方向，只有当这条方向正好打到球光源时才贡献直接光；`sampleLight()` 先选一个球光源，再在球光源张成的 solid angle 内采样方向，并用 shadow ray 验证可见性。
+- 最后讲 MIS。BSDF 路径打到光时补算 light PDF，light 路径采到方向时补算 BSDF PDF；`misWeight(bsdfPdfW, lightPdfW)` 或反向权重只在两种策略都可能生成同一路径时使用。
+
+源码复核补充：
+
+- 当前启用的是 balance heuristic，power heuristic 被保留为宏开关；这适合做对照练习，让学习者比较不同 MIS 权重的噪声变化。
+- `chooseOneLight()` 不是均匀选灯，而是用近似贡献构建 CDF；最终 `lightPdfW = lightPickPdf * sampleRec.pdf`，说明“选灯概率”也是路径 PDF 的一部分。
+- `sampleSphericalLight()` 从观察点到球光源构造 cone 采样，最后通过 `PdfAtoW()` 变成立体角 PDF，避免近距离球光源被错误估计。
+- `mainImage()` 每像素只做 `PIXEL_SAMPLES = 2`，还带 object/camera motion blur 抖动，所以单帧噪声明显是预期教学效果。
+
+学习定位：
+
+- 适合放在“采样与直接光”章节，和普通 PBR shader 分开；它讲的是估计器，不是材质外观。
+- 对 AI 检索很有价值的关键词是：multiple importance sampling、balance heuristic、solid angle sampling、area-to-solid-angle PDF、BSDF sampling、light sampling、direct lighting estimator、spherical area light。
+- 后续手册可以把这篇抽象成一段伪代码：`hit surface -> choose estimator -> compute matching PDFs -> apply MIS weight -> accumulate direct light`。
 
 ## 结构化初稿来源
 

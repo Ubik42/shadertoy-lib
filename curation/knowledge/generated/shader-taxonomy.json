@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:26:48.887Z",
+  "generated_at": "2026-07-07T16:29:36.605Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -67672,7 +67672,8 @@
           "multi-pass-feedback",
           "patterns-geometry",
           "interaction-game-ui",
-          "texture-media"
+          "texture-media",
+          "optimization-code-golf"
         ],
         "shadertoy_tags": [
           "beerlambert",
@@ -84630,6 +84631,7 @@
           "water-terrain-nature",
           "postprocessing",
           "multi-pass-feedback",
+          "patterns-geometry",
           "space-energy",
           "interaction-game-ui",
           "texture-media",
