@@ -210,7 +210,7 @@
 | 919 | Ray Marching Experiment 43 / 以程序几何为核心的三维 shader | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 86 | [doc](../../deep-generated/shaders/lstXRl-Ray_Marching_Experiment_43.md) |
 | 978 | Torus Hive / 火焰、能量或发光体效果 | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 86 | [doc](../../deep-generated/shaders/NsdXzf-Torus_Hive.md) |
 | 49 | 20221105_inercia intended one / livecoding/音乐主题的程序化电子控制台 shader | SDF 基元、布尔组合与 Raymarching | 4 | case-study | 86 | [doc](../../deep-generated/shaders/cs2GWD-20221105_inercia_intended_one.md) |
-| 803 | The road to Hell / 以程序几何为核心的三维 shader | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 85 | [doc](../../deep-generated/shaders/Mds3Rn-The_road_to_Hell.md) |
+| 803 | The road to Hell / 周期 tube/hole 布尔隧道 shader | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 85 | [doc](../../deep-generated/shaders/Mds3Rn-The_road_to_Hell.md) |
 | 984 | cables2 / 以程序几何为核心的三维 shader | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 85 | [doc](../../deep-generated/shaders/wlKXWc-cables2.md) |
 | 13 | Happy Jumping / 用 SDF 搭出的软体卡通角色动画 | SDF 基元、布尔组合与 Raymarching | 3 | case-study | 82 | [doc](../../deep-generated/shaders/3lsSzf-Happy_Jumping.md) |
 
@@ -330,9 +330,9 @@
 | 758 | [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法 | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 88 | [doc](../../deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md) |
 | 857 | Server Room / 无贴图的分形科幻通道 shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/MdySzc-Server_Room.md) |
 | 880 | fractal pulse / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 88 | [doc](../../deep-generated/shaders/MlsfR4-fractal_pulse.md) |
-| 893 | kaleidoscopic iterative function / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/MdKyRw-kaleidoscopic_iterative_function.md) |
+| 893 | kaleidoscopic iterative function / 极简 KIFS 分形 raymarch shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/MdKyRw-kaleidoscopic_iterative_function.md) |
 | 908 | Ancient Temple / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/4lX3Rj-Ancient_Temple.md) |
-| 953 | More Fractal Ropes / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/7sscW4-More_Fractal_Ropes.md) |
+| 953 | More Fractal Ropes / 分形绳索 raymarch shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/7sscW4-More_Fractal_Ropes.md) |
 | 132 | Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh... | 空间重复、镜像、折叠与分形距离估计 | 4 | advanced | 88 | [doc](../../deep-generated/shaders/ttscWn-Mandelbrot_Pattern_Decoration.md) |
 | 175 | Exit the Matrix / Matrix 风格的 KIFS 体积空间 shader | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 88 | [doc](../../deep-generated/shaders/NlsXDH-Exit_the_Matrix.md) |
 | 180 | Tribute to Marc-Antoine Mathieu / 用 SDF 构造的黑白建筑悖论 shader | 空间重复、镜像、折叠与分形距离估计 | 4 | advanced | 88 | [doc](../../deep-generated/shaders/XlfBR7-Tribute_to_Marc-Antoine_Mathieu.md) |
@@ -345,7 +345,7 @@
 | 103 | Generators / 抽象科幻发生器场景 | 空间重复、镜像、折叠与分形距离估计 | 4 | advanced | 87 | [doc](../../deep-generated/shaders/Xtf3Rn-Generators.md) |
 | 135 | Bubble rings / 用 stereographic projection 渲染 4... | 空间重复、镜像、折叠与分形距离估计 | 4 | advanced | 87 | [doc](../../deep-generated/shaders/WdB3Dw-Bubble_rings.md) |
 | 910 | Iterations - inversion 2 / Iterations - inversion 2 相关的程序视觉效果 | 空间重复、镜像、折叠与分形距离估计 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/4t3SzN-Iterations_-_inversion_2.md) |
-| 939 | Mycorrhizae [294] / 以程序几何为核心的三维 shader | 空间重复、镜像、折叠与分形距离估计 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/33VGzW-Mycorrhizae_294_.md) |
+| 939 | Mycorrhizae [294] / code-golf 风格的菌丝隧道密度 shader | 空间重复、镜像、折叠与分形距离估计 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/33VGzW-Mycorrhizae_294_.md) |
 | 131 | Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 86 | [doc](../../deep-generated/shaders/WfcGWj-Trailing_the_Twinkling_Tunnel_...md) |
 | 191 | fractal trees gif / 绿色有机分形树 shader | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 86 | [doc](../../deep-generated/shaders/llXfRr-fractal_trees_gif.md) |
 | 259 | Clearly a bug / 由 raymarch 中的矩阵错误演化出来的抽象发光隧道 | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 86 | [doc](../../deep-generated/shaders/33cGDj-Clearly_a_bug.md) |

@@ -806,7 +806,7 @@
 | 800 | watercolor / 视频水彩风格化 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | core | 92 | [doc](../../deep-generated/shaders/ltyGRV-watercolor.md) |
 | 801 | Light rays / 非常干净的 2D light rays 函数样本 | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | tutorial | 90 | [doc](../../deep-generated/shaders/lljGDt-Light_rays.md) |
 | 802 | A faster triangle noise / 随机分布可视化 shader | Hash、随机、噪声与 fBM | 2 | tutorial | 94 | [doc](../../deep-generated/shaders/4t2SDh-A_faster_triangle_noise.md) |
-| 803 | The road to Hell / 以程序几何为核心的三维 shader | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 85 | [doc](../../deep-generated/shaders/Mds3Rn-The_road_to_Hell.md) |
+| 803 | The road to Hell / 周期 tube/hole 布尔隧道 shader | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 85 | [doc](../../deep-generated/shaders/Mds3Rn-The_road_to_Hell.md) |
 | 804 | RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架 | SDF 基元、布尔组合与 Raymarching | 1 | tutorial | 98 | [doc](../../deep-generated/shaders/WtGXDD-RayMarching_starting_point.md) |
 | 805 | Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 95 | [doc](../../deep-generated/shaders/tlX3zs-Lattice_Reaction.md) |
 | 806 | Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化 | 音频、鼠标、键盘与交互控制 | 4 | core | 92 | [doc](../../deep-generated/shaders/lds3zr-Ribbons.md) |
@@ -896,7 +896,7 @@
 | 890 | Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader | Shader 内应用、小游戏、GUI 与文字系统 | 3 | reference | 90 | [doc](../../deep-generated/shaders/4s3XDn-Shadertext_proportional_spacing.md) |
 | 891 | [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 97 | [doc](../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
 | 892 | Creation Stone / 透明蓝色宝石/水晶 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | reference | 96 | [doc](../../deep-generated/shaders/XdcyDM-Creation_Stone.md) |
-| 893 | kaleidoscopic iterative function / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/MdKyRw-kaleidoscopic_iterative_function.md) |
+| 893 | kaleidoscopic iterative function / 极简 KIFS 分形 raymarch shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/MdKyRw-kaleidoscopic_iterative_function.md) |
 | 894 | 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader | 体素、网格遍历与离散空间 | 4 | tutorial | 95 | [doc](../../deep-generated/shaders/mltyDX-2D_SDF_Quadtree_Prisms.md) |
 | 895 | Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下... | 水体与海面 | 4 | reference | 95 | [doc](../../deep-generated/shaders/DtBGWW-Rough_Seas_Porthole.md) |
 | 896 | Cube Castle / 程序化体素城堡生成器 | 体素、网格遍历与离散空间 | 5 | reference | 97 | [doc](../../deep-generated/shaders/DtBGzt-Cube_Castle.md) |
@@ -942,7 +942,7 @@
 | 936 | simple refraction test / SDF 透明折射路径测试 | 反射、折射、Fresnel 与玻璃/水/晶体 | 3 | tutorial | 91 | [doc](../../deep-generated/shaders/flcSW2-simple_refraction_test.md) |
 | 937 | RiverScape / 水体峡湾 progressive path tracer | PBR、BRDF、粗糙度与金属度 | 5 | reference | 96 | [doc](../../deep-generated/shaders/dlSGWD-RiverScape.md) |
 | 938 | Glossy Gradients / 极简迭代余弦渐变 shader | 坐标系统、时间驱动与调色 | 1 | case-study | 82 | [doc](../../deep-generated/shaders/lX2GDR-Glossy_Gradients.md) |
-| 939 | Mycorrhizae [294] / 以程序几何为核心的三维 shader | 空间重复、镜像、折叠与分形距离估计 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/33VGzW-Mycorrhizae_294_.md) |
+| 939 | Mycorrhizae [294] / code-golf 风格的菌丝隧道密度 shader | 空间重复、镜像、折叠与分形距离估计 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/33VGzW-Mycorrhizae_294_.md) |
 | 940 | Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page | 体素、网格遍历与离散空间 | 5 | reference | 98 | [doc](../../deep-generated/shaders/WdjfDG-Isosurface_with_SSS.md) |
 | 941 | oklab - optimized color mix / OKLab 感知混色优化演示 | Bloom、景深、运动模糊、色调映射与风格化后期 | 1 | tutorial | 94 | [doc](../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
 | 942 | Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 96 | [doc](../../deep-generated/shaders/stVfWc-Reservoir_sampling.md) |
@@ -956,7 +956,7 @@
 | 950 | Möbius balls / 结合 Möbius 带造型、环形球重复和 IBL 材质的 ra... | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 89 | [doc](../../deep-generated/shaders/ldl3zr-M_bius_balls.md) |
 | 951 | Sphere mappings / 球面 UV/投影方案对比 shader | 坐标系统、时间驱动与调色 | 2 | tutorial | 92 | [doc](../../deep-generated/shaders/4sjXW1-Sphere_mappings.md) |
 | 952 | Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 96 | [doc](../../deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) |
-| 953 | More Fractal Ropes / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/7sscW4-More_Fractal_Ropes.md) |
+| 953 | More Fractal Ropes / 分形绳索 raymarch shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/7sscW4-More_Fractal_Ropes.md) |
 | 954 | BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 98 | [doc](../../deep-generated/shaders/7dscD2-BattleShips.md) |
 | 955 | Decodering / 透视字体图集数据墙 shader | Shader 内应用、小游戏、GUI 与文字系统 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/cdKBWG-Decodering.md) |
 | 956 | Haunted Forest / 2D 树剪影加程序大气的月夜森林 shader | 地形、山谷、沙漠与自然场景 | 3 | core | 89 | [doc](../../deep-generated/shaders/4dl3z7-Haunted_Forest.md) |

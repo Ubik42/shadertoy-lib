@@ -8,68 +8,99 @@ source_url: https://www.shadertoy.com/view/MdKyRw
 local_folder: assets/love-top-1000/000122-MdKyRw-kaleidoscopic_iterative_function
 thumbnail: assets/love-top-1000/000122-MdKyRw-kaleidoscopic_iterative_function/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/MdKyRw-kaleidoscopic_iterative_function.md
+deep_status: reviewed_visual_and_code_kifs_axis_rotation_fold_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：kaleidoscopic iterative function 主要归入 fractal-form: 分形形体。
+画面像一块黑色矿物或骨质地形的近景，边缘有白色轮廓光，表面布满颗粒状细节和洞口。虽然名字是 kaleidoscopic iterative function，视觉不是彩色万花筒，而是由 KIFS 折叠得到的粗糙分形岩块。
 
-原始标签包括：raymarching, kifs。
+这个 shader 的亮点是极短的 KIFS 结构。`map` 对点做 13 次三轴旋转和 `abs` 折叠，每次缩小偏移尺度 `t`，最后用一个球形距离截出分形表面；再放入一个移动小球光源，用二次 `dive` 判断阴影。
 
-原始描述线索：many thanks to iq and his tutorials
+它适合放在“KIFS/空间折叠距离估计”章节。学习重点是如何从 `p.xz = abs(p.xz)-t` 这种简单折叠得到复杂边界。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它没有外部媒体依赖。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+`map(vec3 p)` 先加入一个发光球和远处平面/边界：
 
-主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing。
+```glsl
+float d = length(p-light.xyz)-light.w;
+d = min(d,max(10.-p.z,0.));
+```
 
-- GLSL 行数：60
-- GLSL 字节数：1551
-- 主要函数名：`dive`, `mainImage`, `map`, `norm`
+`light` 既是可见小球，也参与后续照明。随后是 KIFS 循环：
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 2
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 8
-- lightingMentions: 0
-- derivativeMentions: 0
+```glsl
+float t = 2.5;
+for (int i = 0; i < 13; i++) {
+    t = t * 0.66;
+    p.xy = m * p.xy;
+    p.yz = n * p.yz;
+    p.zx = nn * p.zx;
+    p.xz = abs(p.xz) - t;
+}
+d = min(d, length(p) - 1.4 * t);
+```
 
-Pass 结构如下：
+`m/n/nn` 是三个随时间变化的 2D 旋转矩阵，分别作用在 xy、yz、zx 平面。每轮旋转后对 `xz` 做镜像折叠并减去尺度 `t`，空间被不断折回、收缩和复制。最终的 `length(p)-1.4*t` 是折叠空间中的球距离，映回原空间后就成为复杂分形表面。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+`dive(vec3 p, vec3 d)` 是非常短的 sphere tracing：
+
+```glsl
+for (int i = 0; i < 20; i++) {
+    p += d * map(p);
+}
+return p;
+```
+
+它没有显式命中判断，而是固定 20 步后返回位置。主函数先从相机 `r` 沿视线 dive 到表面，再从表面朝光源 dive 一次：
+
+```glsl
+vec3 p = dive(r,d);
+d = normalize(light.xyz-p);
+vec3 bounce = dive(p+0.01*d,d);
+```
+
+如果 `bounce` 最后没有进入光球附近，就认为被遮挡：
+
+```glsl
+if (length(bounce-light.xyz) > light.w+0.1) col *= 0.2;
+```
+
+法线 `norm` 是三轴中心差分。颜色很简单：基础蓝灰色，根据法线和光方向做一次明暗，再用上面的二次 dive 做硬阴影。
 
 ## 重写简介
 
-kaleidoscopic iterative function 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、path tracing / ray tracing。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个极简 KIFS 分形 raymarch shader。它对空间点做 13 次时间变化的三轴旋转和 xz 镜像折叠，逐步缩小折叠尺度，再用折叠空间中的球距离生成黑色岩块状分形；固定步数 `dive` 找主命中和光线遮挡，中心差分求法线，最终用蓝灰色和硬阴影表现表面。
+
+在学习地图里，它是“KIFS 最小骨架”的案例。它说明复杂分形表面可以由重复的 rotate、abs、translate、scale 组合得到。
+
+## 教学拆解
+
+建议按五步读：
+
+1. 先读三组旋转矩阵 `m/n/nn`，理解时间如何改变折叠方向。
+2. 再读 `t*=0.66`，理解每轮结构尺度在缩小。
+3. 再读 `p.xz=abs(p.xz)-t`，这是 KIFS 镜像复制的核心。
+4. 再读 `length(p)-1.4*t`，理解最终仍然是一个球距离。
+5. 最后读第二次 `dive`，理解它如何近似光线遮挡。
+
+练习时可以把循环次数改成 1、3、6、13，对比分形层级；也可以固定 `m/n/nn` 不随时间动，观察结构稳定后的形状。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
+- KIFS 可从“旋转 + abs 折叠 + 平移 + 缩放”四步理解。
+- 折叠空间中的简单球体会映射成复杂原空间形体。
+- 固定步数 march 可用于短代码 demo，但要知道它牺牲了精确命中控制。
+- 二次 march 到光源是一种低成本阴影判断。
+- 时间改变折叠矩阵能让分形形体缓慢呼吸。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000122-MdKyRw-kaleidoscopic_iterative_function/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/MdKyRw-kaleidoscopic_iterative_function.md`
-- Local folder: `assets/love-top-1000/000122-MdKyRw-kaleidoscopic_iterative_function`
-- Thumbnail: `assets/love-top-1000/000122-MdKyRw-kaleidoscopic_iterative_function/thumbnail.jpg`
+- `dive` 没有命中阈值和 max distance，准确性不如标准 raymarch。
+- 材质非常简单，缺少 AO、反射、纹理或 tone mapping。
+- KIFS 参数高度耦合，小改动可能导致形体消失或过密。
+- 视觉更像分形岩块，不适合当作通用表面材质。

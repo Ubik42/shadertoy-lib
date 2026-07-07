@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T15:35:40.192Z",
+  "generated_at": "2026-07-07T15:40:09.598Z",
   "source": {
     "learning_map": "curation/knowledge/generated/shader-learning-map.json",
     "shader_index": "curation/knowledge/generated/shader-index.json",
@@ -15,8 +15,8 @@
   },
   "quality": {
     "total": 1000,
-    "deep_reviewed": 926,
-    "structured_draft": 44,
+    "deep_reviewed": 930,
+    "structured_draft": 40,
     "generated_or_unknown": 30,
     "source_available": 1000,
     "render_available": 663,

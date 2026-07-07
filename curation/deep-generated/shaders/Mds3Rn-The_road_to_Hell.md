@@ -8,68 +8,109 @@ source_url: https://www.shadertoy.com/view/Mds3Rn
 local_folder: assets/love-top-1000/000131-Mds3Rn-The_road_to_Hell
 thumbnail: assets/love-top-1000/000131-Mds3Rn-The_road_to_Hell/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/Mds3Rn-The_road_to_Hell.md
+deep_status: reviewed_visual_and_code_periodic_boolean_tube_tunnel_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：The road to Hell 主要归入 uncategorized: 未归类视觉效果。
+画面是一条高速穿行的异形隧道，里面充满重复管道、孔洞、球泡和鳞片状表面。颜色偏金黄、黑绿和粉灰，带明显 demoscene/64k intro 风格。它不是自然洞穴，而是由很多周期 tube 和 sphere 距离函数做布尔组合得到的程序机械/地狱通道。
 
-原始标签包括：raymarching, tunnel。
+这个案例的亮点是实现非常直接：`draw_scene` 里没有复杂噪声，也没有贴图，只有 `mod` 周期重复、圆形距离和 `min/max/mix` 布尔运算。作者把 tube、hole、bubble 等多个周期结构互相相交/相减，得到看似复杂的隧道。
 
-原始描述线索：A pixel shader I did for Razor 1911's "The Scene Is Dead" 64k intro. It's a pretty simple mix of boolean operations on various tubes and spheres but I'm pretty statisfied with the final result :D
+它适合放在“周期距离场与布尔隧道”章节。学习重点是如何用少量重复 primitives 做出 64k intro 式高密度画面。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它没有外部媒体依赖。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+基础相机从屏幕坐标得到 ray：
 
-主要技术归类为：raymarching: raymarching / sphere tracing；lighting-materials: lighting / material shading。
+```glsl
+vec3 dir = normalize(vec3(p*vec2(1.77,1.0),1.0));
+dir.zx = rotate(dir.zx,-PI*speed*0.25);
+dir.xy = rotate(dir.xy,-speed*0.5);
+vec3 ray = vec3(ground_x,ground_y,ground_z-speed*2.5);
+```
 
-- GLSL 行数：66
-- GLSL 字节数：2445
-- 主要函数名：`draw_scene`, `mainImage`, `rotate`
+相机沿 z 方向前进，同时 ray 做 y/z 与 x/y 旋转，制造坠入隧道的旋转感。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+`draw_scene(vec3 p)` 中每个结构都是周期距离。比如 `tunnel1`：
 
-Pass 结构如下：
+```glsl
+float tunnel1 = length(mod(p.xy,tunnel1_p)-tunnel1_p*0.5)-tunnel1_w;
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+这表示 xy 平面上以 `tunnel1_p` 为周期重复的圆形管结构。`tunnel2` 类似，但半径随 y 和 z 的 cosine 波动：
+
+```glsl
+tunnel2_w = tunnel2_p*0.2125
+          + tunnel2_p*0.0125*cos(PI*p.y*8.0)
+          + tunnel2_p*0.0125*cos(PI*p.z*8.0);
+```
+
+`hole1/hole2/hole3` 分别在 xz、yz、xy 平面上生成不同周期和半径的孔洞。`tube` 是更细的周期管，半径随 z 高频震荡；`bubble` 是很小的周期泡状结构。
+
+最终布尔组合集中在一行：
+
+```glsl
+return max(
+    min(min(-tunnel1, mix(tunnel2,-bubble,0.375)),
+        max(min(-hole1,hole2),-hole3)),
+    -tube);
+```
+
+这里 `min` 倾向并集，`max` 倾向交集/裁切，负号把内外翻转。虽然可读性压缩，但可以理解为：用两个大 tunnel 定义主结构，用 hole 系列挖穿和裁切，再用 `-tube` 限制/叠入细管。复杂感主要来自多个不同周期结构相互干涉。
+
+主函数固定 march 96 步：
+
+```glsl
+for(int i=0;i<ray_n;i++) {
+    float k = draw_scene(ray+dir*t);
+    t += k*0.75;
+}
+```
+
+没有 early break，符合 64k intro 的紧凑写法。命中后用三个偏移点估计法线：
+
+```glsl
+vec3 n = normalize(vec3(draw_scene(hit+h.xyx),
+                        draw_scene(hit+h.yxy),
+                        draw_scene(hit+h.yyx)));
+```
+
+这不是标准中心差分，因为没有减去基准值，但在这个高对比风格里足够得到表面方向变化。最终颜色由法线分量、距离 `t` 和屏幕 y 混合得到，没有真实材质模型。
 
 ## 重写简介
 
-The road to Hell 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个周期 tube/hole 布尔隧道 shader。它用 `mod` 在不同坐标平面上重复圆形距离场，生成 tunnel、hole、tube、bubble 等基础结构，再用 `min/max/mix` 和符号翻转做并集、交集和裁切；相机沿 z 前进并旋转，固定步数 march 后用近似法线和距离调色，形成 64k intro 风格的地狱道路。
+
+在学习地图里，它是“布尔组合如何堆出复杂隧道”的案例。它说明早期 demoscene shader 常靠周期 primitive 干涉，而不是大段噪声或贴图。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `mod(p.xy,period)`，理解周期圆形结构。
+2. 再分别看 `tunnel/hole/tube/bubble`，把每个 primitive 单独画出来。
+3. 再读最终 `return max(min(...),-tube)`，逐层拆布尔关系。
+4. 再读相机旋转，理解为什么画面像向前坠落。
+5. 再读固定 96 步 march，理解这种 demo 写法的取舍。
+6. 最后读颜色公式，观察法线、距离和屏幕 y 如何制造金属/地狱色调。
+
+练习时可以把最终 return 改成只返回 `tunnel1` 或 `hole1`，逐个恢复各结构；再逐步加回布尔组合，学习复杂隧道如何累积出来。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
+- `mod` 加圆形距离是周期管道和孔洞的基础。
+- 不同平面的周期结构相互布尔，会产生很高的视觉密度。
+- 64k intro 风格常用固定步数、短公式和经验调色。
+- 小幅半径 cosine 扰动能让重复结构不那么死板。
+- 相机旋转比几何动画更便宜，也能制造强运动感。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000131-Mds3Rn-The_road_to_Hell/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/Mds3Rn-The_road_to_Hell.md`
-- Local folder: `assets/love-top-1000/000131-Mds3Rn-The_road_to_Hell`
-- Thumbnail: `assets/love-top-1000/000131-Mds3Rn-The_road_to_Hell/thumbnail.jpg`
+- 距离函数经过复杂布尔和符号翻转后不严格，march 稳定性依赖保守系数。
+- 没有 early break，固定 96 步在空白区域也会计算。
+- 法线估计不标准，适合风格化但不适合真实光照。
+- 画面高密度且公式耦合，局部修改容易影响整体隧道结构。

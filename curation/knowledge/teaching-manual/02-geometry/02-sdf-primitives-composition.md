@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：已深读 75，结构化草稿 11，其他生成/未知 5
+- 整理质量：已深读 76，结构化草稿 10，其他生成/未知 5
 
 高频辅助技术：
 
@@ -79,11 +79,11 @@
 |---|---:|
 | 技术实现/几何生成/SDF_Raymarching | 91 |
 | 技术实现/运行能力/可完整预览 | 86 |
-| 技术实现/渲染与材质/法线_阴影_AO | 79 |
+| 技术实现/渲染与材质/法线_阴影_AO | 80 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 46 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 41 |
 | 技术实现/运行能力/依赖外部媒体 | 37 |
-| 技术实现/音视频与输入/纹理采样 | 34 |
+| 技术实现/音视频与输入/纹理采样 | 35 |
 | 技术实现/渲染与材质/体积渲染 | 30 |
 | 技术实现/程序信号/Hash_随机 | 28 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 22 |
@@ -265,12 +265,12 @@
 
 ### 性能、压缩表达、Code Golf 与 Demoscene 技巧（2）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/运行能力/可完整预览。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #120 Neural Stanford Bunny (5 kb) / 用隐式神经网络压缩的 Stanford Bunny | 4 | 进阶 | 小型 SIREN 网络可以把复杂形体压成一段 shader 代码，不需要 mesh 顶点。；对隐式 SDF 做 sphere tracing 与差分法线，渲染流程仍和普通 SDF… |
-| #803 The road to Hell / 以程序几何为核心的三维 shader | 2 | 案例 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；SDF 基元、布尔组合与 Raymarching：理解距离函数、sphere tracing、法线估计、sof… |
+| #803 The road to Hell / 周期 tube/hole 布尔隧道 shader | 2 | 案例 | mod 加圆形距离是周期管道和孔洞的基础。；不同平面的周期结构相互布尔，会产生很高的视觉密度。；64k intro 风格常用固定步数、短公式和经验调色。；小幅半径 cosine … |
 
 ## 案例详解
 
@@ -3171,7 +3171,7 @@ mod(p, cell)-cell/2 是快速生成重复空间结构的基础，适合洞穴、
 
 **对照阅读**
 
-#507 Structures / 极简 SDF 结构实验、#349 Echeveria II / 程序化多肉莲座花、#225 Just another cube / 极简但完整的发光圆角立方体 raymarch shader、#370 Insect / 固定输入纹理驱动的程序化昆虫动画
+#507 Structures / 极简 SDF 结构实验、#803 The road to Hell / 周期 tube/hole 布尔隧道 shader、#349 Echeveria II / 程序化多肉莲座花、#225 Just another cube / 极简但完整的发光圆角立方体 raymarch shader
 
 **边界与注意**
 
@@ -3373,7 +3373,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 
 **对照阅读**
 
-#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#507 Structures / 极简 SDF 结构实验、#803 The road to Hell / 以程序几何为核心的三维 shader、#603 大龙猫 - Tunnel Cable / 分段随机路径隧道 runner
+#803 The road to Hell / 周期 tube/hole 布尔隧道 shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#507 Structures / 极简 SDF 结构实验、#603 大龙猫 - Tunnel Cable / 分段随机路径隧道 runner
 
 **边界与注意**
 
@@ -3657,27 +3657,27 @@ Torus Hive 是一个火焰、能量或发光体效果。代码结构属于 singl
 
 补写时先打开本地 GLSL 和预览结果，重点 核对 AO、SDF、getnorm、hexa、mainImage、spec 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
-### #803 The road to Hell / 以程序几何为核心的三维 shader
+### #803 The road to Hell / 周期 tube/hole 布尔隧道 shader
 
 - 原站：https://www.shadertoy.com/view/Mds3Rn
 - 深读：[doc](../../../deep-generated/shaders/Mds3Rn-The_road_to_Hell.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：2 / 案例，优先级 85
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_periodic_boolean_tube_tunnel_deep）
+- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-The road to Hell 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 draw_scene、mainImage、rotate 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个周期 tube/hole 布尔隧道 shader。它用 mod 在不同坐标平面上重复圆形距离场，生成 tunnel、hole、tube、bubble 等基础结构，再用 min/max/mix 和符号翻转做并集、交集和裁切；相机沿 z 前进并旋转，固定步数 march 后用近似法线和距离调色，形成 64k intro 风格的地狱道路。 在学习地图里，它是“布尔组合如何堆出复杂隧道”的案例。它说明早期 demoscene shader 常靠周期 primitive 干涉，而不是大段噪声或贴图。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；lighting-materials: lighting / material shading。 - GLSL 行数：66 - GLSL 字节数：2445 - 主要函数名：draw_scene, mainImage, rotate - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 draw_scene、mainImage、rotate 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+基础相机从屏幕坐标得到 ray： 相机沿 z 方向前进，同时 ray 做 y/z 与 x/y 旋转，制造坠入隧道的旋转感。 draw_scene(vec3 p) 中每个结构都是周期距离。比如 tunnel1： 这表示 xy 平面上以 tunnel1_p 为周期重复的圆形管结构。tunnel2 类似，但半径随 y 和 z 的 cosine 波动： hole1/hole2/hole3 分别在 xz、yz、xy 平面上生成不同周期和半径的孔洞。tube 是更细的周期管，半径随 z 高频震荡；bubble 是很小的周期泡状结构。 最终布尔组合集中在一行： 这里 min 倾向并集，max 倾向交集/裁切，负号把内外翻转。虽然可读性压缩，但可以理解为：用两个大 tunnel 定义主结构，用 hole 系列挖穿和裁切，再用 -tube 限制/叠入细管。复杂感主要来自多个不同周期结构相互干涉。 主函数固定 march 96 步： 没有 early break，符合 64k intro 的紧凑写法。命中后用三个偏移点估计法线： 这不是标准中心差分，因为没有减去基准值，但在这个高对比风格里足够得到表面方向变化。最终颜色由法线分量、距离 t 和屏幕 y 混合得到，没有真实材质模型。
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；SDF 基元、布尔组合与 Raymarching：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/Value_Perlin_Simplex 噪声
+mod 加圆形距离是周期管道和孔洞的基础。；不同平面的周期结构相互布尔，会产生很高的视觉密度。；64k intro 风格常用固定步数、短公式和经验调色。；小幅半径 cosine 扰动能让重复结构不那么死板。；相机旋转比几何动画更便宜，也能制造强运动感。
 
 **学习动作**
 
@@ -3687,17 +3687,13 @@ The road to Hell 是一个以程序几何为核心的三维 shader。代码结�
 
 **对照阅读**
 
-#225 Just another cube / 极简但完整的发光圆角立方体 raymarch shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#897 Neon Tunnel / 火焰、能量或发光体效果、#978 Torus Hive / 火焰、能量或发光体效果
+#225 Just another cube / 极简但完整的发光圆角立方体 raymarch shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#507 Structures / 极简 SDF 结构实验
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000131-Mds3Rn-The_road_to_Hell/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 draw_scene、mainImage、rotate 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 距离函数经过复杂布尔和符号翻转后不严格，march 稳定性依赖保守系数。
+- 没有 early break，固定 96 步在空白区域也会计算。
+- 法线估计不标准，适合风格化但不适合真实光照。
 
 ### #984 cables2 / 以程序几何为核心的三维 shader
 

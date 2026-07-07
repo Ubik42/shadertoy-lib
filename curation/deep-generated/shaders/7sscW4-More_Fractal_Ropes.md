@@ -8,70 +8,105 @@ source_url: https://www.shadertoy.com/view/7sscW4
 local_folder: assets/love-top-1000/000117-7sscW4-More_Fractal_Ropes
 thumbnail: assets/love-top-1000/000117-7sscW4-More_Fractal_Ropes/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/7sscW4-More_Fractal_Ropes.md
+deep_status: reviewed_visual_and_code_fractal_rope_fold_cubemap_reflection_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：More Fractal Ropes 主要归入 fractal-form: 分形形体。
+画面是一团高反射、金属/陶瓷质感的分形绳索。大量白色、蓝色、棕色弯曲条带交织，像管线、肌腱、缆绳或抽象雕塑。它不是普通圆柱阵列，而是通过反复折叠和旋转坐标，把同一个距离函数递归成复杂绳状结构。
 
-原始标签包括：raymarching, template, artofcode。
+这个案例的亮点是把 Art of Code 风格的 raymarch 模板和一个短小的 folding distance function 结合起来。几何本身由 `GetDist` 中的 abs mirror、旋转、偏移和尺度递减生成；材质则主要靠 cubemap 反射和 palette 调色，因此画面显得像抛光材质。
 
-原始描述线索：still not too good at colors etc,
+它适合放在“分形绳索与反射材质”章节。学习重点是折叠如何制造复杂形体，以及 cubemap 如何让抽象几何迅速变得有材质。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+依赖输入：`iChannel0` 是 cubemap，用于反射采样。
 
 ## 代码理解
 
-代码结构初判为 image + common，复杂度为 medium。
+Common 里提供几个工具：`pal` 是 IQ 风格余弦调色板，`thc/ths` 是 tanh 压缩的 cos/sin，`h21` 是 hash。这份 shader 实际主线主要用到 `pal`。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+`GetDist(vec3 p)` 是几何核心。它取 `p.xz` 作为截面：
 
-- GLSL 行数：162
-- GLSL 字节数：4918
-- 主要函数名：`GetDist`, `GetNormal`, `GetRayDir`, `RayMarch`, `Rot`, `h21`, `mainImage`, `mlength`, `pal`, `thc`, `ths`
+```glsl
+vec2 uv = p.xz;
+uv.x = abs(uv.x);
+float th = 0.4 * p.y - 0.6 * time;
+float n = 9.;
+float m = 1.8;
+```
 
-- bufferReads: 0
-- textureSamples: 1
-- loops: 2
-- noiseMentions: 0
-- raymarchMentions: 2
-- sdfMentions: 0
-- lightingMentions: 2
-- derivativeMentions: 0
+`uv.x = abs(uv.x)` 先做左右镜像。循环 9 次，每次把 uv 向一个方向偏移、按 y 和时间旋转、再镜像：
 
-Pass 结构如下：
+```glsl
+uv -= m * q;
+th += 0.5 * p.y + 0.05 * time;
+uv = Rot(th) * uv;
+uv.x = abs(uv.x);
+m *= 0.05 * cos(8. * length(uv)) + 0.55;
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:cubemap /media/a/793a105653fbdadabdc1325ca08675e1ce48ae5f12e37973829c87bea4be3232.png | 0:4dfGRr |
-| Common | common | `common.glsl` | - | - |
+这是一种迭代 folding：每轮把空间折回一侧，再旋转和缩小尺度。`m` 决定下一轮偏移尺度，并被 `cos(8*length(uv))` 轻微调制，因此绳索半径和间距会产生波纹。
+
+最终距离是：
+
+```glsl
+float d = length(uv) - 2. * m;
+return 0.5 * d;
+```
+
+也就是到当前折叠后圆形截面的距离。乘 0.5 让 raymarch 更保守。
+
+Raymarch、normal 和 camera 都是标准模板：`RayMarch` 累加 `GetDist`，`GetNormal` 三轴差分，`GetRayDir` 根据相机位置和目标生成射线。相机当前固定在半径 5.5 的位置，y 随时间上升，目标也随 y 上升，因此画面像沿绳索结构向上移动。
+
+材质命中后先做 diffuse：
+
+```glsl
+float dif = max(dot(n, normalize(vec3(1,2,3))), 0.);
+col = vec3(dif*difPower + ambient);
+```
+
+然后用反射方向采样 cubemap：
+
+```glsl
+vec3 r = reflect(rd, n);
+col *= texture(iChannel0, r).rgb;
+col *= 1. + r.y;
+col *= pal(r.y, e, e, e, 0.35 * vec3(0.,0.33,0.66));
+```
+
+抽象绳索之所以显得像金属或玻璃，很大程度来自 cubemap 反射和 `r.y` 调色，而不是复杂 BRDF。
 
 ## 重写简介
 
-More Fractal Ropes 是一个分形结构或迭代形体效果。代码结构属于 image + common，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、postprocess / screen filter。它还会采样 cubemap 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个分形绳索 raymarch shader。它在 xz 截面上反复执行 abs mirror、旋转、偏移和尺度递减，把简单圆形距离迭代成多股交织绳索；命中后用差分法线、简单漫反射、cubemap 反射和余弦调色板生成高反射材质。几何复杂度来自 folding，材质复杂度来自环境反射。
+
+在学习地图里，它是“折叠形体 + 反射材质”的案例。它说明抽象分形不一定要靠颜色花哨，给它稳定法线和 cubemap 后就会具备雕塑质感。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `uv = p.xz`，确认几何主要在截面空间生成。
+2. 再读 `uv.x=abs(uv.x)`，理解镜像 folding。
+3. 再读循环里的 `uv -= m*q` 和 `Rot(th)`，理解绳索为何弯曲交织。
+4. 再读 `m *= ...`，理解尺度递减和波纹调制。
+5. 再读 `length(uv)-2*m`，理解折叠后仍然是圆形截面距离。
+6. 最后读 cubemap 采样，理解材质感和几何感的分工。
+
+练习时可以把循环次数从 9 改成 1、3、6，观察复杂度增长；也可以把 `texture(iChannel0,r)` 改成纯色，比较 cubemap 对材质的贡献。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 复杂绳索可以由 2D 截面 folding 生成，不一定要扫掠曲线。
+- `abs` 镜像加旋转是构造 kaleidoscopic/fractal 结构的基本积木。
+- 对不严格距离函数乘小于 1 的系数能提高 raymarch 稳定性。
+- 抽象几何加 cubemap 反射能快速获得金属/玻璃质感。
+- Common pass 适合放调色板、hash、数学工具，主 pass 更清晰。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000117-7sscW4-More_Fractal_Ropes/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/7sscW4-More_Fractal_Ropes.md`
-- Local folder: `assets/love-top-1000/000117-7sscW4-More_Fractal_Ropes`
-- Thumbnail: `assets/love-top-1000/000117-7sscW4-More_Fractal_Ropes/thumbnail.jpg`
+- 几何没有真实绳股拓扑，只是折叠距离场形成的视觉绳索。
+- cubemap 决定了很多质感，换环境贴图会明显改变画面。
+- 没有阴影、AO 或多次反射，结构层次主要靠法线和反射。
+- `MAX_STEPS=400` 对复杂折叠较重，低端设备可能需要降步数。
