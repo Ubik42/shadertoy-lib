@@ -1,7 +1,7 @@
 # Lighting / Materials
 
 - Topic ID: `lighting-materials`
-- Indexed shaders: 736
+- Indexed shaders: 735
 - Query: `npm run knowledge:query -- --topic=lighting-materials --limit=12`
 
 ## Learning Use

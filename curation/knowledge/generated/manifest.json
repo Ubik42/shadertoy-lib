@@ -59,6 +59,8 @@
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_forest_moon_fog_deep": 1,
       "reviewed_visual_and_code_2d_industrial_voronoi": 1,
+      "reviewed_visual_and_code_2d_isometric_cube_circle_pencil_deep": 1,
+      "reviewed_visual_and_code_2d_sdf_debug_distance_trace_deep": 1,
       "reviewed_visual_and_code_3d_noise_flythrough_cc_by_nc_sa_deep": 1,
       "reviewed_visual_and_code_abstract_vortex_restricted": 1,
       "reviewed_visual_and_code_alien_orb_cc_by_nc_sa": 1,
@@ -66,6 +68,7 @@
       "reviewed_visual_and_code_analytic_checker_filtering_deep": 1,
       "reviewed_visual_and_code_analytic_sphere_ambient_occlusion_deep": 1,
       "reviewed_visual_and_code_apollonian_voronoi_server_tunnel_deep": 1,
+      "reviewed_visual_and_code_archimedean_spiral_decorated_sdf_deep": 1,
       "reviewed_visual_and_code_audio_contract": 1,
       "reviewed_visual_and_code_audio_eclipse_hsl_ring_deep": 1,
       "reviewed_visual_and_code_audio_image_codec": 1,
@@ -162,6 +165,7 @@
       "reviewed_visual_and_code_heightfield_raymarch_river_reflection_deep": 1,
       "reviewed_visual_and_code_heightfield_traversal": 1,
       "reviewed_visual_and_code_hex_rgb_flower_pattern_deep": 1,
+      "reviewed_visual_and_code_hex_torus_hive_glow_deep": 1,
       "reviewed_visual_and_code_hex_truchet_log_polar_deep": 1,
       "reviewed_visual_and_code_hexagold_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_humanimation_mocap_feedback": 1,
@@ -358,12 +362,12 @@
       "reviewed_visual_and_code_wind_waker_ocean_foam_pattern_deep": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
       "reviewed_visual_and_code_worley_snow_slope_moon_deep": 1,
-      "structured_draft_from_generated_card": 40
+      "structured_draft_from_generated_card": 36
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 930
+        "count": 934
       },
       {
         "id": "cc_by_nc_sa",
@@ -378,7 +382,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 542
+        "count": 545
       },
       {
         "id": "raymarching-sdf",
@@ -388,7 +392,7 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 528
+        "count": 527
       },
       {
         "id": "fractal-folding",
@@ -398,7 +402,7 @@
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 392
+        "count": 393
       },
       {
         "id": "water-terrain-nature",
@@ -408,12 +412,12 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 736
+        "count": 735
       },
       {
         "id": "path-tracing",
         "title": "Path Tracing / Ray Tracing",
-        "count": 100
+        "count": 101
       },
       {
         "id": "postprocessing",
@@ -423,7 +427,7 @@
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 330
+        "count": 329
       },
       {
         "id": "simulation-fluid",
@@ -438,12 +442,12 @@
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 322
+        "count": 323
       },
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 222
+        "count": 220
       },
       {
         "id": "interaction-game-ui",
@@ -453,7 +457,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 761
+        "count": 758
       },
       {
         "id": "optimization-code-golf",

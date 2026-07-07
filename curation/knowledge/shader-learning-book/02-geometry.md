@@ -197,7 +197,7 @@
 | 603 | 大龙猫 - Tunnel Cable / 分段随机路径隧道 runner | SDF 基元、布尔组合与 Raymarching | 3 | core | 88 | [doc](../../deep-generated/shaders/MfVfz3-_-_Tunnel_Cable.md) |
 | 870 | Crypt Roots / Crypt Roots 相关的程序视觉效果 | SDF 基元、布尔组合与 Raymarching | 3 | core | 88 | [doc](../../deep-generated/shaders/wdXSWn-Crypt_Roots.md) |
 | 914 | yoke 枷锁 - mouse / yoke 枷锁 - mouse 是一个以程序几何为核心的三维... | SDF 基元、布尔组合与 Raymarching | 3 | core | 88 | [doc](../../deep-generated/shaders/X3GGW3-yoke_-_mouse.md) |
-| 982 | Decorated Christmas Spiral / 以程序几何为核心的三维 shader | SDF 基元、布尔组合与 Raymarching | 3 | core | 88 | [doc](../../deep-generated/shaders/3dVfDc-Decorated_Christmas_Spiral.md) |
+| 982 | Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader | SDF 基元、布尔组合与 Raymarching | 3 | core | 88 | [doc](../../deep-generated/shaders/3dVfDc-Decorated_Christmas_Spiral.md) |
 | 120 | Neural Stanford Bunny (5 kb) / 用隐式神经网络压缩的 Stanford Bunny | SDF 基元、布尔组合与 Raymarching | 4 | advanced | 88 | [doc](../../deep-generated/shaders/wtVyWK-Neural_Stanford_Bunny_5_kb_.md) |
 | 138 | Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面 | SDF 基元、布尔组合与 Raymarching | 4 | core | 88 | [doc](../../deep-generated/shaders/MsVfz1-Neon_Lit_Hexagons.md) |
 | 172 | Full Spectrum Cyber / 赛博蜂巢隧道 shader | SDF 基元、布尔组合与 Raymarching | 4 | core | 88 | [doc](../../deep-generated/shaders/XcXXzS-Full_Spectrum_Cyber.md) |
@@ -208,7 +208,7 @@
 | 788 | Endless living creature / 极简有机体 raymarch shader | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 86 | [doc](../../deep-generated/shaders/tljXWy-Endless_living_creature.md) |
 | 897 | Neon Tunnel / 火焰、能量或发光体效果 | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 86 | [doc](../../deep-generated/shaders/wl2SRK-Neon_Tunnel.md) |
 | 919 | Ray Marching Experiment 43 / 以程序几何为核心的三维 shader | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 86 | [doc](../../deep-generated/shaders/lstXRl-Ray_Marching_Experiment_43.md) |
-| 978 | Torus Hive / 火焰、能量或发光体效果 | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 86 | [doc](../../deep-generated/shaders/NsdXzf-Torus_Hive.md) |
+| 978 | Torus Hive / 蓝紫色的环形蜂巢/扭结结构 | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 86 | [doc](../../deep-generated/shaders/NsdXzf-Torus_Hive.md) |
 | 49 | 20221105_inercia intended one / livecoding/音乐主题的程序化电子控制台 shader | SDF 基元、布尔组合与 Raymarching | 4 | case-study | 86 | [doc](../../deep-generated/shaders/cs2GWD-20221105_inercia_intended_one.md) |
 | 803 | The road to Hell / 周期 tube/hole 布尔隧道 shader | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 85 | [doc](../../deep-generated/shaders/Mds3Rn-The_road_to_Hell.md) |
 | 984 | cables2 / 以程序几何为核心的三维 shader | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 85 | [doc](../../deep-generated/shaders/wlKXWc-cables2.md) |

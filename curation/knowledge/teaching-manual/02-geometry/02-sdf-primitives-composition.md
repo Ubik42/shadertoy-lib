@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：已深读 76，结构化草稿 10，其他生成/未知 5
+- 整理质量：已深读 78，结构化草稿 8，其他生成/未知 5
 
 高频辅助技术：
 
@@ -80,12 +80,12 @@
 | 技术实现/几何生成/SDF_Raymarching | 91 |
 | 技术实现/运行能力/可完整预览 | 86 |
 | 技术实现/渲染与材质/法线_阴影_AO | 80 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 46 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 41 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 47 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 39 |
 | 技术实现/运行能力/依赖外部媒体 | 37 |
 | 技术实现/音视频与输入/纹理采样 | 35 |
-| 技术实现/渲染与材质/体积渲染 | 30 |
-| 技术实现/程序信号/Hash_随机 | 28 |
+| 技术实现/渲染与材质/体积渲染 | 31 |
+| 技术实现/程序信号/Hash_随机 | 27 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 22 |
 | 技术实现/音视频与输入/鼠标 | 20 |
 | 技术实现/后处理/色调映射 | 18 |
@@ -170,7 +170,7 @@
 | #342 Truchet Tentacles / 3D Truchet 管道场景 | 4 | 核心 | 2D Truchet 的核心是“单元内连接规则”，推广到 3D 时可以让三组弧在 xyz 方向互换。；用 8 种坐标翻转/交换选择随机 cell orientation，是保持结… |
 | #659 Extruded Truchet Pattern / 挤出式 Truchet SDF shader | 3 | 核心 | 复杂 3D 装饰图案可以从 2D SDF 开始，先得到稳定局部距离，再统一挤出。；opExtrusion 是把 logo、花纹、tile、字形转成 3D relief 的常用桥接… |
 | #104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道 | 3 | 核心 | 纹理灰度可以直接驱动重复柱体高度，快速生成“数据城市”。；skew/unskew 坐标比直接旋转单个物体更适合生成倾斜平铺。；在 raymarch 循环里累计 glow，可以避免… |
-| #982 Decorated Christmas Spiral / 以程序几何为核心的三维 shader | 3 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；SDF 基元、布尔组合与 Raymarchi… |
+| #982 Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader | 3 | 核心 | 复杂路径装饰可先转换到 (arcLength, crossSection) 局部坐标。；阿基米德螺旋的弧长可用于让装饰沿路径均匀分布。；材质 ID 可以用整数部分表示类别、小数部… |
 
 ### 风格化插画、海报、笔触与非真实感渲染（4）
 
@@ -192,7 +192,7 @@
 | #225 Just another cube / 极简但完整的发光圆角立方体 raymarch shader | 2 | 核心 | Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 过程中累积“接近表面的程度”，可便宜地生成体积 glow。；中心差分法线足够支撑小型 SDF demo… |
 | #350 Hologram Boxes / 全息沙盘式 raymarch 场景 | 3 | 核心 | 低成本“全息城市”可以用平面网格中的窄 box 阵列实现，复杂度主要来自高度函数。；体积光不必真的散射，可沿视线采样并查询同一个高度场来制造光柱存在感。；圆形边界和高度四次方亮度… |
 | #897 Neon Tunnel / 火焰、能量或发光体效果 | 2 | 案例 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；把外部纹理/音频/视频等输入当作可替换资源层。；SDF 基元、布尔组合与 Raymarching：理解距离函数… |
-| #978 Torus Hive / 火焰、能量或发光体效果 | 2 | 案例 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；SDF 基元、布尔组合与 Raymarching：理解距离函数、sphere tracing、法线估计、sof… |
+| #978 Torus Hive / 蓝紫色的环形蜂巢/扭结结构 | 2 | 案例 | 用多边形范数替换欧氏长度，可以快速改变 SDF 风格。；双层 abs 折叠适合做嵌套台阶、槽线和蜂巢边。；正交 raymarch 适合展示雕塑式几何。；小发光体可以用距离反比在 … |
 
 ### Bloom、景深、运动模糊、色调映射与风格化后期（3）
 
@@ -607,7 +607,7 @@ Extruded Bauhaus Truchet Pattern 是一个完整的程序材质/几何构图样�
 
 **对照阅读**
 
-#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#744 Flying Centipede / 单 pass 程序生物 shader、#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...、#982 Decorated Christmas Spiral / 以程序几何为核心的三维 shader
+#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#744 Flying Centipede / 单 pass 程序生物 shader、#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...、#408 Steel Lattice / raymarched 钢铁晶格通道
 
 **边界与注意**
 
@@ -1789,7 +1789,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 
 **对照阅读**
 
-#976 Oldschool Tube / 以程序几何为核心的三维 shader、#392 Sphere FBM / 用 sphere fields 构造 FBM 距离场的 SDF 示例、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#982 Decorated Christmas Spiral / 以程序几何为核心的三维 shader
+#976 Oldschool Tube / 以程序几何为核心的三维 shader、#392 Sphere FBM / 用 sphere fields 构造 FBM 距离场的 SDF 示例、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#145 h e e e l i x / 把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he...
 
 **边界与注意**
 
@@ -1976,7 +1976,7 @@ Image pass 用 SDF 拼出完整场景。Map 中组合了球体、圆柱、线段
 
 **对照阅读**
 
-#982 Decorated Christmas Spiral / 以程序几何为核心的三维 shader、#566 Splitting DNA / 原子级 DNA 双螺旋 SDF shader、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader
+#566 Splitting DNA / 原子级 DNA 双螺旋 SDF shader、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#783 GCLH [Commented] / 以程序几何为核心的三维 shader
 
 **边界与注意**
 
@@ -2285,7 +2285,7 @@ Log-bisection 藤蔓穿行 shader。它用三组重复圆柱 SDF 和 smooth min 
 
 **对照阅读**
 
-#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#982 Decorated Christmas Spiral / 以程序几何为核心的三维 shader、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景
+#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#982 Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景
 
 **边界与注意**
 
@@ -2789,7 +2789,7 @@ Oldschool Tube 是一个以程序几何为核心的三维 shader。代码结构�
 
 **对照阅读**
 
-#982 Decorated Christmas Spiral / 以程序几何为核心的三维 shader、#519 Maze Lattice / 迷宫 lattice 的表面化版本、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#542 Inside the torus / 从 torus 内壁观察的 gyroid raymarch
+#519 Maze Lattice / 迷宫 lattice 的表面化版本、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#542 Inside the torus / 从 torus 内壁观察的 gyroid raymarch、#334 Worms / 程序化 SDF 蠕虫/软管场景
 
 **边界与注意**
 
@@ -3263,27 +3263,27 @@ yoke 枷锁 - mouse 是一个以程序几何为核心的三维 shader。代码�
 
 补写时先打开本地 GLSL 和预览结果，重点 核对 bk、braid、braid3、braidx、dlian、drawms 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
-### #982 Decorated Christmas Spiral / 以程序几何为核心的三维 shader
+### #982 Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader
 
 - 原站：https://www.shadertoy.com/view/3dVfDc
 - 深读：[doc](../../../deep-generated/shaders/3dVfDc-Decorated_Christmas_Spiral.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：2D 形状函数、mask 与抗锯齿、法线、阴影、AO 与基础光照、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、2D SDF 图形、Bloom_Glow、色调映射
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_archimedean_spiral_decorated_sdf_deep）
+- 技术标签：2D 形状函数、mask 与抗锯齿、法线、阴影、AO 与基础光照、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、Bloom_Glow、色调映射、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Decorated Christmas Spiral 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 GetDist、GetMat、GetNormal、GetRayDir、Hash21 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个阿基米德螺旋装饰 SDF shader。它先用 spiralUV2 把 xz 平面中的螺旋带映射到沿路径弧长和横向偏移，再在这个展开域中调用 decoratedStick 生成金色核心、编织藤条、星形/方形雕刻和闪烁球灯；raymarch 时使用螺旋 cell 距离限制步长，并额外累积灯球 glow，最终以 outdoor lighting、soft shadow 和 AO 渲染成圣诞螺旋。 在学习地图里，它是“路径参数化后复用局部 SDF”的案例。它说明复杂曲线装饰可以先展开成直线坐标，再把已有直棒/绳索/球体逻辑套上去。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive。 - GLSL 行数：411 - GLSL 字节数：12665 - 主要函数名：GetDist, GetMat, GetNormal, GetRayDir, Hash21, RayMarch, arclength, balls, braids, calcOcclusion, calcSoftshadow, carvings, decoratedStick, mainImage, rot, sdBox, sdHexagram, sdSegment, sdVerticalCapsule, smax, spiralLength, spiralUV2 - bufferReads: 0 - textureSamples: 0 - loops: 5 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 11 - lightingMentions: 0 - derivativeMentions: 1 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和…
+spiralUV2 是几何入口。它使用阿基米德螺旋关系，把点 p.xz 转成极坐标： grad 表示当前点落在哪一圈附近。通过 round 找最近的螺旋 turn，得到横向距离 uv.y： 同时它用 spiralLength 计算沿螺旋的弧长，作为 uv.x： 于是命中螺旋带的点可以被重写成： decoratedStick 是一根 40 单位长的装饰棒。核心通过 capsule 距离得到： carvings 在棒子上按 x 方向离散放置星形和方形小窗，braids 通过 yz 平面反复 abs、45 度旋转和随 x 扭转生成四股藤条，balls 按 x 方向 rank 放球形装饰。每类物体返回距离和 ID，ID 被打包进材质： glowDist 只来自球形灯和闪烁项： Raymarch 里除了主距离 dS，还用 dC 控制不要跨过螺旋 cell 边界： 这能减少从螺旋带外跳过细节的问题。每步还根据 glowDist 累积光晕： 材质根据 m 分支：5 是球，4 是内部亮雕刻，2 是藤条，1 是金色螺旋核心。光照包含 sun diffuse、soft shadow、sky/bounce、AO 和 specular，最后加 glowCumul 并 sqrt gamma。
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；SDF 基元、布尔组合与 Raymarching：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。；技术实现/几何生成/曲线_线段距离
+复杂路径装饰可先转换到 (arcLength, crossSection) 局部坐标。；阿基米德螺旋的弧长可用于让装饰沿路径均匀分布。；材质 ID 可以用整数部分表示类别、小数部分打包对象编号。；glow 可以用“到发光物体的近似距离”沿 ray 累积。；对曲线域 raymarch 时，cell/boundary 距离可用来限制步长，避免跳过细节。
 
 **学习动作**
 
@@ -3293,17 +3293,13 @@ Decorated Christmas Spiral 是一个以程序几何为核心的三维 shader。�
 
 **对照阅读**
 
-#976 Oldschool Tube / 以程序几何为核心的三维 shader、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#783 GCLH [Commented] / 以程序几何为核心的三维 shader、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...
+#976 Oldschool Tube / 以程序几何为核心的三维 shader、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#659 Extruded Truchet Pattern / 挤出式 Truchet SDF shader、#519 Maze Lattice / 迷宫 lattice 的表面化版本
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000115-3dVfDc-Decorated_Christmas_Spiral/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 GetDist、GetMat、GetNormal、GetRayDir、Hash21、RayMarch 的职责；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/2D SDF 图形 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- spiralUV2 是专门针对阿基米德螺旋的参数化，不直接适用于任意曲线。
+- 装饰物的空间关系依赖展开域，局部会有曲率引入的拉伸。
+- 发光是经验累积，不是真正点光源体积散射。
 
 ### #171 Trippy Triangle / 用 box SDF 和旋转坐标拼出的彩色 Penrose tr...
 
@@ -3373,7 +3369,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 
 **对照阅读**
 
-#803 The road to Hell / 周期 tube/hole 布尔隧道 shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#507 Structures / 极简 SDF 结构实验、#603 大龙猫 - Tunnel Cable / 分段随机路径隧道 runner
+#803 The road to Hell / 周期 tube/hole 布尔隧道 shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#507 Structures / 极简 SDF 结构实验、#978 Torus Hive / 蓝紫色的环形蜂巢/扭结结构
 
 **边界与注意**
 
@@ -3486,7 +3482,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 
 **对照阅读**
 
-#84 CineShader Lava / 简洁的 CineShader raymarch 模板、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#982 Decorated Christmas Spiral / 以程序几何为核心的三维 shader、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本
+#84 CineShader Lava / 简洁的 CineShader raymarch 模板、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#866 Abandoned Construction / 程序化 herringbone 建筑场景 shader
 
 **边界与注意**
 
@@ -3561,7 +3557,7 @@ Neon Tunnel 是一个火焰、能量或发光体效果。代码结构属于 sing
 
 **对照阅读**
 
-#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#978 Torus Hive / 火焰、能量或发光体效果、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道
+#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#473 Saturday weirdness / 极简的旋转 superquadric raymarch 练习
 
 **边界与注意**
 
@@ -3615,27 +3611,27 @@ Ray Marching Experiment 43 是一个以程序几何为核心的三维 shader。�
 
 补写时先打开本地 GLSL 和预览结果，重点 核对 calcAO、calcNormal、displ、mainImage、map、march 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
-### #978 Torus Hive / 火焰、能量或发光体效果
+### #978 Torus Hive / 蓝紫色的环形蜂巢/扭结结构
 
 - 原站：https://www.shadertoy.com/view/NsdXzf
 - 深读：[doc](../../../deep-generated/shaders/NsdXzf-Torus_Hive.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：火焰、极光、闪电、等离子与能量线、法线、阴影、AO 与基础光照、SDF_Raymarching、Bloom_Glow、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_hex_torus_hive_glow_deep）
+- 技术标签：火焰、极光、闪电、等离子与能量线、法线、阴影、AO 与基础光照、SDF_Raymarching、Bloom_Glow、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Torus Hive 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 AO、SDF、getnorm、hexa、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个 hex metric torus hive shader。它用六边形范数 hexa 替代普通长度，构造出硬边蜂巢感的 torus/knot 截面；截面经过旋转和双层 abs 折叠形成多层沟槽；再与一个上下移动的发光球做并集，通过全局 glow 累积、AO、specular 和蓝紫配色形成等轴测发光装置。 在学习地图里，它是“改变距离度量改变造型语言”的案例。普通 torus 一旦从 Euclidean length 换成 hex norm，就会从圆润甜甜圈变成蜂巢/折纸/硬表面结构。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading。 - GLSL 行数：107 - GLSL 字节数：2407 - 主要函数名：AO, SDF, getnorm, hexa, mainImage, spec, torus - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 7 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 AO、SDF、getnorm、hexa、mainImage、spec 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+hexa(vec2 p) 是关键基础： 它不是 length(p)，而是六边形范数。用它做距离时，圆会变成六边形/蜂巢状轮廓。 torus(vec3 p, vec2 rs) 先在 xy 平面计算 hex 半径： 普通 torus 通常用 length(p.xy)-R，这里改成 hexa(p.xy)-R，所以环的主轮廓有六边形截面感。之后它把局部截面旋转、折叠成层状槽： 两层 abs 把截面折出重复嵌套边，最终再用 hexa(q)-rs.y 得到六边形管壁。 SDF(vec3 p) 先对视角/场景做固定旋转： 这让画面呈现等轴测角度。随后计算 torus hive： 注意这里使用 p.xzy 调整轴向。球体随时间在 y 方向上下移动： min(t,s) 是 torus 和球的并集。g1 是全局光晕累积，每次 SDF 被采样都会根据到球的距离加一点亮度。严格来说这不是纯函数式 SDF，因为它有副作用；但在短 shader 中用来快速得到中心发光。 主函数是正交风格 raymarch：相机 origin 根据屏幕 uv 平铺在 z=-50 平面，方向固定向 +z： 命中后用差分法线、三次 AO 采样、半角 specular 和蓝紫/青色混合着色。最后 col += g1*0.5 加上中心球的 glow。
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；SDF 基元、布尔组合与 Raymarching：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。；技术实现/几何生成/SDF_Raymarching；技术实现/后处理/Bloom_Glow
+用多边形范数替换欧氏长度，可以快速改变 SDF 风格。；双层 abs 折叠适合做嵌套台阶、槽线和蜂巢边。；正交 raymarch 适合展示雕塑式几何。；小发光体可以用距离反比在 SDF 采样时累积 glow。；多个 AO 半径叠加能给简单几何增加层次。
 
 **学习动作**
 
@@ -3645,17 +3641,13 @@ Torus Hive 是一个火焰、能量或发光体效果。代码结构属于 singl
 
 **对照阅读**
 
-#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#897 Neon Tunnel / 火焰、能量或发光体效果、#984 cables2 / 以程序几何为核心的三维 shader
+#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#408 Steel Lattice / raymarched 钢铁晶格通道、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000115-NsdXzf-Torus_Hive/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 AO、SDF、getnorm、hexa、mainImage、spec 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- g1 是全局副作用，SDF 不再是纯函数；复杂化后容易导致调试困难。
+- 没有真实阴影或反射，材质主要靠 AO/specular 和配色。
+- hexa 度量带来硬边美感，但不适合需要真实圆形截面的 torus。
 
 ### #803 The road to Hell / 周期 tube/hole 布尔隧道 shader
 
@@ -3687,7 +3679,7 @@ mod 加圆形距离是周期管道和孔洞的基础。；不同平面的周期�
 
 **对照阅读**
 
-#225 Just another cube / 极简但完整的发光圆角立方体 raymarch shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#507 Structures / 极简 SDF 结构实验
+#225 Just another cube / 极简但完整的发光圆角立方体 raymarch shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#978 Torus Hive / 蓝紫色的环形蜂巢/扭结结构、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader
 
 **边界与注意**
 

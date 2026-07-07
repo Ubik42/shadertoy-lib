@@ -8,72 +8,100 @@ source_url: https://www.shadertoy.com/view/3dtBWX
 local_folder: assets/love-top-1000/000124-3dtBWX-Cube_Circle_Sketch
 thumbnail: assets/love-top-1000/000124-3dtBWX-Cube_Circle_Sketch/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/3dtBWX-Cube_Circle_Sketch.md
+deep_status: reviewed_visual_and_code_2d_isometric_cube_circle_pencil_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Cube Circle Sketch 主要归入 uncategorized: 未归类视觉效果。
+画面是一张方格纸上的彩色几何铅笔稿：12 个等轴测立方体围成圆环，每个立方体由三块菱形面组成，颜色按彩虹顺序变化，边缘带铅笔线和纸张纹理。它看起来像 3D 立方体，但源码明确是 2D 绘制，没有 raymarch，也没有真实三维几何。
 
-原始标签包括：cube, circle, sketch, pencil, isometric, paper, art, quad。
+这个案例的亮点是“用 2D SDF 画 3D 感”。shader 用六边形和四边形距离场摆出立方体的三个面，用手工排序/遮挡避免重叠，再用伪光照、阴影、纸张网格、铅笔 hatch 和噪声扰动把它变成数学素描。它适合学习插画式技术图，不适合作为 3D 几何入门。
 
-原始描述线索：Loosely recreating one of Regolo Bizzi's mathematical sketches via simple procedural methods. No 3D was harmed during the making of this. :)
+它适合放在“2D SDF 构图与非真实感纸面渲染”章节。重点是形状组织、绘制顺序和风格化后处理。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它没有外部媒体依赖。
 
 ## 代码理解
 
-代码结构初判为 image + common，复杂度为 medium。
+Common pass 提供了大部分 2D 工具：`sdHexagon` 画六边形，`sdPoly4` 画四边形，`lBox` 画无圆头线段，`n2D/fbm` 做纸张和手绘扰动，`pencil` 把颜色转成铅笔纹理。
 
-主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive。
+主 pass 的坐标先经过两层扰动：
 
-- GLSL 行数：534
-- GLSL 字节数：20107
-- 主要函数名：`distLine`, `fbm`, `hash21`, `lBox`, `lBoxHV`, `line`, `mainImage`, `n2D`, `pencil`, `rot2`, `sBox`, `sBoxS`, `sdHexagon`, `sdPoly4`
+```glsl
+vec2 offs = vec2(fbm(p*16.), fbm(p*16. + .35));
+vec2 offs2 = vec2(fbm(p*1. + iTime/4.), fbm(p*1. + .5 + iTime/4.));
+p -= (offs - .5)*.007;
+p -= (offs2 - .5)*.05;
+```
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 3
-- noiseMentions: 17
-- raymarchMentions: 0
-- sdfMentions: 9
-- lightingMentions: 6
-- derivativeMentions: 0
+小尺度扰动模拟手绘线不直，大尺度扰动让纸面轻微起伏。
 
-Pass 结构如下：
+背景是两层方格纸。它用 `mod` 得到周期网格距离，再通过 `smoothstep` 混入蓝色线：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
-| Common | common | `common.glsl` | - | - |
+```glsl
+q = abs(mod(q, 1./dim) - .5/dim);
+float ln3 = abs(max(q.x, q.y) - .5/dim);
+```
+
+立方体环由 12 次循环生成。每个 cube 的中心在圆周上：
+
+```glsl
+vec2 hCtr = rot2(6.2831/12.*float(11 - i))*vec2(0, cR);
+q -= hCtr;
+q = rot2(-6.2831/12.*float(11 - i))*q;
+float dH = sdHexagon(q, sL/2.);
+```
+
+六边形是等轴测立方体的外轮廓。之后每个 cube 的三个可见面通过三组四边形构成。源码用 `j=0,2,4` 遍历六边形顶点，取相邻三点和中心组成一个 face quad：
+
+```glsl
+vec2[4] v = vec2[4](svV[(j + 1)%6].yx, svV[(j + 2)%6].yx, svV[(j + 3)%6].yx, vec2(0));
+float quad = max(sdPoly4(q, v), d);
+```
+
+`max(sdPoly4, d)` 把 face 限制在六边形内部。`prevD` 用来裁掉前一个六边形，避免相邻 cube 重叠时边缘穿插错误。
+
+伪光照也在 2D 中完成。每个面有固定的 3D normal：
+
+```glsl
+vec3[3] n = vec3[3](vec3(1,0,0), vec3(0,1,0), vec3(0,0,-1));
+```
+
+normal 的 xy 按 cube 角度旋转，再和光方向点乘得到 diffuse。虽然没有真实 3D 坐标，但足以让三个面有明暗差。
+
+最终风格化来自 `pencil(col, q*iResolution.y/450.)`。它把当前颜色灰度和几层拉伸噪声比较，生成类似铅笔 hatch 的覆盖层。最后再乘纸张颗粒 hash，并做 sqrt gamma。
 
 ## 重写简介
 
-Cube Circle Sketch 是一个以程序几何为核心的三维 shader。代码结构属于 image + common，主要技术线索包括 SDF / distance field、procedural noise / fbm、fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个纯 2D 的等轴测立方体环素描 shader。它把 12 个六边形放在圆周上，每个六边形内用三块四边形 SDF 表示立方体面；通过手工遮挡、面 normal 伪光照、圆形辅助线、方格纸背景、fbm 线条扰动、铅笔 hatch 和纸张颗粒，复刻数学几何稿的纸面质感。
+
+在学习地图里，它是“2D SDF 也能画出 3D 结构感”的案例。它说明等轴测图形的深度感可以来自面分割、颜色、遮挡和线条，而不一定需要真实相机。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `sdHexagon` 和 `sdPoly4`，理解 cube 外轮廓与三个面。
+2. 再读 12 次圆周摆放，理解 cube ring 的构图。
+3. 再读 `prevD` 裁切，理解重叠顺序如何处理。
+4. 再读固定 face normal，理解 2D 图形里的伪光照。
+5. 再读方格纸与 guide line，理解技术图氛围。
+6. 最后读 `pencil` 和纸张 hash，理解素描风格如何覆盖最终颜色。
+
+练习时可以先关闭 `pencil`，只看干净矢量图；再关闭 face shading，只看三个面同色时立方体感如何下降。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 等轴测立方体可由一个六边形和三块四边形面组成。
+- 2D SDF 绘制时，遮挡顺序可以通过距离场裁切模拟。
+- 固定面 normal 能给 2D 几何带来足够的 3D 感。
+- 方格纸、guide line、纸张颗粒和 hatch 是技术稿风格的关键层。
+- Common pass 适合放通用 2D SDF 与噪声工具，主 pass 保持构图逻辑。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000124-3dtBWX-Cube_Circle_Sketch/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/3dtBWX-Cube_Circle_Sketch.md`
-- Local folder: `assets/love-top-1000/000124-3dtBWX-Cube_Circle_Sketch`
-- Thumbnail: `assets/love-top-1000/000124-3dtBWX-Cube_Circle_Sketch/thumbnail.jpg`
+- 没有真实 3D 几何、透视或相机运动，旋转视角无法成立。
+- 遮挡顺序是为固定圆环构图写的，不是通用 z-buffer。
+- 铅笔算法是经验噪声覆盖，不是真实笔触模拟。
+- 代码为了插画效果保留了不少实验分支，阅读时应先抓主线。

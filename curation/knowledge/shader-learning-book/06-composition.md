@@ -72,7 +72,7 @@
 | 242 | ballpoint sketch / 粒子笔尖驱动的圆珠笔速写 shader | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 90 | [doc](../../deep-generated/shaders/ldtcWS-ballpoint_sketch.md) |
 | 352 | Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 90 | [doc](../../deep-generated/shaders/4tySDW-Blueprint_of_the_Architekt.md) |
 | 530 | For the neon style enjoyers / 程序化 synthwave 霓虹场景 | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 90 | [doc](../../deep-generated/shaders/ddcGW8-For_the_neon_style_enjoyers.md) |
-| 868 | Cube Circle Sketch / 以程序几何为核心的三维 shader | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 90 | [doc](../../deep-generated/shaders/3dtBWX-Cube_Circle_Sketch.md) |
+| 868 | Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 90 | [doc](../../deep-generated/shaders/3dtBWX-Cube_Circle_Sketch.md) |
 | 780 | deadly_halftones / 以程序几何为核心的三维 shader | 风格化插画、海报、笔触与非真实感渲染 | 5 | reference | 90 | [doc](../../deep-generated/shaders/MddcRr-deadly_halftones.md) |
 | 543 | Balatro Background Shaders / Balatro 风格的程序化旋涡背景 | 风格化插画、海报、笔触与非真实感渲染 | 2 | core | 89 | [doc](../../deep-generated/shaders/XXtBRr-Balatro_Background_Shaders.md) |
 | 547 | Umbrellar / 2D SDF 雨伞插画 | 风格化插画、海报、笔触与非真实感渲染 | 2 | tutorial | 89 | [doc](../../deep-generated/shaders/4t2SRh-Umbrellar.md) |

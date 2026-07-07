@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #868 Cube Circle Sketch / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Cube Circle Sketch 是一个以程序几何为核心的三维 shader。代码结构属于 image + common，主要技术线索包括 SDF / distance field、procedural noise / fbm、fra… | [doc](../../../deep-generated/shaders/3dtBWX-Cube_Circle_Sketch.md) |
 | #851 Ohanami Stipple / 程序化自然地形或植被场景 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Ohanami Stipple 是一个程序化自然地形或植被场景。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、proced… | [doc](../../../deep-generated/shaders/4tVcWR-Ohanami_Stipple.md) |
 | #45 notebook drawings / 视频到手绘笔记本风格的后处理 shader | 生成记录，待确认深度（reviewed_code_render_input_limited） | 一个视频到手绘笔记本风格的后处理 shader。它从 webcam/video 中采样颜色和亮度梯度，在多个方向上累积边缘线条，再叠加随机半调、纸张网格和暗角，让输入画面像画在方格纸上的铅笔/手绘图。当前本地样本缺少真实视频输入，只能确认… | [doc](../../../deep-generated/shaders/XtVGD1-notebook_drawings.md) |
 | #784 Brush Experiment 2 / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Brush Experiment 2 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm、… | [doc](../../../deep-generated/shaders/lt23D3-Brush_Experiment_2.md) |
@@ -71,7 +70,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：已深读 32，结构化草稿 5，其他生成/未知 1
+- 整理质量：已深读 33，结构化草稿 4，其他生成/未知 1
 
 高频辅助技术：
 
@@ -82,13 +81,13 @@
 | 技术实现/运行能力/可完整预览 | 30 |
 | 技术实现/程序信号/Hash_随机 | 21 |
 | 技术实现/运行能力/依赖外部媒体 | 17 |
+| 技术实现/渲染与材质/法线_阴影_AO | 14 |
 | 技术实现/音视频与输入/纹理采样 | 14 |
-| 技术实现/渲染与材质/法线_阴影_AO | 13 |
 | 技术实现/音视频与输入/音乐 FFT | 12 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 12 |
 | 技术实现/音视频与输入/鼠标 | 11 |
 | 技术实现/运行能力/依赖音频 | 11 |
-| 技术实现/程序信号/fBM_多层噪声 | 9 |
+| 技术实现/几何生成/2D SDF 图形 | 10 |
 
 ## 技术簇与合并阅读
 
@@ -265,7 +264,7 @@
 
 **对照阅读**
 
-#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#499 Toon Cloud / 纯 2D 卡通云 shader
+#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -493,7 +492,7 @@ Buffer A 负责完整绘制，Image 只是输出。noise、fbm 和 fbm2 生成�
 
 **对照阅读**
 
-#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#868 Cube Circle Sketch / 以程序几何为核心的三维 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#784 Brush Experiment 2 / 以程序几何为核心的三维 shader
+#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#784 Brush Experiment 2 / 以程序几何为核心的三维 shader
 
 **边界与注意**
 
@@ -681,7 +680,7 @@ Buffer A 的任务很窄，只是把外部 musicstream 音频 FFT 做时间平�
 
 **对照阅读**
 
-#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#784 Brush Experiment 2 / 以程序几何为核心的三维 shader、#868 Cube Circle Sketch / 以程序几何为核心的三维 shader、#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验
+#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#784 Brush Experiment 2 / 以程序几何为核心的三维 shader、#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验
 
 **边界与注意**
 
@@ -757,7 +756,7 @@ deadly_halftones 是一个以程序几何为核心的三维 shader。代码结�
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#352 Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch、#868 Cube Circle Sketch / 以程序几何为核心的三维 shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#352 Blueprint of the Architekt / 音乐驱动的蓝图风 raymarch、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例
 
 **边界与注意**
 
@@ -795,7 +794,7 @@ deadly_halftones 是一个以程序几何为核心的三维 shader。代码结�
 
 **对照阅读**
 
-#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#868 Cube Circle Sketch / 以程序几何为核心的三维 shader、#416 [TWITCH] Sous l'ocean / Voronoi stained-glass 海底图
+#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#416 [TWITCH] Sous l'ocean / Voronoi stained-glass 海底图
 
 **边界与注意**
 
@@ -833,7 +832,7 @@ Ohanami Stipple 是一个程序化自然地形或植被场景。代码结构属�
 
 **对照阅读**
 
-#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#868 Cube Circle Sketch / 以程序几何为核心的三维 shader
+#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#465 Painting with Code Demo / 纯 2D 程序绘画 demo
 
 **边界与注意**
 
@@ -845,27 +844,27 @@ Ohanami Stipple 是一个程序化自然地形或植被场景。代码结构属�
 
 补写时先打开本地 GLSL 和预览结果，重点 核对 f、hash、mainImage、noise、rand、samp 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
-### #868 Cube Circle Sketch / 以程序几何为核心的三维 shader
+### #868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader
 
 - 原站：https://www.shadertoy.com/view/3dtBWX
 - 深读：[doc](../../../deep-generated/shaders/3dtBWX-Cube_Circle_Sketch.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Bloom_Glow、色调映射、fBM_多层噪声、分形_空间折叠
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_2d_isometric_cube_circle_pencil_deep）
+- 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、2D SDF 图形、色调映射、fBM_多层噪声、Hash_随机
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Cube Circle Sketch 是一个以程序几何为核心的三维 shader。代码结构属于 image + common，主要技术线索包括 SDF / distance field、procedural noise / fbm、fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 distLine、fbm、hash21、lBox、lBoxHV 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个纯 2D 的等轴测立方体环素描 shader。它把 12 个六边形放在圆周上，每个六边形内用三块四边形 SDF 表示立方体面；通过手工遮挡、面 normal 伪光照、圆形辅助线、方格纸背景、fbm 线条扰动、铅笔 hatch 和纸张颗粒，复刻数学几何稿的纸面质感。 在学习地图里，它是“2D SDF 也能画出 3D 结构感”的案例。它说明等轴测图形的深度感可以来自面分割、颜色、遮挡和线条，而不一定需要真实相机。
 
 **做法拆解**
 
-代码结构初判为 image + common，复杂度为 medium。 主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive。 - GLSL 行数：534 - GLSL 字节数：20107 - 主要函数名：distLine, fbm, hash21, lBox, lBoxHV, line, mainImage, n2D, pencil, rot2, sBox, sBoxS, sdHexagon, sdPoly4 - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 17 - raymarchMentions: 0 - sdfMentions: 9 - lightingMentions: 6 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | | Common | common | common.glsl | - | - | 补…
+Common pass 提供了大部分 2D 工具：sdHexagon 画六边形，sdPoly4 画四边形，lBox 画无圆头线段，n2D/fbm 做纸张和手绘扰动，pencil 把颜色转成铅笔纹理。 主 pass 的坐标先经过两层扰动： 小尺度扰动模拟手绘线不直，大尺度扰动让纸面轻微起伏。 背景是两层方格纸。它用 mod 得到周期网格距离，再通过 smoothstep 混入蓝色线： 立方体环由 12 次循环生成。每个 cube 的中心在圆周上： 六边形是等轴测立方体的外轮廓。之后每个 cube 的三个可见面通过三组四边形构成。源码用 j=0,2,4 遍历六边形顶点，取相邻三点和中心组成一个 face quad： max(sdPoly4, d) 把 face 限制在六边形内部。prevD 用来裁掉前一个六边形，避免相邻 cube 重叠时边缘穿插错误。 伪光照也在 2D 中完成。每个面有固定的 3D normal： normal 的 xy 按 cube 角度旋转，再和光方向点乘得到 diffuse。虽然没有真实 3D 坐标，但足以让三个面有明暗差。 最终风格化来自 pencil(col, q*iResolution.y/450.)。它把当前颜色灰度和几层拉伸噪声比较，生成类似铅笔 hatch 的覆盖层。最后再乘纸张颗粒 hash，并做 sqrt gamma。
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把最终调色、暗角、bloom、gamma 等放在末端 pass。
+等轴测立方体可由一个六边形和三块四边形面组成。；2D SDF 绘制时，遮挡顺序可以通过距离场裁切模拟。；固定面 normal 能给 2D 几何带来足够的 3D 感。；方格纸、guide line、纸张颗粒和 hatch 是技术稿风格的关键层。；Common pass 适合放通用 2D SDF 与噪声工具，主 pass 保持构图逻辑。
 
 **学习动作**
 
@@ -875,17 +874,13 @@ Cube Circle Sketch 是一个以程序几何为核心的三维 shader。代码结
 
 **对照阅读**
 
-#780 deadly_halftones / 以程序几何为核心的三维 shader、#926 [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader、#784 Brush Experiment 2 / 以程序几何为核心的三维 shader、#851 Ohanami Stipple / 程序化自然地形或植被场景
+#926 [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#784 Brush Experiment 2 / 以程序几何为核心的三维 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000124-3dtBWX-Cube_Circle_Sketch/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 distLine、fbm、hash21、lBox、lBoxHV、line 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 没有真实 3D 几何、透视或相机运动，旋转视角无法成立。
+- 遮挡顺序是为固定圆环构图写的，不是通用 z-buffer。
+- 铅笔算法是经验噪声覆盖，不是真实笔触模拟。
 
 ### #926 [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader
 
@@ -917,7 +912,7 @@ distScene(vec3 pos, out float colorVariation) 是整幅画的核心。它返回�
 
 **对照阅读**
 
-#868 Cube Circle Sketch / 以程序几何为核心的三维 shader、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#124 Noise Contour / 多 pass 非真实感轮廓渲染、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader
+#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#124 Noise Contour / 多 pass 非真实感轮廓渲染、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader
 
 **边界与注意**
 
@@ -955,7 +950,7 @@ distScene(vec3 pos, out float colorVariation) 是整幅画的核心。它返回�
 
 **对照阅读**
 
-#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#868 Cube Circle Sketch / 以程序几何为核心的三维 shader、#416 [TWITCH] Sous l'ocean / Voronoi stained-glass 海底图
+#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#416 [TWITCH] Sous l'ocean / Voronoi stained-glass 海底图
 
 **边界与注意**
 
@@ -1143,7 +1138,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 
 **对照阅读**
 
-#499 Toon Cloud / 纯 2D 卡通云 shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#298 Miracle Snowflakes / 带程序化音乐的雪花场景 shader
+#499 Toon Cloud / 纯 2D 卡通云 shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader
 
 **边界与注意**
 
@@ -1260,7 +1255,7 @@ getColorComponent 在局部重复坐标 modSt 里根据半径、角度和正弦�
 
 **对照阅读**
 
-#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果
+#762 Industry II (sound) / “分层 2D 剪影 + 程序工业音景”的 audiovis 样本、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader
 
 **边界与注意**
 
@@ -1298,7 +1293,7 @@ Voronoi line 不只适合噪声，也适合彩色玻璃、马赛克和地图分�
 
 **对照阅读**
 
-#868 Cube Circle Sketch / 以程序几何为核心的三维 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#784 Brush Experiment 2 / 以程序几何为核心的三维 shader、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader
+#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#784 Brush Experiment 2 / 以程序几何为核心的三维 shader、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader
 
 **边界与注意**
 
@@ -1450,7 +1445,7 @@ Brush Experiment 2 是一个以程序几何为核心的三维 shader。代码结
 
 **对照阅读**
 
-#868 Cube Circle Sketch / 以程序几何为核心的三维 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#716 Paper scroll / 文字、UI 或交互游戏类 shader
+#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#716 Paper scroll / 文字、UI 或交互游戏类 shader
 
 **边界与注意**
 
@@ -1530,7 +1525,7 @@ Seigaiha Mandala 是一个太空、星云或天体视觉效果。代码结构属
 
 **对照阅读**
 
-#926 [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#780 deadly_halftones / 以程序几何为核心的三维 shader、#868 Cube Circle Sketch / 以程序几何为核心的三维 shader
+#926 [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#780 deadly_halftones / 以程序几何为核心的三维 shader、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader
 
 **边界与注意**
 

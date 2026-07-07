@@ -49,14 +49,13 @@
 - 坐标系统、时间驱动与调色：12 个。先读 #415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#478 ice and fire / 抖动三角晶格着色器、#442 Ring Twister / 完全 2D 的扭转环带 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Hash、随机、噪声与 fBM：10 个。先读 #173 Hexagons - distance / 二维六边形距离函数演示、#344 Isoline triangle / fwidth 等值线三角图案 shader、#429 Smooth Noise Contours / 单 pass 的抗锯齿噪声等高线 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 读 ShaderToy 工程、拆函数与调试：5 个。先读 #78 2d signed distance functions / 2D SDF 教程型 shader、#844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- SDF 基元、布尔组合与 Raymarching：5 个。先读 #511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- SDF 基元、布尔组合与 Raymarching：5 个。先读 #511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#930 2D SDF Toy / 2D SDF 调试与教学 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 空间重复、镜像、折叠与分形距离估计：5 个。先读 #625 Planetary gears / 2D 程序齿轮动画、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
 ### 下一批补写重点
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #930 2D SDF Toy / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 2D SDF Toy 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、li… | [doc](../../../deep-generated/shaders/XsyGRW-2D_SDF_Toy.md) |
 | #959 Light Circles / 太空、星云或天体视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Light Circles 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 bu… | [doc](../../../deep-generated/shaders/MlyGzW-Light_Circles.md) |
 
 本章学习目标：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
@@ -67,7 +66,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：已深读 56，结构化草稿 2，其他生成/未知 0
+- 整理质量：已深读 57，结构化草稿 1，其他生成/未知 0
 
 高频辅助技术：
 
@@ -75,11 +74,11 @@
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 57 |
 | 技术实现/几何生成/SDF_Raymarching | 35 |
-| 技术实现/后处理/抗锯齿 | 24 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 19 |
+| 技术实现/后处理/抗锯齿 | 25 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 18 |
 | 技术实现/几何生成/曲线_线段距离 | 17 |
+| 技术实现/渲染与材质/法线_阴影_AO | 17 |
 | 技术实现/音视频与输入/纹理采样 | 17 |
-| 技术实现/渲染与材质/法线_阴影_AO | 16 |
 | 技术实现/程序信号/Hash_随机 | 15 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 11 |
 | 技术实现/音视频与输入/鼠标 | 10 |
@@ -135,7 +134,7 @@
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现 | 3 | 教程 | 曲线 SDF 的关键不是采样，而是对距离函数导数求根，找到有限个候选最近点。；对退化控制点做微小扰动，是 shader 中避免 NaN 和不稳定分支的实用办法。；signed d… |
-| #930 2D SDF Toy / 以程序几何为核心的三维 shader | 2 | 教程 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图… |
+| #930 2D SDF Toy / 2D SDF 调试与教学 shader | 2 | 教程 | 距离场教学应该先画出数值，而不是只画最终形体。；mod(d, interval) 可以快速绘制等距线。；鼠标 trace 是解释 sphere tracing 最直观的方式。；用… |
 | #979 Glowing Offset Triangles / 程序化发光三角裂缝 shader | 3 | 核心 | 先做 skew 坐标，再在规则三角网格里求局部单元，可稳定生成三角镶嵌。；三角内心和三条边的组合很适合构造“可开合花瓣/机械板块”。；裂缝 glow 可以放在板块背后，以距离场边… |
 | #133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的... | 3 | 核心 | 2D tile/truchet 图案可以直接作为 height map，用很浅的 SDF 平面做成 3D 浮雕。；hex cell 的唯一中心坐标可以同时作为随机种子和局部坐标锚… |
 | #400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡 | 2 | 案例 | 极坐标变换适合把线性重复图案弯成漩涡、隧道或旋臂。；round 分段比 mod 更容易做居中重复块。；小体块用 sdRoundBox 能自然形成发光牌/灯珠效果。；这类 shad… |
@@ -244,7 +243,7 @@
 
 **对照阅读**
 
-#930 2D SDF Toy / 以程序几何为核心的三维 shader、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例
+#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例、#930 2D SDF Toy / 2D SDF 调试与教学 shader
 
 **边界与注意**
 
@@ -282,7 +281,7 @@
 
 **对照阅读**
 
-#930 2D SDF Toy / 以程序几何为核心的三维 shader、#967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader、#78 2d signed distance functions / 2D SDF 教程型 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例
+#930 2D SDF Toy / 2D SDF 调试与教学 shader、#967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader、#78 2d signed distance functions / 2D SDF 教程型 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例
 
 **边界与注意**
 
@@ -395,7 +394,7 @@
 
 **对照阅读**
 
-#78 2d signed distance functions / 2D SDF 教程型 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader
+#78 2d signed distance functions / 2D SDF 教程型 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例、#930 2D SDF Toy / 2D SDF 调试与教学 shader、#967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader
 
 **边界与注意**
 
@@ -471,7 +470,7 @@
 
 **对照阅读**
 
-#78 2d signed distance functions / 2D SDF 教程型 shader、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader、#967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader
+#78 2d signed distance functions / 2D SDF 教程型 shader、#844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader、#930 2D SDF Toy / 2D SDF 调试与教学 shader、#967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader
 
 **边界与注意**
 
@@ -509,7 +508,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 
 **对照阅读**
 
-#78 2d signed distance functions / 2D SDF 教程型 shader、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例、#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现
+#78 2d signed distance functions / 2D SDF 教程型 shader、#730 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例、#930 2D SDF Toy / 2D SDF 调试与教学 shader、#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现
 
 **边界与注意**
 
@@ -517,27 +516,27 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 - 部分 inverse 没有闭式解，源码用 -1 占位，不能直接用于所有变体。
 - Piecewise 变体在中点可能有导数连续性问题，使用时要根据视觉需求选择。
 
-### #930 2D SDF Toy / 以程序几何为核心的三维 shader
+### #930 2D SDF Toy / 2D SDF 调试与教学 shader
 
 - 原站：https://www.shadertoy.com/view/XsyGRW
 - 深读：[doc](../../../deep-generated/shaders/XsyGRW-2D_SDF_Toy.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 93
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、SDF_Raymarching、2D SDF 图形、鼠标、Value_Perlin_Simplex 噪声、可完整预览
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_2d_sdf_debug_distance_trace_deep）
+- 技术标签：SDF 基元、布尔组合与 Raymarching、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、SDF_Raymarching、2D SDF 图形、鼠标、抗锯齿、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-2D SDF Toy 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、texture / media sampling。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 draw_distance、draw_line、draw_polarity、draw_solid、draw_trace 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个 2D SDF 调试与教学 shader。它提供 circle、box、line、segment、hard union、smooth union 等基础距离函数，并用多种显示模式展示距离渐变、零等值线、等距线、solid mask 和正负极性；鼠标交互可显示 2D raymarch 的安全步进圆和射线路径，是理解 SDF 与 sphere tracing 的简洁可视化工具。 在学习地图里，它是“距离场概念可视化”的基础案例。它不追求美术复杂度，而是把调试图本身做成学习材料。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：186 - GLSL 字节数：4961 - 主要函数名：draw_distance, draw_line, draw_polarity, draw_solid, draw_trace, mainImage, palette, shape_box2d, shape_circle, shape_circles_smin, shape_line, shape_segment, shape_sine, smin, squareFrame - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 3 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 draw_distance、draw_line、draw_polarity、draw_solid、draw_trace、mainImage 的职责；确认 技术实现…
+开头两个宏控制实验内容： SCENE 选择采样函数，DISPLAY 选择显示方式。当前 SCENE==3： 也就是两个运动圆的 hard union。SCENE==4 则使用 shape_circles_smin 做 smooth union。 基础 SDF 很标准： smin 是平滑并集： 显示层分四类。draw_distance 用距离值做蓝黄渐变，再叠加等距线： d2 是零等值线，d0/d1 是粗细不同的 distance contour。draw_solid 只显示形体内外；draw_polarity 用不同小图案表示正负区域；draw_line 负责抗锯齿边线。 draw_trace 是教学重点。它从鼠标位置 ro 出发，方向指向原点： 每一步读取当前位置到最近表面的距离 t，画出这个安全半径圆，然后沿 ray 前进 t。这就是 sphere tracing 在 2D 中的直观版本。鼠标按下时，主函数把这条 trace 叠加到当前显示模式上。
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。；技术实现/几何生成/曲线_线段距离；技术实现/几何生成/SDF_Raymarching
+距离场教学应该先画出数值，而不是只画最终形体。；mod(d, interval) 可以快速绘制等距线。；鼠标 trace 是解释 sphere tracing 最直观的方式。；用宏切换 scene/display 很适合小型 shader 实验台。；2D SDF 的工具函数可以直接迁移到 UI、图标、mask 和调试 overlay。
 
 **学习动作**
 
@@ -547,17 +546,13 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 
 **对照阅读**
 
-#78 2d signed distance functions / 2D SDF 教程型 shader、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader
+#78 2d signed distance functions / 2D SDF 教程型 shader、#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000119-XsyGRW-2D_SDF_Toy/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 draw_distance、draw_line、draw_polarity、draw_solid、draw_trace、mainImage 的职责；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/2D SDF 图形 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 它是调试工具，不是完整美术场景。
+- 宏切换需要改源码，前端没有运行时菜单。
+- draw_trace 是 2D 演示，不包含 3D 法线、阴影或相机问题。
 
 ### #934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader
 
@@ -1081,7 +1076,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 
 **对照阅读**
 
-#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡、#78 2d signed distance functions / 2D SDF 教程型 shader
+#511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#930 2D SDF Toy / 2D SDF 调试与教学 shader、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡、#78 2d signed distance functions / 2D SDF 教程型 shader
 
 **边界与注意**
 
@@ -1762,7 +1757,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 
 **对照阅读**
 
-#764 Flower of life RGB / 基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#625 Planetary gears / 2D 程序齿轮动画、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader
+#764 Flower of life RGB / 基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader、#930 2D SDF Toy / 2D SDF 调试与教学 shader、#625 Planetary gears / 2D 程序齿轮动画、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader
 
 **边界与注意**
 

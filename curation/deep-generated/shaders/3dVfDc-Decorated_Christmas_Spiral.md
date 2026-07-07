@@ -8,69 +8,119 @@ source_url: https://www.shadertoy.com/view/3dVfDc
 local_folder: assets/love-top-1000/000115-3dVfDc-Decorated_Christmas_Spiral
 thumbnail: assets/love-top-1000/000115-3dVfDc-Decorated_Christmas_Spiral/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/3dVfDc-Decorated_Christmas_Spiral.md
+deep_status: reviewed_visual_and_code_archimedean_spiral_decorated_sdf_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Decorated Christmas Spiral 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例；abstract-pattern: 抽象图案 / 程序纹理。
+画面像一条金色阿基米德螺旋被装饰成圣诞藤蔓：绿色和黄色绳索交错缠绕，表面有发光圆球、星形和方形小窗，整体带暖色灯光和节日装饰感。它不是简单螺旋曲线，而是把一根长棒沿螺旋路径展开，再在棒子上生成雕刻、藤条和装饰物。
 
-原始标签包括：christmas, spiral, archimed。
+这个案例的技术亮点是“先把螺旋变成 UV 域，再复用直棒 SDF”。`spiralUV2` 负责把 xz 平面中的阿基米德螺旋区域映射到 `(lengthAlongSpiral, offsetFromStrip)`；`decoratedStick` 在这个展开空间中生成核心棒、编织绳、星形/方形雕刻和球形灯。这样复杂螺旋装饰不用直接在弯曲曲线上建模，而是在平直参数域中完成。
 
-原始描述线索：It's Christmas time for Math's lovers ! [url=https://www.shadertoy.com/view/stB3WK]SDF for Archimedean Spiral[/url]
+它适合放在“路径参数化与装饰 SDF”章节。学习重点是 domain mapping：把复杂路径转换成可复用局部坐标。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它没有外部媒体依赖。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+`spiralUV2` 是几何入口。它使用阿基米德螺旋关系，把点 `p.xz` 转成极坐标：
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive。
+```glsl
+float atn = atan(p.y, p.x)/TAU;
+float w = b*TAU;
+float r = length(p)/w;
+float grad = r - atn;
+```
 
-- GLSL 行数：411
-- GLSL 字节数：12665
-- 主要函数名：`GetDist`, `GetMat`, `GetNormal`, `GetRayDir`, `Hash21`, `RayMarch`, `arclength`, `balls`, `braids`, `calcOcclusion`, `calcSoftshadow`, `carvings`, `decoratedStick`, `mainImage`, `rot`, `sdBox`, `sdHexagram`, `sdSegment`, `sdVerticalCapsule`, `smax`, `spiralLength`, `spiralUV2`
+`grad` 表示当前点落在哪一圈附近。通过 `round` 找最近的螺旋 turn，得到横向距离 `uv.y`：
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 5
-- noiseMentions: 0
-- raymarchMentions: 2
-- sdfMentions: 11
-- lightingMentions: 0
-- derivativeMentions: 1
+```glsl
+uv.y = w*(grad-round(clamp(r,a1n+.5,a2n-.5)-atn));
+d = abs(uv.y)-.5*strip;
+```
 
-Pass 结构如下：
+同时它用 `spiralLength` 计算沿螺旋的弧长，作为 `uv.x`：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+```glsl
+uv.x = spiralLength(b,an)-spiralLength(b,a1r);
+```
+
+于是命中螺旋带的点可以被重写成：
+
+```glsl
+vec3 q = vec3(uv.x, p.y, uv.y);
+d = decoratedStick(q-vec3(.5,0.,0.), objID, glowDist);
+```
+
+`decoratedStick` 是一根 40 单位长的装饰棒。核心通过 capsule 距离得到：
+
+```glsl
+float core = length(vec3(p.x-clamp(p.x,0.0,l),p.y,p.z));
+float outer = core-.25;
+float inner = core-.22;
+```
+
+`carvings` 在棒子上按 x 方向离散放置星形和方形小窗，`braids` 通过 yz 平面反复 abs、45 度旋转和随 x 扭转生成四股藤条，`balls` 按 x 方向 rank 放球形装饰。每类物体返回距离和 ID，ID 被打包进材质：
+
+```glsl
+if ( braids < d ) { d=braids ; m= 2.0 + id/1024.0; }
+if ( balls < d ) { d=balls ; m= 5.0 + id/1024.0; }
+```
+
+`glowDist` 只来自球形灯和闪烁项：
+
+```glsl
+float blink = 1.0 - cos(5.0*id + 2.0*T);
+glowDist = balls + blink*.1;
+```
+
+Raymarch 里除了主距离 `dS`，还用 `dC` 控制不要跨过螺旋 cell 边界：
+
+```glsl
+dO += min(dS*.9, dC+0.05);
+```
+
+这能减少从螺旋带外跳过细节的问题。每步还根据 `glowDist` 累积光晕：
+
+```glsl
+float at = 1.0 / (1. + pow(glowDist*20.,3.0));
+glowCumul += at;
+```
+
+材质根据 `m` 分支：5 是球，4 是内部亮雕刻，2 是藤条，1 是金色螺旋核心。光照包含 sun diffuse、soft shadow、sky/bounce、AO 和 specular，最后加 glowCumul 并 sqrt gamma。
 
 ## 重写简介
 
-Decorated Christmas Spiral 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个阿基米德螺旋装饰 SDF shader。它先用 `spiralUV2` 把 xz 平面中的螺旋带映射到沿路径弧长和横向偏移，再在这个展开域中调用 `decoratedStick` 生成金色核心、编织藤条、星形/方形雕刻和闪烁球灯；raymarch 时使用螺旋 cell 距离限制步长，并额外累积灯球 glow，最终以 outdoor lighting、soft shadow 和 AO 渲染成圣诞螺旋。
+
+在学习地图里，它是“路径参数化后复用局部 SDF”的案例。它说明复杂曲线装饰可以先展开成直线坐标，再把已有直棒/绳索/球体逻辑套上去。
+
+## 教学拆解
+
+建议按七步读：
+
+1. 先读 `spiralUV2` 的 `atan/length/grad`，理解螺旋最近圈计算。
+2. 再读 `spiralLength`，理解为什么 `uv.x` 是沿螺旋弧长。
+3. 再读 `decoratedStick` 的 core/inner/outer，理解主金色棒。
+4. 再读 `braids`，学习四股藤条如何由 abs 和旋转生成。
+5. 再读 `carvings/balls`，理解离散 ID 如何放装饰物。
+6. 再读材质 ID 打包，理解一个 float 如何同时表示类别和对象编号。
+7. 最后读 `glowDist/glowCumul`，理解小灯光晕如何在 march 中累积。
+
+练习时可以把 `decoratedStick` 单独放在直线空间里预览，再接回 `spiralUV2`；这能清楚区分“装饰生成”和“路径弯曲”。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 复杂路径装饰可先转换到 `(arcLength, crossSection)` 局部坐标。
+- 阿基米德螺旋的弧长可用于让装饰沿路径均匀分布。
+- 材质 ID 可以用整数部分表示类别、小数部分打包对象编号。
+- glow 可以用“到发光物体的近似距离”沿 ray 累积。
+- 对曲线域 raymarch 时，cell/boundary 距离可用来限制步长，避免跳过细节。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000115-3dVfDc-Decorated_Christmas_Spiral/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/3dVfDc-Decorated_Christmas_Spiral.md`
-- Local folder: `assets/love-top-1000/000115-3dVfDc-Decorated_Christmas_Spiral`
-- Thumbnail: `assets/love-top-1000/000115-3dVfDc-Decorated_Christmas_Spiral/thumbnail.jpg`
+- `spiralUV2` 是专门针对阿基米德螺旋的参数化，不直接适用于任意曲线。
+- 装饰物的空间关系依赖展开域，局部会有曲率引入的拉伸。
+- 发光是经验累积，不是真正点光源体积散射。
+- 代码把几何、材质、glow 和 ID 打包得较紧，扩展新装饰时需要小心分类。

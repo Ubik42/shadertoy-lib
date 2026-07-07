@@ -8,68 +8,105 @@ source_url: https://www.shadertoy.com/view/XsyGRW
 local_folder: assets/love-top-1000/000119-XsyGRW-2D_SDF_Toy
 thumbnail: assets/love-top-1000/000119-XsyGRW-2D_SDF_Toy/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/XsyGRW-2D_SDF_Toy.md
+deep_status: reviewed_visual_and_code_2d_sdf_debug_distance_trace_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：2D SDF Toy 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例。
+画面是一个 2D 距离场调试工具：两个橙色圆形合并，背景显示蓝黄渐变的距离值，等距线一圈圈环绕形体，黑色边界清楚标出零等值线。鼠标按下时还能显示 2D raymarch 的步进圆和射线路径。它不是成品视觉作品，而是一个教学/实验用 SDF 可视化器。
 
-原始标签包括：2d, sdf, debug, toy。
+这个案例的价值在于它把 2D SDF 的几个概念直接画出来：距离值、正负区域、零边界、等距线、solid mask、smooth union、line/segment、以及基于当前距离前进的 raymarch。它适合当作手册里最基础的“读懂距离场”案例。
 
-原始描述线索：I've been using this to experiment with different DF operations, but keep losing my link to it! Putting it here for safe keeping :) Note that you can use the mouse to test raymarching.
+它适合放在“2D SDF 调试与可视化”章节。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它没有外部媒体依赖。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+开头两个宏控制实验内容：
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+```glsl
+#define DISPLAY 0
+#define SCENE 3
+```
 
-- GLSL 行数：186
-- GLSL 字节数：4961
-- 主要函数名：`draw_distance`, `draw_line`, `draw_polarity`, `draw_solid`, `draw_trace`, `mainImage`, `palette`, `shape_box2d`, `shape_circle`, `shape_circles_smin`, `shape_line`, `shape_segment`, `shape_sine`, `smin`, `squareFrame`
+`SCENE` 选择采样函数，`DISPLAY` 选择显示方式。当前 `SCENE==3`：
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 3
-- lightingMentions: 0
-- derivativeMentions: 0
+```glsl
+#define SAMPLER(p) min(shape_circle(p - vec2(cos(iTime))), shape_circle(p + vec2(sin(iTime), 0)))
+```
 
-Pass 结构如下：
+也就是两个运动圆的 hard union。`SCENE==4` 则使用 `shape_circles_smin` 做 smooth union。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | - |
+基础 SDF 很标准：
+
+```glsl
+float shape_circle(vec2 p) { return length(p) - 0.5; }
+float shape_box2d(vec2 p, vec2 b) { ... }
+float shape_segment(vec2 p, vec2 a, vec2 b) { ... }
+```
+
+`smin` 是平滑并集：
+
+```glsl
+float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
+return mix(b, a, h) - k * h * (1.0 - h);
+```
+
+显示层分四类。`draw_distance` 用距离值做蓝黄渐变，再叠加等距线：
+
+```glsl
+float d0 = abs(1.0 - draw_line(mod(d + 0.1, 0.2) - 0.1).x);
+float d1 = abs(1.0 - draw_line(mod(d + 0.025, 0.05) - 0.025).x);
+float d2 = abs(1.0 - draw_line(d).x);
+```
+
+`d2` 是零等值线，`d0/d1` 是粗细不同的 distance contour。`draw_solid` 只显示形体内外；`draw_polarity` 用不同小图案表示正负区域；`draw_line` 负责抗锯齿边线。
+
+`draw_trace` 是教学重点。它从鼠标位置 `ro` 出发，方向指向原点：
+
+```glsl
+for (int i = 0; i < TRACE_STEPS; i++) {
+    float t = SAMPLER(ro);
+    col += ... circle around ro with radius abs(t)
+    ro += rd * t;
+    if (t < 0.01) break;
+}
+```
+
+每一步读取当前位置到最近表面的距离 `t`，画出这个安全半径圆，然后沿 ray 前进 `t`。这就是 sphere tracing 在 2D 中的直观版本。鼠标按下时，主函数把这条 trace 叠加到当前显示模式上。
 
 ## 重写简介
 
-2D SDF Toy 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、texture / media sampling。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 2D SDF 调试与教学 shader。它提供 circle、box、line、segment、hard union、smooth union 等基础距离函数，并用多种显示模式展示距离渐变、零等值线、等距线、solid mask 和正负极性；鼠标交互可显示 2D raymarch 的安全步进圆和射线路径，是理解 SDF 与 sphere tracing 的简洁可视化工具。
+
+在学习地图里，它是“距离场概念可视化”的基础案例。它不追求美术复杂度，而是把调试图本身做成学习材料。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `shape_circle`，理解 `length(p)-r` 的正负意义。
+2. 再读 `min(circleA,circleB)`，理解 hard union。
+3. 再读 `smin`，理解 smooth union 如何改变连接处。
+4. 再读 `draw_distance`，理解等距线和零等值线如何画。
+5. 再读 `draw_solid/draw_polarity`，区分实体 mask 和 signed distance。
+6. 最后按住鼠标读 `draw_trace`，理解 raymarch 每步为什么可以走当前距离。
+
+练习时可以把 `SCENE` 改成 1、3、4，对比单圆、硬并集和平滑并集；再把 `DISPLAY` 改成 1、2、3，观察同一个距离场的不同调试视图。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
+- 距离场教学应该先画出数值，而不是只画最终形体。
+- `mod(d, interval)` 可以快速绘制等距线。
+- 鼠标 trace 是解释 sphere tracing 最直观的方式。
+- 用宏切换 scene/display 很适合小型 shader 实验台。
+- 2D SDF 的工具函数可以直接迁移到 UI、图标、mask 和调试 overlay。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000119-XsyGRW-2D_SDF_Toy/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/XsyGRW-2D_SDF_Toy.md`
-- Local folder: `assets/love-top-1000/000119-XsyGRW-2D_SDF_Toy`
-- Thumbnail: `assets/love-top-1000/000119-XsyGRW-2D_SDF_Toy/thumbnail.jpg`
+- 它是调试工具，不是完整美术场景。
+- 宏切换需要改源码，前端没有运行时菜单。
+- `draw_trace` 是 2D 演示，不包含 3D 法线、阴影或相机问题。
+- 当前默认只展示 hard union，smooth union 需要切换 `SCENE`。
