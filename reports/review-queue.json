@@ -7,25 +7,25 @@
     "shader_count": 1000,
     "queued_count": 423,
     "p0": 0,
-    "p1": 127,
-    "p2": 296
+    "p1": 125,
+    "p2": 298
   },
   "counts_by_category": {
     "complex-technique": 308,
-    "multi-pass-feedback": 235,
+    "multi-pass-feedback": 234,
     "top-200-audit": 200,
     "second-pass-reviewed": 162,
     "preview-capability-gap": 137,
     "media-runtime-audit": 123,
     "interaction-audit": 75,
     "missing-media": 73,
-    "rights-risk-review": 34,
-    "preview-or-render-issue": 32
+    "rights-risk-review": 35,
+    "preview-or-render-issue": 30
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 127,
-    "P2": 296
+    "P1": 125,
+    "P2": 298
   },
   "queue": [
     {
@@ -61,7 +61,7 @@
       "document_path": "curation/deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md",
       "local_folder": "assets/love-top-1000/000275-3ddGzn-Then_and_Before_-_PC4k_by_Altair",
       "render_sample": "artifacts/render-samples/3ddGzn-Then_and_Before_-_PC4k_by_Altair.png",
-      "deep_status": "reviewed_visual_and_code_pc4k_madtracing_timeline",
+      "deep_status": "reviewed_visual_and_code_pc4k_timeline_madtracing_deep",
       "preview_capability": "missing-media",
       "topics": [
         "shader-fundamentals",
@@ -214,110 +214,6 @@
         "buffer": 4,
         "texture": 3,
         "volume": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true
-    },
-    {
-      "id": "tdjBR1",
-      "name": "Volumetric lighting",
-      "zh_subtitle": "体积数据光照实验",
-      "author": "tmst",
-      "likes": 415,
-      "sequence": 87,
-      "priority": "P1",
-      "score": 61,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "second-pass-reviewed",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 87).",
-        "Deep status needs follow-up: reviewed_code_render_limited.",
-        "Preview capability is visual-only.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tdjBR1",
-      "document_path": "curation/deep-generated/shaders/tdjBR1-Volumetric_lighting.md",
-      "local_folder": "assets/love-top-1000/000415-tdjBR1-Volumetric_lighting",
-      "render_sample": "artifacts/render-samples/tdjBR1-Volumetric_lighting.png",
-      "deep_status": "reviewed_code_render_limited",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "common": 1,
-        "cubemap": 1,
-        "image": 1
-      },
-      "input_types": {
-        "cubemap": 2,
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true
-    },
-    {
-      "id": "4slGz4",
-      "name": "Demo - Volumetric Lines",
-      "zh_subtitle": "音乐同步的体积线 demo",
-      "author": "iq",
-      "likes": 406,
-      "sequence": 90,
-      "priority": "P1",
-      "score": 61,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "second-pass-reviewed",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 90).",
-        "Deep status needs follow-up: reviewed_code_render_limited.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses music/musicstream FFT input.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4slGz4",
-      "document_path": "curation/deep-generated/shaders/4slGz4-Demo_-_Volumetric_Lines.md",
-      "local_folder": "assets/love-top-1000/000406-4slGz4-Demo_-_Volumetric_Lines",
-      "render_sample": "artifacts/render-samples/4slGz4-Demo_-_Volumetric_Lines.png",
-      "deep_status": "reviewed_code_render_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "volumetric-clouds",
-        "multi-pass-feedback",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "music": 1
       },
       "missing_media_inputs": [],
       "rights_flags": [],
@@ -9044,6 +8940,58 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "4slGz4",
+      "name": "Demo - Volumetric Lines",
+      "zh_subtitle": "音乐同步的体积线 demo",
+      "author": "iq",
+      "likes": 406,
+      "sequence": 90,
+      "priority": "P2",
+      "score": 32,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "rights-risk-review",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 90).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Rights/status flags require reuse caution.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4slGz4",
+      "document_path": "curation/deep-generated/shaders/4slGz4-Demo_-_Volumetric_Lines.md",
+      "local_folder": "assets/love-top-1000/000406-4slGz4-Demo_-_Volumetric_Lines",
+      "render_sample": "artifacts/render-samples/4slGz4-Demo_-_Volumetric_Lines.png",
+      "deep_status": "reviewed_visual_and_code_audio_volumetric_lines_restricted",
+      "preview_capability": "complete",
+      "topics": [
+        "procedural-noise",
+        "volumetric-clouds",
+        "simulation-fluid",
+        "space-energy",
+        "audio-sound",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "music": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "Xl2XRW",
       "name": "Where the River Goes",
       "zh_subtitle": "河流地形与水流渲染器",
@@ -15945,6 +15893,62 @@
         "image": 1
       },
       "input_types": {
+        "keyboard": 1,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "tdjBR1",
+      "name": "Volumetric lighting",
+      "zh_subtitle": "体积数据光照实验",
+      "author": "tmst",
+      "likes": 415,
+      "sequence": 87,
+      "priority": "P2",
+      "score": 26,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 87).",
+        "Preview capability is visual-only.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/tdjBR1",
+      "document_path": "curation/deep-generated/shaders/tdjBR1-Volumetric_lighting.md",
+      "local_folder": "assets/love-top-1000/000415-tdjBR1-Volumetric_lighting",
+      "render_sample": "artifacts/render-samples/tdjBR1-Volumetric_lighting.png",
+      "deep_status": "reviewed_visual_and_code_cubemap_volume_lighting",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "common": 1,
+        "cubemap": 1,
+        "image": 1
+      },
+      "input_types": {
+        "cubemap": 2,
         "keyboard": 1,
         "texture": 2
       },

@@ -60,7 +60,6 @@
 | #532 STARRY NIGHT / 月光星空体积云 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个月光星空体积云 shader。它先在 Buffer B 生成 Perlin-Worley 3D 噪声 atlas、云图和月面纹理，再在 Image pass 中用月亮方向做体积云散射、星点和月面合成。 | [doc](../../../deep-generated/shaders/3dlfWs-STARRY_NIGHT.md) |
 | #889 Sky001 / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Sky001 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、fractal ite… | [doc](../../../deep-generated/shaders/XsVGz3-Sky001_.md) |
 | #887 Fur Distance Field / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Fur Distance Field 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance … | [doc](../../../deep-generated/shaders/XsfSR8-Fur_Distance_Field.md) |
-| #87 Volumetric lighting / 体积数据光照实验 | 生成记录，待确认深度（reviewed_code_render_limited） | 一个体积数据光照实验。它先在 cubemap 中缓存三维体素密度，再为每个 voxel 预计算沿光源方向的透射光，最终相机 raymarch 时直接读取密度和 light amount 进行体积合成，适合研究体积烟雾/星云的分步光照管线。 | [doc](../../../deep-generated/shaders/tdjBR1-Volumetric_lighting.md) |
 
 本章学习目标：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
@@ -70,7 +69,7 @@
 - 难度范围：2-5
 - 角色结构：核心 18，教程 16，参考 6，案例 4，进阶 4，封顶 1
 - 预览能力：完整可预览 44，视觉可预览 3，媒体缺失 2
-- 整理质量：已深读 44，结构化草稿 2，其他生成/未知 3
+- 整理质量：已深读 45，结构化草稿 2，其他生成/未知 2
 
 高频辅助技术：
 
@@ -79,15 +78,15 @@
 | 技术实现/渲染与材质/体积渲染 | 49 |
 | 技术实现/运行能力/可完整预览 | 44 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 40 |
-| 技术实现/几何生成/SDF_Raymarching | 39 |
+| 技术实现/几何生成/SDF_Raymarching | 38 |
 | 技术实现/运行能力/依赖 Volume 资源 | 31 |
 | 技术实现/运行能力/依赖外部媒体 | 30 |
+| 技术实现/渲染与材质/法线_阴影_AO | 29 |
 | 技术实现/音视频与输入/纹理采样 | 29 |
-| 技术实现/渲染与材质/法线_阴影_AO | 28 |
 | 技术实现/程序信号/fBM_多层噪声 | 26 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 26 |
 | 技术实现/音视频与输入/鼠标 | 25 |
-| 技术实现/程序信号/Hash_随机 | 13 |
+| 技术实现/程序信号/Hash_随机 | 14 |
 
 ## 技术簇与合并阅读
 
@@ -153,13 +152,13 @@
 
 ### 纹理、Cubemap、视频与外部媒体（3）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/体积渲染。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #315 Structured Vol Sampling / 体积云采样算法演示 | 4 | 参考 | 相机在体积内部时，采样点应尽量绑定世界空间，而不是绑定屏幕 ray。；给算法 shader 保留“点击切换 naive 模式”的对照，是很好的研究展示方式。；云体本身可普通，真正… |
 | #735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本 | 3 | 核心 | 2D 噪声纹理可以通过切片式采样模拟 3D noise，降低纯程序噪声成本。；相机路径和场景路径使用同一组 sin/cos 函数，可保持飞行方向与隧道弯曲一致。；云隧道不必求精确… |
-| #87 Volumetric lighting / 体积数据光照实验 | 5 | 进阶 | Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。；把光照穿透预计算到体素里，能把最终相机 pass 简化。；键盘切换 debug 通道对理解体积… |
+| #87 Volumetric lighting / 体积数据光照实验 | 5 | 进阶 | Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。；把光照穿透预计算到体素里，能把最终相机 pass 简化。；三线性插值是体素数据可视化的关键，否… |
 
 ### 性能、压缩表达、Code Golf 与 Demoscene 技巧（3）
 
@@ -1974,21 +1973,21 @@ Image pass 是 raymarch 几何 + 7 层体积雾。map 把基础地面高度、�
 - 深读：[doc](../../../deep-generated/shaders/tdjBR1-Volumetric_lighting.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：5 / 进阶，优先级 86
-- 整理质量：生成记录，待确认深度（reviewed_code_render_limited）
-- 技术标签：纹理、Cubemap、视频与外部媒体、读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、体素_网格遍历、Cubemap、键盘、鼠标、纹理采样
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cubemap_volume_lighting）
+- 技术标签：纹理、Cubemap、视频与外部媒体、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、体素_网格遍历、Cubemap、键盘、鼠标、纹理采样
 - Pass/Input：pass common 1，cubemap 1，image 1；input cubemap 2，texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-一个体积数据光照实验。它先在 cubemap 中缓存三维体素密度，再为每个 voxel 预计算沿光源方向的透射光，最终相机 raymarch 时直接读取密度和 light amount 进行体积合成，适合研究体积烟雾/星云的分步光照管线。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个体积数据光照实验。它把 cubemap 当作 3D 体素存储：Page 1 写入程序化烟雾密度，Page 2 为每个 voxel 预计算沿光源方向的透射光，最终 Image 从相机方向穿过体积盒，读取 density 和 light amount 做前向 alpha 合成。它适合学习 Shadertoy 中如何模拟 volume texture、如何把体积光照拆成预计算 pass，以及为什么体积渲染需要 debug 通道。
 
 **做法拆解**
 
-这个 shader 的重点是把体积数据和光照预计算到 cubemap。Common 定义体素坐标转换、体积盒、噪声和 fDensity。fDensity 在 64 级体素坐标中用多层 fbm 生成密度，并做径向幂次调整。 Cube A 分两页存储：page 1 存 density，page 2 从光源方向 march 密度并存 light penetration。Image pass 再从相机射线穿过体积盒，读取 density 和 lightAmount，按前向合成 blendOnto 累积颜色。键盘 A/S/D/F 可切换颜色、光照、密度和 debug。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/Cubemap 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+这个 shader 的重点是把体积数据和光照预计算到 cubemap。Common 定义体素坐标转换、体积盒、噪声、前向 alpha 合成和 fDensity。体积空间是 [-1,1]^3，离散为 BOX_N=128 的 voxel 坐标 lmn。vcubeFromLMN(page,lmn) 和 lmnFromVCube 把三维 voxel 地址映射到 1024x1024 cubemap face：一个 page 占两个 cube face，每个 face 排列 8x8 个 128x128 slice，因此 cubemap 被当成了结构化 3D volume storage，而不是环境贴图。 fDensity 用随机纹理驱动 3D fbm。它先计算一个较低频的 d2 作为主密度噪声的扭曲场，再用 d1 生成主密度，并根据离体积中心的水平距离提高幂次，让边缘密度更空、中心团块更突出。最后通过几段 smoothstep 调曲线，把连续噪声变成可见烟雾密度。 Cube A 分两页写入。Page 1 存当前帧 density；Page 2 对每个 voxel 从该点朝 LIGHT_POS 方向 march，沿途读取 Page 1 的密度并累计透射率 lightAmount。这等价于为每个 voxel 预计算“从光源到这里还剩多少光”。Image pass 不再每个相机采样点都重新向光源二次 march，而是直接读取 Page 2 的 (density, lightAmount)，再沿相机 ray 做前向体积合成。 Image pass 还有两个细节。第一，getDataInterp 对八个相邻 voxel 做三线性插值，避…
 
 **独特亮点**
 
-Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。；把光照穿透预计算到体素里，能把最终相机 pass 简化。；键盘切换 debug 通道对理解体积管线很有用。
+Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。；把光照穿透预计算到体素里，能把最终相机 pass 简化。；三线性插值是体素数据可视化的关键，否则 128^3 volume 很容易显块。；boxClip 先求 ray 与体积盒的进入/离开距离，可以避免在空空间浪费步数。；键盘切换 debug 通道对理解体积管线很有用，适合前端做教学按钮。
 
 **学习动作**
 
@@ -2002,13 +2001,9 @@ Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。；把光照穿�
 
 **边界与注意**
 
-- 本地默认截图过暗，需要后续针对初始化和调试键位复核。
-- 这更像技术实验，不是完整美术场景。
+- 本地默认截图过暗，需要后续针对初始化帧数和调试键位复核。
+- 这更像技术实验，不是完整美术场景；它展示体积光照管线，而不是最终云景美术。
 - 依赖 cubemap 状态，批量渲染时容易受 settle time 影响。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/Cubemap 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
 
 ### #386 Chill Smoke Orb / 短小的单 pass 体积烟雾球
 

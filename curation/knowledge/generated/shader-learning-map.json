@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T13:46:45.438Z",
+  "generated_at": "2026-07-07T13:50:49.492Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -11581,11 +11581,12 @@
       "difficulty": 5,
       "role": "advanced",
       "priority": 86,
-      "why_learn": "一个体积数据光照实验。它先在 cubemap 中缓存三维体素密度，再为每个 voxel 预计算沿光源方向的透射光，最终相机 raymarch 时直接读取密度和 light amount 进行体积合成，适合研究体积烟雾/星云的分步光照管线。",
+      "why_learn": "一个体积数据光照实验。它把 cubemap 当作 3D 体素存储：Page 1 写入程序化烟雾密度，Page 2 为每个 voxel 预计算沿光源方向的透射光，最终 Image 从相机方向穿过体积盒，读取 density 和 light amount 做前向 alpha 合成。它适合学习 Shadertoy 中如何模拟 volume texture、如何把…",
       "key_takeaways": [
         "Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。",
         "把光照穿透预计算到体素里，能把最终相机 pass 简化。",
-        "键盘切换 debug 通道对理解体积管线很有用。"
+        "三线性插值是体素数据可视化的关键，否则 128^3 volume 很容易显块。",
+        "boxClip 先求 ray 与体积盒的进入/离开距离，可以避免在空空间浪费步数。"
       ],
       "prerequisites": [
         "噪声/fBM",
@@ -11599,14 +11600,16 @@
       ],
       "visual_category": "主分类/宇宙与科幻/星云",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/体素_网格遍历",
         "技术实现/音视频与输入/Cubemap",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/程序信号/fBM_多层噪声",
+        "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
@@ -11634,38 +11637,13 @@
           },
           {
             "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
           },
           {
             "chapter": "systems.audio-interaction",
@@ -11676,13 +11654,38 @@
             "chapter": "systems.audio-interaction",
             "score": 18,
             "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 14,
+            "reason": "文本强调音频/交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 6,
+            "reason": "输入类型 keyboard"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
           }
         ],
         "manual_reasons": [
           "cubemap 分页模拟 3D volume",
           "预计算体素透射光再相机 raymarch，是体积光照管线研究样本"
         ],
-        "summary_excerpt": "一个体积数据光照实验。它先在 cubemap 中缓存三维体素密度，再为每个 voxel 预计算沿光源方向的透射光，最终相机 raymarch 时直接读取密度和 light amount 进行体积合成，适合研究体积烟雾/星云的分步光照管线。"
+        "summary_excerpt": "一个体积数据光照实验。它把 cubemap 当作 3D 体素存储：Page 1 写入程序化烟雾密度，Page 2 为每个 voxel 预计算沿光源方向的透射光，最终 Image 从相机方向穿过体积盒，读取 density 和 light amount 做前向 alpha 合成。它适合学习 Shadertoy 中如何模拟 volume texture、如何把体积光照拆成预计算 pass，以及为什么体积渲染需要 debug 通道。"
       }
     },
     {
@@ -11952,10 +11955,13 @@
       "document_path": "curation/deep-generated/shaders/4slGz4-Demo_-_Volumetric_Lines.md",
       "likes": 406,
       "topics": [
+        "procedural-noise",
         "volumetric-clouds",
-        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
         "audio-sound",
         "texture-media",
+        "optimization-code-golf",
         "visual-composition"
       ],
       "primary_chapter": "natural.fire-energy",
@@ -11973,11 +11979,12 @@
       "difficulty": 4,
       "role": "advanced",
       "priority": 86,
-      "why_learn": "一个音乐同步的体积线 demo。它用噪声在三维空间生成连续折线，逐段计算视线到线段的距离并以指数方式发光累积，再用音乐频段和时间段切换控制线宽、速度和相机运动，形成节奏化的发光线束场。",
+      "why_learn": "一个音乐同步的体积线 demo。它用一维噪声在三维空间生成连续折线，逐段计算视线到线段的解析距离，并用指数衰减把“离 ray 越近越亮”的关系累积成发光体积线。音乐 FFT 控制线宽、亮度和半径，iChannelTime[0] 的时间线开关控制相机速度、线条速度、曲率和淡入淡出。学习价值在于“用解析几何制造体积感”和“把音频时间线组织成 demo swit…",
       "key_takeaways": [
         "视线到线段的解析距离是体积线渲染的核心。",
         "多段折线可以当作发光体积，不必建 mesh。",
-        "音乐同步可以不只驱动颜色，还能驱动相机速度和线宽。"
+        "发光线可分成窄 core 和宽 glow 两层指数衰减，画面会更有厚度。",
+        "音乐同步可以不只驱动颜色，还能驱动相机速度、线宽、半径和画面曲率。"
       ],
       "prerequisites": [
         "噪声/fBM",
@@ -11989,10 +11996,11 @@
         "用曲线距离生成电弧",
         "写一个极光帘幕"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/后处理/Bloom_Glow",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/次表面散射",
@@ -12001,26 +12009,17 @@
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/本地预览异常待排查",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖 Volume 资源",
+        "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
-            "chapter": "natural.clouds-fog-volume",
+            "chapter": "foundation.hash-random-noise",
             "score": 18,
-            "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
+            "reason": "程序噪声 topic"
           },
           {
             "chapter": "foundation.hash-random-noise",
@@ -12038,6 +12037,36 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 18,
+            "reason": "文本强调模拟系统"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
             "chapter": "systems.audio-interaction",
             "score": 8,
             "reason": "音频 topic"
@@ -12046,33 +12075,13 @@
             "chapter": "systems.audio-interaction",
             "score": 18,
             "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 6,
-            "reason": "输入类型 music"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 10,
-            "reason": "主分类是图案几何"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 14,
-            "reason": "技术是 2D SDF/线段距离"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 20,
-            "reason": "技术是次表面散射"
           }
         ],
         "manual_reasons": [
           "体积线 demo",
           "视线到线段距离、指数发光累积和音乐同步控制是核心学习点"
         ],
-        "summary_excerpt": "一个音乐同步的体积线 demo。它用噪声在三维空间生成连续折线，逐段计算视线到线段的距离并以指数方式发光累积，再用音乐频段和时间段切换控制线宽、速度和相机运动，形成节奏化的发光线束场。"
+        "summary_excerpt": "一个音乐同步的体积线 demo。它用一维噪声在三维空间生成连续折线，逐段计算视线到线段的解析距离，并用指数衰减把“离 ray 越近越亮”的关系累积成发光体积线。音乐 FFT 控制线宽、亮度和半径，iChannelTime[0] 的时间线开关控制相机速度、线条速度、曲率和淡入淡出。学习价值在于“用解析几何制造体积感”和“把音频时间线组织成 demo switchboard”。"
       }
     },
     {
@@ -24753,7 +24762,7 @@
           "PC 4k intro 废墟城市",
           "高密度压缩几何函数、音乐时间线和灰阶叙事场景属于 demoscene/4k 技巧"
         ],
-        "summary_excerpt": "一个 PC 4k intro 式的灰阶多场景 madtracing shader。它用 bitmask 场景表驱动森林、城市、毁灭、水面和黑色核心等片段，在同一个压缩 map 函数里复用噪声地形、lattice 建筑、vines 藤蔓和 Voronoi 破坏，再用 forward marching、体积累积和反射采样形成电影感废墟画面。适合学习 demoscene 时间线压缩、多场景 SDF 复用和单 buffer 渐进渲染。"
+        "summary_excerpt": "一个 PC 4k intro 式的灰阶多场景 madtracing shader。它用 bitmask 场景表驱动森林、城市、毁灭、水面和黑色核心等片段，在同一个压缩 map 函数里复用噪声地形、lattice 建筑、vines 藤蔓和 Voronoi 破坏，再用 forward marching、体积累积和反射采样形成电影感废墟画面。适合学习 demoscene 时间线压缩、多场景 SDF 复用、单 buffer 渐进渲染，以及“音乐时间线作品为什么不能只看一张随机截图”。"
       }
     },
     {

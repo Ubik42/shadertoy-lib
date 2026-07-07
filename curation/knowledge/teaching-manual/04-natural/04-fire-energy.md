@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 21，案例 10，进阶 3，封顶 2，教程 2，参考 1
 - 预览能力：完整可预览 38，视觉可预览 1
-- 整理质量：已深读 29，结构化草稿 6，其他生成/未知 4
+- 整理质量：已深读 30，结构化草稿 6，其他生成/未知 3
 
 高频辅助技术：
 
@@ -82,13 +82,13 @@
 | 技术实现/渲染与材质/体积渲染 | 28 |
 | 技术实现/几何生成/SDF_Raymarching | 26 |
 | 技术实现/程序信号/Hash_随机 | 20 |
+| 技术实现/后处理/Bloom_Glow | 20 |
 | 技术实现/程序信号/fBM_多层噪声 | 19 |
-| 技术实现/后处理/Bloom_Glow | 19 |
 | 技术实现/运行能力/依赖 Volume 资源 | 19 |
 | 技术实现/运行能力/依赖外部媒体 | 18 |
 | 技术实现/音视频与输入/纹理采样 | 17 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 10 |
-| 技术实现/几何生成/曲线_线段距离 | 9 |
+| 技术实现/状态与模拟/粒子系统 | 10 |
 
 ## 技术簇与合并阅读
 
@@ -300,7 +300,7 @@ Common 只放 EncodeForce、DecodeForce、旋转矩阵和 linearStep。Buffer A 
 
 **对照阅读**
 
-#181 Campfire at night / 高完成度的夜间篝火 shader、#538 LIGHTNING / 雷暴体积云 shader、#57 Hell / 体积地狱/火焰云 shader、#14 Flame / 简洁的距离场火焰 shader
+#181 Campfire at night / 高完成度的夜间篝火 shader、#538 LIGHTNING / 雷暴体积云 shader、#57 Hell / 体积地狱/火焰云 shader、#90 Demo - Volumetric Lines / 音乐同步的体积线 demo
 
 **边界与注意**
 
@@ -1400,21 +1400,21 @@ Electric Eel Universe 是一个火焰、能量或发光体效果。代码结构�
 - 深读：[doc](../../../deep-generated/shaders/4slGz4-Demo_-_Volumetric_Lines.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：4 / 进阶，优先级 86
-- 整理质量：生成记录，待确认深度（reviewed_code_render_limited）
-- 技术标签：音频、鼠标、键盘与交互控制、相机射线与解析几何求交、曲线_线段距离、音乐 FFT、Hash_随机、Value_Perlin_Simplex 噪声、次表面散射、体积渲染
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_audio_volumetric_lines_restricted）
+- 技术标签：音频、鼠标、键盘与交互控制、相机射线与解析几何求交、曲线_线段距离、音乐 FFT、Bloom_Glow、Hash_随机、Value_Perlin_Simplex 噪声、次表面散射
 - Pass/Input：pass image 1；input music 1；预览 完整可预览
 
 **为什么读它**
 
-一个音乐同步的体积线 demo。它用噪声在三维空间生成连续折线，逐段计算视线到线段的距离并以指数方式发光累积，再用音乐频段和时间段切换控制线宽、速度和相机运动，形成节奏化的发光线束场。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个音乐同步的体积线 demo。它用一维噪声在三维空间生成连续折线，逐段计算视线到线段的解析距离，并用指数衰减把“离 ray 越近越亮”的关系累积成发光体积线。音乐 FFT 控制线宽、亮度和半径，iChannelTime[0] 的时间线开关控制相机速度、线条速度、曲率和淡入淡出。学习价值在于“用解析几何制造体积感”和“把音频时间线组织成 demo switchboard”。
 
 **做法拆解**
 
-单 Image pass。usqdLineSegment 计算视线到三维线段的最小平方距离和线段插值位置。castRay 沿随机噪声生成的空间折线遍历 128 段，每一段都根据视线距离用指数衰减累积体积线亮度。 音乐频段写入 freqs[16]，线宽、半径、亮度和相机速度都随音乐变化。mainImage 中还有大量基于 iChannelTime[0] 的时间段开关，用来做 demoscene 式节奏同步。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/音视频与输入/音乐 FFT、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是单 Image pass，但结构很集中。hash3 和 snoise3 根据一维参数生成空间点，连续点之间构成一条由 128 段组成的折线。usqdLineSegment(ro, rd, v0, v1) 计算相机 ray 到某一段 3D 线段的最小平方距离，以及最近点在线段上的位置参数 h。这就是体积线渲染的核心：不需要 mesh，也不需要真正沿 ray 做密集体积步进，只要知道 ray 距离每段发光线有多近。 castRay 遍历 128 段折线。每一段根据段内位置生成颜色 lcol，从 music texture 读取局部能量 m，再用两层指数衰减 exp(-k * width * distance) 累积光线亮度。宽度不是常量，它会根据线段中部/端部位置、频谱和时间线变化；因此线条看起来有亮点、粗细变化和爆发感。 mainImage 先读取 16 个频段到 freqs[16]，然后用 iChannelTime[0] 的多个阈值切换速度、beat、相机速度、线条速度、画面曲率和淡入淡出。比如某些时间段 isFast 打开，相机速度从 1 变到 40，beat 又会让时间跳变；linesSpeed 控制折线噪声随音乐段落快速流动；curve 在特定段落扰动 ray 方向，造成屏幕弯曲感。 源码头部带有非常严格的作者使用限制。知识库可以把它作为 educational reference 来分析原理和链接原作，但不应把源码或改版效果当作可复用素材。
 
 **独特亮点**
 
-视线到线段的解析距离是体积线渲染的核心。；多段折线可以当作发光体积，不必建 mesh。；音乐同步可以不只驱动颜色，还能驱动相机速度和线宽。
+视线到线段的解析距离是体积线渲染的核心。；多段折线可以当作发光体积，不必建 mesh。；发光线可分成窄 core 和宽 glow 两层指数衰减，画面会更有厚度。；音乐同步可以不只驱动颜色，还能驱动相机速度、线宽、半径和画面曲率。；音频 demo 应记录关键时间点，否则知识库预览无法表达作品真正节奏。
 
 **学习动作**
 
@@ -1424,17 +1424,13 @@ Electric Eel Universe 是一个火焰、能量或发光体效果。代码结构�
 
 **对照阅读**
 
-#181 Campfire at night / 高完成度的夜间篝火 shader、#21 Plasma Globe / 程序化等离子球 shader、#538 LIGHTNING / 雷暴体积云 shader、#57 Hell / 体积地狱/火焰云 shader
+#57 Hell / 体积地狱/火焰云 shader、#181 Campfire at night / 高完成度的夜间篝火 shader、#14 Flame / 简洁的距离场火焰 shader、#21 Plasma Globe / 程序化等离子球 shader
 
 **边界与注意**
 
-- 源码包含非常严格的作者使用限制；本地理解可以，后续公开/训练/复用需过滤。
+- 源码包含非常严格的作者使用限制；知识库只做教学分析和原作链接，不把它当作可复用素材。
 - 当前本地截图失败，需要带真实 music timeline 复核。
 - 这类 demo 强依赖音乐段落，静态截图很难完整表达。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/音视频与输入/音乐 FFT、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 ### #384 301's Fire Shader - Remix 3 / 短小的 plasma-fire remix shader
 
@@ -1660,7 +1656,7 @@ Bim Boom Bam 是一个Bim Boom Bam 相关的程序视觉效果。代码结构属
 
 **对照阅读**
 
-#601 Blue Red Shiny 2 / 极简霓虹隧道 raymarch shader、#46 Volumetric explosion / 球形体积爆炸 shader、#904 Re-entry / 单 pass 的重返大气体积火球、#176 Sun surface / 太阳表面体积 raymarch shader
+#601 Blue Red Shiny 2 / 极简霓虹隧道 raymarch shader、#46 Volumetric explosion / 球形体积爆炸 shader、#90 Demo - Volumetric Lines / 音乐同步的体积线 demo、#904 Re-entry / 单 pass 的重返大气体积火球
 
 **边界与注意**
 

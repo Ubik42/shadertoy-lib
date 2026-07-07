@@ -8,7 +8,8 @@ source_url: https://www.shadertoy.com/view/3ddGzn
 local_folder: assets/love-top-1000/000275-3ddGzn-Then_and_Before_-_PC4k_by_Altair
 thumbnail: assets/love-top-1000/000275-3ddGzn-Then_and_Before_-_PC4k_by_Altair/thumbnail.jpg
 render_sample: artifacts/render-samples/3ddGzn-Then_and_Before_-_PC4k_by_Altair.png
-deep_status: reviewed_visual_and_code_pc4k_madtracing_timeline
+draft_source: manual_code_visual_review
+deep_status: reviewed_visual_and_code_pc4k_timeline_madtracing_deep
 ```
 
 ## 视觉判断
@@ -19,9 +20,9 @@ deep_status: reviewed_visual_and_code_pc4k_madtracing_timeline
 
 ## 代码理解
 
-这是 Common + Buffer A + Image。Image pass 只是显示 Buffer A；Common 放场景时间表、噪声、Voronoi、lattice、重复和 vines；Buffer A 用这些工具渲染压缩的多场景 intro。
+这是 Common + Buffer A + Image。Image pass 只是显示 Buffer A；Common 放场景时间表、噪声、Voronoi、lattice、重复和 vines；Buffer A 用这些工具渲染压缩的多场景 intro。理解它时不要按“一个场景一个 shader”想，而要按 demoscene 的压缩思路想：一套可复用 `map` 函数，被几十个 bitmask 组合成森林、城市、岩石、水面、毁灭和黑色核心。
 
-- Common 顶部用 bitmask 注释定义场景控制位。低两位控制相机距离，`DC` 位控制 scenery 类型，后续位控制 glowing/solid、城市毁灭、黑球、水面、暗场、sharp in/out、shape particles 等。
+- Common 顶部用 bitmask 注释定义场景控制位。低两位控制相机距离，`DC` 位控制 scenery 类型，后续位控制 glowing/solid、城市毁灭、黑球、水面、暗场、sharp in/out、shape particles 等。这个 bitmask 就是作品的导演表。
 - `SCENES` 是作品的剪辑表。每个 `SCENE(n,d,b)` 记录段落编号、持续时间和 bitmask，分为 intro、forest+rocks、city、destruction、outro-water、black sphere 等部分。
 - Buffer A 中的 `cb(n)` 从 `seq_code` 取某一位，所有场景逻辑都通过这些 bit 查询打开/关闭。这是 4k intro 压缩结构的核心：一套 `map` 函数通过 bitmask 复用成很多镜头。
 - `map` 返回 `vec3(distance, materialOrLight, colorBias)`，不是单纯距离。`dmin` 在更新最近距离时同时更新材质/发光信息。
@@ -36,19 +37,35 @@ deep_status: reviewed_visual_and_code_pc4k_madtracing_timeline
 
 ## 重写简介
 
-一个 PC 4k intro 式的灰阶多场景 madtracing shader。它用 bitmask 场景表驱动森林、城市、毁灭、水面和黑色核心等片段，在同一个压缩 `map` 函数里复用噪声地形、lattice 建筑、vines 藤蔓和 Voronoi 破坏，再用 forward marching、体积累积和反射采样形成电影感废墟画面。适合学习 demoscene 时间线压缩、多场景 SDF 复用和单 buffer 渐进渲染。
+一个 PC 4k intro 式的灰阶多场景 madtracing shader。它用 bitmask 场景表驱动森林、城市、毁灭、水面和黑色核心等片段，在同一个压缩 `map` 函数里复用噪声地形、lattice 建筑、vines 藤蔓和 Voronoi 破坏，再用 forward marching、体积累积和反射采样形成电影感废墟画面。适合学习 demoscene 时间线压缩、多场景 SDF 复用、单 buffer 渐进渲染，以及“音乐时间线作品为什么不能只看一张随机截图”。
 
 ## 教学拆解
 
-建议按五步学习：
+### 1. 先读时间线，而不是先读几何
 
-1. 先读 `SCENES`，不要直接冲进 `map`。每个视觉片段由持续时间和 bitmask 控制，理解这些开关后，复杂分支会清晰很多。
-2. 再读 `cb(n)`。它把场景位转成浮点开关，几乎每个几何/材质/转场判断都通过它完成。
-3. 再读 `map` 的三类内容：地面/水/岩石作为基础层，森林/城市作为场景层，核心/毁灭作为叙事层。
-4. 再读两段采样循环。第一段沿视线推进并累积体积/发光，第二段从表面反射方向继续采样；这解释了为什么画面有浓重雾和路径追踪感。
-5. 最后读反馈混合和遮幅。这个作品的观感依赖时间线和 buffer 稳定，静态单帧无法代表完整 intro。
+`SCENES` 每项记录持续时间和 bitmask。低位决定相机距离和 scenery 类型，高位决定黑球、水面、暗场、sharp in/out、毁灭、粒子等叙事开关。读这个表相当于看分镜脚本：什么时候是森林，什么时候转城市，什么时候进入毁灭，什么时候只留黑色核心。没有这张表，`map` 里的分支会像一团难以解释的压缩代码。
 
-练习时可以先固定 `seq_code` 到城市段，例如只观察 city bitmask；再单独开 `cb(6)`/`cb(9)` 看毁灭逻辑；最后固定 `cb(7)` 看黑色核心如何压低画面并制造剪影。
+### 2. `cb(n)` 是压缩 shader 的开关系统
+
+`cb(n)` 把某一位 bit 转成浮点 0/1，然后直接参与距离、材质、相机和转场计算。例如水面、城市、森林、黑球、暗场、镜头距离都不是独立 if，而是用 `cb` 混入同一套公式。这样做牺牲可读性，但极大提高复用率，是 PC 4k intro 常见的压缩思维。
+
+### 3. `map` 同时返回距离、材质和色彩偏移
+
+`map` 返回 `vec3(distance, materialOrLight, colorBias)`。第一项用于推进 ray，第二项用于区分发光/实体/材质强度，第三项给灰阶画面提供冷暖偏移。`dmin` 在更新最小距离时也更新材质信息，所以几何选择和光照叙事被绑在一起。学习时不要把它当作纯 SDF 函数。
+
+### 4. 城市、森林和毁灭是同一骨架的不同皮肤
+
+森林用 `rep(abs(p)-1.6, 3.2)` 加 `vines` 生成反复出现的枝蔓结构；城市用 `rep(q-3., 6.)`、`lattice(rep(q,.17))` 和盒体距离生成楼体骨架；毁灭用嵌套 `vcore` 得到 Voronoi 距离差，再按 `destr` 半径切换材质和颜色。它们共享同一个 `map` 主干，说明复杂 intro 不一定要为每个镜头重写全部几何。
+
+### 5. “madtracing”来自两段采样循环
+
+第一段 `QN=100` 沿视线前进，边 march 边累积天空、雾、发光材质和次级采样；第二段 `QD=50` 从命中点沿反射方向或随机半球继续采样，给表面增加间接发光和粗糙反射感。它不是严格 path tracer，但借用了多次采样、随机方向和时间反馈的观感。
+
+### 6. 单帧截图为什么经常误判它
+
+这个作品有音乐时间线、暗场片段、sharp in/out、黑球片段和上一帧混合。随机抽一帧可能正好落在遮幅、暗场或低曝光过渡里。正确的预览方法应按 `SCENES` 分段抽帧，例如森林段、城市段、毁灭段、水面 outro 各取若干时间点，再组合成教学页。
+
+练习时可以先固定 `seq_code` 到城市段，只观察 city bitmask；再单独开 `cb(6)` / `cb(9)` 看毁灭逻辑；最后固定 `cb(7)` 看黑色核心如何压低画面并制造剪影。
 
 ## 可复用技巧
 
@@ -57,6 +74,7 @@ deep_status: reviewed_visual_and_code_pc4k_madtracing_timeline
 - `lattice(rep(q,r))` 是压缩城市/楼体网格的有效写法，适合表达破损结构。
 - Voronoi 距离差可用作毁灭边界、裂解半径或材质切换 mask。
 - 多段 sampling loop 能在少量代码里混合 raymarch、体积感和粗糙反射，但需要时间反馈稳定噪声。
+- 对音乐时间线 shader，知识库应记录“推荐抽帧时间点”，否则前端预览容易误导学习者。
 
 ## 局限
 
@@ -69,9 +87,9 @@ deep_status: reviewed_visual_and_code_pc4k_madtracing_timeline
 ## 二次复查记录
 
 - 复查日期：2026-07-07
-- 队列原因：P1 高分；Top 200 候选，原状态为 `reviewed_code_preview_limited`，需要补 PC4k 时间线、musicstream 缺口和 madtracing/pathtracing 解释。
+- 队列原因：P1 高分；Top 200 候选，需要补 PC4k 时间线、musicstream 缺口和 madtracing/pathtracing 解释。
 - 视觉复查：缩略图为灰阶废墟城市、破损楼体、厚云、水坑地面和中央黑色悬浮核心；本地单帧偏暗。
 - Pass / 状态结构：Common 场景表与工具函数；Buffer A 自反馈渲染；Image passthrough。Buffer A 输入上一帧 buffer 和 SoundCloud musicstream。
 - 源码关键点：`SCENES` bitmask 时间表、`cb(n)` 场景开关、`map` 多层距离/材质返回、`lattice` 城市结构、`vines` 森林结构、`vcore` Voronoi 毁灭、`QN/QD` 两段采样循环和上一帧混合。
 - 资源判断：没有模型资源；音乐流是唯一外部运行依赖，视觉几何全部程序生成。
-- 后续可扩展笔记：拆成“PC4k bitmask timeline”“madtracing vs classic raymarching”“procedural ruined city with lattice”“scene-segment-aware preview sampling”四个教学条目。
+- 教学定位：放入“Demoscene 时间线 / PC4k 压缩结构 / 多场景 SDF 复用 / Madtracing 电影化采样”章节；后续可扩展“scene-segment-aware preview sampling”抽帧工具。

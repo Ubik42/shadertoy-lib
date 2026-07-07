@@ -41,7 +41,7 @@
 | #746 One Way Trip / 太空、星云或天体视觉效果 | 已深读，可直接学习（reviewed_visual_and_code） | One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fracta… | [doc](../../../deep-generated/shaders/WlSSWV-One_Way_Trip.md) |
 | #869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一... | 已深读，可直接学习（reviewed_visual_and_code） | [4k] The vanishing of Ashlar 是一个[4k] The vanishing of Ashlar 相关的程序视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / materi… | [doc](../../../deep-generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md) |
 | #399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt... | 已深读，可直接学习（reviewed_visual_and_code） | 一个音乐同步的 4k intro 风格 buffered raytracing shader。Buffer A 负责随机相机、线缆/盒体求交、DOF 和多反射采样，Image pass 做屏幕空间扩散，最终得到蓝色粒噪隧道和节奏化灯光。 | [doc](../../../deep-generated/shaders/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md) |
-| #184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing... | 已深读，可直接学习（reviewed_visual_and_code_pc4k_madtracing_timeline） | 一个 PC 4k intro 式的灰阶多场景 madtracing shader。它用 bitmask 场景表驱动森林、城市、毁灭、水面和黑色核心等片段，在同一个压缩 map 函数里复用噪声地形、lattice 建筑、vines 藤蔓和 … | [doc](../../../deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md) |
+| #184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing... | 已深读，可直接学习（reviewed_visual_and_code_pc4k_timeline_madtracing_deep） | 一个 PC 4k intro 式的灰阶多场景 madtracing shader。它用 bitmask 场景表驱动森林、城市、毁灭、水面和黑色核心等片段，在同一个压缩 map 函数里复用噪声地形、lattice 建筑、vines 藤蔓和 … | [doc](../../../deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md) |
 | #270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 4k intro 移植的灰度通道 raymarch shader。它用时间驱动的距离场组合走廊、灯箱、圆角盒、栅格和墙面纹理，并通过雾化与后期模糊形成阴暗 crawl-space 镜头。 | [doc](../../../deep-generated/shaders/ttlXRf-in_my_crawl_space.md) |
 
 ### 横向比较顺序
@@ -423,21 +423,21 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 - 深读：[doc](../../../deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：5 / 封顶，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_pc4k_madtracing_timeline）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_pc4k_timeline_madtracing_deep）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制、地形、山谷、沙漠与自然场景、SDF_Raymarching、音乐 FFT、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，musicstream 1；预览 媒体缺失
 
 **为什么读它**
 
-一个 PC 4k intro 式的灰阶多场景 madtracing shader。它用 bitmask 场景表驱动森林、城市、毁灭、水面和黑色核心等片段，在同一个压缩 map 函数里复用噪声地形、lattice 建筑、vines 藤蔓和 Voronoi 破坏，再用 forward marching、体积累积和反射采样形成电影感废墟画面。适合学习 demoscene 时间线压缩、多场景 SDF 复用和单 buffer 渐进渲染。
+一个 PC 4k intro 式的灰阶多场景 madtracing shader。它用 bitmask 场景表驱动森林、城市、毁灭、水面和黑色核心等片段，在同一个压缩 map 函数里复用噪声地形、lattice 建筑、vines 藤蔓和 Voronoi 破坏，再用 forward marching、体积累积和反射采样形成电影感废墟画面。适合学习 demoscene 时间线压缩、多场景 SDF 复用、单 buffer 渐进渲染，以及“音乐时间线作品为什么不能只看一张随机截图”。
 
 **做法拆解**
 
-这是 Common + Buffer A + Image。Image pass 只是显示 Buffer A；Common 放场景时间表、噪声、Voronoi、lattice、重复和 vines；Buffer A 用这些工具渲染压缩的多场景 intro。 - Common 顶部用 bitmask 注释定义场景控制位。低两位控制相机距离，DC 位控制 scenery 类型，后续位控制 glowing/solid、城市毁灭、黑球、水面、暗场、sharp in/out、shape particles 等。 - SCENES 是作品的剪辑表。每个 SCENE(n,d,b) 记录段落编号、持续时间和 bitmask，分为 intro、forest+rocks、city、destruction、outro-water、black sphere 等部分。 - Buffer A 中的 cb(n) 从 seq_code 取某一位，所有场景逻辑都通过这些 bit 查询打开/关闭。这是 4k intro 压缩结构的核心：一套 map 函数通过 bitmask 复用成很多镜头。 - map 返回 vec3(distance, materialOrLight, colorBias)，不是单纯距离。dmin 在更新最近距离时同时更新材质/发光信息。 - 地面/水面/岩石用多尺度 noise 组合；cb(11) 打开水面版本；cb(3) 和 cb(2) 决定森林、城市、地形/岩石路径。 - 森林分支用 rep(abs(p)-1.6, 3.2) 和 vines 生成藤蔓/树状结构；城市分支用 rep(q-3.,6.)、lattice(rep(q,.…
+这是 Common + Buffer A + Image。Image pass 只是显示 Buffer A；Common 放场景时间表、噪声、Voronoi、lattice、重复和 vines；Buffer A 用这些工具渲染压缩的多场景 intro。理解它时不要按“一个场景一个 shader”想，而要按 demoscene 的压缩思路想：一套可复用 map 函数，被几十个 bitmask 组合成森林、城市、岩石、水面、毁灭和黑色核心。 - Common 顶部用 bitmask 注释定义场景控制位。低两位控制相机距离，DC 位控制 scenery 类型，后续位控制 glowing/solid、城市毁灭、黑球、水面、暗场、sharp in/out、shape particles 等。这个 bitmask 就是作品的导演表。 - SCENES 是作品的剪辑表。每个 SCENE(n,d,b) 记录段落编号、持续时间和 bitmask，分为 intro、forest+rocks、city、destruction、outro-water、black sphere 等部分。 - Buffer A 中的 cb(n) 从 seq_code 取某一位，所有场景逻辑都通过这些 bit 查询打开/关闭。这是 4k intro 压缩结构的核心：一套 map 函数通过 bitmask 复用成很多镜头。 - map 返回 vec3(distance, materialOrLight, colorBias)，不是单纯距离。dmin 在更新最近距离时同时更新材质/发光信息。 - 地面/水面/岩石用多尺度 noise 组合；cb(11) 打开水面版…
 
 **独特亮点**
 
-复杂 demo 场景可以用 bitmask 时间表驱动，而不是为每个镜头写独立 shader。；map 返回距离以外的材质/发光信息，能让 march 循环同时处理几何和叙事状态。；lattice(rep(q,r)) 是压缩城市/楼体网格的有效写法，适合表达破损结构。；Voronoi 距离差可用作毁灭边界、裂解半径或材质切换 mask。；多段 sampling loop 能在少量代码里混合 raymarch、体积感和粗糙反射，但需要时间反馈稳定噪声。
+复杂 demo 场景可以用 bitmask 时间表驱动，而不是为每个镜头写独立 shader。；map 返回距离以外的材质/发光信息，能让 march 循环同时处理几何和叙事状态。；lattice(rep(q,r)) 是压缩城市/楼体网格的有效写法，适合表达破损结构。；Voronoi 距离差可用作毁灭边界、裂解半径或材质切换 mask。；多段 sampling loop 能在少量代码里混合 raymarch、体积感和粗糙反射，但需要时间反馈稳定噪声。；对音乐时间线 shader，知识库应记录“推荐抽帧时间点”，否则前端预览容易误导学习者。
 
 **学习动作**
 
