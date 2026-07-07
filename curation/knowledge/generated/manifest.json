@@ -55,7 +55,7 @@
       "reviewed_code_preview_failed_restricted": 1,
       "reviewed_code_preview_limited": 7,
       "reviewed_code_render_input_limited": 1,
-      "reviewed_visual_and_code": 556,
+      "reviewed_visual_and_code": 553,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_industrial_voronoi": 1,
       "reviewed_visual_and_code_abstract_vortex_restricted": 1,
@@ -108,6 +108,7 @@
       "reviewed_visual_and_code_digital_tunnel_cc_by_3": 1,
       "reviewed_visual_and_code_doom_sector_engine": 1,
       "reviewed_visual_and_code_elevated_coast_cc_by_nc_sa": 1,
+      "reviewed_visual_and_code_equiangular_volume_sampling_deep": 1,
       "reviewed_visual_and_code_eroded_terrain_noise_mit_mixed": 1,
       "reviewed_visual_and_code_escherwave_feedback": 1,
       "reviewed_visual_and_code_eve_sdf_scene": 1,
@@ -119,6 +120,7 @@
       "reviewed_visual_and_code_feedback_refraction": 1,
       "reviewed_visual_and_code_feedback_simulation": 1,
       "reviewed_visual_and_code_feedback_water_room": 1,
+      "reviewed_visual_and_code_fluid_voronoi_mosaic_deep": 1,
       "reviewed_visual_and_code_fourier_interpolation_mit": 1,
       "reviewed_visual_and_code_fractal_reflection": 1,
       "reviewed_visual_and_code_free": 1,
@@ -178,6 +180,7 @@
       "reviewed_visual_and_code_procedural_voxel_castle_feedback": 1,
       "reviewed_visual_and_code_public_domain": 1,
       "reviewed_visual_and_code_quadtree_sdf": 1,
+      "reviewed_visual_and_code_quake_shader_engine_deep": 1,
       "reviewed_visual_and_code_quartic_raytrace": 1,
       "reviewed_visual_and_code_radial_blur_iq_restricted": 1,
       "reviewed_visual_and_code_radiance_cascades_gi": 1,
@@ -286,7 +289,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 479
+        "count": 480
       },
       {
         "id": "raymarching-sdf",
@@ -321,7 +324,7 @@
       {
         "id": "path-tracing",
         "title": "Path Tracing / Ray Tracing",
-        "count": 101
+        "count": 100
       },
       {
         "id": "postprocessing",
@@ -341,7 +344,7 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 414
+        "count": 415
       },
       {
         "id": "space-energy",
@@ -356,12 +359,12 @@
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 337
+        "count": 338
       },
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 782
+        "count": 781
       },
       {
         "id": "optimization-code-golf",

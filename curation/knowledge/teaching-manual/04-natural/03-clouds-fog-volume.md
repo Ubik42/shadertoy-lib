@@ -42,7 +42,7 @@
 | #468 Cloud raymarching / 教学型体积云 marcher | 已深读，可直接学习（reviewed_visual_and_code） | 一个教学型体积云 marcher。它用 FBM 密度函数定义球状云团，沿视线固定步长积分密度和透射率，必要时再沿太阳方向做短距离 light marching，展示云体渲染中 density、absorption、transmittanc… | [doc](../../../deep-generated/shaders/WslGWl-Cloud_raymarching.md) |
 | #644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader | 已深读，可直接学习（reviewed_visual_and_code_mit） | MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系数、臭氧吸收和双层积分计算视线上的天空颜色，代码注释直接解释 optical depth、phase function、scale height 和 li… | [doc](../../../deep-generated/shaders/wlBXWK-Atmospheric_scattering_explained.md) |
 | #689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例 | 已深读，可直接学习（reviewed_visual_and_code_volumetric_raymarch） | Overcast Cloud 可作为“高成本大气云层镜头”的综合案例。复刻时不要直接照搬 1800 行，而是拆成四层：云高度缓存、云层距离/密度函数、大气散射积分、前景窗口和镜头 flare 合成。 | [doc](../../../deep-generated/shaders/tl33Rn-Overcast_Cloud.md) |
-| #807 Equi-Angular Sampling / 参与介质重要性采样教学 shader | 已深读，可直接学习（reviewed_visual_and_code） | Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在同一个雾状球体场景中用红线分出左右两半，左侧按介质散射距离采样，右侧按点光的等角采样，直观展示 equi-angular sampling 在点光… | [doc](../../../deep-generated/shaders/Xdf3zB-Equi-Angular_Sampling.md) |
+| #807 Equi-Angular Sampling / 参与介质重要性采样教学 shader | 已深读，可直接学习（reviewed_visual_and_code_equiangular_volume_sampling_deep） | Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在同一个雾状球体场景中用红线分出左右两半，左侧按介质散射距离采样，右侧按点光的等角采样，直观展示 equi-angular sampling 在点光… | [doc](../../../deep-generated/shaders/Xdf3zB-Equi-Angular_Sampling.md) |
 
 ### 横向比较顺序
 
@@ -315,7 +315,7 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 
 **对照阅读**
 
-#495 Above the clouds / 经典体积云海 shader、#644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader、#807 Equi-Angular Sampling / 参与介质重要性采样教学 shader、#812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区
+#807 Equi-Angular Sampling / 参与介质重要性采样教学 shader、#495 Above the clouds / 经典体积云海 shader、#644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader、#812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区
 
 **边界与注意**
 
@@ -523,17 +523,17 @@ Overcast Cloud 可作为“高成本大气云层镜头”的综合案例。复�
 - 深读：[doc](../../../deep-generated/shaders/Xdf3zB-Equi-Angular_Sampling.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 教程，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_equiangular_volume_sampling_deep）
 - 技术标签：PBR、BRDF、粗糙度与金属度、读 ShaderToy 工程、拆函数与调试、解析几何求交、曲线_线段距离、SDF_Raymarching、鼠标、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在同一个雾状球体场景中用红线分出左右两半，左侧按介质散射距离采样，右侧按点光的等角采样，直观展示 equi-angular sampling 在点光附近能降低噪声。知识库中它应作为 volume/path tracing sampling 的算法样本，而不是视觉参考为主的 shader。
+Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在同一个雾状球体场景中用红线分出左右两半，左侧按介质散射距离采样，右侧按点光的等角采样，直观展示 equi-angular sampling 在点光附近能降低噪声。知识库中它应作为 volume/path tracing sampling 的算法样本，而不是视觉参考为主的 shader。 在学习地图里，它适合作为“采样 PDF 改变画面噪声”的入门案例。许多体积渲染教程会直接讲相函数、体密度和多重散射，但这篇更聚焦一个非常具体的问题：当体积光主要来自一个点光源时，沿射线均匀/指数采样并不一定把样本放到高贡献区域，等角采样能更聪明地分配样本。
 
 **做法拆解**
 
-代码结构为 single image pass，复杂度为 medium。它没有外部媒体输入，核心是用同一场景比较两种参与介质采样 PDF 对噪声的影响。 主要技术归类应收敛为：participating media、homogeneous medium、importance sampling、equi-angular sampling、point light volume scattering、Monte Carlo estimator、sampling comparison UI、surface visibility/shadow test。 - GLSL 行数：221 - GLSL 字节数：5693 - 主要函数名：hash, intersectScene, intersectSphere, mainImage, sampleCamera, sampleEquiAngular, sampleScattering, sampleUniform - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 2 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 1 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - | 核心链路： - sampleCamera 固定相…
+代码结构为 single image pass，复杂度为 medium。它没有外部媒体输入，核心是用同一场景比较两种参与介质采样 PDF 对噪声的影响。这个 shader 的好处是变量很少：均匀介质 SIGMA=0.3、每像素 STEP_COUNT=16、三个解析 sphere、一个点光、一个左右分割线。学习者可以清楚看到采样分布改变后，估计器噪声如何改变。 主要技术归类应收敛为：participating media、homogeneous medium、importance sampling、equi-angular sampling、point light volume scattering、Monte Carlo estimator、sampling comparison UI、surface visibility/shadow test。 - GLSL 行数：221 - GLSL 字节数：5693 - 主要函数名：hash, intersectScene, intersectSphere, mainImage, sampleCamera, sampleEquiAngular, sampleScattering, sampleUniform - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 2 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 1 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | …
 
 **独特亮点**
 
@@ -547,7 +547,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 
 **对照阅读**
 
-#87 Volumetric lighting / 体积数据光照实验、#633 Single Scattering / 均匀介质单次散射教学 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例
+#87 Volumetric lighting / 体积数据光照实验、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#47 VolumetricIntegration / 参与介质体积积分教学 shader、#707 Real time PBR Volumetric Clouds / 实时体积云学习案例
 
 **边界与注意**
 
@@ -1997,7 +1997,7 @@ Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。；把光照穿�
 
 **对照阅读**
 
-#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#807 Equi-Angular Sampling / 参与介质重要性采样教学 shader、#532 STARRY NIGHT / 月光星空体积云 shader、#612 Postcard / 动态云层明信片风景
+#807 Equi-Angular Sampling / 参与介质重要性采样教学 shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#532 STARRY NIGHT / 月光星空体积云 shader、#612 Postcard / 动态云层明信片风景
 
 **边界与注意**
 

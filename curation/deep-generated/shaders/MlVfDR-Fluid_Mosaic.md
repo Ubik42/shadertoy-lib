@@ -6,23 +6,47 @@ name: Fluid Mosaic
 author: wyatt
 source_url: https://www.shadertoy.com/view/MlVfDR
 local_folder: assets/love-top-1000/000232-MlVfDR-Fluid_Mosaic
+thumbnail: assets/love-top-1000/000232-MlVfDR-Fluid_Mosaic/thumbnail.jpg
 render_sample: artifacts/render-samples/MlVfDR-Fluid_Mosaic.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_fluid_voronoi_mosaic_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-截图是浅蓝灰背景上的两组彩虹流线，边缘有深色扩散晕和细小马赛克/粒子纹。流体不是连续烟雾，而像许多带颜色身份的 Voronoi 粒子被速度场拖动后形成的彩带。
+缩略图是浅蓝灰背景上的彩色流体马赛克。画面中央有黄、绿、蓝、紫、棕等色块形成的涡旋彩带，外围布满很细的黑色 cell 边界。它不像普通连续烟雾或油墨扩散，而像许多带身份颜色的 Voronoi 小颗粒被速度场拖着走，颗粒之间不断竞争边界，最后形成既有流动感又有镶嵌图案感的结构。
+
+视觉上最独特的是“流体”和“马赛克”同时存在：速度场让大形产生卷曲和喷流，粒子身份场让每个区域保持清晰分界。这个效果适合放在“反馈模拟 + 图案化渲染”的章节，而不是只归为一般 fluid shader。
 
 ## 代码理解
 
-它把流体和粒子追踪拆开。Buffer A 和 Buffer D 都来自作者常用的 fluid algorithm：读取前一帧速度/压力，沿速度反向采样，通过四邻域 `X` 更新速度和压力，并加入若干固定喷口以及鼠标线段扰动。Buffer C 只记录当前和上一帧鼠标位置，供流体和粒子使用。
+这是一个非常短但结构清楚的四 buffer feedback shader。它的关键不是 Navier-Stokes 的完整物理正确性，而是把两个状态场分开维护：Buffer A / D 存速度和压力，Buffer B 存粒子位置与颜色身份，Image 把身份场渲染成 mosaic。Buffer C 只保存当前和上一帧鼠标，用来给流体和粒子注入交互扰动。
 
-Buffer B 是关键的 Voronoi particle tracking。每个像素存一个粒子位置和颜色参数，先沿流体速度回溯，再检查四邻域中哪个粒子离当前像素更近。`swap` 使用带随机性的 mix，让粒子有概率“繁殖”到更合适的位置，注释里也说明可以改成非 self-healing 版本。最后粒子位置再按流体速度前进，并在固定喷口或鼠标处赋予不同颜色。Image pass 读取粒子 buffer，用相邻粒子距离差制造边缘/马赛克明暗，再用音频纹理调制彩色正弦调色。
+Buffer A 和 Buffer D 是同一套 fluid step。每个像素先用当前速度反向取样 `Q = T(U0)`，再通过四邻域函数 `X` 更新速度和压力。`X` 会看邻居速度把坐标推到 `V0/V1`，用长度差和压力差估计新的 pressure，并把 pressure 差反馈到 `Q.xy` 速度中。之后代码在五个固定位置写入喷口速度，鼠标拖拽则通过点到线段距离 `ln` 给局部注入速度和压力。
+
+Buffer B 是本 shader 的真正亮点：Voronoi particle tracking。`Q.xy` 存当前像素所属粒子的位置，`Q.zw` 存颜色身份参数。每帧先用流体速度回溯 `U = U - T(U).xy`，取到上一帧粒子，再检查上下左右四个邻居。`swap` 比较“当前粒子位置到 U 的距离”和“邻居粒子位置到 U 的距离”，如果邻居更适合，就把邻居身份复制过来。代码里还写了 self-healing 版本和非 self-healing 版本的切换思路。
+
+这个“自修复”很重要。普通粒子 advection 会拉开空洞、断裂或变得稀疏；这里每个像素都在四邻域里竞争最近粒子，所以身份场会自动填补缝隙，保持完整的 Voronoi 分区。流体负责移动，Voronoi 竞争负责保持镶嵌结构。
+
+Image pass 不直接画速度场，而是读取 Buffer B 的身份场。它取上下左右邻居的粒子位置，计算相邻粒子距离差 `d`，用它压暗边界，形成黑色 mosaic 线条。颜色来自 `C.zw` 的身份参数，通过正弦调色生成多彩条带；musicstream 采样只调制颜色相位和频率，不决定粒子拓扑和速度场。
 
 ## 重写简介
 
-一个流体驱动的自修复 Voronoi 粒子 shader。双流体 buffer 维护速度场，粒子 buffer 通过邻域竞争和概率复制保持 Voronoi 分区连续，再由喷口、鼠标和音频调色生成彩虹色流线马赛克。
+一个流体驱动的自修复 Voronoi 粒子 shader。Buffer A / D 用短反馈算法维护速度和压力，Buffer B 把每个像素当作带身份的粒子单元，通过回溯、邻域竞争和复制保持 Voronoi 分区连续，Image 再用邻域距离差画出黑色 cell 边界，并用身份参数和音频相位生成彩虹色流线马赛克。
+
+在学习地图里，它适合作为“状态场分离”的案例：速度场不负责颜色身份，粒子身份场不负责物理压力，最后渲染层再把身份差异转成图案边界。这个分工比单纯看颜色更值得学。
+
+## 教学拆解
+
+建议按五层阅读：
+
+1. 先读 Buffer C。它只保存鼠标当前和上一帧位置，是最小的交互状态缓存。
+2. 再读 Buffer A / D。理解 `T(U0)` 的反向采样、四邻域 `X` 的 pressure/velocity 更新、固定喷口和鼠标线段扰动。
+3. 再读 Buffer B 的 `swap`。这里是 Voronoi 身份场保持连续的核心：每个像素从邻居里选更近的粒子身份。
+4. 再看 `Q.xy` 和 `Q.zw` 的分工。位置决定 cell 边界，身份参数决定颜色相位。
+5. 最后读 Image。上下左右邻居距离差生成黑边，musicstream 只让颜色变化更活跃。
+
+练习时可以先关掉 Image 的正弦调色，只把 `Q.xy` 或 `Q.zw` 显示成灰度；再关闭 `swap` 的 self-healing 复制，看粒子场如何破洞；最后关闭固定喷口，只用鼠标扰动观察系统如何从局部输入扩散。
 
 ## 可复用技巧
 
@@ -30,18 +54,22 @@ Buffer B 是关键的 Voronoi particle tracking。每个像素存一个粒子位
 - 让粒子在邻域中按距离竞争，并允许概率复制，可以自动修补空洞。
 - 鼠标轨迹可以作为速度扰动，也可以直接生成新粒子。
 - 用粒子邻域距离差做暗边，能把抽象流体转成有结构的彩色带。
+- 音频不一定要驱动模拟本体，放在最终调色层更容易保持反馈系统稳定。
 
 ## 局限
 
 - 源码中未看到明确许可声明。
 - 依赖历史 buffer，静帧只代表某一时刻的流线结构。
 - 更适合归入 fluid particles / Voronoi advection / self-healing mosaic，而不是普通流体彩带。
+- 速度/压力更新是艺术化反馈近似，不能当作严格流体模拟教材。
+- 缺少音频时仍可学习拓扑和反馈结构，但最终颜色节奏会变弱。
 
 ## 二次复查记录
 
-- 复查日期：2026-07-02
+- 复查日期：2026-07-07
 - 队列原因：P0 来自 missing musicstream、四 buffer feedback、流体/粒子混合结构、Voronoi mosaic 和音频调色；需要记录 buffer 依赖顺序与音乐影响范围。
 - Pass / 状态结构：Buffer C 只保存当前/上一帧鼠标坐标。Buffer A 和 Buffer D 是同一套 fluid step，读取速度/压力 feedback，`X` 对四邻域做压力/速度更新，加入固定喷口和鼠标线段扰动。Buffer B 是 Voronoi particle tracking：先沿速度场回溯，从四邻域用 `swap` 竞争/概率复制更近粒子，再用喷口和鼠标写颜色身份，最后按速度推进粒子。Image 读取 Buffer A/B，用邻域粒子距离差生成 mosaic 暗边，并采样 musicstream ch2 调制颜色相位。
 - 资源判断：没有模型资源；外部 musicstream 真实参与最终颜色，但不决定流体速度场和粒子拓扑。缺音频时仍能复核 feedback/particle 结构，只是彩色相位不准确。
+- 教学定位：反馈模拟与图案化渲染案例，重点是 velocity/pressure 场和 particle identity 场分离，以及自修复 Voronoi tracking。
 - 当前预览问题：静帧无法说明自修复 Voronoi 粒子如何随时间填洞，也无法覆盖鼠标扰动；需要序列或中间 buffer 截图。
 - 后续排查动作：导出 Buffer A velocity/pressure、Buffer B particle identity、Image 三阶段；知识库拆“fluid velocity field + identity field 分离”“self-healing Voronoi tracking”“audio color-phase render”三个条目。

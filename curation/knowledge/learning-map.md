@@ -82,7 +82,6 @@ Topics: `lighting-materials`, `path-tracing`, `postprocessing`, `texture-media`
 |---|---|---|---|---:|---|---|
 | Tiny Planet: Earth | 小型地球隐式表面渲染器 | `lt3XDM` | morgan3d | 422 | [doc](../deep-generated/shaders/lt3XDM-Tiny_Planet_Earth.md) | 一个小型地球隐式表面渲染器。它用 fbm 球面高度场生成夸张大陆、山脉、水体和极冠，用低分辨率云壳 raymarch 生成云影，再通过大气散射、星场和 bloom 输出一个玩具感但层次完整的 Earth-like tiny planet。 |
 | Greek Temple | 程序希腊神庙场景 | `ldScDh` | iq | 357 | [doc](../deep-generated/shaders/ldScDh-Greek_Temple.md) | 一个程序希腊神庙场景。它用 SDF 重复柱廊、台阶、屋顶和石块，用纹理地形和 false perspective 构造远处海岛，再通过手工调制的太阳、AO、反弹光、阴影和天空雾把建筑合成到暖色山海景观中。 |
-| Quake / Introduction | 在 Shadertoy 中重建 Quake 起始区的完整 We... | `lsKfWd` | adx | 314 | [doc](../deep-generated/shaders/lsKfWd-Quake_Introduction.md) | 一个在 Shadertoy 中重建 Quake 起始区的完整 WebGL2 shader 工程。它没有传统贴图资源，而是在多个 buffer 中生成纹理、序列化地图、处理输入/碰撞、烘焙 lightmap、ray trace brush 几何、ray m... |
 | Red Crash - Procedural GFX | 程序化科幻坠毁场景 | `ssBGRG` | NuSan | 278 | [doc](../deep-generated/shaders/ssBGRG-Red_Crash_-_Procedural_GFX.md) | 一个程序化科幻坠毁场景。它用噪声地形、SDF 飞船残骸、烟尘和红色夕阳组合出“飞船坠落后燃烧”的画面，核心价值在于用极少资产生成完整叙事图像，而不是依赖模型或贴图。 |
 | Traced Tunnel | 粗糙反射方形隧道 shader | `tdjfDR` | Shane | 271 | [doc](../deep-generated/shaders/tdjfDR-Traced_Tunnel.md) | 一个粗糙反射方形隧道 shader。它用四个平面构成无限方管，给墙面做方形极坐标纹理和发光格子，再用多次反射 bounce、随机散射、运动模糊和景深制造出类似 path tracing 的玻璃砖隧道。 |
 | Fractured Orb | 碎裂透明球体 shader | `ttycWW` | tdhooper | 268 | [doc](../deep-generated/shaders/ttycWW-Fractured_Orb.md) | 一个碎裂透明球体 shader。它用二十面体/十二面体顶点关系生成 buckyball 式碎片壳，再对不同波长做多次反射折射追踪，最后用景深和 tonemap 放大玻璃色散与摄影感。 |
@@ -92,6 +91,7 @@ Topics: `lighting-materials`, `path-tracing`, `postprocessing`, `texture-media`
 | in my crawl space | 4k intro 移植的灰度通道 raymarch shader | `ttlXRf` | Virgill | 231 | [doc](../deep-generated/shaders/ttlXRf-in_my_crawl_space.md) | 一个 4k intro 移植的灰度通道 raymarch shader。它用时间驱动的距离场组合走廊、灯箱、圆角盒、栅格和墙面纹理，并通过雾化与后期模糊形成阴暗 crawl-space 镜头。 |
 | Image Based PBR Material | Shadertoy 版 image based PBR 材质实验 | `ld3SRr` | Bers | 218 | [doc](../deep-generated/shaders/ld3SRr-Image_Based_PBR_Material.md) | 一个 Shadertoy 版 image based PBR 材质实验。它用滑杆控制材质参数，用 buffer 生成 roughness/scratch 贴图，再通过 cubemap HDR 重映射、GGX/Schlick Fresnel 和 impor... |
 | Surfer Boy | 为固定镜头精心建模的多 pass SDF 卡通人物场景 | `ldd3DX` | iq | 205 | [doc](../deep-generated/shaders/ldd3DX-Surfer_Boy.md) | 一个为固定镜头精心建模的多 pass SDF 卡通人物场景。背景、模糊、人物主体、手和冲浪板被拆成多个 pass 以降低编译与渲染压力，材质上用皮肤/板/指甲的定制 SDF、软阴影、AO 和暖冷补光做出动画电影式海滩肖像。 |
+| [4k] Sync Cord - Revision 2020 | 音乐同步的 4k intro 风格 buffered rayt... | `Ws2cDD` | NuSan | 189 | [doc](../deep-generated/shaders/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md) | 一个音乐同步的 4k intro 风格 buffered raytracing shader。Buffer A 负责随机相机、线缆/盒体求交、DOF 和多反射采样，Image pass 做屏幕空间扩散，最终得到蓝色粒噪隧道和节奏化灯光。 |
 
 ## 5. 状态系统：多 pass、反馈、模拟和音频
 
@@ -118,21 +118,21 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 
 | Topic | Count | Page |
 |---|---:|---|
-| Shader 基础与坐标系统 | 479 | [open](topics/shader-fundamentals.md) |
+| Shader 基础与坐标系统 | 480 | [open](topics/shader-fundamentals.md) |
 | Raymarching / SDF | 786 | [open](topics/raymarching-sdf.md) |
 | Procedural Noise / fBM | 527 | [open](topics/procedural-noise.md) |
 | Fractal / Folding | 180 | [open](topics/fractal-folding.md) |
 | Volumetric / Clouds / Atmosphere | 385 | [open](topics/volumetric-clouds.md) |
 | Water / Terrain / Nature | 250 | [open](topics/water-terrain-nature.md) |
 | Lighting / Materials | 767 | [open](topics/lighting-materials.md) |
-| Path Tracing / Ray Tracing | 101 | [open](topics/path-tracing.md) |
+| Path Tracing / Ray Tracing | 100 | [open](topics/path-tracing.md) |
 | Postprocess / Image Filter | 388 | [open](topics/postprocessing.md) |
 | Multi-pass / Feedback | 328 | [open](topics/multi-pass-feedback.md) |
 | Simulation / Fluid State | 183 | [open](topics/simulation-fluid.md) |
-| Patterns / Geometry / Tiling | 414 | [open](topics/patterns-geometry.md) |
+| Patterns / Geometry / Tiling | 415 | [open](topics/patterns-geometry.md) |
 | Space / Fire / Energy | 314 | [open](topics/space-energy.md) |
 | Audio / Sound | 226 | [open](topics/audio-sound.md) |
-| Interaction / Game / UI | 337 | [open](topics/interaction-game-ui.md) |
-| Texture / Media Sampling | 782 | [open](topics/texture-media.md) |
+| Interaction / Game / UI | 338 | [open](topics/interaction-game-ui.md) |
+| Texture / Media Sampling | 781 | [open](topics/texture-media.md) |
 | Optimization / Code Golf | 127 | [open](topics/optimization-code-golf.md) |
 | Visual Composition / Style | 627 | [open](topics/visual-composition.md) |

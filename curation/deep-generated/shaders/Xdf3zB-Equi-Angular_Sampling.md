@@ -8,13 +8,13 @@ source_url: https://www.shadertoy.com/view/Xdf3zB
 local_folder: assets/love-top-1000/000130-Xdf3zB-Equi-Angular_Sampling
 thumbnail: assets/love-top-1000/000130-Xdf3zB-Equi-Angular_Sampling/thumbnail.jpg
 render_sample:
-deep_status: reviewed_visual_and_code
-draft_source: curation/generated/shaders/Xdf3zB-Equi-Angular_Sampling.md
+deep_status: reviewed_visual_and_code_equiangular_volume_sampling_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-本地缩略图是参与介质采样方法对照图：灰色雾状介质中有几个球体和点光源，画面中间有红色竖线分隔。左侧 scattering-distance sampling 噪声更明显，右侧 equi-angular sampling 在点光附近更稳定。它是 rendering technique demo，不是未归类三维美术 shader。
+本地缩略图是参与介质采样方法对照图：灰色雾状介质中有几个球体和运动点光源，画面中间有红色竖线分隔。左侧 scattering-distance sampling 噪声更明显，尤其在点光附近出现颗粒状闪烁；右侧 equi-angular sampling 在点光高贡献区域更稳定。它是明确的 rendering technique demo，不是以美术风格为主的三维场景。
 
 原始标签包括：raymarching, media, homogenous, equiangular。
 
@@ -22,7 +22,7 @@ draft_source: curation/generated/shaders/Xdf3zB-Equi-Angular_Sampling.md
 
 ## 代码理解
 
-代码结构为 single image pass，复杂度为 medium。它没有外部媒体输入，核心是用同一场景比较两种参与介质采样 PDF 对噪声的影响。
+代码结构为 single image pass，复杂度为 medium。它没有外部媒体输入，核心是用同一场景比较两种参与介质采样 PDF 对噪声的影响。这个 shader 的好处是变量很少：均匀介质 `SIGMA=0.3`、每像素 `STEP_COUNT=16`、三个解析 sphere、一个点光、一个左右分割线。学习者可以清楚看到采样分布改变后，估计器噪声如何改变。
 
 主要技术归类应收敛为：participating media、homogeneous medium、importance sampling、equi-angular sampling、point light volume scattering、Monte Carlo estimator、sampling comparison UI、surface visibility/shadow test。
 
@@ -48,8 +48,8 @@ Pass 结构如下：
 核心链路：
 
 - `sampleCamera` 固定相机，`intersectScene` 用三个解析 sphere 做遮挡/表面命中测试。
-- `sampleScattering` 按均匀介质的指数衰减分布采样距离，PDF 与 `exp(-SIGMA*d)` 成比例。
-- `sampleEquiAngular` 先找 ray 上离点光最近的位置，再把 ray segment 的端点转成角度区间，在角度域均匀采样；这样样本会更集中在点光附近。
+- `sampleScattering` 按均匀介质的指数衰减分布采样距离，PDF 与 `exp(-SIGMA*d)` 成比例。它关心介质的散射距离，但不直接关心点光在哪里。
+- `sampleEquiAngular` 先找 ray 上离点光最近的位置 `delta`，计算最近距离 `D`，再把 ray segment 的端点转成 `thetaA/thetaB` 角度区间，在角度域均匀采样。这样样本会更集中在点光附近，因为点光贡献通常随距离平方迅速变化。
 - `mainImage` 先计算表面直接光，再循环 `STEP_COUNT=16` 个体积样本。分割线左侧调用 `sampleScattering`，右侧调用 `sampleEquiAngular`，其余光照和遮挡逻辑保持一致。
 - 每个体积样本连接到点光，若没有被球体遮挡，则按 `SIGMA * particleIntensity * lightIntensity * geomTerm * trans / pdf` 加入估计值。
 - `iMouse.x` 控制红色分割线位置，便于交互比较左右两种估计器。
@@ -57,6 +57,21 @@ Pass 结构如下：
 ## 重写简介
 
 Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在同一个雾状球体场景中用红线分出左右两半，左侧按介质散射距离采样，右侧按点光的等角采样，直观展示 equi-angular sampling 在点光附近能降低噪声。知识库中它应作为 volume/path tracing sampling 的算法样本，而不是视觉参考为主的 shader。
+
+在学习地图里，它适合作为“采样 PDF 改变画面噪声”的入门案例。许多体积渲染教程会直接讲相函数、体密度和多重散射，但这篇更聚焦一个非常具体的问题：当体积光主要来自一个点光源时，沿射线均匀/指数采样并不一定把样本放到高贡献区域，等角采样能更聪明地分配样本。
+
+## 教学拆解
+
+建议按六层阅读：
+
+1. 先读 `intersectSphere` 和 `intersectScene`。场景只有三个解析球体，遮挡关系简单，方便把注意力放在采样上。
+2. 再读 `sampleScattering`。它是均匀介质里常见的指数距离采样，PDF 来自 `exp(-SIGMA*d)` 的截断分布。
+3. 再读 `sampleEquiAngular`。把点光投影到视线，找到最近点 `delta` 和距离 `D`，再在角度区间采样，这是整篇的核心。
+4. 再读体积估计器。每个样本都连接到点光，做遮挡测试，并用 `贡献 / pdf` 累积，这能解释为什么采样函数必须返回 PDF。
+5. 再看左右分割线。两个半屏共用同一光源、场景、遮挡和样本数，只换采样函数，所以噪声差异有可比性。
+6. 最后看 `STEP_COUNT=16`。低采样数不是缺陷，而是故意保留噪声，让教学差异更明显。
+
+练习时可以把 `STEP_COUNT` 改成 4、16、64，观察两种方法的收敛差异；再移动点光到远离相机 ray 的位置，看等角采样优势如何变化；最后加入一个 `sampleUniform` 对照，帮助理解“不是所有随机采样都一样”。
 
 ## 可复用技巧
 
@@ -78,8 +93,11 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 - 可补一张说明图：ray、point light、closest point、thetaA/thetaB、sampled distance。
 - 如果后续增加采样算法专题页，应把它和 volume path tracing 条目关联。
 
-## 结构化初稿来源
+## 二次复查记录
 
-- Generated card: `curation/generated/shaders/Xdf3zB-Equi-Angular_Sampling.md`
-- Local folder: `assets/love-top-1000/000130-Xdf3zB-Equi-Angular_Sampling`
-- Thumbnail: `assets/love-top-1000/000130-Xdf3zB-Equi-Angular_Sampling/thumbnail.jpg`
+- 复查日期：2026-07-07
+- 队列原因：P1；这是少见的明确算法教学 shader，虽然不是华丽视觉案例，但对体积渲染学习价值很高。
+- Pass / 状态结构：单 Image pass；没有外部输入；`iMouse.x` 控制左右分割线；`STEP_COUNT=16` 固定样本数用于对比噪声。
+- 源码关键点：`sampleScattering` 做截断指数距离采样；`sampleEquiAngular` 用点光到 ray 的最近点和角度区间生成距离样本；主估计器对每个体积样本连接点光、做遮挡测试，并按 PDF 归一化贡献。
+- 资源判断：没有模型资源和媒体资源，场景由三个解析 sphere 和程序点光组成。
+- 教学定位：参与介质重要性采样案例，重点是采样 PDF 如何影响点光体积散射的噪声分布。

@@ -7,14 +7,14 @@
     "shader_count": 1000,
     "queued_count": 420,
     "p0": 0,
-    "p1": 120,
-    "p2": 300
+    "p1": 119,
+    "p2": 301
   },
   "counts_by_category": {
     "complex-technique": 305,
     "multi-pass-feedback": 231,
     "top-200-audit": 200,
-    "second-pass-reviewed": 159,
+    "second-pass-reviewed": 160,
     "preview-capability-gap": 136,
     "media-runtime-audit": 123,
     "interaction-audit": 74,
@@ -24,8 +24,8 @@
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 120,
-    "P2": 300
+    "P1": 119,
+    "P2": 301
   },
   "queue": [
     {
@@ -222,68 +222,6 @@
       "missing_media_inputs": [
         "musicstream:ch2:https://soundcloud.com/musa-muh-nur/nature-sounds-beautiful"
       ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true
-    },
-    {
-      "id": "lsKfWd",
-      "name": "Quake / Introduction",
-      "zh_subtitle": "在 Shadertoy 中重建 Quake 起始区的完整 We...",
-      "author": "adx",
-      "likes": 314,
-      "sequence": 144,
-      "priority": "P1",
-      "score": 58,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "second-pass-reviewed",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 144).",
-        "Preview capability is visual-only.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lsKfWd",
-      "document_path": "curation/deep-generated/shaders/lsKfWd-Quake_Introduction.md",
-      "local_folder": "assets/love-top-1000/000314-lsKfWd-Quake_Introduction",
-      "render_sample": "artifacts/render-samples/lsKfWd-Quake_Introduction.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 12,
-        "keyboard": 1,
-        "texture": 3
-      },
-      "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
       ],
@@ -1549,7 +1487,7 @@
       "document_path": "curation/deep-generated/shaders/MlVfDR-Fluid_Mosaic.md",
       "local_folder": "assets/love-top-1000/000232-MlVfDR-Fluid_Mosaic",
       "render_sample": "artifacts/render-samples/MlVfDR-Fluid_Mosaic.png",
-      "deep_status": "reviewed_visual_and_code",
+      "deep_status": "reviewed_visual_and_code_fluid_voronoi_mosaic_deep",
       "preview_capability": "missing-media",
       "topics": [
         "shader-fundamentals",
@@ -1558,7 +1496,7 @@
         "simulation-fluid",
         "patterns-geometry",
         "audio-sound",
-        "texture-media",
+        "interaction-game-ui",
         "visual-composition"
       ],
       "pass_types": {
@@ -1698,53 +1636,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "Xdf3zB",
-      "name": "Equi-Angular Sampling",
-      "zh_subtitle": "参与介质重要性采样教学 shader",
-      "author": "sjb",
-      "likes": 130,
-      "sequence": 807,
-      "priority": "P1",
-      "score": 48,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xdf3zB",
-      "document_path": "curation/deep-generated/shaders/Xdf3zB-Equi-Angular_Sampling.md",
-      "local_folder": "assets/love-top-1000/000130-Xdf3zB-Equi-Angular_Sampling",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "XlsBDj",
@@ -3580,6 +3471,67 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "lsKfWd",
+      "name": "Quake / Introduction",
+      "zh_subtitle": "在 Shadertoy 中重建 Quake 起始区的完整 We...",
+      "author": "adx",
+      "likes": 314,
+      "sequence": 144,
+      "priority": "P1",
+      "score": 42,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 144).",
+        "Preview capability is visual-only.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lsKfWd",
+      "document_path": "curation/deep-generated/shaders/lsKfWd-Quake_Introduction.md",
+      "local_folder": "assets/love-top-1000/000314-lsKfWd-Quake_Introduction",
+      "render_sample": "artifacts/render-samples/lsKfWd-Quake_Introduction.png",
+      "deep_status": "reviewed_visual_and_code_quake_shader_engine_deep",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 12,
+        "keyboard": 1,
+        "texture": 3
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "MlscWX",
@@ -18391,6 +18343,56 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "Xdf3zB",
+      "name": "Equi-Angular Sampling",
+      "zh_subtitle": "参与介质重要性采样教学 shader",
+      "author": "sjb",
+      "likes": 130,
+      "sequence": 807,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Xdf3zB",
+      "document_path": "curation/deep-generated/shaders/Xdf3zB-Equi-Angular_Sampling.md",
+      "local_folder": "assets/love-top-1000/000130-Xdf3zB-Equi-Angular_Sampling",
+      "render_sample": "",
+      "deep_status": "reviewed_visual_and_code_equiangular_volume_sampling_deep",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "path-tracing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "XfdyRX",

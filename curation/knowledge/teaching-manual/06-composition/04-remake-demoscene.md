@@ -35,7 +35,7 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We... | 已深读，可直接学习（reviewed_visual_and_code） | 一个在 Shadertoy 中重建 Quake 起始区的完整 WebGL2 shader 工程。它没有传统贴图资源，而是在多个 buffer 中生成纹理、序列化地图、处理输入/碰撞、烘焙 lightmap、ray trace brush … | [doc](../../../deep-generated/shaders/lsKfWd-Quake_Introduction.md) |
+| #144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We... | 已深读，可直接学习（reviewed_visual_and_code_quake_shader_engine_deep） | 一个在 Shadertoy 中重建 Quake 起始区的完整 WebGL2 shader 工程。它用多 buffer 模拟小型游戏引擎：Common 提供资源表和状态编码，Buffer A 管理程序纹理、mipmap、输入、碰撞和玩家状态… | [doc](../../../deep-generated/shaders/lsKfWd-Quake_Introduction.md) |
 | #280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个复古未来高速驾驶 demo shader。它用大量 SDF 函数组合汽车、道路、隧道、灯杆、建筑和仪表盘，以时间驱动场景段落，再通过体积雾、bloom、径向模糊和色散合成 80 年代霓虹高速感。 | [doc](../../../deep-generated/shaders/4ldGz4-_SH16B_Speed_Drive_80.md) |
 | #375 E1M1 - Hangar / 用 GLSL 复刻 Doom E1M1 起始房间的 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个用 GLSL 复刻 Doom E1M1 起始房间的 shader。它把关卡拆成 sector、墙面、地板、sprite 和相机控制，并额外用 sound pass 合成音乐，适合作为“在片元着色器里重建老游戏场景和交互”的复杂案例。 | [doc](../../../deep-generated/shaders/lsSXzD-E1M1_-_Hangar.md) |
 | #471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个时间轴驱动的程序化科幻短片 shader。它用 SDF 建模无人机，用 cue 系统编排飞入、威胁、扫描和飞离镜头，并用多层 stack raymarch 处理复杂金属外壳与发光部件。 | [doc](../../../deep-generated/shaders/XtfXDN-_SIG15_Oblivion.md) |
@@ -128,21 +128,21 @@
 - 深读：[doc](../../../deep-generated/shaders/lsKfWd-Quake_Introduction.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_quake_shader_engine_deep）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、2D SDF 图形、键盘、鼠标、纹理采样
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 12，texture 3，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-一个在 Shadertoy 中重建 Quake 起始区的完整 WebGL2 shader 工程。它没有传统贴图资源，而是在多个 buffer 中生成纹理、序列化地图、处理输入/碰撞、烘焙 lightmap、ray trace brush 几何、ray march 实体与粒子，最后用 Image pass 合成控制台、HUD、运动模糊和 CRT 风格的第一人称画面。
+一个在 Shadertoy 中重建 Quake 起始区的完整 WebGL2 shader 工程。它用多 buffer 模拟小型游戏引擎：Common 提供资源表和状态编码，Buffer A 管理程序纹理、mipmap、输入、碰撞和玩家状态，Buffer B ray trace brush 世界并输出 GBuffer/lightmap，Buffer C 累积 lightmap 与字体/UI 资源，Buffer D 做材质采样、动态效果和体积光，Image pass 合成控制台、HUD、菜单、motion blur、CRT 和最终第一人称画面。 在学习地图里，它不适合当初学者第一个“游戏 shader”，而应作为工程上限案例：当单个 shader 已经需要资源管线、状态机、碰撞、渲染管线和 UI 体系时，多 pass 的职责边界比某个单独函数更重要。
 
 **做法拆解**
 
-这是本批体量最大的 shader，实际上是一个 textureless Quake 场景/小游戏引擎。Common 定义全局配置、FOV/投影、TAA jitter、材质标志、纹理/atlas、gamma、地图常量和各种编码工具。Buffer A 是持久状态处理：程序纹理生成、mipmap、键盘/鼠标输入、玩家物理、碰撞、地图数据序列化、性能统计和菜单状态；slide_move 等函数实现类似 Quake 的滑动碰撞和地面判断。 Buffer B 负责地图和 lightmap 渲染：用 brush plane 数据重建世界几何，对轴对齐/非轴 brush 做 ray tracing，对实体做 ray marching，并输出 GBuffer/lightmap 信息。Buffer C 做 lightmap accumulation/postprocess、UI texture 和 font glyph baking。Buffer D 做 UV/纹理映射、粒子、火球轨迹、传送门、体积光柱、demo 阶段和 GBuffer debug。Image pass 最终 present scene，叠加 motion blur、pain blend、技能提示、HUD、性能图、菜单、控制台、颜色校正和 CRT 效果。
+这是本库里最适合当“多 pass shader 工程课”的条目之一。源码要求 WebGL2，分为 Common、Buffer A、Buffer B、Buffer C、Buffer D 和 Image。它不是把一个 raymarch 场景拆成几个后处理 pass，而是把资源生成、输入状态、玩家物理、地图追踪、lightmap、材质映射、粒子、UI 和最终 present 都塞进 Shadertoy 的 buffer 体系。 Common 是全局定义层。这里能看到材质编号、atlas 尺寸、mipmap 布局、Quake 风格材质标志、液体/天空材质判断、投影和编码工具。get_tile 通过压缩整数解出 atlas tile 信息，说明作者把“资源表”也当作 shader 数据结构来维护。Common 后半还定义了大量状态结构和 pack/unpack 逻辑，让 buffer 像内存地址空间一样使用。 Buffer A 是持久状态和资源初始化层。文件开头直接写明它负责 procedural texture generation、mipmap generation、player input/physics、partial map data serialization 和 perf stats。这里有键盘映射、鼠标滤波、Quake 风格移动参数、跳跃、重力、地面摩擦、后坐力和菜单控制。slide_move 一类函数用 collision brush plane 做碰撞和滑动，解决玩家在台阶、斜面和墙面上的移动状态。它还会生成材质 atlas 和 mip chain，并把地图/状态写入固定地址。 Buffer B 是世界几…
 
 **独特亮点**
 
-大型 Shadertoy 游戏可把资源生成、持久状态、几何/GBuffer、光照贴图、后处理 UI 分层到不同 pass。；传统 BSP/brush 思路可以转成 plane 数据和 ray tracing，在无模型数据下重建关卡。；程序 atlas/font/lightmap 能绕过外部纹理限制，但需要大量编码和初始化状态。；自动预览器应兼容 Shadertoy 常用 uniform；本批新增的 iFrameRate 补丁就是为了这类大型旧 shader。
+大型 Shadertoy 游戏可把资源生成、持久状态、几何/GBuffer、光照贴图、后处理 UI 分层到不同 pass。；传统 BSP/brush 思路可以转成 plane 数据和 ray tracing，在无模型数据下重建关卡。；程序 atlas/font/lightmap 能绕过外部纹理限制，但需要大量编码和初始化状态。；Buffer 可以被当作小型数据库：固定地址存状态、历史、选项、性能统计和烘焙资源。；复杂交互 shader 要把“渲染帧”和“游戏状态帧”分开思考，菜单暂停、输入滤波、低分辨率加载都属于状态系统问题。；自动预览器应兼容 Shadertoy 常用 uniform；本批新增的 iFrameRate 补丁就是为了这类大型旧 shader。
 
 **学习动作**
 
@@ -152,7 +152,7 @@
 
 **对照阅读**
 
-#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader
+#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader、#593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader
 
 **边界与注意**
 
@@ -304,7 +304,7 @@ Image pass 加 Sound pass。Image 代码用 cueINCLOUDS、cueFLYIN、cueFRONTOF�
 
 **对照阅读**
 
-#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#901 The Exorcist / 以程序几何为核心的三维 shader
+#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#901 The Exorcist / 以程序几何为核心的三维 shader
 
 **边界与注意**
 
@@ -341,7 +341,7 @@ Image pass 是完整的 256x192 ZX Spectrum 屏幕模拟。顶部大量 fnt* 常
 
 **对照阅读**
 
-#526 Terminator / 图像压缩和 FM 音乐合成组合 shader、#52 [SIG15] Mario World 1-1 / 完整的单 shader NES Mario 1-1 复刻、#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader
+#526 Terminator / 图像压缩和 FM 音乐合成组合 shader、#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#52 [SIG15] Mario World 1-1 / 完整的单 shader NES Mario 1-1 复刻、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader
 
 **边界与注意**
 
@@ -379,7 +379,7 @@ Image pass 开头用宏开关组织模块：ROOM、CITY、EXPLOSIONS、PARTICLES
 
 **对照阅读**
 
-#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader
+#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...
 
 **边界与注意**
 
@@ -455,7 +455,7 @@ Image pass 的重点是样本块图像压缩/合成。decodeBlock(bits) 从一�
 
 **对照阅读**
 
-#593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#52 [SIG15] Mario World 1-1 / 完整的单 shader NES Mario 1-1 复刻、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader
+#593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#52 [SIG15] Mario World 1-1 / 完整的单 shader NES Mario 1-1 复刻、#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader
 
 **边界与注意**
 

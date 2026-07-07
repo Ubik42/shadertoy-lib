@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T14:01:58.892Z",
+  "generated_at": "2026-07-07T14:05:27.680Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -2990,6 +2990,7 @@
       "visual_category": "主分类/材质与物体/液体_黏液_凝胶",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/几何生成/2D SDF 图形",
         "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
@@ -3001,6 +3002,7 @@
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/缺失媒体资源",
         "技术实现/运行能力/依赖 Volume 资源",
+        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "missing-media",
@@ -13103,13 +13105,17 @@
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/音乐 FFT",
-        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/音视频与输入/纹理采样",
+        "技术实现/后处理/色调映射",
+        "技术实现/程序信号/Hash_随机",
         "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/渲染与材质/次表面散射",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/缺失媒体资源",
+        "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/流体模拟"
       ],
       "preview_capability": "missing-media",
@@ -13142,6 +13148,21 @@
             "reason": "输入类型 musicstream"
           },
           {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
+          {
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "体积云雾 topic"
@@ -13160,21 +13181,6 @@
             "chapter": "foundation.coordinates-color",
             "score": 16,
             "reason": "基础 shader topic"
-          },
-          {
-            "chapter": "foundation.coordinates-color",
-            "score": 30,
-            "reason": "文本强调调色/颜色函数"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 8,
-            "reason": "水体/地形 topic"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 22,
-            "reason": "主分类是水体"
           }
         ],
         "manual_reasons": [
@@ -13505,7 +13511,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/音乐 FFT",
@@ -13554,26 +13560,6 @@
             "reason": "pass 数量 4"
           },
           {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "主分类是天空大气"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
-          },
-          {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
@@ -13587,6 +13573,26 @@
             "chapter": "foundation.hash-random-noise",
             "score": 12,
             "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           }
         ],
         "manual_reasons": [
@@ -19228,10 +19234,10 @@
         "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
-        "path-tracing",
         "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
+        "patterns-geometry",
         "space-energy",
         "interaction-game-ui",
         "texture-media",
@@ -19254,12 +19260,12 @@
       "difficulty": 5,
       "role": "capstone",
       "priority": 96,
-      "why_learn": "一个在 Shadertoy 中重建 Quake 起始区的完整 WebGL2 shader 工程。它没有传统贴图资源，而是在多个 buffer 中生成纹理、序列化地图、处理输入/碰撞、烘焙 lightmap、ray trace brush 几何、ray march 实体与粒子，最后用 Image pass 合成控制台、HUD、运动模糊和 CRT 风格的第一人…",
+      "why_learn": "一个在 Shadertoy 中重建 Quake 起始区的完整 WebGL2 shader 工程。它用多 buffer 模拟小型游戏引擎：Common 提供资源表和状态编码，Buffer A 管理程序纹理、mipmap、输入、碰撞和玩家状态，Buffer B ray trace brush 世界并输出 GBuffer/lightmap，Buffer C 累积…",
       "key_takeaways": [
         "大型 Shadertoy 游戏可把资源生成、持久状态、几何/GBuffer、光照贴图、后处理 UI 分层到不同 pass。",
         "传统 BSP/brush 思路可以转成 plane 数据和 ray tracing，在无模型数据下重建关卡。",
         "程序 atlas/font/lightmap 能绕过外部纹理限制，但需要大量编码和初始化状态。",
-        "自动预览器应兼容 Shadertoy 常用 uniform；本批新增的 iFrameRate 补丁就是为了这类大型旧 shader。"
+        "Buffer 可以被当作小型数据库：固定地址存状态、历史、选项、性能统计和烘焙资源。"
       ],
       "prerequisites": [
         "能读懂主要函数边界",
@@ -19357,7 +19363,7 @@
           "Shadertoy 中重建 Quake 起始区",
           "程序资源、brush 数据、输入碰撞、lightmap、粒子、HUD 和 CRT 组成完整复刻工程"
         ],
-        "summary_excerpt": "一个在 Shadertoy 中重建 Quake 起始区的完整 WebGL2 shader 工程。它没有传统贴图资源，而是在多个 buffer 中生成纹理、序列化地图、处理输入/碰撞、烘焙 lightmap、ray trace brush 几何、ray march 实体与粒子，最后用 Image pass 合成控制台、HUD、运动模糊和 CRT 风格的第一人称画面。"
+        "summary_excerpt": "一个在 Shadertoy 中重建 Quake 起始区的完整 WebGL2 shader 工程。它用多 buffer 模拟小型游戏引擎：Common 提供资源表和状态编码，Buffer A 管理程序纹理、mipmap、输入、碰撞和玩家状态，Buffer B ray trace brush 世界并输出 GBuffer/lightmap，Buffer C 累积 lightmap 与字体/UI 资源，Buffer D 做材质采样、动态效果和体积光，Image pass 合成控制台、HUD、菜单、motion blur、CRT 和最终第一人称画面。 在学习地图里，它不适合当初学者第一个“游戏 shader”，而应作为工程上限案例：当单个 shader 已经需要资源管线、状态机、碰撞、渲染管线和 UI 体系时，多 pa…"
       }
     },
     {
@@ -35327,7 +35333,7 @@
         "simulation-fluid",
         "patterns-geometry",
         "audio-sound",
-        "texture-media",
+        "interaction-game-ui",
         "visual-composition"
       ],
       "primary_chapter": "systems.simulation-fluid-particles",
@@ -35347,7 +35353,7 @@
       "difficulty": 5,
       "role": "advanced",
       "priority": 93,
-      "why_learn": "一个流体驱动的自修复 Voronoi 粒子 shader。双流体 buffer 维护速度场，粒子 buffer 通过邻域竞争和概率复制保持 Voronoi 分区连续，再由喷口、鼠标和音频调色生成彩虹色流线马赛克。",
+      "why_learn": "一个流体驱动的自修复 Voronoi 粒子 shader。Buffer A / D 用短反馈算法维护速度和压力，Buffer B 把每个像素当作带身份的粒子单元，通过回溯、邻域竞争和复制保持 Voronoi 分区连续，Image 再用邻域距离差画出黑色 cell 边界，并用身份参数和音频相位生成彩虹色流线马赛克。 在学习地图里，它适合作为“状态场分离”的案…",
       "key_takeaways": [
         "流体速度场和粒子身份场分离，可以同时获得平滑运动和清晰 mosaic 边界。",
         "让粒子在邻域中按距离竞争，并允许概率复制，可以自动修补空洞。",
@@ -35435,8 +35441,8 @@
           },
           {
             "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
+            "score": 4,
+            "reason": "交互 topic"
           },
           {
             "chapter": "systems.audio-interaction",
@@ -35448,7 +35454,7 @@
           "流体驱动自修复 Voronoi 粒子",
           "双流体场、粒子身份场、邻域竞争复制、喷口和音频调色组成粒子模拟系统"
         ],
-        "summary_excerpt": "一个流体驱动的自修复 Voronoi 粒子 shader。双流体 buffer 维护速度场，粒子 buffer 通过邻域竞争和概率复制保持 Voronoi 分区连续，再由喷口、鼠标和音频调色生成彩虹色流线马赛克。"
+        "summary_excerpt": "一个流体驱动的自修复 Voronoi 粒子 shader。Buffer A / D 用短反馈算法维护速度和压力，Buffer B 把每个像素当作带身份的粒子单元，通过回溯、邻域竞争和复制保持 Voronoi 分区连续，Image 再用邻域距离差画出黑色 cell 边界，并用身份参数和音频相位生成彩虹色流线马赛克。 在学习地图里，它适合作为“状态场分离”的案例：速度场不负责颜色身份，粒子身份场不负责物理压力，最后渲染层再把身份差异转成图案边界。这个分工比单纯看颜色更值得学。"
       }
     },
     {
@@ -108773,6 +108779,7 @@
       "document_path": "curation/deep-generated/shaders/Xdf3zB-Equi-Angular_Sampling.md",
       "likes": 130,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
@@ -108902,7 +108909,7 @@
           "参与介质 equi-angular sampling 教学",
           "同一雾状场景左右分屏对比指数介质采样和点光等角采样，采样函数同时返回 dist/pdf 便于理解估计器"
         ],
-        "summary_excerpt": "Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在同一个雾状球体场景中用红线分出左右两半，左侧按介质散射距离采样，右侧按点光的等角采样，直观展示 equi-angular sampling 在点光附近能降低噪声。知识库中它应作为 volume/path tracing sampling 的算法样本，而不是视觉参考为主的 shader。"
+        "summary_excerpt": "Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在同一个雾状球体场景中用红线分出左右两半，左侧按介质散射距离采样，右侧按点光的等角采样，直观展示 equi-angular sampling 在点光附近能降低噪声。知识库中它应作为 volume/path tracing sampling 的算法样本，而不是视觉参考为主的 shader。 在学习地图里，它适合作为“采样 PDF 改变画面噪声”的入门案例。许多体积渲染教程会直接讲相函数、体密度和多重散射，但这篇更聚焦一个非常具体的问题：当体积光主要来自一个点光源时，沿射线均匀/指数采样并不一定把样本放到高贡献区域，等角采样能更聪明地分配样本。"
       }
     },
     {
