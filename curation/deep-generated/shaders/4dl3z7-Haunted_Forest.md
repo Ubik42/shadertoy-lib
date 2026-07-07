@@ -8,69 +8,103 @@ source_url: https://www.shadertoy.com/view/4dl3z7
 local_folder: assets/love-top-1000/000116-4dl3z7-Haunted_Forest
 thumbnail: assets/love-top-1000/000116-4dl3z7-Haunted_Forest/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/4dl3z7-Haunted_Forest.md
+deep_status: reviewed_visual_and_code_2d_forest_moon_fog_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Haunted Forest 主要归入 cloud-sky-atmosphere: 云 / 天空 / 大气；terrain-nature: 地形 / 自然景观；space-astronomy: 太空 / 星云 / 行星；abstract-pattern: 抽象图案 / 程序纹理。
+画面是一片月光下的阴森森林。前景是几根非常粗的黑色树干，中景有弯曲的枯树枝，远处是细瘦的杉树剪影。天空被月亮照亮，厚云从月前掠过，右侧有零星星点，地面附近和树层之间有灰蓝色雾气。
 
-原始标签包括：clouds, dof, sky, fog, tree, forest, stars, moon。
+它看起来像 3D 森林，但作者说明树只是 2D 对象，代码也确实如此。视觉成立的关键不是树真的有三维模型，而是把多个 2D 树层、天空、月亮、星星、体积云和移动雾按景深顺序合成。前景树干更粗更模糊，中景树枝更清晰，远景杉树被雾吞掉，因此产生空间深度。
 
-原始描述线索：Some 'naked' trees in a dark, foggy moonshine with flickering stars... Sorry, trees are only 2d objects and 'hard' coded. Some DOF at front-trees.
+这个 shader 适合放在“自然场景的分层合成”章节。它展示了一个很实用的思路：当目标是气氛和构图时，不一定要先建真实 3D 树林；2D 程序剪影加大气层次，已经能做出完整环境。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+依赖输入：`iChannel0` 是一张噪声/纹理资源，用于扰动树枝边缘、树干宽度、星点和云雾细节。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+树木由一组 2D 距离式函数画出。`branch`、`trunk`、`fir` 都接收角度、局部 uv、长度、粗细和锐度。函数先把 uv 投影到枝干的方向坐标上：
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+```glsl
+float ans2 = y*uv.x - x*uv.y;
+float ans  = x*uv.x + y*uv.y;
+```
 
-- GLSL 行数：332
-- GLSL 字节数：11126
-- 主要函数名：`branch`, `fbm`, `fir`, `hash`, `mainImage`, `noise`, `tree1`, `tree2`, `trunk`
+`ans2` 表示沿枝干长度的位置，`ans` 表示离枝干中心线的横向距离。只有 `ans2` 在 `0..len` 内才可能命中。枝干半径 `t` 随长度衰减，并混入纹理采样扰动，让树皮边缘不是完全平滑直线。返回值接近 0 表示树干内部，接近 1 表示背景。
 
-- bufferReads: 0
-- textureSamples: 13
-- loops: 4
-- noiseMentions: 32
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+`tree1` 和 `tree2` 是手工搭出来的树形模板。它们把一根主干和多根分叉的 `branch` 相乘：
 
-Pass 结构如下：
+```glsl
+val *= trunk(...) * branch(...) * branch(...);
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-|  | image | `image.glsl` | 0:texture /media/a/fb918796edc3d2221218db0811e240e72e340350008338b0c07a52bd353666a6.jpg | - |
+因为每个分支函数都返回遮罩，乘法会得到整棵树的剪影。`tree1` 分叉更多，适合前中景枯树；`tree2` 更简单，适合远景枝条。`fir` 则用于远处针叶树轮廓。
+
+主函数先生成三层树遮罩：
+
+| 层 | 变量 | 视觉作用 |
+|---|---|---|
+| 前景 | `val1` | 粗黑树干，直接压暗画面 |
+| 中景 | `val2` | 主要枯树枝，带月光边缘 |
+| 远景 | `val3` | 杉树和更远的树影 |
+
+每棵树的角度都带一个很小的 `sin(time*5.0)` 摆动，因此森林有轻微风动，但不会破坏剪影构图。
+
+天空部分先建立相机方向 `rd` 和月亮方向 `light`。`sundot=dot(rd,light)` 用高次幂画月亮核心和月晕：
+
+```glsl
+col += 0.30 * min(vec3(2.0), vec3(2.0) * pow(sundot, 350.0));
+col += 0.6 * vec3(0.8,0.9,1.0) * pow(sundot, 6.0);
+```
+
+星空用高幂噪声制造稀疏亮点，再乘一层 fbm 闪烁。云层是这份代码里最像体积渲染的部分：循环 60 层高度平面，沿视线找云层位置 `cpos`，用 3D fbm 估计密度，并按 alpha 前向累积：
+
+```glsl
+float alpha = smoothstep(0.5, 1.0, fbm(cpos*0.0015)) * .9;
+alpha = (1.0-sum.w) * alpha;
+sum += vec4(localcolor*alpha, alpha);
+```
+
+云累积完成后再和天空混合，并根据月亮方向减亮或增亮，形成月前厚云和月边辉光。最后的移动雾只采样一次远处云噪声，把画面中低区域整体抬灰：
+
+```glsl
+col += fbm(cpos*0.0015) * .3 - .10;
+```
+
+合成顺序非常重要：先天空和云，再星星，再远树、中树、移动雾、前景树，最后加树间月光。这就是画面有层次的主要原因。
 
 ## 重写简介
 
-Haunted Forest 是一个自然景观场景，包含地形、天空或云层。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、fractal iteration / folding、volumetric rendering、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 2D 树剪影加程序大气的月夜森林 shader。它用手工组合的枝干函数绘制多层树木，用高次幂方向光画月亮和月晕，用噪声生成星星，用 60 层 fbm 透明累积生成云，再把远树、中树、前景树和移动雾按景深顺序合成。结果虽然没有真实 3D 树模型，却有清晰的森林空间、月光遮挡和阴冷雾气。
+
+在学习地图里，它是“环境氛围优先于真实几何”的案例。学习者可以从中理解：很多场景的可信度来自层次、遮罩和颜色关系，而不是每个元素都要三维化。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `branch` 和 `trunk`。它们是沿方向坐标画枝干遮罩。
+2. 再读 `tree1`、`tree2`、`fir`。理解树是手工分支模板组合。
+3. 再读 `val1/val2/val3`。三层树决定前中远景。
+4. 再读月亮和星星。高次幂方向函数适合画小而亮的天体。
+5. 再读云层循环。60 层透明 fbm 是厚云的来源。
+6. 最后读合成顺序。远景先混，中景后盖，前景最后压黑。
+
+练习时可以先关闭 `val1`，观察前景树干对纵深的贡献；再把云层循环步数从 60 改到 10，看月光气氛如何变薄；最后调整 `tree1` 的分支角度和长度，做一套自己的枯树模板。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 2D 枝干可以用“沿枝方向距离 + 横向距离”构造。
+- 树木剪影用乘法遮罩组合很方便。
+- 远中近三层剪影比单层树更容易产生森林纵深。
+- 月亮和星点可以用方向点乘的高次幂快速生成。
+- 体积云可以先用多层平面 alpha 累积近似，不必完整 raymarch。
+- 大气场景的最终质量高度依赖合成顺序。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000116-4dl3z7-Haunted_Forest/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/4dl3z7-Haunted_Forest.md`
-- Local folder: `assets/love-top-1000/000116-4dl3z7-Haunted_Forest`
-- Thumbnail: `assets/love-top-1000/000116-4dl3z7-Haunted_Forest/thumbnail.jpg`
+- 树是 2D 硬编码剪影，不能随相机自由绕行。
+- 云层是固定高度平面累积，不是真实体积散射。
+- 树形模板需要手工调参数，扩展到大量不同树种不方便。
+- 雾和 DOF 更偏视觉近似，没有真实镜头模型。

@@ -72,7 +72,7 @@
 | 701 | Sea the Night / 夜色海面摄影感 shader | 水体与海面 | 4 | core | 92 | [doc](../../deep-generated/shaders/ssG3Wt-Sea_the_Night.md) |
 | 467 | Kelp Forest / 程序化水下生态 raymarch 场景 | 水体与海面 | 5 | reference | 92 | [doc](../../deep-generated/shaders/llcSz8-Kelp_Forest.md) |
 | 56 | Tileable Water Caustic / 极简可平铺水下焦散 shader | 水体与海面 | 2 | core | 91 | [doc](../../deep-generated/shaders/MdlXz8-Tileable_Water_Caustic.md) |
-| 907 | Wind Waker Ocean / 程序化水体或海面效果 | 水体与海面 | 2 | core | 91 | [doc](../../deep-generated/shaders/ltfGD7-Wind_Waker_Ocean.md) |
+| 907 | Wind Waker Ocean / Wind Waker 风格的程序海面 shader | 水体与海面 | 2 | core | 91 | [doc](../../deep-generated/shaders/ltfGD7-Wind_Waker_Ocean.md) |
 | 27 | Very fast procedural ocean / 追求速度的程序海面 shader | 水体与海面 | 3 | core | 91 | [doc](../../deep-generated/shaders/MdXyzX-Very_fast_procedural_ocean.md) |
 | 167 | Rainier mood / 用哈希网格生成雨滴涟漪的折射 shader | 水体与海面 | 3 | core | 91 | [doc](../../deep-generated/shaders/ldfyzl-Rainier_mood.md) |
 | 754 | Xor - Cool Lake / 短小的水面折射/反射参考 | 水体与海面 | 3 | core | 91 | [doc](../../deep-generated/shaders/MlXGWf-Xor_-_Cool_Lake.md) |
@@ -84,7 +84,7 @@
 | 983 | anime water splash FX / 程序化水体或海面效果 | 水体与海面 | 4 | core | 91 | [doc](../../deep-generated/shaders/wldcW2-anime_water_splash_FX.md) |
 | 337 | Lonely Waters / 轻量程序海洋 shader | 水体与海面 | 3 | core | 90 | [doc](../../deep-generated/shaders/NlKGWK-Lonely_Waters.md) |
 | 775 | Underwater Sun Rays / 水下仰视场景 shader | 水体与海面 | 3 | core | 90 | [doc](../../deep-generated/shaders/tdlXDM-Underwater_Sun_Rays.md) |
-| 858 | Beneath the Sea / 程序化水体或海面效果 | 水体与海面 | 3 | core | 90 | [doc](../../deep-generated/shaders/4ljXWh-Beneath_the_Sea.md) |
+| 858 | Beneath the Sea / 海底高度场场景 shader | 水体与海面 | 3 | core | 90 | [doc](../../deep-generated/shaders/4ljXWh-Beneath_the_Sea.md) |
 | 594 | Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh... | 水体与海面 | 4 | core | 90 | [doc](../../deep-generated/shaders/4l2XWh-Cross-Galactic_Ocean.md) |
 | 715 | Foamy water / 低成本 2D 水面泡沫纹理 | 水体与海面 | 2 | tutorial | 89 | [doc](../../deep-generated/shaders/llcXW7-Foamy_water.md) |
 | 981 | Storm in a teacup / 程序化水体或海面效果 | 水体与海面 | 3 | core | 89 | [doc](../../deep-generated/shaders/tsVcWt-Storm_in_a_teacup.md) |
@@ -172,8 +172,8 @@
 | 476 | Underground Passageway / 路径同步的地下通道 raymarch 场景 | 地形、山谷、沙漠与自然场景 | 4 | core | 90 | [doc](../../deep-generated/shaders/XdcfDf-Underground_Passageway.md) |
 | 626 | Bridge / 单 pass raymarch 雪地桥梁场景 | 地形、山谷、沙漠与自然场景 | 4 | core | 90 | [doc](../../deep-generated/shaders/Mds3z2-Bridge.md) |
 | 810 | Terrain Tubes / 程序化自然地形或植被场景 | 地形、山谷、沙漠与自然场景 | 4 | core | 90 | [doc](../../deep-generated/shaders/4sjXzG-Terrain_Tubes.md) |
-| 920 | Foggy Mountains 2 / 自然景观场景，包含地形、天空或云层 | 地形、山谷、沙漠与自然场景 | 2 | core | 89 | [doc](../../deep-generated/shaders/Msf3zX-Foggy_Mountains_2.md) |
-| 956 | Haunted Forest / 自然景观场景，包含地形、天空或云层 | 地形、山谷、沙漠与自然场景 | 3 | core | 89 | [doc](../../deep-generated/shaders/4dl3z7-Haunted_Forest.md) |
+| 920 | Foggy Mountains 2 / 短代码雾山 raycast shader | 地形、山谷、沙漠与自然场景 | 2 | core | 89 | [doc](../../deep-generated/shaders/Msf3zX-Foggy_Mountains_2.md) |
+| 956 | Haunted Forest / 2D 树剪影加程序大气的月夜森林 shader | 地形、山谷、沙漠与自然场景 | 3 | core | 89 | [doc](../../deep-generated/shaders/4dl3z7-Haunted_Forest.md) |
 | 107 | Frozen wasteland / 寒冷荒原 raymarch 场景 | 地形、山谷、沙漠与自然场景 | 4 | core | 89 | [doc](../../deep-generated/shaders/Xls3D2-Frozen_wasteland.md) |
 | 913 | desert / 程序化自然地形或植被场景 | 地形、山谷、沙漠与自然场景 | 2 | core | 88 | [doc](../../deep-generated/shaders/ltcGDl-desert.md) |
 | 727 | The Cave / 程序洞穴 raymarch 与三平面纹理材质结合的 shader | 地形、山谷、沙漠与自然场景 | 3 | core | 88 | [doc](../../deep-generated/shaders/MsX3RH-The_Cave.md) |

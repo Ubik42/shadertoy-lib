@@ -74,18 +74,18 @@
 
 | 技术路径 | 数量 |
 |---|---:|
+| 技术实现/渲染与材质/反射_折射_Fresnel | 38 |
 | 技术实现/几何生成/SDF_Raymarching | 37 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 37 |
 | 技术实现/运行能力/可完整预览 | 34 |
 | 技术实现/渲染与材质/法线_阴影_AO | 31 |
 | 技术实现/运行能力/依赖外部媒体 | 29 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 22 |
-| 技术实现/音视频与输入/纹理采样 | 21 |
+| 技术实现/音视频与输入/纹理采样 | 22 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 21 |
 | 技术实现/音视频与输入/Cubemap | 20 |
-| 技术实现/渲染与材质/体积渲染 | 16 |
+| 技术实现/渲染与材质/体积渲染 | 17 |
 | 技术实现/状态与模拟/多 Pass 管线 | 16 |
 | 技术实现/后处理/色调映射 | 14 |
-| 技术实现/后处理/Blur_Gaussian_Bokeh | 13 |
+| 技术实现/后处理/Blur_Gaussian_Bokeh | 14 |
 
 ## 技术簇与合并阅读
 
@@ -93,7 +93,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（15）
 
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/渲染与材质/反射_折射_Fresnel。 本章目标仍然是：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -1403,7 +1403,7 @@ abs(sd)-thickness 是把实体 SDF 变成薄壳玻璃的快捷方法。；简单
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：3 / 核心，优先级 90
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_transparent_diamond_refraction_deep）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、Cubemap、鼠标、音乐 FFT
+- 技术标签：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、鼠标、纹理采样、Blur_Gaussian_Bokeh
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
 **为什么读它**

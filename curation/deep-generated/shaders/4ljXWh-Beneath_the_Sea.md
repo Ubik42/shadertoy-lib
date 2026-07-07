@@ -8,70 +8,92 @@ source_url: https://www.shadertoy.com/view/4ljXWh
 local_folder: assets/love-top-1000/000125-4ljXWh-Beneath_the_Sea
 thumbnail: assets/love-top-1000/000125-4ljXWh-Beneath_the_Sea/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/4ljXWh-Beneath_the_Sea.md
+deep_status: reviewed_visual_and_code_underwater_terrain_caustics_godrays_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Beneath the Sea 主要归入 water-ocean: 水体 / 海面；terrain-nature: 地形 / 自然景观；abstract-pattern: 抽象图案 / 程序纹理。
+画面是一个海底视角：前景是起伏的海床，水体从青绿色过渡到深蓝，顶部有亮水面感，画面中有蓝色漂浮光点，远处有竖向光束穿透水体。海床表面有斑驳焦散，像水面波纹把太阳光投到地形上一样。
 
-原始标签包括：ray, terrain, rays, water, circle, marching, caustic, god。
+它的独特亮点是把海底场景拆成几个容易理解的层：高度场海床、焦散纹理、god rays、漂浮气泡/精灵点、距离雾和水色渐变。没有真实水面折射，也没有体积散射方程，但这些层一起抓住了“水下”的主要视觉线索。
 
-原始描述线索：Sprites float in their underwater home.
+这个 shader 适合放在“水下环境：地形、焦散和光束”章节。它比单纯海面更适合学习水体内部效果，因为它处理的是水下观察、海床着色和水中悬浮颗粒。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+依赖输入：`iChannel0` 和 `iChannel1/2` 是纹理资源。`iChannel0` 主要参与噪声、漂浮点和高度采样，`iChannel1/2` 用于地形高度和表面 diffuse 调制。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+海床是高度场，不是 SDF 几何。`noise(vec2 p)` 从两张纹理采样并组合高度：
 
-主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+```glsl
+float height  = mix(texture(iChannel0, p / 80.0, -100.0).x, 1.0, 0.85);
+float height2 = mix(texture(iChannel1, p / 700.0, -200.0).x, 0.0, -3.5);
+return height2 - height - 0.179;
+```
 
-- GLSL 行数：250
-- GLSL 字节数：7004
-- 主要函数名：`GodRays`, `caustic`, `causticX`, `fBm`, `getTerrainNormal`, `mainImage`, `noise`, `raymarchTerrain`, `speck`
+`fBm` 叠加 4 层噪声，把高度场变成更自然的海床起伏。`raymarchTerrain` 沿视线推进，检查当前点 `p.y - fBm(p.xz)`，也就是相机射线高度和地形高度的差：
 
-- bufferReads: 0
-- textureSamples: 6
-- loops: 5
-- noiseMentions: 8
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+```glsl
+res = vec3(vec2(0.0, p.y - fBm(p.xz)), t);
+float d = res.y;
+t += 0.5 * d;
+```
 
-Pass 结构如下：
+这不是通用 SDF sphere tracing，而是高度场 march。距离海床越远步子越大，接近表面时步子变小。命中后 `getTerrainNormal` 用 xz 两方向高度差估算法线，再叠加一层更高频的 normal，让海床有细碎凹凸。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-|  | image | `image.glsl` | 1:texture /media/a/e6e5631ce1237ae4c05b3563eda686400a401df4548d0f9fad40ecac1659c46c.jpg<br>2:texture /media/a/e6e5631ce1237ae4c05b3563eda686400a401df4548d0f9fad40ecac1659c46c.jpg<br>0:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | - |
+焦散由 `caustic(vec2 uv)` 生成。它把 uv 映射到周期空间，循环 5 次用三角函数递推位置，然后把若干奇异亮线累加成高对比图案：
+
+```glsl
+i = p + vec2(cos(t - i.x) + sin(t + i.y),
+             sin(t - i.y) + cos(t + i.x));
+c += 1.0 / length(...);
+```
+
+最终 `pow(abs(c), 8.0)` 把亮线压得很细，再混入蓝白色。命中海床时，`diffuse *= caustic(...)`，焦散就像光斑一样贴在地形上。未命中海床时，天空/水体背景也会叠一层 caustic，暗示水面纹路。
+
+`GodRays(vec2 uv)` 是竖向光束。为了性能，它使用简化的一维 `causticX`，只根据 x 方向和时间生成条纹，再减去靠近底部的衰减项。多组不同频率和幂次的 `causticX` 相加，形成从顶部落下的蓝色光柱。
+
+漂浮点来自 `speck`。它计算 uv 到移动点位置的距离，按半径变成圆形光斑，再用纹理采样调制亮度。主函数手写了几颗大光点，又在 `rd.z<0.1` 时循环生成更多小点，作为水中颗粒或小生物。
+
+最后是水下雾：
+
+```glsl
+color = mix(color, horizonColor, 1.0 - exp(-0.3 * pow(t,1.0)));
+```
+
+距离越远，海床越被深蓝色吞掉。加上 god rays、气泡和 gamma correction，最终得到柔和的水下观感。
 
 ## 重写简介
 
-Beneath the Sea 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading、postprocess / screen filter。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个海底高度场场景 shader。它用纹理噪声 fBm 生成海床高度，通过高度场 raymarch 找到地形交点；命中后用有限差分法线、贴图 diffuse 和程序焦散给海床着色；没有命中时渲染蓝绿色水体背景。额外的 `GodRays` 生成竖向光束，`speck` 生成漂浮光点，指数雾把远处地形推入深蓝。
+
+在学习地图里，它是“水下视觉由多层线索叠加”的案例。焦散、光束、颗粒和距离雾各自都不复杂，但合在一起就能让画面明确变成水下。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `noise` 和 `fBm`。理解海床高度从纹理噪声来。
+2. 再读 `raymarchTerrain`。它沿视线找 `p.y == height(x,z)` 的位置。
+3. 再读 `getTerrainNormal`。高度差法线决定海床受光。
+4. 再读 `caustic`。三角递推和高次幂生成水下光斑。
+5. 再读 `GodRays` 和 `speck`。它们负责水体中的光束和颗粒。
+6. 最后读 fog 和 gamma。水下深度感主要由远处混色完成。
+
+练习时可以先只显示 `caustic(p.xz)`，观察焦散图案；再关闭 `GodRays`，看水体是否还成立；最后调大 fog 衰减，让海床更快消失，体会水下能见度对画面的影响。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 海床可以先用高度场 march，不必做完整三维 SDF。
+- 程序焦散适合用周期三角递推加高次幂压线。
+- 水下光束可以用一维扰动条纹近似，不一定要做真实体积光。
+- 漂浮颗粒能显著增强水体尺度和深度。
+- 指数雾是让水下地形融入背景的关键。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000125-4ljXWh-Beneath_the_Sea/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/4ljXWh-Beneath_the_Sea.md`
-- Local folder: `assets/love-top-1000/000125-4ljXWh-Beneath_the_Sea`
-- Thumbnail: `assets/love-top-1000/000125-4ljXWh-Beneath_the_Sea/thumbnail.jpg`
+- 没有真实水面折射、反射或波面几何。
+- 焦散是屏幕/表面程序纹理，不是由水面光线追踪产生。
+- 高度场 march 只适合单值地形，不能表示悬崖洞穴等复杂结构。
+- 光束和颗粒是视觉近似，不参与真实体积散射。

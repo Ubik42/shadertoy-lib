@@ -81,14 +81,14 @@
 | 技术实现/几何生成/SDF_Raymarching | 84 |
 | 技术实现/程序信号/分形_空间折叠 | 74 |
 | 技术实现/渲染与材质/法线_阴影_AO | 59 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 36 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 34 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 37 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 33 |
 | 技术实现/渲染与材质/体积渲染 | 26 |
 | 技术实现/运行能力/依赖外部媒体 | 24 |
 | 技术实现/程序信号/Hash_随机 | 22 |
 | 技术实现/音视频与输入/纹理采样 | 22 |
-| 技术实现/后处理/Bloom_Glow | 21 |
-| 技术实现/后处理/抗锯齿 | 18 |
+| 技术实现/后处理/Bloom_Glow | 20 |
+| 技术实现/后处理/抗锯齿 | 17 |
 
 ## 技术簇与合并阅读
 
@@ -2385,7 +2385,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 89
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_moebius_sdf_ibl_reflection_deep）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、音乐 FFT、纹理采样、视频输入
+- 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、纹理采样、Blur_Gaussian_Bokeh、分形_空间折叠
 - Pass/Input：pass image 1；input texture 2，cubemap 1；预览 完整可预览
 
 **为什么读它**

@@ -39,18 +39,18 @@ npm run taxonomy:build
 
 ## Available Topics
 
-- `shader-fundamentals` (515): Shader 基础与坐标系统
-- `raymarching-sdf` (768): Raymarching / SDF
+- `shader-fundamentals` (519): Shader 基础与坐标系统
+- `raymarching-sdf` (767): Raymarching / SDF
 - `procedural-noise` (526): Procedural Noise / fBM
-- `fractal-folding` (180): Fractal / Folding
-- `volumetric-clouds` (388): Volumetric / Clouds / Atmosphere
+- `fractal-folding` (179): Fractal / Folding
+- `volumetric-clouds` (389): Volumetric / Clouds / Atmosphere
 - `water-terrain-nature` (253): Water / Terrain / Nature
-- `lighting-materials` (748): Lighting / Materials
+- `lighting-materials` (747): Lighting / Materials
 - `path-tracing` (100): Path Tracing / Ray Tracing
-- `postprocessing` (391): Postprocess / Image Filter
+- `postprocessing` (392): Postprocess / Image Filter
 - `multi-pass-feedback` (331): Multi-pass / Feedback
 - `simulation-fluid` (191): Simulation / Fluid State
-- `patterns-geometry` (418): Patterns / Geometry / Tiling
+- `patterns-geometry` (417): Patterns / Geometry / Tiling
 - `space-energy` (319): Space / Fire / Energy
 - `audio-sound` (222): Audio / Sound
 - `interaction-game-ui` (345): Interaction / Game / UI

@@ -57,8 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #810 Terrain Tubes / 程序化自然地形或植被场景 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Terrain Tubes 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、heigh… | [doc](../../../deep-generated/shaders/4sjXzG-Terrain_Tubes.md) |
-| #956 Haunted Forest / 自然景观场景，包含地形、天空或云层 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Haunted Forest 是一个自然景观场景，包含地形、天空或云层。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、fractal iteration / foldin… | [doc](../../../deep-generated/shaders/4dl3z7-Haunted_Forest.md) |
-| #920 Foggy Mountains 2 / 自然景观场景，包含地形、天空或云层 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Foggy Mountains 2 是一个自然景观场景，包含地形、天空或云层。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise … | [doc](../../../deep-generated/shaders/Msf3zX-Foggy_Mountains_2.md) |
 | #913 desert / 程序化自然地形或植被场景 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | desert 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、path tracin… | [doc](../../../deep-generated/shaders/ltcGDl-desert.md) |
 
 本章学习目标：学习大尺度地貌、地平线雾、植被假象、相机路径和构图。
@@ -69,7 +67,7 @@
 - 难度范围：2-5
 - 角色结构：核心 23，封顶 5，参考 4，教程 1，进阶 1
 - 预览能力：完整可预览 31，视觉可预览 2，媒体缺失 1
-- 整理质量：已深读 30，结构化草稿 4，其他生成/未知 0
+- 整理质量：已深读 32，结构化草稿 2，其他生成/未知 0
 
 高频辅助技术：
 
@@ -129,7 +127,7 @@
 | #751 [SH16B] valley flight / 山谷飞行 raymarch | 4 | 核心 | 地形主渲染和运动模糊后处理拆 pass，可以保留深度信息用于 blur 强度。；高度纹理加程序 valley mask 是低成本峡谷生成方式。；云体可用单独 SDF 逻辑在 mi… |
 | #93 Cloudy Terrain / 体积树林和云层的地形飞行场景 | 5 | 封顶 | 远景树林可用体积密度层表示，不必实例化树模型。；地形、树林、云层可以分成不同 raymarch 阶段叠加。；在 alpha/速度通道编码 motion vector，可给昂贵场景… |
 | #107 Frozen wasteland / 寒冷荒原 raymarch 场景 | 4 | 核心 | 地形 march 时顺带采样雾密度，可以让雾自然集中在细节区域。；高度场和 SDF 条带结构混合，能快速产生峡谷/冰脊类地貌。；Sound pass 可为环境 shader 添加… |
-| #920 Foggy Mountains 2 / 自然景观场景，包含地形、天空或云层 | 2 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把外部纹理/音频/视频等输入当作可替换资源层。 |
+| #920 Foggy Mountains 2 / 短代码雾山 raycast shader | 2 | 核心 | 2D 噪声纹理可以通过 z 切片偏移插值变成 3D noise。；地形和云雾共享噪声空间，会让自然场景更统一。；相机高度跟随地形基底，可以快速得到贴地飞行视角。；在地形 raym… |
 
 ### Hash、随机、噪声与 fBM（2）
 
@@ -560,7 +558,7 @@ Buffer A 渲染主画面，Image 输出。noise/fbm4 由 2D texture 派生 3D �
 
 **对照阅读**
 
-#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#751 [SH16B] valley flight / 山谷飞行 raymarch、#920 Foggy Mountains 2 / 自然景观场景，包含地形、天空或云层、#150 Mountains / 程序山脉/森林海岸地形 shader
+#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#751 [SH16B] valley flight / 山谷飞行 raymarch、#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#150 Mountains / 程序山脉/森林海岸地形 shader
 
 **边界与注意**
 
@@ -636,7 +634,7 @@ terrain heightfield 可以用 distance-like map 做 raymarch，不必是真正�
 
 **对照阅读**
 
-#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#107 Frozen wasteland / 寒冷荒原 raymarch 场景、#920 Foggy Mountains 2 / 自然景观场景，包含地形、天空或云层、#751 [SH16B] valley flight / 山谷飞行 raymarch
+#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#107 Frozen wasteland / 寒冷荒原 raymarch 场景、#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#751 [SH16B] valley flight / 山谷飞行 raymarch
 
 **边界与注意**
 
@@ -750,7 +748,7 @@ Buffer A 是主场景。Terrain 生成起伏雪地高度，Scene 把地形距离
 
 **对照阅读**
 
-#626 Bridge / 单 pass raymarch 雪地桥梁场景、#571 RME4 - Crater / 程序化陨石坑地貌 shader、#920 Foggy Mountains 2 / 自然景观场景，包含地形、天空或云层、#457 Desert Passage / 沿正弦路径前进的沙漠洞穴 raymarch 场景
+#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#626 Bridge / 单 pass raymarch 雪地桥梁场景、#571 RME4 - Crater / 程序化陨石坑地貌 shader、#956 Haunted Forest / 2D 树剪影加程序大气的月夜森林 shader
 
 **边界与注意**
 
@@ -825,7 +823,7 @@ Dry Rocky Gorge 是一个单 pass 的峡谷飞行 terrain shader。它用一条�
 
 **对照阅读**
 
-#626 Bridge / 单 pass raymarch 雪地桥梁场景、#920 Foggy Mountains 2 / 自然景观场景，包含地形、天空或云层、#457 Desert Passage / 沿正弦路径前进的沙漠洞穴 raymarch 场景、#476 Underground Passageway / 路径同步的地下通道 raymarch 场景
+#626 Bridge / 单 pass raymarch 雪地桥梁场景、#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#457 Desert Passage / 沿正弦路径前进的沙漠洞穴 raymarch 场景、#476 Underground Passageway / 路径同步的地下通道 raymarch 场景
 
 **边界与注意**
 
@@ -1014,7 +1012,7 @@ Image pass 的核心是带 stack 的 sphere tracing。Terrain 从多张纹理取
 
 **对照阅读**
 
-#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#751 [SH16B] valley flight / 山谷飞行 raymarch、#920 Foggy Mountains 2 / 自然景观场景，包含地形、天空或云层、#55 Volcanic / 外星火山地形 shader
+#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#751 [SH16B] valley flight / 山谷飞行 raymarch、#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#55 Volcanic / 外星火山地形 shader
 
 **边界与注意**
 
@@ -1051,7 +1049,7 @@ Image pass 的核心是带 stack 的 sphere tracing。Terrain 从多张纹理取
 
 **对照阅读**
 
-#779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader、#920 Foggy Mountains 2 / 自然景观场景，包含地形、天空或云层、#516 Desert Sand / 程序化沙漠地形 shader、#476 Underground Passageway / 路径同步的地下通道 raymarch 场景
+#779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader、#516 Desert Sand / 程序化沙漠地形 shader、#476 Underground Passageway / 路径同步的地下通道 raymarch 场景、#571 RME4 - Crater / 程序化陨石坑地貌 shader
 
 **边界与注意**
 
@@ -1203,7 +1201,7 @@ Terrain Tubes 是一个程序化自然地形或植被场景。代码结构属于
 
 **对照阅读**
 
-#920 Foggy Mountains 2 / 自然景观场景，包含地形、天空或云层、#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#18 Elevated / 程序化山地飞行场景、#516 Desert Sand / 程序化沙漠地形 shader
+#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#18 Elevated / 程序化山地飞行场景、#516 Desert Sand / 程序化沙漠地形 shader
 
 **边界与注意**
 
@@ -1253,27 +1251,27 @@ Terrain Tubes 是一个程序化自然地形或植被场景。代码结构属于
 - 地形材质较统一，缺少岩石、冰面、积雪层的明确分层。
 - 代码基于其他模型改造，后续整理时需要把来源和改写部分分开标注。
 
-### #920 Foggy Mountains 2 / 自然景观场景，包含地形、天空或云层
+### #920 Foggy Mountains 2 / 短代码雾山 raycast shader
 
 - 原站：https://www.shadertoy.com/view/Msf3zX
 - 深读：[doc](../../../deep-generated/shaders/Msf3zX-Foggy_Mountains_2.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：2 / 核心，优先级 89
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_foggy_mountains_noise_raycast_deep）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、高度场追踪：海面、地形与单值表面、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、鼠标、音乐 FFT、纹理采样
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Foggy Mountains 2 是一个自然景观场景，包含地形、天空或云层。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 base、clouds、ground、mainImage、noise 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个短代码雾山 raycast shader。它用 2D 噪声纹理切片构造 3D noise，用多层噪声生成山体高度和云雾密度；相机沿山脊前进并贴合地形高度；raymarch 时同时寻找地形和累积云雾，最终按距离和雾量在地面、天空、云色之间混合。画面重点是延时云海和山体被雾吞没的氛围。 在学习地图里，它是“地形和雾可以共用一次 march”的案例。它适合对比那些把地形、云、体积雾拆成多个昂贵 pass 的方案，展示短代码自然场景如何靠一致的噪声空间完成。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：84 - GLSL 字节数：2335 - 主要函数名：base, clouds, ground, mainImage, noise, noises, rotate - bufferReads: 0 - textureSamples: 2 - loops: 2 - noiseMentions: 5 - raymarchMentions: 1 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/0a40562379b63dfb89227e6d172f39fdce9022cba76623f1054a2c83d6c0ba5d.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 base、clouds、ground、mainImage、noise、noises 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体…
+noise(vec3 x) 用 2D 纹理模拟 3D noise。它把 z 方向乘 64，取相邻两个 z slice 对应的 2D uv，再按 z 小数部分插值： 这是一种常见折中：没有真正 3D 噪声纹理时，用 2D 纹理切片加偏移构造连续三维噪声。 noises(vec3 p) 叠加 5 层 noise，每层频率翻倍、权重约为 1/i，并用上一层结果轻微扰动 p 的 y/z，制造更自然的云山纹理。base(p) 给出大尺度地形基底，ground(p) 则把基底、高频噪声和 p.y 合成一个隐式高度函数： 当 ground(p) 接近 0，就表示射线接近山体表面。这里不是标准 SDF，但可以作为地形 raycast 的步进依据。 clouds(p) 和地形共用噪声。它先取 base(p)，再把 p.y 根据地形基底和高度做偏移： 这会让云雾贴近山体高度，并随 time+iMouse.y 快速平移，形成延时云层。 主函数里的时间很特别： 它既连续快速推进，又每隔一段时间加一个大跳变，增强 timelapse 感。相机位置沿 z 方向前进，y 值跟随 base(campos) 调整，让镜头始终贴近地形上方。 raymarch 循环最多 49 步： test 同时作为到地形的粗距离和步长。min(test,i*i*0.5) 限制早期步长，避免跨过地形。雾量在同一循环里累积，clouds(p1) 决定当前点的云密度。循环结束后，如果距离很远，就更多混天空；如果雾量高，就更多混云色。 光照很简化。light 来自 ray 和 sun 的点积变化，amb 通过在命中点上方和太阳方向偏移后再次调用 ground 估计环境遮挡。…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把外部纹理/音频/视频等输入当作可替换资源层。
+2D 噪声纹理可以通过 z 切片偏移插值变成 3D noise。；地形和云雾共享噪声空间，会让自然场景更统一。；相机高度跟随地形基底，可以快速得到贴地飞行视角。；在地形 raymarch 中同步累积云雾，能节省结构复杂度。；远景混天空、近景混云色，是雾山氛围的主要控制杆。
 
 **学习动作**
 
@@ -1283,39 +1281,35 @@ Foggy Mountains 2 是一个自然景观场景，包含地形、天空或云层�
 
 **对照阅读**
 
-#956 Haunted Forest / 自然景观场景，包含地形、天空或云层、#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#150 Mountains / 程序山脉/森林海岸地形 shader、#779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader
+#956 Haunted Forest / 2D 树剪影加程序大气的月夜森林 shader、#516 Desert Sand / 程序化沙漠地形 shader、#687 Advanced Terrain Erosion Filter / 程序化水体或海面效果、#150 Mountains / 程序山脉/森林海岸地形 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000120-Msf3zX-Foggy_Mountains_2/thumbnail.jpg
+- ground 不是严格 SDF，步进靠经验参数，可能跨过细节。
+- 云雾是密度近似，没有真实体积散射和阴影。
+- 山体材质很简化，缺少明确岩石、植被或雪线层次。
 
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 base、clouds、ground、mainImage、noise、noises 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
-
-### #956 Haunted Forest / 自然景观场景，包含地形、天空或云层
+### #956 Haunted Forest / 2D 树剪影加程序大气的月夜森林 shader
 
 - 原站：https://www.shadertoy.com/view/4dl3z7
 - 深读：[doc](../../../deep-generated/shaders/4dl3z7-Haunted_Forest.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_2d_forest_moon_fog_deep）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Blur_Gaussian_Bokeh
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Haunted Forest 是一个自然景观场景，包含地形、天空或云层。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、fractal iteration / folding、volumetric rendering、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 branch、fbm、fir、hash、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个 2D 树剪影加程序大气的月夜森林 shader。它用手工组合的枝干函数绘制多层树木，用高次幂方向光画月亮和月晕，用噪声生成星星，用 60 层 fbm 透明累积生成云，再把远树、中树、前景树和移动雾按景深顺序合成。结果虽然没有真实 3D 树模型，却有清晰的森林空间、月光遮挡和阴冷雾气。 在学习地图里，它是“环境氛围优先于真实几何”的案例。学习者可以从中理解：很多场景的可信度来自层次、遮罩和颜色关系，而不是每个元素都要三维化。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：332 - GLSL 字节数：11126 - 主要函数名：branch, fbm, fir, hash, mainImage, noise, tree1, tree2, trunk - bufferReads: 0 - textureSamples: 13 - loops: 4 - noiseMentions: 32 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | | image | image.glsl | 0:texture /media/a/fb918796edc3d2221218db0811e240e72e340350008338b0c07a52bd353666a6.jpg | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 branch、fbm、fir、hash、mainImage、noise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技…
+树木由一组 2D 距离式函数画出。branch、trunk、fir 都接收角度、局部 uv、长度、粗细和锐度。函数先把 uv 投影到枝干的方向坐标上： ans2 表示沿枝干长度的位置，ans 表示离枝干中心线的横向距离。只有 ans2 在 0..len 内才可能命中。枝干半径 t 随长度衰减，并混入纹理采样扰动，让树皮边缘不是完全平滑直线。返回值接近 0 表示树干内部，接近 1 表示背景。 tree1 和 tree2 是手工搭出来的树形模板。它们把一根主干和多根分叉的 branch 相乘： 因为每个分支函数都返回遮罩，乘法会得到整棵树的剪影。tree1 分叉更多，适合前中景枯树；tree2 更简单，适合远景枝条。fir 则用于远处针叶树轮廓。 主函数先生成三层树遮罩： | 层 | 变量 | 视觉作用 | |---|---|---| | 前景 | val1 | 粗黑树干，直接压暗画面 | | 中景 | val2 | 主要枯树枝，带月光边缘 | | 远景 | val3 | 杉树和更远的树影 | 每棵树的角度都带一个很小的 sin(time*5.0) 摆动，因此森林有轻微风动，但不会破坏剪影构图。 天空部分先建立相机方向 rd 和月亮方向 light。sundot=dot(rd,light) 用高次幂画月亮核心和月晕： 星空用高幂噪声制造稀疏亮点，再乘一层 fbm 闪烁。云层是这份代码里最像体积渲染的部分：循环 60 层高度平面，沿视线找云层位置 cpos，用 3D fbm 估计密度，并按 alpha 前向累积： 云累积完成后再和天空混合，并根据月亮方向减亮或增亮，形成月前厚云和月边辉光。最后的移动雾只采样一次远处云噪声…
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用密度场积分塑造云、雾、烟或体积光。；把外部纹理/音频/视频等输入当作可替换资源层。
+2D 枝干可以用“沿枝方向距离 + 横向距离”构造。；树木剪影用乘法遮罩组合很方便。；远中近三层剪影比单层树更容易产生森林纵深。；月亮和星点可以用方向点乘的高次幂快速生成。；体积云可以先用多层平面 alpha 累积近似，不必完整 raymarch。；大气场景的最终质量高度依赖合成顺序。
 
 **学习动作**
 
@@ -1325,17 +1319,13 @@ Haunted Forest 是一个自然景观场景，包含地形、天空或云层。�
 
 **对照阅读**
 
-#920 Foggy Mountains 2 / 自然景观场景，包含地形、天空或云层、#779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader、#516 Desert Sand / 程序化沙漠地形 shader、#457 Desert Passage / 沿正弦路径前进的沙漠洞穴 raymarch 场景
+#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#516 Desert Sand / 程序化沙漠地形 shader、#779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader、#457 Desert Passage / 沿正弦路径前进的沙漠洞穴 raymarch 场景
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000116-4dl3z7-Haunted_Forest/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 branch、fbm、fir、hash、mainImage、noise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 树是 2D 硬编码剪影，不能随相机自由绕行。
+- 云层是固定高度平面累积，不是真实体积散射。
+- 树形模板需要手工调参数，扩展到大量不同树种不方便。
 
 ### #37 Sirenian Dawn / 程序化外星黎明地形 shader
 
@@ -1443,7 +1433,7 @@ desert 是一个程序化自然地形或植被场景。代码结构属于 single
 
 **对照阅读**
 
-#571 RME4 - Crater / 程序化陨石坑地貌 shader、#920 Foggy Mountains 2 / 自然景观场景，包含地形、天空或云层、#859 Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra...、#18 Elevated / 程序化山地飞行场景
+#571 RME4 - Crater / 程序化陨石坑地貌 shader、#920 Foggy Mountains 2 / 短代码雾山 raycast shader、#859 Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra...、#18 Elevated / 程序化山地飞行场景
 
 **边界与注意**
 

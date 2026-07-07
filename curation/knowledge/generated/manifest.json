@@ -57,6 +57,7 @@
       "reviewed_code_render_input_limited": 1,
       "reviewed_visual_and_code": 546,
       "reviewed_visual_and_code_2d_foam": 1,
+      "reviewed_visual_and_code_2d_forest_moon_fog_deep": 1,
       "reviewed_visual_and_code_2d_industrial_voronoi": 1,
       "reviewed_visual_and_code_3d_noise_flythrough_cc_by_nc_sa_deep": 1,
       "reviewed_visual_and_code_abstract_vortex_restricted": 1,
@@ -134,6 +135,7 @@
       "reviewed_visual_and_code_feedback_simulation": 1,
       "reviewed_visual_and_code_feedback_water_room": 1,
       "reviewed_visual_and_code_fluid_voronoi_mosaic_deep": 1,
+      "reviewed_visual_and_code_foggy_mountains_noise_raycast_deep": 1,
       "reviewed_visual_and_code_fourier_interpolation_mit": 1,
       "reviewed_visual_and_code_fractal_galaxy_energy_accumulation": 1,
       "reviewed_visual_and_code_fractal_reflection": 1,
@@ -301,6 +303,7 @@
       "reviewed_visual_and_code_tutorial": 2,
       "reviewed_visual_and_code_typist_bokeh_font_texture": 1,
       "reviewed_visual_and_code_underwater_surface_shafts_deep": 1,
+      "reviewed_visual_and_code_underwater_terrain_caustics_godrays_deep": 1,
       "reviewed_visual_and_code_unstable_universe_multipass_dof": 1,
       "reviewed_visual_and_code_uv_truchet_tiles_restricted": 1,
       "reviewed_visual_and_code_valley_flight_motionblur": 1,
@@ -325,13 +328,14 @@
       "reviewed_visual_and_code_wave_feedback_blackholes": 1,
       "reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_wind_flame_texture_fbm_deep": 1,
+      "reviewed_visual_and_code_wind_waker_ocean_foam_pattern_deep": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "structured_draft_from_generated_card": 72
+      "structured_draft_from_generated_card": 68
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 898
+        "count": 902
       },
       {
         "id": "cc_by_nc_sa",
@@ -346,12 +350,12 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 515
+        "count": 519
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 768
+        "count": 767
       },
       {
         "id": "procedural-noise",
@@ -361,12 +365,12 @@
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 180
+        "count": 179
       },
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 388
+        "count": 389
       },
       {
         "id": "water-terrain-nature",
@@ -376,7 +380,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 748
+        "count": 747
       },
       {
         "id": "path-tracing",
@@ -386,7 +390,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 391
+        "count": 392
       },
       {
         "id": "multi-pass-feedback",
@@ -401,7 +405,7 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 418
+        "count": 417
       },
       {
         "id": "space-energy",
