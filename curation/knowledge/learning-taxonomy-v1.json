@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "name": "Shadertoy 1000 学习路线分类 v1",
+  "description": "按学习路径组织 shader：先学坐标、形状、噪声，再学几何、材质、自然现象、状态系统和完整作品组织。这个分类回答“学习者应该拿这个 shader 学什么”。",
+  "stages": [
+    {
+      "id": "foundation",
+      "order": 1,
+      "title": "基础语言：坐标、形状、随机与读代码",
+      "goal": "让学习者能读懂单个 fragment 如何从坐标、时间和颜色函数生成画面。",
+      "chapters": [
+        {
+          "id": "coordinates-color",
+          "title": "坐标系统、时间驱动与调色",
+          "goal": "掌握 fragCoord 到 UV、屏幕比例修正、时间动画、palette、gamma 和基础颜色输出。",
+          "concepts": ["fragCoord", "iResolution", "UV 归一化", "时间动画", "palette", "gamma"],
+          "practice": ["复刻一个居中图形", "写一个随时间变化的调色函数", "把画面拆成前景/背景两层"]
+        },
+        {
+          "id": "shaping-2d",
+          "title": "2D 形状函数、mask 与抗锯齿",
+          "goal": "用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。",
+          "concepts": ["shape mask", "smoothstep", "2D SDF", "局部坐标", "fwidth", "导数抗锯齿"],
+          "practice": ["写 circle/box/segment mask", "做一个分层 2D 海报", "对比硬边和 fwidth 抗锯齿"]
+        },
+        {
+          "id": "hash-random-noise",
+          "title": "Hash、随机、噪声与 fBM",
+          "goal": "理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。",
+          "concepts": ["hash", "value noise", "simplex/perlin", "fBM", "ridged noise", "domain warp"],
+          "practice": ["实现一个 hash 工具函数", "把单层 noise 叠成 fBM", "用噪声驱动颜色、法线或位移"]
+        },
+        {
+          "id": "reading-debugging",
+          "title": "读 ShaderToy 工程、拆函数与调试",
+          "goal": "建立读源码顺序：先找 pass、入口、相机、map、shade、后处理，再记录可复用函数。",
+          "concepts": ["Image/Buffer/Sound pass", "mainImage", "Common", "宏开关", "材质 ID", "调试视图"],
+          "practice": ["给一个 shader 画函数调用图", "把大型 shader 拆成相机/几何/材质/后期四块", "记录一个可复用函数库"]
+        }
+      ]
+    },
+    {
+      "id": "geometry",
+      "order": 2,
+      "title": "程序几何：射线、SDF、高度场、体素与空间折叠",
+      "goal": "从二维图形进入三维程序场景，理解射线如何命中几何以及几何如何被程序生成。",
+      "chapters": [
+        {
+          "id": "ray-setup-intersections",
+          "title": "相机射线与解析几何求交",
+          "goal": "掌握 ray origin/direction、球/平面/盒求交、深度、法线和简单材质。",
+          "concepts": ["camera ray", "sphere intersection", "plane intersection", "box intersection", "depth"],
+          "practice": ["写一个球和平面 ray tracer", "给解析几何加阴影", "把表面坐标传给程序纹理"]
+        },
+        {
+          "id": "sdf-primitives-composition",
+          "title": "SDF 基元、布尔组合与 Raymarching",
+          "goal": "理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。",
+          "concepts": ["SDF primitive", "union/subtract/intersect", "smooth min", "raymarch loop", "normal", "AO"],
+          "practice": ["复刻一组 SDF primitive", "把多个基元组合成一个物件", "给 SDF 场景增加 soft shadow"]
+        },
+        {
+          "id": "space-repetition-folding",
+          "title": "空间重复、镜像、折叠与分形距离估计",
+          "goal": "学习少量公式如何通过坐标变换放大成复杂结构。",
+          "concepts": ["mod repetition", "polar repetition", "abs folding", "IFS", "fractal DE", "kaleidoscope"],
+          "practice": ["做一个重复隧道", "写一个 abs-folding 分形", "把分形改成发光体积风格"]
+        },
+        {
+          "id": "heightfield-tracing",
+          "title": "高度场追踪：海面、地形与单值表面",
+          "goal": "掌握海面、山地、沙丘等单值表面如何用高度函数和区间搜索快速求交。",
+          "concepts": ["height map", "height field tracing", "terrain march", "法线差分", "LOD height", "relaxation marching"],
+          "practice": ["写一个噪声地形", "实现海面高度场求交", "按距离降低法线细节"]
+        },
+        {
+          "id": "voxel-grid",
+          "title": "体素、网格遍历与离散空间",
+          "goal": "理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。",
+          "concepts": ["DDA", "voxel", "grid traversal", "cell id", "voxel AO", "edge rendering"],
+          "practice": ["写一个 2D/3D DDA", "给体素块加边线", "把 hash cell 变成随机城市/方块地形"]
+        }
+      ]
+    },
+    {
+      "id": "material",
+      "order": 3,
+      "title": "材质与画面可信度：光照、透明、PBR 与后处理",
+      "goal": "理解画面从“有形体”变成“可信且好看”的关键公式。",
+      "chapters": [
+        {
+          "id": "normals-shadows-ao",
+          "title": "法线、阴影、AO 与基础光照",
+          "goal": "掌握估算法线、漫反射、镜面、软阴影、环境遮蔽和补光。",
+          "concepts": ["normal estimation", "diffuse", "specular", "soft shadow", "ambient occlusion", "rim light"],
+          "practice": ["给 SDF 物体加三点光", "比较硬阴影和软阴影", "写一个 AO 近似"]
+        },
+        {
+          "id": "reflection-refraction-fresnel",
+          "title": "反射、折射、Fresnel 与玻璃/水/晶体",
+          "goal": "学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。",
+          "concepts": ["reflect", "refract", "Fresnel", "IOR", "chromatic dispersion", "environment map"],
+          "practice": ["写一个玻璃球", "给水面加 Fresnel", "做 RGB 色散对比"]
+        },
+        {
+          "id": "pbr-brdf",
+          "title": "PBR、BRDF、粗糙度与金属度",
+          "goal": "理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。",
+          "concepts": ["BRDF", "GGX", "D/G/F", "roughness", "metallic", "IBL"],
+          "practice": ["实现一个 GGX 高光", "做 roughness 参数网格", "比较金属与非金属材质"]
+        },
+        {
+          "id": "transparency-sss",
+          "title": "半透明、次表面散射与有机材质",
+          "goal": "学习皮肤、蜗牛、黏液、蜡质和玉石类材质如何用厚度、背光和散射近似表达。",
+          "concepts": ["translucency", "SSS", "thickness", "back lighting", "absorption", "organic material"],
+          "practice": ["给薄物体加透光", "实现一个简单 thickness map", "做一组皮肤/蜡/黏液材质对比"]
+        },
+        {
+          "id": "postprocess-color",
+          "title": "Bloom、景深、运动模糊、色调映射与风格化后期",
+          "goal": "理解最终画面如何通过后处理获得摄影感、复古感或插画感。",
+          "concepts": ["bloom", "DOF", "motion blur", "tonemapping", "color grading", "CRT/glitch"],
+          "practice": ["给场景增加 bloom", "用深度做景深", "实现一个 CRT/scanline 后期"]
+        }
+      ]
+    },
+    {
+      "id": "natural",
+      "order": 4,
+      "title": "自然与能量现象：水、地形、云、火焰、宇宙",
+      "goal": "把前面的几何、噪声和材质组合成可识别的自然/宇宙效果。",
+      "chapters": [
+        {
+          "id": "water-ocean",
+          "title": "水体与海面",
+          "goal": "学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。",
+          "concepts": ["wave octave", "sea height", "water normal", "Fresnel", "specular highlight", "droplet field"],
+          "practice": ["复刻无限海面", "做一个雨窗折射层", "比较正弦波和噪声波"]
+        },
+        {
+          "id": "terrain-landscape",
+          "title": "地形、山谷、沙漠与自然场景",
+          "goal": "学习大尺度地貌、地平线雾、植被假象、相机路径和构图。",
+          "concepts": ["terrain height", "erosion look", "fog", "sky", "vegetation impostor", "camera path"],
+          "practice": ["写一个山地 fly-through", "加远景雾和云影", "用简单形状伪装远景森林"]
+        },
+        {
+          "id": "clouds-fog-volume",
+          "title": "云、雾、烟与体积积分",
+          "goal": "掌握沿射线累积密度、透射率、散射、步长和体积光照。",
+          "concepts": ["density field", "ray integration", "transmittance", "single scattering", "jitter", "LOD volume"],
+          "practice": ["实现 slab 云层", "给云加一次光照采样", "对比固定步长和自适应步长"]
+        },
+        {
+          "id": "fire-energy",
+          "title": "火焰、极光、闪电、等离子与能量线",
+          "goal": "学习发光介质、曲线路径、强高光、黑体色和抽象能量效果。",
+          "concepts": ["emissive volume", "blackbody palette", "curve distance", "aurora curtain", "plasma", "lightning"],
+          "practice": ["做一个体积火焰", "用曲线距离生成电弧", "写一个极光帘幕"]
+        },
+        {
+          "id": "space-planet-nebula",
+          "title": "星空、星云、行星与宇宙尺度",
+          "goal": "学习星点、分形星云、球面行星、大气边缘和空间构图。",
+          "concepts": ["star hash", "nebula density", "planet sphere", "atmospheric rim", "gravity visual", "space composition"],
+          "practice": ["生成星空背景", "把分形场做成星云", "给行星加大气边缘"]
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "order": 5,
+      "title": "状态系统：多 Pass、反馈、模拟、音频与交互",
+      "goal": "理解 shader 不只是单帧公式，也可以变成小型实时系统。",
+      "chapters": [
+        {
+          "id": "multipass-feedback",
+          "title": "多 Pass 管线、反馈 Buffer 与时间累积",
+          "goal": "掌握 Buffer A/B/C/D、上一帧反馈、历史累积、重投影和 pass 分工。",
+          "concepts": ["Buffer pass", "feedback", "iFrame", "temporal accumulation", "history buffer", "reprojection"],
+          "practice": ["做一个拖尾反馈", "把场景和后期拆成两个 pass", "写一个简单 TAA/累积 buffer"]
+        },
+        {
+          "id": "simulation-fluid-particles",
+          "title": "流体、粒子、反应扩散与元胞自动机",
+          "goal": "学习如何把状态压进纹理，在 GPU 上推进动态系统。",
+          "concepts": ["advection", "velocity field", "pressure", "particle buffer", "reaction diffusion", "cellular automata"],
+          "practice": ["写一个 feedback 粒子场", "实现简化流体 advection", "做一个反应扩散图案"]
+        },
+        {
+          "id": "audio-interaction",
+          "title": "音频、鼠标、键盘与交互控制",
+          "goal": "学习 FFT、Sound pass、iMouse、键盘纹理和交互状态如何影响 shader。",
+          "concepts": ["music FFT", "Sound pass", "iMouse", "keyboard texture", "interactive state", "timeline"],
+          "practice": ["用音量控制颜色", "用鼠标注入流体", "用键盘切换调试视图"]
+        },
+        {
+          "id": "texture-media",
+          "title": "纹理、Cubemap、视频与外部媒体",
+          "goal": "理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。",
+          "concepts": ["texture sampling", "mipmap", "cubemap", "video input", "webcam", "volume texture"],
+          "practice": ["用纹理做法线扰动", "用 cubemap 做环境反射", "把纹理当状态表读取"]
+        },
+        {
+          "id": "shader-app-game-ui",
+          "title": "Shader 内应用、小游戏、GUI 与文字系统",
+          "goal": "学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。",
+          "concepts": ["SDF UI", "font rendering", "sprite decoding", "state machine", "mini game", "presentation shader"],
+          "practice": ["画一个 SDF 按钮", "写一个小型文字渲染", "用 buffer 存一个菜单状态"]
+        }
+      ]
+    },
+    {
+      "id": "composition",
+      "order": 6,
+      "title": "完整作品：风格、工程组织、性能与改写",
+      "goal": "把单项技术整理成完整可读、可改、可复用的作品结构。",
+      "chapters": [
+        {
+          "id": "style-illustration",
+          "title": "风格化插画、海报、笔触与非真实感渲染",
+          "goal": "学习如何用有限形状、线条、色板和后期构成明确风格。",
+          "concepts": ["stylization", "palette design", "brush stroke", "NPR", "silhouette", "composition"],
+          "practice": ["做一个程序海报", "把 3D 场景转成卡通描边", "用有限色板重画自然场景"]
+        },
+        {
+          "id": "large-scene-organization",
+          "title": "大型场景组织、材质 ID、模块化与镜头",
+          "goal": "学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。",
+          "concepts": ["scene graph in code", "material id", "module function", "camera path", "debug layer", "pass budget"],
+          "practice": ["给一个大型 shader 画模块图", "把材质 ID 改成调试色", "抽出相机路径模板"]
+        },
+        {
+          "id": "performance-codegolf",
+          "title": "性能、压缩表达、Code Golf 与 Demoscene 技巧",
+          "goal": "学习短代码、高性价比近似、循环预算和视觉错觉。",
+          "concepts": ["code golf", "loop budget", "cheap approximation", "macro", "demoscene", "visual illusion"],
+          "practice": ["把一个效果转写成可读版", "比较快版和高质量版", "记录一个可复用近似"]
+        },
+        {
+          "id": "remake-demoscene",
+          "title": "复刻、致敬、完整 demo 与工程案例",
+          "goal": "学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。",
+          "concepts": ["remake", "tribute", "timeline", "compressed asset", "procedural scene", "demo production"],
+          "practice": ["拆一个复刻 shader 的数据编码", "识别哪些部分是可学习结构", "写一份改写边界说明"]
+        }
+      ]
+    }
+  ]
+}

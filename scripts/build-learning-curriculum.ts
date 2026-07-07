@@ -1,0 +1,726 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
+
+interface KnowledgeRecord {
+  sequence: number;
+  id: string;
+  name: string;
+  zh_subtitle?: string;
+  author: string;
+  source_url: string;
+  document_path: string;
+  likes: number | null;
+  views?: number;
+  topics: string[];
+  shadertoy_tags: string[];
+  pass_types: Record<string, number>;
+  input_types: Record<string, number>;
+  preview_capability?: string;
+  preview_capability_label?: string;
+  deep_status: string;
+  rights_flags: string[];
+  visual_summary: string;
+  code_understanding: string;
+  rewritten_summary: string;
+  reusable_tips: string[];
+  limitations: string[];
+}
+
+interface TaxonomyChapter {
+  id: string;
+  title: string;
+  goal: string;
+  concepts: string[];
+  practice: string[];
+}
+
+interface TaxonomyStage {
+  id: string;
+  order: number;
+  title: string;
+  goal: string;
+  chapters: TaxonomyChapter[];
+}
+
+interface LearningTaxonomy {
+  schema_version: 1;
+  name: string;
+  description: string;
+  stages: TaxonomyStage[];
+}
+
+interface ShaderTaxonomyRecord {
+  id: string;
+  sequence: number;
+  primary_visual_path: string;
+  primary_visual_label_path: string;
+  secondary_paths: string[];
+  secondary_label_paths: string[];
+  confidence: number;
+}
+
+interface ShaderTaxonomyFile {
+  records: ShaderTaxonomyRecord[];
+}
+
+interface LearningOverride {
+  sequence?: number;
+  id: string;
+  primary_chapter: string;
+  secondary_chapters?: string[];
+  difficulty?: number;
+  role?: LearningRole;
+  priority?: number;
+  reasons?: string[];
+  review_status?: ReviewStatus;
+}
+
+interface LearningOverrideFile {
+  schema_version: 1;
+  description?: string;
+  reviewed_until_sequence?: number;
+  entries: LearningOverride[];
+}
+
+type LearningRole = 'tutorial' | 'reference' | 'core' | 'case-study' | 'advanced' | 'capstone';
+type ReviewStatus = 'manual_deep_read' | 'auto_from_deep_analysis';
+
+interface ScoreSignal {
+  chapter: string;
+  score: number;
+  reason: string;
+}
+
+interface LearningRecord {
+  schema_version: 1;
+  sequence: number;
+  id: string;
+  name: string;
+  zh_subtitle: string;
+  author: string;
+  source_url: string;
+  document_path: string;
+  likes: number | null;
+  topics: string[];
+  primary_chapter: string;
+  primary_chapter_title: string;
+  primary_stage: string;
+  primary_stage_title: string;
+  secondary_chapters: string[];
+  secondary_chapter_titles: string[];
+  difficulty: number;
+  role: LearningRole;
+  priority: number;
+  why_learn: string;
+  key_takeaways: string[];
+  prerequisites: string[];
+  practice_prompts: string[];
+  visual_category?: string;
+  technique_paths: string[];
+  preview_capability?: string;
+  review_status: ReviewStatus;
+  evidence: {
+    score_signals: ScoreSignal[];
+    manual_reasons: string[];
+    summary_excerpt: string;
+  };
+}
+
+interface LearningMapFile {
+  schema_version: 1;
+  generated_at: string;
+  taxonomy_source: string;
+  override_source: string;
+  shader_index_source: string;
+  shader_taxonomy_source: string;
+  total: number;
+  reviewed_count: number;
+  reviewed_until_sequence: number;
+  records: LearningRecord[];
+  stages: Array<{
+    id: string;
+    title: string;
+    count: number;
+    reviewed_count: number;
+    chapters: Array<{ id: string; title: string; count: number; reviewed_count: number }>;
+  }>;
+}
+
+const repoRoot = resolve(process.cwd());
+const taxonomyPath = resolve(repoRoot, 'curation/knowledge/learning-taxonomy-v1.json');
+const overridesPath = resolve(repoRoot, 'curation/knowledge/learning-overrides.json');
+const shaderIndexPath = resolve(repoRoot, 'curation/knowledge/generated/shader-index.json');
+const shaderTaxonomyPath = resolve(repoRoot, 'curation/knowledge/generated/shader-taxonomy.json');
+const outJsonPath = resolve(repoRoot, 'curation/knowledge/generated/shader-learning-map.json');
+const outJsonlPath = resolve(repoRoot, 'curation/knowledge/generated/shader-learning-map.jsonl');
+const outBookPath = resolve(repoRoot, 'curation/knowledge/shader-learning-book.md');
+const outProgressPath = resolve(repoRoot, 'curation/knowledge/learning-classification-progress.md');
+
+const topicScores: Record<string, ScoreSignal[]> = {
+  'shader-fundamentals': [
+    score('foundation.coordinates-color', 16, '基础 shader topic'),
+    score('foundation.shaping-2d', 6, '基础形状 topic'),
+  ],
+  'raymarching-sdf': [
+    score('geometry.sdf-primitives-composition', 16, 'Raymarching/SDF topic'),
+    score('geometry.ray-setup-intersections', 4, '三维射线 topic'),
+  ],
+  'procedural-noise': [
+    score('foundation.hash-random-noise', 18, '程序噪声 topic'),
+  ],
+  'fractal-folding': [
+    score('geometry.space-repetition-folding', 18, '分形/折叠 topic'),
+  ],
+  'volumetric-clouds': [
+    score('natural.clouds-fog-volume', 18, '体积云雾 topic'),
+    score('natural.fire-energy', 4, '发光介质邻近 topic'),
+  ],
+  'water-terrain-nature': [
+    score('natural.terrain-landscape', 10, '自然场景 topic'),
+    score('natural.water-ocean', 8, '水体/地形 topic'),
+  ],
+  'lighting-materials': [
+    score('material.normals-shadows-ao', 10, '光照材质 topic'),
+    score('material.reflection-refraction-fresnel', 6, '光学材质 topic'),
+  ],
+  'path-tracing': [
+    score('material.pbr-brdf', 5, '真实感渲染 topic'),
+    score('composition.large-scene-organization', 6, '路径追踪工程 topic'),
+  ],
+  postprocessing: [
+    score('material.postprocess-color', 12, '后处理 topic'),
+  ],
+  'multi-pass-feedback': [
+    score('systems.multipass-feedback', 10, '多 pass/反馈 topic'),
+  ],
+  'simulation-fluid': [
+    score('systems.simulation-fluid-particles', 10, '模拟/流体 topic'),
+  ],
+  'patterns-geometry': [
+    score('foundation.shaping-2d', 8, '图案几何 topic'),
+    score('geometry.space-repetition-folding', 8, '重复几何 topic'),
+  ],
+  'space-energy': [
+    score('natural.space-planet-nebula', 12, '宇宙能量 topic'),
+    score('natural.fire-energy', 8, '能量效果 topic'),
+  ],
+  'audio-sound': [
+    score('systems.audio-interaction', 8, '音频 topic'),
+  ],
+  'interaction-game-ui': [
+    score('systems.audio-interaction', 4, '交互 topic'),
+    score('systems.shader-app-game-ui', 7, 'UI/游戏 topic'),
+  ],
+  'texture-media': [
+    score('systems.texture-media', 4, '纹理/媒体 topic'),
+  ],
+  'optimization-code-golf': [
+    score('composition.performance-codegolf', 18, '性能/短代码 topic'),
+  ],
+  'visual-composition': [
+    score('composition.style-illustration', 8, '构图风格 topic'),
+    score('composition.large-scene-organization', 6, '完整作品 topic'),
+  ],
+};
+
+const visualPathScores: Array<[RegExp, ScoreSignal[]]> = [
+  [/water|ocean|rain-droplets|caustics/, [score('natural.water-ocean', 22, '主分类是水体')]],
+  [/terrain|vegetation/, [score('natural.terrain-landscape', 20, '主分类是地形/植被')]],
+  [/sky-atmosphere/, [score('natural.clouds-fog-volume', 18, '主分类是天空大气')]],
+  [/cosmic-sci-fi\.stars|cosmic-sci-fi\.nebula|planet|black-hole/, [score('natural.space-planet-nebula', 22, '主分类是宇宙/行星')]],
+  [/energy-laser-plasma/, [score('natural.fire-energy', 20, '主分类是能量/等离子')]],
+  [/glass|crystal|gem|liquid|slime/, [score('material.reflection-refraction-fresnel', 16, '主分类是透明/液体材质')]],
+  [/wax-skin|organic-character/, [score('material.transparency-sss', 16, '主分类是有机/半透明材质')]],
+  [/metal-pbr/, [score('material.pbr-brdf', 18, '主分类是 PBR/金属材质')]],
+  [/abstract-pattern\.fractal/, [score('geometry.space-repetition-folding', 18, '主分类是分形')]],
+  [/tiling|geometry-array/, [score('foundation.shaping-2d', 10, '主分类是图案几何')]],
+  [/postprocess-media/, [score('material.postprocess-color', 18, '主分类是后处理')]],
+  [/ui-game-education/, [score('systems.shader-app-game-ui', 18, '主分类是 UI/游戏/教学')]],
+  [/architecture|mechanical|human-face|creature/, [score('composition.large-scene-organization', 12, '主分类是复杂对象/场景')]],
+];
+
+const techniquePathScores: Array<[RegExp, ScoreSignal[]]> = [
+  [/geometry\.heightfield/, [score('geometry.heightfield-tracing', 22, '技术是高度场追踪')]],
+  [/geometry\.sdf-raymarching/, [score('geometry.sdf-primitives-composition', 18, '技术是 SDF/Raymarching')]],
+  [/geometry\.analytic-intersection/, [score('geometry.ray-setup-intersections', 18, '技术是解析几何求交')]],
+  [/geometry\.voxel-grid/, [score('geometry.voxel-grid', 22, '技术是体素/网格遍历')]],
+  [/geometry\.two-d-sdf|geometry\.curve-segment/, [score('foundation.shaping-2d', 14, '技术是 2D SDF/线段距离')]],
+  [/procedural-signal\.(hash-random|noise|fbm|domain-warp|voronoi)/, [score('foundation.hash-random-noise', 12, '技术是程序信号')]],
+  [/procedural-signal\.fractal-folding/, [score('geometry.space-repetition-folding', 20, '技术是分形/折叠')]],
+  [/rendering-material\.reflection-refraction-fresnel/, [score('material.reflection-refraction-fresnel', 18, '技术是反射/折射/Fresnel')]],
+  [/rendering-material\.pbr-brdf/, [score('material.pbr-brdf', 22, '技术是 PBR/BRDF')]],
+  [/rendering-material\.subsurface-scattering/, [score('material.transparency-sss', 20, '技术是次表面散射')]],
+  [/rendering-material\.volumetric-rendering/, [score('natural.clouds-fog-volume', 16, '技术是体积渲染')]],
+  [/rendering-material\.path-tracing/, [score('composition.large-scene-organization', 12, '技术是路径追踪工程')]],
+  [/postprocess/, [score('material.postprocess-color', 15, '技术是后处理')]],
+  [/state-simulation\.(multi-pass|feedback-buffer|temporal-accumulation)/, [score('systems.multipass-feedback', 20, '技术是多 pass/反馈/时间累积')]],
+  [/state-simulation\.(fluid|particles|reaction-diffusion|cellular-automata)/, [score('systems.simulation-fluid-particles', 22, '技术是模拟/粒子/反应扩散')]],
+  [/media-input\.(music|sound|keyboard|mouse|mic|webcam)/, [score('systems.audio-interaction', 18, '技术是音频/输入交互')]],
+  [/media-input\.(texture|cubemap|video)/, [score('systems.texture-media', 14, '技术是纹理/媒体输入')]],
+];
+
+const textSignals: Array<[RegExp, ScoreSignal[]]> = [
+  [/教程|tutorial|introduction|lesson|howto|reference|函数库|图鉴|入门/i, [score('foundation.reading-debugging', 20, '文本说明是教程/参考')]],
+  [/palette|调色|颜色序列|配色|color palette|余弦调色/i, [score('foundation.coordinates-color', 30, '文本强调调色/颜色函数')]],
+  [/2D SDF|二维 SDF|sdCircle|sdBox|形状函数|shape function|mask|海报|poster|图标/i, [score('foundation.shaping-2d', 22, '文本强调 2D/形状')]],
+  [/hash|随机|noise|噪声|fbm|domain warp|domain warping|域扭曲|噪声驱动噪声|程序纹理|voronoi/i, [score('foundation.hash-random-noise', 18, '文本强调噪声/随机')]],
+  [/高度场|height.?field|terrain|地形|山|沙漠|荒原|森林|植被/i, [score('natural.terrain-landscape', 12, '文本强调地形自然')]],
+  [/海面|海浪|水体|雨滴|水珠|ocean|sea|water|droplet/i, [score('natural.water-ocean', 14, '文本强调水体')]],
+  [/云|雾|烟|体积|volume|volumetric|density|scattering/i, [score('natural.clouds-fog-volume', 14, '文本强调体积云雾')]],
+  [/火焰|闪电|极光|等离子|激光|energy|plasma|aurora|fire|flame|lightning/i, [score('natural.fire-energy', 14, '文本强调发光能量')]],
+  [/星云|星空|行星|黑洞|宇宙|nebula|planet|space|galaxy/i, [score('natural.space-planet-nebula', 14, '文本强调宇宙')]],
+  [/玻璃|折射|反射|Fresnel|透明|crystal|glass|refraction|reflection/i, [score('material.reflection-refraction-fresnel', 14, '文本强调光学透明')]],
+  [/PBR|BRDF|GGX|roughness|metallic|Cook-Torrance/i, [score('material.pbr-brdf', 18, '文本强调 PBR/BRDF')]],
+  [/皮肤|次表面|SSS|半透明|蜗牛|有机|subsurface|transluc/i, [score('material.transparency-sss', 16, '文本强调半透明/SSS')]],
+  [/bloom|景深|DOF|模糊|motion blur|CRT|glitch|tonemap|色调映射|后处理/i, [score('material.postprocess-color', 14, '文本强调后处理')]],
+  [/buffer|多 pass|反馈|上一帧|时间累积|reproject|iFrame/i, [score('systems.multipass-feedback', 16, '文本强调多 pass/反馈')]],
+  [/流体模拟|fluid solver|CFD|反馈式流体|保守流体|粒子|反应扩散|元胞|advection|velocity field|pressure|vorticity|particle buffer|状态打包/i, [score('systems.simulation-fluid-particles', 18, '文本强调模拟系统')]],
+  [/音乐响应|音频驱动|FFT|Sound pass|mainSound|鼠标注入|键盘纹理|交互状态|interactive state|iMouse|keyboard/i, [score('systems.audio-interaction', 14, '文本强调音频/交互')]],
+  [/大型|完整|复杂|场景|角色|工程|组织|材质 ID|camera path|镜头/i, [score('composition.large-scene-organization', 10, '文本强调完整场景组织')]],
+  [/风格化|插画|笔触|水彩|素描|卡通|NPR|poster|海报|synthwave|复古|stylized/i, [score('composition.style-illustration', 22, '文本强调风格化')]],
+  [/短代码|code.?golf|压缩|demoscene|性能|fast|cheap|低成本/i, [score('composition.performance-codegolf', 14, '文本强调性能/短代码')]],
+  [/复刻|致敬|remake|tribute|game|GUI|UI|界面|课件/i, [score('systems.shader-app-game-ui', 12, '文本强调应用/UI/复刻')]],
+];
+
+async function main(): Promise<void> {
+  const [taxonomy, records, shaderTaxonomy, overrides] = await Promise.all([
+    readJson<LearningTaxonomy>(taxonomyPath),
+    readJson<KnowledgeRecord[]>(shaderIndexPath),
+    readJson<ShaderTaxonomyFile>(shaderTaxonomyPath),
+    readJson<LearningOverrideFile>(overridesPath).catch(() => ({
+      schema_version: 1,
+      reviewed_until_sequence: 0,
+      entries: [],
+    })),
+  ]);
+
+  const chapterByPath = flattenChapters(taxonomy);
+  const stageByChapter = buildStageByChapter(taxonomy);
+  const shaderTaxonomyById = new Map(shaderTaxonomy.records.map((record): [string, ShaderTaxonomyRecord] => [record.id, record]));
+  const overrideById = new Map(overrides.entries.map((entry): [string, LearningOverride] => [entry.id, entry]));
+
+  const learningRecords = records.map((record) => classifyRecord(record, shaderTaxonomyById.get(record.id), overrideById.get(record.id), chapterByPath, stageByChapter));
+  learningRecords.sort((a, b) => a.sequence - b.sequence);
+
+  const learningMap: LearningMapFile = {
+    schema_version: 1,
+    generated_at: new Date().toISOString(),
+    taxonomy_source: 'curation/knowledge/learning-taxonomy-v1.json',
+    override_source: 'curation/knowledge/learning-overrides.json',
+    shader_index_source: 'curation/knowledge/generated/shader-index.json',
+    shader_taxonomy_source: 'curation/knowledge/generated/shader-taxonomy.json',
+    total: learningRecords.length,
+    reviewed_count: learningRecords.filter((record) => record.review_status === 'manual_deep_read').length,
+    reviewed_until_sequence: overrides.reviewed_until_sequence ?? 0,
+    records: learningRecords,
+    stages: renderStageStats(taxonomy, learningRecords),
+  };
+
+  await writeJson(outJsonPath, learningMap);
+  await writeText(outJsonlPath, `${learningRecords.map((record) => JSON.stringify(record)).join('\n')}\n`);
+  await writeText(outBookPath, renderBook(taxonomy, learningMap));
+  await writeText(outProgressPath, renderProgress(taxonomy, learningMap));
+
+  console.log(`[learning:build] classified=${learningRecords.length} reviewed=${learningMap.reviewed_count}`);
+  console.log(`[learning:build] wrote ${repoRelative(outJsonPath)}`);
+  console.log(`[learning:build] wrote ${repoRelative(outBookPath)}`);
+  console.log(`[learning:build] wrote ${repoRelative(outProgressPath)}`);
+}
+
+function classifyRecord(
+  record: KnowledgeRecord,
+  taxonomy: ShaderTaxonomyRecord | undefined,
+  override: LearningOverride | undefined,
+  chapterByPath: Map<string, TaxonomyChapter>,
+  stageByChapter: Map<string, TaxonomyStage>,
+): LearningRecord {
+  const scoreMap = new Map<string, { score: number; signals: ScoreSignal[] }>();
+  const add = (signal: ScoreSignal) => {
+    if (!chapterByPath.has(signal.chapter)) return;
+    const item = scoreMap.get(signal.chapter) ?? { score: 0, signals: [] };
+    item.score += signal.score;
+    item.signals.push(signal);
+    scoreMap.set(signal.chapter, item);
+  };
+
+  for (const topic of record.topics ?? []) {
+    for (const signal of topicScores[topic] ?? []) add(signal);
+  }
+
+  if (taxonomy) {
+    for (const [pattern, signals] of visualPathScores) {
+      if (pattern.test(taxonomy.primary_visual_path)) for (const signal of signals) add(signal);
+    }
+    for (const path of taxonomy.secondary_paths ?? []) {
+      for (const [pattern, signals] of techniquePathScores) {
+        if (pattern.test(path)) for (const signal of signals) add(signal);
+      }
+    }
+  }
+
+  const text = [
+    record.name,
+    record.zh_subtitle,
+    record.rewritten_summary,
+    record.visual_summary,
+    record.code_understanding,
+    ...(record.reusable_tips ?? []),
+    ...(record.limitations ?? []),
+    ...(record.shadertoy_tags ?? []),
+  ].join(' ');
+  for (const [pattern, signals] of textSignals) {
+    if (pattern.test(text)) for (const signal of signals) add(signal);
+  }
+
+  for (const inputType of Object.keys(record.input_types ?? {})) {
+    if (['music', 'musicstream', 'mic', 'keyboard', 'webcam'].includes(inputType)) add(score('systems.audio-interaction', 6, `输入类型 ${inputType}`));
+    if (['texture', 'cubemap', 'video', 'volume'].includes(inputType)) add(score('systems.texture-media', 4, `输入类型 ${inputType}`));
+  }
+
+  const passCount = Object.values(record.pass_types ?? {}).reduce((sum, value) => sum + value, 0);
+  if (passCount > 1) add(score('systems.multipass-feedback', 3 + Math.min(4, passCount), `pass 数量 ${passCount}`));
+
+  const ranked = [...scoreMap.entries()].sort((a, b) => b[1].score - a[1].score || a[0].localeCompare(b[0]));
+  const autoPrimary = ranked[0]?.[0] ?? 'foundation.reading-debugging';
+  const autoSecondary = ranked
+    .slice(1)
+    .filter(([, item]) => item.score >= 12)
+    .slice(0, 5)
+    .map(([chapter]) => chapter);
+
+  const primary = override?.primary_chapter ?? autoPrimary;
+  const secondary = unique([...(override?.secondary_chapters ?? autoSecondary)].filter((chapter) => chapter !== primary && chapterByPath.has(chapter))).slice(0, 6);
+  const chapter = chapterByPath.get(primary) ?? chapterByPath.get('foundation.reading-debugging');
+  const stage = stageByChapter.get(primary) ?? stageByChapter.get('foundation.reading-debugging');
+  if (!chapter || !stage) throw new Error(`invalid chapter path: ${primary}`);
+
+  const difficulty = override?.difficulty ?? inferDifficulty(record, taxonomy, primary, passCount);
+  const role = override?.role ?? inferRole(record, primary, difficulty);
+  const priority = override?.priority ?? inferPriority(record, role, difficulty, ranked[0]?.[1].score ?? 0);
+  const signals = ranked.flatMap(([, item]) => item.signals).slice(0, 12);
+  const summary = firstNonEmpty(record.rewritten_summary, record.visual_summary, record.code_understanding);
+
+  return {
+    schema_version: 1,
+    sequence: record.sequence,
+    id: record.id,
+    name: record.name,
+    zh_subtitle: record.zh_subtitle ?? '',
+    author: record.author,
+    source_url: record.source_url,
+    document_path: record.document_path,
+    likes: record.likes,
+    topics: record.topics ?? [],
+    primary_chapter: primary,
+    primary_chapter_title: chapter.title,
+    primary_stage: stage.id,
+    primary_stage_title: stage.title,
+    secondary_chapters: secondary,
+    secondary_chapter_titles: secondary.map((path) => chapterByPath.get(path)?.title ?? path),
+    difficulty,
+    role,
+    priority,
+    why_learn: compact(summary, 180),
+    key_takeaways: takeawaysFor(record, chapter, taxonomy),
+    prerequisites: prerequisitesFor(primary),
+    practice_prompts: chapter.practice.slice(0, 3),
+    visual_category: taxonomy?.primary_visual_label_path,
+    technique_paths: taxonomy?.secondary_label_paths ?? [],
+    preview_capability: record.preview_capability,
+    review_status: override?.review_status ?? 'auto_from_deep_analysis',
+    evidence: {
+      score_signals: signals,
+      manual_reasons: override?.reasons ?? [],
+      summary_excerpt: compact(summary, 360),
+    },
+  };
+}
+
+function inferDifficulty(record: KnowledgeRecord, taxonomy: ShaderTaxonomyRecord | undefined, primary: string, passCount: number): number {
+  let level = 2;
+  if (record.topics?.includes('raymarching-sdf')) level += 1;
+  if (record.topics?.includes('fractal-folding') || record.topics?.includes('volumetric-clouds')) level += 1;
+  if (record.topics?.includes('multi-pass-feedback') || record.topics?.includes('simulation-fluid')) level += 1;
+  if (record.topics?.includes('path-tracing')) level += 1;
+  if (passCount > 1) level += 1;
+  if ((taxonomy?.secondary_paths.length ?? 0) > 8) level += 1;
+  if (primary.startsWith('foundation.')) level -= 1;
+  if (/tutorial|introduction|basic|hash/i.test(`${record.name} ${record.zh_subtitle}`)) level -= 1;
+  return clamp(level, 1, 5);
+}
+
+function inferRole(record: KnowledgeRecord, primary: string, difficulty: number): LearningRole {
+  const text = `${record.name} ${record.zh_subtitle} ${record.rewritten_summary}`.toLowerCase();
+  if (/tutorial|introduction|lesson|howto|basic|reference|hash functions|glsl 2d/.test(text)) return text.includes('reference') || text.includes('hash') ? 'reference' : 'tutorial';
+  if (difficulty >= 5 || primary === 'composition.large-scene-organization') return 'capstone';
+  if (difficulty >= 4) return 'advanced';
+  if (primary.startsWith('composition.')) return 'case-study';
+  return 'core';
+}
+
+function inferPriority(record: KnowledgeRecord, role: LearningRole, difficulty: number, scoreValue: number): number {
+  const likes = Math.min(30, Math.log10(Math.max(1, record.likes ?? 0) + 1) * 9);
+  const roleBoost: Record<LearningRole, number> = {
+    tutorial: 24,
+    reference: 22,
+    core: 18,
+    'case-study': 14,
+    advanced: 12,
+    capstone: 16,
+  };
+  const previewBoost = record.preview_capability === 'complete' ? 6 : 0;
+  const deepBoost = record.deep_status === 'reviewed_visual_and_code' ? 6 : 0;
+  const difficultyPenalty = Math.max(0, difficulty - 3) * 2;
+  return Math.round(clamp(32 + likes + roleBoost[role] + previewBoost + deepBoost + Math.min(10, scoreValue / 8) - difficultyPenalty, 1, 100));
+}
+
+function takeawaysFor(record: KnowledgeRecord, chapter: TaxonomyChapter, taxonomy: ShaderTaxonomyRecord | undefined): string[] {
+  const tips = (record.reusable_tips ?? []).filter(Boolean).slice(0, 4);
+  if (tips.length >= 3) return tips;
+  const additions = [
+    `${chapter.title}：${chapter.goal}`,
+    ...(taxonomy?.secondary_label_paths.slice(0, 2) ?? []),
+  ];
+  return unique([...tips, ...additions]).slice(0, 4);
+}
+
+function prerequisitesFor(chapterPath: string): string[] {
+  const stage = chapterPath.split('.')[0];
+  if (stage === 'foundation') return ['会打开 ShaderToy 代码', '理解 fragment shader 每像素执行'];
+  if (stage === 'geometry') return ['坐标归一化', '基础向量运算', 'mask/距离函数'];
+  if (stage === 'material') return ['相机射线', '命中点与法线', '基础光照'];
+  if (stage === 'natural') return ['噪声/fBM', '基础 raymarch', '反射/散射概念'];
+  if (stage === 'systems') return ['纹理采样', 'Buffer pass', '上一帧反馈'];
+  return ['能读懂主要函数边界', '能定位相机、几何、材质和后处理模块'];
+}
+
+function renderBook(taxonomy: LearningTaxonomy, map: LearningMapFile): string {
+  const byChapter = groupBy(map.records, (record) => record.primary_chapter);
+  const reviewed = map.records.filter((record) => record.review_status === 'manual_deep_read');
+  const lines: string[] = [
+    '# Shadertoy 1000 Shader 学习地图与教学书',
+    '',
+    `生成时间：${map.generated_at}`,
+    '',
+    '这份书不是按“画面像什么”浏览，而是按“学习者应该拿它学什么”组织 1000 个 shader。每个 shader 只有一个主学习章节，另有若干辅助章节；主章节用于安排学习路线，辅助章节用于交叉索引。',
+    '',
+    '## 使用方法',
+    '',
+    '1. 先按阶段阅读：基础语言 -> 程序几何 -> 材质 -> 自然现象 -> 状态系统 -> 完整作品。',
+    '2. 每章先看“核心样本”，再看“进阶/案例/封顶样本”。',
+    '3. 遇到大型 shader，不要从第一行开始硬读；先定位 pass、相机、几何、材质、后处理，再回到章节练习。',
+    '4. 当前分类由深读摘要全量生成，并叠加人工阅读覆盖；后续会继续按批次扩大人工覆盖范围。',
+    '',
+    '## 全书状态',
+    '',
+    `- Shader 总数：${map.total}`,
+    `- 人工阅读校正：${map.reviewed_count}`,
+    `- 已人工读到序号：${map.reviewed_until_sequence}`,
+    `- 学习阶段：${taxonomy.stages.length}`,
+    `- 学习章节：${taxonomy.stages.reduce((sum, stage) => sum + stage.chapters.length, 0)}`,
+    '',
+    '## 学习路线总览',
+    '',
+  ];
+
+  for (const stage of taxonomy.stages) {
+    const stat = map.stages.find((item) => item.id === stage.id);
+    lines.push(`### ${stage.order}. ${stage.title}`, '', stage.goal, '', `本阶段样本：${stat?.count ?? 0}，人工校正：${stat?.reviewed_count ?? 0}`, '');
+    lines.push('| 章节 | 样本数 | 目标 |');
+    lines.push('|---|---:|---|');
+    for (const chapter of stage.chapters) {
+      const count = byChapter.get(`${stage.id}.${chapter.id}`)?.length ?? 0;
+      lines.push(`| ${chapter.title} | ${count} | ${chapter.goal.replace(/\|/g, '/')} |`);
+    }
+    lines.push('');
+  }
+
+  lines.push('## 首批人工阅读校正样本', '');
+  lines.push(renderCompactRecordTable(reviewed.sort((a, b) => a.sequence - b.sequence), 60), '');
+
+  for (const stage of taxonomy.stages) {
+    lines.push(`# ${stage.order}. ${stage.title}`, '', stage.goal, '');
+    for (let index = 0; index < stage.chapters.length; index += 1) {
+      const chapter = stage.chapters[index];
+      const chapterPath = `${stage.id}.${chapter.id}`;
+      const records = [...(byChapter.get(chapterPath) ?? [])].sort((a, b) => b.priority - a.priority || a.difficulty - b.difficulty || a.sequence - b.sequence);
+      lines.push(`## ${stage.order}.${index + 1} ${chapter.title}`, '', chapter.goal, '');
+      lines.push('### 要掌握的概念', '');
+      lines.push(...chapter.concepts.map((concept) => `- ${concept}`), '');
+      lines.push('### 练习目标', '');
+      lines.push(...chapter.practice.map((item) => `- ${item}`), '');
+      lines.push('### 读法', '');
+      lines.push(readingAdviceFor(chapterPath), '');
+      lines.push('### 核心阅读顺序', '');
+      lines.push(renderDetailedRecordTable(records.slice(0, 18)), '');
+      lines.push('### 本章完整索引', '');
+      lines.push(renderCompactRecordTable(records, 1000), '');
+    }
+  }
+
+  lines.push('# 附录 A：全部 Shader 按原始热度序号排列', '');
+  lines.push(renderCompactRecordTable([...map.records].sort((a, b) => a.sequence - b.sequence), 1000), '');
+  return lines.join('\n');
+}
+
+function renderProgress(taxonomy: LearningTaxonomy, map: LearningMapFile): string {
+  const lines = [
+    '# Shader 学习分类进度',
+    '',
+    `生成时间：${map.generated_at}`,
+    '',
+    `- 总数：${map.total}`,
+    `- 人工阅读校正：${map.reviewed_count}`,
+    `- 已人工读到序号：${map.reviewed_until_sequence}`,
+    `- 自动分类待人工复核：${map.total - map.reviewed_count}`,
+    '',
+    '## 阶段统计',
+    '',
+    '| 阶段 | 样本数 | 人工校正 |',
+    '|---|---:|---:|',
+  ];
+
+  for (const stage of map.stages) lines.push(`| ${stage.title} | ${stage.count} | ${stage.reviewed_count} |`);
+  lines.push('', '## 章节统计', '', '| 章节 | 样本数 | 人工校正 |', '|---|---:|---:|');
+  for (const stage of taxonomy.stages) {
+    const stageStat = map.stages.find((item) => item.id === stage.id);
+    for (const chapter of stage.chapters) {
+      const stat = stageStat?.chapters.find((item) => item.id === `${stage.id}.${chapter.id}`);
+      lines.push(`| ${stage.title}/${chapter.title} | ${stat?.count ?? 0} | ${stat?.reviewed_count ?? 0} |`);
+    }
+  }
+
+  lines.push('', '## 下一轮人工阅读建议', '');
+  const nextRecords = map.records
+    .filter((record) => record.sequence > map.reviewed_until_sequence)
+    .sort((a, b) => a.sequence - b.sequence)
+    .slice(0, 40);
+  lines.push(renderCompactRecordTable(nextRecords, 40), '');
+  return lines.join('\n');
+}
+
+function renderDetailedRecordTable(records: LearningRecord[]): string {
+  const lines = ['| 序号 | Shader | 难度 | 角色 | 为什么读 | 文档 |', '|---:|---|---:|---|---|---|'];
+  for (const record of records) {
+    lines.push(`| ${record.sequence} | ${escapeCell(record.name)} / ${escapeCell(record.zh_subtitle)} | ${record.difficulty} | ${record.role} | ${escapeCell(record.why_learn)} | ${docLink(record)} |`);
+  }
+  return lines.join('\n');
+}
+
+function renderCompactRecordTable(records: LearningRecord[], limit: number): string {
+  const lines = ['| 序号 | Shader | 主章节 | 难度 | 角色 | 优先级 | 文档 |', '|---:|---|---|---:|---|---:|---|'];
+  for (const record of records.slice(0, limit)) {
+    lines.push(`| ${record.sequence} | ${escapeCell(record.name)} / ${escapeCell(record.zh_subtitle)} | ${escapeCell(record.primary_chapter_title)} | ${record.difficulty} | ${record.role} | ${record.priority} | ${docLink(record)} |`);
+  }
+  return lines.join('\n');
+}
+
+function readingAdviceFor(chapterPath: string): string {
+  if (chapterPath.startsWith('foundation.')) return '先看最终画面和 `mainImage`，再找坐标变换、mask、调色函数。不要急着读所有宏，先把每个像素如何变色讲清楚。';
+  if (chapterPath.startsWith('geometry.')) return '先找 ray setup 和求交函数，再看 `map` 或 traversal 如何返回距离/材质。读几何类 shader 时，把空间变换画出来比逐行抄公式更重要。';
+  if (chapterPath.startsWith('material.')) return '先固定几何，只观察材质函数：normal、shadow、Fresnel、BRDF、透明和后期。适合做 A/B 截图比较每个项打开前后的变化。';
+  if (chapterPath.startsWith('natural.')) return '先分清主体来自几何、噪声还是体积积分，再看光照和雾如何把效果读成自然现象。自然类 shader 的相机和调色通常也是算法的一部分。';
+  if (chapterPath.startsWith('systems.')) return '先画 pass 数据流：每个 buffer 存什么、读哪一帧、Image pass 如何显示。状态系统不要只看最终画面，要看初始化、更新、衰减和交互输入。';
+  return '先把 shader 拆成模块，再看作者如何压缩表达、安排镜头、隐藏瑕疵和组织完整效果。';
+}
+
+function renderStageStats(taxonomy: LearningTaxonomy, records: LearningRecord[]): LearningMapFile['stages'] {
+  return taxonomy.stages.map((stage) => {
+    const stageRecords = records.filter((record) => record.primary_stage === stage.id);
+    return {
+      id: stage.id,
+      title: stage.title,
+      count: stageRecords.length,
+      reviewed_count: stageRecords.filter((record) => record.review_status === 'manual_deep_read').length,
+      chapters: stage.chapters.map((chapter) => {
+        const path = `${stage.id}.${chapter.id}`;
+        const chapterRecords = records.filter((record) => record.primary_chapter === path);
+        return {
+          id: path,
+          title: chapter.title,
+          count: chapterRecords.length,
+          reviewed_count: chapterRecords.filter((record) => record.review_status === 'manual_deep_read').length,
+        };
+      }),
+    };
+  });
+}
+
+function flattenChapters(taxonomy: LearningTaxonomy): Map<string, TaxonomyChapter> {
+  const out = new Map<string, TaxonomyChapter>();
+  for (const stage of taxonomy.stages) {
+    for (const chapter of stage.chapters) out.set(`${stage.id}.${chapter.id}`, chapter);
+  }
+  return out;
+}
+
+function buildStageByChapter(taxonomy: LearningTaxonomy): Map<string, TaxonomyStage> {
+  const out = new Map<string, TaxonomyStage>();
+  for (const stage of taxonomy.stages) {
+    for (const chapter of stage.chapters) out.set(`${stage.id}.${chapter.id}`, stage);
+  }
+  return out;
+}
+
+function score(chapter: string, value: number, reason: string): ScoreSignal {
+  return { chapter, score: value, reason };
+}
+
+function groupBy<T>(items: T[], keyFor: (item: T) => string): Map<string, T[]> {
+  const out = new Map<string, T[]>();
+  for (const item of items) {
+    const key = keyFor(item);
+    const values = out.get(key) ?? [];
+    values.push(item);
+    out.set(key, values);
+  }
+  return out;
+}
+
+function compact(value: string, limit: number): string {
+  const text = value.replace(/\r/g, '').replace(/\s+/g, ' ').trim();
+  if (text.length <= limit) return text;
+  return `${text.slice(0, limit - 1)}…`;
+}
+
+function firstNonEmpty(...values: Array<string | undefined>): string {
+  return values.find((value) => value && value.trim())?.trim() ?? '';
+}
+
+function escapeCell(value: string): string {
+  return value.replace(/\|/g, '/').replace(/\r?\n/g, ' ');
+}
+
+function docLink(record: Pick<LearningRecord, 'document_path'>): string {
+  return `[doc](${record.document_path.replace(/^curation\/knowledge\//, '').replace(/^curation\//, '../curation/')})`;
+}
+
+function unique<T>(items: T[]): T[] {
+  return [...new Set(items)];
+}
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value));
+}
+
+async function readJson<T>(path: string): Promise<T> {
+  return JSON.parse(await readFile(path, 'utf8')) as T;
+}
+
+async function writeJson(path: string, value: unknown): Promise<void> {
+  await writeText(path, `${JSON.stringify(value, null, 2)}\n`);
+}
+
+async function writeText(path: string, value: string): Promise<void> {
+  await mkdir(dirname(path), { recursive: true });
+  await writeFile(path, value, 'utf8');
+}
+
+function repoRelative(path: string): string {
+  return path.replace(`${repoRoot}\\`, '').replace(/\\/g, '/');
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

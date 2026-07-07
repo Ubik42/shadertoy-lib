@@ -25,6 +25,14 @@ npm run taxonomy:build
         +--> generated/shader-taxonomy.json   # per-shader Chinese tree classification
         +--> generated/taxonomy-tree.json     # counted navigation tree
         +--> taxonomy-map.md                  # human taxonomy browser
+        |
+        v
+npm run learning:build
+        |
+        +--> generated/shader-learning-map.json  # per-shader learning chapter classification
+        +--> generated/shader-learning-map.jsonl # AI/RAG ingestion for learning routes
+        +--> shader-learning-book.md             # long-form Chinese teaching book
+        +--> learning-classification-progress.md # manual review progress and next batch
 ```
 
 ## Current State
@@ -44,12 +52,15 @@ npm run taxonomy:build
 - `generated/search-index.json`: weighted term index used by the local query command.
 - `generated/shader-taxonomy.json`: Chinese tree classification for main category and technique implementation, including runtime capability.
 - `generated/taxonomy-tree.json`: counted taxonomy nodes for front-end tree navigation.
+- `generated/shader-learning-map.jsonl`: one shader per line with learning stage, chapter, role, difficulty, and review status.
 - `npm run knowledge:query -- --q="raymarching tunnel" --limit=8`: retrieve compact context.
 - `npm run knowledge:query -- --topic=raymarching-sdf --limit=12 --json`: machine-readable topic slice.
 
 ## Human Entry Points
 
+- [Shader Learning Book](shader-learning-book.md): long-form teaching book that arranges all 1000 shaders by learning route.
 - [Learning Map](learning-map.md): staged route from shader basics to multi-pass systems.
+- [Learning Classification Progress](learning-classification-progress.md): manual review count and next batch to read.
 - [Taxonomy Map](taxonomy-map.md): Chinese tree view for browsing the 1000 shader corpus.
 - [AI Context Pack](ai-context-pack.md): compact guide for agents/tools consuming this knowledge base.
 - `topics/*.md`: topic pages with recommended entries and direct links back to deep-dive Markdown.
@@ -61,6 +72,7 @@ Run this after adding or editing deep-generated shader notes:
 ```powershell
 npm run knowledge:build
 npm run taxonomy:build
+npm run learning:build
 ```
 
 Run a quick local search:
