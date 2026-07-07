@@ -1,7 +1,7 @@
 # Optimization / Code Golf
 
 - Topic ID: `optimization-code-golf`
-- Indexed shaders: 127
+- Indexed shaders: 128
 - Query: `npm run knowledge:query -- --topic=optimization-code-golf --limit=12`
 
 ## Learning Use

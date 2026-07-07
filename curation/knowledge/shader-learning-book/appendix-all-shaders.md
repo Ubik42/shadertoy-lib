@@ -712,7 +712,7 @@
 | 706 | wave greek frieze 5 (animated) / 程序化水体或海面效果 | 2D 形状函数、mask 与抗锯齿 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/XtSBDK-wave_greek_frieze_5_animated_.md) |
 | 707 | Real time PBR Volumetric Clouds / 实时体积云学习案例 | 云、雾、烟与体积积分 | 4 | tutorial | 95 | [doc](../../deep-generated/shaders/MstBWs-Real_time_PBR_Volumetric_Clouds.md) |
 | 708 | Mike / 高质量的 SDF 角色建模案例 | SDF 基元、布尔组合与 Raymarching | 5 | reference | 94 | [doc](../../deep-generated/shaders/MsXGWr-Mike.md) |
-| 709 | Mandelbrot - smooth / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 2 | tutorial | 90 | [doc](../../deep-generated/shaders/4df3Rn-Mandelbrot_-_smooth.md) |
+| 709 | Mandelbrot - smooth / 用于讲解 Mandelbrot 平滑迭代计数的基础 shader | 空间重复、镜像、折叠与分形距离估计 | 2 | tutorial | 90 | [doc](../../deep-generated/shaders/4df3Rn-Mandelbrot_-_smooth.md) |
 | 710 | Gaussian Blur / 单 pass 视频高斯模糊示例 | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | tutorial | 92 | [doc](../../deep-generated/shaders/XdfGDH-Gaussian_Blur.md) |
 | 711 | 2D Vector Field Flow / 矢量场/速度场可视化工具 | 读 ShaderToy 工程、拆函数与调试 | 2 | tutorial | 91 | [doc](../../deep-generated/shaders/4s23DG-2D_Vector_Field_Flow.md) |
 | 712 | Repelling / 解析球体渲染和简易碰撞排斥案例 | 相机射线与解析几何求交 | 3 | core | 91 | [doc](../../deep-generated/shaders/XdjXWK-Repelling.md) |
@@ -730,7 +730,7 @@
 | 724 | Unstable Universe / 多 pass 后处理链条示例 | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | core | 92 | [doc](../../deep-generated/shaders/wtlfz8-Unstable_Universe.md) |
 | 725 | kbmarcher genuary14 2024 / 以程序几何为核心的三维 shader | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 2 | case-study | 85 | [doc](../../deep-generated/shaders/lcfXD8-kbmarcher_genuary14_2024.md) |
 | 726 | ValleyRace / 面向速度感的多 pass 程序场景 | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../../deep-generated/shaders/MlKGWK-ValleyRace.md) |
-| 727 | The Cave / 以程序几何为核心的三维 shader | 地形、山谷、沙漠与自然场景 | 3 | core | 88 | [doc](../../deep-generated/shaders/MsX3RH-The_Cave.md) |
+| 727 | The Cave / 程序洞穴 raymarch 与三平面纹理材质结合的 shader | 地形、山谷、沙漠与自然场景 | 3 | core | 88 | [doc](../../deep-generated/shaders/MsX3RH-The_Cave.md) |
 | 728 | Quadtree Truchet / 程序化自然地形或植被场景 | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 90 | [doc](../../deep-generated/shaders/4t3BW4-Quadtree_Truchet.md) |
 | 729 | Blurry Spheres / 紧凑的单 pass 景深示例 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/4scBW8-Blurry_Spheres.md) |
 | 730 | Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例 | 2D 形状函数、mask 与抗锯齿 | 2 | tutorial | 93 | [doc](../../deep-generated/shaders/4tc3DX-Glorious_Line_Algorithm.md) |
@@ -739,7 +739,7 @@
 | 733 | Warp Speed 2 / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/4tjSDt-Warp_Speed_2.md) |
 | 734 | Soap bubbles 2D / 绿色背景上的多层透明肥皂泡 | Hash、随机、噪声与 fBM | 3 | core | 90 | [doc](../../deep-generated/shaders/llsSDf-Soap_bubbles_2D.md) |
 | 735 | Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本 | 云、雾、烟与体积积分 | 3 | core | 90 | [doc](../../deep-generated/shaders/XlSSzV-Another_Cloudy_Tunnel_2.md) |
-| 736 | Snow (as shown in sweden) / Snow (as shown in sweden) 相关的程序... | 2D 形状函数、mask 与抗锯齿 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/Mdt3Df-Snow_as_shown_in_sweden_.md) |
+| 736 | Snow (as shown in sweden) / 无状态的 2D 多层降雪 shader | 2D 形状函数、mask 与抗锯齿 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/Mdt3Df-Snow_as_shown_in_sweden_.md) |
 | 737 | Triangulated Heightfield Trick / 针对规则高度场三角网格的 ray traversal 技巧演示 | 高度场追踪：海面、地形与单值表面 | 4 | tutorial | 95 | [doc](../../deep-generated/shaders/XlcBRX-Triangulated_Heightfield_Trick.md) |
 | 738 | Time Coordinates / Time Coordinates 相关的程序视觉效果 | 2D 形状函数、mask 与抗锯齿 | 2 | case-study | 85 | [doc](../../deep-generated/shaders/Xd2XWR-Time_Coordinates.md) |
 | 739 | Britney's Spaceship / video texture 驱动的分形飞船 raymarch... | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 91 | [doc](../../deep-generated/shaders/4tX3Rj-Britney_s_Spaceship.md) |
@@ -751,7 +751,7 @@
 | 745 | PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整... | PBR、BRDF、粗糙度与金属度 | 5 | reference | 98 | [doc](../../deep-generated/shaders/3tlBW7-PBR_IBL.md) |
 | 746 | One Way Trip / 太空、星云或天体视觉效果 | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 5 | reference | 91 | [doc](../../deep-generated/shaders/WlSSWV-One_Way_Trip.md) |
 | 747 | crumpledWave / 程序化水体或海面效果 | 水体与海面 | 1 | case-study | 82 | [doc](../../deep-generated/shaders/3ttSzr-crumpledWave.md) |
-| 748 | Outline #1: Voxel tunnel / 程序视觉效果与 shader 技法 | 体素、网格遍历与离散空间 | 2 | case-study | 87 | [doc](../../deep-generated/shaders/MscBRs-Outline_1_Voxel_tunnel.md) |
+| 748 | Outline #1: Voxel tunnel / live-coding 风格的体素隧道 shader | 体素、网格遍历与离散空间 | 2 | case-study | 87 | [doc](../../deep-generated/shaders/MscBRs-Outline_1_Voxel_tunnel.md) |
 | 749 | Protoplanet / 程序 crater 行星 | 星空、星云、行星与宇宙尺度 | 4 | core | 93 | [doc](../../deep-generated/shaders/XsGBDt-Protoplanet.md) |
 | 750 | Menger Sponge / 标准、清晰、可复用的 Menger Sponge raymar... | 空间重复、镜像、折叠与分形距离估计 | 3 | tutorial | 95 | [doc](../../deep-generated/shaders/4sX3Rn-Menger_Sponge.md) |
 | 751 | [SH16B] valley flight / 山谷飞行 raymarch | 地形、山谷、沙漠与自然场景 | 4 | core | 92 | [doc](../../deep-generated/shaders/XldGR7-_SH16B_valley_flight.md) |

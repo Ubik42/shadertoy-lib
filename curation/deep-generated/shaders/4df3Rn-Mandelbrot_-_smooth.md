@@ -8,68 +8,82 @@ source_url: https://www.shadertoy.com/view/4df3Rn
 local_folder: assets/love-top-1000/000141-4df3Rn-Mandelbrot_-_smooth
 thumbnail: assets/love-top-1000/000141-4df3Rn-Mandelbrot_-_smooth/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/4df3Rn-Mandelbrot_-_smooth.md
+deep_status: reviewed_visual_and_code_mandelbrot_smooth_iteration_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Mandelbrot - smooth 主要归入 fractal-form: 分形形体。
+缩略图是经典 Mandelbrot 集：主体区域为纯黑色，外部是蓝色渐变势场，边界周围有细密的白蓝发光枝状结构。黑色大 cardioid、圆形 bulb 和不断重复的小型分形结构都很清楚，说明它不是随意的抽象噪声，而是标准复平面迭代图。
 
-原始标签包括：2d, fractal, mandelbrot。
+这个 shader 的重点不是“画出 Mandelbrot”本身，而是比较普通迭代计数着色和平滑迭代计数着色。普通迭代计数会形成明显色带，因为每个像素只得到整数迭代次数；平滑计数把逃逸时的半径也纳入计算，让颜色在相邻迭代层之间连续过渡。缩略图里蓝色外场的柔和梯度和边界附近的细节正是这一点的视觉结果。
 
-原始描述线索：A zoom in the Mandelbrot set, that showcases the difference between the regular iteration count coloring and the smooth iteration count coloring. See here: [url]https://iquilezles.org/articles/msetsmooth/[/url]
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它适合放在“分形迭代基础”章节。学习者可以通过它理解三个基础问题：如何从屏幕坐标映射到复平面，如何判断点是否逃逸，如何把逃逸过程转成连续颜色。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+源码是单 Image pass。开头有作者的教育用途限制说明，并给出 smooth iteration count 的文章链接。核心函数 `mandelbrot(c)` 接收复平面坐标 `c`，返回一个用于着色的迭代值。
 
-主要技术归类为：fractal-iteration: fractal iteration / folding。
+函数先做两个快速内部测试：
 
-- GLSL 行数：92
-- GLSL 字节数：2912
-- 主要函数名：`mainImage`, `mandelbrot`
+- `256.0*c2*c2 - 96.0*c2 + 32.0*c.x - 3.0 < 0.0` 跳过主 cardioid 内部。
+- `16.0*(c2+2.0*c.x+1.0) - 1.0 < 0.0` 跳过 period-2 bulb 内部。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 3
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+这些点确定不会逃逸，所以直接返回 0，节省最多 512 次迭代。这个优化对 Mandelbrot 很典型：黑色集合内部区域很大，如果每个内部像素都跑满迭代，会浪费大量时间。
 
-Pass 结构如下：
+正式迭代是标准公式：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+```glsl
+z = vec2(z.x*z.x - z.y*z.y, 2.0*z.x*z.y) + c;
+```
+
+这里用 `vec2` 表示复数，`z.x*z.x - z.y*z.y` 是实部，`2*z.x*z.y` 是虚部。逃逸阈值使用 `B=256`，当 `dot(z,z) > B*B` 时停止。若跑满 512 次仍未逃逸，就认为在集合内部并返回 0。
+
+普通着色会直接使用整数 `n`。平滑着色使用：
+
+```glsl
+float sn = n - log2(log2(dot(z,z))) + 4.0;
+```
+
+直观理解是：同样在第 n 次逃逸的像素，逃逸半径更大说明它其实“逃得更快”，应该在颜色上更接近前一个层级；逃逸半径更小则更接近后一个层级。`log(log(|z|))` 把这个连续信息补回整数迭代之间。
+
+`al = smoothstep(-0.1, 0.0, sin(0.5*6.2831*iTime))` 会随时间在普通 `n` 和平滑 `sn` 之间切换。这个设计让作品本身成为对照实验：同一套 fractal，整数计数时会出现硬 band，平滑计数时颜色过渡更连续。
+
+`mainImage` 负责相机和颜色。`zoo = pow(0.62 + 0.38*cos(.07*time), 8.0)` 让画面在某个区域做周期性缩放；中心点固定在 `vec2(-.745,.186)` 附近，这是 Mandelbrot 常用的细节区域。颜色使用 cosine palette：
+
+```glsl
+0.5 + 0.5*cos(3.0 + l*0.15 + vec3(0.0,0.6,1.0))
+```
+
+`AA=2` 时会做 2x2 超采样，并给每个子样本一个很小的时间偏移，减少边界闪烁和走样。
 
 ## 重写简介
 
-Mandelbrot - smooth 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个用于讲解 Mandelbrot 平滑迭代计数的基础 shader。它先用 cardioid/bulb 测试跳过必然在集合内部的像素，再执行复数二次迭代判断逃逸；普通模式用整数迭代次数着色，平滑模式用逃逸半径修正出连续迭代值，并通过时间在两者之间切换。画面中的蓝色连续外场和发光边界展示了平滑着色如何减少 banding。
+
+在学习地图里，它是“分形为什么需要平滑着色”的标准入口。读完它以后，再看 Mandelbox、Kali set、IFS 或三维 fractal raymarch，会更容易理解“迭代次数不是只能当离散整数使用”。
+
+## 教学拆解
+
+建议按五步读：
+
+1. 先读屏幕坐标到 `c` 的映射。理解缩放、旋转和中心点如何决定观察的复平面区域。
+2. 再读内部跳过测试。它们不改变图像，只减少对黑色内部区域的无效迭代。
+3. 再读 `z = z*z + c`。这是所有 Mandelbrot 变体的核心递推。
+4. 再比较 `n` 和 `sn`。这是本 shader 的重点：整数逃逸层和平滑逃逸层的视觉差别。
+5. 最后读 cosine palette 和 AA。颜色和抗锯齿让数学结果变成可读图像。
+
+练习时可以把 `return mix(n, sn, al)` 改成只返回 `n`，观察色带；再只返回 `sn`，观察平滑边界；最后改变中心点和 zoom，寻找新的细节区域。
 
 ## 可复用技巧
 
-- 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。
+- Mandelbrot 内部可以先做 cardioid/bulb 快速测试，避免内部像素跑满迭代。
+- 平滑迭代计数能把离散 escape time 转成连续颜色参数。
+- cosine palette 很适合分形，因为它能把一个标量连续映射成周期色带。
+- 低倍超采样对分形边界特别有效，边界细节密集时比单点采样稳定。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000141-4df3Rn-Mandelbrot_-_smooth/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/4df3Rn-Mandelbrot_-_smooth.md`
-- Local folder: `assets/love-top-1000/000141-4df3Rn-Mandelbrot_-_smooth`
-- Thumbnail: `assets/love-top-1000/000141-4df3Rn-Mandelbrot_-_smooth/thumbnail.jpg`
+- 作者源码声明为教育用途限制，不能当作可自由复用的商业/非商业代码素材。
+- 这是 2D Mandelbrot 讲解案例，不涉及距离估计、orbit trap 或 3D fractal raymarch。
+- 平滑计数改善的是外部逃逸颜色，不会改变集合本身的数学边界。

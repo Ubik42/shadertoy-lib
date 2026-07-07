@@ -176,7 +176,7 @@
 | 956 | Haunted Forest / 自然景观场景，包含地形、天空或云层 | 地形、山谷、沙漠与自然场景 | 3 | core | 89 | [doc](../../deep-generated/shaders/4dl3z7-Haunted_Forest.md) |
 | 107 | Frozen wasteland / 寒冷荒原 raymarch 场景 | 地形、山谷、沙漠与自然场景 | 4 | core | 89 | [doc](../../deep-generated/shaders/Xls3D2-Frozen_wasteland.md) |
 | 913 | desert / 程序化自然地形或植被场景 | 地形、山谷、沙漠与自然场景 | 2 | core | 88 | [doc](../../deep-generated/shaders/ltcGDl-desert.md) |
-| 727 | The Cave / 以程序几何为核心的三维 shader | 地形、山谷、沙漠与自然场景 | 3 | core | 88 | [doc](../../deep-generated/shaders/MsX3RH-The_Cave.md) |
+| 727 | The Cave / 程序洞穴 raymarch 与三平面纹理材质结合的 shader | 地形、山谷、沙漠与自然场景 | 3 | core | 88 | [doc](../../deep-generated/shaders/MsX3RH-The_Cave.md) |
 | 37 | Sirenian Dawn / 程序化外星黎明地形 shader | 地形、山谷、沙漠与自然场景 | 4 | core | 88 | [doc](../../deep-generated/shaders/XsyGWV-Sirenian_Dawn.md) |
 
 ## 4.3 云、雾、烟与体积积分

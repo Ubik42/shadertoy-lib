@@ -82,7 +82,7 @@
 | 技术实现/程序信号/Hash_随机 | 35 |
 | 技术实现/程序信号/fBM_多层噪声 | 33 |
 | 技术实现/几何生成/SDF_Raymarching | 19 |
-| 技术实现/渲染与材质/法线_阴影_AO | 17 |
+| 技术实现/渲染与材质/法线_阴影_AO | 18 |
 | 技术实现/程序信号/Voronoi_Cellular | 15 |
 | 技术实现/程序信号/Domain Warping | 14 |
 | 技术实现/音视频与输入/纹理采样 | 14 |
@@ -1842,7 +1842,7 @@ Snowy 是一个程序化自然地形或植被场景。代码结构属于 single 
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 案例，优先级 84
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_simplex_noise_wave_contours_deep）
-- 技术标签：2D 形状函数、mask 与抗锯齿、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、音乐 FFT、抗锯齿、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

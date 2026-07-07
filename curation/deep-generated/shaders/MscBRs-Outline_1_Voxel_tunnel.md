@@ -8,68 +8,97 @@ source_url: https://www.shadertoy.com/view/MscBRs
 local_folder: assets/love-top-1000/000138-MscBRs-Outline_1_Voxel_tunnel
 thumbnail: assets/love-top-1000/000138-MscBRs-Outline_1_Voxel_tunnel/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/MscBRs-Outline_1_Voxel_tunnel.md
+deep_status: reviewed_visual_and_code_voxel_tunnel_dda_livecoding_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Outline #1: Voxel tunnel 主要归入 uncategorized: 未归类视觉效果。
+缩略图是高速穿越彩色体素隧道的画面。画面由大块红、粉、青、蓝色半透明方块组成，中心有强烈透视收缩，远处像一个不断延伸的方形通道。它不是平滑 SDF 隧道，而是明显的 voxel grid：边界呈块状、颜色按体素面变化，并带有雾化和 glow。
 
-原始标签包括：tunnel, voxel, livecoding, demoparty。
+这个 shader 来自 demoparty shader showdown 语境，作者说明它是在 25 分钟 live-coding 竞赛里写出的。它的教学价值不在代码多完整，而在非常紧凑地展示了 3D grid traversal / DDA 如何替代普通 sphere tracing，做出体素化 tunnel。
 
-原始描述线索：This was my shader for the shader showdown at Outline demoparty 2018 for the first round. Shader showdown is a live-coding competition where two participants are facing each other during 25 minutes. I was a little bit nervous, but it turned out well :-)
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它适合放在“体素遍历与网格 raycast”章节。对学习者来说，它能解释为什么 voxel shader 不一定要每步走一个距离场安全距离，而可以沿网格边界逐格前进。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+源码是单 Image pass，无外部媒体。作者注释里提到算法参考了社区实现，并声明为 Shadertoy 默认 CC-BY-NC-SA。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading。
+`path(t)` 定义隧道中心线：
 
-- GLSL 行数：110
-- GLSL 字节数：3046
-- 主要函数名：`de`, `mainImage`, `path`, `r2d`
+```glsl
+float a = sin(t*.2 + 1.5), b = sin(t*.2);
+return vec2(2.*a, a*b);
+```
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 1
-- sdfMentions: 1
-- lightingMentions: 0
-- derivativeMentions: 0
+相机 `ro` 和目标点 `ta` 都沿 z 方向高速前进，并把 xy 加上 `path(z)`，形成弯曲隧道。相机基向量由 `fwd/right/up` 组成，`rd.xy *= r2d(...)` 又加入一点滚转，让飞行更有动感。
 
-Pass 结构如下：
+距离函数 `de(p)` 先把点移动到当前路径中心：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+```glsl
+p.xy -= path(p.z);
+float d = -length(p.xy) + 4.;
+```
+
+这是一条 inverted cylinder tunnel：圆柱内部和外部的符号关系被用来判断隧道空间。随后代码再添加一个移动 octahedron：
+
+```glsl
+d = min(d, dot(p, normalize(sign(p))) - 1.);
+```
+
+这不是主结构，而是竞赛中后期加入的块状扰动。`g += .015 / (.01 + d*d)` 是经典 glow accumulation 变体；在这里它不只让边缘发光，还会给颜色 patchwork 和透明体素感提供能量。
+
+最关键的是主循环中的 3D DDA：
+
+```glsl
+vec3 p = floor(ro) + .5;
+vec3 drd = 1. / abs(rd);
+rd = sign(rd);
+vec3 side = drd * (rd * (p - ro) + .5);
+```
+
+`p` 是当前体素中心，`drd` 是沿每个轴跨过一个 voxel 需要的 ray 参数增量，`side` 是到下一个 x/y/z voxel 边界的距离。循环里不做 sphere tracing，而是：
+
+```glsl
+mask = step(side, side.yzx) * step(side, side.zxy);
+side += drd * mask;
+p += rd * mask;
+```
+
+`mask` 选出最近要跨过的轴，然后把 `p` 推进到相邻体素。每经过一个 voxel，就用 `de(p) < 0.` 测试这个体素中心是否进入隧道/物体场。这样 ray 是按网格格子走的，所以画面天然呈体素块状。
+
+着色也很简短：`mask` 决定当前命中的面方向，因此 `length(mask * vec3(1., .5, .75))` 给不同轴一个颜色权重；随后在蓝紫色之间混合，加上 `g*.4` glow、随 z 和时间变化的红色环，再用 `exp(-.001*t*t)` 做远处雾化。
 
 ## 重写简介
 
-Outline #1: Voxel tunnel 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 live-coding 风格的体素隧道 shader。它沿弯曲路径放置相机，用简短的距离函数定义 inverted cylinder tunnel 和移动 octahedron，但射线推进不是普通 sphere tracing，而是 3D DDA：从当前 voxel 中心开始，比较到 x/y/z 三个网格边界的距离，每次跨入最近的相邻 voxel，并用 `de(p)<0` 判断命中。体素面方向、glow accumulation、红色环和 fog 共同生成高速穿越的彩色块状隧道。
+
+在学习地图里，它是区分 SDF raymarch 和 voxel grid traversal 的好案例：两者都可以问 `de(p)`，但前进策略完全不同，视觉风格也完全不同。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `path` 和相机。弯曲路径决定 tunnel 的飞行方向。
+2. 再读 `de`。它提供 tunnel/octrahedron 的符号测试和 glow 累积。
+3. 再读 DDA 初始化：`floor(ro)+.5`、`drd`、`side` 分别代表当前体素、轴向步长和到边界距离。
+4. 再读 `mask`。这是 DDA 的核心：选择最近的轴，并跨入下一个 voxel。
+5. 再读 `if (de(p) < 0.) break`。这里说明命中测试发生在体素中心，而不是连续表面。
+6. 最后读颜色和 fog。面方向、glow、红环和距离雾负责把几何遍历变成 demoscene 画面。
+
+练习时可以把 sphere tracing 注释块恢复出来，对比同一个 `de` 在 sphere tracing 和 DDA 下的视觉差异；再关闭 `g`，观察 glow 对透明体素感的贡献；最后把 voxel 步长或循环次数调低，看块状隧道如何断裂。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
+- 3D DDA 适合 voxel、Minecraft 风格空间、栅格迷宫和体素隧道。
+- `mask = step(side, side.yzx) * step(side, side.zxy)` 是选择最近轴的紧凑写法。
+- 可以把连续距离函数用作 voxel occupancy test，让 SDF 形体呈现体素化外观。
+- 在 `de` 中累计 glow 能以很低成本增加能量感和透明层次。
+- 面方向 mask 可以直接转成颜色或法线，是体素着色的基础信号。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000138-MscBRs-Outline_1_Voxel_tunnel/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/MscBRs-Outline_1_Voxel_tunnel.md`
-- Local folder: `assets/love-top-1000/000138-MscBRs-Outline_1_Voxel_tunnel`
-- Thumbnail: `assets/love-top-1000/000138-MscBRs-Outline_1_Voxel_tunnel/thumbnail.jpg`
+- 作者标注为 CC-BY-NC-SA，复用需要保留非商用/署名/相同方式共享约束。
+- 这是 live-coding 作品，部分结构更偏效果优先，不是严谨体素引擎。
+- 命中测试在 voxel 中心进行，几何精度和连续 SDF 不同。
+- 颜色和 glow 很依赖经验参数，适合 demoscene 风格，不适合物理材质参考。

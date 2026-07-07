@@ -57,11 +57,11 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #728 Quadtree Truchet / 程序化自然地形或植被场景 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Quadtree Truchet 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、Vo… | [doc](../../../deep-generated/shaders/4t3BW4-Quadtree_Truchet.md) |
-| #709 Mandelbrot - smooth / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Mandelbrot - smooth 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测… | [doc](../../../deep-generated/shaders/4df3Rn-Mandelbrot_-_smooth.md) |
 | #950 Möbius balls / Möbius balls 是一个以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Möbius balls 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / f… | [doc](../../../deep-generated/shaders/ldl3zr-M_bius_balls.md) |
 | #758 [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | [Inércia 2022] Energetic Flyby 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal it… | [doc](../../../deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md) |
 | #857 Server Room / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Server Room 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedur… | [doc](../../../deep-generated/shaders/MdySzc-Server_Room.md) |
 | #880 fractal pulse / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | fractal pulse 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding… | [doc](../../../deep-generated/shaders/MlsfR4-fractal_pulse.md) |
+| #893 kaleidoscopic iterative function / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | kaleidoscopic iterative function 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal … | [doc](../../../deep-generated/shaders/MdKyRw-kaleidoscopic_iterative_function.md) |
 
 本章学习目标：学习少量公式如何通过坐标变换放大成复杂结构。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：已深读 79，结构化草稿 13，其他生成/未知 0
+- 整理质量：已深读 80，结构化草稿 12，其他生成/未知 0
 
 高频辅助技术：
 
@@ -589,7 +589,7 @@ Droste 效果核心是对屏幕坐标做 log -> fract scale -> exp，与场景�
 
 **对照阅读**
 
-#617 Lindenmayer Systems / 2D L-system 分形树 shader、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#132 Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...
+#617 Lindenmayer Systems / 2D L-system 分形树 shader、#709 Mandelbrot - smooth / 用于讲解 Mandelbrot 平滑迭代计数的基础 shader、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader
 
 **边界与注意**
 
@@ -1811,27 +1811,27 @@ Rhodium Fractalscape 是一个分形结构或迭代形体效果。代码结构�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000143-ltKGzc-Rhodium_Fractalscape/thumbnail.jpg
 
-### #709 Mandelbrot - smooth / 分形结构或迭代形体效果
+### #709 Mandelbrot - smooth / 用于讲解 Mandelbrot 平滑迭代计数的基础 shader
 
 - 原站：https://www.shadertoy.com/view/4df3Rn
 - 深读：[doc](../../../deep-generated/shaders/4df3Rn-Mandelbrot_-_smooth.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：2 / 教程，优先级 90
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mandelbrot_smooth_iteration_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Mandelbrot - smooth 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage、mandelbrot 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个用于讲解 Mandelbrot 平滑迭代计数的基础 shader。它先用 cardioid/bulb 测试跳过必然在集合内部的像素，再执行复数二次迭代判断逃逸；普通模式用整数迭代次数着色，平滑模式用逃逸半径修正出连续迭代值，并通过时间在两者之间切换。画面中的蓝色连续外场和发光边界展示了平滑着色如何减少 banding。 在学习地图里，它是“分形为什么需要平滑着色”的标准入口。读完它以后，再看 Mandelbox、Kali set、IFS 或三维 fractal raymarch，会更容易理解“迭代次数不是只能当离散整数使用”。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：fractal-iteration: fractal iteration / folding。 - GLSL 行数：92 - GLSL 字节数：2912 - 主要函数名：mainImage, mandelbrot - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、mandelbrot 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+源码是单 Image pass。开头有作者的教育用途限制说明，并给出 smooth iteration count 的文章链接。核心函数 mandelbrot(c) 接收复平面坐标 c，返回一个用于着色的迭代值。 函数先做两个快速内部测试： - 256.0*c2*c2 - 96.0*c2 + 32.0*c.x - 3.0 < 0.0 跳过主 cardioid 内部。 - 16.0*(c2+2.0*c.x+1.0) - 1.0 < 0.0 跳过 period-2 bulb 内部。 这些点确定不会逃逸，所以直接返回 0，节省最多 512 次迭代。这个优化对 Mandelbrot 很典型：黑色集合内部区域很大，如果每个内部像素都跑满迭代，会浪费大量时间。 正式迭代是标准公式： 这里用 vec2 表示复数，z.x*z.x - z.y*z.y 是实部，2*z.x*z.y 是虚部。逃逸阈值使用 B=256，当 dot(z,z) > B*B 时停止。若跑满 512 次仍未逃逸，就认为在集合内部并返回 0。 普通着色会直接使用整数 n。平滑着色使用： 直观理解是：同样在第 n 次逃逸的像素，逃逸半径更大说明它其实“逃得更快”，应该在颜色上更接近前一个层级；逃逸半径更小则更接近后一个层级。log(log(|z|)) 把这个连续信息补回整数迭代之间。 al = smoothstep(-0.1, 0.0, sin(0.5*6.2831*iTime)) 会随时间在普通 n 和平滑 sn 之间切换。这个设计让作品本身成为对照实验：同一套 fractal，整数计数时会出现硬 band，平滑计数时颜色过渡更连续。 mainImage 负责相机和…
 
 **独特亮点**
 
-保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；空间重复、镜像、折叠与分形距离估计：学习少量公式如何通过坐标变换放大成复杂结构。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/分形_空间折叠
+Mandelbrot 内部可以先做 cardioid/bulb 快速测试，避免内部像素跑满迭代。；平滑迭代计数能把离散 escape time 转成连续颜色参数。；cosine palette 很适合分形，因为它能把一个标量连续映射成周期色带。；低倍超采样对分形边界特别有效，边界细节密集时比单点采样稳定。
 
 **学习动作**
 
@@ -1841,17 +1841,13 @@ Mandelbrot - smooth 是一个分形结构或迭代形体效果。代码结构属
 
 **对照阅读**
 
-#132 Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#950 Möbius balls / Möbius balls 是一个以程序几何为核心的三维 shader、#818 Iterations - trigonometric / Iterations - trigonometric 相关的程...
+#617 Lindenmayer Systems / 2D L-system 分形树 shader、#132 Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000141-4df3Rn-Mandelbrot_-_smooth/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、mandelbrot 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 作者源码声明为教育用途限制，不能当作可自由复用的商业/非商业代码素材。
+- 这是 2D Mandelbrot 讲解案例，不涉及距离估计、orbit trap 或 3D fractal raymarch。
+- 平滑计数改善的是外部逃逸颜色，不会改变集合本身的数学边界。
 
 ### #728 Quadtree Truchet / 程序化自然地形或植被场景
 
@@ -2458,7 +2454,7 @@ Mandelbrot/Julia 不只能按迭代次数上色，也可以把最终 z 当作 pa
 
 **对照阅读**
 
-#617 Lindenmayer Systems / 2D L-system 分形树 shader、#695 Rhodium Fractalscape / 分形结构或迭代形体效果、#709 Mandelbrot - smooth / 分形结构或迭代形体效果、#103 Generators / 抽象科幻发生器场景
+#617 Lindenmayer Systems / 2D L-system 分形树 shader、#695 Rhodium Fractalscape / 分形结构或迭代形体效果、#103 Generators / 抽象科幻发生器场景、#64 Geodesic tiling / 基于二十面体折叠的球面测地线铺砖 shader
 
 **边界与注意**
 

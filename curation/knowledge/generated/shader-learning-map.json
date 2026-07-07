@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T14:17:50.185Z",
+  "generated_at": "2026-07-07T14:21:30.932Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -94574,10 +94574,15 @@
       ],
       "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
@@ -94610,6 +94615,26 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 14,
+            "reason": "技术是 2D SDF/线段距离"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
+          },
+          {
             "chapter": "foundation.coordinates-color",
             "score": 16,
             "reason": "基础 shader topic"
@@ -94623,26 +94648,6 @@
             "chapter": "natural.water-ocean",
             "score": 8,
             "reason": "水体/地形 topic"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 22,
-            "reason": "主分类是水体"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 14,
-            "reason": "文本强调水体"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 6,
-            "reason": "基础形状 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 8,
-            "reason": "图案几何 topic"
           }
         ],
         "manual_reasons": [
@@ -95343,16 +95348,17 @@
       "sequence": 709,
       "id": "4df3Rn",
       "name": "Mandelbrot - smooth",
-      "zh_subtitle": "分形结构或迭代形体效果",
+      "zh_subtitle": "用于讲解 Mandelbrot 平滑迭代计数的基础 shader",
       "author": "iq",
       "source_url": "https://www.shadertoy.com/view/4df3Rn",
       "document_path": "curation/deep-generated/shaders/4df3Rn-Mandelbrot_-_smooth.md",
       "likes": 141,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "fractal-folding",
-        "lighting-materials",
-        "texture-media"
+        "optimization-code-golf",
+        "visual-composition"
       ],
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
@@ -95369,12 +95375,12 @@
       "difficulty": 2,
       "role": "tutorial",
       "priority": 90,
-      "why_learn": "Mandelbrot - smooth 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。",
+      "why_learn": "一个用于讲解 Mandelbrot 平滑迭代计数的基础 shader。它先用 cardioid/bulb 测试跳过必然在集合内部的像素，再执行复数二次迭代判断逃逸；普通模式用整数迭代次数着色，平滑模式用逃逸半径修正出连续迭代值，并通过时间在两者之间切换。画面中的蓝色连续外场和发光边界展示了平滑着色如何减少 banding。 在学习地图里，它是“分形为什么需…",
       "key_takeaways": [
-        "保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。",
-        "空间重复、镜像、折叠与分形距离估计：学习少量公式如何通过坐标变换放大成复杂结构。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/分形_空间折叠"
+        "Mandelbrot 内部可以先做 cardioid/bulb 快速测试，避免内部像素跑满迭代。",
+        "平滑迭代计数能把离散 escape time 转成连续颜色参数。",
+        "cosine palette 很适合分形，因为它能把一个标量连续映射成周期色带。",
+        "低倍超采样对分形边界特别有效，边界细节密集时比单点采样稳定。"
       ],
       "prerequisites": [
         "坐标归一化",
@@ -95413,6 +95419,16 @@
             "reason": "技术是分形/折叠"
           },
           {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -95433,36 +95449,26 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
+            "chapter": "composition.performance-codegolf",
+            "score": 18,
+            "reason": "性能/短代码 topic"
           },
           {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 12,
-            "reason": "文本强调应用/UI/复刻"
+            "chapter": "composition.style-illustration",
+            "score": 8,
+            "reason": "构图风格 topic"
           },
           {
             "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
-            "reason": "光学材质 topic"
+            "reason": "完整作品 topic"
           }
         ],
         "manual_reasons": [
           "平滑 Mandelbrot 迭代基础",
           "mandelbrot 循环和 smooth escape coloring 是学习分形迭代、连续色带和复平面坐标的最小样本"
         ],
-        "summary_excerpt": "Mandelbrot - smooth 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个用于讲解 Mandelbrot 平滑迭代计数的基础 shader。它先用 cardioid/bulb 测试跳过必然在集合内部的像素，再执行复数二次迭代判断逃逸；普通模式用整数迭代次数着色，平滑模式用逃逸半径修正出连续迭代值，并通过时间在两者之间切换。画面中的蓝色连续外场和发光边界展示了平滑着色如何减少 banding。 在学习地图里，它是“分形为什么需要平滑着色”的标准入口。读完它以后，再看 Mandelbox、Kali set、IFS 或三维 fractal raymarch，会更容易理解“迭代次数不是只能当离散整数使用”。"
       }
     },
     {
@@ -97848,14 +97854,17 @@
       "sequence": 727,
       "id": "MsX3RH",
       "name": "The Cave",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "程序洞穴 raymarch 与三平面纹理材质结合的 shader",
       "author": "BoyC",
       "source_url": "https://www.shadertoy.com/view/MsX3RH",
       "document_path": "curation/deep-generated/shaders/MsX3RH-The_Cave.md",
       "likes": 140,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
+        "procedural-noise",
         "lighting-materials",
+        "patterns-geometry",
         "texture-media"
       ],
       "primary_chapter": "natural.terrain-landscape",
@@ -97875,12 +97884,12 @@
       "difficulty": 3,
       "role": "core",
       "priority": 88,
-      "why_learn": "The Cave 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、texture / media sampling。它还会采样 textu…",
+      "why_learn": "一个程序洞穴 raymarch 与三平面纹理材质结合的 shader。它用多条随 z 摆动的 2D tunnel field 叠加出洞穴网络，沿相机路径 raymarch 找到阈值边界，再用有限差分估计几何法线；表面材质通过三平面纹理和 normal map 混合获得粗糙岩壁细节，并用简单阴影和中心 wisp 增强穿行感。 在学习地图里，它是“如何让程序 …",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "把外部纹理/音频/视频等输入当作可替换资源层。",
-        "地形、山谷、沙漠与自然场景：学习大尺度地貌、地平线雾、植被假象、相机路径和构图。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "洞穴/隧道可以按 z 切片定义 2D 中心线场，再沿 z 方向推进相机。",
+        "固定步进 + 二分回退适合非标准距离场，尤其当函数不是严格 SDF 时。",
+        "Triplanar mapping 可以给无 UV 的 raymarch 表面贴上纹理。",
+        "正负坐标双采样能缓解某些重复纹理在投影边界的接缝。"
       ],
       "prerequisites": [
         "噪声/fBM",
@@ -97940,13 +97949,23 @@
           },
           {
             "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
             "score": 12,
             "reason": "技术是程序信号"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
           },
           {
             "chapter": "natural.terrain-landscape",
@@ -97957,23 +97976,13 @@
             "chapter": "systems.audio-interaction",
             "score": 18,
             "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
           }
         ],
         "manual_reasons": [
           "纹理辅助洞穴/隧道 raymarch",
           "Distance/Position3D/nmap 结合三张纹理做 normal map、triplanar 和阴影，是素材纹理增强程序洞穴的基础样本"
         ],
-        "summary_excerpt": "The Cave 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个程序洞穴 raymarch 与三平面纹理材质结合的 shader。它用多条随 z 摆动的 2D tunnel field 叠加出洞穴网络，沿相机路径 raymarch 找到阈值边界，再用有限差分估计几何法线；表面材质通过三平面纹理和 normal map 混合获得粗糙岩壁细节，并用简单阴影和中心 wisp 增强穿行感。 在学习地图里，它是“如何让程序 raymarch 场景有真实材质”的案例。洞穴几何本身并不复杂，关键是纹理投影、normal map、三平面混合和阴影如何让抽象场变成岩石空间。"
       }
     },
     {
@@ -98293,17 +98302,39 @@
         "做一个分层 2D 海报",
         "对比硬边和 fwidth 抗锯齿"
       ],
-      "visual_category": "主分类/抽象与图案/几何阵列",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/几何生成/2D SDF 图形",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/抗锯齿",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 14,
+            "reason": "技术是 2D SDF/线段距离"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 14,
+            "reason": "技术是 2D SDF/线段距离"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
+          },
           {
             "chapter": "material.postprocess-color",
             "score": 12,
@@ -98320,19 +98351,19 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "foundation.shaping-2d",
-            "score": 6,
-            "reason": "基础形状 topic"
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
           },
           {
-            "chapter": "foundation.shaping-2d",
-            "score": 10,
-            "reason": "主分类是图案几何"
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
           },
           {
-            "chapter": "foundation.shaping-2d",
-            "score": 22,
-            "reason": "文本强调 2D/形状"
+            "chapter": "systems.shader-app-game-ui",
+            "score": 12,
+            "reason": "文本强调应用/UI/复刻"
           },
           {
             "chapter": "geometry.sdf-primitives-composition",
@@ -98343,26 +98374,6 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 18,
             "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 7,
-            "reason": "UI/游戏 topic"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 12,
-            "reason": "文本强调应用/UI/复刻"
-          },
-          {
-            "chapter": "foundation.coordinates-color",
-            "score": 16,
-            "reason": "基础 shader topic"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
           }
         ],
         "manual_reasons": [
@@ -99060,16 +99071,16 @@
       "sequence": 736,
       "id": "Mdt3Df",
       "name": "Snow (as shown in sweden)",
-      "zh_subtitle": "Snow (as shown in sweden) 相关的程序...",
+      "zh_subtitle": "无状态的 2D 多层降雪 shader",
       "author": "Emil",
       "source_url": "https://www.shadertoy.com/view/Mdt3Df",
       "document_path": "curation/deep-generated/shaders/Mdt3Df-Snow_as_shown_in_sweden_.md",
       "likes": 139,
       "topics": [
         "shader-fundamentals",
-        "raymarching-sdf",
-        "lighting-materials",
-        "texture-media"
+        "procedural-noise",
+        "simulation-fluid",
+        "patterns-geometry"
       ],
       "primary_chapter": "foundation.shaping-2d",
       "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
@@ -99086,12 +99097,12 @@
       "difficulty": 1,
       "role": "case-study",
       "priority": 83,
-      "why_learn": "Snow (as shown in sweden) 是一个Snow (as shown in sweden) 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保…",
+      "why_learn": "一个无状态的 2D 多层降雪 shader。它用多组 cell grid 和 hash 在不同尺度上生成雪点，每个 cell 随时间整体下落并带有横向摆动；只有少量随机 cell 被激活成雪粒，雪粒亮度由到随机中心的距离衰减得到。多层不同 cellSize 和速度叠加后，形成近大远小、密度丰富的雪景。 在学习地图里，它适合作为“最小雪粒系统”的案例：不用 …",
       "key_takeaways": [
-        "保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。",
-        "2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声"
+        "无状态粒子可以由 cell hash 每帧重建，适合雪、星点、灰尘、火花等背景效果。",
+        "多个 cellSize 层叠能模拟视差和深度，不一定需要真实 3D。",
+        "用少量像素噪声叠在背景上，可以让空白天空不显得过于干净。",
+        "激活概率和距离衰减分开控制，便于独立调节雪量和雪粒大小。"
       ],
       "prerequisites": [
         "会打开 ShaderToy 代码",
@@ -99113,14 +99124,9 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
+            "chapter": "foundation.hash-random-noise",
             "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "reason": "程序噪声 topic"
           },
           {
             "chapter": "foundation.hash-random-noise",
@@ -99133,9 +99139,29 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 18,
+            "reason": "文本强调模拟系统"
+          },
+          {
+            "chapter": "foundation.reading-debugging",
+            "score": 20,
+            "reason": "文本说明是教程/参考"
+          },
+          {
             "chapter": "natural.terrain-landscape",
             "score": 20,
             "reason": "主分类是地形/植被"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
           },
           {
             "chapter": "foundation.coordinates-color",
@@ -99148,36 +99174,21 @@
             "reason": "文本强调多 pass/反馈"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
-          },
-          {
             "chapter": "foundation.shaping-2d",
             "score": 6,
             "reason": "基础形状 topic"
           },
           {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "geometry.ray-setup-intersections",
-            "score": 4,
-            "reason": "三维射线 topic"
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
           }
         ],
         "manual_reasons": [
           "极简视差雪粒子",
           "39 行单 pass 用多层循环和导数处理出下雪视差感，适合作为短代码天气/粒子观察样本"
         ],
-        "summary_excerpt": "Snow (as shown in sweden) 是一个Snow (as shown in sweden) 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个无状态的 2D 多层降雪 shader。它用多组 cell grid 和 hash 在不同尺度上生成雪点，每个 cell 随时间整体下落并带有横向摆动；只有少量随机 cell 被激活成雪粒，雪粒亮度由到随机中心的距离衰减得到。多层不同 cellSize 和速度叠加后，形成近大远小、密度丰富的雪景。 在学习地图里，它适合作为“最小雪粒系统”的案例：不用 buffer，不存粒子，只靠坐标量化、hash 和时间偏移就能生成持续运动的自然小效果。"
       }
     },
     {
@@ -100711,15 +100722,19 @@
       "sequence": 748,
       "id": "MscBRs",
       "name": "Outline #1: Voxel tunnel",
-      "zh_subtitle": "程序视觉效果与 shader 技法",
+      "zh_subtitle": "live-coding 风格的体素隧道 shader",
       "author": "lsdlive",
       "source_url": "https://www.shadertoy.com/view/MscBRs",
       "document_path": "curation/deep-generated/shaders/MscBRs-Outline_1_Voxel_tunnel.md",
       "likes": 138,
       "topics": [
         "raymarching-sdf",
+        "volumetric-clouds",
         "lighting-materials",
-        "texture-media"
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "visual-composition"
       ],
       "primary_chapter": "geometry.voxel-grid",
       "primary_chapter_title": "体素、网格遍历与离散空间",
@@ -100736,12 +100751,12 @@
       "difficulty": 2,
       "role": "case-study",
       "priority": 87,
-      "why_learn": "Outline #1: Voxel tunnel 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有…",
+      "why_learn": "一个 live-coding 风格的体素隧道 shader。它沿弯曲路径放置相机，用简短的距离函数定义 inverted cylinder tunnel 和移动 octahedron，但射线推进不是普通 sphere tracing，而是 3D DDA：从当前 voxel 中心开始，比较到 x/y/z 三个网格边界的距离，每次跨入最近的相邻 voxel，并…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "体素、网格遍历与离散空间：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/几何生成/体素_网格遍历"
+        "3D DDA 适合 voxel、Minecraft 风格空间、栅格迷宫和体素隧道。",
+        "mask = step(side, side.yzx) * step(side, side.zxy) 是选择最近轴的紧凑写法。",
+        "可以把连续距离函数用作 voxel occupancy test，让 SDF 形体呈现体素化外观。",
+        "在 de 中累计 glow 能以很低成本增加能量感和透明层次。"
       ],
       "prerequisites": [
         "坐标归一化",
@@ -100765,6 +100780,21 @@
       "evidence": {
         "score_signals": [
           {
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 10,
+            "reason": "主分类是图案几何"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
+          },
+          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -100775,14 +100805,14 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           },
           {
             "chapter": "geometry.voxel-grid",
@@ -100790,46 +100820,31 @@
             "reason": "技术是体素/网格遍历"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 10,
-            "reason": "主分类是图案几何"
-          },
-          {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
-          },
-          {
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
           },
           {
-            "chapter": "geometry.ray-setup-intersections",
-            "score": 4,
-            "reason": "三维射线 topic"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
           },
           {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 10,
+            "reason": "文本强调完整场景组织"
           }
         ],
         "manual_reasons": [
           "livecoding voxel tunnel",
           "de/path/r2d 组成短小体素隧道 raymarch，适合作为体素/隧道 livecoding 结构观察"
         ],
-        "summary_excerpt": "Outline #1: Voxel tunnel 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个 live-coding 风格的体素隧道 shader。它沿弯曲路径放置相机，用简短的距离函数定义 inverted cylinder tunnel 和移动 octahedron，但射线推进不是普通 sphere tracing，而是 3D DDA：从当前 voxel 中心开始，比较到 x/y/z 三个网格边界的距离，每次跨入最近的相邻 voxel，并用 de(p)<0 判断命中。体素面方向、glow accumulation、红色环和 fog 共同生成高速穿越的彩色块状隧道。 在学习地图里，它是区分 SDF raymarch 和 voxel grid traversal 的好案例：两者都可以问 de(p)，但前进策略完全不同，视觉风格也完全不同。"
       }
     },
     {
@@ -103088,14 +103103,30 @@
       ],
       "visual_category": "主分类/UI_游戏_教学/字体_文字",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/音视频与输入/纹理采样",
+        "技术实现/后处理/CRT_Glitch_扫描线",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
           {
             "chapter": "systems.shader-app-game-ui",
             "score": 7,
@@ -103140,21 +103171,6 @@
             "chapter": "composition.style-illustration",
             "score": 8,
             "reason": "构图风格 topic"
-          },
-          {
-            "chapter": "composition.style-illustration",
-            "score": 22,
-            "reason": "文本强调风格化"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
           }
         ],
         "manual_reasons": [

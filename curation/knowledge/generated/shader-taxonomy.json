@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T14:17:50.257Z",
+  "generated_at": "2026-07-07T14:21:30.980Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
   "counts": {
     "primary_visual": {
       "visual": 1000,
-      "visual.abstract-pattern": 152,
+      "visual.abstract-pattern": 151,
       "visual.abstract-pattern.fractal": 44,
-      "visual.abstract-pattern.geometry-array": 53,
+      "visual.abstract-pattern.geometry-array": 52,
       "visual.abstract-pattern.glow-neon-abstract": 4,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
       "visual.abstract-pattern.noise-texture": 19,
@@ -20,23 +20,23 @@
       "visual.cosmic-sci-fi.nebula": 49,
       "visual.cosmic-sci-fi.planet-moon": 3,
       "visual.cosmic-sci-fi.stars-galaxy": 23,
-      "visual.material-object": 210,
+      "visual.material-object": 211,
       "visual.material-object.architecture-city-interior": 86,
       "visual.material-object.glass-crystal-gem": 52,
       "visual.material-object.liquid-slime-gel": 8,
       "visual.material-object.mechanical-device": 27,
-      "visual.material-object.metal-pbr": 21,
+      "visual.material-object.metal-pbr": 22,
       "visual.material-object.wax-skin-sss": 16,
-      "visual.nature": 147,
+      "visual.nature": 145,
       "visual.nature.sky-atmosphere": 68,
       "visual.nature.sky-atmosphere.aurora": 5,
       "visual.nature.sky-atmosphere.cloud-sea": 53,
       "visual.nature.sky-atmosphere.fog-mist": 8,
       "visual.nature.sky-atmosphere.sunset": 2,
-      "visual.nature.terrain": 11,
-      "visual.nature.terrain.cave-rock-wall": 3,
+      "visual.nature.terrain": 9,
+      "visual.nature.terrain.cave-rock-wall": 2,
       "visual.nature.terrain.desert-wasteland": 3,
-      "visual.nature.terrain.snow-ice": 5,
+      "visual.nature.terrain.snow-ice": 4,
       "visual.nature.vegetation": 3,
       "visual.nature.vegetation.forest": 1,
       "visual.nature.vegetation.grass": 1,
@@ -44,8 +44,8 @@
       "visual.nature.water": 65,
       "visual.nature.water.ocean-sea": 60,
       "visual.nature.water.river-lake": 5,
-      "visual.organic-character": 116,
-      "visual.organic-character.cell-biological": 71,
+      "visual.organic-character": 117,
+      "visual.organic-character.cell-biological": 72,
       "visual.organic-character.creature-animal": 14,
       "visual.organic-character.human-face": 10,
       "visual.organic-character.skeleton-motion": 21,
@@ -56,52 +56,52 @@
       "visual.postprocess-media.crt-vhs-glitch": 8,
       "visual.postprocess-media.pixel-ascii-lofi": 16,
       "visual.postprocess-media.watercolor-sketch-stylization": 14,
-      "visual.ui-game-education": 172,
+      "visual.ui-game-education": 173,
       "visual.ui-game-education.font-text": 36,
       "visual.ui-game-education.game": 10,
       "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 4,
-      "visual.ui-game-education.tutorial-reference": 116
+      "visual.ui-game-education.tutorial-reference": 117
     },
     "all_paths": {
-      "technique": 9238,
-      "technique.geometry": 1259,
+      "technique": 9242,
+      "technique.geometry": 1258,
       "technique.geometry.analytic-intersection": 165,
       "technique.geometry.curve-segment": 140,
       "technique.geometry.heightfield": 83,
-      "technique.geometry.sdf-raymarching": 763,
+      "technique.geometry.sdf-raymarching": 762,
       "technique.geometry.two-d-sdf": 57,
       "technique.geometry.voxel-grid": 51,
-      "technique.media-input": 1297,
+      "technique.media-input": 1295,
       "technique.media-input.cubemap": 96,
       "technique.media-input.keyboard": 87,
       "technique.media-input.mic-webcam": 52,
       "technique.media-input.mouse": 246,
-      "technique.media-input.music-fft": 211,
+      "technique.media-input.music-fft": 210,
       "technique.media-input.sound-pass": 43,
       "technique.media-input.texture-sampling": 462,
-      "technique.media-input.video": 100,
-      "technique.postprocess": 853,
+      "technique.media-input.video": 99,
+      "technique.postprocess": 855,
       "technique.postprocess.antialiasing": 146,
-      "technique.postprocess.bloom-glow": 205,
-      "technique.postprocess.blur-gaussian-bokeh": 195,
+      "technique.postprocess.bloom-glow": 206,
+      "technique.postprocess.blur-gaussian-bokeh": 196,
       "technique.postprocess.chromatic-rgb-shift": 51,
       "technique.postprocess.crt-glitch-scanline": 35,
       "technique.postprocess.tonemapping": 221,
-      "technique.procedural-signal": 1425,
+      "technique.procedural-signal": 1424,
       "technique.procedural-signal.domain-warp": 41,
       "technique.procedural-signal.fbm": 204,
       "technique.procedural-signal.fractal-folding": 180,
-      "technique.procedural-signal.hash-random": 372,
-      "technique.procedural-signal.noise": 557,
+      "technique.procedural-signal.hash-random": 373,
+      "technique.procedural-signal.noise": 555,
       "technique.procedural-signal.voronoi-cellular": 71,
-      "technique.rendering-material": 1434,
-      "technique.rendering-material.normal-shadow-ao": 522,
+      "technique.rendering-material": 1438,
+      "technique.rendering-material.normal-shadow-ao": 523,
       "technique.rendering-material.path-tracing": 91,
       "technique.rendering-material.pbr-brdf": 63,
-      "technique.rendering-material.reflection-refraction-fresnel": 322,
+      "technique.rendering-material.reflection-refraction-fresnel": 323,
       "technique.rendering-material.subsurface-scattering": 54,
-      "technique.rendering-material.volumetric-rendering": 382,
+      "technique.rendering-material.volumetric-rendering": 384,
       "technique.runtime": 2154,
       "technique.runtime.audio-dependent": 136,
       "technique.runtime.complete-preview": 849,
@@ -112,18 +112,18 @@
       "technique.runtime.preview-issue": 46,
       "technique.runtime.visual-only": 75,
       "technique.runtime.volume-resource": 158,
-      "technique.state-simulation": 816,
+      "technique.state-simulation": 818,
       "technique.state-simulation.cellular-automata": 5,
       "technique.state-simulation.feedback-buffer": 215,
       "technique.state-simulation.fluid": 109,
       "technique.state-simulation.multi-pass": 291,
-      "technique.state-simulation.particles": 88,
+      "technique.state-simulation.particles": 89,
       "technique.state-simulation.reaction-diffusion": 10,
-      "technique.state-simulation.temporal-accumulation": 98,
+      "technique.state-simulation.temporal-accumulation": 99,
       "visual": 1000,
-      "visual.abstract-pattern": 152,
+      "visual.abstract-pattern": 151,
       "visual.abstract-pattern.fractal": 44,
-      "visual.abstract-pattern.geometry-array": 53,
+      "visual.abstract-pattern.geometry-array": 52,
       "visual.abstract-pattern.glow-neon-abstract": 4,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
       "visual.abstract-pattern.noise-texture": 19,
@@ -134,23 +134,23 @@
       "visual.cosmic-sci-fi.nebula": 49,
       "visual.cosmic-sci-fi.planet-moon": 3,
       "visual.cosmic-sci-fi.stars-galaxy": 23,
-      "visual.material-object": 210,
+      "visual.material-object": 211,
       "visual.material-object.architecture-city-interior": 86,
       "visual.material-object.glass-crystal-gem": 52,
       "visual.material-object.liquid-slime-gel": 8,
       "visual.material-object.mechanical-device": 27,
-      "visual.material-object.metal-pbr": 21,
+      "visual.material-object.metal-pbr": 22,
       "visual.material-object.wax-skin-sss": 16,
-      "visual.nature": 147,
+      "visual.nature": 145,
       "visual.nature.sky-atmosphere": 68,
       "visual.nature.sky-atmosphere.aurora": 5,
       "visual.nature.sky-atmosphere.cloud-sea": 53,
       "visual.nature.sky-atmosphere.fog-mist": 8,
       "visual.nature.sky-atmosphere.sunset": 2,
-      "visual.nature.terrain": 11,
-      "visual.nature.terrain.cave-rock-wall": 3,
+      "visual.nature.terrain": 9,
+      "visual.nature.terrain.cave-rock-wall": 2,
       "visual.nature.terrain.desert-wasteland": 3,
-      "visual.nature.terrain.snow-ice": 5,
+      "visual.nature.terrain.snow-ice": 4,
       "visual.nature.vegetation": 3,
       "visual.nature.vegetation.forest": 1,
       "visual.nature.vegetation.grass": 1,
@@ -158,8 +158,8 @@
       "visual.nature.water": 65,
       "visual.nature.water.ocean-sea": 60,
       "visual.nature.water.river-lake": 5,
-      "visual.organic-character": 116,
-      "visual.organic-character.cell-biological": 71,
+      "visual.organic-character": 117,
+      "visual.organic-character.cell-biological": 72,
       "visual.organic-character.creature-animal": 14,
       "visual.organic-character.human-face": 10,
       "visual.organic-character.skeleton-motion": 21,
@@ -170,12 +170,12 @@
       "visual.postprocess-media.crt-vhs-glitch": 8,
       "visual.postprocess-media.pixel-ascii-lofi": 16,
       "visual.postprocess-media.watercolor-sketch-stylization": 14,
-      "visual.ui-game-education": 172,
+      "visual.ui-game-education": 173,
       "visual.ui-game-education.font-text": 36,
       "visual.ui-game-education.game": 10,
       "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 4,
-      "visual.ui-game-education.tutorial-reference": 116
+      "visual.ui-game-education.tutorial-reference": 117
     }
   },
   "records": [
@@ -61927,7 +61927,7 @@
     {
       "id": "4df3Rn",
       "name": "Mandelbrot - smooth",
-      "zh_subtitle": "分形结构或迭代形体效果",
+      "zh_subtitle": "用于讲解 Mandelbrot 平滑迭代计数的基础 shader",
       "author": "iq",
       "likes": 141,
       "sequence": 709,
@@ -61937,18 +61937,21 @@
       "primary_visual_label_path": "主分类/抽象与图案/分形",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
+        "technique.postprocess.antialiasing",
         "technique.procedural-signal.fractal-folding",
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
+        "technique.postprocess.antialiasing",
         "technique.procedural-signal.fractal-folding",
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
@@ -61963,13 +61966,15 @@
           "topic:fractal-folding",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
+          "antialias|AA|FXAA|抗锯齿",
           "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "fractal-folding",
-          "lighting-materials",
-          "texture-media"
+          "optimization-code-golf",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "2d",
@@ -61981,7 +61986,7 @@
         },
         "input_types": {},
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_mandelbrot_smooth_iteration_deep"
       }
     },
     {
@@ -63637,67 +63642,62 @@
     {
       "id": "MsX3RH",
       "name": "The Cave",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "程序洞穴 raymarch 与三平面纹理材质结合的 shader",
       "author": "BoyC",
       "likes": 140,
       "sequence": 727,
       "source_url": "https://www.shadertoy.com/view/MsX3RH",
       "document_path": "curation/deep-generated/shaders/MsX3RH-The_Cave.md",
-      "primary_visual_path": "visual.nature.terrain.cave-rock-wall",
-      "primary_visual_label_path": "主分类/自然与环境/地形/洞穴_岩壁",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
-        "technique.media-input.video",
-        "technique.postprocess.antialiasing",
-        "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
+        "technique.rendering-material.reflection-refraction-fresnel",
+        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
-        "技术实现/后处理/抗锯齿",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
-        "technique.media-input.video",
-        "technique.postprocess.antialiasing",
-        "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
+        "technique.rendering-material.reflection-refraction-fresnel",
+        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.nature.terrain.cave-rock-wall"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.68,
+      "confidence": 0.79,
       "evidence": {
-        "visual_score": 16,
+        "visual_score": 24,
         "matched_terms": [
-          "洞穴|岩壁|石壁|cave|rock wall|paroi|cliff",
+          "金属|金属感|metal|metallic|gold|silver",
+          "input:texture",
+          "texture (|textureLod|纹理采样|贴图",
+          "reflection|refraction|fresnel|reflect|refract|反射|折射",
+          "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "input:texture",
-          "topic:texture-media",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "topic:lighting-materials",
-          "music|FFT|spectrum|音频|频谱",
-          "video|视频",
-          "antialias|AA|FXAA|抗锯齿",
-          "noise|simplex|perlin|value noise|噪声"
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
+          "procedural-noise",
           "lighting-materials",
+          "patterns-geometry",
           "texture-media"
         ],
         "shadertoy_tags": [
@@ -63715,7 +63715,7 @@
           "texture": 3
         },
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_triplanar_cave_raymarch_texture_deep"
       }
     },
     {
@@ -64408,44 +64408,53 @@
     {
       "id": "Mdt3Df",
       "name": "Snow (as shown in sweden)",
-      "zh_subtitle": "Snow (as shown in sweden) 相关的程序...",
+      "zh_subtitle": "无状态的 2D 多层降雪 shader",
       "author": "Emil",
       "likes": 139,
       "sequence": 736,
       "source_url": "https://www.shadertoy.com/view/Mdt3Df",
       "document_path": "curation/deep-generated/shaders/Mdt3Df-Snow_as_shown_in_sweden_.md",
-      "primary_visual_path": "visual.nature.terrain.snow-ice",
-      "primary_visual_label_path": "主分类/自然与环境/地形/雪地_冰面",
+      "primary_visual_path": "visual.organic-character.cell-biological",
+      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
       "secondary_paths": [
-        "technique.geometry.sdf-raymarching",
-        "technique.procedural-signal.noise",
-        "technique.runtime.complete-preview"
-      ],
-      "secondary_label_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/运行能力/可完整预览"
-      ],
-      "all_paths": [
-        "technique.geometry.sdf-raymarching",
+        "technique.postprocess.blur-gaussian-bokeh",
+        "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
-        "visual.nature.terrain.snow-ice"
+        "technique.state-simulation.particles"
       ],
-      "confidence": 0.71,
+      "secondary_label_paths": [
+        "技术实现/后处理/Blur_Gaussian_Bokeh",
+        "技术实现/程序信号/Hash_随机",
+        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/粒子系统"
+      ],
+      "all_paths": [
+        "technique.postprocess.blur-gaussian-bokeh",
+        "technique.procedural-signal.hash-random",
+        "technique.procedural-signal.noise",
+        "technique.runtime.complete-preview",
+        "technique.state-simulation.particles",
+        "visual.organic-character.cell-biological"
+      ],
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 42,
         "matched_terms": [
-          "雪地|冰面|冰雪|snow|snowy|ice|icy",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf",
-          "noise|simplex|perlin|value noise|噪声"
+          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "particle|particles|粒子",
+          "topic:simulation-fluid",
+          "hash|random|rand (|随机",
+          "topic:procedural-noise",
+          "noise|simplex|perlin|value noise|噪声",
+          "blur|gaussian|bokeh|dof|模糊|散景|景深"
         ],
         "topics": [
           "shader-fundamentals",
-          "raymarching-sdf",
-          "lighting-materials",
-          "texture-media"
+          "procedural-noise",
+          "simulation-fluid",
+          "patterns-geometry"
         ],
         "shadertoy_tags": [
           "2d",
@@ -64457,7 +64466,7 @@
         },
         "input_types": {},
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_parallax_snow_particles_deep"
       }
     },
     {
@@ -65505,47 +65514,66 @@
     {
       "id": "MscBRs",
       "name": "Outline #1: Voxel tunnel",
-      "zh_subtitle": "程序视觉效果与 shader 技法",
+      "zh_subtitle": "live-coding 风格的体素隧道 shader",
       "author": "lsdlive",
       "likes": 138,
       "sequence": 748,
       "source_url": "https://www.shadertoy.com/view/MscBRs",
       "document_path": "curation/deep-generated/shaders/MscBRs-Outline_1_Voxel_tunnel.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.voxel-grid",
-        "technique.procedural-signal.noise",
-        "technique.runtime.complete-preview"
+        "technique.postprocess.bloom-glow",
+        "technique.rendering-material.normal-shadow-ao",
+        "technique.rendering-material.volumetric-rendering",
+        "technique.runtime.complete-preview",
+        "technique.state-simulation.temporal-accumulation"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/体素_网格遍历",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/后处理/Bloom_Glow",
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/时间累积"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.voxel-grid",
-        "technique.procedural-signal.noise",
+        "technique.postprocess.bloom-glow",
+        "technique.rendering-material.normal-shadow-ao",
+        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.abstract-pattern.geometry-array"
+        "technique.state-simulation.temporal-accumulation",
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.65,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 14,
+        "visual_score": 36,
         "matched_terms": [
-          "几何阵列|几何|geometry|lattice|grid|array|polyhedron|primitive",
+          "教程|课件|技法图鉴|函数|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
+          "topic:volumetric-clouds",
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
+          "temporal|accumulat|reproject|iFrame|时间累积",
+          "topic:multi-pass-feedback",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "topic:lighting-materials",
           "voxel|DDA|grid traversal|体素|网格遍历",
-          "noise|simplex|perlin|value noise|噪声"
+          "bloom|glow|辉光|光晕"
         ],
         "topics": [
           "raymarching-sdf",
+          "volumetric-clouds",
           "lighting-materials",
-          "texture-media"
+          "multi-pass-feedback",
+          "patterns-geometry",
+          "space-energy",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "demoparty",
@@ -65558,7 +65586,7 @@
         },
         "input_types": {},
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_voxel_tunnel_dda_livecoding_deep"
       }
     },
     {

@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：已深读 47，结构化草稿 11，其他生成/未知 0
+- 整理质量：已深读 48，结构化草稿 10，其他生成/未知 0
 
 高频辅助技术：
 
@@ -79,12 +79,12 @@
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 57 |
 | 技术实现/几何生成/SDF_Raymarching | 38 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 26 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 25 |
 | 技术实现/后处理/抗锯齿 | 19 |
 | 技术实现/渲染与材质/法线_阴影_AO | 16 |
-| 技术实现/音视频与输入/纹理采样 | 15 |
+| 技术实现/音视频与输入/纹理采样 | 16 |
 | 技术实现/程序信号/Hash_随机 | 14 |
-| 技术实现/几何生成/曲线_线段距离 | 13 |
+| 技术实现/几何生成/曲线_线段距离 | 14 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 10 |
 | 技术实现/运行能力/依赖外部媒体 | 10 |
 | 技术实现/音视频与输入/鼠标 | 9 |
@@ -122,7 +122,7 @@
 
 ### 读 ShaderToy 工程、拆函数与调试（5）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -187,7 +187,7 @@
 | #292 rosace 3c / 短代码极坐标花结 shader | 2 | 案例 | ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体。；K.x/K.y*a 是生成不同闭合花结/绕数的紧凑方式。；极坐标 ribbon 只需比较半径和 sin(ang… |
 | #587 tiles, interesting patterns / 短小的旋转 tile pattern shader | 1 | 案例 | fract 和 floor 同时使用，可分别获得 tile 内形状和 tile 级相位。；用 tile id 到中心的距离驱动 sin，相位会形成径向传播。；对 RGB 使用不同… |
 | #706 wave greek frieze 5 (animated) / 程序化水体或海面效果 | 2 | 案例 | 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。；技… |
-| #736 Snow (as shown in sweden) / Snow (as shown in sweden) 相关的程序... | 1 | 案例 | 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。；技… |
+| #736 Snow (as shown in sweden) / 无状态的 2D 多层降雪 shader | 1 | 案例 | 无状态粒子可以由 cell hash 每帧重建，适合雪、星点、灰尘、火花等背景效果。；多个 cellSize 层叠能模拟视差和深度，不一定需要真实 3D。；用少量像素噪声叠在背景… |
 
 ### 相机射线与解析几何求交（2）
 
@@ -452,7 +452,7 @@
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 93
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_glorious_line_sdf_cc0_deep）
-- 技术标签：读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、抗锯齿、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：读 ShaderToy 工程、拆函数与调试、曲线_线段距离、SDF_Raymarching、2D SDF 图形、纹理采样、抗锯齿、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1744,7 +1744,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 
 **对照阅读**
 
-#587 tiles, interesting patterns / 短小的旋转 tile pattern shader、#706 wave greek frieze 5 (animated) / 程序化水体或海面效果、#736 Snow (as shown in sweden) / Snow (as shown in sweden) 相关的程序...、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡
+#587 tiles, interesting patterns / 短小的旋转 tile pattern shader、#706 wave greek frieze 5 (animated) / 程序化水体或海面效果、#736 Snow (as shown in sweden) / 无状态的 2D 多层降雪 shader、#400 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡
 
 **边界与注意**
 
@@ -1895,7 +1895,7 @@ fract 和 floor 同时使用，可分别获得 tile 内形状和 tile 级相位�
 
 **对照阅读**
 
-#141 Discoteq 2 / 18 行的极简发光线条 shader、#292 rosace 3c / 短代码极坐标花结 shader、#364 Pretty Hip / 极简 2D 菱形方格动效、#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...
+#141 Discoteq 2 / 18 行的极简发光线条 shader、#292 rosace 3c / 短代码极坐标花结 shader、#736 Snow (as shown in sweden) / 无状态的 2D 多层降雪 shader、#364 Pretty Hip / 极简 2D 菱形方格动效
 
 **边界与注意**
 
@@ -2372,27 +2372,27 @@ Deform - square tunnel 是一个Deform - square tunnel 相关的程序视觉效�
 - 作品依赖观看距离、屏幕尺寸和全屏模式。
 - 它是感知检测工具，不是通用视觉特效。
 
-### #736 Snow (as shown in sweden) / Snow (as shown in sweden) 相关的程序...
+### #736 Snow (as shown in sweden) / 无状态的 2D 多层降雪 shader
 
 - 原站：https://www.shadertoy.com/view/Mdt3Df
 - 深读：[doc](../../../deep-generated/shaders/Mdt3Df-Snow_as_shown_in_sweden_.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 83
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_parallax_snow_particles_deep）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、云、雾、烟与体积积分、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Snow (as shown in sweden) 是一个Snow (as shown in sweden) 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个无状态的 2D 多层降雪 shader。它用多组 cell grid 和 hash 在不同尺度上生成雪点，每个 cell 随时间整体下落并带有横向摆动；只有少量随机 cell 被激活成雪粒，雪粒亮度由到随机中心的距离衰减得到。多层不同 cellSize 和速度叠加后，形成近大远小、密度丰富的雪景。 在学习地图里，它适合作为“最小雪粒系统”的案例：不用 buffer，不存粒子，只靠坐标量化、hash 和时间偏移就能生成持续运动的自然小效果。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：basic-fragment-shader: 基础片元着色。 - GLSL 行数：39 - GLSL 字节数：1850 - 主要函数名：mainImage - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 2 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+源码只有一个 mainImage。背景先由两个量构成： - gradient = (1.0 - fragCoord.y / iResolution.x) * 0.4 给画面加入从上到下的蓝色渐变。 - random = fract(sin(dot(fragCoord.xy,...))*43758.5453) 给每个像素一点噪声颗粒。 雪粒来自双层循环： 可以把 k 理解成随机种子层，把 i 理解成尺度层。cellSize = 2.0 + float(i)*3.0 让不同层使用不同网格密度：小 cellSize 的格子大，雪粒更稀更大；大 cellSize 的格子小，雪粒更密更细。 每层的 uv 会随时间向下移动，并带有水平摆动： 这里的 1.0/float(i) 让不同尺度层下落速度不同，形成近远层差异。代码里 i=0 时会出现除以 0 的风险，但在很多 GLSL 实现中实际视觉仍能跑；移植时应从 1 开始或单独处理。 uvStep = ceil(uv*cellSize - vec2(0.5))/cellSize 把连续坐标量化到网格中心。随后用两组 sin-dot hash 为每个 cell 生成随机 x/y 偏移，让雪点不在网格中心。randomMagnitude1/2 又随时间轻微变化，让雪点形状或位置产生抖动。 距离项： 决定当前像素离该雪点中心有多远。omiVal < 0.08 表示只有少量 cell 真正生成雪粒，否则画面会被填满。雪粒亮度 newd 使用 clamp(1.9 - d * ... , 0, 1) 形成从中心向外衰减的 blob，并受随机 x 和 cellSize 影响大小。 最终输出是 …
 
 **独特亮点**
 
-保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/Value_Perlin_Simplex 噪声
+无状态粒子可以由 cell hash 每帧重建，适合雪、星点、灰尘、火花等背景效果。；多个 cellSize 层叠能模拟视差和深度，不一定需要真实 3D。；用少量像素噪声叠在背景上，可以让空白天空不显得过于干净。；激活概率和距离衰减分开控制，便于独立调节雪量和雪粒大小。
 
 **学习动作**
 
@@ -2402,17 +2402,13 @@ Snow (as shown in sweden) 是一个Snow (as shown in sweden) 相关的程序视�
 
 **对照阅读**
 
-#706 wave greek frieze 5 (animated) / 程序化水体或海面效果、#292 rosace 3c / 短代码极坐标花结 shader、#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#738 Time Coordinates / Time Coordinates 相关的程序视觉效果
+#292 rosace 3c / 短代码极坐标花结 shader、#587 tiles, interesting patterns / 短小的旋转 tile pattern shader、#706 wave greek frieze 5 (animated) / 程序化水体或海面效果、#486 cube wave 3 / 极简的线框立方体波
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000139-Mdt3Df-Snow_as_shown_in_sweden_/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 源码里 1.0/float(i) 在 i=0 时有除零风险，移植时需要修正。
+- 作者自己也提到运动和形状还不够真实，雪点偏对称 blob。
+- 没有风场、景深、地面遮挡或真实粒子生命周期。
 
 ### #959 Light Circles / 太空、星云或天体视觉效果
 

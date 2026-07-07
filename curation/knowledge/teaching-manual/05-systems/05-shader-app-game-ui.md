@@ -77,14 +77,14 @@
 
 | 技术路径 | 数量 |
 |---|---:|
-| 技术实现/几何生成/SDF_Raymarching | 41 |
+| 技术实现/几何生成/SDF_Raymarching | 40 |
 | 技术实现/运行能力/依赖外部媒体 | 39 |
 | 技术实现/运行能力/可完整预览 | 37 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 35 |
-| 技术实现/音视频与输入/纹理采样 | 32 |
+| 技术实现/音视频与输入/纹理采样 | 33 |
 | 技术实现/状态与模拟/多 Pass 管线 | 29 |
 | 技术实现/音视频与输入/鼠标 | 26 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 25 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 24 |
 | 技术实现/状态与模拟/反馈 Buffer | 23 |
 | 技术实现/音视频与输入/键盘 | 21 |
 | 技术实现/音视频与输入/音乐 FFT | 17 |
@@ -1206,7 +1206,7 @@ HUD 可以拆成许多小型 SDF UI 函数，再由 overlay 函数统一合成�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 教程，优先级 92
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_bitpacked_font_8x12_deep）
-- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、读 ShaderToy 工程、拆函数与调试、纹理采样、CRT_Glitch_扫描线、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

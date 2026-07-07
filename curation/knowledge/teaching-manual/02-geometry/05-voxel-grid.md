@@ -59,7 +59,6 @@
 | #946 Sparse grid marching / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Sparse grid marching 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural no… | [doc](../../../deep-generated/shaders/XlfGDs-Sparse_grid_marching.md) |
 | #157 Hybrid SDF-Voxel Traversal / 混合 SDF 与体素 DDA 的遍历实验 | 生成记录，待确认深度（reviewed_code_preview_failed） | 一个混合 SDF 与体素 DDA 的遍历实验：远离表面时用 sphere tracing 快速推进，接近表面后切换到体素格遍历，并在命中后用三平面贴图、生物群落混合、水面反射和雾完成地形着色。本地预览目前缺少对其 volume 通道的兼容… | [doc](../../../deep-generated/shaders/dtVSzw-Hybrid_SDF-Voxel_Traversal.md) |
 | #797 Voxel Corridor / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Voxel Corridor 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance fiel… | [doc](../../../deep-generated/shaders/MdVSDh-Voxel_Corridor.md) |
-| #748 Outline #1: Voxel tunnel / 程序视觉效果与 shader 技法 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Outline #1: Voxel tunnel 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / dis… | [doc](../../../deep-generated/shaders/MscBRs-Outline_1_Voxel_tunnel.md) |
 
 本章学习目标：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
 
@@ -69,7 +68,7 @@
 - 难度范围：2-5
 - 角色结构：参考 10，核心 9，进阶 4，教程 3，案例 1
 - 预览能力：完整可预览 25，视觉可预览 2
-- 整理质量：已深读 23，结构化草稿 3，其他生成/未知 1
+- 整理质量：已深读 24，结构化草稿 2，其他生成/未知 1
 
 高频辅助技术：
 
@@ -820,7 +819,7 @@ DDA 的状态核心是当前格子、每轴步长、每轴到边界距离和步�
 
 **对照阅读**
 
-#194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#793 Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin...、#238 Grid of Cylinders / 用 2D regular grid 作为加速结构的无限圆柱地形...、#748 Outline #1: Voxel tunnel / 程序视觉效果与 shader 技法
+#194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#793 Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin...、#238 Grid of Cylinders / 用 2D regular grid 作为加速结构的无限圆柱地形...、#839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr...
 
 **边界与注意**
 
@@ -1102,27 +1101,27 @@ Voxel Corridor 是一个以程序几何为核心的三维 shader。代码结构�
 - 音频影响主要在高度/节奏，不是完整音乐分析。
 - 方块材质和布局依赖固定 hash 规则。
 
-### #748 Outline 1: Voxel tunnel / 程序视觉效果与 shader 技法
+### #748 Outline 1: Voxel tunnel / live-coding 风格的体素隧道 shader
 
 - 原站：https://www.shadertoy.com/view/MscBRs
 - 深读：[doc](../../../deep-generated/shaders/MscBRs-Outline_1_Voxel_tunnel.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：2 / 案例，优先级 87
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_voxel_tunnel_dda_livecoding_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、体素_网格遍历、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Outline #1: Voxel tunnel 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 de、mainImage、path、r2d 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个 live-coding 风格的体素隧道 shader。它沿弯曲路径放置相机，用简短的距离函数定义 inverted cylinder tunnel 和移动 octahedron，但射线推进不是普通 sphere tracing，而是 3D DDA：从当前 voxel 中心开始，比较到 x/y/z 三个网格边界的距离，每次跨入最近的相邻 voxel，并用 de(p)<0 判断命中。体素面方向、glow accumulation、红色环和 fog 共同生成高速穿越的彩色块状隧道。 在学习地图里，它是区分 SDF raymarch 和 voxel grid traversal 的好案例：两者都可以问 de(p)，但前进策略完全不同，视觉风格也完全不同。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading。 - GLSL 行数：110 - GLSL 字节数：3046 - 主要函数名：de, mainImage, path, r2d - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 0 - raymarchMentions: 1 - sdfMentions: 1 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 de、mainImage、path、r2d 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+源码是单 Image pass，无外部媒体。作者注释里提到算法参考了社区实现，并声明为 Shadertoy 默认 CC-BY-NC-SA。 path(t) 定义隧道中心线： 相机 ro 和目标点 ta 都沿 z 方向高速前进，并把 xy 加上 path(z)，形成弯曲隧道。相机基向量由 fwd/right/up 组成，rd.xy *= r2d(...) 又加入一点滚转，让飞行更有动感。 距离函数 de(p) 先把点移动到当前路径中心： 这是一条 inverted cylinder tunnel：圆柱内部和外部的符号关系被用来判断隧道空间。随后代码再添加一个移动 octahedron： 这不是主结构，而是竞赛中后期加入的块状扰动。g += .015 / (.01 + d*d) 是经典 glow accumulation 变体；在这里它不只让边缘发光，还会给颜色 patchwork 和透明体素感提供能量。 最关键的是主循环中的 3D DDA： p 是当前体素中心，drd 是沿每个轴跨过一个 voxel 需要的 ray 参数增量，side 是到下一个 x/y/z voxel 边界的距离。循环里不做 sphere tracing，而是： mask 选出最近要跨过的轴，然后把 p 推进到相邻体素。每经过一个 voxel，就用 de(p) < 0. 测试这个体素中心是否进入隧道/物体场。这样 ray 是按网格格子走的，所以画面天然呈体素块状。 着色也很简短：mask 决定当前命中的面方向，因此 length(mask * vec3(1., .5, .75)) 给不同轴一个颜色权重；随后在蓝紫色之间混合，加上 g*.4 glow…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；体素、网格遍历与离散空间：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。；技术实现/几何生成/SDF_Raymarching；技术实现/几何生成/体素_网格遍历
+3D DDA 适合 voxel、Minecraft 风格空间、栅格迷宫和体素隧道。；mask = step(side, side.yzx) * step(side, side.zxy) 是选择最近轴的紧凑写法。；可以把连续距离函数用作 voxel occupancy test，让 SDF 形体呈现体素化外观。；在 de 中累计 glow 能以很低成本增加能量感和透明层次。；面方向 mask 可以直接转成颜色或法线，是体素着色的基础信号。
 
 **学习动作**
 
@@ -1132,17 +1131,13 @@ Outline #1: Voxel tunnel 是一个以程序几何为核心的三维 shader。代
 
 **对照阅读**
 
-#946 Sparse grid marching / 以程序几何为核心的三维 shader、#401 Branchless Voxel Raycasting / branchless DDA 体素 raycaster、#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景
+#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#843 Voxel Pac-Man / 可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000138-MscBRs-Outline_1_Voxel_tunnel/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 de、mainImage、path、r2d 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 作者标注为 CC-BY-NC-SA，复用需要保留非商用/署名/相同方式共享约束。
+- 这是 live-coding 作品，部分结构更偏效果优先，不是严谨体素引擎。
+- 命中测试在 voxel 中心进行，几何精度和连续 SDF 不同。
 
 ### #20 Voxel Edges / 体素边缘检测 shader
 

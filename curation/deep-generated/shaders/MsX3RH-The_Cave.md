@@ -8,68 +8,83 @@ source_url: https://www.shadertoy.com/view/MsX3RH
 local_folder: assets/love-top-1000/000140-MsX3RH-The_Cave
 thumbnail: assets/love-top-1000/000140-MsX3RH-The_Cave/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/MsX3RH-The_Cave.md
+deep_status: reviewed_visual_and_code_triplanar_cave_raymarch_texture_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：The Cave 主要归入 uncategorized: 未归类视觉效果。
+缩略图是第一人称视角穿行在岩洞里的画面。洞壁有粗糙岩石纹理、明显凹凸和强烈的方向性光照，中心远处有一个亮点，像灯光或洞口。画面不是光滑的数学隧道，而是带有真实岩壁材质的 cave fly-through。
 
-原始标签包括：3d, tunnel, raymarch, shadow, triplanar, normalmap。
+这个 shader 的价值在于它把程序形体和纹理材质结合起来：洞穴主体由 raymarch 的体积/距离场定义，但表面细节主要来自三张外部纹理和 normal map 采样。它不是纯无贴图 SDF，也不是简单的贴图全屏扭曲，而是“程序洞穴骨架 + 三平面贴图 + 法线贴图光照”的混合案例。
 
-原始描述线索：Hello Shadertoy :)
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它适合放在“raymarch 场景材质化”章节。很多初学者会先学到灰色 SDF 形体，但一旦要让场景像岩石、墙面、洞穴或金属，就需要学习如何把 procedural geometry 和 texture/material layer 结合。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+源码是单 Image pass，输入有三张纹理，分别用于不同投影方向的纹理和 normal map。核心不是传统 `map(p)` 返回 signed distance，而是 `Dist2D(pos)` 通过多个随 z 变化的 2D tunnel field 叠加出洞穴截面。
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+`Position(z,a,b,c,d)` 用 `sin(z*a)*b + cos(z*c)*d` 生成某条隧道中心线在某个 z 切片上的 xy 位置。`Position3D(time, ...)` 把它扩展为三维路径。相机和光源都沿类似的路径前进，因此画面像在弯曲洞穴中穿梭。
 
-- GLSL 行数：177
-- GLSL 字节数：5722
-- 主要函数名：`Dist2D`, `Distance`, `Position`, `Position3D`, `mainImage`, `nmap`
+`Distance(p, ..., r)` 对单条 tunnel 做横截面贡献：
 
-- bufferReads: 0
-- textureSamples: 6
-- loops: 3
-- noiseMentions: 0
-- raymarchMentions: 1
-- sdfMentions: 2
-- lightingMentions: 3
-- derivativeMentions: 0
+```glsl
+float radius = max(5.0, r + sin(p.z*e.x)*e.y) / 10000.0;
+return radius / dot(p.xy-pos, p.xy-pos);
+```
 
-Pass 结构如下：
+它不是常见的“距离越近值越小”的 SDF，而是中心附近值更高、远离中心值更低的场。`Dist2D` 把十条不同参数的 tunnel 贡献加起来，形成复杂洞穴网络。raymarch 时通过 `Dist2D(Pos) < threshold` 判断进入目标壁面/边界区域，之后用 6 次二分回退提升命中精度。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-|  | image | `image.glsl` | 1:texture /media/a/cd4c518bc6ef165c39d4405b347b51ba40f8d7a065ab0e8d2e4f422cbc1e8a43.jpg<br>0:texture /media/a/fb918796edc3d2221218db0811e240e72e340350008338b0c07a52bd353666a6.jpg<br>2:texture /media/a/92d7758c402f0927011ca8d0a7e40251439fba3a1dac26f5b8b62026323501aa.jpg | - |
+法线通过三维有限差分估计：
+
+```glsl
+Dist2D(Pos + eps) - Dist2D(Pos - eps)
+```
+
+这给出的是洞穴大形的几何法线。随后代码计算 `tpn` 作为 triplanar blend vector：根据法线的 x/y/z 分量决定更多采样哪一个投影平面，减少普通 UV 展开在洞穴这种复杂表面上的拉伸问题。
+
+`nmap(t, sampler2D tx, float str)` 从纹理亮度差估算法线。主函数分别对 `tuv.yz`、`tuv.xz`、`tuv.xy` 采样三组 normal map，并且用正负坐标双采样减少接缝：
+
+```glsl
+nmx = nmap(tuv.yz, iChannel0, nms) + nmap(-tuv.yz, iChannel0, nms);
+nmy = nmap(tuv.xz, iChannel1, nms) + nmap(-tuv.xz, iChannel1, nms);
+nmz = nmap(tuv.xy, iChannel2, nms) + nmap(-tuv.xy, iChannel2, nms);
+```
+
+最终 `nn = normalize(nmx*tpn.x+nmy*tpn.y+nmz*tpn.z)` 把三平面 normal 混成局部表面法线，用来计算漫反射。阴影则沿光方向采样 15 次，如果中途 `Dist2D` 再次进入阈值，就认为被遮挡。最后同样用三平面采样混合 diffuse texture，并乘以 diffuse + ambient。
+
+画面中心的白色 wisp/highlight 来自 `pow(dot(normalize(Pos-oPos), normalize(lp-oPos)), 5000.0)`，它强调相机方向与光源方向几乎重合的细窄高光。
 
 ## 重写简介
 
-The Cave 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个程序洞穴 raymarch 与三平面纹理材质结合的 shader。它用多条随 z 摆动的 2D tunnel field 叠加出洞穴网络，沿相机路径 raymarch 找到阈值边界，再用有限差分估计几何法线；表面材质通过三平面纹理和 normal map 混合获得粗糙岩壁细节，并用简单阴影和中心 wisp 增强穿行感。
+
+在学习地图里，它是“如何让程序 raymarch 场景有真实材质”的案例。洞穴几何本身并不复杂，关键是纹理投影、normal map、三平面混合和阴影如何让抽象场变成岩石空间。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `Position`。它定义隧道中心线如何随 z 摆动。
+2. 再读 `Dist2D`。十条 tunnel field 叠加后，洞穴截面才变复杂。
+3. 再读 raymarch 主循环和二分回退。它不是标准 sphere tracing，而是固定步进后查阈值。
+4. 再读有限差分法线。几何法线只负责大形，不负责岩石细节。
+5. 再读 `tpn` 和三组纹理采样。这里是避免洞穴 UV 拉伸的核心。
+6. 最后读 normal map、shadow 和 wisp。它们决定岩壁凹凸和空间光感。
+
+练习时可以先把三平面 texture 关闭，只显示几何法线；再恢复 diffuse texture 但关闭 normal map；最后打开 normal map，对比岩壁真实感的提升。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 洞穴/隧道可以按 z 切片定义 2D 中心线场，再沿 z 方向推进相机。
+- 固定步进 + 二分回退适合非标准距离场，尤其当函数不是严格 SDF 时。
+- Triplanar mapping 可以给无 UV 的 raymarch 表面贴上纹理。
+- 正负坐标双采样能缓解某些重复纹理在投影边界的接缝。
+- 几何法线和 normal map 法线分层处理，比只靠几何差分更容易表现岩壁细节。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000140-MsX3RH-The_Cave/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/MsX3RH-The_Cave.md`
-- Local folder: `assets/love-top-1000/000140-MsX3RH-The_Cave`
-- Thumbnail: `assets/love-top-1000/000140-MsX3RH-The_Cave/thumbnail.jpg`
+- 依赖三张外部纹理，本地数据库要把它归为 texture-dependent 案例。
+- `Dist2D` 不是严格 SDF，所以 march 参数和 threshold 比较经验化。
+- 纹理和 normal map 决定了大量视觉质量，替换素材会显著改变效果。
+- 源码未看到明确许可声明，复用纹理和代码都需要单独审查。

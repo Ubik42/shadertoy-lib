@@ -59,7 +59,6 @@
 | #810 Terrain Tubes / 程序化自然地形或植被场景 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Terrain Tubes 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、heigh… | [doc](../../../deep-generated/shaders/4sjXzG-Terrain_Tubes.md) |
 | #956 Haunted Forest / 自然景观场景，包含地形、天空或云层 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Haunted Forest 是一个自然景观场景，包含地形、天空或云层。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、fractal iteration / foldin… | [doc](../../../deep-generated/shaders/4dl3z7-Haunted_Forest.md) |
 | #920 Foggy Mountains 2 / 自然景观场景，包含地形、天空或云层 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Foggy Mountains 2 是一个自然景观场景，包含地形、天空或云层。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise … | [doc](../../../deep-generated/shaders/Msf3zX-Foggy_Mountains_2.md) |
-| #727 The Cave / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | The Cave 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、ligh… | [doc](../../../deep-generated/shaders/MsX3RH-The_Cave.md) |
 | #913 desert / 程序化自然地形或植被场景 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | desert 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、path tracin… | [doc](../../../deep-generated/shaders/ltcGDl-desert.md) |
 
 本章学习目标：学习大尺度地貌、地平线雾、植被假象、相机路径和构图。
@@ -70,7 +69,7 @@
 - 难度范围：2-5
 - 角色结构：核心 23，封顶 5，参考 4，教程 1，进阶 1
 - 预览能力：完整可预览 31，视觉可预览 2，媒体缺失 1
-- 整理质量：已深读 29，结构化草稿 5，其他生成/未知 0
+- 整理质量：已深读 30，结构化草稿 4，其他生成/未知 0
 
 高频辅助技术：
 
@@ -1376,27 +1375,27 @@ Buffer A 是主渲染，Image 只是把 Buffer A 输出到屏幕。terrain 用�
 - 氛围强依赖固定红色调和低机位。
 - 物理大气只是近似散射，不是真实行星模拟。
 
-### #727 The Cave / 以程序几何为核心的三维 shader
+### #727 The Cave / 程序洞穴 raymarch 与三平面纹理材质结合的 shader
 
 - 原站：https://www.shadertoy.com/view/MsX3RH
 - 深读：[doc](../../../deep-generated/shaders/MsX3RH-The_Cave.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_triplanar_cave_raymarch_texture_deep）
 - 技术标签：纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、抗锯齿
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
 **为什么读它**
 
-The Cave 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 Dist2D、Distance、Position、Position3D、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个程序洞穴 raymarch 与三平面纹理材质结合的 shader。它用多条随 z 摆动的 2D tunnel field 叠加出洞穴网络，沿相机路径 raymarch 找到阈值边界，再用有限差分估计几何法线；表面材质通过三平面纹理和 normal map 混合获得粗糙岩壁细节，并用简单阴影和中心 wisp 增强穿行感。 在学习地图里，它是“如何让程序 raymarch 场景有真实材质”的案例。洞穴几何本身并不复杂，关键是纹理投影、normal map、三平面混合和阴影如何让抽象场变成岩石空间。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：177 - GLSL 字节数：5722 - 主要函数名：Dist2D, Distance, Position, Position3D, mainImage, nmap - bufferReads: 0 - textureSamples: 6 - loops: 3 - noiseMentions: 0 - raymarchMentions: 1 - sdfMentions: 2 - lightingMentions: 3 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | | image | image.glsl | 1:texture /media/a/cd4c518bc6ef165c39d4405b347b51ba40f8d7a065ab0e8d2e4f422cbc1e8a43.jpg<br>0:texture /media/a/fb918796edc3d2221218db0811e240e72e340350008338b0c07a52bd353666a6.jpg<br>2:texture /media/a/92d7758c402f0927011ca8d0a7e40251439fba3a1dac26f5b8b62…
+源码是单 Image pass，输入有三张纹理，分别用于不同投影方向的纹理和 normal map。核心不是传统 map(p) 返回 signed distance，而是 Dist2D(pos) 通过多个随 z 变化的 2D tunnel field 叠加出洞穴截面。 Position(z,a,b,c,d) 用 sin(z*a)*b + cos(z*c)*d 生成某条隧道中心线在某个 z 切片上的 xy 位置。Position3D(time, ...) 把它扩展为三维路径。相机和光源都沿类似的路径前进，因此画面像在弯曲洞穴中穿梭。 Distance(p, ..., r) 对单条 tunnel 做横截面贡献： 它不是常见的“距离越近值越小”的 SDF，而是中心附近值更高、远离中心值更低的场。Dist2D 把十条不同参数的 tunnel 贡献加起来，形成复杂洞穴网络。raymarch 时通过 Dist2D(Pos) < threshold 判断进入目标壁面/边界区域，之后用 6 次二分回退提升命中精度。 法线通过三维有限差分估计： 这给出的是洞穴大形的几何法线。随后代码计算 tpn 作为 triplanar blend vector：根据法线的 x/y/z 分量决定更多采样哪一个投影平面，减少普通 UV 展开在洞穴这种复杂表面上的拉伸问题。 nmap(t, sampler2D tx, float str) 从纹理亮度差估算法线。主函数分别对 tuv.yz、tuv.xz、tuv.xy 采样三组 normal map，并且用正负坐标双采样减少接缝： 最终 nn = normalize(nmx*tpn.x+nmy*tpn.y…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；把外部纹理/音频/视频等输入当作可替换资源层。；地形、山谷、沙漠与自然场景：学习大尺度地貌、地平线雾、植被假象、相机路径和构图。；技术实现/几何生成/SDF_Raymarching
+洞穴/隧道可以按 z 切片定义 2D 中心线场，再沿 z 方向推进相机。；固定步进 + 二分回退适合非标准距离场，尤其当函数不是严格 SDF 时。；Triplanar mapping 可以给无 UV 的 raymarch 表面贴上纹理。；正负坐标双采样能缓解某些重复纹理在投影边界的接缝。；几何法线和 normal map 法线分层处理，比只靠几何差分更容易表现岩壁细节。
 
 **学习动作**
 
@@ -1406,17 +1405,13 @@ The Cave 是一个以程序几何为核心的三维 shader。代码结构属于 
 
 **对照阅读**
 
-#516 Desert Sand / 程序化沙漠地形 shader、#779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader、#163 Desert Canyon / 沿正弦路径挖出的程序沙岩峡谷 shader、#457 Desert Passage / 沿正弦路径前进的沙漠洞穴 raymarch 场景
+#779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader、#476 Underground Passageway / 路径同步的地下通道 raymarch 场景、#516 Desert Sand / 程序化沙漠地形 shader、#457 Desert Passage / 沿正弦路径前进的沙漠洞穴 raymarch 场景
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000140-MsX3RH-The_Cave/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 Dist2D、Distance、Position、Position3D、mainImage、nmap 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 依赖三张外部纹理，本地数据库要把它归为 texture-dependent 案例。
+- Dist2D 不是严格 SDF，所以 march 参数和 threshold 比较经验化。
+- 纹理和 normal map 决定了大量视觉质量，替换素材会显著改变效果。
 
 ### #913 desert / 程序化自然地形或植被场景
 
