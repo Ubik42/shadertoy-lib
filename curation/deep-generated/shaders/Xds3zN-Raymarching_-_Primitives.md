@@ -50,3 +50,14 @@ deep_status: reviewed_visual_and_code
 - 画面是静态教学陈列，不提供复杂构图或叙事场景。
 - SDF 组合主要是并集展示，没有深入演示平滑布尔、形变或材质系统。
 
+## 二次复查记录
+
+这篇是 SDF 学习地图里的“几何词典 + 标准渲染骨架”。它的重点不是最终画面，而是把常用距离函数、raycast、法线、软阴影、AO、材质 id 和地面过滤放在同一个可运行样例中。学习者如果想从零写 SDF 场景，应先理解这篇的结构，再去看更复杂的角色、建筑或有机体。
+
+源码开头的注释说明了一个关键原则：许多 primitive 函数返回的是精确欧氏距离，而不是通过无限体裁切或布尔组合硬拼出来的近似距离。`sdCapsule`、任意方向 `sdCylinder`、`sdCappedCone`、`sdRoundCone`、`sdOctahedron` 等函数都在局部坐标中直接计算到形体表面的距离。精确距离让 sphere tracing 步长更可靠，边缘也更干净。
+
+`map(pos)` 的组织方式也很适合教学。它先把地面 `pos.y` 作为默认结果，再用 `opU` 按最近距离合并对象，并把第二分量作为材质 id。每组物体外面有 `sdBox` bounding check：射线采样点如果不在某组展示区附近，就跳过这一组函数。这个小优化解释了复杂 SDF 场景常用的层级裁剪思路。
+
+渲染骨架比旧摘要里列出的函数更多。`raycast()` 先和地面求交，再用一个大包围盒限制 primitive marching 范围；`calcNormal()` 用四方向 tetrahedral 采样估算法线，并用循环写法避免编译器把 `map()` 展开成过大的代码；`calcSoftshadow()` 和 `calcAO()` 是 SDF 场景常见的近似阴影/遮蔽；地面棋盘通过 `checkersGradBox()` 使用 ray differentials 过滤，避免远处闪烁。
+
+手册中应把它作为后续条目的索引入口：看到 `Snail` 的壳、`ED-209` 的机甲、`Raymarched Hexagonal Truchet` 的管道，都可以回到这里找 primitive 基础。它不是完整艺术作品，但它把“距离函数如何变成可见形体”的最小闭环讲得非常清楚。

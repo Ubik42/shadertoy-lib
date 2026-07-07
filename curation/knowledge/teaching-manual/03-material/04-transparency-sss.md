@@ -39,7 +39,7 @@
 | #627 Realistic Eye / 眼球材质 R&D shader | 已深读，建议二次审计（reviewed_visual_and_code） | Realistic Eye 是一个眼球材质 R&D shader。它用 raymarch 生成角膜鼓包和眼球轮廓，程序化构造虹膜、瞳孔、巩膜血丝、折射、反射、Fresnel、眼睑遮蔽和近似次表面散射。适合学习复杂有机材质如何在单 pass… | [doc](../../../deep-generated/shaders/XsfGWj-Realistic_Eye.md) |
 | #877 Wax (fake subsurface) / SDF 蜡质材质演示 | 已深读，已有二次复查记录（reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa） | Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance field 组合物体，通过距离场 AO、反射遮蔽、Fresnel、镜头光晕和沿光方向的 thickness 近似制造假次表面散射。适合作… | [doc](../../../deep-generated/shaders/lslXRj-Wax_fake_subsurface_.md) |
 | #615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3） | 胎儿羊膜 SDF 有机体 shader。它用软并集胶囊和球体搭出胎儿、四肢、五官和脐带，再用球形边界、折射式射线弯曲、AO、Fresnel 和简化次表面散射塑造子宫中的半透明红光。适合学习复杂 SDF 角色拆件、包围体优化和廉价 SSS。 | [doc](../../../deep-generated/shaders/lldyWn-_SH18_BabyToy.md) |
-| #15 Snail / 高度完整的程序化微距自然场景 | 已深读，可直接学习（reviewed_visual_and_code） | 一个高度完整的程序化微距自然场景。它用 SDF 构造蜗牛身体、壳、触角、叶片和水滴，并把不透明材质、透明水滴、SSS、软阴影、纹理细节和背景虚化组合成摄影感画面。适合学习复杂有机体建模、透明/不透明分层和微距构图。 | [doc](../../../deep-generated/shaders/ld3Gz2-Snail.md) |
+| #15 Snail / 高度完整的程序化微距自然场景 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个高度完整的程序化微距自然场景。它用 SDF 构造蜗牛身体、壳、触角、叶片和水滴，并把不透明材质、透明水滴、SSS、软阴影、纹理细节和背景虚化组合成摄影感画面。适合学习复杂有机体建模、透明/不透明分层和微距构图。 | [doc](../../../deep-generated/shaders/ld3Gz2-Snail.md) |
 | #51 Goo / 半透明黏液材质 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个半透明黏液材质 shader。它用噪声 SDF raymarch 出软体形状，再结合 GGX 高光、次表面散射估计、后期模糊、色差和 filmic Reinhard tone mapping，得到柔软、透亮、浅绿色的 goo/slim… | [doc](../../../deep-generated/shaders/lllBDM-Goo.md) |
 | #752 Transparent Lattice / 透明晶格体积累积 shader | 已深读，建议二次审计（reviewed_visual_and_code_transparent_lattice） | 一个透明晶格体积累积 shader。它用重复 SDF 生成方管 lattice，但渲染时不只取最近命中，而是在沿 ray 靠近表面的多个层次上累积点光、Fresnel 和高光，形成玻璃迷宫般的半透明厚度。 | [doc](../../../deep-generated/shaders/Xd3SDs-Transparent_Lattice.md) |
 | #422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验 | 已深读，已有二次复查记录（reviewed_code_preview_limited） | 一个体积纹理驱动的 SDF lattice 材质实验。它把重复球/柱单元组成有机网格，用 volume noise 破坏规则度，再用简化 raymarch、GGX 和短程内部采样模拟半透明次表面散射。 | [doc](../../../deep-generated/shaders/wljSz1-Subsurface_lattice.md) |
@@ -71,7 +71,7 @@
 - 难度范围：3-5
 - 角色结构：核心 6，教程 3，进阶 3，参考 2，案例 1，封顶 1
 - 预览能力：完整可预览 11，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 16，二次复查 7，二次审计候选 15
+- 整理质量：初次深读 16，二次复查 8，二次审计候选 15
 
 高频辅助技术：
 
@@ -287,7 +287,7 @@ Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance f
 - 深读：[doc](../../../deep-generated/shaders/ld3Gz2-Snail.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：5 / 封顶，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、大型场景组织、材质 ID、模块化与镜头、曲线_线段距离、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
@@ -539,7 +539,7 @@ SDF 返回距离和颜色，可在 smooth min 中同时混合形状与材质。�
 
 **对照阅读**
 
-#98 Luminescence / 程序深海水母群渲染器、#422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验、#635 Alien cocoons / 外星生物茧 raymarch shader、#309 Transparent Cube Field / 低成本透明立方体体积场
+#98 Luminescence / 程序深海水母群渲染器、#15 Snail / 高度完整的程序化微距自然场景、#422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验、#635 Alien cocoons / 外星生物茧 raymarch shader
 
 **边界与注意**
 

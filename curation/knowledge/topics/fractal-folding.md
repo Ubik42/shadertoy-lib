@@ -1,7 +1,7 @@
 # Fractal / Folding
 
 - Topic ID: `fractal-folding`
-- Indexed shaders: 185
+- Indexed shaders: 186
 - Query: `npm run knowledge:query -- --topic=fractal-folding --limit=12`
 
 ## Learning Use
@@ -54,6 +54,7 @@ Mandelbulb、Julia、Menger、Apollonian、IFS、空间折叠和迭代构型。
 | Tribute to Marc-Antoine Mathieu | 用 SDF 构造的黑白建筑悖论 shader | `XlfBR7` | leon | 280 | [doc](../../deep-generated/shaders/XlfBR7-Tribute_to_Marc-Antoine_Mathieu.md) | 一个用 SDF 构造的黑白建筑悖论 shader。它把空间弯成环形墙体，再用重复、角向折叠和窗框 SDF 生成密集楼层和窗口，最终以高对比黑白渲染出 Marc-Antoine Mathieu 式的空间迷宫。 |
 | Truchet + Kaleidoscope FTW | 把 Truchet tile 和万花筒折叠结合的装饰 shader | `7lKSWW` | mrange | 273 | [doc](../../deep-generated/shaders/7lKSWW-Truchet_Kaleidoscope_FTW.md) | 一个把 Truchet tile 和万花筒折叠结合的装饰 shader。它先在网格里生成随机连接的弧线/直线距离场，再对坐标做平滑径向镜像，并把多个平面层按深度混合成黑白灰曼陀罗图案。 |
 | fractal trees gif | 绿色有机分形树 shader | `llXfRr` | macbooktall | 272 | [doc](../../deep-generated/shaders/llXfRr-fractal_trees_gif.md) | 一个绿色有机分形树 shader。它用空间折叠和重复生成枝叶状距离场，再根据距离引入旋转变化，使分形结构在动画中形成层级错动；raymarch 和体积累积把它渲染成亮白天空下的植物云。 |
+| ED-209 | 用 SDF 手工建模的 ED-209 机器人 shader | `wsGczG` | dean_the_coder | 271 | [doc](../../deep-generated/shaders/wsGczG-ED-209.md) | 一个用 SDF 手工建模的 ED-209 机器人 shader。它由圆角盒、胶囊、圆柱和局部旋转拼出头罩、枪臂、腰部、腿和脚掌，并用简单步行动画、开火冲击、阴影和金属高光还原《机械战警》里的机甲形象。 |
 | Menger Journey | 经典 Menger/KIFS 分形飞行 shader | `Mdf3z7` | Syntopia | 269 | [doc](../../deep-generated/shaders/Mdf3z7-Menger_Journey.md) | 一个经典 Menger/KIFS 分形飞行 shader。它用空间折叠和迭代距离估计生成无限嵌套的方孔建筑，再通过 raymarch、有限差分法线、简单双光源和镜头推进，形成穿越分形城市的旅程。 |
 | Circuits | 短小的 2D 分形线路 shader | `XlX3Rj` | Kali | 264 | [doc](../../deep-generated/shaders/XlX3Rj-Circuits.md) | 一个短小的 2D 分形线路 shader。它用反复的 abs/inversion 迭代生成细线网络和圆形节点，再把图案投影到弯曲视角中，并通过多重采样、纹理配色和音频响应做出电路板式发光纹样。 |
 | Undulating Urchin | 彩色极坐标管束 shader | `332XWd` | ChunderFPV | 264 | [doc](../../deep-generated/shaders/332XWd-Undulating_Urchin.md) | 一个彩色极坐标管束 shader。它把空间转成角度和半径，按半径层生成随时间波动和旋转的细管，再用 raymarch 与彩虹相位着色渲染成发光、旋转、像海胆一样的有机刺球。 |
@@ -65,4 +66,3 @@ Mandelbulb、Julia、Menger、Apollonian、IFS、空间折叠和迭代构型。
 | Protophore | 摄影棚布光的反射分形物体 | `XljGDz` | otaviogood | 236 | [doc](../../deep-generated/shaders/XljGDz-Protophore.md) | 一个摄影棚布光的反射分形物体。shader 用球形折叠距离场生成多层嵌套外壳，再用程序化 softbox、侧向彩色灯和一次反射 raymarch 把它渲染成黑白高光强烈的概念产品模型。 |
 | DVD Bounce | 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader | `wtcSzN` | tdhooper | 235 | [doc](../../deep-generated/shaders/wtcSzN-DVD_Bounce.md) | 一个把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader。它用 SDF 绘制 logo，用解析公式计算边界撞击点，并通过镜像坐标和扩散波形生成模糊反射轨迹。 |
 | Clearly a bug | 由 raymarch 中的矩阵错误演化出来的抽象发光隧道 | `33cGDj` | mrange | 235 | [doc](../../deep-generated/shaders/33cGDj-Clearly_a_bug.md) | 一个由 raymarch 中的矩阵错误演化出来的抽象发光隧道。它把重复空间、圆柱/平面距离场、两层旋转折叠和正弦调色叠加起来，再用亮度累积与 tanh 压缩形成暗色外壳包围橙红核心的画面。 |
-| in my crawl space | 4k intro 移植的灰度通道 raymarch shader | `ttlXRf` | Virgill | 231 | [doc](../../deep-generated/shaders/ttlXRf-in_my_crawl_space.md) | 一个 4k intro 移植的灰度通道 raymarch shader。它用时间驱动的距离场组合走廊、灯箱、圆角盒、栅格和墙面纹理，并通过雾化与后期模糊形成阴暗 crawl-space 镜头。 |

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:37:08.100Z",
+  "generated_at": "2026-07-07T17:41:43.771Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -234,6 +234,8 @@
           "topic:procedural-noise",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
+          "topic:volumetric-clouds",
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "noise|simplex|perlin|value noise|噪声",
@@ -241,14 +243,17 @@
           "texture (|textureLod|纹理采样|贴图",
           "topic:texture-media",
           "subsurface|SSS|translucency|次表面|透光|thickness",
-          "heightfield|heightmap|terrainMap|sea_octave|高度场|地形追踪",
-          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
+          "heightfield|heightmap|terrainMap|sea_octave|高度场|地形追踪"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
+          "volumetric-clouds",
           "water-terrain-nature",
           "lighting-materials",
+          "multi-pass-feedback",
+          "simulation-fluid",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"
@@ -311,9 +316,12 @@
           "2D SDF|二维 SDF|sdCircle|sdBox|shape function|glyph"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "lighting-materials",
+          "patterns-geometry",
+          "optimization-code-golf",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -544,14 +552,17 @@
         "visual_score": 18,
         "matched_terms": [
           "万花筒|镜像|kaleidoscope|mirror|symmetry",
+          "RGB shift|chromatic|色散|色差",
+          "topic:postprocessing",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
-          "RGB shift|chromatic|色散|色差",
           "bloom|glow|辉光|光晕"
         ],
         "topics": [
           "shader-fundamentals",
           "fractal-folding",
+          "lighting-materials",
+          "postprocessing",
           "patterns-geometry",
           "optimization-code-golf",
           "visual-composition"
@@ -1444,6 +1455,7 @@
           "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "water-terrain-nature",
@@ -1891,11 +1903,14 @@
           "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "water-terrain-nature",
           "lighting-materials",
           "postprocessing",
+          "patterns-geometry",
+          "space-energy",
           "texture-media",
           "visual-composition"
         ],
@@ -17565,7 +17580,9 @@
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
+          "fractal-folding",
           "volumetric-clouds",
           "lighting-materials",
           "space-energy",

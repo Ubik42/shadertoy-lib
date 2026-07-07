@@ -11,9 +11,9 @@
     "p2": 321
   },
   "counts_by_category": {
-    "complex-technique": 280,
-    "second-pass-reviewed": 248,
-    "multi-pass-feedback": 201,
+    "complex-technique": 281,
+    "second-pass-reviewed": 254,
+    "multi-pass-feedback": 202,
     "top-200-audit": 200,
     "preview-capability-gap": 124,
     "media-runtime-audit": 119,
@@ -8215,6 +8215,57 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "Ms2SD1",
+      "name": "Seascape",
+      "zh_subtitle": "完全程序生成的海面 shader",
+      "author": "TDM",
+      "likes": 2218,
+      "sequence": 1,
+      "priority": "P2",
+      "score": 28,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 1).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Ms2SD1",
+      "document_path": "curation/deep-generated/shaders/Ms2SD1-Seascape.md",
+      "local_folder": "assets/love-top-1000/002218-Ms2SD1-Seascape",
+      "render_sample": "artifacts/render-samples/Ms2SD1-Seascape.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "WtfyDj",
       "name": "Paint streams",
       "zh_subtitle": "像素粒子追踪的保守颜料流 shader",
@@ -8746,46 +8797,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "wsGczG",
-      "name": "ED-209",
-      "zh_subtitle": "用 SDF 手工建模的 ED-209 机器人 shader",
-      "author": "dean_the_coder",
-      "likes": 271,
-      "sequence": 195,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 195).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wsGczG",
-      "document_path": "curation/deep-generated/shaders/wsGczG-ED-209.md",
-      "local_folder": "assets/love-top-1000/000271-wsGczG-ED-209",
-      "render_sample": "artifacts/render-samples/wsGczG-ED-209.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "space-energy",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "ld3SRr",
@@ -13608,121 +13619,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "Ms2SD1",
-      "name": "Seascape",
-      "zh_subtitle": "完全程序生成的海面 shader",
-      "author": "TDM",
-      "likes": 2218,
-      "sequence": 1,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 1)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Ms2SD1",
-      "document_path": "curation/deep-generated/shaders/Ms2SD1-Seascape.md",
-      "local_folder": "assets/love-top-1000/002218-Ms2SD1-Seascape",
-      "render_sample": "artifacts/render-samples/Ms2SD1-Seascape.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Xds3zN",
-      "name": "Raymarching - Primitives",
-      "zh_subtitle": "SDF/raymarching 基元图鉴",
-      "author": "iq",
-      "likes": 1671,
-      "sequence": 2,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 2)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xds3zN",
-      "document_path": "curation/deep-generated/shaders/Xds3zN-Raymarching_-_Primitives.md",
-      "local_folder": "assets/love-top-1000/001671-Xds3zN-Raymarching_-_Primitives",
-      "render_sample": "artifacts/render-samples/Xds3zN-Raymarching_-_Primitives.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XsXXDn",
-      "name": "Creation by Silexars",
-      "zh_subtitle": "极简 demoscene 风格的抽象光学 shader",
-      "author": "Danguafer",
-      "likes": 1351,
-      "sequence": 5,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 5)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XsXXDn",
-      "document_path": "curation/deep-generated/shaders/XsXXDn-Creation_by_Silexars.md",
-      "local_folder": "assets/love-top-1000/001351-XsXXDn-Creation_by_Silexars",
-      "render_sample": "artifacts/render-samples/XsXXDn-Creation_by_Silexars.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "fractal-folding",
-        "patterns-geometry",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "XsBXWt",
       "name": "Fractal Land",
       "zh_subtitle": "卡通化分形飞行场景",
@@ -13822,89 +13718,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "ld3Gz2",
-      "name": "Snail",
-      "zh_subtitle": "高度完整的程序化微距自然场景",
-      "author": "iq",
-      "likes": 798,
-      "sequence": 15,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 15)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ld3Gz2",
-      "document_path": "curation/deep-generated/shaders/ld3Gz2-Snail.md",
-      "local_folder": "assets/love-top-1000/000798-ld3Gz2-Snail",
-      "render_sample": "artifacts/render-samples/ld3Gz2-Snail.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4dfGzs",
-      "name": "Voxel Edges",
-      "zh_subtitle": "体素边缘检测 shader",
-      "author": "iq",
-      "likes": 772,
-      "sequence": 20,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 20)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dfGzs",
-      "document_path": "curation/deep-generated/shaders/4dfGzs-Voxel_Edges.md",
-      "local_folder": "assets/love-top-1000/000772-4dfGzs-Voxel_Edges",
-      "render_sample": "artifacts/render-samples/4dfGzs-Voxel_Edges.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "tsKXR3",
@@ -19383,6 +19196,225 @@
       },
       "input_types": {
         "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "wsGczG",
+      "name": "ED-209",
+      "zh_subtitle": "用 SDF 手工建模的 ED-209 机器人 shader",
+      "author": "dean_the_coder",
+      "likes": 271,
+      "sequence": 195,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 195).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/wsGczG",
+      "document_path": "curation/deep-generated/shaders/wsGczG-ED-209.md",
+      "local_folder": "assets/love-top-1000/000271-wsGczG-ED-209",
+      "render_sample": "artifacts/render-samples/wsGczG-ED-209.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "space-energy",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "Xds3zN",
+      "name": "Raymarching - Primitives",
+      "zh_subtitle": "SDF/raymarching 基元图鉴",
+      "author": "iq",
+      "likes": 1671,
+      "sequence": 2,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 2).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Xds3zN",
+      "document_path": "curation/deep-generated/shaders/Xds3zN-Raymarching_-_Primitives.md",
+      "local_folder": "assets/love-top-1000/001671-Xds3zN-Raymarching_-_Primitives",
+      "render_sample": "artifacts/render-samples/Xds3zN-Raymarching_-_Primitives.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "patterns-geometry",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XsXXDn",
+      "name": "Creation by Silexars",
+      "zh_subtitle": "极简 demoscene 风格的抽象光学 shader",
+      "author": "Danguafer",
+      "likes": 1351,
+      "sequence": 5,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 5).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XsXXDn",
+      "document_path": "curation/deep-generated/shaders/XsXXDn-Creation_by_Silexars.md",
+      "local_folder": "assets/love-top-1000/001351-XsXXDn-Creation_by_Silexars",
+      "render_sample": "artifacts/render-samples/XsXXDn-Creation_by_Silexars.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "fractal-folding",
+        "lighting-materials",
+        "postprocessing",
+        "patterns-geometry",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "ld3Gz2",
+      "name": "Snail",
+      "zh_subtitle": "高度完整的程序化微距自然场景",
+      "author": "iq",
+      "likes": 798,
+      "sequence": 15,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 15).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ld3Gz2",
+      "document_path": "curation/deep-generated/shaders/ld3Gz2-Snail.md",
+      "local_folder": "assets/love-top-1000/000798-ld3Gz2-Snail",
+      "render_sample": "artifacts/render-samples/ld3Gz2-Snail.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 3
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4dfGzs",
+      "name": "Voxel Edges",
+      "zh_subtitle": "体素边缘检测 shader",
+      "author": "iq",
+      "likes": 772,
+      "sequence": 20,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 20).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4dfGzs",
+      "document_path": "curation/deep-generated/shaders/4dfGzs-Voxel_Edges.md",
+      "local_folder": "assets/love-top-1000/000772-4dfGzs-Voxel_Edges",
+      "render_sample": "artifacts/render-samples/4dfGzs-Voxel_Edges.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "patterns-geometry",
+        "space-energy",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
       },
       "missing_media_inputs": [],
       "rights_flags": [

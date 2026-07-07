@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：参考 10，核心 9，进阶 4，教程 3，案例 1
 - 预览能力：完整可预览 25，视觉可预览 2
-- 整理质量：初次深读 27，二次复查 6，二次审计候选 20
+- 整理质量：初次深读 27，二次复查 7，二次审计候选 20
 
 高频辅助技术：
 
@@ -704,7 +704,7 @@ distScene 返回距离 + hue，可以把材质类别压进一个 vec2，适合�
 
 **对照阅读**
 
-#896 Cube Castle / 程序化体素城堡生成器、#797 Voxel Corridor / 体素化隧道走廊 shader、#20 Voxel Edges / 体素边缘检测 shader、#940 Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page
+#896 Cube Castle / 程序化体素城堡生成器、#20 Voxel Edges / 体素边缘检测 shader、#797 Voxel Corridor / 体素化隧道走廊 shader、#940 Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page
 
 **边界与注意**
 
@@ -742,7 +742,7 @@ Sparse grid marching 是一个稀疏重复网格 marching 技术示例。它把�
 
 **对照阅读**
 
-#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader、#748 Outline #1: Voxel tunnel / live-coding 风格的体素隧道 shader
+#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#20 Voxel Edges / 体素边缘检测 shader、#894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader
 
 **边界与注意**
 
@@ -1136,7 +1136,7 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 - 深读：[doc](../../../deep-generated/shaders/4dfGzs-Voxel_Edges.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：3 / 核心，优先级 84
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1160,7 +1160,7 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 
 **对照阅读**
 
-#843 Voxel Pac-Man / 可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景、#896 Cube Castle / 程序化体素城堡生成器、#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap
+#843 Voxel Pac-Man / 可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#946 Sparse grid marching / 稀疏重复网格 marching 技术示例、#867 Geometric Cellular Surfaces / 非常有工程价值的 cubemap 体数据打包样本
 
 **边界与注意**
 

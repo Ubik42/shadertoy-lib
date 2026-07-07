@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:37:08.805Z",
+  "generated_at": "2026-07-07T17:41:44.456Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -20,10 +20,14 @@
       "document_path": "curation/deep-generated/shaders/Ms2SD1-Seascape.md",
       "likes": 2218,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
+        "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
+        "multi-pass-feedback",
+        "simulation-fluid",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -98,6 +102,21 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
             "chapter": "natural.water-ocean",
             "score": 8,
             "reason": "水体/地形 topic"
@@ -121,21 +140,6 @@
             "chapter": "material.reflection-refraction-fresnel",
             "score": 18,
             "reason": "技术是反射/折射/Fresnel"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 20,
-            "reason": "技术是次表面散射"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "文本强调半透明/SSS"
           }
         ],
         "manual_reasons": [
@@ -156,9 +160,12 @@
       "document_path": "curation/deep-generated/shaders/Xds3zN-Raymarching_-_Primitives.md",
       "likes": 1671,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
+        "patterns-geometry",
+        "optimization-code-golf",
         "visual-composition"
       ],
       "primary_chapter": "geometry.sdf-primitives-composition",
@@ -206,6 +213,16 @@
         "score_signals": [
           {
             "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
             "score": 14,
             "reason": "技术是 2D SDF/线段距离"
           },
@@ -230,6 +247,11 @@
             "reason": "文本说明是教程/参考"
           },
           {
+            "chapter": "composition.performance-codegolf",
+            "score": 18,
+            "reason": "性能/短代码 topic"
+          },
+          {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
@@ -248,21 +270,6 @@
             "chapter": "composition.large-scene-organization",
             "score": 10,
             "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
-          },
-          {
-            "chapter": "composition.style-illustration",
-            "score": 8,
-            "reason": "构图风格 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
           }
         ],
         "manual_reasons": [
@@ -557,6 +564,8 @@
       "topics": [
         "shader-fundamentals",
         "fractal-folding",
+        "lighting-materials",
+        "postprocessing",
         "patterns-geometry",
         "optimization-code-golf",
         "visual-composition"
@@ -618,6 +627,21 @@
             "reason": "技术是分形/折叠"
           },
           {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
             "chapter": "composition.performance-codegolf",
             "score": 18,
             "reason": "性能/短代码 topic"
@@ -626,16 +650,6 @@
             "chapter": "composition.performance-codegolf",
             "score": 14,
             "reason": "文本强调性能/短代码"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
           },
           {
             "chapter": "composition.large-scene-organization",
@@ -656,11 +670,6 @@
             "chapter": "foundation.shaping-2d",
             "score": 6,
             "reason": "基础形状 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 8,
-            "reason": "图案几何 topic"
           }
         ],
         "manual_reasons": [
@@ -1895,6 +1904,7 @@
       "document_path": "curation/deep-generated/shaders/ld3Gz2-Snail.md",
       "likes": 798,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "water-terrain-nature",
@@ -2562,11 +2572,14 @@
       "document_path": "curation/deep-generated/shaders/4dfGzs-Voxel_Edges.md",
       "likes": 772,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
+        "patterns-geometry",
+        "space-energy",
         "texture-media",
         "visual-composition"
       ],
@@ -26286,7 +26299,9 @@
       "document_path": "curation/deep-generated/shaders/wsGczG-ED-209.md",
       "likes": 271,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
+        "fractal-folding",
         "volumetric-clouds",
         "lighting-materials",
         "space-energy",
