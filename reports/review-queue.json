@@ -5,26 +5,26 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 422,
+    "queued_count": 420,
     "p0": 0,
-    "p1": 122,
+    "p1": 120,
     "p2": 300
   },
   "counts_by_category": {
-    "complex-technique": 307,
-    "multi-pass-feedback": 233,
+    "complex-technique": 305,
+    "multi-pass-feedback": 231,
     "top-200-audit": 200,
-    "second-pass-reviewed": 161,
+    "second-pass-reviewed": 159,
     "preview-capability-gap": 136,
     "media-runtime-audit": 123,
     "interaction-audit": 74,
     "missing-media": 73,
     "rights-risk-review": 36,
-    "preview-or-render-issue": 27
+    "preview-or-render-issue": 25
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 122,
+    "P1": 120,
     "P2": 300
   },
   "queue": [
@@ -1864,111 +1864,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "Wt3XRX",
-      "name": "Path traced GI",
-      "zh_subtitle": "多 buffer path traced GI 实验",
-      "author": "loicvdb",
-      "likes": 237,
-      "sequence": 250,
-      "priority": "P1",
-      "score": 47,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "second-pass-reviewed"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Wt3XRX",
-      "document_path": "curation/deep-generated/shaders/Wt3XRX-Path_traced_GI.md",
-      "local_folder": "assets/love-top-1000/000237-Wt3XRX-Path_traced_GI",
-      "render_sample": "artifacts/render-samples/Wt3XRX-Path_traced_GI.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 7,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true
-    },
-    {
-      "id": "XdtSRn",
-      "name": "Light Propagation Volume",
-      "zh_subtitle": "Shadertoy 版 32^3 Light Propagat...",
-      "author": "paniq",
-      "likes": 184,
-      "sequence": 423,
-      "priority": "P1",
-      "score": 47,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "second-pass-reviewed"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_visual_and_code_preview_limited_lpv.",
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XdtSRn",
-      "document_path": "curation/deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md",
-      "local_folder": "assets/love-top-1000/000184-XdtSRn-Light_Propagation_Volume",
-      "render_sample": "artifacts/render-samples/XdtSRn-Light_Propagation_Volume.png",
-      "deep_status": "reviewed_visual_and_code_preview_limited_lpv",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true
-    },
-    {
       "id": "dsGBzW",
       "name": "Screen Space Horizon GI",
       "zh_subtitle": "基于屏幕空间 horizon integral 的多反弹 GI...",
@@ -1997,7 +1892,7 @@
       "document_path": "curation/deep-generated/shaders/dsGBzW-Screen_Space_Horizon_GI.md",
       "local_folder": "assets/love-top-1000/000268-dsGBzW-Screen_Space_Horizon_GI",
       "render_sample": "artifacts/render-samples/dsGBzW-Screen_Space_Horizon_GI.png",
-      "deep_status": "reviewed_visual_and_code",
+      "deep_status": "reviewed_visual_and_code_screen_space_horizon_gi",
       "preview_capability": "visual-only",
       "topics": [
         "lighting-materials",

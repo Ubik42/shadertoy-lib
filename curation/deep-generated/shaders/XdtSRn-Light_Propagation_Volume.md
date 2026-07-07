@@ -6,8 +6,10 @@ name: Light Propagation Volume
 author: paniq
 source_url: https://www.shadertoy.com/view/XdtSRn
 local_folder: assets/love-top-1000/000184-XdtSRn-Light_Propagation_Volume
+thumbnail: assets/love-top-1000/000184-XdtSRn-Light_Propagation_Volume/thumbnail.jpg
 render_sample: artifacts/render-samples/XdtSRn-Light_Propagation_Volume.png
-deep_status: reviewed_visual_and_code_preview_limited_lpv
+draft_source: manual_code_visual_review
+deep_status: reviewed_visual_and_code_lpv_sh_propagation_deep
 ```
 
 ## 视觉判断
@@ -31,7 +33,7 @@ Pass 结构：
 
 ## 重写简介
 
-一个 Shadertoy 版 `32^3` Light Propagation Volume。它先把 SDF 场景体素化为 geometry volume 和 albedo volume，再逐帧在邻居 voxel 之间传播球谐表示的 RGB 光通量，最终 raymarch 场景时从 LPV 中采样低频间接光和雾光。
+一个 Shadertoy 版 `32^3` Light Propagation Volume。它先把 SDF 场景体素化为 geometry volume 和 albedo volume，再逐帧在邻居 voxel 之间传播球谐表示的 RGB 光通量，最终 raymarch 场景时从 LPV 中采样低频间接光和雾光。它是学习“体素 GI 缓存”非常清楚的案例：可见性来自 geometry volume，颜色来自 albedo volume，光能来自 radiance volume 的邻域传播。
 
 ## 教学拆解
 
@@ -43,6 +45,8 @@ Pass 结构：
 
 和 path tracing 相比，它牺牲高频准确性，换来固定体素网格上的实时低频漫反射。学习重点是数据组织和稳定传播，不是物理精确。
 
+额外建议把它和 `Path traced GI` 对照学习：path tracing 每个像素沿随机路径采样，噪声高但细节潜力高；LPV 先把世界压进 32^3 体素，再让低阶 SH 光能逐帧扩散，结果更平滑但会光漏。
+
 ## 可复用技巧
 
 - 3D 体素数据可以打包到 2D buffer，需要明确 pack/unpack 规则和 channel layout。
@@ -50,6 +54,7 @@ Pass 结构：
 - 球谐系数适合存低频漫反射光照，比存大量方向采样数组更省。
 - 复杂 GI shader 的截图验证必须等待足够帧数，并确认 pass 历史没有被重置。
 - 用同一个 SDF 场景同时生成体素缓存和最终 raymarch 画面，可以避免 mesh 资产和 UV 展开。
+- LPV 很适合做“GI debug view”：单独显示 geometry、albedo、R/G/B radiance channel 和最终采样结果。
 
 ## 局限
 
@@ -65,4 +70,4 @@ Pass 结构：
 - Pass / 状态结构：Common 定义 `lpvsizei=ivec3(32)`、2D/3D pack/unpack、SDF `doModel`、`doMaterial`、SH 投影/点积/irradiance。Buffer A 把场景采进 geometry volume，存 `sh_project(normal)*opacity`；Buffer B 存 albedo volume；Buffer C 读取 geometry/albedo/上一帧 LPV，按 RGB channel 分三段写 `32^3` radiance volume，`sample_neighbors` 从六方向邻居取 SH，`accum_face` 结合 solid angle、occlusion、反照率和 bounce 传播光。Image raymarch SDF 后用 `sample_lpv_trilin` 或 debug sampling 读取 LPV 给材质着色。
 - 资源判断：没有模型、贴图或音频资源；场景和体素光照全程序生成。关键运行要求是 `32^3` 体素到 2D buffer 的尺寸/坐标一致，以及 Buffer C 历史反馈保留。
 - 当前预览问题：黑屏最可能来自 LPV buffer 未初始化/未传播、channel 分段错位或自动 renderer 没有等待传播帧。
-- 后续排查动作：导出 geometry volume、albedo volume、LPV RGB SH 三段和 Image；知识库拆“3D volume packed into 2D texture”“SH diffuse flux propagation”“LPV debug views and settle frames”三个条目。
+- 教学定位：放入“体素 GI / Light Propagation Volume / SH 低频光照 / 多帧传播缓存”章节；后续导出 geometry volume、albedo volume、LPV RGB SH 三段和 Image。

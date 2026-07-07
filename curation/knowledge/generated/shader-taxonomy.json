@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T13:54:15.424Z",
+  "generated_at": "2026-07-07T13:57:14.901Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -17678,7 +17678,7 @@
           "keyboard": 1
         },
         "preview_capability": "visual-only",
-        "deep_status": "reviewed_visual_and_code"
+        "deep_status": "reviewed_visual_and_code_screen_space_horizon_gi"
       }
     },
     {
@@ -21903,7 +21903,7 @@
           "texture": 1
         },
         "preview_capability": "complete",
-        "deep_status": "reviewed_code_preview_limited"
+        "deep_status": "reviewed_visual_and_code_path_traced_gi_reprojection"
       }
     },
     {
@@ -36626,7 +36626,7 @@
           "buffer": 4
         },
         "preview_capability": "complete",
-        "deep_status": "reviewed_visual_and_code_preview_limited_lpv"
+        "deep_status": "reviewed_visual_and_code_lpv_sh_propagation_deep"
       }
     },
     {

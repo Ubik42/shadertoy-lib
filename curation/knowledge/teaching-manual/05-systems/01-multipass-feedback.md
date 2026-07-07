@@ -36,7 +36,7 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #421 Radiance Cascades / 这是一个把 Radiance Cascades 论文思路压进... | 已深读，可直接学习（reviewed_visual_and_code_radiance_cascades_gi） | 这是一个把 Radiance Cascades 论文思路压进 Shadertoy 的交互式 2D 全局光照系统。它用 Buffer A/B 把鼠标笔刷变成 signed distance + emissivity 的可编辑场景，用 Cub… | [doc](../../../deep-generated/shaders/mtlBzX-Radiance_Cascades.md) |
-| #423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat... | 已深读，可直接学习（reviewed_visual_and_code_preview_limited_lpv） | 一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为 geometry volume 和 albedo volume，再逐帧在邻居 voxel 之间传播球谐表示的 RGB … | [doc](../../../deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md) |
+| #423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat... | 已深读，可直接学习（reviewed_visual_and_code_lpv_sh_propagation_deep） | 一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为 geometry volume 和 albedo volume，再逐帧在邻居 voxel 之间传播球谐表示的 RGB … | [doc](../../../deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md) |
 | #942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例 | 已深读，可直接学习（reviewed_visual_and_code_reservoir_ao） | 神庙廊柱场景中的储层采样环境遮蔽案例。它先用 SDF/raycast 生成建筑几何和 G-buffer，再把 AO 可见性方向编码成 reservoir，通过时间重投影和空间邻域合并复用方向，最后用分屏方式比较朴素少样本 AO 与 res… | [doc](../../../deep-generated/shaders/stVfWc-Reservoir_sampling.md) |
 | #683 Jump Flooding / 多 buffer 的 2D 距离场生成演示 | 已深读，可直接学习（reviewed_visual_and_code_jfa_distance_transform） | Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像素图中的轮廓点初始化为种子坐标，再通过 12 轮 3x3 大步长传播快速得到每个像素的最近种子点，最终可视化为方向场或彩虹距离场。适合学习 JFA、图… | [doc](../../../deep-generated/shaders/4syGWK-Jump_Flooding.md) |
 | #404 LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”... | 已深读，可直接学习（reviewed_visual_and_code_sdf_volume_denoising_pipeline） | 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”结合起来的高级案例。它先把由程序 primitive 和 brick 列表描述的 LEGO 房间注入 cubemap SDF volume，再用 primary ray 生成 … | [doc](../../../deep-generated/shaders/msG3zG-LEGO_Denoising.md) |
@@ -139,13 +139,13 @@
 - 深读：[doc](../../../deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_preview_limited_lpv）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_lpv_sh_propagation_deep）
 - 技术标签：法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、体素_网格遍历、色调映射、法线_阴影_AO、路径追踪
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 4；预览 完整可预览
 
 **为什么读它**
 
-一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为 geometry volume 和 albedo volume，再逐帧在邻居 voxel 之间传播球谐表示的 RGB 光通量，最终 raymarch 场景时从 LPV 中采样低频间接光和雾光。
+一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为 geometry volume 和 albedo volume，再逐帧在邻居 voxel 之间传播球谐表示的 RGB 光通量，最终 raymarch 场景时从 LPV 中采样低频间接光和雾光。它是学习“体素 GI 缓存”非常清楚的案例：可见性来自 geometry volume，颜色来自 albedo volume，光能来自 radiance volume 的邻域传播。
 
 **做法拆解**
 
@@ -153,7 +153,7 @@
 
 **独特亮点**
 
-3D 体素数据可以打包到 2D buffer，需要明确 pack/unpack 规则和 channel layout。；LPV 文档要分清 geometry volume、albedo volume、radiance volume 三类数据。；球谐系数适合存低频漫反射光照，比存大量方向采样数组更省。；复杂 GI shader 的截图验证必须等待足够帧数，并确认 pass 历史没有被重置。；用同一个 SDF 场景同时生成体素缓存和最终 raymarch 画面，可以避免 mesh 资产和 UV 展开。
+3D 体素数据可以打包到 2D buffer，需要明确 pack/unpack 规则和 channel layout。；LPV 文档要分清 geometry volume、albedo volume、radiance volume 三类数据。；球谐系数适合存低频漫反射光照，比存大量方向采样数组更省。；复杂 GI shader 的截图验证必须等待足够帧数，并确认 pass 历史没有被重置。；用同一个 SDF 场景同时生成体素缓存和最终 raymarch 画面，可以避免 mesh 资产和 UV 展开。；LPV 很适合做“GI debug view”：单独显示 geometry、albedo、R/G/B radiance channel 和最终采样结果。
 
 **学习动作**
 

@@ -53,9 +53,9 @@
       "reviewed_code_preview_failed": 4,
       "reviewed_code_preview_failed_cc0": 1,
       "reviewed_code_preview_failed_restricted": 1,
-      "reviewed_code_preview_limited": 8,
+      "reviewed_code_preview_limited": 7,
       "reviewed_code_render_input_limited": 1,
-      "reviewed_visual_and_code": 559,
+      "reviewed_visual_and_code": 558,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_industrial_voronoi": 1,
       "reviewed_visual_and_code_abstract_vortex_restricted": 1,
@@ -143,6 +143,7 @@
       "reviewed_visual_and_code_keyboard_pause_menu_restricted": 1,
       "reviewed_visual_and_code_kleinian_path_traced_feedback": 1,
       "reviewed_visual_and_code_light_rays_2d": 1,
+      "reviewed_visual_and_code_lpv_sh_propagation_deep": 1,
       "reviewed_visual_and_code_match3_buffer_game": 1,
       "reviewed_visual_and_code_matrix_video_overlay": 1,
       "reviewed_visual_and_code_menger_sponge_mit": 1,
@@ -163,13 +164,13 @@
       "reviewed_visual_and_code_ocean_cloud_cube_taa": 1,
       "reviewed_visual_and_code_papercut_lightbox": 1,
       "reviewed_visual_and_code_paroi_jaune_multi_buffer_cc_by_nc_sa": 1,
+      "reviewed_visual_and_code_path_traced_gi_reprojection": 1,
       "reviewed_visual_and_code_path_tracing": 1,
       "reviewed_visual_and_code_path_tracing_accumulation": 1,
       "reviewed_visual_and_code_path_tracing_visual_only": 1,
       "reviewed_visual_and_code_pathtraced_intro_sound": 1,
       "reviewed_visual_and_code_pc4k_timeline_madtracing_deep": 1,
       "reviewed_visual_and_code_pixelart_generator": 1,
-      "reviewed_visual_and_code_preview_limited_lpv": 1,
       "reviewed_visual_and_code_procedural_grid": 1,
       "reviewed_visual_and_code_procedural_tree_daynight": 1,
       "reviewed_visual_and_code_procedural_voxel_castle_feedback": 1,
@@ -198,6 +199,7 @@
       "reviewed_visual_and_code_rough_seas_sound": 1,
       "reviewed_visual_and_code_sanctuary_sound_texture": 1,
       "reviewed_visual_and_code_sci_fi_ui_sound": 1,
+      "reviewed_visual_and_code_screen_space_horizon_gi": 1,
       "reviewed_visual_and_code_sdf_alien_scene_restricted": 1,
       "reviewed_visual_and_code_sdf_character_portrait_restricted": 1,
       "reviewed_visual_and_code_sdf_character_walk": 1,
@@ -267,7 +269,7 @@
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 847
+        "count": 848
       },
       {
         "id": "cc_by_nc_sa",

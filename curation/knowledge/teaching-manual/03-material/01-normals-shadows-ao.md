@@ -38,11 +38,11 @@
 | #799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo | 已深读，可直接学习（reviewed_visual_and_code_analytic_2d_lighting） | 一个 2D 解析直接光照和软阴影 demo。它把所有线段端点按角度排序，对每个角区间判断首个遮挡/发光线段，再解析积分天空光和 area line light，Buffer A 让线段端点可拖动。 | [doc](../../../deep-generated/shaders/dlcXR4-Analytic_Direct_Lighting.md) |
 | #263 Soft Shadow Variation / raymarch 软阴影算法对照 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 raymarch 软阴影算法对照 shader。它用重复盒子和平面构造简单测试场景，在传统 h/(w*t) 阴影估计和 Sebastian Aaltonen 的三角修正版之间切换，用长投影展示改进后的软阴影质量。 | [doc](../../../deep-generated/shaders/lsKcDD-Soft_Shadow_Variation.md) |
 | #426 GLSL smallpt / GLSL 版 smallpt path tracer | 已深读，可直接学习（reviewed_visual_and_code） | 一个 GLSL 版 smallpt path tracer。它用解析 sphere 场景构造 Cornell box，在 buffer 中进行多材质路径追踪并跨帧累积样本，Image pass 只负责 gamma 校正显示。 | [doc](../../../deep-generated/shaders/4sfGDB-GLSL_smallpt.md) |
-| #198 Screen Space Horizon GI / 基于屏幕空间 horizon integral 的多反弹 GI... | 已深读，可直接学习（reviewed_visual_and_code） | 一个基于屏幕空间 horizon integral 的多反弹 GI shader。它先生成 G-buffer，再沿屏幕方向用 bitmask 累积可见 horizon 角度贡献，最后通过时域累积降噪，在动态室内场景中展示彩色间接光。 | [doc](../../../deep-generated/shaders/dsGBzW-Screen_Space_Horizon_GI.md) |
+| #198 Screen Space Horizon GI / 基于屏幕空间 horizon integral 的多反弹 GI... | 已深读，可直接学习（reviewed_visual_and_code_screen_space_horizon_gi） | 一个基于屏幕空间 horizon integral 的多反弹 GI shader。它先生成 G-buffer，再沿屏幕方向用 32-bit bitmask 累积可见 horizon 角度贡献，最后通过重投影、双边/自适应空间滤波和时域累积… | [doc](../../../deep-generated/shaders/dsGBzW-Screen_Space_Horizon_GI.md) |
+| #250 Path traced GI / 多 buffer path traced GI 实验 | 已深读，可直接学习（reviewed_visual_and_code_path_traced_gi_reprojection） | 一个多 buffer path traced GI 实验。它把命中位置、间接光重投影、直接光/体积雾合成和最终 DOF/bloom 分成不同 pass，只对 GI 部分做历史累积，以避免整个画面被时域混合拖糊。它适合学习“世界空间 hit… | [doc](../../../deep-generated/shaders/Wt3XRX-Path_traced_GI.md) |
 | #310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学... | 已深读，可直接学习（reviewed_visual_and_code_restricted） | 一个渐进式 Monte Carlo/path tracing 教学 shader。它用 SDF sphere tracing 找交点，用随机半球方向做多次反弹，并把每帧的一条路径累积到 buffer 中，最终在 image pass 里平… | [doc](../../../deep-generated/shaders/MsdGzl-Basic_Montecarlo.md) |
 | #475 stochastic path tracer v1 / 教学型随机路径追踪器 | 已深读，可直接学习（reviewed_visual_and_code） | 一个教学型随机路径追踪器。它把解析球体和 SDF 水面放在同一场景里，支持反射、折射、滤色、简单体散射和环境贴图，并通过 Buffer A progressive accumulation 降噪。 | [doc](../../../deep-generated/shaders/4ddcRn-stochastic_path_tracer_v1.md) |
 | #888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh... | 已深读，可直接学习（reviewed_visual_and_code_cheap_sdf_curvature） | 一个用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 shader。它先 raymarch 一个正弦扰动球，再用 5 tap/7 tap 的拉普拉斯近似得到曲率量，最后把曲率映射为颜色和等值线。适合学习 SDF 法线采样、曲率近似… | [doc](../../../deep-generated/shaders/Xts3WM-Cheap_curvature.md) |
-| #620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景 | 已深读，可直接学习（reviewed_visual_and_code） | Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析球体/盒体求交、程序化 emissive 方格、多跳粗糙反射和 temporal accumulation 生成彩色全局光照，再用深度场景深和硬件 blo… | [doc](../../../deep-generated/shaders/DstcWn-Raytraced_Rolling_Ball.md) |
 
 ### 横向比较顺序
 
@@ -56,7 +56,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #220 Radiance Cascades 3D / 把 Radiance Cascades 思路扩展到 3D 的实... | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个把 Radiance Cascades 思路扩展到 3D 的实时全局光照实验。它用 cubemap pass 存储多级方向探针，再在主画面中把探针间接光、太阳直射、材质和反射合并，用 shader 展示多次反弹光照的近似方案。 | [doc](../../../deep-generated/shaders/X3XfRM-Radiance_Cascades_3D.md) |
-| #250 Path traced GI / 多 buffer path traced GI 实验 | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个多 buffer path traced GI 实验。它把命中位置、间接光重投影、直接光/体积雾合成和最终 bloom 分成不同 pass，只对 GI 部分做历史累积，以获得更锐利的实时全局光照结果。 | [doc](../../../deep-generated/shaders/Wt3XRX-Path_traced_GI.md) |
 | #823 Sphere - occlusion / Sphere - occlusion 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Sphere - occlusion 是一个Sphere - occlusion 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / … | [doc](../../../deep-generated/shaders/4djSDy-Sphere_-_occlusion.md) |
 
 本章学习目标：掌握估算法线、漫反射、镜面、软阴影、环境遮蔽和补光。
@@ -67,7 +66,7 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 5，核心 4
 - 预览能力：完整可预览 14，视觉可预览 1
-- 整理质量：已深读 12，结构化草稿 1，其他生成/未知 2
+- 整理质量：已深读 13，结构化草稿 1，其他生成/未知 1
 
 高频辅助技术：
 
@@ -247,21 +246,21 @@
 - 深读：[doc](../../../deep-generated/shaders/dsGBzW-Screen_Space_Horizon_GI.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_screen_space_horizon_gi）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、键盘、麦克风_摄像头、鼠标、色调映射、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 12，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-一个基于屏幕空间 horizon integral 的多反弹 GI shader。它先生成 G-buffer，再沿屏幕方向用 bitmask 累积可见 horizon 角度贡献，最后通过时域累积降噪，在动态室内场景中展示彩色间接光。
+一个基于屏幕空间 horizon integral 的多反弹 GI shader。它先生成 G-buffer，再沿屏幕方向用 32-bit bitmask 累积可见 horizon 角度贡献，最后通过重投影、双边/自适应空间滤波和时域累积降噪，在动态室内场景中展示彩色间接光。学习价值在于“如何从屏幕空间 G-buffer 近似可见性积分”，以及这种方法为什么快、为什么有屏幕外信息缺失。
 
 **做法拆解**
 
-这是多 pass 屏幕空间 GI 实验。Common 中定义解析盒体求交、场景 Trace、颜色打包和 TBN 工具；场景包括地板、窗、墙、桌子、盒子、发光平面等。Buffer A 是 G-buffer 和相机状态，保存鼠标、eye、position、sun direction，并渲染每个像素的材质、法线和深度。 Buffer B 是核心 horizon tracing。它在屏幕空间沿多个方向采样邻近像素，用 32 bit bitmask 记录被遮挡的 horizon 角度区间，新增可见角度才累加入射光。Buffer C 做 temporal accumulation，并用深度、法线和位置权重从上一帧重投影混合。Buffer D 拷贝 G-buffer，Image pass 最后做 ACES/film tonemap 输出。
+这是多 pass 屏幕空间 GI 实验。Common 中定义解析盒体求交、场景 Trace、颜色/法线打包、TBN 工具和室内测试场景；场景包括地板、窗、墙、桌子、盒子、发光平面、穿孔墙/地毯等。Buffer A 是 G-buffer 和相机状态，前几个 texel 保存 mouse、eye angles、eye vector、player position、sun direction、上一帧 eye/position；其他像素写材质/发光、法线和深度。 Buffer B 是核心 horizon tracing。它在屏幕空间沿 4 个 hemi-horizon 方向采样，每个方向走最多 32 步。对每个样本，它根据当前点与样本点在 view space 中的相对高度/切向距离计算一个角度区间，把这个区间编码成 32 bit bitmask；只有 SBitMask & (~BitMask) 代表的新可见角度才贡献入射光。这样同一方向上被前景遮住的更远样本不会重复贡献。 Buffer C 做 temporal accumulation 和空间 denoise。它把当前点重投影到上一帧 G-buffer，按位置、法线和深度给历史样本加权；再对当前 Buffer B 的 horizon GI 做自适应 3x3 邻域滤波；最后按累计帧数平均到最多 64 帧。Buffer D 只是复制 G-buffer 给下一帧重投影使用。Image pass 做 ACES/film tonemap 输出。
 
 **独特亮点**
 
-屏幕空间 GI 可以把 horizon 可见性压缩成 bitmask，降低重复遮挡计算。；G-buffer、horizon trace、temporal accumulation、display 的 pass 分工很清晰。；重投影采样需要同时比较深度/位置和法线，避免把旧帧混错。；暗场景加彩色发光面适合验证多次反弹是否生效。
+屏幕空间 GI 可以把 horizon 可见性压缩成 bitmask，降低重复遮挡计算。；G-buffer、horizon trace、temporal accumulation、display 的 pass 分工很清晰。；重投影采样需要同时比较深度/位置和法线，避免把旧帧混错。；暗场景加彩色发光面适合验证多次反弹是否生效。；用穿孔墙、彩色发光面和薄物体可以快速暴露屏幕空间 GI 的漏光、遮挡和 history 问题。
 
 **学习动作**
 
@@ -327,21 +326,21 @@ Common pass 定义了场景几何、材质、天空光、太阳光、相交函�
 - 深读：[doc](../../../deep-generated/shaders/Wt3XRX-Path_traced_GI.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_path_traced_gi_reprojection）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 7，texture 1；预览 完整可预览
 
 **为什么读它**
 
-一个多 buffer path traced GI 实验。它把命中位置、间接光重投影、直接光/体积雾合成和最终 bloom 分成不同 pass，只对 GI 部分做历史累积，以获得更锐利的实时全局光照结果。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+一个多 buffer path traced GI 实验。它把命中位置、间接光重投影、直接光/体积雾合成和最终 DOF/bloom 分成不同 pass，只对 GI 部分做历史累积，以避免整个画面被时域混合拖糊。它适合学习“世界空间 hit reprojection”和“把 noisy GI 与清晰 direct/fog composite 分离”的实时路径追踪组织方式。
 
 **做法拆解**
 
-Common 定义相机、SDF fractal scene、法线估计、Henyey-Greenstein 相函数、直接光和雾参数。Buffer B 负责主射线追踪，输出每个像素的命中位置。Buffer C 才是 GI 核心：如果命中物体，就用 cosine-weighted hemisphere sample 做间接光采样，并通过 previousSample(hit) 将当前 hit 投影回上一帧，在 3x3 邻域里找可接受的历史样本，实现只重投影 GI 的时域累积。 Buffer D 把 GI、直接光、发光项和体积散射合成：未命中处走背景/雾，命中处用 SDF 材质和 directLight，再沿视线分 FogSteps 累积体积光。Image pass 做 bloom 和 ACESFilm tonemap。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/后处理/Bloom_Glow 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+Common 定义相机、SDF fractal scene、法线估计、Henyey-Greenstein 相函数、直接光和雾参数。SDF 是一个 Mandelbox/折叠类 fractal：多次 clamp、sphere inversion、缩放和旋转后返回距离。directLight 用 SDF shadow march 估计面光源可见性，雾使用 Density、Anisotropy 和 FogSteps 控制。 Buffer B 负责主射线追踪，输出每个像素的命中位置；Buffer A 把上一帧 Buffer B 线性拷贝成 previous hit buffer。Buffer C 才是 GI 核心：如果命中物体，就对法线半球做 cosine-weighted sample，沿随机方向继续 trace，命中后累计发光项和 directLight，未命中则返回背景雾光。这个 pass 只计算间接光，不负责最终直射和雾。 previousSample(hit) 是此作品的关键。它把当前世界空间 hit point 用上一帧相机投回屏幕，在 3x3 邻域内查 previous hit buffer，找与当前 hit 距离最接近的历史样本；如果距离低于随视距和焦距缩放的阈值，就读取上一帧 GI history。随后 Buffer C 用当前新采样和历史 GI 做逐样本平均，并用 sample count 限制过度累积。 Buffer D 把 GI、直接光、发光项和体积散射合成：命中物体时用材质色乘以 GI + directLight，未命中处走背景；再沿视线分 FogSteps 采样体积雾，把 direct light…
 
 **独特亮点**
 
-GI 的历史累积可以按命中点位置重投影，而不是简单屏幕空间累积。；previousSample 用上一帧相机把世界点投回屏幕，再用邻域距离筛选历史样本。；间接光采样和体积雾合成分 pass，便于分别调噪声和清晰度。；对预览器来说，历史 buffer 自拷贝/反馈链路是必须重点验证的能力。
+GI 的历史累积可以按命中点位置重投影，而不是简单屏幕空间累积。；previousSample 用上一帧相机把世界点投回屏幕，再用邻域距离筛选历史样本。；间接光采样和体积雾合成分 pass，便于分别调噪声和清晰度。；对预览器来说，历史 buffer 自拷贝/反馈链路是必须重点验证的能力。；低样本 path tracing 可以只稳定噪声项，把 direct lighting、fog、postprocess 留在当前帧。
 
 **学习动作**
 
@@ -358,10 +357,6 @@ GI 的历史累积可以按命中点位置重投影，而不是简单屏幕空�
 - 当前本地预览黑屏，文档只记录代码结构；后续应修复 preview 对反馈 buffer 的支持后重截。
 - 单帧 GI 噪声高，必须依赖多帧积累。
 - 未在源码中看到明确许可声明。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/后处理/Bloom_Glow 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 ### #310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学...
 

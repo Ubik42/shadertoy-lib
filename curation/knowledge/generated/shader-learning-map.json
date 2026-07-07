@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T13:54:20.146Z",
+  "generated_at": "2026-07-07T13:57:19.493Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -26573,7 +26573,7 @@
       "difficulty": 5,
       "role": "reference",
       "priority": 94,
-      "why_learn": "一个基于屏幕空间 horizon integral 的多反弹 GI shader。它先生成 G-buffer，再沿屏幕方向用 bitmask 累积可见 horizon 角度贡献，最后通过时域累积降噪，在动态室内场景中展示彩色间接光。",
+      "why_learn": "一个基于屏幕空间 horizon integral 的多反弹 GI shader。它先生成 G-buffer，再沿屏幕方向用 32-bit bitmask 累积可见 horizon 角度贡献，最后通过重投影、双边/自适应空间滤波和时域累积降噪，在动态室内场景中展示彩色间接光。学习价值在于“如何从屏幕空间 G-buffer 近似可见性积分”，以及这种方法为什…",
       "key_takeaways": [
         "屏幕空间 GI 可以把 horizon 可见性压缩成 bitmask，降低重复遮挡计算。",
         "G-buffer、horizon trace、temporal accumulation、display 的 pass 分工很清晰。",
@@ -26675,7 +26675,7 @@
           "屏幕空间 horizon integral GI",
           "G-buffer、horizon bitmask 可见性、彩色间接光和 temporal accumulation 是高级光照参考"
         ],
-        "summary_excerpt": "一个基于屏幕空间 horizon integral 的多反弹 GI shader。它先生成 G-buffer，再沿屏幕方向用 bitmask 累积可见 horizon 角度贡献，最后通过时域累积降噪，在动态室内场景中展示彩色间接光。"
+        "summary_excerpt": "一个基于屏幕空间 horizon integral 的多反弹 GI shader。它先生成 G-buffer，再沿屏幕方向用 32-bit bitmask 累积可见 horizon 角度贡献，最后通过重投影、双边/自适应空间滤波和时域累积降噪，在动态室内场景中展示彩色间接光。学习价值在于“如何从屏幕空间 G-buffer 近似可见性积分”，以及这种方法为什么快、为什么有屏幕外信息缺失。"
       }
     },
     {
@@ -33458,7 +33458,7 @@
       "difficulty": 5,
       "role": "reference",
       "priority": 94,
-      "why_learn": "一个多 buffer path traced GI 实验。它把命中位置、间接光重投影、直接光/体积雾合成和最终 bloom 分成不同 pass，只对 GI 部分做历史累积，以获得更锐利的实时全局光照结果。",
+      "why_learn": "一个多 buffer path traced GI 实验。它把命中位置、间接光重投影、直接光/体积雾合成和最终 DOF/bloom 分成不同 pass，只对 GI 部分做历史累积，以避免整个画面被时域混合拖糊。它适合学习“世界空间 hit reprojection”和“把 noisy GI 与清晰 direct/fog composite 分离”的实时路径…",
       "key_takeaways": [
         "GI 的历史累积可以按命中点位置重投影，而不是简单屏幕空间累积。",
         "previousSample 用上一帧相机把世界点投回屏幕，再用邻域距离筛选历史样本。",
@@ -33563,7 +33563,7 @@
           "多 buffer path traced GI",
           "命中位置重投影、GI 历史累积、直接光/体积雾合成和 bloom 是全局光照管线参考"
         ],
-        "summary_excerpt": "一个多 buffer path traced GI 实验。它把命中位置、间接光重投影、直接光/体积雾合成和最终 bloom 分成不同 pass，只对 GI 部分做历史累积，以获得更锐利的实时全局光照结果。"
+        "summary_excerpt": "一个多 buffer path traced GI 实验。它把命中位置、间接光重投影、直接光/体积雾合成和最终 DOF/bloom 分成不同 pass，只对 GI 部分做历史累积，以避免整个画面被时域混合拖糊。它适合学习“世界空间 hit reprojection”和“把 noisy GI 与清晰 direct/fog composite 分离”的实时路径追踪组织方式。"
       }
     },
     {
@@ -56498,7 +56498,7 @@
       "difficulty": 5,
       "role": "reference",
       "priority": 96,
-      "why_learn": "一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为 geometry volume 和 albedo volume，再逐帧在邻居 voxel 之间传播球谐表示的 RGB 光通量，最终 raymarch 场景时从 LPV 中采样低频间接光和雾光。",
+      "why_learn": "一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为 geometry volume 和 albedo volume，再逐帧在邻居 voxel 之间传播球谐表示的 RGB 光通量，最终 raymarch 场景时从 LPV 中采样低频间接光和雾光。它是学习“体素 GI 缓存”非常清楚的案例：可…",
       "key_takeaways": [
         "3D 体素数据可以打包到 2D buffer，需要明确 pack/unpack 规则和 channel layout。",
         "LPV 文档要分清 geometry volume、albedo volume、radiance volume 三类数据。",
@@ -56598,7 +56598,7 @@
           "32^3 Light Propagation Volume",
           "geometry/albedo/radiance volume、2D 打包和球谐传播完整展示体素 GI 管线"
         ],
-        "summary_excerpt": "一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为 geometry volume 和 albedo volume，再逐帧在邻居 voxel 之间传播球谐表示的 RGB 光通量，最终 raymarch 场景时从 LPV 中采样低频间接光和雾光。"
+        "summary_excerpt": "一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为 geometry volume 和 albedo volume，再逐帧在邻居 voxel 之间传播球谐表示的 RGB 光通量，最终 raymarch 场景时从 LPV 中采样低频间接光和雾光。它是学习“体素 GI 缓存”非常清楚的案例：可见性来自 geometry volume，颜色来自 albedo volume，光能来自 radiance volume 的邻域传播。"
       }
     },
     {
