@@ -57,7 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #277 OCEAN ELEMENTAL / MIT 许可的水元素实体 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个 MIT 许可的水元素实体 shader。它用 SDF 圆锥和球体拼出人形水体轮廓，再叠加波浪位移、三平面细节法线、PBR 反射、折射吸收和 Henyey-Greenstein 体散射，表现半透明水构成的角色。 | [doc](../../../deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md) |
-| #981 Storm in a teacup / 程序化水体或海面效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Storm in a teacup 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、pro… | [doc](../../../deep-generated/shaders/tsVcWt-Storm_in_a_teacup.md) |
 
 本章学习目标：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
 
@@ -67,7 +66,7 @@
 - 难度范围：1-5
 - 角色结构：核心 23，参考 10，案例 3，教程 2，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 2
-- 整理质量：已深读 37，结构化草稿 1，其他生成/未知 1
+- 整理质量：已深读 38，结构化草稿 0，其他生成/未知 1
 
 高频辅助技术：
 
@@ -79,9 +78,9 @@
 | 技术实现/几何生成/SDF_Raymarching | 29 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 26 |
 | 技术实现/运行能力/依赖外部媒体 | 21 |
-| 技术实现/程序信号/fBM_多层噪声 | 20 |
 | 技术实现/几何生成/高度场追踪 | 20 |
 | 技术实现/音视频与输入/纹理采样 | 20 |
+| 技术实现/程序信号/fBM_多层噪声 | 19 |
 | 技术实现/渲染与材质/体积渲染 | 19 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 14 |
 | 技术实现/后处理/色调映射 | 13 |
@@ -131,7 +130,7 @@
 
 ### 云、雾、烟与体积积分（5）
 
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/渲染与材质/体积渲染。 本章目标仍然是：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -139,7 +138,7 @@
 | #337 Lonely Waters / 轻量程序海洋 shader | 3 | 核心 | 快速海面可从高度场开始，不必一上来做复杂体积或 FFT。；exp(sin(x)-1) 叠加方向波能产生比普通 sine 更尖锐的波峰。；反射天空和折射太阳高光一起用，能让低成本水… |
 | #775 Underwater Sun Rays / 水下仰视场景 shader | 3 | 核心 | 水面可以先作为高度场求交，不一定写成完整三维 SDF。；对高度场求交时，二分查找比 sphere tracing 更容易稳定。；用两组相反方向的波叠加，可以避免水面运动显得单向和… |
 | #858 Beneath the Sea / 海底高度场场景 shader | 3 | 核心 | 海床可以先用高度场 march，不必做完整三维 SDF。；程序焦散适合用周期三角递推加高次幂压线。；水下光束可以用一维扰动条纹近似，不一定要做真实体积光。；漂浮颗粒能显著增强水体… |
-| #981 Storm in a teacup / 程序化水体或海面效果 | 3 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把最终调色、暗角、bloom、gamma 等放… |
+| #981 Storm in a teacup / 单 pass 微缩 SDF 场景 | 3 | 核心 | 混合硬表面和体积物时，isCloud 这类命中类型标志很有用。；容器内水面可用 max(surface, containerInner) 裁切。；体积云可以先用 SDF 外壳定位… |
 
 ### Hash、随机、噪声与 fBM（4）
 
@@ -355,7 +354,7 @@ Image pass 是主体，包含海面、舷窗和船舱三部分。oceanFundamenta
 
 **对照阅读**
 
-#981 Storm in a teacup / 程序化水体或海面效果、#467 Kelp Forest / 程序化水下生态 raymarch 场景、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...
+#467 Kelp Forest / 程序化水下生态 raymarch 场景、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...、#858 Beneath the Sea / 海底高度场场景 shader
 
 **边界与注意**
 
@@ -738,7 +737,7 @@ Submerge 是一个水下氛围 shader，包含视觉多 buffer 和 Sound pass。
 
 **对照阅读**
 
-#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#977 Submerge / 水下氛围 shader、#981 Storm in a teacup / 程序化水体或海面效果、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果
+#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#977 Submerge / 水下氛围 shader、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#177 Misty Lake / 湖面晨雾风景 shader
 
 **边界与注意**
 
@@ -890,7 +889,7 @@ map() 返回 min 距离时额外保留两个场的差值，可在 shading 阶段
 
 **对照阅读**
 
-#775 Underwater Sun Rays / 水下仰视场景 shader、#983 anime water splash FX / 程序化水体或海面效果、#858 Beneath the Sea / 海底高度场场景 shader、#981 Storm in a teacup / 程序化水体或海面效果
+#775 Underwater Sun Rays / 水下仰视场景 shader、#983 anime water splash FX / 程序化水体或海面效果、#858 Beneath the Sea / 海底高度场场景 shader、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...
 
 **边界与注意**
 
@@ -1344,7 +1343,7 @@ hash 和 noise 是基础 2D value noise。map_octave 是水面波形的核心，
 
 **对照阅读**
 
-#981 Storm in a teacup / 程序化水体或海面效果、#858 Beneath the Sea / 海底高度场场景 shader、#983 anime water splash FX / 程序化水体或海面效果、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果
+#981 Storm in a teacup / 单 pass 微缩 SDF 场景、#858 Beneath the Sea / 海底高度场场景 shader、#983 anime water splash FX / 程序化水体或海面效果、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果
 
 **边界与注意**
 
@@ -1382,7 +1381,7 @@ hash 和 noise 是基础 2D value noise。map_octave 是水面波形的核心，
 
 **对照阅读**
 
-#775 Underwater Sun Rays / 水下仰视场景 shader、#981 Storm in a teacup / 程序化水体或海面效果、#489 Frozen Lake / 平面冰湖 shader、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...
+#775 Underwater Sun Rays / 水下仰视场景 shader、#489 Frozen Lake / 平面冰湖 shader、#981 Storm in a teacup / 单 pass 微缩 SDF 场景、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...
 
 **边界与注意**
 
@@ -1458,7 +1457,7 @@ hash 和 noise 是基础 2D value noise。map_octave 是水面波形的核心，
 
 **对照阅读**
 
-#983 anime water splash FX / 程序化水体或海面效果、#775 Underwater Sun Rays / 水下仰视场景 shader、#858 Beneath the Sea / 海底高度场场景 shader、#981 Storm in a teacup / 程序化水体或海面效果
+#983 anime water splash FX / 程序化水体或海面效果、#775 Underwater Sun Rays / 水下仰视场景 shader、#858 Beneath the Sea / 海底高度场场景 shader、#981 Storm in a teacup / 单 pass 微缩 SDF 场景
 
 **边界与注意**
 
@@ -1466,27 +1465,27 @@ hash 和 noise 是基础 2D value noise。map_octave 是水面波形的核心，
 - 泡沫分布由屏幕中心距离控制，默认不适合任意形状岸线。
 - 周期化坐标可能在大面积铺展时暴露重复感。
 
-### #981 Storm in a teacup / 程序化水体或海面效果
+### #981 Storm in a teacup / 单 pass 微缩 SDF 场景
 
 - 原站：https://www.shadertoy.com/view/tsVcWt
 - 深读：[doc](../../../deep-generated/shaders/tsVcWt-Storm_in_a_teacup.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：云、雾、烟与体积积分、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、2D SDF 图形、体素_网格遍历、Bloom_Glow
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_teacup_sdf_cloud_sea_micro_scene_deep）
+- 技术标签：云、雾、烟与体积积分、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、体素_网格遍历、麦克风_摄像头、Bloom_Glow
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Storm in a teacup 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 ao、applyLighting、calcNormal、calcShadow、cloudAo 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Storm in a teacup 是一个单 pass 微缩 SDF 场景：茶杯/碟子、杯中程序海面、小飞机、体积云和闪电 glow 都在同一个 map 中组织。它的亮点不是某一个公式，而是场景工程取舍：硬物体直接 raymarch，云命中后继续穿透并做二次密度采样，海面被杯体裁切，小飞机用低成本 box SDF 保持可读性。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter。 - GLSL 行数：278 - GLSL 字节数：7559 - 主要函数名：ao, applyLighting, calcNormal, calcShadow, cloudAo, cloudLighting, cloudNormal, getRayDir, getSceneColor, mainImage, noise, rot, sdBox, sdCappedCylinder, sdCloud, sdSaucer, smin, vignette - bufferReads: 0 - textureSamples: 0 - loops: 4 - noiseMentions: 7 - raymarchMentions: 1 - sdfMentions: 34 - lightingMentions: 2 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 ao、applyLighting、calcNormal、cal…
+这是 single image pass，无外部媒体依赖。源码声明为 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。 - GLSL 行数：278 - GLSL 字节数：7559 - 主要函数名：sdCup, sdSea, sdSaucer, sdCloud, sdPlane, map, getSceneColor, calcNormal, cloudNormal, calcShadow, applyLighting, cloudLighting - 关键技术：SDF scene composition、smooth min cup、procedural sea height、cloud SDF density、second pass cloud integration、small plane SDF、lightning/glow ### MarchData：距离、材质和云标志 代码用 MarchData 同时返回距离、材质颜色和 isCloud 标志。这很重要：普通物体命中就可以停止 raymarch，但云是半透明体积，需要特殊处理。 map(p) 会综合杯子、碟子、海面、飞机、地面、闪电和云，返回最近对象。 ### 茶杯和海面 sdCup 用球/碗形距离和 smooth min 构造杯壁，同时调用 sdSea 把海面限制在杯内。sdSea 用多轮正弦波和旋转坐标制造低面感波浪，最后用 max(p.y + 1 - wave * .3, bowlInner) 把水面和杯内边界结合。 这种写法把容器和内容物耦合起来：海面不会无限延伸，而是被杯内形状裁…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把最终调色、暗角、bloom、gamma 等放在末端 pass。
+混合硬表面和体积物时，isCloud 这类命中类型标志很有用。；容器内水面可用 max(surface, containerInner) 裁切。；体积云可以先用 SDF 外壳定位，再做少量内部采样。；小型道具不必高精度，低面风格可以成为视觉选择。；微缩场景要优先保清楚轮廓和构图，不必每个系统都物理正确。
 
 **学习动作**
 
@@ -1496,17 +1495,13 @@ Storm in a teacup 是一个程序化水体或海面效果。代码结构属于 s
 
 **对照阅读**
 
-#775 Underwater Sun Rays / 水下仰视场景 shader、#858 Beneath the Sea / 海底高度场场景 shader、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#977 Submerge / 水下氛围 shader
+#775 Underwater Sun Rays / 水下仰视场景 shader、#858 Beneath the Sea / 海底高度场场景 shader、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#660 Day at the Lake / Nimitz 风格 cyclic noise 湖景 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000115-tsVcWt-Storm_in_a_teacup/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 ao、applyLighting、calcNormal、calcShadow、cloudAo、cloudLighting 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/2D SDF 图形、技术实现/几何生成/体素_网格遍历 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 云是简化二次采样，不是真实体积散射。
+- 海面刻意低面，不能当作真实水体参考。
+- 全场景塞进一个 pass，功能边界比较紧。
 
 ### #849 A river / 短小的 3D 高度场河流 shader
 

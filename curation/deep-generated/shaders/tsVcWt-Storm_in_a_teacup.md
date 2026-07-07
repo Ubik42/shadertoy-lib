@@ -8,70 +8,81 @@ source_url: https://www.shadertoy.com/view/tsVcWt
 local_folder: assets/love-top-1000/000115-tsVcWt-Storm_in_a_teacup
 thumbnail: assets/love-top-1000/000115-tsVcWt-Storm_in_a_teacup/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_teacup_sdf_cloud_sea_micro_scene_deep
 draft_source: curation/generated/shaders/tsVcWt-Storm_in_a_teacup.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Storm in a teacup 主要归入 water-ocean: 水体 / 海面；cloud-sky-atmosphere: 云 / 天空 / 大气；space-astronomy: 太空 / 星云 / 行星；abstract-pattern: 抽象图案 / 程序纹理。
+画面是一个茶杯里的微缩风暴场景：杯子和碟子是 SDF 物体，杯中有低面/体素感的海面，杯上方有一团体积云，小飞机围绕云和茶杯飞行，偶尔有闪电式 glow。它是一个完整微缩叙事场景，而不是单独的水体或云 shader。
+
+这个案例适合学习“如何在一个单 pass SDF raymarch 中混合硬表面、程序海面、体积云和小型运动物体”。每一部分都不算极致，但组合完整。
 
 原始标签包括：3d, raymarching, water, cineshader。
 
-原始描述线索：This started with me trying to work out how to make a cloud, and then developed from there. The sea and plane are deliberately voxel-y, partly to keep the frame rate up and partly coz I just like it. No airplanes were harmed in the making of this shader.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索：trying to work out how to make a cloud, and then developed from there；sea and plane are deliberately voxel-y。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
-
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter。
+这是 single image pass，无外部媒体依赖。源码声明为 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。
 
 - GLSL 行数：278
 - GLSL 字节数：7559
-- 主要函数名：`ao`, `applyLighting`, `calcNormal`, `calcShadow`, `cloudAo`, `cloudLighting`, `cloudNormal`, `getRayDir`, `getSceneColor`, `mainImage`, `noise`, `rot`, `sdBox`, `sdCappedCylinder`, `sdCloud`, `sdSaucer`, `smin`, `vignette`
+- 主要函数名：`sdCup`, `sdSea`, `sdSaucer`, `sdCloud`, `sdPlane`, `map`, `getSceneColor`, `calcNormal`, `cloudNormal`, `calcShadow`, `applyLighting`, `cloudLighting`
+- 关键技术：SDF scene composition、smooth min cup、procedural sea height、cloud SDF density、second pass cloud integration、small plane SDF、lightning/glow
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 4
-- noiseMentions: 7
-- raymarchMentions: 1
-- sdfMentions: 34
-- lightingMentions: 2
-- derivativeMentions: 0
+### MarchData：距离、材质和云标志
 
-Pass 结构如下：
+代码用 `MarchData` 同时返回距离、材质颜色和 `isCloud` 标志。这很重要：普通物体命中就可以停止 raymarch，但云是半透明体积，需要特殊处理。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+`map(p)` 会综合杯子、碟子、海面、飞机、地面、闪电和云，返回最近对象。
+
+### 茶杯和海面
+
+`sdCup` 用球/碗形距离和 smooth min 构造杯壁，同时调用 `sdSea` 把海面限制在杯内。`sdSea` 用多轮正弦波和旋转坐标制造低面感波浪，最后用 `max(p.y + 1 - wave * .3, bowlInner)` 把水面和杯内边界结合。
+
+这种写法把容器和内容物耦合起来：海面不会无限延伸，而是被杯内形状裁掉。
+
+### 云的处理
+
+`sdCloud(p)` 先用两个球团生成云的大形体，再用两层 3D noise 扣出蓬松边缘。主 raymarch 遇到云时，不直接结束，而是记录 `cloudP`，设置 `hideCloud = true`，继续寻找后面的硬表面。
+
+命中结束后，如果经过了云，会沿射线在云内部做 20 次采样，累积密度 `den`，再用 `cloudLighting` 计算云颜色。这是一个简化的体积云二次积分。
+
+### 小飞机和闪电
+
+`sdPlane` 用多个 box SDF 组合机身、螺旋桨、尾翼和机翼，并通过旋转和位置偏移让它绕场景运动。作者故意保留体素/低面风格，降低成本也符合缩略图的玩具感。
+
+闪电由 `flash` 随机触发，`map` 中生成一条细长距离场并累积 `glow`，画面会偶尔变亮。
+
+### 光照
+
+硬表面使用 `calcNormal`、`calcShadow`、AO 和指数距离衰减。云使用单独的 `cloudNormal`、`cloudAo` 和 `cloudLighting`。最后做 gamma 和 vignette。
 
 ## 重写简介
 
-Storm in a teacup 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Storm in a teacup 是一个单 pass 微缩 SDF 场景：茶杯/碟子、杯中程序海面、小飞机、体积云和闪电 glow 都在同一个 `map` 中组织。它的亮点不是某一个公式，而是场景工程取舍：硬物体直接 raymarch，云命中后继续穿透并做二次密度采样，海面被杯体裁切，小飞机用低成本 box SDF 保持可读性。
+
+## 教学拆解
+
+1. 用结构化返回值携带距离、材质和是否为云。
+2. 用 SDF 构造容器，再让内容物受容器距离限制。
+3. 对云这种半透明对象，命中后不要立即停止。
+4. 记录云入口，再沿射线二次采样密度。
+5. 用简单 box SDF 拼小物件，保证场景叙事。
+6. 最后用闪电、雾化、vignette 把微缩场景统一起来。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 混合硬表面和体积物时，`isCloud` 这类命中类型标志很有用。
+- 容器内水面可用 `max(surface, containerInner)` 裁切。
+- 体积云可以先用 SDF 外壳定位，再做少量内部采样。
+- 小型道具不必高精度，低面风格可以成为视觉选择。
+- 微缩场景要优先保清楚轮廓和构图，不必每个系统都物理正确。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000115-tsVcWt-Storm_in_a_teacup/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/tsVcWt-Storm_in_a_teacup.md`
-- Local folder: `assets/love-top-1000/000115-tsVcWt-Storm_in_a_teacup`
-- Thumbnail: `assets/love-top-1000/000115-tsVcWt-Storm_in_a_teacup/thumbnail.jpg`
+- 云是简化二次采样，不是真实体积散射。
+- 海面刻意低面，不能当作真实水体参考。
+- 全场景塞进一个 pass，功能边界比较紧。
+- 授权为 CC BY-NC-SA 3.0，复用时需要遵守非商业和相同方式共享限制。

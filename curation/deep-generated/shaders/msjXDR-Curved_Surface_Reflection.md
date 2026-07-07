@@ -8,71 +8,80 @@ source_url: https://www.shadertoy.com/view/msjXDR
 local_folder: assets/love-top-1000/000123-msjXDR-Curved_Surface_Reflection
 thumbnail: assets/love-top-1000/000123-msjXDR-Curved_Surface_Reflection/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_interactive_curve_reflection_feedback_deep
 draft_source: curation/generated/shaders/msjXDR-Curved_Surface_Reflection.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Curved Surface Reflection 主要归入 uncategorized: 未归类视觉效果。
+画面是一个 2D 光线反射教学工具：左侧有可拖动控制点组成的曲面，右侧有光源发射段和 spread 控制点，彩色光束射向曲线后发生反射，并通过反馈积累形成柔和光带。它不是材质渲染，也不是 3D 镜面，而是用 2D 线段交点和反射公式做的交互式 ray simulator。
+
+这个案例适合学习“如何在 Shadertoy 的 buffer 中存 UI 状态、曲线数据和时间积累结果”。它的复杂度主要在数据组织，而不是光照公式。
 
 原始标签包括：2d。
 
-原始描述线索：Test reflection of rays on curved surface Click and drag on the control points to change the surface Top-left knob control the "spread" of the emitted light Other settings are in the "Common" tab
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索：Click and drag on the control points to change the surface；Top-left knob control the spread of emitted light。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
-
-主要技术归类为：lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+这是 common + self-feedback Buffer A + Image。Buffer A 的 iChannel0 读取自己上一帧，用若干行像素存储曲线、控制点、UI 状态和历史光照；Image pass 负责 tone mapping 和 UI 绘制。
 
 - GLSL 行数：529
 - GLSL 字节数：16705
-- 主要函数名：`FindCurveBounds`, `GetCtrlPos`, `GetCurvePos`, `GetUIValue`, `GetValue`, `NearestPercentSegment`, `cross2D`, `curveIntersection`, `distanceToSegment`, `distanceToSegmentSquared`, `getPoint`, `hash23`, `lengthSquared`, `lineIntersection`, `mainImage`, `rnd`, `rnd3`, `someFunction`
+- 主要函数名：`lineIntersection`, `curveIntersection`, `GetCtrlPos`, `GetCurvePos`, `GetValue`, `NearestPercentSegment`, `distanceToSegment`, `FindCurveBounds`, `mainImage`
+- 关键技术：self-feedback state buffer、Bezier-like curve sampling、line segment intersection、2D reflection、temporal accumulation、interactive control points
 
-- bufferReads: 0
-- textureSamples: 15
-- loops: 10
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 4
-- derivativeMentions: 0
+### Buffer 行作为数据结构
 
-Pass 结构如下：
+Buffer A 不是只存颜色。它按 y 坐标划分数据：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | 0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
-| Common | common | `common.glsl` | - | - |
+- y < 1：存平滑后的曲线采样点，约 30 个点。
+- 1 <= y < 2：存控制点、光源端点和 spread 控制点。
+- 特定行/列：存当前鼠标选中的控制点 index。
+- 其他区域：存光线渲染结果和上一帧历史。
+
+这是一种很 Shadertoy 的工程技巧：没有对象/数组持久状态时，就把 buffer 像小型纹理数据库一样使用。
+
+### 曲线和交点
+
+曲线本身由 6 个控制点生成，Buffer A 先把控制点插值成 `line_points` 个曲线采样。`curveIntersection` 把曲线看成一串线段，测试光线线段与曲线线段是否相交，并选取离光线起点最近的交点。
+
+命中后，根据交点附近的曲线切线估计法线，再用 `reflect(raydir, n)` 得到反射方向。最多反射 6 次。
+
+### 每帧发射随机光线
+
+每帧发射 `ray_per_frame = 20` 条光线。光线起点沿发射段随机分布，方向根据 spread 控制点扰动。颜色按发射段位置映射成 RGB 渐变，所以不同位置发出的光有不同色彩。
+
+光线路径不是画成几何线，而是对当前像素到光线路段的距离做衰减，距离越近越亮。
+
+### 时间积累
+
+Buffer A 会把当前帧新光线结果和上一帧历史按 `timeblur = 0.9` 混合。这样每帧只发 20 条光线，也能在几秒内积累出平滑的彩色光束分布。Image pass 再做 smoothstep、gamma 和 UI 覆盖。
 
 ## 重写简介
 
-Curved Surface Reflection 是一个Curved Surface Reflection 相关的程序视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 lighting / material shading、temporal feedback / accumulation、postprocess / screen filter、texture / media sampling。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Curved Surface Reflection 是一个交互式 2D 曲面反射模拟 shader。它用反馈 buffer 存储曲线采样、控制点和历史光照；每帧随机发射少量彩色光线，计算与曲线折线段的最近交点，用切线法线做反射，并通过时间积累形成连续光带。它的学习价值在于展示 Shadertoy 里如何把“UI 状态 + 几何数据 + 渲染历史”塞进同一个 buffer。
+
+## 教学拆解
+
+1. 用 buffer 的低几行保存控制点和曲线采样。
+2. 把曲线离散成线段，先做稳定的线段相交。
+3. 命中后从邻近曲线点估计切线和法线。
+4. 用 `reflect` 迭代多次反射。
+5. 每帧只发少量随机光线，用时间反馈积累平滑结果。
+6. Image pass 单独做 UI 绘制和 tone mapping。
 
 ## 可复用技巧
 
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- Shadertoy buffer 可以当状态纹理使用，保存 UI 和模拟数据。
+- 交互式教学工具可以先用 2D 线段近似曲线，稳定性高。
+- 随机采样 + 时间积累适合光线、粒子、散射等高采样问题。
+- UI 控制点和渲染内容放同一个 buffer 时，要明确分区。
+- 对学习反射，2D 工具比直接上复杂 3D 材质更直观。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000123-msjXDR-Curved_Surface_Reflection/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/msjXDR-Curved_Surface_Reflection.md`
-- Local folder: `assets/love-top-1000/000123-msjXDR-Curved_Surface_Reflection`
-- Thumbnail: `assets/love-top-1000/000123-msjXDR-Curved_Surface_Reflection/thumbnail.jpg`
+- 曲线是折线近似，局部法线会受采样密度影响。
+- 反射只在 2D 中进行，没有折射、吸收、真实能量守恒。
+- self-feedback 状态布局不易维护，扩展更多 UI 会变复杂。
+- 每帧采样少，需要时间积累；快速拖动控制点时会有历史残影。

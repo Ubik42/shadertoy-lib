@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #856 Bubble Buckey Balls / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Bubble Buckey Balls 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance… | [doc](../../../deep-generated/shaders/lslSRf-Bubble_Buckey_Balls.md) |
 | #189 Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader | 生成记录，待确认深度（reviewed_code_preview_failed） | 一个以折射多面体为主体的玻璃感 shader。它在 Buffer A 中用 SDF/raymarch 构造多面体和环境反射，再在 Image pass 做景深、bokeh 和 bloom，形成暗场摄影式的折射物体。当前本地预览失败，视觉结… | [doc](../../../deep-generated/shaders/DtjSWh-Refractive_Polyhedron.md) |
 | #975 DragonBall / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | DragonBall 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material sha… | [doc](../../../deep-generated/shaders/Mtd3DB-DragonBall_.md) |
 
@@ -68,24 +67,24 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：已深读 37，结构化草稿 2，其他生成/未知 1
+- 整理质量：已深读 38，结构化草稿 1，其他生成/未知 1
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
-| 技术实现/渲染与材质/反射_折射_Fresnel | 38 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 39 |
 | 技术实现/几何生成/SDF_Raymarching | 37 |
 | 技术实现/运行能力/可完整预览 | 34 |
 | 技术实现/渲染与材质/法线_阴影_AO | 31 |
 | 技术实现/运行能力/依赖外部媒体 | 29 |
 | 技术实现/音视频与输入/纹理采样 | 22 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 21 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 20 |
 | 技术实现/音视频与输入/Cubemap | 20 |
-| 技术实现/渲染与材质/体积渲染 | 17 |
+| 技术实现/渲染与材质/体积渲染 | 16 |
 | 技术实现/状态与模拟/多 Pass 管线 | 16 |
-| 技术实现/后处理/色调映射 | 14 |
 | 技术实现/后处理/Blur_Gaussian_Bokeh | 14 |
+| 技术实现/后处理/色调映射 | 13 |
 
 ## 技术簇与合并阅读
 
@@ -93,7 +92,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（15）
 
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/渲染与材质/反射_折射_Fresnel。 本章目标仍然是：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/反射_折射_Fresnel、技术实现/运行能力/可完整预览。 本章目标仍然是：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -102,7 +101,7 @@
 | #492 a study of glass / 多阶段玻璃折射研究 shader | 5 | 进阶 | 距离函数可以同时返回材质参数，方便折射 raymarch 在命中点直接获取透射/吸收。；inside 状态配合 dmod=-1 是处理透明物体内部 marching 的关键。；B… |
 | #459 Shuffle box / 透明盒体色散实验 | 5 | 进阶 | 色散可以用外层 wavelength loop 近似，每个波长使用不同 IOR 和 spectrum 权重。；对薄壳/玻璃体 raymarch 时，进入物体后可通过距离符号反转追… |
 | #366 Raymarched Reflections / 清晰的 raymarch 反射教学场景 | 3 | 教程 | 反射射线可以使用更少步数和更松阈值，把成本控制住。；从命中点发反射 ray 时必须沿 normal 轻微偏移，避免再次命中自身。；教学 shader 适合把成本取舍写得直白，后续… |
-| #856 Bubble Buckey Balls / 以程序几何为核心的三维 shader | 4 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用密度场积分塑造云、雾、烟或体积光。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部… |
+| #856 Bubble Buckey Balls / 重复 buckyball SDF 场景 | 4 | 核心 | 对称结构优先用 abs(p) 折到一个象限，减少代码量。；复杂 SDF 场景应尽早引入 material ID。；分子、网格、骨架类形体可由 sphere + segment 组… |
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（4）
 
@@ -206,7 +205,7 @@ Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A ra
 
 **对照阅读**
 
-#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader、#290 IcePrimitives / 可调参数的 SDF 冰材质基元展示、#668 Crystal Drops / 多 pass 透明液滴光学 shader
+#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#290 IcePrimitives / 可调参数的 SDF 冰材质基元展示、#668 Crystal Drops / 多 pass 透明液滴光学 shader
 
 **边界与注意**
 
@@ -320,7 +319,7 @@ GLSL 中无法递归时，可以用固定数组模拟 ray tree，再反向合成
 
 **对照阅读**
 
-#892 Creation Stone / 透明蓝色宝石/水晶 shader、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader
+#892 Creation Stone / 透明蓝色宝石/水晶 shader、#668 Crystal Drops / 多 pass 透明液滴光学 shader、#269 Bidirectional Laser Tracer / 带相机控制的双向激光路径追踪 shader、#607 Multiple Transparency / 手动 ray stack 的多透明物体实验
 
 **边界与注意**
 
@@ -471,7 +470,7 @@ Buffer A 是完整主体渲染。Scene 用 Sphere、Box、UnionSoft、SubstractR
 
 **对照阅读**
 
-#197 Fractured Orb / 碎裂透明球体 shader、#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader、#402 marble / 玻璃弹珠 raymarch shader、#239 prism liquid / 透明棱镜与液滴的 raymarch 小品
+#197 Fractured Orb / 碎裂透明球体 shader、#402 marble / 玻璃弹珠 raymarch shader、#239 prism liquid / 透明棱镜与液滴的 raymarch 小品、#459 Shuffle box / 透明盒体色散实验
 
 **边界与注意**
 
@@ -622,7 +621,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 
 **对照阅读**
 
-#932 A lonely diamond... / raymarch 透明钻石 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader、#402 marble / 玻璃弹珠 raymarch shader
+#932 A lonely diamond... / raymarch 透明钻石 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#402 marble / 玻璃弹珠 raymarch shader、#321 Fast Thin-Film Interference / 快速薄膜干涉和色散模拟 shader
 
 **边界与注意**
 
@@ -698,7 +697,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 
 **对照阅读**
 
-#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader、#936 simple refraction test / SDF 透明折射路径测试、#307 [SH18] The Eye / 程序化眼部特写
+#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#936 simple refraction test / SDF 透明折射路径测试、#307 [SH18] The Eye / 程序化眼部特写、#892 Creation Stone / 透明蓝色宝石/水晶 shader
 
 **边界与注意**
 
@@ -818,27 +817,27 @@ Refractive Index 是一个“先追激光路径，再从相机看折射场”的
 - 激光最多记录 10 个点，复杂几何内的多次反射/折射会被截断。
 - 反馈混合会造成拖影，适合风格化画面，不适合精准瞬态模拟。
 
-### #856 Bubble Buckey Balls / 以程序几何为核心的三维 shader
+### #856 Bubble Buckey Balls / 重复 buckyball SDF 场景
 
 - 原站：https://www.shadertoy.com/view/lslSRf
 - 深读：[doc](../../../deep-generated/shaders/lslSRf-Bubble_Buckey_Balls.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、半透明、次表面散射与有机材质、纹理、Cubemap、视频与外部媒体、曲线_线段距离、SDF_Raymarching、Cubemap、音乐 FFT、视频输入
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_buckyball_sdf_plausible_shading_deep）
+- 技术标签：SDF 基元、布尔组合与 Raymarching、半透明、次表面散射与有机材质、纹理、Cubemap、视频与外部媒体、曲线_线段距离、SDF_Raymarching、Cubemap、法线_阴影_AO、PBR_BRDF
 - Pass/Input：pass image 1；input cubemap 2；预览 完整可预览
 
 **为什么读它**
 
-Bubble Buckey Balls 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、volumetric rendering、lighting / material shading。它还会采样 cubemap 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 animateGlobals、buckeyballsobj、calcAO、calcNormal、calcSoftShadow 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Bubble Buckey Balls 是一个重复 buckyball SDF 场景，亮点在“几何对称构造 + 相对完整的材质光照”。它用黄金比例坐标、球 SDF 和线段 SDF 生成球/杆笼状结构，再通过空间重复制造大量泡泡团；材质层使用 roughness、metallic、Fresnel、GGX-like specular、cubemap 环境采样、AO 和软阴影，让粉紫泡泡具有反射和软糖感。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：609 - GLSL 字节数：18389 - 主要函数名：animateGlobals, buckeyballsobj, calcAO, calcNormal, calcSoftShadow, cartesianToPolar, chamberobj, distmarch, integrateDirLight, integrateEnvLight, mainImage, material, mergeobjs, pow5, rotateAroundXAxis, rotateAroundYAxis, sampleEnvLight, scenedf, segmentdf, shadeSurface, spheredf - bufferReads: 0 - textureSamples: 2 - loops: 3 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 24 - derivativeMentions: 0 …
+这是 single image pass，依赖两套 cubemap，用于环境反射和不同粗糙度的环境光。代码不是简单 Lambert，而写了较完整的 BRDF 近似。 - GLSL 行数：609 - GLSL 字节数：18389 - 主要函数名：buckeyballsobj, segmentdf, spheredf, chamberobj, scenedf, distmarch, calcNormal, calcAO, calcSoftShadow, material, integrateDirLight, integrateEnvLight, shadeSurface - 关键技术：SDF sphere/segment、golden ratio buckyball 坐标、空间重复、材质 ID、GGX-like specular、Fresnel、environment lighting、AO/soft shadow ### buckyball 几何 buckeyballsobj(p, mr) 用黄金比例相关坐标手写出一组顶点。代码先对位置取 abs(p)，利用八象限对称减少显式点数量。球体由 spheredf(ap - point, mr) 生成；杆件由 segmentdf(ap, a, b, br) 生成。 返回值是 vec2(distance, materialId)，球和杆使用不同材质 ID。这样场景不是只知道“离表面多远”，还知道命中的是泡泡球还是连接杆。 ### 重复空间和动画半径 scenedf 把空间平移后按 6 单位重复：mod(mp, vec3(6)) - vec3(3)。每个重复单元中的 buck…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用密度场积分塑造云、雾、烟或体积光。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。
+对称结构优先用 abs(p) 折到一个象限，减少代码量。；复杂 SDF 场景应尽早引入 material ID。；分子、网格、骨架类形体可由 sphere + segment 组合。；fantasy 材质也可以借用 PBR 的 roughness/metallic/Fresnel 组织方式。；重复空间加每格轻微半径变化，能快速制造群体动画。
 
 **学习动作**
 
@@ -848,17 +847,13 @@ Bubble Buckey Balls 是一个以程序几何为核心的三维 shader。代码�
 
 **对照阅读**
 
-#892 Creation Stone / 透明蓝色宝石/水晶 shader、#402 marble / 玻璃弹珠 raymarch shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#239 prism liquid / 透明棱镜与液滴的 raymarch 小品
+#402 marble / 玻璃弹珠 raymarch shader、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#285 Ray Marching Experiment n°35 / 贴图位移球体 raymarch 实验、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000125-lslSRf-Bubble_Buckey_Balls/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 animateGlobals、buckeyballsobj、calcAO、calcNormal、calcSoftShadow、cartesianToPolar 的职责；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 作者也指出需要优化；几何和光照都偏重，移动端压力较大。
+- buckyball 点和杆是手写坐标，换拓扑不方便。
+- 透明泡泡感主要来自颜色和环境反射，不是真正多层折射。
 
 ### #149 Spout / 折射水柱 raymarch 实验
 
@@ -890,7 +885,7 @@ Bubble Buckey Balls 是一个以程序几何为核心的三维 shader。代码�
 
 **对照阅读**
 
-#8 Heartfelt / 屏幕空间雨窗 shader、#454 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...、#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#686 Rain Screen / Rain Screen 可作为“背景纹理折射类雨窗”的最小实现
+#8 Heartfelt / 屏幕空间雨窗 shader、#454 Liquid in glass / 把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...、#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景
 
 **边界与注意**
 
@@ -1004,7 +999,7 @@ Buffer A 和 Buffer B 都在生成随时间演化的向量/状态场。Buffer A 
 
 **对照阅读**
 
-#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader、#285 Ray Marching Experiment n°35 / 贴图位移球体 raymarch 实验、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例
+#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#285 Ray Marching Experiment n°35 / 贴图位移球体 raymarch 实验、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例
 
 **边界与注意**
 
@@ -1156,7 +1151,7 @@ SDF 透明体可以通过“外部 march + 内部反向 march”找到出射点�
 
 **对照阅读**
 
-#193 Traced Tunnel / 粗糙反射方形隧道 shader、#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader、#402 marble / 玻璃弹珠 raymarch shader、#189 Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader
+#193 Traced Tunnel / 粗糙反射方形隧道 shader、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#402 marble / 玻璃弹珠 raymarch shader、#189 Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader
 
 **边界与注意**
 
@@ -1312,7 +1307,7 @@ Buffer A 是主渲染。map(p) 先用 moda 对 xz 做角向重复，生成棱镜
 
 **对照阅读**
 
-#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#492 a study of glass / 多阶段玻璃折射研究 shader、#402 marble / 玻璃弹珠 raymarch shader
+#892 Creation Stone / 透明蓝色宝石/水晶 shader、#492 a study of glass / 多阶段玻璃折射研究 shader、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#402 marble / 玻璃弹珠 raymarch shader
 
 **边界与注意**
 
@@ -1426,7 +1421,7 @@ abs(sd)-thickness 是把实体 SDF 变成薄壳玻璃的快捷方法。；简单
 
 **对照阅读**
 
-#459 Shuffle box / 透明盒体色散实验、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader、#402 marble / 玻璃弹珠 raymarch shader
+#459 Shuffle box / 透明盒体色散实验、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#402 marble / 玻璃弹珠 raymarch shader
 
 **边界与注意**
 
@@ -1464,7 +1459,7 @@ effect 从 2D texture 生成动态图案，displacement(p) 把这个图案映射
 
 **对照阅读**
 
-#402 marble / 玻璃弹珠 raymarch shader、#936 simple refraction test / SDF 透明折射路径测试、#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader、#932 A lonely diamond... / raymarch 透明钻石 shader
+#402 marble / 玻璃弹珠 raymarch shader、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#936 simple refraction test / SDF 透明折射路径测试、#932 A lonely diamond... / raymarch 透明钻石 shader
 
 **边界与注意**
 
@@ -1540,7 +1535,7 @@ shape 同时返回面、边、角距离，便于分别控制外壳、发光边�
 
 **对照阅读**
 
-#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#23 Rhodium liquid carbon / demoscene 风格的液态碳/熔融金属 shader、#307 [SH18] The Eye / 程序化眼部特写、#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader
+#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#23 Rhodium liquid carbon / demoscene 风格的液态碳/熔融金属 shader、#307 [SH18] The Eye / 程序化眼部特写、#149 Spout / 折射水柱 raymarch 实验
 
 **边界与注意**
 
@@ -1616,7 +1611,7 @@ shape 同时返回面、边、角距离，便于分别控制外壳、发光边�
 
 **对照阅读**
 
-#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#663 Cloudy crystal / CC0 云晶体 shader、#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader、#892 Creation Stone / 透明蓝色宝石/水晶 shader
+#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#663 Cloudy crystal / CC0 云晶体 shader、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#193 Traced Tunnel / 粗糙反射方形隧道 shader
 
 **边界与注意**
 
@@ -1653,7 +1648,7 @@ DragonBall 是一个以程序几何为核心的三维 shader。代码结构属�
 
 **对照阅读**
 
-#892 Creation Stone / 透明蓝色宝石/水晶 shader、#856 Bubble Buckey Balls / 以程序几何为核心的三维 shader、#936 simple refraction test / SDF 透明折射路径测试、#932 A lonely diamond... / raymarch 透明钻石 shader
+#892 Creation Stone / 透明蓝色宝石/水晶 shader、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#936 simple refraction test / SDF 透明折射路径测试、#932 A lonely diamond... / raymarch 透明钻石 shader
 
 **边界与注意**
 

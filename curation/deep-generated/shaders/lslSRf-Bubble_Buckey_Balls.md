@@ -8,70 +8,83 @@ source_url: https://www.shadertoy.com/view/lslSRf
 local_folder: assets/love-top-1000/000125-lslSRf-Bubble_Buckey_Balls
 thumbnail: assets/love-top-1000/000125-lslSRf-Bubble_Buckey_Balls/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_buckyball_sdf_plausible_shading_deep
 draft_source: curation/generated/shaders/lslSRf-Bubble_Buckey_Balls.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Bubble Buckey Balls 主要归入 uncategorized: 未归类视觉效果。
+画面是粉紫色透明泡泡质感的 buckyball/分子结构：前景有由球和细杆组成的笼状结构，周围重复漂浮着一团团泡泡球簇，背景为深紫色空间。视觉重点是“软糖/泡泡”材质和环境反射，而不只是几何形状。
+
+这个案例适合学习 SDF 几何和相对完整的微表面光照如何配合：距离场负责球、杆和重复空间，材质系统负责粗糙度、金属度、环境采样、软阴影和 AO。
 
 原始标签包括：distancemarching, buckey, plausibleshading。
 
 原始描述线索：Smells like bubble gum. In need of some optimization...
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
-
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+这是 single image pass，依赖两套 cubemap，用于环境反射和不同粗糙度的环境光。代码不是简单 Lambert，而写了较完整的 BRDF 近似。
 
 - GLSL 行数：609
 - GLSL 字节数：18389
-- 主要函数名：`animateGlobals`, `buckeyballsobj`, `calcAO`, `calcNormal`, `calcSoftShadow`, `cartesianToPolar`, `chamberobj`, `distmarch`, `integrateDirLight`, `integrateEnvLight`, `mainImage`, `material`, `mergeobjs`, `pow5`, `rotateAroundXAxis`, `rotateAroundYAxis`, `sampleEnvLight`, `scenedf`, `segmentdf`, `shadeSurface`, `spheredf`
+- 主要函数名：`buckeyballsobj`, `segmentdf`, `spheredf`, `chamberobj`, `scenedf`, `distmarch`, `calcNormal`, `calcAO`, `calcSoftShadow`, `material`, `integrateDirLight`, `integrateEnvLight`, `shadeSurface`
+- 关键技术：SDF sphere/segment、golden ratio buckyball 坐标、空间重复、材质 ID、GGX-like specular、Fresnel、environment lighting、AO/soft shadow
 
-- bufferReads: 0
-- textureSamples: 2
-- loops: 3
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 24
-- derivativeMentions: 0
+### buckyball 几何
 
-Pass 结构如下：
+`buckeyballsobj(p, mr)` 用黄金比例相关坐标手写出一组顶点。代码先对位置取 `abs(p)`，利用八象限对称减少显式点数量。球体由 `spheredf(ap - point, mr)` 生成；杆件由 `segmentdf(ap, a, b, br)` 生成。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-|  | image | `image.glsl` | 0:cubemap /media/a/585f9546c092f53ded45332b343144396c0b2d70d9965f585ebc172080d8aa58.jpg<br>1:cubemap /media/a/793a105653fbdadabdc1325ca08675e1ce48ae5f12e37973829c87bea4be3232.png | - |
+返回值是 `vec2(distance, materialId)`，球和杆使用不同材质 ID。这样场景不是只知道“离表面多远”，还知道命中的是泡泡球还是连接杆。
+
+### 重复空间和动画半径
+
+`scenedf` 把空间平移后按 6 单位重复：`mod(mp, vec3(6)) - vec3(3)`。每个重复单元中的 buckyball 半径会随时间、y 位置和 cell id 轻微变化，所以画面中球簇像在呼吸。
+
+此外还有一个大 `chamberobj`，本质是包围空间/内壁，让背景不完全空。
+
+### distance marching
+
+`distmarch` 最多 60 步，沿 ray 用 `scenedf` 前进，命中时返回距离和材质 ID。超出最大距离时 material 设为 -1。
+
+普通 SDF 部分并不特殊，特殊的是材质和光照写得比较完整。
+
+### 材质与光照
+
+`material` 给三类表面设置 basecolor、roughness 和 metallic：
+
+- 球：粉色、高 metallic、半粗糙。
+- chamber：黑色粗糙背景。
+- bond：深色细杆，粗糙度低。
+
+`integrateDirLight` 使用微表面结构：diffuse、GGX-like D、Schlick Fresnel、Smith-like G，并乘软阴影。环境光通过反射方向采样 cubemap，并按 roughness 混合两套环境图。AO 抑制缝隙和内侧亮度。
+
+这就是它“plausible shading”的核心：几何可能是幻想泡泡，但光照组织接近 PBR 思路。
 
 ## 重写简介
 
-Bubble Buckey Balls 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、volumetric rendering、lighting / material shading。它还会采样 cubemap 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Bubble Buckey Balls 是一个重复 buckyball SDF 场景，亮点在“几何对称构造 + 相对完整的材质光照”。它用黄金比例坐标、球 SDF 和线段 SDF 生成球/杆笼状结构，再通过空间重复制造大量泡泡团；材质层使用 roughness、metallic、Fresnel、GGX-like specular、cubemap 环境采样、AO 和软阴影，让粉紫泡泡具有反射和软糖感。
+
+## 教学拆解
+
+1. 先用 `vec2(distance, materialId)` 返回距离和材质。
+2. 用对称性减少 buckyball 顶点和杆件的显式数量。
+3. 用 sphere SDF 做节点，用 segment SDF 做连接杆。
+4. 用 mod 重复空间，并让每个 cell 有轻微动画差异。
+5. 为不同材质设置 roughness/metallic/basecolor。
+6. 用环境 cubemap、Fresnel、AO 和软阴影提升可信度。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用密度场积分塑造云、雾、烟或体积光。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 对称结构优先用 `abs(p)` 折到一个象限，减少代码量。
+- 复杂 SDF 场景应尽早引入 material ID。
+- 分子、网格、骨架类形体可由 sphere + segment 组合。
+- fantasy 材质也可以借用 PBR 的 roughness/metallic/Fresnel 组织方式。
+- 重复空间加每格轻微半径变化，能快速制造群体动画。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000125-lslSRf-Bubble_Buckey_Balls/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/lslSRf-Bubble_Buckey_Balls.md`
-- Local folder: `assets/love-top-1000/000125-lslSRf-Bubble_Buckey_Balls`
-- Thumbnail: `assets/love-top-1000/000125-lslSRf-Bubble_Buckey_Balls/thumbnail.jpg`
+- 作者也指出需要优化；几何和光照都偏重，移动端压力较大。
+- buckyball 点和杆是手写坐标，换拓扑不方便。
+- 透明泡泡感主要来自颜色和环境反射，不是真正多层折射。
+- 依赖 cubemap 输入，环境资源会显著影响最终材质观感。

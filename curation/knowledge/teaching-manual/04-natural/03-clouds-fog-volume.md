@@ -58,7 +58,6 @@
 |---|---|---|---|
 | #662 Production Sky Rendering / Hillaire 2020 风格生产天空 LUT shader | 生成记录，待确认深度（reviewed_code_local_preview_issue_production_sky） | Hillaire 2020 风格生产天空 LUT shader。它把大气渲染拆成 transmittance LUT、multiple-scattering LUT、sky-view LUT 和最终 tonemap 输出，适合学习 Ray… | [doc](../../../deep-generated/shaders/slSXRW-Production_Sky_Rendering.md) |
 | #532 STARRY NIGHT / 月光星空体积云 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个月光星空体积云 shader。它先在 Buffer B 生成 Perlin-Worley 3D 噪声 atlas、云图和月面纹理，再在 Image pass 中用月亮方向做体积云散射、星点和月面合成。 | [doc](../../../deep-generated/shaders/3dlfWs-STARRY_NIGHT.md) |
-| #887 Fur Distance Field / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Fur Distance Field 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance … | [doc](../../../deep-generated/shaders/XsfSR8-Fur_Distance_Field.md) |
 
 本章学习目标：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
@@ -68,7 +67,7 @@
 - 难度范围：2-5
 - 角色结构：核心 18，教程 16，参考 6，案例 4，进阶 4，封顶 1
 - 预览能力：完整可预览 44，视觉可预览 3，媒体缺失 2
-- 整理质量：已深读 46，结构化草稿 1，其他生成/未知 2
+- 整理质量：已深读 47，结构化草稿 0，其他生成/未知 2
 
 高频辅助技术：
 
@@ -78,8 +77,8 @@
 | 技术实现/运行能力/可完整预览 | 44 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 40 |
 | 技术实现/几何生成/SDF_Raymarching | 38 |
-| 技术实现/运行能力/依赖 Volume 资源 | 31 |
 | 技术实现/渲染与材质/法线_阴影_AO | 30 |
+| 技术实现/运行能力/依赖 Volume 资源 | 30 |
 | 技术实现/运行能力/依赖外部媒体 | 30 |
 | 技术实现/音视频与输入/纹理采样 | 29 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 27 |
@@ -177,7 +176,7 @@
 |---|---:|---|---|
 | #243 attic / 阁楼体积光场景 shader | 4 | 核心 | 混合渲染很实用：简单建筑用解析 raycast，复杂有机体才用 SDF。；对 SDF 子物体先做包围盒相交，可大幅减少无效 raymarch。；体积光可用“视线步进 + 每步 s… |
 | #317 Cloudy Shapes / 程序化体积云形态实验 | 4 | 核心 | 体积云的 map 可以不是自然云场，也可以由 SDF 形状控制宏观轮廓。；jitter 起点能减少固定步长的层状纹理。；sum.a 作为剩余透射率，是前向体积累积的清晰写法。 |
-| #887 Fur Distance Field / 以程序几何为核心的三维 shader | 3 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用密度场积分塑造云、雾、烟或体积光。；把外部纹理/音频/视频等输入当作可替换资源层。 |
+| #887 Fur Distance Field / SDF 表面毛发壳 shader | 3 | 核心 | 毛发可以先做成 density shell，而不是逐根曲线。；SDF 的变形应同时影响表面和毛发密度，否则会脱节。；球面/柱面 UV 很适合给体积壳层提供稳定纹理。；密度差分是低… |
 
 ### PBR、BRDF、粗糙度与金属度（2）
 
@@ -890,7 +889,7 @@ Single Scattering 是一个均匀介质单次散射教学 shader。它在一个�
 
 **对照阅读**
 
-#243 attic / 阁楼体积光场景 shader、#644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader、#583 Horizon Clouds / 地平线体积云 raymarch shader、#468 Cloud raymarching / 教学型体积云 marcher
+#243 attic / 阁楼体积光场景 shader、#644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader、#583 Horizon Clouds / 地平线体积云 raymarch shader、#887 Fur Distance Field / SDF 表面毛发壳 shader
 
 **边界与注意**
 
@@ -1003,7 +1002,7 @@ d<阈值 后再积累密度，比全程固定步长积分更便宜。；用 pos+
 
 **对照阅读**
 
-#889 Sky001 / 单 pass 体积云入门 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#3 Clouds / 基于 fbm 密度场的体积云 raymarcher
+#889 Sky001 / 单 pass 体积云入门 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#887 Fur Distance Field / SDF 表面毛发壳 shader
 
 **边界与注意**
 
@@ -1306,7 +1305,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 
 **对照阅读**
 
-#658 Volumetric Raymarching Sample / 多点光体积 raymarch 教学 shader、#633 Single Scattering / 均匀介质单次散射教学 shader、#887 Fur Distance Field / 以程序几何为核心的三维 shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本
+#658 Volumetric Raymarching Sample / 多点光体积 raymarch 教学 shader、#633 Single Scattering / 均匀介质单次散射教学 shader、#887 Fur Distance Field / SDF 表面毛发壳 shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本
 
 **边界与注意**
 
@@ -1768,27 +1767,27 @@ Sky001 是一个单 pass 体积云入门 shader。它把天空问题缩小成一
 - 物理正确性很低，作者也明确说 cloud physics 基本不存在。
 - 依赖一张噪声纹理；未见明确授权条款，先作为个人理解和技术索引资料保留。
 
-### #887 Fur Distance Field / 以程序几何为核心的三维 shader
+### #887 Fur Distance Field / SDF 表面毛发壳 shader
 
 - 原站：https://www.shadertoy.com/view/XsfSR8
 - 深读：[doc](../../../deep-generated/shaders/XsfSR8-Fur_Distance_Field.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、分形_空间折叠
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_radial_fur_density_deep）
+- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、曲线_线段距离、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Fur Distance Field 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fractal iteration / folding、volumetric rendering。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 cartesianToSpherical、furDensity、furNormal、furShade、gradient 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Fur Distance Field 是一个 SDF 表面毛发壳 shader。它先 raymarch 一个带三角扰动的球形距离场，再把命中点周围的径向空间解释成毛发层：球面纹理决定毛发密度，径向深度决定透明度衰减，密度差分提供毛发法线，最后沿射线 50 层 alpha 合成出毛绒体积。它的核心价值是把“表面距离场”和“体积毛发密度”连接起来。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：195 - GLSL 字节数：4799 - 主要函数名：cartesianToSpherical, furDensity, furNormal, furShade, gradient, mainImage, map, ray_dir, ray_marching, rotX, rotY, shading - bufferReads: 0 - textureSamples: 1 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 2 - lightingMentions: 4 - derivativeMentions: 2 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/0c7bf5fe9462d5bffbd11126e82908e39be3ce56220d900f633d58fb432e56f5.png…
+这是 single image pass，依赖一张噪声纹理作为毛发分布。核心分两段：先 raymarch 基础 SDF，命中后在毛发壳层中做 front-to-back 体积合成。 - GLSL 行数：195 - GLSL 字节数：4799 - 主要函数名：map, ray_marching, gradient, cartesianToSpherical, furDensity, furNormal, furShade, shading, ray_dir - 关键技术：deformed sphere SDF、spherical UV、fur shell density、density gradient normal、front-to-back alpha accumulation ### 基础 SDF map(p) 是一个变形球。它先对 p 做 y 偏移和 y 轴旋转，再计算 length(p) - r，并叠加三角函数扰动。这个扰动让球面不完全圆，后续毛发层也会跟着变形。 先有基础 SDF 是关键：毛发不是独立漂浮的体积，而是围绕这个距离场表面组织。 ### 球面 UV 和径向参数 cartesianToSpherical(pos) 把空间点转换成球面 uv，同时根据半径计算 t：当前位置在毛发层中的深度比例。uv 的 y 还会根据 t*t*elevation 做偏移，让毛发图案受球体形变/动画影响。 也就是说，同一张噪声纹理不是简单贴在屏幕上，而是贴在变形球的球面坐标中。 ### 毛发密度 furDensity(pos) 先用球面 uv 采样纹理，再用 smoothstep 把纹理值转成毛发是否存在。随后根据径向…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用密度场积分塑造云、雾、烟或体积光。；把外部纹理/音频/视频等输入当作可替换资源层。
+毛发可以先做成 density shell，而不是逐根曲线。；SDF 的变形应同时影响表面和毛发密度，否则会脱节。；球面/柱面 UV 很适合给体积壳层提供稳定纹理。；密度差分是低成本毛发/烟雾/云层光照法线。；分层 alpha 合成比单次表面着色更能表现边缘蓬松感。
 
 **学习动作**
 
@@ -1798,17 +1797,13 @@ Fur Distance Field 是一个以程序几何为核心的三维 shader。代码结
 
 **对照阅读**
 
-#495 Above the clouds / 经典体积云海 shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#243 attic / 阁楼体积光场景 shader、#889 Sky001 / 单 pass 体积云入门 shader
+#495 Above the clouds / 经典体积云海 shader、#735 Another Cloudy Tunnel 2 / 基于噪声纹理的体积云隧道样本、#658 Volumetric Raymarching Sample / 多点光体积 raymarch 教学 shader、#243 attic / 阁楼体积光场景 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000122-XsfSR8-Fur_Distance_Field/thumbnail.png
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 cartesianToSpherical、furDensity、furNormal、furShade、gradient、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 这是毛发密度近似，不支持真实毛束、梳理方向和自阴影。
+- 纹理决定毛发分布，资源替换会直接改变毛绒形态。
+- 50 层体积合成有固定成本，复杂场景中需要优化。
 
 ### #284 [SH17A] Tiny Clouds / 极短体积云 shader
 

@@ -49,13 +49,12 @@
 - 反射、折射、Fresnel 与玻璃/水/晶体：2 个。先读 #314 Ray Tracing - Primitives / ray-primitive intersection 函数库加...、#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Bloom、景深、运动模糊、色调映射与风格化后期：2 个。先读 #536 Sphere - antialias / 解析球体抗锯齿 demo、#12 Cube lines / 可配置的发光线条立方体 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Hash、随机、噪声与 fBM：2 个。先读 #732 Traced Minkowski Tube / 解析求交的圆角方形 tunnel shader、#608 sphere intersect pub / 解析球体交点加 procedural 热流纹理的 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 多 Pass 管线、反馈 Buffer 与时间累积：2 个。先读 #874 Curved Surface Reflection / Curved Surface Reflection 相关的程序...、#881 Stateless Fight / 图像后处理或屏幕滤镜效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 多 Pass 管线、反馈 Buffer 与时间累积：2 个。先读 #874 Curved Surface Reflection / 交互式 2D 曲面反射模拟 shader、#881 Stateless Fight / 图像后处理或屏幕滤镜效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
 ### 下一批补写重点
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #874 Curved Surface Reflection / Curved Surface Reflection 相关的程序... | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Curved Surface Reflection 是一个Curved Surface Reflection 相关的程序视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 lighting … | [doc](../../../deep-generated/shaders/msjXDR-Curved_Surface_Reflection.md) |
 | #881 Stateless Fight / 图像后处理或屏幕滤镜效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Stateless Fight 是一个图像后处理或屏幕滤镜效果。代码结构属于 buffer + image，主要技术线索包括 procedural noise / fbm、lighting / material shading、tempo… | [doc](../../../deep-generated/shaders/tslGz7-Stateless_Fight.md) |
 
 本章学习目标：掌握 ray origin/direction、球/平面/盒求交、深度、法线和简单材质。
@@ -66,24 +65,24 @@
 - 难度范围：2-5
 - 角色结构：教程 7，参考 6，核心 4，案例 1
 - 预览能力：完整可预览 18
-- 整理质量：已深读 16，结构化草稿 2，其他生成/未知 0
+- 整理质量：已深读 17，结构化草稿 1，其他生成/未知 0
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 18 |
-| 技术实现/几何生成/SDF_Raymarching | 17 |
+| 技术实现/几何生成/SDF_Raymarching | 16 |
+| 技术实现/渲染与材质/法线_阴影_AO | 16 |
 | 技术实现/几何生成/解析几何求交 | 15 |
-| 技术实现/渲染与材质/法线_阴影_AO | 15 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 12 |
 | 技术实现/后处理/色调映射 | 11 |
-| 技术实现/程序信号/Hash_随机 | 9 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 8 |
+| 技术实现/程序信号/Hash_随机 | 8 |
 | 技术实现/音视频与输入/纹理采样 | 8 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 7 |
 | 技术实现/运行能力/依赖外部媒体 | 7 |
+| 技术实现/后处理/Blur_Gaussian_Bokeh | 6 |
 | 技术实现/后处理/抗锯齿 | 5 |
-| 技术实现/后处理/Blur_Gaussian_Bokeh | 5 |
 
 ## 技术簇与合并阅读
 
@@ -129,11 +128,11 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（2）
 
-合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/后处理/色调映射。 本章目标仍然是：掌握 ray origin/direction、球/平面/盒求交、深度、法线和简单材质。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/后处理/色调映射、技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/几何生成/解析几何求交。 本章目标仍然是：掌握 ray origin/direction、球/平面/盒求交、深度、法线和简单材质。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
-| #874 Curved Surface Reflection / Curved Surface Reflection 相关的程序... | 4 | 核心 | 用上一帧 buffer 做时间积累、反馈或稳定采样。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；相机射线与解析几何求交：掌握 ray origin/dir… |
+| #874 Curved Surface Reflection / 交互式 2D 曲面反射模拟 shader | 4 | 核心 | Shadertoy buffer 可以当状态纹理使用，保存 UI 和模拟数据。；交互式教学工具可以先用 2D 线段近似曲线，稳定性高。；随机采样 + 时间积累适合光线、粒子、散射… |
 | #881 Stateless Fight / 图像后处理或屏幕滤镜效果 | 3 | 核心 | 用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把最终调色、暗角、bloom、gamma 等放在末端 pas… |
 
 ## 案例详解
@@ -168,7 +167,7 @@ Common tab 是核心资产，收集了 ray-primitive intersection 例程：plane
 
 **对照阅读**
 
-#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#874 Curved Surface Reflection / Curved Surface Reflection 相关的程序...、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#881 Stateless Fight / 图像后处理或屏幕滤镜效果
+#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#874 Curved Surface Reflection / 交互式 2D 曲面反射模拟 shader、#881 Stateless Fight / 图像后处理或屏幕滤镜效果
 
 **边界与注意**
 
@@ -205,7 +204,7 @@ Common tab 是核心资产，收集了 ray-primitive intersection 例程：plane
 
 **对照阅读**
 
-#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#874 Curved Surface Reflection / Curved Surface Reflection 相关的程序...、#314 Ray Tracing - Primitives / ray-primitive intersection 函数库加...、#881 Stateless Fight / 图像后处理或屏幕滤镜效果
+#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#314 Ray Tracing - Primitives / ray-primitive intersection 函数库加...、#881 Stateless Fight / 图像后处理或屏幕滤镜效果、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例
 
 **边界与注意**
 
@@ -281,7 +280,7 @@ Common tab 是核心资产，收集了 ray-primitive intersection 例程：plane
 
 **对照阅读**
 
-#12 Cube lines / 可配置的发光线条立方体 shader、#629 Sphere - projection / 解析投影教学 shader、#148 Starry planes / CC0 的星形平面隧道、#874 Curved Surface Reflection / Curved Surface Reflection 相关的程序...
+#12 Cube lines / 可配置的发光线条立方体 shader、#629 Sphere - projection / 解析投影教学 shader、#148 Starry planes / CC0 的星形平面隧道、#874 Curved Surface Reflection / 交互式 2D 曲面反射模拟 shader
 
 **边界与注意**
 
@@ -319,7 +318,7 @@ Stop Motion Fox 是一个“shader 内嵌低模网格 + buffer 顶点动画 + �
 
 **对照阅读**
 
-#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例、#881 Stateless Fight / 图像后处理或屏幕滤镜效果、#874 Curved Surface Reflection / Curved Surface Reflection 相关的程序...
+#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例、#881 Stateless Fight / 图像后处理或屏幕滤镜效果、#835 Robotic Arm Hunting Lights / 解析 ray tracer 版的 Shadertoy 机械臂场景
 
 **边界与注意**
 
@@ -592,27 +591,27 @@ Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂
 - 这是视觉碰撞，不是物理模拟；没有速度、质量、稳定迭代或真实约束求解。
 - 源码声明为 iq 严格限制授权：只适合作为教育学习分析，不应复制到产品或训练管线。
 
-### #874 Curved Surface Reflection / Curved Surface Reflection 相关的程序...
+### #874 Curved Surface Reflection / 交互式 2D 曲面反射模拟 shader
 
 - 原站：https://www.shadertoy.com/view/msjXDR
 - 深读：[doc](../../../deep-generated/shaders/msjXDR-Curved_Surface_Reflection.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、曲线_线段距离、SDF_Raymarching、Bloom_Glow、色调映射
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_interactive_curve_reflection_feedback_deep）
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、曲线_线段距离、鼠标、Blur_Gaussian_Bokeh、色调映射
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
 
-Curved Surface Reflection 是一个Curved Surface Reflection 相关的程序视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 lighting / material shading、temporal feedback / accumulation、postprocess / screen filter、texture / media sampling。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 FindCurveBounds、GetCtrlPos、GetCurvePos、GetUIValue、GetValue 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Curved Surface Reflection 是一个交互式 2D 曲面反射模拟 shader。它用反馈 buffer 存储曲线采样、控制点和历史光照；每帧随机发射少量彩色光线，计算与曲线折线段的最近交点，用切线法线做反射，并通过时间积累形成连续光带。它的学习价值在于展示 Shadertoy 里如何把“UI 状态 + 几何数据 + 渲染历史”塞进同一个 buffer。
 
 **做法拆解**
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。 主要技术归类为：lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：529 - GLSL 字节数：16705 - 主要函数名：FindCurveBounds, GetCtrlPos, GetCurvePos, GetUIValue, GetValue, NearestPercentSegment, cross2D, curveIntersection, distanceToSegment, distanceToSegmentSquared, getPoint, hash23, lengthSquared, lineIntersection, mainImage, rnd, rnd3, someFunction - bufferReads: 0 - textureSamples: 15 - loops: 10 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 4 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer /media/previz/buffer00…
+这是 common + self-feedback Buffer A + Image。Buffer A 的 iChannel0 读取自己上一帧，用若干行像素存储曲线、控制点、UI 状态和历史光照；Image pass 负责 tone mapping 和 UI 绘制。 - GLSL 行数：529 - GLSL 字节数：16705 - 主要函数名：lineIntersection, curveIntersection, GetCtrlPos, GetCurvePos, GetValue, NearestPercentSegment, distanceToSegment, FindCurveBounds, mainImage - 关键技术：self-feedback state buffer、Bezier-like curve sampling、line segment intersection、2D reflection、temporal accumulation、interactive control points ### Buffer 行作为数据结构 Buffer A 不是只存颜色。它按 y 坐标划分数据： - y < 1：存平滑后的曲线采样点，约 30 个点。 - 1 <= y < 2：存控制点、光源端点和 spread 控制点。 - 特定行/列：存当前鼠标选中的控制点 index。 - 其他区域：存光线渲染结果和上一帧历史。 这是一种很 Shadertoy 的工程技巧：没有对象/数组持久状态时，就把 buffer 像小型纹理数据库一样使用。 ### 曲线和交点 曲线本身由 6 个控制点生成，Buffer A 先…
 
 **独特亮点**
 
-用上一帧 buffer 做时间积累、反馈或稳定采样。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；相机射线与解析几何求交：掌握 ray origin/direction、球/平面/盒求交、深度、法线和简单材质。；技术实现/几何生成/解析几何求交
+Shadertoy buffer 可以当状态纹理使用，保存 UI 和模拟数据。；交互式教学工具可以先用 2D 线段近似曲线，稳定性高。；随机采样 + 时间积累适合光线、粒子、散射等高采样问题。；UI 控制点和渲染内容放同一个 buffer 时，要明确分区。；对学习反射，2D 工具比直接上复杂 3D 材质更直观。
 
 **学习动作**
 
@@ -622,17 +621,13 @@ Curved Surface Reflection 是一个Curved Surface Reflection 相关的程序视�
 
 **对照阅读**
 
-#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#881 Stateless Fight / 图像后处理或屏幕滤镜效果、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#314 Ray Tracing - Primitives / ray-primitive intersection 函数库加...
+#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#314 Ray Tracing - Primitives / ray-primitive intersection 函数库加...、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#12 Cube lines / 可配置的发光线条立方体 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000123-msjXDR-Curved_Surface_Reflection/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 FindCurveBounds、GetCtrlPos、GetCurvePos、GetUIValue、GetValue、NearestPercentSegment 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 曲线是折线近似，局部法线会受采样密度影响。
+- 反射只在 2D 中进行，没有折射、吸收、真实能量守恒。
+- self-feedback 状态布局不易维护，扩展更多 UI 会变复杂。
 
 ### #382 Da Rasterizer / 手写极简 rasterizer shader
 
@@ -702,7 +697,7 @@ Curved Surface Reflection 是一个Curved Surface Reflection 相关的程序视�
 
 **对照阅读**
 
-#629 Sphere - projection / 解析投影教学 shader、#874 Curved Surface Reflection / Curved Surface Reflection 相关的程序...、#881 Stateless Fight / 图像后处理或屏幕滤镜效果、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...
+#629 Sphere - projection / 解析投影教学 shader、#881 Stateless Fight / 图像后处理或屏幕滤镜效果、#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#918 Raytraced Swept BSpline Surfaces / 解析求交的 B-spline 旋转曲面器皿案例
 
 **边界与注意**
 
@@ -777,7 +772,7 @@ Stateless Fight 是一个图像后处理或屏幕滤镜效果。代码结构属�
 
 **对照阅读**
 
-#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#874 Curved Surface Reflection / Curved Surface Reflection 相关的程序...、#712 Repelling / 解析球体渲染和简易碰撞排斥案例
+#824 Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +...、#921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader、#712 Repelling / 解析球体渲染和简易碰撞排斥案例、#536 Sphere - antialias / 解析球体抗锯齿 demo
 
 **边界与注意**
 

@@ -42,7 +42,7 @@
 | 732 | Traced Minkowski Tube / 解析求交的圆角方形 tunnel shader | 3 | tutorial | 一个解析求交的圆角方形 tunnel shader。它不用循环步进，而是把 oldschool cylinder tunnel 的交点公式推广到 Minkowski 截面，再用 3D Voronesque 函数给内壁上色和 bump。 | [doc](../../deep-generated/shaders/4lSXzh-Traced_Minkowski_Tube.md) |
 | 391 | Rasterizer - Object / 片元着色器实现的软件三角形光栅器 | 4 | reference | 一个片元着色器实现的软件三角形光栅器。它把程序生成的变形 mesh 投影到屏幕，对每个像素遍历三角形并做重心插值、深度测试和纹理光照，最终渲染出一个多面体对象。 | [doc](../../deep-generated/shaders/4slGzn-Rasterizer_-_Object.md) |
 | 712 | Repelling / 解析球体渲染和简易碰撞排斥案例 | 3 | core | 一个解析球体渲染和简易碰撞排斥案例。它适合学习“已知 primitive 时不必 raymarch”的思路：球体可以直接求交、求法线、求阴影，再把简单的 pairwise separation 当作视觉上的碰撞响应。 | [doc](../../deep-generated/shaders/XdjXWK-Repelling.md) |
-| 874 | Curved Surface Reflection / Curved Surface Reflection 相关的程序... | 4 | core | Curved Surface Reflection 是一个Curved Surface Reflection 相关的程序视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 lighting / material shading、temporal feedback / accumulation、postproc… | [doc](../../deep-generated/shaders/msjXDR-Curved_Surface_Reflection.md) |
+| 874 | Curved Surface Reflection / 交互式 2D 曲面反射模拟 shader | 4 | core | Curved Surface Reflection 是一个交互式 2D 曲面反射模拟 shader。它用反馈 buffer 存储曲线采样、控制点和历史光照；每帧随机发射少量彩色光线，计算与曲线折线段的最近交点，用切线法线做反射，并通过时间积累形成连续光带。它的学习价值在于展示 Shadertoy 里如何把“UI 状态 + 几何数据 + 渲染历史”塞进同一个… | [doc](../../deep-generated/shaders/msjXDR-Curved_Surface_Reflection.md) |
 | 382 | Da Rasterizer / 手写极简 rasterizer shader | 2 | tutorial | 一个手写极简 rasterizer shader。它在 GLSL 里完成旋转/平移矩阵、投影、线段和圆的平滑光栅化，绘出一组透明线框方块和圆形，是理解 3D pipeline 与屏幕空间距离绘制的好样例。 | [doc](../../deep-generated/shaders/MsjSzz-Da_Rasterizer.md) |
 | 12 | Cube lines / 可配置的发光线条立方体 shader | 3 | core | 一个可配置的发光线条立方体 shader。它用解析盒体/面片交互得到旋转立方体，再在表面生成红蓝白流线图案，并用软阴影、透明层排序、导数抗锯齿和背景混合做成适合壁纸的动态图。适合学习“解析几何 + 表面程序纹理 + 壁纸级参数开关”。 | [doc](../../deep-generated/shaders/NslGRN-Cube_lines.md) |
 | 608 | sphere intersect pub / 解析球体交点加 procedural 热流纹理的 shader | 3 | case-study | 一个解析球体交点加 procedural 热流纹理的 shader。球体本身用 RSph 命中，表面颜色来自沿 normal 坐标采样的 fractal wind/snow 噪声，背景用红色高光环境增强反射。 | [doc](../../deep-generated/shaders/XsfBRH-sphere_intersect_pub.md) |
@@ -65,7 +65,7 @@
 | 732 | Traced Minkowski Tube / 解析求交的圆角方形 tunnel shader | 相机射线与解析几何求交 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/4lSXzh-Traced_Minkowski_Tube.md) |
 | 391 | Rasterizer - Object / 片元着色器实现的软件三角形光栅器 | 相机射线与解析几何求交 | 4 | reference | 92 | [doc](../../deep-generated/shaders/4slGzn-Rasterizer_-_Object.md) |
 | 712 | Repelling / 解析球体渲染和简易碰撞排斥案例 | 相机射线与解析几何求交 | 3 | core | 91 | [doc](../../deep-generated/shaders/XdjXWK-Repelling.md) |
-| 874 | Curved Surface Reflection / Curved Surface Reflection 相关的程序... | 相机射线与解析几何求交 | 4 | core | 90 | [doc](../../deep-generated/shaders/msjXDR-Curved_Surface_Reflection.md) |
+| 874 | Curved Surface Reflection / 交互式 2D 曲面反射模拟 shader | 相机射线与解析几何求交 | 4 | core | 90 | [doc](../../deep-generated/shaders/msjXDR-Curved_Surface_Reflection.md) |
 | 382 | Da Rasterizer / 手写极简 rasterizer shader | 相机射线与解析几何求交 | 2 | tutorial | 89 | [doc](../../deep-generated/shaders/MsjSzz-Da_Rasterizer.md) |
 | 12 | Cube lines / 可配置的发光线条立方体 shader | 相机射线与解析几何求交 | 3 | core | 88 | [doc](../../deep-generated/shaders/NslGRN-Cube_lines.md) |
 | 608 | sphere intersect pub / 解析球体交点加 procedural 热流纹理的 shader | 相机射线与解析几何求交 | 3 | case-study | 88 | [doc](../../deep-generated/shaders/XsfBRH-sphere_intersect_pub.md) |
@@ -352,7 +352,7 @@
 | 387 | Ethereal / 短代码的体积分形渲染 | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 86 | [doc](../../deep-generated/shaders/ltB3DG-Ethereal.md) |
 | 66 | Taste of Noise 7 / 有机噪声形态实验 | 空间重复、镜像、折叠与分形距离估计 | 4 | advanced | 86 | [doc](../../deep-generated/shaders/NddSWs-Taste_of_Noise_7.md) |
 | 79 | Phantom Star for CineShader / IFS box 体积幻影 shader | 空间重复、镜像、折叠与分形距离估计 | 4 | advanced | 86 | [doc](../../deep-generated/shaders/ttKGDt-Phantom_Star_for_CineShader.md) |
-| 828 | String theory / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/XdSSz1-String_theory.md) |
+| 828 | String theory / 极短的 2D 迭代线网 shader | 空间重复、镜像、折叠与分形距离估计 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/XdSSz1-String_theory.md) |
 | 10 | Fractal Land / 卡通化分形飞行场景 | 空间重复、镜像、折叠与分形距离估计 | 4 | advanced | 84 | [doc](../../deep-generated/shaders/XsBXWt-Fractal_Land.md) |
 | 64 | Geodesic tiling / 基于二十面体折叠的球面测地线铺砖 shader | 空间重复、镜像、折叠与分形距离估计 | 4 | advanced | 84 | [doc](../../deep-generated/shaders/llVXRd-Geodesic_tiling.md) |
 | 28 | fractal pyramid / 短小的分形 raymarch shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 82 | [doc](../../deep-generated/shaders/tsXBzS-fractal_pyramid.md) |

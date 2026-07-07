@@ -58,7 +58,6 @@
 |---|---|---|---|
 | #758 [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | [Inércia 2022] Energetic Flyby 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal it… | [doc](../../../deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md) |
 | #880 fractal pulse / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | fractal pulse 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding… | [doc](../../../deep-generated/shaders/MlsfR4-fractal_pulse.md) |
-| #828 String theory / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | String theory 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buf… | [doc](../../../deep-generated/shaders/XdSSz1-String_theory.md) |
 
 本章学习目标：学习少量公式如何通过坐标变换放大成复杂结构。
 
@@ -68,7 +67,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：已深读 89，结构化草稿 3，其他生成/未知 0
+- 整理质量：已深读 90，结构化草稿 2，其他生成/未知 0
 
 高频辅助技术：
 
@@ -79,13 +78,13 @@
 | 技术实现/程序信号/分形_空间折叠 | 72 |
 | 技术实现/渲染与材质/法线_阴影_AO | 62 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 40 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 29 |
 | 技术实现/渲染与材质/体积渲染 | 29 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 28 |
 | 技术实现/音视频与输入/纹理采样 | 25 |
 | 技术实现/运行能力/依赖外部媒体 | 24 |
 | 技术实现/程序信号/Hash_随机 | 23 |
 | 技术实现/后处理/Bloom_Glow | 20 |
-| 技术实现/后处理/抗锯齿 | 18 |
+| 技术实现/后处理/抗锯齿 | 19 |
 
 ## 技术簇与合并阅读
 
@@ -3132,7 +3131,7 @@ abs(z)/dot(z,z)-c 一类反演迭代很适合生成电路/符号感图案。；�
 
 **对照阅读**
 
-#455 Warp speed / 极简的 warp speed shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader
+#455 Warp speed / 极简的 warp speed shader、#282 The Inversion Machine / 带程序化声音的空间反演机器 shader、#828 String theory / 极短的 2D 迭代线网 shader、#131 Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader
 
 **边界与注意**
 
@@ -3634,27 +3633,27 @@ Image + Sound pass，输入包括 music 和 texture。源码注释称它原本�
 - 它强调网格美术效果，不是严格拓扑建模。
 - 近距离观察时边线厚度和抗锯齿仍依赖 raymarch 参数。
 
-### #828 String theory / 分形结构或迭代形体效果
+### #828 String theory / 极短的 2D 迭代线网 shader
 
 - 原站：https://www.shadertoy.com/view/XdSSz1
 - 深读：[doc](../../../deep-generated/shaders/XdSSz1-String_theory.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：2D 形状函数、mask 与抗锯齿、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、可完整预览
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_2d_iterative_string_lattice_deep）
+- 技术标签：2D 形状函数、mask 与抗锯齿、性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、SDF_Raymarching、抗锯齿、分形_空间折叠、可完整预览、时间累积
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-String theory 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 f、mainImage、mm2 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+String theory 是一个极短的 2D 迭代线网 shader。它用一个波形线距离函数作为基本图元，在 26 次循环中不断平移、旋转、镜像折叠坐标，并用 max 方式累积不同颜色层。它说明复杂几何感不一定需要 SDF 或 raymarch，精心组织的 2D 坐标变换也能生成强烈的空间图案。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：fractal-iteration: fractal iteration / folding。 - GLSL 行数：49 - GLSL 字节数：1348 - 主要函数名：f, mainImage, mm2 - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 f、mainImage、mm2 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是 single image pass，无外部媒体依赖。源码声明为 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。 - GLSL 行数：49 - GLSL 字节数：1348 - 主要函数名：f, mm2, mainImage - 关键技术：2D line distance、iterative coordinate transform、mirror folding、color max accumulation、time-driven symmetry ### 基础线函数 f(p, featureSize) 把 p.x 先用正弦随时间扭动，再返回 smoothstep 形式的线距离。它本质上是“当前点离一条波形线有多近”。1 - f 越大，线越亮。 这比直接画 sin 曲线更灵活，因为后续可以不断变换坐标，让同一个线函数在不同空间中重复出现。 ### 迭代变换 主循环 26 次，每次先根据当前 p 计算一层颜色，再更新 p： - x 方向平移 XOFF。 - y 方向按时间偏移。 - 乘以一个随循环编号增长的旋转矩阵。 - 对 x/y 做 abs 镜像折叠。 - 在两种折叠方式之间用 smoothstep 随时间混合。 这些操作会把同一条线复制、旋转、折叠成左右对称和中心密集的织网。 ### 颜色累积方式 每层颜色 col2 由循环编号影响的 sin 调色决定，再乘线 mask。最终颜色用 max(col, col2)，不是相加。这样高亮线条不会无限过曝，而是保留清晰交叠边界。 蓝橙色分布来自不同迭代层的相位差，视觉上像多组弦线互相穿插。
 
 **独特亮点**
 
-保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；空间重复、镜像、折叠与分形距离估计：学习少量公式如何通过坐标变换放大成复杂结构。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/分形_空间折叠
+短代码图案可以先固定一个简单图元，再重复变换坐标。；abs 折叠是制造对称线网的高性价比方法。；max blending 适合保留发光线条边界。；每层给不同色相，比最终统一调色更容易产生深度。；这类 shader 很适合做背景、音画视觉和抽象 UI 动效。
 
 **学习动作**
 
@@ -3664,17 +3663,13 @@ String theory 是一个分形结构或迭代形体效果。代码结构属于 si
 
 **对照阅读**
 
-#818 Iterations - trigonometric / Pickover popcorn 风格的三角迭代场 shader、#200 Circuits / 短小的 2D 分形线路 shader、#758 [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法、#521 Path to the colorful infinity / 极简分形层叠飞行 shader
+#200 Circuits / 短小的 2D 分形线路 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...、#455 Warp speed / 极简的 warp speed shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000128-XdSSz1-String_theory/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 f、mainImage、mm2 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 它是 2D 图案，不包含真实几何、相机或深度。
+- 参数高度敏感，稍微改动角度/偏移就会换成完全不同图案。
+- 没有抗锯齿之外的真实线宽控制，细线在低分辨率下容易闪烁。
 
 ### #28 fractal pyramid / 短小的分形 raymarch shader
 
