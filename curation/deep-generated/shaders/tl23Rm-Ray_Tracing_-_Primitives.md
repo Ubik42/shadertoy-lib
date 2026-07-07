@@ -34,3 +34,13 @@ Buffer A 用这些函数搭场景。`worldhit` 逐个调用 intersection 并用 
 
 - 源码标注 MIT License，并注明大量例程来自 Inigo Quilez 的 intersectors 文章。
 - 截图只是一帧累计结果，长时间运行会更干净。
+
+## 二次复查记录
+
+这是解析几何相交路线的关键参考，不应和普通 SDF raymarch 展示混在一起。SDF 的思路是反复沿距离场推进，优点是组合和变形方便；这里的解析 ray tracing 则直接求射线与 primitive 的第一个交点，优点是命中距离精确、法线明确、步数不随距离场细节增加。对学习者来说，它适合放在“几何求交库”和“路径追踪基础”之间。
+
+Common tab 是真正的知识资产。每个 intersector 都遵循类似接口：输入 ray origin、ray direction、有效距离区间和 normal 输出；命中就返回区间内最近距离，未命中返回 `MAX_DIST`。这套签名让 `worldhit()` 可以像搭积木一样枚举 plane、box、sphere、cylinder、torus、capsule、cone、rounded box、ellipsoid、triangle mesh、Goursat、sphere4 等对象，再用 `opU()` 保留当前最近命中并记录 material id。它不是 CSG 建模系统，但已经具备“统一命中协议”的函数库形态。
+
+Buffer A 的 path tracer 让这些相交函数接受更真实的检验。`render()` 每次命中后根据 material id 生成 Lambertian、metal、dielectric 三类材质，分别走半球漫反射、粗糙反射或折射/Fresnel 分支；没有命中时返回天空色。主函数还加入抗锯齿、景深、焦平面缓存、鼠标改变视角后的累积重置。这说明 primitive intersector 的质量不能只看是否画出轮廓，还要看法线、内外侧判断、t 范围和折射时的 normal 翻转是否经得住多 bounce 采样。
+
+它的独特亮点是把“公式级几何”放进了完整渲染闭环：求交、最近命中选择、材质分派、随机采样、逐帧累积和 tone mapping 都在同一个可运行 shader 里。迁移到别的项目时，可以先把 Common tab 当参考库，用单物体测试验证每个 intersector，再接入自己的场景组织和材质系统；如果目标是高度变形、布尔混合或程序雕刻，则仍然需要 SDF 或 mesh 方案配合。

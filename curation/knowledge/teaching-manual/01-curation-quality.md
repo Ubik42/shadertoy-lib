@@ -10,7 +10,7 @@
 - 初次深读完成：1000
 - 结构化草稿待补写：0
 - 其他生成/未知状态：0
-- 已有二次复查记录：204
+- 已有二次复查记录：208
 - 二次审计候选：711
 - 有本地源码：1000
 - 有本地渲染样张：663
@@ -23,8 +23,8 @@
 
 | 阶段 | 总数 | 初次深读 | 二次复查 | 二次审计候选 | 完整可预览 | 下一步方向 |
 |---|---:|---:|---:|---:|---:|---|
-| 基础语言：坐标、形状、随机与读代码 | 118 | 118 | 4 | 44 | 115 | 二次审计 #43 Palettes / 余弦调色板公式演示 shader |
-| 程序几何：射线、SDF、高度场、体素与空间折叠 | 233 | 233 | 20 | 127 | 223 | 二次审计 #314 Ray Tracing - Primitives / ray-primitive intersection 函数库加... |
+| 基础语言：坐标、形状、随机与读代码 | 118 | 118 | 7 | 44 | 115 | 二次审计 #453 Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle... |
+| 程序几何：射线、SDF、高度场、体素与空间折叠 | 233 | 233 | 21 | 127 | 223 | 二次审计 #554 Minecraft / 完整的程序化 Minecraft 体素渲染器 |
 | 材质与画面可信度：光照、透明、PBR 与后处理 | 138 | 138 | 33 | 103 | 118 | 二次审计 #900 subsurface lighting model / SSS 近似材质测试 shader |
 | 自然与能量现象：水、地形、云、火焰、宇宙 | 201 | 201 | 41 | 188 | 173 | 二次审计 #445 Photoreal Clouds / 用随机路径追踪思路渲染云体多次散射的 shader |
 | 状态系统：多 Pass、反馈、模拟、音频与交互 | 176 | 176 | 65 | 142 | 120 | 二次审计 #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... |
@@ -34,11 +34,11 @@
 
 | 章节 | 总数 | 初次深读 | 二次复查 | 二次审计候选 | 完整可预览 | 优先二次审计样本 |
 |---|---:|---:|---:|---:|---:|---|
-| 基础语言：坐标、形状、随机与读代码/坐标系统、时间驱动与调色 | 9 | 9 | 1 | 2 | 9 | #43 Palettes / 余弦调色板公式演示 shader |
+| 基础语言：坐标、形状、随机与读代码/坐标系统、时间驱动与调色 | 9 | 9 | 2 | 2 | 9 | 暂无未复查候选 |
 | 基础语言：坐标、形状、随机与读代码/2D 形状函数、mask 与抗锯齿 | 58 | 58 | 0 | 14 | 57 | #694 Favela / “六边形网格里的等距城市生成器” |
-| 基础语言：坐标、形状、随机与读代码/Hash、随机、噪声与 fBM | 46 | 46 | 1 | 25 | 45 | #22 Hash without Sine / 跨平台 hash 函数工具 shader |
+| 基础语言：坐标、形状、随机与读代码/Hash、随机、噪声与 fBM | 46 | 46 | 3 | 25 | 45 | #41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader |
 | 基础语言：坐标、形状、随机与读代码/读 ShaderToy 工程、拆函数与调试 | 5 | 5 | 2 | 3 | 4 | #711 2D Vector Field Flow / 矢量场/速度场可视化工具 |
-| 程序几何：射线、SDF、高度场、体素与空间折叠/相机射线与解析几何求交 | 18 | 18 | 1 | 13 | 18 | #314 Ray Tracing - Primitives / ray-primitive intersection 函数库加... |
+| 程序几何：射线、SDF、高度场、体素与空间折叠/相机射线与解析几何求交 | 18 | 18 | 2 | 13 | 18 | #921 Raytraced Quartic Surface / 解析四次曲面 ray tracing shader |
 | 程序几何：射线、SDF、高度场、体素与空间折叠/SDF 基元、布尔组合与 Raymarching | 91 | 91 | 9 | 45 | 86 | #756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym... |
 | 程序几何：射线、SDF、高度场、体素与空间折叠/空间重复、镜像、折叠与分形距离估计 | 92 | 92 | 5 | 46 | 89 | #846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim... |
 | 程序几何：射线、SDF、高度场、体素与空间折叠/高度场追踪：海面、地形与单值表面 | 5 | 5 | 0 | 3 | 5 | #743 Triangulated Heightfield Trick 2 / 三角网格高度场 ray tracing 技巧演示 |
@@ -69,13 +69,9 @@
 
 | 序号 | Shader | 主章节 | 优先级 | 质量 | 审计焦点 | 文档 |
 |---:|---|---|---:|---|---|---|
-| 43 | Palettes / 余弦调色板公式演示 shader | 坐标系统、时间驱动与调色 | 98 | 已深读，建议二次审计（reviewed_visual_and_code） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完… | [doc](../../deep-generated/shaders/ll2GD3-Palettes.md) |
 | 891 | [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | Shader 内应用、小游戏、GUI 与文字系统 | 97 | 已深读，建议二次审计（reviewed_visual_and_code_humanimation_mocap_feedback） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/后处理/Bloom_Glow 是否真的构成画面主体；结合本地预览能… | [doc](../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
 | 900 | subsurface lighting model / SSS 近似材质测试 shader | 半透明、次表面散射与有机材质 | 97 | 已深读，建议二次审计（reviewed_visual_and_code_subsurface_lighting_model） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching 是否真的构成画面主体；结合本地预览能力“… | [doc](../../deep-generated/shaders/dltGWl-subsurface_lighting_model.md) |
-| 22 | Hash without Sine / 跨平台 hash 函数工具 shader | Hash、随机、噪声与 fBM | 97 | 已深读，建议二次审计（reviewed_visual_and_code） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/Sound Pass 合成声音、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地… | [doc](../../deep-generated/shaders/4djSRW-Hash_without_Sine.md) |
-| 311 | 1D, 2D & 3D Value Noise / value noise 教学 shader | Hash、随机、噪声与 fBM | 97 | 已深读，建议二次审计（reviewed_visual_and_code） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/曲线_线段距离、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补… | [doc](../../deep-generated/shaders/4dS3Wd-_1D_2D_3D_Value_Noise.md) |
 | 6 | Rainforest / 程序化山地雨林渲染器 | 大型场景组织、材质 ID、模块化与镜头 | 96 | 已深读，建议二次审计（reviewed_visual_and_code） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/高度场追踪、技术实现/几何生成/SDF_Raymarching 是否真的构成画面主体；结合本地预览能力“完整… | [doc](../../deep-generated/shaders/4ttSWf-Rainforest.md) |
-| 314 | Ray Tracing - Primitives / ray-primitive intersection 函数库加... | 相机射线与解析几何求交 | 96 | 已深读，建议二次审计（reviewed_visual_and_code） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可… | [doc](../../deep-generated/shaders/tl23Rm-Ray_Tracing_-_Primitives.md) |
 | 359 | Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | Shader 内应用、小游戏、GUI 与文字系统 | 96 | 已深读，建议二次审计（reviewed_visual_and_code） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/键盘、技术实现/音视频与输入/鼠标、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。 | [doc](../../deep-generated/shaders/Xs2cR1-Super_Shader_GUI_98.md) |
 | 445 | Photoreal Clouds / 用随机路径追踪思路渲染云体多次散射的 shader | 云、雾、烟与体积积分 | 96 | 已深读，建议二次审计（reviewed_visual_and_code） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整… | [doc](../../deep-generated/shaders/tlcSzs-Photoreal_Clouds.md) |
 | 554 | Minecraft / 完整的程序化 Minecraft 体素渲染器 | 体素、网格遍历与离散空间 | 96 | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_4） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/高度场追踪、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历 是否真的构成画面主体；结合本地预览能力“完… | [doc](../../deep-generated/shaders/4ds3WS-Minecraft.md) |
@@ -189,3 +185,7 @@
 | 633 | Single Scattering / 均匀介质单次散射教学 shader | 云、雾、烟与体积积分 | 94 | 已深读，建议二次审计（reviewed_visual_and_code） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/音视频与输入/纹理采样、技术实现/后处理/抗锯齿 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。 | [doc](../../deep-generated/shaders/ltj3zW-Single_Scattering.md) |
 | 658 | Volumetric Raymarching Sample / 多点光体积 raymarch 教学 shader | 云、雾、烟与体积积分 | 94 | 已深读，建议二次审计（reviewed_visual_and_code_volumetric_raymarch） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可… | [doc](../../deep-generated/shaders/tsScDG-Volumetric_Raymarching_Sample.md) |
 | 791 | Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本 | Hash、随机、噪声与 fBM | 94 | 已深读，建议二次审计（reviewed_visual_and_code_feedback_simulation） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对 fBm、flow、getHeight、hash33、mainImage、rot2 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/后处理/抗锯齿… | [doc](../../deep-generated/shaders/mlsSWH-Visualizing_Curl_Noise.md) |
+| 812 | Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区 | 云、雾、烟与体积积分 | 94 | 已深读，建议二次审计（reviewed_visual_and_code_textureless_overcast_clouds） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否… | [doc](../../deep-generated/shaders/Xttcz2-Volumetric_Overcast_Clouds.md) |
+| 834 | UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra... | SDF 基元、布尔组合与 Raymarching | 94 | 已深读，建议二次审计（reviewed_visual_and_code_uv_truchet_tiles_restricted） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可… | [doc](../../deep-generated/shaders/NddGzH-UV_Mapping_Truchet_Tiles.md) |
+| 859 | Eroded Terrain Noise / 用解析导数噪声模拟侵蚀沟壑的 procedural terra... | 地形、山谷、沙漠与自然场景 | 94 | 已深读，建议二次审计（reviewed_visual_and_code_eroded_terrain_noise_mit_mixed） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/高度场追踪、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。 | [doc](../../deep-generated/shaders/MtGcWh-Eroded_Terrain_Noise.md) |
+| 877 | Wax (fake subsurface) / SDF 蜡质材质演示 | 半透明、次表面散射与有机材质 | 94 | 已深读，建议二次审计（reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa） | 二次审计时先复核本地 GLSL、pass 数据流和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“视觉可预览… | [doc](../../deep-generated/shaders/lslXRj-Wax_fake_subsurface_.md) |

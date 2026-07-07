@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 578
+        "count": 579
       },
       {
         "id": "raymarching-sdf",
@@ -432,22 +432,22 @@
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 182
+        "count": 183
       },
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 402
+        "count": 403
       },
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 255
+        "count": 257
       },
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 730
+        "count": 731
       },
       {
         "id": "path-tracing",
@@ -467,17 +467,17 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 202
+        "count": 203
       },
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 410
+        "count": 411
       },
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 329
+        "count": 330
       },
       {
         "id": "audio-sound",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:32:54.717Z",
+  "generated_at": "2026-07-07T16:36:17.396Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -2062,7 +2062,9 @@
           "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
+          "shader-fundamentals",
           "procedural-noise",
+          "simulation-fluid",
           "audio-sound",
           "texture-media"
         ],
@@ -3988,7 +3990,12 @@
         "topics": [
           "raymarching-sdf",
           "fractal-folding",
+          "volumetric-clouds",
+          "water-terrain-nature",
+          "lighting-materials",
           "simulation-fluid",
+          "patterns-geometry",
+          "space-energy",
           "texture-media",
           "optimization-code-golf",
           "visual-composition"
@@ -27292,7 +27299,9 @@
         ],
         "topics": [
           "procedural-noise",
+          "fractal-folding",
           "volumetric-clouds",
+          "water-terrain-nature",
           "lighting-materials",
           "patterns-geometry",
           "texture-media",

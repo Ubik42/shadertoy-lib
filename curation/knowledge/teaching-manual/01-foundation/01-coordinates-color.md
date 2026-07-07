@@ -37,7 +37,7 @@
 |---|---|---|---|
 | #9 Shader Art Coding Introduction / shader art 入门型发光图案 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 shader art 入门型发光图案。它用规范化坐标、重复空间、距离线条和调色板函数构造对称的霓虹徽章。适合学习如何从一个片元坐标出发，逐步得到重复图形、颜色变化和 glow，而不是学习复杂 3D 或物理渲染。 | [doc](../../../deep-generated/shaders/mtyGWy-Shader_Art_Coding_Introduction.md) |
 | #34 GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集 | 已深读，可直接学习（reviewed_visual_and_code） | 一个早期 Shadertoy GLSL 2D 入门教程合集。它把 28 个教程塞进同一个 Image pass，通过 TUTORIAL 宏切换章节，从最基础的颜色输出、坐标系统和形状函数，一路讲到抗锯齿、混色、变换、动画、纹理、鼠标输入和… | [doc](../../../deep-generated/shaders/Md23DV-GLSL_2D_Tutorials.md) |
-| #43 Palettes / 余弦调色板公式演示 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个余弦调色板公式演示 shader。它用四个 vec3 参数控制中心、幅度、频率和相位，快速生成可循环、平滑、便宜的颜色序列，并展示七组不同参数的结果。适合学习程序配色、shader 调色板和无查表渐变。 | [doc](../../../deep-generated/shaders/ll2GD3-Palettes.md) |
+| #43 Palettes / 余弦调色板公式演示 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个余弦调色板公式演示 shader。它用四个 vec3 参数控制中心、幅度、频率和相位，快速生成可循环、平滑、便宜的颜色序列，并展示七组不同参数的结果。适合学习程序配色、shader 调色板和无查表渐变。 | [doc](../../../deep-generated/shaders/ll2GD3-Palettes.md) |
 | #223 Will it blend / 颜色插值方式对比 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个颜色插值方式对比 shader。它把 RGB、HSV、CIE Lch 和自定义饱和度修正混合放在同一画面中，直观展示为什么普通 RGB lerp 容易变灰，以及如何通过颜色空间或饱和度补偿得到更鲜活的渐变。 | [doc](../../../deep-generated/shaders/lsdGzN-Will_it_blend.md) |
 | #165 [SIG2014] - Total Noob / 极坐标入门 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个极坐标入门 shader：把屏幕点转为角度和半径，用角度控制循环 RGB 颜色，用径向反比衰减画出发光圆环。代码简单但完整展示了 polar mapping、时间变色和基础 glow 的组合。 | [doc](../../../deep-generated/shaders/XdlSDs-_SIG2014_-_Total_Noob.md) |
 | #369 Smooth HSV / 平滑 HSV 转 RGB 的颜色空间演示 | 已深读，可直接学习（reviewed_visual_and_code_mit） | 一个平滑 HSV 转 RGB 的颜色空间演示。它在标准 HSV 分段线性转换之后加入 cubic smoothstep，使 hue 线性变化时 RGB 分量更连续，并用全屏 hue/value 渐变对比标准版本和平滑版本。 | [doc](../../../deep-generated/shaders/MsS3Wc-Smooth_HSV.md) |
@@ -52,12 +52,6 @@
 - 相机射线与解析几何求交：1 个。先读 #951 Sphere mappings / 球面 UV/投影方案对比 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Bloom、景深、运动模糊、色调映射与风格化后期：1 个。先读 #938 Glossy Gradients / 极简迭代余弦渐变 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批二次审计重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #43 Palettes / 余弦调色板公式演示 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个余弦调色板公式演示 shader。它用四个 vec3 参数控制中心、幅度、频率和相位，快速生成可循环、平滑、便宜的颜色序列，并展示七组不同参数的结果。适合学习程序配色、shader 调色板和无查表渐变。 | [doc](../../../deep-generated/shaders/ll2GD3-Palettes.md) |
-
 本章学习目标：掌握 fragCoord 到 UV、屏幕比例修正、时间动画、palette、gamma 和基础颜色输出。
 
 ## 本章技术分布
@@ -66,7 +60,7 @@
 - 难度范围：1-2
 - 角色结构：教程 7，案例 1，参考 1
 - 预览能力：完整可预览 9
-- 整理质量：初次深读 9，二次复查 1，二次审计候选 2
+- 整理质量：初次深读 9，二次复查 2，二次审计候选 2
 
 高频辅助技术：
 
@@ -192,7 +186,7 @@
 - 深读：[doc](../../../deep-generated/shaders/ll2GD3-Palettes.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 坐标系统、时间驱动与调色
 - 难度与角色：1 / 教程，优先级 98
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、分形_空间折叠、可完整预览、粒子系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -216,7 +210,7 @@
 
 **对照阅读**
 
-#9 Shader Art Coding Introduction / shader art 入门型发光图案、#951 Sphere mappings / 球面 UV/投影方案对比 shader、#233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader、#34 GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集
+#9 Shader Art Coding Introduction / shader art 入门型发光图案、#34 GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集、#951 Sphere mappings / 球面 UV/投影方案对比 shader、#233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader
 
 **边界与注意**
 

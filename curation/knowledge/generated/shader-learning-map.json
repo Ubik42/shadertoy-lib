@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:32:58.879Z",
+  "generated_at": "2026-07-07T16:36:18.060Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -2823,7 +2823,9 @@
       "document_path": "curation/deep-generated/shaders/4djSRW-Hash_without_Sine.md",
       "likes": 746,
       "topics": [
+        "shader-fundamentals",
         "procedural-noise",
+        "simulation-fluid",
         "audio-sound",
         "texture-media"
       ],
@@ -2922,14 +2924,14 @@
             "reason": "主分类是 UI/游戏/教学"
           },
           {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
             "chapter": "composition.performance-codegolf",
             "score": 14,
             "reason": "文本强调性能/短代码"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
           }
         ],
         "manual_reasons": [
@@ -5657,7 +5659,12 @@
       "topics": [
         "raymarching-sdf",
         "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
         "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
         "texture-media",
         "optimization-code-golf",
         "visual-composition"
@@ -5724,6 +5731,11 @@
           },
           {
             "chapter": "geometry.space-repetition-folding",
+            "score": 8,
+            "reason": "重复几何 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
             "score": 20,
             "reason": "技术是分形/折叠"
           },
@@ -5753,14 +5765,9 @@
             "reason": "主分类是后处理"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
           }
         ],
         "manual_reasons": [
@@ -41694,7 +41701,9 @@
       "likes": 218,
       "topics": [
         "procedural-noise",
+        "fractal-folding",
         "volumetric-clouds",
+        "water-terrain-nature",
         "lighting-materials",
         "patterns-geometry",
         "texture-media",
@@ -41787,19 +41796,19 @@
             "reason": "文本强调体积云雾"
           },
           {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "分形/折叠 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 8,
+            "reason": "重复几何 topic"
+          },
+          {
             "chapter": "foundation.shaping-2d",
             "score": 8,
             "reason": "图案几何 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 14,
-            "reason": "技术是 2D SDF/线段距离"
-          },
-          {
-            "chapter": "foundation.reading-debugging",
-            "score": 20,
-            "reason": "文本说明是教程/参考"
           }
         ],
         "manual_reasons": [
