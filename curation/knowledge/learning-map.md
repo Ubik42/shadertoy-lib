@@ -22,13 +22,13 @@ Topics: `shader-fundamentals`, `procedural-noise`, `postprocessing`
 | Selfie Girl | 复杂的程序化角色 SDF shader | `WsSBzh` | iq | 649 | [doc](../deep-generated/shaders/WsSBzh-Selfie_Girl.md) | 一个复杂的程序化角色 SDF shader。它用大量解析距离函数和 Bezier/segment 结构建出自拍女孩、头发、帽衫、脸部细节和动画表情；背景 pass 独立 raymarch 森林、桥和地面，再用景深 buffer 模糊后与前景人物合成。适合... |
 | Coastal Landscape | 完全程序绘制的梵高风海岸景观 shader | `fstyD4` | bitless | 594 | [doc](../deep-generated/shaders/fstyD4-Coastal_Landscape.md) | 一个完全程序绘制的梵高风海岸景观 shader。它不用图像滤镜，而是用噪声、哈希、局部坐标网格和大量短线段 mask 直接画出旋涡太阳、云、水面、草地和树。适合学习风格化 2D 场景、程序笔触、分层绘制和调色板控制。 |
 | up in the cloud sea | 分层插画云海 shader | `Ndc3zl` | mdb | 561 | [doc](../deep-generated/shaders/Ndc3zl-up_in_the_cloud_sea.md) | 一个分层插画云海 shader。它用 fbm 生成多条水平云轮廓，通过阈值分层填色做出橙红云海，再用简单 box 几何画桥和列车，并以前景雾层制造视差和运动感。适合学习非写实云层、程序插画、有限形状绘制和 parallax layer compositing。 |
+| Liquid Toy | 这是一个“假流体高度场”范例 | `fljBWc` | leon | 449 | [doc](../deep-generated/shaders/fljBWc-Liquid_Toy.md) | 这是一个“假流体高度场”范例。它没有解 Navier-Stokes，也没有速度场、压力投影或不可压约束，而是把单通道灰度当成液体厚度：每帧向高度图注入一个圆，用上一帧高度梯度推挤采样坐标，再叠加噪声流场和时间衰减。最后通过差分法线、高光、背光和薄膜彩边，... |
 | Meta CRT | 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S... | `4dlyWX` | P_Malin | 400 | [doc](../deep-generated/shaders/4dlyWX-Meta_CRT.md) | 一个把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 Shadertoy 里的系统案例。Buffer A 模拟 C64/BASIC 文本内存和命令行，Buffer B 生成低分辨率加载/程序画面，Buffer C 把画面贴到弧面 CRT 屏幕并... |
 | Tree in the wind | 全程序的风中枫树场景 | `tdjyzz` | Maurogik | 378 | [doc](../deep-generated/shaders/tdjyzz-Tree_in_the_wind.md) | 一个全程序的风中枫树场景。它用 SDF 和空间重复构造树干、枝条、枫叶树冠、飘落叶片和地面落叶，再用太阳阴影图、体积雾、昼夜循环、材质分支光照和 TAA 表现一棵被风和时间影响的树。适合学习程序植物、自然场景多 pass 组织和“几何 + 光照 + 时间... |
 | Magnetismic | 扭曲磁场感的体积云 shader | `XlB3zV` | nimitz | 359 | [doc](../deep-generated/shaders/XlB3zV-Magnetismic.md) | 一个扭曲磁场感的体积云 shader。它把 3D 空间经过反演和旋转变形，再用噪声密度场采样并前向 alpha 累积，生成蓝色外层、红粉色核心和喷流状发光带。 |
 | Greek Temple | 程序希腊神庙场景 | `ldScDh` | iq | 357 | [doc](../deep-generated/shaders/ldScDh-Greek_Temple.md) | 一个程序希腊神庙场景。它用 SDF 重复柱廊、台阶、屋顶和石块，用纹理地形和 false perspective 构造远处海岛，再通过手工调制的太阳、AO、反弹光、阴影和天空雾把建筑合成到暖色山海景观中。 |
 | Noise Contour | 多 pass 非真实感轮廓渲染 | `MscSzf` | candycat | 348 | [doc](../deep-generated/shaders/MscSzf-Noise_Contour.md) | 一个多 pass 非真实感轮廓渲染。它先 raymarch SDF 场景并输出法线、深度和漫反射，再用法线/深度差做边缘检测，最后通过噪声和三角波扰动采样轮廓，生成卡通铅笔线和块面阴影。 |
 | Quake / Introduction | 在 Shadertoy 中重建 Quake 起始区的完整 We... | `lsKfWd` | adx | 314 | [doc](../deep-generated/shaders/lsKfWd-Quake_Introduction.md) | 一个在 Shadertoy 中重建 Quake 起始区的完整 WebGL2 shader 工程。它没有传统贴图资源，而是在多个 buffer 中生成纹理、序列化地图、处理输入/碰撞、烘焙 lightmap、ray trace brush 几何、ray m... |
-| Red Crash - Procedural GFX | 程序化科幻坠毁场景 | `ssBGRG` | NuSan | 278 | [doc](../deep-generated/shaders/ssBGRG-Red_Crash_-_Procedural_GFX.md) | 一个程序化科幻坠毁场景。它用噪声地形、SDF 飞船残骸、烟尘和红色夕阳组合出“飞船坠落后燃烧”的画面，核心价值在于用极少资产生成完整叙事图像，而不是依赖模型或贴图。 |
 
 ## 2. 进入程序几何：Raymarching 与 SDF
 
@@ -65,12 +65,12 @@ Topics: `water-terrain-nature`, `volumetric-clouds`, `space-energy`
 | Volcanic | 外星火山地形 shader | `XsX3RB` | iq | 511 | [doc](../deep-generated/shaders/XsX3RB-Volcanic.md) | 一个外星火山地形 shader。它用 texture-based 3D noise 和高度场 raymarch 构造岩石地貌，叠加熔岩图案、三平面纹理、软阴影、云雾体积和飞行相机运动模糊。适合学习程序地形、熔岩材质、云层合成和地景飞行镜头。 |
 | Planet Shadertoy | 程序化行星飞行 demo | `4tjGRh` | reinder | 481 | [doc](../deep-generated/shaders/4tjGRh-Planet_Shadertoy.md) | 一个程序化行星飞行 demo。它把球体相交、体积大气散射、程序化海面、IQ 地形高度场、环带小行星、星空和风声音效组合在一起，让相机从太空视角逐渐接近行星表面。它适合作为“复杂 shader 场景如何分模块组织”的案例。 |
 | Cyber Fuji 2020 | 2D SDF 复古富士山海报 | `Wt33Wf` | kaiware007 | 460 | [doc](../deep-generated/shaders/Wt33Wf-Cyber_Fuji_2020.md) | 一个 2D SDF 复古富士山海报。它用透视变换生成霓虹网格，用条纹圆盘画落日，用梯形、线段、盒子和平滑并集画富士山、雪顶和云线，最终组成一张干净的 synthwave 风格动态图形。 |
+| Liquid Toy | 这是一个“假流体高度场”范例 | `fljBWc` | leon | 449 | [doc](../deep-generated/shaders/fljBWc-Liquid_Toy.md) | 这是一个“假流体高度场”范例。它没有解 Navier-Stokes，也没有速度场、压力投影或不可压约束，而是把单通道灰度当成液体厚度：每帧向高度图注入一个圆，用上一帧高度梯度推挤采样坐标，再叠加噪声流场和时间衰减。最后通过差分法线、高光、背光和薄膜彩边，... |
 | Himalayas | 雪山与实时体积云综合场景 | `MdGfzh` | reinder | 433 | [doc](../deep-generated/shaders/MdGfzh-Himalayas.md) | 一个雪山与实时体积云综合场景。它用程序高度场生成喜马拉雅式山脉，用预计算噪声 buffer 生成云基础和细节，再通过体积积分、自阴影、天空散射、地形光照和时间重投影做出电影感雪山云海。 |
 | Tiny Planet: Earth | 小型地球隐式表面渲染器 | `lt3XDM` | morgan3d | 422 | [doc](../deep-generated/shaders/lt3XDM-Tiny_Planet_Earth.md) | 一个小型地球隐式表面渲染器。它用 fbm 球面高度场生成夸张大陆、山脉、水体和极冠，用低分辨率云壳 raymarch 生成云影，再通过大气散射、星场和 bloom 输出一个玩具感但层次完整的 Earth-like tiny planet。 |
 | Tree in the wind | 全程序的风中枫树场景 | `tdjyzz` | Maurogik | 378 | [doc](../deep-generated/shaders/tdjyzz-Tree_in_the_wind.md) | 一个全程序的风中枫树场景。它用 SDF 和空间重复构造树干、枝条、枫叶树冠、飘落叶片和地面落叶，再用太阳阴影图、体积雾、昼夜循环、材质分支光照和 TAA 表现一棵被风和时间影响的树。适合学习程序植物、自然场景多 pass 组织和“几何 + 光照 + 时间... |
 | Orbital Megastructure | 用单个 GLSL shader 程序化建模的轨道环形城市 | `WlKXzm` | otaviogood | 337 | [doc](../deep-generated/shaders/WlKXzm-Orbital_Megastructure.md) | 一个用单个 GLSL shader 程序化建模的轨道环形城市。它通过 SDF raymarch 构造 8 公里级旋转环、中心舱、桁架、太阳能板、天线和随机城市块，再用程序化地球/大气环境和电影式光照强调尺度感。 |
 | Tiny Planet Clouds | 球面地形与体积云结合的 tiny planet shader | `ldyXRw` | valentingalea | 296 | [doc](../deep-generated/shaders/ldyXRw-Tiny_Planet_Clouds.md) | 一个球面地形与体积云结合的 tiny planet shader。它把星球看成带高度噪声的球体，把云看成包裹星球的体积壳层，用 Beer-Lambert 体积积分累积云的遮挡与亮度，再把地形、水面、云影和背景合成为可旋转的小行星画面。 |
-| Sun surface | 太阳表面体积 raymarch shader | `XlSSzK` | Duke | 282 | [doc](../deep-generated/shaders/XlSSzK-Sun_surface.md) | 一个太阳表面体积 raymarch shader。它用噪声高度场和周期 torus 结构构造喷发起伏，再在射线接近表面时按密度累积颜色，最后用火焰/黑体色板把密度映射为高亮等离子体。 |
 
 ## 4. 真实感与风格化：材质、路径追踪、后处理
 
@@ -119,20 +119,20 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Topic | Count | Page |
 |---|---:|---|
 | Shader 基础与坐标系统 | 475 | [open](topics/shader-fundamentals.md) |
-| Raymarching / SDF | 787 | [open](topics/raymarching-sdf.md) |
-| Procedural Noise / fBM | 526 | [open](topics/procedural-noise.md) |
+| Raymarching / SDF | 786 | [open](topics/raymarching-sdf.md) |
+| Procedural Noise / fBM | 525 | [open](topics/procedural-noise.md) |
 | Fractal / Folding | 179 | [open](topics/fractal-folding.md) |
 | Volumetric / Clouds / Atmosphere | 384 | [open](topics/volumetric-clouds.md) |
-| Water / Terrain / Nature | 246 | [open](topics/water-terrain-nature.md) |
+| Water / Terrain / Nature | 248 | [open](topics/water-terrain-nature.md) |
 | Lighting / Materials | 764 | [open](topics/lighting-materials.md) |
 | Path Tracing / Ray Tracing | 101 | [open](topics/path-tracing.md) |
-| Postprocess / Image Filter | 385 | [open](topics/postprocessing.md) |
+| Postprocess / Image Filter | 386 | [open](topics/postprocessing.md) |
 | Multi-pass / Feedback | 329 | [open](topics/multi-pass-feedback.md) |
 | Simulation / Fluid State | 181 | [open](topics/simulation-fluid.md) |
 | Patterns / Geometry / Tiling | 414 | [open](topics/patterns-geometry.md) |
-| Space / Fire / Energy | 312 | [open](topics/space-energy.md) |
+| Space / Fire / Energy | 314 | [open](topics/space-energy.md) |
 | Audio / Sound | 226 | [open](topics/audio-sound.md) |
 | Interaction / Game / UI | 335 | [open](topics/interaction-game-ui.md) |
 | Texture / Media Sampling | 783 | [open](topics/texture-media.md) |
 | Optimization / Code Golf | 125 | [open](topics/optimization-code-golf.md) |
-| Visual Composition / Style | 625 | [open](topics/visual-composition.md) |
+| Visual Composition / Style | 626 | [open](topics/visual-composition.md) |

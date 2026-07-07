@@ -6,42 +6,90 @@ name: Voxel game Evolution
 author: kastorp
 source_url: https://www.shadertoy.com/view/wsByWV
 local_folder: assets/love-top-1000/000323-wsByWV-Voxel_game_Evolution
+thumbnail: assets/love-top-1000/000323-wsByWV-Voxel_game_Evolution/thumbnail.jpg
 render_sample: artifacts/render-samples/wsByWV-Voxel_game_Evolution.png
-deep_status: reviewed_code_render_limited
+draft_source: manual_code_visual_review
+deep_status: reviewed_visual_and_code_voxel_evolution_engine
 ```
 
 ## 视觉判断
 
-本地截图仍然几乎全黑，说明当前预览链路没有成功跑出这个体素游戏的可视画面。这个判断不能反推 shader 没内容；源码体量很大，包含完整 Minecraft-like 体素世界、输入、缓存、光照和 UI。
+缩略图展示的是一个 Minecraft-like 的第一人称体素世界：近处是绿色草地、土层和树木，远处有层叠丘陵与天空，右上角有圆形地图，底部有背包栏和方块图标。它不是单纯的静态体素渲染，而是“能走、能看、能选方块、能改变世界”的小型体素游戏。画面里的草、树、地形高度、水面和 UI 都指向一个完整引擎式结构。
+
+本地自动截图当前几乎全黑，主要说明默认离线预览没有正确完成多 buffer 初始化、输入状态和世界缓存写入。这个 shader 的价值不在单张截图，而在它把体素世界生成、玩家状态、近区缓存、表面缓存、raycast 渲染、水/草/阴影和 UI 都塞进 Shadertoy 多 pass 管线中。
 
 ## 代码理解
 
-这是一个多 pass 体素游戏工程，基于 `[SH16C] Voxel Game`。Common 里定义大量配置、体素坐标和纹理地址转换、voxel 编码、噪声、世界生成、结构生成、材质和工具函数。Buffer A 是动作和持久状态层：读取键盘、鼠标、飞行/奔跑/视角、选择框、背包、破坏/放置/旋转方块，并生成/更新程序纹理。
+这是一个工程型 shader，源码明确说明它基于 `[SH16C] Voxel Game` 继续扩展。它的结构接近一个小型体素引擎：
 
-Buffer B 是近区体素缓存与光扩散，负责玩家附近方块数据、放置/破坏后的 voxel 更新、火把/透明/水/沙等机制和光照传播。Buffer C 是 surface cache/heightmap，用更宽范围缓存表面块以支持地图或远景。Buffer D 是主渲染器：包含 box/triangle intersection、可选 marching cubes、AO、lightmap、草、水、天空、雾、shadow ray 和 `render`/`rayCast` 主流程。Image pass 负责背包、选择框、调试/地图等 UI 叠加。
+- Common：定义全局开关、体素编码、chunk 坐标映射、世界生成、材质、结构生成、工具函数和共享状态 texel。
+- Buffer A：玩家和交互状态层，处理键盘、鼠标、视角、飞行、奔跑、地图、背包、方块选择、破坏、放置、形状切换和旋转。
+- Buffer B：近区 voxel cache，维护玩家附近方块、光照扩散、树叶/树干状态、水流、火把、地面连接和玩家修改后的方块。
+- Buffer C：surface / height cache，用更大范围缓存表面块和高度，让远景、地图和查找表不必每次全量生成。
+- Buffer D：主渲染器，用体素遍历和 subvoxel intersection 处理方块、草、水、树、阴影、AO、雾、天空和选中高亮。
+- Image：最终合成与 UI，包括背包、地图、调试信息、选择框和屏幕覆盖元素。
+
+Common 里最重要的是 voxel 编码。`struct voxel` 包含 `id`、修改状态、光照、生命值、形状、旋转、ground / surface 标记等字段，再通过 RGBA 通道打包到纹理。这样每个体素既可以表示材质，也可以携带“是否被玩家修改”“是否有水量”“是否是树叶传播结果”“是否被选中”等运行状态。
+
+Buffer A 相当于游戏主控。它读取 WASD、空格、Shift、Q/E、R、F/G、M、I、F7/F8 等键位，把玩家位置、视角、背包选项、地图模式、火把、水流开关和鼠标选中结果写回状态纹理。它还会从 Buffer D 读取鼠标 ray hit，用于判断当前玩家正在指向哪个方块。
+
+Buffer B 是真正让世界“可变”的地方。它从程序世界生成和旧缓存里取 voxel，再把玩家破坏/放置/旋转等操作应用到对应体素上。随后进行 sunlight / torch light 扩散、透明/半透明方块处理、树生长、水流扩散和 firefly 等局部模拟。水不是简单蓝色方块，而带有 `life`/水量、下落和横向流动规则；树和叶子也不是纯贴图，而有传播、细节形状和地面连接判断。
+
+Buffer C 解决视野范围问题。近处交互需要 Buffer B 的细节缓存，但远处地形和地图不能只靠近区数据。surface cache 把每个 xy 位置的表面块和高度压成更宽范围的查找结果，让远景、地图和高度判断更便宜。这个设计对学习很重要：复杂 shader 游戏经常要把“可交互近区”和“可见远区”分开缓存。
+
+Buffer D 是视觉层的技术核心。它有体素 ray traversal、可选 marching cubes / subvoxel 结构、草的专用相交与 shading、水面折射/反射、lightmap、AO、shadow ray、天空、雾和被选中方块的高亮。渲染过程不是简单从世界生成函数取颜色，而是先沿射线找到方块或子体素，再根据材质、光照、遮蔽、水、草、雾和 UI 状态综合着色。
 
 ## 重写简介
 
-一个把 Minecraft-like 体素游戏塞进 Shadertoy 多 pass 的工程型 shader。它用 Common 定义体素编码和世界生成，用 Buffer A 维护输入与玩家状态，用 Buffer B/C 缓存附近体素和表面高度，用 Buffer D 做体素 raycast、光照、草水天空和阴影，Image pass 再绘制背包与选择 UI。
+这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例。它把“输入与玩家状态”“近处体素缓存”“远处表面缓存”“体素 raycast 渲染”“游戏 UI”拆成多个 pass，用 RGBA 纹理保存世界和运行状态。它的教学价值不只是某个漂亮效果，而是展示复杂实时系统如何在 fragment shader 的限制下组织数据、拆分阶段、持久化状态并保持可交互。
+
+## 教学拆解
+
+### 1. 为什么它要拆成这么多 buffer
+
+体素游戏同时需要逻辑、数据和渲染。若把所有内容塞进 Image pass，每帧都从零生成世界、处理输入、计算光照、画 UI，会很快不可维护。这里的拆分很清晰：Buffer A 管玩家与输入，Buffer B 管可交互近区体素，Buffer C 管远处表面索引，Buffer D 管主视图渲染，Image 管 UI。每个 pass 都有明确职责，复杂度才不会完全失控。
+
+### 2. RGBA 纹理如何变成世界数据库
+
+Shadertoy 没有普通意义上的结构化内存，但 feedback buffer 可以保存上一帧像素。作者把每个像素当成一个数据槽，把 voxel id、形状、旋转、光照、水量、修改状态等字段编码到 RGBA 里。这样 Buffer B/C 就不只是图像，而是体素数据库。学习这一点很关键：很多 shader 游戏的本质是“把纹理当内存”，渲染只是最后一步。
+
+### 3. near cache 与 surface cache 的分工
+
+近处需要精确，因为玩家能破坏、放置、选中、照明和观察细节；远处需要宽范围，因为玩家要看地平线、地图和大地形。Buffer B 保存近区完整 voxel，Buffer C 保存更稀疏的表面/高度信息。这个结构比全世界全精度缓存现实得多，也比每帧全程序生成更能支持修改和交互。
+
+### 4. 体素 raycast 和子体素细节
+
+主渲染不是 mesh rasterization，而是沿视线在体素格子中遍历。普通方块可以用格子 DDA 找交点，草、台阶、栅栏、树干、斜坡等细节则通过 subvoxel / 形状 intersection 再细分。这样它既保持体素世界的结构，又能避免所有东西都只是完整立方体。水和镜面方块还会触发反射、折射或二次射线，使体素场景更有层次。
+
+### 5. 游戏性功能如何影响渲染
+
+背包、地图、火把、水流、选择框都不是 UI 层的孤立装饰。玩家选择影响 Buffer A，Buffer A 的 pick action 改写 Buffer B，Buffer B 的体素状态改变光照/水/树，Buffer D 再把这些状态渲染出来。这个闭环说明 shader 里的“游戏逻辑”和“视觉效果”并不是两套系统，而是共享同一批纹理状态。
+
+### 6. 与纯视觉 shader 的区别
+
+许多 Shadertoy 作品只需要一个 camera 和一个 signed distance field；这个作品更像一个有限内存里的游戏引擎。学习时不要只问“它怎么画草和水”，还要看“它怎么把修改后的世界保存下来”“怎么让输入影响下一帧”“怎么用缓存换取更大范围”。这类结构对 AI shader 知识库非常有价值，因为它提供了多 pass 状态工程的典型样本。
 
 ## 可复用技巧
 
-- 复杂游戏可把“控制状态、世界缓存、表面缓存、渲染、UI”拆到多个 buffer。
-- 体素世界的 near cache 和 surface cache 分离，可以兼顾近处交互和远处地图/渲染。
-- 程序纹理、背包、方块机制都能在 Buffer A 中以像素状态持久化。
-- 对 AI 技能库来说，它应作为“Shadertoy 游戏/体素引擎架构”样本，而不是单一视觉效果样本。
+- 用 Common 集中定义状态 texel、编码/解码和坐标映射，可以让多 pass 共享同一套数据协议。
+- 把玩家输入、世界缓存、表面缓存、渲染和 UI 分层，是复杂 shader 游戏的基本架构。
+- RGBA 编码不只存颜色，也可以存 id、光照、形状、水量、生命周期和修改标记。
+- 近区完整缓存 + 远区表面缓存，是体素世界在有限 buffer 下兼顾交互和视野的实用方式。
+- 水、草、树、火把和阴影都可以建立在同一套 voxel 状态上，而不是各自独立生成。
+- 通过固定键鼠回放和 warm-up 帧数来测试这类 shader，比单帧截图更可靠。
 
 ## 局限
 
-- 本地截图黑屏，视觉效果尚未由当前 renderer 验证，报告主要基于源码结构。
-- pass 数量、历史 buffer、键盘输入和初始化顺序都很复杂，自动截图需要专门适配。
-- 原描述说明它基于另一个体素游戏 shader，后续研究应追溯原始 `[SH16C] Voxel Game` 的结构差异。
+- 本地预览黑屏，说明自动 renderer 对多 buffer 游戏工程支持还不够，需要专门的初始化、键鼠注入和缓存观测工具。
+- 源码规模很大，适合作为系统案例；如果学习者只想学单个水面或草地效果，应先拆子模块。
+- 它有明确的继承来源，应与原 `[SH16C] Voxel Game` 对比阅读，区分基础结构和后续扩展。
+- 把大量状态塞进 RGBA 后，调试成本很高；字段含义必须靠 Common 中的编码协议维护。
 
 ## 二次复查记录
 
-- 复查日期：2026-07-02
-- 队列原因：Top 200 复查候选；`deep_status=reviewed_code_render_limited`；依赖 keyboard、四个 feedback buffer、世界缓存初始化和渲染分辨率控制，本地默认截图黑屏。
-- Pass / 状态结构：Common 维护体素编码、chunk 坐标和工具函数；Buffer A 处理玩家状态、背包、放置/破坏和控制；Buffer B 是近区 voxel cache 与光扩散；Buffer C 是更大范围 surface/height cache；Buffer D 做 `rayCast`、subvoxel/marching-cubes、水、草、天空、阴影和 fog；Image 合成主画面、地图和 UI。
-- 资源判断：没有传统模型资源；方块、地形、草、水和 UI 都是程序生成。主要缺口是输入模拟、历史 buffer 尺寸/顺序和初始化 warm-up。
-- 当前预览问题：黑屏更像 Buffer A/B/C 尚未完成世界状态写入，或 Buffer D 的 `load(_pos)` / `load(_loadRange_B)` 等状态为空，不能代表工程内容。
-- 后续排查动作：复用 `[SH16C] Voxel Game` 的固定键鼠回放方案，先验证 Buffer B voxel cache，再验证 Buffer D `rayCast` 主视图；单独拆“near cache vs surface cache”和“体素水/草/阴影”学习页。
+- 复查日期：2026-07-07
+- 队列原因：Top 1000 中少见的完整体素游戏工程；自动截图失败但源码结构完整，适合加入教学手册的“shader 游戏引擎”章节。
+- Pass / 状态结构：Common 定义 voxel 数据协议；Buffer A 处理输入和玩家状态；Buffer B 管近区体素和光/水/树传播；Buffer C 管 surface cache；Buffer D 执行体素 raycast 与主渲染；Image 绘制 UI。
+- 资源判断：没有传统模型资源；世界、草、水、树、地图和 UI 都是程序生成或由内部状态纹理驱动。
+- 当前预览问题：需要多帧 warm-up、键鼠输入、Buffer B/C 初始化和特定视角状态，单帧离线截图不能代表内容。
+- 教学定位：放入“体素世界 / shader 游戏架构 / 多 pass 状态系统 / 程序世界缓存”章节。

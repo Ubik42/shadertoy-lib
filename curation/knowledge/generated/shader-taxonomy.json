@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T13:26:10.187Z",
+  "generated_at": "2026-07-07T13:32:20.913Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -65,43 +65,43 @@
     },
     "all_paths": {
       "technique": 9189,
-      "technique.geometry": 1256,
+      "technique.geometry": 1254,
       "technique.geometry.analytic-intersection": 165,
       "technique.geometry.curve-segment": 135,
-      "technique.geometry.heightfield": 85,
-      "technique.geometry.sdf-raymarching": 765,
+      "technique.geometry.heightfield": 84,
+      "technique.geometry.sdf-raymarching": 764,
       "technique.geometry.two-d-sdf": 55,
       "technique.geometry.voxel-grid": 51,
-      "technique.media-input": 1288,
+      "technique.media-input": 1289,
       "technique.media-input.cubemap": 96,
       "technique.media-input.keyboard": 87,
       "technique.media-input.mic-webcam": 53,
       "technique.media-input.mouse": 243,
       "technique.media-input.music-fft": 210,
       "technique.media-input.sound-pass": 43,
-      "technique.media-input.texture-sampling": 456,
+      "technique.media-input.texture-sampling": 457,
       "technique.media-input.video": 100,
-      "technique.postprocess": 845,
+      "technique.postprocess": 846,
       "technique.postprocess.antialiasing": 144,
       "technique.postprocess.bloom-glow": 205,
-      "technique.postprocess.blur-gaussian-bokeh": 192,
+      "technique.postprocess.blur-gaussian-bokeh": 193,
       "technique.postprocess.chromatic-rgb-shift": 50,
       "technique.postprocess.crt-glitch-scanline": 34,
       "technique.postprocess.tonemapping": 220,
-      "technique.procedural-signal": 1419,
+      "technique.procedural-signal": 1418,
       "technique.procedural-signal.domain-warp": 40,
       "technique.procedural-signal.fbm": 204,
       "technique.procedural-signal.fractal-folding": 179,
       "technique.procedural-signal.hash-random": 366,
-      "technique.procedural-signal.noise": 560,
+      "technique.procedural-signal.noise": 559,
       "technique.procedural-signal.voronoi-cellular": 70,
-      "technique.rendering-material": 1429,
+      "technique.rendering-material": 1431,
       "technique.rendering-material.normal-shadow-ao": 523,
       "technique.rendering-material.path-tracing": 91,
       "technique.rendering-material.pbr-brdf": 63,
-      "technique.rendering-material.reflection-refraction-fresnel": 318,
+      "technique.rendering-material.reflection-refraction-fresnel": 319,
       "technique.rendering-material.subsurface-scattering": 53,
-      "technique.rendering-material.volumetric-rendering": 381,
+      "technique.rendering-material.volumetric-rendering": 382,
       "technique.runtime": 2151,
       "technique.runtime.audio-dependent": 136,
       "technique.runtime.complete-preview": 849,
@@ -112,14 +112,14 @@
       "technique.runtime.preview-issue": 46,
       "technique.runtime.visual-only": 75,
       "technique.runtime.volume-resource": 156,
-      "technique.state-simulation": 801,
+      "technique.state-simulation": 800,
       "technique.state-simulation.cellular-automata": 6,
       "technique.state-simulation.feedback-buffer": 207,
       "technique.state-simulation.fluid": 106,
       "technique.state-simulation.multi-pass": 291,
       "technique.state-simulation.particles": 86,
       "technique.state-simulation.reaction-diffusion": 10,
-      "technique.state-simulation.temporal-accumulation": 95,
+      "technique.state-simulation.temporal-accumulation": 94,
       "visual": 1000,
       "visual.abstract-pattern": 158,
       "visual.abstract-pattern.fractal": 44,
@@ -6788,7 +6788,7 @@
     {
       "id": "fljBWc",
       "name": "Liquid Toy",
-      "zh_subtitle": "反馈式假液体高度场",
+      "zh_subtitle": "这是一个“假流体高度场”范例",
       "author": "leon",
       "likes": 449,
       "sequence": 76,
@@ -6800,6 +6800,7 @@
         "technique.geometry.heightfield",
         "technique.media-input.mouse",
         "technique.media-input.texture-sampling",
+        "technique.postprocess.blur-gaussian-bokeh",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
@@ -6811,13 +6812,13 @@
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
-        "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation"
+        "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
+        "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
@@ -6829,13 +6830,13 @@
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
         "technique.geometry.heightfield",
         "technique.media-input.mouse",
         "technique.media-input.texture-sampling",
+        "technique.postprocess.blur-gaussian-bokeh",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
@@ -6848,7 +6849,6 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "technique.state-simulation.temporal-accumulation",
         "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.79,
@@ -6858,8 +6858,8 @@
           "液体|黏液|凝胶|slime|gel|liquid",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
-          "input:texture",
-          "texture (|textureLod|纹理采样|贴图",
+          "blur|gaussian|bokeh|dof|模糊|散景|景深",
+          "topic:postprocessing",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
@@ -6868,19 +6868,23 @@
           "topic:procedural-noise",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
-          "temporal|accumulat|reproject|iFrame|时间累积",
           "mouse|iMouse|鼠标",
-          "topic:interaction-game-ui"
+          "topic:interaction-game-ui",
+          "input:texture"
         ],
         "topics": [
           "shader-fundamentals",
           "procedural-noise",
           "volumetric-clouds",
+          "water-terrain-nature",
           "lighting-materials",
+          "postprocessing",
           "multi-pass-feedback",
           "simulation-fluid",
+          "space-energy",
           "interaction-game-ui",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "abstract",
@@ -6902,7 +6906,7 @@
           "volume": 1
         },
         "preview_capability": "complete",
-        "deep_status": "reviewed_code_render_limited"
+        "deep_status": "reviewed_visual_and_code_fake_liquid_heightmap"
       }
     },
     {
@@ -12584,7 +12588,7 @@
     {
       "id": "wsByWV",
       "name": "Voxel game Evolution",
-      "zh_subtitle": "把 Minecraft-like 体素游戏塞进 Shadert...",
+      "zh_subtitle": "这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例",
       "author": "kastorp",
       "likes": 323,
       "sequence": 142,
@@ -12594,12 +12598,12 @@
       "primary_visual_label_path": "主分类/UI_游戏_教学/小游戏",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
-        "technique.geometry.heightfield",
         "technique.geometry.voxel-grid",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.procedural-signal.noise",
+        "technique.media-input.texture-sampling",
         "technique.rendering-material.normal-shadow-ao",
+        "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.preview-issue",
@@ -12608,12 +12612,12 @@
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/解析几何求交",
-        "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/体素_网格遍历",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查",
@@ -12622,12 +12626,12 @@
       ],
       "all_paths": [
         "technique.geometry.analytic-intersection",
-        "technique.geometry.heightfield",
         "technique.geometry.voxel-grid",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.procedural-signal.noise",
+        "technique.media-input.texture-sampling",
         "technique.rendering-material.normal-shadow-ao",
+        "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.preview-issue",
@@ -12644,23 +12648,23 @@
           "pass:buffer",
           "input:keyboard",
           "keyboard|键盘",
+          "reflection|refraction|fresnel|reflect|refract|反射|折射",
+          "topic:lighting-materials",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
-          "noise|simplex|perlin|value noise|噪声",
-          "topic:procedural-noise",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "topic:lighting-materials",
           "voxel|DDA|grid traversal|体素|网格遍历",
-          "heightfield|heightmap|terrainMap|sea_octave|高度场|地形追踪",
+          "texture (|textureLod|纹理采样|贴图",
+          "topic:texture-media",
           "raytrac|intersect|analytic|解析求交|sphere intersection|plane intersection"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
-          "procedural-noise",
-          "volumetric-clouds",
+          "water-terrain-nature",
           "lighting-materials",
           "multi-pass-feedback",
+          "space-energy",
           "interaction-game-ui",
           "texture-media"
         ],
@@ -12677,7 +12681,7 @@
           "keyboard": 1
         },
         "preview_capability": "visual-only",
-        "deep_status": "reviewed_code_render_limited"
+        "deep_status": "reviewed_visual_and_code_voxel_evolution_engine"
       }
     },
     {
@@ -22173,7 +22177,7 @@
     {
       "id": "Xs2fWD",
       "name": "[SH17B] Pixel Shader Dungeon",
-      "zh_subtitle": "在 shader buffer 里实现的回合制像素地牢",
+      "zh_subtitle": "这是一个完整的 shader 回合制地牢游戏",
       "author": "knarkowicz",
       "likes": 236,
       "sequence": 255,
@@ -22182,10 +22186,10 @@
       "primary_visual_path": "visual.ui-game-education.game",
       "primary_visual_label_path": "主分类/UI_游戏_教学/小游戏",
       "secondary_paths": [
-        "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
+        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
@@ -22194,10 +22198,10 @@
         "technique.state-simulation.multi-pass"
       ],
       "secondary_label_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
@@ -22206,10 +22210,10 @@
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "all_paths": [
-        "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
+        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
@@ -22231,13 +22235,13 @@
           "keyboard|键盘",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf",
+          "topic:volumetric-clouds",
+          "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "input:texture",
           "topic:texture-media"
         ],
         "topics": [
-          "raymarching-sdf",
+          "volumetric-clouds",
           "multi-pass-feedback",
           "patterns-geometry",
           "audio-sound",
@@ -22263,7 +22267,7 @@
           "texture": 1
         },
         "preview_capability": "missing-media",
-        "deep_status": "reviewed_code_preview_limited"
+        "deep_status": "reviewed_visual_and_code_shader_dungeon_game"
       }
     },
     {

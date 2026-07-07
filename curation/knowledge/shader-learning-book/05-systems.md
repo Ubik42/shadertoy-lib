@@ -41,7 +41,7 @@
 | 539 | Face Generator / 把小型 FFHQ 生成器完整写进 GLSL 的 shader | 5 | reference | 一个把小型 FFHQ 生成器完整写进 GLSL 的 shader。它用多 pass 纹理保存中间特征图，将 32 维潜变量经过 dense、三层上采样卷积和 1x1 RGB 卷积，生成一格格 32x32 人脸。 | [doc](../../deep-generated/shaders/WtXfDs-Face_Generator_.md) |
 | 562 | Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader | 3 | core | 一个反馈驱动的蓝绿色星云/下沉空间 shader。它把多层 hash 星点、扭曲 UV、中心放射光和上一帧反馈叠加起来，再用距离相关 mip 采样让边缘漂移模糊。 | [doc](../../deep-generated/shaders/MsVfWy-Sinking.md) |
 | 827 | ♫ Neuron proximitors / ♫ Neuron proximitors 是一个♫ Neuro... | 4 | core | ♫ Neuron proximitors 是一个♫ Neuron proximitors 相关的程序视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 volumetric rendering、temporal feedback / accumulation、audio / sound reactive。它还… | [doc](../../deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md) |
-| 76 | Liquid Toy / 反馈式假液体高度场 | 4 | advanced | 一个反馈式假液体高度场。它在 buffer 中保存会衰减的灰度“液体表面”，用鼠标/自动轨迹注入圆形扰动，再用高度梯度和噪声流场推进上一帧；最终把灰度差分成法线，渲染出油膜、液体、颜料一样的高光和彩色边缘。 | [doc](../../deep-generated/shaders/fljBWc-Liquid_Toy.md) |
+| 76 | Liquid Toy / 这是一个“假流体高度场”范例 | 4 | advanced | 这是一个“假流体高度场”范例。它没有解 Navier-Stokes，也没有速度场、压力投影或不可压约束，而是把单通道灰度当成液体厚度：每帧向高度图注入一个圆，用上一帧高度梯度推挤采样坐标，再叠加噪声流场和时间衰减。最后通过差分法线、高光、背光和薄膜彩边，把灰度反馈图伪装成一团油墨状液体。 学习时可以把它看作三层： 1. 状态层：Buffer A 保存会衰减… | [doc](../../deep-generated/shaders/fljBWc-Liquid_Toy.md) |
 
 ### 本章完整索引
 
@@ -57,7 +57,7 @@
 | 539 | Face Generator / 把小型 FFHQ 生成器完整写进 GLSL 的 shader | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 93 | [doc](../../deep-generated/shaders/WtXfDs-Face_Generator_.md) |
 | 562 | Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader | 多 Pass 管线、反馈 Buffer 与时间累积 | 3 | core | 89 | [doc](../../deep-generated/shaders/MsVfWy-Sinking.md) |
 | 827 | ♫ Neuron proximitors / ♫ Neuron proximitors 是一个♫ Neuro... | 多 Pass 管线、反馈 Buffer 与时间累积 | 4 | core | 89 | [doc](../../deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md) |
-| 76 | Liquid Toy / 反馈式假液体高度场 | 多 Pass 管线、反馈 Buffer 与时间累积 | 4 | advanced | 86 | [doc](../../deep-generated/shaders/fljBWc-Liquid_Toy.md) |
+| 76 | Liquid Toy / 这是一个“假流体高度场”范例 | 多 Pass 管线、反馈 Buffer 与时间累积 | 4 | advanced | 86 | [doc](../../deep-generated/shaders/fljBWc-Liquid_Toy.md) |
 
 ## 5.2 流体、粒子、反应扩散与元胞自动机
 
@@ -354,13 +354,13 @@
 | 952 | Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器 | 5 | reference | Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游戏状态和鼠标绘制输入，用 Buffer B/C/D 将 28x28 画布送入硬编码卷积网络、池化、全连接和 softmax，再由 Image pass 同时绘制游戏 UI、输入画布、预测结果和特征图可视化。适合学习 shader 内状态机、纹理化张量布局、GPU 上的最小神经网… | [doc](../../deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) |
 | 168 | [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec... | 5 | capstone | 一个在 Shadertoy 多 pass 中运行的微型 Minecraft-like 体素引擎。Buffer A 保存玩家输入、物理和选择状态，Buffer B 在二维反馈纹理里生成和维护三维 voxel 世界与光照，Buffer C 生成方块纹理图集，Buffer D 用 DDA raycasting 渲染方块世界，Image pass 叠加物品栏 GU… | [doc](../../deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md) |
 | 213 | Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo | 5 | capstone | 一个完整的 shader 车辆物理/拉力驾驶 demo。它用缓冲纹理保存刚体和轮胎状态，实时积分悬挂、碰撞、驱动和打滑，再用 raymarch 渲染地形、车辆、轮胎痕迹和后期，支持键盘驾驶与相机控制。 | [doc](../../deep-generated/shaders/XdcGWS-Shader_Rally.md) |
-| 255 | [SH17B] Pixel Shader Dungeon / 在 shader buffer 里实现的回合制像素地牢 | 5 | capstone | 一个在 shader buffer 里实现的回合制像素地牢。它把游戏状态编码进纹理像素，用多个 pass 分别处理地图生成、角色/物件 sprite、敌人回合和 UI 合成，支持方向键移动、撞敌攻击、踩陷阱和日志反馈。 | [doc](../../deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md) |
+| 255 | [SH17B] Pixel Shader Dungeon / 这是一个完整的 shader 回合制地牢游戏 | 5 | capstone | 这是一个完整的 shader 回合制地牢游戏。它把游戏状态编码进反馈 buffer 的少量 texel，用 Buffer A 更新规则和敌人回合，用 Buffer B 保存可变化地图，用 Buffer C/D 绘制背景和前景 sprite，最后在 Image pass 合成 fog-of-war、血条、经验、钥匙和日志。它的亮点不是某一个渲染公式，而是把“… | [doc](../../deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md) |
 | 326 | Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles... | 5 | capstone | 一个 Shadertoy 内的可玩 synthwave endless racer。它用反馈 buffer 存游戏状态和键盘输入，用 raymarch 渲染公路、车辆、coin 与网格地形，再通过单独 UI/后期 pass 合成标题、分数、色差、桶形畸变和音乐氛围。 | [doc](../../deep-generated/shaders/wtS3W3-Sunset_Drive_Unlimited.md) |
 | 378 | Marble Marcher: SE / 把 Marble Marcher 移植到 Shadertoy... | 5 | capstone | 一个把 Marble Marcher 移植到 Shadertoy 的多 buffer 游戏 shader。它用 SDF 分形做关卡和碰撞，用 buffer 保存键盘输入、物理与渲染状态，再用路径追踪/PBR 和文字菜单包装成可玩的互动作品。 | [doc](../../deep-generated/shaders/3lKyDR-Marble_Marcher_SE.md) |
 | 398 | [SH16C] Contra / 多 buffer 的完整 2D 横版游戏 shader | 5 | capstone | 一个多 buffer 的完整 2D 横版游戏 shader。它用纹理像素保存游戏状态，用 keyboard 输入驱动角色移动/射击/跳跃，用多个绘制 buffer 组合背景、精灵、UI 和 CRT 后期；本地自动截图未能进入可见游戏画面。 | [doc](../../deep-generated/shaders/XltGDr-_SH16C_Contra.md) |
 | 510 | Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert... | 5 | capstone | 一个把完整 Candy Crush 式消除游戏塞进 Shadertoy 多 pass 的案例。它用 Buffer A 当游戏内存和状态机，Buffer B 并行检测横纵匹配，Buffer C 聚合全局匹配结果，Image pass 绘制糖果、棋盘、背景和 UI。适合学习 Shadertoy 中如何用反馈 buffer 做交互游戏、棋盘逻辑和小型状态机。 | [doc](../../deep-generated/shaders/XdtSDH-Candy_Crush.md) |
 | 137 | Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma... | 5 | capstone | 一个在 Shadertoy 多 pass 中实现的完整 Pacman 小游戏。Buffer A 把地图、角色、幽灵、得分和生命都编码在纹理像素状态里并逐帧更新；Buffer B 用 SDF 绘制迷宫和角色；Image pass 对游戏画面做 CRT 扫描线和荧幕滤镜。 | [doc](../../deep-generated/shaders/Ms3XWN-Pacman_Game.md) |
-| 142 | Voxel game Evolution / 把 Minecraft-like 体素游戏塞进 Shadert... | 5 | capstone | 一个把 Minecraft-like 体素游戏塞进 Shadertoy 多 pass 的工程型 shader。它用 Common 定义体素编码和世界生成，用 Buffer A 维护输入与玩家状态，用 Buffer B/C 缓存附近体素和表面高度，用 Buffer D 做体素 raycast、光照、草水天空和阴影，Image pass 再绘制背包与选择 UI。 | [doc](../../deep-generated/shaders/wsByWV-Voxel_game_Evolution.md) |
+| 142 | Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例 | 5 | capstone | 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例。它把“输入与玩家状态”“近处体素缓存”“远处表面缓存”“体素 raycast 渲染”“游戏 UI”拆成多个 pass，用 RGBA 纹理保存世界和运行状态。它的教学价值不只是某个漂亮效果，而是展示复杂实时系统如何在 fragment shader 的限制下组织数据、拆分阶段、持久化状态并保持可交… | [doc](../../deep-generated/shaders/wsByWV-Voxel_game_Evolution.md) |
 | 447 | Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p... | 5 | capstone | 一个把 Crossy Road 简化成 Shadertoy 多 pass 游戏的作品。它用 buffer texel 当作 GPGPU 状态存储，Buffer A 跑游戏逻辑和输入，Buffer B 用 SDF raymarch 渲染等距低多边形世界，Image pass 再做 UI 和最终合成。 | [doc](../../deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md) |
 | 630 | 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库 | 5 | reference | Cairo 风格 GLSL 2D 矢量绘图库。它在 fragment shader 中维护绘图上下文、路径距离场、渐变/纹理 source、抗锯齿 stroke/fill、变换栈和查询接口，用一个 demo 展示图表、文字、圆角矩形、曲线和发光形状。 | [doc](../../deep-generated/shaders/lslXW8-2D_Vector_Graphics_Library.md) |
 
@@ -377,13 +377,13 @@
 | 952 | Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 96 | [doc](../../deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) |
 | 168 | [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../../deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md) |
 | 213 | Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../../deep-generated/shaders/XdcGWS-Shader_Rally.md) |
-| 255 | [SH17B] Pixel Shader Dungeon / 在 shader buffer 里实现的回合制像素地牢 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../../deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md) |
+| 255 | [SH17B] Pixel Shader Dungeon / 这是一个完整的 shader 回合制地牢游戏 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../../deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md) |
 | 326 | Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../../deep-generated/shaders/wtS3W3-Sunset_Drive_Unlimited.md) |
 | 378 | Marble Marcher: SE / 把 Marble Marcher 移植到 Shadertoy... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../../deep-generated/shaders/3lKyDR-Marble_Marcher_SE.md) |
 | 398 | [SH16C] Contra / 多 buffer 的完整 2D 横版游戏 shader | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../../deep-generated/shaders/XltGDr-_SH16C_Contra.md) |
 | 510 | Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../../deep-generated/shaders/XdtSDH-Candy_Crush.md) |
 | 137 | Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 94 | [doc](../../deep-generated/shaders/Ms3XWN-Pacman_Game.md) |
-| 142 | Voxel game Evolution / 把 Minecraft-like 体素游戏塞进 Shadert... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 94 | [doc](../../deep-generated/shaders/wsByWV-Voxel_game_Evolution.md) |
+| 142 | Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 94 | [doc](../../deep-generated/shaders/wsByWV-Voxel_game_Evolution.md) |
 | 447 | Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 94 | [doc](../../deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md) |
 | 630 | 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 94 | [doc](../../deep-generated/shaders/lslXW8-2D_Vector_Graphics_Library.md) |
 | 643 | GLSL Auto Tetris / GPU framebuffer Tetris 状态机 shader | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 94 | [doc](../../deep-generated/shaders/3dlSzs-GLSL_Auto_Tetris.md) |

@@ -57,7 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #404 LEGO Denoising / 大型 LEGO 场景 denoising pipeline | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个大型 LEGO 场景 denoising pipeline。它用 SDF volume 表达积木几何，主 buffer 生成 noisy path tracing/GI/反射/阴影数据，再通过 SVGF 和专门的反射、软阴影滤波 pa… | [doc](../../../deep-generated/shaders/msG3zG-LEGO_Denoising.md) |
-| #76 Liquid Toy / 反馈式假液体高度场 | 生成记录，待确认深度（reviewed_code_render_limited） | 一个反馈式假液体高度场。它在 buffer 中保存会衰减的灰度“液体表面”，用鼠标/自动轨迹注入圆形扰动，再用高度梯度和噪声流场推进上一帧；最终把灰度差分成法线，渲染出油膜、液体、颜料一样的高光和彩色边缘。 | [doc](../../../deep-generated/shaders/fljBWc-Liquid_Toy.md) |
 
 本章学习目标：掌握 Buffer A/B/C/D、上一帧反馈、历史累积、重投影和 pass 分工。
 
@@ -67,7 +66,7 @@
 - 难度范围：3-5
 - 角色结构：参考 6，核心 2，封顶 1，教程 1，进阶 1
 - 预览能力：完整可预览 7，媒体缺失 2，视觉可预览 2
-- 整理质量：已深读 9，结构化草稿 0，其他生成/未知 2
+- 整理质量：已深读 10，结构化草稿 0，其他生成/未知 1
 
 高频辅助技术：
 
@@ -326,7 +325,7 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 
 **对照阅读**
 
-#421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad...、#404 LEGO Denoising / 大型 LEGO 场景 denoising pipeline、#562 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader、#827 ♫ Neuron proximitors / ♫ Neuron proximitors 是一个♫ Neuro...
+#421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad...、#76 Liquid Toy / 这是一个“假流体高度场”范例、#404 LEGO Denoising / 大型 LEGO 场景 denoising pipeline、#562 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader
 
 **边界与注意**
 
@@ -438,7 +437,7 @@ feedback buffer 很适合做拖影、下沉、流体感和能量残留。；多�
 
 **对照阅读**
 
-#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#76 Liquid Toy / 反馈式假液体高度场、#827 ♫ Neuron proximitors / ♫ Neuron proximitors 是一个♫ Neuro...
+#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#76 Liquid Toy / 这是一个“假流体高度场”范例、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#827 ♫ Neuron proximitors / ♫ Neuron proximitors 是一个♫ Neuro...
 
 **边界与注意**
 
@@ -476,7 +475,7 @@ feedback buffer 很适合做拖影、下沉、流体感和能量残留。；多�
 
 **对照阅读**
 
-#76 Liquid Toy / 反馈式假液体高度场、#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#562 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader
+#76 Liquid Toy / 这是一个“假流体高度场”范例、#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#562 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader
 
 **边界与注意**
 
@@ -484,27 +483,27 @@ feedback buffer 很适合做拖影、下沉、流体感和能量残留。；多�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000128-XlsBDj-_Neuron_proximitors_/thumbnail.jpg
 
-### #76 Liquid Toy / 反馈式假液体高度场
+### #76 Liquid Toy / 这是一个“假流体高度场”范例
 
 - 原站：https://www.shadertoy.com/view/fljBWc
 - 深读：[doc](../../../deep-generated/shaders/fljBWc-Liquid_Toy.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：4 / 进阶，优先级 86
-- 整理质量：生成记录，待确认深度（reviewed_code_render_limited）
-- 技术标签：流体、粒子、反应扩散与元胞自动机、反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪、鼠标、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_fake_liquid_heightmap）
+- 技术标签：流体、粒子、反应扩散与元胞自动机、反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪、鼠标、纹理采样、Blur_Gaussian_Bokeh、fBM_多层噪声、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，texture 1，volume 1；预览 完整可预览
 
 **为什么读它**
 
-一个反馈式假液体高度场。它在 buffer 中保存会衰减的灰度“液体表面”，用鼠标/自动轨迹注入圆形扰动，再用高度梯度和噪声流场推进上一帧；最终把灰度差分成法线，渲染出油膜、液体、颜料一样的高光和彩色边缘。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+这是一个“假流体高度场”范例。它没有解 Navier-Stokes，也没有速度场、压力投影或不可压约束，而是把单通道灰度当成液体厚度：每帧向高度图注入一个圆，用上一帧高度梯度推挤采样坐标，再叠加噪声流场和时间衰减。最后通过差分法线、高光、背光和薄膜彩边，把灰度反馈图伪装成一团油墨状液体。 学习时可以把它看作三层： 1. 状态层：Buffer A 保存会衰减的灰度高度。 2. 运动层：高度梯度和 volume 噪声共同决定下一帧采样偏移。 3. 材质层：Image pass 把高度差分成 normal，再做油膜式 shading。
 
 **做法拆解**
 
-它有 Image、Buffer A 和 Common。Buffer A 是反馈高度场：fbm 从 volume/噪声输入取多尺度扰动，当前帧在鼠标位置或自动圆周轨迹上画一个圆，随后根据上一帧灰度高度的梯度推开 UV，再叠加湍流偏移，最后用 temporal fading 让旧痕迹慢慢消失。 Image pass 读取 Buffer A 的灰度，把 TEX(uv +/- unit) 差分成法线。然后用背光、specular、rainbow 和 dither 给这个 fake fluid heightmap 上色。Common 只定义纹理采样和 smoothstep 快捷宏。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/高度场追踪、技术实现/音视频与输入/鼠标、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这个 shader 的结构很集中：Common 提供采样和 smoothstep 宏，Buffer A 维护单通道液体高度场，Image pass 把高度场转换成最终的油膜材质。 Buffer A 是核心。它先把屏幕坐标换成以中心为原点、考虑宽高比的坐标，然后用 fbm(vec3 p) 从 volume 噪声里采三层扰动。注入源有两种：有鼠标输入时用鼠标位置，没有鼠标时用随时间绕圆运动的自动点。注入本身只是一个圆形 paint mask，但后续反馈让它不像静态圆斑。 关键反馈来自上一帧 Buffer A。代码用 TEX1(uv + unit) 和 TEX1(uv - unit) 差分出局部高度梯度，把这个梯度当作“流体表面法线”的 xy 分量，再反向推开采样 UV。直观地说，高度变化越陡的地方，下一帧越会沿着坡度方向产生位移，于是圆形注入会被挤压、拉伸、扩散。随后 volume 噪声控制一个随时间旋转的 offset，给反馈增加涡旋和不规则流动。最后 frame.x - iTimeDelta * fade 让旧液体慢慢衰减，新的 paint 和旧帧取最大值，形成“注入、推移、残留、消散”的循环。 Image pass 不再改变状态，只负责材质化。它读取高度 gray，用相邻像素差分出 normal，z 分量用 gray * gray * gray 强化厚处的朝向。背光项使用 normal 与视线方向的夹角，specular 使用固定方向的高光指数，rainbow tint 则用 cosine 调色并在薄边缘处加强。最终颜色通过高度 mask 与背景混合，再减去一点 dither，避免大面积平滑渐变显得塑料。
 
 **独特亮点**
 
-用单通道高度场做 fake liquid，比完整流体模拟更轻。；反馈 buffer + 梯度 UV 偏移可以制造扩散和推挤感。；Image pass 中把灰度转法线，是很多“液体/凝胶/油膜”效果的关键。
+用单通道反馈 buffer 表示液体厚度，可以快速做油墨、凝胶、火焰灰度场、湿痕扩散等效果。；用上一帧高度差分当作 UV 偏移方向，是比简单 blur 更有“被推开”感觉的反馈方式。；volume 噪声适合给反馈系统提供连续流场，避免运动变成机械的径向扩散。；材质阶段不要只按高度上色，应该把高度差分成 normal，再用高光、背光、边缘色共同塑形。；在 Image pass 做调试分屏或点击切换 height/normal/final，有助于教学和参数调试。
 
 **学习动作**
 
@@ -514,14 +513,10 @@ feedback buffer 很适合做拖影、下沉、流体感和能量残留。；多�
 
 **对照阅读**
 
-#827 ♫ Neuron proximitors / ♫ Neuron proximitors 是一个♫ Neuro...、#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#562 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader
+#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#562 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader、#827 ♫ Neuron proximitors / ♫ Neuron proximitors 是一个♫ Neuro...、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...
 
 **边界与注意**
 
-- 当前本地渲染失败，需要后续修正 WebGL/volume texture 兼容性后复核画面。
-- 效果依赖反馈时间，单帧初始状态意义不大。
-- 不是物理流体，适合交互玩具和纹理生成。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/高度场追踪、技术实现/音视频与输入/鼠标、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 它不是物理流体：没有质量守恒、速度场、压力求解，也不适合模拟真实水流。
+- 效果依赖历史帧，单帧截图和冷启动状态都不能代表最终观感。
+- 本地 renderer 还需要修正 volume texture 与采样兼容问题，才能稳定复现交互预览。

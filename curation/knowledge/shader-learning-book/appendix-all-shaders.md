@@ -79,7 +79,7 @@
 | 73 | [2TC 15] Mystery Mountains / 极限压缩的程序化山脉 shader | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 4 | case-study | 82 | [doc](../../deep-generated/shaders/llsGW7-_2TC_15_Mystery_Mountains.md) |
 | 74 | Xyptonjtroz / 外星尘雾地表场景 | 云、雾、烟与体积积分 | 4 | case-study | 87 | [doc](../../deep-generated/shaders/4ts3z2-Xyptonjtroz.md) |
 | 75 | Wet stone / 程序化湿石材质/形体 shader | 法线、阴影、AO 与基础光照 | 3 | core | 90 | [doc](../../deep-generated/shaders/ldSSzV-Wet_stone.md) |
-| 76 | Liquid Toy / 反馈式假液体高度场 | 多 Pass 管线、反馈 Buffer 与时间累积 | 4 | advanced | 86 | [doc](../../deep-generated/shaders/fljBWc-Liquid_Toy.md) |
+| 76 | Liquid Toy / 这是一个“假流体高度场”范例 | 多 Pass 管线、反馈 Buffer 与时间累积 | 4 | advanced | 86 | [doc](../../deep-generated/shaders/fljBWc-Liquid_Toy.md) |
 | 77 | Voronoi - distances / 正确计算 Voronoi 细胞内部距离和边界的教学 shader | Hash、随机、噪声与 fBM | 2 | tutorial | 95 | [doc](../../deep-generated/shaders/ldl3W8-Voronoi_-_distances.md) |
 | 78 | 2d signed distance functions / 2D SDF 教程型 shader | 2D 形状函数、mask 与抗锯齿 | 2 | tutorial | 96 | [doc](../../deep-generated/shaders/4dfXDn-2d_signed_distance_functions.md) |
 | 79 | Phantom Star for CineShader / IFS box 体积幻影 shader | 空间重复、镜像、折叠与分形距离估计 | 4 | advanced | 86 | [doc](../../deep-generated/shaders/ttKGDt-Phantom_Star_for_CineShader.md) |
@@ -145,7 +145,7 @@
 | 139 | Oceanic / 早期 Shadertoy 程序海洋场景 | 水体与海面 | 4 | core | 92 | [doc](../../deep-generated/shaders/4sXGRM-Oceanic.md) |
 | 140 | curtain and ball / 多 buffer 布料物理实验 | 流体、粒子、反应扩散与元胞自动机 | 5 | advanced | 90 | [doc](../../deep-generated/shaders/MldXWX-curtain_and_ball.md) |
 | 141 | Discoteq 2 / 18 行的极简发光线条 shader | 2D 形状函数、mask 与抗锯齿 | 1 | tutorial | 85 | [doc](../../deep-generated/shaders/DtXfDr-Discoteq_2.md) |
-| 142 | Voxel game Evolution / 把 Minecraft-like 体素游戏塞进 Shadert... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 94 | [doc](../../deep-generated/shaders/wsByWV-Voxel_game_Evolution.md) |
+| 142 | Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 94 | [doc](../../deep-generated/shaders/wsByWV-Voxel_game_Evolution.md) |
 | 143 | HOWTO: Ray Marching / ray marching 入门教学 shader | SDF 基元、布尔组合与 Raymarching | 3 | tutorial | 98 | [doc](../../deep-generated/shaders/XllGW4-HOWTO_Ray_Marching.md) |
 | 144 | Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We... | 复刻、致敬、完整 demo 与工程案例 | 5 | capstone | 96 | [doc](../../deep-generated/shaders/lsKfWd-Quake_Introduction.md) |
 | 145 | h e e e l i x / 把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he... | SDF 基元、布尔组合与 Raymarching | 4 | core | 89 | [doc](../../deep-generated/shaders/4sVczV-h_e_e_e_l_i_x.md) |
@@ -258,7 +258,7 @@
 | 252 | Cosmic [256 Chars] / 256 字符级别的彩色宇宙轨道 shader | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/msjXRK-Cosmic_256_Chars_.md) |
 | 253 | Mouse-Paint Eroded Mountains / 可鼠标绘制的实时侵蚀山地 shader | 地形、山谷、沙漠与自然场景 | 5 | advanced | 94 | [doc](../../deep-generated/shaders/sf23W1-Mouse-Paint_Eroded_Mountains.md) |
 | 254 | Protophore / 摄影棚布光的反射分形物体 | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | core | 90 | [doc](../../deep-generated/shaders/XljGDz-Protophore.md) |
-| 255 | [SH17B] Pixel Shader Dungeon / 在 shader buffer 里实现的回合制像素地牢 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../../deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md) |
+| 255 | [SH17B] Pixel Shader Dungeon / 这是一个完整的 shader 回合制地牢游戏 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 95 | [doc](../../deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md) |
 | 256 | Turn n' Burn / 多 pass 飞行演示 shader | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 93 | [doc](../../deep-generated/shaders/MlscWX-Turn_n_Burn.md) |
 | 257 | Homeward / 多 pass 峡谷飞行短片 shader | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 92 | [doc](../../deep-generated/shaders/Xllfzl-Homeward.md) |
 | 258 | DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader | 2D 形状函数、mask 与抗锯齿 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/wtcSzN-DVD_Bounce.md) |

@@ -7,8 +7,8 @@
     "shader_count": 1000,
     "queued_count": 423,
     "p0": 0,
-    "p1": 137,
-    "p2": 286
+    "p1": 136,
+    "p2": 287
   },
   "counts_by_category": {
     "complex-technique": 308,
@@ -19,13 +19,13 @@
     "media-runtime-audit": 123,
     "interaction-audit": 75,
     "missing-media": 73,
-    "preview-or-render-issue": 44,
+    "preview-or-render-issue": 41,
     "rights-risk-review": 34
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 137,
-    "P2": 286
+    "P1": 136,
+    "P2": 287
   },
   "queue": [
     {
@@ -94,175 +94,6 @@
       "rights_flags": [
         "reviewed_visual_and_code"
       ],
-      "second_pass_reviewed": true
-    },
-    {
-      "id": "fljBWc",
-      "name": "Liquid Toy",
-      "zh_subtitle": "反馈式假液体高度场",
-      "author": "leon",
-      "likes": 449,
-      "sequence": 76,
-      "priority": "P1",
-      "score": 73,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "multi-pass-feedback",
-        "preview-or-render-issue",
-        "second-pass-reviewed",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 76).",
-        "Deep status needs follow-up: reviewed_code_render_limited.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses volume input.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/fljBWc",
-      "document_path": "curation/deep-generated/shaders/fljBWc-Liquid_Toy.md",
-      "local_folder": "assets/love-top-1000/000449-fljBWc-Liquid_Toy",
-      "render_sample": "artifacts/render-samples/fljBWc-Liquid_Toy.png",
-      "deep_status": "reviewed_code_render_limited",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 1,
-        "volume": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true
-    },
-    {
-      "id": "wsByWV",
-      "name": "Voxel game Evolution",
-      "zh_subtitle": "把 Minecraft-like 体素游戏塞进 Shadert...",
-      "author": "kastorp",
-      "likes": 323,
-      "sequence": 142,
-      "priority": "P1",
-      "score": 73,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "second-pass-reviewed",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 142).",
-        "Deep status needs follow-up: reviewed_code_render_limited.",
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wsByWV",
-      "document_path": "curation/deep-generated/shaders/wsByWV-Voxel_game_Evolution.md",
-      "local_folder": "assets/love-top-1000/000323-wsByWV-Voxel_game_Evolution",
-      "render_sample": "artifacts/render-samples/wsByWV-Voxel_game_Evolution.png",
-      "deep_status": "reviewed_code_render_limited",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 17,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true
-    },
-    {
-      "id": "Xs2fWD",
-      "name": "[SH17B] Pixel Shader Dungeon",
-      "zh_subtitle": "在 shader buffer 里实现的回合制像素地牢",
-      "author": "knarkowicz",
-      "likes": 236,
-      "sequence": 255,
-      "priority": "P1",
-      "score": 67,
-      "categories": [
-        "interaction-audit",
-        "media-runtime-audit",
-        "missing-media",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "preview-or-render-issue",
-        "second-pass-reviewed"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_preview_limited.",
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses music/musicstream FFT input.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior.",
-        "Second-pass review notes already exist in deep document."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xs2fWD",
-      "document_path": "curation/deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md",
-      "local_folder": "assets/love-top-1000/000236-Xs2fWD-_SH17B_Pixel_Shader_Dungeon",
-      "render_sample": "artifacts/render-samples/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.png",
-      "deep_status": "reviewed_code_preview_limited",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 12,
-        "keyboard": 1,
-        "musicstream": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/space_lion/diablo-ost-matt-uelmen-into-town"
-      ],
-      "rights_flags": [],
       "second_pass_reviewed": true
     },
     {
@@ -6260,6 +6091,65 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "Xs2fWD",
+      "name": "[SH17B] Pixel Shader Dungeon",
+      "zh_subtitle": "这是一个完整的 shader 回合制地牢游戏",
+      "author": "knarkowicz",
+      "likes": 236,
+      "sequence": 255,
+      "priority": "P1",
+      "score": 40,
+      "categories": [
+        "complex-technique",
+        "interaction-audit",
+        "media-runtime-audit",
+        "missing-media",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Preview capability is missing-media.",
+        "1 missing media input(s).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses music/musicstream FFT input.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Xs2fWD",
+      "document_path": "curation/deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md",
+      "local_folder": "assets/love-top-1000/000236-Xs2fWD-_SH17B_Pixel_Shader_Dungeon",
+      "render_sample": "artifacts/render-samples/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.png",
+      "deep_status": "reviewed_visual_and_code_shader_dungeon_game",
+      "preview_capability": "missing-media",
+      "topics": [
+        "volumetric-clouds",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "audio-sound",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 12,
+        "keyboard": 1,
+        "musicstream": 1,
+        "texture": 1
+      },
+      "missing_media_inputs": [
+        "musicstream:ch3:https://soundcloud.com/space_lion/diablo-ost-matt-uelmen-into-town"
+      ],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "wlVSDK",
       "name": "Danger Noodle",
       "zh_subtitle": "纯 SDF 建模的近景蛇头 shader",
@@ -7048,6 +6938,66 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "fljBWc",
+      "name": "Liquid Toy",
+      "zh_subtitle": "这是一个“假流体高度场”范例",
+      "author": "leon",
+      "likes": 449,
+      "sequence": 76,
+      "priority": "P1",
+      "score": 38,
+      "categories": [
+        "complex-technique",
+        "media-runtime-audit",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 76).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Uses volume input.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/fljBWc",
+      "document_path": "curation/deep-generated/shaders/fljBWc-Liquid_Toy.md",
+      "local_folder": "assets/love-top-1000/000449-fljBWc-Liquid_Toy",
+      "render_sample": "artifacts/render-samples/fljBWc-Liquid_Toy.png",
+      "deep_status": "reviewed_visual_and_code_fake_liquid_heightmap",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "texture": 1,
+        "volume": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "Mst3Wr",
@@ -11860,6 +11810,60 @@
       },
       "input_types": {
         "buffer": 4,
+        "keyboard": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "wsByWV",
+      "name": "Voxel game Evolution",
+      "zh_subtitle": "这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例",
+      "author": "kastorp",
+      "likes": 323,
+      "sequence": 142,
+      "priority": "P2",
+      "score": 30,
+      "categories": [
+        "interaction-audit",
+        "multi-pass-feedback",
+        "preview-capability-gap",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 142).",
+        "Preview capability is visual-only.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Uses keyboard interaction; default screenshot may not cover full behavior.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/wsByWV",
+      "document_path": "curation/deep-generated/shaders/wsByWV-Voxel_game_Evolution.md",
+      "local_folder": "assets/love-top-1000/000323-wsByWV-Voxel_game_Evolution",
+      "render_sample": "artifacts/render-samples/wsByWV-Voxel_game_Evolution.png",
+      "deep_status": "reviewed_visual_and_code_voxel_evolution_engine",
+      "preview_capability": "visual-only",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "water-terrain-nature",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 17,
         "keyboard": 1
       },
       "missing_media_inputs": [],

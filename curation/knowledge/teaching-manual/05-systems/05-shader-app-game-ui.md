@@ -50,18 +50,18 @@
 - 2D 形状函数、mask 与抗锯齿：16 个。先读 #630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#723 Procedural Swords / 完整的像素剑生成管线、#229 UI Test 5 / 科幻 HUD 组件实验 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 纹理、Cubemap、视频与外部媒体：8 个。先读 #985 SDF Texture Font / 高价值的 SDF 字体参考、#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#998 Easy Text in Shaders / 文字、UI 或交互游戏类 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 空间重复、镜像、折叠与分形距离估计：3 个。先读 #378 Marble Marcher: SE / 把 Marble Marcher 移植到 Shadertoy...、#456 Fractal Explorer DOF / 交互式分形浏览器、#125 Wythoff explorer / Wythoff 构造交互探索器，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 体素、网格遍历与离散空间：3 个。先读 #168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#142 Voxel game Evolution / 把 Minecraft-like 体素游戏塞进 Shadert...、#600 Inside the Matrix / 真正 3D 的 Matrix 数字雨 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 体素、网格遍历与离散空间：3 个。先读 #168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#142 Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例、#600 Inside the Matrix / 真正 3D 的 Matrix 数字雨 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
 ### 下一批补写重点
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞... | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞进 Shadertoy 多 pass 的互动游戏 shader。它用纹理像素存储地图/实体状态，用 sector/sidedef trace 渲染关卡，并在 Image p… | [doc](../../../deep-generated/shaders/lldGDr-_SH16C_Doom.md) |
-| #255 [SH17B] Pixel Shader Dungeon / 在 shader buffer 里实现的回合制像素地牢 | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个在 shader buffer 里实现的回合制像素地牢。它把游戏状态编码进纹理像素，用多个 pass 分别处理地图生成、角色/物件 sprite、敌人回合和 UI 合成，支持方向键移动、撞敌攻击、踩陷阱和日志反馈。 | [doc](../../../deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md) |
 | #398 [SH16C] Contra / 多 buffer 的完整 2D 横版游戏 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个多 buffer 的完整 2D 横版游戏 shader。它用纹理像素保存游戏状态，用 keyboard 输入驱动角色移动/射击/跳跃，用多个绘制 buffer 组合背景、精灵、UI 和 CRT 后期；本地自动截图未能进入可见游戏画面。 | [doc](../../../deep-generated/shaders/XltGDr-_SH16C_Contra.md) |
-| #142 Voxel game Evolution / 把 Minecraft-like 体素游戏塞进 Shadert... | 生成记录，待确认深度（reviewed_code_render_limited） | 一个把 Minecraft-like 体素游戏塞进 Shadertoy 多 pass 的工程型 shader。它用 Common 定义体素编码和世界生成，用 Buffer A 维护输入与玩家状态，用 Buffer B/C 缓存附近体素和表… | [doc](../../../deep-generated/shaders/wsByWV-Voxel_game_Evolution.md) |
 | #447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p... | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个把 Crossy Road 简化成 Shadertoy 多 pass 游戏的作品。它用 buffer texel 当作 GPGPU 状态存储，Buffer A 跑游戏逻辑和输入，Buffer B 用 SDF raymarch 渲染等距… | [doc](../../../deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md) |
 | #201 Clickable Starfield / 可点击的程序化星场/宇宙浏览 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个可点击的程序化星场/宇宙浏览 shader。它用缓冲保存相机状态和目标类型，支持从宇宙星系场点击进入星系，再点击恒星、云团或行星靠近；渲染端用分层坐标系和 voxel traversal 生成 galaxy field、star fi… | [doc](../../../deep-generated/shaders/XlcSDr-Clickable_Starfield.md) |
+| #765 96-bit 8x12 Font / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 96-bit 8x12 Font 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面… | [doc](../../../deep-generated/shaders/Mt2GWD-96-bit_8x12_Font.md) |
+| #968 Basic Color Picker / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Basic Color Picker 是一个以程序几何为核心的三维 shader。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、lighting / m… | [doc](../../../deep-generated/shaders/4cjBDc-Basic_Color_Picker.md) |
 
 本章学习目标：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
@@ -71,20 +71,20 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：已深读 38，结构化草稿 13，其他生成/未知 8
+- 整理质量：已深读 40，结构化草稿 13，其他生成/未知 6
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
-| 技术实现/几何生成/SDF_Raymarching | 42 |
+| 技术实现/几何生成/SDF_Raymarching | 41 |
 | 技术实现/运行能力/依赖外部媒体 | 39 |
 | 技术实现/运行能力/可完整预览 | 37 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 35 |
-| 技术实现/音视频与输入/纹理采样 | 31 |
+| 技术实现/音视频与输入/纹理采样 | 32 |
 | 技术实现/状态与模拟/多 Pass 管线 | 29 |
 | 技术实现/音视频与输入/鼠标 | 25 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 24 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 23 |
 | 技术实现/音视频与输入/键盘 | 21 |
 | 技术实现/状态与模拟/反馈 Buffer | 19 |
 | 技术实现/音视频与输入/音乐 FFT | 17 |
@@ -145,12 +145,12 @@
 
 ### 体素、网格遍历与离散空间（3）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/鼠标。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/鼠标、技术实现/运行能力/依赖键盘_鼠标交互。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec... | 5 | 封顶 | 三维体素世界可以映射到二维反馈 texture，关键是稳定的 chunk swizzle 和 voxel-to-texcoord 编码。；交互 shader 中，玩家状态、世界状… |
-| #142 Voxel game Evolution / 把 Minecraft-like 体素游戏塞进 Shadert... | 5 | 封顶 | 复杂游戏可把“控制状态、世界缓存、表面缓存、渲染、UI”拆到多个 buffer。；体素世界的 near cache 和 surface cache 分离，可以兼顾近处交互和远处地… |
+| #142 Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例 | 5 | 封顶 | 用 Common 集中定义状态 texel、编码/解码和坐标映射，可以让多 pass 共享同一套数据协议。；把玩家输入、世界缓存、表面缓存、渲染和 UI 分层，是复杂 shade… |
 | #600 Inside the Matrix / 真正 3D 的 Matrix 数字雨 shader | 4 | 核心 | 对稀疏竖向粒子/字符柱，先做 xy grid traversal，再局部检查 z cell，比全空间采样高效。；字符头部可用更快 hash 更新时间和更高亮度，形成经典数字雨头光… |
 
 ### 读 ShaderToy 工程、拆函数与调试（3）
@@ -205,7 +205,7 @@ Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固�
 
 **对照阅读**
 
-#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...
+#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo、#142 Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例
 
 **边界与注意**
 
@@ -323,7 +323,7 @@ Shadertoy buffer 可以当作小型状态数据库，用固定像素地址保存
 
 **对照阅读**
 
-#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#142 Voxel game Evolution / 把 Minecraft-like 体素游戏塞进 Shadert...
+#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#142 Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例
 
 **边界与注意**
 
@@ -398,7 +398,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 
 **对照阅读**
 
-#359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...
+#359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#142 Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例
 
 **边界与注意**
 
@@ -474,7 +474,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 
 **对照阅读**
 
-#142 Voxel game Evolution / 把 Minecraft-like 体素游戏塞进 Shadert...、#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...
+#142 Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例、#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...
 
 **边界与注意**
 
@@ -520,27 +520,27 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 - 本地截图只能说明默认状态，不能验证驾驶手感。
 - 车辆物理是 shader hackery，适合演示，不等同于专业车辆模拟。
 
-### #255 [SH17B] Pixel Shader Dungeon / 在 shader buffer 里实现的回合制像素地牢
+### #255 [SH17B] Pixel Shader Dungeon / 这是一个完整的 shader 回合制地牢游戏
 
 - 原站：https://www.shadertoy.com/view/Xs2fWD
 - 深读：[doc](../../../deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 95
-- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、音频、鼠标、键盘与交互控制、SDF_Raymarching、键盘、音乐 FFT、纹理采样、依赖音频
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_shader_dungeon_game）
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、音频、鼠标、键盘与交互控制、键盘、音乐 FFT、纹理采样、体积渲染、依赖音频
 - Pass/Input：pass buffer 4，image 1；input buffer 12，keyboard 1，musicstream 1，texture 1；预览 媒体缺失
 
 **为什么读它**
 
-一个在 shader buffer 里实现的回合制像素地牢。它把游戏状态编码进纹理像素，用多个 pass 分别处理地图生成、角色/物件 sprite、敌人回合和 UI 合成，支持方向键移动、撞敌攻击、踩陷阱和日志反馈。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+这是一个完整的 shader 回合制地牢游戏。它把游戏状态编码进反馈 buffer 的少量 texel，用 Buffer A 更新规则和敌人回合，用 Buffer B 保存可变化地图，用 Buffer C/D 绘制背景和前景 sprite，最后在 Image pass 合成 fog-of-war、血条、经验、钥匙和日志。它的亮点不是某一个渲染公式，而是把“状态机、地图、AI、sprite、UI”压进 Shadertoy 多 pass 体系。
 
 **做法拆解**
 
-源码显示它确实是一个完整像素地牢小游戏，而不是静态图。Buffer A 是游戏循环和状态存储：LoadState/SaveState 把玩家、敌人、日志、回合等数据写进 buffer 像素，键盘输入会触发移动、攻击、跳过回合、刷怪和敌人行动。Buffer B 负责地图生成，Buffer C 画背景 tile 和物件 sprite，包括地板、墙、水、门、物品、陷阱和死亡敌人。Buffer D 画敌人、玩家和道具等前景 sprite，并接入 music stream。 Image pass 是合成/UI 层。它读取游戏状态和多个 sprite buffer，绘制血条、文字、日志、快捷提示以及最终画面。整体结构类似“用 Shadertoy 的四个 buffer 当作一台小型游戏机”：一层存状态，一层建地图，两层画 sprite，最后合成 UI。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
+这个 shader 的设计非常像一台用 fragment shader 搭出来的小型游戏机。四个 buffer 分别承担游戏状态、地图、背景 sprite、前景 sprite，Image pass 做最终合成和 UI。 Buffer A 是主游戏循环和存档层。GameState 结构包含 tick、HP、level、XP、钥匙数量、玩家位置、动画帧、朝向、当前状态、敌人数组、日志数组等。LoadState 和 SaveState 把这些字段读写到固定 texel，例如玩家核心状态放在 (0,0) 附近，敌人和日志占用后续小块区域。由于 Shadertoy buffer 能反馈上一帧，像素就变成了存档槽。 回合制逻辑也在 Buffer A。方向键触发移动，走向敌人时不是移动而是攻击；撞墙会跳过一回合；踩陷阱会扣血；拾取食物、药水、钥匙会更新状态；进入楼梯会切换下一层。敌人更新由 UpdateEnemies 处理：死敌给经验，活敌会朝玩家靠近，接近时攻击。SpawnEnemies 根据玩家附近的 spawner 位置刷出敌人，UpdateLog 管理飘字和事件日志寿命。 Buffer B 是地图层。它用 packed integer 和位运算生成 tile / item 信息，再根据玩家行为更新地图：拿走道具、打开锁门、触发陷阱、敌人死亡留下尸体等。地图不是每帧纯静态重算，而会根据游戏状态逐步改变。 Buffer C 绘制背景世界，包括地板、土、水、木头、墙、门、楼梯、钥匙、食物、药水、陷阱、苔藓、尸体等 tile sprite。Buffer D 绘制前景角色，包括玩家头部/身体/走路/攻击帧，老鼠、骷髅等敌人的站立、…
 
 **独特亮点**
 
-用 buffer 像素做结构化存档，可以在纯 fragment shader 里维护游戏状态。；游戏逻辑、地图、背景 sprite、前景 sprite、UI 分 pass 后，复杂度仍能被管理。；回合制规则适合 shader 实现，因为每帧只需要处理有限状态转移。；UI 文字用 SDF 字形/小图块绘制，比依赖外部 DOM 更可移植。
+用 feedback buffer 的固定 texel 保存 GameState，可以在纯 shader 中实现存档式状态机。；回合制规则比连续物理更适合 Shadertoy，因为每次输入只修改有限字段。；地图数据和 sprite 渲染分离，可以让 tile 既是玩法数据又能被不同绘制层复用。；背景 sprite、前景 sprite、UI 合成分 pass 后，复杂小游戏仍然能保持结构清晰。；文字、血条、经验条和日志是 shader 游戏可玩性的关键，不应只关注画面主体。；交互预览需要注入键盘输入并录制多帧，静态首帧通常无法展示游戏内容。
 
 **学习动作**
 
@@ -550,17 +550,13 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 
 **对照阅读**
 
-#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#326 Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles...
+#510 Candy Crush / 把完整 Candy Crush 式消除游戏塞进 Shadert...、#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...
 
 **边界与注意**
 
-- 本地批量预览未正确显示主体地牢，需在浏览器交互环境下复测。
-- 基于 Pixel Dungeon 玩法与视觉习惯，带有原作启发来源，不宜当作完全原创游戏素材。
-- 作为训练语料时更适合分析 shader 内状态机/小游戏架构，而不是只拿截图做视觉标签。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
+- 本地自动预览还没复现完整可玩画面，需要键盘输入、feedback warm-up 和正确音乐/纹理输入。
+- 它借鉴 Pixel Dungeon 的玩法和视觉语言，教学中应强调机制学习，不应把它当作完全原创商业素材。
+- 大量状态被手工编码到 texel，扩展实体数量或规则会快速增加维护成本。
 
 ### #326 Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles...
 
@@ -709,7 +705,7 @@ Shadertoy buffer 可以当作小型 ECS/状态表，用固定像素存储实体�
 
 **对照阅读**
 
-#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#723 Procedural Swords / 完整的像素剑生成管线、#556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...、#255 [SH17B] Pixel Shader Dungeon / 在 shader buffer 里实现的回合制像素地牢
+#255 [SH17B] Pixel Shader Dungeon / 这是一个完整的 shader 回合制地牢游戏、#447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...、#723 Procedural Swords / 完整的像素剑生成管线、#556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...
 
 **边界与注意**
 
@@ -755,27 +751,27 @@ Common 定义所有状态纹理地址：Pacman 位置、下一移动方向、剩
 - 键盘交互和历史 buffer 对预览器支持要求高，静态截图无法展示完整可玩性。
 - 游戏规则是高度专用实现，不是通用 ECS 或游戏框架。
 
-### #142 Voxel game Evolution / 把 Minecraft-like 体素游戏塞进 Shadert...
+### #142 Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例
 
 - 原站：https://www.shadertoy.com/view/wsByWV
 - 深读：[doc](../../../deep-generated/shaders/wsByWV-Voxel_game_Evolution.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 94
-- 整理质量：生成记录，待确认深度（reviewed_code_render_limited）
-- 技术标签：体素、网格遍历与离散空间、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、解析几何求交、高度场追踪、体素_网格遍历、键盘、鼠标
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_voxel_evolution_engine）
+- 技术标签：体素、网格遍历与离散空间、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、解析几何求交、体素_网格遍历、键盘、鼠标、纹理采样
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 17，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-一个把 Minecraft-like 体素游戏塞进 Shadertoy 多 pass 的工程型 shader。它用 Common 定义体素编码和世界生成，用 Buffer A 维护输入与玩家状态，用 Buffer B/C 缓存附近体素和表面高度，用 Buffer D 做体素 raycast、光照、草水天空和阴影，Image pass 再绘制背包与选择 UI。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
+这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例。它把“输入与玩家状态”“近处体素缓存”“远处表面缓存”“体素 raycast 渲染”“游戏 UI”拆成多个 pass，用 RGBA 纹理保存世界和运行状态。它的教学价值不只是某个漂亮效果，而是展示复杂实时系统如何在 fragment shader 的限制下组织数据、拆分阶段、持久化状态并保持可交互。
 
 **做法拆解**
 
-这是一个多 pass 体素游戏工程，基于 [SH16C] Voxel Game。Common 里定义大量配置、体素坐标和纹理地址转换、voxel 编码、噪声、世界生成、结构生成、材质和工具函数。Buffer A 是动作和持久状态层：读取键盘、鼠标、飞行/奔跑/视角、选择框、背包、破坏/放置/旋转方块，并生成/更新程序纹理。 Buffer B 是近区体素缓存与光扩散，负责玩家附近方块数据、放置/破坏后的 voxel 更新、火把/透明/水/沙等机制和光照传播。Buffer C 是 surface cache/heightmap，用更宽范围缓存表面块以支持地图或远景。Buffer D 是主渲染器：包含 box/triangle intersection、可选 marching cubes、AO、lightmap、草、水、天空、雾、shadow ray 和 render/rayCast 主流程。Image pass 负责背包、选择框、调试/地图等 UI 叠加。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/高度场追踪、技术实现/几何生成/体素_网格遍历 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+这是一个工程型 shader，源码明确说明它基于 [SH16C] Voxel Game 继续扩展。它的结构接近一个小型体素引擎： - Common：定义全局开关、体素编码、chunk 坐标映射、世界生成、材质、结构生成、工具函数和共享状态 texel。 - Buffer A：玩家和交互状态层，处理键盘、鼠标、视角、飞行、奔跑、地图、背包、方块选择、破坏、放置、形状切换和旋转。 - Buffer B：近区 voxel cache，维护玩家附近方块、光照扩散、树叶/树干状态、水流、火把、地面连接和玩家修改后的方块。 - Buffer C：surface / height cache，用更大范围缓存表面块和高度，让远景、地图和查找表不必每次全量生成。 - Buffer D：主渲染器，用体素遍历和 subvoxel intersection 处理方块、草、水、树、阴影、AO、雾、天空和选中高亮。 - Image：最终合成与 UI，包括背包、地图、调试信息、选择框和屏幕覆盖元素。 Common 里最重要的是 voxel 编码。struct voxel 包含 id、修改状态、光照、生命值、形状、旋转、ground / surface 标记等字段，再通过 RGBA 通道打包到纹理。这样每个体素既可以表示材质，也可以携带“是否被玩家修改”“是否有水量”“是否是树叶传播结果”“是否被选中”等运行状态。 Buffer A 相当于游戏主控。它读取 WASD、空格、Shift、Q/E、R、F/G、M、I、F7/F8 等键位，把玩家位置、视角、背包选项、地图模式、火把、水流开关和鼠标选中结果写回状态纹理。它还会从 Buffer D 读取鼠标…
 
 **独特亮点**
 
-复杂游戏可把“控制状态、世界缓存、表面缓存、渲染、UI”拆到多个 buffer。；体素世界的 near cache 和 surface cache 分离，可以兼顾近处交互和远处地图/渲染。；程序纹理、背包、方块机制都能在 Buffer A 中以像素状态持久化。；对 AI 技能库来说，它应作为“Shadertoy 游戏/体素引擎架构”样本，而不是单一视觉效果样本。
+用 Common 集中定义状态 texel、编码/解码和坐标映射，可以让多 pass 共享同一套数据协议。；把玩家输入、世界缓存、表面缓存、渲染和 UI 分层，是复杂 shader 游戏的基本架构。；RGBA 编码不只存颜色，也可以存 id、光照、形状、水量、生命周期和修改标记。；近区完整缓存 + 远区表面缓存，是体素世界在有限 buffer 下兼顾交互和视野的实用方式。；水、草、树、火把和阴影都可以建立在同一套 voxel 状态上，而不是各自独立生成。；通过固定键鼠回放和 warm-up 帧数来测试这类 shader，比单帧截图更可靠。
 
 **学习动作**
 
@@ -789,13 +785,9 @@ Common 定义所有状态纹理地址：Pacman 位置、下一移动方向、剩
 
 **边界与注意**
 
-- 本地截图黑屏，视觉效果尚未由当前 renderer 验证，报告主要基于源码结构。
-- pass 数量、历史 buffer、键盘输入和初始化顺序都很复杂，自动截图需要专门适配。
-- 原描述说明它基于另一个体素游戏 shader，后续研究应追溯原始 [SH16C] Voxel Game 的结构差异。
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/高度场追踪、技术实现/几何生成/体素_网格遍历 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+- 本地预览黑屏，说明自动 renderer 对多 buffer 游戏工程支持还不够，需要专门的初始化、键鼠注入和缓存观测工具。
+- 源码规模很大，适合作为系统案例；如果学习者只想学单个水面或草地效果，应先拆子模块。
+- 它有明确的继承来源，应与原 [SH16C] Voxel Game 对比阅读，区分基础结构和后续扩展。
 
 ### #447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...
 
@@ -1135,7 +1127,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 
 **对照阅读**
 
-#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#142 Voxel game Evolution / 把 Minecraft-like 体素游戏塞进 Shadert...、#154 Interactive thinks / 带内置滑杆的交互式体积噪声 shader、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...
+#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#142 Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例、#154 Interactive thinks / 带内置滑杆的交互式体积噪声 shader、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...
 
 **边界与注意**
 

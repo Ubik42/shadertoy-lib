@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T13:26:14.390Z",
+  "generated_at": "2026-07-07T13:32:27.573Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -10049,7 +10049,7 @@
       "sequence": 76,
       "id": "fljBWc",
       "name": "Liquid Toy",
-      "zh_subtitle": "反馈式假液体高度场",
+      "zh_subtitle": "这是一个“假流体高度场”范例",
       "author": "leon",
       "source_url": "https://www.shadertoy.com/view/fljBWc",
       "document_path": "curation/deep-generated/shaders/fljBWc-Liquid_Toy.md",
@@ -10058,11 +10058,15 @@
         "shader-fundamentals",
         "procedural-noise",
         "volumetric-clouds",
+        "water-terrain-nature",
         "lighting-materials",
+        "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
+        "space-energy",
         "interaction-game-ui",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "systems.multipass-feedback",
       "primary_chapter_title": "多 Pass 管线、反馈 Buffer 与时间累积",
@@ -10079,11 +10083,12 @@
       "difficulty": 4,
       "role": "advanced",
       "priority": 86,
-      "why_learn": "一个反馈式假液体高度场。它在 buffer 中保存会衰减的灰度“液体表面”，用鼠标/自动轨迹注入圆形扰动，再用高度梯度和噪声流场推进上一帧；最终把灰度差分成法线，渲染出油膜、液体、颜料一样的高光和彩色边缘。",
+      "why_learn": "这是一个“假流体高度场”范例。它没有解 Navier-Stokes，也没有速度场、压力投影或不可压约束，而是把单通道灰度当成液体厚度：每帧向高度图注入一个圆，用上一帧高度梯度推挤采样坐标，再叠加噪声流场和时间衰减。最后通过差分法线、高光、背光和薄膜彩边，把灰度反馈图伪装成一团油墨状液体。 学习时可以把它看作三层： 1. 状态层：Buffer A 保存会衰减…",
       "key_takeaways": [
-        "用单通道高度场做 fake liquid，比完整流体模拟更轻。",
-        "反馈 buffer + 梯度 UV 偏移可以制造扩散和推挤感。",
-        "Image pass 中把灰度转法线，是很多“液体/凝胶/油膜”效果的关键。"
+        "用单通道反馈 buffer 表示液体厚度，可以快速做油墨、凝胶、火焰灰度场、湿痕扩散等效果。",
+        "用上一帧高度差分当作 UV 偏移方向，是比简单 blur 更有“被推开”感觉的反馈方式。",
+        "volume 噪声适合给反馈系统提供连续流场，避免运动变成机械的径向扩散。",
+        "材质阶段不要只按高度上色，应该把高度差分成 normal，再用高光、背光、边缘色共同塑形。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -10100,6 +10105,7 @@
         "技术实现/几何生成/高度场追踪",
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
+        "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
@@ -10111,8 +10117,7 @@
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
-        "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -10122,11 +10127,6 @@
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -10169,21 +10169,26 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           }
         ],
         "manual_reasons": [
           "反馈式假液体高度场",
           "主学习价值是上一帧高度场、注入、衰减和梯度法线"
         ],
-        "summary_excerpt": "一个反馈式假液体高度场。它在 buffer 中保存会衰减的灰度“液体表面”，用鼠标/自动轨迹注入圆形扰动，再用高度梯度和噪声流场推进上一帧；最终把灰度差分成法线，渲染出油膜、液体、颜料一样的高光和彩色边缘。"
+        "summary_excerpt": "这是一个“假流体高度场”范例。它没有解 Navier-Stokes，也没有速度场、压力投影或不可压约束，而是把单通道灰度当成液体厚度：每帧向高度图注入一个圆，用上一帧高度梯度推挤采样坐标，再叠加噪声流场和时间衰减。最后通过差分法线、高光、背光和薄膜彩边，把灰度反馈图伪装成一团油墨状液体。 学习时可以把它看作三层： 1. 状态层：Buffer A 保存会衰减的灰度高度。 2. 运动层：高度梯度和 volume 噪声共同决定下一帧采样偏移。 3. 材质层：Image pass 把高度差分成 normal，再做油膜式 shading。"
       }
     },
     {
@@ -18908,7 +18913,7 @@
       "sequence": 142,
       "id": "wsByWV",
       "name": "Voxel game Evolution",
-      "zh_subtitle": "把 Minecraft-like 体素游戏塞进 Shadert...",
+      "zh_subtitle": "这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例",
       "author": "kastorp",
       "source_url": "https://www.shadertoy.com/view/wsByWV",
       "document_path": "curation/deep-generated/shaders/wsByWV-Voxel_game_Evolution.md",
@@ -18916,10 +18921,10 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
+        "water-terrain-nature",
         "lighting-materials",
         "multi-pass-feedback",
+        "space-energy",
         "interaction-game-ui",
         "texture-media"
       ],
@@ -18940,12 +18945,12 @@
       "difficulty": 5,
       "role": "capstone",
       "priority": 94,
-      "why_learn": "一个把 Minecraft-like 体素游戏塞进 Shadertoy 多 pass 的工程型 shader。它用 Common 定义体素编码和世界生成，用 Buffer A 维护输入与玩家状态，用 Buffer B/C 缓存附近体素和表面高度，用 Buffer D 做体素 raycast、光照、草水天空和阴影，Image pass 再绘制背包与选择 UI。",
+      "why_learn": "这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例。它把“输入与玩家状态”“近处体素缓存”“远处表面缓存”“体素 raycast 渲染”“游戏 UI”拆成多个 pass，用 RGBA 纹理保存世界和运行状态。它的教学价值不只是某个漂亮效果，而是展示复杂实时系统如何在 fragment shader 的限制下组织数据、拆分阶段、持久化状态并保持可交…",
       "key_takeaways": [
-        "复杂游戏可把“控制状态、世界缓存、表面缓存、渲染、UI”拆到多个 buffer。",
-        "体素世界的 near cache 和 surface cache 分离，可以兼顾近处交互和远处地图/渲染。",
-        "程序纹理、背包、方块机制都能在 Buffer A 中以像素状态持久化。",
-        "对 AI 技能库来说，它应作为“Shadertoy 游戏/体素引擎架构”样本，而不是单一视觉效果样本。"
+        "用 Common 集中定义状态 texel、编码/解码和坐标映射，可以让多 pass 共享同一套数据协议。",
+        "把玩家输入、世界缓存、表面缓存、渲染和 UI 分层，是复杂 shader 游戏的基本架构。",
+        "RGBA 编码不只存颜色，也可以存 id、光照、形状、水量、生命周期和修改标记。",
+        "近区完整缓存 + 远区表面缓存，是体素世界在有限 buffer 下兼顾交互和视野的实用方式。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -18960,12 +18965,12 @@
       "visual_category": "主分类/UI_游戏_教学/小游戏",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
-        "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/体素_网格遍历",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查",
@@ -18976,6 +18981,31 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 4,
+            "reason": "交互 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 14,
+            "reason": "文本强调音频/交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 6,
+            "reason": "输入类型 keyboard"
+          },
           {
             "chapter": "systems.multipass-feedback",
             "score": 10,
@@ -18997,51 +19027,26 @@
             "reason": "pass 数量 6"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "程序噪声 topic"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 4,
-            "reason": "交互 topic"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
+            "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
-            "reason": "输入类型 keyboard"
+            "reason": "光学材质 topic"
           },
           {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 7,
-            "reason": "UI/游戏 topic"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
           }
         ],
         "manual_reasons": [
           "Minecraft-like 体素游戏工程",
           "玩家状态、近区体素缓存、surface cache、光照传播、渲染和 UI 分层完整"
         ],
-        "summary_excerpt": "一个把 Minecraft-like 体素游戏塞进 Shadertoy 多 pass 的工程型 shader。它用 Common 定义体素编码和世界生成，用 Buffer A 维护输入与玩家状态，用 Buffer B/C 缓存附近体素和表面高度，用 Buffer D 做体素 raycast、光照、草水天空和阴影，Image pass 再绘制背包与选择 UI。"
+        "summary_excerpt": "这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例。它把“输入与玩家状态”“近处体素缓存”“远处表面缓存”“体素 raycast 渲染”“游戏 UI”拆成多个 pass，用 RGBA 纹理保存世界和运行状态。它的教学价值不只是某个漂亮效果，而是展示复杂实时系统如何在 fragment shader 的限制下组织数据、拆分阶段、持久化状态并保持可交互。"
       }
     },
     {
@@ -34076,13 +34081,13 @@
       "sequence": 255,
       "id": "Xs2fWD",
       "name": "[SH17B] Pixel Shader Dungeon",
-      "zh_subtitle": "在 shader buffer 里实现的回合制像素地牢",
+      "zh_subtitle": "这是一个完整的 shader 回合制地牢游戏",
       "author": "knarkowicz",
       "source_url": "https://www.shadertoy.com/view/Xs2fWD",
       "document_path": "curation/deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md",
       "likes": 236,
       "topics": [
-        "raymarching-sdf",
+        "volumetric-clouds",
         "multi-pass-feedback",
         "patterns-geometry",
         "audio-sound",
@@ -34106,12 +34111,12 @@
       "difficulty": 5,
       "role": "capstone",
       "priority": 95,
-      "why_learn": "一个在 shader buffer 里实现的回合制像素地牢。它把游戏状态编码进纹理像素，用多个 pass 分别处理地图生成、角色/物件 sprite、敌人回合和 UI 合成，支持方向键移动、撞敌攻击、踩陷阱和日志反馈。",
+      "why_learn": "这是一个完整的 shader 回合制地牢游戏。它把游戏状态编码进反馈 buffer 的少量 texel，用 Buffer A 更新规则和敌人回合，用 Buffer B 保存可变化地图，用 Buffer C/D 绘制背景和前景 sprite，最后在 Image pass 合成 fog-of-war、血条、经验、钥匙和日志。它的亮点不是某一个渲染公式，而是把“…",
       "key_takeaways": [
-        "用 buffer 像素做结构化存档，可以在纯 fragment shader 里维护游戏状态。",
-        "游戏逻辑、地图、背景 sprite、前景 sprite、UI 分 pass 后，复杂度仍能被管理。",
-        "回合制规则适合 shader 实现，因为每帧只需要处理有限状态转移。",
-        "UI 文字用 SDF 字形/小图块绘制，比依赖外部 DOM 更可移植。"
+        "用 feedback buffer 的固定 texel 保存 GameState，可以在纯 shader 中实现存档式状态机。",
+        "回合制规则比连续物理更适合 Shadertoy，因为每次输入只修改有限字段。",
+        "地图数据和 sprite 渲染分离，可以让 tile 既是玩法数据又能被不同绘制层复用。",
+        "背景 sprite、前景 sprite、UI 合成分 pass 后，复杂小游戏仍然能保持结构清晰。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -34125,10 +34130,10 @@
       ],
       "visual_category": "主分类/UI_游戏_教学/小游戏",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖音频",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
@@ -34205,7 +34210,7 @@
           "Pixel Shader Dungeon 回合制小游戏",
           "游戏状态、地图、sprite、敌人回合、文字 UI 和音乐都编码在 shader buffer 中"
         ],
-        "summary_excerpt": "一个在 shader buffer 里实现的回合制像素地牢。它把游戏状态编码进纹理像素，用多个 pass 分别处理地图生成、角色/物件 sprite、敌人回合和 UI 合成，支持方向键移动、撞敌攻击、踩陷阱和日志反馈。"
+        "summary_excerpt": "这是一个完整的 shader 回合制地牢游戏。它把游戏状态编码进反馈 buffer 的少量 texel，用 Buffer A 更新规则和敌人回合，用 Buffer B 保存可变化地图，用 Buffer C/D 绘制背景和前景 sprite，最后在 Image pass 合成 fog-of-war、血条、经验、钥匙和日志。它的亮点不是某一个渲染公式，而是把“状态机、地图、AI、sprite、UI”压进 Shadertoy 多 pass 体系。"
       }
     },
     {
