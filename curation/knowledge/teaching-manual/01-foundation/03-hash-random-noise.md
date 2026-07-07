@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：初次深读 46，二次复查 7，二次审计候选 25
+- 整理质量：初次深读 46，二次复查 8，二次审计候选 25
 
 高频辅助技术：
 
@@ -1044,7 +1044,7 @@ Voronoi 的本质是“遍历邻域特征点并聚合距离”。；把 min 换�
 
 **对照阅读**
 
-#653 Swirly Thing / Curl noise 纹理流动 shader、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#68 Noise animation - Electric / 二维电场噪声动画、#741 Noise Flow Lines / 二维噪声流线实时近似方案
+#68 Noise animation - Electric / 二维电场噪声动画、#653 Swirly Thing / Curl noise 纹理流动 shader、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#741 Noise Flow Lines / 二维噪声流线实时近似方案
 
 **边界与注意**
 
@@ -1058,7 +1058,7 @@ Voronoi 的本质是“遍历邻域特征点并聚合距离”。；把 min 换�
 - 深读：[doc](../../../deep-generated/shaders/ldlXRS-Noise_animation_-_Electric.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 核心，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、空间重复、镜像、折叠与分形距离估计、SDF_Raymarching、纹理采样、Domain Warping、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1082,7 +1082,7 @@ Voronoi 的本质是“遍历邻域特征点并聚合距离”。；把 min 换�
 
 **对照阅读**
 
-#431 Noise Lab (3D) / 3D noise lab 教学 shader、#826 Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader、#279 Noise animation - Lava / 基于 flow noise 的二维熔岩动画、#106 Digital Brain / Voronoi 科技网络纹理
+#431 Noise Lab (3D) / 3D noise lab 教学 shader、#279 Noise animation - Lava / 基于 flow noise 的二维熔岩动画、#653 Swirly Thing / Curl noise 纹理流动 shader、#826 Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader
 
 **边界与注意**
 
@@ -1537,7 +1537,7 @@ Image pass 的核心是 Cells(p, move, numCells, count, blur)。它在当前网�
 
 **对照阅读**
 
-#453 Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle...、#791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#906 Voronoi - smooth / smooth Voronoi 教学 shader、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例
+#453 Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle...、#791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#68 Noise animation - Electric / 二维电场噪声动画、#906 Voronoi - smooth / smooth Voronoi 教学 shader
 
 **边界与注意**
 

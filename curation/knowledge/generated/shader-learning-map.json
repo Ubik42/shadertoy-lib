@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:29:27.762Z",
+  "generated_at": "2026-07-07T17:31:10.388Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -4191,6 +4191,7 @@
       "likes": 638,
       "topics": [
         "shader-fundamentals",
+        "fractal-folding",
         "volumetric-clouds",
         "lighting-materials",
         "optimization-code-golf",
@@ -4272,6 +4273,11 @@
             "reason": "文本强调体积云雾"
           },
           {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "分形/折叠 topic"
+          },
+          {
             "chapter": "natural.fire-energy",
             "score": 4,
             "reason": "发光介质邻近 topic"
@@ -4290,11 +4296,6 @@
             "chapter": "foundation.coordinates-color",
             "score": 16,
             "reason": "基础 shader topic"
-          },
-          {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
           }
         ],
         "manual_reasons": [
@@ -6209,6 +6210,7 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "volumetric-clouds",
+        "water-terrain-nature",
         "lighting-materials",
         "texture-media",
         "visual-composition"
@@ -8245,8 +8247,11 @@
       "document_path": "curation/deep-generated/shaders/MsjSW3-Ether.md",
       "likes": 481,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "volumetric-clouds",
+        "lighting-materials",
+        "interaction-game-ui",
         "optimization-code-golf",
         "visual-composition"
       ],
@@ -8307,6 +8312,16 @@
             "reason": "文本强调体积云雾"
           },
           {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
             "chapter": "natural.fire-energy",
             "score": 4,
             "reason": "发光介质邻近 topic"
@@ -8340,16 +8355,6 @@
             "chapter": "composition.performance-codegolf",
             "score": 14,
             "reason": "文本强调性能/短代码"
-          },
-          {
-            "chapter": "foundation.coordinates-color",
-            "score": 30,
-            "reason": "文本强调调色/颜色函数"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
           }
         ],
         "manual_reasons": [
@@ -9051,6 +9056,8 @@
         "procedural-noise",
         "volumetric-clouds",
         "lighting-materials",
+        "multi-pass-feedback",
+        "space-energy",
         "texture-media",
         "visual-composition"
       ],
@@ -9593,6 +9600,7 @@
         "patterns-geometry",
         "space-energy",
         "audio-sound",
+        "interaction-game-ui",
         "visual-composition"
       ],
       "primary_chapter": "composition.style-illustration",

@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：案例 28，参考 5，封顶 4
 - 预览能力：完整可预览 26，媒体缺失 11
-- 整理质量：初次深读 37，二次复查 12，二次审计候选 28
+- 整理质量：初次深读 37，二次复查 13，二次审计候选 28
 
 高频辅助技术：
 
@@ -1524,7 +1524,7 @@ kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密�
 - 深读：[doc](../../../deep-generated/shaders/XXyGzh-Zippy_Zaps_394_Chars_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：4 / 案例，优先级 80
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、可完整预览、反馈 Buffer
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 
@@ -1548,7 +1548,7 @@ Image pass 只有一个高度压缩的 mainImage，Common 只提供一个安全�
 
 **对照阅读**
 
-#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#792 Aurora [399 chars] / 极短 volumetric godray 参考
+#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#5 Creation by Silexars / 极简 demoscene 风格的抽象光学 shader
 
 **边界与注意**
 
@@ -1586,7 +1586,7 @@ Image pass 只有一个高度压缩的 mainImage，Common 只提供一个安全�
 
 **对照阅读**
 
-#406 glowingMarblingBlack / 极短的黑白 marbling 片元 shader、#622 Plasma [238] / 短代码 plasma 能量球案例、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#32 Zippy Zaps [394 Chars] / 394 字符级别的压缩闪电 shader
+#406 glowingMarblingBlack / 极短的黑白 marbling 片元 shader、#32 Zippy Zaps [394 Chars] / 394 字符级别的压缩闪电 shader、#622 Plasma [238] / 短代码 plasma 能量球案例、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch
 
 **边界与注意**
 

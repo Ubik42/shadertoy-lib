@@ -12,8 +12,8 @@
   },
   "counts_by_category": {
     "complex-technique": 280,
-    "second-pass-reviewed": 228,
-    "multi-pass-feedback": 200,
+    "second-pass-reviewed": 233,
+    "multi-pass-feedback": 201,
     "top-200-audit": 200,
     "preview-capability-gap": 124,
     "media-runtime-audit": 119,
@@ -8215,47 +8215,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "XXyGzh",
-      "name": "Zippy Zaps [394 Chars]",
-      "zh_subtitle": "394 字符级别的压缩闪电 shader",
-      "author": "SnoopethDuckDuck",
-      "likes": 638,
-      "sequence": 32,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 32).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XXyGzh",
-      "document_path": "curation/deep-generated/shaders/XXyGzh-Zippy_Zaps_394_Chars_.md",
-      "local_folder": "assets/love-top-1000/000638-XXyGzh-Zippy_Zaps_394_Chars_",
-      "render_sample": "artifacts/render-samples/XXyGzh-Zippy_Zaps_394_Chars_.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "volumetric-clouds",
-        "lighting-materials",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "WtfyDj",
       "name": "Paint streams",
       "zh_subtitle": "像素粒子追踪的保守颜料流 shader",
@@ -8303,49 +8262,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "XlBSRz",
-      "name": "VolumetricIntegration",
-      "zh_subtitle": "参与介质体积积分教学 shader",
-      "author": "SebH",
-      "likes": 564,
-      "sequence": 47,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 47).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XlBSRz",
-      "document_path": "curation/deep-generated/shaders/XlBSRz-VolumetricIntegration.md",
-      "local_folder": "assets/love-top-1000/000564-XlBSRz-VolumetricIntegration",
-      "render_sample": "artifacts/render-samples/XlBSRz-VolumetricIntegration.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "lllBDM",
@@ -8454,45 +8370,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "MsjSW3",
-      "name": "Ether",
-      "zh_subtitle": "极简体积距离场练习",
-      "author": "nimitz",
-      "likes": 481,
-      "sequence": 62,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 62).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MsjSW3",
-      "document_path": "curation/deep-generated/shaders/MsjSW3-Ether.md",
-      "local_folder": "assets/love-top-1000/000481-MsjSW3-Ether",
-      "render_sample": "artifacts/render-samples/MsjSW3-Ether.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "WlVyRV",
       "name": "Dry ice 2",
       "zh_subtitle": "完整的干冰雾模拟和渲染 demo",
@@ -8545,94 +8422,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "ldlXRS",
-      "name": "Noise animation - Electric",
-      "zh_subtitle": "二维电场噪声动画",
-      "author": "nimitz",
-      "likes": 466,
-      "sequence": 68,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 68).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ldlXRS",
-      "document_path": "curation/deep-generated/shaders/ldlXRS-Noise_animation_-_Electric.md",
-      "local_folder": "assets/love-top-1000/000466-ldlXRS-Noise_animation_-_Electric",
-      "render_sample": "artifacts/render-samples/ldlXRS-Noise_animation_-_Electric.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Wt33Wf",
-      "name": "Cyber Fuji 2020",
-      "zh_subtitle": "2D SDF 复古富士山海报",
-      "author": "kaiware007",
-      "likes": 460,
-      "sequence": 72,
-      "priority": "P2",
-      "score": 28,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 72).",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Wt33Wf",
-      "document_path": "curation/deep-generated/shaders/Wt33Wf-Cyber_Fuji_2020.md",
-      "local_folder": "assets/love-top-1000/000460-Wt33Wf-Cyber_Fuji_2020",
-      "render_sample": "artifacts/render-samples/Wt33Wf-Cyber_Fuji_2020.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "ttKGDt",
@@ -17673,6 +17462,56 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "ldlXRS",
+      "name": "Noise animation - Electric",
+      "zh_subtitle": "二维电场噪声动画",
+      "author": "nimitz",
+      "likes": 466,
+      "sequence": 68,
+      "priority": "P2",
+      "score": 16,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 68).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ldlXRS",
+      "document_path": "curation/deep-generated/shaders/ldlXRS-Noise_animation_-_Electric.md",
+      "local_folder": "assets/love-top-1000/000466-ldlXRS-Noise_animation_-_Electric",
+      "render_sample": "artifacts/render-samples/ldlXRS-Noise_animation_-_Electric.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "space-energy",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "MlKSWm",
       "name": "Sparks drifting",
       "zh_subtitle": "无粒子数组的火星漂浮效果",
@@ -19241,6 +19080,50 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "XXyGzh",
+      "name": "Zippy Zaps [394 Chars]",
+      "zh_subtitle": "394 字符级别的压缩闪电 shader",
+      "author": "SnoopethDuckDuck",
+      "likes": 638,
+      "sequence": 32,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 32).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XXyGzh",
+      "document_path": "curation/deep-generated/shaders/XXyGzh-Zippy_Zaps_394_Chars_.md",
+      "local_folder": "assets/love-top-1000/000638-XXyGzh-Zippy_Zaps_394_Chars_",
+      "render_sample": "artifacts/render-samples/XXyGzh-Zippy_Zaps_394_Chars_.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "fstyD4",
       "name": "Coastal Landscape",
       "zh_subtitle": "完全程序绘制的梵高风海岸景观 shader",
@@ -19326,6 +19209,143 @@
       "input_types": {
         "texture": 1
       },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XlBSRz",
+      "name": "VolumetricIntegration",
+      "zh_subtitle": "参与介质体积积分教学 shader",
+      "author": "SebH",
+      "likes": 564,
+      "sequence": 47,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 47).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XlBSRz",
+      "document_path": "curation/deep-generated/shaders/XlBSRz-VolumetricIntegration.md",
+      "local_folder": "assets/love-top-1000/000564-XlBSRz-VolumetricIntegration",
+      "render_sample": "artifacts/render-samples/XlBSRz-VolumetricIntegration.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MsjSW3",
+      "name": "Ether",
+      "zh_subtitle": "极简体积距离场练习",
+      "author": "nimitz",
+      "likes": 481,
+      "sequence": 62,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 62).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MsjSW3",
+      "document_path": "curation/deep-generated/shaders/MsjSW3-Ether.md",
+      "local_folder": "assets/love-top-1000/000481-MsjSW3-Ether",
+      "render_sample": "artifacts/render-samples/MsjSW3-Ether.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "lighting-materials",
+        "interaction-game-ui",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "Wt33Wf",
+      "name": "Cyber Fuji 2020",
+      "zh_subtitle": "2D SDF 复古富士山海报",
+      "author": "kaiware007",
+      "likes": 460,
+      "sequence": 72,
+      "priority": "P2",
+      "score": 4,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 72).",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Wt33Wf",
+      "document_path": "curation/deep-generated/shaders/Wt33Wf-Cyber_Fuji_2020.md",
+      "local_folder": "assets/love-top-1000/000460-Wt33Wf-Cyber_Fuji_2020",
+      "render_sample": "artifacts/render-samples/Wt33Wf-Cyber_Fuji_2020.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "patterns-geometry",
+        "space-energy",
+        "audio-sound",
+        "interaction-game-ui",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"

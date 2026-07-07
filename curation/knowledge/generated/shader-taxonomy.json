@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:29:27.091Z",
+  "generated_at": "2026-07-07T17:31:09.742Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -2998,6 +2998,7 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "fractal-folding",
           "volumetric-clouds",
           "lighting-materials",
           "optimization-code-golf",
@@ -4378,6 +4379,7 @@
           "shader-fundamentals",
           "raymarching-sdf",
           "volumetric-clouds",
+          "water-terrain-nature",
           "lighting-materials",
           "texture-media",
           "visual-composition"
@@ -5704,11 +5706,15 @@
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "topic:lighting-materials"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "volumetric-clouds",
+          "lighting-materials",
+          "interaction-game-ui",
           "optimization-code-golf",
           "visual-composition"
         ],
@@ -6242,6 +6248,8 @@
           "procedural-noise",
           "volumetric-clouds",
           "lighting-materials",
+          "multi-pass-feedback",
+          "space-energy",
           "texture-media",
           "visual-composition"
         ],
@@ -6581,11 +6589,12 @@
           "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射",
+          "mouse|iMouse|鼠标",
+          "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "2D SDF|二维 SDF|sdCircle|sdBox|shape function|glyph",
           "bloom|glow|辉光|光晕",
-          "mouse|iMouse|鼠标",
           "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
@@ -6597,6 +6606,7 @@
           "patterns-geometry",
           "space-energy",
           "audio-sound",
+          "interaction-game-ui",
           "visual-composition"
         ],
         "shadertoy_tags": [

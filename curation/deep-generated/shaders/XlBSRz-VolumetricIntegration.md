@@ -40,3 +40,13 @@ deep_status: reviewed_visual_and_code
 - 场景故意简单，重点是积分公式而非美术效果。
 - 只做单次散射近似，没有多重散射。
 - 左右对比模式在静态截图里不如源码说明清晰。
+
+## 二次复查记录
+
+这篇应放在“参与介质积分基础”的核心章节。它不是为了画好看的雾，而是用最小场景解释高 extinction / high scattering 情况下，为什么普通欧拉式体积累加会不稳定。手册里要把它当公式课，而不是自然场景案例。
+
+`getClosestDistance()` 提供球体、地面和墙面的 SDF；`getParticipatingMedia()` 返回 `sigmaS` 和 `sigmaE`，其中 `sigmaS` 是散射系数，`sigmaE=sigmaA+sigmaS` 是消光系数。`volumetricShadow(p, lightPos)` 从采样点向光源短 march，沿途累乘 `exp(-sigmaE*dd)`，得到单次散射下的体积阴影。
+
+关键在 `traceScene(improvedScattering, ...)`。普通路径里先更新或使用 transmittance，然后用 `sigmaS * incomingLight * transmittance * dd` 近似当前步贡献；当介质很厚或步长较大时，这相当于把整段当成一个点，会产生能量误差。改进路径先计算当前步内的入射散射 `S`，再用 `Sint=(S-S*exp(-sigmaE*dd))/sigmaE` 解析积分整个 segment，然后乘以前面所有步累计的 transmittance。
+
+主函数用屏幕左右半边切换 improved scattering，方便比较。教学时可把它和云/雾 shader 连接起来：`Cloud Ten`、`Protean clouds` 更偏视觉体积，而这篇解释体积积分的数值基础。复用时最该记住的是：步内散射积分、transmittance 累积、`sigmaS/sigmaE` 分离和体积阴影是四个独立概念。

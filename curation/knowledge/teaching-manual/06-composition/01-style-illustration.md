@@ -42,7 +42,7 @@
 | #217 Power (Chainsaw Man) / 用 2D SDF 分层绘制的 Power 角色肖像 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个用 2D SDF 分层绘制的 Power 角色肖像 shader。它把动漫头像拆成头发、脸、嘴、牙齿、身体和液滴等矢量层，通过 Bezier 距离场、遮罩和 alpha 合成还原粗黑描边的手绘插画效果。 | [doc](../../../deep-generated/shaders/cljGR3-Power_Chainsaw_Man_.md) |
 | #957 80's raymarching / 经典 synthwave 网格日落 raymarch shader | 已深读，已有二次复查记录（reviewed_visual_and_code_synthwave_raymarch_crt_music） | 一个经典 synthwave 网格日落 raymarch shader。它用单个 displaced plane、skydome 太阳、世界坐标网格线和距离雾生成主场景，再用 RGB shift、扫描线和噪声塑造旧 CRT 屏幕质感；mu… | [doc](../../../deep-generated/shaders/lsVSRt-80_s_raymarching.md) |
 | #48 up in the cloud sea / 分层插画云海 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个分层插画云海 shader。它用 fbm 生成多条水平云轮廓，通过阈值分层填色做出橙红云海，再用简单 box 几何画桥和列车，并以前景雾层制造视差和运动感。适合学习非写实云层、程序插画、有限形状绘制和 parallax layer c… | [doc](../../../deep-generated/shaders/Ndc3zl-up_in_the_cloud_sea.md) |
-| #72 Cyber Fuji 2020 / 2D SDF 复古富士山海报 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 2D SDF 复古富士山海报。它用透视变换生成霓虹网格，用条纹圆盘画落日，用梯形、线段、盒子和平滑并集画富士山、雪顶和云线，最终组成一张干净的 synthwave 风格动态图形。 | [doc](../../../deep-generated/shaders/Wt33Wf-Cyber_Fuji_2020.md) |
+| #72 Cyber Fuji 2020 / 2D SDF 复古富士山海报 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 2D SDF 复古富士山海报。它用透视变换生成霓虹网格，用条纹圆盘画落日，用梯形、线段、盒子和平滑并集画富士山、雪顶和云线，最终组成一张干净的 synthwave 风格动态图形。 | [doc](../../../deep-generated/shaders/Wt33Wf-Cyber_Fuji_2020.md) |
 
 ### 横向比较顺序
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：初次深读 38，二次复查 11，二次审计候选 26
+- 整理质量：初次深读 38，二次复查 12，二次审计候选 26
 
 高频辅助技术：
 
@@ -431,7 +431,7 @@ Buffer A 负责完整绘制，Image 只是输出。noise、fbm 和 fbm2 生成�
 - 深读：[doc](../../../deep-generated/shaders/Wt33Wf-Cyber_Fuji_2020.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：2 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、SDF_Raymarching、2D SDF 图形、鼠标、Bloom_Glow、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -455,7 +455,7 @@ Buffer A 负责完整绘制，Image 只是输出。noise、fbm 和 fbm2 生成�
 
 **对照阅读**
 
-#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#499 Toon Cloud / 纯 2D 卡通云 shader、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本
+#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#499 Toon Cloud / 纯 2D 卡通云 shader、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#957 80's raymarching / 经典 synthwave 网格日落 raymarch shader
 
 **边界与注意**
 
@@ -1098,7 +1098,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 
 **对照阅读**
 
-#947 Windows 95 / 纯 2D 程序图形 shader、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#987 Just snow / 纯程序多层视差降雪 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报
+#947 Windows 95 / 纯 2D 程序图形 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#987 Just snow / 纯程序多层视差降雪 shader
 
 **边界与注意**
 
@@ -1552,7 +1552,7 @@ Windows 95 是一个纯 2D 程序图形 shader，用矩形 mask 组合出复古�
 
 **对照阅读**
 
-#543 Balatro Background Shaders / Balatro 风格的程序化旋涡背景、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报、#499 Toon Cloud / 纯 2D 卡通云 shader
+#543 Balatro Background Shaders / Balatro 风格的程序化旋涡背景、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#499 Toon Cloud / 纯 2D 卡通云 shader
 
 **边界与注意**
 
