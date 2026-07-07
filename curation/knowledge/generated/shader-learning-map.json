@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T05:06:07.852Z",
+  "generated_at": "2026-07-07T05:08:42.955Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "shader_taxonomy_source": "curation/knowledge/generated/shader-taxonomy.json",
   "total": 1000,
-  "reviewed_count": 600,
-  "reviewed_until_sequence": 600,
+  "reviewed_count": 640,
+  "reviewed_until_sequence": 640,
   "records": [
     {
       "schema_version": 1,
@@ -80335,27 +80335,21 @@
         "lighting-materials",
         "space-energy"
       ],
-      "primary_chapter": "natural.clouds-fog-volume",
-      "primary_chapter_title": "云、雾、烟与体积积分",
+      "primary_chapter": "natural.fire-energy",
+      "primary_chapter_title": "火焰、极光、闪电、等离子与能量线",
       "primary_stage": "natural",
       "primary_stage_title": "自然与能量现象：水、地形、云、火焰、宇宙",
       "secondary_chapters": [
-        "material.reflection-refraction-fresnel",
         "geometry.sdf-primitives-composition",
-        "material.pbr-brdf",
-        "material.postprocess-color",
-        "composition.performance-codegolf"
+        "material.reflection-refraction-fresnel"
       ],
       "secondary_chapter_titles": [
-        "反射、折射、Fresnel 与玻璃/水/晶体",
         "SDF 基元、布尔组合与 Raymarching",
-        "PBR、BRDF、粗糙度与金属度",
-        "Bloom、景深、运动模糊、色调映射与风格化后期",
-        "性能、压缩表达、Code Golf 与 Demoscene 技巧"
+        "反射、折射、Fresnel 与玻璃/水/晶体"
       ],
-      "difficulty": 4,
-      "role": "advanced",
-      "priority": 80,
+      "difficulty": 3,
+      "role": "core",
+      "priority": 88,
       "why_learn": "一个极简霓虹隧道 raymarch shader。它沿弯曲路径飞行，在周期盒状隧道中放置两条发光曲线，用全局光累积和一次反射 march 生成强烈红蓝高光。",
       "key_takeaways": [
         "沿 z 定义路径函数 P(z)，相机和场景中心可共享同一轨迹。",
@@ -80368,9 +80362,9 @@
         "反射/散射概念"
       ],
       "practice_prompts": [
-        "实现 slab 云层",
-        "给云加一次光照采样",
-        "对比固定步长和自适应步长"
+        "做一个体积火焰",
+        "用曲线距离生成电弧",
+        "写一个极光帘幕"
       ],
       "visual_category": "主分类/材质与物体/金属_PBR 材质",
       "technique_paths": [
@@ -80384,7 +80378,7 @@
         "技术实现/运行能力/依赖 Volume 资源"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -80448,7 +80442,10 @@
             "reason": "技术是 2D SDF/线段距离"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "红蓝霓虹隧道",
+          "路径函数、发光曲线距离累积和反射方向二次 march 形成高亮金属隧道"
+        ],
         "summary_excerpt": "一个极简霓虹隧道 raymarch shader。它沿弯曲路径飞行，在周期盒状隧道中放置两条发光曲线，用全局光累积和一次反射 march 生成强烈红蓝高光。"
       }
     },
@@ -80475,22 +80472,18 @@
       "primary_stage": "systems",
       "primary_stage_title": "状态系统：多 Pass、反馈、模拟、音频与交互",
       "secondary_chapters": [
-        "material.postprocess-color",
-        "foundation.hash-random-noise",
-        "material.transparency-sss",
-        "composition.style-illustration",
-        "natural.water-ocean"
+        "composition.remake-demoscene",
+        "systems.shader-app-game-ui",
+        "material.postprocess-color"
       ],
       "secondary_chapter_titles": [
-        "Bloom、景深、运动模糊、色调映射与风格化后期",
-        "Hash、随机、噪声与 fBM",
-        "半透明、次表面散射与有机材质",
-        "风格化插画、海报、笔触与非真实感渲染",
-        "水体与海面"
+        "复刻、致敬、完整 demo 与工程案例",
+        "Shader 内应用、小游戏、GUI 与文字系统",
+        "Bloom、景深、运动模糊、色调映射与风格化后期"
       ],
-      "difficulty": 3,
-      "role": "core",
-      "priority": 89,
+      "difficulty": 5,
+      "role": "reference",
+      "priority": 96,
       "why_learn": "一个完整 GPU synthwave 音画 demo。音频部分在 Common 中手写鼓、bass、pad、lead、riser 和编曲结构；画面部分按乐曲阶段切换 synthwave 网格太阳和跑车场景，并让 kick/snare/arp 控制视觉强度。",
       "key_takeaways": [
         "复杂 Sound pass 可按“基础波形 -> 乐器 -> pattern -> song structure”分层组织。",
@@ -80520,7 +80513,7 @@
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -80584,7 +80577,10 @@
             "reason": "技术是次表面散射"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "完整 GPU synthwave 音画 demo",
+          "Sound pass 按基础波形、乐器、pattern、song structure 分层，画面按 beat 切 synthwave 场景"
+        ],
         "summary_excerpt": "一个完整 GPU synthwave 音画 demo。音频部分在 Common 中手写鼓、bass、pad、lead、riser 和编曲结构；画面部分按乐曲阶段切换 synthwave 网格太阳和跑车场景，并让 kick/snare/arp 控制视觉强度。"
       }
     },
@@ -80604,27 +80600,21 @@
         "lighting-materials",
         "visual-composition"
       ],
-      "primary_chapter": "foundation.hash-random-noise",
-      "primary_chapter_title": "Hash、随机、噪声与 fBM",
-      "primary_stage": "foundation",
-      "primary_stage_title": "基础语言：坐标、形状、随机与读代码",
+      "primary_chapter": "geometry.sdf-primitives-composition",
+      "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
+      "primary_stage": "geometry",
+      "primary_stage_title": "程序几何：射线、SDF、高度场、体素与空间折叠",
       "secondary_chapters": [
-        "geometry.sdf-primitives-composition",
-        "composition.style-illustration",
-        "systems.shader-app-game-ui",
-        "composition.large-scene-organization",
-        "foundation.coordinates-color"
+        "natural.terrain-landscape",
+        "composition.performance-codegolf"
       ],
       "secondary_chapter_titles": [
-        "SDF 基元、布尔组合与 Raymarching",
-        "风格化插画、海报、笔触与非真实感渲染",
-        "Shader 内应用、小游戏、GUI 与文字系统",
-        "大型场景组织、材质 ID、模块化与镜头",
-        "坐标系统、时间驱动与调色"
+        "地形、山谷、沙漠与自然场景",
+        "性能、压缩表达、Code Golf 与 Demoscene 技巧"
       ],
-      "difficulty": 2,
+      "difficulty": 3,
       "role": "core",
-      "priority": 87,
+      "priority": 88,
       "why_learn": "一个分段随机路径隧道 runner。它用菱形截面做洞壁，用多层三角/三角函数噪声破坏表面，再在旋转局部坐标中插入闪烁 cable，形成穿行洞穴的效果。",
       "key_takeaways": [
         "相机和场景同时减去同一个 path，可快速构造弯曲隧道。",
@@ -80632,13 +80622,14 @@
         "用 t==h 判断最近结构，在小型 shader 中可直接区分材质。"
       ],
       "prerequisites": [
-        "会打开 ShaderToy 代码",
-        "理解 fragment shader 每像素执行"
+        "坐标归一化",
+        "基础向量运算",
+        "mask/距离函数"
       ],
       "practice_prompts": [
-        "实现一个 hash 工具函数",
-        "把单层 noise 叠成 fBM",
-        "用噪声驱动颜色、法线或位移"
+        "复刻一组 SDF primitive",
+        "把多个基元组合成一个物件",
+        "给 SDF 场景增加 soft shadow"
       ],
       "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
@@ -80648,7 +80639,7 @@
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -80712,7 +80703,10 @@
             "reason": "文本强调体积云雾"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "分段随机路径隧道",
+          "相机和场景共用 path，菱形洞壁、三角噪声扰动和局部 cable 结构形成 runner 通道"
+        ],
         "summary_excerpt": "一个分段随机路径隧道 runner。它用菱形截面做洞壁，用多层三角/三角函数噪声破坏表面，再在旋转局部坐标中插入闪烁 cable，形成穿行洞穴的效果。"
       }
     },
@@ -80736,27 +80730,23 @@
         "texture-media",
         "visual-composition"
       ],
-      "primary_chapter": "foundation.shaping-2d",
-      "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
-      "primary_stage": "foundation",
-      "primary_stage_title": "基础语言：坐标、形状、随机与读代码",
+      "primary_chapter": "systems.texture-media",
+      "primary_chapter_title": "纹理、Cubemap、视频与外部媒体",
+      "primary_stage": "systems",
+      "primary_stage_title": "状态系统：多 Pass、反馈、模拟、音频与交互",
       "secondary_chapters": [
-        "material.postprocess-color",
-        "foundation.hash-random-noise",
-        "systems.texture-media",
-        "geometry.space-repetition-folding",
-        "material.reflection-refraction-fresnel"
+        "geometry.sdf-primitives-composition",
+        "material.pbr-brdf",
+        "composition.large-scene-organization"
       ],
       "secondary_chapter_titles": [
-        "Bloom、景深、运动模糊、色调映射与风格化后期",
-        "Hash、随机、噪声与 fBM",
-        "纹理、Cubemap、视频与外部媒体",
-        "空间重复、镜像、折叠与分形距离估计",
-        "反射、折射、Fresnel 与玻璃/水/晶体"
+        "SDF 基元、布尔组合与 Raymarching",
+        "PBR、BRDF、粗糙度与金属度",
+        "大型场景组织、材质 ID、模块化与镜头"
       ],
       "difficulty": 5,
-      "role": "capstone",
-      "priority": 84,
+      "role": "reference",
+      "priority": 92,
       "why_learn": "一个环境光驱动的 SDF 折叠玩具。它用 8 个局部 cube transform 表达 fidget cube 的展开动画，用 cubemap pass 预计算柔和光照，再用局部 box mapping 给每个小块着色。",
       "key_takeaways": [
         "多个刚体部件可用全局矩阵数组控制，再在 SDF 中把世界点变回各自局部空间。",
@@ -80765,13 +80755,14 @@
         "snapping 曲线让折叠动画有机械卡点感。"
       ],
       "prerequisites": [
-        "会打开 ShaderToy 代码",
-        "理解 fragment shader 每像素执行"
+        "纹理采样",
+        "Buffer pass",
+        "上一帧反馈"
       ],
       "practice_prompts": [
-        "写 circle/box/segment mask",
-        "做一个分层 2D 海报",
-        "对比硬边和 fwidth 抗锯齿"
+        "用纹理做法线扰动",
+        "用 cubemap 做环境反射",
+        "把纹理当状态表读取"
       ],
       "visual_category": "主分类/抽象与图案/几何阵列",
       "technique_paths": [
@@ -80791,7 +80782,7 @@
         "技术实现/运行能力/本地预览异常待排查"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -80855,7 +80846,10 @@
             "reason": "文本强调噪声/随机"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "cubemap 预积分环境光玩具",
+          "Cubemap pass 预计算 diffuse/specular，主 pass 用 8 个局部 transform 折叠 SDF 小块"
+        ],
         "summary_excerpt": "一个环境光驱动的 SDF 折叠玩具。它用 8 个局部 cube transform 表达 fidget cube 的展开动画，用 cubemap pass 预计算柔和光照，再用局部 box mapping 给每个小块着色。"
       }
     },
@@ -80876,27 +80870,21 @@
         "patterns-geometry",
         "visual-composition"
       ],
-      "primary_chapter": "foundation.coordinates-color",
-      "primary_chapter_title": "坐标系统、时间驱动与调色",
-      "primary_stage": "foundation",
-      "primary_stage_title": "基础语言：坐标、形状、随机与读代码",
+      "primary_chapter": "geometry.space-repetition-folding",
+      "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
+      "primary_stage": "geometry",
+      "primary_stage_title": "程序几何：射线、SDF、高度场、体素与空间折叠",
       "secondary_chapters": [
-        "material.reflection-refraction-fresnel",
-        "geometry.sdf-primitives-composition",
-        "foundation.hash-random-noise",
-        "systems.audio-interaction",
-        "composition.large-scene-organization"
+        "foundation.shaping-2d",
+        "foundation.coordinates-color"
       ],
       "secondary_chapter_titles": [
-        "反射、折射、Fresnel 与玻璃/水/晶体",
-        "SDF 基元、布尔组合与 Raymarching",
-        "Hash、随机、噪声与 fBM",
-        "音频、鼠标、键盘与交互控制",
-        "大型场景组织、材质 ID、模块化与镜头"
+        "2D 形状函数、mask 与抗锯齿",
+        "坐标系统、时间驱动与调色"
       ],
-      "difficulty": 2,
-      "role": "core",
-      "priority": 87,
+      "difficulty": 4,
+      "role": "tutorial",
+      "priority": 92,
       "why_learn": "一个基于圆反演的 Poincare disc 平铺动画。它把点反复反射回中心 polygon，利用反射次数着色，再在局部 polygon 的边弧上绘制随时间运动的矩形图案。",
       "key_takeaways": [
         "双曲平铺可以用“极角重复 + 圆反演”把任意点映射回基域。",
@@ -80905,13 +80893,14 @@
         "在基域绘制点、线、弧后再经反演映射，会自然复制到整个 Poincare disc。"
       ],
       "prerequisites": [
-        "会打开 ShaderToy 代码",
-        "理解 fragment shader 每像素执行"
+        "坐标归一化",
+        "基础向量运算",
+        "mask/距离函数"
       ],
       "practice_prompts": [
-        "复刻一个居中图形",
-        "写一个随时间变化的调色函数",
-        "把画面拆成前景/背景两层"
+        "做一个重复隧道",
+        "写一个 abs-folding 分形",
+        "把分形改成发光体积风格"
       ],
       "visual_category": "主分类/生物与角色/骨骼_动作_程序角色",
       "technique_paths": [
@@ -80924,7 +80913,7 @@
         "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -80988,7 +80977,10 @@
             "reason": "文本强调完整场景组织"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "Poincare disc 圆反演平铺",
+          "极角重复、圆反演/Mobius 反射、反射次数上色和基域图案复制组成双曲 tiling 教程"
+        ],
         "summary_excerpt": "一个基于圆反演的 Poincare disc 平铺动画。它把点反复反射回中心 polygon，利用反射次数着色，再在局部 polygon 的边弧上绘制随时间运动的矩形图案。"
       }
     },
@@ -81013,16 +81005,14 @@
       "primary_stage": "geometry",
       "primary_stage_title": "程序几何：射线、SDF、高度场、体素与空间折叠",
       "secondary_chapters": [
-        "geometry.sdf-primitives-composition",
-        "composition.large-scene-organization"
+        "geometry.sdf-primitives-composition"
       ],
       "secondary_chapter_titles": [
-        "SDF 基元、布尔组合与 Raymarching",
-        "大型场景组织、材质 ID、模块化与镜头"
+        "SDF 基元、布尔组合与 Raymarching"
       ],
-      "difficulty": 4,
-      "role": "advanced",
-      "priority": 78,
+      "difficulty": 3,
+      "role": "tutorial",
+      "priority": 90,
       "why_learn": "一个“按最近 icosahedron 顶点扭曲空间”的 SDF demo。它先用对称折叠判断每个点属于哪个顶点区域，再围绕该顶点方向旋转空间，最后 raymarch 普通 icosahedron，得到多顶点旋涡球。",
       "key_takeaways": [
         "多面体顶点方向可作为局部 twist 轴，构造比全局扭曲更丰富的形变。",
@@ -81047,7 +81037,7 @@
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -81106,7 +81096,10 @@
             "reason": "三维射线 topic"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "icosahedron 顶点局部 twist",
+          "折叠到对称基域后按最近顶点方向扭曲空间，用法线色验证形变连续性"
+        ],
         "summary_excerpt": "一个“按最近 icosahedron 顶点扭曲空间”的 SDF demo。它先用对称折叠判断每个点属于哪个顶点区域，再围绕该顶点方向旋转空间，最后 raymarch 普通 icosahedron，得到多顶点旋涡球。"
       }
     },
@@ -81130,27 +81123,21 @@
         "texture-media",
         "visual-composition"
       ],
-      "primary_chapter": "material.postprocess-color",
-      "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
+      "primary_chapter": "material.reflection-refraction-fresnel",
+      "primary_chapter_title": "反射、折射、Fresnel 与玻璃/水/晶体",
       "primary_stage": "material",
       "primary_stage_title": "材质与画面可信度：光照、透明、PBR 与后处理",
       "secondary_chapters": [
-        "material.reflection-refraction-fresnel",
         "systems.multipass-feedback",
-        "systems.texture-media",
-        "composition.large-scene-organization",
-        "geometry.sdf-primitives-composition"
+        "material.postprocess-color"
       ],
       "secondary_chapter_titles": [
-        "反射、折射、Fresnel 与玻璃/水/晶体",
         "多 Pass 管线、反馈 Buffer 与时间累积",
-        "纹理、Cubemap、视频与外部媒体",
-        "大型场景组织、材质 ID、模块化与镜头",
-        "SDF 基元、布尔组合与 Raymarching"
+        "Bloom、景深、运动模糊、色调映射与风格化后期"
       ],
       "difficulty": 5,
-      "role": "capstone",
-      "priority": 83,
+      "role": "reference",
+      "priority": 95,
       "why_learn": "一个手动 ray stack 的多透明物体实验。它在 Buffer A 中构造反射/折射子光线栈，反向累积颜色和吸收，再由 Image pass 做景深和调色，展示多层玻璃、酒液和高光互相穿透的效果。",
       "key_takeaways": [
         "GLSL 中无法递归时，可以用固定数组模拟 ray tree，再反向合成子 ray。",
@@ -81164,9 +81151,9 @@
         "基础光照"
       ],
       "practice_prompts": [
-        "给场景增加 bloom",
-        "用深度做景深",
-        "实现一个 CRT/scanline 后期"
+        "写一个玻璃球",
+        "给水面加 Fresnel",
+        "做 RGB 色散对比"
       ],
       "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
       "technique_paths": [
@@ -81182,7 +81169,7 @@
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -81246,7 +81233,10 @@
             "reason": "pass 数量 2"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "手动 ray stack 多透明物体",
+          "固定数组模拟反射/折射 ray tree，反向合成子 ray、吸收和景深，展示无递归透明渲染"
+        ],
         "summary_excerpt": "一个手动 ray stack 的多透明物体实验。它在 Buffer A 中构造反射/折射子光线栈，反向累积颜色和吸收，再由 Image pass 做景深和调色，展示多层玻璃、酒液和高光互相穿透的效果。"
       }
     },
@@ -81269,27 +81259,21 @@
         "simulation-fluid",
         "texture-media"
       ],
-      "primary_chapter": "systems.simulation-fluid-particles",
-      "primary_chapter_title": "流体、粒子、反应扩散与元胞自动机",
-      "primary_stage": "systems",
-      "primary_stage_title": "状态系统：多 Pass、反馈、模拟、音频与交互",
+      "primary_chapter": "geometry.ray-setup-intersections",
+      "primary_chapter_title": "相机射线与解析几何求交",
+      "primary_stage": "geometry",
+      "primary_stage_title": "程序几何：射线、SDF、高度场、体素与空间折叠",
       "secondary_chapters": [
-        "geometry.space-repetition-folding",
         "foundation.hash-random-noise",
-        "material.reflection-refraction-fresnel",
-        "geometry.sdf-primitives-composition",
-        "natural.clouds-fog-volume"
+        "natural.fire-energy"
       ],
       "secondary_chapter_titles": [
-        "空间重复、镜像、折叠与分形距离估计",
         "Hash、随机、噪声与 fBM",
-        "反射、折射、Fresnel 与玻璃/水/晶体",
-        "SDF 基元、布尔组合与 Raymarching",
-        "云、雾、烟与体积积分"
+        "火焰、极光、闪电、等离子与能量线"
       ],
-      "difficulty": 5,
-      "role": "capstone",
-      "priority": 85,
+      "difficulty": 3,
+      "role": "case-study",
+      "priority": 88,
       "why_learn": "一个解析球体交点加 procedural 热流纹理的 shader。球体本身用 RSph 命中，表面颜色来自沿 normal 坐标采样的 fractal wind/snow 噪声，背景用红色高光环境增强反射。",
       "key_takeaways": [
         "简单球体不必 raymarch，解析交点更便宜且法线直接可得。",
@@ -81297,14 +81281,14 @@
         "abs(p)/dot(p,p)-c 这类折叠迭代适合制造热流/等离子体纹理。"
       ],
       "prerequisites": [
-        "纹理采样",
-        "Buffer pass",
-        "上一帧反馈"
+        "坐标归一化",
+        "基础向量运算",
+        "mask/距离函数"
       ],
       "practice_prompts": [
-        "写一个 feedback 粒子场",
-        "实现简化流体 advection",
-        "做一个反应扩散图案"
+        "写一个球和平面 ray tracer",
+        "给解析几何加阴影",
+        "把表面坐标传给程序纹理"
       ],
       "visual_category": "主分类/抽象与图案/分形",
       "technique_paths": [
@@ -81323,7 +81307,7 @@
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -81387,7 +81371,10 @@
             "reason": "技术是反射/折射/Fresnel"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "解析球体加热流纹理",
+          "ray-sphere 交点、normal.xy 程序纹理坐标和折叠迭代热流展示解析几何纹理案例"
+        ],
         "summary_excerpt": "一个解析球体交点加 procedural 热流纹理的 shader。球体本身用 RSph 命中，表面颜色来自沿 normal 坐标采样的 fractal wind/snow 噪声，背景用红色高光环境增强反射。"
       }
     },
@@ -81408,27 +81395,21 @@
         "patterns-geometry",
         "visual-composition"
       ],
-      "primary_chapter": "foundation.hash-random-noise",
-      "primary_chapter_title": "Hash、随机、噪声与 fBM",
-      "primary_stage": "foundation",
-      "primary_stage_title": "基础语言：坐标、形状、随机与读代码",
+      "primary_chapter": "material.reflection-refraction-fresnel",
+      "primary_chapter_title": "反射、折射、Fresnel 与玻璃/水/晶体",
+      "primary_stage": "material",
+      "primary_stage_title": "材质与画面可信度：光照、透明、PBR 与后处理",
       "secondary_chapters": [
-        "material.reflection-refraction-fresnel",
         "geometry.sdf-primitives-composition",
-        "composition.style-illustration",
-        "foundation.coordinates-color",
-        "geometry.ray-setup-intersections"
+        "material.pbr-brdf"
       ],
       "secondary_chapter_titles": [
-        "反射、折射、Fresnel 与玻璃/水/晶体",
         "SDF 基元、布尔组合与 Raymarching",
-        "风格化插画、海报、笔触与非真实感渲染",
-        "坐标系统、时间驱动与调色",
-        "相机射线与解析几何求交"
+        "PBR、BRDF、粗糙度与金属度"
       ],
-      "difficulty": 2,
+      "difficulty": 4,
       "role": "core",
-      "priority": 89,
+      "priority": 91,
       "why_learn": "一个折射实验：透明 icosahedron 外壳先折射视线，折射 ray 再命中内部旋转球/盒。背景是发光网格和调色天空，外壳与内部实体都用镜面高光增强玻璃感。",
       "key_takeaways": [
         "外层透明物和内层实体可分两个 SDF/map，先命中外层，再用 refract ray 查询内部。",
@@ -81436,13 +81417,14 @@
         "发光网格背景与折射物体搭配，能清楚显示折射方向变化。"
       ],
       "prerequisites": [
-        "会打开 ShaderToy 代码",
-        "理解 fragment shader 每像素执行"
+        "相机射线",
+        "命中点与法线",
+        "基础光照"
       ],
       "practice_prompts": [
-        "实现一个 hash 工具函数",
-        "把单层 noise 叠成 fBM",
-        "用噪声驱动颜色、法线或位移"
+        "写一个玻璃球",
+        "给水面加 Fresnel",
+        "做 RGB 色散对比"
       ],
       "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
       "technique_paths": [
@@ -81455,7 +81437,7 @@
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -81519,7 +81501,10 @@
             "reason": "文本强调风格化"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "透明 icosahedron 外壳折射实验",
+          "外层多面体 SDF 先折射视线，再追踪内部旋转实体，用发光网格背景验证折射方向"
+        ],
         "summary_excerpt": "一个折射实验：透明 icosahedron 外壳先折射视线，折射 ray 再命中内部旋转球/盒。背景是发光网格和调色天空，外壳与内部实体都用镜面高光增强玻璃感。"
       }
     },
@@ -81543,27 +81528,21 @@
         "texture-media",
         "visual-composition"
       ],
-      "primary_chapter": "foundation.hash-random-noise",
-      "primary_chapter_title": "Hash、随机、噪声与 fBM",
-      "primary_stage": "foundation",
-      "primary_stage_title": "基础语言：坐标、形状、随机与读代码",
+      "primary_chapter": "composition.style-illustration",
+      "primary_chapter_title": "风格化插画、海报、笔触与非真实感渲染",
+      "primary_stage": "composition",
+      "primary_stage_title": "完整作品：风格、工程组织、性能与改写",
       "secondary_chapters": [
-        "material.postprocess-color",
         "foundation.shaping-2d",
-        "geometry.sdf-primitives-composition",
-        "natural.space-planet-nebula",
-        "systems.audio-interaction"
+        "natural.space-planet-nebula"
       ],
       "secondary_chapter_titles": [
-        "Bloom、景深、运动模糊、色调映射与风格化后期",
         "2D 形状函数、mask 与抗锯齿",
-        "SDF 基元、布尔组合与 Raymarching",
-        "星空、星云、行星与宇宙尺度",
-        "音频、鼠标、键盘与交互控制"
+        "星空、星云、行星与宇宙尺度"
       ],
-      "difficulty": 3,
+      "difficulty": 2,
       "role": "core",
-      "priority": 76,
+      "priority": 88,
       "why_learn": "一个纯 2D 月夜冬林 shader。它用倾斜矩形拼松树，用多层正弦地形和 hash 树高堆出森林深度，再叠加月亮、星星和月光雾。",
       "key_takeaways": [
         "2D 树可由几层 skewed box 构成，比贴图更轻。",
@@ -81572,13 +81551,13 @@
         "星星用高幂 hash 值能得到稀疏亮点。"
       ],
       "prerequisites": [
-        "会打开 ShaderToy 代码",
-        "理解 fragment shader 每像素执行"
+        "能读懂主要函数边界",
+        "能定位相机、几何、材质和后处理模块"
       ],
       "practice_prompts": [
-        "实现一个 hash 工具函数",
-        "把单层 noise 叠成 fBM",
-        "用噪声驱动颜色、法线或位移"
+        "做一个程序海报",
+        "把 3D 场景转成卡通描边",
+        "用有限色板重画自然场景"
       ],
       "visual_category": "主分类/宇宙与科幻/星空_星系",
       "technique_paths": [
@@ -81596,7 +81575,7 @@
         "技术实现/运行能力/缺失媒体资源"
       ],
       "preview_capability": "missing-media",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -81660,7 +81639,10 @@
             "reason": "主分类是宇宙/行星"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "2D 月夜冬林",
+          "skewbox 松树、多层 landscape、月亮缺口、星星和前景剪影组成扁平风景插画"
+        ],
         "summary_excerpt": "一个纯 2D 月夜冬林 shader。它用倾斜矩形拼松树，用多层正弦地形和 hash 树高堆出森林深度，再叠加月亮、星星和月光雾。"
       }
     },
@@ -81683,27 +81665,19 @@
         "texture-media",
         "visual-composition"
       ],
-      "primary_chapter": "foundation.coordinates-color",
-      "primary_chapter_title": "坐标系统、时间驱动与调色",
+      "primary_chapter": "foundation.shaping-2d",
+      "primary_chapter_title": "2D 形状函数、mask 与抗锯齿",
       "primary_stage": "foundation",
       "primary_stage_title": "基础语言：坐标、形状、随机与读代码",
       "secondary_chapters": [
-        "systems.simulation-fluid-particles",
-        "composition.style-illustration",
-        "foundation.shaping-2d",
-        "material.reflection-refraction-fresnel",
-        "material.postprocess-color"
+        "composition.style-illustration"
       ],
       "secondary_chapter_titles": [
-        "流体、粒子、反应扩散与元胞自动机",
-        "风格化插画、海报、笔触与非真实感渲染",
-        "2D 形状函数、mask 与抗锯齿",
-        "反射、折射、Fresnel 与玻璃/水/晶体",
-        "Bloom、景深、运动模糊、色调映射与风格化后期"
+        "风格化插画、海报、笔触与非真实感渲染"
       ],
       "difficulty": 2,
-      "role": "core",
-      "priority": 81,
+      "role": "case-study",
+      "priority": 86,
       "why_learn": "一个正弦迭代 warp 的迷幻色场。它不断用当前坐标交叉扰动自身，再把最终坐标映射到 RGB 正弦调色，形成 70 年代熔融海报感。",
       "key_takeaways": [
         "递归式坐标 warp 能用很少代码生成复杂流体纹理。",
@@ -81715,9 +81689,9 @@
         "理解 fragment shader 每像素执行"
       ],
       "practice_prompts": [
-        "复刻一个居中图形",
-        "写一个随时间变化的调色函数",
-        "把画面拆成前景/背景两层"
+        "写 circle/box/segment mask",
+        "做一个分层 2D 海报",
+        "对比硬边和 fwidth 抗锯齿"
       ],
       "visual_category": "主分类/图像后处理/色彩校正_Tone Mapping",
       "technique_paths": [
@@ -81727,7 +81701,7 @@
         "技术实现/状态与模拟/流体模拟"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -81791,7 +81765,10 @@
             "reason": "完整作品 topic"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "正弦迭代 warp 色场",
+          "递归式坐标交叉扰动和 warped coordinate 正弦调色形成迷幻海报式背景"
+        ],
         "summary_excerpt": "一个正弦迭代 warp 的迷幻色场。它不断用当前坐标交叉扰动自身，再把最终坐标映射到 RGB 正弦调色，形成 70 年代熔融海报感。"
       }
     },
@@ -81821,22 +81798,18 @@
       "primary_stage": "natural",
       "primary_stage_title": "自然与能量现象：水、地形、云、火焰、宇宙",
       "secondary_chapters": [
-        "foundation.hash-random-noise",
-        "material.postprocess-color",
-        "systems.audio-interaction",
-        "material.reflection-refraction-fresnel",
-        "geometry.sdf-primitives-composition"
+        "natural.water-ocean",
+        "natural.terrain-landscape",
+        "systems.texture-media"
       ],
       "secondary_chapter_titles": [
-        "Hash、随机、噪声与 fBM",
-        "Bloom、景深、运动模糊、色调映射与风格化后期",
-        "音频、鼠标、键盘与交互控制",
-        "反射、折射、Fresnel 与玻璃/水/晶体",
-        "SDF 基元、布尔组合与 Raymarching"
+        "水体与海面",
+        "地形、山谷、沙漠与自然场景",
+        "纹理、Cubemap、视频与外部媒体"
       ],
-      "difficulty": 5,
-      "role": "capstone",
-      "priority": 78,
+      "difficulty": 4,
+      "role": "core",
+      "priority": 91,
       "why_learn": "一个动态云层明信片风景。它把 2D 云平面、噪声水面反射和 raymarched 山脉组合起来，用太阳散射与雾化调色生成日落湖景。",
       "key_takeaways": [
         "对云层平面根据距离调整 fbm 频率，可以减少“贴在平面上”的感觉。",
@@ -81873,7 +81846,7 @@
         "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -81937,7 +81910,10 @@
             "reason": "交互 topic"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "动态云层明信片风景",
+          "2D 云平面按距离调 fBM、湖面反射、raymarched 山脉和太阳散射组成日落湖景"
+        ],
         "summary_excerpt": "一个动态云层明信片风景。它把 2D 云平面、噪声水面反射和 raymarched 山脉组合起来，用太阳散射与雾化调色生成日落湖景。"
       }
     },
@@ -81966,22 +81942,14 @@
       "primary_stage": "foundation",
       "primary_stage_title": "基础语言：坐标、形状、随机与读代码",
       "secondary_chapters": [
-        "geometry.space-repetition-folding",
-        "natural.clouds-fog-volume",
-        "systems.shader-app-game-ui",
-        "foundation.shaping-2d",
-        "composition.large-scene-organization"
+        "foundation.reading-debugging"
       ],
       "secondary_chapter_titles": [
-        "空间重复、镜像、折叠与分形距离估计",
-        "云、雾、烟与体积积分",
-        "Shader 内应用、小游戏、GUI 与文字系统",
-        "2D 形状函数、mask 与抗锯齿",
-        "大型场景组织、材质 ID、模块化与镜头"
+        "读 ShaderToy 工程、拆函数与调试"
       ],
-      "difficulty": 2,
-      "role": "core",
-      "priority": 86,
+      "difficulty": 1,
+      "role": "tutorial",
+      "priority": 96,
       "why_learn": "这是一个 2D value noise 教学 shader：左边展示单层 value noise 的块状插值结果，右边展示相同噪声函数经过 4 层 fBM 后的自然纹理效果。代码短、依赖少，特别适合学习程序噪声从格点 hash 到平滑插值再到多尺度叠加的完整路径。",
       "key_takeaways": [
         "用 floor / fract 把连续 UV 分解成格点坐标和单元内局部坐标。",
@@ -82010,7 +81978,7 @@
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -82074,7 +82042,10 @@
             "reason": "主分类是 UI/游戏/教学"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "2D value noise 教学",
+          "floor/fract、格点 hash、cubic/quintic 插值和左右分屏 fBM 对照构成噪声入门核心"
+        ],
         "summary_excerpt": "这是一个 2D value noise 教学 shader：左边展示单层 value noise 的块状插值结果，右边展示相同噪声函数经过 4 层 fBM 后的自然纹理效果。代码短、依赖少，特别适合学习程序噪声从格点 hash 到平滑插值再到多尺度叠加的完整路径。"
       }
     },
@@ -82103,22 +82074,18 @@
       "primary_stage": "geometry",
       "primary_stage_title": "程序几何：射线、SDF、高度场、体素与空间折叠",
       "secondary_chapters": [
-        "material.postprocess-color",
-        "material.reflection-refraction-fresnel",
+        "natural.fire-energy",
         "systems.texture-media",
-        "geometry.sdf-primitives-composition",
-        "systems.simulation-fluid-particles"
+        "material.reflection-refraction-fresnel"
       ],
       "secondary_chapter_titles": [
-        "Bloom、景深、运动模糊、色调映射与风格化后期",
-        "反射、折射、Fresnel 与玻璃/水/晶体",
+        "火焰、极光、闪电、等离子与能量线",
         "纹理、Cubemap、视频与外部媒体",
-        "SDF 基元、布尔组合与 Raymarching",
-        "流体、粒子、反应扩散与元胞自动机"
+        "反射、折射、Fresnel 与玻璃/水/晶体"
       ],
-      "difficulty": 5,
-      "role": "capstone",
-      "priority": 77,
+      "difficulty": 4,
+      "role": "core",
+      "priority": 90,
       "why_learn": "Larval 是一个 KIFS 外星分形发光体。它用折叠迭代生成软膜状三维结构，用 orbit trap 值驱动内部橙色亮点和发光，再用 cubemap 反射制造冷色环境包围感。适合学习分形折叠、低步数 raymarch、轮廓 glow 和环境反射调色。",
       "key_takeaways": [
         "KIFS 形体可以用 abs -> scale -> offset -> rotate 的短循环快速搭出复杂有机结构。",
@@ -82154,7 +82121,7 @@
         "技术实现/状态与模拟/流体模拟"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -82218,7 +82185,10 @@
             "reason": "技术是纹理/媒体输入"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "KIFS 外星分形发光体",
+          "abs/scale/offset/rotate 折叠、orbit trap 内部亮点、distance/t 外轮廓 glow 和 cubemap 反射"
+        ],
         "summary_excerpt": "Larval 是一个 KIFS 外星分形发光体。它用折叠迭代生成软膜状三维结构，用 orbit trap 值驱动内部橙色亮点和发光，再用 cubemap 反射制造冷色环境包围感。适合学习分形折叠、低步数 raymarch、轮廓 glow 和环境反射调色。"
       }
     },
@@ -82244,27 +82214,23 @@
         "optimization-code-golf",
         "visual-composition"
       ],
-      "primary_chapter": "foundation.hash-random-noise",
-      "primary_chapter_title": "Hash、随机、噪声与 fBM",
-      "primary_stage": "foundation",
-      "primary_stage_title": "基础语言：坐标、形状、随机与读代码",
+      "primary_chapter": "material.transparency-sss",
+      "primary_chapter_title": "半透明、次表面散射与有机材质",
+      "primary_stage": "material",
+      "primary_stage_title": "材质与画面可信度：光照、透明、PBR 与后处理",
       "secondary_chapters": [
-        "systems.audio-interaction",
-        "material.transparency-sss",
+        "geometry.sdf-primitives-composition",
         "systems.multipass-feedback",
-        "material.reflection-refraction-fresnel",
-        "geometry.sdf-primitives-composition"
+        "composition.large-scene-organization"
       ],
       "secondary_chapter_titles": [
-        "音频、鼠标、键盘与交互控制",
-        "半透明、次表面散射与有机材质",
+        "SDF 基元、布尔组合与 Raymarching",
         "多 Pass 管线、反馈 Buffer 与时间累积",
-        "反射、折射、Fresnel 与玻璃/水/晶体",
-        "SDF 基元、布尔组合与 Raymarching"
+        "大型场景组织、材质 ID、模块化与镜头"
       ],
       "difficulty": 5,
-      "role": "capstone",
-      "priority": 71,
+      "role": "reference",
+      "priority": 93,
       "why_learn": "胎儿羊膜 SDF 有机体 shader。它用软并集胶囊和球体搭出胎儿、四肢、五官和脐带，再用球形边界、折射式射线弯曲、AO、Fresnel 和简化次表面散射塑造子宫中的半透明红光。适合学习复杂 SDF 角色拆件、包围体优化和廉价 SSS。",
       "key_takeaways": [
         "复杂生物体可以拆成头、躯干、四肢、附属物等 SDF 模块，再用 smin 软连接。",
@@ -82273,13 +82239,14 @@
         "球壳相交后弯曲 ray direction，可以廉价模拟液体/膜内折射感。"
       ],
       "prerequisites": [
-        "会打开 ShaderToy 代码",
-        "理解 fragment shader 每像素执行"
+        "相机射线",
+        "命中点与法线",
+        "基础光照"
       ],
       "practice_prompts": [
-        "实现一个 hash 工具函数",
-        "把单层 noise 叠成 fBM",
-        "用噪声驱动颜色、法线或位移"
+        "给薄物体加透光",
+        "实现一个简单 thickness map",
+        "做一组皮肤/蜡/黏液材质对比"
       ],
       "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "technique_paths": [
@@ -82300,7 +82267,7 @@
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "missing-media",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -82364,7 +82331,10 @@
             "reason": "文本强调半透明/SSS"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "胎儿羊膜有机体 SDF",
+          "复杂角色拆件、包围体优化、球壳折射、Fresnel 和沿视线推进查距的廉价 SSS"
+        ],
         "summary_excerpt": "胎儿羊膜 SDF 有机体 shader。它用软并集胶囊和球体搭出胎儿、四肢、五官和脐带，再用球形边界、折射式射线弯曲、AO、Fresnel 和简化次表面散射塑造子宫中的半透明红光。适合学习复杂 SDF 角色拆件、包围体优化和廉价 SSS。"
       }
     },
@@ -82389,27 +82359,23 @@
         "texture-media",
         "visual-composition"
       ],
-      "primary_chapter": "systems.multipass-feedback",
-      "primary_chapter_title": "多 Pass 管线、反馈 Buffer 与时间累积",
+      "primary_chapter": "systems.audio-interaction",
+      "primary_chapter_title": "音频、鼠标、键盘与交互控制",
       "primary_stage": "systems",
       "primary_stage_title": "状态系统：多 Pass、反馈、模拟、音频与交互",
       "secondary_chapters": [
+        "systems.multipass-feedback",
         "systems.simulation-fluid-particles",
-        "foundation.hash-random-noise",
-        "natural.clouds-fog-volume",
-        "systems.audio-interaction",
         "material.postprocess-color"
       ],
       "secondary_chapter_titles": [
+        "多 Pass 管线、反馈 Buffer 与时间累积",
         "流体、粒子、反应扩散与元胞自动机",
-        "Hash、随机、噪声与 fBM",
-        "云、雾、烟与体积积分",
-        "音频、鼠标、键盘与交互控制",
         "Bloom、景深、运动模糊、色调映射与风格化后期"
       ],
-      "difficulty": 5,
-      "role": "capstone",
-      "priority": 73,
+      "difficulty": 4,
+      "role": "reference",
+      "priority": 93,
       "why_learn": "Homecomputer 是一个 SoundCloud 音乐可视化 shader。它把音频频谱先滤波成稳定控制信号，再用多 buffer 保存粒子速度和位置，最后用反馈拖尾与 CRT 后处理形成浅色电子屏幕上的青绿色粒子轨迹。适合学习音频纹理预处理、GPU 粒子状态存储和 feedback trail。",
       "key_takeaways": [
         "音频不要直接驱动画面，先在 buffer 中做低通或频段求和，视觉会稳定很多。",
@@ -82423,9 +82389,9 @@
         "上一帧反馈"
       ],
       "practice_prompts": [
-        "做一个拖尾反馈",
-        "把场景和后期拆成两个 pass",
-        "写一个简单 TAA/累积 buffer"
+        "用音量控制颜色",
+        "用鼠标注入流体",
+        "用键盘切换调试视图"
       ],
       "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
@@ -82443,7 +82409,7 @@
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "missing-media",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -82507,7 +82473,10 @@
             "reason": "文本强调噪声/随机"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "SoundCloud 音乐粒子可视化",
+          "音频频谱低通预处理、buffer 状态表粒子、子步绘制拖尾和 CRT 后期组成稳定音乐视觉"
+        ],
         "summary_excerpt": "Homecomputer 是一个 SoundCloud 音乐可视化 shader。它把音频频谱先滤波成稳定控制信号，再用多 buffer 保存粒子速度和位置，最后用反馈拖尾与 CRT 后处理形成浅色电子屏幕上的青绿色粒子轨迹。适合学习音频纹理预处理、GPU 粒子状态存储和 feedback trail。"
       }
     },
@@ -82540,21 +82509,15 @@
       "primary_stage_title": "程序几何：射线、SDF、高度场、体素与空间折叠",
       "secondary_chapters": [
         "foundation.shaping-2d",
-        "natural.clouds-fog-volume",
-        "geometry.sdf-primitives-composition",
-        "composition.performance-codegolf",
-        "natural.terrain-landscape"
+        "composition.style-illustration"
       ],
       "secondary_chapter_titles": [
         "2D 形状函数、mask 与抗锯齿",
-        "云、雾、烟与体积积分",
-        "SDF 基元、布尔组合与 Raymarching",
-        "性能、压缩表达、Code Golf 与 Demoscene 技巧",
-        "地形、山谷、沙漠与自然场景"
+        "风格化插画、海报、笔触与非真实感渲染"
       ],
-      "difficulty": 4,
-      "role": "advanced",
-      "priority": 76,
+      "difficulty": 3,
+      "role": "tutorial",
+      "priority": 92,
       "why_learn": "Lindenmayer Systems 是一个 2D L-system 分形树 shader。它用路径编码遍历分支规则，用旋转/平移矩阵把采样点映射到每一级枝条局部空间，再以 capped cylinder 距离场画出树干和枝条。适合学习 L-system、IFS 路径展开、2D SDF 图形和风吹枝条动画。",
       "key_takeaways": [
         "用整数路径编号替代递归，可以在 GLSL 固定循环里遍历 L-system 分支。",
@@ -82584,7 +82547,7 @@
         "技术实现/运行能力/依赖 Volume 资源"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -82648,7 +82611,10 @@
             "reason": "Raymarching/SDF topic"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "2D L-system 分形树",
+          "用整数路径编号遍历文法分支，矩阵反向变换到局部枝条并用 capped cylinder SDF 绘制"
+        ],
         "summary_excerpt": "Lindenmayer Systems 是一个 2D L-system 分形树 shader。它用路径编码遍历分支规则，用旋转/平移矩阵把采样点映射到每一级枝条局部空间，再以 capped cylinder 距离场画出树干和枝条。适合学习 L-system、IFS 路径展开、2D SDF 图形和风吹枝条动画。"
       }
     },
@@ -82674,27 +82640,21 @@
         "optimization-code-golf",
         "visual-composition"
       ],
-      "primary_chapter": "systems.multipass-feedback",
-      "primary_chapter_title": "多 Pass 管线、反馈 Buffer 与时间累积",
-      "primary_stage": "systems",
-      "primary_stage_title": "状态系统：多 Pass、反馈、模拟、音频与交互",
+      "primary_chapter": "material.postprocess-color",
+      "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
+      "primary_stage": "material",
+      "primary_stage_title": "材质与画面可信度：光照、透明、PBR 与后处理",
       "secondary_chapters": [
-        "material.postprocess-color",
-        "geometry.space-repetition-folding",
-        "geometry.sdf-primitives-composition",
-        "composition.performance-codegolf",
+        "systems.multipass-feedback",
         "systems.texture-media"
       ],
       "secondary_chapter_titles": [
-        "Bloom、景深、运动模糊、色调映射与风格化后期",
-        "空间重复、镜像、折叠与分形距离估计",
-        "SDF 基元、布尔组合与 Raymarching",
-        "性能、压缩表达、Code Golf 与 Demoscene 技巧",
+        "多 Pass 管线、反馈 Buffer 与时间累积",
         "纹理、Cubemap、视频与外部媒体"
       ],
-      "difficulty": 5,
-      "role": "capstone",
-      "priority": 80,
+      "difficulty": 2,
+      "role": "tutorial",
+      "priority": 95,
       "why_learn": "One Sample Blur 是一个利用硬件双线性过滤做 2x2 box blur 的教学 shader。它把采样点放在 texel 角点，让一次 texture sample 等价于四个邻居的平均，并通过 feedback buffer 重复应用 blur。当前本地 viewer 截图未能正确表现预期画面，但源码路径清楚，适合学习低采样数后处理和 bu…",
       "key_takeaways": [
         "采样 texel 角点可以借助 bilinear filtering 免费得到 2x2 平均。",
@@ -82703,14 +82663,14 @@
         "Image pass 只做最终显示，便于把调试重点集中到 Buffer pass。"
       ],
       "prerequisites": [
-        "纹理采样",
-        "Buffer pass",
-        "上一帧反馈"
+        "相机射线",
+        "命中点与法线",
+        "基础光照"
       ],
       "practice_prompts": [
-        "做一个拖尾反馈",
-        "把场景和后期拆成两个 pass",
-        "写一个简单 TAA/累积 buffer"
+        "给场景增加 bloom",
+        "用深度做景深",
+        "实现一个 CRT/scanline 后期"
       ],
       "visual_category": "主分类/图像后处理/模糊_景深_散景",
       "technique_paths": [
@@ -82725,7 +82685,7 @@
         "技术实现/状态与模拟/时间累积"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -82789,7 +82749,10 @@
             "reason": "重复几何 topic"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "One Sample Blur 教学",
+          "采样 texel 角点利用双线性过滤免费得到 2x2 平均，再通过 feedback 重复扩散 blur"
+        ],
         "summary_excerpt": "One Sample Blur 是一个利用硬件双线性过滤做 2x2 box blur 的教学 shader。它把采样点放在 texel 角点，让一次 texture sample 等价于四个邻居的平均，并通过 feedback buffer 重复应用 blur。当前本地 viewer 截图未能正确表现预期画面，但源码路径清楚，适合学习低采样数后处理和 buffer 反馈。"
       }
     },
@@ -82814,27 +82777,23 @@
         "interaction-game-ui",
         "visual-composition"
       ],
-      "primary_chapter": "foundation.hash-random-noise",
-      "primary_chapter_title": "Hash、随机、噪声与 fBM",
-      "primary_stage": "foundation",
-      "primary_stage_title": "基础语言：坐标、形状、随机与读代码",
+      "primary_chapter": "composition.large-scene-organization",
+      "primary_chapter_title": "大型场景组织、材质 ID、模块化与镜头",
+      "primary_stage": "composition",
+      "primary_stage_title": "完整作品：风格、工程组织、性能与改写",
       "secondary_chapters": [
-        "natural.clouds-fog-volume",
-        "material.pbr-brdf",
-        "material.reflection-refraction-fresnel",
-        "geometry.sdf-primitives-composition",
-        "composition.large-scene-organization"
+        "geometry.voxel-grid",
+        "geometry.ray-setup-intersections",
+        "material.pbr-brdf"
       ],
       "secondary_chapter_titles": [
-        "云、雾、烟与体积积分",
-        "PBR、BRDF、粗糙度与金属度",
-        "反射、折射、Fresnel 与玻璃/水/晶体",
-        "SDF 基元、布尔组合与 Raymarching",
-        "大型场景组织、材质 ID、模块化与镜头"
+        "体素、网格遍历与离散空间",
+        "相机射线与解析几何求交",
+        "PBR、BRDF、粗糙度与金属度"
       ],
-      "difficulty": 4,
-      "role": "advanced",
-      "priority": 75,
+      "difficulty": 5,
+      "role": "capstone",
+      "priority": 96,
       "why_learn": "Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把城市拆成规则网格 DDA、建筑包围盒 raytrace、建筑内部 SDF、全局高速路 SDF、手写天空和多机位调度，最终在一个 Image pass 里形成可持续飞行的日本都市 cine shader。适合学习大型 shader 的空间加速、场景分层和程序化道路/…",
       "key_takeaways": [
         "大型城市不适合全场景蛮力 raymarch，可以先用 DDA 定位 cell，再对局部包围盒和局部 SDF 求交。",
@@ -82843,13 +82802,13 @@
         "多 camera 时间段能把同一程序场景包装成 cine shader，方便展示尺度和细节。"
       ],
       "prerequisites": [
-        "会打开 ShaderToy 代码",
-        "理解 fragment shader 每像素执行"
+        "能读懂主要函数边界",
+        "能定位相机、几何、材质和后处理模块"
       ],
       "practice_prompts": [
-        "实现一个 hash 工具函数",
-        "把单层 noise 叠成 fBM",
-        "用噪声驱动颜色、法线或位移"
+        "给一个大型 shader 画模块图",
+        "把材质 ID 改成调试色",
+        "抽出相机路径模板"
       ],
       "visual_category": "主分类/材质与物体/建筑_城市_室内",
       "technique_paths": [
@@ -82869,7 +82828,7 @@
         "技术实现/运行能力/依赖键盘_鼠标交互"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -82933,7 +82892,10 @@
             "reason": "文本强调光学透明"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "大型程序化都市高速 cine shader",
+          "城市 DDA、建筑包围盒 raytrace、局部 SDF、高速路距离、surfaceColor 和多机位调度构成超大场景工程"
+        ],
         "summary_excerpt": "Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把城市拆成规则网格 DDA、建筑包围盒 raytrace、建筑内部 SDF、全局高速路 SDF、手写天空和多机位调度，最终在一个 Image pass 里形成可持续飞行的日本都市 cine shader。适合学习大型 shader 的空间加速、场景分层和程序化道路/建筑材质。"
       }
     },
@@ -82957,27 +82919,23 @@
         "texture-media",
         "visual-composition"
       ],
-      "primary_chapter": "systems.multipass-feedback",
-      "primary_chapter_title": "多 Pass 管线、反馈 Buffer 与时间累积",
-      "primary_stage": "systems",
-      "primary_stage_title": "状态系统：多 Pass、反馈、模拟、音频与交互",
+      "primary_chapter": "material.normals-shadows-ao",
+      "primary_chapter_title": "法线、阴影、AO 与基础光照",
+      "primary_stage": "material",
+      "primary_stage_title": "材质与画面可信度：光照、透明、PBR 与后处理",
       "secondary_chapters": [
+        "systems.multipass-feedback",
         "material.postprocess-color",
-        "composition.large-scene-organization",
-        "material.pbr-brdf",
-        "material.reflection-refraction-fresnel",
-        "geometry.sdf-primitives-composition"
+        "geometry.ray-setup-intersections"
       ],
       "secondary_chapter_titles": [
+        "多 Pass 管线、反馈 Buffer 与时间累积",
         "Bloom、景深、运动模糊、色调映射与风格化后期",
-        "大型场景组织、材质 ID、模块化与镜头",
-        "PBR、BRDF、粗糙度与金属度",
-        "反射、折射、Fresnel 与玻璃/水/晶体",
-        "SDF 基元、布尔组合与 Raymarching"
+        "相机射线与解析几何求交"
       ],
       "difficulty": 5,
-      "role": "capstone",
-      "priority": 86,
+      "role": "reference",
+      "priority": 93,
       "why_learn": "Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析球体/盒体求交、程序化 emissive 方格、多跳粗糙反射和 temporal accumulation 生成彩色全局光照，再用深度场景深和硬件 bloom 做最终镜头感。适合学习小场景 path tracing、发光材质传播和 buffer 后处理分工。",
       "key_takeaways": [
         "简单场景可以用解析求交替代 SDF march，把预算留给多采样和多 bounce。",
@@ -82986,14 +82944,14 @@
         "alpha 通道存线性距离，后处理阶段就能做景深。"
       ],
       "prerequisites": [
-        "纹理采样",
-        "Buffer pass",
-        "上一帧反馈"
+        "相机射线",
+        "命中点与法线",
+        "基础光照"
       ],
       "practice_prompts": [
-        "做一个拖尾反馈",
-        "把场景和后期拆成两个 pass",
-        "写一个简单 TAA/累积 buffer"
+        "给 SDF 物体加三点光",
+        "比较硬阴影和软阴影",
+        "写一个 AO 近似"
       ],
       "visual_category": "主分类/材质与物体/建筑_城市_室内",
       "technique_paths": [
@@ -83013,7 +82971,7 @@
         "技术实现/状态与模拟/时间累积"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -83077,7 +83035,10 @@
             "reason": "路径追踪工程 topic"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "实时伪路径追踪滚动球",
+          "解析求交、emissive 方格、多跳粗糙反射、temporal accumulation、景深和 bloom 组成小场景 GI"
+        ],
         "summary_excerpt": "Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析球体/盒体求交、程序化 emissive 方格、多跳粗糙反射和 temporal accumulation 生成彩色全局光照，再用深度场景深和硬件 bloom 做最终镜头感。适合学习小场景 path tracing、发光材质传播和 buffer 后处理分工。"
       }
     },
@@ -83103,27 +83064,23 @@
         "interaction-game-ui",
         "texture-media"
       ],
-      "primary_chapter": "systems.multipass-feedback",
-      "primary_chapter_title": "多 Pass 管线、反馈 Buffer 与时间累积",
+      "primary_chapter": "systems.simulation-fluid-particles",
+      "primary_chapter_title": "流体、粒子、反应扩散与元胞自动机",
       "primary_stage": "systems",
       "primary_stage_title": "状态系统：多 Pass、反馈、模拟、音频与交互",
       "secondary_chapters": [
-        "systems.simulation-fluid-particles",
-        "systems.audio-interaction",
+        "systems.multipass-feedback",
         "material.reflection-refraction-fresnel",
-        "natural.clouds-fog-volume",
-        "material.pbr-brdf"
+        "geometry.voxel-grid"
       ],
       "secondary_chapter_titles": [
-        "流体、粒子、反应扩散与元胞自动机",
-        "音频、鼠标、键盘与交互控制",
+        "多 Pass 管线、反馈 Buffer 与时间累积",
         "反射、折射、Fresnel 与玻璃/水/晶体",
-        "云、雾、烟与体积积分",
-        "PBR、BRDF、粗糙度与金属度"
+        "体素、网格遍历与离散空间"
       ],
       "difficulty": 5,
-      "role": "capstone",
-      "priority": 79,
+      "role": "reference",
+      "priority": 96,
       "why_learn": "SPH 粒子各向异性液体重建 shader。它用多 buffer 保存粒子、密度、力和协方差，把每个粒子重建成沿局部协方差拉伸的椭球，再通过密度法线、折射、吸收和 cubemap 反射得到透明液体表面。",
       "key_takeaways": [
         "3D 模拟可以切片存进 2D buffer，用坐标映射函数统一读写。",
@@ -83137,9 +83094,9 @@
         "上一帧反馈"
       ],
       "practice_prompts": [
-        "做一个拖尾反馈",
-        "把场景和后期拆成两个 pass",
-        "写一个简单 TAA/累积 buffer"
+        "写一个 feedback 粒子场",
+        "实现简化流体 advection",
+        "做一个反应扩散图案"
       ],
       "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
       "technique_paths": [
@@ -83160,7 +83117,7 @@
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "visual-only",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -83224,7 +83181,10 @@
             "reason": "技术是音频/输入交互"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "SPH 粒子各向异性液体重建",
+          "多 buffer 粒子/密度/力/协方差，体素切片存储和椭球 surface reconstruction 组成高级液体管线"
+        ],
         "summary_excerpt": "SPH 粒子各向异性液体重建 shader。它用多 buffer 保存粒子、密度、力和协方差，把每个粒子重建成沿局部协方差拉伸的椭球，再通过密度法线、折射、吸收和 cubemap 反射得到透明液体表面。"
       }
     },
@@ -83248,27 +83208,21 @@
         "optimization-code-golf",
         "visual-composition"
       ],
-      "primary_chapter": "systems.simulation-fluid-particles",
-      "primary_chapter_title": "流体、粒子、反应扩散与元胞自动机",
-      "primary_stage": "systems",
-      "primary_stage_title": "状态系统：多 Pass、反馈、模拟、音频与交互",
+      "primary_chapter": "composition.performance-codegolf",
+      "primary_chapter_title": "性能、压缩表达、Code Golf 与 Demoscene 技巧",
+      "primary_stage": "composition",
+      "primary_stage_title": "完整作品：风格、工程组织、性能与改写",
       "secondary_chapters": [
-        "foundation.hash-random-noise",
-        "foundation.coordinates-color",
-        "systems.multipass-feedback",
-        "composition.performance-codegolf",
-        "natural.clouds-fog-volume"
+        "natural.fire-energy",
+        "foundation.shaping-2d"
       ],
       "secondary_chapter_titles": [
-        "Hash、随机、噪声与 fBM",
-        "坐标系统、时间驱动与调色",
-        "多 Pass 管线、反馈 Buffer 与时间累积",
-        "性能、压缩表达、Code Golf 与 Demoscene 技巧",
-        "云、雾、烟与体积积分"
+        "火焰、极光、闪电、等离子与能量线",
+        "2D 形状函数、mask 与抗锯齿"
       ],
-      "difficulty": 3,
-      "role": "core",
-      "priority": 91,
+      "difficulty": 1,
+      "role": "case-study",
+      "priority": 86,
       "why_learn": "Plasma [238] 是一个短代码 plasma 能量球案例。它用中心化坐标、球形深度权重、8 次三角函数反馈迭代和 tanh/exp 调色，在单 pass 中生成红蓝双色的流动亮带。适合作为“少量代码生成强风格抽象能量效果”的学习样本。",
       "key_takeaways": [
         "用 dot(p,p) 构造径向权重，可以快速得到球形或环形的视觉约束。",
@@ -83277,14 +83231,13 @@
         "tanh 适合压缩高动态范围，让短代码产生类似 tone mapping 的柔和高光。"
       ],
       "prerequisites": [
-        "纹理采样",
-        "Buffer pass",
-        "上一帧反馈"
+        "能读懂主要函数边界",
+        "能定位相机、几何、材质和后处理模块"
       ],
       "practice_prompts": [
-        "写一个 feedback 粒子场",
-        "实现简化流体 advection",
-        "做一个反应扩散图案"
+        "把一个效果转写成可读版",
+        "比较快版和高质量版",
+        "记录一个可复用近似"
       ],
       "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
@@ -83298,7 +83251,7 @@
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -83362,7 +83315,10 @@
             "reason": "性能/短代码 topic"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "238 字符 plasma 能量球",
+          "径向权重、三角函数反馈迭代、abs(f.x-f.y) 能量脊和 tanh/exp 调色构成短代码 plasma"
+        ],
         "summary_excerpt": "Plasma [238] 是一个短代码 plasma 能量球案例。它用中心化坐标、球形深度权重、8 次三角函数反馈迭代和 tanh/exp 调色，在单 pass 中生成红蓝双色的流动亮带。适合作为“少量代码生成强风格抽象能量效果”的学习样本。"
       }
     },
@@ -83390,27 +83346,23 @@
         "interaction-game-ui",
         "texture-media"
       ],
-      "primary_chapter": "foundation.hash-random-noise",
-      "primary_chapter_title": "Hash、随机、噪声与 fBM",
-      "primary_stage": "foundation",
-      "primary_stage_title": "基础语言：坐标、形状、随机与读代码",
+      "primary_chapter": "natural.water-ocean",
+      "primary_chapter_title": "水体与海面",
+      "primary_stage": "natural",
+      "primary_stage_title": "自然与能量现象：水、地形、云、火焰、宇宙",
       "secondary_chapters": [
-        "natural.clouds-fog-volume",
+        "material.reflection-refraction-fresnel",
         "systems.multipass-feedback",
-        "systems.audio-interaction",
-        "systems.simulation-fluid-particles",
-        "material.pbr-brdf"
+        "systems.shader-app-game-ui"
       ],
       "secondary_chapter_titles": [
-        "云、雾、烟与体积积分",
+        "反射、折射、Fresnel 与玻璃/水/晶体",
         "多 Pass 管线、反馈 Buffer 与时间累积",
-        "音频、鼠标、键盘与交互控制",
-        "流体、粒子、反应扩散与元胞自动机",
-        "PBR、BRDF、粗糙度与金属度"
+        "Shader 内应用、小游戏、GUI 与文字系统"
       ],
       "difficulty": 5,
-      "role": "capstone",
-      "priority": 79,
+      "role": "reference",
+      "priority": 95,
       "why_learn": "Moana Water Shader 是一个可交互的体积水体 shader。它用 SDF 水面入口、折射路径、Beer-Lambert 吸收、白浪泡沫、湿沙反射和云层天空组合出浅海泻湖效果，适合学习透明水体的完整渲染链路。",
       "key_takeaways": [
         "把水体参数写进 buffer 像素，可以在纯 shader 环境里做持久化交互。",
@@ -83419,13 +83371,14 @@
         "靠近岸边的 white water 可以由高度差、Voronoi 和噪声共同驱动。"
       ],
       "prerequisites": [
-        "会打开 ShaderToy 代码",
-        "理解 fragment shader 每像素执行"
+        "噪声/fBM",
+        "基础 raymarch",
+        "反射/散射概念"
       ],
       "practice_prompts": [
-        "实现一个 hash 工具函数",
-        "把单层 noise 叠成 fBM",
-        "用噪声驱动颜色、法线或位移"
+        "复刻无限海面",
+        "做一个雨窗折射层",
+        "比较正弦波和噪声波"
       ],
       "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
       "technique_paths": [
@@ -83447,7 +83400,7 @@
         "技术实现/状态与模拟/多 Pass 管线"
       ],
       "preview_capability": "visual-only",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -83511,7 +83464,10 @@
             "reason": "文本强调多 pass/反馈"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "Moana 可交互体积水体",
+          "buffer 参数持久化、水体 SDF 入口、折射路径、Beer-Lambert 吸收、white water 和湿沙反射构成完整透明水链路"
+        ],
         "summary_excerpt": "Moana Water Shader 是一个可交互的体积水体 shader。它用 SDF 水面入口、折射路径、Beer-Lambert 吸收、白浪泡沫、湿沙反射和云层天空组合出浅海泻湖效果，适合学习透明水体的完整渲染链路。"
       }
     },
@@ -83541,27 +83497,23 @@
         "optimization-code-golf",
         "visual-composition"
       ],
-      "primary_chapter": "systems.audio-interaction",
-      "primary_chapter_title": "音频、鼠标、键盘与交互控制",
-      "primary_stage": "systems",
-      "primary_stage_title": "状态系统：多 Pass、反馈、模拟、音频与交互",
+      "primary_chapter": "natural.water-ocean",
+      "primary_chapter_title": "水体与海面",
+      "primary_stage": "natural",
+      "primary_stage_title": "自然与能量现象：水、地形、云、火焰、宇宙",
       "secondary_chapters": [
+        "natural.terrain-landscape",
         "systems.multipass-feedback",
-        "material.postprocess-color",
-        "systems.simulation-fluid-particles",
-        "foundation.hash-random-noise",
-        "natural.clouds-fog-volume"
+        "systems.shader-app-game-ui"
       ],
       "secondary_chapter_titles": [
+        "地形、山谷、沙漠与自然场景",
         "多 Pass 管线、反馈 Buffer 与时间累积",
-        "Bloom、景深、运动模糊、色调映射与风格化后期",
-        "流体、粒子、反应扩散与元胞自动机",
-        "Hash、随机、噪声与 fBM",
-        "云、雾、烟与体积积分"
+        "Shader 内应用、小游戏、GUI 与文字系统"
       ],
       "difficulty": 5,
-      "role": "capstone",
-      "priority": 73,
+      "role": "reference",
+      "priority": 95,
       "why_learn": "Castaway 是一个海滩与浅海完整场景 shader。它把相机状态、程序地形、岸线波、透明海水、泡沫、湿沙、云层天空和景深后处理拆到多个 pass 中，形成可游走的海岸线演示。适合学习自然场景组织、海水折射和互动相机 buffer 状态。",
       "key_takeaways": [
         "状态 buffer 只写少量像素即可保存相机、自动漫游和交互控制。",
@@ -83570,14 +83522,14 @@
         "湿沙反射可由上一时刻水位高度估算，做出浪退后的高光。"
       ],
       "prerequisites": [
-        "纹理采样",
-        "Buffer pass",
-        "上一帧反馈"
+        "噪声/fBM",
+        "基础 raymarch",
+        "反射/散射概念"
       ],
       "practice_prompts": [
-        "用音量控制颜色",
-        "用鼠标注入流体",
-        "用键盘切换调试视图"
+        "复刻无限海面",
+        "做一个雨窗折射层",
+        "比较正弦波和噪声波"
       ],
       "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
@@ -83600,7 +83552,7 @@
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "missing-media",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -83664,7 +83616,10 @@
             "reason": "pass 数量 4"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "海滩浅海完整场景",
+          "相机状态 buffer、岸线波、透明海水、泡沫、湿沙、云层天空和景深后期组成海岸线演示"
+        ],
         "summary_excerpt": "Castaway 是一个海滩与浅海完整场景 shader。它把相机状态、程序地形、岸线波、透明海水、泡沫、湿沙、云层天空和景深后处理拆到多个 pass 中，形成可游走的海岸线演示。适合学习自然场景组织、海水折射和互动相机 buffer 状态。"
       }
     },
@@ -83691,22 +83646,14 @@
       "primary_stage": "foundation",
       "primary_stage_title": "基础语言：坐标、形状、随机与读代码",
       "secondary_chapters": [
-        "geometry.sdf-primitives-composition",
-        "natural.space-planet-nebula",
-        "systems.shader-app-game-ui",
-        "composition.large-scene-organization",
-        "foundation.coordinates-color"
+        "geometry.space-repetition-folding"
       ],
       "secondary_chapter_titles": [
-        "SDF 基元、布尔组合与 Raymarching",
-        "星空、星云、行星与宇宙尺度",
-        "Shader 内应用、小游戏、GUI 与文字系统",
-        "大型场景组织、材质 ID、模块化与镜头",
-        "坐标系统、时间驱动与调色"
+        "空间重复、镜像、折叠与分形距离估计"
       ],
       "difficulty": 2,
-      "role": "core",
-      "priority": 86,
+      "role": "tutorial",
+      "priority": 91,
       "why_learn": "Planetary gears 是一个 2D 程序齿轮动画。它用极坐标 sine 周期函数生成齿形，用数值梯度把隐式函数转成边界距离，再用 smoothstep 抗锯齿绘制多个旋转齿轮。它适合作为机械图案、SVG-like shader shape 和 polar SDF 的参考。",
       "key_takeaways": [
         "规则齿形可以用 sin(teethCount*angle + time) 在极坐标里生成。",
@@ -83731,7 +83678,7 @@
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -83795,7 +83742,10 @@
             "reason": "技术是后处理"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "2D 程序行星齿轮",
+          "极坐标 sine 齿形、隐式函数梯度距离和 smoothstep AA 构成机械图案参考"
+        ],
         "summary_excerpt": "Planetary gears 是一个 2D 程序齿轮动画。它用极坐标 sine 周期函数生成齿形，用数值梯度把隐式函数转成边界距离，再用 smoothstep 抗锯齿绘制多个旋转齿轮。它适合作为机械图案、SVG-like shader shape 和 polar SDF 的参考。"
       }
     },
@@ -83821,27 +83771,21 @@
         "optimization-code-golf",
         "visual-composition"
       ],
-      "primary_chapter": "foundation.hash-random-noise",
-      "primary_chapter_title": "Hash、随机、噪声与 fBM",
-      "primary_stage": "foundation",
-      "primary_stage_title": "基础语言：坐标、形状、随机与读代码",
+      "primary_chapter": "natural.terrain-landscape",
+      "primary_chapter_title": "地形、山谷、沙漠与自然场景",
+      "primary_stage": "natural",
+      "primary_stage_title": "自然与能量现象：水、地形、云、火焰、宇宙",
       "secondary_chapters": [
-        "natural.clouds-fog-volume",
-        "natural.terrain-landscape",
         "geometry.sdf-primitives-composition",
-        "material.postprocess-color",
-        "natural.water-ocean"
+        "systems.texture-media"
       ],
       "secondary_chapter_titles": [
-        "云、雾、烟与体积积分",
-        "地形、山谷、沙漠与自然场景",
         "SDF 基元、布尔组合与 Raymarching",
-        "Bloom、景深、运动模糊、色调映射与风格化后期",
-        "水体与海面"
+        "纹理、Cubemap、视频与外部媒体"
       ],
       "difficulty": 4,
-      "role": "advanced",
-      "priority": 75,
+      "role": "core",
+      "priority": 90,
       "why_learn": "Bridge 是一个单 pass raymarch 雪地桥梁场景。它用 SDF 组合桥梁结构，用噪声纹理生成雪地高度和树林分布，再通过软阴影、AO、云影、雾化和后处理塑造完整冬季环境。适合学习 SDF 场景组织、程序地形与三平面纹理采样，但受源码版权限制，只应作为本地分析案例。",
       "key_takeaways": [
         "用材质 id 随距离一起返回，能让 map 同时服务 raymarch 和 shading。",
@@ -83850,13 +83794,14 @@
         "三平面纹理采样适合给 SDF 模型贴石材/雪地，不需要显式 UV。"
       ],
       "prerequisites": [
-        "会打开 ShaderToy 代码",
-        "理解 fragment shader 每像素执行"
+        "噪声/fBM",
+        "基础 raymarch",
+        "反射/散射概念"
       ],
       "practice_prompts": [
-        "实现一个 hash 工具函数",
-        "把单层 noise 叠成 fBM",
-        "用噪声驱动颜色、法线或位移"
+        "写一个山地 fly-through",
+        "加远景雾和云影",
+        "用简单形状伪装远景森林"
       ],
       "visual_category": "主分类/自然与环境/地形/雪地_冰面",
       "technique_paths": [
@@ -83871,7 +83816,7 @@
         "技术实现/运行能力/依赖 Volume 资源"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -83935,7 +83880,10 @@
             "reason": "技术是 SDF/Raymarching"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "雪地桥梁 SDF 场景",
+          "桥梁结构、雪地高度、树林、水面、三平面纹理、云影和雾化组成冬季地形场景"
+        ],
         "summary_excerpt": "Bridge 是一个单 pass raymarch 雪地桥梁场景。它用 SDF 组合桥梁结构，用噪声纹理生成雪地高度和树林分布，再通过软阴影、AO、云影、雾化和后处理塑造完整冬季环境。适合学习 SDF 场景组织、程序地形与三平面纹理采样，但受源码版权限制，只应作为本地分析案例。"
       }
     },
@@ -83960,27 +83908,23 @@
         "texture-media",
         "visual-composition"
       ],
-      "primary_chapter": "systems.audio-interaction",
-      "primary_chapter_title": "音频、鼠标、键盘与交互控制",
-      "primary_stage": "systems",
-      "primary_stage_title": "状态系统：多 Pass、反馈、模拟、音频与交互",
+      "primary_chapter": "material.transparency-sss",
+      "primary_chapter_title": "半透明、次表面散射与有机材质",
+      "primary_stage": "material",
+      "primary_stage_title": "材质与画面可信度：光照、透明、PBR 与后处理",
       "secondary_chapters": [
-        "material.transparency-sss",
-        "natural.clouds-fog-volume",
-        "foundation.hash-random-noise",
         "material.reflection-refraction-fresnel",
-        "foundation.shaping-2d"
+        "systems.shader-app-game-ui",
+        "foundation.hash-random-noise"
       ],
       "secondary_chapter_titles": [
-        "半透明、次表面散射与有机材质",
-        "云、雾、烟与体积积分",
-        "Hash、随机、噪声与 fBM",
         "反射、折射、Fresnel 与玻璃/水/晶体",
-        "2D 形状函数、mask 与抗锯齿"
+        "Shader 内应用、小游戏、GUI 与文字系统",
+        "Hash、随机、噪声与 fBM"
       ],
       "difficulty": 5,
-      "role": "capstone",
-      "priority": 77,
+      "role": "reference",
+      "priority": 94,
       "why_learn": "Realistic Eye 是一个眼球材质 R&D shader。它用 raymarch 生成角膜鼓包和眼球轮廓，程序化构造虹膜、瞳孔、巩膜血丝、折射、反射、Fresnel、眼睑遮蔽和近似次表面散射。适合学习复杂有机材质如何在单 pass 中拆成几何、光学和调试开关。",
       "key_takeaways": [
         "复杂材质可以用 keyboard texture 开关逐项调试，让一个 shader 同时承担 demo 和实验台。",
@@ -83989,14 +83933,14 @@
         "眼睑遮罩既参与可见性，也可以参与 AO 和反射遮蔽。"
       ],
       "prerequisites": [
-        "纹理采样",
-        "Buffer pass",
-        "上一帧反馈"
+        "相机射线",
+        "命中点与法线",
+        "基础光照"
       ],
       "practice_prompts": [
-        "用音量控制颜色",
-        "用鼠标注入流体",
-        "用键盘切换调试视图"
+        "给薄物体加透光",
+        "实现一个简单 thickness map",
+        "做一组皮肤/蜡/黏液材质对比"
       ],
       "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "technique_paths": [
@@ -84017,7 +83961,7 @@
         "技术实现/运行能力/仅视觉预览"
       ],
       "preview_capability": "visual-only",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -84081,7 +84025,10 @@
             "reason": "技术是程序信号"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "眼球材质 R&D",
+          "角膜折射、虹膜极坐标纹理、巩膜血丝、Fresnel、反射、眼睑遮蔽和近似 SSS 集成实验"
+        ],
         "summary_excerpt": "Realistic Eye 是一个眼球材质 R&D shader。它用 raymarch 生成角膜鼓包和眼球轮廓，程序化构造虹膜、瞳孔、巩膜血丝、折射、反射、Fresnel、眼睑遮蔽和近似次表面散射。适合学习复杂有机材质如何在单 pass 中拆成几何、光学和调试开关。"
       }
     },
@@ -84109,21 +84056,15 @@
       "primary_stage_title": "材质与画面可信度：光照、透明、PBR 与后处理",
       "secondary_chapters": [
         "systems.texture-media",
-        "systems.shader-app-game-ui",
-        "composition.large-scene-organization",
-        "foundation.coordinates-color",
-        "foundation.shaping-2d"
+        "systems.shader-app-game-ui"
       ],
       "secondary_chapter_titles": [
         "纹理、Cubemap、视频与外部媒体",
-        "Shader 内应用、小游戏、GUI 与文字系统",
-        "大型场景组织、材质 ID、模块化与镜头",
-        "坐标系统、时间驱动与调色",
-        "2D 形状函数、mask 与抗锯齿"
+        "Shader 内应用、小游戏、GUI 与文字系统"
       ],
-      "difficulty": 2,
-      "role": "core",
-      "priority": 79,
+      "difficulty": 3,
+      "role": "reference",
+      "priority": 95,
       "why_learn": "Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按 25 种 Photoshop 类混合模式组合，并用 5x5 网格一次性展示差异。它适合在后处理、纹理合成、UI 特效和工具型 shader 中复用，重点学习每种混合模式的数学表达，而不是学习场景建模。",
       "key_takeaways": [
         "把 source / destination 语义固定下来，所有 blend 函数都用同一签名，便于切换模式。",
@@ -84148,7 +84089,7 @@
         "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -84212,7 +84153,10 @@
             "reason": "图案几何 topic"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "GLSL Photoshop 混合公式库",
+          "25 种 source/destination 图层混合模式用 5x5 网格对照展示，是后处理工具函数库"
+        ],
         "summary_excerpt": "Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按 25 种 Photoshop 类混合模式组合，并用 5x5 网格一次性展示差异。它适合在后处理、纹理合成、UI 特效和工具型 shader 中复用，重点学习每种混合模式的数学表达，而不是学习场景建模。"
       }
     },
@@ -84235,27 +84179,21 @@
         "texture-media",
         "visual-composition"
       ],
-      "primary_chapter": "systems.simulation-fluid-particles",
-      "primary_chapter_title": "流体、粒子、反应扩散与元胞自动机",
-      "primary_stage": "systems",
-      "primary_stage_title": "状态系统：多 Pass、反馈、模拟、音频与交互",
+      "primary_chapter": "geometry.ray-setup-intersections",
+      "primary_chapter_title": "相机射线与解析几何求交",
+      "primary_stage": "geometry",
+      "primary_stage_title": "程序几何：射线、SDF、高度场、体素与空间折叠",
       "secondary_chapters": [
-        "material.transparency-sss",
-        "geometry.sdf-primitives-composition",
-        "material.postprocess-color",
-        "natural.space-planet-nebula",
-        "foundation.shaping-2d"
+        "foundation.shaping-2d",
+        "material.postprocess-color"
       ],
       "secondary_chapter_titles": [
-        "半透明、次表面散射与有机材质",
-        "SDF 基元、布尔组合与 Raymarching",
-        "Bloom、景深、运动模糊、色调映射与风格化后期",
-        "星空、星云、行星与宇宙尺度",
-        "2D 形状函数、mask 与抗锯齿"
+        "2D 形状函数、mask 与抗锯齿",
+        "Bloom、景深、运动模糊、色调映射与风格化后期"
       ],
-      "difficulty": 5,
-      "role": "capstone",
-      "priority": 76,
+      "difficulty": 3,
+      "role": "tutorial",
+      "priority": 94,
       "why_learn": "Sphere - projection 是一个解析投影教学 shader：它同时渲染 3D 球体和该球体在屏幕上的椭圆投影，并给出屏幕像素覆盖面积。它适合作为 LOD、屏幕空间估算和几何调试可视化参考，而不是作为自然天体或 SDF 场景参考。",
       "key_takeaways": [
         "用 camera-space 球心和半径直接推导屏幕椭圆，比对物体采样或包围盒估算更精确。",
@@ -84264,14 +84202,14 @@
         "dFdx/dFdy 可用于程序网格抗锯齿，不需要贴图。"
       ],
       "prerequisites": [
-        "纹理采样",
-        "Buffer pass",
-        "上一帧反馈"
+        "坐标归一化",
+        "基础向量运算",
+        "mask/距离函数"
       ],
       "practice_prompts": [
-        "写一个 feedback 粒子场",
-        "实现简化流体 advection",
-        "做一个反应扩散图案"
+        "写一个球和平面 ray tracer",
+        "给解析几何加阴影",
+        "把表面坐标传给程序纹理"
       ],
       "visual_category": "主分类/图像后处理/像素_ASCII_低保真",
       "technique_paths": [
@@ -84286,7 +84224,7 @@
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -84350,7 +84288,10 @@
             "reason": "图案几何 topic"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "解析球体屏幕投影",
+          "camera-space 球心半径推导屏幕椭圆、面积、主轴和 debug overlay，是 LOD/覆盖估算教学样本"
+        ],
         "summary_excerpt": "Sphere - projection 是一个解析投影教学 shader：它同时渲染 3D 球体和该球体在屏幕上的椭圆投影，并给出屏幕像素覆盖面积。它适合作为 LOD、屏幕空间估算和几何调试可视化参考，而不是作为自然天体或 SDF 场景参考。"
       }
     },
@@ -84373,27 +84314,23 @@
         "texture-media",
         "visual-composition"
       ],
-      "primary_chapter": "material.postprocess-color",
-      "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
-      "primary_stage": "material",
-      "primary_stage_title": "材质与画面可信度：光照、透明、PBR 与后处理",
+      "primary_chapter": "systems.shader-app-game-ui",
+      "primary_chapter_title": "Shader 内应用、小游戏、GUI 与文字系统",
+      "primary_stage": "systems",
+      "primary_stage_title": "状态系统：多 Pass、反馈、模拟、音频与交互",
       "secondary_chapters": [
-        "systems.multipass-feedback",
-        "systems.shader-app-game-ui",
-        "geometry.sdf-primitives-composition",
         "foundation.shaping-2d",
-        "systems.audio-interaction"
+        "systems.texture-media",
+        "material.postprocess-color"
       ],
       "secondary_chapter_titles": [
-        "多 Pass 管线、反馈 Buffer 与时间累积",
-        "Shader 内应用、小游戏、GUI 与文字系统",
-        "SDF 基元、布尔组合与 Raymarching",
         "2D 形状函数、mask 与抗锯齿",
-        "音频、鼠标、键盘与交互控制"
+        "纹理、Cubemap、视频与外部媒体",
+        "Bloom、景深、运动模糊、色调映射与风格化后期"
       ],
       "difficulty": 5,
-      "role": "tutorial",
-      "priority": 85,
+      "role": "reference",
+      "priority": 94,
       "why_learn": "Cairo 风格 GLSL 2D 矢量绘图库。它在 fragment shader 中维护绘图上下文、路径距离场、渐变/纹理 source、抗锯齿 stroke/fill、变换栈和查询接口，用一个 demo 展示图表、文字、圆角矩形、曲线和发光形状。",
       "key_takeaways": [
         "用 SDF/path distance 统一表示 fill、stroke、blur 和 hover 查询。",
@@ -84402,14 +84339,14 @@
         "图表可以通过函数值和数值梯度转成距离场后直接 stroke/fill。"
       ],
       "prerequisites": [
-        "相机射线",
-        "命中点与法线",
-        "基础光照"
+        "纹理采样",
+        "Buffer pass",
+        "上一帧反馈"
       ],
       "practice_prompts": [
-        "给场景增加 bloom",
-        "用深度做景深",
-        "实现一个 CRT/scanline 后期"
+        "画一个 SDF 按钮",
+        "写一个小型文字渲染",
+        "用 buffer 存一个菜单状态"
       ],
       "visual_category": "主分类/UI_游戏_教学/字体_文字",
       "technique_paths": [
@@ -84426,7 +84363,7 @@
         "技术实现/状态与模拟/反馈 Buffer"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -84490,7 +84427,10 @@
             "reason": "技术是 SDF/Raymarching"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "GLSL 2D 矢量绘图库",
+          "Context 状态、path distance、fill/stroke/blur、变换栈、纹理/渐变 source 和图表/字体 demo 组成工具型 shader"
+        ],
         "summary_excerpt": "Cairo 风格 GLSL 2D 矢量绘图库。它在 fragment shader 中维护绘图上下文、路径距离场、渐变/纹理 source、抗锯齿 stroke/fill、变换栈和查询接口，用一个 demo 展示图表、文字、圆角矩形、曲线和发光形状。"
       }
     },
@@ -84518,27 +84458,23 @@
         "texture-media",
         "visual-composition"
       ],
-      "primary_chapter": "foundation.hash-random-noise",
-      "primary_chapter_title": "Hash、随机、噪声与 fBM",
-      "primary_stage": "foundation",
-      "primary_stage_title": "基础语言：坐标、形状、随机与读代码",
+      "primary_chapter": "composition.remake-demoscene",
+      "primary_chapter_title": "复刻、致敬、完整 demo 与工程案例",
+      "primary_stage": "composition",
+      "primary_stage_title": "完整作品：风格、工程组织、性能与改写",
       "secondary_chapters": [
         "systems.audio-interaction",
-        "systems.simulation-fluid-particles",
-        "systems.texture-media",
-        "geometry.sdf-primitives-composition",
-        "natural.clouds-fog-volume"
+        "composition.large-scene-organization",
+        "natural.fire-energy"
       ],
       "secondary_chapter_titles": [
         "音频、鼠标、键盘与交互控制",
-        "流体、粒子、反应扩散与元胞自动机",
-        "纹理、Cubemap、视频与外部媒体",
-        "SDF 基元、布尔组合与 Raymarching",
-        "云、雾、烟与体积积分"
+        "大型场景组织、材质 ID、模块化与镜头",
+        "火焰、极光、闪电、等离子与能量线"
       ],
       "difficulty": 5,
       "role": "capstone",
-      "priority": 79,
+      "priority": 94,
       "why_learn": "Fight Club 结尾音画场景 shader。它把室内 SDF、窗外 2D 城市、程序爆炸、人物剪影、字幕、画面震动和程序音轨组合在一个时间轴里，形成完整电影片段式 shader。",
       "key_takeaways": [
         "电影式 shader 可以把 3D 室内和 2D 背景分层，近景用 raymarch，远景用屏幕空间图形。",
@@ -84547,13 +84483,13 @@
         "爆炸可用多层噪声、半径扩张、核心亮度和粒子环组合。"
       ],
       "prerequisites": [
-        "会打开 ShaderToy 代码",
-        "理解 fragment shader 每像素执行"
+        "能读懂主要函数边界",
+        "能定位相机、几何、材质和后处理模块"
       ],
       "practice_prompts": [
-        "实现一个 hash 工具函数",
-        "把单层 noise 叠成 fBM",
-        "用噪声驱动颜色、法线或位移"
+        "拆一个复刻 shader 的数据编码",
+        "识别哪些部分是可学习结构",
+        "写一份改写边界说明"
       ],
       "visual_category": "主分类/UI_游戏_教学/字体_文字",
       "technique_paths": [
@@ -84573,7 +84509,7 @@
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -84637,7 +84573,10 @@
             "reason": "技术是模拟/粒子/反应扩散"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "Fight Club 结尾音画片段",
+          "3D 室内、2D 城市、爆炸、人物剪影、字幕、画面震动和 Sound pass 共用电影时间轴"
+        ],
         "summary_excerpt": "Fight Club 结尾音画场景 shader。它把室内 SDF、窗外 2D 城市、程序爆炸、人物剪影、字幕、画面震动和程序音轨组合在一个时间轴里，形成完整电影片段式 shader。"
       }
     },
@@ -84660,27 +84599,21 @@
         "interaction-game-ui",
         "visual-composition"
       ],
-      "primary_chapter": "foundation.hash-random-noise",
-      "primary_chapter_title": "Hash、随机、噪声与 fBM",
-      "primary_stage": "foundation",
-      "primary_stage_title": "基础语言：坐标、形状、随机与读代码",
+      "primary_chapter": "natural.fire-energy",
+      "primary_chapter_title": "火焰、极光、闪电、等离子与能量线",
+      "primary_stage": "natural",
+      "primary_stage_title": "自然与能量现象：水、地形、云、火焰、宇宙",
       "secondary_chapters": [
-        "material.postprocess-color",
-        "systems.shader-app-game-ui",
-        "natural.clouds-fog-volume",
-        "natural.fire-energy",
-        "natural.space-planet-nebula"
+        "foundation.hash-random-noise",
+        "material.postprocess-color"
       ],
       "secondary_chapter_titles": [
-        "Bloom、景深、运动模糊、色调映射与风格化后期",
-        "Shader 内应用、小游戏、GUI 与文字系统",
-        "云、雾、烟与体积积分",
-        "火焰、极光、闪电、等离子与能量线",
-        "星空、星云、行星与宇宙尺度"
+        "Hash、随机、噪声与 fBM",
+        "Bloom、景深、运动模糊、色调映射与风格化后期"
       ],
       "difficulty": 2,
-      "role": "core",
-      "priority": 83,
+      "role": "tutorial",
+      "priority": 90,
       "why_learn": "Electro 是一个横向电弧 glow shader。它用 3D simplex fBM 生成随时间变化的线条扰动，把像素到噪声中心线的距离转成 glow falloff，再用高次颜色压缩得到紫色电流高光。适合学习闪电、电流、能量束和 UI 能量线的低成本做法。",
       "key_takeaways": [
         "先定义一条基准线，再用噪声扰动线的位置，比直接画整屏噪声更可控。",
@@ -84689,13 +84622,14 @@
         "对颜色连续平方能制造强中心高光和柔和 glow，但要注意过曝。"
       ],
       "prerequisites": [
-        "会打开 ShaderToy 代码",
-        "理解 fragment shader 每像素执行"
+        "噪声/fBM",
+        "基础 raymarch",
+        "反射/散射概念"
       ],
       "practice_prompts": [
-        "实现一个 hash 工具函数",
-        "把单层 noise 叠成 fBM",
-        "用噪声驱动颜色、法线或位移"
+        "做一个体积火焰",
+        "用曲线距离生成电弧",
+        "写一个极光帘幕"
       ],
       "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
@@ -84707,7 +84641,7 @@
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -84771,7 +84705,10 @@
             "reason": "体积云雾 topic"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "横向电弧 glow",
+          "3D simplex fBM 扰动基准线位置，到曲线距离转 glow falloff，适合低成本电流/能量线"
+        ],
         "summary_excerpt": "Electro 是一个横向电弧 glow shader。它用 3D simplex fBM 生成随时间变化的线条扰动，把像素到噪声中心线的距离转成 glow falloff，再用高次颜色压缩得到紫色电流高光。适合学习闪电、电流、能量束和 UI 能量线的低成本做法。"
       }
     },
@@ -84794,27 +84731,23 @@
         "texture-media",
         "visual-composition"
       ],
-      "primary_chapter": "material.postprocess-color",
-      "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
-      "primary_stage": "material",
-      "primary_stage_title": "材质与画面可信度：光照、透明、PBR 与后处理",
+      "primary_chapter": "natural.clouds-fog-volume",
+      "primary_chapter_title": "云、雾、烟与体积积分",
+      "primary_stage": "natural",
+      "primary_stage_title": "自然与能量现象：水、地形、云、火焰、宇宙",
       "secondary_chapters": [
-        "natural.clouds-fog-volume",
-        "systems.simulation-fluid-particles",
-        "material.pbr-brdf",
-        "foundation.hash-random-noise",
-        "composition.large-scene-organization"
+        "material.normals-shadows-ao",
+        "geometry.ray-setup-intersections",
+        "material.pbr-brdf"
       ],
       "secondary_chapter_titles": [
-        "云、雾、烟与体积积分",
-        "流体、粒子、反应扩散与元胞自动机",
-        "PBR、BRDF、粗糙度与金属度",
-        "Hash、随机、噪声与 fBM",
-        "大型场景组织、材质 ID、模块化与镜头"
+        "法线、阴影、AO 与基础光照",
+        "相机射线与解析几何求交",
+        "PBR、BRDF、粗糙度与金属度"
       ],
-      "difficulty": 5,
-      "role": "capstone",
-      "priority": 84,
+      "difficulty": 4,
+      "role": "tutorial",
+      "priority": 94,
       "why_learn": "Single Scattering 是一个均匀介质单次散射教学 shader。它在一个含球体、地面和两个球形光源的场景中，用 equiangular sampling 估计沿视线的体积散射，同时对表面做直接光 BRDF 采样，并通过多样本累积实现景深和运动模糊。适合学习体积采样和小光源附近的散射降噪思路。",
       "key_takeaways": [
         "对点光/小球光附近的体积散射，equiangular sampling 往往比均匀距离采样更有效。",
@@ -84823,14 +84756,14 @@
         "球形光源直接按 solid angle 采样，可减少小光源噪点。"
       ],
       "prerequisites": [
-        "相机射线",
-        "命中点与法线",
-        "基础光照"
+        "噪声/fBM",
+        "基础 raymarch",
+        "反射/散射概念"
       ],
       "practice_prompts": [
-        "给场景增加 bloom",
-        "用深度做景深",
-        "实现一个 CRT/scanline 后期"
+        "实现 slab 云层",
+        "给云加一次光照采样",
+        "对比固定步长和自适应步长"
       ],
       "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
       "technique_paths": [
@@ -84850,7 +84783,7 @@
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -84914,7 +84847,10 @@
             "reason": "文本强调模拟系统"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "均匀介质单次散射",
+          "equiangular sampling 估计小光源附近体积散射，并和球光 BRDF 直接光采样合成"
+        ],
         "summary_excerpt": "Single Scattering 是一个均匀介质单次散射教学 shader。它在一个含球体、地面和两个球形光源的场景中，用 equiangular sampling 估计沿视线的体积散射，同时对表面做直接光 BRDF 采样，并通过多样本累积实现景深和运动模糊。适合学习体积采样和小光源附近的散射降噪思路。"
       }
     },
@@ -84941,21 +84877,15 @@
       "primary_stage": "foundation",
       "primary_stage_title": "基础语言：坐标、形状、随机与读代码",
       "secondary_chapters": [
-        "foundation.coordinates-color",
-        "geometry.space-repetition-folding",
-        "natural.water-ocean",
-        "material.postprocess-color",
-        "foundation.shaping-2d"
+        "foundation.shaping-2d",
+        "composition.style-illustration"
       ],
       "secondary_chapter_titles": [
-        "坐标系统、时间驱动与调色",
-        "空间重复、镜像、折叠与分形距离估计",
-        "水体与海面",
-        "Bloom、景深、运动模糊、色调映射与风格化后期",
-        "2D 形状函数、mask 与抗锯齿"
+        "2D 形状函数、mask 与抗锯齿",
+        "风格化插画、海报、笔触与非真实感渲染"
       ],
       "difficulty": 2,
-      "role": "core",
+      "role": "tutorial",
       "priority": 89,
       "why_learn": "Rorschach test 是一个镜像阈值噪声生成墨迹图案的 shader。它用 3D simplex fBM 生成动态噪声，把 x 坐标折叠成左右对称采样，再通过中心偏置和 smoothstep 阈值形成深色 inkblot。适合学习如何把基础噪声约束成具有明确构图语义的 2D 图案。",
       "key_takeaways": [
@@ -84981,7 +84911,7 @@
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -85045,7 +84975,10 @@
             "reason": "基础形状 topic"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "镜像阈值噪声墨迹",
+          "水平坐标折叠、fBM 阈值 smoothstep、中心偏置和墨色浓淡噪声生成 Rorschach 图案"
+        ],
         "summary_excerpt": "Rorschach test 是一个镜像阈值噪声生成墨迹图案的 shader。它用 3D simplex fBM 生成动态噪声，把 x 坐标折叠成左右对称采样，再通过中心偏置和 smoothstep 阈值形成深色 inkblot。适合学习如何把基础噪声约束成具有明确构图语义的 2D 图案。"
       }
     },
@@ -85070,27 +85003,23 @@
         "texture-media",
         "optimization-code-golf"
       ],
-      "primary_chapter": "foundation.hash-random-noise",
-      "primary_chapter_title": "Hash、随机、噪声与 fBM",
-      "primary_stage": "foundation",
-      "primary_stage_title": "基础语言：坐标、形状、随机与读代码",
+      "primary_chapter": "material.transparency-sss",
+      "primary_chapter_title": "半透明、次表面散射与有机材质",
+      "primary_stage": "material",
+      "primary_stage_title": "材质与画面可信度：光照、透明、PBR 与后处理",
       "secondary_chapters": [
-        "material.transparency-sss",
-        "natural.clouds-fog-volume",
-        "systems.audio-interaction",
         "geometry.sdf-primitives-composition",
-        "composition.performance-codegolf"
+        "systems.audio-interaction",
+        "foundation.hash-random-noise"
       ],
       "secondary_chapter_titles": [
-        "半透明、次表面散射与有机材质",
-        "云、雾、烟与体积积分",
-        "音频、鼠标、键盘与交互控制",
         "SDF 基元、布尔组合与 Raymarching",
-        "性能、压缩表达、Code Golf 与 Demoscene 技巧"
+        "音频、鼠标、键盘与交互控制",
+        "Hash、随机、噪声与 fBM"
       ],
       "difficulty": 4,
-      "role": "advanced",
-      "priority": 69,
+      "role": "core",
+      "priority": 91,
       "why_learn": "Alien cocoons 是一个外星生物茧 raymarch shader。它用重复 SDF、smooth min、纹理噪声和动态光源生成有机茧体与枝状结构，并用厚度估计近似 subsurface scattering，让物体边缘和薄处产生暖色透光。适合学习低成本 SSS、SDF 有机体和音频驱动光照。",
       "key_takeaways": [
         "thickness 可以通过沿反法线方向探测距离场近似，不必真实体积积分。",
@@ -85099,13 +85028,14 @@
         "musicstream 可驱动光源衰减或颜色，但本地 fallback 只能保留“有频谱输入”的结构。"
       ],
       "prerequisites": [
-        "会打开 ShaderToy 代码",
-        "理解 fragment shader 每像素执行"
+        "相机射线",
+        "命中点与法线",
+        "基础光照"
       ],
       "practice_prompts": [
-        "实现一个 hash 工具函数",
-        "把单层 noise 叠成 fBM",
-        "用噪声驱动颜色、法线或位移"
+        "给薄物体加透光",
+        "实现一个简单 thickness map",
+        "做一组皮肤/蜡/黏液材质对比"
       ],
       "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "technique_paths": [
@@ -85123,7 +85053,7 @@
         "技术实现/运行能力/缺失媒体资源"
       ],
       "preview_capability": "missing-media",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -85187,7 +85117,10 @@
             "reason": "技术是音频/输入交互"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "外星生物茧低成本 SSS",
+          "smooth min 有机 SDF、纹理噪声皱褶、厚度探测和 musicstream 光源衰减组成半透明茧体"
+        ],
         "summary_excerpt": "Alien cocoons 是一个外星生物茧 raymarch shader。它用重复 SDF、smooth min、纹理噪声和动态光源生成有机茧体与枝状结构，并用厚度估计近似 subsurface scattering，让物体边缘和薄处产生暖色透光。适合学习低成本 SSS、SDF 有机体和音频驱动光照。"
       }
     },
@@ -85211,27 +85144,23 @@
         "patterns-geometry",
         "texture-media"
       ],
-      "primary_chapter": "foundation.hash-random-noise",
-      "primary_chapter_title": "Hash、随机、噪声与 fBM",
-      "primary_stage": "foundation",
-      "primary_stage_title": "基础语言：坐标、形状、随机与读代码",
+      "primary_chapter": "geometry.space-repetition-folding",
+      "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",
+      "primary_stage": "geometry",
+      "primary_stage_title": "程序几何：射线、SDF、高度场、体素与空间折叠",
       "secondary_chapters": [
-        "material.reflection-refraction-fresnel",
         "geometry.sdf-primitives-composition",
-        "material.transparency-sss",
-        "natural.clouds-fog-volume",
-        "material.postprocess-color"
+        "systems.texture-media",
+        "material.normals-shadows-ao"
       ],
       "secondary_chapter_titles": [
-        "反射、折射、Fresnel 与玻璃/水/晶体",
         "SDF 基元、布尔组合与 Raymarching",
-        "半透明、次表面散射与有机材质",
-        "云、雾、烟与体积积分",
-        "Bloom、景深、运动模糊、色调映射与风格化后期"
+        "纹理、Cubemap、视频与外部媒体",
+        "法线、阴影、AO 与基础光照"
       ],
-      "difficulty": 3,
+      "difficulty": 4,
       "role": "core",
-      "priority": 82,
+      "priority": 91,
       "why_learn": "三维交织 Truchet 管线 shader。它用六边形 cell 坐标和随机弧线组合生成一组互相穿插的管状路径，再用 raymarch 渲染主体、tri-planar 纹理和程序 bump 强化表面细节，适合作为“二维图案立体化”和“复杂表面细节移出距离场主循环”的参考。",
       "key_takeaways": [
         "先用 2D cell pattern 生成稳定拓扑，再把 pattern 作为 3D SDF 的横截面或高度控制。",
@@ -85240,13 +85169,14 @@
         "为 raymarch 物体保存 objID 或类似全局命中类型，便于地面、主体、边缘和材质走不同 shading 分支。"
       ],
       "prerequisites": [
-        "会打开 ShaderToy 代码",
-        "理解 fragment shader 每像素执行"
+        "坐标归一化",
+        "基础向量运算",
+        "mask/距离函数"
       ],
       "practice_prompts": [
-        "实现一个 hash 工具函数",
-        "把单层 noise 叠成 fBM",
-        "用噪声驱动颜色、法线或位移"
+        "做一个重复隧道",
+        "写一个 abs-folding 分形",
+        "把分形改成发光体积风格"
       ],
       "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
       "technique_paths": [
@@ -85259,7 +85189,7 @@
         "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -85323,7 +85253,10 @@
             "reason": "文本强调体积云雾"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "3D 交织 Truchet 管线",
+          "hex cell pattern 生成交织弧线，再转 SDF 主体和 bump 细节，展示 2D 图案立体化"
+        ],
         "summary_excerpt": "三维交织 Truchet 管线 shader。它用六边形 cell 坐标和随机弧线组合生成一组互相穿插的管状路径，再用 raymarch 渲染主体、tri-planar 纹理和程序 bump 强化表面细节，适合作为“二维图案立体化”和“复杂表面细节移出距离场主循环”的参考。"
       }
     },
@@ -85352,22 +85285,14 @@
       "primary_stage": "foundation",
       "primary_stage_title": "基础语言：坐标、形状、随机与读代码",
       "secondary_chapters": [
-        "geometry.space-repetition-folding",
-        "natural.clouds-fog-volume",
-        "composition.large-scene-organization",
-        "foundation.coordinates-color",
-        "foundation.shaping-2d"
+        "foundation.reading-debugging"
       ],
       "secondary_chapter_titles": [
-        "空间重复、镜像、折叠与分形距离估计",
-        "云、雾、烟与体积积分",
-        "大型场景组织、材质 ID、模块化与镜头",
-        "坐标系统、时间驱动与调色",
-        "2D 形状函数、mask 与抗锯齿"
+        "读 ShaderToy 工程、拆函数与调试"
       ],
-      "difficulty": 2,
-      "role": "core",
-      "priority": 86,
+      "difficulty": 1,
+      "role": "tutorial",
+      "priority": 96,
       "why_learn": "Noise - gradient - 2D 是一个 gradient noise 教学 shader。它用格点随机梯度向量和局部位移点积生成连续噪声，并展示单层 noise 与 4 octave fBM 的差异。适合和 lsf3WH 的 value noise 成对学习，理解程序噪声质量与计算成本之间的权衡。",
       "key_takeaways": [
         "Gradient noise 的核心不是随机值，而是格点随机方向与局部位移的 dot product。",
@@ -85395,7 +85320,7 @@
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -85459,7 +85384,10 @@
             "reason": "文本强调体积云雾"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "2D gradient noise 教学",
+          "格点随机梯度、局部位移 dot product、cubic 插值和 fBM 分屏对照，适合与 value noise 成对学习"
+        ],
         "summary_excerpt": "Noise - gradient - 2D 是一个 gradient noise 教学 shader。它用格点随机梯度向量和局部位移点积生成连续噪声，并展示单层 noise 与 4 octave fBM 的差异。适合和 lsf3WH 的 value noise 成对学习，理解程序噪声质量与计算成本之间的权衡。"
       }
     },
@@ -85486,22 +85414,16 @@
       "primary_stage": "material",
       "primary_stage_title": "材质与画面可信度：光照、透明、PBR 与后处理",
       "secondary_chapters": [
-        "systems.simulation-fluid-particles",
-        "foundation.coordinates-color",
-        "natural.space-planet-nebula",
-        "foundation.shaping-2d",
-        "composition.large-scene-organization"
+        "natural.fire-energy",
+        "foundation.shaping-2d"
       ],
       "secondary_chapter_titles": [
-        "流体、粒子、反应扩散与元胞自动机",
-        "坐标系统、时间驱动与调色",
-        "星空、星云、行星与宇宙尺度",
-        "2D 形状函数、mask 与抗锯齿",
-        "大型场景组织、材质 ID、模块化与镜头"
+        "火焰、极光、闪电、等离子与能量线",
+        "2D 形状函数、mask 与抗锯齿"
       ],
       "difficulty": 3,
-      "role": "core",
-      "priority": 90,
+      "role": "tutorial",
+      "priority": 91,
       "why_learn": "相机景深与衍射星芒粒子 shader。它用薄透镜近似计算粒子在胶片平面的 circle of confusion，再把点光源绘制成彩色散景圆和六向星芒，适合作为 bokeh、焦距、film size、点光源镜头伪影的短代码教学样本。",
       "key_takeaways": [
         "直接在屏幕空间绘制点光源散景时，用 confradius 控制圆斑大小，比整屏 blur 更便宜。",
@@ -85529,7 +85451,7 @@
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -85593,7 +85515,10 @@
             "reason": "主分类是宇宙/行星"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "相机散景与衍射星芒",
+          "薄透镜公式计算 CoC，直接把点光源绘制成彩色散景圆和六向 starline 核"
+        ],
         "summary_excerpt": "相机景深与衍射星芒粒子 shader。它用薄透镜近似计算粒子在胶片平面的 circle of confusion，再把点光源绘制成彩色散景圆和六向星芒，适合作为 bokeh、焦距、film size、点光源镜头伪影的短代码教学样本。"
       }
     },
@@ -85617,27 +85542,23 @@
         "texture-media",
         "visual-composition"
       ],
-      "primary_chapter": "systems.simulation-fluid-particles",
-      "primary_chapter_title": "流体、粒子、反应扩散与元胞自动机",
-      "primary_stage": "systems",
-      "primary_stage_title": "状态系统：多 Pass、反馈、模拟、音频与交互",
+      "primary_chapter": "geometry.sdf-primitives-composition",
+      "primary_chapter_title": "SDF 基元、布尔组合与 Raymarching",
+      "primary_stage": "geometry",
+      "primary_stage_title": "程序几何：射线、SDF、高度场、体素与空间折叠",
       "secondary_chapters": [
-        "material.postprocess-color",
+        "geometry.space-repetition-folding",
         "systems.texture-media",
-        "geometry.sdf-primitives-composition",
-        "foundation.shaping-2d",
-        "material.reflection-refraction-fresnel"
+        "material.normals-shadows-ao"
       ],
       "secondary_chapter_titles": [
-        "Bloom、景深、运动模糊、色调映射与风格化后期",
+        "空间重复、镜像、折叠与分形距离估计",
         "纹理、Cubemap、视频与外部媒体",
-        "SDF 基元、布尔组合与 Raymarching",
-        "2D 形状函数、mask 与抗锯齿",
-        "反射、折射、Fresnel 与玻璃/水/晶体"
+        "法线、阴影、AO 与基础光照"
       ],
-      "difficulty": 5,
-      "role": "capstone",
-      "priority": 85,
+      "difficulty": 4,
+      "role": "core",
+      "priority": 90,
       "why_learn": "Bacterium 是一个显微镜风格 SDF 细菌场景。它用重复胶囊体和带刺球体构造生物阵列，用三平面纹理与 bump map 塑造绿色半透明质感，并在 raymarch 中记录候选交点改善抗锯齿。适合学习 SDF 生物体、空间重复、无 UV 纹理贴附和 raymarch AA。",
       "key_takeaways": [
         "胶囊体是细菌、虫体、管状生物的基础 SDF。",
@@ -85646,14 +85567,14 @@
         "用 texture 梯度扰动法线，可以在低几何复杂度下增加有机质感。"
       ],
       "prerequisites": [
-        "纹理采样",
-        "Buffer pass",
-        "上一帧反馈"
+        "坐标归一化",
+        "基础向量运算",
+        "mask/距离函数"
       ],
       "practice_prompts": [
-        "写一个 feedback 粒子场",
-        "实现简化流体 advection",
-        "做一个反应扩散图案"
+        "复刻一组 SDF primitive",
+        "把多个基元组合成一个物件",
+        "给 SDF 场景增加 soft shadow"
       ],
       "visual_category": "主分类/抽象与图案/几何阵列",
       "technique_paths": [
@@ -85668,7 +85589,7 @@
         "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -85732,7 +85653,10 @@
             "reason": "Raymarching/SDF topic"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "显微镜风格 SDF 细菌",
+          "重复胶囊和带刺球体、三平面纹理、bump map 和 raymarch 候选点 AA 构成有机微观场景"
+        ],
         "summary_excerpt": "Bacterium 是一个显微镜风格 SDF 细菌场景。它用重复胶囊体和带刺球体构造生物阵列，用三平面纹理与 bump map 塑造绿色半透明质感，并在 raymarch 中记录候选交点改善抗锯齿。适合学习 SDF 生物体、空间重复、无 UV 纹理贴附和 raymarch AA。"
       }
     },
@@ -85755,27 +85679,21 @@
         "multi-pass-feedback",
         "texture-media"
       ],
-      "primary_chapter": "systems.multipass-feedback",
-      "primary_chapter_title": "多 Pass 管线、反馈 Buffer 与时间累积",
-      "primary_stage": "systems",
-      "primary_stage_title": "状态系统：多 Pass、反馈、模拟、音频与交互",
+      "primary_chapter": "material.pbr-brdf",
+      "primary_chapter_title": "PBR、BRDF、粗糙度与金属度",
+      "primary_stage": "material",
+      "primary_stage_title": "材质与画面可信度：光照、透明、PBR 与后处理",
       "secondary_chapters": [
-        "foundation.hash-random-noise",
-        "material.pbr-brdf",
-        "composition.large-scene-organization",
-        "material.reflection-refraction-fresnel",
-        "material.postprocess-color"
+        "geometry.ray-setup-intersections",
+        "material.normals-shadows-ao"
       ],
       "secondary_chapter_titles": [
-        "Hash、随机、噪声与 fBM",
-        "PBR、BRDF、粗糙度与金属度",
-        "大型场景组织、材质 ID、模块化与镜头",
-        "反射、折射、Fresnel 与玻璃/水/晶体",
-        "Bloom、景深、运动模糊、色调映射与风格化后期"
+        "相机射线与解析几何求交",
+        "法线、阴影、AO 与基础光照"
       ],
-      "difficulty": 5,
-      "role": "capstone",
-      "priority": 78,
+      "difficulty": 4,
+      "role": "tutorial",
+      "priority": 96,
       "why_learn": "Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求交、TEA 随机数、余弦半球采样、面积光 next event estimation 和 BRDF/light 双策略 MIS，是学习小型 GLSL path tracer 的高密度参考。",
       "key_takeaways": [
         "用 Cornell Box 做 path tracing 教学时，先手写 plane / box / light 求交，能避免场景加载和 BVH 分散注意力。",
@@ -85784,14 +85702,14 @@
         "没有 accumulation buffer 时，sample 数和噪声需要在文档里明确标注，避免误把噪点当材质问题。"
       ],
       "prerequisites": [
-        "纹理采样",
-        "Buffer pass",
-        "上一帧反馈"
+        "相机射线",
+        "命中点与法线",
+        "基础光照"
       ],
       "practice_prompts": [
-        "做一个拖尾反馈",
-        "把场景和后期拆成两个 pass",
-        "写一个简单 TAA/累积 buffer"
+        "实现一个 GGX 高光",
+        "做 roughness 参数网格",
+        "比较金属与非金属材质"
       ],
       "visual_category": "主分类/材质与物体/建筑_城市_室内",
       "technique_paths": [
@@ -85808,7 +85726,7 @@
         "技术实现/状态与模拟/时间累积"
       ],
       "preview_capability": "complete",
-      "review_status": "auto_from_deep_analysis",
+      "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
@@ -85872,7 +85790,10 @@
             "reason": "路径追踪工程 topic"
           }
         ],
-        "manual_reasons": [],
+        "manual_reasons": [
+          "Cornell Box MIS path tracer",
+          "手写 plane/box/light 求交、余弦半球采样、面积光 NEE 和 BRDF/light 双策略 MIS 是路径追踪高密度教程"
+        ],
         "summary_excerpt": "Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求交、TEA 随机数、余弦半球采样、面积光 next event estimation 和 BRDF/light 双策略 MIS，是学习小型 GLSL path tracer 的高密度参考。"
       }
     },
@@ -135843,26 +135764,26 @@
     {
       "id": "foundation",
       "title": "基础语言：坐标、形状、随机与读代码",
-      "count": 222,
-      "reviewed_count": 75,
+      "count": 209,
+      "reviewed_count": 80,
       "chapters": [
         {
           "id": "foundation.coordinates-color",
           "title": "坐标系统、时间驱动与调色",
-          "count": 13,
+          "count": 11,
           "reviewed_count": 7
         },
         {
           "id": "foundation.shaping-2d",
           "title": "2D 形状函数、mask 与抗锯齿",
           "count": 51,
-          "reviewed_count": 39
+          "reviewed_count": 41
         },
         {
           "id": "foundation.hash-random-noise",
           "title": "Hash、随机、噪声与 fBM",
-          "count": 155,
-          "reviewed_count": 26
+          "count": 144,
+          "reviewed_count": 29
         },
         {
           "id": "foundation.reading-debugging",
@@ -135875,26 +135796,26 @@
     {
       "id": "geometry",
       "title": "程序几何：射线、SDF、高度场、体素与空间折叠",
-      "count": 167,
-      "reviewed_count": 129,
+      "count": 173,
+      "reviewed_count": 138,
       "chapters": [
         {
           "id": "geometry.ray-setup-intersections",
           "title": "相机射线与解析几何求交",
-          "count": 6,
-          "reviewed_count": 6
+          "count": 8,
+          "reviewed_count": 8
         },
         {
           "id": "geometry.sdf-primitives-composition",
           "title": "SDF 基元、布尔组合与 Raymarching",
-          "count": 69,
-          "reviewed_count": 53
+          "count": 71,
+          "reviewed_count": 55
         },
         {
           "id": "geometry.space-repetition-folding",
           "title": "空间重复、镜像、折叠与分形距离估计",
-          "count": 77,
-          "reviewed_count": 55
+          "count": 79,
+          "reviewed_count": 60
         },
         {
           "id": "geometry.heightfield-tracing",
@@ -135913,70 +135834,70 @@
     {
       "id": "material",
       "title": "材质与画面可信度：光照、透明、PBR 与后处理",
-      "count": 135,
-      "reviewed_count": 82,
+      "count": 140,
+      "reviewed_count": 92,
       "chapters": [
         {
           "id": "material.normals-shadows-ao",
           "title": "法线、阴影、AO 与基础光照",
-          "count": 11,
-          "reviewed_count": 11
+          "count": 12,
+          "reviewed_count": 12
         },
         {
           "id": "material.reflection-refraction-fresnel",
           "title": "反射、折射、Fresnel 与玻璃/水/晶体",
-          "count": 34,
-          "reviewed_count": 26
+          "count": 36,
+          "reviewed_count": 28
         },
         {
           "id": "material.pbr-brdf",
           "title": "PBR、BRDF、粗糙度与金属度",
-          "count": 11,
-          "reviewed_count": 9
-        },
-        {
-          "id": "material.transparency-sss",
-          "title": "半透明、次表面散射与有机材质",
           "count": 12,
           "reviewed_count": 10
         },
         {
+          "id": "material.transparency-sss",
+          "title": "半透明、次表面散射与有机材质",
+          "count": 15,
+          "reviewed_count": 13
+        },
+        {
           "id": "material.postprocess-color",
           "title": "Bloom、景深、运动模糊、色调映射与风格化后期",
-          "count": 67,
-          "reviewed_count": 26
+          "count": 65,
+          "reviewed_count": 29
         }
       ]
     },
     {
       "id": "natural",
       "title": "自然与能量现象：水、地形、云、火焰、宇宙",
-      "count": 153,
-      "reviewed_count": 122,
+      "count": 158,
+      "reviewed_count": 129,
       "chapters": [
         {
           "id": "natural.water-ocean",
           "title": "水体与海面",
-          "count": 23,
-          "reviewed_count": 17
+          "count": 25,
+          "reviewed_count": 19
         },
         {
           "id": "natural.terrain-landscape",
           "title": "地形、山谷、沙漠与自然场景",
-          "count": 20,
-          "reviewed_count": 20
+          "count": 21,
+          "reviewed_count": 21
         },
         {
           "id": "natural.clouds-fog-volume",
           "title": "云、雾、烟与体积积分",
           "count": 53,
-          "reviewed_count": 30
+          "reviewed_count": 32
         },
         {
           "id": "natural.fire-energy",
           "title": "火焰、极光、闪电、等离子与能量线",
-          "count": 29,
-          "reviewed_count": 29
+          "count": 31,
+          "reviewed_count": 31
         },
         {
           "id": "natural.space-planet-nebula",
@@ -135989,70 +135910,70 @@
     {
       "id": "systems",
       "title": "状态系统：多 Pass、反馈、模拟、音频与交互",
-      "count": 236,
-      "reviewed_count": 105,
+      "count": 229,
+      "reviewed_count": 110,
       "chapters": [
         {
           "id": "systems.multipass-feedback",
           "title": "多 Pass 管线、反馈 Buffer 与时间累积",
-          "count": 97,
+          "count": 92,
           "reviewed_count": 7
         },
         {
           "id": "systems.simulation-fluid-particles",
           "title": "流体、粒子、反应扩散与元胞自动机",
-          "count": 44,
-          "reviewed_count": 36
+          "count": 41,
+          "reviewed_count": 37
         },
         {
           "id": "systems.audio-interaction",
           "title": "音频、鼠标、键盘与交互控制",
-          "count": 35,
-          "reviewed_count": 16
+          "count": 34,
+          "reviewed_count": 18
         },
         {
           "id": "systems.texture-media",
           "title": "纹理、Cubemap、视频与外部媒体",
-          "count": 23,
-          "reviewed_count": 15
+          "count": 24,
+          "reviewed_count": 16
         },
         {
           "id": "systems.shader-app-game-ui",
           "title": "Shader 内应用、小游戏、GUI 与文字系统",
-          "count": 37,
-          "reviewed_count": 31
+          "count": 38,
+          "reviewed_count": 32
         }
       ]
     },
     {
       "id": "composition",
       "title": "完整作品：风格、工程组织、性能与改写",
-      "count": 87,
-      "reviewed_count": 87,
+      "count": 91,
+      "reviewed_count": 91,
       "chapters": [
         {
           "id": "composition.style-illustration",
           "title": "风格化插画、海报、笔触与非真实感渲染",
-          "count": 22,
-          "reviewed_count": 22
+          "count": 23,
+          "reviewed_count": 23
         },
         {
           "id": "composition.large-scene-organization",
           "title": "大型场景组织、材质 ID、模块化与镜头",
-          "count": 30,
-          "reviewed_count": 30
+          "count": 31,
+          "reviewed_count": 31
         },
         {
           "id": "composition.performance-codegolf",
           "title": "性能、压缩表达、Code Golf 与 Demoscene 技巧",
-          "count": 26,
-          "reviewed_count": 26
+          "count": 27,
+          "reviewed_count": 27
         },
         {
           "id": "composition.remake-demoscene",
           "title": "复刻、致敬、完整 demo 与工程案例",
-          "count": 9,
-          "reviewed_count": 9
+          "count": 10,
+          "reviewed_count": 10
         }
       ]
     }
