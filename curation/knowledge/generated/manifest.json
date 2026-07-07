@@ -417,17 +417,17 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 593
+        "count": 595
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 759
+        "count": 760
       },
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 529
+        "count": 530
       },
       {
         "id": "fractal-folding",
@@ -467,7 +467,7 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 206
+        "count": 207
       },
       {
         "id": "patterns-geometry",
@@ -502,7 +502,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 664
+        "count": 665
       }
     ],
     "pass_types": [

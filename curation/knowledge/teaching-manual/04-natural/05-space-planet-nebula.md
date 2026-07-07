@@ -42,7 +42,7 @@
 | #158 Tiny Planet Clouds / 球面地形与体积云结合的 tiny planet shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个球面地形与体积云结合的 tiny planet shader。它把星球看成带高度噪声的球体，把云看成包裹星球的体积壳层，用 Beer-Lambert 体积积分累积云的遮挡与亮度，再把地形、水面、云影和背景合成为可旋转的小行星画面。 | [doc](../../../deep-generated/shaders/ldyXRw-Tiny_Planet_Clouds.md) |
 | #685 No Man's Starfield / 程序化星图飞行 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit_component） | No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺噪声纹理，再沿视线遍历 3D chunk grid，用噪声和 hash 决定每个 chunk 是否含星星或黑洞，并以解析方式绘制星核、辉光、黑洞扭曲和… | [doc](../../../deep-generated/shaders/MtcGDf-No_Man_s_Starfield.md) |
 | #821 Kepler 256o / 解析球体行星渲染样本 | 已深读，建议二次审计（reviewed_visual_and_code_kepler_planet_cc0） | 一个解析球体行星渲染样本。它适合学习行星纹理合成、双恒星光照、背景星空、简单大气边缘和水面反射的组合方式。 | [doc](../../../deep-generated/shaders/XsjGRd-Kepler_256o.md) |
-| #59 Gargantua With HDR Bloom / 四 pass 的 Gargantua 黑洞复刻 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个四 pass 的 Gargantua 黑洞复刻 shader。它用迭代引力透镜近似弯曲射线，采样噪声吸积盘和 haze，再通过 temporal AA、分层 HDR bloom、横纵向模糊和 bicubic 合成得到强烈发光的电影式黑… | [doc](../../../deep-generated/shaders/lstSRS-Gargantua_With_HDR_Bloom.md) |
+| #59 Gargantua With HDR Bloom / 四 pass 的 Gargantua 黑洞复刻 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个四 pass 的 Gargantua 黑洞复刻 shader。它用迭代引力透镜近似弯曲射线，采样噪声吸积盘和 haze，再通过 temporal AA、分层 HDR bloom、横纵向模糊和 bicubic 合成得到强烈发光的电影式黑… | [doc](../../../deep-generated/shaders/lstSRS-Gargantua_With_HDR_Bloom.md) |
 
 ### 横向比较顺序
 
@@ -61,7 +61,7 @@
 | #158 Tiny Planet Clouds / 球面地形与体积云结合的 tiny planet shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个球面地形与体积云结合的 tiny planet shader。它把星球看成带高度噪声的球体，把云看成包裹星球的体积壳层，用 Beer-Lambert 体积积分累积云的遮挡与亮度，再把地形、水面、云影和背景合成为可旋转的小行星画面。 | [doc](../../../deep-generated/shaders/ldyXRw-Tiny_Planet_Clouds.md) |
 | #685 No Man's Starfield / 程序化星图飞行 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit_component） | No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺噪声纹理，再沿视线遍历 3D chunk grid，用噪声和 hash 决定每个 chunk 是否含星星或黑洞，并以解析方式绘制星核、辉光、黑洞扭曲和… | [doc](../../../deep-generated/shaders/MtcGDf-No_Man_s_Starfield.md) |
 | #821 Kepler 256o / 解析球体行星渲染样本 | 已深读，建议二次审计（reviewed_visual_and_code_kepler_planet_cc0） | 一个解析球体行星渲染样本。它适合学习行星纹理合成、双恒星光照、背景星空、简单大气边缘和水面反射的组合方式。 | [doc](../../../deep-generated/shaders/XsjGRd-Kepler_256o.md) |
-| #59 Gargantua With HDR Bloom / 四 pass 的 Gargantua 黑洞复刻 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个四 pass 的 Gargantua 黑洞复刻 shader。它用迭代引力透镜近似弯曲射线，采样噪声吸积盘和 haze，再通过 temporal AA、分层 HDR bloom、横纵向模糊和 bicubic 合成得到强烈发光的电影式黑… | [doc](../../../deep-generated/shaders/lstSRS-Gargantua_With_HDR_Bloom.md) |
+| #365 Jupiter and Io / billboard 行星渲染示例 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 billboard 行星渲染示例。它先在 buffer 中用低分辨率调色表、噪声 mask 和 curl-like 速度场生成会流动的 Jupiter 云带，再把该纹理投影到屏幕圆盘恢复的球面上，同时渲染 Io、星空、星云和大气辉光。 | [doc](../../../deep-generated/shaders/XXjSRc-Jupiter_and_Io.md) |
 
 本章学习目标：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 28，案例 8，封顶 3，参考 1
 - 预览能力：完整可预览 26，视觉可预览 9，媒体缺失 5
-- 整理质量：初次深读 40，二次复查 21，二次审计候选 39
+- 整理质量：初次深读 40，二次复查 22，二次审计候选 39
 
 高频辅助技术：
 
@@ -465,7 +465,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 - 深读：[doc](../../../deep-generated/shaders/lstSRS-Gargantua_With_HDR_Bloom.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：5 / 封顶，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、抗锯齿、Bloom_Glow、Blur_Gaussian_Bokeh、Domain Warping
 - Pass/Input：pass buffer 4，image 1；input buffer 8，texture 2；预览 完整可预览
 
@@ -489,7 +489,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 
 **对照阅读**
 
-#240 Kerr Newman Black Hole / 以 Kerr-Newman 时空为核心的实时黑洞渲染器、#831 Space Orb / 2D 风格化行星 renderer、#346 Sunrise on saturn / CC0 的环状行星日出 shader、#814 Orbital Flights / 太空、星云或天体视觉效果
+#831 Space Orb / 2D 风格化行星 renderer、#240 Kerr Newman Black Hole / 以 Kerr-Newman 时空为核心的实时黑洞渲染器、#346 Sunrise on saturn / CC0 的环状行星日出 shader、#814 Orbital Flights / 太空、星云或天体视觉效果
 
 **边界与注意**
 

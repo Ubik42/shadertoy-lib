@@ -38,3 +38,12 @@ Image pass 只负责显示 Buffer A。Common 放 hash、平滑最小值和旋转
 - 图案依赖随机和折叠参数，改动小参数会大幅改变视觉。
 - 适合作为风格/纹理样本，不适合作为可控场景样本。
 
+## 二次复查记录
+
+这篇适合放在“有机抽象 SDF/噪声形态”的章节。它不是在模拟真实生物，而是用空间重复、折叠和 smooth min 生成一种“像花、像菌丝、像珊瑚”的视觉语法。学习时不要急着追问它画的是什么，应该关注它如何让抽象形态保持中心构图、层次和颜色秩序。
+
+Buffer A 是实际画面，Image 只显示 Buffer A。`map()` 先把空间放进重复网格，格子 ID 经 hash 后给每个 cell 不同相位；循环中反复折叠 `p.xz`、旋转、平移，并用球体距离/局部 shape 和当前 `scene` 做 `smin`。这些操作会产生类似万花筒的重复枝杈，但 smooth min 又让形体边界互相融合，所以不是硬几何拼接。
+
+全局 `material` 是很值得学的小技巧。它不是单独的材质 ID，而是在 `map()` 内部随着 shape 和 scene 的混合程度更新：`material = mix(material, float(index), smoothing(...))`。最终着色时用 `material`、`length(pos)` 和余弦 palette 生成颜色，于是颜色和几何生成过程绑定，复杂纹理不会完全随机。
+
+raymarch 只有约 30 步，并且在 march 中加入 white-noise dithering，让细碎结构和低步数误差变成柔和颗粒，而不是明显 banding。最后还把当前结果和上一帧 `texture(iChannel0) - 0.01` 做 max，形成轻微残影。教学中可把它作为“抽象程序纹理如何保持审美控制”的案例：重复/折叠提供复杂度，中心射线和 palette 提供秩序，dither/反馈提供柔化。

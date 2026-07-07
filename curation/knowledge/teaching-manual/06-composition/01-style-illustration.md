@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：初次深读 38，二次复查 10，二次审计候选 26
+- 整理质量：初次深读 38，二次复查 11，二次审计候选 26
 
 高频辅助技术：
 
@@ -961,7 +961,7 @@ distScene(vec3 pos, out float colorVariation) 是整幅画的核心。它返回�
 - 深读：[doc](../../../deep-generated/shaders/MscSzf-Noise_Contour.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：4 / 核心，优先级 89
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、鼠标、纹理采样、视频输入、色散_RGB Shift
 - Pass/Input：pass buffer 2，image 1；input buffer 2，texture 1；预览 完整可预览
 

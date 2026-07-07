@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：初次深读 47，二次复查 9，二次审计候选 30
+- 整理质量：初次深读 47，二次复查 10，二次审计候选 30
 
 高频辅助技术：
 
@@ -1398,7 +1398,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#561 when voxels wed pixels / 把 SDF、体素 DDA 和图像排线结合的 shader、#44 Hex Glitch / 复杂的六边形故障/干扰 shader、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理
+#44 Hex Glitch / 复杂的六边形故障/干扰 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#561 when voxels wed pixels / 把 SDF、体素 DDA 和图像排线结合的 shader、#933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理
 
 **边界与注意**
 
@@ -1525,7 +1525,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 - 深读：[doc](../../../deep-generated/shaders/lfscD7-Hex_Glitch.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：4 / 进阶，优先级 89
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、纹理采样、视频输入、Bloom_Glow、Blur_Gaussian_Bokeh、CRT_Glitch_扫描线、Hash_随机
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 3，texture 1；预览 完整可预览
 
@@ -1549,7 +1549,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 **对照阅读**
 
-#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程、#995 Simpler dither godrays / 单 pass、无 buffer 的屏幕空间 god rays 示例
+#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#513 edge glow / 视频后处理边缘发光 shader、#267 Anisotropic Blur Image Warp / 由向量场驱动的各向异性图像模糊/扭曲 shader
 
 **边界与注意**
 
@@ -1889,7 +1889,7 @@ domain warping 的核心是用噪声结果偏移下一次噪声采样坐标。�
 
 **对照阅读**
 
-#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#410 Bokeh Paralax / 程序化 2D bokeh 背景、#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#44 Hex Glitch / 复杂的六边形故障/干扰 shader
+#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#44 Hex Glitch / 复杂的六边形故障/干扰 shader、#410 Bokeh Paralax / 程序化 2D bokeh 背景、#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader
 
 **边界与注意**
 

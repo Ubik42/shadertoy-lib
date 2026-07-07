@@ -11,8 +11,8 @@
     "p2": 321
   },
   "counts_by_category": {
-    "complex-technique": 278,
-    "second-pass-reviewed": 213,
+    "complex-technique": 279,
+    "second-pass-reviewed": 218,
     "top-200-audit": 200,
     "multi-pass-feedback": 199,
     "preview-capability-gap": 124,
@@ -4862,144 +4862,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "lfscD7",
-      "name": "Hex Glitch",
-      "zh_subtitle": "复杂的六边形故障/干扰 shader",
-      "author": "igneus",
-      "likes": 573,
-      "sequence": 44,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 44).",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lfscD7",
-      "document_path": "curation/deep-generated/shaders/lfscD7-Hex_Glitch.md",
-      "local_folder": "assets/love-top-1000/000573-lfscD7-Hex_Glitch",
-      "render_sample": "artifacts/render-samples/lfscD7-Hex_Glitch.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 3,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "lstSRS",
-      "name": "Gargantua With HDR Bloom",
-      "zh_subtitle": "四 pass 的 Gargantua 黑洞复刻 shader",
-      "author": "sonicether",
-      "likes": 489,
-      "sequence": 59,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 59).",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lstSRS",
-      "document_path": "curation/deep-generated/shaders/lstSRS-Gargantua_With_HDR_Bloom.md",
-      "local_folder": "assets/love-top-1000/000489-lstSRS-Gargantua_With_HDR_Bloom",
-      "render_sample": "artifacts/render-samples/lstSRS-Gargantua_With_HDR_Bloom.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 8,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "NddSWs",
-      "name": "Taste of Noise 7",
-      "zh_subtitle": "有机噪声形态实验",
-      "author": "leon",
-      "likes": 474,
-      "sequence": 66,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 66).",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/NddSWs",
-      "document_path": "curation/deep-generated/shaders/NddSWs-Taste_of_Noise_7.md",
-      "local_folder": "assets/love-top-1000/000474-NddSWs-Taste_of_Noise_7",
-      "render_sample": "artifacts/render-samples/NddSWs-Taste_of_Noise_7.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "lt3XDM",
       "name": "Tiny Planet: Earth",
       "zh_subtitle": "小型地球隐式表面渲染器",
@@ -5158,96 +5020,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "ldfczS",
-      "name": "isovalues 3",
-      "zh_subtitle": "短小的噪声等值线反馈 shader",
-      "author": "FabriceNeyret2",
-      "likes": 349,
-      "sequence": 122,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 122).",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ldfczS",
-      "document_path": "curation/deep-generated/shaders/ldfczS-isovalues_3.md",
-      "local_folder": "assets/love-top-1000/000349-ldfczS-isovalues_3",
-      "render_sample": "artifacts/render-samples/ldfczS-isovalues_3.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "procedural-noise",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MscSzf",
-      "name": "Noise Contour",
-      "zh_subtitle": "多 pass 非真实感轮廓渲染",
-      "author": "candycat",
-      "likes": 348,
-      "sequence": 124,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 124).",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MscSzf",
-      "document_path": "curation/deep-generated/shaders/MscSzf-Noise_Contour.md",
-      "local_folder": "assets/love-top-1000/000348-MscSzf-Noise_Contour",
-      "render_sample": "artifacts/render-samples/MscSzf-Noise_Contour.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "lsXGzH",
@@ -16226,6 +15998,56 @@
       "second_pass_reviewed": false
     },
     {
+      "id": "ldfczS",
+      "name": "isovalues 3",
+      "zh_subtitle": "短小的噪声等值线反馈 shader",
+      "author": "FabriceNeyret2",
+      "likes": 349,
+      "sequence": 122,
+      "priority": "P2",
+      "score": 20,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 122).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ldfczS",
+      "document_path": "curation/deep-generated/shaders/ldfczS-isovalues_3.md",
+      "local_folder": "assets/love-top-1000/000349-ldfczS-isovalues_3",
+      "render_sample": "artifacts/render-samples/ldfczS-isovalues_3.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "Xd23Dh",
       "name": "Voronoise",
       "zh_subtitle": "Voronoi 与噪声之间的连续泛化函数",
@@ -18916,6 +18738,153 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "lfscD7",
+      "name": "Hex Glitch",
+      "zh_subtitle": "复杂的六边形故障/干扰 shader",
+      "author": "igneus",
+      "likes": 573,
+      "sequence": 44,
+      "priority": "P2",
+      "score": 8,
+      "categories": [
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 44).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lfscD7",
+      "document_path": "curation/deep-generated/shaders/lfscD7-Hex_Glitch.md",
+      "local_folder": "assets/love-top-1000/000573-lfscD7-Hex_Glitch",
+      "render_sample": "artifacts/render-samples/lfscD7-Hex_Glitch.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 3,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "lstSRS",
+      "name": "Gargantua With HDR Bloom",
+      "zh_subtitle": "四 pass 的 Gargantua 黑洞复刻 shader",
+      "author": "sonicether",
+      "likes": 489,
+      "sequence": 59,
+      "priority": "P2",
+      "score": 8,
+      "categories": [
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 59).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lstSRS",
+      "document_path": "curation/deep-generated/shaders/lstSRS-Gargantua_With_HDR_Bloom.md",
+      "local_folder": "assets/love-top-1000/000489-lstSRS-Gargantua_With_HDR_Bloom",
+      "render_sample": "artifacts/render-samples/lstSRS-Gargantua_With_HDR_Bloom.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "postprocessing",
+        "multi-pass-feedback",
+        "space-energy",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 4,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 8,
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "NddSWs",
+      "name": "Taste of Noise 7",
+      "zh_subtitle": "有机噪声形态实验",
+      "author": "leon",
+      "likes": 474,
+      "sequence": 66,
+      "priority": "P2",
+      "score": 8,
+      "categories": [
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 66).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/NddSWs",
+      "document_path": "curation/deep-generated/shaders/NddSWs-Taste_of_Noise_7.md",
+      "local_folder": "assets/love-top-1000/000474-NddSWs-Taste_of_Noise_7",
+      "render_sample": "artifacts/render-samples/NddSWs-Taste_of_Noise_7.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "lighting-materials",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "Xl2XRW",
       "name": "Where the River Goes",
       "zh_subtitle": "河流地形与水流渲染器",
@@ -19045,6 +19014,55 @@
         "image": 1
       },
       "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MscSzf",
+      "name": "Noise Contour",
+      "zh_subtitle": "多 pass 非真实感轮廓渲染",
+      "author": "candycat",
+      "likes": 348,
+      "sequence": 124,
+      "priority": "P2",
+      "score": 8,
+      "categories": [
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 124).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MscSzf",
+      "document_path": "curation/deep-generated/shaders/MscSzf-Noise_Contour.md",
+      "local_folder": "assets/love-top-1000/000348-MscSzf-Noise_Contour",
+      "render_sample": "artifacts/render-samples/MscSzf-Noise_Contour.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "texture": 1
+      },
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"

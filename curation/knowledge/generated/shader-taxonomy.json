@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:21:50.865Z",
+  "generated_at": "2026-07-07T17:23:57.024Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -4088,12 +4088,14 @@
           "bloom|glow|辉光|光晕",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
-          "video|视频",
           "hash|random|rand (|随机",
-          "noise|simplex|perlin|value noise|噪声"
+          "topic:procedural-noise",
+          "noise|simplex|perlin|value noise|噪声",
+          "video|视频"
         ],
         "topics": [
           "shader-fundamentals",
+          "procedural-noise",
           "lighting-materials",
           "postprocessing",
           "multi-pass-feedback",
@@ -5462,11 +5464,13 @@
           "volumetric|volume|density|scattering|cloud|fog|smoke|体积|密度场|散射"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "postprocessing",
           "multi-pass-feedback",
           "space-energy",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "blackhole",
@@ -11000,8 +11004,11 @@
           "antialias|AA|FXAA|抗锯齿"
         ],
         "topics": [
+          "shader-fundamentals",
+          "raymarching-sdf",
           "procedural-noise",
           "multi-pass-feedback",
+          "simulation-fluid",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"

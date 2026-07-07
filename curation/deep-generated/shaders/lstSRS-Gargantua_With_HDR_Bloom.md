@@ -36,3 +36,13 @@ Buffer B 做多 octave bloom 抓取；Buffer C/D 做横向和纵向高斯模糊�
 - 引力透镜是视觉近似，不是严格相对论光线追踪。
 - 没有背景星场，作者也在描述中提到未来可加。
 - 多 pass bloom 对本地渲染顺序和精度较敏感。
+
+## 二次复查记录
+
+这篇应该放在“视觉近似光线弯曲 + HDR bloom”的章节，而不是严格物理黑洞模拟。它的结构很清楚：Buffer A 负责生成高动态范围的黑洞和吸积盘，Buffer B/C/D 把亮部整理成多尺度模糊，Image 再把 bloom 加回并 tone map。电影感主要来自主渲染和 bloom 的配合，缺一边都会失真。
+
+Buffer A 中 `ITERATIONS=200`，主循环每步先 `WarpSpace(eyevec, raypos)`，把 ray direction 朝奇点方向轻微偏折，再推进 `raypos`。这是一种逐步弯曲射线的视觉近似：不解广义相对论测地线，但足以让吸积盘在黑洞上下方被拉成环。`GasDisc()` 用环状坐标和噪声纹理定义盘面覆盖率、颜色和 alpha，`Haze()` 在盘周围加额外发光雾，让高亮不只来自薄盘。
+
+Temporal AA 也不能忽略。Buffer A 会用 jitter/dither 采样，并在开启 `TEMPORAL_AA` 时读取历史帧缓解 200 步采样仍然存在的颗粒感。这个逻辑让它更像一个持续收敛的电影镜头，而不是单帧解析图。
+
+Bloom 是它的第二主角。Buffer B 把亮部打包成多 octave bloom 图，Buffer C/D 做横向/纵向模糊，Image 用 `GetBloom()` 从多个 octave 重建光晕，再 `color += GetBloom(uv) * 0.08` 加回主色。随后曝光乘到很高，再做压缩式 tone mapping 和调色。手册中应明确：黑洞主体的几何弯曲提供识别度，HDR bloom 提供“Interstellar 式发白、过曝、发光盘”的观感；只调 raymarch 不调 bloom，很难得到同类效果。

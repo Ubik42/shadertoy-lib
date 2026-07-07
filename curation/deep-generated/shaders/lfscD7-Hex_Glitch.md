@@ -36,3 +36,13 @@ Buffer A 的 `Render` 是主效果：把屏幕坐标转到 view 空间，执行 
 - Common 体量大，复用前最好拆分成坐标、随机、后期三个模块。
 - 视觉语义抽象，难以直接指定具体物体。
 - 自动截图只记录某个动画瞬间，不代表完整 morph 周期。
+
+## 二次复查记录
+
+这篇适合放在“屏幕空间坐标变形 + 后期 bloom”的章节。它不是把画面简单做 RGB 偏移，而是先构造一个会变形的六边形几何/折射主体，再叠加信号干扰和 bloom。教学上要把它拆成三层：Common 提供坐标、随机、颜色和 blur 工具；Buffer A 生成 glitch 主画面；Buffer B/Image 完成亮部扩散和合成。
+
+Buffer A 的 `Render()` 是核心。它先把屏幕坐标转到 view 空间，再通过 `Cartesian2DToHexagonalTiling()` 得到 hex 单元的 barycentric 坐标和格子 ID。`phase`、`morph`、`KickDrop`、ripple、zoom 和 stereographic-like 变形决定当前动画阶段：有时像一个半透明球体，有时被压扁成六边形网格，有时突然细分成更多 hex cell。这样 glitch 的形体不是随机跳动，而是有阶段性和结构感。
+
+`Interfere()` 负责把它变成“视频故障”。它会修改采样坐标、返回是否出现强位移，并改变 tint；后面还有 per-block hash、jpegDamage、颜色量化、AA/dither 等处理。真正像故障的地方来自多种小错误叠加：水平/垂直位移、色彩 tint、随机块状抖动、局部量化和动态 motion blur，而不是单一噪声。
+
+后期链路也值得单独讲。Buffer B 对 Buffer A 做 `SeparableBlurDown()`，Image 再用 `SeparableBlurUp()` 把 bloom 扩回全分辨率，并叠回主画面加 vignette。这个 shader 很适合教学“抽象效果也需要工程化 pass 分层”：如果只保留 hex tiling，画面会像图案；如果只保留干扰，会像坏信号；两者加 bloom 才形成发光故障体。

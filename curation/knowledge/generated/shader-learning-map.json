@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:21:51.520Z",
+  "generated_at": "2026-07-07T17:23:57.738Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -5798,6 +5798,7 @@
       "likes": 573,
       "topics": [
         "shader-fundamentals",
+        "procedural-noise",
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
@@ -5885,6 +5886,26 @@
             "reason": "文本强调后处理"
           },
           {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
+          {
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
@@ -5893,26 +5914,6 @@
             "chapter": "systems.multipass-feedback",
             "score": 20,
             "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 7,
-            "reason": "pass 数量 4"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
           }
         ],
         "manual_reasons": [
@@ -7837,11 +7838,13 @@
       "document_path": "curation/deep-generated/shaders/lstSRS-Gargantua_With_HDR_Bloom.md",
       "likes": 489,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "postprocessing",
         "multi-pass-feedback",
         "space-energy",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "natural.space-planet-nebula",
       "primary_chapter_title": "星空、星云、行星与宇宙尺度",
@@ -16284,8 +16287,11 @@
       "document_path": "curation/deep-generated/shaders/ldfczS-isovalues_3.md",
       "likes": 349,
       "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
         "procedural-noise",
         "multi-pass-feedback",
+        "simulation-fluid",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -16374,14 +16380,9 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "foundation.shaping-2d",
-            "score": 10,
-            "reason": "主分类是图案几何"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 22,
-            "reason": "文本强调 2D/形状"
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
           },
           {
             "chapter": "foundation.coordinates-color",
@@ -16389,9 +16390,14 @@
             "reason": "文本强调调色/颜色函数"
           },
           {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 10,
+            "reason": "主分类是图案几何"
           }
         ],
         "manual_reasons": [
