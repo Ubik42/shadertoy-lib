@@ -59,9 +59,9 @@
 | #591 Buffer pass bloom / buffer atlas 版 bloom pipeline | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 buffer atlas 版 bloom pipeline：先生成高亮几何源图，再按多个 mip/lod 做模糊并存进 tile，最后把多尺度 bloom 与原图合成并 tonemap。 | [doc](../../../deep-generated/shaders/lsBfRc-Buffer_pass_bloom.md) |
 | #941 oklab - optimized color mix / OKLab 感知混色优化演示 | 已深读，建议二次审计（reviewed_visual_and_code_optimized_oklab_color_mix_deep） | 一个 OKLab 感知混色优化演示。它把线性 RGB 转到 cube-rooted LMS 空间后直接插值，再立方并转回 RGB，省掉 OKLab 标准流程中对插值无贡献的线性 Lab 矩阵变换。画面用三组颜色对并排比较优化 OKLab … | [doc](../../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
 | #559 Three Pass DOF Example / 多 pass 景深示例 | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa） | 一个多 pass 景深示例。它先 raymarch 渲染反射球并在 alpha 中保存离焦半径，再用三次方向不同的 separable blur 累积大光斑，最后叠加轻微色差、tone mapping 和 gamma。 | [doc](../../../deep-generated/shaders/MsG3Dz-Three_Pass_DOF_Example.md) |
-| #679 Analytical Motionblur 3D / Analytical Motionblur 3D 可作为“无需... | 已深读，建议二次审计（reviewed_visual_and_code_mit） | Analytical Motionblur 3D 可作为“无需时间超采样的几何运动模糊”模板。它最适合用于球体、胶囊、线性移动简单体等可写解析求交的对象；对复杂 mesh 或 SDF 场景则需要近似或回到多采样。 | [doc](../../../deep-generated/shaders/MdB3Dw-Analytical_Motionblur_3D.md) |
 | #832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程 | 已深读，建议二次审计（reviewed_visual_and_code_crt_multipass_tutorial） | 一个结构清楚的 CRT 后处理教程。它把“源图”“屏幕模拟”“bloom”拆成三个 pass，适合学习 CRT 效果的组成部分，也适合作为 GameMaker/2D 游戏画面后处理的参考。 | [doc](../../../deep-generated/shaders/DtscRf-GM_Shaders_CRT.md) |
 | #561 when voxels wed pixels / 把 SDF、体素 DDA 和图像排线结合的 shader | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa） | 一个把 SDF、体素 DDA 和图像排线结合的 shader。第一 pass 同时追踪光滑 torus SDF 与体素化版本，第二 pass 根据亮度和图像梯度叠加轮廓、纸张噪声和多方向 crosshatch。 | [doc](../../../deep-generated/shaders/MsKfRw-when_voxels_wed_pixels.md) |
+| #462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个展示全场景径向模糊/god rays 后处理的 shader。Buffer A 只负责提供高对比 raymarched lattice，Image pass 沿屏幕焦点方向重复采样并衰减累积，让整个场景像被强光从焦点向外拉伸。 | [doc](../../../deep-generated/shaders/XsKGRW-Full_Scene_Radial_Blur.md) |
 
 本章学习目标：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：初次深读 47，二次复查 8，二次审计候选 30
+- 整理质量：初次深读 47，二次复查 9，二次审计候选 30
 
 高频辅助技术：
 
@@ -578,7 +578,7 @@ oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 R
 - 深读：[doc](../../../deep-generated/shaders/MdB3Dw-Analytical_Motionblur_3D.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 教程，优先级 93
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_mit）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mit）
 - 技术标签：相机射线与解析几何求交、解析几何求交、曲线_线段距离、SDF_Raymarching、Blur_Gaussian_Bokeh、色调映射、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

@@ -42,7 +42,7 @@
 | #220 Radiance Cascades 3D / 把 Radiance Cascades 思路扩展到 3D 的实... | 已深读，已有二次复查记录（reviewed_code_preview_limited） | 一个把 Radiance Cascades 思路扩展到 3D 的实时全局光照实验。它用 cubemap pass 存储多级方向探针，再在主画面中把探针间接光、太阳直射、材质和反射合并，用 shader 展示多次反弹光照的近似方案。 | [doc](../../../deep-generated/shaders/X3XfRM-Radiance_Cascades_3D.md) |
 | #250 Path traced GI / 多 buffer path traced GI 实验 | 已深读，已有二次复查记录（reviewed_visual_and_code_path_traced_gi_reprojection） | 一个多 buffer path traced GI 实验。它把命中位置、间接光重投影、直接光/体积雾合成和最终 DOF/bloom 分成不同 pass，只对 GI 部分做历史累积，以避免整个画面被时域混合拖糊。它适合学习“世界空间 hit… | [doc](../../../deep-generated/shaders/Wt3XRX-Path_traced_GI.md) |
 | #310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学... | 已深读，建议二次审计（reviewed_visual_and_code_restricted） | 一个渐进式 Monte Carlo/path tracing 教学 shader。它用 SDF sphere tracing 找交点，用随机半球方向做多次反弹，并把每帧的一条路径累积到 buffer 中，最终在 image pass 里平… | [doc](../../../deep-generated/shaders/MsdGzl-Basic_Montecarlo.md) |
-| #475 stochastic path tracer v1 / 教学型随机路径追踪器 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个教学型随机路径追踪器。它把解析球体和 SDF 水面放在同一场景里，支持反射、折射、滤色、简单体散射和环境贴图，并通过 Buffer A progressive accumulation 降噪。 | [doc](../../../deep-generated/shaders/4ddcRn-stochastic_path_tracer_v1.md) |
+| #475 stochastic path tracer v1 / 教学型随机路径追踪器 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个教学型随机路径追踪器。它把解析球体和 SDF 水面放在同一场景里，支持反射、折射、滤色、简单体散射和环境贴图，并通过 Buffer A progressive accumulation 降噪。 | [doc](../../../deep-generated/shaders/4ddcRn-stochastic_path_tracer_v1.md) |
 
 ### 横向比较顺序
 
@@ -57,10 +57,10 @@
 |---|---|---|---|
 | #799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo | 已深读，建议二次审计（reviewed_visual_and_code_analytic_2d_lighting） | 一个 2D 解析直接光照和软阴影 demo。它把所有线段端点按角度排序，对每个角区间判断首个遮挡/发光线段，再解析积分天空光和 area line light，Buffer A 让线段端点可拖动。 | [doc](../../../deep-generated/shaders/dlcXR4-Analytic_Direct_Lighting.md) |
 | #426 GLSL smallpt / GLSL 版 smallpt path tracer | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 GLSL 版 smallpt path tracer。它用解析 sphere 场景构造 Cornell box，在 buffer 中进行多材质路径追踪并跨帧累积样本，Image pass 只负责 gamma 校正显示。 | [doc](../../../deep-generated/shaders/4sfGDB-GLSL_smallpt.md) |
-| #475 stochastic path tracer v1 / 教学型随机路径追踪器 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个教学型随机路径追踪器。它把解析球体和 SDF 水面放在同一场景里，支持反射、折射、滤色、简单体散射和环境贴图，并通过 Buffer A progressive accumulation 降噪。 | [doc](../../../deep-generated/shaders/4ddcRn-stochastic_path_tracer_v1.md) |
 | #310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学... | 已深读，建议二次审计（reviewed_visual_and_code_restricted） | 一个渐进式 Monte Carlo/path tracing 教学 shader。它用 SDF sphere tracing 找交点，用随机半球方向做多次反弹，并把每帧的一条路径累积到 buffer 中，最终在 image pass 里平… | [doc](../../../deep-generated/shaders/MsdGzl-Basic_Montecarlo.md) |
 | #620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景 | 已深读，建议二次审计（reviewed_visual_and_code） | Raytraced Rolling Ball 是一个实时伪路径追踪走廊场景。它用解析球体/盒体求交、程序化 emissive 方格、多跳粗糙反射和 temporal accumulation 生成彩色全局光照，再用深度场景深和硬件 blo… | [doc](../../../deep-generated/shaders/DstcWn-Raytraced_Rolling_Ball.md) |
 | #407 More spheres / 简单但完整的彩球 path tracer | 已深读，建议二次审计（reviewed_visual_and_code） | 一个简单但完整的彩球 path tracer。它用解析球/平面求交生成大量随机球体，结合 DOF、motion blur、余弦半球采样和多次反弹，展示 path tracing 基础效果。 | [doc](../../../deep-generated/shaders/lsX3DH-More_spheres.md) |
+| #430 Shiny sphere lights / 解析几何灯光 demo | 已深读，建议二次审计（reviewed_visual_and_code） | 一个解析几何灯光 demo。它用 27 个球构成阵列，每秒选一个球作为发光球，结合解析相交、面积阴影、环境遮蔽和一次反射，展示球面光源在简单几何场景中的柔和阴影与高光。 | [doc](../../../deep-generated/shaders/ltjGDd-Shiny_sphere_lights.md) |
 
 本章学习目标：掌握估算法线、漫反射、镜面、软阴影、环境遮蔽和补光。
 
@@ -70,7 +70,7 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 5，核心 4
 - 预览能力：完整可预览 14，视觉可预览 1
-- 整理质量：初次深读 15，二次复查 4，二次审计候选 11
+- 整理质量：初次深读 15，二次复查 5，二次审计候选 11
 
 高频辅助技术：
 
@@ -401,7 +401,7 @@ path tracing 示例可拆成随机数、采样方向、SDF 求交、显式光源
 - 深读：[doc](../../../deep-generated/shaders/4ddcRn-stochastic_path_tracer_v1.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体、水体与海面、解析几何求交、SDF_Raymarching、Cubemap、纹理采样
 - Pass/Input：pass buffer 1，image 1；input buffer 2，cubemap 1；预览 完整可预览
 

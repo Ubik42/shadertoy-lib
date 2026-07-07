@@ -38,8 +38,8 @@
 | #22 Hash without Sine / 跨平台 hash 函数工具 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个跨平台 hash 函数工具 shader。它提供不依赖三角函数的 hash11 到 hash44 函数族，并用左右分屏对比新 hash 与传统 sine hash 的噪声分布。它的主要价值是可复用工具函数：为噪声、随机采样、程序纹理和… | [doc](../../../deep-generated/shaders/4djSRW-Hash_without_Sine.md) |
 | #210 Hash Functions for GPU Rendering / GPU hash 函数论文配套可视化 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 GPU hash 函数论文配套可视化 shader。它收集多种常见 hash/RNG 实现，并把输出按 bitplane 或 RGB 形式铺成网格，方便直接观察随机函数的条纹、相关性和位分布质量。 | [doc](../../../deep-generated/shaders/XlGcRh-Hash_Functions_for_GPU_Rendering.md) |
 | #311 1D, 2D & 3D Value Noise / value noise 教学 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 value noise 教学 shader。它实现 1D、2D、3D 三个版本的整数格 value noise 和 fbm，并在同一画面里分别展示曲线、平面纹理和三维球体/地面材质效果。 | [doc](../../../deep-generated/shaders/4dS3Wd-_1D_2D_3D_Value_Noise.md) |
-| #41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 IQ 的 domain warping 教学型 shader。它用多层 fbm 输出去扭曲下一层 fbm 的输入坐标，生成类似大理石、烟雾和流体颜料的连续纹理，再用手动导数法线做浅浮雕光照。适合学习程序纹理中“噪声驱动噪声”的域扭曲。 | [doc](../../../deep-generated/shaders/lsl3RH-Warping_-_procedural_2.md) |
-| #117 Warping - procedural 1 / 经典二维域扭曲纹理 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个经典二维域扭曲纹理。它用多层 fbm 先生成低频偏移，再用偏移后的坐标生成二级位移和最终强度场，配合差分法线与调色，把纯噪声变成类似大理石、云纹或流体褶皱的程序图案。 | [doc](../../../deep-generated/shaders/4s23zz-Warping_-_procedural_1.md) |
+| #41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 IQ 的 domain warping 教学型 shader。它用多层 fbm 输出去扭曲下一层 fbm 的输入坐标，生成类似大理石、烟雾和流体颜料的连续纹理，再用手动导数法线做浅浮雕光照。适合学习程序纹理中“噪声驱动噪声”的域扭曲。 | [doc](../../../deep-generated/shaders/lsl3RH-Warping_-_procedural_2.md) |
+| #117 Warping - procedural 1 / 经典二维域扭曲纹理 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个经典二维域扭曲纹理。它用多层 fbm 先生成低频偏移，再用偏移后的坐标生成二级位移和最终强度场，配合差分法线与调色，把纯噪声变成类似大理石、云纹或流体褶皱的程序图案。 | [doc](../../../deep-generated/shaders/4s23zz-Warping_-_procedural_1.md) |
 | #126 Voronoise / Voronoi 与噪声之间的连续泛化函数 | 已深读，可直接学习（reviewed_visual_and_code） | 一个 Voronoi 与噪声之间的连续泛化函数。它对邻近网格 feature point 的随机值按距离加权平均，并用两个参数控制点的抖动程度和距离权重尖锐度，从而在细胞噪声、平滑噪声和 Voronoi 感之间过渡。 | [doc](../../../deep-generated/shaders/Xd23Dh-Voronoise.md) |
 | #283 Noise - value - 3D / MIT 许可的 3D value noise 教程 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 MIT 许可的 3D value noise 教程 shader。它实现 integer hash、float hash 和 texture LUT 三种取随机 lattice 值的方法，并在球体和平面上对比单层 3D value … | [doc](../../../deep-generated/shaders/4sfGzS-Noise_-_value_-_3D.md) |
 | #431 Noise Lab (3D) / 3D noise lab 教学 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 3D noise lab 教学 shader。它在同一场景中实现 value/perlin/simplex noise，并展示普通累加、绝对值累加、sin 变体等组合如何生成云、火、大理石和球体纹理。 | [doc](../../../deep-generated/shaders/4sc3z2-Noise_Lab_3D_.md) |
@@ -57,11 +57,11 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #453 Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle... | 已深读，建议二次审计（reviewed_visual_and_code） | 一个用于体积云的 tileable 3D Perlin-Worley noise 生成器和诊断视图。它把多个三维噪声通道打包到 2D buffer 的 RGBA 中，通过鼠标切换切片，展示 Perlin-Worley 主体形状和高频 Wo… | [doc](../../../deep-generated/shaders/3dVXDc-Tileable_Perlin-Worley_3D.md) |
-| #41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 IQ 的 domain warping 教学型 shader。它用多层 fbm 输出去扭曲下一层 fbm 的输入坐标，生成类似大理石、烟雾和流体颜料的连续纹理，再用手动导数法线做浅浮雕光照。适合学习程序纹理中“噪声驱动噪声”的域扭曲。 | [doc](../../../deep-generated/shaders/lsl3RH-Warping_-_procedural_2.md) |
-| #117 Warping - procedural 1 / 经典二维域扭曲纹理 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个经典二维域扭曲纹理。它用多层 fbm 先生成低频偏移，再用偏移后的坐标生成二级位移和最终强度场，配合差分法线与调色，把纯噪声变成类似大理石、云纹或流体褶皱的程序图案。 | [doc](../../../deep-generated/shaders/4s23zz-Warping_-_procedural_1.md) |
 | #431 Noise Lab (3D) / 3D noise lab 教学 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 3D noise lab 教学 shader。它在同一场景中实现 value/perlin/simplex noise，并展示普通累加、绝对值累加、sin 变体等组合如何生成云、火、大理石和球体纹理。 | [doc](../../../deep-generated/shaders/4sc3z2-Noise_Lab_3D_.md) |
 | #652 3d simplex noise / MIT 许可的 3D simplex noise 教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit_noise_reference） | MIT 许可的 3D simplex noise 教学 shader。它完整实现 random3、skew/unskew、四面体 surflet 权重和 4 octave fractal simplex，对比展示基础 simplex 与旋… | [doc](../../../deep-generated/shaders/XsX3zB-3d_simplex_noise.md) |
 | #613 Noise - value - 2D / 这是一个 2D value noise 教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit） | 这是一个 2D value noise 教学 shader：左边展示单层 value noise 的块状插值结果，右边展示相同噪声函数经过 4 层 fBM 后的自然纹理效果。代码短、依赖少，特别适合学习程序噪声从格点 hash 到平滑插值… | [doc](../../../deep-generated/shaders/lsf3WH-Noise_-_value_-_2D.md) |
+| #637 Noise - gradient - 2D / gradient noise 教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit） | Noise - gradient - 2D 是一个 gradient noise 教学 shader。它用格点随机梯度向量和局部位移点积生成连续噪声，并展示单层 noise 与 4 octave fBM 的差异。适合和 lsf3WH 的 … | [doc](../../../deep-generated/shaders/XdXGW8-Noise_-_gradient_-_2D.md) |
+| #94 Base warp fBM / domain-warped fBM 基础纹理 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 domain-warped fBM 基础纹理。它用嵌套 fbm 反复扭曲采样坐标，让普通 value noise 变成流动的粉紫云雾/液体纹理，并用自定义 colormap 映射成高饱和色块。 | [doc](../../../deep-generated/shaders/tdG3Rd-Base_warp_fBM.md) |
 
 本章学习目标：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：初次深读 46，二次复查 3，二次审计候选 25
+- 整理质量：初次深读 46，二次复查 6，二次审计候选 25
 
 高频辅助技术：
 
@@ -286,7 +286,7 @@ Common 文件实现和列出大量 GPU hash/RNG：hashwithoutsine*、pcg3d/pcg4d
 
 **对照阅读**
 
-#283 Noise - value - 3D / MIT 许可的 3D value noise 教程 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#613 Noise - value - 2D / 这是一个 2D value noise 教学 shader、#637 Noise - gradient - 2D / gradient noise 教学 shader
+#283 Noise - value - 3D / MIT 许可的 3D value noise 教程 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#117 Warping - procedural 1 / 经典二维域扭曲纹理、#613 Noise - value - 2D / 这是一个 2D value noise 教学 shader
 
 **边界与注意**
 
@@ -299,7 +299,7 @@ Common 文件实现和列出大量 GPU hash/RNG：hashwithoutsine*、pcg3d/pcg4d
 - 深读：[doc](../../../deep-generated/shaders/lsl3RH-Warping_-_procedural_2.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 教程，优先级 96
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：法线、阴影、AO 与基础光照、Domain Warping、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、反馈 Buffer、流体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -337,7 +337,7 @@ Common 文件实现和列出大量 GPU hash/RNG：hashwithoutsine*、pcg3d/pcg4d
 - 深读：[doc](../../../deep-generated/shaders/4s23zz-Warping_-_procedural_1.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 教程，优先级 96
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：法线、阴影、AO 与基础光照、Domain Warping、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、反馈 Buffer、流体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -361,7 +361,7 @@ domain warping 的关键是“用噪声坐标去采样另一个噪声”，而�
 
 **对照阅读**
 
-#41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader、#681 Blocks / 纹理化二维 Voronoi 方块 shader、#535 Rounded Voronoi Borders / 圆角 Voronoi 边界材质、#94 Base warp fBM / domain-warped fBM 基础纹理
+#41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader、#25 2D Clouds / 轻量 2D 程序云 shader、#681 Blocks / 纹理化二维 Voronoi 方块 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
 
 **边界与注意**
 
@@ -513,7 +513,7 @@ Common 是核心，包含 tileable 版本的 gradientNoise、worleyNoise、perli
 
 **对照阅读**
 
-#653 Swirly Thing / Curl noise 纹理流动 shader、#671 3D Cellular Tiling / 用可重复 cellular tile 伪造 3D Vorono...、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本
+#653 Swirly Thing / Curl noise 纹理流动 shader、#671 3D Cellular Tiling / 用可重复 cellular tile 伪造 3D Vorono...、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#25 2D Clouds / 轻量 2D 程序云 shader
 
 **边界与注意**
 
@@ -892,7 +892,7 @@ Simplex noise 的核心是 skew lattice、选择 simplex 三角形、顶点梯�
 
 **对照阅读**
 
-#826 Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader、#448 Spherical voronoi / 球面 Voronoi 分布算法可视化、#791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#671 3D Cellular Tiling / 用可重复 cellular tile 伪造 3D Vorono...
+#826 Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader、#41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader、#448 Spherical voronoi / 球面 Voronoi 分布算法可视化、#791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本
 
 **边界与注意**
 
@@ -930,7 +930,7 @@ Visualizing Curl Noise 是一个“curl 场驱动坐标反馈”的视觉化样�
 
 **对照阅读**
 
-#741 Noise Flow Lines / 二维噪声流线实时近似方案、#653 Swirly Thing / Curl noise 纹理流动 shader、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader
+#741 Noise Flow Lines / 二维噪声流线实时近似方案、#653 Swirly Thing / Curl noise 纹理流动 shader、#41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡
 
 **边界与注意**
 
@@ -1234,7 +1234,7 @@ Infinite zoom 可理解为多层 fBm：频率随时间放大，振幅反向衰�
 
 **对照阅读**
 
-#681 Blocks / 纹理化二维 Voronoi 方块 shader、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#117 Warping - procedural 1 / 经典二维域扭曲纹理、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader
+#681 Blocks / 纹理化二维 Voronoi 方块 shader、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader、#117 Warping - procedural 1 / 经典二维域扭曲纹理
 
 **边界与注意**
 
@@ -1741,7 +1741,7 @@ Noise Holes 是一个把 simplex noise 转成“彩色纸层洞”的 2D shader�
 - 深读：[doc](../../../deep-generated/shaders/4tdSWr-2D_Clouds.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 87
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、坐标系统、时间驱动与调色、纹理采样、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1765,7 +1765,7 @@ Noise Holes 是一个把 simplex noise 转成“彩色纸层洞”的 2D shader�
 
 **对照阅读**
 
-#94 Base warp fBM / domain-warped fBM 基础纹理、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#944 Snowy / 纯程序 2D 雪景 shader
+#117 Warping - procedural 1 / 经典二维域扭曲纹理、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#94 Base warp fBM / domain-warped fBM 基础纹理、#453 Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle...
 
 **边界与注意**
 

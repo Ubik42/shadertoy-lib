@@ -74,6 +74,16 @@ Analytical Motionblur 3D 可作为“无需时间超采样的几何运动模糊�
 - thumbnail: assets/love-top-1000/000145-MdB3Dw-Analytical_Motionblur_3D/thumbnail.jpg
 - no external media dependency detected
 
+## 二次复查记录
+
+Analytical Motionblur 3D 的教学价值在于它把运动模糊从“后处理拖影”拉回到几何求交问题。普通 ray-sphere intersection 只求沿射线距离 `t`；这里球心还随快门时间 `s` 线性移动，于是问题变成“射线在快门区间 [0,1] 内有多少时间被扫过的球覆盖”。`iSphere(ro, rd, sp, ve, nor)` 返回的 `res.y` 就是这个覆盖率。
+
+函数内部把球心速度 `ve`、相机到球心向量 `rc`、射线方向 `rd` 组合成若干点积：`A/B` 是静态球求交的常见项，`C/D/E` 描述速度和射线/相对位置的关系。求出命中时间区间 `[ta,tb]` 后，代码取区间中点重新计算一次距离和 normal，只着色一次，再用覆盖率把物体色与背景混合。
+
+源码保留 brute force 分支是手册里最该展示的部分。关闭 `USE_ANALYTICAL_MBLUR` 后，它会采 32 个快门时间点逐个做静态球求交再平均；解析版本则用一个方程直接得到覆盖率。两者差异主要来自解析版本只在中点着色，所以轮廓覆盖很准，但快门期内光照/法线变化不会完整积分。
+
+迁移时可以把它作为“可解析形体的廉价运动模糊”模板：球、胶囊、圆盘、线段、粒子光斑等对象很适合；复杂 mesh、SDF 组合、相互遮挡或旋转形变则很难直接套。它和屏幕空间 velocity blur 的定位不同，前者知道几何扫掠体，适合少量关键快速物体；后者适合整帧已有图像的统一后处理。
+
 ## 后续复查重点
 
 - 可抽取 `iSphere` 为“moving sphere intersection”参考片段。

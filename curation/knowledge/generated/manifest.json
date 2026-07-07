@@ -422,7 +422,7 @@
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 755
+        "count": 756
       },
       {
         "id": "procedural-noise",
@@ -442,7 +442,7 @@
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 257
+        "count": 258
       },
       {
         "id": "lighting-materials",
@@ -457,7 +457,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 403
+        "count": 404
       },
       {
         "id": "multi-pass-feedback",
@@ -467,7 +467,7 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 204
+        "count": 205
       },
       {
         "id": "patterns-geometry",
@@ -487,7 +487,7 @@
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 352
+        "count": 354
       },
       {
         "id": "texture-media",
@@ -502,7 +502,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 661
+        "count": 662
       }
     ],
     "pass_types": [

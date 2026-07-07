@@ -5,16 +5,16 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 415,
+    "queued_count": 414,
     "p0": 0,
-    "p1": 100,
-    "p2": 315
+    "p1": 96,
+    "p2": 318
   },
   "counts_by_category": {
-    "complex-technique": 304,
-    "multi-pass-feedback": 225,
+    "complex-technique": 303,
+    "multi-pass-feedback": 224,
     "top-200-audit": 200,
-    "second-pass-reviewed": 177,
+    "second-pass-reviewed": 181,
     "preview-capability-gap": 130,
     "media-runtime-audit": 122,
     "missing-media": 73,
@@ -24,8 +24,8 @@
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 100,
-    "P2": 315
+    "P1": 96,
+    "P2": 318
   },
   "queue": [
     {
@@ -3487,50 +3487,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "4tdSWr",
-      "name": "2D Clouds",
-      "zh_subtitle": "轻量 2D 程序云 shader",
-      "author": "drift",
-      "likes": 721,
-      "sequence": 25,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 25).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4tdSWr",
-      "document_path": "curation/deep-generated/shaders/4tdSWr-2D_Clouds.md",
-      "local_folder": "assets/love-top-1000/000721-4tdSWr-2D_Clouds",
-      "render_sample": "artifacts/render-samples/4tdSWr-2D_Clouds.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "simulation-fluid",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "XsyGWV",
       "name": "Sirenian Dawn",
       "zh_subtitle": "程序化外星黎明地形 shader",
@@ -3573,48 +3529,6 @@
         "buffer": 2,
         "texture": 1
       },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "lsl3RH",
-      "name": "Warping - procedural 2",
-      "zh_subtitle": "IQ 的 domain warping 教学型 shader",
-      "author": "iq",
-      "likes": 585,
-      "sequence": 41,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 41).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lsl3RH",
-      "document_path": "curation/deep-generated/shaders/lsl3RH-Warping_-_procedural_2.md",
-      "local_folder": "assets/love-top-1000/000585-lsl3RH-Warping_-_procedural_2",
-      "render_sample": "artifacts/render-samples/lsl3RH-Warping_-_procedural_2.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "simulation-fluid",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
@@ -4034,50 +3948,6 @@
       "input_types": {
         "texture": 1
       },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4s23zz",
-      "name": "Warping - procedural 1",
-      "zh_subtitle": "经典二维域扭曲纹理",
-      "author": "iq",
-      "likes": 355,
-      "sequence": 117,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 117).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4s23zz",
-      "document_path": "curation/deep-generated/shaders/4s23zz-Warping_-_procedural_1.md",
-      "local_folder": "assets/love-top-1000/000355-4s23zz-Warping_-_procedural_1",
-      "render_sample": "artifacts/render-samples/4s23zz-Warping_-_procedural_1.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "simulation-fluid",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
@@ -4667,50 +4537,6 @@
       "missing_media_inputs": [
         "musicstream:ch0:https://soundcloud.com/lotekstyle/lotek-style-she-danced-to-tainted-love-distracted-globe-prom-night-mix?si=3d284d8939304a2db4af73bfa86ae6c2&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
       ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MdB3Dw",
-      "name": "Analytical Motionblur 3D",
-      "zh_subtitle": "Analytical Motionblur 3D 可作为“无需...",
-      "author": "iq",
-      "likes": 145,
-      "sequence": 679,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdB3Dw",
-      "document_path": "curation/deep-generated/shaders/MdB3Dw-Analytical_Motionblur_3D.md",
-      "local_folder": "assets/love-top-1000/000145-MdB3Dw-Analytical_Motionblur_3D",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_mit",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
       ],
@@ -5818,54 +5644,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "4ddcRn",
-      "name": "stochastic path tracer v1",
-      "zh_subtitle": "教学型随机路径追踪器",
-      "author": "otaviogood",
-      "likes": 174,
-      "sequence": 475,
-      "priority": "P2",
-      "score": 36,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4ddcRn",
-      "document_path": "curation/deep-generated/shaders/4ddcRn-stochastic_path_tracer_v1.md",
-      "local_folder": "assets/love-top-1000/000174-4ddcRn-stochastic_path_tracer_v1",
-      "render_sample": "artifacts/render-samples/4ddcRn-stochastic_path_tracer_v1.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "multi-pass-feedback",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "cubemap": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "ltj3zW",
@@ -16659,6 +16437,58 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "4ddcRn",
+      "name": "stochastic path tracer v1",
+      "zh_subtitle": "教学型随机路径追踪器",
+      "author": "otaviogood",
+      "likes": 174,
+      "sequence": 475,
+      "priority": "P2",
+      "score": 24,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed"
+      ],
+      "reasons": [
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4ddcRn",
+      "document_path": "curation/deep-generated/shaders/4ddcRn-stochastic_path_tracer_v1.md",
+      "local_folder": "assets/love-top-1000/000174-4ddcRn-stochastic_path_tracer_v1",
+      "render_sample": "artifacts/render-samples/4ddcRn-stochastic_path_tracer_v1.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "path-tracing",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "cubemap": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "ltdyDl",
       "name": "Puffy",
       "zh_subtitle": "SDF 河豚角色 shader",
@@ -20412,6 +20242,54 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "4tdSWr",
+      "name": "2D Clouds",
+      "zh_subtitle": "轻量 2D 程序云 shader",
+      "author": "drift",
+      "likes": 721,
+      "sequence": 25,
+      "priority": "P2",
+      "score": 16,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 25).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4tdSWr",
+      "document_path": "curation/deep-generated/shaders/4tdSWr-2D_Clouds.md",
+      "local_folder": "assets/love-top-1000/000721-4tdSWr-2D_Clouds",
+      "render_sample": "artifacts/render-samples/4tdSWr-2D_Clouds.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "simulation-fluid",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "MdXyzX",
       "name": "Very fast procedural ocean",
       "zh_subtitle": "追求速度的程序海面 shader",
@@ -20461,6 +20339,52 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "lsl3RH",
+      "name": "Warping - procedural 2",
+      "zh_subtitle": "IQ 的 domain warping 教学型 shader",
+      "author": "iq",
+      "likes": 585,
+      "sequence": 41,
+      "priority": "P2",
+      "score": 16,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 41).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/lsl3RH",
+      "document_path": "curation/deep-generated/shaders/lsl3RH-Warping_-_procedural_2.md",
+      "local_folder": "assets/love-top-1000/000585-lsl3RH-Warping_-_procedural_2",
+      "render_sample": "artifacts/render-samples/lsl3RH-Warping_-_procedural_2.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "simulation-fluid",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "ll2GD3",
       "name": "Palettes",
       "zh_subtitle": "余弦调色板公式演示 shader",
@@ -20497,6 +20421,54 @@
         "space-energy",
         "texture-media",
         "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4s23zz",
+      "name": "Warping - procedural 1",
+      "zh_subtitle": "经典二维域扭曲纹理",
+      "author": "iq",
+      "likes": 355,
+      "sequence": 117,
+      "priority": "P2",
+      "score": 16,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 117).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4s23zz",
+      "document_path": "curation/deep-generated/shaders/4s23zz-Warping_-_procedural_1.md",
+      "local_folder": "assets/love-top-1000/000355-4s23zz-Warping_-_procedural_1",
+      "render_sample": "artifacts/render-samples/4s23zz-Warping_-_procedural_1.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "simulation-fluid",
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media",
         "visual-composition"
       ],
       "pass_types": {

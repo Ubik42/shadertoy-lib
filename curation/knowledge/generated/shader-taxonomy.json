@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:47:45.396Z",
+  "generated_at": "2026-07-07T16:50:01.032Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -2338,11 +2338,13 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "raymarching-sdf",
           "procedural-noise",
           "fractal-folding",
           "volumetric-clouds",
           "water-terrain-nature",
           "simulation-fluid",
+          "interaction-game-ui",
           "texture-media",
           "visual-composition"
         ],
@@ -3829,8 +3831,10 @@
           "procedural-noise",
           "volumetric-clouds",
           "lighting-materials",
+          "postprocessing",
           "simulation-fluid",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "2d",
@@ -10634,9 +10638,11 @@
           "shader-fundamentals",
           "procedural-noise",
           "volumetric-clouds",
+          "water-terrain-nature",
           "lighting-materials",
           "simulation-fluid",
           "patterns-geometry",
+          "interaction-game-ui",
           "texture-media",
           "visual-composition"
         ],
@@ -41325,6 +41331,7 @@
           "lighting-materials",
           "path-tracing",
           "multi-pass-feedback",
+          "simulation-fluid",
           "texture-media",
           "visual-composition"
         ],
