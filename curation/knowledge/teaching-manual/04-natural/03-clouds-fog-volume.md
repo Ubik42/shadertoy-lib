@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 18，教程 16，参考 6，案例 4，进阶 4，封顶 1
 - 预览能力：完整可预览 44，视觉可预览 3，媒体缺失 2
-- 整理质量：初次深读 49，二次复查 12，二次审计候选 49
+- 整理质量：初次深读 49，二次复查 13，二次审计候选 49
 
 高频辅助技术：
 
@@ -1112,7 +1112,7 @@ d<阈值 后再积累密度，比全程固定步长积分更便宜。；用 pos+
 
 **对照阅读**
 
-#612 Postcard / 动态云层明信片风景、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#889 Sky001 / 单 pass 体积云入门 shader、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader
+#612 Postcard / 动态云层明信片风景、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#889 Sky001 / 单 pass 体积云入门 shader、#164 jetstream / 圆柱壳体积云隧道 shader
 
 **边界与注意**
 
@@ -1680,7 +1680,7 @@ Sky001 是一个单 pass 体积云入门 shader。它把天空问题缩小成一
 
 **对照阅读**
 
-#889 Sky001 / 单 pass 体积云入门 shader、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现、#707 Real time PBR Volumetric Clouds / 实时体积云学习案例
+#889 Sky001 / 单 pass 体积云入门 shader、#164 jetstream / 圆柱壳体积云隧道 shader、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现
 
 **边界与注意**
 
@@ -1694,7 +1694,7 @@ Sky001 是一个单 pass 体积云入门 shader。它把天空问题缩小成一
 - 深读：[doc](../../../deep-generated/shaders/XlsGRs-jetstream.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 核心，优先级 89
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、纹理采样、Blur_Gaussian_Bokeh、fBM_多层噪声、Hash_随机、反射_折射_Fresnel
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -2021,7 +2021,7 @@ Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。；把光照穿�
 
 **对照阅读**
 
-#1000 Nox / 单 pass 短代码月夜云雾 shader、#284 [SH17A] Tiny Clouds / 极短体积云 shader、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#495 Above the clouds / 经典体积云海 shader
+#1000 Nox / 单 pass 短代码月夜云雾 shader、#284 [SH17A] Tiny Clouds / 极短体积云 shader、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#164 jetstream / 圆柱壳体积云隧道 shader
 
 **边界与注意**
 

@@ -1,7 +1,7 @@
 # Optimization / Code Golf
 
 - Topic ID: `optimization-code-golf`
-- Indexed shaders: 138
+- Indexed shaders: 139
 - Query: `npm run knowledge:query -- --topic=optimization-code-golf --limit=12`
 
 ## Learning Use
@@ -37,6 +37,7 @@
 | iResolution, iMouse, iDate, etc | Shadertoy 调试与工具面板 | `llySRh` | FabriceNeyret2 | 356 | [doc](../../deep-generated/shaders/llySRh-iResolution_iMouse_iDate_etc.md) | 一个 Shadertoy 调试与工具面板。它用字体纹理打印分辨率、鼠标、时间、日期、音频、键盘和通道尺寸，并附带抗锯齿线段、圆形、颜色和纹理访问示例，适合作为 shader 输入变量和小型 UI 绘制的参考。 |
 | Neural Stanford Bunny (5 kb) | 用隐式神经网络压缩的 Stanford Bunny | `wtVyWK` | blackle | 350 | [doc](../../deep-generated/shaders/wtVyWK-Neural_Stanford_Bunny_5_kb_.md) | 一个用隐式神经网络压缩的 Stanford Bunny。它把 bunny 的 SDF 权重直接写成 GLSL 中的 mat4 和 sin 层，用 sphere tracing 命中隐式表面，再通过差分法线、反射和程序高光渲染出 5KB 级别的兔子模型。 |
 | Brush Experiment 3 | 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验 | `ltj3Wc` | 104 | 340 | [doc](../../deep-generated/shaders/ltj3Wc-Brush_Experiment_3.md) | 一个把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验。直线和圆弧都被映射到统一的笔画坐标，沿笔画方向用噪声纤维、鼠标可调的衰减曲线、纸面渗墨和随机污点混合颜色，生成带纸张质感的红黑水墨痕迹。 |
+| Hot Shower | 短小的热流冲刷行星 shader | `4lf3Rj` | Kali | 328 | [doc](../../deep-generated/shaders/4lf3Rj-Hot_Shower.md) | 一个短小的热流冲刷行星 shader。它用 tile-folded kaliset 分形作为体积流场，在球体附近按距离扭曲和增强密度，再沿视线积分出红色高温粒子流、热雾和被照亮的行星边缘。 |
 | Neon Lit Hexagons | 实时 raymarch 的霓虹六边形科幻地面 | `MsVfz1` | Shane | 325 | [doc](../../deep-generated/shaders/MsVfz1-Neon_Lit_Hexagons.md) | 一个实时 raymarch 的霓虹六边形科幻地面。它用重复 hex cell 生成不同高度的金属柱体和嵌入式发光薄层，在主 raymarch 中累积发光距离场，再用软阴影、AO、纹理 bump、环境光和雾化做出低视角的赛博地面镜头。 |
 | Sphere Gears | 高度优化的球面齿轮 SDF shader | `tt2XzG` | iq | 295 | [doc](../../deep-generated/shaders/tt2XzG-Sphere_Gears.md) | 一个高度优化的球面齿轮 SDF shader：单个齿轮由环、齿、球壳切片、支架和轴组合而成，整个齿轮球通过对称坐标变换只评估少数代表齿轮，再用 bounding sphere、AO、soft shadow、金属高光和程序音效做成完整机械演示。 |
 | Dust [417 Chars] | 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh... | `cdG3Wd` | Xor | 294 | [doc](../../deep-generated/shaders/cdG3Wd-Dust_417_Chars_.md) | 一个把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 shader。Common 用宏压缩样板，Buffer A 在重复盒距离场中 raymarch，并在命中后把采样点随机拉回相机路径制造 dust 体积分布，Image pass 只显示反馈结果。最终画面像一张高噪点、高对比的体积光废... |
@@ -65,4 +66,3 @@
 | More spheres | 简单但完整的彩球 path tracer | `lsX3DH` | reinder | 187 | [doc](../../deep-generated/shaders/lsX3DH-More_spheres.md) | 一个简单但完整的彩球 path tracer。它用解析球/平面求交生成大量随机球体，结合 DOF、motion blur、余弦半球采样和多次反弹，展示 path tracing 基础效果。 |
 | Motion Blur Visualization | 极简 motion blur 教学 shader | `XdXXz4` | HLorenzi | 184 | [doc](../../deep-generated/shaders/XdXXz4-Motion_Blur_Visualization.md) | 一个极简 motion blur 教学 shader。它把同一个运动圆盘分成六列，分别展示不同帧率下的离散采样和时间积分结果，用 32 次历史采样近似曝光时间内的模糊。 |
 | Noise Lab (3D) | 3D noise lab 教学 shader | `4sc3z2` | candycat | 184 | [doc](../../deep-generated/shaders/4sc3z2-Noise_Lab_3D_.md) | 一个 3D noise lab 教学 shader。它在同一场景中实现 value/perlin/simplex noise，并展示普通累加、绝对值累加、sin 变体等组合如何生成云、火、大理石和球体纹理。 |
-| Planet Fall | 基于球面 Fibonacci 分布的有机星球 raymarch... | `lltBWB` | iq | 184 | [doc](../../deep-generated/shaders/lltBWB-Planet_Fall.md) | 一个基于球面 Fibonacci 分布的有机星球 raymarch shader。它把球面方向映射到最近的 Fibonacci 采样点，在局部坐标中重复 capsule 形状，形成类似秋季树冠/纤维簇的球形结构，再用软阴影和环境遮蔽强化厚度。 |

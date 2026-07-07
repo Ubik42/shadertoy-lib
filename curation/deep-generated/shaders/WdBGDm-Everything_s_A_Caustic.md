@@ -93,3 +93,11 @@ Everything's A Caustic 是一个“流体场驱动焦散”的多 pass shader。
 - Generated card: `curation/generated/shaders/WdBGDm-Everything_s_A_Caustic.md`
 - Local folder: `assets/love-top-1000/000137-WdBGDm-Everything_s_A_Caustic`
 - Thumbnail: `assets/love-top-1000/000137-WdBGDm-Everything_s_A_Caustic/thumbnail.jpg`
+
+## 二次复查记录
+
+这篇是“多 buffer 反馈如何服务一个光学效果”的好案例。Buffer A 不是完整物理流体，但维护了速度、压力/高度和旋度类状态；`T(U)=A(B(U).xy)` 通过 Buffer B 的回溯坐标读取上一帧状态，相当于把 advection 和状态更新拆开。Buffer D 记录鼠标当前/上一位置，Buffer A 用点到鼠标线段的距离连续注入速度，避免只在单点打脉冲。
+
+Buffer B 的职责很清楚：用 A 的速度场做两步反向追踪，把回溯后的坐标写进 `C.xy`，同时用 A.z 的上下左右差分写出坡度 `C.zw`。这些坡度到了 Buffer C 被解释为折射法线：`normalize(vec3(B(U).zw, mu))`，对多个 `mu` 值计算光线反射方向和观察线段距离衰减，再用不同 `mu` 的高斯权重映射到 RGB。它没有真实 photon tracing，但把“水面坡度集中光线”转成了局部距离高亮。
+
+Image pass 又做了一层视觉合成：以鼠标或屏幕中心为中心，沿径向取 9 次 Buffer C，平方后指数衰减叠加，制造从中心散开的水下亮纹。Sound pass 则用 15 个随机声部合成音乐，使它成为完整 audiovis simulation。手册中应把它放在“流体反馈 -> 坡度法线 -> 焦散近似 -> 径向合成”的链路里，明确它是工程近似，不是物理正确焦散。

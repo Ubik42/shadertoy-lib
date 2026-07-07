@@ -5,18 +5,18 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 406,
+    "queued_count": 405,
     "p0": 0,
-    "p1": 73,
-    "p2": 333
+    "p1": 68,
+    "p2": 337
   },
   "counts_by_category": {
-    "complex-technique": 298,
-    "multi-pass-feedback": 216,
+    "complex-technique": 297,
+    "multi-pass-feedback": 215,
+    "second-pass-reviewed": 202,
     "top-200-audit": 200,
-    "second-pass-reviewed": 198,
     "preview-capability-gap": 125,
-    "media-runtime-audit": 121,
+    "media-runtime-audit": 120,
     "missing-media": 73,
     "interaction-audit": 63,
     "rights-risk-review": 33,
@@ -24,8 +24,8 @@
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 73,
-    "P2": 333
+    "P1": 68,
+    "P2": 337
   },
   "queue": [
     {
@@ -2990,191 +2990,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "WdB3Dw",
-      "name": "Bubble rings",
-      "zh_subtitle": "用 stereographic projection 渲染 4...",
-      "author": "tdhooper",
-      "likes": 328,
-      "sequence": 135,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 135).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WdB3Dw",
-      "document_path": "curation/deep-generated/shaders/WdB3Dw-Bubble_rings.md",
-      "local_folder": "assets/love-top-1000/000328-WdB3Dw-Bubble_rings",
-      "render_sample": "artifacts/render-samples/WdB3Dw-Bubble_rings.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "multi-pass-feedback",
-        "space-energy",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4lf3Rj",
-      "name": "Hot Shower",
-      "zh_subtitle": "短小的热流冲刷行星 shader",
-      "author": "Kali",
-      "likes": 328,
-      "sequence": 136,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 136).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4lf3Rj",
-      "document_path": "curation/deep-generated/shaders/4lf3Rj-Hot_Shower.md",
-      "local_folder": "assets/love-top-1000/000328-4lf3Rj-Hot_Shower",
-      "render_sample": "artifacts/render-samples/4lf3Rj-Hot_Shower.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "volumetric-clouds",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Xt3SR4",
-      "name": "Interactive thinks",
-      "zh_subtitle": "带内置滑杆的交互式体积噪声 shader",
-      "author": "iapafoto",
-      "likes": 302,
-      "sequence": 154,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 154).",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xt3SR4",
-      "document_path": "curation/deep-generated/shaders/Xt3SR4-Interactive_thinks.md",
-      "local_folder": "assets/love-top-1000/000302-Xt3SR4-Interactive_thinks",
-      "render_sample": "artifacts/render-samples/Xt3SR4-Interactive_thinks.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XlsGRs",
-      "name": "jetstream",
-      "zh_subtitle": "圆柱壳体积云隧道 shader",
-      "author": "srtuss",
-      "likes": 292,
-      "sequence": 164,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "complex-technique",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 164).",
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XlsGRs",
-      "document_path": "curation/deep-generated/shaders/XlsGRs-jetstream.md",
-      "local_folder": "assets/love-top-1000/000292-XlsGRs-jetstream",
-      "render_sample": "artifacts/render-samples/XlsGRs-jetstream.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "simulation-fluid",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "cljGR3",
       "name": "Power (Chainsaw Man)",
       "zh_subtitle": "用 2D SDF 分层绘制的 Power 角色肖像 shader",
@@ -3994,60 +3809,6 @@
       "missing_media_inputs": [],
       "rights_flags": [
         "cc_by_nc_sa",
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "WdBGDm",
-      "name": "Everything's A Caustic",
-      "zh_subtitle": "“流体场驱动焦散”的多 pass shader",
-      "author": "wyatt",
-      "likes": 137,
-      "sequence": 753,
-      "priority": "P1",
-      "score": 38,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Contains sound pass; needs audio render/listening sample."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WdBGDm",
-      "document_path": "curation/deep-generated/shaders/WdBGDm-Everything_s_A_Caustic.md",
-      "local_folder": "assets/love-top-1000/000137-WdBGDm-Everything_s_A_Caustic",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_sound_simulation",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1,
-        "sound": 1
-      },
-      "input_types": {
-        "buffer": 12
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
@@ -11191,6 +10952,53 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": false
+    },
+    {
+      "id": "WdB3Dw",
+      "name": "Bubble rings",
+      "zh_subtitle": "用 stereographic projection 渲染 4...",
+      "author": "tdhooper",
+      "likes": 328,
+      "sequence": 135,
+      "priority": "P2",
+      "score": 28,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 135).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/WdB3Dw",
+      "document_path": "curation/deep-generated/shaders/WdB3Dw-Bubble_rings.md",
+      "local_folder": "assets/love-top-1000/000328-WdB3Dw-Bubble_rings",
+      "render_sample": "artifacts/render-samples/WdB3Dw-Bubble_rings.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "multi-pass-feedback",
+        "simulation-fluid",
+        "space-energy",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
     },
     {
       "id": "MsVfz1",
@@ -20058,6 +19866,158 @@
       },
       "input_types": {
         "buffer": 6
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4lf3Rj",
+      "name": "Hot Shower",
+      "zh_subtitle": "短小的热流冲刷行星 shader",
+      "author": "Kali",
+      "likes": 328,
+      "sequence": 136,
+      "priority": "P2",
+      "score": 16,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 136).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4lf3Rj",
+      "document_path": "curation/deep-generated/shaders/4lf3Rj-Hot_Shower.md",
+      "local_folder": "assets/love-top-1000/000328-4lf3Rj-Hot_Shower",
+      "render_sample": "artifacts/render-samples/4lf3Rj-Hot_Shower.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "volumetric-clouds",
+        "lighting-materials",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 2
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "Xt3SR4",
+      "name": "Interactive thinks",
+      "zh_subtitle": "带内置滑杆的交互式体积噪声 shader",
+      "author": "iapafoto",
+      "likes": 302,
+      "sequence": 154,
+      "priority": "P2",
+      "score": 16,
+      "categories": [
+        "complex-technique",
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 154).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Xt3SR4",
+      "document_path": "curation/deep-generated/shaders/Xt3SR4-Interactive_thinks.md",
+      "local_folder": "assets/love-top-1000/000302-Xt3SR4-Interactive_thinks",
+      "render_sample": "artifacts/render-samples/Xt3SR4-Interactive_thinks.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XlsGRs",
+      "name": "jetstream",
+      "zh_subtitle": "圆柱壳体积云隧道 shader",
+      "author": "srtuss",
+      "likes": 292,
+      "sequence": 164,
+      "priority": "P2",
+      "score": 16,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 164).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XlsGRs",
+      "document_path": "curation/deep-generated/shaders/XlsGRs-jetstream.md",
+      "local_folder": "assets/love-top-1000/000292-XlsGRs-jetstream",
+      "render_sample": "artifacts/render-samples/XlsGRs-jetstream.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "simulation-fluid",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
       },
       "missing_media_inputs": [],
       "rights_flags": [

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:04:18.680Z",
+  "generated_at": "2026-07-07T17:06:41.370Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -12187,6 +12187,7 @@
           "raymarching-sdf",
           "volumetric-clouds",
           "multi-pass-feedback",
+          "simulation-fluid",
           "space-energy",
           "visual-composition"
         ],
@@ -12271,19 +12272,22 @@
           "topic:raymarching-sdf",
           "input:texture",
           "topic:texture-media",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "topic:lighting-materials",
           "bloom|glow|辉光|光晕",
-          "noise|simplex|perlin|value noise|噪声",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
+          "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
           "fractal-folding",
           "volumetric-clouds",
+          "lighting-materials",
           "simulation-fluid",
           "patterns-geometry",
           "space-energy",
           "texture-media",
+          "optimization-code-golf",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -13882,7 +13886,8 @@
           "patterns-geometry",
           "space-energy",
           "interaction-game-ui",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "cloud",
@@ -14849,6 +14854,7 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
           "lighting-materials",

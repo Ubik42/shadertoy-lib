@@ -422,7 +422,7 @@
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 758
+        "count": 759
       },
       {
         "id": "procedural-noise",
@@ -447,7 +447,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 735
+        "count": 736
       },
       {
         "id": "path-tracing",
@@ -467,7 +467,7 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 205
+        "count": 206
       },
       {
         "id": "patterns-geometry",
@@ -497,12 +497,12 @@
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 138
+        "count": 139
       },
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 663
+        "count": 664
       }
     ],
     "pass_types": [

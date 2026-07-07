@@ -37,3 +37,10 @@ Image pass 主体基于 Duke 的 Type 2 Supernova 思路和 otaviogood 的 spira
 - 本地截图只是一组默认 slider 参数，不能覆盖描述里“lots of possible effects”。
 - 视觉很依赖调参，后续应为几个 slider preset 单独截图/分类。
 
+## 二次复查记录
+
+这篇的学习价值有两层：一层是 shader 内 UI，一层是参数化体积结构。Buffer A 把四个 slider 值存在第一个像素，鼠标在右上滑杆区域时更新对应通道，其余像素用于绘制滑杆条和当前指示。Image pass 只需要 `textureLod(iChannel1, vec2(0), 0)` 就能读取参数。这是小型交互工具的典型模式：状态、UI 绘制和主渲染分开，但都留在 Shadertoy buffer 体系里。
+
+体积主体由 `SpiralNoiseC` 和 `renderSuperstructure` 组成。`SpiralNoiseC` 每轮叠加 `sin/cos` 后把坐标在 xy/xz 平面旋转，形成 ridged、卷曲、丝状的噪声；`map` 把 slider 值注入噪声量、频率、尺度和厚度，导致同一公式能从星云、菌落、有机膜变成不同视觉类别。它说明“分类”不能只看截图，交互参数本身就是 shader 的语义空间。
+
+`renderSuperstructure` 沿射线最多 200 步推进，用 `d=abs(map(...))+.07` 近似到结构的距离，在靠近阈值 `h` 时积累密度和 alpha；颜色来自局部噪声、到周期性光点的距离和 hsv 调色。手册中应把它作为“可调体积噪声实验台”：读者学习的不是某个固定形状，而是 slider 参数如何改变噪声场、步长、密度和颜色。

@@ -61,7 +61,7 @@
 | #771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模... | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3_simulation） | Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把水流模型压缩在 256x256 高度图上，通过四方向 outflow 做湖泊和河流传播，再把模拟结果作为 heightfield 渲染。对知识库来说，… | [doc](../../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md) |
 | #304 Wave Propagation Effect / 经典二维水波传播示例 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个经典二维水波传播示例。两个 buffer 交替保存波场高度，用中心像素和四邻域执行离散波方程，并通过鼠标或自动雨滴注入扰动；最终 pass 根据高度梯度偏移背景纹理并叠加简单光照。 | [doc](../../../deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md) |
 | #215 Multistep Fluid Simulation / 多步二维不可压流体模拟 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个多步二维不可压流体模拟 shader。它用 RK4 回溯平流速度/密度，计算散度，用预计算多步压力求解逼近 Poisson 解，再减去压力梯度生成无散度速度场，可用鼠标移动障碍观察尾流和涡街。 | [doc](../../../deep-generated/shaders/MdSczK-Multistep_Fluid_Simulation.md) |
-| #753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader | 已深读，建议二次审计（reviewed_visual_and_code_sound_simulation） | Everything's A Caustic 是一个“流体场驱动焦散”的多 pass shader。它没有真实追踪光线穿过水面，而是把流体梯度当作折射法线，用局部线段距离和多波长加权近似 caustic，然后通过反馈和径向合成增强水下观感… | [doc](../../../deep-generated/shaders/WdBGDm-Everything_s_A_Caustic.md) |
+| #787 My virtual slime molds / 二维黏菌反馈系统 | 已深读，建议二次审计（reviewed_visual_and_code_simulation） | My virtual slime molds 是一个二维黏菌反馈系统：粒子被编码在像素中，通过 reintegration 保持连续移动，再通过 trail sensing 和压力/边界力产生自组织网络。它对 AI/人类学习的价值在于“如… | [doc](../../../deep-generated/shaders/WtBcDG-My_virtual_slime_molds.md) |
 
 本章学习目标：学习如何把状态压进纹理，在 GPU 上推进动态系统。
 
@@ -71,7 +71,7 @@
 - 难度范围：3-5
 - 角色结构：进阶 18，参考 17，核心 16，教程 7，封顶 2
 - 预览能力：完整可预览 39，视觉可预览 18，媒体缺失 3
-- 整理质量：初次深读 60，二次复查 33，二次审计候选 60
+- 整理质量：初次深读 60，二次复查 34，二次审计候选 60
 
 高频辅助技术：
 
@@ -582,7 +582,7 @@ Volumetric 3D fluid 是一个太空、星云或天体视觉效果。代码结构
 - 深读：[doc](../../../deep-generated/shaders/WdBGDm-Everything_s_A_Caustic.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sound_simulation）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sound_simulation）
 - 技术标签：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、鼠标、音乐 FFT、Sound Pass 合成声音
 - Pass/Input：pass buffer 4，image 1，sound 1；input buffer 12；预览 完整可预览
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:04:19.347Z",
+  "generated_at": "2026-07-07T17:06:42.073Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -18056,6 +18056,7 @@
         "raymarching-sdf",
         "volumetric-clouds",
         "multi-pass-feedback",
+        "simulation-fluid",
         "space-energy",
         "visual-composition"
       ],
@@ -18188,10 +18189,12 @@
         "raymarching-sdf",
         "fractal-folding",
         "volumetric-clouds",
+        "lighting-materials",
         "simulation-fluid",
         "patterns-geometry",
         "space-energy",
         "texture-media",
+        "optimization-code-golf",
         "visual-composition"
       ],
       "primary_chapter": "natural.fire-energy",
@@ -20634,7 +20637,8 @@
         "patterns-geometry",
         "space-energy",
         "interaction-game-ui",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "systems.shader-app-game-ui",
       "primary_chapter_title": "Shader 内应用、小游戏、GUI 与文字系统",
@@ -22018,6 +22022,7 @@
       "likes": 292,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
         "lighting-materials",
