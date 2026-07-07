@@ -162,7 +162,7 @@
 | 841 | Deform - square tunnel / 2D 方形 tunnel 平面变形 shader | 2D 形状函数、mask 与抗锯齿 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/Ms2SWW-Deform_-_square_tunnel.md) |
 | 179 | Fovea detector / 用于观察中央凹视觉范围的感知实验 shader | 2D 形状函数、mask 与抗锯齿 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/4dsXzM-Fovea_detector.md) |
 | 736 | Snow (as shown in sweden) / 无状态的 2D 多层降雪 shader | 2D 形状函数、mask 与抗锯齿 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/Mdt3Df-Snow_as_shown_in_sweden_.md) |
-| 959 | Light Circles / 太空、星云或天体视觉效果 | 2D 形状函数、mask 与抗锯齿 | 1 | case-study | 82 | [doc](../../deep-generated/shaders/MlyGzW-Light_Circles.md) |
+| 959 | Light Circles / 19 行极简日食 halo shader | 2D 形状函数、mask 与抗锯齿 | 1 | case-study | 82 | [doc](../../deep-generated/shaders/MlyGzW-Light_Circles.md) |
 
 ## 1.3 Hash、随机、噪声与 fBM
 

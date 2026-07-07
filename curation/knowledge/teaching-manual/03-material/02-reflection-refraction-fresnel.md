@@ -57,7 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #189 Refractive Polyhedron / 以折射多面体为主体的玻璃感 shader | 生成记录，待确认深度（reviewed_code_preview_failed） | 一个以折射多面体为主体的玻璃感 shader。它在 Buffer A 中用 SDF/raymarch 构造多面体和环境反射，再在 Image pass 做景深、bokeh 和 bloom，形成暗场摄影式的折射物体。当前本地预览失败，视觉结… | [doc](../../../deep-generated/shaders/DtjSWh-Refractive_Polyhedron.md) |
-| #975 DragonBall / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | DragonBall 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material sha… | [doc](../../../deep-generated/shaders/Mtd3DB-DragonBall_.md) |
 
 本章学习目标：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。
 
@@ -67,23 +66,23 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：已深读 38，结构化草稿 1，其他生成/未知 1
+- 整理质量：已深读 39，结构化草稿 0，其他生成/未知 1
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
-| 技术实现/渲染与材质/反射_折射_Fresnel | 39 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 40 |
 | 技术实现/几何生成/SDF_Raymarching | 37 |
 | 技术实现/运行能力/可完整预览 | 34 |
 | 技术实现/渲染与材质/法线_阴影_AO | 31 |
 | 技术实现/运行能力/依赖外部媒体 | 29 |
-| 技术实现/音视频与输入/纹理采样 | 22 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 20 |
+| 技术实现/音视频与输入/纹理采样 | 23 |
 | 技术实现/音视频与输入/Cubemap | 20 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 19 |
 | 技术实现/渲染与材质/体积渲染 | 16 |
 | 技术实现/状态与模拟/多 Pass 管线 | 16 |
-| 技术实现/后处理/Blur_Gaussian_Bokeh | 14 |
+| 技术实现/后处理/Blur_Gaussian_Bokeh | 15 |
 | 技术实现/后处理/色调映射 | 13 |
 
 ## 技术簇与合并阅读
@@ -847,7 +846,7 @@ Bubble Buckey Balls 是一个重复 buckyball SDF 场景，亮点在“几何对
 
 **对照阅读**
 
-#402 marble / 玻璃弹珠 raymarch shader、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#285 Ray Marching Experiment n°35 / 贴图位移球体 raymarch 实验、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例
+#402 marble / 玻璃弹珠 raymarch shader、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#285 Ray Marching Experiment n°35 / 贴图位移球体 raymarch 实验、#975 DragonBall / 极简透明橙色球 SDF shader
 
 **边界与注意**
 
@@ -999,7 +998,7 @@ Buffer A 和 Buffer B 都在生成随时间演化的向量/状态场。Buffer A 
 
 **对照阅读**
 
-#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#285 Ray Marching Experiment n°35 / 贴图位移球体 raymarch 实验、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例
+#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#285 Ray Marching Experiment n°35 / 贴图位移球体 raymarch 实验、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#975 DragonBall / 极简透明橙色球 SDF shader
 
 **边界与注意**
 
@@ -1459,7 +1458,7 @@ effect 从 2D texture 生成动态图案，displacement(p) 把这个图案映射
 
 **对照阅读**
 
-#402 marble / 玻璃弹珠 raymarch shader、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#936 simple refraction test / SDF 透明折射路径测试、#932 A lonely diamond... / raymarch 透明钻石 shader
+#402 marble / 玻璃弹珠 raymarch shader、#975 DragonBall / 极简透明橙色球 SDF shader、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#936 simple refraction test / SDF 透明折射路径测试
 
 **边界与注意**
 
@@ -1618,27 +1617,27 @@ shape 同时返回面、边、角距离，便于分别控制外壳、发光边�
 - 依赖 cubemap 环境，换环境后观感会大变。
 - 只适用于球体，复杂透明形体需要更完整折射路径。
 
-### #975 DragonBall / 以程序几何为核心的三维 shader
+### #975 DragonBall / 极简透明橙色球 SDF shader
 
 - 原站：https://www.shadertoy.com/view/Mtd3DB
 - 深读：[doc](../../../deep-generated/shaders/Mtd3DB-DragonBall_.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、Cubemap、音乐 FFT、视频输入、Value_Perlin_Simplex 噪声
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cubemap_refractive_dragonball_deep）
+- 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、Cubemap、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
 **为什么读它**
 
-DragonBall 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、texture / media sampling。它还会采样 cubemap 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 calcLookAtMatrix、getNormal、mainImage、raymarch、scene 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+DragonBall 是一个极简透明橙色球 SDF shader。它用 32 步 sphere tracing 命中半径 0.3 的球，采样 cubemap 做折射与反射，再用屏幕空间五角星 mask、中心 glow 和 rim lighting 伪装成 Dragon Ball 风格物体。它的学习价值在于展示一个很小的 SDF 场景如何靠环境贴图和屏幕空间图案快速获得可识别主题。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：75 - GLSL 字节数：2434 - 主要函数名：calcLookAtMatrix, getNormal, mainImage, raymarch, scene - bufferReads: 0 - textureSamples: 3 - loops: 1 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 1:cubemap /media/a/94284d43be78f00eb6b298e6d78656a1b34e2b91b34940d02f1ca8b22310e8a0.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 calcLookAtMatrix、getNormal、mainImage、raymarch、scene 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是 single image pass，依赖一个 cubemap。场景 SDF 只有一个半径 0.3 的球；画面复杂度主要来自 cubemap 反射/折射、径向 glow、rim 和星形 mask。 - GLSL 行数：75 - GLSL 字节数：2434 - 主要函数名：calcLookAtMatrix, getNormal, mainImage, raymarch, scene - 关键技术：sphere SDF、raymarching、orbit camera、cubemap background、reflection/refraction、screen-space star mask、rim lighting ### 最小球体 SDF scene(position) 只有一行： - return length(position) - 0.3 raymarch 最多 32 步，如果距离小于 0.005 就认为命中，否则返回 -1。这个 shader 的几何部分非常适合入门：它展示了 sphere tracing 的最小闭环，包括 SDF、normal 差分和 hit/miss 分支。 ### 环绕相机 相机原点沿圆周缓慢绕球： - origin = vec3(sin(iTime*0.1)*2.5, 0, cos(iTime*0.1)*2.5) calcLookAtMatrix(origin, vec3(0), 0) 让相机始终看向球心。背景 miss 时直接采样 cubemap texture(iChannel1, direction)。 ### 玻璃感近似 命中球体后，代码计算： - ref = refl…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；把外部纹理/音频/视频等输入当作可替换资源层。；反射、折射、Fresnel 与玻璃/水/晶体：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。；技术实现/几何生成/SDF_Raymarching
+单球材质实验可以先从 cubemap reflection/refraction 开始。；屏幕空间 decal 对固定居中物体很省事，适合 shaderaday 快速表达主题。；Orbit camera 是检查透明材质和环境反射的低成本镜头。；Rim/Fresnel 类项能让透明物体边界更清楚。
 
 **学习动作**
 
@@ -1648,17 +1647,13 @@ DragonBall 是一个以程序几何为核心的三维 shader。代码结构属�
 
 **对照阅读**
 
-#892 Creation Stone / 透明蓝色宝石/水晶 shader、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#936 simple refraction test / SDF 透明折射路径测试、#932 A lonely diamond... / raymarch 透明钻石 shader
+#285 Ray Marching Experiment n°35 / 贴图位移球体 raymarch 实验、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#402 marble / 玻璃弹珠 raymarch shader、#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000115-Mtd3DB-DragonBall_/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 calcLookAtMatrix、getNormal、mainImage、raymarch、scene 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 星形没有绑定球面 UV，球体大幅移动或旋转时会露馅。
+- 折射只是一次 cubemap 采样，没有厚度、吸收、焦散或内部多次反射。
+- 场景只有一个球，缺少遮挡、投影和真实光源。
 
 ### #23 Rhodium liquid carbon / demoscene 风格的液态碳/熔融金属 shader
 

@@ -154,7 +154,7 @@
 | 114 | Abstract Glassy Field / 发热玻璃 blob 通道 | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | advanced | 88 | [doc](../../deep-generated/shaders/4ttGDH-Abstract_Glassy_Field.md) |
 | 70 | Let's self reflect / 多面体镜盒 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 5 | advanced | 88 | [doc](../../deep-generated/shaders/XfyXRV-Let_s_self_reflect.md) |
 | 39 | Perspex Web Lattice / 二阶 Voronoi 高度场晶格 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 3 | core | 87 | [doc](../../deep-generated/shaders/Mld3Rn-Perspex_Web_Lattice.md) |
-| 975 | DragonBall / 以程序几何为核心的三维 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/Mtd3DB-DragonBall_.md) |
+| 975 | DragonBall / 极简透明橙色球 SDF shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/Mtd3DB-DragonBall_.md) |
 | 16 | Playing marble / 玻璃弹珠/大理石球 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 3 | core | 86 | [doc](../../deep-generated/shaders/MtX3Ws-Playing_marble.md) |
 | 23 | Rhodium liquid carbon / demoscene 风格的液态碳/熔融金属 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | case-study | 82 | [doc](../../deep-generated/shaders/llK3Dy-Rhodium_liquid_carbon.md) |
 

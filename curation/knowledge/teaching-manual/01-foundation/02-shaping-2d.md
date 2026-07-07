@@ -52,12 +52,6 @@
 - SDF 基元、布尔组合与 Raymarching：5 个。先读 #511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#930 2D SDF Toy / 2D SDF 调试与教学 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 空间重复、镜像、折叠与分形距离估计：5 个。先读 #625 Planetary gears / 2D 程序齿轮动画、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批补写重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #959 Light Circles / 太空、星云或天体视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Light Circles 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 bu… | [doc](../../../deep-generated/shaders/MlyGzW-Light_Circles.md) |
-
 本章学习目标：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 ## 本章技术分布
@@ -66,24 +60,24 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：已深读 57，结构化草稿 1，其他生成/未知 0
+- 整理质量：已深读 58，结构化草稿 0，其他生成/未知 0
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 57 |
-| 技术实现/几何生成/SDF_Raymarching | 35 |
+| 技术实现/几何生成/SDF_Raymarching | 34 |
 | 技术实现/后处理/抗锯齿 | 25 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 18 |
+| 技术实现/渲染与材质/法线_阴影_AO | 18 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 17 |
 | 技术实现/几何生成/曲线_线段距离 | 17 |
-| 技术实现/渲染与材质/法线_阴影_AO | 17 |
 | 技术实现/音视频与输入/纹理采样 | 17 |
 | 技术实现/程序信号/Hash_随机 | 15 |
-| 技术实现/运行能力/依赖键盘_鼠标交互 | 11 |
-| 技术实现/音视频与输入/鼠标 | 10 |
+| 技术实现/运行能力/依赖键盘_鼠标交互 | 12 |
+| 技术实现/音视频与输入/鼠标 | 11 |
 | 技术实现/运行能力/依赖外部媒体 | 10 |
-| 技术实现/后处理/Blur_Gaussian_Bokeh | 8 |
+| 技术实现/后处理/Blur_Gaussian_Bokeh | 9 |
 
 ## 技术簇与合并阅读
 
@@ -204,12 +198,12 @@
 
 ### Bloom、景深、运动模糊、色调映射与风格化后期（2）
 
-合并读法：这一组主体常在屏幕空间完成。先确认输入颜色/深度/亮度，再比较采样核、阈值、混合和 tonemap。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组主体常在屏幕空间完成。先确认输入颜色/深度/亮度，再比较采样核、阈值、混合和 tonemap。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/运行能力/可完整预览、技术实现/后处理/色调映射。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #329 Supah frosted glass / 极简 frosted glass 遮罩实验 | 1 | 教程 | 透明/玻璃感不一定要先做物理折射，简单 UI 场景可用模糊 mask + 色彩混合近似。；同一个圆形 SDF 用不同 smoothstep 宽度，可以同时获得硬裁切和软玻璃边缘。… |
-| #959 Light Circles / 太空、星云或天体视觉效果 | 1 | 案例 | 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。；技… |
+| #959 Light Circles / 19 行极简日食 halo shader | 1 | 案例 | 极简 halo 可从 1 / distanceToEdge 开始，再逐步加 clamp 或 tone mapping。；distance(normalize(uv), uv) 是… |
 
 ## 案例详解
 
@@ -962,7 +956,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 
 **对照阅读**
 
-#385 Shiny Circle / 低复杂度的 2D 发光圆环、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#141 Discoteq 2 / 18 行的极简发光线条 shader、#329 Supah frosted glass / 极简 frosted glass 遮罩实验
+#385 Shiny Circle / 低复杂度的 2D 发光圆环、#558 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader、#959 Light Circles / 19 行极简日食 halo shader、#141 Discoteq 2 / 18 行的极简发光线条 shader
 
 **边界与注意**
 
@@ -1833,7 +1827,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 
 **对照阅读**
 
-#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#813 [SIG15] sigmoids n sines / 纯数学 2D procedural 条目、#841 Deform - square tunnel / 2D 方形 tunnel 平面变形 shader
+#959 Light Circles / 19 行极简日食 halo shader、#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#813 [SIG15] sigmoids n sines / 纯数学 2D procedural 条目
 
 **边界与注意**
 
@@ -2285,7 +2279,7 @@ atan + 1/r 是 tunnel/极坐标变形的基本公式。；高阶 Lp norm 可以�
 
 **对照阅读**
 
-#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#854 Hexagon X5 / log-polar 六边形 Truchet 图案 shader、#552 Waves / 极简发光波形 shader、#959 Light Circles / 太空、星云或天体视觉效果
+#959 Light Circles / 19 行极简日食 halo shader、#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#854 Hexagon X5 / log-polar 六边形 Truchet 图案 shader、#552 Waves / 极简发光波形 shader
 
 **边界与注意**
 
@@ -2369,27 +2363,27 @@ atan + 1/r 是 tunnel/极坐标变形的基本公式。；高阶 Lp norm 可以�
 - 作者自己也提到运动和形状还不够真实，雪点偏对称 blob。
 - 没有风场、景深、地面遮挡或真实粒子生命周期。
 
-### #959 Light Circles / 太空、星云或天体视觉效果
+### #959 Light Circles / 19 行极简日食 halo shader
 
 - 原站：https://www.shadertoy.com/view/MlyGzW
 - 深读：[doc](../../../deep-generated/shaders/MlyGzW-Light_Circles.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 82
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、星空、星云、行星与宇宙尺度、SDF_Raymarching、Bloom_Glow、Value_Perlin_Simplex 噪声、可完整预览
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_minimal_eclipse_halo_deep）
+- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、星空、星云、行星与宇宙尺度、鼠标、Bloom_Glow、Blur_Gaussian_Bokeh、色散_RGB Shift、色调映射、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Light Circles 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Light Circles 是一个 19 行极简日食 halo shader。它用 distance(normalize(uv), uv) 得到像素到单位圆边缘的距离，再用倒数函数把圆边变成强光环；圆盘内部通过第二个带鼠标偏移的倒数距离项调制，形成 Sun/Moon 式遮挡感。它的学习价值在于展示“发光”可以先从距离函数的奇异值开始理解。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading。 - GLSL 行数：19 - GLSL 字节数：580 - 主要函数名：mainImage - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是 single image pass，无纹理输入。所有效果都来自 mainImage 里的坐标归一化、圆边距离和颜色缩放。 - GLSL 行数：19 - GLSL 字节数：580 - 主要函数名：mainImage - 关键技术：2D radial coordinates、inverse-distance halo、mouse offset、eclipse disk、beginner glow ### 圆边光环 核心表达式是： - light = 0.1 / distance(normalize(uv), uv) normalize(uv) 永远落在单位圆上。distance(normalize(uv), uv) 等价于当前点到单位圆边界的径向距离。越靠近半径 1 的圆，分母越接近 0，亮度越高，于是自然形成一圈强光。 这是一种非常短的 halo 写法：不用 smoothstep 画边，也不用 blur，直接用倒数距离制造发光峰。 ### 黑色圆盘和第二光环 代码只在 length(uv) < 1.0 时乘第二个倒数距离： - light *= 0.1 / distance(normalize(uv-offset), uv-offset) offset 由鼠标和时间的 cos/sin 产生。如果鼠标不动或接近中心，这个第二项会让圆盘内部更暗、边缘更集中；移动鼠标时，它可以制造内部偏移的次级亮环或遮挡变化。 由于最终直接输出 light * light_color，圆盘内部不是显式填黑，而是因为离光环远、亮度低而变暗。 ### 颜色 light_color = vec3(0.9, 0.65, 0.5) 是暖色日光…
 
 **独特亮点**
 
-保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；2D 形状函数、mask 与抗锯齿：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。；技术实现/几何生成/SDF_Raymarching；技术实现/后处理/Bloom_Glow
+极简 halo 可从 1 / distanceToEdge 开始，再逐步加 clamp 或 tone mapping。；distance(normalize(uv), uv) 是快速求单位圆边距离的短写法。；鼠标 offset 可以把静态圆盘扩展成可交互遮挡/双圆关系。；这种写法适合教学概念，不需要一开始引入 bloom。
 
 **学习动作**
 
@@ -2399,14 +2393,10 @@ Light Circles 是一个太空、星云或天体视觉效果。代码结构属于
 
 **对照阅读**
 
-#841 Deform - square tunnel / 2D 方形 tunnel 平面变形 shader、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#429 Smooth Noise Contours / 单 pass 的抗锯齿噪声等高线 shader
+#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#552 Waves / 极简发光波形 shader、#841 Deform - square tunnel / 2D 方形 tunnel 平面变形 shader、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000116-MlyGzW-Light_Circles/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 亮度没有 clamp，接近边界时可能过曝和 aliasing。
+- 没有真实大气散射、色散、镜头 bloom 或曝光控制。
+- 圆盘边界完全数学化，缺少太阳表面、月面或云层细节。

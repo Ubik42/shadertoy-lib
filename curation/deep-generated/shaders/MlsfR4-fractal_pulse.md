@@ -8,68 +8,91 @@ source_url: https://www.shadertoy.com/view/MlsfR4
 local_folder: assets/love-top-1000/000123-MlsfR4-fractal_pulse
 thumbnail: assets/love-top-1000/000123-MlsfR4-fractal_pulse/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_kifs_fractal_pulse_ao_deep
 draft_source: curation/generated/shaders/MlsfR4-fractal_pulse.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：fractal pulse 主要归入 fractal-form: 分形形体。
+画面是一个灰白色的有机分形团块，像珊瑚、化石或被侵蚀的石质结节。表面有大量卷曲孔洞、鳞片状纹理和细碎凹陷，背景纯黑，材质几乎只有灰度 AO，没有明显彩色光照。
+
+这个案例适合放在 KIFS/Julia 风格分形距离估计章节。它不是普通 primitive 拼装，而是通过 28 次 `abs + scale + offset + rotation` 迭代生成复杂体积，再用 raymarch 和 AO 把结构读出来。
 
 原始标签包括：1320, cineshader。
 
 原始描述线索：0f9isdf
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
-
-主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading。
+这是 single image pass。pass metadata 里有一个 previz buffer 输入，但源码没有采样纹理；实际画面由纯 GLSL 分形距离场生成。
 
 - GLSL 行数：159
 - GLSL 字节数：3655
 - 主要函数名：`calcAO`, `calcNormal`, `camera`, `fractal`, `length6`, `mainImage`, `map`, `march`, `pR`, `render`
+- 关键技术：raymarching、KIFS/Julia-style folding、animated rotations、sixth-power norm、ambient occlusion grayscale shading、FOV pulse
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 3
-- noiseMentions: 0
-- raymarchMentions: 2
-- sdfMentions: 8
-- lightingMentions: 4
-- derivativeMentions: 0
+### 分形迭代
 
-Pass 结构如下：
+`fractal(p)` 是核心。它先保存 `len = length(p)`，再交换坐标 `p = p.yxz`，然后进入 28 次循环：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer01.png | 0:4dfGRr |
+- `p = abs(p)`：把空间折到正象限，制造镜像对称。
+- `p = p*scale + juliaOffset`：做 Julia/KIFS 风格缩放和平移。
+- `pR(p.xz, ...)` 和 `pR(p.yz, ...)`：在两个平面中旋转。
+- `l = length6(p)`：用六次范数估计当前形体尺度。
+
+最终返回：
+
+- `l * pow(scale, -iterations) - .25`
+
+这是一种距离估计近似，把反复放大的空间重新按 `scale^-iterations` 缩回可 march 的距离量。
+
+### length6 的作用
+
+`length6` 先把 p 连续乘方到六次，再开六次方。它不是普通欧氏长度，结果更接近 superquadric 范数，会让分形局部出现更方、更硬的瓣状/管状结构。缩略图里那些介于岩石和生物组织之间的孔洞，和这种 norm 有很大关系。
+
+### pulse 动画
+
+时间主要影响旋转相位：
+
+- `rotationPhase` 由 `sin(iTime*4. + len*...)` 和 `cos(...)` 控制。
+- 初始 `p.xy` 也会随时间轻微旋转。
+- 相机 ray 的 z 分量用 `1. + sin(iTime*4.)*0.05` 做轻微 FOV pulse。
+
+所以“pulse”不是整个模型简单缩放，而是分形内部折叠方向和镜头透视一起呼吸。
+
+### march 和灰度 AO
+
+`march` 只有 30 步，命中阈值 0.001，最大距离 20。命中后不做复杂灯光，只计算 normal 和 `calcAO`：
+
+- AO 采样 5 次，沿 normal 向外探测距离场。
+- `col = vec3(pow(calcAO(p, normal), 3.2))*0.5`
+
+AO 被高次方压暗，能突出分形孔洞和缝隙。最终颜色再做 `pow(col, vec3(0.6))`，把灰度稍微提亮。
 
 ## 重写简介
 
-fractal pulse 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+fractal pulse 是一个灰度 KIFS/Julia 风格分形 raymarch。它用 28 次 abs 折叠、缩放偏移和双平面动画旋转生成有机团块，再用六次范数塑造硬瓣状细节；渲染层几乎只靠 AO 和深度衰减读出孔洞结构。它的学习价值在于展示分形 shader 可以先把形体复杂度做到极高，再用极简灰度渲染保持视觉清晰。
+
+## 教学拆解
+
+1. 用 `abs(p)` 建立镜像折叠。
+2. 每次迭代后缩放并加固定 offset，形成 Julia/KIFS 结构。
+3. 在不同平面加入时间旋转，让分形内部产生 pulse。
+4. 用 `length6` 改变局部形体范数，避免普通球形感。
+5. 用 `scale^-iterations` 把迭代空间还原成距离估计。
+6. 用 AO 而不是复杂材质突出孔洞和层级。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
+- 有机分形不一定需要彩色材质，AO 本身就能展示结构。
+- `lengthN` 范数是改变分形“软硬度”的有效旋钮。
+- 分形动画可作用在迭代旋转相位，而不是只缩放最终模型。
+- 低步数 raymarch 适合配合强 AO，省掉昂贵阴影和材质。
+- FOV 轻微脉动能强化呼吸感，但不会破坏模型结构。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000123-MlsfR4-fractal_pulse/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/MlsfR4-fractal_pulse.md`
-- Local folder: `assets/love-top-1000/000123-MlsfR4-fractal_pulse`
-- Thumbnail: `assets/love-top-1000/000123-MlsfR4-fractal_pulse/thumbnail.jpg`
+- 距离估计是近似的，复杂折叠处可能有步进误差。
+- 材质几乎只有 AO，缺少真实光向、阴影和颜色层。
+- 参数缺少语义命名，改形体需要理解分形迭代而不是调 primitive。
+- metadata 里的 buffer 输入对当前源码没有实际作用，复用时应以源码采样为准。

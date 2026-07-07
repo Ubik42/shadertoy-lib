@@ -174,7 +174,7 @@
 | 349 | Echeveria II / 程序化多肉莲座花 | SDF 基元、布尔组合与 Raymarching | 4 | core | 90 | [doc](../../deep-generated/shaders/WtGXWm-Echeveria_II.md) |
 | 639 | Bacterium / 显微镜风格 SDF 细菌场景 | SDF 基元、布尔组合与 Raymarching | 4 | core | 90 | [doc](../../deep-generated/shaders/MdBSDt-Bacterium.md) |
 | 647 | Entangled Vines / Log-bisection 藤蔓穿行 shader | SDF 基元、布尔组合与 Raymarching | 4 | core | 90 | [doc](../../deep-generated/shaders/MlBSDW-Entangled_Vines.md) |
-| 783 | GCLH [Commented] / 以程序几何为核心的三维 shader | SDF 基元、布尔组合与 Raymarching | 4 | tutorial | 90 | [doc](../../deep-generated/shaders/Mt33W2-GCLH_Commented_.md) |
+| 783 | GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar... | SDF 基元、布尔组合与 Raymarching | 4 | tutorial | 90 | [doc](../../deep-generated/shaders/Mt33W2-GCLH_Commented_.md) |
 | 370 | Insect / 固定输入纹理驱动的程序化昆虫动画 | SDF 基元、布尔组合与 Raymarching | 5 | advanced | 90 | [doc](../../deep-generated/shaders/Mss3zM-Insect.md) |
 | 84 | CineShader Lava / 简洁的 CineShader raymarch 模板 | SDF 基元、布尔组合与 Raymarching | 2 | core | 89 | [doc](../../deep-generated/shaders/3sySRK-CineShader_Lava.md) |
 | 88 | Abstract Corridor / 抽象破碎隧道 raymarch | SDF 基元、布尔组合与 Raymarching | 3 | core | 89 | [doc](../../deep-generated/shaders/MlXSWX-Abstract_Corridor.md) |
@@ -329,7 +329,7 @@
 | 357 | mandelbrot orbit trap periods / Mandelbrot orbit trap 周期可视化 | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/Wl2Gz1-mandelbrot_orbit_trap_periods.md) |
 | 758 | [Inércia 2022] Energetic Flyby / 高速飞过一个发光、反射、带孔洞的分形隧道 | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 88 | [doc](../../deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md) |
 | 857 | Server Room / 无贴图的分形科幻通道 shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/MdySzc-Server_Room.md) |
-| 880 | fractal pulse / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 88 | [doc](../../deep-generated/shaders/MlsfR4-fractal_pulse.md) |
+| 880 | fractal pulse / 灰度 KIFS/Julia 风格分形 raymarch | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 88 | [doc](../../deep-generated/shaders/MlsfR4-fractal_pulse.md) |
 | 893 | kaleidoscopic iterative function / 极简 KIFS 分形 raymarch shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/MdKyRw-kaleidoscopic_iterative_function.md) |
 | 908 | Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/4lX3Rj-Ancient_Temple.md) |
 | 953 | More Fractal Ropes / 分形绳索 raymarch shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/7sscW4-More_Fractal_Ropes.md) |

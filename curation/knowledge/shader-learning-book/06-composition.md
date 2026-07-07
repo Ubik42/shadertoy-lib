@@ -82,7 +82,7 @@
 | 308 | Giant Ventifacts Of Calientis V / 一幅程序化科幻沙漠插画 | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 89 | [doc](../../deep-generated/shaders/7dGfWW-Giant_Ventifacts_Of_Calientis_V.md) |
 | 499 | Toon Cloud / 纯 2D 卡通云 shader | 风格化插画、海报、笔触与非真实感渲染 | 2 | tutorial | 88 | [doc](../../deep-generated/shaders/4t23RR-Toon_Cloud.md) |
 | 610 | Over the Moon / 纯 2D 月夜冬林 shader | 风格化插画、海报、笔触与非真实感渲染 | 2 | core | 88 | [doc](../../deep-generated/shaders/4s33zf-Over_the_Moon.md) |
-| 784 | Brush Experiment 2 / 以程序几何为核心的三维 shader | 风格化插画、海报、笔触与非真实感渲染 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/lt23D3-Brush_Experiment_2.md) |
+| 784 | Brush Experiment 2 / 2D 程序笔刷实验 | 风格化插画、海报、笔触与非真实感渲染 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/lt23D3-Brush_Experiment_2.md) |
 | 45 | notebook drawings / 视频到手绘笔记本风格的后处理 shader | 风格化插画、海报、笔触与非真实感渲染 | 3 | case-study | 88 | [doc](../../deep-generated/shaders/XtVGD1-notebook_drawings.md) |
 | 262 | another synthwave sunset thing / 程序化 synthwave 日落 shader | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 88 | [doc](../../deep-generated/shaders/tsScRK-another_synthwave_sunset_thing.md) |
 | 278 | generative art deco 4 / 2D 迭代 art deco 图案 shader | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 88 | [doc](../../deep-generated/shaders/mds3DX-generative_art_deco_4.md) |

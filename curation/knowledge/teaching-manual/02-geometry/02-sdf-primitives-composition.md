@@ -60,8 +60,8 @@
 | #484 tardigrade / 多 pass 的程序化水熊虫模型 | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个多 pass 的程序化水熊虫模型。主体在 Buffer A 中用多组椭球 SDF 和 smooth CSG 建模，后续 buffer 做模糊，Image pass 再进行噪声扭曲和色调强化。 | [doc](../../../deep-generated/shaders/ldcyW4-tardigrade.md) |
 | #370 Insect / 固定输入纹理驱动的程序化昆虫动画 | 生成记录，待确认深度（reviewed_code_preview_failed_restricted） | 一个固定输入纹理驱动的程序化昆虫动画。它用路径函数移动身体，用两段 IK 解出六条腿的脚点和膝部，再把 ellipsoid 身体、眼睛和分段腿的 SDF 平滑合并，配合地形高度场、纹理 bump、软阴影和跟随相机表现一只在地面上行走的生物。 | [doc](../../../deep-generated/shaders/Mss3zM-Insect.md) |
 | #236 Tentacle Object / 基于 spherical Fibonacci 点分布的有机触须... | 生成记录，待确认深度（reviewed_code_preview_failed） | 一个基于 spherical Fibonacci 点分布的有机触须物体 shader。它把球面方向映射到均匀采样点，沿这些方向长出交替长度的触须和末端球体，再用扭转、bump 法线和假次表面背光塑造旋转的生物状形体。 | [doc](../../../deep-generated/shaders/3tXXRn-Tentacle_Object.md) |
-| #783 GCLH [Commented] / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | GCLH [Commented] 是一个以程序几何为核心的三维 shader。代码结构属于 image + common，主要技术线索包括 raymarching / sphere tracing、lighting / material … | [doc](../../../deep-generated/shaders/Mt33W2-GCLH_Commented_.md) |
 | #368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列 | 生成记录，待确认深度（reviewed_code_preview_failed_cc0） | 一个 CC0 的程序化活塞阵列。它用 rhombic dodecahedron 3D 镶嵌的二维切片生成大小变化的圆孔，再为每个 cell 分配弹簧相位，让金属活塞像打地鼠一样随机上下弹出；材质使用拉丝金属、伪反射遮蔽和噪声粗糙度。 | [doc](../../../deep-generated/shaders/WtXcWB-Whack-A-Mole_Pistons.md) |
+| #870 Crypt Roots / Crypt Roots 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Crypt Roots 是一个Crypt Roots 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shadi… | [doc](../../../deep-generated/shaders/wdXSWn-Crypt_Roots.md) |
 
 本章学习目标：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：已深读 82，结构化草稿 4，其他生成/未知 5
+- 整理质量：已深读 83，结构化草稿 3，其他生成/未知 5
 
 高频辅助技术：
 
@@ -80,15 +80,15 @@
 | 技术实现/几何生成/SDF_Raymarching | 91 |
 | 技术实现/运行能力/可完整预览 | 86 |
 | 技术实现/渲染与材质/法线_阴影_AO | 81 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 50 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 51 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 37 |
 | 技术实现/运行能力/依赖外部媒体 | 37 |
 | 技术实现/音视频与输入/纹理采样 | 36 |
 | 技术实现/渲染与材质/体积渲染 | 33 |
-| 技术实现/程序信号/Hash_随机 | 27 |
+| 技术实现/程序信号/Hash_随机 | 28 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 22 |
 | 技术实现/音视频与输入/鼠标 | 20 |
-| 技术实现/后处理/色调映射 | 18 |
+| 技术实现/后处理/色调映射 | 17 |
 
 ## 技术簇与合并阅读
 
@@ -569,7 +569,7 @@ shortestDistanceToSurface 是最标准的 SDF march 模板，适合新 shader �
 
 **对照阅读**
 
-#708 Mike / 高质量的 SDF 角色建模案例、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#783 GCLH [Commented] / 以程序几何为核心的三维 shader、#919 Ray Marching Experiment 43 / 纹理位移的反射/折射球壳 raymarch 实验
+#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#708 Mike / 高质量的 SDF 角色建模案例、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#919 Ray Marching Experiment 43 / 纹理位移的反射/折射球壳 raymarch 实验
 
 **边界与注意**
 
@@ -873,7 +873,7 @@ Flying Centipede 是一个单 pass 程序生物 shader，用路径函数串起 2
 
 **对照阅读**
 
-#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#639 Bacterium / 显微镜风格 SDF 细菌场景、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#783 GCLH [Commented] / 以程序几何为核心的三维 shader
+#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#639 Bacterium / 显微镜风格 SDF 细菌场景、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader
 
 **边界与注意**
 
@@ -949,7 +949,7 @@ Flying Centipede 是一个单 pass 程序生物 shader，用路径函数串起 2
 
 **对照阅读**
 
-#744 Flying Centipede / 单 pass 程序生物 shader、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#549 Puffy / SDF 河豚角色 shader
+#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#744 Flying Centipede / 单 pass 程序生物 shader、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...
 
 **边界与注意**
 
@@ -1025,7 +1025,7 @@ Moebius Ants 是纯程序 SDF 场景，核心是把蚂蚁建模和莫比乌斯�
 
 **对照阅读**
 
-#639 Bacterium / 显微镜风格 SDF 细菌场景、#783 GCLH [Commented] / 以程序几何为核心的三维 shader、#145 h e e e l i x / 把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he...、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面
+#639 Bacterium / 显微镜风格 SDF 细菌场景、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#145 h e e e l i x / 把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he...、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面
 
 **边界与注意**
 
@@ -1215,7 +1215,7 @@ Soft-min 不只融合距离，也可以同步插值材质，适合做多色 meta
 
 **对照阅读**
 
-#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#708 Mike / 高质量的 SDF 角色建模案例
+#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景
 
 **边界与注意**
 
@@ -1375,7 +1375,7 @@ metaballs 的 field 函数要关注导数连续性，quintic 比 cubic 更适合
 
 **对照阅读**
 
-#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#909 Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#783 GCLH [Commented] / 以程序几何为核心的三维 shader
+#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#909 Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...
 
 **边界与注意**
 
@@ -1565,7 +1565,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 
 **对照阅读**
 
-#639 Bacterium / 显微镜风格 SDF 细菌场景、#783 GCLH [Commented] / 以程序几何为核心的三维 shader、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#408 Steel Lattice / raymarched 钢铁晶格通道
+#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#639 Bacterium / 显微镜风格 SDF 细菌场景、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#408 Steel Lattice / raymarched 钢铁晶格通道
 
 **边界与注意**
 
@@ -1976,7 +1976,7 @@ Image pass 用 SDF 拼出完整场景。Map 中组合了球体、圆柱、线段
 
 **对照阅读**
 
-#566 Splitting DNA / 原子级 DNA 双螺旋 SDF shader、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#783 GCLH [Commented] / 以程序几何为核心的三维 shader
+#566 Splitting DNA / 原子级 DNA 双螺旋 SDF shader、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...
 
 **边界与注意**
 
@@ -2014,7 +2014,7 @@ Spherical Fibonacci 点适合在球面上均匀放置触须、刺、毛发或采
 
 **对照阅读**
 
-#744 Flying Centipede / 单 pass 程序生物 shader、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#783 GCLH [Commented] / 以程序几何为核心的三维 shader、#261 Danger Noodle / 纯 SDF 建模的近景蛇头 shader
+#744 Flying Centipede / 单 pass 程序生物 shader、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#261 Danger Noodle / 纯 SDF 建模的近景蛇头 shader
 
 **边界与注意**
 
@@ -2209,7 +2209,7 @@ Bacterium 是一个显微镜风格 SDF 细菌场景。它用重复胶囊体和�
 
 **对照阅读**
 
-#783 GCLH [Commented] / 以程序几何为核心的三维 shader、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...
+#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...
 
 **边界与注意**
 
@@ -2293,27 +2293,27 @@ Log-bisection 藤蔓穿行 shader。它用三组重复圆柱 SDF 和 smooth min 
 - 它是特定 square-grid Truchet，不是通用 SVG/字体挤出器。
 - 圆润厚度、描边和配色大量依赖 magic numbers，换图案后需要重新调。
 
-### #783 GCLH [Commented] / 以程序几何为核心的三维 shader
+### #783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...
 
 - 原站：https://www.shadertoy.com/view/Mt33W2
 - 深读：[doc](../../../deep-generated/shaders/Mt33W2-GCLH_Commented_.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 教程，优先级 90
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、音乐 FFT、视频输入、Bloom_Glow
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_commented_tile_dna_raymarch_deep）
+- 技术标签：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、Cubemap、音乐 FFT、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass common 1，image 1；input cubemap 1；预览 完整可预览
 
 **为什么读它**
 
-GCLH [Commented] 是一个以程序几何为核心的三维 shader。代码结构属于 image + common，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、postprocess / screen filter、audio / sound reactive。它还会采样 cubemap 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 calculateAO、helix、lighting、mainImage、map 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景。它用 mod 重复圆角盒生成厚地砖，用高度相关旋转生成双螺旋 DNA，再通过路径相机、鱼眼投影、AO、cubemap 环境反射和一次反射追踪组织成红黑地面与橙色太阳环空间。它的学习价值在于代码把每个步骤写得很直白，适合作为从 primitive 到完整场景的桥梁案例。
 
 **做法拆解**
 
-代码结构初判为 image + common，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：602 - GLSL 字节数：16469 - 主要函数名：calculateAO, helix, lighting, mainImage, map, normal, path, plane, rnd, rot, rot2, roundBox, rtrace, stripes, tile, trace - bufferReads: 0 - textureSamples: 6 - loops: 6 - noiseMentions: 0 - raymarchMentions: 1 - sdfMentions: 20 - lightingMentions: 33 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:cubemap /media/a/488bd40303a2e2b9a71987e48c66ef41f5e937174bf316d3ed0e86410784b919.jpg | 0:4dfGRr | | Common | common | common.glsl | - | -…
+这是 image + common 结构。common.glsl 中主要是旧版本长注释，真正运行逻辑在 image.glsl。它采样一个 cubemap 作为天空和反射环境。 - GLSL 行数：602 - GLSL 字节数：16469 - 主要函数名：calculateAO, helix, lighting, mainImage, map, normal, path, rnd, rot, rot2, roundBox, rtrace, tile, trace - 关键技术：SDF repeated tiles、DNA helix SDF、raymarching、path camera、fisheye projection、AO、cubemap reflection、single-bounce reflected march、procedural sky halo ### 地砖 SDF tile(p) 先把 xz 空间重复到 1 单位 cell： - p.xz = mod(p.xz, 1.) - 0.5 然后用 roundBox(p, vec3(0.47), 0.019) 生成一个接近占满 cell 的圆角盒。由于 y 方向也参与 box，结果不是无限平面，而是一层有厚度的重复块状地砖。 这种写法比普通 plane 更有教学意义：地面本身就是可 raymarch 的几何块，能产生法线、AO、反射和格缝。 ### DNA helix SDF helix(p) 先对 xz 做 20 单位大重复： - p.xz = mod(p.xz, 20.) - 10. 再按高度旋转横截面： - p.xz *= rot(p.y * P…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。
+教学场景的 map 可以很简单，复杂度放在几个清楚的 primitive 函数里。；DNA/绳索/螺旋结构可用“横截面随高度旋转”的方式构造。；反射不一定要递归多次，一次 rtrace 已能增强地面质感。；Cubemap 同时作为天空和反射源，可以让材质更统一。；注释版 shader 很适合做知识库教材，因为每个公式意图较明确。
 
 **学习动作**
 
@@ -2323,17 +2323,13 @@ GCLH [Commented] 是一个以程序几何为核心的三维 shader。代码结�
 
 **对照阅读**
 
-#639 Bacterium / 显微镜风格 SDF 细菌场景、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#708 Mike / 高质量的 SDF 角色建模案例
+#639 Bacterium / 显微镜风格 SDF 细菌场景、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000133-Mt33W2-GCLH_Commented_/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 calculateAO、helix、lighting、mainImage、map、normal 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 地砖和 DNA 都是硬 SDF，缺少真实粗糙度、阴影层级和材质参数化。
+- 随机 tile 色会随坐标长期变化，作者也提到长时间运行会“run out of color”。
+- 天空太阳环来自艺术公式，不是物理大气或光源模型。
 
 ### #84 CineShader Lava / 简洁的 CineShader raymarch 模板
 
@@ -2558,7 +2554,7 @@ opRep 重复空间适合制作无限通道、柱廊和科幻走廊。；命中 i
 
 **对照阅读**
 
-#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#708 Mike / 高质量的 SDF 角色建模案例、#783 GCLH [Commented] / 以程序几何为核心的三维 shader、#639 Bacterium / 显微镜风格 SDF 细菌场景
+#756 Quadratic Bezier - distance / 用解析二次 Bezier 距离函数构造三维有机曲线的 raym...、#708 Mike / 高质量的 SDF 角色建模案例、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...、#639 Bacterium / 显微镜风格 SDF 细菌场景
 
 **边界与注意**
 
@@ -3243,7 +3239,7 @@ yoke 枷锁 - mouse 是一个以程序几何为核心的三维 shader。代码�
 
 **对照阅读**
 
-#639 Bacterium / 显微镜风格 SDF 细菌场景、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#783 GCLH [Commented] / 以程序几何为核心的三维 shader
+#639 Bacterium / 显微镜风格 SDF 细菌场景、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...
 
 **边界与注意**
 
@@ -3701,7 +3697,7 @@ cables2 是一个以程序几何为核心的三维 shader。代码结构属于 s
 
 **对照阅读**
 
-#914 yoke 枷锁 - mouse / yoke 枷锁 - mouse 是一个以程序几何为核心的三维...、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#639 Bacterium / 显微镜风格 SDF 细菌场景、#783 GCLH [Commented] / 以程序几何为核心的三维 shader
+#914 yoke 枷锁 - mouse / yoke 枷锁 - mouse 是一个以程序几何为核心的三维...、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#639 Bacterium / 显微镜风格 SDF 细菌场景、#783 GCLH [Commented] / 注释友好的 SDF 地砖 + DNA helix raymar...
 
 **边界与注意**
 

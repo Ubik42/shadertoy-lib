@@ -8,68 +8,76 @@ source_url: https://www.shadertoy.com/view/MlyGzW
 local_folder: assets/love-top-1000/000116-MlyGzW-Light_Circles
 thumbnail: assets/love-top-1000/000116-MlyGzW-Light_Circles/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_minimal_eclipse_halo_deep
 draft_source: curation/generated/shaders/MlyGzW-Light_Circles.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Light Circles 主要归入 space-astronomy: 太空 / 星云 / 行星；fire-energy: 火焰 / 能量 / 发光体。
+画面是一个极简日食/月食光环：中央是接近纯黑的圆盘，圆盘边缘有暖白到橙色的强 halo，背景从光环向外迅速暗下去。它是 19 行以内的 beginner shader，但视觉意图很清楚。
+
+这个案例适合教学“距离奇异值如何生成光环”。它没有真实天体散射，也没有 bloom pass；亮边来自一个简单的倒数距离函数，在圆半径附近形成强峰值。
 
 原始标签包括：2d, simple, sun, beginner, light, circle, glow, moon, eclipse, halo。
 
 原始描述线索：Sun/Moon
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
-
-主要技术归类为：lighting-materials: lighting / material shading。
+这是 single image pass，无纹理输入。所有效果都来自 `mainImage` 里的坐标归一化、圆边距离和颜色缩放。
 
 - GLSL 行数：19
 - GLSL 字节数：580
 - 主要函数名：`mainImage`
+- 关键技术：2D radial coordinates、inverse-distance halo、mouse offset、eclipse disk、beginner glow
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 0
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+### 圆边光环
 
-Pass 结构如下：
+核心表达式是：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+- `light = 0.1 / distance(normalize(uv), uv)`
+
+`normalize(uv)` 永远落在单位圆上。`distance(normalize(uv), uv)` 等价于当前点到单位圆边界的径向距离。越靠近半径 1 的圆，分母越接近 0，亮度越高，于是自然形成一圈强光。
+
+这是一种非常短的 halo 写法：不用 smoothstep 画边，也不用 blur，直接用倒数距离制造发光峰。
+
+### 黑色圆盘和第二光环
+
+代码只在 `length(uv) < 1.0` 时乘第二个倒数距离：
+
+- `light *= 0.1 / distance(normalize(uv-offset), uv-offset)`
+
+`offset` 由鼠标和时间的 cos/sin 产生。如果鼠标不动或接近中心，这个第二项会让圆盘内部更暗、边缘更集中；移动鼠标时，它可以制造内部偏移的次级亮环或遮挡变化。
+
+由于最终直接输出 `light * light_color`，圆盘内部不是显式填黑，而是因为离光环远、亮度低而变暗。
+
+### 颜色
+
+`light_color = vec3(0.9, 0.65, 0.5)` 是暖色日光。没有色调映射、gamma 或后处理，所以高亮区域会非常直接，适合作为入门示例。
 
 ## 重写简介
 
-Light Circles 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Light Circles 是一个 19 行极简日食 halo shader。它用 `distance(normalize(uv), uv)` 得到像素到单位圆边缘的距离，再用倒数函数把圆边变成强光环；圆盘内部通过第二个带鼠标偏移的倒数距离项调制，形成 Sun/Moon 式遮挡感。它的学习价值在于展示“发光”可以先从距离函数的奇异值开始理解。
+
+## 教学拆解
+
+1. 把屏幕坐标归一化到以中心为原点。
+2. 用 `normalize(uv)` 找到同方向上的单位圆点。
+3. 用当前 uv 到单位圆点的距离表示“离圆边多远”。
+4. 用 `1/distance` 把边界变成亮环。
+5. 用 `length(uv) < 1` 区分圆盘内部，再乘一个偏移光环。
+6. 最后乘暖色常量得到日食色调。
 
 ## 可复用技巧
 
-- 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。
+- 极简 halo 可从 `1 / distanceToEdge` 开始，再逐步加 clamp 或 tone mapping。
+- `distance(normalize(uv), uv)` 是快速求单位圆边距离的短写法。
+- 鼠标 offset 可以把静态圆盘扩展成可交互遮挡/双圆关系。
+- 这种写法适合教学概念，不需要一开始引入 bloom。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000116-MlyGzW-Light_Circles/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/MlyGzW-Light_Circles.md`
-- Local folder: `assets/love-top-1000/000116-MlyGzW-Light_Circles`
-- Thumbnail: `assets/love-top-1000/000116-MlyGzW-Light_Circles/thumbnail.jpg`
+- 亮度没有 clamp，接近边界时可能过曝和 aliasing。
+- 没有真实大气散射、色散、镜头 bloom 或曝光控制。
+- 圆盘边界完全数学化，缺少太阳表面、月面或云层细节。
+- 鼠标为零时互动性不明显，更适合当基础公式示范。

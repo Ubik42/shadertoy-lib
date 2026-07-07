@@ -52,12 +52,6 @@
 - 云、雾、烟与体积积分：6 个。先读 #481 Angels / 用重复折叠 SDF 制作的群体飞翔场景、#695 Rhodium Fractalscape / 分形结构或迭代形体效果、#795 kali-traps d / 以 Kali-set surface trap 为主体的体积穿行样本，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 多 Pass 管线、反馈 Buffer 与时间累积：4 个。先读 #564 Alexander horned sphere zoom / 递归拓扑几何的无限缩放 shader、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#713 Fractal Explorer / 太空、星云或天体视觉效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批补写重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #880 fractal pulse / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | fractal pulse 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding… | [doc](../../../deep-generated/shaders/MlsfR4-fractal_pulse.md) |
-
 本章学习目标：学习少量公式如何通过坐标变换放大成复杂结构。
 
 ## 本章技术分布
@@ -66,7 +60,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：已深读 91，结构化草稿 1，其他生成/未知 0
+- 整理质量：已深读 92，结构化草稿 0，其他生成/未知 0
 
 高频辅助技术：
 
@@ -77,8 +71,8 @@
 | 技术实现/程序信号/分形_空间折叠 | 72 |
 | 技术实现/渲染与材质/法线_阴影_AO | 63 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 41 |
-| 技术实现/渲染与材质/体积渲染 | 30 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 27 |
+| 技术实现/渲染与材质/体积渲染 | 31 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 26 |
 | 技术实现/音视频与输入/纹理采样 | 25 |
 | 技术实现/运行能力/依赖外部媒体 | 24 |
 | 技术实现/程序信号/Hash_随机 | 23 |
@@ -1077,7 +1071,7 @@ Spherical Fibonacci 点适合在球面均匀撒布细节，比经纬网重复更
 
 **对照阅读**
 
-#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...、#893 kaleidoscopic iterative function / 极简 KIFS 分形 raymarch shader
+#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#880 fractal pulse / 灰度 KIFS/Julia 风格分形 raymarch、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...
 
 **边界与注意**
 
@@ -2864,27 +2858,27 @@ map(vec3 p) 同时做分形几何和通道边界。开头把点放入齐次坐�
 - map 不是严格 SDF，局部薄片可能需要更小步长才能稳定。
 - 材质和几何都由同一位置驱动，缺少明确的物体分区和材质 ID。
 
-### #880 fractal pulse / 分形结构或迭代形体效果
+### #880 fractal pulse / 灰度 KIFS/Julia 风格分形 raymarch
 
 - 原站：https://www.shadertoy.com/view/MlsfR4
 - 深读：[doc](../../../deep-generated/shaders/MlsfR4-fractal_pulse.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 88
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_kifs_fractal_pulse_ao_deep）
+- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、分形_空间折叠、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input buffer 1；预览 完整可预览
 
 **为什么读它**
 
-fractal pulse 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 calcAO、calcNormal、camera、fractal、length6 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+fractal pulse 是一个灰度 KIFS/Julia 风格分形 raymarch。它用 28 次 abs 折叠、缩放偏移和双平面动画旋转生成有机团块，再用六次范数塑造硬瓣状细节；渲染层几乎只靠 AO 和深度衰减读出孔洞结构。它的学习价值在于展示分形 shader 可以先把形体复杂度做到极高，再用极简灰度渲染保持视觉清晰。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading。 - GLSL 行数：159 - GLSL 字节数：3655 - 主要函数名：calcAO, calcNormal, camera, fractal, length6, mainImage, map, march, pR, render - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 8 - lightingMentions: 4 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer /media/previz/buffer01.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 calcAO、calcNormal、camera、fractal、length6、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是 single image pass。pass metadata 里有一个 previz buffer 输入，但源码没有采样纹理；实际画面由纯 GLSL 分形距离场生成。 - GLSL 行数：159 - GLSL 字节数：3655 - 主要函数名：calcAO, calcNormal, camera, fractal, length6, mainImage, map, march, pR, render - 关键技术：raymarching、KIFS/Julia-style folding、animated rotations、sixth-power norm、ambient occlusion grayscale shading、FOV pulse ### 分形迭代 fractal(p) 是核心。它先保存 len = length(p)，再交换坐标 p = p.yxz，然后进入 28 次循环： - p = abs(p)：把空间折到正象限，制造镜像对称。 - p = p*scale + juliaOffset：做 Julia/KIFS 风格缩放和平移。 - pR(p.xz, ...) 和 pR(p.yz, ...)：在两个平面中旋转。 - l = length6(p)：用六次范数估计当前形体尺度。 最终返回： - l * pow(scale, -iterations) - .25 这是一种距离估计近似，把反复放大的空间重新按 scale^-iterations 缩回可 march 的距离量。 ### length6 的作用 length6 先把 p 连续乘方到六次，再开六次方。它不是普通欧氏长度，结果更接近 s…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；空间重复、镜像、折叠与分形距离估计：学习少量公式如何通过坐标变换放大成复杂结构。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/分形_空间折叠
+有机分形不一定需要彩色材质，AO 本身就能展示结构。；lengthN 范数是改变分形“软硬度”的有效旋钮。；分形动画可作用在迭代旋转相位，而不是只缩放最终模型。；低步数 raymarch 适合配合强 AO，省掉昂贵阴影和材质。；FOV 轻微脉动能强化呼吸感，但不会破坏模型结构。
 
 **学习动作**
 
@@ -2894,17 +2888,13 @@ fractal pulse 是一个分形结构或迭代形体效果。代码结构属于 si
 
 **对照阅读**
 
-#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#845 Rotating Structure / 高质量 distance field 空间变形样本
+#432 Planet Fall / 基于球面 Fibonacci 分布的有机星球 raymarch...、#908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader、#846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000123-MlsfR4-fractal_pulse/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 calcAO、calcNormal、camera、fractal、length6、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 距离估计是近似的，复杂折叠处可能有步进误差。
+- 材质几乎只有 AO，缺少真实光向、阴影和颜色层。
+- 参数缺少语义命名，改形体需要理解分形迭代而不是调 primitive。
 
 ### #893 kaleidoscopic iterative function / 极简 KIFS 分形 raymarch shader
 

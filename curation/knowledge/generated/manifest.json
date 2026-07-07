@@ -114,6 +114,7 @@
       "reviewed_visual_and_code_codegolf_fungal_tunnel_density_deep": 1,
       "reviewed_visual_and_code_codegolf_phosphor_ring_raymarch_deep": 1,
       "reviewed_visual_and_code_codegolf_waveform": 1,
+      "reviewed_visual_and_code_commented_tile_dna_raymarch_deep": 1,
       "reviewed_visual_and_code_conservative_paint_streams_deep": 1,
       "reviewed_visual_and_code_contra_sprite_game": 1,
       "reviewed_visual_and_code_cool_lake_refraction": 1,
@@ -126,11 +127,13 @@
       "reviewed_visual_and_code_crt_multipass_tutorial": 1,
       "reviewed_visual_and_code_crt_screen_pipeline": 1,
       "reviewed_visual_and_code_cubemap_precompute": 1,
+      "reviewed_visual_and_code_cubemap_refractive_dragonball_deep": 1,
       "reviewed_visual_and_code_cubemap_volume_lighting": 1,
       "reviewed_visual_and_code_cylindrical_electric_light_trails_deep": 1,
       "reviewed_visual_and_code_cylindrical_voronoi_tunnel_bump_deep": 1,
       "reviewed_visual_and_code_digital_tunnel_cc_by_3": 1,
       "reviewed_visual_and_code_displaced_refractive_shell_raymarch_deep": 1,
+      "reviewed_visual_and_code_distance_brush_stroke_deep": 1,
       "reviewed_visual_and_code_domain_rotated_ridged_fbm_deep": 1,
       "reviewed_visual_and_code_domain_warp_fbm_liquid_deep": 1,
       "reviewed_visual_and_code_doom_sector_engine": 1,
@@ -197,6 +200,7 @@
       "reviewed_visual_and_code_keyboard_input_demo": 1,
       "reviewed_visual_and_code_keyboard_pause_menu_restricted": 1,
       "reviewed_visual_and_code_kifs_axis_rotation_fold_deep": 1,
+      "reviewed_visual_and_code_kifs_fractal_pulse_ao_deep": 1,
       "reviewed_visual_and_code_kilobyte_gyroid_field_march_deep": 1,
       "reviewed_visual_and_code_kleinian_path_traced_feedback": 1,
       "reviewed_visual_and_code_light_rays_2d": 1,
@@ -213,6 +217,7 @@
       "reviewed_visual_and_code_mic_julia_audio_reactive_deep": 1,
       "reviewed_visual_and_code_micro_raymarch_codegolf_deep": 1,
       "reviewed_visual_and_code_mike_iq_restricted": 1,
+      "reviewed_visual_and_code_minimal_eclipse_halo_deep": 1,
       "reviewed_visual_and_code_minkowski_tube_no_raymarch": 1,
       "reviewed_visual_and_code_mis_direct_lighting": 1,
       "reviewed_visual_and_code_mit": 18,
@@ -387,12 +392,12 @@
       "reviewed_visual_and_code_wind_waker_ocean_foam_pattern_deep": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
       "reviewed_visual_and_code_worley_snow_slope_moon_deep": 1,
-      "structured_draft_from_generated_card": 11
+      "structured_draft_from_generated_card": 6
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 959
+        "count": 964
       },
       {
         "id": "cc_by_nc_sa",
@@ -407,12 +412,12 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 566
+        "count": 571
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 757
+        "count": 756
       },
       {
         "id": "procedural-noise",
@@ -437,17 +442,17 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 731
+        "count": 730
       },
       {
         "id": "path-tracing",
         "title": "Path Tracing / Ray Tracing",
-        "count": 101
+        "count": 102
       },
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 401
+        "count": 400
       },
       {
         "id": "multi-pass-feedback",
@@ -462,12 +467,12 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 410
+        "count": 411
       },
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 327
+        "count": 328
       },
       {
         "id": "audio-sound",
@@ -477,7 +482,7 @@
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 349
+        "count": 350
       },
       {
         "id": "texture-media",

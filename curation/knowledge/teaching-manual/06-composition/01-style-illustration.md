@@ -57,7 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #45 notebook drawings / 视频到手绘笔记本风格的后处理 shader | 生成记录，待确认深度（reviewed_code_render_input_limited） | 一个视频到手绘笔记本风格的后处理 shader。它从 webcam/video 中采样颜色和亮度梯度，在多个方向上累积边缘线条，再叠加随机半调、纸张网格和暗角，让输入画面像画在方格纸上的铅笔/手绘图。当前本地样本缺少真实视频输入，只能确认… | [doc](../../../deep-generated/shaders/XtVGD1-notebook_drawings.md) |
-| #784 Brush Experiment 2 / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Brush Experiment 2 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm、… | [doc](../../../deep-generated/shaders/lt23D3-Brush_Experiment_2.md) |
 | #990 [twitch] Ink & Silver / [twitch] Ink & Silver 是一个以程序几何为... | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | [twitch] Ink & Silver 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / m… | [doc](../../../deep-generated/shaders/wsB3Rz-_twitch_Ink_Silver.md) |
 
 本章学习目标：学习如何用有限形状、线条、色板和后期构成明确风格。
@@ -68,7 +67,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：已深读 35，结构化草稿 2，其他生成/未知 1
+- 整理质量：已深读 36，结构化草稿 1，其他生成/未知 1
 
 高频辅助技术：
 
@@ -83,9 +82,9 @@
 | 技术实现/音视频与输入/纹理采样 | 14 |
 | 技术实现/音视频与输入/音乐 FFT | 12 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 12 |
+| 技术实现/几何生成/2D SDF 图形 | 11 |
 | 技术实现/音视频与输入/鼠标 | 11 |
 | 技术实现/运行能力/依赖音频 | 11 |
-| 技术实现/几何生成/2D SDF 图形 | 10 |
 
 ## 技术簇与合并阅读
 
@@ -490,7 +489,7 @@ Buffer A 负责完整绘制，Image 只是输出。noise、fbm 和 fbm2 生成�
 
 **对照阅读**
 
-#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#784 Brush Experiment 2 / 以程序几何为核心的三维 shader
+#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#784 Brush Experiment 2 / 2D 程序笔刷实验、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo
 
 **边界与注意**
 
@@ -678,7 +677,7 @@ Buffer A 的任务很窄，只是把外部 musicstream 音频 FFT 做时间平�
 
 **对照阅读**
 
-#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#784 Brush Experiment 2 / 以程序几何为核心的三维 shader、#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验
+#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#784 Brush Experiment 2 / 2D 程序笔刷实验、#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验
 
 **边界与注意**
 
@@ -868,7 +867,7 @@ Common pass 提供了大部分 2D 工具：sdHexagon 画六边形，sdPoly4 画�
 
 **对照阅读**
 
-#926 [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#784 Brush Experiment 2 / 以程序几何为核心的三维 shader
+#926 [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#872 Seigaiha Mandala / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -1287,7 +1286,7 @@ Voronoi line 不只适合噪声，也适合彩色玻璃、马赛克和地图分�
 
 **对照阅读**
 
-#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#784 Brush Experiment 2 / 以程序几何为核心的三维 shader、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader
+#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#785 Industry / 纯程序 2D 工业场景
 
 **边界与注意**
 
@@ -1409,27 +1408,27 @@ Paper scroll 是一个文字、UI 或交互游戏类 shader。代码结构属于
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000141-WtjGRc-Paper_scroll/thumbnail.jpg
 
-### #784 Brush Experiment 2 / 以程序几何为核心的三维 shader
+### #784 Brush Experiment 2 / 2D 程序笔刷实验
 
 - 原站：https://www.shadertoy.com/view/lt23D3
 - 深读：[doc](../../../deep-generated/shaders/lt23D3-Brush_Experiment_2.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：2 / 案例，优先级 88
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、鼠标、Bloom_Glow、色调映射、fBM_多层噪声
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_distance_brush_stroke_deep）
+- 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、2D SDF 图形、鼠标、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Brush Experiment 2 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 colorAxisAlignedBrushStroke、colorBrushStroke、dtoa、hash、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Brush Experiment 2 是一个 2D 程序笔刷实验。它把任意线段旋转到轴对齐空间，用矩形 SDF 得到“距离到笔画”，用路径进度控制笔锋和干湿变化，再叠加多尺度 simplex noise 生成纤维、纸面渗墨和颗粒。它的学习价值在于把笔刷效果拆成可迁移的两个核心量：距离和路径进度。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；postprocess: postprocess / screen filter。 - GLSL 行数：178 - GLSL 字节数：5803 - 主要函数名：colorAxisAlignedBrushStroke, colorBrushStroke, dtoa, hash, mainImage, ncos, noise, noise01, nsin, opS, rand, rot2D, saturate, sdAxisAlignedRect, smoothstep4 - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 10 - raymarchMentions: 0 - sdfMentions: 3 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 colorAxisAlignedBrushStroke、colorBrushStroke、dtoa、hash、mainImage、ncos 的职责；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图…
+这是 single image pass，无外部纹理。代码先写通用 noise、随机数、矩形 SDF 和 dtoa 距离转 alpha 工具，再用 colorBrushStroke 把任意线段旋转到轴对齐空间，最终交给 colorAxisAlignedBrushStroke 生成笔刷颜色。 - GLSL 行数：178 - GLSL 字节数：5803 - 主要函数名：colorAxisAlignedBrushStroke, colorBrushStroke, dtoa, hash, mainImage, noise, noise01, opS, rand, rot2D, sdAxisAlignedRect, smoothstep4 - 关键技术：2D SDF、线段局部坐标、path progress、simplex noise 纤维、距离转 alpha、纸张颗粒、鼠标交互 ### 任意线段转轴对齐笔刷 colorBrushStroke(uv, ..., p1, p2, lineWidth) 先计算 p2-p1 的方向，把整套坐标旋转到笔画轴对齐空间。这样真正的笔刷函数只需要处理一条竖直/轴对齐的矩形笔触，避免为每条斜线重写距离公式。 旋转后，代码按 lineWidth 扩展 p1/p2，再调用： - colorAxisAlignedBrushStroke(uv * rotMat, uv, ..., p1, p2) uvPaper 保留原始纸面坐标，用于纸张渗墨随机项，避免纹理跟着笔画一起旋转得太假。 ### 距离到几何 笔画主体用 sdAxisAlignedRect 得到像素到矩形笔触的距离： - d = sdAxi…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把最终调色、暗角、bloom、gamma 等放在末端 pass。
+2D 笔刷的最小信息集是“距离到 stroke”和“沿 stroke 的参数”。；任意方向 stroke 可先旋转到局部坐标再处理。；笔刷纤维适合用沿笔画方向拉伸的 noise，而不是各向同性噪声。；纸面 bleed 应使用世界/纸面坐标，避免贴在笔画局部坐标上。；鼠标控制终点是调试 stroke 模型的好方法。
 
 **学习动作**
 
@@ -1439,17 +1438,13 @@ Brush Experiment 2 是一个以程序几何为核心的三维 shader。代码结
 
 **对照阅读**
 
-#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#716 Paper scroll / 文字、UI 或交互游戏类 shader
+#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000133-lt23D3-Brush_Experiment_2/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 colorAxisAlignedBrushStroke、colorBrushStroke、dtoa、hash、mainImage、ncos 的职责；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 当前只处理直线 stroke；曲线需要先提供曲线距离和曲线参数。
+- 没有历史 buffer，不能真正累计手绘路径或模拟湿墨叠加。
+- 笔触之间不会互相拖拽、混色或 smearing，作者也在注释里提到这点。
 
 ### #872 Seigaiha Mandala / 太空、星云或天体视觉效果
 
@@ -1599,7 +1594,7 @@ Windows 95 是一个纯 2D 程序图形 shader，用矩形 mask 组合出复古�
 
 **对照阅读**
 
-#499 Toon Cloud / 纯 2D 卡通云 shader、#784 Brush Experiment 2 / 以程序几何为核心的三维 shader、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本
+#499 Toon Cloud / 纯 2D 卡通云 shader、#784 Brush Experiment 2 / 2D 程序笔刷实验、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本
 
 **边界与注意**
 

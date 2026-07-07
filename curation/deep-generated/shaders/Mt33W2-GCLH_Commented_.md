@@ -8,70 +8,114 @@ source_url: https://www.shadertoy.com/view/Mt33W2
 local_folder: assets/love-top-1000/000133-Mt33W2-GCLH_Commented_
 thumbnail: assets/love-top-1000/000133-Mt33W2-GCLH_Commented_/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_commented_tile_dna_raymarch_deep
 draft_source: curation/generated/shaders/Mt33W2-GCLH_Commented_.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：GCLH [Commented] 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+画面是一个低机位穿过红黑棋盘地砖的 raymarch 场景，空间里悬挂或竖立着多条 DNA 双螺旋结构，远处有强烈的橙色太阳/光环和雾状背景。前景地砖有反射，高光偏橙，整体像一个练习相机、地面、灯光和反射的 demoscene 场景。
+
+这个案例的学习价值很高，因为运行版源码保留了大量解释性注释，适合把“重复地砖 + helix SDF + 路径相机 + cubemap 反射 + 一次反射追踪”串起来读。草稿里误判了 audio-reactive；实际源码没有音频采样。
 
 原始标签包括：plane, helix, tiling, tile, ground, dna。
 
 原始描述线索：Tiled floor, camera and lighting practice with the DNA from other shaders added The shader will "run out of color" at around 5 - 10 minutes. Haven't figured that part out yet, maybe it's the noise function.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
-代码结构初判为 image + common，复杂度为 medium。
-
-主要技术归类为：raymarching: raymarching / sphere tracing；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+这是 image + common 结构。`common.glsl` 中主要是旧版本长注释，真正运行逻辑在 `image.glsl`。它采样一个 cubemap 作为天空和反射环境。
 
 - GLSL 行数：602
 - GLSL 字节数：16469
-- 主要函数名：`calculateAO`, `helix`, `lighting`, `mainImage`, `map`, `normal`, `path`, `plane`, `rnd`, `rot`, `rot2`, `roundBox`, `rtrace`, `stripes`, `tile`, `trace`
+- 主要函数名：`calculateAO`, `helix`, `lighting`, `mainImage`, `map`, `normal`, `path`, `rnd`, `rot`, `rot2`, `roundBox`, `rtrace`, `tile`, `trace`
+- 关键技术：SDF repeated tiles、DNA helix SDF、raymarching、path camera、fisheye projection、AO、cubemap reflection、single-bounce reflected march、procedural sky halo
 
-- bufferReads: 0
-- textureSamples: 6
-- loops: 6
-- noiseMentions: 0
-- raymarchMentions: 1
-- sdfMentions: 20
-- lightingMentions: 33
-- derivativeMentions: 0
+### 地砖 SDF
 
-Pass 结构如下：
+`tile(p)` 先把 xz 空间重复到 1 单位 cell：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:cubemap /media/a/488bd40303a2e2b9a71987e48c66ef41f5e937174bf316d3ed0e86410784b919.jpg | 0:4dfGRr |
-| Common | common | `common.glsl` | - | - |
+- `p.xz = mod(p.xz, 1.) - 0.5`
+
+然后用 `roundBox(p, vec3(0.47), 0.019)` 生成一个接近占满 cell 的圆角盒。由于 y 方向也参与 box，结果不是无限平面，而是一层有厚度的重复块状地砖。
+
+这种写法比普通 plane 更有教学意义：地面本身就是可 raymarch 的几何块，能产生法线、AO、反射和格缝。
+
+### DNA helix SDF
+
+`helix(p)` 先对 xz 做 20 单位大重复：
+
+- `p.xz = mod(p.xz, 20.) - 10.`
+
+再按高度旋转横截面：
+
+- `p.xz *= rot(p.y * PI / 7.)`
+
+两个主螺旋由 `length(p.xz +/- vec2(1,0)) - 0.2` 生成。横向连接杆来自：
+
+- `p.y = mod(p.y,.4)-.2`
+- `bar = max(length(p.yz)-0.07, abs(p.x)-.9)`
+
+最后用 `min(min(cyl1, bar), cyl2)` 合并双螺旋和横杆。这个函数是一个很清楚的“用重复和旋转把简单圆柱变成 DNA”的例子。
+
+### 场景 map 和 tracing
+
+`map(p)` 非常直接：
+
+- `return min(tile(p), helix(p));`
+
+`trace` 最多 96 步，步长乘 0.75 保守推进；`rtrace` 最多 48 步，用于反射 ray。命中后用三轴有限差分计算 normal，并用 5 次采样的 AO 减暗接触缝隙。
+
+### 路径相机和 fisheye
+
+相机沿 z 前进：
+
+- `lk = vec3(0, 3.7, iTime*6.)`
+- `ro = lk + vec3(0, .05, -.25)`
+
+`path(z)` 用 `sin(z/36.)*cos(z/18.)` 生成横向摆动，`lk.xy` 和 `ro.xy` 都加这个 path，使镜头顺着弯曲路径前进。uv 经过：
+
+- `uv = normalize(uv) * tan(asin(length(uv)))`
+
+形成鱼眼变形，缩略图里地砖前景夸张透视就来自这里。
+
+### 光照、反射和天空光环
+
+`lighting` 包含点光方向、距离衰减、diffuse、specular、Fresnel、AO、cubemap reflection 和随机 tile 色。地砖颜色由 `rnd(floor(sp.xz))` 决定，所以棋盘格有红黑变化。
+
+主命中后还会计算 `refRay = reflect(rd, sn)`，再用 `rtrace` 找反射命中点，补上 `lighting(rsp, rsn, lp, refRay)*0.3`。这是一种低成本“地面反射里还能看到场景”的方法。
+
+天空的橙色环不是物理太阳，而是作者保留的意外公式：
+
+- `1./pow(abs(length(rd.xy)-0.4), 1./3.)`
+
+它在 ray 方向半径接近 0.4 处形成明亮圆弧，配合 cubemap 成为背景太阳环。
 
 ## 重写简介
 
-GCLH [Commented] 是一个以程序几何为核心的三维 shader。代码结构属于 image + common，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、postprocess / screen filter、audio / sound reactive。它还会采样 cubemap 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+GCLH [Commented] 是一个注释友好的 SDF 地砖 + DNA helix raymarch 场景。它用 mod 重复圆角盒生成厚地砖，用高度相关旋转生成双螺旋 DNA，再通过路径相机、鱼眼投影、AO、cubemap 环境反射和一次反射追踪组织成红黑地面与橙色太阳环空间。它的学习价值在于代码把每个步骤写得很直白，适合作为从 primitive 到完整场景的桥梁案例。
+
+## 教学拆解
+
+1. 用 `mod` 在 xz 平面重复 tile cell。
+2. 用 `roundBox` 让地面拥有可光照的厚度和格缝。
+3. 用 y 相关旋转把两根圆柱扭成 DNA 双螺旋。
+4. 用 y 方向重复的短柱连接两条螺旋。
+5. 用 `min(tile, helix)` 合并场景。
+6. 用路径相机和 fisheye 强化穿行感。
+7. 命中后做 AO、cubemap reflection 和一次反射追踪。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 教学场景的 `map` 可以很简单，复杂度放在几个清楚的 primitive 函数里。
+- DNA/绳索/螺旋结构可用“横截面随高度旋转”的方式构造。
+- 反射不一定要递归多次，一次 `rtrace` 已能增强地面质感。
+- Cubemap 同时作为天空和反射源，可以让材质更统一。
+- 注释版 shader 很适合做知识库教材，因为每个公式意图较明确。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000133-Mt33W2-GCLH_Commented_/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/Mt33W2-GCLH_Commented_.md`
-- Local folder: `assets/love-top-1000/000133-Mt33W2-GCLH_Commented_`
-- Thumbnail: `assets/love-top-1000/000133-Mt33W2-GCLH_Commented_/thumbnail.jpg`
+- 地砖和 DNA 都是硬 SDF，缺少真实粗糙度、阴影层级和材质参数化。
+- 随机 tile 色会随坐标长期变化，作者也提到长时间运行会“run out of color”。
+- 天空太阳环来自艺术公式，不是物理大气或光源模型。
+- common 中保留旧版本注释，读代码时要区分旧实验和当前运行路径。
