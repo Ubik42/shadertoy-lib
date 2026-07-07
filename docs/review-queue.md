@@ -5,10 +5,10 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Queued records: 396
+- Queued records: 391
 - P0: 0
 - P1: 65
-- P2: 331
+- P2: 326
 
 ## Priority Counts
 
@@ -16,15 +16,15 @@ Source index: `curation/knowledge/generated/shader-index.json`
 |---|---:|
 | P0 | 0 |
 | P1 | 65 |
-| P2 | 331 |
+| P2 | 326 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| complex-technique | 288 |
-| multi-pass-feedback | 208 |
+| complex-technique | 283 |
 | second-pass-reviewed | 208 |
+| multi-pass-feedback | 203 |
 | top-200-audit | 200 |
 | preview-capability-gap | 125 |
 | media-runtime-audit | 119 |
@@ -117,5 +117,5 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P2 | 34 | [Remnant X<br>带音乐的分形机械飞行场景](../curation/deep-generated/shaders/4sjSW1-Remnant_X.md) | 4sjSW1 | media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 80).<br>Contains sound pass; needs audio render/listening sample. |
 | P2 | 34 | [sound - acid jam<br>完整的 Shadertoy Sound pass acid t...](../curation/deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) | ldfSW2 | media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 129).<br>Contains sound pass; needs audio render/listening sample. |
 | P2 | 34 | [Sphere Gears<br>高度优化的球面齿轮 SDF shader](../curation/deep-generated/shaders/tt2XzG-Sphere_Gears.md) | tt2XzG | media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 159).<br>Contains sound pass; needs audio render/listening sample. |
-| ... | ... | ... | ... | ... | 316 more in JSON report |
+| ... | ... | ... | ... | ... | 311 more in JSON report |
 

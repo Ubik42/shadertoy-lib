@@ -59,9 +59,9 @@
 | #682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作... | 已深读，建议二次审计（reviewed_visual_and_code） | Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的基础案例。它不依赖外部纹理，只依赖反馈顺序和鼠标输入；复刻时优先保留状态打包、三次 solver 推进和鼠标 trail … | [doc](../../../deep-generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md) |
 | #722 Biological Particles / 高度压缩的多缓冲生态模拟 | 已深读，建议二次审计（reviewed_visual_and_code_simulation） | Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 feedback buffer 把“速度场、粒子传播、激素扩散、受力反馈”串成闭环，因此视觉会从自由粒子演化出类似细胞群落的竞争边界。知识库里应把它标成 s… | [doc](../../../deep-generated/shaders/3tBGzh-Biological_Particles.md) |
 | #304 Wave Propagation Effect / 经典二维水波传播示例 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个经典二维水波传播示例。两个 buffer 交替保存波场高度，用中心像素和四邻域执行离散波方程，并通过鼠标或自动雨滴注入扰动；最终 pass 根据高度梯度偏移背景纹理并叠加简单光照。 | [doc](../../../deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md) |
-| #215 Multistep Fluid Simulation / 多步二维不可压流体模拟 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个多步二维不可压流体模拟 shader。它用 RK4 回溯平流速度/密度，计算散度，用预计算多步压力求解逼近 Poisson 解，再减去压力梯度生成无散度速度场，可用鼠标移动障碍观察尾流和涡街。 | [doc](../../../deep-generated/shaders/MdSczK-Multistep_Fluid_Simulation.md) |
 | #787 My virtual slime molds / 二维黏菌反馈系统 | 已深读，建议二次审计（reviewed_visual_and_code_simulation） | My virtual slime molds 是一个二维黏菌反馈系统：粒子被编码在像素中，通过 reintegration 保持连续移动，再通过 trail sensing 和压力/边界力产生自组织网络。它对 AI/人类学习的价值在于“如… | [doc](../../../deep-generated/shaders/WtBcDG-My_virtual_slime_molds.md) |
 | #805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本 | 已深读，建议二次审计（reviewed_visual_and_code_simulation） | Lattice Reaction 是一个短代码但结构清晰的多 pass 反应扩散样本。它的重点不是复杂函数，而是把同一更新 pass 串联多次：浓度扩散、反应项、梯度平流和高度化着色层层叠加，最终形成明亮的蜂窝/裂纹网络。 | [doc](../../../deep-generated/shaders/tlX3zs-Lattice_Reaction.md) |
+| #347 physics engine / 在 Shadertoy buffer 中实现的刚体方块物理引擎 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个在 Shadertoy buffer 中实现的刚体方块物理引擎。它用 texture 像素存 cube 的位置、四元数、速度、角速度、碰撞点、分离平面和约束力，通过 Verlet/约束求解、摩擦锥和排斥力模拟 16 个立方体的碰撞堆叠… | [doc](../../../deep-generated/shaders/MdXBD8-physics_engine.md) |
 
 本章学习目标：学习如何把状态压进纹理，在 GPU 上推进动态系统。
 
@@ -71,7 +71,7 @@
 - 难度范围：3-5
 - 角色结构：进阶 18，参考 17，核心 16，教程 7，封顶 2
 - 预览能力：完整可预览 39，视觉可预览 18，媒体缺失 3
-- 整理质量：初次深读 60，二次复查 35，二次审计候选 60
+- 整理质量：初次深读 60，二次复查 39，二次审计候选 60
 
 高频辅助技术：
 
@@ -226,7 +226,7 @@ A/B ping-pong 比单 buffer 更直观，适合教学和调试波场。；波场�
 
 **对照阅读**
 
-#945 Drippy Room / 早期 multipass 水面房间示例、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟
+#945 Drippy Room / 早期 multipass 水面房间示例、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader
 
 **边界与注意**
 
@@ -468,7 +468,7 @@ Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔
 - 深读：[doc](../../../deep-generated/shaders/MdSczK-Multistep_Fluid_Simulation.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 95
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、鼠标、体积渲染、可完整预览、依赖键盘_鼠标交互、流体模拟、多 Pass 管线
 - Pass/Input：pass buffer 4，image 1；input buffer 9；预览 完整可预览
 
@@ -492,7 +492,7 @@ Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔
 
 **对照阅读**
 
-#140 curtain and ball / 多 buffer 布料物理实验、#383 single pass CFD / 这是一个单 buffer 的二维流体近似、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#722 Biological Particles / 高度压缩的多缓冲生态模拟
+#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#722 Biological Particles / 高度压缩的多缓冲生态模拟、#855 The Chaos Factory / 太空、星云或天体视觉效果、#742 Lava blaster / 流体、烟雾或粒子类动态效果
 
 **边界与注意**
 
@@ -644,7 +644,7 @@ My virtual slime molds 是一个二维黏菌反馈系统：粒子被编码在像
 
 **对照阅读**
 
-#722 Biological Particles / 高度压缩的多缓冲生态模拟、#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#151 Sinuous / 用粒子和反馈伪装流体的多 pass shader、#108 Suture Fluid / 二维反馈状态场的假流体系统
+#722 Biological Particles / 高度压缩的多缓冲生态模拟、#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#541 Curling Smoke / curl noise 反馈烟雾 shader、#151 Sinuous / 用粒子和反馈伪装流体的多 pass shader
 
 **边界与注意**
 
@@ -720,7 +720,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 
 **对照阅读**
 
-#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟、#786 Everflow / 程序化水体或海面效果、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果
+#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader、#26 Multiscale MIP Fluid / 这是一个实验性多尺度流体模拟、#786 Everflow / 程序化水体或海面效果、#777 Vein Melter / Vein Melter 相关的程序视觉效果
 
 **边界与注意**
 
@@ -845,7 +845,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 - 深读：[doc](../../../deep-generated/shaders/XlsBDf-Fluid_solver.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：3 / 教程，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_simulation）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_simulation）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、Hash_随机、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -959,7 +959,7 @@ Fluid solver 是一个压缩到单 buffer 的流体模拟参考。它不追求�
 - 深读：[doc](../../../deep-generated/shaders/MdGBWG-Global_Wind_Circulation.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 93
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、星空、星云、行星与宇宙尺度、Blur_Gaussian_Bokeh、Hash_随机、可完整预览、流体模拟、多 Pass 管线
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 7；预览 完整可预览
 
@@ -983,7 +983,7 @@ Buffer A 存储 1-bit 海陆地图，数据由压缩位图和调色板解码。B
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#786 Everflow / 程序化水体或海面效果、#917 3D Water Box / 程序化水体或海面效果、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader
+#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#786 Everflow / 程序化水体或海面效果、#917 3D Water Box / 程序化水体或海面效果
 
 **边界与注意**
 
@@ -1262,7 +1262,7 @@ Shadertoy 可以把每个像素当作一个粒子，利用 _12/_21 做粒子 id 
 - 深读：[doc](../../../deep-generated/shaders/cl23Wt-Curling_Smoke.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、云、雾、烟与体积积分、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
@@ -1286,7 +1286,7 @@ curl noise 可以由标量噪声的二维偏导组合得到，适合做不会快
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#742 Lava blaster / 流体、烟雾或粒子类动态效果、#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#722 Biological Particles / 高度压缩的多缓冲生态模拟
+#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#722 Biological Particles / 高度压缩的多缓冲生态模拟、#787 My virtual slime molds / 二维黏菌反馈系统
 
 **边界与注意**
 
@@ -1323,7 +1323,7 @@ Raymarched reaction-diffusion 可作为“2D 模拟纹理驱动 3D SDF”的清�
 
 **对照阅读**
 
-#722 Biological Particles / 高度压缩的多缓冲生态模拟、#787 My virtual slime molds / 二维黏菌反馈系统、#108 Suture Fluid / 二维反馈状态场的假流体系统、#151 Sinuous / 用粒子和反馈伪装流体的多 pass shader
+#722 Biological Particles / 高度压缩的多缓冲生态模拟、#787 My virtual slime molds / 二维黏菌反馈系统、#108 Suture Fluid / 二维反馈状态场的假流体系统、#541 Curling Smoke / curl noise 反馈烟雾 shader
 
 **边界与注意**
 
@@ -1399,7 +1399,7 @@ Lava blaster 是一个流体、烟雾或粒子类动态效果。代码结构属�
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#917 3D Water Box / 程序化水体或海面效果、#621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader
+#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader、#917 3D Water Box / 程序化水体或海面效果、#621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader
 
 **边界与注意**
 
@@ -1437,7 +1437,7 @@ Everflow 是一个程序化水体或海面效果。代码结构属于 multi-buff
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#675 FFT Fluid / 太空、星云或天体视觉效果、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#917 3D Water Box / 程序化水体或海面效果
+#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#675 FFT Fluid / 太空、星云或天体视觉效果、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader
 
 **边界与注意**
 
@@ -2234,7 +2234,7 @@ textureLod + mipmap 可以把同一局部 kernel 扩展成多尺度分析。；t
 
 **对照阅读**
 
-#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#670 Bloody / Bloody 可以作为“外部媒体驱动的 2D 波动方程、#140 curtain and ball / 多 buffer 布料物理实验
+#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader、#670 Bloody / Bloody 可以作为“外部媒体驱动的 2D 波动方程
 
 **边界与注意**
 

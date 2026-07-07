@@ -5,15 +5,15 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 396,
+    "queued_count": 391,
     "p0": 0,
     "p1": 65,
-    "p2": 331
+    "p2": 326
   },
   "counts_by_category": {
-    "complex-technique": 288,
-    "multi-pass-feedback": 208,
+    "complex-technique": 283,
     "second-pass-reviewed": 208,
+    "multi-pass-feedback": 203,
     "top-200-audit": 200,
     "preview-capability-gap": 125,
     "media-runtime-audit": 119,
@@ -25,7 +25,7 @@
   "counts_by_priority": {
     "P0": 0,
     "P1": 65,
-    "P2": 331
+    "P2": 326
   },
   "queue": [
     {
@@ -5873,147 +5873,6 @@
       "second_pass_reviewed": false
     },
     {
-      "id": "MdSczK",
-      "name": "Multistep Fluid Simulation",
-      "zh_subtitle": "多步二维不可压流体模拟 shader",
-      "author": "trirop",
-      "likes": 257,
-      "sequence": 215,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdSczK",
-      "document_path": "curation/deep-generated/shaders/MdSczK-Multistep_Fluid_Simulation.md",
-      "local_folder": "assets/love-top-1000/000257-MdSczK-Multistep_Fluid_Simulation",
-      "render_sample": "artifacts/render-samples/MdSczK-Multistep_Fluid_Simulation.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "volumetric-clouds",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "interaction-game-ui"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 9
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MdGBWG",
-      "name": "Global Wind Circulation",
-      "zh_subtitle": "基于海陆图和简化气压模型的全球风场 shader",
-      "author": "davidar",
-      "likes": 245,
-      "sequence": 232,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdGBWG",
-      "document_path": "curation/deep-generated/shaders/MdGBWG-Global_Wind_Circulation.md",
-      "local_folder": "assets/love-top-1000/000245-MdGBWG-Global_Wind_Circulation",
-      "render_sample": "artifacts/render-samples/MdGBWG-Global_Wind_Circulation.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 7
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ltccRl",
-      "name": "Outrun The Rain",
-      "zh_subtitle": "雨中 synthwave 驾驶场景",
-      "author": "irwatts",
-      "likes": 220,
-      "sequence": 303,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ltccRl",
-      "document_path": "curation/deep-generated/shaders/ltccRl-Outrun_The_Rain.md",
-      "local_folder": "assets/love-top-1000/000220-ltccRl-Outrun_The_Rain",
-      "render_sample": "artifacts/render-samples/ltccRl-Outrun_The_Rain.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "audio-sound",
-        "interaction-game-ui",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "wtS3W3",
       "name": "Sunset Drive Unlimited",
       "zh_subtitle": "Shadertoy 内的可玩 synthwave endles...",
@@ -6389,54 +6248,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "cl23Wt",
-      "name": "Curling Smoke",
-      "zh_subtitle": "curl noise 反馈烟雾 shader",
-      "author": "leon",
-      "likes": 162,
-      "sequence": 541,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/cl23Wt",
-      "document_path": "curation/deep-generated/shaders/cl23Wt-Curling_Smoke.md",
-      "local_folder": "assets/love-top-1000/000162-cl23Wt-Curling_Smoke",
-      "render_sample": "artifacts/render-samples/cl23Wt-Curling_Smoke.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "lldGDr",
@@ -6855,54 +6666,6 @@
         "buffer": 4,
         "cubemap": 1,
         "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XlsBDf",
-      "name": "Fluid solver",
-      "zh_subtitle": "压缩到单 buffer 的流体模拟参考",
-      "author": "davidar",
-      "likes": 135,
-      "sequence": 767,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XlsBDf",
-      "document_path": "curation/deep-generated/shaders/XlsBDf-Fluid_solver.md",
-      "local_folder": "assets/love-top-1000/000135-XlsBDf-Fluid_solver",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_simulation",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
       },
       "missing_media_inputs": [],
       "rights_flags": [

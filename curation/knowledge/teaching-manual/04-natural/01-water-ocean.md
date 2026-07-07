@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 23，参考 10，案例 3，教程 2，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 39，二次复查 11，二次审计候选 33
+- 整理质量：初次深读 39，二次复查 12，二次审计候选 33
 
 高频辅助技术：
 
@@ -283,7 +283,7 @@ Moana Water Shader 是一个可交互的体积水体 shader。它用 SDF 水面�
 
 **对照阅读**
 
-#624 Castaway / 海滩与浅海完整场景 shader、#983 anime water splash FX / 程序化水体或海面效果、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#649 La calanque / 峡湾浅海 raymarch shader
+#624 Castaway / 海滩与浅海完整场景 shader、#983 anime water splash FX / 程序化水体或海面效果、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#303 Outrun The Rain / 雨中 synthwave 驾驶场景
 
 **边界与注意**
 
@@ -435,7 +435,7 @@ Image pass 是主体，包含海面、舷窗和船舱三部分。oceanFundamenta
 
 **对照阅读**
 
-#649 La calanque / 峡湾浅海 raymarch shader、#623 Moana Water Shader / 可交互的体积水体 shader、#177 Misty Lake / 湖面晨雾风景 shader、#102 Buoy / 浮标与程序海面的交互渲染器
+#649 La calanque / 峡湾浅海 raymarch shader、#623 Moana Water Shader / 可交互的体积水体 shader、#177 Misty Lake / 湖面晨雾风景 shader、#303 Outrun The Rain / 雨中 synthwave 驾驶场景
 
 **边界与注意**
 
@@ -980,7 +980,7 @@ map() 返回 min 距离时额外保留两个场的差值，可在 shading 阶段
 - 深读：[doc](../../../deep-generated/shaders/ltccRl-Outrun_The_Rain.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、风格化插画、海报、笔触与非真实感渲染、反射、折射、Fresnel 与玻璃/水/晶体、鼠标、Blur_Gaussian_Bokeh、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1193,7 +1193,7 @@ doBackground() 同时服务天空、地面和水材质，可减少环境逻辑�
 
 **对照阅读**
 
-#747 crumpledWave / 极简坐标反馈 shader、#715 Foamy water / 低成本 2D 水面泡沫纹理、#983 anime water splash FX / 程序化水体或海面效果、#56 Tileable Water Caustic / 极简可平铺水下焦散 shader
+#747 crumpledWave / 极简坐标反馈 shader、#303 Outrun The Rain / 雨中 synthwave 驾驶场景、#715 Foamy water / 低成本 2D 水面泡沫纹理、#983 anime water splash FX / 程序化水体或海面效果
 
 **边界与注意**
 
@@ -1231,7 +1231,7 @@ anime water splash FX 是一个程序化水体或海面效果。代码结构属�
 
 **对照阅读**
 
-#623 Moana Water Shader / 可交互的体积水体 shader、#624 Castaway / 海滩与浅海完整场景 shader、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#649 La calanque / 峡湾浅海 raymarch shader
+#623 Moana Water Shader / 可交互的体积水体 shader、#624 Castaway / 海滩与浅海完整场景 shader、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#303 Outrun The Rain / 雨中 synthwave 驾驶场景
 
 **边界与注意**
 

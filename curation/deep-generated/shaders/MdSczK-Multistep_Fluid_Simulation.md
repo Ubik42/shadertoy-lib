@@ -37,3 +37,12 @@ Buffer C 是压力求解核心。作者用预计算系数把许多 Jacobi/扩散
 - 作者注释也说明计算时间随步数平方增长，且压力会穿过薄障碍。
 - 本地截图是默认障碍/条纹状态，完整价值需要交互移动障碍观察。
 
+## 二次复查记录
+
+这篇应该放在流体章节中“完整不可压二维流体管线”的位置，学习顺序上排在单 buffer 近似 solver 之后。它不是只靠 feedback 让图案卷起来，而是把 Navier-Stokes 常见的几个阶段拆成了清楚的多 pass：速度/密度平流、散度计算、压力求解、压力梯度回减。手册里可以用它解释为什么真正的流体感不只来自噪声扰动，还来自“让速度场尽量无散度”的投影步骤。
+
+Buffer A 负责流动内容本身。它用 `RK4` 做 backward advection，从当前像素沿速度场回溯多次，采回旧帧速度与密度；左侧/边界提供固定流入，条纹密度持续注入，所以画面里横向白色条纹会被障碍尾流弯折。鼠标位置同时作为圆形障碍和扰动源，速度在障碍附近被重置或推开，这让用户能直接看到流体绕物体流动时产生的尾迹。
+
+Buffer B 只做一件事：从速度邻域差分得到 divergence。Buffer C 是技术密度最高的部分，它没有简单做一两次 Jacobi，而是用 `TwentyStepRHS` 和 `TwentyStepPressure` 这类预计算系数，把多步 pressure redistribution 压缩进一次 shader pass 里。这样做的意义是用更多压力传播来逼近 Poisson 解，让压力场能抵消速度场的散度。Buffer D 再从速度里减去压力梯度，得到新的投影后速度；Image pass 主要显示密度条纹和蓝色障碍。
+
+和 `XlsBDf Fluid solver` 对照时，差异非常适合作为教学重点：`XlsBDf` 把速度、压力/密度、墨水全部塞进一个 RGBA feedback，压力修正是局部近似；`MdSczK` 用多个 buffer 显式存 divergence 和 pressure，并单独做 gradient subtraction，因此更接近标准不可压流体算法。和 `Curling Smoke` 对照时，则能说明 curl noise 只是在制造无散度感的视觉速度场，而这里确实有压力投影链路。局限也要讲清楚：薄障碍会被压力穿透，步数越多成本越高，它适合学习 solver 结构，不适合直接当高性能游戏流体方案。

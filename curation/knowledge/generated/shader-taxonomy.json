@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:14:34.891Z",
+  "generated_at": "2026-07-07T17:17:37.705Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -19200,10 +19200,12 @@
           "topic:interaction-game-ui"
         ],
         "topics": [
+          "procedural-noise",
           "volumetric-clouds",
           "postprocessing",
           "multi-pass-feedback",
           "simulation-fluid",
+          "patterns-geometry",
           "interaction-game-ui"
         ],
         "shadertoy_tags": [
@@ -20513,9 +20515,11 @@
           "blur|gaussian|bokeh|dof|模糊|散景|景深"
         ],
         "topics": [
+          "shader-fundamentals",
           "procedural-noise",
           "volumetric-clouds",
           "water-terrain-nature",
+          "lighting-materials",
           "multi-pass-feedback",
           "simulation-fluid",
           "patterns-geometry",
@@ -26665,6 +26669,7 @@
           "simulation-fluid",
           "audio-sound",
           "interaction-game-ui",
+          "texture-media",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -46926,6 +46931,7 @@
           "topic:lighting-materials"
         ],
         "topics": [
+          "shader-fundamentals",
           "procedural-noise",
           "volumetric-clouds",
           "lighting-materials",

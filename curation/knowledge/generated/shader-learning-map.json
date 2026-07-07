@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:14:35.666Z",
+  "generated_at": "2026-07-07T17:17:38.417Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -28928,10 +28928,12 @@
       "document_path": "curation/deep-generated/shaders/MdSczK-Multistep_Fluid_Simulation.md",
       "likes": 257,
       "topics": [
+        "procedural-noise",
         "volumetric-clouds",
         "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
+        "patterns-geometry",
         "interaction-game-ui"
       ],
       "primary_chapter": "systems.simulation-fluid-particles",
@@ -31118,9 +31120,11 @@
       "document_path": "curation/deep-generated/shaders/MdGBWG-Global_Wind_Circulation.md",
       "likes": 245,
       "topics": [
+        "shader-fundamentals",
         "procedural-noise",
         "volumetric-clouds",
         "water-terrain-nature",
+        "lighting-materials",
         "multi-pass-feedback",
         "simulation-fluid",
         "patterns-geometry",
@@ -40688,6 +40692,7 @@
         "simulation-fluid",
         "audio-sound",
         "interaction-game-ui",
+        "texture-media",
         "visual-composition"
       ],
       "primary_chapter": "natural.water-ocean",
@@ -72464,6 +72469,7 @@
       "document_path": "curation/deep-generated/shaders/cl23Wt-Curling_Smoke.md",
       "likes": 162,
       "topics": [
+        "shader-fundamentals",
         "procedural-noise",
         "volumetric-clouds",
         "lighting-materials",

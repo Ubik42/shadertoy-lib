@@ -90,3 +90,13 @@ Fluid solver 是一个压缩到单 buffer 的流体模拟参考。它不追求�
 - Generated card: `curation/generated/shaders/XlsBDf-Fluid_solver.md`
 - Local folder: `assets/love-top-1000/000135-XlsBDf-Fluid_solver`
 - Thumbnail: `assets/love-top-1000/000135-XlsBDf-Fluid_solver/thumbnail.jpg`
+
+## 二次复查记录
+
+这篇是流体章节里很好的“最小可读 solver”。它比 curl noise 烟雾更接近物理方程，因为状态里确实有速度、密度/压力和染料，并且执行了 advection、扩散、散度相关修正；但它又没有像多 pass 流体那样单独做 Poisson 压力求解。因此教学定位应该是：用一个 buffer 理解流体 solver 的基本部件，以及为什么这种压缩写法会产生近似和耦合问题。
+
+Buffer A 的 RGBA 打包方式非常清楚：`c.xy` 是速度，`c.z` 是密度/压力基线，`c.w` 是 ink/dye。每帧先读上下左右邻域，算 laplacian、x/y 差分和 `div`。随后 `c.z -= dt*(dx.z*c.x + dy.z*c.y + div*c.z)` 做一个质量/密度的局部更新；`c.xyw = T(p - dt*c.xy).xyw` 通过半拉格朗日回溯平流速度和染料；`c.xyw += dt*vec3(nu,nu,kappa)*laplacian.xyw` 加黏性和扩散；`c.xy -= K*vec2(dx.z,dy.z)` 用压力/密度梯度压低局部散度。
+
+移动注入源 `pen(iTime)` 是另一个适合学习的设计。它用 3D simplex noise 生成随时间移动的笔尖位置，再用当前和上一时刻位置差注入速度，并增加 ink。这样 shader 不依赖鼠标也能持续演化，适合自动 demo 和缩略图。Image pass 没有再做模拟，只把速度方向 `atan(c.y,c.x)` 转成色相，把 `c.w` 当作颜色强度，再叠加 `c.z` 的亮度。
+
+和 `MdSczK` 对照时，这篇的局限会很直观：它的压力修正只看局部梯度，没有单独 divergence buffer，也没有多次 Jacobi/Poisson 迭代；RGBA 共用一个 feedback 后，速度、密度和染料的数值误差会互相影响。可是也正因为它紧凑，读者可以在一屏代码里看到“速度场如何搬运自身和颜色”。手册中应把它作为从视觉反馈走向真实 solver 的桥梁，而不是作为高精度流体的终点。
