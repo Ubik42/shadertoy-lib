@@ -826,7 +826,7 @@
 | 820 | VCR distortion / 单 pass 老录像带劣化滤镜 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | core | 92 | [doc](../../deep-generated/shaders/ldjGzV-VCR_distortion.md) |
 | 821 | Kepler 256o / 解析球体行星渲染样本 | 星空、星云、行星与宇宙尺度 | 4 | core | 92 | [doc](../../deep-generated/shaders/XsjGRd-Kepler_256o.md) |
 | 822 | SH - visualizer / MIT 许可的 spherical harmonics 教学可视化 | SDF 基元、布尔组合与 Raymarching | 3 | tutorial | 95 | [doc](../../deep-generated/shaders/lsfXWH-SH_-_visualizer.md) |
-| 823 | Sphere - occlusion / Sphere - occlusion 相关的程序视觉效果 | 法线、阴影、AO 与基础光照 | 2 | tutorial | 94 | [doc](../../deep-generated/shaders/4djSDy-Sphere_-_occlusion.md) |
+| 823 | Sphere - occlusion / 解析球体环境遮蔽教学 shader | 法线、阴影、AO 与基础光照 | 2 | tutorial | 94 | [doc](../../deep-generated/shaders/4djSDy-Sphere_-_occlusion.md) |
 | 824 | Stop Motion Fox / “shader 内嵌低模网格 + buffer 顶点动画 +... | 相机射线与解析几何求交 | 5 | reference | 95 | [doc](../../deep-generated/shaders/3dXGWB-Stop_Motion_Fox.md) |
 | 825 | [SH18] Rabbit Character / 用 SDF 平滑布尔组合搭出来的卡通角色 shader | SDF 基元、布尔组合与 Raymarching | 4 | core | 93 | [doc](../../deep-generated/shaders/XlccWH-_SH18_Rabbit_Character.md) |
 | 826 | Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader | Hash、随机、噪声与 fBM | 3 | core | 89 | [doc](../../deep-generated/shaders/4ddXW4-Noise_3D_Fly_Through.md) |
@@ -905,7 +905,7 @@
 | 899 | Pixel Art Aesthetics / Pixel Art Aesthetics 相关的程序视觉效果 | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | core | 91 | [doc](../../deep-generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md) |
 | 900 | subsurface lighting model / SSS 近似材质测试 shader | 半透明、次表面散射与有机材质 | 3 | tutorial | 97 | [doc](../../deep-generated/shaders/dltGWl-subsurface_lighting_model.md) |
 | 901 | The Exorcist / 以程序几何为核心的三维 shader | 复刻、致敬、完整 demo 与工程案例 | 4 | reference | 90 | [doc](../../deep-generated/shaders/ftGSDV-The_Exorcist.md) |
-| 902 | Microraymarcher (156 chars) / 以程序几何为核心的三维 shader | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 2 | case-study | 87 | [doc](../../deep-generated/shaders/DlBcz1-Microraymarcher_156_chars_.md) |
+| 902 | Microraymarcher (156 chars) / code-golf 版微型 raymarcher | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 2 | case-study | 87 | [doc](../../deep-generated/shaders/DlBcz1-Microraymarcher_156_chars_.md) |
 | 903 | Digital Rain / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/ldccW4-Digital_Rain.md) |
 | 904 | Re-entry / 单 pass 的重返大气体积火球 | 火焰、极光、闪电、等离子与能量线 | 4 | core | 92 | [doc](../../deep-generated/shaders/4dGyRh-Re-entry.md) |
 | 905 | Water / 程序化水体或海面效果 | 水体与海面 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/4slGRM-Water.md) |
@@ -935,7 +935,7 @@
 | 929 | BlackHole / 朴素黑洞引力弯曲 shader | 星空、星云、行星与宇宙尺度 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/XdjXDy-BlackHole.md) |
 | 930 | 2D SDF Toy / 以程序几何为核心的三维 shader | 2D 形状函数、mask 与抗锯齿 | 2 | tutorial | 93 | [doc](../../deep-generated/shaders/XsyGRW-2D_SDF_Toy.md) |
 | 931 | Aurora Explorer [re] / 太空、星云或天体视觉效果 | 星空、星云、行星与宇宙尺度 | 4 | core | 91 | [doc](../../deep-generated/shaders/4dtSzX-Aurora_Explorer_re_.md) |
-| 932 | A lonely diamond... / 以程序几何为核心的三维 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 3 | core | 90 | [doc](../../deep-generated/shaders/ltfXDM-A_lonely_diamond.md) |
+| 932 | A lonely diamond... / raymarch 透明钻石 shader | 反射、折射、Fresnel 与玻璃/水/晶体 | 3 | core | 90 | [doc](../../deep-generated/shaders/ltfXDM-A_lonely_diamond.md) |
 | 933 | post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理 | Bloom、景深、运动模糊、色调映射与风格化后期 | 3 | tutorial | 92 | [doc](../../deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md) |
 | 934 | filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader | 2D 形状函数、mask 与抗锯齿 | 3 | tutorial | 93 | [doc](../../deep-generated/shaders/XlcSz2-filtered_checker_box_2D_.md) |
 | 935 | in space / 极坐标线场与行星地平线合成的太空图形 shader | 星空、星云、行星与宇宙尺度 | 2 | core | 87 | [doc](../../deep-generated/shaders/sldGDf-in_space.md) |
@@ -953,7 +953,7 @@
 | 947 | Windows 95 / 程序化水体或海面效果 | 风格化插画、海报、笔触与非真实感渲染 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/XstXR2-Windows_95.md) |
 | 948 | font morph / SDF 字体 morph 小品 | Shader 内应用、小游戏、GUI 与文字系统 | 1 | case-study | 85 | [doc](../../deep-generated/shaders/ltcXzs-font_morph.md) |
 | 949 | My First Shader Sound / 完整的 shader sound 示例 | 音频、鼠标、键盘与交互控制 | 4 | tutorial | 96 | [doc](../../deep-generated/shaders/MtGSWc-My_First_Shader_Sound.md) |
-| 950 | Möbius balls / Möbius balls 是一个以程序几何为核心的三维 shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 89 | [doc](../../deep-generated/shaders/ldl3zr-M_bius_balls.md) |
+| 950 | Möbius balls / 结合 Möbius 带造型、环形球重复和 IBL 材质的 ra... | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 89 | [doc](../../deep-generated/shaders/ldl3zr-M_bius_balls.md) |
 | 951 | Sphere mappings / 球面 UV/投影方案对比 shader | 坐标系统、时间驱动与调色 | 2 | tutorial | 92 | [doc](../../deep-generated/shaders/4sjXW1-Sphere_mappings.md) |
 | 952 | Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 96 | [doc](../../deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) |
 | 953 | More Fractal Ropes / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/7sscW4-More_Fractal_Ropes.md) |

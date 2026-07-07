@@ -118,21 +118,21 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 
 | Topic | Count | Page |
 |---|---:|---|
-| Shader 基础与坐标系统 | 512 | [open](topics/shader-fundamentals.md) |
-| Raymarching / SDF | 769 | [open](topics/raymarching-sdf.md) |
-| Procedural Noise / fBM | 527 | [open](topics/procedural-noise.md) |
+| Shader 基础与坐标系统 | 515 | [open](topics/shader-fundamentals.md) |
+| Raymarching / SDF | 768 | [open](topics/raymarching-sdf.md) |
+| Procedural Noise / fBM | 526 | [open](topics/procedural-noise.md) |
 | Fractal / Folding | 180 | [open](topics/fractal-folding.md) |
 | Volumetric / Clouds / Atmosphere | 388 | [open](topics/volumetric-clouds.md) |
-| Water / Terrain / Nature | 252 | [open](topics/water-terrain-nature.md) |
+| Water / Terrain / Nature | 253 | [open](topics/water-terrain-nature.md) |
 | Lighting / Materials | 748 | [open](topics/lighting-materials.md) |
-| Path Tracing / Ray Tracing | 99 | [open](topics/path-tracing.md) |
+| Path Tracing / Ray Tracing | 100 | [open](topics/path-tracing.md) |
 | Postprocess / Image Filter | 391 | [open](topics/postprocessing.md) |
 | Multi-pass / Feedback | 331 | [open](topics/multi-pass-feedback.md) |
-| Simulation / Fluid State | 190 | [open](topics/simulation-fluid.md) |
-| Patterns / Geometry / Tiling | 421 | [open](topics/patterns-geometry.md) |
+| Simulation / Fluid State | 191 | [open](topics/simulation-fluid.md) |
+| Patterns / Geometry / Tiling | 418 | [open](topics/patterns-geometry.md) |
 | Space / Fire / Energy | 319 | [open](topics/space-energy.md) |
-| Audio / Sound | 223 | [open](topics/audio-sound.md) |
+| Audio / Sound | 222 | [open](topics/audio-sound.md) |
 | Interaction / Game / UI | 345 | [open](topics/interaction-game-ui.md) |
-| Texture / Media Sampling | 768 | [open](topics/texture-media.md) |
+| Texture / Media Sampling | 767 | [open](topics/texture-media.md) |
 | Optimization / Code Golf | 132 | [open](topics/optimization-code-golf.md) |
 | Visual Composition / Style | 644 | [open](topics/visual-composition.md) |

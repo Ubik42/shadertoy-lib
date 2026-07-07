@@ -259,7 +259,7 @@
 | 380 | [TWITCH] Mandelbox Sweeper / Twitch live coding 产物的 Mandelbo... | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 4 | case-study | 88 | [doc](../../deep-generated/shaders/3lyXDm-_TWITCH_Mandelbox_Sweeper.md) |
 | 419 | [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting... | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 4 | case-study | 88 | [doc](../../deep-generated/shaders/md2GWW-_In_rcia_2022_Glowing_Fibers.md) |
 | 598 | AsciiArt Teapot -  1117ch / code-golf 风格 Utah teapot SDF | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 4 | case-study | 88 | [doc](../../deep-generated/shaders/XsSGzG-AsciiArt_Teapot_-_1117ch.md) |
-| 902 | Microraymarcher (156 chars) / 以程序几何为核心的三维 shader | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 2 | case-study | 87 | [doc](../../deep-generated/shaders/DlBcz1-Microraymarcher_156_chars_.md) |
+| 902 | Microraymarcher (156 chars) / code-golf 版微型 raymarcher | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 2 | case-study | 87 | [doc](../../deep-generated/shaders/DlBcz1-Microraymarcher_156_chars_.md) |
 | 531 | Rocaille [200] / 200 字符级别的抽象光流 shader | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 1 | case-study | 86 | [doc](../../deep-generated/shaders/WXyczK-Rocaille_200_.md) |
 | 622 | Plasma [238] / 短代码 plasma 能量球案例 | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 1 | case-study | 86 | [doc](../../deep-generated/shaders/WfS3Dd-Plasma_238_.md) |
 | 105 | Singularity [381] / 极短公式写成的旋转黑洞视觉 | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/3csSWB-Singularity_381_.md) |

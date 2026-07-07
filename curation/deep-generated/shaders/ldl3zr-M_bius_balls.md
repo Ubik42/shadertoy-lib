@@ -8,69 +8,121 @@ source_url: https://www.shadertoy.com/view/ldl3zr
 local_folder: assets/love-top-1000/000117-ldl3zr-M_bius_balls
 thumbnail: assets/love-top-1000/000117-ldl3zr-M_bius_balls/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/ldl3zr-M_bius_balls.md
+deep_status: reviewed_visual_and_code_moebius_sdf_ibl_reflection_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Möbius balls 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例。
+画面是一个由 Möbius 带、中心球和一圈小球组成的 raymarched 物体。材质像旧石头或木质陶土，表面有纹理、粗糙反射和环境光照。背景是模糊的自然环境，物体边缘有高亮，内部环带和小球互相穿插，形成一种“拓扑雕塑”的感觉。
 
-原始标签包括：raymarching, domainrepetition, imagebasedlighting, moebius。
+它的独特之处在于几何和材质都比较完整。几何上，它不是单个 SDF primitive，而是 Möbius 带、重复球阵列和中心球的组合；材质上，它不是简单 Lambert，而是使用 cubemap 做 image based lighting，叠加 Fresnel、roughness、贴图调制、环境背景和多次反射。
 
-原始描述线索：Simple raymarched möbius band with interlaced spheres, shaded with image based lighting.
+这个 shader 适合放在“复杂 SDF 造型与 IBL 材质”章节。它可以连接两条学习线：一条是如何用坐标变换构造 Möbius 带，另一条是如何让 raymarch 物体看起来像真实材料而不是纯数学灰模。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+依赖输入：`iChannel0` 是 cubemap 环境，`iChannel1` 和 `iChannel2` 是表面颜色/粗糙度相关纹理。资源缺失时，材质可信度会明显下降。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+基础旋转函数是：
 
-主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+```glsl
+vec2 r(vec2 v,float y)
+{
+    return cos(y)*v + sin(y)*vec2(-v.y,v.x);
+}
+```
 
-- GLSL 行数：260
-- GLSL 字节数：6623
-- 主要函数名：`ao`, `dualmoebius`, `f`, `getcolor`, `mainImage`, `moebius`, `r`, `rp`, `sinv`, `smax`, `smin`, `somestep`, `sphere`, `spheres`, `textureAVG`, `textureBlured`
+后面几乎所有造型都靠它完成。`rp(inout vec3 p, float n)` 是绕 y 轴的角度重复：把 `p.xz` 转成极坐标，按 `2*pi/n` 折回一个扇区，再转回笛卡尔坐标。`spheres(vec3 p)` 先 `rp(p,12.0)`，再把 x 偏移到半径 5 附近，最后画一个半径 0.75 的球，因此得到环绕 Möbius 带的一圈小球。
 
-- bufferReads: 0
-- textureSamples: 3
-- loops: 4
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 15
-- derivativeMentions: 0
+Möbius 带的核心在 `moebius(vec3 p, vec3 q)`：
 
-Pass 结构如下：
+```glsl
+float a = atan(p.z,p.x);
+vec2 p2 = vec2(length(p.xz), p.y);
+p2.x -= q.z;
+p2 = r(p2, a*0.5);
+float d = abs(p2.y)-q.x;
+d = max(d, abs(p2.x)-q.y);
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 1:texture /media/a/cd4c518bc6ef165c39d4405b347b51ba40f8d7a065ab0e8d2e4f422cbc1e8a43.jpg<br>2:texture /media/a/92d7758c402f0927011ca8d0a7e40251439fba3a1dac26f5b8b62026323501aa.jpg<br>0:cubemap /media/a/94284d43be78f00eb6b298e6d78656a1b34e2b91b34940d02f1ca8b22310e8a0.png | 0:4dfGRr |
+`a` 是绕 y 轴角度，`p2` 是当前点在“环的半径-高度”截面上的坐标。关键是 `p2 = r(p2, a*0.5)`：截面随绕环角度旋转一半角度，走完整一圈后截面只转半圈，这就是 Möbius 带的一次扭转。后面的 `max` 把截面裁成矩形带状距离。
+
+`dualmoebius` 使用外带和内带的组合：
+
+```glsl
+return smax(moebius(...), sinv(moebius(...)));
+```
+
+这里 `sinv` 翻转距离符号，`smax` 做集合裁剪，得到有厚度和内外边界的带状结构。
+
+场景函数 `f(vec3 p)` 组合三类形体：
+
+```glsl
+return smin(sphere(p, 3.0), smin(spheres(q), dualmoebius(q)));
+```
+
+`sphere(p,3.0)` 是中心大球，`spheres(q)` 是 12 重重复小球，`dualmoebius(q)` 是扭带。`q` 随时间旋转，让小球和 Möbius 带产生缓慢运动。
+
+raymarch 主循环最多 80 步，每步取 `d=f(p+q*t)`，用 `t += d.x*0.95` 前进。命中后用三轴有限差分估算法线。然后 `getcolor` 负责材质。
+
+材质端先用 cubemap 作为背景：
+
+```glsl
+vec4 background = vec4(texture(iChannel0, ray).xyz, 0.0);
+```
+
+如果命中物体，就从 `iChannel1` 取颜色调制，从 `iChannel2` 取粗糙度相关变化。`textureBlured(iChannel0, normal)` 近似一个模糊环境光照，它不是预过滤 cubemap，而是手动在六个主方向附近做多次采样再按法线方向混合。
+
+Fresnel 控制反射权重：
+
+```glsl
+float fresnel = fresnel_bias + (1.0 - fresnel_bias) * max(1.0 - dot(normal,-ray), 0.0);
+fresnel = pow(fresnel, fresnel_pow);
+```
+
+返回的 `vec4 foreground` 中，`rgb` 是物体颜色，`a` 近似反射/透明因子。主循环支持最多 3 次反射：每次记录当前颜色和因子，然后把射线 `q=reflect(q,normal)`，从命中点继续出发。最后按因子把多次反射累加。
+
+AO 使用沿法线的距离场采样：
+
+```glsl
+sum += (len - f(v + n * len).x) * att;
+```
+
+如果法线方向上很快遇到几何，`f` 的距离会比采样长度小，遮蔽就增加。它让小球、带和中心球的接触区域更压暗。
 
 ## 重写简介
 
-Möbius balls 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、postprocess / screen filter。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个结合 Möbius 带造型、环形球重复和 IBL 材质的 raymarch shader。几何上，它用极坐标截面半扭转构造 Möbius 带，用角度重复生成 12 个小球，再和中心球做距离场并集；材质上，它用 cubemap 模糊采样做环境光，用纹理调制颜色和粗糙度，用 Fresnel 和最多 3 次反射增强真实感，最后用距离场 AO 压出接触关系。
+
+在学习地图里，它是从“会写 SDF primitive”走向“能做完整程序雕塑”的案例。它展示了坐标变换、domain repetition、集合运算、IBL、Fresnel、反射和 AO 如何结合。
+
+## 教学拆解
+
+建议按七步读：
+
+1. 先读 `r` 和 `rp`。理解旋转和绕轴重复是所有结构的基础。
+2. 再读 `moebius`。重点看截面为什么要旋转 `a*0.5`。
+3. 再读 `spheres`。角度重复如何把一个球变成一圈球。
+4. 再读 `f`。中心球、小球和 Möbius 带如何用 `smin` 合并。
+5. 再读 raymarch 和法线。确认命中、法线、反射起点的流程。
+6. 再读 `getcolor`。IBL、纹理、roughness 和 Fresnel 在这里汇合。
+7. 最后读 AO 和反射累加。它们让复杂几何之间有接触和层次。
+
+练习时可以先只返回 `dualmoebius(q)`，单独观察 Möbius 带；再只返回 `spheres(q)`，理解 domain repetition；最后关闭 `textureBlured` 或 Fresnel，看材质从环境照明退化成普通贴图的变化。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- Möbius 带可以通过“环形截面 + 半角旋转”构造。
+- `atan + mod` 的角度折叠适合绕轴复制球、柱、花瓣等结构。
+- SDF 场景里可以把距离和纹理坐标打包到 `vec3(d, u, v)`。
+- 模糊 cubemap 采样能快速提供近似 IBL。
+- Fresnel 和少量反射 bounce 能显著提升 raymarch 材质可信度。
+- 沿法线采样距离场是实现 AO 的通用技巧。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000117-ldl3zr-M_bius_balls/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/ldl3zr-M_bius_balls.md`
-- Local folder: `assets/love-top-1000/000117-ldl3zr-M_bius_balls`
-- Thumbnail: `assets/love-top-1000/000117-ldl3zr-M_bius_balls/thumbnail.jpg`
+- `textureBlured` 是手工近似，不等同于真正预积分环境贴图。
+- 多次反射、80 步 raymarch 和 AO 采样叠加后成本较高。
+- `smin/smax` 这里是硬选择，没有平滑混合半径，局部过渡可能偏硬。
+- 材质强依赖外部 cubemap 和纹理，换资源会改变整体观感。

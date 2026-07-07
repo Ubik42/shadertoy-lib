@@ -314,7 +314,7 @@
 | 525 | Spherical polyhedra / 球面正多面体投影 demo | 空间重复、镜像、折叠与分形距离估计 | 3 | tutorial | 89 | [doc](../../deep-generated/shaders/4dBXWD-Spherical_polyhedra.md) |
 | 588 | tm gyroid 2 / 双 gyroid 周期曲面 raymarch shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 89 | [doc](../../deep-generated/shaders/tXtyW8-tm_gyroid_2.md) |
 | 691 | Impossible Ring / 极简不可能环 raymarch shader | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 89 | [doc](../../deep-generated/shaders/WslyzX-Impossible_Ring.md) |
-| 950 | Möbius balls / Möbius balls 是一个以程序几何为核心的三维 shader | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 89 | [doc](../../deep-generated/shaders/ldl3zr-M_bius_balls.md) |
+| 950 | Möbius balls / 结合 Möbius 带造型、环形球重复和 IBL 材质的 ra... | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 89 | [doc](../../deep-generated/shaders/ldl3zr-M_bius_balls.md) |
 | 159 | Sphere Gears / 高度优化的球面齿轮 SDF shader | 空间重复、镜像、折叠与分形距离估计 | 4 | advanced | 89 | [doc](../../deep-generated/shaders/tt2XzG-Sphere_Gears.md) |
 | 162 | Fractal Flythrough / 程序分形建筑飞行 shader | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 89 | [doc](../../deep-generated/shaders/4s3SRN-Fractal_Flythrough.md) |
 | 237 | Flux Core / CC0 的科幻能量核心 raymarch shader | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 89 | [doc](../../deep-generated/shaders/ltlSWf-Flux_Core.md) |

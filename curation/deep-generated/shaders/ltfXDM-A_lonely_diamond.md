@@ -8,68 +8,108 @@ source_url: https://www.shadertoy.com/view/ltfXDM
 local_folder: assets/love-top-1000/000119-ltfXDM-A_lonely_diamond...
 thumbnail: assets/love-top-1000/000119-ltfXDM-A_lonely_diamond.../thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/ltfXDM-A_lonely_diamond.md
+deep_status: reviewed_visual_and_code_transparent_diamond_refraction_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：A lonely diamond... 主要归入 uncategorized: 未归类视觉效果。
+画面中心是一颗悬浮的多面钻石，背景是模糊的室内/环境贴图。钻石本体不是实体白色，而是由大量折射、反射和色散碎片组成：高光在切面之间反复跳跃，红绿蓝通道有轻微错位，内部看起来像真实宝石那样破碎、闪烁、透明。
 
-原始标签包括：raymarching, transparency。
+这个 shader 的重点是“透明材质如何被简化到一个单 pass 里”。它不做真实光线追踪级别的焦散，也没有体积吸收，但它通过多次折射/反射、RGB 分通道折射率和 cubemap 背景采样，抓住了钻石最容易被人识别的三个特征：多切面轮廓、内部多次反弹、彩色边缘。
 
-原始描述线索：Variation of my original [url=https://www.shadertoy.com/view/ldfXzn]Diamonds are Forever[/url]. Use the mouse (X axis) to change the shape.
+它适合放在“透明、折射与色散材质”章节。对学习者来说，这个案例比单纯玻璃球更有价值，因为钻石形体来自半空间切割，材质来自多 bounce raymarch，二者共同决定视觉。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+依赖输入：`iChannel0` 是 cubemap 环境贴图，用于背景、反射和折射后看到的环境颜色。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+几何由 `getDistance(vec3 p)` 定义。它先随时间旋转点 `p`，再通过一组平面裁剪构造钻石：
 
-主要技术归类为：raymarching: raymarching / sphere tracing；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；texture-sampling: texture / media sampling。
+```glsl
+float topCut = p.y - 1.0;
+float topA = dot(q, normalTopA) - 2.0;
+float topB = dot(q, normalTopB) - 1.85;
+float topC = dot(q, normalTopC) - 1.5;
+float bottomA = dot(q, normalBottomA) - 1.7;
+float bottomB = dot(q, normalBottomB) - 1.9;
+return max(topCut, max(topA, max(topB, max(topC, max(bottomA, bottomB)))));
+```
 
-- GLSL 行数：189
-- GLSL 字节数：6027
-- 主要函数名：`getDistance`, `getNormal`, `mRotate`, `mainImage`, `raycast`, `vRotateY`
+`max` 组合多个平面距离，相当于求多个半空间的交集，得到一个凸多面体。切面围绕 y 轴重复。`angleStep` 控制每圈有多少切面，鼠标 x 轴可以改变这个值；没有鼠标输入时默认是 8 等分。代码通过 `atan(p.x,p.z)` 找到当前点的角度，再旋转到相应扇区内，用同一组法线反复生成环绕切面。
 
-- bufferReads: 0
-- textureSamples: 2
-- loops: 3
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 28
-- derivativeMentions: 0
+法线使用四点 tetrahedral 采样：
 
-Pass 结构如下：
+```glsl
+const vec2 h = vec2(DELTA, -DELTA);
+return normalize(
+    h.xxx * getDistance(p + h.xxx) +
+    h.xyy * getDistance(p + h.xyy) +
+    h.yxy * getDistance(p + h.yxy) +
+    h.yyx * getDistance(p + h.yyx)
+);
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:cubemap /media/a/488bd40303a2e2b9a71987e48c66ef41f5e937174bf316d3ed0e86410784b919.jpg | 0:4dfGRr |
+初始 raymarch 从相机出发，最多 40 步。如果没有命中钻石，就直接采样 cubemap 背景；如果命中，则先计算一次基础漫反射和高光，然后对 R/G/B 三个通道分别调用 `raycast`。
+
+`raycast` 是透明材质的核心。每个颜色通道有不同折射率：
+
+```glsl
+#define REFRACT_INDEX vec3(2.407, 2.426, 2.451)
+float refractIndex = dot(REFRACT_INDEX, channel);
+```
+
+这接近真实钻石的红绿蓝折射率差异。红、绿、蓝分别走自己的折射路径，最后合成时就会出现色散边缘。
+
+每次 bounce 先尝试折射：
+
+```glsl
+vec3 refraction = refract(direction, normal.xyz,
+    distanceFactor > 0.0 ? 1.0 / refractIndex : refractIndex);
+```
+
+`distanceFactor` 用来标记射线在物体外部还是内部。进入材质时使用 `1/n`，离开材质时使用 `n`。如果 `refract` 返回接近零向量，说明发生全反射，于是改用 `reflect`。然后继续沿新方向 raymarch，命中下一个界面后更新法线和亮度。
+
+透明叠加由 `ALPHA`、`intensity` 和 `color` 控制。每次穿过界面，当前颜色只贡献一部分，剩余能量继续向后传播。最后如果射线逃出钻石，就用当前方向采样 cubemap：
+
+```glsl
+float backColor = dot(texture(iChannel0, direction).rgb, channel);
+return color + backColor * intensity;
+```
+
+这就是为什么背景图会被钻石内部切面扭曲、重复和染色。
 
 ## 重写简介
 
-A lonely diamond... 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、path tracing / ray tracing、texture / media sampling。它还会采样 cubemap 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 raymarch 透明钻石 shader。几何上，它用多组平面半空间交集构造可变切面数的钻石形体；材质上，它在命中表面后对 R/G/B 通道分别进行多次折射和反射，使用不同折射率模拟色散，并在射线逃出时采样 cubemap 环境。最终形成中心多面宝石、内部反射碎片和轻微彩色折射边。
+
+在学习地图里，它是“折射材质从玻璃球走向宝石”的案例。它说明透明效果不只是调 alpha，而是要处理界面法线、折射率、内部/外部状态、全反射、多次 bounce 和环境采样。
+
+## 教学拆解
+
+建议按七步读：
+
+1. 先读 `getDistance`。理解钻石是多个平面 `max` 出来的凸体。
+2. 再读角度量化。`angleStep` 把一组切面绕 y 轴复制。
+3. 再读初始 raymarch。它只负责找到第一层表面。
+4. 再读 `getNormal`。透明材质非常依赖准确法线。
+5. 再读 `raycast` 的进入/离开状态。`distanceFactor` 决定折射率比例。
+6. 再读 RGB 分通道折射率。色散来自三条不同路径。
+7. 最后读 cubemap 采样。透明物体的可见细节主要来自环境。
+
+练习时可以先把三个折射率改成同一个值，观察色散消失；再把 `RAY_BOUNCE_MAX` 从 10 改成 2 或 20，比较内部复杂度；最后调整 `angleStep` 或鼠标输入，观察切面数量如何改变宝石闪烁。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 凸多面体可以用多个平面距离取 `max` 构造。
+- 透明物体要区分射线在外部还是内部，折射率比例相反。
+- RGB 分通道 raycast 是实现简化色散的有效方法。
+- cubemap 环境贴图能快速提供折射/反射所需的丰富细节。
+- 全反射可以用 `refract` 失败后回退到 `reflect` 处理。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000119-ltfXDM-A_lonely_diamond.../thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/ltfXDM-A_lonely_diamond.md`
-- Local folder: `assets/love-top-1000/000119-ltfXDM-A_lonely_diamond...`
-- Thumbnail: `assets/love-top-1000/000119-ltfXDM-A_lonely_diamond.../thumbnail.jpg`
+- 没有真实焦散、体积吸收或能量严格守恒。
+- 每个像素最多 10 次 bounce、每次最多 40 步，成本不低。
+- 几何是程序化钻石近似，不是根据真实宝石切割标准建模。
+- 透明颜色主要来自 cubemap，环境贴图质量会强烈影响最终观感。

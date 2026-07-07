@@ -42,12 +42,12 @@
 | #250 Path traced GI / 多 buffer path traced GI 实验 | 已深读，可直接学习（reviewed_visual_and_code_path_traced_gi_reprojection） | 一个多 buffer path traced GI 实验。它把命中位置、间接光重投影、直接光/体积雾合成和最终 DOF/bloom 分成不同 pass，只对 GI 部分做历史累积，以避免整个画面被时域混合拖糊。它适合学习“世界空间 hit… | [doc](../../../deep-generated/shaders/Wt3XRX-Path_traced_GI.md) |
 | #310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学... | 已深读，可直接学习（reviewed_visual_and_code_restricted） | 一个渐进式 Monte Carlo/path tracing 教学 shader。它用 SDF sphere tracing 找交点，用随机半球方向做多次反弹，并把每帧的一条路径累积到 buffer 中，最终在 image pass 里平… | [doc](../../../deep-generated/shaders/MsdGzl-Basic_Montecarlo.md) |
 | #475 stochastic path tracer v1 / 教学型随机路径追踪器 | 已深读，可直接学习（reviewed_visual_and_code） | 一个教学型随机路径追踪器。它把解析球体和 SDF 水面放在同一场景里，支持反射、折射、滤色、简单体散射和环境贴图，并通过 Buffer A progressive accumulation 降噪。 | [doc](../../../deep-generated/shaders/4ddcRn-stochastic_path_tracer_v1.md) |
-| #888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh... | 已深读，可直接学习（reviewed_visual_and_code_cheap_sdf_curvature） | 一个用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 shader。它先 raymarch 一个正弦扰动球，再用 5 tap/7 tap 的拉普拉斯近似得到曲率量，最后把曲率映射为颜色和等值线。适合学习 SDF 法线采样、曲率近似… | [doc](../../../deep-generated/shaders/Xts3WM-Cheap_curvature.md) |
+| #823 Sphere - occlusion / 解析球体环境遮蔽教学 shader | 已深读，可直接学习（reviewed_visual_and_code_analytic_sphere_ambient_occlusion_deep） | 一个解析球体环境遮蔽教学 shader。它在同一场景中渲染白色球体和平面，屏幕左侧用 256 条随机半球射线估计 AO，右侧用球体立体角解析公式直接计算 AO。分界线可以用鼠标移动，帮助比较采样噪声和解析平滑结果。 在学习地图里，它是“把… | [doc](../../../deep-generated/shaders/4djSDy-Sphere_-_occlusion.md) |
 
 ### 横向比较顺序
 
 - 多 Pass 管线、反馈 Buffer 与时间累积：6 个。先读 #198 Screen Space Horizon GI / 基于屏幕空间 horizon integral 的多反弹 GI...、#220 Radiance Cascades 3D / 把 Radiance Cascades 思路扩展到 3D 的实...、#250 Path traced GI / 多 buffer path traced GI 实验，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- 相机射线与解析几何求交：5 个。先读 #799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo、#426 GLSL smallpt / GLSL 版 smallpt path tracer、#823 Sphere - occlusion / Sphere - occlusion 相关的程序视觉效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 相机射线与解析几何求交：5 个。先读 #799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo、#426 GLSL smallpt / GLSL 版 smallpt path tracer、#823 Sphere - occlusion / 解析球体环境遮蔽教学 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - SDF 基元、布尔组合与 Raymarching：3 个。先读 #263 Soft Shadow Variation / raymarch 软阴影算法对照 shader、#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...、#75 Wet stone / 程序化湿石材质/形体 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Hash、随机、噪声与 fBM：1 个。先读 #209 Bumped Sinusoidal Warp / 正弦反馈 warp 的 bump mapped 平面 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
@@ -56,7 +56,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #220 Radiance Cascades 3D / 把 Radiance Cascades 思路扩展到 3D 的实... | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个把 Radiance Cascades 思路扩展到 3D 的实时全局光照实验。它用 cubemap pass 存储多级方向探针，再在主画面中把探针间接光、太阳直射、材质和反射合并，用 shader 展示多次反弹光照的近似方案。 | [doc](../../../deep-generated/shaders/X3XfRM-Radiance_Cascades_3D.md) |
-| #823 Sphere - occlusion / Sphere - occlusion 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Sphere - occlusion 是一个Sphere - occlusion 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / … | [doc](../../../deep-generated/shaders/4djSDy-Sphere_-_occlusion.md) |
 
 本章学习目标：掌握估算法线、漫反射、镜面、软阴影、环境遮蔽和补光。
 
@@ -66,7 +65,7 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 5，核心 4
 - 预览能力：完整可预览 14，视觉可预览 1
-- 整理质量：已深读 13，结构化草稿 1，其他生成/未知 1
+- 整理质量：已深读 14，结构化草稿 0，其他生成/未知 1
 
 高频辅助技术：
 
@@ -110,7 +109,7 @@
 |---|---:|---|---|
 | #799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo | 5 | 教程 | 2D 可见性可以转成角域分段问题，而不是每个方向大量采样。；发光线段、墙体线段和天空光可共用同一套 angular visibility。；Buffer 存控制点状态，是实现 S… |
 | #426 GLSL smallpt / GLSL 版 smallpt path tracer | 4 | 教程 | 用大球模拟平面是 smallpt 经典技巧，能用统一 sphere intersection 表达 Cornell box。；自反馈 buffer 的 alpha 可保存累计样本… |
-| #823 Sphere - occlusion / Sphere - occlusion 相关的程序视觉效果 | 2 | 教程 | 用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把外部纹理/音频/视频等输入当作可替换资源层。；法线、阴影、AO 与基础光照：掌握估算法线、漫反射、镜面、软阴影、… |
+| #823 Sphere - occlusion / 解析球体环境遮蔽教学 shader | 2 | 教程 | AO 可以理解为半球方向中被遮挡的比例。；简单几何体的遮蔽可以用解析公式替代随机射线。；同屏对照是解释渲染算法差异的有效方式。；纹理可以只作为随机种子，不一定作为可见材质。；对接… |
 | #407 More spheres / 简单但完整的彩球 path tracer | 4 | 核心 | 对球和平面，解析求交比 raymarch 更简单也更准确。；网格分区可减少需要测试的球数量，是大量随机球体的基础优化。；DOF 通过镜头孔径随机偏移射线实现，motion blu… |
 | #430 Shiny sphere lights / 解析几何灯光 demo | 4 | 核心 | 球体场景适合用解析求交和解析阴影，能避免 SDF marching 的步数噪声。；面光源阴影可以从角半径重叠关系入手，比采样多条 shadow ray 更便宜。；图像和声音用同一… |
 
@@ -433,27 +432,27 @@ path tracing 示例可拆成随机数、采样方向、SDF 求交、显式光源
 - NUM_SAMPLES=1、NUM_ITERS=7 噪声明显，单帧预览只能看结构。
 - 代码是实验性 path tracer，物理准确和实时性能之间做了很多近似。
 
-### #823 Sphere - occlusion / Sphere - occlusion 相关的程序视觉效果
+### #823 Sphere - occlusion / 解析球体环境遮蔽教学 shader
 
 - 原站：https://www.shadertoy.com/view/4djSDy
 - 深读：[doc](../../../deep-generated/shaders/4djSDy-Sphere_-_occlusion.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：2 / 教程，优先级 94
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_analytic_sphere_ambient_occlusion_deep）
 - 技术标签：相机射线与解析几何求交、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、鼠标、音乐 FFT、纹理采样、视频输入
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Sphere - occlusion 是一个Sphere - occlusion 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 hash2、iPlane、mainImage、sphIntersect、sphOcclusion 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个解析球体环境遮蔽教学 shader。它在同一场景中渲染白色球体和平面，屏幕左侧用 256 条随机半球射线估计 AO，右侧用球体立体角解析公式直接计算 AO。分界线可以用鼠标移动，帮助比较采样噪声和解析平滑结果。 在学习地图里，它是“把 AO 从黑盒拆开”的案例。读懂它以后，学习者会知道：环境遮蔽不是神秘阴影贴图，而是半球可见性问题；如果遮挡物足够简单，就可以不用射线采样，直接算出遮蔽比例。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：150 - GLSL 字节数：5188 - 主要函数名：hash2, iPlane, mainImage, sphIntersect, sphOcclusion - bufferReads: 0 - textureSamples: 1 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 7 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 hash2、iPlane、mainImage、sphIntersect、sphOcclusion 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+几何只有两个对象：平面和球。平面交点来自： 球体交点来自解析射线球求交 sphIntersect。它把二次方程的判别式写成 h=b*b-c，如果 h<0 就没有交点，否则返回最近的正向距离： AO 的核心是 sphOcclusion(pos,nor,sph)。输入是平面点、平面法线和球体位置半径。函数先求点到球心方向 di、距离 l、法线方向投影 nl，以及归一化距离 h=l/r： 如果球完全处在法线可见半球里，遮蔽近似为 max(0,nl)/h2。当球体跨过地平线时，代码进入更完整的解析公式，使用 acos、sqrt、atan 计算被球截出的可见球冠面积比例。返回值 res 是遮蔽强度，平面颜色直接乘 1.0-occ。 屏幕分界由鼠标控制： 当 p.x > s 时走解析 AO；否则走随机采样 AO。随机分支构造以平面法线为 z 轴的半球坐标系，然后循环 256 次，在半球里撒方向： 只要采样方向与球相交，就认为该方向被遮挡。256 次平均后得到噪声版 AO。这个分支和解析分支产生同一物理量，只是一个靠采样统计，一个靠公式闭式求解。
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把外部纹理/音频/视频等输入当作可替换资源层。；法线、阴影、AO 与基础光照：掌握估算法线、漫反射、镜面、软阴影、环境遮蔽和补光。；技术实现/几何生成/解析几何求交
+AO 可以理解为半球方向中被遮挡的比例。；简单几何体的遮蔽可以用解析公式替代随机射线。；同屏对照是解释渲染算法差异的有效方式。；纹理可以只作为随机种子，不一定作为可见材质。；对接触阴影而言，距离、半径和法线夹角比复杂材质更关键。
 
 **学习动作**
 
@@ -463,17 +462,13 @@ Sphere - occlusion 是一个Sphere - occlusion 相关的程序视觉效果。代
 
 **对照阅读**
 
-#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...、#620 Raytraced Rolling Ball / 实时伪路径追踪走廊场景、#799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo、#209 Bumped Sinusoidal Warp / 正弦反馈 warp 的 bump mapped 平面 shader
+#799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo、#209 Bumped Sinusoidal Warp / 正弦反馈 warp 的 bump mapped 平面 shader、#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...、#475 stochastic path tracer v1 / 教学型随机路径追踪器
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000129-4djSDy-Sphere_-_occlusion/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 hash2、iPlane、mainImage、sphIntersect、sphOcclusion 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 解析公式只针对球体遮挡，不能直接推广到任意复杂模型。
+- 随机采样分支没有时域累积或降噪，因此左侧会有明显颗粒。
+- 场景光照极简，没有 PBR、阴影贴图或多光源。
 
 ### #888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...
 
@@ -505,7 +500,7 @@ SDF 曲率可以从邻域采样估计，不一定需要解析二阶导数。；�
 
 **对照阅读**
 
-#426 GLSL smallpt / GLSL 版 smallpt path tracer、#310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学...、#823 Sphere - occlusion / Sphere - occlusion 相关的程序视觉效果、#475 stochastic path tracer v1 / 教学型随机路径追踪器
+#426 GLSL smallpt / GLSL 版 smallpt path tracer、#310 Basic Montecarlo / 渐进式 Monte Carlo/path tracing 教学...、#475 stochastic path tracer v1 / 教学型随机路径追踪器、#75 Wet stone / 程序化湿石材质/形体 shader
 
 **边界与注意**
 
@@ -695,7 +690,7 @@ W(vec2 p) 是核心 warp：坐标先放大，然后三轮叠加 cos(p.yx*3...) �
 
 **对照阅读**
 
-#75 Wet stone / 程序化湿石材质/形体 shader、#823 Sphere - occlusion / Sphere - occlusion 相关的程序视觉效果、#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...、#799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo
+#75 Wet stone / 程序化湿石材质/形体 shader、#823 Sphere - occlusion / 解析球体环境遮蔽教学 shader、#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...、#799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo
 
 **边界与注意**
 

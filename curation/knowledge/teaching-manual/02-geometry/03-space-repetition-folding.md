@@ -56,12 +56,12 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #950 Möbius balls / Möbius balls 是一个以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Möbius balls 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / f… | [doc](../../../deep-generated/shaders/ldl3zr-M_bius_balls.md) |
 | #758 [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | [Inércia 2022] Energetic Flyby 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal it… | [doc](../../../deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md) |
 | #857 Server Room / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Server Room 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedur… | [doc](../../../deep-generated/shaders/MdySzc-Server_Room.md) |
 | #880 fractal pulse / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | fractal pulse 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding… | [doc](../../../deep-generated/shaders/MlsfR4-fractal_pulse.md) |
 | #893 kaleidoscopic iterative function / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | kaleidoscopic iterative function 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal … | [doc](../../../deep-generated/shaders/MdKyRw-kaleidoscopic_iterative_function.md) |
 | #908 Ancient Temple / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Ancient Temple 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fract… | [doc](../../../deep-generated/shaders/4lX3Rj-Ancient_Temple.md) |
+| #953 More Fractal Ropes / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | More Fractal Ropes 是一个分形结构或迭代形体效果。代码结构属于 image + common，主要技术线索包括 raymarching / sphere tracing、fractal iteration / foldi… | [doc](../../../deep-generated/shaders/7sscW4-More_Fractal_Ropes.md) |
 
 本章学习目标：学习少量公式如何通过坐标变换放大成复杂结构。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：已深读 82，结构化草稿 10，其他生成/未知 0
+- 整理质量：已深读 83，结构化草稿 9，其他生成/未知 0
 
 高频辅助技术：
 
@@ -1158,7 +1158,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 
 **对照阅读**
 
-#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#674 Root Sanctum / 沿弯曲路径飞行的分形根系洞穴、#950 Möbius balls / Möbius balls 是一个以程序几何为核心的三维 shader、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader
+#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#674 Root Sanctum / 沿弯曲路径飞行的分形根系洞穴、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader
 
 **边界与注意**
 
@@ -1233,7 +1233,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 
 **对照阅读**
 
-#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#950 Möbius balls / Möbius balls 是一个以程序几何为核心的三维 shader
+#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader、#950 Möbius balls / 结合 Möbius 带造型、环形球重复和 IBL 材质的 ra...
 
 **边界与注意**
 
@@ -1347,7 +1347,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 
 **对照阅读**
 
-#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#950 Möbius balls / Möbius balls 是一个以程序几何为核心的三维 shader、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader
+#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader、#636 Weaved 3D Truchet / 三维交织 Truchet 管线 shader
 
 **边界与注意**
 
@@ -1765,7 +1765,7 @@ P(z) 路径函数同时驱动相机和场景反向偏移，是飞行隧道类 sh
 
 **对照阅读**
 
-#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#950 Möbius balls / Möbius balls 是一个以程序几何为核心的三维 shader、#953 More Fractal Ropes / 分形结构或迭代形体效果
+#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#950 Möbius balls / 结合 Möbius 带造型、环形球重复和 IBL 材质的 ra...、#953 More Fractal Ropes / 分形结构或迭代形体效果
 
 **边界与注意**
 
@@ -1917,7 +1917,7 @@ Mandelbrot 内部可以先做 cardioid/bulb 快速测试，避免内部像素跑
 
 **对照阅读**
 
-#695 Rhodium Fractalscape / 分形结构或迭代形体效果、#674 Root Sanctum / 沿弯曲路径飞行的分形根系洞穴、#481 Angels / 用重复折叠 SDF 制作的群体飞翔场景、#132 Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...
+#695 Rhodium Fractalscape / 分形结构或迭代形体效果、#674 Root Sanctum / 沿弯曲路径飞行的分形根系洞穴、#950 Möbius balls / 结合 Möbius 带造型、环形球重复和 IBL 材质的 ra...、#481 Angels / 用重复折叠 SDF 制作的群体飞翔场景
 
 **边界与注意**
 
@@ -2378,27 +2378,27 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 - 没有阴影、材质系统或多 pass，适合学习构型，不适合作为完整场景模板。
 - 源码中未看到明确授权，复用前需要回查页面和作者信息；页面描述提到受 Matt Taylor 作品启发。
 
-### #950 Möbius balls / Möbius balls 是一个以程序几何为核心的三维 shader
+### #950 Möbius balls / 结合 Möbius 带造型、环形球重复和 IBL 材质的 ra...
 
 - 原站：https://www.shadertoy.com/view/ldl3zr
 - 深读：[doc](../../../deep-generated/shaders/ldl3zr-M_bius_balls.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_moebius_sdf_ibl_reflection_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、音乐 FFT、纹理采样、视频输入
 - Pass/Input：pass image 1；input texture 2，cubemap 1；预览 完整可预览
 
 **为什么读它**
 
-Möbius balls 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、postprocess / screen filter。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 ao、dualmoebius、f、getcolor、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个结合 Möbius 带造型、环形球重复和 IBL 材质的 raymarch shader。几何上，它用极坐标截面半扭转构造 Möbius 带，用角度重复生成 12 个小球，再和中心球做距离场并集；材质上，它用 cubemap 模糊采样做环境光，用纹理调制颜色和粗糙度，用 Fresnel 和最多 3 次反射增强真实感，最后用距离场 AO 压出接触关系。 在学习地图里，它是从“会写 SDF primitive”走向“能做完整程序雕塑”的案例。它展示了坐标变换、domain repetition、集合运算、IBL、Fresnel、反射和 AO 如何结合。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：260 - GLSL 字节数：6623 - 主要函数名：ao, dualmoebius, f, getcolor, mainImage, moebius, r, rp, sinv, smax, smin, somestep, sphere, spheres, textureAVG, textureBlured - bufferReads: 0 - textureSamples: 3 - loops: 4 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 15 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 1:texture /media/a/cd4c518bc6ef165c39d4405b347b51ba40f8d7a065ab0e8d2e4f422cbc1e8a43.jpg<br>2:texture /media/a/92d7758c402f092701…
+基础旋转函数是： 后面几乎所有造型都靠它完成。rp(inout vec3 p, float n) 是绕 y 轴的角度重复：把 p.xz 转成极坐标，按 2*pi/n 折回一个扇区，再转回笛卡尔坐标。spheres(vec3 p) 先 rp(p,12.0)，再把 x 偏移到半径 5 附近，最后画一个半径 0.75 的球，因此得到环绕 Möbius 带的一圈小球。 Möbius 带的核心在 moebius(vec3 p, vec3 q)： a 是绕 y 轴角度，p2 是当前点在“环的半径-高度”截面上的坐标。关键是 p2 = r(p2, a*0.5)：截面随绕环角度旋转一半角度，走完整一圈后截面只转半圈，这就是 Möbius 带的一次扭转。后面的 max 把截面裁成矩形带状距离。 dualmoebius 使用外带和内带的组合： 这里 sinv 翻转距离符号，smax 做集合裁剪，得到有厚度和内外边界的带状结构。 场景函数 f(vec3 p) 组合三类形体： sphere(p,3.0) 是中心大球，spheres(q) 是 12 重重复小球，dualmoebius(q) 是扭带。q 随时间旋转，让小球和 Möbius 带产生缓慢运动。 raymarch 主循环最多 80 步，每步取 d=f(p+q*t)，用 t += d.x*0.95 前进。命中后用三轴有限差分估算法线。然后 getcolor 负责材质。 材质端先用 cubemap 作为背景： 如果命中物体，就从 iChannel1 取颜色调制，从 iChannel2 取粗糙度相关变化。textureBlured(iChannel0, normal) 近似一个模糊环境光…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。
+Möbius 带可以通过“环形截面 + 半角旋转”构造。；atan + mod 的角度折叠适合绕轴复制球、柱、花瓣等结构。；SDF 场景里可以把距离和纹理坐标打包到 vec3(d, u, v)。；模糊 cubemap 采样能快速提供近似 IBL。；Fresnel 和少量反射 bounce 能显著提升 raymarch 材质可信度。；沿法线采样距离场是实现 AO 的通用技巧。
 
 **学习动作**
 
@@ -2408,17 +2408,13 @@ Möbius balls 是一个以程序几何为核心的三维 shader。代码结构�
 
 **对照阅读**
 
-#953 More Fractal Ropes / 分形结构或迭代形体效果、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader
+#953 More Fractal Ropes / 分形结构或迭代形体效果、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#570 Simplex Truchet Tubing / 四面体 simplex Truchet 管道 shader、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000117-ldl3zr-M_bius_balls/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 ao、dualmoebius、f、getcolor、mainImage、moebius 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- textureBlured 是手工近似，不等同于真正预积分环境贴图。
+- 多次反射、80 步 raymarch 和 AO 采样叠加后成本较高。
+- smin/smax 这里是硬选择，没有平滑混合半径，局部过渡可能偏硬。
 
 ### #132 Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...
 
@@ -3037,7 +3033,7 @@ More Fractal Ropes 是一个分形结构或迭代形体效果。代码结构属�
 
 **对照阅读**
 
-#950 Möbius balls / Möbius balls 是一个以程序几何为核心的三维 shader、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#674 Root Sanctum / 沿弯曲路径飞行的分形根系洞穴
+#950 Möbius balls / 结合 Möbius 带造型、环形球重复和 IBL 材质的 ra...、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景、#444 Winding Menger Tunnel / 把 Menger 分形墙体沿弯曲路径包裹成隧道的 raymar...、#674 Root Sanctum / 沿弯曲路径飞行的分形根系洞穴
 
 **边界与注意**
 
@@ -3079,7 +3075,7 @@ More Fractal Ropes 是一个分形结构或迭代形体效果。代码结构属�
 
 **对照阅读**
 
-#778 The cubitree / 分形方块树 raymarch、#80 Remnant X / 带音乐的分形机械飞行场景、#614 Larval / KIFS 外星分形发光体、#134 Inside the mandelbulb II / CC0 的玻璃 Mandelbulb 内外边界渲染
+#778 The cubitree / 分形方块树 raymarch、#80 Remnant X / 带音乐的分形机械飞行场景、#614 Larval / KIFS 外星分形发光体、#950 Möbius balls / 结合 Möbius 带造型、环形球重复和 IBL 材质的 ra...
 
 **边界与注意**
 

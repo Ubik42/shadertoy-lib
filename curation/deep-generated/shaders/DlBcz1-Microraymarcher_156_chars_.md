@@ -8,68 +8,85 @@ source_url: https://www.shadertoy.com/view/DlBcz1
 local_folder: assets/love-top-1000/000121-DlBcz1-Microraymarcher_156_chars_
 thumbnail: assets/love-top-1000/000121-DlBcz1-Microraymarcher_156_chars_/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/DlBcz1-Microraymarcher_156_chars_.md
+deep_status: reviewed_visual_and_code_micro_raymarch_codegolf_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Microraymarcher (156 chars) 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例。
+缩略图是一张高度风格化的抽象 3D 图：黑色剪影般的近景结构夹着青色、白色、紫色和粉色的亮面，像在一个被压缩到极少代码的洞穴或流体切片里飞行。它不是传统 raymarch 教程里清楚展示球、盒、平面的画面，而是 code-golf 方向的极限实验：用 156 个字符左右写出一个仍然有空间感、遮挡感和颜色层次的 raymarcher。
 
-原始标签包括：3d, sdf, raymarcher, tweet, micro, golf, size。
+这个 shader 的教学价值不在“推荐这样写项目代码”，而在于它把 raymarch 的最小骨架暴露出来：初始化相机/状态、重复推进、用某个隐式场控制步进、最后把迭代状态当颜色。它适合让学习者理解 raymarch 的语法可以被压缩到多小，也能反过来帮助辨认那些正常写法里的必要部件。
 
-原始描述线索：Writing a raymarching shader using only the two input variables, no temporaries.
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它适合放在“极简 raymarch 与 code-golf”章节。读它时要先接受一个前提：这不是可维护代码，而是把 GLSL 的输入变量、输出颜色和循环变量全部复用到极限的技术素描。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+完整核心只有一个 `mainImage`：
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；audio-reactive: audio / sound reactive。
+```glsl
+void mainImage(out vec4 p,vec2 f){for(
+p=vec4(f/iResolution.y,1,0)-.6;
+f.x-->0.;
+p*=.9+.1*length(cos(.7*p.x+vec3(p.z+iTime,p)))+.01*cos(4.*p.y));
+p=(p+p.z)*.1;}
+```
 
-- GLSL 行数：44
-- GLSL 字节数：2726
-- 主要函数名：`mainImage`
+这里最重要的 code-golf 技巧是变量复用。`p` 名义上是输出颜色 `fragColor`，但在循环里也被当作 raymarch 状态；`f` 名义上是 `fragCoord`，但 `f.x-->0.` 被用成循环计数器。表达式 `f.x-- > 0.` 每次检查当前 x 坐标是否大于 0，然后后减一，因此屏幕越靠右，循环次数越多。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 2
-- noiseMentions: 0
-- raymarchMentions: 1
-- sdfMentions: 2
-- lightingMentions: 0
-- derivativeMentions: 0
+初始化阶段：
 
-Pass 结构如下：
+```glsl
+p = vec4(f/iResolution.y, 1, 0) - .6;
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+它把屏幕坐标放进 `p.xy`，把 `p.z` 设成约 0.4，把 `p.w` 设成 -0.6。这个 `p` 同时承载了位置、深度、颜色中间值。正常 raymarcher 会有 `ro`、`rd`、`t`、`pos`、`dist`，这里全部被塞进一个 vec4。
+
+循环体和递推表达式配合形成“伪 raymarch”。循环体：
+
+```glsl
+p = (p + p.z) * .1;
+```
+
+把当前状态向 z 分量收缩并混合，最终也把状态压到颜色范围。for 的第三段：
+
+```glsl
+p *= .9 + .1*length(cos(.7*p.x + vec3(p.z+iTime,p))) + .01*cos(4.*p.y);
+```
+
+是隐式场和步进因子的合体。`cos` 组合提供周期性空间结构，`length(...)` 产生随位置变化的标量，`iTime` 让结构流动，`.9 + .1*...` 控制每步放大或收缩。它不是严格的 signed distance field，也没有常规的命中阈值；但它保留了 raymarch 的核心味道：反复用空间函数更新沿射线传播的状态。
+
+源码注释里还给出了作者的推导路线：从 `p += f(p)*rd` 的常规 SDF raymarch，逐步观察到如果射线方向可以近似成归一化位置，步进和位置可以因式合并，最后变成 `p *= 1 + f(p)*step` 一类的乘法递推。156 字符版就是把这个递推压缩后的结果。
 
 ## 重写简介
 
-Microraymarcher (156 chars) 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、audio / sound reactive。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 code-golf 版微型 raymarcher。它只使用 `mainImage` 的两个输入输出变量：`p` 同时充当颜色、位置和迭代状态，`f.x` 同时充当屏幕坐标和循环次数。空间函数由三角函数组合构成，循环中不断对状态做收缩和乘法调制，最终得到有空间遮挡、霓虹色块和动态流动感的抽象 3D 图。
+
+在学习地图里，它不是“照抄模板”，而是“拆解 raymarch 最小语法”的案例。先学正常 SDF raymarch，再看这个 shader，会更容易理解哪些变量只是工程清晰度，哪些步骤才是算法骨架。
+
+## 教学拆解
+
+建议按五步读：
+
+1. 先把它改写成多行格式，确认 for 循环的初始化、条件、递推和循环体。
+2. 再观察变量复用。`p` 不只是输出颜色，`f.x` 不只是坐标。
+3. 再把 `.9+.1*length(cos(...))` 看成隐式空间场，不要强行寻找标准 SDF。
+4. 再读作者注释里的推导，从常规 `p += f(p)*rd` 理解乘法递推。
+5. 最后回到画面，看循环次数随屏幕 x 变化带来的空间层次和剪影。
+
+练习时可以先把代码改成普通变量版：增加 `vec4 state`、`float steps`、`vec3 field`，让逻辑可读；再逐步合并变量，体会 code-golf 牺牲了什么；最后替换三角函数场，尝试得到自己的微型 raymarch 图案。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
+- code-golf 可以用输出颜色变量暂存 raymarch 状态。
+- `f.x-- > 0.` 这种写法能把坐标变成循环计数器。
+- 隐式场不一定必须是严格 SDF，也能通过迭代制造空间感。
+- 把复杂递推压缩成乘法形式，是微型 shader 常见策略。
+- 读极简 shader 时，先还原成正常写法，比逐字符猜更有效。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000121-DlBcz1-Microraymarcher_156_chars_/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/DlBcz1-Microraymarcher_156_chars_.md`
-- Local folder: `assets/love-top-1000/000121-DlBcz1-Microraymarcher_156_chars_`
-- Thumbnail: `assets/love-top-1000/000121-DlBcz1-Microraymarcher_156_chars_/thumbnail.jpg`
+- 它不是可维护模板，变量语义高度混杂。
+- 没有明确 SDF、法线、材质、阴影或相机控制。
+- 屏幕 x 坐标参与循环次数，画面和性能都与分辨率/位置绑定。
+- 隐式场不保证 sphere tracing 的安全步长，更多是视觉递推实验。

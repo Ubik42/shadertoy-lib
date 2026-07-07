@@ -63,6 +63,7 @@
       "reviewed_visual_and_code_alien_orb_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_analytic_2d_lighting": 1,
       "reviewed_visual_and_code_analytic_checker_filtering_deep": 1,
+      "reviewed_visual_and_code_analytic_sphere_ambient_occlusion_deep": 1,
       "reviewed_visual_and_code_audio_contract": 1,
       "reviewed_visual_and_code_audio_eclipse_hsl_ring_deep": 1,
       "reviewed_visual_and_code_audio_image_codec": 1,
@@ -176,6 +177,7 @@
       "reviewed_visual_and_code_matrix_video_overlay": 1,
       "reviewed_visual_and_code_menger_sponge_mit": 1,
       "reviewed_visual_and_code_mic_julia_audio_reactive_deep": 1,
+      "reviewed_visual_and_code_micro_raymarch_codegolf_deep": 1,
       "reviewed_visual_and_code_mike_iq_restricted": 1,
       "reviewed_visual_and_code_minkowski_tube_no_raymarch": 1,
       "reviewed_visual_and_code_mis_direct_lighting": 1,
@@ -183,6 +185,7 @@
       "reviewed_visual_and_code_mit_component": 1,
       "reviewed_visual_and_code_mit_noise_reference": 1,
       "reviewed_visual_and_code_mnist_cnn_shader_deep": 1,
+      "reviewed_visual_and_code_moebius_sdf_ibl_reflection_deep": 1,
       "reviewed_visual_and_code_multipass_mesh_animation": 1,
       "reviewed_visual_and_code_multipass_octagon_bokeh_blur_deep": 1,
       "reviewed_visual_and_code_multiscale_mip_fluid": 1,
@@ -288,6 +291,7 @@
       "reviewed_visual_and_code_texture_input_motion_blur": 1,
       "reviewed_visual_and_code_textureless_overcast_clouds": 1,
       "reviewed_visual_and_code_towers_of_life_keyboard_feedback": 1,
+      "reviewed_visual_and_code_transparent_diamond_refraction_deep": 1,
       "reviewed_visual_and_code_transparent_lattice": 1,
       "reviewed_visual_and_code_triangle_noise_distribution_deep": 1,
       "reviewed_visual_and_code_triangulated_heightfield": 1,
@@ -322,12 +326,12 @@
       "reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_wind_flame_texture_fbm_deep": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "structured_draft_from_generated_card": 76
+      "structured_draft_from_generated_card": 72
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 894
+        "count": 898
       },
       {
         "id": "cc_by_nc_sa",
@@ -342,17 +346,17 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 512
+        "count": 515
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 769
+        "count": 768
       },
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 527
+        "count": 526
       },
       {
         "id": "fractal-folding",
@@ -367,7 +371,7 @@
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 252
+        "count": 253
       },
       {
         "id": "lighting-materials",
@@ -377,7 +381,7 @@
       {
         "id": "path-tracing",
         "title": "Path Tracing / Ray Tracing",
-        "count": 99
+        "count": 100
       },
       {
         "id": "postprocessing",
@@ -392,12 +396,12 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 190
+        "count": 191
       },
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 421
+        "count": 418
       },
       {
         "id": "space-energy",
@@ -407,7 +411,7 @@
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 223
+        "count": 222
       },
       {
         "id": "interaction-game-ui",
@@ -417,7 +421,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 768
+        "count": 767
       },
       {
         "id": "optimization-code-golf",

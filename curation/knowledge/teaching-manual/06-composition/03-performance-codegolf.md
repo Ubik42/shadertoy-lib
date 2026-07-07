@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #902 Microraymarcher (156 chars) / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Microraymarcher (156 chars) 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / … | [doc](../../../deep-generated/shaders/DlBcz1-Microraymarcher_156_chars_.md) |
 | #725 kbmarcher genuary14 2024 / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | kbmarcher genuary14 2024 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / dis… | [doc](../../../deep-generated/shaders/lcfXD8-kbmarcher_genuary14_2024.md) |
 
 本章学习目标：学习短代码、高性价比近似、循环预算和视觉错觉。
@@ -67,7 +66,7 @@
 - 难度范围：1-5
 - 角色结构：案例 28，参考 5，封顶 4
 - 预览能力：完整可预览 26，媒体缺失 11
-- 整理质量：已深读 35，结构化草稿 2，其他生成/未知 0
+- 整理质量：已深读 36，结构化草稿 1，其他生成/未知 0
 
 高频辅助技术：
 
@@ -100,7 +99,7 @@
 | #270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader | 5 | 封顶 | demoscene 风格可以用少量 SDF 基元加时间阈值制造多个镜头段落。；墙面 pattern 和几何 map 放在同一距离场里，能让纹理随空间稳定附着。；灰度调色配合强顶灯… |
 | #508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader | 4 | 案例 | 路径函数可以从噪声纹理采样，快速得到比纯三角函数更不规则的轨道。；对隧道飞行效果，重复单元加沿 ray 累计颜色比完整建模更省代码。；music stream 即使只做轻量调制，… |
 | #598 AsciiArt Teapot -  1117ch / code-golf 风格 Utah teapot SDF | 4 | 案例 | 旋转体对象可以用二维轮廓距离生成，大幅减少建模数据量。；整数打包控制点适合 shader toy/code golf，但需要额外文档说明编码。；命中后只做有限差分法线和少量阴影迭… |
-| #902 Microraymarcher (156 chars) / 以程序几何为核心的三维 shader | 2 | 案例 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；性能、压缩表达、Code Golf 与 Demoscene 技巧：学习短代码、高性价比近似、循环预算和视觉错觉… |
+| #902 Microraymarcher (156 chars) / code-golf 版微型 raymarcher | 2 | 案例 | code-golf 可以用输出颜色变量暂存 raymarch 状态。；f.x-- > 0. 这种写法能把坐标变成循环计数器。；隐式场不一定必须是严格 SDF，也能通过迭代制造空间… |
 | #497 Dark Transit / 极短的低步数隧道 raymarch | 2 | 案例 | 用路径函数 P(z) 同时驱动相机和场景中心，可以很便宜地做飞行隧道。；距离场不一定要精确，abs(s) 加小底步也能稳定推进短步数场景。；1/s 与 1/max(e,...) … |
 
 ### 火焰、极光、闪电、等离子与能量线（7）
@@ -823,7 +822,7 @@ Image pass 引入 music 输入，但主图像代码主要使用 iTime、BPM 修�
 
 **对照阅读**
 
-#497 Dark Transit / 极短的低步数隧道 raymarch、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...、#508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader、#815 Stormy Torus [527] / code golf 风格的体积环面风暴样本
+#902 Microraymarcher (156 chars) / code-golf 版微型 raymarcher、#497 Dark Transit / 极短的低步数隧道 raymarch、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...、#508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader
 
 **边界与注意**
 
@@ -869,27 +868,27 @@ Blue noise 可直接参与步进扰动，减少短循环体积光的条带感。
 - 体积光是视觉近似，没有真实散射、遮挡体或能量守恒。
 - 源码为 CC BY-NC-SA 4.0，复用或改写时需要保留授权约束。
 
-### #902 Microraymarcher (156 chars) / 以程序几何为核心的三维 shader
+### #902 Microraymarcher (156 chars) / code-golf 版微型 raymarcher
 
 - 原站：https://www.shadertoy.com/view/DlBcz1
 - 深读：[doc](../../../deep-generated/shaders/DlBcz1-Microraymarcher_156_chars_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：2 / 案例，优先级 87
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_micro_raymarch_codegolf_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、相机射线与解析几何求交、SDF_Raymarching、麦克风_摄像头、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Microraymarcher (156 chars) 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、audio / sound reactive。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个 code-golf 版微型 raymarcher。它只使用 mainImage 的两个输入输出变量：p 同时充当颜色、位置和迭代状态，f.x 同时充当屏幕坐标和循环次数。空间函数由三角函数组合构成，循环中不断对状态做收缩和乘法调制，最终得到有空间遮挡、霓虹色块和动态流动感的抽象 3D 图。 在学习地图里，它不是“照抄模板”，而是“拆解 raymarch 最小语法”的案例。先学正常 SDF raymarch，再看这个 shader，会更容易理解哪些变量只是工程清晰度，哪些步骤才是算法骨架。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；audio-reactive: audio / sound reactive。 - GLSL 行数：44 - GLSL 字节数：2726 - 主要函数名：mainImage - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 1 - sdfMentions: 2 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/麦克风_摄像头、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+完整核心只有一个 mainImage： 这里最重要的 code-golf 技巧是变量复用。p 名义上是输出颜色 fragColor，但在循环里也被当作 raymarch 状态；f 名义上是 fragCoord，但 f.x-->0. 被用成循环计数器。表达式 f.x-- > 0. 每次检查当前 x 坐标是否大于 0，然后后减一，因此屏幕越靠右，循环次数越多。 初始化阶段： 它把屏幕坐标放进 p.xy，把 p.z 设成约 0.4，把 p.w 设成 -0.6。这个 p 同时承载了位置、深度、颜色中间值。正常 raymarcher 会有 ro、rd、t、pos、dist，这里全部被塞进一个 vec4。 循环体和递推表达式配合形成“伪 raymarch”。循环体： 把当前状态向 z 分量收缩并混合，最终也把状态压到颜色范围。for 的第三段： 是隐式场和步进因子的合体。cos 组合提供周期性空间结构，length(...) 产生随位置变化的标量，iTime 让结构流动，.9 + .1*... 控制每步放大或收缩。它不是严格的 signed distance field，也没有常规的命中阈值；但它保留了 raymarch 的核心味道：反复用空间函数更新沿射线传播的状态。 源码注释里还给出了作者的推导路线：从 p += f(p)*rd 的常规 SDF raymarch，逐步观察到如果射线方向可以近似成归一化位置，步进和位置可以因式合并，最后变成 p *= 1 + f(p)*step 一类的乘法递推。156 字符版就是把这个递推压缩后的结果。
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；性能、压缩表达、Code Golf 与 Demoscene 技巧：学习短代码、高性价比近似、循环预算和视觉错觉。；技术实现/几何生成/SDF_Raymarching；技术实现/音视频与输入/麦克风_摄像头
+code-golf 可以用输出颜色变量暂存 raymarch 状态。；f.x-- > 0. 这种写法能把坐标变成循环计数器。；隐式场不一定必须是严格 SDF，也能通过迭代制造空间感。；把复杂递推压缩成乘法形式，是微型 shader 常见策略。；读极简 shader 时，先还原成正常写法，比逐字符猜更有效。
 
 **学习动作**
 
@@ -899,17 +898,13 @@ Microraymarcher (156 chars) 是一个以程序几何为核心的三维 shader。
 
 **对照阅读**
 
-#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader、#815 Stormy Torus [527] / code golf 风格的体积环面风暴样本、#497 Dark Transit / 极短的低步数隧道 raymarch
+#497 Dark Transit / 极短的低步数隧道 raymarch、#598 AsciiArt Teapot -  1117ch / code-golf 风格 Utah teapot SDF、#815 Stormy Torus [527] / code golf 风格的体积环面风暴样本、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000121-DlBcz1-Microraymarcher_156_chars_/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/麦克风_摄像头、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 它不是可维护模板，变量语义高度混杂。
+- 没有明确 SDF、法线、材质、阴影或相机控制。
+- 屏幕 x 坐标参与循环次数，画面和性能都与分辨率/位置绑定。
 
 ### #105 Singularity [381] / 极短公式写成的旋转黑洞视觉
 
@@ -1169,7 +1164,7 @@ code-golf 光效常用多层累积替代显式体积 raymarch。；sqrt(1-dot(p,
 
 **对照阅读**
 
-#792 Aurora [399 chars] / 极短 volumetric godray 参考、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#622 Plasma [238] / 短代码 plasma 能量球案例
+#792 Aurora [399 chars] / 极短 volumetric godray 参考、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#902 Microraymarcher (156 chars) / code-golf 版微型 raymarcher
 
 **边界与注意**
 
@@ -1320,7 +1315,7 @@ kbmarcher genuary14 2024 是一个以程序几何为核心的三维 shader。代
 
 **对照阅读**
 
-#902 Microraymarcher (156 chars) / 以程序几何为核心的三维 shader、#508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader、#815 Stormy Torus [527] / code golf 风格的体积环面风暴样本、#497 Dark Transit / 极短的低步数隧道 raymarch
+#508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader、#815 Stormy Torus [527] / code golf 风格的体积环面风暴样本、#902 Microraymarcher (156 chars) / code-golf 版微型 raymarcher、#497 Dark Transit / 极短的低步数隧道 raymarch
 
 **边界与注意**
 
