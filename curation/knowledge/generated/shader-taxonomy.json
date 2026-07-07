@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T16:53:00.625Z",
+  "generated_at": "2026-07-07T16:56:37.444Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -61685,6 +61685,7 @@
         ],
         "topics": [
           "raymarching-sdf",
+          "lighting-materials",
           "multi-pass-feedback",
           "interaction-game-ui",
           "texture-media",

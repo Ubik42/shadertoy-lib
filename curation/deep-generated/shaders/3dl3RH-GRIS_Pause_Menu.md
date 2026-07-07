@@ -59,3 +59,11 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/3dl3RH-GRIS_Pause_Menu.md`
 - Local folder: `assets/love-top-1000/000142-3dl3RH-GRIS_Pause_Menu`
 - Thumbnail: `assets/love-top-1000/000142-3dl3RH-GRIS_Pause_Menu/thumbnail.jpg`
+
+## 二次复查记录
+
+这篇的学习价值在于它把 shader 当成“程序化 UI 动画系统”，而不是风景或材质。Buffer A 只用一个像素保存菜单状态：一个通道是当前平滑值，一个通道是目标/输入值。左右键改变目标，上键清零，当前值用 `iTimeDelta` 缓慢追随目标。这个做法非常小，但它说明 Shadertoy 的反馈 buffer 不一定要存图像，也可以存 UI 状态、时间状态或交互状态。
+
+Image pass 则是一套纯 2D SDF 图形语法。点、圆、虚线圆、虚线线段、多重圆环这些 primitive 被组合成 GRIS 风格的暂停菜单，再用不同角速度的旋转制造星盘般的节奏。核心交互点的角度直接来自 Buffer A，所以视觉上的“菜单游标”与键盘状态有明确连接。
+
+它适合放在教学手册的“程序化界面与图形符号”小节中。读者可以从它学到三件事：第一，UI 图形也可以用距离场组合出来；第二，单像素反馈足够承载简单状态机；第三，平滑追随比直接跳变更接近真实菜单动效。它不是完整菜单框架，但作为 shader UI 原型非常清晰。

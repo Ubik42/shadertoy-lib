@@ -124,7 +124,7 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Fractal / Folding | 183 | [open](topics/fractal-folding.md) |
 | Volumetric / Clouds / Atmosphere | 404 | [open](topics/volumetric-clouds.md) |
 | Water / Terrain / Nature | 258 | [open](topics/water-terrain-nature.md) |
-| Lighting / Materials | 732 | [open](topics/lighting-materials.md) |
+| Lighting / Materials | 733 | [open](topics/lighting-materials.md) |
 | Path Tracing / Ray Tracing | 104 | [open](topics/path-tracing.md) |
 | Postprocess / Image Filter | 404 | [open](topics/postprocessing.md) |
 | Multi-pass / Feedback | 333 | [open](topics/multi-pass-feedback.md) |

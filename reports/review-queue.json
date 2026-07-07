@@ -5,27 +5,27 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 414,
+    "queued_count": 409,
     "p0": 0,
-    "p1": 91,
-    "p2": 323
+    "p1": 88,
+    "p2": 321
   },
   "counts_by_category": {
-    "complex-technique": 303,
-    "multi-pass-feedback": 224,
+    "complex-technique": 301,
+    "multi-pass-feedback": 219,
     "top-200-audit": 200,
     "second-pass-reviewed": 186,
-    "preview-capability-gap": 130,
+    "preview-capability-gap": 125,
     "media-runtime-audit": 122,
     "missing-media": 73,
-    "interaction-audit": 68,
-    "rights-risk-review": 36,
+    "interaction-audit": 63,
+    "rights-risk-review": 35,
     "preview-or-render-issue": 25
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 91,
-    "P2": 323
+    "P1": 88,
+    "P2": 321
   },
   "queue": [
     {
@@ -3119,115 +3119,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "MlscWX",
-      "name": "Turn n' Burn",
-      "zh_subtitle": "多 pass 飞行演示 shader",
-      "author": "ingagard",
-      "likes": 236,
-      "sequence": 256,
-      "priority": "P1",
-      "score": 42,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MlscWX",
-      "document_path": "curation/deep-generated/shaders/MlscWX-Turn_n_Burn.md",
-      "local_folder": "assets/love-top-1000/000236-MlscWX-Turn_n_Burn",
-      "render_sample": "artifacts/render-samples/MlscWX-Turn_n_Burn.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 6,
-        "cubemap": 1,
-        "keyboard": 1,
-        "texture": 8
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MdyGRW",
-      "name": "Fractal Explorer DOF",
-      "zh_subtitle": "交互式分形浏览器",
-      "author": "Dave_Hoskins",
-      "likes": 179,
-      "sequence": 456,
-      "priority": "P1",
-      "score": 42,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdyGRW",
-      "document_path": "curation/deep-generated/shaders/MdyGRW-Fractal_Explorer_DOF.md",
-      "local_folder": "assets/love-top-1000/000179-MdyGRW-Fractal_Explorer_DOF",
-      "render_sample": "artifacts/render-samples/MdyGRW-Fractal_Explorer_DOF.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 3,
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "wl3czN",
       "name": "Day at the Lake",
       "zh_subtitle": "Nimitz 风格 cyclic noise 湖景 shader",
@@ -4292,54 +4183,6 @@
       "missing_media_inputs": [
         "musicstream:ch0:https://soundcloud.com/lotekstyle/lotek-style-she-danced-to-tainted-love-distracted-globe-prom-night-mix?si=3d284d8939304a2db4af73bfa86ae6c2&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
       ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "3dl3RH",
-      "name": "GRIS Pause Menu",
-      "zh_subtitle": "键盘驱动的极简暂停菜单",
-      "author": "glk7",
-      "likes": 142,
-      "sequence": 705,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3dl3RH",
-      "document_path": "curation/deep-generated/shaders/3dl3RH-GRIS_Pause_Menu.md",
-      "local_folder": "assets/love-top-1000/000142-3dl3RH-GRIS_Pause_Menu",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_keyboard_pause_menu_restricted",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "multi-pass-feedback",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"
       ],
@@ -5937,108 +5780,6 @@
       },
       "input_types": {
         "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XdcGWS",
-      "name": "Shader Rally",
-      "zh_subtitle": "完整的 shader 车辆物理/拉力驾驶 demo",
-      "author": "P_Malin",
-      "likes": 258,
-      "sequence": 213,
-      "priority": "P2",
-      "score": 34,
-      "categories": [
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XdcGWS",
-      "document_path": "curation/deep-generated/shaders/XdcGWS-Shader_Rally.md",
-      "local_folder": "assets/love-top-1000/000258-XdcGWS-Shader_Rally",
-      "render_sample": "artifacts/render-samples/XdcGWS-Shader_Rally.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 7,
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "sf23W1",
-      "name": "Mouse-Paint Eroded Mountains",
-      "zh_subtitle": "可鼠标绘制的实时侵蚀山地 shader",
-      "author": "runevision",
-      "likes": 237,
-      "sequence": 253,
-      "priority": "P2",
-      "score": 34,
-      "categories": [
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/sf23W1",
-      "document_path": "curation/deep-generated/shaders/sf23W1-Mouse-Paint_Eroded_Mountains.md",
-      "local_folder": "assets/love-top-1000/000237-sf23W1-Mouse-Paint_Eroded_Mountains",
-      "render_sample": "artifacts/render-samples/sf23W1-Mouse-Paint_Eroded_Mountains.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "optimization-code-golf"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "keyboard": 2
       },
       "missing_media_inputs": [],
       "rights_flags": [
