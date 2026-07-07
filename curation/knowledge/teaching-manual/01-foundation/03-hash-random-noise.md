@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #974 Noise Holes / Noise Holes 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Noise Holes 是一个Noise Holes 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shadi… | [doc](../../../deep-generated/shaders/XdyXz3-Noise_Holes.md) |
 | #861 Gradient Flow / 程序化水体或海面效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Gradient Flow 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外… | [doc](../../../deep-generated/shaders/wdyczG-Gradient_Flow.md) |
 | #927 Beautypi / Beautypi 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Beautypi 是一个Beautypi 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本… | [doc](../../../deep-generated/shaders/lsfGRr-Beautypi.md) |
 
@@ -68,7 +67,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：已深读 43，结构化草稿 3，其他生成/未知 0
+- 整理质量：已深读 44，结构化草稿 2，其他生成/未知 0
 
 高频辅助技术：
 
@@ -77,9 +76,9 @@
 | 技术实现/运行能力/可完整预览 | 45 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 44 |
 | 技术实现/程序信号/Hash_随机 | 35 |
-| 技术实现/程序信号/fBM_多层噪声 | 32 |
-| 技术实现/渲染与材质/法线_阴影_AO | 19 |
-| 技术实现/几何生成/SDF_Raymarching | 18 |
+| 技术实现/程序信号/fBM_多层噪声 | 31 |
+| 技术实现/渲染与材质/法线_阴影_AO | 20 |
+| 技术实现/几何生成/SDF_Raymarching | 17 |
 | 技术实现/音视频与输入/纹理采样 | 16 |
 | 技术实现/程序信号/Voronoi_Cellular | 15 |
 | 技术实现/程序信号/Domain Warping | 14 |
@@ -1458,7 +1457,7 @@ Voronoi 函数可以同时返回距离、cell id、局部 uv 和邻近距离差�
 
 **对照阅读**
 
-#412 Vorocracks marble / Voronoi 裂纹 marble 纹理、#535 Rounded Voronoi Borders / 圆角 Voronoi 边界材质、#974 Noise Holes / Noise Holes 相关的程序视觉效果、#117 Warping - procedural 1 / 经典二维域扭曲纹理
+#412 Vorocracks marble / Voronoi 裂纹 marble 纹理、#535 Rounded Voronoi Borders / 圆角 Voronoi 边界材质、#974 Noise Holes / 把 simplex noise 转成“彩色纸层洞”的 2D s...、#117 Warping - procedural 1 / 经典二维域扭曲纹理
 
 **边界与注意**
 
@@ -1572,7 +1571,7 @@ Voronoi 边界天然适合做裂纹，距离到边界可直接转为 crack mask�
 
 **对照阅读**
 
-#681 Blocks / 纹理化二维 Voronoi 方块 shader、#974 Noise Holes / Noise Holes 相关的程序视觉效果、#106 Digital Brain / Voronoi 科技网络纹理、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡
+#681 Blocks / 纹理化二维 Voronoi 方块 shader、#974 Noise Holes / 把 simplex noise 转成“彩色纸层洞”的 2D s...、#106 Digital Brain / Voronoi 科技网络纹理、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡
 
 **边界与注意**
 
@@ -1694,27 +1693,27 @@ sqrt(16*x*y*(1-x)*(1-y)) 是便宜的方形 cell 中心窗函数。；先累积�
 - 随机来自简单 sin hash，长时间或大范围下可能出现周期痕迹。
 - 原作者版权限制严格，适合作学习分析和链接引用，不适合直接复制到项目中发布。
 
-### #974 Noise Holes / Noise Holes 相关的程序视觉效果
+### #974 Noise Holes / 把 simplex noise 转成“彩色纸层洞”的 2D s...
 
 - 原站：https://www.shadertoy.com/view/XdyXz3
 - 深读：[doc](../../../deep-generated/shaders/XdyXz3-Noise_Holes.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 88
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、fBM_多层噪声、Hash_随机
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_topographic_noise_paper_holes_deep）
+- 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Noise Holes 是一个Noise Holes 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 getDepth、getNoise、hsv2rgb、mainImage、mod289 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Noise Holes 是一个把 simplex noise 转成“彩色纸层洞”的 2D shader。它用 cutoff 让高噪声区域变成孔洞，再把噪声深度量化成 8 层等高线，用 HSV 映射颜色，并通过偏移深度比较制造层间阴影。它的学习价值是说明：简单噪声只要经过阈值、量化和配色，就能从“随机纹理”变成明确的视觉物件。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：201 - GLSL 字节数：5298 - 主要函数名：getDepth, getNoise, hsv2rgb, mainImage, mod289, permute, snoise, taylorInvSqrt - bufferReads: 0 - textureSamples: 1 - loops: 0 - noiseMentions: 19 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 2 - derivativeMentions: 1 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/0c7bf5fe9462d5bffbd11126e82908e39be3ce56220d900f633d58fb432e56f5.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 getDepth、getNoise、hsv2rgb、mainImage、mod289、permute 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地…
+这是 single image pass，依赖 1 张噪声/纸纹理输入做末端颗粒。主体噪声来自 Ashima simplex noise。 - GLSL 行数：201 - GLSL 字节数：5298 - 主要函数名：snoise, getNoise, getDepth, hsv2rgb, mainImage - 关键技术：3D simplex noise、threshold cutoff、depth quantization、HSV 分层配色、offset shadow、paper grain ### 噪声生成孔洞 getNoise(uv, t) 叠加两层 simplex noise： - 第一层低频，决定孔洞大轮廓。 - 第二层高频，权重较小，负责边缘细节。 噪声被移到 0 到 1 范围。CUTOFF = 0.65 以下的区域直接显示白色墙面；只有噪声超过阈值的区域才被解释为洞。 这个阈值是画面成立的关键：不是整张图都着色，而是只让少数高噪声岛屿变成孔洞。 ### 深度离散成等高线 getDepth(n) 把超过 cutoff 的噪声重新映射到 0 到 1，然后乘以 STEPS = 8 并 floor，得到 8 层离散深度。这样连续噪声不会变成平滑渐变，而是变成像地图等高线或纸层叠片的阶梯。 颜色用 HSV：hue 随深度变化，value 随深度降低。结果就是越往洞里越偏蓝紫、越暗，浅层偏黄绿。 ### 偏移阴影 代码在 uv + OFFSET 处再算一次深度。如果当前深度比偏移位置更浅或更深，就调整 value。这个小技巧模拟了纸层边缘的投影，让等高线边界有立体感。 它不是物理阴影，但非常适合 2D 纸雕/地图…
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把外部纹理/音频/视频等输入当作可替换资源层。；Hash、随机、噪声与 fBM：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。；技术实现/几何生成/SDF_Raymarching
+连续噪声经过 cutoff 后可以变成清晰的岛屿/孔洞/地貌。；深度量化是制作等高线、纸雕、切片地形的核心。；HSV 比 RGB 更适合按深度扫 hue。；偏移采样可以廉价模拟 2D 层次阴影。；末端纸纹噪声能显著提升扁平图形的材质感。
 
 **学习动作**
 
@@ -1724,17 +1723,13 @@ Noise Holes 是一个Noise Holes 相关的程序视觉效果。代码结构属�
 
 **对照阅读**
 
-#681 Blocks / 纹理化二维 Voronoi 方块 shader、#412 Vorocracks marble / Voronoi 裂纹 marble 纹理、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader
+#681 Blocks / 纹理化二维 Voronoi 方块 shader、#412 Vorocracks marble / Voronoi 裂纹 marble 纹理、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#474 Fractal Tiling / 六层随机 cell tiling
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000115-XdyXz3-Noise_Holes/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 getDepth、getNoise、hsv2rgb、mainImage、mod289、permute 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 这是 2D 深度图假象，不存在真实孔洞几何或视角变化。
+- cutoff 和 steps 参数强烈决定视觉密度，换比例需要重新调。
+- 阴影只沿固定 offset 方向，不能响应真实光源。
 
 ### #25 2D Clouds / 轻量 2D 程序云 shader
 
@@ -1922,7 +1917,7 @@ Beautypi 是一个Beautypi 相关的程序视觉效果。代码结构属于 sing
 
 **对照阅读**
 
-#906 Voronoi - smooth / smooth Voronoi 教学 shader、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#861 Gradient Flow / 程序化水体或海面效果、#974 Noise Holes / Noise Holes 相关的程序视觉效果
+#906 Voronoi - smooth / smooth Voronoi 教学 shader、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#861 Gradient Flow / 程序化水体或海面效果、#944 Snowy / 纯程序 2D 雪景 shader
 
 **边界与注意**
 

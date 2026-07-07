@@ -8,68 +8,80 @@ source_url: https://www.shadertoy.com/view/XdyXz3
 local_folder: assets/love-top-1000/000115-XdyXz3-Noise_Holes
 thumbnail: assets/love-top-1000/000115-XdyXz3-Noise_Holes/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_topographic_noise_paper_holes_deep
 draft_source: curation/generated/shaders/XdyXz3-Noise_Holes.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Noise Holes 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+画面像白纸上切出的彩色等高线洞：白色背景上有几块不规则孔洞，洞壁按层级显示绿、青、蓝、紫等颜色，越深越暗，并带有一点纸面噪声。它不是 3D 几何洞穴，而是用 2D simplex noise 生成深度值，再把深度离散成分层颜色。
+
+这个案例适合学习“如何把连续噪声变成等高线/地形切片/纸雕孔洞”。代码短，但视觉概念很明确。
 
 原始标签包括：noise, holes, ashima。
 
 原始描述线索：Topographical holes cut in colored paper sheets.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
-
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+这是 single image pass，依赖 1 张噪声/纸纹理输入做末端颗粒。主体噪声来自 Ashima simplex noise。
 
 - GLSL 行数：201
 - GLSL 字节数：5298
-- 主要函数名：`getDepth`, `getNoise`, `hsv2rgb`, `mainImage`, `mod289`, `permute`, `snoise`, `taylorInvSqrt`
+- 主要函数名：`snoise`, `getNoise`, `getDepth`, `hsv2rgb`, `mainImage`
+- 关键技术：3D simplex noise、threshold cutoff、depth quantization、HSV 分层配色、offset shadow、paper grain
 
-- bufferReads: 0
-- textureSamples: 1
-- loops: 0
-- noiseMentions: 19
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 2
-- derivativeMentions: 1
+### 噪声生成孔洞
 
-Pass 结构如下：
+`getNoise(uv, t)` 叠加两层 simplex noise：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/0c7bf5fe9462d5bffbd11126e82908e39be3ce56220d900f633d58fb432e56f5.png | 0:4dfGRr |
+- 第一层低频，决定孔洞大轮廓。
+- 第二层高频，权重较小，负责边缘细节。
+
+噪声被移到 0 到 1 范围。`CUTOFF = 0.65` 以下的区域直接显示白色墙面；只有噪声超过阈值的区域才被解释为洞。
+
+这个阈值是画面成立的关键：不是整张图都着色，而是只让少数高噪声岛屿变成孔洞。
+
+### 深度离散成等高线
+
+`getDepth(n)` 把超过 cutoff 的噪声重新映射到 0 到 1，然后乘以 `STEPS = 8` 并 floor，得到 8 层离散深度。这样连续噪声不会变成平滑渐变，而是变成像地图等高线或纸层叠片的阶梯。
+
+颜色用 HSV：hue 随深度变化，value 随深度降低。结果就是越往洞里越偏蓝紫、越暗，浅层偏黄绿。
+
+### 偏移阴影
+
+代码在 `uv + OFFSET` 处再算一次深度。如果当前深度比偏移位置更浅或更深，就调整 value。这个小技巧模拟了纸层边缘的投影，让等高线边界有立体感。
+
+它不是物理阴影，但非常适合 2D 纸雕/地图切片风格。
+
+### 纸面质感
+
+末端先乘一个垂直灰度渐变，再采样噪声纹理加少量颗粒。白色区域因此不完全平滑，更像拍摄到的纸面。
 
 ## 重写简介
 
-Noise Holes 是一个Noise Holes 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Noise Holes 是一个把 simplex noise 转成“彩色纸层洞”的 2D shader。它用 cutoff 让高噪声区域变成孔洞，再把噪声深度量化成 8 层等高线，用 HSV 映射颜色，并通过偏移深度比较制造层间阴影。它的学习价值是说明：简单噪声只要经过阈值、量化和配色，就能从“随机纹理”变成明确的视觉物件。
+
+## 教学拆解
+
+1. 先生成两层噪声，低频定轮廓，高频定边缘。
+2. 用 cutoff 把画面分成白色纸面和洞区域。
+3. 把超过 cutoff 的值重新映射成深度。
+4. 用 floor 把深度离散成固定层数。
+5. 用 HSV 按深度着色，越深越暗。
+6. 对偏移位置再算深度，用差值模拟层间阴影。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 连续噪声经过 cutoff 后可以变成清晰的岛屿/孔洞/地貌。
+- 深度量化是制作等高线、纸雕、切片地形的核心。
+- HSV 比 RGB 更适合按深度扫 hue。
+- 偏移采样可以廉价模拟 2D 层次阴影。
+- 末端纸纹噪声能显著提升扁平图形的材质感。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000115-XdyXz3-Noise_Holes/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/XdyXz3-Noise_Holes.md`
-- Local folder: `assets/love-top-1000/000115-XdyXz3-Noise_Holes`
-- Thumbnail: `assets/love-top-1000/000115-XdyXz3-Noise_Holes/thumbnail.jpg`
+- 这是 2D 深度图假象，不存在真实孔洞几何或视角变化。
+- cutoff 和 steps 参数强烈决定视觉密度，换比例需要重新调。
+- 阴影只沿固定 offset 方向，不能响应真实光源。
+- 纹理输入只用于纸面颗粒；没有它时画面仍成立但质感更平。

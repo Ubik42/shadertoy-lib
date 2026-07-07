@@ -180,7 +180,7 @@
 | 88 | Abstract Corridor / 抽象破碎隧道 raymarch | SDF 基元、布尔组合与 Raymarching | 3 | core | 89 | [doc](../../deep-generated/shaders/MlXSWX-Abstract_Corridor.md) |
 | 542 | Inside the torus / 从 torus 内壁观察的 gyroid raymarch | SDF 基元、布尔组合与 Raymarching | 3 | core | 89 | [doc](../../deep-generated/shaders/XcS3zK-Inside_the_torus.md) |
 | 909 | Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader | SDF 基元、布尔组合与 Raymarching | 3 | core | 89 | [doc](../../deep-generated/shaders/XtX3R2-Page_Curl_Effect_on_Ball.md) |
-| 976 | Oldschool Tube / 以程序几何为核心的三维 shader | SDF 基元、布尔组合与 Raymarching | 3 | core | 89 | [doc](../../deep-generated/shaders/Mly3WV-Oldschool_Tube.md) |
+| 976 | Oldschool Tube / 圆柱映射的旧派隧道 shader | SDF 基元、布尔组合与 Raymarching | 3 | core | 89 | [doc](../../deep-generated/shaders/Mly3WV-Oldschool_Tube.md) |
 | 145 | h e e e l i x / 把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he... | SDF 基元、布尔组合与 Raymarching | 4 | core | 89 | [doc](../../deep-generated/shaders/4sVczV-h_e_e_e_l_i_x.md) |
 | 273 | Neon World / 重复 SDF 构建的霓虹通道 shader | SDF 基元、布尔组合与 Raymarching | 4 | core | 89 | [doc](../../deep-generated/shaders/MlscDj-Neon_World.md) |
 | 368 | Whack-A-Mole Pistons / CC0 的程序化活塞阵列 | SDF 基元、布尔组合与 Raymarching | 4 | core | 89 | [doc](../../deep-generated/shaders/WtXcWB-Whack-A-Mole_Pistons.md) |
@@ -206,7 +206,7 @@
 | 350 | Hologram Boxes / 全息沙盘式 raymarch 场景 | SDF 基元、布尔组合与 Raymarching | 3 | core | 87 | [doc](../../deep-generated/shaders/3tX3R4-Hologram_Boxes.md) |
 | 320 | sincos 3d / 极简 3D sine/cosine 霓虹曲线 shader | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 86 | [doc](../../deep-generated/shaders/XfXGz4-sincos_3d.md) |
 | 788 | Endless living creature / 极简有机体 raymarch shader | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 86 | [doc](../../deep-generated/shaders/tljXWy-Endless_living_creature.md) |
-| 897 | Neon Tunnel / 火焰、能量或发光体效果 | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 86 | [doc](../../deep-generated/shaders/wl2SRK-Neon_Tunnel.md) |
+| 897 | Neon Tunnel / 以 SDF 路径和 glow accumulation 为核心... | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 86 | [doc](../../deep-generated/shaders/wl2SRK-Neon_Tunnel.md) |
 | 919 | Ray Marching Experiment 43 / 以程序几何为核心的三维 shader | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 86 | [doc](../../deep-generated/shaders/lstXRl-Ray_Marching_Experiment_43.md) |
 | 978 | Torus Hive / 蓝紫色的环形蜂巢/扭结结构 | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 86 | [doc](../../deep-generated/shaders/NsdXzf-Torus_Hive.md) |
 | 49 | 20221105_inercia intended one / livecoding/音乐主题的程序化电子控制台 shader | SDF 基元、布尔组合与 Raymarching | 4 | case-study | 86 | [doc](../../deep-generated/shaders/cs2GWD-20221105_inercia_intended_one.md) |
@@ -344,7 +344,7 @@
 | 282 | The Inversion Machine / 带程序化声音的空间反演机器 shader | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 87 | [doc](../../deep-generated/shaders/4dsGD7-The_Inversion_Machine.md) |
 | 103 | Generators / 抽象科幻发生器场景 | 空间重复、镜像、折叠与分形距离估计 | 4 | advanced | 87 | [doc](../../deep-generated/shaders/Xtf3Rn-Generators.md) |
 | 135 | Bubble rings / 用 stereographic projection 渲染 4... | 空间重复、镜像、折叠与分形距离估计 | 4 | advanced | 87 | [doc](../../deep-generated/shaders/WdB3Dw-Bubble_rings.md) |
-| 910 | Iterations - inversion 2 / Iterations - inversion 2 相关的程序视觉效果 | 空间重复、镜像、折叠与分形距离估计 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/4t3SzN-Iterations_-_inversion_2.md) |
+| 910 | Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader | 空间重复、镜像、折叠与分形距离估计 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/4t3SzN-Iterations_-_inversion_2.md) |
 | 939 | Mycorrhizae [294] / code-golf 风格的菌丝隧道密度 shader | 空间重复、镜像、折叠与分形距离估计 | 2 | case-study | 86 | [doc](../../deep-generated/shaders/33VGzW-Mycorrhizae_294_.md) |
 | 131 | Trailing the Twinkling Tunnel .. / 极简 gyroid 隧道 audiovis shader | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 86 | [doc](../../deep-generated/shaders/WfcGWj-Trailing_the_Twinkling_Tunnel_...md) |
 | 191 | fractal trees gif / 绿色有机分形树 shader | 空间重复、镜像、折叠与分形距离估计 | 3 | case-study | 86 | [doc](../../deep-generated/shaders/llXfRr-fractal_trees_gif.md) |
@@ -439,7 +439,7 @@
 | 894 | 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader | 4 | tutorial | 一个 quadtree 方格棱柱 raymarch shader。它把二维 SDF 方块按 quadtree 规则细分，再挤出为不同高度的 3D prism，并用 cell-boundary 距离限制步进，是学习“网格结构 + SDF raymarch + 准遍历”的高价值样本。 | [doc](../../deep-generated/shaders/mltyDX-2D_SDF_Quadtree_Prisms.md) |
 | 568 | Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素... | 5 | reference | 一个混合 voxel DDA 与 cell 内 SDF 的圆角体素 renderer。它先用整数网格快速找到被占用 voxel，再在当前 cell 中 raymarch 圆角盒距离场，让每个方块拥有圆润边缘、局部法线和更丰富的光照。 | [doc](../../deep-generated/shaders/4djGWR-Rounded_Voxels.md) |
 | 793 | Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin... | 3 | tutorial | Sphere of cubes 是一个用网格穿越算法渲染“球形体素块阵”的小型 ray tracing 样本。它先用解析球体裁剪射线范围，再在规则立方体网格中逐格前进，找到第一个中心落入球体内部的立方体并按命中面轴上色。适合学习 DDA/grid traversal、体素占用判断和无需 SDF 的程序几何求交。 | [doc](../../deep-generated/shaders/7ds3zB-Sphere_of_cubes.md) |
-| 946 | Sparse grid marching / 以程序几何为核心的三维 shader | 3 | tutorial | Sparse grid marching 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、fractal iteration / folding、lighting / material sh… | [doc](../../deep-generated/shaders/XlfGDs-Sparse_grid_marching.md) |
+| 946 | Sparse grid marching / 稀疏重复网格 marching 技术示例 | 3 | tutorial | Sparse grid marching 是一个稀疏重复网格 marching 技术示例。它把空间划成 cell，绝大多数 cell 为空；空 cell 返回当前射线到 cell 边界的退出距离，少数 cell 才返回球、四面体或盒形物体的 SDF。它的核心学习价值是：在程序 SDF 场景中，空间划分和空区域跳跃往往比单个距离函数更重要。 | [doc](../../deep-generated/shaders/XlfGDs-Sparse_grid_marching.md) |
 | 194 | Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader | 4 | advanced | 一个展示 3D 六边形网格 ray traversal 的 shader。它把场景看成高度不同的六棱柱阵列，射线按出口面逐格穿过 hex cell，并用解析环境遮蔽给柱体接缝和高度差增加立体感。 | [doc](../../deep-generated/shaders/WtSfWK-Hexagonal_Grid_Traversal_-_3D.md) |
 | 839 | Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr... | 4 | core | 一个使用 2D grid DDA 加速程序化灯笼场景的 raytracing 示例。每个格子隐式生成一盏灯，射线按格子遍历，只测试当前格子的球/杆，再用邻域解析公式近似 AO 和发光贡献。 | [doc](../../deep-generated/shaders/4sB3D1-Lanterns.md) |
 | 843 | Voxel Pac-Man / 可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景 | 4 | core | 一个可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景。代码用 SDF 拼出 Pac-Man、gum、地面和 ghost，再用特殊追踪器在靠近表面时切入 voxel cell 检查，得到像素游戏角色变成三维方块体的效果。 | [doc](../../deep-generated/shaders/MlfGR4-Voxel_Pac-Man.md) |
@@ -462,7 +462,7 @@
 | 894 | 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader | 体素、网格遍历与离散空间 | 4 | tutorial | 95 | [doc](../../deep-generated/shaders/mltyDX-2D_SDF_Quadtree_Prisms.md) |
 | 568 | Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素... | 体素、网格遍历与离散空间 | 5 | reference | 95 | [doc](../../deep-generated/shaders/4djGWR-Rounded_Voxels.md) |
 | 793 | Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin... | 体素、网格遍历与离散空间 | 3 | tutorial | 93 | [doc](../../deep-generated/shaders/7ds3zB-Sphere_of_cubes.md) |
-| 946 | Sparse grid marching / 以程序几何为核心的三维 shader | 体素、网格遍历与离散空间 | 3 | tutorial | 93 | [doc](../../deep-generated/shaders/XlfGDs-Sparse_grid_marching.md) |
+| 946 | Sparse grid marching / 稀疏重复网格 marching 技术示例 | 体素、网格遍历与离散空间 | 3 | tutorial | 93 | [doc](../../deep-generated/shaders/XlfGDs-Sparse_grid_marching.md) |
 | 194 | Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader | 体素、网格遍历与离散空间 | 4 | advanced | 93 | [doc](../../deep-generated/shaders/WtSfWK-Hexagonal_Grid_Traversal_-_3D.md) |
 | 839 | Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr... | 体素、网格遍历与离散空间 | 4 | core | 93 | [doc](../../deep-generated/shaders/4sB3D1-Lanterns.md) |
 | 843 | Voxel Pac-Man / 可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景 | 体素、网格遍历与离散空间 | 4 | core | 93 | [doc](../../deep-generated/shaders/MlfGR4-Voxel_Pac-Man.md) |

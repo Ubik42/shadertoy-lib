@@ -58,7 +58,6 @@
 |---|---|---|---|
 | #758 [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | [Inércia 2022] Energetic Flyby 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal it… | [doc](../../../deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md) |
 | #880 fractal pulse / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | fractal pulse 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding… | [doc](../../../deep-generated/shaders/MlsfR4-fractal_pulse.md) |
-| #910 Iterations - inversion 2 / Iterations - inversion 2 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Iterations - inversion 2 是一个Iterations - inversion 2 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / fo… | [doc](../../../deep-generated/shaders/4t3SzN-Iterations_-_inversion_2.md) |
 | #828 String theory / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | String theory 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buf… | [doc](../../../deep-generated/shaders/XdSSz1-String_theory.md) |
 
 本章学习目标：学习少量公式如何通过坐标变换放大成复杂结构。
@@ -69,7 +68,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：已深读 88，结构化草稿 4，其他生成/未知 0
+- 整理质量：已深读 89，结构化草稿 3，其他生成/未知 0
 
 高频辅助技术：
 
@@ -77,16 +76,16 @@
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 89 |
 | 技术实现/几何生成/SDF_Raymarching | 84 |
-| 技术实现/程序信号/分形_空间折叠 | 73 |
-| 技术实现/渲染与材质/法线_阴影_AO | 61 |
+| 技术实现/程序信号/分形_空间折叠 | 72 |
+| 技术实现/渲染与材质/法线_阴影_AO | 62 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 40 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 29 |
 | 技术实现/渲染与材质/体积渲染 | 29 |
-| 技术实现/音视频与输入/纹理采样 | 24 |
+| 技术实现/音视频与输入/纹理采样 | 25 |
 | 技术实现/运行能力/依赖外部媒体 | 24 |
 | 技术实现/程序信号/Hash_随机 | 23 |
 | 技术实现/后处理/Bloom_Glow | 20 |
-| 技术实现/音视频与输入/鼠标 | 18 |
+| 技术实现/后处理/抗锯齿 | 18 |
 
 ## 技术簇与合并阅读
 
@@ -107,7 +106,7 @@
 
 ### 2D 形状函数、mask 与抗锯齿（18）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/分形_空间折叠、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习少量公式如何通过坐标变换放大成复杂结构。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠。 本章目标仍然是：学习少量公式如何通过坐标变换放大成复杂结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -739,7 +738,7 @@ Hilbert 映射适合用整数坐标和 bit operation 实现，避免浮点误差
 
 **对照阅读**
 
-#576 Tilings / 白底黑线的圆盘 tiling、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...
+#576 Tilings / 白底黑线的圆盘 tiling、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹
 
 **边界与注意**
 
@@ -1877,7 +1876,7 @@ Mandelbrot 内部可以先做 cardioid/bulb 快速测试，避免内部像素跑
 
 **对照阅读**
 
-#617 Lindenmayer Systems / 2D L-system 分形树 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...
+#617 Lindenmayer Systems / 2D L-system 分形树 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader
 
 **边界与注意**
 
@@ -2293,7 +2292,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 
 **对照阅读**
 
-#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#132 Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...
+#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader
 
 **边界与注意**
 
@@ -2825,7 +2824,7 @@ Kali fold 可以用很少代码生成高密度星云/隧道纹理。；p.z = mod
 
 **对照阅读**
 
-#617 Lindenmayer Systems / 2D L-system 分形树 shader、#910 Iterations - inversion 2 / Iterations - inversion 2 相关的程序视觉效果、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#200 Circuits / 短小的 2D 分形线路 shader
+#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader、#200 Circuits / 短小的 2D 分形线路 shader
 
 **边界与注意**
 
@@ -3483,27 +3482,27 @@ Kaliset 迭代适合快速生成细碎、星尘状的体积纹理。；用球形
 - 体积细节依赖迭代参数，微小参数变化会导致整体风格突变。
 - 截图只能表达静帧云雾，无法完整呈现鼠标旋转带来的空间感。
 
-### #910 Iterations - inversion 2 / Iterations - inversion 2 相关的程序视觉效果
+### #910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader
 
 - 原站：https://www.shadertoy.com/view/4t3SzN
 - 深读：[doc](../../../deep-generated/shaders/4t3SzN-Iterations_-_inversion_2.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：2D 形状函数、mask 与抗锯齿、SDF_Raymarching、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_2d_spiral_inversion_iteration_deep）
+- 技术标签：2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、纹理采样、抗锯齿、色调映射、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Iterations - inversion 2 是一个Iterations - inversion 2 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage、shape 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Iterations - inversion 2 是一个纯 2D 螺旋反演迭代 shader。它对输入点连续执行 48 个移动中心的螺旋反演，每次迭代都在颜色里留下距离衰减痕迹，最后再用亮度梯度做伪法线和暖色光照。它的核心学习价值是：复杂抽象纹理可以来自坐标映射本身，而不是噪声、贴图或模拟。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading。 - GLSL 行数：86 - GLSL 字节数：2904 - 主要函数名：mainImage, shape - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、shape 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+这是 single image pass，无外部媒体依赖。源码包含作者的严格权利声明，适合作为教育分析和链接引用，不适合直接复用、托管或训练用途。 - GLSL 行数：86 - GLSL 字节数：2904 - 主要函数名：shape, mainImage - 关键技术：2D iterative map、spiral inversion、多中心变换、基于亮度梯度的伪法线、AA、暗角 ### 48 次螺旋反演 shape(uv) 先把屏幕 uv 映射到以中心为原点的 2D 坐标 z，然后循环 48 次。每次循环做几件事： - 用循环编号 j 生成一个伪随机频率 f。 - 根据时间和 s = j / 16 生成反演中心 c。 - 把当前点 z 平移到这个中心附近。 - 计算半径 zr 和角度 ar。 - 在角度中加入 zr * 0.6，形成螺旋扭转。 - 用单位方向除以半径，把点反演到另一侧。 - 再平移回原中心。 这种变换会把局部区域拉伸、翻转、卷曲，并且多个中心连续作用后，普通平面坐标会变成复杂的流线结构。 ### 颜色如何积累 颜色一开始是白色。每次反演后，代码根据当前 z 到中心的距离衰减，从颜色中减去一小段带有相位差的 RGB 值。也就是说，颜色不是最后根据坐标一次性生成，而是在每次迭代后逐渐“刻”出局部痕迹。 由于反演会不断放大/压缩局部区域，某些地方会累积很多细线，形成缩略图里的等高线和木纹状结构。 ### 伪光照 mainImage 对 shape 做 2x2 超采样。随后它用相邻 uv 的亮度差估计一个伪法线：把颜色亮度当成高度图，取 x/y 方向差分，再加 z 分量。这个法线被用来叠加暖色斜向光和正面…
 
 **独特亮点**
 
-保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；空间重复、镜像、折叠与分形距离估计：学习少量公式如何通过坐标变换放大成复杂结构。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/分形_空间折叠
+坐标反演能快速制造流体、木纹、旋涡、地貌切片类纹理。；迭代里的颜色累积比最终一次调色更容易出现丰富层次。；用 atan + radius 改角度，可以把普通反演变成螺旋反演。；2D 纹理也能通过亮度差分获得“浮雕光照”。；这种 shader 很适合做材质底纹、海报背景和抽象能量图。
 
 **学习动作**
 
@@ -3513,17 +3512,13 @@ Iterations - inversion 2 是一个Iterations - inversion 2 相关的程序视觉
 
 **对照阅读**
 
-#818 Iterations - trigonometric / Pickover popcorn 风格的三角迭代场 shader、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#828 String theory / 分形结构或迭代形体效果、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹
+#617 Lindenmayer Systems / 2D L-system 分形树 shader、#818 Iterations - trigonometric / Pickover popcorn 风格的三角迭代场 shader、#728 Quadtree Truchet / 多尺度 quadtree Truchet 图案 shader、#582 Mobius Object / 莫比乌斯拓扑装置的 SDF 场景
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000121-4t3SzN-Iterations_-_inversion_2/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、shape 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 它是 2D 坐标映射，不是流体模拟；局部运动不遵守物理连续性。
+- 参数较少但高度耦合，想精确控制某个旋涡位置并不容易。
+- 高频细节来自反演放大，低分辨率下容易闪烁或摩尔纹。
 
 ### #939 Mycorrhizae [294] / code-golf 风格的菌丝隧道密度 shader
 
@@ -3669,7 +3664,7 @@ String theory 是一个分形结构或迭代形体效果。代码结构属于 si
 
 **对照阅读**
 
-#818 Iterations - trigonometric / Pickover popcorn 风格的三角迭代场 shader、#200 Circuits / 短小的 2D 分形线路 shader、#910 Iterations - inversion 2 / Iterations - inversion 2 相关的程序视觉效果、#758 [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法
+#818 Iterations - trigonometric / Pickover popcorn 风格的三角迭代场 shader、#200 Circuits / 短小的 2D 分形线路 shader、#758 [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法、#521 Path to the colorful infinity / 极简分形层叠飞行 shader
 
 **边界与注意**
 

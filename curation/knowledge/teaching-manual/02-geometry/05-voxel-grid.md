@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #946 Sparse grid marching / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Sparse grid marching 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural no… | [doc](../../../deep-generated/shaders/XlfGDs-Sparse_grid_marching.md) |
 | #157 Hybrid SDF-Voxel Traversal / 混合 SDF 与体素 DDA 的遍历实验 | 生成记录，待确认深度（reviewed_code_preview_failed） | 一个混合 SDF 与体素 DDA 的遍历实验：远离表面时用 sphere tracing 快速推进，接近表面后切换到体素格遍历，并在命中后用三平面贴图、生物群落混合、水面反射和雾完成地形着色。本地预览目前缺少对其 volume 通道的兼容… | [doc](../../../deep-generated/shaders/dtVSzw-Hybrid_SDF-Voxel_Traversal.md) |
 
 本章学习目标：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
@@ -67,7 +66,7 @@
 - 难度范围：2-5
 - 角色结构：参考 10，核心 9，进阶 4，教程 3，案例 1
 - 预览能力：完整可预览 25，视觉可预览 2
-- 整理质量：已深读 25，结构化草稿 1，其他生成/未知 1
+- 整理质量：已深读 26，结构化草稿 0，其他生成/未知 1
 
 高频辅助技术：
 
@@ -75,14 +74,14 @@
 |---|---:|
 | 技术实现/渲染与材质/法线_阴影_AO | 25 |
 | 技术实现/运行能力/可完整预览 | 25 |
-| 技术实现/几何生成/体素_网格遍历 | 23 |
+| 技术实现/几何生成/体素_网格遍历 | 24 |
 | 技术实现/几何生成/SDF_Raymarching | 22 |
 | 技术实现/音视频与输入/纹理采样 | 17 |
 | 技术实现/运行能力/依赖外部媒体 | 17 |
 | 技术实现/程序信号/Hash_随机 | 13 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 13 |
+| 技术实现/渲染与材质/体积渲染 | 12 |
 | 技术实现/几何生成/解析几何求交 | 11 |
-| 技术实现/渲染与材质/体积渲染 | 11 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 8 |
 | 技术实现/运行能力/依赖 Volume 资源 | 8 |
 
@@ -100,7 +99,7 @@
 | #999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景 | 5 | 参考 | 对非规则 cell raymarch，不能只依赖 SDF 距离；用 cell crossing distance 限制步长可以减少穿透错误。；多边形 ID 驱动高度、塔楼概率和材… |
 | #568 Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素... | 5 | 参考 | 体素 DDA 负责宏观加速，cell 内 SDF 负责微观形状，这是硬 voxel 到软 voxel 的有效桥接。；阴影可先细查少量近处 voxel，再用粗占用判断远处遮挡。；周… |
 | #894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader | 4 | 教程 | 距离场如果跨 cell 容易出错，可以在 map() 里额外返回到 cell 边界的距离，raymarch 时取 min(distance, cellBoundary)。；用全局… |
-| #946 Sparse grid marching / 以程序几何为核心的三维 shader | 3 | 教程 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；体素、网格遍历与离散空间：理解 DDA、vox… |
+| #946 Sparse grid marching / 稀疏重复网格 marching 技术示例 | 3 | 教程 | 稀疏 SDF 场景应尽量跳过空空间，而不是只靠普通 sphere tracing。；cell id hash 可以生成可重复的随机物体分布。；cell exit distance… |
 | #157 Hybrid SDF-Voxel Traversal / 混合 SDF 与体素 DDA 的遍历实验 | 5 | 进阶 | 用 SDF 的距离值判断何时从连续 raymarch 切换到离散体素遍历。；在 DDA 中用 min(t2.x,t2.y,t2.z) 选择下一次跨越的体素面，并把跨面方向直接作为… |
 
 ### 相机射线与解析几何求交（6）
@@ -708,27 +707,27 @@ distScene 返回距离 + hue，可以把材质类别压进一个 vec2，适合�
 - 体素模式和 smooth 模式共用很多全局宏，扩展新角色前需要先理清距离函数组合。
 - MOUSE 交互只在本地查看器支持鼠标输入时完整可见。
 
-### #946 Sparse grid marching / 以程序几何为核心的三维 shader
+### #946 Sparse grid marching / 稀疏重复网格 marching 技术示例
 
 - 原站：https://www.shadertoy.com/view/XlfGDs
 - 深读：[doc](../../../deep-generated/shaders/XlfGDs-Sparse_grid_marching.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：3 / 教程，优先级 93
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、空间重复、镜像、折叠与分形距离估计、解析几何求交、SDF_Raymarching、fBM_多层噪声、分形_空间折叠、Hash_随机
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sparse_grid_cell_exit_marching_deep）
+- 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、空间重复、镜像、折叠与分形距离估计、解析几何求交、SDF_Raymarching、体素_网格遍历、分形_空间折叠、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Sparse grid marching 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 bg、bnoise、bump、cc、cells 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Sparse grid marching 是一个稀疏重复网格 marching 技术示例。它把空间划成 cell，绝大多数 cell 为空；空 cell 返回当前射线到 cell 边界的退出距离，少数 cell 才返回球、四面体或盒形物体的 SDF。它的核心学习价值是：在程序 SDF 场景中，空间划分和空区域跳跃往往比单个距离函数更重要。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading。 - GLSL 行数：280 - GLSL 字节数：6861 - 主要函数名：bg, bnoise, bump, cc, cells, dBox, flare, hash, hash13, mainImage, map, maptex, maptex2, march, mm2, normal, rotx, roty, shade, slength, tetra - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 8 - raymarchMentions: 2 - sdfMentions: 6 - lightingMentions: 2 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 bg、bnoise、bump、cc、cells、dBox 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本…
+这是 single image pass，无外部媒体依赖。源码声明为 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。 - GLSL 行数：280 - GLSL 字节数：6861 - 主要函数名：dBox, tetra, map, march, normal, shade, bump, cells, bg, flare - 关键技术：sparse repeated grid、ray-box cell exit、procedural object selection、SDF primitives、columns、bump/noise shading、fog/flare ### 稀疏格子的核心 场景用重复因子 c = 2.6 划分 3D 网格。对任意点 p，代码计算： - iq = floor(p / c)：当前 cell 的整数 id。 - q = fract(p / c) * c - c/2：cell 内局部坐标。 - rn = hash13(iq)：这个 cell 是否有物体、放哪种物体。 scr = 0.98 表示物体很稀少。绝大多数 cell 都是空的。 ### 空 cell 如何快速退出 dBox(q) 不是普通物体距离，而是“当前射线到 cell 边界的退出距离”。当一个 cell 没有物体时，map 返回这个 cell exit distance，raymarch 下一步就能直接跳到 cell 外，而不是在空 cell 内慢慢小步前进。 这就是标题里的 sparse grid marching。它介于纯 sphere tracing 和…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；体素、网格遍历与离散空间：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。；技术实现/几何生成/解析几何求交
+稀疏 SDF 场景应尽量跳过空空间，而不是只靠普通 sphere tracing。；cell id hash 可以生成可重复的随机物体分布。；cell exit distance 能和 SDF 统一在 map 返回值里使用。；大结构和稀疏小物体可以分层组合，不必都放进同一个 grid。；技术 demo 也要做基础光照和雾，否则优化结构不容易被读懂。
 
 **学习动作**
 
@@ -738,17 +737,13 @@ Sparse grid marching 是一个以程序几何为核心的三维 shader。代码�
 
 **对照阅读**
 
-#894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader、#58 Cubescape / 音乐响应的圆角方块地景 shader、#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景
+#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader、#748 Outline #1: Voxel tunnel / live-coding 风格的体素隧道 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000117-XlfGDs-Sparse_grid_marching/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 bg、bnoise、bump、cc、cells、dBox 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 这是稀疏重复网格技术演示，不是完整通用加速结构。
+- 空 cell exit 依赖当前全局 rd，map 不再是纯位置函数。
+- 物体随机分布和运动是 hash 驱动，导演性较弱。
 
 ### #238 Grid of Cylinders / 用 2D regular grid 作为加速结构的无限圆柱地形...
 
@@ -1012,7 +1007,7 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 
 **对照阅读**
 
-#839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr...、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果
+#839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr...、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#946 Sparse grid marching / 稀疏重复网格 marching 技术示例
 
 **边界与注意**
 
@@ -1088,7 +1083,7 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 
 **对照阅读**
 
-#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader、#946 Sparse grid marching / 以程序几何为核心的三维 shader
+#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#894 2D SDF Quadtree Prisms / quadtree 方格棱柱 raymarch shader、#157 Hybrid SDF-Voxel Traversal / 混合 SDF 与体素 DDA 的遍历实验
 
 **边界与注意**
 
@@ -1126,7 +1121,7 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 
 **对照阅读**
 
-#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#843 Voxel Pac-Man / 可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景
+#969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#946 Sparse grid marching / 稀疏重复网格 marching 技术示例、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场
 
 **边界与注意**
 
@@ -1164,7 +1159,7 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 
 **对照阅读**
 
-#843 Voxel Pac-Man / 可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景、#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap、#946 Sparse grid marching / 以程序几何为核心的三维 shader
+#843 Voxel Pac-Man / 可在平滑 SDF 和体素化外观之间切换的 Pac-Man 场景、#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap、#946 Sparse grid marching / 稀疏重复网格 marching 技术示例
 
 **边界与注意**
 

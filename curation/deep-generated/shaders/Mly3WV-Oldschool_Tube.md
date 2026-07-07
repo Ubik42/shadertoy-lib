@@ -8,69 +8,84 @@ source_url: https://www.shadertoy.com/view/Mly3WV
 local_folder: assets/love-top-1000/000115-Mly3WV-Oldschool_Tube
 thumbnail: assets/love-top-1000/000115-Mly3WV-Oldschool_Tube/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_cylindrical_voronoi_tunnel_bump_deep
 draft_source: curation/generated/shaders/Mly3WV-Oldschool_Tube.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Oldschool Tube 主要归入 abstract-pattern: 抽象图案 / 程序纹理。
+画面是一个向前飞行的圆柱隧道，墙面像蜂巢/宝石镶嵌：灰色金属网格包住一块块凸起的多边形窗，内部有橙红高光和反射。它不是传统 SDF marching 隧道，而是老派“圆柱映射 tunnel effect”的现代增强版：直接求射线与圆柱层的交点，再在圆柱表面做 Voronoi bump、边缘和光照。
+
+这个案例很适合学习“隧道效果不一定要 raymarch 整个场景”。圆柱参数化 + 贴图/程序 bump 就能得到强烈纵深感。
 
 原始标签包括：voronoi, tunnel, oldschool, bump, cylinder。
 
 原始描述线索：A simple, oldschool, cylindrically-mapped, tunnel flythrough with some bump mapping, and bump-based edging.
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
-
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
-
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；voronoi-cellular: Voronoi / cellular；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter。
+这是 single image pass，无外部媒体依赖。核心是解析圆柱交点、圆柱 UV、Voronoi pattern 和函数式 bump mapping。
 
 - GLSL 行数：335
 - GLSL 字节数：12000
-- 主要函数名：`Voronoi`, `bumpFunction`, `bumpFunction2`, `doBumpMap`, `hash22`, `mainImage`, `n3D`, `rot`
+- 主要函数名：`rot`, `n3D`, `hash22`, `Voronoi`, `bumpFunction`, `bumpFunction2`, `doBumpMap`, `mainImage`
+- 关键技术：oldschool tunnel、cylindrical mapping、Voronoi cells、function bump mapping、bump-based edge detection、假反射/电光
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 2
-- noiseMentions: 17
-- raymarchMentions: 0
-- sdfMentions: 6
-- lightingMentions: 5
-- derivativeMentions: 0
+### 圆柱隧道不是 raymarch 出来的
 
-Pass 结构如下：
+主函数先构造视线 `rd`，让它随时间旋转。相机原点 `ro` 沿 z 方向前进。对于半径为 1 的圆柱层，命中距离直接由射线 xy 分量长度计算，得到表面位置 `sp` 和初始法线 `sn`。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+这比普通 SDF raymarch 便宜很多：隧道几何本身是解析命中，复杂度集中在表面纹理和法线扰动上。
+
+### 圆柱 UV 和 Voronoi
+
+`bumpFunction(p)` 把 3D 圆柱表面位置转成 2D uv：
+
+- u 来自 `atan(p.y, p.x)`，表示圆周角。
+- v 来自 `p.z / 8`，表示沿隧道方向的位置。
+
+然后对 uv 做 Voronoi。Voronoi 的第一、第二近邻差值形成细胞边界；代码再把某些细胞边界区域标记成“webbing”，其余是凸起的窗格/宝石。
+
+### bump 里顺便做边缘
+
+`doBumpMap` 不只从 `bumpFunction` 差分出法线扰动，还额外计算了 edge：比较中心采样和六个邻域采样的差异，得到局部变化强的地方。这个 edge 会在最终颜色里压暗，形成描边/凹槽效果。
+
+这点很值得学：边缘不一定要来自几何轮廓或 normal discontinuity，程序 bump 函数自身也能提供“材质内部边缘”。
+
+### 第二层 bump 和发光
+
+`bumpFunction2` 用 3D value noise 做重复轮廓环，主要用于 webbing 区域的细纹。它和 Voronoi bump 分开计算，避免影响边缘检测。
+
+发光部分通过折射方向取另一个圆柱 Voronoi pattern，生成类似内部电光或窗内火光的颜色。它不是体积光，而是表面材质上的一层程序发光 mask。
+
+### 光照和后处理
+
+光源放在相机附近，适合飞行隧道：视线附近总有前景被照亮。代码用距离衰减、bump 凹槽暗化、漫反射、高光、假反射、边缘压暗和黑雾混合，最后 sqrt gamma 输出。
 
 ## 重写简介
 
-Oldschool Tube 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、Voronoi / cellular、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Oldschool Tube 是一个圆柱映射的旧派隧道 shader。它用解析圆柱求交得到隧道表面，再把 Voronoi 图案映射到圆柱 UV 上，通过函数式 bump mapping 生成凸起、凹槽和边缘，最后叠加近相机光照、假反射和内部发光。它的重点不是 SDF 几何，而是“一个简单解析表面 + 丰富程序材质”如何撑起完整隧道飞行。
+
+## 教学拆解
+
+1. 用解析公式求射线与圆柱层交点，避免无意义 raymarch。
+2. 把圆柱表面转成 `(angle, z)` UV。
+3. 在 UV 上生成 Voronoi cell，区分凸起块和网格缝。
+4. 对 bump 函数做差分，扰动圆柱法线。
+5. 用 bump 邻域差异生成内部描边。
+6. 加近相机灯光、假反射和雾，形成飞行隧道纵深。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 隧道类效果优先考虑解析圆柱/球面/平面交点，未必需要完整 raymarch。
+- 圆柱 UV 是制作“贴在隧道墙上”的图案的核心。
+- Voronoi 的近邻差适合做蜂巢、镶嵌、裂纹和发光窗。
+- bump 函数的邻域差可以顺便提供边缘线。
+- 把大几何和表面细节分开，会让性能和结构都更稳定。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000115-Mly3WV-Oldschool_Tube/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/Mly3WV-Oldschool_Tube.md`
-- Local folder: `assets/love-top-1000/000115-Mly3WV-Oldschool_Tube`
-- Thumbnail: `assets/love-top-1000/000115-Mly3WV-Oldschool_Tube/thumbnail.jpg`
+- 几何本体始终是圆柱，墙面凸起主要是法线假象，不是真实轮廓。
+- 隧道不会出现真实分叉、洞口或遮挡结构。
+- 颜色和发光是艺术化叠加，不是物理材质。
+- 代码说明很多但函数较密，学习时应先拆出“圆柱求交”和“Voronoi bump”两个最小实验。

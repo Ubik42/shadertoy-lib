@@ -8,68 +8,82 @@ source_url: https://www.shadertoy.com/view/wl2SRK
 local_folder: assets/love-top-1000/000122-wl2SRK-Neon_Tunnel
 thumbnail: assets/love-top-1000/000122-wl2SRK-Neon_Tunnel/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
+deep_status: reviewed_visual_and_code_sdf_neon_tunnel_glow_accumulation_deep
 draft_source: curation/generated/shaders/wl2SRK-Neon_Tunnel.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：Neon Tunnel 主要归入 fire-energy: 火焰 / 能量 / 发光体。
+画面是一个绿色霓虹隧道/能量通道：中心有强烈发光立方体或光核，周围是弯曲的管线、圆环和横向能量束，整体在黑暗中靠绿色 glow 读形。它不像 Oldschool Tube 那样靠墙面材质，而是靠 SDF 物体的近距离采样累积发光。
+
+这个案例适合学习“raymarch 过程中的 glow accumulation”。即使没有复杂表面着色，只要在 marching 中把接近物体的距离累加为发光，也能得到能量通道。
 
 原始标签包括：raymarching, tunnel, neon。
 
-原始描述线索：Quick and dirty sketch for a project at work which never got the green lights
-
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+原始描述线索：Quick and dirty sketch for a project at work which never got the green lights.
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
-
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+这是 single image pass，依赖 1 张纹理作为颜色查表/调色输入。源码自称 quick prototype，结构直接但有全局状态副作用。
 
 - GLSL 行数：143
 - GLSL 字节数：3814
-- 主要函数名：`displacement`, `intersect`, `mainImage`, `map`, `opSmoothUnion`, `rotationX`, `rotationY`, `rotationZ`, `sdBox`, `sdTorus`, `sdTube`, `sdTube2`
+- 主要函数名：`displacement`, `sdBox`, `sdTube`, `sdTube2`, `sdTorus`, `opSmoothUnion`, `map`, `intersect`, `mainImage`
+- 关键技术：SDF tube/torus/box、周期重复、路径 displacement、smooth union、glow accumulation、相机沿路径飞行
 
-- bufferReads: 0
-- textureSamples: 1
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 11
-- lightingMentions: 0
-- derivativeMentions: 0
+### 路径 displacement
 
-Pass 结构如下：
+`displacement(p)` 根据 z 位置生成一个周期性 xy 偏移，包含正弦和余弦，并随 `PHASE` 动画。相机 origin、target 以及各种 SDF 物体都会使用这个位移，所以整条通道沿同一条弯曲路径运动。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | 0:4dfGRr |
+这比直接在直线 z 轴上摆物体更自然：隧道、圆环、立方体和相机共享一条“轨道”。
+
+### SDF 组件
+
+`map(pos)` 组合了几类形体：
+
+- `sdTube`：主通道管线。
+- `sdTorus`：沿 z 周期重复的圆环。
+- `sdTube2`：额外三条细管，形成三叉光线。
+- `sdBox`：沿 z 周期重复的小立方体，旋转并从纹理读取颜色。
+
+前三类用 smooth union 软连接，最后再和小立方体取 min。画面中心亮块和周围环线都来自这些 SDF 组件。
+
+### glow accumulation
+
+`sdBox` 会根据当前位置到盒子的距离计算 `lastglow`，并把它加到全局 `glow`。`intersect` 在 marching 中不断调用 `map`，因此即使射线没有真正命中物体，只要经过盒子附近，glow 也会累积。
+
+这就是画面霓虹感的核心：它不是命中表面后做光照，而是在行进过程中对“靠近发光体”积分。
+
+### 相机和周期
+
+`PHASE` 把时间归一化到一段 30 秒的循环，origin 沿 z 方向前进 `PHASE * DISTANCEPERPHASE`。target 在前方一点，并一起套用 displacement。这样相机会顺着弯曲轨道看向前方，形成隧道飞行。
+
+最终 fragment color 直接输出累积的 `glow`，没有传统 diffuse/specular。它是非常 VFX 化的写法。
 
 ## 重写简介
 
-Neon Tunnel 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Neon Tunnel 是一个以 SDF 路径和 glow accumulation 为核心的霓虹隧道 shader。它用同一条 displacement 曲线驱动相机、管线、圆环和周期立方体；raymarch 过程中不断调用 SDF，并把接近发光盒子的距离转成全局 glow 累积。它展示了能量通道类效果可以少做表面光照，多做路径、重复和近场发光积分。
+
+## 教学拆解
+
+1. 先定义一条 z 方向路径 displacement。
+2. 让相机、管道和重复物体都共享这条路径。
+3. 用 tube、torus、box 等简单 SDF 构成通道骨架。
+4. 用 smooth union 软连接管线和环形结构。
+5. 在 SDF 评估时把靠近发光体的贡献累积到全局 glow。
+6. 最终直接输出 glow，形成霓虹能量视觉。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 隧道飞行中，相机和场景共用路径函数能保持运动一致。
+- 发光 VFX 不一定要命中表面，raymarch 近场累积也很有效。
+- 周期重复小物体能给通道提供速度感和节奏点。
+- 纹理可以作为颜色查表，不一定是传统贴图。
+- 快速原型里可以用全局 glow 状态，但正式工程应改成显式返回。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000122-wl2SRK-Neon_Tunnel/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/wl2SRK-Neon_Tunnel.md`
-- Local folder: `assets/love-top-1000/000122-wl2SRK-Neon_Tunnel`
-- Thumbnail: `assets/love-top-1000/000122-wl2SRK-Neon_Tunnel/thumbnail.jpg`
+- `glow`、`lastglow`、`cubeColor` 是全局副作用，代码可控性较差。
+- 没有真实表面着色、遮挡或体积散射，视觉主要靠发光堆叠。
+- 依赖纹理查表决定盒子颜色，换资源会改变节奏和色彩。
+- 作为 prototype 很直接，作为可扩展系统需要重构 `map` 的返回信息。

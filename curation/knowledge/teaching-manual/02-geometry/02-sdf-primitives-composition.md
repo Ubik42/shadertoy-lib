@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：已深读 79，结构化草稿 7，其他生成/未知 5
+- 整理质量：已深读 81，结构化草稿 5，其他生成/未知 5
 
 高频辅助技术：
 
@@ -79,12 +79,12 @@
 |---|---:|
 | 技术实现/几何生成/SDF_Raymarching | 91 |
 | 技术实现/运行能力/可完整预览 | 86 |
-| 技术实现/渲染与材质/法线_阴影_AO | 80 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 48 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 38 |
+| 技术实现/渲染与材质/法线_阴影_AO | 81 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 49 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 37 |
 | 技术实现/运行能力/依赖外部媒体 | 37 |
-| 技术实现/音视频与输入/纹理采样 | 35 |
-| 技术实现/渲染与材质/体积渲染 | 31 |
+| 技术实现/音视频与输入/纹理采样 | 36 |
+| 技术实现/渲染与材质/体积渲染 | 33 |
 | 技术实现/程序信号/Hash_随机 | 27 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 22 |
 | 技术实现/音视频与输入/鼠标 | 20 |
@@ -148,7 +148,7 @@
 
 ### Hash、随机、噪声与 fBM（7）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/Hash_随机。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/运行能力/可完整预览。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -156,7 +156,7 @@
 | #390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron... | 4 | 核心 | 用定制 cellular tile 替代完整 Voronoi，可显著降低实时三维表面的开销。；path(z) 是隧道类 shader 的关键抽象，可同时驱动相机、灯光和 SDF … |
 | #392 Sphere FBM / 用 sphere fields 构造 FBM 距离场的 SDF 示例 | 4 | 核心 | 用包围盒求交限制 march 区间，是封闭 SDF 物体的重要优化。；多尺度球场可作为“真正有体积孔洞”的替代方案，比贴图 bump 更真实。；smax/平滑布尔决定孔洞边缘硬软… |
 | #542 Inside the torus / 从 torus 内壁观察的 gyroid raymarch | 3 | 核心 | length(vec2(baseDistance, patternField))-radius 可以把几何外形和程序纹理场融合成真实起伏。；gyroid 函数很适合给平滑曲面增加… |
-| #976 Oldschool Tube / 以程序几何为核心的三维 shader | 3 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；SDF 基元、布尔组合与 Raymarchi… |
+| #976 Oldschool Tube / 圆柱映射的旧派隧道 shader | 3 | 核心 | 隧道类效果优先考虑解析圆柱/球面/平面交点，未必需要完整 raymarch。；圆柱 UV 是制作“贴在隧道墙上”的图案的核心。；Voronoi 的近邻差适合做蜂巢、镶嵌、裂纹和发… |
 | #334 Worms / 程序化 SDF 蠕虫/软管场景 | 3 | 核心 | 对长条有机物，沿 y 方向的 cylinder 加 xz 随 y/time 摆动，比建复杂曲线更便宜。；返回距离的同时返回 seed 和纵向坐标，可把几何命中信息直接用于颜色条纹… |
 
 ### 2D 形状函数、mask 与抗锯齿（6）
@@ -185,13 +185,13 @@
 
 ### 火焰、极光、闪电、等离子与能量线（4）
 
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/后处理/Bloom_Glow。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #225 Just another cube / 极简但完整的发光圆角立方体 raymarch shader | 2 | 核心 | Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 过程中累积“接近表面的程度”，可便宜地生成体积 glow。；中心差分法线足够支撑小型 SDF demo… |
 | #350 Hologram Boxes / 全息沙盘式 raymarch 场景 | 3 | 核心 | 低成本“全息城市”可以用平面网格中的窄 box 阵列实现，复杂度主要来自高度函数。；体积光不必真的散射，可沿视线采样并查询同一个高度场来制造光柱存在感。；圆形边界和高度四次方亮度… |
-| #897 Neon Tunnel / 火焰、能量或发光体效果 | 2 | 案例 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；把外部纹理/音频/视频等输入当作可替换资源层。；SDF 基元、布尔组合与 Raymarching：理解距离函数… |
+| #897 Neon Tunnel / 以 SDF 路径和 glow accumulation 为核心... | 2 | 案例 | 隧道飞行中，相机和场景共用路径函数能保持运动一致。；发光 VFX 不一定要命中表面，raymarch 近场累积也很有效。；周期重复小物体能给通道提供速度感和节奏点。；纹理可以作为… |
 | #978 Torus Hive / 蓝紫色的环形蜂巢/扭结结构 | 2 | 案例 | 用多边形范数替换欧氏长度，可以快速改变 SDF 风格。；双层 abs 折叠适合做嵌套台阶、槽线和蜂巢边。；正交 raymarch 适合展示雕塑式几何。；小发光体可以用距离反比在 … |
 
 ### Bloom、景深、运动模糊、色调映射与风格化后期（3）
@@ -1253,7 +1253,7 @@ SDF 抗锯齿可从“像素覆盖范围”入手，而不是只靠超采样。�
 
 **对照阅读**
 
-#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#519 Maze Lattice / 迷宫 lattice 的表面化版本、#976 Oldschool Tube / 以程序几何为核心的三维 shader
+#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#519 Maze Lattice / 迷宫 lattice 的表面化版本、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader
 
 **边界与注意**
 
@@ -1789,7 +1789,7 @@ Image + Common。Common 提供 iq 风格 SDF primitive：sphere、ellipsoid、ro
 
 **对照阅读**
 
-#976 Oldschool Tube / 以程序几何为核心的三维 shader、#392 Sphere FBM / 用 sphere fields 构造 FBM 距离场的 SDF 示例、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#145 h e e e l i x / 把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he...
+#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#392 Sphere FBM / 用 sphere fields 构造 FBM 距离场的 SDF 示例、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#145 h e e e l i x / 把 3D 点变换到螺旋局部坐标后进行 SDF 建模的卡通 he...
 
 **边界与注意**
 
@@ -2131,7 +2131,7 @@ sceneDist 用基本 SDF 拼角色：shoesDist 处理两只红鞋，主体是球�
 
 **对照阅读**
 
-#639 Bacterium / 显微镜风格 SDF 细菌场景、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#408 Steel Lattice / raymarched 钢铁晶格通道
+#639 Bacterium / 显微镜风格 SDF 细菌场景、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#696 Moebius Ants / Moebius Ants 是纯程序 SDF 场景、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...
 
 **边界与注意**
 
@@ -2403,7 +2403,7 @@ GCLH [Commented] 是一个以程序几何为核心的三维 shader。代码结�
 
 **对照阅读**
 
-#542 Inside the torus / 从 torus 内壁观察的 gyroid raymarch、#976 Oldschool Tube / 以程序几何为核心的三维 shader、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#334 Worms / 程序化 SDF 蠕虫/软管场景
+#542 Inside the torus / 从 torus 内壁观察的 gyroid raymarch、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#334 Worms / 程序化 SDF 蠕虫/软管场景
 
 **边界与注意**
 
@@ -2710,7 +2710,7 @@ length(vec2(baseDistance, patternField))-radius 可以把几何外形和程序�
 
 **对照阅读**
 
-#976 Oldschool Tube / 以程序几何为核心的三维 shader、#88 Abstract Corridor / 抽象破碎隧道 raymarch、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#334 Worms / 程序化 SDF 蠕虫/软管场景
+#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#88 Abstract Corridor / 抽象破碎隧道 raymarch、#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#334 Worms / 程序化 SDF 蠕虫/软管场景
 
 **边界与注意**
 
@@ -2755,27 +2755,27 @@ Page Curl Effect on Ball 是一个把 2D 卷页算法嵌入 3D SDF 球体的 sha
 - 球体位移来自颜色亮度，不是物理纸张厚度模拟。
 - march 精度和 normal epsilon 较粗，细纸边在近景下可能不够稳定。
 
-### #976 Oldschool Tube / 以程序几何为核心的三维 shader
+### #976 Oldschool Tube / 圆柱映射的旧派隧道 shader
 
 - 原站：https://www.shadertoy.com/view/Mly3WV
 - 深读：[doc](../../../deep-generated/shaders/Mly3WV-Oldschool_Tube.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Bloom_Glow、色调映射、Hash_随机、Value_Perlin_Simplex 噪声
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cylindrical_voronoi_tunnel_bump_deep）
+- 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、色调映射、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Oldschool Tube 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、Voronoi / cellular、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 Voronoi、bumpFunction、bumpFunction2、doBumpMap、hash22 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Oldschool Tube 是一个圆柱映射的旧派隧道 shader。它用解析圆柱求交得到隧道表面，再把 Voronoi 图案映射到圆柱 UV 上，通过函数式 bump mapping 生成凸起、凹槽和边缘，最后叠加近相机光照、假反射和内部发光。它的重点不是 SDF 几何，而是“一个简单解析表面 + 丰富程序材质”如何撑起完整隧道飞行。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；voronoi-cellular: Voronoi / cellular；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter。 - GLSL 行数：335 - GLSL 字节数：12000 - 主要函数名：Voronoi, bumpFunction, bumpFunction2, doBumpMap, hash22, mainImage, n3D, rot - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 17 - raymarchMentions: 0 - sdfMentions: 6 - lightingMentions: 5 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 Voronoi、bumpFunction、bumpFunction2、doBumpMap、hash22、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“…
+这是 single image pass，无外部媒体依赖。核心是解析圆柱交点、圆柱 UV、Voronoi pattern 和函数式 bump mapping。 - GLSL 行数：335 - GLSL 字节数：12000 - 主要函数名：rot, n3D, hash22, Voronoi, bumpFunction, bumpFunction2, doBumpMap, mainImage - 关键技术：oldschool tunnel、cylindrical mapping、Voronoi cells、function bump mapping、bump-based edge detection、假反射/电光 ### 圆柱隧道不是 raymarch 出来的 主函数先构造视线 rd，让它随时间旋转。相机原点 ro 沿 z 方向前进。对于半径为 1 的圆柱层，命中距离直接由射线 xy 分量长度计算，得到表面位置 sp 和初始法线 sn。 这比普通 SDF raymarch 便宜很多：隧道几何本身是解析命中，复杂度集中在表面纹理和法线扰动上。 ### 圆柱 UV 和 Voronoi bumpFunction(p) 把 3D 圆柱表面位置转成 2D uv： - u 来自 atan(p.y, p.x)，表示圆周角。 - v 来自 p.z / 8，表示沿隧道方向的位置。 然后对 uv 做 Voronoi。Voronoi 的第一、第二近邻差值形成细胞边界；代码再把某些细胞边界区域标记成“webbing”，其余是凸起的窗格/宝石。 ### bump 里顺便做边缘 doBumpMap 不只从 bumpFunction 差分出法线扰动…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；SDF 基元、布尔组合与 Raymarching：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。；技术实现/几何生成/SDF_Raymarching
+隧道类效果优先考虑解析圆柱/球面/平面交点，未必需要完整 raymarch。；圆柱 UV 是制作“贴在隧道墙上”的图案的核心。；Voronoi 的近邻差适合做蜂巢、镶嵌、裂纹和发光窗。；bump 函数的邻域差可以顺便提供边缘线。；把大几何和表面细节分开，会让性能和结构都更稳定。
 
 **学习动作**
 
@@ -2789,13 +2789,9 @@ Oldschool Tube 是一个以程序几何为核心的三维 shader。代码结构�
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000115-Mly3WV-Oldschool_Tube/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 Voronoi、bumpFunction、bumpFunction2、doBumpMap、hash22、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 几何本体始终是圆柱，墙面凸起主要是法线假象，不是真实轮廓。
+- 隧道不会出现真实分叉、洞口或遮挡结构。
+- 颜色和发光是艺术化叠加，不是物理材质。
 
 ### #104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道
 
@@ -3017,7 +3013,7 @@ spiral(p, t, m, scale, size, expand) 是核心形状函数：它在二维截面�
 
 **对照阅读**
 
-#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#976 Oldschool Tube / 以程序几何为核心的三维 shader、#542 Inside the torus / 从 torus 内壁观察的 gyroid raymarch、#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列
+#390 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#542 Inside the torus / 从 torus 内壁观察的 gyroid raymarch、#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列
 
 **边界与注意**
 
@@ -3092,7 +3088,7 @@ pow(dot(p*p,p*p), 0.25) 是快速得到圆角方块感的超二次体写法。�
 
 **对照阅读**
 
-#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#847 Shadering Chameleon V2.0 / 很完整的 SDF 角色小场景
+#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#834 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#897 Neon Tunnel / 以 SDF 路径和 glow accumulation 为核心...、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本
 
 **边界与注意**
 
@@ -3205,7 +3201,7 @@ Crypt Roots 是一个Crypt Roots 相关的程序视觉效果。代码结构属�
 
 **对照阅读**
 
-#519 Maze Lattice / 迷宫 lattice 的表面化版本、#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列、#542 Inside the torus / 从 torus 内壁观察的 gyroid raymarch、#976 Oldschool Tube / 以程序几何为核心的三维 shader
+#519 Maze Lattice / 迷宫 lattice 的表面化版本、#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列、#542 Inside the torus / 从 torus 内壁观察的 gyroid raymarch、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader
 
 **边界与注意**
 
@@ -3289,7 +3285,7 @@ spiralUV2 是几何入口。它使用阿基米德螺旋关系，把点 p.xz 转�
 
 **对照阅读**
 
-#976 Oldschool Tube / 以程序几何为核心的三维 shader、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#659 Extruded Truchet Pattern / 挤出式 Truchet SDF shader、#519 Maze Lattice / 迷宫 lattice 的表面化版本
+#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#659 Extruded Truchet Pattern / 挤出式 Truchet SDF shader、#519 Maze Lattice / 迷宫 lattice 的表面化版本
 
 **边界与注意**
 
@@ -3403,7 +3399,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 
 **对照阅读**
 
-#519 Maze Lattice / 迷宫 lattice 的表面化版本、#976 Oldschool Tube / 以程序几何为核心的三维 shader、#641 Cubic Dispersal / 动态递归细分立方阵列 shader、#88 Abstract Corridor / 抽象破碎隧道 raymarch
+#519 Maze Lattice / 迷宫 lattice 的表面化版本、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#641 Cubic Dispersal / 动态递归细分立方阵列 shader、#88 Abstract Corridor / 抽象破碎隧道 raymarch
 
 **边界与注意**
 
@@ -3440,7 +3436,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 
 **对照阅读**
 
-#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列、#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...、#171 Trippy Triangle / 用 box SDF 和旋转坐标拼出的彩色 Penrose tr...、#642 Random Subdivision Traversal / 随机细分透光方块 traversal shader
+#368 Whack-A-Mole Pistons / CC0 的程序化活塞阵列、#690 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄...、#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#171 Trippy Triangle / 用 box SDF 和旋转坐标拼出的彩色 Penrose tr...
 
 **边界与注意**
 
@@ -3523,27 +3519,27 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 - 生物语义是抽象的，不能直接当成具体角色模型。
 - 默认 motion blur 只有 1 帧，动态拖影需要提高 motion_frames 并承担性能成本。
 
-### #897 Neon Tunnel / 火焰、能量或发光体效果
+### #897 Neon Tunnel / 以 SDF 路径和 glow accumulation 为核心...
 
 - 原站：https://www.shadertoy.com/view/wl2SRK
 - 深读：[doc](../../../deep-generated/shaders/wl2SRK-Neon_Tunnel.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：火焰、极光、闪电、等离子与能量线、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、2D SDF 图形、音乐 FFT、纹理采样
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_neon_tunnel_glow_accumulation_deep）
+- 技术标签：火焰、极光、闪电、等离子与能量线、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、曲线_线段距离、SDF_Raymarching、2D SDF 图形、纹理采样
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Neon Tunnel 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 displacement、intersect、mainImage、map、opSmoothUnion 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+Neon Tunnel 是一个以 SDF 路径和 glow accumulation 为核心的霓虹隧道 shader。它用同一条 displacement 曲线驱动相机、管线、圆环和周期立方体；raymarch 过程中不断调用 SDF，并把接近发光盒子的距离转成全局 glow 累积。它展示了能量通道类效果可以少做表面光照，多做路径、重复和近场发光积分。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：143 - GLSL 字节数：3814 - 主要函数名：displacement, intersect, mainImage, map, opSmoothUnion, rotationX, rotationY, rotationZ, sdBox, sdTorus, sdTube, sdTube2 - bufferReads: 0 - textureSamples: 1 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 11 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 displacement、intersect、mainImage、map、opSmoothUnion、rota…
+这是 single image pass，依赖 1 张纹理作为颜色查表/调色输入。源码自称 quick prototype，结构直接但有全局状态副作用。 - GLSL 行数：143 - GLSL 字节数：3814 - 主要函数名：displacement, sdBox, sdTube, sdTube2, sdTorus, opSmoothUnion, map, intersect, mainImage - 关键技术：SDF tube/torus/box、周期重复、路径 displacement、smooth union、glow accumulation、相机沿路径飞行 ### 路径 displacement displacement(p) 根据 z 位置生成一个周期性 xy 偏移，包含正弦和余弦，并随 PHASE 动画。相机 origin、target 以及各种 SDF 物体都会使用这个位移，所以整条通道沿同一条弯曲路径运动。 这比直接在直线 z 轴上摆物体更自然：隧道、圆环、立方体和相机共享一条“轨道”。 ### SDF 组件 map(pos) 组合了几类形体： - sdTube：主通道管线。 - sdTorus：沿 z 周期重复的圆环。 - sdTube2：额外三条细管，形成三叉光线。 - sdBox：沿 z 周期重复的小立方体，旋转并从纹理读取颜色。 前三类用 smooth union 软连接，最后再和小立方体取 min。画面中心亮块和周围环线都来自这些 SDF 组件。 ### glow accumulation sdBox 会根据当前位置到盒子的距离计算 lastglow，并把它加到全局 glow。int…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；把外部纹理/音频/视频等输入当作可替换资源层。；SDF 基元、布尔组合与 Raymarching：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。；技术实现/几何生成/解析几何求交
+隧道飞行中，相机和场景共用路径函数能保持运动一致。；发光 VFX 不一定要命中表面，raymarch 近场累积也很有效。；周期重复小物体能给通道提供速度感和节奏点。；纹理可以作为颜色查表，不一定是传统贴图。；快速原型里可以用全局 glow 状态，但正式工程应改成显式返回。
 
 **学习动作**
 
@@ -3553,17 +3549,13 @@ Neon Tunnel 是一个火焰、能量或发光体效果。代码结构属于 sing
 
 **对照阅读**
 
-#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#473 Saturday weirdness / 极简的旋转 superquadric raymarch 练习
+#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#980 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p...、#647 Entangled Vines / Log-bisection 藤蔓穿行 shader、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000122-wl2SRK-Neon_Tunnel/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 displacement、intersect、mainImage、map、opSmoothUnion、rotationX 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/2D SDF 图形 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- glow、lastglow、cubeColor 是全局副作用，代码可控性较差。
+- 没有真实表面着色、遮挡或体积散射，视觉主要靠发光堆叠。
+- 依赖纹理查表决定盒子颜色，换资源会改变节奏和色彩。
 
 ### #919 Ray Marching Experiment 43 / 以程序几何为核心的三维 shader
 
@@ -3675,7 +3667,7 @@ mod 加圆形距离是周期管道和孔洞的基础。；不同平面的周期�
 
 **对照阅读**
 
-#225 Just another cube / 极简但完整的发光圆角立方体 raymarch shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#978 Torus Hive / 蓝紫色的环形蜂巢/扭结结构、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader
+#225 Just another cube / 极简但完整的发光圆角立方体 raymarch shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#897 Neon Tunnel / 以 SDF 路径和 glow accumulation 为核心...、#978 Torus Hive / 蓝紫色的环形蜂巢/扭结结构
 
 **边界与注意**
 
