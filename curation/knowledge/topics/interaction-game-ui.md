@@ -1,7 +1,7 @@
 # Interaction / Game / UI
 
 - Topic ID: `interaction-game-ui`
-- Indexed shaders: 357
+- Indexed shaders: 358
 - Query: `npm run knowledge:query -- --topic=interaction-game-ui --limit=12`
 
 ## Learning Use

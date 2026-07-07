@@ -84,3 +84,13 @@ Primitive Portrait 是一个用少量多面体和路径追踪阴影生成肖像�
 - Generated card: `curation/generated/shaders/ts2cWm-Primitive_Portrait.md`
 - Local folder: `assets/love-top-1000/000140-ts2cWm-Primitive_Portrait`
 - Thumbnail: `assets/love-top-1000/000140-ts2cWm-Primitive_Portrait/thumbnail.jpg`
+
+## 二次复查记录
+
+这篇应放在“用几何和光影编码图像”的章节。它不是把一张人像纹理贴到墙上，也不是做灰度后处理，而是用一组硬编码的 icosahedron、dodecahedron 和 octahedron 作为遮挡物，让它们在墙面上的阴影组合成肖像。教学重点是：图像可以被转写成一组 primitive 的位置、尺度、旋转和采样权重，这正是 executable graphics 里很有价值的思路。
+
+Buffer A 的 `scene()` 同时包含墙面和多面体阵列。墙面是 `-p.z` 这类极简距离场，并在靠近表面时用纹理噪声做灰泥起伏；多面体由 `primTransform()` 把世界点变换到每个 primitive 的局部坐标，再调用 `sdIcosahedron()`、`sdDodecahedron()`、`sdOctahedron()` 求距离。primitive 数组本身就是“肖像数据”，它不像通用图像算法，而像人工/优化后的光影装置参数。
+
+`trace5()` 做短程 sphere tracing，`trace2()` 则组织路径采样和阴影贡献。它每帧只取较低样本，通过上一帧 Buffer A 累积逐步收敛，Image pass 再按 sample count 归一化，把 RGB 三个中间光照通道合成最终灰度。这里很适合讲 temporal accumulation：单帧的阴影会有噪声，但随着帧数增加，墙面上的肖像才变得柔和稳定。
+
+它的独特亮点是“图像不像图像数据，而像几何布置”。如果要复用这种思路，应该先保留三层关系：墙面材质要足够朴素，primitive 只负责投影轮廓，最终调色把所有复杂度收束成单色肖像。局限也同样明确：换一张人脸不是替换纹理，而是重新求一组遮挡物布局；所以它更适合作为程序艺术/4k 场景的结构参考，而不是通用肖像生成器。

@@ -5,27 +5,27 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 391,
+    "queued_count": 386,
     "p0": 0,
     "p1": 65,
-    "p2": 326
+    "p2": 321
   },
   "counts_by_category": {
-    "complex-technique": 283,
+    "complex-technique": 278,
     "second-pass-reviewed": 208,
-    "multi-pass-feedback": 203,
     "top-200-audit": 200,
-    "preview-capability-gap": 125,
+    "multi-pass-feedback": 199,
+    "preview-capability-gap": 124,
     "media-runtime-audit": 119,
     "missing-media": 73,
-    "interaction-audit": 63,
-    "rights-risk-review": 27,
+    "interaction-audit": 62,
+    "rights-risk-review": 26,
     "preview-or-render-issue": 25
   },
   "counts_by_priority": {
     "P0": 0,
     "P1": 65,
-    "P2": 326
+    "P2": 321
   },
   "queue": [
     {
@@ -4051,104 +4051,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "lt3cz7",
-      "name": "Polyhedral Gears",
-      "zh_subtitle": "Polyhedral Gears 可作为“在球面拓扑上铺设机械...",
-      "author": "Shane",
-      "likes": 143,
-      "sequence": 698,
-      "priority": "P2",
-      "score": 36,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lt3cz7",
-      "document_path": "curation/deep-generated/shaders/lt3cz7-Polyhedral_Gears.md",
-      "local_folder": "assets/love-top-1000/000143-lt3cz7-Polyhedral_Gears",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ts2cWm",
-      "name": "Primitive Portrait",
-      "zh_subtitle": "用少量多面体和路径追踪阴影生成肖像的 executable g...",
-      "author": "yx",
-      "likes": 140,
-      "sequence": 721,
-      "priority": "P2",
-      "score": 36,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ts2cWm",
-      "document_path": "curation/deep-generated/shaders/ts2cWm-Primitive_Portrait.md",
-      "local_folder": "assets/love-top-1000/000140-ts2cWm-Primitive_Portrait",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_texture_input",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "WlSSWV",
       "name": "One Way Trip",
       "zh_subtitle": "太空、星云或天体视觉效果",
@@ -4203,56 +4105,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "fdSGRy",
-      "name": "You Are Here",
-      "zh_subtitle": "程序化沙发静物场景",
-      "author": "tdhooper",
-      "likes": 127,
-      "sequence": 836,
-      "priority": "P2",
-      "score": 36,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/fdSGRy",
-      "document_path": "curation/deep-generated/shaders/fdSGRy-You_Are_Here.md",
-      "local_folder": "assets/love-top-1000/000127-fdSGRy-You_Are_Here",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "XdSGDc",
@@ -4312,108 +4164,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "lslXRj",
-      "name": "Wax (fake subsurface)",
-      "zh_subtitle": "SDF 蜡质材质演示",
-      "author": "TekF",
-      "likes": 123,
-      "sequence": 877,
-      "priority": "P2",
-      "score": 36,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "preview-capability-gap",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lslXRj",
-      "document_path": "curation/deep-generated/shaders/lslXRj-Wax_fake_subsurface_.md",
-      "local_folder": "assets/love-top-1000/000123-lslXRj-Wax_fake_subsurface_",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "cc_by_nc_sa",
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "dlSGWD",
-      "name": "RiverScape",
-      "zh_subtitle": "水体峡湾 progressive path tracer",
-      "author": "XT95",
-      "likes": 119,
-      "sequence": 937,
-      "priority": "P2",
-      "score": 36,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/dlSGWD",
-      "document_path": "curation/deep-generated/shaders/dlSGWD-RiverScape.md",
-      "local_folder": "assets/love-top-1000/000119-dlSGWD-RiverScape",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_path_tracing_accumulation",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "4sjSW1",

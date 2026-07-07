@@ -39,10 +39,10 @@ npm run taxonomy:build
 
 ## Available Topics
 
-- `shader-fundamentals` (591): Shader 基础与坐标系统
+- `shader-fundamentals` (593): Shader 基础与坐标系统
 - `raymarching-sdf` (759): Raymarching / SDF
 - `procedural-noise` (529): Procedural Noise / fBM
-- `fractal-folding` (183): Fractal / Folding
+- `fractal-folding` (184): Fractal / Folding
 - `volumetric-clouds` (406): Volumetric / Clouds / Atmosphere
 - `water-terrain-nature` (259): Water / Terrain / Nature
 - `lighting-materials` (737): Lighting / Materials
@@ -53,7 +53,7 @@ npm run taxonomy:build
 - `patterns-geometry` (414): Patterns / Geometry / Tiling
 - `space-energy` (332): Space / Fire / Energy
 - `audio-sound` (220): Audio / Sound
-- `interaction-game-ui` (357): Interaction / Game / UI
+- `interaction-game-ui` (358): Interaction / Game / UI
 - `texture-media` (756): Texture / Media Sampling
 - `optimization-code-golf` (139): Optimization / Code Golf
 - `visual-composition` (664): Visual Composition / Style

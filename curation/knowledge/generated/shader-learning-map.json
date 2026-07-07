@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:17:38.417Z",
+  "generated_at": "2026-07-07T17:19:56.224Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -97109,6 +97109,7 @@
       "document_path": "curation/deep-generated/shaders/ts2cWm-Primitive_Portrait.md",
       "likes": 140,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
@@ -112950,8 +112951,10 @@
       "document_path": "curation/deep-generated/shaders/fdSGRy-You_Are_Here.md",
       "likes": 127,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
+        "fractal-folding",
         "volumetric-clouds",
         "lighting-materials",
         "path-tracing",
@@ -126926,6 +126929,7 @@
         "path-tracing",
         "postprocessing",
         "multi-pass-feedback",
+        "interaction-game-ui",
         "texture-media",
         "visual-composition"
       ],

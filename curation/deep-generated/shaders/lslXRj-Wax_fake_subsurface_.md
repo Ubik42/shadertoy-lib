@@ -65,3 +65,13 @@ Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance f
 - Generated card: `curation/generated/shaders/lslXRj-Wax_fake_subsurface_.md`
 - Local folder: `assets/love-top-1000/000123-lslXRj-Wax_fake_subsurface_`
 - Thumbnail: `assets/love-top-1000/000123-lslXRj-Wax_fake_subsurface_/thumbnail.jpg`
+
+## 二次复查记录
+
+这篇应放在“半透明材质的廉价近似”章节，和玻璃/透明折射区分开。它不追踪光在物体内部的多次散射，也没有真正的 BSSRDF；它的目标是用 distance field 已经提供的信息，便宜地暗示蜡、软塑料或半透明装饰物的厚度透光。对实时 shader 学习来说，这种 fake subsurface 很实用，因为它把材质效果压进一次表面 shading。
+
+几何本身很简单：`DistanceField()` 组合小球、八面体、cube frame 和底部球体，复杂度主要留给 `Shade()`。`Shade()` 先根据法线方向给环境光，再用 `DistanceField(pos + normal*aoRange)` 得到 AO；两个主光源分别计算 `ndotl`、shadow mask 和 specular。和普通 SDF 光照不同的是，它额外沿光照方向采样距离场：`DistanceField(pos + lightDir * transmissionRange) / transmissionRange`。如果这个采样点显示物体较薄或接近出射，就增加暖色 `subsurface`。
+
+反射部分同样是启发式。代码用 `reflect(ray, normal)` 查天空，再用沿反射方向的距离场采样估计 specular occlusion，避免凹陷处反射过亮；Fresnel 则控制蜡面在边缘处混入更多环境反射。最终材质不是单靠 SSS 成立，而是由暖色透光、弱 Fresnel 反射、噪声控制的高光粗糙度、AO 让阴影不死黑、镜头 flare/暗角共同组成“柔软半透明”的观感。
+
+键盘开关是教学上的亮点：`S` 切 subsurface，`A/R` 切 AO 和 reflection occlusion，`L` 切镜头效果，`D` 切暗场景。手册中可以建议用这些开关做分层截图，展示“没有 SSS 时只是紫色塑料，加上光向厚度后才像蜡”。局限也要明确：`transmissionRange = distance/10.0` 与相机距离相关，不是严格物理厚度；物体尺度、光方向和 SDF 精度变化后，透光强度需要重新调参。

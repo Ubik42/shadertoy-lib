@@ -71,7 +71,7 @@
 - 难度范围：3-5
 - 角色结构：封顶 23，参考 14，核心 9，案例 1
 - 预览能力：完整可预览 34，媒体缺失 7，视觉可预览 6
-- 整理质量：初次深读 47，二次复查 22，二次审计候选 42
+- 整理质量：初次深读 47，二次复查 23，二次审计候选 42
 
 高频辅助技术：
 
@@ -746,7 +746,7 @@ ValleyRace 是一个面向速度感的多 pass 程序场景。它把峡谷地形
 - 深读：[doc](../../../deep-generated/shaders/fdSGRy-You_Are_Here.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、色调映射、Domain Warping、Hash_随机
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1225,7 +1225,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#545 M-O (from Wall-E) / 无贴图 SDF 角色场景、#678 Piano / 用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的硬表面场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#230 Abstract Terrain Objects / 抽象科幻地形装置 shader
+#545 M-O (from Wall-E) / 无贴图 SDF 角色场景、#678 Piano / 用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的硬表面场景、#836 You Are Here / 程序化沙发静物场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
 
 **边界与注意**
 
@@ -1450,7 +1450,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 
 **对照阅读**
 
-#595 Elephant / 复杂的 procedural SDF 象群场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#115 Greek Temple / 程序希腊神庙场景、#101 Tree in the wind / 全程序的风中枫树场景
+#595 Elephant / 复杂的 procedural SDF 象群场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#836 You Are Here / 程序化沙发静物场景、#115 Greek Temple / 程序希腊神庙场景
 
 **边界与注意**
 
@@ -1488,7 +1488,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 
 **对照阅读**
 
-#596 Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader、#726 ValleyRace / 面向速度感的多 pass 程序场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#128 Orbital Megastructure / 用单个 GLSL shader 程序化建模的轨道环形城市
+#596 Infinite City / 用 2D Voronoi 快速生成无限城市等值面的 shader、#726 ValleyRace / 面向速度感的多 pass 程序场景、#836 You Are Here / 程序化沙发静物场景、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader
 
 **边界与注意**
 
@@ -1676,7 +1676,7 @@ Buffer A 负责真正的 raymarch。distfunc 先按 z 轴扭曲坐标，把平�
 
 **对照阅读**
 
-#726 ValleyRace / 面向速度感的多 pass 程序场景、#436 Green Field Diorama / 多 pass 的 stylized SDF diorama、#871 Non-Euclidean world / 以 face traversal 和 portal trans...、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#436 Green Field Diorama / 多 pass 的 stylized SDF diorama、#871 Non-Euclidean world / 以 face traversal 和 portal trans...、#836 You Are Here / 程序化沙发静物场景
 
 **边界与注意**
 

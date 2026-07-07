@@ -87,3 +87,13 @@ Polyhedral Gears 可作为“在球面拓扑上铺设机械细节”的参考。
 - Generated card: `curation/generated/shaders/lt3cz7-Polyhedral_Gears.md`
 - Local folder: `assets/love-top-1000/000143-lt3cz7-Polyhedral_Gears`
 - Thumbnail: `assets/love-top-1000/000143-lt3cz7-Polyhedral_Gears/thumbnail.jpg`
+
+## 二次复查记录
+
+这篇是“复杂程序几何如何组织坐标系”的重样本，教材里不应只说它是齿轮 SDF。真正值得学的是它先用多面体折叠把球面 Goldberg 排布压进少数局部坐标，再在局部坐标里复用齿轮构造函数。换句话说，画面看起来像很多独立机械件，代码上却是“全局拓扑折叠 + 局部重复造型 + 材质 ID”的组合。
+
+`opIcosahedronWithPolarity()` 是关键入口。普通 icosahedron folding 会把点折到一个标准区域，适合做对称图案；但齿轮需要跨边界保持旋转方向和咬合关系，所以这里额外保留 X 方向极性。`R4` 等旋转基把 icosahedron 顶点系转到对偶 dodecahedron/Goldberg 布局中，让大六边形齿轮、五边形齿轮和小六边形齿轮共享一套球面定位逻辑。
+
+几何造型分成 `dist`、`dist2`、`dist3` 三类齿轮距离场。它们都使用极坐标重复来切出齿牙，再叠加内圈、轮辐、圆角和球面裁剪。`map()` 把这些齿轮与外球壳、背景平面合并，并维护 `objID`，后续 shading 按对象类别切金色、银色、暗金属和边缘压暗。这里的对象 ID 很重要：没有它，复杂 SDF 合并后只能得到一个表面，材质会失去结构层次。
+
+渲染层用 `trace()` 做 sphere tracing，`calcNormal(pos, edge, crv, t)` 同时估算法线和边缘量。`edge` 来自距离场二阶变化，最终用于压暗机械接缝；`softShadow()`、`calcAO()`、`envMap()` 和 fBm 旧化纹理负责让金属不显得像纯色塑料。学习时可以把它拆成三步练习：先做一个平面齿轮 SDF，再把齿轮贴到球面单元，最后加入 icosahedron polarity folding 和对象 ID 材质。直接照搬全量源码会被折叠数学和调参量淹没。

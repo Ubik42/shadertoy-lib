@@ -69,3 +69,13 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/dlSGWD-RiverScape.md`
 - Local folder: `assets/love-top-1000/000119-dlSGWD-RiverScape`
 - Thumbnail: `assets/love-top-1000/000119-dlSGWD-RiverScape/thumbnail.jpg`
+
+## 二次复查记录
+
+这篇适合放在“自然场景的 progressive path tracing”章节，和传统实时海面 shader 分开。它不是用一套确定性的海浪 shading 直接出图，而是在 Buffer A 中逐帧累积路径追踪结果：岩壁、水面、天空和太阳可见性都通过随机采样慢慢收敛。单帧噪声是算法属性，不是渲染坏掉；教材里必须把这一点讲清楚。
+
+场景建模分成岩石和水两条距离场。`fractal()` 用 fold 迭代生成岩体骨架，`rock()` 在此基础上叠加切片、displacement 和地面限制，形成峡湾两侧被侵蚀的石壁。`water(p)` 则围绕 y=0 水面加入多层噪声波纹，`map(p)` 取岩石和水面的最小值。这个结构适合说明 path traced 自然场景不一定需要 mesh 资产，复杂形体可以由分形距离场和少量材质规则生成。
+
+材质采样是第二个重点。`sampleRockBRDF()` 默认做 cosine hemisphere 漫反射，但会根据 `moisture(p)` 的结果以一定概率切到镜面反射，模拟潮湿岩面；`sampleWaterBSDF()` 用 Fresnel 在反射和折射之间随机选择，折射路径进入水下后用指数吸收让颜色快速变蓝绿/变暗。路径循环只有 3 次 bounce，却已经覆盖天空、太阳直接光、岩石反射和水体吸收。
+
+Buffer A 的 `mainImage()` 每帧做像素 jitter、景深和路径追踪，然后 `fragColor += texture(iChannel0, fragCoord/iResolution.xy)` 累加上一帧。Image pass 再用 `col / float(iFrame+1)` 平均并做 ACES 输出。手册中可把它和 `Mst3Wr La calanque`、`Buoy`、`Seascape` 放成水体对照：`Seascape` 强调解析海浪和实时镜头，`Buoy` 强调物体/水面交互，`RiverScape` 强调水体 BSDF 和路径累积。它的弱点是材质 ID 用 `map(p) == water(p)` 判断，改造时最好改成显式返回最近材质。

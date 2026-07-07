@@ -84,3 +84,13 @@ You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发�
 - Generated card: `curation/generated/shaders/fdSGRy-You_Are_Here.md`
 - Local folder: `assets/love-top-1000/000127-fdSGRy-You_Are_Here`
 - Thumbnail: `assets/love-top-1000/000127-fdSGRy-You_Are_Here/thumbnail.jpg`
+
+## 二次复查记录
+
+这篇是“程序化静物场景”章节的好样本，重点不是单个算法，而是许多小型建模技巧如何拼成一个有叙事感的画面。云中平台、橙色沙发、木地板和 path traced 软光都围绕固定构图服务；它适合教读者从 SDF primitive 逐步搭出具体物件，而不是只停留在抽象球体、盒子和分形体。
+
+`fSofa()` 是最值得拆解的部分。扶手从 half capsule 和 smooth min/max 开始，用 `abs(p.x)` 做左右镜像，再用三重 sine 调制边缘半径和表面 fade，制造布料皱褶。坐垫用 box/capsule 类距离场、反射平面和 seam 距离切出两块 cushion，再用局部坐标里的高频 sine warp 做布纹、坐压痕和边缘皱褶。这里的技巧不是“有一个沙发函数”这么简单，而是 SDF 布尔操作、局部坐标、材质 fade 参数一起工作。
+
+`shadeModel()` 把建模结果转成材质。木平台按 floorboard 网格切分，用 hash 给每块板不同扰动，再用同心距离和 sine 扭曲模拟木纹；沙发材质则使用 `fSofa()` 返回的颜色和 fade，让几何皱褶和颜色变化对齐。天空部分 `skyTex()` / `scatterclouds()` 用 hex/Voronoi 布局和多层 `swirl()` 扭曲云团，形成风格化卷云，而不是普通 fBm 云雾。
+
+渲染上，`draw()` 做短路径追踪和 buffer accumulation：每次命中后根据材质选择漫反射或粗糙反射，对太阳方向做 cone sample 并用 `march()` 检查遮挡，最后由 Image pass 做 ACES/gamma。手册中应把它作为“固定构图程序资产”的案例：它不追求可任意旋转的通用沙发模型，而是把镜头、材质和采样都调到一张成片上。学习者复刻时应先搭大体块，再加 seam/皱褶/木纹，最后才调 path tracing 和色彩。

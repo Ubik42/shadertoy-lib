@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 591
+        "count": 593
       },
       {
         "id": "raymarching-sdf",
@@ -432,7 +432,7 @@
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 183
+        "count": 184
       },
       {
         "id": "volumetric-clouds",
@@ -487,7 +487,7 @@
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 357
+        "count": 358
       },
       {
         "id": "texture-media",

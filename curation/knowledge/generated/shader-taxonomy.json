@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T17:17:37.705Z",
+  "generated_at": "2026-07-07T17:19:55.556Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -63245,6 +63245,7 @@
           "hash|random|rand (|随机"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
@@ -73844,8 +73845,10 @@
           "temporal|accumulat|reproject|iFrame|时间累积"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
+          "fractal-folding",
           "volumetric-clouds",
           "lighting-materials",
           "path-tracing",
@@ -83229,6 +83232,7 @@
           "path-tracing",
           "postprocessing",
           "multi-pass-feedback",
+          "interaction-game-ui",
           "texture-media",
           "visual-composition"
         ],

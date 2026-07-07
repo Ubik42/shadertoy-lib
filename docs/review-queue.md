@@ -5,10 +5,10 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Queued records: 391
+- Queued records: 386
 - P0: 0
 - P1: 65
-- P2: 326
+- P2: 321
 
 ## Priority Counts
 
@@ -16,21 +16,21 @@ Source index: `curation/knowledge/generated/shader-index.json`
 |---|---:|
 | P0 | 0 |
 | P1 | 65 |
-| P2 | 326 |
+| P2 | 321 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| complex-technique | 283 |
+| complex-technique | 278 |
 | second-pass-reviewed | 208 |
-| multi-pass-feedback | 203 |
 | top-200-audit | 200 |
-| preview-capability-gap | 125 |
+| multi-pass-feedback | 199 |
+| preview-capability-gap | 124 |
 | media-runtime-audit | 119 |
 | missing-media | 73 |
-| interaction-audit | 63 |
-| rights-risk-review | 27 |
+| interaction-audit | 62 |
+| rights-risk-review | 26 |
 | preview-or-render-issue | 25 |
 
 ## Top Queue
@@ -107,15 +107,15 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P2 | 36 | [[SH16B] Speed Drive 80<br>复古未来高速驾驶 demo shader](../curation/deep-generated/shaders/4ldGz4-_SH16B_Speed_Drive_80.md) | 4ldGz4 | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 36 | [Blueprint of the Architekt<br>音乐驱动的蓝图风 raymarch](../curation/deep-generated/shaders/4tySDW-Blueprint_of_the_Architekt.md) | 4tySDW | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 36 | [Warp speed<br>极简的 warp speed shader](../curation/deep-generated/shaders/Msl3WH-Warp_speed.md) | Msl3WH | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
-| P2 | 36 | [Polyhedral Gears<br>Polyhedral Gears 可作为“在球面拓扑上铺设机械...](../curation/deep-generated/shaders/lt3cz7-Polyhedral_Gears.md) | lt3cz7 | complex-technique, multi-pass-feedback | Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| P2 | 36 | [Primitive Portrait<br>用少量多面体和路径追踪阴影生成肖像的 executable g...](../curation/deep-generated/shaders/ts2cWm-Primitive_Portrait.md) | ts2cWm | complex-technique, multi-pass-feedback | Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 36 | [One Way Trip<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/WlSSWV-One_Way_Trip.md) | WlSSWV | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
-| P2 | 36 | [You Are Here<br>程序化沙发静物场景](../curation/deep-generated/shaders/fdSGRy-You_Are_Here.md) | fdSGRy | complex-technique, multi-pass-feedback | Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 36 | [Rainy London<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/XdSGDc-Rainy_London.md) | XdSGDc | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
-| P2 | 36 | [Wax (fake subsurface)<br>SDF 蜡质材质演示](../curation/deep-generated/shaders/lslXRj-Wax_fake_subsurface_.md) | lslXRj | complex-technique, interaction-audit, preview-capability-gap, rights-risk-review | Preview capability is visual-only.<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Uses keyboard interaction; default screenshot may not cover full behavior. |
-| P2 | 36 | [RiverScape<br>水体峡湾 progressive path tracer](../curation/deep-generated/shaders/dlSGWD-RiverScape.md) | dlSGWD | complex-technique, multi-pass-feedback | Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 34 | [Remnant X<br>带音乐的分形机械飞行场景](../curation/deep-generated/shaders/4sjSW1-Remnant_X.md) | 4sjSW1 | media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 80).<br>Contains sound pass; needs audio render/listening sample. |
 | P2 | 34 | [sound - acid jam<br>完整的 Shadertoy Sound pass acid t...](../curation/deep-generated/shaders/ldfSW2-sound_-_acid_jam.md) | ldfSW2 | media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 129).<br>Contains sound pass; needs audio render/listening sample. |
 | P2 | 34 | [Sphere Gears<br>高度优化的球面齿轮 SDF shader](../curation/deep-generated/shaders/tt2XzG-Sphere_Gears.md) | tt2XzG | media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 159).<br>Contains sound pass; needs audio render/listening sample. |
-| ... | ... | ... | ... | ... | 311 more in JSON report |
+| P2 | 34 | [Bidirectional Laser Tracer<br>带相机控制的双向激光路径追踪 shader](../curation/deep-generated/shaders/7tjSDh-Bidirectional_Laser_Tracer.md) | 7tjSDh | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
+| P2 | 34 | [Star Nursery<br>基于 IQ Clouds 的星云育星区 shader](../curation/deep-generated/shaders/XsfGzH-Star_Nursery.md) | XsfGzH | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P2 | 34 | [Surfer Boy<br>为固定镜头精心建模的多 pass SDF 卡通人物场景](../curation/deep-generated/shaders/ldd3DX-Surfer_Boy.md) | ldd3DX | complex-technique, multi-pass-feedback, rights-risk-review | Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes.<br>Rights/status flags require reuse caution. |
+| P2 | 34 | [Spectral Path Tracer Test<br>Shadertoy 上的光谱路径追踪实验](../curation/deep-generated/shaders/4s3cRr-Spectral_Path_Tracer_Test.md) | 4s3cRr | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs second-pass explanation.<br>Multi-pass feedback or two-plus buffer passes. |
+| P2 | 34 | [[SH18] BabyToy<br>胎儿羊膜 SDF 有机体 shader](../curation/deep-generated/shaders/lldyWn-_SH18_BabyToy.md) | lldyWn | media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, rights-risk-review, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
+| ... | ... | ... | ... | ... | 306 more in JSON report |
 
