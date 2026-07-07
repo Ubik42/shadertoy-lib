@@ -27,12 +27,46 @@
 
 先把 shader 拆成模块，再看作者如何压缩表达、安排镜头、隐藏瑕疵和组织完整效果。
 
+## 导学路线
+
+### 先读代表案例
+
+优先从这些条目进入本章。它们要么已经深读，要么在当前章节里优先级最高，适合建立本章的基本判断。
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We... | 已深读，可直接学习（reviewed_visual_and_code） | 一个在 Shadertoy 中重建 Quake 起始区的完整 WebGL2 shader 工程。它没有传统贴图资源，而是在多个 buffer 中生成纹理、序列化地图、处理输入/碰撞、烘焙 lightmap、ray trace brush … | [doc](../../../deep-generated/shaders/lsKfWd-Quake_Introduction.md) |
+| #280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个复古未来高速驾驶 demo shader。它用大量 SDF 函数组合汽车、道路、隧道、灯杆、建筑和仪表盘，以时间驱动场景段落，再通过体积雾、bloom、径向模糊和色散合成 80 年代霓虹高速感。 | [doc](../../../deep-generated/shaders/4ldGz4-_SH16B_Speed_Drive_80.md) |
+| #375 E1M1 - Hangar / 用 GLSL 复刻 Doom E1M1 起始房间的 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个用 GLSL 复刻 Doom E1M1 起始房间的 shader。它把关卡拆成 sector、墙面、地板、sprite 和相机控制，并额外用 sound pass 合成音乐，适合作为“在片元着色器里重建老游戏场景和交互”的复杂案例。 | [doc](../../../deep-generated/shaders/lsSXzD-E1M1_-_Hangar.md) |
+| #471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个时间轴驱动的程序化科幻短片 shader。它用 SDF 建模无人机，用 cue 系统编排飞入、威胁、扫描和飞离镜头，并用多层 stack raymarch 处理复杂金属外壳与发光部件。 | [doc](../../../deep-generated/shaders/XtfXDN-_SIG15_Oblivion.md) |
+| #534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻 | 已深读，可直接学习（reviewed_visual_and_code） | 一个 ShaderToy 版 Unreal 1998 intro 复刻。它把城堡关卡 brush 转成大规模 SDF/CSG，配合程序化砖墙、旗帜、火焰、云层和手写飞行镜头，重建复古游戏开场。 | [doc](../../../deep-generated/shaders/ls2SDD-Unreal_Intro.md) |
+| #593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器 | 已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa） | 一个音画同步的 ZX Spectrum loader 模拟器。Image pass 用压缩字体和字符流重建装载画面、滚动文字、编辑器和 CRT 后处理；Sound pass 用三通道 AY 芯片模型合成复古音乐。 | [doc](../../../deep-generated/shaders/XlBGz3-SHTOY128.md) |
+| #631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader | 已深读，可直接学习（reviewed_visual_and_code_sound_limited） | Fight Club 结尾音画场景 shader。它把室内 SDF、窗外 2D 城市、程序爆炸、人物剪影、字幕、画面震动和程序音轨组合在一个时间轴里，形成完整电影片段式 shader。 | [doc](../../../deep-generated/shaders/ltlXzl-_SIG15_Fight_Club_End_Scene.md) |
+| #699 20240331_Brainfiller / 20240331_Brainfiller 更适合归档为“程序化... | 已深读，可直接学习（reviewed_visual_and_code_sound_limited） | 20240331_Brainfiller 更适合归档为“程序化 demo scene / 4k intro 级 shader”。复刻时应先复用 cell traversal + 随机材质生成 + 单 buffer accumulation… | [doc](../../../deep-generated/shaders/lctGRB-20240331_Brainfiller.md) |
+
+### 横向比较顺序
+
+- 音频、鼠标、键盘与交互控制：4 个。先读 #593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#526 Terminator / 图像压缩和 FM 音乐合成组合 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- Shader 内应用、小游戏、GUI 与文字系统：3 个。先读 #144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#375 E1M1 - Hangar / 用 GLSL 复刻 Doom E1M1 起始房间的 shader、#52 [SIG15] Mario World 1-1 / 完整的单 shader NES Mario 1-1 复刻，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 大型场景组织、材质 ID、模块化与镜头：3 个。先读 #280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- PBR、BRDF、粗糙度与金属度：1 个。先读 #699 20240331_Brainfiller / 20240331_Brainfiller 更适合归档为“程序化...，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- SDF 基元、布尔组合与 Raymarching：1 个。先读 #901 The Exorcist / 以程序几何为核心的三维 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+
+### 下一批补写重点
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #901 The Exorcist / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | The Exorcist 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、… | [doc](../../../deep-generated/shaders/ftGSDV-The_Exorcist.md) |
+
+本章学习目标：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
+
 ## 本章技术分布
 
 - Shader 数量：12
 - 难度范围：4-5
 - 角色结构：封顶 9，参考 3
 - 预览能力：完整可预览 10，媒体缺失 1，视觉可预览 1
+- 整理质量：已深读 11，结构化草稿 1，其他生成/未知 0
 
 高频辅助技术：
 
@@ -57,7 +91,7 @@
 
 ### 音频、鼠标、键盘与交互控制（4）
 
-共同技术：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。主要共享 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/音视频与输入/Sound Pass 合成声音、技术实现/运行能力/可完整预览。
+合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/音视频与输入/Sound Pass 合成声音、技术实现/运行能力/可完整预览。 本章目标仍然是：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -68,7 +102,7 @@
 
 ### Shader 内应用、小游戏、GUI 与文字系统（3）
 
-共同技术：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。主要共享 技术实现/后处理/抗锯齿、技术实现/后处理/CRT_Glitch_扫描线、技术实现/几何生成/SDF_Raymarching。
+合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/后处理/抗锯齿、技术实现/后处理/CRT_Glitch_扫描线、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -78,7 +112,7 @@
 
 ### 大型场景组织、材质 ID、模块化与镜头（3）
 
-共同技术：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/音视频与输入/纹理采样。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/音视频与输入/纹理采样。 本章目标仍然是：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -94,16 +128,17 @@
 - 深读：[doc](../../../deep-generated/shaders/lsKfWd-Quake_Introduction.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、2D SDF 图形、键盘、鼠标、纹理采样
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 12，texture 3，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-一个在 Shadertoy 中重建 Quake 起始区的完整 WebGL2 shader 工程。它没有传统贴图资源，而是在多个 buffer 中生成纹理、序列化地图、处理输入/碰撞、烘焙 lightmap、ray trace brush 几何、ray march 实体与粒子，最后用 Image pass 合成控制台、HUD、运动模糊和 CRT 风格的第一人…
+一个在 Shadertoy 中重建 Quake 起始区的完整 WebGL2 shader 工程。它没有传统贴图资源，而是在多个 buffer 中生成纹理、序列化地图、处理输入/碰撞、烘焙 lightmap、ray trace brush 几何、ray march 实体与粒子，最后用 Image pass 合成控制台、HUD、运动模糊和 CRT 风格的第一人称画面。
 
 **做法拆解**
 
-这是本批体量最大的 shader，实际上是一个 textureless Quake 场景/小游戏引擎。Common 定义全局配置、FOV/投影、TAA jitter、材质标志、纹理/atlas、gamma、地图常量和各种编码工具。Buffer A 是持久状态处理：程序纹理生成、mipmap、键盘/鼠标输入、玩家物理、碰撞、地图数据序列化、性能统计和菜单状态；slide_move 等函数实现类似 Quake 的滑动碰撞和地面判断。 Buffer B 负责地图和 lightmap 渲染：用 brush plane 数据重建世界几何，对轴对齐/非轴 brush 做 ray tracing，对实体做 ray marching，并输出 GBuffer/lightmap 信息。Buffer C 做 lightmap accumulation/postprocess、UI texture 和 font glyph baking。Buffer D 做 UV/纹理映射、粒子、火球轨迹、传送门、体积光柱、demo 阶段和 GBuffer debug。Image pass 最终 present scene，叠加 motion blur、pain…
+这是本批体量最大的 shader，实际上是一个 textureless Quake 场景/小游戏引擎。Common 定义全局配置、FOV/投影、TAA jitter、材质标志、纹理/atlas、gamma、地图常量和各种编码工具。Buffer A 是持久状态处理：程序纹理生成、mipmap、键盘/鼠标输入、玩家物理、碰撞、地图数据序列化、性能统计和菜单状态；slide_move 等函数实现类似 Quake 的滑动碰撞和地面判断。 Buffer B 负责地图和 lightmap 渲染：用 brush plane 数据重建世界几何，对轴对齐/非轴 brush 做 ray tracing，对实体做 ray marching，并输出 GBuffer/lightmap 信息。Buffer C 做 lightmap accumulation/postprocess、UI texture 和 font glyph baking。Buffer D 做 UV/纹理映射、粒子、火球轨迹、传送门、体积光柱、demo 阶段和 GBuffer debug。Image pass 最终 present scene，叠加 motion blur、pain blend、技能提示、HUD、性能图、菜单、控制台、颜色校正和 CRT 效果。
 
 **独特亮点**
 
@@ -131,6 +166,7 @@
 - 深读：[doc](../../../deep-generated/shaders/4ldGz4-_SH16B_Speed_Drive_80.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、火焰、极光、闪电、等离子与能量线、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 2，image 1；input buffer 2，musicstream 1，texture 1；预览 媒体缺失
 
@@ -168,6 +204,7 @@ Buffer A 是超过千行的主场景 tracing。它定义了大量 SDF 基元和�
 - 深读：[doc](../../../deep-generated/shaders/lsSXzD-E1M1_-_Hangar.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、音频、鼠标、键盘与交互控制、相机射线与解析几何求交、SDF_Raymarching、鼠标、音乐 FFT、Sound Pass 合成声音、抗锯齿
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -205,6 +242,7 @@ Buffer A 是超过千行的主场景 tracing。它定义了大量 SDF 基元和�
 - 深读：[doc](../../../deep-generated/shaders/XtfXDN-_SIG15_Oblivion.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Cubemap、音乐 FFT、Sound Pass 合成声音、纹理采样
 - Pass/Input：pass image 1，sound 1；input texture 5，cubemap 1；预览 完整可预览
 
@@ -242,6 +280,7 @@ Image pass 加 Sound pass。Image 代码用 cueINCLOUDS、cueFLYIN、cueFRONTOF�
 - 深读：[doc](../../../deep-generated/shaders/ls2SDD-Unreal_Intro.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、视频输入、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -251,7 +290,7 @@ Image pass 加 Sound pass。Image 代码用 cueINCLOUDS、cueFLYIN、cueFRONTOF�
 
 **做法拆解**
 
-单 Image pass，外加一张噪声纹理输入。作者注释说明它复刻 Unreal 1998 intro，几何来自 Unreal level brush 的转换，大部分是 cuboid、CSG 和平面裁剪。 材质侧先定义一组程序化纹理：smoothNoise2 从 iChannel0 取噪声，flagTexture 生成飘动红旗，brickt/brickt2/brickt3 生成不同砖块图案，tex_Roof/tex_wrck/tex_wmbrrw/tex_nfloor6/tex_wmcs 分别处理屋顶、岩石、墙面和地面等材质。 几何侧以 cuboid(p,a,b) 为基础。smallerTower0/smallerTower、tower0/tower 把多个 cuboid 和裁剪平面组合成塔楼。scene 是大段自动生成的 CSG 结构，混合了墙体、楼板、塔、洞口和远处限制平面；sceneMaterial 根据位置和距离判断材质 id。 cameraPoint(t,pos,rot) 手工定义约 29 秒循环路径，用多段 smoothstep 控制位置和角度变化，模拟原 intro 的飞行镜头。主函数根据时间取得相机姿态，构…
+单 Image pass，外加一张噪声纹理输入。作者注释说明它复刻 Unreal 1998 intro，几何来自 Unreal level brush 的转换，大部分是 cuboid、CSG 和平面裁剪。 材质侧先定义一组程序化纹理：smoothNoise2 从 iChannel0 取噪声，flagTexture 生成飘动红旗，brickt/brickt2/brickt3 生成不同砖块图案，tex_Roof/tex_wrck/tex_wmbrrw/tex_nfloor6/tex_wmcs 分别处理屋顶、岩石、墙面和地面等材质。 几何侧以 cuboid(p,a,b) 为基础。smallerTower0/smallerTower、tower0/tower 把多个 cuboid 和裁剪平面组合成塔楼。scene 是大段自动生成的 CSG 结构，混合了墙体、楼板、塔、洞口和远处限制平面；sceneMaterial 根据位置和距离判断材质 id。 cameraPoint(t,pos,rot) 手工定义约 29 秒循环路径，用多段 smoothstep 控制位置和角度变化，模拟原 intro 的飞行镜头。主函数根据时间取得相机姿态，构造 ray 后从 t=70 开始 march，最多 130 步。 命中后通过邻近距离差估计表面方向和材质坡度，再按材质采样对应程序化纹理。光照包含 AO、硬编码主光、阴影、雾、天空云层 fallback、旗帜平面、火把 flame 和反射亮斑。最终画面不是单纯 SDF demo，而是把大量关卡 brush、纹理函数和镜头脚本合成成完整怀旧场景。
 
 **独特亮点**
 
@@ -278,6 +317,7 @@ Image pass 加 Sound pass。Image 代码用 cueINCLOUDS、cueFLYIN、cueFRONTOF�
 - 深读：[doc](../../../deep-generated/shaders/XlBGz3-SHTOY128.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 参考，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：音频、鼠标、键盘与交互控制、Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体、音乐 FFT、Sound Pass 合成声音、CRT_Glitch_扫描线、色调映射、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -287,7 +327,7 @@ Image pass 加 Sound pass。Image 代码用 cueINCLOUDS、cueFLYIN、cueFRONTOF�
 
 **做法拆解**
 
-Image pass 是完整的 256x192 ZX Spectrum 屏幕模拟。顶部大量 fnt* 常量存系统字体位图，ch* 常量压缩滚动文字。fetchChrBitmap、fetchRunningChar 和 fetchBit 负责从浮点常量里解码字符，再按 8x8 像素格画到 Spectrum 坐标系。 主函数按时间切阶段：开头做 memory check，1 到 59 秒显示 loader，59.3 秒后切到 editor。loader 阶段分别画 ANDSOFT、PRESENTS、SHADERTOY、128K、地区/loader 文本和滚动消息；中间还用噪声生成蓝色装载波形。editor 阶段切成类似 BASIC 编辑器的界面和彩虹条。 颜色使用 Spectrum 的 16 色属性模型：getColor 根据 ink/paper index 返回暗/亮颜色。后处理部分再加 CRT 子像素 mask、轻微波动、暗角和 gamma，使像素文字不像裸色块。 Sound pass 是 AY-3-8910/AY-3-8912/YM2149 芯片模拟。三个通道分别用 pattern/subpattern 宏写音符序列，or…
+Image pass 是完整的 256x192 ZX Spectrum 屏幕模拟。顶部大量 fnt* 常量存系统字体位图，ch* 常量压缩滚动文字。fetchChrBitmap、fetchRunningChar 和 fetchBit 负责从浮点常量里解码字符，再按 8x8 像素格画到 Spectrum 坐标系。 主函数按时间切阶段：开头做 memory check，1 到 59 秒显示 loader，59.3 秒后切到 editor。loader 阶段分别画 ANDSOFT、PRESENTS、SHADERTOY、128K、地区/loader 文本和滚动消息；中间还用噪声生成蓝色装载波形。editor 阶段切成类似 BASIC 编辑器的界面和彩虹条。 颜色使用 Spectrum 的 16 色属性模型：getColor 根据 ink/paper index 返回暗/亮颜色。后处理部分再加 CRT 子像素 mask、轻微波动、暗角和 gamma，使像素文字不像裸色块。 Sound pass 是 AY-3-8910/AY-3-8912/YM2149 芯片模拟。三个通道分别用 pattern/subpattern 宏写音符序列，ornament 做琶音/装饰音，synthAY 做带 bandlimit 的方波/噪声混合，最后按左右声道权重混出 chiptune。
 
 **独特亮点**
 
@@ -315,6 +355,7 @@ Image pass 是完整的 256x192 ZX Spectrum 屏幕模拟。顶部大量 fnt* 常
 - 深读：[doc](../../../deep-generated/shaders/ltlXzl-_SIG15_Fight_Club_End_Scene.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sound_limited）
 - 技术标签：音频、鼠标、键盘与交互控制、大型场景组织、材质 ID、模块化与镜头、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样、视频输入
 - Pass/Input：pass image 1，sound 1；input texture 5；预览 完整可预览
 
@@ -324,7 +365,7 @@ Fight Club 结尾音画场景 shader。它把室内 SDF、窗外 2D 城市、程
 
 **做法拆解**
 
-Image pass 开头用宏开关组织模块：ROOM、CITY、EXPLOSIONS、PARTICLES、FLASH_AND_SHAKE、SILHOUETTES、TEXT、BACK、POST。室内部分是 SDF raymarch，scene 用 box SDF 组合地板、柱子、窗框、墙体、天花和室内家具，normal 做差分法线，colorize 用混凝土/窗框/室内材质和纹理噪声上色。 窗外不是 3D 城市，而是大量 2D band/shape 函数组合：city 画建筑和闪烁窗户，explosions 根据时间轴分段触发不同建筑区域的爆炸，explosion 用多张噪声纹理叠加火球、烟尘、粒子和核心亮度。silhouettes 用一组 rounded-rect、椭圆和噪声边界构造 Jack 和 Marla 的黑色剪影，并随时间做轻微姿态变化。 mainImage 先 raymarch 室内；如果没有命中房间几何，就进入窗外背景、城市、爆炸和粒子层。然后叠加人物剪影、闪光/抖动、文字字幕和最终调色 gamma。时间变量 eStart、wtcStart 控制台词、音乐、爆炸和画面震动节奏。 Sound pass 由 srt…
+Image pass 开头用宏开关组织模块：ROOM、CITY、EXPLOSIONS、PARTICLES、FLASH_AND_SHAKE、SILHOUETTES、TEXT、BACK、POST。室内部分是 SDF raymarch，scene 用 box SDF 组合地板、柱子、窗框、墙体、天花和室内家具，normal 做差分法线，colorize 用混凝土/窗框/室内材质和纹理噪声上色。 窗外不是 3D 城市，而是大量 2D band/shape 函数组合：city 画建筑和闪烁窗户，explosions 根据时间轴分段触发不同建筑区域的爆炸，explosion 用多张噪声纹理叠加火球、烟尘、粒子和核心亮度。silhouettes 用一组 rounded-rect、椭圆和噪声边界构造 Jack 和 Marla 的黑色剪影，并随时间做轻微姿态变化。 mainImage 先 raymarch 室内；如果没有命中房间几何，就进入窗外背景、城市、爆炸和粒子层。然后叠加人物剪影、闪光/抖动、文字字幕和最终调色 gamma。时间变量 eStart、wtcStart 控制台词、音乐、爆炸和画面震动节奏。 Sound pass 由 srtuss 编写，mainSound 合成爆炸序列、吉他式 riff、低频 sub 和 echo channel。爆炸声由噪声采样、ADSR 包络、pitch、pan、重复延迟和随机 variation 组成；音乐部分用音高到频率、谐波叠加、echo 和 sub bass 生成。
 
 **独特亮点**
 
@@ -352,16 +393,17 @@ Image pass 开头用宏开关组织模块：ROOM、CITY、EXPLOSIONS、PARTICLES
 - 深读：[doc](../../../deep-generated/shaders/lctGRB-20240331_Brainfiller.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sound_limited）
 - 技术标签：PBR、BRDF、粗糙度与金属度、音频、鼠标、键盘与交互控制、多 Pass 管线、反馈 Buffer 与时间累积、体素、网格遍历与离散空间、解析几何求交、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音
 - Pass/Input：pass buffer 1，image 1，sound 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
 
-20240331_Brainfiller 更适合归档为“程序化 demo scene / 4k intro 级 shader”。复刻时应先复用 cell traversal + 随机材质生成 + 单 buffer accumulation，而不是从普通 raymarch 场景入手。声音部分可作为 Shadertoy mainSound 结构参考，尤其是按 …
+20240331_Brainfiller 更适合归档为“程序化 demo scene / 4k intro 级 shader”。复刻时应先复用 cell traversal + 随机材质生成 + 单 buffer accumulation，而不是从普通 raymarch 场景入手。声音部分可作为 Shadertoy mainSound 结构参考，尤其是按 beat 分层打开乐器和滤波器的写法。
 
 **做法拆解**
 
-代码结构是 path-traced accumulation buffer + passthrough image + procedural sound，复杂度为 high。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：789 - GLSL 字节数：23575 - 主要函数名：cheapFilterSaw, cheapnoise, cis, cyclicNoise, hash3f, isectBox, isectSphere, ladderLPF, mainImage, mainSound, orthBas, quant, rotate2D, shotgun, swing, twoPoleHPF,…
+代码结构是 path-traced accumulation buffer + passthrough image + procedural sound，复杂度为 high。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：789 - GLSL 字节数：23575 - 主要函数名：cheapFilterSaw, cheapnoise, cis, cyclicNoise, hash3f, isectBox, isectSphere, ladderLPF, mainImage, mainSound, orthBas, quant, rotate2D, shotgun, swing, twoPoleHPF, unswing - bufferReads: 0 - textureSamples: 2 - loops: 7 - noiseMentions: 1 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 4 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Input…
 
 **独特亮点**
 
@@ -389,6 +431,7 @@ Image pass 开头用宏开关组织模块：ROOM、CITY、EXPLOSIONS、PARTICLES
 - 深读：[doc](../../../deep-generated/shaders/MdSXzG-Terminator.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 参考，优先级 93
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sound_limited）
 - 技术标签：音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、音乐 FFT、Sound Pass 合成声音、纹理采样、CRT_Glitch_扫描线、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1，sound 1；input texture 2；预览 完整可预览
 
@@ -398,7 +441,7 @@ Image pass 开头用宏开关组织模块：ROOM、CITY、EXPLOSIONS、PARTICLES
 
 **做法拆解**
 
-Image pass 的重点是样本块图像压缩/合成。decodeBlock(bits) 从一个浮点数中解析 27 bit 数据：指数和尾数组合出 block 的 x/y 坐标以及亮度系数。decodeImage(uv) 把目标图像划成 20x20 block，宏 IMAGE_BEGIN/X/N 展开一大段压缩浮点常量，marchBlock 和 marchBlock4 在当前像素附近维护最多 4 个相邻 block 的 queue。 开启 DO_DEBLOCKING 时，代码会检测当前像素是否靠近 block 边缘，并用相邻 block 的采样坐标做平滑混合，减少块状断裂。每个 block 从 iChannel0 原图/纹理中取一小块 10x10 样本，再乘以解码出的 luma 系数，最终合成灰度肖像。 主函数再用 noise texture 做磁带横向扭曲、非对称偏移、左右冷暖色调、阴影细节、红眼发光、眼部高光、蓝色 tape distortion 和 CRT flicker。rhythm_pat 与 BPM/STEP 同步，让亮度随节奏变化。 Sound pass 则是完整 FM 合成。它定义 rhythm/lead/p…
+Image pass 的重点是样本块图像压缩/合成。decodeBlock(bits) 从一个浮点数中解析 27 bit 数据：指数和尾数组合出 block 的 x/y 坐标以及亮度系数。decodeImage(uv) 把目标图像划成 20x20 block，宏 IMAGE_BEGIN/X/N 展开一大段压缩浮点常量，marchBlock 和 marchBlock4 在当前像素附近维护最多 4 个相邻 block 的 queue。 开启 DO_DEBLOCKING 时，代码会检测当前像素是否靠近 block 边缘，并用相邻 block 的采样坐标做平滑混合，减少块状断裂。每个 block 从 iChannel0 原图/纹理中取一小块 10x10 样本，再乘以解码出的 luma 系数，最终合成灰度肖像。 主函数再用 noise texture 做磁带横向扭曲、非对称偏移、左右冷暖色调、阴影细节、红眼发光、眼部高光、蓝色 tape distortion 和 CRT flicker。rhythm_pat 与 BPM/STEP 同步，让亮度随节奏变化。 Sound pass 则是完整 FM 合成。它定义 rhythm/lead/pad pattern，note2Freq、env_ad、unison 宏和多种 waveform；乐器包括 pad、bass、lead、drum、snare、bell。synthWave 按 pattern 混音，mainSound 叠加 delay、fade in/out、master volume，复现 Terminator 主题动机。
 
 **独特亮点**
 
@@ -425,6 +468,7 @@ Image pass 的重点是样本块图像压缩/合成。decodeBlock(bits) 从一�
 - 深读：[doc](../../../deep-generated/shaders/XtlSD7-_SIG15_Mario_World_1-1.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、音乐 FFT、Sound Pass 合成声音、纹理采样、视频输入
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -462,6 +506,7 @@ Image pass 超过 1400 行，Sound pass 431 行。视觉部分用 SPRITE_DEC 宏
 - 深读：[doc](../../../deep-generated/shaders/4sSSWz-starDust.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：4 / 封顶，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：音频、鼠标、键盘与交互控制、性能、压缩表达、Code Golf 与 Demoscene 技巧、解析几何求交、SDF_Raymarching、Sound Pass 合成声音、Value_Perlin_Simplex 噪声、依赖音频、可完整预览
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -499,16 +544,17 @@ intro 类 shader 应把视觉、logo 和声音一起分析，而不是只看静�
 - 深读：[doc](../../../deep-generated/shaders/ftGSDV-The_Exorcist.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：4 / 参考，优先级 90
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-The Exorcist 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它基本依靠 GLS…
+The Exorcist 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 N、aof、beam、box、box2d 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation。 - GLSL 行数：395 - GLSL 字节数：10398 - 主要函数名：N, aof, beam, box, box2d, cap, cyl, fbm, h21, h31, lights, mainImage, max2, max3, n21, n31, puddle, rayDir, scene, shadow, smin, toWorld, tor - bufferReads: …
+代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation。 - GLSL 行数：395 - GLSL 字节数：10398 - 主要函数名：N, aof, beam, box, box2d, cap, cyl, fbm, h21, h31, lights, mainImage, max2, max3, n21, n31, puddle, rayDir, scene, shadow, smin, toWorld, tor - bufferReads: 0 - textureSamples: 0 - loops: 8 - noiseMentions: 3 - raymarchMentions: 2 - sdfMentions: 9 - lightingMentions: 5 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 N、aof、beam、box、b…
 
 **独特亮点**
 
@@ -529,3 +575,7 @@ The Exorcist 是一个以程序几何为核心的三维 shader。代码结构属
 - 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000121-ftGSDV-The_Exorcist/thumbnail.jpg
+
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 N、aof、beam、box、box2d、cap 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/分形_空间折叠 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。

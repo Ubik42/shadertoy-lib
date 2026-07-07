@@ -27,12 +27,51 @@
 
 先找 ray setup 和求交函数，再看 `map` 或 traversal 如何返回距离/材质。读几何类 shader 时，把空间变换画出来比逐行抄公式更重要。
 
+## 导学路线
+
+### 先读代表案例
+
+优先从这些条目进入本章。它们要么已经深读，要么在当前章节里优先级最高，适合建立本章的基本判断。
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim... | 已深读，可直接学习（reviewed_visual_and_code_restricted） | Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样本。它通过解析导数追踪幂迭代的距离估计，用包围球裁剪 raymarch 区间，再用 orbit trap、软阴… | [doc](../../../deep-generated/shaders/ltfSWn-Mandelbulb_-_derivative.md) |
+| #750 Menger Sponge / 标准、清晰、可复用的 Menger Sponge raymar... | 已深读，可直接学习（reviewed_visual_and_code_menger_sponge_mit） | 一个标准、清晰、可复用的 Menger Sponge raymarch 参考。它把“外包盒裁剪”“递归距离场”“材质层级返回值”“阴影二次 march”都写得比较干净，适合作为分形 SDF 的基础模板。 | [doc](../../../deep-generated/shaders/4sX3Rn-Menger_Sponge.md) |
+| #564 Alexander horned sphere zoom / 递归拓扑几何的无限缩放 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个递归拓扑几何的无限缩放 shader。它用 bit stack 表示当前递归分支，在左右子球和父空间之间变换射线，命中局部管状 SDF 后按递归深度着色，并在后处理加入雾与边缘描线。 | [doc](../../../deep-generated/shaders/ttyGzW-Alexander_horned_sphere_zoom.md) |
+| #565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s... | 已深读，可直接学习（reviewed_visual_and_code_restricted） | 一个带时间重投影的四元数 Julia path tracing shader。它用 z^3+c 迭代和导数传播得到分形距离估计，叠加 orbit trap 与切割平面塑造表面，再通过三次漫反射 bounce 和历史帧累积得到柔和 GI。 | [doc](../../../deep-generated/shaders/3tsyzl-Julia_-_Quaternion_3.md) |
+| #698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械... | 已深读，可直接学习（reviewed_visual_and_code） | Polyhedral Gears 可作为“在球面拓扑上铺设机械细节”的参考。复刻不必一开始照搬 884 行完整源码，可以先做：icosahedron 折叠坐标、一个可旋转齿轮 SDF、球面裁剪、对象 ID 材质；再逐步补小齿轮、软阴影、环… | [doc](../../../deep-generated/shaders/lt3cz7-Polyhedral_Gears.md) |
+| #875 Kleinian Seahorse / 带路径追踪积累的 Kleinian 分形海马 | 已深读，可直接学习（reviewed_visual_and_code_kleinian_path_traced_feedback） | 一个带路径追踪积累的 Kleinian 分形海马。Buffer A 对分形距离场做多次采样、景深和直接光阴影，Image pass 再把累积结果 tone map 成柔焦的粉紫分形照片效果。 | [doc](../../../deep-generated/shaders/Ns2fzy-Kleinian_Seahorse.md) |
+| #438 Portal 1 / 把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起... | 已深读，可直接学习（reviewed_visual_and_code） | 一个把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起来的 portal shader。它先渲染荒漠地形与天空，再用门框反射和屏幕空间递归映射制造 Escher 式无限嵌套。 | [doc](../../../deep-generated/shaders/tl3GW2-Portal_1.md) |
+| #567 Escher's prentententoonstelling / Escher Droste 画廊 shader | 已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_4） | 一个 Escher Droste 画廊 shader。它先用 SDF 搭出画廊建筑，再把屏幕 uv 经过复平面旋转缩放变形和 256 倍 Droste 折返，并在击中画中画区域时继续放大 uv，制造画廊嵌套自身的视觉循环。 | [doc](../../../deep-generated/shaders/Mdf3zM-Escher_s_prentententoonstelling.md) |
+
+### 横向比较顺序
+
+- SDF 基元、布尔组合与 Raymarching：29 个。先读 #846 Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim...、#750 Menger Sponge / 标准、清晰、可复用的 Menger Sponge raymar...、#698 Polyhedral Gears / Polyhedral Gears 可作为“在球面拓扑上铺设机械...，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 2D 形状函数、mask 与抗锯齿：18 个。先读 #411 Mandelbrot - distance / Mandelbrot distance estimation 示例、#574 Linear To Hilbert / Hilbert 曲线重排可视化 shader、#576 Tilings / 白底黑线的圆盘 tiling，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 火焰、极光、闪电、等离子与能量线：9 个。先读 #873 Flying into digital tunnel / 清楚的程序化数字隧道、#614 Larval / KIFS 外星分形发光体、#80 Remnant X / 带音乐的分形机械飞行场景，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 云、雾、烟与体积积分：6 个。先读 #481 Angels / 用重复折叠 SDF 制作的群体飞翔场景、#695 Rhodium Fractalscape / 分形结构或迭代形体效果、#795 kali-traps d / 以 Kali-set surface trap 为主体的体积穿行样本，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 多 Pass 管线、反馈 Buffer 与时间累积：4 个。先读 #564 Alexander horned sphere zoom / 递归拓扑几何的无限缩放 shader、#565 Julia - Quaternion 3 / 带时间重投影的四元数 Julia path tracing s...、#713 Fractal Explorer / 太空、星云或天体视觉效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
+
+### 下一批补写重点
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #915 HardSurface Sphere [2] / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | HardSurface Sphere [2] 是一个以程序几何为核心的三维 shader。代码结构属于 buffer + image，主要技术线索包括 SDF / distance field、procedural noise / fbm… | [doc](../../../deep-generated/shaders/fdGfW1-HardSurface_Sphere_2_.md) |
+| #728 Quadtree Truchet / 程序化自然地形或植被场景 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Quadtree Truchet 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、Vo… | [doc](../../../deep-generated/shaders/4t3BW4-Quadtree_Truchet.md) |
+| #709 Mandelbrot - smooth / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Mandelbrot - smooth 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测… | [doc](../../../deep-generated/shaders/4df3Rn-Mandelbrot_-_smooth.md) |
+| #950 Möbius balls / Möbius balls 是一个以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Möbius balls 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / f… | [doc](../../../deep-generated/shaders/ldl3zr-M_bius_balls.md) |
+| #758 [Inércia 2022] Energetic Flyby / 程序视觉效果与 shader 技法 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | [Inércia 2022] Energetic Flyby 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal it… | [doc](../../../deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md) |
+| #857 Server Room / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Server Room 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedur… | [doc](../../../deep-generated/shaders/MdySzc-Server_Room.md) |
+
+本章学习目标：学习少量公式如何通过坐标变换放大成复杂结构。
+
 ## 本章技术分布
 
 - Shader 数量：92
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
+- 整理质量：已深读 78，结构化草稿 14，其他生成/未知 0
 
 高频辅助技术：
 
@@ -57,7 +96,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（29）
 
-共同技术：学习少量公式如何通过坐标变换放大成复杂结构。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/渲染与材质/法线_阴影_AO。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：学习少量公式如何通过坐标变换放大成复杂结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -70,7 +109,7 @@
 
 ### 2D 形状函数、mask 与抗锯齿（18）
 
-共同技术：学习少量公式如何通过坐标变换放大成复杂结构。主要共享 技术实现/运行能力/可完整预览、技术实现/程序信号/分形_空间折叠、技术实现/几何生成/SDF_Raymarching。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/分形_空间折叠、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习少量公式如何通过坐标变换放大成复杂结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -83,7 +122,7 @@
 
 ### 火焰、极光、闪电、等离子与能量线（9）
 
-共同技术：学习少量公式如何通过坐标变换放大成复杂结构。主要共享 技术实现/后处理/Bloom_Glow、技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/后处理/Bloom_Glow、技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览。 本章目标仍然是：学习少量公式如何通过坐标变换放大成复杂结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -96,7 +135,7 @@
 
 ### 云、雾、烟与体积积分（6）
 
-共同技术：学习少量公式如何通过坐标变换放大成复杂结构。主要共享 技术实现/程序信号/分形_空间折叠、技术实现/渲染与材质/体积渲染、技术实现/几何生成/SDF_Raymarching。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/程序信号/分形_空间折叠、技术实现/渲染与材质/体积渲染、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习少量公式如何通过坐标变换放大成复杂结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -109,7 +148,7 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（4）
 
-共同技术：学习少量公式如何通过坐标变换放大成复杂结构。主要共享 技术实现/状态与模拟/多 Pass 管线、技术实现/程序信号/分形_空间折叠、技术实现/几何生成/SDF_Raymarching。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/状态与模拟/多 Pass 管线、技术实现/程序信号/分形_空间折叠、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习少量公式如何通过坐标变换放大成复杂结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -120,7 +159,7 @@
 
 ### 法线、阴影、AO 与基础光照（4）
 
-共同技术：学习少量公式如何通过坐标变换放大成复杂结构。主要共享 技术实现/程序信号/分形_空间折叠、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/分形_空间折叠、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：学习少量公式如何通过坐标变换放大成复杂结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -131,7 +170,7 @@
 
 ### 性能、压缩表达、Code Golf 与 Demoscene 技巧（4）
 
-共同技术：学习少量公式如何通过坐标变换放大成复杂结构。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/分形_空间折叠。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/分形_空间折叠。 本章目标仍然是：学习少量公式如何通过坐标变换放大成复杂结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -142,7 +181,7 @@
 
 ### 大型场景组织、材质 ID、模块化与镜头（2）
 
-共同技术：学习少量公式如何通过坐标变换放大成复杂结构。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/渲染与材质/反射_折射_Fresnel。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/渲染与材质/反射_折射_Fresnel。 本章目标仍然是：学习少量公式如何通过坐标变换放大成复杂结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -151,7 +190,7 @@
 
 ### 纹理、Cubemap、视频与外部媒体（2）
 
-共同技术：学习少量公式如何通过坐标变换放大成复杂结构。主要共享 技术实现/程序信号/分形_空间折叠、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/分形_空间折叠、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：学习少量公式如何通过坐标变换放大成复杂结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -160,7 +199,7 @@
 
 ### 反射、折射、Fresnel 与玻璃/水/晶体（2）
 
-共同技术：学习少量公式如何通过坐标变换放大成复杂结构。主要共享 技术实现/程序信号/分形_空间折叠、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO。
+合并读法：这一组要把视角相关项放在首位：先看 Fresnel 权重，再看反射源、折射路径、吸收色和高光如何共同决定材质。 共享技术主要是 技术实现/程序信号/分形_空间折叠、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：学习少量公式如何通过坐标变换放大成复杂结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -169,7 +208,7 @@
 
 ### 风格化插画、海报、笔触与非真实感渲染（2）
 
-共同技术：学习少量公式如何通过坐标变换放大成复杂结构。主要共享 技术实现/程序信号/分形_空间折叠、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/分形_空间折叠、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：学习少量公式如何通过坐标变换放大成复杂结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -184,16 +223,17 @@
 - 深读：[doc](../../../deep-generated/shaders/ltfSWn-Mandelbulb_-_derivative.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 参考，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、抗锯齿、分形_空间折叠、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样本。它通过解析导数追踪幂迭代的距离估计，用包围球裁剪 raymarch 区间，再用 orbit trap、软阴影和多项光照把分形渲染成雕塑般的复杂有机形体。它非常适合学习 Mandelbulb DE 的结构，但受源码使用限制，只应…
+Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样本。它通过解析导数追踪幂迭代的距离估计，用包围球裁剪 raymarch 区间，再用 orbit trap、软阴影和多项光照把分形渲染成雕塑般的复杂有机形体。它非常适合学习 Mandelbulb DE 的结构，但受源码使用限制，只应作为教育分析条目保留。
 
 **做法拆解**
 
-代码结构为单 Image pass，无外部输入，复杂度 medium。源码头部有非常严格的使用限制，包括不能托管、分发、改作、商用/非商用项目使用、NFT 和 AI 训练；本文档只作为本地学习笔记和链接引用。 主要技术归类为：restricted educational reference、Mandelbulb fractal、analytic distance estimator、sphere-traced fractal、orbit trap coloring、SDF normal estimation、soft shadow、multi-term lighting。 - GLSL 行数：279 - GLSL 字节数：7697 - 主要函数名：isphere, map, calcNormal, softshadow, raycast, refVector, render, mainImage - bufferReads: 0 - textureSamples: 0 - loops: 5 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 2 - lightin…
+代码结构为单 Image pass，无外部输入，复杂度 medium。源码头部有非常严格的使用限制，包括不能托管、分发、改作、商用/非商用项目使用、NFT 和 AI 训练；本文档只作为本地学习笔记和链接引用。 主要技术归类为：restricted educational reference、Mandelbulb fractal、analytic distance estimator、sphere-traced fractal、orbit trap coloring、SDF normal estimation、soft shadow、multi-term lighting。 - GLSL 行数：279 - GLSL 字节数：7697 - 主要函数名：isphere, map, calcNormal, softshadow, raycast, refVector, render, mainImage - bufferReads: 0 - textureSamples: 0 - loops: 5 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 2 - lightingMentions: 0 - derivativeMentions: 1 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 核心链路： - isphere(vec4(0,0,0,1.25), ro, rd) …
 
 **独特亮点**
 
@@ -221,6 +261,7 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 - 深读：[doc](../../../deep-generated/shaders/4sX3Rn-Menger_Sponge.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 教程，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_menger_sponge_mit）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、2D SDF 图形、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -230,7 +271,7 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 
 **做法拆解**
 
-这是单 Image pass，另有 mainVR() 入口。源码开头是 MIT License。 核心建模在 map(p)。它先用 sdBox(p, vec3(1.0)) 定义外部立方，再循环 4 次做 Menger 递归：每轮把空间按 3 倍缩放，用 mod(p*s, 2.0)-1.0 得到重复单元，计算 da/db/dc 三组通道孔洞距离，然后用 c > d 更新当前距离场。返回的 vec4 不只包含距离，还把局部遮蔽/材质层级写进 y/z 通道。 intersect() 先用 iBox() 计算射线与外包盒的进入/离开距离，只在包围盒内部 sphere trace，最多 64 步。softshadow() 也先裁剪到包围盒，避免对无限空间浪费步进。calcNormal() 使用中心差分求 normal。render() 把分形层级 tmat.z 映射成 cosine 材质色，并用 direct light、soft shadow、sky/back light、occ 和 Fresnel-like specular 组合出立方体质感。 Pass 结构如下： | Pass | Type | File | Inputs |…
+这是单 Image pass，另有 mainVR() 入口。源码开头是 MIT License。 核心建模在 map(p)。它先用 sdBox(p, vec3(1.0)) 定义外部立方，再循环 4 次做 Menger 递归：每轮把空间按 3 倍缩放，用 mod(p*s, 2.0)-1.0 得到重复单元，计算 da/db/dc 三组通道孔洞距离，然后用 c > d 更新当前距离场。返回的 vec4 不只包含距离，还把局部遮蔽/材质层级写进 y/z 通道。 intersect() 先用 iBox() 计算射线与外包盒的进入/离开距离，只在包围盒内部 sphere trace，最多 64 步。softshadow() 也先裁剪到包围盒，避免对无限空间浪费步进。calcNormal() 使用中心差分求 normal。render() 把分形层级 tmat.z 映射成 cosine 材质色，并用 direct light、soft shadow、sky/back light、occ 和 Fresnel-like specular 组合出立方体质感。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
 
 **独特亮点**
 
@@ -258,6 +299,7 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 - 深读：[doc](../../../deep-generated/shaders/ttyGzW-Alexander_horned_sphere_zoom.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 参考，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、鼠标、Blur_Gaussian_Bokeh、法线_阴影_AO、PBR_BRDF、反射_折射_Fresnel
 - Pass/Input：pass buffer 1，image 1；input buffer 1；预览 完整可预览
 
@@ -267,7 +309,7 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 
 **做法拆解**
 
-两 pass 结构。Buffer A 负责追踪 Alexander horned sphere 的递归几何并输出颜色和深度 alpha；Image pass 用 alpha 深度做雾、边缘描线和 vignette。 Buffer A 把递归分支编码为整数 bit stack。pushBranch/popBranch 记录当前进入左/右子球的路径，makeT 根据分支 bits 累积当前子空间的正/逆变换、缩放和 origin。根球半径、子球缩放 SUBSPHERE_ZOOM=2.75、左右子球中心和变换矩阵定义了递归几何骨架。 sdBaseUV(p) 是局部几何 SDF。它用 cpCirc 求点到圆弧/管状链接的最近点，判断当前点属于左链接、右链接还是父级链接，并返回距离和 UV。父级链接会通过左子空间的逆变换回接，形成 Alexander horned sphere 的自相似套接关系。 march(p,nv) 不做普通固定步 raymarch，而是在递归球层级间穿梭。射线先裁到根球，循环中测试当前层的局部物体命中、左右子球入口和当前球出口。进入子球时 push branch 并把射线变换到缩放后的子空间；离开时 pop …
+两 pass 结构。Buffer A 负责追踪 Alexander horned sphere 的递归几何并输出颜色和深度 alpha；Image pass 用 alpha 深度做雾、边缘描线和 vignette。 Buffer A 把递归分支编码为整数 bit stack。pushBranch/popBranch 记录当前进入左/右子球的路径，makeT 根据分支 bits 累积当前子空间的正/逆变换、缩放和 origin。根球半径、子球缩放 SUBSPHERE_ZOOM=2.75、左右子球中心和变换矩阵定义了递归几何骨架。 sdBaseUV(p) 是局部几何 SDF。它用 cpCirc 求点到圆弧/管状链接的最近点，判断当前点属于左链接、右链接还是父级链接，并返回距离和 UV。父级链接会通过左子空间的逆变换回接，形成 Alexander horned sphere 的自相似套接关系。 march(p,nv) 不做普通固定步 raymarch，而是在递归球层级间穿梭。射线先裁到根球，循环中测试当前层的局部物体命中、左右子球入口和当前球出口。进入子球时 push branch 并把射线变换到缩放后的子空间；离开时 pop 回父空间。命中后再把位置/法线变回世界空间，并返回分支深度和 UV。 相机用 camConfig 做无限缩放路径，朝向一个极限点推进，缩放系数按 1/SUBSPHERE_ZOOM 的幂变化。材质颜色随递归深度平滑循环，并叠加黑色脉冲、Blinn 高光、天空反射和少量自发光。Image pass 读取 Buffer A，用 alpha 深度混雾，再比较邻域 alpha 做暗色 outline。
 
 **独特亮点**
 
@@ -295,6 +337,7 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 - 深读：[doc](../../../deep-generated/shaders/3tsyzl-Julia_-_Quaternion_3.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 参考，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、SDF_Raymarching、视频输入、色调映射、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -304,7 +347,7 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 
 **做法拆解**
 
-两 pass 结构。Buffer A 完成实际渲染并把颜色和深度写入 buffer，Image pass 只读取 Buffer A 做调色、gamma 和 vignette。源码说明它是 f(z)=z^3+c 的四元数 Julia 集，用于 Geodes 视频开场，并通过减少 GI bounce 与 temporal reprojection 保持实时。 map(p) 把三维点扩成四元数 vec4(p,0)，循环最多 kNumIte=200 次执行 z = qCube(z) + kC。同时维护导数长度平方 dz2，用 0.25*log(m2)*sqrt(m2/dz2) 得到分形距离估计。开启 TRAPS 时还计算 orbit trap，把实际距离与 length(z.xz-vec2(0.45,0.55))-0.1 取 min，形成表面孔洞/纹路；开启 CUT 时用 max(d,p.y) 切掉一部分结构。 raycast 先裁剪到 bounding sphere 和下方 clipping plane，再用距离估计 march。因为 orbit trap 后距离场不够理想，步长被限制到 min(res.x,0.01) 并乘随机…
+两 pass 结构。Buffer A 完成实际渲染并把颜色和深度写入 buffer，Image pass 只读取 Buffer A 做调色、gamma 和 vignette。源码说明它是 f(z)=z^3+c 的四元数 Julia 集，用于 Geodes 视频开场，并通过减少 GI bounce 与 temporal reprojection 保持实时。 map(p) 把三维点扩成四元数 vec4(p,0)，循环最多 kNumIte=200 次执行 z = qCube(z) + kC。同时维护导数长度平方 dz2，用 0.25*log(m2)*sqrt(m2/dz2) 得到分形距离估计。开启 TRAPS 时还计算 orbit trap，把实际距离与 length(z.xz-vec2(0.45,0.55))-0.1 取 min，形成表面孔洞/纹路；开启 CUT 时用 max(d,p.y) 切掉一部分结构。 raycast 先裁剪到 bounding sphere 和下方 clipping plane，再用距离估计 march。因为 orbit trap 后距离场不够理想，步长被限制到 min(res.x,0.01) 并乘随机因子，减少条纹。命中后 calcNormal 使用 tetrahedral SDF 差分。 render 是简化 path tracer，最多 kNumBounces=3 次。每次命中后用 colorSurface 根据迭代次数 tn.y 和位置给表面上色，然后用 cosine hemisphere 采样下一条漫反射射线。Buffer A 还把上一帧相机矩阵存进左下 3 个像素，并用当前命中点投影…
 
 **独特亮点**
 
@@ -332,6 +375,7 @@ Mandelbulb - derivative 是一个经典 Mandelbulb 分形 distance estimator 样
 - 深读：[doc](../../../deep-generated/shaders/lt3cz7-Polyhedral_Gears.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 参考，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、法线、阴影、AO 与基础光照、SDF_Raymarching、色调映射、fBM_多层噪声、分形_空间折叠、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -341,7 +385,7 @@ Polyhedral Gears 可作为“在球面拓扑上铺设机械细节”的参考。
 
 **做法拆解**
 
-代码结构是单 image pass 的大型 SDF raymarch，复杂度为 high，源码 884 行且编译压力较高。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter。 - GLSL 行数：887 - GLSL 字节数：32071 - 主要函数名：basis…
+代码结构是单 image pass 的大型 SDF raymarch，复杂度为 high，源码 884 行且编译压力较高。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter。 - GLSL 行数：887 - GLSL 字节数：32071 - 主要函数名：basis, calcAO, calcNormal, calculateAO, dist, dist2, dist3, envMap, fbm, hash, initBases, mainImage, map, noise3D, opIcosahedron, opIcosahedronWithPolarity, rot2, rotObj, softShadow, trace, traceSphere - b…
 
 **独特亮点**
 
@@ -369,6 +413,7 @@ Polyhedral Gears 可作为“在球面拓扑上铺设机械细节”的参考。
 - 深读：[doc](../../../deep-generated/shaders/Ns2fzy-Kleinian_Seahorse.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 参考，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_kleinian_path_traced_feedback）
 - 技术标签：PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、音乐 FFT、Blur_Gaussian_Bokeh、色调映射、分形_空间折叠
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -378,7 +423,7 @@ Polyhedral Gears 可作为“在球面拓扑上铺设机械细节”的参考。
 
 **做法拆解**
 
-核心渲染在 Buffer A，Image pass 只负责把累积颜色除以采样权重后做 ACES tone map 和 gamma。Buffer A 自反馈读取上一帧，所以画面质量依赖多帧积累。 JosKleinian 是主距离估计函数，先做平移，再用 wrap、TransA、球反演和 80 次左右的 Kleinian group 迭代得到距离与 orbit trap。shadeModel 用 orbit trap 的分量驱动 spectrum 调色，形成粉紫到橙色的分形表面色带。 draw 是路径追踪主循环。相机固定在近距离位置，先做一次焦点命中估计，再用镜头采样扩散射线，最多 3 次 bounce。每次命中后计算法线、材质色、漫反射方向，并用 sampleDirect 对太阳方向做 cone sample 和阴影 march。背景来自 env，最终和上一帧 Buffer A 做累积。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer Buffe…
+核心渲染在 Buffer A，Image pass 只负责把累积颜色除以采样权重后做 ACES tone map 和 gamma。Buffer A 自反馈读取上一帧，所以画面质量依赖多帧积累。 JosKleinian 是主距离估计函数，先做平移，再用 wrap、TransA、球反演和 80 次左右的 Kleinian group 迭代得到距离与 orbit trap。shadeModel 用 orbit trap 的分量驱动 spectrum 调色，形成粉紫到橙色的分形表面色带。 draw 是路径追踪主循环。相机固定在近距离位置，先做一次焦点命中估计，再用镜头采样扩散射线，最多 3 次 bounce。每次命中后计算法线、材质色、漫反射方向，并用 sampleDirect 对太阳方向做 cone sample 和阴影 march。背景来自 env，最终和上一帧 Buffer A 做累积。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer Buffer A | 0:4dfGRr | | Buffer A | buffer | buffer_a.glsl | 0:buffer Buffer A self-feedback | 0:4dXGR8 |
 
 **独特亮点**
 
@@ -406,16 +451,17 @@ Orbit trap 不只用于调色，也能让分形不同折叠区域产生稳定的
 - 深读：[doc](../../../deep-generated/shaders/fdGfW1-HardSurface_Sphere_2_.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 参考，优先级 94
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、Cubemap、纹理采样、Bloom_Glow
 - Pass/Input：pass buffer 1，common 1，image 1；input texture 2，buffer 1，cubemap 1；预览 完整可预览
 
 **为什么读它**
 
-HardSurface Sphere [2] 是一个以程序几何为核心的三维 shader。代码结构属于 buffer + image，主要技术线索包括 SDF / distance field、procedural noise / fbm、Voronoi / cellular、fractal iteration / folding。它还会采样 cubema…
+HardSurface Sphere [2] 是一个以程序几何为核心的三维 shader。代码结构属于 buffer + image，主要技术线索包括 SDF / distance field、procedural noise / fbm、Voronoi / cellular、fractal iteration / folding。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 calcAngleOffset、calcLookAtMatrix、calcNormal、cellPoint、cmax 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 buffer + image，复杂度为 high。 主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：1076 - GLSL 字节数：24767 - 主要函数名：calcAngleOffset, calcLookAtMatrix, calcNormal, cellPoint, cmax, cmin, easeInOutBack, easeOutBack, easeSnap, effectMask, erot, fold, gr…
+代码结构初判为 buffer + image，复杂度为 high。 主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：1076 - GLSL 字节数：24767 - 主要函数名：calcAngleOffset, calcLookAtMatrix, calcNormal, cellPoint, cmax, cmin, easeInOutBack, easeOutBack, easeSnap, effectMask, erot, fold, gridTransformation, gridTransformation2, hash2, iSphere, init, initTime, linearstep, mainImage, mul, pR, pReflect, primaryAxis, render, rotM, scaleM, sdBorder, sdTri, sdTriEdges, smax, smin, tFloor, tFract, transM, triTile, unlerp, vmax, vmin, vmul, voronoi - bufferReads: 0 - textureSamples: 6 - loops…
 
 **独特亮点**
 
@@ -437,12 +483,17 @@ HardSurface Sphere [2] 是一个以程序几何为核心的三维 shader。代�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000120-fdGfW1-HardSurface_Sphere_2_/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 calcAngleOffset、calcLookAtMatrix、calcNormal、cellPoint、cmax、cmin 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #438 Portal 1 / 把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起...
 
 - 原站：https://www.shadertoy.com/view/tl3GW2
 - 深读：[doc](../../../deep-generated/shaders/tl3GW2-Portal_1.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 进阶，优先级 93
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、地形、山谷、沙漠与自然场景、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、鼠标、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass buffer 1，image 1；input buffer 1；预览 完整可预览
 
@@ -480,6 +531,7 @@ Droste 效果核心是对屏幕坐标做 log -> fract scale -> exp，与场景�
 - 深读：[doc](../../../deep-generated/shaders/Mdf3zM-Escher_s_prentententoonstelling.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 进阶，优先级 93
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_4）
 - 技术标签：复刻、致敬、完整 demo 与工程案例、SDF 基元、布尔组合与 Raymarching、坐标系统、时间驱动与调色、SDF_Raymarching、可完整预览、依赖 Volume 资源
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -489,7 +541,7 @@ Droste 效果核心是对屏幕坐标做 log -> fract scale -> exp，与场景�
 
 **做法拆解**
 
-单 Image pass，主题是把 SDF 建出来的画廊模型投到 Escher 的 de prentententoonstelling 复变换中。开头 escherDeformation(uv) 实现论文里的变形公式 h(w)=w^((2*pi*i+log(scale))/(2*pi*i))，用 log(length(uv))、角度 atan 和 deformationScale 把平面坐标扭成旋转缩放空间。drosteTransformation 再把坐标折回 [1/256,1] 的尺度范围，形成 Droste 缩放循环。 场景几何是常规 SDF CSG。objPrentenTentoonstelling 用 box、cylinder、triangular prism 和 repeat/mod 搭出主建筑、画廊、窗框、拱门、屋顶；objB1/objB2 是背景建筑。map 把地面、墙面、画框、主建筑和多组背景建筑合并，并给材质 id。 为了判断变形后的 uv 是否击中画廊中的“画面”，源码提供 fastMap/fastCastRay，只测试画框和 picture plane。mainImage 在变形和 Droste 后…
+单 Image pass，主题是把 SDF 建出来的画廊模型投到 Escher 的 de prentententoonstelling 复变换中。开头 escherDeformation(uv) 实现论文里的变形公式 h(w)=w^((2*pi*i+log(scale))/(2*pi*i))，用 log(length(uv))、角度 atan 和 deformationScale 把平面坐标扭成旋转缩放空间。drosteTransformation 再把坐标折回 [1/256,1] 的尺度范围，形成 Droste 缩放循环。 场景几何是常规 SDF CSG。objPrentenTentoonstelling 用 box、cylinder、triangular prism 和 repeat/mod 搭出主建筑、画廊、窗框、拱门、屋顶；objB1/objB2 是背景建筑。map 把地面、墙面、画框、主建筑和多组背景建筑合并，并给材质 id。 为了判断变形后的 uv 是否击中画廊中的“画面”，源码提供 fastMap/fastCastRay，只测试画框和 picture plane。mainImage 在变形和 Droste 后调用 hitDrostePicture(uv)；若当前 ray 真的打到画中画区域，就把 uv 再乘 256，最多做两次，显式进入更深一层画面。 trace 用 SDF raymarch 渲染变形后的 uv 对应视角，材质主要是浅灰建筑、蓝色地面/天空和白色画面区域。init 用 48 秒周期控制 deformationScale 与 zoom 的起伏，WOBBLE 让相机有轻微摆动。
 
 **独特亮点**
 
@@ -517,6 +569,7 @@ Droste 效果核心是对屏幕坐标做 log -> fract scale -> exp，与场景�
 - 深读：[doc](../../../deep-generated/shaders/lsX3W4-Mandelbrot_-_distance.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 教程，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、抗锯齿、分形_空间折叠、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -554,6 +607,7 @@ Droste 效果核心是对屏幕坐标做 log -> fract scale -> exp，与场景�
 - 深读：[doc](../../../deep-generated/shaders/XsffWj-Simplex_Truchet_Tubing.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -563,7 +617,7 @@ Droste 效果核心是对屏幕坐标做 log -> fract scale -> exp，与场景�
 
 **做法拆解**
 
-单 Image pass，核心是 3D simplex/tetrahedral Truchet pattern。作者注释解释得很清楚：把空间拆成 packed tetrahedrons，每个四面体有四个面，取两对面中心，用管道连接，类似立方体 Truchet tile 换成四面体版本。 simplexTruchet(p) 先用 simplex noise 常见的 skew/unskew 方式把 cubic grid 分解成四面体。i1/i2 判断点落在哪个 tetrahedron，并生成四个顶点 p0..p3。每个 tetrahedron 用 hash31 得到随机值，按三种排列重排顶点，相当于随机旋转 tile。 每个 tile 生成两段 torus 管。对于一对顶点 t0,t1，代码取边中点作为 torus center，用 basis(normalize(t0-t1)) 构造局部正交基，把点变换到 torus 坐标，再调用 tor(q, rad, rad2)。tor 除了基础环面距离，还在环上按角度重复 6 个 hex bolt，并返回 torus 与 bolt 两个距离，objID 用于后续分材质。 map 对管道…
+单 Image pass，核心是 3D simplex/tetrahedral Truchet pattern。作者注释解释得很清楚：把空间拆成 packed tetrahedrons，每个四面体有四个面，取两对面中心，用管道连接，类似立方体 Truchet tile 换成四面体版本。 simplexTruchet(p) 先用 simplex noise 常见的 skew/unskew 方式把 cubic grid 分解成四面体。i1/i2 判断点落在哪个 tetrahedron，并生成四个顶点 p0..p3。每个 tetrahedron 用 hash31 得到随机值，按三种排列重排顶点，相当于随机旋转 tile。 每个 tile 生成两段 torus 管。对于一对顶点 t0,t1，代码取边中点作为 torus center，用 basis(normalize(t0-t1)) 构造局部正交基，把点变换到 torus 坐标，再调用 tor(q, rad, rad2)。tor 除了基础环面距离，还在环上按角度重复 6 个 hex bolt，并返回 torus 与 bolt 两个距离，objID 用于后续分材质。 map 对管道整体应用随 z 变化的 path(p.z) 扰动，让相机沿弯曲隧道前进。trace 做 96 步 raymarch；getNormal 同时估计法线和 edge 强度；bumpMap 用 triplanar texture 做微表面扰动。doColor 组合 soft shadow、AO、diffuse、specular、fresnel、fake environment map、edge dark…
 
 **独特亮点**
 
@@ -591,6 +645,7 @@ Simplex grid 不只适合噪声，也可作为 3D Truchet tile 的空间剖分�
 - 深读：[doc](../../../deep-generated/shaders/llGcDm-Linear_To_Hilbert.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 教程，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Shader 内应用、小游戏、GUI 与文字系统、曲线_线段距离、分形_空间折叠、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -600,7 +655,7 @@ Simplex grid 不只适合噪声，也可作为 3D Truchet tile 的空间剖分�
 
 **做法拆解**
 
-单 Image pass，主题是 linear/raster order 与 Hilbert curve order 的互相映射。hilbert(ivec2 p, int level) 将二维整数坐标转换为 Hilbert 序号，ihilbert(int i, int level) 做反向转换；两者都改写自 Wikipedia 算法，用 bit shift 和象限旋转实现。 主函数根据分辨率选择 level：宽度超过 512、1024、2048 时分别提高到 8、9、10。res=1<<level 后，在屏幕中摆放两个 res x res 的方框。右框始终用普通 p=(ip-c2)/res 坐标绘制，左框根据 TRANSFORM 选择映射方向。默认 TRANSFORM=0，即把左框坐标转成 Hilbert 序号，再当作 raster 坐标 vec2(i%res, i/res)/res 来采样图案。 图案本身每 4 秒切换一种：水平线、垂直线、圆和圆形波。动画相位用 cosine smooth 插值。所有图案都先在逻辑坐标 p 中计算亮度 f，再把 f 混入白色。框外区域只是深色背景和边框。 这个 shader 的价值在于直…
+单 Image pass，主题是 linear/raster order 与 Hilbert curve order 的互相映射。hilbert(ivec2 p, int level) 将二维整数坐标转换为 Hilbert 序号，ihilbert(int i, int level) 做反向转换；两者都改写自 Wikipedia 算法，用 bit shift 和象限旋转实现。 主函数根据分辨率选择 level：宽度超过 512、1024、2048 时分别提高到 8、9、10。res=1<<level 后，在屏幕中摆放两个 res x res 的方框。右框始终用普通 p=(ip-c2)/res 坐标绘制，左框根据 TRANSFORM 选择映射方向。默认 TRANSFORM=0，即把左框坐标转成 Hilbert 序号，再当作 raster 坐标 vec2(i%res, i/res)/res 来采样图案。 图案本身每 4 秒切换一种：水平线、垂直线、圆和圆形波。动画相位用 cosine smooth 插值。所有图案都先在逻辑坐标 p 中计算亮度 f，再把 f 混入白色。框外区域只是深色背景和边框。 这个 shader 的价值在于直观看到局部连续性的差异：普通线/圆经过 Hilbert 重排后会被折成保持局部性的复杂路径，而反向模式则可以展示 Hilbert buffer 拉回 raster 后的形状变化。
 
 **独特亮点**
 
@@ -628,6 +683,7 @@ Hilbert 映射适合用整数坐标和 bit operation 实现，避免浮点误差
 - 深读：[doc](../../../deep-generated/shaders/4sf3zX-Tilings.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 教程，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_free）
 - 技术标签：2D 形状函数、mask 与抗锯齿、坐标系统、时间驱动与调色、曲线_线段距离、抗锯齿、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -637,7 +693,7 @@ Hilbert 映射适合用整数坐标和 bit operation 实现，避免浮点误差
 
 **做法拆解**
 
-单 Image pass，源码注释说明它是 triangle group tilings generator，基于 Coxeter group p-q-r 和 stereographic projection。当前参数 p=3, q=3, r=4，通过 1/p+1/q+1/r 判断嵌入空间类型：大于 1 是球面，等于 1 是欧氏平面，小于 1 是双曲平面。这个配置落在双曲情形。 init() 根据 p/q/r 计算三个反射平面的法线：na 隐含为 (1,0,0)，nb、nc 由角度 pi/p、pi/q、pi/r 推出。随后求三角形顶点 pA/pB/pC，并用动画权重 U/V/W 组合出当前 vertex p。animUVW 让这些权重随时间变化，因此 tiling 的内部基点会缓慢漂移。 fold(pos) 是反射群核心。它迭代 20 次，先对 x 取绝对值，再分别对 nb、nc 半空间做反射，把任意点折回基本三角域。这个折叠过程相当于重复应用 Coxeter 反射。 color(pos) 先把 2D uv 通过 stereographic/Poincare 公式映射到三维模型坐标 z3。双曲情形下，圆盘外直接返回白色。圆…
+单 Image pass，源码注释说明它是 triangle group tilings generator，基于 Coxeter group p-q-r 和 stereographic projection。当前参数 p=3, q=3, r=4，通过 1/p+1/q+1/r 判断嵌入空间类型：大于 1 是球面，等于 1 是欧氏平面，小于 1 是双曲平面。这个配置落在双曲情形。 init() 根据 p/q/r 计算三个反射平面的法线：na 隐含为 (1,0,0)，nb、nc 由角度 pi/p、pi/q、pi/r 推出。随后求三角形顶点 pA/pB/pC，并用动画权重 U/V/W 组合出当前 vertex p。animUVW 让这些权重随时间变化，因此 tiling 的内部基点会缓慢漂移。 fold(pos) 是反射群核心。它迭代 20 次，先对 x 取绝对值，再分别对 nb、nc 半空间做反射，把任意点折回基本三角域。这个折叠过程相当于重复应用 Coxeter 反射。 color(pos) 先把 2D uv 通过 stereographic/Poincare 公式映射到三维模型坐标 z3。双曲情形下，圆盘外直接返回白色。圆盘内先调用 fold 折回基本域，再用 dist2Segments 计算到三条反射边的距离，并通过 smoothstep 做抗锯齿黑线。边界处还额外用 (1-r) 平滑去掉圆盘边缘锯齿。
 
 **独特亮点**
 
@@ -665,6 +721,7 @@ Hilbert 映射适合用整数坐标和 bit operation 实现，避免浮点误差
 - 深读：[doc](../../../deep-generated/shaders/mlGfzV-Poincare_Disc_Animation.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 教程，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、坐标系统、时间驱动与调色、SDF_Raymarching、鼠标、抗锯齿、Hash_随机、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -702,6 +759,7 @@ Hilbert 映射适合用整数坐标和 bit operation 实现，避免浮点误差
 - 深读：[doc](../../../deep-generated/shaders/XtyGzh-Lindenmayer_Systems.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 教程，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mit）
 - 技术标签：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、2D SDF 图形、音乐 FFT、抗锯齿、分形_空间折叠、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -739,6 +797,7 @@ Lindenmayer Systems 是一个 2D L-system 分形树 shader。它用路径编码�
 - 深读：[doc](../../../deep-generated/shaders/tljyRR-Hyperbolic_Poincare_Weave.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_hyperbolic_poincare_weave）
 - 技术标签：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染、曲线_线段距离、SDF_Raymarching、鼠标、分形_空间折叠、Hash_随机、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -776,16 +835,17 @@ Lindenmayer Systems 是一个 2D L-system 分形树 shader。它用路径编码�
 - 深读：[doc](../../../deep-generated/shaders/4s3GW2-Fractal_Explorer.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 参考，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体、键盘、鼠标、音乐 FFT、抗锯齿
 - Pass/Input：pass buffer 2，image 1；input buffer 4，keyboard 2，texture 2，musicstream 1；预览 媒体缺失
 
 **为什么读它**
 
-Fractal Explorer 是一个太空、星云或天体视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 procedural noise / fbm、fractal iteration / folding、lighting / material shading、temporal feedback / ac…
+Fractal Explorer 是一个太空、星云或天体视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 procedural noise / fbm、fractal iteration / folding、lighting / material shading、temporal feedback / accumulation。它还会采样 keyboard、musicstream、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
 
 **做法拆解**
 
-代码结构初判为 self-feedback buffer + image，复杂度为 high。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：539 - GLSL 字节数：14917 - 主要函数名：Albedo, BarrelDistortion, Colour, DoLighting, GetNormal, Hash, Map, PostEffects, RotationMatrix, Scene, Shadow, SphereRadius, TexCube, isInside, is…
+代码结构初判为 self-feedback buffer + image，复杂度为 high。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：539 - GLSL 字节数：14917 - 主要函数名：Albedo, BarrelDistortion, Colour, DoLighting, GetNormal, Hash, Map, PostEffects, RotationMatrix, Scene, Shadow, SphereRadius, TexCube, isInside, isKeyPressed, loadValue1, loadValue2, loadValue3, loadValue4, loadValueA1, mainImage, rot2D, storeValue1, storeValue2, storeValue3, storeValue4 - bufferReads: 0 - textureSamples: 10 - loops: 9 - noiseMe…
 
 **独特亮点**
 
@@ -813,6 +873,7 @@ Fractal Explorer 是一个太空、星云或天体视觉效果。代码结构属
 - 深读：[doc](../../../deep-generated/shaders/tlcXWX-Math_Zoo_-_Alien_Orb.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_alien_orb_cc_by_nc_sa）
 - 技术标签：半透明、次表面散射与有机材质、火焰、极光、闪电、等离子与能量线、法线、阴影、AO 与基础光照、SDF_Raymarching、鼠标、抗锯齿、色调映射、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -822,7 +883,7 @@ Fractal Explorer 是一个太空、星云或天体视觉效果。代码结构属
 
 **做法拆解**
 
-这是单 Image pass，无外部输入。Gyroid(p) 是核心形体函数：对缩放后的 p 做旋转，然后用 abs(dot(sin(p2), cos(p2.zxy))) 生成周期性 gyroid 花纹。GetDist(p) 把薄球壳 abs(length(p)-1.)-.03 与 gyroid 通过 smin() 组合，并把地面平面加入同一距离场；球体运动方向后方还会用 wake 参数改变地面 gyroid 痕迹。 RayMarch(ro, rd) 返回两个值：射线距离 dO 和过程中遇到的最小距离 dM，后者用于阴影、发光和近似体积效果。相机从 ro = vec3(0,1,-1)*2 出发，随鼠标和时间绕中心旋转，AA=2 做 2x2 supersampling。 着色在 mainImage() 内完成。表面命中后用中心点光源、GetNormal()、阴影和 falloff 生成黑白结构；地面命中时叠加 GlitterLayer() 多尺度闪点。即使没有命中，中心 gyroid 光、RayPlane() 近似的 volumetric starburst，以及前侧的 SSS 红色 vein 都会继续累积，最终经 vign…
+这是单 Image pass，无外部输入。Gyroid(p) 是核心形体函数：对缩放后的 p 做旋转，然后用 abs(dot(sin(p2), cos(p2.zxy))) 生成周期性 gyroid 花纹。GetDist(p) 把薄球壳 abs(length(p)-1.)-.03 与 gyroid 通过 smin() 组合，并把地面平面加入同一距离场；球体运动方向后方还会用 wake 参数改变地面 gyroid 痕迹。 RayMarch(ro, rd) 返回两个值：射线距离 dO 和过程中遇到的最小距离 dM，后者用于阴影、发光和近似体积效果。相机从 ro = vec3(0,1,-1)*2 出发，随鼠标和时间绕中心旋转，AA=2 做 2x2 supersampling。 着色在 mainImage() 内完成。表面命中后用中心点光源、GetNormal()、阴影和 falloff 生成黑白结构；地面命中时叠加 GlitterLayer() 多尺度闪点。即使没有命中，中心 gyroid 光、RayPlane() 近似的 volumetric starburst，以及前侧的 SSS 红色 vein 都会继续累积，最终经 vignette 和 tone mapping 输出。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
 
 **独特亮点**
 
@@ -850,6 +911,7 @@ Gyroid 可作为距离扰动，也可作为发光/星芒/vein mask 多处复用�
 - 深读：[doc](../../../deep-generated/shaders/XtSGDK-Rotating_Structure.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 参考，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_rotating_structure_restricted_iq）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、抗锯齿、Blur_Gaussian_Bokeh、分形_空间折叠
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
@@ -859,7 +921,7 @@ Gyroid 可作为距离扰动，也可作为发光/星芒/vein mask 多处复用�
 
 **做法拆解**
 
-这是单 Image pass，iChannel0 是表面纹理，iChannel1 是噪声纹理并在 AA 分支里用于时间抖动。shape(p) 在重复单元 q = mod(p+1, 2)-1 内组合三根方向不同的 rounded box 和一个中心盒，形成无限网格结构。 deform(p, time, out sca) 是关键空间变形。它根据 0.34*sqrt(dot(p*p,p*p)) 计算缩放因子，把空间非线性归一化，再叠加三轴正弦偏移。map(p,t) 对输入点先变形，再调用 shape()，最后乘回缩放因子，保持距离场近似可 march。 shade() 同时计算变形前后的法线：calcNormal() 用变形空间求真实命中法线，calcNormal2() 在局部重复形体上求纹理/AO 用法线。texcube() 做三向纹理投影，随后叠加 diffuse、softshadow、AO、Fresnel 和高光。mainImage() 根据性能启用 2x2 AA，并用噪声纹理给子采样时间做轻微偏移，形成更平滑的旋转结构。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs…
+这是单 Image pass，iChannel0 是表面纹理，iChannel1 是噪声纹理并在 AA 分支里用于时间抖动。shape(p) 在重复单元 q = mod(p+1, 2)-1 内组合三根方向不同的 rounded box 和一个中心盒，形成无限网格结构。 deform(p, time, out sca) 是关键空间变形。它根据 0.34*sqrt(dot(p*p,p*p)) 计算缩放因子，把空间非线性归一化，再叠加三轴正弦偏移。map(p,t) 对输入点先变形，再调用 shape()，最后乘回缩放因子，保持距离场近似可 march。 shade() 同时计算变形前后的法线：calcNormal() 用变形空间求真实命中法线，calcNormal2() 在局部重复形体上求纹理/AO 用法线。texcube() 做三向纹理投影，随后叠加 diffuse、softshadow、AO、Fresnel 和高光。mainImage() 根据性能启用 2x2 AA，并用噪声纹理给子采样时间做轻微偏移，形成更平滑的旋转结构。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture _media/media/a/fb918796edc3d2221218db0811e240e72e340350008338b0c07a52bd353666a6.jpg<br>1:texture _media/media/a/0c7bf5fe9462d5bffbd111…
 
 **独特亮点**
 
@@ -887,6 +949,7 @@ Gyroid 可作为距离扰动，也可作为发光/星芒/vein mask 多处复用�
 - 深读：[doc](../../../deep-generated/shaders/MdXSWn-mandelbulb_.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：法线、阴影、AO 与基础光照、性能、压缩表达、Code Golf 与 Demoscene 技巧、解析几何求交、SDF_Raymarching、分形_空间折叠、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -924,6 +987,7 @@ Mandelbulb 距离估计要同时更新半径、角度和导数 dr。；保存最
 - 深读：[doc](../../../deep-generated/shaders/4ds3zn-Apollonian.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：法线、阴影、AO 与基础光照、SDF_Raymarching、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -961,6 +1025,7 @@ fract 空间折叠加 p *= s/dot(p,p) 是 Apollonian 类分形的核心套路。
 - 深读：[doc](../../../deep-generated/shaders/MsfGRr-Julia_-_Quaternion_1.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 进阶，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted）
 - 技术标签：法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -997,6 +1062,7 @@ fract 空间折叠加 p *= s/dot(p,p) 是 Apollonian 类分形的核心套路。
 - 深读：[doc](../../../deep-generated/shaders/lltBWB-Planet_Fall.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、星空、星云、行星与宇宙尺度、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、纹理采样、抗锯齿、分形_空间折叠
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1034,6 +1100,7 @@ Spherical Fibonacci 点适合在球面均匀撒布细节，比经纬网重复更
 - 深读：[doc](../../../deep-generated/shaders/cdVXDK-Plants_growing_from_nowhere.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1071,6 +1138,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 - 深读：[doc](../../../deep-generated/shaders/4scXzn-Winding_Menger_Tunnel.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、大型场景组织、材质 ID、模块化与镜头、曲线_线段距离、SDF_Raymarching、纹理采样、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1108,6 +1176,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 - 深读：[doc](../../../deep-generated/shaders/4tc3WB-Shaderdough.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、坐标系统、时间驱动与调色、解析几何求交、SDF_Raymarching、音乐 FFT、色调映射、分形_空间折叠
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1144,6 +1213,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 - 深读：[doc](../../../deep-generated/shaders/XldSDs-Mobius_Object.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、分形_空间折叠、Value_Perlin_Simplex 噪声、Voronoi_Cellular
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1153,7 +1223,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 
 **做法拆解**
 
-单 Image pass，主体由 Mobius(q) 构造。函数先把点投到 xz 平面求角度 a=atan(p.z,p.x)，再把点沿 toroidal radius 扫到局部坐标：p.xz *= r2(a)，p.x -= toroidRadius，接着 p.xy *= r2(a*polRot) 做 poloidal 方向扭转。这样相当于一个截面沿圆环路径扫掠，同时绕自身翻转。 Mobius 物体分两部分。rail section 对连续局部坐标做 p=abs(abs(p)-.25)，生成四条平行轨道，并用 makeshift octagon SDF 控制截面。repeat ring section 则把圆周角量化为 ringNum=32 个 cell，用 cell 中心角 ia 重新构造局部坐标，生成不连续的方形环横梁。mObjID=step(ring,rail) 保留 rail 与 ring 的材质区别，两者用 smin 轻微融合。 环境地形由 terrain(p) 生成。它用 Nimitz 风格 triangle function tri(fract(x)-.5) 多层折叠/旋转，得到锯齿岩石高度。map 将 Mob…
+单 Image pass，主体由 Mobius(q) 构造。函数先把点投到 xz 平面求角度 a=atan(p.z,p.x)，再把点沿 toroidal radius 扫到局部坐标：p.xz *= r2(a)，p.x -= toroidRadius，接着 p.xy *= r2(a*polRot) 做 poloidal 方向扭转。这样相当于一个截面沿圆环路径扫掠，同时绕自身翻转。 Mobius 物体分两部分。rail section 对连续局部坐标做 p=abs(abs(p)-.25)，生成四条平行轨道，并用 makeshift octagon SDF 控制截面。repeat ring section 则把圆周角量化为 ringNum=32 个 cell，用 cell 中心角 ia 重新构造局部坐标，生成不连续的方形环横梁。mObjID=step(ring,rail) 保留 rail 与 ring 的材质区别，两者用 smin 轻微融合。 环境地形由 terrain(p) 生成。它用 Nimitz 风格 triangle function tri(fract(x)-.5) 多层折叠/旋转，得到锯齿岩石高度。map 将 Mobius 物体放到 p.y - terrain(p) 的地面上，并用 smax 做出一个平坦基座区域。 渲染部分是完整 SDF raymarch：trace 96 步，getNormal 同时计算几何 edge，terrain 额外使用 Voronoi doBumpMap 做凹凸，物体/地面都用 triplanar texture 和 texBump。光照包括 soft shadow、AO、diff…
 
 **独特亮点**
 
@@ -1181,6 +1251,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 - 深读：[doc](../../../deep-generated/shaders/4lSBzm-Weaved_3D_Truchet.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_texture_input）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、Hash_随机、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1190,7 +1261,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 
 **做法拆解**
 
-这是 single image pass，输入 1 张纹理。主 pass 通过 Truchet() 在六边形格子中生成三条交织弧线及其高度关系，m() / m2() 把交织图案转成距离场，mainImage() 负责 raymarch、法线、光照、雾化和后处理。 关键路径： - getHex() 取得六边形格子的局部坐标和 cell id，后续所有随机旋转、弧线选择和高度变化都以它为基础。 - sTruchet()、polDist()、torDist() 和 Truchet() 组合出六边形内三段弧线，并用 hash 控制每格的转向、层级和遮挡。 - m() 是 raymarch 用的距离函数，返回地面与 Truchet 管线的最小距离；m2() 保留更多表面图案信息，用于 bump。 - bumpFunc() / doBumpMap() 把原本昂贵的表面 Truchet 细节移出 raymarch loop，用梯度采样做 bump normal。 - tex3D() 对 iChannel0 做 tri-planar 纹理投影，用法线权重混合三个轴向采样，避免普通 UV 展开。 - shad()、cAO()、eMap()、…
+这是 single image pass，输入 1 张纹理。主 pass 通过 Truchet() 在六边形格子中生成三条交织弧线及其高度关系，m() / m2() 把交织图案转成距离场，mainImage() 负责 raymarch、法线、光照、雾化和后处理。 关键路径： - getHex() 取得六边形格子的局部坐标和 cell id，后续所有随机旋转、弧线选择和高度变化都以它为基础。 - sTruchet()、polDist()、torDist() 和 Truchet() 组合出六边形内三段弧线，并用 hash 控制每格的转向、层级和遮挡。 - m() 是 raymarch 用的距离函数，返回地面与 Truchet 管线的最小距离；m2() 保留更多表面图案信息，用于 bump。 - bumpFunc() / doBumpMap() 把原本昂贵的表面 Truchet 细节移出 raymarch loop，用梯度采样做 bump normal。 - tex3D() 对 iChannel0 做 tri-planar 纹理投影，用法线权重混合三个轴向采样，避免普通 UV 展开。 - shad()、cAO()、eMap()、rotHue() 提供软阴影、环境遮蔽、假环境反射和色相变化。 这个 shader 的工程价值在于把“2D 程序 pattern -> 3D 距离场主体 -> 表面 bump 细节”拆开处理，既保留复杂图案，又避免把全部装饰逻辑放进主 raymarch 循环。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---…
 
 **独特亮点**
 
@@ -1218,6 +1289,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 - 深读：[doc](../../../deep-generated/shaders/4sdGzs-Radiolarian_3.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_geodesic）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、解析几何求交、曲线_线段距离、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1227,7 +1299,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 
 **做法拆解**
 
-这是 single image pass 的 SDF 几何 shader。核心不是噪声，而是二十面体对称折叠：先把空间折到一个 icosahedron wedge 内，在局部 wedge 里建孔、杆和尖刺，再通过对称复制形成完整球壳。 关键路径： - initIcosahedron() 准备二十面体折叠所需的顶点/边/面方向。 - pReflect()、pModIcosahedron() 用多个平面反射把空间折叠到基本域，subdivisions 控制几何细分级别。 - fCapsule()、fCone()、fLineSegment()、fBox() 是局部 SDF primitive；fOpUnionRound() 和 fOpIntersectionRound() 做圆润布尔。 - fHolePart() / fHole() 构造壳面上的孔洞边界，holes() 根据折叠域 id 组合多处孔。 - spikes() 在若干方向放置圆锥刺；shell() 将球壳、孔洞和尖刺合成，并限制孔洞不要切掉尖刺根部。 - model() 对折叠后的点调用 shell()，map() 返回距离和材质 id。 - calcInterse…
+这是 single image pass 的 SDF 几何 shader。核心不是噪声，而是二十面体对称折叠：先把空间折到一个 icosahedron wedge 内，在局部 wedge 里建孔、杆和尖刺，再通过对称复制形成完整球壳。 关键路径： - initIcosahedron() 准备二十面体折叠所需的顶点/边/面方向。 - pReflect()、pModIcosahedron() 用多个平面反射把空间折叠到基本域，subdivisions 控制几何细分级别。 - fCapsule()、fCone()、fLineSegment()、fBox() 是局部 SDF primitive；fOpUnionRound() 和 fOpIntersectionRound() 做圆润布尔。 - fHolePart() / fHole() 构造壳面上的孔洞边界，holes() 根据折叠域 id 组合多处孔。 - spikes() 在若干方向放置圆锥刺；shell() 将球壳、孔洞和尖刺合成，并限制孔洞不要切掉尖刺根部。 - model() 对折叠后的点调用 shell()，map() 返回距离和材质 id。 - calcIntersection() 做 sphere tracing，calcNormal() 三轴差分法线，calcAO()、softshadow() 和 doLighting() 提供白色陶瓷/骨架质感。 这个样本适合学习“对称折叠 + 局部 SDF”如何生成复杂多孔生物/几何结构。它比手写全部杆件更可扩展，也比纯分形更可控。 Pass 结构如下： | Pass | Type | File | Inputs | …
 
 **独特亮点**
 
@@ -1255,6 +1327,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 - 深读：[doc](../../../deep-generated/shaders/sltSR2-HexaGold_2.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_hexagold_cc_by_nc_sa）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
@@ -1264,7 +1337,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 
 **做法拆解**
 
-这是单 Image pass，iChannel0 是 cubemap，用来给金色表面提供反射。源码开头声明 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License。 建模核心在 common_map()。它先按 p.z * 0.05 旋转空间，再把 y 方向镜像成上下对称的隧道壁，并用 sin(length(p.xz)*0.25 - iTime*1.5) 做横向波动。随后用两排错位的 sdHexPrism() 通过 mod() 在 x/z 上重复，得到蜂巢形六边柱阵列。map() 对波动表面和 hex pattern 做 smooth max，相当于保留两者交界形成的六边形镂空/凸起结构。 mat() 重复 common_map() 并根据 df0/df1 判断材质区域：六边形正面在橙金到白色之间随 var_z 变化，侧边是更稳定的金色。mainImage() 的相机沿 z 方向 iTime * 20 + 5 前进，raymarch 最多 200 步，步长使用 s * 0.5。命中后计算 normal、环境遮蔽、阴影、反射采样和距…
+这是单 Image pass，iChannel0 是 cubemap，用来给金色表面提供反射。源码开头声明 Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License。 建模核心在 common_map()。它先按 p.z * 0.05 旋转空间，再把 y 方向镜像成上下对称的隧道壁，并用 sin(length(p.xz)*0.25 - iTime*1.5) 做横向波动。随后用两排错位的 sdHexPrism() 通过 mod() 在 x/z 上重复，得到蜂巢形六边柱阵列。map() 对波动表面和 hex pattern 做 smooth max，相当于保留两者交界形成的六边形镂空/凸起结构。 mat() 重复 common_map() 并根据 df0/df1 判断材质区域：六边形正面在橙金到白色之间随 var_z 变化，侧边是更稳定的金色。mainImage() 的相机沿 z 方向 iTime * 20 + 5 前进，raymarch 最多 200 步，步长使用 s * 0.5。命中后计算 normal、环境遮蔽、阴影、反射采样和距离雾。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:cubemap /media/a/793a105653fbdadabdc1325ca08675e1ce48ae5f12e37973829c87bea4be3232.png | …
 
 **独特亮点**
 
@@ -1292,6 +1365,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 - 深读：[doc](../../../deep-generated/shaders/4tX3Rj-Britney_s_Spaceship.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_video_fractal_spaceship）
 - 技术标签：纹理、Cubemap、视频与外部媒体、星空、星云、行星与宇宙尺度、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、鼠标、纹理采样、视频输入、色调映射
 - Pass/Input：pass image 1；input video 1；预览 完整可预览
 
@@ -1301,7 +1375,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 
 **做法拆解**
 
-单 Image pass，输入为一个 webm video。核心距离函数 de() 先把 z 方向做周期折叠，再对 formula() 进行 8 次 amazing-surface 风格迭代，得到分形船体距离；screen() 额外放入两块薄屏幕 SDF，并通过 hid 标记命中的是否是屏幕。 raymarch() 最多 100 步，命中后用 normal()、shadow()、calcAO() 和 light() 做普通局部光照。colorize() 再跑 15 次 fractal orbit trap，为非屏幕表面提供能量线、细节和颜色控制。 视频输入主要在 light() 里使用：命中屏幕时用 texture(iChannel0, mod(1.-p.zy-vec2(.4,0.2), vec2(1.))) 把视频映射到屏幕；非屏幕表面也会采样视频作为微弱的彩色条纹/发光纹理。path() 和 move() 提供自动飞行路径，鼠标可在默认路径基础上旋转视角。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image…
+单 Image pass，输入为一个 webm video。核心距离函数 de() 先把 z 方向做周期折叠，再对 formula() 进行 8 次 amazing-surface 风格迭代，得到分形船体距离；screen() 额外放入两块薄屏幕 SDF，并通过 hid 标记命中的是否是屏幕。 raymarch() 最多 100 步，命中后用 normal()、shadow()、calcAO() 和 light() 做普通局部光照。colorize() 再跑 15 次 fractal orbit trap，为非屏幕表面提供能量线、细节和颜色控制。 视频输入主要在 light() 里使用：命中屏幕时用 texture(iChannel0, mod(1.-p.zy-vec2(.4,0.2), vec2(1.))) 把视频映射到屏幕；非屏幕表面也会采样视频作为微弱的彩色条纹/发光纹理。path() 和 move() 提供自动飞行路径，鼠标可在默认路径基础上旋转视角。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:video mirrored webm | - |
 
 **独特亮点**
 
@@ -1329,6 +1403,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 - 深读：[doc](../../../deep-generated/shaders/4dXSzn-The_cubitree.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_feedback_fractal_cubes_restricted）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、Bloom_Glow、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1338,7 +1413,7 @@ log(r) 加 atan 的坐标域适合做“向中心无限卷入”的植物/花纹
 
 **做法拆解**
 
-这是 Buffer A + Image 的反馈后处理 shader。Buffer A 做主 raymarch。map() 先对空间反复 abs() 镜像，再按固定轴旋转，形成对称分形空间；随后循环 15 次，每次平移、旋转并放置一个随 impulsTime 脉冲变化尺寸的 box，最后再加一个 sphere。ill 全局变量记录当前最近 box 的发光强度，用于后续着色。 raymarche() 只做 42 步距离场推进，normal() 差分法线，ambiantOcclusion() 做 6 步 AO。shade() 使用天空色、方向光、ill 发光项、AO 和雾化混合。Buffer A 在输出时还与上一帧 texture(iChannel0,q) 按 0.8 混合，所以主体有时间拖影/累积感，并通过 jitter 减少锯齿。 Image pass 读取 Buffer A，做高对比幂次调色、IQ 风格 vignette，以及基于 mipmap 的 cheap bloom：textureLod() 读取多个 mip level，把亮部扩散出来。 Pass 结构如下： | Pass | Type | File | Input…
+这是 Buffer A + Image 的反馈后处理 shader。Buffer A 做主 raymarch。map() 先对空间反复 abs() 镜像，再按固定轴旋转，形成对称分形空间；随后循环 15 次，每次平移、旋转并放置一个随 impulsTime 脉冲变化尺寸的 box，最后再加一个 sphere。ill 全局变量记录当前最近 box 的发光强度，用于后续着色。 raymarche() 只做 42 步距离场推进，normal() 差分法线，ambiantOcclusion() 做 6 步 AO。shade() 使用天空色、方向光、ill 发光项、AO 和雾化混合。Buffer A 在输出时还与上一帧 texture(iChannel0,q) 按 0.8 混合，所以主体有时间拖影/累积感，并通过 jitter 减少锯齿。 Image pass 读取 Buffer A，做高对比幂次调色、IQ 风格 vignette，以及基于 mipmap 的 cheap bloom：textureLod() 读取多个 mip level，把亮部扩散出来。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer Buffer A | 0:4dfGRr | | Buf A | buffer | buffer_a.glsl | 0:buffer self-feedback | 0:4dXGR8 |
 
 **独特亮点**
 
@@ -1366,6 +1441,7 @@ abs() 镜像 + 旋转 + 重复放置 box 是快速生成对称分形物体的基
 - 深读：[doc](../../../deep-generated/shaders/wsGSRz-Flying_into_digital_tunnel.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_digital_tunnel_cc_by_3）
 - 技术标签：火焰、极光、闪电、等离子与能量线、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、视频输入、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机、可完整预览
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 
@@ -1375,7 +1451,7 @@ abs() 镜像 + 旋转 + 重复放置 box 是快速生成对称分形物体的基
 
 **做法拆解**
 
-这是 Common + Image 的结构。Common 定义常量、hash 函数和 rotation helper；Image pass 完成重复盒体 SDF、圆柱边界和镜头飞行。 repeatBoxSDF(point) 先按 LINE_SPACE 和 LINE_LENGTH 找当前所在网格 cell，再遍历附近 3x3x3 个 cell。每个 cell 使用 hash33() 生成偏移、长度和颜色，创建一个非常细的 box 线段；函数返回最近线段的颜色和距离。 objectSDF(point) 先用 spaceBounding(point) 给通道中心线增加 z 方向弯曲，再把重复线段和外部圆柱 BOUNDING_CYLINDER、内部空洞 INSIDE_CYLINDER 做 max() 交集，形成中间空、外圈有线段的管道。 rayMarch() 不是只找一次命中，而是在 60 步内沿 SDF 步进时持续累加近场颜色：距离越接近线段、越靠近镜头雾范围，颜色贡献越强。mainImage() 根据当前时间构造沿隧道中心移动的相机，并用前后两个时间点的中心差值推导飞行方向，保证相机沿弯曲通道朝前。 Pass 结构如下： | …
+这是 Common + Image 的结构。Common 定义常量、hash 函数和 rotation helper；Image pass 完成重复盒体 SDF、圆柱边界和镜头飞行。 repeatBoxSDF(point) 先按 LINE_SPACE 和 LINE_LENGTH 找当前所在网格 cell，再遍历附近 3x3x3 个 cell。每个 cell 使用 hash33() 生成偏移、长度和颜色，创建一个非常细的 box 线段；函数返回最近线段的颜色和距离。 objectSDF(point) 先用 spaceBounding(point) 给通道中心线增加 z 方向弯曲，再把重复线段和外部圆柱 BOUNDING_CYLINDER、内部空洞 INSIDE_CYLINDER 做 max() 交集，形成中间空、外圈有线段的管道。 rayMarch() 不是只找一次命中，而是在 60 步内沿 SDF 步进时持续累加近场颜色：距离越接近线段、越靠近镜头雾范围，颜色贡献越强。mainImage() 根据当前时间构造沿隧道中心移动的相机，并用前后两个时间点的中心差值推导飞行方向，保证相机沿弯曲通道朝前。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | | Common | common | common.glsl | - | - |
 
 **独特亮点**
 
@@ -1403,6 +1479,7 @@ abs() 镜像 + 旋转 + 重复放置 box 是快速生成对称分形物体的基
 - 深读：[doc](../../../deep-generated/shaders/Mdf3z7-Menger_Journey.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、法线、阴影、AO 与基础光照、SDF_Raymarching、分形_空间折叠、Hash_随机、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1440,6 +1517,7 @@ Menger 类场景的复杂度主要来自折叠和迭代，不需要资产。；�
 - 深读：[doc](../../../deep-generated/shaders/NstSDs-Hyperbolic_Group_Limit_Set.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、PBR、BRDF、粗糙度与金属度、SDF_Raymarching、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1477,6 +1555,7 @@ Menger 类场景的复杂度主要来自折叠和迭代，不需要资产。；�
 - 深读：[doc](../../../deep-generated/shaders/lssGRM-Angels.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、法线、阴影、AO 与基础光照、SDF_Raymarching、分形_空间折叠、Hash_随机、法线_阴影_AO、反射_折射_Fresnel、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1514,6 +1593,7 @@ Menger 类场景的复杂度主要来自折叠和迭代，不需要资产。；�
 - 深读：[doc](../../../deep-generated/shaders/lljfRD-It_s_a_Question_of_Time.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、鼠标、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1551,6 +1631,7 @@ Apollonian packing 不一定要显式生成所有圆，可以按当前点局部�
 - 深读：[doc](../../../deep-generated/shaders/Mtc3RX-Icosahedron_twist.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 教程，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、分形_空间折叠、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1588,6 +1669,7 @@ Apollonian packing 不一定要显式生成所有圆，可以按当前点局部�
 - 深读：[doc](../../../deep-generated/shaders/ldB3Rz-Larval.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_3）
 - 技术标签：火焰、极光、闪电、等离子与能量线、纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、Cubemap、鼠标、纹理采样、Bloom_Glow
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
@@ -1625,6 +1707,7 @@ KIFS 形体可以用 abs -> scale -> offset -> rotate 的短循环快速搭出�
 - 深读：[doc](../../../deep-generated/shaders/ldyGWm-Menger_Sponge_Variation.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_fractal_reflection）
 - 技术标签：纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、分形_空间折叠、Value_Perlin_Simplex 噪声、法线_阴影_AO、PBR_BRDF
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1634,7 +1717,7 @@ Menger Sponge Variation 是一个木纹化的 Menger 分形走廊。它用四层
 
 **做法拆解**
 
-代码结构为单 Image pass，依赖一张木纹/噪声纹理，复杂度 medium。map 是四层 Menger 变体：前两层接近普通 void cube 重复，第三层用二分空间制造变化，第四层增加细小孔洞。raymarch 命中后使用 tri-planar 纹理采样和一次短反射追踪。 主要技术归类为：Menger sponge variation、fractal SDF、sphere tracing、tri-planar wood texturing、cheap reflection raymarch、AO、soft shadow、barrel-distorted camera。 - GLSL 行数：379 - GLSL 字节数：14086 - 主要函数名：map, trace, refTrace, normal, calculateAO, softShadow, tex3D, sminP, mainImage - bufferReads: 0 - textureSamples: 0 - loops: 5 - noiseMentions: 3 - raymarchMentions: 3 - sdfMentions: 23 …
+代码结构为单 Image pass，依赖一张木纹/噪声纹理，复杂度 medium。map 是四层 Menger 变体：前两层接近普通 void cube 重复，第三层用二分空间制造变化，第四层增加细小孔洞。raymarch 命中后使用 tri-planar 纹理采样和一次短反射追踪。 主要技术归类为：Menger sponge variation、fractal SDF、sphere tracing、tri-planar wood texturing、cheap reflection raymarch、AO、soft shadow、barrel-distorted camera。 - GLSL 行数：379 - GLSL 字节数：14086 - 主要函数名：map, trace, refTrace, normal, calculateAO, softShadow, tex3D, sminP, mainImage - bufferReads: 0 - textureSamples: 0 - loops: 5 - noiseMentions: 3 - raymarchMentions: 3 - sdfMentions: 23 - lightingMentions: 19 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/1f7dca9c22f324751f2a5a59c9b1…
 
 **独特亮点**
 
@@ -1662,6 +1745,7 @@ Menger 类距离场可逐层 max 叠加挖洞，每层尺度不必都严格除�
 - 深读：[doc](../../../deep-generated/shaders/3c2fz1-Root_Sanctum.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_root_sanctum_fractal_tunnel）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、云、雾、烟与体积积分、SDF_Raymarching、纹理采样、Bloom_Glow、分形_空间折叠、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1699,16 +1783,17 @@ P(z) 路径函数同时驱动相机和场景反向偏移，是飞行隧道类 sh
 - 深读：[doc](../../../deep-generated/shaders/ltKGzc-Rhodium_Fractalscape.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 参考，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、音乐 FFT、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射
 - Pass/Input：pass buffer 1，image 1；input buffer 1，musicstream 1；预览 媒体缺失
 
 **为什么读它**
 
-Rhodium Fractalscape 是一个分形结构或迭代形体效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、fractal iteration / folding、volumetric rendering。它还会采样 music…
+Rhodium Fractalscape 是一个分形结构或迭代形体效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、fractal iteration / folding、volumetric rendering。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
 
 **做法拆解**
 
-代码结构初判为 buffer + image，复杂度为 high。 主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：266 - GLSL 字节数：6916 - 主要函数名：calcNormal, castRayx, dof, kifs, mainImage, map, noise, pR, refr, softshadow - buffe…
+代码结构初判为 buffer + image，复杂度为 high。 主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：266 - GLSL 字节数：6916 - 主要函数名：calcNormal, castRayx, dof, kifs, mainImage, map, noise, pR, refr, softshadow - bufferReads: 0 - textureSamples: 1 - loops: 6 - noiseMentions: 5 - raymarchMentions: 0 - sdfMentions: 11 - lightingMentions: 4 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |…
 
 **独特亮点**
 
@@ -1736,16 +1821,17 @@ Rhodium Fractalscape 是一个分形结构或迭代形体效果。代码结构�
 - 深读：[doc](../../../deep-generated/shaders/4df3Rn-Mandelbrot_-_smooth.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：2 / 教程，优先级 90
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Mandelbrot - smooth 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Mandelbrot - smooth 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage、mandelbrot 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：fractal-iteration: fractal iteration / folding。 - GLSL 行数：92 - GLSL 字节数：2912 - 主要函数名：mainImage, mandelbrot - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：fractal-iteration: fractal iteration / folding。 - GLSL 行数：92 - GLSL 字节数：2912 - 主要函数名：mainImage, mandelbrot - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、mandelbrot 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1767,22 +1853,27 @@ Mandelbrot - smooth 是一个分形结构或迭代形体效果。代码结构属
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000141-4df3Rn-Mandelbrot_-_smooth/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、mandelbrot 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #728 Quadtree Truchet / 程序化自然地形或植被场景
 
 - 原站：https://www.shadertoy.com/view/4t3BW4
 - 深读：[doc](../../../deep-generated/shaders/4t3BW4-Quadtree_Truchet.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、鼠标、Bloom_Glow、色调映射、分形_空间折叠、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Quadtree Truchet 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、Voronoi / cellular、fractal iteration / folding。它基本依靠 GLSL 程序生成…
+Quadtree Truchet 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、Voronoi / cellular、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 hash22、mainImage、r2、sBox、sBoxU 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；voronoi-cellular: Voronoi / cellular；fractal-iteration: fractal iteration / folding；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive。 - GLSL 行数：451 - GLSL 字节数：17825 - 主要函数名：hash22, mainImage, r2, sBox, sBoxU - bufferReads: 0 - textureSamples: 0 - loops: 6 - noiseMentions: 3 - raymarchMentions: 1 - sdfMentions: 3 - lightingMentions: 0 - derivativeMentions: …
+代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；voronoi-cellular: Voronoi / cellular；fractal-iteration: fractal iteration / folding；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive。 - GLSL 行数：451 - GLSL 字节数：17825 - 主要函数名：hash22, mainImage, r2, sBox, sBoxU - bufferReads: 0 - textureSamples: 0 - loops: 6 - noiseMentions: 3 - raymarchMentions: 1 - sdfMentions: 3 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 hash22、mainImage、r2、sBox、sBoxU 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/后处理/Bloom_Glow 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1804,12 +1895,17 @@ Quadtree Truchet 是一个程序化自然地形或植被场景。代码结构属
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000140-4t3BW4-Quadtree_Truchet/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 hash22、mainImage、r2、sBox、sBoxU 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/后处理/Bloom_Glow 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #795 kali-traps d / 以 Kali-set surface trap 为主体的体积穿行样本
 
 - 原站：https://www.shadertoy.com/view/4lX3RB
 - 深读：[doc](../../../deep-generated/shaders/4lX3RB-kali-traps_d.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_kali_traps_agplv3）
 - 技术标签：云、雾、烟与体积积分、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、色散_RGB Shift、分形_空间折叠、Hash_随机、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1819,7 +1915,7 @@ Quadtree Truchet 是一个程序化自然地形或植被场景。代码结构属
 
 **做法拆解**
 
-这是单 Image pass，无外部输入。kali(p) 是核心迭代：循环 31 次执行 p = abs(p) / dot(p,p)，累积 average += vec4(p, mag)，再减去固定偏移 vec3(.5,.5,1.1)。返回值包括最终 p 和 mag，全局 average 用来做 trap 分类。 ray_color(pos, dir, stp) 做 40 步体积 march。每步计算 kali(p)，用 pick = abs(k.x - .9) 作为表面 trap 距离，mx = smoothstep(0.02, 0., abs(average.y-.448)) 作为局部形态分支。亮度 bright = 1/(1 + pick * ... * 200)，并将 mx 映射到偏红或灰白的颜色差异。 path(ti, pid) 手工给出 4 组观察位置，每组只做很小的正弦偏移。mainImage() 用 pid = ti/3. + uv.x 让不同屏幕横向区域和时间切换不同分形位置，再用 path(ti+0.3) - path(ti) 得到前向方向，构造相机矩阵。 Pass 结构如下： | Pass | Typ…
+这是单 Image pass，无外部输入。kali(p) 是核心迭代：循环 31 次执行 p = abs(p) / dot(p,p)，累积 average += vec4(p, mag)，再减去固定偏移 vec3(.5,.5,1.1)。返回值包括最终 p 和 mag，全局 average 用来做 trap 分类。 ray_color(pos, dir, stp) 做 40 步体积 march。每步计算 kali(p)，用 pick = abs(k.x - .9) 作为表面 trap 距离，mx = smoothstep(0.02, 0., abs(average.y-.448)) 作为局部形态分支。亮度 bright = 1/(1 + pick * ... * 200)，并将 mx 映射到偏红或灰白的颜色差异。 path(ti, pid) 手工给出 4 组观察位置，每组只做很小的正弦偏移。mainImage() 用 pid = ti/3. + uv.x 让不同屏幕横向区域和时间切换不同分形位置，再用 path(ti+0.3) - path(ti) 得到前向方向，构造相机矩阵。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - |
 
 **独特亮点**
 
@@ -1847,6 +1943,7 @@ Quadtree Truchet 是一个程序化自然地形或植被场景。代码结构属
 - 深读：[doc](../../../deep-generated/shaders/tlVGDt-Octagrams.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、2D SDF 图形、Bloom_Glow、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1884,6 +1981,7 @@ SDF box 经过旋转、重复和对称排列，可以形成复杂纹样。；mod
 - 深读：[doc](../../../deep-generated/shaders/4sjSW1-Remnant_X.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 进阶，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、音频、鼠标、键盘与交互控制、SDF_Raymarching、鼠标、音乐 FFT、Sound Pass 合成声音、纹理采样、Bloom_Glow
 - Pass/Input：pass image 1，sound 1；input texture 1；预览 完整可预览
 
@@ -1921,6 +2019,7 @@ Image pass 是 Mandelbox/boxplorer 风格的分形距离估计。Map 对四维�
 - 深读：[doc](../../../deep-generated/shaders/mtScRc-Inside_the_mandelbulb_II.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：5 / 进阶，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、抗锯齿、色调映射、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 1；预览 完整可预览
 
@@ -1958,6 +2057,7 @@ Mandelbulb 的距离估计需要同步维护导数 dr，否则 raymarch 不稳�
 - 深读：[doc](../../../deep-generated/shaders/tt2XzG-Sphere_Gears.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、音频、鼠标、键盘与交互控制、解析几何求交、SDF_Raymarching、Sound Pass 合成声音、纹理采样、抗锯齿
 - Pass/Input：pass image 1，sound 1；input texture 1；预览 完整可预览
 
@@ -1995,6 +2095,7 @@ Image + Sound 两个 pass。Image 里 gear 构造单个球面齿轮：先按时�
 - 深读：[doc](../../../deep-generated/shaders/4s3SRN-Fractal_Flythrough.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、反射、折射、Fresnel 与玻璃/水/晶体、曲线_线段距离、SDF_Raymarching、Cubemap、纹理采样、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1；input cubemap 1，texture 1；预览 完整可预览
 
@@ -2032,6 +2133,7 @@ Image + Sound 两个 pass。Image 里 gear 构造单个球面齿轮：先按时�
 - 深读：[doc](../../../deep-generated/shaders/7lKSWW-Truchet_Kaleidoscope_FTW.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、分形_空间折叠、Hash_随机、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2069,6 +2171,7 @@ Truchet tile 适合生成“局部随机但整体连续”的路径图案。；k
 - 深读：[doc](../../../deep-generated/shaders/ltlSWf-Flux_Core.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、法线、阴影、AO 与基础光照、性能、压缩表达、Code Golf 与 Demoscene 技巧、解析几何求交、SDF_Raymarching、Bloom_Glow、分形_空间折叠、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2106,6 +2209,7 @@ Truchet tile 适合生成“局部随机但整体连续”的路径图案。；k
 - 深读：[doc](../../../deep-generated/shaders/tsBSWD-Colored_lines.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、分形_空间折叠、法线_阴影_AO、体积渲染
 - Pass/Input：pass buffer 1，image 1；input buffer 1；预览 完整可预览
 
@@ -2142,6 +2246,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 - 深读：[doc](../../../deep-generated/shaders/4lGyW1-Shaderdough_fairy.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、坐标系统、时间驱动与调色、SDF_Raymarching、音乐 FFT、Bloom_Glow、分形_空间折叠、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2178,6 +2283,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 - 深读：[doc](../../../deep-generated/shaders/4dBXWD-Spherical_polyhedra.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 教程，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、相机射线与解析几何求交、解析几何求交、Cubemap、鼠标、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2214,6 +2320,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 - 深读：[doc](../../../deep-generated/shaders/tXtyW8-tm_gyroid_2.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、鼠标、色调映射、法线_阴影_AO、路径追踪、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2223,7 +2330,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 
 **做法拆解**
 
-单 Image pass，核心距离函数是 gyroid：dot(cos(p), sin(p.zxy)) + 1。map(p) 同时评估两套 gyroid，一套在原点，一套在 z 方向平移 PI，选择较小距离并把全局 material id m 设为 1 或 2。这样场景有两类交错的 gyroid 壳层。 raymarch 迭代最多 150 步，命中阈值 abs(d)<.001。getNormal 使用 tetrahedral 差分，getAO 沿法线采样 4 次做简易 AO。trace 支持 2 次 bounce：每次 raymarch 命中后计算 fog、法线、光照、材质色、AO，然后将射线按法线反射并用 fresnel 更新 throughput。 法线在基础差分上加了一项 pow(abs(cos(p*64)),16)*.1，制造细密 bump。光照包括主光方向、sin(sn*2) 派生的彩色项、另一方向的 diffuse、specular 和材质斑点 freck=dot(cos(p*23),vec3(1))。材质 id 1 偏蓝紫，id 2 偏棕橙，并用 freck 做点状明暗。 相机沿 z 方向随时间前进，默认会旋…
+单 Image pass，核心距离函数是 gyroid：dot(cos(p), sin(p.zxy)) + 1。map(p) 同时评估两套 gyroid，一套在原点，一套在 z 方向平移 PI，选择较小距离并把全局 material id m 设为 1 或 2。这样场景有两类交错的 gyroid 壳层。 raymarch 迭代最多 150 步，命中阈值 abs(d)<.001。getNormal 使用 tetrahedral 差分，getAO 沿法线采样 4 次做简易 AO。trace 支持 2 次 bounce：每次 raymarch 命中后计算 fog、法线、光照、材质色、AO，然后将射线按法线反射并用 fresnel 更新 throughput。 法线在基础差分上加了一项 pow(abs(cos(p*64)),16)*.1，制造细密 bump。光照包括主光方向、sin(sn*2) 派生的彩色项、另一方向的 diffuse、specular 和材质斑点 freck=dot(cos(p*23),vec3(1))。材质 id 1 偏蓝紫，id 2 偏棕橙，并用 freck 做点状明暗。 相机沿 z 方向随时间前进，默认会旋转视线并用 lookAt 朝向时间变化的目标；按鼠标时可手动旋转。最后做 vignette 和 gamma。
 
 **独特亮点**
 
@@ -2251,6 +2358,7 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 - 深读：[doc](../../../deep-generated/shaders/WslyzX-Impossible_Ring.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_impossible_ring_raymarch）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、2D SDF 图形、分形_空间折叠、法线_阴影_AO、可完整预览、多 Pass 管线
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2288,16 +2396,17 @@ Buffer A 负责主体渲染。sd2d 对平面坐标反复做折叠、旋转、缩
 - 深读：[doc](../../../deep-generated/shaders/ldl3zr-M_bius_balls.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 89
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、音乐 FFT、纹理采样、视频输入
 - Pass/Input：pass image 1；input texture 2，cubemap 1；预览 完整可预览
 
 **为什么读它**
 
-Möbius balls 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、postprocess / screen filt…
+Möbius balls 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、postprocess / screen filter。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 ao、dualmoebius、f、getcolor、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：260 - GLSL 字节数：6623 - 主要函数名：ao, dualmoebius, f, getcolor, mainImage, moebius, r, rp, sinv, smax, smin, somestep, sphere, spheres, textureAVG, textureBlured - bufferReads: 0 - textureSamples: 3 - loops: 4 - noiseMentions: 0 - raymarchMentions: …
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：260 - GLSL 字节数：6623 - 主要函数名：ao, dualmoebius, f, getcolor, mainImage, moebius, r, rp, sinv, smax, smin, somestep, sphere, spheres, textureAVG, textureBlured - bufferReads: 0 - textureSamples: 3 - loops: 4 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 15 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 1:texture /media/a/cd4c518bc6ef165c39d4405b347b51ba40f8d7a065ab0e8d2e4f422cbc1e8a43.jpg<br>2:texture /media/a/92d7758c402f092701…
 
 **独特亮点**
 
@@ -2319,12 +2428,17 @@ Möbius balls 是一个以程序几何为核心的三维 shader。代码结构�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000117-ldl3zr-M_bius_balls/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 ao、dualmoebius、f、getcolor、mainImage、moebius 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #132 Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...
 
 - 原站：https://www.shadertoy.com/view/ttscWn
 - 深读：[doc](../../../deep-generated/shaders/ttscWn-Mandelbrot_Pattern_Decoration.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、抗锯齿、分形_空间折叠、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2362,6 +2476,7 @@ Mandelbrot/Julia 不只能按迭代次数上色，也可以把最终 z 当作 pa
 - 深读：[doc](../../../deep-generated/shaders/NlsXDH-Exit_the_Matrix.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、Bloom_Glow、分形_空间折叠、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2399,6 +2514,7 @@ KIFS 折叠结构很适合做数字空间、城市内部和电路通道。；用
 - 深读：[doc](../../../deep-generated/shaders/XlfBR7-Tribute_to_Marc-Antoine_Mathieu.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：风格化插画、海报、笔触与非真实感渲染、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、分形_空间折叠、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2436,6 +2552,7 @@ displaceLoop 可把直线建筑网格弯成环形/管状建筑空间。；角向
 - 深读：[doc](../../../deep-generated/shaders/tlGfzd-Liberation_of_the_True_Self.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、路径追踪
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2473,6 +2590,7 @@ de 是距离估计函数。它先随时间旋转空间，然后对 p 做多轮 a
 - 深读：[doc](../../../deep-generated/shaders/Wl3fzM-Apollian_with_a_twist.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Bloom_Glow、色调映射、分形_空间折叠、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2510,6 +2628,7 @@ apollian(vec4 p,s) 是核心：它在 7 次循环中把四维点折回 [-1,1] �
 - 深读：[doc](../../../deep-generated/shaders/4sX3R2-Monster.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted）
 - 技术标签：法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、Cubemap、Blur_Gaussian_Bokeh、分形_空间折叠、Hash_随机
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
@@ -2546,6 +2665,7 @@ orbit trap 不只可做 AO，也能驱动条纹材质和局部颜色。；cubema
 - 深读：[doc](../../../deep-generated/shaders/Wl2Gz1-mandelbrot_orbit_trap_periods.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、鼠标、纹理采样、抗锯齿、分形_空间折叠、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2582,6 +2702,7 @@ orbit trap 不只可用于贴图式调色，也可以记录首次命中迭代数
 - 深读：[doc](../../../deep-generated/shaders/Msl3WH-Warp_speed.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：2 / 案例，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：星空、星云、行星与宇宙尺度、性能、压缩表达、Code Golf 与 Demoscene 技巧、音频、鼠标、键盘与交互控制、音乐 FFT、视频输入、Blur_Gaussian_Bokeh、Domain Warping、分形_空间折叠
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -2619,6 +2740,7 @@ Kali fold 可以用很少代码生成高密度星云/隧道纹理。；p.z = mod
 - 深读：[doc](../../../deep-generated/shaders/WtjyzR-Path_to_the_colorful_infinity.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：2 / 案例，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、星空、星云、行星与宇宙尺度、SDF_Raymarching、色调映射、分形_空间折叠、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2655,16 +2777,17 @@ Kali fold 可以用很少代码生成高密度星云/隧道纹理。；p.z = mod
 - 深读：[doc](../../../deep-generated/shaders/csjGDD-_In_rcia_2022_Energetic_Flyby.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 88
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-[Inércia 2022] Energetic Flyby 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生…
+[Inércia 2022] Energetic Flyby 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 coso、de、fractal、lookat、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading。 - GLSL 行数：137 - GLSL 字节数：3282 - 主要函数名：coso, de, fractal, lookat, mainImage, march, path, rot - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image |…
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading。 - GLSL 行数：137 - GLSL 字节数：3282 - 主要函数名：coso, de, fractal, lookat, mainImage, march, path, rot - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 coso、de、fractal、lookat、mainImage、march 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -2686,22 +2809,27 @@ Kali fold 可以用很少代码生成高密度星云/隧道纹理。；p.z = mod
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000137-csjGDD-_In_rcia_2022_Energetic_Flyby/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 coso、de、fractal、lookat、mainImage、march 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #818 Iterations - trigonometric / Iterations - trigonometric 相关的程...
 
 - 原站：https://www.shadertoy.com/view/Mdl3RH
 - 深读：[doc](../../../deep-generated/shaders/Mdl3RH-Iterations_-_trigonometric.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：2 / 案例，优先级 88
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：2D 形状函数、mask 与抗锯齿、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Iterations - trigonometric 是一个Iterations - trigonometric 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测…
+Iterations - trigonometric 是一个Iterations - trigonometric 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 iterate、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading。 - GLSL 行数：101 - GLSL 字节数：3086 - 主要函数名：iterate, mainImage - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 2 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading。 - GLSL 行数：101 - GLSL 字节数：3086 - 主要函数名：iterate, mainImage - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 2 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 iterate、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -2723,22 +2851,27 @@ Iterations - trigonometric 是一个Iterations - trigonometric 相关的程序�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000129-Mdl3RH-Iterations_-_trigonometric/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 iterate、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #857 Server Room / 分形结构或迭代形体效果
 
 - 原站：https://www.shadertoy.com/view/MdySzc
 - 深读：[doc](../../../deep-generated/shaders/MdySzc-Server_Room.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 88
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、SDF_Raymarching、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Server Room 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、Voronoi / cellular。它基本依靠 GLSL 程序生成画面，没有检测到非 b…
+Server Room 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、Voronoi / cellular。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 ao、camera、hash、mainImage、map 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading。 - GLSL 行数：171 - GLSL 字节数：3434 - 主要函数名：ao, camera, hash, mainImage, map, march, material, noise, normal, path, voronoi - bufferReads: 0 - textureSamples: 0 - loops: 7 - noiseMentions: 10 - raymarchMentions: 2 - sdfM…
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading。 - GLSL 行数：171 - GLSL 字节数：3434 - 主要函数名：ao, camera, hash, mainImage, map, march, material, noise, normal, path, voronoi - bufferReads: 0 - textureSamples: 0 - loops: 7 - noiseMentions: 10 - raymarchMentions: 2 - sdfMentions: 9 - lightingMentions: 2 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 ao、camera、hash、mainImage、map、march 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号…
 
 **独特亮点**
 
@@ -2760,22 +2893,27 @@ Server Room 是一个分形结构或迭代形体效果。代码结构属于 sing
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000125-MdySzc-Server_Room/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 ao、camera、hash、mainImage、map、march 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/分形_空间折叠 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #880 fractal pulse / 分形结构或迭代形体效果
 
 - 原站：https://www.shadertoy.com/view/MlsfR4
 - 深读：[doc](../../../deep-generated/shaders/MlsfR4-fractal_pulse.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 88
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input buffer 1；预览 完整可预览
 
 **为什么读它**
 
-fractal pulse 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer…
+fractal pulse 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 calcAO、calcNormal、camera、fractal、length6 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading。 - GLSL 行数：159 - GLSL 字节数：3655 - 主要函数名：calcAO, calcNormal, camera, fractal, length6, mainImage, map, march, pR, render - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 8 - lightingMentions: 4 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|-…
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading。 - GLSL 行数：159 - GLSL 字节数：3655 - 主要函数名：calcAO, calcNormal, camera, fractal, length6, mainImage, map, march, pR, render - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 8 - lightingMentions: 4 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer /media/previz/buffer01.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 calcAO、calcNormal、camera、fractal、length6、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -2797,22 +2935,27 @@ fractal pulse 是一个分形结构或迭代形体效果。代码结构属于 si
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000123-MlsfR4-fractal_pulse/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 calcAO、calcNormal、camera、fractal、length6、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #893 kaleidoscopic iterative function / 分形结构或迭代形体效果
 
 - 原站：https://www.shadertoy.com/view/MdKyRw
 - 深读：[doc](../../../deep-generated/shaders/MdKyRw-kaleidoscopic_iterative_function.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 88
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、路径追踪、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-kaleidoscopic iterative function 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、path tracing…
+kaleidoscopic iterative function 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、path tracing / ray tracing。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 dive、mainImage、map、norm 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing。 - GLSL 行数：60 - GLSL 字节数：1551 - 主要函数名：dive, mainImage, map, norm - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 8 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---…
+代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing。 - GLSL 行数：60 - GLSL 字节数：1551 - 主要函数名：dive, mainImage, map, norm - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 8 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 dive、mainImage、map、norm 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -2834,22 +2977,27 @@ kaleidoscopic iterative function 是一个分形结构或迭代形体效果。�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000122-MdKyRw-kaleidoscopic_iterative_function/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 dive、mainImage、map、norm 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #908 Ancient Temple / 分形结构或迭代形体效果
 
 - 原站：https://www.shadertoy.com/view/4lX3Rj
 - 深读：[doc](../../../deep-generated/shaders/4lX3Rj-Ancient_Temple.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 88
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Ancient Temple 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fractal iteration / folding、lighting / material shading。它基本依靠 GLS…
+Ancient Temple 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 calcAO、de、kset、light、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：187 - GLSL 字节数：4430 - 主要函数名：calcAO, de, kset, light, mainImage, normal, raymarch, shadow, smin - bufferReads: 0 - textureSamples: 1 - loops: 5 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 2 - lightingMentions: 4 - derivativeMentions…
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：187 - GLSL 字节数：4430 - 主要函数名：calcAO, de, kset, light, mainImage, normal, raymarch, shadow, smin - bufferReads: 0 - textureSamples: 1 - loops: 5 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 2 - lightingMentions: 4 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 calcAO、de、kset、light、mainImage、normal 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -2871,22 +3019,27 @@ Ancient Temple 是一个分形结构或迭代形体效果。代码结构属于 s
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000121-4lX3Rj-Ancient_Temple/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 calcAO、de、kset、light、mainImage、normal 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #953 More Fractal Ropes / 分形结构或迭代形体效果
 
 - 原站：https://www.shadertoy.com/view/7sscW4
 - 深读：[doc](../../../deep-generated/shaders/7sscW4-More_Fractal_Ropes.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 88
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、音乐 FFT、视频输入、Bloom_Glow
 - Pass/Input：pass common 1，image 1；input cubemap 1；预览 完整可预览
 
 **为什么读它**
 
-More Fractal Ropes 是一个分形结构或迭代形体效果。代码结构属于 image + common，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、postprocess / screen filter。它…
+More Fractal Ropes 是一个分形结构或迭代形体效果。代码结构属于 image + common，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、postprocess / screen filter。它还会采样 cubemap 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 GetDist、GetNormal、GetRayDir、RayMarch、Rot 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 image + common，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：162 - GLSL 字节数：4918 - 主要函数名：GetDist, GetNormal, GetRayDir, RayMarch, Rot, h21, mainImage, mlength, pal, thc, ths - bufferReads: 0 - textureSamples: 1 - loops: 2 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 0 - lightingMentions: 2 - …
+代码结构初判为 image + common，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：162 - GLSL 字节数：4918 - 主要函数名：GetDist, GetNormal, GetRayDir, RayMarch, Rot, h21, mainImage, mlength, pal, thc, ths - bufferReads: 0 - textureSamples: 1 - loops: 2 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 0 - lightingMentions: 2 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:cubemap /media/a/793a105653fbdadabdc1325ca08675e1ce48ae5f12e37973829c87bea4be3232.png | 0:4dfGRr | | Common | common | common.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 Get…
 
 **独特亮点**
 
@@ -2908,12 +3061,17 @@ More Fractal Ropes 是一个分形结构或迭代形体效果。代码结构属�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000117-7sscW4-More_Fractal_Ropes/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 GetDist、GetNormal、GetRayDir、RayMarch、Rot、h21 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #103 Generators / 抽象科幻发生器场景
 
 - 原站：https://www.shadertoy.com/view/Xtf3Rn
 - 深读：[doc](../../../deep-generated/shaders/Xtf3Rn-Generators.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 87
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、Bloom_Glow、CRT_Glitch_扫描线、分形_空间折叠、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2951,6 +3109,7 @@ More Fractal Ropes 是一个分形结构或迭代形体效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/WdB3Dw-Bubble_rings.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 87
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、半透明、次表面散射与有机材质、火焰、极光、闪电、等离子与能量线、解析几何求交、SDF_Raymarching、Bloom_Glow、可完整预览、多 Pass 管线
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2988,6 +3147,7 @@ More Fractal Ropes 是一个分形结构或迭代形体效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/XlX3Rj-Circuits.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 87
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、性能、压缩表达、Code Golf 与 Demoscene 技巧、音乐 FFT、纹理采样、抗锯齿、Blur_Gaussian_Bokeh、分形_空间折叠
 - Pass/Input：pass image 1；input music 1，texture 1；预览 完整可预览
 
@@ -3025,6 +3185,7 @@ abs(z)/dot(z,z)-c 一类反演迭代很适合生成电路/符号感图案。；�
 - 深读：[doc](../../../deep-generated/shaders/332XWd-Undulating_Urchin.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 87
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、坐标系统、时间驱动与调色、SDF_Raymarching、Cubemap、鼠标、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
@@ -3062,6 +3223,7 @@ abs(z)/dot(z,z)-c 一类反演迭代很适合生成电路/符号感图案。；�
 - 深读：[doc](../../../deep-generated/shaders/lslGWr-Simplicity.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 87
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、分形_空间折叠、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3099,6 +3261,7 @@ abs(p)/dot(p,p)+offset 是少量代码生成复杂分形云纹的高性价比公
 - 深读：[doc](../../../deep-generated/shaders/4dsGD7-The_Inversion_Machine.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 87
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：音频、鼠标、键盘与交互控制、火焰、极光、闪电、等离子与能量线、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、Sound Pass 合成声音、Bloom_Glow、CRT_Glitch_扫描线、分形_空间折叠
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -3136,6 +3299,7 @@ de 直接体现标题里的 inversion。它先计算 dotp=dot(p,p)，再做 p = 
 - 深读：[doc](../../../deep-generated/shaders/NddSWs-Taste_of_Noise_7.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 86
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览、多 Pass 管线
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
@@ -3173,6 +3337,7 @@ Image pass 只负责显示 Buffer A。Common 放 hash、平滑最小值和旋转
 - 深读：[doc](../../../deep-generated/shaders/ttKGDt-Phantom_Star_for_CineShader.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 86
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Blur_Gaussian_Bokeh、分形_空间折叠、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3210,6 +3375,7 @@ abs(map) 累积适合做“发光体积”，不用停在表面。；极角重�
 - 深读：[doc](../../../deep-generated/shaders/WfcGWj-Trailing_the_Twinkling_Tunnel_...md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 86
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、音频、鼠标、键盘与交互控制、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、反射_折射_Fresnel、体积渲染
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -3247,6 +3413,7 @@ Gyroid 距离函数可以用很少代码生成丰富的洞穴/隧道截面。；
 - 深读：[doc](../../../deep-generated/shaders/llXfRr-fractal_trees_gif.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 86
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：地形、山谷、沙漠与自然场景、云、雾、烟与体积积分、SDF_Raymarching、分形_空间折叠、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3284,6 +3451,7 @@ Gyroid 距离函数可以用很少代码生成丰富的洞穴/隧道截面。；
 - 深读：[doc](../../../deep-generated/shaders/33cGDj-Clearly_a_bug.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 86
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、Bloom_Glow、分形_空间折叠、Hash_随机、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3321,6 +3489,7 @@ Gyroid 距离函数可以用很少代码生成丰富的洞穴/隧道截面。；
 - 深读：[doc](../../../deep-generated/shaders/ltB3DG-Ethereal.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 案例，优先级 86
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、性能、压缩表达、Code Golf 与 Demoscene 技巧、解析几何求交、鼠标、纹理采样、分形_空间折叠、Value_Perlin_Simplex 噪声、体积渲染
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -3358,16 +3527,17 @@ Kaliset 迭代适合快速生成细碎、星尘状的体积纹理。；用球形
 - 深读：[doc](../../../deep-generated/shaders/4t3SzN-Iterations_-_inversion_2.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：2 / 案例，优先级 86
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：2D 形状函数、mask 与抗锯齿、SDF_Raymarching、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Iterations - inversion 2 是一个Iterations - inversion 2 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 b…
+Iterations - inversion 2 是一个Iterations - inversion 2 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage、shape 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading。 - GLSL 行数：86 - GLSL 字节数：2904 - 主要函数名：mainImage, shape - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading。 - GLSL 行数：86 - GLSL 字节数：2904 - 主要函数名：mainImage, shape - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、shape 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -3389,22 +3559,27 @@ Iterations - inversion 2 是一个Iterations - inversion 2 相关的程序视觉
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000121-4t3SzN-Iterations_-_inversion_2/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、shape 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #939 Mycorrhizae [294] / 以程序几何为核心的三维 shader
 
 - 原站：https://www.shadertoy.com/view/33VGzW
 - 深读：[doc](../../../deep-generated/shaders/33VGzW-Mycorrhizae_294_.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：2 / 案例，优先级 86
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧、Hash、随机、噪声与 fBM、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、可完整预览、反馈 Buffer
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Mycorrhizae [294] 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、temporal feedback / accumulation、audio / sound r…
+Mycorrhizae [294] 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、temporal feedback / accumulation、audio / sound reactive。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；temporal-feedback: temporal feedback / accumulation；audio-reactive: audio / sound reactive。 - GLSL 行数：38 - GLSL 字节数：1273 - 主要函数名：mainImage - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 4 - raymarchMentions: 2 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image |…
+代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；temporal-feedback: temporal feedback / accumulation；audio-reactive: audio / sound reactive。 - GLSL 行数：38 - GLSL 字节数：1273 - 主要函数名：mainImage - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 4 - raymarchMentions: 2 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -3426,12 +3601,17 @@ Mycorrhizae [294] 是一个以程序几何为核心的三维 shader。代码结�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000119-33VGzW-Mycorrhizae_294_/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #10 Fractal Land / 卡通化分形飞行场景
 
 - 原站：https://www.shadertoy.com/view/XsBXWt
 - 深读：[doc](../../../deep-generated/shaders/XsBXWt-Fractal_Land.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 84
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：风格化插画、海报、笔触与非真实感渲染、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1，sound 1；input music 1，texture 1；预览 完整可预览
 
@@ -3469,6 +3649,7 @@ Image + Sound pass，输入包括 music 和 texture。源码注释称它原本�
 - 深读：[doc](../../../deep-generated/shaders/llVXRd-Geodesic_tiling.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 进阶，优先级 84
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、星空、星云、行星与宇宙尺度、SDF_Raymarching、鼠标、抗锯齿、Bloom_Glow、分形_空间折叠、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3506,16 +3687,17 @@ Image + Sound pass，输入包括 music 和 texture。源码注释称它原本�
 - 深读：[doc](../../../deep-generated/shaders/XdSSz1-String_theory.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：1 / 案例，优先级 84
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：2D 形状函数、mask 与抗锯齿、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、分形_空间折叠、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-String theory 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+String theory 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 f、mainImage、mm2 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：fractal-iteration: fractal iteration / folding。 - GLSL 行数：49 - GLSL 字节数：1348 - 主要函数名：f, mainImage, mm2 - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：fractal-iteration: fractal iteration / folding。 - GLSL 行数：49 - GLSL 字节数：1348 - 主要函数名：f, mainImage, mm2 - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 f、mainImage、mm2 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -3537,12 +3719,17 @@ String theory 是一个分形结构或迭代形体效果。代码结构属于 si
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000128-XdSSz1-String_theory/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 f、mainImage、mm2 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #28 fractal pyramid / 短小的分形 raymarch shader
 
 - 原站：https://www.shadertoy.com/view/tsXBzS
 - 深读：[doc](../../../deep-generated/shaders/tsXBzS-fractal_pyramid.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 82
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、Bloom_Glow、分形_空间折叠、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

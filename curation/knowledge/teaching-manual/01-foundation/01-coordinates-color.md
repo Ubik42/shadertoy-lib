@@ -27,12 +27,46 @@
 
 先看最终画面和 `mainImage`，再找坐标变换、mask、调色函数。不要急着读所有宏，先把每个像素如何变色讲清楚。
 
+## 导学路线
+
+### 先读代表案例
+
+优先从这些条目进入本章。它们要么已经深读，要么在当前章节里优先级最高，适合建立本章的基本判断。
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #9 Shader Art Coding Introduction / shader art 入门型发光图案 | 已深读，可直接学习（reviewed_visual_and_code） | 一个 shader art 入门型发光图案。它用规范化坐标、重复空间、距离线条和调色板函数构造对称的霓虹徽章。适合学习如何从一个片元坐标出发，逐步得到重复图形、颜色变化和 glow，而不是学习复杂 3D 或物理渲染。 | [doc](../../../deep-generated/shaders/mtyGWy-Shader_Art_Coding_Introduction.md) |
+| #34 GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集 | 已深读，可直接学习（reviewed_visual_and_code） | 一个早期 Shadertoy GLSL 2D 入门教程合集。它把 28 个教程塞进同一个 Image pass，通过 TUTORIAL 宏切换章节，从最基础的颜色输出、坐标系统和形状函数，一路讲到抗锯齿、混色、变换、动画、纹理、鼠标输入和… | [doc](../../../deep-generated/shaders/Md23DV-GLSL_2D_Tutorials.md) |
+| #43 Palettes / 余弦调色板公式演示 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个余弦调色板公式演示 shader。它用四个 vec3 参数控制中心、幅度、频率和相位，快速生成可循环、平滑、便宜的颜色序列，并展示七组不同参数的结果。适合学习程序配色、shader 调色板和无查表渐变。 | [doc](../../../deep-generated/shaders/ll2GD3-Palettes.md) |
+| #223 Will it blend / 颜色插值方式对比 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个颜色插值方式对比 shader。它把 RGB、HSV、CIE Lch 和自定义饱和度修正混合放在同一画面中，直观展示为什么普通 RGB lerp 容易变灰，以及如何通过颜色空间或饱和度补偿得到更鲜活的渐变。 | [doc](../../../deep-generated/shaders/lsdGzN-Will_it_blend.md) |
+| #165 [SIG2014] - Total Noob / 极坐标入门 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个极坐标入门 shader：把屏幕点转为角度和半径，用角度控制循环 RGB 颜色，用径向反比衰减画出发光圆环。代码简单但完整展示了 polar mapping、时间变色和基础 glow 的组合。 | [doc](../../../deep-generated/shaders/XdlSDs-_SIG2014_-_Total_Noob.md) |
+| #369 Smooth HSV / 平滑 HSV 转 RGB 的颜色空间演示 | 已深读，可直接学习（reviewed_visual_and_code_mit） | 一个平滑 HSV 转 RGB 的颜色空间演示。它在标准 HSV 分段线性转换之后加入 cubic smoothstep，使 hue 线性变化时 RGB 分量更连续，并用全屏 hue/value 渐变对比标准版本和平滑版本。 | [doc](../../../deep-generated/shaders/MsS3Wc-Smooth_HSV.md) |
+| #233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个极坐标噪声驱动的发光环测试 shader。它把屏幕空间映射成环形坐标，用火焰噪声生成边缘扰动，再用紫蓝色 ramp 着色，适合学习选中轮廓、能量护盾或圆形 UI glow 的基础做法。 | [doc](../../../deep-generated/shaders/4dSfDK-glow_shader_test_2.md) |
+
+### 横向比较顺序
+
+- 2D 形状函数、mask 与抗锯齿：3 个。先读 #9 Shader Art Coding Introduction / shader art 入门型发光图案、#34 GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集、#165 [SIG2014] - Total Noob / 极坐标入门 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- Shader 内应用、小游戏、GUI 与文字系统：3 个。先读 #223 Will it blend / 颜色插值方式对比 shader、#369 Smooth HSV / 平滑 HSV 转 RGB 的颜色空间演示、#233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 性能、压缩表达、Code Golf 与 Demoscene 技巧：1 个。先读 #43 Palettes / 余弦调色板公式演示 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 相机射线与解析几何求交：1 个。先读 #951 Sphere mappings / Sphere mappings 相关的程序视觉效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- Bloom、景深、运动模糊、色调映射与风格化后期：1 个。先读 #938 Glossy Gradients / Glossy Gradients 相关的程序视觉效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
+
+### 下一批补写重点
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #951 Sphere mappings / Sphere mappings 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Sphere mappings 是一个Sphere mappings 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程… | [doc](../../../deep-generated/shaders/4sjXW1-Sphere_mappings.md) |
+| #938 Glossy Gradients / Glossy Gradients 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Glossy Gradients 是一个Glossy Gradients 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer… | [doc](../../../deep-generated/shaders/lX2GDR-Glossy_Gradients.md) |
+
+本章学习目标：掌握 fragCoord 到 UV、屏幕比例修正、时间动画、palette、gamma 和基础颜色输出。
+
 ## 本章技术分布
 
 - Shader 数量：9
 - 难度范围：1-2
 - 角色结构：教程 7，案例 1，参考 1
 - 预览能力：完整可预览 9
+- 整理质量：已深读 7，结构化草稿 2，其他生成/未知 0
 
 高频辅助技术：
 
@@ -57,7 +91,7 @@
 
 ### 2D 形状函数、mask 与抗锯齿（3）
 
-共同技术：掌握 fragCoord 到 UV、屏幕比例修正、时间动画、palette、gamma 和基础颜色输出。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/后处理/抗锯齿。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/后处理/抗锯齿。 本章目标仍然是：掌握 fragCoord 到 UV、屏幕比例修正、时间动画、palette、gamma 和基础颜色输出。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -67,7 +101,7 @@
 
 ### Shader 内应用、小游戏、GUI 与文字系统（3）
 
-共同技术：掌握 fragCoord 到 UV、屏幕比例修正、时间动画、palette、gamma 和基础颜色输出。主要共享 技术实现/运行能力/可完整预览、技术实现/音视频与输入/鼠标、技术实现/运行能力/依赖键盘_鼠标交互。
+合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/音视频与输入/鼠标、技术实现/运行能力/依赖键盘_鼠标交互。 本章目标仍然是：掌握 fragCoord 到 UV、屏幕比例修正、时间动画、palette、gamma 和基础颜色输出。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -83,6 +117,7 @@
 - 深读：[doc](../../../deep-generated/shaders/mtyGWy-Shader_Art_Coding_Introduction.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 坐标系统、时间驱动与调色
 - 难度与角色：1 / 教程，优先级 99
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Bloom_Glow、分形_空间折叠、可完整预览、多 Pass 管线
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -119,6 +154,7 @@
 - 深读：[doc](../../../deep-generated/shaders/Md23DV-GLSL_2D_Tutorials.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 坐标系统、时间驱动与调色
 - 难度与角色：1 / 教程，优先级 99
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、纹理采样、抗锯齿、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
@@ -156,6 +192,7 @@
 - 深读：[doc](../../../deep-generated/shaders/ll2GD3-Palettes.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 坐标系统、时间驱动与调色
 - 难度与角色：1 / 教程，优先级 98
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、分形_空间折叠、可完整预览、粒子系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -193,6 +230,7 @@
 - 深读：[doc](../../../deep-generated/shaders/lsdGzN-Will_it_blend.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 坐标系统、时间驱动与调色
 - 难度与角色：2 / 参考，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、鼠标、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -230,6 +268,7 @@
 - 深读：[doc](../../../deep-generated/shaders/XdlSDs-_SIG2014_-_Total_Noob.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 坐标系统、时间驱动与调色
 - 难度与角色：1 / 教程，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、抗锯齿、Bloom_Glow、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -267,6 +306,7 @@ atan + length 是做环形 UI、雷达、色相环的基本模板。；角度归
 - 深读：[doc](../../../deep-generated/shaders/MsS3Wc-Smooth_HSV.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 坐标系统、时间驱动与调色
 - 难度与角色：1 / 教程，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mit）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、曲线_线段距离、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -303,16 +343,17 @@ atan + length 是做环形 UI、雷达、色相环的基本模板。；角度归
 - 深读：[doc](../../../deep-generated/shaders/4sjXW1-Sphere_mappings.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 坐标系统、时间驱动与调色
 - 难度与角色：2 / 教程，优先级 92
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：相机射线与解析几何求交、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、Cubemap、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Sphere mappings 是一个Sphere mappings 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只…
+Sphere mappings 是一个Sphere mappings 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 cubeproj、healpix、hsv2rgb、iSphere、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading。 - GLSL 行数：134 - GLSL 字节数：3450 - 主要函数名：cubeproj, healpix, hsv2rgb, iSphere, mainImage, mm2, sphproj, tex, tpl - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading。 - GLSL 行数：134 - GLSL 字节数：3450 - 主要函数名：cubeproj, healpix, hsv2rgb, iSphere, mainImage, mm2, sphproj, tex, tpl - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 cubeproj、healpix、hsv2rgb、iSphere、mainImage、mm2 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -334,12 +375,17 @@ Sphere mappings 是一个Sphere mappings 相关的程序视觉效果。代码结
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000117-4sjXW1-Sphere_mappings/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 cubeproj、healpix、hsv2rgb、iSphere、mainImage、mm2 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #233 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader
 
 - 原站：https://www.shadertoy.com/view/4dSfDK
 - 深读：[doc](../../../deep-generated/shaders/4dSfDK-glow_shader_test_2.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 坐标系统、时间驱动与调色
 - 难度与角色：2 / 教程，优先级 86
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、火焰、极光、闪电、等离子与能量线、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、Bloom_Glow、fBM_多层噪声、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -377,16 +423,17 @@ polarMap 把屏幕 uv 转成以中心为轴的极坐标，并用鼠标控制内�
 - 深读：[doc](../../../deep-generated/shaders/lX2GDR-Glossy_Gradients.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 坐标系统、时间驱动与调色
 - 难度与角色：1 / 案例，优先级 82
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Glossy Gradients 是一个Glossy Gradients 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Glossy Gradients 是一个Glossy Gradients 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：basic-fragment-shader: 基础片元着色。 - GLSL 行数：18 - GLSL 字节数：594 - 主要函数名：mainImage - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：basic-fragment-shader: 基础片元着色。 - GLSL 行数：18 - GLSL 字节数：594 - 主要函数名：mainImage - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -407,3 +454,7 @@ Glossy Gradients 是一个Glossy Gradients 相关的程序视觉效果。代码�
 - 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000119-lX2GDR-Glossy_Gradients/thumbnail.jpg
+
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。

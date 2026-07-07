@@ -195,9 +195,10 @@ npm run knowledge:serve
 - `curation/knowledge/shader-learning-book.md`
 - `curation/knowledge/shader-learning-book/*.md`
 - `curation/knowledge/teaching-manual/README.md`
+- `curation/knowledge/teaching-manual/01-curation-quality.md`
 - `curation/knowledge/teaching-manual/**/*.md`
 
-其中 `shader-learning-book` 是轻量学习路线索引；`teaching-manual` 是面向人类学习的深度手册，会按 28 个学习章节拆分，包含技术分布、同类 shader 合并阅读、逐个 shader 做法拆解、独特亮点、边界和对照阅读。
+其中 `shader-learning-book` 是轻量学习路线索引；`teaching-manual` 是面向人类学习的深度手册，会按 28 个学习章节拆分，包含质量分层、导学路线、技术分布、同类 shader 合并阅读、逐个 shader 做法拆解、独特亮点、边界和对照阅读。
 
 常用检索方式：
 

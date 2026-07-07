@@ -27,12 +27,51 @@
 
 先看最终画面和 `mainImage`，再找坐标变换、mask、调色函数。不要急着读所有宏，先把每个像素如何变色讲清楚。
 
+## 导学路线
+
+### 先读代表案例
+
+优先从这些条目进入本章。它们要么已经深读，要么在当前章节里优先级最高，适合建立本章的基本判断。
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #78 2d signed distance functions / 2D SDF 教程型 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 2D SDF 教程型 shader。它集中展示基本 2D 距离函数、布尔组合、圆角/平滑合并、填充/边框 mask、环境遮蔽和 cone-marched 软阴影，适合作为构建 2D shader UI、图标和小游戏光照的基础参考。 | [doc](../../../deep-generated/shaders/4dfXDn-2d_signed_distance_functions.md) |
+| #511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现 | 已深读，可直接学习（reviewed_visual_and_code） | 一个二次 Bezier SDF 的教学实现。它完整展示了如何通过三次方程求最近点，并补上曲线两侧符号、控制点和等距线可视化。 | [doc](../../../deep-generated/shaders/ltXSDB-Bezier_-_Signed_Distance.md) |
+| #560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader | 已深读，可直接学习（reviewed_visual_and_code_mit） | 一个解析抗锯齿程序化网格教学 shader。它通过射线微分估计每个像素覆盖的纹理空间范围，再对格线做 box filter 积分，和朴素 fract + step 网格进行左右对比。 | [doc](../../../deep-generated/shaders/XtBfzz-Filtered_grid_box_2D_.md) |
+| #227 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 2D 卡通笑脸绘制教程 shader。它把头、眼睛、眉毛、嘴和腮红拆成独立函数，用局部坐标、smoothstep mask、渐变和镜像组合出干净的表情图标，并保留鼠标驱动的简单互动。 | [doc](../../../deep-generated/shaders/lsXcWn-Smiley_Tutorial.md) |
+| #844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader | 已深读，可直接学习（reviewed_visual_and_code_fourier_interpolation_mit） | 一个很适合作教学的 DFT 曲线插值 shader。它把离散点路径拆成 Fourier 系数，再在片元里重建连续曲线，显示“有限点集如何变成平滑周期曲线”。 | [doc](../../../deep-generated/shaders/4lGSDw-Fourier_-_interpolation.md) |
+| #173 Hexagons - distance / 二维六边形距离函数演示 | 已深读，可直接学习（reviewed_visual_and_code） | 一个二维六边形距离函数演示。它把屏幕坐标映射到斜六边形网格，一次返回 cell id、边界距离和中心距离，再用这些距离画出蜂窝边、同心纹和噪声驱动的红色区域。 | [doc](../../../deep-generated/shaders/Xd2GR3-Hexagons_-_distance.md) |
+| #344 Isoline triangle / fwidth 等值线三角图案 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 fwidth 等值线三角图案 shader。它用可平滑重复的 simplex-ish 噪声生成连续标量场，再用取模、triangle wave 和 fwidth 转成均匀黑色等高线，最后用三角形距离场调节线宽，制造线条绕过黑色三角的… | [doc](../../../deep-generated/shaders/Xt3yDS-Isoline_triangle.md) |
+| #415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例 | 已深读，可直接学习（reviewed_visual_and_code） | 一个余弦调色函数的带限合成示例。它把 cos(x) 在像素宽度内做盒过滤，高频项随着像素覆盖宽度增大而衰减，从而减少密集程序图案中的混叠。 | [doc](../../../deep-generated/shaders/WtScDt-Bandlimited_Synthesis_1.md) |
+
+### 横向比较顺序
+
+- 坐标系统、时间驱动与调色：12 个。先读 #415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#478 ice and fire / 抖动三角晶格着色器、#442 Ring Twister / 完全 2D 的扭转环带 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- Hash、随机、噪声与 fBM：10 个。先读 #173 Hexagons - distance / 二维六边形距离函数演示、#344 Isoline triangle / fwidth 等值线三角图案 shader、#429 Smooth Noise Contours / 单 pass 的抗锯齿噪声等高线 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 读 ShaderToy 工程、拆函数与调试：5 个。先读 #78 2d signed distance functions / 2D SDF 教程型 shader、#844 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader、#730 Glorious Line Algorithm / 图像后处理或屏幕滤镜效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- SDF 基元、布尔组合与 Raymarching：5 个。先读 #511 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#930 2D SDF Toy / 以程序几何为核心的三维 shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 空间重复、镜像、折叠与分形距离估计：5 个。先读 #625 Planetary gears / 2D 程序齿轮动画、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习，比较它们的几何入口、材质项、pass 分工和性能取舍。
+
+### 下一批补写重点
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #934 filtered checker (box, 2D) / 屏幕空间后处理效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | filtered checker (box, 2D) 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、path tracing /… | [doc](../../../deep-generated/shaders/XlcSz2-filtered_checker_box_2D_.md) |
+| #730 Glorious Line Algorithm / 图像后处理或屏幕滤镜效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Glorious Line Algorithm 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 SDF / distance field。它基本依靠 GLSL 程序生成画面，没有检测到非… | [doc](../../../deep-generated/shaders/4tc3DX-Glorious_Line_Algorithm.md) |
+| #930 2D SDF Toy / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | 2D SDF Toy 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、li… | [doc](../../../deep-generated/shaders/XsyGRW-2D_SDF_Toy.md) |
+| #790 Smoothsteps / Smoothsteps 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Smoothsteps 是一个Smoothsteps 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在… | [doc](../../../deep-generated/shaders/st2BRd-Smoothsteps.md) |
+| #967 Smoothstep Integral / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Smoothstep Integral 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm… | [doc](../../../deep-generated/shaders/sdBSWc-Smoothstep_Integral.md) |
+| #854 Hexagon X5 / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Hexagon X5 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、texture / media samplin… | [doc](../../../deep-generated/shaders/4cVfWG-Hexagon_X5.md) |
+
+本章学习目标：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+
 ## 本章技术分布
 
 - Shader 数量：58
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
+- 整理质量：已深读 46，结构化草稿 12，其他生成/未知 0
 
 高频辅助技术：
 
@@ -57,7 +96,7 @@
 
 ### 坐标系统、时间驱动与调色（12）
 
-共同技术：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。主要共享 技术实现/运行能力/可完整预览、技术实现/后处理/抗锯齿、技术实现/几何生成/SDF_Raymarching。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/后处理/抗锯齿、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -70,7 +109,7 @@
 
 ### Hash、随机、噪声与 fBM（10）
 
-共同技术：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。主要共享 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览、技术实现/后处理/抗锯齿。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览、技术实现/后处理/抗锯齿。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -83,7 +122,7 @@
 
 ### 读 ShaderToy 工程、拆函数与调试（5）
 
-共同技术：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。主要共享 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -95,7 +134,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（5）
 
-共同技术：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/几何生成/曲线_线段距离。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/几何生成/曲线_线段距离。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -107,7 +146,7 @@
 
 ### 空间重复、镜像、折叠与分形距离估计（5）
 
-共同技术：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/Hash_随机。
+合并读法：这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/Hash_随机。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -119,7 +158,7 @@
 
 ### 风格化插画、海报、笔触与非真实感渲染（4）
 
-共同技术：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。主要共享 技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -130,7 +169,7 @@
 
 ### 火焰、极光、闪电、等离子与能量线（4）
 
-共同技术：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。主要共享 技术实现/运行能力/可完整预览、技术实现/几何生成/曲线_线段距离、技术实现/后处理/抗锯齿。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/曲线_线段距离、技术实现/后处理/抗锯齿。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -141,7 +180,7 @@
 
 ### 性能、压缩表达、Code Golf 与 Demoscene 技巧（4）
 
-共同技术：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。主要共享 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -152,7 +191,7 @@
 
 ### 相机射线与解析几何求交（2）
 
-共同技术：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。主要共享 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -161,7 +200,7 @@
 
 ### Shader 内应用、小游戏、GUI 与文字系统（2）
 
-共同技术：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/Hash_随机。
+合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/Hash_随机。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -170,7 +209,7 @@
 
 ### Bloom、景深、运动模糊、色调映射与风格化后期（2）
 
-共同技术：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声。
+合并读法：这一组主体常在屏幕空间完成。先确认输入颜色/深度/亮度，再比较采样核、阈值、混合和 tonemap。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -185,6 +224,7 @@
 - 深读：[doc](../../../deep-generated/shaders/4dfXDn-2d_signed_distance_functions.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、2D SDF 图形、纹理采样、抗锯齿、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -222,6 +262,7 @@
 - 深读：[doc](../../../deep-generated/shaders/ltXSDB-Bezier_-_Signed_Distance.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、读 ShaderToy 工程、拆函数与调试、解析几何求交、曲线_线段距离、SDF_Raymarching、鼠标、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -258,6 +299,7 @@
 - 深读：[doc](../../../deep-generated/shaders/XtBfzz-Filtered_grid_box_2D_.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mit）
 - 技术标签：相机射线与解析几何求交、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、鼠标、纹理采样、抗锯齿、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -267,7 +309,7 @@
 
 **做法拆解**
 
-单 Image pass，主题是不用 supersampling 或 mipmap，直接解析过滤程序化 2D grid。gridTexture(p) 是朴素版，用 fract(p) 和 step 判断格线，远处或斜视角下会 alias。gridTextureGradBox(p, ddx, ddy) 是过滤版，先估计一个像素在纹理空间里的覆盖宽度 w=max(abs(ddx),abs(ddy))+0.01，再解析积分格线在 [p-w/2, p+w/2] 内覆盖了多少比例。 过滤函数的关键式是把坐标端点 a、b 拆成 floor 与 fract，并用 min(fract(x)*N,1) 计算每个周期内格线占比。最终返回 (1-i.x)*(1-i.y)，相当于 box filter 下的格子填充率。 场景部分是常规解析 raytrace：一个平面和四个球，配软阴影、AO 和简单光照。更重要的是它手动计算 ray differentials：对邻近像素的相机射线求交，再转成当前命中面的纹理坐标差分 ddx_uv/ddy_uv。这样即使不是 rasterizer pipeline，也能给程序化纹理提供过滤 footprint。 屏幕…
+单 Image pass，主题是不用 supersampling 或 mipmap，直接解析过滤程序化 2D grid。gridTexture(p) 是朴素版，用 fract(p) 和 step 判断格线，远处或斜视角下会 alias。gridTextureGradBox(p, ddx, ddy) 是过滤版，先估计一个像素在纹理空间里的覆盖宽度 w=max(abs(ddx),abs(ddy))+0.01，再解析积分格线在 [p-w/2, p+w/2] 内覆盖了多少比例。 过滤函数的关键式是把坐标端点 a、b 拆成 floor 与 fract，并用 min(fract(x)*N,1) 计算每个周期内格线占比。最终返回 (1-i.x)*(1-i.y)，相当于 box filter 下的格子填充率。 场景部分是常规解析 raytrace：一个平面和四个球，配软阴影、AO 和简单光照。更重要的是它手动计算 ray differentials：对邻近像素的相机射线求交，再转成当前命中面的纹理坐标差分 ddx_uv/ddy_uv。这样即使不是 rasterizer pipeline，也能给程序化纹理提供过滤 footprint。 屏幕分割由 iMouse.x 或默认阈值控制，左/右分别显示 naive 与 filtered 结果，方便直接比较。
 
 **独特亮点**
 
@@ -295,6 +337,7 @@
 - 深读：[doc](../../../deep-generated/shaders/lsXcWn-Smiley_Tutorial.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、鼠标、法线_阴影_AO、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -332,6 +375,7 @@
 - 深读：[doc](../../../deep-generated/shaders/4lGSDw-Fourier_-_interpolation.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_fourier_interpolation_mit）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、曲线_线段距离、纹理采样、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -369,6 +413,7 @@
 - 深读：[doc](../../../deep-generated/shaders/Xd2GR3-Hexagons_-_distance.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、Shader 内应用、小游戏、GUI 与文字系统、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -406,16 +451,17 @@
 - 深读：[doc](../../../deep-generated/shaders/4tc3DX-Glorious_Line_Algorithm.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 93
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、抗锯齿、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Glorious Line Algorithm 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 SDF / distance field。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Glorious Line Algorithm 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 SDF / distance field。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 DrawOutline、DrawOutlinePix、DrawPoint、FillLine、FillLineDash 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：sdf-distance-field: SDF / distance field。 - GLSL 行数：168 - GLSL 字节数：7905 - 主要函数名：DrawOutline, DrawOutlinePix, DrawPoint, FillLine, FillLineDash, FillLinePix, LineDistField, mainImage, repeat - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 1 - lightingMentions: 0 - derivativeMentions: 10 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：sdf-distance-field: SDF / distance field。 - GLSL 行数：168 - GLSL 字节数：7905 - 主要函数名：DrawOutline, DrawOutlinePix, DrawPoint, FillLine, FillLineDash, FillLinePix, LineDistField, mainImage, repeat - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 1 - lightingMentions: 0 - derivativeMentions: 10 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 DrawOutline、DrawOutlinePix、DrawPoint、FillLine、FillLineDash、FillLinePix 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/抗锯齿、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -437,22 +483,27 @@ Glorious Line Algorithm 是一个图像后处理或屏幕滤镜效果。代码�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000140-4tc3DX-Glorious_Line_Algorithm/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 DrawOutline、DrawOutlinePix、DrawPoint、FillLine、FillLineDash、FillLinePix 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/抗锯齿、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #790 Smoothsteps / Smoothsteps 相关的程序视觉效果
 
 - 原站：https://www.shadertoy.com/view/st2BRd
 - 深读：[doc](../../../deep-generated/shaders/st2BRd-Smoothsteps.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 93
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Smoothsteps 是一个Smoothsteps 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Smoothsteps 是一个Smoothsteps 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage、my_smoothstep 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：basic-fragment-shader: 基础片元着色。 - GLSL 行数：232 - GLSL 字节数：8670 - 主要函数名：mainImage, my_smoothstep - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 17 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：basic-fragment-shader: 基础片元着色。 - GLSL 行数：232 - GLSL 字节数：8670 - 主要函数名：mainImage, my_smoothstep - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 17 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、my_smoothstep 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -474,22 +525,27 @@ Smoothsteps 是一个Smoothsteps 相关的程序视觉效果。代码结构属�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000133-st2BRd-Smoothsteps/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、my_smoothstep 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #930 2D SDF Toy / 以程序几何为核心的三维 shader
 
 - 原站：https://www.shadertoy.com/view/XsyGRW
 - 深读：[doc](../../../deep-generated/shaders/XsyGRW-2D_SDF_Toy.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 93
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、SDF_Raymarching、2D SDF 图形、鼠标、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-2D SDF Toy 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、texture / media sampling。它基本依靠 GLS…
+2D SDF Toy 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、texture / media sampling。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 draw_distance、draw_line、draw_polarity、draw_solid、draw_trace 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：186 - GLSL 字节数：4961 - 主要函数名：draw_distance, draw_line, draw_polarity, draw_solid, draw_trace, mainImage, palette, shape_box2d, shape_circle, shape_circles_smin, shape_line, shape_segment, shape_sine, smin, squareFrame - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 0 - raym…
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：186 - GLSL 字节数：4961 - 主要函数名：draw_distance, draw_line, draw_polarity, draw_solid, draw_trace, mainImage, palette, shape_box2d, shape_circle, shape_circles_smin, shape_line, shape_segment, shape_sine, smin, squareFrame - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 3 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 draw_distance、draw_line、draw_polarity、draw_solid、draw_trace、mainImage 的职责；确认 技术实现…
 
 **独特亮点**
 
@@ -511,22 +567,27 @@ Smoothsteps 是一个Smoothsteps 相关的程序视觉效果。代码结构属�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000119-XsyGRW-2D_SDF_Toy/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 draw_distance、draw_line、draw_polarity、draw_solid、draw_trace、mainImage 的职责；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/2D SDF 图形 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #934 filtered checker (box, 2D) / 屏幕空间后处理效果
 
 - 原站：https://www.shadertoy.com/view/XlcSz2
 - 深读：[doc](../../../deep-generated/shaders/XlcSz2-filtered_checker_box_2D_.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 93
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：相机射线与解析几何求交、法线、阴影、AO 与基础光照、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、鼠标、Bloom_Glow、色调映射
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-filtered checker (box, 2D) 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、path tracing / ray tracing、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没…
+filtered checker (box, 2D) 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、path tracing / ray tracing、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 calcCamera、calcRayForPixel、checkersTexture、checkersTextureGradBox、doLighting 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；postprocess: postprocess / screen filter。 - GLSL 行数：317 - GLSL 字节数：9874 - 主要函数名：calcCamera, calcRayForPixel, checkersTexture, checkersTextureGradBox, doLighting, iSphere, intersect, mainImage, occSphere, softShadowSphere, texCoords - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMention…
+代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；postprocess: postprocess / screen filter。 - GLSL 行数：317 - GLSL 字节数：9874 - 主要函数名：calcCamera, calcRayForPixel, checkersTexture, checkersTextureGradBox, doLighting, iSphere, intersect, mainImage, occSphere, softShadowSphere, texCoords - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 2 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 calcCamera、calcRayForPixel、checkersTexture、checkersTextureGradBox、doLighting、iSphere 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠…
 
 **独特亮点**
 
@@ -548,12 +609,17 @@ filtered checker (box, 2D) 是一个图像后处理或屏幕滤镜效果。代�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000119-XlcSz2-filtered_checker_box_2D_/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 calcCamera、calcRayForPixel、checkersTexture、checkersTextureGradBox、doLighting、iSphere 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #344 Isoline triangle / fwidth 等值线三角图案 shader
 
 - 原站：https://www.shadertoy.com/view/Xt3yDS
 - 深读：[doc](../../../deep-generated/shaders/Xt3yDS-Isoline_triangle.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、抗锯齿、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -590,6 +656,7 @@ filtered checker (box, 2D) 是一个图像后处理或屏幕滤镜效果。代�
 - 深读：[doc](../../../deep-generated/shaders/WtScDt-Bandlimited_Synthesis_1.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、Bloom、景深、运动模糊、色调映射与风格化后期、鼠标、Blur_Gaussian_Bokeh、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -627,6 +694,7 @@ filtered checker (box, 2D) 是一个图像后处理或屏幕滤镜效果。代�
 - 深读：[doc](../../../deep-generated/shaders/ldscWH-Smooth_Noise_Contours.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、抗锯齿、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -664,6 +732,7 @@ fwidth 可以用来给程序化阶梯、fract、floor、grid line 做屏幕空�
 - 深读：[doc](../../../deep-generated/shaders/7tKGRc-Straight_Flagstone_Tiles.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_texture_input_mit_component）
 - 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、解析几何求交、纹理采样、Bloom_Glow、Hash_随机、法线_阴影_AO、可完整预览
 - Pass/Input：pass common 1，image 1；input texture 1；预览 完整可预览
 
@@ -673,7 +742,7 @@ fwidth 可以用来给程序化阶梯、fract、floor、grid line 做屏幕空�
 
 **做法拆解**
 
-这是 Common + Image。Common 提供 smin/smax、iq cosine palette 和 David Hoskins 的 MIT hash12()；Image 实现 asymmetric rectangular flagstone tiling。 关键路径： - randSpan(p) 根据 tile grid 点返回一个 0.2 到 0.8 左右的 span；启用 ANIMATED 时 span 随时间变化。 - mainImage() 先把屏幕坐标转成 tiling 空间，SCROLLING 时整体随时间平移。 - 通过两次随机 span 判断当前点落在哪个不规则矩形区域，并算出 id。代码先确定 tile id，再由 id 周围四个 corner 的 span 推导尺寸。 - puv = (uv - id - s0) / s 是当前 tile 的局部 UV；这样每块砖都能独立采样同一张纹理，避免全局纹理贯穿所有块。 - b = (.5 - abs(puv - .5)) * s 计算到砖边界的距离，用 smin() 做圆角/软边。 - texture(iChannel0, puv) 给每块砖内…
+这是 Common + Image。Common 提供 smin/smax、iq cosine palette 和 David Hoskins 的 MIT hash12()；Image 实现 asymmetric rectangular flagstone tiling。 关键路径： - randSpan(p) 根据 tile grid 点返回一个 0.2 到 0.8 左右的 span；启用 ANIMATED 时 span 随时间变化。 - mainImage() 先把屏幕坐标转成 tiling 空间，SCROLLING 时整体随时间平移。 - 通过两次随机 span 判断当前点落在哪个不规则矩形区域，并算出 id。代码先确定 tile id，再由 id 周围四个 corner 的 span 推导尺寸。 - puv = (uv - id - s0) / s 是当前 tile 的局部 UV；这样每块砖都能独立采样同一张纹理，避免全局纹理贯穿所有块。 - b = (.5 - abs(puv - .5)) * s 计算到砖边界的距离，用 smin() 做圆角/软边。 - texture(iChannel0, puv) 给每块砖内部叠加材质纹理，palette(hash12(id)) 用 tile id 生成稳定色相。 - GLOW、SHOW_CHECKER、SHOW_GRID、SHOW_ID、SHOW_UV 等宏提供调试视图。 这个样本适合学习“procedural tiling 的数据输出”：不仅要知道边界距离，还要得到 tile id、tile size 和 local UV，这样后续才能给每块砖做独立材质。 Pas…
 
 **独特亮点**
 
@@ -701,6 +770,7 @@ fwidth 可以用来给程序化阶梯、fract、floor、grid line 做屏幕空�
 - 深读：[doc](../../../deep-generated/shaders/ldGcDh-Favela.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：4 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_3_musicstream_unused）
 - 技术标签：Hash、随机、噪声与 fBM、大型场景组织、材质 ID、模块化与镜头、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、2D SDF 图形、音乐 FFT、fBM_多层噪声、Hash_随机
 - Pass/Input：pass common 1，image 1；input musicstream 1；预览 媒体缺失
 
@@ -710,7 +780,7 @@ Favela 是一个“六边形网格里的等距城市生成器”。它没有真�
 
 **做法拆解**
 
-代码结构为 Common + Image，复杂度为 medium/high。Common 提供 hash、value noise、fBm 和调色函数；Image 负责六边形坐标、tile 分类、窗户/门/树/水箱绘制、面片阴影和日夜后处理。 主要技术归类为：hexagonal tiling、isometric 2D drawing、procedural city generation、hash-based tile variation、distance-field shapes、fBm wall texture、day-night palette/light transition。 - GLSL 行数：508 - GLSL 字节数：17754 - 主要函数名：dfDiamond, fbm, getHex, hash, hash2, hex, mainImage, noise, palette, rect, rem, stripes - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 20 - raymarchMentions: 0 - sdfMe…
+代码结构为 Common + Image，复杂度为 medium/high。Common 提供 hash、value noise、fBm 和调色函数；Image 负责六边形坐标、tile 分类、窗户/门/树/水箱绘制、面片阴影和日夜后处理。 主要技术归类为：hexagonal tiling、isometric 2D drawing、procedural city generation、hash-based tile variation、distance-field shapes、fBm wall texture、day-night palette/light transition。 - GLSL 行数：508 - GLSL 字节数：17754 - 主要函数名：dfDiamond, fbm, getHex, hash, hash2, hex, mainImage, noise, palette, rect, rem, stripes - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 20 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 1 - derivativeMentions: 1 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:musicstream https://soundcloud.com/d…
 
 **独特亮点**
 
@@ -738,6 +808,7 @@ Favela 是一个“六边形网格里的等距城市生成器”。它没有真�
 - 深读：[doc](../../../deep-generated/shaders/4sdXDX-Smooth_Voronoi_Contours.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、高度场追踪、SDF_Raymarching、抗锯齿、Value_Perlin_Simplex 噪声、Voronoi_Cellular
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -775,6 +846,7 @@ Favela 是一个“六边形网格里的等距城市生成器”。它没有真�
 - 深读：[doc](../../../deep-generated/shaders/MljXzz-Isometric_City_2.5D.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：风格化插画、海报、笔触与非真实感渲染、Hash、随机、噪声与 fBM、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -811,6 +883,7 @@ Favela 是一个“六边形网格里的等距城市生成器”。它没有真�
 - 深读：[doc](../../../deep-generated/shaders/MsGczV-Planetary_gears.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、SDF_Raymarching、抗锯齿、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -848,6 +921,7 @@ Planetary gears 是一个 2D 程序齿轮动画。它用极坐标 sine 周期函
 - 深读：[doc](../../../deep-generated/shaders/llSyDh-Hexagonal_Maze_Flow.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、Hash_随机、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -885,6 +959,7 @@ getHex 同时返回局部坐标和 cell ID，是做六边形图案的基础工�
 - 深读：[doc](../../../deep-generated/shaders/WdK3Dz-NEON_LOVE.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、Bloom_Glow、色调映射、可完整预览
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 
@@ -922,6 +997,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 - 深读：[doc](../../../deep-generated/shaders/MdfBzl-ice_and_fire.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、Hash、随机、噪声与 fBM、抗锯齿、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -959,6 +1035,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 - 深读：[doc](../../../deep-generated/shaders/NlK3Wt-Cyberspace_data_warehouse.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Hash_随机、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -996,16 +1073,17 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 - 深读：[doc](../../../deep-generated/shaders/sdBSWc-Smoothstep_Integral.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 90
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Smoothstep Integral 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm、simulation / iterative state。它基本依靠 GLSL 程序生成画面，没有检测到非 buffe…
+Smoothstep Integral 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm、simulation / iterative state。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 butterfly、hash、mainImage、position_bad、position_good 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；simulation: simulation / iterative state。 - GLSL 行数：218 - GLSL 字节数：7193 - 主要函数名：butterfly, hash, mainImage, position_bad, position_good, trackMin - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 2 - raymarchMentions: 0 - sdfMentions: 1 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | ima…
+代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；simulation: simulation / iterative state。 - GLSL 行数：218 - GLSL 字节数：7193 - 主要函数名：butterfly, hash, mainImage, position_bad, position_good, trackMin - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 2 - raymarchMentions: 0 - sdfMentions: 1 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 butterfly、hash、mainImage、position_bad、position_good、trackMin 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1027,12 +1105,17 @@ Smoothstep Integral 是一个以程序几何为核心的三维 shader。代码�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000116-sdBSWc-Smoothstep_Integral/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 butterfly、hash、mainImage、position_bad、position_good、trackMin 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #979 Glowing Offset Triangles / 程序化发光三角裂缝 shader
 
 - 原站：https://www.shadertoy.com/view/flt3zl
 - 深读：[doc](../../../deep-generated/shaders/flt3zl-Glowing_Offset_Triangles.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_glowing_offset_triangles）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、火焰、极光、闪电、等离子与能量线、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、纹理采样、Bloom_Glow、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1042,7 +1125,7 @@ Smoothstep Integral 是一个以程序几何为核心的三维 shader。代码�
 
 **做法拆解**
 
-单 Image pass。源码里有一个纹理输入，但默认 TEXTURE 宏是注释掉的，因此当前主要效果不依赖外部图片；画面由程序三角网格生成。 代码先用 skewXY/unskewXY 把屏幕坐标映射到偏斜三角网格，再通过 sdTri、sdTriR、inCentRad 等函数得到每个三角单元及其内心结构。核心做法是把大三角拆成围绕内心的 3 个 wedge 小三角，用 hash 和 iTime 控制边是否打开，以及中心点向对边偏移的程度。 裂缝发光由 GLOW 分支和噪声扰动控制，板块表面用法线近似、diffuse/specular 和 face decoration 增加立体感。OFFSET_TRIS、OUTER_FACE_DECO、ANIMATE 等宏决定是否启用偏移三角、外圈装饰和动画。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture shared image texture, default code path not used | …
+单 Image pass。源码里有一个纹理输入，但默认 TEXTURE 宏是注释掉的，因此当前主要效果不依赖外部图片；画面由程序三角网格生成。 代码先用 skewXY/unskewXY 把屏幕坐标映射到偏斜三角网格，再通过 sdTri、sdTriR、inCentRad 等函数得到每个三角单元及其内心结构。核心做法是把大三角拆成围绕内心的 3 个 wedge 小三角，用 hash 和 iTime 控制边是否打开，以及中心点向对边偏移的程度。 裂缝发光由 GLOW 分支和噪声扰动控制，板块表面用法线近似、diffuse/specular 和 face decoration 增加立体感。OFFSET_TRIS、OUTER_FACE_DECO、ANIMATE 等宏决定是否启用偏移三角、外圈装饰和动画。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture shared image texture, default code path not used | 0:4dfGRr |
 
 **独特亮点**
 
@@ -1070,6 +1153,7 @@ Smoothstep Integral 是一个以程序几何为核心的三维 shader。代码�
 - 深读：[doc](../../../deep-generated/shaders/Xt23z3-Ring_Twister.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 核心，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、抗锯齿、色调映射、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1107,6 +1191,7 @@ Smoothstep Integral 是一个以程序几何为核心的三维 shader。代码�
 - 深读：[doc](../../../deep-generated/shaders/ltfXzj-_SIG15_sigmoids_n_sines.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sigmoids_sines_2d）
 - 技术标签：风格化插画、海报、笔触与非真实感渲染、Bloom、景深、运动模糊、色调映射与风格化后期、抗锯齿、Blur_Gaussian_Bokeh、可完整预览、反馈 Buffer、时间累积
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1116,7 +1201,7 @@ Smoothstep Integral 是一个以程序几何为核心的三维 shader。代码�
 
 **做法拆解**
 
-这是单 Image pass，没有外部输入。代码很短，核心只有 sigmoid()、iter()、scene() 和 mainImage()。 sigmoid(x) 使用 x/(1+abs(x))，把任意值压到有限范围。iter(p, a, wt, ws, t, m, stereo) 构造四个 phase，使用时间频率 wt、空间频率 ws、角度 a、局部 zoom 和 stereo/pan 偏移生成四组 sine，再把它们求和后过 sigmoid。 scene() 不是循环写法，而是手工串起 p0 到 p13：反复把上一次的函数值当成下一次的 m 或除数，形成非线性反馈感。颜色由若干 p 值组合成 r/g/b，并用 canary = min(abs(p1), abs(p2), ...) 找接近零的边界，再用很陡的 sigmoid 把边界压暗/提边。mainImage() 对 scene() 采样 9 次，既做抗锯齿也做极小时间偏移的 motion blur。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image…
+这是单 Image pass，没有外部输入。代码很短，核心只有 sigmoid()、iter()、scene() 和 mainImage()。 sigmoid(x) 使用 x/(1+abs(x))，把任意值压到有限范围。iter(p, a, wt, ws, t, m, stereo) 构造四个 phase，使用时间频率 wt、空间频率 ws、角度 a、局部 zoom 和 stereo/pan 偏移生成四组 sine，再把它们求和后过 sigmoid。 scene() 不是循环写法，而是手工串起 p0 到 p13：反复把上一次的函数值当成下一次的 m 或除数，形成非线性反馈感。颜色由若干 p 值组合成 r/g/b，并用 canary = min(abs(p1), abs(p2), ...) 找接近零的边界，再用很陡的 sigmoid 把边界压暗/提边。mainImage() 对 scene() 采样 9 次，既做抗锯齿也做极小时间偏移的 motion blur。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
 
 **独特亮点**
 
@@ -1144,6 +1229,7 @@ x/(1+abs(x)) 是便宜稳定的软限幅函数，适合把激烈函数压回可�
 - 深读：[doc](../../../deep-generated/shaders/ldfczS-isovalues_3.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、纹理采样、抗锯齿、Value_Perlin_Simplex 噪声、可完整预览、反馈 Buffer、多 Pass 管线
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1181,6 +1267,7 @@ sin(k * scalarField) 的零交叉可以快速生成等值线。；fwidth 是屏�
 - 深读：[doc](../../../deep-generated/shaders/4td3zj-Raymarched_Hexagonal_Truchet.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、风格化插画、海报、笔触与非真实感渲染、曲线_线段距离、高度场追踪、SDF_Raymarching、分形_空间折叠、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1218,6 +1305,7 @@ sin(k * scalarField) 的零交叉可以快速生成等值线。；fwidth 是屏�
 - 深读：[doc](../../../deep-generated/shaders/4tXSzM-square_wave.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 教程，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、音乐 FFT、Blur_Gaussian_Bokeh、可完整预览、时间累积
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1255,6 +1343,7 @@ Fourier series 可以用一串 epicycle 圆直观可视化。；奇次谐波半�
 - 深读：[doc](../../../deep-generated/shaders/NdKyDw-Hex_marching.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、相机射线与解析几何求交、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机、可完整预览
 - Pass/Input：pass buffer 2，image 1；input buffer 3；预览 完整可预览
 
@@ -1292,6 +1381,7 @@ hextile 返回局部坐标和格子 id 后，可以同时控制几何线条和�
 - 深读：[doc](../../../deep-generated/shaders/lss3Df-Circle_pattern.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 核心，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted）
 - 技术标签：Hash、随机、噪声与 fBM、SDF_Raymarching、纹理采样、抗锯齿、Value_Perlin_Simplex 噪声、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1328,6 +1418,7 @@ hextile 返回局部坐标和格子 id 后，可以同时控制几何线条和�
 - 深读：[doc](../../../deep-generated/shaders/4ccfRn-Weird_Truchet_New_Keyboard.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、键盘、抗锯齿、Hash_随机、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1364,6 +1455,7 @@ Truchet tile 不必只画弧线；用 SDF box/切口组合也能产生很强的�
 - 深读：[doc](../../../deep-generated/shaders/XsfGRn-Heart_-_2D.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、SDF_Raymarching、纹理采样、抗锯齿、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1401,6 +1493,7 @@ Truchet tile 不必只画弧线；用 SDF box/切口组合也能产生很强的�
 - 深读：[doc](../../../deep-generated/shaders/fdjfDc-Jeweled_Vortex.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、Shader 内应用、小游戏、GUI 与文字系统、曲线_线段距离、鼠标、纹理采样、可完整预览、依赖外部媒体、依赖键盘_鼠标交互
 - Pass/Input：pass common 1，image 1；input texture 1；预览 完整可预览
 
@@ -1438,16 +1531,17 @@ exp(log(r)/e) 比直接 pow(r,1/e) 更便于在极端指数下控制。；ceil(r
 - 深读：[doc](../../../deep-generated/shaders/4cVfWG-Hexagon_X5.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 核心，优先级 88
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Hexagon X5 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始…
+Hexagon X5 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 draw、hash21、hexgrid、mainImage、rot 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；texture-sampling: texture / media sampling。 - GLSL 行数：158 - GLSL 字节数：3989 - 主要函数名：draw, hash21, hexgrid, mainImage, rot - bufferReads: 0 - textureSamples: 1 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/1f7dca9c22f324751f2a5a59c9b181dfe3b5…
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；texture-sampling: texture / media sampling。 - GLSL 行数：158 - GLSL 字节数：3989 - 主要函数名：draw, hash21, hexgrid, mainImage, rot - bufferReads: 0 - textureSamples: 1 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/1f7dca9c22f324751f2a5a59c9b181dfe3b5564a04b724c657732d0bf09c99db.jpg | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 draw、hash21、hexgrid、mainImage、rot 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1469,12 +1563,17 @@ Hexagon X5 是一个以程序几何为核心的三维 shader。代码结构属�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000125-4cVfWG-Hexagon_X5/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 draw、hash21、hexgrid、mainImage、rot 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #110 Triangle Grid Contouring / 三角网格等值线绘制实验
 
 - 原站：https://www.shadertoy.com/view/WtfGDX
 - 深读：[doc](../../../deep-generated/shaders/WtfGDX-Triangle_Grid_Contouring.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 案例，优先级 87
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、风格化插画、海报、笔触与非真实感渲染、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1512,6 +1611,7 @@ Hexagon X5 是一个以程序几何为核心的三维 shader。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/Mts3zM-Overly_satisfying.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 核心，优先级 87
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、Shader 内应用、小游戏、GUI 与文字系统、音乐 FFT、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1548,6 +1648,7 @@ Hexagon X5 是一个以程序几何为核心的三维 shader。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/Md2yWR-A_Spiral_of_Circles.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 87
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、SDF_Raymarching、2D SDF 图形、色散_RGB Shift、可完整预览、粒子系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1585,6 +1686,7 @@ Hexagon X5 是一个以程序几何为核心的三维 shader。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/wtcSzN-DVD_Bounce.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 86
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、SDF_Raymarching、2D SDF 图形、音乐 FFT、纹理采样、Blur_Gaussian_Bokeh、分形_空间折叠、路径追踪
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1622,6 +1724,7 @@ dvd_d、dvd_v、dvd_c 和 dvd 用 2D SDF 拼出 DVD 字样和下方椭圆盘。c
 - 深读：[doc](../../../deep-generated/shaders/Ms3SzB-rosace_3c.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 86
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、SDF_Raymarching、鼠标、抗锯齿、法线_阴影_AO、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1659,6 +1762,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 - 深读：[doc](../../../deep-generated/shaders/4ctcRl-Segmented_spiral_whirlpool.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 86
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、空间重复、镜像、折叠与分形距离估计、曲线_线段距离、SDF_Raymarching、法线_阴影_AO、可完整预览、粒子系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1696,6 +1800,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 - 深读：[doc](../../../deep-generated/shaders/lcSGDD-cube_wave_3.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 86
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1733,6 +1838,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 - 深读：[doc](../../../deep-generated/shaders/4dsGzH-Waves.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 86
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、抗锯齿、色调映射、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1769,6 +1875,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 - 深读：[doc](../../../deep-generated/shaders/mdBSRt-tiles_interesting_patterns.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 86
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、抗锯齿、分形_空间折叠、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1778,7 +1885,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 
 **做法拆解**
 
-单 Image pass，只有 29 行。主函数先按 iResolution.x 归一化 uv，并减去中心，随后用 rot=radians(-30-iTime) 构造旋转矩阵，让整张 tile field 缓慢旋转。scaled_uv=20*uv 后，tile=fract(scaled_uv) 表示当前 tile 内坐标，floor(scaled_uv) 表示 tile id。 tile_dist 是当前像素到 tile 边界的最近距离：min(tile.x,1-tile.x,tile.y,1-tile.y)。square_dist=length(floor(scaled_uv)) 用 tile id 到原点的距离给每个方块一个径向相位。 edge=sin(iTime - square_dist*20) 生成由中心向外传播的相位。随后一行 edge = mod(edge * edge, edge / edge) 利用 edge/edge 约等于 1 的性质保留一个折叠后的边缘值。value=mix(tile_dist,1-tile_dist, step(1,edge)) 在 tile 边缘距离与中心距离之间切换，再用 sm…
+单 Image pass，只有 29 行。主函数先按 iResolution.x 归一化 uv，并减去中心，随后用 rot=radians(-30-iTime) 构造旋转矩阵，让整张 tile field 缓慢旋转。scaled_uv=20*uv 后，tile=fract(scaled_uv) 表示当前 tile 内坐标，floor(scaled_uv) 表示 tile id。 tile_dist 是当前像素到 tile 边界的最近距离：min(tile.x,1-tile.x,tile.y,1-tile.y)。square_dist=length(floor(scaled_uv)) 用 tile id 到原点的距离给每个方块一个径向相位。 edge=sin(iTime - square_dist*20) 生成由中心向外传播的相位。随后一行 edge = mod(edge * edge, edge / edge) 利用 edge/edge 约等于 1 的性质保留一个折叠后的边缘值。value=mix(tile_dist,1-tile_dist, step(1,edge)) 在 tile 边缘距离与中心距离之间切换，再用 smoothstep(edge-.05, edge, .95*value) 变成黑白/灰阶块。 最后加上 square_dist*.1 做径向亮度变化，并以不同指数输出 RGB，得到蓝灰色调。
 
 **独特亮点**
 
@@ -1806,6 +1913,7 @@ fract 和 floor 同时使用，可分别获得 tile 内形状和 tile 级相位�
 - 深读：[doc](../../../deep-generated/shaders/XsX3zl-70s_Melt.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 86
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted_source）
 - 技术标签：风格化插画、海报、笔触与非真实感渲染、Domain Warping、法线_阴影_AO、可完整预览、流体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1843,16 +1951,17 @@ fract 和 floor 同时使用，可分别获得 tile 内形状和 tile 级相位�
 - 深读：[doc](../../../deep-generated/shaders/XtSBDK-wave_greek_frieze_5_animated_.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 86
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-wave greek frieze 5 (animated) 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、texture / media sampling。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合…
+wave greek frieze 5 (animated) 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、texture / media sampling。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：95 - GLSL 字节数：3900 - 主要函数名：mainImage - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：95 - GLSL 字节数：3900 - 主要函数名：mainImage - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1874,12 +1983,17 @@ wave greek frieze 5 (animated) 是一个程序化水体或海面效果。代码�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000142-XtSBDK-wave_greek_frieze_5_animated_/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #141 Discoteq 2 / 18 行的极简发光线条 shader
 
 - 原站：https://www.shadertoy.com/view/DtXfDr
 - 深读：[doc](../../../deep-generated/shaders/DtXfDr-Discoteq_2.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 85
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、性能、压缩表达、Code Golf 与 Demoscene 技巧、曲线_线段距离、音乐 FFT、Blur_Gaussian_Bokeh、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1917,6 +2031,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 - 深读：[doc](../../../deep-generated/shaders/ltBXRc-Shiny_Circle.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 85
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、2D SDF 图形、鼠标、音乐 FFT、抗锯齿、Bloom_Glow
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1954,16 +2069,17 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 - 深读：[doc](../../../deep-generated/shaders/Xd2XWR-Time_Coordinates.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 85
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Time Coordinates 是一个Time Coordinates 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不…
+Time Coordinates 是一个Time Coordinates 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 EvilLine、circle、circleFill、line、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading。 - GLSL 行数：238 - GLSL 字节数：6494 - 主要函数名：EvilLine, circle, circleFill, line, mainImage, rot - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | | image | image.glsl | - | - |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading。 - GLSL 行数：238 - GLSL 字节数：6494 - 主要函数名：EvilLine, circle, circleFill, line, mainImage, rot - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 EvilLine、circle、circleFill、line、mainImage、rot 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1985,12 +2101,17 @@ Time Coordinates 是一个Time Coordinates 相关的程序视觉效果。代码�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000139-Xd2XWR-Time_Coordinates/thumbnail.png
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 EvilLine、circle、circleFill、line、mainImage、rot 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #111 Bubbles / 极简二维气泡动画
 
 - 原站：https://www.shadertoy.com/view/4dl3zn
 - 深读：[doc](../../../deep-generated/shaders/4dl3zn-Bubbles.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 84
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：半透明、次表面散射与有机材质、Hash_随机、反射_折射_Fresnel、可完整预览、粒子系统
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2028,6 +2149,7 @@ Time Coordinates 是一个Time Coordinates 相关的程序视觉效果。代码�
 - 深读：[doc](../../../deep-generated/shaders/Xs2GDd-_SH2014_Cellular.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 84
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、抗锯齿、Value_Perlin_Simplex 噪声、Voronoi_Cellular、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2064,6 +2186,7 @@ Time Coordinates 是一个Time Coordinates 相关的程序视觉效果。代码�
 - 深读：[doc](../../../deep-generated/shaders/7tyyDy-Supah_frosted_glass.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 84
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、Shader 内应用、小游戏、GUI 与文字系统、解析几何求交、SDF_Raymarching、Blur_Gaussian_Bokeh、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2100,6 +2223,7 @@ Time Coordinates 是一个Time Coordinates 相关的程序视觉效果。代码�
 - 深读：[doc](../../../deep-generated/shaders/XsBfRW-Pretty_Hip.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 84
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2136,16 +2260,17 @@ fract 方格坐标加中心距离相位，能快速做可循环的网格波纹�
 - 深读：[doc](../../../deep-generated/shaders/4dGGzc-Flower_of_life_RGB.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 84
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Flower of life RGB 是一个Flower of life RGB 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Flower of life RGB 是一个Flower of life RGB 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 absMax、calc、coordToHex、hexToCell、hexToFloat 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：basic-fragment-shader: 基础片元着色。 - GLSL 行数：71 - GLSL 字节数：1966 - 主要函数名：absMax, calc, coordToHex, hexToCell, hexToFloat, mainImage, nsin, rotate - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：basic-fragment-shader: 基础片元着色。 - GLSL 行数：71 - GLSL 字节数：1966 - 主要函数名：absMax, calc, coordToHex, hexToCell, hexToFloat, mainImage, nsin, rotate - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 absMax、calc、coordToHex、hexToCell、hexToFloat、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -2167,22 +2292,27 @@ Flower of life RGB 是一个Flower of life RGB 相关的程序视觉效果。代
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000136-4dGGzc-Flower_of_life_RGB/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 absMax、calc、coordToHex、hexToCell、hexToFloat、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #841 Deform - square tunnel / Deform - square tunnel 相关的程序视觉效果
 
 - 原站：https://www.shadertoy.com/view/Ms2SWW
 - 深读：[doc](../../../deep-generated/shaders/Ms2SWW-Deform_-_square_tunnel.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 84
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Deform - square tunnel 是一个Deform - square tunnel 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视…
+Deform - square tunnel 是一个Deform - square tunnel 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：53 - GLSL 字节数：2996 - 主要函数名：mainImage - bufferReads: 0 - textureSamples: 1 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 2 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/95b90082f799f48677b4f206d856ad572f1d178c676269eac6347631d44…
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：53 - GLSL 字节数：2996 - 主要函数名：mainImage - bufferReads: 0 - textureSamples: 1 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 2 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/95b90082f799f48677b4f206d856ad572f1d178c676269eac6347631d4447258.jpg | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -2204,12 +2334,17 @@ Deform - square tunnel 是一个Deform - square tunnel 相关的程序视觉效�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000127-Ms2SWW-Deform_-_square_tunnel/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #179 Fovea detector / 用于观察中央凹视觉范围的感知实验 shader
 
 - 原站：https://www.shadertoy.com/view/4dsXzM
 - 深读：[doc](../../../deep-generated/shaders/4dsXzM-Fovea_detector.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 83
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、Hash_随机、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2247,16 +2382,17 @@ Deform - square tunnel 是一个Deform - square tunnel 相关的程序视觉效�
 - 深读：[doc](../../../deep-generated/shaders/Mdt3Df-Snow_as_shown_in_sweden_.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 83
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、云、雾、烟与体积积分、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Snow (as shown in sweden) 是一个Snow (as shown in sweden) 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保…
+Snow (as shown in sweden) 是一个Snow (as shown in sweden) 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：basic-fragment-shader: 基础片元着色。 - GLSL 行数：39 - GLSL 字节数：1850 - 主要函数名：mainImage - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 2 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | | image | image.glsl | - | - |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：basic-fragment-shader: 基础片元着色。 - GLSL 行数：39 - GLSL 字节数：1850 - 主要函数名：mainImage - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 2 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -2278,22 +2414,27 @@ Snow (as shown in sweden) 是一个Snow (as shown in sweden) 相关的程序视�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000139-Mdt3Df-Snow_as_shown_in_sweden_/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #959 Light Circles / 太空、星云或天体视觉效果
 
 - 原站：https://www.shadertoy.com/view/MlyGzW
 - 深读：[doc](../../../deep-generated/shaders/MlyGzW-Light_Circles.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 82
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、星空、星云、行星与宇宙尺度、SDF_Raymarching、Bloom_Glow、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Light Circles 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Light Circles 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading。 - GLSL 行数：19 - GLSL 字节数：580 - 主要函数名：mainImage - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading。 - GLSL 行数：19 - GLSL 字节数：580 - 主要函数名：mainImage - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -2314,3 +2455,7 @@ Light Circles 是一个太空、星云或天体视觉效果。代码结构属于
 - 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000116-MlyGzW-Light_Circles/thumbnail.jpg
+
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。

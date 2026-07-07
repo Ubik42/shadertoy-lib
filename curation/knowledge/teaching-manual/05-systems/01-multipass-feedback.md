@@ -27,12 +27,48 @@
 
 先画 pass 数据流：每个 buffer 存什么、读哪一帧、Image pass 如何显示。状态系统不要只看最终画面，要看初始化、更新、衰减和交互输入。
 
+## 导学路线
+
+### 先读代表案例
+
+优先从这些条目进入本章。它们要么已经深读，要么在当前章节里优先级最高，适合建立本章的基本判断。
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #683 Jump Flooding / 多 buffer 的 2D 距离场生成演示 | 已深读，可直接学习（reviewed_visual_and_code_jfa_distance_transform） | Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像素图中的轮廓点初始化为种子坐标，再通过 12 轮 3x3 大步长传播快速得到每个像素的最近种子点，最终可视化为方向场或彩虹距离场。适合学习 JFA、图… | [doc](../../../deep-generated/shaders/4syGWK-Jump_Flooding.md) |
+| #518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器 | 已深读，可直接学习（reviewed_visual_and_code） | 一个可交互的 Mandalay 分形浏览器。它把相机状态、低分辨率距离预计算和全分辨率着色拆成多 pass，用粗距离作为起点加速复杂分形 raymarch。 | [doc](../../../deep-generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md) |
+| #692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r... | 已深读，可直接学习（reviewed_visual_and_code_cubemap_precompute） | Desert Passage II 是一个把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 raymarch demo。它对 AI 检索的价值不只是沙漠视觉，而是展示 Shadertoy 多 pass 中如何用 cubemap … | [doc](../../../deep-generated/shaders/WdGcDt-Desert_Passage_II.md) |
+| #539 Face Generator / 把小型 FFHQ 生成器完整写进 GLSL 的 shader | 已深读，可直接学习（reviewed_visual_and_code_mit） | 一个把小型 FFHQ 生成器完整写进 GLSL 的 shader。它用多 pass 纹理保存中间特征图，将 32 维潜变量经过 dense、三层上采样卷积和 1x1 RGB 卷积，生成一格格 32x32 人脸。 | [doc](../../../deep-generated/shaders/WtXfDs-Face_Generator_.md) |
+| #562 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个反馈驱动的蓝绿色星云/下沉空间 shader。它把多层 hash 星点、扭曲 UV、中心放射光和上一帧反馈叠加起来，再用距离相关 mip 采样让边缘漂移模糊。 | [doc](../../../deep-generated/shaders/MsVfWy-Sinking.md) |
+| #827 ♫ Neuron proximitors / ♫ Neuron proximitors 是一个♫ Neuro... | 已深读，可直接学习（reviewed_visual_and_code） | ♫ Neuron proximitors 是一个♫ Neuron proximitors 相关的程序视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 volumetric renderin… | [doc](../../../deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md) |
+
+### 横向比较顺序
+
+- 法线、阴影、AO 与基础光照：3 个。先读 #421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad...、#423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...、#404 LEGO Denoising / 大型 LEGO 场景 denoising pipeline，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- PBR、BRDF、粗糙度与金属度：1 个。先读 #942 Reservoir sampling / 以程序几何为核心的三维 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 2D 形状函数、mask 与抗锯齿：1 个。先读 #683 Jump Flooding / 多 buffer 的 2D 距离场生成演示，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 地形、山谷、沙漠与自然场景：1 个。先读 #692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- Shader 内应用、小游戏、GUI 与文字系统：1 个。先读 #518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器，比较它们的几何入口、材质项、pass 分工和性能取舍。
+
+### 下一批补写重点
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #421 Radiance Cascades / 把 Radiance Cascades 论文思路塞进 Shad... | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个把 Radiance Cascades 论文思路塞进 Shadertoy 的交互式 2D GI demo。它用 buffer 存储用户绘制的 SDF/发光信息，用 cubemap 当作 cascade 数据纹理，在多个 cascade… | [doc](../../../deep-generated/shaders/mtlBzX-Radiance_Cascades.md) |
+| #423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat... | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为遮蔽和反照率，再逐帧在体素邻居之间传播球谐表示的光通量，最终 raymarch 场景时从 LPV 中采样间接光。 | [doc](../../../deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md) |
+| #942 Reservoir sampling / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Reservoir sampling 是一个以程序几何为核心的三维 shader。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 SDF / distance field、procedural… | [doc](../../../deep-generated/shaders/stVfWc-Reservoir_sampling.md) |
+| #404 LEGO Denoising / 大型 LEGO 场景 denoising pipeline | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个大型 LEGO 场景 denoising pipeline。它用 SDF volume 表达积木几何，主 buffer 生成 noisy path tracing/GI/反射/阴影数据，再通过 SVGF 和专门的反射、软阴影滤波 pa… | [doc](../../../deep-generated/shaders/msG3zG-LEGO_Denoising.md) |
+| #76 Liquid Toy / 反馈式假液体高度场 | 生成记录，待确认深度（reviewed_code_render_limited） | 一个反馈式假液体高度场。它在 buffer 中保存会衰减的灰度“液体表面”，用鼠标/自动轨迹注入圆形扰动，再用高度梯度和噪声流场推进上一帧；最终把灰度差分成法线，渲染出油膜、液体、颜料一样的高光和彩色边缘。 | [doc](../../../deep-generated/shaders/fljBWc-Liquid_Toy.md) |
+
+本章学习目标：掌握 Buffer A/B/C/D、上一帧反馈、历史累积、重投影和 pass 分工。
+
 ## 本章技术分布
 
 - Shader 数量：11
 - 难度范围：3-5
 - 角色结构：参考 6，核心 2，封顶 1，教程 1，进阶 1
 - 预览能力：完整可预览 7，媒体缺失 2，视觉可预览 2
+- 整理质量：已深读 6，结构化草稿 1，其他生成/未知 4
 
 高频辅助技术：
 
@@ -57,7 +93,7 @@
 
 ### 法线、阴影、AO 与基础光照（3）
 
-共同技术：掌握 Buffer A/B/C/D、上一帧反馈、历史累积、重投影和 pass 分工。主要共享 技术实现/后处理/色调映射、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/体积渲染。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/后处理/色调映射、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/体积渲染。 本章目标仍然是：掌握 Buffer A/B/C/D、上一帧反馈、历史累积、重投影和 pass 分工。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -73,16 +109,17 @@
 - 深读：[doc](../../../deep-generated/shaders/mtlBzX-Radiance_Cascades.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 参考，优先级 96
+- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
 - 技术标签：法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、Shader 内应用、小游戏、GUI 与文字系统、曲线_线段距离、SDF_Raymarching、Cubemap、键盘、鼠标
 - Pass/Input：pass buffer 2，common 1，cubemap 1，image 1；input buffer 5，keyboard 3，cubemap 2；预览 视觉可预览
 
 **为什么读它**
 
-一个把 Radiance Cascades 论文思路塞进 Shadertoy 的交互式 2D GI demo。它用 buffer 存储用户绘制的 SDF/发光信息，用 cubemap 当作 cascade 数据纹理，在多个 cascade 层之间传播方向辐射，最后把 cascade 0 的 fluence 插值显示为全局光照。
+一个把 Radiance Cascades 论文思路塞进 Shadertoy 的交互式 2D GI demo。它用 buffer 存储用户绘制的 SDF/发光信息，用 cubemap 当作 cascade 数据纹理，在多个 cascade 层之间传播方向辐射，最后把 cascade 0 的 fluence 插值显示为全局光照。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-Common 定义 cascade 参数：c_dRes = 16、nCascades = 5、cubemapUsage、brushRadius，并提供 cubemapFetch、cascadeFetch、keyboard toggle、HSV emissivity 和 SDF drawing 读取函数。 Buffer A 只保存平滑后的鼠标轨迹，类似 lazy brush。Buffer B 把绘制结果写成 .r = signed distance、.gba = emissivity，并用 quadratic Bezier SDF 连接鼠标轨迹。Cubemap pass 是核心：每个 cubemap texel 被重新解释为 cascade 的空间位置和方向区间，radiance 沿 SDF drawing 射线求可见发光，mainCubemap 再把当前 cascade 与上层 cascade 或 sky integral 合并。Image pass 从 cascade 0 做双线性插值，叠加原始 SDF 边缘并 tonemap。
+Common 定义 cascade 参数：c_dRes = 16、nCascades = 5、cubemapUsage、brushRadius，并提供 cubemapFetch、cascadeFetch、keyboard toggle、HSV emissivity 和 SDF drawing 读取函数。 Buffer A 只保存平滑后的鼠标轨迹，类似 lazy brush。Buffer B 把绘制结果写成 .r = signed distance、.gba = emissivity，并用 quadratic Bezier SDF 连接鼠标轨迹。Cubemap pass 是核心：每个 cubemap texel 被重新解释为 cascade 的空间位置和方向区间，radiance 沿 SDF drawing 射线求可见发光，mainCubemap 再把当前 cascade 与上层 cascade 或 sky integral 合并。Image pass 从 cascade 0 做双线性插值，叠加原始 SDF 边缘并 tonemap。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
 
 **独特亮点**
 
@@ -104,22 +141,27 @@ Shadertoy 没有通用 storage buffer 时，可以把 cubemap 当作多层结构
 - 依赖 keyboard/cubemap/buffer 组合，普通离线 renderer 需要额外适配 samplerCube 与通道尺寸。
 - 作者也说明小点光会有 ringing artifact，交互 demo 不等同于生产级 GI 解法。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+
 ### #423 Light Propagation Volume / Shadertoy 版 32^3 Light Propagat...
 
 - 原站：https://www.shadertoy.com/view/XdtSRn
 - 深读：[doc](../../../deep-generated/shaders/XdtSRn-Light_Propagation_Volume.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 参考，优先级 96
+- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
 - 技术标签：法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、体素_网格遍历、色调映射、法线_阴影_AO、路径追踪
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 4；预览 完整可预览
 
 **为什么读它**
 
-一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为遮蔽和反照率，再逐帧在体素邻居之间传播球谐表示的光通量，最终 raymarch 场景时从 LPV 中采样间接光。
+一个 Shadertoy 版 32^3 Light Propagation Volume。它先把 SDF 场景体素化为遮蔽和反照率，再逐帧在体素邻居之间传播球谐表示的光通量，最终 raymarch 场景时从 LPV 中采样间接光。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-Common 是核心基础设施：定义 lpvsizei = ivec3(32)，提供 2D/3D fragment coordinate pack/unpack、SDF 场景 doModel、材质 doMaterial、球谐投影 sh_project / sh_dot / shade_probe，以及 ACES tonemap。 Buffer A 把 SDF 场景采样进 geometry volume，存储投影后的法线/遮蔽系数。Buffer B 存储 albedo volume，供反弹使用。Buffer C 是迭代传播 pass：按 RGB channel 分开写 LPV 的 SH 系数，读取上一帧 LPV、geometry volume 和 albedo volume，sample_neighbors 从六个方向邻居收集 flux，accum_face 根据 solid angle、occlusion 和 bounce 计算传到当前 voxel 的球谐能量。Image pass raymarch 原始 SDF 场景，并用 sample_lpv_trilin 对 LPV 做三二次/三线性采样来给材质着色。
+Common 是核心基础设施：定义 lpvsizei = ivec3(32)，提供 2D/3D fragment coordinate pack/unpack、SDF 场景 doModel、材质 doMaterial、球谐投影 sh_project / sh_dot / shade_probe，以及 ACES tonemap。 Buffer A 把 SDF 场景采样进 geometry volume，存储投影后的法线/遮蔽系数。Buffer B 存储 albedo volume，供反弹使用。Buffer C 是迭代传播 pass：按 RGB channel 分开写 LPV 的 SH 系数，读取上一帧 LPV、geometry volume 和 albedo volume，sample_neighbors 从六个方向邻居收集 flux，accum_face 根据 solid angle、occlusion 和 bounce 计算传到当前 voxel 的球谐能量。Image pass raymarch 原始 SDF 场景，并用 sample_lpv_trilin 对 LPV 做三二次/三线性采样来给材质着色。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -141,22 +183,27 @@ Common 是核心基础设施：定义 lpvsizei = ivec3(32)，提供 2D/3D fragme
 - LPV 是低频 diffuse GI，不能表达锐利阴影、镜面反射或高频间接光。
 - 源码把 SDF 场景、体素化、传播和渲染耦合在一个 Shadertoy 工程中，复用时需要拆模块。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #942 Reservoir sampling / 以程序几何为核心的三维 shader
 
 - 原站：https://www.shadertoy.com/view/stVfWc
 - 深读：[doc](../../../deep-generated/shaders/stVfWc-Reservoir_sampling.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 参考，优先级 96
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：PBR、BRDF、粗糙度与金属度、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、抗锯齿、Bloom_Glow
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 9，texture 4；预览 完整可预览
 
 **为什么读它**
 
-Reservoir sampling 是一个以程序几何为核心的三维 shader。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 SDF / distance field、procedural noise / fbm、lighting / material shading、temporal feedback /…
+Reservoir sampling 是一个以程序几何为核心的三维 shader。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 SDF / distance field、procedural noise / fbm、lighting / material shading、temporal feedback / accumulation。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 calcNormal、camera_to_raster、cosineDirection、float_to_tm、frand 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。 主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter。 - GLSL 行数：822 - GLSL 字节数：26532 - 主要函数名：calcNormal, camera_to_raster, cosineDirection, float_to_tm, frand, hash1, iBox, id_to_nor, madfrac, mainImage, map, ndot, nor_to_id, opExtrussion, opRepLim, rand, raster_to_camera, raycast, read…
+代码结构初判为 multi-buffer feedback renderer，复杂度为 high。 主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter。 - GLSL 行数：822 - GLSL 字节数：26532 - 主要函数名：calcNormal, camera_to_raster, cosineDirection, float_to_tm, frand, hash1, iBox, id_to_nor, madfrac, mainImage, map, ndot, nor_to_id, opExtrussion, opRepLim, rand, raster_to_camera, raycast, read_gbuffer, sdBox, sdRhombus, setCamera, srand, store_gbuffer, tm_to_float - bufferReads: 19 - textureSamples: 0 - loops: 13 - noiseMentions: 3 - raymarchMentions: 0 - sdfMentions: 18 - lightingMentions: 18 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|-…
 
 **独特亮点**
 
@@ -178,12 +225,17 @@ Reservoir sampling 是一个以程序几何为核心的三维 shader。代码结
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000118-stVfWc-Reservoir_sampling/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 calcNormal、camera_to_raster、cosineDirection、float_to_tm、frand、hash1 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/后处理/抗锯齿 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #683 Jump Flooding / 多 buffer 的 2D 距离场生成演示
 
 - 原站：https://www.shadertoy.com/view/4syGWK
 - 深读：[doc](../../../deep-generated/shaders/4syGWK-Jump_Flooding.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：4 / 教程，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_jfa_distance_transform）
 - 技术标签：2D 形状函数、mask 与抗锯齿、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、2D SDF 图形、鼠标、纹理采样、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 2，image 1；input buffer 5，texture 1；预览 完整可预览
 
@@ -193,7 +245,7 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 
 **做法拆解**
 
-代码结构为 Buf A + Buf B + Image，复杂度 medium。Buf A 是核心 JFA 迭代 buffer，自读上一帧；Buf B 根据当前演示阶段保存某一步快照；Image 把最近种子坐标转换成方向或距离颜色。 主要技术归类为：jump flooding algorithm、distance transform、2D SDF ground truth、self-feedback buffer、nearest seed propagation、gradient visualization、distance ring visualization。 - GLSL 行数：132 - GLSL 字节数：3693 - 主要函数名：load0, load1, store, mainImage - bufferReads: 0 - textureSamples: 6 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | …
+代码结构为 Buf A + Buf B + Image，复杂度 medium。Buf A 是核心 JFA 迭代 buffer，自读上一帧；Buf B 根据当前演示阶段保存某一步快照；Image 把最近种子坐标转换成方向或距离颜色。 主要技术归类为：jump flooding algorithm、distance transform、2D SDF ground truth、self-feedback buffer、nearest seed propagation、gradient visualization、distance ring visualization。 - GLSL 行数：132 - GLSL 字节数：3693 - 主要函数名：load0, load1, store, mainImage - bufferReads: 0 - textureSamples: 6 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png | 0:4dfGRr | | Buf A | buffer | …
 
 **独特亮点**
 
@@ -221,16 +273,17 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 - 深读：[doc](../../../deep-generated/shaders/msG3zG-LEGO_Denoising.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 封顶，优先级 94
+- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
 - 技术标签：法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、键盘、麦克风_摄像头、抗锯齿
 - Pass/Input：pass buffer 4，common 1，cubemap 1，image 1；input buffer 14，cubemap 4，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-一个大型 LEGO 场景 denoising pipeline。它用 SDF volume 表达积木几何，主 buffer 生成 noisy path tracing/GI/反射/阴影数据，再通过 SVGF 和专门的反射、软阴影滤波 pass 逐步清理，最终做 ACES 输出；当前本地预览未成功呈现画面。
+一个大型 LEGO 场景 denoising pipeline。它用 SDF volume 表达积木几何，主 buffer 生成 noisy path tracing/GI/反射/阴影数据，再通过 SVGF 和专门的反射、软阴影滤波 pass 逐步清理，最终做 ACES 输出；当前本地预览未成功呈现画面。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-结构包括 Common、四个 Buffer、Cube A 和 Image。Common 定义天空采样、TBN、随机半球采样、Schlick Fresnel，以及大量 LEGO 距离函数：DFBrick、DFStud、DFPanel、DFDoor 等。Cube pass 构建/采样 SDF volume，把 LEGO 场景压入可查询结构以提高性能。 Buffer A/B 负责主采样、G-buffer、SDF tracing、间接光、反射和阴影初始估计；Buffer C/D 继续做 SVGF 与 wavelet 风格的多轮滤波。Image pass 只读取最终颜色，应用 ACES filmic tone mapping 和 gamma。
+结构包括 Common、四个 Buffer、Cube A 和 Image。Common 定义天空采样、TBN、随机半球采样、Schlick Fresnel，以及大量 LEGO 距离函数：DFBrick、DFStud、DFPanel、DFDoor 等。Cube pass 构建/采样 SDF volume，把 LEGO 场景压入可查询结构以提高性能。 Buffer A/B 负责主采样、G-buffer、SDF tracing、间接光、反射和阴影初始估计；Buffer C/D 继续做 SVGF 与 wavelet 风格的多轮滤波。Image pass 只读取最终颜色，应用 ACES filmic tone mapping 和 gamma。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/键盘 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
 
 **独特亮点**
 
@@ -252,12 +305,17 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 - 代码规模大，单篇只能整理架构，不能覆盖所有 denoiser 权重细节。
 - 依赖历史 buffer 与高分辨率限制，自动批量截图容易失败。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/键盘 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+
 ### #518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器
 
 - 原站：https://www.shadertoy.com/view/MdV3Wz
 - 深读：[doc](../../../deep-generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 参考，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、空间重复、镜像、折叠与分形距离估计、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、鼠标、音乐 FFT、纹理采样
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，keyboard 1，musicstream 1，texture 1；预览 媒体缺失
 
@@ -267,7 +325,7 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 
 **做法拆解**
 
-四段结构：Common、Buffer A、Buffer B、Image。Common 定义 Mandalay/Mandelbox 变体距离估计。Map 先做 Mandelbox box fold，再用 DBFoldParallel 对三个轴应用定制折叠，随后进行 sphere fold、scale/shift，并把 orbitTrap 写成颜色依据。 Buffer A 是相机状态缓冲。它在第 0 行少量像素里保存 camera position、rotation、base rotation、velocity 和时间。键盘通道读取 WASD/方向键/Shift/Space，速度带衰减和最大速度限制；相机位移前用 Map(camPos)<0.002 做碰撞回退。鼠标拖拽更新旋转。 Buffer B 是多分辨率加速的关键。它只在屏幕左下 1/4 区域运行，把当前相机和 ray 对应的粗略距离写到 buffer，SphereRadius(t) 随分辨率调整命中半径。Image pass 读取 iChannel1 的低分辨率距离 recDis，把它作为精细 Scene 的起点继续 raymarch，从而减少全分辨率起步距离估计成本。…
+四段结构：Common、Buffer A、Buffer B、Image。Common 定义 Mandalay/Mandelbox 变体距离估计。Map 先做 Mandelbox box fold，再用 DBFoldParallel 对三个轴应用定制折叠，随后进行 sphere fold、scale/shift，并把 orbitTrap 写成颜色依据。 Buffer A 是相机状态缓冲。它在第 0 行少量像素里保存 camera position、rotation、base rotation、velocity 和时间。键盘通道读取 WASD/方向键/Shift/Space，速度带衰减和最大速度限制；相机位移前用 Map(camPos)<0.002 做碰撞回退。鼠标拖拽更新旋转。 Buffer B 是多分辨率加速的关键。它只在屏幕左下 1/4 区域运行，把当前相机和 ray 对应的粗略距离写到 buffer，SphereRadius(t) 随分辨率调整命中半径。Image pass 读取 iChannel1 的低分辨率距离 recDis，把它作为精细 Scene 的起点继续 raymarch，从而减少全分辨率起步距离估计成本。 Image pass 负责最终光照：用 noise texture 生成雾状 sky，Shadow 做少步软阴影，GetNormal 用距离估计法线，DoLighting 混合太阳光、背光、specular 和 ambient。材质颜色由 orbitTrap 的 x/y/z/r2 四个分量加权组合，最后做雾化、太阳散射、gamma、vignette 和开场 fade。
 
 **独特亮点**
 
@@ -294,6 +352,7 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 - 深读：[doc](../../../deep-generated/shaders/WdGcDt-Desert_Passage_II.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 参考，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cubemap_precompute）
 - 技术标签：地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、体素_网格遍历、Cubemap、纹理采样、fBM_多层噪声
 - Pass/Input：pass common 1，cubemap 1，image 1；input cubemap 2；预览 完整可预览
 
@@ -303,7 +362,7 @@ Desert Passage II 是一个把“昂贵程序表面函数”提前塞进 cubemap
 
 **做法拆解**
 
-代码结构为 Common + Cube A 预计算 + Image raymarch，复杂度为 high。Cube A 负责把函数值打包到 cubemap，Image 负责沿通道 raymarch、取样 cubemap、做沙纹 bump、岩壁 grunge、天空和雾。 主要技术归类为：cubemap precompute、packed voxel/function texture、raymarching、height/SDF hybrid tunnel、Voronoi/cellular surface、procedural sand pattern、manual interpolation、soft shadow/AO、sky/cloud/fog、texture memory tradeoff。 - GLSL 行数：1741 - GLSL 字节数：63199 - 主要函数名：CubeFaceCoords, GrungeTex, Voronoi, bumpSurf3D, calcAO, convert2DTo3D, dist, distMetric, doBumpMap, fBm, funcFace0, funcFace1,…
+代码结构为 Common + Cube A 预计算 + Image raymarch，复杂度为 high。Cube A 负责把函数值打包到 cubemap，Image 负责沿通道 raymarch、取样 cubemap、做沙纹 bump、岩壁 grunge、天空和雾。 主要技术归类为：cubemap precompute、packed voxel/function texture、raymarching、height/SDF hybrid tunnel、Voronoi/cellular surface、procedural sand pattern、manual interpolation、soft shadow/AO、sky/cloud/fog、texture memory tradeoff。 - GLSL 行数：1741 - GLSL 字节数：63199 - 主要函数名：CubeFaceCoords, GrungeTex, Voronoi, bumpSurf3D, calcAO, convert2DTo3D, dist, distMetric, doBumpMap, fBm, funcFace0, funcFace1, getSky, grad, gradN2D, hash, hash21, hash22, hash33, hash33G, hash41, hash41T, mainCubemap, mainImage, map, n2D, n3D, n3DT, normal, opExtrusion, path, rot, rot2, sBoxS, sBoxSU, sFract, sand, sandL, s…
 
 **独特亮点**
 
@@ -331,6 +390,7 @@ Cubemap face 不只能做环境贴图，也可以当多张 2D 存储面，用来
 - 深读：[doc](../../../deep-generated/shaders/WtXfDs-Face_Generator_.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 参考，优先级 93
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mit）
 - 技术标签：纹理、Cubemap、视频与外部媒体、性能、压缩表达、Code Golf 与 Demoscene 技巧、Blur_Gaussian_Bokeh、色调映射、Hash_随机、可完整预览、多 Pass 管线
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 3；预览 完整可预览
 
@@ -340,7 +400,7 @@ Cubemap face 不只能做环境贴图，也可以当多张 2D 存储面，用来
 
 **做法拆解**
 
-多 pass，MIT。Image 注释直接说明这是训练在 FFHQ downsampled 到 32x32 上的 generator。网络结构是：32 维正态潜变量，dense 到 64，reshape 为 4x4x4，然后三次 2x upscale + 3x3 conv + leaky ReLU，最后 1x1 conv 输出 RGB。 Common 里放了通用卷积和所有权重。conv2d(in_coord,b,w,upscale) 对输入纹理做 3x3 采样，每次输出 4 个通道。skip 和 _skip 用当前层级 l 把屏幕切成许多小 tile：每个 tile 的有效区域是 2^l 大小，外加间隔；g_coord 是网格中第几张脸，l_coord 是该脸内部坐标。 Buffer B 是 dense 层。gaussian_rand 先用 hash 生成两个随机数，再按秒插值，并通过 inv_error_function 近似转为高斯分布。每个 tile 对应一个 32 维 z，随后归一化到固定长度。根据 l_coord.x + 4*l_coord.y 选择 16 组 dense 权重，把 z 映射到 4x4x4 特征图…
+多 pass，MIT。Image 注释直接说明这是训练在 FFHQ downsampled 到 32x32 上的 generator。网络结构是：32 维正态潜变量，dense 到 64，reshape 为 4x4x4，然后三次 2x upscale + 3x3 conv + leaky ReLU，最后 1x1 conv 输出 RGB。 Common 里放了通用卷积和所有权重。conv2d(in_coord,b,w,upscale) 对输入纹理做 3x3 采样，每次输出 4 个通道。skip 和 _skip 用当前层级 l 把屏幕切成许多小 tile：每个 tile 的有效区域是 2^l 大小，外加间隔；g_coord 是网格中第几张脸，l_coord 是该脸内部坐标。 Buffer B 是 dense 层。gaussian_rand 先用 hash 生成两个随机数，再按秒插值，并通过 inv_error_function 近似转为高斯分布。每个 tile 对应一个 32 维 z，随后归一化到固定长度。根据 l_coord.x + 4*l_coord.y 选择 16 组 dense 权重，把 z 映射到 4x4x4 特征图并做 leaky ReLU。 Buffer C 对 Buffer B 做第一层 2x 上采样卷积，层级从 4x4 到 8x8。Buffer D 对 Buffer C 做第二层，上到 16x16。Image pass 再对 Buffer D 做第三层，上到 32x32，并使用 to_rgb 和 to_rgb_bias 做最后的 1x1 RGB 输出。 最终 fragCoord.y = iResolu…
 
 **独特亮点**
 
@@ -367,6 +427,7 @@ Cubemap face 不只能做环境贴图，也可以当多张 2D 存储面，用来
 - 深读：[doc](../../../deep-generated/shaders/MsVfWy-Sinking.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：3 / 核心，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：星空、星云、行星与宇宙尺度、Bloom、景深、运动模糊、色调映射与风格化后期、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，texture 2；预览 完整可预览
 
@@ -404,16 +465,17 @@ feedback buffer 很适合做拖影、下沉、流体感和能量残留。；多�
 - 深读：[doc](../../../deep-generated/shaders/XlsBDj-_Neuron_proximitors_.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：4 / 核心，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：音频、鼠标、键盘与交互控制、流体、粒子、反应扩散与元胞自动机、云、雾、烟与体积积分、曲线_线段距离、SDF_Raymarching、音乐 FFT、视频输入、Hash_随机
 - Pass/Input：pass buffer 1，image 1；input buffer 2，musicstream 1；预览 媒体缺失
 
 **为什么读它**
 
-♫ Neuron proximitors 是一个♫ Neuron proximitors 相关的程序视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 volumetric rendering、temporal feedback / accumulation、audio / sound reactive。它还…
+♫ Neuron proximitors 是一个♫ Neuron proximitors 相关的程序视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 volumetric rendering、temporal feedback / accumulation、audio / sound reactive。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
 
 **做法拆解**
 
-代码结构初判为 self-feedback buffer + image，复杂度为 high。 主要技术归类为：volumetric-rendering: volumetric rendering；temporal-feedback: temporal feedback / accumulation；audio-reactive: audio / sound reactive。 - GLSL 行数：127 - GLSL 字节数：3857 - 主要函数名：SqDistancePtSegment, hash12, mainImage - bufferReads: 8 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.…
+代码结构初判为 self-feedback buffer + image，复杂度为 high。 主要技术归类为：volumetric-rendering: volumetric rendering；temporal-feedback: temporal feedback / accumulation；audio-reactive: audio / sound reactive。 - GLSL 行数：127 - GLSL 字节数：3857 - 主要函数名：SqDistancePtSegment, hash12, mainImage - bufferReads: 8 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer /media/previz/buffer00.png | 0:4dfGRr | | Buf A | buffer | buffer_a.glsl | 0:buffer /media/previz/buffer00.png<br>1:musicstream https://soundcloud.com/talayotiksound-recording/humanon-…
 
 **独特亮点**
 
@@ -441,16 +503,17 @@ feedback buffer 很适合做拖影、下沉、流体感和能量残留。；多�
 - 深读：[doc](../../../deep-generated/shaders/fljBWc-Liquid_Toy.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：4 / 进阶，优先级 86
+- 整理质量：生成记录，待确认深度（reviewed_code_render_limited）
 - 技术标签：流体、粒子、反应扩散与元胞自动机、反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪、鼠标、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，texture 1，volume 1；预览 完整可预览
 
 **为什么读它**
 
-一个反馈式假液体高度场。它在 buffer 中保存会衰减的灰度“液体表面”，用鼠标/自动轨迹注入圆形扰动，再用高度梯度和噪声流场推进上一帧；最终把灰度差分成法线，渲染出油膜、液体、颜料一样的高光和彩色边缘。
+一个反馈式假液体高度场。它在 buffer 中保存会衰减的灰度“液体表面”，用鼠标/自动轨迹注入圆形扰动，再用高度梯度和噪声流场推进上一帧；最终把灰度差分成法线，渲染出油膜、液体、颜料一样的高光和彩色边缘。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-它有 Image、Buffer A 和 Common。Buffer A 是反馈高度场：fbm 从 volume/噪声输入取多尺度扰动，当前帧在鼠标位置或自动圆周轨迹上画一个圆，随后根据上一帧灰度高度的梯度推开 UV，再叠加湍流偏移，最后用 temporal fading 让旧痕迹慢慢消失。 Image pass 读取 Buffer A 的灰度，把 TEX(uv +/- unit) 差分成法线。然后用背光、specular、rainbow 和 dither 给这个 fake fluid heightmap 上色。Common 只定义纹理采样和 smoothstep 快捷宏。
+它有 Image、Buffer A 和 Common。Buffer A 是反馈高度场：fbm 从 volume/噪声输入取多尺度扰动，当前帧在鼠标位置或自动圆周轨迹上画一个圆，随后根据上一帧灰度高度的梯度推开 UV，再叠加湍流偏移，最后用 temporal fading 让旧痕迹慢慢消失。 Image pass 读取 Buffer A 的灰度，把 TEX(uv +/- unit) 差分成法线。然后用背光、specular、rainbow 和 dither 给这个 fake fluid heightmap 上色。Common 只定义纹理采样和 smoothstep 快捷宏。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/高度场追踪、技术实现/音视频与输入/鼠标、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -471,3 +534,7 @@ feedback buffer 很适合做拖影、下沉、流体感和能量残留。；多�
 - 当前本地渲染失败，需要后续修正 WebGL/volume texture 兼容性后复核画面。
 - 效果依赖反馈时间，单帧初始状态意义不大。
 - 不是物理流体，适合交互玩具和纹理生成。
+
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/高度场追踪、技术实现/音视频与输入/鼠标、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。

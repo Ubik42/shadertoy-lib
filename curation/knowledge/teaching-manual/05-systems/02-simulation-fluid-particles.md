@@ -27,12 +27,49 @@
 
 先画 pass 数据流：每个 buffer 存什么、读哪一帧、Image pass 如何显示。状态系统不要只看最终画面，要看初始化、更新、衰减和交互输入。
 
+## 导学路线
+
+### 先读代表案例
+
+优先从这些条目进入本章。它们要么已经深读，要么在当前章节里优先级最高，适合建立本章的基本判断。
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果 | 已深读，可直接学习（reviewed_visual_and_code） | [SH18] Humanity 是一个程序化水体或海面效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、fractal iteration /… | [doc](../../../deep-generated/shaders/XttcWn-_SH18_Humanity.md) |
+| #917 3D Water Box / 程序化水体或海面效果 | 已深读，可直接学习（reviewed_visual_and_code） | 3D Water Box 是一个程序化水体或海面效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、volumetric rendering、lighting / m… | [doc](../../../deep-generated/shaders/dscfRf-3D_Water_Box.md) |
+| #304 Wave Propagation Effect / 经典二维水波传播示例 | 已深读，可直接学习（reviewed_visual_and_code） | 一个经典二维水波传播示例。两个 buffer 交替保存波场高度，用中心像素和四邻域执行离散波方程，并通过鼠标或自动雨滴注入扰动；最终 pass 根据高度梯度偏移背景纹理并叠加简单光照。 | [doc](../../../deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md) |
+| #621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader | 已深读，可直接学习（reviewed_visual_and_code） | SPH 粒子各向异性液体重建 shader。它用多 buffer 保存粒子、密度、力和协方差，把每个粒子重建成沿局部协方差拉伸的椭球，再通过密度法线、折射、吸收和 cubemap 反射得到透明液体表面。 | [doc](../../../deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md) |
+| #682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作... | 已深读，可直接学习（reviewed_visual_and_code） | Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的基础案例。它不依赖外部纹理，只依赖反馈顺序和鼠标输入；复刻时优先保留状态打包、三次 solver 推进和鼠标 trail … | [doc](../../../deep-generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md) |
+| #722 Biological Particles / 高度压缩的多缓冲生态模拟 | 已深读，可直接学习（reviewed_visual_and_code_simulation） | Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 feedback buffer 把“速度场、粒子传播、激素扩散、受力反馈”串成闭环，因此视觉会从自由粒子演化出类似细胞群落的竞争边界。知识库里应把它标成 s… | [doc](../../../deep-generated/shaders/3tBGzh-Biological_Particles.md) |
+| #771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模... | 已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_3_simulation） | Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把水流模型压缩在 256x256 高度图上，通过四方向 outflow 做湖泊和河流传播，再把模拟结果作为 heightfield 渲染。对知识库来说，… | [doc](../../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md) |
+| #855 The Chaos Factory / 太空、星云或天体视觉效果 | 已深读，可直接学习（reviewed_visual_and_code） | The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、fractal iteration / foldin… | [doc](../../../deep-generated/shaders/XfdyRX-The_Chaos_Factory.md) |
+
+### 横向比较顺序
+
+- 多 Pass 管线、反馈 Buffer 与时间累积：51 个。先读 #917 3D Water Box / 程序化水体或海面效果、#621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 水体与海面：4 个。先读 #304 Wave Propagation Effect / 经典二维水波传播示例、#771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模...、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 星空、星云、行星与宇宙尺度：1 个。先读 #925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 体素、网格遍历与离散空间：1 个。先读 #923 Towers of Life / 把 Conway's Game of Life 历史堆叠成三维...，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 云、雾、烟与体积积分：1 个。先读 #717 Volumetric 3D fluid / 太空、星云或天体视觉效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
+
+### 下一批补写重点
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #383 single pass CFD / 单 buffer 自反馈的流体/CFD 实验 | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个单 buffer 自反馈的流体/CFD 实验。它用旋转式自平流更新纹理状态，避免显式 divergence-free pressure step，再由 image pass 显示流场；当前本地截图未能触发有效初始状态，需要交互初始化后… | [doc](../../../deep-generated/shaders/MdKXRy-single_pass_CFD.md) |
+| #26 Multiscale MIP Fluid / 实验性多尺度流体模拟 shader | 生成记录，待确认深度（reviewed_code_render_inconclusive） | 一个实验性多尺度流体模拟 shader。它用 mipmap 金字塔近似不同空间尺度上的湍流、curl、vorticity confinement 和 Poisson 压力修正，再把结果反馈到主速度场中进行 advection。最终图像把压… | [doc](../../../deep-generated/shaders/tsKXR3-Multiscale_MIP_Fluid.md) |
+| #11 expansive reaction-diffusion / 多 buffer 反应扩散系统 | 生成记录，待确认深度（reviewed_code_visual_inconclusive） | 一个多 buffer 反应扩散系统。它把扩散拆成水平和垂直两个 Gaussian blur pass，再在主反馈 pass 中读取模糊场梯度，用形态扩张和差分反应更新多个通道，最后在 Image pass 中根据梯度和状态场做着色。它的价… | [doc](../../../deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md) |
+| #33 spilled / 快速反馈式流体 shader | 生成记录，待确认深度（reviewed_code_render_inconclusive） | 一个快速反馈式流体 shader。它不求解完整 Navier-Stokes，而是通过多尺度局部旋度估计和随机采样做自旋转 advection，产生类似墨水/液体泼洒的湍流纹理；最终 Image pass 把标量场梯度当作法线做凹凸着色。适… | [doc](../../../deep-generated/shaders/MsGSRd-spilled.md) |
+
+本章学习目标：学习如何把状态压进纹理，在 GPU 上推进动态系统。
+
 ## 本章技术分布
 
 - Shader 数量：60
 - 难度范围：3-5
 - 角色结构：进阶 18，参考 17，核心 16，教程 7，封顶 2
 - 预览能力：完整可预览 39，视觉可预览 18，媒体缺失 3
+- 整理质量：已深读 56，结构化草稿 0，其他生成/未知 4
 
 高频辅助技术：
 
@@ -57,7 +94,7 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（51）
 
-共同技术：学习如何把状态压进纹理，在 GPU 上推进动态系统。主要共享 技术实现/状态与模拟/多 Pass 管线、技术实现/状态与模拟/反馈 Buffer、技术实现/运行能力/可完整预览。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/状态与模拟/多 Pass 管线、技术实现/状态与模拟/反馈 Buffer、技术实现/运行能力/可完整预览。 本章目标仍然是：学习如何把状态压进纹理，在 GPU 上推进动态系统。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -70,7 +107,7 @@
 
 ### 水体与海面（4）
 
-共同技术：学习如何把状态压进纹理，在 GPU 上推进动态系统。主要共享 技术实现/运行能力/可完整预览、技术实现/状态与模拟/多 Pass 管线、技术实现/状态与模拟/反馈 Buffer。
+合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/状态与模拟/多 Pass 管线、技术实现/状态与模拟/反馈 Buffer。 本章目标仍然是：学习如何把状态压进纹理，在 GPU 上推进动态系统。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -87,16 +124,17 @@
 - 深读：[doc](../../../deep-generated/shaders/XttcWn-_SH18_Humanity.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 封顶，优先级 98
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：星空、星云、行星与宇宙尺度、多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、云、雾、烟与体积积分、SDF_Raymarching、键盘、音乐 FFT、Bloom_Glow
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 15，keyboard 2，musicstream 1；预览 媒体缺失
 
 **为什么读它**
 
-[SH18] Humanity 是一个程序化水体或海面效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、fractal iteration / folding、volumetric rendering、lighting / material shading。它还…
+[SH18] Humanity 是一个程序化水体或海面效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、fractal iteration / folding、volumetric rendering、lighting / material shading。它还会采样 keyboard、musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
 
 **做法拆解**
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：1465 - GLSL 字节数：48668 - 主要函数名：FBM, Noise, backgroun…
+代码结构初判为 multi-buffer feedback renderer，复杂度为 high。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：1465 - GLSL 字节数：48668 - 主要函数名：FBM, Noise, background, climate, craters, density, edge, fromlatlon, getPosition, getVelocity, hash11, hash12, hash13, hash21, hash22, hash23, hash31, hash32, hash33, hash41, hash42, hash43, hash44, in_scatter, mainImage,…
 
 **独特亮点**
 
@@ -124,16 +162,17 @@
 - 深读：[doc](../../../deep-generated/shaders/dscfRf-3D_Water_Box.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 97
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、体素、网格遍历与离散空间、水体与海面、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、Cubemap、键盘、麦克风_摄像头
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 6，cubemap 1，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-3D Water Box 是一个程序化水体或海面效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、volumetric rendering、lighting / material shading、temporal feedback / accumulation。它还会采样 cubem…
+3D Water Box 是一个程序化水体或海面效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、volumetric rendering、lighting / material shading、temporal feedback / accumulation。它还会采样 cubemap、keyboard 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
 
 **做法拆解**
 
-代码结构初判为 multi-buffer renderer，复杂度为 high。 主要技术归类为：sdf-distance-field: SDF / distance field；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：955 - GLSL 字节数：24260 - 主要函数名：AddDensity, ApplyForce, Background, BlendParticle, ClosestCluster, Clusterize, DE, Density, Gaussian, GaussianGrad, Gaussia…
+代码结构初判为 multi-buffer renderer，复杂度为 high。 主要技术归类为：sdf-distance-field: SDF / distance field；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：955 - GLSL 字节数：24260 - 主要函数名：AddDensity, ApplyForce, Background, BlendParticle, ClosestCluster, Clusterize, DE, Density, Gaussian, GaussianGrad, GaussianGrad2, InitGrid, IntegrateParticle, KernelPoly6, KernelPoly6Grad, ParticleDensity, ParticleGradient, Pressure, Shadow, SplitParticle, TraceCell, TraceCells, TraceDensity, TraceIsoSurface, border_grad…
 
 **独特亮点**
 
@@ -161,6 +200,7 @@
 - 深读：[doc](../../../deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：3 / 教程，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、鼠标、纹理采样、Hash_随机、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass buffer 2，image 1；input buffer 5，texture 1；预览 完整可预览
 
@@ -198,6 +238,7 @@ A/B ping-pong 比单 buffer 更直观，适合教学和调试波场。；波场�
 - 深读：[doc](../../../deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、体素、网格遍历与离散空间、体素_网格遍历、Cubemap、键盘、麦克风_摄像头、法线_阴影_AO
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 8，cubemap 1，keyboard 1；预览 视觉可预览
 
@@ -207,7 +248,7 @@ SPH 粒子各向异性液体重建 shader。它用多 buffer 保存粒子、密�
 
 **做法拆解**
 
-Common 里把 3D 体素网格切片编码到 2D buffer，定义 Particle、pack/unpack、密度核、压力、黏性、边界力和协方差结构。每个体素最多存两个聚类粒子，粒子位置、速度、质量被压进浮点 buffer，后续 pass 反复读写。 Buffer A 负责 advect 和 clusterize。它读取邻域粒子，按速度推进后落入当前 cell 的粒子会聚合进本 cell；如果只剩一个粒子还会 split 成两个，避免单点重建太稀。Buffer B 计算 SPH 密度，同时写一个体素中心密度用于表面采样。Buffer C 根据邻域密度施加压力、黏性和 spike force，再积分速度，并提供键盘控制的 emitter/void/旋转扰动。Buffer D 对粒子邻域做协方差矩阵，使用 SVD/polar 分解得到各向异性椭球的旋转和尺度。 Image pass 先在包围盒里步进 cell，TraceCell 把粒子协方差椭球当作可求交 ellipsoid。命中后再用密度场差分法线平滑表面法线，并用 GGX/Fresnel、反射、折射、Beer-Lambert 吸收和 cubemap 背景完成透明液体着…
+Common 里把 3D 体素网格切片编码到 2D buffer，定义 Particle、pack/unpack、密度核、压力、黏性、边界力和协方差结构。每个体素最多存两个聚类粒子，粒子位置、速度、质量被压进浮点 buffer，后续 pass 反复读写。 Buffer A 负责 advect 和 clusterize。它读取邻域粒子，按速度推进后落入当前 cell 的粒子会聚合进本 cell；如果只剩一个粒子还会 split 成两个，避免单点重建太稀。Buffer B 计算 SPH 密度，同时写一个体素中心密度用于表面采样。Buffer C 根据邻域密度施加压力、黏性和 spike force，再积分速度，并提供键盘控制的 emitter/void/旋转扰动。Buffer D 对粒子邻域做协方差矩阵，使用 SVD/polar 分解得到各向异性椭球的旋转和尺度。 Image pass 先在包围盒里步进 cell，TraceCell 把粒子协方差椭球当作可求交 ellipsoid。命中后再用密度场差分法线平滑表面法线，并用 GGX/Fresnel、反射、折射、Beer-Lambert 吸收和 cubemap 背景完成透明液体着色。TraceDensityMedium 还会在穿过密度等值面时改变折射方向，模拟介质内部折射。
 
 **独特亮点**
 
@@ -235,6 +276,7 @@ Common 里把 3D 体素网格切片编码到 2D buffer，定义 Particle、pack/
 - 深读：[doc](../../../deep-generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、鼠标、分形_空间折叠、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 4，image 1；input buffer 6；预览 完整可预览
 
@@ -244,7 +286,7 @@ Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的
 
 **做法拆解**
 
-代码结构是多 buffer 迭代反馈流体求解器，复杂度为 high。 主要技术归类为：fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；texture-sampling: texture / media sampling。 - GLSL 行数：309 - GLSL 字节数：13662 - 主要函数名：T, ln, mainImage, t - bufferReads: 0 - textureSamples: 8 - loops: 3 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 15 Pass 结构如下： | Pass | Type | File …
+代码结构是多 buffer 迭代反馈流体求解器，复杂度为 high。 主要技术归类为：fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；texture-sampling: texture / media sampling。 - GLSL 行数：309 - GLSL 字节数：13662 - 主要函数名：T, ln, mainImage, t - bufferReads: 0 - textureSamples: 8 - loops: 3 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 15 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer /media/previz/buffer00.png | 0:4dfGRr | | Buffer A | buffer | buffer_a.glsl | 0:buffer /media/previz/buffer01.png<br>…
 
 **独特亮点**
 
@@ -272,6 +314,7 @@ Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的
 - 深读：[doc](../../../deep-generated/shaders/3tBGzh-Biological_Particles.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_simulation）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、麦克风_摄像头、鼠标、纹理采样、Blur_Gaussian_Bokeh、Hash_随机
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 20；预览 完整可预览
 
@@ -281,7 +324,7 @@ Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 f
 
 **做法拆解**
 
-代码结构为四个 feedback buffer + Image，复杂度为 high。代码行数很短，但 pass 之间互相读取上一帧状态，实际行为来自迭代反馈。 主要技术归类为：multi-buffer simulation、fluid velocity field、particle nearest-site propagation、trail cloning、multi-channel hormone diffusion、two-pass Gaussian blur、reaction/competition visual、mouse reset/seed、no external media。 - GLSL 行数：149 - GLSL 字节数：4227 - 主要函数名：T, hash, mainImage, swap - bufferReads: 0 - textureSamples: 6 - loops: 2 - noiseMentions: 7 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 1 Pass…
+代码结构为四个 feedback buffer + Image，复杂度为 high。代码行数很短，但 pass 之间互相读取上一帧状态，实际行为来自迭代反馈。 主要技术归类为：multi-buffer simulation、fluid velocity field、particle nearest-site propagation、trail cloning、multi-channel hormone diffusion、two-pass Gaussian blur、reaction/competition visual、mouse reset/seed、no external media。 - GLSL 行数：149 - GLSL 字节数：4227 - 主要函数名：T, hash, mainImage, swap - bufferReads: 0 - textureSamples: 6 - loops: 2 - noiseMentions: 7 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 1 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>2:buffer /media/prev…
 
 **独特亮点**
 
@@ -309,6 +352,7 @@ Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 f
 - 深读：[doc](../../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_3_simulation）
 - 技术标签：水体与海面、高度场追踪：海面、地形与单值表面、多 Pass 管线、反馈 Buffer 与时间累积、地形、山谷、沙漠与自然场景、解析几何求交、高度场追踪、SDF_Raymarching、鼠标
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 9，texture 1；预览 完整可预览
 
@@ -318,7 +362,7 @@ Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把
 
 **做法拆解**
 
-代码结构为 Common + 四个 buffer 模拟 + Image 渲染，复杂度为 high。Buffer A/C 存 terrain height + water depth，Buffer B/D 存四方向 outflow；Image 读取水位高度场并做盒体内的 terrain/water height tracing。 主要技术归类为：heightfield terrain、grid water simulation、outflow hydraulic model、ping-pong buffers、diorama rendering、box intersection、heightfield raymarching、mouse orbit camera、CC BY-NC-SA 3.0。 - GLSL 行数：502 - GLSL 字节数：13230 - 主要函数名：Render, Terrain, applyFog, boxIntersection, boxNoise, computeOutFlowDir, getHeight, getNormal, hash12, hash13, mainImage, readHe…
+代码结构为 Common + 四个 buffer 模拟 + Image 渲染，复杂度为 high。Buffer A/C 存 terrain height + water depth，Buffer B/D 存四方向 outflow；Image 读取水位高度场并做盒体内的 terrain/water height tracing。 主要技术归类为：heightfield terrain、grid water simulation、outflow hydraulic model、ping-pong buffers、diorama rendering、box intersection、heightfield raymarching、mouse orbit camera、CC BY-NC-SA 3.0。 - GLSL 行数：502 - GLSL 字节数：13230 - 主要函数名：Render, Terrain, applyFog, boxIntersection, boxNoise, computeOutFlowDir, getHeight, getNormal, hash12, hash13, mainImage, readHeight, readOutFlow, rot, setCamera, terrainColor, undergroundColor, vignette - bufferReads: 12 - textureSamples: 2 - loops: 4 - noiseMentions: 1 - raymarchMentions: 0 - sdfMentions: 0 - lightingMention…
 
 **独特亮点**
 
@@ -346,16 +390,17 @@ Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把
 - 深读：[doc](../../../deep-generated/shaders/XfdyRX-The_Chaos_Factory.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、麦克风_摄像头、音乐 FFT、纹理采样、分形_空间折叠
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 6，texture 1；预览 完整可预览
 
 **为什么读它**
 
-The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、fractal iteration / folding、volumetric rendering、lighting / material shading。它还会采样 tex…
+The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、fractal iteration / folding、volumetric rendering、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
 
 **做法拆解**
 
-代码结构初判为 multi-buffer renderer，复杂度为 high。 主要技术归类为：sdf-distance-field: SDF / distance field；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：1502 - GLSL 字节数：49739 - 主要函数名：addBody, address, address2D, a…
+代码结构初判为 multi-buffer renderer，复杂度为 high。 主要技术归类为：sdf-distance-field: SDF / distance field；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：1502 - GLSL 字节数：49739 - 主要函数名：addBody, address, address2D, applyContactImpulse, applyJointImpulse, bodyAddress, bodyMax, bodyStartAddress, bufferAddress, bufferAddress2D, clipSegmentToLine, collide, computeIncidentEdge, computeInvI, computeJointImpulse, contac…
 
 **独特亮点**
 
@@ -383,16 +428,17 @@ The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构�
 - 深读：[doc](../../../deep-generated/shaders/MsXfRH-Towers_of_Life.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 教程，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_towers_of_life_keyboard_feedback）
 - 技术标签：体素、网格遍历与离散空间、多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、体素_网格遍历、键盘、鼠标、纹理采样、Hash_随机
 - Pass/Input：pass buffer 2，image 1；input buffer 5，keyboard 2；预览 视觉可预览
 
 **为什么读它**
 
-Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔的 shader。Buffer B 控制 tick/reset，Buffer A 用 bit packing 保存 64x64 棋盘和多代历史，Image pass 通过 DDA 遍历体素体并提供鼠标/二维视图切换。适合作为“元胞自动机可视化”“feed…
+Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔的 shader。Buffer B 控制 tick/reset，Buffer A 用 bit packing 保存 64x64 棋盘和多代历史，Image pass 通过 DDA 遍历体素体并提供鼠标/二维视图切换。适合作为“元胞自动机可视化”“feedback buffer”“voxel 时间体”的学习样本。
 
 **做法拆解**
 
-结构是 Buffer A、Buffer B 和 Image。Buffer A 保存 Life board 以及过去多代状态，Buffer B 管理 tick/time/reset，Image 用体素遍历渲染堆叠历史。 Buffer A 的棋盘大小为 64x64，历史高度约 96 层。它把每个 cell 的多代状态压缩进 RGBA 的 24-bit bit stacks：当 Buffer B 的 tick 标记为 1 时，check() 统计八邻居，按标准 Life 规则计算新状态，然后把旧位向高位移动，把新 alive bit 插到最低位。iFrame==0 或键盘 ENTER 触发时，会用 iDate 参与随机种子重新初始化。 Buffer B 是节拍器。它读取自身上一帧状态和键盘输入，控制约 20 ticks/s 的更新节奏，并把 reset/tick 状态写给 Buffer A。这样模拟更新和渲染帧率解耦，避免每个渲染帧都推进 Life。 Image pass 负责三维显示。它把 64x64 的 Life 平面和历史 z 层看成体素体，用 DDA/grid traversal 沿射线查找 occupied voxel…
+结构是 Buffer A、Buffer B 和 Image。Buffer A 保存 Life board 以及过去多代状态，Buffer B 管理 tick/time/reset，Image 用体素遍历渲染堆叠历史。 Buffer A 的棋盘大小为 64x64，历史高度约 96 层。它把每个 cell 的多代状态压缩进 RGBA 的 24-bit bit stacks：当 Buffer B 的 tick 标记为 1 时，check() 统计八邻居，按标准 Life 规则计算新状态，然后把旧位向高位移动，把新 alive bit 插到最低位。iFrame==0 或键盘 ENTER 触发时，会用 iDate 参与随机种子重新初始化。 Buffer B 是节拍器。它读取自身上一帧状态和键盘输入，控制约 20 ticks/s 的更新节奏，并把 reset/tick 状态写给 Buffer A。这样模拟更新和渲染帧率解耦，避免每个渲染帧都推进 Life。 Image pass 负责三维显示。它把 64x64 的 Life 平面和历史 z 层看成体素体，用 DDA/grid traversal 沿射线查找 occupied voxel。check(pos) 从 Buffer A 对应通道和 bit 位取出某个历史层是否存活。相机随时间旋转，也支持鼠标控制；当鼠标拖到顶部时，会平滑切换到二维俯视/规则显示。最终颜色以洋红体素、天空渐变和地面组成。 Pass 结构： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | i…
 
 **独特亮点**
 
@@ -420,6 +466,7 @@ Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔
 - 深读：[doc](../../../deep-generated/shaders/MdSczK-Multistep_Fluid_Simulation.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、鼠标、体积渲染、可完整预览、依赖键盘_鼠标交互、流体模拟、多 Pass 管线
 - Pass/Input：pass buffer 4，image 1；input buffer 9；预览 完整可预览
 
@@ -457,6 +504,7 @@ Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔
 - 深读：[doc](../../../deep-generated/shaders/XtdSDn-SmoothLife_L_.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 教程，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、曲线_线段距离、键盘、鼠标、纹理采样、Hash_随机、Voronoi_Cellular
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1，texture 1；预览 视觉可预览
 
@@ -494,16 +542,17 @@ Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔
 - 深读：[doc](../../../deep-generated/shaders/wlG3RW-Volumetric_3D_fluid.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、体素_网格遍历、Cubemap、键盘、鼠标
 - Pass/Input：pass common 1，cubemap 1，image 1；input cubemap 3，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-Volumetric 3D fluid 是一个太空、星云或天体视觉效果。代码结构属于 cubemap + image，主要技术线索包括 raymarching / sphere tracing、volumetric rendering、lighting / material shading、temporal feedback / accumulation。…
+Volumetric 3D fluid 是一个太空、星云或天体视觉效果。代码结构属于 cubemap + image，主要技术线索包括 raymarching / sphere tracing、volumetric rendering、lighting / material shading、temporal feedback / accumulation。它还会采样 cubemap、keyboard 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
 
 **做法拆解**
 
-代码结构初判为 cubemap + image，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；texture-sampling: texture / media sampling。 - GLSL 行数：436 - GLSL 字节数：13517 - 主要函数名：addSource, boxClip, boxFromLMN, colormapInferno, doPage1, doPage2, getClipToWorld, getCurlNearest, getDataInterp, getDataNearest, lmnFromVCube, lmnFromWorldPos, main…
+代码结构初判为 cubemap + image，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；texture-sampling: texture / media sampling。 - GLSL 行数：436 - GLSL 字节数：13517 - 主要函数名：addSource, boxClip, boxFromLMN, colormapInferno, doPage1, doPage2, getClipToWorld, getCurlNearest, getDataInterp, getDataNearest, lmnFromVCube, lmnFromWorldPos, mainCubemap, mainImage, march, readCurlAtLMN, readLMN, skybox, unmix, vcubeFromLMN - bufferReads: 1 - textureSamples: 5 - loops: 1 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 0 - lightingMenti…
 
 **独特亮点**
 
@@ -531,6 +580,7 @@ Volumetric 3D fluid 是一个太空、星云或天体视觉效果。代码结构
 - 深读：[doc](../../../deep-generated/shaders/WdBGDm-Everything_s_A_Caustic.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sound_simulation）
 - 技术标签：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、鼠标、音乐 FFT、Sound Pass 合成声音
 - Pass/Input：pass buffer 4，image 1，sound 1；input buffer 12；预览 完整可预览
 
@@ -540,7 +590,7 @@ Everything's A Caustic 是一个“流体场驱动焦散”的多 pass shader。
 
 **做法拆解**
 
-代码结构为四个 feedback buffer + Image + Sound，复杂度为 high。Buffer A/B 维护流体与折射坡度，Buffer C 把坡度转换成多波长焦散强度，Buffer D 记录鼠标拖动，Image 做中心辐射式合成，Sound 生成随机和弦/旋律。 主要技术归类为：fluid feedback、caustic approximation、slope-to-normal refraction、multi-buffer simulation、mouse force injection、temporal accumulation、radial blur composition、procedural sound synthesis。 - GLSL 行数：194 - GLSL 字节数：5383 - 主要函数名：A, B, C, I, S, T, X, dI, hash31, ln, mainImage, mainSound - bufferReads: 0 - textureSamples: 12 - loops: 6 - noiseMentions: 0 - raymarchMentions: 0…
+代码结构为四个 feedback buffer + Image + Sound，复杂度为 high。Buffer A/B 维护流体与折射坡度，Buffer C 把坡度转换成多波长焦散强度，Buffer D 记录鼠标拖动，Image 做中心辐射式合成，Sound 生成随机和弦/旋律。 主要技术归类为：fluid feedback、caustic approximation、slope-to-normal refraction、multi-buffer simulation、mouse force injection、temporal accumulation、radial blur composition、procedural sound synthesis。 - GLSL 行数：194 - GLSL 字节数：5383 - 主要函数名：A, B, C, I, S, T, X, dI, hash31, ln, mainImage, mainSound - bufferReads: 0 - textureSamples: 12 - loops: 6 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer /media/previz/buffer0…
 
 **独特亮点**
 
@@ -568,6 +618,7 @@ Everything's A Caustic 是一个“流体场驱动焦散”的多 pass shader。
 - 深读：[doc](../../../deep-generated/shaders/WtBcDG-My_virtual_slime_molds.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_simulation）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、麦克风_摄像头、鼠标、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4；预览 完整可预览
 
@@ -577,7 +628,7 @@ My virtual slime molds 是一个二维黏菌反馈系统：粒子被编码在像
 
 **做法拆解**
 
-代码结构为 Common + Buffer A + Buffer B + Image，复杂度为 high。Buffer A 做粒子 reintegration/advection，Buffer B 做力和速度更新，Image 渲染当前粒子密度/轨迹。 主要技术归类为：slime mold simulation、packed particle state、conservative reintegration、SPH-like pressure force、pheromone/trail sensing、sensor steering、mouse force injection、border collision、feedback particle system。 - GLSL 行数：368 - GLSL 字节数：8381 - 主要函数名：Dir, G, G0, Pf, Reintegration, Rot, Simulation, V, bN, border, decode, distribution, encode, hash32, hsv2rgb, mainImage, mixN, saveParticle, sdBox,…
+代码结构为 Common + Buffer A + Buffer B + Image，复杂度为 high。Buffer A 做粒子 reintegration/advection，Buffer B 做力和速度更新，Image 渲染当前粒子密度/轨迹。 主要技术归类为：slime mold simulation、packed particle state、conservative reintegration、SPH-like pressure force、pheromone/trail sensing、sensor steering、mouse force injection、border collision、feedback particle system。 - GLSL 行数：368 - GLSL 字节数：8381 - 主要函数名：Dir, G, G0, Pf, Reintegration, Rot, Simulation, V, bN, border, decode, distribution, encode, hash32, hsv2rgb, mainImage, mixN, saveParticle, sdBox, unpack - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 4 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs…
 
 **独特亮点**
 
@@ -605,6 +656,7 @@ My virtual slime molds 是一个二维黏菌反馈系统：粒子被编码在像
 - 深读：[doc](../../../deep-generated/shaders/tlX3zs-Lattice_Reaction.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_simulation）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、高度场追踪、SDF_Raymarching、鼠标、Bloom_Glow、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 4，image 1；input buffer 5；预览 完整可预览
 
@@ -614,7 +666,7 @@ Lattice Reaction 是一个短代码但结构清晰的多 pass 反应扩散样本
 
 **做法拆解**
 
-代码结构为 Buffer A/B/C 三段连续状态更新 + Buffer D 高度/光照转换 + Image 后处理合成，复杂度为 high。A/B/C 使用同一段短小反应扩散代码串联执行，相当于一帧内多次迭代；D 把状态 x 当高度场做简化射线/反射着色；Image 从 D 做方向性拖影。 主要技术归类为：reaction-diffusion、gradient advection、multi-step feedback、height-field lighting、iterative simulation、mouse reset、screen-space glow/blur。 - GLSL 行数：166 - GLSL 字节数：4692 - 主要函数名：A, ln, mainImage - bufferReads: 0 - textureSamples: 5 - loops: 6 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | …
+代码结构为 Buffer A/B/C 三段连续状态更新 + Buffer D 高度/光照转换 + Image 后处理合成，复杂度为 high。A/B/C 使用同一段短小反应扩散代码串联执行，相当于一帧内多次迭代；D 把状态 x 当高度场做简化射线/反射着色；Image 从 D 做方向性拖影。 主要技术归类为：reaction-diffusion、gradient advection、multi-step feedback、height-field lighting、iterative simulation、mouse reset、screen-space glow/blur。 - GLSL 行数：166 - GLSL 字节数：4692 - 主要函数名：A, ln, mainImage - bufferReads: 0 - textureSamples: 5 - loops: 6 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer /media/previz/buffer03.png | 0:4dfGRr | | Buffer A | buffer | buffer_a.glsl | 0:buffer /media/previz/buff…
 
 **独特亮点**
 
@@ -642,6 +694,7 @@ Lattice Reaction 是一个短代码但结构清晰的多 pass 反应扩散样本
 - 深读：[doc](../../../deep-generated/shaders/WdyGzy-Lattice_Boltzmann_.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、鼠标、纹理采样、Bloom_Glow、法线_阴影_AO、可完整预览
 - Pass/Input：pass buffer 4，image 1；input buffer 8，texture 1；预览 完整可预览
 
@@ -679,6 +732,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 - 深读：[doc](../../../deep-generated/shaders/MdXBD8-physics_engine.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、相机射线与解析几何求交、解析几何求交、SDF_Raymarching、纹理采样、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass buffer 4，image 1；input buffer 14，texture 1；预览 完整可预览
 
@@ -715,6 +769,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 - 深读：[doc](../../../deep-generated/shaders/Wt2BR1-Emergence_of_life.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪、Cubemap、键盘、麦克风_摄像头、纹理采样、法线_阴影_AO、体积渲染
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 9，keyboard 2，texture 2，cubemap 1；预览 视觉可预览
 
@@ -751,6 +806,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 - 深读：[doc](../../../deep-generated/shaders/Mstczn-Satin_Flow.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、法线、阴影、AO 与基础光照、曲线_线段距离、高度场追踪、键盘、抗锯齿、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 12，keyboard 1；预览 视觉可预览
 
@@ -760,7 +816,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 
 **做法拆解**
 
-多 pass。shader 描述写明这是用 surface curvature 控制 advection 的实验。Common 提供 IQ simplex noise 和 Noby Goo 中的 GGX 高光函数。 Buffer B 保存位置/状态场 u。它从 Buffer A 的速度场读取 v，做 3x3 gaussian blur 后用 du = u_blur + TIMESTEP * v.xyz 推进位置，并用软 clamping 防止向量长度爆掉。前 10 帧或 reset 时用 simplex noise 初始化。 Buffer A 保存速度/导数场。它读取 Buffer B 的当前位置 u 和上一轮速度 v，对 12 个邻接方向计算距离非线性权重 di_*，同时计算围绕当前点的角度和 gcurve = TWO_PI - sum(angles)，近似离散高斯曲率。随后把邻居偏移加权成 ma，再用两次 advect 进行反馈式平流，得到新的 dv。 Buffer C 计算输入场的散度/拉普拉斯相关量：laplacian 实际由 x/y 差分组合而成，输出 -laplacian，alpha 通道混合当前长度和旧 mi…
+多 pass。shader 描述写明这是用 surface curvature 控制 advection 的实验。Common 提供 IQ simplex noise 和 Noby Goo 中的 GGX 高光函数。 Buffer B 保存位置/状态场 u。它从 Buffer A 的速度场读取 v，做 3x3 gaussian blur 后用 du = u_blur + TIMESTEP * v.xyz 推进位置，并用软 clamping 防止向量长度爆掉。前 10 帧或 reset 时用 simplex noise 初始化。 Buffer A 保存速度/导数场。它读取 Buffer B 的当前位置 u 和上一轮速度 v，对 12 个邻接方向计算距离非线性权重 di_*，同时计算围绕当前点的角度和 gcurve = TWO_PI - sum(angles)，近似离散高斯曲率。随后把邻居偏移加权成 ma，再用两次 advect 进行反馈式平流，得到新的 dv。 Buffer C 计算输入场的散度/拉普拉斯相关量：laplacian 实际由 x/y 差分组合而成，输出 -laplacian，alpha 通道混合当前长度和旧 mip 值，用于后续低频信息。 Buffer D 是定制 Poisson solver kernel。它用 11x11 权重数组 a 和 b 卷积 Buffer C 与旧状态，相当于对拉普拉斯场做扩散/泊松式平滑求解，生成最终供 Image 使用的高度/密度场。 Image pass 把 Buffer D 的 x 通道当高度场。它读取 3x3 邻域构造多个 dx/dy 组合，对 bump normal…
 
 **独特亮点**
 
@@ -787,6 +843,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 - 深读：[doc](../../../deep-generated/shaders/XlsBDf-Fluid_solver.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：3 / 教程，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_simulation）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、Hash_随机、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -796,7 +853,7 @@ Fluid solver 是一个压缩到单 buffer 的流体模拟参考。它不追求�
 
 **做法拆解**
 
-代码结构为 self-feedback Buffer A + Image，复杂度为 medium。Buffer A 是流体求解器；Image pass 不参与模拟。 主要技术归类为：single-buffer fluid solver、semi-Lagrangian advection、Navier-Stokes approximation、velocity/density/ink state、simplex-noise pen source、pressure-gradient divergence correction、diffusion/viscosity、color-by-velocity。 - GLSL 行数：141 - GLSL 字节数：3568 - 主要函数名：mainImage, pen, random3, simplex3d - bufferReads: 0 - textureSamples: 2 - loops: 0 - noiseMentions: 5 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMen…
+代码结构为 self-feedback Buffer A + Image，复杂度为 medium。Buffer A 是流体求解器；Image pass 不参与模拟。 主要技术归类为：single-buffer fluid solver、semi-Lagrangian advection、Navier-Stokes approximation、velocity/density/ink state、simplex-noise pen source、pressure-gradient divergence correction、diffusion/viscosity、color-by-velocity。 - GLSL 行数：141 - GLSL 字节数：3568 - 主要函数名：mainImage, pen, random3, simplex3d - bufferReads: 0 - textureSamples: 2 - loops: 0 - noiseMentions: 5 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 1 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer /media/previz/buffer00.png | 0:4dfGRr | | Buf A | buffer | buffer_a.glsl | 0…
 
 **独特亮点**
 
@@ -824,6 +881,7 @@ Fluid solver 是一个压缩到单 buffer 的流体模拟参考。它不追求�
 - 深读：[doc](../../../deep-generated/shaders/MstGWX-Drippy_Room.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 教程，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_feedback_water_room）
 - 技术标签：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、相机射线与解析几何求交、解析几何求交、高度场追踪、SDF_Raymarching、纹理采样
 - Pass/Input：pass buffer 1，image 1；input texture 3，buffer 2；预览 完整可预览
 
@@ -833,7 +891,7 @@ Fluid solver 是一个压缩到单 buffer 的流体模拟参考。它不追求�
 
 **做法拆解**
 
-这是 Buffer A + Image 的两 pass shader。Buffer A 保存水面高度状态，fragColor.rg = texture(iChannel0, fragCoord).gr 先交换历史 R/G 通道，然后用 8 邻域平均减去上一状态的方式近似波动方程。旋转内盒投影到水面时会向高度场注入扰动，随机位置也会周期性加 drips，最后乘 density=.9 做衰减。 Image pass 负责房间和水面渲染。box1() / box2() 是 axis-aligned box 的 ray intersection，用于外部房间盒和内部旋转盒。textureBox1() 采样墙面木纹并加聚光/阴影，textureBox2() 给内部盒子采样另一张纹理并计算简化光照。 主渲染先设置固定相机，再随时间绕 y 轴慢慢转动。水面位于 h0=.1 到 h1=-.4 的层内，代码沿 ray 线性扫描 256 步，找到高度 buffer 与扫描深度的交点。命中水面后用邻近高度估计法线，计算 refract() 和 reflect()，分别追到房间盒或内部盒，最后用 Fresnel 混合反射/折射并乘水色。末端用简单…
+这是 Buffer A + Image 的两 pass shader。Buffer A 保存水面高度状态，fragColor.rg = texture(iChannel0, fragCoord).gr 先交换历史 R/G 通道，然后用 8 邻域平均减去上一状态的方式近似波动方程。旋转内盒投影到水面时会向高度场注入扰动，随机位置也会周期性加 drips，最后乘 density=.9 做衰减。 Image pass 负责房间和水面渲染。box1() / box2() 是 axis-aligned box 的 ray intersection，用于外部房间盒和内部旋转盒。textureBox1() 采样墙面木纹并加聚光/阴影，textureBox2() 给内部盒子采样另一张纹理并计算简化光照。 主渲染先设置固定相机，再随时间绕 y 轴慢慢转动。水面位于 h0=.1 到 h1=-.4 的层内，代码沿 ray 线性扫描 256 步，找到高度 buffer 与扫描深度的交点。命中水面后用邻近高度估计法线，计算 refract() 和 reflect()，分别追到房间盒或内部盒，最后用 Fresnel 混合反射/折射并乘水色。末端用简单 tone mapping 和 sqrt() gamma。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 3:texture /media/a/1f7dca9c22f324751f2a5a59c9b181dfe3b5564a04b72…
 
 **独特亮点**
 
@@ -861,6 +919,7 @@ Fluid solver 是一个压缩到单 buffer 的流体模拟参考。它不追求�
 - 深读：[doc](../../../deep-generated/shaders/MsscD4-Viscous_Fingering_vs_Dual_Vortex.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 教程，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_feedback_cellular_fluid）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、Hash、随机、噪声与 fBM、鼠标、纹理采样、Domain Warping、Value_Perlin_Simplex 噪声、Voronoi_Cellular
 - Pass/Input：pass buffer 2，image 1；input buffer 3，texture 1；预览 完整可预览
 
@@ -870,7 +929,7 @@ Fluid solver 是一个压缩到单 buffer 的流体模拟参考。它不追求�
 
 **做法拆解**
 
-这是 Buffer A + Buffer D + Image 的三 pass feedback shader。Buffer D 在一个很小的区域写入当前 iMouse.xyzw，供下一帧读取，从而计算鼠标位移。Buffer A 是核心状态场，前三通道保存连续 CA 状态，前 10 帧用噪声纹理初始化。 Buffer A 先通过 mouseDelta() 读取 Buffer D 里的上一帧鼠标。如果鼠标拖动存在，vortex_pair_warp() 会在鼠标位置两侧构造一对反向旋转的涡旋：vortex_warp() 使用复数乘法旋转局部坐标，warpFilter() 控制影响范围。这个 warp 会先扭曲采样坐标，再读取上一帧 Buffer A。 随后 Buffer A 读取 3x3 邻域，使用中心、边、角三组权重计算 laplacian；根据邻域向量差分计算 curl 和 divergence。curl 经过 sign(curl) * pow(abs(curl), pwr) 变成局部旋转角，divergence 和 laplacian of divergence 影响扩散/收缩。最终把更新后的 (a,b,div) clam…
+这是 Buffer A + Buffer D + Image 的三 pass feedback shader。Buffer D 在一个很小的区域写入当前 iMouse.xyzw，供下一帧读取，从而计算鼠标位移。Buffer A 是核心状态场，前三通道保存连续 CA 状态，前 10 帧用噪声纹理初始化。 Buffer A 先通过 mouseDelta() 读取 Buffer D 里的上一帧鼠标。如果鼠标拖动存在，vortex_pair_warp() 会在鼠标位置两侧构造一对反向旋转的涡旋：vortex_warp() 使用复数乘法旋转局部坐标，warpFilter() 控制影响范围。这个 warp 会先扭曲采样坐标，再读取上一帧 Buffer A。 随后 Buffer A 读取 3x3 邻域，使用中心、边、角三组权重计算 laplacian；根据邻域向量差分计算 curl 和 divergence。curl 经过 sign(curl) * pow(abs(curl), pwr) 变成局部旋转角，divergence 和 laplacian of divergence 影响扩散/收缩。最终把更新后的 (a,b,div) clamp 到 [-1,1] 存回 buffer。 Image pass 很轻：读取 Buffer A 的 xyz，normalize 后取 norm.z，再用一行调色把正负和强度映射成蓝黑到黄橙的分支纹理。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.…
 
 **独特亮点**
 
@@ -898,6 +957,7 @@ Fluid solver 是一个压缩到单 buffer 的流体模拟参考。它不追求�
 - 深读：[doc](../../../deep-generated/shaders/MdGBWG-Global_Wind_Circulation.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 93
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、星空、星云、行星与宇宙尺度、Blur_Gaussian_Bokeh、Hash_随机、可完整预览、流体模拟、多 Pass 管线
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 7；预览 完整可预览
 
@@ -935,6 +995,7 @@ Buffer A 存储 1-bit 海陆地图，数据由压缩位图和调色板解码。B
 - 深读：[doc](../../../deep-generated/shaders/MlVfDR-Fluid_Mosaic.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 93
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、音频、鼠标、键盘与交互控制、鼠标、音乐 FFT、Hash_随机、Voronoi_Cellular、依赖音频
 - Pass/Input：pass buffer 4，image 1；input buffer 12，musicstream 1；预览 媒体缺失
 
@@ -972,16 +1033,17 @@ Buffer A 存储 1-bit 海陆地图，数据由压缩位图和调色板解码。B
 - 深读：[doc](../../../deep-generated/shaders/ltjBzK-Squishy_balls.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 93
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、半透明、次表面散射与有机材质、解析几何求交、SDF_Raymarching、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
 
-Squishy balls 是一个把简化物理状态写进 feedback buffer，再用 SDF 变形渲染软球碰撞的 shader。它的价值不只是“几个球在盒子里动”，而是展示了 Shadertoy 中如何用纹理像素保存对象状态，并把状态反馈给下一帧的几何生成。视觉上适合索引为软体球、挤压变形、透明容器、程序物理；算法上适合作为 feedback sim…
+Squishy balls 是一个把简化物理状态写进 feedback buffer，再用 SDF 变形渲染软球碰撞的 shader。它的价值不只是“几个球在盒子里动”，而是展示了 Shadertoy 中如何用纹理像素保存对象状态，并把状态反馈给下一帧的几何生成。视觉上适合索引为软体球、挤压变形、透明容器、程序物理；算法上适合作为 feedback simulation + raymarch rendering 的紧凑案例。
 
 **做法拆解**
 
-代码结构为 self-feedback buffer + image，复杂度为 medium。Buffer A 在前两行像小型状态纹理一样保存 5 个球的位置和速度，Image 读取这些状态后做 deformable SDF/raymarch 渲染。 主要技术归类应收敛为：SDF deformation、inverse metaballs、state stored in buffer pixels、simple physics feedback、raymarching、ambient occlusion、soft shadow、PBR-ish shading、transparent container box。 - GLSL 行数：424 - GLSL 字节数：11635 - 主要函数名：calcAO, hash3, iBox, mainImage, map, march, normal, rotx, roty, sbox, shade, shadow, smax, tri, tri3, triNoise3d - bufferReads: 0 - textureSamples: 15 - loops: 8 - noiseM…
+代码结构为 self-feedback buffer + image，复杂度为 medium。Buffer A 在前两行像小型状态纹理一样保存 5 个球的位置和速度，Image 读取这些状态后做 deformable SDF/raymarch 渲染。 主要技术归类应收敛为：SDF deformation、inverse metaballs、state stored in buffer pixels、simple physics feedback、raymarching、ambient occlusion、soft shadow、PBR-ish shading、transparent container box。 - GLSL 行数：424 - GLSL 字节数：11635 - 主要函数名：calcAO, hash3, iBox, mainImage, map, march, normal, rotx, roty, sbox, shade, shadow, smax, tri, tri3, triNoise3d - bufferReads: 0 - textureSamples: 15 - loops: 8 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 13 - lightingMentions: 6 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl…
 
 **独特亮点**
 
@@ -1009,6 +1071,7 @@ Squishy balls 是一个把简化物理状态写进 feedback buffer，再用 SDF 
 - 深读：[doc](../../../deep-generated/shaders/4tGfDW-Chimera_s_Breath.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、鼠标、体积渲染、可完整预览、依赖键盘_鼠标交互、反馈 Buffer、流体模拟
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 6；预览 完整可预览
 
@@ -1046,6 +1109,7 @@ curl 存 alpha 通道，可以在同一个速度 buffer 中携带旋度信息。
 - 深读：[doc](../../../deep-generated/shaders/ldd3DB-Interactive_Shoal_of_fish.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、麦克风_摄像头、鼠标、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1083,6 +1147,7 @@ Common 里定义基础常量，Buffer A 保存每条鱼的位置和速度。每�
 - 深读：[doc](../../../deep-generated/shaders/Xst3Dj-Viscous_Fingering.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、键盘、纹理采样、Value_Perlin_Simplex 噪声、Voronoi_Cellular、法线_阴影_AO、依赖外部媒体
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1，texture 1；预览 视觉可预览
 
@@ -1120,6 +1185,7 @@ Buffer A 是连续元胞自动机反馈。每个像素保存三通道状态，�
 - 深读：[doc](../../../deep-generated/shaders/4dG3R1-2D_Cloth.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：3 / 教程，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mit）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、Hash_随机、可完整预览、反馈 Buffer、多 Pass 管线
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1156,6 +1222,7 @@ Buffer A 是连续元胞自动机反馈。每个像素保存三通道状态，�
 - 深读：[doc](../../../deep-generated/shaders/fsjyR3-Lover.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、Blur_Gaussian_Bokeh、fBM_多层噪声、Hash_随机
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 14；预览 完整可预览
 
@@ -1193,6 +1260,7 @@ Shadertoy 可以把每个像素当作一个粒子，利用 _12/_21 做粒子 id 
 - 深读：[doc](../../../deep-generated/shaders/cl23Wt-Curling_Smoke.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、云、雾、烟与体积积分、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
@@ -1202,7 +1270,7 @@ Shadertoy 可以把每个像素当作一个粒子，利用 _12/_21 做粒子 id 
 
 **做法拆解**
 
-两 pass。Buffer A 是反馈流场，Image pass 负责把反馈结果做简单法线式 shading。 Buffer A 用 gyroid(p)=dot(sin(p),cos(p.yzx)) 构造三维噪声，noise 以 6 到 8 个 octave 叠加绝对值 gyroid。随后对噪声做有限差分：x = noise(pos+e.yxy)-noise(pos-e.yxy)，y = noise(pos+e.xyy)-noise(pos-e.xyy)，组合成 curl = vec2(x,-y)，得到无散度感的卷曲速度场。 除了 curl，代码还叠加一个从中心向外/向内振荡的径向力 -normalize(p)*sin(iTime*2.-length(p)*6.)。当前像素从上一帧 iChannel0 的偏移位置采样，形成持续 advection。边缘像素和首帧负责注入新颜色，颜色来自 IQ palette 风格的余弦调色。 Image pass 从 Buffer A 采样颜色，再用蓝噪声纹理扰动采样半径，比较邻近红通道生成近似 normal。dot(normal, normalize(vec3(0,1,1))) 给烟雾加…
+两 pass。Buffer A 是反馈流场，Image pass 负责把反馈结果做简单法线式 shading。 Buffer A 用 gyroid(p)=dot(sin(p),cos(p.yzx)) 构造三维噪声，noise 以 6 到 8 个 octave 叠加绝对值 gyroid。随后对噪声做有限差分：x = noise(pos+e.yxy)-noise(pos-e.yxy)，y = noise(pos+e.xyy)-noise(pos-e.xyy)，组合成 curl = vec2(x,-y)，得到无散度感的卷曲速度场。 除了 curl，代码还叠加一个从中心向外/向内振荡的径向力 -normalize(p)*sin(iTime*2.-length(p)*6.)。当前像素从上一帧 iChannel0 的偏移位置采样，形成持续 advection。边缘像素和首帧负责注入新颜色，颜色来自 IQ palette 风格的余弦调色。 Image pass 从 Buffer A 采样颜色，再用蓝噪声纹理扰动采样半径，比较邻近红通道生成近似 normal。dot(normal, normalize(vec3(0,1,1))) 给烟雾加了一层方向性明暗，所以输出不是单纯显示 buffer，而是带有浅浮雕感的流体纹理。
 
 **独特亮点**
 
@@ -1229,6 +1297,7 @@ curl noise 可以由标量噪声的二维偏导组合得到，适合做不会快
 - 深读：[doc](../../../deep-generated/shaders/MstXWS-Raymarched_reaction-diffusion.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、纹理采样、Blur_Gaussian_Bokeh、fBM_多层噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1238,7 +1307,7 @@ Raymarched reaction-diffusion 可作为“2D 模拟纹理驱动 3D SDF”的清�
 
 **做法拆解**
 
-代码结构是 self-feedback reaction-diffusion buffer + image raymarch，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：343 - GLSL 字节数：11869 - 主要函数名：blu…
+代码结构是 self-feedback reaction-diffusion buffer + image raymarch，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：343 - GLSL 字节数：11869 - 主要函数名：blur, calcAO, calcNormal, castRay, hash, hash33, hsv2rgb, mainImage, map, noise, render, rotationMatrix, sdSphere, setCamera, softshadow, tx - bufferReads: 0 - textureSamples: 2 - loops: 3 - noiseMention…
 
 **独特亮点**
 
@@ -1266,16 +1335,17 @@ Raymarched reaction-diffusion 可作为“2D 模拟纹理驱动 3D SDF”的清�
 - 深读：[doc](../../../deep-generated/shaders/WdtXzs-Lava_blaster.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、火焰、极光、闪电、等离子与能量线、云、雾、烟与体积积分、SDF_Raymarching、键盘、麦克风_摄像头、音乐 FFT、Bloom_Glow
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 10，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-Lava blaster 是一个流体、烟雾或粒子类动态效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 Voronoi / cellular、volumetric rendering、temporal feedback / accumulation、simulation / iterative state。…
+Lava blaster 是一个流体、烟雾或粒子类动态效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 Voronoi / cellular、volumetric rendering、temporal feedback / accumulation、simulation / iterative state。它还会采样 keyboard 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
 
 **做法拆解**
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。 主要技术归类为：voronoi-cellular: Voronoi / cellular；volumetric-rendering: volumetric rendering；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive。 - GLSL 行数：237 - GLSL 字节数：6440 - 主要函数名：B, Check, gauss, mainImage, pdensity - bufferReads: 1 - textureSamples: 0 - loops: 0 - noiseMentions: 2 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - de…
+代码结构初判为 multi-buffer feedback renderer，复杂度为 high。 主要技术归类为：voronoi-cellular: Voronoi / cellular；volumetric-rendering: volumetric rendering；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive。 - GLSL 行数：237 - GLSL 字节数：6440 - 主要函数名：B, Check, gauss, mainImage, pdensity - bufferReads: 1 - textureSamples: 0 - loops: 0 - noiseMentions: 2 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 2:keyboard /presets/tex00.jpg<br>0:buffer /media/previz/buffer00.png<br>1:…
 
 **独特亮点**
 
@@ -1303,6 +1373,7 @@ Lava blaster 是一个流体、烟雾或粒子类动态效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/ldy3zK-Gravitational_waves.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_wave_feedback_blackholes）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、星空、星云、行星与宇宙尺度、反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪、鼠标、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1312,7 +1383,7 @@ Lava blaster 是一个流体、烟雾或粒子类动态效果。代码结构属�
 
 **做法拆解**
 
-这是 Buffer A + Image 的反馈波动 shader。Buffer A 基于 Hugo Elias 水波教程式的离散波方程：读取当前像素上一帧状态 c.x 与前一状态 c.y，再取上下左右四邻居 p10/p01/p21/p12，用 -(p11-.5)*2. + (neighbors - 2.) 更新波高并乘 .99 阻尼。两个随时间旋转的 source 通过 smoothstep() 注入，模拟双黑洞激发的波纹。边界像素复制邻近值，减少边缘破坏。 Image pass 先从 Buffer A 的左右/上下差分得到 grad，把它当假法线/位移，用来扰动 Kali stars 体积星场采样方向。kali_stars() 是折叠迭代星云函数，给出背景星云；波面 gradient 再参与漫反射和高光。最后根据同样的双黑洞 source mask 把中心区域压黑，形成黑洞吞噬感。鼠标按下时会以鼠标为中心放大查看。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl …
+这是 Buffer A + Image 的反馈波动 shader。Buffer A 基于 Hugo Elias 水波教程式的离散波方程：读取当前像素上一帧状态 c.x 与前一状态 c.y，再取上下左右四邻居 p10/p01/p21/p12，用 -(p11-.5)*2. + (neighbors - 2.) 更新波高并乘 .99 阻尼。两个随时间旋转的 source 通过 smoothstep() 注入，模拟双黑洞激发的波纹。边界像素复制邻近值，减少边缘破坏。 Image pass 先从 Buffer A 的左右/上下差分得到 grad，把它当假法线/位移，用来扰动 Kali stars 体积星场采样方向。kali_stars() 是折叠迭代星云函数，给出背景星云；波面 gradient 再参与漫反射和高光。最后根据同样的双黑洞 source mask 把中心区域压黑，形成黑洞吞噬感。鼠标按下时会以鼠标为中心放大查看。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer Buffer A | 0:4dfGRr | | Buf A | buffer | buffer_a.glsl | 0:buffer self-feedback | 0:4dXGR8 |
 
 **独特亮点**
 
@@ -1340,16 +1411,17 @@ Lava blaster 是一个流体、烟雾或粒子类动态效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/ttBcWm-Everflow.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、麦克风_摄像头、音乐 FFT、Hash_随机
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 5，cubemap 1，musicstream 1；预览 媒体缺失
 
 **为什么读它**
 
-Everflow 是一个程序化水体或海面效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、volumetric rendering、lighting / material shading、temporal feedback / accumulation。它还会采样 cubemap、m…
+Everflow 是一个程序化水体或海面效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、volumetric rendering、lighting / material shading、temporal feedback / accumulation。它还会采样 cubemap、musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
 
 **做法拆解**
 
-代码结构初判为 multi-buffer renderer，复杂度为 high。 主要技术归类为：sdf-distance-field: SDF / distance field；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：380 - GLSL 字节数：8941 - 主要函数名：Dir, G, G0, Pf, Reintegration, Rot, Simulation, V, bN, border, decode, distribution, encode, hash32, hsv2rgb, mainImage, mix…
+代码结构初判为 multi-buffer renderer，复杂度为 high。 主要技术归类为：sdf-distance-field: SDF / distance field；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：380 - GLSL 字节数：8941 - 主要函数名：Dir, G, G0, Pf, Reintegration, Rot, Simulation, V, bN, border, decode, distribution, encode, hash32, hsv2rgb, mainImage, mixN, saveParticle, sdBox, unpack - bufferReads: 0 - textureSamples: 1 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 4 - lightingMentions: 2 - derivativeMentions: 0 Pass 结构如下： | Pass…
 
 **独特亮点**
 
@@ -1377,16 +1449,17 @@ Everflow 是一个程序化水体或海面效果。代码结构属于 multi-buff
 - 深读：[doc](../../../deep-generated/shaders/lld3z8-Dynamical_Flame.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、麦克风_摄像头、音乐 FFT
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 lighting / material shading、simulation / iterative state、postprocess / screen filter、audio / sound rea…
+Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 lighting / material shading、simulation / iterative state、postprocess / screen filter、audio / sound reactive。它还会采样 keyboard、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
 
 **做法拆解**
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。 主要技术归类为：lighting-materials: lighting / material shading；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：221 - GLSL 字节数：7545 - 主要函数名：advect, contrast, diagH, diagV, gaussian, mainImage, nl, normz, reset - bufferReads: 0 - textureSamples: 31 - loops: 1 - noiseMentions: 1 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 2 - derivativ…
+代码结构初判为 self-feedback buffer + image，复杂度为 medium。 主要技术归类为：lighting-materials: lighting / material shading；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：221 - GLSL 字节数：7545 - 主要函数名：advect, contrast, diagH, diagV, gaussian, mainImage, nl, normz, reset - bufferReads: 0 - textureSamples: 31 - loops: 1 - noiseMentions: 1 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 2 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/fb918796edc3d2221218db0811e240e72e340350008338b0c07a52bd353666…
 
 **独特亮点**
 
@@ -1414,6 +1487,7 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/WlVyRV-Dry_ice_2.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 封顶，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 7；预览 完整可预览
 
@@ -1451,6 +1525,7 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/ts33DS-Branching_Paths.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、高度场追踪、法线_阴影_AO、可完整预览、反馈 Buffer、多 Pass 管线、粒子系统
 - Pass/Input：pass buffer 4，image 1；input buffer 5；预览 完整可预览
 
@@ -1487,6 +1562,7 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/3ty3Dy-Crowdy_waves_2.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、高度场追踪、键盘、鼠标、Hash_随机、Voronoi_Cellular、依赖外部媒体
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 10，keyboard 3；预览 视觉可预览
 
@@ -1524,6 +1600,7 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/XsG3z1-Reaction_Diffusion_-_2_Pass.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、可完整预览、反馈 Buffer、流体模拟、多 Pass 管线
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1561,6 +1638,7 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/4sKGWw-Bloody.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、高度场追踪：海面、地形与单值表面、SDF_Raymarching、麦克风_摄像头、鼠标、音乐 FFT、视频输入
 - Pass/Input：pass buffer 2，image 1；input buffer 5，video 1；预览 完整可预览
 
@@ -1570,7 +1648,7 @@ Bloody 可以作为“外部媒体驱动的 2D 波动方程，再提升成 3D �
 
 **做法拆解**
 
-代码结构是双 buffer 波动模拟加最终高度场渲染，复杂度为 high。 主要技术归类为：raymarching: raymarching / sphere tracing；height-field: height-field / terrain tracing；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：283 - GLSL 字节数：7580 - 主要函数名：DE, cam, h, mainImage - bufferReads: 0 - textureSamples: 14 - loops: 1 - noiseMentions: 0 - raymarchMentions: 4 - sdfMenti…
+代码结构是双 buffer 波动模拟加最终高度场渲染，复杂度为 high。 主要技术归类为：raymarching: raymarching / sphere tracing；height-field: height-field / terrain tracing；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：283 - GLSL 字节数：7580 - 主要函数名：DE, cam, h, mainImage - bufferReads: 0 - textureSamples: 14 - loops: 1 - noiseMentions: 0 - raymarchMentions: 4 - sdfMentions: 0 - lightingMentions: 2 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer /media/previz/buffer00.png | 0:4…
 
 **独特亮点**
 
@@ -1598,16 +1676,17 @@ Bloody 可以作为“外部媒体驱动的 2D 波动方程，再提升成 3D �
 - 深读：[doc](../../../deep-generated/shaders/Mtc3Dj-Vein_Melter.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、麦克风_摄像头、音乐 FFT、纹理采样
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 lighting / material shading、simulation / iterative state、postprocess / screen filter、audio / soun…
+Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 lighting / material shading、simulation / iterative state、postprocess / screen filter、audio / sound reactive。它还会采样 keyboard、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
 
 **做法拆解**
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。 主要技术归类为：lighting-materials: lighting / material shading；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：116 - GLSL 字节数：3788 - 主要函数名：advect, mainImage, normz, reset, rot - bufferReads: 0 - textureSamples: 5 - loops: 1 - noiseMentions: 1 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | T…
+代码结构初判为 self-feedback buffer + image，复杂度为 medium。 主要技术归类为：lighting-materials: lighting / material shading；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：116 - GLSL 字节数：3788 - 主要函数名：advect, mainImage, normz, reset, rot - bufferReads: 0 - textureSamples: 5 - loops: 1 - noiseMentions: 1 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 1:texture /media/a/3871e838723dd6b166e490664eead8ec60aedd6b8d95bc8e2fe3f882f0fd90f0.jpg<br>0:buffer /media/previz/b…
 
 **独特亮点**
 
@@ -1635,6 +1714,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/4sK3RD-Rock-Paper-Scissor-4D.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、鼠标、纹理采样、Blur_Gaussian_Bokeh、Domain Warping、可完整预览、依赖外部媒体
 - Pass/Input：pass buffer 4，image 1；input buffer 11，texture 2；预览 完整可预览
 
@@ -1672,6 +1752,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/MldXWX-curtain_and_ball.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、相机射线与解析几何求交、解析几何求交、体素_网格遍历、纹理采样、法线_阴影_AO、可完整预览、依赖外部媒体
 - Pass/Input：pass buffer 4，image 1；input buffer 5，texture 1；预览 完整可预览
 
@@ -1709,6 +1790,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/4sGSDw-Sinuous.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass buffer 2，image 1；input buffer 4，texture 1；预览 完整可预览
 
@@ -1746,6 +1828,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/MdG3Dd-Synaptic.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、纹理采样、Hash_随机、体积渲染、可完整预览、依赖外部媒体
 - Pass/Input：pass buffer 2，image 1；input buffer 4，texture 1；预览 完整可预览
 
@@ -1783,6 +1866,7 @@ Vein Melter 是一个Vein Melter 相关的程序视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/wdGSzw-Sand_Rain.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、纹理采样、视频输入、分形_空间折叠、Hash_随机、可完整预览、依赖外部媒体
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1，video 1；预览 完整可预览
 
@@ -1820,6 +1904,7 @@ Shadertoy 没有粒子数组时，可把每个粒子存在 buffer 像素里，�
 - 深读：[doc](../../../deep-generated/shaders/Xs2cRD-maze_worms_graffitis_3c.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：3 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、可完整预览、反馈 Buffer、多 Pass 管线
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1857,6 +1942,7 @@ Shadertoy 没有粒子数组时，可把每个粒子存在 buffer 像素里，�
 - 深读：[doc](../../../deep-generated/shaders/ld3GWS-Magic_Particles_Multi-Pass.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：3 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、纹理采样、Blur_Gaussian_Bokeh、Hash_随机、反射_折射_Fresnel
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1866,7 +1952,7 @@ Shadertoy 没有粒子数组时，可把每个粒子存在 buffer 像素里，�
 
 **做法拆解**
 
-两 pass 结构。Buffer A 生成粒子并保留上一帧反馈，Image pass 只是把 Buffer A 拷贝到屏幕。作者把 complexity 设为 1，本地运行同时显示 95 个粒子；更高 complexity 可到 500，但注释提醒可能拖垮浏览器。 粒子轨迹由三组 harmonic 组成。harms(freq,amp,phase,time) 把三项 cos 叠加到 [0,1]，getParticlePosition_mp 用它得到主粒子位置；普通粒子在出生后沿主粒子历史轨道移动，同时加入随机线性偏移和 gravitation 抛物线下落。每个粒子有 start_time、life time、life run number、随机 intensity、sparkle frequency 和 hue offset。 drawParticles 遍历所有粒子。对每个粒子，先计算到中心点的距离，再额外计算水平/垂直和两条对角方向的距离，组合成八芒星亮度：中心 1/(dist+0.015)，四组 star branch 另加较弱项。亮度按生命末期衰减、出生时 smoothstep 增长，并乘以 sin sparkle。…
+两 pass 结构。Buffer A 生成粒子并保留上一帧反馈，Image pass 只是把 Buffer A 拷贝到屏幕。作者把 complexity 设为 1，本地运行同时显示 95 个粒子；更高 complexity 可到 500，但注释提醒可能拖垮浏览器。 粒子轨迹由三组 harmonic 组成。harms(freq,amp,phase,time) 把三项 cos 叠加到 [0,1]，getParticlePosition_mp 用它得到主粒子位置；普通粒子在出生后沿主粒子历史轨道移动，同时加入随机线性偏移和 gravitation 抛物线下落。每个粒子有 start_time、life time、life run number、随机 intensity、sparkle frequency 和 hue offset。 drawParticles 遍历所有粒子。对每个粒子，先计算到中心点的距离，再额外计算水平/垂直和两条对角方向的距离，组合成八芒星亮度：中心 1/(dist+0.015)，四组 star branch 另加较弱项。亮度按生命末期衰减、出生时 smoothstep 增长，并乘以 sin sparkle。颜色由 HSV 转 RGB，hue 随时间漂移。 Buffer A 的 motion blur 来自 feedback：pcolor = texture(iChannel0, uv2).rgb * mb_factor，然后加当前帧 drawParticles(uv,0)*0.9。因此粒子轨迹不是一次性画出来，而是由上一帧残留逐步拖成光迹。
 
 **独特亮点**
 
@@ -1894,6 +1980,7 @@ Shadertoy 没有粒子数组时，可把每个粒子存在 buffer 像素里，�
 - 深读：[doc](../../../deep-generated/shaders/ttB3Rt-Waving_particle_surface.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_3）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、火焰、极光、闪电、等离子与能量线、音乐 FFT、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 4；预览 完整可预览
 
@@ -1903,7 +1990,7 @@ Shadertoy 没有粒子数组时，可把每个粒子存在 buffer 像素里，�
 
 **做法拆解**
 
-多 pass 结构：Common 提供 hash、noise 和 blur；Buffer A 生成主粒子系统；Buffer B/C/D 和 Image 连续对上一 pass 做模糊。源码注释说明 A 是 main particle system，后续 pass 是 blur 链。 Buffer A 中 surfaceParticles(uv,pixelSize) 先取当前格 rootUV=floor(uv)，再遍历周围 [-PARTICLE_ITERATIONS, PARTICLE_ITERATIONS] 的邻近格。每个格的粒子中心由 cellPointFromRootUV 计算：用 noise2_3(vec3(rootUV*.07 + iTime*.3, ...)) 得到随时间变化的 displacement，乘以迭代尺度后加回 rootUV。len=dot(displacement,displacement) 还用于颜色衰减，让移动强的点变暗/变亮。 particleFromUVAndPoint 计算当前像素到粒子中心的距离，并用 smoothstep(PARTICLE_RADIUS, PARTICLE_RADIUS2…
+多 pass 结构：Common 提供 hash、noise 和 blur；Buffer A 生成主粒子系统；Buffer B/C/D 和 Image 连续对上一 pass 做模糊。源码注释说明 A 是 main particle system，后续 pass 是 blur 链。 Buffer A 中 surfaceParticles(uv,pixelSize) 先取当前格 rootUV=floor(uv)，再遍历周围 [-PARTICLE_ITERATIONS, PARTICLE_ITERATIONS] 的邻近格。每个格的粒子中心由 cellPointFromRootUV 计算：用 noise2_3(vec3(rootUV*.07 + iTime*.3, ...)) 得到随时间变化的 displacement，乘以迭代尺度后加回 rootUV。len=dot(displacement,displacement) 还用于颜色衰减，让移动强的点变暗/变亮。 particleFromUVAndPoint 计算当前像素到粒子中心的距离，并用 smoothstep(PARTICLE_RADIUS, PARTICLE_RADIUS2, dist) 得到圆形软粒子。开启 RANDOMIZED_SIZE 后，每个 rootUV 的 hash 会扰动粒子大小。所有邻近粒子相加后乘 PARTICLE_COLOR 和 BRIGHTNESS，再用 vignette 与 smoothstep 做初步后处理。 Common 的 blur 是 3x3 采样，blurStrength 随离屏幕中心距离增加：pow(distance(uv,.5)…
 
 **独特亮点**
 
@@ -1931,16 +2018,17 @@ Shadertoy 没有粒子数组时，可把每个粒子存在 buffer 像素里，�
 - 深读：[doc](../../../deep-generated/shaders/wdBGWG-FFT_Fluid.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、SDF_Raymarching、键盘、音乐 FFT、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 6，keyboard 2；预览 视觉可预览
 
 **为什么读它**
 
-FFT Fluid 是一个太空、星云或天体视觉效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、lighting / material shading、temporal feedback / accumulation、simulation / iterative…
+FFT Fluid 是一个太空、星云或天体视觉效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、lighting / material shading、temporal feedback / accumulation、simulation / iterative state。它还会采样 keyboard 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
 
 **做法拆解**
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：219 - GLSL 字节数：5908 - 主要函数名：Hash, IHash, cexp, cis, cprod, dot2, factor, inp, mainImage, rand2, randn, setRadix - bufferReads: 7 - textureSamples: 2 - loops: 2 - noiseMentions: 3 - r…
+代码结构初判为 multi-buffer feedback renderer，复杂度为 high。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：219 - GLSL 字节数：5908 - 主要函数名：Hash, IHash, cexp, cis, cprod, dot2, factor, inp, mainImage, rand2, randn, setRadix - bufferReads: 7 - textureSamples: 2 - loops: 2 - noiseMentions: 3 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 1:keyboard /…
 
 **独特亮点**
 
@@ -1968,16 +2056,17 @@ FFT Fluid 是一个太空、星云或天体视觉效果。代码结构属于 mul
 - 深读：[doc](../../../deep-generated/shaders/MdKXRy-single_pass_CFD.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 89
+- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、键盘、麦克风_摄像头、纹理采样、Hash_随机、依赖外部媒体、依赖键盘_鼠标交互、仅视觉预览
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-一个单 buffer 自反馈的流体/CFD 实验。它用旋转式自平流更新纹理状态，避免显式 divergence-free pressure step，再由 image pass 显示流场；当前本地截图未能触发有效初始状态，需要交互初始化后复查。
+一个单 buffer 自反馈的流体/CFD 实验。它用旋转式自平流更新纹理状态，避免显式 divergence-free pressure step，再由 image pass 显示流场；当前本地截图未能触发有效初始状态，需要交互初始化后复查。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-结构是 Buffer A 自反馈加 Image 显示。Buffer A 从上一帧、两张纹理和键盘输入取样，init 负责初始化场，getRot、getRand4、randS 等函数构造旋转/随机扰动。原描述说 self-advection purely rotational，因此不需要 divergence-free step；这说明它用旋转场近似保持不可压缩，而不是完整压力投影 CFD。 Image pass 只读取 Buffer A 显示结果。要获得可信截图，应按原描述按 i 初始化，等待反馈场积累，再重新采样。
+结构是 Buffer A 自反馈加 Image 显示。Buffer A 从上一帧、两张纹理和键盘输入取样，init 负责初始化场，getRot、getRand4、randS 等函数构造旋转/随机扰动。原描述说 self-advection purely rotational，因此不需要 divergence-free step；这说明它用旋转场近似保持不可压缩，而不是完整压力投影 CFD。 Image pass 只读取 Buffer A 显示结果。要获得可信截图，应按原描述按 i 初始化，等待反馈场积累，再重新采样。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/键盘、技术实现/音视频与输入/麦克风_摄像头、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
 
 **独特亮点**
 
@@ -1999,12 +2088,17 @@ FFT Fluid 是一个太空、星云或天体视觉效果。代码结构属于 mul
 - 需要键盘 i 初始化和多帧积累，静态自动截图容易失败。
 - 算法是近似 CFD，不包含完整压力求解步骤。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/键盘、技术实现/音视频与输入/麦克风_摄像头、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+
 ### #108 Suture Fluid / 二维反馈状态场的假流体系统
 
 - 原站：https://www.shadertoy.com/view/XddSRX
 - 深读：[doc](../../../deep-generated/shaders/XddSRX-Suture_Fluid.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、键盘、麦克风_摄像头、鼠标、纹理采样、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1，texture 1；预览 视觉可预览
 
@@ -2042,6 +2136,7 @@ FFT Fluid 是一个太空、星云或天体视觉效果。代码结构属于 mul
 - 深读：[doc](../../../deep-generated/shaders/XdcGW2-strange_fluid.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：3 / 核心，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、鼠标、Hash_随机、可完整预览、依赖键盘_鼠标交互、反馈 Buffer、流体模拟、多 Pass 管线
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -2079,16 +2174,17 @@ Buffer A 是整个状态模拟。step_simulation 读取当前像素值 val，先
 - 深读：[doc](../../../deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 86
+- 整理质量：生成记录，待确认深度（reviewed_code_visual_inconclusive）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、纹理采样、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、依赖外部媒体
 - Pass/Input：pass buffer 4，image 1；input buffer 8，texture 2；预览 完整可预览
 
 **为什么读它**
 
-一个多 buffer 反应扩散系统。它把扩散拆成水平和垂直两个 Gaussian blur pass，再在主反馈 pass 中读取模糊场梯度，用形态扩张和差分反应更新多个通道，最后在 Image pass 中根据梯度和状态场做着色。它的价值在于“反馈模拟管线”，不是静态纹理生成。
+一个多 buffer 反应扩散系统。它把扩散拆成水平和垂直两个 Gaussian blur pass，再在主反馈 pass 中读取模糊场梯度，用形态扩张和差分反应更新多个通道，最后在 Image pass 中根据梯度和状态场做着色。它的价值在于“反馈模拟管线”，不是静态纹理生成。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-这是多 buffer feedback shader，不是普通单 pass 图案： - Buffer A 是主 reaction-diffusion loop。 - Buffer B 是水平 9-tap Gaussian blur。 - Buffer C 是垂直 9-tap Gaussian blur。 - Buffer D 目前注释说 not used yet，但参与反馈通道布局。 - Image pass 根据 buffer 梯度做最终着色和假光照。 Buffer A 读取模糊后的通道，计算梯度 dx/dy，用梯度偏移采样位置产生 morphological expansion，再对红色等通道做类似 Turing pattern 的 reaction-diffusion 更新。噪声纹理负责持续扰动和初始化。
+这是多 buffer feedback shader，不是普通单 pass 图案： - Buffer A 是主 reaction-diffusion loop。 - Buffer B 是水平 9-tap Gaussian blur。 - Buffer C 是垂直 9-tap Gaussian blur。 - Buffer D 目前注释说 not used yet，但参与反馈通道布局。 - Image pass 根据 buffer 梯度做最终着色和假光照。 Buffer A 读取模糊后的通道，计算梯度 dx/dy，用梯度偏移采样位置产生 morphological expansion，再对红色等通道做类似 Turing pattern 的 reaction-diffusion 更新。噪声纹理负责持续扰动和初始化。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/纹理采样、技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -2104,22 +2200,27 @@ Buffer A 是整个状态模拟。step_simulation 读取当前像素值 val，先
 
 #805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本、#958 Dynamical Flame / 太空、星云或天体视觉效果、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#573 Magic Particles Multi-Pass / feedback motion blur 的魔法粒子 shader
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/纹理采样、技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #26 Multiscale MIP Fluid / 实验性多尺度流体模拟 shader
 
 - 原站：https://www.shadertoy.com/view/tsKXR3
 - 深读：[doc](../../../deep-generated/shaders/tsKXR3-Multiscale_MIP_Fluid.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 86
+- 整理质量：生成记录，待确认深度（reviewed_code_render_inconclusive）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、高度场追踪、麦克风_摄像头、鼠标、纹理采样、Blur_Gaussian_Bokeh、Hash_随机
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 12；预览 完整可预览
 
 **为什么读它**
 
-一个实验性多尺度流体模拟 shader。它用 mipmap 金字塔近似不同空间尺度上的湍流、curl、vorticity confinement 和 Poisson 压力修正，再把结果反馈到主速度场中进行 advection。最终图像把压力场当作可着色的液面高度，产生涡旋、水波和高光。适合研究实时流体近似、mipmap scale-space 和 GPU …
+一个实验性多尺度流体模拟 shader。它用 mipmap 金字塔近似不同空间尺度上的湍流、curl、vorticity confinement 和 Poisson 压力修正，再把结果反馈到主速度场中进行 advection。最终图像把压力场当作可着色的液面高度，产生涡旋、水波和高光。适合研究实时流体近似、mipmap scale-space 和 GPU 反馈模拟；在本地复现时必须保证多 buffer、mipmap 和反馈顺序正确。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-这是一个五段结构：Common、Buffer A/B/C/D、Image。它不是简单反应扩散，也不是只对上一帧做 blur 的视觉 trick，而是把流体拆成多种尺度量来近似： - Common 定义 11 层 turbulence、vorticity 和 Poisson 尺度，以及 advection、divergence、damping、pump、mouse 参数。 - Buffer B 用 mipmap 多尺度计算 turbulence 和 curl，类似 large eddy simulation 的思路。 - Buffer C 根据 Buffer B 的 curl 做 vorticity confinement，给漩涡边缘补能。 - Buffer D 做多尺度 Poisson 压力近似，用于降低速度场散度；它并不追求精确收敛，而是取梯度修正。 - Buffer A 汇总 turbulence、confinement、pressure gradient、velocity laplacian，执行多步 advection 和速度更新。 - Image 根据压力/高度场梯度做 bump、occlusion 和高光，把模…
+这是一个五段结构：Common、Buffer A/B/C/D、Image。它不是简单反应扩散，也不是只对上一帧做 blur 的视觉 trick，而是把流体拆成多种尺度量来近似： - Common 定义 11 层 turbulence、vorticity 和 Poisson 尺度，以及 advection、divergence、damping、pump、mouse 参数。 - Buffer B 用 mipmap 多尺度计算 turbulence 和 curl，类似 large eddy simulation 的思路。 - Buffer C 根据 Buffer B 的 curl 做 vorticity confinement，给漩涡边缘补能。 - Buffer D 做多尺度 Poisson 压力近似，用于降低速度场散度；它并不追求精确收敛，而是取梯度修正。 - Buffer A 汇总 turbulence、confinement、pressure gradient、velocity laplacian，执行多步 advection 和速度更新。 - Image 根据压力/高度场梯度做 bump、occlusion 和高光，把模拟结果显示成有起伏的液体表面。 代码最有价值的地方是把昂贵的大尺度采样转移到 mipmap 层级：不同尺度通过 textureLod 读取，不用在单 pass 里做大核随机采样。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/高度场追踪、技术实现/音视频与输入/麦克风_摄像头、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -2141,22 +2242,27 @@ Buffer A 是整个状态模拟。step_simulation 读取当前像素值 val，先
 - 参数很多，稳定性和视觉效果都对调参敏感。
 - 当前本地截图不可用于判断最终视觉质量，需要后续改进预览器再复测。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/高度场追踪、技术实现/音视频与输入/麦克风_摄像头、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #33 spilled / 快速反馈式流体 shader
 
 - 原站：https://www.shadertoy.com/view/MsGSRd
 - 深读：[doc](../../../deep-generated/shaders/MsGSRd-spilled.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 86
+- 整理质量：生成记录，待确认深度（reviewed_code_render_inconclusive）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、高度场追踪、键盘、麦克风_摄像头、纹理采样、Hash_随机、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-一个快速反馈式流体 shader。它不求解完整 Navier-Stokes，而是通过多尺度局部旋度估计和随机采样做自旋转 advection，产生类似墨水/液体泼洒的湍流纹理；最终 Image pass 把标量场梯度当作法线做凹凸着色。适合研究轻量 CFD 近似、旋度驱动流动和反馈初始化问题。
+一个快速反馈式流体 shader。它不求解完整 Navier-Stokes，而是通过多尺度局部旋度估计和随机采样做自旋转 advection，产生类似墨水/液体泼洒的湍流纹理；最终 Image pass 把标量场梯度当作法线做凹凸着色。适合研究轻量 CFD 近似、旋度驱动流动和反馈初始化问题。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-它由 Buffer A 和 Image 组成。Buffer A 保存流体状态，Image 负责把状态转成带法线感的颜色。 Buffer A 的核心是 getRot：在当前点周围按多个旋转方向采样邻域，估计局部旋度。RotNum 默认 5，注释明确提示可调这个数量来改变旋转计算精度。主循环对不同尺度 b 做多次旋转采样，把局部旋度转换成速度 v，再用这个速度回采上一帧，实现纯旋转的 self-advection。随机性来自 randS，并且每帧变化，作者用它避免 texture caching 造成的固定采样问题。 初始化逻辑很重要：if(iFrame<=4 || KEY_I>0.5) 时会从输入纹理重置状态。因此如果预览器没有正确提供初始纹理、键盘通道或反馈尺寸，画面就很容易停在无内容状态。 Image pass 用 getVal 读取 Buffer A 的标量值，再用 getGrad 做屏幕梯度，构造一个伪法线 vec3(grad,150)，最后把它当作高度场进行简单光照。
+它由 Buffer A 和 Image 组成。Buffer A 保存流体状态，Image 负责把状态转成带法线感的颜色。 Buffer A 的核心是 getRot：在当前点周围按多个旋转方向采样邻域，估计局部旋度。RotNum 默认 5，注释明确提示可调这个数量来改变旋转计算精度。主循环对不同尺度 b 做多次旋转采样，把局部旋度转换成速度 v，再用这个速度回采上一帧，实现纯旋转的 self-advection。随机性来自 randS，并且每帧变化，作者用它避免 texture caching 造成的固定采样问题。 初始化逻辑很重要：if(iFrame<=4 || KEY_I>0.5) 时会从输入纹理重置状态。因此如果预览器没有正确提供初始纹理、键盘通道或反馈尺寸，画面就很容易停在无内容状态。 Image pass 用 getVal 读取 Buffer A 的标量值，再用 getGrad 做屏幕梯度，构造一个伪法线 vec3(grad,150)，最后把它当作高度场进行简单光照。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/高度场追踪、技术实现/音视频与输入/键盘、技术实现/音视频与输入/麦克风_摄像头 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
 
 **独特亮点**
 
@@ -2178,12 +2284,17 @@ Buffer A 是整个状态模拟。step_simulation 读取当前像素值 val，先
 - 它是视觉 CFD 近似，不保证质量守恒或物理准确。
 - 对分辨率、反馈历史和随机采样都敏感。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/高度场追踪、技术实现/音视频与输入/键盘、技术实现/音视频与输入/麦克风_摄像头 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+
 ### #67 molten bismuth / 自反馈的金属流体表面 shader
 
 - 原站：https://www.shadertoy.com/view/WdVXWy
 - 深读：[doc](../../../deep-generated/shaders/WdVXWy-molten_bismuth.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 86
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积、Cubemap、键盘、鼠标、纹理采样、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，texture 2，cubemap 1，keyboard 1；预览 视觉可预览
 
@@ -2221,6 +2332,7 @@ Buffer A 是整个状态模拟。step_simulation 读取当前像素值 val，先
 - 深读：[doc](../../../deep-generated/shaders/ssjyWc-Lover_2.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 84
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、键盘、麦克风_摄像头、Value_Perlin_Simplex 噪声、依赖外部媒体
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 14，keyboard 1；预览 视觉可预览
 
@@ -2258,6 +2370,7 @@ Common 定义 texture 访问宏 A/B/C/D、高斯核 G1/G2、heart 目标函数�
 - 深读：[doc](../../../deep-generated/shaders/WtfyDj-Paint_streams.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 83
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、麦克风_摄像头、鼠标、Hash_随机、Voronoi_Cellular、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 6；预览 完整可预览
 

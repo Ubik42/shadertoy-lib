@@ -14,7 +14,7 @@
 - `curation/knowledge/generated/related-index.json`：相似 shader。
 - `curation/knowledge/generated/preview-capabilities.json`：本地运行能力。
 - `curation/knowledge/generated/shader-learning-map.json`：学习分类、难度、角色、练习方向。
-- `curation/knowledge/generated/teaching-manual-manifest.json`：教学手册文件清单。
+- `curation/knowledge/generated/teaching-manual-manifest.json`：教学手册文件清单和整理质量统计。
 
 ## 人类文档
 
@@ -22,6 +22,7 @@
 - `curation/knowledge/topics/*.md`：主题聚合页。
 - `curation/knowledge/shader-learning-book.md`：轻量学习书索引。
 - `curation/knowledge/teaching-manual/README.md`：深度教学手册入口。
+- `curation/knowledge/teaching-manual/01-curation-quality.md`：已深读/草稿分布和下一批补写队列。
 
 ## 源文档
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T12:44:53.853Z",
+  "generated_at": "2026-07-07T12:52:33.883Z",
   "source": {
     "learning_map": "curation/knowledge/generated/shader-learning-map.json",
     "shader_index": "curation/knowledge/generated/shader-index.json",
@@ -11,9 +11,19 @@
     "reviewed": 1000,
     "stages": 6,
     "chapters": 28,
-    "files": 30
+    "files": 31
+  },
+  "quality": {
+    "total": 1000,
+    "deep_reviewed": 812,
+    "structured_draft": 131,
+    "generated_or_unknown": 57,
+    "source_available": 1000,
+    "render_available": 663,
+    "complete_preview": 849
   },
   "entry": "curation/knowledge/teaching-manual/README.md",
+  "quality_report": "curation/knowledge/teaching-manual/01-curation-quality.md",
   "technical_distribution": "curation/knowledge/teaching-manual/00-technical-distribution.md",
   "files": [
     {
@@ -23,6 +33,10 @@
     {
       "path": "curation/knowledge/teaching-manual/00-technical-distribution.md",
       "title": "技术分布总览"
+    },
+    {
+      "path": "curation/knowledge/teaching-manual/01-curation-quality.md",
+      "title": "整理质量与补写路线"
     },
     {
       "path": "curation/knowledge/teaching-manual/01-foundation/01-coordinates-color.md",

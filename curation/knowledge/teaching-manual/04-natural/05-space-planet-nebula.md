@@ -27,12 +27,50 @@
 
 先分清主体来自几何、噪声还是体积积分，再看光照和雾如何把效果读成自然现象。自然类 shader 的相机和调色通常也是算法的一部分。
 
+## 导学路线
+
+### 先读代表案例
+
+优先从这些条目进入本章。它们要么已经深读，要么在当前章节里优先级最高，适合建立本章的基本判断。
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #240 Kerr Newman Black Hole / 以 Kerr-Newman 时空为核心的实时黑洞渲染器 | 已深读，可直接学习（reviewed_visual_and_code） | 一个以 Kerr-Newman 时空为核心的实时黑洞渲染器。它用 RK4 积分追踪弯曲时空中的光线，结合吸积盘体积采样、Kepler 运动、温度颜色、Doppler/引力红移、光子环增强、星空背景和 HDR bloom，生成接近物理解释的… | [doc](../../../deep-generated/shaders/wXdfzj-Kerr_Newman_Black_Hole.md) |
+| #814 Orbital Flights / 太空、星云或天体视觉效果 | 已深读，可直接学习（reviewed_visual_and_code） | Orbital Flights 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / fold… | [doc](../../../deep-generated/shaders/4lVGRy-Orbital_Flights.md) |
+| #749 Protoplanet / 程序 crater 行星 | 已深读，可直接学习（reviewed_visual_and_code_crater_planet_buffer） | 一个程序 crater 行星。Buffer A 预计算球面高度贴图，把多尺度撞击坑和 FBM 存成可复用 height map；Image pass 对球体求交、读取高度扰动法线，再用光照和早期热色项渲染原行星。 | [doc](../../../deep-generated/shaders/XsGBDt-Protoplanet.md) |
+| #916 Night's Backbone / 纯程序化银河生成样本 | 已深读，可直接学习（reviewed_visual_and_code_galactic_backbone_kaliset） | 一个纯程序化银河生成样本。它把 Kaliset 折叠分形当作星点密度源，再用 fbm 和屏幕空间带状遮罩做星云尘埃，适合学习“分形细节 + 大尺度云带”的组合方式。 | [doc](../../../deep-generated/shaders/fdyfDm-Night_s_Backbone.md) |
+| #158 Tiny Planet Clouds / 球面地形与体积云结合的 tiny planet shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个球面地形与体积云结合的 tiny planet shader。它把星球看成带高度噪声的球体，把云看成包裹星球的体积壳层，用 Beer-Lambert 体积积分累积云的遮挡与亮度，再把地形、水面、云影和背景合成为可旋转的小行星画面。 | [doc](../../../deep-generated/shaders/ldyXRw-Tiny_Planet_Clouds.md) |
+| #685 No Man's Starfield / 程序化星图飞行 shader | 已深读，可直接学习（reviewed_visual_and_code_mit_component） | No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺噪声纹理，再沿视线遍历 3D chunk grid，用噪声和 hash 决定每个 chunk 是否含星星或黑洞，并以解析方式绘制星核、辉光、黑洞扭曲和… | [doc](../../../deep-generated/shaders/MtcGDf-No_Man_s_Starfield.md) |
+| #821 Kepler 256o / 解析球体行星渲染样本 | 已深读，可直接学习（reviewed_visual_and_code_kepler_planet_cc0） | 一个解析球体行星渲染样本。它适合学习行星纹理合成、双恒星光照、背景星空、简单大气边缘和水面反射的组合方式。 | [doc](../../../deep-generated/shaders/XsjGRd-Kepler_256o.md) |
+| #59 Gargantua With HDR Bloom / 四 pass 的 Gargantua 黑洞复刻 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个四 pass 的 Gargantua 黑洞复刻 shader。它用迭代引力透镜近似弯曲射线，采样噪声吸积盘和 haze，再通过 temporal AA、分层 HDR bloom、横纵向模糊和 bicubic 合成得到强烈发光的电影式黑… | [doc](../../../deep-generated/shaders/lstSRS-Gargantua_With_HDR_Bloom.md) |
+
+### 横向比较顺序
+
+- 云、雾、烟与体积积分：8 个。先读 #814 Orbital Flights / 太空、星云或天体视觉效果、#158 Tiny Planet Clouds / 球面地形与体积云结合的 tiny planet shader、#199 Dusty nebula 4 / 体积星云 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- Hash、随机、噪声与 fBM：6 个。先读 #831 Space Orb / 2D 风格化行星 renderer、#234 Pegasus Galaxy / 4k intro 风格的银河生成 shader、#373 Stars and galaxy / CC0 的程序星空与银河背景 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 相机射线与解析几何求交：5 个。先读 #821 Kepler 256o / 解析球体行星渲染样本、#494 Gas Giant! / 解析球体加程序化大气条带的 gas giant shader、#544 Black hole with accretion disk / 近似黑洞透镜 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 空间重复、镜像、折叠与分形距离估计：4 个。先读 #916 Night's Backbone / 纯程序化银河生成样本、#7 Star Nest / 体积化的 kaliset 分形星云 shader、#160 Galaxy of Universes / 极简的分形星系 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 多 Pass 管线、反馈 Buffer 与时间累积：3 个。先读 #749 Protoplanet / 程序 crater 行星、#59 Gargantua With HDR Bloom / 四 pass 的 Gargantua 黑洞复刻 shader、#365 Jupiter and Io / billboard 行星渲染示例，比较它们的几何入口、材质项、pass 分工和性能取舍。
+
+### 下一批补写重点
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #472 Nebula Explained / 极短的反馈式体积星云 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个极短的反馈式体积星云 shader。它把 volume 噪声与 dot(sin(pos), cos(pos.yzx)) 组合成空间密度，用 100 步沿射线累积，再把上帧颜色错通道反馈形成色差拖尾。 | [doc](../../../deep-generated/shaders/DlySDD-Nebula_Explained.md) |
+| #935 in space / 太空、星云或天体视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | in space 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本依靠 GLS… | [doc](../../../deep-generated/shaders/sldGDf-in_space.md) |
+| #929 BlackHole / 太空、星云或天体视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | BlackHole 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedura… | [doc](../../../deep-generated/shaders/XdjXDy-BlackHole.md) |
+| #853 Starship_reentry / 太空、星云或天体视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Starship_reentry 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buff… | [doc](../../../deep-generated/shaders/XX3fDH-Starship_reentry.md) |
+| #991 Fur Space 3 / 太空、星云或天体视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Fur Space 3 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buff… | [doc](../../../deep-generated/shaders/4ddSDS-Fur_Space_3.md) |
+
+本章学习目标：学习星点、分形星云、球面行星、大气边缘和空间构图。
+
 ## 本章技术分布
 
 - Shader 数量：40
 - 难度范围：1-5
 - 角色结构：核心 28，案例 8，封顶 3，参考 1
 - 预览能力：完整可预览 26，视觉可预览 9，媒体缺失 5
+- 整理质量：已深读 35，结构化草稿 4，其他生成/未知 1
 
 高频辅助技术：
 
@@ -57,7 +95,7 @@
 
 ### 云、雾、烟与体积积分（8）
 
-共同技术：学习星点、分形星云、球面行星、大气边缘和空间构图。主要共享 技术实现/渲染与材质/体积渲染、技术实现/音视频与输入/纹理采样、技术实现/运行能力/依赖键盘_鼠标交互。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/体积渲染、技术实现/音视频与输入/纹理采样、技术实现/运行能力/依赖键盘_鼠标交互。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -70,7 +108,7 @@
 
 ### Hash、随机、噪声与 fBM（6）
 
-共同技术：学习星点、分形星云、球面行星、大气边缘和空间构图。主要共享 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -83,7 +121,7 @@
 
 ### 相机射线与解析几何求交（5）
 
-共同技术：学习星点、分形星云、球面行星、大气边缘和空间构图。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/依赖外部媒体、技术实现/程序信号/Value_Perlin_Simplex 噪声。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/依赖外部媒体、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -95,7 +133,7 @@
 
 ### 空间重复、镜像、折叠与分形距离估计（4）
 
-共同技术：学习星点、分形星云、球面行星、大气边缘和空间构图。主要共享 技术实现/程序信号/分形_空间折叠、技术实现/渲染与材质/体积渲染、技术实现/运行能力/可完整预览。
+合并读法：这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。 共享技术主要是 技术实现/程序信号/分形_空间折叠、技术实现/渲染与材质/体积渲染、技术实现/运行能力/可完整预览。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -106,7 +144,7 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（3）
 
-共同技术：学习星点、分形星云、球面行星、大气边缘和空间构图。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/运行能力/可完整预览。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/运行能力/可完整预览。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -116,7 +154,7 @@
 
 ### 性能、压缩表达、Code Golf 与 Demoscene 技巧（3）
 
-共同技术：学习星点、分形星云、球面行星、大气边缘和空间构图。主要共享 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/依赖外部媒体、技术实现/程序信号/Hash_随机。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/依赖外部媒体、技术实现/程序信号/Hash_随机。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -126,7 +164,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（3）
 
-共同技术：学习星点、分形星云、球面行星、大气边缘和空间构图。主要共享 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -136,7 +174,7 @@
 
 ### Shader 内应用、小游戏、GUI 与文字系统（2）
 
-共同技术：学习星点、分形星云、球面行星、大气边缘和空间构图。主要共享 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/几何生成/SDF_Raymarching。
+合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -145,7 +183,7 @@
 
 ### 火焰、极光、闪电、等离子与能量线（2）
 
-共同技术：学习星点、分形星云、球面行星、大气边缘和空间构图。主要共享 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览。 本章目标仍然是：学习星点、分形星云、球面行星、大气边缘和空间构图。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -160,6 +198,7 @@
 - 深读：[doc](../../../deep-generated/shaders/wXdfzj-Kerr_Newman_Black_Hole.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：5 / 封顶，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 4，image 1；input buffer 10，keyboard 2；预览 视觉可预览
 
@@ -197,16 +236,17 @@ Buffer A 是核心，接近 1800 行。它声明自己是 Kerr-Newman 时空实�
 - 深读：[doc](../../../deep-generated/shaders/4lVGRy-Orbital_Flights.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：5 / 参考，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、鼠标、纹理采样、Bloom_Glow
 - Pass/Input：pass image 1；input keyboard 1，texture 1；预览 视觉可预览
 
 **为什么读它**
 
-Orbital Flights 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、volumetric rendering、lighting / material shading。它还会采样 k…
+Orbital Flights 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、volumetric rendering、lighting / material shading。它还会采样 keyboard、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 high。 主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；simulation: simulation / iterative state；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：1342 - GLSL 字节数：45786 - 主要函数名：CornetteSingleScatteringPhaseFunction, HenyeyGreensteinPhaseFunction, Ie_ie_params_…
+代码结构初判为 single image pass，复杂度为 high。 主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；simulation: simulation / iterative state；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：1342 - GLSL 字节数：45786 - 主要函数名：CornetteSingleScatteringPhaseFunction, HenyeyGreensteinPhaseFunction, Ie_ie_params_init, RayleighScattering, add_vec6, bounce_time, calcFallOff, calc_Fr_m, calc_Fr_r, calc_Ie_shaderfunc, calc_Iv, calc_angle, calc_rho, cloudMap, cloudSphereMap, contrast, earthShader, fbm5_tiled_cloud…
 
 **独特亮点**
 
@@ -234,6 +274,7 @@ Orbital Flights 是一个太空、星云或天体视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/XsGBDt-Protoplanet.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 93
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_crater_planet_buffer）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪：海面、地形与单值表面、Hash、随机、噪声与 fBM、高度场追踪、SDF_Raymarching、鼠标、纹理采样、fBM_多层噪声
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
@@ -243,7 +284,7 @@ Orbital Flights 是一个太空、星云或天体视觉效果。代码结构属�
 
 **做法拆解**
 
-这是 Common + Buffer A + Image 的两 pass 行星渲染。Common 提供球体求交 iSphere()、hash 与 FBM。Buffer A 先把球面展开成经纬度贴图，对每个 texel 转回球面坐标 p，再用 craters() 生成程序撞击坑高度。craters() 在 5x5x5 邻域内做 cell/hash 距离查找，并用 sin(2*PI*sqrt(d)) 形成坑环。多尺度循环叠加 5 组 crater，再加少量 FBM，最终把高度写入 R 通道，并用 ZW 存分辨率标记避免重复生成。 Image pass 只做行星显示：相机绕球旋转或由鼠标控制，经 iSphere() 命中单位球后，用经纬度 map(q) 读取 Buffer A 高度。normal() 通过采样高度差对球面法线做扰动，形成 crater bump。颜色按高度在灰岩和暗褐之间混合，早期几秒用 heat = 2/pow(iTime,2) 让坑/熔融纹理发红发亮。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Im…
+这是 Common + Buffer A + Image 的两 pass 行星渲染。Common 提供球体求交 iSphere()、hash 与 FBM。Buffer A 先把球面展开成经纬度贴图，对每个 texel 转回球面坐标 p，再用 craters() 生成程序撞击坑高度。craters() 在 5x5x5 邻域内做 cell/hash 距离查找，并用 sin(2*PI*sqrt(d)) 形成坑环。多尺度循环叠加 5 组 crater，再加少量 FBM，最终把高度写入 R 通道，并用 ZW 存分辨率标记避免重复生成。 Image pass 只做行星显示：相机绕球旋转或由鼠标控制，经 iSphere() 命中单位球后，用经纬度 map(q) 读取 Buffer A 高度。normal() 通过采样高度差对球面法线做扰动，形成 crater bump。颜色按高度在灰岩和暗褐之间混合，早期几秒用 heat = 2/pow(iTime,2) 让坑/熔融纹理发红发亮。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer Buffer A | 0:4dfGRr | | Common | common | common.glsl | - | - | | Buf A | buffer | buffer_a.glsl | 0:buffer self-feedback | 0:4dXGR8 |
 
 **独特亮点**
 
@@ -271,6 +312,7 @@ Orbital Flights 是一个太空、星云或天体视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/fdyfDm-Night_s_Backbone.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 93
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_galactic_backbone_kaliset）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、Hash、随机、噪声与 fBM、云、雾、烟与体积积分、鼠标、fBM_多层噪声、分形_空间折叠、Hash_随机、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -280,7 +322,7 @@ Orbital Flights 是一个太空、星云或天体视觉效果。代码结构属�
 
 **做法拆解**
 
-这是单 Image pass，无外部纹理输入。随机性主要由 fxrand = floor(iTime / period) + iDate.z 驱动，随后派生 hash1 到 hash12，控制银河方向、旋转、色相和分形参数。 render(dir) 是核心。它沿视线做 15 层累积，每层把三维点做旋转、镜像折叠和模重复，然后执行 p = abs(p) / dot(p,p) - ... 的 Kaliset 迭代。迭代的变化量 a += abs(l - pa) 被当作星云亮度，按层数衰减后累加出细密星点和亮带。 尘埃带来自 fbm(dir.xy * 15.)，并叠加到全局 uvd.y 上，用 smoothstep 压出银河盘面。中心核光、横向亮带、灰度混合和粉紫色调都在 render() 尾部完成。mainImage() 负责屏幕坐标、宽高比和鼠标放大区域，放大时围绕鼠标点缩小 uv，相当于局部望远镜观察。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0…
+这是单 Image pass，无外部纹理输入。随机性主要由 fxrand = floor(iTime / period) + iDate.z 驱动，随后派生 hash1 到 hash12，控制银河方向、旋转、色相和分形参数。 render(dir) 是核心。它沿视线做 15 层累积，每层把三维点做旋转、镜像折叠和模重复，然后执行 p = abs(p) / dot(p,p) - ... 的 Kaliset 迭代。迭代的变化量 a += abs(l - pa) 被当作星云亮度，按层数衰减后累加出细密星点和亮带。 尘埃带来自 fbm(dir.xy * 15.)，并叠加到全局 uvd.y 上，用 smoothstep 压出银河盘面。中心核光、横向亮带、灰度混合和粉紫色调都在 render() 尾部完成。mainImage() 负责屏幕坐标、宽高比和鼠标放大区域，放大时围绕鼠标点缩小 uv，相当于局部望远镜观察。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
 
 **独特亮点**
 
@@ -308,6 +350,7 @@ Orbital Flights 是一个太空、星云或天体视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/ldyXRw-Tiny_Planet_Clouds.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、地形、山谷、沙漠与自然场景、水体与海面、高度场追踪、SDF_Raymarching、鼠标、纹理采样、fBM_多层噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -345,16 +388,17 @@ Orbital Flights 是一个太空、星云或天体视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/MtcGDf-No_Man_s_Starfield.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mit_component）
 - 技术标签：体素、网格遍历与离散空间、Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、SDF_Raymarching、体素_网格遍历、Bloom_Glow、Hash_随机
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
 
-No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺噪声纹理，再沿视线遍历 3D chunk grid，用噪声和 hash 决定每个 chunk 是否含星星或黑洞，并以解析方式绘制星核、辉光、黑洞扭曲和星云背景。知识库中适合作为“体素格遍历式星场”“No Man's Sky 风格银河地图”“procedural nebu…
+No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺噪声纹理，再沿视线遍历 3D chunk grid，用噪声和 hash 决定每个 chunk 是否含星星或黑洞，并以解析方式绘制星核、辉光、黑洞扭曲和星云背景。知识库中适合作为“体素格遍历式星场”“No Man's Sky 风格银河地图”“procedural nebula/star distribution”的参考。
 
 **做法拆解**
 
-代码结构为 buffer + image，复杂度为 medium。Buffer A 生成可平铺噪声纹理，Image 做 3D chunk traversal、星星/黑洞判定、星云背景和 alpha compositing。 主要技术归类应收敛为：procedural starfield、3D voxel/chunk traversal、tiling simplex noise、star cluster density texture、nebula layers、black hole ray distortion、glow sprite analytic rendering、MIT noise component。 - GLSL 行数：380 - GLSL 字节数：14864 - 主要函数名：atan2, blendColors, getDistance, getNebulaColor, getRayDirection, getStarColor, getStarGlowColor, getStarPosition, getStarToRayVector, hasBlackHole, hasStar, hsv2rgb, in…
+代码结构为 buffer + image，复杂度为 medium。Buffer A 生成可平铺噪声纹理，Image 做 3D chunk traversal、星星/黑洞判定、星云背景和 alpha compositing。 主要技术归类应收敛为：procedural starfield、3D voxel/chunk traversal、tiling simplex noise、star cluster density texture、nebula layers、black hole ray distortion、glow sprite analytic rendering、MIT noise component。 - GLSL 行数：380 - GLSL 字节数：14864 - 主要函数名：atan2, blendColors, getDistance, getNebulaColor, getRayDirection, getStarColor, getStarGlowColor, getStarPosition, getStarToRayVector, hasBlackHole, hasStar, hsv2rgb, initialize, mainImage, mod289, move, moveInsideBox, permute, rand, snoise, taylorInvSqrt, tilingNoise - bufferReads: 0 - textureSamples: 5 - loops: 3 - noiseMentions: 6 - raymarchMentions: 0 - sdfMentio…
 
 **独特亮点**
 
@@ -382,6 +426,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 - 深读：[doc](../../../deep-generated/shaders/XsjGRd-Kepler_256o.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_kepler_planet_cc0）
 - 技术标签：相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、纹理采样、Bloom_Glow、Hash_随机
 - Pass/Input：pass image 1；input texture 4；预览 完整可预览
 
@@ -391,7 +436,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 
 **做法拆解**
 
-这是单 Image pass，使用 4 个纹理输入：iChannel0 用作云/地表纹理，iChannel1 用作陆地/岩石遮罩，iChannel2 用作噪声/星点随机，iChannel3 用作银河或细节纹理。对应本地素材均已镜像在 _media/media/a/... 下。 几何不是 raymarch，而是解析射线球体求交。IntersectSphereAndRay() 返回射线与半径 1.0 的行星球、半径 1.05 的大气球的交点，并写入全局 distFromSphere。命中行星后，代码用法线生成 polar 坐标，再采样多张纹理合成云层、陆地、冰区和细节。 GetSunColor() 负责背景星空、太阳高光和银河：它用 iChannel2 的随机纹理生成 star cell，用 iChannel3 采样银河纹理。主流程中两颗恒星方向 sunDir、sunDir2 随时间绕行，并加入二元星系统的相对摆动。水面反射通过扰动 normal 后 reflect() 到背景方向，再采样太阳颜色。大气边缘使用外层球体路径长度、outer glow 和朝向太阳的散射项叠加。 Pass 结构如下： | Pass | Type |…
+这是单 Image pass，使用 4 个纹理输入：iChannel0 用作云/地表纹理，iChannel1 用作陆地/岩石遮罩，iChannel2 用作噪声/星点随机，iChannel3 用作银河或细节纹理。对应本地素材均已镜像在 _media/media/a/... 下。 几何不是 raymarch，而是解析射线球体求交。IntersectSphereAndRay() 返回射线与半径 1.0 的行星球、半径 1.05 的大气球的交点，并写入全局 distFromSphere。命中行星后，代码用法线生成 polar 坐标，再采样多张纹理合成云层、陆地、冰区和细节。 GetSunColor() 负责背景星空、太阳高光和银河：它用 iChannel2 的随机纹理生成 star cell，用 iChannel3 采样银河纹理。主流程中两颗恒星方向 sunDir、sunDir2 随时间绕行，并加入二元星系统的相对摆动。水面反射通过扰动 normal 后 reflect() 到背景方向，再采样太阳颜色。大气边缘使用外层球体路径长度、outer glow 和朝向太阳的散射项叠加。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture _media/media/a/fb918796edc3d2221218db0811e240e72e340350008338b0c07a52bd353666a6.jpg<br>1:texture _media/media/…
 
 **独特亮点**
 
@@ -419,6 +464,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 - 深读：[doc](../../../deep-generated/shaders/lstSRS-Gargantua_With_HDR_Bloom.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：5 / 封顶，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、抗锯齿、Bloom_Glow、Blur_Gaussian_Bokeh、Domain Warping
 - Pass/Input：pass buffer 4，image 1；input buffer 8，texture 2；预览 完整可预览
 
@@ -456,6 +502,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 - 深读：[doc](../../../deep-generated/shaders/lt3XDM-Tiny_Planet_Earth.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、高度场追踪、SDF_Raymarching、Cubemap、Bloom_Glow
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 5，cubemap 1；预览 完整可预览
 
@@ -493,6 +540,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 - 深读：[doc](../../../deep-generated/shaders/Xdl3D2-Interstellar.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：2 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、纹理采样、色调映射、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -530,6 +578,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 - 深读：[doc](../../../deep-generated/shaders/MsVXWW-Dusty_nebula_4.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、解析几何求交、键盘、麦克风_摄像头、纹理采样、色调映射、Hash_随机
 - Pass/Input：pass image 1；input keyboard 1，texture 1；预览 视觉可预览
 
@@ -567,6 +616,7 @@ SpiralNoiseC 是主要噪声来源：它反复叠加旋转后的 sin/cos 波，�
 - 深读：[doc](../../../deep-generated/shaders/XsfGzH-Star_Nursery.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、音乐 FFT、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 2，musicstream 1，volume 1；预览 媒体缺失
 
@@ -604,6 +654,7 @@ SpiralNoiseC 是主要噪声来源：它反复叠加旋转后的 sin/cos 波，�
 - 深读：[doc](../../../deep-generated/shaders/XXjSRc-Jupiter_and_Io.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、Bloom_Glow、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass buffer 2，common 1，image 1；input texture 5，buffer 3；预览 完整可预览
 
@@ -640,6 +691,7 @@ SpiralNoiseC 是主要噪声来源：它反复叠加旋转后的 sin/cos 波，�
 - 深读：[doc](../../../deep-generated/shaders/ltj3zR-_NV15_Impact.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 封顶，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：音频、鼠标、键盘与交互控制、火焰、极光、闪电、等离子与能量线、复刻、致敬、完整 demo 与工程案例、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、Bloom_Glow、fBM_多层噪声
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -676,6 +728,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 - 深读：[doc](../../../deep-generated/shaders/llj3zV-Gas_Giant_.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、Cubemap、鼠标、纹理采样
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -713,6 +766,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 - 深读：[doc](../../../deep-generated/shaders/4lGGRG-Cartoon_Galaxy.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、SDF_Raymarching、鼠标、纹理采样、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
@@ -722,7 +776,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 
 **做法拆解**
 
-两 pass。Buffer A 只做 slider 管理：sliderVal 默认存四个参数，SLIDER_init 从 self-feedback 的 (0,0) 像素恢复旧值，并在鼠标落入右上控件区域时更新对应 slider。SLIDER_drawAll 负责绘制四条竖向 slider，并把 slider 值写回首像素。 Image pass 读取 Buffer A 到 sliderVal，如果当前像素在 slider 区域则叠加 UI。星系主体基于 Duke 的 Dusty nebula 思路。spiralArm 在 xz 平面计算角度、半径、对数半径，用 fract(.5*(a-lr*loop)/pi) 形成螺旋臂距离，再用 fbmdust 从噪声纹理中扰动径向 blur。dfGalaxy 取两组互相旋转的 spiral arm 的最小距离。 主函数构造相机，先求 ray 与球体和薄盒的交区，只在星系体积内 march。循环最多 100 步，map 返回距离和 id；距离小于阈值时根据 h-d 计算局部密度，computeColor 按密度、半径和 id 给星核、边缘和尘埃上色，并用 alpha 累积。中心点光按距…
+两 pass。Buffer A 只做 slider 管理：sliderVal 默认存四个参数，SLIDER_init 从 self-feedback 的 (0,0) 像素恢复旧值，并在鼠标落入右上控件区域时更新对应 slider。SLIDER_drawAll 负责绘制四条竖向 slider，并把 slider 值写回首像素。 Image pass 读取 Buffer A 到 sliderVal，如果当前像素在 slider 区域则叠加 UI。星系主体基于 Duke 的 Dusty nebula 思路。spiralArm 在 xz 平面计算角度、半径、对数半径，用 fract(.5*(a-lr*loop)/pi) 形成螺旋臂距离，再用 fbmdust 从噪声纹理中扰动径向 blur。dfGalaxy 取两组互相旋转的 spiral arm 的最小距离。 主函数构造相机，先求 ray 与球体和薄盒的交区，只在星系体积内 march。循环最多 100 步，map 返回距离和 id；距离小于阈值时根据 h-d 计算局部密度，computeColor 按密度、半径和 id 给星核、边缘和尘埃上色，并用 alpha 累积。中心点光按距离平方衰减叠加，最后加背景 vignette 和 slider overlay。
 
 **独特亮点**
 
@@ -749,6 +803,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 - 深读：[doc](../../../deep-generated/shaders/tsBXW3-Black_hole_with_accretion_disk.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、纹理、Cubemap、视频与外部媒体、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、鼠标、纹理采样、抗锯齿、Bloom_Glow
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -758,7 +813,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 
 **做法拆解**
 
-单 Image pass。代码不是广义相对论精确求解，而是用迭代弯曲 ray 近似黑洞透镜和吸积盘。 背景 background(ray) 根据射线方向选择 uv 平面，用 value noise 的高次幂生成星点，再叠加 iChannel0 星云纹理。星点颜色按另一个噪声在暖色和蓝色之间混合。 吸积盘由 raymarchDisk(ray, zeroPos) 渲染。函数从穿过 y=0 平面的附近位置出发，沿 ray 分 12 层采样。盘面纹理用角度和半径方向的 value noise 生成，intensity 控制盘层厚度，distMult 限制内外半径。parallel 估计射线与盘旋转方向的关系，并转成 redShift 权重，近似多普勒偏色和亮度变化。 主循环最多 20 组、每组 6 小步推进。每小步计算到黑洞中心的距离，限制步长，并用 bendForce = stepDist * invDistSqr * _Size * .625 把 ray 朝中心拉弯。若距离小于阈值，视为被黑洞吞入；若超过远界，混合背景；若接近 y=0，则调用吸积盘采样并累积 alpha。沿途还按 invDistSqr^2 加入白色 glow。…
+单 Image pass。代码不是广义相对论精确求解，而是用迭代弯曲 ray 近似黑洞透镜和吸积盘。 背景 background(ray) 根据射线方向选择 uv 平面，用 value noise 的高次幂生成星点，再叠加 iChannel0 星云纹理。星点颜色按另一个噪声在暖色和蓝色之间混合。 吸积盘由 raymarchDisk(ray, zeroPos) 渲染。函数从穿过 y=0 平面的附近位置出发，沿 ray 分 12 层采样。盘面纹理用角度和半径方向的 value noise 生成，intensity 控制盘层厚度，distMult 限制内外半径。parallel 估计射线与盘旋转方向的关系，并转成 redShift 权重，近似多普勒偏色和亮度变化。 主循环最多 20 组、每组 6 小步推进。每小步计算到黑洞中心的距离，限制步长，并用 bendForce = stepDist * invDistSqr * _Size * .625 把 ray 朝中心拉弯。若距离小于阈值，视为被黑洞吞入；若超过远界，混合背景；若接近 y=0，则调用吸积盘采样并累积 alpha。沿途还按 invDistSqr^2 加入白色 glow。 最后做 pow(col.rgb, vec3(0.6)) 提亮。AA 默认 1，可调到 2 增加质量。
 
 **独特亮点**
 
@@ -785,6 +840,7 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 - 深读：[doc](../../../deep-generated/shaders/4lfSzS-Awesome_star.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、Bloom_Glow、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -822,16 +878,17 @@ Shadertoy 的 sound pass 可以和 image pass 共用同一套 loop 时间参数�
 - 深读：[doc](../../../deep-generated/shaders/lsyXDK-Type_2_Supernova.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、麦克风_摄像头、音乐 FFT、Bloom_Glow
 - Pass/Input：pass image 1；input texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-Type 2 Supernova 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、volumetric rendering、lighting / material shading。它还会采样 keybo…
+Type 2 Supernova 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、volumetric rendering、lighting / material shading。它还会采样 keyboard、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：255 - GLSL 字节数：7436 - 主要函数名：RaySphereIntersect, Sphere, SpiralNoiseC, ToneMapFilmicALU, VolumetricExplosion,…
+代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：255 - GLSL 字节数：7436 - 主要函数名：RaySphereIntersect, Sphere, SpiralNoiseC, ToneMapFilmicALU, VolumetricExplosion, computeColor, fbm, mainImage, map, noise - bufferReads: 0 - textureSamples: 5 - loops: 2 - noiseMentions: 15 - raymarchMentions: 1 - sdfMentions: 2 - lightingMentions: 1 - derivativeMentions: 0 Pass …
 
 **独特亮点**
 
@@ -859,6 +916,7 @@ Type 2 Supernova 是一个太空、星云或天体视觉效果。代码结构属
 - 深读：[doc](../../../deep-generated/shaders/4fsXDj-Space_Orb.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_stylized_space_orb）
 - 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、纹理采样、抗锯齿、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 1，texture 1；预览 完整可预览
 
@@ -868,7 +926,7 @@ Type 2 Supernova 是一个太空、星云或天体视觉效果。代码结构属
 
 **做法拆解**
 
-这是 Common + Buffer A + Image 的风格化行星 shader。Common 提供 hash/voronoi、value noise、FBM、blur 和 ACES tone mapping。Buffer A 负责生成行星主体：屏幕坐标先被映射到近似 sphere coords sp，鼠标拖动时通过偏移 spm 改变采样区域。wn() 是 domain-warped FBM，分别生成 terrain noise、cloud noise 和 cloud shadow noise。 地表颜色通过阈值和 smoothstep 分层：深海、浅海、陆地、植被等都是根据 posterized terrain 值混合。云层通过 coverage 阈值叠到地表上，并用略微偏移的 cs 做云影。球外使用 Voronoi 生成星点，球边缘叠加蓝色 atmosphere / outer glow，另一侧用距离场做阴影和高光。Image pass 读取 Buffer A，按性能等级叠加两层 blur 做 glow，加入 vignette、色彩强化、ACES tone mapping，并用 iChannel1 纹理添加细噪声。…
+这是 Common + Buffer A + Image 的风格化行星 shader。Common 提供 hash/voronoi、value noise、FBM、blur 和 ACES tone mapping。Buffer A 负责生成行星主体：屏幕坐标先被映射到近似 sphere coords sp，鼠标拖动时通过偏移 spm 改变采样区域。wn() 是 domain-warped FBM，分别生成 terrain noise、cloud noise 和 cloud shadow noise。 地表颜色通过阈值和 smoothstep 分层：深海、浅海、陆地、植被等都是根据 posterized terrain 值混合。云层通过 coverage 阈值叠到地表上，并用略微偏移的 cs 做云影。球外使用 Voronoi 生成星点，球边缘叠加蓝色 atmosphere / outer glow，另一侧用距离场做阴影和高光。Image pass 读取 Buffer A，按性能等级叠加两层 blur 做 glow，加入 vignette、色彩强化、ACES tone mapping，并用 iChannel1 纹理添加细噪声。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer Buffer A<br>1:texture /media/a/cb49c003b454385aa9975733aff4571c62182ccdda480aaba9a8d…
 
 **独特亮点**
 
@@ -896,16 +954,17 @@ Type 2 Supernova 是一个太空、星云或天体视觉效果。代码结构属
 - 深读：[doc](../../../deep-generated/shaders/4dtSzX-Aurora_Explorer_re_.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、鼠标、纹理采样
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fractal iteration / folding、volumetric renderin…
+Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fractal iteration / folding、volumetric rendering。它还会采样 keyboard、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
 
 **做法拆解**
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：336 - G…
+代码结构初判为 self-feedback buffer + image，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：336 - GLSL 字节数：11053 - 主要函数名：ROSA, csqr, getAcceleration, getValue, linearAngle, mainImage, map, raymarch, rotateXY, traceScene, vRotateY - bufferReads: 0 - textureSamples: 12 - loops: 2 - noiseMentions: 1 -…
 
 **独特亮点**
 
@@ -933,6 +992,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 - 深读：[doc](../../../deep-generated/shaders/XlfGRj-Star_Nest.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、云、雾、烟与体积积分、SDF_Raymarching、鼠标、分形_空间折叠、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -969,6 +1029,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 - 深读：[doc](../../../deep-generated/shaders/lty3Rt-Pegasus_Galaxy.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、性能、压缩表达、Code Golf 与 Demoscene 技巧、音乐 FFT、CRT_Glitch_扫描线、fBM_多层噪声、Value_Perlin_Simplex 噪声、体积渲染、依赖音频
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -1006,6 +1067,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 - 深读：[doc](../../../deep-generated/shaders/DldXDX-Sunrise_on_saturn.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射、法线_阴影_AO
 - Pass/Input：pass buffer 2，image 1；input buffer 3；预览 完整可预览
 
@@ -1042,6 +1104,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 - 深读：[doc](../../../deep-generated/shaders/stBcW1-Stars_and_galaxy.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、坐标系统、时间驱动与调色、纹理采样、色调映射、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1079,6 +1142,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 - 深读：[doc](../../../deep-generated/shaders/MdtGRl-Protoplanetary_disk.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、键盘、纹理采样、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input keyboard 1，texture 1；预览 视觉可预览
 
@@ -1116,6 +1180,7 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 - 深读：[doc](../../../deep-generated/shaders/MdKXzc-Supernova_remnant.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 核心，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、解析几何求交、键盘、麦克风_摄像头、纹理采样、色调映射、fBM_多层噪声
 - Pass/Input：pass image 1；input texture 2，keyboard 1；预览 视觉可预览
 
@@ -1153,16 +1218,17 @@ Aurora Explorer [re] 是一个太空、星云或天体视觉效果。代码结�
 - 深读：[doc](../../../deep-generated/shaders/DlySDD-Nebula_Explained.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 案例，优先级 89
+- 整理质量：生成记录，待确认深度（reviewed_code_local_preview_issue）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、SDF_Raymarching、纹理采样、色散_RGB Shift、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1，volume 1；预览 完整可预览
 
 **为什么读它**
 
-一个极短的反馈式体积星云 shader。它把 volume 噪声与 dot(sin(pos), cos(pos.yzx)) 组合成空间密度，用 100 步沿射线累积，再把上帧颜色错通道反馈形成色差拖尾。
+一个极短的反馈式体积星云 shader。它把 volume 噪声与 dot(sin(pos), cos(pos.yzx)) 组合成空间密度，用 100 步沿射线累积，再把上帧颜色错通道反馈形成色差拖尾。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-两 pass：Image 只显示 Buffer A，color = texture(iChannel0, coord/res.xy)。Buffer A 才是主体，它有三个输入：上帧 Buffer A、一个 volume 噪声、一个 2D 随机纹理。开头 color = vec4(0, texture(iChannel0, coord/res.xy)/.7) 把上帧内容衰减并错位到后续通道，用很少代码制造 chromatic feedback。 主循环固定 100 步。每步用随机纹理给起点加一点抖动，沿视线 dir 取样 pos，再用 pos.xz *= mat2(cos(iTime*.1 + asin(vec4(0,1,-1,0)))) 做紧凑的 y 轴旋转。亮度累积到红通道：分母是 abs(texture(iChannel1,pos*.1).r + dot(sin(pos), cos(pos.yzx)))，也就是 3D 噪声体加 gyroid-like 三角周期场，越接近零越亮。
+两 pass：Image 只显示 Buffer A，color = texture(iChannel0, coord/res.xy)。Buffer A 才是主体，它有三个输入：上帧 Buffer A、一个 volume 噪声、一个 2D 随机纹理。开头 color = vec4(0, texture(iChannel0, coord/res.xy)/.7) 把上帧内容衰减并错位到后续通道，用很少代码制造 chromatic feedback。 主循环固定 100 步。每步用随机纹理给起点加一点抖动，沿视线 dir 取样 pos，再用 pos.xz *= mat2(cos(iTime*.1 + asin(vec4(0,1,-1,0)))) 做紧凑的 y 轴旋转。亮度累积到红通道：分母是 abs(texture(iChannel1,pos*.1).r + dot(sin(pos), cos(pos.yzx)))，也就是 3D 噪声体加 gyroid-like 三角周期场，越接近零越亮。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/后处理/色散_RGB Shift 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1184,22 +1250,27 @@ code-golf 场景常把“噪声 + gyroid + 反比分母”压成一行来生成�
 - 代码高尔夫写法可读性低，很多构造依赖 GLSL 构造器和隐式类型细节。
 - 画面强依赖外部 3D volume 噪声，不能仅靠源码完整复现。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/后处理/色散_RGB Shift 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #965 galaxy spirals: ellipmod +Perlin / 噪声函数与程序纹理
 
 - 原站：https://www.shadertoy.com/view/Ms3czX
 - 深读：[doc](../../../deep-generated/shaders/Ms3czX-galaxy_spirals_ellipmod_Perlin.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、音乐 FFT、纹理采样
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1，texture 1；预览 视觉可预览
 
 **为什么读它**
 
-galaxy spirals: ellipmod +Perlin 是一个程序化水体或海面效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 procedural noise / fbm、volumetric rendering、temporal feedback / accumulation、simulation…
+galaxy spirals: ellipmod +Perlin 是一个程序化水体或海面效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 procedural noise / fbm、volumetric rendering、temporal feedback / accumulation、simulation / iterative state。它还会采样 keyboard、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
 
 **做法拆解**
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；texture-sampling: texture / media sampling。 - GLSL 行数：86 - GLSL 字节数：3135 - 主要函数名：T, mainImage, t - bufferReads: 3 - textureSamples: 1 - loops: 1 - noiseMentions: 7 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File…
+代码结构初判为 self-feedback buffer + image，复杂度为 medium。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；texture-sampling: texture / media sampling。 - GLSL 行数：86 - GLSL 字节数：3135 - 主要函数名：T, mainImage, t - bufferReads: 3 - textureSamples: 1 - loops: 1 - noiseMentions: 7 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png<br>3:buffer /media/previz/buffer00.pn…
 
 **独特亮点**
 
@@ -1227,6 +1298,7 @@ galaxy spirals: ellipmod +Perlin 是一个程序化水体或海面效果。代�
 - 深读：[doc](../../../deep-generated/shaders/llj3Rz-_NV15_Space_Curvature.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：4 / 案例，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、SDF 基元、布尔组合与 Raymarching、解析几何求交、SDF_Raymarching、Sound Pass 合成声音、纹理采样、Bloom_Glow、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1，sound 1；input texture 3；预览 完整可预览
 
@@ -1264,6 +1336,7 @@ Image pass 加一个 Sound pass。Image 里有两套求交：球体用解析 shp
 - 深读：[doc](../../../deep-generated/shaders/Xsl3zX-galaxy3.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、键盘、纹理采样、Value_Perlin_Simplex 噪声、体积渲染、依赖外部媒体、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input texture 2，keyboard 1；预览 视觉可预览
 
@@ -1301,6 +1374,7 @@ Image pass 加一个 Sound pass。Image 里有两套求交：球体用解析 shp
 - 深读：[doc](../../../deep-generated/shaders/MdXSzS-Galaxy_of_Universes.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 案例，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、音频、鼠标、键盘与交互控制、音乐 FFT、分形_空间折叠、体积渲染、依赖音频、依赖外部媒体、缺失媒体资源
 - Pass/Input：pass buffer 1，image 1；input musicstream 1；预览 媒体缺失
 
@@ -1338,6 +1412,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 - 深读：[doc](../../../deep-generated/shaders/MllSDX-Dying_Universe.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 案例，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：相机射线与解析几何求交、音频、鼠标、键盘与交互控制、曲线_线段距离、SDF_Raymarching、音乐 FFT、色调映射、Hash_随机、路径追踪
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -1347,7 +1422,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 
 **做法拆解**
 
-单 Image pass，主体不是 SDF 场景，而是 ray 与程序化星点的解析距离。代码定义 100 个 star，每个 star 由 seed 决定位置、颜色、大小和 bounce 时间。BounceNorm 根据衰减参数构造多次弹跳曲线，CalcStarPos(i) 把星点放在 x/z 随机、y 按 bounce 高度变化的位置上，并返回 fade。 Star(ray, seed) 对每颗星求 ray 上最近点 ClosestPoint(r,sparkPos)，用最近距离平方的倒数得到亮度。Stars(ray) 遍历 NUM_STARS=100 叠加所有星光。颜色在 COOLCOLOR、HOTCOLOR、MIDCOLOR 之间随时间和 fade 变化，HOTCOLOR 还会周期性混向白色。 Ground(ray) 处理地面。若 ray 向下，先求与 y=0 平面的交点，然后对每颗星计算到地面点的方向和距离，叠加弱 diffuse light；开启 FLOOR_REFLECT 时还用反射方向与星光方向的高次幂做细长 specular，并用 fresnel 加强低角度反光。 相机围绕原点旋转，camHeight 用 P…
+单 Image pass，主体不是 SDF 场景，而是 ray 与程序化星点的解析距离。代码定义 100 个 star，每个 star 由 seed 决定位置、颜色、大小和 bounce 时间。BounceNorm 根据衰减参数构造多次弹跳曲线，CalcStarPos(i) 把星点放在 x/z 随机、y 按 bounce 高度变化的位置上，并返回 fade。 Star(ray, seed) 对每颗星求 ray 上最近点 ClosestPoint(r,sparkPos)，用最近距离平方的倒数得到亮度。Stars(ray) 遍历 NUM_STARS=100 叠加所有星光。颜色在 COOLCOLOR、HOTCOLOR、MIDCOLOR 之间随时间和 fade 变化，HOTCOLOR 还会周期性混向白色。 Ground(ray) 处理地面。若 ray 向下，先求与 y=0 平面的交点，然后对每颗星计算到地面点的方向和距离，叠加弱 diffuse light；开启 FLOOR_REFLECT 时还用反射方向与星光方向的高次幂做细长 specular，并用 fresnel 加强低角度反光。 相机围绕原点旋转，camHeight 用 PeriodicPulse 在高处和近地之间变化。最终输出就是 Ground(cam.ray) + Stars(cam.ray)，没有后期 tone mapping，所以画面保持暗背景和稀疏高亮点。
 
 **独特亮点**
 
@@ -1375,6 +1450,7 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 - 深读：[doc](../../../deep-generated/shaders/4dXGR4-Main_Sequence_Star.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 87
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、纹理采样、Value_Perlin_Simplex 噪声、体积渲染、依赖音频
 - Pass/Input：pass image 1；input music 1，texture 1；预览 完整可预览
 
@@ -1412,16 +1488,17 @@ Image pass 只有几十行，Buffer A 只是输出固定蓝色，并不承担主
 - 深读：[doc](../../../deep-generated/shaders/sldGDf-in_space.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：2 / 核心，优先级 87
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、色调映射、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-in space 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而…
+in space 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 ACESFitted、RRTAndODTFit、ToPolar、cam、fbm 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading。 - GLSL 行数：353 - GLSL 字节数：10516 - 主要函数名：ACESFitted, RRTAndODTFit, ToPolar, cam, fbm, fcos, getColor, get_lines_color, get_noise, hash, linearstep, mainImage, noise, pal, planet, rotx, roty, rotz - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 13 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | …
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading。 - GLSL 行数：353 - GLSL 字节数：10516 - 主要函数名：ACESFitted, RRTAndODTFit, ToPolar, cam, fbm, fcos, getColor, get_lines_color, get_noise, hash, linearstep, mainImage, noise, pal, planet, rotx, roty, rotz - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 13 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 ACESFitted、RRTAndODTFit、ToPolar、cam、fbm、fcos 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/色调映射、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1443,12 +1520,17 @@ in space 是一个太空、星云或天体视觉效果。代码结构属于 sing
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000119-sldGDf-in_space/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 ACESFitted、RRTAndODTFit、ToPolar、cam、fbm、fcos 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/色调映射、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #733 Warp Speed 2 / 太空、星云或天体视觉效果
 
 - 原站：https://www.shadertoy.com/view/4tjSDt
 - 深读：[doc](../../../deep-generated/shaders/4tjSDt-Warp_Speed_2.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：2 / 案例，优先级 86
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、音频、鼠标、键盘与交互控制、SDF_Raymarching、麦克风_摄像头、音乐 FFT、视频输入、Domain Warping、分形_空间折叠
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -1486,16 +1568,17 @@ Warp Speed 2 是一个太空、星云或天体视觉效果。代码结构属于 
 - 深读：[doc](../../../deep-generated/shaders/XdjXDy-BlackHole.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：2 / 案例，优先级 86
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、鼠标、音乐 FFT、纹理采样、视频输入
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
 **为什么读它**
 
-BlackHole 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它还会采样 texture 等外部输…
+BlackHole 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 hash、hash13、mainImage、sdCappedCylinder、sdSphere 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：116 - GLSL 字节数：3198 - 主要函数名：hash, hash13, mainImage, sdCappedCylinder, sdSphere, sdTorus - bufferReads: 0 - textureSamples: 2 - loops: 1 - noiseMentions: 3 - raymarchMentions: 0 - sdfMentions: 5 - lightingMentions: 0 - derivativeMentions: 0 Pass…
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：116 - GLSL 字节数：3198 - 主要函数名：hash, hash13, mainImage, sdCappedCylinder, sdSphere, sdTorus - bufferReads: 0 - textureSamples: 2 - loops: 1 - noiseMentions: 3 - raymarchMentions: 0 - sdfMentions: 5 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/e6e5631ce1237ae4c05b3563eda686400a401df4548d0f9fad40ecac1659c46c.jpg<br>1:texture /media/a/0a40562379b63dfb89227e6d172f39fdce9022cba76623f1054a2c83d6c0ba5d.png | - | 补写时先打开本地 GLSL…
 
 **独特亮点**
 
@@ -1517,22 +1600,27 @@ BlackHole 是一个太空、星云或天体视觉效果。代码结构属于 sin
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000119-XdjXDy-BlackHole/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 hash、hash13、mainImage、sdCappedCylinder、sdSphere、sdTorus 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #853 Starship_reentry / 太空、星云或天体视觉效果
 
 - 原站：https://www.shadertoy.com/view/XX3fDH
 - 深读：[doc](../../../deep-generated/shaders/XX3fDH-Starship_reentry.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：2 / 案例，优先级 85
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：火焰、极光、闪电、等离子与能量线、Hash、随机、噪声与 fBM、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Starship_reentry 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Starship_reentry 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 fbm、mainImage、noise、rand 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm。 - GLSL 行数：62 - GLSL 字节数：1820 - 主要函数名：fbm, mainImage, noise, rand - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 5 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm。 - GLSL 行数：62 - GLSL 字节数：1820 - 主要函数名：fbm, mainImage, noise, rand - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 5 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 fbm、mainImage、noise、rand 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1554,12 +1642,17 @@ Starship_reentry 是一个太空、星云或天体视觉效果。代码结构属
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000126-XX3fDH-Starship_reentry/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 fbm、mainImage、noise、rand 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #38 Simplicity Galaxy / 音乐响应的分形星云 shader
 
 - 原站：https://www.shadertoy.com/view/MslGWN
 - 深读：[doc](../../../deep-generated/shaders/MslGWN-Simplicity_Galaxy.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：3 / 核心，优先级 84
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、音频、鼠标、键盘与交互控制、音乐 FFT、分形_空间折叠、Hash_随机、体积渲染、依赖音频、可完整预览
 - Pass/Input：pass image 1；input music 1；预览 完整可预览
 
@@ -1597,16 +1690,17 @@ Starship_reentry 是一个太空、星云或天体视觉效果。代码结构属
 - 深读：[doc](../../../deep-generated/shaders/4ddSDS-Fur_Space_3.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：1 / 案例，优先级 82
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Fur Space 3 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Fur Space 3 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 getRotZMat、mainImage、map 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading。 - GLSL 行数：55 - GLSL 字节数：1737 - 主要函数名：getRotZMat, mainImage, map - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 2 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading。 - GLSL 行数：55 - GLSL 字节数：1737 - 主要函数名：getRotZMat, mainImage, map - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 2 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 getRotZMat、mainImage、map 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1627,3 +1721,7 @@ Fur Space 3 是一个太空、星云或天体视觉效果。代码结构属于 s
 - 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000114-4ddSDS-Fur_Space_3/thumbnail.jpg
+
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 getRotZMat、mainImage、map 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。

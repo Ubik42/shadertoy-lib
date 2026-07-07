@@ -12,6 +12,7 @@ curation/knowledge/teaching-manual/README.md
 
 - `README.md`：手册总目录。
 - `00-technical-distribution.md`：技术分布总览。
+- `01-curation-quality.md`：整理质量、已深读/草稿分布和下一批补写队列。
 - `01-foundation/`：坐标、形状、随机、读代码。
 - `02-geometry/`：射线、SDF、高度场、体素、空间折叠。
 - `03-material/`：光照、透明、PBR、半透明、后处理。
@@ -22,6 +23,7 @@ curation/knowledge/teaching-manual/README.md
 ## 每章内容
 
 - 学习定位：本章概念、练习目标和读法。
+- 导学路线：先读代表案例、横向比较顺序和下一批补写重点。
 - 技术分布：本章样本数、难度、角色、预览能力、高频辅助技术。
 - 技术簇与合并阅读：把技术相近的 shader 放在一起比较。
 - 案例详解：逐个 shader 说明为什么读、做法拆解、独特亮点、学习动作、对照阅读和边界。

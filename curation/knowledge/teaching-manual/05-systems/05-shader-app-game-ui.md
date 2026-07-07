@@ -27,12 +27,51 @@
 
 先画 pass 数据流：每个 buffer 存什么、读哪一帧、Image pass 如何显示。状态系统不要只看最终画面，要看初始化、更新、衰减和交互输入。
 
+## 导学路线
+
+### 先读代表案例
+
+优先从这些条目进入本章。它们要么已经深读，要么在当前章节里优先级最高，适合建立本章的基本判断。
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | 已深读，可直接学习（reviewed_visual_and_code_interactive_game_buffer） | 一个在 Shadertoy 里实现完整 Battleship 玩法的交互 shader。Buffer A 把船只、棋盘、按钮、回合状态和最近射击编码为纹理状态，Image pass 读取这些状态并渲染 3D 舰船、海面、战争迷雾、火箭、爆… | [doc](../../../deep-generated/shaders/7dscD2-BattleShips.md) |
+| #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | 已深读，可直接学习（reviewed_visual_and_code_humanimation_mocap_feedback） | [SH18] Humanimation 是一个用硬编码动作采样点驱动的 SDF 人形舞蹈 shader。它通过 Buffer A 解码 mocap pin 位置，Buffer B 用胶囊和球体拼出可读角色，再由 Image pass 添加… | [doc](../../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
+| #359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | 已深读，可直接学习（reviewed_visual_and_code） | 一个在 Shadertoy 内实现的 Win98 风格 GUI 框架。它用 buffer 像素地址保存 UI 状态和窗口数据，在 shader 中处理鼠标、窗口拖拽、按钮、复选框、滑块、滚动区域与 HSV 色盘，最终由 Image pas… | [doc](../../../deep-generated/shaders/Xs2cR1-Super_Shader_GUI_98.md) |
+| #776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo... | 已深读，可直接学习（reviewed_visual_and_code_c64_basic_keyboard） | 一个在 Shadertoy buffer 中实现的简化 Commodore 64 BASIC。Buffer A 同时保存字符屏幕、光标、程序行、解析状态和键盘输入；Image pass 用内置 8x8 字模和 C64 调色板渲染蓝底终端。 | [doc](../../../deep-generated/shaders/Xs3XW4-Commodore_64.md) |
+| #985 SDF Texture Font / 高价值的 SDF 字体参考 | 已深读，可直接学习（reviewed_visual_and_code_sdf_texture_font_cc0） | 一个高价值的 SDF 字体参考。它不是只把字体贴到平面上，而是把字体 atlas 的 alpha distance field 用作三维距离函数，再把 G/B 梯度当成边缘法线修正。适合作为“字体贴图如何进入 raymarch 几何”的学… | [doc](../../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md) |
+| #213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo | 已深读，可直接学习（reviewed_visual_and_code） | 一个完整的 shader 车辆物理/拉力驾驶 demo。它用缓冲纹理保存刚体和轮胎状态，实时积分悬挂、碰撞、驱动和打滑，再用 raymarch 渲染地形、车辆、轮胎痕迹和后期，支持键盘驾驶与相机控制。 | [doc](../../../deep-generated/shaders/XdcGWS-Shader_Rally.md) |
+| #326 Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles... | 已深读，可直接学习（reviewed_visual_and_code） | 一个 Shadertoy 内的可玩 synthwave endless racer。它用反馈 buffer 存游戏状态和键盘输入，用 raymarch 渲染公路、车辆、coin 与网格地形，再通过单独 UI/后期 pass 合成标题、分数… | [doc](../../../deep-generated/shaders/wtS3W3-Sunset_Drive_Unlimited.md) |
+| #378 Marble Marcher: SE / 把 Marble Marcher 移植到 Shadertoy... | 已深读，可直接学习（reviewed_visual_and_code） | 一个把 Marble Marcher 移植到 Shadertoy 的多 buffer 游戏 shader。它用 SDF 分形做关卡和碰撞，用 buffer 保存键盘输入、物理与渲染状态，再用路径追踪/PBR 和文字菜单包装成可玩的互动作品。 | [doc](../../../deep-generated/shaders/3lKyDR-Marble_Marcher_SE.md) |
+
+### 横向比较顺序
+
+- 多 Pass 管线、反馈 Buffer 与时间累积：17 个。先读 #954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞...、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 2D 形状函数、mask 与抗锯齿：16 个。先读 #630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#723 Procedural Swords / 完整的像素剑生成管线、#229 UI Test 5 / 科幻 HUD 组件实验 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 纹理、Cubemap、视频与外部媒体：8 个。先读 #985 SDF Texture Font / 高价值的 SDF 字体参考、#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#998 Easy Text in Shaders / 文字、UI 或交互游戏类 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 空间重复、镜像、折叠与分形距离估计：3 个。先读 #378 Marble Marcher: SE / 把 Marble Marcher 移植到 Shadertoy...、#456 Fractal Explorer DOF / 交互式分形浏览器、#125 Wythoff explorer / Wythoff 构造交互探索器，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 体素、网格遍历与离散空间：3 个。先读 #168 [SH16C] Voxel Game / 完全在 Shadertoy 多 pass 中运行的体素游戏原型、#142 Voxel game Evolution / 把 Minecraft-like 体素游戏塞进 Shadert...、#600 Inside the Matrix / 真正 3D 的 Matrix 数字雨 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+
+### 下一批补写重点
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #556 [SH16C] Doom / 把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞... | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞进 Shadertoy 多 pass 的互动游戏 shader。它用纹理像素存储地图/实体状态，用 sector/sidedef trace 渲染关卡，并在 Image p… | [doc](../../../deep-generated/shaders/lldGDr-_SH16C_Doom.md) |
+| #952 Hangman+Alphabet Recognizer CNN / 程序视觉效果与 shader 技法 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Hangman+Alphabet Recognizer CNN 是一个Hangman+Alphabet Recognizer CNN 相关的程序视觉效果。代码结构属于 multi-buffer feedback renderer，主要技术… | [doc](../../../deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) |
+| #168 [SH16C] Voxel Game / 完全在 Shadertoy 多 pass 中运行的体素游戏原型 | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个完全在 Shadertoy 多 pass 中运行的体素游戏原型：A pass 存玩家输入和物理状态，B pass 在 GPU texture 中生成和维护 voxel 世界及光照，C pass 生成方块纹理，D pass 用 DDA … | [doc](../../../deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md) |
+| #255 [SH17B] Pixel Shader Dungeon / 在 shader buffer 里实现的回合制像素地牢 | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个在 shader buffer 里实现的回合制像素地牢。它把游戏状态编码进纹理像素，用多个 pass 分别处理地图生成、角色/物件 sprite、敌人回合和 UI 合成，支持方向键移动、撞敌攻击、踩陷阱和日志反馈。 | [doc](../../../deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md) |
+| #398 [SH16C] Contra / 多 buffer 的完整 2D 横版游戏 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个多 buffer 的完整 2D 横版游戏 shader。它用纹理像素保存游戏状态，用 keyboard 输入驱动角色移动/射击/跳跃，用多个绘制 buffer 组合背景、精灵、UI 和 CRT 后期；本地自动截图未能进入可见游戏画面。 | [doc](../../../deep-generated/shaders/XltGDr-_SH16C_Contra.md) |
+| #510 Candy Crush / 把完整消除游戏塞进 Shadertoy 多 pass 的例子 | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个把完整消除游戏塞进 Shadertoy 多 pass 的例子。它展示了如何用 buffer 像素当内存，保存棋盘状态、鼠标输入、动画和匹配检测，再由 Image pass 画出游戏界面。 | [doc](../../../deep-generated/shaders/XdtSDH-Candy_Crush.md) |
+
+本章学习目标：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
+
 ## 本章技术分布
 
 - Shader 数量：59
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
+- 整理质量：已深读 35，结构化草稿 14，其他生成/未知 10
 
 高频辅助技术：
 
@@ -57,7 +96,7 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（17）
 
-共同技术：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。主要共享 技术实现/运行能力/依赖外部媒体、技术实现/状态与模拟/多 Pass 管线、技术实现/运行能力/依赖键盘_鼠标交互。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/运行能力/依赖外部媒体、技术实现/状态与模拟/多 Pass 管线、技术实现/运行能力/依赖键盘_鼠标交互。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -70,7 +109,7 @@
 
 ### 2D 形状函数、mask 与抗锯齿（16）
 
-共同技术：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。主要共享 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -83,7 +122,7 @@
 
 ### 纹理、Cubemap、视频与外部媒体（8）
 
-共同技术：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。主要共享 技术实现/运行能力/可完整预览、技术实现/运行能力/依赖外部媒体、技术实现/音视频与输入/纹理采样。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/运行能力/依赖外部媒体、技术实现/音视频与输入/纹理采样。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -96,7 +135,7 @@
 
 ### 空间重复、镜像、折叠与分形距离估计（3）
 
-共同技术：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。主要共享 技术实现/程序信号/分形_空间折叠、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘。
+合并读法：这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。 共享技术主要是 技术实现/程序信号/分形_空间折叠、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -106,7 +145,7 @@
 
 ### 体素、网格遍历与离散空间（3）
 
-共同技术：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。主要共享 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/鼠标。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/鼠标。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -116,7 +155,7 @@
 
 ### 读 ShaderToy 工程、拆函数与调试（3）
 
-共同技术：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/运行能力/依赖键盘_鼠标交互。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/运行能力/依赖键盘_鼠标交互。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -126,7 +165,7 @@
 
 ### Bloom、景深、运动模糊、色调映射与风格化后期（3）
 
-共同技术：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。主要共享 技术实现/运行能力/可完整预览、技术实现/程序信号/Hash_随机、技术实现/后处理/Bloom_Glow。
+合并读法：这一组主体常在屏幕空间完成。先确认输入颜色/深度/亮度，再比较采样核、阈值、混合和 tonemap。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/Hash_随机、技术实现/后处理/Bloom_Glow。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -142,6 +181,7 @@
 - 深读：[doc](../../../deep-generated/shaders/7dscD2-BattleShips.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 98
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_interactive_game_buffer）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、水体与海面、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、2D SDF 图形、鼠标、纹理采样
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，texture 2；预览 完整可预览
 
@@ -151,7 +191,7 @@
 
 **做法拆解**
 
-这是 Common + Buffer A + Image 的多 pass 交互 shader。核心是把游戏状态编码到 Buffer A 纹理中，再由 Image pass 读取状态渲染。 关键路径： - Common pass 定义游戏常量：SHIPS_CNT = 10，船只位置/旋转/交互占用行，GAME_STATE_LINE、LAST_SHOT_LINE、ENEMY_HIT_COUNT_LINE，以及 GAME_STATE_POSITIONING / READY_TO_PLAY / AIMING / FIRE / ENEMY_TURN / ENEMY_FIRE / END 等状态机枚举。 - Common 还包含 camera 切换、ray 创建、SDF primitive、船体模型 boat1/boat2/boat3/boat4、飞机、按钮、ASCII/2D 船图标、爆炸和文字绘制函数。 - Buffer A 保存状态：calcPosition() 更新船位置，calcRotation() 更新旋转，interaction() 处理拖拽摆船，validShot() 判断点击是否为合法射击，gameState() 推进…
+这是 Common + Buffer A + Image 的多 pass 交互 shader。核心是把游戏状态编码到 Buffer A 纹理中，再由 Image pass 读取状态渲染。 关键路径： - Common pass 定义游戏常量：SHIPS_CNT = 10，船只位置/旋转/交互占用行，GAME_STATE_LINE、LAST_SHOT_LINE、ENEMY_HIT_COUNT_LINE，以及 GAME_STATE_POSITIONING / READY_TO_PLAY / AIMING / FIRE / ENEMY_TURN / ENEMY_FIRE / END 等状态机枚举。 - Common 还包含 camera 切换、ray 创建、SDF primitive、船体模型 boat1/boat2/boat3/boat4、飞机、按钮、ASCII/2D 船图标、爆炸和文字绘制函数。 - Buffer A 保存状态：calcPosition() 更新船位置，calcRotation() 更新旋转，interaction() 处理拖拽摆船，validShot() 判断点击是否为合法射击，gameState() 推进回合状态。 - Buffer A 的 gameField() 维护棋盘格：摆船阶段写入船占用，射击阶段写入命中/未命中和时间；lastMove() 保存最近射击；buttons() 保存按钮状态。 - Buffer A 的 mainImage() 根据 fragCoord 的整数坐标决定当前像素代表哪条状态记录：船位置行、旋转行、交互行、棋盘格、游戏状态、最近射击、敌方命中计数或按钮。 - Ima…
 
 **独特亮点**
 
@@ -179,16 +219,17 @@ Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固�
 - 深读：[doc](../../../deep-generated/shaders/lldGDr-_SH16C_Doom.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 97
+- 整理质量：生成记录，待确认深度（reviewed_code_local_preview_issue）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、相机射线与解析几何求交、音频、鼠标、键盘与交互控制、SDF_Raymarching、键盘、鼠标、音乐 FFT、依赖音频
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 13，keyboard 1，musicstream 1；预览 媒体缺失
 
 **为什么读它**
 
-一个把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞进 Shadertoy 多 pass 的互动游戏 shader。它用纹理像素存储地图/实体状态，用 sector/sidedef trace 渲染关卡，并在 Image pass 合成低分辨率游戏画面与武器视图。
+一个把 Doom 式地图、状态机、敌人、武器、HUD 和输入系统塞进 Shadertoy 多 pass 的互动游戏 shader。它用纹理像素存储地图/实体状态，用 sector/sidedef trace 渲染关卡，并在 Image pass 合成低分辨率游戏画面与武器视图。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-这是一个超大规模多 pass 互动游戏 shader：Common、Buffer A/B/C/D 和 Image 都参与运行，源码总量远超普通视觉 demo。注释说明它来自 ShaderToy 2016 competition Part C，支持开始、移动、转向、开门、射击、跑步、地图、鼠标视角和 Y 轴反转等控制。 Common 层定义了键盘输入、byte packing、状态读写、地图结构、sector/sidedef、点所在 sector 查询和 Map_Trace。Map_Trace 不是普通 SDF march，而是沿 Doom 式 sector/sidedef 拓扑穿行，处理墙、地板、天花、门、动画 sector 和纹理编号。它相当于把 Doom 地图格式压进纹理像素和 GLSL 数据函数里。 Buffer A 承担静态数据页：地图信息、sector、sidedef、实体出生点、字体、消息和网格数据都由 MainData 写到特定像素。运行时还会更新门、动态 sector 高度和灯光。Buffer C 是游戏逻辑核心，读取键盘/鼠标控制，处理 game state、玩家移动、武器、开火、伤害、拾取、怪物 AI、…
+这是一个超大规模多 pass 互动游戏 shader：Common、Buffer A/B/C/D 和 Image 都参与运行，源码总量远超普通视觉 demo。注释说明它来自 ShaderToy 2016 competition Part C，支持开始、移动、转向、开门、射击、跑步、地图、鼠标视角和 Y 轴反转等控制。 Common 层定义了键盘输入、byte packing、状态读写、地图结构、sector/sidedef、点所在 sector 查询和 Map_Trace。Map_Trace 不是普通 SDF march，而是沿 Doom 式 sector/sidedef 拓扑穿行，处理墙、地板、天花、门、动画 sector 和纹理编号。它相当于把 Doom 地图格式压进纹理像素和 GLSL 数据函数里。 Buffer A 承担静态数据页：地图信息、sector、sidedef、实体出生点、字体、消息和网格数据都由 MainData 写到特定像素。运行时还会更新门、动态 sector 高度和灯光。Buffer C 是游戏逻辑核心，读取键盘/鼠标控制，处理 game state、玩家移动、武器、开火、伤害、拾取、怪物 AI、火球、桶爆炸、碰撞、消息和重启/胜利状态。 Image pass 负责最终画面。它读取地图和状态通道，做低分辨率 320x200/4:3 的 Doom 视图、HUD、武器 viewmodel、文字消息、地图和前端淡入淡出。Scene_Trace 还用 SDF raymarch 渲染手中武器模型，使 2.5D 地图渲染和局部 3D viewmodel 混合在一个 Shadertoy 里。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘、技术实现/音视频与输入/鼠标 是…
 
 **独特亮点**
 
@@ -210,12 +251,17 @@ Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固�
 - 依赖键盘/鼠标交互和多 buffer 状态初始化，普通静态预览容易停在黑色或前端状态。
 - 工程复杂度极高，更适合作为 Shadertoy 状态机/游戏系统案例，而不是直接复用的小技巧。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
+
 ### #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...
 
 - 原站：https://www.shadertoy.com/view/ltdcW7
 - 深读：[doc](../../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 97
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_humanimation_mocap_feedback）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、法线_阴影_AO
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 2，texture 2；预览 完整可预览
 
@@ -225,7 +271,7 @@ Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固�
 
 **做法拆解**
 
-代码结构是 Common + Buffer A + Buffer B + Image。Common 定义 ROOT、hips、knees、ankles、spine、neck、head、shoulders、elbows、hands 等 pin 索引，并在注释里说明动画来自 Samba Dance FBX 采样后导出为代码。运行时没有加载模型文件，动作数据已经变成 buffer_a.glsl 里的整数数组。 Buffer A 是动画数据层。PINS_DATA_NUM 6020 保存采样帧，dec() 把 bit-packed 整数解码为坐标，mainImage() 只在低分辨率区域写入 pin 数据。它按 totsecs=716./30. 循环播放，用 fract(time/totsecs) 找到帧号，再在相邻采样点之间插值，最终把每个 pin 的当前位置写进 Buffer A。 Buffer B 是建模和光照层。pins(x) 从 Buffer A 读取关节点，sdHuman() 用头、脊柱、手臂、腿和脚掌的胶囊 SDF 组合人形，sdFat() 和 sdTrail() 提供体型变体和尾迹装饰。sdScene() 把房间、地…
+代码结构是 Common + Buffer A + Buffer B + Image。Common 定义 ROOT、hips、knees、ankles、spine、neck、head、shoulders、elbows、hands 等 pin 索引，并在注释里说明动画来自 Samba Dance FBX 采样后导出为代码。运行时没有加载模型文件，动作数据已经变成 buffer_a.glsl 里的整数数组。 Buffer A 是动画数据层。PINS_DATA_NUM 6020 保存采样帧，dec() 把 bit-packed 整数解码为坐标，mainImage() 只在低分辨率区域写入 pin 数据。它按 totsecs=716./30. 循环播放，用 fract(time/totsecs) 找到帧号，再在相邻采样点之间插值，最终把每个 pin 的当前位置写进 Buffer A。 Buffer B 是建模和光照层。pins(x) 从 Buffer A 读取关节点，sdHuman() 用头、脊柱、手臂、腿和脚掌的胶囊 SDF 组合人形，sdFat() 和 sdTrail() 提供体型变体和尾迹装饰。sdScene() 把房间、地面、墙面和人形合并，Raymarcher() 负责 sphere tracing，后续用 GetNormal()、AO()、softshadow() 和 EvaluateMaterials() 生成材质。macho、fatty、pompom、faceted、springs 等全局参数由时间分段驱动，形成多种舞台状态。 Image pass 是合成层。它采样 Buffer B，加入 LittleBl…
 
 **独特亮点**
 
@@ -253,6 +299,7 @@ Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固�
 - 深读：[doc](../../../deep-generated/shaders/Xs2cR1-Super_Shader_GUI_98.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、键盘、鼠标、纹理采样、法线_阴影_AO、依赖外部媒体、依赖键盘_鼠标交互
 - Pass/Input：pass buffer 1，common 1，image 1；input texture 4，buffer 2，keyboard 1；预览 视觉可预览
 
@@ -289,6 +336,7 @@ Shadertoy buffer 可以当作小型状态数据库，用固定像素地址保存
 - 深读：[doc](../../../deep-generated/shaders/Xs3XW4-Commodore_64.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_c64_basic_keyboard）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、读 ShaderToy 工程、拆函数与调试、键盘、CRT_Glitch_扫描线、依赖外部媒体、依赖键盘_鼠标交互、仅视觉预览、反馈 Buffer
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1；预览 视觉可预览
 
@@ -298,7 +346,7 @@ Shadertoy buffer 可以当作小型状态数据库，用固定像素地址保存
 
 **做法拆解**
 
-这是 Buffer A + Image 的键盘交互模拟器。Buffer A 是核心状态机和字符显存。每个屏幕字符 texel 存 vec4(char, fg, bg, extra)；第 0 行 40 以后的位置存 CURSOR 和 STATE 等元数据。init_screen() 初始化 C64 标题和 RAM 文本；putc()、NL()、copy()、memcpy() 管理字符写入、换行、滚动和复制。 解析器支持极简 BASIC：parse() 识别 LIST、RUN、GOTO、PRINT、行号存储、空行删除和语法错误。STATE_LISTING 逐行输出存储程序；STATE_RUNNING 逐行执行并支持 ESC break；普通 ready 状态读取 keyboard texture，把按键转为 C64 字符，Enter 后解析当前行，Backspace 做行内删除。Buffer A 还处理光标闪烁和滚动。 Image pass 是显示层。font2() 把 0..126 字符的 8x8 bitmap 写成十六进制字模，font() 支持反色字符，colors() 给出 C64 palette。mainImage(…
+这是 Buffer A + Image 的键盘交互模拟器。Buffer A 是核心状态机和字符显存。每个屏幕字符 texel 存 vec4(char, fg, bg, extra)；第 0 行 40 以后的位置存 CURSOR 和 STATE 等元数据。init_screen() 初始化 C64 标题和 RAM 文本；putc()、NL()、copy()、memcpy() 管理字符写入、换行、滚动和复制。 解析器支持极简 BASIC：parse() 识别 LIST、RUN、GOTO、PRINT、行号存储、空行删除和语法错误。STATE_LISTING 逐行输出存储程序；STATE_RUNNING 逐行执行并支持 ESC break；普通 ready 状态读取 keyboard texture，把按键转为 C64 字符，Enter 后解析当前行，Backspace 做行内删除。Buffer A 还处理光标闪烁和滚动。 Image pass 是显示层。font2() 把 0..126 字符的 8x8 bitmap 写成十六进制字模，font() 支持反色字符，colors() 给出 C64 palette。mainImage() 把屏幕映射成 40x20 字符网格，再按当前像素所在的 8x8 字模位选择前景/背景色。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer Buffer A | 0:4dfGRr | | Buf A | buffer…
 
 **独特亮点**
 
@@ -326,16 +374,17 @@ shader buffer 可以当字符显存和状态内存使用，不只是图像历史
 - 深读：[doc](../../../deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 96
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Hash_随机
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 12，texture 1；预览 完整可预览
 
 **为什么读它**
 
-Hangman+Alphabet Recognizer CNN 是一个Hangman+Alphabet Recognizer CNN 相关的程序视觉效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 lighting / material shading、temporal feedback / accumul…
+Hangman+Alphabet Recognizer CNN 是一个Hangman+Alphabet Recognizer CNN 相关的程序视觉效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 lighting / material shading、temporal feedback / accumulation、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 char、displayFeatureMaps、drawHangman、func_name、getCurrentWordLength 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。 主要技术归类为：lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；texture-sampling: texture / media sampling。 - GLSL 行数：1180 - GLSL 字节数：168875 - 主要函数名：char, displayFeatureMaps, drawHangman, func_name, getCurrentWordLength, hash11, i, isCharAtPos, isCharInWord, isGameWon, mainImage, pal, rect, seg - bufferReads: 28 - textureSamples: 4 - loops: 4 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 …
+代码结构初判为 multi-buffer feedback renderer，复杂度为 high。 主要技术归类为：lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；texture-sampling: texture / media sampling。 - GLSL 行数：1180 - GLSL 字节数：168875 - 主要函数名：char, displayFeatureMaps, drawHangman, func_name, getCurrentWordLength, hash11, i, isCharAtPos, isCharInWord, isGameWon, mainImage, pal, rect, seg - bufferReads: 28 - textureSamples: 4 - loops: 4 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 3:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b9097488b31560.png<br>0:buffer /media/previz/buffer01.png<br>1:buffer /media/previz/buffer02.png<br>2…
 
 **独特亮点**
 
@@ -357,12 +406,17 @@ Hangman+Alphabet Recognizer CNN 是一个Hangman+Alphabet Recognizer CNN 相关�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000117-mtKGDw-Hangman_Alphabet_Recognizer_CNN/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 char、displayFeatureMaps、drawHangman、func_name、getCurrentWordLength、hash11 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #985 SDF Texture Font / 高价值的 SDF 字体参考
 
 - 原站：https://www.shadertoy.com/view/llcXRl
 - 深读：[doc](../../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 教程，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_texture_font_cc0）
 - 技术标签：纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、Cubemap、纹理采样、抗锯齿
 - Pass/Input：pass image 1；input cubemap 1，texture 1；预览 完整可预览
 
@@ -372,7 +426,7 @@ Hangman+Alphabet Recognizer CNN 是一个Hangman+Alphabet Recognizer CNN 相关�
 
 **做法拆解**
 
-这是单 Image pass。iChannel0 是字体纹理，iChannel1 是 cubemap 反射环境。源码注释明确说明字体纹理通道含义：R 是普通抗锯齿字体，G/B 是距离场梯度，A 是 distance field。 核心路径是 SampleFontTex()、DistanceToObject() 和 RayTrace()。SampleFontTex() 把局部字符格坐标映射到 16x16 字体 atlas，并特殊替换中间一行字符来拼出 TexFont。DistanceToObject() 读取 alpha 距离场，并与一个厚度 box 做 matmax 交集，形成可 raymarch 的挤出文字。RayTrace() 建立绕场景缓慢摆动的相机，最多 march 160 步；命中后用 SDF 差分法估 normal，但在字体边缘会改用纹理 G/B 梯度来获得更平滑的侧面法线。 材质很直接：普通字体是偏蓝灰色，中间 TexFont 字样是黄色；反射来自 cubemap，最后 sqrt() 做近似 gamma。作者还在注释里说明，因为每个字符格之间的距离场不连续，斜视角下边缘可能有瑕疵，要彻底修复需要在字符边界暂停…
+这是单 Image pass。iChannel0 是字体纹理，iChannel1 是 cubemap 反射环境。源码注释明确说明字体纹理通道含义：R 是普通抗锯齿字体，G/B 是距离场梯度，A 是 distance field。 核心路径是 SampleFontTex()、DistanceToObject() 和 RayTrace()。SampleFontTex() 把局部字符格坐标映射到 16x16 字体 atlas，并特殊替换中间一行字符来拼出 TexFont。DistanceToObject() 读取 alpha 距离场，并与一个厚度 box 做 matmax 交集，形成可 raymarch 的挤出文字。RayTrace() 建立绕场景缓慢摆动的相机，最多 march 160 步；命中后用 SDF 差分法估 normal，但在字体边缘会改用纹理 G/B 梯度来获得更平滑的侧面法线。 材质很直接：普通字体是偏蓝灰色，中间 TexFont 字样是黄色；反射来自 cubemap，最后 sqrt() 做近似 gamma。作者还在注释里说明，因为每个字符格之间的距离场不连续，斜视角下边缘可能有瑕疵，要彻底修复需要在字符边界暂停 raymarch。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b9097488b31560…
 
 **独特亮点**
 
@@ -400,16 +454,17 @@ Hangman+Alphabet Recognizer CNN 是一个Hangman+Alphabet Recognizer CNN 相关�
 - 深读：[doc](../../../deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 95
+- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
 - 技术标签：体素、网格遍历与离散空间、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、体素_网格遍历、键盘、鼠标、音乐 FFT、纹理采样
 - Pass/Input：pass buffer 4，image 1；input buffer 14，keyboard 2，musicstream 1，texture 1；预览 媒体缺失
 
 **为什么读它**
 
-一个完全在 Shadertoy 多 pass 中运行的体素游戏原型：A pass 存玩家输入和物理状态，B pass 在 GPU texture 中生成和维护 voxel 世界及光照，C pass 生成方块纹理，D pass 用 DDA raycasting 渲染世界，Image pass 叠加物品栏 GUI。它更接近一个微型 Minecraft 引擎，而…
+一个完全在 Shadertoy 多 pass 中运行的体素游戏原型：A pass 存玩家输入和物理状态，B pass 在 GPU texture 中生成和维护 voxel 世界及光照，C pass 生成方块纹理，D pass 用 DDA raycasting 渲染世界，Image pass 叠加物品栏 GUI。它更接近一个微型 Minecraft 引擎，而不是普通 shader。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-这是一个完整多 pass 体素游戏，而不是单帧特效。 Buffer A 管玩家状态和输入：键盘常量覆盖 WASD、跳跃、放置、破坏、物品栏、分辨率和时间控制；状态变量用固定像素坐标写入 buffer，包括 _pos、_angle、_vel、_pick、_selectedInventory、飞行/疾跑模式等。它还处理碰撞、重力、鼠标视角和放置/破坏计时。 Buffer B 管世界数据。它把世界 chunk 坐标 swizzle 到 2D texture storage 里，overworld 用 simplex noise 生成地形密度，再把 voxel 编码为 id、sunlight、torchlight、hue。这个 pass 同时做方块生成、修改和光照传播。 Buffer C 负责程序纹理，包含 brick、wood、Worley crack、HSV 等材质图案。Buffer D 是主 3D 渲染器：rayCast 是标准体素 DDA，沿射线逐格推进，命中后返回面法线、uv、切线、距离，再计算天空、日夜、光照、AO 和方块材质。Image pass 最后把 Buffer D 的画面与物品栏 GUI 混合，drawGui…
+这是一个完整多 pass 体素游戏，而不是单帧特效。 Buffer A 管玩家状态和输入：键盘常量覆盖 WASD、跳跃、放置、破坏、物品栏、分辨率和时间控制；状态变量用固定像素坐标写入 buffer，包括 _pos、_angle、_vel、_pick、_selectedInventory、飞行/疾跑模式等。它还处理碰撞、重力、鼠标视角和放置/破坏计时。 Buffer B 管世界数据。它把世界 chunk 坐标 swizzle 到 2D texture storage 里，overworld 用 simplex noise 生成地形密度，再把 voxel 编码为 id、sunlight、torchlight、hue。这个 pass 同时做方块生成、修改和光照传播。 Buffer C 负责程序纹理，包含 brick、wood、Worley crack、HSV 等材质图案。Buffer D 是主 3D 渲染器：rayCast 是标准体素 DDA，沿射线逐格推进，命中后返回面法线、uv、切线、距离，再计算天空、日夜、光照、AO 和方块材质。Image pass 最后把 Buffer D 的画面与物品栏 GUI 混合，drawGui 还绘制了小方块式库存槽和选中框。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/键盘、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
 
 **独特亮点**
 
@@ -431,12 +486,17 @@ GPU buffer 可以当作游戏状态表，用固定像素坐标存玩家位置、
 - 对键盘、反馈 buffer、采样器尺寸和帧状态高度敏感，离开 Shadertoy 环境后需要专门适配。
 - 代码量大，作为训练式理解材料很有价值，但不能用单张截图判断最终效果。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/键盘、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
+
 ### #213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo
 
 - 原站：https://www.shadertoy.com/view/XdcGWS
 - 深读：[doc](../../../deep-generated/shaders/XdcGWS-Shader_Rally.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、鼠标、纹理采样、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 3，image 1；input buffer 7，texture 2，keyboard 1；预览 视觉可预览
 
@@ -474,16 +534,17 @@ GPU buffer 可以当作游戏状态表，用固定像素坐标存玩家位置、
 - 深读：[doc](../../../deep-generated/shaders/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 95
+- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、音频、鼠标、键盘与交互控制、SDF_Raymarching、键盘、音乐 FFT、纹理采样、依赖音频
 - Pass/Input：pass buffer 4，image 1；input buffer 12，keyboard 1，musicstream 1，texture 1；预览 媒体缺失
 
 **为什么读它**
 
-一个在 shader buffer 里实现的回合制像素地牢。它把游戏状态编码进纹理像素，用多个 pass 分别处理地图生成、角色/物件 sprite、敌人回合和 UI 合成，支持方向键移动、撞敌攻击、踩陷阱和日志反馈。
+一个在 shader buffer 里实现的回合制像素地牢。它把游戏状态编码进纹理像素，用多个 pass 分别处理地图生成、角色/物件 sprite、敌人回合和 UI 合成，支持方向键移动、撞敌攻击、踩陷阱和日志反馈。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-源码显示它确实是一个完整像素地牢小游戏，而不是静态图。Buffer A 是游戏循环和状态存储：LoadState/SaveState 把玩家、敌人、日志、回合等数据写进 buffer 像素，键盘输入会触发移动、攻击、跳过回合、刷怪和敌人行动。Buffer B 负责地图生成，Buffer C 画背景 tile 和物件 sprite，包括地板、墙、水、门、物品、陷阱和死亡敌人。Buffer D 画敌人、玩家和道具等前景 sprite，并接入 music stream。 Image pass 是合成/UI 层。它读取游戏状态和多个 sprite buffer，绘制血条、文字、日志、快捷提示以及最终画面。整体结构类似“用 Shadertoy 的四个 buffer 当作一台小型游戏机”：一层存状态，一层建地图，两层画 sprite，最后合成 UI。
+源码显示它确实是一个完整像素地牢小游戏，而不是静态图。Buffer A 是游戏循环和状态存储：LoadState/SaveState 把玩家、敌人、日志、回合等数据写进 buffer 像素，键盘输入会触发移动、攻击、跳过回合、刷怪和敌人行动。Buffer B 负责地图生成，Buffer C 画背景 tile 和物件 sprite，包括地板、墙、水、门、物品、陷阱和死亡敌人。Buffer D 画敌人、玩家和道具等前景 sprite，并接入 music stream。 Image pass 是合成/UI 层。它读取游戏状态和多个 sprite buffer，绘制血条、文字、日志、快捷提示以及最终画面。整体结构类似“用 Shadertoy 的四个 buffer 当作一台小型游戏机”：一层存状态，一层建地图，两层画 sprite，最后合成 UI。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
 
 **独特亮点**
 
@@ -505,12 +566,17 @@ GPU buffer 可以当作游戏状态表，用固定像素坐标存玩家位置、
 - 基于 Pixel Dungeon 玩法与视觉习惯，带有原作启发来源，不宜当作完全原创游戏素材。
 - 作为训练语料时更适合分析 shader 内状态机/小游戏架构，而不是只拿截图做视觉标签。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
+
 ### #326 Sunset Drive Unlimited / Shadertoy 内的可玩 synthwave endles...
 
 - 原站：https://www.shadertoy.com/view/wtS3W3
 - 深读：[doc](../../../deep-generated/shaders/wtS3W3-Sunset_Drive_Unlimited.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、键盘、音乐 FFT、纹理采样、Bloom_Glow
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 6，texture 3，keyboard 1，musicstream 1；预览 媒体缺失
 
@@ -547,6 +613,7 @@ Buffer A 可作为小型游戏状态内存，配合 keyboard 输入实现开始�
 - 深读：[doc](../../../deep-generated/shaders/3lKyDR-Marble_Marcher_SE.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Cubemap、键盘、麦克风_摄像头、纹理采样
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 7，texture 2，cubemap 1，keyboard 1；预览 视觉可预览
 
@@ -584,16 +651,17 @@ common.glsl 集中定义几何、颜色编码、PBR 和关卡基础函数。de_f
 - 深读：[doc](../../../deep-generated/shaders/XltGDr-_SH16C_Contra.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 95
+- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、键盘、音乐 FFT、纹理采样、色散_RGB Shift
 - Pass/Input：pass buffer 4，image 1；input buffer 7，keyboard 1，musicstream 1；预览 媒体缺失
 
 **为什么读它**
 
-一个多 buffer 的完整 2D 横版游戏 shader。它用纹理像素保存游戏状态，用 keyboard 输入驱动角色移动/射击/跳跃，用多个绘制 buffer 组合背景、精灵、UI 和 CRT 后期；本地自动截图未能进入可见游戏画面。
+一个多 buffer 的完整 2D 横版游戏 shader。它用纹理像素保存游戏状态，用 keyboard 输入驱动角色移动/射击/跳跃，用多个绘制 buffer 组合背景、精灵、UI 和 CRT 后期；本地自动截图未能进入可见游戏画面。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-项目规模很大，约 3600 行。Buffer A 是游戏状态更新器：从前一帧读取 txPlayer、txGameState、敌人、子弹、桥、boss 等状态，采样 keyboard 获取方向、射击、跳跃，执行碰撞、出生、受击、武器和关卡状态机，最后用 StoreValue 把状态写回指定像素。 Buffer B/C/D 分层绘制背景、角色/敌人和 UI/特效。源码中有大量 Sprite* 函数，包括地形、丛林、桥、士兵、炮台、Boss、子弹、爆炸、Game Over/Victory 等。Image pass 只从最终 buffer 取样，并通过 CRTCurveUV、色差和暗角做 CRT 屏幕效果。
+项目规模很大，约 3600 行。Buffer A 是游戏状态更新器：从前一帧读取 txPlayer、txGameState、敌人、子弹、桥、boss 等状态，采样 keyboard 获取方向、射击、跳跃，执行碰撞、出生、受击、武器和关卡状态机，最后用 StoreValue 把状态写回指定像素。 Buffer B/C/D 分层绘制背景、角色/敌人和 UI/特效。源码中有大量 Sprite* 函数，包括地形、丛林、桥、士兵、炮台、Boss、子弹、爆炸、Game Over/Victory 等。Image pass 只从最终 buffer 取样，并通过 CRTCurveUV、色差和暗角做 CRT 屏幕效果。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/音视频与输入/键盘、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
 
 **独特亮点**
 
@@ -615,22 +683,27 @@ Shadertoy buffer 可以当作小型 ECS/状态表，用固定像素存储实体�
 - 需要 keyboard、音乐和多帧状态初始化，静态自动截图很容易停在黑屏。
 - 代码巨大，后续若要深入应单独拆成“状态存储、输入、精灵绘制、后期”专题。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/音视频与输入/键盘、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
+
 ### #510 Candy Crush / 把完整消除游戏塞进 Shadertoy 多 pass 的例子
 
 - 原站：https://www.shadertoy.com/view/XdtSDH
 - 深读：[doc](../../../deep-generated/shaders/XdtSDH-Candy_Crush.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 95
+- 整理质量：生成记录，待确认深度（reviewed_code_local_preview_issue）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、Cubemap、鼠标、音乐 FFT、纹理采样、路径追踪
 - Pass/Input：pass buffer 3，image 1；input buffer 9，cubemap 1，musicstream 1，texture 1；预览 媒体缺失
 
 **为什么读它**
 
-一个把完整消除游戏塞进 Shadertoy 多 pass 的例子。它展示了如何用 buffer 像素当内存，保存棋盘状态、鼠标输入、动画和匹配检测，再由 Image pass 画出游戏界面。
+一个把完整消除游戏塞进 Shadertoy 多 pass 的例子。它展示了如何用 buffer 像素当内存，保存棋盘状态、鼠标输入、动画和匹配检测，再由 Image pass 画出游戏界面。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-项目由 Image、Buffer A、Buffer B、Buffer C 组成。Buffer A 是游戏逻辑和状态存储，常量设定 xCells=10、yCells=8。它把棋盘 cell、动画位置、全局 state、两个选中格、鼠标状态和插值状态编码到 buffer 的固定像素区域：mCellId 存糖果位置/类型/透明度，mCellPos 存动画起点/时间/时长，mState 存分数、步数、目标和状态机。 Buffer A 的状态机包括初始化、idle、交换、交换失败回滚、消除、补充、胜负结束。CalculateSelectedCells 把鼠标点击映射成相邻两格，Switch 交换糖果，DoKill 做淡出，DoRefill 让上方糖果下落并生成新类型，DoMove 用 smoothstep 或 bounce 插值动画。 Buffer B 对每个格子计算横向和纵向连续同类数量，Buffer C 扫描 Buffer B 得到全局最大匹配信息。Image pass 负责绘制：5 种糖果形状、爆炸、背景山和彩虹云、分数/步数/目标面板以及胜负文字。
+项目由 Image、Buffer A、Buffer B、Buffer C 组成。Buffer A 是游戏逻辑和状态存储，常量设定 xCells=10、yCells=8。它把棋盘 cell、动画位置、全局 state、两个选中格、鼠标状态和插值状态编码到 buffer 的固定像素区域：mCellId 存糖果位置/类型/透明度，mCellPos 存动画起点/时间/时长，mState 存分数、步数、目标和状态机。 Buffer A 的状态机包括初始化、idle、交换、交换失败回滚、消除、补充、胜负结束。CalculateSelectedCells 把鼠标点击映射成相邻两格，Switch 交换糖果，DoKill 做淡出，DoRefill 让上方糖果下落并生成新类型，DoMove 用 smoothstep 或 bounce 插值动画。 Buffer B 对每个格子计算横向和纵向连续同类数量，Buffer C 扫描 Buffer B 得到全局最大匹配信息。Image pass 负责绘制：5 种糖果形状、爆炸、背景山和彩虹云、分数/步数/目标面板以及胜负文字。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/鼠标、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
 
 **独特亮点**
 
@@ -651,12 +724,17 @@ Shadertoy buffer 可以当作小型 ECS/状态表，用固定像素存储实体�
 - 本地预览没有跑出完整交互状态，视觉侧只能按源码描述整理。
 - 这类 shader 对帧间反馈、输入纹理尺寸和初始化顺序敏感，移植到离线渲染器时需要专门适配。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/鼠标、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
+
 ### #137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...
 
 - 原站：https://www.shadertoy.com/view/Ms3XWN
 - 深读：[doc](../../../deep-generated/shaders/Ms3XWN-Pacman_Game.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、Blur_Gaussian_Bokeh、CRT_Glitch_扫描线、依赖外部媒体
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，keyboard 1；预览 视觉可预览
 
@@ -694,16 +772,17 @@ Common 定义所有状态纹理地址：Pacman 位置、下一移动方向、剩
 - 深读：[doc](../../../deep-generated/shaders/wsByWV-Voxel_game_Evolution.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 94
+- 整理质量：生成记录，待确认深度（reviewed_code_render_limited）
 - 技术标签：体素、网格遍历与离散空间、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、解析几何求交、高度场追踪、体素_网格遍历、键盘、鼠标
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 17，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-一个把 Minecraft-like 体素游戏塞进 Shadertoy 多 pass 的工程型 shader。它用 Common 定义体素编码和世界生成，用 Buffer A 维护输入与玩家状态，用 Buffer B/C 缓存附近体素和表面高度，用 Buffer D 做体素 raycast、光照、草水天空和阴影，Image pass 再绘制背包与选择 UI。
+一个把 Minecraft-like 体素游戏塞进 Shadertoy 多 pass 的工程型 shader。它用 Common 定义体素编码和世界生成，用 Buffer A 维护输入与玩家状态，用 Buffer B/C 缓存附近体素和表面高度，用 Buffer D 做体素 raycast、光照、草水天空和阴影，Image pass 再绘制背包与选择 UI。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-这是一个多 pass 体素游戏工程，基于 [SH16C] Voxel Game。Common 里定义大量配置、体素坐标和纹理地址转换、voxel 编码、噪声、世界生成、结构生成、材质和工具函数。Buffer A 是动作和持久状态层：读取键盘、鼠标、飞行/奔跑/视角、选择框、背包、破坏/放置/旋转方块，并生成/更新程序纹理。 Buffer B 是近区体素缓存与光扩散，负责玩家附近方块数据、放置/破坏后的 voxel 更新、火把/透明/水/沙等机制和光照传播。Buffer C 是 surface cache/heightmap，用更宽范围缓存表面块以支持地图或远景。Buffer D 是主渲染器：包含 box/triangle intersection、可选 marching cubes、AO、lightmap、草、水、天空、雾、shadow ray 和 render/rayCast 主流程。Image pass 负责背包、选择框、调试/地图等 UI 叠加。
+这是一个多 pass 体素游戏工程，基于 [SH16C] Voxel Game。Common 里定义大量配置、体素坐标和纹理地址转换、voxel 编码、噪声、世界生成、结构生成、材质和工具函数。Buffer A 是动作和持久状态层：读取键盘、鼠标、飞行/奔跑/视角、选择框、背包、破坏/放置/旋转方块，并生成/更新程序纹理。 Buffer B 是近区体素缓存与光扩散，负责玩家附近方块数据、放置/破坏后的 voxel 更新、火把/透明/水/沙等机制和光照传播。Buffer C 是 surface cache/heightmap，用更宽范围缓存表面块以支持地图或远景。Buffer D 是主渲染器：包含 box/triangle intersection、可选 marching cubes、AO、lightmap、草、水、天空、雾、shadow ray 和 render/rayCast 主流程。Image pass 负责背包、选择框、调试/地图等 UI 叠加。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/高度场追踪、技术实现/几何生成/体素_网格遍历 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
 
 **独特亮点**
 
@@ -725,22 +804,27 @@ Common 定义所有状态纹理地址：Pacman 位置、下一移动方向、剩
 - pass 数量、历史 buffer、键盘输入和初始化顺序都很复杂，自动截图需要专门适配。
 - 原描述说明它基于另一个体素游戏 shader，后续研究应追溯原始 [SH16C] Voxel Game 的结构差异。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/高度场追踪、技术实现/几何生成/体素_网格遍历 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+
 ### #447 Crossy Penguin [MIGJRV] / 把 Crossy Road 简化成 Shadertoy 多 p...
 
 - 原站：https://www.shadertoy.com/view/4dKXDG
 - 深读：[doc](../../../deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 94
+- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、SDF_Raymarching、键盘、音乐 FFT、纹理采样、Hash_随机
 - Pass/Input：pass buffer 2，image 1；input buffer 4，texture 2，keyboard 1，musicstream 1；预览 媒体缺失
 
 **为什么读它**
 
-一个把 Crossy Road 简化成 Shadertoy 多 pass 游戏的作品。它用 buffer texel 当作 GPGPU 状态存储，Buffer A 跑游戏逻辑和输入，Buffer B 用 SDF raymarch 渲染等距低多边形世界，Image pass 再做 UI 和最终合成。
+一个把 Crossy Road 简化成 Shadertoy 多 pass 游戏的作品。它用 buffer texel 当作 GPGPU 状态存储，Buffer A 跑游戏逻辑和输入，Buffer B 用 SDF raymarch 渲染等距低多边形世界，Image pass 再做 UI 和最终合成。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-这是一个完整游戏而不是单纯画面 demo。Buffer A 负责状态更新：用 kTexState1 到 kTexState5 的几个 texel 存 gGameState、状态时间、随机种子、当前/下一格坐标、移动计时、旋转、视觉坐标、死亡原因、分数和 framebuffer scale。LoadState/StoreState 把这些结构化状态映射到 buffer 像素，GameSetState、GameRestart、GameUpdate 根据键盘输入和场景 tile 行为推进标题、游戏中、死亡、重启四个状态。 Buffer B 是低分辨率场景渲染。它用 procedural chunk/tile 生成雪地、冰路、水面、障碍和 hazard，用 box SDF 拼出企鹅、雪橇、树等物体；Raymarch 是正交等距视角的 tile-aware marcher，后面接材质、AO、阴影和直接/间接光。Image pass 读取游戏状态和 Buffer B，叠加标题、分数、game over 文本等 UI，另有 musicstream 输入。
+这是一个完整游戏而不是单纯画面 demo。Buffer A 负责状态更新：用 kTexState1 到 kTexState5 的几个 texel 存 gGameState、状态时间、随机种子、当前/下一格坐标、移动计时、旋转、视觉坐标、死亡原因、分数和 framebuffer scale。LoadState/StoreState 把这些结构化状态映射到 buffer 像素，GameSetState、GameRestart、GameUpdate 根据键盘输入和场景 tile 行为推进标题、游戏中、死亡、重启四个状态。 Buffer B 是低分辨率场景渲染。它用 procedural chunk/tile 生成雪地、冰路、水面、障碍和 hazard，用 box SDF 拼出企鹅、雪橇、树等物体；Raymarch 是正交等距视角的 tile-aware marcher，后面接材质、AO、阴影和直接/间接光。Image pass 读取游戏状态和 Buffer B，叠加标题、分数、game over 文本等 UI，另有 musicstream 输入。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
 
 **独特亮点**
 
@@ -762,12 +846,17 @@ Shadertoy 游戏状态可以用固定 texel schema 保存，文档必须先列�
 - 代码量很大且重复了大量宏/状态定义，跨 renderer 移植风险高。
 - 游戏依赖 keyboard、buffer feedback 和 musicstream，批量截图工具难以覆盖真实交互体验。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
+
 ### #630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库
 
 - 原站：https://www.shadertoy.com/view/lslXW8
 - 深读：[doc](../../../deep-generated/shaders/lslXW8-2D_Vector_Graphics_Library.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_public_domain）
 - 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、鼠标、纹理采样、抗锯齿
 - Pass/Input：pass common 1，image 1；input texture 2；预览 完整可预览
 
@@ -777,7 +866,7 @@ Cairo 风格 GLSL 2D 矢量绘图库。它在 fragment shader 中维护绘图上
 
 **做法拆解**
 
-Common tab 是库主体，开头列出公开 API：set_source_* 设置颜色、渐变或纹理源；set_line_width、set_blur、premultiply_alpha、depth_test 控制绘制状态；circle、ellipse、rectangle、rounded_rectangle、grid、rings、move_to、line_to、curve_to、close_path 负责 path 构造；fill、stroke、stroke_isolines 输出结果；save/restore、translate/rotate/scale/transform 提供上下文变换。 内部 Context 保存当前像素位置、query 位置、shape 距离、clip、scale、line width、blur、source、path 起点/终点、blend mode 和 depth。库通过 SDF/距离场方式累积当前路径，再根据 fill/stroke 的距离和像素宽度做抗锯齿。in_fill 和 in_stroke 让 demo 能根据鼠标/查询点改变颜色，形成 hover 式反馈。 Image tab 的 …
+Common tab 是库主体，开头列出公开 API：set_source_* 设置颜色、渐变或纹理源；set_line_width、set_blur、premultiply_alpha、depth_test 控制绘制状态；circle、ellipse、rectangle、rounded_rectangle、grid、rings、move_to、line_to、curve_to、close_path 负责 path 构造；fill、stroke、stroke_isolines 输出结果；save/restore、translate/rotate/scale/transform 提供上下文变换。 内部 Context 保存当前像素位置、query 位置、shape 距离、clip、scale、line width、blur、source、path 起点/终点、blend mode 和 depth。库通过 SDF/距离场方式累积当前路径，再根据 fill/stroke 的距离和像素宽度做抗锯齿。in_fill 和 in_stroke 让 demo 能根据鼠标/查询点改变颜色，形成 hover 式反馈。 Image tab 的 paint 是用法示例：清屏渐变、画 grid、画 1D/2D graph、填充椭圆和圆、描边、画模糊阴影、保存/恢复变换后绘制发光五边形、使用纹理和渐变填充圆角矩形、绘制盾牌形贝塞尔路径，最后用字体纹理画字母表。
 
 **独特亮点**
 
@@ -805,6 +894,7 @@ Common tab 是库主体，开头列出公开 API：set_source_* 设置颜色、�
 - 深读：[doc](../../../deep-generated/shaders/3dlSzs-GLSL_Auto_Tetris.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_keyboard_slow_preview）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、键盘、鼠标、依赖外部媒体、依赖键盘_鼠标交互、本地预览异常待排查、仅视觉预览
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，keyboard 1；预览 视觉可预览
 
@@ -814,7 +904,7 @@ GPU framebuffer Tetris 状态机 shader。它把每个 Tetris 棋盘压成 bit-p
 
 **做法拆解**
 
-这是一个把 Tetris 逻辑和 UI 都写进 GLSL 的多 buffer 工程，结构为 Common + Buffer A + Buffer B + Image。 关键路径： - common.glsl 定义棋盘大小 msize=10x22、动作编码、AI 数量、速度、方块形状数组、bit packing 和数字字体。 - 2022 版默认启用 use_uint_map，用 7 个 uint 保存 220 bit 棋盘，而不是老版本 int array。 - Buffer A 是核心游戏状态更新：load_mapbits() 解包棋盘，block_byid() 装载当前方块，check_block_at() 判断碰撞，delete_line_at() 清行，player_AI_logic() / data_action() 执行玩家或 AI 动作。 - Buffer B 是 UI 和输入控制层：从 keyboard texture 读取方向键，生成 left_l/right_l/down_l/rotate_l，同时处理鼠标滚动、选中棋盘和 reset。 - Image pass 读取两个 buffer，把中央大棋盘和左…
+这是一个把 Tetris 逻辑和 UI 都写进 GLSL 的多 buffer 工程，结构为 Common + Buffer A + Buffer B + Image。 关键路径： - common.glsl 定义棋盘大小 msize=10x22、动作编码、AI 数量、速度、方块形状数组、bit packing 和数字字体。 - 2022 版默认启用 use_uint_map，用 7 个 uint 保存 220 bit 棋盘，而不是老版本 int array。 - Buffer A 是核心游戏状态更新：load_mapbits() 解包棋盘，block_byid() 装载当前方块，check_block_at() 判断碰撞，delete_line_at() 清行，player_AI_logic() / data_action() 执行玩家或 AI 动作。 - Buffer B 是 UI 和输入控制层：从 keyboard texture 读取方向键，生成 left_l/right_l/down_l/rotate_l，同时处理鼠标滚动、选中棋盘和 reset。 - Image pass 读取两个 buffer，把中央大棋盘和左右小棋盘画出来；board_box()、lines()、PrintInt() 负责棋盘格、方块和编号。 这个 shader 的价值不在视觉特效，而在“把大量小状态机并行塞进 framebuffer”的工程方法。它适合归入 interaction-game-ui、multi-pass-feedback 和 shader-as-compute 参考。 Pass 结构如下： | Pass | Type …
 
 **独特亮点**
 
@@ -842,16 +932,17 @@ GPU framebuffer Tetris 状态机 shader。它把每个 Tetris 棋盘压成 bit-p
 - 深读：[doc](../../../deep-generated/shaders/slBXWc-Procedural_Swords.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_pixelart_generator）
 - 技术标签：2D 形状函数、mask 与抗锯齿、多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、纹理采样、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 5；预览 完整可预览
 
 **为什么读它**
 
-Procedural Swords 是一个完整的像素剑生成管线。它把“形状生成”和“上色”拆开：Buffer A 负责剑刃/宝石几何，Buffer B 用 cellular automata 生成手柄，Buffer C 生成对称噪声纹理，Image pass 再按调色板组合成最终像素武器。适合学习程序化 2D sprite、像素艺术 mask、CA 形状清…
+Procedural Swords 是一个完整的像素剑生成管线。它把“形状生成”和“上色”拆开：Buffer A 负责剑刃/宝石几何，Buffer B 用 cellular automata 生成手柄，Buffer C 生成对称噪声纹理，Image pass 再按调色板组合成最终像素武器。适合学习程序化 2D sprite、像素艺术 mask、CA 形状清理和多 buffer 生成器架构。
 
 **做法拆解**
 
-代码结构为 Common + Buffer A + Buffer B + Buffer C + Image，复杂度 high。它不是渲染已有剑贴图，而是在多个 buffer 中分别生成宝石/剑刃 mask、手柄形状、手柄纹理噪声，最后在 Image pass 中组合、配色和绘制背景。 主要技术归类为：procedural pixel art generation、multi-buffer sprite pipeline、cellular automata shape generation、symmetric handle mask、gem/blade mask generation、palette mapping、mirrored noise material、DawnBringer-like pixel palette。 - GLSL 行数：520 - GLSL 字节数：16762 - 主要函数名：setDimGem, setDimHandle, randIndex, hexagon, hexTop, stepHole, chooseN, CA, Cell, sumNeighbours, prodNeighbours, …
+代码结构为 Common + Buffer A + Buffer B + Buffer C + Image，复杂度 high。它不是渲染已有剑贴图，而是在多个 buffer 中分别生成宝石/剑刃 mask、手柄形状、手柄纹理噪声，最后在 Image pass 中组合、配色和绘制背景。 主要技术归类为：procedural pixel art generation、multi-buffer sprite pipeline、cellular automata shape generation、symmetric handle mask、gem/blade mask generation、palette mapping、mirrored noise material、DawnBringer-like pixel palette。 - GLSL 行数：520 - GLSL 字节数：16762 - 主要函数名：setDimGem, setDimHandle, randIndex, hexagon, hexTop, stepHole, chooseN, CA, Cell, sumNeighbours, prodNeighbours, hasWhiteNeighbour, darkMap, lightMap, handleMap, noise, mainImage - bufferReads: 4 - textureSamples: 0 - loops: 1 - noiseMentions: 19 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - der…
 
 **独特亮点**
 
@@ -879,6 +970,7 @@ Procedural Swords 是一个完整的像素剑生成管线。它把“形状生�
 - 深读：[doc](../../../deep-generated/shaders/tslfWs-Rubik_s_Ball.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sound_animation）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、鼠标、音乐 FFT、Sound Pass 合成声音、抗锯齿
 - Pass/Input：pass common 1，image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -888,7 +980,7 @@ Rubik's Ball 是一个“魔方移动序列 + SDF 球壳建模 + 程序敲击声
 
 **做法拆解**
 
-代码结构为 Common + Image + Sound，复杂度为 high。Common 定义移动序列和四元数工具；Image 用 SDF raymarch 渲染球化魔方，并按 move 序列逐层旋转；Sound 根据当前 move 的 turns 强度生成点击/摩擦音。 主要技术归类为：SDF raymarching、quaternion rotation、piecewise puzzle animation、momentum/follow-through motion、rounded shell modeling、soft shadow、procedural sound synthesis。 - GLSL 行数：528 - GLSL 字节数：13119 - 主要函数名：applyMomentum, applyMove, mapBox, map, momentumLoop, qmul, q_slerp, rotate_vector, render, softshadow, mainSound - bufferReads: 0 - textureSamples: 0 - loops: 5 - noiseMentions:…
+代码结构为 Common + Image + Sound，复杂度为 high。Common 定义移动序列和四元数工具；Image 用 SDF raymarch 渲染球化魔方，并按 move 序列逐层旋转；Sound 根据当前 move 的 turns 强度生成点击/摩擦音。 主要技术归类为：SDF raymarching、quaternion rotation、piecewise puzzle animation、momentum/follow-through motion、rounded shell modeling、soft shadow、procedural sound synthesis。 - GLSL 行数：528 - GLSL 字节数：13119 - 主要函数名：applyMomentum, applyMove, mapBox, map, momentumLoop, qmul, q_slerp, rotate_vector, render, softshadow, mainSound - bufferReads: 0 - textureSamples: 0 - loops: 5 - noiseMentions: 0 - raymarchMentions: 1 - sdfMentions: 3 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:…
 
 **独特亮点**
 
@@ -916,6 +1008,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 - 深读：[doc](../../../deep-generated/shaders/MdyGRW-Fractal_Explorer_DOF.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 93
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、鼠标、纹理采样、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 3，texture 2，keyboard 1；预览 视觉可预览
 
@@ -953,6 +1046,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 - 深读：[doc](../../../deep-generated/shaders/llySRh-iResolution_iMouse_iDate_etc.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 参考，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、Cubemap、键盘、鼠标、音乐 FFT
 - Pass/Input：pass buffer 1，cubemap 1，image 1；input keyboard 1，music 1，texture 1，video 1；预览 视觉可预览
 
@@ -990,6 +1084,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 - 深读：[doc](../../../deep-generated/shaders/msVXWD-Handwritten_Digit_Recognizer_CNN.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、鼠标、纹理采样、可完整预览、依赖外部媒体、依赖键盘_鼠标交互、多 Pass 管线
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 9，texture 1；预览 完整可预览
 
@@ -1027,16 +1122,17 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 - 深读：[doc](../../../deep-generated/shaders/XlcSDr-Clickable_Starfield.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 92
+- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
 - 技术标签：星空、星云、行星与宇宙尺度、体素、网格遍历与离散空间、多 Pass 管线、反馈 Buffer 与时间累积、体素_网格遍历、键盘、纹理采样、体积渲染、依赖外部媒体
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1，texture 1；预览 视觉可预览
 
 **为什么读它**
 
-一个可点击的程序化星场/宇宙浏览 shader。它用缓冲保存相机状态和目标类型，支持从宇宙星系场点击进入星系，再点击恒星、云团或行星靠近；渲染端用分层坐标系和 voxel traversal 生成 galaxy field、star field 与可选行星。
+一个可点击的程序化星场/宇宙浏览 shader。它用缓冲保存相机状态和目标类型，支持从宇宙星系场点击进入星系，再点击恒星、云团或行星靠近；渲染端用分层坐标系和 voxel traversal 生成 galaxy field、star field 与可选行星。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-这是一个大型交互宇宙浏览器。Buffer A 保存相机和目标状态：saveConfig 把移动模式、目标类型、坐标系、相机位置、方向、目标位置等写进缓冲前几格。初始化时相机处在 universe 坐标；之后如果点击命中 galaxy/star/planet，就更新 ro_from、ro_to、rd_from、rd_to，让相机在 TRAVEL_DELAY 内飞向目标。 Image pass 负责真正绘制。它先读取配置，判断当前是在 universe 还是 galaxy 坐标系；renderGalaxyField 用 3D voxel traversal 在宇宙网格里找星系，renderStarField 在星系内部找恒星，renderPlanetField 可选地渲染行星。还包含 galaxy、supernova、intergalactic cloud 等体积/盘面函数。它的复杂度主要在尺度切换和点击导航，而不是单帧截图。
+这是一个大型交互宇宙浏览器。Buffer A 保存相机和目标状态：saveConfig 把移动模式、目标类型、坐标系、相机位置、方向、目标位置等写进缓冲前几格。初始化时相机处在 universe 坐标；之后如果点击命中 galaxy/star/planet，就更新 ro_from、ro_to、rd_from、rd_to，让相机在 TRAVEL_DELAY 内飞向目标。 Image pass 负责真正绘制。它先读取配置，判断当前是在 universe 还是 galaxy 坐标系；renderGalaxyField 用 3D voxel traversal 在宇宙网格里找星系，renderStarField 在星系内部找恒星，renderPlanetField 可选地渲染行星。还包含 galaxy、supernova、intergalactic cloud 等体积/盘面函数。它的复杂度主要在尺度切换和点击导航，而不是单帧截图。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/键盘、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
 
 **独特亮点**
 
@@ -1058,12 +1154,17 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 - 源码标注 CC BY-NC-SA 3.0，后续公开使用需要保留许可和非商业限制。
 - 代码量大且状态机复杂，作为训练/学习样本应拆成“状态缓冲”“星系渲染”“点击导航”几类单独笔记。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/键盘、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+
 ### #229 UI Test 5 / 科幻 HUD 组件实验 shader
 
 - 原站：https://www.shadertoy.com/view/Dsf3WH
 - 深读：[doc](../../../deep-generated/shaders/Dsf3WH-UI_Test_5.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：4 / 参考，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、SDF 基元、布尔组合与 Raymarching、曲线_线段距离、SDF_Raymarching、鼠标、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1101,6 +1202,7 @@ HUD 可以拆成许多小型 SDF UI 函数，再由 overlay 函数统一合成�
 - 深读：[doc](../../../deep-generated/shaders/3dl3RH-GRIS_Pause_Menu.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 教程，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_keyboard_pause_menu_restricted）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、2D SDF 图形、键盘、依赖外部媒体、依赖键盘_鼠标交互、仅视觉预览
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1；预览 视觉可预览
 
@@ -1110,7 +1212,7 @@ HUD 可以拆成许多小型 SDF UI 函数，再由 overlay 函数统一合成�
 
 **做法拆解**
 
-这是 Buffer A + Image 的键盘交互 UI shader。Buffer A 只使用一个像素保存状态：fragColor.x 是平滑后的当前位置，fragColor.y 是按键输入累计的目标速度/位置。它读取 keyboard texture 中的 LEFT/RIGHT/UP：左右键改变 y，上键把 y 清零，x += (y-x)*iTimeDelta*10 做平滑追随，最终 clamp 到 [-1,1]。 Image pass 完全用 2D SDF 画 UI。point()、circle()、dotted_circle()、dotted_line()、rings()、rings2() 生成点、圆、虚线圆、虚线线段和多重圆环。大量 rot(iTime * speed) 让不同轨道缓慢旋转。核心交互点 p3 的角度来自 Buffer A 的 texelFetch(iChannel0, ivec2(0),0).x * pi * 0.5，所以左右键会移动某个菜单光点。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| …
+这是 Buffer A + Image 的键盘交互 UI shader。Buffer A 只使用一个像素保存状态：fragColor.x 是平滑后的当前位置，fragColor.y 是按键输入累计的目标速度/位置。它读取 keyboard texture 中的 LEFT/RIGHT/UP：左右键改变 y，上键把 y 清零，x += (y-x)*iTimeDelta*10 做平滑追随，最终 clamp 到 [-1,1]。 Image pass 完全用 2D SDF 画 UI。point()、circle()、dotted_circle()、dotted_line()、rings()、rings2() 生成点、圆、虚线圆、虚线线段和多重圆环。大量 rot(iTime * speed) 让不同轨道缓慢旋转。核心交互点 p3 的角度来自 Buffer A 的 texelFetch(iChannel0, ivec2(0),0).x * pi * 0.5，所以左右键会移动某个菜单光点。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer Buffer A | 0:4dfGRr | | Buffer A | buffer | buffer_a.glsl | 1:keyboard /presets/tex00.jpg<br>0:buffer self-feedback | 0:4dXGR8 |
 
 **独特亮点**
 
@@ -1138,16 +1240,17 @@ HUD 可以拆成许多小型 SDF UI 函数，再由 overlay 函数统一合成�
 - 深读：[doc](../../../deep-generated/shaders/Mt2GWD-96-bit_8x12_Font.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 教程，优先级 92
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-96-bit 8x12 Font 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标…
+96-bit 8x12 Font 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 char、extract_bit、get_digit、mainImage、print_integer 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading。 - GLSL 行数：393 - GLSL 字节数：12153 - 主要函数名：char, extract_bit, get_digit, mainImage, print_integer, print_number, sprite, text - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 5 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading。 - GLSL 行数：393 - GLSL 字节数：12153 - 主要函数名：char, extract_bit, get_digit, mainImage, print_integer, print_number, sprite, text - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 5 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 char、extract_bit、get_digit、mainImage、print_integer、print_number 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1169,12 +1272,17 @@ HUD 可以拆成许多小型 SDF UI 函数，再由 overlay 函数统一合成�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000136-Mt2GWD-96-bit_8x12_Font/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 char、extract_bit、get_digit、mainImage、print_integer、print_number 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #772 UI Test 4 / 纯 GLSL 的科幻 HUD 组件库式 shader
 
 - 原站：https://www.shadertoy.com/view/7t3fzs
 - 深读：[doc](../../../deep-generated/shaders/7t3fzs-UI_Test_4.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：4 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sci_fi_ui_sound）
 - 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、抗锯齿、Hash_随机、体积渲染
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -1184,7 +1292,7 @@ HUD 可以拆成许多小型 SDF UI 函数，再由 overlay 函数统一合成�
 
 **做法拆解**
 
-Image pass 是一个 836 行的程序化 2D UI 绘制器。开头用 B()、Tri()、DF()、S() 等宏定义基础 SDF/抗锯齿工具；随后实现七段数码管字符 seg0..seg9() 和 drawFont()。中后段再组合出 barCode()、circleUI()、mainWave()、graph()、scifiUI()、triAnimatin()、randomDotLine()、slider()、bg() 等 UI 模块。 mainImage() 的逻辑是标准的 SDF 合成：先画背景网格，再分别计算 wave、中心圆环、小圆、图表、条码、滑杆和右侧面板的距离场，用 min() 合并形状，用 mix() 和 smoothstep() 把距离转换成白色线条。 Sound pass 只有 9 行：mainSound() 根据 time 和 samp 生成极低音量正弦信号，volume = 0.01。它更像 sound pass 管线测试，不参与 HUD 画面驱动。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|--…
+Image pass 是一个 836 行的程序化 2D UI 绘制器。开头用 B()、Tri()、DF()、S() 等宏定义基础 SDF/抗锯齿工具；随后实现七段数码管字符 seg0..seg9() 和 drawFont()。中后段再组合出 barCode()、circleUI()、mainWave()、graph()、scifiUI()、triAnimatin()、randomDotLine()、slider()、bg() 等 UI 模块。 mainImage() 的逻辑是标准的 SDF 合成：先画背景网格，再分别计算 wave、中心圆环、小圆、图表、条码、滑杆和右侧面板的距离场，用 min() 合并形状，用 mix() 和 smoothstep() 把距离转换成白色线条。 Sound pass 只有 9 行：mainSound() 根据 time 和 samp 生成极低音量正弦信号，volume = 0.01。它更像 sound pass 管线测试，不参与 HUD 画面驱动。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | | Sound | sound | sound.glsl | - | - |
 
 **独特亮点**
 
@@ -1212,6 +1320,7 @@ Image pass 是一个 836 行的程序化 2D UI 绘制器。开头用 B()、Tri()
 - 深读：[doc](../../../deep-generated/shaders/lsXGzf-Input_-_Keyboard.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 教程，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_keyboard_input_demo）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、键盘、纹理采样、依赖外部媒体、依赖键盘_鼠标交互、仅视觉预览、反馈 Buffer
 - Pass/Input：pass image 1；input keyboard 1；预览 视觉可预览
 
@@ -1249,16 +1358,17 @@ Image pass 是一个 836 行的程序化 2D UI 绘制器。开头用 B()、Tri()
 - 深读：[doc](../../../deep-generated/shaders/4cjBDc-Basic_Color_Picker.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 教程，优先级 92
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：坐标系统、时间驱动与调色、多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、2D SDF 图形、抗锯齿、Bloom_Glow
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
 
-Basic Color Picker 是一个以程序几何为核心的三维 shader。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、lighting / material shading、temporal feedback / accumulation、postprocess…
+Basic Color Picker 是一个以程序几何为核心的三维 shader。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、lighting / material shading、temporal feedback / accumulation、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 c2d_to_h、c2d_to_sv、hsv2rgb、mainImage、picker_do 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。 主要技术归类为：sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：159 - GLSL 字节数：6195 - 主要函数名：c2d_to_h, c2d_to_sv, hsv2rgb, mainImage, picker_do, picker_getRGB, piker_draw, sdBox - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 5 - ligh…
+代码结构初判为 self-feedback buffer + image，复杂度为 medium。 主要技术归类为：sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：159 - GLSL 字节数：6195 - 主要函数名：c2d_to_h, c2d_to_sv, hsv2rgb, mainImage, picker_do, picker_getRGB, piker_draw, sdBox - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 5 - lightingMentions: 3 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer /media/previz/buffer00.png | 0:4dfGRr | | Common | common | common.glsl | - | - | | Buffer A | buffer | buffer_a.glsl | 0:buffer /media/previz/bu…
 
 **独特亮点**
 
@@ -1280,12 +1390,17 @@ Basic Color Picker 是一个以程序几何为核心的三维 shader。代码结
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000116-4cjBDc-Basic_Color_Picker/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 c2d_to_h、c2d_to_sv、hsv2rgb、mainImage、picker_do、picker_getRGB 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/2D SDF 图形 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #125 Wythoff explorer / Wythoff 构造交互探索器
 
 - 原站：https://www.shadertoy.com/view/Md3yRB
 - 深读：[doc](../../../deep-generated/shaders/Md3yRB-Wythoff_explorer.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、键盘、鼠标、纹理采样、抗锯齿
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，texture 2，keyboard 1；预览 视觉可预览
 
@@ -1323,16 +1438,17 @@ Basic Color Picker 是一个以程序几何为核心的三维 shader。代码结
 - 深读：[doc](../../../deep-generated/shaders/XdtfzX-vt220_coding_at_night_edition.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：4 / 参考，优先级 91
+- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、曲线_线段距离、2D SDF 图形、鼠标、Bloom_Glow、CRT_Glitch_扫描线、反射_折射_Fresnel
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 1；预览 完整可预览
 
 **为什么读它**
 
-一个复古 VT220 夜间编码 shader。它先在缓冲里生成字符屏幕和动态内容，再在 Image pass 中把屏幕贴到弯曲 CRT 表面，并叠加外壳、反射、边缘和暗光，形成老式终端的实体感。
+一个复古 VT220 夜间编码 shader。它先在缓冲里生成字符屏幕和动态内容，再在 Image pass 中把屏幕贴到弯曲 CRT 表面，并叠加外壳、反射、边缘和暗光，形成老式终端的实体感。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-这是一个终端怀旧场景。Buffer B 负责生成屏幕内容：vt220Font、textLines 和 somePlasma 一类函数把字符、文本行和背景动态写到纹理里。Image pass 再把这张屏幕内容贴到一个曲面 CRT 表面上。 Image 里 CurvedSurface 和 crtCurve 负责屏幕弯曲，后续分层处理屏幕玻璃、边框、机身外壳、反光和 glow。它不是简单的 2D 文本 shader，而是先做终端内容，再通过几何/光学层把内容“装进”一台老显示器。
+这是一个终端怀旧场景。Buffer B 负责生成屏幕内容：vt220Font、textLines 和 somePlasma 一类函数把字符、文本行和背景动态写到纹理里。Image pass 再把这张屏幕内容贴到一个曲面 CRT 表面上。 Image 里 CurvedSurface 和 crtCurve 负责屏幕弯曲，后续分层处理屏幕玻璃、边框、机身外壳、反光和 glow。它不是简单的 2D 文本 shader，而是先做终端内容，再通过几何/光学层把内容“装进”一台老显示器。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/2D SDF 图形、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1354,12 +1470,17 @@ Basic Color Picker 是一个以程序几何为核心的三维 shader。代码结
 - 作品围绕固定终端构图，不是通用终端模拟器。
 - 字体和文本布局硬编码，扩展内容需要改 GLSL。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/2D SDF 图形、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果
 
 - 原站：https://www.shadertoy.com/view/WsG3D3
 - 深读：[doc](../../../deep-generated/shaders/WsG3D3-Futuristic_3D_circle.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 4；预览 完整可预览
 
@@ -1397,6 +1518,7 @@ Basic Color Picker 是一个以程序几何为核心的三维 shader。代码结
 - 深读：[doc](../../../deep-generated/shaders/4t3BWl-Inside_the_Matrix.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：体素、网格遍历与离散空间、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、体素_网格遍历、鼠标、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1434,6 +1556,7 @@ Basic Color Picker 是一个以程序几何为核心的三维 shader。代码结
 - 深读：[doc](../../../deep-generated/shaders/lsXSDn-Matrix_Rain_Shader.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_matrix_video_overlay）
 - 技术标签：纹理、Cubemap、视频与外部媒体、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、纹理采样、视频输入、Hash_随机、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input video 1；预览 完整可预览
 
@@ -1443,7 +1566,7 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **做法拆解**
 
-代码只有 Image pass，输入是视频 iChannel0。RAIN_SPEED 控制下落速度，DROP_SIZE 控制字符块尺度。rand(co) 是基于 dot-sin 的哈希，rchar(outer, inner, globalTime) 根据列、字符内部坐标和时间决定某个小格是否发亮。 主函数把屏幕分成纵向列。第一层雨通过 rx、mx 和 ry 计算列号、字符内部 x/y 与滚动位置，mod(ry,15.0) 决定是否落在字符单元内。col = max(mod(-y,24.0)-4.0,0.0)/20.0 让每列头部更亮，颜色从绿色过渡到白色。随后把 position.x += 0.05 再做第二层雨，形成错位叠加。 最后，数字雨强度乘以 length(texture(iChannel0,uv).rgb)，并额外叠加视频的绿色通道 0.22 * vec4(0., texture(...).g, 0., 1.)。因此背景视频越亮，数字雨越明显，人物剪影能影响雨幕密度。 Pass 结构： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| …
+代码只有 Image pass，输入是视频 iChannel0。RAIN_SPEED 控制下落速度，DROP_SIZE 控制字符块尺度。rand(co) 是基于 dot-sin 的哈希，rchar(outer, inner, globalTime) 根据列、字符内部坐标和时间决定某个小格是否发亮。 主函数把屏幕分成纵向列。第一层雨通过 rx、mx 和 ry 计算列号、字符内部 x/y 与滚动位置，mod(ry,15.0) 决定是否落在字符单元内。col = max(mod(-y,24.0)-4.0,0.0)/20.0 让每列头部更亮，颜色从绿色过渡到白色。随后把 position.x += 0.05 再做第二层雨，形成错位叠加。 最后，数字雨强度乘以 length(texture(iChannel0,uv).rgb)，并额外叠加视频的绿色通道 0.22 * vec4(0., texture(...).g, 0., 1.)。因此背景视频越亮，数字雨越明显，人物剪影能影响雨幕密度。 Pass 结构： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0: video e81e...303.webm | - |
 
 **独特亮点**
 
@@ -1471,16 +1594,17 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 - 深读：[doc](../../../deep-generated/shaders/dsGXDt-Easy_Text_in_Shaders.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 教程，优先级 91
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：纹理、Cubemap、视频与外部媒体、读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass common 1，image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Easy Text in Shaders 是一个文字、UI 或交互游戏类 shader。代码结构属于 image + common，主要技术线索包括 lighting / material shading、audio / sound reactive、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适…
+Easy Text in Shaders 是一个文字、UI 或交互游戏类 shader。代码结构属于 image + common，主要技术线索包括 lighting / material shading、audio / sound reactive、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 _char、_decimal、func_name、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 image + common，复杂度为 medium。 主要技术归类为：lighting-materials: lighting / material shading；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：349 - GLSL 字节数：10257 - 主要函数名：_char, _decimal, func_name, mainImage - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture…
+代码结构初判为 image + common，复杂度为 medium。 主要技术归类为：lighting-materials: lighting / material shading；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：349 - GLSL 字节数：10257 - 主要函数名：_char, _decimal, func_name, mainImage - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b9097488b31560.png | 0:4dfGRr | | Common | common | common.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 _char、_decimal、func_name、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1502,12 +1626,17 @@ Easy Text in Shaders 是一个文字、UI 或交互游戏类 shader。代码结�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000113-dsGXDt-Easy_Text_in_Shaders/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 _char、_decimal、func_name、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #291 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh...
 
 - 原站：https://www.shadertoy.com/view/XsVcDy
 - 深读：[doc](../../../deep-generated/shaders/XsVcDy-glyphspinner.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：4 / 参考，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、2D SDF 图形、鼠标、纹理采样、Blur_Gaussian_Bokeh、可完整预览
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
@@ -1545,6 +1674,7 @@ Easy Text in Shaders 是一个文字、UI 或交互游戏类 shader。代码结�
 - 深读：[doc](../../../deep-generated/shaders/4sfGRH-TextCandy.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、火焰、极光、闪电、等离子与能量线、法线、阴影、AO 与基础光照、SDF_Raymarching、Domain Warping、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1581,16 +1711,17 @@ Easy Text in Shaders 是一个文字、UI 或交互游戏类 shader。代码结�
 - 深读：[doc](../../../deep-generated/shaders/lssGDj-Ascii_Art.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 教程，优先级 90
+- 整理质量：生成记录，待确认深度（reviewed_code_local_preview_issue）
 - 技术标签：纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、鼠标、视频输入、可完整预览、依赖外部媒体、依赖键盘_鼠标交互、本地预览异常待排查
 - Pass/Input：pass image 1；input video 1；预览 完整可预览
 
 **为什么读它**
 
-一个经典 bitmap-to-ASCII shader。它把输入视频按 8 像素块降采样，根据灰度选择整数编码的 5x5 字符，再用字符 mask 决定输出彩色或黑白像素。
+一个经典 bitmap-to-ASCII shader。它把输入视频按 8 像素块降采样，根据灰度选择整数编码的 5x5 字符，再用字符 mask 决定输出彩色或黑白像素。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-单 Image pass。character(n, p) 把一个整数 n 当作 5x5 字符位图，先把局部坐标量化到 0..4，再通过 bit shift 测某一位是否为 1。这样一个字符只需一个整数常量。 主函数按 8 像素块采样输入视频：floor(pix/8.0)*8.0/iResolution.xy 让同一字符块使用同一个源颜色。灰度用标准近似权重 0.3R + 0.59G + 0.11B，再通过阈值选择 :、*、o、&、8、@、# 等有限字符。源码里还保留了更完整的 A-Z/0-9 字符表阈值，但被注释掉。 局部字符坐标 mod(pix/4.0, 2.0)-1.0 决定当前像素在字形内部的位置。鼠标按下时输出黑白字符，不按时输出源颜色乘以字符 mask，形成彩色 ASCII。
+单 Image pass。character(n, p) 把一个整数 n 当作 5x5 字符位图，先把局部坐标量化到 0..4，再通过 bit shift 测某一位是否为 1。这样一个字符只需一个整数常量。 主函数按 8 像素块采样输入视频：floor(pix/8.0)*8.0/iResolution.xy 让同一字符块使用同一个源颜色。灰度用标准近似权重 0.3R + 0.59G + 0.11B，再通过阈值选择 :、*、o、&、8、@、# 等有限字符。源码里还保留了更完整的 A-Z/0-9 字符表阈值，但被注释掉。 局部字符坐标 mod(pix/4.0, 2.0)-1.0 决定当前像素在字形内部的位置。鼠标按下时输出黑白字符，不按时输出源颜色乘以字符 mask，形成彩色 ASCII。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/鼠标、技术实现/音视频与输入/视频输入、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1612,22 +1743,27 @@ Easy Text in Shaders 是一个文字、UI 或交互游戏类 shader。代码结�
 - 字符块大小和灰度阈值都是固定值，不同分辨率或字体需要重调。
 - 有限字符集会保留强风格，但亮度层级比完整字符集少。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/音视频与输入/鼠标、技术实现/音视频与输入/视频输入、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #890 Shadertext proportional spacing / 文字、UI 或交互游戏类 shader
 
 - 原站：https://www.shadertoy.com/view/4s3XDn
 - 深读：[doc](../../../deep-generated/shaders/4s3XDn-Shadertext_proportional_spacing.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 参考，优先级 90
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：2D 形状函数、mask 与抗锯齿、SDF 基元、布尔组合与 Raymarching、读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、抗锯齿、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Shadertext proportional spacing 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适…
+Shadertext proportional spacing 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 AA、BB、CC、DD、EE 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm。 - GLSL 行数：770 - GLSL 字节数：22358 - 主要函数名：AA, BB, CC, DD, EE, FF, GG, HH, II, JJ, KK, LL, MM, NN, OO, PP, QQ, RR, SS, TT, UU, VV, WW, XX, YY, ZZ, _00, _11, _22, _33, _44, _55, _66, _77, _88, _99, _i, _j, _l, _o, _u, aa, aa_old, aadd, and, bb, cc, clc - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 2 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivat…
+代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm。 - GLSL 行数：770 - GLSL 字节数：22358 - 主要函数名：AA, BB, CC, DD, EE, FF, GG, HH, II, JJ, KK, LL, MM, NN, OO, PP, QQ, RR, SS, TT, UU, VV, WW, XX, YY, ZZ, _00, _11, _22, _33, _44, _55, _66, _77, _88, _99, _i, _j, _l, _o, _u, aa, aa_old, aadd, and, bb, cc, clc - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 2 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 AA、BB、CC、DD、EE、FF 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/抗锯齿、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1649,22 +1785,27 @@ Shadertext proportional spacing 是一个文字、UI 或交互游戏类 shader�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000122-4s3XDn-Shadertext_proportional_spacing/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 AA、BB、CC、DD、EE、FF 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/抗锯齿、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #986 Numbers / 程序化水体或海面效果
 
 - 原站：https://www.shadertoy.com/view/4sf3RN
 - 深读：[doc](../../../deep-generated/shaders/4sf3RN-Numbers.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 教程，优先级 90
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：2D 形状函数、mask 与抗锯齿、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、SDF_Raymarching、鼠标、Value_Perlin_Simplex 噪声、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Numbers 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Numbers 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 GetCurve、GetCurveDeriv、InRect、PrintValue、SampleDigit 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：basic-fragment-shader: 基础片元着色。 - GLSL 行数：320 - GLSL 字节数：9675 - 主要函数名：GetCurve, GetCurveDeriv, InRect, PrintValue, SampleDigit, mainImage - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | | image | image.glsl | - | - |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：basic-fragment-shader: 基础片元着色。 - GLSL 行数：320 - GLSL 字节数：9675 - 主要函数名：GetCurve, GetCurveDeriv, InRect, PrintValue, SampleDigit, mainImage - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 GetCurve、GetCurveDeriv、InRect、PrintValue、SampleDigit、mainImage 的职责；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1686,22 +1827,27 @@ Numbers 是一个程序化水体或海面效果。代码结构属于 single imag
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000114-4sf3RN-Numbers/thumbnail.png
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 GetCurve、GetCurveDeriv、InRect、PrintValue、SampleDigit、mainImage 的职责；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #994 Sprite Sheet" Text Rendering / "Sprite Sheet" Text Rendering 是...
 
 - 原站：https://www.shadertoy.com/view/XtfyRS
 - 深读：[doc](../../../deep-generated/shaders/XtfyRS-_Sprite_Sheet_Text_Rendering.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 教程，优先级 90
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：纹理、Cubemap、视频与外部媒体、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、2D SDF 图形、音乐 FFT、纹理采样、视频输入、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-"Sprite Sheet" Text Rendering 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目…
+"Sprite Sheet" Text Rendering 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 GlyphSDF、Text、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：sdf-distance-field: SDF / distance field；texture-sampling: texture / media sampling。 - GLSL 行数：62 - GLSL 字节数：4903 - 主要函数名：GlyphSDF, Text, mainImage - bufferReads: 0 - textureSamples: 1 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 2 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8…
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：sdf-distance-field: SDF / distance field；texture-sampling: texture / media sampling。 - GLSL 行数：62 - GLSL 字节数：4903 - 主要函数名：GlyphSDF, Text, mainImage - bufferReads: 0 - textureSamples: 1 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 2 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b9097488b31560.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 GlyphSDF、Text、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/2D SDF 图形、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1723,12 +1869,17 @@ Numbers 是一个程序化水体或海面效果。代码结构属于 single imag
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000114-XtfyRS-_Sprite_Sheet_Text_Rendering/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 GlyphSDF、Text、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/2D SDF 图形、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #154 Interactive thinks / 带内置滑杆的交互式体积噪声 shader
 
 - 原站：https://www.shadertoy.com/view/Xt3SR4
 - 深读：[doc](../../../deep-generated/shaders/Xt3SR4-Interactive_thinks.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：4 / 参考，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、鼠标、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
@@ -1766,6 +1917,7 @@ Buffer A 负责 slider 管理。SLIDER_init 从上一帧第一个像素读取四
 - 深读：[doc](../../../deep-generated/shaders/lss3WS-Relentless.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 核心，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、火焰、极光、闪电、等离子与能量线、解析几何求交、SDF_Raymarching、2D SDF 图形、Value_Perlin_Simplex 噪声、Voronoi_Cellular、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1775,7 +1927,7 @@ Buffer A 负责 slider 管理。SLIDER_init 从上一帧第一个像素读取四
 
 **做法拆解**
 
-这是 single image pass 的程序化 sci-fi visual。它不是 raymarching SDF 场景，而是大量 ray-plane intersection + 2D 图形距离函数叠出的透视地面、门形环、条带和飞行光效。 关键路径： - intersect(o,d,c,u,v) 是来自 iq 思路的 ray-plane intersection，后续所有地面层、门、飞行条带都先与不同平面求交，再在平面坐标里画图形。 - voronoi() 生成地面细胞结构；main loop 对多层水平平面采样 Voronoi，远处层数叠加出红色线框网格和地面城市纹理。 - circles() 使用一组 A2V() 方向向量和 box() 距离函数画出门形/圆环片段，是右侧白色巨大符号的来源。 - box() 是 2D 圆角矩形距离，用来画掠过画面的光条、飞行物和界面形状。 - noise31()、fbm11()、shake 给相机 forward vector 和 camera position 增加抖动，强化高速感。 - shade1() 把 2D signed distance 转成亮度，再通过多处 pow、…
+这是 single image pass 的程序化 sci-fi visual。它不是 raymarching SDF 场景，而是大量 ray-plane intersection + 2D 图形距离函数叠出的透视地面、门形环、条带和飞行光效。 关键路径： - intersect(o,d,c,u,v) 是来自 iq 思路的 ray-plane intersection，后续所有地面层、门、飞行条带都先与不同平面求交，再在平面坐标里画图形。 - voronoi() 生成地面细胞结构；main loop 对多层水平平面采样 Voronoi，远处层数叠加出红色线框网格和地面城市纹理。 - circles() 使用一组 A2V() 方向向量和 box() 距离函数画出门形/圆环片段，是右侧白色巨大符号的来源。 - box() 是 2D 圆角矩形距离，用来画掠过画面的光条、飞行物和界面形状。 - noise31()、fbm11()、shake 给相机 forward vector 和 camera position 增加抖动，强化高速感。 - shade1() 把 2D signed distance 转成亮度，再通过多处 pow、smoothstep、clamp 形成过曝边缘。 这个样本适合学习“2D SDF 图形 + 透视平面求交”如何做出 3D 感游戏概念画。它的重点不是物理光照，而是把平面图形组织成高速空间。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl |…
 
 **独特亮点**
 
@@ -1803,16 +1955,17 @@ Buffer A 负责 slider 管理。SLIDER_init 从上一帧第一个像素读取四
 - 深读：[doc](../../../deep-generated/shaders/Mss3zH-Input_-_Mouse.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 教程，优先级 89
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、鼠标、Value_Perlin_Simplex 噪声、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Input - Mouse 是一个Input - Mouse 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 audio / sound reactive。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Input - Mouse 是一个Input - Mouse 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 audio / sound reactive。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 distanceToSegment、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：audio-reactive: audio / sound reactive。 - GLSL 行数：58 - GLSL 字节数：1853 - 主要函数名：distanceToSegment, mainImage - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：audio-reactive: audio / sound reactive。 - GLSL 行数：58 - GLSL 字节数：1853 - 主要函数名：distanceToSegment, mainImage - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 distanceToSegment、mainImage 的职责；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1834,22 +1987,27 @@ Input - Mouse 是一个Input - Mouse 相关的程序视觉效果。代码结构�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000129-Mss3zH-Input_-_Mouse/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 distanceToSegment、mainImage 的职责；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #886 Pangram / 文字、UI 或交互游戏类 shader
 
 - 原站：https://www.shadertoy.com/view/XdXGRB
 - 深读：[doc](../../../deep-generated/shaders/XdXGRB-Pangram.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 教程，优先级 89
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：2D 形状函数、mask 与抗锯齿、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Pangram 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Pangram 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 _、grid、mainImage、minimum_distance、newline 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：basic-fragment-shader: 基础片元着色。 - GLSL 行数：188 - GLSL 字节数：6735 - 主要函数名：_, grid, mainImage, minimum_distance, newline, r, t, textColor - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：basic-fragment-shader: 基础片元着色。 - GLSL 行数：188 - GLSL 字节数：6735 - 主要函数名：_, grid, mainImage, minimum_distance, newline, r, t, textColor - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 _、grid、mainImage、minimum_distance、newline、r 的职责；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1871,12 +2029,17 @@ Pangram 是一个文字、UI 或交互游戏类 shader。代码结构属于 sing
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000122-XdXGRB-Pangram/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 _、grid、mainImage、minimum_distance、newline、r 的职责；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #71 Bricks Game / 完整的 Shadertoy 打砖块游戏
 
 - 原站：https://www.shadertoy.com/view/MddGzf
 - 深读：[doc](../../../deep-generated/shaders/MddGzf-Bricks_Game.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、2D SDF 图形、键盘、鼠标、音乐 FFT、Bloom_Glow
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1，musicstream 1；预览 媒体缺失
 
@@ -1914,6 +2077,7 @@ Shadertoy 没有普通内存，但可以用小尺寸 buffer 纹理当游戏状�
 - 深读：[doc](../../../deep-generated/shaders/4s2SRt-Oblivion_radar.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 核心，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、CRT_Glitch_扫描线、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1951,6 +2115,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 - 深读：[doc](../../../deep-generated/shaders/3tBGRm-UI_noise_halo.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 核心，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、火焰、极光、闪电、等离子与能量线、曲线_线段距离、Bloom_Glow、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1988,6 +2153,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 - 深读：[doc](../../../deep-generated/shaders/ldlSzX-synthetic_aperture.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 参考，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、键盘、鼠标、Hash_随机、依赖外部媒体、依赖键盘_鼠标交互、仅视觉预览
 - Pass/Input：pass image 1；input keyboard 1；预览 视觉可预览
 
@@ -2025,6 +2191,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 - 深读：[doc](../../../deep-generated/shaders/lljSDy-quadtree_3.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 教程，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、视频输入、可完整预览、依赖 Volume 资源
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2061,6 +2228,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 - 深读：[doc](../../../deep-generated/shaders/llcyD2-A_quine.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 案例，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2097,6 +2265,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 - 深读：[doc](../../../deep-generated/shaders/sd3czM-The_Typist.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 案例，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_typist_bokeh_font_texture）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、纹理、Cubemap、视频与外部媒体、性能、压缩表达、Code Golf 与 Demoscene 技巧、纹理采样、Blur_Gaussian_Bokeh、色散_RGB Shift、色调映射、Hash_随机
 - Pass/Input：pass common 1，image 1；input texture 2；预览 完整可预览
 
@@ -2106,7 +2275,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **做法拆解**
 
-实际效果在单 Image pass 中完成。Common 里保留了旧版两 pass 写法，但当前主要代码是一个紧凑的一页版本。输入 0 是字体纹理，输入 1 是蓝噪声/随机纹理。 Image pass 用宏 T 采样字体纹理。主循环从 i=1. 开始，以 i += 1./i 递增，形成约两百多次采样；每次用旋转矩阵更新 bokeh 偏移 b，相当于围绕像素做一圈近似随机的散景采样。坐标经过透视、旋转、滚动和随机字符偏移后，从 font texture 中取字符形状。 色彩部分同时做 chromatic aberration 和 LCD 子像素调制：RGB 通道采样位置略有偏移，并叠加 sin 条纹，最后用幂次和 gamma 压出高亮彩色字符。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Common | common | common.glsl | archived older implementation notes | - | | Image | image | image.glsl | 0:texture f…
+实际效果在单 Image pass 中完成。Common 里保留了旧版两 pass 写法，但当前主要代码是一个紧凑的一页版本。输入 0 是字体纹理，输入 1 是蓝噪声/随机纹理。 Image pass 用宏 T 采样字体纹理。主循环从 i=1. 开始，以 i += 1./i 递增，形成约两百多次采样；每次用旋转矩阵更新 bokeh 偏移 b，相当于围绕像素做一圈近似随机的散景采样。坐标经过透视、旋转、滚动和随机字符偏移后，从 font texture 中取字符形状。 色彩部分同时做 chromatic aberration 和 LCD 子像素调制：RGB 通道采样位置略有偏移，并叠加 sin 条纹，最后用幂次和 gamma 压出高亮彩色字符。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Common | common | common.glsl | archived older implementation notes | - | | Image | image | image.glsl | 0:texture font atlas; 1:texture blue/noise texture | 0:4dfGRr |
 
 **独特亮点**
 
@@ -2134,16 +2303,17 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 - 深读：[doc](../../../deep-generated/shaders/MsXSRn-runes.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 案例，优先级 88
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Bloom_Glow、色调映射
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
 **为什么读它**
 
-runes 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、postprocess / screen filter、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效…
+runes 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、postprocess / screen filter、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 Rune、ThickLine、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：87 - GLSL 字节数：3642 - 主要函数名：Rune, ThickLine, mainImage - bufferReads: 0 - textureSamples: 4 - loops: 1 - noiseMentions: 3 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 3 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 1:texture /media/a/9…
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：87 - GLSL 字节数：3642 - 主要函数名：Rune, ThickLine, mainImage - bufferReads: 0 - textureSamples: 4 - loops: 1 - noiseMentions: 3 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 3 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 1:texture /media/a/95b90082f799f48677b4f206d856ad572f1d178c676269eac6347631d4447258.jpg<br>0:texture /media/a/3083c722c0c738cad0f468383167a0d246f91af2bfa373e9c5c094fb8c8413e0.png | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 Rune、ThickLine、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地…
 
 **独特亮点**
 
@@ -2165,22 +2335,27 @@ runes 是一个文字、UI 或交互游戏类 shader。代码结构属于 single
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000130-MsXSRn-runes/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 Rune、ThickLine、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #817 Input - Time / 以程序几何为核心的三维 shader
 
 - 原站：https://www.shadertoy.com/view/lsXGz8
 - 深读：[doc](../../../deep-generated/shaders/lsXGz8-Input_-_Time.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 教程，优先级 88
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：2D 形状函数、mask 与抗锯齿、读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Input - Time 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm、audio / sound reactive。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识…
+Input - Time 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm、audio / sound reactive。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 hash3、line、mainImage、sdLine 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；audio-reactive: audio / sound reactive。 - GLSL 行数：104 - GLSL 字节数：3892 - 主要函数名：hash3, line, mainImage, sdLine - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 2 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；audio-reactive: audio / sound reactive。 - GLSL 行数：104 - GLSL 字节数：3892 - 主要函数名：hash3, line, mainImage, sdLine - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 2 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 hash3、line、mainImage、sdLine 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -2202,22 +2377,27 @@ Input - Time 是一个以程序几何为核心的三维 shader。代码结构属
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000129-lsXGz8-Input_-_Time/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 hash3、line、mainImage、sdLine 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #948 font morph / 文字、UI 或交互游戏类 shader
 
 - 原站：https://www.shadertoy.com/view/ltcXzs
 - 深读：[doc](../../../deep-generated/shaders/ltcXzs-font_morph.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 案例，优先级 85
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-font morph 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+font morph 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 char、mainImage、pInt 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：sdf-distance-field: SDF / distance field；texture-sampling: texture / media sampling。 - GLSL 行数：57 - GLSL 字节数：1911 - 主要函数名：char, mainImage, pInt - bufferReads: 0 - textureSamples: 2 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 1 - lightingMentions: 0 - derivativeMentions: 2 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b909…
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：sdf-distance-field: SDF / distance field；texture-sampling: texture / media sampling。 - GLSL 行数：57 - GLSL 字节数：1911 - 主要函数名：char, mainImage, pInt - bufferReads: 0 - textureSamples: 2 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 1 - lightingMentions: 0 - derivativeMentions: 2 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b9097488b31560.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 char、mainImage、pInt 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -2239,22 +2419,27 @@ font morph 是一个文字、UI 或交互游戏类 shader。代码结构属于 s
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000117-ltcXzs-font_morph/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 char、mainImage、pInt 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #903 Digital Rain / 文字、UI 或交互游戏类 shader
 
 - 原站：https://www.shadertoy.com/view/ldccW4
 - 深读：[doc](../../../deep-generated/shaders/ldccW4-Digital_Rain.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 案例，优先级 84
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：纹理、Cubemap、视频与外部媒体、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
 **为什么读它**
 
-Digital Rain 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Digital Rain 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage、rain、text 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：texture-sampling: texture / media sampling。 - GLSL 行数：30 - GLSL 字节数：925 - 主要函数名：mainImage, rain, text - bufferReads: 0 - textureSamples: 2 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 1:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png<br>0:texture /media/a/08b42…
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：texture-sampling: texture / media sampling。 - GLSL 行数：30 - GLSL 字节数：925 - 主要函数名：mainImage, rain, text - bufferReads: 0 - textureSamples: 2 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 1:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png<br>0:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b9097488b31560.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、rain、text 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -2276,22 +2461,27 @@ Digital Rain 是一个文字、UI 或交互游戏类 shader。代码结构属于
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000121-ldccW4-Digital_Rain/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、rain、text 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #955 Decodering / 文字、UI 或交互游戏类 shader
 
 - 原站：https://www.shadertoy.com/view/cdKBWG
 - 深读：[doc](../../../deep-generated/shaders/cdKBWG-Decodering.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 案例，优先级 84
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：纹理、Cubemap、视频与外部媒体、Hash、随机、噪声与 fBM、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Decodering 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Decodering 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 hash11、hash22、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：texture-sampling: texture / media sampling。 - GLSL 行数：81 - GLSL 字节数：1830 - 主要函数名：hash11, hash22, mainImage - bufferReads: 0 - textureSamples: 1 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b9097488b31560.png | 0:4dfGRr |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：texture-sampling: texture / media sampling。 - GLSL 行数：81 - GLSL 字节数：1830 - 主要函数名：hash11, hash22, mainImage - bufferReads: 0 - textureSamples: 1 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b9097488b31560.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 hash11、hash22、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -2312,3 +2502,7 @@ Decodering 是一个文字、UI 或交互游戏类 shader。代码结构属于 s
 - 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000116-cdKBWG-Decodering/thumbnail.jpg
+
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 hash11、hash22、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。

@@ -9,6 +9,9 @@ interface KnowledgeRecord {
   author: string;
   source_url: string;
   document_path: string;
+  render_available?: boolean;
+  source_available?: boolean;
+  source_files?: string[];
   likes: number | null;
   views?: number;
   topics: string[];
@@ -330,7 +333,7 @@ async function main(): Promise<void> {
   for (const file of teachingFiles) {
     await writeText(resolve(repoRoot, file.path), file.content);
   }
-  await writeJson(outTeachingManifestPath, buildTeachingManualManifest(taxonomy, learningMap, teachingFiles));
+  await writeJson(outTeachingManifestPath, buildTeachingManualManifest(taxonomy, learningMap, teachingFiles, knowledgeById));
   await writeText(outProgressPath, renderProgress(taxonomy, learningMap));
 
   console.log(`[learning:build] classified=${learningRecords.length} reviewed=${learningMap.reviewed_count}`);
@@ -482,7 +485,7 @@ function inferPriority(record: KnowledgeRecord, role: LearningRole, difficulty: 
     capstone: 16,
   };
   const previewBoost = record.preview_capability === 'complete' ? 6 : 0;
-  const deepBoost = record.deep_status === 'reviewed_visual_and_code' ? 6 : 0;
+  const deepBoost = isDeepReviewedKnowledgeRecord(record) ? 6 : 0;
   const difficultyPenalty = Math.max(0, difficulty - 3) * 2;
   return Math.round(clamp(32 + likes + roleBoost[role] + previewBoost + deepBoost + Math.min(10, scoreValue / 8) - difficultyPenalty, 1, 100));
 }
@@ -650,9 +653,10 @@ function renderTeachingManualFiles(
     '## 阅读顺序',
     '',
     '1. 先读 [技术分布总览](00-technical-distribution.md)，建立全局地图。',
-    '2. 进入对应学习阶段，按章节看“技术簇与合并阅读”。',
-    '3. 每个 shader 先看“做法拆解”和“独特亮点”，再打开深读原文和 GLSL 源码。',
-    '4. 做练习时不要孤立看一个 shader，要顺着“对照阅读”比较同类实现。',
+    '2. 再看 [整理质量与补写路线](01-curation-quality.md)，优先读已深读样本，知道哪些草稿需要后续补写。',
+    '3. 进入对应学习阶段，按章节看“导学路线”和“技术簇与合并阅读”。',
+    '4. 每个 shader 先看“做法拆解”和“独特亮点”，再打开深读原文和 GLSL 源码。',
+    '5. 做练习时不要孤立看一个 shader，要顺着“对照阅读”比较同类实现。',
     '',
     '## 分阶段目录',
     '',
@@ -680,6 +684,11 @@ function renderTeachingManualFiles(
     content: renderTechnicalDistribution(taxonomy, map),
   });
 
+  files.push({
+    path: repoRelative(resolve(outTeachingDir, '01-curation-quality.md')),
+    content: renderCurationQualityReport(taxonomy, map, knowledgeById),
+  });
+
   for (const ref of chapterRefs) {
     const records = [...(byChapter.get(ref.chapterPath) ?? [])].sort((a, b) => b.priority - a.priority || a.difficulty - b.difficulty || a.sequence - b.sequence);
     files.push({
@@ -695,7 +704,9 @@ function buildTeachingManualManifest(
   taxonomy: LearningTaxonomy,
   map: LearningMapFile,
   files: BookFile[],
+  knowledgeById: Map<string, KnowledgeRecord>,
 ): unknown {
+  const quality = manualQualitySummary(map.records, knowledgeById);
   return {
     schema_version: 1,
     generated_at: map.generated_at,
@@ -711,7 +722,9 @@ function buildTeachingManualManifest(
       chapters: taxonomy.stages.reduce((sum, stage) => sum + stage.chapters.length, 0),
       files: files.length,
     },
+    quality,
     entry: 'curation/knowledge/teaching-manual/README.md',
+    quality_report: 'curation/knowledge/teaching-manual/01-curation-quality.md',
     technical_distribution: 'curation/knowledge/teaching-manual/00-technical-distribution.md',
     files: files.map((file) => ({
       path: file.path,
@@ -752,6 +765,73 @@ function renderTechnicalDistribution(taxonomy: LearningTaxonomy, map: LearningMa
   return lines.join('\n');
 }
 
+function renderCurationQualityReport(
+  taxonomy: LearningTaxonomy,
+  map: LearningMapFile,
+  knowledgeById: Map<string, KnowledgeRecord>,
+): string {
+  const quality = manualQualitySummary(map.records, knowledgeById);
+  const lines = [
+    '# 整理质量与补写路线',
+    '',
+    '[返回教学手册](README.md)',
+    '',
+    '这页用于区分“已经可以直接作为教学案例阅读”的深读样本，以及“已经进入索引、但还需要截图和源码关键路径复核”的结构化草稿。手册会持续收纳两者：深读样本负责教学深度，草稿样本负责覆盖完整技术分布和后续补写队列。',
+    '',
+    '## 全量质量概况',
+    '',
+    `- Shader 总数：${quality.total}`,
+    `- 已深读可直接学习：${quality.deep_reviewed}`,
+    `- 结构化草稿待补写：${quality.structured_draft}`,
+    `- 其他生成/未知状态：${quality.generated_or_unknown}`,
+    `- 有本地源码：${quality.source_available}`,
+    `- 有本地渲染样张：${quality.render_available}`,
+    `- 完整可预览：${quality.complete_preview}`,
+    '',
+    '## 按阶段看质量',
+    '',
+    '| 阶段 | 总数 | 已深读 | 草稿 | 完整可预览 | 下一步补写方向 |',
+    '|---|---:|---:|---:|---:|---|',
+  ];
+
+  for (const stage of taxonomy.stages) {
+    const records = map.records.filter((record) => record.primary_stage === stage.id);
+    const stats = qualityStatsForRecords(records, knowledgeById);
+    lines.push(
+      `| ${escapeCell(stage.title)} | ${records.length} | ${stats.deepReviewed} | ${stats.structuredDraft} | ${stats.completePreview} | ${escapeCell(nextDeepeningHint(records, knowledgeById))} |`,
+    );
+  }
+
+  lines.push('', '## 按章节看质量', '', '| 章节 | 总数 | 已深读 | 草稿 | 完整可预览 | 优先补写样本 |', '|---|---:|---:|---:|---:|---|');
+  for (const ref of flattenChapterRefs(taxonomy)) {
+    const records = map.records
+      .filter((record) => record.primary_chapter === ref.chapterPath)
+      .sort((a, b) => b.priority - a.priority || a.sequence - b.sequence);
+    const stats = qualityStatsForRecords(records, knowledgeById);
+    const draft = records.find((record) => !isDeepReviewedKnowledgeRecord(knowledgeById.get(record.id)));
+    lines.push(
+      `| ${escapeCell(`${ref.stage.title}/${ref.chapter.title}`)} | ${records.length} | ${stats.deepReviewed} | ${stats.structuredDraft} | ${stats.completePreview} | ${draft ? manualRecordLink(draft) : '已无高优先草稿'} |`,
+    );
+  }
+
+  const nextDrafts = map.records
+    .filter((record) => !isDeepReviewedKnowledgeRecord(knowledgeById.get(record.id)))
+    .sort((a, b) => b.priority - a.priority || b.difficulty - a.difficulty || a.sequence - b.sequence)
+    .slice(0, 120);
+
+  lines.push(
+    '',
+    '## 下一批优先补写',
+    '',
+    '这些条目已经有分类、源码摘要和 pass 信息，但要达到“教学案例”质量，还需要补充截图判断、核心函数路径、独特亮点和改写边界。',
+    '',
+    renderQualityRecordTable(nextDrafts, knowledgeById, 120, 2),
+    '',
+  );
+
+  return lines.join('\n');
+}
+
 function renderChapterTeachingManual(
   ref: ChapterRef,
   records: LearningRecord[],
@@ -782,12 +862,17 @@ function renderChapterTeachingManual(
     '',
     readingAdviceFor(ref.chapterPath),
     '',
+    '## 导学路线',
+    '',
+    renderChapterStudyRoute(ref, chapterRecords, knowledgeById),
+    '',
     '## 本章技术分布',
     '',
     `- Shader 数量：${chapterRecords.length}`,
     `- 难度范围：${difficultyRange(chapterRecords)}`,
     `- 角色结构：${inlineCounts(chapterRecords.map((record) => roleLabelForManual(record.role)))}`,
     `- 预览能力：${inlineCounts(chapterRecords.map((record) => previewLabelForManual(record, knowledgeById)))}`,
+    `- 整理质量：${manualQualityInline(chapterRecords, knowledgeById)}`,
     '',
     '高频辅助技术：',
     '',
@@ -804,7 +889,7 @@ function renderChapterTeachingManual(
   for (const cluster of clustersToRender) {
     const representatives = cluster.records.slice(0, 6);
     lines.push(`### ${cluster.label}（${cluster.records.length}）`, '');
-    lines.push(`共同技术：${clusterCommonPoint(cluster, ref.chapter)}`, '');
+    lines.push(`合并读法：${clusterCommonPoint(cluster, ref.chapter)}`, '');
     lines.push('| 代表 Shader | 难度 | 角色 | 差异看点 |');
     lines.push('|---|---:|---|---|');
     for (const record of representatives) {
@@ -836,20 +921,21 @@ function renderManualRecord(
     `- 深读：${docLink(record, 3)}`,
     `- 学习位置：${ref.stage.title} / ${ref.chapter.title}`,
     `- 难度与角色：${record.difficulty} / ${roleLabelForManual(record.role)}，优先级 ${record.priority}`,
+    `- 整理质量：${recordQualityLabel(source)}`,
     `- 技术标签：${manualTags(record)}`,
     `- Pass/Input：${source ? passInputSummary(source) : '无记录'}`,
     '',
     '**为什么读它**',
     '',
-    compact(record.why_learn, 420),
+    whyLearnForManual(record, source),
     '',
     '**做法拆解**',
     '',
-    compact(firstNonEmpty(source?.code_understanding, source?.rewritten_summary, record.evidence.summary_excerpt), 520),
+    implementationForManual(record, source),
     '',
     '**独特亮点**',
     '',
-    uniqueHighlight(record, source, 420),
+    uniqueHighlight(record, source, 480),
     '',
     '**学习动作**',
     '',
@@ -862,6 +948,10 @@ function renderManualRecord(
 
   if (source?.limitations?.length) {
     sections.push('', '**边界与注意**', '', source.limitations.slice(0, 3).map((item) => `- ${item}`).join('\n'));
+  }
+
+  if (source && !isDeepReviewedKnowledgeRecord(source)) {
+    sections.push('', '**补写重点**', '', draftReviewFocus(record, source));
   }
 
   return sections.join('\n');
@@ -908,8 +998,36 @@ function clusterCommonPoint(cluster: TechnicalCluster, chapter: TaxonomyChapter)
   const topTechniques = topCountsFromValues(cluster.records.flatMap((record) => record.technique_paths), 3)
     .map((item) => item.id)
     .join('、');
-  const techniqueText = topTechniques ? `主要共享 ${topTechniques}。` : '';
-  return `${chapter.goal}${techniqueText}`;
+  const techniqueText = topTechniques ? ` 共享技术主要是 ${topTechniques}。` : '';
+  return `${clusterAdviceFor(cluster.label)}${techniqueText} 本章目标仍然是：${chapter.goal}`;
+}
+
+function clusterAdviceFor(label: string): string {
+  if (/高度场|海面|地形|单值表面/.test(label)) {
+    return '这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。';
+  }
+  if (/SDF|Raymarching|距离场|基元|布尔/.test(label)) {
+    return '这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。';
+  }
+  if (/折叠|分形|重复|镜像|IFS/.test(label)) {
+    return '这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。';
+  }
+  if (/反射|折射|Fresnel|玻璃|水|晶体/.test(label)) {
+    return '这一组要把视角相关项放在首位：先看 Fresnel 权重，再看反射源、折射路径、吸收色和高光如何共同决定材质。';
+  }
+  if (/云|雾|烟|体积|火焰|能量/.test(label)) {
+    return '这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。';
+  }
+  if (/多 Pass|反馈|Buffer|时间累积|模拟|流体|粒子/.test(label)) {
+    return '这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。';
+  }
+  if (/后处理|Bloom|景深|模糊|色调/.test(label)) {
+    return '这一组主体常在屏幕空间完成。先确认输入颜色/深度/亮度，再比较采样核、阈值、混合和 tonemap。';
+  }
+  if (/文字|UI|游戏|交互|音频/.test(label)) {
+    return '这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。';
+  }
+  return '这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。';
 }
 
 function uniqueHighlight(record: LearningRecord, source: KnowledgeRecord | undefined, limit: number): string {
@@ -979,6 +1097,181 @@ function passInputSummary(record: KnowledgeRecord): string {
 
 function previewLabelForManual(record: LearningRecord, knowledgeById: Map<string, KnowledgeRecord>): string {
   return knowledgeById.get(record.id)?.preview_capability_label ?? record.preview_capability ?? '未知';
+}
+
+interface ManualQualityStats {
+  deepReviewed: number;
+  structuredDraft: number;
+  generatedOrUnknown: number;
+  sourceAvailable: number;
+  renderAvailable: number;
+  completePreview: number;
+}
+
+function manualQualitySummary(records: LearningRecord[], knowledgeById: Map<string, KnowledgeRecord>): Record<string, number> {
+  const stats = qualityStatsForRecords(records, knowledgeById);
+  return {
+    total: records.length,
+    deep_reviewed: stats.deepReviewed,
+    structured_draft: stats.structuredDraft,
+    generated_or_unknown: stats.generatedOrUnknown,
+    source_available: stats.sourceAvailable,
+    render_available: stats.renderAvailable,
+    complete_preview: stats.completePreview,
+  };
+}
+
+function qualityStatsForRecords(records: LearningRecord[], knowledgeById: Map<string, KnowledgeRecord>): ManualQualityStats {
+  const sources = records.map((record) => knowledgeById.get(record.id));
+  const deepReviewed = sources.filter((source) => isDeepReviewedKnowledgeRecord(source)).length;
+  const structuredDraft = sources.filter((source) => !isDeepReviewedKnowledgeRecord(source) && isStructuredDraftKnowledgeRecord(source)).length;
+  return {
+    deepReviewed,
+    structuredDraft,
+    generatedOrUnknown: records.length - deepReviewed - structuredDraft,
+    sourceAvailable: sources.filter((source) => source?.source_files?.length).length,
+    renderAvailable: sources.filter((source) => source?.render_available).length,
+    completePreview: sources.filter((source) => source?.preview_capability === 'complete').length,
+  };
+}
+
+function manualQualityInline(records: LearningRecord[], knowledgeById: Map<string, KnowledgeRecord>): string {
+  const stats = qualityStatsForRecords(records, knowledgeById);
+  return `已深读 ${stats.deepReviewed}，结构化草稿 ${stats.structuredDraft}，其他生成/未知 ${stats.generatedOrUnknown}`;
+}
+
+function isDeepReviewedKnowledgeRecord(record: Partial<Pick<KnowledgeRecord, 'deep_status' | 'rights_flags'>> | undefined): boolean {
+  return Boolean(record?.deep_status?.startsWith('reviewed_visual_and_code') || record?.rights_flags?.includes('reviewed_visual_and_code'));
+}
+
+function isStructuredDraftKnowledgeRecord(record: Partial<Pick<KnowledgeRecord, 'deep_status'>> | undefined): boolean {
+  return Boolean(record?.deep_status?.includes('structured_draft'));
+}
+
+function recordQualityLabel(source: KnowledgeRecord | undefined): string {
+  if (!source) return '缺少知识记录';
+  if (isDeepReviewedKnowledgeRecord(source)) return `已深读，可直接学习（${source.deep_status}）`;
+  if (isStructuredDraftKnowledgeRecord(source)) return `结构化草稿，待补截图和源码关键路径（${source.deep_status}）`;
+  return `生成记录，待确认深度（${source.deep_status || 'unknown'}）`;
+}
+
+function renderChapterStudyRoute(
+  ref: ChapterRef,
+  records: LearningRecord[],
+  knowledgeById: Map<string, KnowledgeRecord>,
+): string {
+  if (records.length === 0) return '本章暂时没有 shader。';
+
+  const deepRecords = records.filter((record) => isDeepReviewedKnowledgeRecord(knowledgeById.get(record.id))).slice(0, 8);
+  const firstRead = deepRecords.length > 0 ? deepRecords : records.slice(0, 8);
+  const clusters = buildTechnicalClusters(records).slice(0, 5);
+  const draftRecords = records
+    .filter((record) => !isDeepReviewedKnowledgeRecord(knowledgeById.get(record.id)))
+    .sort((a, b) => b.priority - a.priority || b.difficulty - a.difficulty || a.sequence - b.sequence)
+    .slice(0, 6);
+
+  const lines = [
+    '### 先读代表案例',
+    '',
+    '优先从这些条目进入本章。它们要么已经深读，要么在当前章节里优先级最高，适合建立本章的基本判断。',
+    '',
+    renderStudyRouteTable(firstRead, knowledgeById, 3),
+    '',
+    '### 横向比较顺序',
+    '',
+  ];
+
+  for (const cluster of clusters) {
+    const representatives = cluster.records.slice(0, 3).map((record) => manualRecordLink(record)).join('、');
+    lines.push(`- ${cluster.label}：${cluster.records.length} 个。先读 ${representatives}，比较它们的几何入口、材质项、pass 分工和性能取舍。`);
+  }
+
+  if (draftRecords.length > 0) {
+    lines.push('', '### 下一批补写重点', '', renderStudyRouteTable(draftRecords, knowledgeById, 3));
+  }
+
+  lines.push('', `本章学习目标：${ref.chapter.goal}`);
+  return lines.join('\n');
+}
+
+function renderStudyRouteTable(records: LearningRecord[], knowledgeById: Map<string, KnowledgeRecord>, docDepth: number): string {
+  const lines = ['| Shader | 质量 | 为什么先读 | 文档 |', '|---|---|---|---|'];
+  for (const record of records) {
+    lines.push(
+      `| ${manualRecordLink(record)} | ${escapeCell(recordQualityLabel(knowledgeById.get(record.id)))} | ${escapeCell(compact(firstNonEmpty(record.why_learn, record.evidence.summary_excerpt), 120))} | ${docLink(record, docDepth)} |`,
+    );
+  }
+  return lines.join('\n');
+}
+
+function renderQualityRecordTable(
+  records: LearningRecord[],
+  knowledgeById: Map<string, KnowledgeRecord>,
+  limit: number,
+  docDepth: number,
+): string {
+  const lines = ['| 序号 | Shader | 主章节 | 优先级 | 质量 | 补写焦点 | 文档 |', '|---:|---|---|---:|---|---|---|'];
+  for (const record of records.slice(0, limit)) {
+    const source = knowledgeById.get(record.id);
+    lines.push(
+      `| ${record.sequence} | ${escapeCell(record.name)} / ${escapeCell(record.zh_subtitle)} | ${escapeCell(record.primary_chapter_title)} | ${record.priority} | ${escapeCell(recordQualityLabel(source))} | ${escapeCell(compact(draftReviewFocus(record, source), 140))} | ${docLink(record, docDepth)} |`,
+    );
+  }
+  return lines.join('\n');
+}
+
+function nextDeepeningHint(records: LearningRecord[], knowledgeById: Map<string, KnowledgeRecord>): string {
+  const drafts = records
+    .filter((record) => !isDeepReviewedKnowledgeRecord(knowledgeById.get(record.id)))
+    .sort((a, b) => b.priority - a.priority || a.sequence - b.sequence);
+  if (drafts.length === 0) return '维护已深读案例，继续补充对照阅读。';
+  const topChapter = topCountsFromValues(drafts.map((record) => record.primary_chapter_title), 1)[0]?.id;
+  const first = drafts[0];
+  return `${topChapter ?? first.primary_chapter_title}；先补 ${manualRecordLink(first)}`;
+}
+
+function whyLearnForManual(record: LearningRecord, source: KnowledgeRecord | undefined): string {
+  const base = firstNonEmpty(source?.rewritten_summary, record.why_learn, record.evidence.summary_excerpt);
+  if (!source || isDeepReviewedKnowledgeRecord(source)) return compact(base, 560);
+
+  const functions = extractFunctionNames(source).slice(0, 5);
+  const focus = functions.length > 0
+    ? `阅读时先定位 ${functions.join('、')} 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。`
+    : '阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。';
+  return compact(`${base} ${focus}`, 620);
+}
+
+function implementationForManual(record: LearningRecord, source: KnowledgeRecord | undefined): string {
+  const base = firstNonEmpty(source?.code_understanding, source?.rewritten_summary, record.evidence.summary_excerpt);
+  if (!source || isDeepReviewedKnowledgeRecord(source)) return compact(base, 720);
+  return compact(`${base} ${draftReviewFocus(record, source)}`, 820);
+}
+
+function draftReviewFocus(record: LearningRecord, source: KnowledgeRecord | undefined): string {
+  const functions = extractFunctionNames(source).slice(0, 6);
+  const functionText = functions.length > 0 ? `核对 ${functions.join('、')} 的职责` : '核对核心函数和 mainImage 数据流';
+  const techniqueText = record.technique_paths.length > 0
+    ? `确认 ${record.technique_paths.slice(0, 3).join('、')} 是否真的构成画面主体`
+    : '确认当前技术标签是否对应画面主体';
+  const previewText = source?.preview_capability_label ? `结合本地预览能力“${source.preview_capability_label}”补截图判断` : '补截图判断';
+  return `补写时先打开本地 GLSL 和预览结果，重点 ${functionText}；${techniqueText}；${previewText}。`;
+}
+
+function extractFunctionNames(source: KnowledgeRecord | undefined): string[] {
+  if (!source?.code_understanding) return [];
+  const match = /主要函数名：([^。|\n]+)/.exec(source.code_understanding);
+  if (!match) return unique([...source.code_understanding.matchAll(/`([A-Za-z_][A-Za-z0-9_]*)`/g)].map((item) => item[1])).slice(0, 8);
+  const rawFunctionList = match[1]
+    .split(' - ')[0]
+    .split('Pass 结构')[0]
+    .split('bufferReads')[0]
+    .trim();
+  return unique(
+    rawFunctionList
+      .split(',')
+      .map((item) => item.replace(/[`，。]/g, '').trim())
+      .filter(Boolean),
+  ).slice(0, 12);
 }
 
 function roleLabelForManual(role: LearningRole): string {

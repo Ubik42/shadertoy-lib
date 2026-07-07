@@ -15,6 +15,7 @@
 
 - `knowledge/teaching-manual/README.md`：深度教学手册总入口，按 28 个学习章节拆分。
 - `knowledge/teaching-manual/00-technical-distribution.md`：1000 个 shader 的技术分布总览。
+- `knowledge/teaching-manual/01-curation-quality.md`：整理质量统计和下一批深读补写队列。
 - `knowledge/shader-learning-book.md`：轻量学习路线索引，适合快速扫目录。
 - `knowledge/topics/*.md`：按主题聚合的推荐条目。
 
@@ -23,7 +24,7 @@
 - `knowledge/generated/shader-index.jsonl`：一行一个 shader 的 RAG/AI ingestion 文件。
 - `knowledge/generated/search-index.json`：本地关键词检索索引。
 - `knowledge/generated/shader-learning-map.json`：前端使用的学习分类、难度、角色、练习方向。
-- `knowledge/generated/teaching-manual-manifest.json`：教学手册文件清单。
+- `knowledge/generated/teaching-manual-manifest.json`：教学手册文件清单和整理质量统计。
 - `knowledge/generated/preview-capabilities.json`：本地预览能力矩阵。
 
 整理流程见：

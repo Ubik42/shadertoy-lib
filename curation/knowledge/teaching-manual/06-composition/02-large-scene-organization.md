@@ -27,12 +27,51 @@
 
 先把 shader 拆成模块，再看作者如何压缩表达、安排镜头、隐藏瑕疵和组织完整效果。
 
+## 导学路线
+
+### 先读代表案例
+
+优先从这些条目进入本章。它们要么已经深读，要么在当前章节里优先级最高，适合建立本章的基本判断。
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果 | 已深读，可直接学习（reviewed_visual_and_code） | [SH16B] Mach 1 是一个程序化水体或海面效果。代码结构属于 cubemap + buffer + image，主要技术线索包括 raymarching / sphere tracing、procedural noise / f… | [doc](../../../deep-generated/shaders/MttGz4-_SH16B_Mach_1.md) |
+| #6 Rainforest / 程序化山地雨林渲染器 | 已深读，可直接学习（reviewed_visual_and_code） | 一个程序化山地雨林渲染器。它用 fbm 高度场塑造山谷和崖壁，用椭球 SDF 加噪声伪装远景树冠，用解析导数计算地形和云的法线，再通过云影、雾、调色和上一帧重投影形成稳定的摄影感画面。它不是多 pass 分层画山和树，而是一个大 Buff… | [doc](../../../deep-generated/shaders/4ttSWf-Rainforest.md) |
+| #619 Shuto Highway 83 / 单 pass 程序化城市/高速道路 shader | 已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_3） | Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把城市拆成规则网格 DDA、建筑包围盒 raytrace、建筑内部 SDF、全局高速路 SDF、手写天空和多机位调度，最终在一个 Image pa… | [doc](../../../deep-generated/shaders/XdyyDV-Shuto_Highway_83.md) |
+| #811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层 | 已深读，可直接学习（reviewed_visual_and_code） | Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云层。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、fractal… | [doc](../../../deep-generated/shaders/MdGfDG-Space_Glider_2020_VR.md) |
+| #871 Non-Euclidean world / 以 face traversal 和 portal trans... | 已深读，可直接学习（reviewed_visual_and_code_non_euclidean_keyboard_feedback） | Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的非欧几里得走廊场景。Buffer A 在多个 face 之间追踪射线和相机路径，生成柱体、拱门、地形、水面、激光… | [doc](../../../deep-generated/shaders/WsXcWn-Non-Euclidean_world.md) |
+| #830 Wonderland / 单 pass SDF 童话 diorama | 已深读，可直接学习（reviewed_visual_and_code_wonderland_sdf_diorama） | 一个单 pass SDF 童话 diorama。它用大量对象级 SDF 函数搭建 Alice/Wonderland 场景，通过 portal plane 在前景世界和传送门世界之间切换，并用 bounding-box bitmask、材质… | [doc](../../../deep-generated/shaders/W3fBR7-Wonderland.md) |
+| #63 Planet Shadertoy / 程序化行星飞行 demo | 已深读，可直接学习（reviewed_visual_and_code） | 一个程序化行星飞行 demo。它把球体相交、体积大气散射、程序化海面、IQ 地形高度场、环带小行星、星空和风声音效组合在一起，让相机从太空视角逐渐接近行星表面。它适合作为“复杂 shader 场景如何分模块组织”的案例。 | [doc](../../../deep-generated/shaders/4tjGRh-Planet_Shadertoy.md) |
+| #155 Ladybug / 高度手工建模的 IQ 微距 SDF 场景 | 已深读，可直接学习（reviewed_visual_and_code） | 一个高度手工建模的 IQ 微距 SDF 场景。它用 ellipsoid、capsule/line、smooth boolean 和实例化草叶构建瓢虫、蘑菇、苔藓和草地，Buffer A 完成 raymarch、材质和光照，Image pa… | [doc](../../../deep-generated/shaders/4tByz3-Ladybug.md) |
+
+### 横向比较顺序
+
+- SDF 基元、布尔组合与 Raymarching：22 个。先读 #595 Elephant / 复杂的 procedural SDF 象群场景、#498 Ishigami Kouko / 大型程序化漫画角色 shader、#830 Wonderland / 单 pass SDF 童话 diorama，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 地形、山谷、沙漠与自然场景：8 个。先读 #6 Rainforest / 程序化山地雨林渲染器、#726 ValleyRace / 面向速度感的多 pass 程序场景、#257 Homeward / 多 pass 峡谷飞行短片 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 星空、星云、行星与宇宙尺度：4 个。先读 #811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#63 Planet Shadertoy / 程序化行星飞行 demo、#879 Space Race / 大型单 pass 太空赛车 raymarch shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 云、雾、烟与体积积分：3 个。先读 #496 Imposter Syndrome / 把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...、#327 Morning Commute / 清晨列车通勤场景、#865 Rainy London / 太空、星云或天体视觉效果，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 水体与海面：2 个。先读 #500 Venice / 夜间运河城市 SDF 场景、#83 Enscape Cube / 海面体积云与漂浮立方体的综合渲染器，比较它们的几何入口、材质项、pass 分工和性能取舍。
+
+### 下一批补写重点
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #595 Elephant / 复杂的 procedural SDF 象群场景 | 生成记录，待确认深度（reviewed_code_local_preview_issue_restricted_source） | 一个复杂的 procedural SDF 象群场景。它把作品拆成背景/重投影、前景大象细节和景深 gather 三层，用大量 ellipsoid/Bezier/segment 组合动物形体，再用材质 id、ray differential… | [doc](../../../deep-generated/shaders/4dKGWm-Elephant.md) |
+| #498 Ishigami Kouko / 大型程序化漫画角色 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个大型程序化漫画角色 shader。它用 SDF 生成头、脸、身体和头发体积，再在命中点的局部 UV 中用 2D SDF/Bezier 画出漫画线稿，鼠标交互通过 buffer feedback 存 quaternion 状态。 | [doc](../../../deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md) |
+| #883 [SIG15] Eve Arrives / [SIG15] Eve Arrives 是一个程序化自然地形或... | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | [SIG15] Eve Arrives 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field… | [doc](../../../deep-generated/shaders/llsXRX-_SIG15_Eve_Arrives.md) |
+| #95 Meta CRT / 把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shader... | 生成记录，待确认深度（reviewed_code_render_limited） | 一个把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shadertoy 里的工程样本。它先模拟文本屏幕和 BASIC 状态，再把屏幕贴到三维 CRT 电视上，通过 scanline、RGB 子像素、干扰噪声、景深、运动模糊和 TAA 表… | [doc](../../../deep-generated/shaders/4dlyWX-Meta_CRT.md) |
+| #29 Selfie Girl / 复杂的程序化角色 SDF shader | 生成记录，待确认深度（reviewed_code_render_failed） | 一个复杂的程序化角色 SDF shader。它用大量解析距离函数和 Bezier/segment 结构建出自拍女孩、头发、帽衫、脸部细节和动画表情；背景 pass 独立 raymarch 森林、桥和地面，再用景深 buffer 模糊后与前… | [doc](../../../deep-generated/shaders/WsSBzh-Selfie_Girl.md) |
+| #101 Tree in the wind / 全程序的风中树场景 | 生成记录，待确认深度（reviewed_code_render_limited） | 一个全程序的风中树场景。它不使用外部模型，而是在距离场中构造树干、枝条、枫叶树冠、飘落叶片和地面，再用阴影 pass、主场景 pass、TAA 和后处理表现一棵随风摆动、昼夜变化中的树。 | [doc](../../../deep-generated/shaders/tdjyzz-Tree_in_the_wind.md) |
+
+本章学习目标：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
+
 ## 本章技术分布
 
 - Shader 数量：47
 - 难度范围：3-5
 - 角色结构：封顶 23，参考 14，核心 9，案例 1
 - 预览能力：完整可预览 34，媒体缺失 7，视觉可预览 6
+- 整理质量：已深读 38，结构化草稿 3，其他生成/未知 6
 
 高频辅助技术：
 
@@ -57,7 +96,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（22）
 
-共同技术：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/运行能力/可完整预览。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/运行能力/可完整预览。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -70,7 +109,7 @@
 
 ### 地形、山谷、沙漠与自然场景（8）
 
-共同技术：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/状态与模拟/多 Pass 管线。
+合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/状态与模拟/多 Pass 管线。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -83,7 +122,7 @@
 
 ### 星空、星云、行星与宇宙尺度（4）
 
-共同技术：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。主要共享 技术实现/渲染与材质/体积渲染、技术实现/后处理/Bloom_Glow、技术实现/运行能力/依赖外部媒体。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/体积渲染、技术实现/后处理/Bloom_Glow、技术实现/运行能力/依赖外部媒体。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -94,7 +133,7 @@
 
 ### 云、雾、烟与体积积分（3）
 
-共同技术：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。主要共享 技术实现/渲染与材质/体积渲染、技术实现/音视频与输入/纹理采样、技术实现/运行能力/依赖外部媒体。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/体积渲染、技术实现/音视频与输入/纹理采样、技术实现/运行能力/依赖外部媒体。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -104,7 +143,7 @@
 
 ### 水体与海面（2）
 
-共同技术：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。主要共享 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching。
+合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -113,7 +152,7 @@
 
 ### Shader 内应用、小游戏、GUI 与文字系统（2）
 
-共同技术：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。主要共享 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘。
+合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/键盘。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -122,7 +161,7 @@
 
 ### Hash、随机、噪声与 fBM（2）
 
-共同技术：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。主要共享 技术实现/程序信号/Hash_随机、技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Hash_随机、技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -137,16 +176,17 @@
 - 深读：[doc](../../../deep-generated/shaders/MttGz4-_SH16B_Mach_1.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 98
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、云、雾、烟与体积积分、纹理、Cubemap、视频与外部媒体、Cubemap、音乐 FFT、Sound Pass 合成声音、Bloom_Glow
 - Pass/Input：pass buffer 4，cubemap 1，image 1，sound 1；input texture 9，buffer 8，cubemap 1，music 1；预览 完整可预览
 
 **为什么读它**
 
-[SH16B] Mach 1 是一个程序化水体或海面效果。代码结构属于 cubemap + buffer + image，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、volumetric rendering、lighting / material shading。它还会采样 cu…
+[SH16B] Mach 1 是一个程序化水体或海面效果。代码结构属于 cubemap + buffer + image，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、volumetric rendering、lighting / material shading。它还会采样 cubemap、music、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
 
 **做法拆解**
 
-代码结构初判为 cubemap + buffer + image，复杂度为 high。 主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：4289 - GLSL 字节数：124737 - 主要函数名：AtAddress, Blueprint, Blueprint…
+代码结构初判为 cubemap + buffer + image，复杂度为 high。 主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：4289 - GLSL 字节数：124737 - 主要函数名：AtAddress, Blueprint, Blueprint_Grid, Blueprint_SampleDepth, Cam_GetCameraRay, Cam_GetUVFromWindowCoord, Cam_GetViewCoordFromUV, Cam_GetWorldToCameraRotMatrix, Cam_LoadState, Cam_StoreState, Cam_WorldToWindowCoord, CarInt_GetDispla…
 
 **独特亮点**
 
@@ -174,6 +214,7 @@
 - 深读：[doc](../../../deep-generated/shaders/4ttSWf-Rainforest.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、高度场追踪、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -211,16 +252,17 @@
 - 深读：[doc](../../../deep-generated/shaders/4dKGWm-Elephant.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 96
+- 整理质量：生成记录，待确认深度（reviewed_code_local_preview_issue_restricted_source）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、曲线_线段距离、SDF_Raymarching、纹理采样、视频输入、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 2，common 1，image 1；input texture 6，buffer 3；预览 完整可预览
 
 **为什么读它**
 
-一个复杂的 procedural SDF 象群场景。它把作品拆成背景/重投影、前景大象细节和景深 gather 三层，用大量 ellipsoid/Bezier/segment 组合动物形体，再用材质 id、ray differentials 和多种光照项完成写实渲染。
+一个复杂的 procedural SDF 象群场景。它把作品拆成背景/重投影、前景大象细节和景深 gather 三层，用大量 ellipsoid/Bezier/segment 组合动物形体，再用材质 id、ray differentials 和多种光照项完成写实渲染。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-这是四 pass 作品。Common 提供 IQ 常见 SDF 工具：smooth min/max、segment、ellipsoid、Bezier 距离、三平面采样、hash、球面采样、camera basis 等。Common 顶部是 MIT 工具代码，但 Buffer A、Buffer B 和 Image 顶部都有更严格的教育展示/不可分发限制，Image 还明确禁止用于训练 AI 模型。 Buffer A 是背景和预累积 pass。它用简化大象 SDF 参与阴影/AO，同时渲染地面、灌木、树、远山和天空。USE_REPROJECTION 开启后，Buffer A 在左下角几个像素写入上一帧相机矩阵，再把当前帧世界点重投影到上一帧做 temporal averaging。 Image pass 负责高细节前景象。mapElephant 和 mapSmallElephant 用 ellipsoid、Bezier trunk/tusk、segment legs、ear cut、eye cut 和 smooth union 组合象体。matInfo 同时记录鼻子位置、耳朵位置和材质局部参数。着色时按材质 id 分 body…
+这是四 pass 作品。Common 提供 IQ 常见 SDF 工具：smooth min/max、segment、ellipsoid、Bezier 距离、三平面采样、hash、球面采样、camera basis 等。Common 顶部是 MIT 工具代码，但 Buffer A、Buffer B 和 Image 顶部都有更严格的教育展示/不可分发限制，Image 还明确禁止用于训练 AI 模型。 Buffer A 是背景和预累积 pass。它用简化大象 SDF 参与阴影/AO，同时渲染地面、灌木、树、远山和天空。USE_REPROJECTION 开启后，Buffer A 在左下角几个像素写入上一帧相机矩阵，再把当前帧世界点重投影到上一帧做 temporal averaging。 Image pass 负责高细节前景象。mapElephant 和 mapSmallElephant 用 ellipsoid、Bezier trunk/tusk、segment legs、ear cut、eye cut 和 smooth union 组合象体。matInfo 同时记录鼻子位置、耳朵位置和材质局部参数。着色时按材质 id 分 body、teeth、eyeball，用三平面纹理、ray differentials、AO、软阴影、树叶 dapples、Fresnel/SSS/specular 做近景材质。 Buffer B 是景深 gather。它从 Buffer A/Image 合成结果读取颜色和深度，围绕当前像素采样 11x11 邻域，根据与 focus=7.0 的深度差计算 circle of confusion，只累积落在半径内的样本。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、…
 
 **独特亮点**
 
@@ -242,22 +284,27 @@
 - 源码授权限制很强，只适合作为教育阅读和链接引用，不能纳入训练素材或复用代码。
 - 场景是按固定相机构图优化的，换视角会暴露简化 bounding 和层级拆分假设。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #619 Shuto Highway 83 / 单 pass 程序化城市/高速道路 shader
 
 - 原站：https://www.shadertoy.com/view/XdyyDV
 - 深读：[doc](../../../deep-generated/shaders/XdyyDV-Shuto_Highway_83.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_3）
 - 技术标签：体素、网格遍历与离散空间、相机射线与解析几何求交、PBR、BRDF、粗糙度与金属度、解析几何求交、曲线_线段距离、SDF_Raymarching、体素_网格遍历、鼠标
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把城市拆成规则网格 DDA、建筑包围盒 raytrace、建筑内部 SDF、全局高速路 SDF、手写天空和多机位调度，最终在一个 Image pass 里形成可持续飞行的日本都市 cine shader。适合学习大型 shader 的空间加速、场景分层和程序化道路/…
+Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把城市拆成规则网格 DDA、建筑包围盒 raytrace、建筑内部 SDF、全局高速路 SDF、手写天空和多机位调度，最终在一个 Image pass 里形成可持续飞行的日本都市 cine shader。适合学习大型 shader 的空间加速、场景分层和程序化道路/建筑材质。
 
 **做法拆解**
 
-这是一个 2686 行的超大型单 Image pass，源码开头已经说明核心是 DDA、raytrace 和 raymarch 的组合。它先用平面求交关闭地面和高速路的远处破洞，再用 traceBuildings 在规则城市网格里做 3D DDA 遍历。每个 cell 会随机切分成 4 个建筑包围盒，先 raytrace 包围盒，再进入 rayMarchParametricBuilding 对具体建筑/屋顶形体做 SDF march。 高速路和路灯、LCD 牌、桥墩、地面边缘等不走建筑 DDA，而是在 sd_RayMarchedCityBits 里作为全局 SDF 组件独立 march。evalHighway 通过曲线最近点计算道路中心线距离，后续道路宽度、斑马线、导流线、桥墩和建筑裁切都复用这个距离。 surfaceColor 负责把几何命中类型转为材质细节：高速路标线、道路编号、常规街道路标、斑马线、LCD 面板里的飞机/爱心/星星/乌贼小图案都在这里程序生成。shadeCity 使用手写 sky probe 近似 Hosek 天空、GGX/Fresnel 函数、AO、阴影射线和少量“建筑反弹光”来统一城市光照。 相机…
+这是一个 2686 行的超大型单 Image pass，源码开头已经说明核心是 DDA、raytrace 和 raymarch 的组合。它先用平面求交关闭地面和高速路的远处破洞，再用 traceBuildings 在规则城市网格里做 3D DDA 遍历。每个 cell 会随机切分成 4 个建筑包围盒，先 raytrace 包围盒，再进入 rayMarchParametricBuilding 对具体建筑/屋顶形体做 SDF march。 高速路和路灯、LCD 牌、桥墩、地面边缘等不走建筑 DDA，而是在 sd_RayMarchedCityBits 里作为全局 SDF 组件独立 march。evalHighway 通过曲线最近点计算道路中心线距离，后续道路宽度、斑马线、导流线、桥墩和建筑裁切都复用这个距离。 surfaceColor 负责把几何命中类型转为材质细节：高速路标线、道路编号、常规街道路标、斑马线、LCD 面板里的飞机/爱心/星星/乌贼小图案都在这里程序生成。shadeCity 使用手写 sky probe 近似 Hosek 天空、GGX/Fresnel 函数、AO、阴影射线和少量“建筑反弹光”来统一城市光照。 相机系统也很完整。getCamera 在 7 个 camera 段之间循环，包括路面驾驶、螺旋飞行、屋顶咖啡视角、桥下街景、直线飞行、LCD 近景和等距飞行。mainImage 组装 view ray，调用 traceCity 做主命中和阴影，再叠加远处 airliner silhouette，最后交给 shadeCity 出图。
 
 **独特亮点**
 
@@ -285,16 +332,17 @@ Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把�
 - 深读：[doc](../../../deep-generated/shaders/MdGfDG-Space_Glider_2020_VR.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：星空、星云、行星与宇宙尺度、云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、地形、山谷、沙漠与自然场景、键盘、音乐 FFT、抗锯齿
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 14，keyboard 2，texture 2，volume 2；预览 视觉可预览
 
 **为什么读它**
 
-Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云层。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、fractal iteration / folding、volumetric rendering、lighting / materia…
+Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云层。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、fractal iteration / folding、volumetric rendering、lighting / material shading。它还会采样 keyboard、texture、volume 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
 
 **做法拆解**
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：11456 …
+代码结构初判为 multi-buffer feedback renderer，复杂度为 high。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：11456 - GLSL 字节数：408937 - 主要函数名：B2bearing, Linfinity, NDF, NDFdisk, NDFintegral, NDFphase, aaa_box, aaa_cov, aaa_disk, aaa_hline, aaa_interval, aaa_interval2, aaa_line, aaa_rect, aaa_ring, aaa_step, aaa_ste…
 
 **独特亮点**
 
@@ -322,16 +370,17 @@ Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云�
 - 深读：[doc](../../../deep-generated/shaders/WsXcWn-Non-Euclidean_world.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_non_euclidean_keyboard_feedback）
 - 技术标签：相机射线与解析几何求交、多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、鼠标、纹理采样
 - Pass/Input：pass buffer 1，common 1，image 1；input keyboard 2，buffer 1，texture 1；预览 视觉可预览
 
 **为什么读它**
 
-Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的非欧几里得走廊场景。Buffer A 在多个 face 之间追踪射线和相机路径，生成柱体、拱门、地形、水面、激光和光照；Image pass 再加 SSAO、outline、glow 与键盘调试层。适合作为“非欧空间”“传送门拓扑”…
+Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的非欧几里得走廊场景。Buffer A 在多个 face 之间追踪射线和相机路径，生成柱体、拱门、地形、水面、激光和光照；Image pass 再加 SSAO、outline、glow 与键盘调试层。适合作为“非欧空间”“传送门拓扑”“SDF 建筑交互”的高价值样本。
 
 **做法拆解**
 
-代码分 Common、Buffer A、Image。Common 定义键盘码、RGB565 打包/解包、SDF 基元、hit interval、距离函数和若干几何辅助。Buffer A 是主要渲染层，Image 做 SSAO、outline、叠加显示和 vignette。 Buffer A 的核心不是传统 raymarch 一个连续场，而是 castRay() 在多个 face 之间追踪。场景被拆成 face 0..3，每个 face 有自己的柱、拱、地形和水面。射线前进时遇到边界会通过 portal/face transition 进入另一个面，从而形成非欧几里得连接。navigate() 用同样规则推进摄像机和测地线路径，使相机运动也遵守空间拓扑。 几何上，sdPillar()、sdArchA()、sdArchB()、sdFace0() 到 sdFace3() 负责柱体、拱门和面内结构；floorH() 使用纹理生成地形/水面高度。命中后会做 POM 式地面细节、二次 cast 计算阴影/光照，并把颜色通过 packColor() 压进 buffer，同时把 glow 和 depth 写到额外通道。 Image pas…
+代码分 Common、Buffer A、Image。Common 定义键盘码、RGB565 打包/解包、SDF 基元、hit interval、距离函数和若干几何辅助。Buffer A 是主要渲染层，Image 做 SSAO、outline、叠加显示和 vignette。 Buffer A 的核心不是传统 raymarch 一个连续场，而是 castRay() 在多个 face 之间追踪。场景被拆成 face 0..3，每个 face 有自己的柱、拱、地形和水面。射线前进时遇到边界会通过 portal/face transition 进入另一个面，从而形成非欧几里得连接。navigate() 用同样规则推进摄像机和测地线路径，使相机运动也遵守空间拓扑。 几何上，sdPillar()、sdArchA()、sdArchB()、sdFace0() 到 sdFace3() 负责柱体、拱门和面内结构；floorH() 使用纹理生成地形/水面高度。命中后会做 POM 式地面细节、二次 cast 计算阴影/光照，并把颜色通过 packColor() 压进 buffer，同时把 glow 和 depth 写到额外通道。 Image pass 读取 Buffer A，解包颜色、深度和 glow。ssao() 使用 16 个邻域采样做屏幕空间遮蔽，outline() 生成轮廓增强。键盘 S 会切换叠加/灰度显示，D 和 F 分别影响 glow/light 的显示状态。鼠标可用来沿测地线路径 scrub。 Pass 结构： | Pass | Type | File | Inputs | Outputs | |---|---|---|--…
 
 **独特亮点**
 
@@ -359,16 +408,17 @@ Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的�
 - 深读：[doc](../../../deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 95
+- 整理质量：生成记录，待确认深度（reviewed_code_local_preview_issue）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、2D 形状函数、mask 与抗锯齿、多 Pass 管线、反馈 Buffer 与时间累积、曲线_线段距离、SDF_Raymarching、2D SDF 图形、键盘、鼠标
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-一个大型程序化漫画角色 shader。它用 SDF 生成头、脸、身体和头发体积，再在命中点的局部 UV 中用 2D SDF/Bezier 画出漫画线稿，鼠标交互通过 buffer feedback 存 quaternion 状态。
+一个大型程序化漫画角色 shader。它用 SDF 生成头、脸、身体和头发体积，再在命中点的局部 UV 中用 2D SDF/Bezier 画出漫画线稿，鼠标交互通过 buffer feedback 存 quaternion 状态。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-三 pass：Common 提供工具函数、SDF、Bezier、quaternion、hash/noise 和 buffer memory 宏；Buffer B 用几个像素存鼠标旋转状态；Image 做角色建模、纹理和渲染。Buffer B 的 POINTER_ROT/TIME/PRESS/MOUSE 通过 texelFetch(iChannel2, ivec2(P),0) 读取上一帧状态，拖动鼠标时写入当前 quaternion，松开后用 quaternionLerp 在 RECOVER_TIME=2 秒内回正。 Image pass 的基础身体由 animeHead、neck、body 组成。头部用额头 ellipsoid、下巴 round cone、脸颊 ellipsoid、鼻梁/下颚平面切除和鼻子 pyramid 组合；身体和手臂用 capsule/segment 组合。材质不是贴图，而是把命中点投影到局部 2D 坐标后调用 getEyeTexture/getNoseTexture/getLipTexture/getScarTexture/getEarTexture/getFlushTexture，这些函数大量使用…
+三 pass：Common 提供工具函数、SDF、Bezier、quaternion、hash/noise 和 buffer memory 宏；Buffer B 用几个像素存鼠标旋转状态；Image 做角色建模、纹理和渲染。Buffer B 的 POINTER_ROT/TIME/PRESS/MOUSE 通过 texelFetch(iChannel2, ivec2(P),0) 读取上一帧状态，拖动鼠标时写入当前 quaternion，松开后用 quaternionLerp 在 RECOVER_TIME=2 秒内回正。 Image pass 的基础身体由 animeHead、neck、body 组成。头部用额头 ellipsoid、下巴 round cone、脸颊 ellipsoid、鼻梁/下颚平面切除和鼻子 pyramid 组合；身体和手臂用 capsule/segment 组合。材质不是贴图，而是把命中点投影到局部 2D 坐标后调用 getEyeTexture/getNoseTexture/getLipTexture/getScarTexture/getEarTexture/getFlushTexture，这些函数大量使用 Bezier、ellipse、capsule 和 line distance 画漫画眼、眉毛、嘴、疤痕和红晕。update 以 12fps 量化时间生成眨眼，并把根骨骼随时间轻微旋转。 头发单独处理：animeHair 用两个 sdRoundCone 形成粗略发体，并把极角/纵向参数写进 material；getHairTexture 在这个参数空间画条状发束、刘海、侧发和高光。主函数先 march 身体，再两次 marchHair：一次从 HAIR_FAR 反方向 march “背面”头发，一次从近处正向 march 前发，按深度覆盖到基础角色上。 补写时先打开本地 GLSL 和预览结果，…
 
 **独特亮点**
 
@@ -390,12 +440,17 @@ Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的�
 - 代码体量大且大量参数手调，换角色或表情需要理解局部坐标和 Bezier 线稿。
 - 黑白漫画风主要靠程序线条和二值混合，抗锯齿依赖 pixelSize，分辨率变化需复查。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/2D SDF 图形 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+
 ### #830 Wonderland / 单 pass SDF 童话 diorama
 
 - 原站：https://www.shadertoy.com/view/W3fBR7
 - 深读：[doc](../../../deep-generated/shaders/W3fBR7-Wonderland.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_wonderland_sdf_diorama）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、风格化插画、海报、笔触与非真实感渲染、云、雾、烟与体积积分、解析几何求交、SDF_Raymarching、鼠标、Bloom_Glow、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -405,7 +460,7 @@ Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的�
 
 **做法拆解**
 
-这是单 Image pass 的超大型 SDF 场景，核心是把很多语义对象拆成独立 SDF 和 paint 函数。前半部分提供 hash、近似 sin/cos、SDF primitive、repeat、smooth min/max、extrusion、polar repetition 等工具。主体对象包括： - sdBifrost()：彩虹桥/传送门路径。 - sdCastle() / sdCastleTower() / sdMainBuilding()：远处城堡、塔楼、女儿墙。 - sdCloudLayer()、sdGrassyMountain()：传送门内世界的云层和山。 - sdAlice()、sdBunny()、sdMushroom()、sdTalkingFlowerPlant()、sdFlowerBed()：角色和小物件。 mainWorld() 负责前景 diorama，portalWorld() 负责传送门后的世界，map(p, inside, riFlags) 根据 ray 是否穿过 portal 切换世界。为了控制性能，getRayIntersectionFlags() 先用一组 object bound…
+这是单 Image pass 的超大型 SDF 场景，核心是把很多语义对象拆成独立 SDF 和 paint 函数。前半部分提供 hash、近似 sin/cos、SDF primitive、repeat、smooth min/max、extrusion、polar repetition 等工具。主体对象包括： - sdBifrost()：彩虹桥/传送门路径。 - sdCastle() / sdCastleTower() / sdMainBuilding()：远处城堡、塔楼、女儿墙。 - sdCloudLayer()、sdGrassyMountain()：传送门内世界的云层和山。 - sdAlice()、sdBunny()、sdMushroom()、sdTalkingFlowerPlant()、sdFlowerBed()：角色和小物件。 mainWorld() 负责前景 diorama，portalWorld() 负责传送门后的世界，map(p, inside, riFlags) 根据 ray 是否穿过 portal 切换世界。为了控制性能，getRayIntersectionFlags() 先用一组 object bounding boxes 判断这条 ray 可能碰到哪些对象，再用 bitmask 控制 map() 里只评估相关对象。 castRay() 最多 256 步 raymarch；当 ray 穿过 portal_intersect() 的圆盘平面时切换 inside，并额外累积 portal torus 的 glow。render() 命中后做 normal、AO、soft shadow、fresnel、…
 
 **独特亮点**
 
@@ -433,6 +488,7 @@ Non-Euclidean world 是一个以 face traversal 和 portal transition 构建的�
 - 深读：[doc](../../../deep-generated/shaders/4tjGRh-Planet_Shadertoy.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：星空、星云、行星与宇宙尺度、水体与海面、地形、山谷、沙漠与自然场景、高度场追踪、体素_网格遍历、Sound Pass 合成声音、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -470,6 +526,7 @@ Image pass 超过 1400 行，Sound pass 生成风声。场景由多个成熟模�
 - 深读：[doc](../../../deep-generated/shaders/4tByz3-Ladybug.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、半透明、次表面散射与有机材质、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass buffer 1，image 1；input buffer 1，texture 1；预览 完整可预览
 
@@ -507,6 +564,7 @@ Buffer A 是主渲染，Image pass 做景深后处理。mapLadyBug 用多个 ell
 - 深读：[doc](../../../deep-generated/shaders/7dSGW1-Green_Field_Diorama.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、鼠标、Bloom_Glow、色调映射
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4；预览 完整可预览
 
@@ -544,6 +602,7 @@ Buffer A 是主渲染，Image pass 做景深后处理。mapLadyBug 用多个 ell
 - 深读：[doc](../../../deep-generated/shaders/cdlyWr-Imposter_Syndrome.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、水体与海面、火焰、极光、闪电、等离子与能量线、高度场追踪、鼠标、纹理采样、fBM_多层噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
@@ -553,7 +612,7 @@ Buffer A 是主渲染，Image pass 做景深后处理。mapLadyBug 用多个 ell
 
 **做法拆解**
 
-单 Image pass，但代码是一个组合天气系统。前半部分定义大量宏开关和参数：云密度、rain/snow/fireworks、Rayleigh/Mie 散射、海面、月亮、太阳、aurora 等。densities 在大气高度 h=length(pos-C)-R0 上返回 Rayleigh 和 Mie 密度，并在 mincloudheight/maxcloudheight 之间把 cloud(pos+wind,t) 加入 Mie；rain/high-cloud 也作为额外密度项合入。 scatter 是天空主积分：先用 escape 求射线离开大气球的距离，再走 8 步视线积分，每步又用 4 步朝光源做 optical depth，累积 Rayleigh、Mie、太阳/月亮和 aurora 相关项。stars、meteorstorm、fireworks、lensFlare 等屏幕/方向空间函数随后叠加到颜色里。海面部分来自 Seascape 风格高度场：seaMap/seaMapHigh 叠加多 octave choppy wave，seaheightMapTracing 用二分式 height map tracing …
+单 Image pass，但代码是一个组合天气系统。前半部分定义大量宏开关和参数：云密度、rain/snow/fireworks、Rayleigh/Mie 散射、海面、月亮、太阳、aurora 等。densities 在大气高度 h=length(pos-C)-R0 上返回 Rayleigh 和 Mie 密度，并在 mincloudheight/maxcloudheight 之间把 cloud(pos+wind,t) 加入 Mie；rain/high-cloud 也作为额外密度项合入。 scatter 是天空主积分：先用 escape 求射线离开大气球的距离，再走 8 步视线积分，每步又用 4 步朝光源做 optical depth，累积 Rayleigh、Mie、太阳/月亮和 aurora 相关项。stars、meteorstorm、fireworks、lensFlare 等屏幕/方向空间函数随后叠加到颜色里。海面部分来自 Seascape 风格高度场：seaMap/seaMapHigh 叠加多 octave choppy wave，seaheightMapTracing 用二分式 height map tracing 找水面，seaGetNormal 算法线，getSeaColor 用 Fresnel、sky reflection、specular 和月光高光生成水色。最后主函数根据鼠标/默认太阳位置调参，混合天空和 getPixel 返回的海面颜色，再做 saturation、vibrance 和 hue shift。
 
 **独特亮点**
 
@@ -581,6 +640,7 @@ Buffer A 是主渲染，Image pass 做景深后处理。mapLadyBug 用多个 ell
 - 深读：[doc](../../../deep-generated/shaders/fsXcR8-On_the_salt_lake.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_character_walk）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、曲线_线段距离、SDF_Raymarching、色调映射、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -590,7 +650,7 @@ On the salt lake 是一个单 pass SDF 人物步行动画。它把关键帧骨�
 
 **做法拆解**
 
-代码结构为单 Image pass，无外部输入，复杂度 high。它通过一组关键帧骨骼点驱动 SDF 人物：头、肩、肘、腕、髋、膝、踝、脚等数组存 8 个步态关键姿势，getPos 按时间插值并把人物沿 x 方向持续推进。角色、背包、帽子、茶壶、骨头和地面石块都在同一个 map 里组合。 主要技术归类为：SDF character modeling、keyframed walking animation、capsule/ellipsoid body parts、procedural backpack props、Bezier teapot SDF、bone SDF、salt flat noise material、AO/SSS-like shading。 - GLSL 行数：610 - GLSL 字节数：21697 - 主要函数名：getPos, sdMan, sdBone, sdTeapot, sdBezier, sdCap, sdCap2, map, Trace, doColor, doBumpMap, normal, calcAO, setCamera - bufferReads: 0 - textureSample…
+代码结构为单 Image pass，无外部输入，复杂度 high。它通过一组关键帧骨骼点驱动 SDF 人物：头、肩、肘、腕、髋、膝、踝、脚等数组存 8 个步态关键姿势，getPos 按时间插值并把人物沿 x 方向持续推进。角色、背包、帽子、茶壶、骨头和地面石块都在同一个 map 里组合。 主要技术归类为：SDF character modeling、keyframed walking animation、capsule/ellipsoid body parts、procedural backpack props、Bezier teapot SDF、bone SDF、salt flat noise material、AO/SSS-like shading。 - GLSL 行数：610 - GLSL 字节数：21697 - 主要函数名：getPos, sdMan, sdBone, sdTeapot, sdBezier, sdCap, sdCap2, map, Trace, doColor, doBumpMap, normal, calcAO, setCamera - bufferReads: 0 - textureSamples: 0 - loops: 4 - noiseMentions: 8 - raymarchMentions: 0 - sdfMentions: 61 - lightingMentions: 4 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Im…
 
 **独特亮点**
 
@@ -618,6 +678,7 @@ On the salt lake 是一个单 pass SDF 人物步行动画。它把关键帧骨�
 - 深读：[doc](../../../deep-generated/shaders/MlKGWK-ValleyRace.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_texture_input_motion_blur）
 - 技术标签：地形、山谷、沙漠与自然场景、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Cubemap、纹理采样、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 2，image 1；input buffer 4，texture 2，cubemap 1；预览 完整可预览
 
@@ -627,7 +688,7 @@ ValleyRace 是一个面向速度感的多 pass 程序场景。它把峡谷地形
 
 **做法拆解**
 
-代码结构为 Buffer A 主渲染 + Buffer B 运动模糊/稳定 + Image 调色，复杂度为 medium-high。Buffer A 负责场景几何、相机、天空和部分运动数据；Buffer B 根据上一帧/当前相机方向做多点采样；Image 做 smoothstep、噪声和 gamma。 主要技术归类为：procedural canyon terrain、SDF spaceship、raymarching/height-field hybrid、texture-driven fbm terrain、triplanar texture、cubemap reflection、camera path choreography、motion blur buffer、postprocess grading。 - GLSL 行数：886 - GLSL 字节数：24839 - 主要函数名：_mapEnv, checkCamStill, doEnv, doShip, doSky, fbm, fbmHI, fbmLO, getCamCurvature, getCamDirection, getCamPos, getCamRot…
+代码结构为 Buffer A 主渲染 + Buffer B 运动模糊/稳定 + Image 调色，复杂度为 medium-high。Buffer A 负责场景几何、相机、天空和部分运动数据；Buffer B 根据上一帧/当前相机方向做多点采样；Image 做 smoothstep、噪声和 gamma。 主要技术归类为：procedural canyon terrain、SDF spaceship、raymarching/height-field hybrid、texture-driven fbm terrain、triplanar texture、cubemap reflection、camera path choreography、motion blur buffer、postprocess grading。 - GLSL 行数：886 - GLSL 字节数：24839 - 主要函数名：_mapEnv, checkCamStill, doEnv, doShip, doSky, fbm, fbmHI, fbmLO, getCamCurvature, getCamDirection, getCamPos, getCamRotation, getCurvature, getMapHeight, getPathOffset, getShipDirection, getShipPos, getShipRoll, getShipRotation, getShipVelocity, getTexColor, grad, gradEnv, groundDetail, lobe, lookat, mainImage, map, m…
 
 **独特亮点**
 
@@ -655,6 +716,7 @@ ValleyRace 是一个面向速度感的多 pass 程序场景。它把峡谷地形
 - 深读：[doc](../../../deep-generated/shaders/mdB3Rh-Alien_Space_Jockey.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_alien_scene_restricted）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、半透明、次表面散射与有机材质、SDF_Raymarching、Value_Perlin_Simplex 噪声、法线_阴影_AO、次表面散射、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -664,7 +726,7 @@ ValleyRace 是一个面向速度感的多 pass 程序场景。它把峡谷地形
 
 **做法拆解**
 
-这是单 Image pass 的大型 SDF 场景建模。基础工具包括 box、cylinder、capsule、torus、smooth min、polar repetition、弯曲 bend() 和 repeat。场景被拆成多个高层函数： - walls()：圆筒状墙体、重复管线、侧管、骨架球状节点。 - dais()：中心圆形平台、齿轮状外环、径向支架。 - chair()：座椅、管道、椅背、躯干、肩部、手臂和头部等生物机械形体。 - scope() / mounts()：前方长管瞄具和连接支架。 map() 把墙体、平台、座椅、瞄具和支架组合成完整 SDF。为了性能，很多部件先做 bounding distance early return，远离时不计算细节。scene() 最多 120 步 raymarch，命中后 N() 做四点法线，lights() 计算主光、反向光、天光、AO、shadow、subsurface scattering 近似和噪声调制，fog() 按空间位置混入冷蓝雾。mainImage() 在 30 秒周期内移动相机并加入蓝色调、暗角和颗粒。 Pass 结构如下： | Pass | Type…
+这是单 Image pass 的大型 SDF 场景建模。基础工具包括 box、cylinder、capsule、torus、smooth min、polar repetition、弯曲 bend() 和 repeat。场景被拆成多个高层函数： - walls()：圆筒状墙体、重复管线、侧管、骨架球状节点。 - dais()：中心圆形平台、齿轮状外环、径向支架。 - chair()：座椅、管道、椅背、躯干、肩部、手臂和头部等生物机械形体。 - scope() / mounts()：前方长管瞄具和连接支架。 map() 把墙体、平台、座椅、瞄具和支架组合成完整 SDF。为了性能，很多部件先做 bounding distance early return，远离时不计算细节。scene() 最多 120 步 raymarch，命中后 N() 做四点法线，lights() 计算主光、反向光、天光、AO、shadow、subsurface scattering 近似和噪声调制，fog() 按空间位置混入冷蓝雾。mainImage() 在 30 秒周期内移动相机并加入蓝色调、暗角和颗粒。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - |
 
 **独特亮点**
 
@@ -692,6 +754,7 @@ ValleyRace 是一个面向速度感的多 pass 程序场景。它把峡谷地形
 - 深读：[doc](../../../deep-generated/shaders/fdSGRy-You_Are_Here.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、色调映射、Domain Warping、Hash_随机
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -701,7 +764,7 @@ You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发�
 
 **做法拆解**
 
-代码结构为 self-feedback buffer + image，复杂度为 medium-high。Buffer A 做场景 SDF、路径追踪和逐帧累积；Image 对累积结果做曝光、gamma、ACES 和调色输出。 主要技术归类应收敛为：4k executable graphics、SDF furniture modeling、procedural sofa wrinkles、wood grain shader、stylized procedural clouds、Monte Carlo path tracing、multi-bounce accumulation、ACES color grading。 - GLSL 行数：735 - GLSL 字节数：20483 - 主要函数名：Luma, aces, calcNormal, cloud, cloudDist, draw, env, erot, fBox, fBox2, fHalfCapsule, getConeSample, getSampleBiased, hash12, hash22, hash31, mainImage, ortho, pR, pRefle…
+代码结构为 self-feedback buffer + image，复杂度为 medium-high。Buffer A 做场景 SDF、路径追踪和逐帧累积；Image 对累积结果做曝光、gamma、ACES 和调色输出。 主要技术归类应收敛为：4k executable graphics、SDF furniture modeling、procedural sofa wrinkles、wood grain shader、stylized procedural clouds、Monte Carlo path tracing、multi-bounce accumulation、ACES color grading。 - GLSL 行数：735 - GLSL 字节数：20483 - 主要函数名：Luma, aces, calcNormal, cloud, cloudDist, draw, env, erot, fBox, fBox2, fHalfCapsule, getConeSample, getSampleBiased, hash12, hash22, hash31, mainImage, ortho, pR, pReflect, rndunit, scatterclouds, skyTex, smax, smin, smoothbump, sum, swirl, unlerp, vmax, vmax2, vmin2, voronoi, warp - bufferReads: 2 - textureSamples: 0 - loops: 9 - noiseMentions: 2 - raymarchMentions:…
 
 **独特亮点**
 
@@ -729,6 +792,7 @@ You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发�
 - 深读：[doc](../../../deep-generated/shaders/XtfGzj-Space_Race.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_raymarch_vehicle）
 - 技术标签：星空、星云、行星与宇宙尺度、SDF 基元、布尔组合与 Raymarching、火焰、极光、闪电、等离子与能量线、Shader 内应用、小游戏、GUI 与文字系统、曲线_线段距离、SDF_Raymarching、鼠标、纹理采样
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -738,7 +802,7 @@ You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发�
 
 **做法拆解**
 
-这是 single image pass。代码把车、赛道、隧道、星空、行星、HUD 都写在一个 fragment shader 中。 关键路径： - path(ti) 生成赛道中心线，mainImage() 用它同时驱动车位置、车朝向和相机路径。 - carcarDE() 是车体距离估计器，组合车壳、涡轮、叶片等形体；carcarCE() 用同一坐标系给车身和涡轮分配颜色。 - tunnel(z) 负责周期性隧道段；tubes(pos) 是赛道两侧发光管。 - de(pos) 是场景距离函数。它先把坐标移到赛道局部空间，再用 fold/fractal 构造赛道和坑道，把发光管、隧道和车体距离合并，同时用 minT、minL 记录 glow trap。 - raymarch(from, dir) 最多走 RAY_STEPS，命中车体时会做一次反射；未命中时渲染星空、太阳方向 glow、行星和 atmosphere。 - shade() 汇合直接光、管道光、车灯/涡轮 glow、AO、阴影和材质色；showtrack() 绘制 HUD 里的赛道曲线。 - mainImage() 默认无鼠标时自动在前后镜头之间切换；鼠标按下后可…
+这是 single image pass。代码把车、赛道、隧道、星空、行星、HUD 都写在一个 fragment shader 中。 关键路径： - path(ti) 生成赛道中心线，mainImage() 用它同时驱动车位置、车朝向和相机路径。 - carcarDE() 是车体距离估计器，组合车壳、涡轮、叶片等形体；carcarCE() 用同一坐标系给车身和涡轮分配颜色。 - tunnel(z) 负责周期性隧道段；tubes(pos) 是赛道两侧发光管。 - de(pos) 是场景距离函数。它先把坐标移到赛道局部空间，再用 fold/fractal 构造赛道和坑道，把发光管、隧道和车体距离合并，同时用 minT、minL 记录 glow trap。 - raymarch(from, dir) 最多走 RAY_STEPS，命中车体时会做一次反射；未命中时渲染星空、太阳方向 glow、行星和 atmosphere。 - shade() 汇合直接光、管道光、车灯/涡轮 glow、AO、阴影和材质色；showtrack() 绘制 HUD 里的赛道曲线。 - mainImage() 默认无鼠标时自动在前后镜头之间切换；鼠标按下后可调视角。iChannel1 被当作噪声纹理使用，用于固定机位偏移和行星表面噪声。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 1:texture /media/a/256f...jpg | 0:4dfGRr |
 
 **独特亮点**
 
@@ -766,16 +830,17 @@ You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发�
 - 深读：[doc](../../../deep-generated/shaders/llsXRX-_SIG15_Eve_Arrives.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、音乐 FFT、纹理采样
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-[SIG15] Eve Arrives 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它还会采样 te…
+[SIG15] Eve Arrives 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 calcAO、calcNormal、calcNormalTerrain、calcSoftshadow、calcSoftshadowTerrain 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：485 - GLSL 字节数：12879 - 主要函数名：calcAO, calcNormal, calcNormalTerrain, calcSoftshadow, calcSoftshadowTerrain, hash, intersect, intersectTerrain, mainImage, map, mapT…
+代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：485 - GLSL 字节数：12879 - 主要函数名：calcAO, calcNormal, calcNormalTerrain, calcSoftshadow, calcSoftshadowTerrain, hash, intersect, intersectTerrain, mainImage, map, mapTerrain, matInverse, matRotate, matTranslate, minx, render, sdCapsule, sdEllipsoid, sdSphere, setCamera, shade, shadeTerrain, smax, smin, udRoundBox - bufferReads: 0 - textureSamples: 2 - loops: 8 - noiseMentions: 4 - raymarchMentions: 0 - sdfMentions: 16 - lightingMentions: 0 - derivativeMentions: 0…
 
 **独特亮点**
 
@@ -797,22 +862,27 @@ You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000123-llsXRX-_SIG15_Eve_Arrives/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 calcAO、calcNormal、calcNormalTerrain、calcSoftshadow、calcSoftshadowTerrain、hash 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #960 I've seen... / 太空、星云或天体视觉效果
 
 - 原站：https://www.shadertoy.com/view/ll3fz4
 - 深读：[doc](../../../deep-generated/shaders/ll3fz4-I_ve_seen.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：星空、星云、行星与宇宙尺度、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、相机射线与解析几何求交、解析几何求交、SDF_Raymarching、体素_网格遍历、音乐 FFT
 - Pass/Input：pass buffer 1，image 1；input texture 3，musicstream 1；预览 媒体缺失
 
 **为什么读它**
 
-I've seen... 是一个太空、星云或天体视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / material shading、path tracing / ray tracing、texture / media sampling。它还会采样 musicstream、texture 等外部输入资源。在知识库中…
+I've seen... 是一个太空、星云或天体视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / material shading、path tracing / ray tracing、texture / media sampling。它还会采样 musicstream、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
 
 **做法拆解**
 
-代码结构初判为 buffer + image，复杂度为 high。 主要技术归类为：lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；texture-sampling: texture / media sampling。 - GLSL 行数：867 - GLSL 字节数：26536 - 主要函数名：Hsh, Hsh2, boxImpact, checkWindow, cylinderImpact, fewStars, flare, getCamPos, getNextPlan, getNextPlanBis, getRay, gndFactor, lava, lensflare3D, mainImage, map, mapGnd, metalPlate, moonGlow, shadTrace, shadTraceBis, shadow, sphereImpact, starGlow, stars, tex3D, texBump, trace, traceBis, traceGround,…
+代码结构初判为 buffer + image，复杂度为 high。 主要技术归类为：lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；texture-sampling: texture / media sampling。 - GLSL 行数：867 - GLSL 字节数：26536 - 主要函数名：Hsh, Hsh2, boxImpact, checkWindow, cylinderImpact, fewStars, flare, getCamPos, getNextPlan, getNextPlanBis, getRay, gndFactor, lava, lensflare3D, mainImage, map, mapGnd, metalPlate, moonGlow, shadTrace, shadTraceBis, shadow, sphereImpact, starGlow, stars, tex3D, texBump, trace, traceBis, traceGround, traceWindow, voxInfo, voxInfoBis, winGlow - bufferReads: 0 - textureSamples: 18 - loops: 6 - noiseMentions: 3 - raymarchMentions: 0 - sdfMentions: 3 - lightingMentions: 15 - derivativeMentions: 0 Pas…
 
 **独特亮点**
 
@@ -840,6 +910,7 @@ I've seen... 是一个太空、星云或天体视觉效果。代码结构属于 
 - 深读：[doc](../../../deep-generated/shaders/MlscWX-Turn_n_Burn.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 93
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、SDF_Raymarching、Cubemap、键盘、鼠标
 - Pass/Input：pass buffer 3，image 1；input texture 8，buffer 6，cubemap 1，keyboard 1；预览 视觉可预览
 
@@ -877,6 +948,7 @@ I've seen... 是一个太空、星云或天体视觉效果。代码结构属于 
 - 深读：[doc](../../../deep-generated/shaders/MdXGW2-Venice.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 93
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：水体与海面、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、解析几何求交、高度场追踪、SDF_Raymarching、纹理采样、fBM_多层噪声
 - Pass/Input：pass image 1；input texture 4；预览 完整可预览
 
@@ -886,7 +958,7 @@ I've seen... 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **做法拆解**
 
-单 Image pass，四个纹理输入分别用于 noise、墙面/地面材质、云/月噪声和 gallery 材质。path(time) 让相机沿运河前进，getXoffset(z) 让街道左右摆动。getBuildingInfo 依据 pos.z/BUILDINGSPACING 取得当前建筑 index 和 z 中心，并用左右符号区分河岸；getBuildingParams 通过 hash 给每栋楼高度、内缩、是否有廊道/阳台。 几何由 SDF/CSG 组成：baseBuilding 是带窗洞和窗格的盒体，baseGallery 做拱廊和三角屋檐，baseBridge 做桥。mapTerrain 把地面、桥、路灯球/柱、建筑和 gallery 合并，并用 material id 标记不同表面。水面先用 intersectPlane 命中 y=0 平面，再用 waterHeightMap 的 fbm 波纹扰动法线，把视线 reflect 后再 raymarch 城市场景。intersect 对 mapTerrain sphere tracing 140 步，命中后用 triplanar texcube 采样材质、AO、路灯点光…
+单 Image pass，四个纹理输入分别用于 noise、墙面/地面材质、云/月噪声和 gallery 材质。path(time) 让相机沿运河前进，getXoffset(z) 让街道左右摆动。getBuildingInfo 依据 pos.z/BUILDINGSPACING 取得当前建筑 index 和 z 中心，并用左右符号区分河岸；getBuildingParams 通过 hash 给每栋楼高度、内缩、是否有廊道/阳台。 几何由 SDF/CSG 组成：baseBuilding 是带窗洞和窗格的盒体，baseGallery 做拱廊和三角屋檐，baseBridge 做桥。mapTerrain 把地面、桥、路灯球/柱、建筑和 gallery 合并，并用 material id 标记不同表面。水面先用 intersectPlane 命中 y=0 平面，再用 waterHeightMap 的 fbm 波纹扰动法线，把视线 reflect 后再 raymarch 城市场景。intersect 对 mapTerrain sphere tracing 140 步，命中后用 triplanar texcube 采样材质、AO、路灯点光和随机房间灯光着色。天空通过 getSkyColor 生成深蓝背景、月亮和云。
 
 **独特亮点**
 
@@ -914,16 +986,17 @@ I've seen... 是一个太空、星云或天体视觉效果。代码结构属于 
 - 深读：[doc](../../../deep-generated/shaders/4dlyWX-Meta_CRT.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 92
+- 整理质量：生成记录，待确认深度（reviewed_code_render_limited）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Cubemap、键盘、音乐 FFT、纹理采样
 - Pass/Input：pass buffer 4，common 1，cubemap 1，image 1；input buffer 6，cubemap 2，keyboard 2，texture 2；预览 视觉可预览
 
 **为什么读它**
 
-一个把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shadertoy 里的工程样本。它先模拟文本屏幕和 BASIC 状态，再把屏幕贴到三维 CRT 电视上，通过 scanline、RGB 子像素、干扰噪声、景深、运动模糊和 TAA 表现真实老式显示器质感。
+一个把复古电脑屏幕、CRT 材质和电影级后处理打包在 Shadertoy 里的工程样本。它先模拟文本屏幕和 BASIC 状态，再把屏幕贴到三维 CRT 电视上，通过 scanline、RGB 子像素、干扰噪声、景深、运动模糊和 TAA 表现真实老式显示器质感。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-这是一个超大型 CRT/复古电脑/后处理实验。Buffer A 是简化 BASIC/命令行状态机：有 init_screen、parse、print、list、run/goto 等，使用纹理 texel 作为内存和屏幕字符。Buffer B 渲染低分辨率屏幕图像，包含 C64/Spectrum 风格 loader、字体、像素地址、attribute 地址和屏幕像素读取。 Buffer C 是三维 CRT 电视场景：SDF 电视外壳、屏幕材质、环境光、雾、flare、scanline、RGB pixel matrix、interference noise 和 SampleScreen。Buffer D 做 TAA；Image pass 叠加 DOF、motion blur、tonemap 和 vignette。Cube pass 把 LDR cubemap 转成 HDR 过滤环境。
+这是一个超大型 CRT/复古电脑/后处理实验。Buffer A 是简化 BASIC/命令行状态机：有 init_screen、parse、print、list、run/goto 等，使用纹理 texel 作为内存和屏幕字符。Buffer B 渲染低分辨率屏幕图像，包含 C64/Spectrum 风格 loader、字体、像素地址、attribute 地址和屏幕像素读取。 Buffer C 是三维 CRT 电视场景：SDF 电视外壳、屏幕材质、环境光、雾、flare、scanline、RGB pixel matrix、interference noise 和 SampleScreen。Buffer D 做 TAA；Image pass 叠加 DOF、motion blur、tonemap 和 vignette。Cube pass 把 LDR cubemap 转成 HDR 过滤环境。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/键盘 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
 
 **独特亮点**
 
@@ -945,12 +1018,17 @@ Texel 可以当内存，实现命令行/文本屏幕状态机。；CRT 质感不
 - 代码量巨大，应拆成 CRT 材质、屏幕模拟、TAA/DOF 三类独立文档继续分析。
 - 不适合作为普通“CRT filter”简单样本，它更像完整小系统。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap、技术实现/音视频与输入/键盘 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+
 ### #115 Greek Temple / 程序希腊神庙场景
 
 - 原站：https://www.shadertoy.com/view/ldScDh
 - 深读：[doc](../../../deep-generated/shaders/ldScDh-Greek_Temple.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、2D SDF 图形、纹理采样、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input texture 3，buffer 2；预览 完整可预览
 
@@ -988,6 +1066,7 @@ Texel 可以当内存，实现命令行/文本屏幕状态机。；CRT 质感不
 - 深读：[doc](../../../deep-generated/shaders/WlKXzm-Orbital_Megastructure.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、星空、星云、行星与宇宙尺度、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、键盘、纹理采样、色调映射
 - Pass/Input：pass common 1，image 1；input keyboard 1，texture 1；预览 视觉可预览
 
@@ -1025,6 +1104,7 @@ Image + Common。Common 里放旋转、随机哈希、面板/太阳能板/六边
 - 深读：[doc](../../../deep-generated/shaders/Xtf3zn-Tokyo.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、云、雾、烟与体积积分、解析几何求交、SDF_Raymarching、Blur_Gaussian_Bokeh、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1062,6 +1142,7 @@ Image + Common。Common 里放旋转、随机哈希、面板/太阳能板/六边
 - 深读：[doc](../../../deep-generated/shaders/Xllfzl-Homeward.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：地形、山谷、沙漠与自然场景、音频、鼠标、键盘与交互控制、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样、Bloom_Glow
 - Pass/Input：pass buffer 2，common 1，image 1，sound 1；input buffer 4，texture 4，musicstream 1；预览 媒体缺失
 
@@ -1099,6 +1180,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 深读：[doc](../../../deep-generated/shaders/wdKBz1-Morning_Commute.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、音乐 FFT、纹理采样、Blur_Gaussian_Bokeh、色散_RGB Shift
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 5，musicstream 1，texture 1；预览 媒体缺失
 
@@ -1135,6 +1217,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 深读：[doc](../../../deep-generated/shaders/XdB3Dw-The_Popular_Shader.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、SDF_Raymarching、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1171,6 +1254,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 深读：[doc](../../../deep-generated/shaders/WdVfRc-M-O_from_Wall-E_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、纹理采样、抗锯齿、Bloom_Glow、色调映射
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1207,6 +1291,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 深读：[doc](../../../deep-generated/shaders/ldlcRf-Tribute_-_Journey_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：地形、山谷、沙漠与自然场景、法线、阴影、AO 与基础光照、SDF_Raymarching、音乐 FFT、纹理采样、Bloom_Glow、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input texture 2，musicstream 1；预览 媒体缺失
 
@@ -1243,6 +1328,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 深读：[doc](../../../deep-generated/shaders/fsXXzX-English_Lane.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、曲线_线段距离、SDF_Raymarching、鼠标、Voronoi_Cellular、法线_阴影_AO、体积渲染
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 6；预览 完整可预览
 
@@ -1252,7 +1338,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **做法拆解**
 
-这是大型多 pass 工程。Image、Buffer A、Buffer B 只是宏入口，几乎所有逻辑都在近 3000 行 Common 中。它采用双 buffer 的重投影模式：Buffer A 按子像素象限渲染当前帧局部，Buffer B 保存相机数据，Image 用最近几帧重投影合成，降低完整场景 raymarch 的成本。 场景结构由路径系统驱动。wavyLaneFuncAndDerivative 生成每条 lane 的曲线和导数，sdWavyLane/EvalClosestPath 找到当前点到最近小路/地块边界的距离。AddContributionPath 添加地面小路并沿曲线局部坐标做位移；AddContributionGrass 加草地；AddContributionTrees 在网格点和路径带附近放置树、松树和灌木。pine_tree_cross_section/sdRevolutionPine 用旋转截面生成松树形体。 天空不是简单渐变，cloudDensity 在球壳高度带中定义云密度，traceClouds 预烘/采样云层。walkAndFlyCamera 让相机沿 lane 行走，再在一个约 50 …
+这是大型多 pass 工程。Image、Buffer A、Buffer B 只是宏入口，几乎所有逻辑都在近 3000 行 Common 中。它采用双 buffer 的重投影模式：Buffer A 按子像素象限渲染当前帧局部，Buffer B 保存相机数据，Image 用最近几帧重投影合成，降低完整场景 raymarch 的成本。 场景结构由路径系统驱动。wavyLaneFuncAndDerivative 生成每条 lane 的曲线和导数，sdWavyLane/EvalClosestPath 找到当前点到最近小路/地块边界的距离。AddContributionPath 添加地面小路并沿曲线局部坐标做位移；AddContributionGrass 加草地；AddContributionTrees 在网格点和路径带附近放置树、松树和灌木。pine_tree_cross_section/sdRevolutionPine 用旋转截面生成松树形体。 天空不是简单渐变，cloudDensity 在球壳高度带中定义云密度，traceClouds 预烘/采样云层。walkAndFlyCamera 让相机沿 lane 行走，再在一个约 50 秒循环中飞起并切换到下一条 lane。mainScene 统一做视线、阴影 pass、材质、天空和后处理。
 
 **独特亮点**
 
@@ -1280,6 +1366,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 深读：[doc](../../../deep-generated/shaders/ssBGRG-Red_Crash_-_Procedural_GFX.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：地形、山谷、沙漠与自然场景、SDF 基元、布尔组合与 Raymarching、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1317,6 +1404,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 深读：[doc](../../../deep-generated/shaders/ldl3zN-Piano.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、音乐 FFT、纹理采样、色调映射、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1326,7 +1414,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 
 **做法拆解**
 
-代码结构为单 Image pass，依赖一张噪声/纹理输入，复杂度 medium。源码头部有严格使用限制，包括不能托管、分发、改作、用于商业/非商业项目、NFT 和 AI 训练；本文档只作为本地学习笔记和链接引用。 主要技术归类为：restricted educational reference、SDF hard-surface modeling、procedural interior scene、repeated piano keys、wood/floor material synthesis、sheet music procedural texture、soft shadow/AO、single reflection bounce。 - GLSL 行数：494 - GLSL 字节数：14070 - 主要函数名：obj1 到 obj8, map, raycast, calcNormal, softshadow, calcAO, calcEdges, calcColor, pianoColor, floorColor, paperColor, benchColor, boxmap - bufferReads: 0 - te…
+代码结构为单 Image pass，依赖一张噪声/纹理输入，复杂度 medium。源码头部有严格使用限制，包括不能托管、分发、改作、用于商业/非商业项目、NFT 和 AI 训练；本文档只作为本地学习笔记和链接引用。 主要技术归类为：restricted educational reference、SDF hard-surface modeling、procedural interior scene、repeated piano keys、wood/floor material synthesis、sheet music procedural texture、soft shadow/AO、single reflection bounce。 - GLSL 行数：494 - GLSL 字节数：14070 - 主要函数名：obj1 到 obj8, map, raycast, calcNormal, softshadow, calcAO, calcEdges, calcColor, pianoColor, floorColor, paperColor, benchColor, boxmap - bufferReads: 0 - textureSamples: 8 - loops: 7 - noiseMentions: 0 - raymarchMentions: 1 - sdfMentions: 11 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|--…
 
 **独特亮点**
 
@@ -1354,16 +1442,17 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 - 深读：[doc](../../../deep-generated/shaders/WsSBzh-Selfie_Girl.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 90
+- 整理质量：生成记录，待确认深度（reviewed_code_render_failed）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、曲线_线段距离、SDF_Raymarching、纹理采样、视频输入、Blur_Gaussian_Bokeh、fBM_多层噪声
 - Pass/Input：pass buffer 2，common 1，image 1；input texture 4，buffer 3，volume 2；预览 完整可预览
 
 **为什么读它**
 
-一个复杂的程序化角色 SDF shader。它用大量解析距离函数和 Bezier/segment 结构建出自拍女孩、头发、帽衫、脸部细节和动画表情；背景 pass 独立 raymarch 森林、桥和地面，再用景深 buffer 模糊后与前景人物合成。适合研究高复杂度 SDF 角色、程序化表情动画和多 pass 景深合成；当前本地预览器需要修复 volume…
+一个复杂的程序化角色 SDF shader。它用大量解析距离函数和 Bezier/segment 结构建出自拍女孩、头发、帽衫、脸部细节和动画表情；背景 pass 独立 raymarch 森林、桥和地面，再用景深 buffer 模糊后与前景人物合成。适合研究高复杂度 SDF 角色、程序化表情动画和多 pass 景深合成；当前本地预览器需要修复 volume/sampler3D 兼容性后才能可靠截图。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-这是一个大型多 pass SDF 作品： - Common 是几何/噪声库，包含 smooth min/max、球、椭球、盒、torus、Bezier、segment、cone、rhombus、3D/2D texture noise、fbm 和相机函数。 - Buffer A 渲染背景环境：sdGround、sdBridge、sdForest 构造地面、桥和森林；renderBackground 做背景 raymarch、材质、阴影和距离输出。 - Buffer B 对 Buffer A 做景深 gather，根据背景深度的 circle of confusion 扫描邻域并保持能量。 - Image pass 渲染人物本体：sdHair、sdHoodie、map 组合头发、脸、衣服、五官、手和设备；animTurn、animBlink 和 animHead 控制转头、眨眼、嘴部和头部姿态；最后把人物与已模糊的背景合成。 这个作品的重点不是某个单一 SDF primitive，而是“角色建模 + 表情动画 + 背景环境 + 景深合成”的完整程序片。
+这是一个大型多 pass SDF 作品： - Common 是几何/噪声库，包含 smooth min/max、球、椭球、盒、torus、Bezier、segment、cone、rhombus、3D/2D texture noise、fbm 和相机函数。 - Buffer A 渲染背景环境：sdGround、sdBridge、sdForest 构造地面、桥和森林；renderBackground 做背景 raymarch、材质、阴影和距离输出。 - Buffer B 对 Buffer A 做景深 gather，根据背景深度的 circle of confusion 扫描邻域并保持能量。 - Image pass 渲染人物本体：sdHair、sdHoodie、map 组合头发、脸、衣服、五官、手和设备；animTurn、animBlink 和 animHead 控制转头、眨眼、嘴部和头部姿态；最后把人物与已模糊的背景合成。 这个作品的重点不是某个单一 SDF primitive，而是“角色建模 + 表情动画 + 背景环境 + 景深合成”的完整程序片。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1385,12 +1474,17 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 - 单个作品的结构高度定制，不适合直接当通用角色引擎。
 - 当前没有可信本地截图，需要后续渲染链路修好后补视觉复核。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #85 Skyline / 程序化 SDF 城市生成器
 
 - 原站：https://www.shadertoy.com/view/XtsSWs
 - 深读：[doc](../../../deep-generated/shaders/XtsSWs-Skyline.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：4 / 案例，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、Cubemap、Hash_随机、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 
@@ -1428,16 +1522,17 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 - 深读：[doc](../../../deep-generated/shaders/tdjyzz-Tree_in_the_wind.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 90
+- 整理质量：生成记录，待确认深度（reviewed_code_render_limited）
 - 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、音乐 FFT、纹理采样、抗锯齿、色调映射、法线_阴影_AO
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，texture 2，musicstream 1，volume 1；预览 媒体缺失
 
 **为什么读它**
 
-一个全程序的风中树场景。它不使用外部模型，而是在距离场中构造树干、枝条、枫叶树冠、飘落叶片和地面，再用阴影 pass、主场景 pass、TAA 和后处理表现一棵随风摆动、昼夜变化中的树。
+一个全程序的风中树场景。它不使用外部模型，而是在距离场中构造树干、枝条、枫叶树冠、飘落叶片和地面，再用阴影 pass、主场景 pass、TAA 和后处理表现一棵随风摆动、昼夜变化中的树。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-这是没有模型数据的多 pass 程序树场景。Common 里定义树、叶片、地面和材质逻辑；Buffer A 从太阳方向 march shadow map；Buffer B 渲染主场景并做 TAA；Image pass 做 tonemap、vignette 和 dither。 fTreeSDF 先用包围球提前剔除，再用分支函数和风向构造树干/树枝距离场。fCanopy 在枝条附近重复放置 maple leaf 形状，fFallenLeaves 则在地面生成落叶集合。它不是把山地、树木拆成传统 mesh pass，而是把树干、树冠、落叶和地面都写成程序距离/材质查询，再在主 pass 里统一 march 与光照。 computeFinalLighting 根据材质区分叶、树皮、地面等，叠加太阳、阴影、环境和大气。场景有风、落叶和完整昼夜循环，树冠和叶片位置随时间变化。
+这是没有模型数据的多 pass 程序树场景。Common 里定义树、叶片、地面和材质逻辑；Buffer A 从太阳方向 march shadow map；Buffer B 渲染主场景并做 TAA；Image pass 做 tonemap、vignette 和 dither。 fTreeSDF 先用包围球提前剔除，再用分支函数和风向构造树干/树枝距离场。fCanopy 在枝条附近重复放置 maple leaf 形状，fFallenLeaves 则在地面生成落叶集合。它不是把山地、树木拆成传统 mesh pass，而是把树干、树冠、落叶和地面都写成程序距离/材质查询，再在主 pass 里统一 march 与光照。 computeFinalLighting 根据材质区分叶、树皮、地面等，叠加太阳、阴影、环境和大气。场景有风、落叶和完整昼夜循环，树冠和叶片位置随时间变化。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
 
 **独特亮点**
 
@@ -1459,12 +1554,17 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 - 植物形态是程序近似，缺少真实树种拓扑或物理枝叶模拟。
 - 代码体量大，后续值得单独拆“程序树 SDF”和“落叶/昼夜系统”文档。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“媒体缺失”补截图判断。
+
 ### #230 Abstract Terrain Objects / 抽象科幻地形装置 shader
 
 - 原站：https://www.shadertoy.com/view/ttXGWH
 - 深读：[doc](../../../deep-generated/shaders/ttXGWH-Abstract_Terrain_Objects.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：地形、山谷、沙漠与自然场景、SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1502,6 +1602,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 - 深读：[doc](../../../deep-generated/shaders/lsf3zr-Columns_and_Lights.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、分形_空间折叠、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
@@ -1538,6 +1639,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 - 深读：[doc](../../../deep-generated/shaders/ldd3DX-Surfer_Boy.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 3，texture 3；预览 完整可预览
 
@@ -1574,6 +1676,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 - 深读：[doc](../../../deep-generated/shaders/4slyRs-Alien_corridor.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪、SDF_Raymarching、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 4，image 1；input buffer 5，texture 1；预览 完整可预览
 
@@ -1610,6 +1713,7 @@ Buffer A 负责真正的 raymarch。distfunc 先按 z 轴扭曲坐标，把平�
 - 深读：[doc](../../../deep-generated/shaders/MtdSWS-Industrial_Complex.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、色调映射、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1619,7 +1723,7 @@ Buffer A 负责真正的 raymarch。distfunc 先按 z 轴扭曲坐标，把平�
 
 **做法拆解**
 
-单 Image pass，输入一张纹理用于三平面采样和 bump。整体是沿相机路径前进的重复工业空间，FAR=50，WARM 和 SHOW_DETAILS 默认启用。 camPath(t) 用 sin/cos 在 x/y 上摆动，z 方向随时间前进。lattice(p) 是主体距离场：先用 mod(p, vec3(32,16,32)) 重复空间，再组合洞口、地板、墙板窗口、栏杆、立柱、圆柱和方柱孔洞等结构。Menger(q) 生成类似 Menger/Void Cube 的局部细节，并写入 objID/bObjID 供材质分支使用。 map(p) 对场景做整体偏移后调用 lattice，返回略缩放的距离。trace 最多 80 步。命中后，nr 估算法线并同时做边缘检测；cao、softShadow、envMap、blackbodyPalette 分别负责环境遮蔽、软阴影、环境反射和暖色雾光。 材质侧有两类 bump：tex3D 从 iChannel0 做三平面纹理采样，bumpFunction 根据地板 tile 或高频 Menger(p*4) 生成函数 bump。doBumpMap 把函数 bump 与边缘检测叠加，使墙…
+单 Image pass，输入一张纹理用于三平面采样和 bump。整体是沿相机路径前进的重复工业空间，FAR=50，WARM 和 SHOW_DETAILS 默认启用。 camPath(t) 用 sin/cos 在 x/y 上摆动，z 方向随时间前进。lattice(p) 是主体距离场：先用 mod(p, vec3(32,16,32)) 重复空间，再组合洞口、地板、墙板窗口、栏杆、立柱、圆柱和方柱孔洞等结构。Menger(q) 生成类似 Menger/Void Cube 的局部细节，并写入 objID/bObjID 供材质分支使用。 map(p) 对场景做整体偏移后调用 lattice，返回略缩放的距离。trace 最多 80 步。命中后，nr 估算法线并同时做边缘检测；cao、softShadow、envMap、blackbodyPalette 分别负责环境遮蔽、软阴影、环境反射和暖色雾光。 材质侧有两类 bump：tex3D 从 iChannel0 做三平面纹理采样，bumpFunction 根据地板 tile 或高频 Menger(p*4) 生成函数 bump。doBumpMap 把函数 bump 与边缘检测叠加，使墙面、地板和梁柱都带有雕刻感。 主函数里相机看向路径前方，灯光位置也取更远的路径点并翻转 x，形成“前方有暖光”的走廊氛围。命中后综合漫反射、高光、Fresnel、环境反射、边缘暗化和 warm haze，最后 sqrt gamma 输出。
 
 **独特亮点**
 
@@ -1646,6 +1750,7 @@ Buffer A 负责真正的 raymarch。distfunc 先按 z 轴扭曲坐标，把平�
 - 深读：[doc](../../../deep-generated/shaders/4df3DS-Infinite_City.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：Hash、随机、噪声与 fBM、SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、高度场追踪、SDF_Raymarching、鼠标、纹理采样、Hash_随机
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
@@ -1683,16 +1788,17 @@ Voronoi 最近点可以给对象 id，次近距离差可以给街道/边界。�
 - 深读：[doc](../../../deep-generated/shaders/XlcSzM-Matroshka_.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、音乐 FFT、视频输入、抗锯齿、Bloom_Glow
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
 **为什么读它**
 
-Matroshka! 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它还会采样 music…
+Matroshka! 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、lighting / material shading。它还会采样 musicstream 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 high。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive。 - GLSL 行数：1160 - GLSL 字节数：37065 - 主要函数名：CameraSetup, Eyes, Face, Flower, GetStoneTiles, Ground, GroundAO, GroundMat, GroundNormal, Hair, Kremlin, L2, Leaf, MatroshkaBottom,…
+代码结构初判为 single image pass，复杂度为 high。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive。 - GLSL 行数：1160 - GLSL 字节数：37065 - 主要函数名：CameraSetup, Eyes, Face, Flower, GetStoneTiles, Ground, GroundAO, GroundMat, GroundNormal, Hair, Kremlin, L2, Leaf, MatroshkaBottom, MatroshkaDist, MatroshkaMat, MatroshkaNormal, MatroshkaTex, MatroshkaTop, Mouth, N1, N2, N21, N31, Noise, NoiseTex, PointFlower, PolarCoords, RoseTex, RotY, RotZ, Scarf, SpiralCoords, SplitMatroshkaA…
 
 **独特亮点**
 
@@ -1720,16 +1826,17 @@ Matroshka! 是一个以程序几何为核心的三维 shader。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/XdSGDc-Rainy_London.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass image 1；input texture 2，musicstream 1；预览 媒体缺失
 
 **为什么读它**
 
-Rainy London 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading、temporal feedback / accumulation。它还会…
+Rainy London 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading、temporal feedback / accumulation。它还会采样 musicstream、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 high。 主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：356 - GLSL 字节数：11102 - 主要函数名：GetCameraRay, GetCameraRayLookat, GetDistanceBox, Hash, MapToScene, Noise, Normal, Raymarch, Render, RotateY, RoundBox, main…
+代码结构初判为 single image pass，复杂度为 high。 主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：356 - GLSL 字节数：11102 - 主要函数名：GetCameraRay, GetCameraRayLookat, GetDistanceBox, Hash, MapToScene, Noise, Normal, Raymarch, Render, RotateY, RoundBox, mainImage, sMin - bufferReads: 0 - textureSamples: 6 - loops: 6 - noiseMentions: 10 - raymarchMentions: 3 - sdfMentions: 0 - lightingMentions: 11 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | …
 
 **独特亮点**
 
@@ -1757,16 +1864,17 @@ Rainy London 是一个太空、星云或天体视觉效果。代码结构属于 
 - 深读：[doc](../../../deep-generated/shaders/XlsyWB-Glow_City.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：3 / 核心，优先级 89
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：火焰、极光、闪电、等离子与能量线、云、雾、烟与体积积分、Hash、随机、噪声与 fBM、SDF_Raymarching、Bloom_Glow、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Glow City 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、volumetric rendering、lighting / material shading。它基本依靠 GLSL 程序生成画面，没…
+Glow City 是一个火焰、能量或发光体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、volumetric rendering、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 castRay、hash1、hash2、hash3、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading。 - GLSL 行数：179 - GLSL 字节数：5652 - 主要函数名：castRay, hash1, hash2, hash3, mainImage, noise1 - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |-…
+代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading。 - GLSL 行数：179 - GLSL 字节数：5652 - 主要函数名：castRay, hash1, hash2, hash3, mainImage, noise1 - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 castRay、hash1、hash2、hash3、mainImage、noise1 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1788,22 +1896,27 @@ Glow City 是一个火焰、能量或发光体效果。代码结构属于 single
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000126-XlsyWB-Glow_City/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 castRay、hash1、hash2、hash3、mainImage、noise1 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #878 Morning city / Morning city 相关的程序视觉效果
 
 - 原站：https://www.shadertoy.com/view/XsBSRG
 - 深读：[doc](../../../deep-generated/shaders/XsBSRG-Morning_city.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：4 / 核心，优先级 89
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：Hash、随机、噪声与 fBM、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Morning city 是一个Morning city 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 …
+Morning city 是一个Morning city 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 cars、mainImage、noise、polygonXY、polygonXZ 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading。 - GLSL 行数：418 - GLSL 字节数：17249 - 主要函数名：cars, mainImage, noise, polygonXY, polygonXZ, polygonYZ, rand, textureGround, textureRoof, textureWall - bufferReads: 0 - textureSamples: 0 - loops: 6 - noiseMentions: 18 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | | image |…
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading。 - GLSL 行数：418 - GLSL 字节数：17249 - 主要函数名：cars, mainImage, noise, polygonXY, polygonXZ, polygonYZ, rand, textureGround, textureRoof, textureWall - bufferReads: 0 - textureSamples: 0 - loops: 6 - noiseMentions: 18 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 cars、mainImage、noise、polygonXY、polygonXZ、polygonYZ 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1825,22 +1938,27 @@ Morning city 是一个Morning city 相关的程序视觉效果。代码结构属
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000123-XsBSRG-Morning_city/thumbnail.png
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 cars、mainImage、noise、polygonXY、polygonXZ、polygonYZ 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #83 Enscape Cube / 海面体积云与漂浮立方体的综合渲染器
 
 - 原站：https://www.shadertoy.com/view/4dSBDt
 - 深读：[doc](../../../deep-generated/shaders/4dSBDt-Enscape_Cube.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 88
+- 整理质量：生成记录，待确认深度（reviewed_code_render_limited）
 - 技术标签：水体与海面、云、雾、烟与体积积分、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、纹理采样、抗锯齿、Bloom_Glow、色散_RGB Shift
 - Pass/Input：pass buffer 3，image 1；input buffer 4，texture 3，volume 1；预览 完整可预览
 
 **为什么读它**
 
-一个海面体积云与漂浮立方体的综合渲染器。它把程序海浪、体积云散射、天空反射、GGX/菲涅尔水面、SDF 立方体、bloom、ACES 和 TAA 组合起来，目标是表现一个在海面上漂浮并被云天环境反射的 Enscape logo 场景。
+一个海面体积云与漂浮立方体的综合渲染器。它把程序海浪、体积云散射、天空反射、GGX/菲涅尔水面、SDF 立方体、bloom、ACES 和 TAA 组合起来，目标是表现一个在海面上漂浮并被云天环境反射的 Enscape logo 场景。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-这是多 pass 工程型 shader。Buffer A 是主场景，包含云、海水、天空、立方体、反射和水面相互作用。clouds 使用 weather/noise 纹理建云密度，skyRay 沿大气层 raymarch 云并用 lightRay 做日光透射。水面来自 TDM Seascape 风格的 sea_octave 和 mapWater，heightMapTracing 追踪海面。 立方体用 map/renderCube 表示，setupCubeForm 根据水面高度设置漂浮姿态，getSeaColor 会在水面反射 sky 或 cube。Buffer B 做 bloom/ACES/自动曝光，Buffer C 做 Marco Salvi 风格的 TAA 历史混合，Image pass 做色差和 vignette 后处理。
+这是多 pass 工程型 shader。Buffer A 是主场景，包含云、海水、天空、立方体、反射和水面相互作用。clouds 使用 weather/noise 纹理建云密度，skyRay 沿大气层 raymarch 云并用 lightRay 做日光透射。水面来自 TDM Seascape 风格的 sea_octave 和 mapWater，heightMapTracing 追踪海面。 立方体用 map/renderCube 表示，setupCubeForm 根据水面高度设置漂浮姿态，getSeaColor 会在水面反射 sky 或 cube。Buffer B 做 bloom/ACES/自动曝光，Buffer C 做 Marco Salvi 风格的 TAA 历史混合，Image pass 做色差和 vignette 后处理。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/后处理/抗锯齿 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1861,3 +1979,7 @@ Morning city 是一个Morning city 相关的程序视觉效果。代码结构属
 - 当前本地 WebGL 编译失败，需要兼容 textureLod/volume texture 后再复核截图。
 - 代码量大且混用多来源技术，适合拆分成云、水、反射、TAA 子文档。
 - 作者注释也提到某些 Chrome 环境有编译问题。
+
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/后处理/抗锯齿 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。

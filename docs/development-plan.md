@@ -12,7 +12,7 @@
 - 已生成 1000 条静态相似关系索引：`curation/knowledge/generated/related-index.json`。
 - 已生成 1000 条中文树形分类：`curation/knowledge/generated/shader-taxonomy.json`、`curation/knowledge/generated/taxonomy-tree.json` 和 `curation/knowledge/taxonomy-map.md`。分类用于视觉/技术浏览，当前学习主线以 `shader-learning-map.json` 为准。
 - 已生成 1000 条学习分类：`curation/knowledge/generated/shader-learning-map.json`，覆盖学习阶段、章节、难度、角色、练习方向和对照阅读上下文。
-- 已生成深度教学手册：`curation/knowledge/teaching-manual/README.md`，拆成 28 个学习章节，包含技术分布、同类 shader 合并阅读和逐个 shader 做法拆解。
+- 已生成深度教学手册：`curation/knowledge/teaching-manual/README.md`，拆成 28 个学习章节，包含整理质量分层、导学路线、技术分布、同类 shader 合并阅读和逐个 shader 做法拆解。
 - 已生成初次分析队列：131 条进入队列，其中 P0 0、P1 0、P2 131。主入口为 `docs/initial-analysis-queue.md` 和 `reports/initial-analysis-queue.json`。
 - 已生成二次深读/排查队列：425 条进入队列，其中 P0 2、P1 137、P2 286。初次分析队列清完前，二次复查降为次要任务。
 - 当前 1000 个 shader 都已有知识库记录、中文副标题、来源 URL、深读文档入口和树形分类；剩余未完成项不是“缺失分析入口”，而是 131 条 P2 初次深读增强和 425 条复查/运行时抽检。
@@ -160,7 +160,8 @@
 - `learning-taxonomy-v1.json` 定义 6 个学习阶段和 28 个学习章节。
 - `learning-overrides.json` 保存人工阅读后的学习分类覆盖，当前 1000 条均已纳入学习路线。
 - `shader-learning-book.md` 是轻量学习路线索引。
-- `teaching-manual/README.md` 是深度教学手册入口，每章自动生成技术簇、案例详解、独特亮点和对照阅读。
+- `teaching-manual/README.md` 是深度教学手册入口，每章自动生成导学路线、技术簇、案例详解、独特亮点和对照阅读。
+- `teaching-manual/01-curation-quality.md` 记录已深读/草稿分布和下一批补写队列。
 - Web 查看器已使用学习分类作为主要学习属性，并提供教学手册入口。
 
 待做：

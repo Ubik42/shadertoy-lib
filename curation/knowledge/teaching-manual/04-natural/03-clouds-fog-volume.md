@@ -27,12 +27,51 @@
 
 先分清主体来自几何、噪声还是体积积分，再看光照和雾如何把效果读成自然现象。自然类 shader 的相机和调色通常也是算法的一部分。
 
+## 导学路线
+
+### 先读代表案例
+
+优先从这些条目进入本章。它们要么已经深读，要么在当前章节里优先级最高，适合建立本章的基本判断。
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader | 已深读，可直接学习（reviewed_visual_and_code_mit） | Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它把昂贵的大气积分压缩为 GetAtmosphere 近似函数，再用多 buffer 缓存地形、云层和遮挡，最终得到日落地表、空中透视和太空视角都可用的行星… | [doc](../../../deep-generated/shaders/lcfSRl-Fast_Atmosphere.md) |
+| #770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现 | 已深读，可直接学习（reviewed_visual_and_code_volumetric_cloud_runtime） | 一个教学价值很高的体积云实现。它先在 Buffer A 生成可插值的 Perlin-Worley 3D 噪声 atlas，用 Buffer C 做云分布图、Buffer B 管相机状态，再在 Image pass 中对云 AABB 做密度… | [doc](../../../deep-generated/shaders/3sffzj-VOLUMETRIC_CLOUD.md) |
+| #47 VolumetricIntegration / 参与介质体积积分教学 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个参与介质体积积分教学 shader。它用简单 SDF 场景和高度雾展示普通散射积分与改进解析步长积分的差异，尤其针对高 extinction/high scattering 情况。适合学习 volumetric fog、transmi… | [doc](../../../deep-generated/shaders/XlBSRz-VolumetricIntegration.md) |
+| #445 Photoreal Clouds / 用随机路径追踪思路渲染云体多次散射的 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个用随机路径追踪思路渲染云体多次散射的 shader。它没有为 bounce 单独写嵌套循环，而是在 marching 过程中按局部介质密度随机改变 ray 方向，让云、空气、地面和固体都参与同一套吸收、散射和发射模型，再通过自反馈 b… | [doc](../../../deep-generated/shaders/tlcSzs-Photoreal_Clouds.md) |
+| #468 Cloud raymarching / 教学型体积云 marcher | 已深读，可直接学习（reviewed_visual_and_code） | 一个教学型体积云 marcher。它用 FBM 密度函数定义球状云团，沿视线固定步长积分密度和透射率，必要时再沿太阳方向做短距离 light marching，展示云体渲染中 density、absorption、transmittanc… | [doc](../../../deep-generated/shaders/WslGWl-Cloud_raymarching.md) |
+| #644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader | 已深读，可直接学习（reviewed_visual_and_code_mit） | MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系数、臭氧吸收和双层积分计算视线上的天空颜色，代码注释直接解释 optical depth、phase function、scale height 和 li… | [doc](../../../deep-generated/shaders/wlBXWK-Atmospheric_scattering_explained.md) |
+| #689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例 | 已深读，可直接学习（reviewed_visual_and_code_volumetric_raymarch） | Overcast Cloud 可作为“高成本大气云层镜头”的综合案例。复刻时不要直接照搬 1800 行，而是拆成四层：云高度缓存、云层距离/密度函数、大气散射积分、前景窗口和镜头 flare 合成。 | [doc](../../../deep-generated/shaders/tl33Rn-Overcast_Cloud.md) |
+| #807 Equi-Angular Sampling / 参与介质重要性采样教学 shader | 已深读，可直接学习（reviewed_visual_and_code） | Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在同一个雾状球体场景中用红线分出左右两半，左侧按介质散射距离采样，右侧按点光的等角采样，直观展示 equi-angular sampling 在点光… | [doc](../../../deep-generated/shaders/Xdf3zB-Equi-Angular_Sampling.md) |
+
+### 横向比较顺序
+
+- Hash、随机、噪声与 fBM：14 个。先读 #468 Cloud raymarching / 教学型体积云 marcher、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#551 Volume raycasting / 基础体积 raycasting 示例，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 星空、星云、行星与宇宙尺度：5 个。先读 #759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader、#121 Atmospheric Scattering Sample / 大气散射教学样本，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 多 Pass 管线、反馈 Buffer 与时间累积：5 个。先读 #770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现、#445 Photoreal Clouds / 用随机路径追踪思路渲染云体多次散射的 shader、#662 Production Sky Rendering / Hillaire 2020 风格生产天空 LUT shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 水体与海面：4 个。先读 #268 doski canady / 球形大气散射和反射云海 shader、#354 Weather / 快速海上天气 shader、#275 The sun, the sky and the clouds / 天空现象混合实验 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 法线、阴影、AO 与基础光照：3 个。先读 #47 VolumetricIntegration / 参与介质体积积分教学 shader、#633 Single Scattering / 均匀介质单次散射教学 shader、#658 Volumetric Raymarching Sample / 多点光体积 raymarch 教学 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+
+### 下一批补写重点
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #662 Production Sky Rendering / Hillaire 2020 风格生产天空 LUT shader | 生成记录，待确认深度（reviewed_code_local_preview_issue_production_sky） | Hillaire 2020 风格生产天空 LUT shader。它把大气渲染拆成 transmittance LUT、multiple-scattering LUT、sky-view LUT 和最终 tonemap 输出，适合学习 Ray… | [doc](../../../deep-generated/shaders/slSXRW-Production_Sky_Rendering.md) |
+| #532 STARRY NIGHT / 月光星空体积云 shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个月光星空体积云 shader。它先在 Buffer B 生成 Perlin-Worley 3D 噪声 atlas、云图和月面纹理，再在 Image pass 中用月亮方向做体积云散射、星点和月面合成。 | [doc](../../../deep-generated/shaders/3dlfWs-STARRY_NIGHT.md) |
+| #130 STELLAR CLOUDS / 多 buffer 体积星云渲染器 | 生成记录，待确认深度（reviewed_code_render_limited） | 一个多 buffer 体积星云渲染器。它把相机状态存在 Buffer A，在 Buffer B 中对 gyroid/fbm 密度场做盒体 raymarch，并为每个采样点追踪太阳方向光照、吸收、散射和辉光，最后通过 Image pass … | [doc](../../../deep-generated/shaders/DtdSz7-STELLAR_CLOUDS.md) |
+| #889 Sky001 / 分形结构或迭代形体效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Sky001 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、fractal ite… | [doc](../../../deep-generated/shaders/XsVGz3-Sky001_.md) |
+| #887 Fur Distance Field / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Fur Distance Field 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance … | [doc](../../../deep-generated/shaders/XsfSR8-Fur_Distance_Field.md) |
+| #87 Volumetric lighting / 体积数据光照实验 | 生成记录，待确认深度（reviewed_code_render_limited） | 一个体积数据光照实验。它先在 cubemap 中缓存三维体素密度，再为每个 voxel 预计算沿光源方向的透射光，最终相机 raymarch 时直接读取密度和 light amount 进行体积合成，适合研究体积烟雾/星云的分步光照管线。 | [doc](../../../deep-generated/shaders/tdjBR1-Volumetric_lighting.md) |
+
+本章学习目标：掌握沿射线累积密度、透射率、散射、步长和体积光照。
+
 ## 本章技术分布
 
 - Shader 数量：49
 - 难度范围：2-5
 - 角色结构：核心 18，教程 16，参考 6，案例 4，进阶 4，封顶 1
 - 预览能力：完整可预览 44，视觉可预览 3，媒体缺失 2
+- 整理质量：已深读 43，结构化草稿 2，其他生成/未知 4
 
 高频辅助技术：
 
@@ -57,7 +96,7 @@
 
 ### Hash、随机、噪声与 fBM（14）
 
-共同技术：掌握沿射线累积密度、透射率、散射、步长和体积光照。主要共享 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/体积渲染、技术实现/几何生成/SDF_Raymarching。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/体积渲染、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -70,7 +109,7 @@
 
 ### 星空、星云、行星与宇宙尺度（5）
 
-共同技术：掌握沿射线累积密度、透射率、散射、步长和体积光照。主要共享 技术实现/渲染与材质/体积渲染、技术实现/运行能力/可完整预览、技术实现/后处理/Bloom_Glow。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/体积渲染、技术实现/运行能力/可完整预览、技术实现/后处理/Bloom_Glow。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -82,7 +121,7 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（5）
 
-共同技术：掌握沿射线累积密度、透射率、散射、步长和体积光照。主要共享 技术实现/后处理/色调映射、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/体积渲染。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/后处理/色调映射、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/体积渲染。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -94,7 +133,7 @@
 
 ### 水体与海面（4）
 
-共同技术：掌握沿射线累积密度、透射率、散射、步长和体积光照。主要共享 技术实现/渲染与材质/反射_折射_Fresnel、技术实现/渲染与材质/体积渲染、技术实现/音视频与输入/鼠标。
+合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/渲染与材质/反射_折射_Fresnel、技术实现/渲染与材质/体积渲染、技术实现/音视频与输入/鼠标。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -105,7 +144,7 @@
 
 ### 法线、阴影、AO 与基础光照（3）
 
-共同技术：掌握沿射线累积密度、透射率、散射、步长和体积光照。主要共享 技术实现/几何生成/解析几何求交、技术实现/渲染与材质/体积渲染、技术实现/运行能力/可完整预览。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/解析几何求交、技术实现/渲染与材质/体积渲染、技术实现/运行能力/可完整预览。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -115,7 +154,7 @@
 
 ### 纹理、Cubemap、视频与外部媒体（3）
 
-共同技术：掌握沿射线累积密度、透射率、散射、步长和体积光照。主要共享 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -125,7 +164,7 @@
 
 ### 性能、压缩表达、Code Golf 与 Demoscene 技巧（3）
 
-共同技术：掌握沿射线累积密度、透射率、散射、步长和体积光照。主要共享 技术实现/渲染与材质/法线_阴影_AO、技术实现/渲染与材质/体积渲染、技术实现/程序信号/fBM_多层噪声。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/渲染与材质/法线_阴影_AO、技术实现/渲染与材质/体积渲染、技术实现/程序信号/fBM_多层噪声。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -135,7 +174,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（3）
 
-共同技术：掌握沿射线累积密度、透射率、散射、步长和体积光照。主要共享 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -145,7 +184,7 @@
 
 ### PBR、BRDF、粗糙度与金属度（2）
 
-共同技术：掌握沿射线累积密度、透射率、散射、步长和体积光照。主要共享 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -154,7 +193,7 @@
 
 ### 空间重复、镜像、折叠与分形距离估计（2）
 
-共同技术：掌握沿射线累积密度、透射率、散射、步长和体积光照。主要共享 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/体积渲染。
+合并读法：这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/体积渲染。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -163,7 +202,7 @@
 
 ### 大型场景组织、材质 ID、模块化与镜头（2）
 
-共同技术：掌握沿射线累积密度、透射率、散射、步长和体积光照。主要共享 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/体积渲染。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/体积渲染。 本章目标仍然是：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -178,6 +217,7 @@
 - 深读：[doc](../../../deep-generated/shaders/lcfSRl-Fast_Atmosphere.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：5 / 参考，优先级 98
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mit）
 - 技术标签：星空、星云、行星与宇宙尺度、地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、抗锯齿、色调映射
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 11，texture 6；预览 完整可预览
 
@@ -187,7 +227,7 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 
 **做法拆解**
 
-代码结构为 multi-buffer cached renderer，复杂度为 high。它不是普通反馈动画，而是把地形、遮挡、云和最终合成分到多个 buffer 中缓存/复用，再由 Image pass 做 FXAA 和抖动输出。 主要技术归类应收敛为：analytic atmospheric scattering、Rayleigh/Mie approximation、aerial perspective、terrain depth cache、cloud layer raymarching、god rays and occlusion buffer、planet intersection、multi-pass compositing、FXAA/dither postprocess。 - GLSL 行数：1487 - GLSL 字节数：46691 - 主要函数名：Cloud, CloudShape, ExpandPackedNormal, GetCamera, GetCloudShadow, GetFogWeight, GetRayleighMie, GetTemporalStability, GetTerrain, G…
+代码结构为 multi-buffer cached renderer，复杂度为 high。它不是普通反馈动画，而是把地形、遮挡、云和最终合成分到多个 buffer 中缓存/复用，再由 Image pass 做 FXAA 和抖动输出。 主要技术归类应收敛为：analytic atmospheric scattering、Rayleigh/Mie approximation、aerial perspective、terrain depth cache、cloud layer raymarching、god rays and occlusion buffer、planet intersection、multi-pass compositing、FXAA/dither postprocess。 - GLSL 行数：1487 - GLSL 字节数：46691 - 主要函数名：Cloud, CloudShape, ExpandPackedNormal, GetCamera, GetCloudShadow, GetFogWeight, GetRayleighMie, GetTemporalStability, GetTerrain, GetUV, Height, Lum, MarchTerrain, Noise, Noised, PhaseM, PhaseR, Random, Render, ResolveClouds, Terrain, TerrainNormal, TonemapACES, fxaa, hash11, hash12, hash14, hash21, hash32, mainImage, pow4, pow8,…
 
 **独特亮点**
 
@@ -215,6 +255,7 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 - 深读：[doc](../../../deep-generated/shaders/3sffzj-VOLUMETRIC_CLOUD.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：5 / 教程，优先级 97
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_volumetric_cloud_runtime）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、体素_网格遍历、麦克风_摄像头、鼠标、纹理采样
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 7，texture 1；预览 完整可预览
 
@@ -224,7 +265,7 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 
 **做法拆解**
 
-这是 Common + Buffer A/B/C + Image 的完整体积云管线。 Buffer A 在第一帧生成 Perlin-Worley / Worley 3D 噪声 atlas。atlas 是 6x6 个 34x34 tile，每个 tile 对应 32x32 的 z slice，外围有 halo cell 方便插值；R/G 两个通道存相邻 z 层，后续一次纹理读取即可做层间 mix。Buffer B 只在前几个像素保存相机极角、上一帧鼠标、相机位置、分辨率变化和鼠标按下状态。Buffer C 生成三团重叠圆形组成的 cloud map，控制云在哪里出现。 Image pass 读取三类数据做体积积分。clouds() 先用 cloud map 和高度 shaping 得到基础密度，再用 Buffer A 的 Perlin-Worley 主形状和 detail noise carve 掉空洞。mainRay() 在云 AABB 内做 32 步 primary raymarch，遇到密度后调用 lightRay() 沿太阳方向做 10 步采样，结合 Beer-Lambert、powder effect、双瓣 Hen…
+这是 Common + Buffer A/B/C + Image 的完整体积云管线。 Buffer A 在第一帧生成 Perlin-Worley / Worley 3D 噪声 atlas。atlas 是 6x6 个 34x34 tile，每个 tile 对应 32x32 的 z slice，外围有 halo cell 方便插值；R/G 两个通道存相邻 z 层，后续一次纹理读取即可做层间 mix。Buffer B 只在前几个像素保存相机极角、上一帧鼠标、相机位置、分辨率变化和鼠标按下状态。Buffer C 生成三团重叠圆形组成的 cloud map，控制云在哪里出现。 Image pass 读取三类数据做体积积分。clouds() 先用 cloud map 和高度 shaping 得到基础密度，再用 Buffer A 的 Perlin-Worley 主形状和 detail noise carve 掉空洞。mainRay() 在云 AABB 内做 32 步 primary raymarch，遇到密度后调用 lightRay() 沿太阳方向做 10 步采样，结合 Beer-Lambert、powder effect、双瓣 Henyey-Greenstein 和多重散射近似。为了减少低步数 banding，代码读取 blue noise texture，并把黄金比例偏移叠加到帧序列里。最后用 ACES Filmic tone mapping 和 gamma 输出。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Ima…
 
 **独特亮点**
 
@@ -252,6 +293,7 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 - 深读：[doc](../../../deep-generated/shaders/XlBSRz-VolumetricIntegration.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 教程，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：法线、阴影、AO 与基础光照、读 ShaderToy 工程、拆函数与调试、解析几何求交、SDF_Raymarching、纹理采样、色调映射、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -289,6 +331,7 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 - 深读：[doc](../../../deep-generated/shaders/tlcSzs-Photoreal_Clouds.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：5 / 参考，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、Hash、随机、噪声与 fBM、曲线_线段距离、SDF_Raymarching、鼠标、色调映射、Hash_随机
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
@@ -298,7 +341,7 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 
 **做法拆解**
 
-三 pass：Common 放随机哈希、连续 3D noise 和 Catmull-Rom 采样；Buffer A 做随机介质 marcher 并自反馈累积；Image 对累积 HDR buffer 做 tone mapping。 核心抽象是 ScatterData，把每个空间点的介质写成 scatter、tint、emission、scatterTint、eccentricity。SampleMedia 用多层 Noise 生成云的 SDF，叠加地面和测试物体/环面，把空气、云、地面和物体都看作不同密度的介质。Buffer A 对每个像素跑多个随机 pass，每条 ray 最多 march 150 步；遇到散射事件时，一部分概率直接采样太阳方向并进入 shadow loop，另一部分用 SphereMap 生成随机散射方向并按 eccentricity 偏置。最后把 emission 写回 buffer，并在鼠标未按下时和上一帧累积。 Image pass 把 fragColour.rgb / fragColour.a 的平均辐射做自定义 HDR-to-LDR 曲线，支持低样本 mosaic preview 和降分辨率时…
+三 pass：Common 放随机哈希、连续 3D noise 和 Catmull-Rom 采样；Buffer A 做随机介质 marcher 并自反馈累积；Image 对累积 HDR buffer 做 tone mapping。 核心抽象是 ScatterData，把每个空间点的介质写成 scatter、tint、emission、scatterTint、eccentricity。SampleMedia 用多层 Noise 生成云的 SDF，叠加地面和测试物体/环面，把空气、云、地面和物体都看作不同密度的介质。Buffer A 对每个像素跑多个随机 pass，每条 ray 最多 march 150 步；遇到散射事件时，一部分概率直接采样太阳方向并进入 shadow loop，另一部分用 SphereMap 生成随机散射方向并按 eccentricity 偏置。最后把 emission 写回 buffer，并在鼠标未按下时和上一帧累积。 Image pass 把 fragColour.rgb / fragColour.a 的平均辐射做自定义 HDR-to-LDR 曲线，支持低样本 mosaic preview 和降分辨率时的 Catmull-Rom 重建。
 
 **独特亮点**
 
@@ -326,6 +369,7 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 - 深读：[doc](../../../deep-generated/shaders/WslGWl-Cloud_raymarching.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：2 / 教程，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、SDF_Raymarching、抗锯齿、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -363,6 +407,7 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 - 深读：[doc](../../../deep-generated/shaders/wlBXWK-Atmospheric_scattering_explained.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 教程，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mit）
 - 技术标签：星空、星云、行星与宇宙尺度、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、鼠标、Bloom_Glow、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -372,7 +417,7 @@ MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系�
 
 **做法拆解**
 
-这是 single image pass 的大气散射教程，源码顶部包含 MIT License 和详细更新日志。核心是 calculate_scattering()：沿视线采样大气，再从每个视线采样点沿太阳方向采样光路，计算光学深度、Rayleigh/Mie/absorption 的衰减和入射散射。 关键路径： - 常量区定义行星半径、气层半径、Rayleigh/Mie 系数、臭氧吸收系数、Mie 相函数参数 G、尺度高度和采样步数。 - calculate_scattering() 先求 ray 与大气球的进入/退出距离，再进行 primary ray integration。 - 每个 primary sample 计算海拔高度、Rayleigh/Mie 指数密度、臭氧吸收分布，并累积 view ray 的 optical depth。 - 内层 light ray loop 从采样点往太阳方向积分，得到该点能接收到多少太阳光。 - 相函数由 phase_ray 和 phase_mie 表示，最终与 beta_ray/beta_mie/attn 合成散射光，再用 opacity 混合 scene color。 - ra…
+这是 single image pass 的大气散射教程，源码顶部包含 MIT License 和详细更新日志。核心是 calculate_scattering()：沿视线采样大气，再从每个视线采样点沿太阳方向采样光路，计算光学深度、Rayleigh/Mie/absorption 的衰减和入射散射。 关键路径： - 常量区定义行星半径、气层半径、Rayleigh/Mie 系数、臭氧吸收系数、Mie 相函数参数 G、尺度高度和采样步数。 - calculate_scattering() 先求 ray 与大气球的进入/退出距离，再进行 primary ray integration。 - 每个 primary sample 计算海拔高度、Rayleigh/Mie 指数密度、臭氧吸收分布，并累积 view ray 的 optical depth。 - 内层 light ray loop 从采样点往太阳方向积分，得到该点能接收到多少太阳光。 - 相函数由 phase_ray 和 phase_mie 表示，最终与 beta_ray/beta_mie/attn 合成散射光，再用 opacity 混合 scene color。 - ray_sphere_intersect() 只保留给行星本体求交；大气求交已内联在 calculate_scattering() 中。 - skylight() 额外沿表面法线采样大气，用于给行星暗面补一点 sky light。 - mainImage() 选择 camera mode，读取鼠标或时间决定太阳方向，渲染行星和大气。 这个样本适合当作“物理参数可解释的大气散射骨架”，比单纯视觉 sky…
 
 **独特亮点**
 
@@ -400,16 +445,17 @@ MIT 许可的大气散射教学 shader。它用行星球壳、Rayleigh/Mie 系�
 - 深读：[doc](../../../deep-generated/shaders/slSXRW-Production_Sky_Rendering.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：5 / 参考，优先级 96
+- 整理质量：生成记录，待确认深度（reviewed_code_local_preview_issue_production_sky）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、星空、星云、行星与宇宙尺度、SDF_Raymarching、Bloom_Glow、色调映射、体积渲染、可完整预览
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 5；预览 完整可预览
 
 **为什么读它**
 
-Hillaire 2020 风格生产天空 LUT shader。它把大气渲染拆成 transmittance LUT、multiple-scattering LUT、sky-view LUT 和最终 tonemap 输出，适合学习 Rayleigh/Mie/ozone 参数化与 LUT 化天空架构；当前本地 viewer 预览为黑屏，需要单独排查。
+Hillaire 2020 风格生产天空 LUT shader。它把大气渲染拆成 transmittance LUT、multiple-scattering LUT、sky-view LUT 和最终 tonemap 输出，适合学习 Rayleigh/Mie/ozone 参数化与 LUT 化天空架构；当前本地 viewer 预览为黑屏，需要单独排查。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-这是 Common + Buffer A + Buffer B + Buffer C + Image 的生产级天空近似结构。 关键路径： - Common 定义地球/大气半径、view position、tLUTRes、msLUTRes、skyLUTRes、Rayleigh/Mie/ozone 系数、太阳高度动画和查表函数。 - getScatteringValues() 根据海拔高度计算 Rayleigh scattering、Mie scattering 和 extinction，臭氧吸收在 25km 附近加权。 - Buffer A 生成 Transmittance LUT：getSunTransmittance() 从任意高度/太阳天顶角向太阳方向积分 extinction。 - Buffer B 生成 multiple-scattering LUT：getMulScattValues() 对半球方向做 8x8 采样，并用论文 Eq. 10 风格的 psi = lum / (1 - f_ms) 得到多重散射近似。 - Buffer C 生成 sky-view LUT：raymarchScattering() 从 v…
+这是 Common + Buffer A + Buffer B + Buffer C + Image 的生产级天空近似结构。 关键路径： - Common 定义地球/大气半径、view position、tLUTRes、msLUTRes、skyLUTRes、Rayleigh/Mie/ozone 系数、太阳高度动画和查表函数。 - getScatteringValues() 根据海拔高度计算 Rayleigh scattering、Mie scattering 和 extinction，臭氧吸收在 25km 附近加权。 - Buffer A 生成 Transmittance LUT：getSunTransmittance() 从任意高度/太阳天顶角向太阳方向积分 extinction。 - Buffer B 生成 multiple-scattering LUT：getMulScattValues() 对半球方向做 8x8 采样，并用论文 Eq. 10 风格的 psi = lum / (1 - f_ms) 得到多重散射近似。 - Buffer C 生成 sky-view LUT：raymarchScattering() 从 viewPos 沿 altitude/azimuth 映射的 ray 积分散射，并查 Buffer A/B。 - Image pass 用 getValFromSkyLUT() 根据当前相机 ray 查询 sky LUT，再叠加 sunWithBloom()、transmittance、Jodie Reinhard tonemap 和 gamma。 - 源码明确说明它不实现 aerial perspective froxels，也只处理大气内部视角。 这个样本适合学习“生产级天空的 LUT 拆分思路”，价值在架构而不是当前本地截图。 Pass 结构如下： | Pass | Type | File…
 
 **独特亮点**
 
@@ -431,12 +477,17 @@ Hillaire 2020 风格生产天空 LUT shader。它把大气渲染拆成 transmitt
 - 本地源码没有明显许可声明，且实现参考 Hillaire 2020 和 Unreal SkyAtmosphere 代码，复用前需要确认许可链路。
 - 不包含 aerial perspective froxels，不适合作为完整引擎大气系统直接搬用。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例
 
 - 原站：https://www.shadertoy.com/view/tl33Rn
 - 深读：[doc](../../../deep-generated/shaders/tl33Rn-Overcast_Cloud.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：5 / 封顶，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_volumetric_raymarch）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、星空、星云、行星与宇宙尺度、SDF_Raymarching、鼠标、Bloom_Glow、色散_RGB Shift、色调映射
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 6；预览 完整可预览
 
@@ -446,7 +497,7 @@ Overcast Cloud 可作为“高成本大气云层镜头”的综合案例。复�
 
 **做法拆解**
 
-代码结构是 common 宏入口驱动的 cloud cache + downsampled sky/cloud buffer + final composite，复杂度为 very high。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；height-field: height-field / terrain tracing；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postproces…
+代码结构是 common 宏入口驱动的 cloud cache + downsampled sky/cloud buffer + final composite，复杂度为 very high。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；height-field: height-field / terrain tracing；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：1803 - GLSL 字节数：69962 - 主要函数名：ApproximateSGIntegral, CloudPhaseFunction, CornetteSingleScatteringPhaseFunction, D_G…
 
 **独特亮点**
 
@@ -474,16 +525,17 @@ Overcast Cloud 可作为“高成本大气云层镜头”的综合案例。复�
 - 深读：[doc](../../../deep-generated/shaders/Xdf3zB-Equi-Angular_Sampling.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 教程，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：PBR、BRDF、粗糙度与金属度、读 ShaderToy 工程、拆函数与调试、解析几何求交、曲线_线段距离、SDF_Raymarching、鼠标、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在同一个雾状球体场景中用红线分出左右两半，左侧按介质散射距离采样，右侧按点光的等角采样，直观展示 equi-angular sampling 在点光附近能降低噪声。知识库中它应作为 volume/path tracing sampling 的算法样本，而不是视觉参考为…
+Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在同一个雾状球体场景中用红线分出左右两半，左侧按介质散射距离采样，右侧按点光的等角采样，直观展示 equi-angular sampling 在点光附近能降低噪声。知识库中它应作为 volume/path tracing sampling 的算法样本，而不是视觉参考为主的 shader。
 
 **做法拆解**
 
-代码结构为 single image pass，复杂度为 medium。它没有外部媒体输入，核心是用同一场景比较两种参与介质采样 PDF 对噪声的影响。 主要技术归类应收敛为：participating media、homogeneous medium、importance sampling、equi-angular sampling、point light volume scattering、Monte Carlo estimator、sampling comparison UI、surface visibility/shadow test。 - GLSL 行数：221 - GLSL 字节数：5693 - 主要函数名：hash, intersectScene, intersectSphere, mainImage, sampleCamera, sampleEquiAngular, sampleScattering, sampleUniform - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 2 - raymarchMentions: 0 -…
+代码结构为 single image pass，复杂度为 medium。它没有外部媒体输入，核心是用同一场景比较两种参与介质采样 PDF 对噪声的影响。 主要技术归类应收敛为：participating media、homogeneous medium、importance sampling、equi-angular sampling、point light volume scattering、Monte Carlo estimator、sampling comparison UI、surface visibility/shadow test。 - GLSL 行数：221 - GLSL 字节数：5693 - 主要函数名：hash, intersectScene, intersectSphere, mainImage, sampleCamera, sampleEquiAngular, sampleScattering, sampleUniform - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 2 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 1 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - | 核心链路： - sampleCamera 固定相…
 
 **独特亮点**
 
@@ -511,6 +563,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 - 深读：[doc](../../../deep-generated/shaders/4ldGRf-Volumetric_cloud.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 教程，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_volumetric_cloud_keyboard）
 - 技术标签：Hash、随机、噪声与 fBM、Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、键盘、鼠标、纹理采样
 - Pass/Input：pass image 1；input texture 2，keyboard 1；预览 视觉可预览
 
@@ -520,7 +573,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 
 **做法拆解**
 
-单 Image pass 完成所有工作。noise() 采样 iChannel0 的噪声纹理，fbm() 叠加多尺度噪声；SpiralNoiseC() 通过不断旋转 sin/cos 波形生成卷曲的 ridged noise。VolumetricCloud() 以 Sphere(p, 4.) 为基础，再叠加 twisted spiral noise 得到云团密度边界。 主函数先读取 keyboard texture：按 1/2/3 会改变 ro.z，也就是 zoom；鼠标 x 轴控制绕云旋转。RaySphereIntersect() 先求射线与包围球的 near/far，避免在无云区域浪费步进。体积循环最多 64 步，遇到高 alpha、超过远端或走出体积会提前退出。 光照部分使用 HGPhase() 计算前向/后向 Henyey-Greenstein 相函数，BeerLaw() 做吸收，PowderEff() 模拟云边缘粉末感。最终用 front-to-back alpha blending 把云色混到解析天空里，并用 iChannel2 的噪声纹理做 dithering 降低条带。 Pass 结构如下： | Pass |…
+单 Image pass 完成所有工作。noise() 采样 iChannel0 的噪声纹理，fbm() 叠加多尺度噪声；SpiralNoiseC() 通过不断旋转 sin/cos 波形生成卷曲的 ridged noise。VolumetricCloud() 以 Sphere(p, 4.) 为基础，再叠加 twisted spiral noise 得到云团密度边界。 主函数先读取 keyboard texture：按 1/2/3 会改变 ro.z，也就是 zoom；鼠标 x 轴控制绕云旋转。RaySphereIntersect() 先求射线与包围球的 near/far，避免在无云区域浪费步进。体积循环最多 64 步，遇到高 alpha、超过远端或走出体积会提前退出。 光照部分使用 HGPhase() 计算前向/后向 Henyey-Greenstein 相函数，BeerLaw() 做吸收，PowderEff() 模拟云边缘粉末感。最终用 front-to-back alpha blending 把云色混到解析天空里，并用 iChannel2 的噪声纹理做 dithering 降低条带。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 2:texture dithering/noise texture<br>0:texture iq noise texture<br>1:keyboard /presets/tex00.jpg | 0:4dfGRr |
 
 **独特亮点**
 
@@ -548,16 +601,17 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 - 深读：[doc](../../../deep-generated/shaders/3dlfWs-STARRY_NIGHT.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：5 / 参考，优先级 95
+- 整理质量：生成记录，待确认深度（reviewed_code_local_preview_issue）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、星空、星云、行星与宇宙尺度、SDF_Raymarching、鼠标、纹理采样、抗锯齿、Bloom_Glow
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，texture 1；预览 完整可预览
 
 **为什么读它**
 
-一个月光星空体积云 shader。它先在 Buffer B 生成 Perlin-Worley 3D 噪声 atlas、云图和月面纹理，再在 Image pass 中用月亮方向做体积云散射、星点和月面合成。
+一个月光星空体积云 shader。它先在 Buffer B 生成 Perlin-Worley 3D 噪声 atlas、云图和月面纹理，再在 Image pass 中用月亮方向做体积云散射、星点和月面合成。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-三 pass：Common 放常量和 saturate/remap，Buffer A 存交互相机状态，Buffer B 生成噪声 atlas，Image 做最终星空和体积云。 Buffer A 把鼠标方向、相机位置、分辨率变化和鼠标按下状态写进前几个像素。没有鼠标输入时使用默认方向 (0.1, 0.07)，让 Image pass 可以从 feedback buffer 恢复视角。 Buffer B 是关键预计算。它在首帧生成一个 6x6 tile 的 3D 纹理 atlas，每个 tile 约 32x32，并带 1 像素 halo。红绿通道保存相邻层级的 Perlin-Worley 噪声，蓝通道保存云图，alpha 通道保存月面纹理。之后帧从 iChannel1 读取旧数据；如果分辨率变化，则只更新云图和月面相关内容。 Image pass 先从 Buffer A 取相机方向，再计算月亮方向。星空由 getStars 构造：它按纬度层分配随机星点，用 getGlow 做闪烁和软光。天空背景在月亮方向附近叠加蓝色 haze；当射线击中月亮球面时，getMoon 从 atlas alpha 采样月面斑驳纹理。 云层是盒体体积…
+三 pass：Common 放常量和 saturate/remap，Buffer A 存交互相机状态，Buffer B 生成噪声 atlas，Image 做最终星空和体积云。 Buffer A 把鼠标方向、相机位置、分辨率变化和鼠标按下状态写进前几个像素。没有鼠标输入时使用默认方向 (0.1, 0.07)，让 Image pass 可以从 feedback buffer 恢复视角。 Buffer B 是关键预计算。它在首帧生成一个 6x6 tile 的 3D 纹理 atlas，每个 tile 约 32x32，并带 1 像素 halo。红绿通道保存相邻层级的 Perlin-Worley 噪声，蓝通道保存云图，alpha 通道保存月面纹理。之后帧从 iChannel1 读取旧数据；如果分辨率变化，则只更新云图和月面相关内容。 Image pass 先从 Buffer A 取相机方向，再计算月亮方向。星空由 getStars 构造：它按纬度层分配随机星点，用 getGlow 做闪烁和软光。天空背景在月亮方向附近叠加蓝色 haze；当射线击中月亮球面时，getMoon 从 atlas alpha 采样月面斑驳纹理。 云层是盒体体积。getCloudMap 从 atlas 蓝通道控制大尺度分布，getPerlinWorleyNoise 从红绿通道取 3D 噪声并插值。clouds 先按云层高度和 AABB 过滤，再用云图、形状噪声、细节噪声逐步削减密度。 最终渲染用 mainRay 沿相机射线采样 64 步体积，lightRay 朝月亮方向采样 10 步估计透射。散射项使用 Henyey-Greenstein 相位函数、Beer-Lambert 衰减和能量守恒式 alpha 累积。最后把背景星空按剩余 transmittance 混入，并做 ACES 和 gamma。 补写时先打开本地 GLSL 和预览结果，重点 核对核…
 
 **独特亮点**
 
@@ -578,12 +632,17 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 - 本地预览黑屏，当前样本不能作为视觉质量证明。
 - 依赖 self-feedback 和 atlas 首帧初始化，本地 renderer 若 pass 顺序或通道绑定不完全兼容，会直接影响最终画面。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #551 Volume raycasting / 基础体积 raycasting 示例
 
 - 原站：https://www.shadertoy.com/view/lss3zr
 - 深读：[doc](../../../deep-generated/shaders/lss3zr-Volume_raycasting.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：2 / 教程，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、fBM_多层噪声、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、依赖 Volume 资源
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -620,6 +679,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 - 深读：[doc](../../../deep-generated/shaders/MstBWs-Real_time_PBR_Volumetric_Clouds.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 教程，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_volumetric_clouds）
 - 技术标签：PBR、BRDF、粗糙度与金属度、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、鼠标、纹理采样、色调映射
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -629,7 +689,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 
 **做法拆解**
 
-这是单 Image pass 的体积云和大气散射 shader。gatherPositions() 从屏幕坐标和鼠标生成视线、太阳方向和世界方向；rsi() 用 ray-sphere intersection 找云层上下边界，把地球半径、云底 cloudHeight 和云厚 cloudThickness 当成球壳处理。 云密度由 getClouds() 生成：Get3DNoise() 把一张 2D 噪声纹理当作 packed 3D noise 分层采样，然后叠加 1x、2x、7x、16x 四个频率，并用高度阈值让云只存在于云层中部。calculateVolumetricClouds() 沿视线做 16 步积分，累积 scattering，并用 transmittance 做 Beer 式衰减；getSunVisibility() 沿太阳方向做 12 步 shadowing，让云体内部有明暗遮挡。 大气部分由 calcAtmosphericScatter() 和 calcAtmosphericScatterTop() 计算 Rayleigh/Mie 近似，calculateVolumetricLight() 还会沿视线对高度…
+这是单 Image pass 的体积云和大气散射 shader。gatherPositions() 从屏幕坐标和鼠标生成视线、太阳方向和世界方向；rsi() 用 ray-sphere intersection 找云层上下边界，把地球半径、云底 cloudHeight 和云厚 cloudThickness 当成球壳处理。 云密度由 getClouds() 生成：Get3DNoise() 把一张 2D 噪声纹理当作 packed 3D noise 分层采样，然后叠加 1x、2x、7x、16x 四个频率，并用高度阈值让云只存在于云层中部。calculateVolumetricClouds() 沿视线做 16 步积分，累积 scattering，并用 transmittance 做 Beer 式衰减；getSunVisibility() 沿太阳方向做 12 步 shadowing，让云体内部有明暗遮挡。 大气部分由 calcAtmosphericScatter() 和 calcAtmosphericScatterTop() 计算 Rayleigh/Mie 近似，calculateVolumetricLight() 还会沿视线对高度雾做 8 步体积光积分，并通过 getCloudShadow() 让云影响光束。最后使用 robobo1221Tonemap() 和 gamma 输出。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/…
 
 **独特亮点**
 
@@ -657,6 +717,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 - 深读：[doc](../../../deep-generated/shaders/XslGRr-Clouds.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 核心，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、SDF_Raymarching、鼠标、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 2，volume 1；预览 完整可预览
 
@@ -694,6 +755,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 - 深读：[doc](../../../deep-generated/shaders/lslXDr-Atmospheric_Scattering_Sample.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 教程，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：星空、星云、行星与宇宙尺度、法线、阴影、AO 与基础光照、Bloom_Glow、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -731,6 +793,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 - 深读：[doc](../../../deep-generated/shaders/XtBXDz-Atmosphere_system_test.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 教程，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：星空、星云、行星与宇宙尺度、鼠标、Bloom_Glow、法线_阴影_AO、体积渲染、可完整预览、依赖键盘_鼠标交互、依赖 Volume 资源
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -768,6 +831,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 - 深读：[doc](../../../deep-generated/shaders/ltj3zW-Single_Scattering.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 教程，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：法线、阴影、AO 与基础光照、相机射线与解析几何求交、PBR、BRDF、粗糙度与金属度、解析几何求交、纹理采样、抗锯齿、Blur_Gaussian_Bokeh、色调映射
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
@@ -805,6 +869,7 @@ Single Scattering 是一个均匀介质单次散射教学 shader。它在一个�
 - 深读：[doc](../../../deep-generated/shaders/tsScDG-Volumetric_Raymarching_Sample.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 教程，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_volumetric_raymarch）
 - 技术标签：法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching、解析几何求交、SDF_Raymarching、鼠标、fBM_多层噪声、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -814,7 +879,7 @@ Single Scattering 是一个均匀介质单次散射教学 shader。它在一个�
 
 **做法拆解**
 
-这是 single image pass，核心分成 opaque scene、volumetric SDF、体积积分和局部光源可见性。 关键路径： - IntersectOpaqueScene() 先处理地面、球形灯等不透明物体，得到普通几何深度、材质和法线。 - QueryVolumetricDistanceField() 用多个随时间运动的 sdSphere() 平滑合并成烟团体积，再叠加 fbm_4() 扰动边界。 - IntersectVolumetric() 在视线方向寻找进入体积的深度，最大深度受 opaque depth 限制，避免烟雾穿过前景几何。 - GetFogDensity(position, sdfDistance) 把 SDF 距离转成密度，内部区域密度高，边界柔和。 - BeerLambert() 做吸收衰减；GetLightVisiblity() 从体积采样点朝灯光方向二次 marching，估计光在雾内被遮挡的程度。 - CalculateLighting() 负责不透明物体直接光照，体积部分则在 Render() 的 raymarch loop 中累积散射和吸收。 - IsColorIns…
+这是 single image pass，核心分成 opaque scene、volumetric SDF、体积积分和局部光源可见性。 关键路径： - IntersectOpaqueScene() 先处理地面、球形灯等不透明物体，得到普通几何深度、材质和法线。 - QueryVolumetricDistanceField() 用多个随时间运动的 sdSphere() 平滑合并成烟团体积，再叠加 fbm_4() 扰动边界。 - IntersectVolumetric() 在视线方向寻找进入体积的深度，最大深度受 opaque depth 限制，避免烟雾穿过前景几何。 - GetFogDensity(position, sdfDistance) 把 SDF 距离转成密度，内部区域密度高，边界柔和。 - BeerLambert() 做吸收衰减；GetLightVisiblity() 从体积采样点朝灯光方向二次 marching，估计光在雾内被遮挡的程度。 - CalculateLighting() 负责不透明物体直接光照，体积部分则在 Render() 的 raymarch loop 中累积散射和吸收。 - IsColorInsignificant() 这类早退判断帮助减少无贡献采样。 这个样本适合学习“体积雾如何和普通几何共存”：先求 opaque depth，再在其前方积分体积，并为每个体积采样点估计灯光可见性。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl…
 
 **独特亮点**
 
@@ -842,6 +907,7 @@ Single Scattering 是一个均匀介质单次散射教学 shader。它在一个�
 - 深读：[doc](../../../deep-generated/shaders/Xttcz2-Volumetric_Overcast_Clouds.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 教程，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_textureless_overcast_clouds）
 - 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、SDF_Raymarching、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、次表面散射、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -851,7 +917,7 @@ Single Scattering 是一个均匀介质单次散射教学 shader。它在一个�
 
 **做法拆解**
 
-这是单 Image pass、无外部纹理的体积云 shader。源码保留了跨 GLSL/HLSL/C++ 的宏包装，但 Shadertoy 下核心路径是 setup_camera()、render()、render_clouds()。 相机固定在接近地面的点向上看。render_sky_color() 根据视线方向和固定太阳方向生成蓝天与太阳高光。若 ray 方向过低则直接返回天空，否则 render_clouds() 从云层下方开始沿 ray marcher 采样 50 步，步长来自 cld_thick / cld_march_steps。密度 density_func() 使用 textureless simplex/fbm noise，叠加 cld_wind_dir 做随时间漂移，并用 cld_coverage 阈值控制云覆盖。 体积积分通过 volume_sampler_t 保存 transmittance、颜色和 alpha。integrate_volume() 使用 Beer-Lambert 衰减更新 T，再用 illuminate_volume() 给样本提供高度相关亮度。最后 cloud alpha 会乘一…
+这是单 Image pass、无外部纹理的体积云 shader。源码保留了跨 GLSL/HLSL/C++ 的宏包装，但 Shadertoy 下核心路径是 setup_camera()、render()、render_clouds()。 相机固定在接近地面的点向上看。render_sky_color() 根据视线方向和固定太阳方向生成蓝天与太阳高光。若 ray 方向过低则直接返回天空，否则 render_clouds() 从云层下方开始沿 ray marcher 采样 50 步，步长来自 cld_thick / cld_march_steps。密度 density_func() 使用 textureless simplex/fbm noise，叠加 cld_wind_dir 做随时间漂移，并用 cld_coverage 阈值控制云覆盖。 体积积分通过 volume_sampler_t 保存 transmittance、颜色和 alpha。integrate_volume() 使用 Beer-Lambert 衰减更新 T，再用 illuminate_volume() 给样本提供高度相关亮度。最后 cloud alpha 会乘一个 horizon cutoff，避免贴近地平线的伪影。输出用 linear_to_srgb() 转换。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
 
 **独特亮点**
 
@@ -879,6 +945,7 @@ Single Scattering 是一个均匀介质单次散射教学 shader。它在一个�
 - 深读：[doc](../../../deep-generated/shaders/Mt3GWs-Structured_Vol_Sampling.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 参考，优先级 93
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：纹理、Cubemap、视频与外部媒体、SDF_Raymarching、鼠标、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -915,6 +982,7 @@ Single Scattering 是一个均匀介质单次散射教学 shader。它在一个�
 - 深读：[doc](../../../deep-generated/shaders/ll2SWd-Above_the_clouds.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 核心，优先级 93
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、高度场追踪、SDF_Raymarching、鼠标、纹理采样、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -952,16 +1020,17 @@ d<阈值 后再积累密度，比全程固定步长积分更便宜。；用 pos+
 - 深读：[doc](../../../deep-generated/shaders/DtdSz7-STELLAR_CLOUDS.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：5 / 进阶，优先级 92
+- 整理质量：生成记录，待确认深度（reviewed_code_render_limited）
 - 技术标签：星空、星云、行星与宇宙尺度、多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、纹理采样、抗锯齿、Bloom_Glow
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，texture 1；预览 完整可预览
 
 **为什么读它**
 
-一个多 buffer 体积星云渲染器。它把相机状态存在 Buffer A，在 Buffer B 中对 gyroid/fbm 密度场做盒体 raymarch，并为每个采样点追踪太阳方向光照、吸收、散射和辉光，最后通过 Image pass 输出累积好的恒星云画面。
+一个多 buffer 体积星云渲染器。它把相机状态存在 Buffer A，在 Buffer B 中对 gyroid/fbm 密度场做盒体 raymarch，并为每个采样点追踪太阳方向光照、吸收、散射和辉光，最后通过 Image pass 输出累积好的恒星云画面。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-Image + Common + Buffer A + Buffer B。Image pass 很薄，只是读取 Buffer B 的结果。Buffer A 用前几个像素保存相机极角、鼠标状态、相机位置和分辨率变化标记，相当于把交互状态写进纹理。 Buffer B 是主体。它先用 AABB slab 方法求射线进入云体积盒的起止距离，然后在 mainRay 中进行主 raymarch。密度来自 gyroid/fbm 体积噪声，lightRay 沿太阳方向做二次光线步进来估计入射光和阴影，散射参数借用了 Rayleigh/Ozone 风格的系数并为画面效果放大。代码还使用 blue noise/dithering 降低条带，并把完整渲染拆成 tile/分帧方式，交互时用低步数，静止后逐步提高质量。
+Image + Common + Buffer A + Buffer B。Image pass 很薄，只是读取 Buffer B 的结果。Buffer A 用前几个像素保存相机极角、鼠标状态、相机位置和分辨率变化标记，相当于把交互状态写进纹理。 Buffer B 是主体。它先用 AABB slab 方法求射线进入云体积盒的起止距离，然后在 mainRay 中进行主 raymarch。密度来自 gyroid/fbm 体积噪声，lightRay 沿太阳方向做二次光线步进来估计入射光和阴影，散射参数借用了 Rayleigh/Ozone 风格的系数并为画面效果放大。代码还使用 blue noise/dithering 降低条带，并把完整渲染拆成 tile/分帧方式，交互时用低步数，静止后逐步提高质量。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -983,12 +1052,17 @@ Image + Common + Buffer A + Buffer B。Image pass 很薄，只是读取 Buffer B
 - 依赖 blue noise 纹理和历史 buffer，离线截图工具需要更长 settle 或更完整的多帧调度。
 - 这是体积效果，不含可编辑的星云模型或粒子数据。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #268 doski canady / 球形大气散射和反射云海 shader
 
 - 原站：https://www.shadertoy.com/view/ldS3Wm
 - 深读：[doc](../../../deep-generated/shaders/ldS3Wm-doski_canady.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：水体与海面、反射、折射、Fresnel 与玻璃/水/晶体、鼠标、纹理采样、Value_Perlin_Simplex 噪声、反射_折射_Fresnel、体积渲染、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1026,6 +1100,7 @@ Image + Common + Buffer A + Buffer B。Image pass 很薄，只是读取 Buffer B
 - 深读：[doc](../../../deep-generated/shaders/4dsXWn-Weather.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_3）
 - 技术标签：水体与海面、火焰、极光、闪电、等离子与能量线、鼠标、音乐 FFT、纹理采样、色调映射、fBM_多层噪声、分形_空间折叠
 - Pass/Input：pass image 1；input musicstream 1，texture 1；预览 媒体缺失
 
@@ -1062,6 +1137,7 @@ Image + Common + Buffer A + Buffer B。Image pass 很薄，只是读取 Buffer B
 - 深读：[doc](../../../deep-generated/shaders/XtBXDw-Horizon_Clouds.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 教程，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、SDF_Raymarching、鼠标、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、Voronoi_Cellular
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1071,7 +1147,7 @@ Image + Common + Buffer A + Buffer B。Image pass 很薄，只是读取 Buffer B
 
 **做法拆解**
 
-单 Image pass，但源码写成 GLSL/HLSL/C++ 多平台宏风格。开头参数控制云层：COVERAGE=.50、THICKNESS=15、ABSORPTION=1.030725、WIND=vec3(0,0,-u_time*.2)、STEPS=25。噪声可在 value/Worley/Perlin 间切换，当前启用 value/fbm 组合。 场景用解析几何确定 ray 区间。相机在 (0,1,0) 看向 (0,1.6,-1)，地面是 y=0 平面，云层被看作一个大气球壳：sphere_t atmosphere = (0,-450,0), radius=500。render_clouds 先与 atmosphere sphere 求交，取命中点作为云层起点，再按 THICKNESS/STEPS 进行固定步长 march。 density(pos, offset, t) 将位置缩放到噪声域 pos*.0212242 + WIND，用 get_noise 的 fbm 输出作为密度。coverage 通过 smoothstep(cov,cov+.05,dens) 截断低密度区域。每步用 Beer-Lambert T_i…
+单 Image pass，但源码写成 GLSL/HLSL/C++ 多平台宏风格。开头参数控制云层：COVERAGE=.50、THICKNESS=15、ABSORPTION=1.030725、WIND=vec3(0,0,-u_time*.2)、STEPS=25。噪声可在 value/Worley/Perlin 间切换，当前启用 value/fbm 组合。 场景用解析几何确定 ray 区间。相机在 (0,1,0) 看向 (0,1.6,-1)，地面是 y=0 平面，云层被看作一个大气球壳：sphere_t atmosphere = (0,-450,0), radius=500。render_clouds 先与 atmosphere sphere 求交，取命中点作为云层起点，再按 THICKNESS/STEPS 进行固定步长 march。 density(pos, offset, t) 将位置缩放到噪声域 pos*.0212242 + WIND，用 get_noise 的 fbm 输出作为密度。coverage 通过 smoothstep(cov,cov+.05,dens) 截断低密度区域。每步用 Beer-Lambert T_i=exp(-ABSORPTION*dens*march_step) 更新透射率 T，并按密度累积颜色和 alpha。 光照有两种模式：SIMULATE_LIGHT 会沿 SUN_DIR 再 march 8 步估算透光；当前启用 FAKE_LIGHT，直接用 (exp(h)/1.75) 根据层内高度增加亮度。天空颜色由 render_sky_color 混合蓝天和太阳高光。若 ray 命中地面则显示…
 
 **独特亮点**
 
@@ -1099,6 +1175,7 @@ Image + Common + Buffer A + Buffer B。Image pass 很薄，只是读取 Buffer B
 - 深读：[doc](../../../deep-generated/shaders/WfKGRD-Nox.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 教程，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_nox_cloud_tunnel）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、Hash、随机、噪声与 fBM、星空、星云、行星与宇宙尺度、SDF_Raymarching、Bloom_Glow、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1108,7 +1185,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 
 **做法拆解**
 
-这是单 Image pass，没有外部输入。源码注释比代码本身更长，解释了每个压缩表达式的作用。基础几何是一个圆柱/隧道式距离：s = 5. - length(p.xy)，p = vec3(u*d, d+t*4.) 把屏幕射线、深度和时间组合成前进坐标。 主循环约 100 次。每次先用 cos(p.z+t+p.yzx*.5)*.5 给坐标加入湍动，再通过内部噪声循环叠加多尺度细节。内部循环从 n=.06 翻倍到 2 左右，旋转 p.xy，并用 abs(dot(sin(...), vec3(.05)))/n 从距离值里扣出条纹和云洞。march 步长写成 d += s = .02 + abs(s)*.1，小距离时慢慢走，大距离时快速推进。 颜色累积 o += 1./s，最后用 tanh(o/d/9e2/length(u)) 压缩动态范围。这里的 length(u) 会让画面中心更亮，因此形成月亮或中心光源效果。整体是“短表达式距离扰动 + 密度累积 + 中心高光”的组合。 Pass 结构： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Im…
+这是单 Image pass，没有外部输入。源码注释比代码本身更长，解释了每个压缩表达式的作用。基础几何是一个圆柱/隧道式距离：s = 5. - length(p.xy)，p = vec3(u*d, d+t*4.) 把屏幕射线、深度和时间组合成前进坐标。 主循环约 100 次。每次先用 cos(p.z+t+p.yzx*.5)*.5 给坐标加入湍动，再通过内部噪声循环叠加多尺度细节。内部循环从 n=.06 翻倍到 2 左右，旋转 p.xy，并用 abs(dot(sin(...), vec3(.05)))/n 从距离值里扣出条纹和云洞。march 步长写成 d += s = .02 + abs(s)*.1，小距离时慢慢走，大距离时快速推进。 颜色累积 o += 1./s，最后用 tanh(o/d/9e2/length(u)) 压缩动态范围。这里的 length(u) 会让画面中心更亮，因此形成月亮或中心光源效果。整体是“短表达式距离扰动 + 密度累积 + 中心高光”的组合。 Pass 结构： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0: 4dfGRr |
 
 **独特亮点**
 
@@ -1136,6 +1213,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 - 深读：[doc](../../../deep-generated/shaders/3l23Rh-Protean_clouds.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 进阶，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、鼠标、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1173,6 +1251,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 - 深读：[doc](../../../deep-generated/shaders/Xd23zh-Storm.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、高度场追踪、SDF_Raymarching、纹理采样、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、次表面散射
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1210,6 +1289,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 - 深读：[doc](../../../deep-generated/shaders/Mdl3Rr-attic.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、相机射线与解析几何求交、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1247,6 +1327,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 - 深读：[doc](../../../deep-generated/shaders/tdSXzD-The_sun_the_sky_and_the_clouds.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 参考，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：水体与海面、星空、星云、行星与宇宙尺度、反射、折射、Fresnel 与玻璃/水/晶体、鼠标、纹理采样、反射_折射_Fresnel、体积渲染、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1284,6 +1365,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 - 深读：[doc](../../../deep-generated/shaders/XdBSWd-Postcard.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：水体与海面、地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体、高度场追踪、SDF_Raymarching、麦克风_摄像头、鼠标、纹理采样
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1321,6 +1403,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 - 深读：[doc](../../../deep-generated/shaders/MlB3Wt-hypertexture_-_trabeculum_2.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_component）
 - 技术标签：Hash、随机、噪声与 fBM、半透明、次表面散射与有机材质、SDF_Raymarching、鼠标、fBM_多层噪声、Value_Perlin_Simplex 噪声、Voronoi_Cellular、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1330,7 +1413,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 
 **做法拆解**
 
-这是 single image pass，无外部输入。核心是密度场和前向 alpha 累积。 关键路径： - 顶部宏 NOISE = 3、VARIANT = 2 决定使用 trabeculum 体积，而不是 Perlin 或普通 Worley 版本。 - noise() / fbm() 提供基础 3D Perlin-fbm；worley() 在 3x3x3 邻域内找最近点距离。 - tweaknoise(p, step) 是密度场主函数。它先用球壳和 slab 限制采样范围，再用 Worley 距离差组合生成骨小梁状空隙结构，并随 iTime 推动纹理流动。 - shadedNormal() 可用沿光方向的密度差近似 Lambert，但当前 SHADED = 0，实际颜色按采样步序和时间做彩虹相位变化。 - mainImage() 用鼠标控制绕原点的相机，默认鼠标为空时居中；从 l = .5 起沿 ray 走 200 次，每次取 Aloc = tweaknoise(p, true)，以 transp *= 1. - Aloc 做前向透明度累积。 Pass 结构如下： | Pass | Type | File | Input…
+这是 single image pass，无外部输入。核心是密度场和前向 alpha 累积。 关键路径： - 顶部宏 NOISE = 3、VARIANT = 2 决定使用 trabeculum 体积，而不是 Perlin 或普通 Worley 版本。 - noise() / fbm() 提供基础 3D Perlin-fbm；worley() 在 3x3x3 邻域内找最近点距离。 - tweaknoise(p, step) 是密度场主函数。它先用球壳和 slab 限制采样范围，再用 Worley 距离差组合生成骨小梁状空隙结构，并随 iTime 推动纹理流动。 - shadedNormal() 可用沿光方向的密度差近似 Lambert，但当前 SHADED = 0，实际颜色按采样步序和时间做彩虹相位变化。 - mainImage() 用鼠标控制绕原点的相机，默认鼠标为空时居中；从 l = .5 起沿 ray 走 200 次，每次取 Aloc = tweaknoise(p, true)，以 transp *= 1. - Aloc 做前向透明度累积。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - |
 
 **独特亮点**
 
@@ -1358,6 +1441,7 @@ Worley 的 w.z；w.x、w.a；w.x 等距离差可以生成比普通最近点噪�
 - 深读：[doc](../../../deep-generated/shaders/XtS3DD-Cloud_Ten.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、Bloom、景深、运动模糊、色调映射与风格化后期、高度场追踪、SDF_Raymarching、鼠标、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1395,6 +1479,7 @@ Worley 的 w.z；w.x、w.a；w.x 等距离差可以生成比普通最近点噪�
 - 深读：[doc](../../../deep-generated/shaders/XsfXW8-textured_ellipsoids.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 教程，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：半透明、次表面散射与有机材质、相机射线与解析几何求交、解析几何求交、SDF_Raymarching、键盘、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input keyboard 1；预览 视觉可预览
 
@@ -1432,6 +1517,7 @@ Worley 的 w.z；w.x、w.a；w.x 等距离差可以生成比普通最近点噪�
 - 深读：[doc](../../../deep-generated/shaders/WdXGRj-Cloudy_Shapes.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1468,6 +1554,7 @@ Worley 的 w.z；w.x、w.a；w.x 等距离差可以生成比普通最近点噪�
 - 深读：[doc](../../../deep-generated/shaders/MdjGWc-smoke_columns.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_texture_input）
 - 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、Domain Warping、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
@@ -1477,7 +1564,7 @@ Worley 的 w.z；w.x、w.a；w.x 等距离差可以生成比普通最近点噪�
 
 **做法拆解**
 
-这是 single image pass，依赖两张纹理：iChannel0 用作地面颜色纹理，iChannel1 用作噪声/查表纹理。核心流程是地面平面求交 + 烟雾密度体 raymarch + alpha under 合成。 关键路径： - MakeViewRay() 固定相机与视线，让画面俯看地面并穿过多个烟柱体积。 - Noise() / Noise2() 从 iChannel1 采样 3D 噪声近似，Turbulence2() 做多 octave 累积。 - PhaseShift2() 用低频 turbulence 扭曲 p.xz，让烟柱横向摆动、卷曲，而不是笔直上升。 - Density(p) 是烟柱核心：先用噪声控制形变，再根据高度、半径和扰动计算密度，输出可以被 raymarch 积分的 scalar field。 - March() 沿视线从上边界到地面采样烟雾，命中密度后构造白灰色 vec4(c,dens)，通过 BlendUnder() 做 front-to-back alpha 合成。 - mainImage() 先求地面交点并采样 iChannel0，再将 March() 得到的烟雾叠到地面上。 这…
+这是 single image pass，依赖两张纹理：iChannel0 用作地面颜色纹理，iChannel1 用作噪声/查表纹理。核心流程是地面平面求交 + 烟雾密度体 raymarch + alpha under 合成。 关键路径： - MakeViewRay() 固定相机与视线，让画面俯看地面并穿过多个烟柱体积。 - Noise() / Noise2() 从 iChannel1 采样 3D 噪声近似，Turbulence2() 做多 octave 累积。 - PhaseShift2() 用低频 turbulence 扭曲 p.xz，让烟柱横向摆动、卷曲，而不是笔直上升。 - Density(p) 是烟柱核心：先用噪声控制形变，再根据高度、半径和扰动计算密度，输出可以被 raymarch 积分的 scalar field。 - March() 沿视线从上边界到地面采样烟雾，命中密度后构造白灰色 vec4(c,dens)，通过 BlendUnder() 做 front-to-back alpha 合成。 - mainImage() 先求地面交点并采样 iChannel0，再将 March() 得到的烟雾叠到地面上。 这个样本适合学习“简化体积烟”的最小工程组合：纹理噪声、domain distortion、密度函数、少量 raymarch 步进和 alpha compositing。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture…
 
 **独特亮点**
 
@@ -1505,6 +1592,7 @@ Worley 的 w.z；w.x、w.a；w.x 等距离差可以生成比普通最近点噪�
 - 深读：[doc](../../../deep-generated/shaders/XlSSzV-Another_Cloudy_Tunnel_2.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cloudy_tunnel_cc_by_nc_sa）
 - 技术标签：纹理、Cubemap、视频与外部媒体、Hash、随机、噪声与 fBM、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、鼠标、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1514,7 +1602,7 @@ Worley 的 w.z；w.x、w.a；w.x 等距离差可以生成比普通最近点噪�
 
 **做法拆解**
 
-这是单 Image pass，iChannel0 是噪声纹理：_media/media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png。pn() 通过 2D texture lookup 模拟 3D 噪声，fpn() 做多层噪声叠加。 场景路径由 cosPath() 和 sinPath() 给出，cam() 用时间推进相机沿弯曲通道前进。getCylinder() 和 map() 把多个沿 z 方向变化的圆柱/管道距离与噪声密度混在一起，生成非稳定边界。mainImage() 中 t = iTime * 2.5 控制高速前进，默认 var = .03，鼠标按下时 y 坐标会影响步进/精度。 渲染不是命中单一表面后着色，而是在最多 200 步中检测 s < h 的密度条件，逐步累积颜色和透明度。颜色由距离、步数、时间和 fog/vignette 共同控制，因此缩略图呈现为柔散的蓝白云洞。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---…
+这是单 Image pass，iChannel0 是噪声纹理：_media/media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png。pn() 通过 2D texture lookup 模拟 3D 噪声，fpn() 做多层噪声叠加。 场景路径由 cosPath() 和 sinPath() 给出，cam() 用时间推进相机沿弯曲通道前进。getCylinder() 和 map() 把多个沿 z 方向变化的圆柱/管道距离与噪声密度混在一起，生成非稳定边界。mainImage() 中 t = iTime * 2.5 控制高速前进，默认 var = .03，鼠标按下时 y 坐标会影响步进/精度。 渲染不是命中单一表面后着色，而是在最多 200 步中检测 s < h 的密度条件，逐步累积颜色和透明度。颜色由距离、步数、时间和 fog/vignette 共同控制，因此缩略图呈现为柔散的蓝白云洞。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture _media/media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | - |
 
 **独特亮点**
 
@@ -1542,16 +1630,17 @@ Worley 的 w.z；w.x、w.a；w.x 等距离差可以生成比普通最近点噪�
 - 深读：[doc](../../../deep-generated/shaders/XsVGz3-Sky001_.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 核心，优先级 90
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、相机射线与解析几何求交、解析几何求交、SDF_Raymarching、音乐 FFT、纹理采样、视频输入
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Sky001 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、fractal iteration / folding、volumetric rendering。它还会采样 texture 等外部输入资源。…
+Sky001 是一个分形结构或迭代形体效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、fractal iteration / folding、volumetric rendering。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 density、fractal_noise、mainImage、noise、planeIntersect 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：134 - GLSL 字节数：3489 - 主要函数名：density, fractal_noise, mainImage, noise, planeIntersect, raymarching, setCamera - bufferReads: 0 - textureSamples: 1 - loops: 1 - noiseMentions: 6 - raymarchMention…
+代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：134 - GLSL 字节数：3489 - 主要函数名：density, fractal_noise, mainImage, noise, planeIntersect, raymarching, setCamera - bufferReads: 0 - textureSamples: 1 - loops: 1 - noiseMentions: 6 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对…
 
 **独特亮点**
 
@@ -1573,12 +1662,17 @@ Sky001 是一个分形结构或迭代形体效果。代码结构属于 single im
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000122-XsVGz3-Sky001_/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 density、fractal_noise、mainImage、noise、planeIntersect、raymarching 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #112 Magnetismic / 扭曲磁场感的体积云 shader
 
 - 原站：https://www.shadertoy.com/view/XlB3zV
 - 深读：[doc](../../../deep-generated/shaders/XlB3zV-Magnetismic.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 进阶，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、Hash、随机、噪声与 fBM、SDF_Raymarching、麦克风_摄像头、鼠标、纹理采样、色调映射、fBM_多层噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1616,6 +1710,7 @@ Sky001 是一个分形结构或迭代形体效果。代码结构属于 single im
 - 深读：[doc](../../../deep-generated/shaders/XlsGRs-jetstream.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 核心，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、纹理采样、Blur_Gaussian_Bokeh、fBM_多层噪声、Hash_随机、反射_折射_Fresnel
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1653,6 +1748,7 @@ Sky001 是一个分形结构或迭代形体效果。代码结构属于 single im
 - 深读：[doc](../../../deep-generated/shaders/Xsc3R4-Cheap_Cloud_Flythrough.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 核心，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、SDF_Raymarching、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1689,16 +1785,17 @@ Sky001 是一个分形结构或迭代形体效果。代码结构属于 single im
 - 深读：[doc](../../../deep-generated/shaders/XsfSR8-Fur_Distance_Field.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 核心，优先级 89
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、分形_空间折叠
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Fur Distance Field 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fractal iteration / folding、volumetric rendering。它还会采样…
+Fur Distance Field 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fractal iteration / folding、volumetric rendering。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 cartesianToSpherical、furDensity、furNormal、furShade、gradient 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：195 - GLSL 字节数：4799 - 主要函数名：cartesianToSpherical, furDensity, furNormal, furShade, gradient, mainImage, map, ray_dir, ray_marching, rotX, rotY, shading - bufferReads: 0 - textureSamples: 1 - loops:…
+代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：195 - GLSL 字节数：4799 - 主要函数名：cartesianToSpherical, furDensity, furNormal, furShade, gradient, mainImage, map, ray_dir, ray_marching, rotX, rotY, shading - bufferReads: 0 - textureSamples: 1 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 2 - lightingMentions: 4 - derivativeMentions: 2 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/0c7bf5fe9462d5bffbd11126e82908e39be3ce56220d900f633d58fb432e56f5.png…
 
 **独特亮点**
 
@@ -1720,12 +1817,17 @@ Fur Distance Field 是一个以程序几何为核心的三维 shader。代码结
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000122-XsfSR8-Fur_Distance_Field/thumbnail.png
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 cartesianToSpherical、furDensity、furNormal、furShade、gradient、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #284 [SH17A] Tiny Clouds / 极短体积云 shader
 
 - 原站：https://www.shadertoy.com/view/lsBfDz
 - 深读：[doc](../../../deep-generated/shaders/lsBfDz-_SH17A_Tiny_Clouds.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 案例，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、Hash、随机、噪声与 fBM、音乐 FFT、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input musicstream 1，texture 1；预览 媒体缺失
 
@@ -1763,6 +1865,7 @@ Fur Distance Field 是一个以程序几何为核心的三维 shader。代码结
 - 深读：[doc](../../../deep-generated/shaders/MljXDw-Cloudy_spikeball.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 核心，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1800,6 +1903,7 @@ Fur Distance Field 是一个以程序几何为核心的三维 shader。代码结
 - 深读：[doc](../../../deep-generated/shaders/4dVXDt-smoke_rings.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：2 / 核心，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_smoke_ring_texture_noise）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、纹理采样、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1809,7 +1913,7 @@ Fur Distance Field 是一个以程序几何为核心的三维 shader。代码结
 
 **做法拆解**
 
-这是单 Image pass，但依赖一张噪声纹理。waves() 用两组 dot/sin/cos 生成周期扰动。ringMultiplier() 从 iChannel0 取两处噪声样本，把噪声通道映射到波形频率、相位和扭曲方向，再把当前坐标沿归一化扰动方向偏移，最后用 smoothstep() 和 pow(abs(length(...) - radius), falloffPower) 得到一个软环。 mainImage() 从屏幕中心构造等比 uv，白色作为初始背景。循环 RING_COUNT=30 次，每一层用不同 ringsFraction 调整扭曲强度、噪声相位和 tint，在乘法累积中把白底逐渐压出绿色、深色的烟环纹理。baseXOffset 随时间轻微摆动，使烟环缓慢呼吸。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cd…
+这是单 Image pass，但依赖一张噪声纹理。waves() 用两组 dot/sin/cos 生成周期扰动。ringMultiplier() 从 iChannel0 取两处噪声样本，把噪声通道映射到波形频率、相位和扭曲方向，再把当前坐标沿归一化扰动方向偏移，最后用 smoothstep() 和 pow(abs(length(...) - radius), falloffPower) 得到一个软环。 mainImage() 从屏幕中心构造等比 uv，白色作为初始背景。循环 RING_COUNT=30 次，每一层用不同 ringsFraction 调整扭曲强度、噪声相位和 tint，在乘法累积中把白底逐渐压出绿色、深色的烟环纹理。baseXOffset 随时间轻微摆动，使烟环缓慢呼吸。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png | 0:4dfGRr |
 
 **独特亮点**
 
@@ -1837,6 +1941,7 @@ Fur Distance Field 是一个以程序几何为核心的三维 shader。代码结
 - 深读：[doc](../../../deep-generated/shaders/4ts3z2-Xyptonjtroz.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 案例，优先级 87
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、Hash、随机、噪声与 fBM、SDF_Raymarching、Sound Pass 合成声音、Bloom_Glow、Hash_随机、Value_Perlin_Simplex 噪声、反射_折射_Fresnel
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -1874,16 +1979,17 @@ Image pass 是 raymarch 几何 + 7 层体积雾。map 把基础地面高度、�
 - 深读：[doc](../../../deep-generated/shaders/tdjBR1-Volumetric_lighting.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：5 / 进阶，优先级 86
+- 整理质量：生成记录，待确认深度（reviewed_code_render_limited）
 - 技术标签：纹理、Cubemap、视频与外部媒体、读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、体素_网格遍历、Cubemap、键盘、鼠标、纹理采样
 - Pass/Input：pass common 1，cubemap 1，image 1；input cubemap 2，texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-一个体积数据光照实验。它先在 cubemap 中缓存三维体素密度，再为每个 voxel 预计算沿光源方向的透射光，最终相机 raymarch 时直接读取密度和 light amount 进行体积合成，适合研究体积烟雾/星云的分步光照管线。
+一个体积数据光照实验。它先在 cubemap 中缓存三维体素密度，再为每个 voxel 预计算沿光源方向的透射光，最终相机 raymarch 时直接读取密度和 light amount 进行体积合成，适合研究体积烟雾/星云的分步光照管线。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-这个 shader 的重点是把体积数据和光照预计算到 cubemap。Common 定义体素坐标转换、体积盒、噪声和 fDensity。fDensity 在 64 级体素坐标中用多层 fbm 生成密度，并做径向幂次调整。 Cube A 分两页存储：page 1 存 density，page 2 从光源方向 march 密度并存 light penetration。Image pass 再从相机射线穿过体积盒，读取 density 和 lightAmount，按前向合成 blendOnto 累积颜色。键盘 A/S/D/F 可切换颜色、光照、密度和 debug。
+这个 shader 的重点是把体积数据和光照预计算到 cubemap。Common 定义体素坐标转换、体积盒、噪声和 fDensity。fDensity 在 64 级体素坐标中用多层 fbm 生成密度，并做径向幂次调整。 Cube A 分两页存储：page 1 存 density，page 2 从光源方向 march 密度并存 light penetration。Image pass 再从相机射线穿过体积盒，读取 density 和 lightAmount，按前向合成 blendOnto 累积颜色。键盘 A/S/D/F 可切换颜色、光照、密度和 debug。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/Cubemap 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
 
 **独特亮点**
 
@@ -1905,12 +2011,17 @@ Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。；把光照穿�
 - 这更像技术实验，不是完整美术场景。
 - 依赖 cubemap 状态，批量渲染时容易受 settle time 影响。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/Cubemap 是否真的构成画面主体；结合本地预览能力“视觉可预览”补截图判断。
+
 ### #386 Chill Smoke Orb / 短小的单 pass 体积烟雾球
 
 - 原站：https://www.shadertoy.com/view/tflBDM
 - 深读：[doc](../../../deep-generated/shaders/tflBDM-Chill_Smoke_Orb.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：2 / 案例，优先级 86
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、Domain Warping、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、反馈 Buffer
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1948,6 +2059,7 @@ Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。；把光照穿�
 - 深读：[doc](../../../deep-generated/shaders/MsjSW3-Ether.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 案例，优先级 84
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

@@ -27,12 +27,49 @@
 
 先画 pass 数据流：每个 buffer 存什么、读哪一帧、Image pass 如何显示。状态系统不要只看最终画面，要看初始化、更新、衰减和交互输入。
 
+## 导学路线
+
+### 先读代表案例
+
+优先从这些条目进入本章。它们要么已经深读，要么在当前章节里优先级最高，适合建立本章的基本判断。
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #226 Texture - Better Filtering / 单次纹理采样的改进滤波演示 | 已深读，可直接学习（reviewed_visual_and_code） | 一个单次纹理采样的改进滤波演示。它在采样前重映射 texel 内部的小数坐标，让普通双线性采样获得更平滑的过渡，并用左右分屏展示与默认纹理过滤的差异。 | [doc](../../../deep-generated/shaders/XsfGDn-Texture_-_Better_Filtering.md) |
+| #502 Texture Repetition V / iq 的纹理去重复示例 | 已深读，可直接学习（reviewed_visual_and_code） | 一个 iq 的纹理去重复示例。它用低频随机纹理选择两个主纹理 offset，并在两者之间平滑混合，同时保留显式梯度以维持 mipmap。 | [doc](../../../deep-generated/shaders/Xtl3zf-Texture_Repetition_V.md) |
+| #578 Fractal Texturing / 多尺度纹理采样教学 shader | 已深读，可直接学习（reviewed_visual_and_code_tutorial） | 一个多尺度纹理采样教学 shader。它根据像素深度在三个指数尺度上采样同一纹理，并用 LOD 小数部分平滑混合，从而让自然纹理在远近尺度上保持相对一致的细节密度。 | [doc](../../../deep-generated/shaders/mds3R4-Fractal_Texturing.md) |
+| #363 Filtering procedurals / 程序纹理抗锯齿教学 shader | 已深读，可直接学习（reviewed_visual_and_code_mit） | 一个程序纹理抗锯齿教学 shader。它用 ray differentials 估计每个像素在命中表面的纹理覆盖范围，并只对程序纹理做自适应 supersampling，而不是对整个渲染和光照做高倍采样，从而以更低成本降低远处纹理闪烁。 | [doc](../../../deep-generated/shaders/MdjGR1-Filtering_procedurals.md) |
+| #488 Asymmetric Hexagon Landscape / 预计算 cubemap 距离场驱动的非对称六边形地景 | 已深读，可直接学习（reviewed_visual_and_code） | 一个预计算 cubemap 距离场驱动的非对称六边形地景。它先把 offset hex cell 的 2D 距离和高度烘到 cubemap，再在 Image pass 中挤出成可 raymarch 的块状城市/地形，并沿路径让相机穿行。 | [doc](../../../deep-generated/shaders/tdtyDs-Asymmetric_Hexagon_Landscape.md) |
+| #296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验 | 已深读，可直接学习（reviewed_visual_and_code） | 一个用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验。它先在 Cube pass 中生成头部距离场，再在 Image pass 中读取体数据、叠加 fBm 表面位移、重算法线、AO 和软阴影，并支持铜质与 flesh … | [doc](../../../deep-generated/shaders/WljSWz-Copper_Flesh.md) |
+| #528 Gaussian Splatting 3 / 2D 各向异性 Gaussian splat 图像重构 demo | 已深读，可直接学习（reviewed_visual_and_code_mit） | 一个 2D 各向异性 Gaussian splat 图像重构 demo。它把人脸拟合成 500 个椭圆 gaussian，并用紧凑 bit packing 保存中心、半径、角度和颜色。 | [doc](../../../deep-generated/shaders/dtSfDD-Gaussian_Splatting_3.md) |
+| #604 Fidget Cube / 环境光驱动的 SDF 折叠玩具 | 已深读，可直接学习（reviewed_visual_and_code） | 一个环境光驱动的 SDF 折叠玩具。它用 8 个局部 cube transform 表达 fidget cube 的展开动画，用 cubemap pass 预计算柔和光照，再用局部 box mapping 给每个小块着色。 | [doc](../../../deep-generated/shaders/M3sXDS-Fidget_Cube.md) |
+
+### 横向比较顺序
+
+- SDF 基元、布尔组合与 Raymarching：6 个。先读 #296 Copper / Flesh / 用 cubemap 存储 3D SDF 体数据的铜/肉质头像材质实验、#604 Fidget Cube / 环境光驱动的 SDF 折叠玩具、#563 Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- Hash、随机、噪声与 fBM：3 个。先读 #502 Texture Repetition V / iq 的纹理去重复示例、#989 Texture Repetition I / Texture Repetition I 相关的程序视觉效果、#363 Filtering procedurals / 程序纹理抗锯齿教学 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 2D 形状函数、mask 与抗锯齿：3 个。先读 #528 Gaussian Splatting 3 / 2D 各向异性 Gaussian splat 图像重构 demo、#592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader、#376 Twisted Columns / 2D 纹理扭曲/柱阵旋涡 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- Bloom、景深、运动模糊、色调映射与风格化后期：2 个。先读 #226 Texture - Better Filtering / 单次纹理采样的改进滤波演示、#578 Fractal Texturing / 多尺度纹理采样教学 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 相机射线与解析几何求交：2 个。先读 #374 Reprojection II / cubemap 重投影实验、#214 Tissue / 把二维纹理堆叠成组织隧道的 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+
+### 下一批补写重点
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #989 Texture Repetition I / Texture Repetition I 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Texture Repetition I 是一个Texture Repetition I 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi… | [doc](../../../deep-generated/shaders/4tsGzf-Texture_Repetition_I.md) |
+| #563 Extruded Video Image / 把视频亮度转成 3D 挤出像素柱的 raymarch shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个把视频亮度转成 3D 挤出像素柱的 raymarch shader。它按网格采样输入视频，将亮度量化为高度，并在高对比区域自动细分小块，再用法线、阴影、AO 和 sparkle 做浮雕式视频画面。 | [doc](../../../deep-generated/shaders/tsdXDB-Extruded_Video_Image.md) |
+| #988 Raymarched Surface Displacement / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Raymarched Surface Displacement 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、li… | [doc](../../../deep-generated/shaders/4dj3Dw-Raymarched_Surface_Displacement.md) |
+| #504 Load Custom Textures / 自定义纹理加载示例和地球渲染 demo | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个自定义纹理加载示例和地球渲染 demo。它展示了如何在 Shadertoy 里手动挂载外部 Earth、cloud、night-light 贴图，并用球面 UV、云阴影、夜光、海面高光和大气边缘散射组合出地球。 | [doc](../../../deep-generated/shaders/lsGGDd-Load_Custom_Textures.md) |
+
+本章学习目标：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
+
 ## 本章技术分布
 
 - Shader 数量：18
 - 难度范围：2-5
 - 角色结构：教程 6，参考 4，核心 4，案例 2，进阶 2
 - 预览能力：完整可预览 17，视觉可预览 1
+- 整理质量：已深读 14，结构化草稿 2，其他生成/未知 2
 
 高频辅助技术：
 
@@ -57,7 +94,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（6）
 
-共同技术：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/依赖外部媒体、技术实现/渲染与材质/法线_阴影_AO。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/依赖外部媒体、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -70,7 +107,7 @@
 
 ### Hash、随机、噪声与 fBM（3）
 
-共同技术：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。主要共享 技术实现/音视频与输入/纹理采样、技术实现/运行能力/可完整预览、技术实现/程序信号/Hash_随机。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/音视频与输入/纹理采样、技术实现/运行能力/可完整预览、技术实现/程序信号/Hash_随机。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -80,7 +117,7 @@
 
 ### 2D 形状函数、mask 与抗锯齿（3）
 
-共同技术：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。主要共享 技术实现/运行能力/可完整预览、技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/程序信号/Domain Warping。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/程序信号/Domain Warping。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -90,7 +127,7 @@
 
 ### Bloom、景深、运动模糊、色调映射与风格化后期（2）
 
-共同技术：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。主要共享 技术实现/音视频与输入/纹理采样、技术实现/运行能力/可完整预览、技术实现/运行能力/依赖外部媒体。
+合并读法：这一组主体常在屏幕空间完成。先确认输入颜色/深度/亮度，再比较采样核、阈值、混合和 tonemap。 共享技术主要是 技术实现/音视频与输入/纹理采样、技术实现/运行能力/可完整预览、技术实现/运行能力/依赖外部媒体。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -99,7 +136,7 @@
 
 ### 相机射线与解析几何求交（2）
 
-共同技术：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。主要共享 技术实现/音视频与输入/纹理采样、技术实现/运行能力/可完整预览、技术实现/运行能力/依赖外部媒体。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/音视频与输入/纹理采样、技术实现/运行能力/可完整预览、技术实现/运行能力/依赖外部媒体。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -114,6 +151,7 @@
 - 深读：[doc](../../../deep-generated/shaders/XsfGDn-Texture_-_Better_Filtering.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：2 / 教程，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、纹理采样、Blur_Gaussian_Bokeh、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -151,6 +189,7 @@ textureNice 是核心：它先根据纹理尺寸把 uv 转到 texel 空间，拆
 - 深读：[doc](../../../deep-generated/shaders/Xtl3zf-Texture_Repetition_V.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：2 / 教程，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、纹理采样、色散_RGB Shift、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
@@ -188,6 +227,7 @@ textureNice 是核心：它先根据纹理尺寸把 uv 转到 texel 空间，拆
 - 深读：[doc](../../../deep-generated/shaders/mds3R4-Fractal_Texturing.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：3 / 教程，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_tutorial）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、读 ShaderToy 工程、拆函数与调试、纹理采样、分形_空间折叠、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -197,7 +237,7 @@ textureNice 是核心：它先根据纹理尺寸把 uv 转到 texel 空间，拆
 
 **做法拆解**
 
-单 Image pass，是一个纹理 LOD 技巧教学。fractal_texture 根据传入的 depth 计算 LOD=log(depth)，取 floor(LOD) 和小数部分，构造三个不同尺度的 uv：exp(LOD_floor-1)、exp(LOD_floor)、exp(LOD_floor+1)。然后采样三次纹理，将中间尺度与前后尺度的插值平均，得到连续尺度过渡。 fractal_texture_mip 是实际展示使用的版本。它在相同三尺度采样基础上，用 dFdx(uv)/depth*exp(1) 和 dFdy(uv)/depth*exp(1) 构造连续导数，再通过 textureGrad 显式传入梯度，避免自动 mip 在多尺度 uv 上跳变。 主函数构造一个伪透视地面：perspective=1/abs(5-uv.y*8)，coords=uv*perspective*scale，其中 scale=exp(cos(iTime*.5)*2.5) 做缩放动画。depth=length(vec3(uv,1))*scale*perspective 再按分辨率校正。左半屏采样普通 texture(iChannel0, …
+单 Image pass，是一个纹理 LOD 技巧教学。fractal_texture 根据传入的 depth 计算 LOD=log(depth)，取 floor(LOD) 和小数部分，构造三个不同尺度的 uv：exp(LOD_floor-1)、exp(LOD_floor)、exp(LOD_floor+1)。然后采样三次纹理，将中间尺度与前后尺度的插值平均，得到连续尺度过渡。 fractal_texture_mip 是实际展示使用的版本。它在相同三尺度采样基础上，用 dFdx(uv)/depth*exp(1) 和 dFdy(uv)/depth*exp(1) 构造连续导数，再通过 textureGrad 显式传入梯度，避免自动 mip 在多尺度 uv 上跳变。 主函数构造一个伪透视地面：perspective=1/abs(5-uv.y*8)，coords=uv*perspective*scale，其中 scale=exp(cos(iTime*.5)*2.5) 做缩放动画。depth=length(vec3(uv,1))*scale*perspective 再按分辨率校正。左半屏采样普通 texture(iChannel0, coords*4)，右半屏调用 fractal texture，并加顶部亮度和中线。
 
 **独特亮点**
 
@@ -225,16 +265,17 @@ textureNice 是核心：它先根据纹理尺寸把 uv 转到 texel 空间，拆
 - 深读：[doc](../../../deep-generated/shaders/4tsGzf-Texture_Repetition_I.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：2 / 教程，优先级 94
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：Hash、随机、噪声与 fBM、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、fBM_多层噪声、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Texture Repetition I 是一个Texture Repetition I 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular、lighting / material shading、texture / media samp…
+Texture Repetition I 是一个Texture Repetition I 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 hash4、mainImage、textureNoTile 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：70 - GLSL 字节数：3097 - 主要函数名：hash4, mainImage, textureNoTile - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 1 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 1 - derivativeMentions: 2 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Ima…
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：70 - GLSL 字节数：3097 - 主要函数名：hash4, mainImage, textureNoTile - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 1 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 1 - derivativeMentions: 2 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/ad56fba948dfba9ae698198c109e71f118a54d209c0ea50d77ea546abad89c57.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 hash4、mainImage、textureNoTile 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -256,12 +297,17 @@ Texture Repetition I 是一个Texture Repetition I 相关的程序视觉效果�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000114-4tsGzf-Texture_Repetition_I/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 hash4、mainImage、textureNoTile 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #363 Filtering procedurals / 程序纹理抗锯齿教学 shader
 
 - 原站：https://www.shadertoy.com/view/MdjGR1
 - 深读：[doc](../../../deep-generated/shaders/MdjGR1-Filtering_procedurals.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：4 / 参考，优先级 93
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mit）
 - 技术标签：Hash、随机、噪声与 fBM、相机射线与解析几何求交、解析几何求交、SDF_Raymarching、纹理采样、抗锯齿、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -298,6 +344,7 @@ Texture Repetition I 是一个Texture Repetition I 相关的程序视觉效果�
 - 深读：[doc](../../../deep-generated/shaders/tdtyDs-Asymmetric_Hexagon_Landscape.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：5 / 参考，优先级 93
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：地形、山谷、沙漠与自然场景、SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪、SDF_Raymarching、Cubemap、纹理采样、Hash_随机
 - Pass/Input：pass common 1，cubemap 1，image 1；input cubemap 2，texture 2；预览 完整可预览
 
@@ -307,7 +354,7 @@ Texture Repetition I 是一个Texture Repetition I 相关的程序视觉效果�
 
 **做法拆解**
 
-三 pass：Common 定义 offset hexagon、hash、height map、polygon SDF 和 extrusion 工具；Cube A 预计算 wrapped distance fields 和 height map；Image 用 cubemap 数据 raymarch 挤出的六边形块。Common 中 OFFSET_VERTICES、QUANTIZE_HEIGHT、QUANTIZE_WATER、LEVELS=19、WLEV=7.22 控制地形形态。 Cube A 的 df 每个 repeat cell 内处理 4 个 block center，并用 6 个 offset vertices 构造非对称六边形。它把 face distance 写入 cubemap face 0，把高度图写入 face 5。Image 的 hmBlock 从 face 5 取高度，并沿 path(z) 挖出相机通行谷地；blocks 从 face 0 取四个距离场，对每个六边形块做 extruded pylon 距离比较。map 把地面和 blocks 取 min，trace 96 步 marching，命中后根…
+三 pass：Common 定义 offset hexagon、hash、height map、polygon SDF 和 extrusion 工具；Cube A 预计算 wrapped distance fields 和 height map；Image 用 cubemap 数据 raymarch 挤出的六边形块。Common 中 OFFSET_VERTICES、QUANTIZE_HEIGHT、QUANTIZE_WATER、LEVELS=19、WLEV=7.22 控制地形形态。 Cube A 的 df 每个 repeat cell 内处理 4 个 block center，并用 6 个 offset vertices 构造非对称六边形。它把 face distance 写入 cubemap face 0，把高度图写入 face 5。Image 的 hmBlock 从 face 5 取高度，并沿 path(z) 挖出相机通行谷地；blocks 从 face 0 取四个距离场，对每个六边形块做 extruded pylon 距离比较。map 把地面和 blocks 取 min，trace 96 步 marching，命中后根据 gID/gV/gP/d2D 还原 block ID、顶面/侧面、窗户和水面/建筑/草地材质。
 
 **独特亮点**
 
@@ -335,6 +382,7 @@ Texture Repetition I 是一个Texture Repetition I 相关的程序视觉效果�
 - 深读：[doc](../../../deep-generated/shaders/WljSWz-Copper_Flesh.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：5 / 进阶，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Cubemap、键盘、鼠标、纹理采样
 - Pass/Input：pass buffer 1，common 1，cubemap 1，image 1；input cubemap 3，keyboard 2，buffer 1，texture 1；预览 视觉可预览
 
@@ -372,6 +420,7 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 - 深读：[doc](../../../deep-generated/shaders/dtSfDD-Gaussian_Splatting_3.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：4 / 参考，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mit）
 - 技术标签：2D 形状函数、mask 与抗锯齿、性能、压缩表达、Code Golf 与 Demoscene 技巧、Blur_Gaussian_Bokeh、色散_RGB Shift、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -408,6 +457,7 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 - 深读：[doc](../../../deep-generated/shaders/M3sXDS-Fidget_Cube.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：5 / 参考，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、大型场景组织、材质 ID、模块化与镜头、曲线_线段距离、SDF_Raymarching、2D SDF 图形、Cubemap、纹理采样
 - Pass/Input：pass common 1，cubemap 1，image 1；input cubemap 2，texture 1；预览 完整可预览
 
@@ -417,7 +467,7 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 
 **做法拆解**
 
-三 pass 结构。Common 放 ACES tonemap、Fresnel、天空大面积灯、随机半球采样、矩阵变换和基础 SDF。Cubemap pass 预计算环境光：对每个 cubemap 方向采样 512 个半球方向得到 diffuse，并把 sky(rayDir) 的强度写进 alpha 作为 specular 近似。它还在前几帧后复用旧 cubemap，避免预览黑屏。 Image pass 把玩具拆成 8 个小 cube。cubeTransforms 根据 beat() 生成一组折叠矩阵：先绕 x/z 分几步展开，再折回，最后每四拍旋转。每个 cube 的局部形状在 sdTriBox 和 sdCircleBox 之间按 shapeFactor morph。sceneSDF 遍历 8 个 transform，取最近距离并把 cube index 当材质 id。 渲染先用 AABB 做早退，再 raymarch。命中后根据 cube id 取局部坐标做 box mapping，外侧面和内侧面用不同颜色，并在接近边缘处加浅色 outline。照明完全依赖 cubemap：法线方向取 diffuse，反射方向取 alp…
+三 pass 结构。Common 放 ACES tonemap、Fresnel、天空大面积灯、随机半球采样、矩阵变换和基础 SDF。Cubemap pass 预计算环境光：对每个 cubemap 方向采样 512 个半球方向得到 diffuse，并把 sky(rayDir) 的强度写进 alpha 作为 specular 近似。它还在前几帧后复用旧 cubemap，避免预览黑屏。 Image pass 把玩具拆成 8 个小 cube。cubeTransforms 根据 beat() 生成一组折叠矩阵：先绕 x/z 分几步展开，再折回，最后每四拍旋转。每个 cube 的局部形状在 sdTriBox 和 sdCircleBox 之间按 shapeFactor morph。sceneSDF 遍历 8 个 transform，取最近距离并把 cube index 当材质 id。 渲染先用 AABB 做早退，再 raymarch。命中后根据 cube id 取局部坐标做 box mapping，外侧面和内侧面用不同颜色，并在接近边缘处加浅色 outline。照明完全依赖 cubemap：法线方向取 diffuse，反射方向取 alpha 做 specular，再乘 8 次半球 AO。未命中时显示 procedural sky。
 
 **独特亮点**
 
@@ -445,16 +495,17 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 - 深读：[doc](../../../deep-generated/shaders/tsdXDB-Extruded_Video_Image.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：生成记录，待确认深度（reviewed_code_local_preview_issue）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、高度场追踪：海面、地形与单值表面、高度场追踪、SDF_Raymarching、体素_网格遍历、视频输入、Hash_随机、法线_阴影_AO
 - Pass/Input：pass image 1；input video 1；预览 完整可预览
 
 **为什么读它**
 
-一个把视频亮度转成 3D 挤出像素柱的 raymarch shader。它按网格采样输入视频，将亮度量化为高度，并在高对比区域自动细分小块，再用法线、阴影、AO 和 sparkle 做浮雕式视频画面。
+一个把视频亮度转成 3D 挤出像素柱的 raymarch shader。它按网格采样输入视频，将亮度量化为高度，并在高对比区域自动细分小块，再用法线、阴影、AO 和 sparkle 做浮雕式视频画面。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-单 Image pass，但逻辑并不简单。注释说明它受 flockaroo 的 voxel video 启发，用 raymarched extrusion 做单 pass 版视频图像浮雕。源码默认开启 SUBDIVIDE、SPARKLES 和 GRAYSCALE，目标是把视频亮度变成立体方块高度。 getTex(p) 从 iChannel0 采样视频纹理，并做宽高适配和颜色平方；hm(p) 把采样色转成灰度高度。blocks(q3) 是核心建模函数：屏幕平面按 1/16 尺度分块，每个格子的高度来自对应视频像素。高度先量化到 15 级左右，再通过 IQ 风格 box SDF 和 opExtrusion 生成从地板向上的方形柱。 如果开启 SUBDIVIDE，函数还会采样当前大格四个角的高度。当高度差超过阈值时，把大格拆成四个小块，各自用对应高度挤出。这样平坦区域保持大像素块，高对比边缘自动细分，减少视频轮廓过糊。 map(p) 把地面和 blocks 合并，并记录 gID/objID。trace 用最多 64 步 raymarch，步长乘 0.7 稳定前进。命中后计算法线、软阴影、AO、灯光和相机光；物体颜色来自视频采样或…
+单 Image pass，但逻辑并不简单。注释说明它受 flockaroo 的 voxel video 启发，用 raymarched extrusion 做单 pass 版视频图像浮雕。源码默认开启 SUBDIVIDE、SPARKLES 和 GRAYSCALE，目标是把视频亮度变成立体方块高度。 getTex(p) 从 iChannel0 采样视频纹理，并做宽高适配和颜色平方；hm(p) 把采样色转成灰度高度。blocks(q3) 是核心建模函数：屏幕平面按 1/16 尺度分块，每个格子的高度来自对应视频像素。高度先量化到 15 级左右，再通过 IQ 风格 box SDF 和 opExtrusion 生成从地板向上的方形柱。 如果开启 SUBDIVIDE，函数还会采样当前大格四个角的高度。当高度差超过阈值时，把大格拆成四个小块，各自用对应高度挤出。这样平坦区域保持大像素块，高对比边缘自动细分，减少视频轮廓过糊。 map(p) 把地面和 blocks 合并，并记录 gID/objID。trace 用最多 64 步 raymarch，步长乘 0.7 稳定前进。命中后计算法线、软阴影、AO、灯光和相机光；物体颜色来自视频采样或灰度，高度块上还可用 hash 加闪烁 sparkles。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/高度场追踪、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -476,22 +527,27 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 - 单 pass raymarch 大量柱体，复杂输入下性能压力较高。
 - 高度来自亮度，暗色但重要的图像区域会被压低。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/高度场追踪、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #988 Raymarched Surface Displacement / 以程序几何为核心的三维 shader
 
 - 原站：https://www.shadertoy.com/view/4dj3Dw
 - 深读：[doc](../../../deep-generated/shaders/4dj3Dw-Raymarched_Surface_Displacement.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：3 / 教程，优先级 91
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、相机射线与解析几何求交、SDF_Raymarching、鼠标、音乐 FFT、纹理采样、视频输入
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Raymarched Surface Displacement 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、texture / media sampling。它还会采样 tex…
+Raymarched Surface Displacement 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 calcLighting、calcOcclusion、calcShadow、camPolar、distBox 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：256 - GLSL 字节数：7442 - 主要函数名：calcLighting, calcOcclusion, calcShadow, camPolar, distBox, distSphere, getDist, getNormal, mainImage, marchThroughField, shade, tex3D - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 24 - derivativeMentions: 0 Pass 结构如下： | Pa…
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：256 - GLSL 字节数：7442 - 主要函数名：calcLighting, calcOcclusion, calcShadow, camPolar, distBox, distSphere, getDist, getNormal, mainImage, marchThroughField, shade, tex3D - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 24 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/92d7758c402f0927011ca8d0a7e40251439fba3a1dac26f5b8b62026323501aa.jpg | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 calcLighting、calcOcclusion、calcShadow、camPolar、distBox、distSphere 的职责；确认 技术实现/几何生成/SDF_Ra…
 
 **独特亮点**
 
@@ -513,12 +569,17 @@ Raymarched Surface Displacement 是一个以程序几何为核心的三维 shade
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000114-4dj3Dw-Raymarched_Surface_Displacement/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 calcLighting、calcOcclusion、calcShadow、camPolar、distBox、distSphere 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #186 [SH18] Human Document / 把动作捕捉数据压缩并渲染成纸上人体的多 pass shader
 
 - 原站：https://www.shadertoy.com/view/XtcyW4
 - 深读：[doc](../../../deep-generated/shaders/XtcyW4-_SH18_Human_Document.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：5 / 进阶，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Cubemap、鼠标、纹理采样、法线_阴影_AO
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 5，texture 2，cubemap 1；预览 完整可预览
 
@@ -556,6 +617,7 @@ Raymarched Surface Displacement 是一个以程序几何为核心的三维 shade
 - 深读：[doc](../../../deep-generated/shaders/Msf3z4-Reprojection_II.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、SDF_Raymarching、Cubemap、纹理采样、Blur_Gaussian_Bokeh、色调映射
 - Pass/Input：pass image 1；input cubemap 2；预览 完整可预览
 
@@ -593,16 +655,17 @@ Raymarched Surface Displacement 是一个以程序几何为核心的三维 shade
 - 深读：[doc](../../../deep-generated/shaders/lsGGDd-Load_Custom_Textures.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：3 / 教程，优先级 90
+- 整理质量：生成记录，待确认深度（reviewed_code_local_preview_issue）
 - 技术标签：星空、星云、行星与宇宙尺度、相机射线与解析几何求交、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、Bloom_Glow、色调映射、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-一个自定义纹理加载示例和地球渲染 demo。它展示了如何在 Shadertoy 里手动挂载外部 Earth、cloud、night-light 贴图，并用球面 UV、云阴影、夜光、海面高光和大气边缘散射组合出地球。
+一个自定义纹理加载示例和地球渲染 demo。它展示了如何在 Shadertoy 里手动挂载外部 Earth、cloud、night-light 贴图，并用球面 UV、云阴影、夜光、海面高光和大气边缘散射组合出地球。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-单 Image pass，理论上需要 3 个自定义纹理：地表、云层和夜间灯光。注释给了 2048 和 1024 两套 Dropbox 图片的 SetTexture 命令，并说明 CORS 要求。Render 先计算旋转太阳方向 LightDir 和屏幕空间太阳 halo；若当前 uv 没有命中球体，则只返回太阳光晕。 命中球体后，Normal=vec3(uv,sqrt(z))，球面 UV 由 atan(Normal.z,Normal.x) 和 atan(length(Normal.xz),Normal.y) 得到。Ground 采地表贴图，Cloud/Cloud2 采云层贴图，Night 采夜光贴图，KsMap 从云贴图某一行取一个简化 specular mask。着色包括 diffuse、云阴影 Shadow=1-pow(Cloud2.x,.2)、海洋 mask、云层混白、specular、夜侧灯光、大气散射 Scatter 和太阳 halo。最后 pow(Render(1.05*uv), vec3(0.45)) 做 gamma。
+单 Image pass，理论上需要 3 个自定义纹理：地表、云层和夜间灯光。注释给了 2048 和 1024 两套 Dropbox 图片的 SetTexture 命令，并说明 CORS 要求。Render 先计算旋转太阳方向 LightDir 和屏幕空间太阳 halo；若当前 uv 没有命中球体，则只返回太阳光晕。 命中球体后，Normal=vec3(uv,sqrt(z))，球面 UV 由 atan(Normal.z,Normal.x) 和 atan(length(Normal.xz),Normal.y) 得到。Ground 采地表贴图，Cloud/Cloud2 采云层贴图，Night 采夜光贴图，KsMap 从云贴图某一行取一个简化 specular mask。着色包括 diffuse、云阴影 Shadow=1-pow(Cloud2.x,.2)、海洋 mask、云层混白、specular、夜侧灯光、大气散射 Scatter 和太阳 halo。最后 pow(Render(1.05*uv), vec3(0.45)) 做 gamma。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/后处理/Bloom_Glow 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -624,12 +687,17 @@ Raymarched Surface Displacement 是一个以程序几何为核心的三维 shade
 - 原注释中的 Dropbox 链接可能随时间失效，长期归档应把贴图落到本地 assets。
 - 代码里的 d2r(a) 名称实际是角度/弧度换算方向混乱，但当前常量用法已经手调可用。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/后处理/Bloom_Glow 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #592 Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader
 
 - 原站：https://www.shadertoy.com/view/4ljSRR
 - 深读：[doc](../../../deep-generated/shaders/4ljSRR-Gabor_2.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：3 / 案例，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：2D 形状函数、mask 与抗锯齿、性能、压缩表达、Code Golf 与 Demoscene 技巧、Hash_随机、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -667,6 +735,7 @@ Gabor 函数适合表达局部方向纹理，可用于压缩/重建具有明确�
 - 深读：[doc](../../../deep-generated/shaders/XdlGzH-Reprojection.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：3 / 核心，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、相机射线与解析几何求交、SDF_Raymarching、纹理采样、可完整预览、依赖外部媒体、时间累积
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -704,6 +773,7 @@ GetDistanceScene 定义了若干 box/墙面/路面组成的简单距离场，并
 - 深读：[doc](../../../deep-generated/shaders/XdBSzd-Tissue.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：3 / 核心，优先级 87
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、云、雾、烟与体积积分、高度场追踪、纹理采样、Hash_随机、体积渲染、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -741,6 +811,7 @@ GetDistanceScene 定义了若干 box/墙面/路面组成的简单距离场，并
 - 深读：[doc](../../../deep-generated/shaders/Xl2GRc-Twisted_Columns.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：2 / 案例，优先级 85
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、纹理采样、抗锯齿、Blur_Gaussian_Bokeh、Domain Warping
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

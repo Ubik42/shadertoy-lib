@@ -27,12 +27,35 @@
 
 先找 ray setup 和求交函数，再看 `map` 或 traversal 如何返回距离/材质。读几何类 shader 时，把空间变换画出来比逐行抄公式更重要。
 
+## 导学路线
+
+### 先读代表案例
+
+优先从这些条目进入本章。它们要么已经深读，要么在当前章节里优先级最高，适合建立本章的基本判断。
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #743 Triangulated Heightfield Trick 2 / 三角网格高度场 ray tracing 技巧演示 | 已深读，可直接学习（reviewed_visual_and_code_heightfield_traversal） | Triangulated Heightfield Trick 2 的价值在 traversal 算法：它不是普通 height raymarch，也不是逐点采样 signed distance，而是在等边三角网格上逐 cell 前进，每跨… | [doc](../../../deep-generated/shaders/tlXSzB-Triangulated_Heightfield_Trick_2.md) |
+| #737 Triangulated Heightfield Trick / 针对规则高度场三角网格的 ray traversal 技巧演示 | 已深读，可直接学习（reviewed_visual_and_code_triangulated_heightfield） | 一个针对规则高度场三角网格的 ray traversal 技巧演示。它把 grid DDA、对角线划分和滚动更新三角顶点结合起来，实现每步单 height sample 的 ray-triangle 测试。 | [doc](../../../deep-generated/shaders/XlcBRX-Triangulated_Heightfield_Trick.md) |
+| #248 Precalculated Voronoi Heightmap / 把多尺度 Voronoi 预计算成 heightmap 再 r... | 已深读，可直接学习（reviewed_visual_and_code） | 一个把多尺度 Voronoi 预计算成 heightmap 再 raymarch 的石材 shader。它先在 buffer 中生成可重复的抽象岩石高度图，再把高度图当作凹凸平面渲染，配合 tri-planar 纹理、曲率暗化、AO 和高… | [doc](../../../deep-generated/shaders/ldtGWj-Precalculated_Voronoi_Heightmap.md) |
+| #343 Abstract Plane / 随机 3D tile 抽象地表 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个随机 3D tile 抽象地表 shader。它在重复空间里用四个局部形状做二阶距离差，生成带倒角的 Voronoi/晶体块，再把它作为高度扰动铺到弯曲平面上，叠加 triplanar 纹理、bump、AO、曲率阴影和假环境反射。 | [doc](../../../deep-generated/shaders/4sGSRV-Abstract_Plane.md) |
+| #540 sin_wave / 黑白正弦高度场切片 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个黑白正弦高度场切片 shader。它用随 z 和时间变化的高度函数定义波面，再用周期 z 条带只保留细线，raymarch 出线框式波浪。 | [doc](../../../deep-generated/shaders/tsKSzR-sin_wave.md) |
+
+### 横向比较顺序
+
+- 相机射线与解析几何求交：2 个。先读 #743 Triangulated Heightfield Trick 2 / 三角网格高度场 ray tracing 技巧演示、#737 Triangulated Heightfield Trick / 针对规则高度场三角网格的 ray traversal 技巧演示，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- Hash、随机、噪声与 fBM：2 个。先读 #248 Precalculated Voronoi Heightmap / 把多尺度 Voronoi 预计算成 heightmap 再 r...、#343 Abstract Plane / 随机 3D tile 抽象地表 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 2D 形状函数、mask 与抗锯齿：1 个。先读 #540 sin_wave / 黑白正弦高度场切片 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+
+本章学习目标：掌握海面、山地、沙丘等单值表面如何用高度函数和区间搜索快速求交。
+
 ## 本章技术分布
 
 - Shader 数量：5
 - 难度范围：2-5
 - 角色结构：教程 3，核心 2
 - 预览能力：完整可预览 5
+- 整理质量：已深读 5，结构化草稿 0，其他生成/未知 0
 
 高频辅助技术：
 
@@ -57,7 +80,7 @@
 
 ### 相机射线与解析几何求交（2）
 
-共同技术：掌握海面、山地、沙丘等单值表面如何用高度函数和区间搜索快速求交。主要共享 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/高度场追踪、技术实现/几何生成/解析几何求交。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/高度场追踪、技术实现/几何生成/解析几何求交。 本章目标仍然是：掌握海面、山地、沙丘等单值表面如何用高度函数和区间搜索快速求交。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -66,7 +89,7 @@
 
 ### Hash、随机、噪声与 fBM（2）
 
-共同技术：掌握海面、山地、沙丘等单值表面如何用高度函数和区间搜索快速求交。主要共享 技术实现/程序信号/Voronoi_Cellular、技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Voronoi_Cellular、技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：掌握海面、山地、沙丘等单值表面如何用高度函数和区间搜索快速求交。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -81,6 +104,7 @@
 - 深读：[doc](../../../deep-generated/shaders/tlXSzB-Triangulated_Heightfield_Trick_2.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 高度场追踪：海面、地形与单值表面
 - 难度与角色：5 / 教程，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_heightfield_traversal）
 - 技术标签：相机射线与解析几何求交、地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体、解析几何求交、高度场追踪、SDF_Raymarching、体素_网格遍历、音乐 FFT
 - Pass/Input：pass common 1，image 1；input texture 2；预览 完整可预览
 
@@ -90,7 +114,7 @@ Triangulated Heightfield Trick 2 的价值在 traversal 算法：它不是普通
 
 **做法拆解**
 
-代码结构为 Common + Image，复杂度为 high。Common 只有旋转矩阵和三角形面积；Image 中 trace 是核心，沿等边三角形网格 traversal，每跨过一条网格线只采样新顶点高度，然后用当前三角面与射线求交。 主要技术归类为：triangulated heightfield tracing、equilateral triangle grid traversal、single-sample-per-step height update、barycentric edge rendering、shadow by secondary trace、low-poly terrain shading。 - GLSL 行数：280 - GLSL 字节数：8192 - 主要函数名：area, sampleHeightfield, trace, rfunc, mainImage - bufferReads: 0 - textureSamples: 2 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMen…
+代码结构为 Common + Image，复杂度为 high。Common 只有旋转矩阵和三角形面积；Image 中 trace 是核心，沿等边三角形网格 traversal，每跨过一条网格线只采样新顶点高度，然后用当前三角面与射线求交。 主要技术归类为：triangulated heightfield tracing、equilateral triangle grid traversal、single-sample-per-step height update、barycentric edge rendering、shadow by secondary trace、low-poly terrain shading。 - GLSL 行数：280 - GLSL 字节数：8192 - 主要函数名：area, sampleHeightfield, trace, rfunc, mainImage - bufferReads: 0 - textureSamples: 2 - loops: 2 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 3 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/52d2a8f514c4fd2d9866587f4d7b2a5bfa1a11a0e7…
 
 **独特亮点**
 
@@ -118,6 +142,7 @@ Triangulated Heightfield Trick 2 的价值在 traversal 算法：它不是普通
 - 深读：[doc](../../../deep-generated/shaders/XlcBRX-Triangulated_Heightfield_Trick.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 高度场追踪：海面、地形与单值表面
 - 难度与角色：4 / 教程，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_triangulated_heightfield）
 - 技术标签：相机射线与解析几何求交、地形、山谷、沙漠与自然场景、解析几何求交、高度场追踪、SDF_Raymarching、体素_网格遍历、fBM_多层噪声、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -127,7 +152,7 @@ Triangulated Heightfield Trick 2 的价值在 traversal 算法：它不是普通
 
 **做法拆解**
 
-单 Image pass。height() 用 value noise + fbm 生成高度场。核心函数是 tr2(o, r)：它先把射线推进到高度场上界 maxh，再在 xz 平面的 uniform grid 中做 DDA 遍历。 每个 grid cell 被对角线分成两个三角形。算法维护三个三角顶点 ta/tb/tc，每走到新 cell 或跨过 cell 对角线，只更新新进入的那个顶点高度。这样每步只需要一次 height()，而不是为当前三角形重新采三次高度。命中测试用 hn = cross(ta-tb, tc-tb) 得到三角面法线，hh = dot(ta-o,hn)/dot(r,hn) 是 ray-plane 交点；如果交点落在本 step 的 t0..t1 区间内，就认为命中当前三角。 主函数还用同一个 tr2() 发射 shadow ray。命中后用 checkerboard 区分三角边、按高度调色，再加 directional light 和 fog。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | I…
+单 Image pass。height() 用 value noise + fbm 生成高度场。核心函数是 tr2(o, r)：它先把射线推进到高度场上界 maxh，再在 xz 平面的 uniform grid 中做 DDA 遍历。 每个 grid cell 被对角线分成两个三角形。算法维护三个三角顶点 ta/tb/tc，每走到新 cell 或跨过 cell 对角线，只更新新进入的那个顶点高度。这样每步只需要一次 height()，而不是为当前三角形重新采三次高度。命中测试用 hn = cross(ta-tb, tc-tb) 得到三角面法线，hh = dot(ta-o,hn)/dot(r,hn) 是 ray-plane 交点；如果交点落在本 step 的 t0..t1 区间内，就认为命中当前三角。 主函数还用同一个 tr2() 发射 shadow ray。命中后用 checkerboard 区分三角边、按高度调色，再加 directional light 和 fog。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
 
 **独特亮点**
 
@@ -155,6 +180,7 @@ Triangulated Heightfield Trick 2 的价值在 traversal 算法：它不是普通
 - 深读：[doc](../../../deep-generated/shaders/ldtGWj-Precalculated_Voronoi_Heightmap.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 高度场追踪：海面、地形与单值表面
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、曲线_线段距离、高度场追踪、SDF_Raymarching、纹理采样、Voronoi_Cellular
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2；预览 完整可预览
 
@@ -192,6 +218,7 @@ Buffer A 预先生成 heightmap。voronoi(p) 是 2D 二阶 Voronoi 的整理版�
 - 深读：[doc](../../../deep-generated/shaders/4sGSRV-Abstract_Plane.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 高度场追踪：海面、地形与单值表面
 - 难度与角色：4 / 核心，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、曲线_线段距离、SDF_Raymarching、Cubemap、纹理采样、Domain Warping、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -228,6 +255,7 @@ Buffer A 预先生成 heightmap。voronoi(p) 是 2D 二阶 Voronoi 的整理版�
 - 深读：[doc](../../../deep-generated/shaders/tsKSzR-sin_wave.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 高度场追踪：海面、地形与单值表面
 - 难度与角色：2 / 教程，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、SDF 基元、布尔组合与 Raymarching、高度场追踪、SDF_Raymarching、法线_阴影_AO、可完整预览
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 
@@ -237,7 +265,7 @@ Buffer A 预先生成 heightmap。voronoi(p) 是 2D 二阶 Voronoi 的整理版�
 
 **做法拆解**
 
-两 pass，但 Common 主要是共享结构体和相机工具：rayDirection、viewMatrix、calcLookAtMatrix 负责从相机位置和目标点生成射线。 Image pass 的核心是 heightAtPos(p)。它先计算 p.x + sin(p.z*.5+iTime)*3，并 clamp 到 [-PI, PI]，再取 cos 映射到 0..1，随后 pow(abs(val),4) 强化峰谷，最后乘以 sin(p.z*.5+iTime)*3 得到沿 z 方向变化的高度。 world(p) 把这个高度函数转成距离场式的线框切片。它设定 z 方向 spacing 为 .2，通过 mod(mp.z, spacing)-spacing*.5 取得当前切片内偏移 v，再用两次 opSubtraction 把一个薄 z 条带和高度面组合起来，留下接近波面高度的细线。 march 最多 128 步，每步前进 hit*.25，阈值 .001。因为距离场不是严格 SDF，步长保守缩小。color 根据当前位置 y 与 heightAtPos(pos)-.05 的距离给白色，离波面越近越亮。 相机从 (0,10,10)…
+两 pass，但 Common 主要是共享结构体和相机工具：rayDirection、viewMatrix、calcLookAtMatrix 负责从相机位置和目标点生成射线。 Image pass 的核心是 heightAtPos(p)。它先计算 p.x + sin(p.z*.5+iTime)*3，并 clamp 到 [-PI, PI]，再取 cos 映射到 0..1，随后 pow(abs(val),4) 强化峰谷，最后乘以 sin(p.z*.5+iTime)*3 得到沿 z 方向变化的高度。 world(p) 把这个高度函数转成距离场式的线框切片。它设定 z 方向 spacing 为 .2，通过 mod(mp.z, spacing)-spacing*.5 取得当前切片内偏移 v，再用两次 opSubtraction 把一个薄 z 条带和高度面组合起来，留下接近波面高度的细线。 march 最多 128 步，每步前进 hit*.25，阈值 .001。因为距离场不是严格 SDF，步长保守缩小。color 根据当前位置 y 与 heightAtPos(pos)-.05 的距离给白色，离波面越近越亮。 相机从 (0,10,10) 看向原点，输出没有复杂光照、材质或后处理，重点是把一个简单高度函数展示成可读的线框波面。
 
 **独特亮点**
 

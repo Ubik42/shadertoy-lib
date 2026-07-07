@@ -27,12 +27,49 @@
 
 先找 ray setup 和求交函数，再看 `map` 或 traversal 如何返回距离/材质。读几何类 shader 时，把空间变换画出来比逐行抄公式更重要。
 
+## 导学路线
+
+### 先读代表案例
+
+优先从这些条目进入本章。它们要么已经深读，要么在当前章节里优先级最高，适合建立本章的基本判断。
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #940 Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page | 已深读，可直接学习（reviewed_visual_and_code_isosurface_sss_cubemap） | 一个把 128^3 密度场和光穿透结果打包进 cubemap page，再渲染 Mandelbulb 等值面的 SSS shader。它不是简单表面 shader，而是“预计算体光照 + 等值面命中 + 后处理 blur”的完整管线。 | [doc](../../../deep-generated/shaders/WdjfDG-Isosurface_with_SSS.md) |
+| #837 Voxel Cone Tracing / 把 SDF 场景离散成体素 mipmap | 已深读，可直接学习（reviewed_visual_and_code_voxel_cone_tracing） | 一个把 SDF 场景离散成体素 mipmap，再在最终 pass 中用 cone tracing 近似全局光照的 Shadertoy 工程样本。重点不在几何复杂度，而在“如何用 cubemap pass 当作 3D voxel textu… | [doc](../../../deep-generated/shaders/WdlyWs-Voxel_Cone_Tracing.md) |
+| #896 Cube Castle / 程序化体素城堡生成器 | 已深读，可直接学习（reviewed_visual_and_code_procedural_voxel_castle_feedback） | 一个程序化体素城堡生成器。它先在 Buffer A/B 里生成建筑、窗户、树木和旗帜语义，再在 Buffer C 中用 voxel DDA、AO、DOF 和时间积累渲染成玩具模型般的城堡场景。 | [doc](../../../deep-generated/shaders/DtBGzt-Cube_Castle.md) |
+| #554 Minecraft / 完整的程序化 Minecraft 体素渲染器 | 已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_4） | 一个完整的程序化 Minecraft 体素渲染器。它用高度场和 hash 生成地形、树和云，再用整数格 DDA 沿射线逐块遍历，命中后按方块材质、面方向、阴影和邻居 AO 着色。 | [doc](../../../deep-generated/shaders/4ds3WS-Minecraft.md) |
+| #720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap | 已深读，可直接学习（reviewed_visual_and_code_texture_input） | Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minmax mipmap/quadtree traversal 加速体素地形求交的复杂地形 shader。画面上是块状峡谷、草地、蓝… | [doc](../../../deep-generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md) |
+| #816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场 | 已深读，可直接学习（reviewed_visual_and_code_texture_input） | Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 raymarch 小行星碎石带的 shader。它把 100³ 体数据铺进 1024² face，RGB 三通道存三种不同场，Image p… | [doc](../../../deep-generated/shaders/tsGXWm-Asteroid_Debris.md) |
+| #867 Geometric Cellular Surfaces / 非常有工程价值的 cubemap 体数据打包样本 | 已深读，可直接学习（reviewed_visual_and_code_geometric_cellular_cubemap） | 一个非常有工程价值的 cubemap 体数据打包样本。它展示了如何把昂贵的 3D cellular/Voronoi isosurface 预计算到 cubemap，再在 Image pass 中以平滑采样方式实时 raymarch。 | [doc](../../../deep-generated/shaders/Wt33zH-Geometric_Cellular_Surfaces.md) |
+| #969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果 | 已深读，可直接学习（reviewed_visual_and_code） | Polar Grid Raymarch Traversal 是一个图像后处理或屏幕滤镜效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distanc… | [doc](../../../deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md) |
+
+### 横向比较顺序
+
+- SDF 基元、布尔组合与 Raymarching：9 个。先读 #969 Polar Grid Raymarch Traversal / 图像后处理或屏幕滤镜效果、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#568 Rounded Voxels / 混合 voxel DDA 与 cell 内 SDF 的圆角体素...，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 相机射线与解析几何求交：6 个。先读 #194 Hexagonal Grid Traversal - 3D / 展示 3D 六边形网格 ray traversal 的 shader、#793 Sphere of cubes / 用网格穿越算法渲染“球形体素块阵”的小型 ray tracin...、#839 Lanterns / 使用 2D grid DDA 加速程序化灯笼场景的 raytr...，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 多 Pass 管线、反馈 Buffer 与时间累积：4 个。先读 #837 Voxel Cone Tracing / 把 SDF 场景离散成体素 mipmap、#896 Cube Castle / 程序化体素城堡生成器、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 地形、山谷、沙漠与自然场景：2 个。先读 #554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 半透明、次表面散射与有机材质：1 个。先读 #940 Isosurface with SSS / 把 128^3 密度场和光穿透结果打包进 cubemap page，比较它们的几何入口、材质项、pass 分工和性能取舍。
+
+### 下一批补写重点
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #946 Sparse grid marching / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Sparse grid marching 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural no… | [doc](../../../deep-generated/shaders/XlfGDs-Sparse_grid_marching.md) |
+| #157 Hybrid SDF-Voxel Traversal / 混合 SDF 与体素 DDA 的遍历实验 | 生成记录，待确认深度（reviewed_code_preview_failed） | 一个混合 SDF 与体素 DDA 的遍历实验：远离表面时用 sphere tracing 快速推进，接近表面后切换到体素格遍历，并在命中后用三平面贴图、生物群落混合、水面反射和雾完成地形着色。本地预览目前缺少对其 volume 通道的兼容… | [doc](../../../deep-generated/shaders/dtVSzw-Hybrid_SDF-Voxel_Traversal.md) |
+| #797 Voxel Corridor / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Voxel Corridor 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance fiel… | [doc](../../../deep-generated/shaders/MdVSDh-Voxel_Corridor.md) |
+| #748 Outline #1: Voxel tunnel / 程序视觉效果与 shader 技法 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Outline #1: Voxel tunnel 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / dis… | [doc](../../../deep-generated/shaders/MscBRs-Outline_1_Voxel_tunnel.md) |
+
+本章学习目标：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
+
 ## 本章技术分布
 
 - Shader 数量：27
 - 难度范围：2-5
 - 角色结构：参考 10，核心 9，进阶 4，教程 3，案例 1
 - 预览能力：完整可预览 25，视觉可预览 2
+- 整理质量：已深读 23，结构化草稿 3，其他生成/未知 1
 
 高频辅助技术：
 
@@ -57,7 +94,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（9）
 
-共同技术：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。主要共享 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -70,7 +107,7 @@
 
 ### 相机射线与解析几何求交（6）
 
-共同技术：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。主要共享 技术实现/几何生成/体素_网格遍历、技术实现/渲染与材质/法线_阴影_AO、技术实现/运行能力/可完整预览。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/体素_网格遍历、技术实现/渲染与材质/法线_阴影_AO、技术实现/运行能力/可完整预览。 本章目标仍然是：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -83,7 +120,7 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（4）
 
-共同技术：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/几何生成/体素_网格遍历。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/几何生成/体素_网格遍历。 本章目标仍然是：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -94,7 +131,7 @@
 
 ### 地形、山谷、沙漠与自然场景（2）
 
-共同技术：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。主要共享 技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/后处理/色调映射。
+合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/后处理/色调映射。 本章目标仍然是：理解 DDA、voxel traversal、方块世界和离散 cell 如何替代连续 SDF。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -109,6 +146,7 @@
 - 深读：[doc](../../../deep-generated/shaders/WdjfDG-Isosurface_with_SSS.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 98
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_isosurface_sss_cubemap）
 - 技术标签：半透明、次表面散射与有机材质、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、体素_网格遍历、Cubemap、键盘、鼠标
 - Pass/Input：pass buffer 2，common 1，cubemap 1，image 1；input cubemap 5，buffer 3，keyboard 1；预览 视觉可预览
 
@@ -118,7 +156,7 @@
 
 **做法拆解**
 
-这是 Common + Cube A + Buffer A + Buffer B + Image 的复杂体数据 shader。Common 里先定义 128^3 voxel 的打包方式：三个 page，每个 page 占 cubemap 的两个 face，每个 face 用 8x8 个 128x128 切片。vcubeFromLMN() / lmnFromVCube() 负责 world/voxel/cubemap 之间转换。 密度由 fDensity() 生成：当前启用的是 Mandelbulb distance estimation，distanceEstimation() 迭代 8 次，最后用 smoothstep(0.1, -0.1, dRaw) 转成体密度。Cube A 写两类数据：page 1 存密度，page 2 用 march() 从 voxel 朝光源积分，得到光穿透量 lightAmount。 Buffer A 读取 keyboard：A 只看 SSS，S 禁用 SSS，D 显示法线，F 显示深度/blur mask。正常情况下它调用 mainRender()：相机自动绕物体运动或由鼠标控制，hitSu…
+这是 Common + Cube A + Buffer A + Buffer B + Image 的复杂体数据 shader。Common 里先定义 128^3 voxel 的打包方式：三个 page，每个 page 占 cubemap 的两个 face，每个 face 用 8x8 个 128x128 切片。vcubeFromLMN() / lmnFromVCube() 负责 world/voxel/cubemap 之间转换。 密度由 fDensity() 生成：当前启用的是 Mandelbulb distance estimation，distanceEstimation() 迭代 8 次，最后用 smoothstep(0.1, -0.1, dRaw) 转成体密度。Cube A 写两类数据：page 1 存密度，page 2 用 march() 从 voxel 朝光源积分，得到光穿透量 lightAmount。 Buffer A 读取 keyboard：A 只看 SSS，S 禁用 SSS，D 显示法线，F 显示深度/blur mask。正常情况下它调用 mainRender()：相机自动绕物体运动或由鼠标控制，hitSurface() 在体盒中步进寻找 density > D_SURF 的等值面，再用二分细化命中点。命中后用 getNormalInterp() 求密度梯度法线，用 getLightInterp() 从 cubemap page 2 三线性采样光穿透量，最后混合 SSS 颜色、Schlick 反射和 Blinn specular。 Buffer B 对 Buffer A 做竖向 blur；Image…
 
 **独特亮点**
 
@@ -146,6 +184,7 @@ cubemap face 可被当作 3D voxel page 存储，适合在 Shadertoy 中实现�
 - 深读：[doc](../../../deep-generated/shaders/WdlyWs-Voxel_Cone_Tracing.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 97
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_voxel_cone_tracing）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、体素_网格遍历、Cubemap、键盘、鼠标
 - Pass/Input：pass buffer 1，common 1，cubemap 1，image 1；input buffer 3，cubemap 2，keyboard 1，texture 1；预览 视觉可预览
 
@@ -155,7 +194,7 @@ cubemap face 可被当作 3D voxel page 存储，适合在 Shadertoy 中实现�
 
 **做法拆解**
 
-这是 Common + Buffer A + Cube A + Image 的多 pass shader。Common 定义 SDF 场景、材质编号和相机辅助函数；场景里有地面、墙、棋盘发光面、旋转发光盒、重复球体和 glossy plane。TraceRay() 仍然用 SDF raymarch 找第一交点。 Buffer A 不是画面缓存，而是状态缓存：前几个像素存鼠标、视角向量、玩家位置和太阳方向。它读取 keyboard 纹理，WASD 移动，Shift 加速，, / . 调整太阳角度，鼠标拖动改视角。 Cube A 把 SDF 场景写成 64x40x64 体素和一组 mipmap。mainCubemap() 只在 cubemap 的正 z 面中打包数据：低区域是 LOD0，高区域是逐级 mip。Image pass 通过 SampleMip0..5() / VoxelFetch() 读取这个体素 mipmap，并用 Cone()、Cone60() 沿若干方向做 cone tracing，近似反射、漫反射间接光和天空补光。 Pass 结构如下： | Pass | Type | File | Inputs | Out…
+这是 Common + Buffer A + Cube A + Image 的多 pass shader。Common 定义 SDF 场景、材质编号和相机辅助函数；场景里有地面、墙、棋盘发光面、旋转发光盒、重复球体和 glossy plane。TraceRay() 仍然用 SDF raymarch 找第一交点。 Buffer A 不是画面缓存，而是状态缓存：前几个像素存鼠标、视角向量、玩家位置和太阳方向。它读取 keyboard 纹理，WASD 移动，Shift 加速，, / . 调整太阳角度，鼠标拖动改视角。 Cube A 把 SDF 场景写成 64x40x64 体素和一组 mipmap。mainCubemap() 只在 cubemap 的正 z 面中打包数据：低区域是 LOD0，高区域是逐级 mip。Image pass 通过 SampleMip0..5() / VoxelFetch() 读取这个体素 mipmap，并用 Cone()、Cone60() 沿若干方向做 cone tracing，近似反射、漫反射间接光和天空补光。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 3:cubemap Cube A/previz cubemap<br>0:buffer Buffer A<br>2:texture noise/blue-noise texture | 0:4dfGRr | | Common | common | common.glsl | - …
 
 **独特亮点**
 
@@ -183,6 +222,7 @@ cubemap face 可被当作 3D voxel page 存储，适合在 Shadertoy 中实现�
 - 深读：[doc](../../../deep-generated/shaders/DtBGzt-Cube_Castle.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 97
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_procedural_voxel_castle_feedback）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、体素_网格遍历、鼠标、抗锯齿、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 7；预览 完整可预览
 
@@ -192,7 +232,7 @@ cubemap face 可被当作 3D voxel page 存储，适合在 Shadertoy 中实现�
 
 **做法拆解**
 
-这个 shader 是典型多 Buffer 流水线：Common 放全局尺寸和 hash；Buffer A 生成并缓存城堡平面高度与交互状态；Buffer B 从高度图派生窗户、屋顶、树和旗帜信息；Buffer C 负责体素 DDA、AO、DOF、抗锯齿和历史帧积累；Image pass 只做最终 gamma/亮度输出。 Buffer A 的 run(pos) 会用随机矩形块叠加城堡楼层高度，并在少量像素中记录帧计数、鼠标状态和旗帜位置。点击或分辨率变化会触发新城堡生成。Buffer B 的 buildWindow 和 run 把高度字段转成建筑语义，决定哪里是窗、蓝色屋顶、树冠、旗杆和旗面。 Buffer C 的 scene 从 Buffer B 采样体素属性，castRay 用 DDA 在网格中前进，最多 600 次主光线步进，阴影用较短步数。voxelColor 根据体素类型给出城堡、屋顶、树、旗帜、地面和雪色；pass 叠加 AA jitter、DOF 镜头采样、AO 半球采样和上一帧颜色，形成较干净的成片。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | …
+这个 shader 是典型多 Buffer 流水线：Common 放全局尺寸和 hash；Buffer A 生成并缓存城堡平面高度与交互状态；Buffer B 从高度图派生窗户、屋顶、树和旗帜信息；Buffer C 负责体素 DDA、AO、DOF、抗锯齿和历史帧积累；Image pass 只做最终 gamma/亮度输出。 Buffer A 的 run(pos) 会用随机矩形块叠加城堡楼层高度，并在少量像素中记录帧计数、鼠标状态和旗帜位置。点击或分辨率变化会触发新城堡生成。Buffer B 的 buildWindow 和 run 把高度字段转成建筑语义，决定哪里是窗、蓝色屋顶、树冠、旗杆和旗面。 Buffer C 的 scene 从 Buffer B 采样体素属性，castRay 用 DDA 在网格中前进，最多 600 次主光线步进，阴影用较短步数。voxelColor 根据体素类型给出城堡、屋顶、树、旗帜、地面和雪色；pass 叠加 AA jitter、DOF 镜头采样、AO 半球采样和上一帧颜色，形成较干净的成片。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Common | common | common.glsl | - | - | | Image | image | image.glsl | 0:buffer Buffer C | 0:4dfGRr | | Buffer A | buffer | buffer_a.glsl | 0:buffer Buffer A self-feedback | 0:…
 
 **独特亮点**
 
@@ -220,6 +260,7 @@ cubemap face 可被当作 3D voxel page 存储，适合在 Shadertoy 中实现�
 - 深读：[doc](../../../deep-generated/shaders/4ds3WS-Minecraft.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_4）
 - 技术标签：地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、高度场追踪、SDF_Raymarching、体素_网格遍历、纹理采样、色调映射
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
@@ -229,7 +270,7 @@ cubemap face 可被当作 3D voxel page 存储，适合在 Shadertoy 中实现�
 
 **做法拆解**
 
-单 Image pass，思路是把 Minecraft 世界压缩成一个程序化 voxel DDA renderer。mapTerrain 用纹理噪声和 2D noise 生成高度场，并用 SEALEVEL 限制最低高度。map(c) 在整数格坐标上判断是否有方块：低于地形高度的是地面，哈希选出的格点长出树干和树冠，高空按 sin/noise 条件生成云。代码里还保留房子相关分支，但默认未开启。 castRay 是核心体素遍历。它从相机位置所在格开始，计算射线到三个方向格子边界的距离，每步进入最近的相邻格，最多走 MAXSTEPS=180。当 map 判断当前格有实体时，返回命中距离、方块坐标和命中的面方向。阴影/可见性用短版 castVRay 做，步数更少。 材质由 mapMaterial 和 getMaterialColor 决定。草、泥土、石头、木头、树叶、水、云都有不同的贴图坐标和颜色分支；面朝向也会改变采样方式。命中后根据法线构建面内 uv，再算漫反射、太阳阴影、背光、天空光和环境遮蔽。edges/corners 查询邻居占用，给方块边缘和角落增加 AO。 相机沿 path(t) 在地形上方飞行，路径会根据地形高度…
+单 Image pass，思路是把 Minecraft 世界压缩成一个程序化 voxel DDA renderer。mapTerrain 用纹理噪声和 2D noise 生成高度场，并用 SEALEVEL 限制最低高度。map(c) 在整数格坐标上判断是否有方块：低于地形高度的是地面，哈希选出的格点长出树干和树冠，高空按 sin/noise 条件生成云。代码里还保留房子相关分支，但默认未开启。 castRay 是核心体素遍历。它从相机位置所在格开始，计算射线到三个方向格子边界的距离，每步进入最近的相邻格，最多走 MAXSTEPS=180。当 map 判断当前格有实体时，返回命中距离、方块坐标和命中的面方向。阴影/可见性用短版 castVRay 做，步数更少。 材质由 mapMaterial 和 getMaterialColor 决定。草、泥土、石头、木头、树叶、水、云都有不同的贴图坐标和颜色分支；面朝向也会改变采样方式。命中后根据法线构建面内 uv，再算漫反射、太阳阴影、背光、天空光和环境遮蔽。edges/corners 查询邻居占用，给方块边缘和角落增加 AO。 相机沿 path(t) 在地形上方飞行，路径会根据地形高度抬升，避免穿地。最后叠加雾、gamma 和 vignette，让硬边体素场景更接近完整游戏画面。
 
 **独特亮点**
 
@@ -257,16 +298,17 @@ cubemap face 可被当作 3D voxel page 存储，适合在 Shadertoy 中实现�
 - 深读：[doc](../../../deep-generated/shaders/csscD4-Voxel_Terrain_Minmax_Traversal.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_texture_input）
 - 技术标签：地形、山谷、沙漠与自然场景、高度场追踪：海面、地形与单值表面、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、高度场追踪、SDF_Raymarching、体素_网格遍历、Cubemap
 - Pass/Input：pass common 1，cubemap 1，image 1；input texture 5，cubemap 2；预览 完整可预览
 
 **为什么读它**
 
-Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minmax mipmap/quadtree traversal 加速体素地形求交的复杂地形 shader。画面上是块状峡谷、草地、蓝天和云，但知识库里更值得索引的是它的数据组织方式：cubemap 不只是环境贴图，而是承载高度、标记和层级 minmax…
+Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minmax mipmap/quadtree traversal 加速体素地形求交的复杂地形 shader。画面上是块状峡谷、草地、蓝天和云，但知识库里更值得索引的是它的数据组织方式：cubemap 不只是环境贴图，而是承载高度、标记和层级 minmax 的查询结构。它适合作为“体素地形加速结构”“高度场转体素渲染”“cubemap 作为 GPU 数据容器”的重点案例。
 
 **做法拆解**
 
-代码结构为 cubemap + image，复杂度为 high。Cube A 负责把高度信息和 minmax mip 层写进 cubemap，Image 再用这个 cubemap 做地形穿越、体素命中和最终着色。 主要技术归类应收敛为：voxel terrain、minmax mipmap traversal、quadtree traversal、height-field displacement、cubemap data storage、terrain shading、fake 2D clouds、voxel ambient occlusion、texture-driven material blending。 - GLSL 行数：1102 - GLSL 字节数：29339 - 主要函数名：ACESFilm, CatmullRomSpline, ReinhardExtLuma, SampleCubemapLod, SampleCubemapLodNearest, asign, cubeID, cubeIntersect, cubeNearest, cubePosToUV, cubeUVToPos, getCamPath,…
+代码结构为 cubemap + image，复杂度为 high。Cube A 负责把高度信息和 minmax mip 层写进 cubemap，Image 再用这个 cubemap 做地形穿越、体素命中和最终着色。 主要技术归类应收敛为：voxel terrain、minmax mipmap traversal、quadtree traversal、height-field displacement、cubemap data storage、terrain shading、fake 2D clouds、voxel ambient occlusion、texture-driven material blending。 - GLSL 行数：1102 - GLSL 字节数：29339 - 主要函数名：ACESFilm, CatmullRomSpline, ReinhardExtLuma, SampleCubemapLod, SampleCubemapLodNearest, asign, cubeID, cubeIntersect, cubeNearest, cubePosToUV, cubeUVToPos, getCamPath, getCameraMatrix, getClouds, getLodSize, getVoxel, grad, hash11, hash12, hash13, hash22, hash23, hash33, henyeyGreenstein, intersectObject, linearTosRGB, luminance, mainCubemap, mainImage, map, noise,…
 
 **独特亮点**
 
@@ -294,16 +336,17 @@ Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minm
 - 深读：[doc](../../../deep-generated/shaders/tsGXWm-Asteroid_Debris.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_texture_input）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、星空、星云、行星与宇宙尺度、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass common 1，cubemap 1，image 1；input cubemap 2，texture 1；预览 完整可预览
 
 **为什么读它**
 
-Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 raymarch 小行星碎石带的 shader。它把 100³ 体数据铺进 1024² face，RGB 三通道存三种不同场，Image pass 再通过 8 邻域插值读回并合成岩石距离场。知识库中它适合作为“GPU texture/cubemap 作为体数据…
+Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 raymarch 小行星碎石带的 shader。它把 100³ 体数据铺进 1024² face，RGB 三通道存三种不同场，Image pass 再通过 8 邻域插值读回并合成岩石距离场。知识库中它适合作为“GPU texture/cubemap 作为体数据缓存”“程序小行星场”“实时 raymarch 预计算距离场”的重点案例。
 
 **做法拆解**
 
-代码结构为 cubemap + image，复杂度为 high。Cube A 预计算并打包三种 3D 等值场，Image 用平滑 3D 读取重建距离场并 raymarch。 主要技术归类应收敛为：cubemap data packing、3D distance field atlas、voxel field precomputation、asteroid field raymarching、Voronoi/gradient noise rocks、trilinear interpolation from cubemap face、triplanar rock texture、bump mapping、space fog/glow。 - GLSL 行数：1096 - GLSL 字节数：42100 - 主要函数名：BlurTri, Voronoi, bumpSurf3D, calcAO, convertCoord, doBumpMap, fBm, fBm2, getView, gradN3D, hash33, hash33G, hash41, mainCubemap, mainImage, map, n3D, normal, …
+代码结构为 cubemap + image，复杂度为 high。Cube A 预计算并打包三种 3D 等值场，Image 用平滑 3D 读取重建距离场并 raymarch。 主要技术归类应收敛为：cubemap data packing、3D distance field atlas、voxel field precomputation、asteroid field raymarching、Voronoi/gradient noise rocks、trilinear interpolation from cubemap face、triplanar rock texture、bump mapping、space fog/glow。 - GLSL 行数：1096 - GLSL 字节数：42100 - 主要函数名：BlurTri, Voronoi, bumpSurf3D, calcAO, convertCoord, doBumpMap, fBm, fBm2, getView, gradN3D, hash33, hash33G, hash41, mainCubemap, mainImage, map, n3D, normal, path, rot2, smax, smaxExp, smin, sminExp, softShadow, tMap, tMapSm, tex3D, texMapSmooth, trace, tx - bufferReads: 0 - textureSamples: 0 - loops: 12 - noiseMentions: 42 - raymarchMentions: 2 - sdfMenti…
 
 **独特亮点**
 
@@ -331,6 +374,7 @@ Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 ray
 - 深读：[doc](../../../deep-generated/shaders/Wt33zH-Geometric_Cellular_Surfaces.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_geometric_cellular_cubemap）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、体素_网格遍历、Cubemap、纹理采样、色调映射
 - Pass/Input：pass common 1，cubemap 1，image 1；input cubemap 2，texture 1；预览 完整可预览
 
@@ -340,7 +384,7 @@ Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 ray
 
 **做法拆解**
 
-这是 multi-pass shader，包含 Common、Cube A 和 Image。Common 定义 cubemapRes = vec2(1024)、dimsVox = vec3(160) 和一系列 2D/3D 坐标打包读取函数。核心思想是把 160x160x160 的体素场压进 cubemap 某个 face 的 RGBA 通道：x 维每 4 个体素对应一个 texel 的 4 个 channel。 Voronoi(p, rd) 在 Common 中实现 3D cellular field。它先找最近 cell point，再二次遍历邻居求到 cell border 的距离，并用 smooth minimum 得到圆滑边界。texMapSmoothCh() 从 cubemap 中按 8 个角采样并手动插值，解决体素场读取时的平滑问题。 Cube A pass 负责初始化 cubemap。funcFace0(p) 把 3D Voronoi isovalue 写入第一个 cube face 的四个通道；funcFace1(uv) 把一个 2D slice/邻域值写入第二个 face，用于背景墙面。mainCubem…
+这是 multi-pass shader，包含 Common、Cube A 和 Image。Common 定义 cubemapRes = vec2(1024)、dimsVox = vec3(160) 和一系列 2D/3D 坐标打包读取函数。核心思想是把 160x160x160 的体素场压进 cubemap 某个 face 的 RGBA 通道：x 维每 4 个体素对应一个 texel 的 4 个 channel。 Voronoi(p, rd) 在 Common 中实现 3D cellular field。它先找最近 cell point，再二次遍历邻居求到 cell border 的距离，并用 smooth minimum 得到圆滑边界。texMapSmoothCh() 从 cubemap 中按 8 个角采样并手动插值，解决体素场读取时的平滑问题。 Cube A pass 负责初始化 cubemap。funcFace0(p) 把 3D Voronoi isovalue 写入第一个 cube face 的四个通道；funcFace1(uv) 把一个 2D slice/邻域值写入第二个 face，用于背景墙面。mainCubemap() 通过 CubeFaceCoords(rayDir) 识别 face，首次运行时填充数据，并在第 5 face 的 w 通道记录分辨率作为初始化标记；后续帧直接回读已有 cubemap。 Image pass 用 surfFunc3D() 从 cubemap 读取 3D cellular surface，用 surfFunc2D() 读取 2D 面数据。map(p) 组合四类对象：球形银色…
 
 **独特亮点**
 
@@ -368,16 +412,17 @@ Asteroid Debris 是一个用 cubemap face 预计算 3D 距离场，再实时 ray
 - 深读：[doc](../../../deep-generated/shaders/XXscRs-Polar_Grid_Raymarch_Traversal.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、相机射线与解析几何求交、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、Cubemap、音乐 FFT、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 1，common 1，image 1；input texture 2，buffer 1，cubemap 1；预览 完整可预览
 
 **为什么读它**
 
-Polar Grid Raymarch Traversal 是一个图像后处理或屏幕滤镜效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它还会采样 cu…
+Polar Grid Raymarch Traversal 是一个图像后处理或屏幕滤镜效果。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、volumetric rendering。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
 
 **做法拆解**
 
-代码结构初判为 buffer + image，复杂度为 high。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampli…
+代码结构初判为 buffer + image，复杂度为 high。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：1108 - GLSL 字节数：36650 - 主要函数名：BRDF, D_GGX, DpthFld, G1_GGX_Schlick, G_Smith, bokeh, calcAO, circleIntersect, cosDir, getGrid, hash11B, hash21, hash23, hash31, hm, mainImage, map, normal,…
 
 **独特亮点**
 
@@ -405,6 +450,7 @@ Polar Grid Raymarch Traversal 是一个图像后处理或屏幕滤镜效果。�
 - 深读：[doc](../../../deep-generated/shaders/W3V3zR-Snub_Polygon_Raymarch_Traversal.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_snub_polygon_raymarch_traversal）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、大型场景组织、材质 ID、模块化与镜头、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、色调映射、Hash_随机
 - Pass/Input：pass common 1，image 1；input texture 1；预览 完整可预览
 
@@ -414,7 +460,7 @@ Polar Grid Raymarch Traversal 是一个图像后处理或屏幕滤镜效果。�
 
 **做法拆解**
 
-Common 提供多边形距离、八面体距离、hash 和旋转工具；Image pass 是主体。输入纹理通过 tex3D 做三平面采样，用来给地面和建筑表面增加颗粒材质。 df 和 map 是核心。代码把空间点折算到 snub 3,3,4,3,4 棱柱镶嵌的局部多边形单元中，得到单元 ID、边界距离和局部多边形点集。高度来自 hm(id)，多边形被 opExtrusion 挤出成柱体；部分单元再生成塔、尖顶或屋顶。rayLine/distLineS 用于计算到单元边界的距离，并用全局 gCD 限制 raymarch 步长，避免穿过 cell 边界漏检。 trace 最多 128 步，步长使用 min(d*.8, gCD)。命中后 render 计算法线、软阴影、AO、bump、边线和 fog，最后在 mainImage 做 tone mapping。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Common | common | common.glsl | - | - | | Image | image | imag…
+Common 提供多边形距离、八面体距离、hash 和旋转工具；Image pass 是主体。输入纹理通过 tex3D 做三平面采样，用来给地面和建筑表面增加颗粒材质。 df 和 map 是核心。代码把空间点折算到 snub 3,3,4,3,4 棱柱镶嵌的局部多边形单元中，得到单元 ID、边界距离和局部多边形点集。高度来自 hm(id)，多边形被 opExtrusion 挤出成柱体；部分单元再生成塔、尖顶或屋顶。rayLine/distLineS 用于计算到单元边界的距离，并用全局 gCD 限制 raymarch 步长，避免穿过 cell 边界漏检。 trace 最多 128 步，步长使用 min(d*.8, gCD)。命中后 render 计算法线、软阴影、AO、bump、边线和 fog，最后在 mainImage 做 tone mapping。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Common | common | common.glsl | - | - | | Image | image | image.glsl | 0:texture shared image texture | 0:4dfGRr |
 
 **独特亮点**
 
@@ -442,6 +488,7 @@ Common 提供多边形距离、八面体距离、hash 和旋转工具；Image pa
 - 深读：[doc](../../../deep-generated/shaders/4djGWR-Rounded_Voxels.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_restricted）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、视频输入
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
@@ -451,7 +498,7 @@ Common 提供多边形距离、八面体距离、hash 和旋转工具；Image pa
 
 **做法拆解**
 
-单 Image pass，源码说明思路是“regular voxel renderer + cell 内距离场”。map(c) 先在整数体素坐标上决定该 cell 是否存在：高度来自 iChannel0 纹理，沿相机 path 附近压低形成通道，还会从 iChannel2 采样额外高度扰动。返回值 h - p.y 大于 0 表示该 voxel 被占用。 castRay 是整数网格 DDA。它沿射线进入一个个 voxel cell，一旦 map(pos)>0，先求 ray 与当前 cube 的精确入口距离，再在 cell 局部坐标里调用 map2 做几步内部 SDF march。map2 是圆角盒距离场，圆角半径由 hash31(pos) 控制，所以每个 voxel 的圆润程度不同。命中后返回距离、voxel 坐标和进入面。 阴影 castShadowRay 也分两段：前几步对占用 cell 做内部圆角 SDF 细查，后面用粗 voxel 占用快速判断遮挡。render 对命中点取局部法线，用 LIG_SAMPLES 个半球采样估计来自周围发光 voxel 的间接光和 specular response。发光颜色由 getV…
+单 Image pass，源码说明思路是“regular voxel renderer + cell 内距离场”。map(c) 先在整数体素坐标上决定该 cell 是否存在：高度来自 iChannel0 纹理，沿相机 path 附近压低形成通道，还会从 iChannel2 采样额外高度扰动。返回值 h - p.y 大于 0 表示该 voxel 被占用。 castRay 是整数网格 DDA。它沿射线进入一个个 voxel cell，一旦 map(pos)>0，先求 ray 与当前 cube 的精确入口距离，再在 cell 局部坐标里调用 map2 做几步内部 SDF march。map2 是圆角盒距离场，圆角半径由 hash31(pos) 控制，所以每个 voxel 的圆润程度不同。命中后返回距离、voxel 坐标和进入面。 阴影 castShadowRay 也分两段：前几步对占用 cell 做内部圆角 SDF 细查，后面用粗 voxel 占用快速判断遮挡。render 对命中点取局部法线，用 LIG_SAMPLES 个半球采样估计来自周围发光 voxel 的间接光和 specular response。发光颜色由 getVoxelColor(vos) 的 hash、sin 闪烁和高度决定。 材质混合了 voxel 自发光、纹理采样、triplanar texture、AO/visibility、specular 和雾。主函数用多次 VIS_SAMPLES 做 Monte Carlo 抖动抗锯齿/运动采样，相机沿 path(time) 在体素空间飞行，并有 VR 入口。
 
 **独特亮点**
 
@@ -479,6 +526,7 @@ Common 提供多边形距离、八面体距离、hash 和旋转工具；Image pa
 - 深读：[doc](../../../deep-generated/shaders/mltyDX-2D_SDF_Quadtree_Prisms.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 教程，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_quadtree_sdf）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、2D SDF 图形、体素_网格遍历、Cubemap、纹理采样
 - Pass/Input：pass image 1；input texture 2，cubemap 1；预览 完整可预览
 
@@ -488,7 +536,7 @@ Common 提供多边形距离、八面体距离、hash 和旋转工具；Image pa
 
 **做法拆解**
 
-这是 single image pass。核心不是常规 voxel traversal，而是在 raymarch 的距离函数里同时计算 quadtree cell 与 cell 边界距离，形成“准遍历”。 关键路径： - hm(p) 用旋转的 2D box SDF 生成高度图，同时把结果写入全局 gBx 供颜色使用。 - getGrid(p, sc) 从基础尺度 GSCALE 开始，根据 hm(ip) 决定是否继续细分，最多二级 quadtree，并返回局部坐标和 cell ID。 - map(q3) 用 getGrid() 得到当前 cell，把 sBoxS() 的 2D 方形距离通过 opExtrusion() 拉成棱柱。它还计算到下一条 cell 边界的距离 gCD，让 raymarch 不会在跨 cell 时过冲。 - rayMarch() 每步使用 t += min(d*.9, gCD)，结合 iq 的 edge desparkle trick，在方格边界处减少闪烁和漏步。 - render() 保存命中时的 cell 尺寸、局部坐标、ID 和 gBx，再做顶面/侧面材质、三平面贴图、cubemap 反射、边缘线…
+这是 single image pass。核心不是常规 voxel traversal，而是在 raymarch 的距离函数里同时计算 quadtree cell 与 cell 边界距离，形成“准遍历”。 关键路径： - hm(p) 用旋转的 2D box SDF 生成高度图，同时把结果写入全局 gBx 供颜色使用。 - getGrid(p, sc) 从基础尺度 GSCALE 开始，根据 hm(ip) 决定是否继续细分，最多二级 quadtree，并返回局部坐标和 cell ID。 - map(q3) 用 getGrid() 得到当前 cell，把 sBoxS() 的 2D 方形距离通过 opExtrusion() 拉成棱柱。它还计算到下一条 cell 边界的距离 gCD，让 raymarch 不会在跨 cell 时过冲。 - rayMarch() 每步使用 t += min(d*.9, gCD)，结合 iq 的 edge desparkle trick，在方格边界处减少闪烁和漏步。 - render() 保存命中时的 cell 尺寸、局部坐标、ID 和 gBx，再做顶面/侧面材质、三平面贴图、cubemap 反射、边缘线、soft shadow 和 AO。 - mainImage() 相机沿 z 方向缓慢推进，CAM_Z = 1./3.，并用 fbm 轻微扭曲 ray 方向，让方格通道更有动态感。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:t…
 
 **独特亮点**
 
@@ -516,6 +564,7 @@ Common 提供多边形距离、八面体距离、hash 和旋转工具；Image pa
 - 深读：[doc](../../../deep-generated/shaders/WtSfWK-Hexagonal_Grid_Traversal_-_3D.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 进阶，优先级 93
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、2D 形状函数、mask 与抗锯齿、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、Blur_Gaussian_Bokeh
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
@@ -553,6 +602,7 @@ Common 提供多边形距离、八面体距离、hash 和旋转工具；Image pa
 - 深读：[doc](../../../deep-generated/shaders/7ds3zB-Sphere_of_cubes.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：3 / 教程，优先级 93
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_grid_traversal）
 - 技术标签：相机射线与解析几何求交、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、视频输入、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -562,7 +612,7 @@ Sphere of cubes 是一个用网格穿越算法渲染“球形体素块阵”的�
 
 **做法拆解**
 
-代码结构为单 Image pass，无外部输入，复杂度 medium。它不是 SDF sphere tracing，而是“包围球求交 + 规则网格 DDA 穿越 + 体素占用判断”的显式 ray tracing。 主要技术归类为：analytic ray tracing、voxel/grid traversal、sphere clipping、procedural geometry、face-axis coloring、cheap contact/edge darkening。 - GLSL 行数：182 - GLSL 字节数：5464 - 主要函数名：camera, launch, intersect_sphere, step_forward, mysmoothstep, mainImage - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 2 - derivativeMentions: 0 Pass 结构如下： | Pa…
+代码结构为单 Image pass，无外部输入，复杂度 medium。它不是 SDF sphere tracing，而是“包围球求交 + 规则网格 DDA 穿越 + 体素占用判断”的显式 ray tracing。 主要技术归类为：analytic ray tracing、voxel/grid traversal、sphere clipping、procedural geometry、face-axis coloring、cheap contact/edge darkening。 - GLSL 行数：182 - GLSL 字节数：5464 - 主要函数名：camera, launch, intersect_sphere, step_forward, mysmoothstep, mainImage - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 2 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 核心链路： - camera / launch 建立一个传统 pinhole camera，视点固定在球体斜上方，朝向原点。 - intersect_sphere 先和半径为 1 的包围球…
 
 **独特亮点**
 
@@ -590,6 +640,7 @@ Sphere of cubes 是一个用网格穿越算法渲染“球形体素块阵”的�
 - 深读：[doc](../../../deep-generated/shaders/4sB3D1-Lanterns.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 核心，优先级 93
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_grid_lanterns_restricted）
 - 技术标签：相机射线与解析几何求交、法线、阴影、AO 与基础光照、火焰、极光、闪电、等离子与能量线、解析几何求交、体素_网格遍历、Blur_Gaussian_Bokeh、Hash_随机、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -599,7 +650,7 @@ Sphere of cubes 是一个用网格穿越算法渲染“球形体素块阵”的�
 
 **做法拆解**
 
-单 Image pass。makeSphere(pos) 用 grid cell 坐标 hash 出每个灯笼的位置、高度、半径和轻微动画；同一个 cell 还通过 makeColor() 和 makeEmission() 生成材质颜色和间歇发光强度。 castRay(ro, rd) 是性能核心：它在 xz 平面上做 2D DDA grid traversal，最多走 24 个 cell。每个 cell 只测试一个 procedural sphere 和一个竖直 cylinder/stem。命中后返回 vec4(distance, hitType, cellX, cellZ)，hitType 区分球、杆和地面。 着色阶段先计算命中物体的法线和材质，再混合两类遮蔽：一类是根据高度/法线的 procedural occlusion，另一类是 occSphere() 对邻近 cell 球体的解析 ambient occlusion。直接光照不是 shadow ray，而是 emmSphere() 对周围 8 邻域和本 cell 的发光球进行解析贡献累积。主函数还根据 HW_PERFORMANCE 在 2 和 8 个 VIS sam…
+单 Image pass。makeSphere(pos) 用 grid cell 坐标 hash 出每个灯笼的位置、高度、半径和轻微动画；同一个 cell 还通过 makeColor() 和 makeEmission() 生成材质颜色和间歇发光强度。 castRay(ro, rd) 是性能核心：它在 xz 平面上做 2D DDA grid traversal，最多走 24 个 cell。每个 cell 只测试一个 procedural sphere 和一个竖直 cylinder/stem。命中后返回 vec4(distance, hitType, cellX, cellZ)，hitType 区分球、杆和地面。 着色阶段先计算命中物体的法线和材质，再混合两类遮蔽：一类是根据高度/法线的 procedural occlusion，另一类是 occSphere() 对邻近 cell 球体的解析 ambient occlusion。直接光照不是 shadow ray，而是 emmSphere() 对周围 8 邻域和本 cell 的发光球进行解析贡献累积。主函数还根据 HW_PERFORMANCE 在 2 和 8 个 VIS samples 间切换，并加入 DOF/镜头路径。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - |
 
 **独特亮点**
 
@@ -627,6 +678,7 @@ Sphere of cubes 是一个用网格穿越算法渲染“球形体素块阵”的�
 - 深读：[doc](../../../deep-generated/shaders/MlfGR4-Voxel_Pac-Man.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 核心，优先级 93
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_voxel_pacman）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、体素_网格遍历、鼠标、Bloom_Glow、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -636,7 +688,7 @@ Sphere of cubes 是一个用网格穿越算法渲染“球形体素块阵”的�
 
 **做法拆解**
 
-单 Image pass，无外部资源。distScene(p, out P) 构造场景距离和材质色相：Pac-Man 主体用球壳、眼睛和嘴部平面组合；gum 用沿 z 方向重复的球；ground 用余弦波地面；ghost 用球壳、眼睛和底部波浪裁切。返回的 vec2(d, hue) 同时表示距离和颜色类别。 dist(inout p, ray, voxelized, rayLengthMax) 是核心追踪器。它既能按普通 SDF sphere tracing 前进，也能在进入体素模式时检查当前 voxel、计算到下一个 voxel 边界的距离，并在 cell 内用 distVoxel(fract(p+.5)-.5) 渲染圆角小方块。这样同一套场景可以在 smooth 和 voxel 两种视觉之间切换。 mainImage 根据时间生成 modeVoxel、mode3D 和 modeSwitch，形成二维/三维、平滑/体素之间的过渡；鼠标可在 3D 模式下调整 yaw/pitch。命中后用 normal、diffuse/specular、阴影追踪和距离 fade 着色，并用 glowCounter 根据 march 次数叠加…
+单 Image pass，无外部资源。distScene(p, out P) 构造场景距离和材质色相：Pac-Man 主体用球壳、眼睛和嘴部平面组合；gum 用沿 z 方向重复的球；ground 用余弦波地面；ghost 用球壳、眼睛和底部波浪裁切。返回的 vec2(d, hue) 同时表示距离和颜色类别。 dist(inout p, ray, voxelized, rayLengthMax) 是核心追踪器。它既能按普通 SDF sphere tracing 前进，也能在进入体素模式时检查当前 voxel、计算到下一个 voxel 边界的距离，并在 cell 内用 distVoxel(fract(p+.5)-.5) 渲染圆角小方块。这样同一套场景可以在 smooth 和 voxel 两种视觉之间切换。 mainImage 根据时间生成 modeVoxel、mode3D 和 modeSwitch，形成二维/三维、平滑/体素之间的过渡；鼠标可在 3D 模式下调整 yaw/pitch。命中后用 normal、diffuse/specular、阴影追踪和距离 fade 着色，并用 glowCounter 根据 march 次数叠加橙色 glow。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
 
 **独特亮点**
 
@@ -664,16 +716,17 @@ distScene 返回距离 + hue，可以把材质类别压进一个 vec2，适合�
 - 深读：[doc](../../../deep-generated/shaders/XlfGDs-Sparse_grid_marching.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：3 / 教程，优先级 93
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、空间重复、镜像、折叠与分形距离估计、解析几何求交、SDF_Raymarching、fBM_多层噪声、分形_空间折叠、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Sparse grid marching 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、fractal iteration / folding、lighting / material sh…
+Sparse grid marching 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、fractal iteration / folding、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 bg、bnoise、bump、cc、cells 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading。 - GLSL 行数：280 - GLSL 字节数：6861 - 主要函数名：bg, bnoise, bump, cc, cells, dBox, flare, hash, hash13, mainImage, map, maptex, maptex2, march, mm2, normal, rotx, roty, shade, slength, tetra - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 8 - raymarchMentions: 2 - sdfMentions: 6 - lig…
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading。 - GLSL 行数：280 - GLSL 字节数：6861 - 主要函数名：bg, bnoise, bump, cc, cells, dBox, flare, hash, hash13, mainImage, map, maptex, maptex2, march, mm2, normal, rotx, roty, shade, slength, tetra - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 8 - raymarchMentions: 2 - sdfMentions: 6 - lightingMentions: 2 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 bg、bnoise、bump、cc、cells、dBox 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本…
 
 **独特亮点**
 
@@ -695,12 +748,17 @@ Sparse grid marching 是一个以程序几何为核心的三维 shader。代码�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000117-XlfGDs-Sparse_grid_marching/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 bg、bnoise、bump、cc、cells、dBox 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #238 Grid of Cylinders / 用 2D regular grid 作为加速结构的无限圆柱地形...
 
 - 原站：https://www.shadertoy.com/view/4dSGW1
 - 深读：[doc](../../../deep-generated/shaders/4dSGW1-Grid_of_Cylinders.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 进阶，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、地形、山谷、沙漠与自然场景、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、抗锯齿
 - Pass/Input：pass image 1；input texture 4；预览 完整可预览
 
@@ -738,6 +796,7 @@ Sparse grid marching 是一个以程序几何为核心的三维 shader。代码�
 - 深读：[doc](../../../deep-generated/shaders/4dX3zl-Branchless_Voxel_Raycasting.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：3 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、体素_网格遍历、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -775,6 +834,7 @@ DDA 的状态核心是当前格子、每轴步长、每轴到边界距离和步�
 - 深读：[doc](../../../deep-generated/shaders/MdlyDs-Volumetric_Stanford_Bunny.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、体素_网格遍历、纹理采样、色散_RGB Shift、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -812,6 +872,7 @@ DDA 的状态核心是当前格子、每轴步长、每轴到边界距离和步�
 - 深读：[doc](../../../deep-generated/shaders/lsX3WH-A_lot_of_spheres.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_4）
 - 技术标签：相机射线与解析几何求交、法线、阴影、AO 与基础光照、解析几何求交、体素_网格遍历、Hash_随机、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -821,7 +882,7 @@ DDA 的状态核心是当前格子、每轴步长、每轴到边界距离和步�
 
 **做法拆解**
 
-单 Image pass，核心是一个带网格遍历的简化光线追踪器。静态球体按 GRIDSIZE=8 落在地面网格里，getSphereOffset 用 hash 给每个格子稳定生成偏移，getSpherePosition 决定静态球位置和半径。移动球由 getMovingSpherePosition 生成，y 坐标使用 abs(4*t*(1-t)) 做抛物线起落，既是可见球体，也是彩色点光源。 trace 先求与地面的交点，再用类似 voxel DDA 的方法沿射线穿过网格格子。它维护当前格子原点、射线倒数、下一格边界距离，并用 step(dis.xyz, dis.zyx) 判断下一步跨越哪个轴。每进入一个格子，就解析测试该格中的移动发光球和静态球，保留最近命中。这样不需要遍历所有球体，只检查射线经过的少量格子。 着色阶段把材质分成地面、发光球和普通球。地面与普通球都会遍历命中点附近 3x3 格的移动发光球作为光源，并对地面额外测试附近静态球阴影。发光球颜色来自格子 hash，并加入与法线相关的亮度。最后还有一次反射追踪，地面使用 Fresnel 风格的弱反射，球体反射更强。 相机沿 z 方向持续飞行，x/y 方向轻微摆动。…
+单 Image pass，核心是一个带网格遍历的简化光线追踪器。静态球体按 GRIDSIZE=8 落在地面网格里，getSphereOffset 用 hash 给每个格子稳定生成偏移，getSpherePosition 决定静态球位置和半径。移动球由 getMovingSpherePosition 生成，y 坐标使用 abs(4*t*(1-t)) 做抛物线起落，既是可见球体，也是彩色点光源。 trace 先求与地面的交点，再用类似 voxel DDA 的方法沿射线穿过网格格子。它维护当前格子原点、射线倒数、下一格边界距离，并用 step(dis.xyz, dis.zyx) 判断下一步跨越哪个轴。每进入一个格子，就解析测试该格中的移动发光球和静态球，保留最近命中。这样不需要遍历所有球体，只检查射线经过的少量格子。 着色阶段把材质分成地面、发光球和普通球。地面与普通球都会遍历命中点附近 3x3 格的移动发光球作为光源，并对地面额外测试附近静态球阴影。发光球颜色来自格子 hash，并加入与法线相关的亮度。最后还有一次反射追踪，地面使用 Fresnel 风格的弱反射，球体反射更强。 相机沿 z 方向持续飞行，x/y 方向轻微摆动。场景看起来有大量球体，但每帧实际是用网格哈希和 DDA 把无限重复空间裁成局部查询问题。
 
 **独特亮点**
 
@@ -849,16 +910,17 @@ DDA 的状态核心是当前格子、每轴步长、每轴到边界距离和步�
 - 深读：[doc](../../../deep-generated/shaders/dtVSzw-Hybrid_SDF-Voxel_Traversal.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 进阶，优先级 91
+- 整理质量：生成记录，待确认深度（reviewed_code_preview_failed）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、体素_网格遍历、鼠标、纹理采样
 - Pass/Input：pass common 1，image 1；input texture 3，volume 1；预览 完整可预览
 
 **为什么读它**
 
-一个混合 SDF 与体素 DDA 的遍历实验：远离表面时用 sphere tracing 快速推进，接近表面后切换到体素格遍历，并在命中后用三平面贴图、生物群落混合、水面反射和雾完成地形着色。本地预览目前缺少对其 volume 通道的兼容，截图不能代表真实效果。
+一个混合 SDF 与体素 DDA 的遍历实验：远离表面时用 sphere tracing 快速推进，接近表面后切换到体素格遍历，并在命中后用三平面贴图、生物群落混合、水面反射和雾完成地形着色。本地预览目前缺少对其 volume 通道的兼容，截图不能代表真实效果。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-Image + Common 两个 pass。map 用体积噪声 iChannel1 生成基础距离场，再用 smax 限制高度并挖出沿相机路径前进的圆形隧道。水面、地貌纹理、生物群落和雾是在命中后叠加的 shading，不是独立几何。 核心是 trace：在普通模式下，它先用 sphere tracing 快速向前跳步；当距离小于一个体素包围半径 VOXEL_SIZE * sqrt(3) 时，切换到 voxel traversal。进入体素模式后，代码在网格中心 vpos 上采样 SDF，用 DDA 的 t2 比较找出下一条穿出的体素面；如果 d < 0 就命中体素，如果远离表面超过包围半径并且已经走过几个体素，就退出体素模式回到 sphere tracing。 这个设计的重点不是“把 SDF 变成方块”，而是用 SDF 给 DDA 提供接近表面的进入点。远处走大步，近处走格子，因此可以得到体素感的命中法线和更稳定的遍历，同时避免纯体素从相机一路扫格子的高成本。
+Image + Common 两个 pass。map 用体积噪声 iChannel1 生成基础距离场，再用 smax 限制高度并挖出沿相机路径前进的圆形隧道。水面、地貌纹理、生物群落和雾是在命中后叠加的 shading，不是独立几何。 核心是 trace：在普通模式下，它先用 sphere tracing 快速向前跳步；当距离小于一个体素包围半径 VOXEL_SIZE * sqrt(3) 时，切换到 voxel traversal。进入体素模式后，代码在网格中心 vpos 上采样 SDF，用 DDA 的 t2 比较找出下一条穿出的体素面；如果 d < 0 就命中体素，如果远离表面超过包围半径并且已经走过几个体素，就退出体素模式回到 sphere tracing。 这个设计的重点不是“把 SDF 变成方块”，而是用 SDF 给 DDA 提供接近表面的进入点。远处走大步，近处走格子，因此可以得到体素感的命中法线和更稳定的遍历，同时避免纯体素从相机一路扫格子的高成本。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -880,12 +942,17 @@ Image + Common 两个 pass。map 用体积噪声 iChannel1 生成基础距离场
 - 技术重点在 traversal，视觉数据暂时不能作为可靠截图样本。
 - 依赖 volume 通道和多张贴图，迁移时要先保证资源类型、采样器和 WebGL 版本一致。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #244 Wolfenstein 3D / 纯程序贴图的 Wolfenstein 3D raycaster
 
 - 原站：https://www.shadertoy.com/view/4sfGWX
 - 深读：[doc](../../../deep-generated/shaders/4sfGWX-Wolfenstein_3D.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：3 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：纹理、Cubemap、视频与外部媒体、2D 形状函数、mask 与抗锯齿、解析几何求交、体素_网格遍历、纹理采样、视频输入、Hash_随机、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -923,6 +990,7 @@ Image + Common 两个 pass。map 用体积噪声 iChannel1 生成基础距离场
 - 深读：[doc](../../../deep-generated/shaders/wdfGW4-Descent_3D.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：大型场景组织、材质 ID、模块化与镜头、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、体素_网格遍历、Bloom_Glow、Hash_随机、Value_Perlin_Simplex 噪声、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -960,16 +1028,17 @@ castRay 是核心，它从相机所在 block 开始，用 3D grid marching/DDA �
 - 深读：[doc](../../../deep-generated/shaders/MdVSDh-Voxel_Corridor.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 核心，优先级 90
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、体素_网格遍历、音乐 FFT、纹理采样、视频输入
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Voxel Corridor 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、Voronoi / cellular、lighting / material shading。它还会采样 textu…
+Voxel Corridor 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、Voronoi / cellular、lighting / material shading。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 brick、brickMorter、brickShade、bumpSurf3D、calcVoxAO 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；voronoi-cellular: Voronoi / cellular；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：441 - GLSL 字节数：14612 - 主要函数名：brick, brickMorter, brickShade, bumpSurf3D, calcVoxAO, doBumpMap, mainImage, map, path, rot2, tex3D, voxShadow, voxelAO, voxelTrace - bufferRead…
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；voronoi-cellular: Voronoi / cellular；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：441 - GLSL 字节数：14612 - 主要函数名：brick, brickMorter, brickShade, bumpSurf3D, calcVoxAO, doBumpMap, mainImage, map, path, rot2, tex3D, voxShadow, voxelAO, voxelTrace - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 1 - raymarchMentions: 1 - sdfMentions: 14 - lightingMentions: 20 - derivativeMentions: 1 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/95b90082f799f48677b4f206d856ad572…
 
 **独特亮点**
 
@@ -991,12 +1060,17 @@ Voxel Corridor 是一个以程序几何为核心的三维 shader。代码结构�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000132-MdVSDh-Voxel_Corridor/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 brick、brickMorter、brickShade、bumpSurf3D、calcVoxAO、doBumpMap 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历、技术实现/音视频与输入/音乐 FFT 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #58 Cubescape / 音乐响应的圆角方块地景 shader
 
 - 原站：https://www.shadertoy.com/view/Msl3Rr
 - 深读：[doc](../../../deep-generated/shaders/Msl3Rr-Cubescape.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：4 / 进阶，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、解析几何求交、SDF_Raymarching、体素_网格遍历、音乐 FFT、纹理采样、Hash_随机
 - Pass/Input：pass image 1；input music 1，texture 1；预览 完整可预览
 
@@ -1034,16 +1108,17 @@ Voxel Corridor 是一个以程序几何为核心的三维 shader。代码结构�
 - 深读：[doc](../../../deep-generated/shaders/MscBRs-Outline_1_Voxel_tunnel.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：2 / 案例，优先级 87
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、体素_网格遍历、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Outline #1: Voxel tunnel 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有…
+Outline #1: Voxel tunnel 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 de、mainImage、path、r2d 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading。 - GLSL 行数：110 - GLSL 字节数：3046 - 主要函数名：de, mainImage, path, r2d - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 0 - raymarchMentions: 1 - sdfMentions: 1 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading。 - GLSL 行数：110 - GLSL 字节数：3046 - 主要函数名：de, mainImage, path, r2d - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 0 - raymarchMentions: 1 - sdfMentions: 1 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 de、mainImage、path、r2d 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1065,12 +1140,17 @@ Outline #1: Voxel tunnel 是一个以程序几何为核心的三维 shader。代
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000138-MscBRs-Outline_1_Voxel_tunnel/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 de、mainImage、path、r2d 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/体素_网格遍历、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #20 Voxel Edges / 体素边缘检测 shader
 
 - 原站：https://www.shadertoy.com/view/4dfGzs
 - 深读：[doc](../../../deep-generated/shaders/4dfGzs-Voxel_Edges.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：3 / 核心，优先级 84
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、体素_网格遍历、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

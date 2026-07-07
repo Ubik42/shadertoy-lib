@@ -27,12 +27,51 @@
 
 先看最终画面和 `mainImage`，再找坐标变换、mask、调色函数。不要急着读所有宏，先把每个像素如何变色讲清楚。
 
+## 导学路线
+
+### 先读代表案例
+
+优先从这些条目进入本章。它们要么已经深读，要么在当前章节里优先级最高，适合建立本章的基本判断。
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #22 Hash without Sine / 跨平台 hash 函数工具 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个跨平台 hash 函数工具 shader。它提供不依赖三角函数的 hash11 到 hash44 函数族，并用左右分屏对比新 hash 与传统 sine hash 的噪声分布。它的主要价值是可复用工具函数：为噪声、随机采样、程序纹理和… | [doc](../../../deep-generated/shaders/4djSRW-Hash_without_Sine.md) |
+| #210 Hash Functions for GPU Rendering / GPU hash 函数论文配套可视化 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 GPU hash 函数论文配套可视化 shader。它收集多种常见 hash/RNG 实现，并把输出按 bitplane 或 RGB 形式铺成网格，方便直接观察随机函数的条纹、相关性和位分布质量。 | [doc](../../../deep-generated/shaders/XlGcRh-Hash_Functions_for_GPU_Rendering.md) |
+| #311 1D, 2D & 3D Value Noise / value noise 教学 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 value noise 教学 shader。它实现 1D、2D、3D 三个版本的整数格 value noise 和 fbm，并在同一画面里分别展示曲线、平面纹理和三维球体/地面材质效果。 | [doc](../../../deep-generated/shaders/4dS3Wd-_1D_2D_3D_Value_Noise.md) |
+| #41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 IQ 的 domain warping 教学型 shader。它用多层 fbm 输出去扭曲下一层 fbm 的输入坐标，生成类似大理石、烟雾和流体颜料的连续纹理，再用手动导数法线做浅浮雕光照。适合学习程序纹理中“噪声驱动噪声”的域扭曲。 | [doc](../../../deep-generated/shaders/lsl3RH-Warping_-_procedural_2.md) |
+| #117 Warping - procedural 1 / 经典二维域扭曲纹理 | 已深读，可直接学习（reviewed_visual_and_code） | 一个经典二维域扭曲纹理。它用多层 fbm 先生成低频偏移，再用偏移后的坐标生成二级位移和最终强度场，配合差分法线与调色，把纯噪声变成类似大理石、云纹或流体褶皱的程序图案。 | [doc](../../../deep-generated/shaders/4s23zz-Warping_-_procedural_1.md) |
+| #126 Voronoise / Voronoi 与噪声之间的连续泛化函数 | 已深读，可直接学习（reviewed_visual_and_code） | 一个 Voronoi 与噪声之间的连续泛化函数。它对邻近网格 feature point 的随机值按距离加权平均，并用两个参数控制点的抖动程度和距离权重尖锐度，从而在细胞噪声、平滑噪声和 Voronoi 感之间过渡。 | [doc](../../../deep-generated/shaders/Xd23Dh-Voronoise.md) |
+| #283 Noise - value - 3D / MIT 许可的 3D value noise 教程 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 MIT 许可的 3D value noise 教程 shader。它实现 integer hash、float hash 和 texture LUT 三种取随机 lattice 值的方法，并在球体和平面上对比单层 3D value … | [doc](../../../deep-generated/shaders/4sfGzS-Noise_-_value_-_3D.md) |
+| #431 Noise Lab (3D) / 3D noise lab 教学 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个 3D noise lab 教学 shader。它在同一场景中实现 value/perlin/simplex noise，并展示普通累加、绝对值累加、sin 变体等组合如何生成云、火、大理石和球体纹理。 | [doc](../../../deep-generated/shaders/4sc3z2-Noise_Lab_3D_.md) |
+
+### 横向比较顺序
+
+- 2D 形状函数、mask 与抗锯齿：16 个。先读 #126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#491 Voronoi - basic / 最小 2D Voronoi/Worley 教学 shader、#77 Voronoi - distances / 正确计算 Voronoi 细胞内部距离和边界的教学 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 读 ShaderToy 工程、拆函数与调试：8 个。先读 #22 Hash without Sine / 跨平台 hash 函数工具 shader、#210 Hash Functions for GPU Rendering / GPU hash 函数论文配套可视化 shader、#431 Noise Lab (3D) / 3D noise lab 教学 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 法线、阴影、AO 与基础光照：4 个。先读 #41 Warping - procedural 2 / IQ 的 domain warping 教学型 shader、#117 Warping - procedural 1 / 经典二维域扭曲纹理、#428 Analytic Normals 3D / 3D value noise 解析法线教学 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 多 Pass 管线、反馈 Buffer 与时间累积：3 个。先读 #791 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#741 Noise Flow Lines / 二维噪声流线实时近似方案、#235 Dynamism / “噪声梯度的散度”可视化 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 火焰、极光、闪电、等离子与能量线：3 个。先读 #279 Noise animation - Lava / 基于 flow noise 的二维熔岩动画、#68 Noise animation - Electric / 二维电场噪声动画、#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+
+### 下一批补写重点
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #885 Noise - simplex - 2D / Noise - simplex - 2D 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Noise - simplex - 2D 是一个Noise - simplex - 2D 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、fractal… | [doc](../../../deep-generated/shaders/Msf3WH-Noise_-_simplex_-_2D.md) |
+| #802 A faster triangle noise / A faster triangle noise 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | A faster triangle noise 是一个A faster triangle noise 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shad… | [doc](../../../deep-generated/shaders/4t2SDh-A_faster_triangle_noise.md) |
+| #906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Voronoi - smooth 是一个Voronoi - smooth 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellu… | [doc](../../../deep-generated/shaders/ldB3zc-Voronoi_-_smooth.md) |
+| #808 Voronoi - metrics / Voronoi - metrics 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Voronoi - metrics 是一个Voronoi - metrics 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cel… | [doc](../../../deep-generated/shaders/MdSGRc-Voronoi_-_metrics.md) |
+| #826 Noise 3D Fly Through / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Noise 3D Fly Through 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural no… | [doc](../../../deep-generated/shaders/4ddXW4-Noise_3D_Fly_Through.md) |
+| #974 Noise Holes / Noise Holes 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Noise Holes 是一个Noise Holes 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shadi… | [doc](../../../deep-generated/shaders/XdyXz3-Noise_Holes.md) |
+
+本章学习目标：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
+
 ## 本章技术分布
 
 - Shader 数量：46
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
+- 整理质量：已深读 36，结构化草稿 10，其他生成/未知 0
 
 高频辅助技术：
 
@@ -57,7 +96,7 @@
 
 ### 2D 形状函数、mask 与抗锯齿（16）
 
-共同技术：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。主要共享 技术实现/运行能力/可完整预览、技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -70,7 +109,7 @@
 
 ### 读 ShaderToy 工程、拆函数与调试（8）
 
-共同技术：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。主要共享 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览、技术实现/程序信号/Hash_随机。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览、技术实现/程序信号/Hash_随机。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -83,7 +122,7 @@
 
 ### 法线、阴影、AO 与基础光照（4）
 
-共同技术：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。主要共享 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/法线_阴影_AO。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -94,7 +133,7 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（3）
 
-共同技术：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。主要共享 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -104,7 +143,7 @@
 
 ### 火焰、极光、闪电、等离子与能量线（3）
 
-共同技术：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。主要共享 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/音视频与输入/纹理采样。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/音视频与输入/纹理采样。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -114,7 +153,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（3）
 
-共同技术：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。主要共享 技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -124,7 +163,7 @@
 
 ### 相机射线与解析几何求交（2）
 
-共同技术：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。主要共享 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -133,7 +172,7 @@
 
 ### 云、雾、烟与体积积分（2）
 
-共同技术：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。主要共享 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/体积渲染。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/体积渲染。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -148,6 +187,7 @@
 - 深读：[doc](../../../deep-generated/shaders/4djSRW-Hash_without_Sine.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 参考，优先级 97
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、纹理、Cubemap、视频与外部媒体、音乐 FFT、Sound Pass 合成声音、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、依赖音频
 - Pass/Input：pass common 1，image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -184,6 +224,7 @@
 - 深读：[doc](../../../deep-generated/shaders/XlGcRh-Hash_Functions_for_GPU_Rendering.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 参考，优先级 97
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 
@@ -221,6 +262,7 @@ Common 文件实现和列出大量 GPU hash/RNG：hashwithoutsine*、pcg3d/pcg4d
 - 深读：[doc](../../../deep-generated/shaders/4dS3Wd-_1D_2D_3D_Value_Noise.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 97
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、解析几何求交、曲线_线段距离、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -257,6 +299,7 @@ Common 文件实现和列出大量 GPU hash/RNG：hashwithoutsine*、pcg3d/pcg4d
 - 深读：[doc](../../../deep-generated/shaders/lsl3RH-Warping_-_procedural_2.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 教程，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：法线、阴影、AO 与基础光照、Domain Warping、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、反馈 Buffer、流体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -294,6 +337,7 @@ Common 文件实现和列出大量 GPU hash/RNG：hashwithoutsine*、pcg3d/pcg4d
 - 深读：[doc](../../../deep-generated/shaders/4s23zz-Warping_-_procedural_1.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 教程，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：法线、阴影、AO 与基础光照、Domain Warping、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、反馈 Buffer、流体模拟
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -331,6 +375,7 @@ domain warping 的关键是“用噪声坐标去采样另一个噪声”，而�
 - 深读：[doc](../../../deep-generated/shaders/Xd23Dh-Voronoise.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、鼠标、Blur_Gaussian_Bokeh、Domain Warping、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -368,6 +413,7 @@ domain warping 的关键是“用噪声坐标去采样另一个噪声”，而�
 - 深读：[doc](../../../deep-generated/shaders/4sfGzS-Noise_-_value_-_3D.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：相机射线与解析几何求交、解析几何求交、SDF_Raymarching、纹理采样、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -405,6 +451,7 @@ domain warping 的关键是“用噪声坐标去采样另一个噪声”，而�
 - 深读：[doc](../../../deep-generated/shaders/4sc3z2-Noise_Lab_3D_.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、云、雾、烟与体积积分、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、音乐 FFT、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -442,6 +489,7 @@ domain warping 的关键是“用噪声坐标去采样另一个噪声”，而�
 - 深读：[doc](../../../deep-generated/shaders/3dVXDc-Tileable_Perlin-Worley_3D.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：4 / 参考，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、鼠标、fBM_多层噪声、Value_Perlin_Simplex 噪声、Voronoi_Cellular
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 1；预览 完整可预览
 
@@ -479,6 +527,7 @@ Common 是核心，包含 tileable 版本的 gradientNoise、worleyNoise、perli
 - 深读：[doc](../../../deep-generated/shaders/MslGD8-Voronoi_-_basic.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 教程，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -516,6 +565,7 @@ Common 是核心，包含 tileable 版本的 gradientNoise、worleyNoise、perli
 - 深读：[doc](../../../deep-generated/shaders/lsf3WH-Noise_-_value_-_2D.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 教程，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mit）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、曲线_线段距离、Domain Warping、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -553,6 +603,7 @@ Common 是核心，包含 tileable 版本的 gradientNoise、worleyNoise、perli
 - 深读：[doc](../../../deep-generated/shaders/XdXGW8-Noise_-_gradient_-_2D.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 教程，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mit）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、Domain Warping、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -590,6 +641,7 @@ Gradient noise 的核心不是随机值，而是格点随机方向与局部位�
 - 深读：[doc](../../../deep-generated/shaders/XsX3zB-3d_simplex_noise.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mit_noise_reference）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、Domain Warping、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -599,7 +651,7 @@ MIT 许可的 3D simplex noise 教学 shader。它完整实现 random3、skew/un
 
 **做法拆解**
 
-这是 single image pass 的 3D simplex noise reference，源码注释完整，已声明 MIT License。核心算法是把 3D 点 skew 到 simplex lattice，选择当前四面体的 4 个 surflet，计算梯度点积和衰减权重，最后求和。 关键路径： - random3(c) 用 hash 生成落在 [-0.5,+0.5]^3 的伪随机梯度向量。 - 常量 F3=1/3、G3=1/6 是 3D simplex skew/unskew 参数。 - simplex3d(p) 先计算 skewed cell s 和局部坐标 x，再用 step() 决定四面体内的 i1 / i2 顶点顺序。 - 四个 surflet 的相对坐标 x/x1/x2/x3 分别计算 w=max(0.6-dot(x,x),0)，再做四次方衰减。 - 每个 surflet 将 random3(vertex) 与局部向量 dot，乘以 w^4 后求和，最后乘 52 归一到可用范围。 - simplex3d_fractal(m) 叠加 4 个 octave，并对前三个 octave 使用不同旋转矩阵，降低方…
+这是 single image pass 的 3D simplex noise reference，源码注释完整，已声明 MIT License。核心算法是把 3D 点 skew 到 simplex lattice，选择当前四面体的 4 个 surflet，计算梯度点积和衰减权重，最后求和。 关键路径： - random3(c) 用 hash 生成落在 [-0.5,+0.5]^3 的伪随机梯度向量。 - 常量 F3=1/3、G3=1/6 是 3D simplex skew/unskew 参数。 - simplex3d(p) 先计算 skewed cell s 和局部坐标 x，再用 step() 决定四面体内的 i1 / i2 顶点顺序。 - 四个 surflet 的相对坐标 x/x1/x2/x3 分别计算 w=max(0.6-dot(x,x),0)，再做四次方衰减。 - 每个 surflet 将 random3(vertex) 与局部向量 dot，乘以 w^4 后求和，最后乘 52 归一到可用范围。 - simplex3d_fractal(m) 叠加 4 个 octave，并对前三个 octave 使用不同旋转矩阵，降低方向性 artifact。 - mainImage() 左侧显示 simplex3d(p3*32.0)，右侧显示 simplex3d_fractal(p3*8.0+8.0)，iTime 作为 z 轴推进让纹理随时间流动。 这个样本适合学习“无纹理程序噪声函数”的可移植写法，尤其适合给地形、云、烟、材质扰动和 domain warp 当基础模块。 Pass 结构如下： | Pass | Type | …
 
 **独特亮点**
 
@@ -627,6 +679,7 @@ MIT 许可的 3D simplex noise 教学 shader。它完整实现 random3、skew/un
 - 深读：[doc](../../../deep-generated/shaders/ldl3W8-Voronoi_-_distances.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -664,6 +717,7 @@ MIT 许可的 3D simplex noise 教学 shader。它完整实现 random3、skew/un
 - 深读：[doc](../../../deep-generated/shaders/tdG3Rd-Base_warp_fBM.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、纹理采样、Domain Warping、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -701,6 +755,7 @@ fbm(p + fbm(p + fbm(p))) 是生成柔软有机纹理的经典结构。；噪声�
 - 深读：[doc](../../../deep-generated/shaders/4ssXRX-noise_distributions.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -737,16 +792,17 @@ fbm(p + fbm(p + fbm(p))) 是生成柔软有机纹理的经典结构。；噪声�
 - 深读：[doc](../../../deep-generated/shaders/Msf3WH-Noise_-_simplex_-_2D.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 教程，优先级 95
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Noise - simplex - 2D 是一个Noise - simplex - 2D 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖…
+Noise - simplex - 2D 是一个Noise - simplex - 2D 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 hash、mainImage、noise 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding。 - GLSL 行数：74 - GLSL 字节数：2908 - 主要函数名：hash, mainImage, noise - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 19 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 3 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding。 - GLSL 行数：74 - GLSL 字节数：2908 - 主要函数名：hash, mainImage, noise - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 19 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 3 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 hash、mainImage、noise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/分形_空间折叠 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -768,12 +824,17 @@ Noise - simplex - 2D 是一个Noise - simplex - 2D 相关的程序视觉效果�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000122-Msf3WH-Noise_-_simplex_-_2D/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 hash、mainImage、noise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/分形_空间折叠 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #403 Warping - procedural 4 / 经典 2D FBM domain warping 示例
 
 - 原站：https://www.shadertoy.com/view/MdSXzz
 - 深读：[doc](../../../deep-generated/shaders/MdSXzz-Warping_-_procedural_4.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 教程，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、Domain Warping、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -811,6 +872,7 @@ Noise - simplex - 2D 是一个Noise - simplex - 2D 相关的程序视觉效果�
 - 深读：[doc](../../../deep-generated/shaders/XttSz2-Analytic_Normals_3D.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：4 / 教程，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mit）
 - 技术标签：法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching、解析几何求交、SDF_Raymarching、2D SDF 图形、抗锯齿、色调映射、fBM_多层噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -848,6 +910,7 @@ Noise - simplex - 2D 是一个Noise - simplex - 2D 相关的程序视觉效果�
 - 深读：[doc](../../../deep-generated/shaders/mlsSWH-Visualizing_Curl_Noise.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：4 / 核心，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_feedback_simulation）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、流体、粒子、反应扩散与元胞自动机、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、抗锯齿、色调映射、Domain Warping
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
@@ -857,7 +920,7 @@ Visualizing Curl Noise 是一个“curl 场驱动坐标反馈”的视觉化样�
 
 **做法拆解**
 
-代码结构为 self-feedback Buffer A + Image，复杂度为 medium。Buffer A 生成并积分被 curl 场扭曲的颜色纹理，Image 把该纹理当高度图做法线、曲率和电影式红蓝补光。 主要技术归类为：curl noise、procedural fBm、domain warping、feedback integration、height-to-normal bump mapping、curvature shading、blue-noise jittered sampling、colored rim/highlight lighting。 - GLSL 行数：387 - GLSL 字节数：13968 - 主要函数名：fBm, flow, getHeight, hash33, mainImage, rot2, tetraNoise, tx2D - bufferReads: 0 - textureSamples: 9 - loops: 1 - noiseMentions: 34 - raymarchMentions: 1 - sdfMentions: 0 - lightingMentions: 3…
+代码结构为 self-feedback Buffer A + Image，复杂度为 medium。Buffer A 生成并积分被 curl 场扭曲的颜色纹理，Image 把该纹理当高度图做法线、曲率和电影式红蓝补光。 主要技术归类为：curl noise、procedural fBm、domain warping、feedback integration、height-to-normal bump mapping、curvature shading、blue-noise jittered sampling、colored rim/highlight lighting。 - GLSL 行数：387 - GLSL 字节数：13968 - 主要函数名：fBm, flow, getHeight, hash33, mainImage, rot2, tetraNoise, tx2D - bufferReads: 0 - textureSamples: 9 - loops: 1 - noiseMentions: 34 - raymarchMentions: 1 - sdfMentions: 0 - lightingMentions: 3 - derivativeMentions: 5 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:buffer /media/previz/buffer00.png<br>1:texture /media/a/cb49c003b45…
 
 **独特亮点**
 
@@ -885,16 +948,17 @@ Visualizing Curl Noise 是一个“curl 场驱动坐标反馈”的视觉化样�
 - 深读：[doc](../../../deep-generated/shaders/4t2SDh-A_faster_triangle_noise.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 94
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-A faster triangle noise 是一个A faster triangle noise 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 +…
+A faster triangle noise 是一个A faster triangle noise 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 histogram、mainImage、n1rand、n2rand、n2rand_faster 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading。 - GLSL 行数：206 - GLSL 字节数：5135 - 主要函数名：histogram, mainImage, n1rand, n2rand, n2rand_faster, n3rand, n4rand, n4rand_inv, nrand, remap, truncate - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 2 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading。 - GLSL 行数：206 - GLSL 字节数：5135 - 主要函数名：histogram, mainImage, n1rand, n2rand, n2rand_faster, n3rand, n4rand, n4rand_inv, nrand, remap, truncate - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 2 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 histogram、mainImage、n1rand、n2rand、n2rand_faster、n3rand 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -916,22 +980,27 @@ A faster triangle noise 是一个A faster triangle noise 相关的程序视觉�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000131-4t2SDh-A_faster_triangle_noise/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 histogram、mainImage、n1rand、n2rand、n2rand_faster、n3rand 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #906 Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果
 
 - 原站：https://www.shadertoy.com/view/ldB3zc
 - 深读：[doc](../../../deep-generated/shaders/ldB3zc-Voronoi_-_smooth.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 教程，优先级 94
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Bloom_Glow、色调映射、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Voronoi - smooth 是一个Voronoi - smooth 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buf…
+Voronoi - smooth 是一个Voronoi - smooth 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 hash1、hash2、mainImage、voronoi 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；postprocess: postprocess / screen filter。 - GLSL 行数：76 - GLSL 字节数：3247 - 主要函数名：hash1, hash2, mainImage, voronoi - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 5 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；postprocess: postprocess / screen filter。 - GLSL 行数：76 - GLSL 字节数：3247 - 主要函数名：hash1, hash2, mainImage, voronoi - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 5 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 hash1、hash2、mainImage、voronoi 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -953,12 +1022,17 @@ Voronoi - smooth 是一个Voronoi - smooth 相关的程序视觉效果。代码�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000121-ldB3zc-Voronoi_-_smooth/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 hash1、hash2、mainImage、voronoi 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #279 Noise animation - Lava / 基于 flow noise 的二维熔岩动画
 
 - 原站：https://www.shadertoy.com/view/lslXRS
 - 深读：[doc](../../../deep-generated/shaders/lslXRS-Noise_animation_-_Lava.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 教程，优先级 93
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、流体、粒子、反应扩散与元胞自动机、纹理采样、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -996,6 +1070,7 @@ Voronoi - smooth 是一个Voronoi - smooth 相关的程序视觉效果。代码�
 - 深读：[doc](../../../deep-generated/shaders/ldlXRS-Noise_animation_-_Electric.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、空间重复、镜像、折叠与分形距离估计、SDF_Raymarching、纹理采样、Domain Warping、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1033,6 +1108,7 @@ Voronoi - smooth 是一个Voronoi - smooth 相关的程序视觉效果。代码�
 - 深读：[doc](../../../deep-generated/shaders/XlBXWw-Quasi_Infinite_Zoom_Voronoi_.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：法线、阴影、AO 与基础光照、Bloom、景深、运动模糊、色调映射与风格化后期、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1070,16 +1146,17 @@ Infinite zoom 可理解为多层 fBm：频率随时间放大，振幅反向衰�
 - 深读：[doc](../../../deep-generated/shaders/MdSGRc-Voronoi_-_metrics.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 教程，优先级 92
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：2D 形状函数、mask 与抗锯齿、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Voronoi - metrics 是一个Voronoi - metrics 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果…
+Voronoi - metrics 是一个Voronoi - metrics 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 hash1、hash2、mainImage、voronoi 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular。 - GLSL 行数：82 - GLSL 字节数：2440 - 主要函数名：hash1, hash2, mainImage, voronoi - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 3 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular。 - GLSL 行数：82 - GLSL 字节数：2440 - 主要函数名：hash1, hash2, mainImage, voronoi - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 3 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 hash1、hash2、mainImage、voronoi 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1101,12 +1178,17 @@ Voronoi - metrics 是一个Voronoi - metrics 相关的程序视觉效果。代�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000130-MdSGRc-Voronoi_-_metrics/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 hash1、hash2、mainImage、voronoi 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader
 
 - 原站：https://www.shadertoy.com/view/MdlXRS
 - 深读：[doc](../../../deep-generated/shaders/MdlXRS-Noise_animation_-_Flow.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 教程，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、2D 形状函数、mask 与抗锯齿、曲线_线段距离、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1144,6 +1226,7 @@ Voronoi - metrics 是一个Voronoi - metrics 相关的程序视觉效果。代�
 - 深读：[doc](../../../deep-generated/shaders/ll3GRM-Rounded_Voronoi_Borders.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 教程，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、法线、阴影、AO 与基础光照、高度场追踪、SDF_Raymarching、抗锯齿、色调映射、Hash_随机、Voronoi_Cellular
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1180,16 +1263,17 @@ Voronoi - metrics 是一个Voronoi - metrics 相关的程序视觉效果。代�
 - 深读：[doc](../../../deep-generated/shaders/ld3Szs-3D_Cellular_Tiling.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_texture_input）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、半透明、次表面散射与有机材质、曲线_线段距离、SDF_Raymarching、纹理采样、抗锯齿、Domain Warping
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-3D Cellular Tiling 是一个用可重复 cellular tile 伪造 3D Voronoi 表面的 raymarched 通道场景。它不跑标准 3D Voronoi，而是在 tile 内摆少量球形 blob 得到可重复细胞纹理，再把这个纹理塞进距离场和 bump 中，形成有机矿物洞穴。知识库中它适合作为“低成本 3D cellular/V…
+3D Cellular Tiling 是一个用可重复 cellular tile 伪造 3D Voronoi 表面的 raymarched 通道场景。它不跑标准 3D Voronoi，而是在 tile 内摆少量球形 blob 得到可重复细胞纹理，再把这个纹理塞进距离场和 bump 中，形成有机矿物洞穴。知识库中它适合作为“低成本 3D cellular/Voronoi-like 表面”和“raymarch 通道材质”的参考。
 
 **做法拆解**
 
-代码结构为 single image pass，复杂度为 medium。核心是可重复 3D cellular tile + warping planes tunnel，再叠加函数 bump、AO、厚度/SSS、mist 和三平面材质。 主要技术归类应收敛为：3D cellular tile、Voronoi-like procedural surface、raymarched tunnel、warped double planes、function bump mapping、subsurface thickness approximation、cheap volumetric mist、triplanar texture。 - GLSL 行数：649 - GLSL 字节数：22173 - 主要函数名：bumpSurf3D, calculateAO, cellTile, cellTile2, curve, doBumpMap, drawSphere, getMist, getNormal, hash, hash31, hash33, mainImage, map, noise3D, path, rot2, softShadow…
+代码结构为 single image pass，复杂度为 medium。核心是可重复 3D cellular tile + warping planes tunnel，再叠加函数 bump、AO、厚度/SSS、mist 和三平面材质。 主要技术归类应收敛为：3D cellular tile、Voronoi-like procedural surface、raymarched tunnel、warped double planes、function bump mapping、subsurface thickness approximation、cheap volumetric mist、triplanar texture。 - GLSL 行数：649 - GLSL 字节数：22173 - 主要函数名：bumpSurf3D, calculateAO, cellTile, cellTile2, curve, doBumpMap, drawSphere, getMist, getNormal, hash, hash31, hash33, mainImage, map, noise3D, path, rot2, softShadow, tex3D, thickness, trace, trig3, trigNoise3D - bufferReads: 0 - textureSamples: 0 - loops: 6 - noiseMentions: 20 - raymarchMentions: 1 - sdfMentions: 16 - lightingMentions: 13 - derivativeMentions: 2…
 
 **独特亮点**
 
@@ -1217,6 +1301,7 @@ Voronoi - metrics 是一个Voronoi - metrics 相关的程序视觉效果。代�
 - 深读：[doc](../../../deep-generated/shaders/lsyfDV-Noise_Flow_Lines.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_noise_flow_lines_feedback）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、流体、粒子、反应扩散与元胞自动机、2D 形状函数、mask 与抗锯齿、曲线_线段距离、纹理采样、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1226,7 +1311,7 @@ Voronoi - metrics 是一个Voronoi - metrics 相关的程序视觉效果。代�
 
 **做法拆解**
 
-这是 Common + Buffer A + Image 的结构。Common 定义 distLine()、hash22()、hash22G()、gradN2D() 和 fBm()；其中 gTime 是为了绕过 Shadertoy Common tab 不识别 iTime 的 workaround。 Buffer A 预计算噪声贴图。它把 uv 输入到 fBm(uv, 6., iTime/1.5) 得到主流场噪声，把 (c - .5) * 6.2831 * 2. 写入 R 通道作为角度；另外用更高尺度的静态 fBm 写入 B/G 相关颜色噪声。作者注释说明某些噪声值会被访问约 300 次，所以预计算很必要。 Image pass 读取 Buffer A 来画线。屏幕先被映射到 scale = 72 * pow(iResY/450, .333) 的网格；每个像素只遍历附近 7x7 个 cell，因为每条 strand 会跨多个 cell。每个 cell 有随机偏移 hash22(o + ip, 64.)*.25，再连续画 6 段短线：每段从 Buffer A 采样角度，转成 vec2(cos(a), sin(a))*rl，用…
+这是 Common + Buffer A + Image 的结构。Common 定义 distLine()、hash22()、hash22G()、gradN2D() 和 fBm()；其中 gTime 是为了绕过 Shadertoy Common tab 不识别 iTime 的 workaround。 Buffer A 预计算噪声贴图。它把 uv 输入到 fBm(uv, 6., iTime/1.5) 得到主流场噪声，把 (c - .5) * 6.2831 * 2. 写入 R 通道作为角度；另外用更高尺度的静态 fBm 写入 B/G 相关颜色噪声。作者注释说明某些噪声值会被访问约 300 次，所以预计算很必要。 Image pass 读取 Buffer A 来画线。屏幕先被映射到 scale = 72 * pow(iResY/450, .333) 的网格；每个像素只遍历附近 7x7 个 cell，因为每条 strand 会跨多个 cell。每个 cell 有随机偏移 hash22(o + ip, 64.)*.25，再连续画 6 段短线：每段从 Buffer A 采样角度，转成 vec2(cos(a), sin(a))*rl，用 distLine() 得到线段距离，并用 smoothstep 生成细线 alpha。颜色来自额外噪声和 IQ cosine palette，段内用 max blend 减少接缝，cell 间再 additive 累加。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | ima…
 
 **独特亮点**
 
@@ -1254,6 +1339,7 @@ Voronoi - metrics 是一个Voronoi - metrics 相关的程序视觉效果。代�
 - 深读：[doc](../../../deep-generated/shaders/4sl3Dr-Digital_Brain.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、火焰、极光、闪电、等离子与能量线、纹理采样、分形_空间折叠、Value_Perlin_Simplex 噪声、Voronoi_Cellular、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1291,6 +1377,7 @@ nearest2；nearest1 的 Voronoi 差值适合画细胞边和电路线。；高频
 - 深读：[doc](../../../deep-generated/shaders/MtBGRD-Spherical_voronoi.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 教程，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、色调映射、Domain Warping、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input keyboard 1；预览 视觉可预览
 
@@ -1300,7 +1387,7 @@ nearest2；nearest1 的 Voronoi 差值适合画细胞边和电路线。；高频
 
 **做法拆解**
 
-单 Image pass，目标是在球面上生成均匀 Voronoi。核心思路不是在 3D lattice 上直接取点，而是先在立方体六个面上均匀放点，再通过 tangent warp 投影到球面。getPT 根据当前位置选择最大轴，建立当前 cube face 的局部基；warp/unwarp 用 tan(warp_theta*x) 在 cube face 和 sphere 之间转换，MAGIC_ANGLE 用来让 projected square area 更均匀。 gcolor 是 Voronoi 着色核心。它把命中点转回 cube face UV，搜索附近 4x4 cell；wrapCube 处理跨 cube face 的邻居，hash33 给每个 cell 生成随机点和颜色，sphereDist2 用近似 great-circle distance 找最近/次近点，bisectorDistance 画 Voronoi 边界。场景几何本身只是一个 cube/sphere 混合 SDF，castRay 命中后调用 gcolor。键盘可切换 demo、sphere/cube、warp、randomization、point…
+单 Image pass，目标是在球面上生成均匀 Voronoi。核心思路不是在 3D lattice 上直接取点，而是先在立方体六个面上均匀放点，再通过 tangent warp 投影到球面。getPT 根据当前位置选择最大轴，建立当前 cube face 的局部基；warp/unwarp 用 tan(warp_theta*x) 在 cube face 和 sphere 之间转换，MAGIC_ANGLE 用来让 projected square area 更均匀。 gcolor 是 Voronoi 着色核心。它把命中点转回 cube face UV，搜索附近 4x4 cell；wrapCube 处理跨 cube face 的邻居，hash33 给每个 cell 生成随机点和颜色，sphereDist2 用近似 great-circle distance 找最近/次近点，bisectorDistance 画 Voronoi 边界。场景几何本身只是一个 cube/sphere 混合 SDF，castRay 命中后调用 gcolor。键盘可切换 demo、sphere/cube、warp、randomization、points、grid、Voronoi edge、color scheme、texture 和点数量。
 
 **独特亮点**
 
@@ -1328,6 +1415,7 @@ nearest2；nearest1 的 Voronoi 差值适合画细胞边和电路线。；高频
 - 深读：[doc](../../../deep-generated/shaders/4s23WK-Swirly_Thing.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_texture_input_cc_by_nc_sa_component）
 - 技术标签：流体、粒子、反应扩散与元胞自动机、纹理、Cubemap、视频与外部媒体、纹理采样、Value_Perlin_Simplex 噪声、可完整预览、依赖外部媒体、反馈 Buffer、流体模拟
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
@@ -1337,7 +1425,7 @@ Curl noise 纹理流动 shader。它用 simplex noise 构造势函数，通过�
 
 **做法拆解**
 
-这是 single image pass，metadata 声明两张 texture 输入；当前核心采样主要发生在 iChannel0。算法结构是：用程序噪声构造二维速度场，再在一段固定步数循环里不断扭曲 UV、采样纹理并累积颜色。 关键路径： - pot(pos) 把 pos 与 iTime 组成 3D 坐标，叠加 3D simplex noise、二倍频 noise 和低频 2D noise，形成标量势函数。 - field(pos) 对 pot() 做有限差分：分别采样 x/y 邻域，用 vec2(-(ny-n), nx-n)/e 得到近似旋度方向。这是画面旋涡感的核心。 - mainImage() 在 25 次循环中反复采样 iChannel0，同时用 field(uv) 推进 UV，并根据推进长度增加 lod，让强变形区域更糊、更像流体拉伸。 - d 和 e 是两组不同方向/尺度的纹理累积：一组直接采样 uv+iTime*0.05，另一组采样 -uv.yx*3.+iTime*0.0125，最后按累积亮度混合回主颜色。 - 下半段包含 nikat 的 3D simplex noise 和 iq 风格 2D simp…
+这是 single image pass，metadata 声明两张 texture 输入；当前核心采样主要发生在 iChannel0。算法结构是：用程序噪声构造二维速度场，再在一段固定步数循环里不断扭曲 UV、采样纹理并累积颜色。 关键路径： - pot(pos) 把 pos 与 iTime 组成 3D 坐标，叠加 3D simplex noise、二倍频 noise 和低频 2D noise，形成标量势函数。 - field(pos) 对 pot() 做有限差分：分别采样 x/y 邻域，用 vec2(-(ny-n), nx-n)/e 得到近似旋度方向。这是画面旋涡感的核心。 - mainImage() 在 25 次循环中反复采样 iChannel0，同时用 field(uv) 推进 UV，并根据推进长度增加 lod，让强变形区域更糊、更像流体拉伸。 - d 和 e 是两组不同方向/尺度的纹理累积：一组直接采样 uv+iTime*0.05，另一组采样 -uv.yx*3.+iTime*0.0125，最后按累积亮度混合回主颜色。 - 下半段包含 nikat 的 3D simplex noise 和 iq 风格 2D simplex noise；其中梯度向量又随时间旋转，进一步增强流场变化。 这个样本适合学习“不用 buffer feedback 也能做流体感纹理”的方法：速度场来自 curl noise，历史感来自多步 UV 扭曲和纹理重采样，而不是上一帧状态。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | I…
 
 **独特亮点**
 
@@ -1365,6 +1453,7 @@ Curl noise 纹理流动 shader。它用 simplex noise 构造势函数，通过�
 - 深读：[doc](../../../deep-generated/shaders/lsSGRc-Blocks.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_voronoi_blocks_iq_restricted）
 - 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、体素_网格遍历、纹理采样、抗锯齿、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1374,7 +1463,7 @@ Curl noise 纹理流动 shader。它用 simplex noise 构造势函数，通过�
 
 **做法拆解**
 
-单 Image pass，输入一张纹理；也保留了 FULL_PROCEDURAL 分支，可用噪声函数替代纹理，但默认未启用。ANTIALIAS 2 让主函数以 2x2 子采样抗锯齿，ANIMATE 会让 Voronoi seed 随时间摆动。 voronoi(x, out resUV, out resOcc) 是核心。它遍历周围 5x5 cell，通过 hash 得到 seed 偏移，并计算与三角/菱形方向相关的局部距离 d、局部纹理坐标 uv、cell id 和遮蔽差值 resOcc=m2-m.x。这些输出不是只用于最近点距离，还直接决定颜色、纹理方向、伪高度和 AO。 mainImage 对 voronoi(3.5*p) 的结果做颜色 hash、纹理调制、边缘差分 wireframe、cell 内 pattern、暗角和 tint。边线来自对 c.z 的邻域差分，而不是真实几何边。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /med…
+单 Image pass，输入一张纹理；也保留了 FULL_PROCEDURAL 分支，可用噪声函数替代纹理，但默认未启用。ANTIALIAS 2 让主函数以 2x2 子采样抗锯齿，ANIMATE 会让 Voronoi seed 随时间摆动。 voronoi(x, out resUV, out resOcc) 是核心。它遍历周围 5x5 cell，通过 hash 得到 seed 偏移，并计算与三角/菱形方向相关的局部距离 d、局部纹理坐标 uv、cell id 和遮蔽差值 resOcc=m2-m.x。这些输出不是只用于最近点距离，还直接决定颜色、纹理方向、伪高度和 AO。 mainImage 对 voronoi(3.5*p) 的结果做颜色 hash、纹理调制、边缘差分 wireframe、cell 内 pattern、暗角和 tint。边线来自对 c.z 的邻域差分，而不是真实几何边。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/1f7dca9c22f324751f2a5a59c9b181dfe3b5564a04b724c657732d0bf09c99db.jpg | 0:4dfGRr |
 
 **独特亮点**
 
@@ -1402,6 +1491,7 @@ Voronoi 函数可以同时返回距离、cell id、局部 uv 和邻近距离差�
 - 深读：[doc](../../../deep-generated/shaders/llsSDf-Soap_bubbles_2D.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 核心，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_soap_bubbles_sound）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、Blur_Gaussian_Bokeh、Hash_随机
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
@@ -1411,7 +1501,7 @@ Voronoi 函数可以同时返回距离、cell id、局部 uv 和邻近距离差�
 
 **做法拆解**
 
-Image pass 的核心是 Cells(p, move, numCells, count, blur)。它在当前网格和邻近 3x3 单元中寻找最近的随机泡泡中心，hash2a(rr, iTime * 0.1) 让每个单元中心随时间平滑漂移；count 控制保留概率，blur 控制多次偏移采样形成柔化边缘。 booble(te, pos, numCells) 根据点到泡泡中心的距离生成泡泡膜、边缘和内部噪声颜色。它混合 noise2 和 noise3，用高次 pow() 压出亮点和细线，并在边缘处叠加白色高光。mainImage() 叠加 6 组不同密度、偏移和模糊半径的 Cells()，由粗到细构成多尺度泡泡层；局部命中泡泡时还会轻微扰动全局 uv，制造折射感。 Sound pass 是纯 GLSL 合成。Instr1 和 Instr3 是衰减钢琴类音色，Instr2 是低频 bass。PathPiano1()、PathPiano2() 用宏 PI1、PI2、PI3 编排 64 步循环乐句，mainSound() 叠加延迟声道和低音行，输出 stereo。 Pass 结构如下： | Pass | Type | File…
+Image pass 的核心是 Cells(p, move, numCells, count, blur)。它在当前网格和邻近 3x3 单元中寻找最近的随机泡泡中心，hash2a(rr, iTime * 0.1) 让每个单元中心随时间平滑漂移；count 控制保留概率，blur 控制多次偏移采样形成柔化边缘。 booble(te, pos, numCells) 根据点到泡泡中心的距离生成泡泡膜、边缘和内部噪声颜色。它混合 noise2 和 noise3，用高次 pow() 压出亮点和细线，并在边缘处叠加白色高光。mainImage() 叠加 6 组不同密度、偏移和模糊半径的 Cells()，由粗到细构成多尺度泡泡层；局部命中泡泡时还会轻微扰动全局 uv，制造折射感。 Sound pass 是纯 GLSL 合成。Instr1 和 Instr3 是衰减钢琴类音色，Instr2 是低频 bass。PathPiano1()、PathPiano2() 用宏 PI1、PI2、PI3 编排 64 步循环乐句，mainSound() 叠加延迟声道和低音行，输出 stereo。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - | | Sound | sound | sound.glsl | - | - |
 
 **独特亮点**
 
@@ -1439,6 +1529,7 @@ Image pass 的核心是 Cells(p, move, numCells, count, blur)。它在当前网�
 - 深读：[doc](../../../deep-generated/shaders/MtKSWW-Dynamism.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：4 / 进阶，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、Blur_Gaussian_Bokeh、fBM_多层噪声、Value_Perlin_Simplex 噪声、体积渲染
 - Pass/Input：pass buffer 3，image 1；input buffer 4；预览 完整可预览
 
@@ -1476,6 +1567,7 @@ Image pass 的核心是 Cells(p, move, numCells, count, blur)。它在当前网�
 - 深读：[doc](../../../deep-generated/shaders/Xs3fR4-Vorocracks_marble.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 核心，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、Domain Warping、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1513,6 +1605,7 @@ Voronoi 边界天然适合做裂纹，距离到边界可直接转为 crack mask�
 - 深读：[doc](../../../deep-generated/shaders/Md33zB-Rorschach_test.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 89
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染、fBM_多层噪声、分形_空间折叠、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1550,16 +1643,17 @@ Rorschach test 是一个镜像阈值噪声生成墨迹图案的 shader。它用 
 - 深读：[doc](../../../deep-generated/shaders/4ddXW4-Noise_3D_Fly_Through.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 核心，优先级 89
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Noise 3D Fly Through 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测…
+Noise 3D Fly Through 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 calcAO、calcNormal、castRay、fbm、hash 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading。 - GLSL 行数：230 - GLSL 字节数：5839 - 主要函数名：calcAO, calcNormal, castRay, fbm, hash, mainImage, map, noise, noiseDist, path, render, rotationZ, smax, softshadow - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 17 - raymarchMentions: 2 - sdfMentions: 10 - lightingMentions: 2 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File…
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading。 - GLSL 行数：230 - GLSL 字节数：5839 - 主要函数名：calcAO, calcNormal, castRay, fbm, hash, mainImage, map, noise, noiseDist, path, render, rotationZ, smax, softshadow - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 17 - raymarchMentions: 2 - sdfMentions: 10 - lightingMentions: 2 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 calcAO、calcNormal、castRay、fbm、hash、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1581,12 +1675,17 @@ Noise 3D Fly Through 是一个以程序几何为核心的三维 shader。代码�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000128-4ddXW4-Noise_3D_Fly_Through/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 calcAO、calcNormal、castRay、fbm、hash、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #474 Fractal Tiling / 六层随机 cell tiling
 
 - 原站：https://www.shadertoy.com/view/Ml2GWy
 - 深读：[doc](../../../deep-generated/shaders/Ml2GWy-Fractal_Tiling.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 教程，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、性能、压缩表达、Code Golf 与 Demoscene 技巧、fBM_多层噪声、分形_空间折叠、Hash_随机、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1624,16 +1723,17 @@ sqrt(16*x*y*(1-x)*(1-y)) 是便宜的方形 cell 中心窗函数。；先累积�
 - 深读：[doc](../../../deep-generated/shaders/XdyXz3-Noise_Holes.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 88
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、fBM_多层噪声、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Noise Holes 是一个Noise Holes 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“…
+Noise Holes 是一个Noise Holes 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 getDepth、getNoise、hsv2rgb、mainImage、mod289 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：201 - GLSL 字节数：5298 - 主要函数名：getDepth, getNoise, hsv2rgb, mainImage, mod289, permute, snoise, taylorInvSqrt - bufferReads: 0 - textureSamples: 1 - loops: 0 - noiseMentions: 19 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 2 - derivativeMentions: 1 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|--…
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：201 - GLSL 字节数：5298 - 主要函数名：getDepth, getNoise, hsv2rgb, mainImage, mod289, permute, snoise, taylorInvSqrt - bufferReads: 0 - textureSamples: 1 - loops: 0 - noiseMentions: 19 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 2 - derivativeMentions: 1 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/0c7bf5fe9462d5bffbd11126e82908e39be3ce56220d900f633d58fb432e56f5.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 getDepth、getNoise、hsv2rgb、mainImage、mod289、permute 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地…
 
 **独特亮点**
 
@@ -1655,12 +1755,17 @@ Noise Holes 是一个Noise Holes 相关的程序视觉效果。代码结构属�
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000115-XdyXz3-Noise_Holes/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 getDepth、getNoise、hsv2rgb、mainImage、mod289、permute 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #25 2D Clouds / 轻量 2D 程序云 shader
 
 - 原站：https://www.shadertoy.com/view/4tdSWr
 - 深读：[doc](../../../deep-generated/shaders/4tdSWr-2D_Clouds.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 87
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、坐标系统、时间驱动与调色、纹理采样、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1698,16 +1803,17 @@ Noise Holes 是一个Noise Holes 相关的程序视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/4dl3R4-Snowy.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 案例，优先级 86
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：地形、山谷、沙漠与自然场景、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Snowy 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Snowy 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 cellular2x2、fbm、mainImage、mod289、permute 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular。 - GLSL 行数：163 - GLSL 字节数：4415 - 主要函数名：cellular2x2, fbm, mainImage, mod289, permute, snoise, taylorInvSqrt - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 7 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | | image | image.glsl | - | - |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular。 - GLSL 行数：163 - GLSL 字节数：4415 - 主要函数名：cellular2x2, fbm, mainImage, mod289, permute, snoise, taylorInvSqrt - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 7 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 cellular2x2、fbm、mainImage、mod289、permute、snoise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1729,22 +1835,27 @@ Snowy 是一个程序化自然地形或植被场景。代码结构属于 single 
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000118-4dl3R4-Snowy/thumbnail.png
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 cellular2x2、fbm、mainImage、mod289、permute、snoise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #703 Synth waves / 程序化水体或海面效果
 
 - 原站：https://www.shadertoy.com/view/Wts3DB
 - 深读：[doc](../../../deep-generated/shaders/Wts3DB-Synth_waves.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 案例，优先级 84
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：2D 形状函数、mask 与抗锯齿、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Synth waves 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Synth waves 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 hash33、mainImage、simplex_noise 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm。 - GLSL 行数：65 - GLSL 字节数：1898 - 主要函数名：hash33, mainImage, simplex_noise - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 1 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm。 - GLSL 行数：65 - GLSL 字节数：1898 - 主要函数名：hash33, mainImage, simplex_noise - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 1 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 hash33、mainImage、simplex_noise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1766,22 +1877,27 @@ Synth waves 是一个程序化水体或海面效果。代码结构属于 single 
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000142-Wts3DB-Synth_waves/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 hash33、mainImage、simplex_noise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #861 Gradient Flow / 程序化水体或海面效果
 
 - 原站：https://www.shadertoy.com/view/wdyczG
 - 深读：[doc](../../../deep-generated/shaders/wdyczG-Gradient_Flow.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 案例，优先级 84
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：2D 形状函数、mask 与抗锯齿、SDF_Raymarching、Domain Warping、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Gradient Flow 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+Gradient Flow 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 Rot、hash、mainImage、noise 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm。 - GLSL 行数：75 - GLSL 字节数：2075 - 主要函数名：Rot, hash, mainImage, noise - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 8 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 1 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm。 - GLSL 行数：75 - GLSL 字节数：2075 - 主要函数名：Rot, hash, mainImage, noise - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 8 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 1 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 Rot、hash、mainImage、noise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Domain Warping、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1803,22 +1919,27 @@ Gradient Flow 是一个程序化水体或海面效果。代码结构属于 singl
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000125-wdyczG-Gradient_Flow/thumbnail.jpg
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 Rot、hash、mainImage、noise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Domain Warping、技术实现/程序信号/fBM_多层噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #927 Beautypi / Beautypi 相关的程序视觉效果
 
 - 原站：https://www.shadertoy.com/view/lsfGRr
 - 深读：[doc](../../../deep-generated/shaders/lsfGRr-Beautypi.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 案例，优先级 84
+- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Beautypi 是一个Beautypi 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条…
+Beautypi 是一个Beautypi 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 fbm、hash、length2、mainImage、noise 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading。 - GLSL 行数：98 - GLSL 字节数：2262 - 主要函数名：fbm, hash, length2, mainImage, noise - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 16 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 1 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading。 - GLSL 行数：98 - GLSL 字节数：2262 - 主要函数名：fbm, hash, length2, mainImage, noise - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 16 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 1 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 fbm、hash、length2、mainImage、noise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -1839,3 +1960,7 @@ Beautypi 是一个Beautypi 相关的程序视觉效果。代码结构属于 sing
 - 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
 - 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
 - thumbnail: assets/love-top-1000/000119-lsfGRr-Beautypi/thumbnail.jpg
+
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对 fbm、hash、length2、mainImage、noise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。

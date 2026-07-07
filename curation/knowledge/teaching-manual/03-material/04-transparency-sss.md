@@ -27,12 +27,46 @@
 
 先固定几何，只观察材质函数：normal、shadow、Fresnel、BRDF、透明和后期。适合做 A/B 截图比较每个项打开前后的变化。
 
+## 导学路线
+
+### 先读代表案例
+
+优先从这些条目进入本章。它们要么已经深读，要么在当前章节里优先级最高，适合建立本章的基本判断。
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #900 subsurface lighting model / SSS 近似材质测试 shader | 已深读，可直接学习（reviewed_visual_and_code_subsurface_lighting_model） | 一个 SSS 近似材质测试 shader。它用 10 个解析球体对比皮肤和叶片材质，通过 Lambert、preintegrated-style SSS、GGX 高光和 Schlick Fresnel 展示不同 subsurface 半径… | [doc](../../../deep-generated/shaders/dltGWl-subsurface_lighting_model.md) |
+| #627 Realistic Eye / 眼球材质 R&D shader | 已深读，可直接学习（reviewed_visual_and_code） | Realistic Eye 是一个眼球材质 R&D shader。它用 raymarch 生成角膜鼓包和眼球轮廓，程序化构造虹膜、瞳孔、巩膜血丝、折射、反射、Fresnel、眼睑遮蔽和近似次表面散射。适合学习复杂有机材质如何在单 pass… | [doc](../../../deep-generated/shaders/XsfGWj-Realistic_Eye.md) |
+| #877 Wax (fake subsurface) / SDF 蜡质材质演示 | 已深读，可直接学习（reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa） | Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance field 组合物体，通过距离场 AO、反射遮蔽、Fresnel、镜头光晕和沿光方向的 thickness 近似制造假次表面散射。适合作… | [doc](../../../deep-generated/shaders/lslXRj-Wax_fake_subsurface_.md) |
+| #615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader | 已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_3） | 胎儿羊膜 SDF 有机体 shader。它用软并集胶囊和球体搭出胎儿、四肢、五官和脐带，再用球形边界、折射式射线弯曲、AO、Fresnel 和简化次表面散射塑造子宫中的半透明红光。适合学习复杂 SDF 角色拆件、包围体优化和廉价 SSS。 | [doc](../../../deep-generated/shaders/lldyWn-_SH18_BabyToy.md) |
+| #15 Snail / 高度完整的程序化微距自然场景 | 已深读，可直接学习（reviewed_visual_and_code） | 一个高度完整的程序化微距自然场景。它用 SDF 构造蜗牛身体、壳、触角、叶片和水滴，并把不透明材质、透明水滴、SSS、软阴影、纹理细节和背景虚化组合成摄影感画面。适合学习复杂有机体建模、透明/不透明分层和微距构图。 | [doc](../../../deep-generated/shaders/ld3Gz2-Snail.md) |
+| #51 Goo / 半透明黏液材质 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个半透明黏液材质 shader。它用噪声 SDF raymarch 出软体形状，再结合 GGX 高光、次表面散射估计、后期模糊、色差和 filmic Reinhard tone mapping，得到柔软、透亮、浅绿色的 goo/slim… | [doc](../../../deep-generated/shaders/lllBDM-Goo.md) |
+| #752 Transparent Lattice / 透明晶格体积累积 shader | 已深读，可直接学习（reviewed_visual_and_code_transparent_lattice） | 一个透明晶格体积累积 shader。它用重复 SDF 生成方管 lattice，但渲染时不只取最近命中，而是在沿 ray 靠近表面的多个层次上累积点光、Fresnel 和高光，形成玻璃迷宫般的半透明厚度。 | [doc](../../../deep-generated/shaders/Xd3SDs-Transparent_Lattice.md) |
+| #425 enlightened dark cloud / 解析薄层散射实验 | 已深读，可直接学习（reviewed_visual_and_code） | 一个解析薄层散射实验。它用噪声扰动的球体近似云/烟的表面，用闭式公式估计薄层内的光透射，再把结果混合到天空色中，用来观察不同光照方向下的半透明云层亮边与暗部。 | [doc](../../../deep-generated/shaders/4slGWM-enlightened_dark_cloud.md) |
+
+### 横向比较顺序
+
+- SDF 基元、布尔组合与 Raymarching：8 个。先读 #877 Wax (fake subsurface) / SDF 蜡质材质演示、#615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader、#15 Snail / 高度完整的程序化微距自然场景，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 空间重复、镜像、折叠与分形距离估计：3 个。先读 #752 Transparent Lattice / 透明晶格体积累积 shader、#251 Sea Creature / 递归 SDF 海洋生物 shader、#355 Biomine / gyroid 驱动的有机矿洞 raymarch，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 云、雾、烟与体积积分：3 个。先读 #425 enlightened dark cloud / 解析薄层散射实验、#546 protoplasm / 透明壳层原生质 shader、#92 furball / raymarched 毛球，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- PBR、BRDF、粗糙度与金属度：1 个。先读 #900 subsurface lighting model / SSS 近似材质测试 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 反射、折射、Fresnel 与玻璃/水/晶体：1 个。先读 #627 Realistic Eye / 眼球材质 R&D shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+
+### 下一批补写重点
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验 | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个体积纹理驱动的 SDF lattice 材质实验。它把重复球/柱单元组成有机网格，用 volume noise 破坏规则度，再用简化 raymarch、GGX 和短程内部采样模拟半透明次表面散射。 | [doc](../../../deep-generated/shaders/wljSz1-Subsurface_lattice.md) |
+
+本章学习目标：学习皮肤、蜗牛、黏液、蜡质和玉石类材质如何用厚度、背光和散射近似表达。
+
 ## 本章技术分布
 
 - Shader 数量：16
 - 难度范围：3-5
 - 角色结构：核心 6，教程 3，进阶 3，参考 2，案例 1，封顶 1
 - 预览能力：完整可预览 11，媒体缺失 3，视觉可预览 2
+- 整理质量：已深读 15，结构化草稿 0，其他生成/未知 1
 
 高频辅助技术：
 
@@ -57,7 +91,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（8）
 
-共同技术：学习皮肤、蜗牛、黏液、蜡质和玉石类材质如何用厚度、背光和散射近似表达。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/渲染与材质/体积渲染。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/渲染与材质/体积渲染。 本章目标仍然是：学习皮肤、蜗牛、黏液、蜡质和玉石类材质如何用厚度、背光和散射近似表达。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -70,7 +104,7 @@
 
 ### 空间重复、镜像、折叠与分形距离估计（3）
 
-共同技术：学习皮肤、蜗牛、黏液、蜡质和玉石类材质如何用厚度、背光和散射近似表达。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/次表面散射、技术实现/渲染与材质/法线_阴影_AO。
+合并读法：这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/次表面散射、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：学习皮肤、蜗牛、黏液、蜡质和玉石类材质如何用厚度、背光和散射近似表达。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -80,7 +114,7 @@
 
 ### 云、雾、烟与体积积分（3）
 
-共同技术：学习皮肤、蜗牛、黏液、蜡质和玉石类材质如何用厚度、背光和散射近似表达。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/渲染与材质/体积渲染。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/渲染与材质/体积渲染。 本章目标仍然是：学习皮肤、蜗牛、黏液、蜡质和玉石类材质如何用厚度、背光和散射近似表达。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -96,6 +130,7 @@
 - 深读：[doc](../../../deep-generated/shaders/dltGWl-subsurface_lighting_model.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：3 / 教程，优先级 97
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_subsurface_lighting_model）
 - 技术标签：PBR、BRDF、粗糙度与金属度、相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、曲线_线段距离、SDF_Raymarching、抗锯齿、色调映射
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -105,7 +140,7 @@
 
 **做法拆解**
 
-单 Image pass，无外部输入。intersect 用解析 ray-sphere intersection 遍历 10 个球体，布局为 5 列 2 行；命中后根据 id/5 区分上排 skin material 和下排 leaf material，并用 id%5 控制 SSS 半径。 lighting(type, n, l, rd, kl, kd, ks, ksr, km, kn) 是核心。它先计算 Lambert 的正向 pndl 和背向 nndl，再用两种可选近似产生 subsurface 项：指数式或高斯式。随后计算 half vector、GGX/Trowbridge-Reitz 近似高光，以及 Schlick Fresnel。最终返回 pndl*(kd + kr*ggx) + kd*ks*ksr*sss 的经验模型。 render 对每个球叠加 key light 和 rim light，mainImage 做 3x3 AA、相机环绕、tonemapping、gamma 和 vignette。代码注释也说明这个 subsurface 不是 PBR，只是视觉近似。 Pass 结构如下： | Pass | Ty…
+单 Image pass，无外部输入。intersect 用解析 ray-sphere intersection 遍历 10 个球体，布局为 5 列 2 行；命中后根据 id/5 区分上排 skin material 和下排 leaf material，并用 id%5 控制 SSS 半径。 lighting(type, n, l, rd, kl, kd, ks, ksr, km, kn) 是核心。它先计算 Lambert 的正向 pndl 和背向 nndl，再用两种可选近似产生 subsurface 项：指数式或高斯式。随后计算 half vector、GGX/Trowbridge-Reitz 近似高光，以及 Schlick Fresnel。最终返回 pndl*(kd + kr*ggx) + kd*ks*ksr*sss 的经验模型。 render 对每个球叠加 key light 和 rim light，mainImage 做 3x3 AA、相机环绕、tonemapping、gamma 和 vignette。代码注释也说明这个 subsurface 不是 PBR，只是视觉近似。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
 
 **独特亮点**
 
@@ -133,6 +168,7 @@
 - 深读：[doc](../../../deep-generated/shaders/XsfGWj-Realistic_Eye.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：5 / 参考，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、Shader 内应用、小游戏、GUI 与文字系统、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、键盘、鼠标、纹理采样
 - Pass/Input：pass image 1；input keyboard 1，texture 1；预览 视觉可预览
 
@@ -170,6 +206,7 @@ Realistic Eye 是一个眼球材质 R&D shader。它用 raymarch 生成角膜鼓
 - 深读：[doc](../../../deep-generated/shaders/lslXRj-Wax_fake_subsurface_.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：4 / 教程，优先级 94
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、鼠标、纹理采样、抗锯齿
 - Pass/Input：pass image 1；input texture 2，keyboard 1；预览 视觉可预览
 
@@ -179,7 +216,7 @@ Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance f
 
 **做法拆解**
 
-这是单 Image pass，输入包括噪声纹理、镜头污渍/flare 纹理和 keyboard。ReadKey() 从 iChannel3 读取按键纹理，Toggle() 用 toggle 行控制功能开关。默认效果由这些开关决定，因此本地查看器支持 keyboard 贴图时才能完整验证交互。 几何由 DistanceField() 定义，组合了球体、八面体、cube frame 和底部球体。Trace() 做 sphere tracing，Normal() 用四点近似梯度。Shade() 是核心：先算 ambient 和基于距离场的 AO，再对两个光源计算 direct light、shadow mask、specular、reflection 和 Fresnel。 假次表面散射来自 thickness 近似：沿光照方向采样 DistanceField(pos + lightDir * transmissionRange)，再用 smoothstep() 得到 transmission，把暖色 vec3(1,.8,.5) 叠进光照。这不是真正体积随机游走，但对蜡、塑料和半透明小物体很有效。 相机部分支持鼠标旋转。Barre…
+这是单 Image pass，输入包括噪声纹理、镜头污渍/flare 纹理和 keyboard。ReadKey() 从 iChannel3 读取按键纹理，Toggle() 用 toggle 行控制功能开关。默认效果由这些开关决定，因此本地查看器支持 keyboard 贴图时才能完整验证交互。 几何由 DistanceField() 定义，组合了球体、八面体、cube frame 和底部球体。Trace() 做 sphere tracing，Normal() 用四点近似梯度。Shade() 是核心：先算 ambient 和基于距离场的 AO，再对两个光源计算 direct light、shadow mask、specular、reflection 和 Fresnel。 假次表面散射来自 thickness 近似：沿光照方向采样 DistanceField(pos + lightDir * transmissionRange)，再用 smoothstep() 得到 transmission，把暖色 vec3(1,.8,.5) 叠进光照。这不是真正体积随机游走，但对蜡、塑料和半透明小物体很有效。 相机部分支持鼠标旋转。BarrelDistortion()、LensFlare()、vignette、film noise 和高光压缩共同形成柔和镜头感。kDarkScene、kLensFX 等开关适合做教学对照。 Pass 结构： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 1: t…
 
 **独特亮点**
 
@@ -207,6 +244,7 @@ Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance f
 - 深读：[doc](../../../deep-generated/shaders/lldyWn-_SH18_BabyToy.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：5 / 参考，优先级 93
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa_3）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、鼠标、音乐 FFT、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，musicstream 1；预览 媒体缺失
 
@@ -244,6 +282,7 @@ Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance f
 - 深读：[doc](../../../deep-generated/shaders/ld3Gz2-Snail.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：5 / 封顶，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、大型场景组织、材质 ID、模块化与镜头、曲线_线段距离、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
@@ -281,6 +320,7 @@ Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance f
 - 深读：[doc](../../../deep-generated/shaders/lllBDM-Goo.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：4 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、麦克风_摄像头、Blur_Gaussian_Bokeh、色散_RGB Shift、色调映射、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 2，image 1；input buffer 2；预览 完整可预览
 
@@ -318,6 +358,7 @@ SDF 软体材质可以用噪声扰动体积边界。；次表面散射可通过�
 - 深读：[doc](../../../deep-generated/shaders/Xd3SDs-Transparent_Lattice.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：4 / 核心，优先级 92
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_transparent_lattice）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、反射、折射、Fresnel 与玻璃/水/晶体、云、雾、烟与体积积分、SDF_Raymarching、法线_阴影_AO、反射_折射_Fresnel、次表面散射、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -327,7 +368,7 @@ SDF 软体材质可以用噪声扰动体积边界。；次表面散射可通过�
 
 **做法拆解**
 
-这是单 Image pass 的透明体积累积。map(p) 构造重复 lattice：先把空间按 3 单位重复，使用 min(max(...)) 得到三向方管状结构；再按 4/3 尺度重复第二组细小对象，最后把两组距离用 max(abs(c.x), abs(c.y)) 与 length(c) 混合成透明晶格的距离场。 渲染不是传统“命中一次表面后着色”，而是在 raymarch 中靠近表面阈值时累积颜色。循环最多 64 步，达到 31 层、亮度足够或距离过远时退出。每次 abs(d) 小于阈值附近，就计算近似法线、点光方向、漫反射、镜面、Fresnel 和距离衰减，并把这层透明表面的贡献加到 col。步进使用 max(abs(d)*.75, thD*.25)，不会严格收敛到表面，而是保持穿透式采样。 最后根据距离做雾化，再混入偏暖 vignette 和方向相关的颜色扰动，输出 sqrt(clamp(col))。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | -…
+这是单 Image pass 的透明体积累积。map(p) 构造重复 lattice：先把空间按 3 单位重复，使用 min(max(...)) 得到三向方管状结构；再按 4/3 尺度重复第二组细小对象，最后把两组距离用 max(abs(c.x), abs(c.y)) 与 length(c) 混合成透明晶格的距离场。 渲染不是传统“命中一次表面后着色”，而是在 raymarch 中靠近表面阈值时累积颜色。循环最多 64 步，达到 31 层、亮度足够或距离过远时退出。每次 abs(d) 小于阈值附近，就计算近似法线、点光方向、漫反射、镜面、Fresnel 和距离衰减，并把这层透明表面的贡献加到 col。步进使用 max(abs(d)*.75, thD*.25)，不会严格收敛到表面，而是保持穿透式采样。 最后根据距离做雾化，再混入偏暖 vignette 和方向相关的颜色扰动，输出 sqrt(clamp(col))。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | - |
 
 **独特亮点**
 
@@ -355,16 +396,17 @@ SDF 软体材质可以用噪声扰动体积边界。；次表面散射可通过�
 - 深读：[doc](../../../deep-generated/shaders/wljSz1-Subsurface_lattice.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：生成记录，待确认深度（reviewed_code_preview_limited）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、PBR、BRDF、粗糙度与金属度、SDF_Raymarching、纹理采样、抗锯齿、Blur_Gaussian_Bokeh、Hash_随机
 - Pass/Input：pass image 1；input texture 2，volume 1；预览 完整可预览
 
 **为什么读它**
 
-一个体积纹理驱动的 SDF lattice 材质实验。它把重复球/柱单元组成有机网格，用 volume noise 破坏规则度，再用简化 raymarch、GGX 和短程内部采样模拟半透明次表面散射。
+一个体积纹理驱动的 SDF lattice 材质实验。它把重复球/柱单元组成有机网格，用 volume noise 破坏规则度，再用简化 raymarch、GGX 和短程内部采样模拟半透明次表面散射。 阅读时先按 pass、输入、mainImage、核心函数和最终颜色输出的顺序建立结构图。
 
 **做法拆解**
 
-单 Image pass，但依赖 volume 与 texture 输入。map 先沿 z 和时间旋转局部坐标，再用 hash 给每个 cell 随机半径和相位；随后 mod 做空间重复，用中心 sphere 与三组连接 cylinder 通过 smin 合成 lattice。开启 BUMPY 时还会采样 volume texture 扰动位置。 march 最多 100 步推进到表面，normal 用差分求法线。命中后代码用两层采样做抗锯齿与简易 motion blur：随机数来自 iChannel0，法线和颜色再混入 texture/volume 细节。subsurface 从表面附近沿视线反向走 7 步，累计内部路径紧密度；这个值与背面法线朝光程度混合，形成 fake SSS。高光则由 ggx 近似。
+单 Image pass，但依赖 volume 与 texture 输入。map 先沿 z 和时间旋转局部坐标，再用 hash 给每个 cell 随机半径和相位；随后 mod 做空间重复，用中心 sphere 与三组连接 cylinder 通过 smin 合成 lattice。开启 BUMPY 时还会采样 volume texture 扰动位置。 march 最多 100 步推进到表面，normal 用差分求法线。命中后代码用两层采样做抗锯齿与简易 motion blur：随机数来自 iChannel0，法线和颜色再混入 texture/volume 细节。subsurface 从表面附近沿视线反向走 7 步，累计内部路径紧密度；这个值与背面法线朝光程度混合，形成 fake SSS。高光则由 ggx 近似。 补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/后处理/抗锯齿 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
 **独特亮点**
 
@@ -386,12 +428,17 @@ SDF 软体材质可以用噪声扰动体积边界。；次表面散射可通过�
 - 次表面散射是经验项，不是物理可校准的 BSSRDF。
 - 单 pass 同时做 raymarch、AA、motion blur 和材质，参数耦合较重。
 
+**补写重点**
+
+补写时先打开本地 GLSL 和预览结果，重点 核对核心函数和 mainImage 数据流；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/纹理采样、技术实现/后处理/抗锯齿 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+
 ### #425 enlightened dark cloud / 解析薄层散射实验
 
 - 原站：https://www.shadertoy.com/view/4slGWM
 - 深读：[doc](../../../deep-generated/shaders/4slGWM-enlightened_dark_cloud.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：3 / 教程，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、鼠标、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -429,6 +476,7 @@ SDF 软体材质可以用噪声扰动体积边界。；次表面散射可通过�
 - 深读：[doc](../../../deep-generated/shaders/MsdGz2-Alien_cocoons.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：4 / 核心，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_audio_input_cc_by_nc_sa_3）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、Hash、随机、噪声与 fBM、SDF_Raymarching、音乐 FFT、纹理采样、色调映射、Hash_随机
 - Pass/Input：pass image 1；input musicstream 1，texture 1；预览 媒体缺失
 
@@ -466,6 +514,7 @@ thickness 可以通过沿反法线方向探测距离场近似，不必真实体�
 - 深读：[doc](../../../deep-generated/shaders/csB3zy-Sea_Creature.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：4 / 进阶，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、SDF 基元、布尔组合与 Raymarching、水体与海面、解析几何求交、SDF_Raymarching、分形_空间折叠、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -503,6 +552,7 @@ SDF 返回距离和颜色，可在 smooth min 中同时混合形状与材质。�
 - 深读：[doc](../../../deep-generated/shaders/4lyGzR-Biomine.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：4 / 进阶，优先级 90
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、纹理采样、色调映射、Value_Perlin_Simplex 噪声、Voronoi_Cellular、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -539,6 +589,7 @@ Gyroid 值既能当隐式表面，也能通过 smooth min/max 分裂成墙体和
 - 深读：[doc](../../../deep-generated/shaders/ll2SRy-Transparent_Cube_Field.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：3 / 核心，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、SDF_Raymarching、体素_网格遍历、Blur_Gaussian_Bokeh、Hash_随机、反射_折射_Fresnel、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -575,6 +626,7 @@ Gyroid 值既能当隐式表面，也能通过 smooth min/max 分裂成墙体和
 - 深读：[doc](../../../deep-generated/shaders/lllSWr-protoplasm.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：3 / 核心，优先级 88
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、SDF_Raymarching、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -584,7 +636,7 @@ Gyroid 值既能当隐式表面，也能通过 smooth min/max 分裂成墙体和
 
 **做法拆解**
 
-单 Image pass，基于 raymarch 和透明累积。噪声部分复用了 IQ 的 3D value noise/fbm，并扩展出 sfbm 与 sfbm3，后者用三个偏移噪声组成三维位移向量。 主函数把像素构造成简短 ray：p=vec4(w,0,1)/iResolution.yyxy-.5，d=p，再把起点 p.z += 10.。循环变量 i 从 1 递减到 0，既作为 march 进度，也参与颜色混合权重。 每一步先用 floor(p/vec4(8,8,1,1)+3.5) 生成分块旋转参数 u，再对局部点 t 进行 xy/xz 旋转。随后用 sfbm3(t.xyz/2.+vec3(.5*T,0,0)) 大幅扭曲空间，扭曲强度随 cos(T/16.) 缓慢变化。 几何距离不是普通实体，而是壳层：x = abs(mod(length(t.xyz),1.)-.5) 生成一系列同心球壳，x1=length(t.xyz)-7. 作为外部裁剪，x=max(x,x1)。当 x<.01 时视为命中薄壳，颜色 c=5.*texture(iChannel0,t.xy).rrrr 参与前向 alpha 累积：f += (1.-f)*.…
+单 Image pass，基于 raymarch 和透明累积。噪声部分复用了 IQ 的 3D value noise/fbm，并扩展出 sfbm 与 sfbm3，后者用三个偏移噪声组成三维位移向量。 主函数把像素构造成简短 ray：p=vec4(w,0,1)/iResolution.yyxy-.5，d=p，再把起点 p.z += 10.。循环变量 i 从 1 递减到 0，既作为 march 进度，也参与颜色混合权重。 每一步先用 floor(p/vec4(8,8,1,1)+3.5) 生成分块旋转参数 u，再对局部点 t 进行 xy/xz 旋转。随后用 sfbm3(t.xyz/2.+vec3(.5*T,0,0)) 大幅扭曲空间，扭曲强度随 cos(T/16.) 缓慢变化。 几何距离不是普通实体，而是壳层：x = abs(mod(length(t.xyz),1.)-.5) 生成一系列同心球壳，x1=length(t.xyz)-7. 作为外部裁剪，x=max(x,x1)。当 x<.01 时视为命中薄壳，颜色 c=5.*texture(iChannel0,t.xy).rrrr 参与前向 alpha 累积：f += (1.-f)*.2*mix(bg,c,i*i)。
 
 **独特亮点**
 
@@ -611,6 +663,7 @@ abs(mod(length(p),period)-period/2) 是生成同心薄壳的紧凑写法。；�
 - 深读：[doc](../../../deep-generated/shaders/4sXBRn-Luminescence.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：4 / 案例，优先级 86
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、水体与海面、曲线_线段距离、SDF_Raymarching、鼠标、音乐 FFT、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -648,6 +701,7 @@ abs(mod(length(p),period)-period/2) 是生成同心薄壳的紧凑写法。；�
 - 深读：[doc](../../../deep-generated/shaders/XsfGWN-furball.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：4 / 进阶，优先级 85
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、纹理、Cubemap、视频与外部媒体、曲线_线段距离、SDF_Raymarching、纹理采样、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 

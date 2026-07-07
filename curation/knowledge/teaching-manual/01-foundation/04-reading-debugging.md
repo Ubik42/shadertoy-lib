@@ -27,12 +27,35 @@
 
 先看最终画面和 `mainImage`，再找坐标变换、mask、调色函数。不要急着读所有宏，先把每个像素如何变色讲清楚。
 
+## 导学路线
+
+### 先读代表案例
+
+优先从这些条目进入本章。它们要么已经深读，要么在当前章节里优先级最高，适合建立本章的基本判断。
+
+| Shader | 质量 | 为什么先读 | 文档 |
+|---|---|---|---|
+| #91 [SH17C] Raymarching tutorial / 完全用 Shadertoy 实现的 raymarching 交互教程 | 已深读，可直接学习（reviewed_visual_and_code） | 一个完全用 Shadertoy 实现的 raymarching 交互教程。它用 buffer 保存幻灯片状态和相机，用多个 scene mode 分阶段展示 SDF、ray、march step、交点、法线和光照，再用字体 pass 叠加… | [doc](../../../deep-generated/shaders/4dSfRc-_SH17C_Raymarching_tutorial.md) |
+| #646 [SH17C] Let's Make A Ray Marcher / 交互式 raymarching 教程 shader | 已深读，可直接学习（reviewed_visual_and_code_tutorial） | 交互式 raymarching 教程 shader。它用 Buffer A 绘制教程文字、按钮、示意图和预览框状态，Image pass 保留用户可编辑的 _mainImage()，让学习者逐步实现 SDF、sphere tracing、… | [doc](../../../deep-generated/shaders/MdBfRK-_SH17C_Let_s_Make_A_Ray_Marcher.md) |
+| #395 SDF Tracing Visualization / 用于解释 SDF sphere tracing 的可视化 sh... | 已深读，可直接学习（reviewed_visual_and_code） | 一个用于解释 SDF sphere tracing 的可视化 shader。它先在 GLSL 中搭建 2D 矢量绘图层，再把 SDF 场景、射线步进、当前安全半径、等值线和方向箭头画成教学图。 | [doc](../../../deep-generated/shaders/lslXD8-SDF_Tracing_Visualization.md) |
+| #152 Raymarching in Raymarching / 把 raymarching 过程本身 raymarch 出来的... | 已深读，可直接学习（reviewed_visual_and_code） | 一个把 raymarching 过程本身 raymarch 出来的教学 shader。它先渲染球体和地板场景，再在同一 3D 空间中构造屏幕平面、射线方向、步进圆球、步长半径和路径线段，并对这些教学 gizmo 再次 raymarch，从… | [doc](../../../deep-generated/shaders/wlSGWy-Raymarching_in_Raymarching.md) |
+| #711 2D Vector Field Flow / 矢量场/速度场可视化工具 | 已深读，可直接学习（reviewed_visual_and_code_vector_field_visualization） | 一个矢量场/速度场可视化工具。它按固定 tile 采样向量，用隐式距离绘制抗锯齿箭头，同时把逐像素向量映射成背景颜色，适合调试流体、光流、速度 buffer 或 flow map。 | [doc](../../../deep-generated/shaders/4s23DG-2D_Vector_Field_Flow.md) |
+
+### 横向比较顺序
+
+- SDF 基元、布尔组合与 Raymarching：3 个。先读 #91 [SH17C] Raymarching tutorial / 完全用 Shadertoy 实现的 raymarching 交互教程、#395 SDF Tracing Visualization / 用于解释 SDF sphere tracing 的可视化 sh...、#152 Raymarching in Raymarching / 把 raymarching 过程本身 raymarch 出来的...，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- Shader 内应用、小游戏、GUI 与文字系统：1 个。先读 #646 [SH17C] Let's Make A Ray Marcher / 交互式 raymarching 教程 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- 2D 形状函数、mask 与抗锯齿：1 个。先读 #711 2D Vector Field Flow / 矢量场/速度场可视化工具，比较它们的几何入口、材质项、pass 分工和性能取舍。
+
+本章学习目标：建立读源码顺序：先找 pass、入口、相机、map、shade、后处理，再记录可复用函数。
+
 ## 本章技术分布
 
 - Shader 数量：5
 - 难度范围：2-3
 - 角色结构：教程 5
 - 预览能力：完整可预览 4，视觉可预览 1
+- 整理质量：已深读 5，结构化草稿 0，其他生成/未知 0
 
 高频辅助技术：
 
@@ -57,7 +80,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（3）
 
-共同技术：建立读源码顺序：先找 pass、入口、相机、map、shade、后处理，再记录可复用函数。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/后处理/Blur_Gaussian_Bokeh。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/后处理/Blur_Gaussian_Bokeh。 本章目标仍然是：建立读源码顺序：先找 pass、入口、相机、map、shade、后处理，再记录可复用函数。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -73,6 +96,7 @@
 - 深读：[doc](../../../deep-generated/shaders/4dSfRc-_SH17C_Raymarching_tutorial.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 读 ShaderToy 工程、拆函数与调试
 - 难度与角色：3 / 教程，优先级 100
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、SDF_Raymarching、键盘、纹理采样、法线_阴影_AO
 - Pass/Input：pass buffer 4，image 1；input buffer 11，texture 2，keyboard 1；预览 视觉可预览
 
@@ -110,6 +134,7 @@ Shader 也可以做课件：状态 buffer + 字体 pass + 场景 pass。；教�
 - 深读：[doc](../../../deep-generated/shaders/MdBfRK-_SH17C_Let_s_Make_A_Ray_Marcher.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 读 ShaderToy 工程、拆函数与调试
 - 难度与角色：3 / 教程，优先级 97
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_tutorial）
 - 技术标签：Shader 内应用、小游戏、GUI 与文字系统、SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、鼠标、纹理采样、法线_阴影_AO、可完整预览
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
@@ -119,7 +144,7 @@ Shader 也可以做课件：状态 buffer + 字体 pass + 场景 pass。；教�
 
 **做法拆解**
 
-这是 buffer + image 的教程容器。Image pass 中用户可编辑的 _mainImage() 初始只输出渐变；真正教程 UI、文字、按钮、示意图和状态记录在 Buffer A 中。 关键路径： - image.glsl 只有一个 _mainImage() 和不可改 wrapper。wrapper 从 iChannel3 读取教程 frame，把用户 shader 输出嵌入教程预览框，再混合 Buffer A 输出的 UI 覆盖层。 - Buffer A 顶部用注释保存最终 ray marcher 示例，包括 Sphere()、Scene()、Rotate()、ray marching loop、normal 差分和 lighting。 - text[]、lines[]、pages[] 把整篇英文教程压成 uint 数组，WallOfText() 用字体纹理绘制页面文字。 - Button() 负责上一页、下一页、缩放按钮，并把点击状态写回 buffer 的前几个像素。 - SphereMarchDiagram() 和 RayLaunchDiagram() 用 2D 图形绘制 sphere tracing …
+这是 buffer + image 的教程容器。Image pass 中用户可编辑的 _mainImage() 初始只输出渐变；真正教程 UI、文字、按钮、示意图和状态记录在 Buffer A 中。 关键路径： - image.glsl 只有一个 _mainImage() 和不可改 wrapper。wrapper 从 iChannel3 读取教程 frame，把用户 shader 输出嵌入教程预览框，再混合 Buffer A 输出的 UI 覆盖层。 - Buffer A 顶部用注释保存最终 ray marcher 示例，包括 Sphere()、Scene()、Rotate()、ray marching loop、normal 差分和 lighting。 - text[]、lines[]、pages[] 把整篇英文教程压成 uint 数组，WallOfText() 用字体纹理绘制页面文字。 - Button() 负责上一页、下一页、缩放按钮，并把点击状态写回 buffer 的前几个像素。 - SphereMarchDiagram() 和 RayLaunchDiagram() 用 2D 图形绘制 sphere tracing 过程和 ray launch 示意图。 - Buffer A 末尾把 frame、mouse、page、button timing 写入 buffer，下一帧继续读取，实现纯 shader UI 状态。 这个样本的价值是“教学 shader 的包装方式”：它不仅展示 raymarching，还把教程文案、演示图、练习窗口和 UI 状态都内嵌进 Shadertoy。 Pass 结构如下： | Pas…
 
 **独特亮点**
 
@@ -147,6 +172,7 @@ Shader 也可以做课件：状态 buffer + 字体 pass + 场景 pass。；教�
 - 深读：[doc](../../../deep-generated/shaders/lslXD8-SDF_Tracing_Visualization.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 读 ShaderToy 工程、拆函数与调试
 - 难度与角色：3 / 教程，优先级 96
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、Blur_Gaussian_Bokeh、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -184,6 +210,7 @@ Shader 也可以做课件：状态 buffer + 字体 pass + 场景 pass。；教�
 - 深读：[doc](../../../deep-generated/shaders/wlSGWy-Raymarching_in_Raymarching.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 读 ShaderToy 工程、拆函数与调试
 - 难度与角色：3 / 教程，优先级 95
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -221,6 +248,7 @@ Shader 也可以做课件：状态 buffer + 字体 pass + 场景 pass。；教�
 - 深读：[doc](../../../deep-generated/shaders/4s23DG-2D_Vector_Field_Flow.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 读 ShaderToy 工程、拆函数与调试
 - 难度与角色：2 / 教程，优先级 91
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_vector_field_visualization）
 - 技术标签：2D 形状函数、mask 与抗锯齿、流体、粒子、反应扩散与元胞自动机、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、抗锯齿、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -230,7 +258,7 @@ Shader 也可以做课件：状态 buffer + 字体 pass + 场景 pass。；教�
 
 **做法拆解**
 
-这是单 Image pass 的 2D 调试/可视化 shader。field(pos) 当前用 cos 函数生成一个随时间变化的示例向量场，源码里还保留了从纹理读取 flow map / velocity buffer 的替代写法。 箭头绘制由 arrowTileCenterCoord() 和 arrow() 完成。每个 ARROW_TILE_SIZE 大小的格子只采样一次中心向量，把向量长度 clamp 到可见范围，再通过 signed-distance 风格的线段和箭头头部隐式形状生成抗锯齿 mask。ARROW_LINE_STYLE 画出带杆箭头，另一个分支可画 V 形箭头。mainImage() 用 1.0 - arrow(...) 把箭头压成黑色，再乘以 field(fragCoord)*0.5+0.5 形成彩色背景。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/52d2a8f514c4fd2d9866587…
+这是单 Image pass 的 2D 调试/可视化 shader。field(pos) 当前用 cos 函数生成一个随时间变化的示例向量场，源码里还保留了从纹理读取 flow map / velocity buffer 的替代写法。 箭头绘制由 arrowTileCenterCoord() 和 arrow() 完成。每个 ARROW_TILE_SIZE 大小的格子只采样一次中心向量，把向量长度 clamp 到可见范围，再通过 signed-distance 风格的线段和箭头头部隐式形状生成抗锯齿 mask。ARROW_LINE_STYLE 画出带杆箭头，另一个分支可画 V 形箭头。mainImage() 用 1.0 - arrow(...) 把箭头压成黑色，再乘以 field(fragCoord)*0.5+0.5 形成彩色背景。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/52d2a8f514c4fd2d9866587f4d7b2a5bfa1a11a0e772077d7682deb8b3b517e5.jpg | 0:4dfGRr |
 
 **独特亮点**
 

@@ -76,7 +76,17 @@ interface TeachingManualManifestFile {
     chapters: number;
     files: number;
   };
+  quality?: {
+    total?: number;
+    deep_reviewed?: number;
+    structured_draft?: number;
+    generated_or_unknown?: number;
+    source_available?: number;
+    render_available?: number;
+    complete_preview?: number;
+  };
   entry: string;
+  quality_report?: string;
   technical_distribution: string;
   files: Array<{ path: string; title: string }>;
 }
@@ -293,7 +303,13 @@ function validateTeachingManual(file: TeachingManualManifestFile | undefined, re
   requireCondition(file.totals.stages === 6, `teaching-manual: stages ${file.totals.stages} != 6`);
   requireCondition(file.totals.chapters === 28, `teaching-manual: chapters ${file.totals.chapters} != 28`);
   requireCondition(file.totals.files === file.files.length, `teaching-manual: files ${file.totals.files} != ${file.files.length}`);
+  requireCondition(file.quality?.total === recordCount, `teaching-manual: quality total ${file.quality?.total} != ${recordCount}`);
+  if (file.quality) {
+    const qualityBucketTotal = (file.quality.deep_reviewed ?? 0) + (file.quality.structured_draft ?? 0) + (file.quality.generated_or_unknown ?? 0);
+    requireCondition(qualityBucketTotal === recordCount, `teaching-manual: quality buckets ${qualityBucketTotal} != ${recordCount}`);
+  }
   requireCondition(existsRepo(file.entry), `teaching-manual: entry missing at ${file.entry}`);
+  requireCondition(existsRepo(file.quality_report), `teaching-manual: quality report missing at ${file.quality_report}`);
   requireCondition(existsRepo(file.technical_distribution), `teaching-manual: technical distribution missing at ${file.technical_distribution}`);
 
   const seen = new Set<string>();
