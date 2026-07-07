@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T15:30:41.919Z",
+  "generated_at": "2026-07-07T15:35:40.192Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -106306,16 +106306,18 @@
       "sequence": 788,
       "id": "tljXWy",
       "name": "Endless living creature",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "极简有机体 raymarch shader",
       "author": "leon",
       "source_url": "https://www.shadertoy.com/view/tljXWy",
       "document_path": "curation/deep-generated/shaders/tljXWy-Endless_living_creature.md",
       "likes": 133,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
+        "fractal-folding",
         "lighting-materials",
+        "postprocessing",
         "patterns-geometry",
-        "texture-media",
         "visual-composition"
       ],
       "primary_chapter": "geometry.sdf-primitives-composition",
@@ -106331,12 +106333,12 @@
       "difficulty": 2,
       "role": "case-study",
       "priority": 86,
-      "why_learn": "Endless living creature 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检…",
+      "why_learn": "一个极简有机体 raymarch shader。它在 x 方向重复空间，通过 abs folding、双平面旋转和逐层缩小的 smoothmin 球体融合，生成无限延展的软组织结构；raymarch 用少量步数和 dither 命中，直接用剩余步数与总距离着色，形成颗粒化的白灰生物表面。 在学习地图里，它是“smoothmin 如何制造活体感”的案例。重点…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "SDF 基元、布尔组合与 Raymarching：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Hash_随机"
+        "有机体可以从重复球体和 smoothmin 开始，不必先设计完整骨架。",
+        "abs folding 加尺度递减能快速生成节肢、触手、珊瑚、肉质褶皱。",
+        "时间先分段再 smoothstep，可以制造有生命感的缓动。",
+        "用 raymarch 步数直接着色适合抽象体积/颗粒有机效果。"
       ],
       "prerequisites": [
         "坐标归一化",
@@ -106351,8 +106353,11 @@
       "visual_category": "主分类/生物与角色/动物_怪物",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Hash_随机",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/后处理/Bloom_Glow",
+        "技术实现/后处理/Blur_Gaussian_Bokeh",
+        "技术实现/程序信号/分形_空间折叠",
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
@@ -106360,19 +106365,39 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "foundation.hash-random-noise",
+            "chapter": "material.postprocess-color",
             "score": 12,
-            "reason": "技术是程序信号"
+            "reason": "后处理 topic"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           },
           {
-            "chapter": "foundation.hash-random-noise",
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
             "score": 18,
-            "reason": "文本强调噪声/随机"
+            "reason": "分形/折叠 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 8,
+            "reason": "重复几何 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 20,
+            "reason": "技术是分形/折叠"
           },
           {
             "chapter": "geometry.sdf-primitives-composition",
@@ -106395,36 +106420,16 @@
             "reason": "文本强调半透明/SSS"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 12,
-            "reason": "主分类是复杂对象/场景"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
+            "chapter": "natural.clouds-fog-volume",
             "score": 16,
-            "reason": "文本强调多 pass/反馈"
-          },
-          {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
+            "reason": "技术是体积渲染"
           }
         ],
         "manual_reasons": [
           "极简 endless creature SDF",
           "camera/geometry/random/smoothmin/raymarch 用少量函数构成单 pass 有机生物体，适合短样本观察"
         ],
-        "summary_excerpt": "Endless living creature 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个极简有机体 raymarch shader。它在 x 方向重复空间，通过 abs folding、双平面旋转和逐层缩小的 smoothmin 球体融合，生成无限延展的软组织结构；raymarch 用少量步数和 dither 命中，直接用剩余步数与总距离着色，形成颗粒化的白灰生物表面。 在学习地图里，它是“smoothmin 如何制造活体感”的案例。重点不是完整生物解剖，而是理解重复、折叠、旋转、融合和时间缓动如何让简单球体变成有机形体。"
       }
     },
     {
@@ -113651,18 +113656,18 @@
       "sequence": 842,
       "id": "Xd2XDm",
       "name": "The Eye",
-      "zh_subtitle": "图像后处理或屏幕滤镜效果",
+      "zh_subtitle": "极坐标重复盒子加时间采样模糊的 2D shader",
       "author": "srtuss",
       "source_url": "https://www.shadertoy.com/view/Xd2XDm",
       "document_path": "curation/deep-generated/shaders/Xd2XDm-The_Eye.md",
       "likes": 127,
       "topics": [
         "shader-fundamentals",
-        "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
         "postprocessing",
-        "texture-media",
+        "multi-pass-feedback",
+        "patterns-geometry",
         "visual-composition"
       ],
       "primary_chapter": "material.postprocess-color",
@@ -113680,12 +113685,12 @@
       "difficulty": 2,
       "role": "case-study",
       "priority": 87,
-      "why_learn": "The Eye 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不…",
+      "why_learn": "一个极坐标重复盒子加时间采样模糊的 2D shader。它把屏幕坐标转成角度和半径，用 triangle wave 在角向和径向切出矩形环格；每个 ring 的旋转速度、重复数和宽度由 hash 决定；20 次时间抖动采样形成 motion blur，再加 RGB 位置错采、闪白脉冲和径向衰减，得到迷幻眼状 tunnel 图案。 在学习地图里，它是“极坐标…",
       "key_takeaways": [
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "把最终调色、暗角、bloom、gamma 等放在末端 pass。",
-        "Bloom、景深、运动模糊、色调映射与风格化后期：理解最终画面如何通过后处理获得摄影感、复古感或插画感。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "极坐标适合制作眼睛、隧道、雷达、唱片、虫洞等径向图案。",
+        "ring id 加 hash 可以让每圈拥有独立速度和重复数。",
+        "max(角向距离, 径向距离) 能得到盒状环格，而不是单纯射线或圆环。",
+        "单帧多次评估不同时间相位，可以近似 motion blur。"
       ],
       "prerequisites": [
         "相机射线",
@@ -113697,46 +113702,19 @@
         "用深度做景深",
         "实现一个 CRT/scanline 后期"
       ],
-      "visual_category": "主分类/生物与角色/动物_怪物",
+      "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
+        "技术实现/后处理/色散_RGB Shift",
         "技术实现/后处理/色调映射",
-        "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/时间累积"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "程序噪声 topic"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
           {
             "chapter": "material.postprocess-color",
             "score": 12,
@@ -113763,21 +113741,46 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "foundation.coordinates-color",
-            "score": 16,
-            "reason": "基础 shader topic"
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
           },
           {
-            "chapter": "foundation.coordinates-color",
-            "score": 30,
-            "reason": "文本强调调色/颜色函数"
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "composition.style-illustration",
+            "score": 8,
+            "reason": "构图风格 topic"
+          },
+          {
+            "chapter": "composition.style-illustration",
+            "score": 22,
+            "reason": "文本强调风格化"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 10,
+            "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
           }
         ],
         "manual_reasons": [
           "The Eye 极坐标/模糊后期",
           "blur、hash、tri 和 polar-like 结构生成眼状图案与运动模糊，是短小风格化滤镜样本"
         ],
-        "summary_excerpt": "The Eye 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个极坐标重复盒子加时间采样模糊的 2D shader。它把屏幕坐标转成角度和半径，用 triangle wave 在角向和径向切出矩形环格；每个 ring 的旋转速度、重复数和宽度由 hash 决定；20 次时间抖动采样形成 motion blur，再加 RGB 位置错采、闪白脉冲和径向衰减，得到迷幻眼状 tunnel 图案。 在学习地图里，它是“极坐标图案如何做动态”的案例。它说明强烈运动感不一定需要 3D，相位、ring id、hash 和时间多采样就足够。"
       }
     },
     {
@@ -121771,20 +121774,18 @@
       "sequence": 901,
       "id": "ftGSDV",
       "name": "The Exorcist",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "电影海报复刻 shader",
       "author": "dean_the_coder",
       "source_url": "https://www.shadertoy.com/view/ftGSDV",
       "document_path": "curation/deep-generated/shaders/ftGSDV-The_Exorcist.md",
       "likes": 121,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
-        "procedural-noise",
         "fractal-folding",
+        "water-terrain-nature",
         "lighting-materials",
         "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "texture-media",
         "visual-composition"
       ],
       "primary_chapter": "composition.remake-demoscene",
@@ -121804,11 +121805,12 @@
       "difficulty": 4,
       "role": "reference",
       "priority": 90,
-      "why_learn": "The Exorcist 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它基本依靠 GLS…",
+      "why_learn": "一个电影海报复刻 shader。它用 3D SDF/raymarch 搭出街景、房屋、窗户、围栏、路灯和湿地面，用材质 ID 做局部条纹、砖缝、shadow、AO 与水坑反射；体积光束单独 march 并在命中距离前累积雾光；前景人物则用屏幕空间 2D SDF 画成黑色剪影。最终通过暗角、噪声和 gamma 得到接近黑白电影海报的构图。 在学习地图里，它是…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "用上一帧 buffer 做时间积累、反馈或稳定采样。"
+        "固定镜头复刻可以大胆使用专用 SDF 和 folding，不必做通用建模系统。",
+        "Hit(d,id,p) 比单纯距离更适合复杂场景，因为材质需要局部坐标和 ID。",
+        "体积光束单独 march，可以避免污染主场景法线、shadow 和 AO 逻辑。",
+        "前景剪影可以用 2D SDF 叠加，成本低且构图可控。"
       ],
       "prerequisites": [
         "能读懂主要函数边界",
@@ -121819,66 +121821,57 @@
         "识别哪些部分是可学习结构",
         "写一份改写边界说明"
       ],
-      "visual_category": "主分类/抽象与图案/分形",
+      "visual_category": "主分类/材质与物体/建筑_城市_室内",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/fBM_多层噪声",
+        "技术实现/几何生成/2D SDF 图形",
+        "技术实现/后处理/色调映射",
         "技术实现/程序信号/分形_空间折叠",
-        "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/运行能力/可完整预览",
-        "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/渲染与材质/路径追踪",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "程序噪声 topic"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           },
           {
-            "chapter": "foundation.hash-random-noise",
+            "chapter": "foundation.shaping-2d",
+            "score": 14,
+            "reason": "技术是 2D SDF/线段距离"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
             "score": 12,
-            "reason": "技术是程序信号"
+            "reason": "主分类是复杂对象/场景"
           },
           {
-            "chapter": "foundation.hash-random-noise",
+            "chapter": "composition.large-scene-organization",
             "score": 12,
-            "reason": "技术是程序信号"
+            "reason": "技术是路径追踪工程"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
+            "chapter": "composition.large-scene-organization",
             "score": 10,
-            "reason": "多 pass/反馈 topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
+            "reason": "文本强调完整场景组织"
           },
           {
             "chapter": "geometry.space-repetition-folding",
@@ -121887,20 +121880,30 @@
           },
           {
             "chapter": "geometry.space-repetition-folding",
-            "score": 8,
-            "reason": "重复几何 topic"
+            "score": 20,
+            "reason": "技术是分形/折叠"
           },
           {
-            "chapter": "geometry.space-repetition-folding",
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
             "score": 18,
-            "reason": "主分类是分形"
+            "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
           }
         ],
         "manual_reasons": [
           "电影场景复刻 cineshader",
           "scene/beam/puddle/lights/box/cap/cyl/fbm 组合黑白恐怖电影镜头，学习价值在 SDF 场景复刻与摄影化构图"
         ],
-        "summary_excerpt": "The Exorcist 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个电影海报复刻 shader。它用 3D SDF/raymarch 搭出街景、房屋、窗户、围栏、路灯和湿地面，用材质 ID 做局部条纹、砖缝、shadow、AO 与水坑反射；体积光束单独 march 并在命中距离前累积雾光；前景人物则用屏幕空间 2D SDF 画成黑色剪影。最终通过暗角、噪声和 gamma 得到接近黑白电影海报的构图。 在学习地图里，它是“复刻参考图如何拆模块”的案例。它说明 CineShader 不一定追求通用引擎结构，很多时候会为了固定画面专门设计几何、光束和前景遮罩。"
       }
     },
     {
@@ -125237,16 +125240,17 @@
       "sequence": 926,
       "id": "MltcDB",
       "name": "[SH18] Ink Drawing",
-      "zh_subtitle": "[SH18] Ink Drawing 是一个以程序几何为核心的...",
+      "zh_subtitle": "SDF 肖像转墨水画的 NPR shader",
       "author": "lnae",
       "source_url": "https://www.shadertoy.com/view/MltcDB",
       "document_path": "curation/deep-generated/shaders/MltcDB-_SH18_Ink_Drawing.md",
       "likes": 119,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
-        "patterns-geometry",
+        "postprocessing",
         "texture-media",
         "visual-composition"
       ],
@@ -125267,12 +125271,12 @@
       "difficulty": 3,
       "role": "core",
       "priority": 90,
-      "why_learn": "[SH18] Ink Drawing 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非…",
+      "why_learn": "一个 SDF 肖像转墨水画的 NPR shader。它用平滑球体、椭球、切割和重复扇区构建女性半身像，把头发、眉眼、睫毛等墨色区域通过 colorVariation 从距离函数内部带出来；渲染阶段用纸张 fbm、march 轮廓记录、噪声扰动、简化高光和阴影，把 3D 雕塑压成蓝黑墨线插画。 在学习地图里，它是“角色 SDF 与非真实感渲染结合”的案例。它…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "风格化插画、海报、笔触与非真实感渲染：学习如何用有限形状、线条、色板和后期构成明确风格。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "角色 SDF 可以用大量小 ellipsoid 平滑组合，而不是只靠一个复杂公式。",
+        "几何函数可以额外输出材质/墨色权重，服务后续 NPR。",
+        "头发、睫毛等细节适合用角度重复和噪声扰动生成。",
+        "march 过程中的局部距离趋势可以用来做轮廓线。"
       ],
       "prerequisites": [
         "能读懂主要函数边界",
@@ -125283,13 +125287,13 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/生物与角色/动物_怪物",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/fBM_多层噪声",
-        "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
@@ -125313,13 +125317,18 @@
           },
           {
             "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "material.pbr-brdf",
+            "score": 22,
+            "reason": "技术是 PBR/BRDF"
+          },
+          {
+            "chapter": "material.pbr-brdf",
+            "score": 18,
+            "reason": "文本强调 PBR/BRDF"
           },
           {
             "chapter": "geometry.sdf-primitives-composition",
@@ -125332,16 +125341,6 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "主分类是有机/半透明材质"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "文本强调半透明/SSS"
-          },
-          {
             "chapter": "composition.style-illustration",
             "score": 8,
             "reason": "构图风格 topic"
@@ -125352,16 +125351,21 @@
             "reason": "文本强调风格化"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
           }
         ],
         "manual_reasons": [
           "Ink Drawing NPR 雕像",
           "distScene、distEllipsoid、fbm2/fbm3、getShadow 和噪声线条把 SDF 人像转成墨线/雕塑式非真实感渲染"
         ],
-        "summary_excerpt": "[SH18] Ink Drawing 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个 SDF 肖像转墨水画的 NPR shader。它用平滑球体、椭球、切割和重复扇区构建女性半身像，把头发、眉眼、睫毛等墨色区域通过 colorVariation 从距离函数内部带出来；渲染阶段用纸张 fbm、march 轮廓记录、噪声扰动、简化高光和阴影，把 3D 雕塑压成蓝黑墨线插画。 在学习地图里，它是“角色 SDF 与非真实感渲染结合”的案例。它说明 NPR 不是只在最后加滤镜，几何阶段就可以为墨色、线条和风格做准备。"
       }
     },
     {

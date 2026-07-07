@@ -100,6 +100,7 @@
       "reviewed_visual_and_code_cell_restricted_music": 1,
       "reviewed_visual_and_code_chameleon_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_cheap_sdf_curvature": 1,
+      "reviewed_visual_and_code_cineshader_poster_sdf_spotlight_silhouette_deep": 1,
       "reviewed_visual_and_code_clickable_starfield_navigation": 1,
       "reviewed_visual_and_code_cloudy_tunnel_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_codegolf_dust_volume_deep": 1,
@@ -223,6 +224,7 @@
       "reviewed_visual_and_code_pc4k_timeline_madtracing_deep": 1,
       "reviewed_visual_and_code_perspective_font_atlas_code_wall_deep": 1,
       "reviewed_visual_and_code_pixelart_generator": 1,
+      "reviewed_visual_and_code_polar_box_motion_blur_eye_deep": 1,
       "reviewed_visual_and_code_polar_frieze_spiral_shortcode_deep": 1,
       "reviewed_visual_and_code_polar_space_lines_planet_horizon_deep": 1,
       "reviewed_visual_and_code_procedural_grid": 1,
@@ -251,6 +253,7 @@
       "reviewed_visual_and_code_refraction_raymarch": 1,
       "reviewed_visual_and_code_refractive_crystal_volume": 1,
       "reviewed_visual_and_code_repeated_fur_space_volume_deep": 1,
+      "reviewed_visual_and_code_repeated_smoothmin_organic_creature_deep": 1,
       "reviewed_visual_and_code_repelling_spheres_iq_restricted": 1,
       "reviewed_visual_and_code_reservoir_ao": 1,
       "reviewed_visual_and_code_restricted": 16,
@@ -269,6 +272,7 @@
       "reviewed_visual_and_code_sdf_font_morph_deep": 1,
       "reviewed_visual_and_code_sdf_geodesic": 1,
       "reviewed_visual_and_code_sdf_grass_taa": 1,
+      "reviewed_visual_and_code_sdf_portrait_ink_npr_deep": 1,
       "reviewed_visual_and_code_sdf_rabbit_character": 1,
       "reviewed_visual_and_code_sdf_refraction_internal_march_deep": 1,
       "reviewed_visual_and_code_sdf_texture_font_cc0": 1,
@@ -350,12 +354,12 @@
       "reviewed_visual_and_code_wind_waker_ocean_foam_pattern_deep": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
       "reviewed_visual_and_code_worley_snow_slope_moon_deep": 1,
-      "structured_draft_from_generated_card": 48
+      "structured_draft_from_generated_card": 44
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 922
+        "count": 926
       },
       {
         "id": "cc_by_nc_sa",
@@ -370,22 +374,22 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 537
+        "count": 540
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 763
+        "count": 762
       },
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 527
+        "count": 526
       },
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 182
+        "count": 183
       },
       {
         "id": "volumetric-clouds",
@@ -395,7 +399,7 @@
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 252
+        "count": 253
       },
       {
         "id": "lighting-materials",
@@ -410,7 +414,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 396
+        "count": 398
       },
       {
         "id": "multi-pass-feedback",
@@ -425,7 +429,7 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 415
+        "count": 414
       },
       {
         "id": "space-energy",
@@ -445,7 +449,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 765
+        "count": 762
       },
       {
         "id": "optimization-code-golf",

@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：已深读 74，结构化草稿 12，其他生成/未知 5
+- 整理质量：已深读 75，结构化草稿 11，其他生成/未知 5
 
 高频辅助技术：
 
@@ -79,13 +79,13 @@
 |---|---:|
 | 技术实现/几何生成/SDF_Raymarching | 91 |
 | 技术实现/运行能力/可完整预览 | 86 |
-| 技术实现/渲染与材质/法线_阴影_AO | 78 |
+| 技术实现/渲染与材质/法线_阴影_AO | 79 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 46 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 42 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 41 |
 | 技术实现/运行能力/依赖外部媒体 | 37 |
 | 技术实现/音视频与输入/纹理采样 | 34 |
-| 技术实现/程序信号/Hash_随机 | 29 |
-| 技术实现/渲染与材质/体积渲染 | 29 |
+| 技术实现/渲染与材质/体积渲染 | 30 |
+| 技术实现/程序信号/Hash_随机 | 28 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 22 |
 | 技术实现/音视频与输入/鼠标 | 20 |
 | 技术实现/后处理/色调映射 | 18 |
@@ -109,7 +109,7 @@
 
 ### 大型场景组织、材质 ID、模块化与镜头（12）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/运行能力/可完整预览、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/运行能力/可完整预览。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -3493,27 +3493,27 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 - 未见明确授权条款，先作为个人理解和技术索引资料保留。
 - 视觉依赖动画和鼠标旋转，静帧只能看到一个角度。
 
-### #788 Endless living creature / 以程序几何为核心的三维 shader
+### #788 Endless living creature / 极简有机体 raymarch shader
 
 - 原站：https://www.shadertoy.com/view/tljXWy
 - 深读：[doc](../../../deep-generated/shaders/tljXWy-Endless_living_creature.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_repeated_smoothmin_organic_creature_deep）
+- 技术标签：大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、分形_空间折叠、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Endless living creature 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 camera、geometry、look、mainImage、random 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个极简有机体 raymarch shader。它在 x 方向重复空间，通过 abs folding、双平面旋转和逐层缩小的 smoothmin 球体融合，生成无限延展的软组织结构；raymarch 用少量步数和 dither 命中，直接用剩余步数与总距离着色，形成颗粒化的白灰生物表面。 在学习地图里，它是“smoothmin 如何制造活体感”的案例。重点不是完整生物解剖，而是理解重复、折叠、旋转、融合和时间缓动如何让简单球体变成有机形体。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading。 - GLSL 行数：94 - GLSL 字节数：3054 - 主要函数名：camera, geometry, look, mainImage, random, raymarch, rot, sdSphere, smoothmin - bufferReads: 0 - textureSamples: 0 - loops: 3 - noiseMentions: 0 - raymarchMentions: 2 - sdfMentions: 2 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 camera、geometry、look、mainImage、random、raymarch 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+参数区定义了生物体的风格： count 是折叠/球体层数，range 控制每次 abs fold 后的偏移，radius 是初始球半径，blend 是 smoothmin 融合宽度，falloff 控制后续球体逐层缩小。 geometry(vec3 pos, float time) 是核心。它先把时间和 x 坐标混合： repeat 让 x 方向无限重复，pos.x+iTime 让结构沿横向流动。t 被 floor + smoothstep(fract) 处理后，运动不是完全线性，而是有分段停顿/缓动，像活体收缩。 循环从大到小折叠坐标并融合球体： abs(pos.x)-range*a 是一维镜像折叠，制造左右对称的连续器官节；xy 和 zy 两个平面旋转让球体链条扭曲成复杂有机轮廓；smoothmin 把每个球融合成软组织，而不是硬球串；a 逐层缩小，让结构从大块到细节自然递减。 raymarch 只有 20 步。它对每步距离加一点 dither： 命中条件是 dist < 0.001 * total，随总距离放宽，适合这种远近尺度变化的形体。返回值不是材质光照，而是 float(index)/float(count)，也就是“还剩多少步命中”。越快命中越亮，边缘和复杂区域因为步数变化产生颗粒/层次。 主函数可做时间多采样 motion blur： 当前默认 motion_frames=1，但结构已经预留。最后颜色按 raymarch 强度乘蓝灰，再根据 total 加暖色距离辉光：
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；SDF 基元、布尔组合与 Raymarching：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/Hash_随机
+有机体可以从重复球体和 smoothmin 开始，不必先设计完整骨架。；abs folding 加尺度递减能快速生成节肢、触手、珊瑚、肉质褶皱。；时间先分段再 smoothstep，可以制造有生命感的缓动。；用 raymarch 步数直接着色适合抽象体积/颗粒有机效果。；少量 dither 能打破光滑表面，让有机体更像颗粒组织。
 
 **学习动作**
 
@@ -3523,17 +3523,13 @@ Endless living creature 是一个以程序几何为核心的三维 shader。代�
 
 **对照阅读**
 
-#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#744 Flying Centipede / 单 pass 程序生物 shader、#566 Splitting DNA / 原子级 DNA 双螺旋 SDF shader、#451 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader
+#847 Shadering Chameleon V2.0 / 很完整的 SDF 角色小场景、#848 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#924 Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre...、#708 Mike / 高质量的 SDF 角色建模案例
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000133-tljXWy-Endless_living_creature/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 camera、geometry、look、mainImage、random、raymarch 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 没有真实法线、光照、阴影或材质，形体读数主要靠步数亮度。
+- 生物语义是抽象的，不能直接当成具体角色模型。
+- 默认 motion blur 只有 1 帧，动态拖影需要提高 motion_frames 并承担性能成本。
 
 ### #897 Neon Tunnel / 火焰、能量或发光体效果
 

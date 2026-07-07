@@ -8,70 +8,107 @@ source_url: https://www.shadertoy.com/view/ftGSDV
 local_folder: assets/love-top-1000/000121-ftGSDV-The_Exorcist
 thumbnail: assets/love-top-1000/000121-ftGSDV-The_Exorcist/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/ftGSDV-The_Exorcist.md
+deep_status: reviewed_visual_and_code_cineshader_poster_sdf_spotlight_silhouette_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：The Exorcist 主要归入 geometry-sdf-demo: 程序几何 / SDF 示例。
+这是对《The Exorcist》(1973) 经典电影海报的 shader 复刻：黑白街景中，一个戴帽子、拎公文包的人站在路灯和强烈窗光之间，建筑立面、百叶窗、围栏、柱子和湿地面都被压进高反差剪影。画面最重要的不是“角色建模”，而是电影海报的构图、体积光、湿地反射和黑色人物剪影。
 
-原始标签包括：3d, raymarching, bw, character, horror, movie, reproduction, cineshader。
+它的技术亮点是混合了两套绘制方式：背景街景是 SDF/raymarch 的 3D 场景，男人则是屏幕空间 2D SDF 剪影叠在最终画面上。作者为了性能做了大量专用化：所有主射线都会打到某处，所以主 march 没有复杂 max distance 逻辑；体积光束有单独的 march；窗户、围栏、砖柱和百叶窗通过轴向 folding 复用一套几何。
 
-原始描述线索：Recreating one of the movie posters from The Exorcist (1973). (Best viewed full-screen.)
+它适合放在“CineShader/海报复刻”章节。学习重点是如何把真实参考图拆成可控模块：建筑 SDF、局部材质 ID、体积光、雾、地面反射、2D 前景剪影和暗角。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它没有外部媒体依赖。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 medium。
+`map(vec3 p)` 返回 `Hit(d,id,p)`，不仅给距离，还给材质 ID 和局部坐标。世界坐标先经过 `toWorld` 旋转和平移，固定海报构图：
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation。
+```glsl
+p.yz *= mat2(.99875, .04998, -.04998, .99875);
+p.y += 1.2;
+p.xz -= vec2(2.1875, 17);
+p.xz *= mat2(.96891, .2474, -.2474, .96891);
+```
 
-- GLSL 行数：395
-- GLSL 字节数：10398
-- 主要函数名：`N`, `aof`, `beam`, `box`, `box2d`, `cap`, `cyl`, `fbm`, `h21`, `h31`, `lights`, `mainImage`, `max2`, `max3`, `n21`, `n31`, `puddle`, `rayDir`, `scene`, `shadow`, `smin`, `toWorld`, `tor`
+场景由一系列 SDF 组成：路灯用圆柱、圆环和球形组合；地面/台阶是 box 和半空间；围栏、柱子、柱顶和房屋立面通过 box、cap、smooth min 拼出；窗户部分用 90 度 fold 让同一套窗结构出现在两面墙上：
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 8
-- noiseMentions: 3
-- raymarchMentions: 2
-- sdfMentions: 9
-- lightingMentions: 5
-- derivativeMentions: 0
+```glsl
+q = p - vec3(7.5, 0, 42);
+if (q.x > q.z) {
+    q.xz = q.zx;
+    q.x += 3.;
+}
+```
 
-Pass 结构如下：
+`minH` 宏在发现更近距离时更新 `Hit`。材质 ID 后续进入 `lights`，不同 ID 使用不同亮度、砖缝/窗格模式和 specular 参数。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+主场景 march 在 `scene` 中完成。命中后用四面体差分 `N(p,d)` 求法线，再用 `lights` 做经验光照。`lights` 里按 `h.id` 处理材质：地面有砖缝和水坑逻辑，窗框/百叶窗有条纹，路灯有更强 specular，最后统一乘 shadow 与 AO：
+
+```glsl
+(.1 + .9 * shadow(p)) * mix(aof(p, n, .2), aof(p, n, 2.), .7)
+```
+
+湿地反射只对地面并且 `puddle(h.p)` 为真时启用。它把射线按命中法线反射，再 march 一次场景，把反射颜色淡淡叠回地面：
+
+```glsl
+if (h.id == 1 && puddle(h.p)) {
+    rd = reflect(rd, n);
+    ...
+    col += .005 + .9 * lights(p, rd, N(p, d), h);
+}
+```
+
+体积光束由 `beam(q)` 定义成一条盒状/截断光柱。它没有加入主 `map`，而是在专门循环里沿视线累积：
+
+```glsl
+float sdf = beam(q) + (h31(q) - .5) * .3;
+g += .5 / (.01 + pow(abs(sdf), 1. + 4. * S(-80., 125., q.z)));
+```
+
+噪声扰动让光束像雾里散射。累积只到主场景命中距离 `od`，避免光穿过前景物体。
+
+男人是 2D 前景剪影。`uv` 先移到人物位置，然后用一系列 `box2d`、圆形距离和旋转构造帽子、脸、领子、躯干、手、箱子、腿。变量 `man` 是一个二值 mask，最后在腿部以上把背景颜色乘黑：
+
+```glsl
+if (tuv.y > -.06) col *= man;
+```
+
+这让人物保持海报式剪影，不需要作为 3D SDF 参与场景 march。
 
 ## 重写简介
 
-The Exorcist 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个电影海报复刻 shader。它用 3D SDF/raymarch 搭出街景、房屋、窗户、围栏、路灯和湿地面，用材质 ID 做局部条纹、砖缝、shadow、AO 与水坑反射；体积光束单独 march 并在命中距离前累积雾光；前景人物则用屏幕空间 2D SDF 画成黑色剪影。最终通过暗角、噪声和 gamma 得到接近黑白电影海报的构图。
+
+在学习地图里，它是“复刻参考图如何拆模块”的案例。它说明 CineShader 不一定追求通用引擎结构，很多时候会为了固定画面专门设计几何、光束和前景遮罩。
+
+## 教学拆解
+
+建议按七步读：
+
+1. 先看参考画面，把它拆成建筑背景、强光束、湿地面、人物剪影四层。
+2. 再读 `toWorld` 和 `rayDir`，确认固定相机如何对齐海报构图。
+3. 再读 `map` 里的 `Hit id`，理解每类物体如何被材质 ID 区分。
+4. 再读窗户 folding，学习如何用一次几何复用左右墙面。
+5. 再读 `lights`、`shadow` 和 `aof`，理解黑白海报中的局部明暗。
+6. 再读 spotlight march，理解体积光为什么单独处理。
+7. 最后读 2D `man` mask，理解前景剪影为什么不必做成 3D。
+
+练习时可以先注释男人剪影，只看 3D 街景；再注释 spotlight，只看构图缺少光束后的变化；最后把 `puddle` 关掉，观察湿地反射对海报气氛的贡献。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
+- 固定镜头复刻可以大胆使用专用 SDF 和 folding，不必做通用建模系统。
+- `Hit(d,id,p)` 比单纯距离更适合复杂场景，因为材质需要局部坐标和 ID。
+- 体积光束单独 march，可以避免污染主场景法线、shadow 和 AO 逻辑。
+- 前景剪影可以用 2D SDF 叠加，成本低且构图可控。
+- 水坑反射可用一次简化二次 march 实现，不必做完整路径追踪。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000121-ftGSDV-The_Exorcist/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/ftGSDV-The_Exorcist.md`
-- Local folder: `assets/love-top-1000/000121-ftGSDV-The_Exorcist`
-- Thumbnail: `assets/love-top-1000/000121-ftGSDV-The_Exorcist/thumbnail.jpg`
+- 这是固定电影海报构图，镜头自由移动后很多几何会露馅。
+- 人物是 2D mask，不会被场景光照、遮挡或反射真实影响。
+- 体积光是经验累积，不是物理散射。
+- 代码经过 shader shrinker 处理，可读性比普通教学 shader 差一些。

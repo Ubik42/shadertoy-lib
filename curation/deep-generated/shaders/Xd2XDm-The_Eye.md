@@ -8,69 +8,105 @@ source_url: https://www.shadertoy.com/view/Xd2XDm
 local_folder: assets/love-top-1000/000127-Xd2XDm-The_Eye
 thumbnail: assets/love-top-1000/000127-Xd2XDm-The_Eye/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/Xd2XDm-The_Eye.md
+deep_status: reviewed_visual_and_code_polar_box_motion_blur_eye_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：The Eye 主要归入 creature-character: 生物 / 角色 / 有机体；postprocess-image: 后处理 / 图像滤镜。
+画面是一个复古迷幻的“眼睛/隧道”图案：中心黑洞被一圈圈放射状白色矩形围住，外围还有不断旋转和模糊的重复块。它不是写实眼球，也没有生物材质；“眼”的感觉来自极坐标圆环、径向分段、暗中心和运动模糊。
 
-原始标签包括：2d, blur, motion, polarcoordinates。
+这个 shader 的亮点是纯 2D 程序图案，但动态很强。它用极坐标把屏幕变成 `(angle, radius)`，再用 triangle wave 同时切角度和半径，得到一圈圈盒状/窗格状重复；随后做 20 次时间抖动采样形成 motion blur，再用 RGB 三通道稍微错位采样，得到复古色散。
 
-原始描述线索：Another interesting, trippy 2D effect, with a cool retro colorset.
+它适合放在“极坐标图案与时间采样模糊”章节，而不是写实眼睛或角色章节。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它没有外部媒体依赖。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+基础波形是 `tri(float x, float s)`：
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；postprocess: postprocess / screen filter。
+```glsl
+return (abs(fract(x / s) - 0.5) - 0.25) * s;
+```
 
-- GLSL 行数：73
-- GLSL 字节数：2054
-- 主要函数名：`blur`, `hash`, `hash2`, `mainImage`, `pix`, `pix2`, `tri`
+它把输入坐标折成三角波，适合做周期条纹。`pix(vec2 p, float t, float s)` 先根据时间更新种子，再把点转极坐标：
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 1
-- noiseMentions: 7
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+```glsl
+vec2 pol = vec2(atan(p.y, p.x), length(p));
+float id = floor(pol.y * 2.0 * scl);
+```
 
-Pass 结构如下：
+`id` 是径向 ring 编号。每个 ring 用 hash 决定角速度、角向重复数量和条纹厚度：
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+```glsl
+pol.x += t * (hash(id + s) * 2.0 - 1.0) * 0.4;
+float si = hash(id + s * 2.0);
+float rp = floor(hash(id + s * 4.0) * 5.0 + 4.0);
+```
+
+真正的图案距离由两个方向取最大值：角向 triangle wave 负责放射扇区，径向 triangle wave 负责圆环格线：
+
+```glsl
+v = (abs(tri(pol.x, pi2 / rp)) - si * 0.1) * pol.y;
+v = max(v, abs(tri(pol.y, 1.0 / scl)) - (1.0 - si) * 0.11);
+v = smoothstep(0.01, 0.0, v);
+```
+
+`* pol.y` 让角向线宽随半径变化，否则靠中心角度线会过密。`smoothstep` 把距离转成白色块。
+
+`pix2` 叠了三层：
+
+```glsl
+pix(p,t,s) - pix(p,t,s+8) + pix(p*0.1,t,s+80)*0.2
+```
+
+第一层是主图案，第二层做差挖掉一部分，第三层低频大结构让画面不只是一圈硬格子。
+
+`blur(vec2 p)` 是运动模糊。它循环 20 次，用 hash2 对时间做微小随机抖动：
+
+```glsl
+ite += pix2(p, globaltime * 3.0 + (hash2(p + float(i)) - 0.5).x * tc, 5.0);
+ite /= 20.0;
+```
+
+这不是屏幕后处理读取历史帧，而是在单帧内多次评估不同时间相位，近似 temporal blur。随后加一个随时间指数衰减的闪白脉冲：
+
+```glsl
+ite += exp(fract(globaltime * 0.25 * 6.0) * -40.0) * 2.0;
+```
+
+主函数还做了三件风格化：屏幕整体随机抖动；RGB 三通道从略微不同位置采样 `blur`，形成色差；最后用不同 gamma、径向衰减和 sRGB gamma 让中心亮块更像复古发光图案。
 
 ## 重写简介
 
-The Eye 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个极坐标重复盒子加时间采样模糊的 2D shader。它把屏幕坐标转成角度和半径，用 triangle wave 在角向和径向切出矩形环格；每个 ring 的旋转速度、重复数和宽度由 hash 决定；20 次时间抖动采样形成 motion blur，再加 RGB 位置错采、闪白脉冲和径向衰减，得到迷幻眼状 tunnel 图案。
+
+在学习地图里，它是“极坐标图案如何做动态”的案例。它说明强烈运动感不一定需要 3D，相位、ring id、hash 和时间多采样就足够。
+
+## 教学拆解
+
+建议按五步读：
+
+1. 先读 `tri`，理解周期三角波如何生成条纹。
+2. 再读 `pol = vec2(atan,length)`，理解眼状图案来自极坐标。
+3. 再读 `id = floor(radius*scl)`，理解每个圆环如何获得独立随机参数。
+4. 再读 `max(angular, radial)`，理解矩形/窗格是两组条纹交集。
+5. 最后读 `blur` 和 RGB 错位采样，理解运动模糊和复古色散。
+
+练习时可以把 `blur` 循环从 20 改成 1，只看清晰图案；再逐渐增加次数，观察运动模糊如何让硬边变成拖影。
 
 ## 可复用技巧
 
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
+- 极坐标适合制作眼睛、隧道、雷达、唱片、虫洞等径向图案。
+- ring id 加 hash 可以让每圈拥有独立速度和重复数。
+- `max(角向距离, 径向距离)` 能得到盒状环格，而不是单纯射线或圆环。
+- 单帧多次评估不同时间相位，可以近似 motion blur。
+- RGB 通道错位采样是低成本复古色散。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000127-Xd2XDm-The_Eye/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/Xd2XDm-The_Eye.md`
-- Local folder: `assets/love-top-1000/000127-Xd2XDm-The_Eye`
-- Thumbnail: `assets/love-top-1000/000127-Xd2XDm-The_Eye/thumbnail.jpg`
+- 它是 2D 图案，不是写实眼球材质或虹膜结构。
+- 20 次 blur 采样会提高成本，移动端需要降低次数。
+- 图案完全由 hash 控制，局部形状难以像手工设计那样精确。
+- 高亮脉冲和 gamma 很强，长时间观看可能显得闪烁。

@@ -50,13 +50,7 @@
 - Shader 内应用、小游戏、GUI 与文字系统：3 个。先读 #144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#375 E1M1 - Hangar / 用 GLSL 复刻 Doom E1M1 起始房间的 shader、#52 [SIG15] Mario World 1-1 / 完整的单 shader NES Mario 1-1 复刻，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 大型场景组织、材质 ID、模块化与镜头：3 个。先读 #280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - PBR、BRDF、粗糙度与金属度：1 个。先读 #699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- SDF 基元、布尔组合与 Raymarching：1 个。先读 #901 The Exorcist / 以程序几何为核心的三维 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
-
-### 下一批补写重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #901 The Exorcist / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | The Exorcist 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、… | [doc](../../../deep-generated/shaders/ftGSDV-The_Exorcist.md) |
+- SDF 基元、布尔组合与 Raymarching：1 个。先读 #901 The Exorcist / 电影海报复刻 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
 本章学习目标：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
 
@@ -66,7 +60,7 @@
 - 难度范围：4-5
 - 角色结构：封顶 9，参考 3
 - 预览能力：完整可预览 10，媒体缺失 1，视觉可预览 1
-- 整理质量：已深读 11，结构化草稿 1，其他生成/未知 0
+- 整理质量：已深读 12，结构化草稿 0，其他生成/未知 0
 
 高频辅助技术：
 
@@ -82,8 +76,8 @@
 | 技术实现/渲染与材质/法线_阴影_AO | 6 |
 | 技术实现/运行能力/依赖外部媒体 | 6 |
 | 技术实现/后处理/CRT_Glitch_扫描线 | 5 |
-| 技术实现/渲染与材质/体积渲染 | 4 |
-| 技术实现/程序信号/Hash_随机 | 3 |
+| 技术实现/渲染与材质/体积渲染 | 5 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 4 |
 
 ## 技术簇与合并阅读
 
@@ -304,7 +298,7 @@ Image pass 加 Sound pass。Image 代码用 cueINCLOUDS、cueFLYIN、cueFRONTOF�
 
 **对照阅读**
 
-#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#901 The Exorcist / 以程序几何为核心的三维 shader
+#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader
 
 **边界与注意**
 
@@ -538,27 +532,27 @@ intro 类 shader 应把视觉、logo 和声音一起分析，而不是只看静�
 - 本地截图偏暗，完整效果需要看时间轴和听声音。
 - 分类时应标为 demoscene intro / shader sound / bitmap logo。
 
-### #901 The Exorcist / 以程序几何为核心的三维 shader
+### #901 The Exorcist / 电影海报复刻 shader
 
 - 原站：https://www.shadertoy.com/view/ftGSDV
 - 深读：[doc](../../../deep-generated/shaders/ftGSDV-The_Exorcist.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：4 / 参考，优先级 90
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、fBM_多层噪声、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cineshader_poster_sdf_spotlight_silhouette_deep）
+- 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、2D SDF 图形、色调映射、分形_空间折叠、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-The Exorcist 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、procedural noise / fbm、fractal iteration / folding。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 N、aof、beam、box、box2d 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个电影海报复刻 shader。它用 3D SDF/raymarch 搭出街景、房屋、窗户、围栏、路灯和湿地面，用材质 ID 做局部条纹、砖缝、shadow、AO 与水坑反射；体积光束单独 march 并在命中距离前累积雾光；前景人物则用屏幕空间 2D SDF 画成黑色剪影。最终通过暗角、噪声和 gamma 得到接近黑白电影海报的构图。 在学习地图里，它是“复刻参考图如何拆模块”的案例。它说明 CineShader 不一定追求通用引擎结构，很多时候会为了固定画面专门设计几何、光束和前景遮罩。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation。 - GLSL 行数：395 - GLSL 字节数：10398 - 主要函数名：N, aof, beam, box, box2d, cap, cyl, fbm, h21, h31, lights, mainImage, max2, max3, n21, n31, puddle, rayDir, scene, shadow, smin, toWorld, tor - bufferReads: 0 - textureSamples: 0 - loops: 8 - noiseMentions: 3 - raymarchMentions: 2 - sdfMentions: 9 - lightingMentions: 5 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 N、aof、beam、box、b…
+map(vec3 p) 返回 Hit(d,id,p)，不仅给距离，还给材质 ID 和局部坐标。世界坐标先经过 toWorld 旋转和平移，固定海报构图： 场景由一系列 SDF 组成：路灯用圆柱、圆环和球形组合；地面/台阶是 box 和半空间；围栏、柱子、柱顶和房屋立面通过 box、cap、smooth min 拼出；窗户部分用 90 度 fold 让同一套窗结构出现在两面墙上： minH 宏在发现更近距离时更新 Hit。材质 ID 后续进入 lights，不同 ID 使用不同亮度、砖缝/窗格模式和 specular 参数。 主场景 march 在 scene 中完成。命中后用四面体差分 N(p,d) 求法线，再用 lights 做经验光照。lights 里按 h.id 处理材质：地面有砖缝和水坑逻辑，窗框/百叶窗有条纹，路灯有更强 specular，最后统一乘 shadow 与 AO： 湿地反射只对地面并且 puddle(h.p) 为真时启用。它把射线按命中法线反射，再 march 一次场景，把反射颜色淡淡叠回地面： 体积光束由 beam(q) 定义成一条盒状/截断光柱。它没有加入主 map，而是在专门循环里沿视线累积： 噪声扰动让光束像雾里散射。累积只到主场景命中距离 od，避免光穿过前景物体。 男人是 2D 前景剪影。uv 先移到人物位置，然后用一系列 box2d、圆形距离和旋转构造帽子、脸、领子、躯干、手、箱子、腿。变量 man 是一个二值 mask，最后在腿部以上把背景颜色乘黑： 这让人物保持海报式剪影，不需要作为 3D SDF 参与场景 march。
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用上一帧 buffer 做时间积累、反馈或稳定采样。
+固定镜头复刻可以大胆使用专用 SDF 和 folding，不必做通用建模系统。；Hit(d,id,p) 比单纯距离更适合复杂场景，因为材质需要局部坐标和 ID。；体积光束单独 march，可以避免污染主场景法线、shadow 和 AO 逻辑。；前景剪影可以用 2D SDF 叠加，成本低且构图可控。；水坑反射可用一次简化二次 march 实现，不必做完整路径追踪。
 
 **学习动作**
 
@@ -568,14 +562,10 @@ The Exorcist 是一个以程序几何为核心的三维 shader。代码结构属
 
 **对照阅读**
 
-#526 Terminator / 图像压缩和 FM 音乐合成组合 shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader
+#526 Terminator / 图像压缩和 FM 音乐合成组合 shader、#52 [SIG15] Mario World 1-1 / 完整的单 shader NES Mario 1-1 复刻、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000121-ftGSDV-The_Exorcist/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 N、aof、beam、box、box2d、cap 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/分形_空间折叠 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 这是固定电影海报构图，镜头自由移动后很多几何会露馅。
+- 人物是 2D mask，不会被场景光照、遮挡或反射真实影响。
+- 体积光是经验累积，不是物理散射。

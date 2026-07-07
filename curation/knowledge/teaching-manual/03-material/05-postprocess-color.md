@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：已深读 40，结构化草稿 3，其他生成/未知 4
+- 整理质量：已深读 41，结构化草稿 2，其他生成/未知 4
 
 高频辅助技术：
 
@@ -81,11 +81,11 @@
 | 技术实现/后处理/Blur_Gaussian_Bokeh | 28 |
 | 技术实现/运行能力/依赖外部媒体 | 28 |
 | 技术实现/音视频与输入/纹理采样 | 24 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 23 |
-| 技术实现/几何生成/SDF_Raymarching | 19 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 22 |
+| 技术实现/几何生成/SDF_Raymarching | 18 |
 | 技术实现/程序信号/Hash_随机 | 17 |
 | 技术实现/状态与模拟/多 Pass 管线 | 16 |
-| 技术实现/后处理/色散_RGB Shift | 13 |
+| 技术实现/后处理/色散_RGB Shift | 14 |
 | 技术实现/音视频与输入/视频输入 | 13 |
 | 技术实现/渲染与材质/法线_阴影_AO | 12 |
 | 技术实现/音视频与输入/鼠标 | 12 |
@@ -156,13 +156,13 @@
 
 ### Hash、随机、噪声与 fBM（3）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览、技术实现/程序信号/fBM_多层噪声。 本章目标仍然是：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/后处理/Blur_Gaussian_Bokeh。 本章目标仍然是：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #206 Noise blur / 沿噪声方向场做积分模糊的 2D shader | 3 | 核心 | 把标量噪声映射到角度即可得到连续方向场。；line integral blur 能制造流线、毛发、油画和风场痕迹。；每步更新采样坐标，而不是只沿固定方向采样，会得到弯曲轨迹。；偏… |
 | #862 liquid warp / 基于多层 domain warping 的液态抽象纹理 shader | 2 | 核心 | domain warping 的核心是用噪声结果偏移下一次噪声采样坐标。；多层 warp 场可以分别控制大尺度流向、中尺度卷曲和小尺度细节。；中间场 q/r/g 不只可用于坐标，… |
-| #842 The Eye / 图像后处理或屏幕滤镜效果 | 2 | 案例 | 用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；Bloom、景深、运动模糊、色调映射与风格化后期… |
+| #842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader | 2 | 案例 | 极坐标适合制作眼睛、隧道、雷达、唱片、虫洞等径向图案。；ring id 加 hash 可以让每圈拥有独立速度和重复数。；max(角向距离, 径向距离) 能得到盒状环格，而不是单纯… |
 
 ### 相机射线与解析几何求交（2）
 
@@ -223,7 +223,7 @@
 
 **对照阅读**
 
-#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#820 VCR distortion / 单 pass 老录像带劣化滤镜、#842 The Eye / 图像后处理或屏幕滤镜效果、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader
+#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#820 VCR distortion / 单 pass 老录像带劣化滤镜、#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader
 
 **边界与注意**
 
@@ -1490,7 +1490,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 **对照阅读**
 
-#995 Simpler dither godrays / 单 pass、无 buffer 的屏幕空间 god rays 示例、#842 The Eye / 图像后处理或屏幕滤镜效果、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#427 Motion Blur Visualization / 极简 motion blur 教学 shader
+#995 Simpler dither godrays / 单 pass、无 buffer 的屏幕空间 god rays 示例、#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#427 Motion Blur Visualization / 极简 motion blur 教学 shader
 
 **边界与注意**
 
@@ -1528,7 +1528,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 **对照阅读**
 
-#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...、#559 Three Pass DOF Example / 多 pass 景深示例、#842 The Eye / 图像后处理或屏幕滤镜效果、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader
+#782 Circle & Polygon Lens Flare / Circle & Polygon Lens Flare 是一个...、#559 Three Pass DOF Example / 多 pass 景深示例、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#628 Photoshop blends / GLSL 图层混合公式库
 
 **边界与注意**
 
@@ -1883,27 +1883,27 @@ domain warping 的核心是用噪声结果偏移下一次噪声采样坐标。�
 - Buffer A 里大量函数是实验残留，可读性和可复用性较弱。
 - 后处理非常重，150 次 blur 加 20 次径向采样成本高。
 
-### #842 The Eye / 图像后处理或屏幕滤镜效果
+### #842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader
 
 - 原站：https://www.shadertoy.com/view/Xd2XDm
 - 深读：[doc](../../../deep-generated/shaders/Xd2XDm-The_Eye.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 案例，优先级 87
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：Hash、随机、噪声与 fBM、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射、fBM_多层噪声、Hash_随机
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_polar_box_motion_blur_eye_deep）
+- 技术标签：Hash、随机、噪声与 fBM、2D 形状函数、mask 与抗锯齿、Blur_Gaussian_Bokeh、色散_RGB Shift、色调映射、Hash_随机、可完整预览、时间累积
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-The Eye 是一个图像后处理或屏幕滤镜效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、postprocess / screen filter。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 blur、hash、hash2、mainImage、pix 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个极坐标重复盒子加时间采样模糊的 2D shader。它把屏幕坐标转成角度和半径，用 triangle wave 在角向和径向切出矩形环格；每个 ring 的旋转速度、重复数和宽度由 hash 决定；20 次时间抖动采样形成 motion blur，再加 RGB 位置错采、闪白脉冲和径向衰减，得到迷幻眼状 tunnel 图案。 在学习地图里，它是“极坐标图案如何做动态”的案例。它说明强烈运动感不一定需要 3D，相位、ring id、hash 和时间多采样就足够。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；postprocess: postprocess / screen filter。 - GLSL 行数：73 - GLSL 字节数：2054 - 主要函数名：blur, hash, hash2, mainImage, pix, pix2, tri - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 7 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 blur、hash、hash2、mainImage、pix、pix2 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/Blur_Gaussian_Bokeh 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+基础波形是 tri(float x, float s)： 它把输入坐标折成三角波，适合做周期条纹。pix(vec2 p, float t, float s) 先根据时间更新种子，再把点转极坐标： id 是径向 ring 编号。每个 ring 用 hash 决定角速度、角向重复数量和条纹厚度： 真正的图案距离由两个方向取最大值：角向 triangle wave 负责放射扇区，径向 triangle wave 负责圆环格线： * pol.y 让角向线宽随半径变化，否则靠中心角度线会过密。smoothstep 把距离转成白色块。 pix2 叠了三层： 第一层是主图案，第二层做差挖掉一部分，第三层低频大结构让画面不只是一圈硬格子。 blur(vec2 p) 是运动模糊。它循环 20 次，用 hash2 对时间做微小随机抖动： 这不是屏幕后处理读取历史帧，而是在单帧内多次评估不同时间相位，近似 temporal blur。随后加一个随时间指数衰减的闪白脉冲： 主函数还做了三件风格化：屏幕整体随机抖动；RGB 三通道从略微不同位置采样 blur，形成色差；最后用不同 gamma、径向衰减和 sRGB gamma 让中心亮块更像复古发光图案。
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；Bloom、景深、运动模糊、色调映射与风格化后期：理解最终画面如何通过后处理获得摄影感、复古感或插画感。；技术实现/几何生成/SDF_Raymarching
+极坐标适合制作眼睛、隧道、雷达、唱片、虫洞等径向图案。；ring id 加 hash 可以让每圈拥有独立速度和重复数。；max(角向距离, 径向距离) 能得到盒状环格，而不是单纯射线或圆环。；单帧多次评估不同时间相位，可以近似 motion blur。；RGB 通道错位采样是低成本复古色散。
 
 **学习动作**
 
@@ -1913,17 +1913,13 @@ The Eye 是一个图像后处理或屏幕滤镜效果。代码结构属于 singl
 
 **对照阅读**
 
-#410 Bokeh Paralax / 程序化 2D bokeh 背景、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader
+#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#410 Bokeh Paralax / 程序化 2D bokeh 背景、#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#44 Hex Glitch / 复杂的六边形故障/干扰 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000127-Xd2XDm-The_Eye/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 blur、hash、hash2、mainImage、pix、pix2 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/Blur_Gaussian_Bokeh 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 它是 2D 图案，不是写实眼球材质或虹膜结构。
+- 20 次 blur 采样会提高成本，移动端需要降低次数。
+- 图案完全由 hash 控制，局部形状难以像手工设计那样精确。
 
 ### #109 Glitch transform / 物体驱动的 glitch 变形 shader
 
@@ -1993,7 +1989,7 @@ Bokeh 背景可用 cell 随机圆形 SDF 实现，不需要输入照片。；多
 
 **对照阅读**
 
-#842 The Eye / 图像后处理或屏幕滤镜效果、#580 Distorted TV / 电视故障后处理 shader、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#513 edge glow / 视频后处理边缘发光 shader
+#842 The Eye / 极坐标重复盒子加时间采样模糊的 2D shader、#580 Distorted TV / 电视故障后处理 shader、#206 Noise blur / 沿噪声方向场做积分模糊的 2D shader、#513 edge glow / 视频后处理边缘发光 shader
 
 **边界与注意**
 

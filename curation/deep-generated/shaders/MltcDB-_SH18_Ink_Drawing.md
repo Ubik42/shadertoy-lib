@@ -8,69 +8,105 @@ source_url: https://www.shadertoy.com/view/MltcDB
 local_folder: assets/love-top-1000/000119-MltcDB-_SH18_Ink_Drawing
 thumbnail: assets/love-top-1000/000119-MltcDB-_SH18_Ink_Drawing/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/MltcDB-_SH18_Ink_Drawing.md
+deep_status: reviewed_visual_and_code_sdf_portrait_ink_npr_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：[SH18] Ink Drawing 主要归入 abstract-pattern: 抽象图案 / 程序纹理；creature-character: 生物 / 角色 / 有机体。
+画面是一尊女性半身像，整体像蓝黑墨水画在浅色纸面上。面部、头发、眉眼、鼻梁和肩部都有清晰的雕塑结构，但最终不是写实 PBR，而是通过墨色块、轮廓线、纸张噪声和白色高光表现成 NPR ink drawing。背景也不是纯白，而是带轻微纤维/水渍感的纸面。
 
-原始标签包括：raymarching, npr, human, sh18, statue。
+这个 shader 的亮点是“先认真做 3D SDF 肖像，再把渲染风格压成墨线”。它用大量 ellipsoid/sphere/smoothmin 组合出头部、发髻、五官、脖子、肩部和胸像；`colorVariation` 在几何距离计算时顺便标记哪些区域应该更黑，例如头发、眉毛、眼睛、睫毛；渲染阶段再用 outline、shadow、specular 和 fbm 纸纹把形体转成插画。
 
-原始描述线索：My entry for the 2018 Shadertoy Competition :)
+它适合放在“SDF 角色肖像与 NPR 风格化”章节。学习重点是如何让几何细节、材质分类和最终风格互相配合。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它没有外部媒体依赖。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+`distScene(vec3 pos, out float colorVariation)` 是整幅画的核心。它返回场景距离，同时通过 `colorVariation` 累积墨色区域。开头整体绕 y/xz 缓慢旋转，让头像有轻微动态：
 
-主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading。
+```glsl
+pos.xz = rot(1.5 * sin(0.25 * iTime)) * pos.xz;
+pos.y += 0.35;
+colorVariation = 0.;
+```
 
-- GLSL 行数：356
-- GLSL 字节数：10778
-- 主要函数名：`distEllipsoid`, `distScene`, `fbm2`, `fbm3`, `getNormal`, `getShadow`, `hash2`, `hash3`, `mainImage`, `noise2`, `noise3`, `render`, `rot`, `smoothabs`, `smoothmax`, `smoothmin`
+脸部主形体从球开始，后脑和头发用另一个球 smoothmin 进去。头发先用球面角度生成噪声：
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 2
-- noiseMentions: 0
-- raymarchMentions: 1
-- sdfMentions: 0
-- lightingMentions: 15
-- derivativeMentions: 0
+```glsl
+float f = acos(p.z / 0.16);
+float angle = atan(p.y, p.x);
+float hair = -100. * (length(p) - 0.16)
+           - noise2(50. * vec2(angle + 0.01 * sin(50. * f), 0.25 * f));
+colorVariation += smoothstep(0.25, 0.75, hair);
+dist -= 0.002 * smoothstep(0., 1., 0.5 * hair);
+```
 
-Pass 结构如下：
+这一步不仅让头发变黑，还把距离轻微向内外扰动，产生毛发边缘。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+发髻/卷发部分使用极角分段。`div = 2*PI/18` 把角度分成 18 份，`c=floor(angle/div)` 得到段号，再把坐标折回一个扇区并旋转，最后用小球/管状距离生成一束束卷发：
+
+```glsl
+angle = mod(angle, div) - 0.5 * div;
+p.x = r * cos(angle);
+p.y = r * sin(angle);
+p.xy = abs(p.xy);
+float distHair = length(p.xy - vec2(...)) - 0.01 + att;
+```
+
+五官和身体是大量局部 SDF：鼻子用 `distEllipsoid`，眼眶用 smoothmax 从头部挖凹，眉骨和眉毛是旋转 ellipsoid，眼睛是小球和减法，嘴唇由几段 ellipsoid 和挖空组成，耳朵是 ellipsoid 加内部空洞，肩部和胸像是球/平滑体组合。
+
+`smoothmin/smoothmax/smoothabs` 是造型关键：`smoothmin` 让不同部件融合成雕塑；`smoothmax` 用来挖洞或切割，例如眼窝、耳洞、胸像截面；`smoothabs` 做左右对称但保留平滑中线。
+
+渲染阶段先生成纸色：
+
+```glsl
+vec3 col = 0.95 - 0.025 * vec3(smoothstep(0.6, 0.3, fbm2(75. * uv)));
+vec3 ink = vec3(0.15, 0.2, 0.3);
+```
+
+raymarch 命中后，如果 `colorVariation` 高，就把纸色混向墨色。轮廓线不是几何边缘检测后处理，而是在 march 过程中记录“距离开始变大但仍靠近表面”的最小值：
+
+```glsl
+if(dist > prevDist && dist < EPSOUT) {
+    outline = min(outline, dist);
+}
+```
+
+随后 `outline` 经过 fbm 扰动和平滑，混入墨色，形成手绘边缘。白色高光是一个简化 specular，经 fbm 打碎后混向白色；阴影由 `getShadow` sphere trace 到 light，结果同样经过噪声平滑后压成墨色。
 
 ## 重写简介
 
-[SH18] Ink Drawing 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个 SDF 肖像转墨水画的 NPR shader。它用平滑球体、椭球、切割和重复扇区构建女性半身像，把头发、眉眼、睫毛等墨色区域通过 `colorVariation` 从距离函数内部带出来；渲染阶段用纸张 fbm、march 轮廓记录、噪声扰动、简化高光和阴影，把 3D 雕塑压成蓝黑墨线插画。
+
+在学习地图里，它是“角色 SDF 与非真实感渲染结合”的案例。它说明 NPR 不是只在最后加滤镜，几何阶段就可以为墨色、线条和风格做准备。
+
+## 教学拆解
+
+建议按七步读：
+
+1. 先读 `distScene` 的大形体顺序：头、头发、鼻子、脖子、肩、五官。
+2. 再读 `colorVariation`，理解哪些几何局部会被标记成墨色。
+3. 再读头发的角度分段，学习如何用极角重复做卷发。
+4. 再读 `smoothmin/smoothmax`，区分融合和挖空。
+5. 再读 raymarch 中的 `outline` 记录，理解轮廓线不是简单 Sobel。
+6. 再读纸张 `fbm2`、高光和 shadow，理解 NPR 明暗如何被噪声打散。
+7. 最后把 `col = 0.75 * vec3(s/STEPS)` 之类调试思路打开，观察几何和风格的关系。
+
+练习时可以先把 `colorVariation` 固定为 0，只看白色雕塑；再只保留眼眉部分的 variation，观察局部墨色如何改变角色神态。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
+- 角色 SDF 可以用大量小 ellipsoid 平滑组合，而不是只靠一个复杂公式。
+- 几何函数可以额外输出材质/墨色权重，服务后续 NPR。
+- 头发、睫毛等细节适合用角度重复和噪声扰动生成。
+- march 过程中的局部距离趋势可以用来做轮廓线。
+- 纸张纹理、阴影和高光都应带一点噪声，才像手绘而不是硬 CG。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000119-MltcDB-_SH18_Ink_Drawing/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/MltcDB-_SH18_Ink_Drawing.md`
-- Local folder: `assets/love-top-1000/000119-MltcDB-_SH18_Ink_Drawing`
-- Thumbnail: `assets/love-top-1000/000119-MltcDB-_SH18_Ink_Drawing/thumbnail.jpg`
+- 肖像由手工 SDF 参数堆叠，换脸或重用需要大量调参。
+- 轮廓线依赖 raymarch 距离行为，不如几何边/曲率线稳定可控。
+- 没有真实笔触方向场，墨线主要来自轮廓和材质块。
+- 单 pass 完成所有内容，高分辨率下复杂 SDF 和 shadow 会有成本。

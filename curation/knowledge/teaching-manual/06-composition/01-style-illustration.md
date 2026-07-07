@@ -48,7 +48,7 @@
 
 - 2D 形状函数、mask 与抗锯齿：20 个。先读 #465 Painting with Code Demo / 纯 2D 程序绘画 demo、#217 Power (Chainsaw Man) / 用 2D SDF 分层绘制的 Power 角色肖像 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 地形、山谷、沙漠与自然场景：4 个。先读 #763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#851 Ohanami Stipple / 程序化自然地形或植被场景、#308 Giant Ventifacts Of Calientis V / 一幅程序化科幻沙漠插画，比较它们的几何入口、材质项、pass 分工和性能取舍。
-- SDF 基元、布尔组合与 Raymarching：4 个。先读 #169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#780 deadly_halftones / 以程序几何为核心的三维 shader、#926 [SH18] Ink Drawing / [SH18] Ink Drawing 是一个以程序几何为核心的...，比较它们的几何入口、材质项、pass 分工和性能取舍。
+- SDF 基元、布尔组合与 Raymarching：4 个。先读 #169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#780 deadly_halftones / 以程序几何为核心的三维 shader、#926 [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Bloom、景深、运动模糊、色调映射与风格化后期：3 个。先读 #957 80's raymarching / 经典 synthwave 网格日落 raymarch shader、#124 Noise Contour / 多 pass 非真实感轮廓渲染、#45 notebook drawings / 视频到手绘笔记本风格的后处理 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 多 Pass 管线、反馈 Buffer 与时间累积：2 个。先读 #961 Paper-cut Light Box / 多层纸雕灯箱森林的 shader 工程案例、#452 Waterfall - Procedural GFX / 用 SDF 和渐进采样重现 Escher《Waterfall》...，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
@@ -58,10 +58,10 @@
 |---|---|---|---|
 | #868 Cube Circle Sketch / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Cube Circle Sketch 是一个以程序几何为核心的三维 shader。代码结构属于 image + common，主要技术线索包括 SDF / distance field、procedural noise / fbm、fra… | [doc](../../../deep-generated/shaders/3dtBWX-Cube_Circle_Sketch.md) |
 | #851 Ohanami Stipple / 程序化自然地形或植被场景 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Ohanami Stipple 是一个程序化自然地形或植被场景。代码结构属于 buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、proced… | [doc](../../../deep-generated/shaders/4tVcWR-Ohanami_Stipple.md) |
-| #926 [SH18] Ink Drawing / [SH18] Ink Drawing 是一个以程序几何为核心的... | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | [SH18] Ink Drawing 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural nois… | [doc](../../../deep-generated/shaders/MltcDB-_SH18_Ink_Drawing.md) |
 | #45 notebook drawings / 视频到手绘笔记本风格的后处理 shader | 生成记录，待确认深度（reviewed_code_render_input_limited） | 一个视频到手绘笔记本风格的后处理 shader。它从 webcam/video 中采样颜色和亮度梯度，在多个方向上累积边缘线条，再叠加随机半调、纸张网格和暗角，让输入画面像画在方格纸上的铅笔/手绘图。当前本地样本缺少真实视频输入，只能确认… | [doc](../../../deep-generated/shaders/XtVGD1-notebook_drawings.md) |
 | #784 Brush Experiment 2 / 以程序几何为核心的三维 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Brush Experiment 2 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 SDF / distance field、procedural noise / fbm、… | [doc](../../../deep-generated/shaders/lt23D3-Brush_Experiment_2.md) |
 | #990 [twitch] Ink & Silver / [twitch] Ink & Silver 是一个以程序几何为... | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | [twitch] Ink & Silver 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / m… | [doc](../../../deep-generated/shaders/wsB3Rz-_twitch_Ink_Silver.md) |
+| #947 Windows 95 / 程序化水体或海面效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Windows 95 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效… | [doc](../../../deep-generated/shaders/XstXR2-Windows_95.md) |
 
 本章学习目标：学习如何用有限形状、线条、色板和后期构成明确风格。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：已深读 31，结构化草稿 6，其他生成/未知 1
+- 整理质量：已深读 32，结构化草稿 5，其他生成/未知 1
 
 高频辅助技术：
 
@@ -80,7 +80,7 @@
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 30 |
 | 技术实现/几何生成/SDF_Raymarching | 30 |
 | 技术实现/运行能力/可完整预览 | 30 |
-| 技术实现/程序信号/Hash_随机 | 22 |
+| 技术实现/程序信号/Hash_随机 | 21 |
 | 技术实现/运行能力/依赖外部媒体 | 17 |
 | 技术实现/音视频与输入/纹理采样 | 14 |
 | 技术实现/渲染与材质/法线_阴影_AO | 13 |
@@ -120,13 +120,13 @@
 
 ### SDF 基元、布尔组合与 Raymarching（4）
 
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习如何用有限形状、线条、色板和后期构成明确风格。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：学习如何用有限形状、线条、色板和后期构成明确风格。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader | 3 | 核心 | 手绘排线可以从屏幕空间正弦条纹开始，再用光照亮度控制阈值。；raymarch 中检测“接近后远离”的距离变化，可以得到廉价轮廓线。；时间量化加微小坐标抖动，能让静态图形带手绘动画… |
 | #780 deadly_halftones / 以程序几何为核心的三维 shader | 5 | 参考 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；把最终调色、暗角、bloom、gamma 等放… |
-| #926 [SH18] Ink Drawing / [SH18] Ink Drawing 是一个以程序几何为核心的... | 3 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；风格化插画、海报、笔触与非真实感渲染：学习如何… |
+| #926 [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader | 3 | 核心 | 角色 SDF 可以用大量小 ellipsoid 平滑组合，而不是只靠一个复杂公式。；几何函数可以额外输出材质/墨色权重，服务后续 NPR。；头发、睫毛等细节适合用角度重复和噪声扰… |
 | #990 [twitch] Ink & Silver / [twitch] Ink & Silver 是一个以程序几何为... | 2 | 案例 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；风格化插画、海报、笔触与非真实感渲染：学习如何用有限形状、线条、色板和后期构成明确风格。；技术实现/几何生成/… |
 
 ### Bloom、景深、运动模糊、色调映射与风格化后期（3）
@@ -875,7 +875,7 @@ Cube Circle Sketch 是一个以程序几何为核心的三维 shader。代码结
 
 **对照阅读**
 
-#780 deadly_halftones / 以程序几何为核心的三维 shader、#926 [SH18] Ink Drawing / [SH18] Ink Drawing 是一个以程序几何为核心的...、#784 Brush Experiment 2 / 以程序几何为核心的三维 shader、#851 Ohanami Stipple / 程序化自然地形或植被场景
+#780 deadly_halftones / 以程序几何为核心的三维 shader、#926 [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader、#784 Brush Experiment 2 / 以程序几何为核心的三维 shader、#851 Ohanami Stipple / 程序化自然地形或植被场景
 
 **边界与注意**
 
@@ -887,27 +887,27 @@ Cube Circle Sketch 是一个以程序几何为核心的三维 shader。代码结
 
 补写时先打开本地 GLSL 和预览结果，重点 核对 distLine、fbm、hash21、lBox、lBoxHV、line 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/后处理/Bloom_Glow、技术实现/后处理/色调映射 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
-### #926 [SH18] Ink Drawing / [SH18] Ink Drawing 是一个以程序几何为核心的...
+### #926 [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader
 
 - 原站：https://www.shadertoy.com/view/MltcDB
 - 深读：[doc](../../../deep-generated/shaders/MltcDB-_SH18_Ink_Drawing.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_portrait_ink_npr_deep）
+- 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、SDF_Raymarching、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、PBR_BRDF
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-[SH18] Ink Drawing 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、procedural noise / fbm、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 distEllipsoid、distScene、fbm2、fbm3、getNormal 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个 SDF 肖像转墨水画的 NPR shader。它用平滑球体、椭球、切割和重复扇区构建女性半身像，把头发、眉眼、睫毛等墨色区域通过 colorVariation 从距离函数内部带出来；渲染阶段用纸张 fbm、march 轮廓记录、噪声扰动、简化高光和阴影，把 3D 雕塑压成蓝黑墨线插画。 在学习地图里，它是“角色 SDF 与非真实感渲染结合”的案例。它说明 NPR 不是只在最后加滤镜，几何阶段就可以为墨色、线条和风格做准备。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading。 - GLSL 行数：356 - GLSL 字节数：10778 - 主要函数名：distEllipsoid, distScene, fbm2, fbm3, getNormal, getShadow, hash2, hash3, mainImage, noise2, noise3, render, rot, smoothabs, smoothmax, smoothmin - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 1 - sdfMentions: 0 - lightingMentions: 15 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 distEllipsoid、distScene、fbm2、fbm3、getNormal、getShadow 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判…
+distScene(vec3 pos, out float colorVariation) 是整幅画的核心。它返回场景距离，同时通过 colorVariation 累积墨色区域。开头整体绕 y/xz 缓慢旋转，让头像有轻微动态： 脸部主形体从球开始，后脑和头发用另一个球 smoothmin 进去。头发先用球面角度生成噪声： 这一步不仅让头发变黑，还把距离轻微向内外扰动，产生毛发边缘。 发髻/卷发部分使用极角分段。div = 2*PI/18 把角度分成 18 份，c=floor(angle/div) 得到段号，再把坐标折回一个扇区并旋转，最后用小球/管状距离生成一束束卷发： 五官和身体是大量局部 SDF：鼻子用 distEllipsoid，眼眶用 smoothmax 从头部挖凹，眉骨和眉毛是旋转 ellipsoid，眼睛是小球和减法，嘴唇由几段 ellipsoid 和挖空组成，耳朵是 ellipsoid 加内部空洞，肩部和胸像是球/平滑体组合。 smoothmin/smoothmax/smoothabs 是造型关键：smoothmin 让不同部件融合成雕塑；smoothmax 用来挖洞或切割，例如眼窝、耳洞、胸像截面；smoothabs 做左右对称但保留平滑中线。 渲染阶段先生成纸色： raymarch 命中后，如果 colorVariation 高，就把纸色混向墨色。轮廓线不是几何边缘检测后处理，而是在 march 过程中记录“距离开始变大但仍靠近表面”的最小值： 随后 outline 经过 fbm 扰动和平滑，混入墨色，形成手绘边缘。白色高光是一个简化 specular，经 fbm 打碎后混向白色；阴影由 get…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；风格化插画、海报、笔触与非真实感渲染：学习如何用有限形状、线条、色板和后期构成明确风格。；技术实现/几何生成/SDF_Raymarching
+角色 SDF 可以用大量小 ellipsoid 平滑组合，而不是只靠一个复杂公式。；几何函数可以额外输出材质/墨色权重，服务后续 NPR。；头发、睫毛等细节适合用角度重复和噪声扰动生成。；march 过程中的局部距离趋势可以用来做轮廓线。；纸张纹理、阴影和高光都应带一点噪声，才像手绘而不是硬 CG。
 
 **学习动作**
 
@@ -917,17 +917,13 @@ Cube Circle Sketch 是一个以程序几何为核心的三维 shader。代码结
 
 **对照阅读**
 
-#868 Cube Circle Sketch / 以程序几何为核心的三维 shader、#851 Ohanami Stipple / 程序化自然地形或植被场景、#990 [twitch] Ink & Silver / [twitch] Ink & Silver 是一个以程序几何为...、#784 Brush Experiment 2 / 以程序几何为核心的三维 shader
+#868 Cube Circle Sketch / 以程序几何为核心的三维 shader、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#124 Noise Contour / 多 pass 非真实感轮廓渲染、#262 another synthwave sunset thing / 程序化 synthwave 日落 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000119-MltcDB-_SH18_Ink_Drawing/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 distEllipsoid、distScene、fbm2、fbm3、getNormal、getShadow 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 肖像由手工 SDF 参数堆叠，换脸或重用需要大量调参。
+- 轮廓线依赖 raymarch 距离行为，不如几何边/曲率线稳定可控。
+- 没有真实笔触方向场，墨线主要来自轮廓和材质块。
 
 ### #40 Coastal Landscape / 完全程序绘制的梵高风海岸景观 shader
 
@@ -1534,7 +1530,7 @@ Seigaiha Mandala 是一个太空、星云或天体视觉效果。代码结构属
 
 **对照阅读**
 
-#926 [SH18] Ink Drawing / [SH18] Ink Drawing 是一个以程序几何为核心的...、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#780 deadly_halftones / 以程序几何为核心的三维 shader、#868 Cube Circle Sketch / 以程序几何为核心的三维 shader
+#926 [SH18] Ink Drawing / SDF 肖像转墨水画的 NPR shader、#169 Hand-drawn Sketch / 把简单 SDF 静物渲染成铅笔素描的 shader、#780 deadly_halftones / 以程序几何为核心的三维 shader、#868 Cube Circle Sketch / 以程序几何为核心的三维 shader
 
 **边界与注意**
 

@@ -8,68 +8,115 @@ source_url: https://www.shadertoy.com/view/tljXWy
 local_folder: assets/love-top-1000/000133-tljXWy-Endless_living_creature
 thumbnail: assets/love-top-1000/000133-tljXWy-Endless_living_creature/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/tljXWy-Endless_living_creature.md
+deep_status: reviewed_visual_and_code_repeated_smoothmin_organic_creature_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Endless living creature 主要归入 creature-character: 生物 / 角色 / 有机体。
+画面像一条横向延展的奇异有机生命体：由很多半透明、柔软、球泡状结构平滑融合而成，中间有眼状空洞或口器，边缘带颗粒感，背景全黑。它不像传统角色，也不像明确的动物，而是“可无限延展的有机体/组织/生物表面”。
 
-原始标签包括：creature。
+这个 shader 的亮点是代码很短，却把“无限、活体、柔软”三件事都做出来了。它只用球体 SDF、abs folding、坐标重复、旋转和 smoothmin，把一串缩小的球状结构不断折叠融合；raymarch 命中后没有复杂光照，而是用剩余步数和总距离直接生成发白的颗粒体积感。
 
-原始描述线索：Weird endless living creature
+它适合放在“有机形体与 smooth min 重复”章节。它是理解小型生物/黏液/珊瑚/组织状 SDF 的好样本。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它没有外部媒体依赖。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+参数区定义了生物体的风格：
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading。
+```glsl
+const int count = 15;
+const float balance = 1.5;
+const float range = 1.4;
+const float radius = .6;
+const float blend = .3;
+const float falloff = 1.2;
+```
 
-- GLSL 行数：94
-- GLSL 字节数：3054
-- 主要函数名：`camera`, `geometry`, `look`, `mainImage`, `random`, `raymarch`, `rot`, `sdSphere`, `smoothmin`
+`count` 是折叠/球体层数，`range` 控制每次 abs fold 后的偏移，`radius` 是初始球半径，`blend` 是 smoothmin 融合宽度，`falloff` 控制后续球体逐层缩小。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 3
-- noiseMentions: 0
-- raymarchMentions: 2
-- sdfMentions: 2
-- lightingMentions: 0
-- derivativeMentions: 0
+`geometry(vec3 pos, float time)` 是核心。它先把时间和 x 坐标混合：
 
-Pass 结构如下：
+```glsl
+float t = time * .5 + pos.x / 30.;
+t = floor(t) + smoothstep(0.0, .9, pow(fract(t), 2.));
+pos.x = repeat(pos.x + iTime, 5.);
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+`repeat` 让 x 方向无限重复，`pos.x+iTime` 让结构沿横向流动。`t` 被 `floor + smoothstep(fract)` 处理后，运动不是完全线性，而是有分段停顿/缓动，像活体收缩。
+
+循环从大到小折叠坐标并融合球体：
+
+```glsl
+for (int i = count; i > 0; --i) {
+    pos.x = abs(pos.x) - range * a;
+    pos.xy *= rot(cos(t) * balance / a + a * 2.);
+    pos.zy *= rot(sin(t) * balance / a + a * 2.);
+    scene = smoothmin(scene, sdSphere(pos, radius * a), blend * a);
+    a /= falloff;
+}
+```
+
+`abs(pos.x)-range*a` 是一维镜像折叠，制造左右对称的连续器官节；xy 和 zy 两个平面旋转让球体链条扭曲成复杂有机轮廓；`smoothmin` 把每个球融合成软组织，而不是硬球串；`a` 逐层缩小，让结构从大块到细节自然递减。
+
+`raymarch` 只有 20 步。它对每步距离加一点 dither：
+
+```glsl
+float dither = random(ray.xy + fract(time));
+dist *= 0.9 + 0.1 * dither;
+```
+
+命中条件是 `dist < 0.001 * total`，随总距离放宽，适合这种远近尺度变化的形体。返回值不是材质光照，而是 `float(index)/float(count)`，也就是“还剩多少步命中”。越快命中越亮，边缘和复杂区域因为步数变化产生颗粒/层次。
+
+主函数可做时间多采样 motion blur：
+
+```glsl
+const float motion_frames = 1.;
+for (float index = motion_frames; index > 0.; --index) {
+    float time = iTime * speed + (dither + index) / 10. / motion_frames;
+    fragColor += vec4(raymarch(...)) / motion_frames;
+}
+```
+
+当前默认 `motion_frames=1`，但结构已经预留。最后颜色按 raymarch 强度乘蓝灰，再根据 `total` 加暖色距离辉光：
+
+```glsl
+fragColor.rgb *= vec3(.7,.8,.9);
+float d = smoothstep(7.,0.,total);
+fragColor.rgb += vec3(0.8,.6,.5) * d;
+```
 
 ## 重写简介
 
-Endless living creature 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个极简有机体 raymarch shader。它在 x 方向重复空间，通过 abs folding、双平面旋转和逐层缩小的 smoothmin 球体融合，生成无限延展的软组织结构；raymarch 用少量步数和 dither 命中，直接用剩余步数与总距离着色，形成颗粒化的白灰生物表面。
+
+在学习地图里，它是“smoothmin 如何制造活体感”的案例。重点不是完整生物解剖，而是理解重复、折叠、旋转、融合和时间缓动如何让简单球体变成有机形体。
+
+## 教学拆解
+
+建议按五步读：
+
+1. 先读 `repeat(pos.x+iTime,5)`，理解无限横向延展。
+2. 再读 `abs(pos.x)-range*a`，理解镜像折叠如何制造节状重复。
+3. 再读两个 `rot`，观察时间如何扭动组织。
+4. 再读 `smoothmin(scene, sdSphere(...), blend*a)`，理解软融合体积。
+5. 最后读 `raymarch` 返回步数比例，理解它为什么不用传统 diffuse 也能成像。
+
+练习时可以把 `count` 改成 3，只看大结构；再逐渐加到 15。也可以把 `blend` 改小，比较软组织和硬球串的差别。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
+- 有机体可以从重复球体和 smoothmin 开始，不必先设计完整骨架。
+- `abs` folding 加尺度递减能快速生成节肢、触手、珊瑚、肉质褶皱。
+- 时间先分段再 smoothstep，可以制造有生命感的缓动。
+- 用 raymarch 步数直接着色适合抽象体积/颗粒有机效果。
+- 少量 dither 能打破光滑表面，让有机体更像颗粒组织。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000133-tljXWy-Endless_living_creature/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/tljXWy-Endless_living_creature.md`
-- Local folder: `assets/love-top-1000/000133-tljXWy-Endless_living_creature`
-- Thumbnail: `assets/love-top-1000/000133-tljXWy-Endless_living_creature/thumbnail.jpg`
+- 没有真实法线、光照、阴影或材质，形体读数主要靠步数亮度。
+- 生物语义是抽象的，不能直接当成具体角色模型。
+- 默认 motion blur 只有 1 帧，动态拖影需要提高 `motion_frames` 并承担性能成本。
+- 只有 20 步 raymarch，复杂区域可能有颗粒和漏采样。
