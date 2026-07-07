@@ -91,7 +91,7 @@
 | 872 | Seigaiha Mandala / 太空、星云或天体视觉效果 | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 88 | [doc](../../deep-generated/shaders/WdtGWf-Seigaiha_Mandala.md) |
 | 990 | [twitch] Ink & Silver / [twitch] Ink & Silver 是一个以程序几何为... | 风格化插画、海报、笔触与非真实感渲染 | 2 | case-study | 85 | [doc](../../deep-generated/shaders/wsB3Rz-_twitch_Ink_Silver.md) |
 | 947 | Windows 95 / 程序化水体或海面效果 | 风格化插画、海报、笔触与非真实感渲染 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/XstXR2-Windows_95.md) |
-| 987 | Just snow / 程序化水体或海面效果 | 风格化插画、海报、笔触与非真实感渲染 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/ldsGDn-Just_snow.md) |
+| 987 | Just snow / 纯程序多层视差降雪 shader | 风格化插画、海报、笔触与非真实感渲染 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/ldsGDn-Just_snow.md) |
 
 ## 6.2 大型场景组织、材质 ID、模块化与镜头
 

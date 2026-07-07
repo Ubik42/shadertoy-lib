@@ -852,7 +852,7 @@
 | 846 | Mandelbulb - derivative / 经典 Mandelbulb 分形 distance estim... | 空间重复、镜像、折叠与分形距离估计 | 5 | reference | 96 | [doc](../../deep-generated/shaders/ltfSWn-Mandelbulb_-_derivative.md) |
 | 847 | Shadering Chameleon V2.0 / 很完整的 SDF 角色小场景 | SDF 基元、布尔组合与 Raymarching | 5 | reference | 94 | [doc](../../deep-generated/shaders/Msc3z8-Shadering_Chameleon_V2.0.md) |
 | 848 | Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景 | SDF 基元、布尔组合与 Raymarching | 5 | reference | 95 | [doc](../../deep-generated/shaders/4dtGWM-Arlo.md) |
-| 849 | A river / 程序化水体或海面效果 | 水体与海面 | 2 | core | 88 | [doc](../../deep-generated/shaders/MsSGWK-A_river.md) |
+| 849 | A river / 短小的 3D 高度场河流 shader | 水体与海面 | 2 | core | 88 | [doc](../../deep-generated/shaders/MsSGWK-A_river.md) |
 | 850 | Noise animation - Watery / 域旋转 ridged fbm 动画 shader | 水体与海面 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/MssSRS-Noise_animation_-_Watery.md) |
 | 851 | Ohanami Stipple / 程序化自然地形或植被场景 | 风格化插画、海报、笔触与非真实感渲染 | 3 | core | 90 | [doc](../../deep-generated/shaders/4tVcWR-Ohanami_Stipple.md) |
 | 852 | Glow City / 火焰、能量或发光体效果 | 大型场景组织、材质 ID、模块化与镜头 | 3 | core | 89 | [doc](../../deep-generated/shaders/XlsyWB-Glow_City.md) |
@@ -908,7 +908,7 @@
 | 902 | Microraymarcher (156 chars) / code-golf 版微型 raymarcher | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 2 | case-study | 87 | [doc](../../deep-generated/shaders/DlBcz1-Microraymarcher_156_chars_.md) |
 | 903 | Digital Rain / 最小 Matrix 数字雨 shader | Shader 内应用、小游戏、GUI 与文字系统 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/ldccW4-Digital_Rain.md) |
 | 904 | Re-entry / 单 pass 的重返大气体积火球 | 火焰、极光、闪电、等离子与能量线 | 4 | core | 92 | [doc](../../deep-generated/shaders/4dGyRh-Re-entry.md) |
-| 905 | Water / 程序化水体或海面效果 | 水体与海面 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/4slGRM-Water.md) |
+| 905 | Water / 2D 水波折射 shader | 水体与海面 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/4slGRM-Water.md) |
 | 906 | Voronoi - smooth / smooth Voronoi 教学 shader | Hash、随机、噪声与 fBM | 1 | tutorial | 94 | [doc](../../deep-generated/shaders/ldB3zc-Voronoi_-_smooth.md) |
 | 907 | Wind Waker Ocean / Wind Waker 风格的程序海面 shader | 水体与海面 | 2 | core | 91 | [doc](../../deep-generated/shaders/ltfGD7-Wind_Waker_Ocean.md) |
 | 908 | Ancient Temple / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/4lX3Rj-Ancient_Temple.md) |
@@ -947,7 +947,7 @@
 | 941 | oklab - optimized color mix / OKLab 感知混色优化演示 | Bloom、景深、运动模糊、色调映射与风格化后期 | 1 | tutorial | 94 | [doc](../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
 | 942 | Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例 | 多 Pass 管线、反馈 Buffer 与时间累积 | 5 | reference | 96 | [doc](../../deep-generated/shaders/stVfWc-Reservoir_sampling.md) |
 | 943 | smoke rings / 2D 程序烟环 | 云、雾、烟与体积积分 | 2 | core | 88 | [doc](../../deep-generated/shaders/4dVXDt-smoke_rings.md) |
-| 944 | Snowy / 程序化自然地形或植被场景 | Hash、随机、噪声与 fBM | 2 | case-study | 86 | [doc](../../deep-generated/shaders/4dl3R4-Snowy.md) |
+| 944 | Snowy / 纯程序 2D 雪景 shader | Hash、随机、噪声与 fBM | 2 | case-study | 86 | [doc](../../deep-generated/shaders/4dl3R4-Snowy.md) |
 | 945 | Drippy Room / 早期 multipass 水面房间示例 | 流体、粒子、反应扩散与元胞自动机 | 4 | tutorial | 94 | [doc](../../deep-generated/shaders/MstGWX-Drippy_Room.md) |
 | 946 | Sparse grid marching / 以程序几何为核心的三维 shader | 体素、网格遍历与离散空间 | 3 | tutorial | 93 | [doc](../../deep-generated/shaders/XlfGDs-Sparse_grid_marching.md) |
 | 947 | Windows 95 / 程序化水体或海面效果 | 风格化插画、海报、笔触与非真实感渲染 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/XstXR2-Windows_95.md) |
@@ -990,7 +990,7 @@
 | 984 | cables2 / 以程序几何为核心的三维 shader | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 85 | [doc](../../deep-generated/shaders/wlKXWc-cables2.md) |
 | 985 | SDF Texture Font / 高价值的 SDF 字体参考 | Shader 内应用、小游戏、GUI 与文字系统 | 3 | tutorial | 96 | [doc](../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md) |
 | 986 | Numbers / 无贴图数字打印和调试图表 shader | Shader 内应用、小游戏、GUI 与文字系统 | 2 | tutorial | 90 | [doc](../../deep-generated/shaders/4sf3RN-Numbers.md) |
-| 987 | Just snow / 程序化水体或海面效果 | 风格化插画、海报、笔触与非真实感渲染 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/ldsGDn-Just_snow.md) |
+| 987 | Just snow / 纯程序多层视差降雪 shader | 风格化插画、海报、笔触与非真实感渲染 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/ldsGDn-Just_snow.md) |
 | 988 | Raymarched Surface Displacement / raymarched 纹理位移表面示例 | 纹理、Cubemap、视频与外部媒体 | 3 | tutorial | 91 | [doc](../../deep-generated/shaders/4dj3Dw-Raymarched_Surface_Displacement.md) |
 | 989 | Texture Repetition I / 用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数 | 纹理、Cubemap、视频与外部媒体 | 2 | tutorial | 94 | [doc](../../deep-generated/shaders/4tsGzf-Texture_Repetition_I.md) |
 | 990 | [twitch] Ink & Silver / [twitch] Ink & Silver 是一个以程序几何为... | 风格化插画、海报、笔触与非真实感渲染 | 2 | case-study | 85 | [doc](../../deep-generated/shaders/wsB3Rz-_twitch_Ink_Silver.md) |

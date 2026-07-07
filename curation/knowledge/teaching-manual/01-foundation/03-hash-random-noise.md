@@ -57,7 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #974 Noise Holes / Noise Holes 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Noise Holes 是一个Noise Holes 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shadi… | [doc](../../../deep-generated/shaders/XdyXz3-Noise_Holes.md) |
-| #944 Snowy / 程序化自然地形或植被场景 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Snowy 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular。它基本依靠 GLSL 程序生成画面，没有检… | [doc](../../../deep-generated/shaders/4dl3R4-Snowy.md) |
 | #861 Gradient Flow / 程序化水体或海面效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Gradient Flow 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外… | [doc](../../../deep-generated/shaders/wdyczG-Gradient_Flow.md) |
 | #927 Beautypi / Beautypi 相关的程序视觉效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Beautypi 是一个Beautypi 相关的程序视觉效果。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、lighting / material shading。它基本… | [doc](../../../deep-generated/shaders/lsfGRr-Beautypi.md) |
 
@@ -69,7 +68,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：已深读 42，结构化草稿 4，其他生成/未知 0
+- 整理质量：已深读 43，结构化草稿 3，其他生成/未知 0
 
 高频辅助技术：
 
@@ -81,11 +80,11 @@
 | 技术实现/程序信号/fBM_多层噪声 | 32 |
 | 技术实现/渲染与材质/法线_阴影_AO | 19 |
 | 技术实现/几何生成/SDF_Raymarching | 18 |
+| 技术实现/音视频与输入/纹理采样 | 16 |
 | 技术实现/程序信号/Voronoi_Cellular | 15 |
-| 技术实现/音视频与输入/纹理采样 | 15 |
 | 技术实现/程序信号/Domain Warping | 14 |
+| 技术实现/渲染与材质/体积渲染 | 13 |
 | 技术实现/运行能力/依赖外部媒体 | 13 |
-| 技术实现/渲染与材质/体积渲染 | 12 |
 | 技术实现/程序信号/分形_空间折叠 | 9 |
 
 ## 技术簇与合并阅读
@@ -852,7 +851,7 @@ Simplex noise 的核心是 skew lattice、选择 simplex 三角形、顶点梯�
 
 **对照阅读**
 
-#906 Voronoi - smooth / smooth Voronoi 教学 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#741 Noise Flow Lines / 二维噪声流线实时近似方案、#634 Rorschach test / 镜像阈值噪声生成墨迹图案的 shader
+#944 Snowy / 纯程序 2D 雪景 shader、#906 Voronoi - smooth / smooth Voronoi 教学 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#741 Noise Flow Lines / 二维噪声流线实时近似方案
 
 **边界与注意**
 
@@ -1156,7 +1155,7 @@ Infinite zoom 可理解为多层 fBm：频率随时间放大，振幅反向衰�
 
 **对照阅读**
 
-#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#474 Fractal Tiling / 六层随机 cell tiling、#944 Snowy / 程序化自然地形或植被场景
+#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#474 Fractal Tiling / 六层随机 cell tiling、#944 Snowy / 纯程序 2D 雪景 shader
 
 **边界与注意**
 
@@ -1194,7 +1193,7 @@ Infinite zoom 可理解为多层 fBm：频率随时间放大，振幅反向衰�
 
 **对照阅读**
 
-#106 Digital Brain / Voronoi 科技网络纹理、#944 Snowy / 程序化自然地形或植被场景、#126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#431 Noise Lab (3D) / 3D noise lab 教学 shader
+#106 Digital Brain / Voronoi 科技网络纹理、#126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
 
 **边界与注意**
 
@@ -1497,7 +1496,7 @@ Image pass 的核心是 Cells(p, move, numCells, count, blur)。它在当前网�
 
 **对照阅读**
 
-#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#535 Rounded Voronoi Borders / 圆角 Voronoi 边界材质、#681 Blocks / 纹理化二维 Voronoi 方块 shader
+#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#126 Voronoise / Voronoi 与噪声之间的连续泛化函数、#535 Rounded Voronoi Borders / 圆角 Voronoi 边界材质、#944 Snowy / 纯程序 2D 雪景 shader
 
 **边界与注意**
 
@@ -1725,7 +1724,7 @@ Noise Holes 是一个Noise Holes 相关的程序视觉效果。代码结构属�
 
 **对照阅读**
 
-#681 Blocks / 纹理化二维 Voronoi 方块 shader、#412 Vorocracks marble / Voronoi 裂纹 marble 纹理、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#944 Snowy / 程序化自然地形或植被场景
+#681 Blocks / 纹理化二维 Voronoi 方块 shader、#412 Vorocracks marble / Voronoi 裂纹 marble 纹理、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader
 
 **边界与注意**
 
@@ -1767,7 +1766,7 @@ Noise Holes 是一个Noise Holes 相关的程序视觉效果。代码结构属�
 
 **对照阅读**
 
-#94 Base warp fBM / domain-warped fBM 基础纹理、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#117 Warping - procedural 1 / 经典二维域扭曲纹理
+#94 Base warp fBM / domain-warped fBM 基础纹理、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#431 Noise Lab (3D) / 3D noise lab 教学 shader、#944 Snowy / 纯程序 2D 雪景 shader
 
 **边界与注意**
 
@@ -1775,27 +1774,27 @@ Noise Holes 是一个Noise Holes 相关的程序视觉效果。代码结构属�
 - 没有光源方向、阴影投射或天气系统。
 - 云层样式高度依赖固定调参，换比例时需要重新平衡噪声尺度。
 
-### #944 Snowy / 程序化自然地形或植被场景
+### #944 Snowy / 纯程序 2D 雪景 shader
 
 - 原站：https://www.shadertoy.com/view/4dl3R4
 - 深读：[doc](../../../deep-generated/shaders/4dl3R4-Snowy.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：地形、山谷、沙漠与自然场景、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular、可完整预览
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_worley_snow_slope_moon_deep）
+- 技术标签：地形、山谷、沙漠与自然场景、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、色调映射、fBM_多层噪声、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Snowy 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 cellular2x2、fbm、mainImage、mod289、permute 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个纯程序 2D 雪景 shader。它用距离场圆形光斑制造虚化月亮，用斜线 mask 加 simplex fbm 做雪坡，用五组 Worley/cellular 点状层生成不同尺度和速度的飘雪；最后把雪坡、光源和雪粒直接加成成冷蓝白色调。它的重点不是物理真实，而是用少量屏幕空间层次快速建立冬季氛围。 在学习地图里，它是“低成本自然氛围”的案例。它说明许多自然场景并不一定先从 3D 建模开始，2D mask、噪声和分层点也能建立可读空间。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular。 - GLSL 行数：163 - GLSL 字节数：4415 - 主要函数名：cellular2x2, fbm, mainImage, mod289, permute, snoise, taylorInvSqrt - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 7 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 cellular2x2、fbm、mainImage、mod289、permute、snoise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+代码分三层：噪声工具函数、背景雪坡、飘雪粒子。工具部分包含 stegu 风格 snoise、fbm 和一个简化的 cellular2x2。snoise 用来做连续坡面扰动，cellular2x2 用来生成离散点状雪花。 背景先把屏幕坐标归一化，并修正横纵比： 左上方光源由 distance(uv, suncent) 得到圆形亮度，再用 smoothstep 提取中心高亮： 雪坡不是几何体，而是一个屏幕空间斜线 mask： 之后 fbm(uv*1.5) 参与坡面强度，让边界和亮度不那么机械。这里的 fbm 是 5 octave simplex noise，权重逐层减半，适合生成软起伏，而不是硬颗粒。 飘雪部分是核心。GA 是全局风向/位移，随着时间向左下或右上漂移。每层都调用一次 cellular： cellular2x2 返回最近点距离，1.0 - distance 把中心点变成高值。smoothstep(0.998, 1.0, F1) 是非常窄的阈值，只留下接近 cell center 的白点。五层 F1 到 F5 的区别在于采样尺度、时间速度和亮度权重：尺度越高，雪点越密越小；权重越低，越像远处或虚化层。 A = uv.x - uv.y*0.3 是一个屏幕空间衰减，控制不同区域雪点强度。最后颜色不是材质光照，而是把坡面、光源和五层雪点直接加成： 蓝通道略高、红通道略低，形成冷色雪景。
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；Hash、随机、噪声与 fBM：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/fBM_多层噪声
+用 Worley/cellular 的 cell center 作为“随机粒子点”，比手写粒子系统更适合静态片元 shader。；多层不同尺度和速度的点状噪声可以模拟景深、前后景和风向。；屏幕空间斜线 mask 加低频 fbm，可以快速得到雪坡、沙丘、雾线等自然轮廓。；颜色通道轻微偏移能快速建立冷暖气氛。；背景光、坡面和雪粒直接加成，适合插画式氛围画，不适合作为物理材质。
 
 **学习动作**
 
@@ -1805,17 +1804,13 @@ Snowy 是一个程序化自然地形或植被场景。代码结构属于 single 
 
 **对照阅读**
 
-#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#861 Gradient Flow / 程序化水体或海面效果、#286 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader
+#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#403 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000118-4dl3R4-Snowy/thumbnail.png
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 cellular2x2、fbm、mainImage、mod289、permute、snoise 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/fBM_多层噪声、技术实现/程序信号/Hash_随机 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- vec2 GA; 在源码中没有显式初始化，随后用 GA.x -= ... 和 GA.y += ...，严格 GLSL 语义下属于未定义读取；移植时应改成 vec2 GA = vec2(0.0);。
+- 雪花没有真实景深卷积，大小差异主要来自 cellular 尺度和亮度权重。
+- 坡面只是屏幕空间 mask，不会随相机产生真实视差。
 
 ### #703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader
 
@@ -1847,7 +1842,7 @@ Snowy 是一个程序化自然地形或植被场景。代码结构属于 single 
 
 **对照阅读**
 
-#944 Snowy / 程序化自然地形或植被场景、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#861 Gradient Flow / 程序化水体或海面效果
+#944 Snowy / 纯程序 2D 雪景 shader、#734 Soap bubbles 2D / 绿色背景上的多层透明肥皂泡、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例、#861 Gradient Flow / 程序化水体或海面效果
 
 **边界与注意**
 
@@ -1885,7 +1880,7 @@ Gradient Flow 是一个程序化水体或海面效果。代码结构属于 singl
 
 **对照阅读**
 
-#944 Snowy / 程序化自然地形或植被场景、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#927 Beautypi / Beautypi 相关的程序视觉效果、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
+#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#944 Snowy / 纯程序 2D 雪景 shader、#927 Beautypi / Beautypi 相关的程序视觉效果、#885 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例
 
 **边界与注意**
 
@@ -1927,7 +1922,7 @@ Beautypi 是一个Beautypi 相关的程序视觉效果。代码结构属于 sing
 
 **对照阅读**
 
-#906 Voronoi - smooth / smooth Voronoi 教学 shader、#944 Snowy / 程序化自然地形或植被场景、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#861 Gradient Flow / 程序化水体或海面效果
+#906 Voronoi - smooth / smooth Voronoi 教学 shader、#703 Synth waves / 由 simplex noise 驱动的彩色波形线场 shader、#861 Gradient Flow / 程序化水体或海面效果、#974 Noise Holes / Noise Holes 相关的程序视觉效果
 
 **边界与注意**
 

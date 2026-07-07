@@ -89,9 +89,9 @@
 | 715 | Foamy water / 低成本 2D 水面泡沫纹理 | 水体与海面 | 2 | tutorial | 89 | [doc](../../deep-generated/shaders/llcXW7-Foamy_water.md) |
 | 981 | Storm in a teacup / 程序化水体或海面效果 | 水体与海面 | 3 | core | 89 | [doc](../../deep-generated/shaders/tsVcWt-Storm_in_a_teacup.md) |
 | 102 | Buoy / 浮标与程序海面的交互渲染器 | 水体与海面 | 4 | core | 89 | [doc](../../deep-generated/shaders/XdsGDB-Buoy.md) |
-| 849 | A river / 程序化水体或海面效果 | 水体与海面 | 2 | core | 88 | [doc](../../deep-generated/shaders/MsSGWK-A_river.md) |
+| 849 | A river / 短小的 3D 高度场河流 shader | 水体与海面 | 2 | core | 88 | [doc](../../deep-generated/shaders/MsSGWK-A_river.md) |
 | 850 | Noise animation - Watery / 域旋转 ridged fbm 动画 shader | 水体与海面 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/MssSRS-Noise_animation_-_Watery.md) |
-| 905 | Water / 程序化水体或海面效果 | 水体与海面 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/4slGRM-Water.md) |
+| 905 | Water / 2D 水波折射 shader | 水体与海面 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/4slGRM-Water.md) |
 | 747 | crumpledWave / 极简坐标反馈 shader | 水体与海面 | 1 | case-study | 82 | [doc](../../deep-generated/shaders/3ttSzr-crumpledWave.md) |
 
 ## 4.2 地形、山谷、沙漠与自然场景

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T15:21:28.461Z",
+  "generated_at": "2026-07-07T15:25:56.785Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -96792,45 +96792,23 @@
         "用曲线距离生成电弧",
         "写一个极光帘幕"
       ],
-      "visual_category": "主分类/图像后处理/水彩_素描_风格化",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/色调映射",
-        "技术实现/程序信号/fBM_多层噪声",
+        "技术实现/程序信号/分形_空间折叠",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
@@ -96848,23 +96826,48 @@
           },
           {
             "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
             "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "reason": "文本强调模拟系统"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
           }
         ],
         "manual_reasons": [
@@ -114585,15 +114588,17 @@
       "sequence": 849,
       "id": "MsSGWK",
       "name": "A river",
-      "zh_subtitle": "程序化水体或海面效果",
+      "zh_subtitle": "短小的 3D 高度场河流 shader",
       "author": "Pierco",
       "source_url": "https://www.shadertoy.com/view/MsSGWK",
       "document_path": "curation/deep-generated/shaders/MsSGWK-A_river.md",
       "likes": 126,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "water-terrain-nature",
         "lighting-materials",
+        "audio-sound",
         "texture-media"
       ],
       "primary_chapter": "natural.water-ocean",
@@ -114613,12 +114618,12 @@
       "difficulty": 2,
       "role": "core",
       "priority": 88,
-      "why_learn": "A river 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、texture / media sampling。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视…",
+      "why_learn": "一个短小的 3D 高度场河流 shader。它通过纹理采样构造动态水面高度场，用近似 raymarch 找到相机射线与水面的交点，再用有限差分法线采样 cubemap 反射和河床纹理折射，叠加一个简单 specular 高光，得到浅水河床在波动水面下闪烁扭曲的效果。 在学习地图里，它是从 2D 水波 filter 过渡到 3D 水面材质的桥梁：代码不长，但…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "把外部纹理/音频/视频等输入当作可替换资源层。",
-        "水体与海面：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。",
-        "技术实现/几何生成/解析几何求交"
+        "动态水面可以先用纹理高度场实现，不必从解析波或 FFT 开始。",
+        "对高度场做 raymarch 能得到真实屏幕透视和视角变化。",
+        "有限差分法线是高度场水面的核心，可同时服务反射和折射。",
+        "cubemap 反射加底部纹理折射，是浅水视觉的最小可用组合。"
       ],
       "prerequisites": [
         "噪声/fBM",
@@ -114633,12 +114638,14 @@
       "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
+        "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/Cubemap",
         "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体"
       ],
@@ -114647,14 +114654,39 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
+            "chapter": "natural.water-ocean",
+            "score": 8,
+            "reason": "水体/地形 topic"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 22,
+            "reason": "主分类是水体"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 14,
+            "reason": "文本强调水体"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 8,
+            "reason": "音频 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 14,
+            "reason": "文本强调音频/交互"
           },
           {
             "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
+            "score": 4,
+            "reason": "纹理/媒体 topic"
           },
           {
             "chapter": "systems.texture-media",
@@ -114677,41 +114709,16 @@
             "reason": "输入类型 texture"
           },
           {
-            "chapter": "natural.water-ocean",
-            "score": 8,
-            "reason": "水体/地形 topic"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 22,
-            "reason": "主分类是水体"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 14,
-            "reason": "文本强调水体"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
           }
         ],
         "manual_reasons": [
           "短小河流 raymarch",
           "map/intersect/water/norm 结合 cubemap 与纹理资源构成水体/河岸渲染，是小型水面参考"
         ],
-        "summary_excerpt": "A river 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、texture / media sampling。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个短小的 3D 高度场河流 shader。它通过纹理采样构造动态水面高度场，用近似 raymarch 找到相机射线与水面的交点，再用有限差分法线采样 cubemap 反射和河床纹理折射，叠加一个简单 specular 高光，得到浅水河床在波动水面下闪烁扭曲的效果。 在学习地图里，它是从 2D 水波 filter 过渡到 3D 水面材质的桥梁：代码不长，但包含相机射线、交点、法线、反射、折射五个关键概念。"
       }
     },
     {
@@ -116696,12 +116703,13 @@
         "用曲线距离生成电弧",
         "写一个极光帘幕"
       ],
-      "visual_category": "主分类/抽象与图案/噪声纹理",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖 Volume 资源"
@@ -119186,33 +119194,48 @@
         "用曲线距离生成电弧",
         "写一个极光帘幕"
       ],
-      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
         "技术实现/程序信号/fBM_多层噪声",
-        "技术实现/程序信号/Hash_随机",
+        "技术实现/程序信号/分形_空间折叠",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖 Volume 资源",
+        "技术实现/状态与模拟/流体模拟",
+        "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
-            "chapter": "foundation.hash-random-noise",
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
             "score": 18,
-            "reason": "程序噪声 topic"
+            "reason": "文本强调模拟系统"
           },
           {
             "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
+            "score": 18,
+            "reason": "程序噪声 topic"
           },
           {
             "chapter": "foundation.hash-random-noise",
@@ -119248,21 +119271,6 @@
             "chapter": "foundation.coordinates-color",
             "score": 16,
             "reason": "基础 shader topic"
-          },
-          {
-            "chapter": "foundation.coordinates-color",
-            "score": 30,
-            "reason": "文本强调调色/颜色函数"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 4,
-            "reason": "发光介质邻近 topic"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 8,
-            "reason": "能量效果 topic"
           }
         ],
         "manual_reasons": [
@@ -122293,15 +122301,17 @@
       "sequence": 905,
       "id": "4slGRM",
       "name": "Water",
-      "zh_subtitle": "程序化水体或海面效果",
+      "zh_subtitle": "2D 水波折射 shader",
       "author": "bitek",
       "source_url": "https://www.shadertoy.com/view/4slGRM",
       "document_path": "curation/deep-generated/shaders/4slGRM-Water.md",
       "likes": 121,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "water-terrain-nature",
         "lighting-materials",
+        "interaction-game-ui",
         "texture-media"
       ],
       "primary_chapter": "natural.water-ocean",
@@ -122319,12 +122329,12 @@
       "difficulty": 1,
       "role": "case-study",
       "priority": 83,
-      "why_learn": "Water 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。",
+      "why_learn": "一个 2D 水波折射 shader。它用多方向 cosine 波叠加得到动态高度场，对高度场做 x/y 有限差分得到近似法线，再用这个法线偏移底图纹理坐标形成折射；局部梯度超过阈值时指数放大亮度，形成水面高光。整体没有真实水面几何，却能快速覆盖任意底图生成“水膜流动”效果。 在学习地图里，它是“纹理折射与程序高度场”的入门案例。重点不是画水的形状，而是理解…",
       "key_takeaways": [
-        "把外部纹理/音频/视频等输入当作可替换资源层。",
-        "水体与海面：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT"
+        "多方向 cosine 叠加是低成本水波高度场，参数少、速度快。",
+        "对程序高度函数做有限差分，可以不存 normal map 也获得折射方向。",
+        "折射效果的本质是“根据梯度偏移纹理坐标后重新采样”。",
+        "高光可以先用阈值和指数近似，后续再替换成更物理的 Fresnel 或 specular。"
       ],
       "prerequisites": [
         "噪声/fBM",
@@ -122336,13 +122346,13 @@
         "做一个雨窗折射层",
         "比较正弦波和噪声波"
       ],
-      "visual_category": "主分类/自然与环境/水体/海面_海浪",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
+        "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体"
       ],
@@ -122351,39 +122361,34 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "natural.water-ocean",
-            "score": 8,
-            "reason": "水体/地形 topic"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
           },
           {
-            "chapter": "natural.water-ocean",
-            "score": 22,
-            "reason": "主分类是水体"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
           },
           {
-            "chapter": "natural.water-ocean",
+            "chapter": "material.reflection-refraction-fresnel",
             "score": 14,
-            "reason": "文本强调水体"
+            "reason": "文本强调光学透明"
           },
           {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
           },
           {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
           },
           {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "输入类型 texture"
+            "chapter": "systems.shader-app-game-ui",
+            "score": 12,
+            "reason": "文本强调应用/UI/复刻"
           },
           {
             "chapter": "geometry.sdf-primitives-composition",
@@ -122396,26 +122401,31 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "foundation.hash-random-noise",
+            "chapter": "geometry.heightfield-tracing",
+            "score": 22,
+            "reason": "技术是高度场追踪"
+          },
+          {
+            "chapter": "natural.terrain-landscape",
+            "score": 10,
+            "reason": "自然场景 topic"
+          },
+          {
+            "chapter": "natural.terrain-landscape",
             "score": 12,
-            "reason": "技术是程序信号"
+            "reason": "文本强调地形自然"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
+            "chapter": "natural.water-ocean",
+            "score": 8,
+            "reason": "水体/地形 topic"
           }
         ],
         "manual_reasons": [
           "低成本纹理水面",
           "col/mainImage 用单张纹理、循环采样和光照色混合生成水感，适合观察 texture-driven 水体的下限做法"
         ],
-        "summary_excerpt": "Water 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个 2D 水波折射 shader。它用多方向 cosine 波叠加得到动态高度场，对高度场做 x/y 有限差分得到近似法线，再用这个法线偏移底图纹理坐标形成折射；局部梯度超过阈值时指数放大亮度，形成水面高光。整体没有真实水面几何，却能快速覆盖任意底图生成“水膜流动”效果。 在学习地图里，它是“纹理折射与程序高度场”的入门案例。重点不是画水的形状，而是理解高度场梯度如何变成采样偏移。"
       }
     },
     {
@@ -127697,19 +127707,19 @@
       "sequence": 944,
       "id": "4dl3R4",
       "name": "Snowy",
-      "zh_subtitle": "程序化自然地形或植被场景",
+      "zh_subtitle": "纯程序 2D 雪景 shader",
       "author": "HeGu",
       "source_url": "https://www.shadertoy.com/view/4dl3R4",
       "document_path": "curation/deep-generated/shaders/4dl3R4-Snowy.md",
       "likes": 118,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
         "water-terrain-nature",
         "lighting-materials",
-        "patterns-geometry",
-        "space-energy",
+        "simulation-fluid",
         "texture-media",
         "visual-composition"
       ],
@@ -127728,12 +127738,12 @@
       "difficulty": 2,
       "role": "case-study",
       "priority": 86,
-      "why_learn": "Snowy 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。",
+      "why_learn": "一个纯程序 2D 雪景 shader。它用距离场圆形光斑制造虚化月亮，用斜线 mask 加 simplex fbm 做雪坡，用五组 Worley/cellular 点状层生成不同尺度和速度的飘雪；最后把雪坡、光源和雪粒直接加成成冷蓝白色调。它的重点不是物理真实，而是用少量屏幕空间层次快速建立冬季氛围。 在学习地图里，它是“低成本自然氛围”的案例。它说明许多…",
       "key_takeaways": [
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "Hash、随机、噪声与 fBM：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/fBM_多层噪声"
+        "用 Worley/cellular 的 cell center 作为“随机粒子点”，比手写粒子系统更适合静态片元 shader。",
+        "多层不同尺度和速度的点状噪声可以模拟景深、前后景和风向。",
+        "屏幕空间斜线 mask 加低频 fbm，可以快速得到雪坡、沙丘、雾线等自然轮廓。",
+        "颜色通道轻微偏移能快速建立冷暖气氛。"
       ],
       "prerequisites": [
         "会打开 ShaderToy 代码",
@@ -127744,14 +127754,19 @@
         "把单层 noise 叠成 fBM",
         "用噪声驱动颜色、法线或位移"
       ],
-      "visual_category": "主分类/宇宙与科幻/星云",
+      "visual_category": "主分类/抽象与图案/平铺_Truchet_Voronoi",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/音视频与输入/纹理采样",
+        "技术实现/后处理/Blur_Gaussian_Bokeh",
+        "技术实现/后处理/色调映射",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/程序信号/Voronoi_Cellular",
-        "技术实现/运行能力/可完整预览"
+        "技术实现/渲染与材质/体积渲染",
+        "技术实现/运行能力/可完整预览",
+        "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -127788,41 +127803,41 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
           },
           {
-            "chapter": "natural.space-planet-nebula",
+            "chapter": "systems.simulation-fluid-particles",
             "score": 22,
-            "reason": "主分类是宇宙/行星"
+            "reason": "技术是模拟/粒子/反应扩散"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
+            "chapter": "systems.simulation-fluid-particles",
             "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "reason": "文本强调模拟系统"
           },
           {
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           }
         ],
         "manual_reasons": [
           "Snowy simplex + Worley 程序纹理",
           "snoise/fbm/cellular2x2 组合雪地/自然纹理图案，适合噪声类型对照学习"
         ],
-        "summary_excerpt": "Snowy 是一个程序化自然地形或植被场景。代码结构属于 single image pass，主要技术线索包括 procedural noise / fbm、Voronoi / cellular。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个纯程序 2D 雪景 shader。它用距离场圆形光斑制造虚化月亮，用斜线 mask 加 simplex fbm 做雪坡，用五组 Worley/cellular 点状层生成不同尺度和速度的飘雪；最后把雪坡、光源和雪粒直接加成成冷蓝白色调。它的重点不是物理真实，而是用少量屏幕空间层次快速建立冬季氛围。 在学习地图里，它是“低成本自然氛围”的案例。它说明许多自然场景并不一定先从 3D 建模开始，2D mask、噪声和分层点也能建立可读空间。"
       }
     },
     {
@@ -131520,18 +131535,19 @@
         "用曲线距离生成电弧",
         "写一个极光帘幕"
       ],
-      "visual_category": "主分类/宇宙与科幻/星云",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
         "技术实现/程序信号/fBM_多层噪声",
-        "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
+        "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/依赖 Volume 资源"
       ],
       "preview_capability": "complete",
@@ -131542,11 +131558,6 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
           },
           {
             "chapter": "foundation.hash-random-noise",
@@ -131579,24 +131590,29 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "systems.texture-media",
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "natural.fire-energy",
             "score": 4,
-            "reason": "纹理/媒体 topic"
+            "reason": "发光介质邻近 topic"
           },
           {
-            "chapter": "systems.texture-media",
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
             "score": 14,
-            "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "输入类型 texture"
+            "reason": "文本强调发光能量"
           }
         ],
         "manual_reasons": [
@@ -133669,7 +133685,7 @@
       "sequence": 987,
       "id": "ldsGDn",
       "name": "Just snow",
-      "zh_subtitle": "程序化水体或海面效果",
+      "zh_subtitle": "纯程序多层视差降雪 shader",
       "author": "baldand",
       "source_url": "https://www.shadertoy.com/view/ldsGDn",
       "document_path": "curation/deep-generated/shaders/ldsGDn-Just_snow.md",
@@ -133677,10 +133693,10 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
-        "water-terrain-nature",
-        "lighting-materials",
-        "interaction-game-ui",
-        "texture-media"
+        "procedural-noise",
+        "postprocessing",
+        "simulation-fluid",
+        "interaction-game-ui"
       ],
       "primary_chapter": "composition.style-illustration",
       "primary_chapter_title": "风格化插画、海报、笔触与非真实感渲染",
@@ -133697,12 +133713,12 @@
       "difficulty": 1,
       "role": "case-study",
       "priority": 83,
-      "why_learn": "Just snow 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。",
+      "why_learn": "一个纯程序多层视差降雪 shader。它把屏幕切成许多随深度缩放的格子层，每层用 hash 在格子内放置随机雪片，再用层编号控制风向、下落速度、大小、亮度和虚焦程度。视觉上看似简单白点，技术上是一个完整的 2D parallax particle field。 在学习地图里，它是“无 buffer 粒子场”的重要案例。它说明片元 shader 可以不存粒子…",
       "key_takeaways": [
-        "保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。",
-        "风格化插画、海报、笔触与非真实感渲染：学习如何用有限形状、线条、色板和后期构成明确风格。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/鼠标"
+        "用深度层循环即时生成粒子，可以避免 buffer 和状态管理。",
+        "uv*(1+depth) 是非常直接的 2D 视差层写法。",
+        "hash 输入应包含格子 id 和层 id，才能让不同层的粒子稳定且互不重复。",
+        "DoF 可以通过改变 SDF 边缘宽度实现，不一定需要屏幕后处理。"
       ],
       "prerequisites": [
         "能读懂主要函数边界",
@@ -133713,7 +133729,7 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/自然与环境/水体/海面_海浪",
+      "visual_category": "主分类/图像后处理/模糊_景深_散景",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -133721,26 +133737,17 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖键盘_鼠标交互"
+        "技术实现/运行能力/依赖键盘_鼠标交互",
+        "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
           {
-            "chapter": "natural.water-ocean",
-            "score": 8,
-            "reason": "水体/地形 topic"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 22,
-            "reason": "主分类是水体"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 14,
-            "reason": "文本强调水体"
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
           },
           {
             "chapter": "foundation.hash-random-noise",
@@ -133758,14 +133765,14 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
+            "chapter": "material.postprocess-color",
             "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "reason": "主分类是后处理"
           },
           {
             "chapter": "material.postprocess-color",
@@ -133778,21 +133785,31 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "systems.audio-interaction",
-            "score": 4,
-            "reason": "交互 topic"
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
           },
           {
-            "chapter": "systems.audio-interaction",
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
             "score": 18,
-            "reason": "技术是音频/输入交互"
+            "reason": "文本强调模拟系统"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
           }
         ],
         "manual_reasons": [
           "Just snow 2D parallax 雪花",
           "单 pass 用屏幕层级和位移生成飘雪，适合作为简单粒子/视差氛围效果练习"
         ],
-        "summary_excerpt": "Just snow 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个纯程序多层视差降雪 shader。它把屏幕切成许多随深度缩放的格子层，每层用 hash 在格子内放置随机雪片，再用层编号控制风向、下落速度、大小、亮度和虚焦程度。视觉上看似简单白点，技术上是一个完整的 2D parallax particle field。 在学习地图里，它是“无 buffer 粒子场”的重要案例。它说明片元 shader 可以不存粒子状态，而是通过时间、格子 id 和层编号即时重建每个雪片。"
       }
     },
     {

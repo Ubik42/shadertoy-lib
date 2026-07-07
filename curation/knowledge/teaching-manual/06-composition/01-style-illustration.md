@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：已深读 30，结构化草稿 7，其他生成/未知 1
+- 整理质量：已深读 31，结构化草稿 6，其他生成/未知 1
 
 高频辅助技术：
 
@@ -1110,7 +1110,7 @@ Image pass 用噪声和 raymarch/raycast 混合生成多层雪花。map(vec2 rad
 
 **对照阅读**
 
-#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#947 Windows 95 / 程序化水体或海面效果、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报、#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验
+#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#947 Windows 95 / 程序化水体或海面效果、#987 Just snow / 纯程序多层视差降雪 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报
 
 **边界与注意**
 
@@ -1576,7 +1576,7 @@ Windows 95 是一个程序化水体或海面效果。代码结构属于 single i
 
 **对照阅读**
 
-#987 Just snow / 程序化水体或海面效果、#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报
+#872 Seigaiha Mandala / 太空、星云或天体视觉效果、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#72 Cyber Fuji 2020 / 2D SDF 复古富士山海报、#499 Toon Cloud / 纯 2D 卡通云 shader
 
 **边界与注意**
 
@@ -1588,27 +1588,27 @@ Windows 95 是一个程序化水体或海面效果。代码结构属于 single i
 
 补写时先打开本地 GLSL 和预览结果，重点 核对 frame、logo、mainImage、square、trail、trail_piece 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
-### #987 Just snow / 程序化水体或海面效果
+### #987 Just snow / 纯程序多层视差降雪 shader
 
 - 原站：https://www.shadertoy.com/view/ldsGDn
 - 深读：[doc](../../../deep-generated/shaders/ldsGDn-Just_snow.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：1 / 案例，优先级 83
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_hash_parallax_snow_dof_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、云、雾、烟与体积积分、SDF_Raymarching、鼠标、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Just snow 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个纯程序多层视差降雪 shader。它把屏幕切成许多随深度缩放的格子层，每层用 hash 在格子内放置随机雪片，再用层编号控制风向、下落速度、大小、亮度和虚焦程度。视觉上看似简单白点，技术上是一个完整的 2D parallax particle field。 在学习地图里，它是“无 buffer 粒子场”的重要案例。它说明片元 shader 可以不存粒子状态，而是通过时间、格子 id 和层编号即时重建每个雪片。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：basic-fragment-shader: 基础片元着色。 - GLSL 行数：46 - GLSL 字节数：1608 - 主要函数名：mainImage - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | | image | image.glsl | - | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/后处理/Blur_Gaussian_Bokeh 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+开头提供两套预设： LIGHT_SNOW 是默认轻雪模式，50 层已经足够密；关掉后是 200 层暴雪，成本明显提高。 屏幕坐标中直接加了鼠标位置，用于平移观察： 主循环每次代表一个深度层： 1. + fi*DEPTH 是视差核心。深度层越大，同一屏幕范围内会重复更多格子，看起来雪片更小更远。随后它给每层加入风向和下落： x 方向偏移依赖 q.y 和层编号随机数，形成斜风；y 方向随时间移动，并被深度衰减。这样不同层不会完全同速下落。 随机数不是调用噪声函数，而是用矩阵和 fract 从格子坐标构造： floor(q) 表示当前格子，fi 表示层。r.xy 决定雪片在格子里的随机位置，r.x 也参与亮度。 雪片形状来自局部坐标 s 和距离表达式： 这不是圆形 SDF，而是偏菱形/星点的距离近似，再叠加一点细碎扰动，避免每片雪都是完美圆点。 DoF 控制在 edge： 当某层接近焦平面 fi ~= 5+dof，edge 更小，边缘更锐；离焦层 edge 更大，smoothstep 过渡更宽，看起来更软更模糊。1/(1+.02*fi*DEPTH) 让远层亮度衰减。
 
 **独特亮点**
 
-保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；风格化插画、海报、笔触与非真实感渲染：学习如何用有限形状、线条、色板和后期构成明确风格。；技术实现/几何生成/SDF_Raymarching；技术实现/音视频与输入/鼠标
+用深度层循环即时生成粒子，可以避免 buffer 和状态管理。；uv*(1+depth) 是非常直接的 2D 视差层写法。；hash 输入应包含格子 id 和层 id，才能让不同层的粒子稳定且互不重复。；DoF 可以通过改变 SDF 边缘宽度实现，不一定需要屏幕后处理。；同一框架可改成雨、灰尘、火星、星空、飞絮等屏幕空间粒子。
 
 **学习动作**
 
@@ -1618,14 +1618,10 @@ Just snow 是一个程序化水体或海面效果。代码结构属于 single im
 
 **对照阅读**
 
-#499 Toon Cloud / 纯 2D 卡通云 shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本、#947 Windows 95 / 程序化水体或海面效果、#716 Paper scroll / 文字、UI 或交互游戏类 shader
+#499 Toon Cloud / 纯 2D 卡通云 shader、#784 Brush Experiment 2 / 以程序几何为核心的三维 shader、#716 Paper scroll / 文字、UI 或交互游戏类 shader、#763 Creepy Mountains / 很适合学习 2D 氛围剪影的样本
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000114-ldsGDn-Just_snow/thumbnail.png
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/鼠标、技术实现/后处理/Blur_Gaussian_Bokeh 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 50 层到 200 层循环对低端设备并不便宜，尤其在高分辨率下。
+- 粒子没有碰撞、遮挡或真实透视，只是屏幕空间视差。
+- 雪片亮度直接加成，密度高时容易爆白。

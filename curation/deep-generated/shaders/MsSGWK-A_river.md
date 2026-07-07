@@ -8,68 +8,118 @@ source_url: https://www.shadertoy.com/view/MsSGWK
 local_folder: assets/love-top-1000/000126-MsSGWK-A_river
 thumbnail: assets/love-top-1000/000126-MsSGWK-A_river/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/MsSGWK-A_river.md
+deep_status: reviewed_visual_and_code_heightfield_raymarch_river_reflection_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：A river 主要归入 water-ocean: 水体 / 海面。
+画面是低机位看向浅水河床：前景有大量石子和水底纹理，水面因为波动产生折射扭曲，远处亮部接近过曝，整体像阳光强烈的浅河。它不是传统“海面 horizon”效果，也不是完整地形场景；它专注于一层可交的动态水面如何把反射、折射和河床纹理合在一起。
 
-原始标签包括：raymarching。
+这个 shader 的亮点是用很短的 raymarch 流程表达水面。它没有显式 mesh，而是把水面写成一个随时间变化的高度场：`water(p)` 从噪声/纹理里采样三次，组合成高度扰动；`map(p)` 返回点到水面的近似距离；射线从相机出发步进到水面后，再用有限差分求法线，采样天空 cubemap 和河床纹理合成颜色。
 
-原始描述线索：Just a river. Splamer's version is much more interesting: https://www.shadertoy.com/view/WsByzd
+它适合放在“高度场水面与反射折射”章节。和 `Water` 的 2D filter 相比，这个案例多了相机射线、水面交点和环境反射，因此更接近 3D 水材质学习。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+依赖输入：`iChannel0` 是 cubemap 环境反射，`iChannel1` 是河床或地表纹理，`iChannel2` 是水面高度扰动纹理。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+水面高度来自 `water(vec3 p)`：
 
-主要技术归类为：raymarching: raymarching / sphere tracing；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。
+```glsl
+float t = iTime / 3.;
+p.z += t * 2.; p.x += t * 2.;
+vec3 c1 = texture(iChannel2, p.xz / 30.).xyz;
+p.z += t * 3.; p.x += t * 0.52;
+vec3 c2 = texture(iChannel2, p.xz / 30.).xyz;
+p.z += t * 4.; p.x += t * 0.8;
+vec3 c3 = texture(iChannel2, p.xz / 30.).xyz;
+c1 += c2 - c3;
+float z = (c1.x + c1.y + c1.z) / 3.;
+return p.y + z / 4.;
+```
 
-- GLSL 行数：66
-- GLSL 字节数：1805
-- 主要函数名：`intersect`, `mainImage`, `map`, `norm`, `rand`, `water`
+它把同一张纹理按三个不同时间偏移采样，做加减组合，得到不断漂移的高度扰动。返回值 `p.y + z/4` 表示当前位置相对水面的高度，接近 0 时认为射线碰到水面。
 
-- bufferReads: 0
-- textureSamples: 5
-- loops: 1
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 8
-- lightingMentions: 0
-- derivativeMentions: 0
+`map` 目前只返回水面：
 
-Pass 结构如下：
+```glsl
+float map(vec3 p) {
+    return water(p);
+}
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 1:texture /media/a/52d2a8f514c4fd2d9866587f4d7b2a5bfa1a11a0e772077d7682deb8b3b517e5.jpg<br>0:cubemap /media/a/550a8cce1bf403869fde66dddf6028dd171f1852f4a704a465e1b80d23955663.png<br>2:texture /media/a/8979352a182bde7c3c651ba2b2f4e0615de819585cc37b7175bcefbca15a6683.jpg | - |
+`intersect` 是简化 sphere tracing 或高度场步进：
+
+```glsl
+float d = 0.0;
+for (int i = 0; i <= 100; i++) {
+    float h = map(ro + rd * d);
+    if (h < 0.1) return d;
+    d += h;
+}
+return 0.0;
+```
+
+这里 `map` 不是严格 SDF，只是高度差，所以步长 `d += h` 是近似。相机在 `ro = vec3(-3,7,-5)`，看向原点，构造 `ww/uu/vv` 相机基后生成射线：
+
+```glsl
+vec3 ww = normalize(rc - ro);
+vec3 uu = normalize(cross(vec3(0,1,0), ww));
+vec3 vv = normalize(cross(rc - ro, uu));
+vec3 rd = normalize(uu * uv.x + vv * uv.y + ww);
+```
+
+命中后用中心差分求法线：
+
+```glsl
+vec3 n = norm(p);
+```
+
+`norm` 分别测试 x/y/z 三个方向的 `map` 差值，得到水面梯度。颜色合成有三部分：
+
+```glsl
+float spc = pow(max(0.0, dot(reflect(l1, n), rd)), 30.0);
+vec4 ref = texture(iChannel0, normalize(reflect(rd, n)));
+vec3 rfa = texture(iChannel1, (p+n).xz / 6.0).xyz * (8./d);
+c = rfa.xyz + (ref.xyz * 0.5) + spc;
+```
+
+`ref` 用反射方向采样 cubemap，给水面环境亮度；`rfa` 用 `(p+n).xz` 采样河床纹理，`n` 参与坐标让河床受水面法线扰动，形成折射感；`8/d` 让近处河床更亮，远处衰减。`spc` 是一个简单高光项。
+
+最后 `(c - 0.5) * 1.1 + 0.5` 做轻微对比度提升。
 
 ## 重写简介
 
-A river 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、texture / media sampling。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个短小的 3D 高度场河流 shader。它通过纹理采样构造动态水面高度场，用近似 raymarch 找到相机射线与水面的交点，再用有限差分法线采样 cubemap 反射和河床纹理折射，叠加一个简单 specular 高光，得到浅水河床在波动水面下闪烁扭曲的效果。
+
+在学习地图里，它是从 2D 水波 filter 过渡到 3D 水面材质的桥梁：代码不长，但包含相机射线、交点、法线、反射、折射五个关键概念。
+
+## 教学拆解
+
+建议按七步读：
+
+1. 先读 `water(p)`，确认水面是由三次时间偏移纹理采样组成的高度场。
+2. 再读 `map(p)`，理解当前场景只有一个水面距离函数。
+3. 再读 `intersect`，理解射线如何沿高度差前进到水面。
+4. 再读相机基 `ww/uu/vv`，确认画面为什么是低机位斜看水面。
+5. 再读 `norm(p)`，理解水面法线来自高度场差分。
+6. 再读 `texture(iChannel0, reflect(...))`，理解 cubemap 环境反射。
+7. 最后读 `texture(iChannel1, (p+n).xz/6.0)`，理解河床折射其实是水面交点附近的扰动采样。
+
+练习时可以先把 `c = ref.xyz`，只看反射；再改成 `c = rfa.xyz`，只看河床折射；最后调 `z/4` 的系数，观察水面起伏强度如何影响法线和扭曲。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 动态水面可以先用纹理高度场实现，不必从解析波或 FFT 开始。
+- 对高度场做 raymarch 能得到真实屏幕透视和视角变化。
+- 有限差分法线是高度场水面的核心，可同时服务反射和折射。
+- cubemap 反射加底部纹理折射，是浅水视觉的最小可用组合。
+- 用不同时间偏移采样同一噪声纹理，可以快速得到流动但不完全循环的波形。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000126-MsSGWK-A_river/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/MsSGWK-A_river.md`
-- Local folder: `assets/love-top-1000/000126-MsSGWK-A_river`
-- Thumbnail: `assets/love-top-1000/000126-MsSGWK-A_river/thumbnail.jpg`
+- `map` 不是严格 SDF，`d += h` 只是近似步进，极端视角或大波高可能漏交。
+- 河床不是实际二次求交，只是在水面交点附近扰动采样一张纹理。
+- 没有 Fresnel、吸收、焦散、阴影或真实水深。
+- 亮度里有 `8./d` 的经验项，近距离容易过曝，远距离细节快速丢失。

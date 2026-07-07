@@ -58,8 +58,6 @@
 |---|---|---|---|
 | #277 OCEAN ELEMENTAL / MIT 许可的水元素实体 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个 MIT 许可的水元素实体 shader。它用 SDF 圆锥和球体拼出人形水体轮廓，再叠加波浪位移、三平面细节法线、PBR 反射、折射吸收和 Henyey-Greenstein 体散射，表现半透明水构成的角色。 | [doc](../../../deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md) |
 | #981 Storm in a teacup / 程序化水体或海面效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Storm in a teacup 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、pro… | [doc](../../../deep-generated/shaders/tsVcWt-Storm_in_a_teacup.md) |
-| #849 A river / 程序化水体或海面效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | A river 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、textur… | [doc](../../../deep-generated/shaders/MsSGWK-A_river.md) |
-| #905 Water / 程序化水体或海面效果 | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Water 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、texture / media sampling。它还会采样 textur… | [doc](../../../deep-generated/shaders/4slGRM-Water.md) |
 
 本章学习目标：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
 
@@ -69,22 +67,22 @@
 - 难度范围：1-5
 - 角色结构：核心 23，参考 10，案例 3，教程 2，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 2
-- 整理质量：已深读 35，结构化草稿 3，其他生成/未知 1
+- 整理质量：已深读 37，结构化草稿 1，其他生成/未知 1
 
 高频辅助技术：
 
 | 技术路径 | 数量 |
 |---|---:|
+| 技术实现/渲染与材质/反射_折射_Fresnel | 35 |
 | 技术实现/运行能力/可完整预览 | 34 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 33 |
+| 技术实现/渲染与材质/法线_阴影_AO | 30 |
 | 技术实现/几何生成/SDF_Raymarching | 29 |
-| 技术实现/渲染与材质/法线_阴影_AO | 28 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 27 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 26 |
 | 技术实现/运行能力/依赖外部媒体 | 21 |
 | 技术实现/程序信号/fBM_多层噪声 | 20 |
+| 技术实现/几何生成/高度场追踪 | 20 |
 | 技术实现/音视频与输入/纹理采样 | 20 |
 | 技术实现/渲染与材质/体积渲染 | 19 |
-| 技术实现/几何生成/高度场追踪 | 18 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 14 |
 | 技术实现/后处理/色调映射 | 13 |
 
@@ -120,7 +118,7 @@
 
 ### 反射、折射、Fresnel 与玻璃/水/晶体（6）
 
-合并读法：这一组要把视角相关项放在首位：先看 Fresnel 权重，再看反射源、折射路径、吸收色和高光如何共同决定材质。 共享技术主要是 技术实现/运行能力/依赖外部媒体、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/渲染与材质/反射_折射_Fresnel。 本章目标仍然是：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
+合并读法：这一组要把视角相关项放在首位：先看 Fresnel 权重，再看反射源、折射路径、吸收色和高光如何共同决定材质。 共享技术主要是 技术实现/渲染与材质/反射_折射_Fresnel、技术实现/运行能力/依赖外部媒体、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -129,7 +127,7 @@
 | #167 Rainier mood / 用哈希网格生成雨滴涟漪的折射 shader | 3 | 核心 | 用网格哈希分布涟漪中心，可以避免全局粒子状态。；中心差分估计波形坡度，可以绕开屏幕导数导致的 2x2 alias。；多个涟漪坡度累加后再归一化，比直接叠加亮度更像水面法线。；鼠标… |
 | #489 Frozen Lake / 平面冰湖 shader | 4 | 核心 | 冰面可从单一平面开始，把复杂度放到折射方向上的程序化体内采样。；多层 Voronoi border tracing 能模拟不同尺度的冰裂纹。；远山和云可以直接写在 sky fun… |
 | #754 Xor - Cool Lake / 短小的水面折射/反射参考 | 3 | 核心 | doBackground() 同时服务天空、地面和水材质，可减少环境逻辑重复。；对水面高度场做 raymarch，再用差分 normal 控制反射/折射，是低成本水体方案。；反射… |
-| #849 A river / 程序化水体或海面效果 | 2 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；把外部纹理/音频/视频等输入当作可替换资源层。；水体与海面：学习波形、高度场、水色、反射、折射、高光和雨窗类水… |
+| #849 A river / 短小的 3D 高度场河流 shader | 2 | 核心 | 动态水面可以先用纹理高度场实现，不必从解析波或 FFT 开始。；对高度场做 raymarch 能得到真实屏幕透视和视角变化。；有限差分法线是高度场水面的核心，可同时服务反射和折射… |
 
 ### 云、雾、烟与体积积分（5）
 
@@ -1510,27 +1508,27 @@ Storm in a teacup 是一个程序化水体或海面效果。代码结构属于 s
 
 补写时先打开本地 GLSL 和预览结果，重点 核对 ao、applyLighting、calcNormal、calcShadow、cloudAo、cloudLighting 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/几何生成/2D SDF 图形、技术实现/几何生成/体素_网格遍历 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
 
-### #849 A river / 程序化水体或海面效果
+### #849 A river / 短小的 3D 高度场河流 shader
 
 - 原站：https://www.shadertoy.com/view/MsSGWK
 - 深读：[doc](../../../deep-generated/shaders/MsSGWK-A_river.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：2 / 核心，优先级 88
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching、解析几何求交、SDF_Raymarching、Cubemap、音乐 FFT、纹理采样
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_heightfield_raymarch_river_reflection_deep）
+- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching、解析几何求交、高度场追踪、SDF_Raymarching、Cubemap、音乐 FFT
 - Pass/Input：pass image 1；input texture 2，cubemap 1；预览 完整可预览
 
 **为什么读它**
 
-A river 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、lighting / material shading、texture / media sampling。它还会采样 cubemap、texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 intersect、mainImage、map、norm、rand 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个短小的 3D 高度场河流 shader。它通过纹理采样构造动态水面高度场，用近似 raymarch 找到相机射线与水面的交点，再用有限差分法线采样 cubemap 反射和河床纹理折射，叠加一个简单 specular 高光，得到浅水河床在波动水面下闪烁扭曲的效果。 在学习地图里，它是从 2D 水波 filter 过渡到 3D 水面材质的桥梁：代码不长，但包含相机射线、交点、法线、反射、折射五个关键概念。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：66 - GLSL 字节数：1805 - 主要函数名：intersect, mainImage, map, norm, rand, water - bufferReads: 0 - textureSamples: 5 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 8 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 1:texture /media/a/52d2a8f514c4fd2d9866587f4d7b2a5bfa1a11a0e772077d7682deb8b3b517e5.jpg<br>0:cubemap /media/a/550a8cce1bf403869fde66dddf6028dd171f1852f4a704a465e1b80d23955663.png<br>2:texture /media/a/8979352a182bde7c3c651ba2b2f4e0615de819585cc37b7175bcefbca15a6683.jpg | - | 补写时先打开本地 GLSL 和预览结果，重点 核对…
+水面高度来自 water(vec3 p)： 它把同一张纹理按三个不同时间偏移采样，做加减组合，得到不断漂移的高度扰动。返回值 p.y + z/4 表示当前位置相对水面的高度，接近 0 时认为射线碰到水面。 map 目前只返回水面： intersect 是简化 sphere tracing 或高度场步进： 这里 map 不是严格 SDF，只是高度差，所以步长 d += h 是近似。相机在 ro = vec3(-3,7,-5)，看向原点，构造 ww/uu/vv 相机基后生成射线： 命中后用中心差分求法线： norm 分别测试 x/y/z 三个方向的 map 差值，得到水面梯度。颜色合成有三部分： ref 用反射方向采样 cubemap，给水面环境亮度；rfa 用 (p+n).xz 采样河床纹理，n 参与坐标让河床受水面法线扰动，形成折射感；8/d 让近处河床更亮，远处衰减。spc 是一个简单高光项。 最后 (c - 0.5) * 1.1 + 0.5 做轻微对比度提升。
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；把外部纹理/音频/视频等输入当作可替换资源层。；水体与海面：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。；技术实现/几何生成/解析几何求交
+动态水面可以先用纹理高度场实现，不必从解析波或 FFT 开始。；对高度场做 raymarch 能得到真实屏幕透视和视角变化。；有限差分法线是高度场水面的核心，可同时服务反射和折射。；cubemap 反射加底部纹理折射，是浅水视觉的最小可用组合。；用不同时间偏移采样同一噪声纹理，可以快速得到流动但不完全循环的波形。
 
 **学习动作**
 
@@ -1540,17 +1538,13 @@ A river 是一个程序化水体或海面效果。代码结构属于 single imag
 
 **对照阅读**
 
-#754 Xor - Cool Lake / 短小的水面折射/反射参考、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#489 Frozen Lake / 平面冰湖 shader、#1 Seascape / 完全程序生成的海面 shader
+#754 Xor - Cool Lake / 短小的水面折射/反射参考、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#489 Frozen Lake / 平面冰湖 shader、#858 Beneath the Sea / 海底高度场场景 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000126-MsSGWK-A_river/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 intersect、mainImage、map、norm、rand、water 的职责；确认 技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/Cubemap 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- map 不是严格 SDF，d += h 只是近似步进，极端视角或大波高可能漏交。
+- 河床不是实际二次求交，只是在水面交点附近扰动采样一张纹理。
+- 没有 Fresnel、吸收、焦散、阴影或真实水深。
 
 ### #850 Noise animation - Watery / 域旋转 ridged fbm 动画 shader
 
@@ -1590,27 +1584,27 @@ noise 函数非常短： 这里没有 hash，也没有插值噪声实现，所�
 - 它是抽象 watery/noise animation，不是具体水体、海面或流体求解。
 - reciprocal 调色数值很激进，在不同色彩管线或 HDR 输出里需要重新校准。
 
-### #905 Water / 程序化水体或海面效果
+### #905 Water / 2D 水波折射 shader
 
 - 原站：https://www.shadertoy.com/view/4slGRM
 - 深读：[doc](../../../deep-generated/shaders/4slGRM-Water.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：1 / 案例，优先级 83
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
-- 技术标签：纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Value_Perlin_Simplex 噪声、可完整预览
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cosine_refraction_texture_water_deep）
+- 技术标签：纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、高度场追踪、SDF_Raymarching、纹理采样、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Water 是一个程序化水体或海面效果。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 col、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个 2D 水波折射 shader。它用多方向 cosine 波叠加得到动态高度场，对高度场做 x/y 有限差分得到近似法线，再用这个法线偏移底图纹理坐标形成折射；局部梯度超过阈值时指数放大亮度，形成水面高光。整体没有真实水面几何，却能快速覆盖任意底图生成“水膜流动”效果。 在学习地图里，它是“纹理折射与程序高度场”的入门案例。重点不是画水的形状，而是理解高度场梯度如何变成采样偏移。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：80 - GLSL 字节数：1877 - 主要函数名：col, mainImage - bufferReads: 0 - textureSamples: 1 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 2 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/10eb4fe0ac8a7dc348a2cc282ca5df1759ab8bf680117e4047728100969e7b43.jpg | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 col、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+核心函数是 col(vec2 coord, float time)。它不是颜色函数，而是一个程序高度场或波形场。函数在 steps=8 个方向上叠加 cosine： angle=7 是质数，steps=8，两者不完全整除，所以波向不会显得过于规整。speed/speed_x/speed_y 给每个方向加入时间位移，形成水波流动。 主函数先在当前点取一次高度： 然后在 x 和 y 方向取相邻点，对高度差做有限差分： 这里 dx/dy 可以理解为水面高度场的屏幕空间梯度。它不是真正的三维 normal，但足够指导底图折射。随后纹理坐标被偏移并翻转 y： 最后采样底图： alpha 负责高光。它先用 1. + dot(dx, dy) * gain 放大梯度关联，再在 dx/dy 同时超过阈值时做指数增强： 这个公式不物理，但非常直接：当波面局部变化足够强，就把底图乘亮，得到水面闪烁亮斑。
 
 **独特亮点**
 
-把外部纹理/音频/视频等输入当作可替换资源层。；水体与海面：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。；技术实现/几何生成/SDF_Raymarching；技术实现/音视频与输入/音乐 FFT
+多方向 cosine 叠加是低成本水波高度场，参数少、速度快。；对程序高度函数做有限差分，可以不存 normal map 也获得折射方向。；折射效果的本质是“根据梯度偏移纹理坐标后重新采样”。；高光可以先用阈值和指数近似，后续再替换成更物理的 Fresnel 或 specular。；这类 filter 可以套在石板、玻璃、UI 背景、热浪等不同底图上。
 
 **学习动作**
 
@@ -1620,17 +1614,13 @@ Water 是一个程序化水体或海面效果。代码结构属于 single image 
 
 **对照阅读**
 
-#849 A river / 程序化水体或海面效果、#911 Where the River Goes (+ PostFX) / 程序水体与波浪效果、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#977 Submerge / 水下氛围 shader
+#849 A river / 短小的 3D 高度场河流 shader、#509 Waterworld / 完整的程序化海岸地形 shader、#754 Xor - Cool Lake / 短小的水面折射/反射参考、#775 Underwater Sun Rays / 水下仰视场景 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000121-4slGRM-Water/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 col、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 没有真实反射、Fresnel、吸收、深度或水体厚度。
+- 高光公式是经验增强，容易因参数过大而爆白。
+- c2.x += iResolution.x / delta 这种偏移以归一化坐标使用屏幕尺寸，移植时应重新检查差分尺度。
 
 ### #747 crumpledWave / 极简坐标反馈 shader
 

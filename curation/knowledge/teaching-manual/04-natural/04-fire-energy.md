@@ -77,16 +77,16 @@
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 38 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 32 |
-| 技术实现/渲染与材质/体积渲染 | 29 |
+| 技术实现/渲染与材质/体积渲染 | 30 |
 | 技术实现/几何生成/SDF_Raymarching | 26 |
 | 技术实现/后处理/Bloom_Glow | 21 |
-| 技术实现/程序信号/Hash_随机 | 20 |
-| 技术实现/程序信号/fBM_多层噪声 | 19 |
 | 技术实现/运行能力/依赖 Volume 资源 | 19 |
+| 技术实现/程序信号/fBM_多层噪声 | 18 |
+| 技术实现/程序信号/Hash_随机 | 18 |
 | 技术实现/运行能力/依赖外部媒体 | 18 |
 | 技术实现/音视频与输入/纹理采样 | 17 |
-| 技术实现/几何生成/曲线_线段距离 | 10 |
-| 技术实现/运行能力/依赖键盘_鼠标交互 | 10 |
+| 技术实现/几何生成/曲线_线段距离 | 12 |
+| 技术实现/状态与模拟/粒子系统 | 12 |
 
 ## 技术簇与合并阅读
 
@@ -472,7 +472,7 @@ map(p) 先保存原始位置 r，再把空间做反演 p = -4.0*p/dot(p,p)，这
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 91
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_volume_explosion_bounding_sphere_deep）
-- 技术标签：云、雾、烟与体积积分、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入
+- 技术标签：云、雾、烟与体积积分、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、曲线_线段距离、SDF_Raymarching、鼠标、纹理采样
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -661,7 +661,7 @@ Electro 是一个横向电弧 glow shader。它用 3D simplex fBM 生成随时�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 90
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_pyroclastic_noise_displaced_sphere_deep）
-- 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、体积渲染
+- 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -699,7 +699,7 @@ Pyroclastic 爆炸可从“球体 SDF + 噪声位移”开始。；噪声位移�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 90
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_inverted_volume_flame_particle_deep）
-- 技术标签：云、雾、烟与体积积分、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入
+- 技术标签：云、雾、烟与体积积分、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、fBM_多层噪声、分形_空间折叠
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1341,7 +1341,7 @@ map(p) 先用噪声扰动两个球壳距离，再用多条 max(abs(...)-s, abs(.
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：2 / 案例，优先级 87
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_cylindrical_electric_light_trails_deep）
-- 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Bloom_Glow、色调映射、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、Bloom_Glow、色调映射、分形_空间折叠、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

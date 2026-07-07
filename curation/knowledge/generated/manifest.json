@@ -108,6 +108,7 @@
       "reviewed_visual_and_code_contra_sprite_game": 1,
       "reviewed_visual_and_code_cool_lake_refraction": 1,
       "reviewed_visual_and_code_coord_system_intersection_mit": 1,
+      "reviewed_visual_and_code_cosine_refraction_texture_water_deep": 1,
       "reviewed_visual_and_code_crater_planet_buffer": 1,
       "reviewed_visual_and_code_creation_stone_density_feedback": 1,
       "reviewed_visual_and_code_creepy_mountains_2d": 1,
@@ -150,7 +151,9 @@
       "reviewed_visual_and_code_glowing_offset_triangles": 1,
       "reviewed_visual_and_code_grid_lanterns_restricted": 1,
       "reviewed_visual_and_code_grid_traversal": 1,
+      "reviewed_visual_and_code_hash_parallax_snow_dof_deep": 1,
       "reviewed_visual_and_code_heartfelt_rain_window_deep": 1,
+      "reviewed_visual_and_code_heightfield_raymarch_river_reflection_deep": 1,
       "reviewed_visual_and_code_heightfield_traversal": 1,
       "reviewed_visual_and_code_hex_rgb_flower_pattern_deep": 1,
       "reviewed_visual_and_code_hex_truchet_log_polar_deep": 1,
@@ -342,12 +345,13 @@
       "reviewed_visual_and_code_wind_flame_texture_fbm_deep": 1,
       "reviewed_visual_and_code_wind_waker_ocean_foam_pattern_deep": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "structured_draft_from_generated_card": 56
+      "reviewed_visual_and_code_worley_snow_slope_moon_deep": 1,
+      "structured_draft_from_generated_card": 52
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 914
+        "count": 918
       },
       {
         "id": "cc_by_nc_sa",
@@ -362,7 +366,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 530
+        "count": 533
       },
       {
         "id": "raymarching-sdf",
@@ -372,7 +376,7 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 526
+        "count": 527
       },
       {
         "id": "fractal-folding",
@@ -387,12 +391,12 @@
       {
         "id": "water-terrain-nature",
         "title": "Water / Terrain / Nature",
-        "count": 253
+        "count": 252
       },
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 739
+        "count": 738
       },
       {
         "id": "path-tracing",
@@ -402,7 +406,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 394
+        "count": 395
       },
       {
         "id": "multi-pass-feedback",
@@ -412,32 +416,32 @@
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 194
+        "count": 196
       },
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 417
+        "count": 416
       },
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 322
+        "count": 321
       },
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 222
+        "count": 223
       },
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 345
+        "count": 346
       },
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 766
+        "count": 765
       },
       {
         "id": "optimization-code-golf",
