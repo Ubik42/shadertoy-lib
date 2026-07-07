@@ -1,0 +1,35 @@
+# 深度教学手册
+
+深度教学手册位于：
+
+```text
+curation/knowledge/teaching-manual/README.md
+```
+
+它由 `npm run learning:build` 自动生成，目标是把 1000 个 shader 变成可学习、可比较、可改写的教学体系。
+
+## 结构
+
+- `README.md`：手册总目录。
+- `00-technical-distribution.md`：技术分布总览。
+- `01-foundation/`：坐标、形状、随机、读代码。
+- `02-geometry/`：射线、SDF、高度场、体素、空间折叠。
+- `03-material/`：光照、透明、PBR、半透明、后处理。
+- `04-natural/`：水体、地形、云雾、火焰、宇宙。
+- `05-systems/`：多 pass、反馈、模拟、音频、交互。
+- `06-composition/`：风格、工程组织、性能、复刻。
+
+## 每章内容
+
+- 学习定位：本章概念、练习目标和读法。
+- 技术分布：本章样本数、难度、角色、预览能力、高频辅助技术。
+- 技术簇与合并阅读：把技术相近的 shader 放在一起比较。
+- 案例详解：逐个 shader 说明为什么读、做法拆解、独特亮点、学习动作、对照阅读和边界。
+
+## 维护方式
+
+手册不要手动改生成文件。要改内容时：
+
+1. 修改 `curation/deep-generated/shaders/*.md` 的深读文本，或修改 `curation/knowledge/learning-overrides.json` 的学习分类。
+2. 运行 `npm run learning:build`。
+3. 如改了知识源，先运行 `npm run knowledge:build && npm run taxonomy:build`。

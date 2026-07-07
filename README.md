@@ -10,6 +10,7 @@
 - 主数据集：`assets/love-top-1000`
 - 中文深读：`curation/deep-generated/shaders`
 - AI 知识索引：`curation/knowledge`
+- 深度教学手册：`curation/knowledge/teaching-manual/README.md`
 - Web 查看器：`preview`
 
 ## 架构边界
@@ -29,8 +30,8 @@ preview/
 
 assets/                       # shader 源码、metadata、缩略图、媒体镜像
 artifacts/                    # 渲染截图、验证报告
-curation/                     # 中文深读、主题页、AI 检索索引
-docs/                         # 流程说明和分析报告
+curation/                     # 中文深读、教学手册、AI 检索索引
+docs/                         # 工程入口文档、架构说明、流程说明和生成报告
 ```
 
 ## 初始化
@@ -162,6 +163,7 @@ npm run curation:batch
 npm run knowledge:build
 npm run knowledge:related-build
 npm run taxonomy:build
+npm run learning:build
 npm run knowledge:query -- --q="liquid glass refraction" --limit=8
 npm run knowledge:serve
 ```
@@ -185,7 +187,17 @@ npm run knowledge:serve
 
 分类主轴是“主分类”，辅助路径覆盖“技术实现”，其中运行能力归入技术实现下，用于前端树形浏览和 AI 检索过滤。
 
-Web 查看器会读取 `D:\Obsidian\3D\TA\渲染TA\ShaderToy.md` 的手动主分类区块。前端支持勾选多个 shader 后批量写入或清空主分类，新增的主分类标签会立即进入本地树形筛选。
+`npm run learning:build` 会从知识索引和人工学习分类覆盖生成：
+
+- `curation/knowledge/generated/shader-learning-map.json`
+- `curation/knowledge/generated/shader-learning-map.jsonl`
+- `curation/knowledge/generated/teaching-manual-manifest.json`
+- `curation/knowledge/shader-learning-book.md`
+- `curation/knowledge/shader-learning-book/*.md`
+- `curation/knowledge/teaching-manual/README.md`
+- `curation/knowledge/teaching-manual/**/*.md`
+
+其中 `shader-learning-book` 是轻量学习路线索引；`teaching-manual` 是面向人类学习的深度手册，会按 28 个学习章节拆分，包含技术分布、同类 shader 合并阅读、逐个 shader 做法拆解、独特亮点、边界和对照阅读。
 
 常用检索方式：
 
@@ -244,9 +256,9 @@ http://127.0.0.1:5177/preview/
 - 查看中文分析。
 - 查看 GLSL 源码。
 - 查看深读 Markdown 原文。
+- 打开完整教学手册。
 - 查看原始 metadata。
-- 按树形主分类和技术实现筛选。
-- 勾选多个 shader 后批量新增、修改或清空手动主分类。
+- 按学习分类、预览能力和搜索文本浏览。
 - 对包含 `sound` pass 的 shader 生成 30 秒本地音频并播放。
 - 对 `music` / `musicstream` 生成 WebAudio FFT/waveform 纹理；外部流缺失时使用 synthetic fallback。
 - 支持 `mic` / `webcam` 授权后的实时输入纹理。
@@ -274,6 +286,12 @@ npm run render:samples
 ## 相关文档
 
 - `docs/cloudflare-and-crawl-strategy.md`
+- `docs/README.md`
+- `docs/architecture.md`
+- `docs/knowledge-system.md`
+- `docs/teaching-manual.md`
+- `docs/pipeline.md`
+- `docs/viewer.md`
 - `docs/top-1000-crawl-log.md`
 - `docs/local-rendering-validation.md`
 - `docs/development-plan.md`

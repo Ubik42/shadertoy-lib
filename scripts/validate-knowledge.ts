@@ -67,6 +67,20 @@ interface TaxonomyTreeFile {
   }>;
 }
 
+interface TeachingManualManifestFile {
+  schema_version: 1;
+  totals: {
+    shaders: number;
+    reviewed: number;
+    stages: number;
+    chapters: number;
+    files: number;
+  };
+  entry: string;
+  technical_distribution: string;
+  files: Array<{ path: string; title: string }>;
+}
+
 const repoRoot = resolve(process.cwd());
 const generatedDir = 'curation/knowledge/generated';
 const errors: string[] = [];
@@ -268,6 +282,30 @@ function validateManifest(manifest: ManifestFile, records: KnowledgeRecord[]): v
   }
 }
 
+function validateTeachingManual(file: TeachingManualManifestFile | undefined, recordCount: number): void {
+  if (!file) {
+    warnings.push('teaching-manual: manifest not found; run npm run learning:build');
+    return;
+  }
+
+  requireCondition(file.schema_version === 1, 'teaching-manual: unsupported schema_version');
+  requireCondition(file.totals.shaders === recordCount, `teaching-manual: shader total ${file.totals.shaders} != ${recordCount}`);
+  requireCondition(file.totals.stages === 6, `teaching-manual: stages ${file.totals.stages} != 6`);
+  requireCondition(file.totals.chapters === 28, `teaching-manual: chapters ${file.totals.chapters} != 28`);
+  requireCondition(file.totals.files === file.files.length, `teaching-manual: files ${file.totals.files} != ${file.files.length}`);
+  requireCondition(existsRepo(file.entry), `teaching-manual: entry missing at ${file.entry}`);
+  requireCondition(existsRepo(file.technical_distribution), `teaching-manual: technical distribution missing at ${file.technical_distribution}`);
+
+  const seen = new Set<string>();
+  for (const item of file.files) {
+    requireCondition(Boolean(item.path), 'teaching-manual: file entry missing path');
+    requireCondition(Boolean(item.title), `teaching-manual: ${item.path} missing title`);
+    requireCondition(!seen.has(item.path), `teaching-manual: duplicate file ${item.path}`);
+    seen.add(item.path);
+    requireCondition(existsRepo(item.path), `teaching-manual: missing file ${item.path}`);
+  }
+}
+
 function main(): void {
   const records = readJson<KnowledgeRecord[]>(`${generatedDir}/shader-index.json`);
   const searchIndex = readJson<SearchIndex>(`${generatedDir}/search-index.json`);
@@ -283,6 +321,9 @@ function main(): void {
   const taxonomyTree = existsRepo(`${generatedDir}/taxonomy-tree.json`)
     ? readJson<TaxonomyTreeFile>(`${generatedDir}/taxonomy-tree.json`)
     : undefined;
+  const teachingManual = existsRepo(`${generatedDir}/teaching-manual-manifest.json`)
+    ? readJson<TeachingManualManifestFile>(`${generatedDir}/teaching-manual-manifest.json`)
+    : undefined;
 
   const recordIds = validateRecords(records);
   validateSearchIndex(searchIndex, recordIds, records.length);
@@ -291,6 +332,7 @@ function main(): void {
   validateRelatedIndex(relatedIndex, recordIds, records.length);
   validateTaxonomy(shaderTaxonomy, taxonomyTree, recordIds, records.length);
   validateManifest(manifest, records);
+  validateTeachingManual(teachingManual, records.length);
 
   console.log(`[knowledge:validate] records=${records.length} topics=${topics.length} warnings=${warnings.length}`);
   for (const warning of warnings.slice(0, 20)) console.warn(`[knowledge:validate:warn] ${warning}`);

@@ -18,8 +18,13 @@
     "topic_overrides_json": "curation/knowledge/generated/topic-overrides.json",
     "shader_taxonomy_json": "curation/knowledge/generated/shader-taxonomy.json",
     "taxonomy_tree_json": "curation/knowledge/generated/taxonomy-tree.json",
+    "shader_learning_map_json": "curation/knowledge/generated/shader-learning-map.json",
+    "shader_learning_map_jsonl": "curation/knowledge/generated/shader-learning-map.jsonl",
+    "teaching_manual_manifest_json": "curation/knowledge/generated/teaching-manual-manifest.json",
     "learning_map": "curation/knowledge/learning-map.md",
     "taxonomy_map": "curation/knowledge/taxonomy-map.md",
+    "shader_learning_book": "curation/knowledge/shader-learning-book.md",
+    "teaching_manual": "curation/knowledge/teaching-manual/README.md",
     "ai_context_pack": "curation/knowledge/ai-context-pack.md",
     "topic_pages": "curation/knowledge/topics/*.md"
   },

@@ -1,0 +1,1518 @@
+# 6.3 性能、压缩表达、Code Golf 与 Demoscene 技巧
+
+[返回教学手册目录](../README.md)
+
+所属阶段：完整作品：风格、工程组织、性能与改写
+
+学习短代码、高性价比近似、循环预算和视觉错觉。
+
+## 学习定位
+
+### 要掌握的概念
+
+- code golf
+- loop budget
+- cheap approximation
+- macro
+- demoscene
+- visual illusion
+
+### 练习目标
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+### 读法
+
+先把 shader 拆成模块，再看作者如何压缩表达、安排镜头、隐藏瑕疵和组织完整效果。
+
+## 本章技术分布
+
+- Shader 数量：37
+- 难度范围：1-5
+- 角色结构：案例 28，参考 5，封顶 4
+- 预览能力：完整可预览 26，媒体缺失 11
+
+高频辅助技术：
+
+| 技术路径 | 数量 |
+|---|---:|
+| 技术实现/几何生成/SDF_Raymarching | 28 |
+| 技术实现/运行能力/可完整预览 | 26 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 18 |
+| 技术实现/渲染与材质/体积渲染 | 17 |
+| 技术实现/运行能力/依赖外部媒体 | 17 |
+| 技术实现/音视频与输入/音乐 FFT | 13 |
+| 技术实现/程序信号/分形_空间折叠 | 12 |
+| 技术实现/后处理/Bloom_Glow | 12 |
+| 技术实现/渲染与材质/法线_阴影_AO | 12 |
+| 技术实现/运行能力/依赖音频 | 12 |
+| 技术实现/运行能力/缺失媒体资源 | 11 |
+| 技术实现/程序信号/Hash_随机 | 10 |
+
+## 技术簇与合并阅读
+
+同一技术簇内的 shader 不需要孤立阅读。先读优先级最高的代表案例，再横向比较它们在几何、材质、状态或后处理上的差异。
+
+### SDF 基元、布尔组合与 Raymarching（7）
+
+共同技术：学习短代码、高性价比近似、循环预算和视觉错觉。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/运行能力/可完整预览。
+
+| 代表 Shader | 难度 | 角色 | 差异看点 |
+|---|---:|---|---|
+| #721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g... | 4 | 参考 | 用少量 SDF primitive 的位置/旋转/大小数组编码复杂视觉目标，比直接画图更适合 4k/exegfx 场景。；把多个光照方向或采样类别暂存在 RGB 通道，最终 pa… |
+| #270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader | 5 | 封顶 | demoscene 风格可以用少量 SDF 基元加时间阈值制造多个镜头段落。；墙面 pattern 和几何 map 放在同一距离场里，能让纹理随空间稳定附着。；灰度调色配合强顶灯… |
+| #508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader | 4 | 案例 | 路径函数可以从噪声纹理采样，快速得到比纯三角函数更不规则的轨道。；对隧道飞行效果，重复单元加沿 ray 累计颜色比完整建模更省代码。；music stream 即使只做轻量调制，… |
+| #598 AsciiArt Teapot -  1117ch / code-golf 风格 Utah teapot SDF | 4 | 案例 | 旋转体对象可以用二维轮廓距离生成，大幅减少建模数据量。；整数打包控制点适合 shader toy/code golf，但需要额外文档说明编码。；命中后只做有限差分法线和少量阴影迭… |
+| #902 Microraymarcher (156 chars) / 以程序几何为核心的三维 shader | 2 | 案例 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；性能、压缩表达、Code Golf 与 Demoscene 技巧：学习短代码、高性价比近似、循环预算和视觉错觉… |
+| #497 Dark Transit / 极短的低步数隧道 raymarch | 2 | 案例 | 用路径函数 P(z) 同时驱动相机和场景中心，可以很便宜地做飞行隧道。；距离场不一定要精确，abs(s) 加小底步也能稳定推进短步数场景。；1/s 与 1/max(e,...) … |
+
+### 火焰、极光、闪电、等离子与能量线（7）
+
+共同技术：学习短代码、高性价比近似、循环预算和视觉错觉。主要共享 技术实现/运行能力/可完整预览、技术实现/几何生成/曲线_线段距离、技术实现/后处理/色调映射。
+
+| 代表 Shader | 难度 | 角色 | 差异看点 |
+|---|---:|---|---|
+| #419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting... | 4 | 案例 | 纤维/管线不一定要建真实圆柱，可以用“平面命中 + 曲线截面”近似。；把 motion blur 与 DOF 放在同一个外层采样循环里，适合 demoscene 快速出效果。；用… |
+| #485 Shield [284] / 极短的科幻 hex shield shader | 2 | 案例 | code-golf 光效常用多层累积替代显式体积 raymarch。；sqrt(1-dot(p,p)) 可快速给 2D 屏幕图案加球面感。；六边形网格可以通过 staggered… |
+| #531 Rocaille [200] / 200 字符级别的抽象光流 shader | 1 | 案例 | v += sin(v.yx*f + phase)/f 是很紧凑的二维湍流写法。；多层颜色可以直接用 cos(i + channelOffset) 得到相位错开的 RGB。；tan… |
+| #622 Plasma [238] / 短代码 plasma 能量球案例 | 1 | 案例 | 用 dot(p,p) 构造径向权重，可以快速得到球形或环形的视觉约束。；坐标反馈不一定要用 noise，三角函数互相喂入也能生成 fluid-like 的流动纹理。；abs(f.… |
+| #667 Waveform [315] / 极短的霓虹波形 raymarch | 2 | 案例 | 用倍频正弦叠加快速生成音频波形或电流线感的曲线。；镜像折叠坐标后改变步长权重，可以用很少代码做出倒影柔化。；cos(vec4 phase) 调色适合生成连续循环的多色霓虹。；若要… |
+| #89 Starship [320] / 320/512 字符风格的飞船残骸发光轨迹 shader | 2 | 案例 | 无状态粒子可以只靠 index + time + 屏幕坐标生成。；点光 falloff 加方向缩放能在极短代码里做出拖尾。；颜色相位使用不同 RGB 频率，会比固定橙色更活。 |
+
+### 云、雾、烟与体积积分（4）
+
+共同技术：学习短代码、高性价比近似、循环预算和视觉错觉。主要共享 技术实现/程序信号/Value_Perlin_Simplex 噪声、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/体积渲染。
+
+| 代表 Shader | 难度 | 角色 | 差异看点 |
+|---|---:|---|---|
+| #815 Stormy Torus [527] / code golf 风格的体积环面风暴样本 | 3 | 案例 | 对 torus 距离和噪声形态取 max()，可以把云状纹理限制在环面结构附近。；tanh() 是 compact shader 常用 tone mapping，能压住高亮累积。… |
+| #792 Aurora [399 chars] / 极短 volumetric godray 参考 | 2 | 案例 | Blue noise 可直接参与步进扰动，减少短循环体积光的条带感。；彩色光束可用距离相位 cos(R*freq + channelPhase) 生成，不一定需要调色板纹理。；代… |
+| #161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh... | 4 | 案例 | 在极简 shader 里，宏可以把 mainImage、resolution、texture sample 全部缩成短符号。；用 mod 和 abs 重复折叠空间，可以用很少代码… |
+| #246 Sunset [280] / 极短代码的日落云带 raymarch shader | 2 | 案例 | 通过让目标区域步长变小，可以在短 raymarch 中自然增加局部密度。；多频正弦扰动是短码 shader 替代噪声函数的常见办法。；cos(vec4 phase) 能用极少代码… |
+
+### 星空、星云、行星与宇宙尺度（4）
+
+共同技术：学习短代码、高性价比近似、循环预算和视觉错觉。主要共享 技术实现/运行能力/可完整预览、技术实现/后处理/Bloom_Glow、技术实现/几何生成/SDF_Raymarching。
+
+| 代表 Shader | 难度 | 角色 | 差异看点 |
+|---|---:|---|---|
+| #105 Singularity [381] / 极短公式写成的旋转黑洞视觉 | 2 | 案例 | 对数半径 + 时间旋转很适合做吸积盘、旋涡和能量环。；多次正弦扰动可在很少代码里制造复杂波纹。；指数形式的色彩映射能让亮区迅速聚焦，适合 code-golf 发光效果。 |
+| #249 Accretion [312] / 312 字符短码风格的吸积盘 shader | 2 | 案例 | 极坐标变换是短码吸积盘/旋涡类效果的核心。；把 raymarch 迭代号混入扰动相位，可以制造随深度变化的折射感。；余弦向量距离场能用很少代码生成亮环和条纹。；短码 shader… |
+| #970 Phosphor 2 [318] / 太空、星云或天体视觉效果 | 2 | 案例 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；性能、压缩表达、Code Golf 与 De… |
+| #252 Cosmic [256 Chars] / 256 字符级别的彩色宇宙轨道 shader | 1 | 案例 | 同心环可用 abs(length(coord)*scale；index) 做便宜衰减。；角度余弦裁剪能把完整 ring 变成分段 arc。；矩阵预变换比复杂相机更适合短码制造倾斜… |
+
+### 音频、鼠标、键盘与交互控制（3）
+
+共同技术：学习短代码、高性价比近似、循环预算和视觉错觉。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/运行能力/缺失媒体资源。
+
+| 代表 Shader | 难度 | 角色 | 差异看点 |
+|---|---:|---|---|
+| #645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader | 5 | 参考 | 字体可压成整数 bit mask，适合小体积 shader 或 intro 风格 UI。；先在低分辨率 fuv 空间构图，再按需要切回连续 uv，可以快速获得复古像素控制感。；用… |
+| #869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一... | 5 | 参考 | 把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。；性能、压缩表达、Code Golf 与 Demoscene 技巧… |
+| #399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt... | 5 | 封顶 | 小型 demo 可把随机函数和时间同步放 Common，主 pass 专注场景。；用 buffer 累积多 sample 可以在低代码量下模拟 DOF、反射和噪声质感。；音频驱动… |
+
+### 空间重复、镜像、折叠与分形距离估计（3）
+
+共同技术：学习短代码、高性价比近似、循环预算和视觉错觉。主要共享 技术实现/程序信号/分形_空间折叠、技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/体积渲染。
+
+| 代表 Shader | 难度 | 角色 | 差异看点 |
+|---|---:|---|---|
+| #746 One Way Trip / 太空、星云或天体视觉效果 | 5 | 参考 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把外部纹理/音频/视频等输入当作可替换资源层。 |
+| #575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader | 4 | 案例 | demo shader 可用绝对时间戳控制结构变化，接近音乐时间线思路。；glow 可以在距离函数内部累积，和 raymarch 主循环同步获得体积感。；max(abs(d),e… |
+| #380 [TWITCH] Mandelbox Sweeper / Twitch live coding 产物的 Mandelbo... | 4 | 案例 | Mandelbox 类折叠分形适合做无模型的宏大机械/峡谷空间。；短函数 live coding 风格能快速探索视觉，但后续整理要重命名。；逆光和高亮核心可以给复杂分形场景建立视… |
+
+### 2D 形状函数、mask 与抗锯齿（3）
+
+共同技术：学习短代码、高性价比近似、循环预算和视觉错觉。主要共享 技术实现/运行能力/可完整预览、技术实现/后处理/抗锯齿、技术实现/后处理/Bloom_Glow。
+
+| 代表 Shader | 难度 | 角色 | 差异看点 |
+|---|---:|---|---|
+| #260 Origami [318] / 318 字符级别的软阴影纸片 shader | 2 | 案例 | mat2(cos(angle + vec4(...))) 是极短的 2D 旋转写法。；用 clamp 到盒子边界再取长度，可以快速构造圆角方形 SDF。；短代码里可用同一个距离量… |
+| #406 glowingMarblingBlack / 极短的黑白 marbling 片元 shader | 1 | 案例 | 短代码 marbling 可以不用噪声表，直接用三角函数反馈坐标。；高对比黑白输出适合先验证流线结构，再替换彩色调色。；用少量循环迭代能在低代码量下制造复杂感。；这种条目适合作为… |
+| #5 Creation by Silexars / 极简 demoscene 风格的抽象光学 shader | 4 | 案例 | 用 length、sin/cos 和坐标折叠做中心对称结构。；RGB 通道轻微偏移可以制造色散/棱镜感。；黑底 + 高亮小面积发光是低成本提升视觉冲击力的办法。 |
+
+### 地形、山谷、沙漠与自然场景（2）
+
+共同技术：学习短代码、高性价比近似、循环预算和视觉错觉。主要共享 技术实现/几何生成/高度场追踪、技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT。
+
+| 代表 Shader | 难度 | 角色 | 差异看点 |
+|---|---:|---|---|
+| #557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader | 5 | 参考 | 把昂贵 fbm 预渲染到 buffer，可为主 pass 留出更多预算做场景合成。；高/低分辨率噪声缓存可以分别承担细节法线和大尺度内部结构。；4k intro 的时间线可直接用… |
+| #73 [2TC 15] Mystery Mountains / 极限压缩的程序化山脉 shader | 4 | 案例 | 多频纹理高度可以快速伪造连绵山脊。；步进深度天然可转成雾化和远近明暗。；极短 shader 适合学习“最小可行视觉结构”，不适合直接扩展维护。 |
+
+### 大型场景组织、材质 ID、模块化与镜头（2）
+
+共同技术：学习短代码、高性价比近似、循环预算和视觉错觉。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/分形_空间折叠、技术实现/渲染与材质/法线_阴影_AO。
+
+| 代表 Shader | 难度 | 角色 | 差异看点 |
+|---|---:|---|---|
+| #184 Then and Before - PC4k by Altair / PC 4k intro 式的程序化废墟城市 shader | 5 | 封顶 | 4k intro 里的大型场景可以拆成少数高密度函数，而不是资产列表。；Common 适合放压缩几何库，再由 Buffer/Image 组织时间线和后处理。；音频驱动 shade… |
+| #297 Reclaim the streets / live-coded 正交城市 morph shader | 5 | 封顶 | livecoding shader 往往用少数短函数承担多种形态，读时要按距离场角色拆解。；正交相机和左右镜像能让有限几何显得更宏大。；城市到自然的 morph 可以通过同一 S… |
+
+## 案例详解
+
+### #557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader
+
+- 原站：https://www.shadertoy.com/view/lX2GzD
+- 深读：[doc](../../../deep-generated/shaders/lX2GzD-MountainBytes_PPPP_4KiB_Windows.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：5 / 参考，优先级 93
+- 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、高度场追踪、SDF_Raymarching、音乐 FFT、Bloom_Glow、fBM_多层噪声
+- Pass/Input：pass buffer 2，common 1，image 1；input buffer 2，musicstream 1；预览 媒体缺失
+
+**为什么读它**
+
+一个 4KiB intro 风格的紫色霓虹山脉飞行 shader。它先在两个 buffer 中缓存不同尺度的 fbm，再在 Image pass 里按音乐时间线渲染高度场山脉、网格地面、太阳、行星、城市和内侧发光山体。
+
+**做法拆解**
+
+这是多 pass 4KiB intro 移植。Common 提供旋转、hash、value noise 和 fbm。Buffer A 输出高分辨率 fbm，用于山体高度和法线；Buffer B 输出低分辨率 fbm，用于雪线、内侧发光山体和较粗尺度的折射/透明效果。Image pass 读取两张 fbm 缓存，完成场景时间线和最终合成。 Image 中有明确音乐/part 时间结构：ibpm、per、g_part、g_beat 控制 intro 段落。cam_path(z) 给相机沿 z 方向的路径，导数用于朝向和倾斜。hf(sampler,p) 是高度函数，会根据相机偏移和当前 part 从 fbm 纹理取样，并通过翻转/平铺让有限缓存表现为连续山脉。 地形渲染用 rayMarch 对高度场前进，并在命中附近回退/缩步。skyRender 生成条纹太阳、城市地平线、巨大行星和后段出现的火箭；groundRender 生成霓虹网格、道路、高光和 bike flash。sceneRender 把天空反射、地面、山体、雪线和内侧发光混合到一起。 山体最有意思的部分是透明/内发光处理：外层高分辨率山体给结构和法线，低分辨率 fb…
+
+**独特亮点**
+
+把昂贵 fbm 预渲染到 buffer，可为主 pass 留出更多预算做场景合成。；高/低分辨率噪声缓存可以分别承担细节法线和大尺度内部结构。；4k intro 的时间线可直接用 part/beat 变量驱动画面段落。；高度场 raymarch 加天空/地面反射，是 synthwave 山地飞行的高效架构。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#184 Then and Before - PC4k by Altair / PC 4k intro 式的程序化废墟城市 shader、#746 One Way Trip / 太空、星云或天体视觉效果
+
+**边界与注意**
+
+- 画面强依赖作者调好的时间线和配色，拆出来单独复用需要重调。
+- 高度场渲染适合山脉，不适合任意封闭几何。
+- 本地预览没有音乐同步，只验证了视觉帧和源码结构。
+
+### #645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader
+
+- 原站：https://www.shadertoy.com/view/7lcczj
+- 深读：[doc](../../../deep-generated/shaders/7lcczj-_4k_Fantasy_Escape.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：5 / 参考，优先级 92
+- 技术标签：音频、鼠标、键盘与交互控制、Shader 内应用、小游戏、GUI 与文字系统、空间重复、镜像、折叠与分形距离估计、SDF_Raymarching、音乐 FFT、CRT_Glitch_扫描线、分形_空间折叠、Hash_随机
+- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+
+**为什么读它**
+
+Pico-8 风格 4k intro 时间轴 shader。它用整数编码像素字体和 16 色调色板做 intro/outro，用节拍变量驱动 glitch、wave、palette 量化和 KIFS/SDF 盒子场景，是学习 demoscene 时间轴编排与极简代码压缩的参考。
+
+**做法拆解**
+
+这是 single image pass 的 demoscene 时间轴 shader，外部 musicstream 主要用于原始 Shadertoy/音乐同步环境，本地缺少 SoundCloud 可解码音频时只能使用 synthetic fallback。 关键路径： - Letters[] 和 String6() 用整数 bit mask 编码 3x5 像素字体，最多一次打印 6 个字符。 - Pal[16] 是 Pico-8 调色板，intro、outro 和 palette quantization 都围绕它组织。 - time/beat/beatid/mesureid 把整段 intro 拆成音乐小节和节拍状态，控制文本、wave、glitch、几何转场。 - map() 是压缩的 SDF 几何：前段是 start box，后段用 KIFS 风格的 abs(p)-... 迭代盒子和少量圆环。 - cam() 用时间和小节随机数旋转相机。 - mainImage() 先构造低分辨率 fuv 像素空间，再进行 raymarch、背景、palette quantization、intro/outro 字幕和 lette…
+
+**独特亮点**
+
+字体可压成整数 bit mask，适合小体积 shader 或 intro 风格 UI。；先在低分辨率 fuv 空间构图，再按需要切回连续 uv，可以快速获得复古像素控制感。；用 beatid / mesureid 分段比到处写裸 iTime 更容易维护演出时间轴。；Palette quantization 可以把任意连续颜色压回固定调色板，形成统一风格。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#746 One Way Trip / 太空、星云或天体视觉效果、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...
+
+**边界与注意**
+
+- SoundCloud musicstream 没有本地音频镜像，当前预览只能用时间推进和 synthetic fallback，不能验证原曲同步。
+- 截图只覆盖 intro 文本阶段，未抽取中后段几何和 outro 画面。
+- 4k intro 代码为压缩/竞赛导向，可读性不适合直接作为普通工程模板。
+
+### #721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...
+
+- 原站：https://www.shadertoy.com/view/ts2cWm
+- 深读：[doc](../../../deep-generated/shaders/ts2cWm-Primitive_Portrait.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：4 / 参考，优先级 92
+- 技术标签：SDF 基元、布尔组合与 Raymarching、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、鼠标、纹理采样、Blur_Gaussian_Bokeh、色调映射
+- Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，texture 1；预览 完整可预览
+
+**为什么读它**
+
+Primitive Portrait 是一个用少量多面体和路径追踪阴影生成肖像的 executable graphics shader。它的画面看起来像灰泥墙上的人像摄影，但实现方式是把一组 icosahedron/dodecahedron/octahedron SDF 摆放到特定位置，让光照和阴影在墙面上合成肖像。知识库中应把它作为“用几何投影/阴影编码…
+
+**做法拆解**
+
+代码结构为 self-feedback buffer + image，复杂度为 medium。Buffer A 做低样本路径追踪/时间积累，Image 把累积结果转为灰度肖像并叠加暗角、曝光、gamma 和小 logo。 主要技术归类应收敛为：SDF primitives、path traced shadows、temporal accumulation、executable graphics minified scene、procedural portrait、plaster wall texture、postprocess tonemapping。 - GLSL 行数：384 - GLSL 字节数：9100 - 主要函数名：bokeh, getConeSample, getSampleBiased, hash2, mainImage, ortho, primTransform, rotate, scene, sdDodecahedron, sdIcosahedron, sdOctahedron, sdRect, sdf, sky, trace2, trace5 - bufferReads: 2 - textureSam…
+
+**独特亮点**
+
+用少量 SDF primitive 的位置/旋转/大小数组编码复杂视觉目标，比直接画图更适合 4k/exegfx 场景。；把多个光照方向或采样类别暂存在 RGB 通道，最终 pass 再按权重合成目标单色画面。；Buffer feedback 可用于渐进式 path tracing：每帧只加一个有抖动的低成本样本，长时间积累后得到柔和阴影。；墙面只需要非常弱的纹理扰动，就能让纯灰背景获得真实材料感。；最终灰度合成、暗角和黑位提升对“墙面肖像”观感很关键，可作为类似视觉的后处理模板。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...
+
+**边界与注意**
+
+- 它强依赖硬编码的 primitive 布局，换一个肖像就需要重新优化几何体参数，不能直接泛化成通用图像转换器。
+- 画面需要时间积累；低帧数或刚重置时会有采样噪声。
+- 视觉效果来自光影错觉，复用时要同时控制几何体、相机、墙面位置和光源方向。
+
+### #746 One Way Trip / 太空、星云或天体视觉效果
+
+- 原站：https://www.shadertoy.com/view/WlSSWV
+- 深读：[doc](../../../deep-generated/shaders/WlSSWV-One_Way_Trip.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：5 / 参考，优先级 91
+- 技术标签：空间重复、镜像、折叠与分形距离估计、音频、鼠标、键盘与交互控制、星空、星云、行星与宇宙尺度、SDF_Raymarching、音乐 FFT、视频输入、分形_空间折叠、Value_Perlin_Simplex 噪声
+- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+
+**为什么读它**
+
+One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、fractal iteration / folding、lighting / material shading。它还会采样 musi…
+
+**做法拆解**
+
+代码结构初判为 single image pass，复杂度为 high。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；audio-reactive: audio / sound reactive。 - GLSL 行数：356 - GLSL 字节数：13467 - 主要函数名：ao, campath, de, logo, lookat, mainImage, march, normal, pitpath, rect, rot2D, rot2Ddeg, shade, shadow, tri - bufferReads: 0 - textureSamples: 0 - loops: 6 - noiseMe…
+
+**独特亮点**
+
+用距离场或 raymarching 把几何体直接写在片元着色器里。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把外部纹理/音频/视频等输入当作可替换资源层。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#970 Phosphor 2 [318] / 太空、星云或天体视觉效果
+
+**边界与注意**
+
+- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
+- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- thumbnail: assets/love-top-1000/000138-WlSSWV-One_Way_Trip/thumbnail.jpg
+
+### #869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...
+
+- 原站：https://www.shadertoy.com/view/3sBBRK
+- 深读：[doc](../../../deep-generated/shaders/3sBBRK-_4k_The_vanishing_of_Ashlar.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：5 / 参考，优先级 91
+- 技术标签：音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、PBR、BRDF、粗糙度与金属度、解析几何求交、SDF_Raymarching、音乐 FFT、视频输入、Bloom_Glow
+- Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，musicstream 1；预览 媒体缺失
+
+**为什么读它**
+
+[4k] The vanishing of Ashlar 是一个[4k] The vanishing of Ashlar 相关的程序视觉效果。代码结构属于 buffer + image，主要技术线索包括 lighting / material shading、path tracing / ray tracing、postprocess / screen f…
+
+**做法拆解**
+
+代码结构初判为 buffer + image，复杂度为 high。 主要技术归类为：lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：426 - GLSL 字节数：12764 - 主要函数名：box, frontocta, insidedist, mainImage, octaedge, rnd, rnd23, rnd31, rnd33, rot, sat - bufferReads: 0 - textureSamples: 2 - loops: 4 - noiseMentions: 2 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 1 - derivat…
+
+**独特亮点**
+
+把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。；性能、压缩表达、Code Golf 与 Demoscene 技巧：学习短代码、高性价比近似、循环预算和视觉错觉。；技术实现/几何生成/解析几何求交
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...
+
+**边界与注意**
+
+- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
+- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- thumbnail: assets/love-top-1000/000124-3sBBRK-_4k_The_vanishing_of_Ashlar/thumbnail.jpg
+
+### #399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...
+
+- 原站：https://www.shadertoy.com/view/Ws2cDD
+- 深读：[doc](../../../deep-generated/shaders/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：5 / 封顶，优先级 90
+- 技术标签：音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、解析几何求交、SDF_Raymarching、音乐 FFT、Blur_Gaussian_Bokeh、Hash_随机
+- Pass/Input：pass buffer 1，common 1，image 1；input buffer 1，musicstream 1；预览 媒体缺失
+
+**为什么读它**
+
+一个音乐同步的 4k intro 风格 buffered raytracing shader。Buffer A 负责随机相机、线缆/盒体求交、DOF 和多反射采样，Image pass 做屏幕空间扩散，最终得到蓝色粒噪隧道和节奏化灯光。
+
+**做法拆解**
+
+结构为 Common、Buffer A、Image。Common 只放音乐同步偏移和随机函数。Buffer A 是主渲染：box、cyl、plane 在全局 trace 状态里不断更新最近命中，trace 组合线缆、盒体和柱状结构；主循环使用多 sample、随机镜头偏移和反射递归来做 DOF 与路径追踪式光照。 Image pass 从 Buffer A 读取结果，并用 25 次附近采样做后期扩散/模糊。音乐流用于 BPM/section timing，让相机、灯光和随机段落与音频同步。
+
+**独特亮点**
+
+小型 demo 可把随机函数和时间同步放 Common，主 pass 专注场景。；用 buffer 累积多 sample 可以在低代码量下模拟 DOF、反射和噪声质感。；音频驱动最好同时记录无音频预览状态，方便离线知识库复查。；box/cyl/plane 以过程式命中更新组织，比完整 SDF map 更贴近简化 ray tracer。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
+
+**边界与注意**
+
+- musicstream 会影响最终节奏，本地静态截图不能代表完整 demo。
+- 画面依赖采样积累，短 settle 时间下噪声偏高。
+- 4k intro 写法压缩较强，变量语义需要人工整理后才适合教学。
+
+### #184 Then and Before - PC4k by Altair / PC 4k intro 式的程序化废墟城市 shader
+
+- 原站：https://www.shadertoy.com/view/3ddGzn
+- 深读：[doc](../../../deep-generated/shaders/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：5 / 封顶，优先级 89
+- 技术标签：大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制、地形、山谷、沙漠与自然场景、SDF_Raymarching、音乐 FFT、路径追踪、体积渲染、依赖音频
+- Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，musicstream 1；预览 媒体缺失
+
+**为什么读它**
+
+一个 PC 4k intro 式的程序化废墟城市 shader。它用压缩的距离场函数生成灰阶城市、悬浮核心和破损细节，并把音乐/时间作为镜头推进的一部分；本地单帧偏暗，但源码和缩略图显示其目标是叙事型 demo 场景。
+
+**做法拆解**
+
+这个 shader 是 4k intro 风格的多 pass 作品，Buffer A 接入音频/音乐流，Common 里集中放置 vcore、lattice、vines 等几何与场景函数。map 用距离场组合城市废墟、晶格、藤蔓或破碎结构，cb 一类函数负责方盒/建筑块的局部造型。 代码结构体现的是“压缩场景电影”思路：不是导入城市模型，而是用少数函数生成多个视觉层级，包括建筑、漂浮核心、细碎结构和随时间推进的镜头。音乐输入会影响时间线或强度，所以本地预览如果没有完整音频/正确帧段，容易停在偏暗或信息不足的片段。
+
+**独特亮点**
+
+4k intro 里的大型场景可以拆成少数高密度函数，而不是资产列表。；Common 适合放压缩几何库，再由 Buffer/Image 组织时间线和后处理。；音频驱动 shader 本地分析时要额外记录预览帧段，否则容易误判画面。；灰阶、强轮廓和高反差能节省色彩复杂度，把注意力集中到结构。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...
+
+**边界与注意**
+
+- 本地渲染样本偏暗，当前文档对视觉效果的判断部分依赖缩略图。
+- 作品与音乐/时间线强绑定，静态截图无法完整说明体验。
+- 代码为了体积极小而写得很密，后续若要复用需要先拆解命名。
+
+### #270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader
+
+- 原站：https://www.shadertoy.com/view/ttlXRf
+- 深读：[doc](../../../deep-generated/shaders/ttlXRf-in_my_crawl_space.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：5 / 封顶，优先级 89
+- 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、Blur_Gaussian_Bokeh、分形_空间折叠、法线_阴影_AO
+- Pass/Input：pass buffer 1，image 1；input buffer 2，musicstream 1；预览 媒体缺失
+
+**为什么读它**
+
+一个 4k intro 移植的灰度通道 raymarch shader。它用时间驱动的距离场组合走廊、灯箱、圆角盒、栅格和墙面纹理，并通过雾化与后期模糊形成阴暗 crawl-space 镜头。
+
+**做法拆解**
+
+这是 Windows 4k intro 的 Shadertoy 移植。Image pass 很薄，主要读取 Buffer A 的结果并做显示/合成；Buffer A 里才是真正的场景 raymarch。map 根据时间分段构造通道、墙体、灯箱、旋转圆角盒、柱子和后续变体，sdRoundBox 是主要几何基元之一。pattern 给墙面/地面生成重复纹理，vines 通过折叠和旋转坐标生成沿空间蔓延的细长结构。 normal 从 map 取差分法线，主循环按时间 iTime 推进镜头和场景事件。由于原作来自 4k intro，代码非常压缩，很多视觉变化由时间阈值和少量函数复用控制，而不是清晰的对象系统。
+
+**独特亮点**
+
+demoscene 风格可以用少量 SDF 基元加时间阈值制造多个镜头段落。；墙面 pattern 和几何 map 放在同一距离场里，能让纹理随空间稳定附着。；灰度调色配合强顶灯，很适合突出体积雾和通道深度。；Shadertoy 移植时可以把复杂渲染集中在 Buffer A，Image pass 保持简单。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...
+
+**边界与注意**
+
+- 源码中未看到明确许可声明，但描述指出它是已有 4k intro 的移植，带有原作上下文。
+- 当前截图只是其中一个时间片，不能代表完整 intro 的镜头变化。
+- 代码高度压缩，后续自动分析应标为 demoscene port / procedural corridor / timeline-driven SDF。
+
+### #297 Reclaim the streets / live-coded 正交城市 morph shader
+
+- 原站：https://www.shadertoy.com/view/fdSGWw
+- 深读：[doc](../../../deep-generated/shaders/fdSGWw-Reclaim_the_streets.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：5 / 封顶，优先级 89
+- 技术标签：大型场景组织、材质 ID、模块化与镜头、空间重复、镜像、折叠与分形距离估计、SDF_Raymarching、分形_空间折叠、法线_阴影_AO、可完整预览
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+一个 live-coded 正交城市 morph shader。它用压缩的 SDF box、环形和折叠重复结构构造街道、路灯、建筑与有机藤蔓，并用时间驱动城市被自然结构侵入/重塑的 demoscene 转场。
+
+**做法拆解**
+
+源码开头说明这是 Revision 2021 Shader Showdown 半决赛现场 25 分钟 live coding 的获胜 shader。代码高度压缩，bo 是 box 距离，fb 生成环形/柱状/路灯/有机结构片段，mp 是主距离/材质场，会在循环中对空间做旋转、折叠、缩放和重复，逐层生成街道与有机管线的混合。 tr 是 raymarch 函数，固定正交方向向前 march；主函数计算法线、AO/soft shadow 宏，并用时间 tt=mod(iTime,62.82)+8. 驱动转场和形态变化。标题里的 reclaim 体现在城市几何和自然/有机结构的 morph。
+
+**独特亮点**
+
+livecoding shader 往往用少数短函数承担多种形态，读时要按距离场角色拆解。；正交相机和左右镜像能让有限几何显得更宏大。；城市到自然的 morph 可以通过同一 SDF 中的 mix/时间参数实现。；现场作品的注释是重要元数据，应记录比赛、时间和创作上下文。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#746 One Way Trip / 太空、星云或天体视觉效果、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#970 Phosphor 2 [318] / 太空、星云或天体视觉效果、#645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader
+
+**边界与注意**
+
+- 源码中未看到明确许可声明。
+- 代码为现场压缩写法，可读性和可维护性不高。
+- 本地截图只是一帧，无法覆盖 62 秒转场。
+
+### #508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader
+
+- 原站：https://www.shadertoy.com/view/Ms2fWW
+- 深读：[doc](../../../deep-generated/shaders/Ms2fWW-_SH17B_HellCarting.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：4 / 案例，优先级 89
+- 技术标签：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、音乐 FFT、纹理采样、Value_Perlin_Simplex 噪声
+- Pass/Input：pass image 1；input cubemap 1，musicstream 1，texture 1；预览 媒体缺失
+
+**为什么读它**
+
+一个 4k/比赛风格的地狱隧道飞行 shader。它用纹理驱动路径、重复单元和短循环体积步进，生成红色矿车通道的速度感。
+
+**做法拆解**
+
+单 Image pass，输入包括 cubemap、噪声纹理和 music stream。Path(x) 从纹理里采样得到路径偏移，宏 S(x) 把 z 位置映射成隧道中心的横向摆动。主函数里 p.z += iTime*8，相当于相机不断向前推进。 核心循环从 i=1.5 递减，每次根据当前点的 z 和纹理噪声调整木梁间隔，再用 abs(mod(c=p+S(p.z),8)-4) 得到重复隧道单元。r 标记梁柱区域，s 从 cubemap/纹理采样出粗糙明暗，距离项 x=min(t.x+f,t.y)-s.x*(1-r)-r*.8 同时描述洞壁和横梁。随后沿视线 p -= d*x*.5 推进并累计红橙色。 它不是严格的长距离 SDF 物理渲染，更像压缩体积步进：用重复结构和颜色权重在循环中堆出高速穿行的隧道。
+
+**独特亮点**
+
+路径函数可以从噪声纹理采样，快速得到比纯三角函数更不规则的轨道。；对隧道飞行效果，重复单元加沿 ray 累计颜色比完整建模更省代码。；music stream 即使只做轻量调制，也能给比赛 shader 增加现场反馈入口。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#746 One Way Trip / 太空、星云或天体视觉效果、#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...
+
+**边界与注意**
+
+- 代码高度压缩，变量语义弱，不适合作为清晰工程模板直接复用。
+- 场景主要靠颜色和重复节奏成立，几何细节在静态截图里不如运动中明显。
+
+### #575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader
+
+- 原站：https://www.shadertoy.com/view/wdBGWD
+- 深读：[doc](../../../deep-generated/shaders/wdBGWD-Mist_by_Ohno_-_part2.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：4 / 案例，优先级 89
+- 技术标签：空间重复、镜像、折叠与分形距离估计、云、雾、烟与体积积分、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、Bloom_Glow、CRT_Glitch_扫描线、分形_空间折叠
+- Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
+
+**为什么读它**
+
+一个 4KB demo 风格的时间编排 raymarch shader。它用极坐标重复、镜像折叠、cube-cross 差集和扭转管道构成抽象几何，并在距离函数里累积 glow，再用 glitch 段落和暗色 vignette 形成 mist demo 片段。
+
+**做法拆解**
+
+单 Image pass，作者说明这是 4KB demo Mist 的第二部分 Shadertoy port。代码围绕时间段落编排，mainImage 先把 iTime 映射到 demo 内部时间：time=mod(iTime,43+10.4)+45，并跳过某段时间窗口；后面所有几何变化都由具体时间戳的 smoothstep 或 if(time>...) 触发。 核心距离函数是 de(p)。它大量使用极坐标重复 amod2、镜像排序 mo、旋转 r2d 和周期重复 re。先按时间对 p.xy 做旋转、镜像、角向重复和半径偏移，再构造两个几何层：一个是由 cube 与 signed cross sc 相减形成的 fractal primitive，另一个是 prim(q) 生成的扭转圆柱/管状结构。二者取 union 后返回距离。 全局变量 g 在 de 中累积 glow：距离越小，g += constant/(epsilon+d*d) 越大。raymarch_lsdlive 只跑 50 次左右，为了避免 banding，用屏幕随机 dither 轻微扰动步长；还用 d=max(abs(d),0.002) 做 phantom…
+
+**独特亮点**
+
+demo shader 可用绝对时间戳控制结构变化，接近音乐时间线思路。；glow 可以在距离函数内部累积，和 raymarch 主循环同步获得体积感。；max(abs(d),epsilon) 的 phantom mode 适合做幽灵状/雾状结构。；极坐标重复与镜像折叠组合能用少量代码产生复杂放射结构。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#746 One Way Trip / 太空、星云或天体视觉效果
+
+**边界与注意**
+
+- 画面强依赖时间段，单帧可能非常暗。
+- 全局 glow 在距离函数中累加，理解和调参都比纯 SDF 更绕。
+- 这是 demo part 移植，缺少原始音乐同步时节奏感会弱很多。
+
+### #815 Stormy Torus [527] / code golf 风格的体积环面风暴样本
+
+- 原站：https://www.shadertoy.com/view/tcccRl
+- 深读：[doc](../../../deep-generated/shaders/tcccRl-Stormy_Torus_527_.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：3 / 案例，优先级 89
+- 技术标签：云、雾、烟与体积积分、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、色调映射、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、依赖 Volume 资源
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+一个 code golf 风格的体积环面风暴样本。它适合学习如何用极少变量把 torus 距离、湍流扰动、体积累积和色相变化压在一个 march 循环里。
+
+**做法拆解**
+
+这是单 Image pass，无外部输入。所有逻辑都在 mainImage() 内，并提供一份 “Not so golfed version” 注释，便于理解。 主循环最多 100 步，用 d 表示沿视线累积距离，k = vec3((I+I-r.xy)/r.y*d, d-10.) 生成当前采样点。k.xz 随时间旋转；当 k.y < -6.3 时做一次折返并降低最终亮度 m，形成镜面/下半部变化。 内层循环用 p.yz += cos(...) - abs(dot(sin(...), ...)) 迭代扰动点位，制造风暴湍流。距离估计混合两类形态：sin(length(ceil(4.*k.z)+k)) 的格状/云状纹理，以及 sin(length(p)-1.) 的球形扰动，再与 torus 距离 sqrt(dot(k,k)+16.-8.*length(k.xy))-1.5 做 max()。颜色每步用 1.3/w * sin(vec4(1,2,3,1)+i*.5) 累积，最后 tanh(O*O/1e6)*m tone map。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs …
+
+**独特亮点**
+
+对 torus 距离和噪声形态取 max()，可以把云状纹理限制在环面结构附近。；tanh() 是 compact shader 常用 tone mapping，能压住高亮累积。；注释中的未压缩版本可作为理解 golfed 主体的桥梁。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#792 Aurora [399 chars] / 极短 volumetric godray 参考、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...
+
+**边界与注意**
+
+- 代码高度压缩，变量复用多，不适合直接作为工程模板。
+- 距离场和体积密度都是经验混合，不能按严格 SDF 或物理体积解释。
+- 源码为 CC BY-NC-SA 4.0，复用或改写时需要保留授权约束。
+
+### #328 20210930_CLUB-CAVE-09 / 现场 live-coded 的反馈路径追踪洞穴
+
+- 原站：https://www.shadertoy.com/view/ss3SD8
+- 深读：[doc](../../../deep-generated/shaders/ss3SD8-20210930_CLUB-CAVE-09.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：4 / 案例，优先级 88
+- 技术标签：法线、阴影、AO 与基础光照、多 Pass 管线、反馈 Buffer 与时间累积、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、路径追踪、反射_折射_Fresnel、可完整预览
+- Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
+
+**为什么读它**
+
+一个现场 live-coded 的反馈路径追踪洞穴。它用盒体相交和递归式空间切分生成块状隧道，再用红白发光材质、随机反射和上一帧反馈累积，形成噪点丰富的俱乐部视觉场景。
+
+**做法拆解**
+
+这是 Buffer A + Image 的反馈式路径追踪。Image pass 基本只显示 Buffer A；真正逻辑在 Buffer A。源码使用短宏和 live-coding 风格函数：tbox 做盒体相交，qt 在射线方向上构造类似 quadtree/subdivision 的格子结构，时间偏移让洞穴块体不断变化。主循环大约 200 步，在红、白、蓝等材料间选择 emission/反射/漫反射贡献，并把当前采样与上一帧 buffer 混合，靠时间累积降低噪声。 作者描述这是 CLUB CAVE 现场 45 分钟写出的 live coding session，所以代码刻意短促、直接、带 improvisation 痕迹。它的价值在于展示如何用少量结构和反馈累积制造可演出的视觉强度。
+
+**独特亮点**
+
+Live coding 场景可以牺牲可读性，优先用短函数和反馈累积快速获得复杂画面。；块状空间的视觉强度来自格子切分、孔洞、强色 emission 和相机运动。；Path tracing 噪声在演出视觉中不一定是缺陷，配合反馈会成为风格。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader
+
+**边界与注意**
+
+- 源码可维护性较低，变量名和宏明显服务于现场速度。
+- 依赖纹理与上一帧反馈；单帧截图不能完整体现时间累积后的稳定效果。
+
+### #380 [TWITCH] Mandelbox Sweeper / Twitch live coding 产物的 Mandelbo...
+
+- 原站：https://www.shadertoy.com/view/3lyXDm
+- 深读：[doc](../../../deep-generated/shaders/3lyXDm-_TWITCH_Mandelbox_Sweeper.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：4 / 案例，优先级 88
+- 技术标签：空间重复、镜像、折叠与分形距离估计、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Bloom_Glow、分形_空间折叠、体积渲染、可完整预览、粒子系统
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+一个 Twitch live coding 产物的 Mandelbox 分形飞行 shader。它用压缩的 raymarch/距离场函数生成黑蓝色管廊和金色分形核心，再通过发光、雾和后处理制造高速穿梭的 demoscene 视觉。
+
+**做法拆解**
+
+代码行数不多但高度压缩，函数名如 mp、tr、fb、bo 带有 live coding 风格。核心是 Mandelbox/mandelbulb 类分形距离场或密度场，tr 负责沿射线推进，fb 之类函数叠加发光、雾和后处理。标签中的 particles/beam/glow/starfield 与截图中的金色发光通道相符。 它的重点不是可维护架构，而是现场编码时用短函数快速搭出分形空间、体积发光和镜头速度感。
+
+**独特亮点**
+
+Mandelbox 类折叠分形适合做无模型的宏大机械/峡谷空间。；短函数 live coding 风格能快速探索视觉，但后续整理要重命名。；逆光和高亮核心可以给复杂分形场景建立视觉焦点。；黑蓝冷色几何配金色发光，是分形飞行类效果的稳定配色。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#970 Phosphor 2 [318] / 太空、星云或天体视觉效果、#645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
+
+**边界与注意**
+
+- 代码压缩明显，可读性低于教学型 shader。
+- 视觉高度依赖镜头和曝光，静态截图只能覆盖一个片段。
+- 语义类别混合了地形、分形、粒子和能量，不适合单标签归类。
+
+### #419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
+
+- 原站：https://www.shadertoy.com/view/md2GWW
+- 深读：[doc](../../../deep-generated/shaders/md2GWW-_In_rcia_2022_Glowing_Fibers.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：4 / 案例，优先级 88
+- 技术标签：火焰、极光、闪电、等离子与能量线、音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、音乐 FFT、Bloom_Glow、Blur_Gaussian_Bokeh
+- Pass/Input：pass common 1，image 1；input music 1；预览 完整可预览
+
+**为什么读它**
+
+一个 live coding 风格的发光纤维 raycasting shader。它把空间中的许多局部平面当作纤维截面，沿时间函数弯曲纤维曲线，并用多次时间/焦距采样制造运动模糊和景深，最终得到灰阶发光丝束。
+
+**做法拆解**
+
+Image pass 引入 music 输入，但主图像代码主要使用 iTime、BPM 修正时间和随机种子驱动，没有直接采样音频频谱。hash12、perlin1d、stepNoise 和 fiberShape 负责生成纤维沿长度方向的周期性弯曲轮廓。 核心循环分两层：外层 nS 次采样用于 motion blur 和 DOF，内层最多 50 次把空间切成一系列纤维平面并做 raycasting。命中后根据 fiberShape 的梯度调整法线，用视线、伪光照、随机 ID 和沿线滚动的亮点叠加强发光。common.glsl 中保留了相近的 live coding 版本，image.glsl 是整理后的主实现。
+
+**独特亮点**
+
+纤维/管线不一定要建真实圆柱，可以用“平面命中 + 曲线截面”近似。；把 motion blur 与 DOF 放在同一个外层采样循环里，适合 demoscene 快速出效果。；用曲线函数差分得到局部梯度，可为非 SDF 形状补一个可用法线。；live coding 作品整理时应区分 common 中的草稿/备份和 image 中的最终主逻辑。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader
+
+**边界与注意**
+
+- 50 个平面乘多次采样成本较高，画质强依赖采样数。
+- 图像 pass 虽有 music 输入元数据，但当前源码没有明确 FFT 驱动，不能当作音频响应 shader 归类。
+- 灰阶强噪声是风格的一部分，批量截图的单帧不一定代表动效最佳时刻。
+
+### #529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道
+
+- 原站：https://www.shadertoy.com/view/cl3XRX
+- 深读：[doc](../../../deep-generated/shaders/cl3XRX-Enter_The_Matrix_399_chars_.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：3 / 案例，优先级 88
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、火焰、极光、闪电、等离子与能量线、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、2D SDF 图形、纹理采样、分形_空间折叠、Hash_随机
+- Pass/Input：pass image 1；input texture 1；预览 完整可预览
+
+**为什么读它**
+
+一个 399 字符 Matrix 隧道。它把 3D 空间折叠成推进中的离散字符网格，用纹理 alpha 作为字形遮罩，再沿射线累积绿色发光字符。
+
+**做法拆解**
+
+单 Image pass，核心是极短代码压缩。片元坐标先经旋转矩阵和时间驱动的正弦角度变换成射线方向，p.z += T 让采样空间持续向前推进，p.y = abs(abs(p.y)-1.) 把空间折叠成上下对称的通道。 主循环 R++ < 66. 负责沿射线累积颜色。每一步用 ceil(p*4.) 取得离散格点，再通过 fract(dot(..., sin(...)) + X) 构造伪随机值。X.g += 4. 把颜色压到绿色字符主题上。 字符形状来自纹理 alpha：texture(iChannel0, (p.xz+ceil(T+X.x))/4.).a 被 smoothstep 和高次幂放大成 glyph mask。变量 M 同时影响距离步进和亮度分母；当采样点靠近字符笔画时，I += ... / M/M / exp(A*.1) 会产生强烈的荧光累积。 原作注释里还保留了 499 字符的展开版，方便看出它是随机格点、纹理字符、指数雾化和短 raymarch 的组合，而不是复杂场景建模。
+
+**独特亮点**
+
+短代码 shader 可以用 ceil 离散空间，再用 hash 为每个格点分配字符和颜色。；字体或符号类视觉可以直接复用纹理 alpha，不必在 shader 中手写字形。；把步进距离、遮罩和亮度绑定在同一个变量上，可以用很少代码得到“越靠近字符越亮”的体积感。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#792 Aurora [399 chars] / 极短 volumetric godray 参考、#667 Waveform [315] / 极短的霓虹波形 raymarch、#622 Plasma [238] / 短代码 plasma 能量球案例、#497 Dark Transit / 极短的低步数隧道 raymarch
+
+**边界与注意**
+
+- 可读性为压缩让路，变量复用较重，不适合作为工程代码模板。
+- 字符细节依赖输入纹理，本地渲染如果缺少对应纹理会退化成抽象网格光效。
+
+### #598 AsciiArt Teapot -  1117ch / code-golf 风格 Utah teapot SDF
+
+- 原站：https://www.shadertoy.com/view/XsSGzG
+- 深读：[doc](../../../deep-generated/shaders/XsSGzG-AsciiArt_Teapot_-_1117ch.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：4 / 案例，优先级 88
+- 技术标签：SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、曲线_线段距离、SDF_Raymarching、鼠标、法线_阴影_AO、反射_折射_Fresnel、可完整预览
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+一个 code-golf 风格 Utah teapot SDF。它把茶壶轮廓压进整数数组，再用少量宏解码距离函数、raymarch、法线、阴影和红色材质。
+
+**做法拆解**
+
+这是高度压缩的单 Image pass。源码用宏把控制点和几何计算挤在一起，T 数组存储轮廓/控制点数据，A(i) 从整数中解码二维点。B(i) 根据相邻控制点计算一段二次曲线/轮廓到当前点的距离，并把最近参数写入全局 K。 M(p) 是主距离函数：先平移缩放，再用多段 B(i) 组合壶身轮廓、口沿、盖子和把手，局部还通过旋转/归一化让二维轮廓绕轴形成三维 teapot。主函数设置相机，支持用鼠标控制竖直视角，raymarch 最多 99 步。命中后用四点差分估算法线，再做一轮简化软阴影和高光。 最终颜色通过背景灰、漫反射和镜面项混合，形成红色茶壶。代码目标明显是用很少字符表达完整模型，因此牺牲了可读性。
+
+**独特亮点**
+
+旋转体对象可以用二维轮廓距离生成，大幅减少建模数据量。；整数打包控制点适合 shader toy/code golf，但需要额外文档说明编码。；命中后只做有限差分法线和少量阴影迭代，就能得到可读的产品轮廓。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#497 Dark Transit / 极短的低步数隧道 raymarch、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...、#508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader、#815 Stormy Torus [527] / code golf 风格的体积环面风暴样本
+
+**边界与注意**
+
+- 源码极度压缩，变量语义弱，不适合作为可维护工程模板。
+- 模型为固定茶壶，控制点数据没有通用编辑接口。
+- 注释标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0，复用需核对授权。
+
+### #792 Aurora [399 chars] / 极短 volumetric godray 参考
+
+- 原站：https://www.shadertoy.com/view/M3dSzs
+- 深读：[doc](../../../deep-generated/shaders/M3dSzs-Aurora_399_chars_.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：2 / 案例，优先级 88
+- 技术标签：云、雾、烟与体积积分、火焰、极光、闪电、等离子与能量线、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、体素_网格遍历、纹理采样、抗锯齿、Hash_随机
+- Pass/Input：pass image 1；input texture 1；预览 完整可预览
+
+**为什么读它**
+
+一个极短 volumetric godray 参考。它用少量 raymarch 步进、blue noise 抖动和相位色彩函数，快速制造彩色棱镜极光。
+
+**做法拆解**
+
+这是单 Image pass，iChannel3 是 blue noise 纹理：_media/media/a/cb49c003b454385aa9975733aff4571c62182ccdda480aaba9a8d250014f00ec.png。源码刻意压缩成 399 字符风格，所有逻辑都在 mainImage() 中。 主循环执行 44 次。每步用当前距离 R 生成射线点 p = R * normalize(vec3(F+F-A.xy, A.y))，将 p.z 前移并按距离归一化，再对 p.xz 做随时间旋转。步进量 o 取 min(r - .3, texture(iChannel3, F/1024.).r*.1) + .1，blue noise 给步进和光束边缘提供抖动。 颜色累积来自三部分：1/(.4+o) 控制近亮远暗，三角函数组合的 smoothstep() 形成条带状体积结构，1. + cos(R*3. + vec4(0,1,2,0)) 生成彩虹相位。smoothstep(5., 0., r) 把远处渐隐，最终得到中心爆发式光束。 Pass 结构如下： | Pass | Type | File | Inpu…
+
+**独特亮点**
+
+Blue noise 可直接参与步进扰动，减少短循环体积光的条带感。；彩色光束可用距离相位 cos(R*freq + channelPhase) 生成，不一定需要调色板纹理。；代码 golf 风格适合展示紧凑思路，但改写时建议先拆出 ray setup、step、density 和 color。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#497 Dark Transit / 极短的低步数隧道 raymarch、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...
+
+**边界与注意**
+
+- 源码高度压缩，变量语义不明显，不适合作为教学模板直接复制。
+- 体积光是视觉近似，没有真实散射、遮挡体或能量守恒。
+- 源码为 CC BY-NC-SA 4.0，复用或改写时需要保留授权约束。
+
+### #902 Microraymarcher (156 chars) / 以程序几何为核心的三维 shader
+
+- 原站：https://www.shadertoy.com/view/DlBcz1
+- 深读：[doc](../../../deep-generated/shaders/DlBcz1-Microraymarcher_156_chars_.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：2 / 案例，优先级 87
+- 技术标签：SDF 基元、布尔组合与 Raymarching、相机射线与解析几何求交、SDF_Raymarching、麦克风_摄像头、Value_Perlin_Simplex 噪声、可完整预览
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+Microraymarcher (156 chars) 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、audio / sound rea…
+
+**做法拆解**
+
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；audio-reactive: audio / sound reactive。 - GLSL 行数：44 - GLSL 字节数：2726 - 主要函数名：mainImage - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 1 - sdfMentions: 2 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl |…
+
+**独特亮点**
+
+用距离场或 raymarching 把几何体直接写在片元着色器里。；性能、压缩表达、Code Golf 与 Demoscene 技巧：学习短代码、高性价比近似、循环预算和视觉错觉。；技术实现/几何生成/SDF_Raymarching；技术实现/音视频与输入/麦克风_摄像头
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader、#815 Stormy Torus [527] / code golf 风格的体积环面风暴样本、#497 Dark Transit / 极短的低步数隧道 raymarch
+
+**边界与注意**
+
+- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
+- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- thumbnail: assets/love-top-1000/000121-DlBcz1-Microraymarcher_156_chars_/thumbnail.jpg
+
+### #105 Singularity [381] / 极短公式写成的旋转黑洞视觉
+
+- 原站：https://www.shadertoy.com/view/3csSWB
+- 深读：[doc](../../../deep-generated/shaders/3csSWB-Singularity_381_.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：2 / 案例，优先级 86
+- 技术标签：星空、星云、行星与宇宙尺度、坐标系统、时间驱动与调色、可完整预览
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+一个极短公式写成的旋转黑洞视觉。它用屏幕坐标扭曲、对数螺旋、正弦波累积和指数调色，在单 pass 中制造黑色中心、彩色吸积盘和透镜式亮环。
+
+**做法拆解**
+
+单 Image pass，属于 code-golf 公式 shader。代码把屏幕坐标中心化后，用一个对角向量和 dot(b,b) 构造透视/引力式扭曲，再用 log(a)、时间和旋转矩阵把坐标变成螺旋空间。 循环 9 次对 v 做正弦扰动并累计 w，相当于生成一组旋转波纹。最终颜色用指数嵌套表达：c.x 控制红蓝梯度，w 控制波纹明暗，吸积盘半径项强化亮环，1.0 / a 让中心变暗，abs(length(p)-0.7) 生成外圈 rim highlight。它是数学视觉近似，不做真实广义相对论光线追踪。
+
+**独特亮点**
+
+对数半径 + 时间旋转很适合做吸积盘、旋涡和能量环。；多次正弦扰动可在很少代码里制造复杂波纹。；指数形式的色彩映射能让亮区迅速聚焦，适合 code-golf 发光效果。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#252 Cosmic [256 Chars] / 256 字符级别的彩色宇宙轨道 shader、#89 Starship [320] / 320/512 字符风格的飞船残骸发光轨迹 shader、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#970 Phosphor 2 [318] / 太空、星云或天体视觉效果
+
+**边界与注意**
+
+- 不是物理黑洞模拟，也没有真实光线弯曲积分。
+- 代码高度压缩，可读性和可控性低。
+- 适合当“公式灵感”学习，不适合作为可维护场景框架。
+
+### #161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...
+
+- 原站：https://www.shadertoy.com/view/cdG3Wd
+- 深读：[doc](../../../deep-generated/shaders/cdG3Wd-Dust_417_Chars_.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：4 / 案例，优先级 86
+- 技术标签：云、雾、烟与体积积分、空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、音乐 FFT、纹理采样、色散_RGB Shift、分形_空间折叠
+- Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，musicstream 1，texture 1；预览 媒体缺失
+
+**为什么读它**
+
+一个把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 shader。Buffer A 负责在重复盒距离场中 raymarch 并累积尘埃亮度，Image pass 只是显示反馈结果，因此画面像一张高噪点的体积光废墟照片。
+
+**做法拆解**
+
+这个 shader 的重点是极限压缩。Common 定义了旋转矩阵宏 R、缩写版 mainImage 宏 M 和贴图读取宏 T。Image pass 只负责把 Buffer A 的结果输出出来，真正的体积效果在 Buffer A。 Buffer A 用很短的代码做 raymarch。它从相机位置和方向出发，外层循环约 100 步；内层用逐级缩小的尺度 i *= .4 和 mod/abs 构造重复盒子距离场。第一次循环时会从 iChannel1 的噪声里取一个随机值，把采样点拉向相机，用来制造尘埃分布；后续每步累加距离/亮度。最后还把通道错位，形成轻微色差。
+
+**独特亮点**
+
+在极简 shader 里，宏可以把 mainImage、resolution、texture sample 全部缩成短符号。；用 mod 和 abs 重复折叠空间，可以用很少代码生成复杂建筑/盒体结构。；第一次 march 中用随机贴图把点拉回相机方向，是一种低成本的尘埃体积分布技巧。；反馈 buffer 可以承接主要渲染结果，Image pass 只做显示和轻量后处理。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...、#746 One Way Trip / 太空、星云或天体视觉效果
+
+**边界与注意**
+
+- 为了字符数牺牲了可读性，很多变量语义只能靠执行路径和注释反推。
+- 画面是高度风格化的噪声/体积光，不适合需要稳定几何语义的场景。
+- 本地截图有强烈低清颗粒感，这是作品风格的一部分，不是渲染错误。
+
+### #246 Sunset [280] / 极短代码的日落云带 raymarch shader
+
+- 原站：https://www.shadertoy.com/view/wXjSRt
+- 深读：[doc](../../../deep-generated/shaders/wXjSRt-Sunset_280_.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：2 / 案例，优先级 86
+- 技术标签：云、雾、烟与体积积分、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、色调映射、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、流体模拟
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+一个极短代码的日落云带 raymarch shader。它用水平带状距离场控制步长，在每步对采样点施加正弦 turbulence，并把云层深度、横向位置和时间相位映射成蓝橙色高亮，形成发光的抽象日落。
+
+**做法拆解**
+
+这是 Xor 的 280 字符风格展开版。mainImage 做 100 步 raymarch，每步用屏幕方向得到采样点 p，再在小循环里用多频 sin(p.yzx*d - .2*t)/d 做 turbulence。距离项由 s=.3-abs(p.y) 控制：接近水平云带时步长变小，因此积累更多颜色。 颜色直接用 cos(s/.07+p.x+.5*t-vec4(3,4,5,0)) 生成相位错开的 RGB，并用 exp(s/.1)/d 按云深和步距增亮。最后 tanh(O*O/4e8) 做强压缩 tonemap，得到高亮但不过曝的夕阳带。
+
+**独特亮点**
+
+通过让目标区域步长变小，可以在短 raymarch 中自然增加局部密度。；多频正弦扰动是短码 shader 替代噪声函数的常见办法。；cos(vec4 phase) 能用极少代码得到多通道调色。；tanh tonemap 很适合压缩高亮累积。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#970 Phosphor 2 [318] / 太空、星云或天体视觉效果、#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#815 Stormy Torus [527] / code golf 风格的体积环面风暴样本
+
+**边界与注意**
+
+- 未在源码中看到明确许可声明。
+- 代码为短码艺术，语义和参数都高度压缩。
+- 效果是抽象云带，不提供真实天空/地形模型。
+
+### #249 Accretion [312] / 312 字符短码风格的吸积盘 shader
+
+- 原站：https://www.shadertoy.com/view/WcKXDV
+- 深读：[doc](../../../deep-generated/shaders/WcKXDV-Accretion_312_.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：2 / 案例，优先级 86
+- 技术标签：星空、星云、行星与宇宙尺度、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、反射_折射_Fresnel、可完整预览、流体模拟
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+一个 312 字符短码风格的吸积盘 shader。它在 raymarch 中把采样点转到极坐标环空间，再把迭代号混入正弦 turbulence，制造类似折射和流体扭曲的彩色发光环。
+
+**做法拆解**
+
+mainImage 只有 20 步主循环。每步从屏幕方向得到采样点 p，再把它转成极坐标空间：角度、深度和半径偏移共同组成新的 p。内部 7 次 turbulence 循环把 sin(p.yzx*d+iTime+.3*i)/d 加到 p，这里把主 raymarch 迭代号 i 加入扰动相位，作者称这是产生折射感的关键。 距离项 length(vec4(.4*cos(p)-.4, p.z)) 把三通道余弦波和 z 组合成管状/环状场，颜色用 cos(p.x+i*.4+z+vec4(...)) 按角度、步数和深度调色。最终 tanh(O*O/4e2) 压缩亮度。
+
+**独特亮点**
+
+极坐标变换是短码吸积盘/旋涡类效果的核心。；把 raymarch 迭代号混入扰动相位，可以制造随深度变化的折射感。；余弦向量距离场能用很少代码生成亮环和条纹。；短码 shader 仍然值得记录具体公式，否则只剩视觉标签。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#667 Waveform [315] / 极短的霓虹波形 raymarch、#380 [TWITCH] Mandelbox Sweeper / Twitch live coding 产物的 Mandelbo...、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#792 Aurora [399 chars] / 极短 volumetric godray 参考
+
+**边界与注意**
+
+- 未在源码中看到明确许可声明。
+- 这是艺术化短码效果，不是物理准确吸积盘。
+- 参数高度压缩，微小改动可能显著改变画面。
+
+### #260 Origami [318] / 318 字符级别的软阴影纸片 shader
+
+- 原站：https://www.shadertoy.com/view/ctGyWK
+- 深读：[doc](../../../deep-generated/shaders/ctGyWK-Origami_318_.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：2 / 案例，优先级 86
+- 技术标签：2D 形状函数、mask 与抗锯齿、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、2D SDF 图形、抗锯齿、法线_阴影_AO、路径追踪、体积渲染
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+一个 318 字符级别的软阴影纸片 shader。它在循环中绘制多个旋转的圆角方形，用 SDF 抗锯齿、正弦调色和距离驱动的亮度衰减制造出彩色纸片层层叠放的折纸/软垫效果。
+
+**做法拆解**
+
+这是 Xor 的短代码折纸/纸片实验。宏 R 用 mat2(cos(a/4.+vec4(0,11,33,0))) 生成旋转矩阵，循环从外到内绘制多个圆角方形层。每层先用 a-=sin(a-=sin(...)) 让角度以接近四分之一转的方式平滑变化，再把坐标缩放居中，并用 clamp(u*R,-i,i) 计算圆角方形 SDF。 颜色 h 来自 sin(i+a/3.+vec4(1,3,5,0))，alpha A 使用 SDF 与分辨率做抗锯齿。最后的乘法 (l + h + .5*A*u.y/L)/L 把距离、颜色和垂直方向混在一起，产生类似纸面阴影和局部反弹光的软 shading。它没有真实光照模型，却用非常短的表达式模拟出了堆叠纸片的体积感。
+
+**独特亮点**
+
+mat2(cos(angle + vec4(...))) 是极短的 2D 旋转写法。；用 clamp 到盒子边界再取长度，可以快速构造圆角方形 SDF。；短代码里可用同一个距离量同时控制 alpha、阴影和亮度。；分层循环加轻微旋转能在 2D 中模拟堆叠深度。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#667 Waveform [315] / 极短的霓虹波形 raymarch、#485 Shield [284] / 极短的科幻 hex shield shader、#406 glowingMarblingBlack / 极短的黑白 marbling 片元 shader、#531 Rocaille [200] / 200 字符级别的抽象光流 shader
+
+**边界与注意**
+
+- 源码没有看到明确许可声明。
+- 这是短代码视觉技巧，不是物理折纸模拟。
+- 分类时应标为 short-code 2D SDF / layered paper shading。
+
+### #485 Shield [284] / 极短的科幻 hex shield shader
+
+- 原站：https://www.shadertoy.com/view/cltfRf
+- 深读：[doc](../../../deep-generated/shaders/cltfRf-Shield_284_.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：2 / 案例，优先级 86
+- 技术标签：火焰、极光、闪电、等离子与能量线、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、抗锯齿、色调映射、体积渲染、可完整预览
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+一个极短的科幻 hex shield shader。它用球面坐标扭曲和错行 hex 距离场，在 100 层中累积蓝色亮度，再用 tanh tonemap 得到发散的能量盾光效。
+
+**做法拆解**
+
+单 Image pass，无外部输入，主体是 284 字符左右的 code-golf 写法。循环 i 从 0 到 1，步长 .01，相当于 100 层累积。屏幕坐标 p 先按层级 i 缩放，再用 sqrt(max(1-dot(p,p),0)) 近似球面深度 z，并用它对 p 做球面扭曲。 随后 p.x = p.x/.9 + t，p.y += fract(ceil(p.x)*.5)+t*.2 让行错位，v=abs(fract(p)-.5) 得到重复 cell 局部坐标。亮度分母 abs(max(v.x*1.5+v, v+v).y-1.)+.1-i*.09 是六边形边界距离的紧凑近似。每层把 vec4(2,3,5,1)/2e3*z/d 累加，最后 tanh(O*O) 做压缩和发光。
+
+**独特亮点**
+
+code-golf 光效常用多层累积替代显式体积 raymarch。；sqrt(1-dot(p,p)) 可快速给 2D 屏幕图案加球面感。；六边形网格可以通过 staggered rows 加 max 距离近似压到很短。；tanh(col*col) 是短代码里常见的高光压缩和饱和处理。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#531 Rocaille [200] / 200 字符级别的抽象光流 shader、#667 Waveform [315] / 极短的霓虹波形 raymarch、#622 Plasma [238] / 短代码 plasma 能量球案例、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道
+
+**边界与注意**
+
+- 可读性低，很多表达式同时承担坐标、距离和亮度功能。
+- 没有独立的材质、相机和几何层，扩展到复杂盾牌交互需要重写。
+- 字符数优化牺牲了抗锯齿和参数命名。
+
+### #497 Dark Transit / 极短的低步数隧道 raymarch
+
+- 原站：https://www.shadertoy.com/view/WcdczB
+- 深读：[doc](../../../deep-generated/shaders/WcdczB-Dark_Transit.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：2 / 案例，优先级 86
+- 技术标签：SDF 基元、布尔组合与 Raymarching、火焰、极光、闪电、等离子与能量线、曲线_线段距离、SDF_Raymarching、Bloom_Glow、Value_Perlin_Simplex 噪声、法线_阴影_AO、可完整预览
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+一个极短的低步数隧道 raymarch。它沿参数曲线路径前进，用正弦噪声扰动管道距离，并把一个小 orb 的距离场转化成冷色高光。
+
+**做法拆解**
+
+单 Image pass，主体是 code-golf 风格的 28 步 raymarch。P(z)=vec3(12*cos(z*vec2(.1,.12)),z) 定义沿 z 前进的弯曲路径；相机位置为 P(T)，看向 P(T+4)。Z/X/D 构造沿路径前进的视线，屏幕上下超出 abs(u.y)>.375 时直接黑掉形成 cinema bars。 循环里 p += D*s 前进，X=P(p.z) 得到当前路径中心。s 是隧道距离近似：基础半径由 cos(p.z*.6)*2+4 调制，再减去到路径/偏移管道的距离，并加上两个 A(F,H,K)=abs(dot(sin(F*p*K),H))/K 形式的正弦噪声层。e 是随时间偏移的微小 orb 距离。实际步长取 min(e,.01+.3*abs(s))，颜色累加 1/s 和 vec3(1,2,5)/max(e,.6)，最后 c*c/1e6 抬亮和增饱和。
+
+**独特亮点**
+
+用路径函数 P(z) 同时驱动相机和场景中心，可以很便宜地做飞行隧道。；距离场不一定要精确，abs(s) 加小底步也能稳定推进短步数场景。；1/s 与 1/max(e,...) 的累加是 code-golf glow 的常见近似。；先做宽银幕裁切可以隐藏高畸变区域并强化电影感。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#792 Aurora [399 chars] / 极短 volumetric godray 参考、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#622 Plasma [238] / 短代码 plasma 能量球案例
+
+**边界与注意**
+
+- 不是严格 SDF，步长和亮度高度耦合，容易在参数变化时爆亮或穿透。
+- 注释里保留了多版 golf 历史，阅读时要以文件最上方实际代码为准。
+- 场景材质全部来自距离累积，没有法线、阴影或真实表面 shading。
+
+### #531 Rocaille [200] / 200 字符级别的抽象光流 shader
+
+- 原站：https://www.shadertoy.com/view/WXyczK
+- 深读：[doc](../../../deep-generated/shaders/WXyczK-Rocaille_200_.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：1 / 案例，优先级 86
+- 技术标签：火焰、极光、闪电、等离子与能量线、2D 形状函数、mask 与抗锯齿、曲线_线段距离、Bloom_Glow、色调映射、可完整预览、流体模拟
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+一个 200 字符级别的抽象光流 shader。它用嵌套正弦坐标扰动制造多层弯曲场，再按扰动后坐标长度反比累积彩色光。
+
+**做法拆解**
+
+单 Image pass，代码极短。坐标 p=(I+I-v)/v.y/.3 把像素居中，并按屏幕高度归一化到较大的局部空间。 外层循环 9 次，每一层把一个颜色相位 (cos(i+vec4(0,1,2,3))+1.)/6. 加到输出。真正的形变来自内层循环：for(v=p,f=0.; f++<9.; v += sin(v.yx*f+i+iTime)/f);。它不断用交换后的 v.yx 乘以频率，再叠加随时间变化的正弦扰动，形成多尺度的折流。 每一层的贡献按 1.0/length(v) 衰减，所以被内层扰动压近原点或曲线骨架的位置会发亮。最后 O = tanh(O*O) 做软截断和提亮，使高亮区域不过曝太多，同时保留鲜艳色彩。
+
+**独特亮点**
+
+v += sin(v.yx*f + phase)/f 是很紧凑的二维湍流写法。；多层颜色可以直接用 cos(i + channelOffset) 得到相位错开的 RGB。；tanh(color*color) 是短代码 shader 中常见的软 tonemap。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#485 Shield [284] / 极短的科幻 hex shield shader、#622 Plasma [238] / 短代码 plasma 能量球案例、#667 Waveform [315] / 极短的霓虹波形 raymarch、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader
+
+**边界与注意**
+
+- 画面是纯 2D 场函数，没有明确几何、光照或物理含义。
+- 极短代码依赖经验参数，局部调参会明显改变整体图案。
+
+### #622 Plasma [238] / 短代码 plasma 能量球案例
+
+- 原站：https://www.shadertoy.com/view/WfS3Dd
+- 深读：[doc](../../../deep-generated/shaders/WfS3Dd-Plasma_238_.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：1 / 案例，优先级 86
+- 技术标签：火焰、极光、闪电、等离子与能量线、2D 形状函数、mask 与抗锯齿、曲线_线段距离、色调映射、Value_Perlin_Simplex 噪声、体积渲染、可完整预览、反馈 Buffer
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+Plasma [238] 是一个短代码 plasma 能量球案例。它用中心化坐标、球形深度权重、8 次三角函数反馈迭代和 tanh/exp 调色，在单 pass 中生成红蓝双色的流动亮带。适合作为“少量代码生成强风格抽象能量效果”的学习样本。
+
+**做法拆解**
+
+单 Image pass，无纹理和 buffer。mainImage 里把屏幕坐标中心化并按高度校正宽高比，z 用 4.0 - 4.0*abs(0.7-dot(p,p)) 形成类似球体截面的深度权重，越接近指定半径越容易产生亮边。 变量 f 是流动坐标，初始值来自 p*z。循环 8 次，每次把 (sin(f)+1).xyyx * abs(f.x-f.y) 累加进颜色，同时用 cos(f.yx*i.y+i+iTime)/i.y + 0.7 改写 f。这里没有显式噪声函数，流动感来自正弦/余弦的相互反馈、迭代次数和时间项。 最后用 tanh(7.0*exp(...)/O) 做强压缩调色和边缘衰减。这个写法会把累积颜色的倒数关系转成高亮曲线，所以亮带集中在坐标扭曲产生强梯度的位置。
+
+**独特亮点**
+
+用 dot(p,p) 构造径向权重，可以快速得到球形或环形的视觉约束。；坐标反馈不一定要用 noise，三角函数互相喂入也能生成 fluid-like 的流动纹理。；abs(f.x-f.y) 可以把两个坐标分量的差异转成亮线或能量脊。；tanh 适合压缩高动态范围，让短代码产生类似 tone mapping 的柔和高光。；code-golf shader 可读性弱，整理知识库时要把变量语义重新展开。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#531 Rocaille [200] / 200 字符级别的抽象光流 shader、#667 Waveform [315] / 极短的霓虹波形 raymarch、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#485 Shield [284] / 极短的科幻 hex shield shader
+
+**边界与注意**
+
+- 代码高度压缩，变量复用多，不适合作为工程结构模板。
+- 没有真实体积、粒子或流体状态，不能按物理模拟理解。
+- 没有明确的源码许可证标记，作为改写参考时应保留来源链接并避免直接复制表达式。
+
+### #667 Waveform [315] / 极短的霓虹波形 raymarch
+
+- 原站：https://www.shadertoy.com/view/Wcc3z2
+- 深读：[doc](../../../deep-generated/shaders/Wcc3z2-Waveform_315_.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：2 / 案例，优先级 86
+- 技术标签：火焰、极光、闪电、等离子与能量线、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、音乐 FFT、纹理采样、Bloom_Glow、分形_空间折叠
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+一个极短的霓虹波形 raymarch。它不读取真实音频，而是用多频正弦在三维采样点上扰动 y 坐标，再通过镜像折叠和调色衰减做出发光声波与倒影。
+
+**做法拆解**
+
+这是一个单 Image pass 的代码高尔夫式 raymarch shader。mainImage 用 90 步循环沿视线前进，p = z * normalize(...) 构造当前采样点，随后把 p.y 做镜像折叠来得到倒影区域。 核心形状来自内部正弦倍频循环：d 从 1 开始不断翻倍，累加 cos(p*d + 2.*iTime*cos(d) + z).x / d 到 p.y 上，形成多层横向波纹。步进距离由波线附近距离、倒影柔化项和深度裁剪共同决定；颜色使用 cos(z*.5 + iTime + vec4(...)) 生成相位错开的霓虹调色，并按 1/d/z 衰减。最后 tanh(O/9e2) 做高光压缩。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
+
+**独特亮点**
+
+用倍频正弦叠加快速生成音频波形或电流线感的曲线。；镜像折叠坐标后改变步长权重，可以用很少代码做出倒影柔化。；cos(vec4 phase) 调色适合生成连续循环的多色霓虹。；若要改成真音频响应，可把源码中注释的 texture(iChannel0, ...) 思路接到 music/musicstream 输入。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#485 Shield [284] / 极短的科幻 hex shield shader、#622 Plasma [238] / 短代码 plasma 能量球案例、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#531 Rocaille [200] / 200 字符级别的抽象光流 shader
+
+**边界与注意**
+
+- 当前没有实际音频输入，不能随音乐变化。
+- 代码高尔夫写法变量复用很重，可读性差，适合拆解后再复用。
+- 视觉主体只有一组波线，扩展成完整 UI 需要额外叠加网格、刻度或频谱层。
+
+### #725 kbmarcher genuary14 2024 / 以程序几何为核心的三维 shader
+
+- 原站：https://www.shadertoy.com/view/lcfXD8
+- 深读：[doc](../../../deep-generated/shaders/lcfXD8-kbmarcher_genuary14_2024.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：2 / 案例，优先级 85
+- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+kbmarcher genuary14 2024 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading。它基本依靠 GLSL 程序生成画面，没有…
+
+**做法拆解**
+
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading。 - GLSL 行数：38 - GLSL 字节数：1059 - 主要函数名：mainImage, map, norm - bufferReads: 0 - textureSamples: 0 - loops: 1 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 7 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr |
+
+**独特亮点**
+
+用距离场或 raymarching 把几何体直接写在片元着色器里。；性能、压缩表达、Code Golf 与 Demoscene 技巧：学习短代码、高性价比近似、循环预算和视觉错觉。；技术实现/几何生成/SDF_Raymarching；技术实现/程序信号/Value_Perlin_Simplex 噪声
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#902 Microraymarcher (156 chars) / 以程序几何为核心的三维 shader、#508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader、#815 Stormy Torus [527] / code golf 风格的体积环面风暴样本、#497 Dark Transit / 极短的低步数隧道 raymarch
+
+**边界与注意**
+
+- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
+- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- thumbnail: assets/love-top-1000/000140-lcfXD8-kbmarcher_genuary14_2024/thumbnail.jpg
+
+### #970 Phosphor 2 [318] / 太空、星云或天体视觉效果
+
+- 原站：https://www.shadertoy.com/view/WXKGRd
+- 深读：[doc](../../../deep-generated/shaders/WXKGRd-Phosphor_2_318_.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：2 / 案例，优先级 85
+- 技术标签：星空、星云、行星与宇宙尺度、空间重复、镜像、折叠与分形距离估计、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Bloom_Glow、色调映射、分形_空间折叠、Value_Perlin_Simplex 噪声
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+Phosphor 2 [318] 是一个太空、星云或天体视觉效果。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、fractal iteration / folding、lighting / material shading、postprocess / screen filter…
+
+**做法拆解**
+
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；fractal-iteration: fractal iteration / folding；lighting-materials: lighting / material shading；postprocess: postprocess / screen filter。 - GLSL 行数：49 - GLSL 字节数：1114 - 主要函数名：mainImage - bufferReads: 0 - textureSamples: 0 - loops: 2 - noiseMentions: 0 - raymarchMentions: 3 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | imag…
+
+**独特亮点**
+
+用距离场或 raymarching 把几何体直接写在片元着色器里。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；性能、压缩表达、Code Golf 与 Demoscene 技巧：学习短代码、高性价比近似、循环预算和视觉错觉。；技术实现/几何生成/SDF_Raymarching
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#746 One Way Trip / 太空、星云或天体视觉效果、#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#645 [4k] Fantasy Escape / Pico-8 风格 4k intro 时间轴 shader
+
+**边界与注意**
+
+- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
+- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- thumbnail: assets/love-top-1000/000115-WXKGRd-Phosphor_2_318_/thumbnail.jpg
+
+### #252 Cosmic [256 Chars] / 256 字符级别的彩色宇宙轨道 shader
+
+- 原站：https://www.shadertoy.com/view/msjXRK
+- 深读：[doc](../../../deep-generated/shaders/msjXRK-Cosmic_256_Chars_.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：1 / 案例，优先级 84
+- 技术标签：星空、星云、行星与宇宙尺度、2D 形状函数、mask 与抗锯齿、曲线_线段距离、麦克风_摄像头、Bloom_Glow、可完整预览
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+一个 256 字符级别的彩色宇宙轨道 shader。它用坐标矩阵变换和 30 层 ring attenuation 构造倾斜圆盘，再用角度余弦截断成发光弧段，并用相位错开的 cos 生成霓虹色。
+
+**做法拆解**
+
+这个 shader 是 Xor 的短码发光圆盘实验。它把像素坐标先中心化，再乘一个 mat2(1,-1,2,2) 做倾斜/拉伸变换。循环 30 次，每次把变换后的坐标除以与屏幕尺寸和位置相关的量，得到新的局部坐标 I，然后用 abs(length(I)*80 - i) 生成同心 ring attenuation。 弧线不是完整圆：clamp(cos(atan(I.y,I.x)*ceil(i*.1)+iTime*sin(i*i)+i*i),0,.6) 只保留角度余弦为正的一段段 arc。颜色来自同一角度相位 cos(a-i+vec4(0,1,2,0))+1，不同通道错相形成彩色轨道。
+
+**独特亮点**
+
+同心环可用 abs(length(coord)*scale；index) 做便宜衰减。；角度余弦裁剪能把完整 ring 变成分段 arc。；矩阵预变换比复杂相机更适合短码制造倾斜透视。；用同一个角度变量驱动遮罩和颜色，相位一致性会更强。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#105 Singularity [381] / 极短公式写成的旋转黑洞视觉、#622 Plasma [238] / 短代码 plasma 能量球案例、#485 Shield [284] / 极短的科幻 hex shield shader、#531 Rocaille [200] / 200 字符级别的抽象光流 shader
+
+**边界与注意**
+
+- 未在源码中看到明确许可声明。
+- 短码压缩牺牲了可读性和精细控制。
+- 画面是抽象轨道盘，不包含真实星体或物理运动。
+
+### #406 glowingMarblingBlack / 极短的黑白 marbling 片元 shader
+
+- 原站：https://www.shadertoy.com/view/WtdXR8
+- 深读：[doc](../../../deep-generated/shaders/WtdXR8-glowingMarblingBlack.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：1 / 案例，优先级 84
+- 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、抗锯齿、Bloom_Glow、Domain Warping、Value_Perlin_Simplex 噪声、可完整预览、反馈 Buffer
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+一个极短的黑白 marbling 片元 shader。它用几轮正弦/余弦坐标扰动制造流动纹理，再以高对比灰阶输出发光大理石般的黑白涡线。
+
+**做法拆解**
+
+单 Image pass，源码只有 13 行。mainImage 将像素坐标归一化后，在 for(float i=1.0; i<10.0; i++) 中反复用三角函数和时间扰动坐标/颜色。最终颜色来自迭代后的标量对比，形成黑白流线。 这是典型短代码 shader：没有显式 noise 函数，但重复的 sin/cos 坐标反馈等价于廉价的 domain warp。
+
+**独特亮点**
+
+短代码 marbling 可以不用噪声表，直接用三角函数反馈坐标。；高对比黑白输出适合先验证流线结构，再替换彩色调色。；用少量循环迭代能在低代码量下制造复杂感。；这种条目适合作为“trig warp 最小模板”收进知识库。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#622 Plasma [238] / 短代码 plasma 能量球案例、#667 Waveform [315] / 极短的霓虹波形 raymarch、#970 Phosphor 2 [318] / 太空、星云或天体视觉效果、#5 Creation by Silexars / 极简 demoscene 风格的抽象光学 shader
+
+**边界与注意**
+
+- 结构控制弱，难以指定具体裂纹或流向。
+- 没有抗锯齿和频率控制，细线在缩放时可能闪烁。
+- 代码过短，教学时需要额外解释每个扰动项的视觉作用。
+
+### #73 [2TC 15] Mystery Mountains / 极限压缩的程序化山脉 shader
+
+- 原站：https://www.shadertoy.com/view/llsGW7
+- 深读：[doc](../../../deep-generated/shaders/llsGW7-_2TC_15_Mystery_Mountains.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：4 / 案例，优先级 82
+- 技术标签：地形、山谷、沙漠与自然场景、高度场追踪、SDF_Raymarching、音乐 FFT、纹理采样、Blur_Gaussian_Bokeh、分形_空间折叠、依赖音频
+- Pass/Input：pass image 1；input musicstream 1，texture 1；预览 媒体缺失
+
+**为什么读它**
+
+一个极限压缩的程序化山脉 shader。它用多频纹理采样近似高度场，在单个循环中同时完成视线推进、山体命中和颜色层次，最终得到雾化的多层山脉剪影。
+
+**做法拆解**
+
+这是 259 字符挑战风格的极短 shader。核心宏 F 对同一张纹理做不同频率/幅度采样，循环里不断推进 p += d，把纹理高度层当作山体高度。t = F F F F F F 把 6 层频率叠起来，if(t.x > p.y*.007+1.3) break 相当于沿视线撞到高度场。 颜色也被压缩在循环中：c = 1. + d.x - t*i; c.z -= .1，随着步进深度 i 变化得到远近层次和蓝色通道差异。
+
+**独特亮点**
+
+多频纹理高度可以快速伪造连绵山脊。；步进深度天然可转成雾化和远近明暗。；极短 shader 适合学习“最小可行视觉结构”，不适合直接扩展维护。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#184 Then and Before - PC4k by Altair / PC 4k intro 式的程序化废墟城市 shader、#746 One Way Trip / 太空、星云或天体视觉效果
+
+**边界与注意**
+
+- 几乎没有可读命名，真正理解要把宏展开看。
+- 依赖纹理输入，不是纯数学山体。
+- 没有地表材质、相机控制或真实光照。
+
+### #89 Starship [320] / 320/512 字符风格的飞船残骸发光轨迹 shader
+
+- 原站：https://www.shadertoy.com/view/l3cfW4
+- 深读：[doc](../../../deep-generated/shaders/l3cfW4-Starship_320_.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：2 / 案例，优先级 82
+- 技术标签：火焰、极光、闪电、等离子与能量线、坐标系统、时间驱动与调色、纹理采样、可完整预览、依赖外部媒体、粒子系统
+- Pass/Input：pass image 1；input texture 1；预览 完整可预览
+
+**为什么读它**
+
+一个 320/512 字符风格的飞船残骸发光轨迹 shader。它用 50 个无状态程序粒子叠加，按 index 生成颜色、闪烁和拖尾，形成类似星舰爆炸碎片或再入流星的高速斜向光带。
+
+**做法拆解**
+
+这是代码高尔夫风格的单 pass。mainImage 中循环 50 个粒子，每个粒子用 index 的正弦值生成颜色相位和闪烁频率。位置也通过短公式随时间和 p 变化，亮度使用类似点光 falloff 的分母，并把正负方向拉伸成拖尾。 整个效果没有真实粒子状态，所有轨迹都是由时间、像素坐标和循环 index 直接算出。
+
+**独特亮点**
+
+无状态粒子可以只靠 index + time + 屏幕坐标生成。；点光 falloff 加方向缩放能在极短代码里做出拖尾。；颜色相位使用不同 RGB 频率，会比固定橙色更活。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#622 Plasma [238] / 短代码 plasma 能量球案例、#792 Aurora [399 chars] / 极短 volumetric godray 参考、#667 Waveform [315] / 极短的霓虹波形 raymarch
+
+**边界与注意**
+
+- 代码为压缩表达，可维护性低。
+- 没有真实物理或碰撞，只是视觉轨迹。
+- 标题含现实事件灵感，后续分类应按“高尔夫粒子/再入轨迹/发光碎片”记录。
+
+### #32 Zippy Zaps [394 Chars] / 394 字符级别的压缩闪电 shader
+
+- 原站：https://www.shadertoy.com/view/XXyGzh
+- 深读：[doc](../../../deep-generated/shaders/XXyGzh-Zippy_Zaps_394_Chars_.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：4 / 案例，优先级 80
+- 技术标签：火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、可完整预览、反馈 Buffer
+- Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+一个 394 字符级别的压缩闪电 shader。它在短循环中反复扭曲屏幕坐标，并在三角函数场接近奇异点的位置累积高亮，形成蓝白粉色电弧和发光云雾。适合学习 code golf shader、迭代域变形和用数学奇异性制造能量线条。
+
+**做法拆解**
+
+Image pass 只有一个高度压缩的 mainImage，Common 只提供一个安全版 stanh，当前主代码实际使用内建 tanh。它的主体是 19 次循环，每次根据当前 uv、时间和累积颜色 o 更新坐标，再把 (1 + cos(z+t)) / length(...) 加到颜色中。 这个写法有几个关键点： - 坐标先归一到以屏幕中心为原点的小范围。 - 循环中不断用旋转矩阵、tanh(dot(u,u)*cos(...)) 和指数/余弦项扭曲 uv。 - 分母里有 length(sin(...))，当场函数接近零时亮度爆发，形成细电弧。 - 最后用一个有理式压缩 o，避免亮度无限爆掉，同时保留高光。 它是 code-golf/压缩 shader 风格，理解时不能按传统“几何、材质、灯光”拆，而要按“迭代坐标变形 + 奇异亮度场”看。
+
+**独特亮点**
+
+亮线不一定要显式画线，可以来自距离/三角函数分母的尖峰。；累积颜色参与下一步坐标扰动，会让画面更有反馈感。；最后做亮度压缩，能让强高光和雾化背景同时存在。；短 shader 的变量命名和控制流高度压缩，适合单独转写成可读版本再学习。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#792 Aurora [399 chars] / 极短 volumetric godray 参考、#5 Creation by Silexars / 极简 demoscene 风格的抽象光学 shader
+
+**边界与注意**
+
+- 可读性很低，不适合作为教学源码直接扩展。
+- 没有可控的几何对象，参数微调可能导致整体风格突变。
+- 视觉主题靠数学场涌现，难以精确指定电弧位置。
+
+### #5 Creation by Silexars / 极简 demoscene 风格的抽象光学 shader
+
+- 原站：https://www.shadertoy.com/view/XsXXDn
+- 深读：[doc](../../../deep-generated/shaders/XsXXDn-Creation_by_Silexars.md)
+- 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
+- 难度与角色：4 / 案例，优先级 68
+- 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、Bloom_Glow、色散_RGB Shift、分形_空间折叠、可完整预览
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+一个极简 demoscene 风格的抽象光学 shader。它用很少的 GLSL 代码生成中心彩虹环、镜像光斑、RGB 色散和暗背景透镜弧线，重点展示“短代码如何通过坐标场和颜色通道偏移做出复杂光学错觉”。适合作为 code-golf shader、镜头光斑和对称构图样本。
+
+**做法拆解**
+
+单 Image pass，只有一个 mainImage。它的特色不是函数架构，而是高度压缩的表达式：通过坐标归一化、时间、三角函数、长度场和颜色通道偏移生成对称光斑。代码结构符合 1k intro 的写法：少函数、少命名、把效果压在一个片元表达里。
+
+**独特亮点**
+
+用 length、sin/cos 和坐标折叠做中心对称结构。；RGB 通道轻微偏移可以制造色散/棱镜感。；黑底 + 高亮小面积发光是低成本提升视觉冲击力的办法。
+
+**学习动作**
+
+- 把一个效果转写成可读版
+- 比较快版和高质量版
+- 记录一个可复用近似
+
+**对照阅读**
+
+#406 glowingMarblingBlack / 极短的黑白 marbling 片元 shader、#622 Plasma [238] / 短代码 plasma 能量球案例、#32 Zippy Zaps [394 Chars] / 394 字符级别的压缩闪电 shader、#485 Shield [284] / 极短的科幻 hex shield shader
+
+**边界与注意**
+
+- 几乎没有可读结构，教学价值更多在“效果观察”，不在模块化代码。
+- 这种压缩写法不适合直接作为可维护 shader 模板。

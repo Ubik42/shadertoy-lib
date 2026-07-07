@@ -153,8 +153,10 @@ const shaderIndexPath = resolve(repoRoot, 'curation/knowledge/generated/shader-i
 const shaderTaxonomyPath = resolve(repoRoot, 'curation/knowledge/generated/shader-taxonomy.json');
 const outJsonPath = resolve(repoRoot, 'curation/knowledge/generated/shader-learning-map.json');
 const outJsonlPath = resolve(repoRoot, 'curation/knowledge/generated/shader-learning-map.jsonl');
+const outTeachingManifestPath = resolve(repoRoot, 'curation/knowledge/generated/teaching-manual-manifest.json');
 const outBookPath = resolve(repoRoot, 'curation/knowledge/shader-learning-book.md');
 const outBookDir = resolve(repoRoot, 'curation/knowledge/shader-learning-book');
+const outTeachingDir = resolve(repoRoot, 'curation/knowledge/teaching-manual');
 const outProgressPath = resolve(repoRoot, 'curation/knowledge/learning-classification-progress.md');
 
 const topicScores: Record<string, ScoreSignal[]> = {
@@ -299,6 +301,7 @@ async function main(): Promise<void> {
   const stageByChapter = buildStageByChapter(taxonomy);
   const shaderTaxonomyById = new Map(shaderTaxonomy.records.map((record): [string, ShaderTaxonomyRecord] => [record.id, record]));
   const overrideById = new Map(overrides.entries.map((entry): [string, LearningOverride] => [entry.id, entry]));
+  const knowledgeById = new Map(records.map((record): [string, KnowledgeRecord] => [record.id, record]));
 
   const learningRecords = records.map((record) => classifyRecord(record, shaderTaxonomyById.get(record.id), overrideById.get(record.id), chapterByPath, stageByChapter));
   learningRecords.sort((a, b) => a.sequence - b.sequence);
@@ -319,14 +322,21 @@ async function main(): Promise<void> {
 
   await writeJson(outJsonPath, learningMap);
   await writeText(outJsonlPath, `${learningRecords.map((record) => JSON.stringify(record)).join('\n')}\n`);
-  for (const file of renderBookFiles(taxonomy, learningMap)) {
+  const bookFiles = renderBookFiles(taxonomy, learningMap);
+  for (const file of bookFiles) {
     await writeText(resolve(repoRoot, file.path), file.content);
   }
+  const teachingFiles = renderTeachingManualFiles(taxonomy, learningMap, knowledgeById);
+  for (const file of teachingFiles) {
+    await writeText(resolve(repoRoot, file.path), file.content);
+  }
+  await writeJson(outTeachingManifestPath, buildTeachingManualManifest(taxonomy, learningMap, teachingFiles));
   await writeText(outProgressPath, renderProgress(taxonomy, learningMap));
 
   console.log(`[learning:build] classified=${learningRecords.length} reviewed=${learningMap.reviewed_count}`);
   console.log(`[learning:build] wrote ${repoRelative(outJsonPath)}`);
   console.log(`[learning:build] wrote ${repoRelative(outBookPath)}`);
+  console.log(`[learning:build] wrote ${repoRelative(outTeachingManifestPath)}`);
   console.log(`[learning:build] wrote ${repoRelative(outProgressPath)}`);
 }
 
@@ -554,6 +564,11 @@ function renderBookFiles(taxonomy: LearningTaxonomy, map: LearningMapFile): Book
   indexLines.push(`| [附录 A：全部 Shader 按原始热度序号排列](shader-learning-book/appendix-all-shaders.md) | ${map.total} | 全量索引，适合按原始热门顺序查找。 |`);
   indexLines.push('');
 
+  indexLines.push('## 深度教学手册', '');
+  indexLines.push('轻量分卷用于快速浏览；真正的学习与拆解入口在 [Teaching Manual](teaching-manual/README.md)。');
+  indexLines.push('这套手册按 28 个学习章节拆分，每章包含技术分布、同类 shader 合并阅读、案例做法拆解、独特亮点和对照阅读。');
+  indexLines.push('');
+
   indexLines.push('## 首批人工阅读校正样本', '');
   indexLines.push(renderCompactRecordTable(reviewed.sort((a, b) => a.sequence - b.sequence), 60, 1), '');
 
@@ -607,6 +622,419 @@ function renderBookFiles(taxonomy: LearningTaxonomy, map: LearningMapFile): Book
   });
 
   return files;
+}
+
+interface ChapterRef {
+  stage: TaxonomyStage;
+  chapter: TaxonomyChapter;
+  chapterPath: string;
+  chapterIndex: number;
+}
+
+function renderTeachingManualFiles(
+  taxonomy: LearningTaxonomy,
+  map: LearningMapFile,
+  knowledgeById: Map<string, KnowledgeRecord>,
+): BookFile[] {
+  const byChapter = groupBy(map.records, (record) => record.primary_chapter);
+  const chapterRefs = flattenChapterRefs(taxonomy);
+  const files: BookFile[] = [];
+
+  const indexLines = [
+    '# Shadertoy 1000 深度教学手册',
+    '',
+    `生成时间：${map.generated_at}`,
+    '',
+    '这套手册面向“真的学会怎么写和怎么改 shader”，不是简单列表。它把 1000 个 shader 放进学习路线，同时在每个章节里合并技术相近的案例，指出每个 shader 的做法、亮点、边界和适合对照阅读的对象。',
+    '',
+    '## 阅读顺序',
+    '',
+    '1. 先读 [技术分布总览](00-technical-distribution.md)，建立全局地图。',
+    '2. 进入对应学习阶段，按章节看“技术簇与合并阅读”。',
+    '3. 每个 shader 先看“做法拆解”和“独特亮点”，再打开深读原文和 GLSL 源码。',
+    '4. 做练习时不要孤立看一个 shader，要顺着“对照阅读”比较同类实现。',
+    '',
+    '## 分阶段目录',
+    '',
+  ];
+
+  for (const stage of taxonomy.stages) {
+    const stageStat = map.stages.find((item) => item.id === stage.id);
+    indexLines.push(`### ${stage.order}. ${stage.title}`, '', `${stage.goal} 样本数：${stageStat?.count ?? 0}。`, '');
+    indexLines.push('| 章节 | 样本数 | 手册 |');
+    indexLines.push('|---|---:|---|');
+    for (const ref of chapterRefs.filter((item) => item.stage.id === stage.id)) {
+      const records = byChapter.get(ref.chapterPath) ?? [];
+      indexLines.push(`| ${ref.chapter.title} | ${records.length} | [打开](${chapterManualPath(ref)}) |`);
+    }
+    indexLines.push('');
+  }
+
+  files.push({
+    path: repoRelative(resolve(outTeachingDir, 'README.md')),
+    content: indexLines.join('\n'),
+  });
+
+  files.push({
+    path: repoRelative(resolve(outTeachingDir, '00-technical-distribution.md')),
+    content: renderTechnicalDistribution(taxonomy, map),
+  });
+
+  for (const ref of chapterRefs) {
+    const records = [...(byChapter.get(ref.chapterPath) ?? [])].sort((a, b) => b.priority - a.priority || a.difficulty - b.difficulty || a.sequence - b.sequence);
+    files.push({
+      path: repoRelative(resolve(outTeachingDir, chapterManualPath(ref))),
+      content: renderChapterTeachingManual(ref, records, knowledgeById),
+    });
+  }
+
+  return files;
+}
+
+function buildTeachingManualManifest(
+  taxonomy: LearningTaxonomy,
+  map: LearningMapFile,
+  files: BookFile[],
+): unknown {
+  return {
+    schema_version: 1,
+    generated_at: map.generated_at,
+    source: {
+      learning_map: 'curation/knowledge/generated/shader-learning-map.json',
+      shader_index: 'curation/knowledge/generated/shader-index.json',
+      taxonomy: 'curation/knowledge/learning-taxonomy-v1.json',
+    },
+    totals: {
+      shaders: map.total,
+      reviewed: map.reviewed_count,
+      stages: taxonomy.stages.length,
+      chapters: taxonomy.stages.reduce((sum, stage) => sum + stage.chapters.length, 0),
+      files: files.length,
+    },
+    entry: 'curation/knowledge/teaching-manual/README.md',
+    technical_distribution: 'curation/knowledge/teaching-manual/00-technical-distribution.md',
+    files: files.map((file) => ({
+      path: file.path,
+      title: /^#\s+(.+?)\s*$/m.exec(file.content)?.[1] ?? file.path,
+    })),
+  };
+}
+
+function renderTechnicalDistribution(taxonomy: LearningTaxonomy, map: LearningMapFile): string {
+  const lines = [
+    '# 技术分布总览',
+    '',
+    '[返回教学手册](README.md)',
+    '',
+    '这份总览回答两个问题：1000 个 shader 的技术重心如何分布，以及从学习角度应该先合并哪些相似案例一起读。',
+    '',
+    '## 阶段分布',
+    '',
+    '| 阶段 | 样本数 | 人工校正 | 核心目标 |',
+    '|---|---:|---:|---|',
+  ];
+
+  for (const stage of taxonomy.stages) {
+    const stat = map.stages.find((item) => item.id === stage.id);
+    lines.push(`| ${stage.title} | ${stat?.count ?? 0} | ${stat?.reviewed_count ?? 0} | ${stage.goal.replace(/\|/g, '/')} |`);
+  }
+
+  lines.push('', '## 章节分布', '', '| 章节 | 样本数 | 教学手册 |', '|---|---:|---|');
+  for (const ref of flattenChapterRefs(taxonomy)) {
+    const count = map.records.filter((record) => record.primary_chapter === ref.chapterPath).length;
+    lines.push(`| ${ref.stage.title}/${ref.chapter.title} | ${count} | [打开](${chapterManualPath(ref)}) |`);
+  }
+
+  lines.push('', '## 角色分布', '', renderCountTable(countByValues(map.records.map((record) => roleLabelForManual(record.role))), '角色', '数量'), '');
+  lines.push('## 难度分布', '', renderCountTable(countByValues(map.records.map((record) => `难度 ${record.difficulty}`)), '难度', '数量'), '');
+  lines.push('## 高频技术路径', '', renderCountTable(topCountsFromValues(map.records.flatMap((record) => record.technique_paths), 30), '技术路径', '数量'), '');
+
+  return lines.join('\n');
+}
+
+function renderChapterTeachingManual(
+  ref: ChapterRef,
+  records: LearningRecord[],
+  knowledgeById: Map<string, KnowledgeRecord>,
+): string {
+  const chapterRecords = [...records].sort((a, b) => b.priority - a.priority || a.sequence - b.sequence);
+  const clusters = buildTechnicalClusters(chapterRecords);
+  const lines = [
+    `# ${ref.stage.order}.${ref.chapterIndex + 1} ${ref.chapter.title}`,
+    '',
+    '[返回教学手册目录](../README.md)',
+    '',
+    `所属阶段：${ref.stage.title}`,
+    '',
+    ref.chapter.goal,
+    '',
+    '## 学习定位',
+    '',
+    '### 要掌握的概念',
+    '',
+    ...ref.chapter.concepts.map((concept) => `- ${concept}`),
+    '',
+    '### 练习目标',
+    '',
+    ...ref.chapter.practice.map((item) => `- ${item}`),
+    '',
+    '### 读法',
+    '',
+    readingAdviceFor(ref.chapterPath),
+    '',
+    '## 本章技术分布',
+    '',
+    `- Shader 数量：${chapterRecords.length}`,
+    `- 难度范围：${difficultyRange(chapterRecords)}`,
+    `- 角色结构：${inlineCounts(chapterRecords.map((record) => roleLabelForManual(record.role)))}`,
+    `- 预览能力：${inlineCounts(chapterRecords.map((record) => previewLabelForManual(record, knowledgeById)))}`,
+    '',
+    '高频辅助技术：',
+    '',
+    renderCountTable(topCountsFromValues(chapterRecords.flatMap((record) => record.technique_paths), 12), '技术路径', '数量'),
+    '',
+    '## 技术簇与合并阅读',
+    '',
+    '同一技术簇内的 shader 不需要孤立阅读。先读优先级最高的代表案例，再横向比较它们在几何、材质、状态或后处理上的差异。',
+    '',
+  ];
+
+  const mergedClusters = clusters.filter((cluster) => cluster.records.length >= 2);
+  const clustersToRender = mergedClusters.length > 0 ? mergedClusters.slice(0, 16) : clusters.slice(0, 8);
+  for (const cluster of clustersToRender) {
+    const representatives = cluster.records.slice(0, 6);
+    lines.push(`### ${cluster.label}（${cluster.records.length}）`, '');
+    lines.push(`共同技术：${clusterCommonPoint(cluster, ref.chapter)}`, '');
+    lines.push('| 代表 Shader | 难度 | 角色 | 差异看点 |');
+    lines.push('|---|---:|---|---|');
+    for (const record of representatives) {
+      lines.push(`| ${manualRecordLink(record)} | ${record.difficulty} | ${roleLabelForManual(record.role)} | ${escapeCell(uniqueHighlight(record, knowledgeById.get(record.id), 90))} |`);
+    }
+    lines.push('');
+  }
+
+  lines.push('## 案例详解', '');
+  for (const record of chapterRecords) {
+    lines.push(renderManualRecord(ref, record, chapterRecords, knowledgeById), '');
+  }
+
+  return lines.join('\n');
+}
+
+function renderManualRecord(
+  ref: ChapterRef,
+  record: LearningRecord,
+  chapterRecords: LearningRecord[],
+  knowledgeById: Map<string, KnowledgeRecord>,
+): string {
+  const source = knowledgeById.get(record.id);
+  const neighbors = neighborRecords(record, chapterRecords, 4);
+  const sections = [
+    `### #${record.sequence} ${headingText(record.name)} / ${headingText(record.zh_subtitle)}`,
+    '',
+    `- 原站：${record.source_url}`,
+    `- 深读：${docLink(record, 3)}`,
+    `- 学习位置：${ref.stage.title} / ${ref.chapter.title}`,
+    `- 难度与角色：${record.difficulty} / ${roleLabelForManual(record.role)}，优先级 ${record.priority}`,
+    `- 技术标签：${manualTags(record)}`,
+    `- Pass/Input：${source ? passInputSummary(source) : '无记录'}`,
+    '',
+    '**为什么读它**',
+    '',
+    compact(record.why_learn, 420),
+    '',
+    '**做法拆解**',
+    '',
+    compact(firstNonEmpty(source?.code_understanding, source?.rewritten_summary, record.evidence.summary_excerpt), 520),
+    '',
+    '**独特亮点**',
+    '',
+    uniqueHighlight(record, source, 420),
+    '',
+    '**学习动作**',
+    '',
+    ...record.practice_prompts.slice(0, 3).map((item) => `- ${item}`),
+  ];
+
+  if (neighbors.length > 0) {
+    sections.push('', '**对照阅读**', '', neighbors.map((item) => manualRecordLink(item)).join('、'));
+  }
+
+  if (source?.limitations?.length) {
+    sections.push('', '**边界与注意**', '', source.limitations.slice(0, 3).map((item) => `- ${item}`).join('\n'));
+  }
+
+  return sections.join('\n');
+}
+
+interface TechnicalCluster {
+  key: string;
+  label: string;
+  records: LearningRecord[];
+}
+
+function buildTechnicalClusters(records: LearningRecord[]): TechnicalCluster[] {
+  const groups = new Map<string, LearningRecord[]>();
+  for (const record of records) {
+    const key = technicalSignature(record);
+    const items = groups.get(key) ?? [];
+    items.push(record);
+    groups.set(key, items);
+  }
+
+  return [...groups.entries()]
+    .map(([key, items]) => ({
+      key,
+      label: key,
+      records: items.sort((a, b) => b.priority - a.priority || a.sequence - b.sequence),
+    }))
+    .sort((a, b) => b.records.length - a.records.length || b.records[0].priority - a.records[0].priority || a.label.localeCompare(b.label));
+}
+
+function technicalSignature(record: LearningRecord): string {
+  const secondary = record.secondary_chapter_titles.slice(0, 1);
+  if (secondary.length > 0) return secondary.join(' + ');
+
+  const techniques = record.technique_paths
+    .filter((path) => !path.includes('/运行能力/'))
+    .map((path) => path.split('/').slice(-1)[0])
+    .slice(0, 2);
+  if (techniques.length > 0) return techniques.join(' + ');
+
+  return '本章核心技术';
+}
+
+function clusterCommonPoint(cluster: TechnicalCluster, chapter: TaxonomyChapter): string {
+  const topTechniques = topCountsFromValues(cluster.records.flatMap((record) => record.technique_paths), 3)
+    .map((item) => item.id)
+    .join('、');
+  const techniqueText = topTechniques ? `主要共享 ${topTechniques}。` : '';
+  return `${chapter.goal}${techniqueText}`;
+}
+
+function uniqueHighlight(record: LearningRecord, source: KnowledgeRecord | undefined, limit: number): string {
+  const tips = [
+    ...(record.key_takeaways ?? []),
+    ...(source?.reusable_tips ?? []),
+  ].filter(Boolean);
+
+  const text = firstNonEmpty(
+    unique(tips).join('；'),
+    source?.visual_summary,
+    source?.rewritten_summary,
+    record.evidence.summary_excerpt,
+  );
+  return compact(text, limit);
+}
+
+function neighborRecords(record: LearningRecord, records: LearningRecord[], limit: number): LearningRecord[] {
+  return records
+    .filter((item) => item.id !== record.id)
+    .map((item) => ({
+      item,
+      score:
+        overlap(record.secondary_chapters, item.secondary_chapters) * 10 +
+        overlap(record.topics, item.topics) * 4 +
+        (record.role === item.role ? 3 : 0) +
+        (Math.abs(record.difficulty - item.difficulty) <= 1 ? 2 : 0),
+    }))
+    .filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score || b.item.priority - a.item.priority || a.item.sequence - b.item.sequence)
+    .slice(0, limit)
+    .map((item) => item.item);
+}
+
+function flattenChapterRefs(taxonomy: LearningTaxonomy): ChapterRef[] {
+  return taxonomy.stages.flatMap((stage) =>
+    stage.chapters.map((chapter, chapterIndex) => ({
+      stage,
+      chapter,
+      chapterPath: `${stage.id}.${chapter.id}`,
+      chapterIndex,
+    })),
+  );
+}
+
+function chapterManualPath(ref: ChapterRef): string {
+  return `${String(ref.stage.order).padStart(2, '0')}-${ref.stage.id}/${String(ref.chapterIndex + 1).padStart(2, '0')}-${ref.chapter.id}.md`;
+}
+
+function manualRecordLink(record: LearningRecord): string {
+  return `#${record.sequence} ${escapeCell(record.name)} / ${escapeCell(record.zh_subtitle)}`;
+}
+
+function manualTags(record: LearningRecord): string {
+  const tags = unique([
+    ...record.secondary_chapter_titles,
+    ...record.technique_paths.map((path) => path.split('/').slice(-1)[0]),
+  ]).slice(0, 8);
+  return tags.length > 0 ? tags.join('、') : '本章核心技术';
+}
+
+function passInputSummary(record: KnowledgeRecord): string {
+  const pass = inlineCounts(expandCounts(record.pass_types ?? {}));
+  const input = inlineCounts(expandCounts(record.input_types ?? {}));
+  return `pass ${pass || 'image'}；input ${input || '无外部输入'}；预览 ${record.preview_capability_label ?? record.preview_capability ?? '未知'}`;
+}
+
+function previewLabelForManual(record: LearningRecord, knowledgeById: Map<string, KnowledgeRecord>): string {
+  return knowledgeById.get(record.id)?.preview_capability_label ?? record.preview_capability ?? '未知';
+}
+
+function roleLabelForManual(role: LearningRole): string {
+  const labels: Record<LearningRole, string> = {
+    tutorial: '教程',
+    reference: '参考',
+    core: '核心',
+    'case-study': '案例',
+    advanced: '进阶',
+    capstone: '封顶',
+  };
+  return labels[role] ?? role;
+}
+
+function difficultyRange(records: LearningRecord[]): string {
+  if (records.length === 0) return '无';
+  const values = records.map((record) => record.difficulty);
+  return `${Math.min(...values)}-${Math.max(...values)}`;
+}
+
+function inlineCounts(values: string[]): string {
+  return topCountsFromValues(values, 8)
+    .map((item) => `${item.id} ${item.count}`)
+    .join('，');
+}
+
+function countByValues(values: string[]): Array<{ id: string; count: number }> {
+  return topCountsFromValues(values, values.length);
+}
+
+function topCountsFromValues(values: string[], limit: number): Array<{ id: string; count: number }> {
+  const counts = new Map<string, number>();
+  for (const value of values.filter(Boolean)) counts.set(value, (counts.get(value) ?? 0) + 1);
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, limit)
+    .map(([id, count]) => ({ id, count }));
+}
+
+function expandCounts(counts: Record<string, number>): string[] {
+  return Object.entries(counts).flatMap(([type, count]) => Array(count).fill(type) as string[]);
+}
+
+function renderCountTable(rows: Array<{ id: string; count: number }>, label: string, countLabel: string): string {
+  const lines = [`| ${label} | ${countLabel} |`, '|---|---:|'];
+  for (const row of rows) lines.push(`| ${escapeCell(row.id)} | ${row.count} |`);
+  return lines.join('\n');
+}
+
+function overlap(a: string[], b: string[]): number {
+  const bSet = new Set(b);
+  return a.filter((item) => bSet.has(item)).length;
+}
+
+function headingText(value: string): string {
+  return value.replace(/\r?\n/g, ' ').replace(/#/g, '').trim();
 }
 
 function renderProgress(taxonomy: LearningTaxonomy, map: LearningMapFile): string {

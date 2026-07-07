@@ -1,0 +1,837 @@
+# 3.3 PBR、BRDF、粗糙度与金属度
+
+[返回教学手册目录](../README.md)
+
+所属阶段：材质与画面可信度：光照、透明、PBR 与后处理
+
+理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
+
+## 学习定位
+
+### 要掌握的概念
+
+- BRDF
+- GGX
+- D/G/F
+- roughness
+- metallic
+- IBL
+
+### 练习目标
+
+- 实现一个 GGX 高光
+- 做 roughness 参数网格
+- 比较金属与非金属材质
+
+### 读法
+
+先固定几何，只观察材质函数：normal、shadow、Fresnel、BRDF、透明和后期。适合做 A/B 截图比较每个项打开前后的变化。
+
+## 本章技术分布
+
+- Shader 数量：20
+- 难度范围：3-5
+- 角色结构：参考 11，教程 7，封顶 1，核心 1
+- 预览能力：完整可预览 15，视觉可预览 5
+
+高频辅助技术：
+
+| 技术路径 | 数量 |
+|---|---:|
+| 技术实现/几何生成/SDF_Raymarching | 17 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 17 |
+| 技术实现/渲染与材质/PBR_BRDF | 16 |
+| 技术实现/运行能力/可完整预览 | 15 |
+| 技术实现/渲染与材质/路径追踪 | 14 |
+| 技术实现/渲染与材质/法线_阴影_AO | 13 |
+| 技术实现/运行能力/依赖外部媒体 | 13 |
+| 技术实现/后处理/色调映射 | 12 |
+| 技术实现/状态与模拟/多 Pass 管线 | 12 |
+| 技术实现/音视频与输入/纹理采样 | 10 |
+| 技术实现/运行能力/依赖键盘_鼠标交互 | 10 |
+| 技术实现/状态与模拟/反馈 Buffer | 10 |
+
+## 技术簇与合并阅读
+
+同一技术簇内的 shader 不需要孤立阅读。先读优先级最高的代表案例，再横向比较它们在几何、材质、状态或后处理上的差异。
+
+### 多 Pass 管线、反馈 Buffer 与时间累积（7）
+
+共同技术：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。主要共享 技术实现/渲染与材质/路径追踪、技术实现/运行能力/依赖外部媒体、技术实现/状态与模拟/多 Pass 管线。
+
+| 代表 Shader | 难度 | 角色 | 差异看点 |
+|---|---:|---|---|
+| #745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整... | 5 | 参考 | 把 diffuse IBL 和 specular IBL 预计算拆进独立 buffer，可避免 Image pass 每帧重复昂贵积分。；spherical harmonics … |
+| #997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader | 5 | 参考 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用上一帧 buffer 做时间积累、反馈或稳定… |
+| #515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验 | 5 | 参考 | 光谱渲染可先按波长追踪标量能量，再通过 CIE observer 转回 XYZ/sRGB。；交互相机和累积计数适合放到独立 Buffer，渲染 pass 只读取状态。；玻璃色散可… |
+| #656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader | 5 | 参考 | 把 BSDF 公式、SDF 场景、pathtrace loop、累积 buffer 和 tonemapping 分 pass/模块管理，复杂度会低很多。；透明材质需要维护 ref… |
+| #714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果 | 5 | 教程 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用密度场积分塑造云、雾、烟或体积光。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把外部纹理/音频/… |
+| #477 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和 preview overlay | 5 | 参考 | Shadertoy buffer 的前几个像素可以保存相机状态、累积起点等小型持久状态。；MIS 结构要把 light sampling PDF 和 BSDF PDF 都写清楚，… |
+
+### 相机射线与解析几何求交（4）
+
+共同技术：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。主要共享 技术实现/几何生成/解析几何求交、技术实现/渲染与材质/法线_阴影_AO、技术实现/渲染与材质/PBR_BRDF。
+
+| 代表 Shader | 难度 | 角色 | 差异看点 |
+|---|---:|---|---|
+| #794 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer | 5 | 教程 | 用屏幕分区同时渲染多个算法版本，是讲解采样策略差异的好方式。；做光源采样时要明确 PDF 的测度：面积 PDF 和立体角 PDF 不能直接混用。；MIS 权重只在两种策略都可能生… |
+| #640 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader | 4 | 教程 | 用 Cornell Box 做 path tracing 教学时，先手写 plane / box / light 求交，能避免场景加载和 BVH 分散注意力。；在每个 bounc… |
+| #829 Simple path tracer / 教学型单 pass path tracer | 4 | 教程 | 用左右分屏展示算法开关，是解释渲染技术差异的有效方式。；Direct light sampling 可在漫反射 bounce 上显著降低小光源场景的噪声。；用 inout see… |
+| #339 Cook-Torrance / Cook-Torrance 材质教学 ray tracer | 4 | 教程 | 材质教学场景适合用参数网格：横纵轴分别变化 roughness 和 density。；Cook-Torrance 的 specular 项由 Fresnel、geometry、n… |
+
+### SDF 基元、布尔组合与 Raymarching（4）
+
+共同技术：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/渲染与材质/反射_折射_Fresnel。
+
+| 代表 Shader | 难度 | 角色 | 差异看点 |
+|---|---:|---|---|
+| #316 Physically-based SDF / 极简 SDF 场景上的 PBR 管线示例 | 4 | 参考 | 复杂 PBR 可以先在最简单的 sphere/plane 场景里验证，不必一开始做复杂模型。；BRDF 函数应拆成 D、V、F、diffuse、indirect、tone map… |
+| #174 Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader | 5 | 封顶 | 复杂静物适合把 geometry/material 放 Common，把 BRDF LUT 和贴图生成放 buffer。；SDF map 中用 bounding/条件开关可减少无… |
+| #972 Area lights / 以程序几何为核心的三维 shader | 3 | 教程 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；把外部纹理/音频/视频等输入当作可替换资源层。；PBR、BRDF、粗糙度与金属度：理解 microfacet、… |
+| #389 Geomechanical / 工程化的距离场六边形柱阵 | 4 | 参考 | 把 camera、trace、material、postprocess 分层，是复杂单 pass shader 可维护的关键。；圆角六边形柱体适合构造蜂窝、机械地貌和 sci-f… |
+
+### Shader 内应用、小游戏、GUI 与文字系统（2）
+
+共同技术：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。主要共享 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/反射_折射_Fresnel、技术实现/渲染与材质/路径追踪。
+
+| 代表 Shader | 难度 | 角色 | 差异看点 |
+|---|---:|---|---|
+| #36 [SH17C] Physically Based Shading / 完整的 PBR 教学 shader/课件 | 3 | 教程 | 用极少 buffer 像素保存 UI 状态，可以在 Shadertoy 中做交互应用。；SDF 字体/按钮/滑块让 shader 自己成为完整课件界面。；PBR 公式拆成 D/V… |
+| #313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验 | 5 | 参考 | 没有预滤波 cubemap 时，可用 importance sampling 近似粗糙反射。；材质控制 UI 可以单独放在 buffer，并用第一个像素持久化滑杆值。；rough… |
+
+## 案例详解
+
+### #36 [SH17C] Physically Based Shading / 完整的 PBR 教学 shader/课件
+
+- 原站：https://www.shadertoy.com/view/4sSfzK
+- 深读：[doc](../../../deep-generated/shaders/4sSfzK-_SH17C_Physically_Based_Shading.md)
+- 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
+- 难度与角色：3 / 教程，优先级 100
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Cubemap、键盘、麦克风_摄像头、鼠标、纹理采样
+- Pass/Input：pass buffer 1，image 1；input buffer 2，cubemap 2，keyboard 1，texture 1；预览 视觉可预览
+
+**为什么读它**
+
+一个完整的 PBR 教学 shader/课件。它用 Buffer A 存交互状态，Image 中同时实现 SDF UI、文本、示意图、raymarched 展示物体和基于 microfacet 的 PBR 着色。用户可切换表面、光照、diffuse、specular、distribution、Fresnel、geometry 等章节，观察 metal/ro…
+
+**做法拆解**
+
+两 pass：Buffer A 保存交互状态，Image 负责画 UI、课件图和 3D 物体。Buffer A 用前几个像素存 menuId、metal、roughness、baseColor、focus、旋转等状态，并读取 keyboard/mouse 输入更新它们。 Image 代码分三层： - UI/课件层：TextSDF、Diagram、MenuText、DrawMenuControls 用 SDF 字体、圆、矩形、箭头画文字菜单和右侧示意图。 - 几何层：Scene 用 sphere、torus、box、disc、cylinder 等 SDF 组合出一个带切片/底座的展示物体；CastRay、SceneNormal、SceneAO 做 raymarch、法线和环境遮蔽。 - PBR 层：VisibilityTerm、DistributionTerm、FresnelTerm 分别对应 microfacet 的 V/D/F；SHIrradiance 和 EnvBRDFApprox 做环境漫反射和镜面近似，cubemap 输入提供环境反射。 截图当前选中 Surface，因此右侧文字解释 Snell's law，左侧有…
+
+**独特亮点**
+
+用极少 buffer 像素保存 UI 状态，可以在 Shadertoy 中做交互应用。；SDF 字体/按钮/滑块让 shader 自己成为完整课件界面。；PBR 公式拆成 D/V/F/IBL 函数，便于教学和调参。；同一 shader 同时画 2D 图解和 3D 物体，适合技术演示。
+
+**学习动作**
+
+- 实现一个 GGX 高光
+- 做 roughness 参数网格
+- 比较金属与非金属材质
+
+**对照阅读**
+
+#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader
+
+**边界与注意**
+
+- UI 和渲染逻辑耦合在一个大文件中，复用前需要拆分。
+- PBR 是实时近似和教学实现，不是离线路径追踪基准。
+- 本地自动截图只捕捉默认状态，未覆盖所有菜单交互分支。
+
+### #745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...
+
+- 原站：https://www.shadertoy.com/view/3tlBW7
+- 深读：[doc](../../../deep-generated/shaders/3tlBW7-PBR_IBL.md)
+- 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
+- 难度与角色：5 / 参考，优先级 98
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、鼠标、纹理采样、抗锯齿
+- Pass/Input：pass buffer 3，common 1，image 1；input buffer 9，cubemap 1，texture 1；预览 完整可预览
+
+**为什么读它**
+
+PBR + IBL 是一个在 Shadertoy 中实现完整 PBR/image-based lighting 管线的材质实验。它用 BufferB 预计算 diffuse spherical harmonics，用 BufferC 预计算 specular prefiltered environment maps 和 BRDF integration L…
+
+**做法拆解**
+
+代码结构为 multi-buffer feedback renderer，复杂度为 high。它不是为了反馈动画，而是用多个 buffer 缓存相机状态、漫反射 SH、环境贴图投影、specular prefilter atlas 和 BRDF LUT。 主要技术归类应收敛为：PBR、image based lighting、spherical harmonics diffuse irradiance、GGX importance sampling、split-sum specular IBL、BRDF integration LUT、environment prefiltering、triplanar normal detail、SDF/raymarched sphere scene。 - GLSL 行数：1433 - GLSL 字节数：50788 - 主要函数名：ACESFilm, BRDF, distanceToScene, distribution, distributionAnisotropic, dot_c, fresnel, fresnelSchlickRoughness, gamma, geometry, …
+
+**独特亮点**
+
+把 diffuse IBL 和 specular IBL 预计算拆进独立 buffer，可避免 Image pass 每帧重复昂贵积分。；spherical harmonics 适合缓存低频漫反射环境光；prefilter atlas + BRDF LUT 适合缓存不同 roughness 下的高频镜面反射。；BufferB 同时保存 equirectangular environment map 和 SH 数据，BufferC 再基于它生成 specular 数据，是一个清晰的多 pass 数据依赖示例。；在 Shadertoy 里可以用少量像素存全局矩阵/状态，用整张 buffer 的其他区域存 atlas 或 LUT。；三平面贴图和细节法线能让简单球体具备材质层次，适合做材质教学和 debug。
+
+**学习动作**
+
+- 实现一个 GGX 高光
+- 做 roughness 参数网格
+- 比较金属与非金属材质
+
+**对照阅读**
+
+#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#477 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和 preview overlay、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader
+
+**边界与注意**
+
+- 作者注释提到 Shadertoy cubemap 不是 HDR，漫反射 irradiance 可能偏暗，因此代码中有人工强度补偿。
+- BufferC 使用 texture atlas 存不同 roughness 的预滤波图，分辨率变化或 atlas 边界可能产生 seam artifacts。
+- 这是教学/实验型 PBR 管线，不等同于完整引擎 renderer；迁移时应优先复用算法结构，而不是逐行照搬 Shadertoy buffer 布局。
+
+### #794 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer
+
+- 原站：https://www.shadertoy.com/view/4sSXWt
+- 深读：[doc](../../../deep-generated/shaders/4sSXWt-Direct_Light_using_MIS.md)
+- 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
+- 难度与角色：5 / 教程，优先级 98
+- 技术标签：相机射线与解析几何求交、读 ShaderToy 工程、拆函数与调试、解析几何求交、SDF_Raymarching、鼠标、Blur_Gaussian_Bokeh、色调映射、Value_Perlin_Simplex 噪声
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+Direct Light using MIS 是一个在 shader 内实现的直接光 MIS 教学 renderer。它把同一场景分成三栏，直观看到“只按材质采样”“只按光源采样”和“组合二者 MIS”的噪声差异。它最适合作为学习 PDF、一致性权重、球形面积光采样和直接光估计器的样本，而不是作为追求成片画质的渲染场景。
+
+**做法拆解**
+
+代码结构为单 Image pass，无外部输入，复杂度 high。它不是多 bounce path tracer，而是一个专门展示直接光估计器差异的 Monte Carlo renderer：场景中有球光源、平面和简单材质，命中表面后根据屏幕分区选择 BSDF 采样、光源采样或二者 MIS 组合。 主要技术归类为：Monte Carlo direct lighting、multiple importance sampling、BSDF sampling、solid-angle light sampling、PDF conversion、Blinn/Lambert BRDF、stratified sampling、motion blur、shader text overlay。 - GLSL 行数：1053 - GLSL 字节数：34172 - 主要函数名：initSamplingTechnique, misWeight, PdfAtoW, PdfWtoA, sampleSphericalLight, sphericalLightSamplingPdf, chooseOneLight, sampleBSDF, sampleL…
+
+**独特亮点**
+
+用屏幕分区同时渲染多个算法版本，是讲解采样策略差异的好方式。；做光源采样时要明确 PDF 的测度：面积 PDF 和立体角 PDF 不能直接混用。；MIS 权重只在两种策略都可能生成同一条路径时使用；代码中 sampleBSDF 和 sampleLight 分别补对方 PDF。；多光源可先按近似贡献构建 CDF，再在单个光源内部做几何采样。；文字 overlay 可以直接用简单 SDF/像素字母函数绘制，避免外部字体资源。
+
+**学习动作**
+
+- 实现一个 GGX 高光
+- 做 roughness 参数网格
+- 比较金属与非金属材质
+
+**对照阅读**
+
+#829 Simple path tracer / 教学型单 pass path tracer、#640 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader、#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader
+
+**边界与注意**
+
+- 单帧噪声明显，代码没有使用历史帧 accumulation buffer。
+- 示例只处理直接光，不能代表完整全局光照 path tracing。
+- 为教学可读性写了大量 UI 字母和策略分支，作为通用渲染器较臃肿。
+
+### #997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader
+
+- 原站：https://www.shadertoy.com/view/cll3R4
+- 深读：[doc](../../../deep-generated/shaders/cll3R4-Path_Tracing_Disney_BRDF_.md)
+- 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
+- 难度与角色：5 / 参考，优先级 98
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、音乐 FFT、Bloom_Glow、色调映射
+- Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，keyboard 1；预览 视觉可预览
+
+**为什么读它**
+
+Path Tracing (Disney BRDF) 是一个以程序几何为核心的三维 shader。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、procedural noise / fbm、lighting / material shading、path tracing …
+
+**做法拆解**
+
+代码结构初判为 self-feedback buffer + image，复杂度为 high。 主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：899 - GLSL 字节数：23826 - 主要函数名：ACES, D_GTR, F_Schlick, GGXVNDFPdf, GeometryTerm, RGBToYCoCg, SampleG…
+
+**独特亮点**
+
+用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。
+
+**学习动作**
+
+- 实现一个 GGX 高光
+- 做 roughness 参数网格
+- 比较金属与非金属材质
+
+**对照阅读**
+
+#714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#700 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验
+
+**边界与注意**
+
+- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
+- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- thumbnail: assets/love-top-1000/000114-cll3R4-Path_Tracing_Disney_BRDF_/thumbnail.jpg
+
+### #515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验
+
+- 原站：https://www.shadertoy.com/view/4s3cRr
+- 深读：[doc](../../../deep-generated/shaders/4s3cRr-Spectral_Path_Tracer_Test.md)
+- 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
+- 难度与角色：5 / 参考，优先级 97
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体、Cubemap、键盘、Bloom_Glow、Blur_Gaussian_Bokeh
+- Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，cubemap 1，keyboard 1，texture 1；预览 视觉可预览
+
+**为什么读它**
+
+一个 Shadertoy 上的光谱路径追踪实验。它把波长采样、CIE/XYZ/sRGB 转换、色散折射、吸收散射、景深、bloom 和飞行相机都塞进多 pass 渐进渲染流程。
+
+**做法拆解**
+
+四段结构：Common 提供随机数、相机、色彩科学和光谱表；Buffer A 管理可交互飞行相机和每帧路径数量；Buffer B 执行路径追踪并累积；Image 读取累积结果做曝光、色调和显示。 Common 中内置 CIE 1931 380-780nm 标准观察者表、WavelengthToXYZ、XYZ/sRGB 转换、色适应、Rec709/Rec2020/P3 色度和黑体辐射。Buffer A 把相机位置、角度、鼠标状态和 path count 存到固定像素，支持 WASD/QE/Shift 和鼠标视角；相机静止时提升累积路径数，分辨率变化时重置。 Buffer B 默认开启 SPECTRAL=1，也支持 RGB 分支。每条路径随机选择一个波长，使用波长到 XYZ/sRGB 的转换把标量光谱强度转回显示颜色。场景 distance function 默认走 test scene，包含透明/有色/磨砂玻璃、纹理地面、发光体、金属、酒液、支架等材质。 Scene_GetMedium 用 Cauchy 和 Sellmeier 方程给 wine 和 glass 计算折射率，透明材质还带吸收和散射密度。TraceScene 最…
+
+**独特亮点**
+
+光谱渲染可先按波长追踪标量能量，再通过 CIE observer 转回 XYZ/sRGB。；交互相机和累积计数适合放到独立 Buffer，渲染 pass 只读取状态。；玻璃色散可以用波长相关折射率方程驱动，而不是固定 IOR。
+
+**学习动作**
+
+- 实现一个 GGX 高光
+- 做 roughness 参数网格
+- 比较金属与非金属材质
+
+**对照阅读**
+
+#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader
+
+**边界与注意**
+
+- 收敛慢，本地短时间截图噪声较重，适合作为算法研究而不是即时预览素材。
+- 代码体量大且宏分支多，学习时需要先分清 Common、状态、追踪和显示四层职责。
+
+### #656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader
+
+- 原站：https://www.shadertoy.com/view/Dtl3WS
+- 深读：[doc](../../../deep-generated/shaders/Dtl3WS-Path_Tracing_Disney_BSDF_.md)
+- 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
+- 难度与角色：5 / 参考，优先级 97
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Cubemap、键盘、鼠标、抗锯齿
+- Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，cubemap 1，keyboard 1，texture 1；预览 视觉可预览
+
+**为什么读它**
+
+Disney BSDF 茶具 path tracing shader。它用 SDF 建模茶壶、玻璃杯、茶水和面光，在 Buffer A 中按 diffuse/specular/refraction lobe 采样 Disney 风格 BSDF，Buffer B 做帧累积和相机状态，Image pass 做 ACES 输出。
+
+**做法拆解**
+
+这是 Common + Buffer A + Buffer B + Image 的多 pass path tracer。 关键路径： - Common 定义随机数、采样、Fresnel、Schlick、GTR/GGX、Smith geometry、GGX VNDF sampling、tri-planar bump、camera data IO 和 SDF scene。 - 场景几何由 teapot() / teapot2()、bowl()、tea()、boxLight() 和地面 p.y 组成，map() 返回最近距离。 - tex3D() / bumpMapping() 用木纹 texture 做桌面 tri-planar bump，getMaterial() 根据 map() 命中的对象分配白瓷、玻璃杯、茶水、面光和金属/粗糙地面材质。 - sampleDisneyBSDF() 根据 diffuse、specular reflection、specular refraction 的权重选择 lobe：diffuse 用 cosine hemisphere，反射/折射用 GGX VNDF 微表面法线。 - pathtra…
+
+**独特亮点**
+
+把 BSDF 公式、SDF 场景、pathtrace loop、累积 buffer 和 tonemapping 分 pass/模块管理，复杂度会低很多。；透明材质需要维护 refracted state 和 last IOR，否则玻璃/液体内外切换很容易错。；用 first depth 写进 alpha，可为 temporal reprojection 或深度 rejection 留接口。；path tracer 场景适合先做小 SDF 物体，茶壶/茶杯比大场景更容易观察材质差异。；自动截图要给累积 buffer 足够时间，否则会保留明显 Monte Carlo 噪声。
+
+**学习动作**
+
+- 实现一个 GGX 高光
+- 做 roughness 参数网格
+- 比较金属与非金属材质
+
+**对照阅读**
+
+#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#700 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...、#714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果
+
+**边界与注意**
+
+- 本地源码没有明显许可声明，复用前需要回到原始页面确认授权。
+- 当前 viewer 只做 visual-only 验证：cubemap、keyboard、mouse 和累积交互路径没有完整人工操作测试。
+- 源码注释说明 BSDF 目前只覆盖 diffuse、specular 和 transmittance，不是完整 Disney principled model。
+
+### #714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果
+
+- 原站：https://www.shadertoy.com/view/lsV3zV
+- 深读：[doc](../../../deep-generated/shaders/lsV3zV-Veach_1997_Fig_9.4.md)
+- 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
+- 难度与角色：5 / 教程，优先级 97
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、音乐 FFT、Hash_随机、Value_Perlin_Simplex 噪声
+- Pass/Input：pass buffer 2，image 1；input buffer 5，keyboard 1；预览 视觉可预览
+
+**为什么读它**
+
+Veach 1997 Fig 9.4 是一个太空、星云或天体视觉效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、volumetric rendering、lighting / material shading。…
+
+**做法拆解**
+
+代码结构初判为 self-feedback buffer + image，复杂度为 medium。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：825 - GLSL 字节数：24487 - 主要函数名：brdf, brdf_pdf, calc_binormals, calc_normal, calc_pixelColor, calc_v…
+
+**独特亮点**
+
+用距离场或 raymarching 把几何体直接写在片元着色器里。；用密度场积分塑造云、雾、烟或体积光。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把外部纹理/音频/视频等输入当作可替换资源层。
+
+**学习动作**
+
+- 实现一个 GGX 高光
+- 做 roughness 参数网格
+- 比较金属与非金属材质
+
+**对照阅读**
+
+#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验
+
+**边界与注意**
+
+- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
+- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- thumbnail: assets/love-top-1000/000141-lsV3zV-Veach_1997_Fig_9.4/thumbnail.jpg
+
+### #477 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和 preview overlay
+
+- 原站：https://www.shadertoy.com/view/MsXfz4
+- 深读：[doc](../../../deep-generated/shaders/MsXfz4-Path_Tracer_MIS_progressive_.md)
+- 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
+- 难度与角色：5 / 参考，优先级 96
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、麦克风_摄像头、纹理采样、抗锯齿、色调映射、法线_阴影_AO
+- Pass/Input：pass buffer 1，common 1，image 1；input texture 3，buffer 2；预览 完整可预览
+
+**为什么读它**
+
+一个 progressive MIS path tracer。它在 Buffer A 中维护相机状态和累积颜色，使用 sphere/plane/cylinder/AABB 场景、纹理材质、GGX BRDF、球光采样和 BSDF 采样的 MIS 组合来计算直接光与多次反弹。
+
+**做法拆解**
+
+三 pass：Common 放 Ray、Camera、SurfaceHitInfo、PDF 转换、MIS 权重和采样工具；Buffer A 做路径追踪和自反馈累积；Image pass 读取 Buffer A 做 gamma/色调和底部 slider UI。Buffer A 开头定义 PIXEL_SAMPLES=1、DL_SAMPLES=1、MAX_DEPTH=4、LENS_SIZE=0.3，并把累积起始帧、相机位置、相机方向塞进 buffer 的前三个像素。 initScene 创建一个球光、两块平面、一个圆柱、两个球和一个 AABB；createMaterial 支持 diffuse texture、specular texture、roughness、normal map 和 tex scale。BRDF 部分实现 GGX 的 eval/sample/pdf、Schlick Fresnel、diffuse/specular 混合。每次 bounce 中，直接光由 light sampling 与 BSDF sampling 两条路径估计，再用 Common 的 misWeight 加权。Radiance 迭代 MAX…
+
+**独特亮点**
+
+Shadertoy buffer 的前几个像素可以保存相机状态、累积起点等小型持久状态。；MIS 结构要把 light sampling PDF 和 BSDF PDF 都写清楚，后续 debug 才有抓手。；材质贴图、roughness 贴图和 normal map 最好在 fixMtl 这类函数中统一展开。；Progressive path tracer 的 Image pass 应尽量只做显示和 UI，不混进采样逻辑。
+
+**学习动作**
+
+- 实现一个 GGX 高光
+- 做 roughness 参数网格
+- 比较金属与非金属材质
+
+**对照阅读**
+
+#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader
+
+**边界与注意**
+
+- 当前本地 renderer 下 progressive buffer 没有有效出图，预览为黑屏。
+- 代码规模大且包含大量 path tracing 基础设施，单个参数改动可能影响 MIS 能量守恒。
+- PIXEL_SAMPLES=1 依赖长时间累积，短时间截图难以代表最终质量。
+
+### #640 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader
+
+- 原站：https://www.shadertoy.com/view/4lfcDr
+- 深读：[doc](../../../deep-generated/shaders/4lfcDr-Path_tracing_cornellbox_with_MIS.md)
+- 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
+- 难度与角色：4 / 教程，优先级 96
+- 技术标签：相机射线与解析几何求交、法线、阴影、AO 与基础光照、解析几何求交、色调映射、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、路径追踪
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+Cornell Box MIS 路径追踪 shader。它在单个 image pass 中手写几何求交、TEA 随机数、余弦半球采样、面积光 next event estimation 和 BRDF/light 双策略 MIS，是学习小型 GLSL path tracer 的高密度参考。
+
+**做法拆解**
+
+这是 single image pass 的极简 path tracer，没有外部输入，也没有累积 buffer。它把 Cornell Box 几何、采样、可见性测试和 MIS 全部写在一个 pass 里。 关键路径： - encrypt_tea() / get_random() 用 TEA hash 为每个像素和 sample 生成随机数。 - sample_disk() / sample_cos_hemisphere() 负责均匀 disk 和余弦半球采样。 - construct_ONB_frisvad() 根据表面法线构建局部坐标系，用于把半球采样方向转到世界空间。 - intersect_plane()、intersect_box()、intersect_light()、intersect() 手写 Cornell Box、两个 box 和面积光的求交。 - test_visibility() 用二次求交判断点到光源采样点之间是否被遮挡。 - pt_mis() 是主体路径追踪函数：每次 bounce 同时做 next event estimation 和 BRDF 采样，并用 light pdf / brdf p…
+
+**独特亮点**
+
+用 Cornell Box 做 path tracing 教学时，先手写 plane / box / light 求交，能避免场景加载和 BVH 分散注意力。；在每个 bounce 同时采样光源和 BRDF，再用两者 pdf 做权重，可以显著减少小面积光噪声。；construct_ONB_frisvad() 是适合 shader 的法线正交基构造函数，避免分支复杂的 tangent 生成。；没有 accumulation buffer 时，sample 数和噪声需要在文档里明确标注，避免误把噪点当材质问题。
+
+**学习动作**
+
+- 实现一个 GGX 高光
+- 做 roughness 参数网格
+- 比较金属与非金属材质
+
+**对照阅读**
+
+#794 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer、#829 Simple path tracer / 教学型单 pass path tracer、#477 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和 preview overlay、#937 RiverScape / 水体峡湾 progressive path tracer
+
+**边界与注意**
+
+- 没有上一帧累积，单帧噪声明显；如果做展示或学习图，需要增加 feedback buffer 或离线多帧累积。
+- 场景几何是硬编码 Cornell Box，不包含复杂材质、纹理、BVH、折射或 Russian roulette。
+- NUM_SAMPLES = 32 与 NUM_BOUNCES = 3 对实时预览尚可，但不代表收敛质量。
+
+### #829 Simple path tracer / 教学型单 pass path tracer
+
+- 原站：https://www.shadertoy.com/view/4tl3z4
+- 深读：[doc](../../../deep-generated/shaders/4tl3z4-Simple_path_tracer.md)
+- 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
+- 难度与角色：4 / 教程，优先级 96
+- 技术标签：相机射线与解析几何求交、读 ShaderToy 工程、拆函数与调试、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、鼠标、Blur_Gaussian_Bokeh、Hash_随机
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+一个教学型单 pass path tracer，重点演示 direct light sampling 对收敛速度和噪声的影响。场景简单，但路径采样、BRDF bounce、Fresnel、DOF 和 motion blur 都有完整示例。
+
+**做法拆解**
+
+单 Image pass。场景由解析平面和球体组成：iPlane() / iSphere() 做求交，intersect() 返回最近命中距离和材质 id，intersectShadow() 只测试两个实体球是否挡住光源。材质 id 区分白/绿/红墙、玻璃/镜面球和 light sphere。 traceEyePath() 是核心 path tracing 函数，最大路径长度 EYEPATHLENGTH=4。每次命中后用 getBRDFRay() 生成下一跳方向：漫反射用 cosine weighted hemisphere；specular 材质用 Fresnel 在反射和折射之间随机选择。若 directLightSampling 开启，每个非 specular bounce 会 sampleLight() 采样球形光源，并用 shadow ray 判断遮挡，然后直接累加光贡献。 主函数每像素 SAMPLES=12，支持 DOF、animated noise、motion blur。SHOWSPLITLINE 会画出左右分割线；分割线位置默认随时间移动，也可用鼠标 x 控制。 Pass 结构如下： | Pass | T…
+
+**独特亮点**
+
+用左右分屏展示算法开关，是解释渲染技术差异的有效方式。；Direct light sampling 可在漫反射 bounce 上显著降低小光源场景的噪声。；用 inout seed 的 hash 随机数组织多采样、DOF 和运动模糊，结构很紧凑。；解析几何求交让 path tracer 教学集中在采样策略，而不是 SDF 细节。
+
+**学习动作**
+
+- 实现一个 GGX 高光
+- 做 roughness 参数网格
+- 比较金属与非金属材质
+
+**对照阅读**
+
+#794 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer、#700 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...、#640 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader
+
+**边界与注意**
+
+- 源码为 CC BY-NC-SA 4.0，不能直接用于商业或闭源衍生场景。
+- 单 pass 每帧随机采样，没有 temporal accumulation buffer，静态截图会保留 Monte Carlo 噪声。
+- 场景和材质都很小，只覆盖基础 diffuse/specular/refraction，不是生产级 path tracer。
+
+### #937 RiverScape / 水体峡湾 progressive path tracer
+
+- 原站：https://www.shadertoy.com/view/dlSGWD
+- 深读：[doc](../../../deep-generated/shaders/dlSGWD-RiverScape.md)
+- 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
+- 难度与角色：5 / 参考，优先级 96
+- 技术标签：水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、空间重复、镜像、折叠与分形距离估计、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、Blur_Gaussian_Bokeh、色调映射、分形_空间折叠
+- Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
+
+**为什么读它**
+
+一个水体峡湾 progressive path tracer。它用程序 fractal 岩壁和噪声水面构造场景，在 Buffer A 中逐帧累积三跳路径追踪结果，支持岩石 BRDF、水面 Fresnel 反射/折射、吸收和简化太阳可见性，最终由 Image pass 做平均与 ACES 输出。
+
+**做法拆解**
+
+这是 Common + Buffer A + Image 的 progressive path tracing shader。 关键路径： - Common pass 提供随机数、hash/noise、cosineSampleHemisphere()、Fresnel() 等路径追踪基础工具。 - Buffer A 的 fractal() 用 box-fold / sphere-fold 风格迭代生成岩体基础形状，rock() 再叠加切片、displacement 和地面限制形成峡湾岩壁。 - water(p) 是基于 y=0 的水面距离，并在靠近表面时叠加几层噪声波纹；map(p) 取 rock() 与 water() 的最小值。 - trace() 和 trace2() 分别用于主场景求交和岩石可见性测试；normal() 用 map 差分求法线。 - sampleRockBRDF() 对岩石做余弦半球采样，并根据 moisture() 概率切到镜面反射；sampleWaterBSDF() 用 Fresnel 在反射和折射之间随机选择。 - pathtrace(ro, rd) 做 3 次 bounce，遇到天空时加 sk…
+
+**独特亮点**
+
+Path tracing 放在 feedback buffer 中累积，Image pass 只做平均和 tone mapping，这是 Shadertoy progressive 渲染的典型结构。；水面 BSDF 可以先用 Fresnel 随机选择反射/折射，再逐步扩展成更完整的水体模型。；程序岩壁可以用 fractal 距离场 + slice + displacement 快速得到复杂自然形体。；文档里必须标注累积逻辑，否则前几帧噪声很容易被误判为渲染失败。
+
+**学习动作**
+
+- 实现一个 GGX 高光
+- 做 roughness 参数网格
+- 比较金属与非金属材质
+
+**对照阅读**
+
+#781 Fractal Cave / Fractal Cave 是 iq 的分形洞穴 path tr...、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader
+
+**边界与注意**
+
+- 需要多帧累积才好看，单帧预览会非常 noisy。
+- map(p) == water(p) 这种判断依赖浮点结果，逻辑上可读但不够稳健，改造时更适合显式返回材质 ID。
+- 没有 BVH 或真实几何资源，复杂场景扩展仍受 shader 内距离场成本限制。
+
+### #313 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验
+
+- 原站：https://www.shadertoy.com/view/ld3SRr
+- 深读：[doc](../../../deep-generated/shaders/ld3SRr-Image_Based_PBR_Material.md)
+- 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
+- 难度与角色：5 / 参考，优先级 95
+- 技术标签：Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Cubemap、纹理采样、Blur_Gaussian_Bokeh、色调映射
+- Pass/Input：pass buffer 2，image 1；input buffer 4，cubemap 2，texture 2；预览 完整可预览
+
+**为什么读它**
+
+一个 Shadertoy 版 image based PBR 材质实验。它用滑杆控制材质参数，用 buffer 生成 roughness/scratch 贴图，再通过 cubemap HDR 重映射、GGX/Schlick Fresnel 和 importance sampling 在一个金属球上模拟粗糙环境反射。
+
+**做法拆解**
+
+这是 Image + Buffer A + Buffer B。Buffer A 存滑杆状态并绘制 UI，滑杆控制 roughness、sky color、额外分析灯等参数。Buffer B 生成 roughness map：用噪声、scratch line、triplanar scratch 和类似 3D 噪声切片的方式产出材质表面变化。 Image pass 只渲染一个 SDF 球，但材质系统很完整。PBR_Equation 实现 IBL/ABL 共用的 Cook-Torrance 型方程，金属 Fresnel 用复折射率 F_ALU_N/F_ALU_K，dielectric 用 Schlick。因为 Shadertoy cubemap 没有可直接控制的模糊 mipmap，PBR_visitSamples 用 5 个随机样本和 15 个固定样本做 importance sampling，再在锐利/模糊 cubemap 间混合并做 HDR remap。
+
+**独特亮点**
+
+没有预滤波 cubemap 时，可用 importance sampling 近似粗糙反射。；材质控制 UI 可以单独放在 buffer，并用第一个像素持久化滑杆值。；roughness 不只是标量，和 triplanar scratch/noise 结合后材质可信度会明显提升。
+
+**学习动作**
+
+- 实现一个 GGX 高光
+- 做 roughness 参数网格
+- 比较金属与非金属材质
+
+**对照阅读**
+
+#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果、#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...
+
+**边界与注意**
+
+- 源码标注 Creative Commons Non-commercial license。
+- 依赖两张 cubemap、噪声纹理和 roughness buffer；不是纯程序材质。
+
+### #316 Physically-based SDF / 极简 SDF 场景上的 PBR 管线示例
+
+- 原站：https://www.shadertoy.com/view/XlKSDR
+- 深读：[doc](../../../deep-generated/shaders/XlKSDR-Physically-based_SDF.md)
+- 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
+- 难度与角色：4 / 参考，优先级 95
+- 技术标签：SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、纹理采样、色调映射、法线_阴影_AO、PBR_BRDF
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+一个极简 SDF 场景上的 PBR 管线示例。shader 用球和地面验证 GGX、Smith visibility、Schlick Fresnel、Burley diffuse、spherical harmonics 间接光、Karis DFG、ACES tone mapping 和雾效。
+
+**做法拆解**
+
+scene 只包含 plane 和 sphere，traceRay 做 sphere tracing，normal 用差分估算法线，shadow 做软阴影。真正的重点是 BRDF：D_GGX、V_SmithGGXCorrelated、F_Schlick 组成 Cook-Torrance specular；Fd_Burley 是 Disney/Burley diffuse；Irradiance_SphericalHarmonics 提供 SH 间接光；PrefilteredDFG_Karis 是移动端常用的 DFG 近似。 render 根据 material id 给地面和球不同 baseColor/roughness/metallic，再计算 direct light、indirect diffuse、近似反射、ACES tone mapping、sRGB output 和指数距离雾。它是非常紧凑的“从 SDF 几何到 PBR 输出”的参考实现。
+
+**独特亮点**
+
+复杂 PBR 可以先在最简单的 sphere/plane 场景里验证，不必一开始做复杂模型。；BRDF 函数应拆成 D、V、F、diffuse、indirect、tone map，方便替换和调参。；对 AI 学习而言，这是“材质方程结构”比“画面图案”更重要的条目。
+
+**学习动作**
+
+- 实现一个 GGX 高光
+- 做 roughness 参数网格
+- 比较金属与非金属材质
+
+**对照阅读**
+
+#700 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#389 Geomechanical / 工程化的距离场六边形柱阵
+
+**边界与注意**
+
+- 未见明确授权条款，先作为个人理解和技术索引资料保留。
+- 只有单 image pass，缺少真实环境贴图，间接光主要来自解析近似。
+
+### #174 Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader
+
+- 原站：https://www.shadertoy.com/view/lscBW4
+- 深读：[doc](../../../deep-generated/shaders/lscBW4-Old_watch_IBL_.md)
+- 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
+- 难度与角色：5 / 封顶，优先级 94
+- 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、纹理采样、法线_阴影_AO、PBR_BRDF
+- Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，texture 3，cubemap 1；预览 完整可预览
+
+**为什么读它**
+
+一个多 pass 的 PBR 怀表静物 shader。几何由 Common 中的 SDF 怀表、表链、铅笔和桌面组成，材质由 albedo、roughness、metallic 和 AO 控制；Image pass 使用 cubemap IBL、Fresnel、BRDF LUT 和玻璃反射渲染出近似真实的金属怀表。
+
+**做法拆解**
+
+多 pass。Common 里定义大量 SDF primitive、材质 id、表盘/指针/表链/铅笔/桌面的距离场和材质属性。map 里先放 table，再按是否在 watch/pencil bounding 区域内细化求距离，避免每次都评估所有细节。表链由沿 z 分布的 torus 交替组成，怀表由圆柱、torus、指针、刻度和玻璃层组合。 Image pass 做 PBR/IBL。lighting 使用 FresnelSchlickRoughness、metallic/roughness、diffuse irradiance、prefiltered specular 和 BRDF LUT。Buffer B 预计算 BRDF integration map，Buffer A 负责表盘纹理/文字等辅助贴图。作者也说明环境贴图不是严格预过滤 HDR，只是用 cubemap lod 做近似。
+
+**独特亮点**
+
+复杂静物适合把 geometry/material 放 Common，把 BRDF LUT 和贴图生成放 buffer。；SDF map 中用 bounding/条件开关可减少无关细节评估。；PBR IBL 的基本结构是 diffuse irradiance + prefiltered specular + BRDF integration。；玻璃可以单独 raycast 一层，再用 Fresnel 与环境反射混合。
+
+**学习动作**
+
+- 实现一个 GGX 高光
+- 做 roughness 参数网格
+- 比较金属与非金属材质
+
+**对照阅读**
+
+#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果
+
+**边界与注意**
+
+- 源码为 Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License。
+- 环境贴图预过滤是近似做法，作者明确说明不是严格符合 UE4 IBL 流程。
+- 几何和材质都为怀表静物定制，泛化到其他产品需要大量重建。
+
+### #700 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...
+
+- 原站：https://www.shadertoy.com/view/ssycDR
+- 深读：[doc](../../../deep-generated/shaders/ssycDR-Pseudo_Realtime_Path_Tracing.md)
+- 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
+- 难度与角色：5 / 参考，优先级 94
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、纹理采样、抗锯齿、Bloom_Glow、色调映射
+- Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2；预览 完整可预览
+
+**为什么读它**
+
+Pseudo Realtime Path Tracing 可作为“少样本伪路径追踪”的工程参考。它牺牲物理严谨性，用窄 cone 反射、低分辨率渲染、时间混合、随机发光 tile 和 bloom 换取实时可看的彩色 GI。
+
+**做法拆解**
+
+代码结构是 path tracing accumulation buffer + presentation/bloom image，复杂度为 medium-high。 主要技术归类为：sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：694 - GLSL 字节数：24367 - 主要函数名：boxIntersect, cosDir, distField, getNorm, hash21, hash22, hash23, intersect, m…
+
+**独特亮点**
+
+用距离场或 raymarching 把几何体直接写在片元着色器里。；对 demo 级 GI，可以让反弹围绕镜面方向小范围随机，而不是全半球随机，以显著降低噪声。；发光体不一定要真实灯具，tile pattern 的 emissive cell 可以制造丰富色彩反弹。；低分辨率 path trace + presentation pass 上采样，是实时 shader 常见性能策略。；时间混合能提升样本质量，但没有 reprojection 时要接受动态 ghosting。；外部纹理可以作为颜色随机源，而不是最终贴图主体。
+
+**学习动作**
+
+- 实现一个 GGX 高光
+- 做 roughness 参数网格
+- 比较金属与非金属材质
+
+**对照阅读**
+
+#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果、#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...
+
+**边界与注意**
+
+- 作者明确称为 pseudo path tracing，结果不应当作物理正确参考。
+- 依赖两个本地纹理输入；素材缺失时发光格子的颜色和 bloom jitter 会变化。
+- 时间混合无 reprojection，摄像机或灯光快速变化会拖影。
+
+### #781 Fractal Cave / Fractal Cave 是 iq 的分形洞穴 path tr...
+
+- 原站：https://www.shadertoy.com/view/Xtt3Wn
+- 深读：[doc](../../../deep-generated/shaders/Xtt3Wn-Fractal_Cave.md)
+- 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
+- 难度与角色：5 / 参考，优先级 94
+- 技术标签：空间重复、镜像、折叠与分形距离估计、多 Pass 管线、反馈 Buffer 与时间累积、云、雾、烟与体积积分、SDF_Raymarching、纹理采样、色调映射、分形_空间折叠、Hash_随机
+- Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
+
+**为什么读它**
+
+Fractal Cave 是 iq 的分形洞穴 path tracing 样本，用扭曲 Menger-like SDF 构造洞穴，再通过多 bounce Monte Carlo 采样和 temporal accumulation 得到强间接光、光束和粗糙岩壁。它适合作为学习“简单 path tracing + 分形 SDF”的源码参考，但许可严格受限，不能…
+
+**做法拆解**
+
+代码结构为 self-feedback buffer + image，复杂度为 medium。Buffer A 做 path tracing 累积，Image 做按帧数归一化、gamma、color grading 和 vignette。 主要技术归类应收敛为：fractal SDF、Menger-like repetition、sphere tracing、Monte Carlo path tracing、cosine hemisphere sampling、multi-bounce GI、temporal accumulation、volumetric shaft approximation、restricted IQ license。 - GLSL 行数：289 - GLSL 字节数：8639 - 主要函数名：calcNormal, calculateColor, cosineDirection, hash, intersect, mainImage, map, sdBox, setCamera, shadow, texcube, uniformVector - bufferReads: 2 - textureSam…
+
+**独特亮点**
+
+分形洞穴可由 box SDF + mod 重复 + 多级 max/min 切割生成，几何密度很高但代码紧凑。；path tracing 累积可以很简单：buffer 保存颜色总和，display pass 用帧数归一化；适合教学 Monte Carlo 收敛。；直接光、天空半球采样、漫反射随机 bounce 和粗糙反射可以在几十行内组成可理解的 GI 示例。；在光照结果上叠加少量 shadow-driven volumetric samples，可以增强洞穴光柱，不必完整体积积分。；最终的 color grading 和 vignette 对暗洞穴观感影响很大，不能只看 raw radiance。
+
+**学习动作**
+
+- 实现一个 GGX 高光
+- 做 roughness 参数网格
+- 比较金属与非金属材质
+
+**对照阅读**
+
+#937 RiverScape / 水体峡湾 progressive path tracer、#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#700 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...、#714 Veach 1997 Fig 9.4 / 太空、星云或天体视觉效果
+
+**边界与注意**
+
+- 源码头部明确限制：不能托管、展示、分发、改作、商用/非商用产品使用、NFT 或训练 AI；这里只能作为学习笔记和链接来源。
+- 收敛依赖帧积累，低帧数会有明显噪声。
+- 相机和场景是固定构图，复用思路时应重写几何和采样，而不是复制作品。
+
+### #339 Cook-Torrance / Cook-Torrance 材质教学 ray tracer
+
+- 原站：https://www.shadertoy.com/view/XsXXDB
+- 深读：[doc](../../../deep-generated/shaders/XsXXDB-Cook-Torrance.md)
+- 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
+- 难度与角色：4 / 教程，优先级 93
+- 技术标签：相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、SDF_Raymarching、鼠标、法线_阴影_AO、PBR_BRDF、反射_折射_Fresnel
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+一个 Cook-Torrance 材质教学 ray tracer。它在棋盘房间中摆放多组球体，用 Beckmann 分布、几何衰减、Fresnel、硬阴影、4 层反射和折射展示粗糙度、密度、反射与透明材质的差异。
+
+**做法拆解**
+
+这是单 pass 传统 ray tracer，不是 SDF raymarch。源码定义 Material、Light、Inter，并提供 sphere/plane intersection。shadeCookTorrance 实现 Beckmann roughness、geometric attenuation、Schlick Fresnel 和 diffuse/specular density 混合。场景由三组 5x5 球组成：地面球改变 roughness/density；蓝墙方向的一组开启 reflection；橙墙方向的一组开启 refraction；中心大球同时反射和折射。 raytraceRay 找最近 plane/sphere 并做硬阴影；raytrace 在命中材质允许时最多追加 3 层 reflection 或 refraction，把递归贡献按 1-density 衰减累积。相机绕场景旋转，鼠标可改角度。它适合归入“传统光线追踪/BRDF 教学”，与后来的 IBL/PBR shader 不同。
+
+**独特亮点**
+
+材质教学场景适合用参数网格：横纵轴分别变化 roughness 和 density。；Cook-Torrance 的 specular 项由 Fresnel、geometry、normal distribution 三部分构成。；即使没有 BVH，少量 sphere/plane 的传统 ray tracing 也足够做 BRDF 对比。
+
+**学习动作**
+
+- 实现一个 GGX 高光
+- 做 roughness 参数网格
+- 比较金属与非金属材质
+
+**对照阅读**
+
+#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#937 RiverScape / 水体峡湾 progressive path tracer、#794 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer
+
+**边界与注意**
+
+- 场景复杂度固定，没有加速结构，扩展到大量物体会很慢。
+- 未见明确授权条款，先作为个人理解和技术索引资料保留。
+
+### #550 Fake glints / 伪 glints 材质 demo
+
+- 原站：https://www.shadertoy.com/view/Md2Xzm
+- 深读：[doc](../../../deep-generated/shaders/Md2Xzm-Fake_glints.md)
+- 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
+- 难度与角色：4 / 核心，优先级 92
+- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、Hash、随机、噪声与 fBM、SDF_Raymarching、Cubemap、鼠标、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO
+- Pass/Input：pass image 1；input cubemap 1，texture 1；预览 完整可预览
+
+**为什么读它**
+
+一个伪 glints 材质 demo。它在解析圆角形体上用噪声构造切向各向异性方向，并按 half vector 与屏幕导数偏移噪声采样，合成两层细碎闪点。
+
+**做法拆解**
+
+单 Image pass，注释说明 glints 是伪造的：真实 glints 通常需要每像素多次求解，这里用两层 noisy anisotropic highlights 近似。各向异性代码基于 TekF 的 Anisotropic Highlights。 几何很简单。map(p) 先用 length16(p)-.5 生成 superquadric/圆角盒形状，再与拉伸后的球体距离混合，得到截图中的圆角蓝块。Raymarch 最多 60 步，法线用四点 tetrahedral 差分，并按 TekF 的方式减掉朝向 ray 的错误分量。 shade 是核心。先得到半角向量 h=normalize(ligt-rd) 和反射向量 rf。表面坐标 coord 做几次 45 度混合旋转，形成各向异性采样空间。随后用 fwidth(pos) 按屏幕导数和 half vector 偏移噪声坐标，让 glint 随视角和像素覆盖变化而闪动。 第一层 glint 使用高频噪声生成切向向量 aniso，投影到切平面后计算 ah=abs(dot(h,aniso)) 和 nh=abs(dot(normal,h))，通过高次幂得到内层集中闪点。第…
+
+**独特亮点**
+
+微闪点不一定要真实求解微表面分布，可用噪声切向方向和高次幂高光近似。；fwidth(pos) 参与噪声坐标偏移，可以让 glints 与像素覆盖和视角变化绑定。；用两层频率和集中度不同的 glints，可同时得到大闪点和细碎外层火花。
+
+**学习动作**
+
+- 实现一个 GGX 高光
+- 做 roughness 参数网格
+- 比较金属与非金属材质
+
+**对照阅读**
+
+#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#515 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#937 RiverScape / 水体峡湾 progressive path tracer
+
+**边界与注意**
+
+- 作者明确称为 fake glints，不是物理正确的 glint 渲染。
+- 授权为 CC BY-NC-SA，商业复用需另行处理。
+
+### #972 Area lights / 以程序几何为核心的三维 shader
+
+- 原站：https://www.shadertoy.com/view/ldfGWs
+- 深读：[doc](../../../deep-generated/shaders/ldfGWs-Area_lights.md)
+- 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
+- 难度与角色：3 / 教程，优先级 92
+- 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、抗锯齿
+- Pass/Input：pass image 1；input texture 2；预览 完整可预览
+
+**为什么读它**
+
+Area lights 是一个以程序几何为核心的三维 shader。代码结构属于 single image pass，主要技术线索包括 raymarching / sphere tracing、SDF / distance field、lighting / material shading、texture / media sampling。它还会采样 te…
+
+**做法拆解**
+
+代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；lighting-materials: lighting / material shading；texture-sampling: texture / media sampling。 - GLSL 行数：275 - GLSL 字节数：7828 - 主要函数名：areaLights, calcNormal, castRay, fresSchlickSmith, mainImage, map, render, rotPitch, rotYaw, specTrowbridgeReitz, sphereLight, tubeLight, updateLights, visSchlickSmithMod - bufferReads: 0 - textureSamples: 6 - loops: 1 - noiseMentions: 5 - raymarchMentions: 2 - …
+
+**独特亮点**
+
+用距离场或 raymarching 把几何体直接写在片元着色器里。；把外部纹理/音频/视频等输入当作可替换资源层。；PBR、BRDF、粗糙度与金属度：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。；技术实现/几何生成/SDF_Raymarching
+
+**学习动作**
+
+- 实现一个 GGX 高光
+- 做 roughness 参数网格
+- 比较金属与非金属材质
+
+**对照阅读**
+
+#745 PBR + IBL / PBR + IBL 是一个在 Shadertoy 中实现完整...、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#174 Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader、#316 Physically-based SDF / 极简 SDF 场景上的 PBR 管线示例
+
+**边界与注意**
+
+- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
+- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
+- thumbnail: assets/love-top-1000/000115-ldfGWs-Area_lights/thumbnail.jpg
+
+### #389 Geomechanical / 工程化的距离场六边形柱阵
+
+- 原站：https://www.shadertoy.com/view/MdcXzn
+- 深读：[doc](../../../deep-generated/shaders/MdcXzn-Geomechanical.md)
+- 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / PBR、BRDF、粗糙度与金属度
+- 难度与角色：4 / 参考，优先级 91
+- 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、Blur_Gaussian_Bokeh、法线_阴影_AO、PBR_BRDF、反射_折射_Fresnel、体积渲染
+- Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
+
+**为什么读它**
+
+一个工程化的距离场六边形柱阵。它以圆角 hex prism 为基础 primitive，组合 raymarch、DFAO/DFSS、塑料 PBR 和雾化后期，生成密集的 geomechanical 地表。
+
+**做法拆解**
+
+单 Image pass，但工程化程度很高，713 行。DF_RoundedHex 定义圆角六棱柱距离场，TRACE_zprime/TRACE_main 组织场景，RAYMARCH_isosurface 负责等值面求交，RAYMARCH_DFAO 和 RAYMARCH_DFSS 分别做距离场 AO 与软阴影。 着色使用完整的 PBR 风格函数：PBR_Fresnel_Schlick_Dielectric、PBR_ABL_Equation、MAT_Plastic 组合出塑料材质，MAT_addFog 添加大气深度，POST_ProcessFX 做后期。ANIM_main 负责把时间驱动的参数写入全局动画状态。
+
+**独特亮点**
+
+把 camera、trace、material、postprocess 分层，是复杂单 pass shader 可维护的关键。；圆角六边形柱体适合构造蜂窝、机械地貌和 sci-fi 地板。；DFAO/DFSS 可以在没有 shadow map 的 SDF 场景中提供扎实接触阴影。；PBR 函数即使用简化灯光，也能让程序几何避免“纯 demo 灰模”。
+
+**学习动作**
+
+- 实现一个 GGX 高光
+- 做 roughness 参数网格
+- 比较金属与非金属材质
+
+**对照阅读**
+
+#997 Path Tracing (Disney BRDF) / 以程序几何为核心的三维 shader、#656 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader、#316 Physically-based SDF / 极简 SDF 场景上的 PBR 管线示例、#700 Pseudo Realtime Path Tracing / Pseudo Realtime Path Tracing 可作...
+
+**边界与注意**
+
+- 单文件全局状态较多，抽出到引擎项目时需要重新梳理数据流。
+- 70 步级别 raymarch 加 AO/阴影采样，成本明显高于普通几何 demo。
+- 权利标记含 creative commons/commercial restriction，训练或再分发要单独过滤。

@@ -1,6 +1,6 @@
 # Shadertoy Lib 开发计划
 
-更新日期：2026-07-03
+更新日期：2026-07-07
 
 ## 当前基线
 
@@ -10,16 +10,16 @@
 - 已生成 1000 条中文副标题：`curation/knowledge/generated/shader-subtitles.json`。
 - 已生成 1000 条本地预览能力矩阵：`curation/knowledge/generated/preview-capabilities.json`。
 - 已生成 1000 条静态相似关系索引：`curation/knowledge/generated/related-index.json`。
-- 已生成 1000 条中文树形分类：`curation/knowledge/generated/shader-taxonomy.json`、`curation/knowledge/generated/taxonomy-tree.json` 和 `curation/knowledge/taxonomy-map.md`。分类主轴是主分类，辅助路径覆盖技术实现，运行能力归入技术实现。
-- `D:\Obsidian\3D\TA\渲染TA\ShaderToy.md` 保留 1000 条手动主分类配置，Web 查看器读取该区块作为人工主分类来源。
-- Web 查看器支持勾选多个 shader 后批量新增、修改或清空手动主分类。
+- 已生成 1000 条中文树形分类：`curation/knowledge/generated/shader-taxonomy.json`、`curation/knowledge/generated/taxonomy-tree.json` 和 `curation/knowledge/taxonomy-map.md`。分类用于视觉/技术浏览，当前学习主线以 `shader-learning-map.json` 为准。
+- 已生成 1000 条学习分类：`curation/knowledge/generated/shader-learning-map.json`，覆盖学习阶段、章节、难度、角色、练习方向和对照阅读上下文。
+- 已生成深度教学手册：`curation/knowledge/teaching-manual/README.md`，拆成 28 个学习章节，包含技术分布、同类 shader 合并阅读和逐个 shader 做法拆解。
 - 已生成初次分析队列：131 条进入队列，其中 P0 0、P1 0、P2 131。主入口为 `docs/initial-analysis-queue.md` 和 `reports/initial-analysis-queue.json`。
 - 已生成二次深读/排查队列：425 条进入队列，其中 P0 2、P1 137、P2 286。初次分析队列清完前，二次复查降为次要任务。
 - 当前 1000 个 shader 都已有知识库记录、中文副标题、来源 URL、深读文档入口和树形分类；剩余未完成项不是“缺失分析入口”，而是 131 条 P2 初次深读增强和 425 条复查/运行时抽检。
 - Web 查看器已支持本地渲染、中文分析、GLSL 源码、深读原文和原始信息查看。
 - Web 查看器已接入静态相似关系索引，详情页可查看同类 shader、匹配依据、Shadertoy URL 和深读跳转。
 - Web 查看器已支持预览能力 badge、能力筛选和详情说明。
-- Web 查看器已支持预览能力筛选、主题多选、缩略图卡片浏览、批量主题管理和可拖拽侧栏。
+- Web 查看器已支持预览能力筛选、学习分类搜索、缩略图卡片浏览、用户备注、教学手册入口和可拖拽侧栏。
 - Web 查看器已支持 `sound` pass：离屏生成 30 秒 stereo 音频 buffer，并通过 WebAudio 播放。
 - Web 查看器已支持 `music` / `musicstream` FFT/waveform 纹理、`mic`、`video`、`webcam` 和 Shadertoy BIN `volume` atlas 采样。
 - 已生成媒体缺口报告：76 个 shader、79 个缺失输入；另有 165 条历史资产失败记录。
@@ -153,20 +153,22 @@
 - 初次分析队列清完后，再按 `docs/review-queue.md` 推进 Top 200 抽检、术语统一和复杂样本二次深读。
 - 单独排查本地预览异常样本，优先看 `slSXRW`、`MsdGD2` 等 buffer/LUT/feedback 案例。
 
-### 4. 手动主分类长期校准
+### 4. 学习分类与教学手册长期校准
 
 当前状态：
 
-- `taxonomy-v2.json` 只保留“主分类”和“技术实现”两棵树；运行能力是技术实现下的分支。
-- Obsidian 的 `ShaderToy.md` 是手动主分类配置源，前端通过 Vite 本地 API 读取和写回。
-- Web 查看器已支持卡片多选、主分类输入、批量应用和清空手动主分类。
-- 新主分类不依赖自动切片规则，后续以人工判断为准。
+- `learning-taxonomy-v1.json` 定义 6 个学习阶段和 28 个学习章节。
+- `learning-overrides.json` 保存人工阅读后的学习分类覆盖，当前 1000 条均已纳入学习路线。
+- `shader-learning-book.md` 是轻量学习路线索引。
+- `teaching-manual/README.md` 是深度教学手册入口，每章自动生成技术簇、案例详解、独特亮点和对照阅读。
+- Web 查看器已使用学习分类作为主要学习属性，并提供教学手册入口。
 
 待做：
 
-- 逐批检查 Top 1000 中明显误分的主分类，直接在 Web 查看器中多选修正。
-- 对用户确认过的新主分类命名保持稳定，避免同义标签并列过多。
-- AI 检索后续把手动主分类作为优先上下文过滤条件。
+- 继续人工阅读深读文档，对学习章节、难度、角色和优先级做精修。
+- 针对低质量结构化草稿，先补强 `curation/deep-generated/shaders/*.md`，再重建教学手册。
+- 为重点章节继续写人工导读，例如水体、SDF、体积云、透明材质、多 pass 模拟和大型场景组织。
+- 后续可把 `teaching-manual-manifest.json` 接入前端目录导航，而不是只作为顶部外链。
 
 ### 5. AI 调用入口
 
@@ -184,7 +186,8 @@
 - 支持 `topic`、`has_render`、`has_source`、`audio`、`preview`、`rights` 等过滤条件。
 - `knowledge:query` 增加 `--context`、`--has-source`、`--has-render`、`--audio`、`--preview` 和 `--rights`。
 - 增加 `npm run taxonomy:build`，输出每个 shader 的中文树形分类、带计数的分类树和人类可读分类地图。
-- 增加 `npm run knowledge:validate`，检查索引 schema、路径、倒排索引、topic、preview capability、树形分类和 manifest 一致性。
+- 增加 `npm run learning:build`，输出学习分类索引、轻量学习书和深度教学手册。
+- 增加 `npm run knowledge:validate`，检查索引 schema、路径、倒排索引、topic、preview capability、树形分类、教学手册 manifest 和文件一致性。
 - 增加 `npm run knowledge:smoke`，随机端口启动服务并测试 `/health`、`/search`、`/shader`、`/topics`、GET/POST `/context`。
 
 待做：
@@ -303,8 +306,8 @@ RenderDoc 源码已拉取到 `D:\_reference\github\baldurk\renderdoc`，适合�
 
 1. 先按 `docs/initial-analysis-queue.md` 清理新增 shader 初次分析队列，当前 P0/P1 已清零，剩余 P2 131。
 2. 每批完成初次分析后跑 `knowledge:build`、`taxonomy:build`、`curation:initial-analysis-queue`、`knowledge:validate`，需要全量刷新时跑 `corpus:refresh-love-top-1000`。
-3. 穿插使用 Web 查看器批量修正手动主分类，让用户确认过的分类沉淀到 Obsidian 配置源。
-4. 初次分析队列清完后，再按 `docs/review-queue.md` 对 Top 200 和复杂/异常样本做分批人工抽检，统一术语、分类和可复用技巧写法。
+3. 持续精修 `learning-overrides.json`，让学习章节、难度、角色和优先级更贴近真实学习路径。
+4. 初次分析队列清完后，再按 `docs/review-queue.md` 对 Top 200 和复杂/异常样本做分批人工抽检，统一术语、学习分类和可复用技巧写法。
 5. 拆分 `build-knowledge-index.ts`，避免知识库逻辑继续膨胀。
 6. 继续拆分 `preview/main.ts`，把 data loading、search/filter、renderer lifecycle、source/markdown/related panels 拆成模块。
 7. 给 Web 查看器补列表虚拟滚动、源码搜索、pass 快速跳转和截图/实时渲染/中文分析同屏视图。
