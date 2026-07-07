@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T15:11:05.040Z",
+  "generated_at": "2026-07-07T15:14:36.631Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -109113,13 +109113,13 @@
       "sequence": 809,
       "id": "MsXSRn",
       "name": "runes",
-      "zh_subtitle": "文字、UI 或交互游戏类 shader",
+      "zh_subtitle": "程序符文生成 shader",
       "author": "otaviogood",
       "source_url": "https://www.shadertoy.com/view/MsXSRn",
       "document_path": "curation/deep-generated/shaders/MsXSRn-runes.md",
       "likes": 130,
       "topics": [
-        "raymarching-sdf",
+        "shader-fundamentals",
         "procedural-noise",
         "lighting-materials",
         "postprocessing",
@@ -109142,12 +109142,12 @@
       "difficulty": 2,
       "role": "case-study",
       "priority": 88,
-      "why_learn": "runes 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、postprocess / screen filter、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效…",
+      "why_learn": "一个程序符文生成 shader。它把屏幕划成字符格，每格根据纹理随机种子生成 4 条吸附到 2x3 网格的线段，并强制线段触碰字符盒四边之一，使随机符号仍然像文字。线段函数同时返回灰度和局部导数，最终用灰度压暗背景、用导数制造刻痕高光，形成刻在旧金属/石板上的符文行。 在学习地图里，它是“伪文字系统”的好案例。它不需要完整字库，却能生成大量风格一致、看起来…",
       "key_takeaways": [
-        "把最终调色、暗角、bloom、gamma 等放在末端 pass。",
-        "把外部纹理/音频/视频等输入当作可替换资源层。",
-        "Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。",
-        "技术实现/几何生成/SDF_Raymarching"
+        "伪文字可以用随机线段加端点约束生成。",
+        "端点吸附到小网格，可以让随机符号更像人造字形。",
+        "线段函数返回导数，能直接用于凹刻/浮雕光照。",
+        "隔行显示可以让密集符号墙更有排版呼吸。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -109212,11 +109212,6 @@
             "reason": "技术是后处理"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
             "chapter": "systems.shader-app-game-ui",
             "score": 7,
             "reason": "UI/游戏 topic"
@@ -109235,13 +109230,18 @@
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
+          },
+          {
+            "chapter": "systems.texture-media",
+            "score": 14,
+            "reason": "技术是纹理/媒体输入"
           }
         ],
         "manual_reasons": [
           "程序 rune 字形绘制",
           "Rune 和 ThickLine 用线段构造符文字符，并叠加纹理/后期，适合文字和符号 UI 样本"
         ],
-        "summary_excerpt": "runes 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、postprocess / screen filter、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个程序符文生成 shader。它把屏幕划成字符格，每格根据纹理随机种子生成 4 条吸附到 2x3 网格的线段，并强制线段触碰字符盒四边之一，使随机符号仍然像文字。线段函数同时返回灰度和局部导数，最终用灰度压暗背景、用导数制造刻痕高光，形成刻在旧金属/石板上的符文行。 在学习地图里，它是“伪文字系统”的好案例。它不需要完整字库，却能生成大量风格一致、看起来有语言感的符号。"
       }
     },
     {
@@ -115874,16 +115874,15 @@
       ],
       "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
+        "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
-        "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/fBM_多层噪声",
-        "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
+        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体"
       ],
@@ -115908,13 +115907,23 @@
           },
           {
             "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           },
           {
             "chapter": "natural.water-ocean",
@@ -115932,24 +115941,14 @@
             "reason": "文本强调水体"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
           }
         ],
         "manual_reasons": [
@@ -119686,7 +119685,7 @@
       "sequence": 886,
       "id": "XdXGRB",
       "name": "Pangram",
-      "zh_subtitle": "文字、UI 或交互游戏类 shader",
+      "zh_subtitle": "无纹理的程序线段字体 shader",
       "author": "Dave_Hoskins",
       "source_url": "https://www.shadertoy.com/view/XdXGRB",
       "document_path": "curation/deep-generated/shaders/XdXGRB-Pangram.md",
@@ -119694,10 +119693,12 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
-        "lighting-materials",
+        "postprocessing",
         "patterns-geometry",
+        "space-energy",
         "interaction-game-ui",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "systems.shader-app-game-ui",
       "primary_chapter_title": "Shader 内应用、小游戏、GUI 与文字系统",
@@ -119714,12 +119715,12 @@
       "difficulty": 2,
       "role": "tutorial",
       "priority": 89,
-      "why_learn": "Pangram 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。",
+      "why_learn": "一个无纹理的程序线段字体 shader。它用 3x7 网格点定义字母骨架，用点到线段距离生成笔画和 glow，通过宏为 A-Z 编码字母，通过 caret 位置手工排版 pangram，并用笔画计数加时间门控实现打字式出现。最后叠加绿色背景、扫描线和暗角，形成 CRT 文本显示效果。 在学习地图里，它是“想在 shader 里直接写可读文字时”的基础案例。…",
       "key_takeaways": [
-        "保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。",
-        "Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。",
-        "技术实现/几何生成/曲线_线段距离",
-        "技术实现/几何生成/SDF_Raymarching"
+        "程序文字可以用网格点加线段距离实现，不依赖字体贴图。",
+        "字母宏虽然手工，但非常直观，适合小文本和 demo 标题。",
+        "caret 变量可以构成最小排版系统：字母、空格、换行。",
+        "用笔画计数做时间门控，可以实现逐笔出现动画。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -119768,16 +119769,6 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
-          {
             "chapter": "foundation.shaping-2d",
             "score": 6,
             "reason": "基础形状 topic"
@@ -119793,21 +119784,31 @@
             "reason": "技术是 2D SDF/线段距离"
           },
           {
-            "chapter": "foundation.coordinates-color",
-            "score": 16,
-            "reason": "基础 shader topic"
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
           },
           {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
+          {
+            "chapter": "natural.space-planet-nebula",
+            "score": 12,
+            "reason": "宇宙能量 topic"
+          },
+          {
+            "chapter": "natural.space-planet-nebula",
+            "score": 14,
+            "reason": "文本强调宇宙"
           }
         ],
         "manual_reasons": [
           "Pangram 程序字体表",
           "大量字母函数、grid、minimum_distance 和 textColor 展示无贴图文字绘制，可作为 shader 字体/排版样本"
         ],
-        "summary_excerpt": "Pangram 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个无纹理的程序线段字体 shader。它用 3x7 网格点定义字母骨架，用点到线段距离生成笔画和 glow，通过宏为 A-Z 编码字母，通过 caret 位置手工排版 pangram，并用笔画计数加时间门控实现打字式出现。最后叠加绿色背景、扫描线和暗角，形成 CRT 文本显示效果。 在学习地图里，它是“想在 shader 里直接写可读文字时”的基础案例。它展示了程序字体最核心的三件事：字母骨架、局部坐标排版、距离场笔画。"
       }
     },
     {
@@ -122015,14 +122016,16 @@
       "sequence": 903,
       "id": "ldccW4",
       "name": "Digital Rain",
-      "zh_subtitle": "文字、UI 或交互游戏类 shader",
+      "zh_subtitle": "最小 Matrix 数字雨 shader",
       "author": "WillKirkby",
       "source_url": "https://www.shadertoy.com/view/ldccW4",
       "document_path": "curation/deep-generated/shaders/ldccW4-Digital_Rain.md",
       "likes": 121,
       "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
+        "shader-fundamentals",
+        "postprocessing",
+        "patterns-geometry",
+        "space-energy",
         "interaction-game-ui",
         "texture-media"
       ],
@@ -122041,12 +122044,12 @@
       "difficulty": 1,
       "role": "case-study",
       "priority": 84,
-      "why_learn": "Digital Rain 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。",
+      "why_learn": "一个最小 Matrix 数字雨 shader。它用 16 像素网格采样字体图集，每个字符格从噪声纹理中选择随机字形；同时按列计算独立速度、相位和纵向亮度衰减。字体遮罩与绿色雨列亮度相乘，形成黑底上不断下落的字符雨。 在学习地图里，它是“文本图集 + 列动画”的入门案例。读懂这份代码后，学习者可以把同样结构扩展到更复杂的字符雨：亮头、尾迹、列深度、随机闪烁、…",
       "key_takeaways": [
-        "把外部纹理/音频/视频等输入当作可替换资源层。",
-        "Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT"
+        "数字雨可以拆成“字体遮罩”和“列亮度函数”。",
+        "用噪声纹理选择字体 tile，比手写字符生成更短。",
+        "每列独立速度和相位能快速避免同步感。",
+        "反比亮度衰减能做出亮头和尾巴。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -122108,16 +122111,6 @@
             "reason": "输入类型 texture"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 18,
-            "reason": "技术是 SDF/Raymarching"
-          },
-          {
             "chapter": "foundation.hash-random-noise",
             "score": 12,
             "reason": "技术是程序信号"
@@ -122126,6 +122119,16 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
           },
           {
             "chapter": "systems.audio-interaction",
@@ -122137,7 +122140,7 @@
           "Digital Rain 文本雨",
           "rain/text/mainImage 用纹理字符和屏幕坐标生成 Matrix 式数字雨，是 shader UI/文字动画的短样本"
         ],
-        "summary_excerpt": "Digital Rain 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个最小 Matrix 数字雨 shader。它用 16 像素网格采样字体图集，每个字符格从噪声纹理中选择随机字形；同时按列计算独立速度、相位和纵向亮度衰减。字体遮罩与绿色雨列亮度相乘，形成黑底上不断下落的字符雨。 在学习地图里，它是“文本图集 + 列动画”的入门案例。读懂这份代码后，学习者可以把同样结构扩展到更复杂的字符雨：亮头、尾迹、列深度、随机闪烁、颜色分层和后处理 glow。"
       }
     },
     {
@@ -122593,10 +122596,14 @@
         "做一个雨窗折射层",
         "比较正弦波和噪声波"
       ],
-      "visual_category": "主分类/UI_游戏_教学/字体_文字",
+      "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
+        "技术实现/几何生成/高度场追踪",
+        "技术实现/音视频与输入/纹理采样",
+        "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/可完整预览"
       ],
       "preview_capability": "complete",
@@ -122612,6 +122619,36 @@
             "chapter": "foundation.coordinates-color",
             "score": 30,
             "reason": "文本强调调色/颜色函数"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 8,
+            "reason": "水体/地形 topic"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 22,
+            "reason": "主分类是水体"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 14,
+            "reason": "文本强调水体"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 6,
+            "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
           },
           {
             "chapter": "composition.style-illustration",
@@ -122632,36 +122669,6 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 7,
-            "reason": "UI/游戏 topic"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 18,
-            "reason": "主分类是 UI/游戏/教学"
-          },
-          {
-            "chapter": "natural.terrain-landscape",
-            "score": 10,
-            "reason": "自然场景 topic"
-          },
-          {
-            "chapter": "natural.terrain-landscape",
-            "score": 12,
-            "reason": "文本强调地形自然"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 8,
-            "reason": "水体/地形 topic"
-          },
-          {
-            "chapter": "natural.water-ocean",
-            "score": 14,
-            "reason": "文本强调水体"
           }
         ],
         "manual_reasons": [
@@ -124399,12 +124406,11 @@
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
+        "技术实现/后处理/色调映射",
         "技术实现/程序信号/fBM_多层噪声",
-        "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
@@ -124414,31 +124420,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "程序噪声 topic"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
           {
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
@@ -124460,6 +124441,26 @@
             "reason": "文本强调体积云雾"
           },
           {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
+          {
             "chapter": "systems.audio-interaction",
             "score": 4,
             "reason": "交互 topic"
@@ -124471,8 +124472,13 @@
           },
           {
             "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
+            "score": 14,
+            "reason": "文本强调音频/交互"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
           }
         ],
         "manual_reasons": [
@@ -129183,17 +129189,18 @@
       "sequence": 955,
       "id": "cdKBWG",
       "name": "Decodering",
-      "zh_subtitle": "文字、UI 或交互游戏类 shader",
+      "zh_subtitle": "透视字体图集数据墙 shader",
       "author": "leon",
       "source_url": "https://www.shadertoy.com/view/cdKBWG",
       "document_path": "curation/deep-generated/shaders/cdKBWG-Decodering.md",
       "likes": 116,
       "topics": [
-        "raymarching-sdf",
+        "shader-fundamentals",
         "procedural-noise",
-        "lighting-materials",
+        "patterns-geometry",
         "interaction-game-ui",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "systems.shader-app-game-ui",
       "primary_chapter_title": "Shader 内应用、小游戏、GUI 与文字系统",
@@ -129212,12 +129219,12 @@
       "difficulty": 1,
       "role": "case-study",
       "priority": 84,
-      "why_learn": "Decodering 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。",
+      "why_learn": "一个透视字体图集数据墙 shader。它把屏幕投影到倾斜平面，按 16x16 网格划分字符格；每个格子用 hash 选择字体图集中的字符，每列有独立的跳动式滚动速度；少量格子根据随机值变成高饱和色块，其余格子保持白色字符。textureLod 使用透视深度控制 mip，帮助远处字符保持稳定。 在学习地图里，它是“字体图集驱动 UI 视觉”的案例。重点不是如…",
       "key_takeaways": [
-        "把外部纹理/音频/视频等输入当作可替换资源层。",
-        "Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。",
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT"
+        "字体图集适合做高密度信息墙，shader 只负责选择和排布字符。",
+        "用 cell 坐标 hash 可以让每列或每格有稳定随机行为。",
+        "透视变换后的 q.z 可用于控制 textureLod，降低远处闪烁。",
+        "高饱和色块和白色字符混排，能快速建立数据界面节奏。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -129265,6 +129272,16 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
             "chapter": "systems.shader-app-game-ui",
             "score": 7,
             "reason": "UI/游戏 topic"
@@ -129293,23 +129310,13 @@
             "chapter": "systems.texture-media",
             "score": 14,
             "reason": "技术是纹理/媒体输入"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "输入类型 texture"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
           }
         ],
         "manual_reasons": [
           "Decodering 字符解码效果",
           "hash11/hash22 与字符纹理采样组成 Matrix/code 风格文字动画，是 UI/文字效果短样本"
         ],
-        "summary_excerpt": "Decodering 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "一个透视字体图集数据墙 shader。它把屏幕投影到倾斜平面，按 16x16 网格划分字符格；每个格子用 hash 选择字体图集中的字符，每列有独立的跳动式滚动速度；少量格子根据随机值变成高饱和色块，其余格子保持白色字符。textureLod 使用透视深度控制 mip，帮助远处字符保持稳定。 在学习地图里，它是“字体图集驱动 UI 视觉”的案例。重点不是如何画字母，而是如何把字符格组织成有空间感、节奏感和信息密度的界面。"
       }
     },
     {
@@ -129366,21 +129373,17 @@
         "加远景雾和云影",
         "用简单形状伪装远景森林"
       ],
-      "visual_category": "主分类/宇宙与科幻/星云",
+      "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
+        "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/程序信号/fBM_多层噪声",
-        "技术实现/程序信号/分形_空间折叠",
-        "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
-        "技术实现/运行能力/依赖外部媒体",
-        "技术实现/运行能力/依赖 Volume 资源"
+        "技术实现/运行能力/依赖外部媒体"
       ],
       "preview_capability": "complete",
       "review_status": "manual_deep_read",
@@ -129390,11 +129393,6 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
           },
           {
             "chapter": "foundation.hash-random-noise",
@@ -129427,24 +129425,29 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
           },
           {
-            "chapter": "natural.space-planet-nebula",
+            "chapter": "material.postprocess-color",
             "score": 14,
-            "reason": "文本强调宇宙"
+            "reason": "文本强调后处理"
           },
           {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
           }
         ],
         "manual_reasons": [

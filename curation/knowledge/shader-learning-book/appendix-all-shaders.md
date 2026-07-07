@@ -812,7 +812,7 @@
 | 806 | Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化 | 音频、鼠标、键盘与交互控制 | 4 | core | 92 | [doc](../../deep-generated/shaders/lds3zr-Ribbons.md) |
 | 807 | Equi-Angular Sampling / 参与介质重要性采样教学 shader | 云、雾、烟与体积积分 | 4 | tutorial | 96 | [doc](../../deep-generated/shaders/Xdf3zB-Equi-Angular_Sampling.md) |
 | 808 | Voronoi - metrics / 展示 Voronoi 距离度量影响的基础 shader | Hash、随机、噪声与 fBM | 1 | tutorial | 92 | [doc](../../deep-generated/shaders/MdSGRc-Voronoi_-_metrics.md) |
-| 809 | runes / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/MsXSRn-runes.md) |
+| 809 | runes / 程序符文生成 shader | Shader 内应用、小游戏、GUI 与文字系统 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/MsXSRn-runes.md) |
 | 810 | Terrain Tubes / 程序化自然地形或植被场景 | 地形、山谷、沙漠与自然场景 | 4 | core | 90 | [doc](../../deep-generated/shaders/4sjXzG-Terrain_Tubes.md) |
 | 811 | Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层 | 大型场景组织、材质 ID、模块化与镜头 | 5 | capstone | 96 | [doc](../../deep-generated/shaders/MdGfDG-Space_Glider_2020_VR.md) |
 | 812 | Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区 | 云、雾、烟与体积积分 | 4 | tutorial | 94 | [doc](../../deep-generated/shaders/Xttcz2-Volumetric_Overcast_Clouds.md) |
@@ -889,7 +889,7 @@
 | 883 | [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 94 | [doc](../../deep-generated/shaders/llsXRX-_SIG15_Eve_Arrives.md) |
 | 884 | Gameboy / 复古 Game Boy 屏幕风格的音频可视化 shader | 音频、鼠标、键盘与交互控制 | 2 | case-study | 88 | [doc](../../deep-generated/shaders/XdlGzr-Gameboy_.md) |
 | 885 | Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例 | Hash、随机、噪声与 fBM | 1 | tutorial | 95 | [doc](../../deep-generated/shaders/Msf3WH-Noise_-_simplex_-_2D.md) |
-| 886 | Pangram / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 2 | tutorial | 89 | [doc](../../deep-generated/shaders/XdXGRB-Pangram.md) |
+| 886 | Pangram / 无纹理的程序线段字体 shader | Shader 内应用、小游戏、GUI 与文字系统 | 2 | tutorial | 89 | [doc](../../deep-generated/shaders/XdXGRB-Pangram.md) |
 | 887 | Fur Distance Field / 以程序几何为核心的三维 shader | 云、雾、烟与体积积分 | 3 | core | 89 | [doc](../../deep-generated/shaders/XsfSR8-Fur_Distance_Field.md) |
 | 888 | Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh... | 法线、阴影、AO 与基础光照 | 3 | tutorial | 94 | [doc](../../deep-generated/shaders/Xts3WM-Cheap_curvature.md) |
 | 889 | Sky001 / 分形结构或迭代形体效果 | 云、雾、烟与体积积分 | 3 | core | 90 | [doc](../../deep-generated/shaders/XsVGz3-Sky001_.md) |
@@ -906,7 +906,7 @@
 | 900 | subsurface lighting model / SSS 近似材质测试 shader | 半透明、次表面散射与有机材质 | 3 | tutorial | 97 | [doc](../../deep-generated/shaders/dltGWl-subsurface_lighting_model.md) |
 | 901 | The Exorcist / 以程序几何为核心的三维 shader | 复刻、致敬、完整 demo 与工程案例 | 4 | reference | 90 | [doc](../../deep-generated/shaders/ftGSDV-The_Exorcist.md) |
 | 902 | Microraymarcher (156 chars) / code-golf 版微型 raymarcher | 性能、压缩表达、Code Golf 与 Demoscene 技巧 | 2 | case-study | 87 | [doc](../../deep-generated/shaders/DlBcz1-Microraymarcher_156_chars_.md) |
-| 903 | Digital Rain / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/ldccW4-Digital_Rain.md) |
+| 903 | Digital Rain / 最小 Matrix 数字雨 shader | Shader 内应用、小游戏、GUI 与文字系统 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/ldccW4-Digital_Rain.md) |
 | 904 | Re-entry / 单 pass 的重返大气体积火球 | 火焰、极光、闪电、等离子与能量线 | 4 | core | 92 | [doc](../../deep-generated/shaders/4dGyRh-Re-entry.md) |
 | 905 | Water / 程序化水体或海面效果 | 水体与海面 | 1 | case-study | 83 | [doc](../../deep-generated/shaders/4slGRM-Water.md) |
 | 906 | Voronoi - smooth / Voronoi - smooth 相关的程序视觉效果 | Hash、随机、噪声与 fBM | 1 | tutorial | 94 | [doc](../../deep-generated/shaders/ldB3zc-Voronoi_-_smooth.md) |
@@ -958,7 +958,7 @@
 | 952 | Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器 | Shader 内应用、小游戏、GUI 与文字系统 | 5 | reference | 96 | [doc](../../deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) |
 | 953 | More Fractal Ropes / 分形结构或迭代形体效果 | 空间重复、镜像、折叠与分形距离估计 | 3 | core | 88 | [doc](../../deep-generated/shaders/7sscW4-More_Fractal_Ropes.md) |
 | 954 | BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | Shader 内应用、小游戏、GUI 与文字系统 | 5 | capstone | 98 | [doc](../../deep-generated/shaders/7dscD2-BattleShips.md) |
-| 955 | Decodering / 文字、UI 或交互游戏类 shader | Shader 内应用、小游戏、GUI 与文字系统 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/cdKBWG-Decodering.md) |
+| 955 | Decodering / 透视字体图集数据墙 shader | Shader 内应用、小游戏、GUI 与文字系统 | 1 | case-study | 84 | [doc](../../deep-generated/shaders/cdKBWG-Decodering.md) |
 | 956 | Haunted Forest / 2D 树剪影加程序大气的月夜森林 shader | 地形、山谷、沙漠与自然场景 | 3 | core | 89 | [doc](../../deep-generated/shaders/4dl3z7-Haunted_Forest.md) |
 | 957 | 80's raymarching / 经典 synthwave 网格日落 raymarch shader | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 91 | [doc](../../deep-generated/shaders/lsVSRt-80_s_raymarching.md) |
 | 958 | Dynamical Flame / 太空、星云或天体视觉效果 | 流体、粒子、反应扩散与元胞自动机 | 4 | core | 92 | [doc](../../deep-generated/shaders/lld3z8-Dynamical_Flame.md) |

@@ -58,10 +58,6 @@
 |---|---|---|---|
 | #187 vt220 coding at night edition / 复古 VT220 夜间编码 shader | 生成记录，待确认深度（reviewed_code_preview_limited） | 一个复古 VT220 夜间编码 shader。它先在缓冲里生成字符屏幕和动态内容，再在 Image pass 中把屏幕贴到弯曲 CRT 表面，并叠加外壳、反射、边缘和暗光，形成老式终端的实体感。 | [doc](../../../deep-generated/shaders/XdtfzX-vt220_coding_at_night_edition.md) |
 | #597 Ascii Art / 经典 bitmap-to-ASCII shader | 生成记录，待确认深度（reviewed_code_local_preview_issue） | 一个经典 bitmap-to-ASCII shader。它把输入视频按 8 像素块降采样，根据灰度选择整数编码的 5x5 字符，再用字符 mask 决定输出彩色或黑白像素。 | [doc](../../../deep-generated/shaders/lssGDj-Ascii_Art.md) |
-| #886 Pangram / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Pangram 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合… | [doc](../../../deep-generated/shaders/XdXGRB-Pangram.md) |
-| #809 runes / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | runes 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、postprocess / screen filter、… | [doc](../../../deep-generated/shaders/MsXSRn-runes.md) |
-| #903 Digital Rain / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Digital Rain 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 texture / media sampling。它还会采样 texture 等外部输入资源。在知… | [doc](../../../deep-generated/shaders/ldccW4-Digital_Rain.md) |
-| #955 Decodering / 文字、UI 或交互游戏类 shader | 结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card） | Decodering 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 texture / media sampling。它还会采样 texture 等外部输入资源。在知识库… | [doc](../../../deep-generated/shaders/cdKBWG-Decodering.md) |
 
 本章学习目标：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
@@ -71,7 +67,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：已深读 53，结构化草稿 4，其他生成/未知 2
+- 整理质量：已深读 57，结构化草稿 0，其他生成/未知 2
 
 高频辅助技术：
 
@@ -849,7 +845,7 @@ Common tab 是库主体，开头列出公开 API：set_source_* 设置颜色、�
 
 **对照阅读**
 
-#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#809 runes / 文字、UI 或交互游戏类 shader、#723 Procedural Swords / 完整的像素剑生成管线、#456 Fractal Explorer DOF / 交互式分形浏览器
+#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#723 Procedural Swords / 完整的像素剑生成管线、#456 Fractal Explorer DOF / 交互式分形浏览器、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果
 
 **边界与注意**
 
@@ -1039,7 +1035,7 @@ Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节�
 
 **对照阅读**
 
-#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...、#723 Procedural Swords / 完整的像素剑生成管线
+#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#447 Crossy Penguin [MIGJRV] / 这是一个把 Crossy Road 类型玩法改写成 Shade...、#886 Pangram / 无纹理的程序线段字体 shader、#776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...
 
 **边界与注意**
 
@@ -1229,7 +1225,7 @@ HUD 可以拆成许多小型 SDF UI 函数，再由 overlay 函数统一合成�
 
 **对照阅读**
 
-#886 Pangram / 文字、UI 或交互游戏类 shader、#776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#998 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架
+#886 Pangram / 无纹理的程序线段字体 shader、#776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo...、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#998 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架
 
 **边界与注意**
 
@@ -1305,7 +1301,7 @@ Image pass 是一个 836 行的程序化 2D UI 绘制器。开头用 B()、Tri()
 
 **对照阅读**
 
-#886 Pangram / 文字、UI 或交互游戏类 shader、#998 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架、#986 Numbers / 无贴图数字打印和调试图表 shader、#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器
+#886 Pangram / 无纹理的程序线段字体 shader、#998 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架、#986 Numbers / 无贴图数字打印和调试图表 shader、#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器
 
 **边界与注意**
 
@@ -1499,7 +1495,7 @@ Shadertoy 交互状态可以只存在 buffer 的一个像素里。；用 data.w 
 
 **对照阅读**
 
-#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#723 Procedural Swords / 完整的像素剑生成管线、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...
+#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#723 Procedural Swords / 完整的像素剑生成管线、#955 Decodering / 透视字体图集数据墙 shader、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...
 
 **边界与注意**
 
@@ -1537,7 +1533,7 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 
 **对照阅读**
 
-#600 Inside the Matrix / 真正 3D 的 Matrix 数字雨 shader、#597 Ascii Art / 经典 bitmap-to-ASCII shader、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...
+#600 Inside the Matrix / 真正 3D 的 Matrix 数字雨 shader、#955 Decodering / 透视字体图集数据墙 shader、#597 Ascii Art / 经典 bitmap-to-ASCII shader、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库
 
 **边界与注意**
 
@@ -1730,7 +1726,7 @@ Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开�
 
 **对照阅读**
 
-#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#886 Pangram / 文字、UI 或交互游戏类 shader、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#229 UI Test 5 / 科幻 HUD 组件实验 shader
+#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#886 Pangram / 无纹理的程序线段字体 shader、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#229 UI Test 5 / 科幻 HUD 组件实验 shader
 
 **边界与注意**
 
@@ -1768,7 +1764,7 @@ Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开�
 
 **对照阅读**
 
-#886 Pangram / 文字、UI 或交互游戏类 shader、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader、#819 Input - Mouse / 最小 Shadertoy 鼠标输入语义教程
+#886 Pangram / 无纹理的程序线段字体 shader、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader、#819 Input - Mouse / 最小 Shadertoy 鼠标输入语义教程
 
 **边界与注意**
 
@@ -1806,7 +1802,7 @@ GlyphSDF 负责从 16x16 字体图集中取某个 ASCII 字符的距离值： p 
 
 **对照阅读**
 
-#948 font morph / SDF 字体 morph 小品、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#886 Pangram / 文字、UI 或交互游戏类 shader、#809 runes / 文字、UI 或交互游戏类 shader
+#948 font morph / SDF 字体 morph 小品、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#886 Pangram / 无纹理的程序线段字体 shader、#809 runes / 程序符文生成 shader
 
 **边界与注意**
 
@@ -1882,7 +1878,7 @@ Buffer A 负责 slider 管理。SLIDER_init 从上一帧第一个像素读取四
 
 **对照阅读**
 
-#523 TextCandy / 文字特效 shader、#166 UI noise halo / UI 风格的噪声发光环、#723 Procedural Swords / 完整的像素剑生成管线、#886 Pangram / 文字、UI 或交互游戏类 shader
+#523 TextCandy / 文字特效 shader、#166 UI noise halo / UI 风格的噪声发光环、#723 Procedural Swords / 完整的像素剑生成管线、#886 Pangram / 无纹理的程序线段字体 shader
 
 **边界与注意**
 
@@ -1920,7 +1916,7 @@ abs(iMouse.zw) 才是点击位置，符号位承载状态。；交互调试时�
 
 **对照阅读**
 
-#986 Numbers / 无贴图数字打印和调试图表 shader、#886 Pangram / 文字、UI 或交互游戏类 shader、#817 Input - Time / 用 ShaderToy iDate.w 绘制真实模拟钟表的输入教程、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板
+#986 Numbers / 无贴图数字打印和调试图表 shader、#886 Pangram / 无纹理的程序线段字体 shader、#817 Input - Time / 用 ShaderToy iDate.w 绘制真实模拟钟表的输入教程、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板
 
 **边界与注意**
 
@@ -1928,27 +1924,27 @@ abs(iMouse.zw) 才是点击位置，符号位承载状态。；交互调试时�
 - 只演示左键鼠标语义，不覆盖多点触控、键盘或滚轮。
 - 默认静态缩略图信息很少，必须结合源码或交互预览学习。
 
-### #886 Pangram / 文字、UI 或交互游戏类 shader
+### #886 Pangram / 无纹理的程序线段字体 shader
 
 - 原站：https://www.shadertoy.com/view/XdXGRB
 - 深读：[doc](../../../deep-generated/shaders/XdXGRB-Pangram.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 教程，优先级 89
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_procedural_segment_font_pangram_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
 
-Pangram 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 _、grid、mainImage、minimum_distance、newline 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个无纹理的程序线段字体 shader。它用 3x7 网格点定义字母骨架，用点到线段距离生成笔画和 glow，通过宏为 A-Z 编码字母，通过 caret 位置手工排版 pangram，并用笔画计数加时间门控实现打字式出现。最后叠加绿色背景、扫描线和暗角，形成 CRT 文本显示效果。 在学习地图里，它是“想在 shader 里直接写可读文字时”的基础案例。它展示了程序字体最核心的三件事：字母骨架、局部坐标排版、距离场笔画。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：basic-fragment-shader: 基础片元着色。 - GLSL 行数：188 - GLSL 字节数：6735 - 主要函数名：_, grid, mainImage, minimum_distance, newline, r, t, textColor - bufferReads: 0 - textureSamples: 0 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | - | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 _、grid、mainImage、minimum_distance、newline、r 的职责；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+字母基于 3 列 x 7 行的点阵网格。源码先把一批网格点命名为 A_、B_、C_、G_、H_ 等： grid(vec2 letterspace) 把这些网格点映射到字母局部空间。字母笔画由 t(from,to,p) 画线段，实际距离计算在 minimum_distance 和 textColor 中。 minimum_distance(vec2 v, vec2 w, vec2 p) 是标准点到线段距离。它先把点投影到线段所在直线，再 clamp 到线段范围内，最后返回距离。textColor 用距离生成两层墨迹： 第一层是较实的笔画，第二层是更宽的 glow。这样线段字体天然带发光边。 每个字母是宏。例如 A(p) 由五条线段组成，画完后 caret.x += 1.0，让后续字母向右移动： 这种写法很手工，但好处是每个字母的结构清晰。_( ) 用于空格，newline() 把 caret 重置到行首并向下移动。 r() 根据当前 coord、分辨率和 caret 位置计算当前字母的局部坐标： 主函数每一帧都从 caret_origin 开始，按顺序调用字母宏： 因此这不是字符串解析器，而是手工排版的函数调用序列。 打字动画来自全局 count 和 gtime。每调用一次 t，count++；如果当前笔画编号大于 gtime*20.0，就返回 0： 这意味着时间越往后，越多笔画被允许显示。time=mod(iTime,11.0) 让整段文字循环出现。 最终 d 被横向 sin 调制，再加到背景绿色上。暗角由 xy.x*xy.y*(1-xy.x)*(1-xy.y) 形成，背景里还有随 y 和时间变化的条纹，制造 CR…
 
 **独特亮点**
 
-保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。；Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。；技术实现/几何生成/曲线_线段距离；技术实现/几何生成/SDF_Raymarching
+程序文字可以用网格点加线段距离实现，不依赖字体贴图。；字母宏虽然手工，但非常直观，适合小文本和 demo 标题。；caret 变量可以构成最小排版系统：字母、空格、换行。；用笔画计数做时间门控，可以实现逐笔出现动画。；线段字体配合 glow、扫描线和暗角，很容易形成 CRT 风格。
 
 **学习动作**
 
@@ -1958,17 +1954,13 @@ Pangram 是一个文字、UI 或交互游戏类 shader。代码结构属于 sing
 
 **对照阅读**
 
-#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader、#986 Numbers / 无贴图数字打印和调试图表 shader、#650 Relentless / 科幻高速 UI/场景 shader、#765 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader
+#765 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#723 Procedural Swords / 完整的像素剑生成管线、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000122-XdXGRB-Pangram/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 _、grid、mainImage、minimum_distance、newline、r 的职责；确认 技术实现/几何生成/曲线_线段距离、技术实现/几何生成/SDF_Raymarching、技术实现/程序信号/Value_Perlin_Simplex 噪声 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 没有通用字符串解析，文本需要在源码里手工调用字母宏。
+- 字体只覆盖当前定义的拉丁字母和少量符号，扩展成本高。
+- 宏里修改 caret，可读性和调试性都不如数据驱动字库。
 
 ### #71 Bricks Game / 完整的 Shadertoy 打砖块游戏
 
@@ -2076,7 +2068,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **对照阅读**
 
-#523 TextCandy / 文字特效 shader、#723 Procedural Swords / 完整的像素剑生成管线、#650 Relentless / 科幻高速 UI/场景 shader、#466 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果
+#523 TextCandy / 文字特效 shader、#723 Procedural Swords / 完整的像素剑生成管线、#650 Relentless / 科幻高速 UI/场景 shader、#809 runes / 程序符文生成 shader
 
 **边界与注意**
 
@@ -2152,7 +2144,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **对照阅读**
 
-#968 Basic Color Picker / Shadertoy 内可复用 HSV 取色器、#986 Numbers / 无贴图数字打印和调试图表 shader、#886 Pangram / 文字、UI 或交互游戏类 shader、#650 Relentless / 科幻高速 UI/场景 shader
+#968 Basic Color Picker / Shadertoy 内可复用 HSV 取色器、#986 Numbers / 无贴图数字打印和调试图表 shader、#650 Relentless / 科幻高速 UI/场景 shader、#166 UI noise halo / UI 风格的噪声发光环
 
 **边界与注意**
 
@@ -2189,7 +2181,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **对照阅读**
 
-#765 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader、#886 Pangram / 文字、UI 或交互游戏类 shader、#666 The Typist / 紧凑的字符散景 shader
+#765 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader、#886 Pangram / 无纹理的程序线段字体 shader、#666 The Typist / 紧凑的字符散景 shader
 
 **边界与注意**
 
@@ -2226,7 +2218,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **对照阅读**
 
-#597 Ascii Art / 经典 bitmap-to-ASCII shader、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#809 runes / 文字、UI 或交互游戏类 shader、#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果
+#809 runes / 程序符文生成 shader、#597 Ascii Art / 经典 bitmap-to-ASCII shader、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果
 
 **边界与注意**
 
@@ -2234,27 +2226,27 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 - 代码高度压缩，变量语义不直观，不适合作为初学者直接改造的版本。
 - 源码中未看到明确授权；字体/噪声资源也要单独确认复用范围。
 
-### #809 runes / 文字、UI 或交互游戏类 shader
+### #809 runes / 程序符文生成 shader
 
 - 原站：https://www.shadertoy.com/view/MsXSRn
 - 深读：[doc](../../../deep-generated/shaders/MsXSRn-runes.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 案例，优先级 88
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_procedural_rune_line_font_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Bloom_Glow、色调映射
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
 **为什么读它**
 
-runes 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、postprocess / screen filter、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 Rune、ThickLine、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个程序符文生成 shader。它把屏幕划成字符格，每格根据纹理随机种子生成 4 条吸附到 2x3 网格的线段，并强制线段触碰字符盒四边之一，使随机符号仍然像文字。线段函数同时返回灰度和局部导数，最终用灰度压暗背景、用导数制造刻痕高光，形成刻在旧金属/石板上的符文行。 在学习地图里，它是“伪文字系统”的好案例。它不需要完整字库，却能生成大量风格一致、看起来有语言感的符号。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。 - GLSL 行数：87 - GLSL 字节数：3642 - 主要函数名：Rune, ThickLine, mainImage - bufferReads: 0 - textureSamples: 4 - loops: 1 - noiseMentions: 3 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 3 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 1:texture /media/a/95b90082f799f48677b4f206d856ad572f1d178c676269eac6347631d4447258.jpg<br>0:texture /media/a/3083c722c0c738cad0f468383167a0d246f91af2bfa373e9c5c094fb8c8413e0.png | - | 补写时先打开本地 GLSL 和预览结果，重点 核对 Rune、ThickLine、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地…
+ThickLine 是基础笔画函数。它计算点 uv 到线段 posA-posB 的最近距离，并用 radiusInv 转成线宽遮罩： 函数返回 vec3(finalGray, derivative * finalGray)。x 是线条灰度，yz 是到线段投影点的方向导数，后面用于制造刻痕光照。也就是说它不仅告诉你“哪里有线”，还保留了线边缘的局部方向。 Rune(vec2 uv, vec2 seed) 每个字符画 4 条笔画。每条笔画从纹理中取两个随机端点： 为了让符文像字而不是杂线，代码做了三件约束： 1. 把随机端点 fract(pos*128) 扩散到 0..1。 2. 第 0/1/2/3 条线分别强制端点触碰下、右、左、上边界。 3. 把端点吸附到 2x3 网格中心。 这套规则保证每个字符格大概率有上下左右的结构支撑，视觉上更像古文字。每条线调用 ThickLine，并保留灰度最高的那条线： 主函数里先采样背景纹理并平方做 gamma/对比调整。随后采样 iChannel0 噪声，让 uv 轻微扰动，使符文不那么机械。字符网格为 uv*=16.0; uv.y*=0.8，seed 是 floor(uv)。mod(newSeed.y,2.0) 会杀掉隔行符文，形成更有节奏的行距。 最终刻痕感来自： finalLine.x 把笔画区域压暗，finalLine.z 的负方向被放大成高光，形成凹刻线条一侧亮、一侧暗的假法线效果。最后 sqrt(finalColor) 做输出 gamma。
 
 **独特亮点**
 
-把最终调色、暗角、bloom、gamma 等放在末端 pass。；把外部纹理/音频/视频等输入当作可替换资源层。；Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。；技术实现/几何生成/SDF_Raymarching
+伪文字可以用随机线段加端点约束生成。；端点吸附到小网格，可以让随机符号更像人造字形。；线段函数返回导数，能直接用于凹刻/浮雕光照。；隔行显示可以让密集符号墙更有排版呼吸。；使用纹理随机数能减少不同 GPU 对 hash 的差异。
 
 **学习动作**
 
@@ -2264,17 +2256,13 @@ runes 是一个文字、UI 或交互游戏类 shader。代码结构属于 single
 
 **对照阅读**
 
-#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#948 font morph / SDF 字体 morph 小品、#955 Decodering / 文字、UI 或交互游戏类 shader、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...
+#948 font morph / SDF 字体 morph 小品、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#666 The Typist / 紧凑的字符散景 shader、#955 Decodering / 透视字体图集数据墙 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000130-MsXSRn-runes/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 Rune、ThickLine、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 符文没有真实语义，只是视觉伪文字。
+- 随机数依赖纹理采样，作者也提示跨 GPU 稳定性不是绝对保证。
+- 字形只由直线段构成，不适合曲线书法或复杂字体。
 
 ### #817 Input - Time / 用 ShaderToy iDate.w 绘制真实模拟钟表的输入教程
 
@@ -2306,7 +2294,7 @@ iDate.w 适合真实时间，iTime 适合相对运行时间。；周期刻度可
 
 **对照阅读**
 
-#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#986 Numbers / 无贴图数字打印和调试图表 shader、#819 Input - Mouse / 最小 Shadertoy 鼠标输入语义教程、#886 Pangram / 文字、UI 或交互游戏类 shader
+#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#986 Numbers / 无贴图数字打印和调试图表 shader、#819 Input - Mouse / 最小 Shadertoy 鼠标输入语义教程、#886 Pangram / 无纹理的程序线段字体 shader
 
 **边界与注意**
 
@@ -2344,7 +2332,7 @@ SDF 字体可以在字形之间插值，得到比 bitmap crossfade 更有形变�
 
 **对照阅读**
 
-#994 Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader、#809 runes / 文字、UI 或交互游戏类 shader、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#291 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh...
+#994 Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader、#809 runes / 程序符文生成 shader、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#291 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh...
 
 **边界与注意**
 
@@ -2352,27 +2340,27 @@ SDF 字体可以在字形之间插值，得到比 bitmap crossfade 更有形变�
 - 依赖特定字体图集及其通道约定，换字体纹理后阈值和颜色可能都要重调。
 - 当前示例只演示单字符区域和少量手写标题，不是完整文本排版系统。
 
-### #903 Digital Rain / 文字、UI 或交互游戏类 shader
+### #903 Digital Rain / 最小 Matrix 数字雨 shader
 
 - 原站：https://www.shadertoy.com/view/ldccW4
 - 深读：[doc](../../../deep-generated/shaders/ldccW4-Digital_Rain.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_matrix_font_atlas_rain_deep）
 - 技术标签：纹理、Cubemap、视频与外部媒体、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
 **为什么读它**
 
-Digital Rain 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 mainImage、rain、text 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个最小 Matrix 数字雨 shader。它用 16 像素网格采样字体图集，每个字符格从噪声纹理中选择随机字形；同时按列计算独立速度、相位和纵向亮度衰减。字体遮罩与绿色雨列亮度相乘，形成黑底上不断下落的字符雨。 在学习地图里，它是“文本图集 + 列动画”的入门案例。读懂这份代码后，学习者可以把同样结构扩展到更复杂的字符雨：亮头、尾迹、列深度、随机闪烁、颜色分层和后处理 glow。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：texture-sampling: texture / media sampling。 - GLSL 行数：30 - GLSL 字节数：925 - 主要函数名：mainImage, rain, text - bufferReads: 0 - textureSamples: 2 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 1:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png<br>0:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b9097488b31560.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、rain、text 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+text(vec2 fragCoord) 先把屏幕像素划成 16x16 的字符格： uv 是当前像素在字符格内部的 0..1 坐标，block 是格子位置。uv = uv*.8+.1 会把字符放大一点并留出边距，让每个字符不完全贴满格子。 字符随机选择来自 iChannel1： 随机纹理输出的 xy 被乘 16 再 floor，得到字体图集中某个 16x16 tile 的坐标。加到格内 uv 后再乘 .0625，就变成图集采样坐标。uv.x=-uv.x 用来水平翻转字形，匹配图集朝向或营造镜像字符感。 rain(vec2 fragCoord) 只关心列。先把 x 锁到 16 像素列宽： 每列的相位和速度都来自 x 的 sin/cos： y 是这一列当前像素在下落周期中的位置。颜色为： 当 y 很小，亮度很高，形成雨滴头部；随着 y 增大，亮度按反比衰减，形成尾迹。最终： 字符笔画遮罩乘绿色列亮度，就得到数字雨。
 
 **独特亮点**
 
-把外部纹理/音频/视频等输入当作可替换资源层。；Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。；技术实现/几何生成/SDF_Raymarching；技术实现/音视频与输入/音乐 FFT
+数字雨可以拆成“字体遮罩”和“列亮度函数”。；用噪声纹理选择字体 tile，比手写字符生成更短。；每列独立速度和相位能快速避免同步感。；反比亮度衰减能做出亮头和尾巴。；先锁定 x 到列宽，再计算动画，是列式 UI 效果的常见模式。
 
 **学习动作**
 
@@ -2382,39 +2370,35 @@ Digital Rain 是一个文字、UI 或交互游戏类 shader。代码结构属于
 
 **对照阅读**
 
-#955 Decodering / 文字、UI 或交互游戏类 shader、#809 runes / 文字、UI 或交互游戏类 shader、#948 font morph / SDF 字体 morph 小品、#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器
+#955 Decodering / 透视字体图集数据墙 shader、#809 runes / 程序符文生成 shader、#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#666 The Typist / 紧凑的字符散景 shader
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000121-ldccW4-Digital_Rain/thumbnail.jpg
+- 字符完全依赖字体图集和随机纹理。
+- 没有多层景深、模糊、bloom 或屏幕后处理。
+- 亮度函数在 y 接近 0 时可能非常亮，依赖显示范围裁剪。
 
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 mainImage、rain、text 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
-
-### #955 Decodering / 文字、UI 或交互游戏类 shader
+### #955 Decodering / 透视字体图集数据墙 shader
 
 - 原站：https://www.shadertoy.com/view/cdKBWG
 - 深读：[doc](../../../deep-generated/shaders/cdKBWG-Decodering.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：结构化草稿，待补截图和源码关键路径（structured_draft_from_generated_card）
+- 整理质量：已深读，可直接学习（reviewed_visual_and_code_perspective_font_atlas_code_wall_deep）
 - 技术标签：纹理、Cubemap、视频与外部媒体、Hash、随机、噪声与 fBM、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
 
-Decodering 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。 阅读时先定位 hash11、hash22、mainImage 这些函数，再回到画面判断它们分别负责几何、材质、状态还是后处理。
+一个透视字体图集数据墙 shader。它把屏幕投影到倾斜平面，按 16x16 网格划分字符格；每个格子用 hash 选择字体图集中的字符，每列有独立的跳动式滚动速度；少量格子根据随机值变成高饱和色块，其余格子保持白色字符。textureLod 使用透视深度控制 mip，帮助远处字符保持稳定。 在学习地图里，它是“字体图集驱动 UI 视觉”的案例。重点不是如何画字母，而是如何把字符格组织成有空间感、节奏感和信息密度的界面。
 
 **做法拆解**
 
-代码结构初判为 single image pass，复杂度为 low。 主要技术归类为：texture-sampling: texture / media sampling。 - GLSL 行数：81 - GLSL 字节数：1830 - 主要函数名：hash11, hash22, mainImage - bufferReads: 0 - textureSamples: 1 - loops: 0 - noiseMentions: 0 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 0:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b9097488b31560.png | 0:4dfGRr | 补写时先打开本地 GLSL 和预览结果，重点 核对 hash11、hash22、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+坐标先从像素变成以屏幕中心为原点的归一化平面： 然后把它升成 vec3 q=vec3(p,1)，用 erot 绕 (1,1,1) 轴旋转，再做透视除法： 这一步把普通二维字符平面变成倾斜空间面。q.z 后面还用于 textureLod，让远处/近处选择不同 mip 层，避免透视下字符过度闪烁。 网格大小固定为 16： cell 是当前字符格坐标。画面整体向上滚动： 每一列还有独立动画。hash11(cell.x) 决定这一列是否启用滚动遮罩，speed=40.*hash11(cell.x+75.) 决定列速度： 这样不同列会以不同节奏跳动，避免整面墙同步滚动。 字符选择使用 hash22(cell)。rng.x 和时间相乘后转成整数，再映射到图集中 145..194 这一段字符： 当前格子内部 uv 用 mod(p,1./grid) 得到，再加上图集偏移： 最后有两种着色。普通格子直接输出 map.r 的灰度。彩色格子由 rng.y 和时间决定，颜色来自余弦调色板，再乘 1.0-map.r，因此在彩色块里字形和背景形成反相关系。
 
 **独特亮点**
 
-把外部纹理/音频/视频等输入当作可替换资源层。；Shader 内应用、小游戏、GUI 与文字系统：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。；技术实现/几何生成/SDF_Raymarching；技术实现/音视频与输入/音乐 FFT
+字体图集适合做高密度信息墙，shader 只负责选择和排布字符。；用 cell 坐标 hash 可以让每列或每格有稳定随机行为。；透视变换后的 q.z 可用于控制 textureLod，降低远处闪烁。；高饱和色块和白色字符混排，能快速建立数据界面节奏。；字符动画可用离散跳动而不是连续滑动，更像屏幕刷新。
 
 **学习动作**
 
@@ -2424,14 +2408,10 @@ Decodering 是一个文字、UI 或交互游戏类 shader。代码结构属于 s
 
 **对照阅读**
 
-#903 Digital Rain / 文字、UI 或交互游戏类 shader、#809 runes / 文字、UI 或交互游戏类 shader、#168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec...、#723 Procedural Swords / 完整的像素剑生成管线
+#903 Digital Rain / 最小 Matrix 数字雨 shader、#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#809 runes / 程序符文生成 shader、#723 Procedural Swords / 完整的像素剑生成管线
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000116-cdKBWG-Decodering/thumbnail.jpg
-
-**补写重点**
-
-补写时先打开本地 GLSL 和预览结果，重点 核对 hash11、hash22、mainImage 的职责；确认 技术实现/几何生成/SDF_Raymarching、技术实现/音视频与输入/音乐 FFT、技术实现/音视频与输入/纹理采样 是否真的构成画面主体；结合本地预览能力“完整可预览”补截图判断。
+- 字形依赖外部图集，换资源会改变可用字符范围。
+- 字符选择不是语义文本，只是随机符号墙。
+- 透视是单平面投影，没有真实 3D 几何或遮挡。

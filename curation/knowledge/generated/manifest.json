@@ -176,6 +176,7 @@
       "reviewed_visual_and_code_macro_text_framework_deep": 1,
       "reviewed_visual_and_code_mandelbrot_smooth_iteration_deep": 1,
       "reviewed_visual_and_code_match3_buffer_game": 1,
+      "reviewed_visual_and_code_matrix_font_atlas_rain_deep": 1,
       "reviewed_visual_and_code_matrix_video_overlay": 1,
       "reviewed_visual_and_code_menger_sponge_mit": 1,
       "reviewed_visual_and_code_mic_julia_audio_reactive_deep": 1,
@@ -210,11 +211,14 @@
       "reviewed_visual_and_code_path_tracing_visual_only": 1,
       "reviewed_visual_and_code_pathtraced_intro_sound": 1,
       "reviewed_visual_and_code_pc4k_timeline_madtracing_deep": 1,
+      "reviewed_visual_and_code_perspective_font_atlas_code_wall_deep": 1,
       "reviewed_visual_and_code_pixelart_generator": 1,
       "reviewed_visual_and_code_polar_frieze_spiral_shortcode_deep": 1,
       "reviewed_visual_and_code_polar_space_lines_planet_horizon_deep": 1,
       "reviewed_visual_and_code_procedural_grid": 1,
       "reviewed_visual_and_code_procedural_number_debug_deep": 1,
+      "reviewed_visual_and_code_procedural_rune_line_font_deep": 1,
+      "reviewed_visual_and_code_procedural_segment_font_pangram_deep": 1,
       "reviewed_visual_and_code_procedural_tree_daynight_deep": 1,
       "reviewed_visual_and_code_procedural_voxel_castle_feedback": 1,
       "reviewed_visual_and_code_proportional_shadertext_deep": 1,
@@ -330,12 +334,12 @@
       "reviewed_visual_and_code_wind_flame_texture_fbm_deep": 1,
       "reviewed_visual_and_code_wind_waker_ocean_foam_pattern_deep": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "structured_draft_from_generated_card": 68
+      "structured_draft_from_generated_card": 64
     },
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 902
+        "count": 906
       },
       {
         "id": "cc_by_nc_sa",
@@ -350,12 +354,12 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 519
+        "count": 522
       },
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 767
+        "count": 764
       },
       {
         "id": "procedural-noise",
@@ -380,7 +384,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 747
+        "count": 744
       },
       {
         "id": "path-tracing",
@@ -390,7 +394,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 392
+        "count": 394
       },
       {
         "id": "multi-pass-feedback",
@@ -405,12 +409,12 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 417
+        "count": 419
       },
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 319
+        "count": 321
       },
       {
         "id": "audio-sound",
@@ -435,7 +439,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 644
+        "count": 646
       }
     ],
     "pass_types": [

@@ -8,67 +8,107 @@ source_url: https://www.shadertoy.com/view/cdKBWG
 local_folder: assets/love-top-1000/000116-cdKBWG-Decodering
 thumbnail: assets/love-top-1000/000116-cdKBWG-Decodering/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/cdKBWG-Decodering.md
+deep_status: reviewed_visual_and_code_perspective_font_atlas_code_wall_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Decodering 主要归入 ui-text-game: 文字 / UI / 游戏。
+画面是一面倾斜透视的字符墙：黑底上密集排布大小一致的白色字母、数字和符号，其中部分格子被青、紫、橙、绿等高饱和色块点亮。左侧远处字符密度更高，右侧近处格子更大，整体有类似数据面板、Ikeda 式信息噪声和 Evangelion UI 的感觉。
 
-原始标签包括：text, code, matrix。
+它不是纯程序字体，而是字体图集采样。shader 把屏幕划成 16x16 字符格，用随机 hash 为每个格子选择图集里的字符，再对整张网格做透视变换和列滚动。它的强项是“信息墙”的节奏：大量小字符提供背景噪声，少量彩色块提供视觉锚点，透视角度让二维字符网格变成空间界面。
 
-原始描述线索：inspired by Ryoiji Ikeda and Evangelion
+这个 shader 适合放在“字体图集与数据墙”章节。它说明当字体本身来自图集时，shader 的主要工作不是画字形，而是控制格子、字符选择、滚动节奏、透视和配色。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+依赖输入：`iChannel0` 是字体图集纹理，采样器开启 mipmap、repeat、vflip。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+坐标先从像素变成以屏幕中心为原点的归一化平面：
 
-主要技术归类为：texture-sampling: texture / media sampling。
+```glsl
+vec2 p = (pixel-iResolution.xy/2.)/iResolution.y;
+```
 
-- GLSL 行数：81
-- GLSL 字节数：1830
-- 主要函数名：`hash11`, `hash22`, `mainImage`
+然后把它升成 `vec3 q=vec3(p,1)`，用 `erot` 绕 `(1,1,1)` 轴旋转，再做透视除法：
 
-- bufferReads: 0
-- textureSamples: 1
-- loops: 0
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+```glsl
+q = erot(q, vec3(1,1,1), -.5);
+p = q.xy / q.z;
+```
 
-Pass 结构如下：
+这一步把普通二维字符平面变成倾斜空间面。`q.z` 后面还用于 `textureLod`，让远处/近处选择不同 mip 层，避免透视下字符过度闪烁。
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b9097488b31560.png | 0:4dfGRr |
+网格大小固定为 16：
+
+```glsl
+float grid = 16.;
+vec2 cell = floor(p*grid);
+```
+
+`cell` 是当前字符格坐标。画面整体向上滚动：
+
+```glsl
+p.y += iTime*.1;
+```
+
+每一列还有独立动画。`hash11(cell.x)` 决定这一列是否启用滚动遮罩，`speed=40.*hash11(cell.x+75.)` 决定列速度：
+
+```glsl
+float mask = floor(iTime*hash11(cell.x));
+mask = step(.5, sin(mask));
+cell.y += floor(iTime*speed) * mask;
+```
+
+这样不同列会以不同节奏跳动，避免整面墙同步滚动。
+
+字符选择使用 `hash22(cell)`。`rng.x` 和时间相乘后转成整数，再映射到图集中 145..194 这一段字符：
+
+```glsl
+int char = int(iTime * rng.x);
+char = (char % 50)+145;
+vec2 offset = vec2(char%grd, char/grd);
+```
+
+当前格子内部 uv 用 `mod(p,1./grid)` 得到，再加上图集偏移：
+
+```glsl
+p = mod(p, 1./grid);
+p += offset/grid;
+vec4 map = textureLod(iChannel0, p, 1.5/q.z);
+```
+
+最后有两种着色。普通格子直接输出 `map.r` 的灰度。彩色格子由 `rng.y` 和时间决定，颜色来自余弦调色板，再乘 `1.0-map.r`，因此在彩色块里字形和背景形成反相关系。
 
 ## 重写简介
 
-Decodering 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个透视字体图集数据墙 shader。它把屏幕投影到倾斜平面，按 16x16 网格划分字符格；每个格子用 hash 选择字体图集中的字符，每列有独立的跳动式滚动速度；少量格子根据随机值变成高饱和色块，其余格子保持白色字符。`textureLod` 使用透视深度控制 mip，帮助远处字符保持稳定。
+
+在学习地图里，它是“字体图集驱动 UI 视觉”的案例。重点不是如何画字母，而是如何把字符格组织成有空间感、节奏感和信息密度的界面。
+
+## 教学拆解
+
+建议按五步读：
+
+1. 先读 `erot` 和 `p=q.xy/q.z`。理解二维网格如何被倾斜成透视平面。
+2. 再读 `floor(p*grid)`。字符墙的基本单位是 cell。
+3. 再读列滚动。每列用 hash 得到独立速度和开关。
+4. 再读字体图集采样。字符 id 被换算成图集偏移。
+5. 最后读配色。彩色块不是随机噪点，而是和字符格绑定的强调层。
+
+练习时可以把 `grid` 改成 8 或 32，观察信息密度；把 `erot` 关闭，比较平面墙和透视墙；也可以换字符范围，让图集里的不同符号区段成为主题。
 
 ## 可复用技巧
 
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 字体图集适合做高密度信息墙，shader 只负责选择和排布字符。
+- 用 cell 坐标 hash 可以让每列或每格有稳定随机行为。
+- 透视变换后的 `q.z` 可用于控制 `textureLod`，降低远处闪烁。
+- 高饱和色块和白色字符混排，能快速建立数据界面节奏。
+- 字符动画可用离散跳动而不是连续滑动，更像屏幕刷新。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000116-cdKBWG-Decodering/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/cdKBWG-Decodering.md`
-- Local folder: `assets/love-top-1000/000116-cdKBWG-Decodering`
-- Thumbnail: `assets/love-top-1000/000116-cdKBWG-Decodering/thumbnail.jpg`
+- 字形依赖外部图集，换资源会改变可用字符范围。
+- 字符选择不是语义文本，只是随机符号墙。
+- 透视是单平面投影，没有真实 3D 几何或遮挡。
+- 彩色块逻辑偏视觉节奏，不代表可读的信息编码。

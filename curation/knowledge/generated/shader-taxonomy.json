@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-07T15:11:05.123Z",
+  "generated_at": "2026-07-07T15:14:36.680Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -57,46 +57,46 @@
       "visual.postprocess-media.pixel-ascii-lofi": 16,
       "visual.postprocess-media.watercolor-sketch-stylization": 14,
       "visual.ui-game-education": 185,
-      "visual.ui-game-education.font-text": 34,
+      "visual.ui-game-education.font-text": 32,
       "visual.ui-game-education.game": 10,
       "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 2,
-      "visual.ui-game-education.tutorial-reference": 133
+      "visual.ui-game-education.tutorial-reference": 135
     },
     "all_paths": {
-      "technique": 9257,
-      "technique.geometry": 1255,
+      "technique": 9254,
+      "technique.geometry": 1253,
       "technique.geometry.analytic-intersection": 165,
-      "technique.geometry.curve-segment": 148,
+      "technique.geometry.curve-segment": 149,
       "technique.geometry.heightfield": 87,
-      "technique.geometry.sdf-raymarching": 744,
+      "technique.geometry.sdf-raymarching": 741,
       "technique.geometry.two-d-sdf": 60,
       "technique.geometry.voxel-grid": 51,
-      "technique.media-input": 1278,
+      "technique.media-input": 1273,
       "technique.media-input.cubemap": 96,
       "technique.media-input.keyboard": 89,
       "technique.media-input.mic-webcam": 52,
       "technique.media-input.mouse": 252,
-      "technique.media-input.music-fft": 195,
+      "technique.media-input.music-fft": 192,
       "technique.media-input.sound-pass": 43,
-      "technique.media-input.texture-sampling": 472,
-      "technique.media-input.video": 79,
-      "technique.postprocess": 868,
+      "technique.media-input.texture-sampling": 473,
+      "technique.media-input.video": 76,
+      "technique.postprocess": 871,
       "technique.postprocess.antialiasing": 155,
-      "technique.postprocess.bloom-glow": 202,
-      "technique.postprocess.blur-gaussian-bokeh": 200,
+      "technique.postprocess.bloom-glow": 203,
+      "technique.postprocess.blur-gaussian-bokeh": 201,
       "technique.postprocess.chromatic-rgb-shift": 55,
-      "technique.postprocess.crt-glitch-scanline": 35,
+      "technique.postprocess.crt-glitch-scanline": 36,
       "technique.postprocess.tonemapping": 221,
       "technique.procedural-signal": 1392,
       "technique.procedural-signal.domain-warp": 42,
       "technique.procedural-signal.fbm": 199,
       "technique.procedural-signal.fractal-folding": 179,
-      "technique.procedural-signal.hash-random": 370,
-      "technique.procedural-signal.noise": 532,
+      "technique.procedural-signal.hash-random": 371,
+      "technique.procedural-signal.noise": 531,
       "technique.procedural-signal.voronoi-cellular": 70,
-      "technique.rendering-material": 1472,
-      "technique.rendering-material.normal-shadow-ao": 534,
+      "technique.rendering-material": 1473,
+      "technique.rendering-material.normal-shadow-ao": 535,
       "technique.rendering-material.path-tracing": 92,
       "technique.rendering-material.pbr-brdf": 66,
       "technique.rendering-material.reflection-refraction-fresnel": 331,
@@ -171,11 +171,11 @@
       "visual.postprocess-media.pixel-ascii-lofi": 16,
       "visual.postprocess-media.watercolor-sketch-stylization": 14,
       "visual.ui-game-education": 185,
-      "visual.ui-game-education.font-text": 34,
+      "visual.ui-game-education.font-text": 32,
       "visual.ui-game-education.game": 10,
       "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 2,
-      "visual.ui-game-education.tutorial-reference": 133
+      "visual.ui-game-education.tutorial-reference": 135
     }
   },
   "records": [
@@ -71092,71 +71092,63 @@
     {
       "id": "MsXSRn",
       "name": "runes",
-      "zh_subtitle": "文字、UI 或交互游戏类 shader",
+      "zh_subtitle": "程序符文生成 shader",
       "author": "otaviogood",
       "likes": 130,
       "sequence": 809,
       "source_url": "https://www.shadertoy.com/view/MsXSRn",
       "document_path": "curation/deep-generated/shaders/MsXSRn-runes.md",
-      "primary_visual_path": "visual.ui-game-education.font-text",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/字体_文字",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
-        "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
+        "technique.geometry.curve-segment",
         "technique.media-input.texture-sampling",
-        "technique.media-input.video",
-        "technique.postprocess.bloom-glow",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
+        "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media"
       ],
       "secondary_label_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
+        "技术实现/几何生成/曲线_线段距离",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
-        "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体"
       ],
       "all_paths": [
-        "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
+        "technique.geometry.curve-segment",
         "technique.media-input.texture-sampling",
-        "technique.media-input.video",
-        "technique.postprocess.bloom-glow",
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
+        "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.ui-game-education.font-text"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 32,
+        "visual_score": 36,
         "matched_terms": [
-          "字体|文字|font|text|alphabet|string|matrix rain|digital rain|代码雨|字符雨",
-          "bloom|glow|辉光|光晕",
-          "topic:postprocessing",
-          "tonemap|tonemap|ACES|gamma|色调映射",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf",
+          "教程|课件|技法图鉴|函数|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
           "input:texture",
-          "topic:texture-media",
+          "texture (|textureLod|纹理采样|贴图",
+          "tonemap|tonemap|ACES|gamma|色调映射",
+          "topic:postprocessing",
           "hash|random|rand (|随机",
           "topic:procedural-noise",
           "noise|simplex|perlin|value noise|噪声",
-          "music|FFT|spectrum|音频|频谱",
-          "video|视频"
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "topic:lighting-materials",
+          "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
-          "raymarching-sdf",
+          "shader-fundamentals",
           "procedural-noise",
           "lighting-materials",
           "postprocessing",
@@ -71177,7 +71169,7 @@
           "texture": 2
         },
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_procedural_rune_line_font_deep"
       }
     },
     {
@@ -78155,7 +78147,7 @@
     {
       "id": "XdXGRB",
       "name": "Pangram",
-      "zh_subtitle": "文字、UI 或交互游戏类 shader",
+      "zh_subtitle": "无纹理的程序线段字体 shader",
       "author": "Dave_Hoskins",
       "likes": 122,
       "sequence": 886,
@@ -78166,19 +78158,25 @@
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
-        "technique.procedural-signal.noise",
+        "technique.media-input.texture-sampling",
+        "technique.postprocess.bloom-glow",
+        "technique.postprocess.crt-glitch-scanline",
         "technique.runtime.complete-preview"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/音视频与输入/纹理采样",
+        "技术实现/后处理/Bloom_Glow",
+        "技术实现/后处理/CRT_Glitch_扫描线",
         "技术实现/运行能力/可完整预览"
       ],
       "all_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
-        "technique.procedural-signal.noise",
+        "technique.media-input.texture-sampling",
+        "technique.postprocess.bloom-glow",
+        "technique.postprocess.crt-glitch-scanline",
         "technique.runtime.complete-preview",
         "visual.ui-game-education.font-text"
       ],
@@ -78187,18 +78185,24 @@
         "visual_score": 32,
         "matched_terms": [
           "字体|文字|font|text|alphabet|string|matrix rain|digital rain|代码雨|字符雨",
+          "CRT|glitch|scanline|VHS|VCR|故障|扫描线",
+          "topic:postprocessing",
+          "bloom|glow|辉光|光晕",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "segment|bezier|curve|line distance|线段距离|曲线",
-          "noise|simplex|perlin|value noise|噪声"
+          "texture (|textureLod|纹理采样|贴图",
+          "topic:texture-media",
+          "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
-          "lighting-materials",
+          "postprocessing",
           "patterns-geometry",
+          "space-energy",
           "interaction-game-ui",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "2d",
@@ -78212,7 +78216,7 @@
         },
         "input_types": {},
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_procedural_segment_font_pangram_deep"
       }
     },
     {
@@ -79696,58 +79700,60 @@
     {
       "id": "ldccW4",
       "name": "Digital Rain",
-      "zh_subtitle": "文字、UI 或交互游戏类 shader",
+      "zh_subtitle": "最小 Matrix 数字雨 shader",
       "author": "WillKirkby",
       "likes": 121,
       "sequence": 903,
       "source_url": "https://www.shadertoy.com/view/ldccW4",
       "document_path": "curation/deep-generated/shaders/ldccW4-Digital_Rain.md",
-      "primary_visual_path": "visual.ui-game-education.font-text",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/字体_文字",
+      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
+      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
       "secondary_paths": [
-        "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
-        "technique.media-input.video",
+        "technique.postprocess.bloom-glow",
+        "technique.postprocess.blur-gaussian-bokeh",
+        "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media"
       ],
       "secondary_label_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
+        "技术实现/后处理/Bloom_Glow",
+        "技术实现/后处理/Blur_Gaussian_Bokeh",
+        "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体"
       ],
       "all_paths": [
-        "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
-        "technique.media-input.video",
+        "technique.postprocess.bloom-glow",
+        "technique.postprocess.blur-gaussian-bokeh",
+        "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.ui-game-education.font-text"
+        "visual.ui-game-education.tutorial-reference"
       ],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 32,
+        "visual_score": 36,
         "matched_terms": [
-          "字体|文字|font|text|alphabet|string|matrix rain|digital rain|代码雨|字符雨",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf",
+          "教程|课件|技法图鉴|函数|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
+          "blur|gaussian|bokeh|dof|模糊|散景|景深",
+          "topic:postprocessing",
+          "bloom|glow|辉光|光晕",
           "input:texture",
           "topic:texture-media",
-          "music|FFT|spectrum|音频|频谱",
-          "video|视频",
+          "hash|random|rand (|随机",
           "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
-          "raymarching-sdf",
-          "lighting-materials",
+          "shader-fundamentals",
+          "postprocessing",
+          "patterns-geometry",
+          "space-energy",
           "interaction-game-ui",
           "texture-media"
         ],
@@ -79762,7 +79768,7 @@
           "texture": 2
         },
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_matrix_font_atlas_rain_deep"
       }
     },
     {
@@ -84414,7 +84420,7 @@
     {
       "id": "cdKBWG",
       "name": "Decodering",
-      "zh_subtitle": "文字、UI 或交互游戏类 shader",
+      "zh_subtitle": "透视字体图集数据墙 shader",
       "author": "leon",
       "likes": 116,
       "sequence": 955,
@@ -84423,30 +84429,21 @@
       "primary_visual_path": "visual.ui-game-education.font-text",
       "primary_visual_label_path": "主分类/UI_游戏_教学/字体_文字",
       "secondary_paths": [
-        "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
-        "technique.media-input.video",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media"
       ],
       "secondary_label_paths": [
-        "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/音视频与输入/视频输入",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体"
       ],
       "all_paths": [
-        "technique.geometry.sdf-raymarching",
-        "technique.media-input.music-fft",
         "technique.media-input.texture-sampling",
-        "technique.media-input.video",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
@@ -84458,22 +84455,19 @@
         "visual_score": 32,
         "matched_terms": [
           "字体|文字|font|text|alphabet|string|matrix rain|digital rain|代码雨|字符雨",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf",
           "input:texture",
-          "topic:texture-media",
+          "texture (|textureLod|纹理采样|贴图",
           "hash|random|rand (|随机",
           "topic:procedural-noise",
-          "noise|simplex|perlin|value noise|噪声",
-          "music|FFT|spectrum|音频|频谱",
-          "video|视频"
+          "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
-          "raymarching-sdf",
+          "shader-fundamentals",
           "procedural-noise",
-          "lighting-materials",
+          "patterns-geometry",
           "interaction-game-ui",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "code",
@@ -84487,7 +84481,7 @@
           "texture": 1
         },
         "preview_capability": "complete",
-        "deep_status": "structured_draft_from_generated_card"
+        "deep_status": "reviewed_visual_and_code_perspective_font_atlas_code_wall_deep"
       }
     },
     {

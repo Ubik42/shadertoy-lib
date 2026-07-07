@@ -76,15 +76,15 @@
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 34 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 31 |
-| 技术实现/几何生成/SDF_Raymarching | 30 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 33 |
+| 技术实现/几何生成/SDF_Raymarching | 29 |
+| 技术实现/渲染与材质/法线_阴影_AO | 28 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 27 |
-| 技术实现/渲染与材质/法线_阴影_AO | 27 |
 | 技术实现/运行能力/依赖外部媒体 | 21 |
 | 技术实现/程序信号/fBM_多层噪声 | 20 |
-| 技术实现/音视频与输入/纹理采样 | 19 |
-| 技术实现/渲染与材质/体积渲染 | 18 |
-| 技术实现/几何生成/高度场追踪 | 16 |
+| 技术实现/音视频与输入/纹理采样 | 20 |
+| 技术实现/渲染与材质/体积渲染 | 19 |
+| 技术实现/几何生成/高度场追踪 | 18 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 14 |
 | 技术实现/后处理/色调映射 | 13 |
 
@@ -1172,7 +1172,7 @@ doBackground() 同时服务天空、地面和水材质，可减少环境逻辑�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：2 / 核心，优先级 91
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_wind_waker_ocean_foam_pattern_deep）
-- 技术标签：风格化插画、海报、笔触与非真实感渲染、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：风格化插画、海报、笔触与非真实感渲染、2D 形状函数、mask 与抗锯齿、高度场追踪、纹理采样、抗锯齿、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1361,7 +1361,7 @@ hash 和 noise 是基础 2D value noise。map_octave 是水面波形的核心，
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：3 / 核心，优先级 90
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_underwater_terrain_caustics_godrays_deep）
-- 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Bloom_Glow
+- 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、高度场追踪、SDF_Raymarching、纹理采样、色调映射、fBM_多层噪声
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 
 **为什么读它**

@@ -8,68 +8,102 @@ source_url: https://www.shadertoy.com/view/MsXSRn
 local_folder: assets/love-top-1000/000130-MsXSRn-runes
 thumbnail: assets/love-top-1000/000130-MsXSRn-runes/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/MsXSRn-runes.md
+deep_status: reviewed_visual_and_code_procedural_rune_line_font_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：runes 主要归入 ui-text-game: 文字 / UI / 游戏。
+画面是一块斑驳金属或石板，上面刻着多行符文。符文不是发光 UI 字，而像浅浅凿进表面的划痕：线条有暗边和高光，背景有锈迹/污渍纹理，字符排列成行但字形随机变化，整体接近幻想场景里的碑文或魔法文字。
 
-原始标签包括：procedural, font, letters, runes。
+它的重点是程序符号生成。shader 没有字体图集，而是为每个字符格随机生成 4 条线段，强制线段端点贴到上下左右边界之一，再吸附到 2x3 网格。这样每个 rune 都像由少量直线构成的可读符号，而不是完全随机涂鸦。
 
-原始描述线索：This is just the rune generator from my "Solstice" shader. I tried my best to make the random numbers consistent across GPUs so I could pick seeds that look like actual letters, but something tells me it's only 90%ish.
+这个 shader 适合放在“程序字体与符号生成”章节。它说明如果目标不是标准字母，而是“像文字的符号系统”，可以用线段规则和随机种子生成无限多的伪字符。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+依赖输入：`iChannel1` 是背景/随机纹理，`iChannel0` 是噪声纹理。纹理既提供背景质感，也提供跨 GPU 尽量稳定的随机数来源。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+`ThickLine` 是基础笔画函数。它计算点 `uv` 到线段 `posA-posB` 的最近距离，并用 `radiusInv` 转成线宽遮罩：
 
-主要技术归类为：lighting-materials: lighting / material shading；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling。
+```glsl
+float dotTemp = clamp(dot(uv - posB, dirN), 0.0, dirLen);
+vec2 proj = dotTemp * dirN + posB;
+float d1 = distance(uv, proj);
+float finalGray = saturate(1.0 - d1 * radiusInv);
+```
 
-- GLSL 行数：87
-- GLSL 字节数：3642
-- 主要函数名：`Rune`, `ThickLine`, `mainImage`
+函数返回 `vec3(finalGray, derivative * finalGray)`。x 是线条灰度，yz 是到线段投影点的方向导数，后面用于制造刻痕光照。也就是说它不仅告诉你“哪里有线”，还保留了线边缘的局部方向。
 
-- bufferReads: 0
-- textureSamples: 4
-- loops: 1
-- noiseMentions: 3
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 3
+`Rune(vec2 uv, vec2 seed)` 每个字符画 4 条笔画。每条笔画从纹理中取两个随机端点：
 
-Pass 结构如下：
+```glsl
+vec2 posA = texture(iChannel1, floor(seed+0.5) / iChannelResolution[1].xy).xy;
+vec2 posB = texture(iChannel1, floor(seed+1.5) / iChannelResolution[1].xy).xy;
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 1:texture /media/a/95b90082f799f48677b4f206d856ad572f1d178c676269eac6347631d4447258.jpg<br>0:texture /media/a/3083c722c0c738cad0f468383167a0d246f91af2bfa373e9c5c094fb8c8413e0.png | - |
+为了让符文像字而不是杂线，代码做了三件约束：
+
+1. 把随机端点 `fract(pos*128)` 扩散到 0..1。
+2. 第 0/1/2/3 条线分别强制端点触碰下、右、左、上边界。
+3. 把端点吸附到 `2x3` 网格中心。
+
+```glsl
+if (i == 0) posA.y = 0.0;
+if (i == 1) posA.x = 0.999;
+if (i == 2) posA.x = 0.0;
+if (i == 3) posA.y = 0.999;
+posA = (floor(posA * snaps) + 0.5) / snaps;
+posB = (floor(posB * snaps) + 0.5) / snaps;
+```
+
+这套规则保证每个字符格大概率有上下左右的结构支撑，视觉上更像古文字。每条线调用 `ThickLine`，并保留灰度最高的那条线：
+
+```glsl
+if (tl.x > finalLine.x) finalLine = tl;
+```
+
+主函数里先采样背景纹理并平方做 gamma/对比调整。随后采样 `iChannel0` 噪声，让 uv 轻微扰动，使符文不那么机械。字符网格为 `uv*=16.0; uv.y*=0.8`，seed 是 `floor(uv)`。`mod(newSeed.y,2.0)` 会杀掉隔行符文，形成更有节奏的行距。
+
+最终刻痕感来自：
+
+```glsl
+finalColor = saturate(finalColor * (1.0 - pow(finalLine.x, 0.55)*0.97))
+           * (1.0 + saturate(-finalLine.z)*128.0);
+```
+
+`finalLine.x` 把笔画区域压暗，`finalLine.z` 的负方向被放大成高光，形成凹刻线条一侧亮、一侧暗的假法线效果。最后 `sqrt(finalColor)` 做输出 gamma。
 
 ## 重写简介
 
-runes 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 lighting / material shading、postprocess / screen filter、texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个程序符文生成 shader。它把屏幕划成字符格，每格根据纹理随机种子生成 4 条吸附到 2x3 网格的线段，并强制线段触碰字符盒四边之一，使随机符号仍然像文字。线段函数同时返回灰度和局部导数，最终用灰度压暗背景、用导数制造刻痕高光，形成刻在旧金属/石板上的符文行。
+
+在学习地图里，它是“伪文字系统”的好案例。它不需要完整字库，却能生成大量风格一致、看起来有语言感的符号。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 `ThickLine`。点到线段距离是所有笔画的基础。
+2. 再读返回值 yz。它不是普通颜色，而是刻痕方向信息。
+3. 再读 `Rune` 的 4 条笔画循环。每个字符由少量线段组成。
+4. 再读边界约束和 2x3 吸附。规则让随机线段变成“像字”的符号。
+5. 再读主函数的网格和隔行。排版节奏来自 `floor(uv)` 和 `mod(row,2)`。
+6. 最后读刻痕着色。压暗加单侧高光形成凹刻材质。
+
+练习时可以把笔画数量从 4 改成 2 或 6，观察符号复杂度；把 `snaps` 改成 3x5，做更细的字形；也可以关闭导数高光，只看普通黑线和刻痕线的质感差别。
 
 ## 可复用技巧
 
-- 把最终调色、暗角、bloom、gamma 等放在末端 pass。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 伪文字可以用随机线段加端点约束生成。
+- 端点吸附到小网格，可以让随机符号更像人造字形。
+- 线段函数返回导数，能直接用于凹刻/浮雕光照。
+- 隔行显示可以让密集符号墙更有排版呼吸。
+- 使用纹理随机数能减少不同 GPU 对 hash 的差异。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000130-MsXSRn-runes/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/MsXSRn-runes.md`
-- Local folder: `assets/love-top-1000/000130-MsXSRn-runes`
-- Thumbnail: `assets/love-top-1000/000130-MsXSRn-runes/thumbnail.jpg`
+- 符文没有真实语义，只是视觉伪文字。
+- 随机数依赖纹理采样，作者也提示跨 GPU 稳定性不是绝对保证。
+- 字形只由直线段构成，不适合曲线书法或复杂字体。
+- 凹刻效果是 2D 着色假象，没有真实几何位移。

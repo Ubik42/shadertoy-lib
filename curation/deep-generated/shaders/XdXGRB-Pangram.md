@@ -8,68 +8,112 @@ source_url: https://www.shadertoy.com/view/XdXGRB
 local_folder: assets/love-top-1000/000122-XdXGRB-Pangram
 thumbnail: assets/love-top-1000/000122-XdXGRB-Pangram/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/XdXGRB-Pangram.md
+deep_status: reviewed_visual_and_code_procedural_segment_font_pangram_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Pangram 主要归入 ui-text-game: 文字 / UI / 游戏。
+画面是黑绿 CRT 风格的发光文字：“a quick brown / fox jumps over / the lazy dog...” 三行显示在屏幕中央。字母是分段线条字体，带青绿色 glow、水平扫描线、暗角和轻微波动。动态上文字像被打字机逐步点亮，还有一个移动 caret/时间门控控制笔画出现。
 
-原始标签包括：2d, text, font, alphabet, pangram。
+这是一个纯程序文本 shader，没有字体图集。每个字母由若干 3x7 网格点之间的线段构成，源码用宏定义 `A(p)`、`B(p)` 等逐个画字母，再通过 caret 位置排版出 pangram。它很适合学习“怎样在没有纹理的情况下画可读英文字符”。
 
-原始描述线索：Some text display code I took from Sandbox, thanks Dan! I've edited some of the letters and removed repeated line segments, and added a moving caret. I was going to do more phrases, but it ran out of memory.
+这个 shader 适合放在“程序线段字体与排版”章节。和 `runes` 相比，它不是伪文字，而是明确编码了 A-Z 字母；和字体图集方案相比，它更可控，但源码也更长、更手工。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+它没有外部媒体依赖。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+字母基于 3 列 x 7 行的点阵网格。源码先把一批网格点命名为 `A_`、`B_`、`C_`、`G_`、`H_` 等：
 
-主要技术归类为：basic-fragment-shader: 基础片元着色。
+```glsl
+#define A_ vec2(0.,0.)
+#define B_ vec2(1.,0.)
+#define C_ vec2(2.,0.)
+...
+#define U_ vec2(2.0,6.)
+```
 
-- GLSL 行数：188
-- GLSL 字节数：6735
-- 主要函数名：`_`, `grid`, `mainImage`, `minimum_distance`, `newline`, `r`, `t`, `textColor`
+`grid(vec2 letterspace)` 把这些网格点映射到字母局部空间。字母笔画由 `t(from,to,p)` 画线段，实际距离计算在 `minimum_distance` 和 `textColor` 中。
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 0
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+`minimum_distance(vec2 v, vec2 w, vec2 p)` 是标准点到线段距离。它先把点投影到线段所在直线，再 clamp 到线段范围内，最后返回距离。`textColor` 用距离生成两层墨迹：
 
-Pass 结构如下：
+```glsl
+inkNess += smoothstep(0., 1., 1.- 14.*(nearLine - STROKEWIDTH));
+inkNess += smoothstep(0., 2.5, 1.- (nearLine + 5.*STROKEWIDTH));
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | - | 0:4dfGRr |
+第一层是较实的笔画，第二层是更宽的 glow。这样线段字体天然带发光边。
+
+每个字母是宏。例如 `A(p)` 由五条线段组成，画完后 `caret.x += 1.0`，让后续字母向右移动：
+
+```glsl
+#define A(p) t(G_,I_,p) + t(I_,O_,p) + t(O_,M_,p) + t(M_,J_,p) + t(J_,L_,p); caret.x += 1.0;
+```
+
+这种写法很手工，但好处是每个字母的结构清晰。`_( )` 用于空格，`newline()` 把 caret 重置到行首并向下移动。
+
+`r()` 根据当前 `coord`、分辨率和 caret 位置计算当前字母的局部坐标：
+
+```glsl
+vec2 pos = coord.xy/iResolution.xy;
+pos.y -= caret.y;
+pos.x -= font_spacing*caret.x;
+return pos;
+```
+
+主函数每一帧都从 `caret_origin` 开始，按顺序调用字母宏：
+
+```glsl
+d += A(r()); _();
+d += Q(r()); d += U(r()); d += I(r()); ...
+newline();
+...
+```
+
+因此这不是字符串解析器，而是手工排版的函数调用序列。
+
+打字动画来自全局 `count` 和 `gtime`。每调用一次 `t`，`count++`；如果当前笔画编号大于 `gtime*20.0`，就返回 0：
+
+```glsl
+count++;
+if (count > gtime*20.0) return 0.0;
+```
+
+这意味着时间越往后，越多笔画被允许显示。`time=mod(iTime,11.0)` 让整段文字循环出现。
+
+最终 `d` 被横向 sin 调制，再加到背景绿色上。暗角由 `xy.x*xy.y*(1-xy.x)*(1-xy.y)` 形成，背景里还有随 y 和时间变化的条纹，制造 CRT 扫描线和屏幕不均匀感。
 
 ## 重写简介
 
-Pangram 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 基础片元着色。它基本依靠 GLSL 程序生成画面，没有检测到非 buffer 的外部媒体依赖。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个无纹理的程序线段字体 shader。它用 3x7 网格点定义字母骨架，用点到线段距离生成笔画和 glow，通过宏为 A-Z 编码字母，通过 caret 位置手工排版 pangram，并用笔画计数加时间门控实现打字式出现。最后叠加绿色背景、扫描线和暗角，形成 CRT 文本显示效果。
+
+在学习地图里，它是“想在 shader 里直接写可读文字时”的基础案例。它展示了程序字体最核心的三件事：字母骨架、局部坐标排版、距离场笔画。
+
+## 教学拆解
+
+建议按六步读：
+
+1. 先读 3x7 网格点定义。所有字母都由这些点连线。
+2. 再读 `minimum_distance`。点到线段距离是笔画 SDF 的基础。
+3. 再读 `textColor`。实线和 glow 来自两层 smoothstep。
+4. 再读字母宏。每个宏画若干线段并推进 caret。
+5. 再读 `r()`、`_()`、`newline()`。它们构成最小排版系统。
+6. 最后读 `count/gtime` 和 CRT 调色。它们负责打字动画和屏幕风格。
+
+练习时可以先新增一个符号或数字宏，理解字母编码成本；再关闭 glow 层，观察可读性变化；最后把 `gtime` 门控改为按字符而不是按笔画显示，做更像打字机的效果。
 
 ## 可复用技巧
 
-- 保留源码中的主要函数结构，后续人工复查时再提炼可复用模式。
+- 程序文字可以用网格点加线段距离实现，不依赖字体贴图。
+- 字母宏虽然手工，但非常直观，适合小文本和 demo 标题。
+- caret 变量可以构成最小排版系统：字母、空格、换行。
+- 用笔画计数做时间门控，可以实现逐笔出现动画。
+- 线段字体配合 glow、扫描线和暗角，很容易形成 CRT 风格。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000122-XdXGRB-Pangram/thumbnail.jpg
-- no external media dependency detected
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/XdXGRB-Pangram.md`
-- Local folder: `assets/love-top-1000/000122-XdXGRB-Pangram`
-- Thumbnail: `assets/love-top-1000/000122-XdXGRB-Pangram/thumbnail.jpg`
+- 没有通用字符串解析，文本需要在源码里手工调用字母宏。
+- 字体只覆盖当前定义的拉丁字母和少量符号，扩展成本高。
+- 宏里修改 `caret`，可读性和调试性都不如数据驱动字库。
+- 字形是分段线条，难以表现曲线字体或多语言字符集。

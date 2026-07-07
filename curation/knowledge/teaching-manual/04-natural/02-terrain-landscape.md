@@ -75,7 +75,7 @@
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 31 |
 | 技术实现/几何生成/SDF_Raymarching | 30 |
-| 技术实现/渲染与材质/法线_阴影_AO | 29 |
+| 技术实现/渲染与材质/法线_阴影_AO | 30 |
 | 技术实现/音视频与输入/纹理采样 | 29 |
 | 技术实现/运行能力/依赖外部媒体 | 27 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 25 |
@@ -83,7 +83,7 @@
 | 技术实现/几何生成/高度场追踪 | 20 |
 | 技术实现/状态与模拟/多 Pass 管线 | 17 |
 | 技术实现/程序信号/fBM_多层噪声 | 15 |
-| 技术实现/程序信号/Hash_随机 | 12 |
+| 技术实现/后处理/色调映射 | 11 |
 | 技术实现/后处理/Blur_Gaussian_Bokeh | 11 |
 
 ## 技术簇与合并阅读
@@ -1258,7 +1258,7 @@ Terrain Tubes 是一个程序化自然地形或植被场景。代码结构属于
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：2 / 核心，优先级 89
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_foggy_mountains_noise_raycast_deep）
-- 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、高度场追踪：海面、地形与单值表面、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、鼠标、音乐 FFT、纹理采样
+- 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、高度场追踪：海面、地形与单值表面、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、鼠标、纹理采样、色调映射
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1296,7 +1296,7 @@ noise(vec3 x) 用 2D 纹理模拟 3D noise。它把 z 方向乘 64，取相邻�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：3 / 核心，优先级 89
 - 整理质量：已深读，可直接学习（reviewed_visual_and_code_2d_forest_moon_fog_deep）
-- 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、视频输入、Blur_Gaussian_Bokeh
+- 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、fBM_多层噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**

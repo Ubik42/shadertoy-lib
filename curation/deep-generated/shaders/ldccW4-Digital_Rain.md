@@ -8,67 +8,98 @@ source_url: https://www.shadertoy.com/view/ldccW4
 local_folder: assets/love-top-1000/000121-ldccW4-Digital_Rain
 thumbnail: assets/love-top-1000/000121-ldccW4-Digital_Rain/thumbnail.jpg
 render_sample:
-deep_status: structured_draft_from_generated_card
-draft_source: curation/generated/shaders/ldccW4-Digital_Rain.md
+deep_status: reviewed_visual_and_code_matrix_font_atlas_rain_deep
+draft_source: manual_code_visual_review
 ```
 
 ## 视觉判断
 
-初步视觉判断：Digital Rain 主要归入 ui-text-game: 文字 / UI / 游戏。
+画面是典型 Matrix digital rain：黑底上大量绿色字符纵向下落，部分字符更亮，远处暗列形成背景，近处亮字符像雨滴头部。整体没有复杂后处理，但通过列速度差、亮度衰减和随机字符选择，已经能形成非常清楚的数字雨效果。
 
-原始标签包括：rain, matrix。
+这个 shader 极短，适合教学。它把数字雨拆成两个函数：`text` 决定“当前像素是不是某个字符的笔画”，`rain` 决定“这一列在当前时间的绿色亮度”。最后两者相乘，字体图集提供形状，列亮度函数提供下落和尾迹。
 
-原始描述线索：Quite happy with this one :)
+它适合放在“字符雨与字体图集”章节。和 `Decodering` 相比，它没有透视数据墙，而是更纯粹地展示如何按列组织字符、速度和亮度衰减。
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+依赖输入：`iChannel0` 是字体图集；`iChannel1` 是随机/噪声纹理，用于为字符格选择随机字形。
 
 ## 代码理解
 
-代码结构初判为 single image pass，复杂度为 low。
+`text(vec2 fragCoord)` 先把屏幕像素划成 16x16 的字符格：
 
-主要技术归类为：texture-sampling: texture / media sampling。
+```glsl
+vec2 uv = mod(fragCoord.xy, 16.) * .0625;
+vec2 block = fragCoord*.0625 - uv;
+```
 
-- GLSL 行数：30
-- GLSL 字节数：925
-- 主要函数名：`mainImage`, `rain`, `text`
+`uv` 是当前像素在字符格内部的 0..1 坐标，`block` 是格子位置。`uv = uv*.8+.1` 会把字符放大一点并留出边距，让每个字符不完全贴满格子。
 
-- bufferReads: 0
-- textureSamples: 2
-- loops: 0
-- noiseMentions: 0
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 0
-- derivativeMentions: 0
+字符随机选择来自 `iChannel1`：
 
-Pass 结构如下：
+```glsl
+uv += floor(texture(iChannel1, block/iChannelResolution[1].xy + iTime*.002).xy * 16.);
+uv *= .0625;
+uv.x = -uv.x;
+return texture(iChannel0, uv).r;
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 1:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png<br>0:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b9097488b31560.png | 0:4dfGRr |
+随机纹理输出的 xy 被乘 16 再 floor，得到字体图集中某个 16x16 tile 的坐标。加到格内 uv 后再乘 `.0625`，就变成图集采样坐标。`uv.x=-uv.x` 用来水平翻转字形，匹配图集朝向或营造镜像字符感。
+
+`rain(vec2 fragCoord)` 只关心列。先把 x 锁到 16 像素列宽：
+
+```glsl
+fragCoord.x -= mod(fragCoord.x, 16.);
+```
+
+每列的相位和速度都来自 x 的 sin/cos：
+
+```glsl
+float offset = sin(fragCoord.x*15.);
+float speed = cos(fragCoord.x*3.)*.3+.7;
+float y = fract(fragCoord.y/iResolution.y + iTime*speed + offset);
+```
+
+`y` 是这一列当前像素在下落周期中的位置。颜色为：
+
+```glsl
+return vec3(.1,1,.35) / (y*20.);
+```
+
+当 `y` 很小，亮度很高，形成雨滴头部；随着 y 增大，亮度按反比衰减，形成尾迹。最终：
+
+```glsl
+fragColor = vec4(text(fragCoord)*rain(fragCoord),1.0);
+```
+
+字符笔画遮罩乘绿色列亮度，就得到数字雨。
 
 ## 重写简介
 
-Digital Rain 是一个文字、UI 或交互游戏类 shader。代码结构属于 single image pass，主要技术线索包括 texture / media sampling。它还会采样 texture 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+一个最小 Matrix 数字雨 shader。它用 16 像素网格采样字体图集，每个字符格从噪声纹理中选择随机字形；同时按列计算独立速度、相位和纵向亮度衰减。字体遮罩与绿色雨列亮度相乘，形成黑底上不断下落的字符雨。
+
+在学习地图里，它是“文本图集 + 列动画”的入门案例。读懂这份代码后，学习者可以把同样结构扩展到更复杂的字符雨：亮头、尾迹、列深度、随机闪烁、颜色分层和后处理 glow。
+
+## 教学拆解
+
+建议按四步读：
+
+1. 先读 `text` 里的 16 像素格。字符显示就是格内 uv 加图集 tile 偏移。
+2. 再读随机纹理。它为每个 block 提供稳定但随时间慢变的字符 id。
+3. 再读 `rain`。列相位、列速度和 `1/y` 亮度衰减制造下落。
+4. 最后读乘法合成。字符形状和雨列亮度是两个独立控制层。
+
+练习时可以把字符格从 16 改成 12 或 24，观察密度；把 `1/(y*20)` 改成 `exp(-y*8)`，比较尾迹；也可以给不同列加入深度权重，让背景列更暗。
 
 ## 可复用技巧
 
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- 数字雨可以拆成“字体遮罩”和“列亮度函数”。
+- 用噪声纹理选择字体 tile，比手写字符生成更短。
+- 每列独立速度和相位能快速避免同步感。
+- 反比亮度衰减能做出亮头和尾巴。
+- 先锁定 x 到列宽，再计算动画，是列式 UI 效果的常见模式。
 
 ## 局限
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000121-ldccW4-Digital_Rain/thumbnail.jpg
-
-## 后续复查重点
-
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
-
-## 结构化初稿来源
-
-- Generated card: `curation/generated/shaders/ldccW4-Digital_Rain.md`
-- Local folder: `assets/love-top-1000/000121-ldccW4-Digital_Rain`
-- Thumbnail: `assets/love-top-1000/000121-ldccW4-Digital_Rain/thumbnail.jpg`
+- 字符完全依赖字体图集和随机纹理。
+- 没有多层景深、模糊、bloom 或屏幕后处理。
+- 亮度函数在 `y` 接近 0 时可能非常亮，依赖显示范围裁剪。
+- 字符内容随机，不表达真实文本。
