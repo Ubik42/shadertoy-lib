@@ -67,7 +67,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 54，二次审计候选 16
+- 整理质量：初次深读 58，二次复查 55，二次审计候选 16
 
 高频辅助技术：
 
@@ -1091,7 +1091,7 @@ getHeartPosition 使用经典 heart curve 参数方程生成心形点。getSegme
 - 深读：[doc](../../../deep-generated/shaders/flt3zl-Glowing_Offset_Triangles.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_glowing_offset_triangles）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_glowing_offset_triangles）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、火焰、极光、闪电、等离子与能量线、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、纹理采样、Bloom_Glow、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

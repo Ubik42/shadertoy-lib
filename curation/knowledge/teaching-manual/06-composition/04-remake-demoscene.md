@@ -60,7 +60,7 @@
 - 难度范围：4-5
 - 角色结构：封顶 9，参考 3
 - 预览能力：完整可预览 10，媒体缺失 1，视觉可预览 1
-- 整理质量：初次深读 12，二次复查 11，二次审计候选 11
+- 整理质量：初次深读 12，二次复查 12，二次审计候选 11
 
 高频辅助技术：
 
@@ -538,7 +538,7 @@ intro 类 shader 应把视觉、logo 和声音一起分析，而不是只看静�
 - 深读：[doc](../../../deep-generated/shaders/ftGSDV-The_Exorcist.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：4 / 参考，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cineshader_poster_sdf_spotlight_silhouette_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cineshader_poster_sdf_spotlight_silhouette_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、2D SDF 图形、色调映射、分形_空间折叠、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

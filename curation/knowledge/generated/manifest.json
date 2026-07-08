@@ -422,7 +422,7 @@
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 782
+        "count": 783
       },
       {
         "id": "procedural-noise",
@@ -447,7 +447,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 774
+        "count": 775
       },
       {
         "id": "path-tracing",
@@ -487,7 +487,7 @@
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 387
+        "count": 388
       },
       {
         "id": "texture-media",

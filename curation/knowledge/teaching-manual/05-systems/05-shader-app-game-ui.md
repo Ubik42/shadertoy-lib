@@ -70,7 +70,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：初次深读 59，二次复查 50，二次审计候选 41
+- 整理质量：初次深读 59，二次复查 51，二次审计候选 41
 
 高频辅助技术：
 
@@ -1546,7 +1546,7 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 - 深读：[doc](../../../deep-generated/shaders/dsGXDt-Easy_Text_in_Shaders.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 教程，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_macro_text_framework_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_macro_text_framework_deep）
 - 技术标签：纹理、Cubemap、视频与外部媒体、读 ShaderToy 工程、拆函数与调试、纹理采样、可完整预览、依赖外部媒体
 - Pass/Input：pass common 1，image 1；input texture 1；预览 完整可预览
 

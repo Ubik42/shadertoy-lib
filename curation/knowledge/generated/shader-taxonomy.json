@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T08:15:07.691Z",
+  "generated_at": "2026-07-08T08:17:44.027Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -77972,6 +77972,7 @@
           "simulation-fluid",
           "patterns-geometry",
           "space-energy",
+          "interaction-game-ui",
           "texture-media",
           "visual-composition"
         ],
@@ -80667,6 +80668,7 @@
           "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
+          "lighting-materials",
           "postprocessing",
           "patterns-geometry",
           "texture-media"
@@ -81610,6 +81612,7 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "raymarching-sdf",
           "procedural-noise",
           "fractal-folding",
           "volumetric-clouds",

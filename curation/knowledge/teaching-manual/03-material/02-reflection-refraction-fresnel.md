@@ -67,7 +67,7 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：初次深读 40，二次复查 36，二次审计候选 30
+- 整理质量：初次深读 40，二次复查 37，二次审计候选 30
 
 高频辅助技术：
 
@@ -1127,7 +1127,7 @@ Rain Screen 可作为“背景纹理折射类雨窗”的最小实现。复刻�
 - 深读：[doc](../../../deep-generated/shaders/flcSW2-simple_refraction_test.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：3 / 教程，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_sdf_refraction_internal_march_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sdf_refraction_internal_march_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、2D SDF 图形、Cubemap、色散_RGB Shift、色调映射
 - Pass/Input：pass image 1；input cubemap 1；预览 完整可预览
 

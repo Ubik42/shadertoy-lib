@@ -107,3 +107,23 @@ Bim Boom Bam 是一个程序爆炸 atlas generator。它把屏幕分成多个 ce
 - atlas cell 的边界和分辨率会影响资产可用性，实际导出仍需要 alpha/packing 流程。
 - 火焰与烟雾混合是艺术近似，没有热力、流体或光照模拟。
 - 依赖外部纹理调制，替换资源后边缘和背景观感会变化。
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“VFX sprite atlas 生成 / 2D 爆炸 impostor”这一类。它不是实时 3D 爆炸，而是把 shader 当作资产生成器：一个屏幕上并排预览多个生命周期不同的爆炸贴片，方便后续导出成 sprite sheet。
+
+### 源码确认
+
+主函数先采 `iChannel0` 得到 `blu`，再用 `floor(uv)` 生成每个 atlas cell 的 hash id，随后 `uv = fract(uv) - .5` 回到单格局部坐标。`timeline = iTime/3. + id` 让不同 cell 的动画阶段错开，`anim.x` 负责生命周期内进度，`anim.y` 让不同周期采样不同噪声切片。
+
+噪声核心是 `gyroid(p) = dot(cos(p), sin(p.yzx))` 和 8 层 `fbm`。格子里的 2D 坐标被构造成 `ray = normalize(vec3(uv, .01 + scale))`，再沿 z 加上 speed、周期和 id，借 3D 噪声制造体积错觉。`growth`、`fade`、`burn`、`speed` 分别控制膨胀、消散、燃烧转烟和噪声推进。最终 `radius = .3 * noise * growth`，`smoothstep` 形成被噪声打碎的圆形 alpha-like 边界。
+
+### 和相邻案例的区别
+
+它和 `Anatomy of an explosion` 的区别是后者沿射线积分球形体积，这里是 2D sprite impostor；和普通火焰噪声不同，它强调 atlas cell、生命周期错位和资产导出思维。它适合游戏 VFX 学习，不适合需要任意视角穿行的爆炸体积。
+
+### 学习建议
+
+读它时先把 cell 分格和 `timeline` 弄清楚，再读 gyroid fbm。要改成实际资产流程，下一步应补 alpha 输出、padding、安全裁边和导出脚本；shader 本身已经给出了阶段化爆炸形态的核心生成逻辑。

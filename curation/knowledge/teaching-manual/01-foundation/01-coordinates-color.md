@@ -60,7 +60,7 @@
 - 难度范围：1-2
 - 角色结构：教程 7，案例 1，参考 1
 - 预览能力：完整可预览 9
-- 整理质量：初次深读 9，二次复查 8，二次审计候选 3
+- 整理质量：初次深读 9，二次复查 9，二次审计候选 3
 
 高频辅助技术：
 
@@ -413,7 +413,7 @@ polarMap 把屏幕 uv 转成以中心为轴的极坐标，并用鼠标控制内�
 - 深读：[doc](../../../deep-generated/shaders/lX2GDR-Glossy_Gradients.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 坐标系统、时间驱动与调色
 - 难度与角色：1 / 案例，优先级 82
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_iterative_cosine_glossy_gradient_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_iterative_cosine_glossy_gradient_deep）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、色调映射、Value_Perlin_Simplex 噪声、法线_阴影_AO、反射_折射_Fresnel、可完整预览、反馈 Buffer
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

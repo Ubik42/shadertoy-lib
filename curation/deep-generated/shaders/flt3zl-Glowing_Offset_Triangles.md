@@ -60,3 +60,23 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/flt3zl-Glowing_Offset_Triangles.md`
 - Local folder: `assets/love-top-1000/000115-flt3zl-Glowing_Offset_Triangles`
 - Thumbnail: `assets/love-top-1000/000115-flt3zl-Glowing_Offset_Triangles/thumbnail.jpg`
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“程序三角镶嵌 / 发光裂缝图案”这一类。它不是体积发光，也不是真实机械板件，而是用 2D 三角 SDF、cell 随机、局部开合和伪光照做出黑色板块中透出橙粉能量的视觉。
+
+### 源码确认
+
+源码启用了 `GLOW`、`OUTER_FACE_DECO`、`OFFSET_TRIS` 和 `ANIMATE`，`TEXTURE` 默认关闭。`blocks(q)` 先通过 `skewXY` 把坐标变到偏斜网格，再把每个矩形 cell 拆成两个三角形。`OFFSET_TRIS` 分支用 `hash22B` 对四个顶点做小偏移，打破规则网格。每个三角形存入 `triS`，包含顶点、局部坐标、距离、id 和 triID。
+
+`mainImage` 取得当前三角 cell 后，用 `inCentRad` 得到内心，并围绕三条边生成三个 wedge 小三角。每个 wedge 的开合由 triangle id、边 id、hash 和时间控制；开合时中心点向对边方向偏移，边缘再生成 shifted triangle 作为伪厚度。裂缝 glow 则基于 `triCell`、`triEdge` 和 smoothstep 叠到暗板块上。
+
+### 和相邻案例的区别
+
+它和普通 Truchet/镶嵌图案的区别在于“局部开合”带来的机械感；和 3D SDF 装甲不同，它没有真实厚几何，靠 2D 边界、法线近似和高光塑造体积错觉。它适合学习 2D 程序图案如何通过局部运动变成 VFX。
+
+### 学习建议
+
+读它时先关闭动画想象成静态三角网格，再理解 `blocks` 如何返回最近三角；最后看三条边 wedge 的开合逻辑。宏很多，阅读前先确认当前启用的定义，否则会把未启用纹理分支误判为核心效果。

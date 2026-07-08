@@ -60,3 +60,23 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/fdyfDm-Night_s_Backbone.md`
 - Local folder: `assets/love-top-1000/000120-fdyfDm-Night_s_Backbone`
 - Thumbnail: `assets/love-top-1000/000120-fdyfDm-Night_s_Backbone/thumbnail.jpg`
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“程序银河 / Kaliset 星点与 fbm 尘埃带”这一类。它不是物理星系模拟，而是把小尺度折叠分形星点和大尺度屏幕空间银河盘面组合起来，形成一张可随机换种子的银河图。
+
+### 源码确认
+
+源码用 `period = 15.` 和 `fxrand = floor(iTime/period) + iDate.z` 生成分段随机种子，再派生 `hash1` 到 `hash12` 控制银河方向、旋转、色相和分形参数。`render(dir)` 中先调整 `dir`，再做 15 层累积；每层把点做 `mod`、`abs` 折叠，并在内层 Kaliset 迭代里执行 `p = abs(p)/dot(p,p) - ...`。迭代变化量被累加为亮度源，形成细密星点和亮带。
+
+银河尘埃来自 `fbm(dir.xy * 15.)`，叠到 `uvd` 控制的盘面遮罩上。后段再加入中心核光、横向亮带、灰度混合和粉紫调色。`mainImage` 的鼠标逻辑不是移动三维相机，而是围绕鼠标点重映射 `uv`，得到望远镜式局部放大。
+
+### 和相邻案例的区别
+
+它和体积云/星云 raymarch 不同，没有沿射线积分真实介质；更多是屏幕方向场上的分形密度合成。它适合学习“怎样用分形细节做星点，用 fbm 做大尺度尘埃”，但不适合当作天文尺度或物理散射模型。
+
+### 学习建议
+
+读它时先固定 `fxrand`，避免日期和时间段改变构图；再分别关闭 Kaliset 星点和 fbm 尘埃，看两层各自贡献。复用时可以抽出“周期换种子”和“鼠标局部缩放”两段，它们对生成器和浏览器预览很有价值。
