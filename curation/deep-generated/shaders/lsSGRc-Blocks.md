@@ -55,6 +55,14 @@ Pass 结构如下：
 - 把 `voronoi` 的多输出结构整理成程序纹理技巧卡。
 - 前端如果提供变体实验，应使用自写版本和自有纹理。
 
+## 二次复查记录
+
+这条适合放入“Voronoi 输出不只是距离”的课程节点，也同样需要 restricted 标记。它的 `voronoi(x, out resUV, out resOcc)` 并不只返回最近 cell 距离，而是同时输出局部 uv、cell id/随机值、边界相关距离和遮蔽差值。后续颜色、纹理方向、格内图案、wireframe 边线和伪 AO 都来自这些副产品，所以它比“画一个 Voronoi 图案”的样本更有教学价值。
+
+实现细节上，`voronoi` 遍历 5x5 邻域，用 `hash2` 得到 seed 偏移；`ANIMATE` 让 seed 随时间摆动；主函数用 `ANTIALIAS 2` 做 2x2 子采样，降低硬边闪烁。边线不是几何线，而是对 `c.z` 做邻域有限差分后得到的 wireframe 信号。`FULL_PROCEDURAL` 分支说明纹理可以替换为噪声程序纹理，默认版本则用外部纹理给每个 cell 增加表面细节。
+
+它的独特亮点是把二维 Voronoi 做成“有高度感的积木/城市块”。学习时应关注“多输出 Voronoi -> 局部坐标纹理 -> 边线差分 -> 伪光照”的链路，而不是把它误认成 3D 体素或真实建筑。受源码限制，前端若要做可编辑实验，应使用自写 Voronoi 和自有纹理；这条在知识库中承担机制解释和阅读参考角色。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/lsSGRc-Blocks.md`

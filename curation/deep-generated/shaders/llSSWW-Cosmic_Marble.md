@@ -53,6 +53,14 @@ Pass 结构如下：
 - 尝试加入 Beer-Lambert 吸收，让厚处更深色。
 - 与 `Liquid in glass`、quartic refractive surface 等透明材质条目建立交叉引用。
 
+## 二次复查记录
+
+这条应和 `Cloudy crystal`、`Crystal Drops` 一起放在透明材质专题，但它的教学重点更简单：外壳 SDF 和内部 SDF 分开管理。`map` 定义被噪声扰动的外层 marble blob，并用 `smin` 融合两个小凸起；`map2` 定义折射后能看到的内部小球与附着结构。命中外壳后，`renderColor` 用外壳法线调用 `refract(rd, normal, 0.85)`，再把折射射线交给 `renderRayMarch2` 进入内部世界。
+
+这种结构非常适合教“透明物体里面到底怎么放东西”。很多初学者会把玻璃材质理解成一个 alpha 混合球，但这里展示的是：外壳负责轮廓、法线、rim、阴影和 AO；内部结构负责折射后的可见内容；两者可以是完全不同的距离场。外层的扰动法线和噪声让 marble 不像标准球，内部小球则让折射方向变化变得可见。
+
+它的边界也清楚：折射只做一次，没有真实多次反弹、吸收、焦散或能量守恒；噪声直接扰动距离场会产生艺术化形变。作为教学样本，它比复杂晶体更易读，适合安排在“第一次做透明外壳包内部物体”的章节，再引出 Beer-Lambert、Fresnel 和多次折射等高级内容。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/llSSWW-Cosmic_Marble.md`

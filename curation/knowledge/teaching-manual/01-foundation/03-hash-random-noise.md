@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #671 3D Cellular Tiling / 用可重复 cellular tile 伪造 3D Vorono... | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | 3D Cellular Tiling 是一个用可重复 cellular tile 伪造 3D Voronoi 表面的 raymarched 通道场景。它不跑标准 3D Voronoi，而是在 tile 内摆少量球形 blob 得到可重复细… | [doc](../../../deep-generated/shaders/ld3Szs-3D_Cellular_Tiling.md) |
 | #826 Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code_3d_noise_flythrough_cc_by_nc_sa_deep） | 一个三维噪声等值面飞行 raymarch shader。它用三层 fbm 构造 blob 状隐式表面，用正弦路径构造弯曲 tunnel，并通过 smooth max 把噪声表面与隧道空间平滑结合；相机沿路径飞行，命中后用差分法线、AO、软… | [doc](../../../deep-generated/shaders/4ddXW4-Noise_3D_Fly_Through.md) |
 | #944 Snowy / 纯程序 2D 雪景 shader | 已深读，建议二次审计（reviewed_visual_and_code_worley_snow_slope_moon_deep） | 一个纯程序 2D 雪景 shader。它用距离场圆形光斑制造虚化月亮，用斜线 mask 加 simplex fbm 做雪坡，用五组 Worley/cellular 点状层生成不同尺度和速度的飘雪；最后把雪坡、光源和雪粒直接加成成冷蓝白色调… | [doc](../../../deep-generated/shaders/4dl3R4-Snowy.md) |
 
@@ -68,7 +67,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：初次深读 46，二次复查 35，二次审计候选 28
+- 整理质量：初次深读 46，二次复查 37，二次审计候选 28
 
 高频辅助技术：
 
@@ -1244,7 +1243,7 @@ Infinite zoom 可理解为多层 fBm：频率随时间放大，振幅反向衰�
 - 深读：[doc](../../../deep-generated/shaders/ld3Szs-3D_Cellular_Tiling.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_texture_input）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_texture_input）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、半透明、次表面散射与有机材质、曲线_线段距离、SDF_Raymarching、纹理采样、抗锯齿、Domain Warping
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1434,7 +1433,7 @@ Curl noise 纹理流动 shader。它用 simplex noise 构造势函数，通过�
 - 深读：[doc](../../../deep-generated/shaders/lsSGRc-Blocks.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_voronoi_blocks_iq_restricted）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_voronoi_blocks_iq_restricted）
 - 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、体素_网格遍历、纹理采样、抗锯齿、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

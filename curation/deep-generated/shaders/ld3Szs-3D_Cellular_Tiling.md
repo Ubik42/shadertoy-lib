@@ -78,6 +78,14 @@ Pass 结构如下：
 - 录制 fly-through，确认重复 tile 在运动中是否明显穿帮。
 - 可与真正 Voronoi 样本并列，作为“低成本替代”案例。
 
+## 二次复查记录
+
+这条应放在“低成本程序纹理替代昂贵 Voronoi”的章节。源码名字叫 3D Cellular Tiling，但它真正的学习点是不用标准 3D Voronoi 搜索也能得到相似的细胞/泡状表面。`cellTile` 在单位 tile 中摆少量球形 blob，用 min/darken 组合出可重复 cellular layer；`cellTile2` 则提供更细密版本给 bump 使用。这样几何层和细节层分工明确：`map` 用轻量版本影响通道表面，`doBumpMap` 用高密度版本提供近景细节。
+
+场景主体其实很克制。`path(z)` 让通道沿 z 弯曲，`rot2(p.z/12.)` 给空间一点扭转，`2 - abs(p.y)` 形成上下双平面洞穴，再叠加 sinusoidal layer 和 cellular layer。真正让画面显得厚的是材质与空气：`thickness` 反向沿法线采样距离场，近似有机材质的透光/SSS；`getMist` 用 4 层三角噪声沿 ray 积累雾气；tri-planar 纹理、Fresnel、curve 和 AO 共同把一个简单通道变成矿物/生物洞穴。
+
+它和标准 Voronoi 教学样本的区别在于目标不同：标准 Voronoi 追求距离定义准确，这条追求“看起来像 cellular，而且足够快”。教学手册里应把它标为“近似纹理工程”，特别适合 AI 生成洞穴、皮肤、菌丝、蜂窝矿物等有机表面时参考。局限是重复 tile 在大尺度 fly-through 中可能露馅，且不是精确 cellular distance，不能拿来做需要严格最近点关系的算法。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/ld3Szs-3D_Cellular_Tiling.md`

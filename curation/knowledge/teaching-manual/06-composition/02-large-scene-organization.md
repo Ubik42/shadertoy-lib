@@ -59,7 +59,6 @@
 | #830 Wonderland / 单 pass SDF 童话 diorama | 已深读，建议二次审计（reviewed_visual_and_code_wonderland_sdf_diorama） | 一个单 pass SDF 童话 diorama。它用大量对象级 SDF 函数搭建 Alice/Wonderland 场景，通过 portal plane 在前景世界和传送门世界之间切换，并用 bounding-box bitmask、材质… | [doc](../../../deep-generated/shaders/W3fBR7-Wonderland.md) |
 | #757 Alien Space Jockey / 单 pass 高复杂度 SDF 电影场景 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_alien_scene_restricted） | 一个单 pass 高复杂度 SDF 电影场景。它用大量基础距离体组合出 Alien 风格驾驶舱、座椅和机械管线，通过 bounding early return 控制成本，再用雾、AO、shadow、SSS 近似、颗粒和相机动画塑造暗色科… | [doc](../../../deep-generated/shaders/mdB3Rh-Alien_Space_Jockey.md) |
 | #879 Space Race / 大型单 pass 太空赛车 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code_raymarch_vehicle） | 一个大型单 pass 太空赛车 raymarch shader。它用 path() 驱动赛道和相机，用 SDF/DE 写出车体、分形赛道、隧道和发光管，并在 raymarch() 中叠加一次反射、glow trap、星空、行星和 HUD，… | [doc](../../../deep-generated/shaders/XtfGzj-Space_Race.md) |
-| #678 Piano / 用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的硬表面场景 | 已深读，建议二次审计（reviewed_visual_and_code_restricted） | Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的硬表面场景。它的价值在于展示如何把重复琴键、简单家具、程序纸张纹理、木地板 bump 和窗光阴影组合成完整室内画面。受源码限制，它只应作为本地教育分析和技术索引，不进入可… | [doc](../../../deep-generated/shaders/ldl3zN-Piano.md) |
 | #852 Glow City / 基于 grid DDA 的程序城市夜景 shader | 已深读，建议二次审计（reviewed_visual_and_code_grid_dda_glow_city_fog_windows_deep） | 一个基于 grid DDA 的程序城市夜景 shader。它让射线在 xy 街区网格中逐格前进，每个格子用 hash/noise 生成随机高度和多层盒体，命中后用世界坐标量化生成窗格；街道 glow、指数雾和随机楼顶 beacon 共同塑… | [doc](../../../deep-generated/shaders/XlsyWB-Glow_City.md) |
 
 本章学习目标：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
@@ -70,7 +69,7 @@
 - 难度范围：3-5
 - 角色结构：封顶 23，参考 14，核心 9，案例 1
 - 预览能力：完整可预览 34，媒体缺失 7，视觉可预览 6
-- 整理质量：初次深读 47，二次复查 41，二次审计候选 42
+- 整理质量：初次深读 47，二次复查 42，二次审计候选 42
 
 高频辅助技术：
 
@@ -1387,7 +1386,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 深读：[doc](../../../deep-generated/shaders/ldl3zN-Piano.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_restricted）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体、SDF_Raymarching、音乐 FFT、纹理采样、色调映射、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

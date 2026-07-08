@@ -55,6 +55,14 @@ Pass 结构如下：
 - 作为“AI 生成 raymarch 基础模板”的首选参考片段。
 - 补一张函数调用流程图，帮助人类学习。
 
+## 二次复查记录
+
+这条是整套教学手册里的“最小闭环”样本。它没有复杂视觉，但几乎包含 raymarch 入门必须跑通的全部步骤：`rayDirection` 从像素和 FOV 生成相机射线；`sceneSDF` 先只返回一个球的 SDF；`shortestDistanceToSurface` 按距离场数值前进；`estimateNormal` 用三轴有限差分恢复法线；`phongIllumination` 再用环境光、diffuse 和 specular 把命中点渲出来。
+
+学习价值在于它非常适合作为“不要跳步”的模板。很多复杂 shader 里的问题来自相机、阈值、法线或光照尚未理解就开始写组合 SDF，而这条能让学习者逐行验证：为什么 SDF 值可以作为安全步长，为什么 `EPSILON` 既影响命中又影响法线稳定性，为什么先用单球体确认光照方向比直接写复杂场景更可靠。它也适合给 AI 检索作为基础答案模板，因为函数命名清楚、职责单一。
+
+教学边界也要说明：它没有 shadow、AO、材质 id、反射、布尔组合或性能优化，不应该被当作完整渲染框架。手册中可以把它作为第一个可手抄练习，然后紧接着安排“多物体 union/min”“法线与阴影”“材质 id 返回”几节。它的视觉权重低，但课程权重高。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/lt33z7-Ray_Marching_Part_2.md`

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T05:33:02.863Z",
+  "generated_at": "2026-07-08T05:36:00.871Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -90771,6 +90771,7 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "lighting-materials",
+        "optimization-code-golf",
         "visual-composition"
       ],
       "primary_chapter": "geometry.sdf-primitives-composition",
@@ -90842,6 +90843,16 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
+            "chapter": "composition.performance-codegolf",
+            "score": 18,
+            "reason": "性能/短代码 topic"
+          },
+          {
+            "chapter": "composition.performance-codegolf",
+            "score": 14,
+            "reason": "文本强调性能/短代码"
+          },
+          {
             "chapter": "foundation.reading-debugging",
             "score": 20,
             "reason": "文本说明是教程/参考"
@@ -90865,16 +90876,6 @@
             "chapter": "foundation.coordinates-color",
             "score": 16,
             "reason": "基础 shader topic"
-          },
-          {
-            "chapter": "composition.performance-codegolf",
-            "score": 14,
-            "reason": "文本强调性能/短代码"
-          },
-          {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
           }
         ],
         "manual_reasons": [
@@ -91870,6 +91871,7 @@
       "topics": [
         "shader-fundamentals",
         "postprocessing",
+        "patterns-geometry",
         "texture-media",
         "visual-composition"
       ],
@@ -91970,9 +91972,9 @@
             "reason": "文本强调性能/短代码"
           },
           {
-            "chapter": "composition.style-illustration",
-            "score": 8,
-            "reason": "构图风格 topic"
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
           }
         ],
         "manual_reasons": [

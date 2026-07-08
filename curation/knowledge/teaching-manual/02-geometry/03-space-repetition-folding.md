@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 69，二次审计候选 48
+- 整理质量：初次深读 92，二次复查 71，二次审计候选 48
 
 高频辅助技术：
 
@@ -1703,7 +1703,7 @@ KIFS 形体可以用 abs -> scale -> offset -> rotate 的短循环快速搭出�
 - 深读：[doc](../../../deep-generated/shaders/ldyGWm-Menger_Sponge_Variation.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_fractal_reflection）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fractal_reflection）
 - 技术标签：纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、分形_空间折叠、Value_Perlin_Simplex 噪声、法线_阴影_AO、PBR_BRDF
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1741,7 +1741,7 @@ Menger 类距离场可逐层 max 叠加挖洞，每层尺度不必都严格除�
 - 深读：[doc](../../../deep-generated/shaders/3c2fz1-Root_Sanctum.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_root_sanctum_fractal_tunnel）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_root_sanctum_fractal_tunnel）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、云、雾、烟与体积积分、SDF_Raymarching、纹理采样、Bloom_Glow、分形_空间折叠、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

@@ -82,6 +82,14 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 - 检索系统应将其标记为 restricted，只允许总结建模和材质机制，不输出可复制源码片段。
 - 可与 SDF hard-surface、procedural interior、wood material、restricted IQ samples 关联。
 
+## 二次复查记录
+
+这条是“单 shader 硬表面室内建模”的优秀学习对象，但必须在知识库中保持 restricted 标记。源码头部明确限制托管、分发、改作、产品使用和 AI 训练，因此教学手册只能总结机制，不能把它当作可复用代码池。学习价值主要在结构拆分：`obj1` 到 `obj8` 分别负责白键、黑键、琴体、地板、墙、纸、踏板和凳子，`map` 统一返回最近距离与材质 id。
+
+最值得学习的是它如何让 SDF 场景从“物体集合”变成“室内画面”。琴键用 `opRepLim` 做有限重复，黑键再通过取模规则跳过部分位置；琴体和凳子用一组 round box 拼装，乐谱纸用平面/盒体加程序纹理；`boxmap` 负责木纹/粗糙材质采样，`floorColor` 做板缝和 speckle，`paperColor` 用高频正弦制造乐谱线条感。`calcEdges` 给硬表面边缘磨损信号，`calcAO`、`softshadow` 和窗框投影让室内氛围成立。
+
+渲染层还做了两次 bounce：第一次正常 raycast 和着色，第二次沿反射方向继续 march，用材质返回值控制反射贡献，这就是抛光木面看起来不死黑的原因。教学时应抽象成“有限重复建模、材质 id 分发、程序化木/纸材质、窗光构图、一次反射补光”五个机制，而不是鼓励复制具体源码。它适合建立“如何组织大型 SDF 场景”的阅读案例。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/ldl3zN-Piano.md`

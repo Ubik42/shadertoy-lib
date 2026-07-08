@@ -82,6 +82,14 @@ Menger Sponge Variation 是一个木纹化的 Menger 分形走廊。它用四层
 - 可与 Menger Journey、Fractal Cave、Mandelbulb、wood material 条目关联。
 - AI 检索时应把它归为 fractal SDF + materialized procedural structure，而不是普通木墙室内场景。
 
+## 二次复查记录
+
+这条适合放在“Menger/分形空间如何材质化”的学习节点。它的形体不是把标准 Menger 公式原封不动搬进来，而是在 `map` 中把几层 void-cube 逻辑重新组合：前两层给出大孔洞骨架，第三层用二分细分制造非标准块状变化，第四层叠小尺度孔洞。学习者应该从这里理解，分形 SDF 的关键不只是“迭代次数越多越复杂”，而是每一层在视觉尺度上承担不同职责。
+
+材质部分比几何同样重要。`tex3D` 用 tri-planar 方式把木纹纹理投到分形表面，避免给这种无显式 UV 的内部结构展开坐标；`normal`、`calculateAO` 和 `softShadow` 让木块孔洞有接触暗部；`refTrace` 只用 16 步做低成本反射，再用较低权重混回主颜色。它的独特亮点是把抽象数学 sponge 变成“可进入的木质建筑/隧道”，而不是停留在灰色距离场演示。
+
+教学时可以把它拆成三层练习：先只写 Menger void-cube map，观察孔洞尺度；再加入 tri-planar 材质，让分形表面有物质感；最后加入短反射和路径相机，得到“穿行空间”。需要注意它对输入木纹依赖明显，远处孔洞也容易 alias。它适合提供“分形结构材质化”的方法，不适合作为真实建筑结构或物理反射范例。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/ldyGWm-Menger_Sponge_Variation.md`
