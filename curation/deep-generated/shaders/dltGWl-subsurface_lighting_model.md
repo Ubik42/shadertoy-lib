@@ -60,3 +60,23 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/dltGWl-subsurface_lighting_model.md`
 - Local folder: `assets/love-top-1000/000121-dltGWl-subsurface_lighting_model`
 - Thumbnail: `assets/love-top-1000/000121-dltGWl-subsurface_lighting_model/thumbnail.jpg`
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“材质模型实验台 / 经验式 subsurface scattering”这一类。它的价值不在场景复杂度，而在用同一批解析球体横向比较参数：上排皮肤/蜡质，下排叶片/绿色半透明，每列逐渐增加 SSS radius。
+
+### 源码确认
+
+`intersect` 遍历 10 个解析球，中心按 5 列 2 行排布。命中后 `id/5` 决定材质行，`id%5` 决定 subsurface radius。上排使用米色 diffuse 和偏红的 radius `vec3(1,.25,.04)`，下排使用绿色 diffuse 和偏绿的 radius `vec3(.6,1,.06)`，都乘以列索引形成递增对比。
+
+核心函数 `lighting` 明确写着 Lambert、preintegrated-style SSS、Blinn/GGX 近似和 Schlick Fresnel。SSS 项有两种路径：指数式 `pow(1 - pndl, ...) * pow(1 - nndl, ...)`，或高斯式 `exp(-3.*abs(ndl)/(ksr+.001))`。最终返回的是 `kl*(pndl*(kd + kr*ggx) + kd*ks*ksr*sss)`，源码注释也说明它不是 PBR，而是视觉近似。
+
+### 和相邻案例的区别
+
+它和完整皮肤渲染差别很大：没有厚度图、背光距离、多层 diffusion profile 或 shadowed transmission。它更像材质公式讲台，适合帮助学习者观察 `N dot L` 两侧、Fresnel、roughness 和 RGB 半径如何影响“透光感”。
+
+### 学习建议
+
+读它时先把 `lighting` 拆成四块：Lambert、SSS、GGX、Fresnel。然后固定相机和光照，只改 `ksr` 三个通道，观察红色皮肤感和绿色叶片感从哪里来。这个案例适合写材质参数笔记，不适合直接当生产级皮肤 shader。

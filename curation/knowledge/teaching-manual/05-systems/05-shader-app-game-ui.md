@@ -70,7 +70,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：初次深读 59，二次复查 48，二次审计候选 41
+- 整理质量：初次深读 59，二次复查 50，二次审计候选 41
 
 高频辅助技术：
 
@@ -1773,7 +1773,7 @@ Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开�
 - 深读：[doc](../../../deep-generated/shaders/XtfyRS-_Sprite_Sheet_Text_Rendering.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 教程，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_encoded_sprite_text_sdf_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_encoded_sprite_text_sdf_deep）
 - 技术标签：纹理、Cubemap、视频与外部媒体、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、2D SDF 图形、纹理采样、抗锯齿、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -2327,7 +2327,7 @@ SDF 字体可以在字形之间插值，得到比 bitmap crossfade 更有形变�
 
 **对照阅读**
 
-#994 Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader、#809 runes / 程序符文生成 shader、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#291 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh...
+#994 Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader、#809 runes / 程序符文生成 shader、#630 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#955 Decodering / 透视字体图集数据墙 shader
 
 **边界与注意**
 
@@ -2379,7 +2379,7 @@ text(vec2 fragCoord) 先把屏幕像素划成 16x16 的字符格： uv 是当前
 - 深读：[doc](../../../deep-generated/shaders/cdKBWG-Decodering.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_perspective_font_atlas_code_wall_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_perspective_font_atlas_code_wall_deep）
 - 技术标签：纹理、Cubemap、视频与外部媒体、Hash、随机、噪声与 fBM、风格化插画、海报、笔触与非真实感渲染、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -2403,7 +2403,7 @@ text(vec2 fragCoord) 先把屏幕像素划成 16x16 的字符格： uv 是当前
 
 **对照阅读**
 
-#903 Digital Rain / 最小 Matrix 数字雨 shader、#666 The Typist / 紧凑的字符散景 shader、#840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果、#809 runes / 程序符文生成 shader
+#903 Digital Rain / 最小 Matrix 数字雨 shader、#723 Procedural Swords / 完整的像素剑生成管线、#154 Interactive thinks / 带内置滑杆的交互式体积噪声 shader、#666 The Typist / 紧凑的字符散景 shader
 
 **边界与注意**
 

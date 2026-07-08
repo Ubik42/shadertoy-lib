@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T08:11:56.401Z",
+  "generated_at": "2026-07-08T08:15:07.691Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -72060,6 +72060,7 @@
           "subsurface|SSS|translucency|次表面|透光|thickness"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
@@ -85283,6 +85284,7 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "raymarching-sdf",
           "procedural-noise",
           "patterns-geometry",
           "interaction-game-ui",

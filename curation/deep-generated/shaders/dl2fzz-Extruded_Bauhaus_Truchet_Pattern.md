@@ -94,3 +94,23 @@ Extruded Bauhaus Truchet Pattern 是一个完整的程序材质/几何构图样�
 - Generated card: `curation/generated/shaders/dl2fzz-Extruded_Bauhaus_Truchet_Pattern.md`
 - Local folder: `assets/love-top-1000/000135-dl2fzz-Extruded_Bauhaus_Truchet_Pattern`
 - Thumbnail: `assets/love-top-1000/000135-dl2fzz-Extruded_Bauhaus_Truchet_Pattern/thumbnail.jpg`
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“2D 图案挤出到 3D 材质 / Truchet 程序瓷砖”这一类。它不是单纯 Truchet pattern，也不是单纯 BRDF demo，而是完整展示了从平面图案生成、挤出几何、cell traversal、材质 ID、tri-planar 纹理、Cook-Torrance 近似到 DOF 后处理的整条链路。
+
+### 源码确认
+
+Buffer A 的 `tr` 是核心图案函数。它按 square cell 切分平面，让列随时间滑动，每个 cell 随机旋转，再用随机值选择三类图案：对角三角形、中心圆形方块、三段圆弧。`tr` 输出三个 2D distance 和对应 ID，后面用这些 ID 驱动高度、颜色和材质。
+
+`m(p)` 调用 `tr` 得到 2D 距离后，用 `opExtrusion(d, p.z, h, sf)` 把图案挤出成 z 向 tile，并用 bevel 增强边缘反光。它还计算 `gCD`，也就是当前 ray 到下一个方格边界的距离；主 raymarch 用 `t += min(d*.9, gCD)`，shadow ray 也用类似逻辑，避免在大网格里盲目小步追踪。
+
+### 材质与后处理
+
+材质部分用 `tex3D` 做 tri-planar 纹理采样，再根据 tile ID 随机决定配色、金属或介质、roughness、划痕、边缘和铆钉孔。`BRDF` 里有 GGX 分布、Smith 几何项和 Schlick Fresnel，作者也明确这是视觉用简化实现。Buffer A 把线性颜色和深度写出，Image pass 的 `DpthFld` 读取 alpha 深度做景深，再 gamma 输出。
+
+### 学习建议
+
+这篇不适合从头顺读。建议按 `tr -> opExtrusion/m -> raymarch/gCD -> material ID -> BRDF -> DOF` 六段拆开。它尤其适合用流程图教学，因为每一层都把上一层的结果变成下一层的输入：2D distance 变几何，ID 变材质，深度变后处理。

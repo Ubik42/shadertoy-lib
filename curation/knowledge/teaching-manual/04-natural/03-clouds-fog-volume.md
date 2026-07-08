@@ -52,12 +52,6 @@
 - 水体与海面：4 个。先读 #268 doski canady / 球形大气散射和反射云海 shader、#354 Weather / 快速海上天气 shader、#275 The sun, the sky and the clouds / 天空现象混合实验 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 法线、阴影、AO 与基础光照：3 个。先读 #47 VolumetricIntegration / 参与介质体积积分教学 shader、#633 Single Scattering / 均匀介质单次散射教学 shader、#658 Volumetric Raymarching Sample / 多点光体积 raymarch 教学 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批二次审计重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区 | 已深读，建议二次审计（reviewed_visual_and_code_textureless_overcast_clouds） | 一个 textureless overcast volumetric cloud shader。它用内置 simplex/fbm 噪声生成大面积云层密度，在单 pass 中沿视线做 50 步 Beer-Lambert 积分，再和解析天空色… | [doc](../../../deep-generated/shaders/Xttcz2-Volumetric_Overcast_Clouds.md) |
-
 本章学习目标：掌握沿射线累积密度、透射率、散射、步长和体积光照。
 
 ## 本章技术分布
@@ -66,7 +60,7 @@
 - 难度范围：2-5
 - 角色结构：核心 18，教程 16，参考 6，案例 4，进阶 4，封顶 1
 - 预览能力：完整可预览 44，视觉可预览 3，媒体缺失 2
-- 整理质量：初次深读 49，二次复查 48，二次审计候选 49
+- 整理质量：初次深读 49，二次复查 49，二次审计候选 49
 
 高频辅助技术：
 
@@ -312,7 +306,7 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 
 **对照阅读**
 
-#495 Above the clouds / 经典体积云海 shader、#644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader、#807 Equi-Angular Sampling / 参与介质重要性采样教学 shader、#583 Horizon Clouds / 地平线体积云 raymarch shader
+#495 Above the clouds / 经典体积云海 shader、#644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader、#807 Equi-Angular Sampling / 参与介质重要性采样教学 shader、#812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区
 
 **边界与注意**
 
@@ -388,7 +382,7 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 
 **对照阅读**
 
-#495 Above the clouds / 经典体积云海 shader、#583 Horizon Clouds / 地平线体积云 raymarch shader、#551 Volume raycasting / 基础体积 raycasting 示例、#812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区
+#495 Above the clouds / 经典体积云海 shader、#583 Horizon Clouds / 地平线体积云 raymarch shader、#812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区、#551 Volume raycasting / 基础体积 raycasting 示例
 
 **边界与注意**
 
@@ -894,7 +888,7 @@ Single Scattering 是一个均匀介质单次散射教学 shader。它在一个�
 - 深读：[doc](../../../deep-generated/shaders/Xttcz2-Volumetric_Overcast_Clouds.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：4 / 教程，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_textureless_overcast_clouds）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_textureless_overcast_clouds）
 - 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、SDF_Raymarching、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO、次表面散射、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -918,7 +912,7 @@ Single Scattering 是一个均匀介质单次散射教学 shader。它在一个�
 
 **对照阅读**
 
-#583 Horizon Clouds / 地平线体积云 raymarch shader、#551 Volume raycasting / 基础体积 raycasting 示例、#445 Photoreal Clouds / 用随机路径追踪思路渲染云体多次散射的 shader、#495 Above the clouds / 经典体积云海 shader
+#583 Horizon Clouds / 地平线体积云 raymarch shader、#495 Above the clouds / 经典体积云海 shader、#468 Cloud raymarching / 教学型体积云 marcher、#551 Volume raycasting / 基础体积 raycasting 示例
 
 **边界与注意**
 
@@ -1144,7 +1138,7 @@ d<阈值 后再积累密度，比全程固定步长积分更便宜。；用 pos+
 
 **对照阅读**
 
-#495 Above the clouds / 经典体积云海 shader、#468 Cloud raymarching / 教学型体积云 marcher、#812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader
+#812 Volumetric Overcast Clouds / 仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区、#495 Above the clouds / 经典体积云海 shader、#468 Cloud raymarching / 教学型体积云 marcher、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader
 
 **边界与注意**
 

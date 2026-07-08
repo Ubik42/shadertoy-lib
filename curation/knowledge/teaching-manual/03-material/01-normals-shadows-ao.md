@@ -35,7 +35,7 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo | 已深读，建议二次审计（reviewed_visual_and_code_analytic_2d_lighting） | 一个 2D 解析直接光照和软阴影 demo。它把所有线段端点按角度排序，对每个角区间判断首个遮挡/发光线段，再解析积分天空光和 area line light，Buffer A 让线段端点可拖动。 | [doc](../../../deep-generated/shaders/dlcXR4-Analytic_Direct_Lighting.md) |
+| #799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo | 已深读，已有二次复查记录（reviewed_visual_and_code_analytic_2d_lighting） | 一个 2D 解析直接光照和软阴影 demo。它把所有线段端点按角度排序，对每个角区间判断首个遮挡/发光线段，再解析积分天空光和 area line light，Buffer A 让线段端点可拖动。 | [doc](../../../deep-generated/shaders/dlcXR4-Analytic_Direct_Lighting.md) |
 | #263 Soft Shadow Variation / raymarch 软阴影算法对照 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 raymarch 软阴影算法对照 shader。它用重复盒子和平面构造简单测试场景，在传统 h/(w*t) 阴影估计和 Sebastian Aaltonen 的三角修正版之间切换，用长投影展示改进后的软阴影质量。 | [doc](../../../deep-generated/shaders/lsKcDD-Soft_Shadow_Variation.md) |
 | #426 GLSL smallpt / GLSL 版 smallpt path tracer | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 GLSL 版 smallpt path tracer。它用解析 sphere 场景构造 Cornell box，在 buffer 中进行多材质路径追踪并跨帧累积样本，Image pass 只负责 gamma 校正显示。 | [doc](../../../deep-generated/shaders/4sfGDB-GLSL_smallpt.md) |
 | #198 Screen Space Horizon GI / 基于屏幕空间 horizon integral 的多反弹 GI... | 已深读，已有二次复查记录（reviewed_visual_and_code_screen_space_horizon_gi） | 一个基于屏幕空间 horizon integral 的多反弹 GI shader。它先生成 G-buffer，再沿屏幕方向用 32-bit bitmask 累积可见 horizon 角度贡献，最后通过重投影、双边/自适应空间滤波和时域累积… | [doc](../../../deep-generated/shaders/dsGBzW-Screen_Space_Horizon_GI.md) |
@@ -51,12 +51,6 @@
 - SDF 基元、布尔组合与 Raymarching：3 个。先读 #263 Soft Shadow Variation / raymarch 软阴影算法对照 shader、#888 Cheap curvature / 用少量 SDF 采样估计表面曲率并把它用于着色的技术教学 sh...、#75 Wet stone / 程序化湿石材质/形体 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - Hash、随机、噪声与 fBM：1 个。先读 #209 Bumped Sinusoidal Warp / 正弦反馈 warp 的 bump mapped 平面 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批二次审计重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #799 Analytic Direct Lighting / 2D 解析直接光照和软阴影 demo | 已深读，建议二次审计（reviewed_visual_and_code_analytic_2d_lighting） | 一个 2D 解析直接光照和软阴影 demo。它把所有线段端点按角度排序，对每个角区间判断首个遮挡/发光线段，再解析积分天空光和 area line light，Buffer A 让线段端点可拖动。 | [doc](../../../deep-generated/shaders/dlcXR4-Analytic_Direct_Lighting.md) |
-
 本章学习目标：掌握估算法线、漫反射、镜面、软阴影、环境遮蔽和补光。
 
 ## 本章技术分布
@@ -65,7 +59,7 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 5，核心 4
 - 预览能力：完整可预览 14，视觉可预览 1
-- 整理质量：初次深读 15，二次复查 14，二次审计候选 11
+- 整理质量：初次深读 15，二次复查 15，二次审计候选 11
 
 高频辅助技术：
 
@@ -131,7 +125,7 @@
 - 深读：[doc](../../../deep-generated/shaders/dlcXR4-Analytic_Direct_Lighting.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：5 / 教程，优先级 96
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_analytic_2d_lighting）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_analytic_2d_lighting）
 - 技术标签：相机射线与解析几何求交、多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、解析几何求交、曲线_线段距离、SDF_Raymarching、鼠标、法线_阴影_AO
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 

@@ -66,3 +66,23 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/XtfGzj-Space_Race.md`
 - Local folder: `assets/love-top-1000/000123-XtfGzj-Space_Race`
 - Thumbnail: `assets/love-top-1000/000123-XtfGzj-Space_Race/thumbnail.jpg`
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“复杂单 pass 场景组织 / 程序赛道与车辆”这一类。它不是某个单独 SDF 技巧，而是 demoscene 式总装案例：路径、车体、赛道、隧道、发光管、星空、行星、HUD 和相机切换全部围绕同一条 `path()` 展开。
+
+### 源码确认
+
+`path(ti)` 是整套场景的时间和空间主线。`mainImage` 用它确定车的位置和朝向，相机也沿同一条曲线跟随或切到固定机位，HUD 里的 `showtrack` 也用它画赛道曲线。`de(pos)` 先把世界坐标减去 `path(pos.z).xy`，让赛道局部空间跟随中心线，再把分形坑道、`tubes(pos)`、`tunnel(pos.z)` 和 `carcarDE(carp)` 合在一起。
+
+源码里还通过 `minT` 和 `minL` 捕捉发光管和涡轮的最小距离，raymarch 结束后反推 glow。`raymarch` 在命中车体时会保存车体命中点和法线，并做一次反射；背景分支再绘制太阳方向 glow、星空分形、行星和大气。HUD 不是贴图，而是 shader 内部另开一套小视图和赛道图形。
+
+### 和相邻案例的区别
+
+它和干净的小型 SDF 教学不同，代码全局状态很多，`de`、`shade`、`raymarch` 互相共享变量，适合学习“复杂程序场景如何同步”，不适合直接当工程模板。与单独的车辆 SDF 或隧道 shader 相比，它真正的亮点是 `path()` 把所有部件串成同一个高速镜头叙事。
+
+### 学习建议
+
+读它时不要从第一行顺读。先单独理解 `path()`，再看 `de()` 如何把坐标转入赛道局部空间，然后看 `raymarch()` 的一次反射和 glow trap，最后再读 HUD 和行星背景。若要改成教学版，应该先砍掉 HUD、行星和反射，只保留 path、赛道、车体和发光管。

@@ -57,7 +57,6 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #757 Alien Space Jockey / 单 pass 高复杂度 SDF 电影场景 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_alien_scene_restricted） | 一个单 pass 高复杂度 SDF 电影场景。它用大量基础距离体组合出 Alien 风格驾驶舱、座椅和机械管线，通过 bounding early return 控制成本，再用雾、AO、shadow、SSS 近似、颗粒和相机动画塑造暗色科… | [doc](../../../deep-generated/shaders/mdB3Rh-Alien_Space_Jockey.md) |
-| #879 Space Race / 大型单 pass 太空赛车 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code_raymarch_vehicle） | 一个大型单 pass 太空赛车 raymarch shader。它用 path() 驱动赛道和相机，用 SDF/DE 写出车体、分形赛道、隧道和发光管，并在 raymarch() 中叠加一次反射、glow trap、星空、行星和 HUD，… | [doc](../../../deep-generated/shaders/XtfGzj-Space_Race.md) |
 
 本章学习目标：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
@@ -67,7 +66,7 @@
 - 难度范围：3-5
 - 角色结构：封顶 23，参考 14，核心 9，案例 1
 - 预览能力：完整可预览 34，媒体缺失 7，视觉可预览 6
-- 整理质量：初次深读 47，二次复查 45，二次审计候选 42
+- 整理质量：初次深读 47，二次复查 46，二次审计候选 42
 
 高频辅助技术：
 
@@ -780,7 +779,7 @@ You Are Here 是一个程序化沙发静物场景，用 SDF 搭出橙色沙发�
 - 深读：[doc](../../../deep-generated/shaders/XtfGzj-Space_Race.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_raymarch_vehicle）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_raymarch_vehicle）
 - 技术标签：星空、星云、行星与宇宙尺度、SDF 基元、布尔组合与 Raymarching、火焰、极光、闪电、等离子与能量线、Shader 内应用、小游戏、GUI 与文字系统、曲线_线段距离、SDF_Raymarching、鼠标、纹理采样
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

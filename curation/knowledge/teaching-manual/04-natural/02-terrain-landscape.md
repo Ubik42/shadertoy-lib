@@ -35,7 +35,7 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #773 grass field with blades / SDF 独立草叶草场 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_grass_taa） | 一个 SDF 独立草叶草场。Buffer A raymarch 重复 cell 中的随机草叶和 FBM 地形，并写出深度与相机状态；Buffer B/C 做带重投影、Catmull-Rom 采样和 neighborhood clamp 的… | [doc](../../../deep-generated/shaders/dd2cWh-grass_field_with_blades.md) |
+| #773 grass field with blades / SDF 独立草叶草场 | 已深读，已有二次复查记录（reviewed_visual_and_code_sdf_grass_taa） | 一个 SDF 独立草叶草场。Buffer A raymarch 重复 cell 中的随机草叶和 FBM 地形，并写出深度与相机状态；Buffer B/C 做带重投影、Catmull-Rom 采样和 neighborhood clamp 的… | [doc](../../../deep-generated/shaders/dd2cWh-grass_field_with_blades.md) |
 | #966 Paroi Jaune / 黄色岩壁/地貌特写 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_paroi_jaune_multi_buffer_cc_by_nc_sa） | Paroi Jaune 是一个黄色岩壁/地貌特写 shader。主 pass 使用噪声导数和 displacement 塑造粗糙岩面，并叠加云层、云影、AO、软阴影和 bump mapping；后续 pass 做 bloom、景深、vig… | [doc](../../../deep-generated/shaders/XdycWG-Paroi_Jaune.md) |
 | #82 Himalayas / 雪山与实时体积云综合场景 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个雪山与实时体积云综合场景。它用程序高度场生成喜马拉雅式山脉，用预计算噪声 buffer 生成云基础和细节，再通过体积积分、自阴影、天空散射、地形光照和时间重投影做出电影感雪山云海。 | [doc](../../../deep-generated/shaders/MdGfzh-Himalayas.md) |
 | #253 Mouse-Paint Eroded Mountains / 可鼠标绘制的实时侵蚀山地 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个可鼠标绘制的实时侵蚀山地 shader。用户先用笔刷塑造高度场，缓冲区再通过堆叠沟壑式侵蚀滤镜生成山脊、排水沟、雪线和植被分布，最后用地形 raymarch、海水反射和大气光照渲染成孤岛山脉。 | [doc](../../../deep-generated/shaders/sf23W1-Mouse-Paint_Eroded_Mountains.md) |
@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #773 grass field with blades / SDF 独立草叶草场 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_grass_taa） | 一个 SDF 独立草叶草场。Buffer A raymarch 重复 cell 中的随机草叶和 FBM 地形，并写出深度与相机状态；Buffer B/C 做带重投影、Catmull-Rom 采样和 neighborhood clamp 的… | [doc](../../../deep-generated/shaders/dd2cWh-grass_field_with_blades.md) |
 | #779 Dry Rocky Gorge / 单 pass 的峡谷飞行 terrain shader | 已深读，建议二次审计（reviewed_visual_and_code_texture_input） | Dry Rocky Gorge 是一个单 pass 的峡谷飞行 terrain shader。它用一条二维路径控制相机和峡谷中心线，把平面切成沿路径弯曲的峡谷，再叠加噪声、岩石纹理、bump、AO、软阴影、天空云层和雾。知识库中它适合作为… | [doc](../../../deep-generated/shaders/lslfRN-Dry_Rocky_Gorge.md) |
 | #913 desert / 轻量沙丘高度场 shader | 已深读，建议二次审计（reviewed_visual_and_code_lightweight_dune_heightfield_deep） | desert 是一个轻量沙丘高度场 shader。它的亮点不是复杂材质，而是把沙漠拆成清晰的层级：大尺度噪声形成沙丘，中尺度噪声形成坡面，小尺度扰动形成风纹，软阴影和颗粒高光负责把沙面读成真实材质。它是学习自然地形 shader 的很好起… | [doc](../../../deep-generated/shaders/ltcGDl-desert.md) |
 
@@ -68,7 +67,7 @@
 - 难度范围：2-5
 - 角色结构：核心 23，封顶 5，参考 4，教程 1，进阶 1
 - 预览能力：完整可预览 31，视觉可预览 2，媒体缺失 1
-- 整理质量：初次深读 34，二次复查 31，二次审计候选 32
+- 整理质量：初次深读 34，二次复查 32，二次审计候选 32
 
 高频辅助技术：
 
@@ -156,7 +155,7 @@
 - 深读：[doc](../../../deep-generated/shaders/dd2cWh-grass_field_with_blades.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sdf_grass_taa）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sdf_grass_taa）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、2D SDF 图形、纹理采样、抗锯齿、fBM_多层噪声
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 6；预览 完整可预览
 

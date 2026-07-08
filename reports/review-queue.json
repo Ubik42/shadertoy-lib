@@ -5,14 +5,14 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 305,
+    "queued_count": 304,
     "p0": 0,
     "p1": 57,
-    "p2": 248
+    "p2": 247
   },
   "counts_by_category": {
     "second-pass-reviewed": 301,
-    "complex-technique": 214,
+    "complex-technique": 213,
     "top-200-audit": 200,
     "multi-pass-feedback": 152,
     "preview-capability-gap": 112,
@@ -25,7 +25,7 @@
   "counts_by_priority": {
     "P0": 0,
     "P1": 57,
-    "P2": 248
+    "P2": 247
   },
   "queue": [
     {
@@ -9383,46 +9383,6 @@
       "input_types": {
         "buffer": 1
       },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "dltGWl",
-      "name": "subsurface lighting model",
-      "zh_subtitle": "SSS 近似材质测试 shader",
-      "author": "Poisson",
-      "likes": 121,
-      "sequence": 900,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique"
-      ],
-      "reasons": [
-        "Path tracing / ray tracing topic needs second-pass explanation.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/dltGWl",
-      "document_path": "curation/deep-generated/shaders/dltGWl-subsurface_lighting_model.md",
-      "local_folder": "assets/love-top-1000/000121-dltGWl-subsurface_lighting_model",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_subsurface_lighting_model",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"

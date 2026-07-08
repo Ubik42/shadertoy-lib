@@ -35,7 +35,7 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #900 subsurface lighting model / SSS 近似材质测试 shader | 已深读，建议二次审计（reviewed_visual_and_code_subsurface_lighting_model） | 一个 SSS 近似材质测试 shader。它用 10 个解析球体对比皮肤和叶片材质，通过 Lambert、preintegrated-style SSS、GGX 高光和 Schlick Fresnel 展示不同 subsurface 半径… | [doc](../../../deep-generated/shaders/dltGWl-subsurface_lighting_model.md) |
+| #900 subsurface lighting model / SSS 近似材质测试 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_subsurface_lighting_model） | 一个 SSS 近似材质测试 shader。它用 10 个解析球体对比皮肤和叶片材质，通过 Lambert、preintegrated-style SSS、GGX 高光和 Schlick Fresnel 展示不同 subsurface 半径… | [doc](../../../deep-generated/shaders/dltGWl-subsurface_lighting_model.md) |
 | #627 Realistic Eye / 眼球材质 R&D shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | Realistic Eye 是一个眼球材质 R&D shader。它用 raymarch 生成角膜鼓包和眼球轮廓，程序化构造虹膜、瞳孔、巩膜血丝、折射、反射、Fresnel、眼睑遮蔽和近似次表面散射。适合学习复杂有机材质如何在单 pass… | [doc](../../../deep-generated/shaders/XsfGWj-Realistic_Eye.md) |
 | #877 Wax (fake subsurface) / SDF 蜡质材质演示 | 已深读，已有二次复查记录（reviewed_visual_and_code_wax_keyboard_cc_by_nc_sa） | Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance field 组合物体，通过距离场 AO、反射遮蔽、Fresnel、镜头光晕和沿光方向的 thickness 近似制造假次表面散射。适合作… | [doc](../../../deep-generated/shaders/lslXRj-Wax_fake_subsurface_.md) |
 | #615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3） | 胎儿羊膜 SDF 有机体 shader。它用软并集胶囊和球体搭出胎儿、四肢、五官和脐带，再用球形边界、折射式射线弯曲、AO、Fresnel 和简化次表面散射塑造子宫中的半透明红光。适合学习复杂 SDF 角色拆件、包围体优化和廉价 SSS。 | [doc](../../../deep-generated/shaders/lldyWn-_SH18_BabyToy.md) |
@@ -52,12 +52,6 @@
 - PBR、BRDF、粗糙度与金属度：1 个。先读 #900 subsurface lighting model / SSS 近似材质测试 shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 - 反射、折射、Fresnel 与玻璃/水/晶体：1 个。先读 #627 Realistic Eye / 眼球材质 R&D shader，比较它们的几何入口、材质项、pass 分工和性能取舍。
 
-### 下一批二次审计重点
-
-| Shader | 质量 | 为什么先读 | 文档 |
-|---|---|---|---|
-| #900 subsurface lighting model / SSS 近似材质测试 shader | 已深读，建议二次审计（reviewed_visual_and_code_subsurface_lighting_model） | 一个 SSS 近似材质测试 shader。它用 10 个解析球体对比皮肤和叶片材质，通过 Lambert、preintegrated-style SSS、GGX 高光和 Schlick Fresnel 展示不同 subsurface 半径… | [doc](../../../deep-generated/shaders/dltGWl-subsurface_lighting_model.md) |
-
 本章学习目标：学习皮肤、蜗牛、黏液、蜡质和玉石类材质如何用厚度、背光和散射近似表达。
 
 ## 本章技术分布
@@ -66,7 +60,7 @@
 - 难度范围：3-5
 - 角色结构：核心 6，教程 3，进阶 3，参考 2，案例 1，封顶 1
 - 预览能力：完整可预览 11，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 16，二次复查 15，二次审计候选 15
+- 整理质量：初次深读 16，二次复查 16，二次审计候选 15
 
 高频辅助技术：
 
@@ -130,7 +124,7 @@
 - 深读：[doc](../../../deep-generated/shaders/dltGWl-subsurface_lighting_model.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：3 / 教程，优先级 97
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_subsurface_lighting_model）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_subsurface_lighting_model）
 - 技术标签：PBR、BRDF、粗糙度与金属度、相机射线与解析几何求交、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、曲线_线段距离、SDF_Raymarching、抗锯齿、色调映射
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

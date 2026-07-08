@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T08:11:57.169Z",
+  "generated_at": "2026-07-08T08:15:09.003Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -110208,6 +110208,7 @@
       "document_path": "curation/deep-generated/shaders/Xttcz2-Volumetric_Overcast_Clouds.md",
       "likes": 130,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
@@ -129994,6 +129995,7 @@
       "likes": 116,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
         "procedural-noise",
         "patterns-geometry",
         "interaction-game-ui",

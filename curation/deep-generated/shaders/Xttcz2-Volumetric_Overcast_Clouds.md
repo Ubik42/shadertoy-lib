@@ -60,3 +60,23 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/Xttcz2-Volumetric_Overcast_Clouds.md`
 - Local folder: `assets/love-top-1000/000130-Xttcz2-Volumetric_Overcast_Clouds`
 - Thumbnail: `assets/love-top-1000/000130-Xttcz2-Volumetric_Overcast_Clouds/thumbnail.jpg`
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“textureless 厚云层 / Overcast 体积积分”这一类。它比最小体积云案例更偏工程化：没有外部噪声纹理，直接在 shader 内构造 3D simplex/fbm；云也不是几朵漂浮物，而是一整片厚云覆盖天空。
+
+### 源码确认
+
+源码定义了 `volume_sampler_t`，里面保存 `origin`、当前位置、height、吸收系数、transmittance `T`、累积颜色 `C` 和 alpha。`integrate_volume` 使用 `exp(-coeff_absorb * density * dt)` 更新 Beer-Lambert 透过率，再把 `illuminate_volume` 的结果按密度和步长累积到颜色里。
+
+云参数集中在 `cld_march_steps = 50`、`cld_coverage = .3125`、`cld_thick = 90.`、`cld_wind_dir` 和 `cld_sun_dir`。`density_func` 把世界坐标缩小后加风向漂移，用 `fbm_clouds` 生成密度，再用 coverage 的 smoothstep 把云从噪声里筛出来。`render_clouds` 从相机上方偏移的起点开始，按云厚度分 50 步积分，最后用视线朝上程度做 horizon cutoff。
+
+### 和相邻案例的区别
+
+它和 `Sky001` 的区别在于：`Sky001` 是固定 slab 加纹理噪声的最小管线，这里是 textureless 噪声、Beer-Lambert 采样器结构和 overcast 大面积云层。它也不像复杂 PBR 体积云那样沿太阳方向采 shadow ray，光照主要由高度函数 `exp(cloud.height)` 提供，是厚云视觉的简化模型。
+
+### 学习建议
+
+读它时先看 `volume_sampler_t` 和 `integrate_volume`，把体积积分的数据结构理解清楚，再读 `density_func` 和 coverage。改效果时优先调 `cld_coverage`、`cld_thick`、`cld_march_steps` 和 `cld_absorb_coeff`，这四个参数分别控制阴天程度、云层厚度、质量成本和吸收强度。

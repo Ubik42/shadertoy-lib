@@ -96,3 +96,23 @@ posInCell.x = (posInCell.x - .5) / glyphRatio + .5;
 - 每个 glyph 必须同尺寸，适合等宽大块文本，不适合复杂排版和比例字体。
 - 依赖 SDF 字体纹理，本地渲染必须正确绑定 `iChannel0`。
 - 整数位移和编码细节移植到其他 shader 语言时需要重新验证。
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“长文本编码 / SDF 字体图集采样”这一类。它解决的问题不是随机符号墙，而是固定大段文字如何在 shader 里高效显示：文本离线压进整数表，运行时每个片元只定位当前字符格、取一个 ASCII 编号、采一次字体 SDF。
+
+### 源码确认
+
+`GlyphSDF(p, char)` 把 ASCII 编号映射到 16x16 字体图集：x 方向用 `char`，y 方向用 `15. - floor(char / 16.)`，采样 `.w` 通道并减去 `127./255.` 得到 signed distance。`Text` 先用 `glyphScale = 6. * vec2(1., glyphRatio)` 把屏幕坐标划成字符 cell，`t = floor(p / glyphScale + 1e-6)` 是当前字符坐标。
+
+大段 `v = t.y == ... ? ... : v` 是离线编码后的文本数据。每个 `uint` 存 4 个字符，源码用位移和 `& 255u` 取出当前字符。拿到 `char` 后，`posInCell` 把当前像素转回单个字格内部，`GlyphSDF` 返回距离，最后用 `smoothstep(-.04, +.04, sdf)` 混合深灰文字和浅色背景。
+
+### 和相邻案例的区别
+
+它和 `Decodering` 都依赖字体图集，但目标完全不同：这里是语义文本排版，字符内容固定可读；`Decodering` 是随机字符信息墙，重点在透视、滚动和视觉密度。它也和 `Easy Text in Shaders` 不同，后者更关注源码可读和小量文字，这个方案更适合大段固定文本。
+
+### 学习建议
+
+读它时先暂时忽略所有编码整数，只保留一行一组 `uint`，确认“cell -> char -> glyph atlas -> SDF mask”的链路。真正复用时应该保留离线编码器，不要手写这些数字表。移植到 WebGL、WGSL 或 HLSL 时，要重新验证整数位移和字节顺序。

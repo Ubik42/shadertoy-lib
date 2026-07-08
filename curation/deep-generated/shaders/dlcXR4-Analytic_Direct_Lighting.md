@@ -60,3 +60,23 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/dlcXR4-Analytic_Direct_Lighting.md`
 - Local folder: `assets/love-top-1000/000132-dlcXR4-Analytic_Direct_Lighting`
 - Thumbnail: `assets/love-top-1000/000132-dlcXR4-Analytic_Direct_Lighting/thumbnail.jpg`
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“2D 角域可见性 / 解析直接光照”这一类。它不是 raymarch shadow，也不是采样式 soft shadow，而是把每个像素看到的世界转成一圈角度区间：端点排序后，每个角区间只需要判断中间方向首先命中哪条线段，再解析积分天空或发光线段。
+
+### 源码确认
+
+Image pass 中，所有线段端点先减去当前 `fragCoord`，转成以像素为原点的相对向量。`sortAngles` 把 13 条线段的 26 个端点角度插入排序。`calculateFluence` 遍历相邻角度组成的区间，对每个区间取中角调用 `findIndex`。`findIndex` 通过 2x2 矩阵求当前射线与每条线段的参数，选择最近首交线段。
+
+如果某个角区间没有命中线段，就用 `integrateSkyRadiance` 对天空光和太阳方向函数做解析积分；如果命中的是发光线段，就用 `integrateRadiance` 按角宽乘 emissive color。最后颜色映射为 `1 - 1/(1+fluence)^3`，并用线段 SDF 把几何本体画在上层。Buffer A 负责端点初始化、鼠标拖拽和一个自动运动端点。
+
+### 和相邻案例的区别
+
+它和常见 2D shadow map 或多方向采样不同，不是“采很多 ray 求平均”，而是利用线段端点把可见性精确分段。它适合学习 area light 与 visibility polygon 的关系，但作者也说明不处理相交线段，所以拓扑复杂时不能直接当通用解。
+
+### 学习建议
+
+读它时先画一张“当前像素 -> 所有端点角度 -> 相邻角区间 -> 中角首交”的示意图，再看代码会清楚很多。复用时要把线段数量、相交线段处理、端点排序成本和交互状态管理一起考虑。
