@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 62，二次审计候选 48
+- 整理质量：初次深读 92，二次复查 63，二次审计候选 48
 
 高频辅助技术：
 
@@ -589,7 +589,7 @@ Droste 效果核心是对屏幕坐标做 log -> fract scale -> exp，与场景�
 
 **对照阅读**
 
-#617 Lindenmayer Systems / 2D L-system 分形树 shader、#709 Mandelbrot - smooth / 用于讲解 Mandelbrot 平滑迭代计数的基础 shader、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader
+#605 Poincare Disc Animation / 基于圆反演的 Poincare disc 平铺动画、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#709 Mandelbrot - smooth / 用于讲解 Mandelbrot 平滑迭代计数的基础 shader、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...
 
 **边界与注意**
 
@@ -717,7 +717,7 @@ Hilbert 映射适合用整数坐标和 bit operation 实现，避免浮点误差
 - 深读：[doc](../../../deep-generated/shaders/mlGfzV-Poincare_Disc_Animation.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 教程，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、坐标系统、时间驱动与调色、SDF_Raymarching、鼠标、抗锯齿、Hash_随机、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -741,7 +741,7 @@ Hilbert 映射适合用整数坐标和 bit operation 实现，避免浮点误差
 
 **对照阅读**
 
-#576 Tilings / 白底黑线的圆盘 tiling、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader、#567 Escher's prentententoonstelling / Escher Droste 画廊 shader
+#576 Tilings / 白底黑线的圆盘 tiling、#617 Lindenmayer Systems / 2D L-system 分形树 shader、#664 Hyperbolic Poincare Weave / Poincare 圆盘里的双曲 Truchet 织纹、#506 Shaderdough / 展示 icosahedron folding 和拓扑扭曲的 S...
 
 **边界与注意**
 
@@ -1841,7 +1841,7 @@ Mandelbrot 内部可以先做 cardioid/bulb 快速测试，避免内部像素跑
 
 **对照阅读**
 
-#617 Lindenmayer Systems / 2D L-system 分形树 shader、#132 Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...、#188 Truchet + Kaleidoscope FTW / 把 Truchet tile 和万花筒折叠结合的装饰 shader
+#617 Lindenmayer Systems / 2D L-system 分形树 shader、#132 Mandelbrot Pattern Decoration / 把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...、#605 Poincare Disc Animation / 基于圆反演的 Poincare disc 平铺动画、#483 It's a Question of Time / 用 Descartes configuration 生成 Ap...
 
 **边界与注意**
 

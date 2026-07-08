@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：案例 28，参考 5，封顶 4
 - 预览能力：完整可预览 26，媒体缺失 11
-- 整理质量：初次深读 37，二次复查 29，二次审计候选 31
+- 整理质量：初次深读 37，二次复查 30，二次审计候选 31
 
 高频辅助技术：
 
@@ -803,7 +803,7 @@ Image pass 引入 music 输入，但主图像代码主要使用 iTime、BPM 修�
 - 深读：[doc](../../../deep-generated/shaders/XsSGzG-AsciiArt_Teapot_-_1117ch.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：4 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_cc_by_nc_sa）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Shader 内应用、小游戏、GUI 与文字系统、曲线_线段距离、SDF_Raymarching、鼠标、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -827,7 +827,7 @@ Image pass 引入 music 输入，但主图像代码主要使用 iTime、BPM 修�
 
 **对照阅读**
 
-#902 Microraymarcher (156 chars) / code-golf 版微型 raymarcher、#497 Dark Transit / 极短的低步数隧道 raymarch、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...、#508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader
+#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...、#508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#902 Microraymarcher (156 chars) / code-golf 版微型 raymarcher
 
 **边界与注意**
 
@@ -903,7 +903,7 @@ code-golf 可以用输出颜色变量暂存 raymarch 状态。；f.x-- > 0. 这�
 
 **对照阅读**
 
-#497 Dark Transit / 极短的低步数隧道 raymarch、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...、#508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader、#598 AsciiArt Teapot -  1117ch / code-golf 风格 Utah teapot SDF
+#497 Dark Transit / 极短的低步数隧道 raymarch、#598 AsciiArt Teapot -  1117ch / code-golf 风格 Utah teapot SDF、#721 Primitive Portrait / 用少量多面体和路径追踪阴影生成肖像的 executable g...、#508 [SH17B] HellCarting / 4k/比赛风格的地狱隧道飞行 shader
 
 **边界与注意**
 

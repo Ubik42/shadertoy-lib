@@ -36,7 +36,7 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #305 Input - Sound / Shadertoy 声音输入教学 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_audio_contract） | 一个 Shadertoy 声音输入教学 shader。它读取 512x2 音频纹理的第一行作为 FFT 频谱、第二行作为 waveform，并把频谱转成彩色竖条，把 waveform 叠成白色曲线。适合学习 Shadertoy 音频输入契… | [doc](../../../deep-generated/shaders/Xds3Rr-Input_-_Sound.md) |
-| #602 Synthwave song (sound) / 完整 GPU synthwave 音画 demo | 已深读，建议二次审计（reviewed_visual_and_code） | 一个完整 GPU synthwave 音画 demo。音频部分在 Common 中手写鼓、bass、pad、lead、riser 和编曲结构；画面部分按乐曲阶段切换 synthwave 网格太阳和跑车场景，并让 kick/snare/ar… | [doc](../../../deep-generated/shaders/NddSzl-Synthwave_song_sound_.md) |
+| #602 Synthwave song (sound) / 完整 GPU synthwave 音画 demo | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个完整 GPU synthwave 音画 demo。音频部分在 Common 中手写鼓、bass、pad、lead、riser 和编曲结构；画面部分按乐曲阶段切换 synthwave 网格太阳和跑车场景，并让 kick/snare/ar… | [doc](../../../deep-generated/shaders/NddSzl-Synthwave_song_sound_.md) |
 | #949 My First Shader Sound / 完整的 shader sound 示例 | 已深读，已有二次复查记录（reviewed_visual_and_code_shader_sound） | 一个完整的 shader sound 示例。Image pass 用 144 BPM 驱动重复 hex 几何的呼吸动画，Sound pass 用 GLSL 直接合成鼓、贝斯、lead、pad 和噪声效果，并通过宏编排成循环音乐。 | [doc](../../../deep-generated/shaders/MtGSWc-My_First_Shader_Sound.md) |
 | #760 Music - Always With Me / Music - Always With Me 的价值在两个方向 | 已深读，建议二次审计（reviewed_visual_and_code_sound_fanart_rights_sensitive） | Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SVG/Bezier 图像打包成 GLSL 常量数组并用 SDF 抗锯齿重绘”；音频上展示“如何不用外部音频，仅用乐谱数组和物理近似钢琴模型生成完整音乐”… | [doc](../../../deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md) |
 | #417 Techno Song (sound) / GPU techno song + 可视化界面 | 已深读，已有二次复查记录（reviewed_visual_and_code_sound_limited） | 一个 GPU techno song + 可视化界面。Common 中实现鼓、贝斯、琶音、lead、verse/drop/chorus 编排，Sound pass 输出整首歌，Image pass 绘制唱盘、pad 和波形作为音乐 UI；… | [doc](../../../deep-generated/shaders/sls3WM-Techno_Song_sound_.md) |
@@ -56,7 +56,6 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #602 Synthwave song (sound) / 完整 GPU synthwave 音画 demo | 已深读，建议二次审计（reviewed_visual_and_code） | 一个完整 GPU synthwave 音画 demo。音频部分在 Common 中手写鼓、bass、pad、lead、riser 和编曲结构；画面部分按乐曲阶段切换 synthwave 网格太阳和跑车场景，并让 kick/snare/ar… | [doc](../../../deep-generated/shaders/NddSzl-Synthwave_song_sound_.md) |
 | #760 Music - Always With Me / Music - Always With Me 的价值在两个方向 | 已深读，建议二次审计（reviewed_visual_and_code_sound_fanart_rights_sensitive） | Music - Always With Me 的价值在两个方向：视觉上展示“如何把 SVG/Bezier 图像打包成 GLSL 常量数组并用 SDF 抗锯齿重绘”；音频上展示“如何不用外部音频，仅用乐谱数组和物理近似钢琴模型生成完整音乐”… | [doc](../../../deep-generated/shaders/t3cfWf-Music_-_Always_With_Me.md) |
 | #928 Cell / 受音乐频段驱动的有机细胞管线 shader | 已深读，建议二次审计（reviewed_visual_and_code_cell_restricted_music） | Cell 是一个受音乐频段驱动的有机细胞管线 shader。它在重复空间中生成 16 段噪声折线，用音频 FFT 控制线段半径，再通过 raymarch、bump map、AO、厚度式 SSS、cubemap 反射和雾化生成暖色半透明细胞… | [doc](../../../deep-generated/shaders/Xdl3R4-Cell.md) |
 | #806 Ribbons / 音乐 FFT 驱动的 SDF ribbon 可视化 | 已深读，建议二次审计（reviewed_visual_and_code_music_ribbons） | 一个音乐 FFT 驱动的 SDF ribbon 可视化。核心在 Buffer A：音乐频段决定 ribbon 发光和相机微动；最终 Image pass 只负责 FXAA 后处理。 | [doc](../../../deep-generated/shaders/lds3zr-Ribbons.md) |
@@ -71,7 +70,7 @@
 - 难度范围：1-5
 - 角色结构：核心 12，参考 6，案例 5，进阶 3，教程 2
 - 预览能力：完整可预览 20，媒体缺失 8
-- 整理质量：初次深读 28，二次复查 21，二次审计候选 27
+- 整理质量：初次深读 28，二次复查 22，二次审计候选 27
 
 高频辅助技术：
 
@@ -204,7 +203,7 @@
 - 深读：[doc](../../../deep-generated/shaders/NddSzl-Synthwave_song_sound_.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：复刻、致敬、完整 demo 与工程案例、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、音乐 FFT、Sound Pass 合成声音、CRT_Glitch_扫描线、色调映射、Value_Perlin_Simplex 噪声
 - Pass/Input：pass common 1，image 1，sound 1；input 无外部输入；预览 完整可预览
 

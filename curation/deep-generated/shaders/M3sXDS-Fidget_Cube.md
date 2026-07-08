@@ -38,3 +38,17 @@ Image pass 把玩具拆成 8 个小 cube。`cubeTransforms` 根据 `beat()` 生�
 - 变换数组和 cube 数量是编译期固定，扩展更多部件需要改 shader 结构。
 - 环境光预计算依赖 cubemap pass 支持，本地/平台预览质量可能不同。
 - 当前 SDF 只是玩具外形抽象，不包含真实 fidget cube 的按钮/开关细节。
+
+## 二次复查记录
+
+这篇是“多部件 SDF 动画 + 环境光预计算”的好样本。它不是单个距离函数反复扭曲，而是把 8 个 cube 当成刚体部件，每个部件有自己的矩阵变换。`cubeTransforms()` 负责动画骨架，`sceneSDF()` 把世界点变换到每个 cube 的局部空间，计算 `sdTriBox` 和 `sdCircleBox` 的 morph 距离，再返回最近部件和 id。这个结构很接近简化版程序化 rig。
+
+Cubemap pass 是另一层重点。它用 512 个半球采样把 `sky()` 预积分成 diffuse，并把反射方向的 sky 强度存在 alpha 里作为 specular 近似。Image pass 命中后只要按法线和反射方向采样 cubemap，就能得到柔和环境光，而不需要在主 pass 里重复昂贵采样。这非常适合教学“把慢变化光照搬到预计算 pass”。
+
+材质处理也有学习价值：命中返回 cube id 后，代码回到对应部件局部坐标做 box mapping，给外侧面、内侧面、边缘 outline 不同颜色。也就是说，这篇同时示范了部件动画、id 材质、局部贴图坐标和多 pass 光照缓存，应该放在比普通 SDF 形体更靠后的章节。
+
+## 后续复查重点
+
+- 给手册补“世界点 -> 部件局部空间 -> 最近距离/id -> 局部材质”的流程图。
+- 在前端 pass 视图里明确 cubemap pass 对最终光照的作用。
+- 后续和机械折叠、SDF 角色、rig-like transform shader 合并成“程序化部件动画”小节。

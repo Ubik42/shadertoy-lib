@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T05:12:56.641Z",
+  "generated_at": "2026-07-08T05:16:47.127Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -80618,9 +80618,11 @@
       "document_path": "curation/deep-generated/shaders/XsSGzG-AsciiArt_Teapot_-_1117ch.md",
       "likes": 153,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "lighting-materials",
         "interaction-game-ui",
+        "texture-media",
         "optimization-code-golf",
         "visual-composition"
       ],
@@ -80724,9 +80726,9 @@
             "reason": "技术是音频/输入交互"
           },
           {
-            "chapter": "composition.large-scene-organization",
+            "chapter": "foundation.shaping-2d",
             "score": 6,
-            "reason": "完整作品 topic"
+            "reason": "基础形状 topic"
           }
         ],
         "manual_reasons": [
@@ -80750,6 +80752,7 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
+        "fractal-folding",
         "lighting-materials",
         "postprocessing",
         "optimization-code-golf",
@@ -81016,7 +81019,9 @@
         "raymarching-sdf",
         "volumetric-clouds",
         "lighting-materials",
-        "space-energy"
+        "postprocessing",
+        "space-energy",
+        "visual-composition"
       ],
       "primary_chapter": "natural.fire-energy",
       "primary_chapter_title": "火焰、极光、闪电、等离子与能量线",
@@ -81105,9 +81110,9 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "material.pbr-brdf",
-            "score": 18,
-            "reason": "主分类是 PBR/金属材质"
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
           },
           {
             "chapter": "material.postprocess-color",
@@ -81115,14 +81120,14 @@
             "reason": "技术是后处理"
           },
           {
-            "chapter": "composition.performance-codegolf",
-            "score": 14,
-            "reason": "文本强调性能/短代码"
+            "chapter": "material.pbr-brdf",
+            "score": 18,
+            "reason": "主分类是 PBR/金属材质"
           },
           {
-            "chapter": "foundation.shaping-2d",
-            "score": 14,
-            "reason": "技术是 2D SDF/线段距离"
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
+            "reason": "完整作品 topic"
           }
         ],
         "manual_reasons": [
@@ -81280,6 +81285,7 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "procedural-noise",
         "lighting-materials",
         "visual-composition"
       ],
@@ -81325,6 +81331,11 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 12,
@@ -81379,11 +81390,6 @@
             "chapter": "foundation.coordinates-color",
             "score": 16,
             "reason": "基础 shader topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
           }
         ],
         "manual_reasons": [
@@ -81410,6 +81416,7 @@
         "fractal-folding",
         "lighting-materials",
         "postprocessing",
+        "multi-pass-feedback",
         "texture-media",
         "visual-composition"
       ],
@@ -81549,6 +81556,7 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "fractal-folding",
         "lighting-materials",
         "patterns-geometry",
         "visual-composition"
@@ -81645,19 +81653,19 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "分形/折叠 topic"
+          },
+          {
+            "chapter": "geometry.space-repetition-folding",
+            "score": 8,
+            "reason": "重复几何 topic"
+          },
+          {
             "chapter": "systems.audio-interaction",
             "score": 18,
             "reason": "技术是音频/输入交互"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
           }
         ],
         "manual_reasons": [

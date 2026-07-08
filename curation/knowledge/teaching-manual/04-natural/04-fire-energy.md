@@ -60,8 +60,8 @@
 | #864 pyroclastic explosion / pyroclastic noise 爆炸表面 shader | 已深读，建议二次审计（reviewed_visual_and_code_pyroclastic_noise_displaced_sphere_deep） | 一个 pyroclastic noise 爆炸表面 shader。它从动画球体距离场出发，用 3D fbm 噪声扰动距离场表面，得到块状、翻滚的爆炸轮廓；sphere tracing 命中后，用同一个噪声位移值查白黄红灰的颜色梯度，并用距… | [doc](../../../deep-generated/shaders/XdfGz8-pyroclastic_explosion.md) |
 | #882 Promethean / 无状态体积火焰/粒子感 shader | 已深读，建议二次审计（reviewed_visual_and_code_inverted_volume_flame_particle_deep） | 一个无状态体积火焰/粒子感 shader。它用纹理 LUT 生成 3D fbm，再以变形球面距离为基础对空间做多次反演和旋转，得到放射状火焰丝密度；vmarch 从相机出发进行前向体积积分，按 alpha 累积颜色，并在高密度区域减小步长… | [doc](../../../deep-generated/shaders/4tB3zV-Promethean.md) |
 | #632 Electro / 横向电弧 glow shader | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3） | Electro 是一个横向电弧 glow shader。它用 3D simplex fBM 生成随时间变化的线条扰动，把像素到噪声中心线的距离转成 glow falloff，再用高次颜色压缩得到紫色电流高光。适合学习闪电、电流、能量束和 … | [doc](../../../deep-generated/shaders/4scGWj-Electro.md) |
-| #601 Blue Red Shiny 2 / 极简霓虹隧道 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个极简霓虹隧道 raymarch shader。它沿弯曲路径飞行，在周期盒状隧道中放置两条发光曲线，用全局光累积和一次反射 march 生成强烈红蓝高光。 | [doc](../../../deep-generated/shaders/7cjGRR-Blue_Red_Shiny_2.md) |
 | #768 Flame in the wind / 低成本程序火焰 shader | 已深读，建议二次审计（reviewed_visual_and_code_wind_flame_texture_fbm_deep） | 一个低成本程序火焰 shader。它用噪声纹理构造三层 fbm，让火焰高度和火舌轮廓随时间变化；再用基于噪声的坐标旋转制造风吹弯曲；火焰主体由横向距离场、smoothstep 高度裁切和幂函数亮度曲线组成。颜色上用白黄核心、红橙外焰、底部… | [doc](../../../deep-generated/shaders/4tXXRn-Flame_in_the_wind.md) |
+| #719 Electric Eel Universe / 圆柱坐标电弧光轨 shader | 已深读，建议二次审计（reviewed_visual_and_code_cylindrical_electric_light_trails_deep） | 一个圆柱坐标电弧光轨 shader。它让相机沿 z 方向飞行，对每条射线和多层随机半径圆柱求交；把交点展开成 (z, angle) 坐标后，用角度重复和周期 cosine 距离场画出细长电弧；距离电弧越近亮度越高，并用随机 hue、断续门… | [doc](../../../deep-generated/shaders/cdV3DW-Electric_Eel_Universe.md) |
 
 本章学习目标：学习发光介质、曲线路径、强高光、黑体色和抽象能量效果。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 21，案例 10，进阶 3，封顶 2，教程 2，参考 1
 - 预览能力：完整可预览 38，视觉可预览 1
-- 整理质量：初次深读 39，二次复查 30，二次审计候选 37
+- 整理质量：初次深读 39，二次复查 31，二次审计候选 37
 
 高频辅助技术：
 
@@ -1065,7 +1065,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 - 深读：[doc](../../../deep-generated/shaders/7cjGRR-Blue_Red_Shiny_2.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体、曲线_线段距离、SDF_Raymarching、Bloom_Glow、法线_阴影_AO、反射_折射_Fresnel、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1089,7 +1089,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 
 **对照阅读**
 
-#904 Re-entry / 单 pass 的重返大气体积火球、#971 Anatomy of an explosion / 体积爆炸入门 shader、#864 pyroclastic explosion / pyroclastic noise 爆炸表面 shader、#299 Chain Spell / 魔法链环 raymarch 草图
+#394 Torus_Thingy_8 / raymarched 发光 torus/knot 小品、#181 Campfire at night / 高完成度的夜间篝火 shader、#299 Chain Spell / 魔法链环 raymarch 草图、#904 Re-entry / 单 pass 的重返大气体积火球
 
 **边界与注意**
 
@@ -1468,7 +1468,7 @@ vec2(length(p.xy)-R, p.z) 是 torus 类 SDF 的核心截面变换。；对截面
 
 **对照阅读**
 
-#299 Chain Spell / 魔法链环 raymarch 草图、#882 Promethean / 无状态体积火焰/粒子感 shader、#181 Campfire at night / 高完成度的夜间篝火 shader、#136 Hot Shower / 短小的热流冲刷行星 shader
+#299 Chain Spell / 魔法链环 raymarch 草图、#882 Promethean / 无状态体积火焰/粒子感 shader、#601 Blue Red Shiny 2 / 极简霓虹隧道 raymarch shader、#181 Campfire at night / 高完成度的夜间篝火 shader
 
 **边界与注意**
 

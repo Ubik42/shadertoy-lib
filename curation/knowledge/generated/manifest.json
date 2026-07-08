@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 647
+        "count": 648
       },
       {
         "id": "raymarching-sdf",
@@ -427,12 +427,12 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 554
+        "count": 555
       },
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 196
+        "count": 198
       },
       {
         "id": "volumetric-clouds",
@@ -457,12 +457,12 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 430
+        "count": 431
       },
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 344
+        "count": 345
       },
       {
         "id": "simulation-fluid",
@@ -492,7 +492,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 783
+        "count": 784
       },
       {
         "id": "optimization-code-golf",
@@ -502,7 +502,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 692
+        "count": 693
       }
     ],
     "pass_types": [

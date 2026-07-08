@@ -38,3 +38,17 @@ Image pass 是音乐可视化式的 synthwave 画面。`sceneOne` 画地面网�
 - 音频函数较多，移植成本主要在维护 pattern 常量和时间结构。
 - Image pass 是搭配这首歌写的，单独复用视觉时节拍依赖要拆出来。
 - Sound pass 没有额外文件，工具链需要支持 Common 中定义 `mainSound`。
+
+## 二次复查记录
+
+这篇应该作为“GPU 音乐工程/音画同步”的重点样本，而不是只归为 synthwave 视觉。它的代码层级很完整：底层是振荡器、噪声、包络、低通 saw、portamento；中层是 kick、snare、hihat、clap、bass、brass、FM lead、riser 等乐器；上层是 `introSequence`、`chorusPattern`、`bootUp`、`fullSong` 的编曲结构。这样的分层比单个 `mainSound` 函数堆公式更适合教学。
+
+音画同步的核心是共享节拍时间。Common 里定义 `beatdur`，Image pass 使用同一套 score time 去驱动网格、太阳、闪白、光杆和跑车场景切换。48 拍后画面进入第二场景，声音也叠加 chorus。学习时要把它看作一个 miniature demo timeline：声音不是背景，画面也不是纯独立动画，而是共享乐曲结构的两条输出。
+
+独特亮点是它把 Shadertoy 的 Common 用成了“音频引擎和时间总线”。`sound.glsl` 本身很薄，真正的 `mainSound` 在 Common 末尾，这会影响本地工具链和前端查看器：如果只按文件名寻找 `sound.glsl` 里的 `mainSound`，就会漏判。这篇很适合推动我们工程里对音频 pass、Common 内 `mainSound`、节拍同步元数据的识别。
+
+## 后续复查重点
+
+- 在教学手册音频章拆出“波形 -> 乐器 -> pattern -> song structure”的层级图。
+- 前端索引应标出 `mainSound` 可能定义在 Common，而不是只看 sound pass 文件。
+- 后续和 `SHTOY128`、`Cross-Galactic Ocean` 对比三种音频写法：芯片模拟、氛围合成、完整编曲。

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T05:12:55.861Z",
+  "generated_at": "2026-07-08T05:16:46.363Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -52152,9 +52152,11 @@
           "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "lighting-materials",
           "interaction-game-ui",
+          "texture-media",
           "optimization-code-golf",
           "visual-composition"
         ],
@@ -52229,6 +52231,7 @@
           "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
+          "fractal-folding",
           "lighting-materials",
           "postprocessing",
           "optimization-code-golf",
@@ -52373,6 +52376,8 @@
         "visual_score": 24,
         "matched_terms": [
           "金属|金属感|metal|metallic|gold|silver",
+          "bloom|glow|辉光|光晕",
+          "topic:postprocessing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "topic:volumetric-clouds",
@@ -52380,14 +52385,15 @@
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "segment|bezier|curve|line distance|线段距离|曲线",
-          "bloom|glow|辉光|光晕"
+          "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
           "raymarching-sdf",
           "volumetric-clouds",
           "lighting-materials",
-          "space-energy"
+          "postprocessing",
+          "space-energy",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "raymarch",
@@ -52522,11 +52528,13 @@
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机",
+          "topic:procedural-noise",
           "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "procedural-noise",
           "lighting-materials",
           "visual-composition"
         ],
@@ -52629,6 +52637,7 @@
           "fractal-folding",
           "lighting-materials",
           "postprocessing",
+          "multi-pass-feedback",
           "texture-media",
           "visual-composition"
         ],
@@ -52703,6 +52712,7 @@
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "fractal-folding",
           "lighting-materials",
           "patterns-geometry",
           "visual-composition"

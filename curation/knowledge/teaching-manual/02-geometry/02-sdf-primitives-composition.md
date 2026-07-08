@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 58，二次审计候选 46
+- 整理质量：初次深读 91，二次复查 59，二次审计候选 46
 
 高频辅助技术：
 
@@ -3115,7 +3115,7 @@ mod(p, cell)-cell/2 是快速生成重复空间结构的基础，适合洞穴、
 - 深读：[doc](../../../deep-generated/shaders/MfVfz3-_-_Tunnel_Cable.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：地形、山谷、沙漠与自然场景、性能、压缩表达、Code Golf 与 Demoscene 技巧、SDF_Raymarching、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -3139,7 +3139,7 @@ mod(p, cell)-cell/2 是快速生成重复空间结构的基础，适合洞穴、
 
 **对照阅读**
 
-#507 Structures / 极简 SDF 结构实验、#803 The road to Hell / 周期 tube/hole 布尔隧道 shader、#349 Echeveria II / 程序化多肉莲座花、#225 Just another cube / 极简但完整的发光圆角立方体 raymarch shader
+#507 Structures / 极简 SDF 结构实验、#370 Insect / 固定输入纹理驱动的程序化昆虫动画、#803 The road to Hell / 周期 tube/hole 布尔隧道 shader、#349 Echeveria II / 程序化多肉莲座花
 
 **边界与注意**
 
