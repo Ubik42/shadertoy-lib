@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 36，二次审计候选 46
+- 整理质量：初次深读 91，二次复查 38，二次审计候选 46
 
 高频辅助技术：
 
@@ -1571,7 +1571,7 @@ SDF 人头角色建模 shader。它用椭球、胶囊、圆角盒和平滑布尔
 - 深读：[doc](../../../deep-generated/shaders/4slSWf-Bender.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_restricted）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted）
 - 技术标签：风格化插画、海报、笔触与非真实感渲染、法线、阴影、AO 与基础光照、曲线_线段距离、SDF_Raymarching、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2965,7 +2965,7 @@ spiral(p, t, m, scale, size, expand) 是核心形状函数：它在二维截面�
 - 深读：[doc](../../../deep-generated/shaders/XsjXR1-Worms.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_restricted）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_restricted）
 - 技术标签：Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、解析几何求交、曲线_线段距离、SDF_Raymarching、抗锯齿、Hash_随机、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

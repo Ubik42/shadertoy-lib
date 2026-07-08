@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 627
+        "count": 628
       },
       {
         "id": "raymarching-sdf",
@@ -462,17 +462,17 @@
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 339
+        "count": 340
       },
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 222
+        "count": 224
       },
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 427
+        "count": 428
       },
       {
         "id": "space-energy",
@@ -482,7 +482,7 @@
       {
         "id": "audio-sound",
         "title": "Audio / Sound",
-        "count": 223
+        "count": 224
       },
       {
         "id": "interaction-game-ui",
@@ -492,7 +492,7 @@
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 771
+        "count": 772
       },
       {
         "id": "optimization-code-golf",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:05:38.289Z",
+  "generated_at": "2026-07-08T04:08:12.162Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -29512,6 +29512,7 @@
           "domain warp|warping|warp|域扭曲"
         ],
         "topics": [
+          "shader-fundamentals",
           "lighting-materials",
           "postprocessing",
           "patterns-geometry",
@@ -29595,6 +29596,7 @@
           "procedural-noise",
           "volumetric-clouds",
           "lighting-materials",
+          "simulation-fluid",
           "patterns-geometry",
           "visual-composition"
         ],
@@ -29650,7 +29652,9 @@
         "topics": [
           "shader-fundamentals",
           "water-terrain-nature",
-          "lighting-materials"
+          "lighting-materials",
+          "patterns-geometry",
+          "texture-media"
         ],
         "shadertoy_tags": [
           "quadtree",
@@ -29922,6 +29926,8 @@
           "volumetric-clouds",
           "water-terrain-nature",
           "lighting-materials",
+          "multi-pass-feedback",
+          "simulation-fluid",
           "texture-media",
           "visual-composition"
         ],
@@ -30126,15 +30132,17 @@
         "visual_score": 24,
         "matched_terms": [
           "机械|齿轮|活塞|装置|gear|mechanical|piston|machine|device",
+          "music|FFT|spectrum|音频|频谱",
+          "topic:audio-sound",
           "noise|simplex|perlin|value noise|噪声",
-          "topic:procedural-noise",
-          "music|FFT|spectrum|音频|频谱"
+          "topic:procedural-noise"
         ],
         "topics": [
           "shader-fundamentals",
           "procedural-noise",
           "lighting-materials",
           "patterns-geometry",
+          "audio-sound",
           "interaction-game-ui",
           "texture-media",
           "visual-composition"

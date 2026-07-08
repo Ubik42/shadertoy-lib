@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：初次深读 59，二次复查 32，二次审计候选 40
+- 整理质量：初次深读 59，二次复查 33，二次审计候选 40
 
 高频辅助技术：
 
@@ -2116,7 +2116,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 - 深读：[doc](../../../deep-generated/shaders/lljSDy-quadtree_3.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 教程，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、视频输入、可完整预览、依赖 Volume 资源
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2140,7 +2140,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 
 **对照阅读**
 
-#968 Basic Color Picker / Shadertoy 内可复用 HSV 取色器、#986 Numbers / 无贴图数字打印和调试图表 shader、#650 Relentless / 科幻高速 UI/场景 shader、#166 UI noise halo / UI 风格的噪声发光环
+#650 Relentless / 科幻高速 UI/场景 shader、#295 synthetic aperture / 合成孔径/相控阵干涉可视化 shader、#986 Numbers / 无贴图数字打印和调试图表 shader、#994 Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader
 
 **边界与注意**
 

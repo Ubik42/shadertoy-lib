@@ -34,3 +34,17 @@ deep_status: reviewed_visual_and_code
 
 - 源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。
 - 主要是 2D 动态图案，没有场景空间、材质或真实光照。
+
+## 二次复查记录
+
+这条应放进“极坐标 UI 动效 / 圆环图案”的教学章节。它的基础形态来自三个步骤：先用 `length(p)` 得到半径，再用 `id = floor(lp*NUM + .5)/NUM` 把半径量化成 20 个环，最后用 `atan(p.y,p.x)` 进入极坐标角度空间。这样每个环都可以拥有独立的旋转相位、颜色和弧段长度。
+
+`ROT_OFST` 和 `MIRROR` 是构图关键。每个环按 `id*11` 旋转，避免所有弧段同向；`p.y = abs(p.y)` 把画面镜像成更对称的“机械表盘”感。弧段开合由 `enp = angle + sin(time + id*5.5)*1.52 - 1.5` 控制，等于给每个半径层一个不同时间相位的角度窗口。
+
+triangle noise 是它的纹理亮点。`tri(fract())` 风格的折线噪声比完整 value/perlin noise 便宜，叠几层旋转扰动后足以让弧线亮度不那么干净。教学中可把它作为 HUD、音乐环、加载动画、能量阵图案的基础案例。
+
+## 后续复查重点
+
+- 标签建议：CC BY-NC-SA、极坐标、同心环、角度窗口、triangle noise、HUD 动效、正弦调色板。
+- 教学中应把“半径量化”和“角度裁切”拆开讲。
+- 可与 kaleidoscope、radial waveform、loading spinner、polar tunnel 放在同一图案章节。

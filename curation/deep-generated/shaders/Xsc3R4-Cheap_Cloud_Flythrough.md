@@ -34,3 +34,17 @@ deep_status: reviewed_visual_and_code
 
 - 物理正确性很低，作者也明确说 cloud physics 基本不存在。
 - 依赖一张噪声纹理；未见明确授权条款，先作为个人理解和技术索引资料保留。
+
+## 二次复查记录
+
+这条应作为“廉价体积云穿飞 / density accumulation hack”的案例。源码反复强调它不是正确云物理，`map` 返回的是噪声密度近似，不是 SDF 距离。raymarch 里仍然把 `d` 当作离“粒子表面”的近似距离使用，但真正渲染逻辑是：当 `d < h` 时按 `(h-d)` 产生局部密度，再乘以剩余透射 `1-td` 累积。
+
+性能策略很清楚。`trigNoise3D` 只用一层纹理噪声 `pn` 加两层三角/正弦扰动，避免在 64 步循环中做昂贵 fBm。步进也有下限 `max(d*.5, .02)`，防止在密度场里过度细分。为隐藏固定切片，源码故意给 ray 方向和长度加入 hash jitter，这会带来噪声，但能削弱规则层纹。
+
+光照同样是近似：粒子 normal `sn` 基本取 `-rd` 加一点随机，点光在相机前方，diff/spec 只是为了给云片增加角度变化。教学中这条特别适合说明“便宜体积效果可以先成立视觉，再承认它不是物理模型”。
+
+## 后续复查重点
+
+- 标签建议：廉价体积云、density accumulation、纹理噪声、ray jitter、伪法线、穿飞镜头。
+- 教学中应明确 `map` 不是 SDF，不能按标准 sphere tracing 理解。
+- 可与结构化体积采样、Cloudy Shapes、真实 single scattering 云渲染做对照。

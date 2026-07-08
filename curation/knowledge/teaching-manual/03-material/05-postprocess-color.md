@@ -41,7 +41,7 @@
 | #628 Photoshop blends / GLSL 图层混合公式库 | 已深读，可直接学习（reviewed_visual_and_code_cc0） | Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按 25 种 Photoshop 类混合模式组合，并用 5x5 网格一次性展示差异。它适合在后处理、纹理合成、UI 特效和工具型 shader 中复用，重点… | [doc](../../../deep-generated/shaders/XdS3RW-Photoshop_blends.md) |
 | #591 Buffer pass bloom / buffer atlas 版 bloom pipeline | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 buffer atlas 版 bloom pipeline：先生成高亮几何源图，再按多个 mip/lod 做模糊并存进 tile，最后把多尺度 bloom 与原图合成并 tonemap。 | [doc](../../../deep-generated/shaders/lsBfRc-Buffer_pass_bloom.md) |
 | #941 oklab - optimized color mix / OKLab 感知混色优化演示 | 已深读，建议二次审计（reviewed_visual_and_code_optimized_oklab_color_mix_deep） | 一个 OKLab 感知混色优化演示。它把线性 RGB 转到 cube-rooted LMS 空间后直接插值，再立方并转回 RGB，省掉 OKLab 标准流程中对插值无贡献的线性 Lab 矩阵变换。画面用三组颜色对并排比较优化 OKLab … | [doc](../../../deep-generated/shaders/ttcyRS-oklab_-_optimized_color_mix.md) |
-| #333 FixingPixelArt / 公共领域 CRT 像素艺术后处理 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个公共领域 CRT 像素艺术后处理 shader。它把输入图按低分辨率网格重新采样，用横向高斯、三线扫描线权重、屏幕弯曲和 RGB shadow mask 模拟街机 CRT，并把原图/扫描线/完整 CRT 三种效果并排比较。 | [doc](../../../deep-generated/shaders/XsjSzR-FixingPixelArt.md) |
+| #333 FixingPixelArt / 公共领域 CRT 像素艺术后处理 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个公共领域 CRT 像素艺术后处理 shader。它把输入图按低分辨率网格重新采样，用横向高斯、三线扫描线权重、屏幕弯曲和 RGB shadow mask 模拟街机 CRT，并把原图/扫描线/完整 CRT 三种效果并排比较。 | [doc](../../../deep-generated/shaders/XsjSzR-FixingPixelArt.md) |
 | #559 Three Pass DOF Example / 多 pass 景深示例 | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa） | 一个多 pass 景深示例。它先 raymarch 渲染反射球并在 alpha 中保存离焦半径，再用三次方向不同的 separable blur 累积大光斑，最后叠加轻微色差、tone mapping 和 gamma。 | [doc](../../../deep-generated/shaders/MsG3Dz-Three_Pass_DOF_Example.md) |
 
 ### 横向比较顺序
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：初次深读 47，二次复查 18，二次审计候选 30
+- 整理质量：初次深读 47，二次复查 19，二次审计候选 30
 
 高频辅助技术：
 
@@ -337,7 +337,7 @@ Photoshop blends 是一个 GLSL 图层混合公式库，把两张输入纹理按
 
 **对照阅读**
 
-#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#333 FixingPixelArt / 公共领域 CRT 像素艺术后处理 shader
+#333 FixingPixelArt / 公共领域 CRT 像素艺术后处理 shader、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#832 GM Shaders: CRT / 结构清楚的 CRT 后处理教程、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader
 
 **边界与注意**
 
@@ -427,7 +427,7 @@ oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 R
 - 深读：[doc](../../../deep-generated/shaders/XsjSzR-FixingPixelArt.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 参考，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：纹理、Cubemap、视频与外部媒体、纹理采样、Blur_Gaussian_Bokeh、CRT_Glitch_扫描线、Domain Warping、法线_阴影_AO、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -451,7 +451,7 @@ oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 R
 
 **对照阅读**
 
-#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#628 Photoshop blends / GLSL 图层混合公式库、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader
+#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#628 Photoshop blends / GLSL 图层混合公式库、#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#302 Palette Dithering Test / C64 调色板抖动实验
 
 **边界与注意**
 
@@ -1323,7 +1323,7 @@ Screen-space god rays 可以看成从光源方向采样 occlusion mask 的径向
 
 **对照阅读**
 
-#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#17 The Drive Home / 雨夜驾驶镜头 shader、#628 Photoshop blends / GLSL 图层混合公式库、#941 oklab - optimized color mix / OKLab 感知混色优化演示
+#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#17 The Drive Home / 雨夜驾驶镜头 shader、#628 Photoshop blends / GLSL 图层混合公式库、#333 FixingPixelArt / 公共领域 CRT 像素艺术后处理 shader
 
 **边界与注意**
 
@@ -1436,7 +1436,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 
 **对照阅读**
 
-#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#628 Photoshop blends / GLSL 图层混合公式库、#800 watercolor / 视频水彩风格化 shader
+#618 One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader、#628 Photoshop blends / GLSL 图层混合公式库、#333 FixingPixelArt / 公共领域 CRT 像素艺术后处理 shader
 
 **边界与注意**
 

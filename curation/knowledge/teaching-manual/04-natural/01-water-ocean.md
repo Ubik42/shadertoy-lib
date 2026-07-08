@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 23，参考 10，案例 3，教程 2，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 39，二次复查 18，二次审计候选 34
+- 整理质量：初次深读 39，二次复查 19，二次审计候选 34
 
 高频辅助技术：
 
@@ -1245,7 +1245,7 @@ anime water splash FX 是一个程序化水体或海面效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/NlKGWK-Lonely_Waters.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪、SDF_Raymarching、音乐 FFT、Bloom_Glow、fBM_多层噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

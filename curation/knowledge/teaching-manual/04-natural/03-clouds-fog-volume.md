@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 18，教程 16，参考 6，案例 4，进阶 4，封顶 1
 - 预览能力：完整可预览 44，视觉可预览 3，媒体缺失 2
-- 整理质量：初次深读 49，二次复查 30，二次审计候选 49
+- 整理质量：初次深读 49，二次复查 31，二次审计候选 49
 
 高频辅助技术：
 
@@ -1263,7 +1263,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 
 **对照阅读**
 
-#164 jetstream / 圆柱壳体积云隧道 shader、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#495 Above the clouds / 经典体积云海 shader、#796 hypertexture - trabeculum 2 / 纯程序 hypertexture 体积 shader
+#164 jetstream / 圆柱壳体积云隧道 shader、#338 Cheap Cloud Flythrough / 低成本云层穿飞 shader、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#495 Above the clouds / 经典体积云海 shader
 
 **边界与注意**
 
@@ -1732,7 +1732,7 @@ Sky001 是一个单 pass 体积云入门 shader。它把天空问题缩小成一
 - 深读：[doc](../../../deep-generated/shaders/Xsc3R4-Cheap_Cloud_Flythrough.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、SDF_Raymarching、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1756,7 +1756,7 @@ Sky001 是一个单 pass 体积云入门 shader。它把天空问题缩小成一
 
 **对照阅读**
 
-#495 Above the clouds / 经典体积云海 shader、#889 Sky001 / 单 pass 体积云入门 shader、#912 Volumetric cloud / 球形包围体内的体积云 raymarch shader、#1000 Nox / 单 pass 短代码月夜云雾 shader
+#495 Above the clouds / 经典体积云海 shader、#219 Storm / 基于体积 raymarch 的风暴云 shader、#889 Sky001 / 单 pass 体积云入门 shader、#164 jetstream / 圆柱壳体积云隧道 shader
 
 **边界与注意**
 
@@ -2021,7 +2021,7 @@ Shadertoy 中可以用 cubemap 分页模拟 3D volume 数据。；把光照穿�
 
 **对照阅读**
 
-#1000 Nox / 单 pass 短代码月夜云雾 shader、#284 [SH17A] Tiny Clouds / 极短体积云 shader、#889 Sky001 / 单 pass 体积云入门 shader、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例
+#1000 Nox / 单 pass 短代码月夜云雾 shader、#284 [SH17A] Tiny Clouds / 极短体积云 shader、#889 Sky001 / 单 pass 体积云入门 shader、#338 Cheap Cloud Flythrough / 低成本云层穿飞 shader
 
 **边界与注意**
 

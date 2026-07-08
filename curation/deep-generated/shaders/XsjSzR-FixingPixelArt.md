@@ -34,3 +34,17 @@ deep_status: reviewed_visual_and_code
 
 - 依赖一张输入像素图；不是生成图像本身。
 - public domain 声明降低复用顾虑，但实际项目仍要确认输入图片的授权。
+
+## 二次复查记录
+
+这条应放在“后处理 / 像素艺术显示管线 / CRT 模拟”的教学章节。它的价值不是视觉怀旧，而是把像素艺术放大拆成几个明确阶段：先定义模拟输入分辨率 `res`，再把采样位置锁回低分辨率 texel 网格，随后在线性空间里做横向滤波、扫描线权重、屏幕弯曲和 shadow mask。
+
+源码很适合讲“显示设备结构”和“图像内容”分离。`Fetch` 保证所有颜色来自 emulated pixel grid；`Horz3/Horz5` 负责横向像素扩散；`Scan` 给上中下三条扫描线加高斯权重；`Warp` 模拟 CRT 曲面；`Mask` 按屏幕坐标生成 RGB 子像素遮罩。`mainImage` 三栏对比原始、扫描线、完整 CRT，让教学效果非常直接。
+
+需要强调的是它声明 public domain，但输入图像仍是另一个授权问题。工程里复用这种后处理思路风险较低，复用具体示例图则要单独确认。它也适合作为前端 shader 查看器里的“纹理后处理”样例。
+
+## 后续复查重点
+
+- 标签建议：public domain、CRT 后处理、像素艺术、scanline、shadow mask、sRGB/linear、横向高斯滤波。
+- 教学中应展示三栏对比，说明每个阶段分别解决什么视觉问题。
+- 可与 FXAA、nearest/linear scaling、LCD 子像素 mask、复古游戏滤镜放在同一章节。
