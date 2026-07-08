@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 12，参考 6，案例 5，进阶 3，教程 2
 - 预览能力：完整可预览 20，媒体缺失 8
-- 整理质量：初次深读 28，二次复查 11，二次审计候选 27
+- 整理质量：初次深读 28，二次复查 13，二次审计候选 27
 
 高频辅助技术：
 
@@ -659,7 +659,7 @@ Image pass 加 Sound pass。Image 中 xoffset(z) 让走廊中心随 z 缓慢左�
 - 深读：[doc](../../../deep-generated/shaders/md2GDD-Inercia_Royaliptic.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_code_musicstream_missing_media）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_musicstream_missing_media）
 - 技术标签：空间重复、镜像、折叠与分形距离估计、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、音乐 FFT、纹理采样、Bloom_Glow
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 
@@ -887,7 +887,7 @@ VJ shader 可直接以 BPM beat time 作为主时间轴，而不是连续秒数�
 - 深读：[doc](../../../deep-generated/shaders/wsl3WB-Hexagone.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、空间重复、镜像、折叠与分形距离估计、SDF_Raymarching、鼠标、音乐 FFT、纹理采样、Bloom_Glow、体积渲染
 - Pass/Input：pass image 1；input musicstream 1；预览 媒体缺失
 

@@ -5,9 +5,9 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 360,
+    "queued_count": 352,
     "p0": 0,
-    "p1": 65,
+    "p1": 57,
     "p2": 295
   },
   "counts_by_category": {
@@ -15,16 +15,16 @@
     "complex-technique": 256,
     "top-200-audit": 200,
     "multi-pass-feedback": 179,
-    "preview-capability-gap": 122,
-    "media-runtime-audit": 117,
-    "missing-media": 73,
+    "preview-capability-gap": 114,
+    "media-runtime-audit": 109,
+    "missing-media": 65,
     "interaction-audit": 60,
     "preview-or-render-issue": 25,
-    "rights-risk-review": 24
+    "rights-risk-review": 23
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 65,
+    "P1": 57,
     "P2": 295
   },
   "queue": [
@@ -1880,60 +1880,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "ldGcDh",
-      "name": "Favela",
-      "zh_subtitle": "“六边形网格里的等距城市生成器”",
-      "author": "duvengar",
-      "likes": 143,
-      "sequence": 694,
-      "priority": "P1",
-      "score": 46,
-      "categories": [
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap",
-        "rights-risk-review"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Uses music/musicstream FFT input.",
-        "Rights/status flags require reuse caution."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ldGcDh",
-      "document_path": "curation/deep-generated/shaders/ldGcDh-Favela.md",
-      "local_folder": "assets/love-top-1000/000143-ldGcDh-Favela",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_cc_by_nc_sa_3_musicstream_unused",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "postprocessing",
-        "patterns-geometry",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/dj-schasko/dj-schasko-bossa-and-brazilian"
-      ],
-      "rights_flags": [
-        "cc_by_nc_sa",
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "4lVGRy",
       "name": "Orbital Flights",
       "zh_subtitle": "太空、星云或天体视觉效果",
@@ -2990,54 +2936,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "cljGR3",
-      "name": "Power (Chainsaw Man)",
-      "zh_subtitle": "用 2D SDF 分层绘制的 Power 角色肖像 shader",
-      "author": "panna_pudi",
-      "likes": 257,
-      "sequence": 217,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/cljGR3",
-      "document_path": "curation/deep-generated/shaders/cljGR3-Power_Chainsaw_Man_.md",
-      "local_folder": "assets/love-top-1000/000257-cljGR3-Power_Chainsaw_Man_",
-      "render_sample": "artifacts/render-samples/cljGR3-Power_Chainsaw_Man_.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/streetwise-rhapsody/kick-back-chainsaw-man-opening-instrumental-cover?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "Xs2fWD",
       "name": "[SH17B] Pixel Shader Dungeon",
       "zh_subtitle": "这是一个完整的 shader 回合制地牢游戏",
@@ -3095,252 +2993,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "wlVSDK",
-      "name": "Danger Noodle",
-      "zh_subtitle": "纯 SDF 建模的近景蛇头 shader",
-      "author": "BigWIngs",
-      "likes": 233,
-      "sequence": 261,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "2 missing media input(s).",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wlVSDK",
-      "document_path": "curation/deep-generated/shaders/wlVSDK-Danger_Noodle.md",
-      "local_folder": "assets/love-top-1000/000233-wlVSDK-Danger_Noodle",
-      "render_sample": "artifacts/render-samples/wlVSDK-Danger_Noodle.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "lighting-materials",
-        "patterns-geometry",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "cubemap": 2,
-        "musicstream": 2
-      },
-      "missing_media_inputs": [
-        "musicstream:ch2:https://soundcloud.com/extasis_demencial/jungle-sounds",
-        "musicstream:ch3:https://soundcloud.com/liam-seagrave/pandemic-prologue-slow-strings-suspense-music-original-horror-piano-composition"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "7dGfWW",
-      "name": "Giant Ventifacts Of Calientis V",
-      "zh_subtitle": "一幅程序化科幻沙漠插画",
-      "author": "msm01",
-      "likes": 219,
-      "sequence": 308,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/7dGfWW",
-      "document_path": "curation/deep-generated/shaders/7dGfWW-Giant_Ventifacts_Of_Calientis_V.md",
-      "local_folder": "assets/love-top-1000/000219-7dGfWW-Giant_Ventifacts_Of_Calientis_V",
-      "render_sample": "artifacts/render-samples/7dGfWW-Giant_Ventifacts_Of_Calientis_V.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "space-energy",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1,
-        "texture": 3
-      },
-      "missing_media_inputs": [
-        "musicstream:ch3:https://soundcloud.com/skaven252/a-defender-rises"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "wsl3WB",
-      "name": "Hexagone",
-      "zh_subtitle": "音频反应的六角线网 shader",
-      "author": "BigWIngs",
-      "likes": 192,
-      "sequence": 388,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wsl3WB",
-      "document_path": "curation/deep-generated/shaders/wsl3WB-Hexagone.md",
-      "local_folder": "assets/love-top-1000/000192-wsl3WB-Hexagone",
-      "render_sample": "artifacts/render-samples/wsl3WB-Hexagone.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "patterns-geometry",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/buku/front-to-back"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Ms2fWW",
-      "name": "[SH17B] HellCarting",
-      "zh_subtitle": "4k/比赛风格的地狱隧道飞行 shader",
-      "author": "Trisomie21",
-      "likes": 167,
-      "sequence": 508,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Ms2fWW",
-      "document_path": "curation/deep-generated/shaders/Ms2fWW-_SH17B_HellCarting.md",
-      "local_folder": "assets/love-top-1000/000167-Ms2fWW-_SH17B_HellCarting",
-      "render_sample": "artifacts/render-samples/Ms2fWW-_SH17B_HellCarting.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "missing-media",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "cubemap": 1,
-        "musicstream": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch1:https://soundcloud.com/outlooks/subwaytrainsoundeffect2"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ddcGW8",
-      "name": "For the neon style enjoyers",
-      "zh_subtitle": "程序化 synthwave 霓虹场景",
-      "author": "mrange",
-      "likes": 164,
-      "sequence": 530,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ddcGW8",
-      "document_path": "curation/deep-generated/shaders/ddcGW8-For_the_neon_style_enjoyers.md",
-      "local_folder": "assets/love-top-1000/000164-ddcGW8-For_the_neon_style_enjoyers",
-      "render_sample": "artifacts/render-samples/ddcGW8-For_the_neon_style_enjoyers.png",
-      "deep_status": "reviewed_visual_and_code_cc0",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "water-terrain-nature",
-        "lighting-materials",
-        "space-energy",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/lotekstyle/lotek-style-she-danced-to-tainted-love-distracted-globe-prom-night-mix?si=3d284d8939304a2db4af73bfa86ae6c2&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
-      ],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
     },
     {
       "id": "4s3GW2",
@@ -3406,56 +3058,6 @@
         "reviewed_visual_and_code"
       ],
       "second_pass_reviewed": true
-    },
-    {
-      "id": "md2GDD",
-      "name": "Inercia Royaliptic",
-      "zh_subtitle": "依赖外部 musicstream 的抽象音频反应 raymarch",
-      "author": "leon",
-      "likes": 114,
-      "sequence": 996,
-      "priority": "P1",
-      "score": 40,
-      "categories": [
-        "media-runtime-audit",
-        "missing-media",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is missing-media.",
-        "1 missing media input(s).",
-        "Uses music/musicstream FFT input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/md2GDD",
-      "document_path": "curation/deep-generated/shaders/md2GDD-Inercia_Royaliptic.md",
-      "local_folder": "assets/love-top-1000/000114-md2GDD-Inercia_Royaliptic",
-      "render_sample": "",
-      "deep_status": "reviewed_code_musicstream_missing_media",
-      "preview_capability": "missing-media",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "fractal-folding",
-        "lighting-materials",
-        "postprocessing",
-        "patterns-geometry",
-        "space-energy",
-        "audio-sound",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "musicstream": 1
-      },
-      "missing_media_inputs": [
-        "musicstream:ch0:https://soundcloud.com/diffty/dj-set-dnb-footwork-eclipse-sur-la-canopee-2017-06-03"
-      ],
-      "rights_flags": [],
-      "second_pass_reviewed": false
     },
     {
       "id": "XtVGD1",

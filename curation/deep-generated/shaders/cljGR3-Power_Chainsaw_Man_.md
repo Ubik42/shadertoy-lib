@@ -36,3 +36,21 @@ Common pass 提供了一套 2D SDF 插画工具箱，包括圆、盒、线段、
 - 这是对既有动漫角色的 fan art，本地理解可以，公开复用需注意角色 IP。
 - 源码标注 CC BY-NC-SA 3.0，不能当作可商用训练素材处理。
 - 技法偏 2D 插画构图，不是通用角色动画或骨骼系统。
+
+## 二次复查记录
+
+这篇适合放在“2D SDF 矢量插画 / 角色肖像”的高级案例。它的重点不是还原某个 IP，而是展示 shader 如何像矢量绘图软件一样组织复杂角色：Common pass 先提供圆、盒、线段、Bezier、胶囊、hook、alpha blend、描边渲染等工具，Image pass 再按图层顺序组合。
+
+最值得讲的是 `sd_bezier_rep()`。它不只返回曲线距离，还返回曲线局部坐标和参数 `t`，所以 `make_mouth()` 能沿上下两条 Bezier 唇线重复三角牙齿。牙齿不是贴图，而是沿曲线切线/法线空间重复 `sd_trig_isosceles()`，这很适合教学“曲线上的局部坐标”。
+
+头部和头发体现了 2D SDF 插画的工作方式。`make_head()` 用 egg、uneven capsule 和 smooth union 做脸和耳朵；`make_hair_back()`、`make_hair_front()` 大量使用 `sd_hook()`、Bezier 曲线、圆形裁剪和 mask，把头发切成卷曲的大块面。每层都用 `LayerStroked` 或 `LayerStrokedMask` 叠加，黑色描边来自同一个距离场的 stroke 区。
+
+动态感处理也很克制。`mainImage()` 先用 fbm 给 uv 加轻微抖动，`Params.shift` 控制头部位移、嘴唇偏移和头发高光，`p.stroke` 里混入 `fwidth` 与噪声，让边缘既有抗锯齿又有手绘不稳定感。
+
+手册里应把它和普通 2D 图案分开讲：这不是 pattern shader，而是“程序化插画资产”。学习收益在图层顺序、距离场描边、曲线局部重复和 alpha 合成。
+
+## 后续复查重点
+
+- 可补一页“Common 工具箱 -> 角色图层”的流程图。
+- 前端源码重点跳转 `sd_bezier_rep()`、`make_mouth()`、`make_hair_front()`、`LayerStrokedMask`。
+- 标注 fan art 与 CC BY-NC-SA，知识学习和公开复用要分开处理。

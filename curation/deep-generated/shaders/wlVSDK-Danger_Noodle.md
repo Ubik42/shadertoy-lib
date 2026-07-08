@@ -36,3 +36,21 @@ deep_status: reviewed_visual_and_code
 - 源码标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。
 - 该 shader 使用了明确的生物题材，后续分类应标记 reptile / creature close-up / SDF scales。
 - 本地截图没有覆盖舌头和动态视角，完整效果仍需交互复看。
+
+## 二次复查记录
+
+这篇适合放在“生物 SDF / 程序鳞片材质”的章节。它比普通 smooth union 生物更有学习价值，因为几何体块、表面鳞片、材质区分和环境反射都写在一个相对清晰的 SDF renderer 里。
+
+蛇身由 `sdBody()` 建立。它先用 `sin(p.z*.15-t)`、`sin(p.z*.1-t)` 弯曲身体，再用 `length(p.xy)-radius` 得到沿 z 延伸的管状体，并在接近表面时把 `ScaleTex()` 生成的鳞片高度加回距离。鳞片函数先在二维 UV 上做重复 cell，再比较相邻两片的形状，得到重叠鳞片的 id 与高度。
+
+蛇头由 `sdHead()` 建立。主体是拉伸球体 `sdSph()`，再用 `smax()` 做顶部、脸颊、口线和鼻孔的软裁剪；眼睛作为单独的球形距离参与 `min()`。`GetHeadScales()` 则在头部局部角度空间做 3x3 邻域随机点采样，给头部加入不规则颗粒/鳞片扰动。
+
+材质判断非常适合教学。`GetMat()` 重新评估 tongue/head/body 三个距离，按最近项返回材质 id；眼睛还会返回局部眼球坐标。`Material()` 再用 `GetNormalAndCurvature()` 同时获得法线和曲率，曲率用于边缘阴影和鳞片高光，反射向量采样 cubemap 形成湿润表皮。
+
+舌头是一个独立小亮点：`sdTongue()` 根据时间做伸缩 early-out，沿 z 方向弯曲并用 `sabs()` 分叉，说明动态附属结构也可以作为 SDF 子对象接入主距离场。
+
+## 后续复查重点
+
+- 可补“鳞片 UV -> 距离扰动 -> 材质 id”的图解。
+- 前端源码重点跳转 `ScaleTex()`、`sdBody()`、`sdHead()`、`Material()`。
+- 交互预览应提示鼠标视角和舌头动画，单帧截图不能覆盖完整行为。

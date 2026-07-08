@@ -56,12 +56,12 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #694 Favela / “六边形网格里的等距城市生成器” | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3_musicstream_unused） | Favela 是一个“六边形网格里的等距城市生成器”。它没有真实 3D 几何，而是用 hex cell 的局部坐标和大量 2D 距离函数画出房屋三面、窗户、屋顶设施和树，再用 hash/noise 让每个格子略有不同。JSON 里的 mu… | [doc](../../../deep-generated/shaders/ldGcDh-Favela.md) |
 | #967 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader | 已深读，建议二次审计（reviewed_visual_and_code_smoothstep_integral_motion_deep） | 一个用蝴蝶振翅演示 smoothstep 积分的动画教学 shader。左侧把 smoothstep 直接乘以时间作为位置，右侧先把 smoothstep 视为速度曲线并积分成位置曲线。对比说明：想从静止平滑进入匀速运动，必须积分速度，而… | [doc](../../../deep-generated/shaders/sdBSWc-Smoothstep_Integral.md) |
 | #813 [SIG15] sigmoids n sines / 纯数学 2D procedural 条目 | 已深读，建议二次审计（reviewed_visual_and_code_sigmoids_sines_2d） | 一个纯数学 2D procedural 条目。它的重点是用 sigmoid 限幅、sine 相位组、手写递归式变量依赖和多采样时间偏移，制造类似反馈/液体的迷幻结构，而不需要真正的 buffer feedback。 | [doc](../../../deep-generated/shaders/ltfXzj-_SIG15_sigmoids_n_sines.md) |
 | #221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个六边形平面层叠出来的霓虹隧道 shader。它用 hex tiling 生成蜂窝单元，再沿视线穿过多层发光平面，最后用方向模糊增强速度感和 bloom，形成彩色发光的六边形 marching 效果。 | [doc](../../../deep-generated/shaders/NdKyDw-Hex_marching.md) |
 | #487 Jeweled Vortex / 以复平面/极坐标幂变换为核心的 2D 数学漩涡 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个以复平面/极坐标幂变换为核心的 2D 数学漩涡。它用指数参数控制 zoom 和螺旋密度，结合 ceil 分段、三角调制和颜色映射，生成宝石点阵般的 vortex。 | [doc](../../../deep-generated/shaders/fdjfDc-Jeweled_Vortex.md) |
 | #586 A Spiral of Circles / 极简螺旋圆点动画 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个极简螺旋圆点动画 shader。它遍历 63 个圆，根据序号和时间计算旋转角、径向偏移和半径，用最小圆 SDF 画出螺旋点阵，并按局部 x 方向给圆边加橙蓝色差。 | [doc](../../../deep-generated/shaders/Md2yWR-A_Spiral_of_Circles.md) |
+| #258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader。它用 SDF 绘制 logo，用解析公式计算边界撞击点，并通过镜像坐标和扩散波形生成模糊反射轨迹。 | [doc](../../../deep-generated/shaders/wtcSzN-DVD_Bounce.md) |
 
 本章学习目标：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 5，二次审计候选 14
+- 整理质量：初次深读 58，二次复查 6，二次审计候选 14
 
 高频辅助技术：
 
@@ -754,7 +754,7 @@ fwidth 可以用来给程序化阶梯、fract、floor、grid line 做屏幕空�
 - 深读：[doc](../../../deep-generated/shaders/ldGcDh-Favela.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa_3_musicstream_unused）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3_musicstream_unused）
 - 技术标签：Hash、随机、噪声与 fBM、大型场景组织、材质 ID、模块化与镜头、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、2D SDF 图形、音乐 FFT、fBM_多层噪声、Hash_随机
 - Pass/Input：pass common 1，image 1；input musicstream 1；预览 媒体缺失
 

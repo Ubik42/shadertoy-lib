@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T02:49:10.000Z",
+  "generated_at": "2026-07-08T02:53:32.531Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -19439,6 +19439,7 @@
           "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
+          "patterns-geometry",
           "audio-sound",
           "texture-media",
           "visual-composition"
@@ -27164,6 +27165,7 @@
           "tonemap|tonemap|ACES|gamma|色调映射"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "lighting-materials",
@@ -44190,6 +44192,7 @@
           "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "lighting-materials",
           "audio-sound",

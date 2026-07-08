@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T02:49:10.799Z",
+  "generated_at": "2026-07-08T02:53:33.318Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -29257,6 +29257,7 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
+        "patterns-geometry",
         "audio-sound",
         "texture-media",
         "visual-composition"
@@ -29310,6 +29311,31 @@
       "evidence": {
         "score_signals": [
           {
+            "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 8,
+            "reason": "图案几何 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 14,
+            "reason": "技术是 2D SDF/线段距离"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 14,
+            "reason": "技术是 2D SDF/线段距离"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
+            "score": 22,
+            "reason": "文本强调 2D/形状"
+          },
+          {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
@@ -29330,26 +29356,6 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "foundation.shaping-2d",
-            "score": 6,
-            "reason": "基础形状 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 14,
-            "reason": "技术是 2D SDF/线段距离"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 14,
-            "reason": "技术是 2D SDF/线段距离"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 22,
-            "reason": "文本强调 2D/形状"
-          },
-          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -29363,11 +29369,6 @@
             "chapter": "material.transparency-sss",
             "score": 16,
             "reason": "主分类是有机/半透明材质"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "文本强调半透明/SSS"
           }
         ],
         "manual_reasons": [
@@ -41424,6 +41425,7 @@
       "document_path": "curation/deep-generated/shaders/7dGfWW-Giant_Ventifacts_Of_Calientis_V.md",
       "likes": 219,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
@@ -41511,6 +41513,11 @@
           },
           {
             "chapter": "foundation.shaping-2d",
+            "score": 6,
+            "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "foundation.shaping-2d",
             "score": 14,
             "reason": "技术是 2D SDF/线段距离"
           },
@@ -41533,11 +41540,6 @@
             "chapter": "systems.audio-interaction",
             "score": 8,
             "reason": "音频 topic"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 18,
-            "reason": "技术是音频/输入交互"
           }
         ],
         "manual_reasons": [
@@ -68154,6 +68156,7 @@
       "document_path": "curation/deep-generated/shaders/Ms2fWW-_SH17B_HellCarting.md",
       "likes": 167,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "lighting-materials",
         "audio-sound",

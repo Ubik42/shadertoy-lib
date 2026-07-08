@@ -52,11 +52,23 @@ Inercia Royaliptic 是一个依赖外部 musicstream 的抽象音频反应 rayma
 - 单 pass 抽象效果强，难以拆成可独立复用的物体或材质。
 - 音频采样是运行时核心，静态缩略图不能完整代表作品。
 
+## 二次复查记录
+
+这篇适合放在“音乐反应抽象 raymarch / kaleidoscope folding”的章节。它和 Hexagone 不同，音频不是背景语境，而是明确参与几何与 HUD 圆环：`fft=texture(iChannel0, vec2(0.)).r` 取低频，`fft2` 按屏幕角度采样不同频段，用来画中心圆线。
+
+`map(p)` 的结构很适合教学抽象 SDF。它先用时间和 z 坐标生成旋转相位 `t`，再在 12 次循环里对 `p.xz`、`p.yz` 旋转，对 `p.x=abs(p.x)-r*a` 做 kaleidoscope/abs folding，每层用 `length(p)-.1*a` 形成一组缩小的球状/杆状结构，并用 `material` 记录最近的是第几层。
+
+表面颗粒来自 `fbm(p*60.)`，而 `fbm()` 本身用 `abs(gyroid(p/a)*a)` 三层叠加。这不是自然噪声，而是更适合舞台抽象形体的晶格/gyroid 纹理；它让几何边缘看起来像被音频打碎。
+
+主循环中有两类 blur。屏幕边缘根据 `length(uv)` 给 ray 加 jitter；glitch blur 根据时间分块随机触发；march 过程中又用 `ray.xy += jitter*total*.0005` 做距离相关拖影。这些处理会牺牲几何精度，但能把单 pass 抽象体做成演出感。
+
+手册中应明确它的本地限制：没有原 musicstream 时，静态或 synthetic FFT 只能验证结构，不能还原表演节奏。教学重点应放在 `fft -> 参数 -> map folding -> 圆环/颜色` 的链路，而不是评价截图是否完整。
+
 ## 后续复查重点
 
 - 作为 musicstream 缺媒体样本加入媒体缺口追踪。
 - 后续如果补到可解码音源，应重新抽检 FFT 圆环和几何弹跳。
-- 二次深读可重点讲 `map()` 的折叠循环和 `fft/fft2` 的使用位置。
+- 前端源码重点跳转 `map()`、`fft/fft2` 采样、glitch blur 和 raymarch 循环。
 
 ## 结构化初稿来源
 

@@ -40,3 +40,21 @@ deep_status: reviewed_visual_and_code_cc0
 
 - 音频输入没有在当前代码路径中使用，实际不是音频响应 shader。
 - 场景由多个 2D/解析求交拼接，缺少统一的真实 3D 遮挡体系。
+
+## 二次复查记录
+
+这篇适合放在“解析求交场景合成 / synthwave 霓虹风格”的章节。它不是单一 raymarch，而是多个可解析层的组合：外天空、行星和环带、发光三角框、框内玻璃球、远山、地面网格与反射。
+
+`outerSkyRender()` 负责最大视觉背景。它对远处大球做 `raySphere()` 求交，在球面坐标上调用 `cityOfKali()`，用 Kali fractal 迭代生成类似城市灯光/分形纹理的行星表面；环带则通过斜平面 `rayPlane()` 求交，再按半径范围和 Fresnel 淡出。
+
+中景由 `triRender()` 处理。它把射线打到 z=2 平面，在二维平面上用 `equilateralTriangle()` 得到三角形距离；三角形内部直接调用 `sphereEffect()` 渲染一个独立小相机里的球体，外部则用 `gcol/max(abs(dt),0.001)` 把距离场转成强烈 neon glow。这是“2D SDF mask 内嵌 3D 小渲染器”的好例子。
+
+地面是视觉统一的关键。`groundRender()` 先求 y=0 平面交点，用 `mod2()` 生成网格距离，再用反射方向 `grr=reflect(rd,gpn)` 重新调用 `outerSkyRender()`、`mountainRender()`、`triRender()`。它不是完整递归反射，但对湿地/镜面网格已经足够可信。
+
+手册中应把它归为风格化场景合成模板：解析求交比 full raymarch 更容易控制构图，尤其适合 synthwave 这种轮廓、发光和反射主导的画面。
+
+## 后续复查重点
+
+- 与 Hexagone 对照：两者都用 neon，但一个是图案网格，一个是分层场景。
+- 前端能力提示应标记 musicstream 未采样，默认视觉不依赖音频。
+- 前端源码重点跳转 `cityOfKali()`、`triRender()`、`groundRender()`、`render()`。

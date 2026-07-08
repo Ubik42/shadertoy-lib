@@ -34,3 +34,21 @@ deep_status: reviewed_visual_and_code
 
 - 依赖多张纹理和 musicstream；本地截图只验证视觉，未验证音乐同步。
 - 代码注释提到音乐来源和 Creative Commons 3.0，使用时应单独核对音频授权。
+
+## 二次复查记录
+
+这篇适合放在“2D 程序场景绘画 / 叙事式 demoscene 插画”的章节。源码自己也说它更像 painting than coding，这个判断很准确：整幅图是把天空、星体、盐滩、风蚀岩、飞船、悬浮构筑物、车辆、镜头十字和 lens flare 一层层画出来。
+
+基础工具很少，主要是 `sdCircle()`、`sdTriangle()`、`metaDiamond()`、`fbm()` 和纹理采样。行星/月亮由两个圆相减做 crescent；星光和推进器用 `metaDiamond()` 做 L1 距离型亮斑；飞船和 hovercraft 几乎全部由三角形拼出，上下两面用不同颜色模拟体积。
+
+地貌是最值得教学的部分。`GetMesaMaxHeight()` 给每个 x 位置一个最大高度，`MesaLine` 用随时间平移的 fbm 得到风蚀岩柱顶部，`SandLine` 用多频 fbm 得到沙丘边界。后续颜色层再分别叠加垂直纹理、横向纹理、底部阴影、mesa 对沙地的投影和空气尘雾。
+
+它的“空间感”不是透视 3D，而是遮挡顺序和局部坐标修正。悬浮 Moebius rock 通过 `p += vec2(mod(...),0)` 平移后画三角面，再平移回来；飞船和车辆也先移动/缩放局部坐标再画。镜头倾斜 `TiltX` 同时影响画面、星光 flare 和局部元素，从而保持整体镜头一致性。
+
+手册中应强调它是非常好的“shader 插画分层”案例：先写世界观和构图，再用少量 SDF primitive 填充叙事物件。它不适合学习严肃物理渲染，但适合学习如何把多个程序小技法组织成完整画面。
+
+## 后续复查重点
+
+- 可补“天空 -> 地貌 -> 载具 -> 后处理”的图层顺序示意。
+- 媒体缺失主要影响音乐语境，默认视觉可从源码结构学习。
+- 前端源码重点跳转 `GetMesaMaxHeight()`、mesa/sand 段、ship triangle 段、lens flare 段。
