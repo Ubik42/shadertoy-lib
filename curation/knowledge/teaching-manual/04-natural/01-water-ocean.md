@@ -37,7 +37,7 @@
 |---|---|---|---|
 | #1 Seascape / 完全程序生成的海面 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个完全程序生成的海面 shader。它用多层噪声波构造动态高度场，通过高度场追踪找到视线与海面的交点，再用法线估计、Fresnel、天空反射和窄太阳高光塑造低机位海浪画面。适合学习无限海面、水体着色和无贴图波浪生成，不适合直接表达岸线、… | [doc](../../../deep-generated/shaders/Ms2SD1-Seascape.md) |
 | #911 Where the River Goes (+ PostFX) / 视觉判断：Where the River Goes (+ Po... | 已深读，已有二次复查记录（reviewed_visual_and_code_heightfield_river_postfx） | Where the River Goes (+ PostFX) 是一个程序化河流漫游场景。Buffer A 负责高度场河谷、水面求交、泡沫、反射折射和 CoC 输出；Buffer B 做 golden-angle DOF；Image pa… | [doc](../../../deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md) |
-| #623 Moana Water Shader / 可交互的体积水体 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | Moana Water Shader 是一个可交互的体积水体 shader。它用 SDF 水面入口、折射路径、Beer-Lambert 吸收、白浪泡沫、湿沙反射和云层天空组合出浅海泻湖效果，适合学习透明水体的完整渲染链路。 | [doc](../../../deep-generated/shaders/wlsyzH-Moana_Water_Shader.md) |
+| #623 Moana Water Shader / 可交互的体积水体 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_moana_volumetric_water） | Moana Water Shader 是一个可交互的体积水体 shader。它用 SDF 水面入口、折射路径、Beer-Lambert 吸收、白浪泡沫、湿沙反射和云层天空组合出浅海泻湖效果，适合学习透明水体的完整渲染链路。 | [doc](../../../deep-generated/shaders/wlsyzH-Moana_Water_Shader.md) |
 | #624 Castaway / 海滩与浅海完整场景 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_castaway_coastal_scene） | Castaway 是一个海滩与浅海完整场景 shader。它把相机状态、程序地形、岸线波、透明海水、泡沫、湿沙、云层天空和景深后处理拆到多个 pass 中，形成可游走的海岸线演示。适合学习自然场景组织、海水折射和互动相机 buffer 状… | [doc](../../../deep-generated/shaders/wt3XDj-Castaway.md) |
 | #895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下... | 已深读，已有二次复查记录（reviewed_visual_and_code_rough_seas_sound） | 一个把 procedural ocean、舷窗 SDF、泡沫/水下特效和 GPU sound 合成在一起的完整场景 shader。视觉上是“船舱里看风暴海面”，工程上则是单 Image 重逻辑 + 独立 sound pass。 | [doc](../../../deep-generated/shaders/DtBGWW-Rough_Seas_Porthole.md) |
 | #898 Even faster procedural ocean / 追求速度的单 pass 程序海面 | 已深读，已有二次复查记录（reviewed_visual_and_code_fast_procedural_ocean） | 一个追求速度的单 pass 程序海面。它用多层指数正弦波构造高度场，用快速 heightfield raymarch 找交点，再用 Fresnel 反射天空和太阳。适合作海面算法的轻量参考。 | [doc](../../../deep-generated/shaders/3scfD7-Even_faster_procedural_ocean.md) |
@@ -248,7 +248,7 @@ Where the River Goes (+ PostFX) 是一个程序化河流漫游场景。Buffer A 
 - 深读：[doc](../../../deep-generated/shaders/wlsyzH-Moana_Water_Shader.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_moana_volumetric_water）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、键盘、fBM_多层噪声、Value_Perlin_Simplex 噪声、Voronoi_Cellular
 - Pass/Input：pass buffer 1，image 1；input buffer 2，keyboard 1；预览 视觉可预览
 

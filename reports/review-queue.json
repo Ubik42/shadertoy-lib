@@ -5,206 +5,35 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 213,
+    "queued_count": 210,
     "p0": 0,
     "p1": 0,
-    "p2": 213,
+    "p2": 210,
     "second_pass_reviewed": 1000,
     "needs_second_pass_review": 0,
-    "quality_audited": 78,
-    "needs_quality_audit": 199
+    "quality_audited": 81,
+    "needs_quality_audit": 196
   },
   "counts_by_category": {
     "top-200-audit": 165,
-    "complex-technique": 126,
-    "multi-pass-feedback": 66,
+    "complex-technique": 123,
+    "multi-pass-feedback": 63,
     "media-runtime-audit": 36,
     "preview-or-render-issue": 30,
-    "preview-capability-gap": 22,
-    "interaction-audit": 19,
+    "preview-capability-gap": 19,
+    "interaction-audit": 16,
     "rights-risk-review": 5
   },
   "counts_by_priority": {
     "P0": 0,
     "P1": 0,
-    "P2": 213
+    "P2": 210
   },
   "counts_by_review_state": {
-    "needs-quality-audit": 199,
+    "needs-quality-audit": 196,
     "quality-audited": 14
   },
   "queue": [
-    {
-      "id": "lsyXDK",
-      "name": "Type 2 Supernova",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "Duke",
-      "likes": 143,
-      "sequence": 697,
-      "priority": "P2",
-      "score": 30,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lsyXDK",
-      "document_path": "curation/deep-generated/shaders/lsyXDK-Type_2_Supernova.md",
-      "local_folder": "assets/love-top-1000/000143-lsyXDK-Type_2_Supernova",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "wlG3RW",
-      "name": "Volumetric 3D fluid",
-      "zh_subtitle": "太空、星云或天体视觉效果",
-      "author": "tmst",
-      "likes": 141,
-      "sequence": 717,
-      "priority": "P2",
-      "score": 30,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wlG3RW",
-      "document_path": "curation/deep-generated/shaders/wlG3RW-Volumetric_3D_fluid.md",
-      "local_folder": "assets/love-top-1000/000141-wlG3RW-Volumetric_3D_fluid",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "common": 1,
-        "cubemap": 1,
-        "image": 1
-      },
-      "input_types": {
-        "cubemap": 3,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "WdtXzs",
-      "name": "Lava blaster",
-      "zh_subtitle": "流体、烟雾或粒子类动态效果",
-      "author": "michael0884",
-      "likes": 139,
-      "sequence": 742,
-      "priority": "P2",
-      "score": 30,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WdtXzs",
-      "document_path": "curation/deep-generated/shaders/WdtXzs-Lava_blaster.md",
-      "local_folder": "assets/love-top-1000/000139-WdtXzs-Lava_blaster",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 10,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
     {
       "id": "dscfRf",
       "name": "3D Water Box",

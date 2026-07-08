@@ -38,7 +38,7 @@
 | #925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟 | 已深读，已有二次复查记录（reviewed_visual_and_code_global_ecology_simulation） | [SH18] Humanity 是一个全球尺度生态/气候叙事模拟。代码结构属于 multi-buffer feedback renderer，主要技术线索包括板块与水力侵蚀、气压/温度/风场、水汽与 CO2 平流、生态种群迭代、键盘可视化… | [doc](../../../deep-generated/shaders/XttcWn-_SH18_Humanity.md) |
 | #917 3D Water Box / 程序化水体或海面效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 3D Water Box 是一个程序化水体或海面效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、volumetric rendering、lighting / m… | [doc](../../../deep-generated/shaders/dscfRf-3D_Water_Box.md) |
 | #304 Wave Propagation Effect / 经典二维水波传播示例 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个经典二维水波传播示例。两个 buffer 交替保存波场高度，用中心像素和四邻域执行离散波方程，并通过鼠标或自动雨滴注入扰动；最终 pass 根据高度梯度偏移背景纹理并叠加简单光照。 | [doc](../../../deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md) |
-| #621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | SPH 粒子各向异性液体重建 shader。它用多 buffer 保存粒子、密度、力和协方差，把每个粒子重建成沿局部协方差拉伸的椭球，再通过密度法线、折射、吸收和 cubemap 反射得到透明液体表面。 | [doc](../../../deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md) |
+| #621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_anisotropic_sph_surface_reconstruct） | SPH 粒子各向异性液体重建 shader。它用多 buffer 保存粒子、密度、力和协方差，把每个粒子重建成沿局部协方差拉伸的椭球，再通过密度法线、折射、吸收和 cubemap 反射得到透明液体表面。 | [doc](../../../deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md) |
 | #682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作... | 已深读，已有二次复查记录（reviewed_visual_and_code） | Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的基础案例。它不依赖外部纹理，只依赖反馈顺序和鼠标输入；复刻时优先保留状态打包、三次 solver 推进和鼠标 trail … | [doc](../../../deep-generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md) |
 | #722 Biological Particles / 高度压缩的多缓冲生态模拟 | 已深读，已有二次复查记录（reviewed_visual_and_code_simulation） | Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 feedback buffer 把“速度场、粒子传播、激素扩散、受力反馈”串成闭环，因此视觉会从自由粒子演化出类似细胞群落的竞争边界。知识库里应把它标成 s… | [doc](../../../deep-generated/shaders/3tBGzh-Biological_Particles.md) |
 | #771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模... | 已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3_simulation） | Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把水流模型压缩在 256x256 高度图上，通过四方向 outflow 做湖泊和河流传播，再把模拟结果作为 heightfield 渲染。对知识库来说，… | [doc](../../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md) |
@@ -71,13 +71,13 @@
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 46 |
 | 技术实现/状态与模拟/流体模拟 | 45 |
 | 技术实现/运行能力/可完整预览 | 41 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 36 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 37 |
 | 技术实现/音视频与输入/鼠标 | 35 |
 | 技术实现/程序信号/Hash_随机 | 31 |
 | 技术实现/渲染与材质/体积渲染 | 30 |
 | 技术实现/运行能力/依赖外部媒体 | 30 |
-| 技术实现/渲染与材质/法线_阴影_AO | 29 |
 | 技术实现/几何生成/SDF_Raymarching | 28 |
+| 技术实现/渲染与材质/法线_阴影_AO | 28 |
 
 ## 技术簇与合并阅读
 
@@ -139,7 +139,7 @@
 
 **对照阅读**
 
-#742 Lava blaster / 流体、烟雾或粒子类动态效果、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader、#917 3D Water Box / 程序化水体或海面效果
+#742 Lava blaster / 流体、烟雾或粒子类动态效果、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#232 Global Wind Circulation / 基于海陆图和简化气压模型的全球风场 shader、#675 FFT Fluid / 在 Shadertoy 多 buffer 中实现的频域流体模拟
 
 **边界与注意**
 
@@ -229,7 +229,7 @@ A/B ping-pong 比单 buffer 更直观，适合教学和调试波场。；波场�
 - 深读：[doc](../../../deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_anisotropic_sph_surface_reconstruct）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、体素、网格遍历与离散空间、SDF_Raymarching、体素_网格遍历、Cubemap、键盘、法线_阴影_AO
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 8，cubemap 1，keyboard 1；预览 视觉可预览
 
@@ -761,7 +761,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_emergent_life_particle_slime_fluid）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪、Cubemap、键盘、纹理采样、法线_阴影_AO、体积渲染、依赖外部媒体
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪、Cubemap、键盘、纹理采样、Value_Perlin_Simplex 噪声、法线_阴影_AO、体积渲染
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 9，keyboard 2，texture 2，cubemap 1；预览 视觉可预览
 
 **为什么读它**
@@ -798,7 +798,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_satin_flow_curvature_advection）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、法线、阴影、AO 与基础光照、曲线_线段距离、高度场追踪、键盘、抗锯齿、Blur_Gaussian_Bokeh
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、PBR、BRDF、粗糙度与金属度、法线、阴影、AO 与基础光照、高度场追踪、键盘、抗锯齿、Blur_Gaussian_Bokeh、PBR_BRDF
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 12，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -1124,7 +1124,7 @@ Common 里定义基础常量，Buffer A 保存每条鱼的位置和速度。每�
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#855 The Chaos Factory / 太空、星云或天体视觉效果、#675 FFT Fluid / 太空、星云或天体视觉效果
+#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#855 The Chaos Factory / 太空、星云或天体视觉效果、#675 FFT Fluid / 在 Shadertoy 多 buffer 中实现的频域流体模拟
 
 **边界与注意**
 
@@ -2003,27 +2003,27 @@ Shadertoy 没有粒子数组时，可把每个粒子存在 buffer 像素里，�
 - 粒子没有持久状态，运动完全由噪声场决定。
 - 颜色和粒子参数固定，缺少交互或音频响应。
 
-### #675 FFT Fluid / 太空、星云或天体视觉效果
+### #675 FFT Fluid / 在 Shadertoy 多 buffer 中实现的频域流体模拟
 
 - 原站：https://www.shadertoy.com/view/wdBGWG
 - 深读：[doc](../../../deep-generated/shaders/wdBGWG-FFT_Fluid.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 90
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fft_spectral_fluid）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、SDF_Raymarching、键盘、鼠标、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 6，keyboard 2；预览 视觉可预览
 
 **为什么读它**
 
-FFT Fluid 是一个太空、星云或天体视觉效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、lighting / material shading、temporal feedback / accumulation、simulation / iterative state。它还会采样 keyboard 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+FFT Fluid 是一个在 Shadertoy 多 buffer 中实现的频域流体模拟。它用四个 buffer 拆分 FFT，把扩散和不可压投影放到频域处理，再回到空间域做平流与扰动输入，最后显示灰度烟雾/染料式流场或 FFT 频谱视图。它适合作为“spectral fluid / shader 内 FFT / 频域扩散与投影”的稀有学习样本。
 
 **做法拆解**
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：219 - GLSL 字节数：5908 - 主要函数名：Hash, IHash, cexp, cis, cprod, dot2, factor, inp, mainImage, rand2, randn, setRadix - bufferReads: 7 - textureSamples: 2 - loops: 2 - noiseMentions: 3 - raymarchMentions: 0 - sdfMentions: 0 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 1:keyboard /…
+这是多 buffer 的 spectral fluid / FFT 流体实验。Common 提供复数运算和 FFT 分解控制：FFT_DIR 在 FORWARD/BACKWARD 间按帧切换，setRadix() 设置 x/y 方向分块尺寸，cprod()、cis()、cexp() 负责复数乘法和旋转因子。它不是 raymarch/SDF，也不是材质 shading 作品。 四个 buffer 共同执行分解 FFT 管线：Buffer A 做 x 方向第一段变换，Buffer B 做 x 方向合并，Buffer C 做 y 方向第一段变换，Buffer D 做 y 方向合并和流体步骤。由于作者复用了所有 buffer 的 forward/backward 两套流程，运行速度标注为 30fps。 流体逻辑集中在 Buffer D。FORWARD 阶段拿到频域速度后执行扩散衰减、去散度/不可压投影和可选长度保持；BACKWARD 阶段回到空间域并允许鼠标/键盘注入扰动。Image pass 在正常空间视图和 FFT 频谱视图之间切换显示。 Pass 结构如下： | Pass | Type | File | Inputs | Outputs | |---|---|---|---|---| | Image | image | image.glsl | 1:keyboard /presets/tex00.jpg<br>3:buffer /media/previz/buffer03.png | 0:4dfGRr | | Common | common | common.glsl | - | - | | Buffer A | b…
 
 **独特亮点**
 
-用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把外部纹理/音频/视频等输入当作可替换资源层。
+复杂频域算法可以拆成多个 buffer pass，每个 pass 负责一个方向或一个 radix 阶段。；GLSL 中用 vec2 表示复数，再用 cprod/cexp 实现 FFT twiddle factor。；对流体扩散和不可压投影，频域处理可以比空间域 Jacobi 迭代更直接。；给前端同时展示空间视图和 FFT 视图，有助于理解“频域处理、空间域平流”的分工。
 
 **学习动作**
 
@@ -2033,13 +2033,13 @@ FFT Fluid 是一个太空、星云或天体视觉效果。代码结构属于 mul
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#753 Everything's A Caustic / “流体场驱动焦散”的多 pass shader、#917 3D Water Box / 程序化水体或海面效果、#855 The Chaos Factory / 太空、星云或天体视觉效果
+#925 [SH18] Humanity / [SH18] Humanity 是一个全球尺度生态/气候叙事模拟、#917 3D Water Box / 程序化水体或海面效果、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#742 Lava blaster / 流体、烟雾或粒子类动态效果
 
 **边界与注意**
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000145-wdBGWG-FFT_Fluid/thumbnail.jpg
+- 当前没有本地 render sample，只能以缩略图和源码为准；后续应补正常流场视图和 FFT view。
+- 代码是算法实验，视觉调色很克制，不适合作为“漂亮烟雾材质”直接参考。
+- FFT 拆 pass 对 buffer 顺序、帧奇偶和分辨率约束敏感，改动前必须先理解 FFT_DIR 与 setRadix()。
 
 ### #383 single pass CFD / 这是一个单 buffer 的二维流体近似
 
@@ -2048,7 +2048,7 @@ FFT Fluid 是一个太空、星云或天体视觉效果。代码结构属于 mul
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_rotational_self_advection_cfd）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、键盘、纹理采样、分形_空间折叠、Hash_随机、反射_折射_Fresnel、依赖外部媒体、依赖键盘_鼠标交互
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、键盘、纹理采样、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声、反射_折射_Fresnel、依赖外部媒体
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T11:07:46.838Z",
+  "generated_at": "2026-07-08T11:12:49.244Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -46992,15 +46992,16 @@
         "技术实现/音视频与输入/Cubemap",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/纹理采样",
+        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
+        "技术实现/状态与模拟/元胞自动机",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/粒子系统",
         "技术实现/状态与模拟/反应扩散"
       ],
       "preview_capability": "visual-only",
@@ -51645,18 +51646,52 @@
         "技术实现/音视频与输入/纹理采样",
         "技术实现/程序信号/分形_空间折叠",
         "技术实现/程序信号/Hash_随机",
+        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
+        "技术实现/状态与模拟/元胞自动机",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
-        "技术实现/状态与模拟/多 Pass 管线"
+        "技术实现/状态与模拟/多 Pass 管线",
+        "技术实现/状态与模拟/粒子系统",
+        "技术实现/状态与模拟/反应扩散"
       ],
       "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 18,
+            "reason": "文本强调模拟系统"
+          },
           {
             "chapter": "systems.multipass-feedback",
             "score": 10,
@@ -51683,39 +51718,9 @@
             "reason": "pass 数量 2"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
-          {
             "chapter": "foundation.coordinates-color",
             "score": 16,
             "reason": "基础 shader topic"
-          },
-          {
-            "chapter": "foundation.coordinates-color",
-            "score": 30,
-            "reason": "文本强调调色/颜色函数"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "分形/折叠 topic"
-          },
-          {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 8,
-            "reason": "重复几何 topic"
           }
         ],
         "manual_reasons": [
@@ -73831,25 +73836,55 @@
       ],
       "visual_category": "主分类/抽象与图案/噪声纹理",
       "technique_paths": [
-        "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/高度场追踪",
         "技术实现/音视频与输入/键盘",
         "技术实现/后处理/抗锯齿",
         "技术实现/后处理/Blur_Gaussian_Bokeh",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
+        "技术实现/状态与模拟/元胞自动机",
         "技术实现/状态与模拟/反馈 Buffer",
         "技术实现/状态与模拟/流体模拟",
-        "技术实现/状态与模拟/多 Pass 管线"
+        "技术实现/状态与模拟/多 Pass 管线",
+        "技术实现/状态与模拟/粒子系统",
+        "技术实现/状态与模拟/反应扩散"
       ],
       "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 10,
+            "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 18,
+            "reason": "文本强调模拟系统"
+          },
           {
             "chapter": "systems.multipass-feedback",
             "score": 10,
@@ -73874,36 +73909,6 @@
             "chapter": "systems.multipass-feedback",
             "score": 7,
             "reason": "pass 数量 6"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 10,
-            "reason": "模拟/流体 topic"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 22,
-            "reason": "技术是模拟/粒子/反应扩散"
-          },
-          {
-            "chapter": "systems.simulation-fluid-particles",
-            "score": 18,
-            "reason": "文本强调模拟系统"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "程序噪声 topic"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
           },
           {
             "chapter": "natural.clouds-fog-volume",
@@ -91014,20 +91019,21 @@
       "sequence": 675,
       "id": "wdBGWG",
       "name": "FFT Fluid",
-      "zh_subtitle": "太空、星云或天体视觉效果",
+      "zh_subtitle": "在 Shadertoy 多 buffer 中实现的频域流体模拟",
       "author": "rory618",
       "source_url": "https://www.shadertoy.com/view/wdBGWG",
       "document_path": "curation/deep-generated/shaders/wdBGWG-FFT_Fluid.md",
       "likes": 145,
       "topics": [
         "raymarching-sdf",
-        "procedural-noise",
         "volumetric-clouds",
         "lighting-materials",
         "multi-pass-feedback",
         "simulation-fluid",
+        "patterns-geometry",
         "space-energy",
-        "interaction-game-ui"
+        "interaction-game-ui",
+        "visual-composition"
       ],
       "primary_chapter": "systems.simulation-fluid-particles",
       "primary_chapter_title": "流体、粒子、反应扩散与元胞自动机",
@@ -91044,11 +91050,12 @@
       "difficulty": 5,
       "role": "reference",
       "priority": 90,
-      "why_learn": "FFT Fluid 是一个太空、星云或天体视觉效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、lighting / material shading、temporal feedback / accumulation、simulation / iterative…",
+      "why_learn": "FFT Fluid 是一个在 Shadertoy 多 buffer 中实现的频域流体模拟。它用四个 buffer 拆分 FFT，把扩散和不可压投影放到频域处理，再回到空间域做平流与扰动输入，最后显示灰度烟雾/染料式流场或 FFT 频谱视图。它适合作为“spectral fluid / shader 内 FFT / 频域扩散与投影”的稀有学习样本。",
       "key_takeaways": [
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "用上一帧 buffer 做时间积累、反馈或稳定采样。",
-        "把外部纹理/音频/视频等输入当作可替换资源层。"
+        "复杂频域算法可以拆成多个 buffer pass，每个 pass 负责一个方向或一个 radix 阶段。",
+        "GLSL 中用 vec2 表示复数，再用 cprod/cexp 实现 FFT twiddle factor。",
+        "对流体扩散和不可压投影，频域处理可以比空间域 Jacobi 迭代更直接。",
+        "给前端同时展示空间视图和 FFT 视图，有助于理解“频域处理、空间域平流”的分工。"
       ],
       "prerequisites": [
         "纹理采样",
@@ -91060,7 +91067,7 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/抽象与图案/噪声纹理",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
@@ -91112,41 +91119,41 @@
             "reason": "pass 数量 6"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "程序噪声 topic"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
-          {
             "chapter": "systems.simulation-fluid-particles",
             "score": 10,
             "reason": "模拟/流体 topic"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 22,
+            "reason": "技术是模拟/粒子/反应扩散"
+          },
+          {
+            "chapter": "systems.simulation-fluid-particles",
+            "score": 18,
+            "reason": "文本强调模拟系统"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 4,
+            "reason": "交互 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
           }
         ],
         "manual_reasons": [
           "FFT/Fourier 流体模拟",
           "多 buffer 反馈、复数/频域操作和 keyboard 控制构成 shader 内频域流体实验"
         ],
-        "summary_excerpt": "FFT Fluid 是一个太空、星云或天体视觉效果。代码结构属于 multi-buffer feedback renderer，主要技术线索包括 procedural noise / fbm、lighting / material shading、temporal feedback / accumulation、simulation / iterative state。它还会采样 keyboard 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "FFT Fluid 是一个在 Shadertoy 多 buffer 中实现的频域流体模拟。它用四个 buffer 拆分 FFT，把扩散和不可压投影放到频域处理，再回到空间域做平流与扰动输入，最后显示灰度烟雾/染料式流场或 FFT 频谱视图。它适合作为“spectral fluid / shader 内 FFT / 频域扩散与投影”的稀有学习样本。"
       }
     },
     {

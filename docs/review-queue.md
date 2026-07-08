@@ -7,14 +7,14 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 ## Summary
 
 - Shader records: 1000
-- Queued records: 213
+- Queued records: 210
 - P0: 0
 - P1: 0
-- P2: 213
+- P2: 210
 - Second-pass reviewed in corpus: 1000
 - Needs second-pass review in corpus: 0
-- Quality-audited in corpus: 78
-- Needs quality audit in queue: 199
+- Quality-audited in corpus: 81
+- Needs quality audit in queue: 196
 
 ## Priority Counts
 
@@ -22,35 +22,32 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 |---|---:|
 | P0 | 0 |
 | P1 | 0 |
-| P2 | 213 |
+| P2 | 210 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
 | top-200-audit | 165 |
-| complex-technique | 126 |
-| multi-pass-feedback | 66 |
+| complex-technique | 123 |
+| multi-pass-feedback | 63 |
 | media-runtime-audit | 36 |
 | preview-or-render-issue | 30 |
-| preview-capability-gap | 22 |
-| interaction-audit | 19 |
+| preview-capability-gap | 19 |
+| interaction-audit | 16 |
 | rights-risk-review | 5 |
 
 ## Review State Counts
 
 | Review State | Count |
 |---|---:|
-| needs-quality-audit | 199 |
+| needs-quality-audit | 196 |
 | quality-audited | 14 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Review State | Audit Categories | Reasons |
 |---|---:|---|---|---|---|---|
-| P2 | 30 | [Type 2 Supernova<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/lsyXDK-Type_2_Supernova.md) | lsyXDK | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
-| P2 | 30 | [Volumetric 3D fluid<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/wlG3RW-Volumetric_3D_fluid.md) | wlG3RW | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
-| P2 | 30 | [Lava blaster<br>流体、烟雾或粒子类动态效果](../curation/deep-generated/shaders/WdtXzs-Lava_blaster.md) | WdtXzs | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 30 | [3D Water Box<br>程序化水体或海面效果](../curation/deep-generated/shaders/dscfRf-3D_Water_Box.md) | dscfRf | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 30 | [Dynamical Flame<br>太空、星云或天体视觉效果](../curation/deep-generated/shaders/lld3z8-Dynamical_Flame.md) | lld3z8 | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 30 | [galaxy spirals: ellipmod +Perlin<br>噪声函数与程序纹理](../curation/deep-generated/shaders/Ms3czX-galaxy_spirals_ellipmod_Perlin.md) | Ms3czX | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
@@ -128,4 +125,7 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 | P2 | 16 | [Rainforest<br>程序化山地雨林渲染器](../curation/deep-generated/shaders/4ttSWf-Rainforest.md) | 4ttSWf | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 6).<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 16 | [Flame<br>简洁的距离场火焰 shader](../curation/deep-generated/shaders/MdX3zr-Flame.md) | MdX3zr | needs-quality-audit | complex-technique, top-200-audit | Top 200 liked corpus audit candidate (sequence 14).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 16 | [Elevated<br>程序化山地飞行场景](../curation/deep-generated/shaders/MdX3Rr-Elevated.md) | MdX3Rr | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 18).<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| ... | ... | ... | ... | ... | ... | 133 more in JSON report |
+| P2 | 16 | [2D Clouds<br>轻量 2D 程序云 shader](../curation/deep-generated/shaders/4tdSWr-2D_Clouds.md) | 4tdSWr | needs-quality-audit | complex-technique, top-200-audit | Top 200 liked corpus audit candidate (sequence 25).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P2 | 16 | [Very fast procedural ocean<br>追求速度的程序海面 shader](../curation/deep-generated/shaders/MdXyzX-Very_fast_procedural_ocean.md) | MdXyzX | needs-quality-audit | complex-technique, top-200-audit | Top 200 liked corpus audit candidate (sequence 27).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P2 | 16 | [Sirenian Dawn<br>程序化外星黎明地形 shader](../curation/deep-generated/shaders/XsyGWV-Sirenian_Dawn.md) | XsyGWV | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 37).<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| ... | ... | ... | ... | ... | ... | 130 more in JSON report |

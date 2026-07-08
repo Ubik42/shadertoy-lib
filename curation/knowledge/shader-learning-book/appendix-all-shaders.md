@@ -678,7 +678,7 @@
 | 672 | Ray Marching: Part 2 / ray marching 教程 shader | SDF 基元、布尔组合与 Raymarching | 2 | tutorial | 96 | [doc](../../deep-generated/shaders/lt33z7-Ray_Marching_Part_2.md) |
 | 673 | Matroshka! / 音频生成或音画同步 | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 90 | [doc](../../deep-generated/shaders/XlcSzM-Matroshka_.md) |
 | 674 | Root Sanctum / 沿弯曲路径飞行的分形根系洞穴 | 空间重复、镜像、折叠与分形距离估计 | 4 | core | 90 | [doc](../../deep-generated/shaders/3c2fz1-Root_Sanctum.md) |
-| 675 | FFT Fluid / 太空、星云或天体视觉效果 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 90 | [doc](../../deep-generated/shaders/wdBGWG-FFT_Fluid.md) |
+| 675 | FFT Fluid / 在 Shadertoy 多 buffer 中实现的频域流体模拟 | 流体、粒子、反应扩散与元胞自动机 | 5 | reference | 90 | [doc](../../deep-generated/shaders/wdBGWG-FFT_Fluid.md) |
 | 676 | Cosmic Marble / 透明 marble blob 的 raymarch 示例 | 反射、折射、Fresnel 与玻璃/水/晶体 | 4 | core | 91 | [doc](../../deep-generated/shaders/llSSWW-Cosmic_Marble.md) |
 | 677 | tripney spears / tripney spears 是“视频亮度高度图 + 程序版画... | Bloom、景深、运动模糊、色调映射与风格化后期 | 4 | core | 90 | [doc](../../deep-generated/shaders/4ssBWS-tripney_spears.md) |
 | 678 | Piano / 用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的硬表面场景 | 大型场景组织、材质 ID、模块化与镜头 | 5 | reference | 91 | [doc](../../deep-generated/shaders/ldl3zN-Piano.md) |

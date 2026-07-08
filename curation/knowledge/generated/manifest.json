@@ -63,7 +63,7 @@
       "reviewed_code_preview_limited": 2,
       "reviewed_code_preview_limited_radiance_cascades_cubemap": 1,
       "reviewed_code_preview_limited_water_elemental": 1,
-      "reviewed_visual_and_code": 512,
+      "reviewed_visual_and_code": 509,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_forest_moon_fog_deep": 1,
       "reviewed_visual_and_code_2d_gradient_mesh_wave_warp_deep": 1,
@@ -233,6 +233,7 @@
       "reviewed_visual_and_code_kifs_fractalscape": 1,
       "reviewed_visual_and_code_kilobyte_gyroid_field_march_deep": 1,
       "reviewed_visual_and_code_kleinian_path_traced_feedback": 1,
+      "reviewed_visual_and_code_lava_voronoi_particle_fluid": 1,
       "reviewed_visual_and_code_light_rays_2d": 1,
       "reviewed_visual_and_code_lightweight_dune_heightfield_deep": 1,
       "reviewed_visual_and_code_liquid_carbon_demoscene_dof": 1,
@@ -409,6 +410,7 @@
       "reviewed_visual_and_code_triplanar_cave_raymarch_texture_deep": 1,
       "reviewed_visual_and_code_truchet_brdf": 1,
       "reviewed_visual_and_code_tutorial": 2,
+      "reviewed_visual_and_code_type2_supernova_volumetric_remnant": 1,
       "reviewed_visual_and_code_typist_bokeh_font_texture": 1,
       "reviewed_visual_and_code_underwater_surface_shafts_deep": 1,
       "reviewed_visual_and_code_underwater_terrain_caustics_godrays_deep": 1,
@@ -422,6 +424,7 @@
       "reviewed_visual_and_code_video_glitch_rgb_shift_deep": 1,
       "reviewed_visual_and_code_video_sketch_filter": 1,
       "reviewed_visual_and_code_volume_explosion_bounding_sphere_deep": 1,
+      "reviewed_visual_and_code_volumetric_3d_fluid_cubemap": 1,
       "reviewed_visual_and_code_volumetric_cloud_keyboard": 1,
       "reviewed_visual_and_code_volumetric_cloud_runtime": 1,
       "reviewed_visual_and_code_volumetric_clouds": 1,
@@ -475,7 +478,7 @@
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 558
+        "count": 557
       },
       {
         "id": "fractal-folding",
@@ -495,7 +498,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 777
+        "count": 774
       },
       {
         "id": "path-tracing",
@@ -510,7 +513,7 @@
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 350
+        "count": 349
       },
       {
         "id": "simulation-fluid",
@@ -545,7 +548,7 @@
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 150
+        "count": 151
       },
       {
         "id": "visual-composition",
