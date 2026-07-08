@@ -55,6 +55,14 @@ Pass 结构如下：
 - 将它和其它 SDF 角色条目做横向表：身体体块、四肢、脸部、材质 id、阴影。
 - 如果做生成提示词，不输出可复刻源码，只抽象成建模策略。
 
+## 二次复查记录
+
+这条是高质量 SDF 角色建模阅读案例，但必须保持 restricted/IP 风险标记。源码明确限制分发、产品使用和 AI 训练，角色本身也有 IP 识别风险，因此知识库只总结建模方法，不把它当素材或代码模板。学习者应看的是 `map` 如何组织角色，而不是复制具体参数。
+
+建模结构非常典型：身体先用大 ellipsoid 建主轮廓，四肢和手指大量使用 `sdSegment` capsule，眼睛、嘴、牙齿、角通过局部坐标、减法 `opS`、smooth union `smin` 和材质 id 分区完成。`map` 返回距离与 id，`intersect` 做角色/地面 raymarch，`calcNormal`、`softshadow`、`texturize`、`fbm` 负责法线、阴影和无 UV 材质。识别度来自眼睛、嘴和四肢比例，而不是几何数量本身。
+
+手册中可把它和 `On the salt lake`、`Moebius Ants` 对照：一个讲关键帧人物，一个讲昆虫模块，一个讲单体卡通角色。它的教学价值是角色 SDF 的“部件优先级”：先保证大体块和高识别部位，再用材质/噪声补皮肤与地面细节。边界是手工参数维护成本高，风格迁移困难。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/MsXGWr-Mike.md`

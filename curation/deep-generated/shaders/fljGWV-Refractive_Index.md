@@ -88,6 +88,14 @@ Refractive Index 是一个“先追激光路径，再从相机看折射场”的
 - 适合归入 raymarching-sdf、lighting-materials、postprocessing、multi-pass-feedback。
 - 可作为“液态玻璃/折射光束/色散”的检索参考之一。
 
+## 二次复查记录
+
+这条是折射专题中很有价值的“小型光路可视化”案例。它不是从相机直接看透明物体就结束，而是先从激光源发射一条射线，在 `map` 的折射几何中记录最多 10 个碰撞点；相邻碰撞点再由 `caps` 变成 capsule SDF，交给 `map2` 作为可见激光线段。也就是说，第一阶段生成“光的路径几何”，第二阶段才让相机看到这些路径。
+
+色散和反馈都是风格化工程取舍。每像素 `ior` 用随机值轻微扰动，RGB 的 `diff` 根据 IOR 差异偏移，产生 chromatic aberration/dispersion；`refract` 失败时 fallback 到 `reflect`，避免全反射导致路径中断；`atm` 在靠近 laser capsule 时累积体积光；最后与上一帧 `mix(col, prev, 0.7)` 降噪并形成残影。Image pass 只做 tone/gamma。
+
+教学手册里应把它放在“折射、色散、激光路径、feedback denoise”的交叉点。它适合启发液态玻璃、激光穿晶体、彩色折射光束等效果，但不能当作物理光学模型：IOR 是 per-pixel 随机，路径数量有限，feedback 有拖影。学习重点是两阶段思路：先追路径，再把路径变成可渲染几何。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/fljGWV-Refractive_Index.md`

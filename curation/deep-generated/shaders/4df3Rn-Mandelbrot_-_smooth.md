@@ -87,3 +87,11 @@ float sn = n - log2(log2(dot(z,z))) + 4.0;
 - 作者源码声明为教育用途限制，不能当作可自由复用的商业/非商业代码素材。
 - 这是 2D Mandelbrot 讲解案例，不涉及距离估计、orbit trap 或 3D fractal raymarch。
 - 平滑计数改善的是外部逃逸颜色，不会改变集合本身的数学边界。
+
+## 二次复查记录
+
+这条是“分形迭代如何变成连续颜色”的基础课程样本。`mandelbrot(c)` 先做 cardioid 和 period-2 bulb 内部快速测试，跳过确定不会逃逸的大量黑色区域；正式递推是标准 `z = z*z + c`，最多 512 次，逃逸半径阈值为 256。这里已经能讲清 Mandelbrot 的三件事：复平面映射、逃逸判断、内部优化。
+
+重点在 smooth iteration count。普通迭代次数 `n` 是整数，会产生明显色带；`sn = n - log2(log2(dot(z,z))) + 4.0` 用逃逸时的半径修正整数层级，让颜色在相邻逃逸层之间连续。`al` 随时间在 `n` 与 `sn` 之间切换，让作品本身成为“色带 vs 平滑”的对照实验。cosine palette 和 2x2 AA 则负责把连续标量变成可读图像。
+
+教学手册里应把它放在二维分形第一课或第二课：先看离散 escape time，再看平滑逃逸值。它不是 Mandelbulb、distance estimator 或 orbit trap，不该和 3D 分形 raymarch 混为一类。源码有教育用途限制，只能作为机制分析和链接参考；若要做可复用 Mandelbrot 教程，应重写自有实现。

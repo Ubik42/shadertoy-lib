@@ -69,7 +69,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 43，二次审计候选 16
+- 整理质量：初次深读 58，二次复查 44，二次审计候选 16
 
 高频辅助技术：
 
@@ -1925,7 +1925,7 @@ fract 和 floor 同时使用，可分别获得 tile 内形状和 tile 级相位�
 - 深读：[doc](../../../deep-generated/shaders/XtSBDK-wave_greek_frieze_5_animated_.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：2 / 案例，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_polar_frieze_spiral_shortcode_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_polar_frieze_spiral_shortcode_deep）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、风格化插画、海报、笔触与非真实感渲染、纹理采样、抗锯齿、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

@@ -56,6 +56,14 @@ Pass 结构如下：
 - 比较它与简化 2D sky cloud shader 的成本和可控性。
 - 在前端索引中标注外部 texture 是噪声资源，不是模型或图片主体。
 
+## 二次复查记录
+
+这条是体积云学习路径里的核心样本。它先用 `rsi` 对地球半径、云底高度和云顶高度做球壳求交，而不是把云层当无限平板；这样远处地平线和低角度云海更自然。`gatherPositions` 负责从屏幕、鼠标和时间组织相机方向、太阳方向和世界向量，是后续所有积分的输入。
+
+云密度由 `Get3DNoise` 和 `getClouds` 生成：一张 2D 噪声纹理被按 z slice 偏移当 packed 3D noise 使用，再叠加 1x、2x、7x、16x 多频密度，并按高度限制在云层中部。`calculateVolumetricClouds` 沿视线做低步数积分，`getSunVisibility` 沿太阳方向做 shadowing，Beer/powder 项和相位函数决定云体明暗。`calculateVolumetricLight` 则把高度雾、云影和太阳方向整合成大气光束。
+
+教学时要强调它是实时近似，不是严格物理模拟。它值得学习的是模块拆分：球壳范围、密度函数、主视线积分、太阳遮挡、大气散射、dither 和 tone mapping。Bayer 抖动用于掩盖低步数 banding；噪声贴图决定云形质量。它适合和简单 2D sky cloud 对照，让学习者理解体积云成本主要花在哪。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/MstBWs-Real_time_PBR_Volumetric_Clouds.md`

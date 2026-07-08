@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 72，二次审计候选 48
+- 整理质量：初次深读 92，二次复查 73，二次审计候选 48
 
 高频辅助技术：
 
@@ -1817,7 +1817,7 @@ Rhodium Fractalscape 是一个分形结构或迭代形体效果。代码结构�
 - 深读：[doc](../../../deep-generated/shaders/4df3Rn-Mandelbrot_-_smooth.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：2 / 教程，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mandelbrot_smooth_iteration_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mandelbrot_smooth_iteration_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、抗锯齿、分形_空间折叠、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

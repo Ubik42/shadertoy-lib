@@ -58,7 +58,6 @@
 |---|---|---|---|
 | #892 Creation Stone / 透明蓝色宝石/水晶 shader | 已深读，建议二次审计（reviewed_visual_and_code_creation_stone_density_feedback） | Creation Stone 是一个透明蓝色宝石/水晶 shader。它先在 Buffer A raymarch 多面体外壳并缓存法线与距离，再在 Image pass 中折射进入内部密度场，混合 cubemap 反射、Fresnel、蓝… | [doc](../../../deep-generated/shaders/XdcyDM-Creation_Stone.md) |
 | #833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例 | 已深读，建议二次审计（reviewed_visual_and_code_refractive_crystal_volume） | 一个透明晶体里的体积散射案例。它用 SDF 平面切割生成 gem 外形，用 cubemap 做反射/折射环境，用 3D Perlin atlas 填充内部彩色密度，并通过近/远表面折射、Fresnel 和内部 Beer-Lambert 积… | [doc](../../../deep-generated/shaders/slccDX-CURIOUS_CRYSTAL.md) |
-| #704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass... | 已深读，建议二次审计（reviewed_visual_and_code_feedback_refraction） | Refractive Index 是一个“先追激光路径，再从相机看折射场”的小型 multipass 折射样本。它用随机 IOR 近似色散，用 capsule SDF 表示激光线段，用上一帧反馈稳定噪声。适合作为折射、色散、体积光和 fe… | [doc](../../../deep-generated/shaders/fljGWV-Refractive_Index.md) |
 | #932 A lonely diamond... / raymarch 透明钻石 shader | 已深读，建议二次审计（reviewed_visual_and_code_transparent_diamond_refraction_deep） | 一个 raymarch 透明钻石 shader。几何上，它用多组平面半空间交集构造可变切面数的钻石形体；材质上，它在命中表面后对 R/G/B 通道分别进行多次折射和反射，使用不同折射率模拟色散，并在射线逃出时采样 cubemap 环境。最… | [doc](../../../deep-generated/shaders/ltfXDM-A_lonely_diamond.md) |
 
 本章学习目标：学习透明介质和水体的视觉来源：视角、折射、反射、色散和环境。
@@ -69,7 +68,7 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：初次深读 40，二次复查 33，二次审计候选 30
+- 整理质量：初次深读 40，二次复查 34，二次审计候选 30
 
 高频辅助技术：
 
@@ -787,7 +786,7 @@ CC0 云晶体 shader。它用四次球体解析求交生成圆角玻璃晶体外
 - 深读：[doc](../../../deep-generated/shaders/fljGWV-Refractive_Index.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_feedback_refraction）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_feedback_refraction）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、火焰、极光、闪电、等离子与能量线、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Bloom_Glow、色散_RGB Shift、色调映射、分形_空间折叠
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 

@@ -58,6 +58,14 @@ Gaussian Blur 是一个单 pass 视频高斯模糊示例。它对视频输入构
 - 如果后续开发 preview 滤镜对照功能，可用它验证 `video` 纹理采样和鼠标分屏。
 - 优化版本建议单独生成 two-pass Gaussian blur 条目，和此条对照。
 
+## 二次复查记录
+
+这条是图像处理课程里的“先理解，再优化”样本。`normpdf` 根据 sigma 生成一维高斯权重，`mSize=11`、`kSize=5` 定义 11x11 邻域；主函数先构建对称 kernel 和归一化系数 `Z`，再用双层循环做 121 次视频纹理采样，权重为 `kernel[x]*kernel[y]`。数学上这是可分离核，但源码故意放在单 pass 中写清楚二维卷积。
+
+交互上，`fragCoord.x < iMouse.x` 时显示原视频，否则显示 blur 结果，这种左右分屏非常适合滤镜教学。缩略图黑场不代表算法失效，而是视频帧和鼠标状态造成的信息不足。它的学习价值是连接视频输入、kernel 生成、二维卷积、归一化和交互对照。
+
+手册中应把它作为 Gaussian blur 的基础解释，再明确工程优化：实际实时版本通常拆成 horizontal pass 和 vertical pass，把 121 次采样降到 22 次左右；如果做 bloom，还需要亮度阈值和多级降采样。这个样本是普通模糊，不是景深、不保护边缘、不做 HDR。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/XdfGDH-Gaussian_Blur.md`
