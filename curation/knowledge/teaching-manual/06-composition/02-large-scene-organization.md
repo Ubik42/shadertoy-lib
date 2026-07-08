@@ -71,7 +71,7 @@
 - 难度范围：3-5
 - 角色结构：封顶 23，参考 14，核心 9，案例 1
 - 预览能力：完整可预览 34，媒体缺失 7，视觉可预览 6
-- 整理质量：初次深读 47，二次复查 31，二次审计候选 42
+- 整理质量：初次深读 47，二次复查 32，二次审计候选 42
 
 高频辅助技术：
 
@@ -1652,7 +1652,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 - 深读：[doc](../../../deep-generated/shaders/4slyRs-Alien_corridor.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪、SDF_Raymarching、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 4，image 1；input buffer 5，texture 1；预览 完整可预览
 

@@ -34,3 +34,17 @@ deep_status: reviewed_visual_and_code_cc_by_nc_sa_3
 
 - 许可证是 CC BY-NC-SA 3.0，不能当作自由商用素材。
 - 草场依赖很多经验参数，换比例或镜头后需要重调。
+
+## 二次复查记录
+
+这条应作为“高度场地形 + 局部草叶体积”的自然场景案例。它先用 `Terrain` 的三层 2D noise 生成大尺度丘陵，`Scene` 用高度差 `p.y - Terrain(p.xz)` 前进，并在命中后用二分细分获得更准交点。这个阶段只负责地形轮廓，不直接解决草的高频细节。
+
+草是第二阶段。`TerrainColour` 在命中地面后调用 `GrassBlades(pos, dir, mat, dis)`，沿视线进入 `DE` 定义的草密度场再走 15 步。`DE` 把地形基准高度、噪声高度、Voronoi 草尖和风动 sin 偏移混合起来，返回距离、绿色叶片密度和白色草尖 seed。`CircleOfConfusion` 根据距离扩展采样半径，使远处草由细线自然退化成模糊块。
+
+教学中重点是“两级细节预算”：大地形用较稳定的高度场 raymarch，草叶只在已命中地面附近追加局部 marching。再叠加雾、太阳 glare、电影黑边和后期调色，简单丘陵就能变成有镜头感的草坡。
+
+## 后续复查重点
+
+- 标签建议：CC BY-NC-SA、地形高度场、草叶体积、Voronoi 草尖、Circle of Confusion、电影后期。
+- 教学中应把 Terrain trace 与 GrassBlades trace 明确分层。
+- 可与海面高度场、森林 impostor、粒子草和 shell grass 技术对比。

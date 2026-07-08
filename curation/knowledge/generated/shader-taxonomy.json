@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:10:58.374Z",
+  "generated_at": "2026-07-08T04:14:39.036Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -31546,6 +31546,7 @@
           "fractal-folding",
           "lighting-materials",
           "space-energy",
+          "audio-sound",
           "texture-media",
           "visual-composition"
         ],
@@ -31884,7 +31885,9 @@
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
+          "lighting-materials",
           "simulation-fluid",
+          "space-energy",
           "interaction-game-ui"
         ],
         "shadertoy_tags": [
@@ -32045,7 +32048,8 @@
           "procedural-noise",
           "lighting-materials",
           "patterns-geometry",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "3d",
@@ -32091,10 +32095,12 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "raymarching-sdf",
           "lighting-materials",
           "postprocessing",
           "patterns-geometry",
           "audio-sound",
+          "interaction-game-ui",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -32256,12 +32262,14 @@
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
-          "hash|random|rand (|随机"
+          "hash|random|rand (|随机",
+          "topic:procedural-noise",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "procedural-noise",
           "volumetric-clouds",
           "lighting-materials",
           "postprocessing",

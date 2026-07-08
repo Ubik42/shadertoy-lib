@@ -34,3 +34,17 @@ deep_status: reviewed_visual_and_code_mit
 
 - 平滑版会偏离标准 HSV/HSL 定义，适合视觉用途，不适合作严格颜色学转换。
 - MIT 允许复用，但需要保留版权与许可声明。
+
+## 二次复查记录
+
+这条应放进“颜色函数工具箱 / palette 基础”。它不是视觉场景，而是一个小而重要的函数教学：标准 HSV 到 RGB 的分段线性转换在 hue 分段连接处只有 C0 连续，RGB 分量的导数不连续；当 hue 被线性动画或空间渐变驱动时，这些折点会造成不够顺滑的色带。
+
+`hsv2rgb_smooth` 的做法非常直接：先按标准公式得到 clamp 后的 RGB 三角波，再对每个分量应用 cubic smoothstep `rgb*rgb*(3-2*rgb)`。这会让 RGB 曲线达到 C1 连续。源码注释还提到如果需要 C2 连续，可以换成 quintic polynomial，但这些都会偏离严格 HSV 定义。
+
+教学中应强调“视觉工具函数”和“颜色科学转换”的边界。对于 shader 调色板、UI 渐变、光效色带，它通常更好看；对于需要标准 HSV/HSL 数值一致性的工具，则不应偷偷替换。
+
+## 后续复查重点
+
+- 标签建议：MIT、HSV、颜色空间、smoothstep、palette、C1 continuity、工具函数。
+- 教学中应配合标准版/平滑版对比图，说明平滑代价是偏离标准定义。
+- 可与 cosine palette、ACES tone mapping、sRGB/linear 转换章节互相索引。

@@ -34,3 +34,17 @@ deep_status: reviewed_visual_and_code
 
 - 视觉主要服务数学结构展示，场景性和材质性较弱。
 - 未见明确授权条款，先作为个人理解和技术索引资料保留。
+
+## 二次复查记录
+
+这条应归入“分形数学可视化 / orbit trap 信息编码”，而不是普通 Mandelbrot 调色。标准逃逸时间只关心轨道什么时候离开半径 2 的边界；这里还在迭代过程中检测轨道点是否第一次靠近两个移动圆环 trap，并记录当时的迭代序号 `cycleLength1/2`。这些序号本质上是轨道的时间信息，所以画面中彩色弧线不是表面纹理，而是周期结构的可视化。
+
+两个 trap 的职责不同。第一个半径约 1 的圆环把命中周期转成灰白余弦亮度，像在 Mandelbrot 周围画出一层轨道线；第二个半径约 0.2 的圆环把周期除以 `spectrumSamples` 后送入 HSV，形成彩色周期带。鼠标偏移 `ocOff` 会同时移动两个 trap，因此读者可以观察同一个 fractal 区域在不同观测圆环下呈现怎样的周期模式。
+
+教学上它适合放在逃逸时间分形之后：先学 `z=z^2+c` 和 escape count，再学习如何把轨道历史中的“经过哪里、何时经过”转成额外图层。它能帮助理解 orbit trap 不只是美术调色，也可以是分形动力系统的分析工具。
+
+## 后续复查重点
+
+- 标签建议：Mandelbrot、orbit trap、周期可视化、HSV 编码、数学图案、2x2 AA。
+- 教学中应区分 escape count 和 trap hit iteration 两种信息来源。
+- 可与 Julia orbit trap、distance estimation fractal、周期域标记放在同一数学可视化章节。

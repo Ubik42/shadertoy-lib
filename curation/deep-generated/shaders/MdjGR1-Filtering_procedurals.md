@@ -34,3 +34,17 @@ deep_status: reviewed_visual_and_code_mit
 
 - 当前示例只处理 primary ray 的纹理 footprint，反射、折射和复杂间接路径需要额外推导。
 - MIT 允许复用，但需要保留版权与许可声明。
+
+## 二次复查记录
+
+这条是“程序纹理过滤 / ray differentials”的重要教材条目。它解决的问题很具体：程序纹理没有硬件 mipmap，如果直接在远处采样棋盘、木纹、噪声等高频函数，会产生闪烁和摩尔纹；但全屏 10x10 超采样又会把光照和相交成本都乘上去。这里的解法是只对纹理函数自适应 supersampling。
+
+关键在 footprint 估算。主像素、右邻像素、上邻像素各自生成 camera ray；命中主表面后，把邻居 ray 与该点切平面相交，得到 `ddx_pos/ddy_pos`。这些点再转换到程序纹理空间，形成 `ddx_uvw/ddy_uvw`，`sampleTextureWithFilter` 根据两个方向的长度决定 `sx/sy`，最多 10x10 次采样平均。
+
+教学中应强调它把“可见性/光照采样”和“材质纹理采样”解耦。左半屏是未过滤 `sampleTexture`，右半屏是过滤版，这个对比非常适合解释为什么程序材质也需要 footprint，而不只是贴图需要 mipmap。
+
+## 后续复查重点
+
+- 标签建议：MIT、ray differentials、程序纹理过滤、footprint、自适应 supersampling、抗锯齿。
+- 教学中应保留 primary-ray 限制，避免夸大到完整路径追踪 filtering。
+- 可与 fwidth 等值线、texture mipmap、EWA/filtering 和 temporal aliasing 章节互相链接。

@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：初次深读 40，二次复查 24，二次审计候选 29
+- 整理质量：初次深读 40，二次复查 25，二次审计候选 29
 
 高频辅助技术：
 
@@ -677,7 +677,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 - 深读：[doc](../../../deep-generated/shaders/4dt3zn-Raymarched_Reflections.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：3 / 教程，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、Hash_随机、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -701,7 +701,7 @@ shader 用 sdf raymarch 一个被噪声扰动的泡状体，calcNormal 求法线
 
 **对照阅读**
 
-#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#114 Abstract Glassy Field / 发热玻璃 blob 通道、#936 simple refraction test / SDF 透明折射路径测试、#307 [SH18] The Eye / 程序化眼部特写
+#307 [SH18] The Eye / 程序化眼部特写、#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#114 Abstract Glassy Field / 发热玻璃 blob 通道、#936 simple refraction test / SDF 透明折射路径测试
 
 **边界与注意**
 
@@ -1079,7 +1079,7 @@ Buffer A 和 Buffer B 都在生成随时间演化的向量/状态场。Buffer A 
 
 **对照阅读**
 
-#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#609 2015/12/12 / 折射实验：透明 icosahedron 外壳先折射视线，折射...、#307 [SH18] The Eye / 程序化眼部特写、#114 Abstract Glassy Field / 发热玻璃 blob 通道
+#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#609 2015/12/12 / 折射实验：透明 icosahedron 外壳先折射视线，折射...、#307 [SH18] The Eye / 程序化眼部特写、#366 Raymarched Reflections / 清晰的 raymarch 反射教学场景
 
 **边界与注意**
 

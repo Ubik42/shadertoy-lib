@@ -34,3 +34,17 @@ deep_status: reviewed_visual_and_code
 
 - 技术结构很单一，主要价值在图案构成和简洁性。
 - 未见明确授权条款，先作为个人理解和技术索引资料保留。
+
+## 二次复查记录
+
+这条应放在“极简 2D 网格节拍图案”的入门位置。它没有复杂噪声或材质，主要展示如何用很少代码把 `fract` 网格、45 度旋转和中心距离相位组合成节奏图形。屏幕先按宽度归一化，再整体旋转 45 度，普通方格因此变成菱形阵列，设计感立刻增强。
+
+图案线条来自 `dist = 2*min(rep.x,1-rep.x,rep.y,1-rep.y)`，这是 cell 内到最近边界的归一化距离；`fract(dist*2.0)` 把边界距离变成重复方框线。`squareDist` 是当前 cell 中心到整体中心的距离，进入 `edge = 2*fract(((iTime-squareDist*0.5)*0.5)*0.5)` 后，每个 cell 的明暗翻转有中心向外传播的延迟。
+
+教学价值在于它非常适合做 UI 背景、节拍 mask、转场底纹。学习者能看到：纯 2D 坐标变换、cell 内距离和 per-cell phase 就足以产生可循环动效，不必上 raymarch。
+
+## 后续复查重点
+
+- 标签建议：2D 网格、菱形图案、fract cell、中心相位、循环动效、UI 背景。
+- 教学中可作为 `fract/floor` 网格章节的简短练习。
+- 可与 Overly satisfying、Truchet、isoline 图案放在同一 2D pattern 路径。

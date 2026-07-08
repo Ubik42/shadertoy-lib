@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:10:59.126Z",
+  "generated_at": "2026-07-08T04:14:39.865Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -48152,6 +48152,7 @@
         "fractal-folding",
         "lighting-materials",
         "space-energy",
+        "audio-sound",
         "texture-media",
         "visual-composition"
       ],
@@ -48219,6 +48220,11 @@
           },
           {
             "chapter": "systems.audio-interaction",
+            "score": 8,
+            "reason": "音频 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
             "score": 18,
             "reason": "技术是音频/输入交互"
           },
@@ -48251,11 +48257,6 @@
             "chapter": "natural.space-planet-nebula",
             "score": 12,
             "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "material.normals-shadows-ao",
-            "score": 10,
-            "reason": "光照材质 topic"
           }
         ],
         "manual_reasons": [
@@ -48677,7 +48678,9 @@
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
+        "lighting-materials",
         "simulation-fluid",
+        "space-energy",
         "interaction-game-ui"
       ],
       "primary_chapter": "natural.fire-energy",
@@ -48783,8 +48786,8 @@
           },
           {
             "chapter": "natural.fire-energy",
-            "score": 20,
-            "reason": "主分类是能量/等离子"
+            "score": 8,
+            "reason": "能量效果 topic"
           }
         ],
         "manual_reasons": [
@@ -48944,7 +48947,8 @@
         "procedural-noise",
         "lighting-materials",
         "patterns-geometry",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "systems.texture-media",
       "primary_chapter_title": "纹理、Cubemap、视频与外部媒体",
@@ -49071,10 +49075,12 @@
       "likes": 199,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
         "lighting-materials",
         "postprocessing",
         "patterns-geometry",
         "audio-sound",
+        "interaction-game-ui",
         "visual-composition"
       ],
       "primary_chapter": "foundation.shaping-2d",
@@ -49139,9 +49145,24 @@
             "reason": "基础 shader topic"
           },
           {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
+          },
+          {
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 8,
+            "reason": "音频 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 4,
+            "reason": "交互 topic"
           },
           {
             "chapter": "material.normals-shadows-ao",
@@ -49157,21 +49178,6 @@
             "chapter": "geometry.space-repetition-folding",
             "score": 8,
             "reason": "重复几何 topic"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 8,
-            "reason": "音频 topic"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
           }
         ],
         "manual_reasons": [
@@ -49334,6 +49340,7 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "procedural-noise",
         "volumetric-clouds",
         "lighting-materials",
         "postprocessing",
@@ -49381,6 +49388,21 @@
       "evidence": {
         "score_signals": [
           {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
+          {
             "chapter": "foundation.coordinates-color",
             "score": 16,
             "reason": "基础 shader topic"
@@ -49424,21 +49446,6 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 14,
             "reason": "文本强调体积云雾"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
           }
         ],
         "manual_reasons": [

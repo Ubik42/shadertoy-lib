@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 22，二次审计候选 15
+- 整理质量：初次深读 58，二次复查 23，二次审计候选 15
 
 高频辅助技术：
 
@@ -1686,7 +1686,7 @@ dvd_d、dvd_v、dvd_c 和 dvd 用 2D SDF 拼出 DVD 字样和下方椭圆盘。c
 
 **对照阅读**
 
-#442 Ring Twister / 完全 2D 的扭转环带 shader、#586 A Spiral of Circles / 极简螺旋圆点动画 shader、#364 Pretty Hip / 极简 2D 菱形方格动效、#611 70s Melt / 正弦迭代 warp 的迷幻色场
+#364 Pretty Hip / 极简 2D 菱形方格动效、#442 Ring Twister / 完全 2D 的扭转环带 shader、#586 A Spiral of Circles / 极简螺旋圆点动画 shader、#611 70s Melt / 正弦迭代 warp 的迷幻色场
 
 **边界与注意**
 
@@ -2191,7 +2191,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 - 深读：[doc](../../../deep-generated/shaders/XsBfRW-Pretty_Hip.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2215,7 +2215,7 @@ fract 方格坐标加中心距离相位，能快速做可循环的网格波纹�
 
 **对照阅读**
 
-#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#153 square wave / Fourier epicycle 方波/三角波构造示意 shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#694 Favela / “六边形网格里的等距城市生成器”
+#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#442 Ring Twister / 完全 2D 的扭转环带 shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#694 Favela / “六边形网格里的等距城市生成器”
 
 **边界与注意**
 
