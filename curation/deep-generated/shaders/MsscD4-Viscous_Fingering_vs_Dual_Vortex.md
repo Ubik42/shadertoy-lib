@@ -53,6 +53,14 @@ Pass 结构如下：
 - 不拖动鼠标时，256 帧后代码会保持上一状态，动态主要依赖交互。
 - 参数耦合强，轻微改动 `cs/ls/ps/ds/pwr` 都可能改变图案稳定性。
 
+## 二次复查记录
+
+这个条目应放在“feedback / 状态场演化”章节，和单 pass 噪声动画分开。它的图案不是每帧独立算出来的，而是 Buffer A 持续读取上一帧状态、做邻域更新、再写回。理解它的关键是把 RGB 当作状态变量，而不是最终颜色。
+
+Buffer D 记录上一帧鼠标是很好的 Shadertoy 工程范式。`mouseDelta()` 通过当前 `iMouse` 和 Buffer D 里的旧值计算拖拽速度；有了速度后，`vortex_pair_warp()` 先扭曲采样坐标，再读取 Buffer A。也就是说，鼠标不是直接“画颜色”，而是在状态场里注入一对反向涡旋。
+
+它和真实流体模拟的区别也要讲清楚。这里的 laplacian、curl、divergence 更像连续元胞自动机的视觉规则，用来产生 viscous fingering 风格的枝状结构；它没有压力投影或物理黏度求解。教学价值在于低成本自组织纹理、feedback 交互和状态显示分离，而不是物理准确性。
+
 ## 后续复查重点
 
 - 与原始 `Xst3Dj` Viscous Fingering 做差异对比：新增 dual vortex mouse warp 和彩色调色。

@@ -5,10 +5,10 @@ Source index: `curation/knowledge/generated/shader-index.json`
 ## Summary
 
 - Shader records: 1000
-- Queued records: 307
+- Queued records: 306
 - P0: 0
 - P1: 57
-- P2: 250
+- P2: 249
 
 ## Priority Counts
 
@@ -16,16 +16,16 @@ Source index: `curation/knowledge/generated/shader-index.json`
 |---|---:|
 | P0 | 0 |
 | P1 | 57 |
-| P2 | 250 |
+| P2 | 249 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
 | second-pass-reviewed | 301 |
-| complex-technique | 216 |
+| complex-technique | 215 |
 | top-200-audit | 200 |
-| multi-pass-feedback | 153 |
+| multi-pass-feedback | 152 |
 | preview-capability-gap | 112 |
 | media-runtime-audit | 102 |
 | missing-media | 65 |
@@ -117,5 +117,5 @@ Source index: `curation/knowledge/generated/shader-index.json`
 | P2 | 32 | [Crossy Penguin [MIGJRV]<br>这是一个把 Crossy Road 类型玩法改写成 Shade...](../curation/deep-generated/shaders/4dKXDG-Crossy_Penguin_MIGJRV_.md) | 4dKXDG | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 32 | [a study of glass<br>多阶段玻璃折射研究 shader](../curation/deep-generated/shaders/lttBzN-a_study_of_glass.md) | lttBzN | complex-technique, media-runtime-audit, missing-media, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Path tracing / ray tracing topic needs second-pass explanation. |
 | P2 | 32 | [[SH16C] Doom<br>这是一个把 Doom 式 2.5D 关卡、sector/sid...](../curation/deep-generated/shaders/lldGDr-_SH16C_Doom.md) | lldGDr | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, second-pass-reviewed | Preview capability is missing-media.<br>1 missing media input(s).<br>Multi-pass feedback or two-plus buffer passes. |
-| ... | ... | ... | ... | ... | 227 more in JSON report |
+| ... | ... | ... | ... | ... | 226 more in JSON report |
 

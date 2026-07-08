@@ -58,7 +58,6 @@
 |---|---|---|---|
 | #775 Underwater Sun Rays / 水下仰视场景 shader | 已深读，建议二次审计（reviewed_visual_and_code_underwater_surface_shafts_deep） | 一个水下仰视场景 shader。它用程序波形高度场表示水面，通过二分式 raymarch 找到水面交点，再用近似法线、折射项和高光模拟水波聚光；屏幕空间 fbm 负责柔软光束，气泡函数负责局部折射扰动，最终用青蓝色调和暗角组织成完整的 u… | [doc](../../../deep-generated/shaders/tdlXDM-Underwater_Sun_Rays.md) |
 | #981 Storm in a teacup / 单 pass 微缩 SDF 场景 | 已深读，建议二次审计（reviewed_visual_and_code_teacup_sdf_cloud_sea_micro_scene_deep） | Storm in a teacup 是一个单 pass 微缩 SDF 场景：茶杯/碟子、杯中程序海面、小飞机、体积云和闪电 glow 都在同一个 map 中组织。它的亮点不是某一个公式，而是场景工程取舍：硬物体直接 raymarch，云命… | [doc](../../../deep-generated/shaders/tsVcWt-Storm_in_a_teacup.md) |
-| #850 Noise animation - Watery / 域旋转 ridged fbm 动画 shader | 已深读，建议二次审计（reviewed_visual_and_code_domain_rotated_ridged_fbm_deep） | 一个域旋转 ridged fbm 动画 shader。它用噪声纹理作为基础随机源，先通过 ridged fbm 计算局部旋转强度，再结合极角把坐标空间扭成旋涡状；随后在扭曲坐标中再次采样 ridged fbm，并用径向权重、正弦波带和 r… | [doc](../../../deep-generated/shaders/MssSRS-Noise_animation_-_Watery.md) |
 
 本章学习目标：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
 
@@ -68,7 +67,7 @@
 - 难度范围：1-5
 - 角色结构：核心 23，参考 10，案例 3，教程 2，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 39，二次复查 34，二次审计候选 34
+- 整理质量：初次深读 39，二次复查 36，二次审计候选 34
 
 高频辅助技术：
 
@@ -1507,7 +1506,7 @@ Storm in a teacup 是一个单 pass 微缩 SDF 场景：茶杯/碟子、杯中�
 - 深读：[doc](../../../deep-generated/shaders/MsSGWK-A_river.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：2 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_heightfield_raymarch_river_reflection_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_heightfield_raymarch_river_reflection_deep）
 - 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching、解析几何求交、高度场追踪、SDF_Raymarching、Cubemap、音乐 FFT
 - Pass/Input：pass image 1；input texture 2，cubemap 1；预览 完整可预览
 
@@ -1545,7 +1544,7 @@ Storm in a teacup 是一个单 pass 微缩 SDF 场景：茶杯/碟子、杯中�
 - 深读：[doc](../../../deep-generated/shaders/MssSRS-Noise_animation_-_Watery.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：1 / 案例，优先级 84
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_domain_rotated_ridged_fbm_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_domain_rotated_ridged_fbm_deep）
 - 技术标签：Hash、随机、噪声与 fBM、纹理、Cubemap、视频与外部媒体、纹理采样、色调映射、Domain Warping、fBM_多层噪声、分形_空间折叠、Hash_随机
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

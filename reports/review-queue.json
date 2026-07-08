@@ -5,16 +5,16 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 307,
+    "queued_count": 306,
     "p0": 0,
     "p1": 57,
-    "p2": 250
+    "p2": 249
   },
   "counts_by_category": {
     "second-pass-reviewed": 301,
-    "complex-technique": 216,
+    "complex-technique": 215,
     "top-200-audit": 200,
-    "multi-pass-feedback": 153,
+    "multi-pass-feedback": 152,
     "preview-capability-gap": 112,
     "media-runtime-audit": 102,
     "missing-media": 65,
@@ -25,7 +25,7 @@
   "counts_by_priority": {
     "P0": 0,
     "P1": 57,
-    "P2": 250
+    "P2": 249
   },
   "queue": [
     {
@@ -9470,53 +9470,6 @@
         "cubemap": 1,
         "music": 1,
         "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MsscD4",
-      "name": "Viscous Fingering vs Dual Vortex",
-      "zh_subtitle": "带鼠标双涡旋扰动的连续元胞自动机",
-      "author": "Flexi",
-      "likes": 116,
-      "sequence": 964,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MsscD4",
-      "document_path": "curation/deep-generated/shaders/MsscD4-Viscous_Fingering_vs_Dual_Vortex.md",
-      "local_folder": "assets/love-top-1000/000116-MsscD4-Viscous_Fingering_vs_Dual_Vortex",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_feedback_cellular_fluid",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 3,
-        "texture": 1
       },
       "missing_media_inputs": [],
       "rights_flags": [

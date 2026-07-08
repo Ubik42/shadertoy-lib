@@ -70,7 +70,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：初次深读 59，二次复查 44，二次审计候选 40
+- 整理质量：初次深读 59，二次复查 46，二次审计候选 41
 
 高频辅助技术：
 
@@ -1887,7 +1887,7 @@ Buffer A 负责 slider 管理。SLIDER_init 从上一帧第一个像素读取四
 - 深读：[doc](../../../deep-generated/shaders/Mss3zH-Input_-_Mouse.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 教程，优先级 89
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_input_mouse_events_restricted_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_input_mouse_events_restricted_deep）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、2D 形状函数、mask 与抗锯齿、曲线_线段距离、键盘、鼠标、音乐 FFT、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1911,7 +1911,7 @@ abs(iMouse.zw) 才是点击位置，符号位承载状态。；交互调试时�
 
 **对照阅读**
 
-#986 Numbers / 无贴图数字打印和调试图表 shader、#886 Pangram / 无纹理的程序线段字体 shader、#817 Input - Time / 用 ShaderToy iDate.w 绘制真实模拟钟表的输入教程、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板
+#886 Pangram / 无纹理的程序线段字体 shader、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#986 Numbers / 无贴图数字打印和调试图表 shader、#817 Input - Time / 用 ShaderToy iDate.w 绘制真实模拟钟表的输入教程
 
 **边界与注意**
 
@@ -2227,7 +2227,7 @@ HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建�
 - 深读：[doc](../../../deep-generated/shaders/MsXSRn-runes.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 案例，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_procedural_rune_line_font_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_procedural_rune_line_font_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、曲线_线段距离、纹理采样、色调映射、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
