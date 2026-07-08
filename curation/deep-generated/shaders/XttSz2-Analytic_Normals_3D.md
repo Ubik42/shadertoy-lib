@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code_mit
 - 解析法线只覆盖可解析求导的噪声部分；复杂 boolean、min/max 和裁切边界仍可能有不连续。
 - 数值法线更容易做过滤抗锯齿，源码注释也提醒 analytic normal 并非总是更好。
 - 这是 noise distance 教学，不是完整岩石材质或通用几何建模方案。
+
+## 二次复查记录
+
+这条应作为“噪声导数与解析法线”重点案例。`noised` 在 value noise 插值时不仅返回噪声值，还返回对 x/y/z 的解析导数：它把 8 个格点值重写成多项式系数 `k0..k7`，再把 smoothstep 的导数 `du=6w(1-w)` 乘进梯度表达式。这样一次 noise 调用就得到 value 和 derivative。
+
+`fbmd` 把 8 层噪声值和导数一起累加，注意导数还要乘当前频率 `f*scale`。`map` 将 fBm 距离与 `sdBox` 裁切组合，返回 `vec4(distance, normalLikeGradient)`；raymarch 的 `interesect` 每步都保留最近的 `hnor.yzw`，命中后可直接作为法线使用，无需再额外调用 4 或 6 次 `map` 做数值差分。
+
+源码也给出了边界：`SHOW_NUMERICAL_NORMALS` 可以切换到数值法线，注释指出解析法线更快，但数值法线更容易做抗锯齿过滤。教学中应把它放在“当函数可导且频繁需要法线时很有价值”的位置，而不是把 analytic normal 说成总优解。MIT 许可使它适合作为可复现学习样例。
+
+## 后续复查重点
+
+- 标签建议：analytic normals、noise derivatives、fbm derivative、raymarch optimization、spherical Fibonacci AO、MIT。
+- 手册中应对比一次解析导数与多次中心差分的 map 调用成本。
+- 可补充 min/max/box 裁切处法线不连续的问题，避免误解为全场景光滑。

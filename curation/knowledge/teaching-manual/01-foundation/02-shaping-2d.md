@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 25，二次审计候选 15
+- 整理质量：初次深读 58，二次复查 27，二次审计候选 15
 
 高频辅助技术：
 
@@ -640,7 +640,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 - 深读：[doc](../../../deep-generated/shaders/WtScDt-Bandlimited_Synthesis_1.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 教程，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、Bloom、景深、运动模糊、色调映射与风格化后期、鼠标、Blur_Gaussian_Bokeh、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -664,7 +664,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 
 **对照阅读**
 
-#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#153 square wave / Fourier epicycle 方波/三角波构造示意 shader、#586 A Spiral of Circles / 极简螺旋圆点动画 shader
+#153 square wave / Fourier epicycle 方波/三角波构造示意 shader、#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#364 Pretty Hip / 极简 2D 菱形方格动效
 
 **边界与注意**
 
@@ -1195,7 +1195,7 @@ x/(1+abs(x)) 是便宜稳定的软限幅函数，适合把激烈函数压回可�
 
 **对照阅读**
 
-#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#110 Triangle Grid Contouring / 三角网格等值线绘制实验、#694 Favela / “六边形网格里的等距城市生成器”
+#221 Hex marching / 六边形平面层叠出来的霓虹隧道 shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习、#110 Triangle Grid Contouring / 三角网格等值线绘制实验
 
 **边界与注意**
 
@@ -1347,7 +1347,7 @@ hextile 返回局部坐标和格子 id 后，可以同时控制几何线条和�
 
 **对照阅读**
 
-#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#122 isovalues 3 / 短小的噪声等值线反馈 shader、#479 Smooth Voronoi Contours / 平滑 Voronoi 等值线示例
+#560 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#934 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#122 isovalues 3 / 短小的噪声等值线反馈 shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例
 
 **边界与注意**
 
@@ -1435,7 +1435,7 @@ Truchet tile 不必只画弧线；用 SDF box/切口组合也能产生很强的�
 - 深读：[doc](../../../deep-generated/shaders/XsfGRn-Heart_-_2D.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：1 / 教程，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：坐标系统、时间驱动与调色、SDF_Raymarching、纹理采样、抗锯齿、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1838,7 +1838,7 @@ ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体
 
 **对照阅读**
 
-#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#959 Light Circles / 19 行极简日食 halo shader、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader、#813 [SIG15] sigmoids n sines / 纯数学 2D procedural 条目
+#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#959 Light Circles / 19 行极简日食 halo shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#979 Glowing Offset Triangles / 程序化发光三角裂缝 shader
 
 **边界与注意**
 
@@ -2215,7 +2215,7 @@ fract 方格坐标加中心距离相位，能快速做可循环的网格波纹�
 
 **对照阅读**
 
-#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#442 Ring Twister / 完全 2D 的扭转环带 shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#694 Favela / “六边形网格里的等距城市生成器”
+#258 DVD Bounce / 把 DVD 屏保弹跳扩展成彩色碰撞波纹的 2D shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#442 Ring Twister / 完全 2D 的扭转环带 shader、#694 Favela / “六边形网格里的等距城市生成器”
 
 **边界与注意**
 
@@ -2404,7 +2404,7 @@ Light Circles 是一个 19 行极简日食 halo shader。它用 distance(normali
 
 **对照阅读**
 
-#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#153 square wave / Fourier epicycle 方波/三角波构造示意 shader、#552 Waves / 极简发光波形 shader、#841 Deform - square tunnel / 2D 方形 tunnel 平面变形 shader
+#216 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader、#415 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#153 square wave / Fourier epicycle 方波/三角波构造示意 shader、#552 Waves / 极简发光波形 shader
 
 **边界与注意**
 

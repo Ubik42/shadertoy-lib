@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:27:14.162Z",
+  "generated_at": "2026-07-08T04:29:58.456Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -55608,7 +55608,8 @@
         "fractal-folding",
         "water-terrain-nature",
         "lighting-materials",
-        "simulation-fluid"
+        "simulation-fluid",
+        "visual-composition"
       ],
       "primary_chapter": "natural.water-ocean",
       "primary_chapter_title": "水体与海面",
@@ -55877,6 +55878,7 @@
       "topics": [
         "shader-fundamentals",
         "procedural-noise",
+        "postprocessing",
         "patterns-geometry",
         "audio-sound",
         "interaction-game-ui",
@@ -55936,6 +55938,21 @@
             "reason": "文本强调调色/颜色函数"
           },
           {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 14,
+            "reason": "文本强调后处理"
+          },
+          {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
@@ -55961,16 +55978,6 @@
             "reason": "技术是音频/输入交互"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 14,
-            "reason": "文本强调后处理"
-          },
-          {
             "chapter": "systems.shader-app-game-ui",
             "score": 7,
             "reason": "UI/游戏 topic"
@@ -55979,11 +55986,6 @@
             "chapter": "systems.shader-app-game-ui",
             "score": 18,
             "reason": "主分类是 UI/游戏/教学"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
           }
         ],
         "manual_reasons": [
@@ -56008,6 +56010,7 @@
         "water-terrain-nature",
         "lighting-materials",
         "patterns-geometry",
+        "interaction-game-ui",
         "texture-media",
         "visual-composition"
       ],
@@ -56258,6 +56261,8 @@
         "procedural-noise",
         "fractal-folding",
         "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
         "patterns-geometry",
         "space-energy",
         "audio-sound",
@@ -56389,12 +56394,15 @@
       "document_path": "curation/deep-generated/shaders/md2GWW-_In_rcia_2022_Glowing_Fibers.md",
       "likes": 184,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "procedural-noise",
         "lighting-materials",
         "postprocessing",
+        "patterns-geometry",
         "space-energy",
         "audio-sound",
+        "texture-media",
         "visual-composition"
       ],
       "primary_chapter": "composition.performance-codegolf",
@@ -57226,7 +57234,8 @@
         "procedural-noise",
         "volumetric-clouds",
         "lighting-materials",
-        "interaction-game-ui"
+        "interaction-game-ui",
+        "visual-composition"
       ],
       "primary_chapter": "material.transparency-sss",
       "primary_chapter_title": "半透明、次表面散射与有机材质",

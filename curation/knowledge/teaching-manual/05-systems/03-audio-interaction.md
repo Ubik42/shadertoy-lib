@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 12，参考 6，案例 5，进阶 3，教程 2
 - 预览能力：完整可预览 20，媒体缺失 8
-- 整理质量：初次深读 28，二次复查 16，二次审计候选 27
+- 整理质量：初次深读 28，二次复查 17，二次审计候选 27
 
 高频辅助技术：
 
@@ -683,7 +683,7 @@ Inercia Royaliptic 是一个依赖外部 musicstream 的抽象音频反应 rayma
 
 **对照阅读**
 
-#863 3D Audio Visualizer / 火焰、能量或发光体效果、#405 4D Beats / 音频同步的 4D 网格发光 shader、#584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader、#418 Starleidoscope / 音乐驱动的星空万花筒
+#863 3D Audio Visualizer / 火焰、能量或发光体效果、#418 Starleidoscope / 音乐驱动的星空万花筒、#405 4D Beats / 音频同步的 4D 网格发光 shader、#584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader
 
 **边界与注意**
 
@@ -759,7 +759,7 @@ TunnelCenter(z) 用正弦函数让隧道中心随 z 摆动，GetAngle 把角度�
 
 **对照阅读**
 
-#928 Cell / 受音乐频段驱动的有机细胞管线 shader、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#440 ♫ Sailing Beyond - Hyper Tunnel / demoscene 风格的音乐隧道 shader、#418 Starleidoscope / 音乐驱动的星空万花筒
+#928 Cell / 受音乐频段驱动的有机细胞管线 shader、#418 Starleidoscope / 音乐驱动的星空万花筒、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#440 ♫ Sailing Beyond - Hyper Tunnel / demoscene 风格的音乐隧道 shader
 
 **边界与注意**
 
@@ -797,7 +797,7 @@ TunnelCenter(z) 用正弦函数让隧道中心随 z 摆动，GetAngle 把角度�
 
 **对照阅读**
 
-#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#418 Starleidoscope / 音乐驱动的星空万花筒
+#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader、#418 Starleidoscope / 音乐驱动的星空万花筒、#863 3D Audio Visualizer / 火焰、能量或发光体效果
 
 **边界与注意**
 
@@ -873,7 +873,7 @@ VJ shader 可直接以 BPM beat time 作为主时间轴，而不是连续秒数�
 
 **对照阅读**
 
-#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#405 4D Beats / 音频同步的 4D 网格发光 shader、#863 3D Audio Visualizer / 火焰、能量或发光体效果、#418 Starleidoscope / 音乐驱动的星空万花筒
+#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#405 4D Beats / 音频同步的 4D 网格发光 shader、#418 Starleidoscope / 音乐驱动的星空万花筒、#863 3D Audio Visualizer / 火焰、能量或发光体效果
 
 **边界与注意**
 
@@ -925,7 +925,7 @@ HexCoords 是六角图案的核心，可复用于蜂窝 UI、地板网格和节�
 - 深读：[doc](../../../deep-generated/shaders/ftt3R7-Starleidoscope.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 音频、鼠标、键盘与交互控制
 - 难度与角色：3 / 核心，优先级 89
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：星空、星云、行星与宇宙尺度、空间重复、镜像、折叠与分形距离估计、音乐 FFT、纹理采样、分形_空间折叠、Hash_随机、依赖音频、可完整预览
 - Pass/Input：pass image 1；input music 1；预览 完整可预览
 
@@ -949,7 +949,7 @@ Star + StarLayer + Hash21 是构建程序星空的基础三件套。；万花筒
 
 **对照阅读**
 
-#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#405 4D Beats / 音频同步的 4D 网格发光 shader、#388 Hexagone / 音频反应的六角线网 shader
+#996 Inercia Royaliptic / 依赖外部 musicstream 的抽象音频反应 raymarch、#212 [SH16B] WIP: Warp Tunnel / 音乐驱动的太空 warp tunnel shader、#405 4D Beats / 音频同步的 4D 网格发光 shader、#584 @Party Concert Visuals 2020 / CC0 的演出 VJ raymarch shader
 
 **边界与注意**
 

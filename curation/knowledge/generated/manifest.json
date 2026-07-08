@@ -417,7 +417,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 634
+        "count": 635
       },
       {
         "id": "raymarching-sdf",
@@ -447,7 +447,7 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 766
+        "count": 767
       },
       {
         "id": "path-tracing",
@@ -457,7 +457,7 @@
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 425
+        "count": 427
       },
       {
         "id": "multi-pass-feedback",
@@ -472,7 +472,7 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 430
+        "count": 431
       },
       {
         "id": "space-energy",
@@ -487,12 +487,12 @@
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 376
+        "count": 377
       },
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 775
+        "count": 776
       },
       {
         "id": "optimization-code-golf",
@@ -502,7 +502,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 686
+        "count": 688
       }
     ],
     "pass_types": [

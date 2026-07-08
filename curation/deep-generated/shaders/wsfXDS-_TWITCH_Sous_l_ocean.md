@@ -38,3 +38,17 @@ deep_status: reviewed_visual_and_code
 - 代码作者自述 messy，函数分层虽清晰但参数比较手工。
 - 没有真实光照/折射，水下感完全来自配色和构图。
 - 黑色线框很粗，缩小显示时细节会糊成块。
+
+## 二次复查记录
+
+这条应放进“2D 程序插画与 Voronoi 彩窗”章节。它的核心不是水体模拟，而是 `voro` 产生的 cell border distance：第一轮找最近随机点，第二轮对邻居中心做边界距离估计，最后 `smoothstep(0.05,0.07,v.z)` 把边界变成黑色铅线，形成 stained-glass 风格。
+
+构图是典型 mask layering。`ground_mask1/2` 用正弦边界切出两层海底，`seaweed_mask` 用几组随 y 摆动的细长 step 形状画海草，`sun_mask` 用圆形加 `moda` 径向重复做太阳装饰。每个区域再套不同颜色的 Voronoi grid：sky 用 blue，seaweed 用 green，ground 用 red/magenta，sun 用 red。
+
+教学上应把它作为“程序纹理不只服务自然噪声，也能服务平面插画”的案例。它展示的是先用简单 mask 建立语义图层，再给图层赋不同 cellular 材质；这和 3D shader 的光照管线完全不同，但对 UI 背景、海报、直播视觉很有参考价值。
+
+## 后续复查重点
+
+- 标签建议：2D 插画、Voronoi lines、stained glass、mask layering、径向重复、Twitch shader。
+- 可在手册里分解为 `voro lines -> colored grids -> scene masks -> framed composition`。
+- 应避免归到水体/海洋技术；水下主题主要来自配色和图层语义。

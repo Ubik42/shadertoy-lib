@@ -57,11 +57,11 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #815 Stormy Torus [527] / code golf 风格的体积环面风暴样本 | 已深读，建议二次审计（reviewed_visual_and_code_stormy_torus_golf_cc_by_nc_sa） | 一个 code golf 风格的体积环面风暴样本。它适合学习如何用极少变量把 torus 距离、湍流扰动、体积累积和色相变化压在一个 march 循环里。 | [doc](../../../deep-generated/shaders/tcccRl-Stormy_Torus_527_.md) |
-| #419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting... | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 live coding 风格的发光纤维 raycasting shader。它把空间中的许多局部平面当作纤维截面，沿时间函数弯曲纤维曲线，并用多次时间/焦距采样制造运动模糊和景深，最终得到灰阶发光丝束。 | [doc](../../../deep-generated/shaders/md2GWW-_In_rcia_2022_Glowing_Fibers.md) |
 | #529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 399 字符 Matrix 隧道。它把 3D 空间折叠成推进中的离散字符网格，用纹理 alpha 作为字形遮罩，再沿射线累积绿色发光字符。 | [doc](../../../deep-generated/shaders/cl3XRX-Enter_The_Matrix_399_chars_.md) |
 | #792 Aurora [399 chars] / 极短 volumetric godray 参考 | 已深读，建议二次审计（reviewed_visual_and_code_aurora_blue_noise_cc_by_nc_sa） | 一个极短 volumetric godray 参考。它用少量 raymarch 步进、blue noise 抖动和相位色彩函数，快速制造彩色棱镜极光。 | [doc](../../../deep-generated/shaders/M3dSzs-Aurora_399_chars_.md) |
 | #902 Microraymarcher (156 chars) / code-golf 版微型 raymarcher | 已深读，建议二次审计（reviewed_visual_and_code_micro_raymarch_codegolf_deep） | 一个 code-golf 版微型 raymarcher。它只使用 mainImage 的两个输入输出变量：p 同时充当颜色、位置和迭代状态，f.x 同时充当屏幕坐标和循环次数。空间函数由三角函数组合构成，循环中不断对状态做收缩和乘法调制，… | [doc](../../../deep-generated/shaders/DlBcz1-Microraymarcher_156_chars_.md) |
 | #531 Rocaille [200] / 200 字符级别的抽象光流 shader | 已深读，建议二次审计（reviewed_visual_and_code） | 一个 200 字符级别的抽象光流 shader。它用嵌套正弦坐标扰动制造多层弯曲场，再按扰动后坐标长度反比累积彩色光。 | [doc](../../../deep-generated/shaders/WXyczK-Rocaille_200_.md) |
+| #622 Plasma [238] / 短代码 plasma 能量球案例 | 已深读，建议二次审计（reviewed_visual_and_code） | Plasma [238] 是一个短代码 plasma 能量球案例。它用中心化坐标、球形深度权重、8 次三角函数反馈迭代和 tanh/exp 调色，在单 pass 中生成红蓝双色的流动亮带。适合作为“少量代码生成强风格抽象能量效果”的学习样… | [doc](../../../deep-generated/shaders/WfS3Dd-Plasma_238_.md) |
 
 本章学习目标：学习短代码、高性价比近似、循环预算和视觉错觉。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：案例 28，参考 5，封顶 4
 - 预览能力：完整可预览 26，媒体缺失 11
-- 整理质量：初次深读 37，二次复查 24，二次审计候选 30
+- 整理质量：初次深读 37，二次复查 25，二次审计候选 30
 
 高频辅助技术：
 
@@ -222,7 +222,7 @@
 
 **对照阅读**
 
-#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#746 One Way Trip / 太空、星云或天体视觉效果
+#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
 
 **边界与注意**
 
@@ -260,7 +260,7 @@ Pico-8 风格 4k intro 时间轴 shader。它用整数编码像素字体和 16 �
 
 **对照阅读**
 
-#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#746 One Way Trip / 太空、星云或天体视觉效果、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#161 Dust [417 Chars] / 把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...
+#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#746 One Way Trip / 太空、星云或天体视觉效果、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
 
 **边界与注意**
 
@@ -374,7 +374,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader
+#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...
 
 **边界与注意**
 
@@ -450,7 +450,7 @@ One Way Trip 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#746 One Way Trip / 太空、星云或天体视觉效果
+#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader、#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
 
 **边界与注意**
 
@@ -564,7 +564,7 @@ livecoding shader 往往用少数短函数承担多种形态，读时要按距�
 
 **对照阅读**
 
-#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader
+#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...、#575 Mist by Ohno! - part2 / 4KB demo 风格的时间编排 raymarch shader
 
 **边界与注意**
 
@@ -728,7 +728,7 @@ Mandelbox 类折叠分形适合做无模型的宏大机械/峡谷空间。；短
 - 深读：[doc](../../../deep-generated/shaders/md2GWW-_In_rcia_2022_Glowing_Fibers.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 性能、压缩表达、Code Golf 与 Demoscene 技巧
 - 难度与角色：4 / 案例，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：火焰、极光、闪电、等离子与能量线、音频、鼠标、键盘与交互控制、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、音乐 FFT、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass common 1，image 1；input music 1；预览 完整可预览
 
@@ -752,7 +752,7 @@ Image pass 引入 music 输入，但主图像代码主要使用 iTime、BPM 修�
 
 **对照阅读**
 
-#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#557 MountainBytes: PPPP 4KiB Windows / 4KiB intro 风格的紫色霓虹山脉飞行 shader
+#399 [4k] Sync Cord - Revision 2020 / 音乐同步的 4k intro 风格 buffered rayt...、#270 in my crawl space / 4k intro 移植的灰度通道 raymarch shader、#869 [4k] The vanishing of Ashlar / [4k] The vanishing of Ashlar 是一...、#184 Then and Before - PC4k by Altair / PC 4k intro 式的灰阶多场景 madtracing...
 
 **边界与注意**
 
@@ -790,7 +790,7 @@ Image pass 引入 music 输入，但主图像代码主要使用 iTime、BPM 修�
 
 **对照阅读**
 
-#792 Aurora [399 chars] / 极短 volumetric godray 参考、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#667 Waveform [315] / 极短的霓虹波形 raymarch、#622 Plasma [238] / 短代码 plasma 能量球案例
+#792 Aurora [399 chars] / 极短 volumetric godray 参考、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#667 Waveform [315] / 极短的霓虹波形 raymarch
 
 **边界与注意**
 
@@ -1131,7 +1131,7 @@ code-golf 光效常用多层累积替代显式体积 raymarch。；sqrt(1-dot(p,
 
 **对照阅读**
 
-#531 Rocaille [200] / 200 字符级别的抽象光流 shader、#667 Waveform [315] / 极短的霓虹波形 raymarch、#622 Plasma [238] / 短代码 plasma 能量球案例、#5 Creation by Silexars / 极简 demoscene 风格的抽象光学 shader
+#531 Rocaille [200] / 200 字符级别的抽象光流 shader、#667 Waveform [315] / 极短的霓虹波形 raymarch、#622 Plasma [238] / 短代码 plasma 能量球案例、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
 
 **边界与注意**
 
@@ -1207,7 +1207,7 @@ v += sin(v.yx*f + phase)/f 是很紧凑的二维湍流写法。；多层颜色�
 
 **对照阅读**
 
-#485 Shield [284] / 极短的科幻 hex shield shader、#622 Plasma [238] / 短代码 plasma 能量球案例、#667 Waveform [315] / 极短的霓虹波形 raymarch、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader
+#485 Shield [284] / 极短的科幻 hex shield shader、#622 Plasma [238] / 短代码 plasma 能量球案例、#667 Waveform [315] / 极短的霓虹波形 raymarch、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
 
 **边界与注意**
 
@@ -1244,7 +1244,7 @@ Plasma [238] 是一个短代码 plasma 能量球案例。它用中心化坐标�
 
 **对照阅读**
 
-#531 Rocaille [200] / 200 字符级别的抽象光流 shader、#667 Waveform [315] / 极短的霓虹波形 raymarch、#406 glowingMarblingBlack / 极短的黑白 marbling 片元 shader、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道
+#531 Rocaille [200] / 200 字符级别的抽象光流 shader、#667 Waveform [315] / 极短的霓虹波形 raymarch、#406 glowingMarblingBlack / 极短的黑白 marbling 片元 shader、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
 
 **边界与注意**
 
@@ -1282,7 +1282,7 @@ Plasma [238] 是一个短代码 plasma 能量球案例。它用中心化坐标�
 
 **对照阅读**
 
-#485 Shield [284] / 极短的科幻 hex shield shader、#622 Plasma [238] / 短代码 plasma 能量球案例、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#531 Rocaille [200] / 200 字符级别的抽象光流 shader
+#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#485 Shield [284] / 极短的科幻 hex shield shader、#622 Plasma [238] / 短代码 plasma 能量球案例、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道
 
 **边界与注意**
 
@@ -1434,7 +1434,7 @@ kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密�
 
 **对照阅读**
 
-#622 Plasma [238] / 短代码 plasma 能量球案例、#5 Creation by Silexars / 极简 demoscene 风格的抽象光学 shader、#667 Waveform [315] / 极短的霓虹波形 raymarch、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch
+#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#622 Plasma [238] / 短代码 plasma 能量球案例、#5 Creation by Silexars / 极简 demoscene 风格的抽象光学 shader、#667 Waveform [315] / 极短的霓虹波形 raymarch
 
 **边界与注意**
 
@@ -1510,7 +1510,7 @@ kilobyte shader 可以把“距离场正确性”让位给“标量场视觉密�
 
 **对照阅读**
 
-#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#622 Plasma [238] / 短代码 plasma 能量球案例、#792 Aurora [399 chars] / 极短 volumetric godray 参考
+#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#249 Accretion [312] / 312 字符短码风格的吸积盘 shader、#622 Plasma [238] / 短代码 plasma 能量球案例、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
 
 **边界与注意**
 
@@ -1548,7 +1548,7 @@ Image pass 只有一个高度压缩的 mainImage，Common 只提供一个安全�
 
 **对照阅读**
 
-#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#5 Creation by Silexars / 极简 demoscene 风格的抽象光学 shader、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...
+#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#970 Phosphor 2 [318] / code-golf 风格的发光体积 raymarch、#529 Enter The Matrix [399 chars] / 399 字符 Matrix 隧道、#5 Creation by Silexars / 极简 demoscene 风格的抽象光学 shader
 
 **边界与注意**
 
@@ -1586,7 +1586,7 @@ Image pass 只有一个高度压缩的 mainImage，Common 只提供一个安全�
 
 **对照阅读**
 
-#406 glowingMarblingBlack / 极短的黑白 marbling 片元 shader、#32 Zippy Zaps [394 Chars] / 394 字符级别的压缩闪电 shader、#246 Sunset [280] / 极短代码的日落云带 raymarch shader、#260 Origami [318] / 318 字符级别的软阴影纸片 shader
+#406 glowingMarblingBlack / 极短的黑白 marbling 片元 shader、#419 [Inércia 2022] Glowing Fibers / live coding 风格的发光纤维 raycasting...、#32 Zippy Zaps [394 Chars] / 394 字符级别的压缩闪电 shader、#246 Sunset [280] / 极短代码的日落云带 raymarch shader
 
 **边界与注意**
 

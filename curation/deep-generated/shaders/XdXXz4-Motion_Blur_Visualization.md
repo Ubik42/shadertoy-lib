@@ -36,3 +36,17 @@ deep_status: reviewed_visual_and_code
 - 这里只处理 2D 形状的时间采样，不涉及深度、遮挡或 velocity buffer。
 - 32 次采样是教学近似，真实实时渲染通常会用更便宜的屏幕空间速度模糊。
 - Shadertoy 必须接近 60 FPS，低性能环境会影响原描述中的帧率比较。
+
+## 二次复查记录
+
+这条应放进“时间采样与运动模糊可视化”章节。画面被切成 6 列，`view=floor(fragCoord.x/resol.x)` 决定列索引；`floor(view/2)+1` 对应 60、30、20 这几档模拟帧率，偶数列显示锐利采样，奇数列显示曝光窗口内的时间积分。
+
+`scene` 只有一个上下振荡红圆，故意去掉所有复杂因素。锐利版本把 `iTime+3` 量化到当前模拟帧率，展示低帧率下物体位置跳变；模糊版本在 `1/15` 秒窗口内最多回看 32 个历史时间点，并按列限制采样数量，最后用与帧率相关的分母归一化。
+
+教学时应强调它讲的是概念而非工程实现。真实游戏常用 velocity buffer、reprojection 或 shutter interval 近似，而这条用多次重画场景的方式直观显示“motion blur = 曝光时间内的图像积分”。鼠标点击隐藏同类列，是用于课堂对比的小交互。
+
+## 后续复查重点
+
+- 标签建议：motion blur、时间积分、帧率量化、教学可视化、曝光窗口、2D scene sampling。
+- 手册中应把 `scene(uv,t-dt)` 多次叠加解释成 shutter integration。
+- 可补充说明该例没有遮挡顺序和深度问题，不能直接代表 3D velocity blur。

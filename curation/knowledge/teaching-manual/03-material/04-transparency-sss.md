@@ -58,7 +58,6 @@
 |---|---|---|---|
 | #900 subsurface lighting model / SSS 近似材质测试 shader | 已深读，建议二次审计（reviewed_visual_and_code_subsurface_lighting_model） | 一个 SSS 近似材质测试 shader。它用 10 个解析球体对比皮肤和叶片材质，通过 Lambert、preintegrated-style SSS、GGX 高光和 Schlick Fresnel 展示不同 subsurface 半径… | [doc](../../../deep-generated/shaders/dltGWl-subsurface_lighting_model.md) |
 | #752 Transparent Lattice / 透明晶格体积累积 shader | 已深读，建议二次审计（reviewed_visual_and_code_transparent_lattice） | 一个透明晶格体积累积 shader。它用重复 SDF 生成方管 lattice，但渲染时不只取最近命中，而是在沿 ray 靠近表面的多个层次上累积点光、Fresnel 和高光，形成玻璃迷宫般的半透明厚度。 | [doc](../../../deep-generated/shaders/Xd3SDs-Transparent_Lattice.md) |
-| #425 enlightened dark cloud / 解析薄层散射实验 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个解析薄层散射实验。它用噪声扰动的球体近似云/烟的表面，用闭式公式估计薄层内的光透射，再把结果混合到天空色中，用来观察不同光照方向下的半透明云层亮边与暗部。 | [doc](../../../deep-generated/shaders/4slGWM-enlightened_dark_cloud.md) |
 | #546 protoplasm / 透明壳层原生质 shader | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa） | 一个透明壳层原生质 shader。它把同心球壳用 3D 噪声大幅扭曲，再沿 ray 做多次半透明累积，形成像细胞膜或黏液团的多层白色结构。 | [doc](../../../deep-generated/shaders/lllSWr-protoplasm.md) |
 
 本章学习目标：学习皮肤、蜗牛、黏液、蜡质和玉石类材质如何用厚度、背光和散射近似表达。
@@ -69,7 +68,7 @@
 - 难度范围：3-5
 - 角色结构：核心 6，教程 3，进阶 3，参考 2，案例 1，封顶 1
 - 预览能力：完整可预览 11，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 16，二次复查 12，二次审计候选 15
+- 整理质量：初次深读 16，二次复查 13，二次审计候选 15
 
 高频辅助技术：
 
@@ -437,7 +436,7 @@ SDF 软体材质可以用噪声扰动体积边界。；次表面散射可通过�
 - 深读：[doc](../../../deep-generated/shaders/4slGWM-enlightened_dark_cloud.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：3 / 教程，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、鼠标、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -461,7 +460,7 @@ SDF 软体材质可以用噪声扰动体积边界。；次表面散射可通过�
 
 **对照阅读**
 
-#546 protoplasm / 透明壳层原生质 shader、#635 Alien cocoons / 外星生物茧 raymarch shader、#309 Transparent Cube Field / 低成本透明立方体体积场、#627 Realistic Eye / 眼球材质 R&D shader
+#546 protoplasm / 透明壳层原生质 shader、#309 Transparent Cube Field / 低成本透明立方体体积场、#627 Realistic Eye / 眼球材质 R&D shader、#877 Wax (fake subsurface) / SDF 蜡质材质演示
 
 **边界与注意**
 

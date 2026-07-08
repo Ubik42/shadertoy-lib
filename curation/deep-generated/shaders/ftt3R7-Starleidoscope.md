@@ -38,3 +38,17 @@ deep_status: reviewed_visual_and_code
 - 截图只能验证视觉结构，不能验证音乐驱动的时间响应。
 - 画面依赖高密度点状细节，压缩后容易损失星点层次。
 - 作为教程派生条目，知识库应保留原始学习来源提示。
+
+## 二次复查记录
+
+这条应归入“程序星层与万花筒折叠”章节。`Star` 用 `0.02/d` 做星核，再用 `abs(uv.x*uv.y)` 构造十字 flare，并旋转 45 度叠第二组射线。`StarLayer` 在当前 cell 和 8 个邻近 cell 中放置随机星点，避免 cell 边界处突然缺星。
+
+万花筒结构主要在 `mainImage` 里完成。代码先对 x 做镜像，再用两个法线方向 `N(5/6*pi)`、`N(2/3*pi)` 做多次反射折叠，相当于把平面限制到一个三角 wedge 后重复反射。随后叠加 10 层 star layer，每层根据 depth 在大尺度和小尺度之间变化，并用 fade 控制远近层次。
+
+音乐输入使用得很克制：`texture(iChannel0, vec2(0.25,0.)).rg` 只进入 hueShift，与随机数一起改变星点色相；几何折叠和层级运动仍靠 `iTime`。教学中应明确它是“音频调色/闪烁增强”，不是严格节拍同步或频谱几何驱动。
+
+## 后续复查重点
+
+- 标签建议：starfield、kaleidoscope、mirror folding、cell random、flare、music hue modulation。
+- 前端索引要保留 `music` 输入，但说明无音乐时主体结构仍可见。
+- 可与纯星空 shader 对比，强调折叠坐标先于星层采样会得到万花筒对称。

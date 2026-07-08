@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 26，案例 6，教程 3，参考 2，封顶 1
 - 预览能力：完整可预览 30，媒体缺失 8
-- 整理质量：初次深读 38，二次复查 23，二次审计候选 26
+- 整理质量：初次深读 38，二次复查 24，二次审计候选 26
 
 高频辅助技术：
 
@@ -1262,7 +1262,7 @@ getColorComponent 在局部重复坐标 modSt 里根据半径、角度和正弦�
 - 深读：[doc](../../../deep-generated/shaders/wsfXDS-_TWITCH_Sous_l_ocean.md)
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1286,7 +1286,7 @@ Voronoi line 不只适合噪声，也适合彩色玻璃、马赛克和地图分�
 
 **对照阅读**
 
-#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo、#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader
+#127 Brush Experiment 3 / 把书法笔刷拆成“路径距离场 + 局部笔刷纹理”的 2D 实验、#577 KITTIES!! / 完全程序化的 2D 小猫贴纸 shader、#868 Cube Circle Sketch / 纯 2D 的等轴测立方体环素描 shader、#465 Painting with Code Demo / 纯 2D 程序绘画 demo
 
 **边界与注意**
 

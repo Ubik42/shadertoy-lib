@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:27:13.453Z",
+  "generated_at": "2026-07-08T04:29:57.764Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -36191,7 +36191,8 @@
           "fractal-folding",
           "water-terrain-nature",
           "lighting-materials",
-          "simulation-fluid"
+          "simulation-fluid",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "fractal",
@@ -36325,13 +36326,15 @@
         "visual_score": 36,
         "matched_terms": [
           "教程|课件|技法图鉴|函数|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
+          "blur|gaussian|bokeh|dof|模糊|散景|景深",
+          "topic:postprocessing",
           "mouse|iMouse|鼠标",
-          "topic:interaction-game-ui",
-          "blur|gaussian|bokeh|dof|模糊|散景|景深"
+          "topic:interaction-game-ui"
         ],
         "topics": [
           "shader-fundamentals",
           "procedural-noise",
+          "postprocessing",
           "patterns-geometry",
           "audio-sound",
           "interaction-game-ui",
@@ -36404,6 +36407,7 @@
           "water-terrain-nature",
           "lighting-materials",
           "patterns-geometry",
+          "interaction-game-ui",
           "texture-media",
           "visual-composition"
         ],
@@ -36545,6 +36549,8 @@
           "procedural-noise",
           "fractal-folding",
           "volumetric-clouds",
+          "lighting-materials",
+          "postprocessing",
           "patterns-geometry",
           "space-energy",
           "audio-sound",
@@ -36635,12 +36641,15 @@
           "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
+          "shader-fundamentals",
           "raymarching-sdf",
           "procedural-noise",
           "lighting-materials",
           "postprocessing",
+          "patterns-geometry",
           "space-energy",
           "audio-sound",
+          "texture-media",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -37247,7 +37256,8 @@
           "procedural-noise",
           "volumetric-clouds",
           "lighting-materials",
-          "interaction-game-ui"
+          "interaction-game-ui",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "cloud",

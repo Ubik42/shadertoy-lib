@@ -38,3 +38,17 @@ deep_status: reviewed_visual_and_code
 - 作者原描述已说明没有处理曲率影响，物理上只是薄层近似。
 - 本地截图展示的是默认光向下的诊断画面，不覆盖交互光照的完整变化。
 - 代码没有真正 raymarch 体积云，复用时不能当作通用 volumetric cloud 模板。
+
+## 二次复查记录
+
+这条应归入“解析薄层透射实验”，而不是普通体积云。`computeNormal` 先沿视线方向给 camera position 加 `perturb3` 噪声扰动，再与半径 `rad=.3` 的球做解析求交；命中后用归一化命中点作为法线。噪声只是在几何入口处扰动云边界，不是沿 ray 的体积密度场。
+
+全局 `Rz` 是关键：`intersectSphere` 在求交时估算射线穿过薄层的半路径长度，并在 `LINEAR_DENSITY` 下根据 skin 厚度 `H` 修正。`computeTransmittance` 再根据 `NDotL`、`NDotO`、`LDotO` 调用 constant 或 linear density 的闭式近似。屏幕 y=0.42 位置的灰线用于区分两种线性密度测试区域。
+
+教学时要把这条作为“为了理解半透明云边缘亮边而构造的诊断模型”。它解释的是薄壳云在观察方向和光方向变化时透射量如何变化，不解决真实云的多重散射、自阴影或复杂体积结构。鼠标光向和屏幕诊断线都是学习界面的一部分。
+
+## 后续复查重点
+
+- 标签建议：薄层散射、解析球求交、transmittance、扰动边界、诊断分屏、鼠标光向。
+- 可与真正 volumetric cloud raymarch 对比：本条闭式便宜但表达范围窄。
+- 手册中应解释 `Rz` 的几何意义，否则公式看起来像魔法常数。
