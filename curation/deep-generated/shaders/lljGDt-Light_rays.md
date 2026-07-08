@@ -59,3 +59,23 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/lljGDt-Light_rays.md`
 - Local folder: `assets/love-top-1000/000131-lljGDt-Light_rays`
 - Thumbnail: `assets/love-top-1000/000131-lljGDt-Light_rays/thumbnail.jpg`
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“2D 屏幕空间光束 / 简化 god rays 背景层”这一类。它没有遮挡采样、深度图或体积积分，只用片元到光源方向的角度变化生成可动画光束，因此适合作为背景、UI 或水下氛围层。
+
+### 源码确认
+
+`rayStrength(raySource, rayRefDirection, coord, seedA, seedB, speed)` 是唯一核心。它计算 `sourceToCoord` 和参考方向的夹角余弦 `cosAngle`，再用两组不同 seed 的 `sin/cos` 组合成条纹亮度，最后乘以到光源距离的衰减。`mainImage` 设置两个屏幕外光源，分别以 0.5 和 0.4 权重相加。
+
+后处理只做一件事：根据 `coord.y` 做自上而下的亮度和颜色衰减，让 RGB 偏向蓝绿色，模拟水深或雾气中的光损失。没有场景输入，也没有物体遮挡。
+
+### 和相邻案例的区别
+
+它和真正体积光、cloud god rays 或 radial blur 后处理不同；这条的优势是干净、短、可参数化，弱点是光束不会被物体切断。适合和 `The Exorcist` 的专门体积光束对照：一个是纯屏幕函数，一个沿命中距离前积分。
+
+### 学习建议
+
+先单独调 `raySource`、`rayRefDirection` 和 seed，看光束方向和条纹如何变化。要接入真实场景时，需要另加深度/遮挡 mask，否则只能作为背景层或风格化 overlay。

@@ -67,7 +67,7 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：初次深读 40，二次复查 37，二次审计候选 30
+- 整理质量：初次深读 40，二次复查 38，二次审计候选 30
 
 高频辅助技术：
 
@@ -470,7 +470,7 @@ Buffer A 是完整主体渲染。Scene 用 Sphere、Box、UnionSoft、SubstractR
 
 **对照阅读**
 
-#197 Fractured Orb / 碎裂透明球体 shader、#402 marble / 玻璃弹珠 raymarch shader、#239 prism liquid / 透明棱镜与液滴的 raymarch 小品、#459 Shuffle box / 透明盒体色散实验
+#197 Fractured Orb / 碎裂透明球体 shader、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景、#402 marble / 玻璃弹珠 raymarch shader、#239 prism liquid / 透明棱镜与液滴的 raymarch 小品
 
 **边界与注意**
 
@@ -823,7 +823,7 @@ Refractive Index 是一个“先追激光路径，再从相机看折射场”的
 - 深读：[doc](../../../deep-generated/shaders/lslSRf-Bubble_Buckey_Balls.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_buckyball_sdf_plausible_shading_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_buckyball_sdf_plausible_shading_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、半透明、次表面散射与有机材质、纹理、Cubemap、视频与外部媒体、曲线_线段距离、SDF_Raymarching、Cubemap、法线_阴影_AO、PBR_BRDF
 - Pass/Input：pass image 1；input cubemap 2；预览 完整可预览
 
@@ -847,7 +847,7 @@ Bubble Buckey Balls 是一个重复 buckyball SDF 场景，亮点在“几何对
 
 **对照阅读**
 
-#402 marble / 玻璃弹珠 raymarch shader、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#239 prism liquid / 透明棱镜与液滴的 raymarch 小品、#285 Ray Marching Experiment n°35 / 贴图位移球体 raymarch 实验
+#402 marble / 玻璃弹珠 raymarch shader、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#239 prism liquid / 透明棱镜与液滴的 raymarch 小品
 
 **边界与注意**
 
@@ -1607,7 +1607,7 @@ shape 同时返回面、边、角距离，便于分别控制外壳、发光边�
 
 **对照阅读**
 
-#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#663 Cloudy crystal / CC0 云晶体 shader、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#402 marble / 玻璃弹珠 raymarch shader
+#833 CURIOUS CRYSTAL / 透明晶体里的体积散射案例、#663 Cloudy crystal / CC0 云晶体 shader、#892 Creation Stone / 透明蓝色宝石/水晶 shader、#856 Bubble Buckey Balls / 重复 buckyball SDF 场景
 
 **边界与注意**
 

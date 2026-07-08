@@ -60,7 +60,6 @@
 | #933 post: bokeh blur, octagon 4pass / 四 buffer 的八边形 bokeh blur 后处理 | 已深读，建议二次审计（reviewed_visual_and_code_multipass_octagon_bokeh_blur_deep） | 一个四 buffer 的八边形 bokeh blur 后处理。它把复杂 aperture 分解为两组可分离线性 blur：水平/垂直一组，对角/反对角一组；每组先阈值强化亮部，再做 16 sample 线性采样；最终 Image pass… | [doc](../../../deep-generated/shaders/lst3Df-post_bokeh_blur_octagon_4pass.md) |
 | #899 Pixel Art Aesthetics / 把 3D 解析几何转译成手绘像素艺术的多 pass shader | 已深读，建议二次审计（reviewed_visual_and_code_3d_to_pixel_art_crt_deep） | Pixel Art Aesthetics 是一个把 3D 解析几何转译成手绘像素艺术的多 pass shader。Buffer A 只负责求交并输出材质、亮度、抖动和高光数据；Buffer B 根据邻域和调色板规则生成像素描边、离散明暗和… | [doc](../../../deep-generated/shaders/tt3yR2-Pixel_Art_Aesthetics.md) |
 | #995 Simpler dither godrays / 单 pass、无 buffer 的屏幕空间 god rays 示例 | 已深读，建议二次审计（reviewed_visual_and_code_bufferless_dither_godrays_deep） | 一个单 pass、无 buffer 的屏幕空间 god rays 示例。它用 BA(uv) 程序生成光源和遮挡 mask，然后在 main pass 中沿当前像素到光源的位置做多次径向采样、衰减累加，并用 Bayer dither 打散采… | [doc](../../../deep-generated/shaders/ltsyWl-Simpler_dither_godrays.md) |
-| #801 Light rays / 非常干净的 2D light rays 函数样本 | 已深读，建议二次审计（reviewed_visual_and_code_light_rays_2d） | 一个非常干净的 2D light rays 函数样本。它适合用作后处理层或背景层：给定光源位置、主方向、seed 和速度，就能产生可动画的斜向光束。 | [doc](../../../deep-generated/shaders/lljGDt-Light_rays.md) |
 | #862 liquid warp / 基于多层 domain warping 的液态抽象纹理 shader | 已深读，建议二次审计（reviewed_visual_and_code_domain_warp_fbm_liquid_deep） | 一个基于多层 domain warping 的液态抽象纹理 shader。它用纹理 value noise 构造 fbm，再用 q、r、g 三层 fbm 向量场逐级扭曲输入坐标，最终生成卷曲的主噪声；颜色由主噪声和中间 warp 场共同控… | [doc](../../../deep-generated/shaders/wtXXD2-liquid_warp.md) |
 
 本章学习目标：理解最终画面如何通过后处理获得摄影感、复古感或插画感。
@@ -71,7 +70,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：初次深读 47，二次复查 41，二次审计候选 32
+- 整理质量：初次深读 47，二次复查 42，二次审计候选 32
 
 高频辅助技术：
 
@@ -413,7 +412,7 @@ oklab_mix 接受线性 RGB 颜色 colA、colB 和插值参数 h。第一步把 R
 
 **对照阅读**
 
-#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#218 Lens Flare Example / 可复用的程序化镜头光斑 shader、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...、#599 Fast edge detection / 基于 raymarch 步进历史的快速描边技术 demo
+#449 dithering: Color Banding Removal / 专门展示色带消除方法的诊断 shader、#218 Lens Flare Example / 可复用的程序化镜头光斑 shader、#801 Light rays / 非常干净的 2D light rays 函数样本、#677 tripney spears / tripney spears 是“视频亮度高度图 + 程序版画...
 
 **边界与注意**
 
@@ -678,7 +677,7 @@ CRT 效果应拆成曲率、vignette、RGB mask、chromatic aberration、scan/pu
 
 **对照阅读**
 
-#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader、#628 Photoshop blends / GLSL 图层混合公式库
+#147 Analytic Motionblur 2D / 解析 2D 运动模糊示例、#590 GLOW TUTORIAL / 极简 glow 教学 shader、#638 Camera Obsession #1 / 相机景深与衍射星芒粒子 shader、#801 Light rays / 非常干净的 2D light rays 函数样本
 
 **边界与注意**
 
@@ -1450,7 +1449,7 @@ tripney spears 是“视频亮度高度图 + 程序版画纹理”的样本。�
 - 深读：[doc](../../../deep-generated/shaders/lljGDt-Light_rays.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：2 / 教程，优先级 90
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_light_rays_2d）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_light_rays_2d）
 - 技术标签：云、雾、烟与体积积分、2D 形状函数、mask 与抗锯齿、体积渲染、可完整预览、依赖 Volume 资源
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

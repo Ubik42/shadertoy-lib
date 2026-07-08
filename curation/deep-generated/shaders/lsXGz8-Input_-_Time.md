@@ -88,3 +88,23 @@ line(col, -dir*back, dir*front, uv, width, color);
 - 作者源码声明为教育用途限制，不适合作为自由复用代码直接搬运。
 - 时针只使用整小时 `hors/12`，没有把分钟折算进小时角度，严格钟表可继续改进。
 - 它是输入 uniform 教程，不是完整 UI 组件库。
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“Shadertoy 输入 uniform / iDate 真实时间”这一类。它最重要的学习点是区分 `iTime` 和 `iDate.w`：运行时动画用 `iTime`，真实时钟和日期语义要用 `iDate`。
+
+### 源码确认
+
+源码从 `iDate.w` 拆出 `mils`、`secs`、`mins` 和 `hors`。`secs += smoothstep(0.9,1.0,mils)` 给秒针一个接近每秒末尾的平滑推进。表盘刻度由极角 `a` 的 `fract` 周期生成，60 份和 12 份共用角度重复逻辑，只是整点刻度更粗。
+
+`sdLine` 计算点到线段距离，`line` 用 `fwidth` 抗锯齿，并支持 alpha 混色。秒针、分针、时针都用 `sin/cos(kTau*value/period)` 转成方向，再画阴影和本体。最后 `hash3` 加 1/255 级别噪声减少纯色 banding。
+
+### 和相邻案例的区别
+
+它和 `Input - Keyboard` 都是输入教程，但这里演示的是时间 uniform，而不是 texture 输入。它也不同于纯时钟 UI 作品，因为重点在输入语义和最小绘制方法。
+
+### 学习建议
+
+复用时可以改成倒计时、日夜周期或真实日期状态，但要保留 `iDate` 与 `iTime` 的分工。若要做严格钟表，时针应加入分钟和秒的小数贡献。

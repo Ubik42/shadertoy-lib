@@ -60,3 +60,23 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/lsfGDB-CoordSys_-_intersection.md`
 - Local folder: `assets/love-top-1000/000137-lsfGDB-CoordSys_-_intersection`
 - Thumbnail: `assets/love-top-1000/000137-lsfGDB-CoordSys_-_intersection/thumbnail.jpg`
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“解析相交 / 射线到局部二维坐标系”这一类。它不是 SDF，也不是 raymarch，而是展示如何让射线直接命中一个任意位置和朝向的局部平面，并得到局部坐标。
+
+### 源码确认
+
+`intersectCoordSys(ro,rd,dc,du,dv)` 返回 `vec3(t,s,r)`。启用实现用三重积解一个 3x3 线性系统：分母是 `dot(cross(dv,du), rd)`，分子用 `cross(du,dv)`、`cross(oc,du)`、`cross(dv,oc)` 组合。这样一次求解就能得到射线距离和落点在 `du/dv` 基底下的二维坐标。
+
+`render` 循环 32 个 disk，每个 disk 用 `hash3(i)` 生成中心，再由中心方向构建局部基向量。若 `dot(tmp.yz,tmp.yz)<1.0 && tmp.x>0.0`，说明命中单位圆盘，就用 `shade(vec4(tmp,i))` 按局部半径和角度生成发光环纹并累加。
+
+### 和相邻案例的区别
+
+它和 SDF disk 不同，不需要步进找表面；和 billboard sprite 不同，局部坐标来自真实 ray-plane 交点。适合用在贴花、portal、光斑、粒子片和任意平面 UI。
+
+### 学习建议
+
+读它时画出 `dc/du/dv` 三个量：中心、局部 u、局部 v。复用时要加数值保护，尤其是射线接近平面或 `du/dv` 退化时。

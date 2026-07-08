@@ -432,7 +432,7 @@
       {
         "id": "fractal-folding",
         "title": "Fractal / Folding",
-        "count": 203
+        "count": 204
       },
       {
         "id": "volumetric-clouds",
@@ -472,7 +472,7 @@
       {
         "id": "patterns-geometry",
         "title": "Patterns / Geometry / Tiling",
-        "count": 445
+        "count": 446
       },
       {
         "id": "space-energy",
@@ -487,7 +487,7 @@
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 388
+        "count": 390
       },
       {
         "id": "texture-media",
@@ -502,7 +502,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 699
+        "count": 700
       }
     ],
     "pass_types": [

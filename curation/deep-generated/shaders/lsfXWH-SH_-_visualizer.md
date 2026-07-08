@@ -58,3 +58,23 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/lsfXWH-SH_-_visualizer.md`
 - Local folder: `assets/love-top-1000/000129-lsfXWH-SH_-_visualizer`
 - Thumbnail: `assets/love-top-1000/000129-lsfXWH-SH_-_visualizer/thumbnail.jpg`
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“数学函数可视化 / spherical harmonics SDF lobes”这一类。它是 MIT 许可的球谐教学样本，价值在于把公式、符号和三维形状直接连接起来。
+
+### 源码确认
+
+源码显式写出 `SH_0_0` 到 `SH_3_6` 共 16 个 real spherical harmonics 基函数。`map(p)` 把空间分配到 16 个中心点，对每个中心的相对坐标取方向 `n`，计算对应 SH 值 `r`。距离定义为 `d - abs(r)`，材质通道存 `sign(r)`，因此正负瓣共享几何半径但用不同颜色显示。
+
+`intersect` 用包围盒限定 raymarch 区域，再以较小步长系数追踪薄 lobes。命中后 `calcNormal` 差分求法线，材质按符号在橙黄和蓝绿之间切换。`SHOW_SPHERES` 分支可把函数形状换成球体参照，但默认关闭。
+
+### 和相邻案例的区别
+
+它和普通 SDF primitive 不同，半径来自方向函数；和 PBR 中的 SH irradiance 不同，这里可视化的是基函数形状本身。它适合建立“SH basis 是什么样”的直觉，再进入 IBL/辐照度压缩。
+
+### 学习建议
+
+读它时先看 l=0、l=1，再逐步到 l=2、l=3。若做教学页，可以并排显示公式、正负颜色和 `SHOW_SPHERES` 对照，让学习者理解 `abs(r)` 与 `sign(r)` 的分工。

@@ -68,7 +68,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 84，二次审计候选 46
+- 整理质量：初次深读 91，二次复查 85，二次审计候选 46
 
 高频辅助技术：
 
@@ -618,7 +618,7 @@ Extruded Bauhaus Truchet Pattern 是一个完整的程序材质/几何构图样�
 - 深读：[doc](../../../deep-generated/shaders/lsfXWH-SH_-_visualizer.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 教程，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_spherical_harmonics_mit）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_spherical_harmonics_mit）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、麦克风_摄像头、鼠标、法线_阴影_AO、反射_折射_Fresnel
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

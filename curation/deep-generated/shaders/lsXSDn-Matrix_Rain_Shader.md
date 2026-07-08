@@ -63,3 +63,23 @@ Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用�
 - Generated card: `curation/generated/shaders/lsXSDn-Matrix_Rain_Shader.md`
 - Local folder: `assets/love-top-1000/000127-lsXSDn-Matrix_Rain_Shader`
 - Thumbnail: `assets/love-top-1000/000127-lsXSDn-Matrix_Rain_Shader/thumbnail.jpg`
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“视频亮度遮罩 Matrix rain / 伪字符块”这一类。它不使用字体图集，而是用小格随机点阵模拟字符，再把输入视频亮度作为雨幕强度，让人物或物体轮廓嵌进绿色代码雨里。
+
+### 源码确认
+
+`rchar(outer, inner, globalTime)` 用 `floor(inner*4.0)` 和列/行随机生成字符内部小块，部分列会随时间改变 seed，制造字符闪烁。主函数先生成第一层雨：按 x 分列，`ry` 加入列随机偏移和 `globalTime` 速度，`my = mod(ry,15.0)` 判断是否在字符单元内，`col = max(mod(-y,24.0)-4.0,0.0)/20.0` 决定亮头到尾迹的绿色强度。
+
+随后 `position.x += 0.05` 再跑一层错位雨幕，增加密度。最终 `result = result * length(texture(iChannel0,uv).rgb) + 0.22 * greenChannel`，也就是视频越亮雨越明显，同时保留视频绿色通道。
+
+### 和相邻案例的区别
+
+它和 `Digital Rain` 的差别在字体层：`Digital Rain` 采样字体 atlas，这条用随机方块模拟字符；它和普通视频滤镜的差别在于视频不是被直接显示，而是作为代码雨密度 mask。
+
+### 学习建议
+
+读它时先用常数视频亮度替代 `texture(iChannel0,uv)`，确认雨幕本身；再恢复视频遮罩。若要近看更像 Matrix 字形，应换成字体图集路线或增加更细字符 cell。

@@ -64,3 +64,23 @@ Pass 结构如下：
 - Generated card: `curation/generated/shaders/lsXGzf-Input_-_Keyboard.md`
 - Local folder: `assets/love-top-1000/000127-lsXGzf-Input_-_Keyboard`
 - Thumbnail: `assets/love-top-1000/000127-lsXGzf-Input_-_Keyboard/thumbnail.jpg`
+
+## 二次复查记录
+
+### 学习定位
+
+这个 shader 应该放在“Shadertoy keyboard texture / 输入状态可视化”这一类。它是本地 renderer 键盘支持的基准样本，因为只要按方向键，四个圆的填充、外环和内环就应该按三种状态变化。
+
+### 源码确认
+
+源码定义方向键 key code：LEFT=37、UP=38、RIGHT=39、DOWN=40。键盘纹理的 x 坐标是 key code，y 行含义是：0 行当前按下状态，1 行 keypress，2 行 toggle。代码使用 `texelFetch(iChannel0, ivec2(KEY, row), 0).x` 精确读取，不依赖插值采样。
+
+视觉部分很简单：每个方向键对应一个圆心，当前状态控制填充圆亮度，keypress 控制外环，toggle 控制内环。所有圆和环都由 `length(uv-center)` 加 `smoothstep` 解析绘制。
+
+### 和相邻案例的区别
+
+它和 `Input - Time` 都是输入教程，但 keyboard 是状态纹理，需要 renderer 提供特殊 channel。它也和普通 UI 按钮不同，因为它不是处理 DOM/key event，而是读取 Shadertoy 约定的 256x3 keyboard texture。
+
+### 学习建议
+
+本地测试时必须人工按键抽检三行语义：长按看 row 0，单次按下看 row 1，切换态看 row 2。这个条目应保留在知识库的运行能力测试集中。

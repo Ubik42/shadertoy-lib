@@ -41,7 +41,7 @@
 | #359 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个在 Shadertoy 内实现的 Win98 风格 GUI 框架。它用 buffer 像素地址保存 UI 状态和窗口数据，在 shader 中处理鼠标、窗口拖拽、按钮、复选框、滑块、滚动区域与 HSV 色盘，最终由 Image pas… | [doc](../../../deep-generated/shaders/Xs2cR1-Super_Shader_GUI_98.md) |
 | #776 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo... | 已深读，已有二次复查记录（reviewed_visual_and_code_c64_basic_keyboard） | 一个在 Shadertoy buffer 中实现的简化 Commodore 64 BASIC。Buffer A 同时保存字符屏幕、光标、程序行、解析状态和键盘输入；Image pass 用内置 8x8 字模和 C64 调色板渲染蓝底终端。 | [doc](../../../deep-generated/shaders/Xs3XW4-Commodore_64.md) |
 | #952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器 | 已深读，已有二次复查记录（reviewed_visual_and_code_shader_cnn_app） | Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游戏状态和鼠标绘制输入，用 Buffer B/C/D 将 28x28 画布送入硬编码卷积网络、池化、全连接和 softmax，再由 Image pass 同时绘… | [doc](../../../deep-generated/shaders/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md) |
-| #985 SDF Texture Font / 高价值的 SDF 字体参考 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_texture_font_cc0） | 一个高价值的 SDF 字体参考。它不是只把字体贴到平面上，而是把字体 atlas 的 alpha distance field 用作三维距离函数，再把 G/B 梯度当成边缘法线修正。适合作为“字体贴图如何进入 raymarch 几何”的学… | [doc](../../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md) |
+| #985 SDF Texture Font / 高价值的 SDF 字体参考 | 已深读，已有二次复查记录（reviewed_visual_and_code_sdf_texture_font_cc0） | 一个高价值的 SDF 字体参考。它不是只把字体贴到平面上，而是把字体 atlas 的 alpha distance field 用作三维距离函数，再把 G/B 梯度当成边缘法线修正。适合作为“字体贴图如何进入 raymarch 几何”的学… | [doc](../../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md) |
 | #168 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec... | 已深读，已有二次复查记录（reviewed_visual_and_code_voxel_game_engine） | 一个在 Shadertoy 多 pass 中运行的微型 Minecraft-like 体素引擎。Buffer A 保存玩家输入、物理和选择状态，Buffer B 在二维反馈纹理里生成和维护三维 voxel 世界与光照，Buffer C 生… | [doc](../../../deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md) |
 
 ### 横向比较顺序
@@ -57,10 +57,7 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样... | 已深读，建议二次审计（reviewed_visual_and_code_humanimation_mocap_feedback） | [SH18] Humanimation 是一个用硬编码动作采样点驱动的 SDF 人形舞蹈 shader。它通过 Buffer A 解码 mocap pin 位置，Buffer B 用胶囊和球体拼出可读角色，再由 Image pass 添加… | [doc](../../../deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md) |
-| #985 SDF Texture Font / 高价值的 SDF 字体参考 | 已深读，建议二次审计（reviewed_visual_and_code_sdf_texture_font_cc0） | 一个高价值的 SDF 字体参考。它不是只把字体贴到平面上，而是把字体 atlas 的 alpha distance field 用作三维距离函数，再把 G/B 梯度当成边缘法线修正。适合作为“字体贴图如何进入 raymarch 几何”的学… | [doc](../../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md) |
 | #761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本 | 已深读，建议二次审计（reviewed_visual_and_code_sound_animation） | Rubik's Ball 是一个“魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本。它把 Rubik's cube 的层旋转逻辑压缩成位置判断和四元数变换，再把每个块做成球面圆角壳体，视觉上比普通 cube 更柔和。 | [doc](../../../deep-generated/shaders/tslfWs-Rubik_s_Ball.md) |
-| #838 Input - Keyboard / Shadertoy 键盘输入纹理的最小可视化示例 | 已深读，建议二次审计（reviewed_visual_and_code_keyboard_input_demo） | 一个 Shadertoy 键盘输入纹理的最小可视化示例。它展示了如何用 texelFetch(iChannel0, ivec2(key, row), 0) 读取当前按下、单次按下和 toggle 三类状态，并把它们映射成稳定的 UI 反馈。 | [doc](../../../deep-generated/shaders/lsXGzf-Input_-_Keyboard.md) |
-| #840 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果 | 已深读，建议二次审计（reviewed_visual_and_code_matrix_video_overlay） | Matrix Rain Shader 是一个视频驱动的绿色数字雨叠加效果。它用哈希生成伪字符块，按列滚动两层雨幕，再用输入视频亮度调制数字雨强度，让人物剪影隐藏在代码雨后。适合作为“Matrix 数字雨”“视频亮度遮罩”“程序字符方块”的… | [doc](../../../deep-generated/shaders/lsXSDn-Matrix_Rain_Shader.md) |
 
 本章学习目标：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
@@ -70,7 +67,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：初次深读 59，二次复查 52，二次审计候选 41
+- 整理质量：初次深读 59，二次复查 56，二次审计候选 41
 
 高频辅助技术：
 
@@ -407,7 +404,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 - 深读：[doc](../../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 教程，优先级 96
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_sdf_texture_font_cc0）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sdf_texture_font_cc0）
 - 技术标签：纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、Cubemap、纹理采样、抗锯齿
 - Pass/Input：pass image 1；input cubemap 1，texture 1；预览 完整可预览
 
@@ -431,7 +428,7 @@ Shadertoy 内的吊人游戏与手写字母识别器。它用 Buffer A 维护游
 
 **对照阅读**
 
-#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#291 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh...、#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#523 TextCandy / 文字特效 shader
+#954 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#291 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh...、#891 [SH18] Humanimation / [SH18] Humanimation 是一个用硬编码动作采样...、#213 Shader Rally / 完整的 shader 车辆物理/拉力驾驶 demo
 
 **边界与注意**
 
@@ -1280,7 +1277,7 @@ Image pass 是一个 836 行的程序化 2D UI 绘制器。开头用 B()、Tri()
 - 深读：[doc](../../../deep-generated/shaders/lsXGzf-Input_-_Keyboard.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 教程，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_keyboard_input_demo）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_keyboard_input_demo）
 - 技术标签：读 ShaderToy 工程、拆函数与调试、SDF_Raymarching、键盘、纹理采样、依赖外部媒体、依赖键盘_鼠标交互、仅视觉预览、反馈 Buffer
 - Pass/Input：pass image 1；input keyboard 1；预览 视觉可预览
 
@@ -1508,7 +1505,7 @@ Shadertoy 交互状态可以只存在 buffer 的一个像素里。；用 data.w 
 - 深读：[doc](../../../deep-generated/shaders/lsXSDn-Matrix_Rain_Shader.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_matrix_video_overlay）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_matrix_video_overlay）
 - 技术标签：纹理、Cubemap、视频与外部媒体、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、纹理采样、视频输入、Hash_随机、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input video 1；预览 完整可预览
 
@@ -2265,7 +2262,7 @@ ThickLine 是基础笔画函数。它计算点 uv 到线段 posA-posB 的最近�
 - 深读：[doc](../../../deep-generated/shaders/lsXGz8-Input_-_Time.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 教程，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_input_time_watch_restricted_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_input_time_watch_restricted_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、键盘、鼠标、音乐 FFT、抗锯齿、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
