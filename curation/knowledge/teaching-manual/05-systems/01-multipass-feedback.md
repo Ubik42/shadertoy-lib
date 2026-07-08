@@ -42,7 +42,7 @@
 | #404 LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”... | 已深读，已有二次复查记录（reviewed_visual_and_code_sdf_volume_denoising_pipeline） | 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”结合起来的高级案例。它先把由程序 primitive 和 brick 列表描述的 LEGO 房间注入 cubemap SDF volume，再用 primary ray 生成 … | [doc](../../../deep-generated/shaders/msG3zG-LEGO_Denoising.md) |
 | #518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个可交互的 Mandalay 分形浏览器。它把相机状态、低分辨率距离预计算和全分辨率着色拆成多 pass，用粗距离作为起点加速复杂分形 raymarch。 | [doc](../../../deep-generated/shaders/MdV3Wz-Fractal_Explorer_Multi-res.md) |
 | #692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r... | 已深读，建议二次审计（reviewed_visual_and_code_cubemap_precompute） | Desert Passage II 是一个把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 raymarch demo。它对 AI 检索的价值不只是沙漠视觉，而是展示 Shadertoy 多 pass 中如何用 cubemap … | [doc](../../../deep-generated/shaders/WdGcDt-Desert_Passage_II.md) |
-| #539 Face Generator / 把小型 FFHQ 生成器完整写进 GLSL 的 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit） | 一个把小型 FFHQ 生成器完整写进 GLSL 的 shader。它用多 pass 纹理保存中间特征图，将 32 维潜变量经过 dense、三层上采样卷积和 1x1 RGB 卷积，生成一格格 32x32 人脸。 | [doc](../../../deep-generated/shaders/WtXfDs-Face_Generator_.md) |
+| #539 Face Generator / 把小型 FFHQ 生成器完整写进 GLSL 的 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_mit） | 一个把小型 FFHQ 生成器完整写进 GLSL 的 shader。它用多 pass 纹理保存中间特征图，将 32 维潜变量经过 dense、三层上采样卷积和 1x1 RGB 卷积，生成一格格 32x32 人脸。 | [doc](../../../deep-generated/shaders/WtXfDs-Face_Generator_.md) |
 
 ### 横向比较顺序
 
@@ -58,7 +58,6 @@
 |---|---|---|---|
 | #683 Jump Flooding / 多 buffer 的 2D 距离场生成演示 | 已深读，建议二次审计（reviewed_visual_and_code_jfa_distance_transform） | Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像素图中的轮廓点初始化为种子坐标，再通过 12 轮 3x3 大步长传播快速得到每个像素的最近种子点，最终可视化为方向场或彩虹距离场。适合学习 JFA、图… | [doc](../../../deep-generated/shaders/4syGWK-Jump_Flooding.md) |
 | #692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r... | 已深读，建议二次审计（reviewed_visual_and_code_cubemap_precompute） | Desert Passage II 是一个把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 raymarch demo。它对 AI 检索的价值不只是沙漠视觉，而是展示 Shadertoy 多 pass 中如何用 cubemap … | [doc](../../../deep-generated/shaders/WdGcDt-Desert_Passage_II.md) |
-| #539 Face Generator / 把小型 FFHQ 生成器完整写进 GLSL 的 shader | 已深读，建议二次审计（reviewed_visual_and_code_mit） | 一个把小型 FFHQ 生成器完整写进 GLSL 的 shader。它用多 pass 纹理保存中间特征图，将 32 维潜变量经过 dense、三层上采样卷积和 1x1 RGB 卷积，生成一格格 32x32 人脸。 | [doc](../../../deep-generated/shaders/WtXfDs-Face_Generator_.md) |
 
 本章学习目标：掌握 Buffer A/B/C/D、上一帧反馈、历史累积、重投影和 pass 分工。
 
@@ -68,7 +67,7 @@
 - 难度范围：3-5
 - 角色结构：参考 6，核心 2，封顶 1，教程 1，进阶 1
 - 预览能力：完整可预览 7，媒体缺失 2，视觉可预览 2
-- 整理质量：初次深读 11，二次复查 8，二次审计候选 11
+- 整理质量：初次深读 11，二次复查 9，二次审计候选 11
 
 高频辅助技术：
 
@@ -374,7 +373,7 @@ Cubemap face 不只能做环境贴图，也可以当多张 2D 存储面，用来
 - 深读：[doc](../../../deep-generated/shaders/WtXfDs-Face_Generator_.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 参考，优先级 93
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_mit）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mit）
 - 技术标签：纹理、Cubemap、视频与外部媒体、性能、压缩表达、Code Golf 与 Demoscene 技巧、Blur_Gaussian_Bokeh、色调映射、Hash_随机、可完整预览、多 Pass 管线
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 3；预览 完整可预览
 

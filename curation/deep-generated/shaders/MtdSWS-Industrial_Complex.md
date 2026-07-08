@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code
 
 - 工业结构是抽象重复模型，不对应真实建筑布局。
 - 视觉复杂度依赖大量经验 SDF 组合，局部结构含义需要读代码才能完全确认。
+
+## 二次复查记录
+
+这条应放进“硬表面环境：周期 lattice、细节距离场与材质 bump”章节。`camPath` 控制相机沿走廊前进，`map` 把点按路径偏移后送入 `lattice`，而 `lattice` 用 `mod` 重复空间并组合墙板、地板、栏杆、立柱、洞口和圆柱/方柱结构，形成可无限飞行的工业空间。
+
+细节层由 `Menger`、`objID` 和 `bObjID` 负责。`Menger(q)` 不只是装饰几何，它还写入对象 id，后续材质和 bump 分支可以知道当前点属于哪类结构。`nr` 在求法线时同步做边缘检测，`bumpFunction` 再把高频 Menger 或地板 tile 作为函数 bump，最后与 `tex3D` 三平面纹理 bump 叠加。
+
+教学上它适合说明“硬表面复杂感通常来自几何重复、边缘识别、函数 bump、纹理 bump、雾光和反射共同堆叠”。`blackbodyPalette` 和暖色 haze 让远处结构融入光雾，`envMap` 与 Fresnel 提供金属/混凝土的粗反射感。它是工业环境系统案例，不是单个 SDF primitive 教程。
+
+## 后续复查重点
+
+- 标签建议：industrial corridor、periodic lattice、Menger detail、edge detection、triplanar bump、warm haze。
+- 手册中建议拆成“主几何 lattice”和“表面细节/bump/雾光”两层讲。
+- 可和 Maze Lattice 对比：本条偏环境走廊和材质堆叠，Maze Lattice 偏随机拓扑与贴面。

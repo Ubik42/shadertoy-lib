@@ -38,3 +38,17 @@ deep_status: reviewed_visual_and_code
 
 - 这是屏幕空间 2D 材质，没有真实法线场或体积厚度。
 - 动画点位是装饰性运动，不遵循物理流动或生长规律。
+
+## 二次复查记录
+
+这条应放进“程序化细胞材质：Voronoi 边界、圆角公式与屏幕空间 AA”章节。它从普通 3x3 邻域 Voronoi 出发，但不只使用最近点和第二近点，而是把第二近、第三近到最近点的距离差一起纳入公式，得到更圆润、厚度更均匀的边界。
+
+`hMap` 把圆角 Voronoi 值转成可着色的高度：先用 `fwidth(h)` 做屏幕空间抗锯齿，再用两层 `smoothstep` 把边界提亮并在内侧压出暗边。主函数再取 `hMap(uv)` 与 `hMap(uv+.004)` 的差值当作简化 bump，让 2D 图案具有熔岩沟槽般的高低感。
+
+教学上它适合说明“程序材质的形状、抗锯齿、bump 和颜色颗粒要一起设计”。`Voronoi(uv*16)` 与 `Voronoi(uv*48)` 提供内部 flecks，边界高度负责橙黄高光，最终 `sqrt` 做近似 gamma。它不是几何厚度，而是屏幕空间材质层叠。
+
+## 后续复查重点
+
+- 标签建议：rounded Voronoi、cellular material、fwidth antialias、height map、bump highlight、lava border。
+- 手册中建议对比普通 `d2-d1` Voronoi 和三距离圆角公式。
+- 可把 `hMap` 作为独立可复用函数写入程序材质章节。

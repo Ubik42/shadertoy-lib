@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T04:53:50.321Z",
+  "generated_at": "2026-07-08T04:56:37.592Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -72384,6 +72384,7 @@
       "document_path": "curation/deep-generated/shaders/MtdSWS-Industrial_Complex.md",
       "likes": 162,
       "topics": [
+        "shader-fundamentals",
         "raymarching-sdf",
         "fractal-folding",
         "lighting-materials",
@@ -72441,6 +72442,16 @@
       "evidence": {
         "score_signals": [
           {
+            "chapter": "foundation.coordinates-color",
+            "score": 16,
+            "reason": "基础 shader topic"
+          },
+          {
+            "chapter": "foundation.coordinates-color",
+            "score": 30,
+            "reason": "文本强调调色/颜色函数"
+          },
+          {
             "chapter": "geometry.space-repetition-folding",
             "score": 18,
             "reason": "分形/折叠 topic"
@@ -72481,11 +72492,6 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
-            "chapter": "foundation.coordinates-color",
-            "score": 30,
-            "reason": "文本强调调色/颜色函数"
-          },
-          {
             "chapter": "composition.large-scene-organization",
             "score": 6,
             "reason": "完整作品 topic"
@@ -72494,11 +72500,6 @@
             "chapter": "composition.large-scene-organization",
             "score": 12,
             "reason": "主分类是复杂对象/场景"
-          },
-          {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
           }
         ],
         "manual_reasons": [

@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code
 
 - `scene` 中大量自动生成代码可维护性较低，适合复刻作品，不适合手工长期迭代。
 - 几何和材质强绑定，换一个场景需要重新生成大段 CSG。
+
+## 二次复查记录
+
+这条应放进“外部关卡数据到 shader：CSG 大场景、复古材质与镜头脚本”章节。它的价值不在某个单独 SDF primitive，而在把 Unreal 1998 intro 的关卡 brush 转成 GLSL 里的 cuboid、裁剪平面和 CSG 表达式。`scene` 中大量带 Brush 名称的语句就是自动转换痕迹。
+
+材质系统也服务复刻目标。`smoothNoise2` 作为噪声基底，`brickt/brickt2/brickt3`、`tex_Roof`、`tex_wrck`、`tex_wmbrrw`、`tex_nfloor6`、`tex_wmcs` 分别模拟屋顶、岩石、墙面和地面。`sceneMaterial` 再通过位置和距离判断材质 id，把几何区域和程序贴图绑定起来。
+
+`cameraPoint` 用多段 `smoothstep` 拼接约 29 秒循环飞行路线，主渲染从较远距离开始 march，命中后补 AO、阴影、雾、天空云、旗帜和火把。手册中应把它当作“完整场景复刻工程”案例，而不是初学者手写建模模板；重点讲数据转换、材质分派和镜头控制如何形成作品规模。
+
+## 后续复查重点
+
+- 标签建议：CSG scene、Unreal intro、brush conversion、procedural brick、camera script、retro game scene。
+- 手册中建议拆成三条链路：brush/CSG、material id/texture、cameraPoint/time。
+- 前端可标注“自动生成代码量大”，帮助学习者预期维护成本。

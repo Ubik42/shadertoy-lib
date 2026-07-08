@@ -40,3 +40,17 @@ Buffer C 对 Buffer B 做第一层 2x 上采样卷积，层级从 4x4 到 8x8。
 
 - 输出只有 32x32，人脸细节主要靠训练权重先验，放大后会明显模糊。
 - 权重大量内嵌在 GLSL 常量数组中，可读性和手工维护成本都很高。
+
+## 二次复查记录
+
+这条应放进“Shader 内神经网络推理：多 pass 特征图、卷积权重与 latent 采样”章节。它是真正把一个小型生成器搬进 GLSL：Common 里有 `conv2d`、tile 管理、逆误差函数和所有权重；Buffer B/C/D/Image 分别承担 dense、8x8 conv、16x16 conv、32x32 conv 与最终 RGB 输出。
+
+Buffer B 的教学价值很高。`gaussian_rand` 用 hash 生成均匀随机，再通过 `inv_error_function` 近似正态潜变量；每个 tile 由 `g_coord` 拥有独立 latent，`l_coord` 决定该 tile 内部 4x4 特征位置。随后 dense 权重把 32 维 z 映射到 4x4x4 特征图，并通过 leaky ReLU 激活。
+
+后续 pass 用 `_skip/skip` 保持一屏多张脸的 tile 排布，`conv2d` 从前一层纹理读取 3x3 邻域并输出 4 通道特征，Image pass 再做最后的 1x1 `to_rgb`。手册中应把它作为“GPU shader 也能做小型神经网络推理”的系统案例，同时明确它是低分辨率模型展示，不是实时高质量人脸生成器。
+
+## 后续复查重点
+
+- 标签建议：neural shader、multi-pass inference、latent vector、conv2d、FFHQ 32x32、embedded weights、MIT。
+- 手册中建议画出 `z -> dense -> 8x8 -> 16x16 -> 32x32 -> RGB` 的 pass 图。
+- 前端可标注“多 pass + 大量权重常量”，用于解释加载和源码阅读成本。

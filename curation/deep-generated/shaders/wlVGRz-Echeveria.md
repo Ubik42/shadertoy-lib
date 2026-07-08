@@ -38,3 +38,17 @@ Raymarch 最多 100 步，相机位于 `(0.5,7.4,-8.7)*.9`，看向 `(0,-1.4,0)`
 
 - 叶片数量和排列由少数经验参数控制，不是植物学精确模拟。
 - 鼠标交互参数在本地截图中没有系统验证。
+
+## 二次复查记录
+
+这条应放进“程序化植物：单体器官、叶序复制与柔性材质”章节。它先把问题拆成一片叶子：`leaf(p, uv)` 用角度旋转、半径宽度、对向平面和圆弧轮廓构成肉质叶片，同时把颜色随局部形状在绿色和紫色之间变化。
+
+`bloom(p)` 是真正的植物结构生成器。`cc` 决定螺旋分布参数，`aa=atan(cc.x/cc.y)` 和 `r=2*pi/sqrt(cc.x^2+cc.y^2)` 给出角步长与半径步长；空间被转成极坐标 cell 后，只检查当前 cell 和相邻 8 个 cell 的叶片距离。这样不用逐片写数组，也能得到莲座式 phyllotaxis。
+
+教学上还应强调 `lightingPass` 的工程意义：主 raymarch 可以用包围体早退出，但法线、AO 和阴影阶段必须完整查询，否则包围体会污染光照。手册中适合把它作为“生成形态”和“渲染加速边界”同时讲的植物 SDF 案例。
+
+## 后续复查重点
+
+- 标签建议：procedural plant、phyllotaxis、leaf SDF、polar cell、early-out bounds、lighting pass。
+- 手册中建议画出 `single leaf -> polar spiral cell -> neighbor cells -> whole rosette`。
+- 可补充鼠标参数如何改变 `cc`，说明交互式形态探索的入口。

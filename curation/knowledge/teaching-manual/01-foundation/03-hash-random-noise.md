@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：初次深读 46，二次复查 30，二次审计候选 27
+- 整理质量：初次深读 46，二次复查 31，二次审计候选 27
 
 高频辅助技术：
 
@@ -1210,7 +1210,7 @@ Infinite zoom 可理解为多层 fBm：频率随时间放大，振幅反向衰�
 - 深读：[doc](../../../deep-generated/shaders/ll3GRM-Rounded_Voronoi_Borders.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 教程，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、法线、阴影、AO 与基础光照、高度场追踪、SDF_Raymarching、抗锯齿、色调映射、Hash_随机、Voronoi_Cellular
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

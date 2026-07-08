@@ -40,3 +40,17 @@ Image pass 的核心是 `heightAtPos(p)`。它先计算 `p.x + sin(p.z*.5+iTime)
 
 - 视觉表达很克制，几乎没有材质和阴影信息。
 - `world` 不是精确距离场，步数和步长对稳定性比较敏感。
+
+## 二次复查记录
+
+这条应放进“函数可视化：高度场、薄切片和保守 raymarch”章节。它的核心不是材质或光照，而是把 `heightAtPos(p)` 定义的正弦高度函数变成可观察的三维线框。`p.x` 与随 z/time 变化的相位一起进入 cos，再通过 `pow(abs(val),4)` 强化峰谷。
+
+`world(p)` 用 z 方向 `spacing=.2` 的周期条带切片高度面：`mod(mp.z, spacing)-spacing*.5` 得到当前条带偏移，两个 `opSubtraction` 把高度面和薄 z 线段相交，只留下贴近波面的白线。因为这个场不是严格 SDF，`march` 每步只走 `hit*.25`，用保守步长换稳定性。
+
+教学上它适合做“如何把数学函数变成空间可视化”的简单案例。Common 中的 `rayDirection/viewMatrix/calcLookAtMatrix` 给出标准相机工具，Image pass 则几乎只保留高度函数、切片和亮度判断，方便学习者专注于场函数本身。
+
+## 后续复查重点
+
+- 标签建议：function visualization、height field、wire slice、conservative raymarch、sine wave、minimal shading。
+- 手册中建议逐步展示“连续高度面”和“z 切片线框”的差别。
+- 可标注“非严格 SDF”，说明为什么步长系数小于 1。

@@ -70,7 +70,7 @@
 - 难度范围：2-5
 - 角色结构：教程 7，参考 6，核心 4，案例 1
 - 预览能力：完整可预览 18
-- 整理质量：初次深读 18，二次复查 8，二次审计候选 13
+- 整理质量：初次深读 18，二次复查 9，二次审计候选 13
 
 高频辅助技术：
 
@@ -451,7 +451,7 @@ Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂
 - 深读：[doc](../../../deep-generated/shaders/MsSSWV-Sphere_-_antialias.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交
 - 难度与角色：4 / 教程，优先级 93
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_mit）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mit）
 - 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、抗锯齿、色调映射、Hash_随机、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

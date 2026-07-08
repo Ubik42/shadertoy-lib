@@ -39,7 +39,7 @@
 | #737 Triangulated Heightfield Trick / 针对规则高度场三角网格的 ray traversal 技巧演示 | 已深读，已有二次复查记录（reviewed_visual_and_code_triangulated_heightfield） | 一个针对规则高度场三角网格的 ray traversal 技巧演示。它把 grid DDA、对角线划分和滚动更新三角顶点结合起来，实现每步单 height sample 的 ray-triangle 测试。 | [doc](../../../deep-generated/shaders/XlcBRX-Triangulated_Heightfield_Trick.md) |
 | #248 Precalculated Voronoi Heightmap / 把多尺度 Voronoi 预计算成 heightmap 再 r... | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个把多尺度 Voronoi 预计算成 heightmap 再 raymarch 的石材 shader。它先在 buffer 中生成可重复的抽象岩石高度图，再把高度图当作凹凸平面渲染，配合 tri-planar 纹理、曲率暗化、AO 和高… | [doc](../../../deep-generated/shaders/ldtGWj-Precalculated_Voronoi_Heightmap.md) |
 | #343 Abstract Plane / 随机 3D tile 抽象地表 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个随机 3D tile 抽象地表 shader。它在重复空间里用四个局部形状做二阶距离差，生成带倒角的 Voronoi/晶体块，再把它作为高度扰动铺到弯曲平面上，叠加 triplanar 纹理、bump、AO、曲率阴影和假环境反射。 | [doc](../../../deep-generated/shaders/4sGSRV-Abstract_Plane.md) |
-| #540 sin_wave / 黑白正弦高度场切片 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个黑白正弦高度场切片 shader。它用随 z 和时间变化的高度函数定义波面，再用周期 z 条带只保留细线，raymarch 出线框式波浪。 | [doc](../../../deep-generated/shaders/tsKSzR-sin_wave.md) |
+| #540 sin_wave / 黑白正弦高度场切片 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个黑白正弦高度场切片 shader。它用随 z 和时间变化的高度函数定义波面，再用周期 z 条带只保留细线，raymarch 出线框式波浪。 | [doc](../../../deep-generated/shaders/tsKSzR-sin_wave.md) |
 
 ### 横向比较顺序
 
@@ -55,7 +55,7 @@
 - 难度范围：2-5
 - 角色结构：教程 3，核心 2
 - 预览能力：完整可预览 5
-- 整理质量：初次深读 5，二次复查 4，二次审计候选 3
+- 整理质量：初次深读 5，二次复查 5，二次审计候选 3
 
 高频辅助技术：
 
@@ -255,7 +255,7 @@ Buffer A 预先生成 heightmap。voronoi(p) 是 2D 二阶 Voronoi 的整理版�
 - 深读：[doc](../../../deep-generated/shaders/tsKSzR-sin_wave.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 高度场追踪：海面、地形与单值表面
 - 难度与角色：2 / 教程，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、SDF 基元、布尔组合与 Raymarching、高度场追踪、SDF_Raymarching、法线_阴影_AO、可完整预览
 - Pass/Input：pass common 1，image 1；input 无外部输入；预览 完整可预览
 

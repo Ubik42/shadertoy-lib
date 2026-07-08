@@ -40,3 +40,17 @@ deep_status: reviewed_visual_and_code_mit
 
 - 方法依赖球体这类可解析形状，不能直接套到任意 SDF 场景。
 - 固定 12 球排序网络扩展性有限，物体数量增加会迅速变重。
+
+## 二次复查记录
+
+这条应放进“解析几何抗锯齿：单 ray 覆盖率、深度排序与透明式合成”章节。它不是通过 MSAA 增加采样，而是利用球体可以解析求交和轮廓距离这一点，在每个像素内估计球边缘覆盖率。源码里 `NO_ANTIALIAS` 也保留了对照开关。
+
+`sphDistances` 提供射线与球轮廓相关的距离信息，`trace` 对 12 个球逐个计算命中深度和 `s=max(0,d/t)`，再用像素宽度 `px` 转为覆盖率 `1-clamp(s/px)`。所有候选交点进入 `sort12` 固定排序网络，按深度合成，并在相邻交点处修正覆盖关系，解决球体相互遮挡边缘的内外问题。
+
+渲染质量来自解析体系的整体配合：`sphSoftShadow`、`sphOcclusion`、`shade` 的 Fresnel/反射都围绕球体的解析属性展开。手册中应把它作为“当几何足够明确时，抗锯齿可以变成数学覆盖率问题”的高质量案例，而不是通用 SDF 抗锯齿方案。
+
+## 后续复查重点
+
+- 标签建议：analytic antialiasing、sphere intersection、coverage estimate、sorting network、soft shadow、MIT。
+- 手册中建议配图说明 `d/t -> pixel coverage -> depth sorted blend`。
+- 可和普通 super sampling 条目对比，解释采样数与几何知识的 tradeoff。

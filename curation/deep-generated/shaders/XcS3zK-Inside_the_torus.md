@@ -38,3 +38,17 @@ Raymarch 最多 64 步，交点法线用中心差分。主函数做 2x2 超采�
 
 - torus 内部是抽象建模，没有实体厚度或真实材质参数。
 - 软阴影函数存在但当前主体视觉更多依赖直接光和 Fresnel。
+
+## 二次复查记录
+
+这条应放进“距离场与周期场融合：torus 壳层、gyroid 花纹与内部视角”章节。`model(p)` 先通过时间旋转和平移建立观察空间，再用 `length(vec2(p.y, length(p.xz)-2.))-1.8+cos(t)*.3` 得到 torus-like 壳层距离，随后取绝对值形成内外对称的厚壁结构。
+
+独特技巧是把几何距离和 gyroid 场融合，而不是只把 gyroid 当颜色贴图。`G(p)=dot(sin(p.yzx),cos(p.zxy))` 生成连续三周期场，`g=G(p.yxz*4.)/4.` 与基础距离一起进入 `length(vec2(d,g))-.3`，因此表面纹理会变成真实起伏/切割的几何形态。
+
+渲染上它使用常规 raymarch、中心差分法线、AO、半球光、背光和 Fresnel，并在 `mainImage` 做 2x2 超采样，压住高对比粉紫边缘。手册中可把它作为“把抽象场嵌入基本体”的案例：先有 torus 作为大形，再用 gyroid 赋予连续有机孔纹。
+
+## 后续复查重点
+
+- 标签建议：torus interior、gyroid field、distance-field fusion、Fresnel material、2x2 supersampling、abstract tube。
+- 手册中建议解释 `length(vec2(baseDistance, patternField))-r` 这种融合写法。
+- 可和纯颜色 gyroid 贴图区分：本条 gyroid 参与几何距离。
