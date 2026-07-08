@@ -203,6 +203,12 @@
       "remove": [
         "volumetric-clouds"
       ]
+    },
+    "slSXRW": {
+      "remove": [
+        "optimization-code-golf",
+        "water-terrain-nature"
+      ]
     }
   }
 }

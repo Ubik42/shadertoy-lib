@@ -230,7 +230,7 @@ Fast Atmosphere 是一个面向实时用途的半物理大气散射 shader。它
 
 **对照阅读**
 
-#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现、#532 STARRY NIGHT / 月光星空体积云 shader、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例
+#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#532 STARRY NIGHT / 月光星空体积云 shader、#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例
 
 **边界与注意**
 
@@ -496,7 +496,7 @@ Overcast Cloud 可作为“高成本大气云层镜头”的综合案例。复�
 
 **对照阅读**
 
-#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#532 STARRY NIGHT / 月光星空体积云 shader
+#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现、#532 STARRY NIGHT / 月光星空体积云 shader、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例
 
 **边界与注意**
 
@@ -586,7 +586,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 - 深读：[doc](../../../deep-generated/shaders/3dlfWs-STARRY_NIGHT.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 云、雾、烟与体积积分
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_local_preview_issue_moonlit_cloud_atlas）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、星空、星云、行星与宇宙尺度、SDF_Raymarching、鼠标、纹理采样、抗锯齿、Bloom_Glow
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 5，texture 1；预览 完整可预览
 
@@ -610,7 +610,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 
 **对照阅读**
 
-#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例、#662 Production Sky Rendering / Hillaire 2020 风格生产天空 LUT shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例
+#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#662 Production Sky Rendering / Hillaire 2020 风格生产天空 LUT shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#130 STELLAR CLOUDS / 这是一个高质量体积星云 raymarch 案例
 
 **边界与注意**
 
@@ -798,7 +798,7 @@ Equi-Angular Sampling 是一个参与介质重要性采样教学 shader。它在
 
 **对照阅读**
 
-#644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#275 The sun, the sky and the clouds / 天空现象混合实验 shader
+#644 Atmospheric scattering explained / MIT 许可的大气散射教学 shader、#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#532 STARRY NIGHT / 月光星空体积云 shader
 
 **边界与注意**
 
@@ -1328,7 +1328,7 @@ Nox 是一个单 pass 短代码月夜云雾 shader。它用圆柱式距离场作
 
 **对照阅读**
 
-#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#354 Weather / 快速海上天气 shader、#612 Postcard / 动态云层明信片风景
+#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#532 STARRY NIGHT / 月光星空体积云 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#354 Weather / 快速海上天气 shader
 
 **边界与注意**
 
@@ -1442,7 +1442,7 @@ Worley 的 w.z；w.x、w.a；w.x 等距离差可以生成比普通最近点噪�
 
 **对照阅读**
 
-#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现、#354 Weather / 快速海上天气 shader
+#759 Fast Atmosphere / 面向实时用途的半物理大气散射 shader、#689 Overcast Cloud / Overcast Cloud 可作为“高成本大气云层镜头”的综合案例、#770 VOLUMETRIC CLOUD / 教学价值很高的体积云实现、#532 STARRY NIGHT / 月光星空体积云 shader
 
 **边界与注意**
 

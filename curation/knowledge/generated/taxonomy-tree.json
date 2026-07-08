@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T10:45:56.692Z",
+  "generated_at": "2026-07-08T10:51:54.379Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "node_count": 118,
   "counts": {
@@ -13,53 +13,54 @@
       "visual.abstract-pattern.kaleidoscope-mirror": 6,
       "visual.abstract-pattern.noise-texture": 9,
       "visual.abstract-pattern.tiling-voronoi": 19,
-      "visual.cosmic-sci-fi": 174,
+      "visual.cosmic-sci-fi": 158,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 75,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 74,
       "visual.cosmic-sci-fi.nebula": 13,
-      "visual.cosmic-sci-fi.planet-moon": 63,
+      "visual.cosmic-sci-fi.planet-moon": 48,
       "visual.cosmic-sci-fi.spacecraft-structure": 10,
       "visual.cosmic-sci-fi.stars-galaxy": 10,
-      "visual.material-object": 251,
+      "visual.material-object": 249,
       "visual.material-object.architecture-city-interior": 69,
-      "visual.material-object.glass-crystal-gem": 30,
+      "visual.material-object.glass-crystal-gem": 29,
       "visual.material-object.liquid-slime-gel": 40,
       "visual.material-object.mechanical-device": 64,
       "visual.material-object.metal-pbr": 37,
-      "visual.material-object.wax-skin-sss": 11,
-      "visual.nature": 150,
-      "visual.nature.sky-atmosphere": 35,
+      "visual.material-object.wax-skin-sss": 10,
+      "visual.nature": 171,
+      "visual.nature.sky-atmosphere": 59,
+      "visual.nature.sky-atmosphere.atmospheric-scattering": 27,
       "visual.nature.sky-atmosphere.aurora": 1,
-      "visual.nature.sky-atmosphere.cloud-sea": 27,
+      "visual.nature.sky-atmosphere.cloud-sea": 24,
       "visual.nature.sky-atmosphere.fog-mist": 6,
       "visual.nature.sky-atmosphere.sunset": 1,
-      "visual.nature.terrain": 70,
+      "visual.nature.terrain": 68,
       "visual.nature.terrain.cave-rock-wall": 1,
       "visual.nature.terrain.desert-wasteland": 1,
-      "visual.nature.terrain.mountain-canyon": 59,
+      "visual.nature.terrain.mountain-canyon": 57,
       "visual.nature.terrain.snow-ice": 9,
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 43,
+      "visual.nature.water": 42,
       "visual.nature.water.caustics": 1,
-      "visual.nature.water.ocean-sea": 34,
+      "visual.nature.water.ocean-sea": 33,
       "visual.nature.water.river-lake": 8,
       "visual.organic-character": 88,
       "visual.organic-character.cell-biological": 67,
       "visual.organic-character.creature-animal": 7,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 9,
-      "visual.postprocess-media": 117,
-      "visual.postprocess-media.bloom-glow": 13,
+      "visual.postprocess-media": 116,
+      "visual.postprocess-media.bloom-glow": 12,
       "visual.postprocess-media.blur-dof-bokeh": 32,
       "visual.postprocess-media.color-tonemapping": 7,
       "visual.postprocess-media.crt-vhs-glitch": 4,
       "visual.postprocess-media.pixel-ascii-lofi": 17,
       "visual.postprocess-media.watercolor-sketch-stylization": 44,
-      "visual.ui-game-education": 103,
+      "visual.ui-game-education": 101,
       "visual.ui-game-education.font-text": 18,
-      "visual.ui-game-education.game": 45,
+      "visual.ui-game-education.game": 43,
       "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 1,
       "visual.ui-game-education.tutorial-reference": 33
@@ -128,53 +129,54 @@
       "visual.abstract-pattern.kaleidoscope-mirror": 6,
       "visual.abstract-pattern.noise-texture": 9,
       "visual.abstract-pattern.tiling-voronoi": 19,
-      "visual.cosmic-sci-fi": 174,
+      "visual.cosmic-sci-fi": 158,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 75,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 74,
       "visual.cosmic-sci-fi.nebula": 13,
-      "visual.cosmic-sci-fi.planet-moon": 63,
+      "visual.cosmic-sci-fi.planet-moon": 48,
       "visual.cosmic-sci-fi.spacecraft-structure": 10,
       "visual.cosmic-sci-fi.stars-galaxy": 10,
-      "visual.material-object": 251,
+      "visual.material-object": 249,
       "visual.material-object.architecture-city-interior": 69,
-      "visual.material-object.glass-crystal-gem": 30,
+      "visual.material-object.glass-crystal-gem": 29,
       "visual.material-object.liquid-slime-gel": 40,
       "visual.material-object.mechanical-device": 64,
       "visual.material-object.metal-pbr": 37,
-      "visual.material-object.wax-skin-sss": 11,
-      "visual.nature": 150,
-      "visual.nature.sky-atmosphere": 35,
+      "visual.material-object.wax-skin-sss": 10,
+      "visual.nature": 171,
+      "visual.nature.sky-atmosphere": 59,
+      "visual.nature.sky-atmosphere.atmospheric-scattering": 27,
       "visual.nature.sky-atmosphere.aurora": 1,
-      "visual.nature.sky-atmosphere.cloud-sea": 27,
+      "visual.nature.sky-atmosphere.cloud-sea": 24,
       "visual.nature.sky-atmosphere.fog-mist": 6,
       "visual.nature.sky-atmosphere.sunset": 1,
-      "visual.nature.terrain": 70,
+      "visual.nature.terrain": 68,
       "visual.nature.terrain.cave-rock-wall": 1,
       "visual.nature.terrain.desert-wasteland": 1,
-      "visual.nature.terrain.mountain-canyon": 59,
+      "visual.nature.terrain.mountain-canyon": 57,
       "visual.nature.terrain.snow-ice": 9,
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 43,
+      "visual.nature.water": 42,
       "visual.nature.water.caustics": 1,
-      "visual.nature.water.ocean-sea": 34,
+      "visual.nature.water.ocean-sea": 33,
       "visual.nature.water.river-lake": 8,
       "visual.organic-character": 88,
       "visual.organic-character.cell-biological": 67,
       "visual.organic-character.creature-animal": 7,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 9,
-      "visual.postprocess-media": 117,
-      "visual.postprocess-media.bloom-glow": 13,
+      "visual.postprocess-media": 116,
+      "visual.postprocess-media.bloom-glow": 12,
       "visual.postprocess-media.blur-dof-bokeh": 32,
       "visual.postprocess-media.color-tonemapping": 7,
       "visual.postprocess-media.crt-vhs-glitch": 4,
       "visual.postprocess-media.pixel-ascii-lofi": 17,
       "visual.postprocess-media.watercolor-sketch-stylization": 44,
-      "visual.ui-game-education": 103,
+      "visual.ui-game-education": 101,
       "visual.ui-game-education.font-text": 18,
-      "visual.ui-game-education.game": 45,
+      "visual.ui-game-education.game": 43,
       "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 1,
       "visual.ui-game-education.tutorial-reference": 33
@@ -212,8 +214,8 @@
         "visual.nature.sky-atmosphere",
         "visual.nature.vegetation"
       ],
-      "primary_visual_count": 150,
-      "all_path_count": 150
+      "primary_visual_count": 171,
+      "all_path_count": 171
     },
     {
       "id": "water",
@@ -229,8 +231,8 @@
         "visual.nature.water.rain-droplets",
         "visual.nature.water.caustics"
       ],
-      "primary_visual_count": 43,
-      "all_path_count": 43
+      "primary_visual_count": 42,
+      "all_path_count": 42
     },
     {
       "id": "ocean-sea",
@@ -240,8 +242,8 @@
       "depth": 3,
       "parent_path": "visual.nature.water",
       "children": [],
-      "primary_visual_count": 34,
-      "all_path_count": 34
+      "primary_visual_count": 33,
+      "all_path_count": 33
     },
     {
       "id": "river-lake",
@@ -300,8 +302,8 @@
         "visual.nature.terrain.snow-ice",
         "visual.nature.terrain.cave-rock-wall"
       ],
-      "primary_visual_count": 70,
-      "all_path_count": 70
+      "primary_visual_count": 68,
+      "all_path_count": 68
     },
     {
       "id": "mountain-canyon",
@@ -311,8 +313,8 @@
       "depth": 3,
       "parent_path": "visual.nature.terrain",
       "children": [],
-      "primary_visual_count": 59,
-      "all_path_count": 59
+      "primary_visual_count": 57,
+      "all_path_count": 57
     },
     {
       "id": "desert-wasteland",
@@ -361,8 +363,8 @@
         "visual.nature.sky-atmosphere.aurora",
         "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
-      "primary_visual_count": 35,
-      "all_path_count": 35
+      "primary_visual_count": 59,
+      "all_path_count": 59
     },
     {
       "id": "cloud-sea",
@@ -372,8 +374,8 @@
       "depth": 3,
       "parent_path": "visual.nature.sky-atmosphere",
       "children": [],
-      "primary_visual_count": 27,
-      "all_path_count": 27
+      "primary_visual_count": 24,
+      "all_path_count": 24
     },
     {
       "id": "fog-mist",
@@ -416,8 +418,8 @@
       "depth": 3,
       "parent_path": "visual.nature.sky-atmosphere",
       "children": [],
-      "primary_visual_count": 0,
-      "all_path_count": 0
+      "primary_visual_count": 27,
+      "all_path_count": 27
     },
     {
       "id": "vegetation",
@@ -482,8 +484,8 @@
         "visual.cosmic-sci-fi.spacecraft-structure",
         "visual.cosmic-sci-fi.energy-laser-plasma"
       ],
-      "primary_visual_count": 174,
-      "all_path_count": 174
+      "primary_visual_count": 158,
+      "all_path_count": 158
     },
     {
       "id": "stars-galaxy",
@@ -515,8 +517,8 @@
       "depth": 2,
       "parent_path": "visual.cosmic-sci-fi",
       "children": [],
-      "primary_visual_count": 63,
-      "all_path_count": 63
+      "primary_visual_count": 48,
+      "all_path_count": 48
     },
     {
       "id": "black-hole-gravity",
@@ -548,8 +550,8 @@
       "depth": 2,
       "parent_path": "visual.cosmic-sci-fi",
       "children": [],
-      "primary_visual_count": 75,
-      "all_path_count": 75
+      "primary_visual_count": 74,
+      "all_path_count": 74
     },
     {
       "id": "material-object",
@@ -566,8 +568,8 @@
         "visual.material-object.mechanical-device",
         "visual.material-object.architecture-city-interior"
       ],
-      "primary_visual_count": 251,
-      "all_path_count": 251
+      "primary_visual_count": 249,
+      "all_path_count": 249
     },
     {
       "id": "glass-crystal-gem",
@@ -577,8 +579,8 @@
       "depth": 2,
       "parent_path": "visual.material-object",
       "children": [],
-      "primary_visual_count": 30,
-      "all_path_count": 30
+      "primary_visual_count": 29,
+      "all_path_count": 29
     },
     {
       "id": "metal-pbr",
@@ -599,8 +601,8 @@
       "depth": 2,
       "parent_path": "visual.material-object",
       "children": [],
-      "primary_visual_count": 11,
-      "all_path_count": 11
+      "primary_visual_count": 10,
+      "all_path_count": 10
     },
     {
       "id": "liquid-slime-gel",
@@ -794,8 +796,8 @@
         "visual.postprocess-media.pixel-ascii-lofi",
         "visual.postprocess-media.color-tonemapping"
       ],
-      "primary_visual_count": 117,
-      "all_path_count": 117
+      "primary_visual_count": 116,
+      "all_path_count": 116
     },
     {
       "id": "blur-dof-bokeh",
@@ -816,8 +818,8 @@
       "depth": 2,
       "parent_path": "visual.postprocess-media",
       "children": [],
-      "primary_visual_count": 13,
-      "all_path_count": 13
+      "primary_visual_count": 12,
+      "all_path_count": 12
     },
     {
       "id": "crt-vhs-glitch",
@@ -877,8 +879,8 @@
         "visual.ui-game-education.interaction-demo",
         "visual.ui-game-education.tutorial-reference"
       ],
-      "primary_visual_count": 103,
-      "all_path_count": 103
+      "primary_visual_count": 101,
+      "all_path_count": 101
     },
     {
       "id": "font-text",
@@ -910,8 +912,8 @@
       "depth": 2,
       "parent_path": "visual.ui-game-education",
       "children": [],
-      "primary_visual_count": 45,
-      "all_path_count": 45
+      "primary_visual_count": 43,
+      "all_path_count": 43
     },
     {
       "id": "interaction-demo",

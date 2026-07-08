@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T10:46:01.124Z",
+  "generated_at": "2026-07-08T10:51:59.574Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -330,7 +330,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -3143,7 +3143,7 @@
         "用曲线距离生成电弧",
         "写一个极光帘幕"
       ],
-      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
@@ -3155,6 +3155,26 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "主分类是天空大气"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
@@ -3176,44 +3196,24 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 4,
-            "reason": "发光介质邻近 topic"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 8,
-            "reason": "能量效果 topic"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 20,
-            "reason": "主分类是能量/等离子"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 14,
-            "reason": "文本强调发光能量"
-          },
-          {
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
+          },
+          {
+            "chapter": "composition.style-illustration",
+            "score": 8,
+            "reason": "构图风格 topic"
           }
         ],
         "manual_reasons": [
@@ -4911,7 +4911,7 @@
         "加远景雾和云影",
         "用简单形状伪装远景森林"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -4963,6 +4963,11 @@
           },
           {
             "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "主分类是天空大气"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
             "score": 16,
             "reason": "技术是体积渲染"
           },
@@ -4972,24 +4977,19 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "natural.space-planet-nebula",
+            "chapter": "foundation.hash-random-noise",
             "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
+            "reason": "技术是程序信号"
           },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 12,
             "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
           }
         ],
         "manual_reasons": [
@@ -8421,7 +8421,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -8472,6 +8472,11 @@
           },
           {
             "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "主分类是天空大气"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
             "score": 16,
             "reason": "技术是体积渲染"
           },
@@ -8481,24 +8486,19 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
-          },
-          {
             "chapter": "systems.audio-interaction",
             "score": 8,
             "reason": "音频 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 14,
+            "reason": "文本强调音频/交互"
           }
         ],
         "manual_reasons": [
@@ -10969,7 +10969,7 @@
         "加远景雾和云影",
         "用简单形状伪装远景森林"
       ],
-      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -11111,7 +11111,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/自然与环境/水体/海面_海浪",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -11190,9 +11190,9 @@
             "reason": "pass 数量 4"
           },
           {
-            "chapter": "foundation.hash-random-noise",
+            "chapter": "natural.clouds-fog-volume",
             "score": 18,
-            "reason": "程序噪声 topic"
+            "reason": "体积云雾 topic"
           }
         ],
         "manual_reasons": [
@@ -11520,7 +11520,7 @@
         "把分形场做成星云",
         "给行星加大气边缘"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -16257,7 +16257,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/后处理/Bloom_Glow",
         "技术实现/渲染与材质/法线_阴影_AO",
@@ -16275,6 +16275,11 @@
           },
           {
             "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "主分类是天空大气"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
             "score": 16,
             "reason": "技术是体积渲染"
           },
@@ -16282,21 +16287,6 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 14,
             "reason": "文本强调体积云雾"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
           },
           {
             "chapter": "composition.style-illustration",
@@ -16307,6 +16297,16 @@
             "chapter": "composition.style-illustration",
             "score": 22,
             "reason": "文本强调风格化"
+          },
+          {
+            "chapter": "natural.space-planet-nebula",
+            "score": 12,
+            "reason": "宇宙能量 topic"
+          },
+          {
+            "chapter": "natural.space-planet-nebula",
+            "score": 14,
+            "reason": "文本强调宇宙"
           },
           {
             "chapter": "foundation.reading-debugging",
@@ -31381,7 +31381,7 @@
         "实现简化流体 advection",
         "做一个反应扩散图案"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/后处理/Blur_Gaussian_Bokeh",
         "技术实现/程序信号/Hash_随机",
@@ -36263,7 +36263,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
@@ -37245,7 +37245,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/自然与环境/地形/山脉_峡谷",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/音视频与输入/鼠标",
         "技术实现/音视频与输入/纹理采样",
@@ -37294,6 +37294,11 @@
           },
           {
             "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "主分类是天空大气"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
             "score": 16,
             "reason": "技术是体积渲染"
           },
@@ -37303,24 +37308,19 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "natural.terrain-landscape",
-            "score": 10,
-            "reason": "自然场景 topic"
-          },
-          {
-            "chapter": "natural.terrain-landscape",
-            "score": 20,
-            "reason": "主分类是地形/植被"
-          },
-          {
-            "chapter": "natural.terrain-landscape",
-            "score": 12,
-            "reason": "文本强调地形自然"
-          },
-          {
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 14,
+            "reason": "文本强调光学透明"
           }
         ],
         "manual_reasons": [
@@ -53380,7 +53380,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/音视频与输入/鼠标",
         "技术实现/后处理/Bloom_Glow",
@@ -53401,6 +53401,11 @@
           },
           {
             "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "主分类是天空大气"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
             "score": 16,
             "reason": "技术是体积渲染"
           },
@@ -53410,29 +53415,24 @@
             "reason": "文本强调体积云雾"
           },
           {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
             "chapter": "natural.space-planet-nebula",
             "score": 12,
             "reason": "宇宙能量 topic"
           },
           {
             "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
             "score": 14,
             "reason": "文本强调宇宙"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
           },
           {
             "chapter": "systems.audio-interaction",
@@ -66876,7 +66876,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/音视频与输入/鼠标",
@@ -66900,6 +66900,11 @@
           },
           {
             "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "主分类是天空大气"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
             "score": 16,
             "reason": "技术是体积渲染"
           },
@@ -66907,21 +66912,6 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 14,
             "reason": "文本强调体积云雾"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
           },
           {
             "chapter": "material.reflection-refraction-fresnel",
@@ -66952,6 +66942,16 @@
             "chapter": "natural.fire-energy",
             "score": 4,
             "reason": "发光介质邻近 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 14,
+            "reason": "文本强调发光能量"
           }
         ],
         "manual_reasons": [
@@ -71653,6 +71653,7 @@
         "raymarching-sdf",
         "procedural-noise",
         "volumetric-clouds",
+        "water-terrain-nature",
         "postprocessing",
         "multi-pass-feedback",
         "patterns-geometry",
@@ -71694,7 +71695,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -71768,14 +71769,14 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "主分类是天空大气"
           }
         ],
         "manual_reasons": [
@@ -86829,7 +86830,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -86851,6 +86852,11 @@
           },
           {
             "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "主分类是天空大气"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
             "score": 16,
             "reason": "技术是体积渲染"
           },
@@ -86858,21 +86864,6 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 14,
             "reason": "文本强调体积云雾"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
           },
           {
             "chapter": "geometry.sdf-primitives-composition",
@@ -86883,6 +86874,16 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 18,
             "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "natural.space-planet-nebula",
+            "score": 12,
+            "reason": "宇宙能量 topic"
+          },
+          {
+            "chapter": "natural.space-planet-nebula",
+            "score": 14,
+            "reason": "文本强调宇宙"
           },
           {
             "chapter": "geometry.ray-setup-intersections",
@@ -87367,7 +87368,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
@@ -87404,6 +87405,21 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "主分类是天空大气"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
@@ -87427,21 +87443,6 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 18,
             "reason": "技术是 SDF/Raymarching"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "主分类是有机/半透明材质"
-          },
-          {
-            "chapter": "material.transparency-sss",
-            "score": 16,
-            "reason": "文本强调半透明/SSS"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
           }
         ],
         "manual_reasons": [
@@ -89229,10 +89230,9 @@
       "topics": [
         "raymarching-sdf",
         "volumetric-clouds",
-        "water-terrain-nature",
         "postprocessing",
         "multi-pass-feedback",
-        "optimization-code-golf",
+        "space-energy",
         "visual-composition"
       ],
       "primary_chapter": "natural.clouds-fog-volume",
@@ -89269,7 +89269,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/图像后处理/Bloom_Glow",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/Bloom_Glow",
@@ -89284,14 +89284,29 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "主分类是天空大气"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           },
           {
             "chapter": "material.postprocess-color",
-            "score": 18,
-            "reason": "主分类是后处理"
+            "score": 12,
+            "reason": "后处理 topic"
           },
           {
             "chapter": "material.postprocess-color",
@@ -89327,21 +89342,6 @@
             "chapter": "systems.multipass-feedback",
             "score": 7,
             "reason": "pass 数量 5"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
           }
         ],
         "manual_reasons": [
@@ -93012,7 +93012,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/音视频与输入/鼠标",
@@ -94135,7 +94135,7 @@
         "把分形场做成星云",
         "给行星加大气边缘"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
@@ -94178,6 +94178,26 @@
             "reason": "文本强调模拟系统"
           },
           {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "主分类是天空大气"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
@@ -94196,26 +94216,6 @@
             "chapter": "systems.multipass-feedback",
             "score": 16,
             "reason": "文本强调多 pass/反馈"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "程序噪声 topic"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
           }
         ],
         "manual_reasons": [
@@ -95519,7 +95519,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -95540,6 +95540,26 @@
       "evidence": {
         "score_signals": [
           {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "主分类是天空大气"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
@@ -95553,21 +95573,6 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
           },
           {
             "chapter": "material.postprocess-color",
@@ -95593,11 +95598,6 @@
             "chapter": "material.pbr-brdf",
             "score": 18,
             "reason": "文本强调 PBR/BRDF"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
           }
         ],
         "manual_reasons": [
@@ -96764,7 +96764,7 @@
         "把 3D 场景转成卡通描边",
         "用有限色板重画自然场景"
       ],
-      "visual_category": "主分类/UI_游戏_教学/小游戏",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
@@ -96800,6 +96800,21 @@
             "reason": "文本强调后处理"
           },
           {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "主分类是天空大气"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
@@ -96813,21 +96828,6 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 7,
-            "reason": "UI/游戏 topic"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 18,
-            "reason": "主分类是 UI/游戏/教学"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 12,
-            "reason": "文本强调应用/UI/复刻"
           },
           {
             "chapter": "geometry.sdf-primitives-composition",
@@ -102688,7 +102688,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
@@ -102765,9 +102765,9 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 12,
-            "reason": "后处理 topic"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
           }
         ],
         "manual_reasons": [
@@ -109819,7 +109819,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/音视频与输入/键盘",
         "技术实现/后处理/抗锯齿",
@@ -109898,9 +109898,9 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "foundation.hash-random-noise",
+            "chapter": "natural.clouds-fog-volume",
             "score": 18,
-            "reason": "程序噪声 topic"
+            "reason": "体积云雾 topic"
           }
         ],
         "manual_reasons": [
@@ -109962,7 +109962,7 @@
         "给云加一次光照采样",
         "对比固定步长和自适应步长"
       ],
-      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/fBM_多层噪声",
@@ -110229,7 +110229,7 @@
         "把分形场做成星云",
         "给行星加大气边缘"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/曲线_线段距离",
@@ -110251,6 +110251,26 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "主分类是天空大气"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
@@ -110290,26 +110310,6 @@
             "chapter": "systems.audio-interaction",
             "score": 14,
             "reason": "文本强调音频/交互"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 6,
-            "reason": "输入类型 keyboard"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
           }
         ],
         "manual_reasons": [
@@ -117202,7 +117202,7 @@
         "把材质 ID 改成调试色",
         "抽出相机路径模板"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/音乐 FFT",
@@ -123523,7 +123523,7 @@
         "做一个雨窗折射层",
         "比较正弦波和噪声波"
       ],
-      "visual_category": "主分类/材质与物体/玻璃_水晶_宝石",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -123595,14 +123595,14 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
+            "chapter": "systems.multipass-feedback",
+            "score": 10,
+            "reason": "多 pass/反馈 topic"
           },
           {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 16,
-            "reason": "主分类是透明/液体材质"
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
           }
         ],
         "manual_reasons": [
@@ -133595,7 +133595,7 @@
         "做一个雨窗折射层",
         "比较正弦波和噪声波"
       ],
-      "visual_category": "主分类/UI_游戏_教学/小游戏",
+      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",

@@ -7,7 +7,7 @@ author: alro
 source_url: https://www.shadertoy.com/view/WscyWB
 local_folder: assets/love-top-1000/000162-WscyWB-LIGHTNING
 render_sample: artifacts/render-samples/WscyWB-LIGHTNING.png
-deep_status: reviewed_code_local_preview_issue
+deep_status: reviewed_code_local_preview_issue_lightning_cloud
 ```
 
 ## 视觉判断
@@ -49,3 +49,13 @@ Image pass 由两部分组成：雷电 SDF/glow 和体积云。雷电部分把�
 - 资源判断：没有模型资源；依赖 Buffer A 相机状态和 blue-noise texture。没有外部媒体缺口。
 - 当前预览问题：白屏/过曝可能来自雷击时间窗口、曝光、Buffer A 状态或 blue-noise 初始化；需要按固定时间点导出多帧。
 - 后续排查动作：导出雷击前/推进中/接触瞬间三帧，另导出禁用 glow 和禁用云层对照；知识库拆“noise-warped cylinder lightning SDF”“volumetric cloud internal lightning lighting”“time-window event preview strategy”三个条目。
+
+## 质量审计记录
+
+审计日期：2026-07-08
+
+主分类可以保留“宇宙与科幻 / 能量场_激光_等离子”，但教学主线应放在“火焰、闪电与能量线”并强关联“云、雾、烟与体积积分”。画面主体是从雷云中劈出的闪电：闪电 SDF/glow 和 anvil cloud 内部照明缺一不可。
+
+技术标签保留“SDF_Raymarching”“体积渲染”“fBM_多层噪声”“Domain Warping”“Bloom_Glow”“蓝噪声/抗锯齿”“多 Pass 管线”“反馈 Buffer”“鼠标”。这里的多 pass 只是相机状态 Buffer A + Image，核心不是历史累积，而是让相机状态稳定地跨帧读取。
+
+教学定位：这条应作为“事件型体积效果”的案例。普通云 shader 只需要稳定积分；这条还要处理雷击的时间窗口、bolt 位置记忆、云内局部光源和截图时刻。前端本地样张白屏时，应提示它是曝光/事件窗口/状态初始化问题，而不是把 shader 误判为纯白抽象图。

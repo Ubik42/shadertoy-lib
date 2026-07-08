@@ -11,13 +11,13 @@
     "p2": 225,
     "second_pass_reviewed": 1000,
     "needs_second_pass_review": 0,
-    "quality_audited": 63,
-    "needs_quality_audit": 214
+    "quality_audited": 66,
+    "needs_quality_audit": 211
   },
   "counts_by_category": {
     "top-200-audit": 171,
-    "complex-technique": 136,
-    "multi-pass-feedback": 81,
+    "complex-technique": 133,
+    "multi-pass-feedback": 78,
     "media-runtime-audit": 37,
     "preview-capability-gap": 33,
     "interaction-audit": 30,
@@ -30,162 +30,10 @@
     "P2": 225
   },
   "counts_by_review_state": {
-    "needs-quality-audit": 214,
-    "quality-audited": 11
+    "needs-quality-audit": 211,
+    "quality-audited": 14
   },
   "queue": [
-    {
-      "id": "3dlfWs",
-      "name": "STARRY NIGHT",
-      "zh_subtitle": "月光星空体积云 shader",
-      "author": "alro",
-      "likes": 163,
-      "sequence": 532,
-      "priority": "P2",
-      "score": 31,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3dlfWs",
-      "document_path": "curation/deep-generated/shaders/3dlfWs-STARRY_NIGHT.md",
-      "local_folder": "assets/love-top-1000/000163-3dlfWs-STARRY_NIGHT",
-      "render_sample": "artifacts/render-samples/3dlfWs-STARRY_NIGHT.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "WscyWB",
-      "name": "LIGHTNING",
-      "zh_subtitle": "雷暴体积云 shader",
-      "author": "alro",
-      "likes": 162,
-      "sequence": 538,
-      "priority": "P2",
-      "score": 31,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WscyWB",
-      "document_path": "curation/deep-generated/shaders/WscyWB-LIGHTNING.md",
-      "local_folder": "assets/love-top-1000/000162-WscyWB-LIGHTNING",
-      "render_sample": "artifacts/render-samples/WscyWB-LIGHTNING.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "slSXRW",
-      "name": "Production Sky Rendering",
-      "zh_subtitle": "Hillaire 2020 风格生产天空 LUT shader",
-      "author": "AndrewHelmer",
-      "likes": 147,
-      "sequence": 662,
-      "priority": "P2",
-      "score": 31,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue_production_sky.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/slSXRW",
-      "document_path": "curation/deep-generated/shaders/slSXRW-Production_Sky_Rendering.md",
-      "local_folder": "assets/love-top-1000/000147-slSXRW-Production_Sky_Rendering",
-      "render_sample": "artifacts/render-samples/slSXRW-Production_Sky_Rendering.png",
-      "deep_status": "reviewed_code_local_preview_issue_production_sky",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "postprocessing",
-        "multi-pass-feedback",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 3,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
     {
       "id": "4sSfzK",
       "name": "[SH17C] Physically Based Shading",
@@ -6675,6 +6523,146 @@
       "input_types": {
         "buffer": 1,
         "texture": 3
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true,
+      "quality_audited": true,
+      "review_state": "quality-audited"
+    },
+    {
+      "id": "3dlfWs",
+      "name": "STARRY NIGHT",
+      "zh_subtitle": "月光星空体积云 shader",
+      "author": "alro",
+      "likes": 163,
+      "sequence": 532,
+      "priority": "P2",
+      "score": 11,
+      "categories": [
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue_moonlit_cloud_atlas."
+      ],
+      "source_url": "https://www.shadertoy.com/view/3dlfWs",
+      "document_path": "curation/deep-generated/shaders/3dlfWs-STARRY_NIGHT.md",
+      "local_folder": "assets/love-top-1000/000163-3dlfWs-STARRY_NIGHT",
+      "render_sample": "artifacts/render-samples/3dlfWs-STARRY_NIGHT.png",
+      "deep_status": "reviewed_code_local_preview_issue_moonlit_cloud_atlas",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "postprocessing",
+        "multi-pass-feedback",
+        "patterns-geometry",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 2,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true,
+      "quality_audited": true,
+      "review_state": "quality-audited"
+    },
+    {
+      "id": "WscyWB",
+      "name": "LIGHTNING",
+      "zh_subtitle": "雷暴体积云 shader",
+      "author": "alro",
+      "likes": 162,
+      "sequence": 538,
+      "priority": "P2",
+      "score": 11,
+      "categories": [
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue_lightning_cloud."
+      ],
+      "source_url": "https://www.shadertoy.com/view/WscyWB",
+      "document_path": "curation/deep-generated/shaders/WscyWB-LIGHTNING.md",
+      "local_folder": "assets/love-top-1000/000162-WscyWB-LIGHTNING",
+      "render_sample": "artifacts/render-samples/WscyWB-LIGHTNING.png",
+      "deep_status": "reviewed_code_local_preview_issue_lightning_cloud",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "lighting-materials",
+        "postprocessing",
+        "multi-pass-feedback",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true,
+      "quality_audited": true,
+      "review_state": "quality-audited"
+    },
+    {
+      "id": "slSXRW",
+      "name": "Production Sky Rendering",
+      "zh_subtitle": "Hillaire 2020 风格生产天空 LUT shader",
+      "author": "AndrewHelmer",
+      "likes": 147,
+      "sequence": 662,
+      "priority": "P2",
+      "score": 11,
+      "categories": [
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue_production_sky."
+      ],
+      "source_url": "https://www.shadertoy.com/view/slSXRW",
+      "document_path": "curation/deep-generated/shaders/slSXRW-Production_Sky_Rendering.md",
+      "local_folder": "assets/love-top-1000/000147-slSXRW-Production_Sky_Rendering",
+      "render_sample": "artifacts/render-samples/slSXRW-Production_Sky_Rendering.png",
+      "deep_status": "reviewed_code_local_preview_issue_production_sky",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "postprocessing",
+        "multi-pass-feedback",
+        "space-energy",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 3,
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 5
       },
       "missing_media_inputs": [],
       "rights_flags": [],

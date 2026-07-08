@@ -13,8 +13,8 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 - P2: 225
 - Second-pass reviewed in corpus: 1000
 - Needs second-pass review in corpus: 0
-- Quality-audited in corpus: 63
-- Needs quality audit in queue: 214
+- Quality-audited in corpus: 66
+- Needs quality audit in queue: 211
 
 ## Priority Counts
 
@@ -29,8 +29,8 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 | Category | Count |
 |---|---:|
 | top-200-audit | 171 |
-| complex-technique | 136 |
-| multi-pass-feedback | 81 |
+| complex-technique | 133 |
+| multi-pass-feedback | 78 |
 | media-runtime-audit | 37 |
 | preview-capability-gap | 33 |
 | interaction-audit | 30 |
@@ -41,16 +41,13 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 
 | Review State | Count |
 |---|---:|
-| needs-quality-audit | 214 |
-| quality-audited | 11 |
+| needs-quality-audit | 211 |
+| quality-audited | 14 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Review State | Audit Categories | Reasons |
 |---|---:|---|---|---|---|---|
-| P2 | 31 | [STARRY NIGHT<br>月光星空体积云 shader](../curation/deep-generated/shaders/3dlfWs-STARRY_NIGHT.md) | 3dlfWs | needs-quality-audit | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| P2 | 31 | [LIGHTNING<br>雷暴体积云 shader](../curation/deep-generated/shaders/WscyWB-LIGHTNING.md) | WscyWB | needs-quality-audit | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| P2 | 31 | [Production Sky Rendering<br>Hillaire 2020 风格生产天空 LUT shader](../curation/deep-generated/shaders/slSXRW-Production_Sky_Rendering.md) | slSXRW | needs-quality-audit | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue_production_sky.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 30 | [[SH17C] Physically Based Shading<br>完整的 PBR 教学 shader/课件](../curation/deep-generated/shaders/4sSfzK-_SH17C_Physically_Based_Shading.md) | 4sSfzK | needs-quality-audit | interaction-audit, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 36).<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 30 | [[SH17C] Raymarching tutorial<br>完全用 Shadertoy 实现的 raymarching 交互教程](../curation/deep-generated/shaders/4dSfRc-_SH17C_Raymarching_tutorial.md) | 4dSfRc | needs-quality-audit | interaction-audit, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 91).<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 30 | [Frozen wasteland<br>寒冷荒原 raymarch 场景](../curation/deep-generated/shaders/Xls3D2-Frozen_wasteland.md) | Xls3D2 | needs-quality-audit | complex-technique, media-runtime-audit, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 107).<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
@@ -128,4 +125,7 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 | P2 | 20 | [Synaptic<br>3D 粒子反馈光轨 shader](../curation/deep-generated/shaders/MdG3Dd-Synaptic.md) | MdG3Dd | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 156).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 20 | [Rainier mood<br>用哈希网格生成雨滴涟漪的折射 shader](../curation/deep-generated/shaders/ldfyzl-Rainier_mood.md) | ldfyzl | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 167).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 20 | [Handwritten Digit Recognizer CNN<br>把手写数字识别 CNN 搬进 Shadertoy 的交互 sh...](../curation/deep-generated/shaders/msVXWD-Handwritten_Digit_Recognizer_CNN.md) | msVXWD | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 183).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
+| P2 | 20 | [Interactive Shoal of fish<br>交互式二维鱼群 shader](../curation/deep-generated/shaders/ldd3DB-Interactive_Shoal_of_fish.md) | ldd3DB | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 190).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
+| P2 | 20 | [Traced Tunnel<br>粗糙反射方形隧道 shader](../curation/deep-generated/shaders/tdjfDR-Traced_Tunnel.md) | tdjfDR | needs-quality-audit | complex-technique, top-200-audit | Top 200 liked corpus audit candidate (sequence 193).<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P2 | 19 | [DULL SKULL - Prometheus<br>以人体骨骼和骷髅为主题的 SDF 雕刻 shader](../curation/deep-generated/shaders/DlyyWR-DULL_SKULL_-_Prometheus.md) | DlyyWR | needs-quality-audit | complex-technique, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | ... | ... | ... | ... | ... | ... | 145 more in JSON report |

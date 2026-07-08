@@ -7,7 +7,7 @@ author: alro
 source_url: https://www.shadertoy.com/view/3dlfWs
 local_folder: assets/love-top-1000/000163-3dlfWs-STARRY_NIGHT
 render_sample: artifacts/render-samples/3dlfWs-STARRY_NIGHT.png
-deep_status: reviewed_code_local_preview_issue
+deep_status: reviewed_code_local_preview_issue_moonlit_cloud_atlas
 ```
 
 ## 视觉判断
@@ -51,3 +51,13 @@ Image pass 先从 Buffer A 取相机方向，再计算月亮方向。星空由 `
 - 资源判断：没有模型资源；依赖 Buffer A 状态、Buffer B atlas 和 blue-noise texture。历史黑屏通常要先看 Buffer B 是否成功初始化。
 - 当前预览问题：需要导出 Buffer A 状态像素、Buffer B atlas 和 Image；单看最终黑屏无法判断云层或星空算法。
 - 后续排查动作：保存首帧/settle 后 atlas、月面 alpha、Image 最终图；知识库拆“2D atlas for 3D Perlin-Worley clouds”“moonlit volumetric cloud scattering”“buffer state pixels for interactive sky camera”三个条目。
+
+## 质量审计记录
+
+审计日期：2026-07-08
+
+主分类应归入“自然与环境 / 天空与大气 / 云层_云海”，而不是“宇宙与科幻 / 行星_卫星”。月亮和星空是光源与背景，视觉主体和技术主体都是月光体积云：Buffer B 的 3D Perlin-Worley atlas、云图和月面 alpha 共同为 Image pass 服务。
+
+技术标签保留“体积渲染”“多 Pass 管线”“反馈 Buffer”“纹理采样”“蓝噪声/抗锯齿”“Hash_随机”“Value_Perlin_Simplex 噪声”“Voronoi_Cellular”“色调映射”“鼠标”。本地预览继续标记为异常：当前样张黑屏，thumbnail 与源码证据证明预期是月夜云海，但前端应提示需要中间 buffer/atlas 排查。
+
+教学定位：这条是云层章节的高级样本。它不是简单用 2D 噪声画云，而是把 3D 云形状预计算到 2D atlas，再在主 pass 中做月光方向的 Beer-Lambert 透射、Henyey-Greenstein 相位函数和 alpha/transmittance 累积。适合和普通单 pass 云、生产天空 LUT 分开讲。

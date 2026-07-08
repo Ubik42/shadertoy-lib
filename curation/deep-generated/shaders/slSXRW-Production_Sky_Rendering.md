@@ -82,3 +82,13 @@ Hillaire 2020 风格生产天空 LUT shader。它把大气渲染拆成 transmitt
 - 资源判断：没有模型或媒体资源；核心依赖多 buffer LUT 尺寸、pass 顺序和 `iChannelResolution`。静态 capability 认为 buffer 支持，但本条仍需要中间 LUT 可视化验证。
 - 当前预览问题：最终黑屏应先定位哪个 LUT 为空或尺寸映射错误；直接调 Image pass 没意义。
 - 后续排查动作：分别导出 Buffer A/B/C 热力图和 Image；知识库拆“production sky LUT decomposition”“multi-scattering LUT approximation”“sky-view LUT debug checklist”三个条目。
+
+## 质量审计记录
+
+审计日期：2026-07-08
+
+主分类应归入“自然与环境 / 天空与大气 / 大气散射”，不是“图像后处理 / Bloom_Glow”。Bloom、tone map 和 gamma 只是最终输出环节；这个 shader 的主体是 Hillaire 2020 风格的大气 LUT 架构：Transmittance LUT、multiple-scattering LUT、sky-view LUT 和最终查表合成。
+
+技术标签保留“体积渲染”“多 Pass 管线”“色调映射”“Bloom_Glow”“预览异常待排查”。移除“优化/Code Golf”和普通地形水体主题：源码结构是生产天空近似，并非短代码压缩，也不是地形或水体案例。`raymarchScattering` 是大气积分，不应按普通 SDF 形体教学来讲。
+
+教学定位：这条是“大气渲染架构”案例。读者应从 LUT 分解读起：Buffer A 解释太阳透射，Buffer B 解释多重散射近似，Buffer C 解释 sky-view 参数化，Image 只负责查询与后期。它也适合作为本地 viewer 的多 buffer LUT 调试样本，质量审计时要先看 A/B/C 中间结果。

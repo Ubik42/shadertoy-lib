@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T10:45:56.692Z",
+  "generated_at": "2026-07-08T10:51:54.379Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -14,53 +14,54 @@
       "visual.abstract-pattern.kaleidoscope-mirror": 6,
       "visual.abstract-pattern.noise-texture": 9,
       "visual.abstract-pattern.tiling-voronoi": 19,
-      "visual.cosmic-sci-fi": 174,
+      "visual.cosmic-sci-fi": 158,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 75,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 74,
       "visual.cosmic-sci-fi.nebula": 13,
-      "visual.cosmic-sci-fi.planet-moon": 63,
+      "visual.cosmic-sci-fi.planet-moon": 48,
       "visual.cosmic-sci-fi.spacecraft-structure": 10,
       "visual.cosmic-sci-fi.stars-galaxy": 10,
-      "visual.material-object": 251,
+      "visual.material-object": 249,
       "visual.material-object.architecture-city-interior": 69,
-      "visual.material-object.glass-crystal-gem": 30,
+      "visual.material-object.glass-crystal-gem": 29,
       "visual.material-object.liquid-slime-gel": 40,
       "visual.material-object.mechanical-device": 64,
       "visual.material-object.metal-pbr": 37,
-      "visual.material-object.wax-skin-sss": 11,
-      "visual.nature": 150,
-      "visual.nature.sky-atmosphere": 35,
+      "visual.material-object.wax-skin-sss": 10,
+      "visual.nature": 171,
+      "visual.nature.sky-atmosphere": 59,
+      "visual.nature.sky-atmosphere.atmospheric-scattering": 27,
       "visual.nature.sky-atmosphere.aurora": 1,
-      "visual.nature.sky-atmosphere.cloud-sea": 27,
+      "visual.nature.sky-atmosphere.cloud-sea": 24,
       "visual.nature.sky-atmosphere.fog-mist": 6,
       "visual.nature.sky-atmosphere.sunset": 1,
-      "visual.nature.terrain": 70,
+      "visual.nature.terrain": 68,
       "visual.nature.terrain.cave-rock-wall": 1,
       "visual.nature.terrain.desert-wasteland": 1,
-      "visual.nature.terrain.mountain-canyon": 59,
+      "visual.nature.terrain.mountain-canyon": 57,
       "visual.nature.terrain.snow-ice": 9,
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 43,
+      "visual.nature.water": 42,
       "visual.nature.water.caustics": 1,
-      "visual.nature.water.ocean-sea": 34,
+      "visual.nature.water.ocean-sea": 33,
       "visual.nature.water.river-lake": 8,
       "visual.organic-character": 88,
       "visual.organic-character.cell-biological": 67,
       "visual.organic-character.creature-animal": 7,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 9,
-      "visual.postprocess-media": 117,
-      "visual.postprocess-media.bloom-glow": 13,
+      "visual.postprocess-media": 116,
+      "visual.postprocess-media.bloom-glow": 12,
       "visual.postprocess-media.blur-dof-bokeh": 32,
       "visual.postprocess-media.color-tonemapping": 7,
       "visual.postprocess-media.crt-vhs-glitch": 4,
       "visual.postprocess-media.pixel-ascii-lofi": 17,
       "visual.postprocess-media.watercolor-sketch-stylization": 44,
-      "visual.ui-game-education": 103,
+      "visual.ui-game-education": 101,
       "visual.ui-game-education.font-text": 18,
-      "visual.ui-game-education.game": 45,
+      "visual.ui-game-education.game": 43,
       "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 1,
       "visual.ui-game-education.tutorial-reference": 33
@@ -129,53 +130,54 @@
       "visual.abstract-pattern.kaleidoscope-mirror": 6,
       "visual.abstract-pattern.noise-texture": 9,
       "visual.abstract-pattern.tiling-voronoi": 19,
-      "visual.cosmic-sci-fi": 174,
+      "visual.cosmic-sci-fi": 158,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 75,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 74,
       "visual.cosmic-sci-fi.nebula": 13,
-      "visual.cosmic-sci-fi.planet-moon": 63,
+      "visual.cosmic-sci-fi.planet-moon": 48,
       "visual.cosmic-sci-fi.spacecraft-structure": 10,
       "visual.cosmic-sci-fi.stars-galaxy": 10,
-      "visual.material-object": 251,
+      "visual.material-object": 249,
       "visual.material-object.architecture-city-interior": 69,
-      "visual.material-object.glass-crystal-gem": 30,
+      "visual.material-object.glass-crystal-gem": 29,
       "visual.material-object.liquid-slime-gel": 40,
       "visual.material-object.mechanical-device": 64,
       "visual.material-object.metal-pbr": 37,
-      "visual.material-object.wax-skin-sss": 11,
-      "visual.nature": 150,
-      "visual.nature.sky-atmosphere": 35,
+      "visual.material-object.wax-skin-sss": 10,
+      "visual.nature": 171,
+      "visual.nature.sky-atmosphere": 59,
+      "visual.nature.sky-atmosphere.atmospheric-scattering": 27,
       "visual.nature.sky-atmosphere.aurora": 1,
-      "visual.nature.sky-atmosphere.cloud-sea": 27,
+      "visual.nature.sky-atmosphere.cloud-sea": 24,
       "visual.nature.sky-atmosphere.fog-mist": 6,
       "visual.nature.sky-atmosphere.sunset": 1,
-      "visual.nature.terrain": 70,
+      "visual.nature.terrain": 68,
       "visual.nature.terrain.cave-rock-wall": 1,
       "visual.nature.terrain.desert-wasteland": 1,
-      "visual.nature.terrain.mountain-canyon": 59,
+      "visual.nature.terrain.mountain-canyon": 57,
       "visual.nature.terrain.snow-ice": 9,
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 43,
+      "visual.nature.water": 42,
       "visual.nature.water.caustics": 1,
-      "visual.nature.water.ocean-sea": 34,
+      "visual.nature.water.ocean-sea": 33,
       "visual.nature.water.river-lake": 8,
       "visual.organic-character": 88,
       "visual.organic-character.cell-biological": 67,
       "visual.organic-character.creature-animal": 7,
       "visual.organic-character.human-face": 5,
       "visual.organic-character.skeleton-motion": 9,
-      "visual.postprocess-media": 117,
-      "visual.postprocess-media.bloom-glow": 13,
+      "visual.postprocess-media": 116,
+      "visual.postprocess-media.bloom-glow": 12,
       "visual.postprocess-media.blur-dof-bokeh": 32,
       "visual.postprocess-media.color-tonemapping": 7,
       "visual.postprocess-media.crt-vhs-glitch": 4,
       "visual.postprocess-media.pixel-ascii-lofi": 17,
       "visual.postprocess-media.watercolor-sketch-stylization": 44,
-      "visual.ui-game-education": 103,
+      "visual.ui-game-education": 101,
       "visual.ui-game-education.font-text": 18,
-      "visual.ui-game-education.game": 45,
+      "visual.ui-game-education.game": 43,
       "visual.ui-game-education.icon-interface": 6,
       "visual.ui-game-education.interaction-demo": 1,
       "visual.ui-game-education.tutorial-reference": 33
@@ -356,8 +358,8 @@
       "sequence": 3,
       "source_url": "https://www.shadertoy.com/view/XslGRr",
       "document_path": "curation/deep-generated/shaders/XslGRr-Clouds.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.cloud-sea",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/云层_云海",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -396,13 +398,13 @@
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.volume-resource",
-        "visual.nature.sky-atmosphere.cloud-sea"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 82,
         "matched_terms": [
-          "云层|云海|云雾|cloud|clouds|cloudy",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "topic:volumetric-clouds",
@@ -2245,8 +2247,8 @@
       "sequence": 24,
       "source_url": "https://www.shadertoy.com/view/XtGGRt",
       "document_path": "curation/deep-generated/shaders/XtGGRt-Auroras.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
-      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.noise",
@@ -2267,13 +2269,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.cosmic-sci-fi.energy-laser-plasma"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 82,
         "matched_terms": [
-          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -3489,8 +3491,8 @@
       "sequence": 37,
       "source_url": "https://www.shadertoy.com/view/XsyGWV",
       "document_path": "curation/deep-generated/shaders/XsyGWV-Sirenian_Dawn.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -3535,13 +3537,13 @@
         "technique.runtime.external-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 82,
         "matched_terms": [
-          "小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
@@ -5805,8 +5807,8 @@
       "sequence": 63,
       "source_url": "https://www.shadertoy.com/view/4tjGRh",
       "document_path": "curation/deep-generated/shaders/4tjGRh-Planet_Shadertoy.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -5848,13 +5850,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 82,
         "matched_terms": [
-          "小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
@@ -7533,8 +7535,8 @@
       "sequence": 82,
       "source_url": "https://www.shadertoy.com/view/MdGfzh",
       "document_path": "curation/deep-generated/shaders/MdGfzh-Himalayas.md",
-      "primary_visual_path": "visual.nature.terrain.mountain-canyon",
-      "primary_visual_label_path": "主分类/自然与环境/地形/山脉_峡谷",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -7579,13 +7581,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.nature.terrain.mountain-canyon"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 32,
+        "visual_score": 82,
         "matched_terms": [
-          "体素地形|voxel terrain|程序地形|地形|山脉|山地|峡谷|岩壁|mountain|canyon|gorge|valley|rocky|terrain",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
@@ -7645,8 +7647,8 @@
       "sequence": 83,
       "source_url": "https://www.shadertoy.com/view/4dSBDt",
       "document_path": "curation/deep-generated/shaders/4dSBDt-Enscape_Cube.md",
-      "primary_visual_path": "visual.nature.water.ocean-sea",
-      "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -7700,13 +7702,13 @@
         "technique.runtime.volume-resource",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.nature.water.ocean-sea"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
-      "confidence": 0.82,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 26,
+        "visual_score": 82,
         "matched_terms": [
-          "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
@@ -7929,8 +7931,8 @@
       "sequence": 86,
       "source_url": "https://www.shadertoy.com/view/lt3XDM",
       "document_path": "curation/deep-generated/shaders/lt3XDM-Tiny_Planet_Earth.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -7978,13 +7980,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 82,
         "matched_terms": [
-          "小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
@@ -11149,8 +11151,8 @@
       "sequence": 121,
       "source_url": "https://www.shadertoy.com/view/lslXDr",
       "document_path": "curation/deep-generated/shaders/lslXDr-Atmospheric_Scattering_Sample.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.postprocess.bloom-glow",
         "technique.rendering-material.normal-shadow-ao",
@@ -11168,13 +11170,13 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 82,
         "matched_terms": [
-          "小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "bloom|glow|辉光|光晕",
@@ -21058,8 +21060,8 @@
       "sequence": 232,
       "source_url": "https://www.shadertoy.com/view/MdGBWG",
       "document_path": "curation/deep-generated/shaders/MdGBWG-Global_Wind_Circulation.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.procedural-signal.hash-random",
@@ -21086,13 +21088,13 @@
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 82,
         "matched_terms": [
-          "小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
@@ -24250,8 +24252,8 @@
       "sequence": 268,
       "source_url": "https://www.shadertoy.com/view/ldS3Wm",
       "document_path": "curation/deep-generated/shaders/ldS3Wm-doski_canady.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.cloud-sea",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/云层_云海",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.media-input.mouse",
         "technique.media-input.texture-sampling",
@@ -24281,13 +24283,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "visual.nature.sky-atmosphere.cloud-sea"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 82,
         "matched_terms": [
-          "云层|云海|云雾|cloud|clouds|cloudy",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "topic:volumetric-clouds",
@@ -24938,8 +24940,8 @@
       "sequence": 275,
       "source_url": "https://www.shadertoy.com/view/tdSXzD",
       "document_path": "curation/deep-generated/shaders/tdSXzD-The_sun_the_sky_and_the_clouds.md",
-      "primary_visual_path": "visual.nature.terrain.mountain-canyon",
-      "primary_visual_label_path": "主分类/自然与环境/地形/山脉_峡谷",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.media-input.mouse",
         "technique.media-input.texture-sampling",
@@ -24975,13 +24977,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "visual.nature.terrain.mountain-canyon"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 32,
+        "visual_score": 82,
         "matched_terms": [
-          "体素地形|voxel terrain|程序地形|地形|山脉|山地|峡谷|岩壁|mountain|canyon|gorge|valley|rocky|terrain",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -35373,8 +35375,8 @@
       "sequence": 396,
       "source_url": "https://www.shadertoy.com/view/XtBXDz",
       "document_path": "curation/deep-generated/shaders/XtBXDz-Atmosphere_system_test.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.media-input.mouse",
         "technique.postprocess.bloom-glow",
@@ -35401,13 +35403,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 82,
         "matched_terms": [
-          "小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "mouse|iMouse|鼠标",
@@ -44017,8 +44019,8 @@
       "sequence": 496,
       "source_url": "https://www.shadertoy.com/view/cdlyWr",
       "document_path": "curation/deep-generated/shaders/cdlyWr-Imposter_Syndrome.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.media-input.mouse",
@@ -44054,13 +44056,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 82,
         "matched_terms": [
-          "小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
@@ -47012,8 +47014,8 @@
       "sequence": 532,
       "source_url": "https://www.shadertoy.com/view/3dlfWs",
       "document_path": "curation/deep-generated/shaders/3dlfWs-STARRY_NIGHT.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.nature.sky-atmosphere.cloud-sea",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/云层_云海",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -47067,15 +47069,18 @@
         "technique.runtime.preview-issue",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.nature.sky-atmosphere.cloud-sea"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 98,
         "matched_terms": [
-          "小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn",
+          "云层|云海|云雾|cloud|clouds|cloudy",
+          "月光星空体积云|月光云层|moonlit clouds|starry night sky with moonlit clouds",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
+          "input:texture",
+          "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "antialias|AA|FXAA|抗锯齿",
@@ -47085,15 +47090,13 @@
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "mouse|iMouse|鼠标",
-          "topic:interaction-game-ui",
-          "raymarch|spheretrac|sdf|distancefield|距离场|map (",
-          "topic:raymarching-sdf",
-          "input:texture"
+          "topic:interaction-game-ui"
         ],
         "topics": [
           "raymarching-sdf",
           "procedural-noise",
           "volumetric-clouds",
+          "water-terrain-nature",
           "postprocessing",
           "multi-pass-feedback",
           "patterns-geometry",
@@ -47123,7 +47126,7 @@
           "texture": 1
         },
         "preview_capability": "complete",
-        "deep_status": "reviewed_code_local_preview_issue"
+        "deep_status": "reviewed_code_local_preview_issue_moonlit_cloud_atlas"
       }
     },
     {
@@ -47662,7 +47665,7 @@
           "texture": 1
         },
         "preview_capability": "complete",
-        "deep_status": "reviewed_code_local_preview_issue"
+        "deep_status": "reviewed_code_local_preview_issue_lightning_cloud"
       }
     },
     {
@@ -56684,8 +56687,8 @@
       "sequence": 644,
       "source_url": "https://www.shadertoy.com/view/wlBXWK",
       "document_path": "curation/deep-generated/shaders/wlBXWK-Atmospheric_scattering_explained.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -56715,13 +56718,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 82,
         "matched_terms": [
-          "小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "mouse|iMouse|鼠标",
@@ -57023,8 +57026,8 @@
       "sequence": 648,
       "source_url": "https://www.shadertoy.com/view/Md3GR4",
       "document_path": "curation/deep-generated/shaders/Md3GR4-Meditation_for_dummies.md",
-      "primary_visual_path": "visual.material-object.wax-skin-sss",
-      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -57057,13 +57060,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.material-object.wax-skin-sss"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 82,
         "matched_terms": [
-          "蜡质|皮肤|次表面|skin|wax",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -58250,8 +58253,8 @@
       "sequence": 662,
       "source_url": "https://www.shadertoy.com/view/slSXRW",
       "document_path": "curation/deep-generated/shaders/slSXRW-Production_Sky_Rendering.md",
-      "primary_visual_path": "visual.postprocess-media.bloom-glow",
-      "primary_visual_label_path": "主分类/图像后处理/Bloom_Glow",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.bloom-glow",
@@ -58278,15 +58281,16 @@
         "technique.runtime.complete-preview",
         "technique.runtime.preview-issue",
         "technique.state-simulation.multi-pass",
-        "visual.postprocess-media.bloom-glow"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
-      "confidence": 0.71,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 18,
+        "visual_score": 82,
         "matched_terms": [
-          "bloom|glow|辉光|光晕",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
+          "bloom|glow|辉光|光晕",
           "topic:postprocessing",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:volumetric-clouds",
@@ -58297,10 +58301,9 @@
         "topics": [
           "raymarching-sdf",
           "volumetric-clouds",
-          "water-terrain-nature",
           "postprocessing",
           "multi-pass-feedback",
-          "optimization-code-golf",
+          "space-energy",
           "visual-composition"
         ],
         "shadertoy_tags": [
@@ -60800,8 +60803,8 @@
       "sequence": 689,
       "source_url": "https://www.shadertoy.com/view/tl33Rn",
       "document_path": "curation/deep-generated/shaders/tl33Rn-Overcast_Cloud.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.cloud-sea",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/云层_云海",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.media-input.mouse",
@@ -60849,13 +60852,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.nature.sky-atmosphere.cloud-sea"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 82,
         "matched_terms": [
-          "云层|云海|云雾|cloud|clouds|cloudy",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
@@ -61585,8 +61588,8 @@
       "sequence": 697,
       "source_url": "https://www.shadertoy.com/view/lsyXDK",
       "document_path": "curation/deep-generated/shaders/lsyXDK-Type_2_Supernova.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
@@ -61637,13 +61640,13 @@
         "technique.state-simulation.fluid",
         "technique.state-simulation.particles",
         "technique.state-simulation.temporal-accumulation",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 82,
         "matched_terms": [
-          "小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "input:keyboard",
           "keyboard|键盘",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -62551,8 +62554,8 @@
       "sequence": 707,
       "source_url": "https://www.shadertoy.com/view/MstBWs",
       "document_path": "curation/deep-generated/shaders/MstBWs-Real_time_PBR_Volumetric_Clouds.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -62597,13 +62600,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 82,
         "matched_terms": [
-          "小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
           "topic:lighting-materials",
           "tonemap|tonemap|ACES|gamma|色调映射",
@@ -63402,8 +63405,8 @@
       "sequence": 716,
       "source_url": "https://www.shadertoy.com/view/WtjGRc",
       "document_path": "curation/deep-generated/shaders/WtjGRc-Paper_scroll.md",
-      "primary_visual_path": "visual.ui-game-education.game",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/小游戏",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -63433,13 +63436,13 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.ui-game-education.game"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 50,
+        "visual_score": 82,
         "matched_terms": [
-          "Quake|第一人称|FPS|HUD|gameplay|小游戏|游戏|game|pacman|battle|chess|pong",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "bloom|glow|辉光|光晕",
@@ -67305,8 +67308,8 @@
       "sequence": 759,
       "source_url": "https://www.shadertoy.com/view/lcfSRl",
       "document_path": "curation/deep-generated/shaders/lcfSRl-Fast_Atmosphere.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -67354,13 +67357,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 82,
         "matched_terms": [
-          "小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "domain warp|warping|warp|域扭曲",
@@ -72017,8 +72020,8 @@
       "sequence": 811,
       "source_url": "https://www.shadertoy.com/view/MdGfDG",
       "document_path": "curation/deep-generated/shaders/MdGfDG-Space_Glider_2020_VR.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.media-input.keyboard",
         "technique.postprocess.antialiasing",
@@ -72072,13 +72075,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 82,
         "matched_terms": [
-          "小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -72152,8 +72155,8 @@
       "sequence": 812,
       "source_url": "https://www.shadertoy.com/view/Xttcz2",
       "document_path": "curation/deep-generated/shaders/Xttcz2-Volumetric_Overcast_Clouds.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.cloud-sea",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/云层_云海",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.procedural-signal.fbm",
@@ -72186,13 +72189,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.state-simulation.multi-pass",
-        "visual.nature.sky-atmosphere.cloud-sea"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 82,
         "matched_terms": [
-          "云层|云海|云雾|cloud|clouds|cloudy",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
           "topic:lighting-materials",
           "fbm|多层噪声|octave",
@@ -72311,8 +72314,8 @@
       "sequence": 814,
       "source_url": "https://www.shadertoy.com/view/4lVGRy",
       "document_path": "curation/deep-generated/shaders/4lVGRy-Orbital_Flights.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.curve-segment",
@@ -72363,13 +72366,13 @@
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.fluid",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 82,
         "matched_terms": [
-          "小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "input:keyboard",
           "keyboard|键盘",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -76907,8 +76910,8 @@
       "sequence": 865,
       "source_url": "https://www.shadertoy.com/view/XdSGDc",
       "document_path": "curation/deep-generated/shaders/XdSGDc-Rainy_London.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.music-fft",
@@ -76959,13 +76962,13 @@
         "technique.runtime.external-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.temporal-accumulation",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 82,
         "matched_terms": [
-          "小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -81064,8 +81067,8 @@
       "sequence": 911,
       "source_url": "https://www.shadertoy.com/view/XdG3zd",
       "document_path": "curation/deep-generated/shaders/XdG3zd-Where_the_River_Goes_PostFX_.md",
-      "primary_visual_path": "visual.material-object.glass-crystal-gem",
-      "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -81113,13 +81116,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.glass-crystal-gem"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 68,
+        "visual_score": 82,
         "matched_terms": [
-          "假玻璃|玻璃状|玻璃材质|透明介质|玻璃球|色散折射|酒液|反射折射|glassy|glassy field|glass|crystal|gem|diamond|jewel|chromatic dispersion",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
@@ -87902,8 +87905,8 @@
       "sequence": 983,
       "source_url": "https://www.shadertoy.com/view/wldcW2",
       "document_path": "curation/deep-generated/shaders/wldcW2-anime_water_splash_FX.md",
-      "primary_visual_path": "visual.ui-game-education.game",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/小游戏",
+      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
+      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
@@ -87951,13 +87954,13 @@
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "technique.state-simulation.temporal-accumulation",
-        "visual.ui-game-education.game"
+        "visual.nature.sky-atmosphere.atmospheric-scattering"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 50,
+        "visual_score": 82,
         "matched_terms": [
-          "Quake|第一人称|FPS|HUD|gameplay|小游戏|游戏|game|pacman|battle|chess|pong",
+          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",

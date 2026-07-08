@@ -46,9 +46,11 @@
     },
     "status_counts": {
       "reviewed_code_audio_led_screen_black_render_explained": 1,
-      "reviewed_code_local_preview_issue": 8,
+      "reviewed_code_local_preview_issue": 6,
       "reviewed_code_local_preview_issue_cc_by_nc_sa_3": 1,
       "reviewed_code_local_preview_issue_depth_blur": 1,
+      "reviewed_code_local_preview_issue_lightning_cloud": 1,
+      "reviewed_code_local_preview_issue_moonlit_cloud_atlas": 1,
       "reviewed_code_local_preview_issue_production_sky": 1,
       "reviewed_code_local_preview_issue_progressive_mis_path_tracer": 1,
       "reviewed_code_local_preview_issue_restricted_source": 1,
@@ -513,7 +515,7 @@
       {
         "id": "space-energy",
         "title": "Space / Fire / Energy",
-        "count": 345
+        "count": 346
       },
       {
         "id": "audio-sound",
@@ -533,7 +535,7 @@
       {
         "id": "optimization-code-golf",
         "title": "Optimization / Code Golf",
-        "count": 151
+        "count": 150
       },
       {
         "id": "visual-composition",
