@@ -12,7 +12,7 @@
   },
   "counts_by_category": {
     "complex-technique": 263,
-    "second-pass-reviewed": 254,
+    "second-pass-reviewed": 262,
     "top-200-audit": 200,
     "multi-pass-feedback": 187,
     "preview-capability-gap": 123,
@@ -12938,324 +12938,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "tsXBzS",
-      "name": "fractal pyramid",
-      "zh_subtitle": "短小的分形 raymarch shader",
-      "author": "bradjamesgrant",
-      "likes": 668,
-      "sequence": 28,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 28)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tsXBzS",
-      "document_path": "curation/deep-generated/shaders/tsXBzS-fractal_pyramid.md",
-      "local_folder": "assets/love-top-1000/000668-tsXBzS-fractal_pyramid",
-      "render_sample": "artifacts/render-samples/tsXBzS-fractal_pyramid.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "lighting-materials",
-        "postprocessing",
-        "space-energy",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Md23DV",
-      "name": "GLSL 2D Tutorials",
-      "zh_subtitle": "早期 Shadertoy GLSL 2D 入门教程合集",
-      "author": "vug",
-      "likes": 622,
-      "sequence": 34,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 34)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Md23DV",
-      "document_path": "curation/deep-generated/shaders/Md23DV-GLSL_2D_Tutorials.md",
-      "local_folder": "assets/love-top-1000/000622-Md23DV-GLSL_2D_Tutorials",
-      "render_sample": "artifacts/render-samples/Md23DV-GLSL_2D_Tutorials.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Mld3Rn",
-      "name": "Perspex Web Lattice",
-      "zh_subtitle": "二阶 Voronoi 高度场晶格 shader",
-      "author": "Shane",
-      "likes": 602,
-      "sequence": 39,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 39)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Mld3Rn",
-      "document_path": "curation/deep-generated/shaders/Mld3Rn-Perspex_Web_Lattice.md",
-      "local_folder": "assets/love-top-1000/000602-Mld3Rn-Perspex_Web_Lattice",
-      "render_sample": "artifacts/render-samples/Mld3Rn-Perspex_Web_Lattice.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "postprocessing",
-        "patterns-geometry",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "tlVGDt",
-      "name": "Octagrams",
-      "zh_subtitle": "短小的 octagram/arabesque 风格 rayma...",
-      "author": "whisky_shusuky",
-      "likes": 535,
-      "sequence": 53,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 53)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/tlVGDt",
-      "document_path": "curation/deep-generated/shaders/tlVGDt-Octagrams.md",
-      "local_folder": "assets/love-top-1000/000535-tlVGDt-Octagrams",
-      "render_sample": "artifacts/render-samples/tlVGDt-Octagrams.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "lighting-materials",
-        "patterns-geometry",
-        "space-energy",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MdlXz8",
-      "name": "Tileable Water Caustic",
-      "zh_subtitle": "极简可平铺水下焦散 shader",
-      "author": "Dave_Hoskins",
-      "likes": 505,
-      "sequence": 56,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 56)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdlXz8",
-      "document_path": "curation/deep-generated/shaders/MdlXz8-Tileable_Water_Caustic.md",
-      "local_folder": "assets/love-top-1000/000505-MdlXz8-Tileable_Water_Caustic",
-      "render_sample": "artifacts/render-samples/MdlXz8-Tileable_Water_Caustic.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "llVXRd",
-      "name": "Geodesic tiling",
-      "zh_subtitle": "基于二十面体折叠的球面测地线铺砖 shader",
-      "author": "tdhooper",
-      "likes": 481,
-      "sequence": 64,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 64)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/llVXRd",
-      "document_path": "curation/deep-generated/shaders/llVXRd-Geodesic_tiling.md",
-      "local_folder": "assets/love-top-1000/000481-llVXRd-Geodesic_tiling",
-      "render_sample": "artifacts/render-samples/llVXRd-Geodesic_tiling.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "lighting-materials",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ldSSzV",
-      "name": "Wet stone",
-      "zh_subtitle": "程序化湿石材质/形体 shader",
-      "author": "TDM",
-      "likes": 450,
-      "sequence": 75,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 75)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ldSSzV",
-      "document_path": "curation/deep-generated/shaders/ldSSzV-Wet_stone.md",
-      "local_folder": "assets/love-top-1000/000450-ldSSzV-Wet_stone",
-      "render_sample": "artifacts/render-samples/ldSSzV-Wet_stone.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "ldl3W8",
-      "name": "Voronoi - distances",
-      "zh_subtitle": "正确计算 Voronoi 细胞内部距离和边界的教学 shader",
-      "author": "iq",
-      "likes": 444,
-      "sequence": 77,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 77)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/ldl3W8",
-      "document_path": "curation/deep-generated/shaders/ldl3W8-Voronoi_-_distances.md",
-      "local_folder": "assets/love-top-1000/000444-ldl3W8-Voronoi_-_distances",
-      "render_sample": "artifacts/render-samples/ldl3W8-Voronoi_-_distances.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "procedural-noise",
-        "lighting-materials",
-        "patterns-geometry",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "4dfXDn",
       "name": "2d signed distance functions",
       "zh_subtitle": "2D SDF 教程型 shader",
@@ -18575,6 +18257,346 @@
         "space-energy",
         "texture-media",
         "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "tsXBzS",
+      "name": "fractal pyramid",
+      "zh_subtitle": "短小的分形 raymarch shader",
+      "author": "bradjamesgrant",
+      "likes": 668,
+      "sequence": 28,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 28).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/tsXBzS",
+      "document_path": "curation/deep-generated/shaders/tsXBzS-fractal_pyramid.md",
+      "local_folder": "assets/love-top-1000/000668-tsXBzS-fractal_pyramid",
+      "render_sample": "artifacts/render-samples/tsXBzS-fractal_pyramid.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "lighting-materials",
+        "postprocessing",
+        "space-energy",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "Md23DV",
+      "name": "GLSL 2D Tutorials",
+      "zh_subtitle": "早期 Shadertoy GLSL 2D 入门教程合集",
+      "author": "vug",
+      "likes": 622,
+      "sequence": 34,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 34).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Md23DV",
+      "document_path": "curation/deep-generated/shaders/Md23DV-GLSL_2D_Tutorials.md",
+      "local_folder": "assets/love-top-1000/000622-Md23DV-GLSL_2D_Tutorials",
+      "render_sample": "artifacts/render-samples/Md23DV-GLSL_2D_Tutorials.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "patterns-geometry",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 3
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "Mld3Rn",
+      "name": "Perspex Web Lattice",
+      "zh_subtitle": "二阶 Voronoi 高度场晶格 shader",
+      "author": "Shane",
+      "likes": 602,
+      "sequence": 39,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 39).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Mld3Rn",
+      "document_path": "curation/deep-generated/shaders/Mld3Rn-Perspex_Web_Lattice.md",
+      "local_folder": "assets/love-top-1000/000602-Mld3Rn-Perspex_Web_Lattice",
+      "render_sample": "artifacts/render-samples/Mld3Rn-Perspex_Web_Lattice.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "postprocessing",
+        "patterns-geometry",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "tlVGDt",
+      "name": "Octagrams",
+      "zh_subtitle": "短小的 octagram/arabesque 风格 rayma...",
+      "author": "whisky_shusuky",
+      "likes": 535,
+      "sequence": 53,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 53).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/tlVGDt",
+      "document_path": "curation/deep-generated/shaders/tlVGDt-Octagrams.md",
+      "local_folder": "assets/love-top-1000/000535-tlVGDt-Octagrams",
+      "render_sample": "artifacts/render-samples/tlVGDt-Octagrams.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "lighting-materials",
+        "patterns-geometry",
+        "space-energy",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "MdlXz8",
+      "name": "Tileable Water Caustic",
+      "zh_subtitle": "极简可平铺水下焦散 shader",
+      "author": "Dave_Hoskins",
+      "likes": 505,
+      "sequence": 56,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 56).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/MdlXz8",
+      "document_path": "curation/deep-generated/shaders/MdlXz8-Tileable_Water_Caustic.md",
+      "local_folder": "assets/love-top-1000/000505-MdlXz8-Tileable_Water_Caustic",
+      "render_sample": "artifacts/render-samples/MdlXz8-Tileable_Water_Caustic.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "procedural-noise",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "llVXRd",
+      "name": "Geodesic tiling",
+      "zh_subtitle": "基于二十面体折叠的球面测地线铺砖 shader",
+      "author": "tdhooper",
+      "likes": 481,
+      "sequence": 64,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 64).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/llVXRd",
+      "document_path": "curation/deep-generated/shaders/llVXRd-Geodesic_tiling.md",
+      "local_folder": "assets/love-top-1000/000481-llVXRd-Geodesic_tiling",
+      "render_sample": "artifacts/render-samples/llVXRd-Geodesic_tiling.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "lighting-materials",
+        "patterns-geometry",
+        "space-energy",
+        "interaction-game-ui",
+        "texture-media"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "ldSSzV",
+      "name": "Wet stone",
+      "zh_subtitle": "程序化湿石材质/形体 shader",
+      "author": "TDM",
+      "likes": 450,
+      "sequence": 75,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 75).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ldSSzV",
+      "document_path": "curation/deep-generated/shaders/ldSSzV-Wet_stone.md",
+      "local_folder": "assets/love-top-1000/000450-ldSSzV-Wet_stone",
+      "render_sample": "artifacts/render-samples/ldSSzV-Wet_stone.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "lighting-materials",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "ldl3W8",
+      "name": "Voronoi - distances",
+      "zh_subtitle": "正确计算 Voronoi 细胞内部距离和边界的教学 shader",
+      "author": "iq",
+      "likes": 444,
+      "sequence": 77,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 77).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/ldl3W8",
+      "document_path": "curation/deep-generated/shaders/ldl3W8-Voronoi_-_distances.md",
+      "local_folder": "assets/love-top-1000/000444-ldl3W8-Voronoi_-_distances",
+      "render_sample": "artifacts/render-samples/ldl3W8-Voronoi_-_distances.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "procedural-noise",
+        "lighting-materials",
+        "patterns-geometry",
+        "texture-media"
       ],
       "pass_types": {
         "image": 1

@@ -38,3 +38,20 @@ deep_status: reviewed_visual_and_code
 - 它强调网格美术效果，不是严格拓扑建模。
 - 近距离观察时边线厚度和抗锯齿仍依赖 raymarch 参数。
 
+## 二次复查记录
+
+这篇适合放在“球面铺砖 / 对称域折叠”的高级图案章节。它解决的是经纬度 UV 常见的两极挤压问题：如果直接在球面上用平面纹理，会在极点附近出现严重畸变；这里先把球面折进二十面体对称域，再在局部三角面里生成 tile，最后投回球面。
+
+第一层是二十面体折叠。`initIcosahedron()` 建立面平面和折叠平面，`pModIcosahedron()` 通过 `abs()` 和 `pReflect()` 把任意空间点折到一个基本面域。学习时可以把它理解成球面版的 `mod`：普通重复空间把点折回方格 cell，这里把方向折回二十面体的一个代表面。
+
+第二层是局部三角铺砖。`icosahedronFaceCoordinates()` 把球面方向投到当前二十面体面的 2D 坐标，`closestTriPoints()` 在该 2D 平面上求最近三角 tile 的顶点、边中点和中心，`faceToSphere()` 再把这些 2D 点投回球面。这样图案是在局部平面里生成，但最终顶点和边都落在球面方向上。
+
+第三层才是 SDF 建模。`geodesicModel()` 对一个三角 tile 的三个顶点分别调用 `hexModel()`，用球面上的大圆边界、outer/inner shell 和 rounded max 组合出有厚度的发光面片。`Model` 同时带 `dist/albedo/glow`，让 raymarch、材质和 glow 信息一起返回。
+
+这篇可和 `Octagrams` 对照：两者都是重复图案，但 `Octagrams` 是笛卡尔空间的周期 cell，`Geodesic tiling` 是球面对称域的重复。它很适合教学“重复不只有 mod，一切对称群折叠都可以成为重复生成器”。
+
+## 后续复查重点
+
+- 可补二十面体基本域、局部三角 tile、球面投影三阶段图。
+- 把 `pModIcosahedron()` 与普通 `mod()` 重复空间放在同一知识页对照。
+- 前端源码重点跳转 `initIcosahedron()`、`geodesicTriPoints()`、`hexModel()`。

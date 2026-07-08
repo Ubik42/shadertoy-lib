@@ -36,7 +36,7 @@
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
 | #9 Shader Art Coding Introduction / shader art 入门型发光图案 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个 shader art 入门型发光图案。它用规范化坐标、重复空间、距离线条和调色板函数构造对称的霓虹徽章。适合学习如何从一个片元坐标出发，逐步得到重复图形、颜色变化和 glow，而不是学习复杂 3D 或物理渲染。 | [doc](../../../deep-generated/shaders/mtyGWy-Shader_Art_Coding_Introduction.md) |
-| #34 GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集 | 已深读，可直接学习（reviewed_visual_and_code） | 一个早期 Shadertoy GLSL 2D 入门教程合集。它把 28 个教程塞进同一个 Image pass，通过 TUTORIAL 宏切换章节，从最基础的颜色输出、坐标系统和形状函数，一路讲到抗锯齿、混色、变换、动画、纹理、鼠标输入和… | [doc](../../../deep-generated/shaders/Md23DV-GLSL_2D_Tutorials.md) |
+| #34 GLSL 2D Tutorials / 早期 Shadertoy GLSL 2D 入门教程合集 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个早期 Shadertoy GLSL 2D 入门教程合集。它把 28 个教程塞进同一个 Image pass，通过 TUTORIAL 宏切换章节，从最基础的颜色输出、坐标系统和形状函数，一路讲到抗锯齿、混色、变换、动画、纹理、鼠标输入和… | [doc](../../../deep-generated/shaders/Md23DV-GLSL_2D_Tutorials.md) |
 | #43 Palettes / 余弦调色板公式演示 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个余弦调色板公式演示 shader。它用四个 vec3 参数控制中心、幅度、频率和相位，快速生成可循环、平滑、便宜的颜色序列，并展示七组不同参数的结果。适合学习程序配色、shader 调色板和无查表渐变。 | [doc](../../../deep-generated/shaders/ll2GD3-Palettes.md) |
 | #223 Will it blend / 颜色插值方式对比 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个颜色插值方式对比 shader。它把 RGB、HSV、CIE Lch 和自定义饱和度修正混合放在同一画面中，直观展示为什么普通 RGB lerp 容易变灰，以及如何通过颜色空间或饱和度补偿得到更鲜活的渐变。 | [doc](../../../deep-generated/shaders/lsdGzN-Will_it_blend.md) |
 | #165 [SIG2014] - Total Noob / 极坐标入门 shader | 已深读，可直接学习（reviewed_visual_and_code） | 一个极坐标入门 shader：把屏幕点转为角度和半径，用角度控制循环 RGB 颜色，用径向反比衰减画出发光圆环。代码简单但完整展示了 polar mapping、时间变色和基础 glow 的组合。 | [doc](../../../deep-generated/shaders/XdlSDs-_SIG2014_-_Total_Noob.md) |
@@ -60,7 +60,7 @@
 - 难度范围：1-2
 - 角色结构：教程 7，案例 1，参考 1
 - 预览能力：完整可预览 9
-- 整理质量：初次深读 9，二次复查 2，二次审计候选 2
+- 整理质量：初次深读 9，二次复查 3，二次审计候选 2
 
 高频辅助技术：
 
@@ -148,7 +148,7 @@
 - 深读：[doc](../../../deep-generated/shaders/Md23DV-GLSL_2D_Tutorials.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 坐标系统、时间驱动与调色
 - 难度与角色：1 / 教程，优先级 99
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、纹理采样、抗锯齿、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 3；预览 完整可预览
 

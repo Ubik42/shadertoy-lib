@@ -71,7 +71,7 @@
 - 难度范围：2-5
 - 角色结构：核心 16，进阶 8，参考 7，案例 4，教程 4，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 3
-- 整理质量：初次深读 40，二次复查 16，二次审计候选 29
+- 整理质量：初次深读 40，二次复查 17，二次审计候选 29
 
 高频辅助技术：
 
@@ -1117,7 +1117,7 @@ Rain Screen 可作为“背景纹理折射类雨窗”的最小实现。复刻�
 
 **对照阅读**
 
-#8 Heartfelt / 屏幕空间雨窗 shader、#193 Traced Tunnel / 粗糙反射方形隧道 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#936 simple refraction test / SDF 透明折射路径测试
+#8 Heartfelt / 屏幕空间雨窗 shader、#193 Traced Tunnel / 粗糙反射方形隧道 shader、#963 Reflect Refract TIR Fresnel RayT / 透明玻璃材质的反射折射与菲涅耳教学案例、#39 Perspex Web Lattice / 二阶 Voronoi 高度场晶格 shader
 
 **边界与注意**
 
@@ -1549,7 +1549,7 @@ shape 同时返回面、边、角距离，便于分别控制外壳、发光边�
 - 深读：[doc](../../../deep-generated/shaders/Mld3Rn-Perspex_Web_Lattice.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 反射、折射、Fresnel 与玻璃/水/晶体
 - 难度与角色：3 / 核心，优先级 87
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：高度场追踪：海面、地形与单值表面、Hash、随机、噪声与 fBM、高度场追踪、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、Voronoi_Cellular、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -1573,7 +1573,7 @@ shape 同时返回面、边、角距离，便于分别控制外壳、发光边�
 
 **对照阅读**
 
-#686 Rain Screen / Rain Screen 可作为“背景纹理折射类雨窗”的最小实现、#704 Refractive Index / “先追激光路径，再从相机看折射场”的小型 multipass...、#676 Cosmic Marble / 透明 marble blob 的 raymarch 示例、#193 Traced Tunnel / 粗糙反射方形隧道 shader
+#686 Rain Screen / Rain Screen 可作为“背景纹理折射类雨窗”的最小实现、#676 Cosmic Marble / 透明 marble blob 的 raymarch 示例、#193 Traced Tunnel / 粗糙反射方形隧道 shader、#8 Heartfelt / 屏幕空间雨窗 shader
 
 **边界与注意**
 

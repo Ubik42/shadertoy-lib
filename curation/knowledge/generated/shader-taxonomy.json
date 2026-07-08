@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T02:36:43.983Z",
+  "generated_at": "2026-07-08T02:40:30.149Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -2638,6 +2638,7 @@
         ],
         "topics": [
           "raymarching-sdf",
+          "procedural-noise",
           "fractal-folding",
           "lighting-materials",
           "postprocessing",
@@ -3697,13 +3698,15 @@
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
+          "noise|simplex|perlin|value noise|噪声",
+          "topic:procedural-noise",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
           "voronoi|cellular|worley|iqnoise",
-          "heightfield|heightmap|terrainMap|sea_octave|高度场|地形追踪",
-          "noise|simplex|perlin|value noise|噪声"
+          "heightfield|heightmap|terrainMap|sea_octave|高度场|地形追踪"
         ],
         "topics": [
           "raymarching-sdf",
+          "procedural-noise",
           "lighting-materials",
           "postprocessing",
           "patterns-geometry",
@@ -4937,6 +4940,7 @@
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "fractal-folding",
           "lighting-materials",
           "patterns-geometry",
           "space-energy",
@@ -5204,7 +5208,9 @@
           "procedural-noise",
           "water-terrain-nature",
           "lighting-materials",
+          "postprocessing",
           "patterns-geometry",
+          "interaction-game-ui",
           "texture-media",
           "visual-composition"
         ],
@@ -5899,7 +5905,8 @@
           "lighting-materials",
           "patterns-geometry",
           "space-energy",
-          "interaction-game-ui"
+          "interaction-game-ui",
+          "texture-media"
         ],
         "shadertoy_tags": [
           "geodesic",

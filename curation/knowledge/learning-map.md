@@ -25,10 +25,10 @@ Topics: `shader-fundamentals`, `procedural-noise`, `postprocessing`
 | Warping - procedural 2 | IQ 的 domain warping 教学型 shader | `lsl3RH` | iq | 585 | [doc](../deep-generated/shaders/lsl3RH-Warping_-_procedural_2.md) | 一个 IQ 的 domain warping 教学型 shader。它用多层 fbm 输出去扭曲下一层 fbm 的输入坐标，生成类似大理石、烟雾和流体颜料的连续纹理，再用手动导数法线做浅浮雕光照。适合学习程序纹理中“噪声驱动噪声”的域扭曲。 |
 | Hex Glitch | 复杂的六边形故障/干扰 shader | `lfscD7` | igneus | 573 | [doc](../deep-generated/shaders/lfscD7-Hex_Glitch.md) | 一个复杂的六边形故障/干扰 shader。它用六边形 tiling、相位 morph、ripple、反立体投影和随机干扰把输入纹理扭成发光的 glitch 形体，再通过 separable bloom 和 vignette 完成后期。适合学习高级屏幕空间... |
 | up in the cloud sea | 分层插画云海 shader | `Ndc3zl` | mdb | 561 | [doc](../deep-generated/shaders/Ndc3zl-up_in_the_cloud_sea.md) | 一个分层插画云海 shader。它用 fbm 生成多条水平云轮廓，通过阈值分层填色做出橙红云海，再用简单 box 几何画桥和列车，并以前景雾层制造视差和运动感。适合学习非写实云层、程序插画、有限形状绘制和 parallax layer compositing。 |
+| Tileable Water Caustic | 极简可平铺水下焦散 shader | `MdlXz8` | Dave_Hoskins | 505 | [doc](../deep-generated/shaders/MdlXz8-Tileable_Water_Caustic.md) | 一个极简可平铺水下焦散 shader。它在周期三角函数域中迭代扭曲坐标，用距离倒数累积亮线，再通过高次幂增强形成蓝色焦散纹理。适合学习 tileable procedural texture、焦散近似和无贴图水光效果。 |
 | Liquid Toy | 这是一个“假流体高度场”范例 | `fljBWc` | leon | 449 | [doc](../deep-generated/shaders/fljBWc-Liquid_Toy.md) | 这是一个“假流体高度场”范例。它没有解 Navier-Stokes，也没有速度场、压力投影或不可压约束，而是把单通道灰度当成液体厚度：每帧向高度图注入一个圆，用上一帧高度梯度推挤采样坐标，再叠加噪声流场和时间衰减。最后通过差分法线、高光、背光和薄膜彩边，... |
 | Meta CRT | 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S... | `4dlyWX` | P_Malin | 400 | [doc](../deep-generated/shaders/4dlyWX-Meta_CRT.md) | 一个把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 Shadertoy 里的系统案例。Buffer A 模拟 C64/BASIC 文本内存和命令行，Buffer B 生成低分辨率加载/程序画面，Buffer C 把画面贴到弧面 CRT 屏幕并... |
 | Luminescence | 程序深海水母群渲染器 | `4sXBRn` | BigWIngs | 385 | [doc](../deep-generated/shaders/4sXBRn-Luminescence.md) | 一个程序深海水母群渲染器。它用重复网格组织大量水母，用 sphere SDF 布尔构造伞体，用极坐标重复和线段距离场生成触须，再用局部体积采样、表面放射纹、菲涅尔反射、蓝绿色水体雾和光束背景表现半透明发光生物在深海中漂浮的效果。 在学习地图里，它适合作为... |
-| Tree in the wind | 全程序的风中枫树场景 | `tdjyzz` | Maurogik | 378 | [doc](../deep-generated/shaders/tdjyzz-Tree_in_the_wind.md) | 一个全程序的风中枫树场景。它用 SDF 和空间重复构造树干、枝条、枫叶树冠、飘落叶片和地面落叶，再用太阳阴影图、体积雾、昼夜循环、材质分支光照和 TAA 表现一棵被风和时间影响的树。适合学习程序植物、自然场景多 pass 组织和“几何 + 光照 + 时间... |
 
 ## 2. 进入程序几何：Raymarching 与 SDF
 
@@ -120,19 +120,19 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 |---|---:|---|
 | Shader 基础与坐标系统 | 606 | [open](topics/shader-fundamentals.md) |
 | Raymarching / SDF | 762 | [open](topics/raymarching-sdf.md) |
-| Procedural Noise / fBM | 532 | [open](topics/procedural-noise.md) |
-| Fractal / Folding | 187 | [open](topics/fractal-folding.md) |
+| Procedural Noise / fBM | 534 | [open](topics/procedural-noise.md) |
+| Fractal / Folding | 188 | [open](topics/fractal-folding.md) |
 | Volumetric / Clouds / Atmosphere | 408 | [open](topics/volumetric-clouds.md) |
 | Water / Terrain / Nature | 262 | [open](topics/water-terrain-nature.md) |
 | Lighting / Materials | 744 | [open](topics/lighting-materials.md) |
 | Path Tracing / Ray Tracing | 107 | [open](topics/path-tracing.md) |
-| Postprocess / Image Filter | 409 | [open](topics/postprocessing.md) |
+| Postprocess / Image Filter | 410 | [open](topics/postprocessing.md) |
 | Multi-pass / Feedback | 336 | [open](topics/multi-pass-feedback.md) |
 | Simulation / Fluid State | 208 | [open](topics/simulation-fluid.md) |
 | Patterns / Geometry / Tiling | 419 | [open](topics/patterns-geometry.md) |
 | Space / Fire / Energy | 337 | [open](topics/space-energy.md) |
 | Audio / Sound | 220 | [open](topics/audio-sound.md) |
-| Interaction / Game / UI | 362 | [open](topics/interaction-game-ui.md) |
-| Texture / Media Sampling | 760 | [open](topics/texture-media.md) |
+| Interaction / Game / UI | 363 | [open](topics/interaction-game-ui.md) |
+| Texture / Media Sampling | 761 | [open](topics/texture-media.md) |
 | Optimization / Code Golf | 140 | [open](topics/optimization-code-golf.md) |
 | Visual Composition / Style | 671 | [open](topics/visual-composition.md) |

@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 27，核心 11，案例 4，参考 3，进阶 1
 - 预览能力：完整可预览 45，视觉可预览 1
-- 整理质量：初次深读 46，二次复查 9，二次审计候选 25
+- 整理质量：初次深读 46，二次复查 10，二次审计候选 25
 
 高频辅助技术：
 
@@ -679,7 +679,7 @@ MIT 许可的 3D simplex noise 教学 shader。它完整实现 random3、skew/un
 - 深读：[doc](../../../deep-generated/shaders/ldl3W8-Voronoi_-_distances.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 95
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、纹理采样、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 

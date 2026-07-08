@@ -68,7 +68,7 @@
 - 难度范围：2-5
 - 角色结构：教程 6，参考 5，核心 4
 - 预览能力：完整可预览 14，视觉可预览 1
-- 整理质量：初次深读 15，二次复查 7，二次审计候选 11
+- 整理质量：初次深读 15，二次复查 8，二次审计候选 11
 
 高频辅助技术：
 
@@ -627,7 +627,7 @@ Image pass 维护 SPH 27 个球。每一秒用 spI = floor(mod(time, float(SPH))
 - 深读：[doc](../../../deep-generated/shaders/ldSSzV-Wet_stone.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 法线、阴影、AO 与基础光照
 - 难度与角色：3 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、SDF_Raymarching、fBM_多层噪声、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO、PBR_BRDF
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

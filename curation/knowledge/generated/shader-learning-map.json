@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T02:36:44.680Z",
+  "generated_at": "2026-07-08T02:40:30.908Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -3656,6 +3656,7 @@
       "likes": 668,
       "topics": [
         "raymarching-sdf",
+        "procedural-noise",
         "fractal-folding",
         "lighting-materials",
         "postprocessing",
@@ -5152,6 +5153,7 @@
       "likes": 602,
       "topics": [
         "raymarching-sdf",
+        "procedural-noise",
         "lighting-materials",
         "postprocessing",
         "patterns-geometry",
@@ -5206,6 +5208,26 @@
       "evidence": {
         "score_signals": [
           {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 12,
+            "reason": "技术是程序信号"
+          },
+          {
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "文本强调噪声/随机"
+          },
+          {
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
@@ -5226,21 +5248,6 @@
             "reason": "文本强调光学透明"
           },
           {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 12,
-            "reason": "技术是程序信号"
-          },
-          {
-            "chapter": "foundation.hash-random-noise",
-            "score": 18,
-            "reason": "文本强调噪声/随机"
-          },
-          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -5259,11 +5266,6 @@
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
           }
         ],
         "manual_reasons": [
@@ -7044,6 +7046,7 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "fractal-folding",
         "lighting-materials",
         "patterns-geometry",
         "space-energy",
@@ -7145,14 +7148,14 @@
             "reason": "文本强调体积云雾"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 6,
-            "reason": "完整作品 topic"
+            "chapter": "geometry.space-repetition-folding",
+            "score": 18,
+            "reason": "分形/折叠 topic"
           },
           {
-            "chapter": "composition.large-scene-organization",
-            "score": 10,
-            "reason": "文本强调完整场景组织"
+            "chapter": "geometry.space-repetition-folding",
+            "score": 8,
+            "reason": "重复几何 topic"
           }
         ],
         "manual_reasons": [
@@ -7458,7 +7461,9 @@
         "procedural-noise",
         "water-terrain-nature",
         "lighting-materials",
+        "postprocessing",
         "patterns-geometry",
+        "interaction-game-ui",
         "texture-media",
         "visual-composition"
       ],
@@ -7521,6 +7526,16 @@
             "reason": "文本强调光学透明"
           },
           {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
+          },
+          {
             "chapter": "natural.water-ocean",
             "score": 8,
             "reason": "水体/地形 topic"
@@ -7534,11 +7549,6 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "程序噪声 topic"
-          },
-          {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 18,
-            "reason": "主分类是 UI/游戏/教学"
           },
           {
             "chapter": "systems.texture-media",
@@ -7559,11 +7569,6 @@
             "chapter": "foundation.shaping-2d",
             "score": 6,
             "reason": "基础形状 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 8,
-            "reason": "图案几何 topic"
           }
         ],
         "manual_reasons": [
@@ -8531,7 +8536,8 @@
         "lighting-materials",
         "patterns-geometry",
         "space-energy",
-        "interaction-game-ui"
+        "interaction-game-ui",
+        "texture-media"
       ],
       "primary_chapter": "geometry.space-repetition-folding",
       "primary_chapter_title": "空间重复、镜像、折叠与分形距离估计",

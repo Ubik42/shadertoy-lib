@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 23，参考 10，案例 3，教程 2，封顶 1
 - 预览能力：完整可预览 34，媒体缺失 3，视觉可预览 2
-- 整理质量：初次深读 39，二次复查 16，二次审计候选 34
+- 整理质量：初次深读 39，二次复查 17，二次审计候选 34
 
 高频辅助技术：
 
@@ -866,7 +866,7 @@ map() 返回 min 距离时额外保留两个场的差值，可在 shading 阶段
 - 深读：[doc](../../../deep-generated/shaders/MdlXz8-Tileable_Water_Caustic.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：2 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、性能、压缩表达、Code Golf 与 Demoscene 技巧、纹理采样、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -890,7 +890,7 @@ map() 返回 min 距离时额外保留两个场的差值，可在 shading 阶段
 
 **对照阅读**
 
-#775 Underwater Sun Rays / 水下仰视场景 shader、#983 anime water splash FX / 程序化水体或海面效果、#167 Rainier mood / 用哈希网格生成雨滴涟漪的折射 shader、#858 Beneath the Sea / 海底高度场场景 shader
+#167 Rainier mood / 用哈希网格生成雨滴涟漪的折射 shader、#775 Underwater Sun Rays / 水下仰视场景 shader、#983 anime water splash FX / 程序化水体或海面效果、#27 Very fast procedural ocean / 追求速度的程序海面 shader
 
 **边界与注意**
 
@@ -1193,7 +1193,7 @@ doBackground() 同时服务天空、地面和水材质，可减少环境逻辑�
 
 **对照阅读**
 
-#747 crumpledWave / 极简坐标反馈 shader、#303 Outrun The Rain / 雨中 synthwave 驾驶场景、#715 Foamy water / 低成本 2D 水面泡沫纹理、#983 anime water splash FX / 程序化水体或海面效果
+#747 crumpledWave / 极简坐标反馈 shader、#56 Tileable Water Caustic / 极简可平铺水下焦散 shader、#303 Outrun The Rain / 雨中 synthwave 驾驶场景、#715 Foamy water / 低成本 2D 水面泡沫纹理
 
 **边界与注意**
 
@@ -1458,7 +1458,7 @@ hash 和 noise 是基础 2D value noise。map_octave 是水面波形的核心，
 
 **对照阅读**
 
-#983 anime water splash FX / 程序化水体或海面效果、#775 Underwater Sun Rays / 水下仰视场景 shader、#858 Beneath the Sea / 海底高度场场景 shader、#167 Rainier mood / 用哈希网格生成雨滴涟漪的折射 shader
+#983 anime water splash FX / 程序化水体或海面效果、#775 Underwater Sun Rays / 水下仰视场景 shader、#858 Beneath the Sea / 海底高度场场景 shader、#56 Tileable Water Caustic / 极简可平铺水下焦散 shader
 
 **边界与注意**
 

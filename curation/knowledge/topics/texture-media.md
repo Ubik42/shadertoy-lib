@@ -1,7 +1,7 @@
 # Texture / Media Sampling
 
 - Topic ID: `texture-media`
-- Indexed shaders: 760
+- Indexed shaders: 761
 - Query: `npm run knowledge:query -- --topic=texture-media --limit=12`
 
 ## Learning Use
