@@ -55,6 +55,14 @@ Pass 结构如下：
 - 与 grid traversal、procedural instancing、sphere AO 条目互链。
 - 若前端展示源码，应提示该条不可作为生成/改写素材直接复用。
 
+## 二次复查记录
+
+这条的教学价值在“程序实例场景的 grid traversal”，同时权利边界必须明确。源码顶部声明非常严格，手册里应把它作为阅读、链接和概念学习案例。技术上，`makeSphere(cell)` 根据 cell id 稳定生成灯笼球的位置、高度和半径，`makeColor()`/`makeEmission()` 再给同一 cell 生成颜色和发光强度。
+
+`castRay()` 是性能核心。它在 xz 平面做 2D DDA，射线每次跨入下一个 grid cell，只测试当前 cell 的球、杆和地面，最多 24 个 cell。这样场景看起来有大量灯笼，实际每条射线只生成并测试沿途访问到的少数 procedural objects。这个思路适合大规模重复物体、森林、灯阵、城市窗格等场景。
+
+着色没有发 shadow ray，而是用解析近似：`occSphere()` 对周围球做 ambient occlusion，`emmSphere()` 对本格和 8 邻域发光球做直接贡献。`HW_PERFORMANCE` 控制 VIS samples，低性能走 2 sample，高性能走 8 sample。教学时可以和 `Sphere - occlusion` 互链：两者都展示解析球体遮蔽/贡献怎样替代大量采样。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/4sB3D1-Lanterns.md`

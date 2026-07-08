@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T06:04:23.235Z",
+  "generated_at": "2026-07-08T06:07:43.050Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -134325,6 +134325,7 @@
       "likes": 114,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
         "water-terrain-nature",
         "interaction-game-ui",
         "texture-media"

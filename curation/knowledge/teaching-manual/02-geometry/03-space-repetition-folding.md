@@ -61,7 +61,7 @@
 | #873 Flying into digital tunnel / 清楚的程序化数字隧道 | 已深读，建议二次审计（reviewed_visual_and_code_digital_tunnel_cc_by_3） | 一个清楚的程序化数字隧道。它用重复细 box 作为光线段，再通过圆柱边界裁剪成管道，最后在 raymarch 过程中累积颜色和雾，制造高速飞行的运动图形效果。 | [doc](../../../deep-generated/shaders/wsGSRz-Flying_into_digital_tunnel.md) |
 | #950 Möbius balls / 结合 Möbius 带造型、环形球重复和 IBL 材质的 ra... | 已深读，建议二次审计（reviewed_visual_and_code_moebius_sdf_ibl_reflection_deep） | 一个结合 Möbius 带造型、环形球重复和 IBL 材质的 raymarch shader。几何上，它用极坐标截面半扭转构造 Möbius 带，用角度重复生成 12 个小球，再和中心球做距离场并集；材质上，它用 cubemap 模糊采样… | [doc](../../../deep-generated/shaders/ldl3zr-M_bius_balls.md) |
 | #893 kaleidoscopic iterative function / 极简 KIFS 分形 raymarch shader | 已深读，建议二次审计（reviewed_visual_and_code_kifs_axis_rotation_fold_deep） | 一个极简 KIFS 分形 raymarch shader。它对空间点做 13 次时间变化的三轴旋转和 xz 镜像折叠，逐步缩小折叠尺度，再用折叠空间中的球距离生成黑色岩块状分形；固定步数 dive 找主命中和光线遮挡，中心差分求法线，最终… | [doc](../../../deep-generated/shaders/MdKyRw-kaleidoscopic_iterative_function.md) |
-| #908 Ancient Temple / “分形距离估计伪装成古代神庙长廊”的 shader | 已深读，建议二次审计（reviewed_visual_and_code_fractal_temple_corridor_deep） | Ancient Temple 是一个“分形距离估计伪装成古代神庙长廊”的 shader。它没有建模柱子、墙砖或雕像，而是通过周期重复、坐标折叠和反演缩放生成大量类建筑细节，再用地面/顶面把分形体夹成走廊。它的学习价值在于说明：只要空间结构… | [doc](../../../deep-generated/shaders/4lX3Rj-Ancient_Temple.md) |
+| #910 Iterations - inversion 2 / 纯 2D 螺旋反演迭代 shader | 已深读，建议二次审计（reviewed_visual_and_code_2d_spiral_inversion_iteration_deep） | Iterations - inversion 2 是一个纯 2D 螺旋反演迭代 shader。它对输入点连续执行 48 个移动中心的螺旋反演，每次迭代都在颜色里留下距离衰减痕迹，最后再用亮度梯度做伪法线和暖色光照。它的核心学习价值是：复杂… | [doc](../../../deep-generated/shaders/4t3SzN-Iterations_-_inversion_2.md) |
 
 本章学习目标：学习少量公式如何通过坐标变换放大成复杂结构。
 
@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 40，进阶 18，案例 16，参考 9，教程 9
 - 预览能力：完整可预览 89，媒体缺失 3
-- 整理质量：初次深读 92，二次复查 78，二次审计候选 48
+- 整理质量：初次深读 92，二次复查 80，二次审计候选 48
 
 高频辅助技术：
 
@@ -1893,7 +1893,7 @@ Mandelbrot 内部可以先做 cardioid/bulb 快速测试，避免内部像素跑
 - 深读：[doc](../../../deep-generated/shaders/4lX3RB-kali-traps_d.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：4 / 核心，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_kali_traps_agplv3）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_kali_traps_agplv3）
 - 技术标签：云、雾、烟与体积积分、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、色散_RGB Shift、分形_空间折叠、Hash_随机、法线_阴影_AO、体积渲染
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -2951,7 +2951,7 @@ KIFS 可从“旋转 + abs 折叠 + 平移 + 缩放”四步理解。；折叠�
 - 深读：[doc](../../../deep-generated/shaders/4lX3Rj-Ancient_Temple.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 空间重复、镜像、折叠与分形距离估计
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_fractal_temple_corridor_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fractal_temple_corridor_deep）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、SDF_Raymarching、鼠标、Bloom_Glow、色调映射、分形_空间折叠、法线_阴影_AO
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 

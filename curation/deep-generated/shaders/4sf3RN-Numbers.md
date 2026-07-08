@@ -90,3 +90,11 @@ float fDistanceToCurve = abs(fSinY - fragCoord.y) / sqrt(1.0+fSinYdX*fSinYdX);
 - 默认矩形字体没有抗锯齿，缩放到非整数像素尺寸时会显得粗糙。
 - 浮点逐位打印存在精度和舍入问题，源码也明确提醒“values are not always accurate”。
 - 许可为 CC BY-NC-SA 3.0 Unported，商用或再发布需要按许可处理。
+
+## 二次复查记录
+
+这条应放在“shader 调试 HUD：无贴图数字打印”的章节。它的核心不是正弦曲线，而是 `PrintValue()` 把 float 拆成符号、整数位、小数点和小数位，再用 `SampleDigit()` 画到屏幕像素坐标上。对 shader 学习者来说，这是没有 console 时最实用的一类工具。
+
+默认 `SampleDigit()` 用矩形组合和 XOR 思路构造数字，例如先画大矩形再挖小矩形形成 0、6、8、9。备用 `BITMAP_VERSION` 则把 4x5 位图编码进 float，用位索引取像素。两种方法很适合并排教学：矩形版更矢量、更少锯齿控制，bitmap 版更像传统像素字体、逻辑直接。
+
+示例图表还演示了数值和函数可视化的配合。红色曲线用带导数的距离 `abs(fSinY-y)/sqrt(1+dydx^2)` 保持线宽稳定，鼠标点和对应曲线值用 `PrintValue` 标注。改写时可以把它接到 raymarch 步数、法线分量、FPS、噪声参数或调试开关上，作为本地 shader viewer 的轻量数值层。

@@ -55,6 +55,14 @@ Pass 结构如下：
 - 与 Night's Backbone、其它 Kali / Mandelbox 类条目建立交叉引用。
 - 后续可把 `kali()` 与 `ray_color()` 的 trap 流程拆成教学图。
 
+## 二次复查记录
+
+这条适合放在“fractal trap 体积采样”的章节。`kali(p)` 每轮执行 `p = abs(p)/dot(p,p)` 再减偏移，31 次后得到 Kali-set 的局部状态；它同时把每轮的 `vec4(p, mag)` 累到全局 `average`，后续用这个平均值判断局部形态。学习重点是：分形迭代的中间量本身就可以成为材质和分类信号。
+
+`ray_color()` 不是标准 SDF raymarch。它沿射线做小步体积采样，每步用 `pick = abs(k.x-.9)` 表示当前点离某个 trap 条件有多近，再用 `bright = 1/(1+pick*...*200)` 转成亮度。`mx = smoothstep(0.02,0.,abs(average.y-.448))` 则把一部分形态染成偏红/灰白差异。这里的“表面”只是 trap 值接近目标时出现的亮带。
+
+教学时可以让学习者先把 `kali()` 画成二维切片，再看 `ray_color()` 如何把 trap 接近度积成体积纹理。它适合和 Mandelbox/SDF fractal 对照：有些分形 shader 追求距离估计和表面法线，这条更像穿过分形状态场。源码是 aGPLv3，手册中应作为算法阅读和协议意识案例。
+
 ## 结构化初稿来源
 
 - Generated card: `curation/generated/shaders/4lX3RB-kali-traps_d.md`

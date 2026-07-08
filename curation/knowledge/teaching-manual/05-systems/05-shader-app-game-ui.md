@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：参考 18，封顶 14，教程 13，核心 8，案例 6
 - 预览能力：完整可预览 37，视觉可预览 14，媒体缺失 8
-- 整理质量：初次深读 59，二次复查 41，二次审计候选 40
+- 整理质量：初次深读 59，二次复查 43，二次审计候选 40
 
 高频辅助技术：
 
@@ -1305,7 +1305,7 @@ Image pass 是一个 836 行的程序化 2D UI 绘制器。开头用 B()、Tri()
 
 **对照阅读**
 
-#886 Pangram / 无纹理的程序线段字体 shader、#998 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架、#986 Numbers / 无贴图数字打印和调试图表 shader、#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器
+#986 Numbers / 无贴图数字打印和调试图表 shader、#886 Pangram / 无纹理的程序线段字体 shader、#998 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架、#952 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器
 
 **边界与注意**
 
@@ -1698,7 +1698,7 @@ Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开�
 - 深读：[doc](../../../deep-generated/shaders/4s3XDn-Shadertext_proportional_spacing.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：3 / 参考，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_proportional_shadertext_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_proportional_shadertext_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、SDF 基元、布尔组合与 Raymarching、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、SDF_Raymarching、鼠标、纹理采样、抗锯齿
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1722,7 +1722,7 @@ Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开�
 
 **对照阅读**
 
-#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#886 Pangram / 无纹理的程序线段字体 shader、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#229 UI Test 5 / 科幻 HUD 组件实验 shader
+#761 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本、#986 Numbers / 无贴图数字打印和调试图表 shader、#886 Pangram / 无纹理的程序线段字体 shader、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板
 
 **边界与注意**
 
@@ -1736,7 +1736,7 @@ Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开�
 - 深读：[doc](../../../deep-generated/shaders/4sf3RN-Numbers.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：2 / 教程，优先级 90
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code_procedural_number_debug_deep）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_procedural_number_debug_deep）
 - 技术标签：2D 形状函数、mask 与抗锯齿、读 ShaderToy 工程、拆函数与调试、曲线_线段距离、鼠标、纹理采样、抗锯齿、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1760,7 +1760,7 @@ Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开�
 
 **对照阅读**
 
-#886 Pangram / 无纹理的程序线段字体 shader、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader、#819 Input - Mouse / 最小 Shadertoy 鼠标输入语义教程
+#886 Pangram / 无纹理的程序线段字体 shader、#890 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板、#819 Input - Mouse / 最小 Shadertoy 鼠标输入语义教程
 
 **边界与注意**
 
@@ -1950,7 +1950,7 @@ abs(iMouse.zw) 才是点击位置，符号位承载状态。；交互调试时�
 
 **对照阅读**
 
-#765 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#723 Procedural Swords / 完整的像素剑生成管线、#116 iResolution, iMouse, iDate, etc / Shadertoy 调试与工具面板
+#986 Numbers / 无贴图数字打印和调试图表 shader、#765 96-bit 8x12 Font / 无纹理 8x12 位图字体 shader、#137 Pacman Game / 在 Shadertoy 多 pass 中实现的完整 Pacma...、#723 Procedural Swords / 完整的像素剑生成管线
 
 **边界与注意**
 

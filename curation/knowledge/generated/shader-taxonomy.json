@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T06:04:22.479Z",
+  "generated_at": "2026-07-08T06:07:42.339Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -88254,6 +88254,7 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "raymarching-sdf",
           "water-terrain-nature",
           "interaction-game-ui",
           "texture-media"
