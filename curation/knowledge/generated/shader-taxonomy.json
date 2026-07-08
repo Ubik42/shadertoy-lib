@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T02:24:03.363Z",
+  "generated_at": "2026-07-08T02:30:07.228Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -31589,11 +31589,13 @@
           "topic:simulation-fluid",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
-          "segment|bezier|curve|line distance|线段距离|曲线",
-          "hash|random|rand (|随机"
+          "hash|random|rand (|随机",
+          "topic:procedural-noise",
+          "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
           "raymarching-sdf",
+          "procedural-noise",
           "multi-pass-feedback",
           "simulation-fluid",
           "texture-media"
@@ -36011,12 +36013,15 @@
           "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
+          "shader-fundamentals",
+          "raymarching-sdf",
           "lighting-materials",
           "postprocessing",
           "multi-pass-feedback",
           "simulation-fluid",
           "patterns-geometry",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "diffusion",
@@ -59405,6 +59410,7 @@
           "lighting-materials",
           "multi-pass-feedback",
           "simulation-fluid",
+          "patterns-geometry",
           "space-energy",
           "interaction-game-ui",
           "texture-media",

@@ -76,6 +76,18 @@ Raymarched reaction-diffusion 可作为“2D 模拟纹理驱动 3D SDF”的清�
 - thumbnail: assets/love-top-1000/000144-MstXWS-Raymarched_reaction-diffusion/thumbnail.jpg
 - no external media dependency detected
 
+## 二次复查记录
+
+这篇适合放在“feedback texture -> SDF displacement”的章节。它直接建立了一个重要学习桥梁：反馈模拟不只能作为屏幕纹理或后处理图案，也可以成为 3D 几何的形体参数。二维 reaction-diffusion buffer 先长出细胞纹理，再被 Image pass 映射到球体表面，参与 raymarch 距离场和材质色相。
+
+Buffer A 和 `Reaction Diffusion - 2 Pass` 结构同源：`x` 通道保存当前值，`y` 通道保存加权 blur，前几帧用 hash 噪声初始化，之后通过模糊场梯度、噪声扰动、衰减和 `x-y` 差值反馈生成图案。因此本篇的模拟本身不是新算法，真正的新意在 Image pass 如何消费这张反馈纹理。
+
+`map(pos)` 先把世界点移动到球体局部坐标，再根据鼠标和时间旋转模型。随后对归一化球面点做经纬 UV：`atan(p.z,p.x)` 得到横向坐标，`asin(p.y)` 得到纵向坐标。采样 `iChannel0.y` 后，用 `0.4 + 0.1*y` 改变球半径，再返回 `sdSphere(sphereO/ss, radius)*ss`。也就是说，RD 图案不是简单贴在球上，而是把细胞斑块变成凸起和凹陷。
+
+渲染端保留标准 SDF 配套：`castRay()` 做 sphere tracing，`calcNormal()` 通过距离差分读取位移后的真实法线，`calcAO()` 和 `softshadow()` 给凸起斑块增加遮蔽，`hsv2rgb(vec3(iTime/10 + y, 1, 1))` 根据同一个反馈值变化颜色。这个设计很适合教学“一个模拟通道同时驱动 displacement、normal、color”。
+
+手册中可把它和纯 2D RD、程序行星、皮肤/生物材质放在一起讲。它的局限也很具体：经纬 UV 有接缝和极点压缩，buffer 需要预热，图案不是严格化学模型。但作为“把二维反馈变成三维有机表面”的模板，它非常清晰。
+
 ## 后续复查重点
 
 - 可抽一个“feedback texture -> SDF displacement”的示例页。

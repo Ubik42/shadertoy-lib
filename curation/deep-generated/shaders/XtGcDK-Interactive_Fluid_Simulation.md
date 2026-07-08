@@ -79,6 +79,18 @@ Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的
 - thumbnail: assets/love-top-1000/000144-XtGcDK-Interactive_Fluid_Simulation/thumbnail.jpg
 - no external media dependency detected
 
+## 二次复查记录
+
+这篇适合放在“多 buffer feedback 流体 / 交互墨迹”的章节。它不是标准 Navier-Stokes 投影法，也没有显式散度清除和 Poisson pressure solve；它更像一个把粒子直觉、压力波和纹理反馈压到 RGBA buffer 里的视觉流体。教学时应先讲状态设计，再讲 pass 链路，最后再讲紫色墨迹的显示。
+
+状态打包非常清楚：每个像素的 `xy` 是局部速度，`z` 是压力，`w` 是 ink/density。Buffer A/B/C 使用几乎相同的 solver，让一帧内连续推进多次；Buffer D 只保存鼠标当前点和上一帧点。Image pass 不参与求解，只读取最终状态，用 `w` 和局部梯度做紫粉色流线显示。这种“求解 buffer 与可视化 pass 分离”的结构很适合后续改成烟、火、颜料或能量流。
+
+solver 的核心不是传统流体方程，而是局部邻域反馈。对中心 `U` 和四邻域 `A/B/C/D`，代码先用当前速度回溯位置 `U -= u.xy`，再用邻域距离偏离 1 的程度累积到 `p`，相当于估计粒子被挤压或拉开的趋势；同时用邻居压力差 `g = vec2(a.z-c.z,b.z-d.z)` 形成压力梯度，反过来修正速度。压力通道再和邻域平均混合，形成视觉上稳定的波动和卷曲。
+
+交互注入也值得学习。鼠标不是一个离散圆点 splat，而是用 `ln(U, mouse.xy, mouse.zw)` 计算像素到上一帧鼠标线段的距离，再沿鼠标位移方向注入速度并写入 ink。这样快速拖动时不会断成点列，而是连续笔触。最初几帧中心 seed 则保证无输入时也能看到状态演化。
+
+手册中可把它和 `Reaction Diffusion - 2 Pass` 对照：RD 是单标量场的自反馈图案，本篇是多通道状态和多次 solver pass 的动态场。想做 AI 可调用的“液体/烟雾效果模板”时，这篇的关键可复用点是状态布局、pass 顺序、鼠标线段注入和 image pass 独立着色，而不是把它误认为严格物理流体。
+
 ## 后续复查重点
 
 - 本地 viewer 应测试鼠标拖动路径是否正确写入 `Buffer D`。

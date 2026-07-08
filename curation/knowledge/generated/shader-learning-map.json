@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T02:24:04.116Z",
+  "generated_at": "2026-07-08T02:30:08.217Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -48274,6 +48274,7 @@
       "likes": 200,
       "topics": [
         "raymarching-sdf",
+        "procedural-noise",
         "multi-pass-feedback",
         "simulation-fluid",
         "texture-media"
@@ -48364,14 +48365,9 @@
             "reason": "文本强调模拟系统"
           },
           {
-            "chapter": "geometry.sdf-primitives-composition",
-            "score": 16,
-            "reason": "Raymarching/SDF topic"
-          },
-          {
-            "chapter": "geometry.sdf-primitives-composition",
+            "chapter": "foundation.hash-random-noise",
             "score": 18,
-            "reason": "技术是 SDF/Raymarching"
+            "reason": "程序噪声 topic"
           },
           {
             "chapter": "foundation.hash-random-noise",
@@ -48382,6 +48378,11 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
           }
         ],
         "manual_reasons": [
@@ -55426,12 +55427,15 @@
       "document_path": "curation/deep-generated/shaders/XsG3z1-Reaction_Diffusion_-_2_Pass.md",
       "likes": 186,
       "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
         "lighting-materials",
         "postprocessing",
         "multi-pass-feedback",
         "simulation-fluid",
         "patterns-geometry",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "systems.simulation-fluid-particles",
       "primary_chapter_title": "流体、粒子、反应扩散与元胞自动机",
@@ -91668,6 +91672,7 @@
         "lighting-materials",
         "multi-pass-feedback",
         "simulation-fluid",
+        "patterns-geometry",
         "space-energy",
         "interaction-game-ui",
         "texture-media",

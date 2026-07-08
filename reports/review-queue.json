@@ -5,16 +5,16 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 380,
+    "queued_count": 374,
     "p0": 0,
     "p1": 65,
-    "p2": 315
+    "p2": 309
   },
   "counts_by_category": {
-    "complex-technique": 275,
+    "complex-technique": 269,
     "second-pass-reviewed": 254,
     "top-200-audit": 200,
-    "multi-pass-feedback": 197,
+    "multi-pass-feedback": 191,
     "preview-capability-gap": 124,
     "media-runtime-audit": 119,
     "missing-media": 73,
@@ -25,7 +25,7 @@
   "counts_by_priority": {
     "P0": 0,
     "P1": 65,
-    "P2": 315
+    "P2": 309
   },
   "queue": [
     {
@@ -5671,55 +5671,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "XtGcDK",
-      "name": "Interactive Fluid Simulation",
-      "zh_subtitle": "Interactive Fluid Simulation 可作...",
-      "author": "wyatt",
-      "likes": 144,
-      "sequence": 682,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XtGcDK",
-      "document_path": "curation/deep-generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md",
-      "local_folder": "assets/love-top-1000/000144-XtGcDK-Interactive_Fluid_Simulation",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 6
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "tl33Rn",
       "name": "Overcast Cloud",
       "zh_subtitle": "Overcast Cloud 可作为“高成本大气云层镜头”的综合案例",
@@ -5920,56 +5871,6 @@
       },
       "input_types": {
         "buffer": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "WtBcDG",
-      "name": "My virtual slime molds",
-      "zh_subtitle": "二维黏菌反馈系统",
-      "author": "michael0884",
-      "likes": 133,
-      "sequence": 787,
-      "priority": "P2",
-      "score": 32,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WtBcDG",
-      "document_path": "curation/deep-generated/shaders/WtBcDG-My_virtual_slime_molds.md",
-      "local_folder": "assets/love-top-1000/000133-WtBcDG-My_virtual_slime_molds",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code_simulation",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "volumetric-clouds",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4
       },
       "missing_media_inputs": [],
       "rights_flags": [
@@ -11591,51 +11492,6 @@
       "second_pass_reviewed": false
     },
     {
-      "id": "MdXBD8",
-      "name": "physics engine",
-      "zh_subtitle": "在 Shadertoy buffer 中实现的刚体方块物理引擎",
-      "author": "archee",
-      "likes": 206,
-      "sequence": 347,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MdXBD8",
-      "document_path": "curation/deep-generated/shaders/MdXBD8-physics_engine.md",
-      "local_folder": "assets/love-top-1000/000206-MdXBD8-physics_engine",
-      "render_sample": "artifacts/render-samples/MdXBD8-physics_engine.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 14,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "ts33DS",
       "name": "Branching Paths",
       "zh_subtitle": "多 buffer 反馈式分叉路径模拟",
@@ -11670,48 +11526,6 @@
       },
       "input_types": {
         "buffer": 5
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4dG3R1",
-      "name": "2D Cloth",
-      "zh_subtitle": "极简 2D Verlet 布料模拟",
-      "author": "iq",
-      "likes": 200,
-      "sequence": 360,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4dG3R1",
-      "document_path": "curation/deep-generated/shaders/4dG3R1-2D_Cloth.md",
-      "local_folder": "assets/love-top-1000/000200-4dG3R1-2D_Cloth",
-      "render_sample": "artifacts/render-samples/4dG3R1-2D_Cloth.png",
-      "deep_status": "reviewed_visual_and_code_mit",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
       },
       "missing_media_inputs": [],
       "rights_flags": [
@@ -11760,50 +11574,6 @@
       "input_types": {
         "buffer": 4,
         "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XsG3z1",
-      "name": "Reaction Diffusion - 2 Pass",
-      "zh_subtitle": "两 pass 自反馈反应扩散 shader",
-      "author": "Shane",
-      "likes": 186,
-      "sequence": 414,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XsG3z1",
-      "document_path": "curation/deep-generated/shaders/XsG3z1-Reaction_Diffusion_-_2_Pass.md",
-      "local_folder": "assets/love-top-1000/000186-XsG3z1-Reaction_Diffusion_-_2_Pass",
-      "render_sample": "artifacts/render-samples/XsG3z1-Reaction_Diffusion_-_2_Pass.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
       },
       "missing_media_inputs": [],
       "rights_flags": [
@@ -12236,56 +12006,6 @@
         "image": 1
       },
       "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "MstXWS",
-      "name": "Raymarched reaction-diffusion",
-      "zh_subtitle": "Raymarched reaction-diffusion 可...",
-      "author": "emh",
-      "likes": 144,
-      "sequence": 684,
-      "priority": "P2",
-      "score": 24,
-      "categories": [
-        "complex-technique",
-        "multi-pass-feedback"
-      ],
-      "reasons": [
-        "Simulation / fluid topic needs second-pass explanation.",
-        "Multi-pass feedback or two-plus buffer passes."
-      ],
-      "source_url": "https://www.shadertoy.com/view/MstXWS",
-      "document_path": "curation/deep-generated/shaders/MstXWS-Raymarched_reaction-diffusion.md",
-      "local_folder": "assets/love-top-1000/000144-MstXWS-Raymarched_reaction-diffusion",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "audio-sound",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2
-      },
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"

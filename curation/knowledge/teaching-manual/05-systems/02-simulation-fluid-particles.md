@@ -39,7 +39,7 @@
 | #917 3D Water Box / 程序化水体或海面效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 3D Water Box 是一个程序化水体或海面效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、volumetric rendering、lighting / m… | [doc](../../../deep-generated/shaders/dscfRf-3D_Water_Box.md) |
 | #304 Wave Propagation Effect / 经典二维水波传播示例 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个经典二维水波传播示例。两个 buffer 交替保存波场高度，用中心像素和四邻域执行离散波方程，并通过鼠标或自动雨滴注入扰动；最终 pass 根据高度梯度偏移背景纹理并叠加简单光照。 | [doc](../../../deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md) |
 | #621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | SPH 粒子各向异性液体重建 shader。它用多 buffer 保存粒子、密度、力和协方差，把每个粒子重建成沿局部协方差拉伸的椭球，再通过密度法线、折射、吸收和 cubemap 反射得到透明液体表面。 | [doc](../../../deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md) |
-| #682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作... | 已深读，建议二次审计（reviewed_visual_and_code） | Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的基础案例。它不依赖外部纹理，只依赖反馈顺序和鼠标输入；复刻时优先保留状态打包、三次 solver 推进和鼠标 trail … | [doc](../../../deep-generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md) |
+| #682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作... | 已深读，已有二次复查记录（reviewed_visual_and_code） | Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的基础案例。它不依赖外部纹理，只依赖反馈顺序和鼠标输入；复刻时优先保留状态打包、三次 solver 推进和鼠标 trail … | [doc](../../../deep-generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md) |
 | #722 Biological Particles / 高度压缩的多缓冲生态模拟 | 已深读，建议二次审计（reviewed_visual_and_code_simulation） | Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 feedback buffer 把“速度场、粒子传播、激素扩散、受力反馈”串成闭环，因此视觉会从自由粒子演化出类似细胞群落的竞争边界。知识库里应把它标成 s… | [doc](../../../deep-generated/shaders/3tBGzh-Biological_Particles.md) |
 | #771 Mountains & Lakes / Mountains & Lakes 是一个“可看见边界的水文模... | 已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3_simulation） | Mountains & Lakes 是一个“可看见边界的水文模拟 diorama”。它把水流模型压缩在 256x256 高度图上，通过四方向 outflow 做湖泊和河流传播，再把模拟结果作为 heightfield 渲染。对知识库来说，… | [doc](../../../deep-generated/shaders/7tSSDD-Mountains_Lakes.md) |
 | #855 The Chaos Factory / 太空、星云或天体视觉效果 | 已深读，已有二次复查记录（reviewed_visual_and_code） | The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构属于 multi-buffer renderer，主要技术线索包括 SDF / distance field、fractal iteration / foldin… | [doc](../../../deep-generated/shaders/XfdyRX-The_Chaos_Factory.md) |
@@ -56,12 +56,12 @@
 
 | Shader | 质量 | 为什么先读 | 文档 |
 |---|---|---|---|
-| #682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作... | 已深读，建议二次审计（reviewed_visual_and_code） | Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的基础案例。它不依赖外部纹理，只依赖反馈顺序和鼠标输入；复刻时优先保留状态打包、三次 solver 推进和鼠标 trail … | [doc](../../../deep-generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md) |
 | #722 Biological Particles / 高度压缩的多缓冲生态模拟 | 已深读，建议二次审计（reviewed_visual_and_code_simulation） | Biological Particles 是一个高度压缩的多缓冲生态模拟。它通过 feedback buffer 把“速度场、粒子传播、激素扩散、受力反馈”串成闭环，因此视觉会从自由粒子演化出类似细胞群落的竞争边界。知识库里应把它标成 s… | [doc](../../../deep-generated/shaders/3tBGzh-Biological_Particles.md) |
 | #304 Wave Propagation Effect / 经典二维水波传播示例 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个经典二维水波传播示例。两个 buffer 交替保存波场高度，用中心像素和四邻域执行离散波方程，并通过鼠标或自动雨滴注入扰动；最终 pass 根据高度梯度偏移背景纹理并叠加简单光照。 | [doc](../../../deep-generated/shaders/Xsd3DB-Wave_Propagation_Effect.md) |
-| #787 My virtual slime molds / 二维黏菌反馈系统 | 已深读，建议二次审计（reviewed_visual_and_code_simulation） | My virtual slime molds 是一个二维黏菌反馈系统：粒子被编码在像素中，通过 reintegration 保持连续移动，再通过 trail sensing 和压力/边界力产生自组织网络。它对 AI/人类学习的价值在于“如… | [doc](../../../deep-generated/shaders/WtBcDG-My_virtual_slime_molds.md) |
 | #805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本 | 已深读，建议二次审计（reviewed_visual_and_code_simulation） | Lattice Reaction 是一个短代码但结构清晰的多 pass 反应扩散样本。它的重点不是复杂函数，而是把同一更新 pass 串联多次：浓度扩散、反应项、梯度平流和高度化着色层层叠加，最终形成明亮的蜂窝/裂纹网络。 | [doc](../../../deep-generated/shaders/tlX3zs-Lattice_Reaction.md) |
-| #347 physics engine / 在 Shadertoy buffer 中实现的刚体方块物理引擎 | 已深读，建议二次审计（reviewed_visual_and_code） | 一个在 Shadertoy buffer 中实现的刚体方块物理引擎。它用 texture 像素存 cube 的位置、四元数、速度、角速度、碰撞点、分离平面和约束力，通过 Verlet/约束求解、摩擦锥和排斥力模拟 16 个立方体的碰撞堆叠… | [doc](../../../deep-generated/shaders/MdXBD8-physics_engine.md) |
+| #945 Drippy Room / 早期 multipass 水面房间示例 | 已深读，建议二次审计（reviewed_visual_and_code_feedback_water_room） | 一个早期 multipass 水面房间示例。Buffer A 用 self-feedback 维护水面高度波，Image pass 把高度场当作可折反射水面，在盒子房间中追踪反射和折射，组合出木纹房间、旋转内盒、滴水扰动和水面镜像。 | [doc](../../../deep-generated/shaders/MstGWX-Drippy_Room.md) |
+| #964 Viscous Fingering vs Dual Vortex / 带鼠标双涡旋扰动的连续元胞自动机 | 已深读，建议二次审计（reviewed_visual_and_code_feedback_cellular_fluid） | 一个带鼠标双涡旋扰动的连续元胞自动机。Buffer A 用 3x3 邻域计算 laplacian、curl 和 divergence 来演化三通道状态；Buffer D 记录上一帧鼠标；拖动时坐标场先被双涡旋 warp，再继续反馈演化，I… | [doc](../../../deep-generated/shaders/MsscD4-Viscous_Fingering_vs_Dual_Vortex.md) |
+| #740 Squishy balls / 把简化物理状态写进 feedback buffer | 已深读，建议二次审计（reviewed_visual_and_code_cc_by_nc_sa） | Squishy balls 是一个把简化物理状态写进 feedback buffer，再用 SDF 变形渲染软球碰撞的 shader。它的价值不只是“几个球在盒子里动”，而是展示了 Shadertoy 中如何用纹理像素保存对象状态，并把状… | [doc](../../../deep-generated/shaders/ltjBzK-Squishy_balls.md) |
 
 本章学习目标：学习如何把状态压进纹理，在 GPU 上推进动态系统。
 
@@ -71,7 +71,7 @@
 - 难度范围：3-5
 - 角色结构：进阶 18，参考 17，核心 16，教程 7，封顶 2
 - 预览能力：完整可预览 39，视觉可预览 18，媒体缺失 3
-- 整理质量：初次深读 60，二次复查 39，二次审计候选 60
+- 整理质量：初次深读 60，二次复查 45，二次审计候选 60
 
 高频辅助技术：
 
@@ -278,7 +278,7 @@ Common 里把 3D 体素网格切片编码到 2D buffer，定义 Particle、pack/
 - 深读：[doc](../../../deep-generated/shaders/XtGcDK-Interactive_Fluid_Simulation.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 96
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、鼠标、分形_空间折叠、Value_Perlin_Simplex 噪声
 - Pass/Input：pass buffer 4，image 1；input buffer 6；预览 完整可预览
 
@@ -302,7 +302,7 @@ Interactive Fluid Simulation 可作为“Shadertoy 多 buffer 实时流体”的
 
 **对照阅读**
 
-#958 Dynamical Flame / 太空、星云或天体视觉效果、#855 The Chaos Factory / 太空、星云或天体视觉效果、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本
+#958 Dynamical Flame / 太空、星云或天体视觉效果、#855 The Chaos Factory / 太空、星云或天体视觉效果、#805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果
 
 **边界与注意**
 
@@ -416,7 +416,7 @@ The Chaos Factory 是一个太空、星云或天体视觉效果。代码结构�
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#742 Lava blaster / 流体、烟雾或粒子类动态效果、#958 Dynamical Flame / 太空、星云或天体视觉效果、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...
+#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#742 Lava blaster / 流体、烟雾或粒子类动态效果、#958 Dynamical Flame / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -454,7 +454,7 @@ Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔
 
 **对照阅读**
 
-#964 Viscous Fingering vs Dual Vortex / 带鼠标双涡旋扰动的连续元胞自动机、#917 3D Water Box / 程序化水体或海面效果、#855 The Chaos Factory / 太空、星云或天体视觉效果、#621 Anisotropic surface reconstruct / SPH 粒子各向异性液体重建 shader
+#964 Viscous Fingering vs Dual Vortex / 带鼠标双涡旋扰动的连续元胞自动机、#917 3D Water Box / 程序化水体或海面效果、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#855 The Chaos Factory / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -530,7 +530,7 @@ Towers of Life 是一个把 Conway's Game of Life 历史堆叠成三维体素塔
 
 **对照阅读**
 
-#855 The Chaos Factory / 太空、星云或天体视觉效果、#54 Lover 2 / 多 buffer 的生成式一笔画曲线 shader、#742 Lava blaster / 流体、烟雾或粒子类动态效果、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果
+#855 The Chaos Factory / 太空、星云或天体视觉效果、#54 Lover 2 / 多 buffer 的生成式一笔画曲线 shader、#742 Lava blaster / 流体、烟雾或粒子类动态效果、#360 2D Cloth / 极简 2D Verlet 布料模拟
 
 **边界与注意**
 
@@ -620,7 +620,7 @@ Everything's A Caustic 是一个“流体场驱动焦散”的多 pass shader。
 - 深读：[doc](../../../deep-generated/shaders/WtBcDG-My_virtual_slime_molds.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 95
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_simulation）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_simulation）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Hash、随机、噪声与 fBM、SDF_Raymarching、麦克风_摄像头、鼠标、Hash_随机、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4；预览 完整可预览
 
@@ -682,7 +682,7 @@ Lattice Reaction 是一个短代码但结构清晰的多 pass 反应扩散样本
 
 **对照阅读**
 
-#958 Dynamical Flame / 太空、星云或天体视觉效果、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#855 The Chaos Factory / 太空、星云或天体视觉效果
+#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#958 Dynamical Flame / 太空、星云或天体视觉效果、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#855 The Chaos Factory / 太空、星云或天体视觉效果
 
 **边界与注意**
 
@@ -734,7 +734,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 - 深读：[doc](../../../deep-generated/shaders/MdXBD8-physics_engine.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 参考，优先级 94
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、相机射线与解析几何求交、解析几何求交、SDF_Raymarching、纹理采样、法线_阴影_AO、反射_折射_Fresnel、可完整预览
 - Pass/Input：pass buffer 4，image 1；input buffer 14，texture 1；预览 完整可预览
 
@@ -795,7 +795,7 @@ vec4 可以分别存储四个方向的流体分布，用差值得到速度。；
 
 **对照阅读**
 
-#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#917 3D Water Box / 程序化水体或海面效果、#742 Lava blaster / 流体、烟雾或粒子类动态效果、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader
+#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果、#917 3D Water Box / 程序化水体或海面效果、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#742 Lava blaster / 流体、烟雾或粒子类动态效果
 
 **边界与注意**
 
@@ -945,7 +945,7 @@ Fluid solver 是一个压缩到单 buffer 的流体模拟参考。它不追求�
 
 **对照阅读**
 
-#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#108 Suture Fluid / 二维反馈状态场的假流体系统、#722 Biological Particles / 高度压缩的多缓冲生态模拟、#787 My virtual slime molds / 二维黏菌反馈系统
+#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#108 Suture Fluid / 二维反馈状态场的假流体系统、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#722 Biological Particles / 高度压缩的多缓冲生态模拟
 
 **边界与注意**
 
@@ -1187,7 +1187,7 @@ Buffer A 是连续元胞自动机反馈。每个像素保存三通道状态，�
 - 深读：[doc](../../../deep-generated/shaders/4dG3R1-2D_Cloth.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：3 / 教程，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code_mit）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mit）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、Hash_随机、可完整预览、反馈 Buffer、多 Pass 管线
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1211,7 +1211,7 @@ Buffer A 是连续元胞自动机反馈。每个像素保存三通道状态，�
 
 **对照阅读**
 
-#190 Interactive Shoal of fish / 交互式二维鱼群 shader、#54 Lover 2 / 多 buffer 的生成式一笔画曲线 shader、#458 SmoothLife(L) / SmoothLife 连续细胞自动机实现、#855 The Chaos Factory / 太空、星云或天体视觉效果
+#54 Lover 2 / 多 buffer 的生成式一笔画曲线 shader、#458 SmoothLife(L) / SmoothLife 连续细胞自动机实现、#855 The Chaos Factory / 太空、星云或天体视觉效果、#463 Lover / 用反馈 buffer 模拟纸面曲线被心形场约束的情人节 shader
 
 **边界与注意**
 
@@ -1299,7 +1299,7 @@ curl noise 可以由标量噪声的二维偏导组合得到，适合做不会快
 - 深读：[doc](../../../deep-generated/shaders/MstXWS-Raymarched_reaction-diffusion.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 92
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、SDF_Raymarching、鼠标、纹理采样、Blur_Gaussian_Bokeh、fBM_多层噪声
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1588,7 +1588,7 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 
 **对照阅读**
 
-#855 The Chaos Factory / 太空、星云或天体视觉效果、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#923 Towers of Life / 把 Conway's Game of Life 历史堆叠成三维...
+#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#855 The Chaos Factory / 太空、星云或天体视觉效果、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#923 Towers of Life / 把 Conway's Game of Life 历史堆叠成三维...
 
 **边界与注意**
 
@@ -1602,7 +1602,7 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 - 深读：[doc](../../../deep-generated/shaders/XsG3z1-Reaction_Diffusion_-_2_Pass.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，建议二次审计（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、可完整预览、反馈 Buffer、流体模拟、多 Pass 管线
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
@@ -1626,7 +1626,7 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 
 **对照阅读**
 
-#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#548 Satin Flow / 多 buffer 曲率驱动流动纹理、#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#356 Branching Paths / 多 buffer 反馈式分叉路径模拟
+#684 Raymarched reaction-diffusion / Raymarched reaction-diffusion 可...、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#192 Lattice Boltzmann / 基于格子 Boltzmann 思路的二维流体 shader、#925 [SH18] Humanity / [SH18] Humanity 是一个程序化水体或海面效果
 
 **边界与注意**
 
@@ -2196,7 +2196,7 @@ Buffer A 是整个状态模拟。step_simulation 读取当前像素值 val，先
 
 **对照阅读**
 
-#805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#958 Dynamical Flame / 太空、星云或天体视觉效果、#573 Magic Particles Multi-Pass / feedback motion blur 的魔法粒子 shader
+#805 Lattice Reaction / 短代码但结构清晰的多 pass 反应扩散样本、#777 Vein Melter / Vein Melter 相关的程序视觉效果、#682 Interactive Fluid Simulation / Interactive Fluid Simulation 可作...、#958 Dynamical Flame / 太空、星云或天体视觉效果
 
 **边界与注意**
 

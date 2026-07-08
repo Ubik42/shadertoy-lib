@@ -81,6 +81,18 @@ My virtual slime molds 是一个二维黏菌反馈系统：粒子被编码在像
 - thumbnail: assets/love-top-1000/000133-WtBcDG-My_virtual_slime_molds/thumbnail.jpg
 - no external media dependency detected
 
+## 二次复查记录
+
+这篇适合放在“packed particle feedback / 黏菌自组织”的高级模拟章节。它不是 cellular automata 的单格规则，也不是普通粒子 splat；它把局部粒子位置、速度、质量和 trail 都塞进 RGBA buffer，再通过 reintegration 和 sensor steering 形成连续流动的黏菌网络。学习它时最重要的是状态打包和两阶段更新。
+
+Common 里定义了粒子状态：`particle{X,V,M}`，其中 `X` 是像素内局部位置，`V` 是速度，`M.x` 是质量，`M.y` 是 trail/pheromone。`encode/decode` 用 `floatBitsToUint/uintBitsToFloat` 把两个 [-1,1] 分量打包进一个 float，因此 RGBA 四通道可以保存比普通颜色更多的物理状态。这是它对工程最有启发的地方，但也解释了为什么它对精度和平台支持敏感。
+
+Buffer A 的 `Reintegration()` 负责守恒式移动。它遍历周围 5x5 邻域，把邻居粒子按速度推进 `P0.X += P0.V*dt`，再用 `distribution()` 计算推进后的粒子覆盖当前 cell 的比例，把质量、位置和速度加权沉积回来。相比直接把粒子写到最近像素，这种再积分能减少断裂和质量跳变，让大群粒子连续流动。
+
+Buffer B 的 `Simulation()` 负责力。它先用邻域质量和 `Pf()` 形成类似 SPH pressure 的排斥/压力力，再用左右传感器读取前方两侧 trail `.w`，通过 `sense_force` 施加转向；还叠加重力、鼠标拖动力和 SDF 边界反弹。边界来自 `border()` 的 box SDF，`bN()` 数值估算法线，所以可以比较方便地改容器或障碍形状。
+
+Image pass 只是可视化当前密度和 trail：按核函数估算像素附近质量，再用青绿色调和 `tanh` 压缩成高对比纹理。手册中可把它和 `Interactive Fluid Simulation` 对照：流体样本是连续场的多通道反馈，本篇是打包粒子的守恒再分配和传感器转向。两者都能产生有机流动，但状态表达完全不同。
+
 ## 后续复查重点
 
 - 可与 Biological Particles、Lattice Reaction、Fluid solver 共同整理成“反馈模拟专题”。
