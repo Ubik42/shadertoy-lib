@@ -68,7 +68,7 @@
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 32 |
 | 技术实现/几何生成/SDF_Raymarching | 31 |
-| 技术实现/渲染与材质/法线_阴影_AO | 29 |
+| 技术实现/渲染与材质/法线_阴影_AO | 30 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 28 |
 | 技术实现/运行能力/依赖外部媒体 | 27 |
 | 技术实现/音视频与输入/纹理采样 | 26 |
@@ -187,7 +187,7 @@
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：5 / 参考，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_paroi_jaune_multi_buffer_cc_by_nc_sa）
-- 技术标签：Hash、随机、噪声与 fBM、云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、麦克风_摄像头、纹理采样、Bloom_Glow
+- 技术标签：Hash、随机、噪声与 fBM、云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 5，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -982,7 +982,7 @@ Image pass 的核心是带 stack 的 sphere tracing。Terrain 从多张纹理取
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 地形、山谷、沙漠与自然场景
 - 难度与角色：4 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3）
-- 技术标签：高度场追踪：海面、地形与单值表面、云、雾、烟与体积积分、高度场追踪、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射、Value_Perlin_Simplex 噪声
+- 技术标签：高度场追踪：海面、地形与单值表面、云、雾、烟与体积积分、高度场追踪、SDF_Raymarching、Bloom_Glow、色调映射、Value_Perlin_Simplex 噪声、Voronoi_Cellular
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

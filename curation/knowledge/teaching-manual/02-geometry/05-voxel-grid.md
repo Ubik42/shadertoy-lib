@@ -66,9 +66,9 @@
 
 | 技术路径 | 数量 |
 |---|---:|
+| 技术实现/几何生成/体素_网格遍历 | 25 |
 | 技术实现/渲染与材质/法线_阴影_AO | 25 |
 | 技术实现/运行能力/可完整预览 | 25 |
-| 技术实现/几何生成/体素_网格遍历 | 24 |
 | 技术实现/几何生成/SDF_Raymarching | 24 |
 | 技术实现/音视频与输入/纹理采样 | 18 |
 | 技术实现/运行能力/依赖外部媒体 | 17 |
@@ -275,7 +275,7 @@ cubemap face 可被当作 3D voxel page 存储，适合在 Shadertoy 中实现�
 
 **对照阅读**
 
-#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#238 Grid of Cylinders / 用 2D regular grid 作为加速结构的无限圆柱地形...、#469 Volumetric Stanford Bunny / 把 32 立方 Stanford Bunny 体素硬编码进 s...
+#720 Voxel Terrain Minmax Traversal / 把高度场压进 cubemap、#999 Snub Polygon Raymarch Traversal / 基于 snub polygon 镶嵌的 raymarch 城市场景、#238 Grid of Cylinders / 用 2D regular grid 作为加速结构的无限圆柱地形...、#157 Hybrid SDF-Voxel Traversal / 混合 SDF 与体素 DDA 的遍历实验
 
 **边界与注意**
 
@@ -313,7 +313,7 @@ Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minm
 
 **对照阅读**
 
-#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#896 Cube Castle / 程序化体素城堡生成器、#157 Hybrid SDF-Voxel Traversal / 混合 SDF 与体素 DDA 的遍历实验
+#554 Minecraft / 完整的程序化 Minecraft 体素渲染器、#816 Asteroid Debris / 用 cubemap face 预计算 3D 距离场、#157 Hybrid SDF-Voxel Traversal / 混合 SDF 与体素 DDA 的遍历实验、#896 Cube Castle / 程序化体素城堡生成器
 
 **边界与注意**
 
@@ -328,7 +328,7 @@ Voxel Terrain Minmax Traversal 是一个把高度场压进 cubemap，并用 minm
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 参考，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_texture_input）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、星空、星云、行星与宇宙尺度、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、Cubemap、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、星空、星云、行星与宇宙尺度、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、体素_网格遍历、Cubemap、纹理采样、Bloom_Glow
 - Pass/Input：pass common 1，cubemap 1，image 1；input cubemap 2，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -897,7 +897,7 @@ DDA 的状态核心是当前格子、每轴步长、每轴到边界距离和步�
 - 深读：[doc](../../../deep-generated/shaders/dtVSzw-Hybrid_SDF-Voxel_Traversal.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 体素、网格遍历与离散空间
 - 难度与角色：5 / 进阶，优先级 91
-- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_failed）
+- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_failed_volume_sampler）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、地形、山谷、沙漠与自然场景、纹理、Cubemap、视频与外部媒体、解析几何求交、SDF_Raymarching、体素_网格遍历、鼠标、纹理采样
 - Pass/Input：pass common 1，image 1；input texture 3，volume 1；预览 完整可预览
 

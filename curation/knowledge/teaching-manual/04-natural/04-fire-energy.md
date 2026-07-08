@@ -602,7 +602,7 @@ flare 不一定需要光线几何，径向坐标加 domain-warped FBM 就能形�
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：2 / 教程，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_3）
-- 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、fBM_多层噪声、Value_Perlin_Simplex 噪声
+- 技术标签：Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、Bloom_Glow、fBM_多层噪声、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -792,7 +792,7 @@ Image + Common。Common 提供 hash1_2、hash2_2、noise1_2、noise2_2，都是 
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：4 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、键盘、麦克风_摄像头、纹理采样、Bloom_Glow
+- 技术标签：云、雾、烟与体积积分、Hash、随机、噪声与 fBM、解析几何求交、SDF_Raymarching、键盘、纹理采样、Bloom_Glow、色调映射
 - Pass/Input：pass image 1；input texture 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -1131,7 +1131,7 @@ mapSpell 负责三组旋转 spell/能量带，mapChain 通过 posChain 把 torus
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：3 / 案例，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_abstract_vortex_restricted）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、Bloom、景深、运动模糊、色调映射与风格化后期、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、麦克风_摄像头、Bloom_Glow、法线_阴影_AO、体积渲染
+- 技术标签：空间重复、镜像、折叠与分形距离估计、Bloom、景深、运动模糊、色调映射与风格化后期、风格化插画、海报、笔触与非真实感渲染、SDF_Raymarching、Bloom_Glow、法线_阴影_AO、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

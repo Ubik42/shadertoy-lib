@@ -7,7 +7,7 @@ author: cornusammonis
 source_url: https://www.shadertoy.com/view/XddSRX
 local_folder: assets/love-top-1000/000363-XddSRX-Suture_Fluid
 render_sample: artifacts/render-samples/XddSRX-Suture_Fluid.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_fake_fluid_state
 ```
 
 ## 视觉判断
@@ -44,3 +44,13 @@ Buffer A 的 `mainImage` 对九邻域计算 laplacian、curl 和 divergence。cu
 - 资源判断：没有模型资源；依赖 feedback buffer、keyboard reset、鼠标扰动和一张纹理。视觉核心在 Buffer A，不在最终 Image 的简单调色。
 - 当前预览问题：默认截图是某个历史状态；需要记录初始化帧数、reset 是否触发、鼠标是否参与，才能比较不同运行结果。
 - 后续排查动作：导出 reset 后 10/120/600 帧状态图，并保存 Buffer A 原始 RGB；知识库拆“custom three-channel fake fluid state”“curl-driven rotation update”“divergence colored state visualization”三个条目。
+
+## 质量审计记录
+
+复查日期：2026-07-08
+
+- 分类结论：归入“假流体状态场 / 反向平流 / curl 驱动旋转 / divergence 可视化 / 键鼠 reset 与扰动”。它不是 Navier-Stokes 压力投影求解器，也不是材质表面 shader；学习重点是如何设计一个三通道状态系统，让二维纹理自己卷曲、分叉和缝合。
+- 源码证据：Buffer A 明确把 `uv.x`、`uv.y` 当方向/速度近似，把 `uv.z` 当 divergence；`advect` 从上一帧反向回采，并用九邻域高斯权重平滑。主更新计算 laplacian、curl、divergence，`sc = cs * sign(curl) * pow(abs(curl), pwr)` 把 curl 转成旋转角，再更新状态。
+- 交互与初始化：`iFrame<10 || reset()` 会用 simplex noise 初始化，空格键触发 reset；鼠标附近用距离权重 `m` 向 `abd.xy` 注入局部方向。这说明静态截图只是某个状态，完整教学应看 reset 后多帧演化。
+- 显示证据：Image pass 没有复杂几何，只把状态归一化后用 `cross(norm.xyz, vec3(...))` 映射成蓝橙色，并用 `norm.z` 加亮散度区域。本地样张可信，显示的是已经展开的缝合状二维状态场。
+- 教学拆法：先单独观察 Buffer A 的 RGB 状态，再解释 `advect -> curl angle -> divergence update -> color mapping` 四步；练习题可以让学生调 `cs/ls/ds/ad`，比较边界卷曲和扩散稳定性。

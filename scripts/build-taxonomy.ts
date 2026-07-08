@@ -85,7 +85,7 @@ const visualRules: Rule[] = [
   { path: 'visual.nature.water.underwater', signals: terms([['水下|潜水|underwater|submerge|submerged', 18]]) },
   { path: 'visual.nature.water.rain-droplets', signals: terms([['雨滴|水珠|玻璃水|raindrop|rain drop|droplet|wet glass', 18]]) },
   { path: 'visual.nature.water.caustics', signals: terms([['焦散|水光|caustic|caustics', 18]]) },
-  { path: 'visual.nature.terrain.mountain-canyon', topicBoosts: ['water-terrain-nature'], signals: terms([['山脉|山地|峡谷|岩壁|mountain|canyon|gorge|valley|rocky', 16]]) },
+  { path: 'visual.nature.terrain.mountain-canyon', topicBoosts: ['water-terrain-nature'], signals: terms([['体素地形|voxel terrain|程序地形|地形|山脉|山地|峡谷|岩壁|mountain|canyon|gorge|valley|rocky|terrain', 32]]) },
   { path: 'visual.nature.terrain.desert-wasteland', signals: terms([['沙漠|荒原|desert|wasteland|dune', 18]]) },
   { path: 'visual.nature.terrain.snow-ice', signals: terms([['雪地|冰面|冰雪|snow|snowy|ice|icy', 18]]) },
   { path: 'visual.nature.terrain.cave-rock-wall', signals: terms([['洞穴|岩壁|石壁|cave|rock wall|paroi|cliff', 16]]) },
@@ -127,7 +127,7 @@ const visualRules: Rule[] = [
   { path: 'visual.postprocess-media.color-tonemapping', signals: terms([['色彩校正|调色|tone.?map|tonemap|color grading|ACES|gamma', 16]]) },
   { path: 'visual.ui-game-education.font-text', topicBoosts: ['interaction-game-ui'], signals: terms([['字体|文字|\\bfont\\b|\\btext\\b|alphabet|\\bstring\\b|matrix rain|digital rain|代码雨|字符雨', 32]]) },
   { path: 'visual.ui-game-education.icon-interface', topicBoosts: ['interaction-game-ui'], signals: terms([['图标|界面|\\bUI\\b|\\bGUI\\b|\\binterface\\b|\\bmenu\\b|\\bbutton\\b|\\bpicker\\b', 18]]) },
-  { path: 'visual.ui-game-education.game', topicBoosts: ['interaction-game-ui'], signals: terms([['小游戏|游戏|game|pac.?man|battle|chess|pong', 20]]) },
+  { path: 'visual.ui-game-education.game', topicBoosts: ['interaction-game-ui'], signals: terms([['Quake|第一人称|FPS|HUD|gameplay|小游戏|游戏|game|pac.?man|battle|chess|pong', 50]]) },
   { path: 'visual.ui-game-education.interaction-demo', topicBoosts: ['interaction-game-ui'], signals: terms([['交互演示|interactive|keyboard|mouse|input', 15]]) },
   { path: 'visual.ui-game-education.tutorial-reference', signals: terms([['教程|课件|技法图鉴|函数(?:图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library', 36]]) },
 ];
@@ -151,7 +151,7 @@ const techniqueRules: Rule[] = [
   { path: 'technique.rendering-material.subsurface-scattering', signals: terms([['subsurface|SSS|translucency|次表面|透光|thickness', 18]]) },
   { path: 'technique.rendering-material.volumetric-rendering', topicBoosts: ['volumetric-clouds'], signals: terms([['volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射', 16]]) },
   { path: 'technique.rendering-material.path-tracing', topicBoosts: ['path-tracing'], signals: terms([['path.?trac|ray.?tracer|monte.?carlo|importance.?sampl|global illumination|路径追踪', 20]]) },
-  { path: 'technique.postprocess.blur-gaussian-bokeh', topicBoosts: ['postprocessing'], signals: terms([['blur|gaussian|bokeh|dof|模糊|散景|景深', 18]]) },
+  { path: 'technique.postprocess.blur-gaussian-bokeh', topicBoosts: ['postprocessing'], signals: terms([['motion blur|gaussian blur|blur pass|post.?process[^。；\\n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；\\n]{0,30}模糊|散景|景深', 18]]) },
   { path: 'technique.postprocess.bloom-glow', topicBoosts: ['postprocessing'], signals: terms([['bloom|glow|辉光|光晕', 16]]) },
   { path: 'technique.postprocess.tonemapping', topicBoosts: ['postprocessing'], signals: terms([['tonemap|tone.?map|ACES|gamma|色调映射', 16]]) },
   { path: 'technique.postprocess.antialiasing', topicBoosts: ['postprocessing'], signals: terms([['anti.?alias|AA|FXAA|抗锯齿', 16]]) },
@@ -169,7 +169,7 @@ const techniqueRules: Rule[] = [
   { path: 'technique.media-input.video', inputBoosts: ['video'], signals: terms([['video|视频', 18]]) },
   { path: 'technique.media-input.music-fft', topicBoosts: ['audio-sound'], inputBoosts: ['music', 'musicstream'], signals: terms([['music|FFT|spectrum|音频|频谱', 18]]) },
   { path: 'technique.media-input.sound-pass', topicBoosts: ['audio-sound'], passBoosts: ['sound'], signals: terms([['sound pass|mainSound|合成声音', 20]]) },
-  { path: 'technique.media-input.mic-webcam', inputBoosts: ['mic', 'webcam'], signals: terms([['mic|webcam|麦克风|摄像头', 20]]) },
+  { path: 'technique.media-input.mic-webcam', inputBoosts: ['mic', 'webcam'], signals: terms([['\\bmic\\b|webcam|麦克风|摄像头', 20]]) },
   { path: 'technique.media-input.keyboard', inputBoosts: ['keyboard'], signals: terms([['keyboard|键盘', 18]]) },
   { path: 'technique.media-input.mouse', topicBoosts: ['interaction-game-ui'], signals: terms([['mouse|iMouse|鼠标', 14]]) },
 ];
@@ -248,8 +248,7 @@ function volumetricMarkedNegative(text: string): boolean {
 
 function fluidMarkedNegative(text: string): boolean {
   return [
-    /(?:不是|并非|非|不归入|不属于|不应归入|不要归入|not)[^。；\n]{0,30}(?:fluid|流体)/i,
-    /(?:fluid|流体)[^。；\n]{0,80}(?:不是|并非|非|不归入|不属于|不应归入|不要归入|not|误判)/i,
+    /(?:不是|并非|不归入|不属于|不应归入|不要归入|not)\s*(?:fluid|流体)(?:模拟|材质|案例|shader)?/i,
   ].some((pattern) => pattern.test(text));
 }
 
@@ -355,10 +354,6 @@ function scoreRule(rule: Rule, record: KnowledgeRecord, haystack: string, includ
   ) {
     return { path: rule.path, score: 0, matched_terms: [] };
   }
-  if (rule.path === 'technique.state-simulation.particles' && !(record.topics ?? []).includes('simulation-fluid')) {
-    return { path: rule.path, score: 0, matched_terms: [] };
-  }
-
   let score = 0;
   const matched = new Set<string>();
 
@@ -416,7 +411,7 @@ function runtimePaths(record: KnowledgeRecord, haystack: string): string[] {
   if (preview === 'complete') paths.add('technique.runtime.complete-preview');
   if (preview === 'visual-only') paths.add('technique.runtime.visual-only');
   if (preview === 'missing-media') paths.add('technique.runtime.missing-media');
-  if (/preview.*issue|local_preview_issue|黑屏|白屏|预览异常/i.test(haystack)) paths.add('technique.runtime.preview-issue');
+  if (/preview.*(?:issue|failed)|local_preview_issue|code_preview_failed|黑屏|白屏|预览异常/i.test(haystack)) paths.add('technique.runtime.preview-issue');
 
   const externalInputTypes = Object.keys(inputTypes).filter((type) => type !== 'buffer');
   if (externalInputTypes.length > 0) paths.add('technique.runtime.external-media');

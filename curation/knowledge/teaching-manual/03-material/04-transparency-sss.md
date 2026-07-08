@@ -67,8 +67,8 @@
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/几何生成/SDF_Raymarching | 16 |
+| 技术实现/渲染与材质/法线_阴影_AO | 15 |
 | 技术实现/渲染与材质/体积渲染 | 15 |
-| 技术实现/渲染与材质/法线_阴影_AO | 14 |
 | 技术实现/运行能力/可完整预览 | 14 |
 | 技术实现/渲染与材质/次表面散射 | 12 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 11 |
@@ -85,7 +85,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（8）
 
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/体积渲染、技术实现/运行能力/可完整预览。 本章目标仍然是：学习皮肤、蜗牛、黏液、蜡质和玉石类材质如何用厚度、背光和散射近似表达。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/渲染与材质/体积渲染。 本章目标仍然是：学习皮肤、蜗牛、黏液、蜡质和玉石类材质如何用厚度、背光和散射近似表达。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -315,7 +315,7 @@ Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance f
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：4 / 核心，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、麦克风_摄像头、Blur_Gaussian_Bokeh、色散_RGB Shift、色调映射、Value_Perlin_Simplex 噪声
+- 技术标签：SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、色散_RGB Shift、色调映射、Value_Perlin_Simplex 噪声、法线_阴影_AO、路径追踪
 - Pass/Input：pass buffer 2，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -580,7 +580,7 @@ Gyroid 值既能当隐式表面，也能通过 smooth min/max 分裂成墙体和
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：3 / 核心，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、SDF_Raymarching、体素_网格遍历、Blur_Gaussian_Bokeh、Hash_随机、反射_折射_Fresnel、体积渲染
+- 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、SDF_Raymarching、体素_网格遍历、Hash_随机、反射_折射_Fresnel、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

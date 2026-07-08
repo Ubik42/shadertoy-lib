@@ -1,7 +1,7 @@
 # Simulation / Fluid State
 
 - Topic ID: `simulation-fluid`
-- Indexed shaders: 227
+- Indexed shaders: 226
 - Query: `npm run knowledge:query -- --topic=simulation-fluid --limit=12`
 
 ## Learning Use
@@ -60,9 +60,9 @@
 | Bubble rings | 用 stereographic projection 渲染 4... | `WdB3Dw` | tdhooper | 328 | [doc](../../deep-generated/shaders/WdB3Dw-Bubble_rings.md) | 一个用 stereographic projection 渲染 4D Clifford torus 的泡泡环 shader。它把 3D raymarch 点反投影到 4D，旋转后计算 Clifford torus 距离，再与球形边界平滑相交，配合光谱调色和 glow 形成彩虹透明环面。 |
 | Hot Shower | 短小的热流冲刷行星 shader | `4lf3Rj` | Kali | 328 | [doc](../../deep-generated/shaders/4lf3Rj-Hot_Shower.md) | 一个短小的热流冲刷行星 shader。它用 tile-folded kaliset 分形作为体积流场，在球体附近按距离扭曲和增强密度，再沿视线积分出红色高温粒子流、热雾和被照亮的行星边缘。 |
 | curtain and ball | 多 buffer 布料物理实验 | `MldXWX` | archee | 324 | [doc](../../deep-generated/shaders/MldXWX-curtain_and_ball.md) | 一个多 buffer 布料物理实验。它在纹理中保存 128x64 布点的位置和速度，通过弹簧/阻尼/重力/风和球体碰撞逐帧更新，再用过采样体素式 raycast 把布点云渲染成一张被红球挤压的悬挂帘布。 |
-| Quake / Introduction | 在 Shadertoy 中重建 Quake 起始区的完整 We... | `lsKfWd` | adx | 314 | [doc](../../deep-generated/shaders/lsKfWd-Quake_Introduction.md) | 一个在 Shadertoy 中重建 Quake 起始区的完整 WebGL2 shader 工程。它用多 buffer 模拟小型游戏引擎：Common 提供资源表和状态编码，Buffer A 管理程序纹理、mipmap、输入、碰撞和玩家状态，Buffer B ray trace brush 世界... |
 | Analytic Motionblur 2D | 解析 2D 运动模糊示例 | `MdSGDm` | iq | 307 | [doc](../../deep-generated/shaders/MdSGDm-Analytic_Motionblur_2D.md) | 一个解析 2D 运动模糊示例。它不靠多次时间采样，而是把线性移动圆盘对像素的扫掠覆盖写成二次方程，直接求出一帧快门内该像素被圆盘覆盖的时间比例，并用这个比例混合出平滑的运动拖影。 |
 | Spout | 折射水柱 raymarch 实验 | `lsXGzH` | P_Malin | 305 | [doc](../../deep-generated/shaders/lsXGzH-Spout.md) | 一个折射水柱 raymarch 实验。它用 SDF 建出砖墙、管口、地面水槽和由运动学抛物线变形的透明水流，再用反射、双面折射、Fresnel、吸收、阴影和 AO 让水柱扭曲并反射周围环境。 |
 | Sinuous | 用粒子和反馈伪装流体的多 pass shader | `4sGSDw` | nimitz | 304 | [doc](../../deep-generated/shaders/4sGSDw-Sinuous.md) | 一个用粒子和反馈伪装流体的多 pass shader。Buffer A 在平滑噪声角度场中更新粒子速度和位置；Buffer B 遍历粒子绘制亮点，并把上一帧结果衰减反馈成拖尾；Image pass 做最终反相调色，形成浅底青绿色的丝状流线。 |
 | Synaptic | 3D 粒子反馈光轨 shader | `MdG3Dd` | nimitz | 298 | [doc](../../deep-generated/shaders/MdG3Dd-Synaptic.md) | 一个 3D 粒子反馈光轨 shader。Buffer A 在纹理中保存粒子速度和位置，让粒子在随机扰动与中心吸引之间运动；Buffer B 把 3D 粒子投射到相机 ray 上，多次绘制每帧位移并累积历史反馈，形成类似神经突触或能量爆发的绿色放射轨迹。 |
 | jetstream | 圆柱壳体积云隧道 shader | `XlsGRs` | srtuss | 292 | [doc](../../deep-generated/shaders/XlsGRs-jetstream.md) | 一个圆柱壳体积云隧道 shader。它把射线与多层圆柱截面相交，在每层采样 fBM 云密度并累积体积光，再叠加屏幕空间水滴扰动和随机电弧，形成向旋涡核心飞行的紫蓝色 jetstream。 |
+| Rainier mood | 用哈希网格生成雨滴涟漪的折射 shader | `ldfyzl` | Zavie | 290 | [doc](../../deep-generated/shaders/ldfyzl-Rainier_mood.md) | 一个用哈希网格生成雨滴涟漪的折射 shader。每个网格单元随机产生扩散圆波，代码用中心差分而不是屏幕导数估计涟漪坡度，把累积坡度转成法线后偏移底图采样，从而得到雨滴玻璃般的折射和高光。 |

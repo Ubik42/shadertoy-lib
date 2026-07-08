@@ -68,11 +68,11 @@
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 36 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 35 |
-| 技术实现/渲染与材质/法线_阴影_AO | 33 |
+| 技术实现/渲染与材质/法线_阴影_AO | 32 |
 | 技术实现/几何生成/SDF_Raymarching | 31 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 29 |
+| 技术实现/几何生成/高度场追踪 | 22 |
 | 技术实现/渲染与材质/体积渲染 | 22 |
-| 技术实现/几何生成/高度场追踪 | 21 |
 | 技术实现/运行能力/依赖外部媒体 | 21 |
 | 技术实现/程序信号/fBM_多层噪声 | 20 |
 | 技术实现/音视频与输入/纹理采样 | 16 |
@@ -147,7 +147,7 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（3）
 
-合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/渲染与材质/法线_阴影_AO、技术实现/状态与模拟/多 Pass 管线、技术实现/程序信号/Hash_随机。 本章目标仍然是：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/状态与模拟/多 Pass 管线、技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -477,7 +477,7 @@ Image pass 是主体，包含海面、舷窗和船舱三部分。oceanFundamenta
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa_lake）
-- 技术标签：地形、山谷、沙漠与自然场景、云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Blur_Gaussian_Bokeh、色调映射、fBM_多层噪声、Hash_随机
+- 技术标签：地形、山谷、沙漠与自然场景、云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、高度场追踪、SDF_Raymarching、色调映射、fBM_多层噪声、Hash_随机
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 3；预览 完整可预览
 
 **为什么读它**
@@ -932,7 +932,7 @@ map() 返回 min 距离时额外保留两个场的差值，可在 shading 阶段
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：3 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、Hash、随机、噪声与 fBM、音频、鼠标、键盘与交互控制、鼠标、纹理采样、Blur_Gaussian_Bokeh、CRT_Glitch_扫描线、Hash_随机
+- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、Hash、随机、噪声与 fBM、音频、鼠标、键盘与交互控制、鼠标、纹理采样、CRT_Glitch_扫描线、Hash_随机、法线_阴影_AO
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -970,7 +970,7 @@ map() 返回 min 距离时额外保留两个场的差值，可在 shading 阶段
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、风格化插画、海报、笔触与非真实感渲染、反射、折射、Fresnel 与玻璃/水/晶体、鼠标、Blur_Gaussian_Bokeh、法线_阴影_AO、反射_折射_Fresnel、体积渲染
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、风格化插画、海报、笔触与非真实感渲染、反射、折射、Fresnel 与玻璃/水/晶体、鼠标、法线_阴影_AO、反射_折射_Fresnel、体积渲染、可完整预览
 - Pass/Input：pass buffer 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**
@@ -1462,7 +1462,7 @@ hash 和 noise 是基础 2D value noise。map_octave 是水面波形的核心，
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：3 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_teacup_sdf_cloud_sea_micro_scene_deep）
-- 技术标签：云、雾、烟与体积积分、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、体素_网格遍历、麦克风_摄像头、Bloom_Glow
+- 技术标签：云、雾、烟与体积积分、SDF 基元、布尔组合与 Raymarching、Hash、随机、噪声与 fBM、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、体素_网格遍历、Bloom_Glow、色调映射
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

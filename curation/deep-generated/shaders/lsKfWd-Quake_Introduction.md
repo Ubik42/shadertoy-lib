@@ -78,3 +78,13 @@ Image pass 是最终 present 和 UI 层。它负责 loading console、id/Quake �
 - 教学定位：Shadertoy 工程化旗舰案例，重点是多 pass 数据流、资源生成、玩家状态、brush tracing、lightmap 和 UI present 如何协作。
 - 当前预览问题：截图已能显示启动区，但只是 introduction 起始阶段；战斗、菜单、不同 skill、传送门和 lightmap 收敛质量需要多帧/交互录制。
 - 后续排查动作：拆成“Quake brush ray tracing”“程序 atlas/mipmap”“shader lightmap baking”“Quake 式碰撞和 `slide_move`”四个专题，并为 Web 查看器增加 Buffer B/C/D 调试视图入口。
+
+## 质量审计记录
+
+复查日期：2026-07-08
+
+- 分类结论：归入“Shadertoy 游戏引擎工程 / Quake brush ray tracing / 程序资源生成 / lightmap baking / 玩家状态与 UI present”。它不是教程页，也不是外部模型资源展示；`Introduction` 是 Quake 关卡名语境，主分类应是游戏/交互工程。
+- 源码证据：Common 的 `get_tile`、atlas/mipmap 常量、GBuffer pack/unpack、GameState/MenuState 地址定义说明它把 buffer 当内存布局使用。Buffer A 的文件头和实现覆盖程序纹理、mipmap、键盘/鼠标、`slide_move`、碰撞 brush、玩家状态和性能统计。
+- 几何与资源证据：Buffer B 以 axial/non-axial brush 数据和 plane/material 表做 world ray tracing，输出 GBuffer/lightmap；Buffer C 累积 lightmap 并生成 UI/font 资源；Buffer D 用 atlas tile、LOD、动态光、粒子、传送门和 GBuffer debug 合成场景材质。这里没有传统 Quake 模型或贴图包。
+- Present 层证据：Image pass 负责 console、id/Quake 风格文字、HUD、菜单、FPS graph、motion blur、颜色量化和 CRT 包装；本地样张能看到启动区、控制台文本和第一人称枪口，因此视觉证据有效。
+- 教学拆法：教学手册里应把它作为“复杂 shader 工程化”章节的旗舰案例，拆成 pass 数据流图、资源生成、brush tracing、lightmap、玩家状态、UI present 六个小节，而不是要求读者一次读完整源码。

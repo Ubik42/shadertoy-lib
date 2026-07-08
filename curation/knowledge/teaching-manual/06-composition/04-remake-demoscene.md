@@ -67,7 +67,7 @@
 | 技术路径 | 数量 |
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 11 |
-| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 9 |
+| 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 10 |
 | 技术实现/几何生成/SDF_Raymarching | 9 |
 | 技术实现/运行能力/依赖音频 | 9 |
 | 技术实现/音视频与输入/Sound Pass 合成声音 | 8 |
@@ -146,7 +146,7 @@
 
 **对照阅读**
 
-#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader、#593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader
+#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader、#534 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#526 Terminator / 图像压缩和 FM 音乐合成组合 shader
 
 **边界与注意**
 
@@ -161,7 +161,7 @@
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 复刻、致敬、完整 demo 与工程案例
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：大型场景组织、材质 ID、模块化与镜头、火焰、极光、闪电、等离子与能量线、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
+- 技术标签：大型场景组织、材质 ID、模块化与镜头、火焰、极光、闪电、等离子与能量线、音频、鼠标、键盘与交互控制、SDF_Raymarching、音乐 FFT、纹理采样、Bloom_Glow、色散_RGB Shift
 - Pass/Input：pass buffer 2，image 1；input buffer 2，musicstream 1，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -222,7 +222,7 @@ Buffer A 是超过千行的主场景 tracing。它定义了大量 SDF 基元和�
 
 **对照阅读**
 
-#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#52 [SIG15] Mario World 1-1 / 完整的单 shader NES Mario 1-1 复刻、#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器
+#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#52 [SIG15] Mario World 1-1 / 完整的单 shader NES Mario 1-1 复刻、#593 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...
 
 **边界与注意**
 
@@ -298,7 +298,7 @@ Image pass 加 Sound pass。Image 代码用 cueINCLOUDS、cueFLYIN、cueFRONTOF�
 
 **对照阅读**
 
-#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader
+#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#471 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader、#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader
 
 **边界与注意**
 
@@ -524,7 +524,7 @@ intro 类 shader 应把视觉、logo 和声音一起分析，而不是只看静�
 
 **对照阅读**
 
-#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader、#526 Terminator / 图像压缩和 FM 音乐合成组合 shader、#144 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...
+#631 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#699 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader、#526 Terminator / 图像压缩和 FM 音乐合成组合 shader、#280 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader
 
 **边界与注意**
 

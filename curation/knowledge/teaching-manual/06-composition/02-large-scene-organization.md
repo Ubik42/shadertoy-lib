@@ -68,7 +68,7 @@
 |---|---:|
 | 技术实现/几何生成/SDF_Raymarching | 44 |
 | 技术实现/运行能力/可完整预览 | 41 |
-| 技术实现/渲染与材质/法线_阴影_AO | 36 |
+| 技术实现/渲染与材质/法线_阴影_AO | 37 |
 | 技术实现/运行能力/依赖外部媒体 | 31 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 28 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 27 |
@@ -122,7 +122,7 @@
 
 ### 云、雾、烟与体积积分（3）
 
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/音视频与输入/纹理采样、技术实现/运行能力/可完整预览、技术实现/运行能力/依赖外部媒体。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
+合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 技术实现/渲染与材质/法线_阴影_AO、技术实现/音视频与输入/纹理采样、技术实现/运行能力/可完整预览。 本章目标仍然是：学习复杂 shader 如何拆分对象、材质、相机、后期和调试开关。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -546,7 +546,7 @@ Buffer A 是主渲染，Image pass 做景深后处理。mapLadyBug 用多个 ell
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、鼠标、Bloom_Glow、Blur_Gaussian_Bokeh
+- 技术标签：SDF 基元、布尔组合与 Raymarching、水体与海面、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、鼠标、Bloom_Glow、色调映射
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4；预览 完整可预览
 
 **为什么读它**
@@ -1154,7 +1154,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样、Blur_Gaussian_Bokeh
+- 技术标签：云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、音乐 FFT、Sound Pass 合成声音、纹理采样、视频输入
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 5，musicstream 1，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -1302,7 +1302,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、曲线_线段距离、SDF_Raymarching、鼠标、Blur_Gaussian_Bokeh、Hash_随机、Voronoi_Cellular
+- 技术标签：地形、山谷、沙漠与自然场景、多 Pass 管线、反馈 Buffer 与时间累积、曲线_线段距离、SDF_Raymarching、鼠标、Hash_随机、Voronoi_Cellular、法线_阴影_AO
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 6；预览 完整可预览
 
 **为什么读它**
@@ -1792,7 +1792,7 @@ Matroshka! 是一个以程序几何为核心的三维 shader。代码结构属�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：4 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：云、雾、烟与体积积分、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh
+- 技术标签：云、雾、烟与体积积分、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、音乐 FFT、纹理采样、Bloom_Glow、色调映射
 - Pass/Input：pass image 1；input texture 2，musicstream 1；预览 完整可预览
 
 **为什么读它**

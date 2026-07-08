@@ -269,7 +269,7 @@
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：4 / 核心，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sound）
-- 技术标签：音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、2D SDF 图形、麦克风_摄像头、Sound Pass 合成声音、Hash_随机
+- 技术标签：音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、2D SDF 图形、Sound Pass 合成声音、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -989,7 +989,7 @@ NPR 轮廓最好从 normal/depth buffer 检测，而不是只看颜色差。；�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：4 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Sound Pass 合成声音、Blur_Gaussian_Bokeh、分形_空间折叠、Hash_随机
+- 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、Sound Pass 合成声音、分形_空间折叠、Hash_随机、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1290,7 +1290,7 @@ Voronoi line 不只适合噪声，也适合彩色玻璃、马赛克和地图分�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 风格化插画、海报、笔触与非真实感渲染
 - 难度与角色：2 / 教程，优先级 88
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、云、雾、烟与体积积分、曲线_线段距离、SDF_Raymarching、Blur_Gaussian_Bokeh、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
+- 技术标签：2D 形状函数、mask 与抗锯齿、云、雾、烟与体积积分、曲线_线段距离、SDF_Raymarching、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

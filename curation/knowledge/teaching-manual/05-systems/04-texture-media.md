@@ -73,11 +73,11 @@
 | 技术实现/渲染与材质/法线_阴影_AO | 10 |
 | 技术实现/程序信号/Hash_随机 | 7 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 7 |
-| 技术实现/后处理/Blur_Gaussian_Bokeh | 6 |
 | 技术实现/渲染与材质/体积渲染 | 5 |
 | 技术实现/音视频与输入/鼠标 | 5 |
 | 技术实现/音视频与输入/Cubemap | 5 |
 | 技术实现/运行能力/依赖 Volume 资源 | 5 |
+| 技术实现/运行能力/依赖键盘_鼠标交互 | 5 |
 
 ## 技术簇与合并阅读
 
@@ -108,7 +108,7 @@
 
 ### 2D 形状函数、mask 与抗锯齿（3）
 
-合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/运行能力/可完整预览、技术实现/程序信号/Domain Warping。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
+合并读法：这一组先找共同的主函数路径，再比较每个 shader 把同一技术用于不同视觉目标的方式。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/Domain Warping、技术实现/程序信号/Hash_随机。 本章目标仍然是：理解纯程序 shader 和资源驱动 shader 的边界，以及纹理如何当作输入、状态或环境。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -143,7 +143,7 @@
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：2 / 教程，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、纹理采样、Blur_Gaussian_Bokeh、可完整预览、依赖外部媒体
+- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、纹理采样、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**
@@ -408,7 +408,7 @@ cubemap 可以被当作简化 3D texture，用来存储可 raymarch 的 SDF 体�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：4 / 参考，优先级 92
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mit）
-- 技术标签：2D 形状函数、mask 与抗锯齿、性能、压缩表达、Code Golf 与 Demoscene 技巧、Blur_Gaussian_Bokeh、色散_RGB Shift、法线_阴影_AO、可完整预览
+- 技术标签：2D 形状函数、mask 与抗锯齿、性能、压缩表达、Code Golf 与 Demoscene 技巧、色散_RGB Shift、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -673,7 +673,7 @@ Triplanar 纹理采样适合无 UV 的 raymarch/SDF 表面。；小幅纹理位�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 纹理、Cubemap、视频与外部媒体
 - 难度与角色：3 / 案例，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_cc_by_nc_sa）
-- 技术标签：2D 形状函数、mask 与抗锯齿、性能、压缩表达、Code Golf 与 Demoscene 技巧、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
+- 技术标签：2D 形状函数、mask 与抗锯齿、性能、压缩表达、Code Golf 与 Demoscene 技巧、Hash_随机、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

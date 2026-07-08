@@ -365,7 +365,7 @@ domain warping 的关键是“用噪声坐标去采样另一个噪声”，而�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、鼠标、Blur_Gaussian_Bokeh、Domain Warping、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular
+- 技术标签：2D 形状函数、mask 与抗锯齿、音频、鼠标、键盘与交互控制、鼠标、Domain Warping、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -745,7 +745,7 @@ fbm(p + fbm(p + fbm(p))) 是生成柔软有机纹理的经典结构。；噪声�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：2 / 教程，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -896,7 +896,7 @@ Simplex noise 的核心是 skew lattice、选择 simplex 三角形、顶点梯�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：4 / 核心，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_feedback_simulation）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、流体、粒子、反应扩散与元胞自动机、法线、阴影、AO 与基础光照、SDF_Raymarching、体素_网格遍历、纹理采样、抗锯齿、色调映射
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、流体、粒子、反应扩散与元胞自动机、法线、阴影、AO 与基础光照、SDF_Raymarching、纹理采样、抗锯齿、色调映射、Domain Warping
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -972,7 +972,7 @@ nrand(n) 是基础 hash：fract(sin(dot(n,vec2(...)))*43758.5453)，输出 [0,1)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：1 / 教程，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_smooth_voronoi_min_deep）
-- 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、抗锯齿、Blur_Gaussian_Bokeh、色调映射、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、抗锯齿、色调映射、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1389,7 +1389,7 @@ nearest2；nearest1 的 Voronoi 差值适合画细胞边和电路线。；高频
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_texture_input_cc_by_nc_sa_component）
-- 技术标签：流体、粒子、反应扩散与元胞自动机、纹理、Cubemap、视频与外部媒体、纹理采样、抗锯齿、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
+- 技术标签：流体、粒子、反应扩散与元胞自动机、纹理、Cubemap、视频与外部媒体、纹理采样、抗锯齿、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
 **为什么读它**
@@ -1465,7 +1465,7 @@ Voronoi 函数可以同时返回距离、cell id、局部 uv 和邻近距离差�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：3 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_soap_bubbles_sound）
-- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、Sound Pass 合成声音、Blur_Gaussian_Bokeh、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、音频、鼠标、键盘与交互控制、2D 形状函数、mask 与抗锯齿、SDF_Raymarching、Sound Pass 合成声音、Hash_随机、Value_Perlin_Simplex 噪声、Voronoi_Cellular
 - Pass/Input：pass image 1，sound 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -1503,7 +1503,7 @@ Image pass 的核心是 Cells(p, move, numCells, count, blur)。它在当前网�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM
 - 难度与角色：4 / 进阶，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、Blur_Gaussian_Bokeh、fBM_多层噪声、Value_Perlin_Simplex 噪声、体积渲染
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、fBM_多层噪声、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass buffer 3，image 1；input buffer 4；预览 完整可预览
 
 **为什么读它**

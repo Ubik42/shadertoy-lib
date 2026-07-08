@@ -72,8 +72,8 @@
 | 技术实现/几何生成/SDF_Raymarching | 8 |
 | 技术实现/运行能力/可完整预览 | 8 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 7 |
+| 技术实现/渲染与材质/法线_阴影_AO | 7 |
 | 技术实现/后处理/色调映射 | 6 |
-| 技术实现/渲染与材质/法线_阴影_AO | 6 |
 | 技术实现/程序信号/Hash_随机 | 5 |
 | 技术实现/音视频与输入/鼠标 | 5 |
 | 技术实现/音视频与输入/纹理采样 | 5 |
@@ -102,7 +102,7 @@
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 参考，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_radiance_cascades_gi）
-- 技术标签：法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、Shader 内应用、小游戏、GUI 与文字系统、SDF_Raymarching、Cubemap、键盘、鼠标、Bloom_Glow
+- 技术标签：法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、Shader 内应用、小游戏、GUI 与文字系统、曲线_线段距离、SDF_Raymarching、Cubemap、键盘、鼠标
 - Pass/Input：pass buffer 2，common 1，cubemap 1，image 1；input buffer 5，keyboard 3，cubemap 2；预览 视觉可预览
 
 **为什么读它**
@@ -254,7 +254,7 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sdf_volume_denoising_pipeline）
-- 技术标签：法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、键盘、麦克风_摄像头、鼠标
+- 技术标签：法线、阴影、AO 与基础光照、SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、Cubemap、键盘、鼠标、抗锯齿
 - Pass/Input：pass buffer 4，common 1，cubemap 1，image 1；input buffer 14，cubemap 4，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -367,7 +367,7 @@ Cubemap face 不只能做环境贴图，也可以当多张 2D 存储面，用来
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：5 / 参考，优先级 93
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_mit）
-- 技术标签：纹理、Cubemap、视频与外部媒体、性能、压缩表达、Code Golf 与 Demoscene 技巧、Blur_Gaussian_Bokeh、色调映射、Hash_随机、可完整预览、多 Pass 管线
+- 技术标签：纹理、Cubemap、视频与外部媒体、性能、压缩表达、Code Golf 与 Demoscene 技巧、色调映射、Hash_随机、可完整预览、多 Pass 管线
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 3；预览 完整可预览
 
 **为什么读它**
@@ -404,7 +404,7 @@ Cubemap face 不只能做环境贴图，也可以当多张 2D 存储面，用来
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：3 / 核心，优先级 89
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：星空、星云、行星与宇宙尺度、Bloom、景深、运动模糊、色调映射与风格化后期、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、色调映射、Hash_随机、Value_Perlin_Simplex 噪声
+- 技术标签：星空、星云、行星与宇宙尺度、Bloom、景深、运动模糊、色调映射与风格化后期、纹理采样、Bloom_Glow、色调映射、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，texture 2；预览 完整可预览
 
 **为什么读它**
@@ -480,7 +480,7 @@ feedback buffer 很适合做拖影、下沉、流体感和能量残留。；多�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：4 / 进阶，优先级 86
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fake_liquid_heightmap）
-- 技术标签：流体、粒子、反应扩散与元胞自动机、反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪、鼠标、纹理采样、Blur_Gaussian_Bokeh、fBM_多层噪声、Value_Perlin_Simplex 噪声
+- 技术标签：流体、粒子、反应扩散与元胞自动机、反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪、鼠标、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，texture 1，volume 1；预览 完整可预览
 
 **为什么读它**

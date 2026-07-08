@@ -70,8 +70,8 @@
 | 技术实现/运行能力/可完整预览 | 38 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 38 |
 | 技术实现/几何生成/SDF_Raymarching | 36 |
+| 技术实现/音视频与输入/纹理采样 | 31 |
 | 技术实现/音视频与输入/鼠标 | 30 |
-| 技术实现/音视频与输入/纹理采样 | 30 |
 | 技术实现/状态与模拟/多 Pass 管线 | 30 |
 | 技术实现/状态与模拟/反馈 Buffer | 30 |
 | 技术实现/音视频与输入/键盘 | 23 |
@@ -154,7 +154,7 @@
 
 ### Bloom、景深、运动模糊、色调映射与风格化后期（3）
 
-合并读法：这一组主体常在屏幕空间完成。先确认输入颜色/深度/亮度，再比较采样核、阈值、混合和 tonemap。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/运行能力/可完整预览、技术实现/程序信号/Hash_随机。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
+合并读法：这一组主体常在屏幕空间完成。先确认输入颜色/深度/亮度，再比较采样核、阈值、混合和 tonemap。 共享技术主要是 技术实现/运行能力/可完整预览、技术实现/程序信号/Hash_随机、技术实现/后处理/Bloom_Glow。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -247,7 +247,7 @@ Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 参考，优先级 97
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_humanimation_mocap_feedback）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、Bloom_Glow、Blur_Gaussian_Bokeh、法线_阴影_AO
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、纹理采样、Bloom_Glow、法线_阴影_AO、可完整预览
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 2，texture 2；预览 完整可预览
 
 **为什么读它**
@@ -587,7 +587,7 @@ Buffer A 可作为小型游戏状态内存，配合 keyboard 输入实现开始�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：空间重复、镜像、折叠与分形距离估计、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Cubemap、键盘、麦克风_摄像头、鼠标
+- 技术标签：空间重复、镜像、折叠与分形距离估计、PBR、BRDF、粗糙度与金属度、多 Pass 管线、反馈 Buffer 与时间累积、SDF_Raymarching、Cubemap、键盘、鼠标、纹理采样
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 7，texture 2，cubemap 1，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -701,7 +701,7 @@ common.glsl 集中定义几何、颜色编码、PBR 和关卡基础函数。de_f
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：5 / 封顶，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、视频输入、Blur_Gaussian_Bokeh、CRT_Glitch_扫描线
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、SDF_Raymarching、键盘、视频输入、CRT_Glitch_扫描线、体积渲染
 - Pass/Input：pass buffer 2，common 1，image 1；input buffer 4，keyboard 1；预览 视觉可预览
 
 **为什么读它**
@@ -1385,7 +1385,7 @@ Shadertoy 交互状态可以只存在 buffer 的一个像素里。；用 data.w 
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：4 / 参考，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_vt220_crt_terminal_dark_preview）
-- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、曲线_线段距离、2D SDF 图形、鼠标、Bloom_Glow、Blur_Gaussian_Bokeh、CRT_Glitch_扫描线
+- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、曲线_线段距离、2D SDF 图形、鼠标、Bloom_Glow、CRT_Glitch_扫描线、反射_折射_Fresnel
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 1；预览 完整可预览
 
 **为什么读它**
@@ -1423,7 +1423,7 @@ Shadertoy 交互状态可以只存在 buffer 的一个像素里。；用 data.w 
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：4 / 核心，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、Bloom_Glow、Blur_Gaussian_Bokeh、Hash_随机
+- 技术标签：Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、解析几何求交、SDF_Raymarching、Bloom_Glow、Hash_随机、体积渲染
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 4；预览 完整可预览
 
 **为什么读它**
@@ -1575,7 +1575,7 @@ Common pass 里最核心的是一套预处理宏。makeStr(func_name) 会展开�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：4 / 参考，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、2D SDF 图形、鼠标、纹理采样、抗锯齿、Blur_Gaussian_Bokeh
+- 技术标签：纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、2D SDF 图形、鼠标、纹理采样、抗锯齿、Value_Perlin_Simplex 噪声
 - Pass/Input：pass image 1；input texture 2；预览 完整可预览
 
 **为什么读它**
@@ -2294,7 +2294,7 @@ iDate.w 适合真实时间，iTime 适合相对运行时间。；周期刻度可
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / Shader 内应用、小游戏、GUI 与文字系统
 - 难度与角色：1 / 案例，优先级 85
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_sdf_font_morph_deep）
-- 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、2D SDF 图形、纹理采样、抗锯齿、Blur_Gaussian_Bokeh、可完整预览
+- 技术标签：2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、SDF_Raymarching、2D SDF 图形、纹理采样、抗锯齿、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
 **为什么读它**

@@ -71,8 +71,8 @@
 | 技术实现/音视频与输入/鼠标 | 2 |
 | 技术实现/状态与模拟/多 Pass 管线 | 2 |
 | 技术实现/后处理/色调映射 | 1 |
-| 技术实现/后处理/Blur_Gaussian_Bokeh | 1 |
 | 技术实现/几何生成/解析几何求交 | 1 |
+| 技术实现/几何生成/曲线_线段距离 | 1 |
 
 ## 技术簇与合并阅读
 
@@ -173,7 +173,7 @@ Shader 也可以做课件：状态 buffer + 字体 pass + 场景 pass。；教�
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 读 ShaderToy 工程、拆函数与调试
 - 难度与角色：3 / 教程，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、鼠标、抗锯齿、Blur_Gaussian_Bokeh、可完整预览
+- 技术标签：SDF 基元、布尔组合与 Raymarching、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、鼠标、抗锯齿、可完整预览、依赖键盘_鼠标交互
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**

@@ -26,6 +26,13 @@
         "simulation-fluid"
       ]
     },
+    "XddSRX": {
+      "remove": [
+        "lighting-materials",
+        "space-energy",
+        "visual-composition"
+      ]
+    },
     "ssjyWc": {
       "remove": [
         "lighting-materials",
@@ -59,6 +66,12 @@
       "remove": [
         "texture-media",
         "water-terrain-nature"
+      ]
+    },
+    "lsKfWd": {
+      "remove": [
+        "simulation-fluid",
+        "space-energy"
       ]
     },
     "ltlXzl": {

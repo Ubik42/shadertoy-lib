@@ -68,15 +68,15 @@
 | 技术实现/运行能力/可完整预览 | 18 |
 | 技术实现/几何生成/SDF_Raymarching | 17 |
 | 技术实现/渲染与材质/法线_阴影_AO | 16 |
-| 技术实现/几何生成/解析几何求交 | 14 |
+| 技术实现/几何生成/解析几何求交 | 15 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 12 |
 | 技术实现/后处理/色调映射 | 10 |
-| 技术实现/程序信号/Hash_随机 | 8 |
+| 技术实现/程序信号/Hash_随机 | 9 |
 | 技术实现/音视频与输入/纹理采样 | 8 |
 | 技术实现/后处理/抗锯齿 | 7 |
-| 技术实现/后处理/Blur_Gaussian_Bokeh | 7 |
 | 技术实现/运行能力/依赖外部媒体 | 7 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 6 |
+| 技术实现/渲染与材质/路径追踪 | 5 |
 
 ## 技术簇与合并阅读
 
@@ -95,7 +95,7 @@
 
 ### 反射、折射、Fresnel 与玻璃/水/晶体（2）
 
-合并读法：这一组要把视角相关项放在首位：先看 Fresnel 权重，再看反射源、折射路径、吸收色和高光如何共同决定材质。 共享技术主要是 技术实现/后处理/色调映射、技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/几何生成/解析几何求交。 本章目标仍然是：掌握 ray origin/direction、球/平面/盒求交、深度、法线和简单材质。
+合并读法：这一组要把视角相关项放在首位：先看 Fresnel 权重，再看反射源、折射路径、吸收色和高光如何共同决定材质。 共享技术主要是 技术实现/后处理/色调映射、技术实现/几何生成/解析几何求交、技术实现/几何生成/SDF_Raymarching。 本章目标仍然是：掌握 ray origin/direction、球/平面/盒求交、深度、法线和简单材质。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -122,7 +122,7 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（2）
 
-合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/后处理/Blur_Gaussian_Bokeh、技术实现/几何生成/解析几何求交、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：掌握 ray origin/direction、球/平面/盒求交、深度、法线和简单材质。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/程序信号/Hash_随机、技术实现/几何生成/解析几何求交、技术实现/渲染与材质/法线_阴影_AO。 本章目标仍然是：掌握 ray origin/direction、球/平面/盒求交、深度、法线和简单材质。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -175,7 +175,7 @@ Common tab 是核心资产，收集了 ray-primitive intersection 例程：plane
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交
 - 难度与角色：5 / 参考，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_quartic_raytrace）
-- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、纹理采样、Blur_Gaussian_Bokeh、色调映射
+- 技术标签：反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、SDF_Raymarching、纹理采样、色调映射、法线_阴影_AO
 - Pass/Input：pass buffer 1，image 1；input buffer 2，texture 1；预览 完整可预览
 
 **为什么读它**
@@ -327,7 +327,7 @@ Stop Motion Fox 是一个“shader 内嵌低模网格 + buffer 顶点动画 + �
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交
 - 难度与角色：5 / 参考，优先级 95
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_bspline_quartic_surface）
-- 技术标签：PBR、BRDF、粗糙度与金属度、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、曲线_线段距离、SDF_Raymarching、Cubemap、纹理采样、Blur_Gaussian_Bokeh
+- 技术标签：PBR、BRDF、粗糙度与金属度、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期、解析几何求交、曲线_线段距离、SDF_Raymarching、Cubemap、纹理采样
 - Pass/Input：pass image 1；input texture 2，cubemap 1；预览 完整可预览
 
 **为什么读它**
@@ -403,7 +403,7 @@ Sphere - projection 是一个解析投影教学 shader：它同时渲染 3D 球�
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交
 - 难度与角色：5 / 参考，优先级 94
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_raytracer_ik）
-- 技术标签：大型场景组织、材质 ID、模块化与镜头、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、体素_网格遍历、麦克风_摄像头、鼠标、色调映射
+- 技术标签：大型场景组织、材质 ID、模块化与镜头、法线、阴影、AO 与基础光照、解析几何求交、SDF_Raymarching、体素_网格遍历、鼠标、色调映射、Hash_随机
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
 **为什么读它**
@@ -592,7 +592,7 @@ Robotic Arm Hunting Lights 是一个解析 ray tracer 版的 Shadertoy 机械臂
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / 相机射线与解析几何求交
 - 难度与角色：4 / 核心，优先级 90
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_interactive_curve_reflection_feedback_deep）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、曲线_线段距离、鼠标、Blur_Gaussian_Bokeh、色调映射
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、反射、折射、Fresnel 与玻璃/水/晶体、解析几何求交、曲线_线段距离、鼠标、色调映射、Hash_随机
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2；预览 完整可预览
 
 **为什么读它**

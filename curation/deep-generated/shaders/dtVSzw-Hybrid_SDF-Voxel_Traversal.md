@@ -7,7 +7,7 @@ author: gelami
 source_url: https://www.shadertoy.com/view/dtVSzw
 local_folder: assets/love-top-1000/000297-dtVSzw-Hybrid_SDF-Voxel_Traversal
 render_sample: artifacts/render-samples/dtVSzw-Hybrid_SDF-Voxel_Traversal.png
-deep_status: reviewed_code_preview_failed
+deep_status: reviewed_code_preview_failed_volume_sampler
 ```
 
 ## 视觉判断
@@ -49,3 +49,13 @@ Image + Common 两个 pass。`map` 用体积噪声 `iChannel1` 生成基础距�
 - 资源判断：没有模型资源；`volume` 是程序噪声体数据，ch0/ch2/ch3 是 2D 贴图用于 biome/triplanar 材质。它的核心学习价值在遍历算法，不在外部资产。
 - 当前预览问题：本地 renderer 把 volume sampler 映射成不兼容类型时，`texture(iChannel1, q)` 会编译失败；需要 WebGL2/3D texture 资源路径正确后才能产出样本。
 - 后续排查动作：先补 renderer 的 volume sampler 支持，再导出三张调试图：纯 SDF trace、voxel 模式命中格、最终材质；知识库里拆“混合 SDF-DDA 切换条件”和“体素法线来自跨面方向”两个公式卡片。
+
+## 质量审计记录
+
+复查日期：2026-07-08
+
+- 分类结论：归入“混合 SDF + 体素 DDA 遍历 / volume 噪声地形 / 三平面材质 / 水面与雾”。视觉主类应是体素地形/峡谷水域，不应被后段 fog 逻辑单独归成雾效作品。
+- 源码证据：`map` 从 `texture(iChannel1, q)` 的 volume 噪声叠三层 fBM，随后用高度限制和路径隧道构造地形距离场。`trace` 远处用 SDF 距离推进，接近 `VOXEL_SIZE * sqrt(3)` 后进入 voxel 模式，用 DDA 的跨面时间选择下一格；命中时直接得到体素格与跨面法线。
+- 材质证据：命中后 `triplanar/triplanarLod` 采样 ch0/ch2/ch3 贴图，`getBiome` 混合岩石、雪、绿色地貌和水域；后段水面反射、AO、shadow 和 height fog 只是着色层，遍历算法与视觉主体仍是体素地形。
+- 预览状态：当前 `preview_capability` 报告显示 volume 可加载，但本地样张仍是黑屏，说明能力标记和实际 GLSL/volume sampler 链路没有闭环验证；保留 `preview_failed_volume_sampler`，后续要重新渲染有效样张。
+- 教学拆法：先画出 sphere tracing 到 voxel traversal 的切换条件，再解释 DDA 跨格法线，最后才讲三平面材质和水雾；它适合放在“几何遍历算法”而不是“自然雾效”章节。

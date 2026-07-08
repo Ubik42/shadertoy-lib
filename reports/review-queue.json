@@ -5,253 +5,35 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 241,
+    "queued_count": 239,
     "p0": 0,
-    "p1": 10,
-    "p2": 231,
+    "p1": 6,
+    "p2": 233,
     "second_pass_reviewed": 1000,
     "needs_second_pass_review": 0,
-    "quality_audited": 41,
-    "needs_quality_audit": 236
+    "quality_audited": 45,
+    "needs_quality_audit": 232
   },
   "counts_by_category": {
-    "top-200-audit": 181,
-    "complex-technique": 155,
-    "multi-pass-feedback": 98,
-    "media-runtime-audit": 44,
-    "preview-capability-gap": 41,
-    "interaction-audit": 38,
+    "top-200-audit": 178,
+    "complex-technique": 152,
+    "multi-pass-feedback": 95,
+    "media-runtime-audit": 42,
+    "preview-capability-gap": 39,
+    "interaction-audit": 36,
     "preview-or-render-issue": 32,
     "rights-risk-review": 6
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 10,
-    "P2": 231
+    "P1": 6,
+    "P2": 233
   },
   "counts_by_review_state": {
-    "needs-quality-audit": 236,
-    "quality-audited": 5
+    "needs-quality-audit": 232,
+    "quality-audited": 7
   },
   "queue": [
-    {
-      "id": "XddSRX",
-      "name": "Suture Fluid",
-      "zh_subtitle": "二维反馈状态场的假流体系统",
-      "author": "cornusammonis",
-      "likes": 363,
-      "sequence": 108,
-      "priority": "P1",
-      "score": 42,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 108).",
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XddSRX",
-      "document_path": "curation/deep-generated/shaders/XddSRX-Suture_Fluid.md",
-      "local_folder": "assets/love-top-1000/000363-XddSRX-Suture_Fluid",
-      "render_sample": "artifacts/render-samples/XddSRX-Suture_Fluid.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "keyboard": 1,
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "lsKfWd",
-      "name": "Quake / Introduction",
-      "zh_subtitle": "在 Shadertoy 中重建 Quake 起始区的完整 We...",
-      "author": "adx",
-      "likes": 314,
-      "sequence": 144,
-      "priority": "P1",
-      "score": 42,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 144).",
-        "Preview capability is visual-only.",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/lsKfWd",
-      "document_path": "curation/deep-generated/shaders/lsKfWd-Quake_Introduction.md",
-      "local_folder": "assets/love-top-1000/000314-lsKfWd-Quake_Introduction",
-      "render_sample": "artifacts/render-samples/lsKfWd-Quake_Introduction.png",
-      "deep_status": "reviewed_visual_and_code_quake_shader_engine_deep",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 12,
-        "keyboard": 1,
-        "texture": 3
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "dtVSzw",
-      "name": "Hybrid SDF-Voxel Traversal",
-      "zh_subtitle": "混合 SDF 与体素 DDA 的遍历实验",
-      "author": "gelami",
-      "likes": 297,
-      "sequence": 157,
-      "priority": "P1",
-      "score": 41,
-      "categories": [
-        "media-runtime-audit",
-        "preview-or-render-issue",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 157).",
-        "Deep status needs follow-up: reviewed_code_preview_failed.",
-        "Uses volume input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/dtVSzw",
-      "document_path": "curation/deep-generated/shaders/dtVSzw-Hybrid_SDF-Voxel_Traversal.md",
-      "local_folder": "assets/love-top-1000/000297-dtVSzw-Hybrid_SDF-Voxel_Traversal",
-      "render_sample": "artifacts/render-samples/dtVSzw-Hybrid_SDF-Voxel_Traversal.png",
-      "deep_status": "reviewed_code_preview_failed",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "lighting-materials",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "texture": 3,
-        "volume": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "DlySDD",
-      "name": "Nebula Explained",
-      "zh_subtitle": "极短的反馈式体积星云 shader",
-      "author": "Xor",
-      "likes": 175,
-      "sequence": 472,
-      "priority": "P1",
-      "score": 41,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "multi-pass-feedback",
-        "preview-or-render-issue"
-      ],
-      "reasons": [
-        "Deep status needs follow-up: reviewed_code_local_preview_issue.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses volume input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/DlySDD",
-      "document_path": "curation/deep-generated/shaders/DlySDD-Nebula_Explained.md",
-      "local_folder": "assets/love-top-1000/000175-DlySDD-Nebula_Explained",
-      "render_sample": "artifacts/render-samples/DlySDD-Nebula_Explained.png",
-      "deep_status": "reviewed_code_local_preview_issue",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "volumetric-clouds",
-        "multi-pass-feedback",
-        "space-energy",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 1,
-        "volume": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
     {
       "id": "XtVGD1",
       "name": "notebook drawings",
@@ -7505,6 +7287,51 @@
       "review_state": "needs-quality-audit"
     },
     {
+      "id": "dtVSzw",
+      "name": "Hybrid SDF-Voxel Traversal",
+      "zh_subtitle": "混合 SDF 与体素 DDA 的遍历实验",
+      "author": "gelami",
+      "likes": 297,
+      "sequence": 157,
+      "priority": "P2",
+      "score": 11,
+      "categories": [
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_preview_failed_volume_sampler."
+      ],
+      "source_url": "https://www.shadertoy.com/view/dtVSzw",
+      "document_path": "curation/deep-generated/shaders/dtVSzw-Hybrid_SDF-Voxel_Traversal.md",
+      "local_folder": "assets/love-top-1000/000297-dtVSzw-Hybrid_SDF-Voxel_Traversal",
+      "render_sample": "artifacts/render-samples/dtVSzw-Hybrid_SDF-Voxel_Traversal.png",
+      "deep_status": "reviewed_code_preview_failed_volume_sampler",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "water-terrain-nature",
+        "lighting-materials",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "common": 1,
+        "image": 1
+      },
+      "input_types": {
+        "texture": 3,
+        "volume": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
+      "second_pass_reviewed": true,
+      "quality_audited": true,
+      "review_state": "quality-audited"
+    },
+    {
       "id": "DtjSWh",
       "name": "Refractive Polyhedron",
       "zh_subtitle": "以折射多面体为主体的玻璃感 shader",
@@ -7593,6 +7420,51 @@
       "rights_flags": [
         "reviewed_visual_and_code"
       ],
+      "second_pass_reviewed": true,
+      "quality_audited": true,
+      "review_state": "quality-audited"
+    },
+    {
+      "id": "DlySDD",
+      "name": "Nebula Explained",
+      "zh_subtitle": "极短的反馈式体积星云 shader",
+      "author": "Xor",
+      "likes": 175,
+      "sequence": 472,
+      "priority": "P2",
+      "score": 11,
+      "categories": [
+        "preview-or-render-issue"
+      ],
+      "reasons": [
+        "Deep status needs follow-up: reviewed_code_local_preview_issue_volume_feedback_nebula."
+      ],
+      "source_url": "https://www.shadertoy.com/view/DlySDD",
+      "document_path": "curation/deep-generated/shaders/DlySDD-Nebula_Explained.md",
+      "local_folder": "assets/love-top-1000/000175-DlySDD-Nebula_Explained",
+      "render_sample": "artifacts/render-samples/DlySDD-Nebula_Explained.png",
+      "deep_status": "reviewed_code_local_preview_issue_volume_feedback_nebula",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "volumetric-clouds",
+        "multi-pass-feedback",
+        "space-energy",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "buffer": 1,
+        "image": 1
+      },
+      "input_types": {
+        "buffer": 2,
+        "texture": 1,
+        "volume": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [],
       "second_pass_reviewed": true,
       "quality_audited": true,
       "review_state": "quality-audited"

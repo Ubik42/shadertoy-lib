@@ -7,7 +7,7 @@ author: Xor
 source_url: https://www.shadertoy.com/view/DlySDD
 local_folder: assets/love-top-1000/000175-DlySDD-Nebula_Explained
 render_sample: artifacts/render-samples/DlySDD-Nebula_Explained.png
-deep_status: reviewed_code_local_preview_issue
+deep_status: reviewed_code_local_preview_issue_volume_feedback_nebula
 ```
 
 ## 视觉判断
@@ -47,3 +47,13 @@ deep_status: reviewed_code_local_preview_issue
 - 资源判断：没有模型资源；需要 Shadertoy BIN volume、随机纹理和多帧 feedback。当前 capability 报告显示 volume 可加载为 atlas texture，但旧样张仍是失败样张。
 - 当前预览问题：需要在新 viewer 能力下重新导出有效截图，并保留 Buffer A 与 Image 的对照；单看旧黑屏不能评价作品。
 - 后续排查动作：重跑 volume 样张、导出第 1/30/120 帧反馈演化；知识库拆“code-golf nebula density denominator”“volume atlas sampling requirement”“chromatic feedback via channel shift”三个条目。
+
+## 质量审计记录
+
+复查日期：2026-07-08
+
+- 分类结论：归入“code-golf 体积星云 / volume 噪声 + gyroid 密度 / 通道错位反馈 / 随机抖动 raymarch”。它不是普通 SDF 几何，也不是外部贴图展示；视觉主体来自沿射线累积的空间密度。
+- 源码证据：Buffer A 先用 `vec4(0, texture(iChannel0, coord/res.xy)/.7)` 把上一帧颜色错位反馈到后续通道，再执行 100 步循环。每步根据随机纹理扰动起点，旋转 `pos.xz`，并用 `abs(texture(iChannel1,pos*.1).r + dot(sin(pos), cos(pos.yzx)))` 的倒数式分母累积高亮丝状结构。
+- 资源证据：ch1 是 Shadertoy BIN volume，ch2 是随机纹理，Image pass 只是显示 Buffer A。没有模型资源；如果 volume 采样或反馈历史失败，画面会直接黑屏或缺少丝状星云。
+- 预览状态：当前本地 render sample 仍是黑屏，而缩略图显示蓝白电弧状体积星云；保留 `local_preview_issue_volume_feedback_nebula`，后续需要在 volume atlas/3D texture 路径稳定后重新导出样张。
+- 教学拆法：把它当作“短代码体积密度公式”案例：先拆密度分母，再拆 100 步固定步长累积，最后解释通道错位反馈如何把单帧体积变成带色差拖尾的动态画面。
