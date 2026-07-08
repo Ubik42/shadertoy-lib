@@ -11,10 +11,10 @@
     "p2": 252
   },
   "counts_by_category": {
-    "second-pass-reviewed": 275,
-    "complex-technique": 215,
+    "second-pass-reviewed": 283,
+    "complex-technique": 218,
     "top-200-audit": 200,
-    "multi-pass-feedback": 152,
+    "multi-pass-feedback": 153,
     "preview-capability-gap": 112,
     "media-runtime-audit": 102,
     "missing-media": 65,
@@ -9965,323 +9965,6 @@
       "second_pass_reviewed": true
     },
     {
-      "id": "Xdl3D2",
-      "name": "Interstellar",
-      "zh_subtitle": "高效的星场穿越效果",
-      "author": "TekF",
-      "likes": 383,
-      "sequence": 100,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 100)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xdl3D2",
-      "document_path": "curation/deep-generated/shaders/Xdl3D2-Interstellar.md",
-      "local_folder": "assets/love-top-1000/000383-Xdl3D2-Interstellar",
-      "render_sample": "artifacts/render-samples/Xdl3D2-Interstellar.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "postprocessing",
-        "patterns-geometry",
-        "space-energy",
-        "texture-media",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "Xtf3Rn",
-      "name": "Generators",
-      "zh_subtitle": "抽象科幻发生器场景",
-      "author": "Kali",
-      "likes": 373,
-      "sequence": 103,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 103)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Xtf3Rn",
-      "document_path": "curation/deep-generated/shaders/Xtf3Rn-Generators.md",
-      "local_folder": "assets/love-top-1000/000373-Xtf3Rn-Generators",
-      "render_sample": "artifacts/render-samples/Xtf3Rn-Generators.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "fractal-folding",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "wtfBDf",
-      "name": "Warped Extruded Skewed Grid",
-      "zh_subtitle": "扭曲的挤出网格飞行通道",
-      "author": "Shane",
-      "likes": 372,
-      "sequence": 104,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 104)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wtfBDf",
-      "document_path": "curation/deep-generated/shaders/wtfBDf-Warped_Extruded_Skewed_Grid.md",
-      "local_folder": "assets/love-top-1000/000372-wtfBDf-Warped_Extruded_Skewed_Grid",
-      "render_sample": "artifacts/render-samples/wtfBDf-Warped_Extruded_Skewed_Grid.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "lighting-materials",
-        "patterns-geometry",
-        "space-energy",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "3csSWB",
-      "name": "Singularity [381]",
-      "zh_subtitle": "极短公式写成的旋转黑洞视觉",
-      "author": "Xor",
-      "likes": 370,
-      "sequence": 105,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 105)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/3csSWB",
-      "document_path": "curation/deep-generated/shaders/3csSWB-Singularity_381_.md",
-      "local_folder": "assets/love-top-1000/000370-3csSWB-Singularity_381_",
-      "render_sample": "artifacts/render-samples/3csSWB-Singularity_381_.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "space-energy",
-        "optimization-code-golf",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4sl3Dr",
-      "name": "Digital Brain",
-      "zh_subtitle": "Voronoi 科技网络纹理",
-      "author": "srtuss",
-      "likes": 367,
-      "sequence": 106,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 106)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4sl3Dr",
-      "document_path": "curation/deep-generated/shaders/4sl3Dr-Digital_Brain.md",
-      "local_folder": "assets/love-top-1000/000367-4sl3Dr-Digital_Brain",
-      "render_sample": "artifacts/render-samples/4sl3Dr-Digital_Brain.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "fractal-folding",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {
-        "texture": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "XtyXzW",
-      "name": "Glitch transform",
-      "zh_subtitle": "物体驱动的 glitch 变形 shader",
-      "author": "tdhooper",
-      "likes": 363,
-      "sequence": 109,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 109)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/XtyXzW",
-      "document_path": "curation/deep-generated/shaders/XtyXzW-Glitch_transform.md",
-      "local_folder": "assets/love-top-1000/000363-XtyXzW-Glitch_transform",
-      "render_sample": "artifacts/render-samples/XtyXzW-Glitch_transform.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "lighting-materials",
-        "postprocessing"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "WtfGDX",
-      "name": "Triangle Grid Contouring",
-      "zh_subtitle": "三角网格等值线绘制实验",
-      "author": "Shane",
-      "likes": 362,
-      "sequence": 110,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 110)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/WtfGDX",
-      "document_path": "curation/deep-generated/shaders/WtfGDX-Triangle_Grid_Contouring.md",
-      "local_folder": "assets/love-top-1000/000362-WtfGDX-Triangle_Grid_Contouring",
-      "render_sample": "artifacts/render-samples/WtfGDX-Triangle_Grid_Contouring.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "water-terrain-nature",
-        "patterns-geometry",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
-      "id": "4s2SRt",
-      "name": "Oblivion radar",
-      "zh_subtitle": "纯 2D 科幻雷达界面",
-      "author": "ndel",
-      "likes": 353,
-      "sequence": 118,
-      "priority": "P2",
-      "score": 20,
-      "categories": [
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 118)."
-      ],
-      "source_url": "https://www.shadertoy.com/view/4s2SRt",
-      "document_path": "curation/deep-generated/shaders/4s2SRt-Oblivion_radar.md",
-      "local_folder": "assets/love-top-1000/000353-4s2SRt-Oblivion_radar",
-      "render_sample": "artifacts/render-samples/4s2SRt-Oblivion_radar.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "image": 1
-      },
-      "input_types": {},
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": false
-    },
-    {
       "id": "ldfczS",
       "name": "isovalues 3",
       "zh_subtitle": "短小的噪声等值线反馈 shader",
@@ -12426,6 +12109,57 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "Xdl3D2",
+      "name": "Interstellar",
+      "zh_subtitle": "高效的星场穿越效果",
+      "author": "TekF",
+      "likes": 383,
+      "sequence": 100,
+      "priority": "P2",
+      "score": 16,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 100).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Volumetric/cloud/scattering topic benefits from technique audit.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Xdl3D2",
+      "document_path": "curation/deep-generated/shaders/Xdl3D2-Interstellar.md",
+      "local_folder": "assets/love-top-1000/000383-Xdl3D2-Interstellar",
+      "render_sample": "artifacts/render-samples/Xdl3D2-Interstellar.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
+        "postprocessing",
+        "simulation-fluid",
+        "patterns-geometry",
+        "space-energy",
+        "texture-media",
+        "optimization-code-golf",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "XlB3zV",
       "name": "Magnetismic",
       "zh_subtitle": "扭曲磁场感的体积云 shader",
@@ -12857,6 +12591,50 @@
         "postprocessing",
         "patterns-geometry",
         "space-energy",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "3csSWB",
+      "name": "Singularity [381]",
+      "zh_subtitle": "极短公式写成的旋转黑洞视觉",
+      "author": "Xor",
+      "likes": 370,
+      "sequence": 105,
+      "priority": "P2",
+      "score": 12,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 105).",
+        "Path tracing / ray tracing topic needs second-pass explanation.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/3csSWB",
+      "document_path": "curation/deep-generated/shaders/3csSWB-Singularity_381_.md",
+      "local_folder": "assets/love-top-1000/000370-3csSWB-Singularity_381_",
+      "render_sample": "artifacts/render-samples/3csSWB-Singularity_381_.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "path-tracing",
+        "space-energy",
+        "texture-media",
+        "optimization-code-golf",
         "visual-composition"
       ],
       "pass_types": {
@@ -13347,6 +13125,55 @@
       "second_pass_reviewed": true
     },
     {
+      "id": "4sl3Dr",
+      "name": "Digital Brain",
+      "zh_subtitle": "Voronoi 科技网络纹理",
+      "author": "srtuss",
+      "likes": 367,
+      "sequence": 106,
+      "priority": "P2",
+      "score": 8,
+      "categories": [
+        "complex-technique",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 106).",
+        "Simulation / fluid topic needs second-pass explanation.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4sl3Dr",
+      "document_path": "curation/deep-generated/shaders/4sl3Dr-Digital_Brain.md",
+      "local_folder": "assets/love-top-1000/000367-4sl3Dr-Digital_Brain",
+      "render_sample": "artifacts/render-samples/4sl3Dr-Digital_Brain.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "procedural-noise",
+        "fractal-folding",
+        "lighting-materials",
+        "simulation-fluid",
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
       "id": "4dl3zn",
       "name": "Bubbles",
       "zh_subtitle": "极简二维气泡动画",
@@ -13375,6 +13202,48 @@
         "shader-fundamentals",
         "lighting-materials",
         "simulation-fluid"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "4s2SRt",
+      "name": "Oblivion radar",
+      "zh_subtitle": "纯 2D 科幻雷达界面",
+      "author": "ndel",
+      "likes": 353,
+      "sequence": 118,
+      "priority": "P2",
+      "score": 8,
+      "categories": [
+        "multi-pass-feedback",
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 118).",
+        "Multi-pass feedback or two-plus buffer passes.",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/4s2SRt",
+      "document_path": "curation/deep-generated/shaders/4s2SRt-Oblivion_radar.md",
+      "local_folder": "assets/love-top-1000/000353-4s2SRt-Oblivion_radar",
+      "render_sample": "artifacts/render-samples/4s2SRt-Oblivion_radar.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "multi-pass-feedback",
+        "interaction-game-ui",
+        "texture-media"
       ],
       "pass_types": {
         "image": 1
@@ -15625,6 +15494,177 @@
       "input_types": {
         "texture": 2
       },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "Xtf3Rn",
+      "name": "Generators",
+      "zh_subtitle": "抽象科幻发生器场景",
+      "author": "Kali",
+      "likes": 373,
+      "sequence": 103,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 103).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/Xtf3Rn",
+      "document_path": "curation/deep-generated/shaders/Xtf3Rn-Generators.md",
+      "local_folder": "assets/love-top-1000/000373-Xtf3Rn-Generators",
+      "render_sample": "artifacts/render-samples/Xtf3Rn-Generators.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "fractal-folding",
+        "water-terrain-nature",
+        "lighting-materials",
+        "postprocessing",
+        "space-energy",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "wtfBDf",
+      "name": "Warped Extruded Skewed Grid",
+      "zh_subtitle": "扭曲的挤出网格飞行通道",
+      "author": "Shane",
+      "likes": 372,
+      "sequence": 104,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 104).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/wtfBDf",
+      "document_path": "curation/deep-generated/shaders/wtfBDf-Warped_Extruded_Skewed_Grid.md",
+      "local_folder": "assets/love-top-1000/000372-wtfBDf-Warped_Extruded_Skewed_Grid",
+      "render_sample": "artifacts/render-samples/wtfBDf-Warped_Extruded_Skewed_Grid.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "lighting-materials",
+        "postprocessing",
+        "patterns-geometry",
+        "space-energy",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {
+        "texture": 1
+      },
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "XtyXzW",
+      "name": "Glitch transform",
+      "zh_subtitle": "物体驱动的 glitch 变形 shader",
+      "author": "tdhooper",
+      "likes": 363,
+      "sequence": 109,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 109).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/XtyXzW",
+      "document_path": "curation/deep-generated/shaders/XtyXzW-Glitch_transform.md",
+      "local_folder": "assets/love-top-1000/000363-XtyXzW-Glitch_transform",
+      "render_sample": "artifacts/render-samples/XtyXzW-Glitch_transform.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "shader-fundamentals",
+        "raymarching-sdf",
+        "lighting-materials",
+        "postprocessing",
+        "interaction-game-ui"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
+      "missing_media_inputs": [],
+      "rights_flags": [
+        "reviewed_visual_and_code"
+      ],
+      "second_pass_reviewed": true
+    },
+    {
+      "id": "WtfGDX",
+      "name": "Triangle Grid Contouring",
+      "zh_subtitle": "三角网格等值线绘制实验",
+      "author": "Shane",
+      "likes": 362,
+      "sequence": 110,
+      "priority": "P2",
+      "score": 0,
+      "categories": [
+        "second-pass-reviewed",
+        "top-200-audit"
+      ],
+      "reasons": [
+        "Top 200 liked corpus audit candidate (sequence 110).",
+        "Second-pass review notes already exist in deep document."
+      ],
+      "source_url": "https://www.shadertoy.com/view/WtfGDX",
+      "document_path": "curation/deep-generated/shaders/WtfGDX-Triangle_Grid_Contouring.md",
+      "local_folder": "assets/love-top-1000/000362-WtfGDX-Triangle_Grid_Contouring",
+      "render_sample": "artifacts/render-samples/WtfGDX-Triangle_Grid_Contouring.png",
+      "deep_status": "reviewed_visual_and_code",
+      "preview_capability": "complete",
+      "topics": [
+        "raymarching-sdf",
+        "procedural-noise",
+        "water-terrain-nature",
+        "patterns-geometry",
+        "interaction-game-ui",
+        "texture-media",
+        "visual-composition"
+      ],
+      "pass_types": {
+        "image": 1
+      },
+      "input_types": {},
       "missing_media_inputs": [],
       "rights_flags": [
         "reviewed_visual_and_code"

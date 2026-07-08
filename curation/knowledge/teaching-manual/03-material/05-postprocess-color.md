@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：教程 22，核心 15，案例 4，参考 3，进阶 3
 - 预览能力：完整可预览 44，媒体缺失 2，视觉可预览 1
-- 整理质量：初次深读 47，二次复查 13，二次审计候选 30
+- 整理质量：初次深读 47，二次复查 14，二次审计候选 30
 
 高频辅助技术：
 
@@ -1903,7 +1903,7 @@ domain warping 的核心是用噪声结果偏移下一次噪声采样坐标。�
 - 深读：[doc](../../../deep-generated/shaders/XtyXzW-Glitch_transform.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / Bloom、景深、运动模糊、色调映射与风格化后期
 - 难度与角色：3 / 核心，优先级 86
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、SDF_Raymarching、CRT_Glitch_扫描线、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1927,7 +1927,7 @@ glitch 不必全屏均匀应用，可以通过二次 raymarch 做对象遮罩。
 
 **对照阅读**
 
-#505 [SH16B]Escape / 高速隧道逃离场景、#559 Three Pass DOF Example / 多 pass 景深示例、#599 Fast edge detection / 基于 raymarch 步进历史的快速描边技术 demo、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader
+#559 Three Pass DOF Example / 多 pass 景深示例、#505 [SH16B]Escape / 高速隧道逃离场景、#599 Fast edge detection / 基于 raymarch 步进历史的快速描边技术 demo、#462 Full Scene Radial Blur / 展示全场景径向模糊/god rays 后处理的 shader
 
 **边界与注意**
 

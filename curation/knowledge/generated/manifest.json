@@ -422,12 +422,12 @@
       {
         "id": "raymarching-sdf",
         "title": "Raymarching / SDF",
-        "count": 764
+        "count": 767
       },
       {
         "id": "procedural-noise",
         "title": "Procedural Noise / fBM",
-        "count": 536
+        "count": 537
       },
       {
         "id": "fractal-folding",
@@ -437,7 +437,7 @@
       {
         "id": "volumetric-clouds",
         "title": "Volumetric / Clouds / Atmosphere",
-        "count": 409
+        "count": 410
       },
       {
         "id": "water-terrain-nature",
@@ -447,27 +447,27 @@
       {
         "id": "lighting-materials",
         "title": "Lighting / Materials",
-        "count": 745
+        "count": 746
       },
       {
         "id": "path-tracing",
         "title": "Path Tracing / Ray Tracing",
-        "count": 107
+        "count": 108
       },
       {
         "id": "postprocessing",
         "title": "Postprocess / Image Filter",
-        "count": 412
+        "count": 413
       },
       {
         "id": "multi-pass-feedback",
         "title": "Multi-pass / Feedback",
-        "count": 337
+        "count": 338
       },
       {
         "id": "simulation-fluid",
         "title": "Simulation / Fluid State",
-        "count": 210
+        "count": 212
       },
       {
         "id": "patterns-geometry",
@@ -487,12 +487,12 @@
       {
         "id": "interaction-game-ui",
         "title": "Interaction / Game / UI",
-        "count": 365
+        "count": 368
       },
       {
         "id": "texture-media",
         "title": "Texture / Media Sampling",
-        "count": 763
+        "count": 764
       },
       {
         "id": "optimization-code-golf",

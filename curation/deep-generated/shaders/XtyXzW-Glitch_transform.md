@@ -36,3 +36,18 @@ glitch 部分不是简单后处理。`glitchSeed` 会对当前屏幕坐标重新
 - 模型是两个规则多面体之间的 morph，语义结构较简单。
 - 代码长且后处理和几何耦合，复用时应拆成 SDF morph 与 glitch mask 两部分。
 
+## 二次复查记录
+
+Glitch transform 是“对象感知的屏幕 glitch”样本。很多 glitch shader 只是在最终图像上随机横向错位或加噪声，这篇多了一层对象遮罩：`glitchSeed` 会用当前屏幕坐标再调用一次 `raymarchPixel(p, true)`，根据是否打到 `glitchModel` 以及材质亮度决定 glitch 概率。因此故障块更容易贴着正在变形的物体出现。
+
+几何层本身也值得拆开讲。`mainModel` 在 dodecahedron 和 icosahedron 的 GDF 距离之间插值，`ShapeBlend(p.y, progress)` 让形状变化沿 y 方向扫过，`SpinBlend` 让旋转也分层传播。结果不是简单 crossfade，而像一个多面体从一端开始翻转并重构。材质亮度也随 shapeBlend 改变，让形变带有明暗节奏。
+
+glitch 层由三类效果组成。`glitchSwap` 在多尺度网格中交换块坐标；`glitchTime` 对局部区域冻结 `time`，让形变动画分块停顿；`glitchColor` 在窄条带中截断或放大颜色。它们都发生在屏幕坐标，但由于概率来自 SDF 遮罩，看起来像物体自身正在破碎。这个“屏幕空间效果 + 几何遮罩”的组合非常适合迁移到网页和游戏后处理。
+
+教学手册应强调它不是几何破裂模拟。真正的模型仍然完整，glitch 只是改变采样坐标、时间和颜色。复用时可保留两套接口：一个 SDF/mesh pass 输出对象 mask 或深度，另一个 post pass 根据 mask 做块交换、冻结和条带。这比把 glitch 写死在几何 shader 里更可维护。
+
+## 后续复查重点
+
+- 教学书中归入“后处理与对象遮罩”章节，并和纯全屏 glitch、CRT、datamosh 类效果区分。
+- 可补“二次 raymarch 生成 glitch 概率”的性能提醒：效果准确但代价高，实时项目可用已有 mask 代替。
+- 前端可增加标签：SDF morph、object-aware glitch、screen-space block swap。

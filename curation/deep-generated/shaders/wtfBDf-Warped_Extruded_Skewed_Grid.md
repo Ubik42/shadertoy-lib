@@ -36,3 +36,18 @@ deep_status: reviewed_visual_and_code
 - 高度依赖输入纹理；换纹理会明显改变结构。
 - 代码注释和宏选项很多，后续复用应先抽出 `blocks`、`map`、`trace` 三层。
 
+## 二次复查记录
+
+Warped Extruded Skewed Grid 是“从二维图案到三维飞行通道”的代表样本。它的核心不是复杂建模，而是把一个有秩序的 skewed/pinwheel 平铺转成高度柱，再用相机、扭曲和调色把它包装成早期 demoscene 式空间。教学时应把它放在程序平铺、挤出和空间变形的交叉位置。
+
+`blocks` 是第一层重点。代码先把 `q.xz` skew 到倾斜格子空间，再对四个 corner center 检查两个不同尺寸的方形 face；每个 face 通过 `hm(id)` 从纹理灰度取高度，再经 `opExtrusion` 变成立体 pylon。这个过程说明了一个实用原则：只要平面图案足够有节奏，挤出后就能得到很强的三维信息密度。
+
+`map` 是第二层重点。它先用 `path(p.z)` 弯曲空间，再用 `getTwist(p.z)` 沿 z 扭转，最后 `p.y = abs(p.y) - 1.25` 把一个地面镜像成上下双面通道。这里的“空间被扭曲”比单个物体动画更便宜，也更适合高速飞行镜头。`trace` 在 marching 时顺带累计靠近发光块的 glow，是典型的低成本发光策略。
+
+这篇最适合讲 demoscene 工程取舍：作者注释里反复强调低成本高视觉收益。纹理驱动高度、扭曲相机路径、彩色雾、Fresnel/specular、暗线沟槽和小发光点都不复杂，但组合后产生了强烈的速度和尺度感。学习者应看到“画面复杂度”并不全来自几何复杂度，而来自图案、运动、调色和后处理协同。
+
+## 后续复查重点
+
+- 教学书中可拆成“平面平铺设计 -> 高度挤出 -> 空间扭曲 -> 材质/雾/发光”四层。
+- 适合和 Voxel Edges、Triangulated Heightfield Trick、Random Subdivision Traversal 对照，形成程序格网专题。
+- 前端搜索关键词应覆盖 skew grid、extrusion、height-map city、demoscene tunnel。

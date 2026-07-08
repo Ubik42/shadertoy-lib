@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 41，参考 18，教程 13，案例 11，进阶 8
 - 预览能力：完整可预览 86，媒体缺失 5
-- 整理质量：初次深读 91，二次复查 24，二次审计候选 45
+- 整理质量：初次深读 91，二次复查 25，二次审计候选 45
 
 高频辅助技术：
 
@@ -2775,7 +2775,7 @@ Oldschool Tube 是一个圆柱映射的旧派隧道 shader。它用解析圆柱�
 - 深读：[doc](../../../deep-generated/shaders/wtfBDf-Warped_Extruded_Skewed_Grid.md)
 - 学习位置：程序几何：射线、SDF、高度场、体素与空间折叠 / SDF 基元、布尔组合与 Raymarching
 - 难度与角色：3 / 核心，优先级 88
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：2D 形状函数、mask 与抗锯齿、火焰、极光、闪电、等离子与能量线、SDF_Raymarching、纹理采样、Bloom_Glow、Domain Warping、法线_阴影_AO、可完整预览
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -2799,7 +2799,7 @@ Oldschool Tube 是一个圆柱映射的旧派隧道 shader。它用解析圆柱�
 
 **对照阅读**
 
-#659 Extruded Truchet Pattern / 挤出式 Truchet SDF shader、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#351 Dual 3D Truchet Tiles / 高密度 3D Truchet 管道迷宫
+#659 Extruded Truchet Pattern / 挤出式 Truchet SDF shader、#138 Neon Lit Hexagons / 实时 raymarch 的霓虹六边形科幻地面、#172 Full Spectrum Cyber / 赛博蜂巢隧道 shader、#982 Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader
 
 **边界与注意**
 
@@ -3253,7 +3253,7 @@ spiralUV2 是几何入口。它使用阿基米德螺旋关系，把点 p.xz 转�
 
 **对照阅读**
 
-#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#659 Extruded Truchet Pattern / 挤出式 Truchet SDF shader、#519 Maze Lattice / 迷宫 lattice 的表面化版本
+#976 Oldschool Tube / 圆柱映射的旧派隧道 shader、#774 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本、#659 Extruded Truchet Pattern / 挤出式 Truchet SDF shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道
 
 **边界与注意**
 
@@ -3329,7 +3329,7 @@ Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 
 
 **对照阅读**
 
-#803 The road to Hell / 周期 tube/hole 布尔隧道 shader、#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#507 Structures / 极简 SDF 结构实验、#978 Torus Hive / 蓝紫色的环形蜂巢/扭结结构
+#104 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道、#803 The road to Hell / 周期 tube/hole 布尔隧道 shader、#507 Structures / 极简 SDF 结构实验、#978 Torus Hive / 蓝紫色的环形蜂巢/扭结结构
 
 **边界与注意**
 

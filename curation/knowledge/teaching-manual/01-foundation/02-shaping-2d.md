@@ -71,7 +71,7 @@
 - 难度范围：1-4
 - 角色结构：教程 28，案例 16，核心 14
 - 预览能力：完整可预览 57，媒体缺失 1
-- 整理质量：初次深读 58，二次复查 6，二次审计候选 14
+- 整理质量：初次深读 58，二次复查 7，二次审计候选 14
 
 高频辅助技术：
 
@@ -1549,7 +1549,7 @@ log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。；六�
 - 深读：[doc](../../../deep-generated/shaders/WtfGDX-Triangle_Grid_Contouring.md)
 - 学习位置：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿
 - 难度与角色：3 / 案例，优先级 87
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：Hash、随机、噪声与 fBM、风格化插画、海报、笔触与非真实感渲染、Value_Perlin_Simplex 噪声、可完整预览
 - Pass/Input：pass image 1；input 无外部输入；预览 完整可预览
 
@@ -1573,7 +1573,7 @@ log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。；六�
 
 **对照阅读**
 
-#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#694 Favela / “六边形网格里的等距城市生成器”、#344 Isoline triangle / fwidth 等值线三角图案 shader、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader
+#522 Isometric City 2.5D / 纯 2D 片元实现的等距城市、#694 Favela / “六边形网格里的等距城市生成器”、#738 Time Coordinates / Doctor Who 风格的时间坐标线框 shader、#344 Isoline triangle / fwidth 等值线三角图案 shader
 
 **边界与注意**
 
@@ -2065,7 +2065,7 @@ smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线�
 
 **对照阅读**
 
-#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#442 Ring Twister / 完全 2D 的扭转环带 shader、#325 Weird Truchet / New Keyboard / log-polar Truchet 图案练习
+#133 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#110 Triangle Grid Contouring / 三角网格等值线绘制实验、#204 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#442 Ring Twister / 完全 2D 的扭转环带 shader
 
 **边界与注意**
 

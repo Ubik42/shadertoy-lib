@@ -36,3 +36,18 @@ deep_status: reviewed_visual_and_code
 - 白色节点和三角填充是解释/美术层，不属于必要 contour 计算。
 - 代码注释很多，后续可拆成“simplex 定位”和“triangle isoline case”两个教学文档。
 
+## 二次复查记录
+
+Triangle Grid Contouring 是非常适合作为“算法可视化变成美术图案”的教学样本。它的核心不是生成地形，而是在三角/simplex 网格上做等值线插值；水、沙滩、草地、黑线、白点和铅笔纹只是让算法结果更容易被人阅读。手册里应把它作为 marching squares 的三角网格变体来讲。
+
+`simplexContour` 先把平面点 skew 到 simplex 网格，判断当前像素落在哪个三角形，并得到三个顶点 `ip0/ip1/ip2`。`isoFunction` 在三个顶点采样噪声值，`isoLine` 把三个顶点是否高于阈值编码成 3-bit case：1/6、2/5、3/4 分别对应不同的两条边。随后 `inter` 在边上按 isovalue 插值，得到当前三角形内那一段等值线。
+
+它比普通方格 marching squares 更适合讲“每个 cell 内线段的唯一性”。三角形只有三个顶点，大多数 case 只产生一段线，局部拓扑更直接；如果要生成矢量 contour 点列，边插值结果也很容易收集。第二个 isovalue `-.15` 让同一套逻辑同时分出水/沙滩/陆地，这对教学“多个阈值分层”很直观。
+
+美术层同样值得保留。三角格线、白色控制点、同心三角纹理和 pencil sketch overlay 把抽象算法变成地图/手绘制图。复用时可把算法层和表现层分离：算法只输出区域与线段，表现层决定是地图、拓扑图、热力图还是游戏 UI。
+
+## 后续复查重点
+
+- 教学书中应与 marching squares、heightfield contour、Voronoi partition 放在同一算法专题里。
+- 可补一张 case 表，展示 3-bit 顶点状态如何决定线段端点。
+- 前端标签建议增加 marching-triangles、simplex contour、algorithm visualization。

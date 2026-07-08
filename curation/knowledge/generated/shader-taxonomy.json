@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:15:07.305Z",
+  "generated_at": "2026-07-08T03:19:26.659Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
@@ -9202,12 +9202,16 @@
           "input:texture",
           "topic:texture-media",
           "hash|random|rand (|随机",
+          "topic:procedural-noise",
           "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
+          "procedural-noise",
+          "volumetric-clouds",
           "postprocessing",
+          "simulation-fluid",
           "patterns-geometry",
           "space-energy",
           "texture-media",
@@ -9576,17 +9580,19 @@
           "建筑|城市|室内|走廊|房间|拱门|柱子|architecture|city|building|room|corridor|temple|castle|arch(es)|pillar",
           "input:texture",
           "texture (|textureLod|纹理采样|贴图",
+          "bloom|glow|辉光|光晕",
+          "topic:postprocessing",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
           "topic:lighting-materials",
-          "domain warp|warping|warp|域扭曲",
-          "bloom|glow|辉光|光晕"
+          "domain warp|warping|warp|域扭曲"
         ],
         "topics": [
           "shader-fundamentals",
           "raymarching-sdf",
           "lighting-materials",
+          "postprocessing",
           "patterns-geometry",
           "space-energy",
           "texture-media",
@@ -9640,7 +9646,10 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "raymarching-sdf",
+          "path-tracing",
           "space-energy",
+          "texture-media",
           "optimization-code-golf",
           "visual-composition"
         ],
@@ -9707,9 +9716,13 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "raymarching-sdf",
           "procedural-noise",
           "fractal-folding",
+          "lighting-materials",
+          "simulation-fluid",
           "patterns-geometry",
+          "interaction-game-ui",
           "texture-media",
           "visual-composition"
         ],
@@ -9989,7 +10002,8 @@
           "shader-fundamentals",
           "raymarching-sdf",
           "lighting-materials",
-          "postprocessing"
+          "postprocessing",
+          "interaction-game-ui"
         ],
         "shadertoy_tags": [
           "blend",
@@ -10044,6 +10058,7 @@
           "procedural-noise",
           "water-terrain-nature",
           "patterns-geometry",
+          "interaction-game-ui",
           "texture-media",
           "visual-composition"
         ],
@@ -10762,6 +10777,8 @@
         ],
         "topics": [
           "shader-fundamentals",
+          "raymarching-sdf",
+          "multi-pass-feedback",
           "interaction-game-ui",
           "texture-media"
         ],

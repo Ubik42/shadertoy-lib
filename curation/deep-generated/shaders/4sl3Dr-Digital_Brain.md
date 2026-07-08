@@ -36,3 +36,18 @@ deep_status: reviewed_visual_and_code
 - 颜色依赖输入纹理采样，换纹理会改变整体色调。
 - 没有 pass 状态，动态主要来自坐标平移和闪烁。
 
+## 二次复查记录
+
+Digital Brain 是“程序纹理如何被读成科技网络”的清晰样本。它没有节点数据、边列表或真实脑结构，全部建立在 Voronoi 距离场上；但 Chebyshev 距离、距离差边界、多 octave 叠加和幂次发光调色足以让人读成电路/神经网络。教学时应把它归到 2D procedural texture，而不是图系统或粒子系统。
+
+核心函数 `voronoi` 返回最近点与次近点距离差 `res.y - res.x`。这个差值天然在细胞边界附近变小，经过 `1.0 - smoothstep(...)` 后就变成亮线。作者选择 Chebyshev 距离，使细胞带有方形/电路板味道；如果换成欧氏距离，视觉会更像生物细胞或泡沫。
+
+动态层并不复杂。主函数对 uv 做缩放、旋转和平移，然后跑三层 octave。第一层提供低频大网格和 flicker；高频层额外采样 `voronoi(uv * f * .5 + 50.0 + iTime)`，与原始边界相乘后形成“电子沿网络移动”的错觉。最后从噪声纹理取 `cexp`，用 `pow(v, cexp.rgb)` 把同一张强度图映射成蓝白发光。
+
+这篇适合讲“如何把抽象噪声定向成设计语言”。网络感来自距离度量和边界提取，电子感来自高频移动层，屏幕感来自暗底、vignette 和幂次颜色。复用时可以把 Voronoi 层单独做成材质节点，用于 UI 背景、全息纹理或科幻表面，但不要期望它表达真实连接拓扑。
+
+## 后续复查重点
+
+- 教学书中和 Hexagonal Maze Flow、Circuit 类 shader 对照，整理“Voronoi 网、六边形网、电路线”的不同生成逻辑。
+- 可补一个距离度量对比图：Euclidean、Manhattan、Chebyshev 对科技感的影响。
+- 前端标签应强调 Voronoi network、tech texture、procedural glow。

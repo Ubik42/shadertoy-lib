@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T03:15:07.971Z",
+  "generated_at": "2026-07-08T03:19:27.494Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -13422,7 +13422,10 @@
       "topics": [
         "shader-fundamentals",
         "raymarching-sdf",
+        "procedural-noise",
+        "volumetric-clouds",
         "postprocessing",
+        "simulation-fluid",
         "patterns-geometry",
         "space-energy",
         "texture-media",
@@ -13472,19 +13475,9 @@
       "evidence": {
         "score_signals": [
           {
-            "chapter": "natural.space-planet-nebula",
-            "score": 12,
-            "reason": "宇宙能量 topic"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 22,
-            "reason": "主分类是宇宙/行星"
-          },
-          {
-            "chapter": "natural.space-planet-nebula",
-            "score": 14,
-            "reason": "文本强调宇宙"
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
           },
           {
             "chapter": "foundation.hash-random-noise",
@@ -13500,6 +13493,21 @@
             "chapter": "foundation.hash-random-noise",
             "score": 18,
             "reason": "文本强调噪声/随机"
+          },
+          {
+            "chapter": "natural.space-planet-nebula",
+            "score": 12,
+            "reason": "宇宙能量 topic"
+          },
+          {
+            "chapter": "natural.space-planet-nebula",
+            "score": 22,
+            "reason": "主分类是宇宙/行星"
+          },
+          {
+            "chapter": "natural.space-planet-nebula",
+            "score": 14,
+            "reason": "文本强调宇宙"
           },
           {
             "chapter": "material.postprocess-color",
@@ -13525,11 +13533,6 @@
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "输入类型 texture"
-          },
-          {
-            "chapter": "composition.performance-codegolf",
-            "score": 18,
-            "reason": "性能/短代码 topic"
           }
         ],
         "manual_reasons": [
@@ -13973,6 +13976,7 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "lighting-materials",
+        "postprocessing",
         "patterns-geometry",
         "space-energy",
         "texture-media",
@@ -14049,6 +14053,16 @@
             "reason": "文本强调完整场景组织"
           },
           {
+            "chapter": "material.postprocess-color",
+            "score": 12,
+            "reason": "后处理 topic"
+          },
+          {
+            "chapter": "material.postprocess-color",
+            "score": 15,
+            "reason": "技术是后处理"
+          },
+          {
             "chapter": "systems.texture-media",
             "score": 4,
             "reason": "纹理/媒体 topic"
@@ -14069,19 +14083,9 @@
             "reason": "基础 shader topic"
           },
           {
-            "chapter": "material.postprocess-color",
-            "score": 15,
-            "reason": "技术是后处理"
-          },
-          {
             "chapter": "composition.performance-codegolf",
             "score": 14,
             "reason": "文本强调性能/短代码"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 6,
-            "reason": "基础形状 topic"
           }
         ],
         "manual_reasons": [
@@ -14103,7 +14107,10 @@
       "likes": 370,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
+        "path-tracing",
         "space-energy",
+        "texture-media",
         "optimization-code-golf",
         "visual-composition"
       ],
@@ -14183,6 +14190,11 @@
           {
             "chapter": "composition.large-scene-organization",
             "score": 6,
+            "reason": "路径追踪工程 topic"
+          },
+          {
+            "chapter": "composition.large-scene-organization",
+            "score": 6,
             "reason": "完整作品 topic"
           },
           {
@@ -14191,19 +14203,14 @@
             "reason": "文本强调完整场景组织"
           },
           {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
+          },
+          {
             "chapter": "composition.style-illustration",
             "score": 8,
             "reason": "构图风格 topic"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 8,
-            "reason": "能量效果 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 6,
-            "reason": "基础形状 topic"
           }
         ],
         "manual_reasons": [
@@ -14225,9 +14232,13 @@
       "likes": 367,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
         "procedural-noise",
         "fractal-folding",
+        "lighting-materials",
+        "simulation-fluid",
         "patterns-geometry",
+        "interaction-game-ui",
         "texture-media",
         "visual-composition"
       ],
@@ -14636,7 +14647,8 @@
         "shader-fundamentals",
         "raymarching-sdf",
         "lighting-materials",
-        "postprocessing"
+        "postprocessing",
+        "interaction-game-ui"
       ],
       "primary_chapter": "material.postprocess-color",
       "primary_chapter_title": "Bloom、景深、运动模糊、色调映射与风格化后期",
@@ -14762,6 +14774,7 @@
         "procedural-noise",
         "water-terrain-nature",
         "patterns-geometry",
+        "interaction-game-ui",
         "texture-media",
         "visual-composition"
       ],
@@ -14825,6 +14838,16 @@
             "reason": "文本强调调色/颜色函数"
           },
           {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 7,
+            "reason": "UI/游戏 topic"
+          },
+          {
+            "chapter": "systems.shader-app-game-ui",
+            "score": 18,
+            "reason": "主分类是 UI/游戏/教学"
+          },
+          {
             "chapter": "natural.terrain-landscape",
             "score": 10,
             "reason": "自然场景 topic"
@@ -14845,11 +14868,6 @@
             "reason": "文本强调水体"
           },
           {
-            "chapter": "systems.shader-app-game-ui",
-            "score": 18,
-            "reason": "主分类是 UI/游戏/教学"
-          },
-          {
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
@@ -14858,11 +14876,6 @@
             "chapter": "composition.style-illustration",
             "score": 8,
             "reason": "构图风格 topic"
-          },
-          {
-            "chapter": "foundation.shaping-2d",
-            "score": 8,
-            "reason": "图案几何 topic"
           }
         ],
         "manual_reasons": [
@@ -15839,6 +15852,8 @@
       "likes": 353,
       "topics": [
         "shader-fundamentals",
+        "raymarching-sdf",
+        "multi-pass-feedback",
         "interaction-game-ui",
         "texture-media"
       ],
@@ -15901,14 +15916,29 @@
             "reason": "基础 shader topic"
           },
           {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 16,
+            "reason": "Raymarching/SDF topic"
+          },
+          {
             "chapter": "material.postprocess-color",
             "score": 15,
             "reason": "技术是后处理"
           },
           {
+            "chapter": "systems.multipass-feedback",
+            "score": 10,
+            "reason": "多 pass/反馈 topic"
+          },
+          {
             "chapter": "foundation.shaping-2d",
             "score": 6,
             "reason": "基础形状 topic"
+          },
+          {
+            "chapter": "geometry.ray-setup-intersections",
+            "score": 4,
+            "reason": "三维射线 topic"
           },
           {
             "chapter": "systems.audio-interaction",

@@ -71,7 +71,7 @@
 - 难度范围：1-5
 - 角色结构：核心 28，案例 8，封顶 3，参考 1
 - 预览能力：完整可预览 26，视觉可预览 9，媒体缺失 5
-- 整理质量：初次深读 40，二次复查 25，二次审计候选 39
+- 整理质量：初次深读 40，二次复查 26，二次审计候选 40
 
 高频辅助技术：
 
@@ -541,7 +541,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 - 深读：[doc](../../../deep-generated/shaders/Xdl3D2-Interstellar.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 星空、星云、行星与宇宙尺度
 - 难度与角色：2 / 核心，优先级 91
-- 整理质量：已深读，可直接学习（reviewed_visual_and_code）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
 - 技术标签：性能、压缩表达、Code Golf 与 Demoscene 技巧、纹理采样、色调映射、Hash_随机、Value_Perlin_Simplex 噪声、可完整预览、依赖外部媒体
 - Pass/Input：pass image 1；input texture 1；预览 完整可预览
 
@@ -565,7 +565,7 @@ No Man's Starfield 是一个程序化星图飞行 shader。它先生成可平铺
 
 **对照阅读**
 
-#472 Nebula Explained / 极短的反馈式体积星云 shader、#733 Warp Speed 2 / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#113 Supernova remnant / 超新星残骸体积云渲染器
+#814 Orbital Flights / 太空、星云或天体视觉效果、#697 Type 2 Supernova / 太空、星云或天体视觉效果、#831 Space Orb / 2D 风格化行星 renderer、#113 Supernova remnant / 超新星残骸体积云渲染器
 
 **边界与注意**
 
@@ -1547,7 +1547,7 @@ Warp Speed 2 是一个太空、星云或天体视觉效果。代码结构属于 
 
 **对照阅读**
 
-#160 Galaxy of Universes / 极简的分形星系 shader、#572 Dying Universe / 解析星点和反射地面的宇宙粒子 shader、#371 [NV15] Impact / 包含自生成音频的行星撞击短片、#61 Main Sequence Star / 音乐响应的程序化恒星
+#160 Galaxy of Universes / 极简的分形星系 shader、#572 Dying Universe / 解析星点和反射地面的宇宙粒子 shader、#371 [NV15] Impact / 包含自生成音频的行星撞击短片、#100 Interstellar / 高效的星场穿越效果
 
 **边界与注意**
 
@@ -1699,7 +1699,7 @@ map(vec3 p) 是整个效果的形状函数。它先按 z 和 x/y 对坐标做扭
 
 **对照阅读**
 
-#733 Warp Speed 2 / 太空、星云或天体视觉效果、#929 BlackHole / 朴素黑洞引力弯曲 shader、#472 Nebula Explained / 极短的反馈式体积星云 shader、#31 [NV15] Space Curvature / 空间弯曲主题的科幻 shader
+#733 Warp Speed 2 / 太空、星云或天体视觉效果、#100 Interstellar / 高效的星场穿越效果、#929 BlackHole / 朴素黑洞引力弯曲 shader、#472 Nebula Explained / 极短的反馈式体积星云 shader
 
 **边界与注意**
 
