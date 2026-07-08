@@ -104,9 +104,9 @@ const visualRules: Rule[] = [
   { path: 'visual.cosmic-sci-fi.spacecraft-structure', signals: terms([['飞船|太空结构|spaceship|spacecraft|starship|space station', 18]]) },
   { path: 'visual.cosmic-sci-fi.energy-laser-plasma', topicBoosts: ['space-energy'], signals: terms([['爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava', 36]]) },
   { path: 'visual.material-object.glass-crystal-gem', signals: terms([['玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel', 30]]) },
-  { path: 'visual.material-object.metal-pbr', topicBoosts: ['lighting-materials'], signals: terms([['金属|金属感|metal|metallic|\\bgold\\b|\\bsilver\\b', 24]]) },
+  { path: 'visual.material-object.metal-pbr', topicBoosts: ['lighting-materials'], signals: terms([['PBR材质|材质球|Disney BRDF|\\bPBR\\b|\\bBRDF\\b|\\bGGX\\b|roughness|metallic|金属|金属感|metal|\\bgold\\b|\\bsilver\\b', 38]]) },
   { path: 'visual.material-object.wax-skin-sss', signals: terms([['蜡质|皮肤|次表面|skin|wax', 30]]) },
-  { path: 'visual.material-object.liquid-slime-gel', signals: terms([['液体|黏液|凝胶|\\bslime\\b|\\bgel\\b|\\bliquid\\b', 24]]) },
+  { path: 'visual.material-object.liquid-slime-gel', signals: terms([['假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|\\bslime\\b|\\bgel\\b|\\bliquid\\b|liquid toy', 56]]) },
   { path: 'visual.material-object.mechanical-device', signals: terms([['机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device', 44]]) },
   { path: 'visual.material-object.architecture-city-interior', signals: terms([['建筑|城市|室内|走廊|房间|拱门|柱子|architecture|\\bcity\\b|building|\\broom\\b|corridor|temple|castle|\\barch(?:es)?\\b|pillar', 38]]) },
   { path: 'visual.organic-character.human-face', signals: terms([['人物|人脸|人头|\\bhuman\\b|\\bperson\\b|\\bface\\b|\\bhead\\b|portrait|\\bgirl\\b|\\bboy\\b', 26]]) },
@@ -136,7 +136,7 @@ const techniqueRules: Rule[] = [
   { path: 'technique.geometry.sdf-raymarching', topicBoosts: ['raymarching-sdf'], signals: terms([['raymarch|sphere.?trac|\\bsdf\\b|distance.?field|距离场|map\\s*\\(', 12]]) },
   { path: 'technique.geometry.heightfield', signals: terms([['height.?field|height.?map|terrainMap|sea_octave|高度场|地形追踪', 16]]) },
   { path: 'technique.geometry.analytic-intersection', signals: terms([['ray.?trac|intersect|analytic|解析求交|sphere intersection|plane intersection', 14]]) },
-  { path: 'technique.geometry.voxel-grid', signals: terms([['voxel|DDA|grid traversal|体素|网格遍历', 18]]) },
+  { path: 'technique.geometry.voxel-grid', signals: terms([['voxel|\\bDDA\\b|grid traversal|体素|网格遍历', 18]]) },
   { path: 'technique.geometry.curve-segment', signals: terms([['segment|bezier|curve|line distance|线段距离|曲线', 16]]) },
   { path: 'technique.geometry.two-d-sdf', signals: terms([['2D SDF|二维 SDF|sdCircle|sdBox|shape function|glyph', 16]]) },
   { path: 'technique.procedural-signal.hash-random', topicBoosts: ['procedural-noise'], signals: terms([['hash|random|rand\\s*\\(|随机', 12]]) },
@@ -246,6 +246,14 @@ function volumetricMarkedNegative(text: string): boolean {
   ].some((pattern) => pattern.test(text));
 }
 
+function proceduralNoiseMarkedNegative(text: string): boolean {
+  return [
+    /(?:不是|并非|非|不归入|不属于|不应归入|不要归入|not)[^。；\n]{0,50}(?:procedural noise|value noise|perlin noise|simplex noise|程序噪声|噪声纹理)/i,
+    /(?:procedural noise|value noise|perlin noise|simplex noise|程序噪声|噪声纹理)[^。；\n]{0,80}(?:不是|并非|非|不归入|不属于|不应归入|不要归入|not|误判)/i,
+    /(?:path tracing|路径追踪|Monte Carlo|蒙特卡洛)[^。；\n]{0,80}(?:采样)?噪声[^。；\n]{0,80}(?:不是|并非|非)[^。；\n]{0,40}(?:procedural noise|程序噪声|value noise|Perlin noise)/i,
+  ].some((pattern) => pattern.test(text));
+}
+
 function fluidMarkedNegative(text: string): boolean {
   return [
     /(?:不是|并非|不归入|不属于|不应归入|不要归入|not)\s*(?:fluid|流体)(?:模拟|材质|案例|shader)?/i,
@@ -342,6 +350,13 @@ function scoreRule(rule: Rule, record: KnowledgeRecord, haystack: string, includ
     return { path: rule.path, score: 0, matched_terms: [] };
   }
   if (
+    rule.path === 'technique.procedural-signal.noise'
+    && !(record.topics ?? []).includes('procedural-noise')
+    && proceduralNoiseMarkedNegative(haystack)
+  ) {
+    return { path: rule.path, score: 0, matched_terms: [] };
+  }
+  if (
     rule.path === 'technique.state-simulation.feedback-buffer'
     && !(record.topics ?? []).includes('multi-pass-feedback')
     && feedbackMarkedNegative(haystack)
@@ -420,8 +435,8 @@ function runtimePaths(record: KnowledgeRecord, haystack: string): string[] {
   if (preview === 'missing-media') paths.add('technique.runtime.missing-media');
   if (/preview.*(?:issue|failed)|local_preview_issue|code_preview_failed|黑屏|白屏|预览异常/i.test(haystack)) paths.add('technique.runtime.preview-issue');
 
-  const externalInputTypes = Object.keys(inputTypes).filter((type) => type !== 'buffer');
-  if (externalInputTypes.length > 0) paths.add('technique.runtime.external-media');
+  const externalMediaTypes = ['texture', 'cubemap', 'volume', 'video', 'music', 'musicstream', 'mic', 'webcam'];
+  if (externalMediaTypes.some((type) => (inputTypes[type] ?? 0) > 0)) paths.add('technique.runtime.external-media');
   if (hasActiveAudioInput(record, haystack)) {
     paths.add('technique.runtime.audio-dependent');
   }

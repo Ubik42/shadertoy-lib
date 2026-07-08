@@ -414,7 +414,7 @@ map(p) 先保存原始位置 r，再把空间做反演 p = -4.0*p/dot(p,p)，这
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：5 / 封顶，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_code_preview_failed）
-- 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、体素_网格遍历、纹理采样、Value_Perlin_Simplex 噪声、体积渲染
+- 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input texture 1，volume 1；预览 完整可预览
 
 **为什么读它**

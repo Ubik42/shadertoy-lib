@@ -1,42 +1,42 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T10:14:24.419Z",
+  "generated_at": "2026-07-08T10:23:14.392Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
   "counts": {
     "primary_visual": {
       "visual": 1000,
-      "visual.abstract-pattern": 113,
+      "visual.abstract-pattern": 109,
       "visual.abstract-pattern.fractal": 25,
-      "visual.abstract-pattern.geometry-array": 51,
+      "visual.abstract-pattern.geometry-array": 48,
       "visual.abstract-pattern.glow-neon-abstract": 5,
       "visual.abstract-pattern.kaleidoscope-mirror": 6,
-      "visual.abstract-pattern.noise-texture": 10,
+      "visual.abstract-pattern.noise-texture": 9,
       "visual.abstract-pattern.tiling-voronoi": 16,
-      "visual.cosmic-sci-fi": 152,
+      "visual.cosmic-sci-fi": 144,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 91,
-      "visual.cosmic-sci-fi.nebula": 25,
-      "visual.cosmic-sci-fi.planet-moon": 23,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 86,
+      "visual.cosmic-sci-fi.nebula": 24,
+      "visual.cosmic-sci-fi.planet-moon": 21,
       "visual.cosmic-sci-fi.stars-galaxy": 10,
-      "visual.material-object": 224,
+      "visual.material-object": 267,
       "visual.material-object.architecture-city-interior": 82,
-      "visual.material-object.glass-crystal-gem": 50,
-      "visual.material-object.liquid-slime-gel": 6,
-      "visual.material-object.mechanical-device": 51,
-      "visual.material-object.metal-pbr": 21,
-      "visual.material-object.wax-skin-sss": 14,
-      "visual.nature": 171,
-      "visual.nature.sky-atmosphere": 38,
+      "visual.material-object.glass-crystal-gem": 38,
+      "visual.material-object.liquid-slime-gel": 37,
+      "visual.material-object.mechanical-device": 50,
+      "visual.material-object.metal-pbr": 49,
+      "visual.material-object.wax-skin-sss": 11,
+      "visual.nature": 160,
+      "visual.nature.sky-atmosphere": 34,
       "visual.nature.sky-atmosphere.aurora": 1,
-      "visual.nature.sky-atmosphere.cloud-sea": 28,
-      "visual.nature.sky-atmosphere.fog-mist": 8,
+      "visual.nature.sky-atmosphere.cloud-sea": 26,
+      "visual.nature.sky-atmosphere.fog-mist": 6,
       "visual.nature.sky-atmosphere.sunset": 1,
-      "visual.nature.terrain": 88,
+      "visual.nature.terrain": 81,
       "visual.nature.terrain.cave-rock-wall": 1,
       "visual.nature.terrain.desert-wasteland": 1,
-      "visual.nature.terrain.mountain-canyon": 78,
+      "visual.nature.terrain.mountain-canyon": 71,
       "visual.nature.terrain.snow-ice": 8,
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
@@ -44,34 +44,34 @@
       "visual.nature.water": 43,
       "visual.nature.water.ocean-sea": 35,
       "visual.nature.water.river-lake": 8,
-      "visual.organic-character": 101,
-      "visual.organic-character.cell-biological": 77,
-      "visual.organic-character.creature-animal": 8,
-      "visual.organic-character.human-face": 5,
-      "visual.organic-character.skeleton-motion": 11,
-      "visual.postprocess-media": 125,
+      "visual.organic-character": 90,
+      "visual.organic-character.cell-biological": 70,
+      "visual.organic-character.creature-animal": 7,
+      "visual.organic-character.human-face": 4,
+      "visual.organic-character.skeleton-motion": 9,
+      "visual.postprocess-media": 120,
       "visual.postprocess-media.bloom-glow": 12,
-      "visual.postprocess-media.blur-dof-bokeh": 31,
+      "visual.postprocess-media.blur-dof-bokeh": 30,
       "visual.postprocess-media.color-tonemapping": 6,
       "visual.postprocess-media.crt-vhs-glitch": 4,
       "visual.postprocess-media.pixel-ascii-lofi": 17,
-      "visual.postprocess-media.watercolor-sketch-stylization": 55,
-      "visual.ui-game-education": 114,
-      "visual.ui-game-education.font-text": 19,
-      "visual.ui-game-education.game": 59,
+      "visual.postprocess-media.watercolor-sketch-stylization": 51,
+      "visual.ui-game-education": 110,
+      "visual.ui-game-education.font-text": 18,
+      "visual.ui-game-education.game": 58,
       "visual.ui-game-education.icon-interface": 5,
       "visual.ui-game-education.interaction-demo": 1,
-      "visual.ui-game-education.tutorial-reference": 30
+      "visual.ui-game-education.tutorial-reference": 28
     },
     "all_paths": {
-      "technique": 9499,
-      "technique.geometry": 1346,
+      "technique": 9470,
+      "technique.geometry": 1344,
       "technique.geometry.analytic-intersection": 168,
       "technique.geometry.curve-segment": 179,
       "technique.geometry.heightfield": 105,
       "technique.geometry.sdf-raymarching": 768,
       "technique.geometry.two-d-sdf": 69,
-      "technique.geometry.voxel-grid": 57,
+      "technique.geometry.voxel-grid": 55,
       "technique.media-input": 1121,
       "technique.media-input.cubemap": 101,
       "technique.media-input.keyboard": 95,
@@ -81,31 +81,31 @@
       "technique.media-input.sound-pass": 53,
       "technique.media-input.texture-sampling": 430,
       "technique.media-input.video": 105,
-      "technique.postprocess": 895,
+      "technique.postprocess": 894,
       "technique.postprocess.antialiasing": 189,
-      "technique.postprocess.bloom-glow": 219,
+      "technique.postprocess.bloom-glow": 218,
       "technique.postprocess.blur-gaussian-bokeh": 141,
       "technique.postprocess.chromatic-rgb-shift": 64,
       "technique.postprocess.crt-glitch-scanline": 39,
       "technique.postprocess.tonemapping": 243,
-      "technique.procedural-signal": 1499,
+      "technique.procedural-signal": 1497,
       "technique.procedural-signal.domain-warp": 51,
-      "technique.procedural-signal.fbm": 208,
+      "technique.procedural-signal.fbm": 207,
       "technique.procedural-signal.fractal-folding": 205,
-      "technique.procedural-signal.hash-random": 403,
-      "technique.procedural-signal.noise": 559,
+      "technique.procedural-signal.hash-random": 404,
+      "technique.procedural-signal.noise": 557,
       "technique.procedural-signal.voronoi-cellular": 73,
       "technique.rendering-material": 1671,
-      "technique.rendering-material.normal-shadow-ao": 603,
+      "technique.rendering-material.normal-shadow-ao": 604,
       "technique.rendering-material.path-tracing": 89,
       "technique.rendering-material.pbr-brdf": 82,
       "technique.rendering-material.reflection-refraction-fresnel": 383,
       "technique.rendering-material.subsurface-scattering": 63,
-      "technique.rendering-material.volumetric-rendering": 451,
-      "technique.runtime": 2008,
+      "technique.rendering-material.volumetric-rendering": 450,
+      "technique.runtime": 1984,
       "technique.runtime.audio-dependent": 102,
       "technique.runtime.complete-preview": 914,
-      "technique.runtime.external-media": 517,
+      "technique.runtime.external-media": 493,
       "technique.runtime.keyboard-mouse": 323,
       "technique.runtime.permission-input": 1,
       "technique.runtime.preview-issue": 50,
@@ -120,36 +120,36 @@
       "technique.state-simulation.reaction-diffusion": 13,
       "technique.state-simulation.temporal-accumulation": 108,
       "visual": 1000,
-      "visual.abstract-pattern": 113,
+      "visual.abstract-pattern": 109,
       "visual.abstract-pattern.fractal": 25,
-      "visual.abstract-pattern.geometry-array": 51,
+      "visual.abstract-pattern.geometry-array": 48,
       "visual.abstract-pattern.glow-neon-abstract": 5,
       "visual.abstract-pattern.kaleidoscope-mirror": 6,
-      "visual.abstract-pattern.noise-texture": 10,
+      "visual.abstract-pattern.noise-texture": 9,
       "visual.abstract-pattern.tiling-voronoi": 16,
-      "visual.cosmic-sci-fi": 152,
+      "visual.cosmic-sci-fi": 144,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
-      "visual.cosmic-sci-fi.energy-laser-plasma": 91,
-      "visual.cosmic-sci-fi.nebula": 25,
-      "visual.cosmic-sci-fi.planet-moon": 23,
+      "visual.cosmic-sci-fi.energy-laser-plasma": 86,
+      "visual.cosmic-sci-fi.nebula": 24,
+      "visual.cosmic-sci-fi.planet-moon": 21,
       "visual.cosmic-sci-fi.stars-galaxy": 10,
-      "visual.material-object": 224,
+      "visual.material-object": 267,
       "visual.material-object.architecture-city-interior": 82,
-      "visual.material-object.glass-crystal-gem": 50,
-      "visual.material-object.liquid-slime-gel": 6,
-      "visual.material-object.mechanical-device": 51,
-      "visual.material-object.metal-pbr": 21,
-      "visual.material-object.wax-skin-sss": 14,
-      "visual.nature": 171,
-      "visual.nature.sky-atmosphere": 38,
+      "visual.material-object.glass-crystal-gem": 38,
+      "visual.material-object.liquid-slime-gel": 37,
+      "visual.material-object.mechanical-device": 50,
+      "visual.material-object.metal-pbr": 49,
+      "visual.material-object.wax-skin-sss": 11,
+      "visual.nature": 160,
+      "visual.nature.sky-atmosphere": 34,
       "visual.nature.sky-atmosphere.aurora": 1,
-      "visual.nature.sky-atmosphere.cloud-sea": 28,
-      "visual.nature.sky-atmosphere.fog-mist": 8,
+      "visual.nature.sky-atmosphere.cloud-sea": 26,
+      "visual.nature.sky-atmosphere.fog-mist": 6,
       "visual.nature.sky-atmosphere.sunset": 1,
-      "visual.nature.terrain": 88,
+      "visual.nature.terrain": 81,
       "visual.nature.terrain.cave-rock-wall": 1,
       "visual.nature.terrain.desert-wasteland": 1,
-      "visual.nature.terrain.mountain-canyon": 78,
+      "visual.nature.terrain.mountain-canyon": 71,
       "visual.nature.terrain.snow-ice": 8,
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
@@ -157,24 +157,24 @@
       "visual.nature.water": 43,
       "visual.nature.water.ocean-sea": 35,
       "visual.nature.water.river-lake": 8,
-      "visual.organic-character": 101,
-      "visual.organic-character.cell-biological": 77,
-      "visual.organic-character.creature-animal": 8,
-      "visual.organic-character.human-face": 5,
-      "visual.organic-character.skeleton-motion": 11,
-      "visual.postprocess-media": 125,
+      "visual.organic-character": 90,
+      "visual.organic-character.cell-biological": 70,
+      "visual.organic-character.creature-animal": 7,
+      "visual.organic-character.human-face": 4,
+      "visual.organic-character.skeleton-motion": 9,
+      "visual.postprocess-media": 120,
       "visual.postprocess-media.bloom-glow": 12,
-      "visual.postprocess-media.blur-dof-bokeh": 31,
+      "visual.postprocess-media.blur-dof-bokeh": 30,
       "visual.postprocess-media.color-tonemapping": 6,
       "visual.postprocess-media.crt-vhs-glitch": 4,
       "visual.postprocess-media.pixel-ascii-lofi": 17,
-      "visual.postprocess-media.watercolor-sketch-stylization": 55,
-      "visual.ui-game-education": 114,
-      "visual.ui-game-education.font-text": 19,
-      "visual.ui-game-education.game": 59,
+      "visual.postprocess-media.watercolor-sketch-stylization": 51,
+      "visual.ui-game-education": 110,
+      "visual.ui-game-education.font-text": 18,
+      "visual.ui-game-education.game": 58,
       "visual.ui-game-education.icon-interface": 5,
       "visual.ui-game-education.interaction-demo": 1,
-      "visual.ui-game-education.tutorial-reference": 30
+      "visual.ui-game-education.tutorial-reference": 28
     }
   },
   "records": [
@@ -1065,8 +1065,8 @@
       "sequence": 11,
       "source_url": "https://www.shadertoy.com/view/4dcGW2",
       "document_path": "curation/deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.media-input.mouse",
         "technique.media-input.texture-sampling",
@@ -1114,13 +1114,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.reaction-diffusion",
-        "visual.organic-character.cell-biological"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 56,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "reactiondiffusion|反应扩散",
@@ -2140,8 +2140,8 @@
       "sequence": 23,
       "source_url": "https://www.shadertoy.com/view/llK3Dy",
       "document_path": "curation/deep-generated/shaders/llK3Dy-Rhodium_liquid_carbon.md",
-      "primary_visual_path": "visual.material-object.mechanical-device",
-      "primary_visual_label_path": "主分类/材质与物体/机械_齿轮_装置",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.two-d-sdf",
@@ -2180,13 +2180,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.mechanical-device"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 44,
+        "visual_score": 56,
         "matched_terms": [
-          "机械|齿轮|活塞|装置|电视|显示器|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
@@ -2441,11 +2441,11 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.liquid-slime-gel"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 56,
         "matched_terms": [
-          "液体|黏液|凝胶|slime|gel|liquid",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
@@ -3077,8 +3077,8 @@
       "sequence": 33,
       "source_url": "https://www.shadertoy.com/view/MsGSRd",
       "document_path": "curation/deep-generated/shaders/MsGSRd-spilled.md",
-      "primary_visual_path": "visual.material-object.glass-crystal-gem",
-      "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.media-input.keyboard",
@@ -3126,13 +3126,13 @@
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
-        "visual.material-object.glass-crystal-gem"
+        "visual.material-object.liquid-slime-gel"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 56,
         "matched_terms": [
-          "玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -3278,8 +3278,8 @@
       "sequence": 35,
       "source_url": "https://www.shadertoy.com/view/WtfyDj",
       "document_path": "curation/deep-generated/shaders/WtfyDj-Paint_streams.md",
-      "primary_visual_path": "visual.postprocess-media.watercolor-sketch-stylization",
-      "primary_visual_label_path": "主分类/图像后处理/水彩_素描_风格化",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.media-input.mouse",
@@ -3324,13 +3324,13 @@
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "technique.state-simulation.reaction-diffusion",
-        "visual.postprocess-media.watercolor-sketch-stylization"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 46,
+        "visual_score": 56,
         "matched_terms": [
-          "视频输入后处理|手绘|素描|线稿|方格纸|铅笔|炭笔|水彩|风格化|watercolor|sketch|stylization|paint|ink|drawing|drawings",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "reactiondiffusion|反应扩散",
@@ -3378,8 +3378,8 @@
       "sequence": 36,
       "source_url": "https://www.shadertoy.com/view/4sSfzK",
       "document_path": "curation/deep-generated/shaders/4sSfzK-_SH17C_Physically_Based_Shading.md",
-      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -3430,13 +3430,13 @@
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.ui-game-education.tutorial-reference"
+        "visual.material-object.metal-pbr"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 38,
         "matched_terms": [
-          "教程|课件|技法图鉴|函数(图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -4753,8 +4753,8 @@
       "sequence": 51,
       "source_url": "https://www.shadertoy.com/view/lllBDM",
       "document_path": "curation/deep-generated/shaders/lllBDM-Goo.md",
-      "primary_visual_path": "visual.material-object.wax-skin-sss",
-      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.chromatic-rgb-shift",
@@ -4802,13 +4802,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.wax-skin-sss"
+        "visual.material-object.liquid-slime-gel"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 56,
         "matched_terms": [
-          "蜡质|皮肤|次表面|skin|wax",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "RGB shift|chromatic|色散|色差",
@@ -5029,7 +5029,6 @@
         "technique.media-input.keyboard",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -5042,7 +5041,6 @@
         "技术实现/音视频与输入/键盘",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
@@ -5055,7 +5053,6 @@
         "technique.media-input.keyboard",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -6268,11 +6265,11 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 38,
         "matched_terms": [
-          "金属|金属感|metal|metallic|gold|silver",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -7057,8 +7054,8 @@
       "sequence": 76,
       "source_url": "https://www.shadertoy.com/view/fljBWc",
       "document_path": "curation/deep-generated/shaders/fljBWc-Liquid_Toy.md",
-      "primary_visual_path": "visual.postprocess-media.watercolor-sketch-stylization",
-      "primary_visual_label_path": "主分类/图像后处理/水彩_素描_风格化",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.media-input.mouse",
@@ -7066,7 +7063,6 @@
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
-        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
@@ -7083,7 +7079,6 @@
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
@@ -7100,7 +7095,6 @@
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
-        "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
@@ -7109,42 +7103,37 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.postprocess-media.watercolor-sketch-stylization"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 46,
+        "visual_score": 56,
         "matched_terms": [
-          "视频输入后处理|手绘|素描|线稿|方格纸|铅笔|炭笔|水彩|风格化|watercolor|sketch|stylization|paint|ink|drawing|drawings",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
+          "input:texture",
+          "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
           "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
-          "topic:volumetric-clouds",
-          "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
-          "input:texture",
-          "topic:texture-media",
-          "noise|simplex|perlin|value noise|噪声"
+          "noise|simplex|perlin|value noise|噪声",
+          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
+          "topic:lighting-materials"
         ],
         "topics": [
           "shader-fundamentals",
           "procedural-noise",
-          "volumetric-clouds",
-          "water-terrain-nature",
           "lighting-materials",
-          "postprocessing",
           "multi-pass-feedback",
           "simulation-fluid",
-          "space-energy",
           "interaction-game-ui",
-          "texture-media",
-          "visual-composition"
+          "texture-media"
         ],
         "shadertoy_tags": [
           "abstract",
@@ -7166,7 +7155,7 @@
           "volume": 1
         },
         "preview_capability": "complete",
-        "deep_status": "reviewed_visual_and_code_fake_liquid_heightmap"
+        "deep_status": "reviewed_visual_and_code_fake_liquid_heightmap_volume_noise"
       }
     },
     {
@@ -8793,11 +8782,11 @@
         "technique.runtime.external-media",
         "visual.material-object.liquid-slime-gel"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 56,
         "matched_terms": [
-          "液体|黏液|凝胶|slime|gel|liquid",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "domain warp|warping|warp|域扭曲",
           "topic:procedural-noise",
           "fbm|多层噪声|octave",
@@ -9251,8 +9240,8 @@
       "sequence": 99,
       "source_url": "https://www.shadertoy.com/view/4sK3RD",
       "document_path": "curation/deep-generated/shaders/4sK3RD-Rock-Paper-Scissor-4D.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.media-input.mouse",
         "technique.media-input.texture-sampling",
@@ -9294,13 +9283,13 @@
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.reaction-diffusion",
-        "visual.organic-character.cell-biological"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 56,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "reactiondiffusion|反应扩散",
@@ -10133,11 +10122,11 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.liquid-slime-gel"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 56,
         "matched_terms": [
-          "液体|黏液|凝胶|slime|gel|liquid",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -10582,8 +10571,8 @@
       "sequence": 114,
       "source_url": "https://www.shadertoy.com/view/4ttGDH",
       "document_path": "curation/deep-generated/shaders/4ttGDH-Abstract_Glassy_Field.md",
-      "primary_visual_path": "visual.material-object.glass-crystal-gem",
-      "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -10622,13 +10611,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.fluid",
-        "visual.material-object.glass-crystal-gem"
+        "visual.material-object.liquid-slime-gel"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 56,
         "matched_terms": [
-          "玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
           "topic:path-tracing",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
@@ -11209,11 +11198,11 @@
         "technique.runtime.keyboard-mouse",
         "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 38,
         "matched_terms": [
-          "金属|金属感|metal|metallic|gold|silver",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -12722,7 +12711,6 @@
         "technique.media-input.video",
         "technique.postprocess.crt-glitch-scanline",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -12734,7 +12722,6 @@
         "技术实现/音视频与输入/视频输入",
         "技术实现/后处理/CRT_Glitch_扫描线",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
@@ -12746,7 +12733,6 @@
         "technique.media-input.video",
         "technique.postprocess.crt-glitch-scanline",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -13190,7 +13176,6 @@
         "technique.media-input.mouse",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.preview-issue",
         "technique.runtime.visual-only",
@@ -13203,7 +13188,6 @@
         "技术实现/音视频与输入/鼠标",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查",
         "技术实现/运行能力/仅视觉预览",
@@ -13216,7 +13200,6 @@
         "technique.media-input.mouse",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.preview-issue",
         "technique.runtime.visual-only",
@@ -17406,8 +17389,8 @@
       "sequence": 189,
       "source_url": "https://www.shadertoy.com/view/DtjSWh",
       "document_path": "curation/deep-generated/shaders/DtjSWh-Refractive_Polyhedron.md",
-      "primary_visual_path": "visual.material-object.glass-crystal-gem",
-      "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -17452,13 +17435,13 @@
         "technique.runtime.preview-issue",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.glass-crystal-gem"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
-          "玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -18249,7 +18232,6 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -18263,7 +18245,6 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
@@ -18277,7 +18258,6 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -18709,11 +18689,11 @@
         "technique.state-simulation.reaction-diffusion",
         "visual.material-object.liquid-slime-gel"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 56,
         "matched_terms": [
-          "液体|黏液|凝胶|slime|gel|liquid",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -19291,11 +19271,11 @@
         "technique.state-simulation.feedback-buffer",
         "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 38,
         "matched_terms": [
-          "金属|金属感|metal|metallic|gold|silver",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "domain warp|warping|warp|域扭曲",
           "topic:procedural-noise",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -19485,8 +19465,8 @@
       "sequence": 212,
       "source_url": "https://www.shadertoy.com/view/XtdGR7",
       "document_path": "curation/deep-generated/shaders/XtdGR7-_SH16B_WIP_Warp_Tunnel.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.nebula",
-      "primary_visual_label_path": "主分类/宇宙与科幻/星云",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -19534,13 +19514,13 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.cosmic-sci-fi.nebula"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.85,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 28,
+        "visual_score": 38,
         "matched_terms": [
-          "星云|nebula",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "sound pass|mainSound|合成声音",
@@ -19957,8 +19937,8 @@
       "sequence": 217,
       "source_url": "https://www.shadertoy.com/view/cljGR3",
       "document_path": "curation/deep-generated/shaders/cljGR3-Power_Chainsaw_Man_.md",
-      "primary_visual_path": "visual.postprocess-media.watercolor-sketch-stylization",
-      "primary_visual_label_path": "主分类/图像后处理/水彩_素描_风格化",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -19997,13 +19977,13 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.postprocess-media.watercolor-sketch-stylization"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 46,
+        "visual_score": 56,
         "matched_terms": [
-          "视频输入后处理|手绘|素描|线稿|方格纸|铅笔|炭笔|水彩|风格化|watercolor|sketch|stylization|paint|ink|drawing|drawings",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "fbm|多层噪声|octave",
@@ -21849,8 +21829,8 @@
       "sequence": 239,
       "source_url": "https://www.shadertoy.com/view/WtSBzh",
       "document_path": "curation/deep-generated/shaders/WtSBzh-prism_liquid.md",
-      "primary_visual_path": "visual.material-object.glass-crystal-gem",
-      "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.sound-pass",
@@ -21889,13 +21869,13 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.glass-crystal-gem"
+        "visual.material-object.liquid-slime-gel"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 56,
         "matched_terms": [
-          "玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "buffer [a-d]|multipass|多 pass",
@@ -21953,7 +21933,6 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -21969,7 +21948,6 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
@@ -21985,7 +21963,6 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -22382,7 +22359,6 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.particles"
@@ -22395,7 +22371,6 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/粒子系统"
@@ -22408,7 +22383,6 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.particles",
@@ -23083,7 +23057,6 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.reflection-refraction-fresnel",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.multi-pass"
@@ -23097,7 +23070,6 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/渲染与材质/反射_折射_Fresnel",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/多 Pass 管线"
@@ -23111,7 +23083,6 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.reflection-refraction-fresnel",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.multi-pass",
@@ -24077,8 +24048,8 @@
       "sequence": 264,
       "source_url": "https://www.shadertoy.com/view/MlVfDR",
       "document_path": "curation/deep-generated/shaders/MlVfDR-Fluid_Mosaic.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.media-input.mouse",
@@ -24123,13 +24094,13 @@
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
-        "visual.organic-character.cell-biological"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 56,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "buffer [a-d]|multipass|多 pass",
@@ -24836,8 +24807,8 @@
       "sequence": 272,
       "source_url": "https://www.shadertoy.com/view/XltGRX",
       "document_path": "curation/deep-generated/shaders/XltGRX-Frozen_Barrens.md",
-      "primary_visual_path": "visual.nature.terrain.mountain-canyon",
-      "primary_visual_label_path": "主分类/自然与环境/地形/山脉_峡谷",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -24888,13 +24859,13 @@
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.multi-pass",
-        "visual.nature.terrain.mountain-canyon"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 32,
+        "visual_score": 38,
         "matched_terms": [
-          "体素地形|voxel terrain|程序地形|地形|山脉|山地|峡谷|岩壁|mountain|canyon|gorge|valley|rocky|terrain",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
@@ -25355,8 +25326,8 @@
       "sequence": 277,
       "source_url": "https://www.shadertoy.com/view/NdS3zK",
       "document_path": "curation/deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md",
-      "primary_visual_path": "visual.organic-character.skeleton-motion",
-      "primary_visual_label_path": "主分类/生物与角色/骨骼_动作_程序角色",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -25410,13 +25381,13 @@
         "technique.runtime.preview-issue",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.organic-character.skeleton-motion"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
-          "骨骼|动作|舞蹈|mocap|skeleton|bone|animation|humanimation|dance",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -25484,8 +25455,8 @@
       "sequence": 278,
       "source_url": "https://www.shadertoy.com/view/mds3DX",
       "document_path": "curation/deep-generated/shaders/mds3DX-generative_art_deco_4.md",
-      "primary_visual_path": "visual.material-object.glass-crystal-gem",
-      "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -25506,13 +25477,13 @@
         "technique.postprocess.blur-gaussian-bokeh",
         "technique.postprocess.chromatic-rgb-shift",
         "technique.runtime.complete-preview",
-        "visual.material-object.glass-crystal-gem"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
-          "玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
           "topic:postprocessing",
           "RGB shift|chromatic|色散|色差",
@@ -26950,7 +26921,6 @@
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
         "technique.procedural-signal.hash-random",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only"
       ],
@@ -26958,7 +26928,6 @@
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
         "技术实现/程序信号/Hash_随机",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览"
       ],
@@ -26966,7 +26935,6 @@
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
         "technique.procedural-signal.hash-random",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "visual.cosmic-sci-fi.energy-laser-plasma"
@@ -28881,8 +28849,8 @@
       "sequence": 316,
       "source_url": "https://www.shadertoy.com/view/XlKSDR",
       "document_path": "curation/deep-generated/shaders/XlKSDR-Physically-based_SDF.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.fog-mist",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/雾_烟霾",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -28912,13 +28880,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.nature.sky-atmosphere.fog-mist"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.68,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 16,
+        "visual_score": 38,
         "matched_terms": [
-          "雾|烟霾|薄雾|fog|mist|haze|smoke",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
           "topic:lighting-materials",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -29436,11 +29404,11 @@
         "technique.runtime.complete-preview",
         "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 38,
         "matched_terms": [
-          "金属|金属感|metal|metallic|gold|silver",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -30144,7 +30112,6 @@
       "primary_visual_label_path": "主分类/生物与角色/骨骼_动作_程序角色",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.geometry.voxel-grid",
         "technique.media-input.texture-sampling",
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
@@ -30155,7 +30122,6 @@
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/几何生成/体素_网格遍历",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
@@ -30166,7 +30132,6 @@
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.geometry.voxel-grid",
         "technique.media-input.texture-sampling",
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
@@ -30188,8 +30153,7 @@
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "noise|simplex|perlin|value noise|噪声",
-          "topic:procedural-noise",
-          "voxel|DDA|grid traversal|体素|网格遍历"
+          "topic:procedural-noise"
         ],
         "topics": [
           "raymarching-sdf",
@@ -30929,11 +30893,11 @@
         "technique.runtime.complete-preview",
         "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 38,
         "matched_terms": [
-          "金属|金属感|metal|metallic|gold|silver",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -31064,11 +31028,11 @@
         "technique.runtime.external-media",
         "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 38,
         "matched_terms": [
-          "金属|金属感|metal|metallic|gold|silver",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "cubemap|环境贴图",
           "input:cubemap",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -31533,8 +31497,8 @@
       "sequence": 348,
       "source_url": "https://www.shadertoy.com/view/Wt2BR1",
       "document_path": "curation/deep-generated/shaders/Wt2BR1-Emergence_of_life.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.media-input.cubemap",
@@ -31582,13 +31546,13 @@
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
         "technique.state-simulation.reaction-diffusion",
-        "visual.organic-character.cell-biological"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 56,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -34031,11 +33995,11 @@
         "technique.runtime.external-media",
         "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 38,
         "matched_terms": [
-          "金属|金属感|metal|metallic|gold|silver",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -34204,7 +34168,6 @@
         "technique.media-input.mouse",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.voronoi-cellular",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -34218,7 +34181,6 @@
         "技术实现/音视频与输入/鼠标",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Voronoi_Cellular",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
@@ -34232,7 +34194,6 @@
         "technique.media-input.mouse",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.voronoi-cellular",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -34302,8 +34263,8 @@
       "sequence": 380,
       "source_url": "https://www.shadertoy.com/view/3lyXDm",
       "document_path": "curation/deep-generated/shaders/3lyXDm-_TWITCH_Mandelbox_Sweeper.md",
-      "primary_visual_path": "visual.nature.terrain.mountain-canyon",
-      "primary_visual_label_path": "主分类/自然与环境/地形/山脉_峡谷",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.bloom-glow",
@@ -34327,13 +34288,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.state-simulation.particles",
-        "visual.nature.terrain.mountain-canyon"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 32,
+        "visual_score": 38,
         "matched_terms": [
-          "体素地形|voxel terrain|程序地形|地形|山脉|山地|峡谷|岩壁|mountain|canyon|gorge|valley|rocky|terrain",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "bloom|glow|辉光|光晕",
@@ -35228,11 +35189,11 @@
         "technique.runtime.external-media",
         "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 38,
         "matched_terms": [
-          "金属|金属感|metal|metallic|gold|silver",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -36231,11 +36192,11 @@
         "technique.state-simulation.fluid",
         "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 38,
         "matched_terms": [
-          "金属|金属感|metal|metallic|gold|silver",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "domain warp|warping|warp|域扭曲",
           "topic:procedural-noise",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
@@ -36475,8 +36436,8 @@
       "sequence": 406,
       "source_url": "https://www.shadertoy.com/view/WtdXR8",
       "document_path": "curation/deep-generated/shaders/WtdXR8-glowingMarblingBlack.md",
-      "primary_visual_path": "visual.material-object.metal-pbr",
-      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.postprocess.antialiasing",
         "technique.postprocess.bloom-glow",
@@ -36509,13 +36470,13 @@
         "technique.procedural-signal.voronoi-cellular",
         "technique.runtime.complete-preview",
         "technique.state-simulation.feedback-buffer",
-        "visual.material-object.metal-pbr"
+        "visual.material-object.liquid-slime-gel"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 56,
         "matched_terms": [
-          "金属|金属感|metal|metallic|gold|silver",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "domain warp|warping|warp|域扭曲",
           "topic:procedural-noise",
           "fbm|多层噪声|octave",
@@ -37819,8 +37780,8 @@
       "sequence": 422,
       "source_url": "https://www.shadertoy.com/view/wljSz1",
       "document_path": "curation/deep-generated/shaders/wljSz1-Subsurface_lattice.md",
-      "primary_visual_path": "visual.material-object.wax-skin-sss",
-      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -37868,13 +37829,13 @@
         "technique.runtime.external-media",
         "technique.runtime.preview-issue",
         "technique.runtime.volume-resource",
-        "visual.material-object.wax-skin-sss"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
-          "蜡质|皮肤|次表面|skin|wax",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
@@ -39207,8 +39168,8 @@
       "sequence": 438,
       "source_url": "https://www.shadertoy.com/view/tl3GW2",
       "document_path": "curation/deep-generated/shaders/tl3GW2-Portal_1.md",
-      "primary_visual_path": "visual.nature.terrain.mountain-canyon",
-      "primary_visual_label_path": "主分类/自然与环境/地形/山脉_峡谷",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -39238,13 +39199,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.multi-pass",
-        "visual.nature.terrain.mountain-canyon"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 32,
+        "visual_score": 38,
         "matched_terms": [
-          "体素地形|voxel terrain|程序地形|地形|山脉|山地|峡谷|岩壁|mountain|canyon|gorge|valley|rocky|terrain",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -39744,11 +39705,11 @@
         "technique.runtime.external-media",
         "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 38,
         "matched_terms": [
-          "金属|金属感|metal|metallic|gold|silver",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -39926,11 +39887,11 @@
         "technique.runtime.complete-preview",
         "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 38,
         "matched_terms": [
-          "金属|金属感|metal|metallic|gold|silver",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -40102,7 +40063,6 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.procedural-signal.voronoi-cellular",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only"
       ],
@@ -40114,7 +40074,6 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/程序信号/Voronoi_Cellular",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览"
       ],
@@ -40126,7 +40085,6 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.procedural-signal.voronoi-cellular",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "visual.organic-character.cell-biological"
@@ -40656,8 +40614,8 @@
       "sequence": 454,
       "source_url": "https://www.shadertoy.com/view/3tfcRS",
       "document_path": "curation/deep-generated/shaders/3tfcRS-Liquid_in_glass.md",
-      "primary_visual_path": "visual.material-object.glass-crystal-gem",
-      "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -40699,13 +40657,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.material-object.glass-crystal-gem"
+        "visual.material-object.liquid-slime-gel"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 56,
         "matched_terms": [
-          "玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -42637,8 +42595,8 @@
       "sequence": 476,
       "source_url": "https://www.shadertoy.com/view/XdcfDf",
       "document_path": "curation/deep-generated/shaders/XdcfDf-Underground_Passageway.md",
-      "primary_visual_path": "visual.nature.terrain.mountain-canyon",
-      "primary_visual_label_path": "主分类/自然与环境/地形/山脉_峡谷",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -42665,13 +42623,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.multi-pass",
-        "visual.nature.terrain.mountain-canyon"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 32,
+        "visual_score": 38,
         "matched_terms": [
-          "体素地形|voxel terrain|程序地形|地形|山脉|山地|峡谷|岩壁|mountain|canyon|gorge|valley|rocky|terrain",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -42718,8 +42676,8 @@
       "sequence": 477,
       "source_url": "https://www.shadertoy.com/view/MsXfz4",
       "document_path": "curation/deep-generated/shaders/MsXfz4-Path_Tracer_MIS_progressive_.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -42770,13 +42728,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.abstract-pattern.geometry-array"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.45,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 0,
+        "visual_score": 38,
         "matched_terms": [
-          "fallback:default-visual",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -44490,7 +44448,6 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.preview-issue",
         "technique.runtime.visual-only",
@@ -44507,7 +44464,6 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查",
         "技术实现/运行能力/仅视觉预览",
@@ -44524,7 +44480,6 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.preview-issue",
         "technique.runtime.visual-only",
@@ -48110,8 +48065,8 @@
       "sequence": 541,
       "source_url": "https://www.shadertoy.com/view/cl23Wt",
       "document_path": "curation/deep-generated/shaders/cl23Wt-Curling_Smoke.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.cloud-sea",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/云层_云海",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.media-input.texture-sampling",
         "technique.procedural-signal.fbm",
@@ -48147,13 +48102,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.nature.sky-atmosphere.cloud-sea"
+        "visual.material-object.liquid-slime-gel"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 56,
         "matched_terms": [
-          "云层|云海|云雾|cloud|clouds|cloudy",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -48274,8 +48229,8 @@
       "sequence": 543,
       "source_url": "https://www.shadertoy.com/view/XXtBRr",
       "document_path": "curation/deep-generated/shaders/XXtBRr-Balatro_Background_Shaders.md",
-      "primary_visual_path": "visual.ui-game-education.game",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/小游戏",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview"
@@ -48287,13 +48242,13 @@
       "all_paths": [
         "technique.procedural-signal.noise",
         "technique.runtime.complete-preview",
-        "visual.ui-game-education.game"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 50,
+        "visual_score": 56,
         "matched_terms": [
-          "Quake|第一人称|FPS|HUD|gameplay|小游戏|游戏|game|pacman|battle|chess|pong",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "noise|simplex|perlin|value noise|噪声"
         ],
         "topics": [
@@ -48497,8 +48452,8 @@
       "sequence": 546,
       "source_url": "https://www.shadertoy.com/view/lllSWr",
       "document_path": "curation/deep-generated/shaders/lllSWr-protoplasm.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -48528,13 +48483,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.organic-character.cell-biological"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 56,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "fbm|多层噪声|octave",
@@ -48654,8 +48609,8 @@
       "sequence": 548,
       "source_url": "https://www.shadertoy.com/view/Mstczn",
       "document_path": "curation/deep-generated/shaders/Mstczn-Satin_Flow.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.heightfield",
@@ -48666,7 +48621,6 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -48683,7 +48637,6 @@
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
@@ -48700,19 +48653,18 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.abstract-pattern.geometry-array"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.45,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 0,
+        "visual_score": 38,
         "matched_terms": [
-          "fallback:default-visual",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -50656,11 +50608,11 @@
         "technique.runtime.external-media",
         "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 38,
         "matched_terms": [
-          "金属|金属感|metal|metallic|gold|silver",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -53211,11 +53163,11 @@
         "technique.runtime.complete-preview",
         "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 38,
         "matched_terms": [
-          "金属|金属感|metal|metallic|gold|silver",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "bloom|glow|辉光|光晕",
           "topic:postprocessing",
           "tonemap|tonemap|ACES|gamma|色调映射",
@@ -55008,8 +54960,8 @@
       "sequence": 621,
       "source_url": "https://www.shadertoy.com/view/csdfD2",
       "document_path": "curation/deep-generated/shaders/csdfD2-Anisotropic_surface_reconstruct.md",
-      "primary_visual_path": "visual.material-object.glass-crystal-gem",
-      "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.voxel-grid",
@@ -55060,13 +55012,13 @@
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
-        "visual.material-object.glass-crystal-gem"
+        "visual.material-object.liquid-slime-gel"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 56,
         "matched_terms": [
-          "玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -55215,7 +55167,6 @@
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -55232,7 +55183,6 @@
         "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
@@ -55249,7 +55199,6 @@
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -56119,8 +56068,8 @@
       "sequence": 633,
       "source_url": "https://www.shadertoy.com/view/ltj3zW",
       "document_path": "curation/deep-generated/shaders/ltj3zW-Single_Scattering.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.cloud-sea",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/云层_云海",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.media-input.texture-sampling",
@@ -56165,13 +56114,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.particles",
-        "visual.nature.sky-atmosphere.cloud-sea"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 38,
         "matched_terms": [
-          "云层|云海|云雾|cloud|clouds|cloudy",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
           "topic:path-tracing",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
@@ -56987,7 +56936,6 @@
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.preview-issue",
         "technique.runtime.visual-only",
@@ -56998,7 +56946,6 @@
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/本地预览异常待排查",
         "技术实现/运行能力/仅视觉预览",
@@ -57009,7 +56956,6 @@
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.preview-issue",
         "technique.runtime.visual-only",
@@ -57818,8 +57764,8 @@
       "sequence": 653,
       "source_url": "https://www.shadertoy.com/view/4s23WK",
       "document_path": "curation/deep-generated/shaders/4s23WK-Swirly_Thing.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.fog-mist",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/雾_烟霾",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.media-input.texture-sampling",
         "technique.postprocess.antialiasing",
@@ -57849,13 +57795,13 @@
         "technique.runtime.external-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
-        "visual.nature.sky-atmosphere.fog-mist"
+        "visual.material-object.liquid-slime-gel"
       ],
-      "confidence": 0.68,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 16,
+        "visual_score": 56,
         "matched_terms": [
-          "雾|烟霾|薄雾|fog|mist|haze|smoke",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
@@ -58425,8 +58371,8 @@
       "sequence": 660,
       "source_url": "https://www.shadertoy.com/view/wl3czN",
       "document_path": "curation/deep-generated/shaders/wl3czN-Day_at_the_Lake.md",
-      "primary_visual_path": "visual.nature.terrain.mountain-canyon",
-      "primary_visual_label_path": "主分类/自然与环境/地形/山脉_峡谷",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -58474,13 +58420,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.multi-pass",
-        "visual.nature.terrain.mountain-canyon"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 32,
+        "visual_score": 38,
         "matched_terms": [
-          "体素地形|voxel terrain|程序地形|地形|山脉|山地|峡谷|岩壁|mountain|canyon|gorge|valley|rocky|terrain",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -59145,8 +59091,8 @@
       "sequence": 668,
       "source_url": "https://www.shadertoy.com/view/XlSBRW",
       "document_path": "curation/deep-generated/shaders/XlSBRW-Crystal_Drops.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
-      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -59197,13 +59143,13 @@
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.cosmic-sci-fi.energy-laser-plasma"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 56,
         "matched_terms": [
-          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -59356,8 +59302,8 @@
       "sequence": 670,
       "source_url": "https://www.shadertoy.com/view/4sKGWw",
       "document_path": "curation/deep-generated/shaders/4sKGWw-Bloody.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
-      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -59408,13 +59354,13 @@
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.cosmic-sci-fi.energy-laser-plasma"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 56,
         "matched_terms": [
-          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:video",
@@ -59839,7 +59785,6 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -59856,7 +59801,6 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
@@ -59873,7 +59817,6 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -60010,8 +59953,8 @@
       "sequence": 677,
       "source_url": "https://www.shadertoy.com/view/4ssBWS",
       "document_path": "curation/deep-generated/shaders/4ssBWS-tripney_spears.md",
-      "primary_visual_path": "visual.organic-character.human-face",
-      "primary_visual_label_path": "主分类/生物与角色/人物_人脸",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -60059,13 +60002,13 @@
         "technique.runtime.external-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.organic-character.human-face"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.82,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 26,
+        "visual_score": 38,
         "matched_terms": [
-          "人物|人脸|人头|human|person|face|head|portrait|girl|boy",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -60991,7 +60934,6 @@
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -61008,7 +60950,6 @@
         "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
@@ -61025,7 +60966,6 @@
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -62820,7 +62760,6 @@
         "technique.geometry.two-d-sdf",
         "technique.media-input.keyboard",
         "technique.media-input.texture-sampling",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -62831,7 +62770,6 @@
         "技术实现/几何生成/2D SDF 图形",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
@@ -62842,7 +62780,6 @@
         "technique.geometry.two-d-sdf",
         "technique.media-input.keyboard",
         "technique.media-input.texture-sampling",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -62962,8 +62899,8 @@
       "sequence": 707,
       "source_url": "https://www.shadertoy.com/view/MstBWs",
       "document_path": "curation/deep-generated/shaders/MstBWs-Real_time_PBR_Volumetric_Clouds.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -63008,13 +62945,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.85,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 28,
+        "visual_score": 38,
         "matched_terms": [
-          "行星|地球|卫星|月亮|planet|earth|moon|saturn",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
           "topic:lighting-materials",
           "tonemap|tonemap|ACES|gamma|色调映射",
@@ -63637,7 +63574,6 @@
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -63654,7 +63590,6 @@
         "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
@@ -63671,7 +63606,6 @@
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -63771,11 +63705,11 @@
         "technique.state-simulation.feedback-buffer",
         "visual.material-object.liquid-slime-gel"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 56,
         "matched_terms": [
-          "液体|黏液|凝胶|slime|gel|liquid",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "topic:volumetric-clouds",
@@ -64051,11 +63985,11 @@
         "technique.runtime.external-media",
         "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 38,
         "matched_terms": [
-          "金属|金属感|metal|metallic|gold|silver",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "cubemap|环境贴图",
           "input:cubemap",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
@@ -65889,11 +65823,11 @@
         "technique.runtime.keyboard-mouse",
         "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 38,
         "matched_terms": [
-          "金属|金属感|metal|metallic|gold|silver",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "input:video",
           "video|视频",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -65941,8 +65875,8 @@
       "sequence": 740,
       "source_url": "https://www.shadertoy.com/view/ltjBzK",
       "document_path": "curation/deep-generated/shaders/ltjBzK-Squishy_balls.md",
-      "primary_visual_path": "visual.material-object.glass-crystal-gem",
-      "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -65981,13 +65915,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
-        "visual.material-object.glass-crystal-gem"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
-          "玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
@@ -66136,7 +66070,6 @@
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -66153,7 +66086,6 @@
         "技术实现/后处理/色调映射",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
@@ -66170,7 +66102,6 @@
         "technique.postprocess.tonemapping",
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -66460,8 +66391,8 @@
       "sequence": 745,
       "source_url": "https://www.shadertoy.com/view/3tlBW7",
       "document_path": "curation/deep-generated/shaders/3tlBW7-PBR_IBL.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
-      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -66512,13 +66443,13 @@
         "technique.runtime.keyboard-mouse",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.cosmic-sci-fi.energy-laser-plasma"
+        "visual.material-object.metal-pbr"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 38,
         "matched_terms": [
-          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -68880,8 +68811,8 @@
       "sequence": 771,
       "source_url": "https://www.shadertoy.com/view/7tSSDD",
       "document_path": "curation/deep-generated/shaders/7tSSDD-Mountains_Lakes.md",
-      "primary_visual_path": "visual.nature.terrain.mountain-canyon",
-      "primary_visual_label_path": "主分类/自然与环境/地形/山脉_峡谷",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.heightfield",
@@ -68932,13 +68863,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.nature.terrain.mountain-canyon"
+        "visual.material-object.liquid-slime-gel"
       ],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 32,
+        "visual_score": 56,
         "matched_terms": [
-          "体素地形|voxel terrain|程序地形|地形|山脉|山地|峡谷|岩壁|mountain|canyon|gorge|valley|rocky|terrain",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -69393,7 +69324,6 @@
       "secondary_paths": [
         "technique.media-input.keyboard",
         "technique.postprocess.crt-glitch-scanline",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -69402,7 +69332,6 @@
       "secondary_label_paths": [
         "技术实现/音视频与输入/键盘",
         "技术实现/后处理/CRT_Glitch_扫描线",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
@@ -69411,7 +69340,6 @@
       "all_paths": [
         "technique.media-input.keyboard",
         "technique.postprocess.crt-glitch-scanline",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -70431,8 +70359,8 @@
       "sequence": 787,
       "source_url": "https://www.shadertoy.com/view/WtBcDG",
       "document_path": "curation/deep-generated/shaders/WtBcDG-My_virtual_slime_molds.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -70480,13 +70408,13 @@
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
-        "visual.organic-character.cell-biological"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 56,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cellular automata|game of life|元胞自动机|life board",
@@ -70539,8 +70467,8 @@
       "sequence": 788,
       "source_url": "https://www.shadertoy.com/view/tljXWy",
       "document_path": "curation/deep-generated/shaders/tljXWy-Endless_living_creature.md",
-      "primary_visual_path": "visual.organic-character.creature-animal",
-      "primary_visual_label_path": "主分类/生物与角色/动物_怪物",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -70573,13 +70501,13 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.organic-character.creature-animal"
+        "visual.material-object.liquid-slime-gel"
       ],
-      "confidence": 0.82,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 26,
+        "visual_score": 56,
         "matched_terms": [
-          "动物|怪物|生物角色|猫|蜗牛|creature|animal|dragon|fish|rabbit|fox|kitty|kitties|furball|snail",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
           "topic:postprocessing",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -70784,8 +70712,8 @@
       "sequence": 791,
       "source_url": "https://www.shadertoy.com/view/mlsSWH",
       "document_path": "curation/deep-generated/shaders/mlsSWH-Visualizing_Curl_Noise.md",
-      "primary_visual_path": "visual.ui-game-education.tutorial-reference",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/教程_技法图鉴",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -70833,13 +70761,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.ui-game-education.tutorial-reference"
+        "visual.material-object.metal-pbr"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 38,
         "matched_terms": [
-          "教程|课件|技法图鉴|函数(图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "domain warp|warping|warp|域扭曲",
@@ -70902,7 +70830,6 @@
       "primary_visual_label_path": "主分类/自然与环境/天空与大气/极光",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.geometry.voxel-grid",
         "technique.media-input.texture-sampling",
         "technique.postprocess.antialiasing",
         "technique.procedural-signal.hash-random",
@@ -70914,7 +70841,6 @@
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
-        "技术实现/几何生成/体素_网格遍历",
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/抗锯齿",
         "技术实现/程序信号/Hash_随机",
@@ -70926,7 +70852,6 @@
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
-        "technique.geometry.voxel-grid",
         "technique.media-input.texture-sampling",
         "technique.postprocess.antialiasing",
         "technique.procedural-signal.hash-random",
@@ -70953,7 +70878,6 @@
           "noise|simplex|perlin|value noise|噪声",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
           "topic:lighting-materials",
-          "voxel|DDA|grid traversal|体素|网格遍历",
           "antialias|AA|FXAA|抗锯齿"
         ],
         "topics": [
@@ -72310,8 +72234,8 @@
       "sequence": 809,
       "source_url": "https://www.shadertoy.com/view/MsXSRn",
       "document_path": "curation/deep-generated/shaders/MsXSRn-runes.md",
-      "primary_visual_path": "visual.ui-game-education.font-text",
-      "primary_visual_label_path": "主分类/UI_游戏_教学/字体_文字",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.heightfield",
@@ -72344,13 +72268,13 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.ui-game-education.font-text"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 32,
+        "visual_score": 38,
         "matched_terms": [
-          "字体|文字|font|text|alphabet|string|matrix rain|digital rain|代码雨|字符雨",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "tonemap|tonemap|ACES|gamma|色调映射",
@@ -72742,11 +72666,11 @@
         "technique.state-simulation.temporal-accumulation",
         "visual.material-object.liquid-slime-gel"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 56,
         "matched_terms": [
-          "液体|黏液|凝胶|slime|gel|liquid",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
           "topic:postprocessing",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -73173,8 +73097,8 @@
       "sequence": 818,
       "source_url": "https://www.shadertoy.com/view/Mdl3RH",
       "document_path": "curation/deep-generated/shaders/Mdl3RH-Iterations_-_trigonometric.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
-      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -73198,13 +73122,13 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.runtime.complete-preview",
-        "visual.cosmic-sci-fi.energy-laser-plasma"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 56,
         "matched_terms": [
-          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -75053,7 +74977,6 @@
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.texture-sampling",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer"
@@ -75062,7 +74985,6 @@
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer"
@@ -75071,7 +74993,6 @@
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.texture-sampling",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -75285,11 +75206,11 @@
         "technique.runtime.external-media",
         "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 38,
         "matched_terms": [
-          "金属|金属感|metal|metallic|gold|silver",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -75996,8 +75917,8 @@
       "sequence": 850,
       "source_url": "https://www.shadertoy.com/view/MssSRS",
       "document_path": "curation/deep-generated/shaders/MssSRS-Noise_animation_-_Watery.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
-      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.media-input.texture-sampling",
         "technique.postprocess.tonemapping",
@@ -76036,13 +75957,13 @@
         "technique.runtime.external-media",
         "technique.state-simulation.fluid",
         "technique.state-simulation.particles",
-        "visual.cosmic-sci-fi.energy-laser-plasma"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 56,
         "matched_terms": [
-          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "domain warp|warping|warp|域扭曲",
@@ -76393,11 +76314,11 @@
         "technique.runtime.keyboard-mouse",
         "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 38,
         "matched_terms": [
-          "金属|金属感|metal|metallic|gold|silver",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "antialias|AA|FXAA|抗锯齿",
           "topic:postprocessing",
           "tonemap|tonemap|ACES|gamma|色调映射",
@@ -76610,11 +76531,11 @@
         "technique.runtime.external-media",
         "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 38,
         "matched_terms": [
-          "金属|金属感|metal|metallic|gold|silver",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "cubemap|环境贴图",
           "input:cubemap",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -77126,8 +77047,8 @@
       "sequence": 862,
       "source_url": "https://www.shadertoy.com/view/wtXXD2",
       "document_path": "curation/deep-generated/shaders/wtXXD2-liquid_warp.md",
-      "primary_visual_path": "visual.organic-character.skeleton-motion",
-      "primary_visual_label_path": "主分类/生物与角色/骨骼_动作_程序角色",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.media-input.texture-sampling",
         "technique.postprocess.antialiasing",
@@ -77157,13 +77078,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.feedback-buffer",
-        "visual.organic-character.skeleton-motion"
+        "visual.material-object.liquid-slime-gel"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 56,
         "matched_terms": [
-          "骨骼|动作|舞蹈|mocap|skeleton|bone|animation|humanimation|dance",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "domain warp|warping|warp|域扭曲",
@@ -79439,7 +79360,6 @@
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
-        "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.subsurface-scattering",
@@ -79452,7 +79372,6 @@
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/次表面散射",
@@ -79465,7 +79384,6 @@
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
-        "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.subsurface-scattering",
@@ -79492,8 +79410,7 @@
           "topic:texture-media",
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
           "subsurface|SSS|translucency|次表面|透光|thickness",
-          "segment|bezier|curve|line distance|线段距离|曲线",
-          "noise|simplex|perlin|value noise|噪声"
+          "segment|bezier|curve|line distance|线段距离|曲线"
         ],
         "topics": [
           "shader-fundamentals",
@@ -80153,8 +80070,8 @@
       "sequence": 895,
       "source_url": "https://www.shadertoy.com/view/DtBGWW",
       "document_path": "curation/deep-generated/shaders/DtBGWW-Rough_Seas_Porthole.md",
-      "primary_visual_path": "visual.material-object.glass-crystal-gem",
-      "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -80190,13 +80107,13 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.material-object.glass-crystal-gem"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
-          "玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "topic:volumetric-clouds",
@@ -80652,8 +80569,8 @@
       "sequence": 900,
       "source_url": "https://www.shadertoy.com/view/dltGWl",
       "document_path": "curation/deep-generated/shaders/dltGWl-subsurface_lighting_model.md",
-      "primary_visual_path": "visual.material-object.wax-skin-sss",
-      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.curve-segment",
@@ -80698,13 +80615,13 @@
         "technique.rendering-material.subsurface-scattering",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.material-object.wax-skin-sss"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
-          "蜡质|皮肤|次表面|skin|wax",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
           "topic:path-tracing",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
@@ -82038,11 +81955,11 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 38,
         "matched_terms": [
-          "金属|金属感|metal|metallic|gold|silver",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -82297,8 +82214,8 @@
       "sequence": 918,
       "source_url": "https://www.shadertoy.com/view/wlBcWc",
       "document_path": "curation/deep-generated/shaders/wlBcWc-Raytraced_Swept_BSpline_Surfaces.md",
-      "primary_visual_path": "visual.material-object.glass-crystal-gem",
-      "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.curve-segment",
@@ -82346,13 +82263,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.feedback-buffer",
-        "visual.material-object.glass-crystal-gem"
+        "visual.material-object.liquid-slime-gel"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 56,
         "matched_terms": [
-          "玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "cubemap|环境贴图",
           "input:cubemap",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -82408,8 +82325,8 @@
       "sequence": 919,
       "source_url": "https://www.shadertoy.com/view/lstXRl",
       "document_path": "curation/deep-generated/shaders/lstXRl-Ray_Marching_Experiment_43.md",
-      "primary_visual_path": "visual.material-object.glass-crystal-gem",
-      "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -82417,7 +82334,6 @@
         "technique.media-input.texture-sampling",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.chromatic-rgb-shift",
-        "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.path-tracing",
         "technique.rendering-material.reflection-refraction-fresnel",
@@ -82432,7 +82348,6 @@
         "技术实现/音视频与输入/纹理采样",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/色散_RGB Shift",
-        "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/反射_折射_Fresnel",
@@ -82447,20 +82362,19 @@
         "technique.media-input.texture-sampling",
         "technique.postprocess.bloom-glow",
         "technique.postprocess.chromatic-rgb-shift",
-        "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.path-tracing",
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "visual.material-object.glass-crystal-gem"
+        "visual.material-object.liquid-slime-gel"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 56,
         "matched_terms": [
-          "玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "cubemap|环境贴图",
           "input:cubemap",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -82474,8 +82388,7 @@
           "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
           "RGB shift|chromatic|色散|色差",
-          "bloom|glow|辉光|光晕",
-          "noise|simplex|perlin|value noise|噪声"
+          "bloom|glow|辉光|光晕"
         ],
         "topics": [
           "shader-fundamentals",
@@ -82830,7 +82743,6 @@
         "technique.media-input.mouse",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.voronoi-cellular",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.cellular-automata",
@@ -82845,7 +82757,6 @@
         "技术实现/音视频与输入/鼠标",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Voronoi_Cellular",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/元胞自动机",
@@ -82860,7 +82771,6 @@
         "technique.media-input.mouse",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.voronoi-cellular",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.cellular-automata",
@@ -84149,8 +84059,8 @@
       "sequence": 937,
       "source_url": "https://www.shadertoy.com/view/dlSGWD",
       "document_path": "curation/deep-generated/shaders/dlSGWD-RiverScape.md",
-      "primary_visual_path": "visual.nature.terrain.mountain-canyon",
-      "primary_visual_label_path": "主分类/自然与环境/地形/山脉_峡谷",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.blur-gaussian-bokeh",
@@ -84195,13 +84105,13 @@
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.nature.terrain.mountain-canyon"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.91,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 32,
+        "visual_score": 38,
         "matched_terms": [
-          "体素地形|voxel terrain|程序地形|地形|山脉|山地|峡谷|岩壁|mountain|canyon|gorge|valley|rocky|terrain",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
@@ -85277,8 +85187,8 @@
       "sequence": 950,
       "source_url": "https://www.shadertoy.com/view/ldl3zr",
       "document_path": "curation/deep-generated/shaders/ldl3zr-M_bius_balls.md",
-      "primary_visual_path": "visual.postprocess-media.blur-dof-bokeh",
-      "primary_visual_label_path": "主分类/图像后处理/模糊_景深_散景",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -85311,13 +85221,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.postprocess-media.blur-dof-bokeh"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 38,
         "matched_terms": [
-          "模糊|景深|散景|blur|gaussian|bokeh|dof|depth of field",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "cubemap|环境贴图",
           "input:cubemap",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -85366,8 +85276,8 @@
       "sequence": 951,
       "source_url": "https://www.shadertoy.com/view/4sjXW1",
       "document_path": "curation/deep-generated/shaders/4sjXW1-Sphere_mappings.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -85388,13 +85298,13 @@
         "technique.media-input.mouse",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.85,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 28,
+        "visual_score": 38,
         "matched_terms": [
-          "行星|地球|卫星|月亮|planet|earth|moon|saturn",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "cubemap|环境贴图",
@@ -85570,11 +85480,11 @@
         "technique.runtime.external-media",
         "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 38,
         "matched_terms": [
-          "金属|金属感|metal|metallic|gold|silver",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "cubemap|环境贴图",
           "input:cubemap",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -86655,8 +86565,8 @@
       "sequence": 964,
       "source_url": "https://www.shadertoy.com/view/MsscD4",
       "document_path": "curation/deep-generated/shaders/MsscD4-Viscous_Fingering_vs_Dual_Vortex.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.media-input.mouse",
         "technique.media-input.texture-sampling",
@@ -86704,13 +86614,13 @@
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.reaction-diffusion",
-        "visual.organic-character.cell-biological"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 56,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cellular automata|game of life|元胞自动机|life board",
@@ -87469,8 +87379,8 @@
       "sequence": 972,
       "source_url": "https://www.shadertoy.com/view/ldfGWs",
       "document_path": "curation/deep-generated/shaders/ldfGWs-Area_lights.md",
-      "primary_visual_path": "visual.abstract-pattern.geometry-array",
-      "primary_visual_label_path": "主分类/抽象与图案/几何阵列",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -87509,13 +87419,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.abstract-pattern.geometry-array"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.65,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 14,
+        "visual_score": 38,
         "matched_terms": [
-          "几何阵列|几何|geometry|lattice|grid|array|polyhedron|primitive",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
           "topic:lighting-materials",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -87792,8 +87702,8 @@
       "sequence": 976,
       "source_url": "https://www.shadertoy.com/view/Mly3WV",
       "document_path": "curation/deep-generated/shaders/Mly3WV-Oldschool_Tube.md",
-      "primary_visual_path": "visual.material-object.glass-crystal-gem",
-      "primary_visual_label_path": "主分类/材质与物体/玻璃_水晶_宝石",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -87829,13 +87739,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.material-object.glass-crystal-gem"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 38,
         "matched_terms": [
-          "玻璃|水晶|宝石|glass|crystal|gem|diamond|jewel",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "tonemap|tonemap|ACES|gamma|色调映射",
           "topic:postprocessing",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -88457,7 +88367,6 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -88474,7 +88383,6 @@
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/体积渲染",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
@@ -88491,7 +88399,6 @@
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
         "technique.rendering-material.volumetric-rendering",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -89034,8 +88941,8 @@
       "sequence": 990,
       "source_url": "https://www.shadertoy.com/view/wsB3Rz",
       "document_path": "curation/deep-generated/shaders/wsB3Rz-_twitch_Ink_Silver.md",
-      "primary_visual_path": "visual.postprocess-media.watercolor-sketch-stylization",
-      "primary_visual_label_path": "主分类/图像后处理/水彩_素描_风格化",
+      "primary_visual_path": "visual.material-object.liquid-slime-gel",
+      "primary_visual_label_path": "主分类/材质与物体/液体_黏液_凝胶",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.cubemap",
@@ -89074,13 +88981,13 @@
         "technique.runtime.complete-preview",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
-        "visual.postprocess-media.watercolor-sketch-stylization"
+        "visual.material-object.liquid-slime-gel"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 46,
+        "visual_score": 56,
         "matched_terms": [
-          "视频输入后处理|手绘|素描|线稿|方格纸|铅笔|炭笔|水彩|风格化|watercolor|sketch|stylization|paint|ink|drawing|drawings",
+          "假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|slime|gel|liquid|liquid toy",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
@@ -89653,25 +89560,24 @@
     {
       "id": "cll3R4",
       "name": "Path Tracing (Disney BRDF)",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
+      "zh_subtitle": "教育向 PBR 路径追踪 shader",
       "author": "XT95",
       "likes": 114,
       "sequence": 997,
       "source_url": "https://www.shadertoy.com/view/cll3R4",
       "document_path": "curation/deep-generated/shaders/cll3R4-Path_Tracing_Disney_BRDF_.md",
-      "primary_visual_path": "visual.abstract-pattern.noise-texture",
-      "primary_visual_label_path": "主分类/抽象与图案/噪声纹理",
+      "primary_visual_path": "visual.material-object.metal-pbr",
+      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.postprocess.bloom-glow",
         "technique.postprocess.tonemapping",
-        "technique.procedural-signal.fbm",
+        "technique.procedural-signal.hash-random",
+        "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.path-tracing",
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.reflection-refraction-fresnel",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
@@ -89682,13 +89588,12 @@
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
-        "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/色调映射",
-        "技术实现/程序信号/fBM_多层噪声",
+        "技术实现/程序信号/Hash_随机",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/路径追踪",
         "技术实现/渲染与材质/PBR_BRDF",
         "技术实现/渲染与材质/反射_折射_Fresnel",
-        "技术实现/运行能力/依赖外部媒体",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
@@ -89699,25 +89604,24 @@
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
-        "technique.postprocess.bloom-glow",
         "technique.postprocess.tonemapping",
-        "technique.procedural-signal.fbm",
+        "technique.procedural-signal.hash-random",
+        "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.path-tracing",
         "technique.rendering-material.pbr-brdf",
         "technique.rendering-material.reflection-refraction-fresnel",
-        "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.temporal-accumulation",
-        "visual.abstract-pattern.noise-texture"
+        "visual.material-object.metal-pbr"
       ],
-      "confidence": 0.68,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 16,
+        "visual_score": 38,
         "matched_terms": [
-          "噪声纹理|程序纹理|noise texture|procedural texture|fbm|domain warp",
+          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -89728,24 +89632,20 @@
           "topic:lighting-materials",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "bloom|glow|辉光|光晕",
-          "topic:postprocessing",
           "tonemap|tonemap|ACES|gamma|色调映射",
-          "fbm|多层噪声|octave",
-          "topic:procedural-noise"
+          "topic:postprocessing",
+          "reflection|refraction|fresnel|reflect|refract|反射|折射",
+          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
+          "mouse|iMouse|鼠标"
         ],
         "topics": [
           "raymarching-sdf",
-          "procedural-noise",
           "lighting-materials",
           "path-tracing",
           "postprocessing",
           "multi-pass-feedback",
-          "simulation-fluid",
           "patterns-geometry",
-          "space-energy",
-          "interaction-game-ui",
-          "visual-composition"
+          "interaction-game-ui"
         ],
         "shadertoy_tags": [
           "brdf",
@@ -89764,7 +89664,7 @@
           "keyboard": 1
         },
         "preview_capability": "visual-only",
-        "deep_status": "reviewed_visual_and_code"
+        "deep_status": "reviewed_visual_and_code_disney_brdf_path_tracer"
       }
     },
     {

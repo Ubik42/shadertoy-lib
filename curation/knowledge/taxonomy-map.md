@@ -19,34 +19,34 @@
 
 | 分类 | 数量 |
 |---|---:|
-| 自然与环境 | 171 |
-| 宇宙与科幻 | 152 |
-| 材质与物体 | 224 |
-| 生物与角色 | 101 |
-| 抽象与图案 | 113 |
-| 图像后处理 | 125 |
-| UI_游戏_教学 | 114 |
+| 自然与环境 | 160 |
+| 宇宙与科幻 | 144 |
+| 材质与物体 | 267 |
+| 生物与角色 | 90 |
+| 抽象与图案 | 109 |
+| 图像后处理 | 120 |
+| UI_游戏_教学 | 110 |
 
 ## 分类树计数
 
 ### 主分类
 
 - 主分类 (1000)
-  - 自然与环境 (171)
+  - 自然与环境 (160)
     - 水体 (43)
       - 海面_海浪 (35)
       - 河流_湖泊 (8)
       - 水下_潜水感 (0)
       - 雨滴_玻璃水珠 (0)
       - 焦散_水光 (0)
-    - 地形 (88)
-      - 山脉_峡谷 (78)
+    - 地形 (81)
+      - 山脉_峡谷 (71)
       - 沙漠_荒原 (1)
       - 雪地_冰面 (8)
       - 洞穴_岩壁 (1)
-    - 天空与大气 (38)
-      - 云层_云海 (28)
-      - 雾_烟霾 (8)
+    - 天空与大气 (34)
+      - 云层_云海 (26)
+      - 雾_烟霾 (6)
       - 日出日落 (1)
       - 极光 (1)
       - 大气散射 (0)
@@ -54,73 +54,73 @@
       - 森林 (0)
       - 草地 (1)
       - 花朵_植物 (1)
-  - 宇宙与科幻 (152)
+  - 宇宙与科幻 (144)
     - 星空_星系 (10)
-    - 星云 (25)
-    - 行星_卫星 (23)
+    - 星云 (24)
+    - 行星_卫星 (21)
     - 黑洞_引力 (3)
     - 飞船_太空结构 (0)
-    - 能量场_激光_等离子 (91)
-  - 材质与物体 (224)
-    - 玻璃_水晶_宝石 (50)
-    - 金属_PBR 材质 (21)
-    - 蜡质_皮肤_次表面散射 (14)
-    - 液体_黏液_凝胶 (6)
-    - 机械_齿轮_装置 (51)
+    - 能量场_激光_等离子 (86)
+  - 材质与物体 (267)
+    - 玻璃_水晶_宝石 (38)
+    - 金属_PBR 材质 (49)
+    - 蜡质_皮肤_次表面散射 (11)
+    - 液体_黏液_凝胶 (37)
+    - 机械_齿轮_装置 (50)
     - 建筑_城市_室内 (82)
-  - 生物与角色 (101)
-    - 人物_人脸 (5)
-    - 动物_怪物 (8)
-    - 细胞_血管_有机结构 (77)
-    - 骨骼_动作_程序角色 (11)
-  - 抽象与图案 (113)
+  - 生物与角色 (90)
+    - 人物_人脸 (4)
+    - 动物_怪物 (7)
+    - 细胞_血管_有机结构 (70)
+    - 骨骼_动作_程序角色 (9)
+  - 抽象与图案 (109)
     - 分形 (25)
     - 万花筒_镜像 (6)
     - 平铺_Truchet_Voronoi (16)
-    - 几何阵列 (51)
-    - 噪声纹理 (10)
+    - 几何阵列 (48)
+    - 噪声纹理 (9)
     - 发光抽象_霓虹 (5)
-  - 图像后处理 (125)
-    - 模糊_景深_散景 (31)
+  - 图像后处理 (120)
+    - 模糊_景深_散景 (30)
     - Bloom_Glow (12)
     - CRT_VHS_故障艺术 (4)
-    - 水彩_素描_风格化 (55)
+    - 水彩_素描_风格化 (51)
     - 像素_ASCII_低保真 (17)
     - 色彩校正_Tone Mapping (6)
-  - UI_游戏_教学 (114)
-    - 字体_文字 (19)
+  - UI_游戏_教学 (110)
+    - 字体_文字 (18)
     - 图标_界面 (5)
-    - 小游戏 (59)
+    - 小游戏 (58)
     - 交互演示 (1)
-    - 教程_技法图鉴 (30)
+    - 教程_技法图鉴 (28)
 
 ### 技术实现
 
-- 技术实现 (9499)
-  - 几何生成 (1346)
+- 技术实现 (9470)
+  - 几何生成 (1344)
     - SDF_Raymarching (768)
     - 高度场追踪 (105)
     - 解析几何求交 (168)
-    - 体素_网格遍历 (57)
+    - 体素_网格遍历 (55)
     - 曲线_线段距离 (179)
     - 2D SDF 图形 (69)
-  - 程序信号 (1499)
-    - Hash_随机 (403)
-    - Value_Perlin_Simplex 噪声 (559)
-    - fBM_多层噪声 (208)
+  - 程序信号 (1497)
+    - Hash_随机 (404)
+    - Value_Perlin_Simplex 噪声 (557)
+    - fBM_多层噪声 (207)
     - Domain Warping (51)
     - Voronoi_Cellular (73)
     - 分形_空间折叠 (205)
   - 渲染与材质 (1671)
-    - 法线_阴影_AO (603)
+    - 法线_阴影_AO (604)
     - 反射_折射_Fresnel (383)
     - PBR_BRDF (82)
     - 次表面散射 (63)
-    - 体积渲染 (451)
+    - 体积渲染 (450)
     - 路径追踪 (89)
-  - 后处理 (895)
+  - 后处理 (894)
     - Blur_Gaussian_Bokeh (141)
-    - Bloom_Glow (219)
+    - Bloom_Glow (218)
     - 色调映射 (243)
     - 抗锯齿 (189)
     - 色散_RGB Shift (64)
@@ -142,10 +142,10 @@
     - 麦克风_摄像头 (1)
     - 键盘 (95)
     - 鼠标 (275)
-  - 运行能力 (2008)
+  - 运行能力 (1984)
     - 可完整预览 (914)
     - 仅视觉预览 (86)
-    - 依赖外部媒体 (517)
+    - 依赖外部媒体 (493)
     - 缺失媒体资源 (0)
     - 依赖音频 (102)
     - 依赖摄像头_麦克风权限 (1)
@@ -179,21 +179,21 @@
 
 | Shader | ID | Likes | 主分类 | 置信度 |
 |---|---|---:|---|---:|
+| [expansive reaction-diffusion](../deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md) | 4dcGW2 | 954 | 主分类/材质与物体/液体_黏液_凝胶 | 0.95 |
 | [Voxel Edges](../deep-generated/shaders/4dfGzs-Voxel_Edges.md) | 4dfGzs | 772 | 主分类/材质与物体/建筑_城市_室内 | 0.95 |
-| [Rhodium liquid carbon](../deep-generated/shaders/llK3Dy-Rhodium_liquid_carbon.md) | llK3Dy | 729 | 主分类/材质与物体/机械_齿轮_装置 | 0.95 |
+| [[SH17C] Physically Based Shading](../deep-generated/shaders/4sSfzK-_SH17C_Physically_Based_Shading.md) | 4sSfzK | 618 | 主分类/材质与物体/金属_PBR 材质 | 0.95 |
+| [Remnant X](../deep-generated/shaders/4sjSW1-Remnant_X.md) | 4sjSW1 | 438 | 主分类/材质与物体/机械_齿轮_装置 | 0.95 |
 | [Playing marble](../deep-generated/shaders/MtX3Ws-Playing_marble.md) | MtX3Ws | 794 | 主分类/材质与物体/玻璃_水晶_宝石 | 0.88 |
-| [Selfie Girl](../deep-generated/shaders/WsSBzh-Selfie_Girl.md) | WsSBzh | 649 | 主分类/材质与物体/蜡质_皮肤_次表面散射 | 0.88 |
-| [Multiscale MIP Fluid](../deep-generated/shaders/tsKXR3-Multiscale_MIP_Fluid.md) | tsKXR3 | 698 | 主分类/材质与物体/液体_黏液_凝胶 | 0.79 |
 
 ### 生物与角色
 
 | Shader | ID | Likes | 主分类 | 置信度 |
 |---|---|---:|---|---:|
-| [expansive reaction-diffusion](../deep-generated/shaders/4dcGW2-expansive_reaction-diffusion.md) | 4dcGW2 | 954 | 主分类/生物与角色/细胞_血管_有机结构 | 0.95 |
-| [OCEAN ELEMENTAL](../deep-generated/shaders/NdS3zK-OCEAN_ELEMENTAL.md) | NdS3zK | 229 | 主分类/生物与角色/骨骼_动作_程序角色 | 0.88 |
+| [The Universe Within](../deep-generated/shaders/lscczl-The_Universe_Within.md) | lscczl | 645 | 主分类/生物与角色/细胞_血管_有机结构 | 0.95 |
+| [Lightsaber Duel](../deep-generated/shaders/lsVXRh-Lightsaber_Duel.md) | lsVXRh | 210 | 主分类/生物与角色/骨骼_动作_程序角色 | 0.88 |
 | [Snail](../deep-generated/shaders/ld3Gz2-Snail.md) | ld3Gz2 | 798 | 主分类/生物与角色/动物_怪物 | 0.82 |
 | [[SH18] Woman](../deep-generated/shaders/4tdcWS-_SH18_Woman.md) | 4tdcWS | 207 | 主分类/生物与角色/人物_人脸 | 0.82 |
-| [The Universe Within](../deep-generated/shaders/lscczl-The_Universe_Within.md) | lscczl | 645 | 主分类/生物与角色/细胞_血管_有机结构 | 0.95 |
+| [Cubescape](../deep-generated/shaders/Msl3Rr-Cubescape.md) | Msl3Rr | 497 | 主分类/生物与角色/细胞_血管_有机结构 | 0.95 |
 
 ### 抽象与图案
 

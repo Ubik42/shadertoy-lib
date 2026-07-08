@@ -9,14 +9,14 @@ local_folder: assets/love-top-1000/000449-fljBWc-Liquid_Toy
 thumbnail: assets/love-top-1000/000449-fljBWc-Liquid_Toy/thumbnail.jpg
 render_sample: artifacts/render-samples/fljBWc-Liquid_Toy.png
 draft_source: manual_code_visual_review
-deep_status: reviewed_visual_and_code_fake_liquid_heightmap
+deep_status: reviewed_visual_and_code_fake_liquid_heightmap_volume_noise
 ```
 
 ## 视觉判断
 
 缩略图里能看到一团黑色、厚重、带油膜高光的液体形状：主体不是水面那种透明介质，而更像高黏度油墨、凝胶或烟灰色颜料。边缘有蓝紫、橙黄和偏彩虹的薄膜色，亮部集中在液体起伏的法线变化处，背景则保持灰暗而轻微起伏。整体重点不是模拟真实流体守恒，而是让一张会反馈的灰度高度图看起来像被手指或力场推开的液体。
 
-本地自动截图当前是黑屏，渲染日志里有 volume texture / `texture` 重载兼容问题，因此不能用这张离线图判断最终视觉。源码和缩略图能对上：画面来自一个反馈高度场，鼠标或自动运动点不断注入圆形扰动，随后通过上一帧高度梯度、噪声流场和时间衰减形成会扩散、卷动、褪去的液体痕迹。
+本地自动截图当前仍是黑屏，画面停在 `Rendering | image:buffer/texture, buffer:volume/buffer, common` 状态，因此不能用离线采样图判断最终视觉。源码和缩略图能对上：画面来自一个反馈高度场，鼠标或自动运动点不断注入圆形扰动，随后通过上一帧高度梯度、噪声流场和时间衰减形成会扩散、卷动、褪去的液体痕迹。
 
 ## 代码理解
 
@@ -72,7 +72,7 @@ Buffer A 输出的只是灰度，如果直接显示会像一张黑白 mask。Ima
 
 - 它不是物理流体：没有质量守恒、速度场、压力求解，也不适合模拟真实水流。
 - 效果依赖历史帧，单帧截图和冷启动状态都不能代表最终观感。
-- 本地 renderer 还需要修正 volume texture 与采样兼容问题，才能稳定复现交互预览。
+- 本地预览链路还需要修正 volume texture 与反馈初始化兼容问题，才能稳定复现交互预览。
 - 如果衰减、梯度强度和噪声强度不平衡，画面容易变成糊掉的残影或过度破碎的脏纹理。
 
 ## 二次复查记录
@@ -83,3 +83,13 @@ Buffer A 输出的只是灰度，如果直接显示会像一张黑白 mask。Ima
 - 资源判断：没有模型资源；volume 噪声是程序流场输入，PNG 纹理主要用于 dither / 细节，不是主体资产。
 - 当前预览问题：黑屏来自本地 WebGL 兼容和反馈初始化问题；缩略图与源码足以确认其主要做法。
 - 教学定位：放入“反馈系统 / 假流体高度场 / 交互颜料”章节，比放入严格 fluid simulation 更准确。
+
+## 质量审计记录
+
+审计日期：2026-07-08
+
+这个条目的主分类应落在“材质物体 / 液体、黏液、凝胶”方向，而不是水彩、素描或通用后处理。`paint` 在源码里只是圆形注入 mask，`dither` 只是末端减噪；它们不构成画面主体。缩略图的主体是黑色高黏度油墨/凝胶状体，靠高度差分法线、specular、背光和 rainbow tint 做出油膜边缘。
+
+技术分类保留“反馈 Buffer”“多 Pass 管线”“假流体高度场”“鼠标交互”“纹理采样”“Volume 资源”。这里的 volume 输入只作为三维噪声源参与 `fbm(vec3 p)`，不是体积云、体积雾、体积液体或密度场积分；不要归入 volumetric rendering / cloud rendering。它也不是 Navier-Stokes 流体求解，没有速度场、压力投影和不可压约束，学习重点是用单通道历史高度驱动 UV advection 的视觉近似。
+
+前端预览状态需要保留风险提示：当前本地 render sample 是黑屏，但缩略图、Buffer A 和 Image pass 已经能确认视觉与实现路径。用于教学时应展示缩略图和源码路径，并把离线采样图标记为“本地预览异常待排查”。

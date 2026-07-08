@@ -118,6 +118,24 @@
         "space-energy",
         "volumetric-clouds"
       ]
+    },
+    "fljBWc": {
+      "remove": [
+        "postprocessing",
+        "space-energy",
+        "visual-composition",
+        "volumetric-clouds",
+        "water-terrain-nature"
+      ]
+    },
+    "cll3R4": {
+      "remove": [
+        "procedural-noise",
+        "simulation-fluid",
+        "space-energy",
+        "visual-composition",
+        "volumetric-clouds"
+      ]
     }
   }
 }

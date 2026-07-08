@@ -315,7 +315,7 @@ Jump Flooding 是一个多 buffer 的 2D 距离场生成演示。它把输入像
 
 **对照阅读**
 
-#76 Liquid Toy / 这是一个“假流体高度场”范例、#404 LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”...、#421 Radiance Cascades / 这是一个把 Radiance Cascades 论文思路压进...、#562 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader
+#404 LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”...、#421 Radiance Cascades / 这是一个把 Radiance Cascades 论文思路压进...、#562 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...
 
 **边界与注意**
 
@@ -427,7 +427,7 @@ feedback buffer 很适合做拖影、下沉、流体感和能量残留。；多�
 
 **对照阅读**
 
-#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#76 Liquid Toy / 这是一个“假流体高度场”范例、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#404 LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”...
+#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#404 LEGO Denoising / 这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”...、#76 Liquid Toy / 这是一个“假流体高度场”范例
 
 **边界与注意**
 
@@ -479,7 +479,7 @@ feedback buffer 很适合做拖影、下沉、流体感和能量残留。；多�
 - 深读：[doc](../../../deep-generated/shaders/fljBWc-Liquid_Toy.md)
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 多 Pass 管线、反馈 Buffer 与时间累积
 - 难度与角色：4 / 进阶，优先级 86
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fake_liquid_heightmap）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_fake_liquid_heightmap_volume_noise）
 - 技术标签：流体、粒子、反应扩散与元胞自动机、反射、折射、Fresnel 与玻璃/水/晶体、高度场追踪、鼠标、纹理采样、fBM_多层噪声、Value_Perlin_Simplex 噪声、法线_阴影_AO
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，texture 1，volume 1；预览 完整可预览
 
@@ -503,10 +503,10 @@ feedback buffer 很适合做拖影、下沉、流体感和能量残留。；多�
 
 **对照阅读**
 
-#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#562 Sinking / 反馈驱动的蓝绿色星云/下沉空间 shader、#692 Desert Passage II / 把“昂贵程序表面函数”提前塞进 cubemap 的沙漠通道 r...、#827 ♫ Neuron proximitors / ♫ Neuron proximitors 是一个音频驱动的 G...
+#827 ♫ Neuron proximitors / ♫ Neuron proximitors 是一个音频驱动的 G...、#518 Fractal Explorer Multi-res. / 可交互的 Mandalay 分形浏览器、#421 Radiance Cascades / 这是一个把 Radiance Cascades 论文思路压进...、#942 Reservoir sampling / 神庙廊柱场景中的储层采样环境遮蔽案例
 
 **边界与注意**
 
 - 它不是物理流体：没有质量守恒、速度场、压力求解，也不适合模拟真实水流。
 - 效果依赖历史帧，单帧截图和冷启动状态都不能代表最终观感。
-- 本地 renderer 还需要修正 volume texture 与采样兼容问题，才能稳定复现交互预览。
+- 本地预览链路还需要修正 volume texture 与反馈初始化兼容问题，才能稳定复现交互预览。

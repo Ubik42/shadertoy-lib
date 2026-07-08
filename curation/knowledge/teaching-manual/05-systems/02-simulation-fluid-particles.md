@@ -71,12 +71,12 @@
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 46 |
 | 技术实现/状态与模拟/流体模拟 | 45 |
 | 技术实现/运行能力/可完整预览 | 41 |
-| 技术实现/运行能力/依赖外部媒体 | 36 |
 | 技术实现/音视频与输入/鼠标 | 34 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 33 |
 | 技术实现/状态与模拟/粒子系统 | 33 |
 | 技术实现/程序信号/Hash_随机 | 31 |
 | 技术实现/渲染与材质/体积渲染 | 30 |
+| 技术实现/运行能力/依赖外部媒体 | 30 |
 | 技术实现/渲染与材质/法线_阴影_AO | 29 |
 
 ## 技术簇与合并阅读
@@ -1554,7 +1554,7 @@ Dynamical Flame 是一个太空、星云或天体视觉效果。代码结构属�
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：5 / 进阶，优先级 91
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、高度场追踪、键盘、鼠标、Hash_随机、Voronoi_Cellular、依赖外部媒体
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、高度场追踪、键盘、鼠标、Hash_随机、Voronoi_Cellular、依赖键盘_鼠标交互
 - Pass/Input：pass buffer 3，common 1，image 1；input buffer 10，keyboard 3；预览 视觉可预览
 
 **为什么读它**
@@ -2314,7 +2314,7 @@ textureLod + mipmap 可以把同一局部 kernel 扩展成多尺度分析。；t
 - 学习位置：状态系统：多 Pass、反馈、模拟、音频与交互 / 流体、粒子、反应扩散与元胞自动机
 - 难度与角色：4 / 进阶，优先级 84
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_generative_line_feedback）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、键盘、Hash_随机、Value_Perlin_Simplex 噪声、依赖外部媒体
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿、曲线_线段距离、SDF_Raymarching、键盘、Hash_随机、Value_Perlin_Simplex 噪声、依赖键盘_鼠标交互
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 14，keyboard 1；预览 视觉可预览
 
 **为什么读它**

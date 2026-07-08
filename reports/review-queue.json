@@ -5,153 +5,35 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 237,
+    "queued_count": 235,
     "p0": 0,
-    "p1": 2,
+    "p1": 0,
     "p2": 235,
     "second_pass_reviewed": 1000,
     "needs_second_pass_review": 0,
-    "quality_audited": 49,
-    "needs_quality_audit": 228
+    "quality_audited": 51,
+    "needs_quality_audit": 226
   },
   "counts_by_category": {
-    "top-200-audit": 176,
-    "complex-technique": 149,
-    "multi-pass-feedback": 93,
-    "media-runtime-audit": 41,
-    "preview-capability-gap": 38,
-    "interaction-audit": 35,
+    "top-200-audit": 175,
+    "complex-technique": 147,
+    "multi-pass-feedback": 91,
+    "media-runtime-audit": 40,
+    "preview-capability-gap": 37,
+    "interaction-audit": 34,
     "preview-or-render-issue": 31,
     "rights-risk-review": 6
   },
   "counts_by_priority": {
     "P0": 0,
-    "P1": 2,
+    "P1": 0,
     "P2": 235
   },
   "counts_by_review_state": {
-    "needs-quality-audit": 228,
+    "needs-quality-audit": 226,
     "quality-audited": 9
   },
   "queue": [
-    {
-      "id": "fljBWc",
-      "name": "Liquid Toy",
-      "zh_subtitle": "这是一个“假流体高度场”范例",
-      "author": "leon",
-      "likes": 449,
-      "sequence": 76,
-      "priority": "P1",
-      "score": 38,
-      "categories": [
-        "complex-technique",
-        "media-runtime-audit",
-        "multi-pass-feedback",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 76).",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Volumetric/cloud/scattering topic benefits from technique audit.",
-        "Uses volume input."
-      ],
-      "source_url": "https://www.shadertoy.com/view/fljBWc",
-      "document_path": "curation/deep-generated/shaders/fljBWc-Liquid_Toy.md",
-      "local_folder": "assets/love-top-1000/000449-fljBWc-Liquid_Toy",
-      "render_sample": "artifacts/render-samples/fljBWc-Liquid_Toy.png",
-      "deep_status": "reviewed_visual_and_code_fake_liquid_heightmap",
-      "preview_capability": "complete",
-      "topics": [
-        "shader-fundamentals",
-        "procedural-noise",
-        "volumetric-clouds",
-        "water-terrain-nature",
-        "lighting-materials",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 1,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 2,
-        "texture": 1,
-        "volume": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "cll3R4",
-      "name": "Path Tracing (Disney BRDF)",
-      "zh_subtitle": "以程序几何为核心的三维 shader",
-      "author": "XT95",
-      "likes": 114,
-      "sequence": 997,
-      "priority": "P1",
-      "score": 38,
-      "categories": [
-        "complex-technique",
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap"
-      ],
-      "reasons": [
-        "Preview capability is visual-only.",
-        "Path tracing / ray tracing topic needs technique audit and exercise design.",
-        "Simulation / fluid topic needs runtime behavior audit and exercise design.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/cll3R4",
-      "document_path": "curation/deep-generated/shaders/cll3R4-Path_Tracing_Disney_BRDF_.md",
-      "local_folder": "assets/love-top-1000/000114-cll3R4-Path_Tracing_Disney_BRDF_",
-      "render_sample": "",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "lighting-materials",
-        "path-tracing",
-        "postprocessing",
-        "multi-pass-feedback",
-        "simulation-fluid",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 5,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
     {
       "id": "7tjSDh",
       "name": "Bidirectional Laser Tracer",
