@@ -7,34 +7,34 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 ## Summary
 
 - Shader records: 1000
-- Queued records: 303
+- Queued records: 300
 - P0: 0
-- P1: 51
+- P1: 48
 - P2: 252
 - Second-pass reviewed in corpus: 1000
 - Needs second-pass review in corpus: 0
-- Quality-audited in corpus: 6
-- Needs quality audit in queue: 303
+- Quality-audited in corpus: 9
+- Needs quality audit in queue: 300
 
 ## Priority Counts
 
 | Priority | Count |
 |---|---:|
 | P0 | 0 |
-| P1 | 51 |
+| P1 | 48 |
 | P2 | 252 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| complex-technique | 206 |
-| top-200-audit | 194 |
-| multi-pass-feedback | 146 |
-| preview-capability-gap | 106 |
-| media-runtime-audit | 100 |
-| missing-media | 59 |
-| interaction-audit | 58 |
+| complex-technique | 203 |
+| top-200-audit | 193 |
+| multi-pass-feedback | 143 |
+| preview-capability-gap | 103 |
+| media-runtime-audit | 97 |
+| interaction-audit | 57 |
+| missing-media | 57 |
 | preview-or-render-issue | 33 |
 | rights-risk-review | 12 |
 
@@ -42,15 +42,12 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 
 | Review State | Count |
 |---|---:|
-| needs-quality-audit | 303 |
+| needs-quality-audit | 300 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Review State | Audit Categories | Reasons |
 |---|---:|---|---|---|---|---|
-| P1 | 56 | [Dust [417 Chars]<br>把体积光、重复盒分形、随机尘埃采样和色散压缩进极短代码的 sh...](../curation/deep-generated/shaders/cdG3Wd-Dust_417_Chars_.md) | cdG3Wd | needs-quality-audit | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 161).<br>Preview capability is missing-media.<br>1 missing media input(s). |
-| P1 | 56 | [[4k] Sync Cord - Revision 2020<br>音乐同步的 4k intro 风格 buffered rayt...](../curation/deep-generated/shaders/Ws2cDD-_4k_Sync_Cord_-_Revision_2020.md) | Ws2cDD | needs-quality-audit | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap | Preview capability is missing-media.<br>1 missing media input(s).<br>Path tracing / ray tracing topic needs technique audit and exercise design. |
-| P1 | 56 | [Space Glider 2020 VR<br>自然景观场景，包含地形、天空或云层](../curation/deep-generated/shaders/MdGfDG-Space_Glider_2020_VR.md) | MdGfDG | needs-quality-audit | complex-technique, interaction-audit, media-runtime-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Path tracing / ray tracing topic needs technique audit and exercise design.<br>Simulation / fluid topic needs runtime behavior audit and exercise design. |
 | P1 | 54 | [Homecomputer<br>SoundCloud 音乐可视化 shader](../curation/deep-generated/shaders/XdVGWt-Homecomputer.md) | XdVGWt | needs-quality-audit | complex-technique, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, rights-risk-review | Preview capability is missing-media.<br>1 missing media input(s).<br>Simulation / fluid topic needs runtime behavior audit and exercise design. |
 | P1 | 52 | [Bricks Game<br>完整的 Shadertoy 打砖块游戏](../curation/deep-generated/shaders/MddGzf-Bricks_Game.md) | MddGzf | needs-quality-audit | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 71).<br>Preview capability is missing-media.<br>1 missing media input(s). |
 | P1 | 52 | [[SH16C] Voxel Game<br>在 Shadertoy 多 pass 中运行的微型 Minec...](../curation/deep-generated/shaders/MtcGDH-_SH16C_Voxel_Game.md) | MtcGDH | needs-quality-audit | interaction-audit, media-runtime-audit, missing-media, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 168).<br>Preview capability is missing-media.<br>1 missing media input(s). |
@@ -128,4 +125,7 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 | P2 | 31 | [[SH16B]Escape<br>高速隧道逃离场景](../curation/deep-generated/shaders/4lcGWr-_SH16B_Escape.md) | 4lcGWr | needs-quality-audit | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 31 | [STARRY NIGHT<br>月光星空体积云 shader](../curation/deep-generated/shaders/3dlfWs-STARRY_NIGHT.md) | 3dlfWs | needs-quality-audit | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 31 | [LIGHTNING<br>雷暴体积云 shader](../curation/deep-generated/shaders/WscyWB-LIGHTNING.md) | WscyWB | needs-quality-audit | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| ... | ... | ... | ... | ... | ... | 223 more in JSON report |
+| P2 | 31 | [Production Sky Rendering<br>Hillaire 2020 风格生产天空 LUT shader](../curation/deep-generated/shaders/slSXRW-Production_Sky_Rendering.md) | slSXRW | needs-quality-audit | complex-technique, multi-pass-feedback, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue_production_sky.<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P2 | 30 | [[SH17C] Physically Based Shading<br>完整的 PBR 教学 shader/课件](../curation/deep-generated/shaders/4sSfzK-_SH17C_Physically_Based_Shading.md) | 4sSfzK | needs-quality-audit | interaction-audit, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 36).<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
+| P2 | 30 | [[SH17C] Raymarching tutorial<br>完全用 Shadertoy 实现的 raymarching 交互教程](../curation/deep-generated/shaders/4dSfRc-_SH17C_Raymarching_tutorial.md) | 4dSfRc | needs-quality-audit | interaction-audit, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 91).<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
+| ... | ... | ... | ... | ... | ... | 220 more in JSON report |

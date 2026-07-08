@@ -26,7 +26,7 @@ draft_source: curation/generated/shaders/MdGfDG-Space_Glider_2020_VR.md
 
 代码结构初判为 multi-buffer feedback renderer，复杂度为 high。
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling；interaction-state: keyboard / VR / shader state machine。
 
 - GLSL 行数：11456
 - GLSL 字节数：408937
@@ -85,6 +85,15 @@ Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云�
 - Pass 分工：Buffer A 负责游戏状态、飞行器状态、轨道/地形/输入处理与调试 buffer 显示；Buffer C/D 使用 volume noise 和大气采样缓存云层、散射、skylight、terrain/object atmosphere sample；Image 端通过 `render()`、`get_render_ray()`、`scene_raycast_terrain()`、`scene_raycast_objects()`、`ac_transmittance()` 等函数把地形、海面、天体、座舱/夜视和 VR 视角合成。
 - 预览缺口：队列标成 visual-only 是合理的。它依赖 keyboard 启动/切换、volume 噪声、多个 buffer 的固定地址编码和可选 VR 入口；单帧默认预览只能看到某个初始状态，不能代表飞行、地图、起飞点选择和 VR 体验。
 - 可复用价值：适合作为“把状态机塞进 RGBA buffer 的大型 shader 工程”样本，也适合作为行星大气散射、海面水下散射、Kepler 轨道/飞行器状态、VR ray 构造的参考。AI 生成类似效果时应拆成状态 buffer、地形/大气预计算 buffer、最终 shading 三层，不要试图压成单 pass。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：本条目已经完成质量审计，可作为“大型 Shadertoy 工程架构 / 行星飞行模拟 / VR 渲染入口”案例进入教学手册；当前 visual-only 状态是合理预览限制，不代表缺少核心资产。
+- 技术定位：它不是单纯的太空背景或云层 shader，而是六段式工程。Common 定义 `VehicleState`、`PlanetState`、`Kepler`、大气和地形数据结构；Buffer A 负责 simulation/update logic；Buffer B 构建 terrain elevation model；Buffer C 处理 atmospheric scattering；Buffer D 主渲染地形、对象、海面/水下和大气；Image 做 postprocess、HMD/文字 overlay。
+- 运行依赖判断：metadata 中 texture 和 volume 资源均标记为 `exists`，没有 missing media；预览限制来自 keyboard 输入、VR 入口、四个 buffer 的状态地址编码和 volume noise。它不属于 musicstream/audio 缺口。
+- 预览风险：默认单帧可能只看到行星或初始菜单，不能代表起飞点选择、转移序列、自由飞行、地图/调试模式和 VR 视角。前端应把它标成“可静态视觉预览，但完整行为需交互状态驱动”。
+- 教学练习：先画 pass 架构图并标出 A/B/C/D/Image 数据流；只读 Buffer A 的 `vs_pace_frame`、`ps_pace` 和 start position 逻辑理解状态机；再读 Buffer C/D 的 `scene_raycast_terrain`、`ac_transmittance`、`render` 和 `get_render_ray`；最后比较 Image 的普通输出与 `mainVR`/HMD overlay 路径。
 
 ## 结构化初稿来源
 

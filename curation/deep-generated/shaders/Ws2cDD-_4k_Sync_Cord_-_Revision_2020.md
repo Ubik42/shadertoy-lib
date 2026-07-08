@@ -47,3 +47,12 @@ Image pass 从 Buffer A 读取结果，并用 25 次附近采样做后期扩散/
 - 资源判断：没有模型资源；线缆、盒体、柱体和灯光全是程序 ray tracing。musicstream 是原始演出同步音轨，当前 GLSL 没有采样 `iChannel1`，而是用固定 BPM 与 `StartOffset` 对齐。
 - 当前预览问题：本地截图可显示结构，但不能覆盖完整 170 BPM 时间轴和多 section 灯光变化；短 settle 会保留采样噪声。
 - 后续排查动作：增加按 time offset 抽帧，覆盖 intro、section A/B、break、end；知识库拆“BPM section 时间轴”“程序 box/cyl ray tracer”“buffer 多采样 DOF/扩散”三个条目。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：本条目已经完成源码与教学质量审计，可作为“音乐时间轴 4k intro / 程序 ray tracer / 多采样 DOF”案例进入教学手册；musicstream 缺口只影响原作音画同步体验，不阻塞视觉结构学习。
+- 技术定位：它不是 SDF raymarch，而是 `box`、`cyl`、`trace` 组成的解析求交小型 ray tracer。`bpm = basetime * 170./60. - 8.` 和 `section=int(bpm/16.)` 驱动场景、灯光、相机与 roughness，Buffer A 40 sample + 3 bounce 形成采样噪声美学，Image 做 25 tap bloom 和 tonemap。
+- 运行依赖判断：metadata 有 SoundCloud 音轨，但当前 GLSL 没有读取音频纹理；同步通过固定 `StartOffset` 和 170 BPM 时间公式完成。离线预览可分析视觉结构，但不能复现“听音乐时正好卡点”的体验。
+- 预览风险：随机截图只能覆盖某个 section，且短 settle 下噪声很明显。前端应提供按时间点抽帧：intro、section A、break+B、break2、end，避免把它看成单一蓝色隧道。
+- 教学练习：固定 `section` 比较不同 `scene/light` 分支；把 `SAMPLE_COUNT` 降到 1/8/40 观察采样噪声与 DOF；关闭 Image pass bloom 看 Buffer A 原始路径追踪结果；输出 `boxid` 或 `light` 分支辅助理解节奏化灯光。

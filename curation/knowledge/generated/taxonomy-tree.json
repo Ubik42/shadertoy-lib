@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T08:52:39.307Z",
+  "generated_at": "2026-07-08T08:57:35.563Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "node_count": 118,
   "counts": {
@@ -70,12 +70,12 @@
       "technique.geometry.sdf-raymarching": 731,
       "technique.geometry.two-d-sdf": 61,
       "technique.geometry.voxel-grid": 53,
-      "technique.media-input": 1255,
+      "technique.media-input": 1254,
       "technique.media-input.cubemap": 97,
       "technique.media-input.keyboard": 89,
       "technique.media-input.mic-webcam": 53,
       "technique.media-input.mouse": 260,
-      "technique.media-input.music-fft": 173,
+      "technique.media-input.music-fft": 172,
       "technique.media-input.sound-pass": 43,
       "technique.media-input.texture-sampling": 484,
       "technique.media-input.video": 56,
@@ -110,14 +110,14 @@
       "technique.runtime.preview-issue": 47,
       "technique.runtime.visual-only": 75,
       "technique.runtime.volume-resource": 158,
-      "technique.state-simulation": 839,
+      "technique.state-simulation": 840,
       "technique.state-simulation.cellular-automata": 5,
       "technique.state-simulation.feedback-buffer": 216,
       "technique.state-simulation.fluid": 118,
       "technique.state-simulation.multi-pass": 293,
       "technique.state-simulation.particles": 100,
       "technique.state-simulation.reaction-diffusion": 10,
-      "technique.state-simulation.temporal-accumulation": 97,
+      "technique.state-simulation.temporal-accumulation": 98,
       "visual": 1000,
       "visual.abstract-pattern": 120,
       "visual.abstract-pattern.fractal": 34,
@@ -1301,7 +1301,7 @@
         "technique.state-simulation.cellular-automata"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 839
+      "all_path_count": 840
     },
     {
       "id": "multi-pass",
@@ -1334,7 +1334,7 @@
       "parent_path": "technique.state-simulation",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 97
+      "all_path_count": 98
     },
     {
       "id": "fluid",
@@ -1398,7 +1398,7 @@
         "technique.media-input.mouse"
       ],
       "primary_visual_count": 0,
-      "all_path_count": 1255
+      "all_path_count": 1254
     },
     {
       "id": "texture-sampling",
@@ -1442,7 +1442,7 @@
       "parent_path": "technique.media-input",
       "children": [],
       "primary_visual_count": 0,
-      "all_path_count": 173
+      "all_path_count": 172
     },
     {
       "id": "sound-pass",

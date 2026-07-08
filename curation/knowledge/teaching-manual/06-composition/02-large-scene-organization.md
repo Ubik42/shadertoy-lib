@@ -189,7 +189,7 @@
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#865 Rainy London / 太空、星云或天体视觉效果、#960 I've seen... / 太空、星云或天体视觉效果、#257 Homeward / 多 pass 峡谷飞行短片 shader
+#865 Rainy London / 太空、星云或天体视觉效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#960 I've seen... / 太空、星云或天体视觉效果、#257 Homeward / 多 pass 峡谷飞行短片 shader
 
 **边界与注意**
 
@@ -318,7 +318,7 @@ Shuto Highway 83 是一个单 pass 程序化城市/高速道路 shader。它把�
 - 学习位置：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头
 - 难度与角色：5 / 封顶，优先级 96
 - 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：星空、星云、行星与宇宙尺度、云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、地形、山谷、沙漠与自然场景、键盘、音乐 FFT、抗锯齿
+- 技术标签：星空、星云、行星与宇宙尺度、云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、地形、山谷、沙漠与自然场景、键盘、抗锯齿、Bloom_Glow
 - Pass/Input：pass buffer 4，common 1，image 1；input buffer 14，keyboard 2，texture 2，volume 2；预览 视觉可预览
 
 **为什么读它**
@@ -327,7 +327,7 @@ Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云�
 
 **做法拆解**
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：11456 - GLSL 字节数：408937 - 主要函数名：B2bearing, Linfinity, NDF, NDFdisk, NDFintegral, NDFphase, aaa_box, aaa_cov, aaa_disk, aaa_hline, aaa_interval, aaa_interval2, aaa_line, aaa_rect, aaa_ring, aaa_step, aaa_ste…
+代码结构初判为 multi-buffer feedback renderer，复杂度为 high。 主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling；interaction-state: keyboard / VR / shader state machine。 - GLSL 行数：11456 - GLSL 字节数：408937 - 主要函数名：B2bearing, Linfinity, NDF, NDFdisk, NDFintegral, NDFphase, aaa_box, aaa_cov, aaa_disk, aaa_hline, aaa_interval, aaa_interval2, aaa_line, aaa_rect, aaa_ring, …
 
 **独特亮点**
 
@@ -341,7 +341,7 @@ Space Glider 2020 VR 是一个自然景观场景，包含地形、天空或云�
 
 **对照阅读**
 
-#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#726 ValleyRace / 面向速度感的多 pass 程序场景、#101 Tree in the wind / 全程序的风中枫树场景
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#101 Tree in the wind / 全程序的风中枫树场景
 
 **边界与注意**
 
@@ -1063,7 +1063,7 @@ Image + Common。Common 里放旋转、随机哈希、面板/太阳能板/六边
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#879 Space Race / 大型单 pass 太空赛车 raymarch shader、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景
+#879 Space Race / 大型单 pass 太空赛车 raymarch shader、#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层
 
 **边界与注意**
 
@@ -1139,7 +1139,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#101 Tree in the wind / 全程序的风中枫树场景、#726 ValleyRace / 面向速度感的多 pass 程序场景
+#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#101 Tree in the wind / 全程序的风中枫树场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#726 ValleyRace / 面向速度感的多 pass 程序场景
 
 **边界与注意**
 
@@ -1177,7 +1177,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#726 ValleyRace / 面向速度感的多 pass 程序场景
+#992 [SH16B] Mach 1 / [SH16B] Mach 1 是一个程序化水体或海面效果、#95 Meta CRT / 把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#726 ValleyRace / 面向速度感的多 pass 程序场景
 
 **边界与注意**
 
@@ -1288,7 +1288,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景
+#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景、#182 Red Crash - Procedural GFX / 程序化科幻坠毁场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层
 
 **边界与注意**
 
@@ -1363,7 +1363,7 @@ Buffer A 专门做每帧只需算一次的动画状态，把太阳方向、相�
 
 **对照阅读**
 
-#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#726 ValleyRace / 面向速度感的多 pass 程序场景
+#883 [SIG15] Eve Arrives / 把 Eve 风格 SDF 角色放进程序荒地镜头的电影化 shader、#115 Greek Temple / 程序希腊神庙场景、#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层
 
 **边界与注意**
 
@@ -1515,7 +1515,7 @@ Piano 是一个用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的
 
 **对照阅读**
 
-#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#726 ValleyRace / 面向速度感的多 pass 程序场景、#6 Rainforest / 程序化山地雨林渲染器、#119 English Lane / 无限英式乡间小路场景系统
+#726 ValleyRace / 面向速度感的多 pass 程序场景、#811 Space Glider 2020 VR / 自然景观场景，包含地形、天空或云层、#6 Rainforest / 程序化山地雨林渲染器、#119 English Lane / 无限英式乡间小路场景系统
 
 **边界与注意**
 

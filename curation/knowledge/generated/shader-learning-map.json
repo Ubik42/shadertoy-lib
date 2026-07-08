@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T08:52:50.267Z",
+  "generated_at": "2026-07-08T08:57:41.280Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -110073,7 +110073,6 @@
         "simulation-fluid",
         "patterns-geometry",
         "space-energy",
-        "audio-sound",
         "interaction-game-ui",
         "texture-media",
         "visual-composition"
@@ -110118,7 +110117,6 @@
       "visual_category": "主分类/UI_游戏_教学/教程_技法图鉴",
       "technique_paths": [
         "技术实现/音视频与输入/键盘",
-        "技术实现/音视频与输入/音乐 FFT",
         "技术实现/后处理/抗锯齿",
         "技术实现/后处理/Bloom_Glow",
         "技术实现/后处理/色调映射",
@@ -110132,7 +110130,8 @@
         "技术实现/运行能力/仅视觉预览",
         "技术实现/运行能力/依赖 Volume 资源",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/多 Pass 管线"
+        "技术实现/状态与模拟/多 Pass 管线",
+        "技术实现/状态与模拟/时间累积"
       ],
       "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
@@ -110142,6 +110141,11 @@
             "chapter": "systems.multipass-feedback",
             "score": 10,
             "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
           },
           {
             "chapter": "systems.multipass-feedback",
@@ -110189,14 +110193,9 @@
             "reason": "文本强调后处理"
           },
           {
-            "chapter": "systems.audio-interaction",
-            "score": 8,
-            "reason": "音频 topic"
-          },
-          {
-            "chapter": "systems.audio-interaction",
-            "score": 4,
-            "reason": "交互 topic"
+            "chapter": "foundation.hash-random-noise",
+            "score": 18,
+            "reason": "程序噪声 topic"
           }
         ],
         "manual_reasons": [
