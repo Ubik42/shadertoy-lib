@@ -80,7 +80,7 @@ const treeOutFile = resolve(repoRoot, 'curation/knowledge/generated/taxonomy-tre
 const markdownOutFile = resolve(repoRoot, 'curation/knowledge/taxonomy-map.md');
 
 const visualRules: Rule[] = [
-  { path: 'visual.nature.water.ocean-sea', topicBoosts: ['water-terrain-nature'], signals: terms([['海面|海浪|海洋|大海|\\bsea\\b|ocean|waves?|seascape', 26]]) },
+  { path: 'visual.nature.water.ocean-sea', topicBoosts: ['water-terrain-nature'], signals: terms([['anime water splash FX|water splash|splash FX|动漫水花|风格化水花|水花|溅射|泡沫环|冲击环', 76], ['海面|海浪|海洋|大海|\\bsea\\b|ocean|waves?|seascape', 26]]) },
   { path: 'visual.nature.water.river-lake', topicBoosts: ['water-terrain-nature'], signals: terms([['河流|湖泊|湖水|river|lake|stream', 28]]) },
   { path: 'visual.nature.water.underwater', signals: terms([['水下|潜水|underwater|submerge|submerged', 18]]) },
   { path: 'visual.nature.water.rain-droplets', signals: terms([['雨滴|水珠|玻璃水|raindrop|rain drop|droplet|wet glass', 18]]) },
@@ -102,10 +102,10 @@ const visualRules: Rule[] = [
   { path: 'visual.cosmic-sci-fi.planet-moon', topicBoosts: ['space-energy'], signals: terms([['小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn', 54]]) },
   { path: 'visual.cosmic-sci-fi.black-hole-gravity', signals: terms([['黑洞|引力|black.?hole|gravity|gravitational', 20]]) },
   { path: 'visual.cosmic-sci-fi.spacecraft-structure', signals: terms([['飞船残骸|飞船坠毁|坠毁飞船|太空飞船|飞船|太空结构|crashed spaceship|spacecraft wreck|spaceship|spacecraft|starship|space station', 72]]) },
-  { path: 'visual.cosmic-sci-fi.energy-laser-plasma', topicBoosts: ['space-energy'], signals: terms([['Dynamical Flame|flaming dynamical system|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid', 90], ['爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava', 36]]) },
+  { path: 'visual.cosmic-sci-fi.energy-laser-plasma', topicBoosts: ['space-energy'], signals: terms([['Dynamical Flame|flaming dynamical system|Lightsaber Duel|lightsaber|light saber|光剑|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid', 90], ['爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava', 36]]) },
   { path: 'visual.material-object.glass-crystal-gem', signals: terms([['假玻璃|玻璃状|玻璃材质|透明介质|玻璃球|色散折射|酒液|反射折射|glassy|glassy field|glass|crystal|gem|diamond|jewel|chromatic dispersion', 68]]) },
   { path: 'visual.material-object.metal-pbr', topicBoosts: ['lighting-materials'], signals: terms([['PBR材质|材质球|Disney BRDF|\\bPBR\\b|\\bBRDF\\b|\\bGGX\\b|roughness|metallic|金属|金属感|metal|\\bgold\\b|\\bsilver\\b', 38]]) },
-  { path: 'visual.material-object.wax-skin-sss', signals: terms([['蜡质|皮肤|次表面|skin|wax', 30]]) },
+  { path: 'visual.material-object.wax-skin-sss', signals: terms([['Subsurface lattice|subsurface lattice|fake subsurface scattering|pseudo-organic|有机 lattice|有机网格|半透明网格|次表面网格|伪有机材质', 74], ['subsurface|\\bsss\\b|蜡质|皮肤|次表面|skin|wax', 44]]) },
   { path: 'visual.material-object.liquid-slime-gel', signals: terms([['水元素|水体角色|透明水体|水构成|水人|假流体高度场|液体高度场|反馈高度场|油膜|油墨|高黏度|凝胶|黏液|液体|water elemental|water humanoid|\\bslime\\b|\\bgel\\b|\\bliquid\\b|liquid toy', 82]]) },
   { path: 'visual.material-object.mechanical-device', signals: terms([['超音速车|车辆|赛车|汽车|跑车|LED屏|LED 屏|像素屏|音频驱动 LED|pixelScreen|pixel screen|机械|齿轮|活塞|装置|电视|显示器|Thrust SSC|supersonic car|race car|vehicle|\\bcar\\b|crt television|crt monitor|monitor|display device|gear|mechanical|piston|machine|device', 54]]) },
   { path: 'visual.material-object.architecture-city-interior', signals: terms([['建筑|城市|室内|走廊|房间|拱门|柱子|architecture|\\bcity\\b|building|\\broom\\b|corridor|temple|castle|\\barch(?:es)?\\b|pillar', 38]]) },

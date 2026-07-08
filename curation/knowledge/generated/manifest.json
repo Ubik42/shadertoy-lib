@@ -56,14 +56,14 @@
       "reviewed_code_local_preview_issue_restricted_source": 1,
       "reviewed_code_local_preview_issue_volume_feedback_nebula": 1,
       "reviewed_code_musicstream_missing_media": 1,
-      "reviewed_code_preview_failed": 2,
+      "reviewed_code_preview_failed": 1,
       "reviewed_code_preview_failed_cc0": 1,
       "reviewed_code_preview_failed_restricted": 1,
       "reviewed_code_preview_failed_volume_sampler": 1,
-      "reviewed_code_preview_limited": 2,
+      "reviewed_code_preview_limited": 1,
       "reviewed_code_preview_limited_radiance_cascades_cubemap": 1,
       "reviewed_code_preview_limited_water_elemental": 1,
-      "reviewed_visual_and_code": 506,
+      "reviewed_visual_and_code": 505,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_forest_moon_fog_deep": 1,
       "reviewed_visual_and_code_2d_gradient_mesh_wave_warp_deep": 1,
@@ -79,6 +79,7 @@
       "reviewed_visual_and_code_analytic_2d_lighting": 1,
       "reviewed_visual_and_code_analytic_checker_filtering_deep": 1,
       "reviewed_visual_and_code_analytic_sphere_ambient_occlusion_deep": 1,
+      "reviewed_visual_and_code_anime_splash_camera_state": 1,
       "reviewed_visual_and_code_anisotropic_sph_surface_reconstruct": 1,
       "reviewed_visual_and_code_apollonian_voronoi_server_tunnel_deep": 1,
       "reviewed_visual_and_code_archimedean_spiral_decorated_sdf_deep": 1,
@@ -237,6 +238,7 @@
       "reviewed_visual_and_code_kleinian_path_traced_feedback": 1,
       "reviewed_visual_and_code_lava_voronoi_particle_fluid": 1,
       "reviewed_visual_and_code_light_rays_2d": 1,
+      "reviewed_visual_and_code_lightsaber_sdf_volume_runtime_issue": 1,
       "reviewed_visual_and_code_lightweight_dune_heightfield_deep": 1,
       "reviewed_visual_and_code_liquid_carbon_demoscene_dof": 1,
       "reviewed_visual_and_code_livecoded_fractal_flythrough_deep": 1,
@@ -391,6 +393,7 @@
       "reviewed_visual_and_code_stormy_torus_golf_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_stylized_space_orb": 1,
       "reviewed_visual_and_code_submerge_sound_feedback": 1,
+      "reviewed_visual_and_code_subsurface_lattice_volume_runtime_issue": 1,
       "reviewed_visual_and_code_subsurface_lighting_model": 1,
       "reviewed_visual_and_code_synthwave_raymarch_crt_music": 1,
       "reviewed_visual_and_code_teacup_sdf_cloud_sea_micro_scene_deep": 1,
@@ -456,7 +459,7 @@
     "rights_flags": [
       {
         "id": "reviewed_visual_and_code",
-        "count": 975
+        "count": 977
       },
       {
         "id": "cc_by_nc_sa",
@@ -556,7 +559,7 @@
       {
         "id": "visual-composition",
         "title": "Visual Composition / Style",
-        "count": 696
+        "count": 697
       }
     ],
     "pass_types": [

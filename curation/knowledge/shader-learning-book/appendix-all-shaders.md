@@ -986,7 +986,7 @@
 | 980 | Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p... | SDF 基元、布尔组合与 Raymarching | 4 | reference | 93 | [doc](../../deep-generated/shaders/7lsGRf-Pistons_with_Motion_Blur.md) |
 | 981 | Storm in a teacup / 单 pass 微缩 SDF 场景 | 水体与海面 | 3 | core | 89 | [doc](../../deep-generated/shaders/tsVcWt-Storm_in_a_teacup.md) |
 | 982 | Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader | SDF 基元、布尔组合与 Raymarching | 3 | core | 88 | [doc](../../deep-generated/shaders/3dVfDc-Decorated_Christmas_Spiral.md) |
-| 983 | anime water splash FX / 程序化水体或海面效果 | 水体与海面 | 4 | core | 91 | [doc](../../deep-generated/shaders/wldcW2-anime_water_splash_FX.md) |
+| 983 | anime water splash FX / 动漫风格水花构造案例 | 水体与海面 | 4 | core | 91 | [doc](../../deep-generated/shaders/wldcW2-anime_water_splash_FX.md) |
 | 984 | cables2 / 极坐标多股线束 raymarch | SDF 基元、布尔组合与 Raymarching | 2 | case-study | 85 | [doc](../../deep-generated/shaders/wlKXWc-cables2.md) |
 | 985 | SDF Texture Font / 高价值的 SDF 字体参考 | Shader 内应用、小游戏、GUI 与文字系统 | 3 | tutorial | 96 | [doc](../../deep-generated/shaders/llcXRl-SDF_Texture_Font.md) |
 | 986 | Numbers / 无贴图数字打印和调试图表 shader | Shader 内应用、小游戏、GUI 与文字系统 | 2 | tutorial | 90 | [doc](../../deep-generated/shaders/4sf3RN-Numbers.md) |

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T11:20:08.411Z",
+  "generated_at": "2026-07-08T11:24:22.468Z",
   "taxonomy_source": "curation/knowledge/learning-taxonomy-v1.json",
   "override_source": "curation/knowledge/learning-overrides.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
@@ -63,7 +63,7 @@
         "做一个雨窗折射层",
         "比较正弦波和噪声波"
       ],
-      "visual_category": "主分类/自然与环境/水体/海面_海浪",
+      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "technique_paths": [
         "技术实现/几何生成/高度场追踪",
         "技术实现/几何生成/SDF_Raymarching",
@@ -102,6 +102,21 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "主分类是有机/半透明材质"
+          },
+          {
+            "chapter": "material.transparency-sss",
+            "score": 20,
+            "reason": "技术是次表面散射"
+          },
+          {
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "文本强调半透明/SSS"
+          },
+          {
             "chapter": "systems.simulation-fluid-particles",
             "score": 10,
             "reason": "模拟/流体 topic"
@@ -125,21 +140,6 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 16,
             "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 10,
-            "reason": "多 pass/反馈 topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
           }
         ],
         "manual_reasons": [
@@ -1941,7 +1941,7 @@
         "实现一个简单 thickness map",
         "做一组皮肤/蜡/黏液材质对比"
       ],
-      "visual_category": "主分类/生物与角色/动物_怪物",
+      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -6657,7 +6657,7 @@
         "用鼠标注入流体",
         "用键盘切换调试视图"
       ],
-      "visual_category": "主分类/宇宙与科幻/行星_卫星",
+      "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
         "技术实现/音视频与输入/Sound Pass 合成声音",
         "技术实现/音视频与输入/纹理采样",
@@ -6704,6 +6704,21 @@
             "reason": "文本强调噪声/随机"
           },
           {
+            "chapter": "natural.water-ocean",
+            "score": 8,
+            "reason": "水体/地形 topic"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 22,
+            "reason": "主分类是水体"
+          },
+          {
+            "chapter": "natural.water-ocean",
+            "score": 14,
+            "reason": "文本强调水体"
+          },
+          {
             "chapter": "systems.audio-interaction",
             "score": 8,
             "reason": "音频 topic"
@@ -6717,21 +6732,6 @@
             "chapter": "systems.audio-interaction",
             "score": 14,
             "reason": "文本强调音频/交互"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 6,
-            "reason": "光学材质 topic"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 18,
-            "reason": "技术是反射/折射/Fresnel"
-          },
-          {
-            "chapter": "material.reflection-refraction-fresnel",
-            "score": 14,
-            "reason": "文本强调光学透明"
           }
         ],
         "manual_reasons": [
@@ -44759,7 +44759,7 @@
         "用曲线距离生成电弧",
         "写一个极光帘幕"
       ],
-      "visual_category": "主分类/生物与角色/骨骼_动作_程序角色",
+      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
@@ -44815,24 +44815,24 @@
             "reason": "技术是 SDF/Raymarching"
           },
           {
+            "chapter": "natural.fire-energy",
+            "score": 4,
+            "reason": "发光介质邻近 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 8,
+            "reason": "能量效果 topic"
+          },
+          {
+            "chapter": "natural.fire-energy",
+            "score": 20,
+            "reason": "主分类是能量/等离子"
+          },
+          {
             "chapter": "composition.style-illustration",
             "score": 8,
             "reason": "构图风格 topic"
-          },
-          {
-            "chapter": "composition.style-illustration",
-            "score": 22,
-            "reason": "文本强调风格化"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 4,
-            "reason": "纹理/媒体 topic"
-          },
-          {
-            "chapter": "systems.texture-media",
-            "score": 14,
-            "reason": "技术是纹理/媒体输入"
           }
         ],
         "manual_reasons": [
@@ -56838,7 +56838,8 @@
         "lighting-materials",
         "postprocessing",
         "patterns-geometry",
-        "texture-media"
+        "texture-media",
+        "visual-composition"
       ],
       "primary_chapter": "material.transparency-sss",
       "primary_chapter_title": "半透明、次表面散射与有机材质",
@@ -56874,7 +56875,7 @@
         "实现一个简单 thickness map",
         "做一组皮肤/蜡/黏液材质对比"
       ],
-      "visual_category": "主分类/材质与物体/金属_PBR 材质",
+      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
@@ -56884,6 +56885,7 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/PBR_BRDF",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
@@ -56915,21 +56917,6 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "material.pbr-brdf",
-            "score": 18,
-            "reason": "主分类是 PBR/金属材质"
-          },
-          {
-            "chapter": "material.pbr-brdf",
-            "score": 22,
-            "reason": "技术是 PBR/BRDF"
-          },
-          {
-            "chapter": "material.pbr-brdf",
-            "score": 18,
-            "reason": "文本强调 PBR/BRDF"
-          },
-          {
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
@@ -56953,6 +56940,21 @@
             "chapter": "natural.clouds-fog-volume",
             "score": 18,
             "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
+          },
+          {
+            "chapter": "material.pbr-brdf",
+            "score": 22,
+            "reason": "技术是 PBR/BRDF"
           }
         ],
         "manual_reasons": [
@@ -57276,7 +57278,7 @@
         "实现一个简单 thickness map",
         "做一组皮肤/蜡/黏液材质对比"
       ],
-      "visual_category": "主分类/自然与环境/天空与大气/云层_云海",
+      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/SDF_Raymarching",
@@ -57320,24 +57322,9 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "体积云雾 topic"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 18,
-            "reason": "主分类是天空大气"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
+            "chapter": "material.transparency-sss",
             "score": 16,
-            "reason": "技术是体积渲染"
-          },
-          {
-            "chapter": "natural.clouds-fog-volume",
-            "score": 14,
-            "reason": "文本强调体积云雾"
+            "reason": "主分类是有机/半透明材质"
           },
           {
             "chapter": "material.transparency-sss",
@@ -57348,6 +57335,21 @@
             "chapter": "material.transparency-sss",
             "score": 16,
             "reason": "文本强调半透明/SSS"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 18,
+            "reason": "体积云雾 topic"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
+          },
+          {
+            "chapter": "natural.clouds-fog-volume",
+            "score": 14,
+            "reason": "文本强调体积云雾"
           },
           {
             "chapter": "geometry.sdf-primitives-composition",
@@ -62979,7 +62981,7 @@
         "做一个雨窗折射层",
         "比较正弦波和噪声波"
       ],
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/鼠标",
@@ -86441,7 +86443,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/体素_网格遍历",
@@ -86578,7 +86580,7 @@
         "把多个基元组合成一个物件",
         "给 SDF 场景增加 soft shadow"
       ],
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/程序信号/Hash_随机",
@@ -90520,7 +90522,7 @@
         "把单层 noise 叠成 fBM",
         "用噪声驱动颜色、法线或位移"
       ],
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -107664,7 +107666,7 @@
         "写一个 abs-folding 分形",
         "把分形改成发光体积风格"
       ],
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/后处理/色散_RGB Shift",
@@ -120790,7 +120792,7 @@
         "写一个小型文字渲染",
         "用 buffer 存一个菜单状态"
       ],
-      "visual_category": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/纹理采样",
@@ -120831,21 +120833,6 @@
             "reason": "pass 数量 4"
           },
           {
-            "chapter": "natural.fire-energy",
-            "score": 8,
-            "reason": "能量效果 topic"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 20,
-            "reason": "主分类是能量/等离子"
-          },
-          {
-            "chapter": "natural.fire-energy",
-            "score": 14,
-            "reason": "文本强调发光能量"
-          },
-          {
             "chapter": "material.postprocess-color",
             "score": 12,
             "reason": "后处理 topic"
@@ -120864,6 +120851,21 @@
             "chapter": "geometry.sdf-primitives-composition",
             "score": 16,
             "reason": "Raymarching/SDF topic"
+          },
+          {
+            "chapter": "geometry.sdf-primitives-composition",
+            "score": 18,
+            "reason": "技术是 SDF/Raymarching"
+          },
+          {
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "主分类是有机/半透明材质"
+          },
+          {
+            "chapter": "material.transparency-sss",
+            "score": 16,
+            "reason": "文本强调半透明/SSS"
           }
         ],
         "manual_reasons": [
@@ -122042,7 +122044,7 @@
         "实现一个简单 thickness map",
         "做一组皮肤/蜡/黏液材质对比"
       ],
-      "visual_category": "主分类/材质与物体/金属_PBR 材质",
+      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "technique_paths": [
         "技术实现/几何生成/解析几何求交",
         "技术实现/几何生成/曲线_线段距离",
@@ -122061,26 +122063,6 @@
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "material.pbr-brdf",
-            "score": 5,
-            "reason": "真实感渲染 topic"
-          },
-          {
-            "chapter": "material.pbr-brdf",
-            "score": 18,
-            "reason": "主分类是 PBR/金属材质"
-          },
-          {
-            "chapter": "material.pbr-brdf",
-            "score": 22,
-            "reason": "技术是 PBR/BRDF"
-          },
-          {
-            "chapter": "material.pbr-brdf",
-            "score": 18,
-            "reason": "文本强调 PBR/BRDF"
-          },
           {
             "chapter": "material.postprocess-color",
             "score": 12,
@@ -122117,9 +122099,29 @@
             "reason": "文本强调体积云雾"
           },
           {
+            "chapter": "material.pbr-brdf",
+            "score": 5,
+            "reason": "真实感渲染 topic"
+          },
+          {
+            "chapter": "material.pbr-brdf",
+            "score": 22,
+            "reason": "技术是 PBR/BRDF"
+          },
+          {
+            "chapter": "material.pbr-brdf",
+            "score": 18,
+            "reason": "文本强调 PBR/BRDF"
+          },
+          {
             "chapter": "material.reflection-refraction-fresnel",
             "score": 6,
             "reason": "光学材质 topic"
+          },
+          {
+            "chapter": "material.reflection-refraction-fresnel",
+            "score": 18,
+            "reason": "技术是反射/折射/Fresnel"
           }
         ],
         "manual_reasons": [
@@ -125932,7 +125934,7 @@
         "用鼠标注入流体",
         "用键盘切换调试视图"
       ],
-      "visual_category": "主分类/生物与角色/细胞_血管_有机结构",
+      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "technique_paths": [
         "技术实现/几何生成/曲线_线段距离",
         "技术实现/几何生成/SDF_Raymarching",
@@ -127596,7 +127598,7 @@
         "给体素块加边线",
         "把 hash cell 变成随机城市/方块地形"
       ],
-      "visual_category": "主分类/抽象与图案/分形",
+      "visual_category": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/几何生成/体素_网格遍历",
@@ -127669,14 +127671,14 @@
             "reason": "输入类型 keyboard"
           },
           {
-            "chapter": "geometry.space-repetition-folding",
+            "chapter": "natural.clouds-fog-volume",
             "score": 18,
-            "reason": "分形/折叠 topic"
+            "reason": "体积云雾 topic"
           },
           {
-            "chapter": "geometry.space-repetition-folding",
-            "score": 18,
-            "reason": "主分类是分形"
+            "chapter": "natural.clouds-fog-volume",
+            "score": 16,
+            "reason": "技术是体积渲染"
           }
         ],
         "manual_reasons": [
@@ -133540,7 +133542,7 @@
       "sequence": 983,
       "id": "wldcW2",
       "name": "anime water splash FX",
-      "zh_subtitle": "程序化水体或海面效果",
+      "zh_subtitle": "动漫风格水花构造案例",
       "author": "morimea",
       "source_url": "https://www.shadertoy.com/view/wldcW2",
       "document_path": "curation/deep-generated/shaders/wldcW2-anime_water_splash_FX.md",
@@ -133578,12 +133580,12 @@
       "difficulty": 4,
       "role": "core",
       "priority": 91,
-      "why_learn": "anime water splash FX 是一个程序化水体或海面效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、procedural noise / fbm、Voronoi / cellular、lighting / material shading。它还会采样 k…",
+      "why_learn": "anime water splash FX 是一个动漫风格水花构造案例。它用平面承载水面图案，用圆柱表现上冲水柱，用球体/局部 SDF 近似水团和水雾，再用 Voronoi、噪声和极坐标环线做出白色破碎边、同心扩散圈和图形化泡沫。Buffer A 的主要价值是交互相机模板，而不是流体反馈模拟。 它适合放在教学手册的“风格化水体特效”章节：学习目标不是求解水…",
       "key_takeaways": [
-        "用距离场或 raymarching 把几何体直接写在片元着色器里。",
-        "用 hash/noise/fbm 叠加出自然纹理、形变和细节。",
-        "用上一帧 buffer 做时间积累、反馈或稳定采样。",
-        "把外部纹理/音频/视频等输入当作可替换资源层。"
+        "get_voronoi_texture() 把极坐标、双层 Voronoi 和环形噪声混在一起，适合做漫画水花的破碎白边。",
+        "get_rings() 用 length(p)、mod() 和噪声扰动生成扩散环线，比直接画圆更有水面冲击感。",
+        "水柱不是体积模拟，而是圆柱解析相交加包裹 Voronoi 纹理；两套 180 度旋转 UV 用来减轻接缝。",
+        "get_colorSphere() 在简化 SDF 内做少量步进和颜色混合，给中心水团一点体积/云雾感。"
       ],
       "prerequisites": [
         "噪声/fBM",
@@ -133595,57 +133597,27 @@
         "做一个雨窗折射层",
         "比较正弦波和噪声波"
       ],
-      "visual_category": "主分类/自然与环境/天空与大气/大气散射",
+      "visual_category": "主分类/自然与环境/水体/海面_海浪",
       "technique_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/粒子系统",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/粒子系统"
       ],
       "preview_capability": "visual-only",
       "review_status": "manual_deep_read",
       "evidence": {
         "score_signals": [
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 10,
-            "reason": "多 pass/反馈 topic"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 20,
-            "reason": "技术是多 pass/反馈/时间累积"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 16,
-            "reason": "文本强调多 pass/反馈"
-          },
-          {
-            "chapter": "systems.multipass-feedback",
-            "score": 6,
-            "reason": "pass 数量 3"
-          },
           {
             "chapter": "foundation.hash-random-noise",
             "score": 18,
@@ -133672,16 +133644,46 @@
             "reason": "文本强调噪声/随机"
           },
           {
-            "chapter": "systems.simulation-fluid-particles",
+            "chapter": "systems.multipass-feedback",
             "score": 10,
-            "reason": "模拟/流体 topic"
+            "reason": "多 pass/反馈 topic"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 20,
+            "reason": "技术是多 pass/反馈/时间累积"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 16,
+            "reason": "文本强调多 pass/反馈"
+          },
+          {
+            "chapter": "systems.multipass-feedback",
+            "score": 6,
+            "reason": "pass 数量 3"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 4,
+            "reason": "交互 topic"
+          },
+          {
+            "chapter": "systems.audio-interaction",
+            "score": 18,
+            "reason": "技术是音频/输入交互"
           }
         ],
         "manual_reasons": [
           "anime water splash FX",
           "Common/Buffer A 保存相机键盘状态，Image 用 Cylinder/Sphere/Ground intersections、voronoi/fbm 和材质函数生成动画水花"
         ],
-        "summary_excerpt": "anime water splash FX 是一个程序化水体或海面效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、procedural noise / fbm、Voronoi / cellular、lighting / material shading。它还会采样 keyboard 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。"
+        "summary_excerpt": "anime water splash FX 是一个动漫风格水花构造案例。它用平面承载水面图案，用圆柱表现上冲水柱，用球体/局部 SDF 近似水团和水雾，再用 Voronoi、噪声和极坐标环线做出白色破碎边、同心扩散圈和图形化泡沫。Buffer A 的主要价值是交互相机模板，而不是流体反馈模拟。 它适合放在教学手册的“风格化水体特效”章节：学习目标不是求解水动力，而是把水花拆成平面纹理、水柱贴花、水雾体积感和清晰的图形轮廓。"
       }
     },
     {

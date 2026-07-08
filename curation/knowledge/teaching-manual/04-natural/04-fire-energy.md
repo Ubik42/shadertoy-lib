@@ -42,7 +42,7 @@
 | #904 Re-entry / 单 pass 的重返大气体积火球 | 已深读，已有二次复查记录（reviewed_visual_and_code_reentry_volume_cc_by_nc_sa） | 一个单 pass 的重返大气体积火球。它把可 raymarch 的燃烧核心、主尾焰体积、粒子体积和星空背景叠在同一条射线路径上，适合学习“几何命中距离如何限制体积合成”的写法。 | [doc](../../../deep-generated/shaders/4dGyRh-Re-entry.md) |
 | #176 Sun surface / 太阳表面体积 raymarch shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个太阳表面体积 raymarch shader。它用噪声高度场和周期 torus 结构构造喷发起伏，再在射线接近表面时按密度累积颜色，最后用火焰/黑体色板把密度映射为高亮等离子体。 | [doc](../../../deep-generated/shaders/XlSSzK-Sun_surface.md) |
 | #271 Flames / 空间反演和体积噪声结合的火焰 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_restricted_source） | 一个空间反演和体积噪声结合的火焰 shader。它把采样空间反演、扭转并用多层上升噪声扰动，再通过固定步长体积积分累积暖白、橙色和暗紫的火焰云纹。 | [doc](../../../deep-generated/shaders/MsXGRf-Flames.md) |
-| #331 Lightsaber Duel / 程序动画光剑对决 shader | 已深读，已有二次复查记录（reviewed_code_preview_failed） | 一个程序动画光剑对决 shader。它用 SDF 组合出两个卡通角色和光剑，通过手写姿态序列与简化 IK 驱动攻击/格挡循环，再用体积雾积分和光剑距离场生成红绿发光、接触闪光和夜景散射。 | [doc](../../../deep-generated/shaders/lsVXRh-Lightsaber_Duel.md) |
+| #331 Lightsaber Duel / 程序动画光剑对决 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_lightsaber_sdf_volume_runtime_issue） | 一个程序动画光剑对决 shader。它用 SDF 组合出两个卡通角色和光剑，通过手写姿态序列与简化 IK 驱动攻击/格挡循环，再用体积雾积分和光剑距离场生成红绿发光、接触闪光和夜景散射。 | [doc](../../../deep-generated/shaders/lsVXRh-Lightsaber_Duel.md) |
 
 ### 横向比较顺序
 
@@ -413,7 +413,7 @@ map(p) 先保存原始位置 r，再把空间做反演 p = -4.0*p/dot(p,p)，这
 - 深读：[doc](../../../deep-generated/shaders/lsVXRh-Lightsaber_Duel.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 火焰、极光、闪电、等离子与能量线
 - 难度与角色：5 / 封顶，优先级 91
-- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_failed）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_lightsaber_sdf_volume_runtime_issue）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、云、雾、烟与体积积分、大型场景组织、材质 ID、模块化与镜头、SDF_Raymarching、纹理采样、Value_Perlin_Simplex 噪声、体积渲染、可完整预览
 - Pass/Input：pass image 1；input texture 1，volume 1；预览 完整可预览
 
@@ -441,7 +441,7 @@ map(p) 先保存原始位置 r，再把空间做反演 p = -4.0*p/dot(p,p)，这
 
 **边界与注意**
 
-- 历史 preview 对 volume texture/textureLod 支持不足，当前截图为失败样本；需在现有 volume 支持下重跑。
+- 本地 render sample 仍是失败样本；需要继续排查 volume texture 与 textureLod 路径。
 - 作品包含 Star Wars/lightsaber 语境和外部 IP 指涉；适合作个人学习理解，不应进入训练素材池。
 
 ### #971 Anatomy of an explosion / 体积爆炸入门 shader

@@ -6,13 +6,16 @@ name: Lightsaber Duel
 author: Maurogik
 source_url: https://www.shadertoy.com/view/lsVXRh
 local_folder: assets/love-top-1000/000210-lsVXRh-Lightsaber_Duel
+thumbnail: assets/love-top-1000/000210-lsVXRh-Lightsaber_Duel/thumbnail.jpg
 render_sample: artifacts/render-samples/lsVXRh-Lightsaber_Duel.png
-deep_status: reviewed_code_preview_failed
+deep_status: reviewed_visual_and_code_lightsaber_sdf_volume_runtime_issue
 ```
 
 ## 视觉判断
 
-本地历史截图是黑屏；旧渲染日志里出现 `textureLod` overload/volume texture 相关编译失败。因此这张截图不能代表 shader 原始效果。当前 capability 报告已把 volume 标为可支持，但这个条目还需要在当前 viewer 下重新渲染验证。metadata 和源码显示它应是两个简化角色进行光剑对决，包含绿色/红色光剑、夜景、体积雾和发光散射。
+源站缩略图是有效画面：夜色雾气中两个简化卡通角色进行光剑对决，一把红色、一把绿色，光剑照亮角色、地面和周围体积雾。本地 `render_sample` 仍是黑屏/loading，因此不能用本地截图评价视觉质量，但源码和缩略图可以确认预期效果。
+
+视觉上它应归入“光剑/能量线 + 程序角色动画 + 体积雾夜景”。作品包含明确 Star Wars/lightsaber 语境，只适合作为个人学习和技术拆解参考。
 
 ## 代码理解
 
@@ -32,7 +35,7 @@ deep_status: reviewed_code_preview_failed
 
 ## 局限
 
-- 历史 preview 对 volume texture/`textureLod` 支持不足，当前截图为失败样本；需在现有 volume 支持下重跑。
+- 本地 render sample 仍是失败样本；需要继续排查 volume texture 与 `textureLod` 路径。
 - 作品包含 Star Wars/lightsaber 语境和外部 IP 指涉；适合作个人学习理解，不应进入训练素材池。
 
 ## 二次复查记录
@@ -43,3 +46,12 @@ deep_status: reviewed_code_preview_failed
 - 资源判断：没有模型资源；依赖 noise texture ch0 和 volume ch1。当前 capability 已支持 volume，但历史 compile failure 仍要求重跑截图和 `textureLod` 路径验证。
 - 当前预览问题：黑屏不能评价动画；需要固定 9.5 秒循环中的关键动作帧，并检查 volume 采样是否非空。
 - 后续排查动作：导出 entrance/parry/contact/whirling 四帧，另导出禁用 volume fog 版；知识库拆“SDF stickman animation with pose macros”“lightsaber capsule as geometry and volumetric light”“IP/reference-only shader tagging”三个条目。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 审计结论：本条目已完成源码与视觉质量审计，可作为 SDF 角色动画、光剑 capsule 光源和体积散射综合案例进入教学手册；本地 runtime 黑屏问题保留为渲染链路待修项。
+- 技术定位：角色完全由 egg/sphere/capsule/hex prism 等 SDF primitive 组合，没有模型资源。`animateJedi` / `animateSith` 用时间片段、姿态宏和简化 IK 驱动 9.5 秒循环，`fSaber` 既是光剑几何距离场，也是表面照明与体积散射的强光源。
+- 运行依赖判断：输入包含 noise texture 和 volume texture；旧/当前 render sample 对 volume 或 `textureLod` 仍不稳定，但源站缩略图证明预期画面不是黑屏。
+- 教学边界：可学习“程序角色动画”和“线状强光源的体积照明”；外部 IP 指涉要在前端和手册里保留 reference-only 提示。
+- 后续渲染排查：先导出禁用 `VOL_FOG` 的表面版，再单独显示 `layeredNoise(iChannel1)`，最后恢复 fog 检查 `rmAtmosphere` 的 transmittance 是否过早归零。

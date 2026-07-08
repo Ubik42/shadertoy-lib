@@ -42,7 +42,7 @@
 | #15 Snail / 高度完整的程序化微距自然场景 | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个高度完整的程序化微距自然场景。它用 SDF 构造蜗牛身体、壳、触角、叶片和水滴，并把不透明材质、透明水滴、SSS、软阴影、纹理细节和背景虚化组合成摄影感画面。适合学习复杂有机体建模、透明/不透明分层和微距构图。 | [doc](../../../deep-generated/shaders/ld3Gz2-Snail.md) |
 | #51 Goo / 半透明黏液材质 shader | 已深读，已有二次复查记录（reviewed_visual_and_code） | 一个半透明黏液材质 shader。它用噪声 SDF raymarch 出软体形状，再结合 GGX 高光、次表面散射估计、后期模糊、色差和 filmic Reinhard tone mapping，得到柔软、透亮、浅绿色的 goo/slim… | [doc](../../../deep-generated/shaders/lllBDM-Goo.md) |
 | #752 Transparent Lattice / 透明晶格体积累积 shader | 已深读，已有二次复查记录（reviewed_visual_and_code_transparent_lattice） | 一个透明晶格体积累积 shader。它用重复 SDF 生成方管 lattice，但渲染时不只取最近命中，而是在沿 ray 靠近表面的多个层次上累积点光、Fresnel 和高光，形成玻璃迷宫般的半透明厚度。 | [doc](../../../deep-generated/shaders/Xd3SDs-Transparent_Lattice.md) |
-| #422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验 | 已深读，已有二次复查记录（reviewed_code_preview_limited） | 一个体积纹理驱动的 SDF lattice 材质实验。它把重复球/柱单元组成有机网格，用 volume noise 破坏规则度，再用简化 raymarch、GGX 和短程内部采样模拟半透明次表面散射。 | [doc](../../../deep-generated/shaders/wljSz1-Subsurface_lattice.md) |
+| #422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验 | 已深读，已有二次复查记录（reviewed_visual_and_code_subsurface_lattice_volume_runtime_issue） | 一个体积纹理驱动的 SDF lattice 材质实验。它把重复球/柱单元组成有机网格，用 volume noise 破坏规则度，再用简化 raymarch、GGX 和短程内部采样模拟半透明次表面散射。 | [doc](../../../deep-generated/shaders/wljSz1-Subsurface_lattice.md) |
 
 ### 横向比较顺序
 
@@ -70,7 +70,7 @@
 | 技术实现/渲染与材质/法线_阴影_AO | 15 |
 | 技术实现/渲染与材质/体积渲染 | 15 |
 | 技术实现/运行能力/可完整预览 | 14 |
-| 技术实现/渲染与材质/反射_折射_Fresnel | 11 |
+| 技术实现/渲染与材质/反射_折射_Fresnel | 12 |
 | 技术实现/程序信号/Hash_随机 | 9 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 9 |
 | 技术实现/运行能力/依赖外部媒体 | 9 |
@@ -85,7 +85,7 @@
 
 ### SDF 基元、布尔组合与 Raymarching（8）
 
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/渲染与材质/体积渲染。 本章目标仍然是：学习皮肤、蜗牛、黏液、蜡质和玉石类材质如何用厚度、背光和散射近似表达。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 技术实现/几何生成/SDF_Raymarching、技术实现/渲染与材质/法线_阴影_AO、技术实现/渲染与材质/反射_折射_Fresnel。 本章目标仍然是：学习皮肤、蜗牛、黏液、蜡质和玉石类材质如何用厚度、背光和散射近似表达。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
@@ -148,7 +148,7 @@
 
 **对照阅读**
 
-#877 Wax (fake subsurface) / SDF 蜡质材质演示、#422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验、#627 Realistic Eye / 眼球材质 R&D shader、#752 Transparent Lattice / 透明晶格体积累积 shader
+#422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验、#877 Wax (fake subsurface) / SDF 蜡质材质演示、#627 Realistic Eye / 眼球材质 R&D shader、#752 Transparent Lattice / 透明晶格体积累积 shader
 
 **边界与注意**
 
@@ -186,7 +186,7 @@ Realistic Eye 是一个眼球材质 R&D shader。它用 raymarch 生成角膜鼓
 
 **对照阅读**
 
-#877 Wax (fake subsurface) / SDF 蜡质材质演示、#635 Alien cocoons / 外星生物茧 raymarch shader、#355 Biomine / gyroid 驱动的有机矿洞 raymarch、#425 enlightened dark cloud / 解析薄层散射实验
+#877 Wax (fake subsurface) / SDF 蜡质材质演示、#635 Alien cocoons / 外星生物茧 raymarch shader、#355 Biomine / gyroid 驱动的有机矿洞 raymarch、#422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验
 
 **边界与注意**
 
@@ -224,7 +224,7 @@ Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance f
 
 **对照阅读**
 
-#627 Realistic Eye / 眼球材质 R&D shader、#51 Goo / 半透明黏液材质 shader、#98 Luminescence / 程序深海水母群渲染器、#615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader
+#627 Realistic Eye / 眼球材质 R&D shader、#51 Goo / 半透明黏液材质 shader、#422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验、#98 Luminescence / 程序深海水母群渲染器
 
 **边界与注意**
 
@@ -262,7 +262,7 @@ Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance f
 
 **对照阅读**
 
-#15 Snail / 高度完整的程序化微距自然场景、#51 Goo / 半透明黏液材质 shader、#877 Wax (fake subsurface) / SDF 蜡质材质演示、#251 Sea Creature / 递归 SDF 海洋生物 shader
+#15 Snail / 高度完整的程序化微距自然场景、#51 Goo / 半透明黏液材质 shader、#877 Wax (fake subsurface) / SDF 蜡质材质演示、#422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验
 
 **边界与注意**
 
@@ -300,7 +300,7 @@ Wax (fake subsurface) 是一个 SDF 蜡质材质演示。它用简单 distance f
 
 **对照阅读**
 
-#615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader、#251 Sea Creature / 递归 SDF 海洋生物 shader、#98 Luminescence / 程序深海水母群渲染器、#877 Wax (fake subsurface) / SDF 蜡质材质演示
+#615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader、#422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验、#251 Sea Creature / 递归 SDF 海洋生物 shader、#98 Luminescence / 程序深海水母群渲染器
 
 **边界与注意**
 
@@ -338,7 +338,7 @@ SDF 软体材质可以用噪声扰动体积边界。；次表面散射可通过�
 
 **对照阅读**
 
-#98 Luminescence / 程序深海水母群渲染器、#877 Wax (fake subsurface) / SDF 蜡质材质演示、#615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader、#251 Sea Creature / 递归 SDF 海洋生物 shader
+#98 Luminescence / 程序深海水母群渲染器、#422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验、#877 Wax (fake subsurface) / SDF 蜡质材质演示、#615 [SH18] BabyToy / 胎儿羊膜 SDF 有机体 shader
 
 **边界与注意**
 
@@ -390,7 +390,7 @@ SDF 软体材质可以用噪声扰动体积边界。；次表面散射可通过�
 - 深读：[doc](../../../deep-generated/shaders/wljSz1-Subsurface_lattice.md)
 - 学习位置：材质与画面可信度：光照、透明、PBR 与后处理 / 半透明、次表面散射与有机材质
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，已有二次复查记录（reviewed_code_preview_limited）
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_subsurface_lattice_volume_runtime_issue）
 - 技术标签：SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、PBR、BRDF、粗糙度与金属度、SDF_Raymarching、纹理采样、抗锯齿、Blur_Gaussian_Bokeh、Hash_随机
 - Pass/Input：pass image 1；input texture 2，volume 1；预览 完整可预览
 
@@ -414,11 +414,11 @@ SDF 软体材质可以用噪声扰动体积边界。；次表面散射可通过�
 
 **对照阅读**
 
-#635 Alien cocoons / 外星生物茧 raymarch shader、#251 Sea Creature / 递归 SDF 海洋生物 shader、#98 Luminescence / 程序深海水母群渲染器、#51 Goo / 半透明黏液材质 shader
+#251 Sea Creature / 递归 SDF 海洋生物 shader、#98 Luminescence / 程序深海水母群渲染器、#51 Goo / 半透明黏液材质 shader、#635 Alien cocoons / 外星生物茧 raymarch shader
 
 **边界与注意**
 
-- 历史本地预览失败，需用当前 viewer 重新渲染并复核 volume 采样、mipmap 和 vflip。
+- 本地 render sample 仍是失败样本，需继续复核 volume 采样、mipmap、vflip 和 shader viewer 的 3D texture 路径。
 - 次表面散射是经验项，不是物理可校准的 BSSRDF。
 - 单 pass 同时做 raymarch、AA、motion blur 和材质，参数耦合较重。
 
@@ -528,7 +528,7 @@ SDF 返回距离和颜色，可在 smooth min 中同时混合形状与材质。�
 
 **对照阅读**
 
-#98 Luminescence / 程序深海水母群渲染器、#355 Biomine / gyroid 驱动的有机矿洞 raymarch、#15 Snail / 高度完整的程序化微距自然场景、#51 Goo / 半透明黏液材质 shader
+#98 Luminescence / 程序深海水母群渲染器、#355 Biomine / gyroid 驱动的有机矿洞 raymarch、#422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验、#15 Snail / 高度完整的程序化微距自然场景
 
 **边界与注意**
 
@@ -603,7 +603,7 @@ Gyroid 值既能当隐式表面，也能通过 smooth min/max 分裂成墙体和
 
 **对照阅读**
 
-#251 Sea Creature / 递归 SDF 海洋生物 shader、#98 Luminescence / 程序深海水母群渲染器、#51 Goo / 半透明黏液材质 shader、#422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验
+#422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验、#251 Sea Creature / 递归 SDF 海洋生物 shader、#98 Luminescence / 程序深海水母群渲染器、#51 Goo / 半透明黏液材质 shader
 
 **边界与注意**
 
@@ -677,7 +677,7 @@ abs(mod(length(p),period)-period/2) 是生成同心薄壳的紧凑写法。；�
 
 **对照阅读**
 
-#251 Sea Creature / 递归 SDF 海洋生物 shader、#51 Goo / 半透明黏液材质 shader、#877 Wax (fake subsurface) / SDF 蜡质材质演示、#15 Snail / 高度完整的程序化微距自然场景
+#251 Sea Creature / 递归 SDF 海洋生物 shader、#51 Goo / 半透明黏液材质 shader、#422 Subsurface lattice / 体积纹理驱动的 SDF lattice 材质实验、#877 Wax (fake subsurface) / SDF 蜡质材质演示
 
 **边界与注意**
 

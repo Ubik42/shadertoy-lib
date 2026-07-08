@@ -7,14 +7,14 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 ## Summary
 
 - Shader records: 1000
-- Queued records: 207
+- Queued records: 206
 - P0: 0
 - P1: 0
-- P2: 207
+- P2: 206
 - Second-pass reviewed in corpus: 1000
 - Needs second-pass review in corpus: 0
-- Quality-audited in corpus: 84
-- Needs quality audit in queue: 193
+- Quality-audited in corpus: 87
+- Needs quality audit in queue: 190
 
 ## Priority Counts
 
@@ -22,37 +22,34 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 |---|---:|
 | P0 | 0 |
 | P1 | 0 |
-| P2 | 207 |
+| P2 | 206 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
 | top-200-audit | 165 |
-| complex-technique | 120 |
-| multi-pass-feedback | 60 |
-| media-runtime-audit | 36 |
+| complex-technique | 117 |
+| multi-pass-feedback | 59 |
+| media-runtime-audit | 34 |
 | preview-or-render-issue | 30 |
-| preview-capability-gap | 16 |
-| interaction-audit | 13 |
+| preview-capability-gap | 15 |
+| interaction-audit | 12 |
 | rights-risk-review | 5 |
 
 ## Review State Counts
 
 | Review State | Count |
 |---|---:|
-| needs-quality-audit | 193 |
-| quality-audited | 14 |
+| needs-quality-audit | 190 |
+| quality-audited | 16 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Review State | Audit Categories | Reasons |
 |---|---:|---|---|---|---|---|
-| P2 | 30 | [anime water splash FX<br>程序化水体或海面效果](../curation/deep-generated/shaders/wldcW2-anime_water_splash_FX.md) | wldcW2 | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 29 | [spilled<br>用反馈纹理做出的快速黏稠流体 shader](../curation/deep-generated/shaders/MsGSRd-spilled.md) | MsGSRd | quality-audited | preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_visual_and_code_rotational_feedback_fluid_init_limited.<br>Preview capability is visual-only. |
 | P2 | 29 | [Meta CRT<br>把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 S...](../curation/deep-generated/shaders/4dlyWX-Meta_CRT.md) | 4dlyWX | quality-audited | preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_visual_and_code_crt_screen_pipeline_preview_issue.<br>Preview capability is visual-only. |
-| P2 | 29 | [Lightsaber Duel<br>程序动画光剑对决 shader](../curation/deep-generated/shaders/lsVXRh-Lightsaber_Duel.md) | lsVXRh | needs-quality-audit | complex-technique, media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_failed.<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Uses volume input. |
-| P2 | 29 | [Subsurface lattice<br>体积纹理驱动的 SDF lattice 材质实验](../curation/deep-generated/shaders/wljSz1-Subsurface_lattice.md) | wljSz1 | needs-quality-audit | complex-technique, media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_preview_limited.<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Uses volume input. |
 | P2 | 29 | [Ishigami Kouko<br>大型程序化漫画角色 shader](../curation/deep-generated/shaders/lcV3Dt-Ishigami_Kouko.md) | lcV3Dt | quality-audited | preview-capability-gap, preview-or-render-issue | Deep status needs follow-up: reviewed_visual_and_code_programmatic_anime_portrait_preview_issue.<br>Preview capability is visual-only. |
 | P2 | 29 | [Elephant<br>复杂的 procedural SDF 象群场景](../curation/deep-generated/shaders/4dKGWm-Elephant.md) | 4dKGWm | needs-quality-audit | multi-pass-feedback, preview-or-render-issue, rights-risk-review | Deep status needs follow-up: reviewed_code_local_preview_issue_restricted_source.<br>Multi-pass feedback or two-plus buffer passes.<br>Rights/status flags require reuse caution. |
 | P2 | 29 | [One Sample Blur<br>利用硬件双线性过滤做 2x2 box blur 的教学 shader](../curation/deep-generated/shaders/MsdGD2-One_Sample_Blur.md) | MsdGD2 | needs-quality-audit | multi-pass-feedback, preview-or-render-issue, rights-risk-review | Deep status needs follow-up: reviewed_code_local_preview_issue_cc_by_nc_sa_3.<br>Multi-pass feedback or two-plus buffer passes.<br>Rights/status flags require reuse caution. |
@@ -128,4 +125,7 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 | P2 | 16 | [Warping - procedural 2<br>IQ 的 domain warping 教学型 shader](../curation/deep-generated/shaders/lsl3RH-Warping_-_procedural_2.md) | lsl3RH | needs-quality-audit | complex-technique, top-200-audit | Top 200 liked corpus audit candidate (sequence 41).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 16 | [Palettes<br>余弦调色板公式演示 shader](../curation/deep-generated/shaders/ll2GD3-Palettes.md) | ll2GD3 | needs-quality-audit | complex-technique, top-200-audit | Top 200 liked corpus audit candidate (sequence 43).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 16 | [up in the cloud sea<br>分层插画云海 shader](../curation/deep-generated/shaders/Ndc3zl-up_in_the_cloud_sea.md) | Ndc3zl | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 48).<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
-| ... | ... | ... | ... | ... | ... | 127 more in JSON report |
+| P2 | 16 | [Volcanic<br>外星火山地形 shader](../curation/deep-generated/shaders/XsX3RB-Volcanic.md) | XsX3RB | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 55).<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P2 | 16 | [Hell<br>体积地狱/火焰云 shader](../curation/deep-generated/shaders/MdfGRX-Hell.md) | MdfGRX | needs-quality-audit | complex-technique, top-200-audit | Top 200 liked corpus audit candidate (sequence 57).<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| P2 | 16 | [Noise animation - Electric<br>二维电场噪声动画](../curation/deep-generated/shaders/ldlXRS-Noise_animation_-_Electric.md) | ldlXRS | needs-quality-audit | complex-technique, multi-pass-feedback, top-200-audit | Top 200 liked corpus audit candidate (sequence 68).<br>Multi-pass feedback or two-plus buffer passes.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
+| ... | ... | ... | ... | ... | ... | 126 more in JSON report |

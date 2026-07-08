@@ -8,25 +8,23 @@ source_url: https://www.shadertoy.com/view/wldcW2
 local_folder: assets/love-top-1000/000115-wldcW2-anime_water_splash_FX
 thumbnail: assets/love-top-1000/000115-wldcW2-anime_water_splash_FX/thumbnail.jpg
 render_sample:
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_anime_splash_camera_state
 draft_source: curation/generated/shaders/wldcW2-anime_water_splash_FX.md
 ```
 
 ## 视觉判断
 
-初步视觉判断：anime water splash FX 主要归入 water-ocean: 水体 / 海面；cloud-sky-atmosphere: 云 / 天空 / 大气；geometry-sdf-demo: 程序几何 / SDF 示例；abstract-pattern: 抽象图案 / 程序纹理；fluid-smoke-particles: 流体 / 烟雾 / 粒子；ui-text-game: 文字 / UI / 游戏。
+这是一个风格化动漫水花特效场景。缩略图是青蓝背景上的水面平台，中间有竖直水柱，落点周围扩散出白色泡沫、破碎水花和同心环线。视觉重点是“动画/漫画语言里的水花形状”，不是开放海面、真实流体、天空大气或粒子模拟。
 
 原始标签包括：water, anime, splash。
 
 原始描述线索：just following video Tutorial: Advanced anime water splash FX in blender [url]https://youtu.be/zZsfr5f273c[/url] control - [b]Mouse left click[/b] to rotate camera, [b]Keyboard arrows[/b] to move camera
 
-这份记录已结合本地 metadata、pass 结构和机器整理卡生成，可先进入检索链路；后续还需要逐帧截图复查。
+学习分类建议：主视觉归入“水体 / 水花 / 风格化溅射”，技术重点归入“解析几何相交 / Voronoi 破碎纹理 / 极坐标环线 / 交互相机状态 buffer”。
 
 ## 代码理解
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。
-
-主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。
+代码结构是 camera-state buffer + analytic scene image，复杂度为 medium。Buffer A 只持久化相机位置、鼠标角度、键盘输入和分辨率状态；真正的水花图形都在 Image pass 中通过平面、圆柱、球体解析相交和程序纹理生成。
 
 - GLSL 行数：719
 - GLSL 字节数：20139
@@ -51,26 +49,31 @@ Pass 结构如下：
 
 ## 重写简介
 
-anime water splash FX 是一个程序化水体或海面效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、procedural noise / fbm、Voronoi / cellular、lighting / material shading。它还会采样 keyboard 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+anime water splash FX 是一个动漫风格水花构造案例。它用平面承载水面图案，用圆柱表现上冲水柱，用球体/局部 SDF 近似水团和水雾，再用 Voronoi、噪声和极坐标环线做出白色破碎边、同心扩散圈和图形化泡沫。Buffer A 的主要价值是交互相机模板，而不是流体反馈模拟。
+
+它适合放在教学手册的“风格化水体特效”章节：学习目标不是求解水动力，而是把水花拆成平面纹理、水柱贴花、水雾体积感和清晰的图形轮廓。
 
 ## 可复用技巧
 
-- 用距离场或 raymarching 把几何体直接写在片元着色器里。
-- 用 hash/noise/fbm 叠加出自然纹理、形变和细节。
-- 用上一帧 buffer 做时间积累、反馈或稳定采样。
-- 把外部纹理/音频/视频等输入当作可替换资源层。
+- `get_voronoi_texture()` 把极坐标、双层 Voronoi 和环形噪声混在一起，适合做漫画水花的破碎白边。
+- `get_rings()` 用 `length(p)`、`mod()` 和噪声扰动生成扩散环线，比直接画圆更有水面冲击感。
+- 水柱不是体积模拟，而是圆柱解析相交加包裹 Voronoi 纹理；两套 180 度旋转 UV 用来减轻接缝。
+- `get_colorSphere()` 在简化 SDF 内做少量步进和颜色混合，给中心水团一点体积/云雾感。
+- Buffer A 只写 4x3 像素的小状态表，保存 `POSITION`、`TARGET`、`VMOUSE`、`PMOUSE` 等相机变量，是轻量交互相机模板。
 
-## 局限
+## 质量审计记录
 
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000115-wldcW2-anime_water_splash_FX/thumbnail.jpg
+复查日期：2026-07-08
+
+- 审计结论：本条目已完成视觉和源码质量审计，可作为风格化水花/动漫 FX 教学案例进入手册。
+- 运行定位：当前没有本地 render sample，预览能力仍是 visual-only；但源码无缺失媒体输入，静态缩略图已足够判断主体视觉。
+- 分类修正：旧草稿中的 cloud/atmosphere、audio-reactive 和真实 fluid 线索是机器误判；源码没有音频输入，也没有水动力模拟。
+- 交互说明：键盘和鼠标只控制相机视角，不改变水花形态本身；前端教学说明应把它标成“可移动观察”的效果参考。
 
 ## 后续复查重点
 
-- 打开本地预览确认缩略图和实时画面的主要差异。
-- 阅读最长或最关键的 GLSL pass，补充核心函数、坐标空间和采样路径。
-- 判断它更适合作为视觉参考、算法参考还是工程结构参考。
+- 如果补录本地动图，优先录默认视角、水柱近景、鼠标旋转视角三段。
+- 可拆出“Voronoi 水花边缘”“极坐标冲击环”“水柱 UV 接缝处理”“4x3 buffer 相机状态”四个教学小节。
 
 ## 二次复查记录
 

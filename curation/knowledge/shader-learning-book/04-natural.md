@@ -81,7 +81,7 @@
 | 413 | Stockholms Ström / 水流高度场 shader | 水体与海面 | 4 | core | 91 | [doc](../../deep-generated/shaders/4dd3Rl-Stockholms_Str_m.md) |
 | 489 | Frozen Lake / 平面冰湖 shader | 水体与海面 | 4 | core | 91 | [doc](../../deep-generated/shaders/MsXyzN-Frozen_Lake.md) |
 | 649 | La calanque / 峡湾浅海 raymarch shader | 水体与海面 | 4 | core | 91 | [doc](../../deep-generated/shaders/Mst3Wr-La_calanque.md) |
-| 983 | anime water splash FX / 程序化水体或海面效果 | 水体与海面 | 4 | core | 91 | [doc](../../deep-generated/shaders/wldcW2-anime_water_splash_FX.md) |
+| 983 | anime water splash FX / 动漫风格水花构造案例 | 水体与海面 | 4 | core | 91 | [doc](../../deep-generated/shaders/wldcW2-anime_water_splash_FX.md) |
 | 337 | Lonely Waters / 轻量程序海洋 shader | 水体与海面 | 3 | core | 90 | [doc](../../deep-generated/shaders/NlKGWK-Lonely_Waters.md) |
 | 775 | Underwater Sun Rays / 水下仰视场景 shader | 水体与海面 | 3 | core | 90 | [doc](../../deep-generated/shaders/tdlXDM-Underwater_Sun_Rays.md) |
 | 858 | Beneath the Sea / 海底高度场场景 shader | 水体与海面 | 3 | core | 90 | [doc](../../deep-generated/shaders/4ljXWh-Beneath_the_Sea.md) |

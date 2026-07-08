@@ -68,14 +68,14 @@
 |---|---:|
 | 技术实现/运行能力/可完整预览 | 36 |
 | 技术实现/渲染与材质/反射_折射_Fresnel | 35 |
-| 技术实现/渲染与材质/法线_阴影_AO | 32 |
+| 技术实现/渲染与材质/法线_阴影_AO | 33 |
 | 技术实现/几何生成/SDF_Raymarching | 30 |
 | 技术实现/程序信号/Value_Perlin_Simplex 噪声 | 29 |
 | 技术实现/几何生成/高度场追踪 | 24 |
 | 技术实现/渲染与材质/体积渲染 | 22 |
 | 技术实现/程序信号/fBM_多层噪声 | 20 |
 | 技术实现/运行能力/依赖外部媒体 | 19 |
-| 技术实现/音视频与输入/纹理采样 | 16 |
+| 技术实现/音视频与输入/纹理采样 | 17 |
 | 技术实现/运行能力/依赖键盘_鼠标交互 | 14 |
 | 技术实现/状态与模拟/多 Pass 管线 | 14 |
 
@@ -147,13 +147,13 @@
 
 ### 多 Pass 管线、反馈 Buffer 与时间累积（3）
 
-合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/状态与模拟/多 Pass 管线、技术实现/程序信号/Hash_随机、技术实现/程序信号/Value_Perlin_Simplex 噪声。 本章目标仍然是：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
+合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 技术实现/渲染与材质/法线_阴影_AO、技术实现/状态与模拟/多 Pass 管线、技术实现/程序信号/Hash_随机。 本章目标仍然是：学习波形、高度场、水色、反射、折射、高光和雨窗类水膜。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #661 International Shipping / CC0 折纸船水面 heightmap shader | 5 | 参考 | 昂贵预计算可以拆到多帧 buffer 里完成，前几帧显示 loading bar，后续再启用高质量渲染。；水面 heightmap 和局部 wake 可叠加：全局波浪来自频谱，船… |
 | #303 Outrun The Rain / 雨中 synthwave 驾驶场景 | 4 | 核心 | 粒子状态可以塞进 buffer 第一行，屏幕其他区域保存 trail 场。；“经过旧水痕时寿命更长”能让雨滴自然并流，不需要复杂流体。；折射雨滴不必真正模拟水体，只要把屏幕法线反… |
-| #983 anime water splash FX / 程序化水体或海面效果 | 4 | 核心 | 用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用上一帧 buffer 做时间积累、反馈或稳定… |
+| #983 anime water splash FX / 动漫风格水花构造案例 | 4 | 核心 | get_voronoi_texture() 把极坐标、双层 Voronoi 和环形噪声混在一起，适合做漫画水花的破碎白边。；get_rings() 用 length(p)、mod… |
 
 ### 音频、鼠标、键盘与交互控制（2）
 
@@ -272,7 +272,7 @@ Moana Water Shader 是一个可交互的体积水体 shader。它用 SDF 水面�
 
 **对照阅读**
 
-#624 Castaway / 海滩与浅海完整场景 shader、#983 anime water splash FX / 程序化水体或海面效果、#649 La calanque / 峡湾浅海 raymarch shader、#303 Outrun The Rain / 雨中 synthwave 驾驶场景
+#624 Castaway / 海滩与浅海完整场景 shader、#983 anime water splash FX / 动漫风格水花构造案例、#649 La calanque / 峡湾浅海 raymarch shader、#303 Outrun The Rain / 雨中 synthwave 驾驶场景
 
 **边界与注意**
 
@@ -310,7 +310,7 @@ Common 提供相机、hash/noise、天空、地形高度和岩石/沙地采样�
 
 **对照阅读**
 
-#983 anime water splash FX / 程序化水体或海面效果、#623 Moana Water Shader / 可交互的体积水体 shader、#589 Malmousque / 多 pass 海岸 raymarch shader、#660 Day at the Lake / Nimitz 风格 cyclic noise 湖景 shader
+#983 anime water splash FX / 动漫风格水花构造案例、#623 Moana Water Shader / 可交互的体积水体 shader、#589 Malmousque / 多 pass 海岸 raymarch shader、#660 Day at the Lake / Nimitz 风格 cyclic noise 湖景 shader
 
 **边界与注意**
 
@@ -424,7 +424,7 @@ Image pass 是主体，包含海面、舷窗和船舱三部分。oceanFundamenta
 
 **对照阅读**
 
-#1 Seascape / 完全程序生成的海面 shader、#754 Xor - Cool Lake / 短小的水面折射/反射参考、#983 anime water splash FX / 程序化水体或海面效果、#623 Moana Water Shader / 可交互的体积水体 shader
+#1 Seascape / 完全程序生成的海面 shader、#754 Xor - Cool Lake / 短小的水面折射/反射参考、#983 anime water splash FX / 动漫风格水花构造案例、#623 Moana Water Shader / 可交互的体积水体 shader
 
 **边界与注意**
 
@@ -614,7 +614,7 @@ Submerge 是一个水下氛围 shader，包含视觉多 buffer 和 Sound pass。
 
 **对照阅读**
 
-#850 Noise animation - Watery / 域旋转 ridged fbm 动画 shader、#96 Where the River Goes / 河流地形与水流渲染器、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#983 anime water splash FX / 程序化水体或海面效果
+#850 Noise animation - Watery / 域旋转 ridged fbm 动画 shader、#96 Where the River Goes / 河流地形与水流渲染器、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#983 anime water splash FX / 动漫风格水花构造案例
 
 **边界与注意**
 
@@ -879,7 +879,7 @@ map() 返回 min 距离时额外保留两个场的差值，可在 shading 阶段
 
 **对照阅读**
 
-#167 Rainier mood / 用哈希网格生成雨滴涟漪的折射 shader、#775 Underwater Sun Rays / 水下仰视场景 shader、#983 anime water splash FX / 程序化水体或海面效果、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...
+#167 Rainier mood / 用哈希网格生成雨滴涟漪的折射 shader、#775 Underwater Sun Rays / 水下仰视场景 shader、#983 anime water splash FX / 动漫风格水花构造案例、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...
 
 **边界与注意**
 
@@ -955,7 +955,7 @@ map() 返回 min 距离时额外保留两个场的差值，可在 shading 阶段
 
 **对照阅读**
 
-#983 anime water splash FX / 程序化水体或海面效果、#489 Frozen Lake / 平面冰湖 shader、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...、#96 Where the River Goes / 河流地形与水流渲染器
+#983 anime water splash FX / 动漫风格水花构造案例、#489 Frozen Lake / 平面冰湖 shader、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...、#96 Where the River Goes / 河流地形与水流渲染器
 
 **边界与注意**
 
@@ -993,7 +993,7 @@ Buffer A 是低成本粒子和水痕模拟。前 64 个 texel 保存雨滴状态
 
 **对照阅读**
 
-#649 La calanque / 峡湾浅海 raymarch shader、#623 Moana Water Shader / 可交互的体积水体 shader、#1 Seascape / 完全程序生成的海面 shader、#983 anime water splash FX / 程序化水体或海面效果
+#649 La calanque / 峡湾浅海 raymarch shader、#623 Moana Water Shader / 可交互的体积水体 shader、#1 Seascape / 完全程序生成的海面 shader、#983 anime water splash FX / 动漫风格水花构造案例
 
 **边界与注意**
 
@@ -1182,7 +1182,7 @@ doBackground() 同时服务天空、地面和水材质，可减少环境逻辑�
 
 **对照阅读**
 
-#715 Foamy water / 低成本 2D 水面泡沫纹理、#747 crumpledWave / 极简坐标反馈 shader、#983 anime water splash FX / 程序化水体或海面效果、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...
+#715 Foamy water / 低成本 2D 水面泡沫纹理、#747 crumpledWave / 极简坐标反馈 shader、#983 anime water splash FX / 动漫风格水花构造案例、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...
 
 **边界与注意**
 
@@ -1190,27 +1190,27 @@ doBackground() 同时服务天空、地面和水材质，可减少环境逻辑�
 - 泡沫来自硬编码图案，修改风格需要重新生成或手调圆形列表。
 - 没有天空反射、物体交互、岸边浪花或深度变化。
 
-### #983 anime water splash FX / 程序化水体或海面效果
+### #983 anime water splash FX / 动漫风格水花构造案例
 
 - 原站：https://www.shadertoy.com/view/wldcW2
 - 深读：[doc](../../../deep-generated/shaders/wldcW2-anime_water_splash_FX.md)
 - 学习位置：自然与能量现象：水、地形、云、火焰、宇宙 / 水体与海面
 - 难度与角色：4 / 核心，优先级 91
-- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code）
-- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、Hash、随机、噪声与 fBM、相机射线与解析几何求交、SDF_Raymarching、键盘、鼠标、fBM_多层噪声
+- 整理质量：已深读，已有二次复查记录（reviewed_visual_and_code_anime_splash_camera_state）
+- 技术标签：多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、Hash、随机、噪声与 fBM、相机射线与解析几何求交、SDF_Raymarching、键盘、鼠标、纹理采样
 - Pass/Input：pass buffer 1，common 1，image 1；input buffer 2，keyboard 1；预览 视觉可预览
 
 **为什么读它**
 
-anime water splash FX 是一个程序化水体或海面效果。代码结构属于 self-feedback buffer + image，主要技术线索包括 SDF / distance field、procedural noise / fbm、Voronoi / cellular、lighting / material shading。它还会采样 keyboard 等外部输入资源。在知识库中适合作为“视觉效果 + 实现机制”条目来整理，而不是只保留原始标签。
+anime water splash FX 是一个动漫风格水花构造案例。它用平面承载水面图案，用圆柱表现上冲水柱，用球体/局部 SDF 近似水团和水雾，再用 Voronoi、噪声和极坐标环线做出白色破碎边、同心扩散圈和图形化泡沫。Buffer A 的主要价值是交互相机模板，而不是流体反馈模拟。 它适合放在教学手册的“风格化水体特效”章节：学习目标不是求解水动力，而是把水花拆成平面纹理、水柱贴花、水雾体积感和清晰的图形轮廓。
 
 **做法拆解**
 
-代码结构初判为 self-feedback buffer + image，复杂度为 medium。 主要技术归类为：sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；voronoi-cellular: Voronoi / cellular；lighting-materials: lighting / material shading；temporal-feedback: temporal feedback / accumulation；audio-reactive: audio / sound reactive；texture-sampling: texture / media sampling。 - GLSL 行数：719 - GLSL 字节数：20139 - 主要函数名：CameraDirInput, Collision_floor, CylinderIntersect, CylinderIntersectMin, GroundIntersectMin, KeyboardInput, PlaneIntersect, SetCamera, SphereIntersect, SphereIntersectMin, ToPolar, fbm, get_colorCylinder, get_colorSphere, get_color_floor, get_rings, get_voronoi_texture, hash13, hash22, key, load, mainImage, materi…
+代码结构是 camera-state buffer + analytic scene image，复杂度为 medium。Buffer A 只持久化相机位置、鼠标角度、键盘输入和分辨率状态；真正的水花图形都在 Image pass 中通过平面、圆柱、球体解析相交和程序纹理生成。 - GLSL 行数：719 - GLSL 字节数：20139 - 主要函数名：CameraDirInput, Collision_floor, CylinderIntersect, CylinderIntersectMin, GroundIntersectMin, KeyboardInput, PlaneIntersect, SetCamera, SphereIntersect, SphereIntersectMin, ToPolar, fbm, get_colorCylinder, get_colorSphere, get_color_floor, get_rings, get_voronoi_texture, hash13, hash22, key, load, mainImage, materialCloud, minDist, noise2, noise3, render, sdf, store, voronoi - bufferReads: 1 - textureSamples: 0 - loops: 6 - noiseMentions: 15 - raymarchMentions: 0 - sdfMentions: 4 - lightingMentions: 0 - derivativeMentions: 0 Pass 结构如下…
 
 **独特亮点**
 
-用距离场或 raymarching 把几何体直接写在片元着色器里。；用 hash/noise/fbm 叠加出自然纹理、形变和细节。；用上一帧 buffer 做时间积累、反馈或稳定采样。；把外部纹理/音频/视频等输入当作可替换资源层。
+get_voronoi_texture() 把极坐标、双层 Voronoi 和环形噪声混在一起，适合做漫画水花的破碎白边。；get_rings() 用 length(p)、mod() 和噪声扰动生成扩散环线，比直接画圆更有水面冲击感。；水柱不是体积模拟，而是圆柱解析相交加包裹 Voronoi 纹理；两套 180 度旋转 UV 用来减轻接缝。；get_colorSphere() 在简化 SDF 内做少量步进和颜色混合，给中心水团一点体积/云雾感。；Buffer A 只写 4x3 像素的小状态表，保存 POSITION、TARGET、VMOUSE、PMOUSE 等相机变量，是轻量交互相机模板。
 
 **学习动作**
 
@@ -1221,12 +1221,6 @@ anime water splash FX 是一个程序化水体或海面效果。代码结构属�
 **对照阅读**
 
 #624 Castaway / 海滩与浅海完整场景 shader、#623 Moana Water Shader / 可交互的体积水体 shader、#167 Rainier mood / 用哈希网格生成雨滴涟漪的折射 shader、#649 La calanque / 峡湾浅海 raymarch shader
-
-**边界与注意**
-
-- 这条记录当前是结构化草稿，还没有完成截图细节、动态行为和源码关键路径的人工复核。
-- 如果后续用于 shader 生成参考，应优先读取本地 GLSL 源码并重新确认核心函数。
-- thumbnail: assets/love-top-1000/000115-wldcW2-anime_water_splash_FX/thumbnail.jpg
 
 ### #337 Lonely Waters / 轻量程序海洋 shader
 
@@ -1295,7 +1289,7 @@ Image pass 的海面来自“畸变网格的 Voronoi 图”。grid 对当前平�
 
 **对照阅读**
 
-#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#167 Rainier mood / 用哈希网格生成雨滴涟漪的折射 shader、#983 anime water splash FX / 程序化水体或海面效果、#775 Underwater Sun Rays / 水下仰视场景 shader
+#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#167 Rainier mood / 用哈希网格生成雨滴涟漪的折射 shader、#983 anime water splash FX / 动漫风格水花构造案例、#775 Underwater Sun Rays / 水下仰视场景 shader
 
 **边界与注意**
 
@@ -1333,7 +1327,7 @@ hash 和 noise 是基础 2D value noise。map_octave 是水面波形的核心，
 
 **对照阅读**
 
-#981 Storm in a teacup / 单 pass 微缩 SDF 场景、#858 Beneath the Sea / 海底高度场场景 shader、#983 anime water splash FX / 程序化水体或海面效果、#977 Submerge / 水下氛围 shader
+#981 Storm in a teacup / 单 pass 微缩 SDF 场景、#858 Beneath the Sea / 海底高度场场景 shader、#983 anime water splash FX / 动漫风格水花构造案例、#977 Submerge / 水下氛围 shader
 
 **边界与注意**
 
@@ -1409,7 +1403,7 @@ hash 和 noise 是基础 2D value noise。map_octave 是水面波形的核心，
 
 **对照阅读**
 
-#983 anime water splash FX / 程序化水体或海面效果、#1 Seascape / 完全程序生成的海面 shader、#277 OCEAN ELEMENTAL / MIT 许可的水元素实体 shader、#177 Misty Lake / 湖面晨雾风景 shader
+#983 anime water splash FX / 动漫风格水花构造案例、#1 Seascape / 完全程序生成的海面 shader、#277 OCEAN ELEMENTAL / MIT 许可的水元素实体 shader、#177 Misty Lake / 湖面晨雾风景 shader
 
 **边界与注意**
 
@@ -1447,7 +1441,7 @@ hash 和 noise 是基础 2D value noise。map_octave 是水面波形的核心，
 
 **对照阅读**
 
-#983 anime water splash FX / 程序化水体或海面效果、#775 Underwater Sun Rays / 水下仰视场景 shader、#858 Beneath the Sea / 海底高度场场景 shader、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...
+#983 anime water splash FX / 动漫风格水花构造案例、#775 Underwater Sun Rays / 水下仰视场景 shader、#858 Beneath the Sea / 海底高度场场景 shader、#594 Cross-Galactic Ocean / 把 Voronoi cell 边界当成海面网格的复古海洋 sh...
 
 **边界与注意**
 
@@ -1561,7 +1555,7 @@ noise 函数非常短： 这里没有 hash，也没有插值噪声实现，所�
 
 **对照阅读**
 
-#858 Beneath the Sea / 海底高度场场景 shader、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#489 Frozen Lake / 平面冰湖 shader、#983 anime water splash FX / 程序化水体或海面效果
+#858 Beneath the Sea / 海底高度场场景 shader、#895 Rough Seas Porthole / 把 procedural ocean、舷窗 SDF、泡沫/水下...、#489 Frozen Lake / 平面冰湖 shader、#983 anime water splash FX / 动漫风格水花构造案例
 
 **边界与注意**
 

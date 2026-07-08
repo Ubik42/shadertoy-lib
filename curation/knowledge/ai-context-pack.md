@@ -56,6 +56,6 @@ npm run taxonomy:build
 - `interaction-game-ui` (392): Interaction / Game / UI
 - `texture-media` (492): Texture / Media Sampling
 - `optimization-code-golf` (151): Optimization / Code Golf
-- `visual-composition` (696): Visual Composition / Style
+- `visual-composition` (697): Visual Composition / Style
 
 Indexed shader count: 1000

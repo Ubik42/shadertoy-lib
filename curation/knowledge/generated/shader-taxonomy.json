@@ -1,38 +1,38 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-08T11:20:04.678Z",
+  "generated_at": "2026-07-08T11:24:18.585Z",
   "taxonomy_source": "curation/knowledge/taxonomy-v2.json",
   "shader_index_source": "curation/knowledge/generated/shader-index.json",
   "total": 1000,
   "counts": {
     "primary_visual": {
       "visual": 1000,
-      "visual.abstract-pattern": 132,
-      "visual.abstract-pattern.fractal": 28,
+      "visual.abstract-pattern": 131,
+      "visual.abstract-pattern.fractal": 27,
       "visual.abstract-pattern.geometry-array": 55,
       "visual.abstract-pattern.glow-neon-abstract": 6,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
       "visual.abstract-pattern.noise-texture": 18,
       "visual.abstract-pattern.tiling-voronoi": 20,
-      "visual.cosmic-sci-fi": 162,
+      "visual.cosmic-sci-fi": 161,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
       "visual.cosmic-sci-fi.energy-laser-plasma": 85,
       "visual.cosmic-sci-fi.nebula": 13,
-      "visual.cosmic-sci-fi.planet-moon": 40,
+      "visual.cosmic-sci-fi.planet-moon": 39,
       "visual.cosmic-sci-fi.spacecraft-structure": 10,
       "visual.cosmic-sci-fi.stars-galaxy": 11,
-      "visual.material-object": 227,
+      "visual.material-object": 238,
       "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.glass-crystal-gem": 29,
       "visual.material-object.liquid-slime-gel": 39,
       "visual.material-object.mechanical-device": 63,
-      "visual.material-object.metal-pbr": 35,
-      "visual.material-object.wax-skin-sss": 9,
-      "visual.nature": 169,
-      "visual.nature.sky-atmosphere": 58,
-      "visual.nature.sky-atmosphere.atmospheric-scattering": 26,
+      "visual.material-object.metal-pbr": 33,
+      "visual.material-object.wax-skin-sss": 22,
+      "visual.nature": 168,
+      "visual.nature.sky-atmosphere": 56,
+      "visual.nature.sky-atmosphere.atmospheric-scattering": 25,
       "visual.nature.sky-atmosphere.aurora": 1,
-      "visual.nature.sky-atmosphere.cloud-sea": 24,
+      "visual.nature.sky-atmosphere.cloud-sea": 23,
       "visual.nature.sky-atmosphere.fog-mist": 6,
       "visual.nature.sky-atmosphere.sunset": 1,
       "visual.nature.terrain": 70,
@@ -43,15 +43,15 @@
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 39,
+      "visual.nature.water": 40,
       "visual.nature.water.caustics": 1,
-      "visual.nature.water.ocean-sea": 32,
+      "visual.nature.water.ocean-sea": 33,
       "visual.nature.water.river-lake": 6,
-      "visual.organic-character": 86,
-      "visual.organic-character.cell-biological": 64,
-      "visual.organic-character.creature-animal": 7,
+      "visual.organic-character": 78,
+      "visual.organic-character.cell-biological": 58,
+      "visual.organic-character.creature-animal": 6,
       "visual.organic-character.human-face": 5,
-      "visual.organic-character.skeleton-motion": 10,
+      "visual.organic-character.skeleton-motion": 9,
       "visual.postprocess-media": 121,
       "visual.postprocess-media.bloom-glow": 15,
       "visual.postprocess-media.blur-dof-bokeh": 32,
@@ -67,7 +67,7 @@
       "visual.ui-game-education.tutorial-reference": 32
     },
     "all_paths": {
-      "technique": 9351,
+      "technique": 9352,
       "technique.geometry": 1361,
       "technique.geometry.analytic-intersection": 172,
       "technique.geometry.curve-segment": 180,
@@ -75,14 +75,14 @@
       "technique.geometry.sdf-raymarching": 766,
       "technique.geometry.two-d-sdf": 70,
       "technique.geometry.voxel-grid": 55,
-      "technique.media-input": 1034,
+      "technique.media-input": 1035,
       "technique.media-input.cubemap": 101,
       "technique.media-input.keyboard": 95,
       "technique.media-input.mic-webcam": 1,
       "technique.media-input.mouse": 277,
       "technique.media-input.music-fft": 60,
       "technique.media-input.sound-pass": 53,
-      "technique.media-input.texture-sampling": 431,
+      "technique.media-input.texture-sampling": 432,
       "technique.media-input.video": 16,
       "technique.postprocess": 893,
       "technique.postprocess.antialiasing": 189,
@@ -98,11 +98,11 @@
       "technique.procedural-signal.hash-random": 403,
       "technique.procedural-signal.noise": 563,
       "technique.procedural-signal.voronoi-cellular": 75,
-      "technique.rendering-material": 1654,
-      "technique.rendering-material.normal-shadow-ao": 603,
+      "technique.rendering-material": 1656,
+      "technique.rendering-material.normal-shadow-ao": 604,
       "technique.rendering-material.path-tracing": 86,
       "technique.rendering-material.pbr-brdf": 82,
-      "technique.rendering-material.reflection-refraction-fresnel": 384,
+      "technique.rendering-material.reflection-refraction-fresnel": 385,
       "technique.rendering-material.subsurface-scattering": 50,
       "technique.rendering-material.volumetric-rendering": 449,
       "technique.runtime": 1984,
@@ -114,41 +114,41 @@
       "technique.runtime.preview-issue": 50,
       "technique.runtime.visual-only": 86,
       "technique.runtime.volume-resource": 15,
-      "technique.state-simulation": 925,
+      "technique.state-simulation": 923,
       "technique.state-simulation.cellular-automata": 13,
       "technique.state-simulation.feedback-buffer": 278,
-      "technique.state-simulation.fluid": 119,
+      "technique.state-simulation.fluid": 118,
       "technique.state-simulation.multi-pass": 303,
       "technique.state-simulation.particles": 90,
       "technique.state-simulation.reaction-diffusion": 19,
-      "technique.state-simulation.temporal-accumulation": 103,
+      "technique.state-simulation.temporal-accumulation": 102,
       "visual": 1000,
-      "visual.abstract-pattern": 132,
-      "visual.abstract-pattern.fractal": 28,
+      "visual.abstract-pattern": 131,
+      "visual.abstract-pattern.fractal": 27,
       "visual.abstract-pattern.geometry-array": 55,
       "visual.abstract-pattern.glow-neon-abstract": 6,
       "visual.abstract-pattern.kaleidoscope-mirror": 5,
       "visual.abstract-pattern.noise-texture": 18,
       "visual.abstract-pattern.tiling-voronoi": 20,
-      "visual.cosmic-sci-fi": 162,
+      "visual.cosmic-sci-fi": 161,
       "visual.cosmic-sci-fi.black-hole-gravity": 3,
       "visual.cosmic-sci-fi.energy-laser-plasma": 85,
       "visual.cosmic-sci-fi.nebula": 13,
-      "visual.cosmic-sci-fi.planet-moon": 40,
+      "visual.cosmic-sci-fi.planet-moon": 39,
       "visual.cosmic-sci-fi.spacecraft-structure": 10,
       "visual.cosmic-sci-fi.stars-galaxy": 11,
-      "visual.material-object": 227,
+      "visual.material-object": 238,
       "visual.material-object.architecture-city-interior": 52,
       "visual.material-object.glass-crystal-gem": 29,
       "visual.material-object.liquid-slime-gel": 39,
       "visual.material-object.mechanical-device": 63,
-      "visual.material-object.metal-pbr": 35,
-      "visual.material-object.wax-skin-sss": 9,
-      "visual.nature": 169,
-      "visual.nature.sky-atmosphere": 58,
-      "visual.nature.sky-atmosphere.atmospheric-scattering": 26,
+      "visual.material-object.metal-pbr": 33,
+      "visual.material-object.wax-skin-sss": 22,
+      "visual.nature": 168,
+      "visual.nature.sky-atmosphere": 56,
+      "visual.nature.sky-atmosphere.atmospheric-scattering": 25,
       "visual.nature.sky-atmosphere.aurora": 1,
-      "visual.nature.sky-atmosphere.cloud-sea": 24,
+      "visual.nature.sky-atmosphere.cloud-sea": 23,
       "visual.nature.sky-atmosphere.fog-mist": 6,
       "visual.nature.sky-atmosphere.sunset": 1,
       "visual.nature.terrain": 70,
@@ -159,15 +159,15 @@
       "visual.nature.vegetation": 2,
       "visual.nature.vegetation.grass": 1,
       "visual.nature.vegetation.plants-flowers": 1,
-      "visual.nature.water": 39,
+      "visual.nature.water": 40,
       "visual.nature.water.caustics": 1,
-      "visual.nature.water.ocean-sea": 32,
+      "visual.nature.water.ocean-sea": 33,
       "visual.nature.water.river-lake": 6,
-      "visual.organic-character": 86,
-      "visual.organic-character.cell-biological": 64,
-      "visual.organic-character.creature-animal": 7,
+      "visual.organic-character": 78,
+      "visual.organic-character.cell-biological": 58,
+      "visual.organic-character.creature-animal": 6,
       "visual.organic-character.human-face": 5,
-      "visual.organic-character.skeleton-motion": 10,
+      "visual.organic-character.skeleton-motion": 9,
       "visual.postprocess-media": 121,
       "visual.postprocess-media.bloom-glow": 15,
       "visual.postprocess-media.blur-dof-bokeh": 32,
@@ -193,8 +193,8 @@
       "sequence": 1,
       "source_url": "https://www.shadertoy.com/view/Ms2SD1",
       "document_path": "curation/deep-generated/shaders/Ms2SD1-Seascape.md",
-      "primary_visual_path": "visual.nature.water.ocean-sea",
-      "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
+      "primary_visual_path": "visual.material-object.wax-skin-sss",
+      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "secondary_paths": [
         "technique.geometry.heightfield",
         "technique.geometry.sdf-raymarching",
@@ -233,13 +233,13 @@
         "technique.runtime.complete-preview",
         "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "visual.nature.water.ocean-sea"
+        "visual.material-object.wax-skin-sss"
       ],
-      "confidence": 0.82,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 26,
+        "visual_score": 44,
         "matched_terms": [
-          "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
+          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
           "topic:simulation-fluid",
@@ -1417,8 +1417,8 @@
       "sequence": 15,
       "source_url": "https://www.shadertoy.com/view/ld3Gz2",
       "document_path": "curation/deep-generated/shaders/ld3Gz2-Snail.md",
-      "primary_visual_path": "visual.organic-character.creature-animal",
-      "primary_visual_label_path": "主分类/生物与角色/动物_怪物",
+      "primary_visual_path": "visual.material-object.wax-skin-sss",
+      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -1457,13 +1457,13 @@
         "technique.rendering-material.subsurface-scattering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.organic-character.creature-animal"
+        "visual.material-object.wax-skin-sss"
       ],
-      "confidence": 0.82,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 26,
+        "visual_score": 44,
         "matched_terms": [
-          "动物|怪物|生物角色|猫|蜗牛|creature|animal|dragon|fish|rabbit|fox|kitty|kitties|furball|snail",
+          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -2447,7 +2447,7 @@
       "evidence": {
         "visual_score": 90,
         "matched_terms": [
-          "Dynamical Flame|flaming dynamical system|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
+          "Dynamical Flame|flaming dynamical system|Lightsaber Duel|lightsaber|light saber|光剑|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
@@ -4317,7 +4317,7 @@
       "evidence": {
         "visual_score": 126,
         "matched_terms": [
-          "Dynamical Flame|flaming dynamical system|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
+          "Dynamical Flame|flaming dynamical system|Lightsaber Duel|lightsaber|light saber|光剑|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
           "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
           "input:keyboard",
           "keyboard|键盘",
@@ -4644,8 +4644,8 @@
       "sequence": 50,
       "source_url": "https://www.shadertoy.com/view/ldXXDj",
       "document_path": "curation/deep-generated/shaders/ldXXDj-Music_-_Pirates.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.planet-moon",
-      "primary_visual_label_path": "主分类/宇宙与科幻/行星_卫星",
+      "primary_visual_path": "visual.nature.water.ocean-sea",
+      "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
       "secondary_paths": [
         "technique.media-input.sound-pass",
         "technique.media-input.texture-sampling",
@@ -4678,13 +4678,14 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.state-simulation.particles",
-        "visual.cosmic-sci-fi.planet-moon"
+        "visual.nature.water.ocean-sea"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 54,
+        "visual_score": 102,
         "matched_terms": [
-          "小地球|玩具星球|程序行星|行星|地球|星球|卫星|月亮|tiny planet|earth-like|planet|earth|moon|saturn",
+          "anime water splash FX|water splash|splash FX|动漫水花|风格化水花|水花|溅射|泡沫环|冲击环",
+          "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "fbm|多层噪声|octave",
@@ -5142,7 +5143,7 @@
       "evidence": {
         "visual_score": 90,
         "matched_terms": [
-          "Dynamical Flame|flaming dynamical system|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
+          "Dynamical Flame|flaming dynamical system|Lightsaber Duel|lightsaber|light saber|光剑|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
@@ -5600,7 +5601,7 @@
       "evidence": {
         "visual_score": 90,
         "matched_terms": [
-          "Dynamical Flame|flaming dynamical system|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
+          "Dynamical Flame|flaming dynamical system|Lightsaber Duel|lightsaber|light saber|光剑|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -7398,7 +7399,7 @@
       "evidence": {
         "visual_score": 90,
         "matched_terms": [
-          "Dynamical Flame|flaming dynamical system|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
+          "Dynamical Flame|flaming dynamical system|Lightsaber Duel|lightsaber|light saber|光剑|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
           "pass:sound",
           "sound pass|mainSound|合成声音",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
@@ -7805,7 +7806,7 @@
       "evidence": {
         "visual_score": 126,
         "matched_terms": [
-          "Dynamical Flame|flaming dynamical system|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
+          "Dynamical Flame|flaming dynamical system|Lightsaber Duel|lightsaber|light saber|光剑|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
           "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:lighting-materials",
@@ -10446,7 +10447,7 @@
       "evidence": {
         "visual_score": 126,
         "matched_terms": [
-          "Dynamical Flame|flaming dynamical system|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
+          "Dynamical Flame|flaming dynamical system|Lightsaber Duel|lightsaber|light saber|光剑|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
           "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
           "input:keyboard",
           "keyboard|键盘",
@@ -18465,7 +18466,7 @@
       "evidence": {
         "visual_score": 90,
         "matched_terms": [
-          "Dynamical Flame|flaming dynamical system|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
+          "Dynamical Flame|flaming dynamical system|Lightsaber Duel|lightsaber|light saber|光剑|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
@@ -21453,11 +21454,11 @@
         "technique.runtime.volume-resource",
         "visual.material-object.wax-skin-sss"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 44,
         "matched_terms": [
-          "蜡质|皮肤|次表面|skin|wax",
+          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "fbm|多层噪声|octave",
@@ -22776,11 +22777,11 @@
         "technique.state-simulation.particles",
         "visual.material-object.wax-skin-sss"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 44,
         "matched_terms": [
-          "蜡质|皮肤|次表面|skin|wax",
+          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -23703,11 +23704,11 @@
         "technique.state-simulation.feedback-buffer",
         "visual.material-object.wax-skin-sss"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 44,
         "matched_terms": [
-          "蜡质|皮肤|次表面|skin|wax",
+          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "cubemap|环境贴图",
@@ -25407,7 +25408,7 @@
       "evidence": {
         "visual_score": 126,
         "matched_terms": [
-          "Dynamical Flame|flaming dynamical system|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
+          "Dynamical Flame|flaming dynamical system|Lightsaber Duel|lightsaber|light saber|光剑|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
           "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
           "topic:simulation-fluid",
@@ -26060,7 +26061,7 @@
       "evidence": {
         "visual_score": 126,
         "matched_terms": [
-          "Dynamical Flame|flaming dynamical system|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
+          "Dynamical Flame|flaming dynamical system|Lightsaber Duel|lightsaber|light saber|光剑|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
           "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
@@ -27850,11 +27851,11 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.wax-skin-sss"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 44,
         "matched_terms": [
-          "蜡质|皮肤|次表面|skin|wax",
+          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -29945,8 +29946,8 @@
       "sequence": 331,
       "source_url": "https://www.shadertoy.com/view/lsVXRh",
       "document_path": "curation/deep-generated/shaders/lsVXRh-Lightsaber_Duel.md",
-      "primary_visual_path": "visual.organic-character.skeleton-motion",
-      "primary_visual_label_path": "主分类/生物与角色/骨骼_动作_程序角色",
+      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
+      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -29976,13 +29977,14 @@
         "technique.runtime.external-media",
         "technique.runtime.preview-issue",
         "technique.runtime.volume-resource",
-        "visual.organic-character.skeleton-motion"
+        "visual.cosmic-sci-fi.energy-laser-plasma"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 126,
         "matched_terms": [
-          "骨骼|动作|舞蹈|mocap|skeleton|bone|animation|humanimation|dance",
+          "Dynamical Flame|flaming dynamical system|Lightsaber Duel|lightsaber|light saber|光剑|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
+          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "topic:volumetric-clouds",
@@ -30015,7 +30017,7 @@
           "volume": 1
         },
         "preview_capability": "complete",
-        "deep_status": "reviewed_code_preview_failed"
+        "deep_status": "reviewed_visual_and_code_lightsaber_sdf_volume_runtime_issue"
       }
     },
     {
@@ -31823,11 +31825,11 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.wax-skin-sss"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 44,
         "matched_terms": [
-          "蜡质|皮肤|次表面|skin|wax",
+          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
@@ -36028,7 +36030,7 @@
       "evidence": {
         "visual_score": 90,
         "matched_terms": [
-          "Dynamical Flame|flaming dynamical system|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
+          "Dynamical Flame|flaming dynamical system|Lightsaber Duel|lightsaber|light saber|光剑|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
           "domain warp|warping|warp|域扭曲",
           "topic:procedural-noise",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
@@ -37604,8 +37606,8 @@
       "sequence": 422,
       "source_url": "https://www.shadertoy.com/view/wljSz1",
       "document_path": "curation/deep-generated/shaders/wljSz1-Subsurface_lattice.md",
-      "primary_visual_path": "visual.material-object.metal-pbr",
-      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
+      "primary_visual_path": "visual.material-object.wax-skin-sss",
+      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -37615,6 +37617,7 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.pbr-brdf",
+        "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
@@ -37630,6 +37633,7 @@
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
         "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/PBR_BRDF",
+        "技术实现/渲染与材质/反射_折射_Fresnel",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/可完整预览",
         "技术实现/运行能力/依赖外部媒体",
@@ -37645,18 +37649,20 @@
         "technique.procedural-signal.noise",
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.pbr-brdf",
+        "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.preview-issue",
         "technique.runtime.volume-resource",
-        "visual.material-object.metal-pbr"
+        "visual.material-object.wax-skin-sss"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 118,
         "matched_terms": [
-          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
+          "Subsurface lattice|subsurface lattice|fake subsurface scattering|pseudo-organic|有机 lattice|有机网格|半透明网格|次表面网格|伪有机材质",
+          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
           "input:texture",
           "texture (|textureLod|texelFetch (|纹理采样|贴图采样",
           "motion blur|gaussian blur|blur pass|postprocess[^。；n]{0,40}blur|bokeh|dof|depth of field|运动模糊|高斯模糊|后处理[^。；n]{0,30}模糊|散景|景深",
@@ -37664,14 +37670,13 @@
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
           "topic:lighting-materials",
           "antialias|AA|FXAA|抗锯齿",
+          "reflection|refraction|fresnel|reflect|refract|反射|折射",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
           "topic:raymarching-sdf",
           "hash|random|rand (|随机",
-          "topic:procedural-noise",
-          "noise|simplex|perlin|value noise|噪声",
-          "normal|shadow|AO|ambientocclusion|法线|阴影|遮蔽"
+          "topic:procedural-noise"
         ],
         "topics": [
           "shader-fundamentals",
@@ -37681,7 +37686,8 @@
           "lighting-materials",
           "postprocessing",
           "patterns-geometry",
-          "texture-media"
+          "texture-media",
+          "visual-composition"
         ],
         "shadertoy_tags": [
           "ggx",
@@ -37699,7 +37705,7 @@
           "volume": 1
         },
         "preview_capability": "complete",
-        "deep_status": "reviewed_code_preview_limited"
+        "deep_status": "reviewed_visual_and_code_subsurface_lattice_volume_runtime_issue"
       }
     },
     {
@@ -37872,8 +37878,8 @@
       "sequence": 425,
       "source_url": "https://www.shadertoy.com/view/4slGWM",
       "document_path": "curation/deep-generated/shaders/4slGWM-enlightened_dark_cloud.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.cloud-sea",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/云层_云海",
+      "primary_visual_path": "visual.material-object.wax-skin-sss",
+      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.sdf-raymarching",
@@ -37912,13 +37918,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
-        "visual.nature.sky-atmosphere.cloud-sea"
+        "visual.material-object.wax-skin-sss"
       ],
-      "confidence": 0.79,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 24,
+        "visual_score": 44,
         "matched_terms": [
-          "云层|云海|云雾|cloud|clouds|cloudy",
+          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "topic:volumetric-clouds",
@@ -41582,8 +41588,8 @@
       "sequence": 467,
       "source_url": "https://www.shadertoy.com/view/llcSz8",
       "document_path": "curation/deep-generated/shaders/llcSz8-Kelp_Forest.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.material-object.wax-skin-sss",
+      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.mouse",
@@ -41625,13 +41631,13 @@
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
         "technique.runtime.keyboard-mouse",
-        "visual.organic-character.cell-biological"
+        "visual.material-object.wax-skin-sss"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 44,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "sound pass|mainSound|合成声音",
@@ -47375,7 +47381,7 @@
       "evidence": {
         "visual_score": 90,
         "matched_terms": [
-          "Dynamical Flame|flaming dynamical system|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
+          "Dynamical Flame|flaming dynamical system|Lightsaber Duel|lightsaber|light saber|光剑|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
           "heightfield|heightmap|Heightmap|mapHeight|terrainMap|sea_octave|高度场|地形追踪",
           "antialias|AA|FXAA|抗锯齿",
           "topic:postprocessing",
@@ -53490,7 +53496,7 @@
       "evidence": {
         "visual_score": 90,
         "matched_terms": [
-          "Dynamical Flame|flaming dynamical system|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
+          "Dynamical Flame|flaming dynamical system|Lightsaber Duel|lightsaber|light saber|光剑|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
@@ -54030,7 +54036,7 @@
       "evidence": {
         "visual_score": 126,
         "matched_terms": [
-          "Dynamical Flame|flaming dynamical system|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
+          "Dynamical Flame|flaming dynamical system|Lightsaber Duel|lightsaber|light saber|光剑|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
           "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
           "cubemap|环境贴图",
           "input:cubemap",
@@ -54126,11 +54132,11 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.wax-skin-sss"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 44,
         "matched_terms": [
-          "蜡质|皮肤|次表面|skin|wax",
+          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -55999,11 +56005,11 @@
         "technique.state-simulation.feedback-buffer",
         "visual.material-object.wax-skin-sss"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 44,
         "matched_terms": [
-          "蜡质|皮肤|次表面|skin|wax",
+          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
           "input:musicstream",
           "music|FFT|spectrum|音频|频谱",
           "tonemap|tonemap|ACES|gamma|色调映射",
@@ -56468,8 +56474,8 @@
       "sequence": 641,
       "source_url": "https://www.shadertoy.com/view/fldXWS",
       "document_path": "curation/deep-generated/shaders/fldXWS-Cubic_Dispersal.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.material-object.wax-skin-sss",
+      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.voxel-grid",
@@ -56502,13 +56508,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.keyboard-mouse",
-        "visual.organic-character.cell-biological"
+        "visual.material-object.wax-skin-sss"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 44,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
           "mouse|iMouse|鼠标",
           "topic:interaction-game-ui",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -56553,8 +56559,8 @@
       "sequence": 642,
       "source_url": "https://www.shadertoy.com/view/W3VXWc",
       "document_path": "curation/deep-generated/shaders/W3VXWc-Random_Subdivision_Traversal.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.material-object.wax-skin-sss",
+      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.procedural-signal.hash-random",
@@ -56581,13 +56587,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.organic-character.cell-biological"
+        "visual.material-object.wax-skin-sss"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 44,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
           "topic:lighting-materials",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -59118,8 +59124,8 @@
       "sequence": 671,
       "source_url": "https://www.shadertoy.com/view/ld3Szs",
       "document_path": "curation/deep-generated/shaders/ld3Szs-3D_Cellular_Tiling.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.material-object.wax-skin-sss",
+      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -59164,13 +59170,13 @@
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.organic-character.cell-biological"
+        "visual.material-object.wax-skin-sss"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 44,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
           "domain warp|warping|warp|域扭曲",
           "topic:procedural-noise",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -61668,7 +61674,7 @@
       "evidence": {
         "visual_score": 126,
         "matched_terms": [
-          "Dynamical Flame|flaming dynamical system|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
+          "Dynamical Flame|flaming dynamical system|Lightsaber Duel|lightsaber|light saber|光剑|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
           "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
           "input:keyboard",
           "keyboard|键盘",
@@ -63570,7 +63576,7 @@
       "evidence": {
         "visual_score": 126,
         "matched_terms": [
-          "Dynamical Flame|flaming dynamical system|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
+          "Dynamical Flame|flaming dynamical system|Lightsaber Duel|lightsaber|light saber|光剑|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
           "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
           "cubemap|环境贴图",
           "input:cubemap",
@@ -65757,7 +65763,7 @@
       "evidence": {
         "visual_score": 126,
         "matched_terms": [
-          "Dynamical Flame|flaming dynamical system|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
+          "Dynamical Flame|flaming dynamical system|Lightsaber Duel|lightsaber|light saber|光剑|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
           "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
@@ -70709,8 +70715,8 @@
       "sequence": 795,
       "source_url": "https://www.shadertoy.com/view/4lX3RB",
       "document_path": "curation/deep-generated/shaders/4lX3RB-kali-traps_d.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.material-object.wax-skin-sss",
+      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.postprocess.chromatic-rgb-shift",
@@ -70737,13 +70743,13 @@
         "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.organic-character.cell-biological"
+        "visual.material-object.wax-skin-sss"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 44,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "raymarch|spheretrac|sdf|distancefield|距离场|map (",
@@ -76877,7 +76883,7 @@
       "evidence": {
         "visual_score": 126,
         "matched_terms": [
-          "Dynamical Flame|flaming dynamical system|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
+          "Dynamical Flame|flaming dynamical system|Lightsaber Duel|lightsaber|light saber|光剑|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
           "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
@@ -78116,11 +78122,11 @@
         "technique.runtime.visual-only",
         "visual.material-object.wax-skin-sss"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 44,
         "matched_terms": [
-          "蜡质|皮肤|次表面|skin|wax",
+          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
           "input:keyboard",
           "keyboard|键盘",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -79277,8 +79283,8 @@
       "sequence": 891,
       "source_url": "https://www.shadertoy.com/view/ltdcW7",
       "document_path": "curation/deep-generated/shaders/ltdcW7-_SH18_Humanimation_.md",
-      "primary_visual_path": "visual.cosmic-sci-fi.energy-laser-plasma",
-      "primary_visual_label_path": "主分类/宇宙与科幻/能量场_激光_等离子",
+      "primary_visual_path": "visual.material-object.wax-skin-sss",
+      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.texture-sampling",
@@ -79308,13 +79314,13 @@
         "technique.runtime.external-media",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.cosmic-sci-fi.energy-laser-plasma"
+        "visual.material-object.wax-skin-sss"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 36,
+        "visual_score": 44,
         "matched_terms": [
-          "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
+          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
@@ -80144,8 +80150,8 @@
       "sequence": 900,
       "source_url": "https://www.shadertoy.com/view/dltGWl",
       "document_path": "curation/deep-generated/shaders/dltGWl-subsurface_lighting_model.md",
-      "primary_visual_path": "visual.material-object.metal-pbr",
-      "primary_visual_label_path": "主分类/材质与物体/金属_PBR 材质",
+      "primary_visual_path": "visual.material-object.wax-skin-sss",
+      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "secondary_paths": [
         "technique.geometry.analytic-intersection",
         "technique.geometry.curve-segment",
@@ -80187,13 +80193,13 @@
         "technique.rendering-material.reflection-refraction-fresnel",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.complete-preview",
-        "visual.material-object.metal-pbr"
+        "visual.material-object.wax-skin-sss"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 38,
+        "visual_score": 44,
         "matched_terms": [
-          "PBR材质|材质球|Disney BRDF|PBR|BRDF|GGX|roughness|metallic|金属|金属感|metal|gold|silver",
+          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
           "pathtrac|raytracer|montecarlo|importancesampl|global illumination|路径追踪",
           "topic:path-tracing",
           "PBR|BRDF|GGX|microfacet|roughness|metallic",
@@ -81414,11 +81420,11 @@
         "technique.state-simulation.multi-pass",
         "visual.material-object.wax-skin-sss"
       ],
-      "confidence": 0.88,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 30,
+        "visual_score": 44,
         "matched_terms": [
-          "蜡质|皮肤|次表面|skin|wax",
+          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
           "fractal|fold|folding|mandel|julia|menger|kali|ifs|分形|折叠",
           "topic:fractal-folding",
           "reflection|refraction|fresnel|reflect|refract|反射|折射",
@@ -82786,8 +82792,8 @@
       "sequence": 928,
       "source_url": "https://www.shadertoy.com/view/Xdl3R4",
       "document_path": "curation/deep-generated/shaders/Xdl3R4-Cell.md",
-      "primary_visual_path": "visual.organic-character.cell-biological",
-      "primary_visual_label_path": "主分类/生物与角色/细胞_血管_有机结构",
+      "primary_visual_path": "visual.material-object.wax-skin-sss",
+      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "secondary_paths": [
         "technique.geometry.curve-segment",
         "technique.geometry.sdf-raymarching",
@@ -82835,13 +82841,13 @@
         "technique.runtime.audio-dependent",
         "technique.runtime.complete-preview",
         "technique.runtime.external-media",
-        "visual.organic-character.cell-biological"
+        "visual.material-object.wax-skin-sss"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 42,
+        "visual_score": 44,
         "matched_terms": [
-          "细胞|血管|有机结构|cell|biological|organic|organism|vessel|vein",
+          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
           "input:music",
           "music|FFT|spectrum|音频|频谱",
           "cubemap|环境贴图",
@@ -83886,8 +83892,8 @@
       "sequence": 940,
       "source_url": "https://www.shadertoy.com/view/WdjfDG",
       "document_path": "curation/deep-generated/shaders/WdjfDG-Isosurface_with_SSS.md",
-      "primary_visual_path": "visual.abstract-pattern.fractal",
-      "primary_visual_label_path": "主分类/抽象与图案/分形",
+      "primary_visual_path": "visual.material-object.wax-skin-sss",
+      "primary_visual_label_path": "主分类/材质与物体/蜡质_皮肤_次表面散射",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.geometry.voxel-grid",
@@ -83938,13 +83944,13 @@
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
         "technique.state-simulation.multi-pass",
-        "visual.abstract-pattern.fractal"
+        "visual.material-object.wax-skin-sss"
       ],
-      "confidence": 0.74,
+      "confidence": 0.95,
       "evidence": {
-        "visual_score": 20,
+        "visual_score": 44,
         "matched_terms": [
-          "分形|fractal|mandel|julia|menger|apollonian|kleinian",
+          "subsurface|sss|蜡质|皮肤|次表面|skin|wax",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "cubemap|环境贴图",
@@ -85529,7 +85535,7 @@
       "evidence": {
         "visual_score": 126,
         "matched_terms": [
-          "Dynamical Flame|flaming dynamical system|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
+          "Dynamical Flame|flaming dynamical system|Lightsaber Duel|lightsaber|light saber|光剑|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
           "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
@@ -86872,7 +86878,7 @@
       "evidence": {
         "visual_score": 126,
         "matched_terms": [
-          "Dynamical Flame|flaming dynamical system|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
+          "Dynamical Flame|flaming dynamical system|Lightsaber Duel|lightsaber|light saber|光剑|动态火焰|火焰动力系统|Type 2 Supernova|supernova|remnant|Lava blaster|Volumetric 3D fluid|熔岩|岩浆|体积爆炸|超新星|超新星残骸|体积流体|vorticity confinement|volumetric 3D fluid",
           "爆炸|火焰|volumetric explosion|explosion|能量|激光|等离子|闪电|energy|laser|plasma|lightning|electric|fire|flame|lava",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
@@ -87897,83 +87903,83 @@
     {
       "id": "wldcW2",
       "name": "anime water splash FX",
-      "zh_subtitle": "程序化水体或海面效果",
+      "zh_subtitle": "动漫风格水花构造案例",
       "author": "morimea",
       "likes": 115,
       "sequence": 983,
       "source_url": "https://www.shadertoy.com/view/wldcW2",
       "document_path": "curation/deep-generated/shaders/wldcW2-anime_water_splash_FX.md",
-      "primary_visual_path": "visual.nature.sky-atmosphere.atmospheric-scattering",
-      "primary_visual_label_path": "主分类/自然与环境/天空与大气/大气散射",
+      "primary_visual_path": "visual.nature.water.ocean-sea",
+      "primary_visual_label_path": "主分类/自然与环境/水体/海面_海浪",
       "secondary_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
+        "technique.media-input.texture-sampling",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
+        "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
-        "technique.state-simulation.particles",
-        "technique.state-simulation.temporal-accumulation"
+        "technique.state-simulation.particles"
       ],
       "secondary_label_paths": [
         "技术实现/几何生成/SDF_Raymarching",
         "技术实现/音视频与输入/键盘",
         "技术实现/音视频与输入/鼠标",
+        "技术实现/音视频与输入/纹理采样",
         "技术实现/程序信号/fBM_多层噪声",
         "技术实现/程序信号/Hash_随机",
         "技术实现/程序信号/Value_Perlin_Simplex 噪声",
+        "技术实现/渲染与材质/法线_阴影_AO",
         "技术实现/渲染与材质/体积渲染",
         "技术实现/运行能力/依赖键盘_鼠标交互",
         "技术实现/运行能力/仅视觉预览",
         "技术实现/状态与模拟/反馈 Buffer",
-        "技术实现/状态与模拟/流体模拟",
         "技术实现/状态与模拟/多 Pass 管线",
-        "技术实现/状态与模拟/粒子系统",
-        "技术实现/状态与模拟/时间累积"
+        "技术实现/状态与模拟/粒子系统"
       ],
       "all_paths": [
         "technique.geometry.sdf-raymarching",
         "technique.media-input.keyboard",
         "technique.media-input.mouse",
+        "technique.media-input.texture-sampling",
         "technique.procedural-signal.fbm",
         "technique.procedural-signal.hash-random",
         "technique.procedural-signal.noise",
+        "technique.rendering-material.normal-shadow-ao",
         "technique.rendering-material.volumetric-rendering",
         "technique.runtime.keyboard-mouse",
         "technique.runtime.visual-only",
         "technique.state-simulation.feedback-buffer",
-        "technique.state-simulation.fluid",
         "technique.state-simulation.multi-pass",
         "technique.state-simulation.particles",
-        "technique.state-simulation.temporal-accumulation",
-        "visual.nature.sky-atmosphere.atmospheric-scattering"
+        "visual.nature.water.ocean-sea"
       ],
       "confidence": 0.95,
       "evidence": {
-        "visual_score": 82,
+        "visual_score": 102,
         "matched_terms": [
-          "生产天空|天空 LUT|大气 LUT|大气散射|Hillaire|SkyAtmosphere|sky-view LUT|transmittance LUT|multiple-scattering LUT|Rayleigh|Mie|ozone|atmosphere rendering|atmosphere|atmospheric|sky rendering",
+          "anime water splash FX|water splash|splash FX|动漫水花|风格化水花|水花|溅射|泡沫环|冲击环",
+          "海面|海浪|海洋|大海|sea|ocean|waves|seascape",
           "buffer [a-d]|multipass|多 pass",
           "pass:buffer",
           "input:keyboard",
           "keyboard|键盘",
           "feedback|previous frame|self buffer|上一帧|反馈|texelFetch ( iChannel0",
           "topic:multi-pass-feedback",
-          "fluid|advection|velocity|pressure|navier|流体|速度场|压力场",
-          "topic:simulation-fluid",
           "fbm|多层噪声|octave",
           "topic:procedural-noise",
           "topic:volumetric-clouds",
           "volumetric|volume|density|scattering|fog|smoke|体积|密度场|散射",
           "particle|particles|粒子",
-          "temporal|accumulat|reproject|history buffer|时间累积|历史缓冲",
-          "mouse|iMouse|鼠标"
+          "topic:simulation-fluid",
+          "mouse|iMouse|鼠标",
+          "topic:interaction-game-ui"
         ],
         "topics": [
           "shader-fundamentals",
@@ -88004,7 +88010,7 @@
           "keyboard": 1
         },
         "preview_capability": "visual-only",
-        "deep_status": "reviewed_visual_and_code"
+        "deep_status": "reviewed_visual_and_code_anime_splash_camera_state"
       }
     },
     {

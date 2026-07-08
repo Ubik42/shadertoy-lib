@@ -135,4 +135,4 @@ Topics: `multi-pass-feedback`, `simulation-fluid`, `audio-sound`, `interaction-g
 | Interaction / Game / UI | 392 | [open](topics/interaction-game-ui.md) |
 | Texture / Media Sampling | 492 | [open](topics/texture-media.md) |
 | Optimization / Code Golf | 151 | [open](topics/optimization-code-golf.md) |
-| Visual Composition / Style | 696 | [open](topics/visual-composition.md) |
+| Visual Composition / Style | 697 | [open](topics/visual-composition.md) |
