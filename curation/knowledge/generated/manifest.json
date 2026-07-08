@@ -63,7 +63,7 @@
       "reviewed_code_preview_limited": 2,
       "reviewed_code_preview_limited_radiance_cascades_cubemap": 1,
       "reviewed_code_preview_limited_water_elemental": 1,
-      "reviewed_visual_and_code": 519,
+      "reviewed_visual_and_code": 517,
       "reviewed_visual_and_code_2d_foam": 1,
       "reviewed_visual_and_code_2d_forest_moon_fog_deep": 1,
       "reviewed_visual_and_code_2d_gradient_mesh_wave_warp_deep": 1,
@@ -269,6 +269,7 @@
       "reviewed_visual_and_code_one_pixel_hsv_picker_deep": 1,
       "reviewed_visual_and_code_optimized_oklab_color_mix_deep": 1,
       "reviewed_visual_and_code_orbital_atmosphere_camera_paths": 1,
+      "reviewed_visual_and_code_pacman_game_cc_by_nc_sa": 1,
       "reviewed_visual_and_code_page_curl_on_displaced_sphere_deep": 1,
       "reviewed_visual_and_code_papercut_lightbox": 1,
       "reviewed_visual_and_code_parallax_snow_particles_deep": 1,
@@ -438,7 +439,8 @@
       "reviewed_visual_and_code_wind_flame_texture_fbm_deep": 1,
       "reviewed_visual_and_code_wind_waker_ocean_foam_pattern_deep": 1,
       "reviewed_visual_and_code_wonderland_sdf_diorama": 1,
-      "reviewed_visual_and_code_worley_snow_slope_moon_deep": 1
+      "reviewed_visual_and_code_worley_snow_slope_moon_deep": 1,
+      "reviewed_visual_and_code_wythoff_explorer_tool_cc_by_nc_sa": 1
     },
     "rights_flags": [
       {
@@ -447,7 +449,7 @@
       },
       {
         "id": "cc_by_nc_sa",
-        "count": 59
+        "count": 61
       },
       {
         "id": "restricted_source",

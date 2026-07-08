@@ -93,3 +93,11 @@ Shadertoy 没有普通意义上的结构化内存，但 feedback buffer 可以�
 - 资源判断：没有传统模型资源；世界、草、水、树、地图和 UI 都是程序生成或由内部状态纹理驱动。
 - 当前预览问题：需要多帧 warm-up、键鼠输入、Buffer B/C 初始化和特定视角状态，单帧离线截图不能代表内容。
 - 教学定位：放入“体素世界 / shader 游戏架构 / 多 pass 状态系统 / 程序世界缓存”章节。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 视觉证据：原始缩略图是 Minecraft-like 体素世界，包含草地、树木、阶梯地形、背包栏和小地图；本地 render sample 近黑屏，说明当前自动渲染器没有完成复杂多 pass 游戏的初始化/状态回放，不能据此否定作品内容。
+- 分类结论：视觉主分类“UI/游戏/教学 / 小游戏”正确，学习主章节“Shader 内应用、小游戏、GUI 与文字系统”正确；它也应该作为“多 pass 状态系统”“体素网格遍历”“程序世界缓存”的系统级案例。
+- 源码证据：Common 定义 `struct voxel`、chunk 映射、`encodeVoxel`/`decodeVoxel` 和程序世界生成；Buffer A 管键鼠、玩家、背包、地图和 pick；Buffer B/C 分别维护近区体素 cache 与 surface/height cache；Buffer D 使用 DDA/raycast、subvoxel、草、水、光照、AO、阴影和 UI 状态完成主渲染。
+- 运行能力：依赖 keyboard/mouse、多级反馈 buffer 和 warm-up 帧；没有模型、video、musicstream、sound 或 mic。后续前端若要正确展示，应提供固定初始化帧数、输入预设和 buffer 调试视图。

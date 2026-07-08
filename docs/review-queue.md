@@ -7,14 +7,14 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 ## Summary
 
 - Shader records: 1000
-- Queued records: 222
+- Queued records: 219
 - P0: 0
 - P1: 0
-- P2: 222
+- P2: 219
 - Second-pass reviewed in corpus: 1000
 - Needs second-pass review in corpus: 0
-- Quality-audited in corpus: 69
-- Needs quality audit in queue: 208
+- Quality-audited in corpus: 72
+- Needs quality audit in queue: 205
 
 ## Priority Counts
 
@@ -22,35 +22,32 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 |---|---:|
 | P0 | 0 |
 | P1 | 0 |
-| P2 | 222 |
+| P2 | 219 |
 
 ## Category Counts
 
 | Category | Count |
 |---|---:|
-| top-200-audit | 168 |
+| top-200-audit | 165 |
 | complex-technique | 132 |
-| multi-pass-feedback | 75 |
+| multi-pass-feedback | 72 |
 | media-runtime-audit | 36 |
-| preview-capability-gap | 31 |
 | preview-or-render-issue | 30 |
-| interaction-audit | 28 |
+| preview-capability-gap | 28 |
+| interaction-audit | 25 |
 | rights-risk-review | 5 |
 
 ## Review State Counts
 
 | Review State | Count |
 |---|---:|
-| needs-quality-audit | 208 |
+| needs-quality-audit | 205 |
 | quality-audited | 14 |
 
 ## Top Queue
 
 | Priority | Score | Shader | ID | Review State | Audit Categories | Reasons |
 |---|---:|---|---|---|---|---|
-| P2 | 30 | [Wythoff explorer<br>Wythoff 构造交互探索器](../curation/deep-generated/shaders/Md3yRB-Wythoff_explorer.md) | Md3yRB | needs-quality-audit | interaction-audit, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 125).<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
-| P2 | 30 | [Pacman Game<br>在 Shadertoy 多 pass 中实现的完整 Pacma...](../curation/deep-generated/shaders/Ms3XWN-Pacman_Game.md) | Ms3XWN | needs-quality-audit | interaction-audit, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 137).<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
-| P2 | 30 | [Voxel game Evolution<br>这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例](../curation/deep-generated/shaders/wsByWV-Voxel_game_Evolution.md) | wsByWV | needs-quality-audit | interaction-audit, multi-pass-feedback, preview-capability-gap, top-200-audit | Top 200 liked corpus audit candidate (sequence 142).<br>Preview capability is visual-only.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 30 | [Emergence of life<br>粒子-流体-黏菌混合的多 buffer 生命涌现模拟](../curation/deep-generated/shaders/Wt2BR1-Emergence_of_life.md) | Wt2BR1 | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 30 | [single pass CFD<br>这是一个单 buffer 的二维流体近似](../curation/deep-generated/shaders/MdKXRy-single_pass_CFD.md) | MdKXRy | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
 | P2 | 30 | [Satin Flow<br>多 buffer 曲率驱动流动纹理](../curation/deep-generated/shaders/Mstczn-Satin_Flow.md) | Mstczn | needs-quality-audit | complex-technique, interaction-audit, multi-pass-feedback, preview-capability-gap | Preview capability is visual-only.<br>Simulation / fluid topic needs runtime behavior audit and exercise design.<br>Multi-pass feedback or two-plus buffer passes. |
@@ -128,4 +125,7 @@ This queue tracks remaining quality-audit work after the 1000-shader deep-readin
 | P2 | 19 | [Load Custom Textures<br>自定义纹理加载示例和地球渲染 demo](../curation/deep-generated/shaders/lsGGDd-Load_Custom_Textures.md) | lsGGDd | needs-quality-audit | complex-technique, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Volumetric/cloud/scattering topic benefits from technique audit. |
 | P2 | 19 | [edge glow<br>视频后处理边缘发光 shader](../curation/deep-generated/shaders/Mdf3zr-edge_glow.md) | Mdf3zr | needs-quality-audit | media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Uses video input. |
 | P2 | 19 | [mpeg artifacts<br>视频故障后处理 shader](../curation/deep-generated/shaders/Md2GDw-mpeg_artifacts.md) | Md2GDw | needs-quality-audit | media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Uses video input. |
-| ... | ... | ... | ... | ... | ... | 142 more in JSON report |
+| P2 | 19 | [Extruded Video Image<br>把视频亮度转成 3D 挤出像素柱的 raymarch shader](../curation/deep-generated/shaders/tsdXDB-Extruded_Video_Image.md) | tsdXDB | needs-quality-audit | media-runtime-audit, preview-or-render-issue | Deep status needs follow-up: reviewed_code_local_preview_issue.<br>Uses video input. |
+| P2 | 18 | [[NV15] Space Curvature<br>空间弯曲主题的科幻 shader](../curation/deep-generated/shaders/llj3Rz-_NV15_Space_Curvature.md) | llj3Rz | needs-quality-audit | complex-technique, media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 31).<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Contains sound pass; needs audio render/listening sample. |
+| P2 | 18 | [[SIG15] Mario World 1-1<br>完整的单 shader NES Mario 1-1 复刻](../curation/deep-generated/shaders/XtlSD7-_SIG15_Mario_World_1-1.md) | XtlSD7 | needs-quality-audit | complex-technique, media-runtime-audit, top-200-audit | Top 200 liked corpus audit candidate (sequence 52).<br>Volumetric/cloud/scattering topic benefits from technique audit.<br>Contains sound pass; needs audio render/listening sample. |
+| ... | ... | ... | ... | ... | ... | 139 more in JSON report |

@@ -7,7 +7,7 @@ author: iq
 source_url: https://www.shadertoy.com/view/Ms3XWN
 local_folder: assets/love-top-1000/000327-Ms3XWN-Pacman_Game
 render_sample: artifacts/render-samples/Ms3XWN-Pacman_Game.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_pacman_game_cc_by_nc_sa
 ```
 
 ## 视觉判断
@@ -46,3 +46,11 @@ Buffer B 是较干净的 2D 渲染 pass：`drawMap` 根据 cell 类型画墙、�
 - 资源判断：没有模型、视频、musicstream、sound、volume 或贴图驱动玩法；只依赖 keyboard 和反馈 buffer。CRT 滤镜来自公开 Shadertoy 风格代码，整体授权需按 CC BY-NC-SA 3.0 管理。
 - 当前预览问题：静态截图不能覆盖移动、吃点、幽灵 AI、死亡和 game over；前端需要支持键盘输入与稳定反馈 buffer，才算可玩。
 - 知识库用途：适合作为“shader 内小游戏状态机”“纹理 texel 作为 RAM”“SDF 2D 角色绘制”“CRT 后期拆分”的高价值交互案例。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 本地样张和源码一致：样张能看到分数、蓝色迷宫网格、Pacman 和发光点位，但只覆盖启动/局部状态；它的主体是完整小游戏状态机，不是静态迷宫图案。
+- 分类结论：视觉主分类“UI/游戏/教学 / 小游戏”正确，学习主章节“Shader 内应用、小游戏、GUI 与文字系统”正确；辅助理解应突出 feedback buffer 作为 RAM、2D SDF 游戏绘制和 CRT 后处理。
+- 源码证据：Common 固定状态 texel 地址；Buffer A 用 `map()` 编码迷宫，用 `loadValue`/`storeValue` 更新 Pacman、点数、生命、四个 ghost、模式和 game over；Buffer B/Image 的 `drawMap`、`drawPacman`、`drawGhost`、`drawScore` 渲染游戏画面，Image 再加 Timothy Lottes 风格 CRT。
+- 运行与授权：依赖 keyboard 与反馈 buffer；没有模型、贴图玩法、musicstream、sound 或 mic。许可证为 CC BY-NC-SA 3.0，适合学习分析与链接引用，复用时要遵守非商业/相同方式共享条款。

@@ -128,7 +128,7 @@ const visualRules: Rule[] = [
   { path: 'visual.ui-game-education.font-text', topicBoosts: ['interaction-game-ui'], signals: terms([['字体|文字|\\bfont\\b|\\btext\\b|alphabet|\\bstring\\b|matrix rain|digital rain|代码雨|字符雨', 32]]) },
   { path: 'visual.ui-game-education.icon-interface', topicBoosts: ['interaction-game-ui'], signals: terms([['图标|界面|\\bUI\\b|\\bGUI\\b|\\binterface\\b|\\bmenu\\b|\\bbutton\\b|\\bpicker\\b', 18]]) },
   { path: 'visual.ui-game-education.game', topicBoosts: ['interaction-game-ui'], signals: terms([['Quake|第一人称|FPS|HUD|gameplay|小游戏|游戏|game|pac.?man|battle|chess|pong', 50]]) },
-  { path: 'visual.ui-game-education.interaction-demo', topicBoosts: ['interaction-game-ui'], signals: terms([['交互演示|interactive|keyboard|mouse|input', 15]]) },
+  { path: 'visual.ui-game-education.interaction-demo', topicBoosts: ['interaction-game-ui'], signals: terms([['交互探索器|几何探索器|交互工具|interactive explorer|explorer|tool|可交互几何|Wythoff explorer', 48], ['交互演示|interactive|keyboard|mouse|input', 15]]) },
   { path: 'visual.ui-game-education.tutorial-reference', signals: terms([['Veach|MIS 教学|Multiple Importance Sampling|multiple importance sampling|PBRT|采样策略|教程|课件|技法图鉴|函数(?:图鉴|库|参考|教程)|tutorial|introduction|basic|primitives|reference|lesson|presentation|learn|hash functions|function library', 46]]) },
 ];
 

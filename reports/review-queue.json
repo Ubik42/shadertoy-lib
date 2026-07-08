@@ -5,197 +5,35 @@
   },
   "totals": {
     "shader_count": 1000,
-    "queued_count": 222,
+    "queued_count": 219,
     "p0": 0,
     "p1": 0,
-    "p2": 222,
+    "p2": 219,
     "second_pass_reviewed": 1000,
     "needs_second_pass_review": 0,
-    "quality_audited": 69,
-    "needs_quality_audit": 208
+    "quality_audited": 72,
+    "needs_quality_audit": 205
   },
   "counts_by_category": {
-    "top-200-audit": 168,
+    "top-200-audit": 165,
     "complex-technique": 132,
-    "multi-pass-feedback": 75,
+    "multi-pass-feedback": 72,
     "media-runtime-audit": 36,
-    "preview-capability-gap": 31,
     "preview-or-render-issue": 30,
-    "interaction-audit": 28,
+    "preview-capability-gap": 28,
+    "interaction-audit": 25,
     "rights-risk-review": 5
   },
   "counts_by_priority": {
     "P0": 0,
     "P1": 0,
-    "P2": 222
+    "P2": 219
   },
   "counts_by_review_state": {
-    "needs-quality-audit": 208,
+    "needs-quality-audit": 205,
     "quality-audited": 14
   },
   "queue": [
-    {
-      "id": "Md3yRB",
-      "name": "Wythoff explorer",
-      "zh_subtitle": "Wythoff 构造交互探索器",
-      "author": "mattz",
-      "likes": 345,
-      "sequence": 125,
-      "priority": "P2",
-      "score": 30,
-      "categories": [
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 125).",
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Md3yRB",
-      "document_path": "curation/deep-generated/shaders/Md3yRB-Wythoff_explorer.md",
-      "local_folder": "assets/love-top-1000/000345-Md3yRB-Wythoff_explorer",
-      "render_sample": "artifacts/render-samples/Md3yRB-Wythoff_explorer.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "fractal-folding",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "texture-media"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "keyboard": 1,
-        "texture": 2
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "Ms3XWN",
-      "name": "Pacman Game",
-      "zh_subtitle": "在 Shadertoy 多 pass 中实现的完整 Pacma...",
-      "author": "iq",
-      "likes": 327,
-      "sequence": 137,
-      "priority": "P2",
-      "score": 30,
-      "categories": [
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 137).",
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/Ms3XWN",
-      "document_path": "curation/deep-generated/shaders/Ms3XWN-Pacman_Game.md",
-      "local_folder": "assets/love-top-1000/000327-Ms3XWN-Pacman_Game",
-      "render_sample": "artifacts/render-samples/Ms3XWN-Pacman_Game.png",
-      "deep_status": "reviewed_visual_and_code",
-      "preview_capability": "visual-only",
-      "topics": [
-        "raymarching-sdf",
-        "procedural-noise",
-        "postprocessing",
-        "multi-pass-feedback",
-        "patterns-geometry",
-        "space-energy",
-        "interaction-game-ui",
-        "visual-composition"
-      ],
-      "pass_types": {
-        "buffer": 2,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 4,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
-    {
-      "id": "wsByWV",
-      "name": "Voxel game Evolution",
-      "zh_subtitle": "这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例",
-      "author": "kastorp",
-      "likes": 323,
-      "sequence": 142,
-      "priority": "P2",
-      "score": 30,
-      "categories": [
-        "interaction-audit",
-        "multi-pass-feedback",
-        "preview-capability-gap",
-        "top-200-audit"
-      ],
-      "reasons": [
-        "Top 200 liked corpus audit candidate (sequence 142).",
-        "Preview capability is visual-only.",
-        "Multi-pass feedback or two-plus buffer passes.",
-        "Uses keyboard interaction; default screenshot may not cover full behavior."
-      ],
-      "source_url": "https://www.shadertoy.com/view/wsByWV",
-      "document_path": "curation/deep-generated/shaders/wsByWV-Voxel_game_Evolution.md",
-      "local_folder": "assets/love-top-1000/000323-wsByWV-Voxel_game_Evolution",
-      "render_sample": "artifacts/render-samples/wsByWV-Voxel_game_Evolution.png",
-      "deep_status": "reviewed_visual_and_code_voxel_evolution_engine",
-      "preview_capability": "visual-only",
-      "topics": [
-        "shader-fundamentals",
-        "raymarching-sdf",
-        "water-terrain-nature",
-        "lighting-materials",
-        "multi-pass-feedback",
-        "space-energy",
-        "interaction-game-ui"
-      ],
-      "pass_types": {
-        "buffer": 4,
-        "common": 1,
-        "image": 1
-      },
-      "input_types": {
-        "buffer": 17,
-        "keyboard": 1
-      },
-      "missing_media_inputs": [],
-      "rights_flags": [
-        "reviewed_visual_and_code"
-      ],
-      "second_pass_reviewed": true,
-      "quality_audited": false,
-      "review_state": "needs-quality-audit"
-    },
     {
       "id": "Wt2BR1",
       "name": "Emergence of life",

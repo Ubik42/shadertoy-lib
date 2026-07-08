@@ -7,7 +7,7 @@ author: mattz
 source_url: https://www.shadertoy.com/view/Md3yRB
 local_folder: assets/love-top-1000/000345-Md3yRB-Wythoff_explorer
 render_sample: artifacts/render-samples/Md3yRB-Wythoff_explorer.png
-deep_status: reviewed_visual_and_code
+deep_status: reviewed_visual_and_code_wythoff_explorer_tool_cc_by_nc_sa
 ```
 
 ## 视觉判断
@@ -45,3 +45,11 @@ Buffer A 保存 GUI 状态和鼠标交互：p/q/r spinner、顶点位置、距�
 - 资源判断：没有模型、视频、musicstream、sound 或 volume；几何完全由 Wythoff 参数和程序距离场生成。字体/噪声只是 GUI 辅助资源。
 - 当前预览问题：静态截图只能展示默认 p/q/r 与默认装饰；左侧参数空间需要鼠标交互或预设状态采样才能被前端充分呈现。
 - 知识库用途：适合作为“球面反射折叠”“Wythoff construction 到 SDF”“交互参数 explorer”“GUI 状态纹理”的几何工具案例。
+
+## 质量审计记录
+
+- 审计日期：2026-07-08
+- 本地样张和源码一致：左侧是 p/q/r、距离函数、装饰和球面 inset 的自绘 GUI，右侧是由 Wythoff 构造生成的彩色多面体/球杆结构。它不是单张万花筒图案，而是 shader 内交互几何探索器。
+- 分类结论：视觉主分类应是“UI/游戏/教学 / 交互演示”，学习主章节应是“Shader 内应用、小游戏、GUI 与文字系统”。几何技术可放在 SDF/raymarching、球面反射折叠和对称群构造的辅助路径。
+- 源码证据：`setup_triangle()` 从 p/q/r 构造基本球面三角；`mirror()` 和 `tile_sphere()` 用反射把点折叠回基本域；Buffer B 的 `construct()`、`castRay()`、`shade()` 负责程序多面体距离场和材质；Image pass 叠加 GUI、字体图标、球面 inset 和 AA。
+- 运行与授权：依赖 keyboard/mouse、反馈 buffer、字体/噪声纹理；许可证为 CC BY-NC-SA 3.0，适合学习分析与引用链接。完整价值需要采样多个 p/q/r 与装饰状态。
